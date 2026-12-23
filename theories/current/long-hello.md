@@ -36,7 +36,9 @@ The Haifa table of a birth ([S05](../../SOURCES.md#s05-birth-encounter)) holds 1
 | over 30 s | 20 | +0.01 | 1 | .42 |
 | over 15 s | 49 | +0.07 | 12 | .28 |
 
-One click more would have been found in 92% of made-up sets. **It cuts both ways.** It was one unusual day with many whales around a newborn. But it is the only new set in which openings can be seen, and it says no. The set of the second plan says yes and may have been cut at striking calls. On the tags of 2014 to 2016 the silence is on record as well, and there the first call is longer on 10 of 14 dates.
+One click more would have been found in 92% of made-up sets. **It cuts both ways.** It was one unusual day with many whales around a newborn. But it is the only new set in which openings can be seen, and it says no. The set of the second plan says yes and may have been cut at striking calls. On the tags of 2014 to 2016 the silence is on record for 87 of the 104 exchanges. Those alone give +1.15 clicks, above zero on 9 of 12 dates, p = .010 over dates, and +0.72 with clicks above 10 counted as 10 (`on_record.py`, after the score, a cut proposed by @sergey-nechaev). So the idea does not rest on cut recordings. It is still the set the idea came from.
+
+@sergey-nechaev, who recounted the three sets off Dominica from the page, adds two things. On 8 July the 17 first exchanges of a recording, which we left out, give +0.47, but two of them carry it (p = .18). In 2022 and 2023 the 9 files whose first call comes 4 s or more after the start give +0.90, on 7 of 7 encounters. A cut right at a striking call would not leave those seconds.
 
 ## Does a call grow with the silence it ends? Not shown
 
@@ -73,7 +75,7 @@ A quarter of a click would have been found in 82% of made-up sets of the Mediter
 
 ## The look at Dominica
 
-An exchange is a run of calls of any whale without a silence of 60 s, 6 calls or more: 104 on 14 dates. This is where the idea came from, so its p is no test (`look.py`).
+An exchange is a run of calls of any whale without a silence of 60 s, 6 calls or more: 104 on 14 dates. Left out are 157 rows without a caller role, all on sw133b, and what follows the loss of the tag on sw106a. With the 157 rows @sergey-nechaev gets 112 exchanges and +1.21. This is where the idea came from, so its p is no test (`look.py`).
 
 | | First call | p |
 | --- | ---: | ---: |
