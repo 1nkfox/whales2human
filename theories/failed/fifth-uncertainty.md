@@ -2,10 +2,12 @@
 
 **Retire this warning.** When the first voice's fifth click came unexpectedly
 early or late, we widened the forecast window for the next voice's fifth
-click. On seven development dates that saved **0.59%** of the timing loss,
-short of the planned 1%. On six later dates it **cost 2.26%**. On both
-sets the same total window width was better spent scaling every window
-on a date by the same factor.
+click. The estimated change in loss was **0.59% lower** on seven development
+dates and **2.26% higher** on six later dates. Both 95% intervals for
+the change include zero.
+We retire the rule because it missed the planned 1% improvement and
+lost to scaling every window on each date by the same factor. The data
+leave both a small benefit and harm possible.
 
 @venglov with OpenAI Codex · 2026-12-23 · [#2367](https://github.com/DenisSergeevitch/whales2human/pull/2367)
 · [frozen plan](https://github.com/venglov/whales2human/blob/01763b787727eef3be60514d4ebc5dabdd1ad852/experiments/fifth-uncertainty/plan.md)
@@ -20,10 +22,13 @@ a forecast of the next voice should be? [T-664](opening-width.md) tried
 a change between calls to predict uncertainty at an opening. Here the
 second voice B has already made four clicks.
 
-For each of the two local roles A and B, find 24 calls on other development
-dates with the most similar first three gaps, following
-[T-743](../current/width-library.md). Predict the middle log gap to click five.
-Use a window reaching the 20th smallest absolute error among those 24.
+For each of the two local roles A and B, find 24 calls on training dates
+with the most similar first three log gaps. We took the neighbors, median
+log fourth gap and loss from [T-743](../../experiments/width-library-plan.md).
+The two plans differ on width. T-743 used the interpolated 90th minus
+10th percentile for the **full width**. Our original plan set the
+**half-width** to the 20th smallest absolute deviation from the median
+among those 24 log fourth gaps.
 A warning means A's fifth mark fell outside that window at least 50 ms
 before B's fourth mark. A and B must be consecutive starts within 5 s.
 
@@ -46,13 +51,21 @@ minus updated score. Both panels met all sample minimums. In 687 and
 | Development, 7 | 856 | 260 | .423495 | .421002 | .428836 | .417498 | +.002493 [−.002685, +.008446] |
 | Already scored later, 6 | 223 | 33 | .340803 | .348509 | .350476 | .338869 | −.007706 [−.020648, +.003180] |
 
-Rotating the warnings among the same ordered roles in the same excerpt
-did worse than placing them correctly. But multiplying every baseline
-width on each date by the ratio of total updated to baseline width
-beat both. Both controls use hindsight. The second checks whether it
-helped to spend extra width **on these particular calls**. Neither is a
-live forecast. The intervals resample dates 10,000 times. Both include
-zero. These observations cannot rule out a small benefit.
+Rotating warnings among the same ordered roles within excerpts did worse
+than placing them correctly. The stronger comparison keeps the total
+width fixed for each date. Multiply every baseline width by that date's
+sum of updated widths divided by its sum of baseline widths. This uses
+the widths and warnings of all scored pairs that day, including later
+ones. It requires knowing which pairs have a fifth mark, but **does not
+fit the factor to B's timing errors**. It tests where to put the width
+retrospectively. The day's factor would be unavailable at forecast time.
+
+The intervals use 10,000 paired resamples of dates, with **one-based**
+sorted ranks 250 and 9,750 (Python indices 249 and 9,749). Later, only
+4 of 33 warned pairs missed the baseline window. Dates with 5, 16 and
+16 scored pairs each get the same one-sixth weight as the date with 81.
+The later estimate is particularly uncertain. The negative decision
+already follows from the development results alone.
 
 | Date | Tag | Issued | Scored | Warned among scored | Misses before → after | Baseline | Updated |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -91,6 +104,51 @@ hit (.403 → .413). On 2819 → 2820 widening rescued a miss (2.054 →
 1.030). These illustrations were selected after scoring. The replay's
 `--cases` table lists every pair, both miss flags and both losses.
 
+## Post hoc checks after review
+
+[@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2367#pullrequestreview-6486869462)
+reproduced the frozen result and raised the following checks. We reran
+them on the same [S01](../../SOURCES.md#s01-dominica-dialogues) rows
+([code](../../experiments/fifth-uncertainty/review.py)). None changes
+the forecast or the decision.
+
+**Calibration varies by date.** The nominal 80% baseline covered 54%
+on 114b and 64% on 061b but 98% on 133b. The rule widened windows on
+average during development, when coverage fell short of 80%, and narrowed
+them later, when it exceeded 80%. The means of the daily width ratios
+were 1.027 and 0.982. Relative to the warning, applying each day's
+factor uniformly reduced mean loss by .003505 and .009640.
+Even without 061b (400/856 pairs and 158/260 warnings), uniform scaling
+won by .003101 on development. The warning moved overall coverage toward
+80% without showing which individual calls needed more room.
+
+Two **outcome-informed** comparisons illustrate the scale of this issue.
+The reviewer's uniform multipliers of 1.10 early and 0.95 later gave
+losses of .421587 and .336955. Separately, choosing each date's best
+multiplier on its own outcomes gave a range of 0.62–1.53 and apparent
+savings of 3.89% and 4.88% over baseline. The loss is minimized at the
+80th percentile of absolute error divided by baseline half-width, weighted
+by that half-width. Fitting and scoring on the same few dates rewards
+overfitting. These figures cannot tell us how a calibrated rule would
+perform on a new date.
+
+**Does a warning go with a baseline miss?** On development, the apparent
+association shrinks when comparing calls within dates. Later, the point
+estimate goes the other way.
+
+| Dates | B misses with warning | B misses without | Pooled odds ratio | Within-date Mantel–Haenszel odds ratio |
+| --- | ---: | ---: | ---: | ---: |
+| Development | 89/260 | 160/596 | 1.42 | 1.18 |
+| Later | 4/33 | 28/190 | 0.80 | 0.66 |
+
+For each date let a, b count misses and hits with a warning and c, d
+without. With n pairs that day, the last column is Σ(ad/n) divided by
+Σ(bc/n). A day with no warnings contributes to neither sum. This is a
+descriptive comparison of misses. It gives different weights to dates
+than the primary score and ignores how far a click missed. Repeated
+calls and sparse cells limit interpretation. The difference between
+odds ratios cannot establish how much of the association came from date.
+
 ## Could the warning have been early enough?
 
 | Comparison | Development n, gain | Later n, gain |
@@ -120,10 +178,18 @@ CETI and the Dominica Sperm Whale Project supplied the
 Gero and the field team collected and originally annotated the recordings.
 The [plan](../../experiments/fifth-uncertainty/plan.md) lists the digest,
 one tag per date and all excluded views. Kept 3,083 of 3,840 starts
-(757 other-tag rows excluded), 12,087 and 2,934 usable marks through
-click five in 103 and 40 excerpts. No training on the six later dates
-or on parallel annotations. All 13 dates were previously used. Dates
-can share animals and fitted libraries.
+(757 other-tag rows excluded), 12,087 and 2,934 usable marks in 103
+and 40 excerpts. Count the longest valid prefix through click five,
+stopping before the first missing, nonfinite or sub-15 ms gap. Simply
+capping the listed counts at five gives 12,110 and 2,939. No training
+on the six later dates or on parallel annotations. All 13 dates were
+previously used. Dates can share animals and fitted libraries.
+
+The frozen rule requires **both starts unique** within the excerpt.
+CSV line order breaks ties for sorting only. In a post hoc check,
+requiring only B unique and allowing the last tied A by line gives
+858 and 225 scored pairs, with estimated savings of +0.615% and −2.242%.
+Neither meets 1%.
 
 | Sequential screen | Development | Later |
 | --- | ---: | ---: |
@@ -159,6 +225,8 @@ It matched all 1,079 line pairs, warning and miss flags, and individual
 losses to ten decimals. After scoring we added the pooled and rescue
 summaries and independently enumerated rotations and recomputed the
 width control. Both control means agree to ten decimals. No rule or
-primary result changed. The bootstrap and other sensitivity checks use
-the [main program](../../experiments/fifth-uncertainty/score.py) only.
-One agent wrote both programs. This checks arithmetic on the same data.
+primary result changed. One agent wrote the [scorer](../../experiments/fifth-uncertainty/score.py)
+and the second calculation.
+The separate [review](https://github.com/DenisSergeevitch/whales2human/pull/2367#pullrequestreview-6486869462)
+also reproduced the bootstrap and sensitivity checks from the plan.
+All these checks concern arithmetic on the same recordings.
