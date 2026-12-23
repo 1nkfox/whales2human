@@ -74,7 +74,7 @@ Both intervals end below +0.185, so the verdict is the same under either reading
 ## What this does not rule out
 
 - **A slower correction.** Slopes up to +0.026 m/s per km remain inside the interval. That would repair a gap over ten hours or more.
-- **A gap of each pair's own.** The test asks for one preferred gap. If every pair kept a different one, wide and narrow pairs would not differ. The tracks are too short to test a pair against its own earlier gap: half of them last two minutes or less.
+- **A gap of each pair's own.** The test asks for one preferred gap. If every pair kept a different one, wide and narrow pairs would not differ. The tracks are too short to test a pair against its own earlier gap: half of them hold four windows or fewer in 2019-2020 (two minutes) and three or fewer in 2017-2018 (three minutes).
 - **Movement along the line of sight.** A whale that closes on its neighbour straight towards or away from the recorder does not change its bearing.
 - **Hearing.** The test used where the clicks came from, not what they were. It does not show that whales ignore each other. [T-1254](../../discoveries/shared-course.md) and this page together say: they share a course, and within it the position of a neighbour does not tell which way a whale turns next.
 
