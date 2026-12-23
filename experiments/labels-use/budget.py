@@ -147,7 +147,7 @@ for t in TAGS:
         later, i, j = [d for d in q if d[0] >= b], a - START[t], b - START[t]
         nd = [d for d in deep if d[0] >= b]
         DIVES.append(dict(tag=t, whale=whale(t), a=a, b=b, z=z, whole=a > START[t] and b < end, ok=(POS[t][i:j] == 0).all(), first=i < 1800,
-                          part=[(S[t][i:j] == k).sum() / 60 for k in (4, 5, 6)], rest=(S[t][i:j] == 0).sum(),
+                          part=[(S[t][i:j] == k).sum() / 60 for k in (4, 5, 6)], rest=((S[t][i:j] == 0) & (POS[t][i:j] == 0)).sum(), valid=(POS[t][i:j] == 0).sum(),
                           up=(later[0][0] - b) / 60 if later else None, gap=(nd[0][0] - b) / 60 if nd else None))
 
 
@@ -224,36 +224,50 @@ for name, c in (("deep dives", [4, 5, 6]), ("upright rest", [0]), ("surface with
                                        for k in dict.fromkeys(map(whale, TAGS)) if sum(whale(t) == k and valid[t].sum() >= LEAST for t in TAGS) > 1})
 
 # --- 6. day and night
+# The written tag-on times contradict the calls two tags share by one hour on two dates, and nothing here says which tag is wrong.
+# So every number is given for each way to mend them. 078b goes with 078c: their shared calls agree with the written times to a minute.
+MEND = {"19 March: 078b/c written an hour late": {"sw15_078b": 3600, "sw15_078c": 3600}, "19 March: 078a written an hour early": {"sw15_078a": -3600}}
+MEND2 = {"31 March: 090a written an hour late": {"sw15_090a": 3600}, "31 March: 090b written an hour early": {"sw15_090b": -3600}}
+READINGS = {"as written (cannot be right)": {}, **{f"{m}; {n}": {**x, **y} for m, x in MEND.items() for n, y in MEND2.items()}}
 print("\n6. DAY AND NIGHT, night = after sunset, valid seconds of tags with a clock")
-night, day, hrs = {}, {}, []
-for t in TAGS:
-    if CLOCK[t]["sunset_s"]:
-        k = int(CLOCK[t]["sunset_s"]) - START[t]
-        i, ok = np.arange(len(S[t])), POS[t] == 0
-        day[t], night[t] = count(S[t][ok & (i < k)]), count(S[t][ok & (i >= k)])
-        if night[t].sum():
-            hrs.append((len(S[t]) - k) / 3600)
-print("valid hours by day %.1f, after sunset %.1f on %d tags; latest %.1f h after sunset; after midnight none" % (
-    sum(v.sum() for v in day.values()) / 3600, sum(v.sum() for v in night.values()) / 3600, sum(v.sum() > 0 for v in night.values()), max(hrs)))
-dw, nw = pool(day), pool(night)
-pair = [k for k in nw if nw[k].sum() >= 1800 and dw[k].sum() >= 1800]
-print("whales with half an hour or more of each: %d, night hours %s" % (len(pair), {k: round(float(nw[k].sum() / 3600), 1) for k in pair}))
-for name, c in (("upright rest", [0]), ("surface without rest", [1, 2]), ("deep dives", [4, 5, 6])):
-    x = np.array([[100 * q[k][c].sum() / q[k].sum() for q in (dw, nw)] for k in pair])
-    print(f"{name}: day {x[:, 0].mean():.1f}%, night {x[:, 1].mean():.1f}%, night minus day {say(x[:, 1] - x[:, 0], 1)}")
-block = {}
-for t in TAGS:
-    if CLOCK[t]["sunset_s"]:
-        clock = (18.3 * 3600 + START[t] + np.arange(len(S[t])) - int(CLOCK[t]["sunset_s"])) // 21600     # sunset is near 18:18
-        for k in (1, 2, 3):
-            m = (clock == k) & (POS[t] == 0)
-            block[k] = block.get(k, 0) + np.array([(S[t][m] == 0).sum(), m.sum()])
-print("upright rest by six hours of the day, pooled:", {f"{6 * k}-{6 * k + 6} h": f"{100 * v[0] / v[1]:.1f}% of {v[1] / 3600:.1f} h" for k, v in block.items()})
-isnight = lambda d: CLOCK[d["tag"]]["sunset_s"] and d["a"] >= int(CLOCK[d["tag"]]["sunset_s"])
-for name, f in (("deepest point, m", lambda d: d["z"]), ("dive, min", long)):
-    a, b = per_whale([d for d in deep if CLOCK[d["tag"]]["sunset_s"] and not isnight(d)], f), per_whale([d for d in deep if isnight(d)], f)
-    ks = [k for k in b if k in a]
-    print(f"{name}: night minus day {say([b[k].mean() - a[k].mean() for k in ks], 1)}, night dives {sum(len(b[k]) for k in ks)}")
+
+
+def day_night(shift):
+    sunset = {t: int(CLOCK[t]["sunset_s"]) + shift.get(t, 0) for t in TAGS if CLOCK[t]["sunset_s"]}
+    night, day, hrs = {}, {}, []
+    for t in TAGS:
+        if t in sunset:
+            k = sunset[t] - START[t]
+            i, ok = np.arange(len(S[t])), POS[t] == 0
+            day[t], night[t] = count(S[t][ok & (i < k)]), count(S[t][ok & (i >= k)])
+            if night[t].sum():
+                hrs.append((len(S[t]) - k) / 3600)
+    print("valid hours by day %.1f, after sunset %.1f on %d tags; latest %.1f h after sunset; after midnight none" % (
+        sum(v.sum() for v in day.values()) / 3600, sum(v.sum() for v in night.values()) / 3600, sum(v.sum() > 0 for v in night.values()), max(hrs)))
+    dw, nw = pool(day), pool(night)
+    pair = [k for k in nw if nw[k].sum() >= 1800 and dw[k].sum() >= 1800]
+    print("whales with half an hour or more of each: %d, night hours %s" % (len(pair), {k: round(float(nw[k].sum() / 3600), 1) for k in pair}))
+    for name, c in (("upright rest", [0]), ("surface without rest", [1, 2]), ("deep dives", [4, 5, 6])):
+        x = np.array([[100 * q[k][c].sum() / q[k].sum() for q in (dw, nw)] for k in pair])
+        print(f"{name}: day {x[:, 0].mean():.1f}%, night {x[:, 1].mean():.1f}%, night minus day {say(x[:, 1] - x[:, 0], 1)}")
+    block = {}
+    for t in TAGS:
+        if t in sunset:
+            clock = (18.3 * 3600 + START[t] + np.arange(len(S[t])) - sunset[t]) // 21600     # sunset is near 18:18
+            for k in (1, 2, 3):
+                m = (clock == k) & (POS[t] == 0)
+                block[k] = block.get(k, 0) + np.array([(S[t][m] == 0).sum(), m.sum()])
+    print("upright rest by six hours of the day, pooled:", {f"{6 * k}-{6 * k + 6} h": f"{100 * v[0] / v[1]:.1f}% of {v[1] / 3600:.1f} h" for k, v in block.items()})
+    isnight = lambda d: d["tag"] in sunset and d["a"] >= sunset[d["tag"]]
+    for name, f in (("deepest point, m", lambda d: d["z"]), ("dive, min", long)):
+        a, b = per_whale([d for d in deep if d["tag"] in sunset and not isnight(d)], f), per_whale([d for d in deep if isnight(d)], f)
+        ks = [k for k in b if k in a]
+        print(f"{name}: night minus day {say([b[k].mean() - a[k].mean() for k in ks], 1)}, night dives {sum(len(b[k]) for k in ks)}")
+
+
+for name, shift in READINGS.items():
+    print("--", name)
+    day_night(shift)
 
 # --- 7. the published rules
 print("\n7. BY THE RULES OF WATWOOD ET AL. 2006 (dives over 300 m, first dive dropped if within 30 min of the start)")
@@ -269,4 +283,6 @@ print("time in deep dives and the surface stay after them:", say([100 * cyc.get(
 sur = pool({t: np.array([sum(int(r["end_s"]) - int(r["start_s"]) for r in BOUTS if r["tag"] == t and r["phase"] == "surface"), len(S[t])]) for t in TAGS})
 print("time at the surface (rest at the surface included):", say([100 * v[0] / v[1] for v in sur.values() if v[1] >= LEAST], 1, "%"))
 rest = pool({t: np.array([sum(d["b"] - d["a"] for d in DIVES if d["tag"] == t and d["z"] < 200 and d["rest"] >= 60), len(S[t])]) for t in TAGS})
-print("whole shallow dives that hold upright rest:", say([100 * v[0] / v[1] for v in rest.values() if v[1] >= LEAST], 1, "%"))
+print("whole shallow dives that hold upright rest, of all hours on the whale:", say([100 * v[0] / v[1] for v in rest.values() if v[1] >= LEAST], 1, "%"))
+rest = pool({t: np.array([sum(d["valid"] for d in DIVES if d["tag"] == t and d["z"] < 200 and d["rest"] >= 60), (POS[t] == 0).sum()]) for t in TAGS})
+print("same, valid seconds of valid hours:", say([100 * v[0] / v[1] for v in rest.values() if v[1] >= LEAST], 1, "%"))

@@ -2,7 +2,8 @@
 
     python3 clock.py S19A_CSV > clock.csv
 
-Wearer and tag-on time are read from S19A (Tag, Name, TagOnTime only). The clock is taken as local time, UTC-4, and as second 0 of the file."""
+Wearer and tag-on time are read from S19A (Tag, Name, TagOnTime only). The clock is taken as local time, UTC-4, and as second 0 of the file.
+On 19 and 31 March 2015 the written times contradict the calls two tags share by one hour. They are kept here as written; budget.py tries every way to mend them."""
 import csv, datetime as dt, math, pathlib, sys
 
 LAT, LON = 15.3, -61.4      # Dominica

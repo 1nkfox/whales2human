@@ -2125,6 +2125,8 @@ No detection records or positions are included.
 
 [T-429](theories/current/heard-call.md) reads `p`, `pitch`, `roll`, `head`, `A` and `fs` from 22 v2 files, 2014 to 2016 ([names and SHA-256](experiments/heard-call.sha256)). We resampled 12.5 Hz files to 10 Hz, computed changes in effort, rotation, posture and vertical speed around each coda, and planted artificial responses to measure sensitivity. A check against the magnetic field found an unstable compass in 106b, 114b, 119b and 134a. The records of 091a and 078c [skip some seconds](theories/failed/next-click.md#a-clock-that-is-11-seconds-off), 11.2 s at 6,432 s and 9 to 17 s at 16,346 s. No sensor traces are redistributed. The [page](theories/current/heard-call.md) gives five example calls with rounded depths and body swings we computed. These changes are ours, and the authors have not endorsed them.
 
+[T-1632](experiments/behaviour-labels/README.md) ([#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632)) derives a [table of behaviour](experiments/behaviour-labels/bouts.csv) from all 27 v2 `prh` files, under the same [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Seven of these recorders ran before they were on a whale: 106a until second 9,925, 114a 3,050, 119a 697, 078b 642, 090c 1,806, 091b 5,373 and 133b 2,343, [read by eye](experiments/behaviour-labels/README.md#before-the-tag-was-on-the-whale). Nine tags seem to have [moved on the whale](experiments/behaviour-labels/README.md#where-the-tag-moved-on-the-whale), 115a and 090b most.
+
 ## S814W Published dive cycles
 
 Published numbers for comparison only, no data reused. [T-1666](experiments/labels-use/README.md) ([#1666](https://github.com/DenisSergeevitch/whales2human/pull/1666)) sets its time budget beside them.
@@ -2133,7 +2135,6 @@ Published numbers for comparison only, no data reused. [T-1666](experiments/labe
 - Saana Isojunno and Patrick J. O. Miller (2015), [Sperm whale response to tag boat presence](https://doi.org/10.1890/ES14-00130.1), *Ecosphere* 6(1), article 6. Full text opened. Read: share of time in the resting state. Its rules are credited in [S1632L](#s1632l-dive-phase-and-vertical-rest-rules).
 - Kagari Aoki et al. (2007), [abstract](https://int-res.com/abstracts/meps/v349/p277-287), *Marine Ecology Progress Series* 349, 277–287. Abstract only: depth by day and night.
 - Patrick J. O. Miller, Kagari Aoki, Luke Rendell and Masao Amano (2008), [Stereotypical resting behavior of the sperm whale](https://doi.org/10.1016/j.cub.2007.11.003), *Current Biology* 18, R21–R23. Not opened. Its abstract as quoted by a search engine.
-[T-1632](experiments/behaviour-labels/README.md) ([#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632)) derives a [table of behaviour](experiments/behaviour-labels/bouts.csv) from all 27 v2 `prh` files, under the same [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Seven of these recorders ran before they were on a whale: 106a until second 9,925, 114a 3,050, 119a 697, 078b 642, 090c 1,806, 091b 5,373 and 133b 2,343, [read by eye](experiments/behaviour-labels/README.md#before-the-tag-was-on-the-whale). Nine tags seem to have [moved on the whale](experiments/behaviour-labels/README.md#where-the-tag-moved-on-the-whale), 115a and 090b most.
 
 ## S07 WhAM clips
 

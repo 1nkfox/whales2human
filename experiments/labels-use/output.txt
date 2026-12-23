@@ -76,7 +76,7 @@ dive + time to next deep dive, min       65.7 (61.1 to 70.7), whales 53.0 to 89.
 without the two presumed young whales, dive: 47.8 (46.0 to 49.6), whales 40.2 to 55.9, SD 3.9, n=17, between whales 0.30 (shuffled, 95% under 0.08)
 without the two presumed young whales, depth: 794.7 (753.2 to 835.9), whales 627.1 to 936.6, SD 89.5, n=17, between whales 0.31 (shuffled, 95% under 0.07)
 gaps between deep dives over 30 min: 15 of 142, over 60 min: 10
-shallow dives with upright rest: 37 on 6 whales, 16.5 (12.6 to 19.9), whales 8.1 to 21.4, SD 5.1, n=6 min, deepest 19.3 (16.2 to 22.1), whales 13.0 to 24.4, SD 3.9, n=6 m
+shallow dives with upright rest: 29 on 6 whales, 16.0 (11.6 to 19.9), whales 8.1 to 21.4, SD 5.6, n=6 min, deepest 18.8 (15.9 to 21.5), whales 13.0 to 24.4, SD 3.7, n=6 m
 
 4. BOUT LENGTH, min, valid seconds, bouts cut by a flag or the end of the record left out; mean of whale medians
 upright rest       8.5 (5.3 to 11.6), whales 2.4 to 15.5, SD 4.6, n=7 | bouts 51, longest 24.4
@@ -96,12 +96,49 @@ surface without rest: two halves of one record differ by 8 points, halves of two
    same whale on two dates: {'SOPH': [27, 29], 'JOCASTA': [15, 17], 'TBB': [21, 26, 18], 'FORK': [19, 32], 'LAIUS': [21, 18]}
 
 6. DAY AND NIGHT, night = after sunset, valid seconds of tags with a clock
+-- as written (cannot be right)
 valid hours by day 115.6, after sunset 10.6 on 9 tags; latest 5.0 h after sunset; after midnight none
 whales with half an hour or more of each: 5, night hours {'SOURSOP': 4.6, 'SOPH': 1.4, 'JOCASTA': 1.1, 'TWEAK': 1.3, 'PINCHY': 0.9}
 upright rest: day 5.9%, night 0.0%, night minus day -5.9 (-11.6 to -0.2), whales -14.4 to 0.0, SD 7.7, n=5
 surface without rest: day 28.5%, night 18.2%, night minus day -10.3 (-20.2 to -0.5), whales -27.7 to 4.2, SD 13.1, n=5
 deep dives: day 61.8%, night 81.8%, night minus day 20.1 (4.3 to 35.8), whales -4.2 to 37.8, SD 20.8, n=5
 upright rest by six hours of the day, pooled: {'6-12 h': '14.0% of 27.4 h', '12-18 h': '3.8% of 85.3 h', '18-24 h': '0.0% of 13.6 h'}
+deepest point, m: night minus day -237.0 (-283.0 to -190.9), whales -297.3 to -178.6, SD 55.4, n=4, night dives 8
+dive, min: night minus day -3.1 (-8.5 to 0.9), whales -10.9 to 2.1, SD 5.5, n=4, night dives 8
+-- 19 March: 078b/c written an hour late; 31 March: 090a written an hour late
+valid hours by day 117.5, after sunset 8.7 on 8 tags; latest 5.0 h after sunset; after midnight none
+whales with half an hour or more of each: 3, night hours {'SOURSOP': 4.6, 'SOPH': 1.4, 'JOCASTA': 1.1}
+upright rest: day 5.1%, night 0.0%, night minus day -5.1 (-14.4 to 0.0), whales -14.4 to 0.0, SD 8.0, n=3
+surface without rest: day 32.7%, night 20.6%, night minus day -12.1 (-27.7 to 4.2), whales -27.7 to 4.2, SD 16.0, n=3
+deep dives: day 57.6%, night 79.4%, night minus day 21.8 (-4.2 to 37.8), whales -4.2 to 37.8, SD 22.7, n=3
+upright rest by six hours of the day, pooled: {'6-12 h': '13.7% of 30.1 h', '12-18 h': '3.5% of 84.5 h', '18-24 h': '0.0% of 11.6 h'}
+deepest point, m: night minus day -226.4 (-297.3 to -178.6), whales -297.3 to -178.6, SD 62.7, n=3, night dives 7
+dive, min: night minus day -0.5 (-2.6 to 2.1), whales -2.6 to 2.1, SD 2.4, n=3, night dives 7
+-- 19 March: 078b/c written an hour late; 31 March: 090b written an hour early
+valid hours by day 116.6, after sunset 9.6 on 9 tags; latest 5.0 h after sunset; after midnight none
+whales with half an hour or more of each: 4, night hours {'SOURSOP': 4.6, 'SOPH': 1.4, 'JOCASTA': 1.1, 'PINCHY': 0.9}
+upright rest: day 7.4%, night 0.0%, night minus day -7.4 (-14.3 to -0.5), whales -14.4 to 0.0, SD 8.0, n=4
+surface without rest: day 30.8%, night 17.6%, night minus day -13.2 (-24.0 to -0.9), whales -27.7 to 4.2, SD 13.2, n=4
+deep dives: day 57.1%, night 82.4%, night minus day 25.3 (5.8 to 36.8), whales -4.2 to 37.8, SD 19.8, n=4
+upright rest by six hours of the day, pooled: {'6-12 h': '13.2% of 29.1 h', '12-18 h': '3.9% of 84.5 h', '18-24 h': '0.0% of 12.6 h'}
+deepest point, m: night minus day -226.4 (-297.3 to -178.6), whales -297.3 to -178.6, SD 62.7, n=3, night dives 7
+dive, min: night minus day -0.5 (-2.6 to 2.1), whales -2.6 to 2.1, SD 2.4, n=3, night dives 7
+-- 19 March: 078a written an hour early; 31 March: 090a written an hour late
+valid hours by day 116.5, after sunset 9.7 on 8 tags; latest 5.0 h after sunset; after midnight none
+whales with half an hour or more of each: 4, night hours {'SOURSOP': 4.6, 'SOPH': 1.4, 'JOCASTA': 1.1, 'TWEAK': 1.3}
+upright rest: day 3.9%, night 0.0%, night minus day -3.9 (-10.8 to 0.0), whales -14.4 to 0.0, SD 7.0, n=4
+surface without rest: day 29.4%, night 20.6%, night minus day -8.8 (-20.5 to 2.6), whales -27.7 to 4.2, SD 14.6, n=4
+deep dives: day 63.3%, night 79.4%, night minus day 16.1 (-2.6 to 34.8), whales -4.2 to 37.8, SD 21.8, n=4
+upright rest by six hours of the day, pooled: {'6-12 h': '15.0% of 27.5 h', '12-18 h': '3.5% of 86.0 h', '18-24 h': '0.0% of 12.6 h'}
+deepest point, m: night minus day -237.0 (-283.0 to -190.9), whales -297.3 to -178.6, SD 55.4, n=4, night dives 8
+dive, min: night minus day -3.1 (-8.5 to 0.9), whales -10.9 to 2.1, SD 5.5, n=4, night dives 8
+-- 19 March: 078a written an hour early; 31 March: 090b written an hour early
+valid hours by day 115.6, after sunset 10.6 on 9 tags; latest 5.0 h after sunset; after midnight none
+whales with half an hour or more of each: 5, night hours {'SOURSOP': 4.6, 'SOPH': 1.4, 'JOCASTA': 1.1, 'TWEAK': 1.3, 'PINCHY': 0.9}
+upright rest: day 5.9%, night 0.0%, night minus day -5.9 (-11.6 to -0.2), whales -14.4 to 0.0, SD 7.7, n=5
+surface without rest: day 28.5%, night 18.2%, night minus day -10.3 (-20.2 to -0.5), whales -27.7 to 4.2, SD 13.1, n=5
+deep dives: day 61.8%, night 81.8%, night minus day 20.1 (4.3 to 35.8), whales -4.2 to 37.8, SD 20.8, n=5
+upright rest by six hours of the day, pooled: {'6-12 h': '14.5% of 26.5 h', '12-18 h': '3.8% of 86.0 h', '18-24 h': '0.0% of 13.6 h'}
 deepest point, m: night minus day -237.0 (-283.0 to -190.9), whales -297.3 to -178.6, SD 55.4, n=4, night dives 8
 dive, min: night minus day -3.1 (-8.5 to 0.9), whales -10.9 to 2.1, SD 5.5, n=4, night dives 8
 
@@ -111,7 +148,8 @@ deepest point, m     781.2 (737.4 to 823.2), whales 592.5 to 927.2, SD 96.0, n=1
 surface after, min   11.0 (9.8 to 12.8), whales 7.3 to 23.0, SD 3.4, n=18
 time in deep dives and the surface stay after them: 78.7% (67.1 to 87.6), whales 0.0 to 99.9, SD 23.6, n=19
 time at the surface (rest at the surface included): 26.3% (21.0 to 33.3), whales 11.9 to 75.5, SD 14.1, n=19
-whole shallow dives that hold upright rest: 4.3% (1.4 to 7.8), whales 0.0 to 22.9, SD 7.5, n=19
+whole shallow dives that hold upright rest, of all hours on the whale: 3.9% (1.1 to 7.3), whales 0.0 to 22.9, SD 7.2, n=19
+same, valid seconds of valid hours: 4.8% (1.5 to 8.7), whales 0.0 to 24.5, SD 8.2, n=18
 
 SECOND COUNT (recount.py)
 rest   4.2% of valid time, 18 whales

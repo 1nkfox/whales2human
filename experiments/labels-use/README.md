@@ -2,7 +2,7 @@
 
 2026-12-22 · descriptive · @yesetsissenov with Claude Code (Opus 5.6) · [#1666](https://github.com/DenisSergeevitch/whales2human/pull/1666) · a worked example for the [behaviour labels of #1632](https://github.com/DenisSergeevitch/whales2human/pull/1632)
 
-**Off Dominica a tagged whale spent about two thirds of its time in deep dives, a quarter at the surface and 4% resting upright.** The dive cycle matches the one published for other seas. The budget needs no call and no test on held-out dates. **It must not be set against the calls listed in the tag tables:** [within half a metre of the surface those tables miss most calls](#do-not-relate-this-to-calls).
+**Off Dominica a tagged whale spent about two thirds of its time in deep dives, a quarter at the surface and 4% upright and still near the surface.** We call that upright rest, but it is a posture: a [check against sound](../behaviour-labels/README.md#checked-against-sound-22-december-2026) did not confirm it as rest. The dive cycle matches the one published for other seas. The budget needs no call and no test on held-out dates. **It must not be set against the calls listed in the tag tables:** [within half a metre of the surface those tables miss most calls](#do-not-relate-this-to-calls).
 
 ![Share of time in deep dives, upright rest, level at the surface and without label, for 18 whales](budget.png)
 
@@ -52,10 +52,21 @@ Most whales go down again after ten minutes. In 15 of 142 cases the pause was ov
 
 ## Day and night
 
-**There is hardly any night in these data:** 10.6 valid hours after sunset on nine tags, none after midnight. Every evening is also the end of a record.
+**There is hardly any night in these data:** 8.7 to 10.6 valid hours after sunset on eight or nine tags, none after midnight. Every evening is also the end of a record.
 
-- Four whales have deep dives on both sides of sunset. The later ones were 237 m shallower on average, in all four whales, but that is 8 dives.
-- Upright rest took 14% of the 27 hours before noon, 4% of the afternoon, and none of the 14 hours after 18:00. Few whales carry this.
+The range is there because the written tag-on times are wrong by one hour on two dates, and we cannot tell on which tag ([clock](#limits)). All four ways to mend them, none preferred:
+
+| Written wrongly on 19 and 31 March 2015 | Valid hours after sunset | Tags | Whales with deep dives on both sides of sunset | Later dives | Later minus earlier depth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 078b and 078c, 090a | 8.7 | 8 | 3 | 7 | −226 m |
+| 078b and 078c, 090b | 9.6 | 9 | 3 | 7 | −226 m |
+| 078a, 090a | 9.7 | 8 | 4 | 8 | −237 m |
+| 078a, 090b | 10.6 | 9 | 4 | 8 | −237 m |
+
+*Corrected 23 December 2026 after review: the first version gave only 10.6 hours and four whales.*
+
+- Three or four whales have deep dives on both sides of sunset. The later ones were 226 or 237 m shallower on average, in every one of these whales, but that is 7 or 8 dives. The fourth whale is TWEAK (078c), whose only night dive is a day dive if 078c is the wrong tag.
+- Upright rest took 13 to 15% of the 27 to 30 hours before noon, 4% of the afternoon, and none of the 12 to 14 hours after 18:00. Few whales carry this.
 
 ## Against published budgets
 
@@ -66,9 +77,9 @@ Most whales go down again after ten minutes. In 15 of 142 cases the pause was ov
 | Surface after it | 11.0 min (3.4) | 9 (3.0), Watwood 2006 |
 | Deep dives with the surface stay after them | 78.7% (24) | 72% (33) Atlantic and Gulf, 97% (6) Ligurian Sea, Watwood 2006 |
 | At the surface | 26.3% (14) | 28% (18), Watwood 2006 |
-| Resting dives | 4.3% (7.5) | 7.1% of recording time, Miller 2008 **(as quoted, not opened)**. 3.8% for males off Norway, Isojunno 2015 |
+| Resting dives | 3.9% (7.2) | 7.1% of recording time, Miller 2008 **(as quoted, not opened)**. 3.8% for males off Norway, Isojunno 2015 |
 
-Our column follows the rules of Watwood et al. here: dives over 300 m, without a first dive in the first 30 minutes. They counted the surface to 10 m, we to 5 m with dips to 10 m. The bracket is the SD between whales. "Resting dives" are whole shallow dives that hold upright rest. Whether Miller et al. counted the pauses between them we could not check.
+Our column follows the rules of Watwood et al. here: dives over 300 m, without a first dive in the first 30 minutes. They counted the surface to 10 m, we to 5 m with dips to 10 m. The bracket is the SD between whales. "Resting dives" are whole shallow dives with at least a minute of upright rest in valid seconds: 29 dives on six whales, as a share of all hours on the whale. Over valid hours alone they are 4.8% (8.2). *Corrected 23 December 2026: the first version had 37 dives and 4.3%. Eight of them, on 078a and 090b, lie where the tag had moved, so their posture cannot be read.* Whether Miller et al. counted the pauses between them we could not check.
 
 **Night differs from the literature, or is too thin here.** Miller et al. (as quoted, not opened) report least rest from 6 to 12 h and most from 18 to 24 h, the reverse of ours. Aoki et al. found shallower dives at night off Ogasawara (469 against 853 m) and none of this off Kumano.
 
@@ -121,8 +132,8 @@ So it matters how deep the tag is in each state. Share of valid time by raw dept
 - **27 files, 20 wearers at most.** [Names](https://github.com/DenisSergeevitch/whales2human/pull/907) come from S19A. 061a, 061c, 090c and 115a have none and count as four whales. With named whales only: 5.0% rest, 62.9% deep.
 - **Whales of one day are not independent.** With dates as the unit: 4.4% rest (1 to 9), 65.9% deep (59 to 73).
 - **Tags go on at the surface by day**, and records end when they fall off. The first hour changes little: without it 4.9% rest, 61.9% deep.
-- **Clock.** Sunset uses the tag-on time of S19A as local time. On 31 March 2015 it is off by 12 minutes between two tags.
-- **Labels are candidates.** No video or sound. `bottom` is not feeding.
+- **Clock.** Sunset uses the tag-on time of S19A as local time. On two dates these times contradict the calls that two tags share, by one hour. On 31 March 2015 they put 090b 2,150 s before 090a, 169 shared calls put it 1,450 s after. On 19 March 2015 they put 078c 6,066 s after 078a, nine shared calls 2,467 s ([also found in #1487](../../theories/current/deaf-surface.md)). 078b goes with 078c to a minute. Nothing here shows which tag is wrong, so [day and night](#day-and-night) are given both ways. The written times fit the shared calls to 10 s on 091a/b and 119a/b. The other tags could not be checked this way, among them 106b with 4.6 of the hours after sunset. The budget and the dive cycle use no clock. *Corrected 23 December 2026: the first version said 12 minutes.*
+- **Labels are candidates.** They were made without video or sound. The label card has since [compared them with sound](../behaviour-labels/README.md#checked-against-sound-22-december-2026): it supports the dive phases, and does not confirm upright rest or lying level. For rest the comparison had no power, so it does not speak against the label either. Read "rest" as a posture. `bottom` is not feeding.
 - **Table version.** Labels as corrected in the review of #1632 (4,099 rows), made again from the 27 tag files after their hashes matched. With the first version lying level was 24.5% instead of 24.4%, its bouts 6.5 instead of 6.7 minutes.
 - One agent wrote the budget and a [second count](recount.py) with other code. The main shares, 150 dives, 44.9 min and 754 m agree.
 
