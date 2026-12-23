@@ -162,7 +162,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599). No discovery changed and the progress bar is unchanged. 3,077 Pacific calls on 55 days were restored to [the last-gap test](theories/current/last-gap.md). Its answers are the same.*
 
-*Reviewed 2026-12-23 in [#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050) by @SeiOkami. No discovery changed and the progress bar is unchanged. The [Pacific end-repeat G4 lead](theories/failed/greeting.md) stays positive (+0.062 to +0.079) under every count-preserving completion of omitted coda types. This does not identify callers or a cause; the planned test with known callers remains.*
+*Reviewed 2026-12-23 in [#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050) by @SeiOkami. No discovery changed and the progress bar is unchanged. The [Pacific end-repeat G4 lead](theories/failed/greeting.md) stays positive (+0.062 to +0.079) under every count-preserving completion of omitted coda types, and +0.064 to +0.081 under an exact-expected order screen. The latter retains `NRU2001-02-09` at 6 observed versus 12 expected descending steps because the threshold excludes only values strictly below 6. This does not identify callers or a cause; the planned test with known callers remains.*
 
 2026-12-23 · @weals-theater · [#1890](https://github.com/DenisSergeevitch/whales2human/pull/1890) · No discovery changed. [Two surface paths fit 25 of 1,225 openings, short of the planned excess](theories/failed/mirror-window.md). The prediction failed on reused data.
 

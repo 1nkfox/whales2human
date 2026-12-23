@@ -56,6 +56,8 @@ In [#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050), an adver
 
 The result page and replay are in [the G4 missing-type bound](../../experiments/greeting/g4-label-bound/README.md). The next decisive test remains a continuous encounter recorded from the arrival of a second group through its departure, with known callers.
 
+**Order-screen sensitivity added 2026-12-23.** The frozen primary excludes dates whose observed descending-step count is less than half the seeded 100-permutation estimate. Replacing only that estimate with the exact random-permutation expectation retains 197 dates: `NRU2001-02-09` has 6 observed versus 12 expected descending steps, exactly at the half threshold, and equality is kept by the strict `<` exclusion rule. The unique-new-type G4 is +0.07251, with exact count-preserving bounds **+0.06400 to +0.08063**. The lower bound stays positive. This is a sensitivity only; the frozen 196-date primary remains the reported main analysis.
+
 ## What this excludes
 
 If a quarter of the first three calls were the clan's commonest type in place of an ordinary one, G1 would find it in every Pacific set and in 66% of Mediterranean ones. A replacement by one in ten is found in 50% of Pacific sets. Greetings made of *any* types drawn as usual cannot be seen by typicality at all.

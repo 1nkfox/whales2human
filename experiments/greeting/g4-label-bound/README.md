@@ -18,3 +18,14 @@ python -I experiments/greeting/g4-label-bound/check.py "$D/S02/pacific_coda_data
 ```
 
 Expected output includes `dates=196`, `g4_adversarial_lower=0.062429829`, `g4_adversarial_upper=0.079151108`, `eligible_unknown_same_count_adjacencies=112`, and an independent `tiny_partition_check=passed`.
+
+## Exact-expected order-screen sensitivity · 2026-12-23
+
+The frozen primary selection estimates the random-permutation descending-step rate with 100 permutations per date and NumPy seed 0. Because dates near the sorting threshold can change the scored set, we also replaced only that screen with its exact expectation: for a date with `n` counts, the expected descending fraction is the number of ordered unequal-index pairs `(i,j)` with `nclicks[i] > nclicks[j]`, divided by `n(n−1)`. The unchanged retention condition is observed descending steps `< 0.5 × expected descending steps` means exclude; equality is retained. The rest of the rule and the bound are unchanged.
+
+The exact screen retains **197 dates**. `NRU2001-02-09` has 6 observed descending steps and 12 expected, exactly meeting the half-expectation cutoff; the strict `<` exclusion rule retains it. The exact-screen unique-new-type G4 is **+0.072512923**, with bounds **+0.063998350 to +0.080634750**. The lower bound remains positive. A second program reproduced the 197 dates, threshold tie, all contrasts and the same 112 eligible edges; its exhaustive tiny partition check passed. This sensitivity does not replace the frozen seeded primary.
+
+```sh
+python -I experiments/greeting/g4-label-bound/score.py "$D/S02/pacific_coda_data.csv" --exact-screen
+python -I experiments/greeting/g4-label-bound/check.py "$D/S02/pacific_coda_data.csv" --exact-screen
+```

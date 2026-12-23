@@ -16,7 +16,13 @@ def g4(labels):
     return float(np.mean(same[-5:]) - np.mean(same[6:-6]))
 
 
+def exact_expected_down(counts):
+    n = len(counts)
+    return sum(float(a > b) for a in counts for b in counts) / (n * (n - 1))
+
+
 def main(path):
+    exact_screen = "--exact-screen" in sys.argv
     p = pathlib.Path(path)
     digest = hashlib.sha256(p.read_bytes()).hexdigest()
     if digest != SHA:
@@ -27,20 +33,28 @@ def main(path):
     d = d.dropna(subset=["at"])
     d["day"] = d["loc"].astype(str) + d["date"].astype(str)
     rng = np.random.default_rng(0)
-    rows = []
+    rows, threshold_ties = [], []
     for day, group in d.sort_values("at", kind="stable").groupby("day", sort=True):
         counts = group.nclicks.to_numpy(dtype=float)
         if len(counts) < 20:
             continue
-        shuffled = float(np.mean([np.mean(np.diff(rng.permutation(counts)) < 0) for _ in range(100)]))
-        if np.mean(np.diff(counts) < 0) < .5 * shuffled:
+        observed_down = int(np.sum(np.diff(counts) < 0))
+        if exact_screen:
+            expected_down = exact_expected_down(counts) * (len(counts) - 1)
+        else:
+            shuffled = float(np.mean([np.mean(np.diff(rng.permutation(counts)) < 0) for _ in range(100)]))
+            expected_down = shuffled * (len(counts) - 1)
+        if observed_down == .5 * expected_down:
+            threshold_ties.append((day, observed_down, expected_down))
+        if observed_down < .5 * expected_down:
             continue
         labels = group.coda_type.to_numpy(dtype=object)
         labels = np.array([None if pd.isna(x) or str(x).strip() in NA_LABELS else str(x) for x in labels], dtype=object)
         ns = group.nclicks.to_numpy(dtype=float)
         rows.append((day, labels, ns))
-    if len(rows) != 196:
-        raise SystemExit(f"selection mismatch: expected 196 dates, got {len(rows)}")
+    expected_dates = 197 if exact_screen else 196
+    if len(rows) != expected_dates:
+        raise SystemExit(f"selection mismatch: expected {expected_dates} dates, got {len(rows)}")
 
     total_base = total_lo = total_hi = total_shared = 0.0
     unknown_eq_edges = 0
@@ -67,7 +81,10 @@ def main(path):
         total_hi += base + high_extra
 
     print(f"input_sha256={digest}")
+    print(f"order_screen={'exact' if exact_screen else 'seeded_100_permutations_seed_0'}")
     print(f"dates={len(rows)} equal_date_weight=1/{len(rows)}")
+    for day, observed, expected in threshold_ties:
+        print(f"order_threshold_tie={day} observed_desc={observed} expected_desc={expected:.9f} strict_less_keeps=yes")
     print(f"g4_unique_unknown_baseline={total_base / len(rows):.9f}")
     print(f"g4_all_missing_as_one_legacy_recode={total_shared / len(rows):.9f}")
     print(f"g4_adversarial_lower={total_lo / len(rows):.9f}")
@@ -78,6 +95,6 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: python -I score.py S02.csv")
+    if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != "--exact-screen"):
+        raise SystemExit("usage: python -I score.py S02.csv [--exact-screen]")
     main(sys.argv[1])

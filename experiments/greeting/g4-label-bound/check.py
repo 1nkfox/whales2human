@@ -69,6 +69,7 @@ def exhaustive_check():
 
 
 def main(path):
+    exact_screen = "--exact-screen" in sys.argv
     p = pathlib.Path(path)
     digest = hashlib.sha256(p.read_bytes()).hexdigest()
     if digest != SHA:
@@ -90,17 +91,26 @@ def main(path):
             grouped.setdefault(str(row.get("loc", "")) + date, []).append((at, row, count))
     rng = np.random.default_rng(0)
     dates = []
+    threshold_ties = []
     for day in sorted(grouped):
         entries = sorted(grouped[day], key=lambda x: x[0])
         counts = np.array([x[2] for x in entries], dtype=float)
         if len(counts) < 20:
             continue
-        null_down = sum(float(np.mean(np.diff(rng.permutation(counts)) < 0)) for _ in range(100)) / 100
-        if float(np.mean(np.diff(counts) < 0)) < .5 * null_down:
+        observed_down = int(np.sum(np.diff(counts) < 0))
+        if exact_screen:
+            expected_down = sum(float(a > b) for a in counts for b in counts) / (len(counts) * (len(counts) - 1)) * (len(counts) - 1)
+        else:
+            null_down = sum(float(np.mean(np.diff(rng.permutation(counts)) < 0)) for _ in range(100)) / 100
+            expected_down = null_down * (len(counts) - 1)
+        if observed_down == .5 * expected_down:
+            threshold_ties.append((day, observed_down, expected_down))
+        if observed_down < .5 * expected_down:
             continue
         dates.append(entries)
-    if len(dates) != 196:
-        raise SystemExit(f"selection mismatch: expected 196 dates, got {len(dates)}")
+    expected_dates = 197 if exact_screen else 196
+    if len(dates) != expected_dates:
+        raise SystemExit(f"selection mismatch: expected {expected_dates} dates, got {len(dates)}")
 
     base_sum = lo_sum = hi_sum = shared_sum = 0.0
     eligible_edges = 0
@@ -122,7 +132,10 @@ def main(path):
         lo_sum += lo
         hi_sum += hi
     exhaustive_check()
+    print(f"order_screen={'exact' if exact_screen else 'seeded_100_permutations_seed_0'}")
     print(f"independent_dates={len(dates)}")
+    for day, observed, expected in threshold_ties:
+        print(f"order_threshold_tie={day} observed_desc={observed} expected_desc={expected:.9f} strict_less_keeps=yes")
     print(f"independent_g4_unique_unknown={base_sum / len(dates):.9f}")
     print(f"independent_g4_all_missing_shared={shared_sum / len(dates):.9f}")
     print(f"independent_lower={lo_sum / len(dates):.9f}")
@@ -132,6 +145,6 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: python -I check.py S02.csv")
+    if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != "--exact-screen"):
+        raise SystemExit("usage: python -I check.py S02.csv [--exact-screen]")
     main(sys.argv[1])
