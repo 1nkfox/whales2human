@@ -10,7 +10,7 @@
 
 **What stays open:** do the whales attend to each other, or do they share a patch of food that is not tied to the floor? On 29 March, over deeper water, they do not follow the floor at all (.00) and still agree (+.50). There is no sound in these records, so this says nothing about communication.
 
-@katymyk with Claude Fable 5.2 through Claude Code · follows the [second test of T-1401](../current/far-drift.md)
+@katymyk with Claude Fable 5.2 through Claude Code · [#2087](https://github.com/DenisSergeevitch/whales2human/pull/2087) · follows the [second test of T-1401](../current/far-drift.md)
 · [plan, committed before the score](../../experiments/sea-floor/plan.md) · [score](../../experiments/sea-floor/output.txt) · [checks](../../experiments/sea-floor/checks.txt) · [replay](../../experiments/README.md#the-sea-floor-under-a-group).
 A new measurement on used recordings: these whales and dates are those of [T-1566](../current/same-depth-again.md) and the second test.
 
