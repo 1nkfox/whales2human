@@ -93,6 +93,30 @@ def corr_for(early, late, clans, order):
     return sum(x * y for x, y in zip(xs, ys)) / den if den else float("nan")
 
 
+def mean_pair_pearson(early, late, clans, order):
+    """Literal plan reading: average the Pearson r for each of 42 length pairs."""
+    rs = []
+    for n in LENGTHS:
+        for m in LENGTHS:
+            if n == m:
+                continue
+            xs, ys = [], []
+            for i, g in enumerate(clans):
+                h = clans[order[i]]
+                if n in early[g] and m in late[h]:
+                    xs.append(early[g][n])
+                    ys.append(late[h][m])
+            if len(xs) < 4:
+                continue
+            xbar, ybar = sum(xs) / len(xs), sum(ys) / len(ys)
+            xx = [x - xbar for x in xs]
+            yy = [y - ybar for y in ys]
+            den = math.sqrt(sum(x * x for x in xx) * sum(y * y for y in yy))
+            if den:
+                rs.append(sum(x * y for x, y in zip(xx, yy)) / den)
+    return sum(rs) / len(rs) if rs else float("nan")
+
+
 def evaluate(cell_rows, omit_day=None, omit_clan=None):
     if omit_day is not None:
         cell_rows = [q for q in cell_rows if not (q[0] == "SH" and q[1] == omit_day)]
@@ -112,6 +136,26 @@ def evaluate(cell_rows, omit_day=None, omit_clan=None):
     return clans, early, late, real, sum(null) / len(null), q95, p
 
 
+def evaluate_plan_literal(cell_rows, omit_day=None, omit_clan=None):
+    if omit_day is not None:
+        cell_rows = [q for q in cell_rows if not (q[0] == "SH" and q[1] == omit_day)]
+    early_groups = {g for g, _d, y, _n, _v, _k in cell_rows if y <= 1995}
+    late_groups = {g for g, _d, y, _n, _v, _k in cell_rows if y >= 1999}
+    clans = sorted(early_groups & late_groups)
+    if omit_clan is not None:
+        clans = [g for g in clans if g != omit_clan]
+    early, late = era_table(cell_rows, "early", clans), era_table(cell_rows, "late", clans)
+    permutations = list(itertools.permutations(range(len(clans))))
+    real = mean_pair_pearson(early, late, clans, tuple(range(len(clans))))
+    null = [mean_pair_pearson(early, late, clans, o) for o in permutations]
+    null_sorted = sorted(null)
+    at = (len(null_sorted) - 1) * 0.95
+    lo = math.floor(at)
+    q95 = null_sorted[lo] + (at - lo) * (null_sorted[min(lo + 1, len(null_sorted) - 1)] - null_sorted[lo])
+    p = sum(v >= real - 1e-12 for v in null) / len(null)
+    return clans, early, late, real, sum(null) / len(null), q95, p
+
+
 def main(path):
     base_calls, _ = load(path)
     inc_calls, _ = load(path, include_1992=True)
@@ -119,9 +163,13 @@ def main(path):
     base = evaluate(base_cells)
     inc = evaluate(inc_cells)
     print("baseline clans", ",".join(base[0]), "cells", len(base_cells))
-    print("baseline speed r/null_mean/null95/p", *(f"{x:.8f}" for x in base[3:]))
-    print("include_1992 speed r/null_mean/null95/p", *(f"{x:.8f}" for x in inc[3:]))
-    print("delta_r", f"{inc[3] - base[3]:+.8f}")
+    print("pooled_cosine_baseline_r/null_mean/null95/p", *(f"{x:.8f}" for x in base[3:]))
+    print("pooled_cosine_include_1992_r/null_mean/null95/p", *(f"{x:.8f}" for x in inc[3:]))
+    print("pooled_cosine_delta_r", f"{inc[3] - base[3]:+.8f}")
+    base_plan, inc_plan = evaluate_plan_literal(base_cells), evaluate_plan_literal(inc_cells)
+    print("plan_literal_mean_pearson_baseline_r/null_mean/null95/p", *(f"{x:.8f}" for x in base_plan[3:]))
+    print("plan_literal_mean_pearson_include_1992_r/null_mean/null95/p", *(f"{x:.8f}" for x in inc_plan[3:]))
+    print("plan_literal_mean_pearson_delta_r", f"{inc_plan[3] - base_plan[3]:+.8f}")
     by_length = defaultdict(list)
     for clan, day, year, n, speed in inc_calls:
         if day.endswith("1992") and year == 1992 and clan == "SH":
@@ -132,6 +180,18 @@ def main(path):
     for clan in inc[0]:
         deleted = evaluate(inc_cells, omit_clan=clan)[3]
         print(clan, f"{deleted:.8f}", f"delta_from_full={deleted - inc[3]:+.8f}")
+    print("leave_one_clan_out_pooled_range", f"{min(evaluate(inc_cells, omit_clan=c)[3] for c in inc[0]):.8f}",
+          f"{max(evaluate(inc_cells, omit_clan=c)[3] for c in inc[0]):.8f}")
+    base_loo = [evaluate(base_cells, omit_clan=c)[3] for c in base[0]]
+    print("baseline_leave_one_clan_out_pooled_range", f"{min(base_loo):.8f}", f"{max(base_loo):.8f}")
+    plan_loo = [evaluate_plan_literal(inc_cells, omit_clan=c)[3] for c in inc_plan[0]]
+    print("leave_one_clan_out_plan_literal_range", f"{min(plan_loo):.8f}", f"{max(plan_loo):.8f}")
+    without_ri_base = evaluate([q for q in base_cells if q[0] != "RI"])[3]
+    without_ri_inc = evaluate([q for q in inc_cells if q[0] != "RI"])[3]
+    print("pooled_delta_without_RI", f"{without_ri_inc - without_ri_base:+.8f}")
+    plan_without_ri_base = evaluate_plan_literal([q for q in base_cells if q[0] != "RI"])[3]
+    plan_without_ri_inc = evaluate_plan_literal([q for q in inc_cells if q[0] != "RI"])[3]
+    print("plan_literal_delta_without_RI", f"{plan_without_ri_inc - plan_without_ri_base:+.8f}")
     controls = []
     for day in sorted({d for clan, d, y, _n, _v, _k in base_cells if clan == "SH" and y <= 1995}):
         call_count = sum(1 for g, d, y, n, _v in base_calls if g == "SH" and d == day and y <= 1995)
@@ -139,14 +199,18 @@ def main(path):
         if 8 <= call_count <= 18 and day_cells:
             controls.append((day, call_count))
     deltas = []
+    plan_deltas = []
     for index, (day, count) in enumerate(controls, 1):
         r = evaluate(base_cells, omit_day=day)[3]
         deltas.append(r - base[3])
+        plan_deltas.append(evaluate_plan_literal(base_cells, omit_day=day)[3] - base_plan[3])
         print("matched_day_omission", index, "valid_calls", count, "delta_r", f"{r - base[3]:+.8f}")
     max_abs = max((abs(x) for x in deltas), default=0.0)
     print("control_count", len(controls), "max_abs_day_delta", f"{max_abs:.8f}",
           "year_only_abs_delta_exceeds_control", abs(inc[3] - base[3]) > max_abs,
           "sign_reversed", (base[3] > 0) != (inc[3] > 0))
+    print("plan_literal_matched_day_delta_range", f"{min(plan_deltas):+.8f}", f"{max(plan_deltas):+.8f}",
+          "max_abs", f"{max(abs(x) for x in plan_deltas):.8f}")
 
 
 if __name__ == "__main__":

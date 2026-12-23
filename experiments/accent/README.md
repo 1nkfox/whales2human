@@ -52,7 +52,7 @@ The [year-only date sensitivity](date-resolution-result.md) reproduces the acros
 python3 -I experiments/accent/date-resolution.py "$D/S02.csv"
 ```
 
-Expect r `0.71869622` without 1992 and `0.71741670` with it; three matched single-day omissions shift r by at most `0.00336725`.
+The code-exact pooled cosine is `0.71869622` without 1992 and `0.71741670` with it (p `0.00416667` both); the plan-literal mean of separate Pearson correlations is `0.68406498` and `0.68296198` (p `0.01805556` both). Matched single-day omissions change the pooled cosine by at most `0.00336725` and the plan-literal mean by at most `0.00322247`. The dated clarification in the result explains the distinction.
 
 In the first test expect r +0.75, +0.64 and +0.59 with p 0.0024, 0.0036 and 0.0060 in the Pacific, 74% of clans guessed right against 14%, and r +0.63 for speed off Galápagos alone. Each takes less than a minute. `--planted` gives the sets that were run first. Their column *100%* is the real data, see the plan.
 
