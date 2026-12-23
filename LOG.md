@@ -1504,8 +1504,8 @@ The [W01 advance-warning sensitivity](theories/failed/advance-warning.md) by @Gr
 
 20 December 2026 · [@DenisSergeevitch](https://github.com/DenisSergeevitch) · Initial import, before public PRs. These are selected analyses of previously published materials. The named source teams collected the data. The reanalysis and any errors in it are ours.
 
-| Date | ID | Question and record | Owner | PR | Observation and comparison | Decision | Sources |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| ID | Question and record | Observation and comparison | Decision | Sources |
+| --- | --- | --- | --- | --- |
 | 2026-12-23 | [T-1958 · Within-coda octave-like recurrence versus a persistent boundary](theories/failed/ipi-octave-recurrence.md) | @SeiOkami | [#1958](https://github.com/DenisSergeevitch/whales2human/pull/1958) | Do three consecutive S19A per-click IPIs return to the prior octave-like level more often than they persist as an adjacent boundary? | 34/142 qualifying windows return, 108/142 persist; equal-Date return 15.64% vs 33.33% value-preserving order expectation and 50% persistent-rival threshold; 11 dates, 89 codas. | Retire this within-coda recurrence claim on reused S19A estimates. Numbered IPI order is undocumented; no physical pulse or source-switch inference. Seek click-order-verified new audio. | [S19A](SOURCES.md#s19a-retagged-deployment) |
 | W01 | [Can we hear the ending coming?](discoveries/closing.md) | Pacific matched sample 123/129 vs 105.17 expected | Transferred as a timing forecast. [Birth count qualification](theories/failed/overlap-audit.md#where-the-same-ending-counted-twice) | S01–S05 |
 | W02 | [Does the caller stay down?](discoveries/dive.md) | 42/45 vs 26.24 within-tag expectation, prior motion 43/45 | Caller association only | S01, S06 |
