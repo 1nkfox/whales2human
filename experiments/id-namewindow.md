@@ -56,3 +56,12 @@ done
 python3 -IB experiments/id_namewindow.py ../inputs "$tmp/anchors.csv" "$tmp"
 git diff --exit-code -- experiments/id-namewindow-*.csv
 ```
+
+## What remains below rank four?
+
+The [overlap audit](id-nameoverlap.md) finds that 18 of 19 components
+with balanced marks and both earlier labels permit overlapping rows.
+Among 13 peaks, nine retain such an overlap. The [contiguous scan](id-interleavepool.md)
+retains five of those nine, all alternating and supplied by just two
+label pairs. This measures annotation support after search. It cannot
+establish who called or whether a whale responded.
