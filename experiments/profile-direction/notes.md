@@ -1,6 +1,9 @@
 # Decision record, 23 December 2026
 
-The [plan](plan.md) at dbe6f386d preceded the scores. b35072628 gave
+The [plan](plan.md) preceded the scores. We replayed the six original
+commits on main to separate this work from a different experiment.
+The plan moved from local dbe6f386d to 9c706852f with identical content.
+The first score (local b35072628, now 50e2961ee) gave
 86.50% against 39.46%, falling to 51.48% without 5562. For 5562 as A
 on 11 February, 244 of 253 possible contrasts switched candidates under at
 least one deletion. Formatting and literal dictionary cleanups gave identical JSON.
