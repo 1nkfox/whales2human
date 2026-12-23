@@ -4,7 +4,9 @@
 
 **So what they share is not a matter of close company.** It covers at least 3 km around one recorder. That fits one big group spread out over kilometres, or water and prey that all of them meet. It does not fit whales that match only their nearest neighbour.
 
-**A whale's clicks therefore tell about whales far away too.** Sperm whales can hear each other over such distances, so this does not rule out contact. It shows none either.
+**It does not reach the next station, 97 km away or more.** In a second frozen test whales of the same half day are alike in pace at one station (+0.31, +0.22 to +0.43) and not between two (+0.02, -0.07 to +0.12). So the season, the moon or the weather of the whole coast is not the main cause. Between 5 and 97 km we know nothing.
+
+**A whale's clicks therefore tell about whales some kilometres away too.** Sperm whales can hear each other over such distances, so this does not rule out contact. It shows none either.
 
 Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/moves-together/reach-plan.md) frozen in 46ad075bb before any likeness was sorted by distance in the two test seasons. The seasons had been used before for other questions. No second person has checked it.
 
@@ -37,6 +39,20 @@ A seafloor lander tells the direction and the distance of every whale. We took t
 - **Only whales in one direction?** No. Far pairs 60 degrees apart or more give +0.99 (+0.35 to +1.67) and +0.32 (+0.13 to +0.66).
 - **The last point disagrees with our [test at Hatteras and Virginia Canyons](https://github.com/DenisSergeevitch/whales2human/pull/2135).** There whales 60 degrees away, up to 45 minutes earlier, added nothing to a forecast. Those landers give no distances and stand in shallow water, where whales pass on one side.
 
+## How far at most? The next station
+
+[Second plan](../experiments/moves-together/wide-plan.md), frozen in d15af84c3 before whales of two stations were compared in the two test seasons. Seven stations off the coast recorded at the same time, 97 km apart or more. We took the click pace of two whales from different recordings, at most 12 hours apart. Each pace is counted from the mean of its own recorder.
+
+| 95% intervals, 2017-2018 and 2019-2020 | Same station | Another station | Difference |
+| --- | --- | --- | --- |
+| **As planned** | +0.31 (+0.22 to +0.43) | +0.02 (-0.07 to +0.12) | **+0.28 (+0.18 to +0.42), held** |
+| Only whales that have both kinds of partner | +0.25 (+0.15 to +0.44) | +0.05 (-0.06 to +0.16) | +0.20 (+0.09 to +0.38) |
+| Without Blake Escarpment | +0.46 (+0.35 to +0.60) | +0.03 (-0.14 to +0.20) | +0.43 (+0.24 to +0.64) |
+
+Only the first row was planned. The difference stands in each season and without any one station ([test](../experiments/moves-together/wide-test.txt), [checks](../experiments/moves-together/wide-after.txt)).
+
+**A weak common part of the whole coast is not excluded.** We planted one that changes every 12 hours. If it carried 30% of the spread in pace, the interval of another station would lie above 0 in 68% of runs, and at 10% in only 10%.
+
 ## Depth, for the record
 
 Depth was left out, because it is measured together with distance. But we checked whether the [shared depth](shared-depth.md) could be an error that goes with the place. We replaced both whales of a pair by whales of other days [at the same places](../experiments/moves-together/place.txt), same range and same bearing.
@@ -52,7 +68,7 @@ The place does not explain the shared depth in two seasons. In 2019-2020 nothing
 ## What it does not show
 
 - **Other sites.** Nearly all pairs come from Blake Escarpment, 850 to 900 m deep.
-- **How far it goes.** Beyond 5 km there are few pairs and rough distances.
+- **Where it ends.** Beyond 5 km there are few pairs and rough distances, and the next station is 97 km away. For course only the first test was made.
 - **Very close companions.** Whales less than 15 degrees apart are left out.
 - **Why.** One group and one patch of prey look the same here.
 
