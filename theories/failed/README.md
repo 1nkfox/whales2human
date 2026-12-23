@@ -151,6 +151,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Entrance timing](entry-half.md) | 0.077 ms gain missed 1 ms and lost to rotation. | Check arrival order on new tags. |
 | [T02 · First or continuing click](entry-context.md) | Absolute change averaged 21.97 vs 24.72 ms. | Measure pace before localized arrivals. |
 | [T02 · Recovery by click four](gap-payback.md) | Full correction raised error by 24.39 ms after entry. | Match prior beat and delay on new localized pairs. |
+| [T02 · Recovery by click five](fifth-clock.md) | Entry error rose from 8.816 to 10.837 ms. | Verify adjacent intervals independently on two receivers. |
 | [T02 · First-click spectrum selects a past ending](audible-returns.md) | Both dated gains over recency depend on one day and lose to the middle call. | Compare level and background, remove overlaps and audit who can disagree. |
 | [T02 · Second click after an entrance](second-click-delay.md) | Adding 10 ms hurt 61 of 100 forecasts. It lost 0.44 ms against a 0.34 ms gain in matched controls. | Match elapsed time and check whether the beat was already due. |
 | [T02 · Start order at click four](onset-order.md) | Shortening the later starter's gap and lengthening the earlier one's raised error from 37.21 to 39.01 ms in 137 forecasts. | [Opening classes](../../experiments/onset-order/shape.md) helped for ≥20% drops on S01 only. Test new localized pairs. |
