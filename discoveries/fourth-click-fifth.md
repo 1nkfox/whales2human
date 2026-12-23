@@ -58,7 +58,7 @@ Added 23 December 2026. The unchanged rule on the 33 Haifa sheets of [S62R](../S
 **By the planned rule this HOLDS, and we do not count it as a confirmation.** The odds ratio is 14.7, the 95% interval starts at 1.5, and the ratio is 7.8 without the most helpful recording. Two things found after the score take most of that away:
 
 - **It hangs on one mark.** In CETI23-225:40 the fifth click comes 10 ms after the fourth, which looks like one click marked twice. Without that call the ratio is 8.4 and the interval reaches zero.
-- **All of the contrast is in mild openings**, where only four calls reach seven. For sharp openings, which the rule was made for, both groups mostly go on. Seven of nine against 2 of 20 would be rare by chance (exact p .0007), but that p treats calls as independent, and the nine come from four recordings.
+- **Nearly all of the contrast is in mild openings** (12.3 by themselves), where only four calls reach seven. For sharp openings, which the rule was made for, both groups mostly go on. Seven of nine against 2 of 20 would be rare by chance (exact p .0007), but that p treats calls as independent, and the nine come from four recordings.
 
 **Why the sharp calls differ is open.** Only 2 of the 9 sharp sevens here have a quick fifth click, against 10 of 12 on the other Caribbean dates. They may be another kind of call or other whales, or two calls written in one row: the [audio check](../theories/current/remote-sevens.md) could not tell one voice from two in 7 of these 9.
 
