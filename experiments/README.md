@@ -17,7 +17,7 @@ See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay
 
 ## ADEON 375–512 kHz dominant IPI, track counts, and site differences
 
-[ADEON wideband IPI report](../theories/current/adeon-wideband-ipi.md) ·
+[T-2222 ADEON wideband IPI report](../theories/current/adeon-wideband-ipi.md) ·
 [plan frozen before blind extraction](adeon-wideband-ipi-plan.md). Replays all
 frozen primary tables, sensitivity checks (`S1–S7`), the independent companion
 parity check, and core post-hoc sensitivity tables offline in pure Python 3.12 stdlib
