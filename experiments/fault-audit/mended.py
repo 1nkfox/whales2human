@@ -1,8 +1,9 @@
 """Run a program of this repository with the sensor faults of #1927 taken out of the S06 depth.
+The rule for a fault is that of its commit e8e3a6c6, experiments/pressure-faults/faults.py.
 
   python3 mended.py run PROGRAM [arguments]       run it once, depth mended
   python3 mended.py compare PROGRAM [arguments]   run it raw and mended, print the lines that differ
-  python3 mended.py table INPUTS [part of a name] compare every command of commands.csv again
+  python3 mended.py table INPUTS [part of a name] compare the tested commands of commands.csv again, each on its own
 
 Start it in the root of the repository. Only scipy.io.loadmat is changed, and only `p` of the `prh` files."""
 import csv, difflib, os, re, runpy, subprocess, sys, tempfile
@@ -43,7 +44,8 @@ def mend(p, fs):
     return p
 
 
-def patch():
+def patch(change=True):
+    """Let loadmat mend `p`. If MENDED_LOG names a file, note every S06 file opened there, with 1 if it holds a fault."""
     import numpy as np
     import scipy.io
     real = scipy.io.loadmat
@@ -52,7 +54,12 @@ def patch():
         found = real(file, *args, **options)
         if "p" in found and "prh" in Path(str(getattr(file, "name", file))).name:
             fs = found["fs"] if "fs" in found else real(file, variable_names=["fs"])["fs"]
-            found["p"] = mend(np.ravel(found["p"]), float(np.ravel(fs)[0])).reshape(np.shape(found["p"]))
+            new = mend(np.ravel(found["p"]), float(np.ravel(fs)[0])).reshape(np.shape(found["p"]))
+            if os.environ.get("MENDED_LOG"):
+                with open(os.environ["MENDED_LOG"], "a") as log:
+                    print(Path(str(getattr(file, "name", file))).name, int(not np.array_equal(new, found["p"])), file=log)
+            if change:
+                found["p"] = new
         return found
     scipy.io.loadmat = scipy.io.matlab.loadmat = loadmat
 
@@ -73,7 +80,8 @@ def compare(command):
 
 
 def table(inputs, part=""):
-    rows = [r for r in csv.DictReader(open(HERE.with_name("commands.csv"))) if r["result"] in ("same", "differs") and part in r["program"]]
+    """Commands that read the output of another one (column `first`) are left to audit.py, which runs them in their order."""
+    rows = [r for r in csv.DictReader(open(HERE.with_name("commands.csv"))) if r["result"] in ("same", "differs") and not r["first"] and part in r["program"]]
 
     def one(r):
         try:
@@ -95,8 +103,8 @@ def table(inputs, part=""):
 if __name__ == "__main__":
     mode, rest = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if mode in ("raw", "run") and rest:
-        if mode == "run":
-            patch()
+        if mode == "run" or os.environ.get("MENDED_LOG"):
+            patch(mode == "run")
         sys.argv = rest
         sys.path.insert(0, str(Path(rest[0]).resolve().parent))
         runpy.run_path(rest[0], run_name="__main__")

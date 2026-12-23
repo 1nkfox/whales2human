@@ -39,6 +39,10 @@ I report every program whose output differs, also when only the last digit moves
 
 Of the tested programs at most one in five gives another output, and the verdict changes in at most two studies besides dive-depth. If more change, the guess failed, and it is reported so.
 
+## Second round, added on 24 December 2026
+
+The first round ran every command alone. After a [review by @egbred](https://github.com/DenisSergeevitch/whales2human/pull/2032#issuecomment-8005301941) every block runs in its own order, with one output folder for the block and with its `<`, `>`, `>>`, `|` and `tee`. The rules above stay. One is new: a command also counts as tested if it reads the output of an earlier command of its block that opened a file with a fault. This note was written while the second round ran, and I had seen its first results.
+
 ## Not covered
 
 Programs that need inputs I lack, such as sound. Programs that read depth from a table made earlier from S06: such tables stay as they are, and I list the ones I meet. Other tag collections. Slow drift, skipped seconds and small steps, which the list does not hold. Same output does not show that a study is right.

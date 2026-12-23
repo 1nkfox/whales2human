@@ -44543,6 +44543,8 @@ Runs a program twice, with S06 depth as recorded and with the sensor faults mend
 python3 -I experiments/fault-audit/mended.py compare experiments/dive_depth_check.py "$D"
 python3 -I experiments/fault-audit/mended.py compare experiments/same-depth/same_depth.py "$D/S06"
 python3 -I experiments/fault-audit/mended.py table "$D" dive_depth
+python3 -I experiments/fault-audit/audit.py run "$D" WORK experiments/incoming
+python3 -I experiments/fault-audit/audit.py table WORK
 ```
 
-Expect a gain of −74.220200 against +44.236636, and p 0.1562 against 0.4844.
+Expect a gain of −74.220200 against +44.236636, and p 0.1562 against 0.4844. `audit.py` is the audit itself: it runs the published commands block by block in a copy of the repository in `WORK` and compares them with the table.
