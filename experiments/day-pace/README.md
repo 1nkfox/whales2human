@@ -1,6 +1,6 @@
 # Pace of hunting whales, by day and from hunt to hunt
 
-[Plan 1](plan.md), exploratory, scored · [Plan 2](plan-confirm.md), on unused pairs, not scored yet
+[Result](../../theories/current/day-pace.md) · [Plan 1](plan.md), exploratory · [Plan 2](plan-confirm.md), on unused pairs, public before the score
 
 Python 3.11 or newer with NumPy. Keep these files of [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) outside the repository. No licence is stated, so no click rows are published here. The programs check the first two by SHA-256.
 
@@ -17,6 +17,10 @@ python3 -I $E/after.py clall.txt ListOfTagsUsed.txt sizes.xlsx                  
 python3 -I $E/confirm.py clall.txt ListOfTagsUsed.txt --old                      # confirm-old.txt, opened pairs against strangers
 python3 -I $E/confirm.py clall.txt ListOfTagsUsed.txt --planted                  # confirm-planted.txt
 python3 -I $E/confirm.py clall.txt ListOfTagsUsed.txt --rehearse                 # strangers in place of the companions
+python3 -I $E/confirm.py clall.txt ListOfTagsUsed.txt --score                    # confirm-output.txt, the vote
+python3 -I $E/confirm_after.py clall.txt ListOfTagsUsed.txt                      # confirm-after.txt, the shared depth, not planned
 ```
 
-`confirm.py --score` opens the new pairs.
+Expect r +0.37, p .0298 from the vote and +0.23, p .16 with the depth of each hunt held. Each run takes ten seconds to a minute.
+
+[recount/](recount/) is the work of a second agent that saw only [METHOD.md](recount/METHOD.md). Put `clall.txt` and `ListOfTagsUsed.txt` beside its programs and run `recount.py parse`, `recount.py run`, then `extra.py`, `extra2.py`, `extra3.py` and `shared.py`. [output.txt](recount/output.txt) holds all of them.
