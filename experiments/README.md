@@ -36383,6 +36383,20 @@ python3 -I experiments/last_buzz_review.py "$D"         # post hoc checks after 
 Expect `dev`: 3,685 complete buzzes, 243 last, gain +0.002831, 16 of 20 whales. Expect `test`: 231 complete of 336 rows, 19 dives, 10 tags, 19 last buzzes, log loss 0.741226 vs 0.779567, gain −0.038341, bootstrap −0.147312 to +0.022953, 6 of 10 tags, `VERDICT: failed`. The recount uses Newton steps instead of BFGS. It prints a gain of −0.038381 with the same tag signs and the same verdict. The small difference comes from optimizer tolerance. After review, the recount also prints the post hoc results. Without U006 it gives +0.014333 (+0.003277 to +0.026858, 6/9). The event-weighted gain is +0.004028. It then lists the excluded tags U002 (63 buzzes), U003 (19) and U007 (23).
 Post hoc, after the second review, `last_buzz_review.py` reuses the frozen reader and models. Expect: DSWP last buzz longer, faster or deeper than the median of the dive's other buzzes in 160, 77 and 28 of 243 dives (159 longer on the complete rows); 177 of 243 last buzzes with direction code −1 (rising), and 30 of 243 with a code above the others' median, the source of the plan's mistaken "88 %"; 27 of 243 DSWP dives with missing buzz orders (32 missing, 3 not starting at 1) and none in CETI 2024; U006|V009 and U011|V022 as the tested dives without `depth_max_dive_m`, with pauses of 2.23 s and 8.09 s after their last buzz; without those two dives a gain of +0.014671 (+0.003827 to +0.027025, 6/9); and, at the exact optimum of the frozen objective, 0.741159 vs 0.779541, gain −0.038381. The frozen scorer's BFGS stops slightly short of that optimum, so its printed six decimals are not all exact.
 
+## A buzz and the caller's next buzz
+[Result](../theories/current/next-buzz.md) · [Plan](next-buzz-plan.md) · [Development choice](next-buzz-dev.md) · [Output](next-buzz-results.md). Place `buzz_events.csv` (from `data/dswp/`) and `buzz_features.csv` (from `data/ceti2024/`) of the [Zaffina et al. release 8ae26d8](../SOURCES.md#s590z-dominica-feeding-buzzes) in an external directory `D`. The scripts check the SHA-256 digests. Tested with Python 3, NumPy and pandas.
+```sh
+python3 -I experiments/next_buzz_defcheck.py "$D"      # definition check for time_to_next_buzz_s (does not discriminate, see I5)
+python3 -I experiments/next_buzz.py "$D" dev           # DSWP leave-one-whale-out, picks the cue
+python3 -I experiments/next_buzz.py "$D" test          # frozen verdict on CETI 2024
+python3 -I experiments/next_buzz.py "$D" posthoc       # post hoc attempts to break it
+python3 -I experiments/next_buzz_recount.py "$D"       # separately written recount
+python3 -I experiments/next_buzz_review.py "$D"        # post hoc checks after the blind review
+python3 -I experiments/next_buzz_recount.py "$D" review  # recount plus dev selection and counterexample tags
+python3 -I experiments/next_buzz_indep.py "$D"        # post hoc checks after the independent review
+```
+Expect DSWP 3,253 scored buzz ends on 20 whales; dev selects `rate` (+0.010155, 12/20). CETI: 212 buzz ends on 9 tags, MSLE 0.600472 → 0.561932, gain +0.038540, tag bootstrap +0.020901 to +0.063400, 9/9 tags, permutation p 0.0010, `VERDICT: held`. The recount prints the same gain and per-tag values. Post hoc, the three tags without movement data lose under an acoustic-only rival (−0.024301, 1/3); with all 12 tags that rival gives +0.021840 (−0.004421 to +0.054994). `next_buzz_indep.py` expects 13 CETI tags, 10 with movement data (U006 has one buzz), 312 rows with a next buzz, 100 without movement data; waits median 91.0 s, mean 124.7 s; within-dive cyclic rotation p 0.0005; next buzz's rate −0.001109 (5/9); own rate beyond the previous buzz's rate +0.034813 (9/9); end-to-start reading +0.032809 (target only) and +0.032262 (rebuilt), both 9/9.
+
 ## Unanswered codas
 [Result](../theories/failed/unanswered.md) · [Frozen plan](unanswered-plan.md). The input is the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table, kept outside the checkout as `$R`. Both scripts check its SHA-256. Tested with Python 3.13 and NumPy 2.4. The second scorer needs no packages.
 ```sh
@@ -44285,6 +44299,39 @@ python3 -I experiments/form_profile_transfer_check.py --input "$F" > "$D/form-pr
 ```
 
 Expected: 22,793 retained rows; 76 target cells/dates in 9 areas; delta `+1.378443` nats/coda (date-bootstrap 95% `1.196097` to `1.567013`); 72/76 dates favor same-clan cross-area profiles. The independent output should match these values and independently reconstruct the delta from weighted per-form contributions.
+
+## No reply within 3 s and the listener's turn
+
+[Plan](unanswered-turn/plan.md) · [scorer](unanswered_turn.py) · [separate recount and post hoc checks](unanswered_turn_check.py) · [reply latency, post hoc](unanswered_turn_latency.py) · [result](../theories/failed/unanswered-turn.md) · [expected output](unanswered-turn/output.txt) · [recount output](unanswered-turn/check-output.txt) · [latency output](unanswered-turn/latency-output.txt).
+
+Needs the [S19A](../SOURCES.md#s19a-retagged-deployment) table and the [S06](../SOURCES.md#s06-depth-and-posture) v2 prh10 files of 119a/b, 078a/c, 090a/b and 091a/b; all three scripts check every file against [inputs.sha256](inputs.sha256). Python 3.13, numpy, scipy, pandas.
+
+```sh
+python3 -I experiments/unanswered_turn.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+python3 -I experiments/unanswered_turn_check.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+python3 -I experiments/unanswered_turn_latency.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Measured run times: about 2 s for the scorer, 35 s for the recount, which also reruns every sensitivity, and 20 s for the latency script. Expect 497 wearer codas, 74 used (36 unanswered) in 9 episodes, `F +2.12 deg [-2.72, +10.13]`, `D +4.93`, held-out error rising on every date (575.3 -> 586.1, 608.6 -> 729.1 and the extrapolated 2015-03-31), criteria all `False` and `VERDICT: NOT SUPPORTED`. The recount prints the same counts, `F` and verdict; its bootstrap interval (−2.70 to +9.84) differs by resampling only. `POST HOC` sections were added after the result, sections 0 and 7–12 after the pre-publication review, and the latency script (POST HOC 13) after the independent review. Expect a leak-free rival at `F +2.12 CI [-2.82, +9.90]` and a pre-coda rival at `F -4.82 CI [-9.19, +1.73]`. The latency script prints 16 answers that began during the wearer's coda and 16 at 2–3 s; of the 36 unanswered codas, 18 had a reply within 10 s (9 at 3–4 s) and 16 none within 30 s. Its descriptive `F` with no reply within 10 s or 30 s, +7.09 and +9.61, uses information after the prediction time.
+
+## W01 against a missed click
+
+[Plan](w01-missed-click-plan.md) · [scorer](w01_missed_click.py) · [separate recount](w01_missed_click_recount.py) · [checks after the second review](w01_missed_click_review.py) · [result](w01-missed-click-results.md).
+
+Uses the unchanged [S02](../SOURCES.md#s02-pacific-codas) CSV (checksum checked by every script), and optionally [S03](../SOURCES.md#s03-galapagos-codas) and [S01](../SOURCES.md#s01-dominica-dialogues) for description. The scorer and the review checks import `closing.py` and use the standard library; the recount uses pandas and NumPy and shares no code with them.
+
+```sh
+python3 -I experiments/w01_missed_click.py --pacific "$D/S02/pacific_coda_data.csv" --galapagos "$D/S03/codasp.galapagos.20260423.csv" --dominica "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/w01_missed_click.py --pacific "$D/S02/pacific_coda_data.csv" --sensitivity --posthoc
+python3 -I experiments/w01_missed_click_review.py --pacific "$D/S02/pacific_coda_data.csv" > experiments/w01-missed-click-review-output.txt
+python3 -I experiments/w01_missed_click_recount.py "$D/S02/pacific_coda_data.csv" > experiments/w01-missed-click-recount-output.txt
+```
+
+`--sensitivity` and `--posthoc` were added after the frozen verdict (the second after a blind review); `w01_missed_click_review.py` after a second independent review. Post hoc expected output: planted control 95 triggers from 176 omissions, flag 38/61 with a click after and 11/34 at the last gap; lattice means −0.164 and +0.148; leave-one-date-out lowest 0.0858 without 2013-02-11 (printed as 0.62 of the all-dates full; like for like it is 1.02); forecasts ending on the trigger 82/129 matched, 8.17 of 17.83.
+
+The [review checks](w01-missed-click-review-output.txt) print: 12 of 73 forecasts with one or two clicks left snap back, none also sums; real `T/(B+N)` median 0.49 (2 of 90 within 0.8 to 1.2); omissions planted ahead of a real trigger 121, flag 36, looser 57, `T/B` ≥ 1.6 121, median `N/B` 1.60 and `T/(B+N)` 0.95; at a last-gap trigger 50, flag 1, cut 50; the flag removes none of the 53 matched forecasts in PALI GAL 2013 and SH JPN_Og 2007–08 (17.17 of 17.83), and its ten removed forecasts carry 0.67; leave-one-date-out like for like lowest 1.02 without 2013-02-11. The [recount](w01-missed-click-recount-output.txt) prints the same counts with its own intervals and the full three-way verdict.
+
+Expect, for S02, 285 forecasts with 56 missed-click consistent (54 of the 195 ending at the trigger click, 0 of 73 with one or two clicks left), full matched 123/129 vs 105.17, kept 113/119 vs 95.83, advantage per case 0.1382 then 0.1443, date bootstrap of kept `sum(O-E)` [4.00, 36.33] on 25 dates, and `RIVAL DOES NOT ACCOUNT FOR THE ADVANTAGE`. The recount prints the same counts with its own bootstrap, [3.33, 37.67].
 
 ## Turning after one's own coda
 
