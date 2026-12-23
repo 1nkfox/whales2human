@@ -43668,7 +43668,7 @@ null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 
 ## T-2063 · Dive-phase and depth selection at exposure onset
 
-[Report](../theories/failed/onset-selection.md) · [Frozen plan](onset-selection-plan.md). Reuse the staged, hash-checked CC0 S23 CSV. Set `S23` to the pinned source path. The scorer prints counts, tag ranks, tests and intervals; the independent checker reconstructs them in a separate implementation and compares them with the saved scorer JSON.
+[Report](../theories/current/onset-selection.md) · [Frozen plan](onset-selection-plan.md). Reuse the staged, hash-checked CC0 S23 CSV. Set `S23` to the pinned source path. The scorer prints counts, tag ranks, tests and intervals; the independent checker reconstructs them in a separate implementation and compares them with the saved scorer JSON.
 
 ```sh
 python -I experiments/onset_selection.py --input "$S23" --details > score.json
