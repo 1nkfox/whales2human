@@ -118,3 +118,31 @@ admissible strings have the same score before rating a negative result.
 All 27 launch sheets include four sw140a as well as sw140b on May 20.
 Both tags on that date are included per the 27-sheet rule. Trailing
 NaN fields count as missing. Internal missing values break the string.
+
+## After primary scores · What is left free?
+
+Only one S19A piece can change its XYZX count. S05 has 96 hits
+against 94.94 expected. Neither supports a strong cycle claim.
+Check what other end matches the same margins can resolve. Separate
+XYYX with Y different from X (return after a run of two), XXXX
+(persistence), and total X..X (any middle symbols). Use the identical
+pieces, histogram and weights with each hit definition separately.
+Compare both tails and show power under the original illustrative tilt.
+These descriptive checks cannot rescue XYZX. A run effect cannot
+establish combination meaning.
+
+Try the same primary and three diagnostics in two much larger catalogues.
+This is a test of **catalogue order only**. Neither the
+[S02 dictionary](https://osf.io/download/2jhd4/) nor the
+[S782M dictionary](https://osf.io/download/tnj3z/) guarantees clock
+order. We know the row counts, sorting issues and duplicate block.
+Use S02 v2 and S782M analyzed codas pinned in SOURCES. Drop year-only
+dates. Group by date, loc, grpvar (S02) or file (S782M) and all
+characters before the numeric suffix of coda_number or codanum.
+Require unique integer suffixes in group. Sort numerically and break
+at any missing number. Use first nclicks−1 ICI fields, break strings
+at invalid entries. Drop S782M file 18 (a duplicated block) and
+repeat omitting file 22 too. Repeat on groups already increasing in
+input row order. Keep the two catalogues separate. Report deletion
+by date, also omit each S02 clan including unclassified (drop whole
+groups containing that clan). No cross-population inference.
