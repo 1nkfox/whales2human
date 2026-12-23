@@ -23,3 +23,46 @@ pauses up to 180 min (10 left out), 41 tags: neighbours +0.073, random order -0.
 pauses up to 120 min (16 left out), 40 tags: neighbours +0.080, random order -0.159, p 0.0002
 pauses up to 90 min (26 left out), 38 tags: neighbours +0.076, random order -0.153, p 0.0004
 pauses up to 60 min (32 left out), 38 tags: neighbours +0.079, random order -0.154, p 0.0002
+
+silent_dives.py:
+sw14_119b
+   41 min,  680 m,  3473 clicks listed, 4.7 turns up or down in ten minutes, pitch near the bottom varies by 23 degrees
+   57 min,  937 m,     0 clicks listed, 4.0 turns up or down in ten minutes, pitch near the bottom varies by 27 degrees
+   61 min,  871 m,     0 clicks listed, 5.1 turns up or down in ten minutes, pitch near the bottom varies by 23 degrees
+   57 min,  872 m,  5286 clicks listed, 4.4 turns up or down in ten minutes, pitch near the bottom varies by 28 degrees
+   53 min,  787 m,  5158 clicks listed, 4.3 turns up or down in ten minutes, pitch near the bottom varies by 26 degrees
+sw15_078c
+   49 min,  942 m,  4285 clicks listed, 4.3 turns up or down in ten minutes, pitch near the bottom varies by 28 degrees
+   48 min,  796 m,  4447 clicks listed, 8.9 turns up or down in ten minutes, pitch near the bottom varies by 39 degrees
+   44 min,  622 m,  3954 clicks listed, 7.6 turns up or down in ten minutes, pitch near the bottom varies by 19 degrees
+   46 min,  835 m,  4014 clicks listed, 5.8 turns up or down in ten minutes, pitch near the bottom varies by 22 degrees
+   45 min,  883 m,  3641 clicks listed, 5.1 turns up or down in ten minutes, pitch near the bottom varies by 32 degrees
+   41 min,  843 m,     0 clicks listed, 3.7 turns up or down in ten minutes, pitch near the bottom varies by 26 degrees
+   41 min,  734 m,  3419 clicks listed, 3.6 turns up or down in ten minutes, pitch near the bottom varies by 28 degrees
+
+without.py experiments/hunt-together/hunt_together.py:
+  side by side      all minutes              +0.371, chance -0.002, p 0.0002
+  side by side      away from shared clicks  +0.293, chance +0.000, p 0.0010
+  5 to 54 km apart  all minutes              -0.062, chance +0.000, p 0.8514
+  5 to 54 km apart  away from shared clicks  -0.085, chance +0.000, p 0.9154
+    sw15_061: +0.64 (+0.51)
+    sw15_078: -0.37 (-0.37)
+    sw15_090: +0.79 (+0.72)
+    sw15_091: +0.34 (+0.09)
+    sw18_140: +0.29 (-0.01)
+    sw21_215: +0.27 (+0.34)
+    sw02_254: +0.45 (+0.45), +0.63 (+0.59), +0.74 (+0.73)
+    sw19_241: +0.41 (+0.48)
+    sw17_182: -0.13 (-0.17)
+    sw17_186: +0.01 (-0.00)
+
+without.py experiments/first-click-cue/first_click_cue.py:
+  all               at 2 m/s: already gone in 12 of 33 (36%, dates resampled at least 20%)  -> it may be
+  all               at 3 m/s: already gone in 10 of 33 (30%, dates resampled at least 14%)
+  on both lists     at 2 m/s: already gone in 8 of 12 (67%, dates resampled at least 38%)
+  on both lists     at 3 m/s: already gone in 7 of 12 (58%, dates resampled at least 35%)
+  on one list only  at 2 m/s: already gone in 4 of 21 (19%, dates resampled at least 10%)
+  on one list only  at 3 m/s: already gone in 3 of 21 (14%, dates resampled at least 4%)
+  one whale's day moved by 20 to 90 min: 15 joint starts instead of 33 (as many in 0 of 199), already gone in 17% (as often in 8 of 199)
+  second whale's depth at its first click: median 213 m; delay: median 152 s
+  the 21 that could have heard it first left at the earliest within 1 min 5, 1 to 3 min 7, later 9

@@ -29,9 +29,21 @@ Many tests here read dives from the click table [S429C](../../SOURCES.md#s429c-c
 - **The 480 s rule finds the end of a dive.** 119 of 119 means at least 97.5% of gaps like these (one-sided 95%). Counted by tag, 21 of 21, it is at least 87%.
 - **The 120 s rule breaks four dives in two here.** Three of the four gaps begin at 730 to 790 m. This agrees with #2347 on its Dominica gaps. Four gaps are too few for a rate.
 - **A gap is not the length of a rest.** It holds the last ascent and the first descent, about nine minutes together, and they vary by several minutes.
-- **A gap is not proof of silence.** We cannot tell whether the whale was silent in the three dives or the list lacks its clicks. A test that measures pauses would count such a dive as rest.
-- **Our own merged pause result holds.** [T-1376](../../theories/current/dive-memory.md) says that neighbouring pauses are alike. It does not use the two tags above, but it has pauses of up to 14 hours, where dives may be missing. Without the 10 pauses over three hours, or the 32 over one hour, it stays (p ≤ .0004 at every limit, [long_pauses.py](long_pauses.py)).
+- **A gap is not proof of silence.** In the three dives the whales rose, sank and tilted near the bottom as in their other dives of the day ([silent_dives.py](silent_dives.py)). That looks like hunting, and a hunting sperm whale clicks. So the list probably lacks their clicks. We have no sound to prove it.
+
 - **The speed limit of #2347 is safe here.** No whale climbed or sank faster than 2.2 m/s over a minute. That page allows 4.
+
+## What it does to our merged results
+
+The dives are missing for `sw14_119b` (9,653 to 17,300 s on its tag) and `sw15_078c` (27,720 to 30,156 s). A test that takes silence for rest has an error there.
+
+| Result | As merged | Without these tags or pauses |
+| --- | --- | --- |
+| [T-1351](../../theories/current/hunt-together.md), companions hunt in the same minutes | +.386, p .0002 | +.371, p .0002 |
+| [T-1362](../../theories/current/first-click-cue.md), second whale already gone before the first one clicks | 14 of 38 | 12 of 33 |
+| [T-1376](../../theories/current/dive-memory.md), neighbouring pauses alike | p .0002 | p ≤ .0004 without pauses over 1, 1.5, 2 or 3 hours |
+
+T-1376 and T-1387 do not use the two tags. T-1376 has pauses of up to 14 hours, though, where dives may be missing too. **Not rerun:** [T-1328](../../theories/current/silence-or-schedule.md), whose second file we do not hold, and T-1577 and T-1667, which use `sw14_119b`.
 
 ## How sure
 
@@ -49,6 +61,9 @@ Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas. `clall.txt` and 24 prh files 
 python experiments/click-gaps/click_gaps.py "$D/clall.txt" "$D/S06"   # 119 of 119, 0 of 4, 122 of 122
 python experiments/click-gaps/recount.py "$D/clall.txt" "$D/S06"
 python experiments/click-gaps/long_pauses.py "$D/clall.txt"           # T-1376 without long pauses
+python experiments/click-gaps/silent_dives.py "$D/clall.txt" "$D/S06"
+python experiments/click-gaps/without.py experiments/hunt-together/hunt_together.py "$D/clall.txt"      # T-1351
+python experiments/click-gaps/without.py experiments/first-click-cue/first_click_cue.py "$D/clall.txt"  # T-1362
 ```
 
 [Output](output.txt). Credit: Tiago A. Marques and the tag teams (S429C), Jacobs et al. and the Dominica Sperm Whale Project (S06, CC BY 4.0).
