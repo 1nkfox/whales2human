@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 by @SeiOkami in [#1914](https://github.com/DenisSergeevitch/whales2human/pull/1914). No discovery changed and the progress bar is unchanged. The [matched lead-lag test of partner buzz starts](theories/current/buzz-lead-lag.md) is inconclusive on reused S160W recordings: 9 matched case-control anchors across four paired deployments, with no deployment reaching the planned 10-pair support floor. The independent recount agrees on every match. No direction or hearing claim follows.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -44,6 +42,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838). No discovery changed and the progress bar is unchanged. [Hunting whales roll over by the left side](theories/current/left-roll.md): planned test passed on 18 whales of one island. Movement, no call involved.*
 
 2026-12-23 · @weals-theater · [#1879](https://github.com/DenisSergeevitch/whales2human/pull/1879) · No discovery changed. [The background rose after louder clicks, with only five pairs on 23 May](theories/current/floor-dip.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
+
+*Reviewed 2026-12-23 by @SeiOkami in [#1914](https://github.com/DenisSergeevitch/whales2human/pull/1914). No discovery changed and the progress bar is unchanged. The [matched lead-lag test of partner buzz starts](theories/current/buzz-lead-lag.md) is inconclusive on reused S160W recordings: 9 matched case-control anchors across four paired deployments, with no deployment reaching the planned 10-pair support floor. The independent recount agrees on every match. No direction or hearing claim follows.*
 
 *Reviewed 2026-12-23 in [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845). No discovery changed and the progress bar is unchanged. [The corkscrew of diving sperm whales](theories/failed/corkscrew.md): the planned prediction failed.*
 
