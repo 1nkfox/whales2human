@@ -63,3 +63,13 @@ python3 -IB experiments/id_blindpadding.py "$tmp/clips.csv" "$tmp/anchors.csv"
 python3 -IB experiments/id_blindpadding_check.py "$tmp/clips.csv" "$tmp/anchors.csv"
 git diff --exit-code -- experiments/id-blindpadding-*.csv
 ```
+
+## Do the acoustics distinguish two supplied names on the same day?
+
+In the [conditional comparison](id-blindwithin.md), both acoustics
+and count plus duration and margins ordered the supplied groups
+correctly on all six dates. Duration alone missed one date.
+[Matching on rhythm](id-blindduration.md) left at most seven
+disjoint comparisons on three dates, below the four-date minimum.
+We did not score those matches. These data cannot establish an
+acoustic advantage independent of rhythm.
