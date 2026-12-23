@@ -26,7 +26,8 @@ for tag, q in d.groupby("tag"):
         continue
     m = scipy.io.loadmat(key[n], variable_names=["p", "fs"])
     fs = float(np.squeeze(m["fs"]))
-    z = np.nan_to_num(np.ravel(m["p"]))[::int(fs)]
+    z = np.nan_to_num(np.ravel(m["p"]))
+    z = z[(np.arange(int(len(z) / fs)) * fs).astype(int)]  # one value a second, also for tags at 12.5 Hz
     low = np.concatenate([[0], (z > 10).astype(int), [0]])
     a, b = np.flatnonzero(np.diff(low) == 1), np.flatnonzero(np.diff(low) == -1)
     kind, unit = np.zeros(len(z), int), np.zeros(len(z), int)
