@@ -1,8 +1,10 @@
-# T-2357 · Whales that only answer each other would not start codas this close together
+# T-2357 · On the tags of 2014 to 2016 whales start codas too close together to be only answering. Elsewhere this is not confirmed
 
 **A tagged whale and another whale start codas within 0.15 s of each other 2.4 times as often as chance. Planted whales that only answer the codas they hear do so 1.06 times as often (0.80 to 1.34).** None of 1,000 planted worlds reached the real ratio. Answering alone is rejected, also without the largest date.
 
-**So at least part of the link is something else:** a shared moment, another cue than the coda, or anticipation. We cannot say which. Whales may answer each other as well.
+**It did not repeat elsewhere.** A second plan looked for the same excess in three other collections. May 2018 and the remote recordings of 2022–23 are undecided, the birth of 2023 fails the rule ([below](#other-years)). So this may belong to these dates, or to how these tables were made.
+
+**On those tags at least part of the link is something else:** a shared moment, another cue than the coda, or anticipation. We cannot say which. Whales may answer each other as well.
 
 **Our second prediction missed.** We expected that answers in both directions would make [T-865](../current/lead-placebo.md)'s placebo fail clearly. They move it, but less than our limit.
 
@@ -62,6 +64,25 @@ The planted whales keep their own gaps and coda lengths. They answer a heard cod
 
 **How much cannot be an answer?** 41% of all extra starts within a second lie within 0.15 s (31 to 60%, redrawing the dates; after the score). The rest may be answers or not.
 
+## Other years
+
+One whale cannot start two codas 0.15 s apart, so such pairs are two whales even where nobody knows who called. We compared how densely pairs lie within 0.15 s and from 0.15 to 0.5 s ([second plan](../../experiments/answer-or-together/elsewhere-plan.md), pushed in `477386673` before any of these counts, [output](../../experiments/answer-or-together/elsewhere.txt)). 1 means that starts ignore each other.
+
+| Collection | Pairs within 0.15 s / 0.15 to 0.5 s | Density ratio (95%) | By the rule |
+| --- | ---: | ---: | --- |
+| Tags 2014 to 2016, used to set up the measure | 142 / 251 | 1.32 (1.04 to 2.02) | |
+| Tags of May 2018 | 20 / 63 | 0.74 (0.34 to 1.07) | undecided |
+| Remote recordings 2022–23 | 44 / 100 | 1.03 (0.62 to 1.42) | undecided |
+| Birth of July 2023, marked by a program | 289 / 773 | 0.87 (0.74 to 0.99) | does not repeat |
+| *Planted, only answers* | | *0.60 (0.49 to 0.76)* | |
+| *Planted, no link* | | *1.04 (0.81 to 1.29)* | |
+
+**No collection shows the excess.** None clearly looks like answering alone either: every range reaches above 0.74.
+
+After the score: May and the remote recordings together give 0.91 (0.63 to 1.18). 2014 to 2016 lies above them by a factor of 1.44 (1.00 to 2.46), so a real difference is likely but not certain.
+
+**Why they may differ.** Other whales and situations. Or the closest pairs are missed more often: a program separated the voices at the birth, and on a remote recorder two whales are about equally loud. Or the tables of 2014 to 2016 split some codas between two whales. We cannot tell these apart without the sound.
+
 ## What it says about the placebo
 
 We ran T-865's own model on the planted worlds.
@@ -78,7 +99,7 @@ T-865's reading that part of the link needs no hearing is therefore supported he
 
 ## Limits
 
-- **No new recordings.** Nobody has shown this on an independent set. In May 2018 T-1099 counts 4 starts within 0.15 s against 4.8 expected, too few to decide.
+- **Not shown on any independent set,** see [other years](#other-years). All four collections were used before for other questions, and all are from Dominica.
 - **"Something else" is not named.** Sonar clicks, touch, sight and unlisted codas are not in the tables. Annotators may also mark close pairs more readily than others.
 - **No reaction time of a sperm whale is known.** 0.15 s leans on three trained dolphins ([S81D](../../SOURCES.md#s81d-dolphin-response-time)).
 - **The planted whales are simple.** They have no memory of the last round and call evenly. A world with answers and shared busy moments is not "only answers" and was not scored.
@@ -90,8 +111,10 @@ T-865's reading that part of the link needs no hearing is therefore supported he
 - **A second program**, written by a separate agent of the same model from the plan alone, without our code or output ([check](../../experiments/answer-or-together/check.txt)). It finds the same tags, stretches and counts (116, 181 and 192). It works out chance by moving the codas step by step and gets 48.3 for the middle row, because it does not wrap a window round the ends of a stretch. Its ratio is 2.40. Its own planted whales give 1.05 (0.80 to 1.34), none of 1,000 as high. Without 2 March 2015: 2.76 against 1.06 (0.71 to 1.48), none as high. It did not repeat the placebo part, the missed first clicks or the other shortest times, so those rest on one program.
 - **Order of work.** Plan and program were pushed in `1f1b7e1da` before the only planned run. The checks marked as chosen after the score came later.
 
+- **Other years, second count.** Another program by the same agent, with its own readers and screen, gives 1.30, 0.75, 1.00 and 0.87 ([output](../../experiments/answer-or-together/elsewhere-check.txt)). Single counts differ by up to 14 pairs, because it tries more echo lags.
+
 ## Next test
 
-T-1099's stands: a third set of tags whose labels were checked against the sound. If starts within 0.15 s are over-represented there too, listen to the second before them for a common trigger. Do not use the balance of *before* and *after* to decide whether whales answer.
+Listen to the pairs within 0.15 s of 2014 to 2016, blind, beside pairs 0.15 to 0.5 s apart. Are there two whales in both? If yes, look for what differs from May 2018 and the remote recordings. If not, the excess is a matter of labels. Do not use the balance of *before* and *after* to decide whether whales answer.
 
-Data: Assayag, Gero, Paradise and Diamant, [S19A](../../SOURCES.md#s19a-retagged-deployment); Sharma et al., [S01](../../SOURCES.md#s01-dominica-dialogues). Field recordings by the Dominica Sperm Whale Project. Model of the placebo: @YevgeniyMovsesov, [#865](https://github.com/DenisSergeevitch/whales2human/pull/865), after @Takexito, [#737](https://github.com/DenisSergeevitch/whales2human/pull/737).
+Data: Assayag, Gero, Paradise and Diamant, [S19A](../../SOURCES.md#s19a-retagged-deployment); Sharma et al., [S01](../../SOURCES.md#s01-dominica-dialogues); Gubnitsky et al., [S04](../../SOURCES.md#s04-may-recordings) and [S62R](../../SOURCES.md#s62r-remote-codas); Aluma et al., [S05](../../SOURCES.md#s05-birth-encounter). Field recordings by the Dominica Sperm Whale Project. Model of the placebo: @YevgeniyMovsesov, [#865](https://github.com/DenisSergeevitch/whales2human/pull/865), after @Takexito, [#737](https://github.com/DenisSergeevitch/whales2human/pull/737).
