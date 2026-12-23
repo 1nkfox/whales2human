@@ -1,0 +1,24 @@
+# T-1853 follow-up: can omitted third-role marks manufacture adjacency?
+
+2026-12-23 · @SeiOkami with Codex · exploratory correction on reused S19A/S01 encounters. Closest work is [#1853](https://github.com/DenisSergeevitch/whales2human/pull/1853), which keeps only S19A `Whale` 1/2 rows before building streams, then reports an observed contrast after deleting any `Tag+REC` containing raw `Whale>2`. That whole-block check does not report its phase-null sensitivity. This test asks whether drop-and-join across omitted 3+ marks changes the 121/211 ending contrast or its phase reference.
+
+## Frozen sample and clock
+
+Use only the original #1853 S19A roster: early `sw106a, sw114b, sw119a, sw061b, sw078a, sw085a, sw090a`; late `sw091a, sw097a, sw100b, sw103a, sw115b, sw133a, sw134a`. Keep all same-date views in one group and report early and late separately. S19A retagged table SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`; S01 dialogue table SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`. Use S01 only for the existing `sw061b00` subsection crosswalk: unique REC characters 7–9 among S01 `sw061b` rows within `0.0001 s` of S19A `TsTo`. Source terms are as recorded in [SOURCES.md](../../SOURCES.md#s19a-retagged-deployment) and [S01](../../SOURCES.md#s01-dominica-dialogues); no source rows will be published. Every encounter is previously examined; this is not replication.
+
+Within each `Tag+REC+restored subsection`, sort by decimal `TsTo`, then input row number. Split at nonpositive onset steps or gaps over `10 s`. Require 3–41 clicks and finite positive first `nClicks−1` ICIs. Classify the last gap divided by the mean of previous gaps, rounded to 9 decimal places, decimal half-even: `<0.8` short, `>1.25` long, otherwise middle. Invalid calls break the stream. A candidate B,C,D is eligible only if both B and C end at least `0.100 s` before D starts. Overlapping B/C is allowed. Keep the #1853 cross-tag disputed wearer screen: across all same-date tags, same click count and every corresponding ICI differing strictly less than `0.002 s` marks both valid Whale-1 rows disputed; a disputed mark breaks a stream. Preserve all original exclusions and roster rules.
+
+## Four fixed stream treatments
+
+1. **Drop-and-join (baseline):** remove raw Whale 3+ rows before segmentation; surviving valid 1/2 rows may become adjacent, matching #1853 main mode.
+2. **Barrier:** remove 3+ rows but split the stream at each such row; no candidate triple crosses it.
+3. **Retain as other:** retain valid 3+ rows as role 2; invalid 3+ marks remain barriers.
+4. **Whole-block drop:** remove any `Tag+REC` containing a raw Whale 3+ row, matching #1853's `two` sensitivity.
+
+A unit is an eligible consecutive B,C,D triple. For 121 and 211 separately, screen only triples where B and C have different ending classes. In 121, a hit means D matches B; in 211 it means D matches C. Score each order as `(same-role hits − opposite-role hits)/all conflicting triples`; the primary is the smaller of the two order scores. Report per-treatment eligible and conflicting counts, exact B/C/D row locators for changed triples and their hit changes, each order score, and date/REC breakdown. Compare the observed primary with 999 independent within-role cyclic rotations of the ordered ending-class strings, reapplying the conflict screen each draw. Use NumPy `default_rng(1851)` restarted for each panel-treatment, draws in draw/stream/role order, including zero offsets. Report shifts below, equal to and above observed and the central 95% range. The original strong-support criterion is ≥975/999 shifts beaten on both S19A panels, but no treatment can establish independent confirmation.
+
+## Adverse verdict and replay
+
+If the four treatments leave the same decisive triples and phase-null standing, reject the proposed false-adjacency correction for this sample. If adequate barrier/retain cases are absent or the exact-role histories cannot be aligned under the frozen clock, report an evidence gap. A changed result remains exploratory and cannot establish individual identity, a real-time cue, hearing or response.
+
+Future replay command: `python -I experiments/intervening-call/third-role-replay.py "$D/roles.csv" "$D/dialogues.csv"`; independent recount: `python -I experiments/intervening-call/third-role-check.py "$D/roles.csv" "$D/dialogues.csv"`. Both commands must verify the hashes above before reading outcomes and print the denominators, changed triples, date/REC omissions and all four phase-null summaries.
