@@ -44566,3 +44566,16 @@ python3 -B experiments/buzz-next-move/full_fit.py "$D/Supplementary_data.Rdata"
 ```
 
 Expect p .2248 over all four moves. The recount deals its own chance and gives .195. `full_fit.py` was added after review. It takes some minutes, or give it a part from 1 to 4 as a last argument.
+
+**Three whales of 2005.** [Result](../theories/failed/buzz-next-move.md#three-whales-of-another-year) · [Plan](buzz-next-move/other-night-plan.md) · [Expected output](buzz-next-move/other-night-output.txt). About half a minute for the score on four cores, a minute or two for the checks, some ten for `--plan`.
+
+```sh
+curl -fsSLo "$D/Manuscript_mtab_etab.Rd" https://raw.githubusercontent.com/Saana-I/CASvsPAS/a57ccc287a3db4eb394f836489454ac99c879c0f/Manuscript_mtab_etab.Rd
+python3 -I experiments/buzz-next-move/other_night.py "$D/Manuscript_mtab_etab.Rd" --plan
+python3 -I experiments/buzz-next-move/other_night.py "$D/Manuscript_mtab_etab.Rd"
+python3 -I experiments/buzz-next-move/other_night.py "$D/Manuscript_mtab_etab.Rd" --checks
+python3 -I experiments/buzz-next-move/other_night_recount.py "$D/Manuscript_mtab_etab.Rd"
+python3 -B experiments/buzz-next-move/clock_fix.py "$D/Supplementary_data.Rdata"
+```
+
+Expect p .1336, .2164 and .4694 for the three tests. The recount gives .153, .247 and .478 with its own chance and the same slopes. `clock_fix.py` corrects the clocks of the 2019 score: .22 becomes .30.
