@@ -771,6 +771,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
+
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
 [T-1201 · Two known names across days](id-verification.md)
@@ -40247,6 +40249,33 @@ python3 -I experiments/wearer_heard_type_check.py "$D/retagged.csv"
 ```
 
 Expect 155 opportunities in 8 groups, pooled gain −0.02857 bits, shuffle p 0.6187, placebo +0.04289 and `VERDICT FAIL`. The second command adds `--runs 400` for the figures below (about 10 min) and prints full-rule power 0.00, 0.07, 0.49 at planted copy rates 0.05, 0.10, 0.20 and, post hoc, 0.88 and 0.98 at 0.30 and 0.40 (seed fixed). The `--posthoc` flag screens the five opportunities whose X is also credited to another wearer and expects −0.02070 bits on 150, shuffle p 0.5747. The check prints `opps 155 X==H 81 X==P 123` from separate code. The `--counts` flag prints groups and counts only.
+
+## T-1801
+
+[Keeping five clicks](../theories/current/keep-five.md) · [Plan and primary tags](keep-five/plan.md).
+Use Python 3.11+ with NumPy and SciPy (tested with Python 3.14.6,
+NumPy 2.5.5 and SciPy 1.18.1). Put the original [S19A](../SOURCES.md#s19a-retagged-deployment)
+file at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and the 13
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files listed by primary
+tag in the plan at `$D/S06/swYY_TAGprh10.mat`, for example
+`sw14_106aprh10.mat`. The [file list](frame-qc/files.tsv) includes
+direct URLs. Both programs verify [hashes](inputs.sha256). D is a
+writable data directory outside the checkout.
+
+```sh
+python3 -I experiments/keep-five/score.py "$D" > "$D/keep-five.txt"
+python3 -I experiments/keep-five/check.py "$D" "$D/keep-five.txt"
+```
+
+The first prints the input inventory, each issued P and A line (header 1),
+screen counts, scored P/A/X lines with strict mask, switch, probabilities
+and squared errors, and fold and rotation results. Expect 267 issued, 211
+scored, 16 changes, equal-fold Brier .0645062 vs .0641074 and rotation
+tail .156. The second matches all scored triples and forecasts within
+1e-6. Its post hoc duration check prints tag, first A line in each mixed
+excerpt/role, counts by shape and the gap between duration ranges in
+microseconds by Duration and summed intervals. Both columns are positive
+in all 11 combinations.
 
 ## T-597 Coda-vowel coarticulation depth audit
 
