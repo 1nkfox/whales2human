@@ -35708,6 +35708,24 @@ of its published peers, rejected repeated mild IDs and independently
 reproduced each maximum pair count and contrast bound.
 
 
+The post hoc full-list replay uses the pinned S28V workbook listed in
+[the #28 guide below](#fourth-click-outside-the-launch-comparison).
+The program checks SHA-256, reapplies the workbook selection and
+duplicate screen, verifies the published top-three lists and then
+keeps every mild coda on the same date and location whose first two
+gaps are each within a factor of 1.15 of the sharp coda's
+corresponding gaps.
+
+```sh
+python -I -B experiments/w04_disjoint_peers_full.py "$D/downloads/vachon2022-figshare/rsos211737_si_002.xlsx"
+```
+
+Expect 136 distinct peers and five reaching seven, an average of
+0.8409 mild hits over the 19 sharp cases with peers, and 19 disjoint
+pairs with an excess of +2 to +7. Without 16 May 2018 expect 16
+pairs and an excess of 0 to +5. Add `--candidates` to print all
+eligible coda IDs per sharp case.
+
 ## Fourth click outside the launch comparison
 
 [T-28](../discoveries/fourth-click-new-encounters.md) scores the W04 rule, frozen in [w04-transfer-plan.md](w04-transfer-plan.md), on Caribbean recordings outside the published W04 launch comparison. It also counts why the Mediterranean collection cannot test W01 or W04. Put each download in its own folder under `$D/downloads/`.
