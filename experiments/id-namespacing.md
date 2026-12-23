@@ -1,0 +1,60 @@
+# Earlier blockers recur, but the individual pulse lag did not explain spacing
+
+Local [plan](id-namespacing-plan.md) · [Code](id_namespacing.py) · [Marks](id-namespacing-marks.csv) · [Dates and omissions](id-namespacing-summary.csv)
+
+**The planned agreement test failed.** Of 25 losses among 80 supplied
+anchors, one had a later match at rank 15 and 24 were fully suppressed.
+In 18 of those 24 the blocking peak preceded the mark. On the other
+155 components this occurred for 145 of 196 suppressions. No blocker
+lay within 88 frames of another catalogue mark. This does not exclude
+an unannotated signal. Isolation of the target itself already limits
+the chance of finding another nearby annotation.
+
+| Panel | Marks | Matched through 13 | Lower rank | Fully suppressed | Earlier / later | Median absolute offset |
+|---|---:|---:|---:|---:|---:|---:|
+| Supplied |80|55|1|24|18 / 6|235.5 frames, 5.34 ms|
+| Other components |960|748|16|196|145 / 51|242 frames, 5.49 ms|
+
+The panels exclude 76 other clean marks in the 18 supplied components.
+No tolerance interval lacked a local maximum. The sign counts refer
+to suppression events, with 23 and 196 distinct blocking admissions.
+Among full suppressions, 9/24 and 63/196 absolute offsets fell inside
+the #1399 search interval of 89–220 frames.
+
+## Does the spacing follow a specific mark?
+
+Use the first earlier greedy admission within 441 frames of the
+strongest raw candidate inside the mark's ±88-frame range. Measure
+absolute distance from the original anchor to that blocker. Compare
+it to the lag on the original raw cut and separately the lag obtained
+from the average curves of other isolated, unique marks in that clip.
+All suppressed marks had support for both. The statistic is absolute
+error in frames averaged within component then equally over components.
+
+| Panel and lag | Variable marks | Observed error | Within-date shuffle mean | Lower tail |
+|---|---:|---:|---:|---:|
+| Supplied, mark |23 / 24|87.68|88.08|.0887|
+| Supplied, other marks |23 / 24|87.62|88.12|.0112|
+| Other components, mark |196 / 196|104.43|104.83|.3827|
+| Other components, other marks |192 / 196|108.50|105.73|1.0000|
+
+The supplied other-mark contrast is half a frame, and all 23
+variable cases were on February 3. Dropping that day leaves one
+suppression. On the other components the sign of that contrast
+reversed. Every day omission there left an earlier-blocker majority,
+but neither lag check passed. The 9999 shuffles keep dates fixed and
+can break within-clip dependence, so the tails are descriptive.
+Signal selection and autocorrelation can share waveform content.
+No assignment of an echo, source or physical mechanism follows.
+
+## Replay
+
+Python 3.11+, NumPy 2.3.5, SciPy 1.17.1 and S07 mono WAV 1–362.
+Input hashes are checked. Iterative maximum removal reproduced both
+tables and direct all-pairs date averages checked the null means.
+Run nameattrition first.
+
+```bash
+python3 -IB experiments/id_namespacing.py ../inputs ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv ../research-id-namefour/experiments ../research-id-nameattrition/experiments/id-nameattrition-marks.csv
+git diff --exit-code -- experiments/id-namespacing-*.csv
+```
