@@ -44534,3 +44534,12 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## OpenWhale multi-ocean click-combination & per-click fastscan audit
+
+[Full 3-part study report](openwhale-click-coda-fastscan/README.md) · [Derived rhythm motifs](openwhale-click-coda-fastscan/derived_multiocean_motifs.csv) · [Derived click archetypes](openwhale-click-coda-fastscan/derived_click_archetypes.csv) · [38-hypothesis waveform audit](openwhale-click-coda-fastscan/derived_38_hypothesis_audit.csv) · [42-symbol VQ codebook & continuum check](openwhale-click-coda-fastscan/derived_coda_codebook_summary.csv) · [Timing-matched minimal pairs](openwhale-click-coda-fastscan/derived_minimal_pairs.csv) · [Offline verifier](openwhale-click-coda-fastscan/replay_openwhale_fastscan.py) · [Playable public dataset (`crimeacs/OpenWhale`)](https://huggingface.co/datasets/crimeacs/OpenWhale/viewer/sperm_codas_audio).
+
+```sh
+python3 -I experiments/openwhale-click-coda-fastscan/replay_openwhale_fastscan.py --selftest
+```
+
+Expect `SELFTEST PASS` verifying all multi-ocean `O/E` ratios against the `T-1762` smooth-slowing null (`0 / 40,000` `S429C` deep-foraging matches), `BH-FDR q < 0.01` single-click `p0` archetypes, all `38` multi-ocean statistical hypothesis tests (`H01-H38`), `6 x 7 = 42` VQ codebook invariance & continuum bounds, and `<= 12 ms` minimal pairs.

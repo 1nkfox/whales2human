@@ -1,0 +1,12 @@
+archetype_id,lens,vowel_class,n_matching_clicks,n_distinct_recordings,n_oceans,median_f1_khz,median_centroid_khz,median_vowel_ai_db,dominant_pos_role,pos_role_OE,OE_vs_spectral_null,Z_vs_spectral_null,q_fdr
+6d33518b3b1d9e,CLICK_PHONO_P0_BODYFREE,i-Formant Click (>3.3 kHz),12310,580,3,4.88,2.79,10.31,interior,1.09,2320.0,892.31,0.0
+ab6e1e7e55adde,CLICK_PHONO_P0_BODYFREE,i-Formant Click (>3.3 kHz),4144,571,3,4.31,2.75,4.13,onset,1.11,2284.0,878.46,0.0
+43cde2e299fc4f,CLICK_PHONO_P0_BODYFREE,i-Formant Click (>3.3 kHz),2654,551,3,4.88,3.66,14.07,interior,1.08,2204.0,847.69,0.0
+56f74d1f842948,CLICK_PHONO_P0_BODYFREE,i-Formant Click (>3.3 kHz),3572,551,3,4.88,3.77,17.34,interior,1.34,2204.0,847.69,0.0
+ece66eaf609ddf,CLICK_PHONO_P0_BODYFREE,i-Formant Click (>3.3 kHz),3956,540,3,5.53,4.17,21.22,interior,1.5,2160.0,830.77,0.0
+20d3e7af6497cf,CLICK_PHONO_P0_BODYFREE,a-Formant Click (1-3.3 kHz),14997,531,3,2.96,2.06,-3.37,interior,1.15,2124.0,816.92,0.0
+81a1d9fd3bf936,CLICK_PHONO_P0_BODYFREE,Dual-Formant Broadband Click,10631,517,3,2.96,2.3,-1.23,interior,1.18,2068.0,795.38,0.0
+bf745750872f9b,CLICK_PHONO_P0_BODYFREE,i-Formant Click (>3.3 kHz),5919,516,3,5.53,2.91,10.97,onset,1.09,2064.0,793.85,0.0
+18171370a06bad,CLICK_PHONO_P0_BODYFREE,a-Formant Click (1-3.3 kHz),21770,513,3,2.61,2.09,-3.4,interior,1.15,2052.0,789.23,0.0
+f0e8df940c9830,CLICK_PHONO_P0_BODYFREE,i-Formant Click (>3.3 kHz),1849,502,3,3.8,3.81,4.46,solo_1click,1.17,2008.0,772.31,0.0
+875e8f53359a3d,CLICK_WAVEPRINT_32x32_HAAR,Dual-Formant Broadband Click,19,7,2,2.61,3.04,-1.18,solo_1click,2.11,28.0,10.77,1.847e-24

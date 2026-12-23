@@ -1,0 +1,9 @@
+letter_index,symbol,phonetic_name,n_clicks,share_pct,n_distinct_recordings,atlantic_share_pct,pacific_share_pct,caribbean_share_pct,median_p0_7khz_centroid_khz,median_f1_khz,median_centroid_khz,median_vowel_ai_db,median_whale_ipi_ms,global_ipi_eta2_within_rec,pct_continuous_r2_retained_K6,n_pairs_with_density_dip_lt_085,log10_ici_bimodality_bc,within_coda_beam_level_rank_r,rapid_350ms_v_reversal_share
+0,A,Low-Formant Grave Pulse (a-Vowel Core),14140,10.66,855,4.21,26.1,9.68,2.1599,1.228,2.232,-7.47,3.11,0.00111,77.2,10,0.5778,-0.383,0.2702
+1,O,Low-Mid Resonant Pulse,17033,12.84,1050,15.64,11.47,5.56,2.4252,2.299,2.019,-6.1,2.5,0.00111,77.2,10,0.5778,-0.383,0.2702
+2,U,Broadband Dual-Formant Pulse,6123,4.61,970,3.0,2.66,13.01,2.503,6.274,2.964,6.69,2.79,0.00111,77.2,10,0.5778,-0.383,0.2702
+3,W,Mid-High Formant Pulse,7301,5.5,1047,5.14,4.62,8.1,2.5068,3.35,2.297,1.31,2.83,0.00111,77.2,10,0.5778,-0.383,0.2702
+4,M,High-Formant Acute Pulse (i-Vowel Core),32757,24.69,1183,28.26,26.46,9.88,2.7324,2.955,2.456,-0.23,2.55,0.00111,77.2,10,0.5778,-0.383,0.2702
+5,E,Ultra-Crisp High-Centroid Impulse,18534,13.97,1063,18.4,9.23,6.09,2.8188,5.534,2.507,5.75,2.49,0.00111,77.2,10,0.5778,-0.383,0.2702
+6,I,Upper-Formant Sharp Pulse,22280,16.79,1305,15.1,13.62,26.73,3.0461,4.881,3.35,10.05,2.89,0.00111,77.2,10,0.5778,-0.383,0.2702
+7,Y,Ultra-Crisp High-Formant Impulse (Upper i/t),14526,10.95,1206,10.25,5.83,20.94,3.1584,6.274,3.481,15.39,2.78,0.00111,77.2,10,0.5778,-0.383,0.2702

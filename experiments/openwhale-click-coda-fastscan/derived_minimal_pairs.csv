@@ -1,0 +1,17 @@
+ocean,file,caller,n_clicks,shared_timing_word,word_1,word_2,spectral_1,spectral_2,n_substituted_letters,max_gap_diff_ms,uid_1,uid_2
+CARIBBEAN,CETI22-027.flac,Whale A,5,mmms.,Im-Im-Ym-Is-I.,Im-Im-Im-Is-I.,IIYII,IIIII,1,11.54,c6bbaed954a5,b72da8a9969c
+CARIBBEAN,CETI22-027.flac,Whale A,5,mmms.,Im-Im-Ym-Is-I.,Im-Im-Im-Is-I.,IIYII,IIIII,1,8.51,c6bbaed954a5,f047987c4b0d
+CARIBBEAN,CETI22-027.flac,Whale A,5,mmms.,Im-Ym-Im-Is-I.,Im-Im-Im-Is-I.,IYIII,IIIII,1,4.75,49d3d5515262,f047987c4b0d
+CARIBBEAN,sw140a_Coda_3.flac,Whale B,5,ssbb.,Ys-Is-Yb-Yb-I.,Ys-Is-Ib-Yb-I.,YIYYI,YIIYI,1,9.62,652440fc68dc,0910ac36eca2
+CARIBBEAN,sw140b_Coda_12.flac,Whale A,4,mss.,Mm-Ws-Is-I.,Mm-Ms-Is-I.,MWII,MMII,1,8.44,2a349db5a64e,98dd74d301cb
+CARIBBEAN,sw140b_Coda_14.flac,Whale A,4,mms.,Im-Wm-Ms-I.,Im-Im-Ms-I.,IWMI,IIMI,1,10.19,82c15df8361a,825771b02467
+CARIBBEAN,sw140b_Coda_14.flac,Whale A,4,mms.,Im-Im-Ws-I.,Im-Im-Ms-I.,IIWI,IIMI,1,6.98,6dfd1afaf8e2,825771b02467
+CARIBBEAN,sw140b_Coda_14.flac,Whale A,4,mms.,Om-Mm-Ms-M.,Mm-Mm-Ms-M.,OMMM,MMMM,1,9.48,3f8b59e8f957,1cac16592f0d
+ATLANTIC_GOM,AMAR386.9.20150915T055632Z.flac,Whale A,4,sss.,As-As-Os-W.,As-Os-Ms-I.,AAOW,AOMI,3,0.03,ffc9b177ab41,0747b1cf7c31
+ATLANTIC_GOM,AMAR705.20200428T165956Z.flac,Whale A,4,sss.,Os-Ms-Ms-M.,Is-Is-Is-M.,OMMM,IIIM,3,11.38,9e37c9d662e1,f923aebc28e2
+ATLANTIC_GOM,AMAR705.20200428T165956Z.flac,Whale A,4,sss.,Os-Es-Es-I.,Is-Is-Is-M.,OEEI,IIIM,4,2.63,e12598e28b19,f923aebc28e2
+CARIBBEAN,CETI23-093.flac,Whale A,4,mss.,Mm-Is-Is-I.,Em-Es-Is-E.,MIII,EEIE,3,9.95,4dbef43af3b5,01782f753514
+CARIBBEAN,CETI23-184.flac,Whale A,5,ssbb.,Us-Es-Yb-Ib-U.,Ys-Is-Yb-Ib-I.,UEYIU,YIYII,3,11.92,73c1bd92dc04,5d1e6a1366b1
+CARIBBEAN,CETI23-213.flac,Whale B,5,ssbb.,Ys-Ys-Yb-Yb-Y.,Us-Us-Ub-Yb-Y.,YYYYY,UUUYY,3,9.96,fea666a3c857,10a475542470
+CARIBBEAN,CETI23-213.flac,Whale B,5,ssbb.,Ys-Ys-Yb-Yb-Y.,Ys-Ys-Ub-Ub-U.,YYYYY,YYUUU,3,4.5,fea666a3c857,ef287ab1c953
+CARIBBEAN,CETI23-225.flac,Whale C,5,mmss.,Um-Um-Us-Is-W.,Am-Um-As-Ws-O.,UUUIW,AUAWO,4,10.91,8adecf3facf4,298e123a8312
