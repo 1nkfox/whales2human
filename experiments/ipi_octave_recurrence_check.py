@@ -37,19 +37,22 @@ def main(path):
     if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
     p=Path(path)
     assert hashlib.sha256(p.read_bytes()).hexdigest()==EXPECTED
-    by=defaultdict(lambda: defaultdict(Counter)); allc=Counter(); nrow=0
+    by=defaultdict(lambda: defaultdict(Counter)); allc=Counter(); nrow=0; adjacent=Counter(); date_windows=Counter()
     with p.open(newline='',encoding='utf-8-sig') as f:
         for rowno,row in enumerate(csv.DictReader(f),2):
             nrow+=1; n=int(row['nClicks']); vals=[]
             for i in range(1,min(n,40)+1): vals.append(fval(row[f'IPI{i}']))
-            cc=Counter()
+            cc=Counter(); states={}
             for j in range(len(vals)-2):
                 tri=vals[j:j+3]
                 if None in tri: allc['invalid']+=1; continue
-                label=classify(*tri); cc[label]+=1; allc[label]+=1
+                label=classify(*tri); cc[label]+=1; allc[label]+=1; states[j+1]=label
+            for j,label in states.items():
+                if label=='return': adjacent[('return',sum(states.get(k)=='persistent' for k in (j-1,j+1)))]+=1
+                elif label=='persistent': adjacent[('persistent',sum(states.get(k)=='return' for k in (j-1,j+1)))]+=1
             d=cc['return']+cc['persistent']
             if d:
-                q=by[normdate(row['Date'])][(row['Tag'],row['REC'])]
+                datekey=normdate(row['Date']); q=by[datekey][(row['Tag'],row['REC'])]; date_windows[datekey]+=d
                 q['return']+=Fraction(cc['return'],d); q['persistent']+=Fraction(cc['persistent'],d); q['codas']+=1; q['windows']+=d
     dates=[]
     for date, strata in by.items():
@@ -61,6 +64,8 @@ def main(path):
     pp=sum((x[2] for x in dates),Fraction())/len(dates)
     print(f'CHECK rows={nrow} dates={len(dates)} windows={allc["return"]+allc["persistent"]} return={allc["return"]} persistent={allc["persistent"]} other={allc["other"]} invalid={allc["invalid"]}')
     print(f'CHECK equal_date_return={float(r):.9f} persistent={float(pp):.9f} difference={float(r-pp):.9f}')
+    print(f'CHECK return_neighbours_0_1_2={adjacent[("return",0)]}/{adjacent[("return",1)]}/{adjacent[("return",2)]}; persistent_neighbours_0_1_2={adjacent[("persistent",0)]}/{adjacent[("persistent",1)]}/{adjacent[("persistent",2)]}; collapse_return_vs_persistent_without_return_neighbour={allc["return"]}:{adjacent[("persistent",0)]}')
+    print('CHECK dates_with_1_or_2_qualifying_windows='+','.join(f'{d}:{n}' for d,n in sorted(date_windows.items()) if n<=2))
     for d,rr,ps in dates: print(f'CHECK {d} return={float(rr):.9f} persistent={float(ps):.9f} diff={float(rr-ps):.9f}')
     if len(dates)>1:
         loo=[(sum((x[1] for j,x in enumerate(dates) if j!=i),Fraction())/(len(dates)-1),sum((x[2] for j,x in enumerate(dates) if j!=i),Fraction())/(len(dates)-1)) for i in range(len(dates))]

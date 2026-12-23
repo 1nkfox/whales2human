@@ -51,3 +51,7 @@ The first local scorer grouped the `Date` text literally. A structural review of
 ## Dated documentation correction after source-row audit · 2026-12-23
 
 The scorer's `--details` row locator counts the CSV header as row 1, matching the source ledger convention. The plan originally called this a data-row number. Corrected that description only; the row IDs and all scores are unchanged. The documented title now uses confirmed track T-1958 and links to Draft PR #1958.
+
+## Dated overlap clarification after independent review · 2026-12-23
+
+The main windows overlap by two of three IPI slots. An isolated one-click octave spike `a,a,2a,a,a` deterministically yields `Persistent, Return, Persistent`. The exact six-order expectation of one Return to two Persistent boundaries can therefore arise from the event geometry itself; it is not an independent recurrence benchmark. The equal-Date primary remains as frozen, but its negative comparison cannot diagnose physical pulse switching. An independent exact-rational neighbor recount confirms 28/34 Return windows touch at least one Persistent neighbor (12 touch two, 16 one), while 40/108 Persistent windows touch a Return (40 one, 0 two). Removing these edge Persistent windows leaves 34 Return vs 68 Persistent windows with no Return neighbor, exactly 1:2. Three Date groups have only 1–2 qualifying windows: 2014-04-29 (2), 2016-04-12 (2), 2016-04-24 (1). This is a structural limitation/interpretation diagnostic only; no primary definitions, thresholds or scores are changed.

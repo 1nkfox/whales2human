@@ -21,6 +21,12 @@ The table has 3,933 coda rows. After correcting a grouping error, the eligible r
 
 The highest Date return share was 47.22% on 16 April 2014 (11 windows). The largest stratum was sw061b on 2 March 2015, 26 of 142 qualifying windows; deleting it leaves the equal-Date return share at 15.56%. Across every single-stratum deletion, the return share ranges from 12.61% to 18.67%. Thus the failure is not due to one date or one recording group. The most favorable single Date remains below the persistent-boundary threshold.
 
+## Overlap can create the return pattern
+
+A sliding triplet window shares two of its three IPI values with the next window. A single one-click spike, `a,a,2a,a,a`, therefore produces the three labels `Persistent, Return, Persistent` even though there is only one spike and no repeated pulse switch. That construction also produces the exact one-to-two ratio used by the six-order control. The main equal-Date result stays as planned, but the control is not an independent biological null and the failure does not rule out physical pulse switching.
+
+An independent exact-rational recount found that 28/34 Return windows have Persistent neighbours: 12 have one on both sides and 16 have one on a single side. Of 108 Persistent windows, 40 are adjacent to a Return (each has one; none has two), while 68 have no Return neighbour. The collapse diagnostic is therefore 34 Returns vs 68 non-edge Persistent windows, again 1:2. Three Date groups have only one or two qualifying windows: 2014-04-29 (2), 2016-04-12 (2), and 2016-04-24 (1). These small date denominators further limit the equal-Date summary.
+
 ## Limits and next evidence
 
 The S19A table's numbered IPI fields are not explicitly documented as verified click order. The result is therefore about order in those published estimates only. It cannot show which physical pulse dominated, identify a source switch, or support a claim about a whale hearing or responding. All dates and tag views were previously examined; this is not a replication. Source terms are unclear, so only aggregate derived counts are reported, with no source rows or raw IPI values.

@@ -9074,7 +9074,7 @@ python -I experiments/ipi_octave_recurrence_check.py "$D/retag.csv"
 python -I experiments/ipi_octave_recurrence.py "$D/retag.csv" --details
 ```
 
-The input hash is verified. `--details` lists window locators and classifications without raw IPIs.
+The input hash is verified. `--details` lists window locators and classifications without raw IPIs. Sliding windows overlap by two slots: an isolated spike `a,a,2a,a,a` mechanically gives Persistent–Return–Persistent. The independent recount found 28/34 Returns beside Persistent windows (12 on both sides, 16 on one), and 40/108 Persistent windows adjacent to a Return. Removing those edge windows leaves 34 vs 68, exactly 1:2. This does not change the frozen primary score; it shows the order control can arise from the overlapping-window construction itself. Three Dates contribute only 1–2 qualifying windows each: 2014-04-29 (2), 2016-04-12 (2) and 2016-04-24 (1).
 
 ## Remote voice test
 
