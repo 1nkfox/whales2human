@@ -163,12 +163,14 @@ def independently_check(folder, details):
                 if controls:
                     rates[a].append((value[0] == "pass", mean(v[0]=="pass" for _, v in controls)))
             count_a = len(rates)
+            both_openings = sum(bool(series[a][3]) and bool(series[b][3]) for a, b in computed)
             contrast = mean(mean(x-y for x,y in cases) for cases in rates.values()) if rates else None
             exact = perturbed = 0
             if shift == 0:
                 exact = sum(summarize(series[key],series[key])[0]=="pass" for key in rates)
                 perturbed = sum(summarize(series[key],convert(flat[key], True))[0]=="pass" for key in rates)
             print(shift, date, "real", dict(real), "controls", dict(decoy), "comparable A", count_a,
+                  "both with eligible openings", both_openings,
                   "contrast", contrast, "plants", exact, perturbed)
             if details is not None:
                 parent = details["summary"][str(shift)][date]
