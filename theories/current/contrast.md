@@ -53,6 +53,14 @@ It becomes weaker, as any difference does when near things are made one, and it 
 
 Another ocean with several clans and one way of sorting, such as the Atlantic from the Azores to Brazil. Frozen prediction: the nearest type of the same clan is closer than chance, below × 0.95, with the same shuffle.
 
+## Area/year conditional follow-up (2026-12-23)
+
+In [#2313](https://github.com/DenisSergeevitch/whales2human/pull/2313), a frozen follow-up uses the same S02 catalogue and the unordered nearest-type statistic, but conditions clan/type allocation on `(area, year, click count)`. The 22,793-call complete-case panel yields a distance ratio of **1.0353** against conditional chance (20,000 draws, two-sided `p = .00910`, randomization band 0.9750–1.0264), in the contrast direction rather than the original 0.88 style direction. A separate standard-library implementation gives 1.0351 and `p = .00880`; observed score and eligibility counts match exactly.
+
+This direction is not robust to clan influence: omitting FP from the same draws gives 0.9958. Other leave-one-clan-out ratios are 1.0252–1.0485. The full-panel contrast is therefore small and FP-sensitive. The global-shuffle style result does not survive this stronger catalogue-context rival, but the conditional result does not establish a general contrast effect. These are the same recordings and type assignments, not independent replication. Date-level conditional blocks have no mixed-clan support, and the randomization does not account for date-specific clan/type dependence.
+
+[Plan, including its dated pre-score clarification](../../experiments/contrast/area_year_plan.md) · [initial plan commit](https://github.com/SeiOkami/whales2human/commit/16555e9b734a225fd3af067b324b64d8f57027ed) · [pre-score clarification](https://github.com/SeiOkami/whales2human/commit/663ce5adabf932c98b41bf9139b3d20a54f3fe97) · [aggregate output](../../experiments/contrast/results/area_year.txt) · [primary program](../../experiments/contrast/area_year.py) · [independent check](../../experiments/contrast/area_year_check.py).
+
 ## Limits
 
 - Seven clans. No claim about clans in general, see above.
