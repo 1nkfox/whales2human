@@ -1,4 +1,6 @@
-"""Test 3 with a fairer chance level. Usage: gusts.py S06_DIR [TAG ...]
+"""WITHDRAWN as a test, see shape_off.py: these copies lose the ringing of the tag, and any tag off the whale passes.
+
+Test 3 with a fairer chance level. Usage: gusts.py S06_DIR [TAG ...]
 
 Copies with random phases are smoother than a real record (T-1856), and a gusty record might look fixed in shape for that alone.
 Here each copy gets the gusts of the real record back: its own envelope is divided out and the real one put in. So the bursts of
