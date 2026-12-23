@@ -102,3 +102,15 @@ No imputation of identity. Check whether an unmarked final click would
 matter by removing the final gap from every train, breaking where fewer
 than two gaps remain. This is a different shape measure. Verify short
 cases by brute force and independently reconstruct the primary counts.
+
+### Before scoring · implementation conventions
+
+Use decimal values as printed by Python str for worksheet numbers.
+Round the ratio half to even. Block order for S19A is (Tag,REC,restored
+part), for other panels lexicographic filename or Recording. Retain
+unknown dates as one pooled group. A movable date contains at least
+one movable piece. Report minimum and maximum possible hit totals
+as well as the upper tail at the maximum. For simulation take the
+smallest count whose cumulative probability strictly exceeds the
+uniform. Report (1 + draws >= observed) / 10000. Check whether all
+admissible strings have the same score before rating a negative result.
