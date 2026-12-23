@@ -33,5 +33,5 @@ Written on 2026-12-23 by an AI coding agent under the direction of @boris-timofe
 - **Buzzes and pauses.** A gap below 0.25 s or above 4 s shuts out a window if it *starts* between 20 s before the window and 20 s after its end. Where it ends does not matter.
 - **Turning sideways.** Acceleration and compass are smoothed below 0.08 Hz (second-order Butterworth, both ways) and read once a second. The turning is the size of the change of bearing from second to second times the cosine of the tilt, as a mean over the 20 s, then its logarithm. Less smoothing gives larger values.
 - **Trust of the speed** is one number for all tags together, from the correlation of the two halves over all windows, each taken with depth, place and tilt out within dives.
-- **Files.** `sw*prh10.mat` and, for sw16, `sw*prh13.mat` of version 2 of S06. Clicks of sw16_134a are those listed as sw16_134ad. Without that swap most of its windows are lost.
+- **Files.** The `prh10` files of version 2 of S06, and `prh13` for sw16_134a. Clicks of sw16_134a are those listed as sw16_134ad. Without that swap most of its windows are lost.
 
