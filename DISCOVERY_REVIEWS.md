@@ -2925,3 +2925,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1799](https://github.com/DenisSergeevitch/whales2human/pull/1799). No discovery changed. [T-1799 · Warning time](theories/failed/known-stop.md) finds no deep ending still ahead among T-1328’s 13 once the full gap is known. Reused dates and uncertain acoustic coverage leave the listener stage unchanged.*
 
+2026-12-23 · this PR · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
