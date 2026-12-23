@@ -40,3 +40,9 @@ python -I experiments/s07_pulse_shape_check.py D D/result.txt
 ```
 
 The checker must independently parse and remap the rows, reconstruct every candidate and paired decoy, recompute each per-window correlation and reproduce every component score and the exact sign-test probability. Report any disagreements; do not tune thresholds after inspecting the scores.
+
+## Post-review replay clarification · 2026-12-23
+
+The replay starts at 0.5 s in each WAV and reads up to `nClicks − 1` ICIs in order, stopping at the first nonpositive or missing ICI. Positive sub-sample gaps remain in the sequence. Each reconstructed mark is counted separately, even when another mark from the same train rounds to the same sample. The 218 rows sum to 1,321 in `nClicks`. Stopping at the first nonpositive ICI skips 11 positions across three rows, leaving 1,310 marks at 1,303 distinct `(WAV, sample)` locations.
+
+The ±3 ms ambiguity screen compares marks from different trains mapped to the same WAV. The mapping assigns one train per WAV, so the screen excludes zero marks. For decoy eligibility, the replay rounds every reconstructed mark in that WAV to a sample at 120 kHz, including marks whose candidate windows fail screening or go unmatched. It excludes decoy peaks strictly less than 360 samples from any of those marks. Other trains on the shared recording clock fall outside this same-WAV rule. [Review #2001](https://github.com/DenisSergeevitch/whales2human/pull/2001#pullrequestreview-6479917688).
