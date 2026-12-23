@@ -48,6 +48,7 @@ Across both `S01` (`3,428` kept calls after keep-one-copy cross-tag dedup, `13` 
 ## Hygiene & Limits
 
 - **Row counts:** `S01` (`3,840` total → `3,428` kept: dropped `14` invalid, `22` short/bad ICI, `30` within-`REC` dups, `346` cross-tag dups). `S19A` (`3,933` total → `3,485` kept: dropped `62` short/bad ICI, `60` within-`Tag` dups, `326` cross-tag dups).
+- **Post-review sensitivity (`S19A` without within-tag ICI dedup):** Because within-tag ICI matching drops `60` rows across bouts (`57` separated by `> 1 s`), `score.py` and `check.py` also score `S19A` with **cross-tag deduplication only** (`3,527` kept calls, `344` cross-tag dups dropped). Every conclusion is unchanged: `W_0_5` `+0.04602 [+0.01361, +0.08461]` (`1,956` calls, excess `+0.04213`, `p_c = 0.0010`), `W_5_10` `+0.04323` (`p_c = 0.0020`), `W_10_15` `+0.03106` (`p_c = 0.0070`), `W_5_15` `+0.03635` (`p_c = 0.0010`), while matched `step_imm` (`0–5 s` vs `5–15 s`) is `+0.01143 [-0.00076, +0.02195]` (`p_c = 0.3480`) and `step_imm_1_5` is `-0.00218 [-0.02823, +0.01552]` (`p_c = 0.8880`).
 - **Shared deployments & retrospective labels:** `S01` and `S19A` overlap heavily on 2014–2016 Dominica recordings. Even across `0–15 s`, undirected closeness does not separate directional answering from shared local bout state or retrospective caller-label splits (see [T-34](../failed/rubato-following.md)).
 - **Next decisive test:** Score `0–5 s` vs `5–15 s` vs `> 15 s` (and a prior-tempo-controlled directional model) on acoustically localized multi-whale recordings from untouched encounters.
 

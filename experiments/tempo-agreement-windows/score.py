@@ -168,6 +168,59 @@ def load_s19a_keep_one(path: Path) -> tuple[list[dict], dict[str, int]]:
     return rows, dict(counts)
 
 
+def load_s19a_no_within_tag_dedup(path: Path) -> tuple[list[dict], dict[str, int]]:
+    """Post-review sensitivity: S19A keep-one-copy cross-tag dedup only (no within-tag ICI dedup)."""
+    if sha256_file(path) != S19A_SHA:
+        raise ValueError("S19A SHA-256 mismatch")
+    seen_day: dict[tuple[str, int], list[tuple[str, list[float]]]] = defaultdict(list)
+    counts = defaultdict(int)
+    rows: list[dict] = []
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            counts["total_rows"] += 1
+            tag = (r.get("Tag") or "").strip()
+            whale = (r.get("Whale") or "").strip()
+            tsto = parse_float(r.get("TsTo"))
+            bout = (r.get("Bout") or "").strip()
+            rec = (r.get("REC") or "").strip()
+            nc_f = parse_float(r.get("nClicks"))
+            if not tag or not whale or whale.lower() in {"na", "#n/a"} or tsto is None or nc_f is None or int(nc_f) != nc_f or int(nc_f) < 3:
+                counts["drop_invalid"] += 1
+                continue
+            nc = int(nc_f)
+            gaps: list[float] = []
+            ok = True
+            for k in range(1, nc):
+                v = parse_float(r.get(f"ICI{k}"))
+                if v is None or v < MIN_GAP_S:
+                    ok = False
+                    break
+                gaps.append(v)
+            if not ok:
+                counts["drop_bad_ici"] += 1
+                continue
+            tag_l = tag.lower()
+            day = tag_l[:-1] if len(tag_l) >= 2 and tag_l[-1].isalpha() else tag_l
+            if any(pt != tag_l and max(abs(a - b) for a, b in zip(gaps, pg)) <= DUP_TOL_S for pt, pg in seen_day[(day, nc)]):
+                counts["drop_cross_tag_dup"] += 1
+                continue
+            seen_day[(day, nc)].append((tag_l, gaps))
+            ep = f"{tag}:{bout}" if bout else (rec or tag)
+            dur = sum(gaps)
+            rows.append({
+                "day": day,
+                "tag": tag_l,
+                "ep": ep,
+                "whale": whale,
+                "t": tsto,
+                "dur": dur,
+                "kind": make_kind(nc, gaps),
+                "raw_tempo": math.log(dur / len(gaps)),
+            })
+    counts["kept_rows"] = len(rows)
+    return rows, dict(counts)
+
+
 def score_contrast(
     rows: list[dict],
     vals: list[float],
@@ -367,17 +420,24 @@ def main() -> int:
 
     s01_rows, s01_counts = load_s01_keep_one(args.s01)
     s19a_rows, s19a_counts = load_s19a_keep_one(args.s19a)
+    s19a_nwt_rows, s19a_nwt_counts = load_s19a_no_within_tag_dedup(args.s19a)
 
     s01_res = analyze_corpus("S01_keep_one", s01_rows, s01_counts)
     s19a_res = analyze_corpus("S19A_keep_one", s19a_rows, s19a_counts)
+    s19a_nwt_res = analyze_corpus("S19A_no_within_tag_dedup", s19a_nwt_rows, s19a_nwt_counts)
     verdict = decide_verdict(s01_res, s19a_res)
 
-    out = {"verdict": verdict, "S01": s01_res, "S19A": s19a_res}
+    out = {
+        "verdict": verdict,
+        "S01": s01_res,
+        "S19A": s19a_res,
+        "S19A_no_within_tag_dedup": s19a_nwt_res,
+    }
     if args.out is not None:
         args.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
     print(f"VERDICT: {verdict}")
-    for cname in ("S01", "S19A"):
+    for cname in ("S01", "S19A", "S19A_no_within_tag_dedup"):
         r = out[cname]
         print(f"\n=== {cname} (kept={r['load_counts']['kept_rows']}, counts={r['load_counts']}) ===")
         for k, v in r["contrasts"].items():

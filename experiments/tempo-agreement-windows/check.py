@@ -243,6 +243,36 @@ def verify_corpus(name: str, rows: list[tuple], ref: dict) -> None:
         close(f"{name}.{key}.p_perm_centered", (ge_c + 1) / 1000.0, rref["p_perm_centered"], tol=1e-4)
 
 
+def read_s19a_no_within_tag_dedup(path: Path) -> list[tuple[str, str, str, float, float, tuple, float]]:
+    check_sha(path, EXPECTED_S19A_SHA, "S19A")
+    day_seen: dict[tuple[str, int], list[tuple[str, list[float]]]] = {}
+    out = []
+    with path.open("r", encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh):
+            tag = (r.get("Tag") or "").strip()
+            w = (r.get("Whale") or "").strip()
+            t = to_float(r.get("TsTo"))
+            bout = (r.get("Bout") or "").strip()
+            rec = (r.get("REC") or "").strip()
+            ncf = to_float(r.get("nClicks"))
+            if not tag or not w or w.lower() in {"na", "#n/a"} or t is None or ncf is None or int(ncf) != ncf or int(ncf) < 3:
+                continue
+            nc = int(ncf)
+            gs = [to_float(r.get(f"ICI{k}")) for k in range(1, nc)]
+            if any(x is None or x < 0.015 for x in gs):
+                continue
+            gv = [float(x) for x in gs]
+            tl = tag.lower()
+            day = tl[:-1] if len(tl) >= 2 and tl[-1].isalpha() else tl
+            if any(pt != tl and max(abs(a - b) for a, b in zip(gv, pg)) <= 0.002 for pt, pg in day_seen.get((day, nc), [])):
+                continue
+            day_seen.setdefault((day, nc), []).append((tl, gv))
+            ep = f"{tag}:{bout}" if bout else (rec or tag)
+            dur = math.fsum(gv)
+            out.append((day, ep, w, t, dur, coda_kind(nc, gv), math.log(dur / len(gv))))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--s01", type=Path, required=True)
@@ -253,7 +283,8 @@ def main() -> int:
     ref = json.loads(args.results.read_text(encoding="utf-8"))
     verify_corpus("S01", read_s01(args.s01), ref["S01"])
     verify_corpus("S19A", read_s19a(args.s19a), ref["S19A"])
-    print("CHECK PASS: independent verifier matched all S01 and S19A windows, matched contrasts, CIs, null means, and p-values.")
+    verify_corpus("S19A_no_within_tag_dedup", read_s19a_no_within_tag_dedup(args.s19a), ref["S19A_no_within_tag_dedup"])
+    print("CHECK PASS: independent verifier matched all S01, S19A, and S19A no-within-tag-dedup windows, matched contrasts, CIs, null means, and p-values.")
     return 0
 
 

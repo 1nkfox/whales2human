@@ -420,5 +420,214 @@
         ]
       }
     }
+  },
+  "S19A_no_within_tag_dedup": {
+    "corpus": "S19A_no_within_tag_dedup",
+    "load_counts": {
+      "total_rows": 3933,
+      "drop_bad_ici": 62,
+      "drop_cross_tag_dup": 344,
+      "kept_rows": 3527
+    },
+    "contrasts": {
+      "W_0_5": {
+        "days": 14,
+        "episodes": 129,
+        "calls": 1956,
+        "d_near": 0.28988,
+        "d_ref": 0.3359,
+        "step": 0.04602,
+        "ci95": [
+          0.01361,
+          0.08461
+        ],
+        "null_mean": 0.00389,
+        "excess": 0.04213,
+        "p_perm_centered": 0.001,
+        "p_perm_raw": 0.001,
+        "pos_days": 10,
+        "call_eq": 0.03729,
+        "lodo": [
+          0.03093,
+          0.05181
+        ]
+      },
+      "W_5_10": {
+        "days": 14,
+        "episodes": 131,
+        "calls": 1833,
+        "d_near": 0.29138,
+        "d_ref": 0.3346,
+        "step": 0.04323,
+        "ci95": [
+          0.00907,
+          0.08514
+        ],
+        "null_mean": 0.00067,
+        "excess": 0.04255,
+        "p_perm_centered": 0.002,
+        "p_perm_raw": 0.002,
+        "pos_days": 11,
+        "call_eq": 0.03206,
+        "lodo": [
+          0.02699,
+          0.0534
+        ]
+      },
+      "W_10_15": {
+        "days": 14,
+        "episodes": 136,
+        "calls": 1747,
+        "d_near": 0.30615,
+        "d_ref": 0.33721,
+        "step": 0.03106,
+        "ci95": [
+          0.007,
+          0.05329
+        ],
+        "null_mean": -0.00442,
+        "excess": 0.03549,
+        "p_perm_centered": 0.007,
+        "p_perm_raw": 0.028,
+        "pos_days": 12,
+        "call_eq": 0.02777,
+        "lodo": [
+          0.02504,
+          0.03989
+        ]
+      },
+      "W_5_15": {
+        "days": 14,
+        "episodes": 137,
+        "calls": 2176,
+        "d_near": 0.29839,
+        "d_ref": 0.33475,
+        "step": 0.03635,
+        "ci95": [
+          0.00542,
+          0.067
+        ],
+        "null_mean": -0.00335,
+        "excess": 0.0397,
+        "p_perm_centered": 0.001,
+        "p_perm_raw": 0.002,
+        "pos_days": 11,
+        "call_eq": 0.02954,
+        "lodo": [
+          0.02552,
+          0.04705
+        ]
+      },
+      "W_1_5": {
+        "days": 14,
+        "episodes": 123,
+        "calls": 1649,
+        "d_near": 0.29581,
+        "d_ref": 0.33308,
+        "step": 0.03726,
+        "ci95": [
+          -0.00492,
+          0.08637
+        ],
+        "null_mean": 0.00517,
+        "excess": 0.03209,
+        "p_perm_centered": 0.002,
+        "p_perm_raw": 0.001,
+        "pos_days": 9,
+        "call_eq": 0.03913,
+        "lodo": [
+          0.0184,
+          0.04715
+        ]
+      },
+      "W_0_5_postend": {
+        "days": 14,
+        "episodes": 123,
+        "calls": 1658,
+        "d_near": 0.29042,
+        "d_ref": 0.33237,
+        "step": 0.04194,
+        "ci95": [
+          0.0061,
+          0.07762
+        ],
+        "null_mean": 0.00293,
+        "excess": 0.03901,
+        "p_perm_centered": 0.001,
+        "p_perm_raw": 0.001,
+        "pos_days": 10,
+        "call_eq": 0.03844,
+        "lodo": [
+          0.02895,
+          0.05119
+        ]
+      },
+      "step_imm": {
+        "days": 14,
+        "episodes": 122,
+        "calls": 1704,
+        "d_near": 0.2779,
+        "d_ref": 0.28932,
+        "step": 0.01143,
+        "ci95": [
+          -0.00076,
+          0.02195
+        ],
+        "null_mean": -0.00057,
+        "excess": 0.01199,
+        "p_perm_centered": 0.348,
+        "p_perm_raw": 0.371,
+        "pos_days": 12,
+        "call_eq": 0.0106,
+        "lodo": [
+          0.00754,
+          0.01586
+        ]
+      },
+      "step_imm_1_5": {
+        "days": 14,
+        "episodes": 119,
+        "calls": 1465,
+        "d_near": 0.28424,
+        "d_ref": 0.28206,
+        "step": -0.00218,
+        "ci95": [
+          -0.02823,
+          0.01552
+        ],
+        "null_mean": -0.00035,
+        "excess": -0.00183,
+        "p_perm_centered": 0.888,
+        "p_perm_raw": 0.863,
+        "pos_days": 10,
+        "call_eq": 0.00854,
+        "lodo": [
+          -0.00509,
+          0.00867
+        ]
+      },
+      "step_imm_postend": {
+        "days": 14,
+        "episodes": 119,
+        "calls": 1472,
+        "d_near": 0.2829,
+        "d_ref": 0.29271,
+        "step": 0.00981,
+        "ci95": [
+          -0.00078,
+          0.019
+        ],
+        "null_mean": 0.00045,
+        "excess": 0.00936,
+        "p_perm_centered": 0.463,
+        "p_perm_raw": 0.441,
+        "pos_days": 10,
+        "call_eq": 0.00951,
+        "lodo": [
+          0.00758,
+          0.01363
+        ]
+      }
+    }
   }
 }
