@@ -1,6 +1,6 @@
 # T-1842 · Does the timer of a hunting whale follow Weber's law?
 
-**Nearly, and not cleanly.** People who tap a steady pace miss by a fixed share of the interval, 3 to 5%, short or long. Hunting sperm whales miss by about 2% of the gap between clicks, and that share stays between 1.9 and 2.4% from 0.35 to 1.65 s. The slope of the law is 0.86 (95% from 0.76 to 0.96), where 1 is Weber's law and 0.5 a timer that counts random pulses. The frozen limit for Weber was 0.8, so by the plan the answer is **between the two, nearer to Weber.** How near depends on the way to measure, from 0.6 to 1.2.
+**Nearly, and not cleanly.** Under Weber's law the error of a timer is a fixed share of the interval, short or long. The gap between hunting clicks differs from the mean of its two neighbors by about 2%, and that share stays between 1.9 and 2.4% from 0.35 to 1.65 s. The slope of the law is 0.86 (95% from 0.76 to 0.96), where 1 is Weber's law and 0.5 a timer that counts random pulses. The frozen limit for Weber was 0.8, so by the plan the answer is **between the two, nearer to Weber.** Two checks after the score lean to a counter instead, with slopes of 0.62 and 0.69.
 
 2026-12-23 · planned, on tables used before · @boris-timofeenko · [#1842](https://github.com/DenisSergeevitch/whales2human/pull/1842) · follows [T-1427](weber.md) and [T-1374](inner-clock.md) · [Plan](../../experiments/hunt-weber/plan.md) in [ec53c90](https://github.com/boris-timofeenko/whales2human/commit/ec53c90f056af1b435b36163d3c6855d559fcd5e), before any error was set against a gap · [Output](../../experiments/hunt-weber/results/)
 
@@ -10,7 +10,7 @@
 
 ## Result
 
-3.9 million clicks, 144 tags, eight seas. The error of a gap is its distance from the mean of its two neighbors. No gap is left out for being odd, since a limit in percent would build the law into the data.
+3.9 million clicks, 144 tags, 112 of them from seven named places. The error of a gap is its distance from the mean of its two neighbors, so any steady change of tempo is taken out. **The 2% are what is left after that.** The second program, with the ratio of two neighbors, gives 3.0%. Set against the usual gap around it, a gap is off by 5.8% in the median tag (count by @DenisSergeevitch). No gap is left out for being odd, since a limit in percent would build the law into the data.
 
 | Slope | Value | 95% |
 | --- | ---: | ---: |
@@ -27,13 +27,13 @@ By sea: Mediterranean 0.96, Dominica 0.83, Azores 0.82, Norway 0.75, Gulf of Mex
 ## After the score
 
 - **With a fixed error beside it Weber's law fits best** in 100 of 135 tags, the counter in 30, a fixed error alone in 5. The median tag has 4 ms fixed, about what marking gives, and 1.8% of the gap.
-- **But it weakens where the clicking is steadiest.** In the calmest 30% of places, judged by the gaps around, the slope is 0.62 (0.50 to 0.74). For gaps above 0.5 s alone it is 0.69 (0.54 to 0.85). There it is as near to a counter as to Weber.
+- **But it weakens where the clicking is steadiest.** In the calmest 30% of places, judged by the gaps around, the slope is 0.62 (0.50 to 0.74). For gaps above 0.5 s alone it is 0.69 (0.54 to 0.85). Both are nearer to a counter than to Weber, and the first lies wholly below the frozen limit.
 - **It is not a bare timer.** Free errors of a clock would not be alike from one gap to the next. They are, with a correlation of .66. The whale moves its tempo all the time, as it should when it follows a target.
 
 ## What it means
 
 - **Take the scatter of hunting clicks as a share of the gap, about 2%,** and not as a number of milliseconds. For calls it is the reverse ([T-1427](weber.md)).
-- It is a fine beat, finer than that of people who tap. But part of the 2% is steering, so the timer itself must be better still.
+- How large the error is depends on the measure, from 2 to 6%. So we compare it with nothing measured in another way. A first version said that the beat is finer than that of people who tap, without a source and by another measure. That is withdrawn.
 - That it looks like Weber's law does not prove an inner clock like ours. A whale that sets each gap by the distance to its target would change it in proportion as well.
 
 **Next decisive test.** Slow clicks of males, one every 5 to 7 s, which follow no target. Frozen: their error lies within 1.4 to 3% of the gap. If it is a third of that share or less, the 2% are steering.

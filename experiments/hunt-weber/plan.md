@@ -19,3 +19,7 @@ A person who taps at a steady pace misses by about 3 to 5% of the interval, whet
 **Beside, no vote:** 3 ms of marking error taken out, beta by sea, the error in % at each length, and the slope between tags.
 
 **Check:** a second program with the ratio of neighbouring gaps, in place of differences.
+
+---
+
+**Note of 23 December 2026, after review. The text above is as frozen.** The click list names seven places and not eight seas, and gives none for 32 tags. The 3 to 5% for people who tap had no source and another definition, and is not used on the result page.
