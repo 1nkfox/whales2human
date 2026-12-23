@@ -30,7 +30,8 @@ Every item in this section is post hoc and does not alter the frozen primary sco
 - On 5 May 2008, the F+U cell held eight codas, all `1+1+3`: date-held recovered 6/8, unit-held 8/8. That date's −25 percentage-point cell difference contributed −0.3205 points to the equally weighted 78-date estimate. Omitting the date changes the estimate to +0.2693 points.
 - Removing the 20-row cap while keeping equal training counts by type and fold is an uncapped post-hoc sensitivity: 17 versus 18 pooled errors, a date-balanced macro difference of +0.058275 points, and interval [0, +0.174825] points; 77/78 dates were tied. It does not replace the planned capped result.
 - The frozen bootstrap draws 78 date indices with `random.Random(16).randrange` per replicate, sorts 10,000 replicate means, then takes indices 249 and 9,749. Repeated `choice` index draws are equivalent for this generator; `choices(k=78)` uses a different sampling path and gives [−0.865324, +0.507136] points. The interval still crosses zero.
-- The reviewer reports that changing label order can change the sign, and a separate recount reports a maximum pooled sensitivity gain of about +1.16 points. This agent did not independently rerun that label-order sweep or pooled maximum; neither was used to choose or change the primary rule.
+- The reviewer obtained differences of −0.0085, −0.0003 and −0.0587 percentage points using alternative labels for the hash that orders training rows. All three estimates stayed below zero. The exact labels were unavailable for replay. Removing the cap changed the sign in our separate check above.
+- The unit-held fit missed 37 of 3,197 codas. Even perfect classification in the other arm could improve the pooled score by at most 37/3,197, or 1.16 percentage points. This ceiling applies to the pooled score. The primary comparison weights dates equally.
 
 ## Limits and history
 
