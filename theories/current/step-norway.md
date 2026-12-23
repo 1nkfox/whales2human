@@ -1,6 +1,6 @@
 # T-2002 · Male sperm whales off Norway also turn more slowly when their clicks are further apart
 
-**The prediction held in another sea and on the other sex.** Off Dominica a searching sperm whale turns its nose more slowly when it clicks less often, so that the step from click to click stays about even ([T-1894](scan-step.md)). That rested on females and young of one island. We foretold the tie for males off Norway from a table of click trains that had never been used for it. With gaps 10% longer they turn 8% less: slope **−0.86** (95% from −1.39 to −0.63), on **7 of 7 tags**, one-sided p = .0005. At the bottom of the dive with the body level it is −1.09, and −1 is an even step. **They do not turn faster when they swim faster either,** so it is not a gaze on a thing at rest.
+**The prediction held in another sea and on the other sex.** Off Dominica a searching sperm whale turns its nose more slowly when it clicks less often, so that the step from click to click stays about even ([T-1894](scan-step.md)). That rested on females and young of one island. We foretold the tie for males off Norway from a table of click trains that had never been used for it. With gaps 10% longer they turn 8% less: slope **−0.86** (95% from −1.39 to −0.63), on **7 of 7 tags**, one-sided p = .0005. At the bottom of the dive with the body level it is −1.09, and −1 is an even step. **They do not turn faster when they swim faster either,** so it is not a gaze on one thing at rest.
 
 2026-12-23 · planned prediction held, first test outside Dominica, three tags left out after the score · @boris-timofeenko · [#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002) · [Plan](../../experiments/step-norway/plan.md) in [ee9159d](https://github.com/boris-timofeenko/whales2human/commit/ee9159de823a394f75b8c3659f649e88a28756a8), [second plan](../../experiments/step-norway/plan-2.md) in [7c9c043](https://github.com/boris-timofeenko/whales2human/commit/7c9c043dedb10520ce458769174fd8f38fa8352b), each before its score · [Output](../../experiments/step-norway/results/)
 
@@ -48,7 +48,7 @@ A whale that keeps its nose on one thing while it swims past must turn faster wh
 | **Without the three tags,** 351 trains, 5 tags | **−0.96** | **.001** | 1.0 |
 | As frozen, 498 trains, 8 tags | −0.63 | .001 | .998 |
 
-So a gaze on a thing at rest and a path of a fixed curve are out here too. **The slope is well below 0:** these whales turn less when they swim faster, as if they had two ways to swim, to travel straight and fast or to look around slowly. That was not foretold. The second program finds too few like pairs to say anything (one tag). A gaze on prey that moves is still open.
+So a gaze on one thing at rest and paths of one fixed curve are out here too. Changing targets and curves that widen with the speed are not. **The slope is well below 0:** these whales turn less when they swim faster, as if they had two ways to swim, to travel straight and fast or to look around slowly. That was not foretold. The second program finds too few like pairs to say anything (one tag). A gaze on prey that moves is still open.
 
 ## What it means
 
