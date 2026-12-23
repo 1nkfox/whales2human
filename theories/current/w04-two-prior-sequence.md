@@ -1,4 +1,4 @@
-# T-1966 · Does the ordered two-coda history explain the sharp fourth click?
+# W04 · Does the ordered two-coda history explain the sharp fourth click?
 
 @SeiOkami with Codex · [PR #1966](https://github.com/DenisSergeevitch/whales2human/pull/1966) · 2026-12-23 · [W04](../../discoveries/fourth-click.md)
 
