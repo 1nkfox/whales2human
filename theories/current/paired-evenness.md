@@ -44,6 +44,14 @@ weight. Gains omitting each date in table order were .0348, .0293 and
 
 ## What else could give this gain?
 
+Always moving toward five saves .0183 effective seconds over history.
+The cue saves another .0144 over always moving. Rotation retains .0046
+of that extra saving and beats the cue at both half-second shifts.
+The [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2033#pullrequestreview-6477853545) found 44 of 81 cases on B tag 090b. Without that tag the
+gain falls to .018 and the six remaining March 31 cases lose .004.
+The same 123 links underlie #2027, #2072 and #2079. Testing several
+outcomes on these links gives more chances for an apparent gain.
+
 Always moving toward five cost .3676. Moving the slow labels one event
 forward within B cost .3630, and that rotation beat the cue on March 31.
 Predicting one window earlier already saved .0120. This earlier outcome
