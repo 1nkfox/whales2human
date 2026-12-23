@@ -2,7 +2,7 @@
 
 <!-- progress-cover:start -->
 <p align="center">
-  <img src="assets/translation-progress.png" width="876" alt="Pixel-art progress bar with a sperm whale. Whale to human translation stands at 29 percent: 8 of 28 evidence checks passed. Stages: hear 3 of 4, pattern 3 of 4, caller 2 of 4, listener 0 of 4, cause 0 of 4, meaning 0 of 4, translate 0 of 4.">
+  <img src="assets/translation-progress.png" width="876" alt="Pixel-art progress bar with a sperm whale. Whale to human translation stands at 25 percent: 7 of 28 evidence checks passed. Stages: hear 3 of 4, pattern 3 of 4, caller 1 of 4, listener 0 of 4, cause 0 of 4, meaning 0 of 4, translate 0 of 4.">
 </p>
 <!-- progress-cover:end -->
 
@@ -42,14 +42,14 @@ Our first goal is to find a sound that predicts **what a second whale does next*
 
 <!-- progress-table:start -->
 <details>
-<summary><strong>How far along is the translation?</strong> 8 of 28 checks passed, 29%.</summary>
+<summary><strong>How far along is the translation?</strong> 7 of 28 checks passed, 25%.</summary>
 
 | Stage | What it takes | Checks | Where it stands |
 | --- | --- | :---: | --- |
 | 1 · Hear | Split the clicks into calls and tell who made each one. | 3 / 4 | Published catalogues sort codas by rhythm and tempo in [Caribbean](SOURCES.md#s01-dominica-dialogues) and [Pacific](SOURCES.md#s02-pacific-codas) recordings. [Where a call ends](theories/current/endings.md) and who made it are still disputed in our own tests. |
 | 2 · Pattern | Forecast the sound itself: how a call continues and ends. | 3 / 4 | [W01](discoveries/closing.md) forecasts how soon a rapid sequence ends and transferred from the Caribbean to the Pacific. Counting alone explains part of that success. |
-| 3 · Caller | Tie a call to what the caller itself does next. | 2 / 4 | A [rule public before the score](discoveries/slow-click-hunt-over.md) held on six other males by a small margin: after a slow click on the way up they hunted again in 4 of 35 dives, 6.5 expected (chance .040). The silence of their hunting clicks says as much, so nothing is settled. [W02](discoveries/dive.md) links a fast opening to a long dive on 19 of 20 trips. It is exploratory, and earlier swimming speed predicted the dive just as well. On [six later dates](discoveries/dive.md#later-dates-sensitivity-check) the unchanged rule was weakened: 9 of 9 fast openings against 4 of 9 slower ones, 14 of 18 right against 16 of 18 for speed. A [planned replication](theories/failed/dive-state.md) of coda type against dive state missed its threshold. |
-| 4 · Listener | Forecast what another whale does next from a call, beyond its own earlier behavior and what both whales were experiencing. | 0 / 4 | Open. This is [the question we are working on](theories/current/dive-intention.md). No forecast of a listener has held, and more than 1000 predictions sit in the [failed theories](theories/failed/). |
+| 3 · Caller | Tie a call to what the caller itself does next. | 1 / 4 | [W02](discoveries/dive.md) links a fast opening to a long dive on 19 of 20 trips. It is exploratory, and earlier swimming speed predicted the dive just as well. On [six later dates](discoveries/dive.md#later-dates-sensitivity-check) the unchanged rule was weakened: 9 of 9 fast openings against 4 of 9 slower ones, 14 of 18 right against 16 of 18 for speed. A [planned replication](theories/failed/dive-state.md) of coda type against dive state missed its threshold. |
+| 4 · Listener | Forecast what another whale does next from a call, beyond its own earlier behavior and what both whales were experiencing. | 0 / 4 | Open. This is [the question we are working on](theories/current/dive-intention.md). No forecast of a listener has held, and more than 80 predictions sit in the [failed theories](theories/failed/). |
 | 5 · Cause | Show that the call, and not the shared situation, produces the response. | 0 / 4 | Not started. It needs playback or a natural experiment, and this repository [does not authorize playback](AGENTS.md#credit-and-data-handling). |
 | 6 · Meaning | Give calls meanings that predict behavior across situations and groups. | 0 / 4 | Not started. No call has a meaning that survived a test. |
 | 7 · Translate | Read a new exchange and be right about what follows. | 0 / 4 | Not started. Reaching it is what 100% means. |
