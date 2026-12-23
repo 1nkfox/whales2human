@@ -71,3 +71,11 @@ python3 -IB experiments/id_remotetransfer.py ../inputs | cmp - experiments/id-re
 git diff --exit-code -- experiments/id-remotetransfer-days.csv
 python3 -IB experiments/id_remotetransfer_control.py ../inputs | cmp - experiments/id-remotetransfer-control.txt
 ~~~
+
+The [separate recount](id-remotetransfer-check.txt) uses the [daily totals](id-remotetransfer-days.csv)
+to apply explicit weights per recording within date and sheet. It
+shares the original extraction.
+
+~~~sh
+python3 -IB experiments/id_remotetransfer_check.py | cmp - experiments/id-remotetransfer-check.txt
+~~~
