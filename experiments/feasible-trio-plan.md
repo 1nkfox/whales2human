@@ -41,3 +41,13 @@ excluding windows with any adjacent gap <=20 ms in the six starts
 as a timing stress test, not a travel bound. Print individual cases.
 Independently recount. Next test verified trios on new dates.
 Run python3 -I experiments/feasible_trio.py FILE on the pinned CSV.
+
+## 2026-12-23 · After scoring
+
+16/22 common-change repeats on one date. Four forced, including
+572–577. Add a retrospective challenge motivated by [#129](../theories/current/role-free.md).
+Require each reassigned return to start strictly after its own first
+series ends (TsTo plus sum of nClicks−1 ICI fields). Drop observed
+violations. Recompute the uniform feasible expectation on otherwise
+unchanged common-change windows. Report by recording and leave each
+recording out. This uses full annotations, never a forecast feature.
