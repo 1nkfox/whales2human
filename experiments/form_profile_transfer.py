@@ -66,7 +66,7 @@ def run(path):
         date, area, clan, form = row
         cells[(date, area, clan)].append(form)
         by_date[date].append(row)
-    ordered = sorted(rows, key=lambda r: r[0])
+    ordered = rows  # input row order, as fixed in the plan
     eligible = []
     for (date, area, clan), target_forms in sorted(cells.items()):
         if len(target_forms) < MIN_TARGET:

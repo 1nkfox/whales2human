@@ -24,3 +24,5 @@ Replay from the worktree after placing a local, uncommitted copy matching the SH
 
 
 **2026-12-23 data-screen correction, before rescoring.** The initial script treated literal `#N/A` strings as labels. Exclude `#N/A` in `clan_name` and `coda_type` as required by the source table and the 3–10-click typed subset. The initial output is invalid and will not be used; this corrects the screen, not a score-based choice.
+
+**2026-12-23 replay-order correction, before final score.** The first corrected-label scorer sorted donor records by date rather than retaining the input row order specified above. That execution is invalid provenance and will not be used. The scorer now leaves filtered donor records in source order; target cells remain sorted by `(date, loc, clan_name)` and sampling A then C in each draw.
