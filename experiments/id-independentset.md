@@ -69,3 +69,12 @@ python3 -IB experiments/id_independentset.py | cmp - experiments/id-independents
 python3 -IB experiments/id_independentset.py ../inputs/independentset/photo.xlsx
 git diff --exit-code -- experiments/id-independentset-rosters.csv
 ~~~
+
+The [separate check](id-independentset-check.txt) rebuilds the adjusted
+decisions using integer rank comparisons and reads the photo workbook
+directly. Columns after the original issue count give retained counts
+under shifts zero through seven.
+
+~~~sh
+python3 -IB experiments/id_independentset_check.py ../inputs/independentset/photo.xlsx | cmp - experiments/id-independentset-check.txt
+~~~
