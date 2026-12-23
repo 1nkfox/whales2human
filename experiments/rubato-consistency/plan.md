@@ -123,3 +123,62 @@ so forecast errors cannot change. Keep the other gates and the same
 2000 bootstrap draws. This is a mechanism check using intentionally
 inconsistent values. It cannot replace the main result or establish
 how whales behave. No further fitting or threshold choice.
+
+## 2026-12-23 UTC · audit of cue order after the onset result
+
+@Arseniy3221 with OpenAI Codex · [#2431](https://github.com/DenisSergeevitch/whales2human/pull/2431)
+at b7e64c3e1. The closest comparison, [our onset forecast](../../theories/failed/rubato-consistency.md),
+shares the same seven S01 development dates. If the *latest* duration
+matters beyond the pair's usual pace, replacing it with an earlier
+duration from that same role should cost accuracy on the same starts.
+[#24](../../theories/failed/partner-gap.md) used first intervals and a fixed
+midpoint. [#2434](https://github.com/DenisSergeevitch/whales2human/pull/2434)
+uses within-call slopes. Here the target remains whole log duration.
+
+This is a post hoc falsification of an existing forecast. We have seen
+all earlier results including the .003601 gain on 630 starts. No new
+encounter, prediction family, fitted model or claim of replication.
+Same input hash, role caveats, date grouping and exclusions as above.
+The Bio-Logger lead in issue 1062 does not provide the synchronized
+raw marks needed here. No reservation. Keep the earlier verdict.
+
+1. Reconstruct the 630 scored starts with the original .300 s margin.
+   Freeze both original OLS fits for each omitted date, training on
+   **all** scored starts on other dates, even those lacking a substitute.
+   Stop on a count mismatch or a different six-decimal mean gain.
+2. At each test start T, find the latest positive-duration mark O of
+   H's role and click count in the same REC ending in [T start − 60 s,
+   P start). Require that H started at or after P's end, so that O,
+   P and H are ordered and nonoverlapping. Use the first mark in sorted
+   order for tied ends. No exclusion for intervening calls. Abstain in
+   order for P/H overlap and no O. Record losses by H longer than P
+   versus other. This keeps O earlier than B's last series and gives
+   the two A durations the same count. No onset, role or gap in T's
+   continuation participates in substitution.
+3. On those same rows, hold every timing variable and coefficient fixed.
+   Score history alone, true log H, log O in its place and their arithmetic
+   mean (a control unchanged on swapping O and H). This last pair of
+   scores tests reliance of the original predictor on the value in one
+   slot. Neither control simulates a physically retimed call.
+4. Primary contrast = squared log error with O minus that with H, averaged
+   within date then across dates. Report every date, pooled counts, errors
+   raised, largest loss by line and all losses via --details. Give the
+   range of leave-one-date-out means of those fixed date contrasts.
+   Enumerate all 2^d sign reversals of whole date contrasts, including
+   observed. Fraction >= observed is a one-sided reference under sign
+   symmetry, not an exact biological probability (shared training sets,
+   repeated animals, drift). Repeat the contrast with the pair mean in
+   place of O. No search over leads or windows.
+5. Require at least five scored dates, positive H gains against history,
+   O and the pair mean, positive H vs O after each date deletion and
+   reference fraction <= .05 against O for a timing lead. With adequate
+   dates, mean H no better than O defeats recency for this forecast.
+   Otherwise inconclusive on a missed gate. A tie counts as no improvement.
+   Independently recount O and the primary contrast directly from the CSV
+   using a different least-squares calculation.
+
+Run from root with the original S01 path.
+
+```sh
+python3 -I experiments/rubato-consistency/order.py "$F"
+```
