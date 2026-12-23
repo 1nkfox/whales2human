@@ -1239,7 +1239,7 @@ grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 
 ## Caribbean W04 broad repertoire controls
 
-This exploratory check keeps the PR #28 transfer unchanged, then requires mild peers to share `FVgrp` or `FVgvOLD`. It uses the original S14 workbook, CC BY 4.0:
+This exploratory check keeps the PR #28 transfer unchanged, then requires mild peers to share `FVgrp` or `FVgvOLD`. It uses the original S28V workbook, CC BY 4.0:
 
 ```sh
 python3 -I experiments/caribbean_w04_repertoire.py \
