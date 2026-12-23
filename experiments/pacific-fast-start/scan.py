@@ -3,11 +3,12 @@
 
 Reads the 10 kHz PIPAN recordings (NOAA PIFSC, doi 10.25921/Z787-9Y54) from the
 public NOAA bucket, finds isolated codas and follows the echo off the sea surface.
+Listens to 20 s of every 5 min first and reads only pieces with loud clicks in them.
 Prints counts only. One JSON file per recording goes to the output directory.
 
     python3 scan.py OUT PROCESSES SECONDS deployment [deployment ...]
 """
-import datetime, io, json, os, re, struct, sys, time, urllib.parse, urllib.request
+import datetime, http.client, io, json, os, re, struct, sys, time, urllib.parse, urllib.request
 import numpy as np, soundfile as sf
 from multiprocessing import Pool
 from numba import njit
@@ -34,17 +35,28 @@ OWN_Z = 3.5
 MAX_FOLLOW = 250
 # ordinary clicking, for comparison: two fixed minutes in every 37.5
 MINUTES, LEAST = (600.0, 1500.0), 25
+# first look: 20 s of every 5 min. A piece without this many clicks of FOLLOW_DB in any of its samples is not read
+LOOK, LONG, ALIVE = 300 * FS, 196608, 8
 KEEP = os.environ.get("KEEP")     # directory for the sound around calls with a depth line, never published
 
 
 # ---------------------------------------------------------------- the archive
-def get(url, first=None):
-    for k in range(5):
+LINE = {}                          # one open connection per process
+
+
+def get(url, a=None, b=None):
+    """Bytes a to b of a file, or all of it."""
+    u = urllib.parse.urlsplit(url); path = u.path + ("?" + u.query if u.query else ""); p = urllib.request.getproxies().get("https")
+    for k in range(6):
         try:
-            r = urllib.request.Request(url, headers={"Range": f"bytes=0-{first - 1}"} if first else {})
-            return urllib.request.urlopen(r, timeout=180).read()
+            if "c" not in LINE:
+                if p: q = urllib.parse.urlsplit(p); LINE["c"] = http.client.HTTPSConnection(q.hostname, q.port, timeout=180); LINE["c"].set_tunnel(u.hostname, 443)
+                else: LINE["c"] = http.client.HTTPSConnection(u.hostname, timeout=180)
+            LINE["c"].request("GET", path, headers={} if a is None else {"Range": f"bytes={a}-{b - 1}"}); r = LINE["c"].getresponse(); d = r.read()
+            if r.status not in (200, 206): raise OSError(f"HTTP {r.status}")
+            return d
         except Exception as e:
-            err = e; time.sleep(1 + 2 * k)
+            err = e; LINE.pop("c", None); time.sleep(.5 + 2 * k)
     raise err
 
 
@@ -81,10 +93,39 @@ def timetable(b):
     return None, None
 
 
-def pieces(b):
-    with sf.SoundFile(io.BytesIO(b)) as h:
-        if h.samplerate != FS: raise ValueError(f"rate {h.samplerate}")
-        for x in h.blocks(blocksize=BLOCK, dtype="float32", always_2d=True): yield x[:, 0]
+class Recording:
+    """One FLAC of the archive, opened at any second through its seek table."""
+    def __init__(self, name):
+        self.url = BUCKET + urllib.parse.quote(name); b = get(self.url, 0, 400000); i, last, self.at = 4, False, None
+        while not last:
+            if i + 4 > len(b): b = get(self.url, 0, 4 * len(b))
+            last, kind, n = bool(b[i] & 128), b[i] & 127, int.from_bytes(b[i + 1:i + 4], "big")
+            if i + 4 + n > len(b): b = get(self.url, 0, i + 200000 + n)
+            d = b[i + 4:i + 4 + n]; i += 4 + n
+            if kind == 0:
+                self.info = d; self.rate = int.from_bytes(d[10:13], "big") >> 4; self.length = int.from_bytes(d[13:18], "big") & (1 << 36) - 1
+            if kind == 3: q = np.frombuffer(d, dtype=[("s", ">u8"), ("b", ">u8"), ("n", ">u2")]); q = q[q["s"] < 1 << 63]; self.at, self.byte = q["s"].astype(np.int64), q["b"].astype(np.int64)
+        self.start, (self.table, self.depth) = i, timetable(b)
+        if self.rate != FS or self.at is None: raise ValueError(f"rate {self.rate}, seek table {self.at is not None}")
+
+    def sound(self, a, b):
+        """Samples a to b of the first channel."""
+        b = min(b, self.length); i = np.searchsorted(self.at, a, side="right") - 1; j = np.searchsorted(self.at, b)
+        d = get(self.url, self.start + int(self.byte[i]), self.start + int(self.byte[j]) if j < len(self.at) else 1 << 40)
+        n = int((self.at[j] if j < len(self.at) else self.length) - self.at[i])
+        info = bytearray(self.info); info[13] = info[13] & 0xF0 | n >> 32; info[14:18] = (n & 0xFFFFFFFF).to_bytes(4, "big"); info[18:34] = b"\0" * 16     # length of the part, no checksum
+        with sf.SoundFile(io.BytesIO(b"fLaC\x80" + len(info).to_bytes(3, "big") + bytes(info) + d)) as h: x = h.read(n, dtype="float32", always_2d=True)[int(a - self.at[i]):int(b - self.at[i]), 0]
+        if len(x) != b - a: raise ValueError(f"{len(x)} samples instead of {b - a}")
+        return x
+
+    def alive(self, a, b):
+        """Clicks of FOLLOW_DB in the samples of this piece."""
+        n = []
+        for k in range(a, b, LOOK):
+            i = (k + LOOK // 3) // 98304 * 98304
+            if i + LONG > b: break
+            _, s = clicks(sosfilt(BAND, self.sound(i, i + LONG)).astype("f4")); n.append(int((s >= FOLLOW_DB).sum()))
+        return n
 
 
 # ---------------------------------------------------------------- clicks
@@ -112,10 +153,19 @@ def peaks(e, m, hop, ratio, w):
     return np.array(out, np.int64), np.array(lev, np.float64)
 
 
+@njit
+def medians(e, hop, reach, step):
+    """np.median(e[i - reach:i + reach:step]) at every hop, the same to the last bit."""
+    m = np.empty((len(e) + hop - 1) // hop)
+    for k in range(len(m)):
+        w = e[max(0, k * hop - reach):k * hop + reach:step].copy(); h = len(w) // 2; w = np.partition(w, h)
+        m[k] = w[h] if len(w) % 2 else np.float32(np.float32(w[:h].max() + w[h]) / np.float32(2))
+    return m
+
+
 def clicks(y):
     """Times (s) and levels (dB over the median energy within 1 s) of short sounds."""
-    e = smooth_energy(y, 6); hop = 2500; c = np.arange(0, len(e), hop); m = np.empty(len(c))
-    for k, i in enumerate(c): m[k] = np.median(e[max(0, i - FS):i + FS:14])
+    e = smooth_energy(y, 6); hop = 2500; m = medians(e, hop, FS, 14)
     p, r = peaks(e, np.maximum(m, 1e-20), hop, 10 ** (CLICK_DB / 10), NEAR)
     return p / FS, 10 * np.log10(r + 1e-12)
 
@@ -245,12 +295,15 @@ def anyone(L, t, s, T, S, U, sign):
 # ---------------------------------------------------------------- one recording
 def recording(job):
     name, out = job; f = os.path.join(out, os.path.basename(name).split(".")[0] + ".json")
-    if os.path.exists(f): return 0., 0, 0, ""
+    if os.path.exists(f): return 0., 0., 0, 0, ""
     try:
-        b = get(BUCKET + urllib.parse.quote(name)); tab, depth = timetable(b); at = 0; R = []; O = []; nclick = 0
-        for x in pieces(b):
-            if len(x) < 10 * FS: at += len(x); continue
-            y = sosfilt(BAND, x).astype("f4"); t, s = clicks(y); nclick += len(t); base = at / FS; at += len(x)
+        rec = Recording(name); tab, depth = rec.table, rec.depth; read = 0; R = []; O = []; first = []; nclick = 0
+        for at in range(0, rec.length, BLOCK):
+            end = min(at + BLOCK, rec.length)
+            if end - at < 10 * FS: continue
+            n = rec.alive(at, end); first.append(n)
+            if n and max(n) < ALIVE: continue
+            x = rec.sound(at, end); y = sosfilt(BAND, x).astype("f4"); t, s = clicks(y); nclick += len(t); base = at / FS; read += len(x)
             off = np.array([0.]) if tab is None else tab[:, 0] - base
             clock = (lambda u: np.asarray(u) + base) if tab is None else (
                 lambda u, off=off: tab[np.clip(np.searchsorted(off, u, side="right") - 1, 0, len(off) - 1), 1]
@@ -279,10 +332,10 @@ def recording(job):
                 R.append(d)
                 if KEEP and max(d["echo"].get(w, {}).get("z", 0) for w in ("after", "before")) >= 5:
                     sf.write(os.path.join(KEEP, f"{os.path.basename(name).split('.')[0]}_{d['at']:.2f}.flac"), x[int(a * FS):int(e * FS)], FS, subtype="PCM_16")
-        json.dump(dict(file=name, hours=at / FS / 3600, clicks=nclick, table=tab is not None, depth=depth, calls=R, minutes=O), open(f + ".tmp", "w")); os.replace(f + ".tmp", f)
-        return at / FS / 3600, len(R), sum(max(c["echo"].get(q, {}).get("z", 0) for q in ("after", "before")) >= 6 for c in R), ""
+        json.dump(dict(file=name, hours=rec.length / FS / 3600, read=read / FS / 3600, first=first, clicks=nclick, table=tab is not None, depth=depth, calls=R, minutes=O), open(f + ".tmp", "w")); os.replace(f + ".tmp", f)
+        return rec.length / FS / 3600, read / FS / 3600, len(R), sum(max(c["echo"].get(q, {}).get("z", 0) for q in ("after", "before")) >= 6 for c in R), ""
     except Exception as e:
-        return 0., 0, 0, f"{os.path.basename(name)}: {e!r}"[:200]
+        return 0., 0., 0, 0, f"{os.path.basename(name)}: {e!r}"[:200]
 
 
 def warm():
@@ -298,11 +351,11 @@ if __name__ == "__main__":
         site = dep.rsplit("_", 1)[0]; d = os.path.join(out, dep); os.makedirs(d, exist_ok=True)
         I = [i for i in listing(f"pifsc/audio/pipan_10/{site}/pipan_{dep}/audio/") if i[0].endswith(".flac")]
         jobs = [(n, d) for n, _ in I if not os.path.exists(os.path.join(d, os.path.basename(n).split(".")[0] + ".json"))]
-        h = c = r = 0; t0 = time.time(); bad = 0
+        h = q = c = r = 0; t0 = time.time(); bad = 0; LINE.clear()
         with Pool(np_) as p:
-            for k, (a, b, e, err) in enumerate(p.imap_unordered(recording, jobs), 1):
-                h += a; c += b; r += e
+            for k, (a, g, b, e, err) in enumerate(p.imap_unordered(recording, jobs), 1):
+                h += a; q += g; c += b; r += e
                 if err: bad += 1; print("  skipped", err, flush=True)
                 if time.time() > limit: p.terminate(); print("  time limit", flush=True); break
-        print(f"{dep}: {len(I)} files {sum(i[1] for i in I) / 1e9:.1f} GB, read now {h:.0f} h, calls {c}, with a depth line {r}, skipped {bad}, {time.time() - t0:.0f} s", flush=True)
+        print(f"{dep}: {len(I)} files {sum(i[1] for i in I) / 1e9:.1f} GB, searched {h:.0f} h, read {q:.0f} h, calls {c}, with a depth line {r}, skipped {bad}, {time.time() - t0:.0f} s", flush=True)
         if time.time() > limit: break

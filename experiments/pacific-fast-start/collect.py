@@ -19,11 +19,11 @@ def main(scan, left_out, beats, out):
     seen = {q.split()[0] for q in open(left_out) if q.strip() and q[0] != "#"}
     calls, minutes, effort = [], [], []
     for dep in sorted(os.listdir(scan)):
-        A, hours, files, left, depth, ordinary = [], 0.0, 0, 0, set(), 0
+        A, hours, read, files, left, depth, ordinary = [], 0.0, 0.0, 0, 0, set(), 0
         for f in sorted(glob.glob(os.path.join(scan, dep, "*.json"))):
             J = json.load(open(f)); name = os.path.basename(J["file"]).split(".")[0]
             if name in seen or dep in seen: left += 1; continue
-            files += 1; hours += J["hours"]; depth.add(J["depth"]); ordinary += len(J["minutes"])
+            files += 1; hours += J["hours"]; read += J.get("read", J["hours"]); depth.add(J["depth"]); ordinary += len(J["minutes"])
             A += [(c["utc"], name, c) for c in J["calls"]]
             for m in J["minutes"]:
                 e, n = m["echo"], m["null"]
@@ -46,7 +46,7 @@ def main(scan, left_out, beats, out):
                 kept += 1
                 calls.append(dict(recorder=dep, file=name, at_s=c["at"], utc=c["utc"], clicks=len(g) + 1, opening_ms=round(sum(g[:4]), 1),
                                   gap_ms=sorted(g)[len(g) // 2], snr_db=c["snr"], near=near, own_z=c["echo"].get("z0", ""), beat=beat.get((name, f"{c['at']:.2f}"), ""), **w))
-        effort.append(dict(recorder=dep, files=files, left_out=left, hours=round(hours, 1), recorder_m=" ".join(str(d) for d in sorted({d for d in depth if d})),
+        effort.append(dict(recorder=dep, files=files, left_out=left, hours=round(hours, 1), hours_read=round(read, 1), recorder_m=" ".join(str(d) for d in sorted({d for d in depth if d})),
                            calls=len(A), in_bouts=bouts, listed=kept, minutes=ordinary))
     write(os.path.join(out, "calls.csv"), calls); write(os.path.join(out, "effort.csv"), effort); write(os.path.join(out, "minutes.csv"), minutes)
     print(f"{len(effort)} deployments, {sum(e['hours'] for e in effort):.0f} hours, {sum(e['calls'] for e in effort)} calls, {sum(e['in_bouts'] for e in effort)} in bouts, {len(calls)} listed")
