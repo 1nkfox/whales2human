@@ -44534,3 +44534,15 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## T-2084 · After a fast start the caller goes or stays below the boat
+
+[#2084](https://github.com/DenisSergeevitch/whales2human/pull/2084) · [Page](../theories/failed/fast-call-below.md) · [Plan](fast-call-below/plan.md) · Programs: [reading of echoes](fast-call-below/below.py), [score](fast-call-below/score.py), [second program](fast-call-below/second.py), [opened recordings](fast-call-below/rehearse.py)
+
+`$S62R` holds the sound and worksheets named in [paired-opening.sha256](paired-opening.sha256). Python 3.13 with NumPy, SciPy, SoundFile and xlrd.
+
+```sh
+python3 experiments/fast-call-below/score.py $S62R files.csv
+python3 -I experiments/fast-call-below/second.py $S62R test
+```
+
+Expect [6 of 11 against 4 of 8, p .6050](fast-call-below/score.txt), twice, and [the state by recording](fast-call-below/files.csv). In the published outputs the times of the calls are cut out.
