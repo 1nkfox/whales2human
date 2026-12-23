@@ -1,5 +1,6 @@
 hours=40 encounters=36 accepted_all=82 after_first_50=78
-pairs_8_to_60s=174 null_mean=20.786710 null_95=[13,30] p_one_sided=0.000010 ratio=8.370733
+pairs_8_to_60s=174 analytic_expected=20.774880 null_MC_mean=20.786710 null_95=[13,30] p_one_sided=0.000010 ratio_MC=8.370733
+draw order: hour first appearance in gulf-codas.csv, then accepted events per hour; pinned CSV hash fixes this order
 leave_one_encounter_out observed/expected ratios:
   1: 174/20.774880 = 8.375500
   2: 174/20.745865 = 8.387214

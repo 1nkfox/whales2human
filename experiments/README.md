@@ -65,9 +65,10 @@ Expect [the score](gulf-codas-score.txt) from the second and third command, 1.16
 ```sh
 python -I experiments/gulf_coda_bursts.py
 python -I experiments/gulf_coda_bursts_check.py
+python -I experiments/gulf_coda_bursts_posthoc.py
 ```
 
-The first command verifies source-table hashes and prints the conditional null and encounter omissions; [the compact output](gulf-coda-bursts.txt) is reproduced by it. The second independently recomputes the observed pair count and analytic null expectation. See the [frozen plan](gulf-coda-bursts-plan.md). No source audio is needed or redistributed.
+The first command verifies source-table hashes and prints the conditional null and encounter omissions; [the compact output](gulf-coda-bursts.txt) is reproduced by it. The second independently recomputes the observed pair count and analytic null expectation. The third reports explicitly post-hoc concentration, a 200 s start cut, merging starts less than 1 s apart, and wider lag bands ([output](gulf-coda-bursts-posthoc.txt)); it shows that the effect is not specific to 8–60 s. Main simulation draws follow first-appearance hour order in the pinned CSV, then accepted-event order within each hour. The analytic expected count (20.774880) and Monte Carlo mean (20.786710) are both reported. See the [frozen plan](gulf-coda-bursts-plan.md). No source audio is needed or redistributed.
 
 **From the sound.** Needs SciPy 1.15.3, the `flac` program 1.5.0 and the public files of recorder S06_RH401, first deployment, from [NOAA's archive](../SOURCES.md#srhgom-gulf-rockhopper-recordings). [gulf-codas-sources.csv](gulf-codas-sources.csv) has names, sizes, MD5 and SHA-256 sums of the 42 files read whole (53 GB): 40 hours in `$D` and the two of 7 July in `$J`. The season count reads the first 20 MB of each of the 3,064 files, about 61 GB in all, in `$M`.
 

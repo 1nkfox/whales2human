@@ -99,7 +99,9 @@ def main():
     p = (1 + sum(x >= t_obs for x in null)) / (DRAWS + 1)
     lo, hi = null[int(.025 * DRAWS)], null[int(.975 * DRAWS)]
     print(f"hours={len(hours)} encounters={len(groups)} accepted_all=82 after_first_50={total}")
-    print(f"pairs_8_to_60s={t_obs} null_mean={mean:.6f} null_95=[{lo},{hi}] p_one_sided={p:.6f} ratio={t_obs/mean if mean else float('nan'):.6f}")
+    analytic = sum(expected(len(ts)) for ts in observed.values())
+    print(f"pairs_8_to_60s={t_obs} analytic_expected={analytic:.6f} null_MC_mean={mean:.6f} null_95=[{lo},{hi}] p_one_sided={p:.6f} ratio_MC={t_obs/mean if mean else float('nan'):.6f}")
+    print("draw order: hour first appearance in gulf-codas.csv, then accepted events per hour; pinned CSV hash fixes this order")
     print("leave_one_encounter_out observed/expected ratios:")
     for enc in sorted(groups):
         obs = t_obs - pairs(groups[enc])
