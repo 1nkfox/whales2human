@@ -7012,6 +7012,39 @@ for the array. Look for 0/9 wins on 1987 cue cases, zero joint
 passes at true alignment, and 11, 69 and 1,984 verified rows
 including controls and shifts.
 
+## Accuracy of the Monterey click table
+
+[Results](monterey-accuracy-card.md) · [Plan](monterey-accuracy-plan.md) · [note](monterey-accuracy-note.md)
+· [reserved visits](monterey-accuracy-reserved.csv). Needs numpy 2.3.5, scipy 1.16.3 and matplotlib.
+The marks and the key are here, so the score needs no download (`D` can be any folder):
+
+```sh
+python3 -s -E experiments/monterey_accuracy.py "$D" score
+```
+
+Expect the first part of [this file](monterey-accuracy-score.txt): judge 3 calls 13 of 27 loud planted
+clicks and 0 of 48 empty moments a click, "judging usable: False". The last block has the [true chances](monterey-accuracy-chances.csv)
+of being drawn as weights (judge 1: 87%, 78 to 95) and leaves out background that the pilot had used.
+
+For the rule, `D` holds the pinned [table](../SOURCES.md#s470o-monterey-catalogue) as `clicks_soldeg.csv` and the
+authors' daily detections of 2015 to 2018, cut to begin, end and occupancy of the spectrogram rows:
+
+```sh
+U=https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54
+curl -fsS "$U/outputs/files/acoustic_outputs/clicks_soldeg.csv" -o "$D/clicks_soldeg.csv"
+python3 -s -E experiments/monterey_accuracy.py "$D" raw --procs 3
+python3 -s -E experiments/monterey_table_rule.py "$D"
+```
+
+Expect 415,537 rows rebuilt with none missing or extra, and 205 even trains at 0.500 s, 200 of them on 25 to 28 July 2016. `raw` checks each of the 1,197 days against [its git hash](monterey-accuracy-raw.txt).
+The sound steps are `draw --pilot`, `fetch --pilot`, `draw`, `fetch`, `train`, `sheets` and `pulses`. They stream
+about 14 GB from MBARI. `sheets` writes key and half-minutes to `D` and says whether
+they are the published ones. The pictures are not included. `chances` needs the table and both draws, no sound.
+`draw --fresh SEED` makes a new sample instead of the published one.
+
+If a download fails, `fetch` and `raw` end with an error. Run them again and they fetch what is missing. The later steps stop
+unless everything is there. `test` breaks downloads on purpose and checks this, and checks the chances and the fresh draw, without network.
+
 ## Monterey overlap
 
 [Result](../theories/current/monterey-overlap.md) · [Plan](monterey-overlap-plan.md)

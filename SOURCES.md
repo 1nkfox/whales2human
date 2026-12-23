@@ -1263,6 +1263,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @SeiOkami · [#1504](https://github.com/DenisSergeevitch/whales2human/pull/1504) | [T-1125 opening rhythm](experiments/clan-openings/README.md) | Reuse [S02 v2](#s02-pacific-codas) as in [#1125](https://github.com/DenisSergeevitch/whales2human/pull/1125), same SHA-256. Date and year reconcile the split. Area, clan label and repertoire group select comparisons, coda number checks uniqueness, and counts and annotation intervals yield model features. No source rows redistributed. |
 | 2026-12-21 | @weals-theater · [#621](https://github.com/DenisSergeevitch/whales2human/pull/621) | [T-621](theories/failed/azores-buzz-order.md) | [S340A](#s340a-azores-dive-segments) · Use one-minute buzz counts and movement in adjacent segments, training in 2017–18 and evaluating in 2019. |
 | 2026-12-22 | @weals-theater · [#1124](https://github.com/DenisSergeevitch/whales2human/pull/1124) | [T-1124](theories/failed/coda-1124.md) | Reuse [S02](#s02-pacific-codas) v2 labels, dates, locations, counts and gap shares to compare distance across dates within clan and type. |
+| 2026-12-22 | @yesetsissenov · [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) | [T-1670 · Accuracy of the Monterey click table](experiments/monterey-accuracy-card.md) | [S470O](#s470o-monterey-catalogue): click times up to 10 December 2018, dates only after that, and the 1,218 daily detection tables of 2015 to 2018 (those after 10 December 2018 not opened). [S470M](#s470m-monterey-recordings): 42 s of the 256 kHz and the 16 kHz files for up to 336 half-minutes and 68 pilot ones, deleted after use. No sound or source table redistributed. |
 | 2026-12-21 | @weals-theater · [#624](https://github.com/DenisSergeevitch/whales2human/pull/624) | [T-624](theories/failed/echo-pace.md) | [S-AZORES-ECHO](#s-azores-echo-surface-returns-and-pressure) · Join last prey and bottom knots to one click later and score interval forecasts. |
 | 2026-12-22 | @weals-theater · [#1123](https://github.com/DenisSergeevitch/whales2human/pull/1123) | [T-1123](theories/failed/coda-1123.md) | Reuse [S07](#s07-wham-clips) by Paradise et al., WhAM and the Dominica Sperm Whale Project. Use the 1,501 numbered WAVs in orrp/DSWP revision a2e5d6dd, CC BY 4.0. Verify aggregate SHA-256 69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea over binary WAV digests in numeric order. Keep inputs outside Git. No source files redistributed. |
 | 2026-12-21 | @weals-theater · [#629](https://github.com/DenisSergeevitch/whales2human/pull/629) | [T-629](theories/failed/layer-pass.md) | Reuse [S148M](#s148m-norwegian-minute-records), [S160W](#s160w-norway-2019-paired-tags), [S101T](#s101t-paired-tag-times), [S164F](#s164f-double-deployments) · Paired clocks, baseline masks, field assignments and exclusions, minute depths and feeding flags. Fit on 2005 and 2017, score 2019 crossings. Credit the proximity audit [#401](https://github.com/DenisSergeevitch/whales2human/pull/401) for singling out 241. |
@@ -3940,6 +3941,12 @@ and mixed pairs on different dates. No recordings redistributed.
 See also @crimeacs in [#296](https://github.com/DenisSergeevitch/whales2human/pull/296)
 for an earlier use of the archive with different cuts and detector.
 
+[#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) also streams the daily
+16 kHz files, whose clock differs from the originals by whole seconds
+in a quarter of the half-minutes checked. MBARI asks to cite
+John P. Ryan et al. (2016), [New Passive Acoustic Monitoring in Monterey
+Bay National Marine Sanctuary](https://doi.org/10.1109/OCEANS.2016.7761363).
+
 ## S470O Monterey catalogue
 
 William K. Oestreich, Kelly J. Benoit-Bird, Briana Abrahms, Tetyana
@@ -3952,6 +3959,19 @@ Repository MIT, copyright 2023 Will Oestreich. Counted 770,517
 candidate marks by minute for sampling only. See their
 [processing](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/code/1_processing/presence.R).
 The original recordings retain the separate S470M terms.
+
+[#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) checks the table
+for 2015 to 2018 ([card](experiments/monterey-accuracy-card.md)) and also uses the
+authors' [daily detections](https://github.com/woestreich/cachalot_seasonal/tree/3b83f194c4cbd3851865e5a922436273975a0b54/data/BLED).
+The rule in presence.R rebuilds the released rows exactly but favours paces near a
+quarter second. **Visits from 17 December 2018 to the end of 2022 are
+[reserved](experiments/monterey-accuracy-reserved.csv) for later tests.**
+Already seen of them: 48 half-minutes of 2019 to 2022 by [#470](https://github.com/DenisSergeevitch/whales2human/pull/470), one
+minute every four hours by [#1568](https://github.com/DenisSergeevitch/whales2human/pull/1568), and rows, dates and trains per
+visit by an earlier count of ours. The four visits of December 2018
+are spent, so [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651) and [#1673](https://github.com/DenisSergeevitch/whales2human/pull/1673) leave them out.
+On 25 to 28 July 2016 the table has 3,801 clicks in trains of exactly
+0.500 s. A machine is likely, the source is not checked.
 
 ## S358G Unit labels
 
