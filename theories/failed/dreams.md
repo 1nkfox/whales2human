@@ -52,6 +52,7 @@ So a part belongs to the start of the rest whatever the pose, and a part may bel
 
 ## Limits
 
+- **All dates are spent in this project** for other questions, 10 April 2015 (100a, 100b) as an already scored one. Without them 49 jolts in 21 rests lie at .35 (two-sided p = .0005).
 - Five whales of one place. No brain, eye or breath record, so nothing here shows a stage of sleep.
 - 74 jolts. A doubling toward the end would have been found in 41% of made-up sets only, a threefold rise in 75%. The reverse is no matter of power.
 
