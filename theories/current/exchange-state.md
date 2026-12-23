@@ -63,7 +63,7 @@ Our own simulation had said that a medium link would be found only 72% of the ti
 
 - **Encounter by encounter** it is longer in exchanges coming up than going down in 6 of 6, by 0.32 s on average. Three of the six means for going down rest on one exchange each.
 - **Two forms, not one stretched call.** In all eight encounters with 40 or more of these codas, two humps fit the durations much better than one. The same holds inside five single whales, by their own codas. On sw100a all 13 of its own while sinking were fast and all 11 while rising were slow.
-- **Not every whale is so clear.** On sw061b half of its own codas while sinking were slow.
+- **In real dives the slow form is absent.** *Added on 24 December 2026.* "Going down" held two movements. On the descent of a deep dive none of the wearers' own 51 `1+1+3` lasted 0.925 s or more (six tags). While they sank gently near the surface 125 of 176 did. The slow codas of sw061b on the way down, half of its own, are all of the gentle kind. On the five tags that allow it the call lasts 0.69 to 0.78 s in real dives and 0.75 to 1.36 s elsewhere ([output](../../experiments/exchange-state/dives-output.txt)). A second agent, given the data and a description in words, pointed this out and got 51 and 123 of 174. These are the tags of the lead, looked at again.
 - **[T-1339](pressure-tempo.md) found no effect of depth on the length of a call.** It did not separate the way down from the way up. That may be why its groups went both ways.
 
 [Sharma et al. 2024](https://doi.org/10.1038/s41467-024-47221-8) describe tempo as one of the features that make up a coda. If the lead holds, tempo goes with what the whales are doing.
@@ -125,7 +125,7 @@ With all calls and not one a minute, the duration makes the forecast slightly wo
 - **New days, not new whales.** Some whales wore tags in both sets. All 14 dates have been used before, and [F04](../failed/dive-state.md) had seen a link of coda kind with dive state on them.
 - **It is mostly about deep dives.** A coda lasts 0.50 s on average in the 38 exchanges on the way down below 50 m, and 0.90 s in the 6 above.
 - **Group or wearer?** Codas of the others say as much as its own. In 29 exchanges on the way down a second tag could be lined up, and in 25 that whale was going down too. Too few disagree to separate the two.
-- **By-product or signal?** Effort, air or posture may set the tempo without anyone meaning anything by it. Speed inside sinking or rising showed no steady link with duration.
+- **By-product or signal?** Effort, air or posture may set the tempo without anyone meaning anything by it. The short `5R1` cannot serve as a comparison: 199 of the 200 made by the wearers come from real dives, so nobody knows how long it would be elsewhere. Speed inside sinking or rising showed no steady link with duration.
 - **The lead was found after the score,** on all encounters at once, among many looks.
 - The kinds of codas and their makers are those of the table. We did not listen to the sound.
 
