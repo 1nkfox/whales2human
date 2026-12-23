@@ -41731,6 +41731,12 @@ Whether two lists hold the same buzz, [expected output](towards-buzz/both-lists-
 "$P" -I experiments/towards-buzz/both_lists.py "$D"
 ```
 
+Without buzzes listed near the surface, [expected output](towards-buzz/surface-output.txt):
+
+```sh
+"$P" -I experiments/towards-buzz/surface.py "$D"
+```
+
 ## Feed and stay
 
 [Result](../theories/failed/feed-and-stay.md) · [Plan](feed-and-stay/plan.md) · [Expected output](feed-and-stay/output.txt).
