@@ -20,6 +20,12 @@ For a change s = L − L0, split a hypothetical correction equally: B shortens b
 
 Of 2,681 S01 windows, 34 had ties, 1,631 failed role requirements, 829 failed within-round lag, two the gap and three history. No qualifying history gained more marks. All 11 group omissions favored repeat by 47.735–64.139 ms, rather than the required 5 ms improvement from half. Only 114b favored half as a group, with one case. The most negative group was 100b (−113.749 ms gain). [After scoring](carry.md), we allowed any one shared fraction k from 0 to 1. Even in hindsight the maximum saving was only **1.052 ms**, at 721/35425 (about 2.04%); all reoptimized omissions saved less than 1.5 ms. [Calculation](carry.py) evaluates all floor and target crossings of a piecewise linear loss. This is an upper bound on this family here, not a population bound.
 
+### Smaller corrections
+
+Across the same 182 S01 cases, **every fixed correction from 10% through 100% raised mean absolute error** relative to repeating B’s previous duration. The best in that range was 10%: 57.290 vs 53.510 ms, weighting groups equally. Dropping each group in turn and choosing the best fraction again still cost 2.427–5.164 ms.
+
+The 10% cutoff came from [@sergey-nechaev’s post-score review with Claude Code](https://github.com/DenisSergeevitch/whales2human/pull/2125#issuecomment-7996470994). Resampling groups shows how the best-fitting fraction varies. It does not tell us how long B would have called without a response or rule out occasional adjustments.
+
 ## Drift and convergence are different questions
 
 One S01 A outcome was unusable, leaving 181 dual outcomes. With actual durations a and b, a protected offset means small **change** in signed separation: |s + (b−pB) − (a−pA)|. It averaged 192.086 ms at last marks versus 180.549 ms at starts. Mirroring the duration changes gave 212.414 ms, but rotating intact changes across same-excerpt, ordered-role, previous-order blocks gave **189.545 ms**, better than the real alignment. Only 106 rows could change their duration difference. The overall protection criterion fails. On switches alone the 8.605 ms drift reduction beat rotation by only 0.105 ms, becoming −0.061 ms versus rotation on reannotation.
@@ -78,3 +84,5 @@ python -I -B check.py "$D" | diff -u check.txt -
 ```
 
 Expect 36 tests and five empty diffs. [Independent arithmetic](check.py) · [Output](check.txt). Re-read the verified inputs using rational conversion and reconstruct the windows, including rejections. Check eligibility against cropped prefixes on all 5,794 windows across the four overlapping panels. Verify reservations, errors, bounds by slope sweep and rotation averages by explicit shifts. The checker shares the manifest verifier and some structures and subset predicates. This is a computation check, not new data. In scores.txt, extended counts later extensions of history marks; W/T/L compare half to repeat. Miss locators list P/Q/A/B rows in time order including the header in row numbering. In carry.txt, table order is both / prior only / actual only / neither. In specificity.txt, W/L are changes relative to each comparator, not overall hits and misses. Display rounding is after aggregation.
+
+For the [review check](#smaller-corrections) only, use a separate copy of this directory. In `carry.py` → `best`, replace `{F(0), F(1)}` with `{F(1, 10), F(1)}` and `if 0 < k < 1:` with `if F(1, 10) < k < 1:`. This checks both endpoints and every interior crossing, not a grid. Run `python -I -B carry.py "$D"` there. In S01 expect `all B 182 k 1/10 max_gain_ms -3.7796`; the 11 `omit/` rows all choose `1/10` with gains from −5.1635 to −2.4268 ms. Negative gain means higher error. The original replay above is unchanged.

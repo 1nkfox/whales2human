@@ -2594,7 +2594,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1703](https://github.com/DenisSergeevitch/whales2human/pull/1703) (@Dmitlaw). No discovery changed. The [T02 second-click adjustment](theories/failed/second-click-delay.md) raised timing error in all three samples. It tests a click after both starts and leaves the W03 start order and progress bar unchanged.*
 
-2026-12-23 · @ERuban · [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125). No discovery changed. [Correcting for start lag](experiments/end-lock/README.md) hurt last-click forecasts. Projecting both old durations already predicts many closer finishes after both starts are known. This does not change W03 or establish a listener effect.
+2026-12-23 · @ERuban · [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125). No discovery changed. [Correcting for start lag](experiments/end-lock/README.md) hurt last-click forecasts. The [10–100% check](experiments/end-lock/README.md#smaller-corrections) concerns prediction error on the same S01 cases, not a biological limit. Projecting both old durations already predicts many closer finishes after both starts are known. This does not change W03 or establish a listener effect.
 
 *Reviewed 2026-12-22 in [#491](https://github.com/DenisSergeevitch/whales2human/pull/491). No discovery changed. [Deadline test](theories/failed/regular-deadline.md) · The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. The only voice-separated pair fits.*
 
