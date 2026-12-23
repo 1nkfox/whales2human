@@ -3236,4 +3236,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
 
-2026-12-23 · [NEW] · No discovery changed. Follow-up to [#1872](https://github.com/DenisSergeevitch/whales2human/pull/1872): repairs the 9 two-cell rows in `theories/failed/README.md` and upgrades `tools/ledger_pilot.py audit --base` to validate every pipe block and data row in any modified index table (catching blank lines inserted above unchanged rows).
+2026-12-23 · [#1983](https://github.com/DenisSergeevitch/whales2human/pull/1983) · No discovery changed. Follow-up to [#1872](https://github.com/DenisSergeevitch/whales2human/pull/1872): repairs the 9 two-cell rows in `theories/failed/README.md` and upgrades `tools/ledger_pilot.py audit --base` to validate every pipe block and data row in any modified index table (catching blank lines inserted above unchanged rows).
