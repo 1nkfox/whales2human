@@ -3227,3 +3227,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
+
+2026-12-23 · @aklto · [#1595](https://github.com/DenisSergeevitch/whales2human/pull/1595) · No discovery changed and the progress bar is unchanged. Formatting fix only: restores 14 blank lines (paragraph breaks) in the #1174, #1176 and #1177 sections of `experiments/README.md` that earlier merges of main had removed.
