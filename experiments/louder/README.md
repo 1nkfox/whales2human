@@ -9,7 +9,7 @@ python3 -I experiments/louder/stereo_level_sensitivity.py "$S19A_CSV" "$S07_DIR"
 python3 -I experiments/louder/stereo_level_sensitivity_check.py "$PRIVATE_OUT_DIR"
 ```
 
-The primary command requires NumPy, SciPy and pandas. The second uses only the Python standard library and checks the private derived coda table against all three channel contrasts and all 81 offsets. S19A terms remain unclear; share only aggregate output.
+The primary command requires NumPy, SciPy and pandas. It computes the frozen 10,000-rotation null interval and two-sided p for the pooled, channel-only and all 81 offset estimates. The second uses only the Python standard library; it independently recounts all contrasts and offsets, then recomputes the main pooled interval/p with an independent Monte Carlo stream (tolerances 0.20 dB and 0.03). S19A terms remain unclear; share only aggregate output.
 
 Python 3.11 or newer with NumPy, SciPy, pandas, xlrd and soundfile. `check.py` needs only the standard library. Inputs, all outside the checkout:
 

@@ -111,16 +111,58 @@ def score(v):
             if near:vals.append(v[i]-np.mean(near))
     return (float(np.mean(vals)) if len(vals)>=5 else None,len(vals))
 
+def permutation(v,rng):
+    # Reproduce score.py's within-run circular rotations; enumerate each run's shifts,
+    # then draw the same independent per-run shift family with its frozen RNG seed.
+    order=np.argsort([r['on'] for r in records]); rr=[records[i] for i in order]; vv=np.asarray(v)[order]
+    on=np.array([r['on'] for r in rr]); off=np.array([r['off'] for r in rr]); own=np.array([r['focal'] for r in rr],bool)
+    gap=np.r_[False,on[1:]-np.maximum.accumulate(off)[:-1]>60]
+    groups=[]
+    for part in np.unique(np.cumsum(gap)):
+        ix=np.flatnonzero(np.cumsum(gap)==part); a,e,w,y=on[ix],off[ix],own[ix],vv[ix]
+        ii=np.flatnonzero(w)
+        if len(ii)<2:continue
+        ov=np.array([np.any((a[~w]<e[k])&(e[~w]>a[k])) for k in ii]); aft=np.array([np.any((e[~w]<=a[k])&(a[k]-e[~w]<5)) for k in ii])
+        groups.append((a[ii],y[ii],ov|aft,np.zeros(len(ii),bool)))
+    def one(masks):
+        got=[]
+        for (a,y,_,_), (mark,drop) in zip(groups,masks):
+            for k in np.flatnonzero(mark & np.isfinite(y)):
+                near=(~mark)&(~drop)&np.isfinite(y)&(np.abs(a-a[k])<60); near[k]=False
+                if near.any():got.append(float(y[k]-y[near].mean()))
+        return float(np.mean(got)) if len(got)>=5 else np.nan
+    base=[(g[2],g[3]) for g in groups]; real=one(base)
+    per=[]
+    for a,y,mark,drop in groups:
+        sums=[]; counts=[]
+        for shift in range(len(mark)):
+            m=np.roll(mark,shift); z=np.roll(drop,shift); ds=[]
+            for k in np.flatnonzero(m & np.isfinite(y)):
+                near=(~m)&(~z)&np.isfinite(y)&(np.abs(a-a[k])<60); near[k]=False
+                if near.any():ds.append(float(y[k]-y[near].mean()))
+            sums.append(sum(ds)); counts.append(len(ds))
+        per.append((np.asarray(sums),np.asarray(counts)))
+    null=[]
+    for _ in range(10000):
+        sm=ct=0
+        for sums,counts in per:
+            j=int(rng.integers(len(sums))); sm+=sums[j]; ct+=counts[j]
+        null.append(sm/ct if ct>=5 else np.nan)
+    null=np.asarray(null); null=null[np.isfinite(null)]; center=float(null.mean()); half=float(np.quantile(np.abs(null-center),.95)); delta=real-center
+    p=float((1+np.sum(np.abs(null-center)>=abs(delta)))/(1+len(null)))
+    return {"observed_db":real,"null_mean_db":center,"centered_db":delta,"ci95":[delta-half,delta+half],"p_two_sided":p,"null_n":int(len(null))}
+
 def sat_summary(field,totalfield,ch):
     a=[r[ch][field] for r in records if r['focal']]
     n=[r[ch][totalfield] for r in records if r['focal']]
     return {"hits":sum(a),"windows":sum(n),"fraction":sum(a)/sum(n) if sum(n) else None}
 
 result={"n_rows":len(records),"n_focal":sum(r['focal'] for r in records),"channels":{},"offsets":[]}
+rng=np.random.default_rng(1)
 for name,key in [('pooled','pooled'),('ch1','ch1'),('ch2','ch2')]:
-    vals=[r[key][1] for r in records]; c,n=score(vals); result['channels'][name]={"company_contrast_db":c,"marked_n":n,"focal_n":sum(r['focal'] for r in records),"threshold_tail_sat":sat_summary(4,7,key),"rail_tail":sat_summary(5,7,key),"threshold_peak_sat":sat_summary(2,6,key),"rail_peak":sat_summary(3,6,key)}
+    vals=[r[key][1] for r in records]; c,n=score(vals); result['channels'][name]={"company_contrast_db":c,"marked_n":n,"focal_n":sum(r['focal'] for r in records),"permutation":permutation(vals,rng),"threshold_tail_sat":sat_summary(4,7,key),"rail_tail":sat_summary(5,7,key),"threshold_peak_sat":sat_summary(2,6,key),"rail_peak":sat_summary(3,6,key)}
 for oi in range(81):
-    vals=[r['offsets'][oi][1] for r in records]; c,n=score(vals); result['offsets'].append({"offset_ms":round(-10+oi*.25,2),"contrast_db":c,"marked_n":n})
+    vals=[r['offsets'][oi][1] for r in records]; c,n=score(vals); result['offsets'].append({"offset_ms":round(-10+oi*.25,2),"contrast_db":c,"marked_n":n,"permutation":permutation(vals,rng)})
 diff=[abs(r['ch1'][1]-r['ch2'][1]) for r in records if r['focal'] and np.isfinite(r['ch1'][1]) and np.isfinite(r['ch2'][1])]
 result['paired']={"n":len(diff),"median_abs_db":float(np.median(diff)) if diff else None,"p90_abs_db":float(np.quantile(diff,.9)) if diff else None,"share_ge_1db":float(np.mean(np.array(diff)>=1)) if diff else None}
 path=outdir/'stereo_level_sensitivity.json'; path.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')

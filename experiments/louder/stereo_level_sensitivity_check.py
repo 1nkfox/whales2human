@@ -1,5 +1,5 @@
 """Independent standard-library recount of the private sensitivity table."""
-import csv, json, math, pathlib, sys
+import csv, json, math, pathlib, sys, random
 p=pathlib.Path(sys.argv[1]); report=json.loads((p/'stereo_level_sensitivity.json').read_text(encoding='utf-8'))
 with (p/'stereo_level_sensitivity_private.tsv').open(encoding='utf-8',newline='') as f: rows=list(csv.DictReader(f,delimiter='\t'))
 def val(r,k):
@@ -21,3 +21,42 @@ offs=[]
 for i,x in enumerate(report['offsets']):
     got,n=estimate(f'offset_{i}'); assert n==x['marked_n']; assert abs(got-x['contrast_db'])<1e-9; offs.append(got)
 print('PASS',len(rows),'rows; 3 channel contrasts and 81 offsets independently match (<1e-9 dB); offset range',min(offs),max(offs))
+
+# Independent Monte Carlo implementation for the primary pooled interval/p.
+rows.sort(key=lambda r:float(r['on']))
+gaps=[]; mx=-math.inf
+for i,r in enumerate(rows):
+    on,off=float(r['on']),float(r['off'])
+    gaps.append(i==0 or on-mx>60); mx=max(mx,off)
+parts=[]; part=[]
+for r,g in zip(rows,gaps):
+    if g and part: parts.append(part); part=[]
+    part.append(r)
+if part:parts.append(part)
+groups=[]
+for part in parts:
+    own=[r for r in part if r['focal']=='1']; others=[r for r in part if r['focal']=='0']
+    if len(own)<2: continue
+    mark=[]
+    for r in own:
+        mark.append(any((float(o['on'])<float(r['off']) and float(o['off'])>float(r['on'])) or 0<=float(r['on'])-float(o['off'])<5 for o in others))
+    groups.append((own,mark))
+def c_for(shifts):
+    vals=[]
+    for (own,base),shift in zip(groups,shifts):
+        mark=base[-shift:]+base[:-shift] if shift else base
+        ys=[val(r,'pooled_tail') for r in own]
+        for i,(r,m) in enumerate(zip(own,mark)):
+            if not m or not math.isfinite(ys[i]):continue
+            near=[ys[j] for j,q in enumerate(own) if j!=i and not mark[j] and math.isfinite(ys[j]) and abs(float(q['on'])-float(r['on']))<60]
+            if near:vals.append(ys[i]-sum(near)/len(near))
+    return sum(vals)/len(vals) if len(vals)>=5 else math.nan
+real=c_for([0]*len(groups)); rnd=random.Random(20261223); null=[]
+for _ in range(10000):null.append(c_for([rnd.randrange(len(m)) for _,m in groups]))
+null=[x for x in null if math.isfinite(x)]; center=sum(null)/len(null); dev=sorted(abs(x-center) for x in null); half=dev[math.ceil(.95*len(dev))-1]; delta=real-center
+p=(1+sum(abs(x-center)>=abs(delta) for x in null))/(1+len(null))
+primary=report['channels']['pooled']['permutation']
+assert abs(real-primary['observed_db'])<1e-9
+assert abs(p-primary['p_two_sided'])<.03
+assert all(abs(a-b)<.20 for a,b in zip([delta-half,delta+half],primary['ci95']))
+print('PASS independent pooled permutation: observed',real,'CI',[delta-half,delta+half],'p',p,'within 0.20 dB / 0.03 of frozen-seed 10k result')
