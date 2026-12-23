@@ -41984,3 +41984,21 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 ```
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
+
+## Sonar recheck
+
+[Plan](sonar-recheck/plan.md) · [Expected output](sonar-recheck/output.txt) · Pages: [good hunt](../theories/failed/good-hunt.md#without-the-exposed-whales), [dive memory](../theories/current/dive-memory.md#without-the-exposed-whales), [strangers](../theories/current/strangers.md#checks).
+Needs `clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)) in `$D`. Uses the merged programs unchanged. Python 3.12.16, numpy 2.2.6.
+
+```sh
+E=experiments/sonar-recheck; F="$D/clall.txt"
+for k in good memory strangers; do python $E/recheck.py "$F" $k --plan; done
+for k in good memory "strangers 10" "strangers 180"; do python $E/recheck.py "$F" ${=k}; done   # zsh; in bash write $k
+python $E/without.py --new "$F"
+python $E/without.py experiments/good-hunt/opposite.py "$F"
+python $E/without.py experiments/good-hunt/recount.py "$F"
+python $E/without.py experiments/dive-memory/recount.py "$F"
+```
+
+About five minutes for each `strangers` line, seconds for the others. `without.py` runs any program that reads `clall.txt` line by line with the 32 tags left out, and fails if nothing was left out.
+Expect p .8660 for the good hunt, .0006, .0002 and .2728 for silence, depth and length, and 32.0% for the slide within 10 minutes.

@@ -36,7 +36,7 @@ The first three rows were named in the plan, the others chosen after the score.
 | Two dives back | p .13 | p .008 |
 | A second program sharing no code | same score, 0 of 2,000 as high | same score, 0 of 2,000 as high |
 
-So it is a warm-water result. For depth, part of it is slow drift through the day. Most of it fades within two or three dives. The table does not mark which tags were exposed to sonar or air guns.
+So it is a warm-water result. For depth, part of it is slow drift through the day. Most of it fades within two or three dives. The table does not mark which tags were exposed to sonar or air guns, but its authors do in another file: 11 of our 43 were exposed to sonar. *Corrected 2026-12-23 in [#PR](PRURL), after [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko:* Without them the verdicts stay ([table](#without-the-exposed-whales)).
 
 ## What it means for listener tests
 
@@ -53,6 +53,18 @@ What is left is large: a typical error of 25 minutes for the length of a hunt an
 
 The studies reuse 31 tags, so these rates are rough. Whales of one group may also drift together, which strangers cannot show. [#1369](https://github.com/DenisSergeevitch/whales2human/pull/1369) found that a shared drift in depth passes a companion test in 67% of its trials.
 That is the larger danger, and this page shows that single whales do drift.
+
+## Without the exposed whales
+
+[Plan](../../experiments/sonar-recheck/plan.md) pushed before the recount. 32 tags and 310 dives are left, four of the tags off Norway.
+
+| | As merged, p | Without exposed tags | p |
+| --- | ---: | ---: | ---: |
+| Silence before the hunt | .0002 | +.07 vs -.16 | **.0006** |
+| Median depth of the hunt | .0002 | +.22 vs -.16 | **.0002** |
+| Length of the hunt | .052 | -.12 vs -.16 | **.27** |
+
+**The near miss for the length is gone.** With the exposed whales it looked like a weak likeness that a larger set might show. Nothing of that is left here. A second program agrees (34 tags, because it also takes two whose only companion was exposed: silence and depth as high in 0 of 2,000, length in 362).
 
 ## What to do with it
 
