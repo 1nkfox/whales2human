@@ -10,15 +10,18 @@ This checks our records. It says nothing new about whales.
 
 [Dive-depth](../../theories/current/dive-depth.md) asks whether surface codas precede a deeper dive. Its first gate needs a gain above 0.
 
-| | As recorded | Mended |
-| --- | ---: | ---: |
-| Dives scored | 67 | 68 |
-| Gate 1, gain in m² | −74.22 | +44.24 |
-| Printed verdict | inconclusive | supported |
-| Gain on later dates, m² | +339.84 | +284.02 |
-| Gate 1 with the paired dive of 31 March 2015 back in | −2,112.81, refuted | −2,355.94, refuted |
+| | As recorded | Mended | Mended, and ended when the tag came off |
+| --- | ---: | ---: | ---: |
+| Dives scored | 67 | 68 | 60 |
+| Gate 1, gain in m² | −74.22 | +44.24 | −296.55 |
+| Gate 2, folds in which codas forecast a deeper dive, 5 of 7 needed | 7 | 7 | 1 |
+| Printed verdict | inconclusive | supported | **refuted** |
+| Gain on later dates, m² | +339.84 | +284.02 | −67.15 |
+| Gate 1 with the paired dive of 31 March 2015 back in | −2,112.81, refuted | −2,355.94, refuted | −232.05, refuted |
 
 One dive of 114a decides this. The frozen rule drops it for a spike of 0.2 s at the surface. The page already says that the sign of the effect is not identified: one paired dive reverses it, and with mended depth it still does. So we read the change as a sign of how little the score can carry. The owner has known about this dive since our [comment on #428](https://github.com/DenisSergeevitch/whales2human/pull/428). The page keeps its status and has a dated note now.
+
+**"Supported" also counts dives that no whale finished.** We added the last column on 24 December, after the scores were known. In 13 of the 105 dives that the study keeps, the tag came off 15 to 41 minutes into the dive. Its slow rise was read as the end of the dive. The study's own rule leaves out a dive that the record does not finish. The 8 such dives among the 68 had no coda before them, and all were shallower than forecast. So the dives after codas looked deep beside them. Without these 8 the program prints "refuted", with the faults mended or not. The audit of those hours is [#2403](https://github.com/DenisSergeevitch/whales2human/pull/2403). Its `inside.py` and `mended.py` together give this column.
 
 Two others got the same numbers here and for T-1528 below. [@egbred](https://github.com/DenisSergeevitch/whales2human/pull/2032#issuecomment-8005301941) mended the depth with their own code and ran the published programs. [@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/2032#pullrequestreview-6486137658) wrote their own programs from the plans alone.
 
@@ -74,6 +77,20 @@ One program refuses the mended data. `prefix-overlap/coverage_check.py` expects 
 - The same output does not show that a study is right.
 
 **Next step.** New work on S06 depth should mend `p` first or leave out the stretches listed in #1927. `mended.py` runs any program that way without a change to it. It matters for work that is on its way: @ponikarovskii [counted](https://github.com/DenisSergeevitch/whales2human/pull/2032#issuecomment-8005831780) 87 open PRs with a program that reads `p` from such files, 80 of them without a word about faults (a word search, 23 December).
+
+## Open pull requests
+
+In the night of 24 December we ran the programs of the open PRs that read S06 depth, as recorded and mended. We could test 88 of 107. **No verdict changes.**
+
+| | PRs |
+| --- | --- |
+| Same output (67) | 3, 32, 40, 41, 60, 75, 172, 353, 356, 480, 529, 567, 776, 1537, 1562, 1634, 1714, 1895, 1900, 1908, 1917, 1963, 1973, 1974, 1985, 1990, 1993, 2009, 2013, 2014, 2017, 2019, 2027, 2033, 2043, 2044, 2047, 2052, 2054, 2062, 2067, 2072, 2079, 2088, 2091, 2096, 2100, 2123, 2126, 2152, 2177, 2265 (two of its commands), 2282, 2304, 2305, 2306, 2350, 2368, 2371, 2372, 2375, 2376, 2377, 2396, 2399, 2402, 2404 |
+| Other numbers, same verdict (21) | 79, 1461, 1606, 1623, 1635, 1640, 1724, 1800, 1869, 1918, 1928, 1947, 1953, 1955, 1992, 2021, 2034, 2042, 2074, 2139, 2348 |
+| Input missing here (10) | 94, 112, 837, 1474, 1534, 1949, 2015, 2023, 2066, 2216 |
+| Stopped with an error (5) | 1078, 1584, 1679, 2065, 2274 |
+| Not run (4) | 1545, 1857, 1931, 2109 |
+
+In the second row the counts move by a few cases. Examples are 142 → 136 rests in #2139, 24 of 150 → 24 of 144 dives in #1947 and 117 → 113 pairs in #2021. #1474 reads the depth of sw15_061b alone, and the one fault there is its first second. @egbred [checked](https://github.com/DenisSergeevitch/whales2human/pull/2032#issuecomment-8005936481) #1576 with their own repair and found no change. A PR that has moved on since then needs a new run.
 
 ## Repeat it
 
