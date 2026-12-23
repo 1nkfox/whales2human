@@ -56,11 +56,11 @@ So after the planned result we planted the same moderate effect in all 14 yes/no
 | Question | Real coefficient (odds) | Lowest drawn | As low as the real one | Without 2 March 2015 | SUPPORT, of 60 | Gain as poor, of 60 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [T-254](../failed/fast-invites.md) · fast invites | +0.13 (1.14) | +0.37 | 0 / 0 | +0.26, 0 / 0 | 39 / 52 | 0 / 0 |
-| [T-262](../failed/rare-invites.md) · rare invites | -0.02 (0.98) | +0.43 | 0 / 0 | +0.21, 0 / 0 | 59 / 59 | 0 / 0 |
-| [T-265](../failed/speedup-invites.md) · speedup invites | -0.07 (0.93) | +0.39 | 0 / 0 | −0.14, 0 / 0 | 51 / 52 | 0 / 0 |
-| [T-258](../failed/opener-invites.md) · opener invites | -0.05 (0.95) | +0.41 | 0 / 0 | +0.00, 0 / 0 | 47 / 55 | 0 / 0 |
-| [T-259](../failed/opening-pause-invites.md) · opening pause invites | -0.17 (0.84) | +0.22 | 0 / 0 | −0.05, 0 / 0 | 27 / 36 | 2 / 0 |
-| [T-260](../failed/quick-answer-quick-return.md) · quick answer quick return | -0.55 (0.57) | +0.04 | 0 / 0 | −0.88, 0 / 0 | 11 / 6 | 27 / 23 |
+| [T-262](../failed/rare-invites.md) · rare invites | −0.02 (0.98) | +0.43 | 0 / 0 | +0.21, 0 / 0 | 59 / 59 | 0 / 0 |
+| [T-265](../failed/speedup-invites.md) · speedup invites | −0.07 (0.93) | +0.39 | 0 / 0 | −0.14, 0 / 0 | 51 / 52 | 0 / 0 |
+| [T-258](../failed/opener-invites.md) · opener invites | −0.05 (0.95) | +0.41 | 0 / 0 | +0.00, 0 / 0 | 47 / 55 | 0 / 0 |
+| [T-259](../failed/opening-pause-invites.md) · opening pause invites | −0.17 (0.84) | +0.22 | 0 / 0 | −0.05, 0 / 0 | 27 / 36 | 2 / 0 |
+| [T-260](../failed/quick-answer-quick-return.md) · quick answer quick return | −0.55 (0.57) | +0.04 | 0 / 0 | −0.88, 0 / 0 | 11 / 6 | 27 / 23 |
 | [T-263](../failed/regular-invites.md) · regular invites | +0.26 (1.29) | +0.22 | 0.1% / 0 | −0.01, 0 / 0 | 35 / 45 | 0 / 0 |
 | [T-255](../failed/floor-holding.md) · floor holding | +0.28 (1.33) | +0.21 | 1.2% / 0 | +0.20, 0.1% / 0 | 48 / 56 | 1 / 0 |
 | [T-261](../failed/rare-answers-rare.md) · rare answers rare | +0.12 (1.13) | +0.32 | 0 / 0 | +0.14, 0.8% / 0.3% | 27 / 34 | 8 / 2 |
@@ -93,7 +93,7 @@ All of this was done after the results were known. The planted doubling is the s
 
 ## Corrected after review
 
-**2026-12-23, @DenisSergeevitch.** This page said that six yes/no tests (T-251, T-256, T-257, T-260, T-261, T-268) could have missed a doubling of the odds and should be reopened first. **That was wrong for five of them.** It rested on the gain alone, which ignores the direction of the link. The reviewer rebuilt seven tests with separate code and compared coefficients: 0 of 600 worlds as low as the real one for T-256, T-260, T-261 and T-268, 1 of 600 for T-257 and about 24% for T-251. We get the same with 1,000 worlds for all 14 tests. The reviewer also found that T-257 and T-268 lean on 2 March 2015 (+0.63 and +0.47 without it. The table has +0.70 and +0.51, because it keeps the standard deviation of all cases). The advice to reopen the six is withdrawn. The gain counts stay in the table.
+**2026-12-23, @DenisSergeevitch.** This page said that six yes/no tests (T-251, T-256, T-257, T-260, T-261, T-268) could have missed a doubling of the odds and should be reopened first. **That was wrong for five of them.** It rested on the gain alone, which ignores the direction of the link. The reviewer rebuilt seven tests with separate code and compared coefficients: 0 of 600 worlds as low as the real one for T-256, T-260, T-261 and T-268, 1 of 600 for T-257 and about 24% for T-251. We get nearly the same with 1,000 worlds for all 14 tests. The reviewer also found that T-257 and T-268 lean on 2 March 2015 (+0.63 and +0.47 without it. The table has +0.70 and +0.51, because it keeps the standard deviation of all cases). The advice to reopen the six is withdrawn. The gain counts stay in the table.
 
 **Earlier the same day.** @siriusfreak reran much of this and found that the replies of T-252 were drawn from a type table smoothed with .2 for each cell, while the test itself uses 1. With 1 in both places T-252 finds .3 in 28 / 30 worlds and not 31 / 33, and 1 / 1 worlds are as poor as the real gain and not 1 / 2. Its reading, the 16 of 20 and the zero false support stay. The same review asked for the plainer wording of the two scenarios and of the 9%.
 
