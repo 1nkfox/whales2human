@@ -66,6 +66,23 @@ measure. The replay prints each forecast error and its source lines.
   largest run (091a tick 150373, ten calls) gave −.01334. Pressure
   only labels groups. Faults can split dives and tags can share them.
 
+## What did the calls show directly?
+
+An [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2072#issuecomment-7997119895) by @sergey-nechaev with Claude Code
+compared the mean score after shorter calls with the mean after other
+calls within each receiving tag. The differences were −.048, −.045 and
+−.014 by date, or −.036 with equal weight per date. All three go
+against the planned +.04. These are the same recordings. The reverse
+direction was examined after scoring and needs independent data.
+
+The forecast rule alone is a weak test of that question. In the
+[recount simulation](https://github.com/sergey-nechaev/whales2human/blob/d1e48010543ebd4161359cf5291cf30c0333cb6d/recounts/T-2072-bank-lead.py),
+the reviewer shuffled the labels within each tag and added .04 to the
+newly flagged outcomes. The rule still retired the forecast in 69% of
+2,000 draws. Calls within a dive may be dependent, which limits this
+shuffle check. A future test should compare against zero or the tag
+mean and check sensitivity to planted effects before scoring.
+
 ## Coverage and limitations
 
 The [Zenodo inventory](../../experiments/paired-bank-archive.md)
