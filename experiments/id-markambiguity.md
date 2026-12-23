@@ -6,7 +6,7 @@ The [#1399 extractor](id_pulse.py) takes the lexicographic maximum
 of hits, scale and offset. Different grid choices often pick the
 same detections. Of 231 files, three have a unique grid optimum,
 164 have multiple grid optima with the same cut centers, 47 have
-two different center sets and 17 have three. Only 152 misses any
+two different center sets and 17 have three. Only clip 152 misses any
 predicted marks (nine of ten recovered with three different missing
 positions). Its 2,299-sample maximum ordered shift includes a gap
 in alignment.
@@ -49,14 +49,14 @@ of the original catalogue labels.
 
 ## Replay
 
-Use base 4ba6d7d26, S01 and mono S07 in D from [sources](../SOURCES.md),
-[#2144 anchors](../../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv)
-at 5147a3601 and [#2141 edges](../../research-id-pcmfolds/experiments/id-pcmfolds-edges.csv)
-at cfe16459a. Python 3.11, NumPy 2.3.5, SciPy 1.17.1.
+In this PR checkout, use S01 and mono S07 in ../inputs from [sources](../SOURCES.md),
+[#2144 anchors](https://github.com/alitsvin/whales2human/blob/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv)
+at 5147a3601 and [#2141 edges](https://github.com/alitsvin/whales2human/blob/cfe16459a3ecb736d6f6f8a968b207cd2ed27646/experiments/id-pcmfolds-edges.csv)
+at cfe16459a. Place both CSVs in ../inputs. Python 3.11, NumPy 2.3.5, SciPy 1.17.1.
 
 ```sh
-python -IB experiments/id_markambiguity.py D \
-  ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv \
-  ../research-id-pcmfolds/experiments/id-pcmfolds-edges.csv | cmp - experiments/id-markambiguity-results.txt
+python -IB experiments/id_markambiguity.py ../inputs \
+  ../inputs/id-sharedmarks-anchors.csv \
+  ../inputs/id-pcmfolds-edges.csv | cmp - experiments/id-markambiguity-results.txt
 git diff --exit-code -- 'experiments/id-markambiguity-*.csv'
 ```
