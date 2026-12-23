@@ -71,6 +71,14 @@ as B rose from 1.058 to 1.523. Error grew from .189 to .456.
   still won against the cue in both. B flags agreed and tighter clocks
   changed no scores. Membership held throughout. No tuning.
 
+An [exploratory recount](https://github.com/DenisSergeevitch/whales2human/pull/2123#issuecomment-7996313308) by @sergey-nechaev with Claude Code
+suggests that the advantage of always predicting quieter motion may
+come from sensor samples during calls. On the same 59 calls, removing
+steps within 0.8 seconds of a marked call changed the gain over
+history from +0.112 to −0.069 in the table's units. This also removes
+real movement near calls. Only two dates remained and they disagreed.
+The cue saved 1.1% on those filtered windows, below the planned 5%.
+
 ## Limits
 
 The [archive audit](../../experiments/paired-quiet-archive.md) found
