@@ -20,6 +20,20 @@ The plan asked for at least 80% deeper after fast starts, p of at most .05, and 
 
 **Which reading is true for that whale?** After seeing the result we followed `sw140a_Coda_16` through [all its calls](../../experiments/fast-call-deeper/after.txt), beyond the 60 s of the plan. Both versions agree on every other call. The whale is at 55 m at the first call, at 149 m 66 s later and at 208 m after 116 s. The disputed reading is only about seconds 15 and 20: 80 and 88 m by the words, 65 and 64 m by the program. The whale was going down, at 1.4 m/s on average. So the missed case is most likely an error of our reading of depth and not a counterexample. This check was not planned.
 
+## How firm is it?
+
+**The pass rests on the reading of one clip.** The agent of [sergey-nechaev](https://github.com/sergey-nechaev) wrote a [third program](https://github.com/DenisSergeevitch/whales2human/pull/2054#issuecomment-7989387197) from the words of the plan, before opening ours. It also gives 5 of 5 against 1 of 6 (p .013), and 3 of 4 (p .119) when the blanking stops one bin earlier. Then it changed what the plan leaves open:
+
+| Changed after the score | The plan's bar is met |
+| --- | ---: |
+| Random seed, 20 values | 20 of 20 |
+| Where the grid of 0.5 ms starts, 15 positions | 11 of 15 |
+| End of the blanking, 25 to 35 ms, 21 values | 16 of 21 |
+
+The plan does not say where the grid starts. That is a gap in it. In all these runs `sw140a_Coda_16` is the only fast trip read as not deeper. Without this clip there is no fast trip on 20 May, and the other four are one whale on one day.
+
+**A second test failed.** [T-2084](https://github.com/DenisSergeevitch/whales2human/pull/2084) asked the same of 24 boat recordings of 2023 without tags. The caller was below the boat's hydrophone after 6 of 11 fast starts and 4 of 8 slower ones (p .61). An angle seen from a boat is not a depth, so it does not cancel this result. It does not support it either.
+
 ## What this shows and what it does not
 
 - **The tie is there on dates that did not suggest it.** But it is a small test: eleven trips, two dates, and four of the five fast ones come from one whale on one day. The whales may be the same as in 2014 to 2016.

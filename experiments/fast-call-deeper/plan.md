@@ -1,6 +1,6 @@
 # Plan: after a fast start the caller is deeper a little later, on two dates nobody has scored
 
-> **Result, added after scoring.** By these words the test held: 5 of 5 fast trips deeper, 1 of 6 slower ones, p .013. The frozen program blanks up to, but not including, the bin 30 ms after a click (step 2). It gives 4 of 5 against 1 of 6, p .067, and misses. See the [result page](../../theories/current/fast-call-deeper.md). The text below is unchanged.
+> **Result, added after scoring.** By these words the test held: 5 of 5 fast trips deeper, 1 of 6 slower ones, p .013. The frozen program blanks up to, but not including, the bin 30 ms after a click (step 2). It gives 4 of 5 against 1 of 6, p .067, and misses. The text does not say where the grid of 0.5 ms starts, and that also moves one fast trip. See the [result page](../../theories/current/fast-call-deeper.md). The text below is unchanged.
 
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Written and pushed before any depth was read for a labelled clip of May 2018. The programs were written by Claude Code (Opus 5.6), which also chose the question and the rules.
 
