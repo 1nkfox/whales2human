@@ -1,6 +1,6 @@
 # Plan: slow clicks after the last hunting click say that the caller's dive is over
 
-**Result, 23 December 2026: [failed](../../theories/failed/slow-click-surfacing.md).** The text below is the plan as it stood before the score. Only this line was added.
+**Result, 23 December 2026: [failed](../../theories/failed/slow-click-surfacing.md).** The text below is the plan as it stood before the score. Two things changed afterwards: this line was added, and the time in the [note on the wording of the added section](#added-after-review-on-23-december-2026-before-any-test-date-was-scored) was corrected from 05:45 to 05:41 UTC.
 
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Written and pushed before any recording of the test dates was opened. The programs were written by Claude Code (Opus 5.6), which also chose the question and the rules.
 

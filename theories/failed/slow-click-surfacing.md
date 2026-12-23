@@ -33,8 +33,6 @@ Mostly yes. A reader who did not know the outcomes saw the 17 runs mixed with te
 - **More noise among fewer runs.** Moving the slow clicks by up to 8 s still gave 2 to 5 runs against 17. On the seen dates it was 1 against 21.
 - **One loose reading looks better and does not count.** With any number of whales in hearing there are 24 cases, 8 without hunting (33%), +0.22 against the same date with p .03. The matched comparison stays at p .08. With almost no overlap it is 1 of 7.
 
-We also looked at another site outside this test (the AEON recorders off the south-eastern United States). There slow clicks were followed by less silence, not more: 35% of 34 cases against 53% of their peers. That look had no plan and its programs are not published, so read it as a hint only.
-
 ## What survives
 
 Slow clicks are made around the surface, as tags show. That does not make them a signal that the dive is over: one hydrophone hears males return to hunting within ten minutes after three in four such runs. A male may use them in the middle of a dive, or a second male may be the caller. Without a tag or an array we cannot tell which.
