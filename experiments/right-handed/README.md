@@ -14,6 +14,7 @@ python3 -I $E/place.py S06 S06_NEW              # where the tag sat
 python3 -I $E/more.py S06 S06_NEW
 python3 -I $E/circle.py S06 S06_NEW            # second plan, and circle_check.py
 python3 -I $E/catch.py S06 S06_NEW clall.txt --real   # third plan, and catch_check.py
+python3 -I $E/catch_why.py S06 S06_NEW clall.txt      # why those two disagree
 python3 -I $E/figure.py S06 S06_NEW side.png
 ```
 

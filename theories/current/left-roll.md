@@ -47,16 +47,17 @@ A boat with a bent keel turns to one side all the time. If whales rolled left fo
 This list of clicks leaves out the buzzes with which a whale takes its prey, but they show as breaks in the usual clicks. A [third plan](../../experiments/right-handed/plan-3.md), frozen in [0c6480e](https://github.com/boris-timofeenko/whales2human/commit/0c6480e9bf5fd894ca03b2da25aead885cd45ce5), used a break of 2 to 30 s as a stand-in for a catch, on 1,724 rolls of 17 whales.
 
 - **Rolling over goes with the hunt.** A break lies near 61% of the rolls and near 39% of any other moments at depth, more in 23 of 24 tags (p < .0001).
-- **The side does not depend on it.** At a break 62.8% go by the left side, away from one 59.9%. The difference is +2.9 points (95% from −4.2 to +9.9, p = .43). By the plan that is **a side of rolling as such.** A second program with another stand-in gives 52.9% and 64.5%, a difference of -11.6 (error 5.2, p = 0.048).
+- **Is the side bound to the catch? Undecided, for our two programs disagree.** The planned one finds 62.8% by the left side at a break and 59.9% away from it, +2.9 points (95% from −4.2 to +9.9, p = .43). By the letter of the plan that is a side of rolling as such. The second program counts only rolls in which more than half of the usual clicks are missing for 20 s. It finds the reverse, 52.9% against 64.5%, −11.6 points (p = .048).
+- **Why they differ** (`catch_why.py`): long breaks are few, 192 rolls, and there the difference hangs on the limit: −0.3 points with the limit at 30% of the clicks missing, −2 at 40%, −11 at 50% (p = .07), and at 60% −10.5 or +2 as whales with few rolls are kept or not. So near short breaks the side is the same as elsewhere. Near long ones it may be weaker, and we do not claim it.
 
-The stand-in mixes catches with pauses, so a small extra at the catch could be missed.
+A list of buzzes for these tags would settle it.
 
 ## What it may mean
 
 - **The hunt has a handedness.** After going over the left side the whale mostly goes on round, 70% of the time, and comes up by the right one. After the right side it does so in 59%. So hunting whales screw through the water, counterclockwise as seen from behind.
 - **The lopsided head** is the first thing to think of. A beam that points a little to one side, or a jaw that closes better on one side, would favor one way round. We have no test of that.
 - **Risso's dolphins turn the other way,** and their heads are lopsided too. So a lopsided head alone does not say which way.
-- **It is not a trick of the last second of a catch.** The whale has the same side when it rolls over in between.
+- **It is not a matter of the catch alone.** Away from breaks in the clicks the left side leads as well, 60% (14 of 17 whales, p = .004) and 64.5% in the second program.
 
 **Next decisive test.** Tags from another sea, by the program as it stands. Frozen: more than half of the rolls by the left side in at least 8 of 10 whales. Males of the high north would tell whether it belongs to the kind.
 
