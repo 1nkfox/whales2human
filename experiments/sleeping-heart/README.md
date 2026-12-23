@@ -33,7 +33,7 @@ Expect 2 beats in 89 windows off the whale (2 of 68 in the second program) and 2
 
 `python3 -I experiments/sleeping-heart/gusts.py "$D/S06"` is **withdrawn as a test**: it passes on every tag without a whale. It is kept for the record. `results/gusts.txt` was made in three runs, with the tags 114a 078b 085a, then 090a 090b, then 100a 100b, each with its own start of the random numbers.
 
-In its place, both after the score: `shape_off.py "$D/S06"` compares three kinds of copies on tags off the whale and at rest (6 of 89 windows against 69 of 89), and `shape_rests.py "$D/S06"` takes the 28 long rests (25). Give single tags after the folder to run them side by side, about five minutes in all.
+In its place, both after the score: `shape_off.py "$D/S06"` compares three kinds of copies on tags off the whale and at rest (6 of 89 windows against 80 of 100), and `shape_rests.py "$D/S06"` takes the 28 long rests (25) and 13 whole stretches off the whale (4). Give single tags after the folder to run them side by side, about five minutes in all.
 
 [results/beat_times.csv](results/beat_times.csv) lists the pushes of the clearest two minutes of a rest on five tags, in seconds since tag on, for anyone who has the original sound. They come from the envelope of `score.py` (peaks at least 60% of the period apart). Single times can be off by some tenths of a second.
 

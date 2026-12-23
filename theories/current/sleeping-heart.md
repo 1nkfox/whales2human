@@ -48,11 +48,11 @@ The plan asked for 1, 3 and 4 and one of 2 and 5 to speak of a heartbeat. On all
 
   | A fixed shape, above the best of 60 copies | On 13 tags off the whale | On 8 tags of whales at rest |
   | --- | ---: | ---: |
-  | Random phases, as planned | 3 of 89 | 62 of 89 |
-  | **Spectra, axes and gusts kept** | **6 of 89** | **69 of 89** |
-  | "Gusts put back", withdrawn | 89 of 89 | 68 of 89 |
+  | Random phases, as planned | 3 of 89 | 73 of 100 |
+  | **Spectra, axes and gusts kept** | **6 of 89** | **80 of 100** |
+  | "Gusts put back", withdrawn | 89 of 89 | 79 of 100 |
 
-  Of the 28 long rests 25 stand above the best of 100 such copies, and 15 of 18 without 10 April 2015. The planned score stays what it was, 24 of 28 and 14 of 18. The likeness r by itself says nothing: off the whale it is as high (.70 against .62), since a tag rings by itself.
+  Of the 28 long rests 25 stand above the best of 100 such copies, and 15 of 18 without 10 April 2015. **At that length the control leaks:** of 13 tags off the whale, each taken as one long stretch, 4 pass too, where chance would give none. They pass by a hair, by 0.01 at most, and the rests by 0.15 in the median. So a count of passes flatters the long rests, and the windows of 240 s are the fairer comparison. The planned score stays what it was, 24 of 28 and 14 of 18. The likeness r by itself says nothing: off the whale it is as high (.70 against .64), since a tag rings by itself.
 - **What test 3 cannot do.** It tells a regular source with a fixed push from noise. It does not name the source. A steady stroke of the tail, or a loose part that knocks in time, would pass it too. @siriusfreak planted such a pulse and it did. The 28 rests come from five whales, nine of them from FORK, so they are not 28 independent trials.
 - **The method.** A second program without a filter or autocorrelation agrees within one beat in 24 of 28 rests, as the plan asked. But by its own test it finds a beat in only 19, and one of these is at a wrong rate (4.6 against 13.9 on 100b). So it confirms 18. It misses all of 090b and 100b, where the push is weakest. So on two tags we depend on the first method.
 

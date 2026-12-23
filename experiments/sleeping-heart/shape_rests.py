@@ -1,4 +1,7 @@
-"""The 28 rests of the plan against 100 copies that keep spectra, axes and gusts ("both" of shape_off.py). Usage: shape_rests.py S06_DIR [TAG ...]"""
+"""The 28 rests of the plan, and every whole stretch of a tag off the whale, against 100 copies that keep spectra, axes and gusts
+
+("both" of shape_off.py). Usage: shape_rests.py S06_DIR [TAG ...]
+"""
 import importlib.util
 import pathlib
 import sys
@@ -10,7 +13,8 @@ spec = importlib.util.spec_from_file_location("shape_off", here.with_name("shape
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 s = m.s
-for tag, rests in s.HELD.items():
+for tag in sorted(f.name[:9] for f in pathlib.Path(sys.argv[1]).glob("sw*prh*.mat")):
+    rests = s.HELD.get(tag, [])
     if len(sys.argv) > 2 and tag not in sys.argv[2:]:
         continue
     m.rng = np.random.default_rng(31)

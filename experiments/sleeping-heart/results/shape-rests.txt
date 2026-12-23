@@ -1,5 +1,16 @@
+off sw14_106a at 30748: r 0.64, copies 0.64, best of 100 0.70, not above
+off sw14_106b at 32277: r 0.77, copies 0.75, best of 100 0.78, not above
+off sw14_114b at 23491: r 0.70, copies 0.69, best of 100 0.73, not above
+off sw14_119a at 33554: r 0.71, copies 0.70, best of 100 0.73, not above
+off sw14_119b at 31704: r 0.68, copies 0.67, best of 100 0.70, not above
+off sw15_078a at 35697: r 0.73, copies 0.69, best of 100 0.73, above all
 off sw15_090b at 32581: r 0.67, copies 0.64, best of 100 0.67, above all
+off sw15_090c at 30217: r 0.69, copies 0.70, best of 100 0.73, not above
+off sw15_091a at 31659: r 0.65, copies 0.67, best of 100 0.70, not above
+off sw15_091b at 29648: r 0.66, copies 0.66, best of 100 0.70, not above
+off sw15_097a at 23212: r 0.72, copies 0.59, best of 100 0.71, above all
 off sw15_100b at 33970: r 0.65, copies 0.64, best of 100 0.67, not above
+off sw16_133a at 22372: r 0.68, copies 0.65, best of 100 0.68, above all
 rest sw14_114a at 6263: r 0.61, copies 0.42, best of 100 0.47, above all
 rest sw15_078b at 4506: r 0.78, copies 0.53, best of 100 0.62, above all
 rest sw15_078b at 6366: r 0.81, copies 0.58, best of 100 0.60, above all
