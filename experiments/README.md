@@ -561,6 +561,18 @@ histories, S19A exact starts 892, 2174, 2461 and S01 starts 2208, 2496.
 
 [Plan](pace-reset/plan.md) · [Replay and report](../theories/current/pace-reset.md#replay). Expect 298 reset, 222 memory and 279 jump cases.
 
+## T-1921 · Does the recording tempo result survive different weights on later dates?
+
+[Result and input versions](../theories/current/tempo-weights.md) · [Plan](tempo-weights/plan.md) · [Analysis](tempo-weights/run.py) · [Check](tempo-weights/check.py)
+
+In 2014–16 off Dominica, 13 dates contributed 173 excerpt pairs. Agreement was 64.62% by date, 65.42% by recording, 69.98% by pair and 62.22% by comparison. Two dates supplied 321 of 442 comparisons. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/tempo-weights/run.py "$D"
+python3 -I experiments/tempo-weights/check.py "$D"
+python3 -I experiments/tempo-weights/extra.py "$D"
+```
+
 ## Turns and rhythm
 
 [Episode 5 report](../theories/current/turns-rhythm.md) ·
