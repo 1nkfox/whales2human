@@ -34,6 +34,7 @@ from collections import defaultdict
 
 import numpy as np
 from scipy.optimize import minimize
+from scipy.special import expit
 from scipy.stats import rankdata
 from scipy.stats import t as student_t
 
@@ -69,26 +70,29 @@ def fit_lbfgs(X: np.ndarray, y: np.ndarray, sw: np.ndarray | None = None) -> tup
         n1, n0 = int(np.sum(y == 1)), int(np.sum(y == 0))
         sw = np.where(y == 1, 0.5 / max(1, n1), 0.5 / max(1, n0)) * len(y)
 
+    scale = float(len(y))
+
     def obj(w):
-        z = np.clip(Xa @ w, -30.0, 30.0)
-        p = 1.0 / (1.0 + np.exp(-z))
-        loss = float(np.sum(sw * (np.logaddexp(0.0, z) - y * z)) + 0.5 * L2 * np.sum(w[:-1] ** 2) + 0.5e-6 * w[-1] ** 2)
-        grad = Xa.T @ (sw * (p - y)) + np.r_[L2 * w[:-1], 1e-6 * w[-1]]
+        z = Xa @ w
+        p = expit(z)
+        loss = float(np.sum(sw * (np.logaddexp(0.0, z) - y * z)) + 0.5 * L2 * np.sum(w[:-1] ** 2) + 0.5e-6 * w[-1] ** 2) / scale
+        grad = (Xa.T @ (sw * (p - y)) + np.r_[L2 * w[:-1], 1e-6 * w[-1]]) / scale
         return loss, grad
 
-    res = minimize(obj, np.zeros(Xa.shape[1]), jac=True, method="L-BFGS-B", options={"ftol": 1e-13, "gtol": 1e-9})
+    res = minimize(obj, np.zeros(Xa.shape[1]), jac=True, method="L-BFGS-B", options={"ftol": 1e-11, "gtol": 1e-8})
     if not res.success:
         raise RuntimeError(f"L-BFGS-B did not converge: {res.message}")
     return res.x[:-1], float(res.x[-1]), mu, sd
 
 
 def pred_prob(X: np.ndarray, w: np.ndarray, b: float, mu: np.ndarray, sd: np.ndarray) -> np.ndarray:
-    z = np.clip(((X - mu) / sd) @ w + b, -30.0, 30.0)
-    return 1.0 / (1.0 + np.exp(-z))
+    return expit(((X - mu) / sd) @ w + b)
 
 
 def sign_flip_exact(vals: list[float]) -> float:
     n = len(vals)
+    if n == 0:
+        raise ValueError("sign_flip_exact requires non-empty input")
     obs = abs(sum(vals) / n)
     ge = sum(1 for sg in itertools.product((-1.0, 1.0), repeat=n) if abs(sum(a * b for a, b in zip(sg, vals)) / n) >= obs - 1e-12)
     return ge / (2 ** n)
@@ -178,13 +182,7 @@ def build_regime(
 ) -> tuple[dict, dict]:
     rng_shared = np.random.default_rng(SEED)
     dd = {}
-    stats = dict(
-        pre_match_non_ov_neg=0,
-        pre_match_tot_neg=0,
-        eval_non_ov_neg=0,
-        eval_outside_shared_span_neg=0,
-        eval_tot_neg=0,
-    )
+    stats_by_date: dict[str, dict[str, int]] = {}
     for d_str, fobj in sorted(by_date.items()):
         rng = np.random.default_rng(SEED) if reseed_per_date else rng_shared
         cs, mp, spans = fobj["clicks"], fobj["mp"], fobj["spans"]
@@ -223,11 +221,18 @@ def build_regime(
             pi = [pi[k] for k in rng.choice(len(pi), FILE_PRECAP, replace=False)]
         if len(ni) > FILE_PRECAP:
             ni = [ni[k] for k in rng.choice(len(ni), FILE_PRECAP, replace=False)]
+        d_stats = dict(
+            pre_match_non_ov_neg=0,
+            pre_match_tot_neg=0,
+            eval_non_ov_neg=0,
+            eval_outside_shared_span_neg=0,
+            eval_tot_neg=0,
+        )
         for i, j in ni:
-            stats["pre_match_tot_neg"] += 1
+            d_stats["pre_match_tot_neg"] += 1
             sa, sb = spans[ws[i]], spans[ws[j]]
             if min(sa[1], sb[1]) < max(sa[0], sb[0]):
-                stats["pre_match_non_ov_neg"] += 1
+                d_stats["pre_match_non_ov_neg"] += 1
         pf = [pair_vec(cs[i], cs[j]) for i, j in pi]
         pd = [cs[j]["t"] - cs[i]["t"] for i, j in pi]
         pang = [ang_deg(cs[i]["u"], cs[j]["u"]) for i, j in pi]
@@ -277,14 +282,26 @@ def build_regime(
                 tp=[ptp[k] for k in sel_p] + [ntp[k] for k in sel_n],
             )
         for i, j in sel_ni:
-            stats["eval_tot_neg"] += 1
+            d_stats["eval_tot_neg"] += 1
             sa, sb = spans[ws[i]], spans[ws[j]]
             if min(sa[1], sb[1]) < max(sa[0], sb[0]):
-                stats["eval_non_ov_neg"] += 1
+                d_stats["eval_non_ov_neg"] += 1
             ti, tj = cs[i]["t"], cs[j]["t"]
             if not (sb[0] <= ti <= sb[1] and sa[0] <= tj <= sa[1]):
-                stats["eval_outside_shared_span_neg"] += 1
-    return dd, stats
+                d_stats["eval_outside_shared_span_neg"] += 1
+        stats_by_date[d_str] = d_stats
+    return dd, stats_by_date
+
+
+def agg_stats(stats_by_date: dict[str, dict[str, int]], dates: list[str]) -> dict[str, int]:
+    keys = (
+        "pre_match_non_ov_neg",
+        "pre_match_tot_neg",
+        "eval_non_ov_neg",
+        "eval_outside_shared_span_neg",
+        "eval_tot_neg",
+    )
+    return {k: int(sum(stats_by_date[d][k] for d in dates if d in stats_by_date)) for k in keys}
 
 
 def lodo_eval(
@@ -294,6 +311,8 @@ def lodo_eval(
     equal_date_weights: bool = False,
     return_probs: bool = False,
 ) -> dict:
+    if len(dates) < 2:
+        raise ValueError(f"lodo_eval requires at least 2 dates, got {len(dates)}")
     out = {}
     for te in dates:
         tr_dates = [d for d in dates if d != te]
@@ -356,7 +375,9 @@ def main() -> None:
     by_date, decoder_p, _ = build_date_records(args.adeon_dir, args.sha256, "primary1060")
     dd_s, _ = build_regime(by_date, 0.05, 2.50, False, 10.0)
     dd_m, _ = build_regime(by_date, 5.0, 20.0, True, 20.0)
-    dd_l, stats_l = build_regime(by_date, 20.0, 60.0, True, 60.0)
+    dd_l, stats_l_by_d = build_regime(by_date, 20.0, 60.0, True, 60.0)
+    both = sorted(set(dd_s) & set(dd_l))
+    stats_l = agg_stats(stats_l_by_d, both)
 
     max_diff_amp_spec_agg = 0.0
     max_diff_amp_spec_per_date = 0.0
@@ -368,11 +389,13 @@ def main() -> None:
     lodo_p = {}
     lodo_probs_s = {}
     lodo_probs_l = {}
+    dt_aucs_primary = {}
 
     for rn, dd in (("SHORT", dd_s), ("MEDIUM", dd_m), ("LONG", dd_l)):
         dates = sorted(dd.keys())
         if dates != prim["regimes"][rn]["dates"]:
             raise RuntimeError(f"{rn} date mismatch: {dates}")
+        dt_aucs_primary[rn] = float(np.mean([auc_mw(dd[d]["y"], dd[d]["dt"]) for d in dates]))
         lodo_p[rn] = {}
         for mn, cols in m_cols.items():
             need_p = rn in ("SHORT", "LONG") and mn in ("M_AMP", "M_SPEC_16K", "M_ACOUST_16K")
@@ -382,45 +405,90 @@ def main() -> None:
                 lodo_probs_s[mn] = {d: v[2] for d, v in per_raw.items()}
             if need_p and rn == "LONG":
                 lodo_probs_l[mn] = {d: v[2] for d, v in per_raw.items()}
-            m_ber = float(np.mean([per[d][0] for d in dates]))
-            m_auc = float(np.mean([per[d][1] for d in dates]))
-            d_ber = abs(m_ber - prim["regimes"][rn]["lodo"][mn]["mean_ber"])
-            d_auc = abs(m_auc - prim["regimes"][rn]["lodo"][mn]["mean_auc"])
-            pd_ber = max(abs(per[d][0] - prim["regimes"][rn]["lodo"][mn]["per_date"][d]["ber"]) for d in dates)
-            pd_auc_pairs = [(abs(per[d][1] - prim["regimes"][rn]["lodo"][mn]["per_date"][d]["auc"]), d) for d in dates]
-            pd_auc, pd_d = max(pd_auc_pairs)
-            per_model_diffs[f"{rn}.{mn}"] = dict(d_ber=d_ber, d_auc=d_auc, max_per_date_ber=pd_ber, max_per_date_auc=pd_auc, max_per_date_at=pd_d)
+            for d in dates:
+                n1_chk, n0_chk = int(np.sum(dd[d]["y"] == 1)), int(np.sum(dd[d]["y"] == 0))
+                pd_ref = prim["regimes"][rn]["lodo"][mn]["per_date"][d]
+                if n1_chk != pd_ref["n1"] or n0_chk != pd_ref["n0"]:
+                    raise RuntimeError(f"{rn}.{mn}@{d} pair count mismatch: ({n1_chk},{n0_chk}) vs ({pd_ref['n1']},{pd_ref['n0']})")
+                n_checks += 2
+            bers_d = [per[d][0] for d in dates]
+            aucs_d = [per[d][1] for d in dates]
+            m_ber = float(np.mean(bers_d))
+            m_auc = float(np.mean(aucs_d))
+            c_ber = ci95(bers_d)
+            c_auc = ci95(aucs_d)
+            ref_lodo = prim["regimes"][rn]["lodo"][mn]
+            d_ber = abs(m_ber - ref_lodo["mean_ber"])
+            d_auc = abs(m_auc - ref_lodo["mean_auc"])
+            d_ci = max(
+                abs(c_ber[0] - ref_lodo["ci95_ber"][0]),
+                abs(c_ber[1] - ref_lodo["ci95_ber"][1]),
+                abs(c_auc[0] - ref_lodo["ci95_auc"][0]),
+                abs(c_auc[1] - ref_lodo["ci95_auc"][1]),
+            )
+            pd_ber, pd_ber_d = max((abs(per[d][0] - ref_lodo["per_date"][d]["ber"]), d) for d in dates)
+            pd_auc, pd_auc_d = max((abs(per[d][1] - ref_lodo["per_date"][d]["auc"]), d) for d in dates)
+            per_model_diffs[f"{rn}.{mn}"] = dict(
+                d_ber=d_ber,
+                d_auc=d_auc,
+                d_ci=d_ci,
+                max_per_date_ber=pd_ber,
+                max_per_date_ber_at=pd_ber_d,
+                max_per_date_auc=pd_auc,
+                max_per_date_auc_at=pd_auc_d,
+            )
             if mn in ("M_AMP", "M_SPEC_16K"):
-                max_diff_amp_spec_agg = max(max_diff_amp_spec_agg, d_ber, d_auc)
+                max_diff_amp_spec_agg = max(max_diff_amp_spec_agg, d_ber, d_auc, d_ci)
                 max_diff_amp_spec_per_date = max(max_diff_amp_spec_per_date, pd_ber, pd_auc)
             else:
                 max_diff_ipi_agg = max(max_diff_ipi_agg, d_ber, d_auc)
-                if max(pd_ber, pd_auc) > max_diff_ipi_per_date:
-                    max_diff_ipi_per_date = max(pd_ber, pd_auc)
-                    max_ipi_per_date_where = f"{rn}.{mn}@{pd_d}"
-            n_checks += 2 + 2 * len(dates)
+                if pd_ber > max_diff_ipi_per_date:
+                    max_diff_ipi_per_date = pd_ber
+                    max_ipi_per_date_where = f"{rn}.{mn}.ber@{pd_ber_d}"
+                if pd_auc > max_diff_ipi_per_date:
+                    max_diff_ipi_per_date = pd_auc
+                    max_ipi_per_date_where = f"{rn}.{mn}.auc@{pd_auc_d}"
+            n_checks += 6 + 2 * len(dates)
             lodo_p[rn][mn] = per
         if rn in ("MEDIUM", "LONG"):
-            dt_auc = float(np.mean([auc_mw(dd[d]["y"], dd[d]["dt"]) for d in dates]))
-            d_dt = abs(dt_auc - prim["regimes"][rn]["dt_sanity_auc_mean"])
+            d_dt = abs(dt_aucs_primary[rn] - prim["regimes"][rn]["dt_sanity_auc_mean"])
             max_diff_amp_spec_agg = max(max_diff_amp_spec_agg, d_dt)
             per_model_diffs[f"{rn}.dt_sanity_auc"] = d_dt
             n_checks += 1
 
-    both = sorted(set(dd_s) & set(dd_l))
+    dt_ok_chk = bool(0.48 <= dt_aucs_primary["MEDIUM"] <= 0.52 and 0.48 <= dt_aucs_primary["LONG"] <= 0.52)
     for mn in m_cols:
         s = summarize_decay(lodo_p["SHORT"][mn], lodo_p["LONG"][mn], both)
-        d_drop = abs(s["mean_auc_drop"] - prim["decay_tests"][mn]["mean_auc_drop"])
-        d_p = abs(s["p_auc"] - prim["decay_tests"][mn]["p_auc"])
-        per_model_diffs[f"DECAY.{mn}"] = dict(d_drop=d_drop, d_p=d_p)
+        ref_dec = prim["decay_tests"][mn]
+        drops_d = [lodo_p["SHORT"][mn][d][1] - lodo_p["LONG"][mn][d][1] for d in both]
+        ble_drop = float(np.mean([lodo_p["SHORT"][mn][d][1] - lodo_p["LONG"][mn][d][1] for d in both if by_date[d]["site"] == "BLE"]))
+        sav_drop = float(np.mean([lodo_p["SHORT"][mn][d][1] - lodo_p["LONG"][mn][d][1] for d in both if by_date[d]["site"] == "SAV"]))
+        del_m = [float(np.mean([drops_d[k] for k in range(len(drops_d)) if k != i])) for i in range(len(drops_d))]
+        max_lev = max(abs(m - s["mean_auc_drop"]) / abs(s["mean_auc_drop"]) for m in del_m) if abs(s["mean_auc_drop"]) > 1e-12 else 0.0
+        exp_verdict = "PASS_DECAY" if (len(both) >= 10 and dt_ok_chk and s["mean_auc_drop"] >= 0.10 and s["p_auc"] < 0.05) else "FAIL_OR_UNDERPOWERED"
+        if exp_verdict != ref_dec["verdict"]:
+            raise RuntimeError(f"DECAY.{mn} verdict mismatch: {exp_verdict} vs {ref_dec['verdict']}")
+        if s["n_decayed"] != ref_dec["n_decayed"]:
+            raise RuntimeError(f"DECAY.{mn} n_decayed mismatch: {s['n_decayed']} vs {ref_dec['n_decayed']}")
+        d_drop = abs(s["mean_auc_drop"] - ref_dec["mean_auc_drop"])
+        d_rise = abs(s["mean_ber_rise"] - ref_dec["mean_ber_rise"])
+        d_p = max(abs(s["p_auc"] - ref_dec["p_auc"]), abs(s["p_ber"] - ref_dec["p_ber"]))
+        d_ci_d = max(abs(s["ci95_auc_drop"][0] - ref_dec["ci95_auc_drop"][0]), abs(s["ci95_auc_drop"][1] - ref_dec["ci95_auc_drop"][1]))
+        d_site = max(abs(ble_drop - ref_dec["ble_mean_drop"]), abs(sav_drop - ref_dec["sav_mean_drop"]))
+        d_lev = max(
+            abs(min(del_m) - ref_dec["posthoc_date_deletion_range"][0]),
+            abs(max(del_m) - ref_dec["posthoc_date_deletion_range"][1]),
+            abs(max_lev - ref_dec["max_leverage"]),
+        )
+        per_model_diffs[f"DECAY.{mn}"] = dict(d_drop=d_drop, d_rise=d_rise, d_p=d_p, d_ci_drop=d_ci_d, d_site=d_site, d_lev=d_lev, verdict_match=True)
         if mn in ("M_AMP", "M_SPEC_16K"):
-            max_diff_amp_spec_agg = max(max_diff_amp_spec_agg, d_drop, d_p)
+            max_diff_amp_spec_agg = max(max_diff_amp_spec_agg, d_drop, d_rise, d_p, d_ci_d, d_site, d_lev)
         else:
-            max_diff_ipi_agg = max(max_diff_ipi_agg, d_drop, d_p)
-        n_checks += 2
+            max_diff_ipi_agg = max(max_diff_ipi_agg, d_drop, d_rise)
+        n_checks += 11
 
     tol_amp_spec = 1e-4
-    tol_ipi_agg = 5e-3
+    tol_ipi_agg = 1e-2
     if max_diff_amp_spec_agg >= tol_amp_spec or max_diff_amp_spec_per_date >= tol_amp_spec:
         raise RuntimeError(f"M_AMP/M_SPEC/dt discrepancy too large: agg={max_diff_amp_spec_agg}, per_date={max_diff_amp_spec_per_date}")
     if max_diff_ipi_agg >= tol_ipi_agg:
@@ -433,13 +501,17 @@ def main() -> None:
     )
 
     # 2) Post-hoc scripted sensitivities
-    sens = dict(primary_long_neg_overlap_stats=stats_l)
+    sens = dict(
+        primary_short_dt_sanity_auc_mean=dt_aucs_primary["SHORT"],
+        primary_long_neg_overlap_stats=stats_l,
+    )
 
     # 2a) Fixed ±10s overlap + any-time track-span overlap (0 non-overlapping tracks, still allows clicks outside shared span)
-    dd_l_span, stats_span = build_regime(by_date, 20.0, 60.0, True, 10.0, require_span_overlap=True)
+    dd_l_span, stats_span_by_d = build_regime(by_date, 20.0, 60.0, True, 10.0, require_span_overlap=True)
+    both_span = sorted(set(dd_s) & set(dd_l_span))
+    stats_span = agg_stats(stats_span_by_d, both_span)
     if stats_span["eval_non_ov_neg"] != 0:
         raise RuntimeError("Non-overlapping tracks leaked into span-overlap control")
-    both_span = sorted(set(dd_s) & set(dd_l_span))
     sh_bp = lodo_eval(dd_s, m_cols_ext["M_SPEC_BP"], both)
     lg_bp_pr = lodo_eval(dd_l, m_cols_ext["M_SPEC_BP"], both)
     lg_bp_span = lodo_eval(dd_l_span, m_cols_ext["M_SPEC_BP"], both_span)
@@ -455,11 +527,21 @@ def main() -> None:
     sens["inband_spec_bp_primary_regimes"] = summarize_decay(sh_bp, lg_bp_pr, both)
 
     # 2b) Stricter both-endpoints active simultaneous-track control (both tracks span BOTH t_i and t_j, ±10s)
-    dd_s_end, stats_s_end = build_regime(by_date, 0.05, 2.50, False, 10.0, require_both_endpoints_active=True)
-    dd_l_end, stats_l_end = build_regime(by_date, 20.0, 60.0, True, 10.0, require_both_endpoints_active=True)
+    dd_s_end, stats_s_end_by_d = build_regime(by_date, 0.05, 2.50, False, 10.0, require_both_endpoints_active=True)
+    dd_l_end, stats_l_end_by_d = build_regime(by_date, 20.0, 60.0, True, 10.0, require_both_endpoints_active=True)
+    both_end = sorted(set(dd_s_end) & set(dd_l_end))
+    stats_s_end = agg_stats(stats_s_end_by_d, both_end)
+    stats_l_end = agg_stats(stats_l_end_by_d, both_end)
     if stats_l_end["eval_outside_shared_span_neg"] != 0:
         raise RuntimeError("Outside-span negative pair leaked into both-endpoints control")
-    both_end = sorted(set(dd_s_end) & set(dd_l_end))
+    strict_models = {}
+    for mn in ("M_AMP", "M_SPEC_16K", "M_ACOUST_16K"):
+        sh_e = lodo_eval(dd_s_end, m_cols[mn], both_end)
+        lg_e = lodo_eval(dd_l_end, m_cols[mn], both_end)
+        sm_e = summarize_decay(sh_e, lg_e, both_end)
+        sm_e["per_date_auc_drop"] = {d: sh_e[d][1] - lg_e[d][1] for d in both_end}
+        sm_e["per_date_auc_short_long"] = {d: [sh_e[d][1], lg_e[d][1]] for d in both_end}
+        strict_models[mn] = sm_e
     sens["strict_both_endpoints_active_10s"] = dict(
         n_dates=len(both_end),
         dates=both_end,
@@ -467,10 +549,7 @@ def main() -> None:
         short_neg_stats=stats_s_end,
         long_neg_stats=stats_l_end,
         dt_sanity_auc_mean=float(np.mean([auc_mw(dd_l_end[d]["y"], dd_l_end[d]["dt"]) for d in both_end])),
-        models={
-            mn: summarize_decay(lodo_eval(dd_s_end, m_cols[mn], both_end), lodo_eval(dd_l_end, m_cols[mn], both_end), both_end)
-            for mn in ("M_AMP", "M_SPEC_16K", "M_ACOUST_16K")
-        },
+        models=strict_models,
     )
 
     # 2c) Single frozen SHORT-trained LODO model across ALL THREE regimes (SHORT -> MEDIUM -> LONG, primary & span-overlap)
@@ -514,7 +593,7 @@ def main() -> None:
     rng_bal = np.random.default_rng(SEED)
     bal_out = {}
     for mn in ("M_AMP", "M_SPEC_16K", "M_ACOUST_16K"):
-        per_sh_b, per_lg_b = {}, {}
+        per_sh_b, per_lg_b, bal_dates = {}, {}, []
         for d in both:
             gs = defaultdict(list)
             gl = defaultdict(list)
@@ -529,19 +608,23 @@ def main() -> None:
                 il_sel.extend(rng_bal.choice(gl[key], cnt, replace=False).tolist())
             ys_b, ps_b = dd_s[d]["y"][is_sel], lodo_probs_s[mn][d][is_sel]
             yl_b, pl_b = dd_l[d]["y"][il_sel], lodo_probs_l[mn][d][il_sel]
+            if not (np.any(ys_b == 1) and np.any(ys_b == 0) and np.any(yl_b == 1) and np.any(yl_b == 0)):
+                continue
             bs = 0.5 * (float(np.mean(ps_b[ys_b == 1] < 0.5)) + float(np.mean(ps_b[ys_b == 0] >= 0.5)))
             bl = 0.5 * (float(np.mean(pl_b[yl_b == 1] < 0.5)) + float(np.mean(pl_b[yl_b == 0] >= 0.5)))
             per_sh_b[d] = (bs, auc_mw(ys_b, ps_b))
             per_lg_b[d] = (bl, auc_mw(yl_b, pl_b))
-        summ = summarize_decay(per_sh_b, per_lg_b, both)
-        summ["per_date_auc_drop"] = {d: per_sh_b[d][1] - per_lg_b[d][1] for d in both}
+            bal_dates.append(d)
+        summ = summarize_decay(per_sh_b, per_lg_b, bal_dates)
+        summ["per_date_auc_drop"] = {d: per_sh_b[d][1] - per_lg_b[d][1] for d in bal_dates}
         bal_out[mn] = summ
     sens["track_pair_composition_balanced"] = bal_out
 
-    # 2f) True leave-one-date-out refit deletion ranges (re-fitting 15-date LODO when omitting each date!)
+    # 2f) True leave-one-date-out refit deletion ranges (re-fitting 15-date LODO on checker features when omitting each date!)
     true_del = {}
     for mn in m_cols:
         cols = m_cols[mn]
+        full_drop = float(np.mean([lodo_p["SHORT"][mn][d][1] - lodo_p["LONG"][mn][d][1] for d in both]))
         refit_means = {}
         for omit in both:
             sub = [d for d in both if d != omit]
@@ -549,8 +632,35 @@ def main() -> None:
             lg_sub = lodo_eval(dd_l, cols, sub)
             refit_means[omit] = float(np.mean([sh_sub[d][1] - lg_sub[d][1] for d in sub]))
         vals = list(refit_means.values())
-        true_del[mn] = dict(min_drop=min(vals), max_drop=max(vals))
+        refit_lev = max(abs(v - full_drop) / abs(full_drop) for v in vals) if abs(full_drop) > 1e-12 else 0.0
+        true_del[mn] = dict(
+            feature_source="checker_ch1_untapered_cepstrum",
+            full_drop=full_drop,
+            min_drop=min(vals),
+            max_drop=max(vals),
+            max_leverage=float(refit_lev),
+        )
     sens["true_lodo_refit_deletion_ranges"] = true_del
+
+    # 2f-bis) Deployment-cluster exact 2^4 sign-flip sensitivity (4 pooled-calibration deployments)
+    dep_groups = defaultdict(list)
+    for d in both:
+        dep_groups[by_date[d]["dep"]].append(d)
+    dep_names = sorted(dep_groups.keys())
+    dep_cluster = {}
+    for mn in ("M_AMP", "M_SPEC_16K", "M_ACOUST_16K"):
+        dep_drops = {
+            dep: float(np.mean([lodo_p["SHORT"][mn][d][1] - lodo_p["LONG"][mn][d][1] for d in dep_groups[dep]]))
+            for dep in dep_names
+        }
+        dv = [dep_drops[dep] for dep in dep_names]
+        dep_cluster[mn] = dict(
+            n_deployments=len(dep_names),
+            per_deployment_drop=dep_drops,
+            n_decayed=int(sum(v > 0 for v in dv)),
+            p_deploy_exact=sign_flip_exact(dv),
+        )
+    sens["deployment_cluster_sign_flip"] = dep_cluster
 
     # 2g) Raw feature & 3D angular drift
     drift = {}

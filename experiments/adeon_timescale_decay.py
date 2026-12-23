@@ -3,7 +3,7 @@
 
 Reuses the exact merged #1060 / T-1435 4-channel direct-path 3D-DOA whale tracks, SHA-256 verification,
 and mono-Ch1 feature extraction across all 26 pinned evaluation dates (BLE & SAV, 16 kHz / 24-bit),
-evaluating 1:1 dt-matched SHORT (0.05-2.50 s) -> MEDIUM (5.0-20.0 s) -> LONG (20.0-60.0 s) decay of
+evaluating SHORT (0.05-2.50 s, unmatched to match T-1435) -> 1:1 dt-matched MEDIUM (5.0-20.0 s) -> LONG (20.0-60.0 s) decay of
 M_AMP, M_SPEC_16K, M_IPI_16K, and M_ACOUST_16K via LODO across dates and exact 2^N sign-flip p_date.
 
 Usage:
@@ -49,6 +49,7 @@ def fit_logistic_l2(X: np.ndarray, y: np.ndarray, reg: float = L2_REG) -> dict:
     Xa = np.column_stack([Xs, np.ones(len(Xs), dtype=np.float64)])
     w = np.zeros(Xa.shape[1], dtype=np.float64)
     R = np.diag([reg] * X.shape[1] + [1e-6])
+    converged = False
     for _ in range(30):
         z = np.clip(Xa @ w, -30.0, 30.0)
         p = 1.0 / (1.0 + np.exp(-z))
@@ -58,7 +59,10 @@ def fit_logistic_l2(X: np.ndarray, y: np.ndarray, reg: float = L2_REG) -> dict:
         step = np.linalg.solve(H, grad)
         w -= step
         if float(np.max(np.abs(step))) < 1e-7:
+            converged = True
             break
+    if not converged:
+        raise RuntimeError("Newton-IRLS logistic regression did not converge within 30 iterations")
     return dict(w=w[:-1], b=float(w[-1]), mu=mu, sd=sd)
 
 
