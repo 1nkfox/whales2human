@@ -146,3 +146,16 @@ for n in (9,11,15):
     for shift in (0,1440):
         print(n,shift,"rotations",len(pairs)-1)
         rotations(audio[n][1],audio[n+1][1],pairs,shift)
+print("sensitivity after removing loudest matched 48 kHz peak")
+for n in (9,11,15):
+    pairs = [(int(r["sample48"])-20*fs,int(r["sample192_at48"])-20*fs)
+             for r in rows if int(r["first"])==n]
+    first = audio[n][1]
+    times = np.array([i for i,j in pairs])
+    gaps = np.diff(times)
+    sizes = [len(g) for g in np.split(times,np.flatnonzero(gaps>fs)+1)]
+    print(n,"group sizes",sizes,"median_gap_s",round(float(np.median(gaps)/fs),5))
+    i = np.argmax(abs(first[times]))
+    print(n,"removed sample",int(times[i])+20*fs)
+    del pairs[i]
+    rotations(first,audio[n+1][1],pairs,0)
