@@ -15,7 +15,7 @@ from pathlib import Path
 
 EXPECTED_SHA256 = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 TAGS = ("sw091a", "sw091b")
-DATE = "2015-04-01"
+DATE = "01-04-2015"
 ICI_TOL_MS = Decimal("2.000")
 OFFSET_HALF_WIDTH_MS = Decimal("2.000")
 NATIVE_TICKS_PER_MS = Decimal(120)
@@ -173,7 +173,7 @@ def main() -> None:
             discordant.append(idx)
 
     print(f"input_sha256={EXPECTED_SHA256}")
-    print(f"scope=2015-04-01;tags={TAGS[0]},{TAGS[1]};source_rows={tag_counts[TAGS[0]]},{tag_counts[TAGS[1]]}")
+    print(f"scope=2015-04-01 (source Date=01-04-2015);tags={TAGS[0]},{TAGS[1]};source_rows={tag_counts[TAGS[0]]},{tag_counts[TAGS[1]]}")
     print(f"ici_candidate_edges={len(candidates)};offset_cluster_edges={cluster_n};reciprocal_unique_matches={len(matches)}")
     print(f"ambiguous_rows_A={ambiguous_a};ambiguous_rows_B={ambiguous_b};decoys={len(decoys)}")
     print(f"complete_same_call_vectors={actual_complete};complete_decoy_vectors={decoy_complete};paired_complete_comparisons={paired}")
