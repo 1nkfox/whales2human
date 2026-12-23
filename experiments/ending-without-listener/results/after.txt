@@ -1,39 +1,44 @@
-1. Right against counting alone
-                                                   100 ms, fast opening   units of the pace
-   Dominica, silence follows                              91% / 52%            58% / 37%
-      pieces of 12 clicks or more                         88% / 61%            41% / 39%
-      starts of the same buzzes read backwards            32% / 34%            21% / 25%
-   Dominica, the whale clicks on within 1 s (783)         91% / 51%            53% / 33%
-   Norway                                                 66% / 44%            58% / 36%
-      starts read backwards                               64% / 45%            60% / 40%
-   Azores, one whale                                      78% / 49%            62% / 39%
-      starts read backwards                               82% / 51%            83% / 48%
-   calls of 12 clicks or more                             96% / 64%
-   skill off Dominica, 100 ms, pieces of 12 clicks or more: 0.69 (0.60 to 0.77)
+1. Right / counting alone, skill with its 95% interval
+                                                     100 ms, fast opening                units of the pace
+   Dominica                                          91% / 52%, 0.81 (0.75 to 0.87)      58% / 37%, 0.34 (0.27 to 0.41)
+      pieces of 12 clicks or more                    88% / 61%, 0.69 (0.60 to 0.77)      41% / 39%, 0.03 (-0.04 to 0.13)
+      starts of the same buzzes read backwards       32% / 34%, -0.03 (-0.08 to 0.02)    21% / 25%, -0.05 (-0.07 to -0.02)
+   Dominica, the whale clicks on within 1 s (783)    91% / 51%, 0.81 (0.74 to 0.88)      53% / 33%, 0.30 (0.25 to 0.36)
+   Norway                                            66% / 44%, 0.39 (0.26 to 0.52)      58% / 36%, 0.33 (0.25 to 0.43)
+      starts read backwards                          64% / 45%, 0.35 (0.21 to 0.50)      60% / 40%, 0.33 (0.25 to 0.43)
+   Azores, one whale                                 78% / 49%                           62% / 39%
+      starts read backwards                          82% / 51%                           83% / 48%
+   calls of 12 clicks or more                        96% / 64%, 0.88
+   Norway, 100 ms, every forecast counted once: right 80%, starts read backwards 58%
+   Dominica, 100 ms: speaks in 81% of the pieces with a fast opening, right in 70% to 99% in single whales
+   Dominica, the limit of the main form in ms, quartiles: 48 54 69
 2. The rule with its own opening of 30 to 60 ms, Dominica
-   21% of the pieces qualify, right 97%, counting by the lengths of the calls 29%, counting on the same pieces 90%, 90% of the forecasts cannot be wrong
+   21% of the pieces qualify, right 97%, counting by the 115 calls 29%, counting on the whale's own pieces that qualify 90%, 90% of the forecasts cannot be wrong
 3. Whole buzzes from the first click, nothing cut, Dominica
    silence follows: fires in 82%, right 87%, median length 154 clicks, a random click would be right in 2%
    the whale clicks on: fires in 89%, right 84%, median length 162 clicks, a random click would be right in 2%
-4. The last nine gaps, ms: median in a date or whale, geometric mean over these
+4. The last nine gaps, ms: median within a date or whale, geometric mean over these
    calls of 16 clicks or more, Dominica       41   42   44   48   56   69   89  127  188
    buzzes, Dominica, silence follows          27   28   31   34   40   50   67   96  149
    buzzes, Dominica, the whale clicks on      25   27   30   34   41   53   69  102  161
 5. Each of the last four gaps longer than the one before. In random order under 1%
-                                                     all together   dates or whales with 5 or more equally, 95% interval
-   calls of 16 clicks or more, Dominica               86% of 74      85% (76% to 94%), 5 of them from 70% to 100%
-   calls of 16 clicks or more, Pacific                65% of 34      76% (52% to 97%), 10 of them from 0% to 100%
+                                                     all together   average over dates (from 1 call on) or whales (from 5 buzzes on), 95% interval
+   calls of 16 clicks or more, Dominica               86% of 74      85% (75% to 94%), 5 of them from 70% to 100%
+   calls of 16 clicks or more, Pacific                65% of 34      76% (52% to 96%), 10 of them from 0% to 100%
    buzzes, Dominica, silence follows                  40% of 2836    37% (29% to 45%), 20 of them from 14% to 82%
-   buzzes, Dominica, the whale clicks on              41% of 783     38% (31% to 46%), 20 of them from 15% to 75%
+   buzzes, Dominica, the whale clicks on              41% of 783     38% (30% to 46%), 20 of them from 15% to 75%
    buzzes, Norway                                     34% of 1145    30% (23% to 36%), 22 of them from 0% to 58%
    buzzes, Azores, one whale                          71% of 76    
-   dates count from one call on. Dominica by date: 2014-04-16 7 of 7, 2015-03-02 38 of 43, 2015-03-19 3 of 4, 2015-03-26 7 of 10, 2015-03-31 9 of 10
+   Dominica by date: 2014-04-16 7 of 7, 2015-03-02 38 of 43, 2015-03-19 3 of 4, 2015-03-26 7 of 10, 2015-03-31 9 of 10
+   Pacific by date: 1989-05-02 6 of 13, 2007-03-31 0 of 1, 2007-10-11 1 of 4, 2007-10-15 6 of 7, 2008-09-20 1 of 1, 2008-09-23 3 of 3, 2008-09-24 1 of 1, 2008-09-25 2 of 2, 2013-02-11 1 of 1, 2013-02-12 1 of 1
    calls of 9 to 15 clicks, Dominica: 9 of 41, and 38 of these have no gap of 100 ms from click nine on
-   the long Dominica calls with a random error on every gap: 2% error 87%, 5% error 82%, 10% error 67%, 15% error 50%, 20% error 35%
+   the long Dominica calls with a random error on every gap: 2% error 86%, 5% error 82%, 10% error 68%, 15% error 49%, 20% error 36%
    steps back inside the slowdown: long calls 2% of 201 steps, median 4 gaps | buzzes, Dominica 22% of 12682 steps, median 5 gaps | Norway 20% of 3907 steps, median 4 gaps | Azores 8% of 456 steps, median 7 gaps
-6. Does the slowdown tell that the whale will click on? Dominica, chance to pick the right one of two buzzes of a whale, 50% = no information
-   last gap 55% (50% to 60%) | last gap over the five before it 52% (48% to 57%) | growth over the last four steps 54% (50% to 57%) | last four gaps growing 51% (48% to 53%)
+6. Does the slowdown tell that the whale will click on? Dominica, share of pairs of buzzes of one whale in which the one that goes on has the larger value, 50% = no information
+   last gap 55% (50% to 60%) | last gap over the median of the five before it 52% (48% to 57%) | last gap over the fifth last 54% (50% to 58%) | last four gaps growing 51% (48% to 53%)
+   for comparison the pace before the slowdown, median of the gaps 24 to 13 before the end: 34% (29% to 39%)
 7. Counts
+   Dominica: 3686 buzzes, 36 without a pause given, 31 of the others under 60 clicks, 783 go on within 1 s, 2836 used
    Norway: 1145 of 4143 fast series of 60 clicks or more qualify
    pace of a Dominica buzz in its middle third, median whale: 17.5 ms
-   100 ms after a fast opening, Dominica, share right in single whales: 70% to 99%
+   Azores with a limit of 0.154 s in place of 0.2785 s: 27 buzzes, 17 of them with the last four gaps growing

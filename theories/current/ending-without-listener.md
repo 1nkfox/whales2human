@@ -1,79 +1,85 @@
-# T-PRNUM · Hunting buzzes slow down before they end, too
+# T-PRNUM · The 100 ms limit for the end of a call also works in hunting buzzes, off Dominica but not off Norway
 
-**A slowdown before the end of a call does not by itself show a sign for a listener.** [W01](../../discoveries/closing.md) forecasts the end of a fast call: after its first gap of 100 ms from click nine on, at most two clicks are left. A longer last gap may tell listeners that a call will soon end, [Weilgart and Whitehead](http://whitelab.biology.dal.ca/hw/Weilgart_Coda_communication_1993.pdf) wrote in 1993. So we laid the same limit over hunting buzzes, the fast clicks at the end of a chase, which are made for echoes. Off Dominica the forecast is right in 91% there (95% interval 88% to 94%), against 52% by counting clicks alone. In the calls it is 96% against 62%. And buzzes slow down in much the same way whether the whale then falls silent or clicks on.
+**That a call slows down before it ends does not by itself show a signal to listeners.** Sperm whales call to each other in short series of clicks. [W01](../../discoveries/closing.md) found that once a fast call has a gap of 100 ms, at click nine or later, at most two clicks are left. In evenly spaced calls a slightly longer last gap may tell listeners that the end is near, [Weilgart and Whitehead](http://whitelab.biology.dal.ca/hw/Weilgart_Coda_communication_1993.pdf) wrote in 1993. We tried the limit on hunting buzzes, the fast clicks at the end of a chase, which are made for echoes. Off Dominica 91% of its forecasts are right there (95% interval 88% to 94%), against 52% from the number of clicks alone. In the calls, where the limit was found, it is 96% against 62%. And these buzzes slow down in much the same way whether the whale then pauses or clicks on within a second.
 
-**Our frozen verdict is "in between".** The main form of the plan, in units of the animal's own pace, fails on buzzes: 58% against 37%. Only the limit in milliseconds works. **Off Norway and the Azores the test cannot tell the end of a buzz from its beginning,** so we claim nothing there.
+**By our frozen plan this is "in between".** The plan had two forms of the limit and a pass mark. The limit of 100 ms passes off Dominica. The main form, a limit that follows the animal's own pace, fails there. Off Norway neither form passes. So we claim nothing beyond Dominica.
 
-**A lead, seen after the score: long calls slow down more steadily.** Off Dominica each of the last four gaps is longer than the one before in 86% of the calls of 16 clicks or more, and in 40% of the buzzes.
+**A lead for the next test: long calls may slow down more steadily** than buzzes. We saw it only after the score.
 
-2026-12-23 · planned test, then exploration · @OWNER with Claude Opus 5.6 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parent: [W01](../../discoveries/closing.md) · Closest: [T-1762](rhythm-universals.md) and [T-1767](late-click.md) by @boris-timofeenko, on slow hunting clicks · [Plan](../../experiments/ending-without-listener/plan.md) · [Replay](../../experiments/ending-without-listener/README.md) · [Output](../../experiments/ending-without-listener/results/)
+2026-12-23 · planned test, then exploration · @OWNER with Claude Opus 5.6 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parent: [W01](../../discoveries/closing.md) · Closest: [T-1762](rhythm-universals.md) by @boris-timofeenko, which showed with slow hunting clicks that a late last click needs no listener · [Plan](../../experiments/ending-without-listener/plan.md) · [Replay and counts](../../experiments/ending-without-listener/README.md) · [Output](../../experiments/ending-without-listener/results/)
 
 ## The test
 
-A buzz is a series of clicks less than 0.2785 s apart. We took those with 60 clicks or more and, as planned, with at least 1 s of silence after them. Buzzes are longer and faster than calls. So each of the 115 calls behind W01 lent its number of clicks, 9 to 25, and we looked at the last 9 to 25 clicks of every buzz. From click nine on, the first long gap is the forecast. *Long* means 100 ms after a fast opening, when the median of the first six gaps is at most 60 ms. In the main form it means the same limit in units of the opening pace.
+A buzz is a series of clicks less than 0.2785 s apart. We took those with 60 clicks or more and at least 1 s without a click after them. Buzzes are longer and faster than calls. So each buzz was cut to its last 9 to 25 clicks, once for each of the 115 calls behind W01 and as long as that call. From click nine on, the first long gap is the forecast that at most two clicks are left.
 
-| Right / by counting clicks alone | 100 ms | Units of the pace (main) |
+- **Long, in ms:** at least 100 ms, in pieces whose first six gaps have a median of at most 60 ms. W01 itself asks for 30 to 60 ms, but buzzes run at about 18 ms.
+- **Long, in units of the pace (the main form):** as many times the opening pace as 100 ms is in that call, 1.7 to 3.3 times.
+- **Counting** is the share of the 115 calls that reach the same click and end within two more. It is not W01's comparison with similar calls of the same day.
+- **Skill** is 0 for counting and 1 if every forecast is right. To pass, the lower end of its interval had to reach 0.45, half of what the calls reach.
+
+| Right / by counting, skill | 100 ms | Units of the pace (main) |
 | --- | ---: | ---: |
-| The 115 calls, where the rule was found | 96% / 62% | 96% / 62% |
-| **Dominica, 2,836 buzzes of 20 whales** | **91% / 52%** | **58% / 37%** |
-| their starts, read backwards * | 32% / 34% | 21% / 25% |
-| 783 buzzes after which the whale clicks on within 1 s * | 91% / 51% | 53% / 33% |
+| The 115 calls, where the limit was found | 96% / 62%, 0.89 | 96% / 62%, 0.89 |
+| **Dominica, 2,836 buzzes of 20 whales** | **91% / 52%, 0.81 (0.75 to 0.87)** | **58% / 37%, 0.34 (0.27 to 0.42)** |
+| **Norway, 1,145 buzzes of 27 males** | **66% / 44%, 0.39 (0.26 to 0.52)** | **58% / 36%, 0.33 (0.25 to 0.42)** |
+| Azores, 76 buzzes of one whale, no vote | 78% / 49% | 62% / 39% |
+| Dominica, pieces of 12 clicks or more * | 88% / 61%, 0.69 (0.60 to 0.77) | 41% / 39%, 0.03 (−0.04 to 0.13) |
+| Dominica, 783 buzzes with more clicks within 1 s * | 91% / 51%, 0.81 (0.74 to 0.88) | 53% / 33%, 0.30 (0.25 to 0.36) |
+| Dominica, starts of the buzzes read backwards * | 32% / 34%, −0.03 (−0.08 to 0.02) | 21% / 25%, −0.05 (−0.07 to −0.02) |
 
-Whales count equally. * Chosen after the score.
+In the rows of buzzes whales count equally. * Not planned, seen after the score.
 
-- **How the verdict fell.** *Skill* is how far a forecast gets from counting towards certainty. The calls reach 0.89, and the plan asked for half of that, 0.45, at the lower end of the interval. The main form has 0.34 (0.27 to 0.42), the limit in milliseconds 0.81 (0.75 to 0.87). The plan does not say how to average skill over whales. Taken whale by whale, the main form has 0.36 (0.28 to 0.45), with the same verdict.
-- **How often it speaks.** In 74 of the 115 calls, 71 of them right, and in 81% of the buzz pieces with a fast opening. In single whales 70% to 99% of its forecasts are right.
-- **A piece of 9 to 11 clicks cannot be wrong,** because at click nine at most two are left. With pieces of 12 clicks or more the limit of 100 ms is right in 88% against 61% off Dominica, and in 96% against 64% of the calls. In units of the pace nothing remains: 41% against 39%.
-- **Nothing cut.** * Along whole Dominica buzzes from their first click, 154 clicks long at the median, the rule speaks in 82% and is right in 87%. For a click picked at random it would be 2%.
-- **Norway and the Azores.** The limit of 100 ms is right in 66% at the end of 1,145 Norwegian buzzes and in 64% at their starts read backwards. For the one whale off the Azores it is 78% and 82%.
+- **Short pieces flatter it.** In a piece of 9 to 11 clicks no forecast can be wrong, so one row leaves them out. The calls then have 96% against 64%. *
+- **Why the main form fails.** Buzzes are faster than calls, so a limit in units of their pace lies at about 50 to 70 ms. * They pass it with several clicks still to come.
+- **Controls.** Cut at a random click in the middle of a buzz, the main form speaks in under 1% of the pieces, at the end in 93%. The last gap is 173% longer than the median of the five before it off Dominica and 117% off Norway. In the median call it is 118%, in slow hunting clicks about 7% (T-1762).
+- **Whole buzzes.** * Along uncut Dominica buzzes, 154 clicks at the median, we waited for six fast gaps in a row and then for 100 ms. That gives a forecast in 82% of them, and 87% of these are right.
 
-## It marks the end of fast clicking, not of the sound
+## The slowdown does not tell a pause from more clicks
 
-The last nine gaps in ms *
+The last nine gaps in ms, medians within a date or whale and their geometric mean *
 
 | | | | | | | | | | Last |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 74 calls of 16 clicks or more | 41 | 42 | 44 | 48 | 56 | 69 | 89 | 127 | 188 |
-| Buzzes, then silence | 27 | 28 | 31 | 34 | 40 | 50 | 67 | 96 | 149 |
+| Buzzes, then a pause | 27 | 28 | 31 | 34 | 40 | 50 | 67 | 96 | 149 |
 | Buzzes, then more clicks | 25 | 27 | 30 | 34 | 41 | 53 | 69 | 102 | 161 |
 
-We found almost nothing in the slowdown that tells whether the whale will click on. Of two buzzes, four measures pick the right one in 51% to 55%, where a coin gives 50%. Part of "at most two clicks left" is also plain arithmetic. When each gap is about 1.4 times the last, only two more fit between 100 ms and the 0.2785 s that define a buzz.
+Take two Dominica buzzes of one whale, one before a pause and one before more clicks. * The longer last gap picks out the second in 55% of the pairs (50% to 60%), where a coin gives 50%. Three other measures of the slowdown do no better.
 
-## Long calls slow down more steadily
+Part of "at most two clicks are left" is plain arithmetic. Near the end each gap is about one and a half times the last. So after 100 ms only two more fit below 278.5 ms, the longest gap a buzz can have by definition.
+
+## A lead: long calls may slow down more steadily
 
 Each of the last four gaps longer than the one before, by chance under 1% *
 
-| | All together | Dates or whales equally (95% interval) |
+| | Share of all | Dates or whales equal (95% interval) |
 | --- | ---: | ---: |
-| Calls of 16 clicks or more, Dominica | 86% of 74 | 85% (76% to 94%), 5 dates |
-| Calls of 16 clicks or more, Pacific | 65% of 34 | 76% (52% to 97%), 10 dates |
+| Calls of 16 clicks or more, Dominica | 86% of 74 | 85% (75% to 94%), 5 dates |
+| Calls of 16 clicks or more, Pacific | 65% of 34 | 76% (52% to 96%), 10 dates |
 | Buzzes, Dominica | 40% of 2,836 | 37% (29% to 45%), 20 whales |
 | Buzzes, Norway | 34% of 1,145 | 30% (23% to 36%), 22 whales |
 | Buzzes, Azores | 71% of 76 | one whale |
 
-This is a lead and not a result. People marked the calls and a program the buzzes, and a lost click breaks the steps. The whale off the Azores is as steady as the calls of the Pacific. 43 of the 74 long calls come from one date, 38 of them steady. And of the 41 calls with 9 to 15 clicks only 9 are steady, while 38 never reach 100 ms from click nine on.
+People marked the calls and a program the buzzes, and a lost click breaks the steps. The whale off the Azores is as steady as the calls of the Pacific, where five of the ten dates have a single call. 43 of the 74 long calls off Dominica come from one date. And short calls are not steady: 9 of the 41 with 9 to 15 clicks.
+
+**[Next test, frozen](../../experiments/ending-without-listener/next.md):** one program marks the clicks of both, on dates and whales not used here. The lead holds if at least 60% of the long calls are steady and less than half of the buzzes, with their intervals. It fails if the buzzes reach the share of the calls.
 
 ## What it does not show
 
-- **That calls carry no mark.** W01 stands as a forecast. The slowdown alone is just no evidence for a mark. [Universal punctuation](../failed/punctuation.md) was retired before on other grounds.
-- **That calls and buzzes slow down for the same reason.** A hunting whale may space its clicks out because its prey gets away and it has to look farther again ([Fais and colleagues 2016](https://www.nature.com/articles/srep28562)).
+- **That calls carry no signal.** Listeners can use a habit of the body. The plan kept the sentence "W01 is no evidence of punctuation" for a pass of the main form, so we do not write it. W01 stands as a forecast.
+- **That calls and buzzes slow down for the same reason.** We found no measurement of why the last gaps of a buzz grow. Whales seem to strike in the last seconds of most buzzes ([Fais and colleagues 2016](https://doi.org/10.1038/srep28562)). After that they may be busy with the catch or already searching again. That is our guess.
 - **That nobody listens to a buzz.** Other whales may overhear it.
 
 ## How it was checked
 
-- The plan was committed before the end of any buzz was measured, but only locally, so nobody else can confirm the time. The program could already score buzzes then. It had been run on calls and on made-up buzzes.
-- A second agent wrote [its own program](../../experiments/ending-without-listener/check.py) from the text of the plan alone. It gives the same shares and the same verdict. A third tried to break the first draft and found the backwards starts, the buzzes that go on and the steady calls. Both were Claude as well.
-- **One row of the output is no evidence.** With W01's own opening of 30 to 60 ms the rule is right in 97%, against 29% by counting. But buzzes run at about 18 ms, so mostly short pieces inside the slowdown open like that. 90% of these forecasts cannot be wrong, and counting on the same pieces gives 90%.
+The plan was committed before the end of any buzz was measured, but only locally, so nobody else can confirm the time. The scoring program existed by then. It had been run on calls and on made-up buzzes only.
 
-## What to test next
-
-1. **Frozen, for dates and whales not used here.** Calls of 16 clicks or more that pass steps 1 to 3 of W01, from at least five dates. Buzzes as defined above, from at least five whales with 20 each. Take the share in which each of the last four gaps is longer than the one before, averaged over dates and over whales. The lead holds with at least 60% in calls and less than 50% in buzzes. It fails if buzzes reach the share of the calls. Anything else is undecided.
-2. Line up calls and buzzes of the same pace at their first gap of 100 ms. How well does timing alone tell them apart, and after how many clicks?
+Another agent wrote [its own program](../../experiments/ending-without-listener/check.py) from the text of the plan and of W01. For the calls and the Dominica buzzes it gives the same shares and the same verdict. Others tried to break the drafts and counted again from the text of the page. Most of what has a star answers their doubts. They also took out our first headline, 97% against 29% with W01's own opening, because in buzzes nearly all of those forecasts cannot be wrong. All of these agents were Claude as well.
 
 ## Credit and limits
 
-Calls: Sharma, Gero and colleagues, [S01](../../SOURCES.md#s01-dominica-dialogues), and Hersh and colleagues, [S02](../../SOURCES.md#s02-pacific-codas). Buzzes: Zaffina and colleagues off Dominica, [S744C](../../SOURCES.md#s744c-buzz-counts), Isojunno and Miller off Norway, [S243C](../../SOURCES.md#s243c-individual-buzz-clicks) and [S101B](../../SOURCES.md#s101b-buzz-tables), Tønnesen and colleagues off the Azores, [S744A](../../SOURCES.md#s744a-azores-click-trains). **That buzzes slow down at the end was known.** Zaffina and colleagues describe a last phase of falling click rate in these buzzes, Isojunno and Miller unevenly spaced last clicks. New here is the comparison with W01.
+**That buzzes slow down at the end was known.** Fais and colleagues plotted it in 2016 off the US East coast and off Norway (Fig. 4), partly for the same whales. Zaffina and colleagues describe a last phase of falling click rate in the Dominica buzzes. New here is the comparison with W01.
 
-- The Dominica release hides names and dates, so we cannot say which whales are in both sets.
-- 25 of the 2,836 buzzes hold a gap longer than the definition allows. Without them nothing changes.
-- Off Norway only 1,145 of 4,143 fast series had one audited buzz, its end within 0.3 s and 1 s of silence.
+Calls: Sharma, Gero and colleagues, [S01](../../SOURCES.md#s01-dominica-dialogues), and Hersh and colleagues, [S02](../../SOURCES.md#s02-pacific-codas). Buzzes: Zaffina and colleagues, [S744C](../../SOURCES.md#s744c-buzz-counts), Isojunno and Miller, [S243C](../../SOURCES.md#s243c-individual-buzz-clicks) and [S101B](../../SOURCES.md#s101b-buzz-tables), Tønnesen and colleagues, [S744A](../../SOURCES.md#s744a-azores-click-trains). [T-590](tempo-pause.md) and [T-1400](buzz-tempo-transfer.md) use the same buzz tables to forecast pauses from the pace.
+
+Calls and buzzes off Dominica come from the same tag programme and years. The release hides names and dates on purpose, so shared recordings cannot be counted. What was left out, how whales are weighted and other readings of the plan are in the [replay notes](../../experiments/ending-without-listener/README.md#counts-and-readings).
