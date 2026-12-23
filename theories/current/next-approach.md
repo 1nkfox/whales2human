@@ -47,6 +47,8 @@ With five times the film of the 2020 paper, a doubling was found in 69 to 81% of
 2. **If the answer is yes, films that show who called.** Three hydrophones and a camera can match clicks to whales ([S130](../../SOURCES.md#s130-mauritius-sparring)). Only that can show that one whale's call goes before *another* whale's move.
 3. **Then an experiment:** play a call and watch. Only that can show that the call itself matters. It needs a team with permits.
 
+On 23 December we looked for films with sound that anyone can download. We found none beyond the two already known here: one scene off the Azores ([S117A](../../SOURCES.md#s117a-azores-audit)), and the birth film of 2023, whose sound has no clock ([T-64](birth-listeners.md)).
+
 ## Limits
 
 - A yes would be a forecast, not a cause and not a meaning.
