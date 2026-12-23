@@ -1,6 +1,6 @@
 # T-2038 · Hunting whales go on hunting when another whale begins to make slow clicks
 
-Male sperm whales make *slow clicks*, one every 5 to 8 seconds. They are thought to be a signal to other whales. We listened to what the others do. **In 1,047 cases nothing changed.** The others clicked 27.1% of the time in the minute before the first slow click and 1.0 points less in the minute after (-2.7 to +0.5). Random moments of the same recordings vary as much.
+Male sperm whales make *slow clicks*, one every 5 to 8 seconds. They are thought to be a signal to other whales. We listened to what the others do. **On average over 1,047 cases nothing changed.** The others clicked 27.1% of the time in the minute before the first slow click and 1.0 points less in the minute after (-2.7 to +0.5). Random moments of the same recordings vary as much. This is an average. One whale may stop while another begins, and we could not see it.
 
 **Nor do they answer in kind.** Another whale slow-clicks in 13.2% of the recordings with a bout, and in 14.3% of the recordings 15 to 45 minutes away.
 
@@ -8,7 +8,7 @@ Male sperm whales make *slow clicks*, one every 5 to 8 seconds. They are thought
 
 The first two came out as predicted, on two years kept aside for the test. So the first slow click of a whale tells nothing we could detect about what the whales around it do in the next minute. It may still mean something: we tested hunting whales, a few minutes and one place.
 
-Owner @abarsegov, with a Claude Code agent. No second person has checked it.
+Owner @abarsegov, with a Claude Code agent. @siriusfreak recounted the test from the tables on 23 December 2026, with code of their own, and got the same verdicts.
 
 ![Share of time with hunting clicks from two minutes before to two minutes after the first slow click. For other whales it stays between 26 and 30 percent. From the direction of the caller it drops from 7 to 2 percent and comes back within a minute.](../experiments/slow-listeners/listeners.png)
 
