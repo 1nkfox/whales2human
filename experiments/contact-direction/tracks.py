@@ -55,7 +55,7 @@ def paired_prediction(positions, clicks, error=0.):
                         opposite_form=h + 5*s*opening*(clicks < 5))
 
 
-def rehearsal(root, reflect=False):
+def rehearsal(root, reflect=False, error=0.):
     tracks = {}
     for j in range(1, 6):
         coords = np.loadtxt(root / "S185B" / f"autec{j}.txt")
@@ -74,7 +74,7 @@ def rehearsal(root, reflect=False):
                 continue
             a = tracks[min(others)[1]]
             args = track[t-20], track[t-10], here, a[t-10], a[t]
-            reason, v = decide(*args)
+            reason, v = decide(*args, error=error)
             if v is None:
                 counts[reason] += 1
                 continue
