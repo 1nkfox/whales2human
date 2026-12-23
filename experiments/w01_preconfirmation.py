@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T-1915: W01 prospective gap-boundary and selector audit."""
+"""T-463 follow-up: W01 prospective gap-boundary and selector audit."""
 import argparse
 import csv
 import hashlib
@@ -114,7 +114,7 @@ def next_start(call, role, t0, byrec, horizon):
     return min(starts) if starts else None
 
 
-def audit(path):
+def audit(path, drop_disputed=True, full_coda_min=False):
     rows = load(path)
     bydaytag = defaultdict(list)
     byrec = defaultdict(list)
@@ -131,15 +131,27 @@ def audit(path):
         pool = []
         for tag in DAY_TAGS[call["date"]]:
             pool.extend(bydaytag[call["date"], tag])
-        if disputed(call, pool):
+        if disputed(call, pool) and drop_disputed:
             summary["disputed"] += 1
             continue
         p = pace(call["gaps"])
-        if call["n"] < 9 or p is None or min(call["gaps"]) < .015 - 1e-8:
+        if call["n"] < 9 or p is None:
             summary["ineligible"] += 1
+            continue
+        if full_coda_min and min(call["gaps"]) < .015 - 1e-8:
+            summary["whole_coda_short_gap_excluded"] += 1
             continue
         summary["eligible"] += 1
         g, t = call["gaps"], call["times"]
+        if min(g) < .015 - 1e-8:
+            summary["whole_coda_short_gap_excluded"] += 1
+            fk = first_trigger(g)
+            if fk is not None and any(x < .015 - 1e-8 for x in g[fk-1:]):
+                summary["postwarning_short_tail_excluded"] += 1
+            elif fk is not None and any(x < .015 - 1e-8 for x in g[8:fk-1]):
+                summary["prewarning_short_gap_excluded"] += 1
+            elif fk is None:
+                summary["no_warning_short_gap_excluded"] += 1
         trig = first_trigger(g)
         if trig is None:
             summary["no_completed_trigger"] += 1
@@ -178,6 +190,15 @@ def audit(path):
                 "rec":call["rec"],"role":call["role"],"kind":"first_warning",
                 "k":k,"deadline":d,"click_time":tclick,"recipient_d":r_d,
                 "reason_d":reason_d,"recipient_click":r_click,"reason_click":reason_click}
+        all_role_starts = sorted(c["start"] for c in byrec[call["rec"]]
+                                 if c["role"] != call["role"] and d + EPS < c["start"] <= d + 10 + EPS)
+        gap_starts = [s for s in all_role_starts if s <= tclick + EPS]
+        item["all_other_role_starts_10s"] = all_role_starts
+        item["all_other_role_starts_gap"] = gap_starts
+        summary["all_other_role_start_within_10"] += len(all_role_starts)
+        summary["warning_with_any_other_role_start_within_10"] += bool(all_role_starts)
+        summary["all_other_role_start_in_gap"] += len(gap_starts)
+        summary["warning_with_any_start_in_gap"] += bool(gap_starts)
         if reason_d == "ok":
             starts = [c["start"] for c in byrec[call["rec"]] if c["role"] == r_d]
             ties = [s for s in starts if abs(s-d) <= EPS]
@@ -197,6 +218,8 @@ def audit(path):
                     summary["confirmation_tie"] += 1
                 else:
                     summary["postconfirmation_start"] += 1
+                if nxt <= tclick + EPS:
+                    summary["filtered_recipient_start_in_gap"] += 1
             else:
                 summary["no_listed_start_unknown"] += 1
         else:
@@ -219,17 +242,38 @@ def main():
     ap.add_argument("csv",type=Path)
     ap.add_argument("--cases",type=Path,help="private path for detailed case JSON")
     args=ap.parse_args()
-    summary, byk, cases = audit(args.csv)
+    summary, byk, cases = audit(args.csv, True)
+    full_summary, full_byk, full_cases = audit(args.csv, True, True)
+    raw_summary, raw_byk, raw_cases = audit(args.csv, False)
     print("S01 hash: "+PIN)
     for key in sorted(summary): print(f"{key}: {summary[key]}")
     print("by gap-ending click:")
     for k in sorted(byk): print(f"  {k}: "+", ".join(f"{x}={byk[k][x]}" for x in sorted(byk[k])))
     pre=[c for c in cases if c.get("preconfirmation_start")]
     print("pre-confirmation source locators: "+(", ".join(str(c["line"]) for c in pre) if pre else "none"))
+    print("no retrospective duplicate screen:")
+    for key in ("eligible", "retrospective_triggers", "k9_boundary_trigger", "prospective_triggers",
+                "all_other_role_start_in_gap", "warning_with_any_start_in_gap",
+                "all_other_role_start_within_10", "warning_with_any_other_role_start_within_10"):
+        print(f"  {key}: {raw_summary[key]}")
+    print("whole-coda 15 ms guard (exact T-463 selector sensitivity):")
+    for key in ("eligible", "retrospective_triggers", "k9_boundary_trigger", "prospective_triggers",
+                "all_other_role_start_in_gap", "warning_with_any_start_in_gap",
+                "warning_with_any_other_role_start_within_10"):
+        print(f"  {key}: {full_summary[key]}")
+    print("prefix-only rows that global guard would remove:")
+    for key in ("whole_coda_short_gap_excluded", "postwarning_short_tail_excluded",
+                "prewarning_short_gap_excluded", "no_warning_short_gap_excluded"):
+        print(f"  {key}: {summary[key]}")
     if args.cases:
-        artifact = {"summary": dict(summary),
+        artifact = {"summary": dict(summary), "no_dedup_summary": dict(raw_summary),
+                    "full_min_summary": dict(full_summary),
                     "by_click": {str(k): dict(v) for k, v in sorted(byk.items())},
-                    "cases": cases}
+                    "cases": cases,
+                    "no_dedup_by_click": {str(k): dict(v) for k, v in sorted(raw_byk.items())},
+                    "no_dedup_cases": raw_cases,
+                    "full_min_by_click": {str(k): dict(v) for k, v in sorted(full_byk.items())},
+                    "full_min_cases": full_cases}
         args.cases.write_text(json.dumps(artifact,indent=2)+"\n",encoding="utf-8",newline="\n")
 
 if __name__ == "__main__": main()

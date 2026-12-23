@@ -72,7 +72,7 @@ def selected_role(c,t,byrec):
     return role,"ok"
 
 
-def recount(path):
+def recount(path, drop_disputed=True, full_min=False):
     rows=table(path); byrec=defaultdict(list)
     for x in rows:
         if x["tag"] in DATE: byrec[x["rec"]].append(x)
@@ -80,9 +80,17 @@ def recount(path):
     for c in rows:
         if c["tag"] not in DATE: continue
         same=[x for x in rows if x["date"]==c["date"] and x["tag"] in PEERS[c["date"]]]
-        if clone(c,same): stats["disputed"]+=1; continue
+        if clone(c,same) and drop_disputed: stats["disputed"]+=1; continue
         if c["n"]<9 or not eligible(c["gaps"]): stats["ineligible"]+=1; continue
+        if full_min and min(c["gaps"])<.015-1e-8:
+            stats["whole_coda_short_gap_excluded"]+=1; continue
         stats["eligible"]+=1; g=c["gaps"]; t=c["times"]
+        if min(g)<.015-1e-8:
+            stats["whole_coda_short_gap_excluded"]+=1
+            f=next((j+2 for j in range(7,len(g)) if g[j]>=.100),None)
+            if f is not None and any(x<.015-1e-8 for x in g[f-1:]): stats["postwarning_short_tail_excluded"]+=1
+            elif f is not None and any(x<.015-1e-8 for x in g[8:f-1]): stats["prewarning_short_gap_excluded"]+=1
+            elif f is None: stats["no_warning_short_gap_excluded"]+=1
         hits=[i+2 for i in range(7,len(g)) if g[i]>=.100]
         k0=hits[0] if hits else None
         if k0 is not None: stats["retrospective_triggers"]+=1
@@ -106,6 +114,13 @@ def recount(path):
         item={"line":c["line"],"date":c["date"],"tag":c["tag"],"rec":c["rec"],"role":c["role"],
               "kind":"first_warning","k":k,"deadline":d,"click_time":tc,"recipient_d":rd,
               "reason_d":qd,"recipient_click":ro,"reason_click":qo}
+        every=sorted(x["start"] for x in byrec[c["rec"]] if x["role"]!=c["role"] and d+E<x["start"]<=d+10+E)
+        in_gap=[s for s in every if s<=tc+E]
+        item["all_other_role_starts_10s"]=every; item["all_other_role_starts_gap"]=in_gap
+        stats["all_other_role_start_within_10"]+=len(every)
+        stats["warning_with_any_other_role_start_within_10"]+=bool(every)
+        stats["all_other_role_start_in_gap"]+=len(in_gap)
+        stats["warning_with_any_start_in_gap"]+=bool(in_gap)
         if qd=="ok":
             starts=sorted(x["start"] for x in byrec[c["rec"]] if x["role"]==rd)
             item["tie_at_deadline"]=any(abs(s-d)<=E for s in starts)
@@ -118,6 +133,7 @@ def recount(path):
                 if nxt<tc-E:item["preconfirmation_start"]=True;stats["preconfirmation_start"]+=1
                 elif abs(nxt-tc)<=E:item["confirmation_tie"]=True;stats["confirmation_tie"]+=1
                 else:stats["postconfirmation_start"]+=1
+                if nxt<=tc+E:stats["filtered_recipient_start_in_gap"]+=1
         else:stats["prospective_assignment_excluded"]+=1
         if qo=="ok":
             aft=[x["start"] for x in byrec[c["rec"]] if x["role"]==ro and tc+E<x["start"]<=tc+10+E]
@@ -131,11 +147,16 @@ def recount(path):
 def norm_counts(c): return {str(k):dict(v) for k,v in sorted(c.items())}
 def main():
     p=argparse.ArgumentParser();p.add_argument("csv",type=Path);p.add_argument("cases",type=Path);a=p.parse_args()
-    stats,gaps,cases=recount(a.csv); primary=json.loads(a.cases.read_text(encoding="utf-8"))
-    expected=Counter({k:int(v) for k,v in primary["summary"].items()})
-    assert stats==expected,(stats,expected)
-    assert norm_counts(gaps)==primary["by_click"]
-    assert cases==primary["cases"]
-    print("Independent check passed: S01 eligible calls, every gap class, deadlines, recipient status, ties, and start locators agree.")
+    primary=json.loads(a.cases.read_text(encoding="utf-8"))
+    for name, kwargs in (("summary",{}),("no_dedup_summary",{"drop_disputed":False}),
+                         ("full_min_summary",{"full_min":True})):
+        stats,gaps,cases=recount(a.csv,**kwargs)
+        expected=Counter({k:int(v) for k,v in primary[name].items()})
+        assert stats==expected,(name,stats,expected)
+        key={"summary":"by_click","no_dedup_summary":"no_dedup_by_click","full_min_summary":"full_min_by_click"}[name]
+        casekey={"summary":"cases","no_dedup_summary":"no_dedup_cases","full_min_summary":"full_min_cases"}[name]
+        assert norm_counts(gaps)==primary[key]
+        assert cases==primary[casekey]
+    print("Independent check passed: prefix-only, no-dedup and full-coda-min panels agree on gaps, direct starts, recipient filters and ties.")
 
 if __name__=="__main__":main()
