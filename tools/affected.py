@@ -3,8 +3,8 @@
     python3 -I tools/affected.py CORRECTION.json [--notes NOTES.csv] [--all]
 
 Reads the use log of SOURCES.md and, if given, notes that name the recordings and fields of single results.
-AFFECTED      a note names a wrong recording and a wrong field
-NOT AFFECTED  a note names all recordings or all fields of a result, and none of them is wrong
+AFFECTED      a note names a wrong recording and a wrong field, or a quantity derived from one, such as a turn
+NOT AFFECTED  a note names all recordings of a result and none is wrong, or all fields and each is listed as sound
 UNKNOWN       everything else, including every study without a note. The log alone never clears a study.
 It runs no study and changes no file. See tools/affected.md."""
 import argparse
@@ -16,6 +16,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NEEDED = ("name", "evidence", "source", "recordings", "wrong_fields")
 OPEN = "and-others"                      # in a note: the list is not complete
+
+
+def plain(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
 def has(word, text):
@@ -49,16 +53,20 @@ def use_log(text):
 
 def judge(note, c):
     """Status and reason of one noted result."""
-    names = {a: key for key, others in c["recordings"].items() for a in (key, *others)}
+    names = {plain(a): key for key, others in c["recordings"].items() for a in (key, *others)}
     tapes, fields = note["recordings"].split(), note["fields"].split()
-    hit = sorted({names[t] for t in tapes if t in names})
-    wrong = sorted(set(fields) & set(c["wrong_fields"]))
+    hit = {names[plain(t)] for t in tapes if plain(t) in names}
+    hit = sorted(hit | {key for key in c["recordings"] for t in tapes if plain(key) in plain(t)})     # also file names
+    wrong = sorted(set(fields) & {*c["wrong_fields"], *c.get("derived_fields", ())})
+    unclear = sorted(set(fields) - {OPEN, *wrong, *c.get("sound_fields", ())})
     if hit and wrong:
         return "AFFECTED", f"uses {', '.join(wrong)} of {', '.join(hit)}"
-    if fields and OPEN not in fields and not wrong:
+    if fields and OPEN not in fields and not wrong and not unclear:
         return "NOT AFFECTED", f"reads only {' '.join(fields)}"
     if tapes and OPEN not in tapes and not hit:
         return "NOT AFFECTED", "uses none of the wrong recordings"
+    if unclear and not wrong:
+        return "UNKNOWN", f"the correction does not say whether {', '.join(unclear)} is sound"
     gaps = [n for n, v, h in (("recordings", tapes, hit), ("fields", fields, wrong)) if not h and (not v or OPEN in v)]
     return "UNKNOWN", f"note does not give all {' and '.join(gaps)}"
 
@@ -77,12 +85,12 @@ def candidates(c, log, notes):
     seen = {}
     for n, prs, text in log:
         if has(c["source"], text):
-            for pr in prs or [0]:
+            for pr in prs or [-n]:            # a row without a PR stays an entry of its own
                 seen.setdefault(pr, []).append((n, text))
     for pr, rows in seen.items():
         text = " ".join(t for _, t in rows)
         tapes = [k for k, o in c["recordings"].items() if any(has(a, text) for a in (k, *o))]
-        words = [w for w in (*c["wrong_fields"], *c.get("words", ())) if has(w, text)]
+        words = [w for w in (*c["wrong_fields"], *c.get("derived_fields", ()), *c.get("words", ())) if has(w, text)]
         hint = "; ".join(s for s in (f"names {', '.join(tapes)}" if tapes else "", f"says {', '.join(words)}" if words else "") if s)
         reason = (hint or "names only the source") + ("; other results of this PR have no note" if pr in noted else "")
         out.append(("UNKNOWN", pr, "", reason, f"SOURCES.md:{rows[0][0]}", None))
@@ -107,7 +115,7 @@ def main():
         if reason.startswith("names only the source") and not a.all:
             bare += 1
             continue
-        print(f"{status:13s} {'#' + str(pr) if pr else 'no PR':6s} {result + ': ' if result else ''}{reason} [{link}]")
+        print(f"{status:13s} {'#' + str(pr) if pr > 0 else 'no PR':6s} {result + ': ' if result else ''}{reason} [{link}]")
         if note and note.get("verdict"):
             print(f"{'':21s}rerun: {note['original']} -> {note['rerun']}, {note['verdict']} [{note['rerun_link']}]")
     count = {s: sum(r[0] == s for r in rows) for s in ("AFFECTED", "UNKNOWN", "NOT AFFECTED")}

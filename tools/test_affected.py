@@ -34,6 +34,20 @@ class Judge(unittest.TestCase):
         self.assertEqual(note("sw14_119b", "p head"), "AFFECTED")
         self.assertEqual(note("119b and-others", "head and-others"), "AFFECTED")
 
+    def test_a_quantity_derived_from_a_wrong_field(self):
+        for word in ("turn", "turns", "course", "rotation", "heading"):
+            self.assertEqual(note("sw14_119b", f"{word} p fs"), "AFFECTED", word)
+
+    def test_only_fields_listed_as_sound_clear_a_note(self):
+        for fields in ("roll p", "A", "M", "turning p fs"):
+            self.assertEqual(note("sw14_119b", fields), "UNKNOWN", fields)
+        old = {k: v for k, v in C.items() if k not in ("derived_fields", "sound_fields")}
+        self.assertEqual(judge({"recordings": "sw14_119b", "fields": "p"}, old)[0], "UNKNOWN")
+
+    def test_other_spellings_of_a_wrong_tag(self):
+        for tape in ("SW14-119B", "sw14_119bprh10.mat"):
+            self.assertEqual(note(tape, "head"), "AFFECTED", tape)
+
     def test_depth_only_on_a_wrong_tag(self):
         self.assertEqual(note("sw14_119b", "p pitch fs"), "NOT AFFECTED")
 
@@ -53,6 +67,10 @@ class Log(unittest.TestCase):
     def test_a_note_does_not_clear_the_rest_of_its_pull_request(self):
         got = candidates(C, use_log(HEAD + row(1937, "S06")), NOTES)
         self.assertEqual([r[0] for r in got if r[1] == 1937], ["UNKNOWN", "NOT AFFECTED"])
+
+    def test_rows_without_a_pull_request_stay_apart(self):
+        log = use_log(HEAD + "| d | @a | W | S06 turns |\n| d | @b | W | S06 |\n")
+        self.assertEqual(len(candidates(C, log, [])), 2)
 
     def test_whole_words(self):
         self.assertTrue(has("S06", "[S06](#x)"))

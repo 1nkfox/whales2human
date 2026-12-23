@@ -8,5 +8,6 @@
     "sw14_119b": ["sw119b", "119b"]
   },
   "wrong_fields": ["head", "Mw"],
-  "words": ["heading", "compass", "headings", "turn", "turns", "course", "rotation"]
+  "derived_fields": ["heading", "compass", "headings", "turn", "turns", "course", "rotation"],
+  "sound_fields": ["p", "pitch", "fs"]
 }
