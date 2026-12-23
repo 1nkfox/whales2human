@@ -45849,3 +45849,16 @@ The [post hoc coverage audit](gulf-coverage.md) in the third command should give
 
 Expect zero strict matches, then 53 sparse matches in ten run pairs averaging −1.240189 m. Pair rows show sender (0 a, 1 b), fast and control local seconds since June 14 midnight, a and b run numbers, contrast and prior contrast in metres. The independent elapsed-time range search returns sole history 78330 then 475 joint histories, 53, 10 and −1.240189.
 
+## Off-whale audit
+
+[Result](off-whale-audit/README.md) · [Plan](off-whale-audit/plan.md) · [All commands](off-whale-audit/commands.csv).
+
+Runs a program on S06 records that end where the tag came off the whale. Needs the inputs of the program in `$D`, S06 in `$D/S06` and also directly in `$D`.
+
+```sh
+python3 -I experiments/off-whale-audit/inside.py experiments/dive_depth.py "$D" --test --details
+python3 -I experiments/off-whale-audit/inside.py experiments/shallow-search/score.py "$D" dev.csv
+python3 -I experiments/off-whale-audit/offtimes.py "$D/S06" "$D/S429C/clall.txt"
+```
+
+Expect a gain of −338.4413 and "refuted", a saving of −0.00136, and a table of the 25 off times beside two checks.

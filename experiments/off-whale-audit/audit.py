@@ -3,7 +3,7 @@
   python3 audit.py list                              programs that read S06, and their published commands
   python3 audit.py run WHOLE CUT WORK [part of a name]  run them on both folders of inputs, every block of a page in its own order
   python3 audit.py table WORK                        sort the runs, write WORK/commands.csv and compare it with the one here
-  python3 audit.py read WORK [part of a name]        for commands that differ: numbers that change sign or cross .01, .05 or .1, and words
+  python3 audit.py read WORK [part of a name] [cut]  for commands that differ: numbers that change sign or cross .01, .05 or .1, and words
 
 Start it in the root of a checkout. WHOLE holds the inputs under the names that the commands use, CUT is the copy that cut.py makes
 of it, WORK is a new folder outside the checkout. The numbers in commands.csv are those of main at 9973cf3e2. On macOS the programs
@@ -361,48 +361,50 @@ def verdict(block, k, how="cut"):
     return ("differs" if moved(a, b, s.get("again")) else "same"), ""
 
 
-def results(work):
-    """[(result, note, block, step)] with one row for each command. In two blocks a command counts as differs, else as same."""
+def results(work, how="cut"):
+    """{(program, arguments): (result, note, block, step)}. In two blocks a command counts as differs, else as same."""
     now, rank = {}, lambda r: ORDER.index(r) if r in ORDER else -1
     for f in sorted((Path(work) / "runs").glob("*.json")):
         block = json.loads(f.read_text())
         for k, s in enumerate(block["steps"]):
             if s["id"]:
-                r, key = verdict(block, k), (s["program"], s["whole"]["args"])
+                r, key = verdict(block, k, how if how in s else "cut"), (s["program"], s["whole"]["args"])
                 if key not in now or rank(r[0]) > rank(now[key][0]):
                     now[key] = (*r, block, k)
     return now
 
 
 def table(work):
-    now, old = results(work), {}
+    """records: only the records end where the tag came off. both: later rows of S01, S19A and S429C are left out too."""
+    both, records, old = results(work), results(work, "inside"), {}
     if (HERE / "commands.csv").exists():
-        old = {(r["program"], r["arguments"]): r["result"] for r in csv.DictReader(open(HERE / "commands.csv"))}
+        old = {(r["program"], r["arguments"]): (r["records"], r["both"]) for r in csv.DictReader(open(HERE / "commands.csv"))}
     with open(Path(work) / "commands.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["program", "arguments", "result", "page", "note"])
-        for (program, args), (result, note, block, k) in sorted(now.items()):
-            w.writerow([program, args, result, f'{block["page"]}:{block["line"]}', note])
-    print("commands:", len(now), dict(Counter(v[0] for v in now.values())))
-    best = {k[0]: v[0] for k, v in sorted(now.items(), key=lambda x: ORDER.index(x[1][0]) if x[1][0] in ORDER else -1)}
-    print("programs:", len(best), dict(Counter(best.values())))
-    for key, v in sorted(now.items()):
-        if old and v[0] != old.get(key):
-            print(*key, "| table:", old.get(key), "| now:", v[0], v[1])
+        w.writerow(["program", "arguments", "records", "both", "page", "note"])
+        for key, (result, note, block, k) in sorted(both.items()):
+            w.writerow([*key, records[key][0], result, f'{block["page"]}:{block["line"]}', records[key][1] or note])
+    for name, now in (("records", records), ("both", both)):
+        print(name, "| commands:", len(now), dict(Counter(v[0] for v in now.values()).most_common()))
+        best = {k[0]: v[0] for k, v in sorted(now.items(), key=lambda x: ORDER.index(x[1][0]) if x[1][0] in ORDER else -1)}
+        print(name, "| programs:", len(best), dict(Counter(best.values()).most_common()))
+    for key in sorted(both):
+        if old and (records[key][0], both[key][0]) != old.get(key):
+            print(*key, "| table:", old.get(key), "| now:", records[key][0], both[key][0], both[key][1])
 
 
 NUMBER = re.compile(r"[-+\u2212]?\d+\.?\d*(?:[eE][-+]?\d+)?")
 
 
-def read(work, part=""):
+def read(work, part="", how="inside"):
     """What to read next to the page. Lines with the same words are compared in their order, if there are as many of them in both
     runs. Shown are numbers that change sign or cross .01, .05 or .1, and words that only one run prints on three lines or fewer."""
     value, shape = lambda x: float(x.replace("\u2212", "-")), lambda x: NUMBER.sub("#", x)
-    for (program, args), (result, note, block, k) in sorted(results(work).items()):
+    for (program, args), (result, note, block, k) in sorted(results(work, how).items()):
         if part not in program or result not in ORDER[1:]:
             continue
         s, hits = block["steps"][k], []
-        texts = [{"": r["out"], **r["files"]} for r in (s["whole"], s["cut"], s.get("again", s["whole"]))]
+        texts = [{"": r["out"], **r["files"]} for r in (s["whole"], s[how], s.get("again", s["whole"]))]
         for name in texts[0]:
             a, b, c = ({}, {}, {})
             for text, found in zip(texts, (a, b, c)):
@@ -439,7 +441,7 @@ if __name__ == "__main__":
         run(*rest)
     elif what == "table" and len(rest) == 1:
         table(*rest)
-    elif what == "read" and len(rest) in (1, 2):
+    elif what == "read" and len(rest) in (1, 2, 3):
         read(*rest)
     else:
         print(__doc__)
