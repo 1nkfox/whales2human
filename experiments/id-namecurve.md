@@ -74,3 +74,13 @@ python -IB experiments/id_namecurve.py INPUT "$a" "$q" "$d"
 python -IB experiments/id_namecurve_check.py INPUT "$a" "$q" "$d"
 git diff --exit-code -- experiments/id-namecurve-*.csv
 ```
+
+## Reference availability
+
+The [matched-context check](id-namecalendar.md) restricted both names
+to shared earlier dates or shared recording components. The scalar
+orders stayed unchanged wherever both references remained. Only
+5560 and 5561 shared usable components. Removing January 23 left one
+of 14 queries supported under that restriction. The available data
+cannot separate a persistent acoustic difference from dependence
+on a particular reference date.
