@@ -1,4 +1,4 @@
-# Whose listings go missing when a companion stays shallow?
+# These labels cannot tell us whether whales call less on separate descents
 
 T01 · @Nafarion with OpenAI Codex · [#2021](https://github.com/DenisSergeevitch/whales2human/pull/2021)
 · 2026-12-23 · exploratory reconstruction
@@ -6,11 +6,19 @@ T01 · @Nafarion with OpenAI Codex · [#2021](https://github.com/DenisSergeevitc
 · [Pressure note](https://github.com/Nafarion/whales2human/blob/78381905261bc599f917cc2cc9d5cc59dd52d1d2/experiments/who-is-missing/plan.md)
 · [All rules including the post hoc check](../../experiments/who-is-missing/plan.md)
 
-**Set aside the reading that only other voices drop out of the table.**
+**Only one of 117 matched blocks on separate descents falls
+between a file’s first and last labelled onsets.** Even requiring
+that modest condition on each side leaves zero pairs, including
+after rematching. We cannot distinguish fewer calls from gaps in
+detection or annotation.
+
 [AnvarBakiyev in #1062](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7976901937)
-reported 0 versus 157 other marks on a steeply descending tag. We
-asked about the diver's own marks on that very recorder. They thin
-out too. We cannot tell whether the whales stop calling.
+reported 0 versus 157 other marks and explicitly cautioned against
+inferring silence. [T-539](../current/companion-regular.md) measures
+regularity among listed calls. **Our additional prediction** was
+that the gap in listings would spare the diver’s own labels. This
+prediction fails in the matched table. Both kinds of labels disappear
+from the matched S blocks. Whether calling changes remains untestable here.
 
 ## Same diver, different company
 
@@ -34,22 +42,59 @@ unresolved. Our durations are 34.47 and 81.85 minutes, compared with
 Take complete non-overlapping 10 s blocks. Before matching, 2/181 S
 and 121/438 J blocks contain any listing. Pair without replacement
 within recorder, 25 m depth band and first minute versus later.
-117 pairs cover 13 S and 20 J tag-descents. Median absolute depth
-difference 4.60 m, time difference 4,130 s. Speed and distance can
-still differ. Every matched S block is empty. No selected descent
+**117 pairs represent 26 combinations of 13 S and 20 J tag-descents.**
+Each combination fixes A and the two descent starts. Median absolute
+depth difference 4.60 m, time difference 4,130 s. Speed and distance
+can still differ. Every matched S block is empty. No selected descent
 had a listing on A in the previous two minutes under this rule,
 so that planned contrast has no support.
 
-| Day and tags | Pairs | J with wearer | J with other | J with either |
-| --- | ---: | ---: | ---: | ---: |
-| 2014-04-29 119ab | 28 | 5 | 0 | 5 |
-| 2015-03-19 078abc | 26 | 0 | 0 | 0 |
-| 2015-03-31 090ab | 36 | 9 | 9 | 14 |
-| 2015-04-01 091ab | 27 | 6 | 9 | 9 |
-| Total | 117 | 20 | 18 | 28 |
+| Day and aligned tags | Block pairs | S / J descents | Combinations | J with wearer | J with other | J with either |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-29 119ab | 28 | 3 / 8 | 8 | 5 | 0 | 5 |
+| 2015-03-19 078abc | 26 | 4 / 3 | 4 | 0 | 0 | 0 |
+| 2015-03-31 090ab | 36 | 3 / 4 | 8 | 9 | 9 | 14 |
+| 2015-04-01 091ab | 27 | 3 / 5 | 6 | 6 | 9 | 9 |
+| Total | 117 | 13 / 20 | 26 | 20 | 18 | 28 |
 
-Only seven J tag-descents supply all 28 occupied blocks. Other minus
-wearer excess occupancy is **−2 blocks**, then **+5** after screening
+Only seven J tag-descents supply all 28 occupied blocks. Two J
+descents (090b at 4,305 s and 091b at 28,038 s) supply seven each
+of 18 blocks with other labels. **March 31 supplies half the hits.**
+Omitting that date leaves 14 occupied J blocks in 81 pairs and no
+occupied block in the nine nearest pairs without descent reuse.
+All 36 pairs on March 31 use A = 090b, flagged for pressure steps
+over 5 m in 0.1 s. A third tag, 090c, was worn from 1,806 to 30,124 s
+on its own clock according to [S1639B](../../SOURCES.md#s1639b-wear-intervals-for-surface-crossings).
+It has an [S06](../../SOURCES.md#s06-depth-and-posture) trace and
+no S01 or S19A labels for clock alignment. It could have been
+descending during some 090b S seconds.
+
+## Where are the labels?
+
+Following the independent recount by @siriusfreak with Claude Opus 5.5
+on [#2021](https://github.com/DenisSergeevitch/whales2human/pull/2021),
+we checked each A file stem separately. Count a second if its integer
+time falls between the first and last onset. Count a block if the
+whole interval fits in one such span.
+
+| Inside a span | S | J |
+| --- | ---: | ---: |
+| Seconds | 106/2,068 (5.1%) | 2,300/4,911 (46.8%) |
+| Complete blocks | 7/181 | 211/438 |
+| Matched blocks | 1/117 | 48/117 |
+| Occupied matched blocks | none to check | 25/28 |
+
+Of 117 matched S blocks, 116 do not fit inside any such span. On 119a the
+labels run from about 1,976 to 4,506 s. The S descents contributing
+complete blocks began at 11,335 and 14,863 s. On 078a the last mark
+was at 9,476 s. The first matched S block starts at 16,060 s on a
+descent beginning at 16,034 s. These spans depend on the labels
+themselves. They cannot establish whether anyone checked the audio
+in the gaps, or even throughout a span.
+
+## How specific is the contrast?
+
+Other minus wearer excess occupancy is **−2 blocks**, then **+5** after screening
 109 disputed wearer rows in the source subset (13 wearer, 18 other,
 23 either). The screen removes both wearer labels when click counts
 and gaps agree on two tags, even if they could be chance matches.
@@ -59,7 +104,10 @@ All 24 choices of one A per date give more occupied J than S blocks
 overall, with a margin of 2 to 26. The choices overlap. Whole-date
 sign exchanges match or exceed the absolute excess in 4/16 for
 either label, 4/16 for wearer, 8/16 for other and 16/16 for the
-difference between the two. Dates can share animals, including FORK
+difference between the two. With no hits on March 19, the smallest
+possible two-sided tail is 4/16. Flipping that date changes nothing,
+and reversing all signs preserves the absolute value. Dates can
+share animals, including FORK
 on 078a and 090b ([#1639](../current/first-under.md)).
 All 999 joint shifts of the mark streams give fewer net occupied
 blocks, but they also break the association of calls with dive phase.
@@ -80,9 +128,10 @@ These checks cannot supply the missing fifth date.
   recovered the same 117 pairs and enumerated 1,866,240 block choices,
   giving exactly 7/12 for at most one hit. Use the midpoint of the
   half-open block (start + 5 s). Using +4.5 s, the mean of the ten
-  sample times, changes eight matches but keeps 1 vs 0 (expected
-  71/60 vs 0, probability 199/300). Longer runs of eligible blocks have more say in the main
-  comparison.
+  sample times, changes eight matches. J counts become 19 wearer,
+  18 other, 27 either. The nearest result stays 1 vs 0 (expected
+  71/60 vs 0, probability 199/300). See the [dated post-score note](../../experiments/who-is-missing/plan.md#2026-12-23-post-score-amendment-and-review-checks).
+  Longer runs of eligible blocks have more say in the main comparison.
 * **Geometry.** 21 of 28 hits are in blocks close in depth for at
   least half the block (8.7 m from [#877](../current/depth-credit.md)).
   Rematching within the same near/far class gives 80 pairs and seven
@@ -97,9 +146,17 @@ These checks cannot supply the missing fifth date.
   given a mark on the other recorder cannot rule out omissions on both.
 * **Attachment and pressure.** Intersecting first-to-last >20 m
   with the independent reading of wear on the same traces retains
-  117 pairs. A 5 s moving median for those bounds (both middle
-  conventions) or masking startup and the [078b fault](https://github.com/DenisSergeevitch/whales2human/pull/1927)
-  gives 113 pairs with unchanged hit counts. Removing all tags with
+  117 pairs. This leaves startup unchecked on 090b and 119b,
+  where S1639B wear starts at zero. On 090b the first pressure
+  sample reads 102.2 m. The next value above 20 m comes at 181 s.
+  Replacing that first sample with the second before setting the
+  bound gives 2,049 S seconds and 113 pairs with unchanged hits.
+  Nearest only then gives one occupied J versus zero S in 11 pairs
+  (expected J 115/84, probability of at most one 95/168).
+  [Masking startup and the 078b fault per #1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)
+  or using a 5 s moving median for the bounds (both middle
+  conventions) also gives 113 pairs with unchanged hit counts.
+  Removing all tags with
   >5 m steps per 0.1 s inside the intersection (119b, 078b, 090b)
   leaves 51 pairs and nine occupied J blocks from two descents.
 * **Clocks.** Refitting after removing A marks on the selected
@@ -138,7 +195,7 @@ curl -fsSL "$G/yesetsissenov/whales2human/e33605985a5ebffab84a531f1ef7bdd573ea38
 mkdir -p "$D/S06"
 python -I experiments/frame-qc/get_inputs.py "$D/S06"
 E=experiments/who-is-missing
-for name in grid score audit stress
+for name in grid score audit stress review
 do
   python -I "$E/$name.py" "$D" "$PWD"
 done
@@ -146,7 +203,10 @@ python -I "$E/verify.py" "$D" --score
 ```
 
 SHA-256 checks use the scripts, listing-share/inputs.sha256 and
-w02-companions.sha256. Grid gives exposure before label counts.
+w02-companions.sha256, with frame-qc/files.tsv for 090c.
+[Review](../../experiments/who-is-missing/review.py) reports file spans,
+descent combinations, midpoint variants and the 090b startup check.
+Grid gives exposure before label counts.
 Score gives wearer, other, either and their contrast (other minus
 wearer). Audit and stress arrays show pair count then, for S and J,
 descents, occupied descents and blocks with wearer, other, either.

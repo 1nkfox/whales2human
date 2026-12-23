@@ -6153,9 +6153,9 @@ grid minute from LATTE second 2450, three cue flags, future minus
 current depth, Own, Shared and measured future depth. Check 60/54
 horizontal cues and later bounds −1.47370 to +.70821 m.
 
-## T01 · Whose listings go missing?
+## T01 · Can these labels resolve calling on separate descents?
 
-[Plan](who-is-missing/plan.md) · [Replay and results](../theories/failed/who-is-missing.md#replay). Compare wearer and other labels on a diving recorder when another tag descends or stays shallow. The contrast reaches both labels on four reused days.
+[Plan](who-is-missing/plan.md) · [Replay and results](../theories/failed/who-is-missing.md#replay). Compare wearer and other labels on a diving recorder when another tag descends or stays shallow. Both labels thin out. The [review checks](who-is-missing/review.py) find no pairs with both blocks inside file label spans on these four reused dates.
 
 ## Gulf turn
 

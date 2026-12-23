@@ -205,3 +205,44 @@ the expected occupied count on each side. These are design
 weights, not probability of the hypothesis. Use exact midpoint
 of the two central values in the 50-sample check and compare
 the initial upper-middle implementation.
+
+## 2026-12-23 Post-score amendment and review checks
+
+At 08:43 UTC [e7f84fba](https://github.com/Nafarion/whales2human/commit/e7f84fba235cb3ca6dd6d6cd49c2945336bcfe87)
+expanded “block midpoint” in place **after** scoring. This dated
+note records that edit retrospectively. The [prior text](https://github.com/Nafarion/whales2human/blob/dcb049e4053bf7bffec83495b64b4708ae62869c/experiments/who-is-missing/plan.md)
+did not resolve two conventions. The main code used i+5 for the
+half-open ten seconds. Using i+4.5 (mean of integer sample times)
+with the same strict <60 rule changes eight pairings. Both give
+117 pairs and zero occupied S. J wearer / other / either counts
+are 20 / 18 / 28 at +5 and 19 / 18 / 27 at +4.5. The nearest check
+gives one occupied J in 12 either way. Under uniform draws the
+respective expectations are 4/3 and 71/60 and the probabilities
+of at most one are 7/12 and 199/300.
+
+At 10:38 UTC after reading the independent recount by @siriusfreak
+with Claude Opus 5.5 on [#2021](https://github.com/DenisSergeevitch/whales2human/pull/2021)
+and checking those results. [Review script](review.py) uses S01,
+the original clock and the +5 convention except where stated.
+
+* On recorder A, group all onsets by the first nine characters of
+  REC (file stem before the underscore). Use closed spans from
+  first to last onset per stem. Count integer samples t in any
+  span once. Require both endpoints i and i+10 of a block in one
+  span. Count each side separately. Require the two blocks each
+  to qualify, allowing different stems, then rematch the qualifying
+  blocks with the original rule. This adds no descent padding.
+  Spans depend on the outcome and cannot certify coverage.
+* Count unique triples (A, S descent start, J descent start)
+  within date, and occupied other blocks per J descent. Repeat
+  the main and nearest summaries without March 31. Check for
+  090c in the full S01 and S19A tag columns before tag filtering
+  and report the S1639B wear limits. Do not infer a clock for it.
+* Replace only the first 090b pressure sample with the second
+  before finding the first value over 20 m. The movement filter
+  already did this. Keep all other wear limits and links fixed.
+  Rebuild the grid and matches, repeat the nearest check and
+  uniform block draws above using exact fractions.
+
+These are descriptive diagnostics on the same dates. The independent
+review prompted them and already supplied many of the numbers.
