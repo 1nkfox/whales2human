@@ -1,0 +1,47 @@
+# Plan: do sperm whales that hunt at the same time click at a similar pace?
+
+Written on 2026-12-23, before the pace of any whale of the season 2017-2018 was compared with that of another. Owner @abarsegov, with a Claude Code agent.
+
+## Why
+
+A hunting sperm whale clicks once every half second to second. If whales that hunt together share this pace, the clicks of one whale tell how another will click.
+Known: slower clicks go with larger whales in the Gulf of Mexico ([Solsona-Berga et al. 2022](https://doi.org/10.1002/rse2.278)), but not inside Dominica units ([T-1646](../../theories/failed/size-pace.md)). Our earlier test found that whales do not follow a neighbour's *change* of pace ([#1255](https://github.com/DenisSergeevitch/whales2human/pull/1255)). Nobody here has compared the pace itself between whales that hunt at the same time.
+
+## Data
+
+ADEON recorders on the seafloor. A whale is a train of clicks that keeps its direction ([`far.py`](far.py)).
+
+| Season | Recorders | Use |
+| --- | --- | --- |
+| 2018-2020 | BLE AMAR384 and AMAR705, HAT AMAR378, VAC AMAR510, JAX AMAR495, CHB AMAR706 | Development, all looked at |
+| 2017-2018 | BLE AMAR501 and AMAR508 | **Test 1** |
+| 2017-2018 | HAT AMAR381 and AMAR509, JAX AMAR494 and AMAR504, CHB AMAR493 and AMAR507 | **Test 2** |
+
+We already know where the whales of 2017-2018 were heading and at BLE how deep they swam, and that nearly all of them at HAT click every 0.35 to 1.2 s. We have not looked at how alike their paces are. VAC AMAR375 and AMAR506 are left out: less than half of their loud clicks fit one array shape, and they have no recording with two whales.
+
+## Measure
+
+[`pace.py`](pace.py), in this commit. The pace is the median of the steady intervals, 0.35 to 2 s and within a fifth of the one before, at least 60 of them. A second train that repeats the first with a fixed delay is dropped as an echo.
+A pair is two whales heard together for two minutes or more, at least 12 degrees apart. Pace is taken as a logarithm, minus the mean of all whales *with company* in that season at that recorder. The score is 1 if two whales always share a pace and 0 if they are as different as whales of different days. Every station-day counts once.
+
+- Interval: 95%, station-days drawn at random.
+- Chance: one whale of every pair is replaced by a whale that had company at the same recorder in the same season, at least three days away. 2,000 draws.
+- Forecast: the pace of B in the second half of a recording from its neighbours in the first half. The rival knows the mean of the season, which a real forecast would not. A second rival knows the pace of B itself in the first half. The weights are frozen in the code.
+
+**Development** ([output](pace-development.txt)): +0.49 (0.37 to 0.60), 3,372 pairs, 113 station-days. Whales of other days -0.02. The neighbours remove 18.6% of the squared error (9.4 to 27.0). Beyond the own pace 4.7% (-1.0 to 9.6).
+
+**Tried to break it in development.** An earlier version compared with all whales and gave +0.62, but whales of other days then gave +0.17: whales with company click faster than lone ones. Hence the stricter mean. Noise, loudness, missed clicks and the time of day taken out: +0.41 (0.28 to 0.55). At BLE, where depth is known, the likeness stays after depth is taken out and is stronger between whales at a similar depth.
+
+## Rules
+
+1. **They share a pace** if in test 1 the interval lies above 0 and at most 2.5% of the draws score as high.
+2. **Not only at Blake Escarpment** if the same holds in test 2, with at least 8 station-days. With fewer days no verdict.
+3. **A neighbour's clicks tell a whale's pace** if in test 1 the interval of the first forecast lies above 0. **They tell more than its own pace** if the second does.
+4. If the interval of test 1 includes 0, the claim is not confirmed. If it also ends below +0.2, any likeness is weak.
+
+Without a vote: by site, without the two fullest days, every pair counted once, noise and the rest taken out, by angle. Later checks will be marked as such.
+
+## What it cannot say
+
+- **Why.** Whales of one company may be of similar size, hunt the same prey at the same depth, or listen to each other. A pace shared for hours does not need listening.
+- That the recorded whales are different individuals from one recording to the next.
