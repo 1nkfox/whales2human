@@ -23,8 +23,9 @@ def load(table, names):
     sure = {d: min(m, key=m.get) for d, m in near.items() if sorted(m.values())[1] > 30}
     out = []
     for d, v in dives.items():
-        # dives of a deployment are numbered in one run, so an unsure one takes the name of its neighbor by number
-        w = sure.get(d) or sure[min(sure, key=lambda e: abs(e - d))]
+        # dives of a deployment are numbered in one run, so of the whales that fit an unsure one goes to the one with the nearest number
+        fits = [w for w in near[d] if near[d][w] < 5]
+        w = sure.get(d) or min(fits, key=lambda w: min([abs(e - d) for e in sure if sure[e] == w] or [1e9]))
         assert near[d][w] < 5, (d, w)
         out += [(w, d, z, np.degrees(r)) for _, z, r in v]
     return out

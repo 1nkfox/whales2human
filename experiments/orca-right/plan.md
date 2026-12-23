@@ -21,3 +21,5 @@ Frozen before the roll in the table of 2020 was looked at. Owner @boris-timofeen
 **Power,** from the older tags: 7 whales drawn from the 18 tags of 2009 to 2014 pass, one-sided p < .025, in 63%; whales without a side, shares mirrored at random, in 2% (`results/power.txt`).
 
 **Check:** a second program that counts by dive and reads the names in another way.
+
+**Before the score:** the program stopped on dive 1233, whose start fits two whales. Of the whales that fit, such a dive now goes to the one with the nearest dive number. No roll was looked at.
