@@ -38,3 +38,11 @@ reversals over >=4 files per panel, >=75% balanced exact accuracy,
 >=60% reversed accuracy, >=5 points balanced advantage over every
 primary control, >50% balanced after each file omission and >=50%
 balanced with unrestricted sizes. No claim beyond two supplied groups.
+
+## Verification after seeing the primary counts
+
+Reshuffle every eight-mark panel with a separate seed (1472).
+Check spectral decisions by direct centroid residuals, using no times
+or row IDs until evaluating the selected partition. Also report paired
+wins and losses against level separately on reversals and ordinary
+cases, plus sensitivity to restricting to the first pair per file.
