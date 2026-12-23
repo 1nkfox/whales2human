@@ -110,6 +110,8 @@ Worlds are simulated on the real dates and seasons, 200 runs each, new seeds. Re
 
 **If a "must" line fails, T2 is not scored** and the page reports T1 only. BELOW is read as "no excess of the size planted in the weakest PAIR world that gives SUPPORTED in 80% of runs"; if none does, BELOW says only that no excess of 0.10 was seen. Architect's pilot (100 runs, own code, synthetic data only): IND 0 SUPPORTED, mean Δ 0.002, spread 0.038; WINDOW 3; PAIR3 20; PAIR5 34; PAIR10 55. **T2 is weak:** only an excess near 0.15 is likely to show. An all-pairs version (a transition table over 66 pairs as cue) found nothing even at odds times 5 in the pilot and is dropped.
 
+**Gate result, 23 December 2026, before any real score** ([output](results/gate.txt), 200 runs per world, seed 2312). WINDOW gave SUPPORTED in 30 of 200 runs (15%, limit 10%). **T2 fails the gate and is not scored.** IND and IND-BOAT gave 2 of 200 each. The T1 rule gave NOT EXPLAINED in 0 of 200 in both, so T1 goes ahead. It also gave 0 of 200 when one pair really was coupled at odds times 10: T1 judges the published number and cannot show that units do not influence each other.
+
 ## Sensitivity checks, after the score
 
 - T1 with UNK as the `UNK` column only; with F, U, F&U merged; on runs that allow a two-day gap.

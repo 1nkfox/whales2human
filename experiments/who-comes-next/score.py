@@ -55,7 +55,8 @@ for Y in sorted(set(yr)):
     n += sum(p == S[b] for p, (_, b) in zip(pair_k(S, tr, te, STATES, days), te)); tot += len(te)
 print(f"\nPAIR_k (cross-unit learner), held-out years: {n}/{tot}={n/tot:.3f}; MARKOV_k {ok['MARKOV_k'].mean():.3f} LAST_k {ok['LAST_k'].mean():.3f}")
 
-# ---- T2
+# ---- T2: the gate failed (results/gate.txt), so the plan forbids scoring it.
+sys.exit()
 N = [named(r) for r in rows]
 
 
