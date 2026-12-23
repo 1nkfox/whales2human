@@ -36,6 +36,15 @@ def ranks(xs):
 
 def corr(a,b):
     x,y=ranks(a),ranks(b)
+    n=len(x)
+    if n>1 and len(set(x))==len(set(y))==n:
+        # With no ties, keep both parts integral until the final division.
+        # For one adjacent swap out of four this gives 48/60, exactly the
+        # same float as the inclusive 0.80 cutoff.
+        denominator=n*(n*n-1)
+        squared=sum((int(u)-int(v))**2 for u,v in zip(x,y))
+        return (denominator-6*squared)/denominator
+    # Ties require the correlation of average ranks.
     mx=sum(x)/len(x); my=sum(y)/len(y)
     xx=sum((v-mx)**2 for v in x); yy=sum((v-my)**2 for v in y)
     if xx==0 or yy==0: return None
