@@ -361,6 +361,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#192](https://github.com/DenisSergeevitch/whales2human/pull/192). No discovery changed. A [pulse spacing difference](theories/failed/pulse-repeat.md) repeated in 60 of 127 measurable pairs. The majority prediction depended on one date with one pair. These differences alone cannot justify reassigning callers.*
 
+*Reviewed 2026-12-20 in [#191](https://github.com/DenisSergeevitch/whales2human/pull/191). No discovery changed. [Using the timing of a feeding buzz](theories/failed/surface-buzz.md) increased departure forecast error on three of four tag pairs.*
+
 *Reviewed 2026-12-20 in [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126). No discovery changed. [A clock check](theories/current/coda-sonar.md) found 56 shared peaks between two sets of annotations on one recording.*
 
 *Reviewed 2026-12-20 in [PR #319](https://github.com/DenisSergeevitch/whales2human/pull/319). No discovery changed. The [interior spacing test](theories/current/interference.md) was inconclusive. The two tables share observations and cannot establish separate arrivals.*
