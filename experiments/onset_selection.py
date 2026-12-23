@@ -160,11 +160,17 @@ def summarize(path):
     verdict = "selection signal" if signal else "strong null" if strong_null else "inconclusive"
     return {
         "input": {"sha256": "a799d02b8ef790b66005969f33911f926817a714216d50e3bd691a710e8e6797", "tags": len(groups)},
-        "observable_starts": {"exposure": sum(v["starts"] for (k, _), v in protocol_counts.items() if k == "exposure"), "control": sum(v["starts"] for (k, _), v in protocol_counts.items() if k == "control")},
+        "observable_starts": {
+            "exposure": sum(v["starts"] - v["no_prior"] for (k, _), v in protocol_counts.items() if k == "exposure"),
+            "control": sum(v["starts"] - v["no_prior"] for (k, _), v in protocol_counts.items() if k == "control"),
+            "record_start_unobservable_exposure": sum(v["no_prior"] for (k, _), v in protocol_counts.items() if k == "exposure"),
+            "record_start_unobservable_control": sum(v["no_prior"] for (k, _), v in protocol_counts.items() if k == "control"),
+        },
         "protocol_counts": {f"{k}/{lab}": v for (k, lab), v in sorted(protocol_counts.items())},
         "tag_protocol_counts": tag_protocol_counts,
         "eligible_baseline_pseudo_starts": sum(base_counts.values()),
-        "eligible_same_tag_exposure_starts": onset_count,
+        "eligible_pre_onset_exposure_starts": onset_count,
+        "matched_exposure_starts": onset_count - sum(v["no_baseline_pool"] for (k, _), v in protocol_counts.items() if k == "exposure"),
         "unmatched_observable_exposures": sum(v["no_baseline_pool"] for (k, _), v in protocol_counts.items() if k == "exposure"),
         "endpoints": endpoints, "verdict": verdict,
         "known_gap_tags": list(GAPS)
