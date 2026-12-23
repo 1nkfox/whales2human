@@ -44,6 +44,16 @@ prints every source row and decoy set.
 
 
 ## Codas in the Gulf of Mexico
+## Gulf coda motif and judge agreement
+
+[T-1765 follow-up · #2016](../theories/current/gulf-motif-agreement.md) · Frozen plan [gulf-motif-agreement-plan.md](gulf-motif-agreement-plan.md). Replays the judged four-click motif comparison from the two published tables; no sound or extra package is needed.
+
+```sh
+python -I experiments/gulf_motif_agreement.py
+```
+
+Expected: 660/660 cards linked, 142 eligible (9 motif), 7 matched pairs over 3 hours and 3 dates, agreement 6/7 vs 6/7, inconclusive below minimum support.
+
 
 [#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765) · [Page](../theories/current/gulf-codas.md) · [Plan](gulf-codas-plan.md) · [Second look](gulf-codas-second.md) · Programs: [detector, tests and scorer](gulf_codas.py), [cards](gulf_codas_cards.py), [W01 rule](gulf_codas_closing.py), [second look](gulf_codas_second.py), [second analyst](gulf_codas_recount.py)
 
