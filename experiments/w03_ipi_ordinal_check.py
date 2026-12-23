@@ -46,7 +46,12 @@ def valid_ipis(row):
             continue
         value = Decimal(raw)
         if value not in (Decimal(0), Decimal(65535)):
-            out[int(name[3:])] = value
+            scaled = value * 120
+            sample = scaled.to_integral_value(rounding=ROUND_HALF_EVEN)
+            half_written_unit = Decimal("0.5").scaleb(value.as_tuple().exponent)
+            if abs(scaled - sample) > half_written_unit * 120:
+                raise ValueError("W03 IPI is outside the rounding tolerance of the 120 kHz grid")
+            out[int(name[3:])] = int(sample)
     return out
 
 
@@ -56,13 +61,14 @@ def middle(values):
         return None
     left = values[(len(values) - 1) // 2]
     right = values[len(values) // 2]
-    return (left + right) / Decimal(2)
+    # The sum gives the median in half-sample units.
+    return left + right
 
 
 def label(distance):
-    if distance > Decimal("0.10"):
+    if distance > 24:
         return "distinct"
-    elif distance <= Decimal("0.05"):
+    elif distance <= 12:
         return "same"
     return "ambiguous"
 

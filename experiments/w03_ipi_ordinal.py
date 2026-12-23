@@ -9,6 +9,7 @@ import json
 import sys
 from collections import defaultdict
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 
 S01_SHA = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
@@ -34,14 +35,14 @@ def median(values):
         return None
     if n % 2:
         return ordered[n // 2]
-    return (ordered[n // 2 - 1] + ordered[n // 2]) / Decimal(2)
+    return (ordered[n // 2 - 1] + ordered[n // 2]) / 2
 
 
 def voice_class(a, b):
     delta = abs(a - b)
-    if delta > Decimal("0.10"):
+    if delta > Fraction(1, 10):
         return "distinct"
-    if delta <= Decimal("0.05"):
+    if delta <= Fraction(1, 20):
         return "same"
     return "ambiguous"
 
@@ -55,7 +56,13 @@ def coda_ipis(row):
         value = Decimal(raw)
         if value == 0 or value == Decimal(65535):
             continue
-        values[ordinal] = value
+        # W03's pinned S19A IPIs are rounded exports of 120 samples per ms.
+        scaled = value * 120
+        ticks = round(scaled)
+        half_written_unit = Decimal("0.5").scaleb(value.as_tuple().exponent)
+        if abs(scaled - ticks) > half_written_unit * 120:
+            raise ValueError("W03 IPI is outside the rounding tolerance of the 120 kHz grid")
+        values[ordinal] = Fraction(ticks, 120)
     return values
 
 
