@@ -1,6 +1,6 @@
 # T-1920 · Does the gap between searching clicks foretell where a sperm whale goes next?
 
-**Not at the size seen off Dominica.** A sperm whale waits for its echoes, so a longer gap between clicks means that it listens farther. We asked if it then goes deeper in the next half minute, beyond what its present speed already tells. On 15 tags from Dominica, where we built the method and looked first, it seemed so (+0.071, p = .002). On 35 tags from other seas, not opened before, it did not hold: −0.003 (95% from −0.033 to +0.028, p = .54). A slope of 0.03 or more is excluded there, one of 0.02 is not.
+**Not at the size seen off Dominica.** A sperm whale waits for its echoes, so a longer gap between clicks means that it listens farther. We asked if it then goes deeper in the next half minute, beyond what its present speed already tells. On tags from Dominica, where we built the method and looked first, it seemed so (+0.071, p = .002, 15 tags. One of them, a male off Norway, stood there by mistake. Without it +0.065 on 14). On 35 tags from other seas, not opened before, it did not hold: −0.003 (95% from −0.033 to +0.028, p = .54). Without two tags of whales exposed to sonar it is −0.000 (−0.030 to +0.032) on 33. A slope of 0.04 or more is excluded, 0.03 is borderline and 0.02 is open.
 
 2026-12-23 · planned prediction failed on new seas · @boris-timofeenko · [#1920](https://github.com/DenisSergeevitch/whales2human/pull/1920) · [Plan](../../experiments/look-ahead/plan.md) in [e4fd175](https://github.com/boris-timofeenko/whales2human/commit/e4fd17597722e0d790c7e11676dba42216d152d3), after a look at Dominica and before any other sea · [Output](../../experiments/look-ahead/results/)
 
@@ -24,7 +24,7 @@ A slope of 0.02 would have been found in 69% of made-up sets, 0.04 always. By th
 
 **The second program** takes pairs of moments of one dive with like depth and speed. The one with the longer gap goes deeper in 55.0% on 22 tags from Dominica (p = .006) and in 50.1% on 44 tags from other seas (11,467 pairs, p = .46).
 
-**Without sonar tags** (`no_sonar.py`, after the score). Three tags are of whales exposed to sonar, which the authors of the table drop ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). Two were in the vote. One, `sw16_136a`, stood under Dominica by mistake, because its number looks like one from there. Without them the vote is −0.000 (−0.030 to +0.032, p = .46, 33 tags) and Dominica +0.065 (+0.019 to +0.104, p = .002, 14 tags). The second program with places from the list alone gives 55.2% on 20 tags (p = .009) and 50.4% on 39 (p = .39). Nothing changes.
+**Without sonar tags** (`no_sonar.py`, after the score). Three tags are of whales exposed to sonar, which the authors of the table drop ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). Two were in the vote. One, `sw16_136a`, stood under Dominica by mistake, because its number looks like one from there. Without them the vote is −0.000 (−0.030 to +0.032, p = .46, 33 tags) and Dominica +0.065 (+0.019 to +0.104, p = .002, 14 tags). The second program with places from the list alone gives 55.2% on 20 tags (p = .009) and 50.4% on 39 (p = .39). The verdict stays. But 0.03 is no longer excluded, as a first version said.
 
 ## What it means
 
