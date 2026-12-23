@@ -341,6 +341,18 @@ coded missing pulse values occur in three other rows. Check wearer IDs
 against [Table 1](../SOURCES.md#s-t18-tag-wearers) manually. All data
 files are hash-checked. No audio files or new annotation required.
 
+## T-1878 · Do impulses repeat at a fixed fraction of a recorder second?
+
+[Result and input versions](../theories/failed/buoy-second.md) · [Plan](buoy-second/plan.md) · [Analysis](buoy-second/run.py) · [Check](buoy-second/check.py)
+
+No JAX, VAC, BLE or WIL file passed in the original eleven. In a separate post-score extension the same screen passed on 7 of 15 HAT dates. The source is unidentified. The first two commands use the original files. The [post-score extension](buoy-second/extra.py) uses all 15 HAT files in the same external directory. Retain the screen as a diagnostic. Check HAT instrument logs against individual peak times before attributing or excluding any signal.
+
+```sh
+python3 -I experiments/buoy-second/run.py "$FLAC"
+python3 -I experiments/buoy-second/check.py "$FLAC"
+python3 -I experiments/buoy-second/extra.py "$FLAC"
+```
+
 ## T02 Opening changes
 
 [Report](../theories/failed/role-delta.md) · [Plan and audit](role_delta/PLAN.md) · [#1771](https://github.com/DenisSergeevitch/whales2human/pull/1771)
