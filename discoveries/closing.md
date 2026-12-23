@@ -61,7 +61,7 @@ The [retagged Dominica reproduction](closing-retagged.md) preserved the frozen r
 
 We can forecast how the annotation ends. Consistent rules for cutting a recording into calls could help generate the result. A tenth of a second is a useful threshold to test. We have no evidence for a strict biological boundary or a word meaning “finished.”
 
-[Hunting buzzes slow down before they end, too](../theories/current/ending-without-listener.md). Off Dominica the 100 ms limit is right there in 91% against 52% by counting clicks, whether or not the whale then falls silent. So the slowdown alone is no sign for a listener. In units of the animal's own pace the rule fails on buzzes, and long calls slow down more evenly.
+[Hunting buzzes slow down before they end, too](../theories/current/ending-without-listener.md). Off Dominica the 100 ms limit is right there in 91% against 52% by counting clicks, whether or not the whale then falls silent. So the slowdown does not by itself show a sign for a listener. In units of the animal's own pace the rule fails on buzzes, and nothing is claimed for Norway and the Azores. A lead, seen after the score: long calls slow down more steadily.
 
 A [voice check](../theories/current/closing-voice.md) compared the pulse spacing of the clicks after the gap with the coda's earlier clicks. It found no focal tail beyond 0.10 ms from the caller's own spacing and none attributable to a companion alone; it could have missed one in 26 of 30 focal events because companions share the caller's spacing. Whether the forecast counts the caller's own clicks stays open.
 

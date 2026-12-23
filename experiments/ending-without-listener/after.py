@@ -5,6 +5,7 @@ Usage: python3 -I experiments/ending-without-listener/after.py INPUTS     (needs
 """
 import csv
 import sys
+import zipfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -110,11 +111,70 @@ for name, units in (("calls of 16 clicks or more, Dominica", [[np.array(g) for g
     print(f"   {name:40}", " ".join(f"{1000 * x:4.0f}" for x in np.exp(np.mean(u, 0))))
 
 print("5. Each of the last four gaps longer than the one before. In random order under 1%")
+print(f"   {'':46}{'all together':>16}   dates or whales with 5 or more equally, 95% interval")
 steady = lambda g: bool(np.all(np.diff(g[-5:]) > 0))
-calls = [np.array(g) for g, _ in score.CALLS if len(g) >= 15]
-ocean = [np.array(g) for c in rule.pacific(D / "S02.csv").values() for g in c if rule.pace(g) and len(g) >= 15]
-for name, x in (("calls of 16 clicks or more, Dominica", calls), ("calls of 16 clicks or more, Pacific", ocean), ("buzzes, Dominica, silence follows", [np.diff(t) for _, t in quiet]),
-                ("buzzes, Dominica, the whale clicks on", [np.diff(t) for _, t in goes]), ("buzzes, Norway", [np.diff(t) for _, t in nor]), ("buzzes, Azores, one whale", [np.diff(t) for _, t in azo])):
-    print(f"   {name:40} {np.mean([steady(g) for g in x]):.0%} of {len(x)}")
+
+
+def by_whale(b):
+    out = defaultdict(list)
+    for w, t in b:
+        out[w].append(np.diff(t))
+    return out
+
+
+long_calls, short_calls, ocean = defaultdict(list), [], defaultdict(list)
+for day, c in rule.dominica(D / "S01.csv").items():
+    for g in c:
+        if rule.pace(g):
+            (long_calls[day] if len(g) >= 15 else short_calls).append(np.array(g))
+for day, c in rule.pacific(D / "S02.csv").items():
+    ocean[day] += [np.array(g) for g in c if rule.pace(g) and len(g) >= 15]
+sets = {"calls of 16 clicks or more, Dominica": long_calls, "calls of 16 clicks or more, Pacific": ocean, "buzzes, Dominica, silence follows": by_whale(quiet),
+        "buzzes, Dominica, the whale clicks on": by_whale(goes), "buzzes, Norway": by_whale(nor), "buzzes, Azores, one whale": by_whale(azo)}
 rng = np.random.default_rng(3)
-print("   the Dominica calls with a random error on every gap:", ", ".join(f"{e:.0%} error {np.mean([steady(g * np.exp(rng.normal(0, e, len(g)))) for g in calls for _ in range(100)]):.0%}" for e in (.02, .05, .1, .15, .2)))
+for name, units in sets.items():
+    x = [steady(g) for u in units.values() for g in u]
+    v = np.array([np.mean([steady(g) for g in u]) for u in units.values() if len(u) >= (1 if "calls" in name else 5)])
+    lo, hi = np.quantile([v[rng.integers(len(v), size=len(v))].mean() for _ in range(4000)], [.025, .975])
+    print(f"   {name:46}{np.mean(x):>8.0%} of {len(x):<6}" + (f"  {v.mean():.0%} ({lo:.0%} to {hi:.0%}), {len(v)} of them from {v.min():.0%} to {v.max():.0%}" if len(v) > 1 else ""))
+print("   dates count from one call on. Dominica by date:", ", ".join(f"{day} {sum(map(steady, c))} of {len(c)}" for day, c in sorted(long_calls.items())))
+print(f"   calls of 9 to 15 clicks, Dominica: {sum(map(steady, short_calls))} of {len(short_calls)}, and {sum(rule.trigger(g) is None for g in short_calls)} of these have no gap of 100 ms from click nine on")
+flat = [g for c in long_calls.values() for g in c]
+print("   the long Dominica calls with a random error on every gap:", ", ".join(f"{e:.0%} error {np.mean([steady(g * np.exp(rng.normal(0, e, len(g)))) for g in flat for _ in range(100)]):.0%}" for e in (.02, .05, .1, .15, .2)))
+
+
+def back(gaps, pace):
+    """Share of steps to a shorter gap among the gaps after the last one under 1.5 times the pace, and how many such gaps there are."""
+    steps, many = [], []
+    for g in gaps:
+        fast = np.flatnonzero(g < 1.5 * pace(g))
+        s = g[fast[-1] + 1:] if len(fast) else g
+        steps, many = steps + (np.diff(s) < 0).tolist(), many + [len(s)]
+    return f"{np.mean(steps):.0%} of {len(steps)} steps, median {np.median(many):.0f} gaps"
+
+
+before = lambda g: np.median(g[-24:-12])  # pace of a buzz before it slows down
+print("   steps back inside the slowdown: long calls", back(flat, lambda g: rule.pace(g.tolist())), "| buzzes, Dominica", back([np.diff(t) for _, t in quiet], before),
+      "| Norway", back([np.diff(t) for _, t in nor], before), "| Azores", back([np.diff(t) for _, t in azo], before))
+
+print("6. Does the slowdown tell that the whale will click on? Dominica, chance to pick the right one of two buzzes of a whale, 50% = no information")
+
+
+def pick(f):
+    a, b, v = by_whale(goes), by_whale(quiet), []
+    for w in a.keys() & b.keys():
+        d = np.array([f(g) for g in a[w]], float)[:, None] - np.array([f(g) for g in b[w]], float)
+        v.append(np.mean(d > 0) + np.mean(d == 0) / 2)
+    v = np.sort(v)
+    lo, hi = np.quantile([v[rng.integers(len(v), size=len(v))].mean() for _ in range(4000)], [.025, .975])
+    return f"{np.mean(v):.0%} ({lo:.0%} to {hi:.0%})"
+
+
+print("   last gap", pick(lambda g: g[-1]), "| last gap over the five before it", pick(lambda g: g[-1] / np.median(g[-6:-1])), "| growth over the last four steps", pick(lambda g: g[-1] / g[-5]), "| last four gaps growing", pick(steady))
+
+print("7. Counts")
+runs = [b - a + 1 for f in ("ds2.zip", "ds3.zip") for z in [zipfile.ZipFile(D / f)] for n in z.namelist() for a, b in buzzes.series(np.unique(buzzes.load(z.read(n))["sfromtot"].ravel()))]
+print(f"   Norway: {len(nor)} of {sum(r >= buzzes.SHORTEST for r in runs)} fast series of 60 clicks or more qualify")
+print(f"   pace of a Dominica buzz in its middle third, median whale: {1000 * np.median([np.median([np.median(g[len(g) // 3:2 * len(g) // 3]) for g in u]) for u in by_whale(quiet).values()]):.1f} ms")
+r = score.table(score.collect(quiet)[0], 5, lambda a: a[:, 4] > 0)
+print(f"   100 ms after a fast opening, Dominica, share right in single whales: {min(x[1] for x in r.values()):.0%} to {max(x[1] for x in r.values()):.0%}")
