@@ -45,3 +45,13 @@ Without a vote: by site, without the two fullest days, every pair counted once, 
 
 - **Why.** Whales of one company may be of similar size, hunt the same prey at the same depth, or listen to each other. A pace shared for hours does not need listening.
 - That the recorded whales are different individuals from one recording to the next.
+
+## Test 3, added after tests 1 and 2 were scored
+
+Written on 2026-12-23 after the [first score](pace-test.txt). **Test 1 did not confirm the claim**: +0.24 (-0.17 to 0.60). Test 2 met its rule: +0.63 (0.21 to 0.88), 13 of 15 station-days at Cape Hatteras. The two disagree, so we ask once more on recorders whose paces nobody has compared.
+
+- **Data:** Savannah Deep SAV AMAR505, AMAR510 and AMAR509, Wilmington WIL AMAR379, AMAR511 and AMAR504, seasons 2017-2018 and 2018-2019. We counted the pairs without looking at a pace: 160 on 30 station-days. SAV AMAR679 and WIL AMAR532 of 2019-2020 are left out, they were in our first look.
+- **Measure and code:** unchanged, the same commands.
+- **Rule:** they share a pace there if the interval lies above 0 and at most 2.5% of the draws score as high. Otherwise not confirmed.
+- **All unread recorders together** (tests 1, 2 and 3) are reported as well. This number has no vote, because two of its parts were known when we chose it.
+- No fourth test will be added for this claim from ADEON. The verdict is written from the three as they stand.
