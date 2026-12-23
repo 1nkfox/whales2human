@@ -169,3 +169,26 @@ is 2Σ(d−mean d)((y−p)−mean(y−p))−Σ(d−mean d)². Divide each by *al
 Report unexposed change from the regression refit separately. Check the signs
 using a second calculation for the four candidates of 23 May. Keep all negative
 and inconclusive results.
+
+### Role plausibility check after the shrinkage calculation
+
+On 23 May, two accepted additions, one A and one B, sufficed to make the initial
+slope negative, with or without a clock shift. That witness could assign a faint
+or overlapping signal to B. Before examining its sound, independently reconstruct
+all May 23 assignments with a fresh BFGS fit and exact cutoffs, including the fourth
+screened-in but rejected candidate. Check the negative derivative and the smallest
+number of additions. Count the fraction of scenarios with nonpositive slope only
+as enumeration, with no probability interpretation.
+
+As a challenge impose two new B eligibility filters, each alone and both. (1) No
+overlap of closed first-to-last intervals with any other listed or inserted B
+in its clip. (2) No more than 6 dB below the quietest labelled wearer in that
+clip, motivated by [#1647](../../theories/current/missing-codas.md). Use the median
+click envelope/background from its detector, as in its listed coda comparisons,
+choosing the closest detector peak for each listed mark and the actual sequence
+of detector peaks for each find. A shift changes membership only, not loudness.
+Test all y/p as A, optional A only, all y/p necessarily present with unknown role,
+and y/p with both filters. Keep every original label and all originally conflicting
+assignments fixed. Do not apply the filters to A. Loudness and timing cannot
+validate roles. Prepare whole-file blind passes for independent annotation,
+separately from the b19 pilot. Do not publish audio, times or keys.
