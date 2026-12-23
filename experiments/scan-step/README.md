@@ -12,6 +12,7 @@ python3 -I $E/attack.py clall.txt S06 S06_NEW                # roll, strokes, pa
 python3 -I $E/sideways.py clall.txt S06 S06_NEW              # sideways, and up and down, 20 tags
 python3 -I $E/sideways.py clall.txt S06 S06_NEW --held       # second plan, three tags
 python3 -I $E/check_side.py clall.txt S06 S06_NEW            # second program, sideways
+python3 -I $E/match.py clall.txt S06 S06_NEW                 # like tilt and depth side by side
 python3 -I $E/robust.py clall.txt S06 S06_NEW                # other settings, size of the step
 python3 -I $E/scan_or_gaze.py clall.txt S06 S06_NEW         # one way or to and fro, quick and slow changes
 python3 -I $E/figure.py clall.txt S06 S06_NEW step.png
