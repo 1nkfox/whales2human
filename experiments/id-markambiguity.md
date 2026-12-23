@@ -60,3 +60,19 @@ python -IB experiments/id_markambiguity.py ../inputs \
   ../inputs/id-pcmfolds-edges.csv | cmp - experiments/id-markambiguity-results.txt
 git diff --exit-code -- 'experiments/id-markambiguity-*.csv'
 ```
+
+## Do the choices change?
+
+[Alternative query cuts](id-markstress.md) changed seven forced
+rerank decisions on the 144 natural queries. Choosing among tied
+sets separately for each query gives a retrospective range of 89–96
+correct choices around the original 92. Only one query crossed the
+0.80 score cutoff.
+
+[Excluding ambiguous training clips](id-markfit.md) with the original
+queries reduced 92 correct choices to 73. Label 5560 alone fell
+from 40 to 20. [Changing one stage at a time](id-markhybrid.md)
+gave 91 correct when only the shortlist used filtered training and
+70 when only the final classifier did. These forced choices include
+12 newcomers without a correct candidate. The agreement rule kept
+34 calls in each full fit, with three original and four filtered errors.

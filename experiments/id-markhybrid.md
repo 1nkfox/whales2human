@@ -41,9 +41,11 @@ Error and refusal columns refer to the gate. Of 305 repeated mask requests, 161 
 
 ## Replay
 
-Follow markfit 25348b6b6 for environment and inputs. Use runoff 72e6cb5dc, markambiguity b5058e110 and markfit's frozen decisions. Both diagonal cells are checked against the previous fit.
+Use this checkout with [#2221](https://github.com/alitsvin/whales2human/tree/72e6cb5dc720b636fbfd242a615eecc3fb029f7b) at ../research-id-runoff and its input directory D at ../inputs.
+
+Follow [markfit](id-markfit.md) for environment and inputs. Use runoff 72e6cb5dc, markambiguity b5058e110 and markfit's frozen decisions. Both diagonal cells are checked against the previous fit.
 
 ```
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markhybrid.py D ../research-id-runoff/experiments ../research-id-markambiguity/experiments/id-markambiguity-sets.csv ../research-id-markfit/experiments/id-markfit-decisions.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markhybrid.py ../inputs ../research-id-runoff/experiments experiments/id-markambiguity-sets.csv experiments/id-markfit-decisions.csv
 git diff --exit-code -- 'experiments/id-markhybrid-*.csv'
 ```

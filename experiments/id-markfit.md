@@ -19,9 +19,11 @@ Across 305 dependent masked decisions (161 enrolled, 132 hidden and 12 naturally
 
 ## Replay
 
-Use #2221 at 72e6cb5dc with its id-runoffmask.md inputs and environment. Copy its id-runoffmask-decisions.csv to D alongside the other hash-checked inputs. Use markambiguity at b5058e110ffde82155a208275bdce4dc98db8bb9. The original 449 decisions are verified before filtering. Paths below assume separate checkouts.
+Use this checkout with [#2221](https://github.com/alitsvin/whales2human/tree/72e6cb5dc720b636fbfd242a615eecc3fb029f7b) at ../research-id-runoff and its input directory D at ../inputs.
+
+Use [#2221 at 72e6cb5dc](https://github.com/alitsvin/whales2human/tree/72e6cb5dc720b636fbfd242a615eecc3fb029f7b) with its id-runoffmask.md inputs and environment. Copy its id-runoffmask-decisions.csv to D alongside the other hash-checked inputs. Use markambiguity at b5058e110ffde82155a208275bdce4dc98db8bb9. The original 449 decisions are verified before filtering. Paths below assume separate checkouts.
 
 ```
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markfit.py D ../research-id-runoff/experiments ../research-id-markambiguity/experiments/id-markambiguity-sets.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markfit.py ../inputs ../research-id-runoff/experiments experiments/id-markambiguity-sets.csv
 git diff --exit-code -- 'experiments/id-markfit-*.csv'
 ```

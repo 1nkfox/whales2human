@@ -54,23 +54,25 @@ the natural arrival on other days.
 
 ## Replay
 
-The script reproduces the original [#2221](../../research-id-runoff/experiments/id-runoff.md)
+Use this checkout with [#2221](https://github.com/alitsvin/whales2human/tree/72e6cb5dc720b636fbfd242a615eecc3fb029f7b) at ../research-id-runoff and its input directory D at ../inputs.
+
+The script reproduces the original [#2221](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoff.md)
 fits and component weights from 72e6cb5dc, rebuilding only query
-variables from each [markambiguity](../../research-id-markambiguity/experiments/id-markambiguity.md)
+variables from each [markambiguity](id-markambiguity.md)
 set at b5058e110. It verifies all 449 original score rows and
 decisions. Calendar, cutoffs and chronological component exclusion
 are unchanged. Seven-day date omissions summarize fixed predictions.
 The 588 scored variants are dependent. These are catalogue labels.
 
-Use raw S07 mono in D, [edges](../../research-id-pcmfolds/experiments/id-pcmfolds-edges.csv)
+Use raw S07 mono in D, [edges](https://github.com/alitsvin/whales2human/blob/cfe16459a3ecb736d6f6f8a968b207cd2ed27646/experiments/id-pcmfolds-edges.csv)
 at cfe16459a, Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn
 1.7.2.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
-python -IB experiments/id_markstress.py D \
-  ../research-id-markambiguity/experiments/id-markambiguity-sets.csv \
-  ../research-id-pcmfolds/experiments/id-pcmfolds-edges.csv \
+python -IB experiments/id_markstress.py ../inputs \
+  experiments/id-markambiguity-sets.csv \
+  ../inputs/id-pcmfolds-edges.csv \
   ../research-id-runoff/experiments | cmp - experiments/id-markstress-results.txt
 git diff --exit-code -- 'experiments/id-markstress-*.csv'
 ```
