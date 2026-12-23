@@ -44534,3 +44534,22 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## Neighbour style
+[Finding](../theories/current/neighbour-style.md) · [plan](neighbour-style-plan.md). Needs Python 3.10 or later with NumPy and SciPy, `pacific_coda_data.csv` from
+[S02](../SOURCES.md#s02-pacific-codas) and `figures/figure_4.pdf` from the [arXiv source](https://arxiv.org/e-print/2307.05304v4) of Leitão et al. Run from the repository root with both files in `$D`.
+
+```sh
+python -I experiments/neighbour_style.py "$D/figure_4.pdf" "$D/pacific_coda_data.csv" --points --coverage
+python -I experiments/neighbour_style.py "$D/figure_4.pdf" "$D/pacific_coda_data.csv" --control
+python -I experiments/neighbour_style.py "$D/figure_4.pdf" "$D/pacific_coda_data.csv" --score
+python -I experiments/neighbour_style_check.py "$D/figure_4.pdf" "$D/pacific_coda_data.csv"
+```
+
+Without the figure, the main test runs on the table of 42 points read from it (Leitão et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), with Python alone. Added after review. The last command shows what this test can find.
+
+```sh
+python -I experiments/neighbour_style_table.py experiments/neighbour_style_points.csv
+python -I experiments/neighbour_style_power.py experiments/neighbour_style_points.csv
+```
+
+Expect **42 points per panel** with overlaps matching to .000, then **r −0.338, published test p 0.028, relabelling two-sided p 0.315** and **+8.8%, p 0.318**. `neighbour_style_power.py` needs NumPy and SciPy and finds a true slope as large as the published one in **27%** of worlds, 2.7 times as large in 79%. The control and the power check take one to two minutes each, the rest seconds.
