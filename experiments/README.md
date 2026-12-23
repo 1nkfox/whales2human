@@ -13038,6 +13038,25 @@ To reproduce the original estimate on these same dates, average
 the seven original daily differences on dates scored in both main
 runs, retaining unrounded ratios of count difference to pairs.
 
+## Count or presence
+
+[T02 · #1807](../theories/failed/recent-starts.md) · [Frozen method and post hoc note](recent-starts/plan.md).
+Use the two [wearer joining inputs](#wearer-joining-beyond-its-own-cycle) outside the checkout.
+Both readers check [SHA-256](wearer-join.sha256). Python 3.11+ with NumPy, plus SciPy for the check.
+Tested with Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -I experiments/recent-starts/audit.py "$D" --detail > "$D/recent.txt"
+python3 -I experiments/recent-starts/check.py "$D" "$D/recent.txt"
+```
+
+Expect 1,002 intervals, 959 events, 43 unique pairs, ten doubles at events and five after cleaning.
+Gains over base are +.050174 nats for count and +.053138 for presence.
+The alternate reader checks event IDs, counts, double availability and four scores within 1e−6.
+In the local report, `pair` lists target, competing or actual origin, both A lines and retained count.
+`score` lists target line, N, any double in the risk set, then log probabilities for base,
+P, C, X, age, extra, rotation, cleaned P, cleaned C, roles and fixed cap. No manual scoring.
+
 ## Wearer joining beyond its own cycle
 
 [T-737](../theories/current/wearer-join.md) · [plan](wearer-join-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, saved as `$D/S19A/` and `$D/S01/`. Both scripts verify [wearer-join.sha256](wearer-join.sha256). Standard library only (Python 3.11+; tested on 3.12.3).
