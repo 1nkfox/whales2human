@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.io import loadmat
 from scipy.ndimage import median_filter
 
 E, D = Path(__file__).resolve().parents[1], Path(sys.argv[1]).resolve()
@@ -29,7 +30,15 @@ edge = np.flatnonzero(np.diff(np.r_[0, (p >= m.DEEP).astype(int), 0]))
 print("133b at 200 m or deeper, start and length in s of its own time: "
       + ", ".join(f"{a / fs:.0f} ({(b - a) / fs:.2f})" for a, b in zip(edge[::2], edge[1::2])))
 near = p[int(20460 * fs):int(20463 * fs)]
-print(f"133b from 20460 to 20463 s: least {near.min():.0f} m, most {near.max():.0f} m\n")
+print(f"133b from 20460 to 20463 s: least {near.min():.0f} m, most {near.max():.0f} m")
+v = loadmat(D / "S06/sw16_133bprh13.mat", variable_names=["A", "M"])
+t = np.arange(len(p)) / fs
+fault, around = (t > 20461.1) & (t < 20461.8), (abs(t - 20461.5) < 900) & (abs(t - 20461.5) > 1.5)
+for k, name in (("A", "accelerometer"), ("M", "magnetometer")):
+    size = np.linalg.norm(v[k], axis=1)
+    print(f"  {name}: length of the vector {np.median(size[fault]):.2f} in the fault, median {np.median(size[around]):.2f} "
+          f"and most {size[around].max():.2f} in the 15 min on either side")
+print(f"  depth in the 15 min on either side: {p[around].min():.1f} to {p[around].max():.1f} m\n")
 
 print("pressure       stay from  stays  joint  coda before  coda after  minutes between departures")
 for name, depth in (("raw", raw), ("median 1 s", smooth(raw, 1)), ("median 5 s", smooth(raw, 5)), ("median 11 s", smooth(raw, 11))):

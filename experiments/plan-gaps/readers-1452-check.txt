@@ -1,5 +1,8 @@
 133b at 200 m or deeper, start and length in s of its own time: 3 (0.08), 2588 (212.08), 4928 (157.60), 11931 (58.40), 20461 (0.08)
 133b from 20460 to 20463 s: least -4025 m, most 291 m
+  accelerometer: length of the vector 3.61 in the fault, median 1.01 and most 2.22 in the 15 min on either side
+  magnetometer: length of the vector 210.66 in the fault, median 50.50 and most 70.83 in the 15 min on either side
+  depth in the 15 min on either side: -0.4 to 3.2 m
 
 pressure       stay from  stays  joint  coda before  coda after  minutes between departures
 raw               10 m      2      0            0           0  17.6, 21.8

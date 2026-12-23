@@ -12,6 +12,8 @@ This checks our records and says nothing new about whales.
 
 At 20,461 s of its own time 133b lies at the surface. For about 1.5 s its pressure sensor then gives values from −4,025 to +291 m. One sample, 0.08 s long, is deeper than 200 m. The program takes it as a dive, and so gives 133b a departure that did not happen. Another such sample sits 3 s after the record starts. 133b truly passes 200 m three times.
 
+**It is a fault of the tag's record and not a dive.** The other sensors of 133b break at the same moment. The accelerometer reads 3.6 g against 1.0 g around it. The magnetometer reads four times its usual field, which no movement of the whale can do. The step into the deep sample is 405 m in 0.08 s. In the 15 minutes on either side the whale never goes below 3.2 m.
+
 | | Published | With a 1 s running median |
 | --- | ---: | ---: |
 | Stays with both up | 4 | 2 |
