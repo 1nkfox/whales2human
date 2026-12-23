@@ -1,4 +1,4 @@
-# T-1923 · Focal and outside forms ranked recordings alike 67% of the time on eight dates
+# T-1923 · Insufficient dates for cross-role tempo agreement (8 of 10 required)
 
 [#1923](https://github.com/DenisSergeevitch/whales2human/pull/1923) · [First plan commit](https://github.com/weals-theater/whales2human/blob/ba45e1139a1485fc892e56de324b043ecbdebdfd/experiments/tempo-roles/plan.md)
 
@@ -26,6 +26,10 @@ Of 3,933 rows, the single-view rule and exclusion of sw133b without focal labels
 | 2015-03-31 | 12 | 41.67% |
 | 2015-04-10 | 3 | 33.33% |
 | 2016-04-12 | 21 | 86.90% |
+
+**Uncertainty added after scoring, 23 December 2026.** The central 95% date bootstrap range is **50.65–83.97%** for the main median comparison and **44.00–85.46%** for different click counts. The different-count score is not separated from 50% by this measure. With only eight dates both ranges are rough. Adjacent dates may share animals, and resampling dates leaves the observations within each date fixed. Neither range changes the insufficient-dates verdict.
+
+For each comparison separately, use the eight daily means printed by `run.py` in the corresponding `all median` block (nine decimals). Average eight draws with replacement, giving each date equal probability. Over all 8⁸ = 16,777,216 ordered resamples, take the smallest values whose cumulative shares reach 2.5% and 97.5%. These ranges describe how the date mix affects the estimate. The single-date deletions below measure the influence of one day.
 
 There were no qualifying pairs on 29 April 2014, 1 or 7 April 2015, 24 April or 13 May 2016. Two of the eight contributing dates each had a single pair with perfect agreement. The most heavily sampled date supplied 46 pairs. Single-date deletions gave 62.36–71.89% overall and 61.93–76.22% for different counts. These ranges do not account for uncertainty within a day. Neither the 55% target nor agreement above 50% for different counts can override the support rule.
 
