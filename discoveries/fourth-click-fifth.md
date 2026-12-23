@@ -6,6 +6,8 @@
 
 **Most of this comes from one source.** In S28V, outside W04's launch set, it was 7 of 11 against 1 of 13. In the older Dominica recordings, a row of W04's launch table, it was 3 of 4 against 1 of 7.
 
+**On sheets marked by another team, the slow half of the rule did not repeat.** In [Dominica recordings of 2022–2023](#another-teams-sheets) 7 of 9 sharp calls with a slow fifth click still reached seven. So a slow fifth click should not be read as "this call will stop".
+
 It does not carry over to the Pacific, where only 28 calls could be scored.
 
 ## The rule
@@ -42,6 +44,26 @@ The split was made after scoring. Resampling dates gives an interval from 12.6 f
 
 Within S28V, the oldest dates carry most of the sharp support. How many whale groups they hold is unknown. Taken together, the recordings from 2005 on give 6/10 against 2/14, and with mild openings an odds ratio of 5.8 with an interval from 1.3. This split was suggested, after our result was public, by @sergey-nechaev in [#1473](https://github.com/DenisSergeevitch/whales2human/pull/1473), who also recounted the page with separate code. We checked it with ours. It is a description and not a new verdict.
 
+## Another team's sheets
+
+Added 23 December 2026. The unchanged rule on the 33 Haifa sheets of [S62R](../SOURCES.md#s62r-remote-codas), with a [plan](../experiments/w04-fifth-remote-plan.md) written first. [#1058](../theories/current/fourth-remote.md) had scored the fourth click on the same 168 openings.
+
+| Calls reaching seven clicks | Quick fifth | Slow fifth |
+| --- | ---: | ---: |
+| Sharp, other Caribbean dates (above) | 10 / 15 | 2 / 20 |
+| **Sharp, S62R** | **2 / 2** | **7 / 9** |
+| Mild, other Caribbean dates (above) | 13 / 154 | 4 / 825 |
+| **Mild, S62R** | **3 / 24** | **1 / 130** |
+
+**By the planned rule this HOLDS, and we do not count it as a confirmation.** The odds ratio is 14.7, the 95% interval starts at 1.5, and the ratio is 7.8 without the most helpful recording. Two things found after the score take most of that away:
+
+- **It hangs on one mark.** In CETI23-225:40 the fifth click comes 10 ms after the fourth, which looks like one click marked twice. Without that call the ratio is 8.4 and the interval reaches zero.
+- **All of the contrast is in mild openings**, where only four calls reach seven. For sharp openings, which the rule was made for, both groups mostly go on. Seven of nine against 2 of 20 would be rare by chance (exact p .0007), but that p treats calls as independent, and the nine come from four recordings.
+
+**Why the sharp calls differ is open.** Only 2 of the 9 sharp sevens here have a quick fifth click, against 10 of 12 on the other Caribbean dates. They may be another kind of call or other whales, or two calls written in one row: the [audio check](../theories/current/remote-sevens.md) could not tell one voice from two in 7 of these 9.
+
+The test was weak from the start: with a rule as strong as above, it would say HOLDS in about half of simulated cases.
+
 ## How much of this was blind
 
 Half. Gap 4 of the 12 primary sharp sevens and of the 10 birth sharp sevens was already known from our earlier work, and 20 of those 22 are quick. Gap 4 of the calls that **stop** was not known. The new result is that few of them have a quick fifth click: 5 of 23 after a sharp opening on the other Caribbean dates.
@@ -63,6 +85,6 @@ Half. Gap 4 of the 12 primary sharp sevens and of the 10 birth sharp sevens was 
 
 A [second script](../experiments/w04_fifth_click_check.py), written separately by the same agent with its own workbook reader and exact decimals, returns every count in the first table and the same odds ratios. It alone produced the split by source and the checks made after scoring. The published W04 counts were reproduced first.
 
-**Next test.** Score the unchanged rule on Caribbean recordings annotated by another team, and on sharp openings only. Each needs a fifth click and a source check for calls that go on.
+**Next test.** Sharp openings only, on Caribbean calls whose single voice has been checked on the audio. The question is now whether a slow fifth click says anything at all.
 
 Data: [Sharma et al. 2024, S01](../SOURCES.md#s01-dominica-dialogues) · [Vachon et al. 2022, S28V](../SOURCES.md#s28v-caribbean-repertoires) (CC BY 4.0) · [S05](../SOURCES.md#s05-birth-encounter) · [Hersh et al. 2022, S02](../SOURCES.md#s02-pacific-codas) · [Replay](../experiments/README.md#w04-fifth-click)
