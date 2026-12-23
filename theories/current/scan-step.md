@@ -12,7 +12,9 @@
 
 ## Why ask
 
-A sperm whale looks around with clicks that leave its nose in a narrow beam. A lighthouse that flashes less often must turn more slowly to leave no gap. Does the whale do so? It is known that sperm whales adjust their clicking as they turn to search new water ([Fais and colleagues 2015](https://doi.org/10.1007/s00265-015-1877-1), abstract only read). We found no measure of the step.
+A sperm whale looks around with clicks that leave its nose in a narrow beam. A lighthouse that flashes less often must turn more slowly to leave no gap. Does the whale do so? **That whales which turn faster click faster is known.** [Fais and colleagues (2015)](https://research-repository.st-andrews.ac.uk/bitstream/10023/8168/1/Fais_et_al_BES_final.pdf) showed it in eight males off northern Norway: right after a chase the mean of the first ten gaps falls as the whale turns faster (rank r −.5, 615 chases, the same sign in every whale). Their reason is ours too: fast turns sweep new water, so the clicks must come faster to cover it. [Madsen and colleagues (2013)](https://cetaceos.webs.ull.es/papers/2013/Madsenetal.2013.Echolocation%20in%20Blainville%E2%80%99s%20beaked%20whales.pdf) found the same in Blainville's beaked whales, and state the limit: for a search without holes the turning must stay below the width of the beam over the gap. The first version of this page knew only the abstract of the first and said that no measure was found.
+
+**What this page adds,** as far as a search has shown: the tie through the whole search and not only after a chase, sideways and not up and down, and its size, a slope near −1 with about 0.4 degrees from click to click. Nobody was found who had worked out an angle for each click. [Laplanche and colleagues (2006)](https://doi.org/10.1121/1.2184987) write of pitching and yawing in step with the clicks, and we could read only the abstract. The step is a tenth of a beam of some 4 degrees. So the wish to leave no holes does not explain why it should be this small.
 
 ## The two planned scores
 
