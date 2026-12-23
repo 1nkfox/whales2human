@@ -74,3 +74,5 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/run-boundaries/check.py "$D" "$D/o
 ```
 
 Gap lines give date, two CSV rows and seconds. Chain lines give completeness, rows, log pace and count by position. Anchor lines give row, date, outcome, history and features in plan order. Pred lines give prevalence, last, last with run, timing and full probabilities. CSV lines include the header. Codex wrote both scripts. Independent decimal clocks and augmented least squares checked all primary gaps, chains, anchors and predictions, the main peak, role 2 score and later-date comparisons. Other sensitivities use the primary path.
+
+The independent checker now verifies and prints all three SHA-256 digests before parsing. Missing or changed inputs stop the check.
