@@ -37,3 +37,27 @@ No verdict of a page changes here. No reply is scored again.
 ## Second planting and recount
 
 A separate script without shared code rebuilds three tests from their plans (`rare_invites`, `regular_invites`, `tempo_following`), checks the SHA-256 of the input, and plants the other way round: cues stay and **replies are drawn** from the fitted baseline plus the effect. This ignores shared onsets, so it can look better than the main count.
+
+---
+
+# Second design, 2026-12-23
+
+**The first design is withdrawn.** It ran once with the program at commit 22b363513. By its own rule it fails: at r = .3 the size reached was off by more than a third in well over five tests. A look at single dates showed a second fault. The replies stayed fixed, so when the cues of one date differ from those of another, the replies of those dates did not follow. A real link would show there. The rates were therefore **not** upper limits, as the plan above claims. We had seen all of its results when we wrote what follows. The readings and the plausible size stay the same.
+
+## What changes
+
+- **Cues stay, replies are drawn.** Cues keep their order in time, their dates and their ties to the baseline. A reply is drawn from the baseline fitted to all cases plus an effect w of the cue. For measured replies the unexplained part is drawn from the real ones. The overall share of yes replies is kept.
+- **Size** is the partial correlation of cue and reply that is reached, all cases together. Its square is the share of squared error the cue removes, so .3 is the 9% that T-1467 fixed as plausible for squared error. w is set by bisection until the median of 21 draws reaches the size.
+- **Shared replies, two extremes.** Cases with the same next start of another whale (a) share one random number or (b) each have their own. The truth lies between.
+- **Rule.** The corrected rule in full: gain above 0, 5 dates or more, positive coefficient, and p ≤ .05/21 for 1,000 shuffles **and** 1,000 rotations, drawn anew for every world. It stops early when two orders do as well.
+- **Engine.** Cases, baselines, cues, shuffles and rotations come from each test's own program. The model is refitted by a faster routine. `--reproduce` compares it with the original on nine orders for each test: the largest difference is 2e-15. The exception is `rare_answers_rare`, whose replies are defined anew for every held-out date. Drawn replies use one definition.
+- **Runs.** 60 worlds for each test, extreme and size 0, .2 and .3.
+
+## Readings at .3
+
+1. **Fair chance:** SUPPORT in 48 or more of 60 worlds in both extremes.
+2. **Ruled out:** the drawn gain is no better than the real one in 3 or fewer of 60 worlds in both extremes.
+3. **No fair chance:** neither holds in either extreme. Everything else is *borderline*.
+4. For the series the limits above stay: *mostly fair* if 15 or more of 20 satisfy 1 or 2, *mostly not* if 5 or fewer do, otherwise *mixed*.
+
+A test is set aside if at size 0 it gives SUPPORT in more than 2 of 60 worlds.
