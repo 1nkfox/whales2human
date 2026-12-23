@@ -94,3 +94,16 @@ independent latent variable times .7 to each of the two variables at beta
 zero. Report positive coefficient, ≥2% gain and positive lower t bound
 jointly, including failure for <2 observed groups. This is an optimistic
 screen before controls. It gives no count of whales needed in the wild.
+
+## Clarifications from review, 23 December 2026
+
+After synthetic scoring and before any biological test, count a predictor
+shared by A's model and the context model only once. Otherwise ridge would
+give it a different penalty. In the stated minute take mean depth and
+the time slope of depth (positive down), horizontal speed from the fitted
+velocity, median interval between consecutive assigned search clicks
+within the bin and distance between fitted endpoints. Use the last
+minute for B. For the separate 15 s versus 45 s check require the same
+75% occupancy, gap, speed and angle-precision limits, rounding the
+required occupied seconds up. The simulation used residuals only and
+none of these raw features.

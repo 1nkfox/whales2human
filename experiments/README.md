@@ -395,6 +395,17 @@ on primary shared edges and 424 usable pressure landmarks.
 
 [Plan](run-boundaries/plan.md) · [Replay and report](../theories/failed/run-boundaries.md#replay). Expect 1,108 gaps, 49 complete runs and 343 forecasts.
 
+## T-1876 · Do brighter pulses move their worksheet times earlier relative to the peak?
+
+[Result and input versions](../theories/failed/mark-walk.md) · [Plan](mark-walk/plan.md) · [Analysis](mark-walk/run.py) · [Check](mark-walk/check.py)
+
+The loud-minus-quiet median annotation lead against the peak was −8.33 μs in 320 pairs and 0 in 30 pairs. Against the rising half-height crossing it was −16.67 and −8.33 μs, below the 50 μs target on both dates. Use the external paths in the report.
+
+```sh
+python3 -I experiments/mark-walk/run.py "$S04"
+python3 -I experiments/mark-walk/check.py "$S04"
+```
+
 ## Long marks and three fives
 
 [Results](../theories/current/turns-long.md) · [Plan and amendments](turns-long-plan.md).
@@ -5098,6 +5109,8 @@ track totals. No manual mark changes or figures written.
 
 Run `python3 -I experiments/five-click-scaling.py` from the root for the date arithmetic. The evidence page gives the source replay for S82R, S01. Only 1/41 large opening changes satisfied the scaling rule. Six of 38 rankable pairs kept their gap order.
 
+[#1737 · Suffix-shape audit](suffix-scaling/README.md) uses the pinned S19A CSV and a scale-factor control. The arm comparison is inconclusive at the planned support floor.
+
 ## Regional rhythm
 
 [T-204 result](../theories/failed/regional-rhythm.md) · [Plan and audit decisions](regional-rhythm-plan.md) · [Code](regional_rhythm.py)
@@ -9135,6 +9148,21 @@ empty variant has no score line.
 [T02 · lead runs](lead-runs/README.md) tests the next two pairs after
 a switch, revisits the earlier entry forecast and audits source assignments
 on two receivers and in audio. [Verdict and limitations](../theories/failed/sustained-lead.md).
+
+## Alternating onset-gap recurrence
+
+[Result](../theories/current/alternating-cadence.md) ·
+[Plan](alternating-cadence/plan.md) · [#1735](https://github.com/DenisSergeevitch/whales2human/pull/1735).
+Use the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) and
+[S01](../SOURCES.md#s01-dominica-dialogues) CSVs. Leave detailed rows outside Git.
+
+```sh
+python3 -I experiments/alternating-cadence/score.py "$D/retag.csv" "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 54 matches in 71 eligible blocks against 55.00 expected. The
+exact tail is .75, with three informative dates. Add --details for
+all scored line locators.
 
 ## Alternating voices
 
@@ -14599,6 +14627,9 @@ per date for all and fixed pairs and the joint shift count.
 
 ## Neighbours and the course of the group
 
+[**T-1916 input audit and LISTEN check**](turn-audit/README.md) reproduces A, B and the three-season comparison independently. The 396 channel files below cover the first-season focal recordings. The older course also draws on 34 starts outside that list. The 90-minute lookback compares file starts.
+
+
 **Without the audio**, half a minute. [`season_tables.py`](adeon/season_tables.py) reads [every whale and minute](adeon/season-windows.csv), the [pairs](adeon/season-pairs.csv), the [depths](adeon/season-minutes.csv) and the forecasts ([course](adeon/season-forecasts.csv), [depth](adeon/season-dives.csv), [course in 2018-2020](adeon/later-forecasts.csv)).
 
 ```sh
@@ -16691,6 +16722,21 @@ log seconds to A and A minus B. Gains use the same order. A positive
 gain means lower error. The order breakdown uses observed leads of
 at least 100 ms. Omission ranges in that breakdown keep fits fixed.
 The separate `omit` lines refit. No manual exclusions after loading.
+
+## Earlier pace agreement and wearer persistence
+
+[Result](../theories/current/wearer-pace-persistence.md) · [Frozen plan](wearer-pace-persistence-plan.md).
+Use the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) CSV and Python 3.11
+or later, with no external packages.
+
+```sh
+python3 -I experiments/wearer-pace-persistence.py RETAG_CSV
+```
+
+Expect 35 primary targets on 9 dates, 6 distinguishing cases, and date-mean
+squared error .139940 ordered, .137878 base and .138418 crossed. Add
+`--details` for row locators, forecasts and errors. Keep detailed output
+local.
 
 ## Paired tempo correction
 
@@ -19196,6 +19242,25 @@ assignments of overlapping crossing times. Dominica has only the
 three movement-based controls. Expect 11, 15 and 2 correct there
 at 10 m. Group omissions and the pooled and equal-group losses
 are printed separately.
+
+## Named donor buzz timing
+
+[T01 plan](donor-timing/plan.md) · [Report](../theories/current/donor-timing.md) ·
+[Replay](donor-timing/score.py) · [#1736](https://github.com/DenisSergeevitch/whales2human/pull/1736).
+
+Keep the pinned [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) inputs outside Git.
+Use Python 3.11 with numpy 1.26.4, scipy 1.16.2 and rdata 1.0.0.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -IB experiments/donor-timing/score.py "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata"
+```
+
+Expect 349/1,989 and 173/466 target positives, with Brier gains
+−.000759840 and −.001381548. Constrained swaps have 4/29 and 1/13
+positives. Use `--details PATH` for private source-row pointers,
+probabilities and errors. Reading the R tables with rdata can warn
+that POSIX dates remain numeric.
 
 ## Two donors and a third whale
 
@@ -31658,6 +31723,47 @@ The two May dates are shown separately with no interval. Miss
 locators give REC and rows starting at one including headers.
 Expect 16 failures and 32 successful checks including disjoint runs.
 
+## Coda 1578
+
+[Does B spin more than it turns?](../theories/failed/coda-1578.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/dcd67aa4ea6a1d07d2a1df26d225926fefd720cf/experiments/axial-motion-plan.md)
+
+Use Python 3.12+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1578.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1578_check.py experiments/coda_1578.py experiments "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep -v '^flow ' "$D/main.log" | diff -u "$D/check.log" -
+grep -E '^(input|flow|direction|day|mean) ' "$D/main.log"
+```
+
+Expect an empty diff over 29,742 case lines and date summaries. The check reuses [T-1219](coda_1219.py) input loading and the main fold assembly and printing. It uses an independent scan, [alternate binning and copy checks](coda_1219_check.py), explicit rotation matrices, skew and trace for rotation vectors, tree neighbors and integer loss numerators.
+
+* The four setting values are second-tag shift in seconds, step in samples, pitch multiplier and maximum prior absolute pitch in degrees (zero disables that limit).
+* Flow lists B, grid size, successive counts after recency, regularity, copy check, motion history and axial restriction. Then missing follow-up and retained counts, each split into triggers and others.
+* Case gives B, q, trigger, sign of five-step depth change, switch, previous and next flags, shared and B votes out of 26 and updated, shared and B losses. Use updated losses on each flag's own cases. Direction lists B, triggers and switches on them.
+* Day lists date, windows, triggers, switches on triggers and others, trigger overlap with previous flags, three trigger losses and both rotated gains. Mean averages dates equally. Expect .20072320 vs .19820337 shared and .19557095 B alone.
+
+Added after scoring, run the [sensor audit](axial_audit.py) with the same inputs.
+
+```sh
+python3 -IB experiments/axial_audit.py "$CLICKS" "$ROLES" "$MOTION" > "$D/audit.log"
+grep -E '^(geometry|screen|mean) ' "$D/audit.log"
+```
+
+Geometry gives valid and omitted samples, then median angles to vertical in degrees with negative and positive pitch in Ry. Each screen sets the last allowed decision in seconds on 19 March and removes B = 119b throughout. Flow is before screening. Compare case, direction, day and mean lines after each screen with their repeat after `alternate`. Expect 4,745 rows at 17,580 and 4,743 at 17,575. Both give 264 switches on 1,204 triggers. Updated Brier .20568431 and .20567742 respectively.
+
+List the 1,166 nominal triggers without a switch using
+
+```sh
+awk '$1=="case" && $2==0 && $3==1 && $4==-1 && $5==0 && $8==1 && $10==0' "$D/main.log"
+```
+
 ## Excluding wearers and units
 
 [T-1004 plan](role-holdout-plan.md) · [Results](../theories/current/role-holdout.md)
@@ -42518,6 +42624,11 @@ instead of indexing by clock offset and testing the gap.
 ## T-737 wearer-onset boundary and assignment audit
 
 [Results and exact replay](wearer-onset-direction/README.md) · [Plan](wearer-onset-direction/plan.md) · [#1715](https://github.com/DenisSergeevitch/whales2human/pull/1715). Uses the two pinned T-737 tables. Run the standard-library scorer with Python 3.11+. Expect 930 eligible starts, lag hazard multiplier 3.03880865, lead 1.95293173 and ratio 1.55602400.
+
+### Opening speedup before the last gap
+
+Replay the [T02 final-gap timing audit](final-gap-bend/results.md) on the pinned [S19A table](../SOURCES.md#s19a-retagged-deployment). Run `python -I experiments/final-gap-bend/audit.py "$S19A"` and `python -I experiments/final-gap-bend/check.py "$S19A"`. Expect 175 retained pairs and `leads 0.010 False 5 3 4` for the unstretched comparison. [#1738](https://github.com/DenisSergeevitch/whales2human/pull/1738).
+
 ## Last minute new pair
 
 [Result](../theories/failed/last-minute-new-pair.md) · [Plan](last-minute-new-pair/plan.md) · [Expected output](last-minute-new-pair/output.txt).
