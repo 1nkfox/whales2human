@@ -12,7 +12,9 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import numpy as np
 
 SHA = {"pacific": "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
-       "dominica": "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"}
+       "dominica": "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
+       "caribbean": "0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8",
+       "mediterranean": "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71"}
 SCORED = range(4, 11)
 
 
@@ -25,14 +27,42 @@ def far(a, b):
     return out
 
 
+def sheet(raw, name):
+    """Rows of one sheet of a workbook as dictionaries, by the standard library."""
+    import re
+    import zipfile
+    from xml.etree import ElementTree
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    words = ["".join(t.text or "" for t in e.iter(ns + "t")) for e in ElementTree.fromstring(z.read("xl/sharedStrings.xml"))]
+    names = [e.get("name") for e in ElementTree.fromstring(z.read("xl/workbook.xml")).iter(ns + "sheet")]
+    head = None
+    for _, row in ElementTree.iterparse(z.open(f"xl/worksheets/sheet{names.index(name) + 1}.xml")):
+        if row.tag != ns + "row":
+            continue
+        got = {re.sub(r"\d", "", c.get("r")): (words[int(c.find(ns + "v").text)] if c.get("t") == "s" else c.find(ns + "v").text)
+               for c in row if c.find(ns + "v") is not None}
+        row.clear()
+        if head is None:
+            head = got
+        else:
+            yield {head[k]: v for k, v in got.items() if k in head}
+
+
 class Calls:
     def __init__(self, path, name, limit, deal=None):
         raw = pathlib.Path(path).read_bytes()
         if hashlib.sha256(raw).hexdigest() != SHA[name]:
             raise SystemExit(f"Expected the pinned {name} table from SOURCES.md")
         self.limit, rows = limit, []
-        for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
-            if name == "pacific":
+        for r in sheet(raw, "FULL") if name == "caribbean" else csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+            if name == "caribbean":                 # 2005 to 2017 are the calls behind the Dominica table
+                if 1996 <= int(r["Year"]) <= 2017:
+                    continue
+                n, date, clan, place, who = int(r["NumClicks"]), f"{int(r['Year'])}-{int(r['Month']):02}-{int(r['Day']):02}", r.get("LocName", "?"), r.get("LocName", "?"), "0"
+            elif name == "mediterranean":
+                n, date, clan, place, who = int(r["nclicks"]), f"{int(r['year'])}-{int(r['month']):02}-{int(r['day']):02}", r["loc"], r["loc"], "0"
+            elif name == "pacific":
                 n, date, clan, place, who = int(r["nclicks"]), r["date"], r["clan_name"], r["loc"], "0"
                 if len(date) != 10:
                     continue
@@ -40,9 +70,9 @@ class Calls:
                 d, m, y = r["Date"].replace("-", "/").split("/")
                 n, date, clan, place = int(r["nClicks"]), f"{int(y)}-{int(m):02}-{int(d):02}", r["Clan"], r["Unit"]
                 who = r["IDN"].strip() if r["IDN"].strip().isdigit() and r["IDN"].strip() != "9999" else "0"
-            if not 3 <= n <= 11 or (name == "dominica" and n > 10):
+            if not 3 <= n <= 11 or (name in ("dominica", "mediterranean") and n > 10):
                 continue
-            gaps = [float(r[f"ICI{k}"] or 0) for k in range(1, n)]
+            gaps = [float(r.get(f"ICI{k}") or 0) for k in range(1, n)]
             if min(gaps) > 0:
                 rows.append((n, clan, place, date, gaps, who))
         half = {d: i % 2 for i, d in enumerate(sorted({r[3] for r in rows}))}
@@ -93,12 +123,12 @@ class Calls:
         return out
 
     def real(self):
-        return {n: (b["g"][b["odd"]], b["cell"][b["odd"]]) for n, b in self.by.items() if n in SCORED}
+        return {n: (b["g"][b["odd"]], b["cell"][b["odd"]]) for n, b in self.by.items() if n in SCORED and not b["odd"].all()}
 
     def slips(self, rng, copied=0.):
         out = {}
         for n, b in self.by.items():
-            if n not in SCORED:
+            if n not in SCORED or b["odd"].all():     # no usual call of this length to slip from
                 continue
             at, known = np.flatnonzero(b["odd"]), np.flatnonzero(~b["odd"])
             parent = np.empty(len(at), int)
@@ -190,7 +220,7 @@ def other_deal(args):
         most = np.argsort(-np.bincount(t[0][h], minlength=len(c.cells)))[:5]
         out.append((h.mean(), h[~np.isin(t[0], most)].mean()))
     out = np.array(out)
-    return np.r_[out[0], out[1:].mean(0)]
+    return np.r_[out[0], out[1:].mean(0), out[1:].max(0)]
 
 
 def worlds(a, copied, clean, count, first):
@@ -214,7 +244,7 @@ def main():
             x = np.array(list(pool.map(other_deal, [(a.table, a.name, a.limit, d) for d in range(a.deals)])))
         for k, what in enumerate(("all days", "without the five days with most twins")):
             e = x[:, k] - x[:, k + 2]
-            print(f"{a.name}, {a.deals} deals, {what}: with a twin {x[:, k].mean():.3f}, slips {x[:, k + 2].mean():.3f}, excess mean {e.mean():.3f}, {e.min():.3f} to {e.max():.3f}, 10 points or more in {(e >= .10).sum()}")
+            print(f"{a.name}, {a.deals} deals, {what}: with a twin {x[:, k].mean():.3f}, slips {x[:, k + 2].mean():.3f}, excess mean {e.mean():.3f}, {e.min():.3f} to {e.max():.3f}, 10 points or more in {(e >= .10).sum()}, above 0 in {(e > 0).sum()}, above all 20 slip worlds in {(x[:, k] > x[:, k + 4]).sum()}")
         return
     c, rng = Calls(a.table, a.name, a.limit), np.random.default_rng(23)
     if a.planted:

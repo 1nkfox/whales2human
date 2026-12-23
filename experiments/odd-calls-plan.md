@@ -42,3 +42,21 @@ After removal of explained calls:
 The same score on [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, with unit in the role of place and no vote of clans. Reported beside the main one. There, for twins with two named callers: how often are they one whale, against names shuffled among the named calls of the unit and day? This tells personal forms from shared ones and decides nothing.
 
 Limits .10 and .20 are reported and decide nothing. A second program without shared code recomputes the shares and the shuffles.
+
+## Second plan: two other tables, 23 December 2026
+
+Written after the first result (excess 9.2 points, 10 asked, 7.5 to 12.1 over other splits) and before any repeat in these tables was counted. Seen before: numbers of calls and what slips alone and slips with 10% and 20% copies give in them.
+
+**Tables.** Eastern Caribbean calls of 1981 to 1995 and 2018 to 2020 from [S28V](../SOURCES.md#s28v-caribbean-repertoires), sheet `FULL` (9,164 calls, 1,279 unfamiliar in one split). The years 1996 to 2017 are left out, since they are the calls behind the Dominica table. Mediterranean calls from [S782M](../SOURCES.md#s782m-mediterranean-dialects) (4,861 calls, 787 unfamiliar). Place takes the role of clan. Numbers of clicks without any usual call are left out.
+
+**Score.** Definitions as above, limit 15%, one-click cases taken out. The dates are split 20 times: within each pair of neighbouring dates a coin says which half each gets. For each split 20 worlds of slips. The excess is the real share with a twin minus the mean of these worlds, averaged over the 20 splits.
+
+**A table repeats the lead** if all three hold:
+
+1. The mean excess is 5 points or more. With 10% copies the share rises by about 12 points in both tables.
+2. The real share is above all 20 slip worlds in 18 of 20 splits or more.
+3. Without the five days with most twins the excess is above 0 in 18 of 20 splits or more.
+
+Both tables: **the lead holds**. One: **mixed**. None: **the lead is dropped**. The first verdict on the Pacific table stays *undecided* in any case. No other limit or subset will decide.
+
+This can show that some unfamiliar calls are made again. It cannot tell a new call from a whale's steady own way of making a usual one.
