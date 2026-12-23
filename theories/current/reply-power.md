@@ -2,7 +2,7 @@
 
 **Strong links between a call and the reply are mostly settled, modest ones are not.** Twenty questions about replies were asked of the same seven dates off Dominica. Nineteen were set aside, and all twenty withdrew the claim about how much they could see. We planted effects of known size and applied each test's own corrected rule.
 
-- **A link of .3** (partial correlation of cue and reply beyond the baseline): 16 of 20 tests would have found it or rule it out. Two of the 16 sit exactly on the limit.
+- **A link of .3** (partial correlation of cue and reply beyond the baseline): 16 of 20 tests would have found it or rule it out. The same 16 pass with 1,000 worlds in place of 60, one of them close to the limit.
 - **A doubling of the odds of yes** for each standard deviation of the cue, checked after the planned result: 8 of 14 yes/no tests rule it out. **The other six could have missed it.**
 
 No verdict of a page changes here. The size .3 can be a very strong effect, see [below](#how-strong-is-3).
@@ -42,9 +42,9 @@ Several calls can share one next start of another whale. This was the fault of t
 
 *As poor as the real gain* counts worlds whose gain is no better than the published one. Three or fewer in both scenarios means that the recordings speak against a link of this size.
 
-**Planned reading: mostly fair** (16 of 20, limit 15). This is close: T-257 and T-264 have exactly 3 worlds, the most allowed. If both had one more, the reading would be *mixed*. With no effect the rule gave SUPPORT in 0 of 2,400 worlds. At .2 only T-259, T-263 and T-265 find the effect in 48 or more worlds in both scenarios.
+**Planned reading: mostly fair** (16 of 20, limit 15). In 60 worlds this was close: T-257 and T-264 have exactly 3, the most allowed, and with one more each the reading would be *mixed*. So we later drew 1,000 worlds for every test and counted again those as poor as the real gain. The limit is still 5%. **The same tests pass.** T-264 has 3.6% and 3.5%, T-250 3.4% and 3.5%, the others at most 1.8%. Only T-257 stays near the limit with 4.7% and 3.3%, and without it 15 would remain, which is still enough. With no effect the rule gave SUPPORT in 0 of 2,400 worlds. At .2 only T-259, T-263 and T-265 find the effect in 48 or more worlds in both scenarios.
 
-- **Borderline:** T-253, T-261 and T-268. They could have missed a link of .3, and the real gain does not speak clearly against it.
+- **Borderline:** T-253, T-261 and T-268. They could have missed a link of .3, and the real gain does not speak clearly against it. In 1,000 worlds T-268 is just over the limit (5.3% and 2.7%), T-253 (6.6% and 7.5%) and T-261 (8.3% and 6.9%) further.
 - **Neither:** T-269, the one page that stayed open. Its real gain is what a link of .2 to .3 would give, but its page shows that shared tempo gives it too.
 
 ## How strong is .3?
@@ -70,6 +70,8 @@ So after the planned result we planted the same moderate effect in all 14 yes/no
 | [T-251](../failed/count-direction.md) · count direction | 0 / 1 | 13 / 11 | No |
 | [T-260](../failed/quick-answer-quick-return.md) · quick answer quick return | 11 / 6 | 27 / 23 | No |
 
+With 1,000 worlds the same eight rule out a doubling (at most 2.0%) and the same six do not (6.6% to 40% when next starts are shared).
+
 **These six are the ones to reopen first** if new recordings come. A miss on S01 says little about a moderate effect there.
 
 ## Compared with the earlier audit
@@ -80,7 +82,7 @@ So after the planned result we planted the same moderate effect in all 14 yes/no
 
 - **The first design failed and is withdrawn.** It kept the replies and handed the cues out again. The size reached was wrong and dates could not differ, as the [plan](../../experiments/reply-power-plan.md#second-design-2026-12-23) says. The second design was written after seeing it. Readings and limits stayed the same.
 - The planted effect has the shape the model looks for and is equal on all dates. An effect in some whales or some situations is harder to find, so real chances are lower.
-- 60 worlds leave an error of up to 6 points in 100. Counts near 48 can fall on either side.
+- 60 worlds leave an error of up to 6 points in 100. The *found* counts still rest on 60, so those near 48 can fall on either side. No reading hangs on them alone.
 - In T-261 the published test defines replies anew for each held-out date. Our drawn replies use one definition, and the compared real gain is +.00062, not +.00088.
 - S01 is a partial annotation with local caller numbers. All pages say so, and it stays true.
 - [T-240](../failed/final-slowdown.md), the first test of the series, has another program and is not included.

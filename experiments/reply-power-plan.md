@@ -67,3 +67,5 @@ A separate script without shared code rebuilds three tests from their plans (`ra
 **Two corrections after scoring.** T-1467 does code two tests of this set, T-251 and T-265, although not under these numbers. The faster routine, with the cheaper stop, differs from the original programs by up to 2e-9 and not 2e-15.
 
 A test is set aside if at size 0 it gives SUPPORT in more than 2 of 60 worlds.
+
+**More worlds, after all results were known.** The planned reading rested on two tests with exactly 3 of 60 worlds. `--gain-only` repeats reading 2 with 1,000 worlds for every test, with the limit kept at 5%. Its first 60 worlds are the published ones.

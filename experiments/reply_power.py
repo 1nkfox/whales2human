@@ -224,6 +224,7 @@ def main():
     a.add_argument("--effect", type=float, help="post hoc: fixed change in log odds per standard deviation of the cue instead of --link")
     a.add_argument("--shared", type=int, choices=(0, 1), default=1)
     a.add_argument("--worlds", type=int, default=60)
+    a.add_argument("--gain-only", action="store_true", help="after review: count only worlds whose gain is no better than the real one, without shuffles")
     a = a.parse_args()
     t = Test(a.test, a.dialogues)
     begun = t.start(t.y)
@@ -237,14 +238,21 @@ def main():
         return
     w = t.strength(a.link, a.shared) if a.effect is None else a.effect
     name = f"{a.test}: {f'link {a.link}' if a.effect is None else 'fixed effect'}, next start {'shared' if a.shared else 'ignored'}"
-    out, low, links = Counter(), 0, []
+    out, low, links, sixty = Counter(), 0, [], 0
     for k in range(a.worlds):
         rng = np.random.default_rng([k, int(100 * a.link), a.shared])
         y = t.draw(w, a.shared, rng)
+        if a.gain_only:
+            low += t.gains(y, [np.arange(len(y))], t.start(y))[0].mean() <= real.mean()
+            sixty = low if k == 59 else sixty
+            continue
         v, g = t.verdict(y, rng)
         out[v] += 1
         low += g <= real.mean()
         links.append(t.link(y))
+    if a.gain_only:
+        print(f"{name}: effect {w:.2f}, gain no better than the real one {low} of {a.worlds}, {sixty} of the first 60", flush=True)
+        return
     print(f"{name}: effect {w:.2f}, link reached {np.median(links):+.3f}, SUPPORT {out['SUPPORT']}, INCONCLUSIVE {out['INCONCLUSIVE']}, "
           f"FAIL {out['FAIL']} of {a.worlds}, gain no better than the real one {low}", flush=True)
 
