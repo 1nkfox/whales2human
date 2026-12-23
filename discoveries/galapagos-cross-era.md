@@ -58,10 +58,14 @@ S02 GAL: 5,008/10,959 codas have ≤5 clicks (45.7%), median 6, ≥9-click fract
 The S03 ≤5 share is above every listed S02 clan: RI 67.70%, SI 67.22%, SH 65.55%,
 PALI 52.04%, FP 50.83%, PO 39.73%, REG 31.58%.
 
-### Gate 1 — pre-registered short-coda screen
+### Gate 1 — short-coda screen fixed after the first look
 
-Both collections have median ≤ 7 clicks and ≥9-click fraction ≤ 0.20. That screen
-is a sample summary, not a stability test.
+The plan's section on data already examined lists the medians 6 and 5 and the
+≥9-click fractions 0.136 and 0.083. Those four numbers were seen before the
+thresholds were set, and they decide this screen. Gate 1 is therefore a screen
+fixed after looking at these summaries, not a pre-registered test. Both
+collections have median ≤ 7 clicks and ≥9-click fraction ≤ 0.20. That screen
+is a sample summary, not a stability test. The plan followed that first look.
 
 ### Gate 2 — three marginal ranges
 
