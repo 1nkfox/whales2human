@@ -30,7 +30,7 @@ for f in sorted(glob.glob(sys.argv[1] + "/oo*.npz")):
     a, b = lo(m["Aw"]), lo(m["Mw"])
     up = a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-9)
     n = b - (b * up).sum(1, keepdims=True) * up
-    w = np.degrees(np.gradient(np.unwrap(np.arctan2(-n[:, 1], n[:, 0])))) * fs
+    w = np.degrees(np.gradient(np.unwrap(np.arctan2(n[:, 2] * up[:, 1] - n[:, 1] * up[:, 2], n[:, 0])))) * fs
     ok = (z > 30) & (np.abs(q) < 50)
     head = m["head"].astype(float)
     for name, k in (("on the right side", ok & (r < -45) & (r > -135)), ("on the left side", ok & (r > 45) & (r < 135)), ("upright", ok & (np.abs(r) < 30))):

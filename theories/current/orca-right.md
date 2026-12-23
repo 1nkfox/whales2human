@@ -60,17 +60,21 @@ On the older tags the table of the authors also marks dives with a catch (`when.
 
 So it looks more like the way they search than the way they strike.
 
-## On the right side they bend to the left, toward the belly
+## On a side they bend toward the belly, and so do sperm whales
 
 Looked at after the score, on the older tags only (`turns.py`). While a killer whale lies on its right side, its path bends to the left, seen from above. That is toward its belly.
 
-| Mean turn below 30 m, plus is to the right | Killer whales | Sperm whales, the same program, below 100 m |
+| Mean turn, plus is to the right | Killer whales below 30 m | Sperm whales, the same program, below 100 m |
 | --- | ---: | ---: |
-| **On the right side,** belly to the left | **−4.1 degrees a second, left on 16 of 16 tags** | −0.0, left on 12 of 23 |
-| **On the left side,** belly to the right | +3.5, right on 13 of 16 (p = .0002) | +0.1, right on 14 of 23 |
-| Upright | −0.1, right on 9 of 22 | −0.1, right on 10 of 23 |
+| **On the right side,** belly to the left | **−4.4 degrees a second, left on 12 of 16 tags** (p = .0009) | **−0.4, left on 22 of 23** (p < .0001) |
+| **On the left side,** belly to the right | +2.0, right on 14 of 16 (p = .005) | **+0.4, right on 23 of 23** (p < .0001) |
+| Upright | −0.1, right on 11 of 22 | −0.1, right on 11 of 23 |
 
-From the heading in the files, over single spells of 10 s or more, the right side gives −4.3 on 15 of 15 tags. The left side gives only +0.5 there (7 of 10 tags, p = .20). With the axes of the whale tilted by 15 degrees in pitch or roll the right side still gives −3.0 to −5.1. Three seconds and more from the edges of a spell it is −2.7 on 14 of 14 tags, but +0.2 on the left side (`turn_attack.py`). **So the bend is sure on the right side only.** On the left it comes with the rolling itself. How many tags show it hangs on the heading that is used (`turn_ways.py`). With the heading of the file as it is, tail strokes included, it is −2.3 to −4.9 degrees a second on 12 or 13 of 16 tags (p from .0005 to .004), and @siriusfreak gets 12 of 17 in that way. Smoothed below 0.2 Hz it is 16 of 16 under every other choice we tried. At 4 degrees a second a full circle takes a minute and a half. **Whole bottoms of dives do not show a common way round** (`circle.py`): over 111 dives deeper than 60 m the whales made more than one full turn to the left in 33 and to the right in 5, but most of that comes from a few tags. By tag it is 9 of 14 to the left, p = .19. Sperm whales show nothing of the kind, so the program does not make it.
+**Corrected on 2026-12-23.** The first version found the bend on 16 of 16 tags and none in sperm whales. Our smoothed heading left out the roll, so for a whale on its side a true turn of 30 degrees read as none. @DenisSergeevitch found it and gave the right formula, and our numbers now agree with that recount. With the mended heading the number of tags no longer hangs on the way of measuring: 12 to 14 of 16 or 17 in nearly every variant, from the smoothed axes and from the file alike (`turn_ways.py`), as @siriusfreak had it.
+
+- **Edges of a spell and tilted axes** (`turn_attack.py`). Three seconds and more from the edges the right side gives −3.4 on 12 of 14 tags. The left side gives only +0.4 there, 9 of 11. With the axes tilted by 15 degrees in pitch or roll the right side stays between −3.9 and −4.5. The left side turns round in one of the four cases. So the bend is surer on the right side.
+- **Whole bottoms of dives** lean to the left as well (`circle.py`): −2.0 degrees a second, 12 of 14 tags, p = .038, over 111 dives deeper than 60 m. More than one full turn to the left was made in 44 and to the right in 5. A few tags carry most of it, and it was not planned.
+- **Sperm whales bend by a tenth of that,** 0.4 degrees a second, but nearly all of them do. A body that bends easier toward the belly than to the side, or lift from a body on its side, would do this in any whale. So the bend may be mechanics and no choice. The preference for the right side is another matter: sperm whales do not have it.
 
 ## What it may mean
 

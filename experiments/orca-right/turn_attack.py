@@ -7,7 +7,7 @@ def run(tilt=0,roll0=0,edge=0,deep=30,band=(45,135)):
         if '11_224b' in f: continue
         m=np.load(f); a,b=(sg.sosfiltfilt(sg.butter(2,.2,fs=5,output='sos'),np.nan_to_num(m[k].astype(float)),axis=0) for k in('Aw','Mw')); z=m['p'].astype(float)
         c,s=np.cos(np.radians(tilt)),np.sin(np.radians(tilt)); P=np.array([[c,0,s],[0,1,0],[-s,0,c]]); c,s=np.cos(np.radians(roll0)),np.sin(np.radians(roll0)); Q=np.array([[1,0,0],[0,c,s],[0,-s,c]]); a,b=a@P@Q,b@P@Q
-        u=a/np.maximum(np.linalg.norm(a,axis=1,keepdims=True),1e-9); n=b-(b*u).sum(1,keepdims=True)*u; w=np.degrees(np.gradient(np.unwrap(np.arctan2(-n[:,1],n[:,0]))))*5
+        u=a/np.maximum(np.linalg.norm(a,axis=1,keepdims=True),1e-9); n=b-(b*u).sum(1,keepdims=True)*u; w=np.degrees(np.gradient(np.unwrap(np.arctan2(n[:,2]*u[:,1]-n[:,1]*u[:,2],n[:,0]))))*5
         r=np.degrees(np.arctan2(u[:,1],u[:,2])); q=np.degrees(np.arcsin(np.clip(u[:,0],-1,1))); ok=(z>deep)&(np.abs(q)<50)&(np.abs(w)<60)
         for name,sgn in(('right',-1),('left',1)):
             k=ok&(sgn*r>band[0])&(sgn*r<band[1])

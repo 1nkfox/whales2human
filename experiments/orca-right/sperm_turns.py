@@ -7,7 +7,7 @@ for f in sorted(glob.glob(sys.argv[1]+'/sw*prh*.mat')+glob.glob(sys.argv[2]+'/sw
     if t in('14_106b','14_114b','14_119b','16_133b'): continue
     m=scipy.io.loadmat(f,variable_names=['Aw','Mw','roll','pitch','p','fs']); k=int(round(float(m['fs'].squeeze())/5)); fs=float(m['fs'].squeeze())/k
     lo=lambda x: sg.sosfiltfilt(sg.butter(2,.2,fs=fs,output='sos'),np.nan_to_num(x[::k].astype(float)),axis=0)
-    a,b=lo(m['Aw']),lo(m['Mw']); u=a/np.maximum(np.linalg.norm(a,axis=1,keepdims=True),1e-9); n=b-(b*u).sum(1,keepdims=True)*u; w=np.degrees(np.gradient(np.unwrap(np.arctan2(-n[:,1],n[:,0]))))*fs
+    a,b=lo(m['Aw']),lo(m['Mw']); u=a/np.maximum(np.linalg.norm(a,axis=1,keepdims=True),1e-9); n=b-(b*u).sum(1,keepdims=True)*u; w=np.degrees(np.gradient(np.unwrap(np.arctan2(n[:,2]*u[:,1]-n[:,1]*u[:,2],n[:,0]))))*fs
     r,q,z=np.degrees(np.nan_to_num(m['roll'].ravel()[::k])),np.degrees(np.nan_to_num(m['pitch'].ravel()[::k])),np.nan_to_num(m['p'].ravel()[::k])
     ok=(z>100)&(np.abs(q)<50)&(np.abs(w)<60)
     for name,j in (('right',ok&(r<-45)&(r>-135)),('left',ok&(r>45)&(r<135)),('upright',ok&(np.abs(r)<30))):

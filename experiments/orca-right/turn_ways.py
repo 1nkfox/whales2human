@@ -26,7 +26,7 @@ for f in sorted(glob.glob(sys.argv[1] + "/oo*.npz")):
     a, b = lo(m["Aw"]), lo(m["Mw"])
     up = a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-9)
     n = b - (b * up).sum(1, keepdims=True) * up
-    T[f.split("/oo")[1][:7]] = m["p"].astype(float), np.degrees(m["roll"].astype(float)), np.degrees(m["pitch"].astype(float)), np.arctan2(-n[:, 1], n[:, 0]), m["head"].astype(float)
+    T[f.split("/oo")[1][:7]] = m["p"].astype(float), np.degrees(m["roll"].astype(float)), np.degrees(m["pitch"].astype(float)), np.arctan2(n[:, 2] * up[:, 1] - n[:, 1] * up[:, 2], n[:, 0]), m["head"].astype(float)
 for name, file, step, pitch, fast, least, odd in (
         ("as on the page", False, 1, 50, 60, 30, False), ("the same with 11_224b", False, 1, 50, 60, 30, True), ("heading of the file", True, 1, 50, 60, 30, False), ("heading of the file, no limit on fast turns", True, 1, 50, 1e9, 30, False),
         ("heading of the file, no limits at all", True, 1, 90, 1e9, 30, True), ("heading of the file, steps of 1 s", True, 5, 50, 1e9, 30, False), ("smoothed axes, no limit on fast turns", False, 1, 50, 1e9, 30, False),

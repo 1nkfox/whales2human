@@ -10,7 +10,7 @@ for f in sorted(glob.glob(sys.argv[1]+'/oo*.npz')):
     if t=='11_224b': continue
     m=np.load(f); z=m['p'].astype(float); r=np.degrees(m['roll'].astype(float)); lo=lambda x: sg.sosfiltfilt(sg.butter(2,.2,fs=5,output='sos'),np.nan_to_num(x.astype(float)),axis=0)
     a,b=lo(m['Aw']),lo(m['Mw']); u=a/np.maximum(np.linalg.norm(a,axis=1,keepdims=True),1e-9); n=b-(b*u).sum(1,keepdims=True)*u; q=np.degrees(np.arcsin(np.clip(u[:,0],-1,1)))
-    h=np.degrees(np.unwrap(np.arctan2(-n[:,1],n[:,0]))); d=np.diff(np.r_[0,(z>.5).astype(int),0])
+    h=np.degrees(np.unwrap(np.arctan2(n[:,2]*u[:,1]-n[:,1]*u[:,2],n[:,0]))); d=np.diff(np.r_[0,(z>.5).astype(int),0])
     for x,y in zip(np.flatnonzero(d==1),np.flatnonzero(d==-1)):
         if z[x:y].max()<60: continue
         k=np.flatnonzero(z[x:y]>.85*z[x:y].max())+x; i=slice(k[0],k[-1]+1)
