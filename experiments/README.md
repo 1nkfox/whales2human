@@ -888,6 +888,10 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1842 · Weber's law in hunting clicks](hunt-weber/README.md)
 
+[T-1862 · Resting before a longer hunt](breath-ahead/README.md)
+
+[T-1856 · A heartbeat in the tags of killer whales](orca-heart/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
@@ -41189,6 +41193,24 @@ P="$D/env/bin/python"; E=experiments/calls-after-leaving
 
 Expect 60 dives on dates already scored and 0 on the others, 6 of 20 windows shown at the surface, and 80% for equal calling at .25 with 32 dives. An ear at 2 to 5 m before and 50 to 200 m after passes by mistake in 20% of worlds at 13 dates, and in 1% with the correction. Under a minute.
 
+## Blue whale pitch by year
+
+[Results](../discoveries/other-whales.md) · [score](blue-pitch/score.py) · [all-months daily table](blue-pitch/daily.csv) · [1 s gap histogram](blue-pitch/spacing_1s.csv) · [33 sample calls with MBARI keys & offsets](blue-pitch/sample_calls.csv).
+Exploratory, no plan committed. Set D to an external directory.
+Python 3.11+, numpy, pandas (plus pyarrow if reading `calls.parquet`). `calls.parquet` is 15 MB (SHA-256 `8b7571ddb8307716c62b029416ec18ce5d9c7b6274f1c219b9c8b1c04f939c31`).
+
+```sh
+# Zero-download replay of every number on the page from committed tables:
+python3 experiments/blue-pitch/score.py --from-tables experiments/blue-pitch/daily.csv experiments/blue-pitch/spacing_1s.csv
+
+# Full replay from OpenWhale calls.parquet:
+curl -fL https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/25421aa29dc35791a5f2c7da71677c199b0f6419/data/calls.parquet -o "$D/calls.parquet"
+shasum -a 256 "$D/calls.parquet"
+python3 experiments/blue-pitch/score.py "$D/calls.parquet"
+```
+
+Expect Sep–Oct `score >= 2.0`: `210,331` calls on `638` days across `11` years (`2024` has `0` Sep–Oct recordings), slope `−0.240 Hz/yr` (OLS 95% t-CI across 11 years `[−0.262, −0.218]`, leave-one-year-out `[−0.250, −0.233]`, DOY-adjusted `−0.240 Hz/yr`, `58/210,331 = 0.03%` at `39.5/47.5 Hz` grid edges). Expect `score >= 3.0`: `36,158` calls on `524` days, `−0.245 Hz/yr` (`[−0.264, −0.225]`, DOY-adjusted `−0.244 Hz/yr`, `0/36,158 = 0.00%` at edges). All-months including `2024` (`12` years): `−0.252 Hz/yr` (`[−0.291, −0.213]`) at `>= 2.0` and `−0.262 Hz/yr` (`[−0.312, −0.212]`) at `>= 3.0`. Spacing peaks (`< 200 s` gaps): `blue` mode `53 s` (`26,658` of `478,921`), `fin` mode `44 s` (`16,979` of `474,219`; `41–45 s` range `15,879–16,979`). The detector itself (`mars-blue-shape-2`: `250 Hz`, `2 s` frames every `0.5 s`, `34–53 Hz`, fixed 17-pitch grid `39.5–47.5 Hz`) is not included here; `sample_calls.csv` gives MBARI WAV filenames and `2 kHz` sample offsets for direct audio checks.
+
 ## Leaving or hearing
 
 [Result](../theories/failed/leaving-or-hearing.md) · [Plan](leaving-or-hearing/plan.md) · [Expected output](leaving-or-hearing/output.txt).
@@ -42746,6 +42768,15 @@ python3 -I -B experiments/two_bin_evidence.py "$D"
 
 The first program should report 1,196 earlier, 307 later and 177 May nominations. The second scores the next B interval or its absence. Check +.006808 later, −.004064 on May, and −.005866 later without 115b, in average log probability. Compare the count-matched, tag and weighting checks before interpreting. The second program also verifies the independent-clock construction and the rational bounds for selective observation.
 
+## PhaseHunter-Coda exploratory benchmark
+[Plan](phasehunter-coda-plan.md) · [standalone zero-pickle eval](phasehunter_eval.py) · [verdict verifier](phasehunter_verdict.py) · [3-seed v3 summary](phasehunter_coda_results.json) · [3-seed v4 multi-archive summary](phasehunter_coda_v4_results.json) · [SHA-256 split manifest](phasehunter-coda/split_manifest_sha256.json) · [v3 per-window disjoint predictions](phasehunter-coda/seed137_per_window_disjoint_sw143a.json) · [v4 per-window predictions (`sw143a` / `sw140a`)](phasehunter-coda/v4_seed137_per_window_disjoint_sw143a.json) · [method and limits](../theories/current/phasehunter-coda-benchmark.md).
+Published external artifacts (Apache-2.0, linked — not bundled in Git): [crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda) (`model_seed137.safetensors` SHA-256 `3613f3089eecbc678723a201add4bb26af315ddc4d266d4af8c486e3ecdd6208`; `phasehunter_coda_v3.onnx` `9b751540172896ffc1b15b4e9173e63deb805a975dd043937311aa0f80e41d34`; multi-archive `v4` trained on `S04`+`S07`+`MBARI` and scored at coda threshold `0.20` vs `0.50` for `v3`, see `phasehunter_coda_v4_results.json`).
+python3 -I experiments/phasehunter_eval.py --self-test
+python3 -I experiments/phasehunter_eval.py
+python3 -I experiments/phasehunter_verdict.py --self-test
+python3 -I experiments/phasehunter_verdict.py
+Expect `phasehunter_eval.py --self-test` to pass (re-scoring all `172` encounter/date-disjoint `sw143a` windows from `23 May 2018` with bit-exact agreement against `phasehunter_coda_results.json`) and all four exploratory threshold gates in `phasehunter_verdict.py` to pass (`all_gates_passed: true`, `strict_wins: 3`, `all_seeds_ahead_count: 3`): encounter/date-disjoint `S04` (`sw143a`) Coda-Start F1 `0.7823` (`0.771–0.788` vs `Bermant-CNN` `0.4205` / MAE `8.39 ms`, `PAMGuard` `0.1815`, `TKEO-DSP` `0.1584`), Click F1 `0.9641` (`0.959–0.969` vs `0.9427`), Coda-Start MAE `0.60 ms` (`0.55–0.69 ms` vs `TKEO-DSP` `1.84 ms`); same-encounter `sw140a` diagnostic lower (`0.7429`); real `S07` WhAM zero-shot (`n=46`) fails for both neural models (`0.00–0.105` vs `PAMGuard` `0.612`); `100.0%` rejection on unseen real MBARI `256 kHz` `yn_audit=0` noise (`80/80`) and OOI `64 kHz` `1.2235 s` instrument pings (`60/60`); and `0.086–0.124 ms` zero-analyst `S09` tetrahedral `Top↔A` consistency (`n=237/84/20` matched clicks, vs `TKEO-DSP` `0.052 ms` on `n=429`).
+
 ## External clock and click allocation
 
 [T02 report](../theories/failed/external-clock.md) · [Plan and file limits](external-clock-plan.md) · [Retrospective checks](external-clock-checks.md) · @ZabelinK with OpenAI Codex
@@ -43464,7 +43495,6 @@ Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_au
 
 - Plan (`6b6cab0b7`): [plan.md](tempo-decades-confounds/plan.md) · Score: [score.py](tempo-decades-confounds/score.py) · Independent check: [check.py](tempo-decades-confounds/check.py) · Report: [tempo-decades-confounds.md](../theories/failed/tempo-decades-confounds.md)
 - Run: `python3 -I experiments/tempo-decades-confounds/score.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"` and `python3 -I experiments/tempo-decades-confounds/check.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"`
-
 ## W01 long codas
 
 [Plan](w01-long-plan.md) · [analysis](w01_long.py) · [independent check](w01_long_check.py) · [robustness](w01_long_robust.py) · [result](../discoveries/closing-ceiling.md).
@@ -43558,4 +43588,56 @@ The checker reprints the same counts, date MAEs, matched sign and
 Brier scores.
 A post-score case audit is in the [failed-theory page](../theories/failed/w01-listener-start.md#case-audit-after-the-score).
 It does not change the frozen verdict.
+## T-1377 · Raw final-gap scaling within Pacific coda types
 
+[Plan](raw-final-gap-within-type/plan.md) · [Results](../theories/failed/raw-final-gap-within-type.md) · [#1377](https://github.com/DenisSergeevitch/whales2human/pull/1377). Standard library only (Python 3.11+). Keep [S02](../SOURCES.md#s02-pacific-codas) outside the checkout.
+
+```sh
+python3 -I experiments/raw-final-gap-within-type/score.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/raw-final-gap-within-type/check.py "$D/S02/pacific_coda_data.csv"
+```
+
+Expect 15,413 deduplicated codas (121 dropped), 59 supported panels (12,098 codas), equal-panel MAE M0=0.196515, M0.5=0.187252, M1=0.217461, Mfit=0.164284 (499-shuffle p95 +0.013958, tail 0.0020). `check.py` must print `Independent check passed`.
+
+## S01/S06 audit and NTP rangefinder
+
+[T-295](../theories/current/ntp-rangefinder-controls.md) (plan:
+[ntp-rangefinder-boyle-plan.md](ntp-rangefinder-boyle-plan.md)) uses the
+unmodified [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues),
+all 27 [S06 v2](../SOURCES.md#s06-depth-and-posture) `.mat` files, and the
+[S81A workbook](../SOURCES.md#s81a-april-annotations)
+(`Shane_Annotations.xlsx`) stored outside the checkout. Run from the
+repository root with Python 3.11+, `numpy`, and `scipy` (no Excel package
+required; the workbook is parsed via stdlib `zipfile` and `xml.etree`).
+
+```sh
+python3 -I experiments/ntp_rangefinder_controls.py \
+  --shane "$D/S04/Shane_Annotations.xlsx" \
+  --s01 "$D/S01/sperm-whale-dialogues.csv" \
+  --s06 "$D/S06" \
+  --null-reps 500
+```
+
+The script verifies the SHA-256 digests of `Shane_Annotations.xlsx` and
+`sperm-whale-dialogues.csv` before reading. Expect confirmation of the
+`52/52` `sw133a` `+7,446.3355 s` offset (`45/52` past final dive `23,709.3 s`)
+and two `12.5 Hz` S06 files (`sw16_133bprh13.mat`, `sw16_134aprh13.mat`)
+recorded in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79),
+[#94](https://github.com/DenisSergeevitch/whales2human/pull/94), and
+[#6](https://github.com/DenisSergeevitch/whales2human/pull/6); on `n = 375` clean
+finite shared codas, median IPI Pearson `r = +0.3229` and Spearman
+`rho = +0.8785`, coda-to-coda finite IPI drift agreement `r = +0.00298`
+(`p = 0.9542`, `rho = +0.07095`), and shared average shift on both tags
+(Tag A med `-0.0083 ms`, `p = 0.0120`; Tag B med `-0.0083 ms`,
+`p = 2.96e-05`); `26` four-timestamp
+NTP beats (median `0.88 m`, `13/26` `d < |dDepth|`, `0/26` eligible for the
+causal test, post-hoc barometer `r = +0.8044`, `+0.4019` without `sw091` bout
+13); on 1-tag-per-date pooled runs (`79` runs, `410` beats; `13` mixed-partner
+runs, `81` beats) Role 1 lead `49.0%`, Boyle/phase `R^2 = 4.03%` (`n = 331`),
+tempo `r = +0.9102` vs `500` selection-preserving shift nulls (`med +0.8443`,
+`p = 0.006`); excluding the `13` mixed-partner runs (`66` pure runs, `329`
+beats) Role 1 lead `47.4%`, `R^2 = 6.98%` (`n = 263`), tempo `r = +0.9225` vs
+null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
+beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
+null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
+`mixed_SG` beats. No manual labeling needed.
