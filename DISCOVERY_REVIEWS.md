@@ -3268,3 +3268,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
+2026-12-23 · [#2035](https://github.com/DenisSergeevitch/whales2human/pull/2035) · @levdikpavel · No discovery changed. [T-2035](theories/current/depth-yield.md) improves the mean vertical speed forecast on reused ADEON tracks, but loses on eight of twelve dates and the gain disappears without three moments. No new progress check passed.
+
