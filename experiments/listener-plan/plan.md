@@ -17,6 +17,12 @@ After the [review of 23 December](https://github.com/DenisSergeevitch/whales2hum
 | 3. Filters | Activity minus a mean centred on the row, rotation against one second **ahead**. So the forecast read acceleration of the 5 s in which the codas are heard, and 1 s of rotation | Both look back only (step 1). The four outcomes are the same numbers as before. The forecast is trained again. Planted reactions go into the sensor rows, before every filter (step 8) |
 | 4. T-1079 | Its closing advice was not mentioned | [Answered below](#why-these-dates-once-more) |
 
+**Words changed once more on 23 December 2026, before any run.** After the [second review](https://github.com/DenisSergeevitch/whales2human/pull/1816#pullrequestreview-6472521391) and the [check by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1816#issuecomment-7977500331). No program, rule, date or result of ours changed.
+
+- **A at most 50, B over 50.** Before: "Not shown. Rests on one date." That said too much. In our own trials with 1 coda in 5 answered on all dates (199 copies), 52 of the 167 tries that pass A fail B, because 41% of the moments are gone. The new words are in the [reading table](#reading-frozen). `listener.py` still prints the old words for this case, because no program is changed. The new ones are reported.
+- **Forecast moments are not heard codas.** The trials with 20 and 24 new dates use 1,800 and 2,160 forecast moments. We had called these heard codas, with 2,160 rounded to 2,150, and likewise the 4,050 for 45 dates.
+- **Two estimates kept apart:** how often the full rule finds a reaction, and how many tag hours it takes to get the dates. See [What a confirmation needs](#what-a-confirmation-needs).
+
 ## The question
 
 We forecast the next 10 and 60 seconds of a tagged whale's movement from its own past. Then we ask if codas of other whales, heard in the last seconds, still say something about the part the forecast missed. One test covers any reaction, in depth, rotation or course, up or down.
@@ -77,7 +83,7 @@ Take the first row that fits.
 | --- | --- |
 | Fewer than 11 dates have 999 copies | "Not run." |
 | A over 50 | "Not shown." A shared, prompt, full reaction to 1 coda in 3 would have been found in nearly every try, one to 1 in 5 in more than eight of ten. Nothing is said about rarer, weaker or personal reactions, or about any reaction that depends on depth. |
-| A at most 50, B over 50 | "Not shown. Rests on one date." |
+| A at most 50, B over 50 | "Not shown. Not seen without 2 March 2015, which may only mean too few moments." |
 | A and B at most 50, A not below K | "Not shown. Not separable from a shared state." |
 | A and B at most 50, A below K | "A lead: heard codas go with later movement beyond the whale's own past, on dates already looked at." |
 
@@ -102,8 +108,8 @@ Take the first row that fits.
 
 New dates that nobody has scored for movement, chosen before any coda is joined to movement.
 
-- **For a full reaction to 1 coda in 5: 20 to 24 dates with at least 90 moments each**, that is 1,800 to 2,150 heard codas and about 255 to 310 tag hours at the rate of these tags (seven of our 13 dates reach 90 moments, a tag stays on for 6.9 h). The first version said 12 to 16 dates, from the withdrawn table.
-- For 1 coda in 10: about 45 dates, 4,050 codas, 580 tag hours.
+- **For a full reaction to 1 coda in 5: 20 to 24 dates with at least 90 moments each**, that is 1,800 to 2,160 forecast moments, which are not counts of heard codas, and on average about 255 to 310 tag hours at the rate of these tags (seven of our 13 dates reach 90 moments, a tag stays on for 6.9 h). The first version said 12 to 16 dates, from the withdrawn table.
+- For 1 coda in 10: about 45 dates, 4,050 forecast moments, on average 580 tag hours.
 
 | New dates, 90 moments each | Answered | Second score, p ≤ .05 | and below its control window | Tries |
 | --- | --- | ---: | ---: | ---: |
@@ -113,6 +119,13 @@ New dates that nobody has scored for movement, chosen before any coda is joined 
 | 24 | 1 in 5 | 96% | 90% | 100 |
 | 30 | 1 in 5 | 95% | 88% | 100 |
 | 45 | 1 in 10 | 82% | 73% | 60 |
+
+Two separate estimates by [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1816#issuecomment-7977500331), quoted as theirs, not taken over as ours:
+
+- **Does the full rule find it, once the dates are there?** With the second score and its control window, a reaction to 1 coda in 5 is found in 73 of 100 tries at 20 dates (95% interval 64 to 81%) and 90 of 100 at 24 (83 to 94%). They counted this from our published trials, so it agrees with the table above and is no second test.
+- **How many tag hours until the dates are there?** Our 255 to 310 hours are means, and reach the goal only about half the time (51 to 52% for 20 dates, 55 to 56% for 24). For an 80% chance they find about 282 hours for 20 dates and 336 for 24, if new tags are like these 13. Tags that fail are not counted.
+
+An 80% chance of getting the dates is not an 80% chance of finding the reaction.
 
 - Uncut sound, every coda marked by a person who does not see the movement, its loudness written down, the caller proven by a second tag or by bearings, and movement at 10 Hz or more. Loudness is known for only 106 heard codas of one present date, so it cannot be used here.
 
