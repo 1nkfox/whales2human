@@ -1828,6 +1828,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @aklto · [#1939](https://github.com/DenisSergeevitch/whales2human/pull/1939) | [Next buzz](theories/current/next-buzz.md) | Reuse [S590Z](#s590z-dominica-feeding-buzzes) (Zaffina et al., DSWP and Project CETI) `dswp/buzz_events.csv` and `ceti2024/buzz_features.csv` at release `8ae26d8`, same digests as the S590Z entry. Use within-release whale, tag, dive and order keys, buzz start and end, duration, ramp-up, median and peak click rate, depth, vertical speeds, `time_to_next_buzz_s` (read as start-to-start; not defined in the files read, and the result also holds if it is end-to-start) and, post hoc only, post-buzz pause and 3-D speed. Derive waits to the next buzz, previous waits and elapsed time. Fit on DSWP, score on CETI 2024. Consulted the release's CETI column mapping and pipeline notes. No rows redistributed; per-tag error summaries only. |
 | 2026-12-23 | @lebedevilya · [#1866](https://github.com/DenisSergeevitch/whales2human/pull/1866) | [T-1866 · Episode vs moment tempo agreement](theories/current/tempo-agreement-scale.md) | Reuse [S01](#s01-dominica-dialogues) (`sperm-whale-dialogues.csv`, SHA-256 `1856c8bf...`, 3,774 kept calls; 3,428 kept calls after cross-tag deduplication) and [S19A](#s19a-retagged-deployment) (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605...`, 3,189 kept calls) for four-scale tempo agreement and within-episode circular-shift checks. No external data redistributed. |
 | 2026-12-22 | @Danikanik · [#1930](https://github.com/DenisSergeevitch/whales2human/pull/1930) | [Strangers](theories/current/strangers.md) | Reuse Marques et al. [S429C](#s429c-click-times-of-tagged-sperm-whales) (link only): 50 tags alone on their date, and the pairs of T-1351 once more. Pressure of 13 tags of [S06](#s06-depth-and-posture) for T-1546. Only shares and means are published. |
+| 2026-12-23 | @loglapa · [#2004](https://github.com/DenisSergeevitch/whales2human/pull/2004) | [T-2004](theories/failed/next-dives.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [T-1266](theories/failed/stroke-depth-order.md) for minute buzz flags, baseline, depth and strokes on four pairs and depth/stroke agreement on two double deployments. [S-NEXT-DIVES Catalogues](#s-next-dives-catalogues) metadata for the [paired recording search](experiments/next-dives-archive.md). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3426,6 +3427,13 @@ for the 152 matched forecasts and 300 re-rounding draws. It confirms the
 for the 211 forecasts without plot-rounding screens.
 We cite the reported counts, errors and rotation results only. We did
 not obtain the timing tables or verify their versions or terms.
+
+## S-NEXT-DIVES Catalogues
+
+[Paired recording search](experiments/next-dives-archive.md), 23 December 2026. DataCite and Hugging Face metadata only. No raw files or observations reused from this search.
+
+* [S07](#s07-wham-clips) credits the Dominica Sperm Whale Project and Orr Paradise et al. for the original recordings and coda excerpts. Compared [orrp/DSWP](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be) and [MoralityEQ/DSWP](https://huggingface.co/datasets/MoralityEQ/DSWP/tree/67e6eca484cf7a56518506e293f75bc1aafdba08), 2026 listings, both marked CC BY 4.0. Compared WAV paths, sizes and object IDs only.
+* Natalie Posdaljian et al. (2022), [Changes in sea ice and range expansion of sperm whales in the Eclipse Sound region of Baffin Bay, Canada](https://doi.org/10.5061/dryad.c2fqz619z), Dryad, CC0. Metadata for instrument coverage. See also [S300R](#s300r-receiver-search), [S300P](#s300p-paired-recording-search), [S06](#s06-depth-and-posture), [S-AZORES-ECHO](#s-azores-echo-foraging-clicks-and-potential-prey-traces) and [S23](#s23-norway-sonar-states) for earlier source credits.
 
 ## S160W Norway 2019 paired tags
 
