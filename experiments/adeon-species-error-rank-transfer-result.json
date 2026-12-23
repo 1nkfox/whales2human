@@ -1,0 +1,468 @@
+{
+  "bootstrap": {
+    "defined": 10000,
+    "draws": 10000,
+    "percentile_95": [
+      0.2,
+      1.0
+    ],
+    "seed": 20261223,
+    "undefined": 0,
+    "undefined_fraction": 0.0
+  },
+  "descriptive_sav": {
+    "ADEON3": {
+      "DolphinClick": {
+        "disagreements": 0,
+        "missing": 0,
+        "n": 24,
+        "rate": 0.0,
+        "validated0_auto0": 22,
+        "validated0_auto1": 0,
+        "validated1_auto0": 0,
+        "validated1_auto1": 2
+      },
+      "DolphinWhistle": {
+        "disagreements": 0,
+        "missing": 0,
+        "n": 24,
+        "rate": 0.0,
+        "validated0_auto0": 24,
+        "validated0_auto1": 0,
+        "validated1_auto0": 0,
+        "validated1_auto1": 0
+      },
+      "PorpoiseKogia": {
+        "disagreements": 0,
+        "missing": 0,
+        "n": 24,
+        "rate": 0.0,
+        "validated0_auto0": 23,
+        "validated0_auto1": 0,
+        "validated1_auto0": 0,
+        "validated1_auto1": 1
+      },
+      "SpermWhale": {
+        "disagreements": 4,
+        "missing": 0,
+        "n": 24,
+        "rate": 0.16666666666666666,
+        "validated0_auto0": 19,
+        "validated0_auto1": 4,
+        "validated1_auto0": 0,
+        "validated1_auto1": 1
+      }
+    },
+    "ADEON4": {
+      "DolphinClick": {
+        "disagreements": 2,
+        "missing": 0,
+        "n": 72,
+        "rate": 0.027777777777777776,
+        "validated0_auto0": 70,
+        "validated0_auto1": 1,
+        "validated1_auto0": 1,
+        "validated1_auto1": 0
+      },
+      "DolphinWhistle": {
+        "disagreements": 0,
+        "missing": 0,
+        "n": 72,
+        "rate": 0.0,
+        "validated0_auto0": 72,
+        "validated0_auto1": 0,
+        "validated1_auto0": 0,
+        "validated1_auto1": 0
+      },
+      "PorpoiseKogia": {
+        "disagreements": 0,
+        "missing": 0,
+        "n": 72,
+        "rate": 0.0,
+        "validated0_auto0": 72,
+        "validated0_auto1": 0,
+        "validated1_auto0": 0,
+        "validated1_auto1": 0
+      },
+      "SpermWhale": {
+        "disagreements": 5,
+        "missing": 0,
+        "n": 72,
+        "rate": 0.06944444444444445,
+        "validated0_auto0": 62,
+        "validated0_auto1": 5,
+        "validated1_auto0": 0,
+        "validated1_auto1": 5
+      }
+    },
+    "rho": 0.816496580927726
+  },
+  "inventory": {
+    "date_clusters": 53,
+    "duplicate_keys_removed": 192,
+    "eligible_rows_before_duplicate_removal": 1704,
+    "unique_hours": 1320
+  },
+  "leave_one_date_cluster_out": {
+    "max_rho": 1.0,
+    "min_rho": 0.8,
+    "n": 51,
+    "nonpositive": 0,
+    "values": [
+      {
+        "omitted_date": "2018-11-26",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2018-11-29",
+        "omitted_deployment": "ADEON3",
+        "rho": 1.0
+      },
+      {
+        "omitted_date": "2019-02-08",
+        "omitted_deployment": "ADEON3",
+        "rho": 1.0
+      },
+      {
+        "omitted_date": "2019-02-09",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-02-25",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-02-27",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.9486832980505138
+      },
+      {
+        "omitted_date": "2019-02-28",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-03-26",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-03-30",
+        "omitted_deployment": "ADEON3",
+        "rho": 1.0
+      },
+      {
+        "omitted_date": "2019-04-06",
+        "omitted_deployment": "ADEON3",
+        "rho": 1.0
+      },
+      {
+        "omitted_date": "2019-06-10",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-06-13",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-06-16",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-06-17",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-06-29",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-06-30",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-07-06",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-10-03",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-10-04",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-10-13",
+        "omitted_deployment": "ADEON3",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2019-11-20",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-01-02",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-01-08",
+        "omitted_deployment": "ADEON4",
+        "rho": 1.0
+      },
+      {
+        "omitted_date": "2020-01-12",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.9486832980505138
+      },
+      {
+        "omitted_date": "2020-02-23",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-03-22",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-04-28",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-05-04",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-05-06",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-05-10",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-05-18",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-06-01",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-06-04",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-06-06",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.9486832980505138
+      },
+      {
+        "omitted_date": "2020-06-07",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-07-31",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-08-10",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-08-12",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.9486832980505138
+      },
+      {
+        "omitted_date": "2020-08-13",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-08-16",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-08-20",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-08-31",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-09-02",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-09-15",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-09-20",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-09-26",
+        "omitted_deployment": "ADEON4",
+        "rho": 1.0
+      },
+      {
+        "omitted_date": "2020-10-21",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-10-24",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-10-25",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.9486832980505138
+      },
+      {
+        "omitted_date": "2020-11-13",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.8
+      },
+      {
+        "omitted_date": "2020-12-01",
+        "omitted_deployment": "ADEON4",
+        "rho": 0.9486832980505138
+      }
+    ]
+  },
+  "plan_commits": [
+    "306f278013655a9647381ce431939499b9e27b91",
+    "376f2b552c41d45b3e3bb765091c5c5b9e2ae4f5",
+    "6c675305b8f05fdcbb820d6018978a7697a064c0"
+  ],
+  "primary_ble": {
+    "ADEON3": {
+      "DolphinClick": {
+        "disagreements": 44,
+        "missing": 0,
+        "n": 480,
+        "rate": 0.09166666666666666,
+        "validated0_auto0": 428,
+        "validated0_auto1": 44,
+        "validated1_auto0": 0,
+        "validated1_auto1": 8
+      },
+      "DolphinWhistle": {
+        "disagreements": 18,
+        "missing": 0,
+        "n": 480,
+        "rate": 0.0375,
+        "validated0_auto0": 460,
+        "validated0_auto1": 18,
+        "validated1_auto0": 0,
+        "validated1_auto1": 2
+      },
+      "PorpoiseKogia": {
+        "disagreements": 42,
+        "missing": 0,
+        "n": 480,
+        "rate": 0.0875,
+        "validated0_auto0": 436,
+        "validated0_auto1": 42,
+        "validated1_auto0": 0,
+        "validated1_auto1": 2
+      },
+      "SpermWhale": {
+        "disagreements": 58,
+        "missing": 0,
+        "n": 480,
+        "rate": 0.12083333333333333,
+        "validated0_auto0": 417,
+        "validated0_auto1": 56,
+        "validated1_auto0": 2,
+        "validated1_auto1": 5
+      }
+    },
+    "ADEON4": {
+      "DolphinClick": {
+        "disagreements": 30,
+        "missing": 0,
+        "n": 744,
+        "rate": 0.04032258064516129,
+        "validated0_auto0": 706,
+        "validated0_auto1": 29,
+        "validated1_auto0": 1,
+        "validated1_auto1": 8
+      },
+      "DolphinWhistle": {
+        "disagreements": 12,
+        "missing": 0,
+        "n": 744,
+        "rate": 0.016129032258064516,
+        "validated0_auto0": 730,
+        "validated0_auto1": 7,
+        "validated1_auto0": 5,
+        "validated1_auto1": 2
+      },
+      "PorpoiseKogia": {
+        "disagreements": 32,
+        "missing": 0,
+        "n": 744,
+        "rate": 0.043010752688172046,
+        "validated0_auto0": 711,
+        "validated0_auto1": 32,
+        "validated1_auto0": 0,
+        "validated1_auto1": 1
+      },
+      "SpermWhale": {
+        "disagreements": 64,
+        "missing": 0,
+        "n": 744,
+        "rate": 0.08602150537634409,
+        "validated0_auto0": 676,
+        "validated0_auto1": 64,
+        "validated1_auto0": 0,
+        "validated1_auto1": 4
+      }
+    },
+    "rho": 0.8,
+    "species_order": [
+      "SpermWhale",
+      "PorpoiseKogia",
+      "DolphinClick",
+      "DolphinWhistle"
+    ]
+  },
+  "verdict": "TRANSFER"
+}

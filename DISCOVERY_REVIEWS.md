@@ -1,3 +1,5 @@
+*Reviewed 2026-12-23 by @SeiOkami in [#2070](https://github.com/DenisSergeevitch/whales2human/pull/2070). No discovery changed and the progress bar is unchanged. [T-1857](theories/current/adeon-species-disagreement-transfer.md) finds the four-species worksheet-disagreement rank transfers between ADEON3 and ADEON4 BLE development hours (`rho = 0.80`, 95% date-bootstrap interval `[0.20, 1.00]`); this is not calibration or truth and does not establish another-deployment transfer.*
+
 # Discovery review history
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
