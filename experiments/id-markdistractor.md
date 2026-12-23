@@ -27,6 +27,10 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [Separating model and gallery changes](id-markgallery.md) reproduced 19 of 21 transitions by refitting the verifier alone. It also introduced ten transitions absent after the full purge. [Restricting the verifier to the finalists](id-marklocal.md) lost four correct decisions on the 106 supported queries. [Requiring robust historical support](id-markcoverage.md) lost 27 correct natural calls to prevent one error. These are retrospective diagnostics on the same small catalogue. The proposed labels do not independently establish who clicked.
 
+[Two daily confirmations](id-markdays.md) retained 27 hits and one error on the original queries. None survived all component refits. One historical component supplied the second date for 24 of those hits. This diagnostic reuses the same dates as #2336.
+
+[Matched support for 5560 and 5561](id-marktwins.md) falls to one potential same-day, same-type contrast after excluding shared crops and ambiguous marks. None remains within the supported finalist queries.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.

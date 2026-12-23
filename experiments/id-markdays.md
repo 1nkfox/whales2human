@@ -51,10 +51,10 @@ represent independent encounters.
 
 ## Definition and replay
 
-Keep the original [#2221](../../research-id-runoff/experiments/id-runoff.md)
+Keep the original [#2221](https://github.com/DenisSergeevitch/whales2human/pull/2221)
 leader scoring at least .80 in agreement with the all-prior pair
 choice. Require two earlier dates with a mean score of at least
-.80 for that leader, following [#2145](../../research-id-dayvotes/experiments/id-dayvotes.md).
+.80 for that leader, following [#2145](https://github.com/DenisSergeevitch/whales2human/pull/2145).
 In each of 1,789 historical refits compute these scores again. The
 same issued label must still qualify. Losing an original confirming
 date can be offset by a new qualifying date. All model fits and
@@ -62,9 +62,10 @@ pairs remained supported. The script checks the earlier daily
 counts and original gate-change counts. Matched quotas use only
 original daily calls within date and mask, with no cutoff ties.
 
-Use sibling runoff at 72e6cb5dc, [markvote](../../research-id-markvote/experiments/id-markvote.md)
-at d273e760c and [markcoverage](../../research-id-markcoverage/experiments/id-markcoverage.md)
-at 415664fa7. As for runoff, place id-pcmfolds-edges.csv,
+Use ../research-id-runoff at 72e6cb5dc and ../research-id-markambiguity
+at [4db5d7aeb](https://github.com/alitsvin/whales2human/blob/4db5d7aeb0440b69c4128848975459fa7e67697f/experiments/id-markvote.md).
+The [coverage table](id-markcoverage.md) is included here.
+As for runoff, place id-pcmfolds-edges.csv,
 id-shortlist-decisions.csv and id-frontier-witnesses.csv in
 ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and
 scikit-learn 1.7.2.

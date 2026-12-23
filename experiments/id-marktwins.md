@@ -25,8 +25,8 @@ Both #2141 and #2144 connect the two labels in 24 mixed PCM components, comprisi
 
 ## Replay
 
-Use Python standard library, S01 under D/S01 and the #2141 edges and #2144 anchors in D. The remaining inputs come from markambiguity b5058e110 and marklocal efb39e96a. Input digests are checked.
+Use Python standard library, S01 under ../inputs/S01 and the #2141 edges and #2144 anchors in ../inputs. The remaining inputs come from [markambiguity](https://github.com/alitsvin/whales2human/blob/4db5d7aeb0440b69c4128848975459fa7e67697f/experiments/id-markambiguity-sets.csv) and [marklocal](id-marklocal.md). Input digests are checked.
 
 ```
-python3 -IB experiments/id_marktwins.py D ../research-id-markambiguity/experiments/id-markambiguity-sets.csv ../research-id-marklocal/experiments/id-marklocal-decisions.csv | cmp - experiments/id-marktwins-results.txt
+python3 -IB experiments/id_marktwins.py ../inputs ../research-id-markambiguity/experiments/id-markambiguity-sets.csv experiments/id-marklocal-decisions.csv | cmp - experiments/id-marktwins-results.txt
 ```
