@@ -2,7 +2,7 @@
 
 @yesetsissenov with Claude Code (Opus 5.6) · parent: [T-1171](../theories/current/side-by-side.md) · 23 December 2026 · method result, development data only
 
-**One four-channel recorder can follow two foraging whales click by click, but it does not hear A's click when B hears it.** If B answers what B hears, a push of 2.2 ms is mostly missed by the test we had planned. A new score that searches the delay finds it in 0.72 of simulated data sets if the whales are within 3 km, and in 0.30 if they are within 10 km. That is below the 0.80 we asked for.
+**One four-channel recorder can follow two foraging whales click by click, but it does not hear A's click when B hears it.** If B answers what B hears, a push of 2.2 ms is mostly missed by the test we had planned (found in 0.20 to 0.39 of simulated data sets). A new score that searches the delay finds it in 0.72 if the whales are within 3 km, and in 0.30 if they are within 10 km. That is below the 0.80 we asked for.
 
 **The plan is not scored, and nothing here speaks for or against a push between whales.** We did not compute a beat for two whales at the same moment in any held-out file. T-1171's lead of about 2 ms stands untested.
 
@@ -14,7 +14,7 @@
 
 | Question | Finding on development files | Consequence |
 | --- | --- | --- |
-| **Is the delay of the sound a problem?** | Yes, the largest. Made at the whale, a push keeps 15 to 22% of the size it has when planted at the recorder's times. The first plan's test then finds 2.2 ms in about 20 to 27% of data sets within 3 km, not 94%. | A "not found" would have excluded only pushes locked to the recorder's own timing. |
+| **Is the delay of the sound a problem?** | Yes, the largest. Made at the whale, a push keeps 15 to 22% of the size it has when planted at the recorder's times. The first plan's test then finds 2.2 ms in about 20 to 27% of data sets within 3 km, not 94%. In the later, kinder simulation [below](#the-best-score-we-found) it is 38%. | A "not found" would have excluded only pushes locked to the recorder's own timing. |
 | **Do whales that never met pass?** | Too often. With A turned inside its file, p ≤ 0.05 came up in 8.0% of 4,800 worlds: 12% for 5-minute files, which have six turns, and 6% for 9-minute files. | Slides of A by 5 to 60 s, with the real moment among them, give about 5%. |
 | **Does T-1171 have that fault?** | No. Its own comparison gives 5.9% and 5.5% ([#1728](https://github.com/DenisSergeevitch/whales2human/pull/1728)). | Its p of 0.010 needs no correction for this. |
 | **Do whales 20 to 40 minutes apart look coupled?** | A little, +1.05 ± 0.72 ms² (+1.24 ± 0.79 without the next rule). | Not explained, and not clearly above zero. |
