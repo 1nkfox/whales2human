@@ -2984,3 +2984,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1832](https://github.com/DenisSergeevitch/whales2human/pull/1832). No discovery changed. [T-1832 · Type-change turn point](theories/failed/type-change-turn.md) finds that an unexpected change of call type by another voice does not help forecast the tag wearer as the next to call (−0.011% and −14.97% against a 2% rule). A failed prediction on reused dates leaves the progress bar and the listener stage where they are.*
 
+*Reviewed 2026-12-23 in [#78](https://github.com/DenisSergeevitch/whales2human/pull/78). No launch finding changed. The [retagged W01 reproduction](discoveries/closing-retagged.md) scored 49/51 matched forecasts versus 31.17 expected on the same seven development encounters; this cross-annotation reproduction is not independent replication.*
+
