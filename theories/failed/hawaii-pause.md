@@ -58,6 +58,7 @@ The cure is to count only silences that end in an own start within a fixed time,
 - **Not that the tags are wrong.** Other clans, other activity and an ocean apart. A habit of Dominica whales would look the same.
 - **Whales side by side are one caller here.** If whales make room only for a neighbour within about 2°, this array cannot see it.
 - **Who heard whom is unknown.** If codas reach the listener up to 1.3 s late, a pause of 0.68 is found in only 30% of planted worlds.
+- **Some directions are weakly supported.** The source check of [#1437](https://github.com/DenisSergeevitch/whales2human/pull/1437) found one call without direct support for its direction in each of joins 4, 5, 6, 7 and 18. [Without these five calls](../../experiments/hawaii-pause/weak-calls.txt) the ratio is 0.97 (0.72–1.29), and without both calls of these joins 0.97 (0.73–1.30). #1437 made this check only for the calls of its 20 joins.
 - **Codas are missed.** #1437 got back 93% of planted calls. [#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539) got far fewer in crowded minutes. Missing codas pull any pause towards 1.
 - Five encounters, one season. Nothing here is about meaning.
 
