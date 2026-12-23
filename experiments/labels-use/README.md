@@ -92,7 +92,7 @@ Share of time, mean over the same 18 whales, if hours the card warns about are l
 
 ## Do not relate this to calls
 
-The obvious next step is calls per hour in each state. **With the public tag tables the answer can be wrong by a factor of ten for the time spent within half a metre of the surface**, and calls made deeper than 400 m are missing altogether. *Corrected 22 December 2026 after review: the first version put upright rest among the states hit hardest. It is not.*
+The obvious next step is calls per hour in each state. **With the public tag tables the answer can be wrong by a factor of ten for the time spent within half a metre of the surface**, and calls while the tag is deeper than 400 m are missing altogether. *Corrected 22 December 2026 after review: the first version put upright rest among the states hit hardest. It is not.*
 
 - [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) compared two tags. A tag at 0 to 0.5 m lists 14 of 147 calls that the other lists. From 0.5 to 2 m it is 9 of 12, too few to say much, at 2 to 5 m 52 of 55 and at 5 to 50 m 350 of 359. Deeper than 400 m it is 0 of 54. A whale that calls equally everywhere would seem to call **ten times less** at 0 to 0.5 m.
 - Whole exchanges are missing: 6 of 8 with the tag above 2 m have no listed call. So this is no random thinning that more hours would average out.
@@ -111,7 +111,7 @@ So it matters how deep the tag is in each state. Share of valid time by raw dept
 | Ascent | 16.1 | 349 m | 0% | 0% | 8% | 92% |
 
 - **Lying level is hit hardest**, and the unlabelled time at the surface by half. A comparison with these two states is not safe.
-- **Upright rest is not hit by the surface loss.** It happens at depths where about 97% of calls are listed. What limits it is its small amount, 7.1 hours on seven whales.
+- **Upright rest is not hit by the surface loss.** It happens with the tag at depths where about 97% of calls are listed. **One tag is an exception: 078b.** #1487 leaves it out of the 97%, because it shares fewer than five calls with another tag. On the clock of the four it shares, it lists [only 8 of 50 calls](../../theories/current/deaf-surface.md#did-the-tag-miss-the-calls-or-did-nobody-annotate-them) at 2 to 200 m. It holds 0.8 of the 7.1 hours of upright rest, and all of NALGENE's. **Leave 078b out of any comparison of rest with calls.** That leaves 6.3 hours on six whales, and this small amount is the main limit. *Added 23 December 2026 after review.*
 - **Bottom is hit from below**, and descent and ascent in part.
 
 **What a correction needs.** For each state, the chance *p* that a call there is listed, measured on a second tag that is under water at the time. Then divide the listed calls per hour by *p*, or put log *p* + log hours into a count model as an offset. *p* must be estimated per exchange, with whole dates drawn again, and its error carried along. Today *p* near the surface rests on 8 exchanges from one or two dates. That is not enough. The clean way is to mark the sound of the surface hours again.
