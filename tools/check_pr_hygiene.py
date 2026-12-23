@@ -9,9 +9,10 @@ Checks:
    .flac, .mp3, .mat, .h5, .hdf5, .parquet, .feather).
 2. File size ceiling (default 1 MiB) for newly added/modified non-ledger files.
 3. Accidental redistribution of known external inputs listed in ANY .sha256
-   manifest under experiments/ (read at both merge-base and head, excluding
-   tracked project files already committed at merge-base with the same path
-   or explicitly pinned at that repository path).
+   manifest under experiments/ (read at both merge-base and head; 64-char hex
+   checksums are matched anywhere on non-comment lines and lines without one
+   are reported; only blobs already identical at merge-base at the same path
+   are exempt).
 4. Added text lines containing absolute local paths or common credential/token
    patterns.
 
@@ -52,7 +53,7 @@ SIZE_EXEMPT_LEDGERS = frozenset({
     "theories/current/README.md",
     "theories/failed/README.md",
 })
-HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+HEX64_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
 
 
 def run_git(root: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
@@ -83,11 +84,13 @@ def load_known_input_hashes(root: Path, merge_base: str, head: str) -> tuple[dic
     """Read every experiments/**/*.sha256 manifest at both merge_base and head.
 
     Returns (hash -> (manifest_path, entry_name), manifest_count, errors).
-    Fails closed if no manifests exist or any manifest cannot be read.
+    Fails closed if no manifests exist, any manifest cannot be read, or any
+    non-comment manifest line lacks a 64-character hexadecimal SHA-256 checksum.
     """
     hashes: dict[str, tuple[str, str]] = {}
     errors: list[str] = []
     manifest_paths: set[str] = set()
+    reported_missing: set[tuple[str, int]] = set()
 
     for ref in (merge_base, head):
         paths, err = list_manifests(root, ref)
@@ -100,14 +103,21 @@ def load_known_input_hashes(root: Path, merge_base: str, head: str) -> tuple[dic
             if blob.returncode != 0:
                 errors.append(f"could not read manifest {mpath} at {ref}: {blob.stderr.strip()}")
                 continue
-            for line in blob.stdout.splitlines():
-                line = line.strip()
+            for lineno, raw_line in enumerate(blob.stdout.splitlines(), 1):
+                line = raw_line.strip()
                 if not line or line.startswith("#"):
                     continue
-                parts = line.split(None, 1)
-                if len(parts) == 2 and HEX64_RE.match(parts[0]):
-                    digest = parts[0].lower()
-                    entry = parts[1].strip().lstrip("*")
+                matches = list(HEX64_RE.finditer(line))
+                if not matches:
+                    key = (mpath, lineno)
+                    if key not in reported_missing:
+                        reported_missing.add(key)
+                        errors.append(f"{mpath}:{lineno}: non-comment manifest line has no 64-char SHA-256 checksum")
+                    continue
+                for m in matches:
+                    digest = m.group(0).lower()
+                    rest = " ".join((line[:m.start()] + " " + line[m.end():]).split()).lstrip("*").strip()
+                    entry = rest or mpath
                     hashes.setdefault(digest, (mpath, entry))
 
     if not manifest_paths and not errors:
@@ -115,10 +125,8 @@ def load_known_input_hashes(root: Path, merge_base: str, head: str) -> tuple[dic
     return hashes, len(manifest_paths), errors
 
 
-def is_committed_project_file(root: Path, merge_base: str, rel_path: str, digest: str, manifest_entry: str) -> bool:
-    """Allow legitimately tracked project files (e.g. experiments/beam-trials.csv) that appear in a manifest."""
-    if manifest_entry == rel_path or f"experiments/{manifest_entry}" == rel_path:
-        return True
+def is_committed_project_file(root: Path, merge_base: str, rel_path: str, digest: str) -> bool:
+    """Allow only blobs that were already tracked with the identical SHA-256 at merge_base."""
     base_blob = run_git_bytes(root, ["show", f"{merge_base}:{rel_path}"])
     if base_blob.returncode == 0 and hashlib.sha256(base_blob.stdout).hexdigest().lower() == digest:
         return True
@@ -163,7 +171,7 @@ def scan_diff(root: Path, base: str, head: str, max_bytes: int) -> tuple[list[st
         digest = hashlib.sha256(data).hexdigest().lower()
         if digest in known_hashes:
             mpath, entry = known_hashes[digest]
-            if not is_committed_project_file(root, merge_base, rel_path, digest, entry):
+            if not is_committed_project_file(root, merge_base, rel_path, digest):
                 findings.append(f"{rel_path}: SHA-256 matches external dataset '{entry}' in {mpath}")
 
         if b"\x00" in data[:8192]:
