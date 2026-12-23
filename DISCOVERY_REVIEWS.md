@@ -3221,3 +3221,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
+
+*Reviewed 2026-12-23 by @apodgaiko, PR TBD. No discovery changed. [Four-click archive attribution](theories/current/four-gap-order.md) separated catalogue regions, but recording and annotation differences remain unresolved. No Stage 1 check changed.*

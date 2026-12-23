@@ -44178,3 +44178,20 @@ The second independently buckets the same input and checks the missing
 outcome bound. Expect 42 and 151 scored ticks, updated MAE 1.177494 and
 2.216121 versus shared 0.982015 and 1.873233 m. Minimum excess including
 all missing ticks is 0.117237 and 0.126001 m. No manual decisions in scoring.
+
+## Four-click archive attribution
+
+[Plan](four-gap-order/plan.md) · [Result](../theories/current/four-gap-order.md).
+Download the original [S19 v2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas)
+outside the checkout. Set `S19` to that CSV path. Python standard library only.
+
+```sh
+python3 -I experiments/four-gap-order/run.py "$S19"
+```
+
+Expect CONFIRMED, 84.63% ordered and 78.62% last alone. Keep JSON local.
+`ids` maps each four to split, group and date. `points` gives correctness
+in twelfths in column order. Group and date arrays prepend counts to
+summed points. Divide by twelve times the count. Regional and balanced
+values and deletion gains are exact fractions. The post-score `grid`
+field counts whole-millisecond triples per split and region.
