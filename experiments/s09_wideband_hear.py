@@ -2,8 +2,9 @@
 """Wideband (100 kHz) single-hydrophone sperm whale click attribution, seawater-absorption
 confounding, 4-buoy 3D range control, and cross-buoy transfer on Arctic S09 recordings.
 
-Implements the exact frozen protocol in experiments/s09-wideband-hear-plan.md (commit 304c3147b)
-strictly on the 19 blind evaluation dates (excluding development date 2023-12-15).
+Implements the S09 100 kHz evaluation protocol from experiments/s09-wideband-hear-plan.md
+(commit 304c3147b; documented implementation deviations listed in theories/current/s09-wideband-hear.md
+Section 4) strictly on the 19 evaluation dates (excluding development date 2023-12-15).
 
 Usage:
   python3 -I experiments/s09_wideband_hear.py --selftest

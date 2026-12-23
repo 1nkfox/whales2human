@@ -1,15 +1,16 @@
 {
   "pinned_slices_verified": 90,
   "parity_tol": 0.0001,
-  "ipi_tie_tol": 0.0005,
-  "parity_status": "PASS",
+  "strict_1e4_parity_status": "FAIL_1_DISCRETE_IPI_TIE",
+  "post_hoc_0p01ms_tie_resolved_status": "PASS_ON_0P01MS_GRID",
   "parity_stats": {
-    "n_strict_1e4_checks": 1333,
-    "max_strict_1e4_diff": 7.257947452465885e-05,
-    "max_strict_1e4_path": "H4_ipi_depth_trap.ipi_same_short_minus_cross_long.same_depth.per_date.2023-12-18",
-    "n_ipi_tie_checks": 60,
-    "max_ipi_tie_diff": 0.0003873966942149476,
-    "ipi_tie_gt_1e4": [
+    "n_float_checks": 1393,
+    "n_float_pass_1e4": 1392,
+    "max_passing_1e4_diff": 9.80296049406526e-05,
+    "max_passing_1e4_path": "H3_absorption_vs_voice.H3c_cross_buoy_attribution.same_depth.LONG.models.M_IPI_WB.per_date_same_buoy.2023-12-18",
+    "max_overall_diff": 0.0003873966942149476,
+    "max_overall_path": "H3_absorption_vs_voice.H3c_cross_buoy_attribution.cross_depth.SHORT.models.M_IPI_WB.per_date_same_buoy.2024-01-02",
+    "float_exceedances": [
       {
         "path": "H3_absorption_vs_voice.H3c_cross_buoy_attribution.cross_depth.SHORT.models.M_IPI_WB.per_date_same_buoy.2024-01-02",
         "primary": 0.8445247933884298,
@@ -17,9 +18,11 @@
         "abs_diff": 0.0003873966942149476
       }
     ],
-    "n_exact_checks": 719
+    "n_exact_checks": 721
   },
-  "parity_errors": [],
+  "parity_errors": [
+    "H3_absorption_vs_voice.H3c_cross_buoy_attribution.cross_depth.SHORT.models.M_IPI_WB.per_date_same_buoy.2024-01-02: diff=0.000387397 > tol=0.0001 (primary=0.8445247933884298 indep=0.8441373966942148)"
+  ],
   "lodo_refit_deletion_ranges": {
     "drop_M_AMP16": {
       "min": 0.14469026865219226,
@@ -1069,107 +1072,129 @@
     },
     "S9_strict_mode_1to1_matching": {
       "primary_assignments_total": 11807,
+      "primary_multi_track_peaks_total": 253,
       "primary_multi_track_conflicts_total": 510,
       "primary_conflicts_by_date_buoy": {
         "2023-11-30": {
           "A": {
             "n_assignments": 124,
+            "n_multi_track_peaks": 2,
             "n_multi_track_conflicts": 4
           },
           "D": {
             "n_assignments": 144,
+            "n_multi_track_peaks": 2,
             "n_multi_track_conflicts": 4
           }
         },
         "2023-12-01": {
           "A": {
             "n_assignments": 704,
+            "n_multi_track_peaks": 36,
             "n_multi_track_conflicts": 72
           },
           "D": {
             "n_assignments": 605,
+            "n_multi_track_peaks": 21,
             "n_multi_track_conflicts": 42
           }
         },
         "2023-12-03": {
           "D": {
             "n_assignments": 259,
+            "n_multi_track_peaks": 4,
             "n_multi_track_conflicts": 8
           }
         },
         "2023-12-18": {
           "C": {
             "n_assignments": 398,
+            "n_multi_track_peaks": 2,
             "n_multi_track_conflicts": 4
           },
           "A": {
             "n_assignments": 425,
+            "n_multi_track_peaks": 3,
             "n_multi_track_conflicts": 6
           },
           "D": {
             "n_assignments": 529,
+            "n_multi_track_peaks": 2,
             "n_multi_track_conflicts": 4
           }
         },
         "2023-12-19": {
           "C": {
             "n_assignments": 529,
+            "n_multi_track_peaks": 13,
             "n_multi_track_conflicts": 26
           },
           "A": {
             "n_assignments": 774,
+            "n_multi_track_peaks": 13,
             "n_multi_track_conflicts": 26
           },
           "D": {
             "n_assignments": 760,
+            "n_multi_track_peaks": 9,
             "n_multi_track_conflicts": 18
           }
         },
         "2023-12-29": {
           "C": {
             "n_assignments": 483,
+            "n_multi_track_peaks": 17,
             "n_multi_track_conflicts": 34
           },
           "A": {
             "n_assignments": 574,
+            "n_multi_track_peaks": 18,
             "n_multi_track_conflicts": 37
           },
           "D": {
             "n_assignments": 609,
+            "n_multi_track_peaks": 18,
             "n_multi_track_conflicts": 36
           }
         },
         "2024-01-01": {
           "C": {
             "n_assignments": 227,
+            "n_multi_track_peaks": 2,
             "n_multi_track_conflicts": 4
           },
           "A": {
             "n_assignments": 245,
+            "n_multi_track_peaks": 6,
             "n_multi_track_conflicts": 13
           },
           "D": {
             "n_assignments": 200,
+            "n_multi_track_peaks": 4,
             "n_multi_track_conflicts": 8
           }
         },
         "2024-01-02": {
           "A": {
             "n_assignments": 208,
+            "n_multi_track_peaks": 1,
             "n_multi_track_conflicts": 2
           }
         },
         "2024-01-11": {
           "C": {
             "n_assignments": 664,
+            "n_multi_track_peaks": 31,
             "n_multi_track_conflicts": 62
           },
           "A": {
             "n_assignments": 657,
+            "n_multi_track_peaks": 27,
             "n_multi_track_conflicts": 56
           },
           "D": {
             "n_assignments": 663,
+            "n_multi_track_peaks": 22,
             "n_multi_track_conflicts": 44
           }
         }
@@ -1375,9 +1400,16 @@
       }
     },
     "P2_used_interbuoy_baselines_m": {
-      "min_m": 132.4,
-      "max_m": 1024.8,
-      "n_pairs": 24
+      "h4_all_pairs": {
+        "min_m": 132.4,
+        "max_m": 1024.8,
+        "n_pairs": 24
+      },
+      "h3c_scored_pairs": {
+        "min_m": 132.4,
+        "max_m": 950.5,
+        "n_pairs": 16
+      }
     },
     "P3_wb_minus_spec16_decay_diff": {
       "n_dates": 8,
@@ -1409,7 +1441,21 @@
       "p_drop": 0.0078125,
       "long_minus_resid_mean": 0.034034028225996604,
       "long_minus_resid_p": 0.1015625
+    },
+    "P5_ipi_0p01ms_grid_tie_check": {
+      "date": "2024-01-02",
+      "cell": "H3c.cross_depth.SHORT.M_IPI_WB.per_date_same_buoy",
+      "raw_primary_auc": 0.8445247933884298,
+      "raw_irls_auc": 0.8441373966942148,
+      "raw_abs_diff": 0.0003873966942149476,
+      "solver_weight_abs_diff": [
+        8.076392171707525e-08,
+        6.523017484494353e-08
+      ],
+      "snapped_0p01ms_lbfgs_auc": 0.8443956611570248,
+      "snapped_0p01ms_irls_auc": 0.8443956611570248,
+      "snapped_0p01ms_abs_diff": 0.0
     }
   },
-  "elapsed_s": 107.0
+  "elapsed_s": 103.1
 }
