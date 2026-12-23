@@ -1190,6 +1190,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1510 · Sensitivity to passband changes](id-response.md)
 
+[T-2335 · Four-click crop links depend on file duration](id-fourjoin.md)
+
 [T-1395 · Spectral shape and catalogue ID](id-waveform.md)
 
 [T-1648 · A second receiver at equal workload](id-delayfusion.md)
