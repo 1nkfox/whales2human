@@ -712,6 +712,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Takexito · [#532](https://github.com/DenisSergeevitch/whales2human/pull/532) | [T-532 Prolonging an entered coda](theories/current/prolong.md) | Reuse [S19A](#s19a-retagged-deployment) (Assayag, Gero, Paradise and Diamant 2026; DSWP recordings) on all 23 tag views: `Tag`, `REC`, `Whale`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `Focal` and `codaNUM2018`. Click times are rebuilt as exact integers (1e-22 s). `REC` and `Whale` only define local other-voice rows; no identity is inferred. We build cross-view duplicate flags, click-level stop steps of wearer codas, the entry cue and a within-cluster rotation of the other voices, and fit a ridge logistic model. `Name`, IPIs, `Bout`, `Duration`, coda types and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv` (Sharma et al. 2024), joined on `codaNUM2018`, to date each tag. Hashes in [prolong.sha256](experiments/prolong.sha256), the same bytes as the shared inventory. No source rows are redistributed; only derived counts are published. No new external material. Revised after review (post hoc, `experiments/prolong_review.py`): the same S19A file now also supplies `IPI1`–`IPI40`, read only to apply the [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) pulse-interval rule to first entries (same voice vs other), and `guy_coda_type`, read only for a coda-type × click diagnostic. No identity is inferred from either. No new data or external material. |
 | 2026-12-21 | @Waland2 · [#533](https://github.com/DenisSergeevitch/whales2human/pull/533) | [T-533](theories/failed/overhang.md) | Reuse [S19A](#s19a-retagged-deployment) from T-403 for starts, tag, REC, roles, counts, gaps and pulse intervals, including alternate views for disputed credits. Reuse [S04](#s04-may-recordings) first sheets, focal flags, marked times and IPI on the 27 launch workbooks plus three alternate views for conflicts. Check local pulse energy and full-scale samples on 13 FLACs. Reuse [S06](#s06-depth-and-posture) v2 `p`, `pitch` and `fs` from T-336 for prior movement on seven development tags. [Files and hashes](experiments/README.md#overlapping-codas-and-the-next-start). [SP3](#sp3-attribution-methods) and [T-403](theories/failed/size-reply.md) informed pulse checks. Only original code and derived summaries shared. |
 | 2026-12-21 | @weals-theater · [#534](https://github.com/DenisSergeevitch/whales2human/pull/534) | [T-534](theories/current/switch-transfer.md) | Gubnitsky et al. [S04](#s04-may-recordings), 30 worksheets from May 2018 (marks, size, Focal, IPI) and seven #202 FLACs for timing, clipping and lag checks. Assayag et al. [S19A](#s19a-retagged-deployment) sw103a marks, Focal and IPI1–40. Check sw103a IDs and an extra mark in Gero and DSWP [S81A](#s81a-april-annotations). Historical #497 replay of Sharma et al. [S01](#s01-dominica-dialogues) with S19A. No raw data included. |
+| 2026-12-21 | @Waland2 · [#535](https://github.com/DenisSergeevitch/whales2human/pull/535) | [T-535](theories/failed/sex-turn.md) | [S01](#s01-dominica-dialogues) historical IDs, dates and intervals and [S82R](#s82r-recording-identifiers) workbook recount as in [T-82](theories/failed/later-repertoire.md). Use [S535L](#s535l-clip-links) to link [S07](#s07-wham-clips) for timing and peaks. Check the [#196](https://github.com/DenisSergeevitch/whales2human/pull/196) roster with [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis) and [S196F](#s196f-unit-f). |
 | 2026-12-21 | @SergeyRolich · [#538](https://github.com/DenisSergeevitch/whales2human/pull/538) | [T02 Paired tempo](theories/current/paired-pull.md) | Reuse [S04](#s04-may-recordings) from [#202](theories/failed/sensor-shape.md) and [#7](https://github.com/DenisSergeevitch/whales2human/pull/7). Match sw140a/b first sheets and verify peaks, compare spectral ratios and forecast third clicks on seven clips. Use remaining May 20 sheets only to challenge uniqueness. No originals redistributed. |
 | 2026-12-21 | @kolascoco · [#540](https://github.com/DenisSergeevitch/whales2human/pull/540) | [T-540](theories/current/coda-order.md) | Reuse [S82R](#s82r-recording-identifiers) and [S01](#s01-dominica-dialogues) from [T-82](theories/failed/later-repertoire.md). S82R allcodas supplied focal assignments, dates, bouts, noise eligibility, onsets, durations and gap orders. S01 resolved abbreviated recording names only. No source rows included. |
 | 2026-12-22 | @kolascoco · [#1213](https://github.com/DenisSergeevitch/whales2human/pull/1213) | [T-1213](theories/failed/five-click-scaling.md) | Reuse [S82R](#s82r-recording-identifiers) and [S01](#s01-dominica-dialogues) via [T-540](theories/current/coda-order.md) and the [T-686](experiments/galapagos-ocean/extensions/DOMINICA.md) context flags. Compare ranks, duration and interval shares of adjacent five-click calls. |
@@ -3857,6 +3858,10 @@ separation and travel check.
 
 T-27 in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27) uses facts from the unit accounts on pp. 23–28 and 79–86: the name, social unit, sex and age class of identified whales in units A, F, J, S and U, including which whales were calves or juveniles in 2005–2010 and when calves were born. These facts form the `LABELS` table in `experiments/role_from_voice.py`: 22 whale numbers with name, unit and an immature or adult label, fixed before scoring.
 
+[T-535](theories/failed/sex-turn.md) checked names, sex and age
+classes on pp. 24, 27, 79–80 and 84 of the same thesis against
+[Konrad](#s27k-konrad-thesis).
+
 T-26 in [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) uses facts from the unit accounts to describe the tag wearers it names: Fork (5151) is an adult female of unit U, and Tweak (6070) is a male born in late 2007, the son of Pinchy (5560) of unit F. These facts only describe the listeners and enter no score.
 
 [T-324](theories/current/age-direction.md) credits the Dominica Sperm Whale
@@ -4142,6 +4147,10 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Christine M. Konrad**. *Kinship in sperm whale society: effects on association, alloparental care and vocalizations*. MSc thesis, Dalhousie University, Halifax (December 2017). [DalSpace handle 10222/73515](https://dal.scholaris.ca/handle/10222/73515). Copyright Christine M. Konrad, distributed under the DalSpace non-exclusive distribution licence, with no open licence. We cite facts by table and do not reproduce the tables. First written as S16 in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
 
 [T-27](theories/current/role-from-voice.md) uses facts that confirm the life stage and sex of Scar (5727) and Canopener (6058) and the mother–calf pairs of unit F: Table 3.1 (calves and their genetically determined mothers, p. 58), the section 3.4 discussion of allocare (about p. 70), which calls Canopener a juvenile female and Scar a juvenile male, and Table 4.5 (p. 89), which lists Scar as a male with mother Pinchy.
+
+[T-535](theories/failed/sex-turn.md) checked Thumb and Spoon in
+Table 3.1 (p. 58) and the juvenile classifications of Canopener
+and Scar in §3.4 (p. 70) of the same deposited thesis.
 
 **Christine M. Konrad** (2017). [Kinship in sperm whale society:
 effects on association, alloparental care and vocalizations](https://dal.scholaris.ca/handle/10222/73515).
@@ -6821,6 +6830,10 @@ tested pauses on overlapping events.
 [Calves as social hubs. Dynamics of the social network within sperm whale units](https://doi.org/10.1098/rspb.2013.1113),
 Proceedings of the Royal Society B 280, 20131113.
 [Unit F account and Fig. 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3774244/).
+
+[T-535](theories/failed/sex-turn.md) used §3a and the discussion
+to check historical membership, Scar’s age and Thumb’s sex.
+
 Historical composition, ages and sex in [T-605](theories/failed/variety-sex.md).
 Publisher terms. No figure or table reproduced. ID follows
 [#196](https://github.com/DenisSergeevitch/whales2human/pull/196).
@@ -6836,6 +6849,19 @@ credit Zer0dot's duration matching and Vachon et al. No separate index
 license assumed. These inferred links reuse recordings. ID, sample
 checksums and peak diagnostic follow
 [#535](https://github.com/DenisSergeevitch/whales2human/pull/535).
+
+[T-535](theories/failed/sex-turn.md) uses recording keys 1–4 and
+9–11, coda numbers, clip and group IDs and relative starts. Field
+recordings and individual attribution by the Dominica Sperm Whale
+Project. Catalogues by Sharma et al. [S01](#s01-dominica-dialogues)
+and Diamant et al. [S82R](#s82r-recording-identifiers), historical
+rows 1–4930 only. Use Paradise et al. [S07](#s07-wham-clips)
+revision `a2e5d6d` (CC BY 4.0) for 515 clips and all 1,501 in
+the optional overlap audit. See [T-83](experiments/waveforms-report.md)
+and [T-133](theories/failed/window-timing.md). The [check](experiments/sex_turn_check.py)
+pins the audio digests. The [T-1011 audit](experiments/s07-join-audit/README.md)
+limits 2010 timings to sensitivity checks. Our gap forecasts and waveform checks
+reuse these observations. No external tables or audio included.
 
 [T-605](theories/failed/variety-sex.md) uses keys 1–4 and 9–11 for
 clip, group, relative onset and coda number. Rebuild relative timing
