@@ -194,3 +194,44 @@ no second chance for O. Keep date splits and errors unchanged.
    within the first 30 seconds after the first recorded non-wearer mark
    in that REC part versus later (c onset minus first recorded other
    start <30 s). This clock measures annotation position only.
+
+## After the location checks · can comparable moments resolve this?
+
+U beat 950/999 group rolls in development and 998/999 later. Among
+rows with a more distant pair available, it lost to that pair in
+development and won on four later dates. Changing an entire group's
+alignment might erase slow shifts in activity or the relationship
+between adjacent openings. Test three specific alternatives while
+preserving the failed primary decision.
+
+1. Negative times. Repeat C and U with both motion and target
+   shifted back 60 s, or forward 60 s, relative to the original
+   c opening. Keep only rows with valid samples in all three alignments
+   and refit for each alignment on the common set. The earlier outcome
+   now ends before a. The later alignment tests a different horizon.
+   The earlier comparison uses sounds from its future by design and
+   is a control only. Gains long before the opening cannot be responses
+   to that opening.
+2. Test a local placebo conditional on similar c. Within each original
+   group select pairs of eligible windows from disjoint sets of calls,
+   12–60 seconds apart, same shallow indicator, z(c) within ln(1.25)
+   and same sign of v(5). Process in issue and c-row order, taking the
+   earliest still free eligible later match, then retire both windows.
+   Keep original fitted models. Exchange the two unordered summaries
+   between paired rows, leaving everything else fixed. Compare date-
+   mean error of U to C and exchanged U, both panels, and count date
+   wins and available pairs. If fewer than five dates per panel support
+   this check, call the local comparison unresolved. No extrapolation.
+3. Alternate views. Apply the original development fits unchanged to
+   all other S19A tags with a Whale 1 label on the same date, excluding
+   all records from that date and neighbors in training. Use all
+   alternative-view rows within date, then equal dates. This tests
+   reproducibility under another observer with potentially another
+   wearer, never an independent replication. Also report the view
+   after excluding any triple which touches any conflicting wearer
+   assignment: mark other calls matching any Whale 1 call on a
+   different tag the same day (equal count, valid 3–41 clicks, all
+   gaps strictly within .002 s). Apply this latter exclusion to the
+   original sample too and refit. It is a conservative contamination
+   diagnostic, since the other tag's wearer can indeed be the source.
+   No assignment to a named sender or listener.
