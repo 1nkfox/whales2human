@@ -2,6 +2,10 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [#201](https://github.com/DenisSergeevitch/whales2human/pull/201). No discovery changed. The [Galápagos length summaries](discoveries/galapagos-cross-era.md) report 5,008/10,959 S02 GAL and 480/687 S03 codas with ≤5 clicks, plus W01 ≤11-click pools 122/164 and 13/18. 306 S02 GAL codas have no clan label. Gate 1 is a screen fixed after those summaries were seen. The exploratory comparison stays out of the discovery list.*
+
+*Reviewed 2026-12-23 in [#224](https://github.com/DenisSergeevitch/whales2human/pull/224). No discovery changed. The [W02 recount](discoveries/dive-redundancy.md) adds the joint table of the already published 40/45 agreement and the same two-date disagreements. The script label was chosen after those outcomes were seen, so it tests nothing.*
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -542,6 +546,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 by @ZabelinK in [PR #352](https://github.com/DenisSergeevitch/whales2human/pull/352). No discovery changed. The [listener study](theories/current/descent-reinforcement.md) limits comparisons for two earlier cases and leaves the published [caller result](discoveries/dive.md) unchanged.*
 
+*Reviewed 2026-12-20 in [#353](https://github.com/DenisSergeevitch/whales2human/pull/353). No discovery changed. [Using internal pulse spacing](theories/failed/short-pulses.md) worsened the adult recipient forecast on replay. W02 concerns the caller's own dive.*
+
 *Reviewed 2026-12-20 in [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). No discovery changed. The [dialect forecast](theories/failed/clan-depth.md) increased error for a second whale's depth change. W02 concerns the caller and W03 concerns arrival order.*
 
 *Reviewed 2026-12-20 in [#375](https://github.com/DenisSergeevitch/whales2human/pull/375). No discovery changed. [Buzzes near another whale’s projected depth](theories/failed/path-buzz.md) failed to improve the next minute’s forecast across four tag pairs. This tests ongoing travel, leaving W02’s caller result intact.*
@@ -998,6 +1004,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#533](https://github.com/DenisSergeevitch/whales2human/pull/533). No discovery changed. [T-533](theories/failed/overhang.md) found higher average timing error after shifting the wearer's next start by the other voice's unexpected extra clicks. The two May gains did not beat wearer history.*
 
 *Reviewed 2026-12-21 in [#534](https://github.com/DenisSergeevitch/whales2human/pull/534). No discovery changed. [T-534](theories/current/switch-transfer.md) found no eligible switches on the paired May date after searching all timing competitors. Neither the smaller search nor the two single-tag dates validate the callers.*
+
+*Reviewed 2026-12-21 in [#535](https://github.com/DenisSergeevitch/whales2human/pull/535). No discovery changed. The [same-sex timing rule](theories/failed/sex-turn.md) lost to repeating B’s pace in 2005. The 2010 decisions and pooled scores are sensitivity only after [#1011](https://github.com/DenisSergeevitch/whales2human/pull/1011).*
 
 *Reviewed 2026-12-21 in [#537](https://github.com/DenisSergeevitch/whales2human/pull/537). No discovery changed. [T-537](theories/failed/short-return.md) missed the required B-time gain and worsened the return margin on every scored development date. The workbook check leaves click counts unresolved.*
 
