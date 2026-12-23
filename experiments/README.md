@@ -1264,6 +1264,15 @@ To run the offline tests with synthetic inputs, use `python3 -I experiments/test
 
 Rebuild the S01 and S19A match graph, verify the exact wait range and compare equal recording budgets with uneven group yields.
 
+## IDcall W04 broad-group sensitivity
+
+Use S19 version 2. The ordinary command reproduces the frozen **3/9 versus 1/3** result and underpowered verdict. Add `--group` to require each mild peer to share the sharp case's `grpvar`; all ten peer lists and the score remain unchanged.
+
+```sh
+python3 -I experiments/idcall_w04.py "$D/idcall/IDcallR_SpermWhaleCodas.csv" --csv experiments/idcall-w04-cases.csv
+python3 -I experiments/idcall_w04.py "$D/idcall/IDcallR_SpermWhaleCodas.csv" --group --csv experiments/idcall-w04-group-cases.csv
+```
+
 ## Moved-boundary replay (T03)
 
 This is an exploratory sensitivity analysis of [W01](../discoveries/closing.md), implementing the frozen plan in [PR #107](https://github.com/DenisSergeevitch/whales2human/pull/107); the result is in [PR #167](https://github.com/DenisSergeevitch/whales2human/pull/167). It reuses the same S01 development encounters and the single S05 birth encounter, so it is **not biological replication**. The scripts use only the standard library and the tracked `closing.py`; raw CSVs remain outside the checkout. The S05 [Haifa annotation CSV](../SOURCES.md#s05-birth-encounter) must be downloaded manually from its credited source and hashed before use.
@@ -2871,6 +2880,29 @@ now been scored. A separate calculation used pairwise chord lengths
 to check all 157 paths and augmented least squares to check all three
 additional forecast tables. The values agreed to six decimal places.
 
+## Historical IDcall fourth-click check
+
+[T-72](../discoveries/fourth-click-idcall.md) applies the frozen W04 rule and PR #28 decision thresholds to the historical Caribbean IDcall annotations. Download [IDcall version 2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) into `$D/idcall`; the replay checks its hash and uses only the Python standard library. The full-ICI crosswalk shows that all ten sharp cases are likely shared with PR #28, so this is a cross-release reanalysis, not an independent encounter sample.
+
+```sh
+python3.11 -I experiments/idcall_w04.py \
+  "$D/idcall/IDcallR_SpermWhaleCodas.csv" \
+  --csv experiments/idcall-w04-cases.csv --details
+```
+
+Expect **3/9 versus 0.3333 expected**, verdict **underpowered**. The manifest contains every sharp case, outcome, ordered peers and exact expectation, including the one abstention. The [plan](idcall-w04-plan.md) was committed before eligible length outcomes were read.
+
+Download the [S28V workbook](../SOURCES.md#s28v-caribbean-repertoires) into `$D/vachon`. With `openpyxl==3.1.5`, reproduce the forward and reverse crosswalk:
+
+```sh
+python3.11 -I experiments/idcall_w04_crosswalk.py \
+  "$D/idcall/IDcallR_SpermWhaleCodas.csv" \
+  "$D/vachon/rsos211737_si_002.xlsx" \
+  --csv experiments/idcall-w04-s14-crosswalk.csv \
+  --reverse-csv experiments/idcall-w04-s14-missing.csv
+```
+
+Expect **10 unique, 0 ambiguous, 0 unmatched** forward matches at 0.1 ms on every ICI, and one previous S28V sharp hit absent from IDcall. The manifests identify the earlier **4/10** versus current **3/9** comparison.
 ## Retagged Dominica ending reproduction
 
 [T-78](../discoveries/closing-retagged.md) applies the original W01 rule to the [Assayag et al. retagged table](../SOURCES.md#s19a-retagged-deployment). The replay imports the launch opening rule, checks the pinned CSV hash and otherwise uses only the Python standard library.
