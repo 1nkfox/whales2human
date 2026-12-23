@@ -60,8 +60,8 @@ ZERO_DEEPER_M, ZERO_SHALLOWER_M, JUMP_MPS = 1.0, 3.0, 10.0
 SALT_TAGS = b"W02 tags.csv salt\n"
 # Plan amendment 5: a trip is flagged if its 1,205 s window holds a depth jump or a missing sample, or reaches into time
 # added by isolated deep readings. A proposal needs HELD with every flagged trip counted against the rule (fast as back,
-# slower as away): leaving a faulty trip out also leaves out a counterexample, and a fault whose edges are missing
-# escapes the jump count.
+# slower as away): leaving a faulty trip out may leave out a counterexample, and a fault whose edges are missing can
+# escape the jump count.
 
 
 # ------------------------------------------------------------------ input reading (new)
@@ -678,9 +678,10 @@ def header(res, mode):
     print(f"flagged trips (plan amendment 5): {f['flagged']} of {len(tr)} trips have a depth jump or a missing sample in "
           "their 1,205 s window, or a window that reaches into time added by isolated deep readings")
     if f["flagged"]:
-        print("  WARNING: a fault with missing samples at its edges escapes the depth-jump count, and leaving a faulty trip "
-              "out also leaves out a counterexample. A proposal needs HELD with every flagged trip counted against the rule "
-              "(fast as back, slower as away). Leave a sample blank only where it is missing.")
+        print("  WARNING: leaving out a faulty trip may leave out a counterexample, and a fault with missing samples at its "
+              "edges can escape the depth-jump count, since a pair with a missing sample never counts (above 2 Hz the "
+              "smoothing may still show the edge). A proposal needs HELD with every flagged trip counted against the rule "
+              "(fast as back, slower as away). Leave a sample blank only where it is missing, and never delete a line.")
     print(f"tags on adjacent dates (plan amendment 4): {f['adjacent sharing']} pairs on dates one day apart share 5 or "
           "more codas at one clock offset (the duplicate screen's test)")
     if f["adjacent sharing"]:

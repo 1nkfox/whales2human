@@ -24,7 +24,9 @@
    depth jump, and tags on adjacent dates that share codas are warned about.
 7. Plan amendment 5 (after the second review from that account): a proposal needs HELD with every flagged trip (a
    depth jump or a missing sample in the window, or added time) counted against the rule. The review's planted faults
-   on the later dates with sw103a, with and without missing samples beside them, are reproduced in memory.
+   on the later dates with sw103a, with and without missing samples beside them, are reproduced in memory and in
+   copies of the depth files in WORK_DIR. Also pinned: blind spots (a 10 m/s ramp, deleted lines), a fresh synthetic
+   run that only the new condition blocks, and sets of one trip.
 
 Checks marked "regression pin" pin the runner's own new numbers; all others are published.
 
@@ -127,7 +129,8 @@ def rewrite(src, dst, edit_tags=None, edit_codas=None, reverse=False):
 DURATIONS = [45, 8, 45, 8, 45, 8, 45]  # synthetic excursions: minutes of each dive, after 10 min at the surface
 
 
-def synthetic(work, name="synthetic", gap=False, extra=False, chain=False, t2_offset=100.0, spike=False):
+def synthetic(work, name="synthetic", gap=False, extra=False, chain=False, t2_offset=100.0, spike=False, fs=5.0,
+              bottom=400.0):
     """A fresh-looking data set: 4 tags on 3 dates in 2019. Tags t1 and t2 ride two whales of one
     group (t2's clock runs 100 s behind; the holder gives the offsets). Each tag hears both whales.
     gap: the surfacing after t3's second excursion is missing from its depth file.
@@ -135,20 +138,20 @@ def synthetic(work, name="synthetic", gap=False, extra=False, chain=False, t2_of
     chain: also a tag t6 on that date with no wearer codas; it hears the whales of t3 and t5, so t3
     and t5 share a common clock only through t6.
     spike: t4 comes off 120 s into its sixth dive (a short one, after a slower opening) and floats;
-    75 min later its pressure reads 2,000 m for 3 s."""
+    75 min later its pressure reads 2,000 m for 3 s.
+    fs, bottom: sample rate and deepest depth of every dive (plan amendment 5 uses 1 Hz and 30 m)."""
     import numpy as np
     root = Path(work) / name
     if root.exists():
         shutil.rmtree(root)
     (root / "depth").mkdir(parents=True)
-    fs = 5.0
     z, starts, surf = [], [], []
     for dur in DURATIONS:  # long, short, ...
         surf.append((len(z), len(z) + int(600 * fs)))
         z += [2.0] * int(600 * fs)  # 10 min at the surface
         starts.append((len(z) / fs, dur > 20))
         n = int(dur * 60 * fs)
-        ramp = np.minimum(np.arange(n) / fs * 1.5 + 2.0, 400.0)
+        ramp = np.minimum(np.arange(n) / fs * 1.5 + 2.0, bottom)
         z += list(np.minimum(ramp, ramp[::-1]))
     z += [2.0] * int(1800 * fs)
     plan = {"t1": ("2019-06-01", 0.0), "t2": ("2019-06-01", t2_offset), "t3": ("2019-06-04", None),
@@ -368,7 +371,19 @@ def amendment4(work, folders, syn):
            "WARNING: tags that share codas probably recorded" in out), (1, 1, 28, True, True))
 
 
-def amendment5(folders, syn):
+def edit_depth(src, dst, edits):
+    """Copy an input folder and rewrite depth files as text, so the runner's own parser reads them. edits maps a depth
+    file (relative to the folder) to a function of its value lines, one per sample ('' for a missing one)."""
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst)
+    for rel, fn in edits.items():
+        head, *vals = (dst / rel).read_text().splitlines()
+        (dst / rel).write_text(head + "\n" + "".join(v + "\n" for v in fn(vals)))
+    return dst
+
+
+def amendment5(work, folders, syn):
     print("\n== plan amendment 5 (the second review posted in #1576 from sergey-nechaev's account)")
     base = R.run(folders["a1"], allow_spent=True)
     meta = {m["tag"]: m for m in base["meta"]}
@@ -379,31 +394,24 @@ def amendment5(folders, syn):
         m = meta[e["tag"]]
         at[str(m["path"])].append(math.floor(m["fs"] * (e["t5"] - m["t0"])) + round(600 * m["fs"]))
 
-    def planted(blank, smoothed=True):
-        """6 s at 0 m at each planted index, with `blank` seconds of missing samples on each side. smoothed: written
-        into the smoothed depth the rule uses, as the review did; otherwise into the depth file as read. In memory."""
+    def planted(blank):
+        """6 s at 0 m at each planted index, with `blank` seconds of missing samples on each side, written into the
+        smoothed depth the rule uses, as the review did. In memory."""
         last = {}
-
-        def write(x, fs, path):
-            n, k = round(6 * fs), math.ceil(blank * fs)
-            for i in at.get(path, []):
-                x[i - k:i + n + k] = math.nan
-                x[i:i + n] = 0.0
 
         def rd(old):
             def read(path, where):
                 last["path"] = str(path)
-                z = old(path, where)
-                if not smoothed:
-                    write(z, fs_of[str(path)], str(path))
-                return z
+                return old(path, where)
             return read
 
         def ld(old):
             def load(raw, fs, release):
                 d = old(raw, fs, release)
-                if smoothed:
-                    write(d["depth"], fs, last["path"])
+                n, k = round(6 * fs), math.ceil(blank * fs)
+                for i in at.get(last["path"], []):
+                    d["depth"][i - k:i + n + k] = math.nan
+                    d["depth"][i:i + n] = 0.0
                 return d
             return load
         stack = contextlib.ExitStack()
@@ -439,23 +447,131 @@ def amendment5(folders, syn):
         check(f"{label}: proposal conditions (verdict HELD, HELD without jump trips, HELD with flagged trips counted "
               "against the rule); flagged line, warning and readout printed",
               (tuple(c[k] for k in cond), "flagged trips (plan amendment 5): 4 of 18 trips" in out,
-               "WARNING: a fault with missing samples at its edges" in out, "fast 9/9 away, slower 4/9 away" in mark,
+               "WARNING: leaving out a faulty trip may leave out a counterexample" in out, "fast 9/9 away, slower 4/9 away" in mark,
                "not all met: no proposal" in out), ((True, True, False), True, True, True, True))
-    with planted(1, smoothed=False):
-        res = R.run(folders["a1"], allow_spent=True)
-    check("a1, the same faults written into the depth files with 1 s missing on each side: the smoothed depth still "
-          "shows the jump (regression pin); against the rule WEAKENED", table(res)[1:2] + table(res)[4:],
-          ((4, 4, 4), ("9/9", "4/9", "WEAKENED")))
 
-    res = R.run(syn)
-    six = {id(e) for e in [e for e in res["events"] if e["fast"]][:6]}
-    alt = dict(res, events=[dict(e, gap=1) if id(e) in six else e for e in res["events"]])
-    c = dict(R.proposal(alt))
-    check("synthetic, 6 of 16 fast trips marked with a gap but scored away: verdict HELD, without them HELD, with them "
-          "counted against the rule 10/16 against 0/12 WEAKENED, so the condition fails",
-          (c["verdict HELD"], R.verdict([e for e in alt["events"] if not e["gap"]]),
-           counts(R.against(alt["events"], []))["fast"], counts(R.against(alt["events"], []))["verdict"],
-           c["HELD with flagged trips counted against the rule"]), (True, "HELD", "10/16", "WEAKENED", False))
+    def in_files(name, delete=False):
+        """The same faults written into a copy of the depth files, with the 1 s on each side blank or deleted."""
+        edits = {}
+        for path, idx in at.items():
+            n, k = round(6 * fs_of[path]), math.ceil(fs_of[path])
+
+            def edit(vals, idx=idx, n=n, k=k):
+                vals = list(vals)
+                for i in sorted(idx, reverse=True):  # from the end, so a deletion moves no fault still to come
+                    vals[i:i + n] = ["0.0"] * n
+                    if delete:
+                        del vals[i + n:i + n + k]
+                        del vals[i - k:i]
+                    else:
+                        vals[i + n:i + n + k] = [""] * k
+                        vals[i - k:i] = [""] * k
+                return vals
+            edits[Path(path).relative_to(folders["a1"])] = edit
+        return edit_depth(folders["a1"], work / name, edits)
+    res = R.run(in_files("a1-planted-blank"), allow_spent=True)
+    check("a1, the same faults written into a copy of the depth files with 1 s of blank lines on each side, read by the "
+          "runner's parser: at 10 Hz the smoothed depth still shows each jump (regression pin); trips with a jump, with "
+          "a gap, flagged; with flagged trips counted against the rule", table(res)[1:2] + table(res)[4:],
+          ((4, 4, 4), ("9/9", "4/9", "WEAKENED")))
+    res = R.run(in_files("a1-planted-deleted", delete=True), allow_spent=True)
+    check("a1, the same faults with the 1 s of lines on each side deleted instead: the format cannot show a deleted "
+          "line (no gap), and the deep and false readings become neighbours, so each jump is counted (regression pin); "
+          "trips with a jump, with a gap, flagged; frozen rule; with flagged trips counted against the rule",
+          table(res)[1:2] + table(res)[:1] + table(res)[4:],
+          ((4, 0, 4), ("9/9", "0/9", "HELD"), ("9/9", "4/9", "WEAKENED")))
+
+    one = synthetic(work, "synthetic-1hz", fs=1.0, bottom=30.0)  # no smoothing at 1 Hz; 30 m dives
+    b1 = R.run(one)
+    e1 = next(e for e in b1["events"] if e["tag"] == "t3" and e["fast"])
+    i1 = math.floor(e1["t5"]) + 600  # fs 1, t0 0: halfway through its window, at 30 m
+
+    def one_fault(name, vals):
+        res = R.run(edit_depth(one, work / name, {Path("depth/t3.csv"): lambda v: v[:i1] + vals + v[i1 + len(vals):]}))
+        x = next(e for e in res["events"] if e["row"] == e1["row"])
+        return (x["away"], x["jump"], x["gap"], res["faults"]["flagged"], counts(res["events"])["fast"])
+    check("synthetic at 1 Hz with 30 m dives, unplanted: fast trips away (base of the next two pins)",
+          (counts(b1["events"])["trips"], counts(b1["events"])["fast"], counts(b1["events"])["slower"],
+           b1["faults"]["flagged"]), (28, "16/16", "0/12", 0))
+    check("residual: 30, 20, 10, 0, 0, 0, 0, 0, 0, 10, 20, 30 m written into a fast trip's window at 1 Hz changes by "
+          "10 m/s, not more, so it is no jump: the trip scores as a return and is not flagged (away, jump, gap; flagged "
+          "trips; fast; regression pin)",
+          one_fault("synthetic-1hz-ramp", [repr(float(x)) for x in (30, 20, 10, 0, 0, 0, 0, 0, 0, 10, 20, 30)]),
+          (0, 0, 0, 0, "15/16"))
+    check("30 m, one blank line, 6 s at 0 m, one blank line, 30 m written into the same window at 1 Hz, where nothing "
+          "is smoothed: no jump, but the gap flags the trip (away, jump, gap; flagged trips; fast; regression pin)",
+          one_fault("synthetic-1hz-blank", ["30.0", ""] + ["0.0"] * 6 + ["", "30.0"]), (0, 0, 1, 1, "15/16"))
+
+    # end to end: a fresh synthetic run that meets every other proposal condition; only the new one blocks it
+    sp = synthetic(work, "synthetic-e2e", spike=True)  # t4's sixth trip reaches into added time (slower, back)
+    res = R.run(sp)
+    code, out = run_cli("--score", str(sp))
+    c = dict(R.proposal(res))
+    check("end to end, base: a fresh synthetic run with one trip in added time meets every proposal condition, the "
+          "new one included (flagged trips, conditions not met, printed all met)",
+          (res["faults"]["flagged"], [k for k, v in c.items() if not v], "request met yes; all met" in out),
+          (1, [], True))
+    pick = defaultdict(list)
+    for e in res["events"]:
+        pick[(e["tag"], e["fast"])].append(e)
+
+    def mid(e, s):
+        return math.floor(5.0 * e["t5"]) + round(s * 5.0)  # fs 5, t0 0
+    mark = {"t1": [(mid(pick[("t1", 1)][0], 600), [""] * 5)],  # fast, 1 s missing, no surfacing seen: undetermined;
+            # its shared descent on t2 is scored, so the request still counts that chain
+            "t3": [(mid(pick[("t3", 0)][0], 200), [""] * 5), (mid(pick[("t3", 0)][1], 200), [""] * 5),  # slower, gap
+                   (mid(pick[("t3", 1)][0], 600), None)],  # fast, a jump: 2 s read 50 m too deep
+            "t4": [(mid(pick[("t4", 1)][0], 600), None)]}
+
+    def edit(marks):
+        def fn(vals):
+            vals = list(vals)
+            for i, v in marks:
+                vals[i:i + 10 if v is None else i + len(v)] = ([repr(float(x) + 50.0) for x in vals[i:i + 10]]
+                                                               if v is None else v)
+            return vals
+        return fn
+    e2e = edit_depth(sp, work / "synthetic-e2e-flagged", {Path(f"depth/{t}.csv"): edit(m) for t, m in mark.items()})
+    res = R.run(e2e)
+    outs = {m: run_cli(m, str(e2e))[1] for m in ("--inventory", "--score")}
+    c = dict(R.proposal(res))
+    flag = [[x for x in o.splitlines() if x.startswith("flagged trips")] for o in outs.values()]
+    check("end to end, 6 flagged trips written into the depth files (1 undetermined, 2 slower with a gap, 2 fast with a "
+          "jump, 1 in added time): frozen rule 14/14 against 0/12 HELD, every other condition met, with the flagged trips "
+          "counted against the rule 12/15 against 3/12 WEAKENED, so no proposal; inventory and score print the same "
+          "flagged line",
+          (len(res["undetermined"]), counts(res["events"])["fast"], counts(res["events"])["slower"], R.verdict(res["events"]),
+           [k for k, v in c.items() if not v], counts(R.against(res["events"], res["undetermined"]))["fast"],
+           counts(R.against(res["events"], res["undetermined"]))["slower"],
+           counts(R.against(res["events"], res["undetermined"]))["verdict"],
+           "not all met: no proposal" in outs["--score"], flag[0] == flag[1] and "6 of 27 trips" in flag[0][0]),
+          (1, "14/14", "0/12", "HELD", ["HELD with flagged trips counted against the rule"], "12/15", "3/12", "WEAKENED",
+           True, True))
+
+    # small sets: one tag, one trip (plain, flagged by a jump, undetermined by NaN lines); no crash in either run
+    tiny = work / "synthetic-tiny"
+    if tiny.exists():
+        shutil.rmtree(tiny)
+    shutil.copytree(syn, tiny)
+    rows = (syn / "tags.csv").read_text().splitlines(keepends=True)
+    (tiny / "tags.csv").write_text(rows[0] + "".join(x for x in rows[1:] if x.startswith("t4,")))
+    rows = (syn / "codas.csv").read_text().splitlines(keepends=True)
+    wear = [x for x in rows[1:] if x.startswith("t4,") and x.split(",")[2] == "1"]
+    (tiny / "codas.csv").write_text(rows[0] + "".join(x for x in rows[1:] if x.startswith("t4,") and x not in wear[1:]))
+    e = R.run(tiny)["events"][0]
+    i = mid(e, 600)
+    for label, vals, want in (("one trip", None, (1, 0, 0, "INSUFFICIENT", "FROZEN RULE, all trips: 1 trips")),
+                              ("one trip, flagged by a jump", "jump", (1, 0, 1, "INSUFFICIENT", "fast 0/1 away")),
+                              ("one trip, undetermined (1 s of NaN lines)", ["NaN"] * 5,
+                               (0, 1, 1, "INSUFFICIENT", "FROZEN RULE, all trips: 0 trips"))):
+        f = tiny if vals is None else edit_depth(tiny, work / "synthetic-tiny-edit", {Path("depth/t4.csv"): edit(
+            [(i, None if vals == "jump" else vals)])})
+        res = R.run(f)
+        outs = [run_cli(m, str(f)) for m in ("--inventory", "--score")]
+        check(f"small set, {label}: both runs exit 0 without a traceback; trips scored, undetermined, flagged, verdict, "
+              "printed", (all(cd == 0 and "Traceback" not in o for cd, o in outs), len(res["events"]),
+                          len(res["undetermined"]), res["faults"]["flagged"], R.verdict(res["events"]),
+                          want[4] in outs[1][1]), (True,) + want[:4] + (True,))
 
 
 def main():
@@ -735,7 +851,7 @@ def main():
     check("a tag named like an S06 v2 deployment is refused", (code != 0, "refused" in out), (True, True))
 
     amendment4(work, folders, syn)
-    amendment5(folders, syn)
+    amendment5(work, folders, syn)
 
     print(f"\n{f'ALL PASS ({CHECKS[0]} checks)' if not FAILS else f'{len(FAILS)} FAIL: ' + '; '.join(FAILS)}")
     sys.exit(1 if FAILS else 0)
