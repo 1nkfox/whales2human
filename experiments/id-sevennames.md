@@ -6,8 +6,12 @@
 right partition on every accepted two-row, two-name example. Giving
 the naming rule perfect groups on all 34 positives still produced
 13 false assignments in 68 tests with one true name removed.
-In a post hoc count, 12 of these 13 substitutions exchanged 5560
-and 5561. One replaced 5560 with 5703. Removing both true names
+On the group whose name was hidden, 12 of 13 errors substituted
+5560 for 5561 or vice versa. One substituted 5703 for 5560. This
+post hoc count follows each group separately. In component 304,
+hiding 5561 moved 5560 onto its group and assigned 5703 to the
+remaining group. Counting only the new name in each unordered pair
+therefore gives 11 of 13 substitutions between 5560 and 5561. Removing both true names
 instead produced zero assignments. A double removal alone would
 therefore miss the failure.
 
