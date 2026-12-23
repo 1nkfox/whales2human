@@ -36317,9 +36317,9 @@ their clocks and attribution without scoring the calls.
 
 ## The 2 ms push at ADEON
 
-[#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545) · [Plan](adeon-coupling-plan.md) · [Development output](adeon-coupling-dev.txt) · [Files and split](adeon-coupling-files.csv) · [Counts by date](adeon-coupling-supply.csv)
+[#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545) · [Result](adeon-coupling.md) · [Unscored plan](adeon-coupling-plan.md) · [Development output](adeon-coupling-dev.txt) · [Files and split](adeon-coupling-files.csv) · [Counts by date](adeon-coupling-supply.csv)
 
-**Development only. The held-out files are not scored yet, and nothing below touches them.** The commands read a list without held-out rows. With that list even `--split held` stops, because it finds no file.
+**Development only. The held-out files are reserved, and nothing below touches them.** The commands read a list without held-out rows. With that list even `--split held` stops, because it finds no file.
 
 Public data, no key. Run in **bash** on Linux or macOS from the root of a clone. `$D` is an empty folder outside it, without spaces in its path.
 
@@ -36327,7 +36327,7 @@ Public data, no key. Run in **bash** on Linux or macOS from the root of a clone.
 (
 set -euo pipefail
 python3 -m venv "$D/env"
-"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3 soundfile==0.13.1
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3 soundfile==0.13.1 numba==0.68.1
 export OPENBLAS_NUM_THREADS=1
 P="$D/env/bin/python -s -E experiments"; C="$D/clicks-dev"; L="$D/dev.csv"
 awk -F, 'NR == 1 || $4 == "dev"' experiments/adeon-coupling-files.csv > "$L"
@@ -36337,18 +36337,73 @@ $P/adeon_coupling.py --scan "$C" "$L" --procs 8
 $P/adeon_coupling.py --digest "$C" "$L"
 $P/adeon_coupling.py --supply "$C" "$L" --procs 8
 $P/adeon_coupling.py --moved "$C" "$L" --procs 8 --real --out "$D/real.npz"
-$P/adeon_coupling.py --moved "$C" "$L" --procs 8 --sizes 1 1.5 2 2.2 3 --out "$D/planted.npz"
+$P/adeon_coupling.py --moved "$C" "$L" --procs 8 --sizes 2 3 --out "$D/planted.npz"
 $P/adeon_coupling_score.py "$D/real.npz" "$D/planted.npz"
 $P/adeon_coupling_score.py "$D/real.npz" "$D/planted.npz" --power 1000 --design experiments/adeon-coupling-supply.csv
 $P/adeon_coupling_control.py "$C" "$L" --files-used 1000 --procs 8 --out "$D/control.npz"
 $P/adeon_coupling_control.py --report "$D/control.npz"
 $P/adeon_coupling_control.py "$C" "$L" --echoes --procs 8
+$P/adeon_coupling_lag.py --test "$C"
+for s in 41 42 43 44 45; do $P/adeon_coupling_lag.py "$C" "$D/never$s.npz" never --seed $s; done
+for r in 3 10; do $P/adeon_coupling_lag.py "$C" "$D/km$r.npz" hear:$r:1 --worlds $((r == 3 ? 12 : 8)) --sizes 0 2.064 3.752 --seed 52; done
+$P/adeon_coupling_lag.py --gate "$D/real.npz" "$D/never41.npz,$D/never42.npz,$D/never43.npz,$D/never44.npz,$D/never45.npz" "$D/km3.npz" "$D/km10.npz"
 )
 ```
 
 The scan streams 14.7 GB and the control another 16.7 GB. Only click tables and numbers stay on disk. A failed download stops the run. Start again and finished files are skipped.
 
 Expect 624 files, 1,896,685 clicks and SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93`. Compare this sum, not the `.npz` files, whose bytes differ between machines. The supply ends with `all: 624, 4769; 9209, 2284; 11767, 11738; 58.323, 58.238`. The score has 11,738 pair-minutes and a beat of −0.230 ms². The control has 7,239 pair-minutes of added files. Everything else is in the development output. Sums can differ in the last digits, because they are added in the order in which processes finish.
+Expect 624 files, 1,896,685 clicks and SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93`. Compare this sum, not the `.npz` files, whose bytes differ between machines. The supply ends with `all: 624, 4769; 9176, 2282; 11680, 11633; 58.100, 58.007`. The score has 11,633 pair-minutes and a beat of −0.318 ms². The control has 7,239 pair-minutes of added files. Everything else is in the development output. Sums can differ in the last digits, because they are added in the order in which processes finish.
+## Codas on ADEON
+
+[#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) · [Page](../theories/current/adeon-codas.md) · [Plan](adeon-codas-plan.md) · [Script](adeon_codas.py) · [Second program](adeon_codas_check.py) · Outputs: [development](adeon-codas-dev.txt), [held out](adeon-codas-held.txt)
+
+Public data only, no key. Python 3.12, NumPy 2.3.5, SciPy 1.16.3 and SoundFile 0.13.1. The scan streams 93 GB in all (31.5 GB for the held-out part) and keeps click tables and short clips. With eight processes the held-out scan took about five minutes near the bucket. `$D` is an empty folder outside the checkout.
+
+**The held-out outcome is already published. This block repeats it and is not a new test.** 675 of its 1,338 files (22 December 2026) lie in encounters that our plan [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545) holds out for another question. Anyone who will work on that plan should not run it. The development block below shows that the program works.
+
+```sh
+python3 -s -E experiments/adeon_codas.py "$D" --test
+python3 -s -E experiments/adeon_codas.py "$D" --frame
+python3 -s -E experiments/adeon_codas.py "$D" --scan held --procs 8
+python3 -s -E experiments/adeon_codas.py "$D" --report held --procs 8 --out "$D"
+python3 -s -E experiments/adeon_codas_check.py "$D"
+```
+
+**Corrected after review on 22 December 2026.** Expect 43 runs, 9 backwards and p = 0.1641 for BLE in 52 encounters, then 49, 11 and p = 0.141 from the second program. The report also prints the set with the shared encounters: 57, 10 and p = 0.0269. The first score (58, 10, p = 0.0244) is kept at the end of [the output](adeon-codas-held.txt). To repeat it, use the script and the hours of commit `44ec5c2da`. The plan is unchanged since that commit. Its split counts 1,026 files for Blake Escarpment, of which 228 are now `shared`: their encounter also has a development date, so they are not scored. `--test` checks that no encounter of the published split has both kinds of dates.
+
+`--frame` rebuilds [adeon-codas-hours.csv](adeon-codas-hours.csv) and [adeon-codas-files.csv](adeon-codas-files.csv), the names, sizes and MD5 sums of the 3,705 files we opened. The report stops if the list differs, and the scan checks each file against its MD5. For the development weeks run:
+
+```sh
+python3 -s -E experiments/adeon_codas.py "$D" --scan dev --procs 8
+python3 -s -E experiments/adeon_codas.py "$D" --report dev --procs 8 --out "$D"
+```
+
+Expect the numbers of [this output](adeon-codas-dev.txt) and [these runs](adeon-codas-dev.csv). Since the review the program also prints the split in each row and the p value without the largest encounter. `--plant` hides codas in development files, and `--power` runs the simulations.
+
+**A partial scan is refused.** If a download fails, `--scan` says how many files are missing and ends with an error. Run it again and it fetches only those. Both reports, the second program and `find.py` stop unless every listed file has a click table made from the recording with the listed MD5. Tables from before 22 December 2026 do not carry the MD5 and are fetched again. `--test` breaks a download on purpose and checks the refusal, without network.
+
+[adeon-codas-held.csv](adeon-codas-held.csv) and [adeon-codas-dev.csv](adeon-codas-dev.csv) list every run: file, start in seconds, clicks, azimuth and elevation in the recorder's own frame, level over the noise, delay if it is an echo, gaps and, in the held-out list, whether the encounter is scored (`held`) or `shared`. Rows from VAC and JAX are mostly false alarms. [adeon-codas-look.csv](adeon-codas-look.csv) holds the verdicts by eye, one manual step.
+
+**Directions in the recordings of 2017 to 2018**, about 1 GB, a few minutes with three processes:
+
+```sh
+python3 -s -E experiments/adeon_early_directions.py "$D" --run
+python3 -s -E experiments/adeon_early_directions.py "$D" --report
+python3 -s -E experiments/adeon_early_directions.py "$D" --rule
+```
+
+`--report` stops unless all 24 start times are there. Expect [this output](adeon-early-directions.txt). `--choose` draws the files again and rewrites [adeon-early-files.csv](adeon-early-files.csv), names, sizes and MD5 sums. Use a new empty folder. No codas are searched for in these recordings.
+
+**Runs against known coda types** (post hoc, [method](adeon-run-types/method.md)). `$S01`, `$S02` and `$S28V` are `DominicaCodas.csv`, `pacific_coda_data.csv` and `rsos211737_si_002.xlsx`, linked in [SOURCES.md](../SOURCES.md#s28v-caribbean-repertoires). The programs check their SHA-256 sums, except the short recount.
+
+```sh
+python3 -s -E experiments/adeon-run-types/score.py "$S01" "$S02" "$S28V" "$D"
+python3 -s -E experiments/adeon-run-types/check.py "$S01"
+python3 -s -E experiments/adeon-run-types/find.py "$D" "$S28V" "$D"
+```
+
+Expect [score.txt](adeon-run-types/score.txt) and [check.txt](adeon-run-types/check.txt), in seconds: 0.46 and 0.54 for the held-out runs at Blake Escarpment. The first command also writes [runs.csv](adeon-run-types/runs.csv). `find.py` needs the click tables of both scans (`--scan dev`, `--scan held`). It opens only the 1,257 files in [files.txt](adeon-run-types/files.txt), takes about a minute with three processes, and rebuilds [finds.csv](adeon-run-types/finds.csv) and [planted.csv](adeon-run-types/planted.csv) exactly. The rows marked `real` in planted.csv are derived from S28V (Vachon et al., CC BY 4.0).
 
 ## ADEON single-hydrophone click attribution
 

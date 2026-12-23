@@ -17,8 +17,8 @@ seven sums that are added over whales, files and encounters:
         log of the weighted mean likelihood over all minutes of the pair.
   4     the same, starting from the lags that whales within 3 km would have at that angle (table PRIOR, from the simulation below)
   5     the largest z over the lags, times the root of the information
-  6     as 2, at the true mean lag of the minute (only for planted pushes; a ceiling)
-THE COMPARISON: slides(turned A) gives A's clicks 5, 10, ... 60 s earlier and later. Every file draws one of these 24 or the real
+  6     as 2, at the true mean lag of the minute (only for planted pushes)
+THE COMPARISON: slide(turned A, s) for s in SLIDES gives A's clicks 5, 10, ... 60 s earlier and later. Every file draws one of these 24 or the real
 moment itself. For the other direction of a pair the slide has the other sign. In every alignment that the sound did not make, the
 weaker of two clicks of A and B within 8 ms is deleted first, as the detector does. Real pairs have lost it already.
 """
@@ -27,6 +27,7 @@ import argparse
 import copy
 import csv
 import functools
+import itertools
 import multiprocessing
 import sys
 from collections import defaultdict
@@ -94,8 +95,15 @@ def echo(x, y, slopes):
             break
     if not maybe:
         return False
-    for slope in slopes:
-        q, hi = np.sort(lag[:n] - slope * at[:n]), 0
+    z, fine = np.empty(n), np.zeros(2601, np.int64)
+    for slope in slopes:  # two neighbouring cells of 5 ms hold every window: most drifts need no sorting
+        fine[:] = 0
+        for i in range(n):
+            z[i] = lag[i] - slope * at[i]
+            fine[int((z[i] + 6.5) / 0.005)] += 1
+        if (fine[1:] + fine[:-1]).max() + 1e-9 < need:
+            continue
+        q, hi = np.sort(z), 0
         for i in range(n):
             while hi < n and q[hi] <= q[i] + 0.005:
                 hi += 1
@@ -290,7 +298,8 @@ def turn(A, by, bins):
     k = A.t < bins * bp.BIN
     t = (A.t[k] + by * bp.BIN) % (bins * bp.BIN)
     o = np.argsort(t)
-    o = o[np.append(True, np.diff(t[o]) > bp.REPEAT)]
+    if len(o):  # none if all its clicks lie in the last, unfinished bin
+        o = o[np.append(True, np.diff(t[o]) > bp.REPEAT)]
     if len(o) < bp.LEAST:
         return None
     way = {(b + by) % bins: v for b, v in A.way.items() if b < bins}
@@ -517,7 +526,7 @@ def layouts(rows):
     r = rows[np.lexsort((rows[:, 3], rows[:, 0], rows[:, 1], rows[:, 2]))].astype(float)
     cut = np.flatnonzero(np.r_[True, (r[1:, :3] != r[:-1, :3]).any(1), True])
     out = {}
-    for s, e in zip(cut, cut[1:]):
+    for s, e in itertools.pairwise(cut):
         q = r[s:e]
         m, x = q[:, 3], q[:, 4:]
         t, w = x[(m > 0) & (m < 100)], np.concatenate([x[:1], x[m > 100]])
@@ -583,6 +592,13 @@ def gate(a):
             print(f"{title}, {len(worlds)} layouts, {kind}")
             for i, null in enumerate(NULLS):
                 print(f"  {null:26s} " + "  ".join(f"{ps[:, 0, i, c].mean():.3f}/{ps[:, :, i, c].all(1).mean():.3f}" for c in range(6)), flush=True)
+        if title == "never met":
+            continue
+        one = []
+        for w in worlds:  # every file in the same layout of the whales
+            drawn = [[(*w[f], e) for f, e in sets("held-out size", t) if f in w] for t in range(200)]
+            one.append(np.mean([p_values(items, rng)[0][2, 2] <= 0.05 for items in drawn if items]))
+        print("  search with slides, single layouts: " + " ".join(f"{q:.2f}" for q in sorted(one)), flush=True)
 
 
 def test(folder):

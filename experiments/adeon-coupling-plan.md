@@ -1,13 +1,10 @@
-# Plan · Does the 2 ms push between foraging whales exist off the south-eastern United States?
+# Unscored plan · Does the 2 ms push between foraging whales exist off the south-eastern United States?
 
-@yesetsissenov with Claude Code (Opus 5.6) · parent: [T-1171](../theories/current/side-by-side.md) · 22 December 2026, revised the same day after review · **no two whales were compared at the same time in any held-out recording, before or after the revision**
+@yesetsissenov with Claude Code (Opus 5.6) · parent: [T-1171](../theories/current/side-by-side.md) · 22 December 2026, revised the same day after review, closed on 23 December
 
-> **Not to be scored in this form.** Two faults were found on development, before any held-out pair was compared.
+> **This plan is not scored. What came of it is a method result: [what one bottom recorder can and cannot show](adeon-coupling.md).**
 >
-> 1. **The test cannot see a push made at the whale.** B answers the click of A that B hears. The recorder sees another one beside it, often one to three clicks away. In a simulation of whales within 3 km of the recorder, a 2.2 ms push then gives p ≤ 0.05 in about 20 to 27% of data sets. Our planted pushes had left this out.
-> 2. **The comparison is too lenient.** Without any push, p ≤ 0.05 comes up in about 8% of data sets instead of 5%.
->
-> On development, a score that searches the travel time and a comparison with slides of 5 to 60 s [repair most of both](#a-score-that-allows-for-the-travel-time-development-only): 2.2 ms made at the whale within 3 km is then seen in 0.73 of data sets, but in only 0.31 if the whales are up to 10 km away. Whether that is worth the held-out pairs is not decided. They stay unopened. A new score would need a new public version of this plan.
+> We computed no beat of two whales at the same moment in any held-out file. The 549 held-out files stay reserved. They are not unseen: we counted pair-minutes in them, [#1255](https://github.com/DenisSergeevitch/whales2human/pull/1255) scored 73 of them, and [#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) searched them for codas. The text below is the record of the rules as they stood, with what we found on the way. Its readings, limits and secondary results were never used.
 
 ## Question
 
@@ -57,7 +54,7 @@ ADEON raw recordings of the sites BLE and SAV, 2018 to 2020 ([SADEON](../SOURCES
 | **Held out** | **549** | **54** | **30 (15)** | 5,677 | 1,545 | **5,599** | **27.9** |
 | First plan, held out | 1,029 | 119 | | 10,551 | 2,854 | 9,534 | 48.0 |
 
-[Every date](adeon-coupling-supply.csv). T-1171 had 2,189 pair-minutes. The counts were made with the first echo rule. The wider rule should take off about 0.2%, and the held-out files are counted again only when they are opened. **Few encounters carry the result.** The one from 3 July 2020 holds 28% of the information and the largest five hold 86%. For held-out files we computed only these counts and, for the first plan, pairs that are minutes apart. `--digest` gives SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93` for the development clicks and `85386441049f557e82e48651598b097996aa43c39fef874563e0211a06623d65` for the 1,029 files of the first held-out set (`--split held shared near`).
+[Every date](adeon-coupling-supply.csv). T-1171 had 2,189 pair-minutes. The counts were made with the first echo rule. The wider rule should take off about 0.2%, and the held-out files were not counted again. **Few encounters carry the result.** The one from 3 July 2020 holds 28% of the information and the largest five hold 86%. For held-out files we computed only these counts and, for the first plan, pairs that are minutes apart. `--digest` gives SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93` for the development clicks and `85386441049f557e82e48651598b097996aa43c39fef874563e0211a06623d65` for the 1,029 files of the first held-out set (`--split held shared near`).
 
 ## Method
 
@@ -89,7 +86,7 @@ ADEON raw recordings of the sites BLE and SAV, 2018 to 2020 ([SADEON](../SOURCES
 
 **The score is run only if both held-out tables were made from 549 of 549 files.** If a file cannot be read, nothing is scored until the cause is public. A score from an incomplete folder would be a first look. The programs refuse a missing file, a held-out table that was not made from the audio with the listed MD5, and any score of held-out pairs without `--open-held-out`.
 
-The three result pages, with every sentence for every reading, were written before the score. SHA-256 of the wording: `a27ea6e3d8fd8fe25c077ab997a91719ef62dfc0a0e1d34ece82715ace42c7a6`, and of the program that fills it from the scorer's output: `b3e51d1a0e7d9144e17e20bc78cf4282901812d8b388a0c526d12a9ea5faeee1`. They fit the form before the limit for "not found" went from 2.2 to 2.0 ms and are not to be used. New ones are frozen before any score.
+Result pages written in advance fit an earlier form of this plan and are not used.
 
 ## Why this is not scored yet
 
@@ -132,22 +129,10 @@ The two values: B hears only the clicks of A that the recorder found, or also th
 
 **How it was chosen.** Six scores and three comparisons were tried on half of the development encounters, under rules written first. The rules were changed three times, each time before the next look: fresh worlds in place of a few fixed ones, the halves pinned to the first list, and a stricter limit after none had passed at 0.05. This score with slides was chosen and held on the other half (0.027 at a limit of 0.01). Then a fault of ours was found: worlds were drawn twice on one side only, which had raised all these shares. With it corrected the same score and comparison pass at 0.05 on both halves (0.062 and 0.037). **This last step came after both halves had been read, so it is not a confirmation.**
 
-Share of data sets of the held-out size, p ≤ 0.05 / and also without any one encounter. Pushes are made at the whale and shrunk for what the sound hides:
+The table of false alarms and power, with the losers, is on the [result page](adeon-coupling.md#the-best-score-we-found).
 
-| | never met | 2.2 ms, within 3 km | 4 ms, within 3 km | 2.2 ms, within 10 km | 4 ms, within 10 km |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| First plan's beat, turned pairs | 0.08 / 0.02 | 0.38 / 0.19 | 0.84 / 0.63 | 0.31 / 0.12 | 0.45 / 0.25 |
-| First plan's beat, slides | 0.06 / 0.01 | 0.37 / 0.16 | 0.82 / 0.62 | 0.34 / 0.13 | 0.46 / 0.20 |
-| Search, turned pairs | 0.13 / 0.04 | 0.79 / 0.58 | 1.00 / 0.99 | 0.50 / 0.29 | 0.92 / 0.78 |
-| **Search, slides** | **0.07 / 0.02** | **0.73 / 0.48** | **1.00 / 0.97** | **0.31 / 0.11** | **0.84 / 0.64** |
-| Search with lags guessed from the angle, slides | 0.06 / 0.02 | 0.81 / 0.58 | 1.00 / 0.98 | 0.36 / 0.12 | 0.81 / 0.59 |
-| True lag known, slides (a ceiling) | 0.04 / 0.01 | 0.86 / 0.65 | 1.00 / 1.00 | 0.37 / 0.13 | 0.93 / 0.77 |
-
-- **The figures come from new layouts.** Between single layouts of whales the power at 2.2 ms ran from 0.41 to 0.95. So 12 new ones within 3 km (0.52 to 0.90) and 8 within 10 km (0.15 to 0.60) were made after the choice, and the table uses only these.
-- **Our bar was 0.80 at 2.2 ms**, the share the first plan asked for. The search stays below it within 3 km and far below beyond. The search with guessed lags reaches it, but its guess comes from the same simulation that made the pushes. The largest value over all lags fails outright: 0.72 of never-met sets.
-- **We do not know the distances.** Whales placed by their surface echo (42% of pair-minutes) lie at a median of 2.7 km, one in ten beyond 4.8 km. Only 181 of 11,738 development pair-minutes have both whales within 1 km, with 0.5% of the information, so a test of near whales alone is not possible.
 - **The first plan's beat does better here than above.** Here B always hears every whale of the file, clicks the recorder missed are filled in, and only the 112 files with 95% of the information are used. The two simulations were not reconciled.
-- **Not yet tested with this score:** whales that pause together, like pace, planted echoes, and pushes from one whale only.
+- What stayed open is [listed there too](adeon-coupling.md#open).
 
 ## Is the recorder good enough?
 
@@ -165,9 +150,9 @@ All on development files. [Outputs](adeon-coupling-dev.txt). The sound controls 
 
 ## Development result
 
-**Development has been looked at more than once and proves nothing.** The first program gave −0.23 against −0.90 ± 0.78 ms², p = 0.20. That comparison lacked most short files. @DEV@
+**Development has been looked at more than once and proves nothing.** The first program gave −0.23 against −0.90 ± 0.78 ms², p = 0.20. That comparison lacked most short files. The present program: −0.32 against −0.61 ± 0.67 ms² for turned pairs, p = 0.33, 11,633 pair-minutes.
 
-The spread limit of 8 ms and the cap of 6 roots were picked on development from six limits and two caps, by the power of planted pushes. The committed scorer was run on real development pairs twice, once in each version.
+The spread limit of 8 ms and the cap of 6 roots were picked on development from six limits and two caps, by the power of planted pushes. The scorer was run on real development pairs once in each version of the program.
 
 **Second program.** Another agent of the same model wrote its own from the text of the first plan. It found the missing short files. It also found four places where the text left a choice: the width of the echo window and the order of the tracks, the running direction, the order of the two limits, and the step of the turns. They are now settled above as the first program has them. With these it gives 9,209 whale-minutes (the same), 11,734 pair-minutes (11,738) and a beat of −0.18 ms² (−0.23). The same comparison is made on the held-out clicks. If the pair-minutes differ by more than 0.1% or the beats by more than 0.1 ms², no page is written until the cause is public.
 
@@ -186,7 +171,7 @@ The second BLE recorder drops out: all dates that both recorders heard are now `
 
 ## Known limits
 
-- **Whales that pause together** look like a push, and like pace does not help. In worlds where both whales fall silent for 1 to 3 s twice a minute, p ≤ 0.05 came up in 23%. Development has some of this: silences of 1 to 3 s overlap in two whales 1.49 times a pair-minute at the same moment and 0.94 times after turning (excess 0.51 to 0.59, 95% by dates). So the excess is about a quarter of the rate in those worlds. We have no guard yet. A masking noise or missed clicks would do this too.
+- **Whales that pause together** look like a push, and like pace does not help. In worlds where both whales fall silent for 1 to 3 s twice a minute, p ≤ 0.05 came up in 23%. Development has some of this: silences of 1 to 3 s overlap in two whales 1.49 times a pair-minute at the same moment and 0.94 times after turning (excess 0.51 to 0.59, 95% by dates). So the excess is about a quarter of the rate in those worlds. We have no guard yet. A later repeat with other worlds did not show this ([open](adeon-coupling.md#open)). A masking noise or missed clicks would do this too.
 - **Whales whose pace swings together** would look like a push. Planted swings of 15% shared by all whales gave p ≤ 0.05 and "found" in 10 to 16% of worlds. The like-pace check brings slow shared drift from 13% to 3%, so its limit is now 0.05 (was 0.10). Development shows no shared swings: 10 s changes of pace correlate by −0.002 at the same moment and by +0.001 ± 0.005 in turned pairs.
 - **Whales from neighbouring files that look coupled**, [above](#why-this-is-not-scored-yet). A "found" is a lead until it repeats on other encounters.
 - One of the four secondary settings of the limits gives p ≤ 0.033 without any push in 3% of data sets, and in 8% of those whose main p is near 0.2.
@@ -203,24 +188,4 @@ The second BLE recorder drops out: all dates that both recorders heard are now `
 
 **To repeat the development part, use the [replay guide](README.md#the-2-ms-push-at-adeon).** Nothing in it touches held-out files.
 
-**Held out. Not a replay: once, by us, after this plan is public and declared ready.** Bash, Python 3.12, NumPy 2.3.5, SciPy 1.16.3, SoundFile 0.13.1. `$HELD` and `$OTHER` are empty folders outside the checkout. Each step stops the next one if it fails.
-
-```sh
-set -euo pipefail
-P="python3 -s -E experiments"; L=experiments/adeon-coupling-files.csv
-$P/adeon_coupling.py --scan "$HELD" $L --split held --procs 8
-$P/adeon_coupling.py --digest "$HELD" $L --split held
-$P/adeon_coupling.py --moved "$HELD" $L --split held --procs 8 --sizes 2.0 --out planted-held.npz
-$P/adeon_coupling.py --moved "$HELD" $L --split held --procs 8 --real --open-held-out --out real-held.npz
-$P/adeon_coupling_score.py real-held.npz planted-held.npz --open-held-out
-# secondary, without a reading
-$P/adeon_coupling.py --moved "$HELD" $L --split held --procs 8 --real --open-held-out --echo 0.15 --out echo15.npz
-$P/adeon_coupling_score.py echo15.npz --open-held-out
-for a in 20 30 8 "8 15"; do
-  $P/adeon_coupling.py --moved "$HELD" $L --split held --procs 8 --real --open-held-out --apart $a --out "apart $a.npz"
-  $P/adeon_coupling_score.py "apart $a.npz" --open-held-out
-done
-$P/adeon_coupling.py --scan "$OTHER" $L --split held --procs 8 --detector second
-$P/adeon_coupling.py --moved "$OTHER" $L --split held --procs 8 --real --open-held-out --out other.npz
-$P/adeon_coupling_score.py other.npz --open-held-out
-```
+The commands for held-out files are taken out, because no score is planned. They are in the history of this file.
