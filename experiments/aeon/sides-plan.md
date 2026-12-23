@@ -59,3 +59,28 @@ Written on 2026-12-23 after the whales were formed and before any pace or pair w
 | AEON1-NEC AMAR370, 2024-2025 | **0%, the fit fails** | | |
 
 **AMAR370 is left out**, as the rule says. We do not repair its array now, although that may be possible. Its year stays unread and can serve a later test. The verdict comes from the other two, and nearly all of it from the Northeast Channel in 2022.
+
+## Outcome
+
+Scored once on 2026-12-23 at 08:23 UTC, 368 pairs of 2022 and 2023, 13 of them at the second site ([output](sides.txt)).
+
+| Rule | Result | |
+| --- | --- | --- |
+| 1. Near minus far | +0.26 (**-0.01** to 0.55) | **not confirmed**. The far pairs alone do not lie above 0 either (+0.15, -0.12 to 0.41), so the question stays open |
+| 2. The shared pace again | +0.41 (0.23 to 0.59), 0.05% of draws as high | **held** |
+
+## The last recorder
+
+Written on 2026-12-23 after that score, before any pace or drift of AMAR370 was read.
+
+**The array.** The fit failed because all whales there were near the horizon. Their clicks fill a ring and not a ball, and the ellipsoid stays open at the top. [`flat.py`](flat.py) lays an ellipse through the ring, which is enough for bearings. On the three recorders already scored it finds nearly the same whales, and after one common turn their bearings agree within 0.3, 0.7 and 0.3 degrees (middle; 95% within 1.6, 2.9 and 1.5). At AMAR370 91% of the loud clicks now fit, 1,436 whales in 994 recordings, 334 with two or more. We decided on this repair after we saw that rule 1 had just missed, so AMAR370 is judged **alone** and is not added to the first score to push it over the line.
+
+**Supply**, counted without a score: 97 near pairs in 16 weeks and 82 far pairs in 12 weeks. If the true difference is +0.26, the test passes in about half of all cases. This is the last unread year of the Northeast Channel that we know of, so there will be no third try.
+
+**Rules**, for AMAR370 alone, the measures unchanged:
+
+1. **The side matters** if near minus far lies above 0 with its whole 95% interval.
+2. **The shared pace** if the near pairs alone lie above 0 and at most 2.5% of the draws with whales of other days score as high.
+3. **The shared course** by rule 1 of [the first plan](plan.md). It gave +0.01 (-0.14 to 0.24) in 2023 and +0.16 (-0.01 to 0.36) in 2022, not confirmed twice.
+
+All three years together are reported without a vote.
