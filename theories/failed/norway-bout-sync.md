@@ -6,7 +6,7 @@
 
 ## What the comparison asked
 
-T-339 ([#339](buzz-copy.md)) compared another tag's next-minute buzz flag and could not establish who led. T-373 ([#373](../current/dive-phase.md)) tested whether another whale's dive-cycle phase improved the next cycle-length forecast and was inconclusive. Here the outcome was symmetric onset-interval overlap, not a sound or a directional response.
+T-339 ([#339](buzz-copy.md)) compared another tag's next-minute buzz flag and could not establish who led. T-373 ([#373](../current/dive-phase.md)) tested whether another whale's dive-cycle phase improved the next cycle-length forecast and was inconclusive. The question also differs from the buzz lead-lag test in [#1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) and dive-cycle phase test in [#1957](https://github.com/DenisSergeevitch/whales2human/pull/1957). Here the outcome was symmetric onset-interval overlap, not a sound or a directional response.
 
 Use minute `depth_first` records to mark a dive onset when a finite sample below 20 m is followed by a sample at or above 20 m and ten consecutive deep samples in all. Each onset is bracketed by the last shallow and first deep sample; no point time is interpolated. Compare one-to-one positive-duration interval overlaps against 100,000 seeded rotations of one tag's state sequence within each continuous common-baseline block. Give each deployment date equal weight. In 2005, average the three pair scores as one group: the three records share one date and are not three independent encounters.
 
