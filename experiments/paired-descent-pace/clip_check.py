@@ -227,13 +227,14 @@ def check_stereo(root, march):
         if rel.startswith("S19A/"):
             with (root / rel).open(encoding="utf-8-sig") as handle:
                 rows = [r for r in csv.DictReader(handle) if r["Tag"] == "sw061b"]
-    assert len(rows) == 218
+    assert len(rows) == 1270
+    print("S19A positions beyond ICI40", sum(max(int(r["nClicks"]) - 41, 0) for r in rows))
 
     def times(row):
-        return 0.5 + np.cumsum([0.0] + [float(row[f"ICI{k}"]) for k in range(1, int(row["nClicks"]))])
+        return 0.5 + np.cumsum([0.0] + [float(row[f"ICI{k}"]) for k in range(1, min(41, int(row["nClicks"])))])
 
     all_clicks = np.concatenate([float(r["TsTo"]) - 0.5 + times(r) for r in rows])
-    for num, line in sequence_map(root / "S07", rows):
+    for num, line in sequence_map(root / "S07", rows[:218]):
         if line is None:
             print("unplaced", num)
             continue
