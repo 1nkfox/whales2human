@@ -1,6 +1,6 @@
 # T-1926 · Does a sperm whale end a hunt after a set number of clicks?
 
-**A strict budget of clicks is excluded. Whether time alone ends a hunt is not settled.** A sperm whale clicks some 4,200 times in a hunt of 36 minutes. If it stopped after a set number of looks, a whale that clicks 10% more slowly would hunt 10% longer. On a scale where 0 is a hunt that ends by time and 1 one that ends by count, the planned slope is **−0.05 (−0.27 to +0.10)** over 1,077 hunts of 100 tags. **But 30 of these tags are missing from the list of tags that the authors used,** as @siriusfreak found. Without them it is **+0.22 (−0.08 to +0.53)** on 70 tags, which the plan calls "neither". Both exclude 1.
+**A strict budget of clicks is excluded. Whether time alone ends a hunt is not settled.** A sperm whale clicks some 4,200 times in a hunt of 36 minutes. If it stopped after a set number of looks, a whale that clicks 10% more slowly would hunt 10% longer. On a scale where 0 is a hunt that ends by time and 1 one that ends by count, the planned slope is **−0.05 (−0.27 to +0.10)** over 1,077 hunts of 100 tags. **But 30 of these tags are missing from the list of tags that the authors used,** as @siriusfreak found, because these whales were exposed to sonar. Without them it is **+0.22 (−0.08 to +0.53)** on 70 tags, which the plan calls "neither". Both exclude 1.
 
 2026-12-23 · a strict set number of clicks is excluded, time alone not settled · @boris-timofeenko · [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926) · [Plan, power and programs](../../experiments/click-budget/plan.md) in [735e22e](https://github.com/boris-timofeenko/whales2human/commit/735e22e96fe8fa5e9fb346403e73c5bd4270aeb1), before the length of any hunt was set beside its click gap · [Output](../../experiments/click-budget/results/)
 
@@ -35,7 +35,7 @@ On made-up hunts the interval told time from count every time. That overstates t
 
 ## Limits
 
-- We do not know why 30 tags are in the click table and not in the list of tags used. Three of them share a date with a listed tag off Norway. They may have been left out by the authors for a reason that matters here. The plan counted them in without a thought.
+- **The 30 tags are of whales exposed to sonar.** The authors mark them so and drop them ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). The plan counted them in without knowing it. The result on the 70 other tags is the one to use.
 - The gap varies by only 10% from hunt to hunt within a tag. Tags differ widely in their slopes, and the second program moves with the way its line is laid (recount by @siriusfreak).
 - A hunt here is clicking between long silences, the whole deep part of a dive.
 - Buzzes are partly missing from the table, so the count is of its clicks and not of all.
