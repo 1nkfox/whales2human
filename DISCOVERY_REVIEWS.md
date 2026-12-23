@@ -3,6 +3,7 @@
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, a side of its own for each tag as an exploratory lead. No call between whales involved.*
+
 *Reviewed 2026-12-23 in [#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838). No discovery changed and the progress bar is unchanged. [Hunting whales roll over by the left side](theories/current/left-roll.md): planned test passed on 18 whales of one island. Movement, no call involved.*
 
 *Reviewed 2026-12-23 in [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845). No discovery changed and the progress bar is unchanged. [The corkscrew of diving sperm whales](theories/failed/corkscrew.md): the planned prediction failed.*

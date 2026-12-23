@@ -839,6 +839,7 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1784 · Which way sleeping whales face](sleepers-face/README.md)
 
 [T-1850 · The side of rolling killer whales](orca-side/README.md)
+
 [T-1838 · Hunting whales roll over by the left side](right-handed/README.md)
 
 [T-1845 · The corkscrew of diving sperm whales](corkscrew/README.md)
