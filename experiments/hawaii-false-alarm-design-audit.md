@@ -24,4 +24,4 @@ python -I experiments/hawaii_false_alarm_design_audit.py
 python -I experiments/hawaii_false_alarm_design_check.py
 ```
 
-The audit and independent checker verify the pinned SHA-256 values, recount the frame and sample, and enforce the cap. The independent calculation is a separate standard-library recount of raw CSV fields. No new source rows or audio are included. Next decisive test: recover the original draw manifest and inclusion probabilities; if unavailable, draw a documented probability sample from the 616 candidates with independent human adjudicators. Neither is available in this audit.
+The audit script verifies the pinned SHA-256 values. The independent checker recalculates the frame and judged-sample totals directly from the CSV fields and checks the per-place cap. No new source rows or audio are included. Next decisive test: recover the original draw manifest and inclusion probabilities; if unavailable, draw a documented probability sample from the 616 candidates with independent human adjudicators. Neither is available in this audit.
