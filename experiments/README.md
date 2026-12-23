@@ -45,7 +45,7 @@ prints every source row and decoy set.
 
 ## Hawaii planted-coda crowding audit
 
-[T-1539 · Result](../theories/failed/hawaii-crowding.md) · [Plan](hawaii-crowding-plan.md) · Uses the released aggregate control table only; no audio or source rows are needed.
+[T-1539 · Result](../theories/current/hawaii-crowding.md) · [Plan](hawaii-crowding-plan.md) · Uses the released aggregate control table only; no audio or source rows are needed.
 
 ```sh
 python -I experiments/hawaii_crowding.py --self-test
