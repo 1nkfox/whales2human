@@ -1,4 +1,4 @@
-$ python3 -I experiments/unanswered_turn.py "$D/S01/retag.csv" "$D/S06"
+$ python3 -I experiments/unanswered_turn.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
 (first run of the committed scorer stopped on a tag-ID bug before any outcome: S19A writes
 sw119a, prh files are sw14_119a. Fixed in the mapping only; the run below is the first scored run.)
 

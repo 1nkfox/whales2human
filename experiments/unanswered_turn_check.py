@@ -220,6 +220,8 @@ def boot(r, reps, seed, cols=None, report=False):
 def main():
     df = codas(sys.argv[1])
     s06 = sys.argv[2]
+    print("(The RECOUNT lines repeat the frozen rule with separate code. POST HOC 1-6 were added after the\n"
+          "primary result was seen.)\n")
     tally = {}
     r = moments(df, s06, tally=tally)
     print("RECOUNT eligibility:", tally)
@@ -267,7 +269,8 @@ def main():
         print(f"  {date} sw{x}: {cx.min():.0f}-{cx.max():.0f}  sw{y} (shifted): {cy.min() - off:.0f}-{cy.max() - off:.0f}")
 
     print("\nPOST HOC 3: covariate ranges by date (held-out blow-up check)")
-    print(r.groupby("date")[["dd", "dB", "dA", "s", "c", "aB"]].agg(["min", "max"]).round(2).to_string())
+    tab = r.groupby("date")[["dd", "dB", "dA", "s", "c", "aB"]].agg(["min", "max"]).round(2).to_string()
+    print("\n".join(line.rstrip() for line in tab.splitlines()))
 
     print("\nPOST HOC 4: cue vs outcome without any rival, by episode (raw mean deg)")
     for (d, e), sub in r.groupby(["date", "ep"]):
@@ -296,6 +299,8 @@ def main():
               f"{sub[sub.cue == 1].out.mean():.1f} vs answered {sub[sub.cue == 0].out.mean():.1f}")
 
     # ---- Added after the pre-publication review (all POST HOC) ----
+    print("\n(Sections 0 and 7-12 below were added after the pre-publication review. POST HOC 13 is in\n"
+          "unanswered_turn_latency.py, added after the independent review.)")
     print("\nPOST HOC 0: bootstrap failures of the primary recount (seed 7)")
     boot(r, 2000, 7, report=True)
 
