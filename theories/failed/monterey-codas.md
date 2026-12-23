@@ -4,7 +4,7 @@ T-1568 · @crimeacs · [#1568](https://github.com/DenisSergeevitch/whales2human/
 
 **Exploratory. No excess over gap-shuffled controls in `4–49` click minutes; busy (`50–399` click) minutes are untested by the share rule and remain open.** New codas matter most to this project when a second whale can be followed. Before anyone spends time on the MBARI Monterey archive, we asked whether short samples from it hold coda-like patterns above chance.
 
-We took one 60-second sample every four hours from the `256 kHz` MARS hydrophone (`2015–2026`, `22,753` samples; `monterey_clicks.parquet`, SHA-256 `39123726b970f16a6cb0d4277a1bcb9cbe5877a5049b38af2a1a85faf94a6f12`). Software (`mars-clicks-1`: `2–20 kHz` bandpass, `1 ms` peaks; raw click-picking script `mars_scan.py` is not yet committed here) picked click times. A minute is flagged by:
+We took one 60-second sample every four hours from the `256 kHz` MARS hydrophone (`2015–2026`, `22,753` samples; `monterey_clicks.parquet`, SHA-256 `39123726b970f16a6cb0d4277a1bcb9cbe5877a5049b38af2a1a85faf94a6f12`). [mars_scan.py](../../experiments/monterey-codas/mars_scan.py) picked click times from the raw public MBARI WAVs: for each `(date, 4-hour UTC slot)` it takes the first WAV file and fetches `60 s` starting at `at = 60 s`; applies a 4th-order zero-phase Butterworth bandpass (`2–20 kHz`, `sosfiltfilt`) with a `1 ms` max-envelope; detects clicks via `scipy.signal.find_peaks` at `height = 8 × median(env)` and `distance = 40 ms` (storing up to the first `400` click times); and separately counts `38 kHz` echosounder pings via a `36–40 kHz` 4th-order Butterworth `1 ms` envelope at `height = 20 × median(env)` and `distance = 300 ms`. A minute is flagged by:
 - **Share rule:** at least two isolated groups (`4–20` clicks, internal gaps `<= 0.6 s`, `> 0.6 s` clear margins, median ICI `0.03–0.4 s`) hold at least `60%` of the minute's clicks.
 - **Rhythm rule:** at least two such groups match a held-out [Dominica](../../SOURCES.md#s01-dominica-dialogues) (`S01`) coda rhythm (same click count, duration `0.15–3.0 s`, every normalized gap within `15%`).
 
@@ -47,9 +47,9 @@ Our first rule asked for three or more groups well above the same minute with sh
 ## Archive traceability and limits
 
 - [sample_windows.csv](../../experiments/monterey-codas/sample_windows.csv) lists the exact MBARI `pacific-sound-256khz-{year}` S3 bucket, WAV object key, `start_s`, and `256 kHz` sample offset for **all `1,326` minutes with `4–49` clicks** (including unflagged minutes, so missed clicks can be checked) plus all `64` flagged busy (`50–399` click) minutes (`1,390` rows total).
-- The original `2–20 kHz` click-picking script (`mars_scan.py`) is not yet committed in this repository, so click extraction from raw MBARI WAVs is not yet end-to-end replayable here.
-- Codas were planted as click times, not as acoustic waveforms; faint codas missed by the click picker would not appear. No caller, listener, or behavior is involved.
+- [mars_scan.py](../../experiments/monterey-codas/mars_scan.py) is committed in full (`2–20 kHz` 4th-order Butterworth `sosfiltfilt` `1 ms` envelope, `height = 8 × median`, `distance = 40 ms`, `36–40 kHz` ping counter at `20 × median` / `300 ms`, first WAV per 4-hour slot starting at `60 s`), so click extraction from raw MBARI S3 WAVs is end-to-end inspectable and replayable (Note: its `distance = 40 ms` floor excludes clicks closer than `40 ms`, and its `times[:400]` cap truncates minutes above `400` clicks).
+- Codas were planted as click times, not as acoustic waveforms; faint codas missed by the `8 × median` threshold or `< 40 ms` clicks would not appear. No caller, listener, or behavior is involved.
 
-**What would reopen it:** committing `mars_scan.py`, checking the `64` flagged busy minutes in `sample_windows.csv` by ear against MBARI originals, or continuous broadband listening on days when sperm whales are confirmed nearby.
+**What would reopen it:** checking the `64` flagged busy minutes in `sample_windows.csv` by ear against MBARI originals, lowering the click threshold or `40 ms` peak spacing, or continuous broadband listening on days when sperm whales are confirmed nearby.
 
 [Reproduce](../../experiments/README.md#codas-in-monterey-samples) · Source: [S470M](../../SOURCES.md#s470m-monterey-recordings), [S01](../../SOURCES.md#s01-dominica-dialogues)
