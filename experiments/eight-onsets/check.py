@@ -64,6 +64,7 @@ def rebuild(root):
             q = np.log(float((a[3] - a[0]) / (a[6] - a[3])))
             roles = [int(c["Whale"]) for u, _, c in records if t - 20 <= u < t]
             own = roles.count(1)
+            shift = (a[5] - a[4]) - (a[2] - a[1])
             yield (
                 tag,
                 i,
@@ -77,13 +78,14 @@ def rebuild(root):
                 p[k] - p[k - 200],
                 p[k + 200] - p[k],
                 p[k - 200] - p[k - 250],
+                np.log(float((a[3] - a[0] + shift) / (a[6] - a[3] - shift))),
             )
 
 
 def check(rows):
     tags = np.array([r[0] for r in rows])
     group = np.where(tags == "078a", "085a", tags)
-    _, q, own, other, gap, total, depth, recent, before, y, previous = np.array(
+    _, q, own, other, gap, total, depth, recent, before, y, previous, fake = np.array(
         [r[1:] for r in rows]
     ).T
     X = np.column_stack([depth, recent, before, own, other, gap, total, abs(q), q])
@@ -116,9 +118,23 @@ def check(rows):
     print(
         "both signs",
         np.mean(
-            [s[:2] for d, s in scores.items() if min(q[tags == d]) < 0 < max(q[tags == d])], axis=0
+            [s[:3] for d, s in scores.items() if min(q[tags == d]) < 0 < max(q[tags == d])], axis=0
         ),
     )
+    residual = y - 4 * recent
+    for omit in ["none", *np.unique(group)]:
+        losses = []
+        for d in np.unique(tags[group != omit]):
+            test = tags == d
+            keep = (group != omit) & (group != group[test][0])
+            wt = np.array([1 / sum(tags == day) for day in tags[keep]])
+            loss = [np.mean(residual[test] ** 2)]
+            for cue in [q, fake]:
+                denom = wt @ cue[keep] ** 2
+                coef = wt @ (cue[keep] * residual[keep]) / denom if denom else 0
+                loss.append(np.mean((residual[test] - coef * cue[test]) ** 2))
+            losses.append(loss)
+        print("omit", omit, "speed, adjusted, swapped", np.mean(losses, axis=0))
     np.testing.assert_allclose(avg[:3], [11.10997283, 11.54849083, 6.42796308], atol=1e-7)
     if len(rows) != 92:
         raise ValueError("Check count")
