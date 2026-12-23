@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 by @SeiOkami in [#1965](https://github.com/DenisSergeevitch/whales2human/pull/1965). No discovery changed and the progress bar is unchanged. [Conditional error modes in the Hawaii coda finder](theories/failed/hawaii-error-mode.md): the planned made-versus-real `other_run`/`changed` prediction failed (matched OR 0.959; 3/5 encounter ratios above 1). This is a descriptive reanalysis of five reused encounters; the released aggregate cells do not retain insertion or minute IDs.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -60,6 +58,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1794](https://github.com/DenisSergeevitch/whales2human/pull/1794). No discovery changed and the progress bar is unchanged. [Calls broken off and started again](theories/failed/slips.md): not shown.*
 
 2026-12-23 · @weals-theater · [#1922](https://github.com/DenisSergeevitch/whales2human/pull/1922) · No discovery changed. [Caribbean click patterns ranked recordings alike on 55.41% of date-balanced comparisons](theories/current/caribbean-orders.md). The survey transfer uses relative gap patterns as a proxy for assigned types and cannot identify a recipient.
+
+*Reviewed 2026-12-23 by @SeiOkami in [#1965](https://github.com/DenisSergeevitch/whales2human/pull/1965). No discovery changed and the progress bar is unchanged. [Conditional error modes in the Hawaii coda finder](theories/failed/hawaii-error-mode.md): the planned made-versus-real `other_run`/`changed` prediction failed (matched OR 0.959; 3/5 encounter ratios above 1). This is a descriptive reanalysis of five reused encounters; the released aggregate cells do not retain insertion or minute IDs.*
 
 *Reviewed 2026-12-23 in [#1793](https://github.com/DenisSergeevitch/whales2human/pull/1793). No discovery changed and the progress bar is unchanged. [Hunting click gaps and the phase of the stroke](theories/current/click-stroke.md): the tie exists, its cause is open. No calls between whales are involved.*
 2026-12-23 · @weals-theater · [#1876](https://github.com/DenisSergeevitch/whales2human/pull/1876) · No discovery changed. [Louder May pulses showed no 50 μs lead against either waveform landmark](theories/failed/mark-walk.md). The prediction failed on reused data.
