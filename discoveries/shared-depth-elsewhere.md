@@ -21,6 +21,18 @@ The depth is the middle depth of a whale after its way down, less what is usual 
 
 **One number carries over.** With the coefficient of Blake Escarpment, 0.44, a whale's depth named from another removes 19% of the squared error at the new places (4 to 32%).
 
+## Another whale tells more than the whale's own body
+
+Whales of one size could keep company and hunt at one depth for that reason. Size can be read from the clicks: the pulses inside a click stand further apart in a bigger whale. We asked this after the score, so it is exploratory. It needs pairs with both sizes known, and only Blake Escarpment, October 2018 to November 2020, has enough.
+
+| What foretells the depth of a whale there | Squared error taken away (95%) |
+| --- | --- |
+| Its own size | 4% (-3 to 10) |
+| **The depth of another whale heard at once** | **30% (14 to 44)** |
+| Size beside the other whale's depth | 1% (-1 to 3) |
+
+607 pairs on 43 days, each forecast fitted without its day. **Whales of different size share the depth as well as whales of one size:** +0.56 (0.39 to 0.69) if the spacing differs by 10% or more, +0.58 (0.37 to 0.73) otherwise. The new places have 17 such pairs, too few.
+
 ## Tried to break it
 
 - **Do they only follow the same slope?** That was the strongest rival, so it is in the plan. Taking off the whales that hunted within 700 m of the spot on other days leaves +0.37.
@@ -42,4 +54,4 @@ The depth is the middle depth of a whale after its way down, less what is usual 
 - Savannah Deep had been looked at before, with 33 pair-minutes (+0.28, -0.26 to 0.94).
 - All three places belong to one project off the southeastern United States. Whales may travel between them.
 
-[Commands](../experiments/README.md#the-common-depth-at-other-places) · Outputs: [test](../experiments/depth-elsewhere/test.txt), [checks](../experiments/depth-elsewhere/after.txt), [forecast](../experiments/depth-elsewhere/next.txt) · [Every whale](../experiments/depth-elsewhere/elsewhere.csv) · [Source](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
+[Commands](../experiments/README.md#the-common-depth-at-other-places) · Outputs: [test](../experiments/depth-elsewhere/test.txt), [checks](../experiments/depth-elsewhere/after.txt), [forecast](../experiments/depth-elsewhere/next.txt), [size](../experiments/depth-elsewhere/size.txt) · [Every whale](../experiments/depth-elsewhere/elsewhere.csv) · [Source](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)

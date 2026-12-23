@@ -30213,12 +30213,13 @@ python3 elsewhere.py score escarpment.csv
 python3 elsewhere.py power escarpment.csv elsewhere.csv
 python3 after.py escarpment.csv elsewhere.csv unchecked.csv
 python3 after.py next escarpment-halves.csv elsewhere-halves.csv
+python3 size.py check size-escarpment.csv
 python3 figure.py escarpment.csv elsewhere.csv depth-elsewhere.png
 ```
 
-The first command is the planned test. Expect **+0.43 (+0.27 to +0.58)** and **+0.37 (+0.18 to +0.54)** less strangers at the same place ([output](depth-elsewhere/test.txt), [Blake Escarpment](depth-elsewhere/escarpment.txt), [power](depth-elsewhere/power.txt), [checks after the score](depth-elsewhere/after.txt), [before and after minute 4](depth-elsewhere/next.txt)).
+The first command is the planned test. Expect **+0.43 (+0.27 to +0.58)** and **+0.37 (+0.18 to +0.54)** less strangers at the same place ([output](depth-elsewhere/test.txt), [Blake Escarpment](depth-elsewhere/escarpment.txt), [power](depth-elsewhere/power.txt), [checks after the score](depth-elsewhere/after.txt), [before and after minute 4](depth-elsewhere/next.txt), [size](depth-elsewhere/size.txt)). `size.py` needs scipy.
 
-**From the audio.** Make the clicks and tracks of each recorder with [`adeon/scan.py`](adeon/scan.py) and pass them through `echo_check.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Then `python3 elsewhere.py table elsewhere.csv sav505=sav505.pkl` and so on in the order of [the count](depth-elsewhere/count.txt). `after.py halves` and `after.py twins` take the same tracks. `unchecked.csv` comes from tracks that did not go through `echo_check.py`. No step needs a manual decision.
+**From the audio.** Make the clicks and tracks of each recorder with [`adeon/scan.py`](adeon/scan.py) and pass them through `echo_check.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Then `python3 elsewhere.py table elsewhere.csv sav505=sav505.pkl` and so on in the order of [the count](depth-elsewhere/count.txt). `after.py halves` and `after.py twins` take the same tracks. For the sizes, `python3 size.py pull OUT ble384=ble384.pkl=WORK` reads the sound again (840 recordings in ten minutes) and `python3 size.py table size-escarpment.csv ble384=ble384.pkl=OUT` writes the table. It works for recordings at 16 kHz, not for those of 2017 to 2018 at 8 kHz. `unchecked.csv` comes from tracks that did not go through `echo_check.py`. No step needs a manual decision.
 
 ## Click eleven and vertical movement
 
