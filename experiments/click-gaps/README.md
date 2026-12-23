@@ -25,7 +25,7 @@ Many tests here read dives from the click table [S429C](../../SOURCES.md#s429c-c
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Visits | 5 of 36 | 6 of 13 | 12 of 21 | **57 of 58** | 47 of 48 | 132 of 134 | 27 of 27 |
 
-**The plan used 20 m, while Dominica was read at 5 m.** @siriusfreak pointed this out before seeing the Norway score, which was already made. At 5 m, added afterwards, the numbers are 203 of 209 (mean .969, limit .937) and 70 of 128, the same as at the planned 10 m. The rule holds at each depth.
+**The plan used 20 m, while Dominica was read at 5 m.** @siriusfreak pointed this out before seeing the Norway score, which was already made. At 5 m, added afterwards, the numbers are 203 of 209 (mean .969, limit .94) and 70 of 128, the same as at the planned 10 m. The rule holds at each depth.
 
 One depth a minute can miss a short visit. In 10 of the 48 short gaps without one there was time for it at 4 m/s. No Norwegian dive below 250 m lacks its clicks (228 dives).
 
@@ -63,7 +63,7 @@ The dives are missing for `sw14_119b` (9,653 to 17,300 s on its tag) and `sw15_0
 
 T-1376 and T-1387 do not use the two tags. T-1376 has pauses of up to 14 hours, though, where dives may be missing too. T-1577 uses no clicks of this table. For T-1667 the planned map no longer passes .05. Its page already took that pass back after trimming, so its conclusion stands. **Not rerun:** [T-1328](../../theories/current/silence-or-schedule.md), whose second file we do not hold.
 
-**With six minutes in place of eight** three merged results keep their verdicts. T-1376: silence and depth p .0002, length p .022, where its rule asks for .017. T-1387: still not shown. T-1362: the same 14 of 38. [six_minutes.py](six_minutes.py) runs them.
+**With six minutes in place of eight** four merged results keep their verdicts. T-1376: silence and depth p .0002, length p .022, where its rule asks for .017. T-1387: still not shown. T-1362: the same 14 of 38. T-1930: strangers in step pass for companions in 55% (scatter), 32% (slide) and 4% (shuffle) of studies, before 52, 30 and 5%. [six_minutes.py](six_minutes.py) runs them.
 
 ## How sure
 

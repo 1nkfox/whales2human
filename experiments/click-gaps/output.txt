@@ -139,3 +139,11 @@ six_minutes.py 360 experiments/first-click-cue/first_click_cue.py:
   one whale's day moved by 20 to 90 min: 19 joint starts instead of 38 (as many in 0 of 199), already gone in 18% (as often in 9 of 199)
   second whale's depth at its first click: median 216 m; delay: median 172 s
   the 24 that could have heard it first left at the earliest within 1 min 5, 1 to 3 min 7, later 12
+
+six_minutes.py 360 experiments/strangers/strangers.py CLALL.TXT 10:
+strangers, first hunts within 10 minutes of each other: share of 2000 studies of 14 pairs that pass .05 and .01
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter          54.7%  31.6%        15.5%   5.5%        11.9%   2.9%         3.4%   0.2%         0.8%   0.0%
+   shuffle           4.0%   1.0%         5.4%   1.5%         6.0%   1.1%         7.3%   1.2%         2.9%   0.2%
+   slide            31.6%  11.6%        14.0%   4.2%        10.8%   2.5%         3.5%   0.5%         3.5%   0.4%
+   short            35.6%  17.4%        14.9%   4.3%        11.4%   2.5%         6.2%   1.4%         7.0%   2.1%
