@@ -1,4 +1,4 @@
-# NEW · Do hunting whales start and stop clicking together?
+# T-2069 · Do hunting whales start and stop clicking together?
 
 **No. Hunting sperm whales begin and stop clicking independently of each other.** In 60,000 recordings from 33 seafloor deployments we compared 29,000 starts and 30,000 stops. Within a minute of one whale's start or stop, other whales start or stop as often as chance allows, give or take 1 in 100.
 
