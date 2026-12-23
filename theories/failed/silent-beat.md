@@ -1,8 +1,8 @@
-# T-NNNN · Does a hunting whale keep the beat through a silence?
+# T-1833 · Does a hunting whale keep the beat through a silence?
 
 **No. Silence stops the clock.** A sperm whale that hunts clicks like a metronome, stops for some seconds and starts again. If the clock ran on, the first click after the pause would fall on the old beat. Over 3,553 pauses of 147 tags it falls anywhere: the mean cosine of its place on the beat is +0.001 (error 0.012), where 0 is chance and about 0.27 would be a beat kept as well as in unbroken clicking.
 
-2026-12-23 · planned test, negative · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1767](../current/late-click.md) · [Plan](../../experiments/silent-beat/plan.md) in [795f795](https://github.com/boris-timofeenko/whales2human/commit/795f7957d2d35c85dd5a86888f20a350b399bd48), before the phase of any click after a pause was looked at · [Output](../../experiments/silent-beat/results/)
+2026-12-23 · planned test, negative · @boris-timofeenko · [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833) · follows [T-1767](../current/late-click.md) · [Plan](../../experiments/silent-beat/plan.md) in [795f795](https://github.com/boris-timofeenko/whales2human/commit/795f7957d2d35c85dd5a86888f20a350b399bd48), before the phase of any click after a pause was looked at · [Output](../../experiments/silent-beat/results/)
 
 ## Why ask
 

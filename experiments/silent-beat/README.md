@@ -1,4 +1,4 @@
-# T-NNNN · Does a hunting whale keep the beat through a silence?
+# T-1833 · Does a hunting whale keep the beat through a silence?
 
 [Result](../../theories/failed/silent-beat.md) · [Plan](plan.md) · [Saved output](results/)
 
