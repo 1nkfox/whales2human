@@ -1,6 +1,6 @@
 # The waveform returns to the same samples even on the two disputed calls
 
-[Plan 0a1cfa8af](id-pulsecycle-plan.md) · [Frozen residuals 4d8524884](id-pulsecycle-residuals.csv) · [Distributions and counts](id-pulsecycle-results.txt)
+[Plan f0131e1d0](id-pulsecycle-plan.md) · [Frozen residuals a2e5498a2](id-pulsecycle-residuals.csv) · [Distributions and counts](id-pulsecycle-results.txt)
 
 **All 95 natural event pairs passing both waveform reviews have
 exactly zero signed closure error.** The extra requirement that each
@@ -57,15 +57,15 @@ assignments. It cannot certify clock accuracy, identity or a label
 error. Selection and evaluation reuse the same recordings.
 
 Use Python 3.11.6, NumPy 2.3.5, SciPy 1.17.1 and soundfile 0.13.1
-with [weakangle](id-weakangle.md), [weakreverse](id-weakreverse.md),
+with [weakangle](https://github.com/alitsvin/whales2human/tree/90d937f5c0cad61b739bbf8301a2ec6cb6f1144c/experiments), [weakreverse](id-weakreverse.md),
 [linkcycle](id-linkcycle.md) and [mutualerrors](id-mutualerrors.md)
-tables together in experiments. Supply dual-audio and dual-interior
+with the forward tables at ../review2327/experiments. Supply dual-audio and dual-interior
 under ../inputs. Credit UNH and JASCO via [NOAA ADEON](https://doi.org/10.25921/0ysj-0c90).
 The script checks file hashes and replays all 388 scores within 1e-8.
 
 ```bash
 set -eo pipefail
-python3 -IB experiments/id_pulsecycle.py experiments experiments experiments ../inputs
+python3 -IB experiments/id_pulsecycle.py ../review2327/experiments experiments experiments ../inputs
 git diff --exit-code -- experiments/id-pulsecycle-residuals.csv
 python3 -IB experiments/id_pulsecycle_summary.py experiments | cmp - experiments/id-pulsecycle-results.txt
 ```

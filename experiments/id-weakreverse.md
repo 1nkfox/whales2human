@@ -111,3 +111,9 @@ so 649/808 masked queries were automatically ineligible. Of the 159
 remaining, 23 received timing offers and none passed review. Recomputing
 the quota changed decisions in other blocks and admitted two distinct
 outsiders there. The four original natural outsider errors remain.
+
+[Waveform alignment](id-pulsecycle.md) returned to the starting
+sample for all 95 unmasked reciprocal pairs, including the outsider.
+[Separate quotas per block](id-blockquota.md) cost three correct
+transfer assignments and one interior assignment in the reverse
+direction at equal volume. The file quota remains the baseline.
