@@ -18,7 +18,9 @@ random.seed(3)
 np.random.seed(3)
 p = pd.read_csv(sys.argv[1], low_memory=False)
 p = p[p.clan_name.notna() & (p.date.astype(str).str.len() == 10)].rename(columns={"clan_name": "Clan", "date": "Date"})
-d = pd.concat([p, pd.read_csv(sys.argv[2], low_memory=False)], ignore_index=True)
+q = pd.read_csv(sys.argv[2], low_memory=False)
+q["Date"] = q.Date.astype(str).str.replace("/", "-")  # four days are written both ways
+d = pd.concat([p, q], ignore_index=True)
 cols = [f"ICI{k}" for k in range(1, 31)]
 G = d.reindex(columns=cols).fillna(0).to_numpy(float)
 n = (G > 0).sum(1)

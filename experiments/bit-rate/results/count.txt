@@ -1,5 +1,5 @@
-EC1   days  73, calls  3794, mean duration 0.67 s
-EC2   days   6, calls   462, mean duration 1.25 s
+EC1   days  69, calls  3516, mean duration 0.66 s
+EC2   days   6, calls   462, mean duration 1.22 s
 FP    days  26, calls  1756, mean duration 1.13 s
 PALI  days  15, calls  1011, mean duration 0.70 s
 PO    days  15, calls  1062, mean duration 1.21 s

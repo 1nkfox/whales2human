@@ -17,6 +17,7 @@ def load(pacific, dominica):
     p = pd.read_csv(pacific, low_memory=False)
     p = p[(p.date.astype(str).str.len() == 10) & p.clan_name.notna()]
     c = pd.read_csv(dominica, low_memory=False)
+    c["Date"] = c.Date.astype(str).str.replace("/", "-")  # four days are written both ways
     out = {}
     for frame, clan, day in ((p, "clan_name", "date"), (c, "Clan", "Date")):
         col = [k for k in frame.columns if k.startswith("ICI") and k[3:].isdigit()]

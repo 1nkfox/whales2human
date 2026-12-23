@@ -10,4 +10,4 @@ python3 -I experiments/bit-rate/check.py S02.csv S01.csv
 python3 -I experiments/bit-rate/attack.py S02.csv S01.csv ms40      # also same ms70 rhythm loose strict counts
 ```
 
-Expect a spread of the rate of 60% against 32% for the duration, p 0.957.
+Expect a spread of the rate of 59% against 32% for the duration, p 0.949.
