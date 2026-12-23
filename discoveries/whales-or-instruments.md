@@ -1,10 +1,12 @@
-# T-2135 · Earlier whales foretell the next whale's course, instruments do not
+# T-2135 · Instruments at the recorder do not foretell the course of hunting whales. Whales heard earlier do, but they may be the same whales
 
-**Whales heard 12 to 90 minutes earlier tell something about where the next one is heading. An echosounder, a thermometer and a clock at the same spot do not.** In a frozen test on two seasons the earlier whales took a further **16%** (6 to 26) off the squared error. All instruments together took off nothing (0%, -3 to +3).
+**An echosounder, a thermometer and a clock at the recorder say nothing about where a hunting whale is heading.** In a frozen test on two seasons all of them together took nothing off the squared error (0%, -3 to +3). Whales heard 12 to 90 minutes earlier took off **16%** (6 to 26).
+
+**Corrected on 2026-12-23: this is no evidence about another whale.** We had not separated a second whale from the first one heard again. A later whale that is behind the earlier one, on the side the earlier one came from, must be another. With only such pairs nothing is left: [+0.1% (0.0 to +0.2)](../experiments/instruments/again.txt). All of the gain comes from pairs that may be one whale.
 
 **For click pace the test is undecided.** The instruments again gave nothing (+2%, 0 to +4). The earlier whales gave -25%, but the interval reaches +11%.
 
-**This is no sign that whales listen.** Only earlier whales in a similar direction help. Whales 60 degrees away or more add nothing. That fits companions that travel together. Some may be the same whale, heard again.
+**This is no sign that whales listen.** Only earlier whales in a similar direction help. Whales 60 degrees away or more add nothing.
 
 Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/instruments/plan.md) frozen in 1844a4c33 before the echosounder and thermometer files of the two test seasons were opened. The paces and courses had been used before for other questions. No second person has checked it.
 
@@ -45,7 +47,8 @@ Yes. We let the pace follow the echo or the temperature, as strongly as whales a
 
 - **Is the forecast from the instruments too simple?** A forest of 500 trees finds nothing either: course -1% (-6 to +5), pace 0% (-9 to +10). It does find a planted effect (-33 and -35%). Beyond it the earlier whales give -10% (-16 to -5) for course and -23% (-34 to -13) for pace. Made after the score, so the verdict for pace stays ([output](../experiments/instruments/trees.txt)).
 - **One week?** Without any single week the gain for course is 14 to 18%. For pace it is 18 to 38%. A few weeks with one to nine whales swing it both ways.
-- **Is it the same whale again?** Two whales in one recording are surely two. At 12 to 60 degrees apart they are as alike as whales an hour apart: course +0.55 and +0.78 against +0.50 and +0.66 (0 no relation, 1 the same). So the same whale is not needed. It is not excluded.
+- **Is it the same whale again?** Two whales in one recording are surely two. At 12 to 60 degrees apart they are as alike as whales an hour apart: course +0.55 and +0.78 against +0.50 and +0.66 (0 no relation, 1 the same). So the same whale is not needed.
+- **The stricter check, added later.** One recording holds two whales for certain, and they share a course: likeness +0.50 (+0.29 to +0.73). A later whale behind the earlier one does not, +0.03 (-0.11 to +0.21). One ahead, where the first may have gone, is at +0.71 (+0.54 to +0.89). 2018-2019 gives the same picture: +0.27, 0.00 and +0.63. The check throws out too much, because companions that swim on are ahead as well. So we cannot tell how much of the 16% is the whale itself and how much its company ([output](../experiments/instruments/again.txt)).
 - **Does direction matter?** Yes. With earlier whales 60 degrees away or more, at most 45 minutes before, nothing is left: course -0.5% (-7 to +9), pace -1% (-3 to 0). This reading was named in the plan ([output](../experiments/instruments/after.txt)).
 
 ## What it does not show
@@ -58,4 +61,4 @@ Yes. We let the pace follow the echo or the temperature, as strongly as whales a
 
 ## What to keep
 
-Of everything measured at this spot, an earlier whale is the best guide to the next one. For a claim that a neighbour matters, a control with a whale from the hour before is therefore stricter than one with depth of the prey layer, temperature or time of day. The [hourly table](../experiments/instruments/hours-other.csv) and the [program](../experiments/instruments/echosounder.py) are there for other questions. New source: [SADEONE](../SOURCES.md#sadeone-adeon-echosounders).
+The instruments miss what whales in one recording share. For any claim built on whales of different recordings, first ask whether it holds for a later whale that is behind the earlier one. That needs bearings only. The [hourly table](../experiments/instruments/hours-other.csv) and the [program](../experiments/instruments/echosounder.py) are there for other questions. New source: [SADEONE](../SOURCES.md#sadeone-adeon-echosounders).
