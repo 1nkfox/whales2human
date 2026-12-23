@@ -1,4 +1,4 @@
-# T-NNNN · Does the heartbeat of a whale keep its length when the heart slows?
+# T-2464 · Does the heartbeat of a whale keep its length when the heart slows?
 
 [Result](../../theories/current/fixed-beat.md) · [Plan](plan.md) · [Saved output](results/)
 

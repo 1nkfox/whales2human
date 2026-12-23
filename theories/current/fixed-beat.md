@@ -1,8 +1,8 @@
-# T-NNNN · The heartbeat of a diving blue whale keeps its length when the heart slows
+# T-2464 · The heartbeat of a diving blue whale keeps its length when the heart slows
 
 **In one blue whale the push of each heartbeat runs through the same swings at the same moments, whether the next beat is 8 or 13 seconds away.** When the heart had been beating 40% more slowly for two minutes, the four-second curve was longer by 0.4% (95% 0.0 to 0.8). Rules that hold for people and for bears over the year would ask for 12 to 18%. We looked at this without a plan, in an open record. **Then we foretold the same for a killer whale with an electrocardiogram. That vote is undecided,** and it leans the other way: +0.24 (+0.07 to +0.83) on a scale where 0 is a fixed beat and people have .2 to .5. So a fixed beat is shown for one whale in one dive bout, at 5 to 8 beats a minute. It is no rule for whales.
 
-2026-12-24 · exploratory in one whale, planned test in a second undecided · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · near [T-1773](sleeping-heart.md) · [Plan](../../experiments/fixed-beat/plan.md) in [f5007ff](https://github.com/boris-timofeenko/whales2human/commit/f5007ffd378e5c3d2829a3a8ab1f9b88d9780fb9), after the blue whale and before the timing of the killer whale · [Output](../../experiments/fixed-beat/results/)
+2026-12-24 · exploratory in one whale, planned test in a second undecided · @boris-timofeenko · [#2464](https://github.com/DenisSergeevitch/whales2human/pull/2464) · near [T-1773](sleeping-heart.md) · [Plan](../../experiments/fixed-beat/plan.md) in [f5007ff](https://github.com/boris-timofeenko/whales2human/commit/f5007ffd378e5c3d2829a3a8ab1f9b88d9780fb9), after the blue whale and before the timing of the killer whale · [Output](../../experiments/fixed-beat/results/)
 
 ## Why look
 
