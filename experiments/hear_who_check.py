@@ -1,5 +1,6 @@
 """Independent recount (separate code, standard library only) of hear-who matching,
-R1 counts, the R2 held-out score at the frozen delta, arrival order and the verdict.
+R1 counts, the delta choice on 090a/b (grid and fallback), the R2 held-out score at
+that delta, arrival order and the verdict.
 
 Usage: python3 -I experiments/hear_who_check.py RETAG_CSV
 """
@@ -9,7 +10,7 @@ from collections import defaultdict
 HEB = {"מרץ": "03", "מאי": "05"}
 HELD = {("sw119a", "sw119b"), ("sw091a", "sw091b"), ("sw078a", "sw078c"), ("sw078b", "sw078c")}
 DEV = ("sw090a", "sw090b")
-DELTA = 0.025
+GRID = [0.025, 0.05, 0.075, 0.10, 0.15, 0.20, 0.30]  # plan, "R2"
 
 
 def fnum(x):
@@ -83,7 +84,7 @@ for t, R in bytag.items():
         sig[t] = st.median(v)
 
 
-def r2(a, b, ta, tb):
+def r2(a, b, ta, tb, delta):
     sa, sb = sig.get(ta), sig.get(tb)
     if sa is None or sb is None:
         return "U"
@@ -91,8 +92,8 @@ def r2(a, b, ta, tb):
         if ipi is None:
             return None
         do, dt = abs(ipi - own), abs(ipi - oth)
-        if do <= DELTA and do < dt: return me
-        if dt <= DELTA and dt < do: return you
+        if do <= delta and do < dt: return me
+        if dt <= delta and dt < do: return you
         return None
     na = name(a["ipi"], sa, sb, "A", "B"); nb = name(b["ipi"], sb, sa, "B", "A")
     if na and nb and na != nb: return "X"
@@ -114,13 +115,23 @@ def arrival(calls):
     return c, d
 
 
+# delta: largest grid value with development contradiction rate <= 5 %, else the smallest
+rates = []
+for d in GRID:
+    c = [r2(a, b, *DEV, d) for a, b, _ in pairs.get(DEV, [])]
+    n = sum(x != "U" for x in c)
+    rates.append((d, c.count("X") / n if n else float("nan")))
+ok = [d for d, r in rates if r == r and r <= 0.05]
+DELTA = max(ok) if ok else min(GRID)
+print("dev delta grid:", ", ".join(f"{d}: {r:.3f}" for d, r in rates), "| chosen delta", DELTA)
+
 for label, keys in [("dev", {DEV}), ("held", HELD)]:
     r1 = defaultdict(int); r2c = defaultdict(int); calls = []; dates = set()
-    for k in keys:
+    for k in sorted(keys):
         for a, b, o in pairs.get(k, []):
             fa, fb = a["foc"] == 1, b["foc"] == 1
             r1["X" if fa and fb else "A" if fa else "B" if fb else "U"] += 1
-            c = r2(a, b, *k)
+            c = r2(a, b, *k, DELTA)
             r2c[c] += 1
             calls.append((a, b, o, c))
             if c != "U": dates.add(a["date"])
