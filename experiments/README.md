@@ -42572,6 +42572,12 @@ python3 -I -B experiments/third_contour_trade.py
 
 Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
 
+## Prefix-free coda types
+
+[T-1815](../theories/failed/prefix-code.md) · [Frozen plan](prefix-code-plan.md) · [Scores](prefix-code-results.md) · [Scorer](prefix_code.py) · [Collision list](prefix-collisions.csv). Standard library; pinned S02/S01 stay outside Git. Run `--gate`, then the full command. Corrected expected real/decoy-median collision rates are .080338/.061721 in S02 and .101887/.075472 in S01 without `-NOISE`; prefix-free fails. S02 has 200 decoys lower than real; S01 has 193 lower, two tied and five higher. At 5% tolerance S01 real and median both use five collisions, so the old reversal is superseded.
+
+The [prefix-rich Mediterranean transfer](prefix-rich-transfer-plan.md) uses [prefix_rich_transfer.py](prefix_rich_transfer.py) and [S782M scores](prefix-rich-transfer-results.md). Corrected expectation excluding unassigned `NA`: 10/466 real collisions, real .021459227 vs decoy median .023605150, 140/200 decoys at least as high, all gates fail. Regenerate the 598-row list with `python3 -I experiments/prefix_collision_list.py "$D" experiments/prefix-collisions.csv`.
+
 ## Social brake
 
 [T-1804](../theories/failed/social-brake.md) · [Frozen plan](social-brake-plan.md) · [Scores](social-brake-results.md) · [Scorer](social_brake.py). Python 3.13, NumPy and SciPy; pinned S429C stays outside Git. Run `--gate`, then the full command. Expected: 337 abrupt and 1,100 announced pause-tag rows (315 and 1,008 distinct pauses by B), primary gains −0.004673 and −0.020303 per 1,000, all gates failed.
