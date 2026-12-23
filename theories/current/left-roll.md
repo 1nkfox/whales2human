@@ -1,10 +1,10 @@
-# T-NNNN · Hunting sperm whales roll onto their back by the left side
+# T-1838 · Hunting sperm whales roll onto their back by the left side
 
 **When a sperm whale turns upside down on the hunt, it goes over its left side in 62% of cases and over its right side in 38%.** 16 of 18 whales off Dominica do so (p = .0001, 1,769 rolls). In full turns about the long axis, which no crooked tag can fake, it is 66%. The test was planned before the side of any roll was looked at, and a second program gives the same. Blue whales and humpbacks have a preferred side when they feed, mostly the right. We found no such report for the sperm whale or any other deep-diving toothed whale.
 
 ![Share of rolls by the left side for each whale](../../experiments/right-handed/results/side.png)
 
-2026-12-23 · planned test passed, on tags used before · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/right-handed/plan.md) in [69c71dd](https://github.com/boris-timofeenko/whales2human/commit/69c71dd916c2a29be9fa766a9898f7e209b8648f) · [Output](../../experiments/right-handed/results/)
+2026-12-23 · planned test passed, on tags used before · @boris-timofeenko · [#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838) · [Plan](../../experiments/right-handed/plan.md) in [69c71dd](https://github.com/boris-timofeenko/whales2human/commit/69c71dd916c2a29be9fa766a9898f7e209b8648f) · [Output](../../experiments/right-handed/results/)
 
 ## Why ask
 
