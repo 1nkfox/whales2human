@@ -25425,7 +25425,13 @@ python3 -I experiments/pulse-origin/check.py "$DATA" "$DATA/alarms.txt"
 All 38 files are checked against the three manifests before scoring.
 Expect 2,648 and 2,108 ticks, late prefix counts [0,1,4,4,5] and
 [0,0,0,0,2] at −10, −2, 0, +2, +10 ms. Times t, j, k in the alarm
-log are zero-based 10 ms indices. Paired comparisons give 4 raw,
+log are zero-based 10 ms indices. Eight winning frames started after
+the mark. Only four on May 20 straddled it (4/4 pass at the mark,
+1/4 at −2 ms), none on May 23. The 23 ready frames pass by construction.
+In the checker, sum the two columns after `all prefixes` separately
+for the post hoc rescan (1/12 at −2 ms, 5/12 at the mark). At tick
+17140 the pre-mark comparison is .681 against .366 and .409.
+Paired comparisons give 4 raw,
 2 robust and 0 slip-resistant wins on a15/b19, no comparisons on
 a16/b21. The checker uses only the exported tick and candidate indices
 to recompute each late case, then compares it to the report (verified 12).
