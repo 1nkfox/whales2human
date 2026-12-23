@@ -62,6 +62,22 @@ So an hour or two looks like a common length in both oceans. Hatteras is the exc
 
 **Turns.** Do two whales turn in the same minutes? We see no sign of it, -0.06 (-0.20 to +0.08) of their own variance on 19 station-days. The measure is blunt and a weak tie would be missed.
 
+## Is the pace only a shared depth, or the clock?
+
+Whales of an hour share a depth, and a deeper whale clicks faster. That alone could make them click alike. Or prey rises and sinks with the light, and the hour of the day sets the pace. We [planned a test](../experiments/moves-together/cause-plan.md) on 2018-2019 and scored it once on the two other seasons, 999 whales on 107 station-days.
+
+| | 2018-2019 | 2017-2018 and 2019-2020, planned |
+| --- | --- | --- |
+| A whale's own depth and its pace, deeper is faster | -0.31 (-0.48 to -0.15) | **-0.15 (-0.28 to -0.02), held** |
+| Pace of whales 0.2 to 1.5 hours apart | +0.45 (0.18 to 0.83) | +0.45 (0.33 to 0.61) |
+| The same with the own depth taken out | +0.44 (0.18 to 0.79) | **+0.50 (0.36 to 0.69), held** |
+| Pace of whales on other days, same time of day | 0.00 (-0.06 to 0.05) | **+0.07 (0.00 to 0.14), undecided** |
+| Depth of whales on other days, same time of day | +0.03 (-0.03 to 0.08) | **-0.03 (-0.08 to 0.01), held** |
+
+**The shared pace is not just the shared depth.** Our depths have errors. Even if only 40% of their spread were true, a shared depth would explain about +0.12 of the +0.45.
+
+**The clock is at most a small part.** It does nothing for depth that we can see. For pace the upper end, +0.14, is just over the limit of our plan, +0.12.
+
 ## What it means for finding a listener
 
 A forecast of a whale from its neighbours can look good only because they share the hour. **The fair rival is another whale of the same place, heard an hour earlier or later.** That whale can be known without any contact at the moment in question. We advise it as a standard control for every claim about neighbours.
@@ -70,7 +86,7 @@ A forecast of a whale from its neighbours can look good only because they share 
 
 - Nearly all the weight is at Blake Escarpment. Course and pace have been tested at other sites on their own pages: [course](shared-course.md), and pace in [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978), [#1979](https://github.com/DenisSergeevitch/whales2human/pull/1979) and [#2022](https://github.com/DenisSergeevitch/whales2human/pull/2022).
 - A recorder hears ascending whales badly, as they fall silent. "Down or up" is mostly down against level.
-- What the hour brings is not known: a layer of prey, the kind of company, or both.
+- What the hour brings is not known. For pace, hunting depth is not the main reason and the clock hardly one. Left are the prey of the hour, the kind of company, or both.
 - Recordings last 5 to 9 minutes, about three an hour. Ties that need a longer view are not seen.
 
 **What would refute it:** at another site with distances, certain strangers an hour apart that are no more alike than whales of other days.
