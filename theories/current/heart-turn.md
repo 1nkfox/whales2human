@@ -63,6 +63,12 @@ A second AI agent got the raw files and the times of the rests, but not our prog
 
 It is the same kind of AI as ours and not a human referee.
 
+## Does the beat foretell waking? Undecided
+
+A [second plan](../../experiments/heart-wake/plan.md), frozen in [c0d793a](https://github.com/boris-timofeenko/whales2human/commit/c0d793a903f0e527bd0421c126837f073f6d58f0), asked if the beat rises while the whale still hangs motionless, from 75 to 5 s before its first movement. Seals and porpoises speed up their heart on the way to a breath, but they are awake.
+
+In 19 rests of five whales the beat is +1.6% above false wakings in the same rests (95% from −0.5 to +3.7, p = .075), up in 13. The second program gives +2.6% (p = .20). By the plan that is **undecided**: a rise of 5% would have been found in 99% of made-up sets and is excluded, one of 2 or 3% is not. So if the body gets ready before the whale stirs, it does so by little.
+
 ## What it may mean
 
 - **An effect of pose on the heart,** as in people. Water does not carry all of the blood's weight if the chest with its air gives way more than the tissue around it. Head up, blood would then leave the chest.

@@ -1,6 +1,6 @@
 # T-1829 · The beat of a sleeping whale at the turn from head down to head up
 
-[Result](../../theories/current/heart-turn.md) · [Plan](plan.md) · [Saved output](results/)
+[Result](../../theories/current/heart-turn.md) · [Plan](plan.md) · [Saved output](results/) · [Second plan, waking](../heart-wake/README.md)
 
 Python 3.11 or newer with NumPy and SciPy, for the figure Matplotlib. Input: a folder with the 2014 and 2015 tag files of [S06](../../SOURCES.md#s06-depth-and-posture).
 
