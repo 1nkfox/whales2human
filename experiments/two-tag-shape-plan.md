@@ -79,3 +79,25 @@ for the day, including B's target. These retrospective checks
 cannot change the predictions. Recompute from source independently.
 Even a pass leaves orientation, depth, interference, annotation
 boundaries, clock uncertainty and a common situation unresolved.
+
+## Release correction after the first run · 24 December 2026
+
+An audit after 2e770d8bb found that the search for a unique copy
+could still admit a **start** after the forecast. On 27 of 32
+attempts the window closed up to 145 ms after release. The first
+results (21 scored, context 3.427304 versus cue 3.385359) stay as
+retrospective measurements. They cannot establish a timely gain.
+
+Freeze this repair before recomputing. Keep the same candidates,
+but always wait until (i) A has ended on its mapped clock,
+(ii) its mapped start plus 0.5 s has passed and (iii) **every**
+B series starting in that closed ±0.5 s window has ended, including
+any that cannot be a copy. Release 50 ms after the latest of these.
+Only then test the link. This requires the annotation stream to
+indicate active series and completion. Rebuild the whole panel,
+including both overlap checks, wear, first cue per last B, and the
+unchanged forecast horizon measured from the new release. Do not
+treat the two runs as independent evidence. Keep all other rules.
+If this comparison cannot meet the original criteria, do not try
+other release times. Check the repaired decisions from prefixes.
+This still uses a retrospective clock, grouped marks and spectra.
