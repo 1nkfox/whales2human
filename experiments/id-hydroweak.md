@@ -60,3 +60,15 @@ curl -fsSL "$base/3607f401ea9f53b741fc44c4936f704b5b22ab96/experiments/id-hydrop
 python3 -IB experiments/id_hydroweak.py ../inputs/externalpanel/wav "$tmp/hashes.txt" "$tmp/trace.csv"
 git diff --exit-code -- experiments/id-hydroweak-*.csv
 ```
+
+## Replication within the deployments and blind search
+
+[Earlier minutes](id-hydroearlier.md) reproduce the direction of
+the contrast on all three recorder pairs. The June advantage over
+earlier cuts disappears with all four shifted comparisons required.
+
+[Blind retrieval](id-hydroblindweak.md) uses neither timing nor the
+below-threshold condition to choose a winner. Among the original
+below-threshold queries, 115 of 334 in May and seven of 143 in
+June had an added candidate within 3 ms. The top choice agreed
+with the time reference on 29 May queries and none in June.

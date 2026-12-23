@@ -1103,6 +1103,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @alitsvin · [#1071](https://github.com/DenisSergeevitch/whales2human/pull/1071) | [T-1071](theories/current/slower-retries.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment). Match same-type wearer repeats on initial timing, opportunity length and prior activity within recordings. |
 | 2026-12-22 | @alitsvin · [#1668](https://github.com/DenisSergeevitch/whales2human/pull/1668) | [T-1668](theories/current/id-driftvoice.md) | Reuse NOAA SWFSC [S279A](#s279a-california-current-audio), Rankin et al. [S285A](#s285a-adrift-markers) and Simonis et al. [S279R](#s279r-california-current-field-methods). Reuse #443 stereo paths on 58 files. |
 | 2026-12-22 | @alitsvin · [#1544](https://github.com/DenisSergeevitch/whales2human/pull/1544) | [T-1544](theories/current/id-cepstrum.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Compare two adult labels within 1+1+3. Conditional rejection adds Assayag et al. [S19A](#s19a-retagged-deployment) and S07 sw061b via #914. |
+| 2026-12-23 | @alitsvin · [#2323](https://github.com/DenisSergeevitch/whales2human/pull/2323) | [T-2323](theories/current/id-hydroweak.md) | Reuse Jankauskaite et al. [S2323H](#s2323h-hydromoth-waveform-controls). Test timing and blind matching below the standard peak cutoff. |
 | 2026-12-22 | @alitsvin · [#1411](https://github.com/DenisSergeevitch/whales2human/pull/1411) | [T-1411](theories/current/id-block.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Does the delay profile help with training restricted to earlier dates? |
 | 2026-12-22 | @alitsvin · [#1072](https://github.com/DenisSergeevitch/whales2human/pull/1072) | [T-1072](theories/current/head-hold.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment), with Jacobs et al. [S06](#s06-depth-and-posture). Compare two one-second pitch windows ending at the last wearer click and screen other-role entries within 0.1–5 s. |
 | 2026-12-22 | @alitsvin · [#1677](https://github.com/DenisSergeevitch/whales2human/pull/1677) | [T-1677](theories/failed/id-driftsearch.md) | Reuse NOAA SWFSC [S279A](#s279a-california-current-audio), Rankin et al. [S285A](#s285a-adrift-markers) and Simonis et al. [S279R](#s279r-california-current-field-methods). Reuse #443 stereo paths on 58 files. |
@@ -8161,3 +8162,20 @@ Abstracts read, results cited, no data used.
 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
 - [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes of all 25 files, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-side/inputs.sha256) and [inputs.md5](experiments/orca-side/inputs.md5).
+
+## S2323H HydroMoth waveform controls
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+
+Use the 18 original 55-second WAV files in Physeter_macrocephalus.zip
+listed with SHA-256 in [three pairs](https://github.com/alitsvin/whales2human/blob/a32f07df579fe7fe44603336532a3ae067b3dcb4/experiments/id-hydroblind-hashes.txt)
+and [six later pairs](https://github.com/alitsvin/whales2human/blob/62e4d7da35025cb3c269661dae8e297282b1cfe9/experiments/id-hydrohold-hashes.txt).
+These May 12 and June 13, 2024 recordings were also used in #2155.
+Resample to 48 kHz, filter and compare short waveform
+segments. Only derived measurements and code are distributed. Timing
+comparisons cannot establish the biological origin of a transient.
