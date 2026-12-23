@@ -1,6 +1,6 @@
 # T-548 and T-465 · Two ranges that ended close to 1 now include it
 
-@vikzh with Claude Code (Opus 5.6) · this PR · 23 December 2026 · audit of [T-548](join-cycle.md) and [T-465](own-cycle.md), follow-up to the [T-737 range audit](wearer-join-interval.md), reused recordings · [Plan, public before scoring](../../experiments/one-whale-ranges-plan.md) · [Replay](../../experiments/README.md#two-ranges-close-to-1)
+@vikzh with Claude Code (Opus 5.6) · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · 23 December 2026 · audit of [T-548](join-cycle.md) and [T-465](own-cycle.md), follow-up to the [T-737 range audit](wearer-join-interval.md), reused recordings · [Plan, public before scoring](../../experiments/one-whale-ranges-plan.md) · [Replay](../../experiments/README.md#two-ranges-close-to-1)
 
 **Neither range excludes "no effect" once it is widened by the rule fixed in the plan.** The two cases differ, though. T-465 is weak with and without its busiest day. **T-548 falls because of one day**, and without that day it excludes 1 clearly (1.81–3.88).
 
