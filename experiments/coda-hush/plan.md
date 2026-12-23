@@ -99,3 +99,14 @@ windows of 2 and 10 s, directions 2 ms apart, each encounter and leaving each ou
 - Short pauses only. A whale that stops for good counts as lost.
 - A silence at the array can be a whale that briefly points away. Pointing away *because of* the coda would be read as a pause.
 - One archive, one season, and three encounters hold most cases.
+
+## Added after the score, 23 December 2026
+
+The rules above are unchanged. A [review](https://github.com/DenisSergeevitch/whales2human/pull/2256#pullrequestreview-6483806451) noted that several constants could only be found in the imported programs. They are, with their origin:
+
+- **Tracks** ([T-1171, one whale, one track](../beat-pace-plan.md#one-whale-one-track), `follow` in [beat_pace.py](../beat_pace.py)). Each click joins the track whose predicted direction is nearest, if the miss is below four standard deviations and 0.25 ms. The prediction is a Kalman filter for direction and trend, with noise 0.08 ms/s^1.5 and 0.02 ms. A track ends after 12 s without a click and needs 18 clicks, counted over its whole length.
+- **Echo.** A click at most 30 ms after the one before it in the track is dropped.
+- **Regular interval.** Within 25% of the median of the 11 intervals around it (five on each side, fewer at the ends), and that median between 0.3 and 2 s. "Around" includes intervals after t0. **That contradicts rule 2 above.** The [result page](../../theories/failed/coda-hush.md#after-review) gives the counts without them.
+- **Coda** ([T-1415](../hawaii-coda-effect-plan.md), rule 2, from [T-1090](../far-groups-plan.md), `runs` and `kind` in [array_codas.py](../array_codas.py)). Four or more clicks within 0.12 ms of one direction, gaps up to 0.45 s, median gap 0.06 to 0.33 s. At most 12 clicks and 2.5 s, or 25 clicks and 4 s if 70% of successive gaps stay within a third of each other. No other click within 0.15 ms of that direction closer than 1.5 times the largest gap. At most 8 stray clicks (within 0.5 ms of its direction from 10 s before it to its end, outside codas and bursts), and a direction at least 0.4 ms from the largest delay in the table.
+- **Moves.** One random move for each recording, not for each encounter: 60 to 600 s, either way, both evenly drawn. Rules 2 and 3 are applied again after every move.
+- **End of a recording.** Its last detected click.

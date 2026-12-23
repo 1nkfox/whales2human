@@ -38309,7 +38309,7 @@ Each row of the table is one move: the kind of pairs, the encounter of A and of 
 
 ## A pause after a coda
 
-[Plan](coda-hush/plan.md) · [scorer](coda-hush/score.py) · [second count](coda-hush/check.py) · [checks after the score](coda-hush/after.py) · recorded [gate](coda-hush/gate.txt), [score](coda-hush/output.txt), [count](coda-hush/check.txt) and [checks](coda-hush/after.txt) · [result](../theories/failed/coda-hush.md).
+[Plan](coda-hush/plan.md) · [scorer](coda-hush/score.py) · [second count](coda-hush/check.py) · [checks after the score](coda-hush/after.py) · [checks after review](coda-hush/after_review.py) · recorded [gate](coda-hush/gate.txt), [score](coda-hush/output.txt), [count](coda-hush/check.txt) [checks](coda-hush/after.txt) and [review checks](coda-hush/after-review-output.txt) · [result](../theories/failed/coda-hush.md).
 
 About 20 MB of click tables, no audio. Needs numpy and scipy (tested with Python 3.13.18, numpy 2.5.3 and scipy 1.18.1 on Linux; the processes need `fork`). With `D` an absolute path outside the repository:
 
@@ -38325,9 +38325,12 @@ python3 -I experiments/coda-hush/score.py "$D" --gate
 python3 -I experiments/coda-hush/score.py "$D"
 python3 -I experiments/coda-hush/check.py "$D" 300
 python3 -I experiments/coda-hush/after.py "$D"
+python3 -I experiments/coda-hush/after_review.py "$D"
 ```
 
-Expect 71 pauses in 451 pairs, 0.1662 expected, p 0.6290 and "READING: no change of more than 8 points"; the second count gives 71, 61 and 451 with 74.2 expected. With four processes the score takes up to ten minutes, the second count three and the last checks eleven. No manual step.
+Expect 71 pauses in 451 pairs, 0.1662 expected, p 0.6290 and "READING: no change of more than 8 points"; the second count gives 71, 61 and 451 with 74.2 expected. With four processes the score takes up to ten minutes, the second count three and the last checks eleven. The review checks take about seven. No manual step.
+
+**Where the tables come from.** 42 of the 46 are text in this repository. The four large ones hold 423 of the 451 cases. They and the 12 added recordings are pinned here by hash but stored only in a contributor's fork, which the block above downloads. If it disappears, [beat_clicks.py](beat_clicks.py) makes the four again from 899 one-minute files of NOAA (167 GB pass through, 20 GB stay, see [Side by side](#side-by-side)). We did that on 23 December 2026. The rebuilt files do **not** match the pinned hashes. Their number of clicks agrees with a reviewer's count of the pinned ones (472,537 with the 42 text tables), and so do the click times and directions of all 3,562 tracks that [beat-pace-trains.txt](beat-pace-trains.txt) lists for three of the four. `after_review.py` was run on the rebuilt tables, and its first line equals the recorded score digit for digit.
 
 ## After another whale's coda
 
