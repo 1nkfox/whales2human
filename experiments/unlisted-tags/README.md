@@ -2,7 +2,7 @@
 
 The per-click table of [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) holds 150 tags. Its authors use 118 of them. **They mark the other 32, with 3.70 of the 7.56 million clicks, as exposed to sonar, and drop them** ([supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd), "Data pre-processing"). The click table itself does not say so. @siriusfreak found that 30 of them had entered [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). `sonar.py` reads the mark of each tag from the authors' own table: 32 of 32 say `sonar`, 118 of 118 `no_sonar`. The tags are named in [results/sonar.txt](results/sonar.txt).
 
-Exposed means that the whale met sonar at some time while it wore the tag. The table does not say when, so parts of these records may be undisturbed.
+Exposed means that the whale met sonar at some time while it wore the tag. The table does not say when, so parts of these records may be undisturbed. And `no_sonar` means that no exposure is known.
 
 ```sh
 E=experiments/unlisted-tags
