@@ -2886,6 +2886,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 ([#1560](https://github.com/DenisSergeevitch/whales2human/pull/1560)). No discovery changed. [Alike by setting or by reply](theories/current/agreement-scale.md) finds that whales in one episode use the same kinds of coda about equally often whether or not one has just heard the other. Reused dates, exploratory. The listener stage remains open.*
 
+*Reviewed 2026-12-22 ([#1752](https://github.com/DenisSergeevitch/whales2human/pull/1752)). No discovery changed. [Changing together](theories/current/joint-switch.md) does not show that voices change their kind of coda at the same time. A lead on episodes with two voices was found after the result and waits for new dates. The listener stage remains open.*
+
 *Reviewed 2026-12-22 ([#1530](https://github.com/DenisSergeevitch/whales2human/pull/1530)). No discovery changed. [Wearing away a pattern](theories/failed/call-memory.md) asked if calls of other whales weaken a caller’s habit of repeating itself. The prediction failed on reused dates, and a moderate effect could have been missed. The listener stage remains open.*
 
 *Reviewed 2026-12-22 ([#1750](https://github.com/DenisSergeevitch/whales2human/pull/1750)). No discovery changed. [Short common codas](theories/failed/zipf-brevity.md) finds that common coda types of seven Pacific clans are neither shorter nor quicker than rare ones. Reused table, exploratory. No finding used this idea.*
