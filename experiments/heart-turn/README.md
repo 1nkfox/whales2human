@@ -9,6 +9,7 @@ python3 -I experiments/heart-turn/score.py S06 --real        # also --planted
 python3 -I experiments/heart-turn/check.py S06               # about two minutes
 python3 -I experiments/heart-turn/course.py S06
 python3 -I experiments/heart-turn/swing.py S06
+python3 -I experiments/heart-turn/false_turns.py S06
 python3 -I experiments/heart-turn/figure.py S06 turn.png
 ```
 
