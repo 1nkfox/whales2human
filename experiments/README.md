@@ -24810,7 +24810,10 @@ python3 -IB experiments/opening_gap_check.py "$OLD" "$MAY" "$MAY/gap.log"
 Expect 931, 782 and 508 eligible ticks. Target 5 is the outside opening,
 2 is B's next mark. The checker enumerates 4,429, 3,801 and 3,954 matched
 opening pairs and 725, 1,025 and 1,504 B pairs on the primary grid.
-It checks both confusion matrices and scores. The offset and omission
+It checks both confusion matrices and scores. For target 5 on older tags
+it also prints the post hoc date resampling results. Expect −.015 with
+equal pair weights, +.112 with equal date weights and +.003 when dates
+with fewer than 100 pairs are excluded from the latter. The offset and omission
 checks and the post hoc first and no-B rows are in the primary script only.
 
 ## Fixed clock for wearer marks

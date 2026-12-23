@@ -5,7 +5,7 @@ import sys
 from collections import defaultdict
 from itertools import accumulate, product
 from pathlib import Path
-from statistics import mean
+from statistics import mean, quantiles
 
 import soundfile
 import xlrd
@@ -80,6 +80,28 @@ def recount(old, may):
             )
 
 
+def date_weights(pairs):
+    """Post hoc sensitivity for the seven older dates, one tag each."""
+    by_tag = defaultdict(list)
+    for p, n in pairs:
+        # For a binary flag, credit is (1 + positive - negative) / 2.
+        by_tag[p[0]].append(((p[6] - n[6]) - (p[7] - n[7])) / 2)
+    totals = [(sum(row), len(row)) for row in by_tag.values()]
+    assert len(totals) == 7
+
+    def pooled(sample):
+        return sum(d for d, n in sample) / sum(n for d, n in sample)
+
+    for label, sample in [
+        ("pairs", totals),
+        ("dates", [(d / n, 1) for d, n in totals]),
+        ("dates >=100 pairs", [(d / n, 1) for d, n in totals if n >= 100]),
+    ]:
+        draws = (pooled(s) for s in product(sample, repeat=len(sample)))
+        bounds = quantiles(draws, n=40, method="inclusive")
+        print(label, pooled(sample), bounds[0], bounds[-1])
+
+
 def check(old, may, path):
     expected = set()
     scores = {}
@@ -131,6 +153,8 @@ def check(old, may, path):
                         < 1e-10
                     )
             print("verified", target, len(pairs))
+            if panel == "old" and target == 5:
+                date_weights(pairs)
 
 
 if __name__ == "__main__":

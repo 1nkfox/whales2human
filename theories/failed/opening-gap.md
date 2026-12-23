@@ -1,4 +1,4 @@
-# A pause before the clicks lost to an earlier pause on the older tags
+# The older dates do not distinguish the two gaps reliably
 
 T02 · [#2178](https://github.com/DenisSergeevitch/whales2human/pull/2178) · @ormeilu · 23 December 2026 · exploratory
 · [Plan](../../experiments/opening-gap-plan.md) · [Replay](../../experiments/README.md#opening-gap)
@@ -6,10 +6,11 @@ T02 · [#2178](https://github.com/DenisSergeevitch/whales2human/pull/2178) · @o
 In [#2170](https://github.com/DenisSergeevitch/whales2human/pull/2170)
 the click pattern alone recovered much of the timing gain from labelled
 coda openings. How much does that pattern already tell us about the labels?
-**A preceding gap identified openings well in both catalogues, but its
-timing advantage failed.** At equal click count the immediate gap scored
+**Both gaps helped identify openings. The immediate gap missed the
+planned .05 advantage on the older tags.** At equal click count the immediate gap scored
 .804 against .819 for the older gap on the 2015–16 tags. It won on both
-May 2018 dates. Retire the predicted advantage across panels.
+May 2018 dates. We retire the prediction of a consistent advantage.
+The order on the older dates depends on how much each date counts.
 
 ## Same number of clicks, different gaps
 
@@ -48,6 +49,28 @@ Omitting each stream in turn leaves I minus O in −.052 to +.025,
 140a files 15 and 16 gives .815 vs .711. Shifting the grid 100 ms gives
 .829 vs .820, .827 vs .712 and .943 vs .859. The older contrast
 changes sign. These are sensitivity ranges. Pairs share ticks and whales.
+
+## How much weight does each date get?
+
+[The review](https://github.com/DenisSergeevitch/whales2human/pull/2178#issuecomment-7996628499)
+pointed out that 103a supplies 2,180 of the 4,429 older pairs. Dropping
+that date changes the immediate minus older score from −.015 to +.025.
+The immediate gap wins on four of seven dates. Two wins come from just
+14 and 53 pairs.
+
+| Weighting on older tags | I minus O | Middle 95% of date resamples |
+| --- | ---: | ---: |
+| Equal pairs as planned | −.015 | −.071 to +.113 |
+| Equal dates | +.112 | −.025 to +.266 |
+| Equal dates with at least 100 pairs | +.003 | −.088 to +.094 |
+
+These are post hoc sensitivity checks. Each tag covers one date.
+We drew whole dates with replacement, keeping every pair on each draw.
+We enumerated all 7⁷ ordered draws of seven dates, or 5⁵ draws of five
+after the 100-pair screen. The endpoints interpolate the 2.5th and
+97.5th percentiles over the full enumeration. They can differ slightly
+from a random sample of draws. Every range spans zero and the planned
++.05 lead. These recordings cannot settle which gap works better.
 
 ## Does B start in the next 200 ms?
 
@@ -107,7 +130,7 @@ The corresponding labels may have been assigned using later clicks.
 band click within a stream. I vs O then scores .767 vs .790, .755 vs
 .668 and .952 vs .856. Separately excluding bands containing any B mark
 gives .913 vs .889, .871 vs .695 and .917 vs .820. The latter uses labels
-withheld from the predictor. Even that screen leaves the older lead
+withheld from the predictor. Even that screen leaves the immediate gap's lead on the older tags
 below .05. For B's next start after that screen, I loses to O in all
 three panels (.642 vs .672, .666 vs .710, .391 vs .509).
 
