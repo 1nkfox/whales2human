@@ -114,6 +114,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1762](https://github.com/DenisSergeevitch/whales2human/pull/1762). No discovery changed and the progress bar is unchanged. [Rhythms of three oceans](theories/current/rhythm-universals.md) often end with a long last gap in the Pacific and the Mediterranean, not in the usual calls of the Caribbean clan EC1 (corrected after review). Separate shared rhythms are not shown, though the frozen rule passed. Hunting clicks also end with a late last click, by about 6%.*
 
+*Reviewed 2026-12-23 in [#2356](https://github.com/DenisSergeevitch/whales2human/pull/2356). No discovery changed. [Morse timing across three codas](theories/failed/morse-timing.md) fits at most four mixed triples in 1,726 on reused data. A timing match cannot establish a message.*
+
 2026-12-23 · @weals-theater · [#1885](https://github.com/DenisSergeevitch/whales2human/pull/1885) · No discovery changed. [Only five of 2,381 reversed calls fit another type as closely as the original](theories/failed/reversed-forms.md). The prediction failed on reused data.
 
 *Reviewed 2026-12-22 in [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md) seems to be visible in tag records, by a plan tested on held-out tags, and is not found when the tag has come off the whale. The planned form of that control was blind and is corrected. Physiology, no call involved.*
