@@ -2,7 +2,7 @@
 
 [Plan](id-markgallery-plan.md) · [Edits](id-markgallery-edits.csv) · [All cells, dated strata and omissions](id-markgallery-summary.csv)
 
-Markdistractor 6a69704ae produced 403 nonfinalist exclusions on 144 original #2221 natural requests. In 15 the excluded label is the correct one, already outside the original pair. Exclude these from the main comparison, leaving 388 edits on the same 144 requests. These comprise 364 enrolled edits and 24 edits on 12 newcomers, all 5130 on 1 February. The estimates describe repeated perturbations, not 388 independent requests.
+[The exclusion audit](id-markdistractor.md) produced 403 nonfinalist exclusions on 144 original #2221 natural requests. In 15 the excluded label is the correct one, already outside the original pair. Exclude these from the main comparison, leaving 388 edits on the same 144 requests. These comprise 364 enrolled edits and 24 edits on 12 newcomers, all 5130 on 1 February. The estimates describe repeated perturbations, not 388 independent requests.
 
 Each letter changes one stage from original (O) to fully component-purged (P). The first is verifier training and scaling, the second is scoring gallery, the third is direct classifier training. Even O galleries drop the excluded label, preserving every surviving reference. Removing a nonfinalist alone leaves ranks and scores of the surviving pair untouched. OOO and PPP match markdistractor exactly within 1e-10 for scores. Hybrid cells retain information about the excluded label and serve only to diagnose mechanisms.
 
@@ -29,9 +29,9 @@ Of the final changes by date, POO reproduces 4/5 on Feb 1, 6/7 on Feb 3, 4/4 on 
 
 ## Replay
 
-Follow markdistractor for #2221 inputs D and environment. The final argument is its edit table. Run from repository root.
+Follow [the exclusion audit](id-markdistractor.md) for #2221 inputs in ../inputs and environment. The final argument is its edit table. Run from repository root.
 
 ```
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markgallery.py D ../research-id-runoff/experiments ../research-id-markdistractor/experiments/id-markdistractor-edits.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markgallery.py ../inputs ../research-id-runoff/experiments experiments/id-markdistractor-edits.csv
 git diff --exit-code -- 'experiments/id-markgallery-*.csv'
 ```

@@ -23,11 +23,17 @@ All 403 removals also remove clips carrying other labels through the original PC
 
 Deleting only the nonfinalist's own clips while refitting and keeping co-recorded material is a diagnostic control. At fixed verifier weights this change would leave both finalists and the direct comparison untouched because surviving scores are independent per label. In the 388 other-name edits, this refit alone changes 50 leaders, nine direct decisions and 34 agreement choices relative to the original. Adding the shared-component purge changes 32 leaders, 15 direct decisions and 23 gate choices relative to that control. Changes overlap and can reverse. This control cannot serve as a clean missing-name test. It demonstrates sensitivity to refitting even with the two surviving histories held intact. The catalogue labels do not establish physical sources.
 
+## Mechanism and attempted safeguards
+
+[Separating model and gallery changes](id-markgallery.md) reproduced 19 of 21 transitions by refitting the verifier alone. It also introduced ten transitions absent after the full purge. [Restricting the verifier to the finalists](id-marklocal.md) lost four correct decisions on the 106 supported queries. [Requiring robust historical support](id-markcoverage.md) lost 27 correct natural calls to prevent one error. These are retrospective diagnostics on the same small catalogue. The proposed labels do not independently establish who clicked.
+
 ## Replay
 
-Follow runoff 72e6cb5dc id-runoffmask.md for dependencies, and include its id-runoffmask-decisions.csv under D. The script checks natural and available masked outcomes before reporting.
+Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.
+
+Follow [the pinned #2221 replay](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) for dependencies, and include its id-runoffmask-decisions.csv under ../inputs. The script checks natural and available masked outcomes before reporting.
 
 ```
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markdistractor.py D ../research-id-runoff/experiments
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markdistractor.py ../inputs ../research-id-runoff/experiments
 git diff --exit-code -- 'experiments/id-markdistractor-*.csv'
 ```

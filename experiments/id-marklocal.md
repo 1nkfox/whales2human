@@ -28,9 +28,9 @@ The planned benefit fails. The unresolved limitation is the first return of name
 
 ## Replay
 
-Follow runoff 72e6cb5dc id-runoffmask.md inputs and environment. Copy its id-runoffmask-decisions.csv under D. Verify all 449 original outcomes. The all and unsupported rows retain original direct decisions for coverage accounting. Dated and ID strata restrict both methods to supported cases.
+Follow [the pinned #2221 replay](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) inputs and environment. Copy its id-runoffmask-decisions.csv under ../inputs. Verify all 449 original outcomes. The all and unsupported rows retain original direct decisions for coverage accounting. Dated and ID strata restrict both methods to supported cases.
 
 ```
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_marklocal.py D ../research-id-runoff/experiments
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_marklocal.py ../inputs ../research-id-runoff/experiments
 git diff --exit-code -- 'experiments/id-marklocal-*.csv'
 ```

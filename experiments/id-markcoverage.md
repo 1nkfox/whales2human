@@ -33,7 +33,7 @@ query's own label qualifies. Of 144 natural queries 115 have at
 least two eligible candidates, 29 one, and none zero. The actual
 first-stage leader qualifies on 83. The Feb 18 5703 label loses
 its second date if component 161 is omitted, as in
-[mark161](../../research-id-mark161/experiments/id-mark161.md).
+[mark161](https://github.com/DenisSergeevitch/whales2human/pull/2336).
 
 In 305 masked trials, 123/161 enrolled queries retain their actual
 label. The other 144 trials include 132 hidden and 12 naturally
@@ -66,18 +66,18 @@ uses the observed batch. On .80 alone the robust veto keeps
 five hits, two wrong enrolled and two newcomer errors, down
 from 32, three and eight. Full details are in the summary.
 
-[Three dates](../../research-id-historyveto/experiments/id-historyveto.md)
-and [daily confirmation](../../research-id-dayvotes/experiments/id-dayvotes.md)
+[Three dates](https://github.com/DenisSergeevitch/whales2human/pull/2142)
+and [daily confirmation](https://github.com/DenisSergeevitch/whales2human/pull/2145)
 are earlier rules applied here to #2221 calls. Unlike the
-[scoring-day veto](../../research-id-galleryjack/experiments/id-galleryjack.md)
-or [component refits](../../research-id-markvote/experiments/id-markvote.md)
+[scoring-day veto](https://github.com/DenisSergeevitch/whales2human/pull/2320)
+or [component refits](https://github.com/DenisSergeevitch/whales2human/pull/2336)
 only the candidate's historical coverage changes for the new veto.
 Repeated fits and masks reuse clips. Neither historical support
 nor a catalogue match confirms a physical caller.
 
 ## Replay
 
-As in [#2221](../../research-id-runoff/experiments/id-runoff.md)
+As in [#2221](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoff.md)
 at 72e6cb5dc, place id-pcmfolds-edges.csv, id-shortlist-decisions.csv
 and id-frontier-witnesses.csv in ../inputs. Use Python 3.11,
 NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2. The script

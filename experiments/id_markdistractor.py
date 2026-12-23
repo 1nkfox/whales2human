@@ -126,4 +126,3 @@ for tag,subset in [('nonself',[r for r in rows if r['group']!='self']),
     if subset:
         stats.extend(summary(tag,subset))
 write('summary',stats)
-
