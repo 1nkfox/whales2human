@@ -3000,3 +3000,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#335](https://github.com/DenisSergeevitch/whales2human/pull/335). No discovery changed. [A caller's acceleration across solo codas](theories/failed/caller-acceleration.md) did not improve held-out forecasts of another voice starting within 10 s (gain −0.00856, 3/7 dates).*
 
+*Reviewed 2026-12-20 in [#354](https://github.com/DenisSergeevitch/whales2human/pull/354). No discovery changed. [Matching stroke changes after feeding buzzes](theories/failed/stroke-matching.md) raised error on three of four pairs. This separate recipient test leaves the coda findings intact.*
+
