@@ -41608,7 +41608,7 @@ Expect 9 and 13 links. Joint phase gives 2 and 5 exact orders. Grid method 0 com
 
 ### T-1533 longer self-history rival · #2064
 
-[Frozen plan](task-self-history-plan.md) · [group-fold scores](task-self-history-fold-scores.csv) · [analysis](task_self_history.py) · [independent recount](task_self_history_check.py).
+[Frozen plan](task-self-history-plan.md) · [review recount](task-self-history-plan.md#recount-clarification-in-review) · [group-fold scores](task-self-history-fold-scores.csv) · [analysis](task_self_history.py) · [independent recount](task_self_history_check.py).
 
 With `$MAPTASK_ZIP` set to the pinned private HCRC archive, run:
 
