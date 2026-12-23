@@ -79,4 +79,4 @@ The scan first began with an earlier rule. An audit with made-up whales then sho
 
 ## Next test
 
-**Pauses, on recordings that nobody has opened.** Stations 4, 5, 6 and 8 of the same archive list 993 days with sperm whales in these seasons. First fix a check that a loud whale does not trip, on stations 14 and 16. Whether shots are heard at the new stations is not checked. The no fails if pauses begin in step with the shots there.
+**Pauses, in longer recordings.** The same recorders also took 11 minutes every 20 minutes, up to 4 kHz, with about 60 shots instead of 6. We have not opened them at the four test stations. On stations 14 and 16 a sperm whale can be followed in them: in 39 of 60, and 34 of these click as fast as the whale in the short recording right after. First fix a check that a loud whale does not trip. The no fails if pauses begin in step with the shots.
