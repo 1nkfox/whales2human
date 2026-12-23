@@ -131,3 +131,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
 
 *Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
+
+*Reviewed 2026-12-23 in [#86](https://github.com/DenisSergeevitch/whales2human/pull/86). No launch finding changed. [W04](discoveries/fourth-click-dominica.md) now has a cross-annotation reproduction on reused S01 encounters: 29/62 sharp cases reached seven clicks versus 7.6667 expected, with 364 mild openings. The full-call-label and broad-group comparisons are descriptive.*
