@@ -774,6 +774,7 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1805 · Order of calls beyond repeats, no direction in the Pacific](call-entropy/README.md)
 
+[T-1793 · Hunting click gaps and the phase of the stroke](click-stroke/README.md)
 [T-1742 · A clan's calls near strangers](near-strangers/README.md)
 
 [T-1813 · Same company in different clans](same-company/README.md)
@@ -789,6 +790,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1794 · Calls broken off and started again](slips/README.md)
 
 [T-1796 · Bits a second in nine clans](bit-rate/README.md)
+
+[T-1784 · Which way sleeping whales face](sleepers-face/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
@@ -9082,6 +9085,36 @@ Both screens leave 261 count turns. The gain is −0.01578 clicks. All 204 rhyth
 ```sh
 python3 -IB experiments/other_count_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release298.json"
 ```
+
+## Positive rate control
+
+[T-89 rate-model follow-up](../theories/failed/positive-control.md#rate-model-follow-up-in-449)
+· [frozen exploratory plan](positive-rate-plan.md) ·
+[episode aggregates](positive-rate-episodes.tsv). Use the same S23 CSV
+as above. Python 3.11+ standard library only.
+
+```sh
+D="$HOME/whales2human-inputs"
+F="$D/S23/spermwhale_sonar_state_series.csv"
+python3 -I experiments/positive_rate_tests.py
+python3 -I experiments/positive_rate_check.py --self-test
+python3 -I experiments/positive_rate.py "$F" --episodes > "$D/rate-main.tsv" 2> "$D/rate-main.log"
+python3 -I experiments/positive_rate_check.py "$F" --episodes > "$D/rate-check.tsv" 2> "$D/rate-check.log"
+```
+
+Expect 14 of 31 exposure episodes on six tags, O 37, E 69.713873,
+O/E 0.530741, sign-flip p 0.031250 and tag-bootstrap 95% interval
+0.436948–0.701449. Controls score four episodes on four tags, O/E
+0.663239 and p 0.437500. The required coverage was 20, so the verdict
+is **INCONCLUSIVE_FOR_COVERAGE**, not a pass. Both replays also print
+`COVERAGE_CEILING 15/31`: 16 of the 31 starts are on sw05_199a/b/c,
+which have no Baseline rows, so the 20-period gate is unreachable on
+this file. The 120-minute and prior-state sensitivities score five and
+eight episodes and have no vote. Both implementations reproduce all 37
+episode aggregates and all scores. The checker has a header and
+descriptive exclusion text; the primary TSV uses short exclusion codes
+and zeros for unavailable reference fields. Seventeen primary boundary
+assertions and independent self-tests pass.
 
 ## Type switching
 
@@ -39032,9 +39065,10 @@ P="$D/env/bin/python"; E=experiments/gulf-clocks
 "$P" $E/power.py "$D"
 "$P" $E/recount.py "$D"
 "$P" $E/own_clock.py "$D"
+"$P" $E/early.py "$D"
 ```
 
-Under a minute each. Expect `fitted 28, mirrored 32, zero 27` and p about .79. `after.py` and `power.py` were chosen and written after the score.
+Under a minute each. Expect `fitted 28, mirrored 32, zero 27` and p about .79. `after.py` and `power.py` were chosen and written after the score, `early.py` after the review.
 
 ## Left before the click
 
@@ -42748,4 +42782,36 @@ The recount expects the same counts and −0.00857. Each `--details`
 row gives tag, REC, the four S01 or S19A row numbers (header is row
 one), local role, I1–I3 in seconds, the cue and the outcome (1 if
 another role started within 10 s). No manual choices.
+
+## T-354 Stroke matching
+
+[Question and misses](../theories/failed/stroke-matching.md) ·
+[Plan](stroke-matching-plan.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+· [S164F](../SOURCES.md#s164f-double-deployments). Use the same input as
+[the double deployment check](#two-tags-on-one-whale). Tested with
+Python 3.12.5. Run from the repository root. No manual annotation.
+The scripts verify the archive digest. The R time-class warnings are
+expected. We use epoch seconds and check 60-second steps.
+
+```sh
+D=$(mktemp -d)
+f=Supplementary_data.Rdata
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/stroke_matching.py "$D/$f" --cases > "$D/scores.txt"
+head -39 "$D/scores.txt"
+"$P" -I experiments/check_stroke_matching.py "$D/$f" "$D/scores.txt"
+```
+
+Groups 0–3 are 241, 244/245, 255 and 259. Expect 2,022 cases,
+917 marked, 405 wins, 1,175 ties and 442 losses. Equal-pair MSE
+3.911927 → 3.929702. The checker ends with `checked 2022`.
+In the score table s3 repeats B's last count, own fits B, context
+uses both histories, cue is the update, always ignores the flag,
+main adds the flag to the fit and both adds the update to main.
+Each case line gives donor tag, one-based A cue and B target rows,
+buzz flag, A and B changes and the signed context and cue errors
+(observed minus forecast). Keep this output outside the checkout.
 
