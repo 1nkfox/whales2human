@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 by @SeiOkami with Codex in [#2081](https://github.com/DenisSergeevitch/whales2human/pull/2081). No discovery changed and the progress bar is unchanged. The [S01/S19A record audit](experiments/cross-export-event-correspondence.md) finds 3,774/3,933 unique date-and-catalogue-key links; 41 have metadata differences and 159 do not link. The exact dialogue key links 2,784 rows, with seven duplicate key groups. This is table-record correspondence, not acoustic or animal identity.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -30,6 +28,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @weals-theater · [#1901](https://github.com/DenisSergeevitch/whales2human/pull/1901) · No discovery changed. [Row order lost 4.25 percentage points of label changes in May and none at the birth](theories/failed/export-runs.md). The test concerns export order. The original catalogue key is absent.
 
 *Reviewed 2026-12-23, [#1847](https://github.com/DenisSergeevitch/whales2human/pull/1847). No discovery changed and the progress bar is unchanged. [W01 and W04 were recounted](experiments/claims-multiplicity/README.md) from their text and both stand on reused recordings. The W04 page now names the May sheets it leaves out.*
+
+*Reviewed 2026-12-23 by @SeiOkami with Codex in [#2081](https://github.com/DenisSergeevitch/whales2human/pull/2081). No discovery changed and the progress bar is unchanged. The [S01/S19A record audit](experiments/cross-export-event-correspondence.md) finds 3,774/3,933 unique date-and-catalogue-key links; 41 have metadata differences and 159 do not link. The exact dialogue key links 2,784 rows, with seven duplicate key groups. This is table-record correspondence, not acoustic or animal identity.*
 
 2026-12-23 · @weals-theater · [#1878](https://github.com/DenisSergeevitch/whales2human/pull/1878) · No discovery changed. [Fixed-phase peaks passed in 7 of 15 HAT files and none of the 11 planned files](theories/failed/buoy-second.md). The eleven-file prediction failed, but the HAT extension supports retaining a diagnostic. The instrument source remains unverified.
 
