@@ -65,6 +65,8 @@ def main():
         return ka + len(B) * kb / nb + len(C) * kc / nc, np.percentile(d, [2.5, 97.5])
     est, ci = total(ka, sum(b.values()), len(b), sum(lc.values()), len(lc))
     print(f"strata {len(A)} {len(B)} {len(C)}; estimated held rows {est:.0f} [{ci[0]:.0f}, {ci[1]:.0f}]")
+    eb, cb = total(ka, sum(lb.values()), len(lb), sum(lc.values()), len(lc))
+    print(f"  missed rate from blind labels only: {eb:.0f} [{cb[0]:.0f}, {cb[1]:.0f}]; blind against extra, Fisher p={stats.fisher_exact([[sum(lb.values()), len(lb) - sum(lb.values())], [sum(le.values()), len(le) - sum(le.values())]])[1]:.2f}")
     print("blind sample alone", share(sum(r["label"] == "POS" for r in chk.values()), len(chk)))
     ab = lambda src, i: src[i]["about"] in ("calls", "whales")
     kwa = sum(ab(rev, i) for i in A if held[i])
@@ -120,6 +122,8 @@ def main():
         for z in x["sources"].split():
             S[z].add(pr[i])
     T = {pr[i] for i in range(N) if v[i] != "NONE"}
+    words, cites = G.pop("early-words"), G.pop("early-source")
+    print("seven development dates: tag or date", len(G["early"]), "| or only words such as 'seven dates'", len(words - G["early"]), "| only cite S01, S06 or S19A", len(cites - words - G["early"]))
     print("PRs with a test", len(T), "| touching any group", len(set().union(*G.values())))
     for g, z in sorted(G.items(), key=lambda t: -len(t[1])):
         print(f"  {g:8s} {len(z)} PRs, {len(H[g])} read as held")

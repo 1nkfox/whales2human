@@ -2,7 +2,7 @@
 
 2026-12-23 · @shinzo13 · [#1847](https://github.com/DenisSergeevitch/whales2human/pull/1847) · by Claude Code · [Plan](plan.md), committed before any outcome
 
-**W01 and W04 both reproduce and are supported by dates, W04 in the Caribbean only. Across the project the number of positive verdicts is about what chance alone could give, while the p-values contain far more small ones than chance would. So a count of positives says little here, and each finding rests on its own dates.**
+**W01 and W04 both reproduce and are supported by dates, W04 in the Caribbean only. Across the project the number of positive verdicts is not clearly above what chance could give. That reading is sensitive to which labels are used: about 104 held rows with a later unblinded sample, about 145 with the blind sample alone. The p-values contain far more small ones than chance would. Each finding rests on its own dates.**
 
 The code was written from the text of the two pages. The project's scripts were read afterwards, to explain differences. A second program that shares no code with the first recounts both. It covers every collection except May 2018. All recordings had been scored before, so nothing here is a new test of a whale.
 
@@ -67,14 +67,15 @@ The [T-28 transfer](../../discoveries/fourth-click-new-encounters.md) (7/19 vs 0
 
 [LOG.md](../../LOG.md) holds 1,666 contribution rows from 1,565 PRs. [T-955](../selection-audit.md) counted 143 and abstained, because its two readings disagreed on 17%, mostly over failed against inconclusive. This count therefore rests on *held* against everything else.
 
-**Reading error.** Rules were frozen on 60 rows, then compared with 100 fresh rows labelled blind. They disagreed on 6 of 100 for held against the rest, under the planned 10%, and on 17 of 100 over all four classes. But the rules found only 6 of the 11 held rows. So I also read all 79 rows the rules called held, and 100 more rows outside `theories/failed/`. That second sample was added after the check.
+**Reading error.** Rules were frozen on 60 rows, then compared with 100 fresh rows labelled blind. They disagreed on 6 of 100 for held against the rest, under the planned 10%, and on 17 of 100 over all four classes. But the rules found only 6 of the 11 held rows. So I also read all 79 rows the rules called held, and 100 more rows outside `theories/failed/`. That second sample was added after the check and was not blind.
 
 | | Rows |
 | --- | ---: |
 | Called held by the rules | 79 |
 | Of these, held on reading | 60 |
-| Estimated held in the whole log | **104 (95% 87 to 156)** |
-| Of these, about whales or their calls | 71 (57 to 121) |
+| Estimated held in the whole log, blind labels only | **145 (95% 99 to 242)** |
+| The same, with the 100 later labels | **104 (95% 87 to 156)** |
+| Of the 104, about whales or their calls | 71 (57 to 121) |
 | Tests, by the hand rate | 1,533 |
 | Tests with a yes or no answer | 1,100 |
 
@@ -84,7 +85,7 @@ The [T-28 transfer](../../discoveries/fourth-click-new-encounters.md) (7/19 vs 0
 | 5% | 77 | 55 |
 | 23.5%, the median of the [null bench](../../tools/null-bench.md) | 360 | 258 |
 
-By the planned reading, 104 lies within twice the expectation at 5%, so **chance is enough for the count**. The count does not show that chance is the cause, nor which findings are real. Tests are not independent, and many positives are about method or repeat an earlier one.
+The two estimates differ in the rows the rules missed outside `theories/failed/`: 5 held of 35 in the blind sample, 5 of 100 in the later one (Fisher p .13). The planned limit was twice the expectation at 5%, or 153. Both estimates lie below it, but 145 only just, and both intervals reach past it. So **chance may be enough for the count, and this sample cannot settle it**. More rows labelled blind would. The count does not show that chance is the cause, nor which findings are real. Tests are not independent, and many positives are about method or repeat an earlier one.
 
 ## p-values
 
@@ -98,14 +99,16 @@ After the check sample I repaired the reader of p-values: it had read "no-tail 1
 
 | Recordings | PRs that name them | Held among the rows read |
 | --- | ---: | ---: |
-| Seven Dominica development dates | 977 | 40 |
+| Seven Dominica development dates | 706 | 22 |
 | Later Dominica dates | 488 | 18 |
 | 20 and 23 May 2018 | 295 | 18 |
 | 12 April 2016, `sw103a` | 202 | 6 |
 | Main Pacific collection | 148 | 7 |
 | Birth, 8 July 2023 | 74 | 4 |
 
-These are upper limits: a page can name a date without scoring it. At least one group is named by 1,124 of 1,470 PRs with a test.
+A page can name a date without scoring it. The first row counts a tag or calendar date of the seven. Another 78 PRs only use words such as "seven dates", some of them about other recordings, and 221 only cite S01, S06 or S19A. Some of those may have scored the seven dates without naming them. The other rows also match source IDs or phrases, such as S04 for May 2018. At least one group is named by 1,015 of 1,470 PRs with a test.
+
+An earlier version gave 977 and 1,124, because it took any mention of S01, S06 or S19A for the seven dates. S01 also holds the 2005 to 2012 table. @DenisSergeevitch found this in review, and that the count of held rows leaned on the unblinded labels.
 
 **Is a used date called new?** Among PRs after the first on each group:
 
@@ -126,7 +129,7 @@ No finding is withdrawn. The W04 page now names its May exclusion. A useful habi
 
 - All labels come from one AI agent, once. Of seven rows read twice, six agreed on held or not.
 - Rows are not tests. One row can hold many comparisons, and unlogged attempts are invisible.
-- The estimate of 104 depends on none of 58 checked failed pages being held. If a few are, the total rises, which the interval includes.
+- Both estimates of held rows depend on none of 58 checked failed pages being held. If a few are, the total rises, which the intervals include.
 - Dates are taken as independent. Neighbouring days can share whales.
 
 [Replay](../README.md#claims-and-multiplicity)

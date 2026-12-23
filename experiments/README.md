@@ -42687,4 +42687,4 @@ git worktree add /tmp/log-base 15e5f526d
 .venv/bin/python -I $P/reuse.py /tmp/log-base /tmp/log-rows.csv show
 ```
 
-Expect W01 154/162 and 268/285, W04 47/98 vs 12.00, and an estimate of 104 held rows (87 to 156). The hand labels use row numbers of the log at `15e5f526d`, so the last three read that version.
+Expect W01 154/162 and 268/285, W04 47/98 vs 12.00, and an estimate of 104 held rows (87 to 156), or 145 (99 to 242) from the blind labels only. The hand labels use row numbers of the log at `15e5f526d`, so the last three read that version.

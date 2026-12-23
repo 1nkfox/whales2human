@@ -83,8 +83,14 @@ def intervals(s):
     return out
 
 
+# tags and calendar dates of the seven Dominica development dates (16, 24 and 29 April 2014; 2, 19, 26 and 31 March 2015)
+EARLY = (r"(?<![\d.,])(?:sw)?(?:1[45]_?)?(?:0(?:61|78|85|90)|1(?:06|14|19))[a-d](?:\d{3})?\b|\bsw(?:1[45]_)?(?:0(?:61|78|85|90)|1(?:06|14|19))\b"
+         r"|\b(?:16|24|29) Apr(?:il)?,? 2014|\bApr(?:il)? (?:16|24|29),? 2014|\b(?:2|19|26|31) Mar(?:ch)?,? 2015|\bMar(?:ch)? (?:2|19|26|31),? 2015"
+         r"|2014-04-(?:16|24|29)|2015-03-(?:02|19|26|31)")
 GROUPS = {
-    "early": r"\bS01\b|S19A|\bS06\b|sw0(61|78|85|90)[abc]|sw1(06|14|19)[ab]|seven (early|development|dates)|development dates",
+    "early": EARLY,
+    "early-words": r"\b(?:[Ss]even|7) (?:\w+[- ]){0,3}(?:development|dates|days)\b|\b[Dd]evelopment (?:dates?|days?|tags?|recordings?|encounters?)\b",
+    "early-source": r"\bS01\b|\bS06\b|S19A",
     "later": r"later (S01 |S19A |Dominica |test )?dates?\b|six (later|spent)|F04|sw(091|097|100|115|133|134)[abc]?\b|\b(091|097|100|115|133|134)[abc]\b",
     "sw103a": r"\bs?w?103a\b",
     "may": r"\bS04\b|May 2018|(20|23) May\b|May (20|23)\b|sw14[03][abc]\b",
