@@ -20,6 +20,21 @@ its exact-window precision drops from 32.77% to 24.37%. The limited
 benefit is for a reviewer seeking distinct annotated interactions.
 It does not improve the underlying detector or identify animals.
 
+## Would a random subset also beat score ranking?
+
+Yes, in expectation. After seeing the primary result we [specified](id-alertruns-uniform-plan.md)
+a [uniform sampling check](id_alertruns_uniform.py). For each episode with
+m exact alerts among n, the chance of missing all of them in k draws
+without replacement is C(n−m,k) / C(n,k). Sum the complementary
+probabilities within the file quotas or across the whole pool.
+
+At 238 alerts the expected counts were 43.03 episodes within files
+and 43.18 globally, between 36 by ranking and 52 by disjoint selection.
+Expected exact windows were 68.28 and 73.19, both above 58. Without
+CETI23-203, 77 alerts gave 25 episodes by disjoint selection versus
+expectations of 19.15 and 19.45. These are descriptive expectations
+on fixed recordings. Replay with `python3 -IB experiments/id_alertruns_uniform.py`.
+
 ## Dependence and definition checks
 
 Group CETI23-203 contributes 297 alerts and 104 target episodes.
