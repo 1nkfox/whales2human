@@ -210,7 +210,8 @@ def main() -> None:
         raw_items.append(dict(spec=sp, x_raw0=x_raw[:, 0].copy(), x_bp0=x_bp[:, 0].copy(), env0=env[:, 0].copy(), p_floor=p_floor, coh=coh))
 
     cals = {am: al.calibrate_deployment_geometry(cl, c_by_dep[am], strict=False) for am, cl in sorted(clicks_by_dep.items())}
-    assert all(c["passed"] for c in cals.values()), f"Calibration failed: {cals}"
+    if not all(c["passed"] for c in cals.values()):
+        raise RuntimeError(f"Calibration failed: {cals}")
 
     by_date: dict[str, list[dict]] = defaultdict(list)
     for it in raw_items:
@@ -361,7 +362,20 @@ def main() -> None:
     both_sl = sorted(set(out["regimes"]["SHORT"]["dates"]) & set(out["regimes"]["LONG"]["dates"]))
     med_dt_auc = out["regimes"]["MEDIUM"]["dt_sanity_auc_mean"]
     long_dt_auc = out["regimes"]["LONG"]["dt_sanity_auc_mean"]
+    dt_sanity_ok = bool(
+        med_dt_auc is not None
+        and long_dt_auc is not None
+        and DT_SANITY_LO <= med_dt_auc <= DT_SANITY_HI
+        and DT_SANITY_LO <= long_dt_auc <= DT_SANITY_HI
+    )
     for mn in m_cols:
+        if len(both_sl) < 2 or mn not in out["regimes"]["SHORT"]["lodo"] or mn not in out["regimes"]["LONG"]["lodo"]:
+            out["decay_tests"][mn] = dict(
+                n_dates=len(both_sl),
+                dt_sanity_ok=dt_sanity_ok,
+                verdict="FAIL_OR_UNDERPOWERED",
+            )
+            continue
         sh_p = out["regimes"]["SHORT"]["lodo"][mn]["per_date"]
         lg_p = out["regimes"]["LONG"]["lodo"][mn]["per_date"]
         drops_auc = [sh_p[d]["auc"] - lg_p[d]["auc"] for d in both_sl]
@@ -381,7 +395,7 @@ def main() -> None:
             ci95_auc_drop=ci95(drops_auc),
             p_auc=p_a,
             p_method=pm,
-            lodo_deletion_range=[min(del_means), max(del_means)],
+            posthoc_date_deletion_range=[min(del_means), max(del_means)],
             max_leverage=float(max_lev),
             ber_short=float(np.mean([sh_p[d]["ber"] for d in both_sl])),
             ber_long=float(np.mean([lg_p[d]["ber"] for d in both_sl])),
@@ -393,12 +407,7 @@ def main() -> None:
             n_ble=len(ble_d),
             sav_mean_drop=float(np.mean(sav_d)) if sav_d else None,
             n_sav=len(sav_d),
-            dt_sanity_ok=bool(
-                med_dt_auc is not None
-                and long_dt_auc is not None
-                and DT_SANITY_LO <= med_dt_auc <= DT_SANITY_HI
-                and DT_SANITY_LO <= long_dt_auc <= DT_SANITY_HI
-            ),
+            dt_sanity_ok=dt_sanity_ok,
             verdict=evaluate_decay_gate(len(both_sl), mean_drop, p_a, med_dt_auc, long_dt_auc),
         )
 

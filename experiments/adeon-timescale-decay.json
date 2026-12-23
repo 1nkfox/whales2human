@@ -1460,7 +1460,7 @@
       ],
       "p_auc": 3.0517578125e-05,
       "p_method": "exact_2^16",
-      "lodo_deletion_range": [
+      "posthoc_date_deletion_range": [
         0.13030096548664663,
         0.14689518801209972
       ],
@@ -1492,7 +1492,7 @@
       ],
       "p_auc": 3.0517578125e-05,
       "p_method": "exact_2^16",
-      "lodo_deletion_range": [
+      "posthoc_date_deletion_range": [
         0.18326862917056347,
         0.20660993710224398
       ],
@@ -1524,7 +1524,7 @@
       ],
       "p_auc": 3.0517578125e-05,
       "p_method": "exact_2^16",
-      "lodo_deletion_range": [
+      "posthoc_date_deletion_range": [
         0.049800555881562784,
         0.06163932350039043
       ],
@@ -1556,7 +1556,7 @@
       ],
       "p_auc": 3.0517578125e-05,
       "p_method": "exact_2^16",
-      "lodo_deletion_range": [
+      "posthoc_date_deletion_range": [
         0.15919644852815845,
         0.18221168322344777
       ],

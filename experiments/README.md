@@ -41354,9 +41354,9 @@ Expect 744 rows, 254 after a mark, +0.019 m/s, p 0.3327, and in the evening 679 
 
 ## ADEON single-hydrophone click attribution timescale decay
 
-[Report](../theories/current/adeon-timescale-decay.md) · [Method specification](adeon-timescale-decay-plan.md) · [Primary scorer](adeon_timescale_decay.py) · [Independent blind checker](adeon_timescale_decay_check.py) · [Primary output](adeon-timescale-decay.json) · [Checker output](adeon-timescale-decay-check.json) · [Checksums](adeon-listener.sha256).
+[Report](../theories/current/adeon-timescale-decay.md) · [Method specification](adeon-timescale-decay-plan.md) · [Primary scorer](adeon_timescale_decay.py) · [Independent companion verifier](adeon_timescale_decay_check.py) · [Primary output](adeon-timescale-decay.json) · [Checker output](adeon-timescale-decay-check.json) · [Checksums](adeon-listener.sha256).
 
-Reuses the exact `26` pinned external [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) deep-lander evaluation FLACs (`734.86 MB`, `13 BLE + 13 SAV`) from [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) and [T-1435](#adeon-single-hydrophone-click-attribution) (`0` new downloads, `0` new dates opened), kept outside the checkout under `$D` and SHA-256 verified internally before decoding. Tested offline with Python 3.12, NumPy, SciPy, SoundFile, and system `flac` CLI (`uv run --offline --with numpy --with scipy --with soundfile`; zero `sklearn`). About 3 min for the primary run and 5 min for the full blind checker + `checker1060` cross-tracker + 7 post-hoc sensitivities.
+Reuses the exact `26` pinned external [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) deep-lander evaluation FLACs (`734.86 MB`, `13 BLE + 13 SAV`) from [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) and [T-1435](#adeon-single-hydrophone-click-attribution) (`0` new downloads, `0` new dates opened), kept outside the checkout under `$D` and SHA-256 verified internally before decoding. Tested offline with Python 3.12, NumPy, SciPy, SoundFile, and system `flac` CLI (`uv run --offline --with numpy --with scipy --with soundfile`; zero `sklearn`). About 3 min for the primary run and 7 min for the companion verifier + `checker1060` cross-tracker + post-hoc sensitivities.
 
 ```sh
 python3 -I experiments/adeon_timescale_decay.py --selftest
@@ -41369,5 +41369,5 @@ python3 -I experiments/adeon_timescale_decay_check.py \
   --out-json experiments/adeon-timescale-decay-check.json
 ```
 
-Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_auc = 0.000031`, `dt_sanity_auc = 0.4995 / 0.500001`): `M_AMP` `0.7987 → 0.6590` (`+0.1397`), `M_SPEC_16K` `0.8204 → 0.6248` (`+0.1955`), `M_ACOUST_16K` `0.8605 → 0.6882` (`+0.1723`); blind checker `34` parity checks (`M_AMP`/`M_SPEC`/`dt` `max_diff = 1.17e-8`, `IPI`-including `3.98e-3`) and `checker1060` cross-tracker `15/15` (`p = 0.000061`: `M_AMP +0.1422`, `M_SPEC_16K +0.1732`, `M_ACOUST_16K +0.1651`).
+Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_auc = 0.000031`, `dt_sanity_auc = 0.4995 / 0.500001`): `M_AMP` `0.7987 → 0.6590` (`+0.1397`), `M_SPEC_16K` `0.8204 → 0.6248` (`+0.1955`), `M_ACOUST_16K` `0.8605 → 0.6882` (`+0.1723`); companion checker `418` aggregate+per-date parity checks (`M_AMP`/`M_SPEC`/`dt` `1.17e-8` agg / `1.87e-7` per-date, `IPI`-including `3.98e-3` agg / `0.1087` per-date on `2020-04-12 SHORT` cepstrum), `checker1060` cross-tracker `15/15` (`p = 0.000061`: `M_AMP +0.1422`, `M_SPEC_16K +0.1732`, `M_ACOUST_16K +0.1651`), strict both-endpoints overlap (`14/15` `M_AMP`, `15/15` `M_SPEC`), and track-pair composition balancing (`15/16` `M_AMP`, `16/16` `M_SPEC`).
 
