@@ -110,3 +110,31 @@ When changing the cap, change the extrapolation and prediction clip too.
 Keep the first eligible decision even if later censored. For angular
 and pressure history use native medians with left endpoints included,
 right endpoints excluded, and integer second zero at sample zero.
+
+### Follow the long rises to their actual end
+
+After the first score, four of eight later rises reached the minute
+limit. They accounted for every test case on 091a and 103a. The other
+four were short rises on 100b. The signed slope was negative and the
+planned update increased equal-date MAE by 0.4404 s. The 120 s version
+also lost (0.5868 s). The 60 s spacing variant saved 0.1124 s and
+the stricter threshold saved 0.0092 s. Keep the primary verdict.
+
+Before looking beyond the planned horizons, follow each selected rise
+to the first inactive sample under the same pressure rule. Require a
+complete record to that point or label it missing. Repeat training
+and evaluation without upper clipping of the outcome, surface estimate
+or fitted prediction, keeping the zero floor. Print the actual endpoint,
+elapsed rise time at issue, both errors and every uncapped test case.
+Also count how many test gap orders survive independent ±2 ms
+perturbations of each gap (difference strictly over 4 ms). This is
+a sensitivity scale, not a measured error bound. Check the observed
+timing against swapping the gaps on these cases.
+
+As a further exploratory stress test of dependence on the split, hold out
+each contributing date once across all 13 available dates (still exclude
+the motivating pair). For each fold withhold the complete date, refit
+from the other dates only and report baseline and updated MAE for both
+the primary 60 s and uncapped targets. These folds recycle the training
+dates. They cannot provide another independent test. No new rule or
+choice between versions based on these checks.
