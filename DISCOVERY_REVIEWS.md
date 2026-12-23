@@ -2998,3 +2998,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#315](https://github.com/DenisSergeevitch/whales2human/pull/315). No discovery changed. The [full-turn test](theories/current/tempo-loop.md) had three strict hits in one overlapping passage.*
 
+*Reviewed 2026-12-20 in [#335](https://github.com/DenisSergeevitch/whales2human/pull/335). No discovery changed. [A caller's acceleration across solo codas](theories/failed/caller-acceleration.md) did not improve held-out forecasts of another voice starting within 10 s (gain −0.00856, 3/7 dates).*
+
