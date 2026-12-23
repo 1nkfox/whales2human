@@ -21264,7 +21264,7 @@ python -I experiments/s19a_density_disagreement.py --retagged "$D/S19A/retag.csv
 python -I experiments/s19a_density_disagreement_check.py --retagged "$D/S19A/retag.csv"
 ```
 
-Expect 3,915 usable rows, 73 matched cells in 31 records on 11 dates, and a date-weighted high-minus-low disagreement difference of `+0.006354612217385821` (95% date-resampling interval `−0.002658740933193727` to `+0.017254678980226187`). The scripts check the S19A SHA-256 and print aggregates only. The interval includes zero; this exploratory test does not show a reliable association.
+Expect 3,915 usable rows (18 of 3,933 omitted for zero-span records; no missing/unclassified or short rows), 867 matched rows in 73 cells and 31/233 records on 11 dates. Discordance is 20/457 high-density vs 16/410 low-density; the date-weighted difference is `+0.006354612217385821` (95% date-resampling interval `−0.002658740933193727` to `+0.017254678980226187`). Exact contrast is zero in 56/73 cells and 8/11 date groups; only D03, D04 and D05 are nonzero. The scripts check the S19A SHA-256 and print aggregates only. The interval includes zero; this exploratory test does not show a reliable association.
 
 ## Receiver class and second annotations
 

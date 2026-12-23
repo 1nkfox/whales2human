@@ -33,3 +33,7 @@ python -I experiments/s19a_density_disagreement.py --retagged "$D/S19A/retag.csv
 ```
 
 The scorer and independent recount will be added only after Draft verification. No outcome has been scored for this plan.
+
+## Dated implementation clarification · 2026-12-23
+
+The completed scorer used `rng = random.Random(62023)` and, for each of 9,999 replicates, `rng.choices(sorted(ISO_date_keys), k=len(ISO_date_keys))`; the sampled date estimates were averaged with replacement. The reported percentile endpoints use linear interpolation at position `p * (B - 1)` in the sorted bootstrap values for `p = .025` and `.975`. This clarifies the sampler used and does not change the frozen test. In the final aggregate, 18 of 3,933 rows were omitted solely because their Tag/date/REC record had zero `TsTo` span; no rows were missing/unclassified or had fewer than two clicks. Of 867 matched rows, 16/410 low-density and 20/457 high-density rows disagreed. Exact within-cell contrast was zero in 56/73 cells and date contrast was exactly zero in 8/11 date groups; only D03 (−1.4623 pp), D04 (+5.00 pp), and D05 (+3.4524 pp) were nonzero. The two positive dates drive the modest positive average, while the broad interval and sparse/nonvarying strata leave low power. The 8/11 count is the exact equality test in both implementations; it is not a rounded near-zero count.

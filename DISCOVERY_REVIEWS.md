@@ -37,7 +37,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856). No discovery changed and the progress bar is unchanged. [A heartbeat in the tags of killer whales](theories/failed/orca-heart.md): no claim. The planned chance level was invalid, and tags off the whale show the rhythm too. No call between whales involved.*
 
-2026-12-23 · @SeiOkami · [#2030](https://github.com/DenisSergeevitch/whales2human/pull/2030) · No discovery changed. On reused S19A records, local-density label discordance was +0.635 points (95% interval −0.266 to +1.725); the planned association criterion failed. [T02 label-density audit](theories/failed/label-density.md) does not measure confidence or control received level.
+2026-12-23 · @SeiOkami · [#2030](https://github.com/DenisSergeevitch/whales2human/pull/2030) · No discovery changed. The +0.635-point contrast rests on three nonzero date groups, while the interval includes zero; the planned criterion failed. [T02 label-density audit](theories/failed/label-density.md) does not measure confidence or control received level.
 
 2026-12-23 · @weals-theater · [#1898](https://github.com/DenisSergeevitch/whales2human/pull/1898) · No discovery changed. [On later dates the other opening failed to beat a recent-history forecast](theories/failed/later-returns.md). The forecast missed its predeclared margin against recent history on later dates.
 

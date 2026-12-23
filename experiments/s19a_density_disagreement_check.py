@@ -72,9 +72,11 @@ def main():
                 streams[(tag, day, rec)].append((t, int(n) if n is not None and n.is_integer() and n >= 2 else None, a, b))
 
     buckets = defaultdict(lambda: [0, 0, 0, 0])
+    zero_span_rows = 0
     for stream, rows in streams.items():
         lo, hi = min(x[0] for x in rows), max(x[0] for x in rows)
         if lo == hi:
+            zero_span_rows += len(rows)
             continue
         ds = []
         for i, (t, _, _, _) in enumerate(rows):
@@ -90,11 +92,17 @@ def main():
             c[2 * side + 1] += 1
 
     record_diffs = defaultdict(list)
-    used_cells = 0
+    used_cells = zero_cells = matched_rows = low_bad = low_rows = high_bad = high_rows = 0
     for key, (lb, ln, hb, hn) in buckets.items():
         if hn and ln:
             record_diffs[key[0]].append(hb / hn - lb / ln)
             used_cells += 1
+            zero_cells += hb * ln == lb * hn
+            low_bad += lb
+            low_rows += ln
+            high_bad += hb
+            high_rows += hn
+            matched_rows += ln + hn
     dates = defaultdict(list)
     for (tag, day, rec), ds in record_diffs.items():
         dates[day].append(statistics.mean(ds))
@@ -107,13 +115,22 @@ def main():
     leave = [statistics.mean(by_date[d] for d in keys if d != omit) for omit in keys if len(keys) > 1]
     print(json.dumps({
         "input_sha256": sha,
+        "records_total": len(streams),
+        "rows_excluded_for_zero_span_records": zero_span_rows,
         "date_weighted_high_minus_low_disagreement": est,
         "matched_cells": used_cells,
+        "zero_contrast_cells": zero_cells,
+        "matched_rows": matched_rows,
+        "low_density_discordant_rows": low_bad,
+        "low_density_matched_rows": low_rows,
+        "high_density_discordant_rows": high_bad,
+        "high_density_matched_rows": high_rows,
         "matched_records": len(record_diffs),
         "contributing_dates": len(keys),
+        "zero_contrast_dates": sum(x == 0.0 for x in scores),
         "bootstrap_95_percentile_interval": [pct(boots, .025), pct(boots, .975)] if boots else None,
         "leave_one_date_out_range": [min(leave), max(leave)] if leave else None,
-        "ordered_date_group_contrasts": [round(by_date[d], 12) for d in keys],
+        "ordered_date_group_contrasts": [{"date_group": "D%02d" % (i + 1), "difference": round(by_date[d], 12)} for i, d in enumerate(keys)],
     }, sort_keys=True, separators=(",", ":")))
 
 

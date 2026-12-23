@@ -97,13 +97,14 @@ def main() -> None:
             records[(tag, day, rec)].append({"t": t, "nc": nc, "a": a, "b": b})
 
     cells: dict[tuple, list[int]] = defaultdict(lambda: [0, 0, 0, 0])
-    n_timed = n_usable = n_cells = 0
+    n_timed = n_usable = zero_span_rows = 0
     for rk, rows in records.items():
         times = [r["t"] for r in rows]
         dens = density(times)
         mid = statistics.median(dens)
         mn, mx = min(times), max(times)
         if mx == mn:
+            zero_span_rows += len(rows)
             continue
         for r, d in zip(rows, dens):
             n_timed += 1
@@ -131,21 +132,32 @@ def main() -> None:
     rng = random.Random(62023)
     boot = [statistics.mean(rng.choices(date_values, k=len(date_values))) for _ in range(9999)] if date_values else []
     loo = [statistics.mean(v for d, v in per_date.items() if d != omit) for omit in dates if len(dates) > 1]
-    matched_cells = sum(bool(c[1] and c[3]) for c in cells.values())
+    matched = [c for c in cells.values() if c[1] and c[3]]
+    matched_cells = len(matched)
+    matched_rows = sum(c[1] + c[3] for c in matched)
     out = {
         "input_sha256": digest,
         "rows_total": n_all,
         "rows_timed": n_timed,
         "rows_usable": n_usable,
         "rows_excluded_or_unusable": n_all - n_usable,
-        "timed_rows_with_missing_or_unclassified_label_or_invalid_click_count": n_bad_labels,
+        "rows_missing_unclassified_or_short": n_bad_labels,
+        "rows_excluded_for_zero_span_records": zero_span_rows,
+        "records_total": len(records),
         "matched_cells": matched_cells,
+        "zero_contrast_cells": sum(c[2] * c[1] == c[0] * c[3] for c in matched),
+        "matched_rows": matched_rows,
+        "low_density_discordant_rows": sum(c[0] for c in matched),
+        "low_density_matched_rows": sum(c[1] for c in matched),
+        "high_density_discordant_rows": sum(c[2] for c in matched),
+        "high_density_matched_rows": sum(c[3] for c in matched),
         "matched_records": len(by_record),
         "contributing_dates": len(dates),
+        "zero_contrast_dates": sum(v == 0.0 for v in date_values),
         "date_weighted_high_minus_low_disagreement": estimate,
         "bootstrap_95_percentile_interval": [percentile(boot, .025), percentile(boot, .975)] if boot else None,
         "leave_one_date_out_range": [min(loo), max(loo)] if loo else None,
-        "ordered_date_group_contrasts": [round(per_date[d], 12) for d in dates],
+        "ordered_date_group_contrasts": [{"date_group": f"D{i+1:02d}", "difference": round(per_date[d], 12)} for i, d in enumerate(dates)],
         "criterion": "supported" if len(dates) >= 5 and estimate is not None and estimate > 0 and boot and percentile(boot, .025) > 0 and loo and min(loo) > 0 else ("inconclusive" if len(dates) < 5 else "not_met"),
     }
     print(json.dumps(out, sort_keys=True, separators=(",", ":"), allow_nan=False))
