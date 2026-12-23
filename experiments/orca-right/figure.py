@@ -36,6 +36,6 @@ for a, data, c, title in zip(ax, (g["old"], g["new"]), ("#2a78d6", "#1f8a5b"), (
     a.tick_params(axis="y", length=0)
 ax[0].set_yticks(range(4), [f"{lo} to {hi} m" if hi < 400 else "below 100 m" for lo, hi in bands], color=ink)
 fig.suptitle("The deeper, the more on the right: resident killer whales on a side", x=.01, ha="left", fontsize=12.5, fontweight="bold", color=ink)
-fig.text(.01, .012, "A dot is a tag (left) or a whale (right), bars are means. On a side: rolled 45 to 135 degrees, dives deeper than 30 m.", color=soft, fontsize=8)
+fig.text(.01, .012, "A dot is a whale, bars are means. On a side: rolled 45 to 135 degrees, dives deeper than 30 m.", color=soft, fontsize=8)
 fig.subplots_adjust(left=.1, right=.99, bottom=.19, top=.84, wspace=.06)
 fig.savefig(out)
