@@ -85,3 +85,25 @@ and report offsets and 133a roles. This uses later marks only to assess
 support for attribution. Do not select primary decisions with it. Finally
 compare both clocks on their shared later S01 rows to separate changes
 of sample from changes of timing, targets and training.
+
+## Paired timing audit after finding zero overlap
+
+The zero intersection between nine paired series and 16 anonymous cases
+is already known. Diagnose that exclusion without fitting a new rule or
+using future motion. Reuse the same nine matches and the 133b local
+clock. Report each B line with its A counterpart. At B check competing
+marks, the two-second pre-onset depth change, pitch and displacement from
+onset through the third mark. If the whale was moving toward the nose
+before the first mark or already changed direction by the third, that
+motion cannot be attributed to the completed prefix from timing alone.
+Use the same half-second trailing medians. Recheck the conflict at ±0.5 s
+sensor offsets and count distinct pre-onset and issue samples. Do not
+classify the start of a response from overlapping measurement windows.
+
+Separately ask whether the proposed match was distinguishable **by**
+the third mark. Count all 133a series agreeing with the first two 133b
+gaps to within 2 ms each, irrespective of total length and role. Also
+count candidates in the reciprocal direction. Check whether each gap
+contrast has the same sign on both tags. Full series matching, even with
+a unique opening, supplies no independent location or proof of hearing.
+Do not add these cases to the score. This is a retrospective audit.
