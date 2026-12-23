@@ -37,6 +37,19 @@ other forecasts are unchanged.
 
 ## What could explain the saving?
 
+The [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2079#pullrequestreview-6477853194) found identical A and B flags on all 102 eligible links.
+Switching tags therefore leaves the prediction unchanged. With 44 of
+68 calls quick, the cue saves just .00260 over always reducing and
+.00117 over rotation.
+
+Three March 19 cases lose .00496 and carry a third of the planned
+weight. Pooling calls gives .0114 gain and dropping March 19 gives
+.0130. The recount found 37 cases on B tag 090b and .0162 gain
+without that tag. These alternatives clear .01 but the planned
+equal-date score misses it. Testing several outcomes on the same
+123 links as #2027, #2033 and #2072 increases the chance of finding
+a gain. A new prediction needs independent encounters.
+
 On S19A lines 1475 → 1334 B's fraction fell from .150 just before
 the first mark to .063 at issue, then rose to .076. Predicting a lower
 fraction raised error from .0013 to .0162. On 2032 → 2317 B fell from
