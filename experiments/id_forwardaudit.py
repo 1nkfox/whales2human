@@ -113,3 +113,18 @@ for name, data in [("latest",latest), ("all prefixes",rows)]:
         field = "added_existing" if a=="old" else "added_new"
         for size in sorted(set(r[field] for r in step)):
             report(field+"="+str(size),[r for r in step if r[field]==size],a,b)
+
+print("diagnostic: Feb 1 in both orders")
+step = [r for r in rows if r["update"]=="2005-02-01"]
+position = {i:j for j,i in enumerate(clips)}
+for r in step:
+    reverse = ((day < r["update"]) | ((day == r["update"]) & (y == "5130"))) & (y != r["hidden"])
+    r["reverse"] = predict(tuple(reverse), r["hidden"])[position[r["clip"]]]
+with (here/"id-forwardaudit-order.csv").open("w") as f:
+    writer = csv.DictWriter(f, fieldnames=step[0], lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(step)
+for a,b in [("old","common"),("common","new"),("old","reverse"),("reverse","new")]:
+    report(a+"->"+b, step,a,b)
+    for name in sorted(set(r["hidden"] for r in step)):
+        report(name,[r for r in step if r["hidden"]==name],a,b)
