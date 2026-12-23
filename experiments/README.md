@@ -1097,6 +1097,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1805 · Order of calls beyond repeats, no direction in the Pacific](call-entropy/README.md)
 
+[T-1805 follow-up · Local repertoire control](call-entropy-local/README.md)
+
 [T-1793 · Hunting click gaps and the phase of the stroke](click-stroke/README.md)
 [T-1742 · A clan's calls near strangers](near-strangers/README.md)
 

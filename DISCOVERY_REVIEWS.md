@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [#2315](https://github.com/DenisSergeevitch/whales2human/pull/2315). No discovery changed and the progress bar is unchanged. The [T-1805 local repertoire follow-up](theories/current/call-entropy.md#follow-up-supplied-type-order-versus-local-repertoire) found a primary gain over recent local frequencies, but the support-removed transition mix lost to predecessor-independent clan frequencies (−0.28591 bits, date-bootstrap 95% interval −0.32494 to −0.24802). No predecessor-specific order information was established. This is an exploratory reuse of S02, with catalogue chronology and callers unresolved.*
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
