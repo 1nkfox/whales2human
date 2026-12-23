@@ -222,7 +222,7 @@ def write_outputs(result, counts, digest, support, outdir):
             w.writerow({k: (f"{row[k]:.12g}" if isinstance(row[k], float) else row[k]) for k in fields})
     summary = {"input_sha256": digest, "eligibility": dict(counts), "preflight_support": support,
                "cells": len(result["cell_results"]), "dates": len(result["date_results"]),
-               "units": len(result["unit_results"]), "scored_codas": sum(x["n_scored"] for x in result["cell_results"]),
+               "units": len(result["unit_results"]), "scored_codas": sum(x["n"] for x in result["cell_results"]),
                "excluded_codas": sum(x["excluded"] for x in result["cell_results"]),
                "date_accuracy": sum(x["date_accuracy"] for x in result["date_results"]) / len(result["date_results"]),
                "unit_accuracy": sum(x["unit_accuracy"] for x in result["date_results"]) / len(result["date_results"]),
