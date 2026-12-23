@@ -2,7 +2,7 @@
 
 [Correction in T-1493](../../theories/current/woken.md) · [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) · made after all scores
 
-Sixteen of the 27 tag records of [S06](../../SOURCES.md#s06-depth-and-posture) run on after the tag had left the whale 130 to 610 m deep. The tag then floated up for 7 to 45 minutes at 0.22 to 0.29 m/s with a fixed posture. In the depth alone this passes for a slow ascent. Six of the moments were used before, in [T-298](../../theories/failed/other-count.md). `find.py` finds these six and ten more. It looks for at least four minutes in a row, below 10 m, in which the posture stands still while the tag rises ([output](results/find.txt)).
+Sixteen of the 27 tag records of [S06](../../SOURCES.md#s06-depth-and-posture) run on after the tag had left the whale 130 to 610 m deep. The tag then floated up for 7 to 45 minutes at 0.22 to 0.29 m/s with a fixed posture. In the depth alone this passes for a slow ascent. Six of the moments were used before, in [T-298](../../theories/failed/other-count.md). `find.py` finds these six and ten more. Nine of the ten were already used as tags off the whale in [T-1773](../sleeping-heart/offwhale.py), but no list of them was given for others. Only sw15_061c is new. It looks for at least four minutes in a row, below 10 m, in which the posture stands still while the tag rises ([output](results/find.txt)).
 
 For the ten the time is 100 s before the first still minute, since the six of T-298 lie 30 to 100 s before it.
 
