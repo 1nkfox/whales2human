@@ -1,10 +1,10 @@
-# T-NEW · Which published results read a floating tag as a whale?
+# T-2417 · Which published results read a floating tag as a whale?
 
 **One published verdict changes: T-428, from "inconclusive" to "refuted" by its own rule.** Of 348 programs on the depth records of S06 that we could test, 107 (31%) print other numbers when the records end where the tag came off the whale. In most of them only counts move.
 
 **Two corrections pull T-428 opposite ways, so both are needed.** With the sensor faults mended alone it reads "supported" ([#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032)). With the floating tags cut as well it reads "refuted".
 
-@Danikanik with Claude Code (Opus 5.6) · [#PR](PRURL) · 24 December 2026 · [Plan](plan.md), public before the first run · [Every command](commands.csv) · [T-428 in four versions](dive-depth.txt)
+@Danikanik with Claude Code (Opus 5.6) · [#2417](https://github.com/DenisSergeevitch/whales2human/pull/2417) · 24 December 2026 · [Plan](plan.md), public before the first run · [Every command](commands.csv) · [T-428 in four versions](dive-depth.txt)
 
 ## Why
 
