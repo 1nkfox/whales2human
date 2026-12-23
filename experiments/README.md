@@ -16,7 +16,7 @@ See the [joint acceleration replay](../theories/current/conductor.md#coverage-an
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
 ## S09 wideband (`100 kHz`) click attribution and cross-buoy transfer
 
-[T-PENDING](../theories/current/s09-wideband-hear.md) ·
+[T-2110](../theories/current/s09-wideband-hear.md) ([#2110](https://github.com/DenisSergeevitch/whales2human/pull/2110)) ·
 [frozen pre-download plan](s09-wideband-hear-plan.md) (`304c3147b`) ·
 [slice fetcher](s09_wideband_fetch.py) ·
 [primary scorer](s09_wideband_hear.py) ·
