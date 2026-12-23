@@ -78,6 +78,30 @@ at the pivot, not the causal effect of an earlier call.
   090 and 091. None includes a split. This robustness to the clock
   grid does not prove stability beyond earlier motion.
 
+### Which minutes actually lose a listing?
+
+After [@YevgeniyMovsesov's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2034#pullrequestreview-6477992932)
+we [checked membership](../../experiments/vertical-persistence/review.py)
+under the [original ambiguity rule](../../experiments/vertical-persistence/plan.md#2026-12-23--review-check-on-repeated-wearer-labels).
+This is an exploratory audit of the original grid. Two searches
+identify the same 109 S19A rows across the catalogue. Both tags
+credit a series to their wearer on the same date, with equal click
+count and every corresponding interval differing by less than 2 ms.
+
+Of those rows, only three fall inside a qualifying recent window on
+A among the 1,369 primary minutes. They affect two of the 352
+close-depth minutes. **Both still contain another listing.** One
+loses its last wearer label. Requiring a wearer label changes the
+split counts from 0/27 vs 37/325 to 0/26 vs 37/326. So the screen
+matters for attribution even though the any-listing comparison holds.
+
+For any listing, every minute keeps its group. The per-date counts,
+forward 0/41 vs 37/311, backward 1/41 vs 34/311, forward persistence
+errors 2.06 vs 8.89 m, all 17 match identities and all 999 rotation
+contrasts are unchanged. Joint departure remains 0/19 vs 2/187 and
+return to similar depth 0/34 vs 36/876. No recent A window lost a row
+in the 970 auxiliary minutes. This does not settle who was heard.
+
 ## A counterexample on another clock
 
 Three dates have rough alignment supported by [@AndreyBobrov's
@@ -239,6 +263,11 @@ do
 done
 ```
 
+The wear file is copied from [this checkout](../../experiments/behaviour-labels/deployments.csv).
+Its S1639B hash is unchanged. The review script prints total minutes,
+rows removed, minutes affected, minutes losing any listing and
+minutes losing their last wearer listing, in that order.
+
 SHA-256 pins in the scripts and frame-qc/files.tsv. Check the four
 clock offsets against the table before using their fixed values.
 Score prints (events, eligible) for marked then unmarked, in order
@@ -252,6 +281,13 @@ crossing. Longer ordinary-click runs excluding coda neighbourhoods
 also recovered the same four usable pairs.
 
 ### Independent movement control
+
+The reviewer checked the main Dominica counts with the stated clock
+offsets. The Gulf comparison was outside that recount. We separately
+reran the script below from both original files after hash checks.
+It recovered 44 crossings and 17 conservative distances above 1 km
+on the original grid. This verifies the calculation on the same
+material. There is no acoustic outcome in the Gulf comparison.
 
 Irvine, Mate, Palacios & Follett (2019),
 [Movebank](https://doi.org/10.5441/001/1.rj857167), CC0.

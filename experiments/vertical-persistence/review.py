@@ -1,15 +1,15 @@
 """Does the repeated-wearer filter change the main minute comparisons?"""
 
+import sys
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
-import sys
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import lm, match, result, rot, tally
 from reverse import view
+from score import lm, match, result, rot, tally
 
 
 def flagged(data):
@@ -70,12 +70,12 @@ def main(data, repo):
         u = x["t"] + x["off"]
         g = lm.coda(marks[x["a"]], u - 30, u - 1, set())
         keep = [v for v in g if v[1] not in bad]
-        assert y["mark"] == bool(keep)
+        assert x["mark"] == bool(g) and y["mark"] == bool(keep)
         flags[key] = (sum(v[1] in bad for v in g), x["mark"] != y["mark"], x["own"] != y["own"])
     for primary in (True, False):
         print(
             "primary" if primary else "auxiliary",
-            "rows removed, affected minutes, lost any, lost own",
+            "minutes, rows removed, affected minutes, lost any, lost own",
         )
         for rule in (None, "safe", "shallow", "near", "apart"):
             r, s = (
@@ -94,6 +94,11 @@ def main(data, repo):
             if rule:
                 print("  before", tally(r, rule), "after", tally(s, rule))
             if primary and rule == "near":
+                print(
+                    "any wearer label before and after",
+                    tally(r, rule, "own"),
+                    tally(s, rule, "own"),
+                )
                 old, p = detail(r)
                 new, w = detail(s)
                 print(
