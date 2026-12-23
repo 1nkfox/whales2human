@@ -40,3 +40,12 @@ Use [the frozen statistic](content-test-plan.md#the-frozen-test) alone. Recode t
 Primary difference = Both minus Random in percentage points of draws detected. Report wins, losses and paired 95% Monte Carlo interval (mean ± 1.96 sample SD of paired indicators / sqrt(draws)). Entire interval below −5 supports a material drop, entirely above −5 rules out that size here, otherwise inconclusive. Five points means one additional miss per 20 tests. Report unplanted rejection rates with Wilson 95% intervals. Flag any rate whose lower limit exceeds 5%. All other contrasts and the largest-encounter omission are diagnostics. Intervals describe simulation error conditional on these files only. A useful result must bound a meaningful loss, reveal a specific failure or correct a replay, with a check of the decisive counts. No claim about language or actual S19A completeness.
 
 Replay from the repository root with Python 3.11 and NumPy 2.2.6, `python -s -E experiments/content_loss.py --data "$D"`, where D holds S19A/s19a.csv.
+
+## 23 December, after the five planned masks
+
+At `f8b3c7a75` the full series gave 932 Random, 910 Both and 610 Short detections in 1,000 draws. Short deletes only eligible targets here. To tell whether selecting targets alone can account for that drop, add two descriptive controls on the same draws and both pools. No new decision threshold.
+
+- **Targets** deletes the m lowest keys among all eligible targets.
+- **Matched** spends exactly Short's target budget in each recording and side, taking the lowest keys among targets there. If m exceeds the number of targets, both controls use Short's fallback for the balance.
+
+Use the same scorer, report paired Short minus each control and count the files in the shuffled prefix for Files and Both. Verify the first five arms against the original run. These comparisons were chosen after seeing Short.
