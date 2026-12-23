@@ -1150,6 +1150,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
 
+[T-2143 · Adding a day to the reference gallery](id-forwardaudit.md)
+
 [T-1687 · Reciprocal matching with a missing path](id-mutual.md)
 
 [T-1424 · Pulse deviations across tags](id-retag.md)
