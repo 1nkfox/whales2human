@@ -27,3 +27,9 @@ Committed on 2026-12-23 while the files of the model were being downloaded, befo
 **Prediction.** Carried by the water, both rules held.
 
 **Limits known now.** A model is not a measurement, and the station is 5 km away. Since the recorder's north is unknown, "with the tide" and "against the tide" look the same here.
+
+## Added before any current and any phase was looked at
+
+- **Left and right.** The arrays do not tell clockwise from anticlockwise: the vertical of each is known up to its sign, and the fitted shape may be a mirror image. The three recorders stood the same way on the sea floor, so their fits give the sense of each relative to the others: 2023 and 2024 to 2025 alike, 2022 mirrored. One choice between two stays open, the same for all three deployments. Both are tried and the better one is kept. So the sense of rotation in step 1 is not a test, and the best time is searched over twice as many shapes.
+- **Program first.** Before the score, the program is run on shuffled drifts with the model current planted in them, on time and two hours late, as strong as the swing we have seen. That shows whether an interval below 3 hours can be expected.
+- **Second rule, exactly.** Turn and scale come from M2 alone at the model's own time. The gain is the fall in the squared error when the other four tides are added with them. For the comparison these four are moved together by a random 0 to 300 days, 2,000 times, each deployment by its own amount.
