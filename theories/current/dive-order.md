@@ -29,7 +29,7 @@ Konrad and colleagues published 25,001 photographs of named whales with their ti
 
 **Other weak points.**
 - The order is that of the photographs, from one boat. If the photographer tends to take one whale first when several leave within seconds, we cannot see it.
-- Half of the gaps are 8 s or less. With gaps of 10 s and more it is 68.9% of 90, p = .015. With gaps from 1 s on it is 58.9%, p = .009.
+- Half of the gaps are under 10 s. With gaps of 10 s and more it is 68.9% of 90, p = .015. With gaps from 1 s on it is 58.9%, p = .009.
 - In 2015 another team took the photographs than in most other years. Year, team and whales cannot be told apart.
 
 ## Camera clocks for ten tag days
