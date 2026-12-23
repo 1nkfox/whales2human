@@ -37,6 +37,8 @@ The baseline command must pass the frozen stop gate before the prevalence comman
 
 The first command attempt used `python -I`, which excluded the script directory and failed to import the bundled `content_data.py` before reading any input. The exact replay command is corrected to the repository's established `python -s -E` mode; no data were read and no outcome was computed in that failed attempt.
 
+The second command attempt showed that the frozen reader opens matching `Data/moves/*.xml` files while reconstructing runs, although the test uses first-word labels. The staged extraction was incomplete and stopped before scoring. Extract only the matching `Data/moves/*.xml` annotations from the same verified archive; this supplies a read dependency of the frozen parser and does not add move labels to the test.
+
 ## Revision before scoring (23 December 2026)
 
 Added `experiments/content_test_prevalence.py`, a wrapper around the frozen T-1533 sampling and test functions. The implementation verifies that the 8 confirmation group IDs and the 14-date/897-pair S19A sample shape match before scoring. It writes only aggregate CSVs outside the public tree. Prevalence permutations use the exact same sample on both sides of the comparison, preserve each side's word-label histogram per recording, and refit the frozen score after permutation. This is a prescore clarification/implementation record; no result was inspected.
