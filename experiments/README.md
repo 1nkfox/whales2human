@@ -38786,6 +38786,26 @@ P="$D/env/bin/python"; E=experiments/left-before-click
 
 `checks.py`, `together.py`, `codas.py`, `tag_errors.py` and the last two lines of `recount.py` were written after the score. No click times, depths or single delays are printed.
 
+## Known stop
+
+[T-1799](../theories/failed/known-stop.md) · [Plan and tag list](known-stop/plan.md) · [Both outputs](known-stop/output.txt).
+In an external directory D put Marques et al.'s [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+`clall.txt` ([download instructions](#depth-at-click-times)) and Wensveen et al.'s
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) `Supplementary_data.Rdata`.
+In D/S06 put the 11 [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture)
+`prh10.mat` files for 119a/b, 061b/c, 078a/b/c, 090a/b and 091a/b.
+Both programs verify SHA-256 before scoring. The recount needs only the first two files.
+Tested under Python 3.12.13. Set D to the directory above and use a Python 3.12 environment.
+
+```sh
+python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3 rdata==0.11.2 xarray==2026.9.0
+python -I experiments/known-stop/audit.py "$D"
+python -I experiments/known-stop/recount.py "$D"
+```
+
+Expect 24 links, 12 early vs 5527/693 and 1 late vs 16319/19320.
+Deep late ends give 0 vs 43/28 with A's other durations. No manual classification.
+
 ## Silence or schedule
 
 [Result](../theories/current/silence-or-schedule.md) · [Plan](silence-or-schedule/plan.md) · [Expected output](silence-or-schedule/output.txt).

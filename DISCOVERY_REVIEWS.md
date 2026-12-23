@@ -2919,3 +2919,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1797](https://github.com/DenisSergeevitch/whales2human/pull/1797). No discovery changed. The [Off-beat audit](theories/failed/off-beat-audit.md) found no extra timing gain beyond recent activity. Its masking comparison covered none of the exposed events. The reused dates leave listener direction open and the progress bar unchanged.*
 
+*Reviewed 2026-12-23 in [#1799](https://github.com/DenisSergeevitch/whales2human/pull/1799). No discovery changed. [T-1799 · Warning time](theories/failed/known-stop.md) finds no deep ending still ahead among T-1328’s 13 once the full gap is known. Reused dates and uncertain acoustic coverage leave the listener stage unchanged.*
+
