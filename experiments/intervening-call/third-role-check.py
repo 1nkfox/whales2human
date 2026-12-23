@@ -1,5 +1,6 @@
 from __future__ import annotations
-import csv,hashlib,json,sys
+import argparse
+import csv,hashlib,json
 from collections import defaultdict
 from decimal import Decimal,ROUND_HALF_EVEN
 from itertools import combinations
@@ -108,7 +109,7 @@ def eval_score(rows,relabeled=None):
  scores={k:(v[1]-v[2])/v[0] if v[0] else -1.0 for k,v in data.items()}
  return data,scores,min(scores.values())
 
-def null(seg,rows,observed):
+def null(seg,rows,observed,include_inactive=False):
  rng=np.random.default_rng(1851); draws=[]
  active=set()
  for key,series in seg:
@@ -119,7 +120,7 @@ def null(seg,rows,observed):
  for _ in range(999):
   changed={}
   for key,series in seg:
-   if id(series) not in active: continue
+   if not include_inactive and id(series) not in active: continue
    for role in sorted({x['role'] for x in series}):
     positions=[i for i,x in enumerate(series) if x['role']==role]
     vals=np.array([series[i]['class'] for i in positions],dtype=np.int8)
@@ -130,13 +131,20 @@ def null(seg,rows,observed):
  return {'below':int((z<observed).sum()),'equal':int((z==observed).sum()),'above':int((z>observed).sum()),
   'q025':float(np.quantile(z,.025)),'median':float(np.quantile(z,.5)),'q975':float(np.quantile(z,.975))}
 
-def main(rpath,dpath,out):
- rows=load(rpath,dpath);blocked=barriers(rows); nblocked_all=len(blocked); rows=[x for x in rows if x['tag'] in TAGS]; nblocked_roster=sum(x['line'] in blocked for x in rows); result={'input_hashes':{'roles':R,'dialogues':S},'disputed_wearer_rows_all_tags':nblocked_all,'disputed_wearer_rows_in_roster':nblocked_roster,'panels':{}}
+def main(rpath,dpath,out,historical=None):
+ all_rows=load(rpath,dpath)
+ rows=[x for x in all_rows if x['tag'] in TAGS]
+ blocked=barriers(rows if historical=='roster-only' else all_rows)
+ nblocked_all=len(blocked)
+ nblocked_roster=sum(x['line'] in blocked for x in rows)
+ result={'input_hashes':{'roles':R,'dialogues':S},'disputed_wearer_rows_all_tags':nblocked_all,'disputed_wearer_rows_in_roster':nblocked_roster,'panels':{}}
+ if historical:
+  result['historical']=historical
  for panel in ('early','late'):
   po={}; saved={}
   for kind in MODES:
    seg=[(k,s) for k,s in segments(rows,blocked,kind) if any(x['panel']==panel for x in s)]
-   cand,all_n=candidates(seg); valid,sc,prim=eval_score(cand); phase=null(seg,cand,prim)
+   cand,all_n=candidates(seg); valid,sc,prim=eval_score(cand); phase=null(seg,cand,prim,include_inactive=historical is not None)
    dayrows=defaultdict(lambda:{'121':[0,0,0],'211':[0,0,0]})
    for x in cand:
     ss=x['seq'];j=x['j'];b,c,d=ss[j-2]['class'],ss[j-1]['class'],ss[j]['class']
@@ -147,7 +155,8 @@ def main(rpath,dpath,out):
     elif other:v[2]+=1
    loo={}
    for day in sorted(dayrows):
-    reduced=[x for x in cand if x['key'][0]!=day];loo[day]=eval_score(reduced)[1]
+    reduced=[x for x in cand if x['key'][0]!=day]
+    loo[day]={str(order):value for order,value in eval_score(reduced)[1].items()}
    po[kind]={'streams':len(seg),'eligible_triples':len(cand),'all_consecutive_triples':all_n,
     'conflicts':{str(k):v for k,v in valid.items()},'scores':{str(k):v for k,v in sc.items()},'primary':prim,
     'phase':phase,'by_date':dict(dayrows),'leave_one_date_out':loo}
@@ -160,16 +169,22 @@ def main(rpath,dpath,out):
   result['panels'][panel]=po
  (out/'third-role-check.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
  primary=json.loads((out/'third-role-result.json').read_text(encoding='utf-8'))
+ assert primary.get('historical')==historical
+ assert primary['bad_wearer_rows_all_tags']==nblocked_all
+ assert primary['bad_wearer_rows_in_roster']==nblocked_roster
  for p in result['panels']:
   for m in MODES:
    a=primary['panels'][p][m];b=result['panels'][p][m]
-   assert a['eligible_triples']==b['eligible_triples'],(p,m,'eligible',a['eligible_triples'],b['eligible_triples'])
-   assert a['conflicts']==b['conflicts'],(p,m,'conflicts',a['conflicts'],b['conflicts'])
-   assert abs(a['primary']-b['primary'])<1e-12,(p,m,'primary')
-   assert a['phase']==b['phase'],(p,m,'phase',a['phase'],b['phase'])
+   for field in b:
+    assert a[field]==b[field],(p,m,field,a[field],b[field])
    if m!='drop_join': assert primary['panels'][p]['changed_vs_drop_join'][m]['n_changed']==result['panels'][p]['changed_vs_drop_join'][m]['n_changed'],(p,m,'changes')
- print('Independent stdlib source reconstruction + separate scoring implementation agrees for every panel/treatment denominator, conflict count, score, phase-null summary and changed-triple count.')
+ print('Independent source reconstruction and scoring agree for both panels and all four treatments.')
 
 if __name__=='__main__':
- if len(sys.argv)!=4:raise SystemExit('usage: python -I experiments/intervening-call/third-role-check.py ROLES.csv DIALOGUES.csv PRIVATE_OUT_DIR')
- main(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]))
+ parser=argparse.ArgumentParser(description='Independently check the four third-role stream treatments.')
+ parser.add_argument('roles',type=Path)
+ parser.add_argument('dialogues',type=Path)
+ parser.add_argument('output',type=Path)
+ parser.add_argument('--historical',choices=('roster-only','all-streams'),help='Check a superseded replay.')
+ args=parser.parse_args()
+ main(args.roles,args.dialogues,args.output,args.historical)

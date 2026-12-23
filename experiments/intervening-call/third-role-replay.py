@@ -1,5 +1,6 @@
 from __future__ import annotations
-import csv, hashlib, json, sys
+import argparse
+import csv, hashlib, json
 from collections import Counter, defaultdict
 from decimal import Decimal as D, ROUND_HALF_EVEN
 from itertools import combinations
@@ -24,7 +25,7 @@ def sym(g):
     ratio=(g[-1]*D(len(g)-1)/sum(g[:-1])).quantize(D('.000000001'),rounding=ROUND_HALF_EVEN)
     return 0 if ratio<D('.8') else 2 if ratio>D('1.25') else 1
 
-def input_rows(rp,dp):
+def input_rows(rp,dp,roster_only=False):
     assert digest(rp)==H_ROLES,(rp,digest(rp))
     assert digest(dp)==H_DIAL,(dp,digest(dp))
     with rp.open(encoding='utf-8-sig',newline='') as f: raw=list(csv.DictReader(f))
@@ -51,9 +52,10 @@ def input_rows(rp,dp):
             part=next(iter(choices))
         all_rows.append(dict(panel=panel,date=dates[tag],tag=tag,rec=r['REC'],part=part,
                          t=D(r['TsTo']),row=i,raw=int(r['Whale']),g=gaps,y=sym(gaps)))
-    # Match disputed wearer marks across the complete date, before choosing the #1853 roster.
+    # The final replay screens all same-date tags. The first replay screened the roster only.
+    roster_rows=[r for r in all_rows if r['tag'] in TAGS]
     by=defaultdict(list)
-    for r in all_rows:
+    for r in roster_rows if roster_only else all_rows:
         if r['raw'] in (1,2) and r['y'] is not None:
             by[(r['date'],len(r['g']))].append(r)
     bad=set()
@@ -61,7 +63,6 @@ def input_rows(rp,dp):
         for a,b in combinations(group,2):
             if a['tag']!=b['tag'] and all(abs(x-y)<D('.002') for x,y in zip(a['g'],b['g'])) and a['raw']==b['raw']==1:
                 bad.update((a['row'],b['row']))
-    roster_rows=[r for r in all_rows if r['tag'] in TAGS]
     return roster_rows,bad,len(bad),sum(r['row'] in bad for r in roster_rows)
 
 def treatment_streams(rows,bad,mode):
@@ -125,7 +126,7 @@ def score(cs):
     sc={o:((v[1]-v[2])/v[0] if v[0] else -1.0) for o,v in by.items()}
     return by,sc,min(sc.values())
 
-def phase(streams,records,observed,panel,mode):
+def phase(streams,records,observed,include_inactive=False):
     rng=np.random.default_rng(1851)
     # Match #1853: keep streams with at least one clock-eligible triple, regardless of role order.
     active=set()
@@ -139,7 +140,7 @@ def phase(streams,records,observed,panel,mode):
     for _ in range(999):
         ys={}
         for key,seg in streams:
-            if id(seg) not in active: continue
+            if not include_inactive and id(seg) not in active: continue
             for role in sorted({r['role'] for r in seg}):
                 ix=[i for i,r in enumerate(seg) if r['role']==role]
                 vals=np.array([seg[i]['y'] for i in ix],dtype=np.int8)
@@ -154,16 +155,18 @@ def phase(streams,records,observed,panel,mode):
             'q025':float(np.quantile(arr,.025)),'median':float(np.quantile(arr,.5)),
             'q975':float(np.quantile(arr,.975))}
 
-def main(rp,dp,outdir):
-    rows,bad,bad_all,bad_roster=input_rows(rp,dp)
+def main(rp,dp,outdir,historical=None):
+    rows,bad,bad_all,bad_roster=input_rows(rp,dp,roster_only=historical=='roster-only')
     result={'input_hashes':{'roles':H_ROLES,'dialogues':H_DIAL},'plan':PLAN,'bad_wearer_rows_all_tags':bad_all,'bad_wearer_rows_in_roster':bad_roster,'panels':{}}
+    if historical:
+        result['historical']=historical
     details=[]
     for panel in ('early','late'):
         panelout={}; mode_records={}
         for mode in MODES:
             streams=[x for x in treatment_streams(rows,bad,mode) if x[0][0] in {r['date'] for r in rows if r['panel']==panel}]
             recs,nall=collect(streams); cs=conflict_rows(recs); by,sc,primary=score(cs)
-            phaseout=phase(streams,recs,primary,panel,mode)
+            phaseout=phase(streams,recs,primary,include_inactive=historical is not None)
             dates=defaultdict(lambda:{'121':[0,0,0],'211':[0,0,0]})
             for z,b,c,d in cs:
                 x=dates[z['key'][0]][str(z['order'])]; x[0]+=1
@@ -206,5 +209,10 @@ def main(rp,dp,outdir):
         print('changed', {k:v['n_changed'] for k,v in po['changed_vs_drop_join'].items()})
 
 if __name__=='__main__':
-    if len(sys.argv)!=4: raise SystemExit('usage: python -I experiments/intervening-call/third-role-replay.py ROLES.csv DIALOGUES.csv PRIVATE_OUT_DIR')
-    main(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]))
+    parser=argparse.ArgumentParser(description='Replay the four third-role stream treatments.')
+    parser.add_argument('roles',type=Path)
+    parser.add_argument('dialogues',type=Path)
+    parser.add_argument('output',type=Path)
+    parser.add_argument('--historical',choices=('roster-only','all-streams'),help='Reconstruct a superseded replay.')
+    args=parser.parse_args()
+    main(args.roles,args.dialogues,args.output,args.historical)
