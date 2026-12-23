@@ -90,11 +90,97 @@ def recent(steep, begin, now):
     return bool((np.diff(breaks) > 180).any())
 
 
+def additional(tag, p, q, steep, primary, onsets, calls, times, control_hits):
+    start, off = times[tag]
+    dives = set()
+    for s in onsets:
+        up = np.flatnonzero(p[start:s] < 1.5)
+        if len(up):
+            dives.add(int(up[-1]) + start + 1)
+    print("events", tag, len(onsets), len(dives))
+    for kind, targets in (("pose", onsets), ("dive", sorted(dives))):
+        for s in targets:
+            nearest = []
+            for rows in (calls[tag], primary):
+                previous = max(
+                    (c for c in rows if train(c) and c.end <= s),
+                    key=lambda c: c.end,
+                    default=None,
+                )
+                nearest.append(
+                    (previous.row, round(s - previous.end, 5)) if previous else None
+                )
+            print(kind, tag, s, *nearest)
+    for c in primary:
+        for s in sorted(dives):
+            if c.end < s <= c.end + 300:
+                print(
+                    "dive miss",
+                    tag,
+                    s,
+                    c.row,
+                    round(s - c.end, 5),
+                    [companion(c, calls, times, h) for h in (-0.1, 0, 0.1)],
+                )
+
+    unmarked = (p > 2) & (p < 40)
+    for c in calls[tag]:
+        unmarked[max(0, math.ceil(c.start)) : int(c.start + 60) + 1] = False
+    pool = np.flatnonzero(unmarked[start + 150 : off - 329]) + start + 150
+    controls = set()
+    counts = Counter()
+    last = -math.inf
+
+    def pitch(t):
+        return np.median(q[t - 29 : t + 1])
+
+    for c in sorted(primary, key=lambda c: (c.end, c.row)):
+        if c.end - last < 300:
+            continue
+        last = c.end
+        counts["spaced"] += 1
+        t = int(last)
+        if t < start + 150 or not 2 < p[t] < 40:
+            continue
+        counts["eligible"] += 1
+        history = recent(steep, start + 30, t)
+        distance = abs(pool - t)
+        delta = p[pool] - p[t]
+        rate = delta - p[pool - 30] + p[t - 30]
+        allowed = (
+            (distance >= 300)
+            & (distance <= 3600)
+            & (abs(delta) <= 5)
+            & (abs(rate) <= 3)
+        )
+        options = []
+        for i in np.flatnonzero(allowed):
+            u = int(pool[i])
+            angle = abs(pitch(u) - pitch(t))
+            if angle <= 20 and recent(steep, start + 30, u) == history:
+                options.append(
+                    (abs(delta[i]) / 5 + abs(rate[i]) / 3 + angle / 20, abs(u - t), u)
+                )
+        if not options:
+            continue
+        u = min(options)[2]
+        controls.add(u)
+        counts["matches"] += 1
+        counts["cue hits"] += any(last < s <= last + 300 for s in onsets)
+        for s in onsets:
+            if u < s <= u + 300:
+                counts["control hits"] += 1
+                control_hits.add((tag, s))
+        print("match", tag, c.row, u)
+    print("local", tag, dict(counts), "distinct controls", len(controls))
+
+
 def run(table, folder):
     files, times, calls = inputs(table, folder)
     total = Counter()
     dates = defaultdict(Counter)
     missed = set()
+    control_hits = set()
     for tag in TAGS:
         start, off = times[tag]
         p, q = load(files[tag])
@@ -141,6 +227,7 @@ def run(table, folder):
                 len(others),
             )
         d = dates[tag[:3]]
+        primary = []
         for c in calls[tag]:
             if c.claimed:
                 d["wearer"] += 1
@@ -150,6 +237,7 @@ def run(table, folder):
                 d["wear/coverage"] += 1
             else:
                 d["forecasts"] += 1
+                primary.append(c)
                 history = recent(steep, start + 30, int(c.end))
                 target = next(
                     (s for s in spans.start if c.end < s <= c.end + 300), None
@@ -181,6 +269,15 @@ def run(table, folder):
                     upright,
                     linked,
                 )
+        additional(
+            tag, p, q, steep, primary, list(spans.start), calls, times, control_hits
+        )
+    print(
+        "control onsets",
+        sorted(control_hits),
+        "omit dates",
+        [sum(t[:3] != day for t, _ in control_hits) for day in dates],
+    )
     print("source", dict(total))
     assert total["first"] + total["repeat"] == 31 and total["in shallow"] == 0
     for day, d in dates.items():
