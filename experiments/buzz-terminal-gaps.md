@@ -1,0 +1,5 @@
+# T-243 · Longer gaps near marked buzz endings
+
+## 2026-12-24 · Implementation notes recorded before scoring
+
+The [frozen plan](buzz-terminal-gaps-plan.md) permits up to 0.1 s of window overlap when duration is between 3.0 and 3.2 s. Keep the primary specification and also show the contrast after excluding those events. For the clipped-free and disjoint-window checks, reapply the planned day support rule within each subset. Auxiliary contrasts and controls inherit the primary day set and weight only their available events, tags and days. Return the lowest and highest interval in the leave-one-year-out comparisons and count all omissions individually in the optional local output. Use the stored floating-point seconds and the written half-open window rules, with inclusive ratio bands. Bootstrap equal-day estimates by summing all day contributions across the sampled year blocks and dividing by the number of sampled day contributions. The decision uses the full-sample repaired contrast for compatibility and the paired contrast in the required uncertainty and influence checks.
