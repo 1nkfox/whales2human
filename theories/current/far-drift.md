@@ -4,6 +4,7 @@
 
 **The other half breaks: it is the group and not the distance.** Four whales tagged together in March agree at under 3 km (+.57) and also when 3 to 8 km apart (+.49, only 10 matches). Whales tagged in April agree at neither distance (+.09 and +.02).
 One pair of April was near on four dates and apart on seven. It did not agree when near (-.31, 20 matches).
+The authors of the tags wrote that three of the March whales dived to different depths at different times. Our score asks another question, [see below](#what-the-authors-of-the-tags-wrote).
 
 **What holds.**
 
@@ -40,6 +41,14 @@ Chosen after the score. Without 29 March the agreement at 3 to 20 km falls from 
 - **Inside a group the distance changes nothing we can see.** Near minus apart is +.08 in March and +.08 in April (95% -.31 to +.29). March has only one date with whales apart.
 - **The two bold cells are strong and the two others are weak.** With half of the drift in common, the April whales would have passed when near in 59 to 71% of tries (55 to 69% in @siriusfreak's run), and the March whales when apart in 32 to 36%.
 - So the planned comparison sets one group of three days against other whales of the next week. Place, week and company differ along with distance.
+
+## What the authors of the tags wrote
+
+[Irvine, Palacios, Urbán and Mate (2017)](https://doi.org/10.1002/ece3.3322) describe three of the four March whales, 4400837, 4405841 and 4405963, which travelled within 1 km of each other for two days. They write that the three moved in step at the surface, while "the timing and depth of their dives were mostly not". The whales dived one after the other and rarely to the same depth range. Their Figure 6 shows nine hours of dive profiles. They read the different depths as whales hunting one by one on food spread over many depths.
+
+**Our plan did not name this.** We read the paper only after this score.
+
+**As far as we can tell the two do not contradict each other.** The paper compares the depths themselves, by eye. Companions do hunt at clearly different depths, 115 m apart in the same dive ([T-1566](same-depth-again.md)). Our score first takes each whale's own mean depth of the date away. Two whales at different depths then agree if they go deeper and shallower in the same hours. So +.57 is a common shift on top of different depths, over three dates. We did not score the nine hours of the figure alone. Food spread over many depths can still move up and down as a whole, so the paper's reading and a common shift can both hold.
 
 ## Other attempts to break it
 
