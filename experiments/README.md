@@ -44088,3 +44088,22 @@ null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
 beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
+
+## Delaware braking
+
+[T-1896 result](../theories/failed/delaware-braking.md) · [plan](delaware-braking/plan.md)
+· [full output](delaware-braking/output.txt) · [archive queries](delaware-braking/archives.md). Obtain the unchanged clall.txt
+from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+via the [supplement link](../SOURCES.md#s300t-time-and-depth-at-clicks).
+Set CLALL to its path outside the checkout. Standard library only.
+
+```sh
+python3 -I experiments/delaware-braking/score.py "$CLALL"
+python3 -I experiments/delaware-braking/check.py "$CLALL"
+```
+
+The first verifies SHA-256 and replays every clock and control.
+The second independently buckets the same input and checks the missing
+outcome bound. Expect 42 and 151 scored ticks, updated MAE 1.177494 and
+2.216121 versus shared 0.982015 and 1.873233 m. Minimum excess including
+all missing ticks is 0.117237 and 0.126001 m. No manual decisions in scoring.
