@@ -143,6 +143,9 @@ def verify_panel(data, reference):
         basin_crossed.append(crossed)
     assert len(contrasts) == reference["dates"]
     assert all(totals[key] == reference[key] for key in (*keys, "cells"))
+    if not contrasts:
+        assert not any(key in reference for key in ("observed", "crossed", "delta", "interval"))
+        return totals
     for key, values in (("observed", basin_observed), ("crossed", basin_crossed), ("delta", contrasts)):
         assert isclose(sum(values) / len(values), reference[key], abs_tol=1e-12)
     draw = Random(754)
@@ -169,8 +172,11 @@ def main(paths):
         assert exclusions == Counter(reference[archive]["pair_exclusions"])
         for name, daily in zip(("primary", "nonadjacent"), data):
             totals = verify_panel(daily, reference[archive][name])
-            delta = reference[archive][name]["delta"]
-            print(f"{archive} {name}: {totals['pairs']} pairs, {len(daily)} dates, delta {delta:+.8f}")
+            if daily:
+                delta = reference[archive][name]["delta"]
+                print(f"{archive} {name}: {totals['pairs']} pairs, {len(daily)} dates, delta {delta:+.8f}")
+            else:
+                print(f"{archive} {name}: 0 pairs, 0 dates, no score")
     print("Independent histogram verification passed")
 
 
