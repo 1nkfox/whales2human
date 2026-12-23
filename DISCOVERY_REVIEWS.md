@@ -451,6 +451,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#162](https://github.com/DenisSergeevitch/whales2human/pull/162). No discovery changed. In the [sustained-order test](https://github.com/Bzunami/whales2human/blob/fefe20532d3795c50b3f7fdc601788fe420f1175/theories/failed/sustained-lead.md#what-the-forecast-had-to-beat), the new first voice started both following pairs in 17/24 complete cases, compared with 64/93 after unchanged order. The difference was small and uncertain, and no May change had two complete follow-up pairs.*
 
+*Reviewed 2026-12-20 in [#163](https://github.com/DenisSergeevitch/whales2human/pull/163). No discovery changed. [Using a feeding buzz to predict movement toward that depth](theories/failed/buzz-depth-target.md) increased error on three of four pairs.*
+
 *Reviewed 2026-12-20 in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). No discovery changed. The [paired descent test](theories/current/paired-descent.md) found all 28 descents already underway and no matched comparison for a new start.*
 
 *Reviewed 2026-12-20 in [#13](https://github.com/DenisSergeevitch/whales2human/pull/13). No discovery changed. Adding opening tempo increased [ten-second turn forecast error](theories/failed/recipient-turn.md). The separate deployment had no usable fast openings.*
