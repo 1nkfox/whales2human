@@ -49,3 +49,10 @@ Paradise et al. and DSWP [S07](../SOURCES.md#s07-wham-clips), CC BY 4.0.
 python3 -IB experiments/id_partialnames.py | cmp - experiments/id-partialnames-results.txt
 git diff --exit-code -- experiments/id-partialnames-decisions.csv
 ```
+
+[Separate check](id-partialnames-check.txt) rebuilds the choices on the
+shared input tables using integer rank comparisons for each roster.
+
+~~~sh
+python3 -IB experiments/id_partialnames_check.py | cmp - experiments/id-partialnames-check.txt
+~~~
