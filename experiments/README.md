@@ -1158,6 +1158,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1152 · ADEON acceleration forecast](adeon-onsets/) · [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) · [All test dates and losses of the second track](adeon-onsets/results/days.csv)
 
+[T-1152 follow-up · ADEON cross-station worksheet alerts](adeon-paired-alerts/) · 10 joint hours versus 9.33 expected after phase shifts, with insufficient informative cells.
+
 See [the acoustic time-order check](watkins-reunion/README.md) and [behavioral limits](../theories/current/watkins-reunion.md) for the historic reunion and matched counts.
 
 For the T02 [first-click timing test](../theories/current/first-beat.md), see the [inputs, commands and checks](first-beat-replay.md).
