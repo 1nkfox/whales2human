@@ -21,3 +21,5 @@ Frozen before the length of any rest was set beside the length of a hunt. Owner 
 **Power** is reported before the score. **Check:** a second program that uses ranks within tags, and depth records of [S06](../../SOURCES.md#s06-depth-and-posture) for the stay at the surface itself. Its tags are in this table too, so that is a check of the measure and no new sample.
 
 **Power, before the score:** 875 rests on 87 tags and 70 dates. A hunt 2% longer after a rest 10% longer would be found in 54% of made-up sets, one 3% longer in 88%, with 3% false alarms.
+
+**Clarified on 23 December 2026, after the score.** The program takes the depth of the way up and down as the median of the last and the first five clicks. The plan did not say so. With single clicks @siriusfreak gets −0.076 in place of −0.070.

@@ -12,4 +12,6 @@ python3 -I $E/more.py clall.txt ListOfTagsUsed.txt              # other choices,
 python3 -I $E/payment.py clall.txt                              # the rest after a longer hunt
 ```
 
+`python3 -I $E/cutoff.py clall.txt` was added after review: the slope with other limits for the end of a hunt, from +0.17 (4 min) to −0.16 (9 min).
+
 Expect a slope of -0.07 (-0.28 to +0.17), one-sided p .75, and a rest 4% shorter after a hunt twice as long.
