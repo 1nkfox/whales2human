@@ -32,3 +32,9 @@ python3 -I experiments/stereo-band-stability/check.py --s07 "$D/S07" --s19a "$D/
 ```
 
 Implement anew; do not execute or import another PR's code. Do not run these commands before Draft clearance.
+
+## Replay notes after review, 23 December 2026
+
+These notes address the [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2000#pullrequestreview-6480127515).
+
+The replay computes the RMS ratio on the original unfiltered 10 ms profile crop and uses the 1 ms Hann window for lag. The scorer records summed squared coordinate errors. Dividing by 30 gives the planned mean squared error. The band scorer logs the first failure encountered in click order, which affects how it classifies codas with multiple failures. The [finding](../../theories/failed/stereo-band-stability.md) gives both loss scales, the full RMS calculation and the lag-grid ties.
