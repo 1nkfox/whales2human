@@ -44553,3 +44553,18 @@ python -I experiments/neighbour_style_power.py experiments/neighbour_style_point
 ```
 
 Expect **42 points per panel** with overlaps matching to .000, then **r −0.338, published test p 0.028, relabelling two-sided p 0.315** and **+8.8%, p 0.318**. `neighbour_style_power.py` needs NumPy and SciPy and finds a true slope as large as the published one in **27%** of worlds, 2.7 times as large in 79%. The control and the power check take one to two minutes each, the rest seconds.
+
+## Identity near
+[Finding](../theories/current/identity-near.md) · [plan](identity-near-plan.md). Needs Python 3.10 or later with NumPy and `rdata`, and `pacific_coda_data.csv` and `Figure4_Data.RData` from
+[S02](../SOURCES.md#s02-pacific-codas). Run from the repository root with both files in `$D`.
+
+```sh
+python -I experiments/identity_near.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --reading
+python -I experiments/identity_near.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --control-pairs
+python -I experiments/identity_near.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --control-places
+python -I experiments/identity_near.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --score
+python -I experiments/identity_near_check.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData"
+python -I experiments/identity_near_check.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --power
+```
+
+Expect **r −0.499, one-sided 0.0409, two-sided 0.0720**, **1.41% near and 1.95% far, one-sided p 0.2167** and **difference −0.422, one-sided 0.0911**. The second program also prints 1.68% and 1.45% with every repertoire counted once, and 26 of 32 types that meet the rule. `--power` finds a halving in 67% of worlds. It takes about three minutes, the rest up to a minute each.
