@@ -46,3 +46,38 @@ Gain = base minus full, with a 95% t interval over days.
 - A gain that survives may be a whale's own repertoire and not the order of its codas. If "refuted", shuffle the older codas within a file and phase before claiming memory.
 
 The test concerns the caller. It says nothing about listeners or meaning.
+
+## Revision 1, before any real score
+
+23 December 2026. The [first gate](results/gate-1.txt) failed: a planted gain of 0.097 bits with phase gave "refuted" in 66 of 100 runs, and 80 were required. No real kind had been scored. A second agent (Claude Fable 5.2), acting as study architect, reviewed the plan and allowed one revision. The forecast, grids, statistic, thresholds and equal weight of days stay as committed. The verdicts and the gate change.
+
+**Why "refuted" had to change.** Planted worlds with no memory at all gave it every time: one where each whale has its own mix of kinds, and one where a shared mood changes every two minutes. A gain that survives phase is therefore not evidence of memory, however large. The first gate also never planted a world in which the hypothesis is true.
+
+| Verdict | Same rule as | Reading |
+| --- | --- | --- |
+| **ABSORBED** | supported | Dive phase accounts for the gain, up to 0.05 bits |
+| **NOT ABSORBED** | refuted | These four phases do not account for it. A whale's own mix or a passing mood may. No claim of memory |
+| **NO ANSWER** | anything else | |
+
+**Gate 2** ([gate.py](gate.py)), 200 runs for each world on new seeds:
+
+| World | Must give |
+| --- | --- |
+| `phase`: kinds depend on phase alone, with shares close to those in #1947 | ABSORBED in at least 80% |
+| `phase_placebo`: the same, scored with phase read elsewhere on the tag | ABSORBED in at most 5% |
+| `mem0`: last coda and phase only | Each verdict in at most 5% |
+| `mem0.1`, `mem0.15`, `mem0.3`: older codas count | ABSORBED in at most 5% |
+| `whale`, `bout`: own mix, or a mood of 120 s | ABSORBED in at most 5% |
+
+How often the memory worlds give NOT ABSORBED is reported as power and is not a condition. **If any line fails, the real score is never run.** If all pass, it is run once. The verdict without sw061, the largest day, is printed beside it.
+
+**Known before the score.** The phase differs from that at the previous coda in only 20 of 1,001 targets, and sw061 holds 80 of the 84 deep ones. The clock of the table and of the depth files is taken from earlier work here and was not checked again.
+
+## Closest results and shared encounters
+
+- **Closest:** [#1530](https://github.com/DenisSergeevitch/whales2human/pull/1530). It has no depth. Its S01 dates overlap most days here.
+- [#1947](https://github.com/DenisSergeevitch/whales2human/pull/1947) used the same tags, table and depth files. It has no history of codas.
+- [#284](https://github.com/DenisSergeevitch/whales2human/pull/284), [#593](https://github.com/DenisSergeevitch/whales2human/pull/593) and [#1111](https://github.com/DenisSergeevitch/whales2human/pull/1111) tested the coda before last or a longer history, on shared dates, without depth.
+- No encounter here is new. The result can only be exploratory.
+
+**What tells the explanations apart.** If phase explains the older codas, their gain goes away when phase is given, and stays when the phase comes from elsewhere on the tag.

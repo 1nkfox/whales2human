@@ -2,8 +2,7 @@
 
 Plan: experiments/memory-or-dive/plan.md. Needs NumPy and SciPy.
 python3 -I score.py S19A.csv S06_DIR --count      # eligibility only, prints no kind
-python3 -I score.py S19A.csv S06_DIR --simulate N # planted worlds on the real timetable and dive phases
-python3 -I score.py S19A.csv S06_DIR --score      # real result, run once after the plan and the gate
+python3 -I score.py S19A.csv S06_DIR --score      # real result, run once after gate.py passes
 """
 import argparse
 import csv
@@ -179,9 +178,9 @@ def interval(g):
 def verdict(plain, state):
     m, lo, hi = interval(state)
     if m >= BAR and lo > 0:
-        return "REFUTED"
+        return "NOT ABSORBED"
     if hi < BAR and interval(plain)[1] > 0 and plain.mean() >= BAR:
-        return "SUPPORTED"
+        return "ABSORBED"
     return "NO ANSWER"
 
 
@@ -210,12 +209,24 @@ def plant(lay, code, state, rng, omega, tau=80., lam=.3, beta=.4):
     return new
 
 
+def elsewhere(rows, d, names, rng, fine=False):
+    """Phase read at a common random offset on the same tag."""
+    s = np.zeros(len(rows), int)
+    for tag in sorted({r["tag"] for r in rows}):
+        i, q = [x for x, r in enumerate(rows) if r["tag"] == tag], [None]
+        span = len(d[tag][0]) / d[tag][2]
+        while None in q:
+            off = rng.uniform(600, span - 600)
+            q = [phase(d[tag], (rows[x]["t"] + off) % span, fine) for x in i]
+        s[i] = [names.index(x) if x in names else 0 for x in q]
+    return s
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("table")
     a.add_argument("depth")
     a.add_argument("--count", action="store_true")
-    a.add_argument("--simulate", type=int, default=0)
     a.add_argument("--score", action="store_true")
     a.add_argument("--fine", action="store_true", help="sensitivity: phases split by depth and time near the surface")
     a.add_argument("--placebo", type=int, default=200)
@@ -236,20 +247,6 @@ def main():
     print("phase of targets:", dict(Counter(names[state[i]] for i in lay.tgt)),
           f"; phase differs from the last coda in {(state[lay.flat[lay.last]] != state[lay.tgt]).sum()}")
     code, kinds = encode(rows)
-    if a.simulate:
-        for om in (0, .05, .1, .15, .3):
-            G, v = [], Counter()
-            for seed in range(a.simulate):
-                c = plant(lay, code, state, np.random.default_rng(seed), om)
-                g0, g1 = gain(losses(lay, c, state, False))[0], gain(losses(lay, c, state, True))[0]
-                m, lo, hi = interval(g1)
-                G.append((g0.mean(), m, hi - m))
-                v[verdict(g0, g1)] += 1
-                v["upper below bar"] += hi < BAR
-                v["lower above 0"] += lo > 0
-            G = np.array(G)
-            print(f"planted weight {om}: gain without phase {G[:, 0].mean():+.3f}, with phase {G[:, 1].mean():+.3f} "
-                  f"(sd {G[:, 1].std():.3f}, half-width {G[:, 2].mean():.3f}); of {a.simulate}: {dict(v)}", flush=True)
     if a.score:
         g0, b0, p0 = gain(losses(lay, code, state, False))
         g1, b1, p1 = gain(losses(lay, code, state, True))
@@ -261,17 +258,12 @@ def main():
         print("by day:", ", ".join(f"{e} {x:+.3f} {y:+.3f}" for e, x, y in zip(lay.days, g0, g1)))
         print("leaving out each day, gain with phase:", " ".join(f"{np.delete(g1, i).mean():+.3f}" for i in range(len(g1))))
         print("VERDICT:", verdict(g0, g1))
+        rest = [i for i, e in enumerate(lay.days) if e != "sw061"]
+        print("without the largest day, sw061: gain without phase %+.4f [%+.4f, %+.4f], with phase %+.4f [%+.4f, %+.4f]"
+              % (*interval(g0[rest]), *interval(g1[rest])), verdict(g0[rest], g1[rest]))
         rng, drop = np.random.default_rng(1), []
         for _ in range(a.placebo):                  # depth read elsewhere on the same tag
-            s = np.full(len(rows), -1)
-            for tag in {r["tag"] for r in rows}:
-                i = [x for x, r in enumerate(rows) if r["tag"] == tag]
-                z, _, fs = d[tag]
-                span = len(z) / fs
-                while (s[i] < 0).any():
-                    off = rng.uniform(600, span - 600)
-                    q = [phase(d[tag], (rows[x]["t"] + off) % span, a.fine) for x in i]
-                    s[i] = [names.index(x) if x in names else 0 for x in q]
+            s = elsewhere(rows, d, names, rng, a.fine)
             drop.append(g0.mean() - gain(losses(lay, code, s, True))[0].mean())
         drop, real = np.array(drop), g0.mean() - g1.mean()
         print(f"phase lowers the gain by {real:+.4f}; phase from elsewhere on the tag {drop.mean():+.4f}, "
