@@ -1,0 +1,62 @@
+# T-PRNUM · When two sperm whales dive together, does the same one always go first?
+
+@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 23 December 2026 · exploratory, plan not public before the score · [Plan](../../experiments/dive-order/plan.md) · [Replay](../../experiments/dive-order/README.md)
+
+**One whale does. A general rule is not shown.** Off Dominica the adult female Knife (5562) was photographed diving first in **44 of 49** joint dives with other whales. On all 20 days on which this was seen, she went first more often than not, from 2008 to 2016.
+
+**For the other whales it comes down to one year.** Over all pairs, the whale that went first on other days went first again in 63.7% of 303 joint dives (chance 50%, p = .0004). **Without Knife and without 2015 it is 51.3% of 195, p = .41.** If most pairs had a clear leader, who goes first in 80% of their dives, we would have seen it there. A weaker habit may have been missed.
+
+**It is a habit and no signal.** Nothing here shows that the second whale dives because the first did.
+
+## Why ask
+
+This project asks if one whale's behaviour tells another's next move. The order of dives is the simplest case, without any sound. Among killer whales off Norway an adult female began [82% of 45 filmed dives](https://www.hi.no/en/hi/news/2026/october/see-video-female-killer-whales-take-the-lead). In long-finned pilot whales females began dives [more often than expected](https://doi.org/10.1016/j.anbehav.2023.09.007). For sperm whales the literature expects no leader: [Whitehead (2016)](https://doi.org/10.1111/mms.12338) found slow and messy, "likely democratic" turns of course, and [Schulz and colleagues (2011)](https://doi.org/10.1111/j.1748-7692.2010.00399.x) cite "little evidence for much leadership in diving" from Whitehead (2003). We found no test of whether named sperm whales keep an order from day to day.
+
+## Data and test
+
+Konrad and colleagues published 25,001 photographs of named whales with their time to the second. A sperm whale lifts its flukes as it leaves for depth, so a fluke photograph is the time of a dive: 4,024 dives of named whales on 373 days. A joint dive is two whales of one cluster, 3 to 300 s apart. The forecast names the whale that went first more often on all other days. Chance turns round all orders of a day together.
+
+| Joint dives | Right | p |
+| --- | ---: | ---: |
+| **All, the planned test:** 303 of 68 pairs on 120 days | **63.7%** | **.0004** |
+| Forecast from earlier days only, 226 | 61.5% | .0005 |
+| Without Knife, 260 | 59.6% | .016 |
+| Without 2015, 220 | 55.9% | .10 |
+| **Without both, 195** | **51.3%** | **.41** |
+| 2015 alone, without Knife, 51 | 74.5% | .020 |
+
+**A second agent recounted it** from [a page of method in words](../../experiments/dive-order/recount/METHOD.md) and got the same 303 and 63.7%. It found what we had missed: we had left out one whale at a time, and it left out Knife and 2015 together. It also found that a tendency of each whale explains the result as well as a habit of each pair, and that of 28 whales only Knife stands out after correction for looking at all of them.
+
+**Other weak points.**
+- The order is that of the photographs, from one boat. If the photographer tends to take one whale first when several leave within seconds, we cannot see it.
+- Half of the gaps are 8 s or less. With gaps of 10 s and more it is 68.9% of 90, p = .015. With gaps from 1 s on it is 58.9%, p = .009.
+- In 2015 another team took the photographs than in most other years. Year, team and whales cannot be told apart.
+
+## Camera clocks for ten tag days
+
+The same photographs give what tag data here lacked: a second clock. When the wearer of a tag is photographed as it dives, the camera and the depth record of the tag show the same moment. On ten days the two agree to a few seconds in at least two dives ([all fits](../../experiments/dive-order/clocks.txt)).
+
+| Day | Tags | Dives that fit | `TagOnTime` of S19A less camera |
+| --- | --- | ---: | ---: |
+| 16 April 2014 | 106a, 106b | 5 of 5 | −4 to −2 s |
+| 24 April 2014 | 114a, 114b | 2 of 3 | −8 and −6 s |
+| 29 April 2014 | 119a, 119b | 4 of 4 | +4 to +6 s |
+| 2 March 2015 | 061b | 3 of 4 | +39 to +40 s |
+| 19 March 2015 | 078a, 078b, 078c | 3 of 12 | 078b +251 to +252 s, 078c +195 s |
+| 26 March 2015 | 085a | 2 of 3 | +196 to +197 s |
+| 31 March 2015 | 090a, 090b | 6 of 6 | +159 to +166 s, 090b an hour less |
+| **1 April 2015** | 091a, 091b | 5 of 7 | **an hour less,** −3,451 to −3,450 s |
+| **7 April 2015** | 097a | 5 of 6 | **an hour less,** −3,436 to −3,434 s |
+| **10 April 2015** | 100a, 100b | 9 of 9 | **an hour less,** −3,436 to −3,431 s |
+
+- **The hour is an error of the tag log.** On 7 and 10 April the first whales were photographed at 5:51 and 5:52, with the sun 2 degrees below the horizon. If the camera were an hour fast, that would have been in full night, 16 degrees below. So add an hour to `TagOnTime` of 091a, 091b, 097a, 100a and 100b before using the time of day. For 078a and 090b the hour was known ([#345](https://github.com/DenisSergeevitch/whales2human/pull/345), [#979](https://github.com/DenisSergeevitch/whales2human/pull/979)).
+- **Three pairs whose clocks no shared sound could confirm** now have a check: 106a and b agree within 2 s, 100a and b within 5 s, 114a and b within 2 s from one dive each. [T-1363](dive-in-step.md) uses all three, and [#2003](https://github.com/DenisSergeevitch/whales2human/pull/2003) the last.
+- `TagOnTime` of 078b is about a minute off against its own day, as shared sounds had shown (T-1229).
+
+## A listener test that we did not run
+
+On tag days other whales without a tag were photographed as they dived. Do they leave less often after calls, as [#1606](https://github.com/DenisSergeevitch/whales2human/pull/1606) saw on tagged whales? 49 departures of companions could be used. An effect as strong as in #1606 would be found in 70% of tries, and we ask for 80%. **We stopped there and never set the calls against the departures,** so the question is still open for these days. More tag days with photographs would settle it. The programs of that sizing are not part of this PR.
+
+## Sources
+
+Photographs and identifications: **Christine M. Konrad, Timothy R. Frasier, Hal Whitehead, Shane Gero** and the Dominica Sperm Whale Project ([S1645B](../../SOURCES.md#s1645b-dominica-sighting-records), CC0). Depth: [S06](../../SOURCES.md#s06-depth-and-posture), Jacobs and colleagues. Tag times and wearers: [S19A](../../SOURCES.md#s19a-retagged-deployment), Assayag and colleagues. Names and ages of whales: Gero 2012 ([S27G](../../SOURCES.md#s27g-gero-thesis)). Clocks between tags: @Danikanik ([#1229](https://github.com/DenisSergeevitch/whales2human/pull/1229)). Who begins a dive in sperm, killer and pilot whales: [SLEAD](../../SOURCES.md#slead-who-begins-a-dive).

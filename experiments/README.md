@@ -1064,6 +1064,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1672 · A pause after another whale's coda, off Hawaii](hawaii-pause/README.md)
 
+[T-PRNUM · Who dives first, and camera clocks for tag days](dive-order/README.md)
+
 [T-1427 · Weber's law in call timing](weber/README.md)
 
 [T-1709 · The accent of a clan across numbers of clicks](accent/README.md)
