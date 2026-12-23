@@ -21,42 +21,42 @@ Nov,14,34,41,24,60,3,17,34,-65,24,0.62,0.67
 Dec,3,4,75,26,96,1,4,4,-67,11,0.64,0.82
 
 season
-trains, species rule passed: all days Jun-Dec 111/145, Jan-May 16/153
-    whole runs 6+6, Jun-Dec 93/126, Jan-May 14/151: 2 of 924 orders, p 0.0022
+trains, species rule passed: all 298 dates, Jun-Dec 111/145, Jan-May 16/153
+    test on whole runs 6+6, without 21 dates of the run across 1 June, Jun-Dec 93/126, Jan-May 14/151: 2 of 924 orders, p 0.0022
     run across 1 June cut there, 14 parts (rule of the first version): 4 of 3432 orders, p 0.0012
-clear only: all days Jun-Dec 62/145, Jan-May 11/153
-    whole runs 6+6, Jun-Dec 54/126, Jan-May 10/151: 2 of 924 orders, p 0.0022
+clear only: all 298 dates, Jun-Dec 62/145, Jan-May 11/153
+    test on whole runs 6+6, without 21 dates of the run across 1 June, Jun-Dec 54/126, Jan-May 10/151: 2 of 924 orders, p 0.0022
     run across 1 June cut there, 14 parts (rule of the first version): 5 of 3432 orders, p 0.0015
-loudest train at or above -50 dB: all days Jun-Dec 66/145, Jan-May 8/153
-    whole runs 6+6, Jun-Dec 56/126, Jan-May 8/151: 5 of 924 orders, p 0.0054
+loudest train at or above -50 dB: all 298 dates, Jun-Dec 66/145, Jan-May 8/153
+    test on whole runs 6+6, without 21 dates of the run across 1 June, Jun-Dec 56/126, Jan-May 8/151: 5 of 924 orders, p 0.0054
     run across 1 June cut there, 14 parts (rule of the first version): 9 of 3432 orders, p 0.0026
-loudest train at or above -46 dB: all days Jun-Dec 28/145, Jan-May 3/153
-    whole runs 6+6, Jun-Dec 27/126, Jan-May 3/151: 4 of 924 orders, p 0.0043
+loudest train at or above -46 dB: all 298 dates, Jun-Dec 28/145, Jan-May 3/153
+    test on whole runs 6+6, without 21 dates of the run across 1 June, Jun-Dec 27/126, Jan-May 3/151: 4 of 924 orders, p 0.0043
     run across 1 June cut there, 14 parts (rule of the first version): 20 of 3432 orders, p 0.0058
-loudest train at or above -42 dB: all days Jun-Dec 7/145, Jan-May 2/153
-    whole runs 6+6, Jun-Dec 6/126, Jan-May 2/151: 36 of 924 orders, p 0.0390
+loudest train at or above -42 dB: all 298 dates, Jun-Dec 7/145, Jan-May 2/153
+    test on whole runs 6+6, without 21 dates of the run across 1 June, Jun-Dec 6/126, Jan-May 2/151: 36 of 924 orders, p 0.0390
     run across 1 June cut there, 14 parts (rule of the first version): 64 of 3432 orders, p 0.0186
-Jan 2022 to Feb 2023: all days Jun-Dec 37/42, Jan-May 11/50
-    whole runs 2+3, Jun-Dec 37/42, Jan-May 11/50: 1 of 10 orders, p 0.1000
+Jan 2022 to Feb 2023: all 92 dates, Jun-Dec 37/42, Jan-May 11/50
+    test on whole runs 2+3, without 0 dates of the run across 1 June, Jun-Dec 37/42, Jan-May 11/50: 1 of 10 orders, p 0.1000
     run across 1 June cut there, 5 parts (rule of the first version): 1 of 10 orders, p 0.1000
-Feb 2023 to Feb 2024: all days Jun-Dec 28/42, Jan-May 2/67
-    whole runs 2+2, Jun-Dec 28/42, Jan-May 2/67: 1 of 6 orders, p 0.1667
+Feb 2023 to Feb 2024: all 109 dates, Jun-Dec 28/42, Jan-May 2/67
+    test on whole runs 2+2, without 0 dates of the run across 1 June, Jun-Dec 28/42, Jan-May 2/67: 1 of 6 orders, p 0.1667
     run across 1 June cut there, 4 parts (rule of the first version): 1 of 6 orders, p 0.1667
-Apr 2024 to Apr 2025: all days Jun-Dec 46/61, Jan-May 3/36
-    whole runs 2+2, Jun-Dec 28/42, Jan-May 1/34: 1 of 6 orders, p 0.1667
+Apr 2024 to Apr 2025: all 97 dates, Jun-Dec 46/61, Jan-May 3/36
+    test on whole runs 2+2, without 21 dates of the run across 1 June, Jun-Dec 28/42, Jan-May 1/34: 1 of 6 orders, p 0.1667
     run across 1 June cut there, 6 parts (rule of the first version): 2 of 20 orders, p 0.1000
 
 planned, first reported after review: dates without any of the 258 files that gave the hint (opened.csv)
 258 files on 248 dates; 63 of them in this sample, with 67 files; 235 dates remain
 dates in both: 2022-01-10 2022-01-17 2022-01-23 2022-01-25 2022-01-30 2022-05-10 2022-05-13 2022-05-16 2022-05-23 2022-08-28 2022-08-31 2022-09-06 2022-09-13 2022-10-23 2022-10-29 2022-10-30 2022-11-05 2023-02-15 2023-02-21 2023-02-28 2023-03-02 2023-03-06 2023-03-12 2023-03-16 2023-03-18 2023-03-24 2023-07-02 2023-07-08 2023-07-09 2023-07-14 2023-10-22 2023-10-28 2023-11-01 2023-11-03 2024-01-11 2024-01-12 2024-01-17 2024-01-23 2024-01-26 2024-01-30 2024-06-01 2024-06-07 2024-06-09 2024-06-13 2024-06-19 2024-07-27 2024-08-02 2024-08-05 2024-08-08 2024-08-14 2024-11-14 2024-11-16 2024-11-22 2024-11-28 2024-12-04 2025-02-08 2025-02-11 2025-02-17 2025-02-22 2025-02-23 2025-04-06 2025-04-08 2025-04-14
-dates without those files: all days Jun-Dec 88/114, Jan-May 11/121
-    whole runs 6+6, Jun-Dec 75/100, Jan-May 9/119: 2 of 924 orders, p 0.0022
+dates without those files: all 235 dates, Jun-Dec 88/114, Jan-May 11/121
+    test on whole runs 6+6, without 16 dates of the run across 1 June, Jun-Dec 75/100, Jan-May 9/119: 2 of 924 orders, p 0.0022
     run across 1 June cut there, 14 parts (rule of the first version): 3 of 3432 orders, p 0.0009
-dates without those files, clear only: all days Jun-Dec 50/114, Jan-May 7/121
-    whole runs 6+6, Jun-Dec 45/100, Jan-May 6/119: 2 of 924 orders, p 0.0022
+dates without those files, clear only: all 235 dates, Jun-Dec 50/114, Jan-May 7/121
+    test on whole runs 6+6, without 16 dates of the run across 1 June, Jun-Dec 45/100, Jan-May 6/119: 2 of 924 orders, p 0.0022
     run across 1 June cut there, 14 parts (rule of the first version): 5 of 3432 orders, p 0.0015
-dates with those files: all days Jun-Dec 23/31, Jan-May 5/32
-    whole runs 6+6, Jun-Dec 18/26, Jan-May 5/32: 7 of 924 orders, p 0.0076
+dates with those files: all 63 dates, Jun-Dec 23/31, Jan-May 5/32
+    test on whole runs 6+6, without 5 dates of the run across 1 June, Jun-Dec 18/26, Jan-May 5/32: 7 of 924 orders, p 0.0076
     run across 1 June cut there, 13 parts (rule of the first version): 7 of 1716 orders, p 0.0041
 
 planned, first reported after review: pairs of years

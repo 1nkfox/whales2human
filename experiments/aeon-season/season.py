@@ -110,8 +110,9 @@ def contrast(name, here, blocks):
     """June to December against January to May; season labels change places between whole runs of dates."""
     runs_, parts = whole(here, blocks), cut(here, blocks)
     n = sum(p[2] for p in runs_)
-    print(f"{name}: all days {tally(parts)}")
-    print(f"    whole runs {n}+{len(runs_) - n}, {tally(runs_)}: {chance(runs_)}")
+    print(f"{name}: all {sum(p[1] for p in parts)} dates, {tally(parts)}")
+    out = sum(p[1] for p in parts) - sum(p[1] for p in runs_)
+    print(f"    test on whole runs {n}+{len(runs_) - n}, without {out} dates of the run across 1 June, {tally(runs_)}: {chance(runs_)}")
     print(f"    run across 1 June cut there, {len(parts)} parts (rule of the first version): {chance(parts)}")
 
 
