@@ -157,6 +157,43 @@ def summarize(calls, minlen=0, maxlen=10**9):
     return eligible, issued, hits, n, O, E
 
 
+def trigger_split(calls):
+    """Matched forecasts grouped by published trigger click."""
+    by_day = defaultdict(list)
+    for day, g, p in calls:
+        by_day[day].append((g, p))
+    out = {
+        "9_11": [0, 0.0, 0, 0, 0],
+        "12_plus": [0, 0.0, 0, 0, 0],
+    }
+    for day, group in sorted(by_day.items()):
+        for g, pace in group:
+            k = trigger(g)
+            if k is None:
+                continue
+            click = k + 1
+            key = "9_11" if click <= 11 else "12_plus"
+            hit = (len(g) - k) <= 2
+            out[key][3] += 1
+            out[key][4] += not hit
+            elapsed = sum(g[:k])
+            peers = []
+            for h, op in group:
+                if len(h) < k or max(h[7:k]) >= .100:
+                    continue
+                dt = abs(sum(h[:k]) - elapsed)
+                dp = abs(op - pace)
+                if dt <= .100 and dp <= .010:
+                    peers.append((dt + 4 * dp, len(h) - k))
+            if not peers:
+                continue
+            near = sorted(peers, key=lambda x: x[0])[:3]
+            out[key][0] += hit
+            out[key][1] += mean(left <= 2 for _, left in near)
+            out[key][2] += 1
+    return out
+
+
 def decompose(calls):
     by_day = defaultdict(list)
     for day, g, p in calls:
@@ -230,6 +267,15 @@ def main():
     check("long n", d["long"][2], 24); check("long O", d["long"][0], 18)
     check("long E", d["long"][1], 15.3333333)
 
+    print("Pacific trigger-click split (full peer pool):")
+    t = trigger_split(pac)
+    check("9-11 issued", t["9_11"][3], 237); check("9-11 misses", t["9_11"][4], 11)
+    check("9-11 n", t["9_11"][2], 112); check("9-11 O", t["9_11"][0], 109)
+    check("9-11 E", t["9_11"][1], 95.8333333)
+    check("12+ issued", t["12_plus"][3], 48); check("12+ misses", t["12_plus"][4], 6)
+    check("12+ n", t["12_plus"][2], 17); check("12+ O", t["12_plus"][0], 14)
+    check("12+ E", t["12_plus"][1], 9.3333333)
+
     print("Dominica dev LONG >=12 (restricted pool):")
     e, i, h, n, O, E = summarize(dom, minlen=12)
     check("eligible", e, 80); check("issued", i, 71); check("hits", h, 68)
@@ -240,6 +286,15 @@ def main():
     check("long n", d["long"][2], 51); check("long O", d["long"][0], 49)
     check("long E", d["long"][1], 30.0)
     check("trivial n", d["trivial"][2], 3); check("trivial O", d["trivial"][0], 3)
+
+    print("Dominica trigger-click split (full peer pool):")
+    t = trigger_split(dom)
+    check("9-11 issued", t["9_11"][3], 3); check("9-11 misses", t["9_11"][4], 0)
+    check("9-11 n", t["9_11"][2], 3); check("9-11 O", t["9_11"][0], 3)
+    check("9-11 E", t["9_11"][1], 2.6666667)
+    check("12+ issued", t["12_plus"][3], 71); check("12+ misses", t["12_plus"][4], 3)
+    check("12+ n", t["12_plus"][2], 51); check("12+ O", t["12_plus"][0], 49)
+    check("12+ E", t["12_plus"][1], 30.0)
 
     if args.birth:
         bir = birth_calls(Path(args.birth))
@@ -256,6 +311,14 @@ def main():
         check("long n", d["long"][2], 75); check("long O", d["long"][0], 71)
         check("long E", d["long"][1], 42.1666667)
         check("trivial n", d["trivial"][2], 1); check("trivial O", d["trivial"][0], 1)
+        print("Birth trigger-click split (full peer pool):")
+        t = trigger_split(bir)
+        check("9-11 issued", t["9_11"][3], 2); check("9-11 misses", t["9_11"][4], 1)
+        check("9-11 n", t["9_11"][2], 2); check("9-11 O", t["9_11"][0], 1)
+        check("9-11 E", t["9_11"][1], 0.0)
+        check("12+ issued", t["12_plus"][3], 82); check("12+ misses", t["12_plus"][4], 4)
+        check("12+ n", t["12_plus"][2], 74); check("12+ O", t["12_plus"][0], 71)
+        check("12+ E", t["12_plus"][1], 42.1666667)
     else:
         print("Birth counts skipped: pass --birth to check S05.")
 

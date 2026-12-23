@@ -1,10 +1,10 @@
-"""T-184. W01 ending forecast restricted to codas long enough to fail (>=12 clicks).
+"""T-184. W01 ending forecast on long codas, plus two descriptive splits.
 
-The launch W01 forecast ("at most two more clicks") is guaranteed to hit on any
-coda of <=11 clicks (see PR #93): the trigger fires at click >=9, leaving <=2.
-This script removes that structural ceiling by restricting the eligible set and
-the peer pool to codas with >=12 clicks, then asks whether the slowdown still
-beats matched same-date peers. The W01 rule itself is unchanged.
+The primary set restricts eligible codas and peers to >=12 clicks, where a
+forecast issued at click 9 can still miss. A length split of the launch matched
+rows uses the final annotated length, which is unknown at forecast time. A
+second split groups the same matched forecasts by trigger click, which is known
+when the forecast is issued. The W01 rule itself is unchanged.
 
 Caller-association timing only; S02 has no individual identity and no recipient
 is claimed. Every S02 date was already used by the launch Pacific result, so this
@@ -113,11 +113,69 @@ def verdict(res):
     return "inconclusive", (D, a, D_wo, up, down)
 
 
+def trigger_click(gaps):
+    """Published click number that closes the first >=100 ms gap from click 9."""
+    k = next((i + 1 for i in range(7, len(gaps)) if gaps[i] >= .100), None)
+    return None if k is None else k + 1
+
+
+def decompose_by_trigger(calls):
+    """Descriptive: split launch matched forecasts by trigger click.
+
+    The trigger click is known when the forecast is issued. Matching keeps the
+    full launch peer pool. No new decision gate.
+    """
+    by_day = defaultdict(list)
+    for day, gaps, pace in calls:
+        by_day[day].append((gaps, pace))
+    classes = {
+        "clicks_9_11": [0, 0.0, 0, 0, 0],  # O, E, matched, issued, misses
+        "click_12_plus": [0, 0.0, 0, 0, 0],
+    }
+    for day, group in sorted(by_day.items()):
+        for g, pace in group:
+            k = next((i + 1 for i in range(7, len(g)) if g[i] >= .100), None)
+            if k is None:
+                continue
+            click = k + 1
+            cls = "clicks_9_11" if click <= 11 else "click_12_plus"
+            hit = (len(g) - k) <= 2
+            classes[cls][3] += 1
+            classes[cls][4] += not hit
+            elapsed = sum(g[:k])
+            peers = []
+            for h, other_pace in group:
+                if len(h) < k or max(h[7:k]) >= .100:
+                    continue
+                dt = abs(sum(h[:k]) - elapsed)
+                dp = abs(other_pace - pace)
+                if dt <= .100 and dp <= .010:
+                    peers.append((dt + 4 * dp, len(h) - k))
+            if not peers:
+                continue
+            near = sorted(peers, key=lambda x: x[0])[:3]
+            classes[cls][0] += hit
+            classes[cls][1] += mean(left <= 2 for _, left in near)
+            classes[cls][2] += 1
+    return classes
+
+
+def print_trigger_split(name, calls):
+    print(f"\n== {name} matched forecasts grouped by trigger click (full peer pool) ==")
+    print("  the length split uses the final annotated length, unknown at forecast time")
+    for cls, (O, E, n, issued, misses) in decompose_by_trigger(calls).items():
+        if n:
+            print(f"  {cls}: forecasts {issued} misses {misses}; "
+                  f"matched {O}/{n} vs {E:.4f} expected; O-E={O-E:+.4f}")
+        else:
+            print(f"  {cls}: forecasts {issued} misses {misses}; no matched forecasts")
+
+
 def decompose_by_length(calls):
-    """Descriptive: split the LAUNCH matched advantage by forecast length class,
-    keeping the full (launch) peer pool. This attributes the launch O-E to
-    <=11-click (ceiling-trivial) vs >=12-click forecasts. No new decision gate;
-    the frozen gates apply only to the restricted primary set.
+    """Descriptive: split the LAUNCH matched advantage by final forecast length,
+    keeping the full (launch) peer pool. Final length is unknown at forecast
+    time, so this split uses the outcome. No new decision gate; the frozen
+    gates apply only to the restricted primary set.
     """
     by_day = defaultdict(list)
     for day, gaps, pace in calls:
@@ -204,12 +262,14 @@ def main():
            show_dates=False)
 
     print("\n== Pacific launch advantage decomposed by forecast length (full peer pool) ==")
+    print("  this split uses the final annotated length, unknown at forecast time")
     dec = decompose_by_length(pac)
     for cls, (O, E, n) in dec.items():
         if n:
             print(f"  {cls}: matched {O}/{n} vs {E:.4f} expected; O-E={O-E:+.4f}")
         else:
             print(f"  {cls}: no matched forecasts")
+    print_trigger_split("Pacific", pac)
 
     if args.dominica:
         dom = list(closing.calls("dominica", args.dominica))
@@ -217,9 +277,11 @@ def main():
         report("Dominica dev FULL (reference)", score_group(dom), show_dates=False)
         report("Dominica dev LONG >=12 clicks", score_group(dlong))
         print("\n== Dominica launch advantage decomposed by forecast length (full peer pool) ==")
+        print("  this split uses the final annotated length, unknown at forecast time")
         for cls, (O, E, n) in decompose_by_length(dom).items():
             if n:
                 print(f"  {cls}: matched {O}/{n} vs {E:.4f} expected; O-E={O-E:+.4f}")
+        print_trigger_split("Dominica", dom)
 
     if args.birth:
         bir = list(closing.calls("birth", args.birth))
@@ -234,11 +296,13 @@ def main():
         report("Birth FULL (launch reference)", bfull, show_dates=False)
         report("Birth LONG >=12 clicks", score_group(blong), show_dates=False)
         print("\n== Birth launch advantage decomposed by forecast length (full peer pool) ==")
+        print("  this split uses the final annotated length, unknown at forecast time")
         for cls, (O, E, n) in decompose_by_length(bir).items():
             if n:
                 print(f"  {cls}: matched {O}/{n} vs {E:.4f} expected; O-E={O-E:+.4f}")
             else:
                 print(f"  {cls}: no matched forecasts")
+        print_trigger_split("Birth", bir)
 
     if args.csv:
         with args.csv.open("w", newline="", encoding="utf-8") as f:
