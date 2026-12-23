@@ -18,6 +18,7 @@ from evaluate import classification
 from geometry import aggregate, cell_stats
 from stress import interval_sets
 from clock import STEP, fit, one_record
+from calibration import decomposition, shrink
 
 
 def candidates(out):
@@ -156,10 +157,14 @@ def panel(rows):
     )
     for j, title in [(2, "brier"), (3, "nats")]:
         out[title] = dict(original=baseline[j] / baseline[0], **extremes(rows, j))
+    out["shrink"] = shrink(rows)
     if num <= 500000:
-        table = np.zeros((1, 4))
+        table = np.zeros((1, 6))
         for r in sorted(rows, key=len):
-            table = (table[:, None, :] + r[None, :, :]).reshape(-1, 4)
+            table = (table[:, None, :] + r[None, :, :6]).reshape(-1, 6)
+        assert (
+            abs(out["shrink"]["min_zero"] - np.min(table[:, 4] / table[:, 5])) < 1e-10
+        )
         for j, title in [(2, "brier"), (3, "nats")]:
             ratios = table[:, j] / table[:, 0]
             assert (
@@ -208,7 +213,16 @@ def replay_grid(root, out, pools, length):
         obs = one_record(full_b, full_a, 3 * U, length[key] - STEP, entry["date"], key)
         if not obs:
             assert records or not (old["record"] == key).any()
-            return (0, 0, 0.0, 0.0)
+            return (
+                0,
+                0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                len(full_a) - len(a),
+                len(full_b) - len(b),
+            )
         idx, _, _, h, c, y, _ = map(np.asarray, zip(*obs))
         x = np.column_stack((h, c[:, 1, :]))
         left = x[:, :-1] @ betas[0]
@@ -227,7 +241,20 @@ def replay_grid(root, out, pools, length):
         gain = np.sum(
             np.logaddexp(0, left) - np.logaddexp(0, right) - y * (left - right)
         )
-        memo[records] = (len(obs), int(sum(y)), float(diff), float(gain))
+        step = expit(right) - expit(left)
+        linear = 2 * step @ (y - expit(left))
+        square = step @ step
+        assert abs(linear - square - diff) < 1e-10
+        memo[records] = (
+            len(obs),
+            int(sum(y)),
+            float(diff),
+            float(gain),
+            linear,
+            square,
+            len(full_a) - len(a),
+            len(full_b) - len(b),
+        )
         return memo[records]
 
     result = {}
@@ -281,6 +308,10 @@ if __name__ == "__main__":
             flush=True,
         )
     transfer = replay_grid(opt.root, opt.out, pools, length)
+    work = decomposition(np.load(opt.out / "clock-private.npz"))
+    (opt.out / "calibration.json").write_text(
+        json.dumps(work, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    )
     for pool, data in transfer.items():
         for mode, panels in data.items():
             for k, e in panels.items():
