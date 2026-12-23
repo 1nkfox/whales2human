@@ -1834,6 +1834,8 @@ For a new entry use the date, owner, linked PR number, experiment ID, linked sou
 
 ## S2027A Acoustic tag catalogue screen
 
+DataCite releases its [metadata under CC0](https://support.datacite.org/docs/harvesting-datacite-doi-metadata). The underlying datasets retain their own terms.
+
 DataCite public dataset metadata, 23 December 2026. [Researchers, DOIs, titles, years, query and response digest](experiments/paired-posture-archive.md). Descriptions only for availability. No recordings obtained through this query.
 
 ## Which recordings overlap

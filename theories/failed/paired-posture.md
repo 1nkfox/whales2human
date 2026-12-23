@@ -51,13 +51,30 @@ Both are from the four-case day, which receives one third of the weight.
   calibration and tag shifts remain alternatives.
 * Gains after omitting March 19, March 31 and April 1 were −1.320°,
   −2.009° and −2.030°. All eight date sign flips reached or exceeded
-  the observed gain of −1.786°. Three reused dates with potentially
-  repeated whales cannot give precise population uncertainty.
+  the observed gain of −1.786°. Even the smallest possible tail is 1/8.
+
 * Moving both sensor endpoints by −0.5 or +0.5 s gave −1.673° and
   −1.839°. Three case signs reversed earlier and one later. Tightening
   clock residuals to 0.1 s left the main score unchanged. No stress
   changed membership. Truncating sensor history at decision time
   preserved forecasts. These checks cannot bound unknown clock drift.
+
+The [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2027#pullrequestreview-6477588164)
+identified FORK as B for 45 of 81 cases (one on 078a and 44 on 090b).
+Five distinct whales wore B across the three dates. Removing FORK as B
+reduces the equal-date loss to 0.112°. The three remaining March 19
+cases favor the cue by 2.42°. Pooling all 81 calls instead gives errors
+of 8.359° for history, 9.754° for the cue and 8.240° for persistence.
+
+In that recount B ended closer on 15/37 slow and 18/44 regular calls,
+about 41% in each group. Seven of the eight slow calls with a second
+gap less than 2% longer lost. Timing precision matters near that cutoff.
+The forecast tests a 20% reduction and leaves smaller effects open.
+
+The scorer takes the preceding flag cyclically. Using the next flag
+gave 14.789° in the recount. On 090b, calls linked to PINCHY's tag
+carried three local labels (Whale 2, 3 and 4 with 17, 23 and 4 cases).
+These labels alone cannot establish caller identity.
 
 ## Coverage and provenance
 
