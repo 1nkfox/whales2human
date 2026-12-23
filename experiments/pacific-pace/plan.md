@@ -21,7 +21,7 @@ Encounters and their split are those of [T-1507](../california-codas-plan.md) by
 | Development | 177 | all looked at |
 | Held-out | 874 | **the test**. Being reduced to tables of clicks while this is written. Nobody has looked at them |
 
-Some held-out files were opened before for other questions (codas, clicks and arrival times). Seven were read in T-1429.
+Some held-out files were opened before for other questions (codas, clicks and arrival times). Five were read in T-1429.
 
 ## Measure
 
