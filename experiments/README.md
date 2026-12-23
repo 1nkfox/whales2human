@@ -44534,6 +44534,8 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+[T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
+
 ## Memory or dive
 
 [T-2265](../theories/failed/memory-or-dive.md) · [Plan](memory-or-dive/plan.md) · NumPy and SciPy, pandas for the second program. Inputs: the [S19A](../SOURCES.md#s19a-retagged-deployment) table and 22 files of [S06](../SOURCES.md#s06-depth-and-posture), [hashes](memory-or-dive/S06.sha256).
