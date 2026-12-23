@@ -41669,5 +41669,5 @@ Expect +0.0137, p .908 and +0.0014, p .545, both `weaker than for close companio
 
 ## Social brake
 
-[T-1804](../theories/failed/social-brake.md) · [Frozen plan](social-brake-plan.md) · [Scores](social-brake-results.md) · [Scorer](social_brake.py). Python 3.13, NumPy and SciPy; pinned S429C stays outside Git. Run `--gate`, then the full command. Expected: 337 abrupt and 1,100 announced pauses, primary gains −0.004673 and −0.020303 per 1,000, all gates failed.
+[T-1804](../theories/failed/social-brake.md) · [Frozen plan](social-brake-plan.md) · [Scores](social-brake-results.md) · [Scorer](social_brake.py). Python 3.13, NumPy and SciPy; pinned S429C stays outside Git. Run `--gate`, then the full command. Expected: 337 abrupt and 1,100 announced pause-tag rows (315 and 1,008 distinct pauses by B), primary gains −0.004673 and −0.020303 per 1,000, all gates failed.
 

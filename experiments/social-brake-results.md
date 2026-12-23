@@ -11,14 +11,18 @@ python3.13 -I experiments/social_brake.py "$D/clall.txt" --gate
 python3.13 -I experiments/social_brake.py "$D/clall.txt"
 ```
 
-Plan commit `4e4372b2b8` preceded any state-specific outcome. Scorer commit `3dcd4a46a5` followed the coverage-only gate and preceded full scoring. `social_brake_lc02.py` is LC-02 from abarsegov/whales2human commit `1bf35fc932099b68f6dd89e7f495bce0b42f2b47`, byte-for-byte unchanged, SHA-256 `b820336fd0e87a33fdc2010fd1b795f62c5f41b38b558ad7da9ef92c18a777ab`.
+Plan commit `4e4372b2b8` preceded any state-specific outcome. Scorer commit `3dcd4a46a5` followed the coverage-only gate and preceded full scoring. `social_brake_lc02.py` is [LC-02](https://github.com/abarsegov/whales2human/blob/1bf35fc932099b68f6dd89e7f495bce0b42f2b47/experiments/late-companion.md) by @abarsegov, from abarsegov/whales2human commit `1bf35fc932099b68f6dd89e7f495bce0b42f2b47`, byte-for-byte unchanged, SHA-256 `b820336fd0e87a33fdc2010fd1b795f62c5f41b38b558ad7da9ef92c18a777ab`.
+
+Known outcomes before scoring included LC-02's overall counts and losses **and** its published split by B's lateness: with B not late, 240/49,347 opportunities after A's warning were pauses versus 803/151,540 without a warning, and all eight A slopes were negative. That split already pointed in the observed direction; the new question was whether an abrupt-specific interaction nevertheless passed the frozen gates.
 
 ## Plan-correct coverage and primary scores
 
-| State | Groups | Opportunities | Pauses | Groups with ≥5 pauses |
-|---|---:|---:|---:|---:|
-| Abrupt | 8 | 80,316 | 337 | 8 |
-| Announced | 8 | 48,985 | 1,100 | 8 |
+| State | Groups | Opportunities | Pause-tag rows | Distinct pauses by B | Groups with ≥5 pauses under either count |
+|---|---:|---:|---:|---:|---:|
+| Abrupt | 8 | 80,316 | 337 | 315 | 8 |
+| Announced | 8 | 48,985 | 1,100 | 1,008 | 8 |
+
+Each pause-tag row pairs B's pause with one partner tag; distinct pauses deduplicate those rows by B. Coverage therefore passes without treating multiple partner tags as independent pauses.
 
 | Metric | Abrupt | Announced |
 |---|---:|---:|
@@ -28,7 +32,7 @@ Plan commit `4e4372b2b8` preceded any state-specific outcome. Scorer commit `3dc
 
 Abrupt-minus-announced = **+0.015630561**, omission range +0.005813196 to +0.023000855. Required: at least +1.0. Shifted-A abrupt gains at lags 23/33/43/53/63 seconds were −0.015426373, −0.015864659, −0.008824131, **+0.010448154**, −0.012171012. Actual abrupt gain did not beat every shift.
 
-The complete per-group scores and all four sensitivity panels are in the result page. No variants were used to alter the plan or verdict.
+The complete per-group scores and all four sensitivity panels are in the result page. No variants were used to alter the plan or verdict. In the planted sensitivity check, doubling the odds gained only about **0.15–0.43 per 1,000**, while reaching +1.0 took roughly **fourfold odds**. The +1.0 gate could therefore miss moderate effects.
 
 ## Independent check and implementation correction
 
@@ -36,7 +40,7 @@ A second implementation independently parsed `clall.txt`, reconstructed LC-02's 
 
 The first, off-plan scores remain visible here:
 
-- 79,580 abrupt opportunities, 336 pauses; gain −0.002750425, contrast +0.017552652;
+- 79,580 abrupt opportunities, 336 pause-tag rows; gain −0.002750425, contrast +0.017552652;
 - shifted gains −0.014853337, −0.016421771, −0.008769159, +0.011906749, −0.012037456;
 - all gates failed, verdict failed on these groups.
 
