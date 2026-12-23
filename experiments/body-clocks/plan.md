@@ -148,3 +148,61 @@ and repeated wearers are not biological replication. Earlier cases
 2018 has no paired S06 motion here. No translation or caller claims.
 Check central forecasts separately and compare a truncated input
 prefix before reporting. Python 3.11+, NumPy and SciPy.
+
+## Secondary checks after the main results
+
+Main failed on 95 scored intervals. Across 11 direct paired outcomes
+none had a 0.5 m/s speed difference at t and the eight with two
+clear accelerometer cycles all had ratios below 1.2. The two-role
+context on March 2 had 56 speed disagreements with neither caller
+identity nor a 061c coda list. These new questions were chosen after
+seeing that shortage. No change of the primary outcomes.
+
+1. Does a **change** in the measured cycle add information even if
+   one call per cycle does not? For the original single-tag returns
+   use equal, adjacent, non-overlapping 20 s windows ending just
+   before t−20 and t. Require qualified cycles on both windows
+   (A then A+M separately). Test P plus half of current H minus
+   half of previous H against P and the same adjustment subtracted.
+   Score MAE by date and count same signs of (H now minus H before)
+   and (actual minus P) dropping exact ties. Report March separately.
+   Also show hours or bouts are not independent by equal-weighting
+   within tag/REC first, then date, on primary returns. Show pooled
+   errors, omit the two dates May 12 and 13 as a group and report
+   the number of cases with more than one rotation choice.
+2. Do **individual starts**, without needing six earlier series, ever
+   coincide when movement differs? Compare S19A credits on both tags
+   directly on the four paired coda dates. Use each credited first-tag
+   start t with two full movement windows at t and at least one mark
+   of any role on the second tag within ±10 s. This bounds the search
+   to nearby annotation. It is not proof of continuous coverage.
+   Compare to all second-tag starts with wearer credit and an in-wear
+   local onset in the allowed clock span. Count maximum one-to-one
+   matches at absolute lag ≤250 ms, sorted time, earliest possible
+   eligible pair first. Give reference counts for the same anchors
+   shifting the second acoustic stream by ±1,2,...,9 s, without
+   wrapping. Repeat timing matches with ±100 ms, and swap the
+   reference tag as a separate check. For the unshifted matches
+   require in a stronger audit that each series is also uniquely
+   observed as nonwearer on the opposite recorder (same linkage
+   tolerance as above). This tests agreement of annotations, without
+   identifying the source independently. Also give exact line pairs.
+   Report equal and different speed, opposite, equal and different
+   strong cycle rates, one strong with the other weak, and dates.
+3. Two similar vertical speeds can mask different changes of posture.
+   Compare detrended pitch traces on the two tags over [t−20,t),
+   200 samples at 10 Hz (all four dates). Require RMS ≥1 degree each
+   after a linear fit. Use simultaneous Pearson correlation of the
+   residuals, not best lag. Describe r≤0 and r>0 separately for
+   direct forecasts and individual starts. Report the extremes and
+   the same matched examples perturbing the sensor clock ±0.5 s.
+   A nonpositive r is a different course of tilt, not necessarily
+   opposite tail strokes. A sensor can shift on the body. Mark both
+   tag positions at t from behaviour-labels/bouts.csv for retrospective
+   context only. For the original context list which disagreeing
+   forecasts were supported by all eight source credits. Compare
+   2 March's absolute depth separations, split <10 and ≥10 m.
+4. Illustrate 143, 864, 3209. Trace the movement values up to the
+   forecast cutoff only and show why the role may be uncertain.
+   Dates with one tag or with no peer annotation do not supply a
+   negative paired result. Use no additional significance claims.
