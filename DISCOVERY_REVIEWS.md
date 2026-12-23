@@ -546,6 +546,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 by @ZabelinK in [PR #352](https://github.com/DenisSergeevitch/whales2human/pull/352). No discovery changed. The [listener study](theories/current/descent-reinforcement.md) limits comparisons for two earlier cases and leaves the published [caller result](discoveries/dive.md) unchanged.*
 
+*Reviewed 2026-12-20 in [#353](https://github.com/DenisSergeevitch/whales2human/pull/353). No discovery changed. [Using internal pulse spacing](theories/failed/short-pulses.md) worsened the adult recipient forecast on replay. W02 concerns the caller's own dive.*
+
 *Reviewed 2026-12-20 in [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). No discovery changed. The [dialect forecast](theories/failed/clan-depth.md) increased error for a second whale's depth change. W02 concerns the caller and W03 concerns arrival order.*
 
 *Reviewed 2026-12-20 in [#375](https://github.com/DenisSergeevitch/whales2human/pull/375). No discovery changed. [Buzzes near another whale’s projected depth](theories/failed/path-buzz.md) failed to improve the next minute’s forecast across four tag pairs. This tests ongoing travel, leaving W02’s caller result intact.*

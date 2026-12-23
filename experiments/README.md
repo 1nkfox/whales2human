@@ -4393,6 +4393,59 @@ for the difference between log turns are 0.86592338, 0.86232811 and
 independent calculation also reproduced the 29 selections, all three
 residual differences before and after onset and the 14 angle comparisons.
 
+## Pulse spacing and adult depth
+
+[T-353 result and exclusions](../theories/failed/short-pulses.md) ·
+[Plan and revisions](short-pulses-plan.md) · [Scorer](short_pulses.py) ·
+[Age checks on both outputs](short_pulse_age_check.py) · [Independent recount](short_pulse_recount.py)
+
+From the repository root with curl and CPython 3.14.6. Keep about
+360 MB for original files outside the checkout, plus the environment.
+The first command after installation uses the [#162 downloader](lead-runs/fetch.py)
+with [these inputs](pulse_inputs.py) only. It checks SHA-256 before use.
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1
+"$PY" -IB experiments/pulse_inputs.py "$D"
+"$PY" -IB experiments/short_pulses.py "$D" > "$D/dev.txt"
+"$PY" -IB experiments/short_pulses.py "$D" --replay > "$D/replay.txt"
+"$PY" -IB experiments/short_pulse_recount.py "$D" "$D/dev.txt" "$D/replay.txt"
+"$PY" -IB experiments/short_pulse_age_check.py "$D" "$D/dev.txt" "$D/replay.txt"
+```
+
+Expect 632 and 37 decisions, 39 and 10 flags. History, Cue and Repeat
+mean absolute errors are .5774320, .5542212, .2703678 m and .8468323,
+1.6000989, .2284566 m. Each `case` gives tag, S19A row (header 1),
+decision in tenths of a second, flag, other-mark indicator, forecasts
+from History and Repeat, preceding signed change (positive down),
+observed maximum departure and metres saved by reducing History by
+25% here and ten seconds earlier. Savings on controls are hypothetical.
+Each forecast is also recomputed with no later sensor or start data.
+The separate decimal recount checks every case. The view check links
+rows 3554/3648 with a maximum gap discrepancy of 0.0084 ms.
+
+For the stricter collision screen, add `--strict` to both scorer
+commands and the recount. Expect 630 + 37 decisions and 38 + 10
+flags. For timing sensitivity run both scorer commands again using
+`--shift -1` and `--shift 1` separately, without `--strict`. The
+April loss stays above 0.74 m. The recount uses the unshifted clock.
+
+If the archive layout changes, put the original CSVs in `$D` as
+`dialogues.csv` ([S01](../SOURCES.md#s01-dominica-dialogues)) and
+`roles.csv` ([S19A](../SOURCES.md#s19a-retagged-deployment)).
+Use [S06 v2](../SOURCES.md#s06-depth-and-posture) files named
+`swYY_DDDxprh10.mat` for 14_114b, 14_119b, 15_061b, 15_078a,
+15_085a, 15_090b and 16_103a. Digests in [launch](inputs.sha256)
+and [#162](lead-runs/motion.tsv). Two additional ZIP ranges follow
+[#287](https://github.com/Waland2/whales2human/blob/b154a4e47d0fc99faf97d50e7e9072edeb0c245b/experiments/young-tilt-files.txt).
+Manually check tag dates, identities, ages and duration limits against
+[S-T18 Table 1](../SOURCES.md#s-t18-tag-wearers). The field table
+lists an unnamed adult on 12 April 2016. The replay assumes this
+is 103a. No manual choice of individual calls or movement outcomes.
+
 ## One surviving match on the Hawaiian array
 
 [T02 · #1840](https://github.com/DenisSergeevitch/whales2human/pull/1840) · @ERuban · [Failed prediction](../theories/failed/third-hydrophone.md) · [Setup and replay](wave-witness/README.md#reproduce). Reuse the 20 [S08](../SOURCES.md#s08-hawaiian-array) minutes from [#1831](https://github.com/DenisSergeevitch/whales2human/pull/1831). The combined score correctly kept at most 32.23% by weight at ≤10% false acceptance. In a separate [matched comparison](wave-witness/scores.txt), one replacement passed more often than two (18.96% vs 10.43%); [balancing both sides](wave-witness/balance.txt) kept the difference.
