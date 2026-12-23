@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 R='17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
-S='1856c8bf915cc5ae6f928aaa2036cbcc6ad8840bb6e4f6a96aaeb96953215da2'
+S='1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2'
 TAGS={f'sw{x}' for x in ('106a','114b','119a','061b','078a','085a','090a','091a','097a','100b','103a','115b','133a','134a')}
 MODES=('drop_join','barrier','retain_other','whole_block_drop')
 
