@@ -198,8 +198,9 @@ sensitivity and does not reconstruct the truth.
 
 **Inconclusive.** One transition outside the known 29 April 2014 example
 met the frozen scoring rule, below the required six on two dates. On
-that case, doubling the interval made the two tags disagree slightly
-more, while the additive offset reduced their disagreement. Both
+that case, doubling every click interval in the lower-reading view
+made the two tags disagree slightly more. The same-coda additive fit
+reduced their disagreement. Both
 estimates were tested on even clicks held out from choosing the coda,
 the receiver and the offset. The values describe agreement between
 measurements of the same annotated clicks.
@@ -222,7 +223,10 @@ Outside 29 April, 2/17 one-tag changes and 0/94 stable transitions
 showed the predeclared half/near-unity pattern on odd clicks. The 1 April
 candidate (2674/2744 → 2675/2745) had its lower IPI on the tag that did
 not change, so it was excluded from the primary score. The scorer
-lists every one-tag change, including missed half candidates.
+lists every one-tag change, including missed half candidates. At 2 ms,
+two more 1 April transitions had an odd-click half candidate and changes
+on both tags. The row pairs were 2688/2758 → 2689/2759 and
+2689/2759 → 2690/2760. Both were outside the one-tag scoring rule.
 
 | Timing match | S19A rows, earlier pair → later pair | Unchanged error | Doubled error | Additive error |
 | --- | --- | ---: | ---: | ---: |
@@ -230,11 +234,23 @@ lists every one-tag change, including missed half candidates.
 | 1 ms sensitivity | 2687/2757 → 2688/2758 (1 April) | 0.842 ms | 1.483 ms | 0.858 ms |
 | Both, known day | 3553/3647 → 3554/3648 and 3554/3648 → 3555/3649 | 1.450 ms | 0.242 ms | 0.050 ms |
 
-On 31 March, doubling removed the one-tag change on even clicks while
-increasing their mean absolute error. On the known day, doubling
-reduced the error but left the change on even clicks. The additive
-offset removed it. Those two known-day transitions share the same
-corrected coda and the same error. The stricter match increased the
+On 31 March, five of seven readings on sw090a (S19A line 2147)
+were in the half band relative to sw090b (line 2435). Clicks 2 and 3
+already agreed. The even-click readings on sw090a were 3.275, 1.658
+and 1.517 ms, against 3.225, 3.333 and 3.333 ms on sw090b. Doubling
+all three changed their absolute errors to 3.325, 0.017 and 0.300 ms.
+The first error drives the mean of 1.214 ms, even though the
+whole-coda adjustment removes the one-tag change in even-click
+medians. This comparison tests whole-coda doubling. The mixed
+readings leave a per-click half-interval explanation open.
+
+On 29 April, doubling reduced the error to 0.242 ms and left the
+even-click change in place. The additive fit removed the change and
+gave 0.050 ms error. Both transitions share the same corrected coda.
+An offset fitted on odd clicks of the same coda can also absorb a
+genuine half reading if the IPI is approximately constant within that
+coda. Test an additive model fitted on other codas before comparing
+its ability to predict receiver errors on new codas. The stricter match increased the
 cohort to 190 transitions because fewer rhythm matches competed for
 unique partners. It replaced the sole primary case with a different
 date, where neither adjustment removed the change. Omitting the sole

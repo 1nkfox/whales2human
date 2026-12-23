@@ -39918,6 +39918,7 @@ tests a half-interval correction on held even clicks against an
 additive receiver offset. The pinned S19A replay uses
 `python3 -I experiments/pulse_octave.py "$S19A_CSV"`. Expect one
 primary case on one date and insufficient support.
+
 ## Last minute new pair
 
 [Result](../theories/failed/last-minute-new-pair.md) · [Plan](last-minute-new-pair/plan.md) · [Expected output](last-minute-new-pair/output.txt).
