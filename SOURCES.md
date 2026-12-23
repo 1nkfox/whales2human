@@ -8437,7 +8437,7 @@ Abstracts read, results cited, no data used.
 
 ## S2439B Heart of a blue whale
 
-**Max F. Czapanskiy, Paul J. Ponganis, James A. Fahlbusch and Jeremy A. Goldbogen** (2022), [An accelerometer-derived ballistocardiogram method for detecting heart rate in free-ranging marine mammals](https://doi.org/10.1242/jeb.243872), *Journal of Experimental Biology* 225, jeb243872, with the compendium [github.com/FlukeAndFeather/cetaceanbcg](https://github.com/FlukeAndFeather/cetaceanbcg). Its README gives the data under CC0 and asks for credit.
+**Max F. Czapanskiy, Paul J. Ponganis, James A. Fahlbusch, Todd L. Schmitt and Jeremy A. Goldbogen** (2022), [An accelerometer-derived ballistocardiogram method for detecting heart rate in free-ranging marine mammals](https://doi.org/10.1242/jeb.243872), *Journal of Experimental Biology* 225, jeb243872, with the compendium [github.com/FlukeAndFeather/cetaceanbcg](https://github.com/FlukeAndFeather/cetaceanbcg). Its README gives the data under CC0 and asks for credit.
 
 Used: `data/bw180905_53_400hz.rda` (SHA-256 `e7a78e840924ff960d55f79842dbe5027320d3f99d12b00e2512fccd0c6e436d`), two hours of acceleration of one blue whale at 400 samples a second, and `data/bw180905_53_elg.rda` (`74108e8674ad1eb280d5f5045eff3973f7d6f8fa1f311a871552e867b663ca23`), the stretches without movement marked by the authors. The compendium also holds a killer whale in human care with an electrocardiogram, which was looked at and not used. Another species, so nothing overlaps with the sperm whale recordings. The tables are read as plain data. No source rows are published.
 

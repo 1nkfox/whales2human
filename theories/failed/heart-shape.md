@@ -47,4 +47,4 @@ Sound. The heart should be audible to a recorder on the skin of a whale that han
 
 ## Credit
 
-Movement: [S06](../../SOURCES.md#s06-depth-and-posture). Blue whale: [S2439B](../../SOURCES.md#s2439b-heart-of-a-blue-whale), Max Czapanskiy, Paul Ponganis, James Fahlbusch and Jeremy Goldbogen, data CC0. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Movement: [S06](../../SOURCES.md#s06-depth-and-posture). Blue whale: [S2439B](../../SOURCES.md#s2439b-heart-of-a-blue-whale), Max Czapanskiy, Paul Ponganis, James Fahlbusch, Todd Schmitt and Jeremy Goldbogen, data CC0. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
