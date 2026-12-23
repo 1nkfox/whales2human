@@ -124,7 +124,7 @@ def null(seg,rows,observed):
   'q025':float(np.quantile(z,.025)),'median':float(np.quantile(z,.5)),'q975':float(np.quantile(z,.975))}
 
 def main(rpath,dpath,out):
- rows=load(rpath,dpath);blocked=barriers(rows); rows=[x for x in rows if x['tag'] in TAGS]; result={'input_hashes':{'roles':R,'dialogues':S},'panels':{}}
+ rows=load(rpath,dpath);blocked=barriers(rows); nblocked_all=len(blocked); rows=[x for x in rows if x['tag'] in TAGS]; nblocked_roster=sum(x['line'] in blocked for x in rows); result={'input_hashes':{'roles':R,'dialogues':S},'disputed_wearer_rows_all_tags':nblocked_all,'disputed_wearer_rows_in_roster':nblocked_roster,'panels':{}}
  for panel in ('early','late'):
   po={}; saved={}
   for kind in MODES:
@@ -146,9 +146,9 @@ def main(rpath,dpath,out):
     'phase':phase,'by_date':dict(dayrows),'leave_one_date_out':loo}
    saved[kind]=[(x['loc'],x['order'],tuple(s['class'] for s in x['seq'][x['j']-2:x['j']+1])) for x in cand if x['seq'][x['j']-2]['class']!=x['seq'][x['j']-1]['class']]
   po['changed_vs_drop_join']={}
-  base=dict(saved['drop_join'])
+  base={loc:(order,classes) for loc,order,classes in saved['drop_join']}
   for kind in MODES[1:]:
-   cur=dict(saved[kind]); changed=sum(base.get(k)!=cur.get(k) for k in set(base)|set(cur))
+   cur={loc:(order,classes) for loc,order,classes in saved[kind]}; changed=sum(base.get(k)!=cur.get(k) for k in set(base)|set(cur))
    po['changed_vs_drop_join'][kind]={'n_changed':changed}
   result['panels'][panel]=po
  (out/'third-role-check.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')

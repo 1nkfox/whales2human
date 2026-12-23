@@ -42,3 +42,6 @@ The first full replay attempt read and transiently scored the data, then failed 
 ### 2026-12-23 · All-tag disputed-mark screen and CLI correction before corrected replay
 
 Review found the first completed replay computed cross-tag disputed wearer marks after restricting input to the 14 scoring-roster tags, while #1853 computes those matches across all same-date S19A tags before applying the roster. The first output had 0 disputed wearer rows in its restricted screen and is provisional/superseded; all scores will be rerun with all S19A tags in the pairing screen and the original roster applied only afterward. The primary and independent commands now accept separate `roles.csv`, `dialogues.csv`, and output-directory arguments as specified here. The corrected count and score changes will be reported beside the provisional values, not hidden.
+### 2026-12-23 · Independent checker correction
+
+The independent checker reconstructed all four summaries, wrote its private intermediate, then errored while converting three-field changed-triple tuples to a mapping. Corrected the independent locator-map construction and added direct all-tag/roster disputed-row counts. No check result was accepted; rerun before handoff.
