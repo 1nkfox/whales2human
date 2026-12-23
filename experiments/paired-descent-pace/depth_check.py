@@ -249,9 +249,20 @@ def audit(tracks, group, sensors):
         ),
     )
     print("wins ties losses", dict(Counter(m.signs(benefit(r)) for r in rows)))
+    nominal = [r for r in rows if r[0].day.startswith("2010") or (group == m.NEW and r[0].day != "2003-09-10")]
+    compare("no shared clock", nominal)
+
+    def assignments(ps):
+        return {(p.b, p.j, tuple((f.a, f.i, f.history) for f in p.legs)) for p in ps}
+
+    stable = assignments([p for p, _, _ in nominal])
     for stress in [-1, 1, "admit"] if group == m.OLD else [-1, 1, "ward", "admit"]:
         batch = m.screen(tracks, group, admit=True) if stress == "admit" else m.screen(tracks, group, stress)
-        compare(stress, [r for r in m.evaluate(tracks, m.combine(tracks, batch)) if r[1] is not None])
+        pred = m.combine(tracks, batch)
+        if stress in (-1, 1):
+            stable &= assignments(pred.values())
+        compare(stress, [r for r in m.evaluate(tracks, pred) if r[1] is not None])
+    print("of these, stable at both shifts", len(stable))
     drift(tracks, rows)
     runs(tracks, decisions, rows)
     pressure(tracks, all_rows, sensors)

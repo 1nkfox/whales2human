@@ -24,6 +24,7 @@ def limits(tracks):
     # Pairs ab, ac and bc. Corrections to their clock differences are x, y and y-x.
     decision = tracks[C].opens[1].start / U + 180 + NOMINAL[C]
     data = []
+    end = {}
     for p, q in combinations(NOMINAL, 2):
         left, right = tracks[p], tracks[q]
         starts = d.supporting(left, right)
@@ -32,6 +33,8 @@ def limits(tracks):
         travel = np.array([abs(left.z[u] - right.z[v]) / 1600 for u, v in marks])
         peak = median((left.t[i] - right.t[j]) / U for i, j in starts)
         last = max(max(u / U + NOMINAL[p], v / U + NOMINAL[q]) for u, v in marks)
+        if p == A:
+            end[q] = last
         print(
             p[-1] + q[-1],
             "starts marks peak before decision",
@@ -47,6 +50,13 @@ def limits(tracks):
                 *(round(1000 * max(0, max(travel - sign * pair_lag)), 3) for sign in [1, -1]),
             )
         data.append((lag, travel))
+    issues = m.combine(tracks, m.screen(tracks, {DAY: NOMINAL}))
+    early = 0
+    for (tag, j), pred in issues.items():
+        needed = {tag, *(f.a for f in pred.legs)} - {A}
+        cut = tracks[tag].opens[j].start / U + NOMINAL[tag] + 180
+        early += cut < max(end[t] for t in needed)
+    print("Mediterranean decisions before a required anchor ended", early, "of", len(issues))
     return data
 
 
