@@ -48,7 +48,7 @@ The planned limit for *ruled out* was 95%, so .5 and more are out and .25 (93%) 
 
 By the limit of 95% a fifth is ruled out and a tenth is not. This speaks of one common type a day, not of a loose lean over many types.
 
-**The whales do change.** Asked after the score: the spread of a whale's days around its own habit is .236. Drawing the same numbers of calls from its usual mix gives .080, and at most .104 in 1,000 tries. Calls of one bout are alike, so a part of this is repetition and not a new habit of the day.
+**The whales do change.** Asked after the score: the spread of a whale's days around its own habit is .236. Drawing the same numbers of calls from its usual mix gives .080, and at most .102 in 1,000 tries. Calls of one bout are alike, so a part of this is repetition and not a new habit of the day.
 
 ## What it means
 
@@ -72,7 +72,7 @@ By the limit of 95% a fifth is ruled out and a tenth is not. This speaks of one 
 
 ## What to preserve
 
-Ask about minutes, not days: within one exchange of named callers, does a change of type by one whale go with a change by another beyond copying? That needs call times with names. For whole days, by worlds planted after the score, about twice as many pairs of named whales would be needed to rule out a quarter, and about four times as many to find it in 8 of 10 tries.
+Ask about minutes, not days: within one exchange of named callers, does a change of type by one whale go with a change by another beyond copying? That needs call times with names. For whole days, by worlds planted after the score, about twice as many pairs of named whales would be needed to rule out a quarter, and about **six times** as many to find it in 8 of 10 tries by both shuffles (69% at four times, 81% at six). An earlier version said four times. That holds only for the first shuffle.
 
 ## Credit
 

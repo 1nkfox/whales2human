@@ -104,6 +104,8 @@ def main():
     a.add_argument("table")
     a.add_argument("--part", type=float, help="planted worlds with this common part, instead of the score")
     a.add_argument("--type-share", type=float, help="after review: this share of all calls of a day is one type common to the unit")
+    a.add_argument("--habit", action="store_true", help="after the score: spread of the days if each whale only drew from its usual mix")
+    a.add_argument("--wider", type=int, default=1, help="with --part, after the score: this many times as many units with the same days")
     a.add_argument("--worlds", type=int, default=400)
     a = a.parse_args()
     table, rng = read(a.table), np.random.default_rng(23122026)
@@ -120,7 +122,14 @@ def main():
         print(f"one common type in {a.type_share:.0%} of the calls: shared part median {np.median(got):+.3f}, "
               f"found in both shuffles in {both}, larger than the real one in {(got > real).sum()} of {a.worlds}")
         return
+    if a.habit:
+        got = [spread(d.lean(draw(d, 0, 0, rng))) for _ in range(1000)]
+        print(f"spread of the days {spread(x):.3f}, drawn from the usual mix {np.mean(got):.3f}, at most {max(got):.3f} in 1,000")
+        return
     if a.part is not None:
+        if a.wider > 1:
+            d = Days({(f"{k[0]}{n}", f"{n}{k[1]}", k[2]): v for k, v in table.items() for n in range(a.wider)})
+            print(f"{len(d.i)} pairs")
         lo, hi = 0., 8.
         for _ in range(9):
             sd = (lo + hi) / 2
