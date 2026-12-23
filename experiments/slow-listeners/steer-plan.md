@@ -37,3 +37,10 @@ Both test seasons were used before, for the common course and for the clicks of 
 - A whale that swims towards him may follow food or a course that both share. Only a difference between before and after would speak for the sound.
 - The whale may start to turn later than the recording lasts (5 or 9 minutes).
 - Whales within 15 degrees of the caller are left out, so what happens close to him is not seen.
+
+## Outcome
+
+Scored once on 2026-12-23 ([output](steer-test.txt)). **0.00 (-0.13 to +0.13)**, whales of other days -0.01, p 0.89: **no strong steering**, towards or away.
+
+- With an error of measurement put on top of the planted drifts, a fifth of the listeners is found in 84% of runs and a tenth in 31% ([output](steer-noise.txt), added after the score).
+- Without a vote: clear bouts +0.18 (-0.05 to +0.39), 82 cases. 15 to 45 minutes before a bout +0.11 (+0.01 to +0.21), in 2023 it was -0.02. One of five looks, and before the sound, so it counts for nothing.

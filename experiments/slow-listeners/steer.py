@@ -3,7 +3,8 @@
     python3 steer.py drifts FAR.pkl YEAR            one row for every whale of a recording: direction, drift and drift divided by its error (far.py of #1782)
     python3 steer.py supply YEAR [YEAR ...]         number of cases, no direction of a drift
     python3 steer.py score YEAR [YEAR ...]          the rule of steer-plan.md
-    python3 steer.py plant YEAR [YEAR ...]          the same with whales that are made to swim towards the caller"""
+    python3 steer.py plant YEAR [YEAR ...]          the same with whales that are made to swim towards the caller
+    python3 steer.py noise YEAR [YEAR ...]          added after the score: planted drifts with an error of measurement on top"""
 import csv
 import pickle
 import sys
@@ -96,7 +97,7 @@ def main(years):
         line(name, T, cases(T, B, lo, hi))
 
 
-def plant(years):
+def plant(years, noise=0.0):
     T, B = read(years)
     o = cases(T, B)
     g = np.random.default_rng(3)
@@ -107,6 +108,8 @@ def plant(years):
             q[:, 1] = g.choice([-1, 1], len(q))                                          # the side of the caller is drawn by lot
             k = g.random(len(q)) < share
             q[k, 2] = abs(q[k, 2]) * q[k, 1]
+            if noise:
+                q[k, 2] = np.clip(q[k, 2] + g.normal(size=k.sum()), -CUT, CUT)
             s, c, _ = score(q, 500)
             r.append((s, c[0] > 0, c[0] > -0.25 and c[1] < 0.25))
         r = np.mean(r, 0)
@@ -122,4 +125,4 @@ if __name__ == "__main__":
         o = cases(T, B)
         print(f"{len(o)} cases, {len(np.unique(o[:, 4]))} recordings, {len(np.unique(o[:, 0]))} weeks")
     else:
-        {"score": main, "plant": plant}[what](a)
+        {"score": main, "plant": plant, "noise": lambda y: plant(y, 1.0)}[what](a)

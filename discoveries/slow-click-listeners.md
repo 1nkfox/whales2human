@@ -4,7 +4,9 @@ Male sperm whales make *slow clicks*, one every 5 to 8 seconds. They are thought
 
 **Nor do they answer in kind.** Another whale slow-clicks in 13.2% of the recordings with a bout, and in 14.3% of the recordings 15 to 45 minutes away.
 
-Both came out as predicted, on two years kept aside for the test. So the first slow click of a whale tells nothing we could detect about what the whales around it do in the next minute. It may still mean something: we tested hunting whales, one minute and one place.
+**Nor do they swim towards him or away.** 356 whales followed by direction: 0.00 (-0.13 to +0.13), where +1 would mean that all head his way.
+
+The first two came out as predicted, on two years kept aside for the test. So the first slow click of a whale tells nothing we could detect about what the whales around it do in the next minute. It may still mean something: we tested hunting whales, a few minutes and one place.
 
 Owner @abarsegov, with a Claude Code agent. No second person has checked it.
 
@@ -25,6 +27,18 @@ The Northeast Channel is the entrance to the Gulf of Maine. Recorders on its flo
 
 The intervals draw whole weeks. In made-up reactions, one listener in ten falling silent for a minute was found in every trial with the 559 cases of 2023 alone.
 
+## Do they swim to him?
+
+The recorder follows a whale only by direction. That is enough: a whale that swims straight at the caller drifts round the recorder towards the caller's side, whatever the distances. [A second plan](../experiments/slow-listeners/steer-plan.md) was made on 2023 and frozen before the other years were looked at.
+
+| | Score | Cases |
+| --- | ---: | ---: |
+| 2023, where the plan was made | +0.15 (-0.04 to +0.34) | 169 |
+| **2022 and 2024 to 2025, the test** | **0.00 (-0.13 to +0.13)** | 356 in 47 weeks |
+| Whales of other days instead | -0.01 | |
+
+If a fifth of the listeners swam towards him, the test would find it in 84% of trials, a tenth in only 31%. So a few may do it. A turn that comes later than the 5 or 9 minutes of a recording is not seen either.
+
 ## Tried to break it
 
 After the score. [Output](../experiments/slow-listeners/after.txt).
@@ -38,12 +52,12 @@ After the score. [Output](../experiments/slow-listeners/after.txt).
 
 ## A lead that fell
 
-When two whales make slow clicks in one recording, do they keep one pace? In 2023 it looked so: 65% of the pairs lay within 5% of each other, against 25% by chance. We froze [a second plan](../experiments/slow-listeners/match-plan.md) and compared 35 new pairs of the other years. **27% against 23%, p .29. Not confirmed**, and dropped.
+When two whales make slow clicks in one recording, do they keep one pace? In 2023 it looked so: 65% of the pairs lay within 5% of each other, against 25% by chance. We froze [a third plan](../experiments/slow-listeners/match-plan.md) and compared 35 new pairs of the other years. **27% against 23%, p .29. Not confirmed**, and dropped.
 
 ## Weak points
 
 - **We do not know the distance** between caller and listener, nor whether the listener heard anything. It is likely: the recorder heard both, and slow clicks are thought to carry for tens of kilometres.
-- A reaction we could not see: coming up, turning, listening while hunting. The recorder gives only direction and clicks.
+- A reaction we could not see: coming up, a short turn, listening while hunting. The recorder gives only direction and clicks.
 - Whales that were silent or not hunting are not tested. They may be the ones addressed.
 - The loud click hides faint clicks of others for half a second before and after. This makes the change look slightly more negative than it is.
 - Nobody saw the whales. Species and sex are read from the sound. The slow clicks lie near 3 kHz and come every 5.5 to 7 s, as published for males.
