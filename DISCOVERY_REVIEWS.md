@@ -145,6 +145,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1784](https://github.com/DenisSergeevitch/whales2human/pull/1784). No discovery changed and the progress bar is unchanged. [Which way sleeping whales face](theories/failed/sleepers-face.md): neither the companion nor the compass is shown.*
 
+*Reviewed 2026-12-23 in [#1917](https://github.com/DenisSergeevitch/whales2human/pull/1917), owner @SeiOkami. No discovery changed and the progress bar is unchanged. The [W02 previous excursion below 10 m check](theories/failed/w02-cycle-memory.md) uses 41 of the 45 same excursions: duration carry-forward 25/41, opening 38/41, movement 39/41. Equal-date opening-minus-excursion is +0.233 (`p = .125`); descent-minus-excursion is +0.251 (`p = .125`). Without 31 March these are +0.160 (`p = .25`) and +0.181 (`p = .25`). Three tied dates make the minimum attainable two-sided p=.125, above .05. The excursions were shallow in most cases; this does not support a general claim about last-excursion length. The reused sample gives no discovery or progress change.*
+
 2026-12-23 · @weals-theater · [#1886](https://github.com/DenisSergeevitch/whales2human/pull/1886) · No discovery changed. [Sorting by catalogue key reduced 1,215 role changes to 104](theories/current/switch-keys.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
 *Reviewed 2026-12-22 in [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621). No discovery changed and the progress bar is unchanged. [Rest in step](theories/current/asleep.md) is an exploratory finding on movement, with no call involved. The planned test on a third whale gave no answer.*
