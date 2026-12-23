@@ -226,3 +226,17 @@ If not, we report that this table cannot separate the two readings and score not
 
 Whichever scale wins, a shared cause is as good a reading as one whale following the other. The far band exists only in exchanges longer than 45 s,
 so the answer describes long exchanges. Seven of ten scored codas are expected to come from four dates.
+
+### Control results, 23 December 2026, before any real step was scored
+
+[Output](scale-controls.txt) of `scale.py controls`. It uses made data only.
+
+19. **The test can be read.** The long step passes in 83% of `LINE` worlds (at least 80 needed) and in 8% of `SHORT` worlds (at most 10 allowed).
+    With no link it passes in 4%.
+20. **The mean long step in `LINE` worlds is +.0764.** The decision uses this value: "short range" needs a long step of at most +.0255 with the upper end of its interval below +.0764.
+21. **The short step is weak.** It passes in 50% of `SHORT` worlds, 54% of `SLOW` and 30% of `LINE`. A miss of the short step therefore says nothing,
+    and a true short-range link would be called "short range" in at most half of the cases. The long step is the part that can decide.
+22. **A world between the two readings stays open.** With a shared series of 60 s (`SLOW`) the long step passes in 42%. A pass of the long step means
+    the closeness reaches beyond 45 s. It does not tell a straight drift from a slow wander.
+23. **Count corrected.** The 1,501 codas named above are those of all dates. The 11 dates that count hold 1,494.
+24. **Program.** `scale.py` takes rows, arms, rotation and intervals from `score.py`. On made data it checks that the two steps add up to `D(far) − D(near)`.
