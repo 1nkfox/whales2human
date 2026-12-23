@@ -132,6 +132,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-1248 Earlier stroke peak](same-buzz.md) | 10 first vs 22 second after a marked minute. Timing raised error on all three deployments. | Check B’s prior pursuit and verify arrivals. |
 | [T02 · Entrance timing](entry-half.md) | 0.077 ms gain missed 1 ms and lost to rotation. | Check arrival order on new tags. |
 | [T02 · First or continuing click](entry-context.md) | Absolute change averaged 21.97 vs 24.72 ms. | Measure pace before localized arrivals. |
+| [T02 · Entry exposure and next-gap residual](entry-exposure.md) | Entry minus no-entry residual was −21.604 ms; 9,999-shift upper-tail p .7366. | Check any positive duration claim on continuous, localized encounters. |
 | [T02 · Recovery by click four](gap-payback.md) | Full correction raised error by 24.39 ms after entry. | Match prior beat and delay on new localized pairs. |
 | [T02 · First-click spectrum selects a past ending](audible-returns.md) | Both dated gains over recency depend on one day and lose to the middle call. | Compare level and background, remove overlaps and audit who can disagree. |
 | [T02 · Second click after an entrance](second-click-delay.md) | Adding 10 ms hurt 61 of 100 forecasts. It lost 0.44 ms against a 0.34 ms gain in matched controls. | Match elapsed time and check whether the beat was already due. |

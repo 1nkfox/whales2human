@@ -12845,6 +12845,19 @@ Expect 360 matching decisions with 185 scores. Development MAE at equal date wei
 
 Each headerless TSV row gives excerpt, B row and click, A row and click (all one-based with header row 1), P, G, offset from the start of G to the click of A, next interval (times in ns), phase sign, synthetic sign, alternate sign, clean flag, rotated sign and first-use flag. NA denotes an unavailable value. The exclusions file lists failed positions and series without a match. Ten excluded worksheets are named separately in the summary.
 
+## Entry exposure and next-gap residual
+
+[T02 result](../theories/failed/entry-exposure.md) В· [frozen plan](entry-exposure-plan.md) В· [independent check](entry_exposure_check.py).
+
+Save the pinned [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) outside the checkout at `$D/S01/sperm-whale-dialogues.csv`. Use Python 3.11 or newer; no external package or download is needed for this analysis.
+
+```sh
+python3 -I experiments/entry_exposure.py --s01 "$D/S01/sperm-whale-dialogues.csv" --shifts 9999 --seed 26122304 --details
+python3 -I experiments/entry_exposure_check.py --s01 "$D/S01/sperm-whale-dialogues.csv" --shifts 9999 --seed 26122304
+```
+
+Expect 2,977 rows in the 13 canonical tag views, four REC excerpts excluded for missing `Whale` labels (12 rows), and 2,741 retained rows. The unit is a host gap and its following same-row gap: 9,755 pairs over 13 dates (2,538 entry, 7,217 no-entry). The equal-date signed residual difference is в€’21.604 ms. The 9,999 circular shifts give median в€’19.217 ms, 95th percentile в€’12.957 ms and upper-tail p .7366. The terminal host gap of 2,737 rows has no same-row following gap; this is missing follow-up, not silence. The detailed scorer output prints each scored REC, source row and gap index plus the null values.
+
 ## Hidden turns
 
 [T-248 evidence](../theories/failed/hidden-turns.md) · [plan](hidden-turns-plan.md) ·
