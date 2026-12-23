@@ -56,7 +56,7 @@ With 12-day steps and seasons apart this leans towards "they find each other". W
 
 - **The surplus sits near the edge of hearing.** In 2003, whales last seen 40 to 80 km apart were back within 16 km on the next joint day in 17% of cases, against 7% with moved clocks. From 80 to 160 km it is 6.5% against 4.5%, beyond that 0.9% against 0.6%. A few companions between the two could still form a chain of sound over 40 km.
 - **Two young females of 2003 parted and met six times**, each time after two to six weeks and up to 400 km apart. Much of it is a shared range: the same two tracks with moved clocks give 8.5 meetings per 100 watched days, against 14.6 with the true clock.
-- **One whale, 2805719, is in 14 of the 38 meetings,** and 23 of the 38 come from 2003. Without that whale, 24 against 11.9 by accident, season by season (p = .12).
+- **One whale, 2805719, is in 14 of the 38 meetings,** and 23 of the 38 come from 2003. Without that whale, 24 against 11.9 by accident, season by season (p = .12). Of the 13 meetings after lasting losses it is in 8, and 12 come from 2003.
 - **Pairs that had travelled together** met again on 6.6 of 100 watched days, by accident 2.8. Pairs seen near each other only once or twice: 4.8 against 4.1. The first line rests on 13 meetings against 3.
 
 ## Limits
@@ -70,7 +70,7 @@ With 12-day steps and seasons apart this leans towards "they find each other". W
 
 ## Checks
 
-A [second program](../../experiments/lost-and-found/recount.py) by the same agent gives the same 117 losses, 38 meetings and 719 watched days. Another agent of the same model then wrote a [third program](../../experiments/lost-and-found/check.py) from the text of the plan alone. It gives the same counts and p = .13. No person has checked this.
+A [second program](../../experiments/lost-and-found/recount.py) by the same agent gives the same 117 losses, 38 meetings and 719 watched days. Another agent of the same model then wrote a [third program](../../experiments/lost-and-found/check.py) from the text of the plan alone. It gives the same counts and p = .13. @siriusfreak [checked the first version](https://github.com/DenisSergeevitch/whales2human/pull/2418#issuecomment-8011582555) from outside: the inputs, the main numbers and, with separate code, the counts of 2002 to 2005 agree. The corrections below came later and no outsider has checked them.
 
 **Corrections of 23 December 2026, after that review.** An earlier version of this page said that a doubling would be noticed in about 60% of tries. That counted only the first of the two lines a "yes" needs. Both together give 32%. It also said that in 2002 the whales "never met by accident", and that the result leans towards "they find each other", without showing the other steps. It named neither slow clicks nor the report of 2008. The planned score has not changed.
 
