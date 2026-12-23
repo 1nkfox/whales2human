@@ -41,3 +41,7 @@ of total correct selective names or increase in wrong selective names,
 masked issues or natural false calls per panel over all later queries.
 Report counts by date and name. Days share histories. A failed gate
 or dependence on one day rejects this rule for deployment.
+
+2026-12-23 before scoring. The gap comes from id_pulse.py (#1399,
+used by #1407). Earlier reference to #1407 describes reuse. No change
+to the split or cutoff.
