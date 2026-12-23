@@ -29,13 +29,17 @@ block = np.array([clip[component==c].min() for c in component])
 assert all(len(set(day[block==b]))==1 for b in set(block))
 
 
-def fit(train,q,target):
+def fit(train,q,target,drop_negatives=False):
     z,t,a,b = x[train],day[train],y[train],block[train]
     i,j = np.triu_indices(len(z),1)
     keep = t[i]!=t[j]
     neg = keep & (a[i]!=a[j])
     keep &= ~((a[i]==target)&(a[j]==target))
-    assert np.all(keep[neg])
+    if drop_negatives:
+        keep &= (a[i]!=target)&(a[j]!=target)
+        assert not np.any((a[i[keep]]==target)|(a[j[keep]]==target))
+    else:
+        assert np.all(keep[neg])
     i,j = i[keep],j[keep]
     same = a[i]==a[j]
     # One unit per cross-date component pair within its label cell.
@@ -79,7 +83,7 @@ def decide(train,prob):
     return winners,top,np.where(top>=.80,winners,'')
 
 
-def trials():
+def trials(drop_negatives=False):
     seen = set()
     n = 0
     for d,omit,q,train,counts in src['folds']():
@@ -90,7 +94,7 @@ def trials():
         quota = np.count_nonzero(base!='')
         for target in sorted(counts):
             n += 1
-            winners,score,fixed = decide(train,fit(train,q,target))
+            winners,score,fixed = decide(train,fit(train,q,target,drop_negatives))
             order = sorted(np.flatnonzero(winners!=''),key=lambda j:(-score[j],clip[q[j]]))
             assert len(order)>=quota
             if 0<quota<len(order) and score[order[quota-1]]==score[order[quota]]:
@@ -103,11 +107,11 @@ def trials():
     assert len(seen)==len(ref)==583 and n==60
 
 
-data = list(trials())
-with (here/'id-positivehold-decisions.csv').open('w') as f:
-    writer = csv.DictWriter(f, fieldnames=data[0], lineterminator='\n')
-    writer.writeheader()
-    writer.writerows(data)
+def write(data,path):
+    with path.open('w') as f:
+        writer = csv.DictWriter(f, fieldnames=data[0], lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(data)
 
 
 def compare(scope,subset,key):
@@ -139,29 +143,36 @@ def summarize(rows,method):
             sum(not hit(r,'base') and hit(r,method) for r in rows)]
 
 
-print('scope policy trials clips | hits wrong lost gained for base, own, other | other minus own pp')
-for key in ['fixed','matched']:
-    compare('primary',data,key)
-    for name in ['5560','5561','5727']:
-        compare(name,[r for r in data if r['label']==name],key)
-    for d in sorted(set(r['date'] for r in data)):
-        compare('date_'+d,[r for r in data if r['date']==d],key)
-        compare('drop_'+d,[r for r in data if r['date']!=d],key)
+def report(data):
+    print('scope policy trials clips | hits wrong lost gained for base, own, other | other minus own pp')
+    for key in ['fixed','matched']:
+        compare('primary',data,key)
+        for name in ['5560','5561','5727']:
+            compare(name,[r for r in data if r['label']==name],key)
+        for d in sorted(set(r['date'] for r in data)):
+            compare('date_'+d,[r for r in data if r['date']==d],key)
+            compare('drop_'+d,[r for r in data if r['date']!=d],key)
 
-print('target scope method trials clips hits wrong withheld lost gained')
-print('target missing method trials clips false withheld new withdrawn switched to_target destinations')
-for target in sorted(set(y)):
-    subset = [r for r in data if r['target']==target]
-    known = [r for r in subset if r['label']!=r['omit']]
-    missing = [r for r in subset if r['label']==r['omit']]
-    for method in ('base','fixed','matched'):
-        for scope,panel in [('own',[r for r in known if r['label']==target]),
-                            ('other',[r for r in known if r['label']!=target]),
-                            ('other5703',[r for r in known if r['label']!=target and r['label']=='5703'])]:
-            print(target,scope,method,*summarize(panel,method))
-        issued = [r for r in missing if r[method]]
-        print(target,'missing',method,len(missing),len({r['clip'] for r in missing}),
-              len(issued),len(missing)-len(issued),sum(not r['base'] for r in issued),
-              sum(bool(r['base']) and not r[method] for r in missing),
-              sum(bool(r['base']) and r['base']!=r[method] for r in issued),
-              sum(r[method]==target for r in issued),sorted(Counter(str(r[method]) for r in issued).items()))
+    print('target scope method trials clips hits wrong withheld lost gained')
+    print('target missing method trials clips false withheld new withdrawn switched to_target destinations')
+    for target in sorted(set(y)):
+        subset = [r for r in data if r['target']==target]
+        known = [r for r in subset if r['label']!=r['omit']]
+        missing = [r for r in subset if r['label']==r['omit']]
+        for method in ('base','fixed','matched'):
+            for scope,panel in [('own',[r for r in known if r['label']==target]),
+                                ('other',[r for r in known if r['label']!=target]),
+                                ('other5703',[r for r in known if r['label']!=target and r['label']=='5703'])]:
+                print(target,scope,method,*summarize(panel,method))
+            issued = [r for r in missing if r[method]]
+            print(target,'missing',method,len(missing),len({r['clip'] for r in missing}),
+                  len(issued),len(missing)-len(issued),sum(not r['base'] for r in issued),
+                  sum(bool(r['base']) and not r[method] for r in missing),
+                  sum(bool(r['base']) and r['base']!=r[method] for r in issued),
+                  sum(r[method]==target for r in issued),sorted(Counter(str(r[method]) for r in issued).items()))
+
+
+if __name__=='__main__':
+    data = list(trials())
+    write(data,here/'id-positivehold-decisions.csv')
+    report(data)
