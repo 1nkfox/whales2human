@@ -15001,6 +15001,23 @@ python3 -I experiments/audience_identity_sections.py "$D"
 
 The self-tests run first. They check that a coda ending after t0 cannot enter any feature, that a coda still running or with an unknown end excludes or abstains, that a flagged row anywhere in the history blocks the case, that flags mark both sides, the selection count, and that a planted reverse effect or an unknown p cannot return "supported", and that the post hoc REACH bound blocks an unknown-end wearer row only within 10 s of its first click, and that zero-gap recovery needs nClicks − 1 positive gaps summing to Duration and leaves complete rows untouched, and that the post hoc diagnostic's half-open overlap treats touching intervals as not overlapping. The checker runs its own REACH and recovery self-tests. The run then prints 457 flagged rows and the primary table: 1,423 candidates = 47 + 281 + 315 + 67 + 57 + 77 + **579 retained**, and 331 cases removed by the duplicate rule. Held-out log loss is **0.3032428915** without the cue and **0.3067064653** with it (gain −3.464e-03). The voices coefficient is +0.015920, positive in 9 of 13 folds. Rotation p = 0.6710. Without 2015-04-10 the gain is −2.097e-03. Power is 15% and the reverse effect is supported in 0 of 20 runs, giving `Verdict: inconclusive`. The sensitivity block (120 s step 3) prints 812 retained cases, gain −1.756e-03, p = 0.3787, power 10% and `Sensitivity verdict: inconclusive`. The post hoc REACH block (added after review: an unknown end is bounded at the first click + 10 s) prints 1,423 = 47 + 281 + 4 + 83 + 119 + 77 + **812 retained**, with the same numbers as the 120 s block (gain −1.756e-03, p = 0.3787, power 10%), and `REACH sensitivity verdict: inconclusive`. The post hoc section check also reads `$D/S01/sperm-whale-dialogues.csv` (SHA-256 `1856c8bf…15da2`). It prints `sw061b002 74, sw061b003 724, sw061b004 40`, gaps of 629.0 s and 2735.0 s, and `Split changes no history or window (every gap > 120 s): True`. The post hoc zero-gap recovery block prints `Recovered rows 11`, with 3 rows (396, 1637, 1802) still without a known end and 457 flagged rows. With plan step 3 as written, 1,423 = 47 + 281 + 225 + 70 + 13 + 77 + **710 retained**, gain −2.356e-03, coefficient −0.032293 (2 of 13 folds), p = 0.6745 and power 5%. With REACH added, 1,423 = 47 + 281 + 2 + 83 + 20 + 77 + **913 retained**, gain −1.708e-03, coefficient +0.082458 (12 of 13 folds), p = 0.3154, power 25%, and without 2015-03-02 the gain is −5.956e-03. Both print an `inconclusive` verdict. Every `cmp` is silent. After the primary verdict, the scorer prints a post hoc diagnostic (added after a third-party review comment by @vezmenov; descriptive, no model and no gate): 364 exact strata of tag and base predictors, `voices varies in 7 strata / 19 cases; voices and outcome both vary in 1 / 4` (sw078a lines 1439, 1441, 1444, 1445), then for `voices = 2` 74 cases with two labels overlapping on [first, last) in 25 (1+1+3 20/25) and no overlap in 49 (43/49), 11 distinct overlapping row pairs, and for `voices = 3` 9 cases with overlap in 8 (0/8), 3 pairs, and at most 2 labels calling at one instant. All other output and every case table are unchanged. After it, a post hoc wording check (review 5, @siriusfreak) lists the 12 rows with a non-zero stored ICI beyond gap n − 1 (line 3608 on sw119b is the only one whose first n − 1 gaps are all positive) and prints `Flagged rows: first n-1 gaps 457, all 40 columns 455; rows that change: 3513, 3608`, `duplicate in target 281 -> 280; duplicate in history 77 -> 78` and `Retained cases identical: True`. A second post hoc block (review 5) prints what each step of the pooled gradient measures: `corr(voices, oth_log) 0.6932`, `voices = 0 exactly when oth_log = 0: True`, held-out log loss 0.3032428915 vs 0.3033530614 with `oth_log` replaced by `voices`, 51 of 78 zero-voice cases outside the other-voice span of their section and 12 in sections without other-voice codas, 1+1+3 by voices inside the span `0: 15/27 (55.6%); 1: 260/404 (64.4%); 2: 63/71 (88.7%); 3: 0/4 (0.0%)`, Mantel–Haenszel odds ratios 2 vs 1 voices `crude: 3.34 (1.71 to 6.53)`, `within own_prev: 3.17 (1.11 to 9.10)`, `plus other voices' 1+1+3 share (0 / between / 1): 2.08 (0.71 to 6.11)`, `plus date: 1.11 (0.27 to 4.61)`, unpenalised voices coefficients +0.6313, −0.0773 and +0.0234, and `3 voices: 0/9 1+1+3; by tag and S19A Bout: sw061b bout 11: 1; sw106a bout 2: 4; sw106a bout 8: 4`. A third post hoc block (review 5) prints `voices >= 2 cases with two window labels whose median IPIs differ by < 0.05 ms: 41 of 83 (1+1+3 27/41; others 36/42)` and the median IPI by label on sw106a (`1 2.8375, 2 2.8500, 3 3.0375, 4 2.8312`) and sw106b (`1 2.8292, 2 2.8396, 3 2.8167`). A fourth post hoc block (review 5) prints `Unpenalised full M1, odds ratio per extra voice 1.024, CR1 95% CI 0.48 to 2.20 (13 date clusters)` and `... no small-sample factor 95% CI 0.49 to 2.13`. The checker prints the same coverage counts and odds ratios (3.3409, 3.1714, 2.0817, 1.1106) from its own code. Each reading also prints a post hoc 200-replicate power line (review 5; the first 20 replicates are the plan's 20, so the lines above are unchanged): `supported in 7.5%; each gate alone G1 70.0%, G2 32.5%, G3 12.5%, G4 38.0%; reverse supported in 1 of 200` (primary), `9.0%` with `G3 20.5%` and `0 of 200` (120 s and REACH), `15.0%` with `G3 24.5%` (recovery) and `19.0%` with `G3 42.0%` (recovery + REACH). The scorer takes about 30–50 minutes, almost all of it the 200 power replicates per reading (earlier version: about three minutes with 20). The checker prints the same primary counts, coefficients and log losses to 10 decimals, and its case table is byte-identical (`cmp` silent).
 
+## Paired interruption audit
+
+[T-451 paired audit](../theories/current/paired-interruption.md) uses the
+pinned [S19A](../SOURCES.md#s19a-retagged-deployment) CSV. Save the original
+bytes as `DATA/retag.csv` and run from the repository root with Python
+3.10+ and the standard library.
+
+```sh
+python -I -X utf8 experiments/paired_interruption.py DATA/retag.csv
+```
+
+Expect 216 stable focal prefixes, 140 usable local clocks, 64 linked
+prefixes, zero near entries and 49 potential controls. The result appears
+at each of the three planned fourth-mark windows. The program reports
+the counts by date and checks the input hash. No manual steps or fit
+are required.
+
 ## Click avoidance
 
 [T-451](../theories/current/click-avoidance.md) follows the
@@ -34746,6 +34763,29 @@ python -B experiments/coda_1117_check.py /path/to/S04
 
 Expect 12 and 0 losses at ratio 16, no interior or context losses, and equal-file rearming gains .393719 and .391837. Each delay table prints echo, pair and single rows with fixed then adaptive columns. The check shares the verified input reader, mark eligibility and reporting. It computes edge support by masking individual neighbors and rearming by direct sums with a running minimum. The two outputs agree for all file and date summaries.
 
+## W01 final-mark omission replay
+
+[Frozen plan](w01-tail-omission-plan.md) ·
+[Aggregate bounds and review replay](../theories/current/w01-tail-omission.md).
+
+Run from the repository root with Python 3.11+ and the original
+[S01 and S02 input CSVs](#other-recordings) outside the checkout.
+
+```sh
+python -I -B experiments/w01_tail_omission.py --details
+python -I -B experiments/w01_tail_omission_exact.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
+```
+
+The second command is a post hoc review replay. Use the pinned launch
+hashes and #223's original eligibility, duplicate screen and alarm.
+Compare the eligible and outcome counts for all 61 dates to the #223
+table and check the one-/two-left split against the F03 archive totals.
+Print the split on each date, then repeat the targeted and
+outcome-independent calculations using the recovered two-left counts.
+Expect 28 pooled targeted repairs, a 64.1% common repair threshold
+and a 67.3% Pacific-only threshold. Dominica-only targeted correction
+is unreachable with or without 2015-03-02.
+
 ## Advance warning replay
 
 [Advance-warning sensitivity of W01](../theories/failed/advance-warning.md). Python 3.11+ standard library; from the checkout root. Use the original **S01, S02 and S03** CSVs in the [launch inventory](#other-recordings) outside the checkout. The parser verifies the exact launch SHA-256. No download is performed by these scripts.
@@ -36430,6 +36470,9 @@ Expect for development: 1 exclusion, 29 recordings under 20 s, 107 tag-recording
 
 
 ## Groups kilometres apart
+
+The [two-candidate travel-time audit](coda-candidate-order/README.md) compares
+recorder order and propagation on the same cue, using two candidate groups.
 
 [Plan](far-groups-plan.md) · [instrument](array_codas.py) · [analysis](far_groups.py) · [independent recount](far_groups_check.py) · [post hoc checks](far_groups_posthoc.py) · [recorded outputs](far-groups-checks.md) · [result](../theories/failed/distant-groups.md).
 

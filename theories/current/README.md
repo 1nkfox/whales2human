@@ -77,6 +77,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1311 · Historic matched-count reunion](watkins-reunion.md) | Independent chart and four-channel delay remeasurement from authorized WHOI 7200900F. The reported numbers remain exploratory. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
+| [T03 · W01 advance warning with missing final marks](w01-tail-omission.md) | Targeted corrections on 41/354 Pacific calls could erase the difference from Dominica. Check actual omissions on continuous audio with blind boundaries. |
 | [T03 · W01 ninth-click prefix order](w01-prefix-rise.md) | Timing order raised equal-date loss on reused S02, with an inconclusive interval at the planned gain. Try the frozen comparison on new continuous audio with blinded boundaries. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T02 · Near-minimal a/i pairs](minimal-vowels.md) | Seek non-overlapping calls with the same gaps and posture, plus an independently recorded listener. |
@@ -176,6 +177,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-338 · Within a Caribbean rhythm](within-rhythm.md) | Compare the latest caller with the recipient’s own pace on new paired tags in two dialects. |
 | [T-355 · Returning to an earlier opening](dialogue-return.md) | On ten development disagreements, relative spacing got 3 right, tempo 7 and repeating the latest opening 8. Inconclusive. Seek consecutive exchanges with independently located callers and opposing cues on new dates. |
 | [T-451 · Click avoidance and attraction](click-avoidance.md) | Clicks assigned independently of timing, with at least 500 near collisions from five or more wearers. Avoidance had the wrong sign in 14/14 folds. Following #452's published 819-click May score, T-1792 excludes sw140a and adds equal-date scoring and exact coda sign flips: 14 near cases, fixed-model loss and p .641; underpowered. |
+| [T-451 · Paired interruption](paired-interruption.md) | Inconclusive. None of 64 linked prefixes had a near onset. Seek continuous two-tag audio with verified arrivals and at least ten matched events across three dates. |
 | [T-495 · Stroke highs](stroke-high.md) | The [minute rule failed transfer](../failed/stroke-transfer.md). Can confirmed arrivals predict individual strokes on new synchronized tags? |
 | [T-513 · Fifth arrival](fifth-arrival.md) | Four-mark pairing preserved 310/321 fifth arrivals within 1 ms. Check direct paths and independent annotations on a new pair. |
 | [T-541 · Companion clocks](companion-links.md) | Two independent caller assignments with the companion level across both wearer states. All seven original pairings crossed dates. |
