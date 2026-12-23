@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 by @SeiOkami with OpenAI Codex in [#2062](https://github.com/DenisSergeevitch/whales2human/pull/2062). No discovery changed. The [T-49 paired-depth boundary audit](theories/current/convergence.md#surface-floor-and-sample-bracketing-audit-2062) found one zero-floor sign reversal among 127 already examined pairs (−0.041 to +0.979 m, 31 March rows 2151/2436) and sample-bracketing sign changes in 25/127. Processed 10 Hz inputs cannot establish sensor accuracy, source identity or cause; no new encounters.
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -179,6 +177,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1459](https://github.com/DenisSergeevitch/whales2human/pull/1459). No discovery changed and the progress bar is unchanged. [Calls through a day](theories/failed/session-trend.md) keep their length. The check found that `DominicaCodas.csv` is sorted by click count inside recordings for 2005 to 2010, so its order is not time. W04 uses counts and shapes of these years and not their order, so it is not affected.*
 
 *Reviewed 2026-12-22 in [#1512](https://github.com/DenisSergeevitch/whales2human/pull/1512). No discovery changed and the progress bar is unchanged. [When silence in a tag table means silence](theories/current/covered-calls.md). In exchanges annotated on both tags, overlapped calls of a close whale are not lost. For those exchanges this removes one rival of the turn-taking findings on tags.*
+
+*Reviewed 2026-12-23 by @SeiOkami with OpenAI Codex in [#2062](https://github.com/DenisSergeevitch/whales2human/pull/2062). No discovery changed. The [T-49 paired-depth boundary audit](theories/current/convergence.md#surface-floor-and-sample-bracketing-audit-2062) found one zero-floor sign reversal among 127 already examined pairs (−0.041 to +0.979 m, 31 March rows 2151/2436) and sample-bracketing sign changes in 25/127. Processed 10 Hz inputs cannot establish sensor accuracy, source identity or cause; no new encounters.
 
 2026-12-23 · @weals-theater · [#1892](https://github.com/DenisSergeevitch/whales2human/pull/1892) · No discovery changed. [Linear interpolation reproduced none of 461,842 click depths to a micrometre](theories/failed/pressure-decimals.md). The prediction failed on reused data.
 
