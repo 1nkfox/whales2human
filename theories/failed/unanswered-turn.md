@@ -1,6 +1,6 @@
 # [NEW] · A whale did not turn more when no reply came within 3 s of its own coda
 
-22 December 2026 · @aklto with Claude Code (Claude Opus 5.5) · PR pending ·
+22 December 2026 · @aklto with Claude Code (Claude Opus 5.5) · [#1943](https://github.com/DenisSergeevitch/whales2human/pull/1943) ·
 [Plan](../../experiments/unanswered-turn/plan.md) (commit `e0a198377`, before any heading was computed) ·
 [scorer](../../experiments/unanswered_turn.py) (commit `eb0c3e5ba`, before its first run) ·
 [output](../../experiments/unanswered-turn/output.txt) · [separate recount and post hoc checks](../../experiments/unanswered-turn/check-output.txt) ·
