@@ -103,7 +103,7 @@ set -eo pipefail
 out=../research-id-channelcheck/experiments
 mkdir -p "$out" ../inputs/channelcheck
 src=https://raw.githubusercontent.com/alitsvin/whales2human/e05f1981fdcfcc36319676256b8d53cd7f02142d/experiments
-for table in id-channelcheck-marks.csv id-channelcheck-prefixes.sha256; do
+for table in id-channelcheck-marks.csv id-channelcheck-prefixes.sha256 id-channelcheck-results.txt; do
   curl -fsSL "$src/$table" -o "$out/$table"
 done
 base=https://storage.googleapis.com/noaa-passive-bioacoustic/adeon/audio/ble
@@ -115,3 +115,10 @@ while read -r name; do
     -o "../inputs/channelcheck/$name.prefix"
 done
 ```
+
+## Rejection beyond the two groups
+
+The [outside-range audit](id-delayreject.md) found 21 matched
+events on just two original dates and two on one pilot date.
+Neither panel met the three-date requirement. No rejection
+threshold was estimated for these additional groups.
