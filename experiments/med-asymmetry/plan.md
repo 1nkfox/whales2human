@@ -3,6 +3,8 @@
 Written 23 December 2026 by the research architect (Claude Fable 5.2), against `origin/main` at 4ba6d7d26 and pull request titles up to #2120. Short name: `med-asymmetry`. **The deciding comparison has not been computed by anyone on our side.** What was already known or follows from published numbers is listed in section 14.
 
 > Note added after the score (23 December 2026); nothing below this note was changed. The plan was frozen in commit ef57a0c38. Working files it names are here as follows: the controls of section 8 are `controls_*.py` with results in [controls.tsv](controls.tsv); the first and second programs are `first_*.py` and `second_*.py`; commands are in [REPLAY.md](REPLAY.md). The critique and structure reports (`med/critique/`, `med/structure/`) were working notes and are not in the repository; what they established is restated in sections 5, 8 and 14. Result: [T-2168](../../theories/current/med-asymmetry.md).
+>
+> Clarification added in review (23 December 2026, asked by @siriusfreak). In section 5, "drop `UNK`" means: remove the suffix `UNK` as a whole before splitting at capital letters, so `KeriUNK` gives Keri and `PylosUNK` gives Pylos. Both programs did this, and only this reading gives the 15 names and 11 clusters that section 5 requires. Split letter by letter, the leftover U, N and K would join Keri to the Pylos group, giving 10 clusters, D = 9/70 and p = 0.178, "not established".
 
 Status: DRAFT 3, for the owner's go-ahead. Draft 1 was reviewed by an independent critic (`med/critique/critique_report.md`), who then checked draft 2; the controls were run on made-up data (`med/controls/controls_report.md`). The changes are listed at the end.
 

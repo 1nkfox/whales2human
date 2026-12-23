@@ -6111,13 +6111,6 @@ Literature references only, under the original authors' and publishers' terms. N
 
 ## S782M Mediterranean dialects
 
-[T-2168](theories/current/med-asymmetry.md) recounts the paper's one-way
-sharing of identity codas with linked social units counted once. Reuses the
-source ID in [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
-No raw rows or coordinates are distributed. Found after the score: of the
-16 eastern codas labelled type 43, 11 are flagged as contaminated. Count the
-presence of an identity type with and without flagged codas.
-
 **T. Hersh, P. Alexiadou, J. M. Brotons, M. Cerdà, E. Pirotta, A. Frantzis and L. Rendell** (2026).
 [Data and code](https://doi.org/10.17605/OSF.IO/W39RM) for
 *Dialect variation in Mediterranean sperm whales shows evidence
@@ -6131,6 +6124,13 @@ assembly and model-based labels. OSF lists [CC BY-SA 4.0](https://creativecommon
 proportions by file after matching click counts. Same source ID as
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
 No raw rows or coordinates are distributed.
+
+[T-2168](theories/current/med-asymmetry.md) recounts the paper's one-way
+sharing of identity codas with linked social units counted once. Reuses the
+source ID in [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
+No raw rows or coordinates are distributed. Found after the score: of the
+16 eastern codas labelled type 43, 11 are flagged as contaminated. Count the
+presence of an identity type with and without flagged codas.
 
 [T-840](theories/current/type-flags.md) compares catalogue type
 agreement within recording files. Reuses the source ID in

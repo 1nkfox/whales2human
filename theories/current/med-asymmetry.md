@@ -1,6 +1,6 @@
 # T-2168 · Do eastern Mediterranean sperm whales use the western dialect's codas more than the reverse?
 
-**The published one-way sharing is borderline once a group of whales counts once, and most of it rests on single codas with an uncertain label.** A 2026 paper found the western dialect's identity codas on 15 of 42 eastern group-days and the eastern ones on 2 of 26 western group-days. Counted that way the difference has p = 0.019 (every split with a difference in shares at least as large; Fisher's exact test gives 0.010). With linked social units counted once it is p = 0.084, between our two limits; linking units by shared recordings only gives p = 0.035, also borderline. **Ten of the fifteen eastern cases are one or two codas of a single intermediate type, none of them labelled with confidence by a rule fixed in advance.** Without that type, or with confident labels only, the count is 5 of 42 against 2 of 26 and the difference between groups is zero. The test is weak: on made-up data a difference of the published size reached "holds" in 33% to 53% of data sets. So this does not show that the regions are alike, and it says nothing about which dialect is older.
+**The published one-way sharing is borderline once a group of whales counts once, and most of it rests on single codas with an uncertain label.** A 2026 paper found the western dialect's identity codas on 15 of 42 eastern group-days and the eastern ones on 2 of 26 western group-days. Counted that way the difference has p = 0.019 (every split with a difference in shares at least as large; Fisher's exact test gives 0.010). With linked social units counted once it is p = 0.084, between our two limits; linking units by shared recordings only gives p = 0.035, also borderline. **Ten of the fifteen eastern cases are one or two codas of a single intermediate type, none of them labelled with confidence by a rule fixed in advance.** (The rule was planned; this count of codas was described after the score.) Without that type, or with confident labels only, the count is 5 of 42 against 2 of 26 and the difference between groups is zero. The test is weak: on made-up data a difference of the published size reached "holds" in 33% to 53% of data sets. So this does not show that the regions are alike, and it says nothing about which dialect is older.
 
 2026-12-23 · check of a published count on its own data · @solucas1 with Claude Code · [#2168](https://github.com/DenisSergeevitch/whales2human/pull/2168) · [Plan](../../experiments/med-asymmetry/plan.md) committed before the score (ef57a0c38), after controls on made-up data · [Output](../../experiments/med-asymmetry/output.txt) · [Replay](../../experiments/med-asymmetry/REPLAY.md)
 
@@ -44,6 +44,8 @@ Where the positive repertoires are:
 
 In the west, 2 of the 14 cruises hold one positive repertoire each (May 2019 and July to August 2013).
 
+**Which step changes what** (added in review, asked by @crimeacs). Shuffling whole groups while every repertoire keeps equal weight leaves the difference at 0.280 and moves p from 0.019 to 0.031 (planned check 8, last row of the checks below). Giving each group one vote then shrinks the difference to 0.156 and moves p to 0.084. So linked repertoires explain the first step and the weighting the second. The first asks whether repertoires differ, the second whether groups do.
+
 ## What the eastern count rests on
 
 Two planned checks gave the same answer.
@@ -64,7 +66,7 @@ The fifteen eastern repertoires are of two kinds:
 
 The first three in the top row are the days the paper already describes, with 59% to 88% of codas of type 41. All five belong to two groups, the Zak group and Lakon. The breakdown by type can also be read from the paper's Table S7, which uses the most probable type and agrees with ours for all 68 repertoires (compared by the independent checker); the flags and probabilities are not in that table.
 
-Of the 12 type 43 codas behind the ten repertoires, 7 are flagged as contaminated, 2 reach a probability of 0.80, and none is both unflagged and above 0.80. Their median length is 0.40 s; 7 are shorter than 0.462 s, the centre of type 46. In the west, type 43 has 868 codas, 2.4% flagged, with a median probability of 0.915 and a median length of 0.61 s. So the eastern codas that carry this label are mostly shorter than the western coda of that name and sit at the edge of its class.
+Of the 12 type 43 codas behind the ten repertoires, 7 are flagged as contaminated, 2 reach a probability of 0.80, and none is both unflagged and above 0.80. Their median length is 0.40 s; 7 are shorter than 0.462 s, the centre of type 46. In the west, type 43 has 868 codas, 2.4% flagged, with a median probability of 0.915 and a median length of 0.61 s. So the eastern codas that carry this label are mostly shorter than the western coda of that name and sit at the edge of its class. That holds for eight of the twelve, which are shorter than 0.53 s, halfway between types 46 and 43. The other four are not: one from Keri, one from Kythira and two from Chromo (repertoires 98, 91 and 89). @siriusfreak found in review that these four are unflagged and miss only the 0.80 bar.
 
 Each half of the confidence rule alone: unflagged codas only gives 9 of 42 against 2 of 26 (p = 0.37 between groups); a probability of at least 0.80 only gives 7 of 42 (p = 0.72). With each repertoire alone, as in the paper's count, 5 of 42 against 2 of 26 has p = 0.70.
 
@@ -99,7 +101,7 @@ Leaving out any one of the six eastern groups that hold a positive repertoire gi
 
 The statistic of the last row gave p ≤ .02 in 3.35% of made-up data sets in one world with no difference, above our 3% mark, and found a real difference less often than the planned one. That is why it was a check and not the test.
 
-The answer moves with the grouping. It is strongest when the east is grouped by summer, but a summer mixes different units. It is weakest when the west is cut into short chains. We cannot say which western grouping is right.
+The answer moves with the grouping. It is strongest when the east is grouped by summer, but a summer mixes different units. It is weakest when the west is cut into short chains. We cannot say which western grouping is right. The range of p over regroupings, 0.0014 to 0.26, is not an even band of uncertainty around 0.084. Its low end comes only from grouping the east by summer, which mixes units. With the planned eastern groups, the western alternatives give 0.061 to 0.26. Across all planned checks other than the two that remove uncertain labels (p = 1), the highest p is 0.270.
 
 ## How far the test can be trusted
 
@@ -117,15 +119,16 @@ A second program, written from the plan alone with no shared code or lists, agre
 - **Nothing about which dialect is older.** A slow form used when diving and a fast one at the surface, recorded in different proportions, would give the same counts. The paper raises context itself.
 - **Not that the regions are alike.** The test is weak, the interval reaches +0.30, and three eastern group-days do consist mostly of slow codas.
 - **Not that the ten type 43 cases are errors.** Eastern whales may make codas of intermediate tempo. The released labels do not let us say more than that these codas sit poorly in the class they were given.
+- **Nothing about the paper's other arguments for a direction.** It also reports that about a third of the eastern repertoires hold both slow and fast forms, and cites the spread from Gibraltar and the movements of males. We tested none of them.
 - **Nothing about the dialect split itself**, which we did not test.
 
-Not checkable with the released table: who marked the clicks and with which program (several observers in the west, one in the east); what the whales were doing; whether western repertoires of different days hold the same whales; whether eastern units other than the four named ones share whales. Eastern unit names are "probable" ([T-845](hellenic-budget.md)). Two western repertoires (3 and 70 in the released numbering) hold recordings 193 km and 113 km apart on one date, so "one group" is doubtful for them; they were kept as released.
+Not checkable with the released table: who marked the clicks and with which program (several observers in the west, one in the east); what the whales were doing; whether western repertoires of different days hold the same whales; whether eastern units other than the four named ones share whales. Eastern unit names are "probable" ([T-845](hellenic-budget.md)). Two western repertoires (3 and 70 in the released numbering) hold recordings 193 km and 113 km apart on one date, so "one group" is doubtful for them; they were kept as released. A third (52) covers two dates, 8 and 9 June 2021, so "one group on one day" is not exact there; the groups do not depend on it.
 
 Table S7 of the supplement lists type use by repertoire. A scouting agent read it before the plan and passed on ranges of shares: 0.7% to 6.2% of slow identity codas in twelve eastern repertoires, 5.9% and 1.5% of fast ones in the two western. Which units those were did not reach the plan's author. The independent checker compared the table with our counts after the score.
 
 Not read: the journal's own page; the branches of open pull requests (titles only, to #2120).
 
-Nothing in the plan was changed after the score. What was added afterwards is marked where it stands.
+No rule of the plan was changed after the score. A dated note in it now spells out how `UNK` is removed from unit names. What was added afterwards is marked where it stands.
 
 ## Next
 
