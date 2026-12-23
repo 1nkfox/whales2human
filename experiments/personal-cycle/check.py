@@ -205,6 +205,26 @@ for schedule in seq.values():
             blocks[block[i]].append(i)
 rot = {i:lookup[v[j-1]][4] for v in blocks.values() if len(v)>1 for j,i in enumerate(v)}
 more = [v for v in cues if v[0] in rot]
+# Post-review audit. Keep the original folds and record the exact source rows.
+previous_row = {}
+for schedule in seq.values():
+    ordered = sorted(schedule)
+    previous_row.update({j:i for (_,i),(_,j) in zip(ordered,ordered[1:])})
+donor = {i:v[j-1] for v in blocks.values() if len(v)>1 for j,i in enumerate(v)}
+
+
+def last_pair(i):
+    t = ts[i]
+    prior = sorted((s,j) for s,j,r in marks[block[i]] if r==2 and s<t)
+    if len(prior)<2 or prior[-1][0]<t-10:
+        return None
+    (a,h),(b,j) = prior[-2:]
+    if not 0<b-a<=15:
+        return None
+    return h,j
+
+
+audit = []
 for forward in (False,True):
     results = defaultdict(list)
     for dt in sorted({v[2] for v in more}):
@@ -219,7 +239,25 @@ for forward in (False,True):
         for add in [[],[7],[8]]:
             M = X[:,list(range(7))+add]
             beta = np.linalg.lstsq(M[:len(fit)]*wt[:,None],np.array([v[-1] for v in fit])*wt,rcond=None)[0]
+            if forward and add==[7]:
+                actual_beta = beta.copy()
             losses.append((M[len(fit):]@beta-[v[-1] for v in test])**2)
+        if forward:
+            for v,row,e in zip(test,X[len(fit):],zip(*losses)):
+                i,w,_,_,_,y = v
+                prev = previous_row[i]
+                pair = last_pair(i)
+                prior = last_pair(prev)
+                identical = pair==last_pair(donor[i])
+                fresh = sum(ts[j]>ts[prev] for j in pair)
+                tied = any(ts[j]==ts[prev] for j in pair)
+                old_loss = None
+                if fresh and prior:
+                    a,b = prior
+                    held = np.r_[row[:7],log(ts[b]-ts[a])]
+                    old_loss = (held@actual_beta-y)**2
+                audit.append((i,w,dt,identical,fresh,tied,*e,old_loss))
+                print('audit-row',i,w,dt,*pair,prior,identical,fresh,tied,*e,old_loss)
         for v,e in zip(test,zip(*losses)):
             results[v[1],dt].append(e)
     byid = defaultdict(list)
@@ -230,3 +268,39 @@ for forward in (False,True):
     if len(av):
         print('local',forward,len(more),sum(map(len,results.values())),len(results),len(av),
               av.mean(0),'wins',(av[:,0]>av[:,1]).sum(),(av[:,2]>av[:,1]).sum())
+
+
+def weights(rows):
+    counts = Counter((r[1],r[2]) for r in rows)
+    dates_per_id = Counter(w for w,d in counts)
+    return np.array([1/(len(dates_per_id)*dates_per_id[r[1]]*counts[r[1],r[2]]) for r in rows])
+
+
+other_path = {int(r[1]):r[2:] for r in lines if r[0]=='update'}
+for i,w,d,same,fresh,tied,*errors in audit:
+    row = other_path.pop(i)
+    assert row[:2]==[str(same),str(fresh)]
+    np.testing.assert_allclose([v for v in errors if v is not None],
+                               list(map(float,row[2:])),rtol=0,atol=1e-8)
+assert not other_path
+mass = weights(audit)
+for j in (3,4,5):
+    for value in sorted(set(r[j] for r in audit)):
+        ix = [i for i,r in enumerate(audit) if r[j]==value]
+        gain = np.array([[audit[i][k]-audit[i][7] for k in (6,8)] for i in ix])
+        print('partition',j,value,len(ix),mass[ix].sum(),*(mass[ix]@gain))
+
+eligible = [r for r in audit if r[-1] is not None]
+
+
+def compare(rows):
+    # History alone, updated period and previous period.
+    return weights(rows)@np.array([[r[6],r[7],r[9]] for r in rows])
+
+
+print('fixed',len(eligible),*compare(eligible))
+for j in (1,2):
+    for key in sorted(set(r[j] for r in eligible)):
+        keep = [r for r in eligible if r[j]==key]
+        rest = [r for r in eligible if r[j]!=key]
+        print('fixed-group',key,len(keep),*compare(keep),'without',*compare(rest))

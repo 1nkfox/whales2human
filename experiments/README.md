@@ -274,7 +274,7 @@ seven and none matching. The intact result with four-click rows restored is
 
 ## T02 · Personal cycle
 
-[Plan](personal-cycle/plan.md) · [Replay](../theories/failed/personal-cycle.md#replay). Expect 26 autonomy cells, 209 returns and 23 memory cells.
+[Plan](personal-cycle/plan.md) · [Replay](../theories/failed/personal-cycle.md#replay). Expect 26 autonomy cells, 209 returns, 23 memory cells and 84 eligible fixed-fit updates.
 
 ## Codas off California
 

@@ -3,7 +3,7 @@
 **None of three planned forecasts passed.** Personal intervals did not
 consistently travel across depth bands. Individual pull toward the other
 role lost to a common weight. Matching depth did not beat pooling one's
-own history. A small conditional timing gain emerged after scoring.
+own history. A small conditional timing gain emerged after scoring. The [review audit](#fixed-fit-update-audit) found no robust benefit of updating the cue.
 It needs a frozen test on independent encounters.
 
 2026-12-22 · @Nafarion with OpenAI Codex · [Plan and dated changes](../../experiments/personal-cycle/plan.md).
@@ -135,6 +135,60 @@ pairs with balanced dates per confirmed ID and continuous follow-up.
 Test forward with the same within-record rotation and external coverage
 of nonreturns before interpreting any gain.
 
+## Fixed-fit update audit
+
+2026-12-23 · [@lwroo's review](https://github.com/DenisSergeevitch/whales2human/pull/1828#issuecomment-7973447061) identified two limits of the
+rotation. We reproduced both from the source rows. This exploratory
+check follows the [audit plan](https://github.com/Nafarion/whales2human/blob/a543d2b4a5fa2f4a58cb33b5a505849b876990e9/experiments/personal-cycle/plan.md).
+The original results above remain unchanged.
+
+* Of 133 forward returns, 31 had exactly the same two other-role onset
+  rows under rotation. They contributed .000748 of .001243 (60.1%) of
+  the gain over rotation under the original weights. The difference there
+  comes from refitting, so it cannot measure the value of a changed test cue.
+* On 32 returns neither onset was newer than the previous wearer start.
+  With 24.9% of the weight, they supplied .000566 of the .000910 gain
+  over history alone. The remaining 87 one-new and 14 two-new cases
+  contributed .000247 and .000096 respectively. There were no onset ties
+  at the earlier cutoff. The original gain does not isolate an update.
+
+Of 101 returns with a new mark, 84 also had an eligible older period at
+the previous wearer onset. Both periods passed the same age and length
+screens at their respective cutoffs. In each existing forward fold, keep
+the model trained on actual intervals. Change only the period value,
+keeping current age and every other predictor fixed. Rebalance the
+84 cases equally by ID, date within ID, then case. Compare squared log
+errors with the original history-only fit on the same cases.
+
+| ID or date | Cases | History | Current | Previous |
+|---|---:|---:|---:|---:|
+| 5151 | 52 | 0.054051 | 0.054599 | 0.053253 |
+| 5759 | 22 | 0.041783 | 0.040968 | 0.041300 |
+| 5981 | 5 | 0.020656 | 0.020266 | 0.022072 |
+| 5987 | 5 | 0.094183 | 0.092823 | 0.092811 |
+| 2015-03-26 | 47 | 0.065585 | 0.065526 | 0.066156 |
+| 2015-03-31 | 5 | 0.042517 | 0.043672 | 0.040349 |
+| 2015-04-01 | 17 | 0.040643 | 0.040542 | 0.040260 |
+| 2015-04-07 | 5 | 0.042924 | 0.041394 | 0.042339 |
+| 2016-05-12 | 5 | 0.094183 | 0.092823 | 0.092811 |
+| 2016-05-13 | 5 | 0.020656 | 0.020266 | 0.022072 |
+| Equal-ID average |84|.052668|.052164|.052359|
+
+The current interval reduced mean error by .000195 (0.37%) compared
+with the previous interval. Only 5759 and 5981 improved. Fixed-fit
+gain ranged from −.000342 to +.000709 deleting one ID and from
+−.000342 to +.000689 deleting one date. Without 5151 the comparison
+was .051352 vs .052061. Without 5981 it reversed (.062797 vs .062455).
+Five cases from 5981 supplied the largest ID gain. Dropping March 26
+also reversed the result. **No robust benefit of updating the interval
+was established.** Test this frozen same-fit comparison on independently
+localized pairs, recording both updated and unchanged opportunities.
+
+The replay below now checks all 133 row-level losses and both period
+forecasts on the eligible 84. The primary script uses float times and
+normal equations. The checker uses decimal times and weighted least
+squares, verifies the raw inputs and compares errors within 1e-8.
+
 ## Replay
 
 Python 3.12.14, NumPy 2.3.5 and curl. Pinned originals and repository context. Separate redistribution terms unclear. No raw files included or manual steps.
@@ -154,7 +208,6 @@ For memory, own opposite, own same, own pooled. Pull uses last, personal,
 pooled, rotated personal. Codex wrote both paths. Decimal reconstruction
 checked source pairs, primary depth predictions and refitted individual,
 pooled and rotated weights by least squares. Normal equations verified
-the conditional gain. Secondary and longer-history checks are single-path
-diagnostics. Expected counts are 26, 209, 23 and 133 forward longer returns.
+the conditional gain. The forward longer-history audit now has two paths. Other secondary checks remain single-path diagnostics. Expected counts are 26, 209, 23 and 133 forward longer returns.
 
 The independent checker now verifies and prints all three SHA-256 digests before parsing. Missing or changed inputs stop the check.

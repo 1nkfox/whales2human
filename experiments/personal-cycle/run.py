@@ -282,3 +282,56 @@ def conditional():
 
 
 conditional()
+
+
+def frozen_update():
+    """Second reconstruction of the forward audit with float onsets."""
+    prev = {i:j for ids in order.values() for j,i in zip(ids,ids[1:])}
+    grouped = defaultdict(list)
+    source = defaultdict(list)
+    for i,r in meta.items():
+        if r['Whale']=='2':
+            source[key[i]].append((starts[i],i))
+    for d,w,tag,i,x,z,y in windows:
+        if prev[i] in links:
+            grouped[key[i]].append((d,w,i,x,z,y))
+    rows = []
+    for group,events in grouped.items():
+        if len(events)<2:
+            continue
+        times = sorted(source[group])
+        for j,(d,w,i,x,z,y) in enumerate(events):
+            t = starts[i]
+            last = starts[prev[i]]
+            now = [a for a in times if a[0]<t][-2:]
+            past = [a for a in times if a[0]<last][-2:]
+            donor = starts[events[j-1][2]]
+            same = now==[a for a in times if a[0]<donor][-2:]
+            fresh = sum(a[0]>last for a in now)
+            old = None
+            if fresh and len(past)==2 and last-past[1][0]<=10 and 0<past[1][0]-past[0][0]<=15:
+                old = log(past[1][0]-past[0][0])
+            f = [1,x,ticks[i][1]-t,float(depths[i]['depth_m']),abs(float(depths[i]['vertical_ms'])),
+                 t-now[-1][0],log(last-starts[prev[prev[i]]]),z,events[j-1][4]]
+            rows.append((d,w,i,f,y,old,same,fresh))
+    for d in sorted({r[0] for r in rows}):
+        train = [r for r in rows if r[0]<d and distant(d,r[0])]
+        counts = Counter(r[0] for r in train)
+        ids = Counter(r[1] for r in train)
+        test = [r for r in rows if r[0]==d and ids[r[1]]>=3]
+        if not test:
+            continue
+        fits = []
+        for add in [[],[7],[8]]:
+            X = np.array([r[3] for r in train])[:,list(range(7))+add]
+            H = X.T/np.array([counts[r[0]] for r in train])
+            fits.append(np.linalg.solve(H@X,H@np.array([r[4] for r in train])))
+        for _,w,i,f,y,old,same,fresh in test:
+            base,current,rotated = fits
+            err = [(base@f[:7]-y)**2,(current@f[:8]-y)**2,(rotated@(f[:7]+[f[8]])-y)**2]
+            if old is not None:
+                err.append((current@(f[:7]+[old])-y)**2)
+            print('update',i,same,fresh,*err)
+
+
+frozen_update()
