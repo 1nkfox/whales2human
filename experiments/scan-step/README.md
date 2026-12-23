@@ -1,4 +1,4 @@
-# T-NNNN · Does a hunting sperm whale turn by an even step from click to click?
+# T-1894 · Does a hunting sperm whale turn by an even step from click to click?
 
 [Result](../../theories/current/scan-step.md) · [Plan](plan.md) · [Second plan](plan-2.md) · [Saved output](results/)
 

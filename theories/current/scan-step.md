@@ -1,10 +1,10 @@
-# T-NNNN · A hunting sperm whale turns its beam sideways by an even step from click to click
+# T-1894 · A hunting sperm whale turns its beam sideways by an even step from click to click
 
 **When a searching sperm whale clicks less often, it turns its nose more slowly, and sideways the two cancel out.** With gaps 10% longer the turning sideways is about 9% slower: slope −0.94 (95% from −1.17 to −0.70), where −1 is an even step. That is seen on 18 of 20 tags. Up and down nothing of the kind is seen (+0.06). The step is much the same from whale to whale, 0.35 to 0.49 degrees a click on 19 of 20 tags. **The planned test, on turning in any direction, found a tie but no even step** (−0.45, p = .002). The sideways part was seen afterwards. Foretold for three whales left out before, it held by the rule (−0.57, p = .003), but one whale of the three carries it.
 
 ![Turning of the nose against the gap between clicks, sideways and up and down](../../experiments/scan-step/results/step.png)
 
-2026-12-23 · a tie holds, the even step sideways is a strong lead · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/scan-step/plan.md) in [ad65946](https://github.com/boris-timofeenko/whales2human/commit/ad65946c2030e9e1764d05fbd5f4bfe90b0869bd), [second plan](../../experiments/scan-step/plan-2.md) in [60a6a54](https://github.com/boris-timofeenko/whales2human/commit/60a6a54b1d8428de01219884a4046bc14ef5b3e4), each before its score · [Output](../../experiments/scan-step/results/)
+2026-12-23 · a tie holds, the even step sideways is a strong lead · @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) · [Plan](../../experiments/scan-step/plan.md) in [ad65946](https://github.com/boris-timofeenko/whales2human/commit/ad65946c2030e9e1764d05fbd5f4bfe90b0869bd), [second plan](../../experiments/scan-step/plan-2.md) in [60a6a54](https://github.com/boris-timofeenko/whales2human/commit/60a6a54b1d8428de01219884a4046bc14ef5b3e4), each before its score · [Output](../../experiments/scan-step/results/)
 
 ## Why ask
 
