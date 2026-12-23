@@ -30,7 +30,7 @@ Many tests here read dives from the click table [S429C](../../SOURCES.md#s429c-c
 - **The 120 s rule breaks four dives in two here.** Three of the four gaps begin at 730 to 790 m. This agrees with #2347 on its Dominica gaps. Four gaps are too few for a rate.
 - **A gap is not the length of a rest.** It holds the last ascent and the first descent, about nine minutes together, and they vary by several minutes.
 - **A gap is not proof of silence.** We cannot tell whether the whale was silent in the three dives or the list lacks its clicks. A test that measures pauses would count such a dive as rest.
-- **Our own merged pause result holds.** [T-1376](../../theories/current/dive-memory.md) says that neighbouring pauses are alike. It does not use the two tags above, but it has pauses of up to 14 hours, where dives may be missing. Without the 32 pauses over an hour it stays, p = .0004 ([long_pauses.py](long_pauses.py)).
+- **Our own merged pause result holds.** [T-1376](../../theories/current/dive-memory.md) says that neighbouring pauses are alike. It does not use the two tags above, but it has pauses of up to 14 hours, where dives may be missing. Without the 10 pauses over three hours, or the 32 over one hour, it stays (p ≤ .0004 at every limit, [long_pauses.py](long_pauses.py)).
 - **The speed limit of #2347 is safe here.** No whale climbed or sank faster than 2.2 m/s over a minute. That page allows 4.
 
 ## How sure
