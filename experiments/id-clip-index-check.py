@@ -80,6 +80,8 @@ for first, second in combinations(sorted(set(labels)), 2):
             rival_probability = np.array([np.mean(prediction([abs(clips[q] - clips[g]) for g in rival_gallery])) for q in own_rows])
             yes, no = own_probability >= .80, rival_probability >= .80
             label_metrics.append(np.array([yes.mean(), no.mean(), (yes & no).mean(), (~yes & ~no).mean(), (yes & ~no).mean(), (~yes & no).mean(), ((own_probability > rival_probability) + .5 * (own_probability == rival_probability)).mean()]))
+        # A mean of 0.5 could also arise from ties. Report both label scores.
+        print("forced_by_label", first, second, enroll, test, *(v[-1] for v in label_metrics))
         pair_folds[first, second].append(np.mean(label_metrics, axis=0))
         fold_rows.append((first, second, enroll, test, sum(train), len(gallery), len(query), *np.mean(label_metrics, axis=0)))
 
