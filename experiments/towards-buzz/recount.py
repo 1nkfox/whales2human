@@ -1,0 +1,131 @@
+"""Second count of the score, written from plan.md. It shares no code with towards_buzz.py.
+
+python -I recount.py D      D holds clall.txt, Manuscript_mtab_etab.Rd and Supplementary_data.Rdata
+"""
+import bisect
+import random
+import sys
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import rdata
+
+warnings.filterwarnings("ignore")
+ADD = {"sw03_253a": 0, "sw03_253b": 582.55, "sw03_253c": 2363.91, "sw18_140a": 0, "sw18_140b": 2093.46,
+       "sw19_241a": 1567067565.2, "sw19_241b": 1567071795.2, "sw21_215a": 0, "sw21_215b": 13570.05}
+
+
+class Tag:
+    def __init__(self, frame, add):
+        self.t, self.z = (frame["s"] + add).tolist(), frame["z"].tolist()
+        t, z = self.t, self.z
+        runs, i = [], 0                                  # buzzes
+        while i < len(t) - 1:
+            j = i
+            while j < len(t) - 1 and t[j + 1] - t[j] < .1:
+                j += 1
+            if j - i >= 10:
+                if runs and t[i] - runs[-1][1] <= 1:
+                    runs[-1][1] = t[j]
+                else:
+                    runs.append([t[i], t[j]])
+            i = max(j, i + 1)
+        self.buzz = runs
+        self.hunts, first = [], 0
+        for k in range(1, len(t) + 1):
+            if k == len(t) or t[k] - t[k - 1] >= 480:
+                if t[k - 1] - t[first] >= 600 and np.median(z[first:k]) >= 200:
+                    self.hunts.append((t[first], t[k - 1]))
+                first = k
+        self.mid = float(np.median([d for d in z if d >= 200]))
+        self.minutes = None
+
+    def depth(self, when):
+        i = min(max(bisect.bisect_left(self.t, when), 1), len(self.t) - 1)
+        a, b = self.t[i - 1], self.t[i]
+        if min(abs(when - a), abs(b - when)) > 10:
+            return None
+        if when <= a or when >= b:
+            return self.z[i - 1] if when <= a else self.z[i]
+        return self.z[i - 1] + (self.z[i] - self.z[i - 1]) * (when - a) / (b - a)
+
+    def hunt(self, when, baseline=True):
+        if baseline and self.minutes is not None:
+            m, good = self.minutes
+            j = bisect.bisect_right(m, when) - 1
+            if j < 0 or not good[j] or when - m[j] >= 60:
+                return None
+        return next((h for h in self.hunts if h[0] <= when <= h[1]), None)
+
+    def row(self, when):
+        now, old, half, h = self.depth(when), self.depth(when - 60), self.depth(when - 20), self.hunt(when)
+        if None in (now, old, half, h) or when <= h[0]:
+            return None
+        d, age = (now - self.mid) / 100, np.log((when - h[0]) / 60)
+        return [1, now - old, now - half, d, d * d, age, age * age]
+
+    def fit(self):
+        X, y = [], []
+        for a, b in self.hunts:
+            for when in np.arange(a + 60, b - 60, 5):
+                r, now, then = self.row(when), self.depth(when), self.depth(when + 60)
+                if r and then is not None and now >= 200:
+                    X.append(r)
+                    y.append(then - now)
+        X, y = np.array(X), np.array(y)
+        self.w = np.linalg.solve(X.T @ X, X.T @ y)
+
+
+def scores(a, b):
+    long, out = float(np.median([y - x for x, y in a.buzz])), []
+    for when in np.arange(max(a.t[0], b.t[0]) + 70, min(a.t[-1], b.t[-1]) - 130, 5):
+        h, there, now, then = b.hunt(when), a.depth(when - 5), b.depth(when), b.depth(when + 60)
+        if h is None or a.hunt(when - 5) is None or None in (there, now, then) or b.hunt(when + 60) != h or when - h[0] < 60:
+            continue
+        r = b.row(when)
+        if r is None or there < 200 or now < 200 or abs(there - now) < 30:
+            continue
+        s = np.sign(there - now) * (then - now - np.dot(r, b.w))
+        e = when - 5 - long - 60
+        r, x, y, there = b.row(e), b.depth(e), b.depth(e + 60), a.depth(e + 60)
+        early = np.nan if r is None or None in (x, y, there) else np.sign(there - x) * (y - x - np.dot(r, b.w))
+        out.append((when, s, early))
+    out = np.array(out)
+    at = []
+    for _, end in a.buzz:
+        i = np.searchsorted(out[:, 0], end + 5)
+        if i < len(out) and out[i, 0] - end - 5 < 5:
+            at.append(i)
+    return out[:, 1], out[:, 2], np.array(at)
+
+
+def main():
+    folder = Path(sys.argv[1])
+    d = pd.read_csv(folder / "clall.txt", sep=" ", skiprows=1, names=["n", "s", "tag", "z"])
+    tags = {k: Tag(d[d.tag == k].sort_values("s"), v) for k, v in ADD.items()}
+    new = rdata.read_rda(folder / "Supplementary_data.Rdata")
+    good, new = np.asarray(new["fitBool_baseline"], bool), new["mtab"]
+    for k in ("sw19_241a", "sw19_241b"):
+        i = (new["ind"].astype(str) == k).to_numpy()
+        tags[k].minutes = new["datetime"].to_numpy(float)[i].tolist(), good[i].tolist()
+    for t in tags.values():
+        t.fit()
+    sets = [scores(tags[a], tags[b]) for a in ADD for b in ADD if a != b and a[:8] == b[:8]]
+    rng = random.Random(7)
+
+    def mean(steps):
+        s = np.concatenate([x[(at + k) % len(x)] for (x, _, at), k in zip(sets, steps)])
+        e = np.concatenate([y[(at + k) % len(y)] for (_, y, at), k in zip(sets, steps)])
+        return s.mean(), np.nanmean(e)
+
+    seen = np.array(mean([0] * len(sets)))
+    luck = np.array([mean([rng.randrange(24, len(x) - 24) for x, _, _ in sets]) for _ in range(4999)])
+    gap = seen[0] - seen[1], luck[:, 0] - luck[:, 1]
+    print(f"{sum(len(x) for x, _, _ in sets)} moments, {sum(len(at) for _, _, at in sets)} buzzes")
+    print(f"raw score {seen[0]:+.4f} m, by chance {luck[:, 0].mean():+.4f}, difference {seen[0] - luck[:, 0].mean():+.2f}, p {(1 + (luck[:, 0] >= seen[0]).sum()) / 5000:.4f}")
+    print(f"minute before {seen[1] - luck[:, 1].mean():+.2f} m, p {(1 + (luck[:, 1] >= seen[1]).sum()) / 5000:.4f}; after beyond before p {(1 + (gap[1] >= gap[0]).sum()) / 5000:.4f}")
+
+
+main()

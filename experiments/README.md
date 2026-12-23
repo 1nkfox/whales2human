@@ -41688,6 +41688,22 @@ The scorer checks all three SHA-256 values. Python 3.12, numpy 2.2.6, rdata 0.11
 
 Each takes under a minute. Expect 46 hunts, +0.33, p .1944 and `not supported`. The recount gives +0.3305.
 
+## Towards a buzz
+
+[Result](../theories/failed/towards-buzz.md) · [Plan](towards-buzz/plan.md) · [Expected output](towards-buzz/output.txt).
+Needs the same three files in `$D` as [Stay for food](#stay-for-food). The scorer checks their SHA-256, also listed in [inputs.sha256](towards-buzz/inputs.sha256).
+Python 3.13, numpy 2.5.5, pandas 3.1.2 (recount only), rdata 1.1.0. No manual steps. No script prints a click time.
+
+```sh
+"$P" -I experiments/towards-buzz/towards_buzz.py "$D" --plan
+"$P" -I experiments/towards-buzz/towards_buzz.py "$D"
+"$P" -I experiments/towards-buzz/towards_buzz.py "$D" --checks
+"$P" -I experiments/towards-buzz/recount.py "$D"
+"$P" -I experiments/towards-buzz/after.py "$D"
+```
+
+Each takes about a minute or less. Expect 823 buzzes, +1.26 m and p .1176. The recount gives +1.26 m and p .1240.
+
 ## Feed and stay
 
 [Result](../theories/failed/feed-and-stay.md) · [Plan](feed-and-stay/plan.md) · [Expected output](feed-and-stay/output.txt).
