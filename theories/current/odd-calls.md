@@ -1,10 +1,10 @@
-# T-PENDING · Does an unfamiliar call come back the same day?
+# T-2113 · Does an unfamiliar call come back the same day?
 
 **More often than slips would, but by the planned rule undecided.** Of 2,437 Pacific calls unlike anything heard on other days, 19.2% have a twin on their own day. If they were slips of the usual calls of that day, about 10.0% would. The excess is **9.2 points and the plan asked for 10**. Under other ways of splitting the dates it is above 10 in 10 of 20.
 
 So roughly one unfamiliar call in ten is repeated beyond what slips give. Most have no twin, and nothing here tells whether those are slips, marking errors or rare calls.
 
-2026-12-23 · exploratory, reused tables · @makifag with Claude Opus 5.6 · [#PENDING](https://github.com/DenisSergeevitch/whales2human/pull/PENDING) · [Plan before scoring](../../experiments/odd-calls-plan.md) · [Replay](../../experiments/README.md#odd-calls) · [S02](../../SOURCES.md#s02-pacific-codas), [S01](../../SOURCES.md#s01-dominica-dialogues)
+2026-12-23 · exploratory, reused tables · @makifag with Claude Opus 5.6 · [#2113](https://github.com/DenisSergeevitch/whales2human/pull/2113) · [Plan before scoring](../../experiments/odd-calls-plan.md) · [Replay](../../experiments/README.md#odd-calls) · [S02](../../SOURCES.md#s02-pacific-codas), [S01](../../SOURCES.md#s01-dominica-dialogues)
 
 ## Why ask
 
