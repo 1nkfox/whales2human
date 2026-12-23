@@ -27,6 +27,6 @@ Each difference is `(B lag start − B lead start) at the A-start anchor − the
 
 ## Limits and next test
 
-The four pair grids differ by seconds, so B lead is the last complete B interval ending by A's minute start, and B lag is the first complete B interval starting after A's minute ends. Minute labels do not bound arrival or within-minute order. `BUZZ_pres` records start presence, not buzz duration, an ongoing buzz, or whether B heard A. The very small matched sample also makes the estimate underpowered even before considering repeated individuals and shared prey or dive phase.
+The four pair grids differ by seconds, so B lead is the last complete B interval ending by A's minute start, and B lag is the first complete B interval starting after A's minute ends. Minute labels do not bound arrival or within-minute order. `BUZZ_pres` records start presence, not buzz duration, an ongoing buzz, or whether B heard A. As frozen, eligibility also requires the donor's following minute to be covered, so availability after the cue may select which anchors enter; no sensitivity is claimed. The very small matched sample also makes the estimate underpowered even before considering repeated individuals and shared prey or dive phase.
 
 No discovery or progress-bar check changes. The result is **hold** because the narrow test is unresolved by insufficient matched support. A next test needs more distinct paired deployments with full start annotations and synchronized, bounded arrival times; do not treat minutes or opposite directions as independent animals.
