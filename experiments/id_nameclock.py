@@ -100,3 +100,45 @@ for v in views:
     sub = [r for r,*_ in cases if r['view']==v and r['keep']]
     print(v,len(sub),len(set(r['day'] for r in sub)),min(r['distinct'] for r in sub),
           min(r['accepted']/r['tried'] for r in sub))
+
+
+def flags(info,times,blockers,shifts):
+    shifts = np.vstack(([0,0],shifts))
+    positions = np.column_stack([shifts[:,0,None]+times[0],shifts[:,1,None]+times[1],
+                                 np.broadcast_to(blockers,(len(shifts),len(blockers)))])
+    assert np.min(np.diff(np.sort(positions,axis=1),axis=1))>441
+    assert positions.min()>=0 and positions.max()<info['samples']
+    labels = np.repeat([1,2,0],[len(times[0]),len(times[1]),len(blockers)])
+    seq = labels[np.argsort(positions,axis=1)]
+    w = np.lib.stride_tricks.sliding_window_view(seq,4,axis=1)
+    first,second,third,last = np.moveaxis(w,2,0)
+    usable = (first+second==3)
+    alt = (usable & (first==third) & (second==last)).any(axis=1)
+    nested = (usable & (first==last) & (second==third)).any(axis=1)
+    return np.column_stack([alt,nested]).astype(int)
+
+
+def summary():
+    matched = {r['component'] for r,*_ in cases if r['view']=='matched' and r['keep']}
+    for view in (*views,'clean_subset'):
+        sub = [r for r,*_ in cases if r['keep'] and
+               (r['view']==view or (view=='clean_subset' and r['view']=='clean' and r['component'] in matched))]
+        if len(sub)<4 or len({r['day'] for r in sub})<2:
+            continue
+        scopes = [('total','',sub)]
+        for field in ('day','names'):
+            for value in sorted({r[field] for r in sub}):
+                scopes.append((field,value,[r for r in sub if r[field]==value]))
+                if field=='day':
+                    scopes.append(('omit',value,[r for r in sub if r[field]!=value]))
+        scopes += [('component',r['component'],[r]) for r in sub]
+        for scope,v,part in scopes:
+            scores = sum(results[r['view'],r['component']] for r in part)
+            diff = scores[:,0]-scores[:,1]
+            yield dict(view=view,scope=scope,value=v,n=len(part),alternating=scores[0,0],nested=scores[0,1],
+                       diff=diff[0],expected_alt=scores[1:,0].mean(),expected_nested=scores[1:,1].mean(),
+                       expected_diff=diff[1:].mean(),at_least=(diff[1:]>=diff[0]).mean())
+
+
+results = {(r['view'],r['component']):flags(r,t,b,s) for r,t,b,s in cases if r['keep']}
+write('summary',list(summary()))
