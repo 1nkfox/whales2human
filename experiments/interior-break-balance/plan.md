@@ -28,7 +28,7 @@ The shared direction passes in a panel if both basins meet support, both lower l
 
 Planned replay and independent verification, Python 3.11+ from the repository root, using local copies of the two cited releases:
 
-\`\`\`sh
+```sh
 python -I -X utf8 experiments/interior-break-balance/run.py "<Pacific CSV>" "<Mediterranean CSV>"
 python -I -X utf8 experiments/interior-break-balance/check.py "<Pacific CSV>" "<Mediterranean CSV>"
-\`\`\`
+```
