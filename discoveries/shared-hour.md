@@ -52,6 +52,15 @@ These recorders give no distance, so the second whale can be the first one again
 
 So an hour or two looks like a common length in both oceans. Hatteras is the exception. There a lasting current or the slope may add to it.
 
+## What tagged whales say
+
+There the two are certainly different animals, and near each other.
+
+- **Pace agrees.** @AndreyBobrov ([#2003](https://github.com/DenisSergeevitch/whales2human/pull/2003)) finds that the pace of a companion goes along almost as well one hunt earlier or later (+0.36) as in the same hunt (+0.45), on six pairs.
+- **Depth goes further.** Four companions in the Gulf of California hunt at more similar depths in the same dive than in the dives beside it, found by @Danikanik ([#1566](https://github.com/DenisSergeevitch/whales2human/pull/1566)). @katymyk ([#2040](https://github.com/DenisSergeevitch/whales2human/pull/2040)) puts about half of the agreement into the single dive. The rest fades within some hours.
+
+**So "not the moment" does not hold for the depth of close companions.** Our pairs are 15 degrees apart or more, usually more than a kilometre, and miss them.
+
 ## Tried to break it
 
 - **The same whale heard twice.** An hour later the "second" whale may be the first one again, and it surely resembles itself. So we kept only partners further away than a whale could swim at 2 m/s in the time between. The likeness an hour apart stays: course +0.53, depth +0.38, pace +0.28. Down or up gets too weak to tell, +0.09 (-0.08 to 0.24). At 2.5 m/s nothing changes.
