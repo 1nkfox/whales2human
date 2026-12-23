@@ -81,6 +81,17 @@ Expect [the season counts](gulf-codas-minutes.csv), [the hours](gulf-codas-hours
 | [gulf-codas-second.csv](gulf-codas-second.csv) | the 740 cards of the second look | what it shows, call, and how many of its two judges said yes |
 | [gulf-codas-7july.csv](gulf-codas-7july.csv) | the development day | as the table |
 
+## T-1905 · Can an intervening direction help predict the rhythm of a returning direction off Hawaii?
+
+[Result and input versions](../theories/current/island-returns.md) · [Plan](island-returns/plan.md) · [Analysis](island-returns/run.py) · [Check](island-returns/check.py)
+
+Only six returns on three dates qualified against 30 required on four. One survived both delay shifts, while leaving echoes in gave seven returns. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/island-returns/run.py experiments/near-join-calls.csv
+python3 -I experiments/island-returns/check.py experiments/near-join-calls.csv
+```
+
 ## Dive floor
 
 [T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).
@@ -8858,6 +8869,21 @@ with exact fractions and checked all 164 rotations. A direct-form
 filter with explicit sample windows matched the odd and even counts
 on 225 at 0 and 20 s and all 56 pairs of raw and filtered peaks.
 No manual selection or audio export.
+
+## Delayed matches to echo intervals
+
+[T-1907](../theories/failed/echo-recurrence.md) · [First plan](echo-recurrence-plan.md) · [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-foraging-clicks-and-potential-prey-traces)
+
+Save sw17_196a_data.mat and sw17_196a_echo.mat from
+[Dryad v1 on Zenodo](https://zenodo.org/records/3981161) together outside the
+checkout in DATA. Use Python 3.11 or later with NumPy and SciPy.
+The program verifies both SHA-256 values in sonar-prefix/inputs.sha256.
+
+```sh
+python3 -I experiments/echo_recurrence.py DATA
+```
+
+At 30 to 120 s the raw discrepancy was 0.47068 s against 0.47139 s rotated on 417 scenes.
 
 ## Azores turns
 
@@ -34749,6 +34775,21 @@ grep '^equal main' "$D/main.log"
 ```
 
 Expect empty diff and `equal main 0.17993205 0.17942589 0.17571120 0.17933212`. Omit --all for summaries or use --cases for primary cases. Track and exclusion lines in the first program show grid coverage and the first reason for dropping a boundary. Counts give mode, group, N, marked, A side, B side, neither and min/max lead in seconds. Case gives mode, group, B tag and boundary row, A tag and boundary row, lead in tenths of seconds, first side, cue and older flags, then four probabilities. These rows are the original table index values. The cue belongs to the minute ending at A's boundary. Probabilities and Brier errors use updated, shared, B history and older order. Equal weights the four experiments equally. Omit gives the three rival errors minus updated after dropping that group.
+
+## New echo traces and click timing
+
+[T-1906](../theories/failed/echo-onset.md) · [First plan](echo-onset-plan.md) · [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-foraging-clicks-and-potential-prey-traces)
+
+Save sw17_196a_data.mat and sw17_196a_echo.mat from
+[Dryad v1 on Zenodo](https://zenodo.org/records/3981161) together outside the
+checkout in DATA. Use Python 3.11 or later with NumPy and SciPy.
+The program verifies both SHA-256 values in sonar-prefix/inputs.sha256.
+
+```sh
+python3 -I experiments/echo_onset.py DATA
+```
+
+On 3,151 common events the change was -3.36 ms against continuing traces and -0.40 ms against equal visible counts.
 
 ## Echo delay and click pace
 
