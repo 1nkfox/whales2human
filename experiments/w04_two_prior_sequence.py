@@ -7,10 +7,10 @@ from dataclasses import dataclass
 from decimal import Decimal
 from hashlib import sha256
 from itertools import accumulate
-from math import ceil, log, pstdev
+from math import ceil, log
 from pathlib import Path
 from random import Random
-from statistics import mean as avg
+from statistics import mean as avg, pstdev
 
 
 SHA = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
