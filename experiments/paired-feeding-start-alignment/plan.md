@@ -63,7 +63,7 @@ independent animals. No p-value or biological replication claim.
 Do not assume sub-minute clocks are aligned. Recalculate all counts with B's
 intervals shifted by −30, 0, and +30 s relative to A; the sign/rank stability
 is a clock sensitivity, not a fitted correction. The 2019 minute-grid offset
-check in [slot 02](../../02/wt/experiments/buzz-lead-lag/decisions.md) reports
+check in [the paired-clock decision note](https://github.com/SeiOkami/whales2human/blob/84e6dac822cdf073624c2d8eb36655938741c19b/experiments/buzz-lead-lag/decisions.md) reports
 pair offsets from −6.2 to +25.0 s; these do not justify selecting an offset
 from outcomes. Report if any pair/gap/shift setting has no eligible controls.
 
