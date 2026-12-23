@@ -45,12 +45,13 @@ The same photographs give what tag data here lacked: a second clock. When the we
 | 19 March 2015 | 078a, 078b, 078c | 3 of 12 | 078b +251 to +252 s, 078c +195 s |
 | 26 March 2015 | 085a | 2 of 3 | +196 to +197 s |
 | 31 March 2015 | 090a, 090b | 6 of 6 | +159 to +166 s, 090b an hour less |
-| **1 April 2015** | 091a, 091b | 5 of 7 | **an hour less,** −3,451 to −3,450 s |
+| **1 April 2015** | 091a, 091b | 7 of 7 | **an hour less,** −3,440 to −3,436 s |
 | **7 April 2015** | 097a | 5 of 6 | **an hour less,** −3,436 to −3,434 s |
 | **10 April 2015** | 100a, 100b | 9 of 9 | **an hour less,** −3,436 to −3,431 s |
 
 - **The hour is an error of the tag log.** On 7 and 10 April the first whales were photographed at 5:51 and 5:52, with the sun 2 degrees below the horizon. If the camera were an hour fast, that would have been in full night, 16 degrees below. So add an hour to `TagOnTime` of 091a, 091b, 097a, 100a and 100b before using the time of day. For 078a and 090b the hour was known ([#345](https://github.com/DenisSergeevitch/whales2human/pull/345), [#979](https://github.com/DenisSergeevitch/whales2human/pull/979)).
 - **Three pairs whose clocks no shared sound could confirm** now have a check: 106a and b agree within 2 s, 100a and b within 5 s, 114a and b within 2 s from one dive each. [T-1363](dive-in-step.md) uses all three, and [#2003](https://github.com/DenisSergeevitch/whales2human/pull/2003) the last.
+- **1 April was corrected** after [a check by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/2023#issuecomment-7986429467). The depth record of 091a leaves out 11.23 s after 6,432 s ([T-429](../failed/next-click.md)). With them added, all seven dives fit and not five. The one of 091b lies about 5 s from the rest, at the edge of the rule.
 - `TagOnTime` of 078b is about a minute off against its own day, as shared sounds had shown (T-1229).
 
 ## A listener test that we did not run

@@ -13,6 +13,8 @@ YEAR = {"106": 2014, "114": 2014, "119": 2014, "061": 2015, "078": 2015, "085": 
 # seconds between the starts of two tags of one day, from sounds that both recorded (T-1229). Elsewhere TagOnTime stands alone.
 SOUND = [("sw119a", "sw119b", 1870.17), ("sw078a", "sw078b", 1224.22), ("sw078a", "sw078c", 2466.84), ("sw090a", "sw090b", 1449.72), ("sw091a", "sw091b", 2011.47)]
 NEAR = 5
+# the depth record of this tag leaves out some seconds (T-429): from this second on, add so many. Put in after a comment by @abarsegov on #2023
+LOST = {"sw091a": (6432, 11.23)}
 
 
 def starts(folder, tag):
@@ -22,7 +24,7 @@ def starts(folder, tag):
     while len(deep):
         up = np.flatnonzero(p[:deep[0]] < 10)
         if len(up):
-            out.append(up[-1] / fs)
+            s = up[-1] / fs; after, more = LOST.get(tag, (np.inf, 0)); out.append(s + more * (s > after))
         back = np.flatnonzero(p[deep[0]:] < 10)
         if not len(back):
             break
