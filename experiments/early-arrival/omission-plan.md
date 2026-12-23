@@ -210,3 +210,16 @@ using both ends of the logit interval and the possible symmetric extremum for
 q−p. If any bound straddles zero report that role combination as unresolved.
 This diagnostic addresses shrinkage only. No information from it goes into the
 blinded listener folders. The roles may not be identifiable by listening.
+
+### Narrower intervals after 9d1e541fd
+
+The continuous outer check left ABA unresolved. Preserve that first result. For
+this role pattern only, split each additional A shift at every threshold
+t−.8−A1, t−.02−A1 and t−.02−A3 inside [−.02,.02], retaining both endpoints.
+The three predicates are right-continuous in the offset. Use the left point on
+each piece and the rightmost singleton. Split the single remaining B interval into
+closed equal halves when the bound still spans zero, at most 12 levels deep.
+Intervals share endpoints, so no boundary value is lost. Reuse fixed tick
+contributions outside the 16 s history and .2 s outcome range of every addition.
+Independently compare with all discrete choices and a grid of intermediate shifts.
+If unresolved, keep that status. Do not use this subdivision to select a new cue.
