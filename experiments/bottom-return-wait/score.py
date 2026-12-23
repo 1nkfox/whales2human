@@ -157,7 +157,7 @@ def collect(root):
     chronology, rows = [], []
     for number, (whale, dive, echo) in enumerate(read_archive(root), 1):
         if (whale["dive_no"].item() != number or echo["dive_no"].item() != number
-                or whale["dive_oldno"].item() != echo["dive_oldno"].item()
+                or not np.array_equal(whale["dive_oldno"], echo["dive_oldno"])
                 or dive["name"].item() != "sw17_196a"):
             raise ValueError(f"Check linkage for dive {number}")
         count = counts[number] = Counter()
