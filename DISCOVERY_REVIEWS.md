@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2018](https://github.com/DenisSergeevitch/whales2human/pull/2018) by @SeiOkami. No discovery changed and the progress bar is unchanged. The [within-coda profile test](theories/current/coda-profile-transfer.md) passes its frozen descriptive comparison in reused S02: exact-form donors predict slope better than count-only and zero. Retrospective `coda_type` labels may encode the same timing, so the result is not independent evidence or biological replication.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -125,6 +123,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-22 · @Nafarion · [#1723](https://github.com/DenisSergeevitch/whales2human/pull/1723). No discovery changed. [Pace triangles](theories/failed/pace-triangles.md) failed across dates. Two context checks were too sparse.*
 
 *Reviewed 2026-12-22 in [#1784](https://github.com/DenisSergeevitch/whales2human/pull/1784). No discovery changed and the progress bar is unchanged. [Which way sleeping whales face](theories/failed/sleepers-face.md): neither the companion nor the compass is shown.*
+
+*Reviewed 2026-12-23 in [#2018](https://github.com/DenisSergeevitch/whales2human/pull/2018) by @SeiOkami. No discovery changed and the progress bar is unchanged. The [within-coda profile test](theories/current/coda-profile-transfer.md) passes its frozen descriptive comparison in reused S02: exact-form donors predict slope better than count-only and zero. Retrospective `coda_type` labels may encode the same timing, so the result is not independent evidence or biological replication.*
 
 2026-12-23 · @weals-theater · [#1886](https://github.com/DenisSergeevitch/whales2human/pull/1886) · No discovery changed. [Sorting by catalogue key reduced 1,215 role changes to 104](theories/current/switch-keys.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
