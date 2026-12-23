@@ -33,7 +33,10 @@ CLEAR, EACH, NO_SHOTS = 0.65, 0.40, 0.60  # how alike the cycles must be: the mi
 RISE = 3.0  # dB within 0.3 s: a shot starts sharply, swell does not
 LEAK = 0.5  # dB: above this the shot itself is heard in the click band
 CLICK = (0.35, 2.2)  # s between clicks of a hunting whale
-MIN_CLICKS = 25
+MIN_CLICKS, MAX_PEAKS = 25, 400
+EDGE = (1.0, 0.5)  # s left out at the beginning and the end of a recording
+WORTH = 1.5  # a chain must be worth this many times the best one in scrambled peaks
+DEEP = 8.0  # dB by which clicks must be stronger in the click band than between 25 and 45 kHz
 WRONG = np.array([0.71, 0.77, 0.83, 0.87, 1.15, 1.21, 1.29, 1.37])  # wrong shot intervals, for comparison
 BINS = 8  # parts of the shot cycle
 SMALL_DELAY, SMALL_PAUSE = 0.020, 0.10  # smallest reactions of interest: s, and share of shots
@@ -48,7 +51,7 @@ SEED = 20261223
 
 
 def bands(x, rate):
-    """Level over time in the shot band (every 20 ms), the click band and the dolphin band (every 0.25 ms)."""
+    """Level over time in the shot band (every 20 ms), the click band and the dolphin band (every 0.25 ms), without the edges."""
     n = len(x)
     spec = fft.rfft(np.asarray(x, np.float32) - np.float32(np.mean(x)))
     out = []
@@ -64,7 +67,9 @@ def bands(x, rate):
         tick = n / rate / size
         k = max(1, round(step / tick))
         m = size // k * k
-        out.append(((np.arange(m // k) * k + (k - 1) / 2) * tick, np.sqrt(np.mean(env[:m].reshape(-1, k) ** 2, axis=1))))
+        t, level = (np.arange(m // k) * k + (k - 1) / 2) * tick, np.sqrt(np.mean(env[:m].reshape(-1, k) ** 2, axis=1))
+        w = slice(*np.searchsorted(t, (EDGE[0], n / rate - EDGE[1])))
+        out.append((t[w], level[w]))
     return out
 
 
@@ -72,7 +77,7 @@ def shots(t, env):
     """Regular pulses: their times up to one offset, their interval, how alike the cycles are (middle, least), their rise."""
     none = np.array([]), 0.0, 0.0, 0.0, 0.0
     step = t[1] - t[0]
-    y = np.convolve(np.log(env + 1e-12), np.ones(5) / 5, "same")
+    y = np.convolve(np.pad(np.log(env + 1e-12), 2, "edge"), np.ones(5) / 5, "valid")
     y = np.clip(y - np.median(y), -1, 3)
     y -= y.mean()
     n = len(y)
@@ -101,12 +106,16 @@ def shots(t, env):
     times, alike = [], []
     for c in range(int(n / p) + 1):
         at = [round(start + c * p + g) for g in range(-20, 21)]
-        at = [a for a in at if 0 <= a and a + k <= n]
+        at = [a for a in at if 0 <= a and a + k // 2 <= n]
         if at:
-            r = [np.corrcoef(shape, y[a : a + k])[0, 1] for a in at]
-            times.append(t[0] + at[int(np.argmax(r))] * step)
-            alike.append(max(r))
-    if len(times) < 3:
+            r = [np.corrcoef(shape[: n - a], y[a : a + k])[0, 1] for a in at]
+            best = int(np.argmax(r))
+            whole = at[best] + k <= n
+            if whole:
+                alike.append(r[best])
+            if whole or r[best] >= EACH:  # the last cycle may be cut off by the end, if half of it is there and alike
+                times.append(t[0] + at[best] * step)
+    if len(alike) < 3:
         return none
     return np.array(times), p * step, float(np.median(alike)), float(min(alike)), rise
 
@@ -150,8 +159,8 @@ def clicks(t, env):
     """Peaks in the click band: time, and height over the background in dB."""
     q, _ = height(t, env)
     i, _ = signal.find_peaks(q, height=7.0, distance=round(0.03 / (t[1] - t[0])))
-    if len(i) > 700:
-        i = np.sort(i[np.argsort(q[i])[-700:]])
+    if len(i) > MAX_PEAKS:
+        i = np.sort(i[np.argsort(q[i])[-MAX_PEAKS:]])
     return t[i], q[i]
 
 
@@ -255,7 +264,7 @@ def good_train(tc):
 
 
 def find_whale(t, q, seed):
-    """The best chain, if it is a good train and worth more than any found after all peaks were moved by up to 0.5 s, five times."""
+    """The best chain, if it is a good train and worth 1.5 times the best one found after all peaks were moved by up to 0.5 s, five times."""
     k, worth = train(t, q)
     if not good_train(t[k]):
         return None
@@ -263,7 +272,7 @@ def find_whale(t, q, seed):
     for _ in range(5):
         u = t + rng.uniform(-0.5, 0.5, len(t))
         o = np.argsort(u)
-        if train(u[o], q[o])[1] >= worth:
+        if WORTH * train(u[o], q[o])[1] >= worth:
             return None
     return t[k], q[k]
 
@@ -303,11 +312,14 @@ def measure(x, rate, scale=1.0, seed=0):
     if whale:
         tc, q = whale
         rec["tc"], rec["q"] = [round(float(v), 4) for v in tc], [round(float(v), 1) for v in q]
-        if high is not None:
-            h, _ = height(*high)
-            w = round(0.004 / (high[0][1] - high[0][0]))
-            at = np.searchsorted(high[0], tc)
-            rec["high"] = round(float(np.median([h[max(0, i - w) : i + w + 1].max() for i in at])), 1)
+        if high is not None:  # how much stronger the clicks are in the click band than between 25 and 45 kHz
+            above = []
+            for t, env in (mid, high):
+                h, floor = height(t, env)
+                w = round(0.004 / (t[1] - t[0]))
+                top = [h[max(0, i - w) : i + w + 1].max() for i in np.searchsorted(t, tc)]
+                above.append(20 * np.log10(floor[np.searchsorted(t, tc)]) + 10 * np.log10(np.maximum(10 ** (np.array(top) / 10) - 1, 1e-3)))
+            rec["deep"] = round(float(np.median(above[0] - above[1])), 1)
     return rec, mid
 
 
@@ -316,7 +328,7 @@ def has_shots(r):
 
 
 def is_whale(r):
-    return "tc" in r and np.median(r["q"]) > r.get("high", -99)
+    return "tc" in r and r.get("deep", 99) >= DEEP
 
 
 # ---------------------------------------------------------------- the recordings
@@ -368,31 +380,32 @@ def whale_days(station):
 
 
 def choose(part):
-    """The first 250 kHz recording of every hour, in the survey seasons, on days with sperm whales."""
+    """All 250 kHz recordings in the survey seasons, on days with sperm whales. The first of every hour is marked for the second count."""
     out = []
     for station in STATIONS[part]:
         days = whale_days(station)
         for folder in listing(f"jasco/audio/jasco-esrf/{station}/", True):
             if ".9.250000." not in folder:
                 continue
-            hours = {}
+            hours, names = set(), []
             for name in sorted(listing(folder + "audio/")):
                 m = re.search(r"\.(\d{4})(\d\d)(\d\d)T(\d\d)\d{4}Z\.flac$", name)
                 if m:
                     day = "-".join(m.groups()[:3])
                     if day in days and any(a <= day <= b for a, b in SEASONS):
-                        hours.setdefault(day + m[4], name)
+                        names.append((day, name, day + m[4] not in hours))
+                        hours.add(day + m[4])
             info = [n for n in listing(folder + "docs/") if n.endswith("deploymentInfo.csv")]
             unit = re.search(r"amar\d+\.9\.250000[^/]*", folder)[0].upper()
             row = next(r for r in csv.reader(io.StringIO(fetch(info[0]).decode("utf-8-sig"))) if len(r) > 23 and r[1].upper() == unit)
             volts, sensitivity = float(row[21]), float(row[22])  # per bit, and dB re 1 V per micropascal
             scale = 32768 * volts / 10 ** (sensitivity / 20)  # full scale of the file in micropascal
-            out += [(station, k[:10], n, scale) for k, n in sorted(hours.items())]
+            out += [(station, day, name, scale, first) for day, name, first in names]
     return out
 
 
 def work(job):
-    station, day, name, scale, keep = job
+    station, day, name, scale, first, keep = job
     import soundfile
 
     x, rate = soundfile.read(io.BytesIO(fetch(name)), dtype="float32")
@@ -400,9 +413,9 @@ def work(job):
         return None
     file = name.split("/")[-1]
     rec, mid = measure(x, rate, scale, zlib.crc32(file.encode()))
-    rec.update(station=station, day=day, file=file)
+    rec.update(station=station, day=day, file=file, first=first)
     if keep and has_shots(rec) and "tc" not in rec:  # real shots without a whale: a stage for deaf whales
-        np.savez_compressed(keep / (rec["file"][:-5] + ".npz"), env=(mid[1] / np.median(mid[1])).astype(np.float16), step=mid[0][1] - mid[0][0])
+        np.savez_compressed(keep / (rec["file"][:-5] + ".npz"), env=(mid[1] / np.median(mid[1])).astype(np.float16), t=(mid[0][0], mid[0][1] - mid[0][0]))
     return rec
 
 
@@ -450,8 +463,8 @@ def deaf(job):
     """One whale that heard no shots, laid into real shot sound: as it was, with a small delay, with a few pauses."""
     stage, r, d, seed = job
     z = np.load(stage)
-    env, step = z["env"].astype(float), float(z["step"])
-    t = (np.arange(len(env)) + 0.5) * step
+    env = z["env"].astype(float)
+    t = z["t"][0] + np.arange(len(env)) * z["t"][1]
     times, period = np.array(r["shots"]), r["period"]
     out = []
     for delay, pause in ((0, 0), (SMALL_DELAY, 0), (0, SMALL_PAUSE)):
@@ -636,7 +649,7 @@ def self_test(studies, files, workers):
         assert has_shots(with_shots) and abs(with_shots["period"] / period - 1) < 0.02, with_shots["clear"]
         assert not has_shots(without) and without["clear"] < NO_SHOTS, without["clear"]
         for r in (with_shots, without):
-            found = np.mean([np.min(np.abs(np.array(r["tc"]) - c)) < 0.004 for c in tc])
+            found = np.mean([np.min(np.abs(np.array(r["tc"]) - c)) < 0.004 for c in tc if EDGE[0] < c < 63])
             assert is_whale(r) and found > 0.8 and r["leak"] < LEAK, (found, r["leak"])
     # a train of the right clicks survives being laid into other sound, and a missed click is not a pause
     env = np.abs(rng.normal(size=262144)) + 0.5
@@ -646,7 +659,7 @@ def self_test(studies, files, workers):
     assert np.mean([np.min(np.abs(found - c)) < 0.003 for c in tc]) > 0.9
     # peaks at random are no whale, nor is a machine
     jumbles = [find_whale(np.sort(rng.uniform(0, 64, n)), rng.uniform(8, 20, n), k) for k, n in enumerate((60, 120, 200, 300, 400, 500) * 5)]
-    assert sum(j is not None for j in jumbles) <= 6, sum(j is not None for j in jumbles)
+    assert not any(jumbles), sum(j is not None for j in jumbles)
     assert find_whale(np.arange(0, 64, 1.016), np.full(63, 20.0), 0) is None
     steady = np.arange(0, 60, 0.8) + rng.normal(0, 0.01, 75)
     assert len(beat(np.delete(steady, [20, 40]))[2]) == 0 and len(beat(np.delete(steady, [20, 21, 22]))[2]) == 1

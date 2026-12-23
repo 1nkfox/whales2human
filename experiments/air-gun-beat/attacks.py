@@ -38,7 +38,7 @@ def recording(job):
     if kind == "stage":
         if a.find_whale(*a.clicks(T, env), seed):
             return None
-        np.savez_compressed(folder / f"{kind}-{seed}.npz", env=env.astype(np.float16), step=STEP)
+        np.savez_compressed(folder / f"{kind}-{seed}.npz", env=env.astype(np.float16), t=(STEP / 2, STEP))
         return r
     arrive = np.r_[guns[0] - 2 * period, guns[0] - period, guns] + rng.uniform(0, 8)
     here = kind == "real"
@@ -48,7 +48,7 @@ def recording(job):
     env = a.lay(env, T, tc, rng.normal(rng.uniform(9, 20), 2.5, len(tc)).clip(3, 30))
     whale = a.find_whale(*a.clicks(T, env), seed)
     if whale:
-        r.update(tc=list(whale[0]), q=list(whale[1]), high=0.0)
+        r.update(tc=list(whale[0]), q=list(whale[1]))
     return r
 
 
