@@ -1819,6 +1819,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @lebedevilya · [#1872](https://github.com/DenisSergeevitch/whales2human/pull/1872) | [T-1872 · Ledger audit index-table checks & live table fixes](tools/ledger-pilot.md) | No new data or external material. Tooling hardening and Markdown table repairs only. |
 | 2026-12-22 | @Danikanik · [#1929](https://github.com/DenisSergeevitch/whales2human/pull/1929) | [Shared turn](theories/current/shared-turn.md) | GPS of 26 whales of [S-GOC](#s-goc-gulf-of-california-depth-tags), hash in `tracks.py`. Context: Whitehead (2016), [Consensus movements by groups of sperm whales](https://doi.org/10.1111/mms.12338), abstract only. No tracks included. |
 | 2026-12-22 | @aklto with Claude Code (Opus 5.5) · [#1937](https://github.com/DenisSergeevitch/whales2human/pull/1937) | [W02 · Fast opening at every deep coda (exploratory)](theories/failed/w02-every-coda.md) | Reuse Assayag et al. and DSWP [S19A](#s19a-retagged-deployment) (SHA-256 `17b37605…9856`): Tag, TsTo, nClicks, ICI1–40, Focal, Date, TagOnTime for 21 tags. Reuse Jacobs et al. [S06](#s06-depth-and-posture) v2 `p`, `pitch`, `fs` of the same 21 prh files, hashes in [inputs.sha256](experiments/inputs.sha256) and [w02-later.sha256](experiments/w02-later.sha256). Release flags from [dive.py](experiments/dive.py). The post hoc review script (`experiments/caller_dive_review.py`) reads the same columns and files, and uses the 078a/b/c and 090a/b clock offsets already published by [T-1229](theories/current/companion-stop.md). Derived features, offsets, counts and log losses only; no source rows or traces included. No new data or external material. |
+| 2026-12-23 | @loglapa with Codex · [#1984](https://github.com/DenisSergeevitch/whales2human/pull/1984) | T-1984 · [Broken click matches](theories/current/paired-dive.md) | Reuse [T-1628](theories/current/one-body.md) inputs [S429C](#s429c-click-times-of-tagged-sperm-whales) marks, [S160W](#s160w-norway-2019-paired-tags) minute depths and [S164F](#s164f-double-deployments) Table 3.1 wearer assignments on 241a/b and 248a/b for disruption forecasts and same-body control. [S1984M](#s1984m-paired-dive-metadata) catalogue screen only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3713,6 +3714,15 @@ Credit @vezmenov for finding the figure, panel calibration and symbol
 screen. Independently implemented template extraction, depth sampling
 and paired forecasts. Public report, separate reuse terms unclear.
 No figure or digitized tracks included.
+
+## S1984M Paired dive metadata
+
+For the [T-1984 archive screen](experiments/paired-dive-archive.md), 23 December 2026, we checked DataCite and OpenAlex metadata and Figshare file lists only. The queries and returned identifiers are reproducible from the screen, subject to catalogue changes. No files redistributed.
+
+* Keith Mullin and NOAA SEFSC, [Gordon Gunter GU-01-04 cruise results](https://doi.org/10.25923/8n3f-nn77), 2001 cruise, 2024 record, CC0. Report classification only.
+* Sergi Pérez-Jorge et al., [Predictive model of sperm whale prey capture attempts from time-depth data](https://doi.org/10.6084/m9.figshare.c.6687990.v1), 2023, CC BY 4.0, Figshare article 23435097.
+* Pernille Tønnesen et al., [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.6084/m9.figshare.c.5069688.v1), 2020, CC BY 4.0, Figshare articles 12686919 and 12686916.
+* Existing credits and terms for [Johnson profiles](#two-profiles-on-a-date), [S300R](#s300r-receiver-search), [S23](#s23-norway-sonar-states), [S300A](#s300a-buzz-arrival-audit), [S-AZORES-ECHO](#s-azores-echo-foraging-clicks-and-potential-prey-traces) and [S300P](#s300p-paired-recording-search) apply.
 
 ## S164F Double deployments
 

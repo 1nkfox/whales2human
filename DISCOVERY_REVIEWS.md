@@ -3251,3 +3251,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
 *Reviewed 2026-12-22 in [#1929](https://github.com/DenisSergeevitch/whales2human/pull/1929). No discovery changed. [Shared turn](theories/current/shared-turn.md) finds that whales within 5 km of each other change course and speed in the same hour (agreement +0.70, p .0001), up to 10 km apart, and that the place explains little of it (+0.06). No signal is shown. No progress check moves.*
 
+
+*Reviewed 2026-12-23 in [#1984](https://github.com/DenisSergeevitch/whales2human/pull/1984). No discovery changed. [Broken click matches](theories/current/paired-dive.md) yielded no comparable pairs and no verified listener arrivals. No progress check moves.*
