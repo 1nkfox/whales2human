@@ -1,9 +1,9 @@
 """W02 held test for data holders: the frozen W02 rule, run privately on unreleased tags.
 
-Plan: experiments/w02-steward/plan.md, with amendments 1, 2 and 3. The rule is
+Plan: experiments/w02-steward/plan.md, with amendments 1 to 4. The rule is
 experiments/w02-later-plan.md as implemented by experiments/w02_later.py at the #876 merge
 (26405685). The selection and scoring functions below are copied from that file; the plan
-lists every difference (amendments 2 and 3).
+lists every difference (amendments 2 to 4).
 
     python3 -I w02_steward.py --inventory INPUT_DIR   # outcome-blind trip counts, run as often as needed
     python3 -I w02_steward.py --score INPUT_DIR       # once: aggregate counts and the verdict
@@ -51,6 +51,11 @@ LOOSE = "trips on tags lacking a common clock with another tag of their date tha
 # Plan amendment 3, a warning only: a tag's last readings deeper than 10 m are isolated if they span
 # under 60 s and the reading deeper than 10 m before them is 20 min or more earlier.
 ISOLATED_SPAN_S, ISOLATED_QUIET_S = 60.0, 1200.0
+# Plan amendment 4, warnings only (outcome-blind): a tag whose shallowest 1% of smoothed readings in its record
+# lies more than ZERO_TOL_M from 0 m (a shifted zero), and a trip whose 1,205 s window holds a change of smoothed
+# depth faster than JUMP_MPS over 1 s (a pressure fault inside a dive). The hash of tags.csv is salted.
+ZERO_TOL_M, JUMP_MPS = 3.0, 10.0
+SALT_TAGS = b"W02 tags.csv salt\n"
 
 
 # ------------------------------------------------------------------ input reading (new)
@@ -135,6 +140,8 @@ def read_inputs(folder):
         if w not in ("1", "0", ""):
             raise SystemExit(f"codas.csv line {k}: wearer must be 1, 0 or blank")
         ici = [num(x, f"codas.csv line {k} ici_s") for x in r["ici_s"].split()]
+        if any(math.isinf(x) for x in ici):  # plan amendment 4
+            raise SystemExit(f"codas.csv line {k}: ici_s must hold numbers (nan for a missing interval)")
         nc = num(r.get("n_clicks") or "", f"codas.csv line {k} n_clicks")
         if math.isnan(nc):
             n = len(ici) + 1
@@ -204,7 +211,11 @@ def load_depth(raw, fs, release):
         isolated = len(first) - k
         if isolated:
             trim = min(len(depth), int(last[k - 1]) + round(60 * fs) + 1)
-    return {"fs": fs, "depth": depth, "end": end, "trim": trim, "isolated": isolated}
+    # Plan amendment 4: the shallowest 1% of the smoothed readings of the record (the attachment window alone can
+    # hold too little surface time: sw115b's has 1.2%). Reported only.
+    seen = depth[np.isfinite(depth)]
+    q01 = float(np.quantile(seen, 0.01)) if len(seen) else math.nan
+    return {"fs": fs, "depth": depth, "end": end, "trim": trim, "isolated": isolated, "q01": q01}
 
 
 def same(a, b, tol=0.003):
@@ -252,7 +263,9 @@ def conflicts(calls):
             for o in v:
                 if o is c or abs(o["t"] - c["t"]) > 30:
                     continue
-                if np.min(np.abs(kc[:, None] - clicks(o)[None, :])) <= 0.001:
+                # plan amendment 4: clicks after a nan interval have no known time and are skipped; np.min,
+                # as in w02_later.py, returned nan for such a pair and missed every conflict in it
+                if np.any(np.abs(kc[:, None] - clicks(o)[None, :]) <= 0.001):
                     bad.add(c["row"])
                     break
     return bad
@@ -262,7 +275,8 @@ def events(calls, deps, tags, dates, excluded, outcomes=True):
     """w02_later.events. With outcomes=False the 1,200 s outcome is not computed (inventory).
     Plan amendment 2: a trip with a missing depth sample in its 1,205 s window and no observed
     visit gets away = None (undetermined); "gap" marks any missing sample in that window.
-    Plan amendment 3: "added" marks a window that reaches into time added by isolated deep readings."""
+    Plan amendment 3: "added" marks a window that reaches into time added by isolated deep readings.
+    Plan amendment 4: "jump" marks a window with a change of smoothed depth faster than JUMP_MPS over 1 s."""
     out, log = [], defaultdict(int)
     for tag in tags:
         rec = deps[tag]
@@ -296,10 +310,13 @@ def events(calls, deps, tags, dates, excluded, outcomes=True):
                 continue
             i6, i1 = round((c["t"] - 6 - t0) * fs), round((c["t"] - 1 - t0) * fs)
             speed = (depth[i1] - depth[i6]) / 5 if i6 >= 0 else math.nan
+            lag, seg = max(1, round(fs)), depth[fifth:fifth + cov]  # plan amendment 4 (nan pairs never count)
+            jump = int(np.any(np.abs(seg[lag:] - seg[:-lag]) > JUMP_MPS * lag / fs))
             e = {"date": dates.get(tag, "?"), "tag": tag, "row": c["row"], "span": span,
                  "z5": float(depth[fifth]), "speed": speed, "fast": int(span < 0.5),
                  "descending": int(speed >= 0.9), "t5": c["t"] + span,
                  "gap": int(not np.isfinite(depth[fifth:fifth + cov]).all()), "added": int(fifth + cov > trim),
+                 "jump": jump,
                  "tail_min": (end - fifth - cov) / fs / 60}
             if outcomes:
                 ahead = vstart[(vstart >= fifth) & (vstart < fifth + H)]
@@ -513,11 +530,22 @@ def run(folder, allow_spent=False, outcomes=True):
     salt = hashlib.sha256(SALT_TAG)
     for k in sorted(hashes, key=lambda k: hashes[k]):
         salt.update(Path(files[k]).read_bytes())
+    # Plan amendment 4: a short tags.csv could be guessed from its plain hash, so the printed hash is salted
+    # with the trip-table salt (a hash of every input file); anyone holding the inputs can recompute it.
+    shown = dict(hashes, **{"tags.csv": hashlib.sha256(SALT_TAGS + salt.digest() +
+                                                        Path(files["tags.csv"]).read_bytes()).hexdigest()})
+    day = {t: datetime.date.fromisoformat(dates[t]) for t in tags}
+    adjacent = [(x, y) for x in sorted(tags) for y in sorted(tags) if x < y and abs((day[x] - day[y]).days) == 1]
+    faults = {"zero": sum(abs(d["q01"]) > ZERO_TOL_M for d in deps.values()), "tags": len(deps),
+              "jump": sum(e["jump"] for e in trips),
+              "nan rows": sum(any(math.isnan(x) for x in c["ici"]) for v in calls.values() for c in v),
+              "adjacent": len(adjacent),  # the duplicate screen's offset test on each pair, as if one date
+              "adjacent sharing": sum(bool(pair_offsets(calls, [x, y], {x: "", y: ""})) for x, y in adjacent)}
     ev = [e for e in trips if not outcomes or e["away"] is not None]
     und = [e for e in trips if outcomes and e["away"] is None]
     return {"meta": meta, "trips": trips, "events": ev, "undetermined": und, "once": once, "links": links,
             "once_clean": clean, "once_scored": scored, "isolated": isolated, "outcomes": outcomes,
-            "clock": clock, "log": log, "hashes": hashes, "salt": salt.digest(), "spent": len(spent),
+            "clock": clock, "log": log, "hashes": shown, "salt": salt.digest(), "spent": len(spent), "faults": faults,
             "calls": calls, "excluded": excluded}
 
 
@@ -571,7 +599,7 @@ def header(res, mode):
     print(f"inputs: {len(meta)} tags on {len({m['date'] for m in meta})} dates; "
           f"years {', '.join(sorted({m['date'][:4] for m in meta}))}")
     hs = res["hashes"]
-    print(f"  tags.csv  {hs['tags.csv']}")
+    print(f"  tags.csv  {hs['tags.csv']} (salted with a hash of all inputs; plan amendment 4)")
     print(f"  codas.csv {hs['codas.csv']}")
     for i, h in enumerate(sorted(v for k, v in hs.items() if k.startswith("depth:"))):
         print(f"  depth file {i + 1}: {h}")
@@ -585,6 +613,9 @@ def header(res, mode):
     nother = sum(c["whale"] != "1" for v in res["calls"].values() for c in v)
     print(f"codas: {nwear} wearer rows, {nother} other or unattributed rows; "
           f"{len(res['excluded'])} rows excluded by the duplicate and click-conflict screens")
+    f = res["faults"]
+    print(f"coda rows with a missing interval (nan; plan amendment 4): {f['nan rows']}; the click-conflict screen "
+          "compares only clicks with known times")
     print("selection: " + ("; ".join(f"{k} {v}" for k, v in sorted(res["log"].items())) or "no exclusions"))
     c = res["clock"]["info"]
     print(f"clock offsets: {c['same-date tag pairs']} same-date tag pairs; {c['by shared codas']} aligned by shared "
@@ -606,6 +637,23 @@ def header(res, mode):
     if s["tags"]:
         print("  WARNING: such readings are usually pressure spikes after the tag came off. The frozen rule keeps the "
               "window they set. Check these tags' records and give release_s where the tag came off before them.")
+    print(f"depth zero (plan amendment 4): {f['zero']} of {f['tags']} tags have their shallowest 1% of depth readings "
+          f"more than {ZERO_TOL_M:g} m from 0 m")
+    if f["zero"]:
+        print("  WARNING: a shifted zero moves every surfacing against the 10 m threshold. Check these tags' pressure "
+              "calibration before the score run; the frozen rule uses the depth as given.")
+    print(f"depth jumps (plan amendment 4): {f['jump']} of {len(tr)} trips have a change of smoothed depth faster than "
+          f"{JUMP_MPS:g} m/s over 1 s in their 1,205 s window")
+    if f["jump"]:
+        print("  WARNING: no sperm whale changes depth that fast; such a change is usually a pressure fault, and 5 s of "
+              "false shallow readings inside a dive score the trip as an early return. Check these records and blank "
+              "faulty samples (they then count as missing depth) before the score run.")
+    print(f"tags on adjacent dates (plan amendment 4): {f['adjacent']} pairs; {f['adjacent sharing']} share 5 or more "
+          "codas at one clock offset (the duplicate screen's test)")
+    if f["adjacent sharing"]:
+        print("  WARNING: tags that share codas were recording at the same time, but the frozen screens compare only "
+              "tags of one date, so doubled codas and shared descents between them are not looked for. Give tags that "
+              "were recording at the same time one date, the earlier, and clock offsets on one clock.")
 
 
 def inventory(res):
@@ -667,6 +715,8 @@ def score(res):
     if res["isolated"]["trips"]:
         print("  without every trip whose window reaches into time added by isolated deep readings (outcome-blind): "
               f"{line([e for e in ev if not e['added']])}")
+    if res["faults"]["jump"]:
+        print(f"  without every trip with a depth jump in its window (outcome-blind): {line([e for e in ev if not e['jump']])}")
     conds = proposal(res)
     print("proposal conditions shown here (plan amendment 3): " + "; ".join(f"{k} {'yes' if v else 'no'}" for k, v in conds)
           + ("; all met (the posted inventory and a second analyst are checked outside the script)"

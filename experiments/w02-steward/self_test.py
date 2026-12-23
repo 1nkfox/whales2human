@@ -16,6 +16,10 @@
    that comes off during a dive and records a pressure spike later).
 5. Plan amendment 3: the request counts scored trips only, the proposal line needs HELD with
    undetermined trips as away and as back, and isolated deep readings are flagged (sw134a).
+6. Plan amendment 4 (sergey-nechaev's review): the hash of tags.csv is salted, a shifted depth zero
+   and a pressure fault inside a dive are flagged (shifted and planted copies made in memory), a nan
+   interval no longer hides click conflicts, inf is refused, and tags on adjacent dates that share
+   codas are warned about.
 
 Checks marked "regression pin" pin the runner's own new numbers; all others are published.
 
@@ -23,11 +27,16 @@ WORK_DIR must be outside the checkout. Prints PASS or FAIL per check and exits 1
 Public data only: the source row numbers it prints are locators into public files.
 """
 import argparse
+import contextlib
 import csv
+import hashlib
+import io
+import math
 import re
 import shutil
 import subprocess
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -214,6 +223,120 @@ def no_hash_lines(out):
     return [x for x in out.splitlines() if not re.search(r"\b[0-9a-f]{64}\b", x)]
 
 
+def score_text(res):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        R.score(res)
+    return buf.getvalue()
+
+
+@contextlib.contextmanager
+def patched(name, make):
+    """Replace a runner function for one block: shifted and planted copies stay in memory, never on disk."""
+    old = getattr(R, name)
+    setattr(R, name, make(old))
+    try:
+        yield
+    finally:
+        setattr(R, name, old)
+
+
+def amendment4(work, folders, syn):
+    import w02_later as W
+    print("\n== plan amendment 4 (sergey-nechaev's review in #1576)")
+    plain = {w: R.run(folders[w], allow_spent=True) for w in ("dev", "a1")}  # unshifted, unplanted runs
+    outs = [run_cli(m, str(folders["a1"]), "--allow-spent")[1] for m in ("--inventory", "--score")]
+    raw = (folders["a1"] / "tags.csv").read_bytes()
+    salted = hashlib.sha256(R.SALT_TAGS + plain["a1"]["salt"] + raw).hexdigest()
+    printed = [re.search(r"tags\.csv  ([0-9a-f]{64})", o).group(1) for o in outs]
+    check("a1 tags.csv: its plain SHA-256 is printed in neither run; both print the salted hash, recomputable from the inputs",
+          (any(hashlib.sha256(raw).hexdigest() in o for o in outs), printed == [salted, salted]), (False, True))
+    one = work / "synthetic-one-tag"  # the review's guessing case: one tag, optional columns blank
+    if one.exists():
+        shutil.rmtree(one)
+    shutil.copytree(syn, one)
+    for name in ("tags.csv", "codas.csv"):
+        rows = (syn / name).read_text().splitlines(keepends=True)
+        (one / name).write_text(rows[0] + "".join(x for x in rows[1:] if x.startswith("t4,")))
+    h1 = R.run(one)["hashes"]["tags.csv"]
+    (one / "depth" / "t4.csv").write_text((one / "depth" / "t4.csv").read_text() + "2.0\n")
+    h2 = R.run(one)["hashes"]["tags.csv"]
+    check("one-tag tags.csv: the printed hash is not its SHA-256 and changes when one depth sample is added",
+          (h1 != hashlib.sha256((one / "tags.csv").read_bytes()).hexdigest(), h1 != h2), (True, True))
+
+    def shift(s):
+        return lambda old: (lambda path, where: old(path, where) + s)
+    for which, s, want in (("dev", 5, ("19/23", "2/28")), ("dev", 8, ("19/29", "2/25")), ("dev", 10, ("13/17", "12/21")),
+                           ("a1", 5, ("9/9", "4/9")), ("a1", -5, ("9/9", "4/9"))):
+        with patched("read_depth", shift(s)):
+            res = R.run(folders[which], allow_spent=True)
+            out = score_text(res) if s == 5 and which == "a1" else ""
+        c = counts(res["events"])
+        f = res["faults"]
+        check(f"{which} depth {s:+d} m: zero flagged on every tag (fast and slower as in the review's table, or unshifted)",
+              (f["zero"] == f["tags"], c["fast"], c["slower"]), (True,) + want)
+        if out:
+            check("a1 depth +5 m: the score prints the zero line and its warning",
+                  ("depth zero (plan amendment 4): 10 of 10 tags" in out, "WARNING: a shifted zero" in out), (True, True))
+
+    for which, n in (("dev", 21), ("a1", 13)):
+        res = plain[which]
+        meta = {m["tag"]: m for m in res["meta"]}
+        fs_of = {str(m["path"]): m["fs"] for m in res["meta"]}
+        away = [e for e in res["events"] if e["away"]]
+        at = defaultdict(list)
+        for e in away:  # middle of the outcome window, as the review planted them inside the long dives
+            at[str(meta[e["tag"]]["path"])].append(e["t5"] - meta[e["tag"]]["t0"] + 600.0)
+
+        def plant(old):
+            def read(path, where):
+                z = old(path, where)
+                for t in at.get(str(path), []):
+                    i = round(t * fs_of[str(path)])
+                    z[i:i + round(5 * fs_of[str(path)])] = 0.0
+                return z
+            return read
+        with patched("read_depth", plant):
+            res = R.run(folders[which], allow_spent=True)
+            out = score_text(res)
+        after = {e["row"]: e for e in res["events"]}
+        check(f"{which}: 5 s at 0 m planted mid-window in each away trip: all flagged and all scored back (as in the "
+              "review); warning and outcome-blind readout printed",
+              (len(away), sum(after.get(e["row"], {}).get("jump", 0) for e in away),
+               sum(after.get(e["row"], {}).get("away") == 0 for e in away),
+               "WARNING: no sperm whale changes depth that fast" in out, "without every trip with a depth jump" in out),
+              (n, n, n, True, True))
+
+    def nan_other(old):
+        def read(folder):
+            meta, calls, files = old(folder)
+            for v in calls.values():
+                for c in v:
+                    if c["whale"] != "1":
+                        c["ici"] = c["ici"] + [math.nan]
+            return meta, calls, files
+        return read
+    k = lambda r: sorted((e["row"], e["fast"], e["descending"], e["away"]) for e in r["events"])
+    for which, want in (("dev", (192, True, 1897, 90)), ("a1", (56, True, 636, 12))):
+        base = plain[which]
+        with patched("read_inputs", nan_other):
+            res = R.run(folders[which], allow_spent=True)
+            meta, calls, _ = R.read_inputs(folders[which])
+        tags, dates = [m["tag"] for m in meta], {m["tag"]: m["date"] for m in meta}
+        old = R.duplicates(calls, tags, dates) | W.conflicts(calls)
+        check(f"{which}: a nan appended to every other-whale coda: rows excluded as without it, same trips, rows with a "
+              "missing interval counted; with w02_later.py's np.min test as many as the review found",
+              (len(res["excluded"]), k(res) == k(base), res["faults"]["nan rows"], len(old)), want)
+
+    mid = rewrite(syn, work / "synthetic-midnight", lambda r: dict(r, date="2019-06-02") if r["tag"] == "t2" else r)
+    res = R.run(mid)
+    code, out = run_cli("--inventory", str(mid))
+    f = res["faults"]
+    check("midnight: t2 on the next date; the pair shares codas and is warned about, its shared descents are not linked "
+          "(28 trips counted once, 21 with one date)",
+          (f["adjacent"], f["adjacent sharing"], len(res["once"]), "WARNING: tags that share codas" in out), (1, 1, 28, True))
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ("--dialogues", "--retag", "--tags", "--work"):
@@ -251,6 +374,11 @@ def main():
         iso = res["isolated"]
         check(f"{which} isolated deep readings: tags, minutes added, trips reaching into them (sw134a in the later sets)",
               (iso["tags"], round(iso["added_min"]), iso["trips"]), (0, 0, 0) if which == "dev" else (1, 188, 0))
+        f = res["faults"]
+        check(f"{which} amendment 4 lines: tags with a shifted zero, trips with a depth jump, rows with a nan interval, "
+              "pairs of tags on adjacent dates, of them sharing codas",
+              (f["zero"], f["jump"], f["nan rows"], f["adjacent"], f["adjacent sharing"]),
+              (0, 0, 0, 0 if which == "dev" else 2, 0))
         if which == "later":
             m = next(m for m in R.read_inputs(folders[which])[0] if m["tag"] == "sw134a")
             d = R.load_depth(R.read_depth(m["path"], "sw134a"), m["fs"], None)
@@ -451,7 +579,10 @@ def main():
             ("release_s under 60 s after t0_s", rewrite(syn, work / "synthetic-rel", lambda r: dict(r, release_s="30")),
              "release_s must be at least 60 s after t0_s"),
             ("n_clicks 5.5", rewrite(syn, work / "synthetic-n", None, lambda r: dict(r, n_clicks="5.5")),
-             "n_clicks must be a whole number")):
+             "n_clicks must be a whole number"),
+            ("an interval inf (amendment 4)", rewrite(syn, work / "synthetic-inf", None,
+                                                      lambda r: dict(r, ici_s=r["ici_s"] + " inf")),
+             "ici_s must hold numbers")):
         code, out = run_cli("--inventory", str(folder))
         check(f"{label}: refused with a message", (code != 0, want in out, "Traceback" in out, str(work) in out),
               (True, True, False, False))
@@ -470,6 +601,8 @@ def main():
                   lambda r: dict(r, tag="sw16_115a") if r["tag"] == "t3" else r)
     code, out = run_cli("--inventory", str(s06))
     check("a tag named like an S06 v2 deployment is refused", (code != 0, "refused" in out), (True, True))
+
+    amendment4(work, folders, syn)
 
     print(f"\n{f'ALL PASS ({CHECKS[0]} checks)' if not FAILS else f'{len(FAILS)} FAIL: ' + '; '.join(FAILS)}")
     sys.exit(1 if FAILS else 0)
