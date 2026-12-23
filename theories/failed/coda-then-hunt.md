@@ -21,7 +21,7 @@ For every start we take all descents that are at least as deep and still silent,
 
 Expected number, ratio (1.53), every date left out and the same whale passed. The chance did not, so by the plan the result is **not held**.
 
-**What the descents look like.** 17 of 93 have a coda below the surface. In 13 of these the hunt starts right after one, off Dominica in 24 of 36. In the other four the whale called above about 250 m and was silent for another 100 m or more.
+**What the descents look like.** 17 of 93 have a coda below the surface. In 13 of these the hunt starts right after one, off Dominica in 24 of 36. In the other four the whale fell silent again for another 110 m or more before it hunted.
 
 ## One point at the edge
 
