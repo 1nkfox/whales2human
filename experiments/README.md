@@ -17894,6 +17894,63 @@ are fixed readings. The checker also locates the same 3,451 plotted
 observations in Fig. 4E. That plot scales distance by apparent newborn
 length, so its values need not separate at a fixed pixel threshold.
 
+## T-535 Third click and sex
+
+[Plan](sex-turn-plan.md) · [Result and limits](../theories/failed/sex-turn.md)
+· [Source ledger](../SOURCES.md#s535l-clip-links)
+
+Run from the repository root. Python 3.14.6 tested. Only the
+independent check needs packages, a workbook and audio. Keep the
+original bytes outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01"
+curl -fsSL --retry 3 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 3 https://raw.githubusercontent.com/yes-i-like-pina-coladas/whales2human/db6f6ccd6aca41b9cab3af1b58c680afaa74e66e/experiments/borrow-links.csv -o "$D/borrow-links.csv"
+python3 -I experiments/sex_turn.py "$D" --details
+python3 -I experiments/sex_turn.py "$D" --all --details
+```
+
+Expect 18 decisions in 2005. Repeat, same sex and everyone give
+43.972121, 46.098527 and 46.588849 ms. The 55 decisions with 2010
+included are a sensitivity check only. See the [clip audit](s07-join-audit/README.md).
+The combined
+date-mean errors for repeat, same sex and everyone are **50.504485,
+49.736280 and 48.954231 ms**. Details give the clip group, S01 coda
+numbers, field IDs, B1 minus A3, competing mark at B3, number of prior
+examples, observed gap, seven forecasts and seven absolute misses in
+the order printed above the scores. FF, MM, FM and MF give A then B.
+
+```sh
+python3 -m venv "$D/sex-turn-env"
+P="$D/sex-turn-env/bin/python"
+"$P" -m pip install openpyxl==3.1.5 numpy==2.5.5
+curl -fsSL --retry 3 https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+mkdir -p "$D/S07"
+"$P" -I experiments/sex_turn_check.py "$D" --all --list > "$D/sex-turn-clips.txt"
+u=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+while read -r i; do
+  test -s "$D/S07/$i.wav" || curl -fsSL --retry 3 "$u/$i.wav" -o "$D/S07/$i.wav" || exit 1
+done < "$D/sex-turn-clips.txt"
+"$P" -I experiments/sex_turn_check.py "$D" --all
+```
+
+The checker reads 515 WAVs. It matches the first 10 ms to other
+files in each candidate group and checks every overlapping frame.
+Expect 55 agreements. Six flags report the peak checks at A1–3
+then B1–3. All six pass on nine decisions. The separate time-shift
+search uses a different amplitude test and can see the outcome.
+
+Optional full audit using [all 1,501 S07 files](#clip-boundary-check).
+Add `--archive` to the list command and repeat the loop, then run
+`"$P" -I experiments/sex_turn_check.py "$D" --all --archive`.
+Expect no outside match in 42 scored groups. Search exact overlaps
+of at least 10 ms using eight-frame keys on a five-ms grid, ignoring
+low-diversity padding. Files 1466 and 1472 connect the two anonymous
+groups that initially failed reconstruction. No manual audio labels
+or author-supplied response times are needed.
+
 ## T-258
 
 [Does the first coda after a silence draw a reply?](../theories/failed/opener-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
