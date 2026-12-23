@@ -1,0 +1,161 @@
+"""Independent row-reader and arithmetic check for entry_exposure.py."""
+import argparse
+import csv
+import hashlib
+import random
+from bisect import bisect_right
+from collections import defaultdict
+from decimal import Decimal
+from fractions import Fraction
+from pathlib import Path
+
+PIN = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+DATE = {
+    "sw106a": "2014-04-16", "sw114b": "2014-04-24", "sw119a": "2014-04-29",
+    "sw061b": "2015-03-02", "sw078a": "2015-03-19", "sw085a": "2015-03-26",
+    "sw090a": "2015-03-31", "sw091b": "2015-04-01", "sw097a": "2015-04-07",
+    "sw100b": "2015-04-10", "sw115b": "2016-04-24", "sw133a": "2016-05-12",
+    "sw134a": "2016-05-13",
+}
+
+
+def nearest_even_ns(text):
+    q = Fraction(Decimal(text)) * 1_000_000_000
+    a, b = divmod(q.numerator, q.denominator)
+    twice = b * 2
+    if twice < q.denominator:
+        return a
+    if twice > q.denominator:
+        return a + 1
+    return a if a % 2 == 0 else a + 1
+
+
+def read_rows(path):
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() != PIN:
+        raise ValueError("input checksum mismatch")
+    rows, bad = [], set()
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        col = {name: i for i, name in enumerate(header)}
+        for lineno, cells in enumerate(reader, 2):
+            rec = cells[col["REC"]]
+            tag = rec[:6]
+            if tag not in DATE:
+                continue
+            try:
+                role = int(cells[col["Whale"]])
+                n = int(cells[col["nClicks"]])
+                if role not in (1, 2, 3, 4, 5) or n < 1:
+                    raise ValueError
+                now = nearest_even_ns(cells[col["TsTo"]])
+                clicks = [now]
+                for i in range(1, n):
+                    gap = nearest_even_ns(cells[col[f"ICI{i}"]])
+                    if gap <= 0:
+                        raise ValueError
+                    now += gap
+                    clicks.append(now)
+            except (ValueError, KeyError, IndexError):
+                bad.add(rec)
+                continue
+            rows.append((rec, DATE[tag], role, lineno, clicks))
+    return hashlib.sha256(content).hexdigest(), [r for r in rows if r[0] not in bad], bad
+
+
+def reconstruct(rows):
+    recs = defaultdict(list)
+    for row in rows:
+        recs[row[0]].append(row)
+    cases = []
+    other = {}
+    windows = {}
+    strata = defaultdict(list)
+    for rec in sorted(recs):
+        group = recs[rec]
+        all_clicks = [t for _, _, _, _, seq in group for t in seq]
+        start, stop = min(all_clicks), max(all_clicks)
+        windows[rec] = (start, stop - start)
+        roles = sorted(set(row[2] for row in group))
+        for role in roles:
+            other[(rec, role)] = [t for rr, _, r, _, seq in group if r != role for t in seq]
+        for rr, day, role, line, seq in group:
+            for k in range(len(seq) - 2):
+                a, b, c = seq[k], seq[k + 1], seq[k + 2]
+                if b <= a or c <= b:
+                    continue
+                case = (day, rr, role, line, k + 1, a, b, b-a, c-b, (c-b)-(b-a))
+                cases.append(case)
+                strata[(rr, role)].append(case)
+    return cases, strata, other, windows
+
+
+def flags(strata, other, windows, offsets=None):
+    yes = defaultdict(set)
+    for key in sorted(strata):
+        rec, role = key
+        start, span = windows[rec]
+        d = 0 if offsets is None else offsets[key]
+        seq = sorted(start + ((t - start + d) % span) for t in other[key]) if span else []
+        for row in strata[key]:
+            _, _, _, line, gapno, left, right, *_ = row
+            i = bisect_right(seq, left)
+            if i != len(seq) and seq[i] < right:
+                yes[key].add((line, gapno))
+    return yes
+
+
+def score(cases, mark, fixed_dates=None):
+    per = defaultdict(lambda: [[], []])
+    for row in cases:
+        day, rec, role, line, gapno, *_rest, resid = row
+        per[day][int((line, gapno) in mark[(rec, role)])].append(resid)
+    by = {}
+    for day in per:
+        clear, ev = per[day]
+        if ev and clear:
+            by[day] = Fraction(sum(ev), len(ev)) - Fraction(sum(clear), len(clear))
+    days = sorted(by) if fixed_dates is None else fixed_dates
+    value = sum((by.get(d, Fraction(0)) for d in days), Fraction(0)) / len(days) if days else Fraction(0)
+    return value, by, per
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--s01", required=True, type=Path)
+    ap.add_argument("--shifts", type=int, default=9999)
+    ap.add_argument("--seed", type=int, default=26122304)
+    args = ap.parse_args()
+    digest, rows, bad = read_rows(args.s01)
+    cases, strata, other, windows = reconstruct(rows)
+    yes = flags(strata, other, windows)
+    observed, by, per = score(cases, yes)
+    eligible = sorted(by)
+    rng = random.Random(args.seed)
+    null = []
+    for _ in range(args.shifts):
+        offset = {}
+        for key in sorted(strata):
+            span = windows[key[0]][1]
+            offset[key] = rng.randrange(1, span) if span >= 2 else 0
+        null.append(score(cases, flags(strata, other, windows, offset), eligible)[0])
+    exceed = sum(v >= observed for v in null)
+    q = sorted(null)
+    i50 = (50 * len(q) + 99) // 100 - 1
+    i95 = (95 * len(q) + 99) // 100 - 1
+    print("input_sha256", digest)
+    print("retained_rows", len(rows), "excluded_REC", len(bad), "cases", len(cases),
+          "estimable_dates", len(eligible))
+    print("observed_equal_date_ms", f"{float(observed / 1_000_000):.6f}")
+    print("null_median_ms", f"{float(q[i50] / 1_000_000):.6f}",
+          "null_p95_ms", f"{float(q[i95] / 1_000_000):.6f}",
+          "upper_p", f"{(1 + exceed) / (1 + args.shifts):.6f}", "ge", exceed)
+    for day in sorted(per):
+        yesn, non = per[day]
+        print("DATE", day, len(yesn), len(non),
+              f"{float(by.get(day, Fraction(0)) / 1_000_000):.6f}")
+
+
+if __name__ == "__main__":
+    main()
