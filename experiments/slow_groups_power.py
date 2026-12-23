@@ -1,6 +1,8 @@
 """What the grouping test finds in made-up series. No sound. Pace, pauses, clicks per voice and the share of lone clicks are
 those of the Norway development week (16 to 22 December 2023), typed in below. Usage: slow_groups_power.py [SETS] [PROCESSES]
-Prints, over made-up studies, D (and its 5% to 95% range), the share that pass the main rule and the share read as one preferred size, now and by the rule before 23 December 2026. Last rows: one date as rich as 14 July 2023."""
+Prints, over made-up studies, D (and its 5% to 95% range), sure D and its dates, the share that pass the main rule, the share read as one
+preferred size, and the same share with one pace for the whole file, as the sure test was before 23 December 2026 (pace per file).
+drift: SD of the slow change of pace inside a file. jitter: SD of single gaps. Both in beats. Last rows: one date as rich as 14 July 2023."""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -13,20 +15,27 @@ PAUSES = [1.23, 1.3, 1.37, 1.44, 1.49, 1.57, 1.65, 1.8, 1.89, 1.94, 1.98, 2.02, 
           4.65, 5.39]   # in beats
 JULY = [15, 72, 29, 34, 46, 27, 54, 36, 52, 37, 72, 15, 31, 22, 52, 57, 56, 49, 30, 19, 33, 40]   # clicks of the voices of 14 July 2023
 LONG = [6, 7, 8, 12]                                                                                               # ends of trains
+# drift and jitter of each development voice with a trusted beat that can vary, in % of a beat, see slow_groups_drift.py. A drift estimated below 0 is 0
+NORWAY = [(1.6, 0.7), (4.5, 0.8), (1.9, 1.0), (2.1, 1.1), (0.0, 1.6), (3.4, 1.6), (0.0, 3.7), (3.4, 4.2), (5.7, 5.8), (6.9, 6.5), (0.0,
+          7.2), (6.3, 7.2), (7.6, 8.3), (1.9, 8.7), (0.0, 9.1), (0.0, 9.5), (0.0, 9.7), (0.0, 10.2), (0.0, 11.0), (0.0, 11.8), (0.0,
+          12.9), (0.0, 15.7), (0.0, 16.3)]
+NORTHEAST = [(8.4, 1.4), (2.3, 1.4), (1.4, 1.7), (2.8, 2.1), (2.9, 2.1), (6.6, 2.6), (0.4, 2.6), (9.7, 2.8), (6.0, 3.0), (0.9, 3.7), (0.0,
+             5.2), (5.0, 5.5), (0.0, 6.0), (0.0, 6.8), (0.0, 7.9), (0.0, 8.1), (1.0, 8.3), (0.0, 8.4), (0.0, 8.9), (0.0, 9.1), (0.0, 9.3)]
+VOICES = {"Norway": NORWAY, "14 July": NORTHEAST}
 END, SPREAD, LONE = 600., .05, .45          # file length (s), spread of gaps (share of a beat), share of lone clicks
 
 
-def series(rng, clicks, share=0., missed=0., false=0., kind="renewal"):
+def series(rng, clicks, share=0., missed=0., false=0., kind="renewal", spread=SPREAD):
     """One voice in one file. share: groups of its own preferred size; the others have chance sizes."""
     m = rng.choice(BEATS); best = rng.choice([2, 3, 4], p=[.15, .7, .15]); t = [rng.uniform(5, 200)]
     if kind == "renewal":
         while len(t) < clicks:
             n = best if rng.random() < share else 1 if rng.random() < LONE else 1 + rng.geometric(.28)
-            for _ in range(n - 1): t.append(t[-1] + m * (1 + SPREAD * rng.normal()))
+            for _ in range(n - 1): t.append(t[-1] + m * (1 + spread * rng.normal()))
             t.append(t[-1] + m * rng.choice(LONG if rng.random() < .085 else PAUSES))
         t = np.array(t[:-1])
     else:
-        n = int(clicks * 1.6); t = t[0] + m * np.cumsum(1 + SPREAD * rng.normal(size=n))
+        n = int(clicks * 1.6); t = t[0] + m * np.cumsum(1 + spread * rng.normal(size=n))
         if kind == "even, 35% missed": t = t[rng.random(n) > .35]
         if kind == "even, fading":
             a = np.zeros(n); e = rng.normal(size=n)
@@ -39,17 +48,47 @@ def series(rng, clicks, share=0., missed=0., false=0., kind="renewal"):
     return t[t < END]
 
 
+def pace(rng, shape, first, length):
+    """The slow change of pace as a function of time, SD about 1: a straight line, a wave of 100 to 300 s, one jump, or a random walk in steps of 20 s."""
+    side, start, wave = rng.choice([-1, 1]), rng.uniform(0, 2 * np.pi), rng.uniform(100, 300)
+    if shape == "jump": return lambda t: side * np.sign(t - first - length * (.25 + start / (4 * np.pi)))
+    if shape == "walk":
+        w = np.cumsum(rng.normal(size=int(length / 20) + 2)); return lambda t: np.interp(t, first + 20 * np.arange(len(w)), (w - w.mean()) / w.std())
+    return (lambda t: side * 12 ** .5 * ((t - first) / length - .5)) if shape == "ramp" else lambda t: 2 ** .5 * np.sin(2 * np.pi * (t - first) / wave + start)
+
+
+def fading(rng, every, drift, jitter, shape, gone=1):
+    """An even series of 2 to 7 minutes, one click every 4 to 6 s, the last `gone` of every `every` clicks lost."""
+    m, length = rng.uniform(4, 6), rng.uniform(120, 420); t = [rng.uniform(5, 590 - length)]; u = pace(rng, shape, t[0], length)
+    while t[-1] < t[0] + length: t.append(t[-1] + m * max(.3, (1 + drift * u(t[-1])) * (1 + jitter * rng.normal())))
+    return np.array([x for i, x in enumerate(t[:-1]) if i % every < every - gone])
+
+
+def drifting(rng, drift, jitter, shape, **how):
+    """A voice of series() whose gaps are all stretched by the slow pace."""
+    t = series(rng, rng.choice(CLICKS), spread=jitter, **how)
+    if len(t) < 2: return t
+    u = pace(rng, shape, t[0], t[-1] - t[0]); t = t[0] + np.r_[0, np.cumsum(np.diff(t) * np.maximum(.3, 1 + drift * u(t[:-1])))]
+    return t[t < END]
+
+
+def made(rng, like=None, shape=None, drift=0., jitter=.03, every=0, gone=1, **how):
+    """One voice. like: take drift and jitter of one development voice of that place."""
+    if like: drift, jitter = (x / 100 for x in VOICES[like][rng.integers(len(VOICES[like]))])
+    if every: return fading(rng, every, drift, jitter, shape, gone)
+    return drifting(rng, drift, jitter, shape, **how) if shape else series(rng, rng.choice(CLICKS), **how)
+
+
 def study(rng, dates, voices, draws=299, strong=0, rich=0, random=0, **how):
     """strong: that many dates hold `rich` voices with 80% of groups in one size. random: that many voices of every other date have chance groups."""
     E = []
     for i in range(dates):
         kinds = [dict(share=.8)] * rich if i < strong else [dict()] * random + [how] * (voices - random)
-        v = [series(rng, rng.choice(CLICKS), **k) for k in kinds]; E.append(([G.voice(t, END) for t in v], [G.voice(t, END, sure=True) for t in v]))
-    seed = int(rng.integers(1 << 31)); return G.test([a for a, _ in E], seed, draws), G.test([b for _, b in E], seed, draws)
+        v = [made(rng, **k) for k in kinds]; E.append([[G.voice(t, END, sure=s) for t in v] for s in (False, True, "file")])
+    seed = int(rng.integers(1 << 31)); return [G.test([e[i] for e in E], seed, draws) for i in range(3)]
 
 
 def passes(a, b): return G.verdict(a, b) == "one preferred size"
-def before(a, b): return G.main(a) and b["n"] >= 6 and b["p"] <= .05
 
 
 def day(job):
@@ -71,10 +110,27 @@ ROWS += [(f"{s} strong dates of {r} voices; else {8 - c} fading, {c} random", 8,
          for c in (1, 2, 3, 4) for s, r in ((0, 0), (1, 8), (1, 24), (1, 48), (2, 24), (3, 24))]
 
 
+FIRST = len(ROWS)          # rows from here on were added on 23 December 2026 and have a seed never used before
+SHAPES = ("ramp", "wave")
+ROWS += [(f"1 click in {n} lost evenly; steady pace", 8, dict(every=n, shape="ramp")) for n in (3, 4, 5)]
+ROWS += [(f"1 click in {n} lost evenly; drift {d:.0%}, {s}", 8, dict(every=n, drift=d, shape=s)) for n in (3, 4, 5) for d in (.04, .06, .08, .1) for s in SHAPES]
+ROWS += [(f"1 click in {n} lost evenly; voices of {w}, {s}", 8, dict(every=n, like=w, shape=s)) for n in (3, 4, 5) for w in VOICES for s in SHAPES]
+ROWS += [(f"1 click in {n} lost evenly; voices of Norway, ramp; {v} a date", v, dict(every=n, like="Norway", shape="ramp")) for n in (4, 5) for v in (16, 24)]
+HOW = [("drift 8%, jitter 3%", dict(drift=.08, jitter=.03)), ("voices of Norway", dict(like="Norway")), ("voices of 14 July", dict(like="14 July"))]
+ROWS += [(f"no preferred size; {h}, ramp", 8, dict(shape="ramp", **q)) for h, q in HOW]
+ROWS += [(f"{p:.0%} in one size, missed {m:.0%}; {h}, ramp", 8, dict(share=p, missed=m, shape="ramp", **q)) for m in (0, .1) for p in (.2, .3, .4, .5) for h, q in HOW]
+ROWS += [(f"60% in one size, missed 10%; {h}, ramp", 8, dict(share=.6, missed=.1, shape="ramp", **q)) for h, q in HOW]
+
+ROWS += [(f"1 click in {n} lost evenly; drift 10%, {s}", 8, dict(every=n, drift=.1, shape=s)) for n in (4, 5) for s in ("jump", "walk")]      # shapes not used when the rule was chosen
+ROWS += [(f"2 clicks in {n} lost together; voices of Norway, ramp", 8, dict(every=n, gone=2, like="Norway", shape="ramp")) for n in (5, 6, 7)]
+ROWS += [(f"2 clicks in {n} lost together; voices of Norway, ramp; 24 a date", 24, dict(every=n, gone=2, like="Norway", shape="ramp")) for n in (5, 6)]
+ROWS += [(f"{p:.0%}; 8 voices; missed {m:.0%}, false {f:.0%}", 8, dict(share=p, missed=m, false=f)) for m, f in ((.1, 0), (.2, 0), (.1, .1)) for p in (.6, .7)]
+
+
 def row(i, sets):
-    name, voices, how = ROWS[i]; rng = np.random.default_rng([20261222, i]); r = [study(rng, 29, voices, **how) for _ in range(sets)]
-    v = np.array([(a["n"], a.get("mean", 0), b.get("mean", 0), G.main(a), passes(a, b), b["n"], before(a, b)) for a, b in r], float); m = v.mean(0)
-    return f"{name:56s} dates {m[0]:4.1f}  D {m[1]:+.2f} ({np.quantile(v[:, 1], .05):+.2f} to {np.quantile(v[:, 1], .95):+.2f})  sure {m[2]:+.2f} on {m[5]:4.1f}  main {m[3]:.2f}  one size {m[4]:.2f}  (rule before 23 December {m[6]:.2f})"
+    name, voices, how = ROWS[i]; rng = np.random.default_rng([20261222 if i < FIRST else 20261224, i]); r = [study(rng, 29, voices, **how) for _ in range(sets)]
+    v = np.array([(a["n"], a.get("mean", 0), b.get("mean", 0), G.main(a), passes(a, b), b["n"], passes(a, c)) for a, b, c in r], float); m = v.mean(0)
+    return f"{name:62s} dates {m[0]:4.1f}  D {m[1]:+.2f} ({np.quantile(v[:, 1], .05):+.2f} to {np.quantile(v[:, 1], .95):+.2f})  sure {m[2]:+.2f} on {m[5]:4.1f}  main {m[3]:.3f}  one size {m[4]:.3f}  (pace per file {m[6]:.3f})"
 
 
 if __name__ == "__main__":

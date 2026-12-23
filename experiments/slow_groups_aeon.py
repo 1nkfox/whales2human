@@ -13,6 +13,8 @@ print("gaps in beats:", " ".join(f"{a:.2f}:{n}" for n, a in zip(*np.histogram(ga
 for (f, b), t in V.items():
     g = G.groups(np.array(t), G.beat(np.array(t)), 533.); e = G.encounter([G.voice(t, 533.)], rng)
     print(f, f"{b:4d}", f"beat {G.beat(np.array(t)):.2f}", "D  none" if e is None else f"D {e[0]:+5.1f}", g)
+for name, sure in (("main", False), ("sure", True), ("sure, one pace per file (before 23 December 2026)", "file")):
+    r = G.test([[G.voice(t, 533., sure=sure) for t in V.values()]]); print(f"as scored by the plan, {name}: D {r['mean']:+.2f} (p {r['p']:.4f})")
 for cut in (1.1, 1.15, 1.2, 1.25, 1.3, 1.5):
     for sure in (False, True):
         R = [r for t in V.values() if (r := G.voice(t, 533., cut, sure))]; n = Counter(x for r in R for g in r for x in g)

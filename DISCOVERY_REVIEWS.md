@@ -33,7 +33,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1409](https://github.com/DenisSergeevitch/whales2human/pull/1409). No discovery changed and the progress bar is unchanged. [Fewer clicks at the weekend](theories/failed/weekend.md) off Dominica did not repeat on other Caribbean dates, and the Pacific control showed the same size.*
 
-*Reviewed 2026-12-22 in [#1681](https://github.com/DenisSergeevitch/whales2human/pull/1681). No discovery changed and the progress bar is unchanged. This adds a [frozen plan](experiments/slow-groups-plan.md) on whether slow clicks come in groups of one size. After review the strongest reading must rest on at least 12 agreeing dates. No held-out sound was opened and nothing was scored.*
+*Reviewed 2026-12-22 in [#1681](https://github.com/DenisSergeevitch/whales2human/pull/1681). No discovery changed and the progress bar is unchanged. This adds a [frozen plan](experiments/slow-groups-plan.md) on whether slow clicks come in groups of one size. After review the strongest reading must rest on at least 12 agreeing dates, and pauses are judged by the pace around them. No held-out sound was opened and nothing was scored.*
 
 *Reviewed 2026-12-22 in [#1365](https://github.com/DenisSergeevitch/whales2human/pull/1365). No discovery changed and the progress bar is unchanged. Call length and click count [did not follow the moon](theories/failed/moon.md) in the Pacific, and the Mediterranean and Dominica gave nothing clearer.*
 

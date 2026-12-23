@@ -39015,11 +39015,12 @@ Python 3 with numpy and scipy. These need no download:
 
 ```sh
 python3 experiments/slow_groups.py            # self-tests pass
-python3 experiments/slow_groups_aeon.py       # 14 July 2023: D +9.1, sure +6.4 at 1.2 beats
-python3 experiments/slow_groups_power.py 200 6 | diff - experiments/slow-groups-power.txt
+python3 experiments/slow_groups_aeon.py       # 14 July 2023: D +9.07, sure +6.19 in the lines "as scored by the plan"
+python3 experiments/slow_groups_drift.py      # 14 July 2023: drift quartiles -3.6 / +0.9 / +2.9%, jitter +2.6 / +5.2 / +8.1%
+python3 experiments/slow_groups_power.py 200 6 | diff - experiments/slow-groups-power.txt      # over half an hour
 ```
 
-The self-test of `slow_groups_sound.py` reads no recording and needs `flac`. It also breaks a download on purpose: a partial scan is refused by the scan and by the scorer. Fetching needs `curl` and `flac`, see the plan. The held-out part is scored once, after the plan is public. Development expects D +0.33, p .1907 on 7 dates (+0.13, p .3491 before a rounding error was repaired).
+The self-test of `slow_groups_sound.py` reads no recording and needs `flac`. It also breaks a download on purpose: a partial scan is refused by the scan and by the scorer. Fetching needs `curl` and `flac`, see the plan. The held-out part is scored once, after the plan is public. Development expects D +0.33, p .1907 on 7 dates (+0.13, p .3491 before a rounding error was repaired), sure D -0.01, p .7169 on 3 dates.
 
 ## After tagging
 

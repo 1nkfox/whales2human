@@ -9,12 +9,14 @@ null    in every train the same clicks and the same number of groups, dealt out 
         likely. This is a renewal process: gaps shuffled inside the train, with the number of lone clicks kept.
 D       (seen - expected) / SD, summed over the voices of an encounter first. Above 0: more equal than chance.
 Test: mean D over encounters against 9,999 draws from the null.
+sure    the same score from pauses that a lost click of an even series cannot make, judged by the pace around the pause
 Times are compared in whole ticks of 1/80,000 s, so a gap exactly on a limit never hangs on rounding.
 Run without arguments for the self-tests."""
 import math
 import numpy as np
 
 BREAK, LONGEST, LEAST, DRAWS, NEAR, FEW = 1.2, 25.0, 8, 9999, .2, 12
+AROUND, WIDE = 6, 2.5   # sure test: one-beat gaps that give the local pace; width per beat of the pause, in usual deviations of the voice
 TICK = 80000          # per second: whole for the samples of S09 (1/16,000 s) and the four decimals of the AEON list
 
 
@@ -33,15 +35,35 @@ def steady(t, m):
     return len(g) > 0 and 5 * (10 * abs(2 * g - twice) <= twice).sum() >= 2 * len(g)
 
 
+def local(t, m):
+    """For the sure test: twice the local beat at every gap, in ticks, and four times the usual deviation, in ticks.
+    None if the voice has under seven one-beat gaps.
+    one-beat gap   0.7 to 1.2 beats of the file, limits included
+    local beat     median of the six one-beat gaps nearest in time, never the gap itself; on a tie the earlier one
+    deviation      of a one-beat gap from its local beat; the usual one is their median"""
+    t, twice = ticks(t), int(ticks(2 * m)); d, mid = np.diff(t), t[1:] + t[:-1]
+    one = np.flatnonzero((20 * d >= 7 * twice) & (200 * d <= percent(BREAK) * twice))
+    if len(one) <= AROUND: return None
+    pace = []
+    for i in range(len(d)):
+        o = one[one != i]; six = np.sort(d[o[np.argsort(abs(mid[o] - mid[i]), kind="stable")[:AROUND]]]); pace.append(six[AROUND // 2 - 1] + six[AROUND // 2])
+    pace = np.array(pace); off = np.sort(abs(2 * d[one] - pace[one])); return pace, off[(len(off) - 1) // 2] + off[len(off) // 2]
+
+
 def groups(t, m, end, cut=BREAK, sure=False):
     """Group sizes per train. A group that the start or end of the file may have cut is left out.
-    sure: a gap within a fifth of a beat (NEAR) of 2, 3, ... beats may hide missed clicks of an even series. It then ends the
-    train, and the groups on both sides of it are left out."""
+    sure: a pause of up to 25 s that is k = 1, 2, 3, ... local beats long, give or take 0.2 local beats or 2.5 k usual deviations
+    if that is more, may be a slow gap or hide missed clicks of an even series. It then ends the train and the groups on both
+    sides are left out. k is the nearest whole number.
+    sure="file": the sure test before 23 December 2026, a fifth of a beat around 2, 3, ... beats of the whole file. Only for comparison."""
+    if sure and sure != "file" and (near := local(t, m)) is None: return []
     t, twice = ticks(t), int(ticks(2 * m)); limit = percent(cut) * twice          # limit: 200 times the longest gap inside a group
+    pace, usual = near if sure and sure != "file" else (np.full(len(t), twice), 0)
     out, n, torn = [[]], 1, 200 * t[0] < limit
-    for d in np.diff(t):
-        k = round(2 * d / twice); hides = sure and d <= LONGEST * TICK and k > 1 and 100 * abs(2 * d - k * twice) <= percent(NEAR) * twice
+    for d, q in zip(np.diff(t), pace):
         if 200 * d <= limit: n += 1; continue
+        k = (4 * d + q) // (2 * q)                          # the nearest whole number of beats
+        hides = sure and d <= LONGEST * TICK and (k > 1 or sure != "file") and 200 * abs(2 * d - k * q) <= max(2 * percent(NEAR) * q, percent(WIDE) * k * usual)
         if not torn and not hides: out[-1].append(n)
         n, torn = 1, hides
         if hides or d > LONGEST * TICK: out.append([])
@@ -113,9 +135,18 @@ if __name__ == "__main__":
         at = lambda *gaps: np.round(np.cumsum([first, *gaps]) * 16000) / 16000
         assert groups(at(5, 6, 5, 25, 5), 5., 600) == [[4, 2]]                     # 1.2 beats stays inside, 25 s does not end a train
         for gap, whole in ((9, 0), (11, 0), (14, 0), (16, 0), (8.9999375, 1), (11.0000625, 1)):      # 1.8, 2.2, 2.8 and 3.2 beats are not sure
-            assert groups(at(5, gap, 5), 5., 600, sure=True) == ([[2, 2]] if whole else [])
+            assert groups(at(5, 5, 5, 5, gap, 5, 5, 5), 5., 600, sure=True) == ([[5, 4]] if whole else [])
+            assert groups(at(5, gap, 5), 5., 600, sure="file") == ([[2, 2]] if whole else []) and groups(at(5, gap, 5), 5., 600, sure=True) == []       # under seven one-beat gaps
+        # seven uneven one-beat gaps: around the pause 5.1 s is the median of the nearest six; deviations .5 .3 .1 .1 .2 .4 .5 s, usual .3
+        # width at 1, 2, 3 beats: 1.02 s (0.2 beats), 1.5 s, 2.25 s
+        uneven = lambda gap: groups(at(5, 4.6, 5.2, gap, 5.4, 4.8, 5.5, 5), 5., 600, sure=True)
+        for gap in (6.12, 8.7, 11.7, 13.05, 17.55): assert uneven(gap) == []
+        for gap in (6.1200625, 8.6999375, 11.7000625, 13.0499375, 17.5500625): assert uneven(gap) == [[4, 5]]
         assert steady(at(5.5, 4.5, 7, 7, 7), 5.) and not steady(at(5.5, 4.4999375, 7, 7, 7), 5.)      # a tenth, 40%
         assert beat(at(2.5, 8, 5, 5, 5, 5, 5)) == 5 and beat(at(2.5, 8, 5, 5, 5, 5)) is None           # 2.5 and 8 s are out
+    # every fourth click lost while the pace slows by a third: every pause is two beats of its surroundings, but not of the whole file
+    slow = np.round(np.cumsum(np.r_[20, 4 * 1.004 ** np.arange(71)]) * 16000) / 16000; slow = slow[np.arange(72) % 4 < 3]
+    assert voice(slow, 600, sure="file") == [[3, 3], [3, 3, 3]] and voice(slow, 600, sure=True) == []
     a = deal([3, 3, 2], 30000, rng); assert (a.sum(1) == 8).all() and a.min() == 2
     u, n = np.unique(a, axis=0, return_counts=True); assert len(u) == 6 and n.min() > 4700     # 6 ways, equally likely
     # gaps shuffled inside a train, kept when no click is alone, give the same chances
