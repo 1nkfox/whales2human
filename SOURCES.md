@@ -7033,6 +7033,15 @@ Training and rate checks reuse [S744C](#s744c-buzz-counts), also reading
 data/dswp/buzz_clicks.csv verified by the same manifest. No source data
 redistributed.
 
+## S-AEONP AEON, pairs of whales
+
+**University of New Hampshire and JASCO Applied Sciences** (2025). *AEON Raw Passive Acoustic Data*. NOAA National Centers for Environmental Information. [doi:10.25921/3xxc-dy12](https://doi.org/10.25921/3xxc-dy12), accessed 23 December 2026. Public bucket `noaa-passive-bioacoustic`, folder `aeon/audio/`. Found for this project by @yesetsissenov, who describes the Northeast Channel recorder in [#1675](https://github.com/DenisSergeevitch/whales2human/pull/1675).
+
+- **Used:** four-channel files at 16 kHz, three an hour. Northeast Channel `aeon1` AMAR511 (January 2022 to February 2023, WAV), `aeon1-nec` AMAR700 (to February 2024) and AMAR370 (April 2024 to April 2025), 244 m deep. `aeon2-ecs` AMAR705 (February 2023 to February 2024), 236 m. Wilmington Canyon `wil` AMAR371 (December 2020 to January 2022), 460 m.
+- **Checked:** [size and SHA-256 of the 611 recordings with a scored pair](experiments/aeon/sha256.csv).
+- **Terms:** the landing page names no licence. NOAA offers the data without warranty and asks for the citation. No audio is passed on, only times, directions and intervals we measured.
+- **Overlap:** the same sound as in [#1675](https://github.com/DenisSergeevitch/whales2human/pull/1675), [#1681](https://github.com/DenisSergeevitch/whales2human/pull/1681) and [#1863](https://github.com/DenisSergeevitch/whales2human/pull/1863). No overlap with [ADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), which ended in 2020.
+
 ## SADEON ADEON 4-channel bottom-lander acoustic archive
 
 **University of New Hampshire and JASCO Applied Sciences** (2020). *ADEON Raw Passive Acoustic Data* (2017–2020), NOAA National Centers for Environmental Information (NCEI), [doi:10.25921/0ysj-0c90](https://doi.org/10.25921/0ysj-0c90), [NCEI metadata landing page](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncei.pad%3AADEON_Raw_Data), Google Cloud Storage mirror `gs://noaa-passive-bioacoustic/adeon/` (BOEM Contract M16PC00003, ONR, NOAA). Consult the NCEI landing page for dataset access and citation terms; credit University of New Hampshire, JASCO Applied Sciences, the ADEON team, and NOAA NCEI.
