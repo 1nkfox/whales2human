@@ -130,6 +130,69 @@ A one-second clock shift changes that zero to one. The three
 alternative quarter-minute grids yield 1/32, 2/34 and 1/33.
 No stable precursor to reunion or general order is identified.
 
+## How informative is similar depth alone?
+
+An exploratory check prompted by the 100ab crossing uses an
+independent set of depth tags **without audio**. We cannot measure
+the distance between the Dominica whales with it. This tests whether
+a similar vertical trace can arise even for widely separated tracks.
+
+The [protocol and known first results](../../experiments/vertical-persistence/geography.md)
+describe eight 1 Hz tags from the Gulf of California, 2007.
+Of 34,524 clean overlapping pair-minutes, 870 put both tags
+≥30 m deep with a gap ≤10 m. Extending the two trailing speeds
+reduces mean absolute error for the gap a minute later from 31.47
+to 14.41 m. These are repeated samples from the same dives.
+
+| Speeds at the pivot | Minutes | Gap ≥30 m a minute later |
+| --- | ---: | ---: |
+| Opposite, both at least .5 m/s | 44 | 44 |
+| Same direction, both at least .5 m/s | 68 | 21 |
+| At least one slower | 758 | 283 |
+
+All 44 opposite cases also had a ≥30 m gap a minute earlier and
+reversed depth order. There are 44 distinct passages by the ten-minute
+rule, nine pairs on ten dates. MAE in this group falls from 114.59 to
+25.32 m. But **44/44 depends on the grid**. Varying the phase by
+0–59 s, 37–65 opposite pivots qualify per grid, with up to four
+misses. 52 of 60 grids include a miss. These are overlapping views
+of the same records. On the original grid 33/36 long shifts of the
+second tag give at least the observed fraction of strict crossings
+among close depths (observed 5.06%, shifted median 6.57%).
+Shifts change the contributing intervals and cannot test communication.
+
+The two GPS fixes need not be simultaneous. For the nearest acceptable
+fix on each animal subtract 500 m error per fix and allow travel at
+5 m/s over both fix ages plus 120 s per clock. Under these assumptions
+the lower bound still exceeds 1 km in 17/44 passages. The less and
+more conservative versions give 21 and 14. All 17 pass the additional
+bracketing check. Both original fixes have ≥6 satellites in 11 of 17.
+Reselecting among ≥6-satellite fixes gives 16 with adequate brackets
+and a bound >1 km. March contributes 0/17, April 10/20, across
+deployment cohorts 7/7 under the primary rule. One animal contributes
+15 of 17 including all ten within April. Range and cohort are
+confounded. The bounds depend on assumed errors and swim speeds.
+
+Clock error can also break the depth pairing itself. Moving the second
+clock −10 or +10 s leaves only 5 or 9 of those same 17 far crossings at
+the exact same minute and direction. At ±60 s neither retains any.
+A further post hoc diagnostic allows the pivot to move by up to 300 s
+on each tag. Require the same directions, a continuous stretch on each
+with valid windows, depth ≥30 m and unchanged sign of the trend between
+the two endpoint means. Keep the original GPS fixes but recompute their
+ages. For every integer relative shift within ±10, ±60, ±120 and ±240 s,
+respectively 17, 10, 3 and 1 passages still admit a far crossing somewhere
+on those limbs. This search tests compatibility, with many chances per
+passage. It cannot validate the clocks.
+
+This adds a physical counterexample under stated assumptions. Depth
+agreement alone cannot establish who is close enough to hear whom.
+See also @Danikanik on [depth at a distance](far-depth.md) and
+@tutaf on [tag clocks](../current/gulf-clocks.md). The first local
+counts were known when we committed this extension. A separate
+implementation using integer pressure sums reproduced the main counts,
+forecast errors, geographic bounds and clock diagnostic.
+
 ## Replay
 
 [Full rules, dates, caveats and amendments](../../experiments/vertical-persistence/plan.md).
@@ -187,3 +250,19 @@ rebuilt the risk sets and endpoints from source, including the single
 censored window. A separate pressure calculation recovered the signed
 crossing. Longer ordinary-click runs excluding coda neighbourhoods
 also recovered the same four usable pairs.
+
+### Independent movement control
+
+Irvine, Mate, Palacios & Follett (2019),
+[Movebank](https://doi.org/10.5441/001/1.rj857167), CC0.
+Use Python 3.12 and NumPy 2.3.5 from the repository root.
+The script checks [both hashes](../../experiments/far-depth/inputs.sha256)
+before rebuilding the depths. No locations are needed in the repository.
+
+```bash
+G=$(mktemp -d)
+url=https://datarepository.movebank.org/server/api/core/bitstreams
+curl -fL "$url/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content" -o "$G/accessory.csv.zip"
+curl -fL "$url/c4d5b47d-1df6-4ffb-a86c-863a09ed1e61/content" -o "$G/gps.csv"
+python -I experiments/vertical-persistence/gulf.py "$G"
+```
