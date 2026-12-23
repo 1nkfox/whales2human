@@ -9,6 +9,7 @@ import signal_side as a
 import motion as m
 import tracks
 import run
+import screen
 
 
 class Checks(unittest.TestCase):
@@ -74,6 +75,52 @@ class Checks(unittest.TestCase):
         u = np.array([-1,1])
         ref = run.rotation(np.zeros(2),-5*u,u,5*u,[np.arange(2)])
         self.assertEqual(ref["upper"],.5)
+
+
+class Inventory(unittest.TestCase):
+    def setUp(self):
+        self.xy = [[-20,0],[-10,0],[0,0],[-10,90],[0,100]]
+        self.r = dict(group="demo",receiver="b",source="a",t=60,uncertainty=.5,
+                      radius=1.,points=[self.xy]*3,clicks=5,followed=True,
+                      **dict.fromkeys(screen.FLAGS, True))
+
+    def test_reject_invalid(self):
+        for patch in (dict(outcome=0), dict(t=float("nan")), dict(points=[[1]]),
+                      dict(radius=-1), dict(clicks=True), dict(aligned=1)):
+            with self.assertRaises(ValueError):
+                screen.inventory([self.r | patch])
+
+    def test_missing_or_conflicting(self):
+        reflected = (np.array(self.xy)*[1,-1]).tolist()
+        for patch, why in [(dict(points=[self.xy]*2+[reflected]), "clock_disagreement"),
+                           (dict(uncertainty=.5001),"clock"), (dict(radius=None),"position"),
+                           (dict(source="b"),"identity"), (dict(source=None),"identity"),
+                           (dict(radius=2.),"ambiguous_separation"),
+                           (dict(covered=False),"covered")]:
+            x = screen.inventory([self.r | patch])
+            self.assertEqual(x["counts"]["dense"], {why:1})
+
+    def test_followup(self):
+        rows = [self.r | dict(t=90,clicks=4), self.r | dict(t=89.999),
+                self.r | dict(followed=False), self.r | dict(receiver="c",t=65)]
+        x = screen.inventory(rows)
+        self.assertEqual(x["counts"]["dense"],dict(censored=1,spacing=1,separating_left=1))
+        self.assertEqual(x["counts"]["sparse"],dict(separating_left=1))
+        self.assertEqual(x["groups_with_both_separating"],1)
+        self.assertFalse(x["minimum_counts_only"])
+        self.assertEqual(screen.inventory([self.r,self.r | dict(source="c")])
+                         ["counts"]["dense"],dict(simultaneous=2))
+
+    def test_support(self):
+        right = (np.array(self.xy)*[1,-1]).tolist()
+        rows = []
+        for i in range(10):
+            r = self.r | dict(group=str(i))
+            rows.extend([r,r | dict(points=[right]*3,t=90),r | dict(clicks=3,t=120)])
+        x = screen.inventory(rows)
+        self.assertTrue(x["minimum_counts_only"])
+        self.assertEqual(x["dense_separating_right"],10)
+        self.assertFalse(screen.inventory(rows[1:])["minimum_counts_only"])
 
 
 if __name__ == "__main__":
