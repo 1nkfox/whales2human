@@ -161,14 +161,15 @@ def summarize(rows):
                   np.round((deltas.sum(1,keepdims=True)-deltas)/(len(clusters)-1),5))
 
 
-records = []
-for r,cuts,bg in screen():
-    for key in ('spectrum','level','background'):
-        for balanced in (False,True):
-            u,v = [choose(feature(z,key),balanced) for z in (bg if key=='background' else cuts)]
-            records.append(dict(clip=r['clip'],cluster=r['cluster'],rho=r['rho'],truth=r['truth'],
-                                method=key,balanced=balanced,left=u,right=v,status=status(u,v,r['truth'])))
-save('decisions',records)
-summarize(records)
-print('absolute rho below .99')
-summarize([r for r in records if abs(r['rho'])<.99])
+if __name__ == '__main__':
+    records = []
+    for r,cuts,bg in screen():
+        for key in ('spectrum','level','background'):
+            for balanced in (False,True):
+                u,v = [choose(feature(z,key),balanced) for z in (bg if key=='background' else cuts)]
+                records.append(dict(clip=r['clip'],cluster=r['cluster'],rho=r['rho'],truth=r['truth'],
+                                    method=key,balanced=balanced,left=u,right=v,status=status(u,v,r['truth'])))
+    save('decisions',records)
+    summarize(records)
+    print('absolute rho below .99')
+    summarize([r for r in records if abs(r['rho'])<.99])
