@@ -12956,13 +12956,16 @@ Each headerless TSV row gives excerpt, B row and click, A row and click (all one
 
 ## Entry exposure and next-gap residual
 
-[T02 result](../theories/failed/entry-exposure.md) В· [frozen plan](entry-exposure-plan.md) В· [independent check](entry_exposure_check.py).
+[T02 result and dated owner-review correction](../theories/failed/entry-exposure.md) · [frozen plan](entry-exposure-plan.md) · [original independent check](entry_exposure_check.py) · [review scorer](entry_exposure_review.py) · [review checker](entry_exposure_review_check.py) · [full-source duplicate diagnostic](entry_exposure_source_duplicate_audit.py).
 
 Save the pinned [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) outside the checkout at `$D/S01/sperm-whale-dialogues.csv`. Use Python 3.11 or newer; no external package or download is needed for this analysis.
 
 ```sh
 python3 -I experiments/entry_exposure.py --s01 "$D/S01/sperm-whale-dialogues.csv" --shifts 9999 --seed 26122304 --details
 python3 -I experiments/entry_exposure_check.py --s01 "$D/S01/sperm-whale-dialogues.csv" --shifts 9999 --seed 26122304
+python3 -I experiments/entry_exposure_source_duplicate_audit.py --s01 "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/entry_exposure_review.py --s01 "$D/S01/sperm-whale-dialogues.csv" --shifts 9999 --seed 26122304
+python3 -I experiments/entry_exposure_review_check.py --s01 "$D/S01/sperm-whale-dialogues.csv" --shifts 9999 --seed 26122304
 ```
 
 Expect 2,977 rows in the 13 canonical tag views, four REC excerpts excluded for missing `Whale` labels (12 rows), and 2,741 retained rows. The unit is a host gap and its following same-row gap: 9,755 pairs over 13 dates (2,538 entry, 7,217 no-entry). The equal-date signed residual difference is в€’21.604 ms. The 9,999 circular shifts give median в€’19.217 ms, 95th percentile в€’12.957 ms and upper-tail p .7366. The terminal host gap of 2,737 rows has no same-row following gap; this is missing follow-up, not silence. The detailed scorer output prints each scored REC, source row and gap index plus the null values.

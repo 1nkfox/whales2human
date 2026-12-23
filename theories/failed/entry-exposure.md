@@ -54,3 +54,59 @@ python3 -I experiments/entry_exposure_check.py --s01 "$D/S01/sperm-whale-dialogu
 Both implementations agree exactly on checksum, 2,741 retained rows, four excluded RECs, 9,755 scored gaps, each date count and difference, observed statistic, null median, 95th percentile and p-value. `--details` prints every scored source locator and the full null distribution; it does not reproduce source rows.
 
 This is an audit of a timing association on old, reused annotations, not a biological replication. `Whale` labels are local retrospective roles; S01 does not localize these events or show that B heard an entry. A circular shift cannot represent unrecorded calls, audibility, changing source distance or every possible shared context. S01 reuse terms are described in [the source ledger](../../SOURCES.md#s01-dominica-dialogues); no source table or audio is redistributed.
+
+## Owner-review exploratory correction (2026-12-23)
+
+This is a dated post-result reanalysis prompted by [owner review 6474426120](https://github.com/DenisSergeevitch/whales2human/pull/1911#pullrequestreview-6474426120). It preserves the original score and its interpretation above. The revised analysis remains exploratory and reuses the same S01 release; it is not a confirmation or a causal test.
+
+### Source and duplicate audit
+
+The complete pinned file has 3,840 rows and 13,988 possible same-row adjacent gap pairs before analytic eligibility. Twenty-two rows in five RECs have local `Whale` labels outside 1–5; excluding each entire affected REC removes 260 rows and 986 possible gap pairs, leaving 3,580 role-valid rows and 13,002 available pairs. The affected REC groups are sw061b001_7071 (35 rows, 106 pairs, 3 invalid labels), sw061b002_14375 (110, 439, 1), sw078a001_3209 (66, 294, 6), sw119a001_3559 (25, 75, 2), and sw119b001_1690 (24, 72, 10). This is broader than the original 13-tag analysis, which encountered four invalid RECs containing 12 rows because sw119b was outside that preselected view set.
+
+A counts-only same-day full-source diagnostic found 375 candidate edges, 317 safely collapsed components (317 later-copy rows), and 13 ambiguous components containing 62 rows. Under the strict analytic rule, ambiguous rows are excluded, not labeled as copies. Across all 3,840 source rows, the strict rule would remove 379 rows and 1,223 potential pairs. Within the 3,580 role-valid analytic rows, it removes 293 safe later copies plus 62 ambiguous rows (355 total), leaving 3,225 rows and 11,859 pairs. The 13 ambiguous components are retained only in the all-rows sensitivity. Removing a row never joins neighboring rows or changes adjacency within another source row.
+
+### Local matched comparison
+
+The primary match pairs an entry gap with a no-entry gap in the same REC, local role and gap ordinal, with host durations within 10%; no future gap length is used to match. Pair-label swaps leave recorded turn timing intact. Fixed panels are the original seven development dates and six previously examined later dates.
+
+| Panel | Pairs | O (ms) | Null median M (ms) | Excess E=O−M (ms) | Upper p | +1 ms floor |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Development (7 dates) | 1,675 | −1.649 | −0.009 | −1.639 | .8647 | Fails |
+| Later (6 dates) | 461 | −1.977 | −0.010 | −1.967 | .9642 | Fails |
+
+The later dates remain exploratory. The all-rows sensitivity, retaining ambiguous components, gives 1,848 development pairs (O −1.694, M +0.009, E −1.703 ms, p .8980) and 518 later pairs (O −2.180, M −0.030, E −2.150 ms, p .9801). It does not change the direction of the excess.
+
+| Panel | Date | Matched pairs | Mean residual difference (ms) |
+| --- | --- | ---: | ---: |
+| Development | 2014-04-16 | 77 | +1.708 |
+| Development | 2014-04-24 | 27 | +0.588 |
+| Development | 2014-04-29 | 10 | −5.122 |
+| Development | 2015-03-02 | 869 | −1.378 |
+| Development | 2015-03-19 | 91 | −2.385 |
+| Development | 2015-03-26 | 338 | −3.089 |
+| Development | 2015-03-31 | 263 | −1.862 |
+| Later | 2015-04-01 | 84 | +2.102 |
+| Later | 2015-04-07 | 19 | −2.036 |
+| Later | 2015-04-10 | 191 | −4.228 |
+| Later | 2016-04-24 | 17 | +2.469 |
+| Later | 2016-05-12 | 122 | −6.076 |
+| Later | 2016-05-13 | 28 | −4.095 |
+
+### Whole-REC sensitivity
+
+A whole-REC circular shift is included only as a sensitivity. It breaks observed cross-role turn-taking and cannot isolate a local interruption effect. Each panel requires valid entry and no-entry observations on every fixed date; invalid complete draws are rejected without using the statistic. Both panels obtained 9,999 valid draws before the fixed 9,990,000-attempt cap.
+
+| Panel | O (ms) | M (ms) | E (ms) | Upper p | Attempts (rejected) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development (7 dates) | −35.706 | −34.409 | −1.297 | .6026 | 10,005 (6) |
+| Later (6 dates) | −15.541 | −15.877 | +0.336 | .4713 | 10,375 (376) |
+
+The local matched excess misses the +1 ms useful-effect floor in both panels, and neither panel has an upper-tail result. No evidence supports a positive next-gap excess after an entry under these comparisons. The data remain retrospective and unlocalized; the label-swap association is not evidence that a whale heard or responded to another.
+
+Replay with the pinned source CSV:
+
+```sh
+python3 -I experiments/entry_exposure_source_duplicate_audit.py --s01 "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/entry_exposure_review.py --s01 "$D/S01/sperm-whale-dialogues.csv" --shifts 9999 --seed 26122304
+python3 -I experiments/entry_exposure_review_check.py --s01 "$D/S01/sperm-whale-dialogues.csv" --shifts 9999 --seed 26122304
+```
