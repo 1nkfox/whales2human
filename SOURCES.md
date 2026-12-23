@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-23 | @SeiOkami · [#1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) | [T01 matched lead-lag test of partner buzz starts](theories/current/buzz-lead-lag.md) | Reuse S160W 2019 paired-tag minute tables for `ind`, `datetime`, `depth_first`, `BUZZ_pres` and `fitBool_baseline` on deployments 241, 244, 255 and 259. Nine matched lead/lag anchor pairs; no deployment met the 10-pair support floor. Derived counts only; no raw source rows redistributed. |
 | 2026-12-23 | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) | [T-1850 The side of rolling killer whales](theories/current/orca-side.md) | Depth, body angles and raw axes of 25 killer whale tags of Tennessen, Holt, Wright and colleagues, [S1850K](#s1850k-killer-whale-tags). New source. No source rows published. |
 | 2026-12-23 | @Serouce · [#184](https://github.com/DenisSergeevitch/whales2human/pull/184) | [T-184](discoveries/closing-ceiling.md) | Reuse [S02](#s02-pacific-codas) Pacific v2 intervals, [S01](#s01-dominica-dialogues) dialogue development dates and [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md). Split each launch matched advantage by final length and by trigger click, and score a ≥12-click restricted pool with the unchanged W01 rule and launch matching. SHA-256 checked; no new data, no source rows republished. |
 | 2026-12-23 | @Serouce · [PR #239](https://github.com/DenisSergeevitch/whales2human/pull/239) | [T-239](discoveries/t01-deeper-endpoint.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles and starts with [S06](#s06-depth-and-posture) v2 pressure on the seven F05 primary tags. Reuse F05 processing unchanged and score a 30 m crossing within 60 s. SHA-256 checked; no new data, no sensor traces redistributed. |
@@ -3410,8 +3411,7 @@ Link only. No raw tracks, code or tables redistributed.
   241a/b, 244a with 245a, 255b/c and 259a/b. Use the published
   S164F assignment to exclude double deployments.
 
-  [T01 matched lead-lag, @SeiOkami, #1914](https://github.com/DenisSergeevitch/whales2human/pull/1914)
-  uses `mtab` `ind`, `datetime`, `depth_first`, `BUZZ_pres` and
+  T01 matched lead-lag uses `mtab` `ind`, `datetime`, `depth_first`, `BUZZ_pres` and
   `fitBool_baseline` on 241a/b, 244a/245a, 255b/c and 259a/b. A
   minute-grid lead-placebo association reanalysis on previously used
   recordings; no raw source rows are redistributed. Credit Wensveen et
