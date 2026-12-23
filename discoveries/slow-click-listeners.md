@@ -1,4 +1,4 @@
-# [NEW] · Hunting whales go on hunting when another whale begins to make slow clicks
+# T-2038 · Hunting whales go on hunting when another whale begins to make slow clicks
 
 Male sperm whales make *slow clicks*, one every 5 to 8 seconds. They are thought to be a signal to other whales. We listened to what the others do. **In 1,047 cases nothing changed.** The others clicked 27.1% of the time in the minute before the first slow click and 1.0 points less in the minute after (-2.7 to +0.5). Random moments of the same recordings vary as much.
 
