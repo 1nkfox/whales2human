@@ -194,3 +194,14 @@ For the whole-tag deletion check, omit any links to removed tags,
 and omit A if it has no surviving B. Use the original clock links
 except for the separate refit check. A clock refit removes annotations
 on A only. Calculate last D on the grouped second grid with history.
+
+08:40 UTC after nearest-only result (1 occupied J, 0 S in 12
+pairs). That rule can pick one edge of a descent. Keep the 12
+selected pairs of descents fixed, average the eligible original
+matched blocks joining each ordered pair uniformly. Report the
+distribution of total occupied J blocks by convolution of these
+twelve Bernoulli distributions, the chance of one or fewer and
+the expected occupied count on each side. These are design
+weights, not probability of the hypothesis. Use exact midpoint
+of the two central values in the 50-sample check and compare
+the initial upper-middle implementation.
