@@ -33,6 +33,12 @@ D = np.array([[km(a, b) if a != b else 0 for b in site] for a in np.unique(site)
 D = D[np.unique(site, return_inverse=True)[1]]
 for lo, hi in ((90, 250), (250, 500), (500, 1000)):
     show(f"another station {lo} to {hi} km away", b=(D > lo) & (D <= hi))
+print("ONE WHALE HEARD TWICE can make whales of one station alike, but not whales of two stations")
+less = lambda p, q: "  ".join("%s %+.2f (%+.2f to %+.2f)" % (n, *x) for n, x in zip(("same", "another", "difference"), interval([p, q]))) + f"  {p[2].sum()}/{(p[2] > 0).sum()} and {q[2].sum()}/{(q[2] > 0).sum()}"
+once = one & (gap < .02)
+for name, a, b in (("one recording, so two whales for certain", once, ~one & (gap < 3)), ("the same without ble", once & (site != "ble") & (site != "ble")[:, None], ~one & (gap < 3)),
+                   ("3 to 12 hours apart, both", one & (gap >= 3) & (gap < 12), ~one & (gap >= 3) & (gap < 12))):
+    print(f"{name:58s}" + less(blocks(hour, y, a, total), blocks(hour, y, b, total)))
 rng = np.random.default_rng(1)
 print("PLANTED: a common part of all stations, drawn anew for every 12 hours, that carries a share of the spread")
 twelve = (hour // 12).astype(int)

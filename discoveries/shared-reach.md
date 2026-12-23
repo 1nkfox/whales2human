@@ -49,6 +49,10 @@ A seafloor lander tells the direction and the distance of every whale. We took t
 | Only whales that have both kinds of partner | +0.25 (+0.15 to +0.44) | +0.05 (-0.06 to +0.16) | +0.20 (+0.09 to +0.38) |
 | Without Blake Escarpment | +0.46 (+0.35 to +0.60) | +0.03 (-0.14 to +0.20) | +0.43 (+0.24 to +0.64) |
 
+| Two whales for certain | +0.41 (+0.30 to +0.54) | +0.05 (-0.12 to +0.18) | +0.36 (+0.20 to +0.56) |
+
+One whale can be heard twice at one station but not at two. The planned rows do not exclude it. In the last row the two whales of one station are in the same recording, and those of two stations at most 3 hours apart. It stands.
+
 Only the first row was planned. The difference stands in each season and without any one station ([test](../experiments/moves-together/wide-test.txt), [checks](../experiments/moves-together/wide-after.txt)).
 
 **A weak common part of the whole coast is not excluded.** We planted one that changes every 12 hours. If it carried 30% of the spread in pace, the interval of another station would lie above 0 in 68% of runs, and at 10% in only 10%.
