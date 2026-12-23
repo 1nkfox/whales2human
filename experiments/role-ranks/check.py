@@ -5,6 +5,7 @@ import sys
 from random import Random
 from collections import Counter, defaultdict
 from fractions import Fraction as F
+from itertools import accumulate
 from pathlib import Path
 from statistics import mean
 from itertools import combinations
@@ -199,3 +200,29 @@ for average in (False, True):
         tally("relative", guard, average)
 tally("count")
 tally("parent")
+
+
+# Added after scoring following the shared-click concern in #1923. Keep the
+# historical rows without timestamps out of this screen. Match within excerpt.
+def no_coincidences(rows):
+    groups = defaultdict(lambda: ([], []))
+    for (tag, gaps), file, row, who, start, bits, label in rows:
+        if tag.startswith("sw") and who and multiplicity[tag, gaps] == 1:
+            marks = list(accumulate(gaps, initial=start))
+            groups[tag, file][int(who == 1)].append((row, marks))
+    remove = set()
+    pairs = 0
+    for (tag, file), (others, focal) in groups.items():
+        for i, a in focal:
+            for j, b in others:
+                if a[-1]+100000 < b[0] or b[-1]+100000 < a[0]:
+                    continue
+                if sum(any(abs(x-y) <= 100000 for y in b) for x in a) >= 2:
+                    pairs += 1
+                    remove.update(((tag, file, i), (tag, file, j)))
+    print("post hoc overlapping marks", pairs, "dropped calls", len(remove))
+    return [r for r in rows if (r[0][0], r[1], r[2]) not in remove]
+
+
+seen = no_coincidences(seen)
+tally("relative")
