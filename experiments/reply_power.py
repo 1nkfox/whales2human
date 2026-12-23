@@ -142,6 +142,13 @@ class Test:
         Z = np.column_stack([np.ones(len(y)), (self.X - self.X.mean(0)) / np.where(self.X.std(0) == 0, 1, self.X.std(0))])
         return float(self.fit(Z, ((self.cue - self.cue.mean()) / self.cue.std())[None], y, None)[0, -1])
 
+    def slope(self, y, keep=None):
+        """Coefficient of the cue per standard deviation over all cases, fitted to the cases in `keep`."""
+        keep = np.ones(len(y), bool) if keep is None else keep
+        Z = np.column_stack([np.ones(len(y)), (self.X - self.X.mean(0)) / np.where(self.X.std(0) == 0, 1, self.X.std(0))])
+        z = (self.cue - self.cue.mean()) / self.cue.std()
+        return float(self.fit(Z[keep], z[None, keep], y[keep], None)[0, -1])
+
     def link(self, y):
         """Partial correlation of cue and reply beyond the baseline. Its square is the share of squared error the cue removes."""
         X = np.column_stack([np.ones(len(y)), self.X])
@@ -225,6 +232,7 @@ def main():
     a.add_argument("--shared", type=int, choices=(0, 1), default=1)
     a.add_argument("--worlds", type=int, default=60)
     a.add_argument("--gain-only", action="store_true", help="after review: count only worlds whose gain is no better than the real one, without shuffles")
+    a.add_argument("--slopes", action="store_true", help="after review: coefficients of the real and the drawn replies, all dates and without each date")
     a = a.parse_args()
     t = Test(a.test, a.dialogues)
     begun = t.start(t.y)
@@ -238,6 +246,15 @@ def main():
         return
     w = t.strength(a.link, a.shared) if a.effect is None else a.effect
     name = f"{a.test}: {f'link {a.link}' if a.effect is None else 'fixed effect'}, next start {'shared' if a.shared else 'ignored'}"
+    if a.slopes:
+        sets = {"all": np.ones(len(t.y), bool)} | {d: t.tag != d for d in t.views}
+        worlds = [t.draw(w, a.shared, np.random.default_rng([k, int(100 * a.link), a.shared])) for k in range(a.worlds)]
+        for d, keep in sets.items():
+            r = t.slope(t.y, keep)
+            s = np.array([t.slope(y, keep) for y in worlds])
+            print(f"{name}: {'all dates' if d == 'all' else 'without ' + t.m.DEV[d]}, {keep.sum()} cases, real {r:+.3f} (odds x{np.exp(r):.2f}), "
+                  f"drawn median {np.median(s):+.3f}, lowest {s.min():+.3f}, no higher than the real one {(s <= r).sum()} of {a.worlds}", flush=True)
+        return
     out, low, links, sixty = Counter(), 0, [], 0
     for k in range(a.worlds):
         rng = np.random.default_rng([k, int(100 * a.link), a.shared])

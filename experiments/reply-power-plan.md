@@ -69,3 +69,5 @@ A separate script without shared code rebuilds three tests from their plans (`ra
 A test is set aside if at size 0 it gives SUPPORT in more than 2 of 60 worlds.
 
 **More worlds, after all results were known.** The planned reading rested on two tests with exactly 3 of 60 worlds. `--gain-only` repeats reading 2 with 1,000 worlds for every test, with the limit kept at 5%. Its first 60 worlds are the published ones.
+
+**Coefficients, after review and after all results were known, 2026-12-23.** @DenisSergeevitch showed that the gain alone cannot rule out or leave open a doubling, because it ignores the direction of the link. `--slopes` compares the coefficient of the real replies with that of 1,000 drawn worlds, for all 14 yes/no tests, with all dates and with each date left out. The limit stays at 5%. Post hoc.

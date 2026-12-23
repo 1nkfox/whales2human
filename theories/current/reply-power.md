@@ -1,9 +1,9 @@
 # T-2103 · Could the retired reply tests have found an effect?
 
-**Strong links between a call and the reply are mostly settled, modest ones are not.** Twenty questions about replies were asked of the same seven dates off Dominica. Nineteen were set aside, and all twenty withdrew the claim about how much they could see. We planted effects of known size and applied each test's own corrected rule.
+**These recordings speak against a strong link in most of the tests, and against doubled odds of a reply in 13 of 14.** Twenty questions about replies were asked of the same seven dates off Dominica. Nineteen were set aside, and all twenty withdrew the claim about how much they could see. We planted effects of known size and applied each test's own corrected rule.
 
 - **A link of .3** (partial correlation of cue and reply beyond the baseline): 16 of 20 tests would have found it or rule it out. The same 16 pass with 1,000 worlds in place of 60, one of them close to the limit.
-- **A doubling of the odds of yes** for each standard deviation of the cue, checked after the planned result: 8 of 14 yes/no tests rule it out. **The other six could have missed it.**
+- **A doubling of the odds of yes** for each standard deviation of the cue, checked after the planned result: the recordings speak against it in 13 of 14 yes/no tests. T-251 stays open. In three of the 13 this rests on one date.
 
 No verdict of a page changes here. The size .3 can be a very strong effect, see [below](#how-strong-is-3).
 
@@ -51,28 +51,32 @@ Several calls can share one next start of another whale. This was the fault of t
 
 The size is the partial correlation of cue and reply. Its square, 9%, is the share of squared error removed in one linear fit of all cases. It is not the gain to expect on held-out dates, least of all for yes/no replies and types. For yes/no replies the same .3 needs very different effects: odds of a reply 2 to 4 times higher for each standard deviation of the cue in eight tests, **5 to 7 times in three**, and more than 50 times in T-251, T-259 and T-260. There the cue is uneven or follows the baseline, so much of its effect does not count as a link beyond it. In T-260 the link does not get above about .28.
 
-So after the planned result we planted the same moderate effect in all 14 yes/no tests, twice the odds for each standard deviation:
+So after the planned result we planted the same moderate effect in all 14 yes/no tests, twice the odds for each standard deviation of the cue. **After review we compare the coefficient of the cue and not only the gain.** The gain cannot tell the direction of a link. The coefficient can: it is the change in log odds for each standard deviation, fitted to all seven dates with the baseline. Doubled odds are +0.69. We drew 1,000 worlds in each scenario and counted those with a coefficient as low as the real one. Shared / own, limit 5% as before.
 
-| Question | Found | As poor as the real gain | Doubling ruled out |
-| --- | ---: | ---: | --- |
-| [T-263](../failed/regular-invites.md) · regular invites | 35 / 45 | 0 / 0 | Yes |
-| [T-254](../failed/fast-invites.md) · fast invites | 39 / 52 | 0 / 0 | Yes |
-| [T-262](../failed/rare-invites.md) · rare invites | 59 / 59 | 0 / 0 | Yes |
-| [T-265](../failed/speedup-invites.md) · speedup invites | 51 / 52 | 0 / 0 | Yes |
-| [T-258](../failed/opener-invites.md) · opener invites | 47 / 55 | 0 / 0 | Yes |
-| [T-267](../failed/stereotyped-run.md) · stereotyped run | 49 / 51 | 0 / 0 | Yes |
-| [T-255](../failed/floor-holding.md) · floor holding | 48 / 56 | 1 / 0 | Yes |
-| [T-259](../failed/opening-pause-invites.md) · opening pause invites | 27 / 36 | 2 / 0 | Yes |
-| [T-268](../failed/switch-contagion.md) · switch contagion | 20 / 17 | 7 / 5 | No |
-| [T-257](../failed/matched-repeats.md) · matched repeats | 9 / 14 | 7 / 2 | No |
-| [T-261](../failed/rare-answers-rare.md) · rare answers rare | 27 / 34 | 8 / 2 | No |
-| [T-256](../failed/interrupted-yields.md) · interrupted yields | 16 / 22 | 4 / 11 | No |
-| [T-251](../failed/count-direction.md) · count direction | 0 / 1 | 13 / 11 | No |
-| [T-260](../failed/quick-answer-quick-return.md) · quick answer quick return | 11 / 6 | 27 / 23 | No |
+| Question | Real coefficient (odds) | Lowest drawn | As low as the real one | Without 2 March 2015 | SUPPORT, of 60 | Gain as poor, of 60 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [T-254](../failed/fast-invites.md) · fast invites | +0.13 (1.14) | +0.37 | 0 / 0 | +0.26, 0 / 0 | 39 / 52 | 0 / 0 |
+| [T-262](../failed/rare-invites.md) · rare invites | -0.02 (0.98) | +0.43 | 0 / 0 | +0.21, 0 / 0 | 59 / 59 | 0 / 0 |
+| [T-265](../failed/speedup-invites.md) · speedup invites | -0.07 (0.93) | +0.39 | 0 / 0 | −0.14, 0 / 0 | 51 / 52 | 0 / 0 |
+| [T-258](../failed/opener-invites.md) · opener invites | -0.05 (0.95) | +0.41 | 0 / 0 | +0.00, 0 / 0 | 47 / 55 | 0 / 0 |
+| [T-259](../failed/opening-pause-invites.md) · opening pause invites | -0.17 (0.84) | +0.22 | 0 / 0 | −0.05, 0 / 0 | 27 / 36 | 2 / 0 |
+| [T-260](../failed/quick-answer-quick-return.md) · quick answer quick return | -0.55 (0.57) | +0.04 | 0 / 0 | −0.88, 0 / 0 | 11 / 6 | 27 / 23 |
+| [T-263](../failed/regular-invites.md) · regular invites | +0.26 (1.29) | +0.22 | 0.1% / 0 | −0.01, 0 / 0 | 35 / 45 | 0 / 0 |
+| [T-255](../failed/floor-holding.md) · floor holding | +0.28 (1.33) | +0.21 | 1.2% / 0 | +0.20, 0.1% / 0 | 48 / 56 | 1 / 0 |
+| [T-261](../failed/rare-answers-rare.md) · rare answers rare | +0.12 (1.13) | +0.32 | 0 / 0 | +0.14, 0.8% / 0.3% | 27 / 34 | 8 / 2 |
+| [T-267](../failed/stereotyped-run.md) · stereotyped run | +0.08 (1.08) | +0.27 | 0 / 0 | +0.38, 2.8% / 1.1% | 49 / 51 | 0 / 0 |
+| [T-256](../failed/interrupted-yields.md) · interrupted yields | +0.09 (1.09) | +0.10 | 0 / 0 | +0.13, 6.1% / 6.6% | 16 / 22 | 4 / 11 |
+| [T-268](../failed/switch-contagion.md) · switch contagion | +0.03 (1.03) | +0.27 | 0 / 0 | +0.51, 21.1% / 18.2% | 20 / 17 | 7 / 5 |
+| [T-257](../failed/matched-repeats.md) · matched repeats | +0.18 (1.20) | +0.06 | 0.2% / 0.2% | +0.70, 50.6% / 51.8% | 9 / 14 | 7 / 2 |
+| [T-251](../failed/count-direction.md) · count direction | +0.47 (1.59) | −0.41 | 22.0% / 18.5% | −0.24, 0.8% / 0.3% | 0 / 1 | 13 / 11 |
 
-With 1,000 worlds the same eight rule out a doubling (at most 2.0%) and the same six do not (6.6% to 40% when next starts are shared).
+**The recordings speak against a common doubling in 13 of 14 tests.** Only [T-251](../failed/count-direction.md) stays open: 149 cases, and 22% / 18.5% of the worlds are as low.
 
-**These six are the ones to reopen first** if new recordings come. A miss on S01 says little about a moderate effect there.
+- **T-260 points the other way.** Its small positive gain comes from odds of 0.57 and not from the predicted link.
+- **Three of the 13 rest on one date.** 2 March 2015 holds more than half of their cases. Without it T-257 has odds of 2.00 and T-268 of 1.67, and a doubling would fit both. T-256 passes the limit slightly. T-251 goes the other way: without that date its coefficient is negative. No other single date changes a reading. That date is part of the evidence, so the reading stays, but it needs a second date like it.
+- **The strict rule is a separate matter.** With doubled odds it gives SUPPORT in 0 or 1 of 60 worlds for T-251 and in 6 to 22 for T-256, T-257, T-260 and T-268. So a missing SUPPORT there says little by itself. The coefficient says more.
+
+All of this was done after the results were known. The planted doubling is the same on every date.
 
 ## Compared with the earlier audit
 
@@ -82,14 +86,16 @@ With 1,000 worlds the same eight rule out a doubling (at most 2.0%) and the same
 
 - **The first design failed and is withdrawn.** It kept the replies and handed the cues out again. The size reached was wrong and dates could not differ, as the [plan](../../experiments/reply-power-plan.md#second-design-2026-12-23) says. The second design was written after seeing it. Readings and limits stayed the same.
 - The planted effect has the shape the model looks for and is equal on all dates. An effect in some whales or some situations is harder to find, so real chances are lower.
-- 60 worlds leave an error of up to 6 points in 100. The *found* counts still rest on 60, so those near 48 can fall on either side. No reading hangs on them alone.
+- 60 worlds leave an error of up to 6 points in 100. The SUPPORT counts still rest on 60, so those near 48 can fall on either side. No reading hangs on them alone.
 - In T-261 the published test defines replies anew for each held-out date. Our drawn replies use one definition, and the compared real gain is +.00062, not +.00088.
 - S01 is a partial annotation with local caller numbers. All pages say so, and it stays true.
 - [T-240](../failed/final-slowdown.md), the first test of the series, has another program and is not included.
 
 ## Corrected after review
 
-@siriusfreak reran much of this and found that the replies of T-252 were drawn from a type table smoothed with .2 for each cell, while the test itself uses 1. With 1 in both places T-252 finds .3 in 28 / 30 worlds and not 31 / 33, and 1 / 1 worlds are as poor as the real gain and not 1 / 2. Its reading, the 16 of 20 and the zero false support stay. The same review asked for the plainer wording of the two scenarios and of the 9%.
+**2026-12-23, @DenisSergeevitch.** This page said that six yes/no tests (T-251, T-256, T-257, T-260, T-261, T-268) could have missed a doubling of the odds and should be reopened first. **That was wrong for five of them.** It rested on the gain alone, which ignores the direction of the link. The reviewer rebuilt seven tests with separate code and compared coefficients: 0 of 600 worlds as low as the real one for T-256, T-260, T-261 and T-268, 1 of 600 for T-257 and about 24% for T-251. We get the same with 1,000 worlds for all 14 tests. The reviewer also found that T-257 and T-268 lean on 2 March 2015 (+0.63 and +0.47 without it. The table has +0.70 and +0.51, because it keeps the standard deviation of all cases). The advice to reopen the six is withdrawn. The gain counts stay in the table.
+
+**Earlier the same day.** @siriusfreak reran much of this and found that the replies of T-252 were drawn from a type table smoothed with .2 for each cell, while the test itself uses 1. With 1 in both places T-252 finds .3 in 28 / 30 worlds and not 31 / 33, and 1 / 1 worlds are as poor as the real gain and not 1 / 2. Its reading, the 16 of 20 and the zero false support stay. The same review asked for the plainer wording of the two scenarios and of the 9%.
 
 ## Independent check
 
@@ -97,4 +103,4 @@ With 1,000 worlds the same eight rule out a doubling (at most 2.0%) and the same
 
 ## Next
 
-For a new reply test, plant the effect with the final rule before scoring, and state its size in odds as well. On new recordings start with the six tests above.
+For a new reply test, plant the effect with the final rule before scoring, and state its size in odds as well. Compare the coefficient as well as the gain. No test of this set is put first for new recordings. T-251 is the one where S01 leaves a doubling open, and for T-256, T-257 and T-268 one more long date would show whether the reading holds without 2 March 2015.
