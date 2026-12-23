@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2045](https://github.com/DenisSergeevitch/whales2human/pull/2045) by @SeiOkami. No discovery changed and the progress bar is unchanged. A route-disjoint split of the reused T-1533 Map Task groups exists: each balanced split has 64 dialogues on each side and no shared map or landmark IDs. First-word vocabulary still overlaps in 306–313 of 799 types, versus 328 in the original split. This is an exploratory split audit, not a new human-control or transition result; see [the aggregate report](experiments/content-route-split-audit.md).*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -24,6 +22,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#463](https://github.com/DenisSergeevitch/whales2human/pull/463). No discovery changed. The [W01 closing-cue listener test](theories/failed/w01-listener-start.md) found that adding the trigger raised date-averaged next-start error on the scored development dates. A later case audit left that failure in place. The planned secondary Brier score uses a leave-one-date-out rate model: pooled error 0.36117 to 0.37562, equal-date 0.31900 to 0.31603. W01 remains an ending forecast.*
 
 2026-12-23 · @weals-theater · [#1902](https://github.com/DenisSergeevitch/whales2human/pull/1902) · No discovery changed. [Only six May pairs could test the early-click bias and none met the lag tolerance](theories/current/pulse-rivals.md). Only six waveform pairs were available and the later interval export supplied no comparable overlaps.
+
+*Reviewed 2026-12-23 in [#2045](https://github.com/DenisSergeevitch/whales2human/pull/2045) by @SeiOkami. No discovery changed and the progress bar is unchanged. A route-disjoint split of the reused T-1533 Map Task groups exists: each balanced split has 64 dialogues on each side and no shared map or landmark IDs. First-word vocabulary still overlaps in 306–313 of 799 types, versus 328 in the original split. This is an exploratory split audit, not a new human-control or transition result; see [the aggregate report](experiments/content-route-split-audit.md).*
 
 *Reviewed 2026-12-23 in [#1867](https://github.com/DenisSergeevitch/whales2human/pull/1867). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the chance level of [#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860) is withdrawn, since tags without a whale pass it. A better one was tried on such tags first, and the shape of the push stands above it in 25 of 28 rests.*
 
