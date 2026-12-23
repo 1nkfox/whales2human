@@ -19,6 +19,12 @@ The scorer reproduced all 322 original T-103 eligible development events and the
 
 Only five dates contributed pseudo matches; `sw106a` and `sw114b` had none. Removing the preselected high-leverage 2014-04-16 `sw106a` date therefore leaves the same contrast. The primary gate remains inconclusive because real outcomes had only 7 reversals and 70 non-reversals, not the required 10 of each. The apparent positive contrast is small, descriptive and under-supported.
 
+## Post-score owner-review checks · 2026-12-23
+
+Leave-one-date-out contrasts are descriptive and change sign: +0.000169 without `sw119b`, +0.000440 without `sw061b`, +0.000075 without `sw078a`, +0.000128 without `sw090b`, and −0.000136 without `sw085a`. Removing `sw106a` leaves +0.000135 because it had no pseudo match. This sensitivity is not a new gate.
+
+The pseudo control is also imbalanced in recent annotated activity. By construction, all 77 pseudo windows have no annotated coda start in the preceding 10 s; 72 of 77 real windows do have at least one such start (only five do not). The comparison therefore cannot separate coda timing from surrounding call activity. This post-score screen weakens interpretation of the already inconclusive contrast; it does not alter the frozen outcome support or verdict.
+
 ## Reproduction and limits
 
 From the repository root, with pinned `retag.csv` and seven S06 files in `$D` outside the checkout (Python 3.11, NumPy and SciPy):

@@ -55,20 +55,26 @@ def candidate(tick, marks, sensors, real):
 def match(real, candidates):
     used = []
     pairs = []
+    unmatched = []
     for c in sorted(real, key=lambda z: (z.tick, z.row)):
         eligible = []
+        state_eligible = []
         for p in candidates:
-            if any(abs(p["tick"] - q) < 40 for q in used):
-                continue
             delta = np.abs((p["state"] - np.array(c.features[:6])) / SCALES)
             if np.max(delta) <= 0.5:
-                eligible.append((float(delta.sum()), p["tick"], p, delta))
+                item = (float(delta.sum()), p["tick"], p, delta)
+                state_eligible.append(item)
+                if not any(abs(p["tick"] - q) < 40 for q in used):
+                    eligible.append(item)
         if not eligible:
+            reason = ("all state-eligible pseudo controls were already taken under 40-tick spacing"
+                      if state_eligible else "no pseudo candidate within frozen state caliper")
+            unmatched.append({"tag": c.tag, "s19a_row": c.row, "real_tick": c.tick, "reason": reason})
             continue
         _, _, p, delta = min(eligible, key=lambda x: (x[0], x[1]))
         used.append(p["tick"])
         pairs.append((c, p, delta))
-    return pairs
+    return pairs, unmatched
 
 
 def main():
@@ -82,6 +88,7 @@ def main():
     by_tag = t103.groups(real)
     marks = t103.read_marks(a.calls, {"sw" + k[3:] for k in t103.DEV})
     pairs = []
+    unmatched = []
     for key, stop in t103.DEV.items():
         tag = "sw" + key[3:]
         path = a.tags / f"sw{key}prh10.mat"
@@ -92,15 +99,13 @@ def main():
             p = candidate(tick, marks[tag], s, actual)
             if p is not None:
                 ps.append(p)
-        pairs.extend(match(actual, ps))
+        matched, missed = match(actual, ps)
+        pairs.extend(matched)
+        unmatched.extend(missed)
 
     if not pairs:
         raise SystemExit("no matched pseudo-issues; audit inconclusive")
     actual = [x[0] for x in pairs]
-    matched_keys = {(c.tag, c.row, c.tick) for c, _, _ in pairs}
-    unmatched = [{"tag": c.tag, "s19a_row": c.row, "real_tick": c.tick,
-                  "reason": "no eligible pseudo candidate within the frozen state caliper"}
-                 for c in real if (c.tag, c.row, c.tick) not in matched_keys]
     x = np.asarray([c.features for c in real], dtype=float)
     y = np.asarray([float(c.reversal) for c in real])
     dates = t103.groups(real)
@@ -110,9 +115,13 @@ def main():
 
     rows = []
     bydate = {}
+    real_with_prior = 0
     for j, (c, pseudo, delta) in enumerate(pairs):
         k = index[(c.tag, c.row, c.tick)]
         yr, yp = float(c.reversal), pseudo["y"]
+        source = next(m for m in marks[c.tag] if m.row == c.row)
+        prior_call = any(m.row != c.row and source.start-10 <= m.start < source.start for m in marks[c.tag])
+        real_with_prior += int(prior_call)
         dr = (yr-pbase_all[k])**2 - (yr-pcue_all[k])**2
         dp = (yp-pbase_all[k])**2 - (yp-pcue_all[k])**2
         rows.append({"tag": c.tag, "s19a_row": c.row, "real_tick": c.tick,
@@ -136,6 +145,7 @@ def main():
     pseudo_rev = sum(r["pseudo_y"] for r in rows)
     supported = len(rows) >= 60 and len(bydate) >= 4 and min(real_rev, len(rows)-real_rev, pseudo_rev, len(rows)-pseudo_rev) >= 10
     c_drop = equal("C", "sw106a")
+    omission = {tag: equal("C", tag) for tag in bydate}
     if not supported:
         verdict = "inconclusive: matched sample lacks 10 cases of each outcome on both sides"
     elif equal("G_real")/Lreal >= .02 and equal("C") > 0 and c_drop > 0:
@@ -146,6 +156,8 @@ def main():
               "n_original_T103": len(real), "n_unmatched_real": len(real)-len(rows),
               "unmatched_real": unmatched,
               "n_dates": len(bydate), "real_reversals": real_rev, "pseudo_reversals": pseudo_rev,
+              "real_with_prior_annotated_coda_10s": real_with_prior,
+              "pseudo_with_prior_annotated_coda_10s": 0, "C_without_each_date": omission,
               "supported": supported, "verdict": verdict, "by_date": bydate,
               "L_real": Lreal, "A_real": Lreal-equal("G_real"), "G_real": equal("G_real"),
               "L_pseudo": Lpseudo, "A_pseudo": Lpseudo-equal("G_pseudo"), "G_pseudo": equal("G_pseudo"),

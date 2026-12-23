@@ -3,6 +3,13 @@
   "A_real": 0.15298603289103854,
   "C": 0.0001352483584455471,
   "C_without_2014-04-16": 0.0001352483584455471,
+  "C_without_each_date": {
+    "sw061b": 0.00043987597899622713,
+    "sw078a": 7.503073174032308e-05,
+    "sw085a": -0.00013558919662634908,
+    "sw090b": 0.00012786383006060042,
+    "sw119b": 0.00016906044805693385
+  },
   "G_pseudo": -0.0013643591868584353,
   "G_real": -0.0012291108284128883,
   "L_pseudo": 0.16618584424350752,
@@ -55,7 +62,9 @@
   "n_pairs": 77,
   "n_unmatched_real": 245,
   "pseudo_reversals": 16,
+  "pseudo_with_prior_annotated_coda_10s": 0,
   "real_reversals": 7,
+  "real_with_prior_annotated_coda_10s": 72,
   "relative_G_real": -0.008099207678353348,
   "rows": [
     {
@@ -1218,1471 +1227,1471 @@
   "unmatched_real": [
     {
       "real_tick": 100093,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3228,
       "tag": "sw106a"
     },
     {
       "real_tick": 10211,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3602,
       "tag": "sw119b"
     },
     {
       "real_tick": 10400,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3610,
       "tag": "sw119b"
     },
     {
       "real_tick": 16988,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3634,
       "tag": "sw119b"
     },
     {
       "real_tick": 17160,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3640,
       "tag": "sw119b"
     },
     {
       "real_tick": 17526,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3648,
       "tag": "sw119b"
     },
     {
       "real_tick": 17577,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3649,
       "tag": "sw119b"
     },
     {
       "real_tick": 17636,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3650,
       "tag": "sw119b"
     },
     {
       "real_tick": 20198,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3664,
       "tag": "sw119b"
     },
     {
       "real_tick": 20292,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 3666,
       "tag": "sw119b"
     },
     {
       "real_tick": 1535,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 11,
       "tag": "sw061b"
     },
     {
       "real_tick": 1617,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 15,
       "tag": "sw061b"
     },
     {
       "real_tick": 2071,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 35,
       "tag": "sw061b"
     },
     {
       "real_tick": 2143,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 37,
       "tag": "sw061b"
     },
     {
       "real_tick": 2208,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 40,
       "tag": "sw061b"
     },
     {
       "real_tick": 2470,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 41,
       "tag": "sw061b"
     },
     {
       "real_tick": 38842,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 92,
       "tag": "sw061b"
     },
     {
       "real_tick": 38918,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 96,
       "tag": "sw061b"
     },
     {
       "real_tick": 38968,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 97,
       "tag": "sw061b"
     },
     {
       "real_tick": 39343,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 110,
       "tag": "sw061b"
     },
     {
       "real_tick": 39438,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 115,
       "tag": "sw061b"
     },
     {
       "real_tick": 39480,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 117,
       "tag": "sw061b"
     },
     {
       "real_tick": 39523,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 118,
       "tag": "sw061b"
     },
     {
       "real_tick": 39571,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 120,
       "tag": "sw061b"
     },
     {
       "real_tick": 39637,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 122,
       "tag": "sw061b"
     },
     {
       "real_tick": 39789,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 129,
       "tag": "sw061b"
     },
     {
       "real_tick": 73276,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 219,
       "tag": "sw061b"
     },
     {
       "real_tick": 137687,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 266,
       "tag": "sw061b"
     },
     {
       "real_tick": 137738,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 267,
       "tag": "sw061b"
     },
     {
       "real_tick": 137788,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 268,
       "tag": "sw061b"
     },
     {
       "real_tick": 143981,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 327,
       "tag": "sw061b"
     },
     {
       "real_tick": 144315,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 344,
       "tag": "sw061b"
     },
     {
       "real_tick": 144553,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 362,
       "tag": "sw061b"
     },
     {
       "real_tick": 145060,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 393,
       "tag": "sw061b"
     },
     {
       "real_tick": 145142,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 397,
       "tag": "sw061b"
     },
     {
       "real_tick": 145184,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 400,
       "tag": "sw061b"
     },
     {
       "real_tick": 145267,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 407,
       "tag": "sw061b"
     },
     {
       "real_tick": 145461,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 424,
       "tag": "sw061b"
     },
     {
       "real_tick": 145528,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 428,
       "tag": "sw061b"
     },
     {
       "real_tick": 145844,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 438,
       "tag": "sw061b"
     },
     {
       "real_tick": 145989,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 442,
       "tag": "sw061b"
     },
     {
       "real_tick": 146382,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 452,
       "tag": "sw061b"
     },
     {
       "real_tick": 146519,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 455,
       "tag": "sw061b"
     },
     {
       "real_tick": 146644,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 456,
       "tag": "sw061b"
     },
     {
       "real_tick": 147330,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 457,
       "tag": "sw061b"
     },
     {
       "real_tick": 147609,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 466,
       "tag": "sw061b"
     },
     {
       "real_tick": 147653,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 469,
       "tag": "sw061b"
     },
     {
       "real_tick": 147705,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 472,
       "tag": "sw061b"
     },
     {
       "real_tick": 147854,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 478,
       "tag": "sw061b"
     },
     {
       "real_tick": 147928,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 484,
       "tag": "sw061b"
     },
     {
       "real_tick": 147994,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 488,
       "tag": "sw061b"
     },
     {
       "real_tick": 148257,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 500,
       "tag": "sw061b"
     },
     {
       "real_tick": 154929,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 515,
       "tag": "sw061b"
     },
     {
       "real_tick": 154975,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 518,
       "tag": "sw061b"
     },
     {
       "real_tick": 155208,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 526,
       "tag": "sw061b"
     },
     {
       "real_tick": 155963,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 553,
       "tag": "sw061b"
     },
     {
       "real_tick": 156056,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 556,
       "tag": "sw061b"
     },
     {
       "real_tick": 156151,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 561,
       "tag": "sw061b"
     },
     {
       "real_tick": 156438,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 576,
       "tag": "sw061b"
     },
     {
       "real_tick": 156601,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 588,
       "tag": "sw061b"
     },
     {
       "real_tick": 156728,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 597,
       "tag": "sw061b"
     },
     {
       "real_tick": 156810,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 601,
       "tag": "sw061b"
     },
     {
       "real_tick": 156872,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 605,
       "tag": "sw061b"
     },
     {
       "real_tick": 156926,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 609,
       "tag": "sw061b"
     },
     {
       "real_tick": 157175,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 620,
       "tag": "sw061b"
     },
     {
       "real_tick": 157262,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 623,
       "tag": "sw061b"
     },
     {
       "real_tick": 157600,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 628,
       "tag": "sw061b"
     },
     {
       "real_tick": 157817,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 630,
       "tag": "sw061b"
     },
     {
       "real_tick": 157858,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 631,
       "tag": "sw061b"
     },
     {
       "real_tick": 157911,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 633,
       "tag": "sw061b"
     },
     {
       "real_tick": 158046,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 642,
       "tag": "sw061b"
     },
     {
       "real_tick": 158093,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 646,
       "tag": "sw061b"
     },
     {
       "real_tick": 158156,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 650,
       "tag": "sw061b"
     },
     {
       "real_tick": 158266,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 656,
       "tag": "sw061b"
     },
     {
       "real_tick": 158336,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 659,
       "tag": "sw061b"
     },
     {
       "real_tick": 158532,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 668,
       "tag": "sw061b"
     },
     {
       "real_tick": 158589,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 671,
       "tag": "sw061b"
     },
     {
       "real_tick": 158629,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 672,
       "tag": "sw061b"
     },
     {
       "real_tick": 158719,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 676,
       "tag": "sw061b"
     },
     {
       "real_tick": 159258,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 683,
       "tag": "sw061b"
     },
     {
       "real_tick": 159331,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 685,
       "tag": "sw061b"
     },
     {
       "real_tick": 159405,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 687,
       "tag": "sw061b"
     },
     {
       "real_tick": 159547,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 692,
       "tag": "sw061b"
     },
     {
       "real_tick": 159793,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 695,
       "tag": "sw061b"
     },
     {
       "real_tick": 159989,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 701,
       "tag": "sw061b"
     },
     {
       "real_tick": 160057,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 703,
       "tag": "sw061b"
     },
     {
       "real_tick": 160618,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 713,
       "tag": "sw061b"
     },
     {
       "real_tick": 160754,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 718,
       "tag": "sw061b"
     },
     {
       "real_tick": 160799,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 719,
       "tag": "sw061b"
     },
     {
       "real_tick": 160889,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 723,
       "tag": "sw061b"
     },
     {
       "real_tick": 161025,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 730,
       "tag": "sw061b"
     },
     {
       "real_tick": 161069,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 732,
       "tag": "sw061b"
     },
     {
       "real_tick": 161271,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 737,
       "tag": "sw061b"
     },
     {
       "real_tick": 161565,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 742,
       "tag": "sw061b"
     },
     {
       "real_tick": 161702,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 752,
       "tag": "sw061b"
     },
     {
       "real_tick": 161762,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 757,
       "tag": "sw061b"
     },
     {
       "real_tick": 161937,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 760,
       "tag": "sw061b"
     },
     {
       "real_tick": 162021,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 761,
       "tag": "sw061b"
     },
     {
       "real_tick": 162738,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 767,
       "tag": "sw061b"
     },
     {
       "real_tick": 162898,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 769,
       "tag": "sw061b"
     },
     {
       "real_tick": 162966,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 770,
       "tag": "sw061b"
     },
     {
       "real_tick": 167079,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 774,
       "tag": "sw061b"
     },
     {
       "real_tick": 167142,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 779,
       "tag": "sw061b"
     },
     {
       "real_tick": 167203,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 782,
       "tag": "sw061b"
     },
     {
       "real_tick": 167381,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 788,
       "tag": "sw061b"
     },
     {
       "real_tick": 168503,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 837,
       "tag": "sw061b"
     },
     {
       "real_tick": 168569,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 839,
       "tag": "sw061b"
     },
     {
       "real_tick": 168637,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 840,
       "tag": "sw061b"
     },
     {
       "real_tick": 168698,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 841,
       "tag": "sw061b"
     },
     {
       "real_tick": 169213,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 849,
       "tag": "sw061b"
     },
     {
       "real_tick": 169775,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 856,
       "tag": "sw061b"
     },
     {
       "real_tick": 169829,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 859,
       "tag": "sw061b"
     },
     {
       "real_tick": 169876,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 862,
       "tag": "sw061b"
     },
     {
       "real_tick": 172072,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 877,
       "tag": "sw061b"
     },
     {
       "real_tick": 172168,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 879,
       "tag": "sw061b"
     },
     {
       "real_tick": 172756,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 884,
       "tag": "sw061b"
     },
     {
       "real_tick": 172860,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 891,
       "tag": "sw061b"
     },
     {
       "real_tick": 172927,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 895,
       "tag": "sw061b"
     },
     {
       "real_tick": 172993,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 899,
       "tag": "sw061b"
     },
     {
       "real_tick": 173106,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 906,
       "tag": "sw061b"
     },
     {
       "real_tick": 173196,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 909,
       "tag": "sw061b"
     },
     {
       "real_tick": 173246,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 911,
       "tag": "sw061b"
     },
     {
       "real_tick": 173289,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 913,
       "tag": "sw061b"
     },
     {
       "real_tick": 173347,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "all state-eligible pseudo controls were already taken under 40-tick spacing",
       "s19a_row": 917,
       "tag": "sw061b"
     },
     {
       "real_tick": 173523,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 925,
       "tag": "sw061b"
     },
     {
       "real_tick": 173647,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 931,
       "tag": "sw061b"
     },
     {
       "real_tick": 173884,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 941,
       "tag": "sw061b"
     },
     {
       "real_tick": 174150,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 952,
       "tag": "sw061b"
     },
     {
       "real_tick": 174226,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 954,
       "tag": "sw061b"
     },
     {
       "real_tick": 174294,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 959,
       "tag": "sw061b"
     },
     {
       "real_tick": 174338,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 962,
       "tag": "sw061b"
     },
     {
       "real_tick": 174410,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 968,
       "tag": "sw061b"
     },
     {
       "real_tick": 174518,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 976,
       "tag": "sw061b"
     },
     {
       "real_tick": 174958,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 999,
       "tag": "sw061b"
     },
     {
       "real_tick": 175046,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1000,
       "tag": "sw061b"
     },
     {
       "real_tick": 175094,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1001,
       "tag": "sw061b"
     },
     {
       "real_tick": 175375,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1012,
       "tag": "sw061b"
     },
     {
       "real_tick": 175885,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1025,
       "tag": "sw061b"
     },
     {
       "real_tick": 175927,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1027,
       "tag": "sw061b"
     },
     {
       "real_tick": 177549,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1075,
       "tag": "sw061b"
     },
     {
       "real_tick": 177594,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1077,
       "tag": "sw061b"
     },
     {
       "real_tick": 177710,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1080,
       "tag": "sw061b"
     },
     {
       "real_tick": 177776,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1083,
       "tag": "sw061b"
     },
     {
       "real_tick": 177919,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1087,
       "tag": "sw061b"
     },
     {
       "real_tick": 177964,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1090,
       "tag": "sw061b"
     },
     {
       "real_tick": 178008,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1092,
       "tag": "sw061b"
     },
     {
       "real_tick": 178050,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1093,
       "tag": "sw061b"
     },
     {
       "real_tick": 178397,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1095,
       "tag": "sw061b"
     },
     {
       "real_tick": 178969,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1120,
       "tag": "sw061b"
     },
     {
       "real_tick": 179396,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1127,
       "tag": "sw061b"
     },
     {
       "real_tick": 179485,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1130,
       "tag": "sw061b"
     },
     {
       "real_tick": 179560,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1134,
       "tag": "sw061b"
     },
     {
       "real_tick": 179614,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1136,
       "tag": "sw061b"
     },
     {
       "real_tick": 179659,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1137,
       "tag": "sw061b"
     },
     {
       "real_tick": 179903,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1141,
       "tag": "sw061b"
     },
     {
       "real_tick": 179952,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1143,
       "tag": "sw061b"
     },
     {
       "real_tick": 179999,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1144,
       "tag": "sw061b"
     },
     {
       "real_tick": 180108,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1146,
       "tag": "sw061b"
     },
     {
       "real_tick": 180229,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1150,
       "tag": "sw061b"
     },
     {
       "real_tick": 180374,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1155,
       "tag": "sw061b"
     },
     {
       "real_tick": 180475,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1160,
       "tag": "sw061b"
     },
     {
       "real_tick": 180517,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1163,
       "tag": "sw061b"
     },
     {
       "real_tick": 215074,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1216,
       "tag": "sw061b"
     },
     {
       "real_tick": 4141,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1273,
       "tag": "sw078a"
     },
     {
       "real_tick": 6985,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1278,
       "tag": "sw078a"
     },
     {
       "real_tick": 7050,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1281,
       "tag": "sw078a"
     },
     {
       "real_tick": 7090,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1283,
       "tag": "sw078a"
     },
     {
       "real_tick": 7131,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1285,
       "tag": "sw078a"
     },
     {
       "real_tick": 8656,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1296,
       "tag": "sw078a"
     },
     {
       "real_tick": 8778,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1301,
       "tag": "sw078a"
     },
     {
       "real_tick": 9530,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "all state-eligible pseudo controls were already taken under 40-tick spacing",
       "s19a_row": 1324,
       "tag": "sw078a"
     },
     {
       "real_tick": 32588,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1349,
       "tag": "sw078a"
     },
     {
       "real_tick": 32820,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1370,
       "tag": "sw078a"
     },
     {
       "real_tick": 32862,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1375,
       "tag": "sw078a"
     },
     {
       "real_tick": 86410,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1400,
       "tag": "sw078a"
     },
     {
       "real_tick": 87699,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1429,
       "tag": "sw078a"
     },
     {
       "real_tick": 87788,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1431,
       "tag": "sw078a"
     },
     {
       "real_tick": 924,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1536,
       "tag": "sw085a"
     },
     {
       "real_tick": 1200,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1539,
       "tag": "sw085a"
     },
     {
       "real_tick": 1287,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1542,
       "tag": "sw085a"
     },
     {
       "real_tick": 1409,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1547,
       "tag": "sw085a"
     },
     {
       "real_tick": 8582,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1565,
       "tag": "sw085a"
     },
     {
       "real_tick": 8626,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1566,
       "tag": "sw085a"
     },
     {
       "real_tick": 9076,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1576,
       "tag": "sw085a"
     },
     {
       "real_tick": 11351,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1591,
       "tag": "sw085a"
     },
     {
       "real_tick": 11411,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1593,
       "tag": "sw085a"
     },
     {
       "real_tick": 11452,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1597,
       "tag": "sw085a"
     },
     {
       "real_tick": 11506,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1598,
       "tag": "sw085a"
     },
     {
       "real_tick": 18981,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1644,
       "tag": "sw085a"
     },
     {
       "real_tick": 19262,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1649,
       "tag": "sw085a"
     },
     {
       "real_tick": 19326,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1651,
       "tag": "sw085a"
     },
     {
       "real_tick": 19680,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1668,
       "tag": "sw085a"
     },
     {
       "real_tick": 21782,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1702,
       "tag": "sw085a"
     },
     {
       "real_tick": 21915,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1708,
       "tag": "sw085a"
     },
     {
       "real_tick": 94016,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1751,
       "tag": "sw085a"
     },
     {
       "real_tick": 94088,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1754,
       "tag": "sw085a"
     },
     {
       "real_tick": 94870,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1785,
       "tag": "sw085a"
     },
     {
       "real_tick": 206006,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1872,
       "tag": "sw085a"
     },
     {
       "real_tick": 206222,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 1885,
       "tag": "sw085a"
     },
     {
       "real_tick": 32988,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2293,
       "tag": "sw090b"
     },
     {
       "real_tick": 33328,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2306,
       "tag": "sw090b"
     },
     {
       "real_tick": 33409,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2308,
       "tag": "sw090b"
     },
     {
       "real_tick": 33551,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2312,
       "tag": "sw090b"
     },
     {
       "real_tick": 33595,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2313,
       "tag": "sw090b"
     },
     {
       "real_tick": 36852,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2320,
       "tag": "sw090b"
     },
     {
       "real_tick": 37166,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2332,
       "tag": "sw090b"
     },
     {
       "real_tick": 37260,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2334,
       "tag": "sw090b"
     },
     {
       "real_tick": 37307,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2335,
       "tag": "sw090b"
     },
     {
       "real_tick": 37399,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2338,
       "tag": "sw090b"
     },
     {
       "real_tick": 37446,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2340,
       "tag": "sw090b"
     },
     {
       "real_tick": 116403,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2413,
       "tag": "sw090b"
     },
     {
       "real_tick": 116451,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2414,
       "tag": "sw090b"
     },
     {
       "real_tick": 116508,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2415,
       "tag": "sw090b"
     },
     {
       "real_tick": 132119,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2432,
       "tag": "sw090b"
     },
     {
       "real_tick": 132170,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2434,
       "tag": "sw090b"
     },
     {
       "real_tick": 276356,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2454,
       "tag": "sw090b"
     },
     {
       "real_tick": 276397,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2457,
       "tag": "sw090b"
     },
     {
       "real_tick": 276609,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2465,
       "tag": "sw090b"
     },
     {
       "real_tick": 277129,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2484,
       "tag": "sw090b"
     },
     {
       "real_tick": 277183,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2487,
       "tag": "sw090b"
     },
     {
       "real_tick": 277263,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2490,
       "tag": "sw090b"
     },
     {
       "real_tick": 277310,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2493,
       "tag": "sw090b"
     },
     {
       "real_tick": 277670,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2497,
       "tag": "sw090b"
     },
     {
       "real_tick": 277781,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2499,
       "tag": "sw090b"
     },
     {
       "real_tick": 278949,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2507,
       "tag": "sw090b"
     },
     {
       "real_tick": 279021,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2508,
       "tag": "sw090b"
     },
     {
       "real_tick": 279074,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2509,
       "tag": "sw090b"
     },
     {
       "real_tick": 284782,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2520,
       "tag": "sw090b"
     },
     {
       "real_tick": 284840,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2521,
       "tag": "sw090b"
     },
     {
       "real_tick": 284974,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2523,
       "tag": "sw090b"
     },
     {
       "real_tick": 315400,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2524,
       "tag": "sw090b"
     },
     {
       "real_tick": 315459,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2526,
       "tag": "sw090b"
     },
     {
       "real_tick": 315538,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2529,
       "tag": "sw090b"
     },
     {
       "real_tick": 315655,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2531,
       "tag": "sw090b"
     },
     {
       "real_tick": 315732,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2534,
       "tag": "sw090b"
     },
     {
       "real_tick": 315812,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2537,
       "tag": "sw090b"
     },
     {
       "real_tick": 315853,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2539,
       "tag": "sw090b"
     },
     {
       "real_tick": 315938,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2541,
       "tag": "sw090b"
     },
     {
       "real_tick": 315982,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2542,
       "tag": "sw090b"
     },
     {
       "real_tick": 316305,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2546,
       "tag": "sw090b"
     },
     {
       "real_tick": 316662,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2552,
       "tag": "sw090b"
     },
     {
       "real_tick": 321693,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2555,
       "tag": "sw090b"
     },
     {
       "real_tick": 322327,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2560,
       "tag": "sw090b"
     },
     {
       "real_tick": 322452,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2565,
       "tag": "sw090b"
     },
     {
       "real_tick": 322530,
-      "reason": "no eligible pseudo candidate within the frozen state caliper",
+      "reason": "no pseudo candidate within frozen state caliper",
       "s19a_row": 2569,
       "tag": "sw090b"
     }

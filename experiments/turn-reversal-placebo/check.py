@@ -70,6 +70,7 @@ def main():
     assert result["n_pairs"] == len(result["rows"])
     seen_pseudo = {}
     real_ticks = {}
+    prior_call_count = 0
     for tag in DEV:
         file, stop = DEV[tag]
         path = args.tags/file
@@ -86,6 +87,7 @@ def main():
         for r in rtag:
             m = rows[(tagname, r["s19a_row"])]
             assert m["focal"] == 0 and m["whale"] > 1 and len(m["gaps"]) == 2
+            prior_call_count += int(any(m2["row"] != m["row"] and m["start"]-10 <= m2["start"] < m["start"] for m2 in marks[tagname]))
             issue = math.ceil(10*(m["start"]+sum(m["gaps"])) + .2 - 1e-9)
             assert issue == r["real_tick"]
             cue = max(-1, min(1, math.log(m["gaps"][0]/m["gaps"][1])))
@@ -120,7 +122,17 @@ def main():
         assert abs(v-result[k]) < 1e-12, (k, v, result[k])
     without = float(np.mean([v["C"] for tag, v in bydate.items() if tag != "sw106a"]))
     assert abs(without-result["C_without_2014-04-16"]) < 1e-12
+    for tag in bydate:
+        omission = float(np.mean([v["C"] for other, v in bydate.items() if other != tag]))
+        assert abs(omission-result["C_without_each_date"][tag]) < 1e-12
     assert len(result["rows"]) == 77 and len(bydate) == 5
+    assert prior_call_count == result["real_with_prior_annotated_coda_10s"]
+    assert result["pseudo_with_prior_annotated_coda_10s"] == 0
+    assert result["real_with_prior_annotated_coda_10s"] == 72
+    assert result["n_unmatched_real"] == 245 and len(result["unmatched_real"]) == 245
+    for row in (917, 1324):
+        miss = next(r for r in result["unmatched_real"] if r["s19a_row"] == row)
+        assert "already taken" in miss["reason"]
     print(f"Independent source and arithmetic check passed: {len(result['rows'])} matched cases, {len(bydate)} dates, labels/matches/losses agree.")
 
 
