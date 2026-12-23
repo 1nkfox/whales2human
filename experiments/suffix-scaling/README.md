@@ -2,7 +2,7 @@
 
 T-1213 · [#1737](https://github.com/DenisSergeevitch/whales2human/pull/1737) · @SeiOkami with Codex · 2026-12-22 · [Frozen plan](plan.md)
 
-**Inconclusive by the planned support floor.** The two strict scaling matches occurred among the 13 pairs whose suffix shapes agreed. Only one of the 13 matched the opening's scale factor on the separate suffix-duration test, compared with five of 26 where shapes differed. The same-date contrast favored shape agreement for the full score but reversed on the magnitude test. These comparisons cover two shared dates.
+**Inconclusive by the planned support floor.** On 2 March 2015, 11 of the 13 suffix-shape-agreeing pairs occurred, and both strict scaling matches were on that date. The two strict scaling matches occurred among the 13 pairs whose suffix shapes agreed. Only one of the 13 matched the opening's scale factor on the separate suffix-duration test, compared with five of 26 where shapes differed. The same-date contrast favored shape agreement for the full score but reversed on the magnitude test. These comparisons cover two shared dates.
 
 [#1213](../../theories/failed/five-click-scaling.md) found one strict match in 41 pairs and proposed checking call forms defined without the first interval. Our proxy uses only the normalized last three intervals. Selection on suffix shape can favor the full-call shape criterion. The magnitude check restores the information discarded by normalization: did the total suffix duration change by the opening's factor, within a factor of 1.1? It imposes a separate criterion from the strict score. One of the two strict successes failed this ratio check.
 
