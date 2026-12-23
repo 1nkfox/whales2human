@@ -77,6 +77,7 @@ def read_rows(path):
                 "mismatch": mismatch,
                 "strict": 1 if max_positions == [n - 2] else 0,
                 "fractional": Decimal(1) / Decimal(len(max_positions)) if n - 2 in max_positions else Decimal(0),
+                "tied": len(max_positions) > 1,
             }
 
 
@@ -163,15 +164,44 @@ def show(label, rows, hit_key):
 
 def main(path):
     all_rows = list(read_rows(path))
+    inventory = Counter()
     with Path(path).open(encoding="utf-8-sig", newline="") as stream:
-        missing_clan = sum((row.get("clan_name") or "").strip() == "#N/A" for row in csv.DictReader(stream))
+        for row in csv.DictReader(stream):
+            inventory["source_rows"] += 1
+            try:
+                n = int((row.get("nclicks") or "").strip())
+            except ValueError:
+                continue
+            if n not in LENGTHS:
+                continue
+            inventory["clicks_5_to_8"] += 1
+            clan = (row.get("clan_name") or "").strip()
+            if not clan or clan == "#N/A":
+                inventory["missing_clan_5_to_8"] += 1
+                continue
+            intervals = []
+            for index in range(1, n):
+                try:
+                    value = Decimal((row.get(f"ICI{index}") or "").strip())
+                except InvalidOperation:
+                    inventory["bad_intervals_5_to_8"] += 1
+                    break
+                if not value.is_finite() or value <= 0:
+                    inventory["bad_intervals_5_to_8"] += 1
+                    break
+                intervals.append(value)
+            else:
+                inventory[f"date_{date_kind((row.get('date') or '').strip())}"] += 1
     primary = [r for r in all_rows if r["kind"] == "full"]
     counters = Counter(r["kind"] for r in all_rows)
     mismatches = sum(r["mismatch"] for r in primary)
-    print(f"S02 SHA-256 {WANT}; candidate named-clan 5-8 click codas with positive finite required intervals: {len(all_rows)}")
-    print(f"clan_name #N/A sentinel rows skipped as missing={missing_clan}")
+    print(f"S02 SHA-256 {WANT}; inventory={dict(sorted(inventory.items()))}; scored candidates={len(all_rows)}")
     print("date classes (same candidate screen): " + ", ".join(f"{key}={counters[key]}" for key in ("full", "year-only", "blank", "incomplete", "invalid-full")))
     print(f"full-date year-field disagreements={mismatches}")
+    for n in LENGTHS:
+        tied = sum(row["n"] == n and row["tied"] for row in primary)
+        n_total = sum(row["n"] == n for row in primary)
+        print(f"{n} clicks exact-max tied rows={tied}/{n_total}")
     show("PRIMARY: complete dates, strict unique terminal maximum", primary, "strict")
     show("TIE SENSITIVITY: complete dates, fractional credit for tied maxima", primary, "fractional")
     partial = [r for r in all_rows if r["kind"] in ("full", "year-only")]
