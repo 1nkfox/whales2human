@@ -17020,6 +17020,25 @@ Side loss was .443092 with the update vs .434510 for own history.
 The checker compares all 8,968 probabilities. The audit finds 263
 transitions shared by the before and after comparisons.
 
+## T01 Recipient-state gate
+
+[Result](../theories/failed/buzz-recipient-gate.md) · [Frozen plan](buzz-recipient-gate/plan.md)
+
+Use Python with NumPy, SciPy, pandas and rdata. Put the pinned
+[S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) files in one private directory.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IB experiments/buzz-recipient-gate/score.py "$DATA" --rows "$DATA/gate-rows.csv"
+```
+
+The reader checks both digests. Expect 2,871 common targets and the
+equal-deployment log losses .474250 (B-only), .480751 (joint), .479170
+(uniform), .479543 (active only), and .480378 (quiet only). The row
+file includes decision locators and all errors. An independent scalar
+recount checked archive row times, start flags, states and losses.
+The first plan's edit corrected only the grammar of the #1208 reference.
+
 ## T-1230 Running feeding history
 
 [Report](../theories/current/buzz-history.md) · [plan](buzz-history/plan.md)
