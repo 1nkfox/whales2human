@@ -45636,3 +45636,15 @@ python -I experiments/identity_near_check.py "$D/pacific_coda_data.csv" "$D/Figu
 ```
 
 Expect **r −0.499, one-sided 0.0409, two-sided 0.0720**, **1.41% near and 1.95% far, one-sided p 0.2167** and **difference −0.422, one-sided 0.0911**. The second program also prints 1.68% and 1.45% with every repertoire counted once, and 26 of 32 types that meet the rule. `--power` finds a halving in 67% of worlds. It takes about three minutes, the rest up to a minute each.
+
+## T-1827 Descent beat
+
+[Result](../theories/failed/descent-beat.md) · [Plan](descent-beat/plan.md) · [Replay, scorer, checks and second program](descent-beat/README.md) · [Errors by date](descent-beat/dates.csv)
+
+```sh
+python3 -I experiments/descent-beat/score.py clall.txt ListOfTagsUsed.txt score
+python3 -I experiments/descent-beat/recount.py clall.txt ListOfTagsUsed.txt
+```
+
+Two files of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) are needed and stay outside this repository. Expect a forecast error of 182.0 → 189.6 m on set A and 112.1 → 120.7 m on set B.
+
