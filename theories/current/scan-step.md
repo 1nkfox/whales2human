@@ -39,6 +39,8 @@ A slope of −0.3 would have been found by the first test in 94% of made-up sets
 1. **An even scan.** The whale keeps the overlap of its beams sideways and does not care up and down. Prey that lies in flat layers would be a reason.
 2. **The strongest rival is plain geometry.** A whale that keeps its nose on something at a distance r while it swims past turns at a rate that falls as 1/r. Its clicks wait for the echo, so their gap grows with r. The product stays the same with no plan about steps. Then the even step would be a sign of gaze: the whale holds its beam on things beside its path.
 
+**A first look at which it is** (`scan_or_gaze.py`, after both scores) does not settle it. A gaze on one thing turns one way while it lasts. In 41% of the windows the nose goes one way only, and there the slope is −0.74 (−0.95 to −0.51). Where the nose swings back it is no weaker, −0.89 (−1.31 to −0.48), which speaks for a scan. But slow changes over minutes follow closer (−1.18) than quick ones from one 10 s to the next (−0.43), as a slowly changing distance would have it.
+
 Either way the turning and the clicking of a searching whale are one act.
 
 **Next decisive test.** Echoes in the sound of tags give the distance of what the whale looks at. If the tie stays with that distance taken out, it is a scan, if it goes, it is a gaze. And new whales off other coasts: slope sideways below −0.5, one-sided p < .025, at least 8 tags.
