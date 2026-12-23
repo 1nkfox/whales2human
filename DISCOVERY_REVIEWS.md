@@ -1317,6 +1317,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#698](https://github.com/DenisSergeevitch/whales2human/pull/698). No discovery changed. The [skipped beats](theories/failed/ticks.md) test failed against the latest gap. This comparison cannot establish missing clicks or alter the existing ending forecast.*
 
+*Reviewed 2026-12-23 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/whales-or-instruments). **One finding added**: [earlier whales foretell the next whale's course, instruments do not](discoveries/whales-or-instruments.md). A frozen test on two seasons at two sites: earlier whales beyond an echosounder, a thermometer and a clock -16.0% of squared error (-26.0 to -5.5), the instruments alone -0.2%. The same test for click pace is undecided. It narrows the shared situation as an explanation of [shared course](discoveries/shared-course.md) but shows no listener, so the progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#700](https://github.com/DenisSergeevitch/whales2human/pull/700). No discovery changed. [Stroke counts](theories/failed/stroke-clock.md) differed across devices on the same whale, a separate endpoint from the feeding flags.*
 
 *Reviewed 2026-12-22 in [#1266](https://github.com/DenisSergeevitch/whales2human/pull/1266). No discovery changed. [T-1266](theories/failed/stroke-depth-order.md) found no useful improvement from a feeding buzz over the two whales' histories on four reused pairs. Two tags on one whale disagreed on 134 of 440 movement labels. No listener check passed.*
