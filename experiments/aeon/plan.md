@@ -47,3 +47,10 @@ All programs are those of the earlier tests, unchanged: [`scan.py`](../adeon/sca
 
 - **Why.** The same food, current or place could give both. A shared situation is no evidence that whales listen to each other. Rule 3 compares with a noisy measure of the whale's own pace. If it holds, a common level is the first explanation.
 - Species is judged by sound: clicks centred below 4.6 kHz every 0.35 to 2 s.
+
+## Outcome
+
+Scored once on 2026-12-23, 06:56 UTC ([output](score.txt)).
+
+- **Northeast Channel.** Shared course +0.01 (-0.14 to +0.24), not confirmed. Shared pace **+0.26 (+0.15 to +0.40), held**. Neighbours telling the pace ahead -11.1% (-20.1 to +0.7), not confirmed.
+- **Wilmington: no verdict.** Only 14 recordings had two whales or more. We had counted hours with clicks and not whales.
