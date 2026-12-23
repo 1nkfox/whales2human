@@ -1,0 +1,11 @@
+gate: T-548 1.9233, without 2015-03-02 2.65, starts with a comparison 1540 and 756
+mean b after a wearer start: 1.470 on 2015-03-02, 0.419 on the other days, slope that explains it -0.53
+dates that speak 9, wearers 12; 2000 studies per world
+days differ, slope SD 0.0: no slope, spread 0.175, range below 0 in 1.2%, excludes -0.53 in 58.2%
+    slope -0.53 planted: mean -0.502, range below 0 in 52.1%, and p at most .025 in 41.2%, wrongly excluded in 1.6%
+days differ, slope SD 0.3: no slope, spread 0.235, range below 0 in 2.1%, excludes -0.53 in 47.4%
+    slope -0.53 planted: mean -0.510, range below 0 in 40.6%, and p at most .025 in 28.7%, wrongly excluded in 3.5%
+wearers differ, slope SD 0.0: no slope, spread 0.175, range below 0 in 0.9%, excludes -0.53 in 58.8%
+    slope -0.53 planted: mean -0.510, range below 0 in 52.8%, and p at most .025 in 47.6%, wrongly excluded in 1.5%
+wearers differ, slope SD 0.3: no slope, spread 0.244, range below 0 in 2.9%, excludes -0.53 in 45.9%
+    slope -0.53 planted: mean -0.514, range below 0 in 41.3%, and p at most .025 in 25.4%, wrongly excluded in 3.5%
