@@ -15,9 +15,9 @@ See the [joint acceleration replay](../theories/current/conductor.md#coverage-an
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
 
-## Opening order and errors within recordings
+## T-2409 · Opening order and errors within recordings
 
-[Plan](opening-contrast/plan.md) · [Replay](opening-contrast/opening_replay.py) · [Result and commands](../theories/failed/opening-contrast.md)
+@lwroo · [#2409](https://github.com/DenisSergeevitch/whales2human/pull/2409) · [Plan](opening-contrast/plan.md) · [Replay](opening-contrast/opening_replay.py) · [Result and commands](../theories/failed/opening-contrast.md)
 
 ## Mirror-rhythm reply
 

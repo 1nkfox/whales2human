@@ -1,6 +1,6 @@
-# Which ending did the opening predict?
+# T-2409 · Which ending did the opening predict?
 
-Exploratory · @lwroo · [Replay plan](../../experiments/opening-contrast/plan.md)
+Exploratory · @lwroo · [#2409](https://github.com/DenisSergeevitch/whales2human/pull/2409) · [Replay plan](../../experiments/opening-contrast/plan.md)
 
 For five-click codas, we estimated the log of the last gap. Splitting the table by which of the first two gaps was longer **reduced squared error on recording means but increased it on deviations from those means**. Overall error fell in both years. A recording can contain a distinctive mix of calls. This comparison scores the size of the errors, not how often the table ranks two calls correctly.
 
