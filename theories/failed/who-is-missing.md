@@ -75,7 +75,13 @@ These checks cannot supply the missing fifth date.
   each of the 12 selected descent pairs gives 1.33 expected occupied
   J blocks, zero S. The probability of at most one J hit under this
   sampling scheme is .5833. It describes sensitivity to the block
-  choice. Longer runs of eligible blocks have more say in the main
+  choice. Only three of the twelve descent pairs can produce a hit,
+  all on March 31 and April 1. An independent read of the sources
+  recovered the same 117 pairs and enumerated 1,866,240 block choices,
+  giving exactly 7/12 for at most one hit. Use the midpoint of the
+  half-open block (start + 5 s). Using +4.5 s, the mean of the ten
+  sample times, changes eight matches but keeps 1 vs 0 (expected
+  71/60 vs 0, probability 199/300). Longer runs of eligible blocks have more say in the main
   comparison.
 * **Geometry.** 21 of 28 hits are in blocks close in depth for at
   least half the block (8.7 m from [#877](../current/depth-credit.md)).

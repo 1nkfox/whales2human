@@ -56,7 +56,7 @@ Slice into non-overlapping ten second blocks on A, absolute tag
 grid. Require 10 seconds in exactly one state and a single descent.
 Within A match each S block to one J block without replacement,
 same 25m band of mean depth, same first vs subsequent 60s of descent
-(block midpoint). Maximize count then minimize absolute time distance,
+(midpoint of [i,i+10), i+5, first if i+5 minus first D is strictly below 60). Maximize count then minimize absolute time distance,
 then absolute difference in depth. Use linear_sum_assignment within
 cells on |integer clock difference| + |depth difference|/100000.
 Stable index sorting as scipy. Show numbers of blocks and unique
