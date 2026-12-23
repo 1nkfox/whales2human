@@ -3054,4 +3054,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#608](https://github.com/DenisSergeevitch/whales2human/pull/608). No discovery changed. [T02](theories/current/arrival-rebound.md) had zero adjusted forecasts. One conditional path contradiction concerns unidentified sonar sources and leaves the next click unresolved. No listener check passed.*
 
-2026-12-23 · [NEW] · No discovery changed. Tooling only: expands `tools/run_checks.py` curated offline stdlib check list from 6 to 8 by adding `tools/test_pr_hygiene.py` (#1556) and `tools/test_replays.py`.
+2026-12-23 · [#1849](https://github.com/DenisSergeevitch/whales2human/pull/1849) · No discovery changed. Tooling only: expands `tools/run_checks.py` curated offline stdlib check list from 6 to 8 by adding `tools/test_pr_hygiene.py` (#1556) and `tools/test_replays.py`.
