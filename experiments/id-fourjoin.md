@@ -90,3 +90,12 @@ The first command verifies the input bytes and [detector](s07-join-audit/common.
 and [score](s07-join-audit/score.py) before use. The second reads the
 frozen decisions and [existing gallery](id-pooledlag-features.csv).
 Only the 44.1 kHz mono panel is in scope.
+
+## Does matching a row identify four detections?
+
+[Distinct peak sets](id-fourtrains.md) show that 17 of 28 short
+clips have 2–5 different sets matching the same proposed row. Only
+three have one set, and only one of those has competing sets for
+other rows. A post hoc test credited any compatible winner. On the
+20 clips with a compatible set, spectral similarity scored 19 and
+level 17. The compatible spectral winners also fit 37 other rows.

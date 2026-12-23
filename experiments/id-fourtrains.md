@@ -1,6 +1,6 @@
 # A proposed row usually allows several four-event trains
 
-[Plan](id-fourtrains-plan.md) · [Frozen scores d9945a791](id-fourtrains-sets.csv) · [Decisions](id-fourtrains-decisions.csv) · [Report data](id-fourtrains-results.txt)
+[Plan](id-fourtrains-plan.md) · [Frozen scores dd2f892b0](id-fourtrains-sets.csv) · [Decisions](id-fourtrains-decisions.csv) · [Report data](id-fourtrains-results.txt)
 
 **One contested clip has an unambiguous target.** Of 28 proposed
 short clips, eight have no aligned set, 17 have 2–5 distinct detector
@@ -23,7 +23,7 @@ These comparisons omit the length gate and any cross-file veto.
 
 ## Post hoc compatibility bound
 
-[Additional plan c79b774de](id-fourtrains-compatible-plan.md) · [Per clip](id-fourtrains-compatible.csv)
+[Additional plan d771af5a0](id-fourtrains-compatible-plan.md) · [Per clip](id-fourtrains-compatible.csv)
 
 For an intentionally lenient test, credit **any** winning set
 compatible with the locator, including sets matching multiple rows.
@@ -52,14 +52,14 @@ sample. No verified physical identities or new training labels follow.
 
 ## Replay
 
-From base 4ba6d7d26, use the same release directory D and environment
-as [fourjoin](../../research-id-fourjoin/experiments/id-fourjoin.md)
-at 1959820eb and [fouranchor](../../research-id-fouranchor/experiments/id-fouranchor.md)
-at a76462c96. No intermediate fouranchor score file is needed.
+Use the release directory D and environment from [fourjoin](id-fourjoin.md)
+in this PR checkout. No intermediate [fouranchor](id-fouranchor.md)
+score file is needed.
 
-```sh
-F=../research-id-fourjoin/experiments
-A=../research-id-fouranchor/experiments
+```bash
+set -eo pipefail
+F=experiments
+A=experiments
 python -IB experiments/id_fourtrains.py D "$F" "$A"
 python -IB experiments/id_fourtrains_check.py D "$F" "$A" | cmp - experiments/id-fourtrains-results.txt
 git diff --exit-code -- 'experiments/id-fourtrains-*.csv'
