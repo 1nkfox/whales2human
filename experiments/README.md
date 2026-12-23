@@ -461,6 +461,7 @@ streams 44 GB from NOAA's public bucket and keeps click tables and short clips.
 
 ```sh
 python3 -s -E experiments/california_codas.py DATA --test
+python3 -s -E experiments/california_review.py --test
 python3 -s -E experiments/california_codas.py DATA --search held-out --procs 6
 python3 -s -E experiments/california_review.py DATA held-out
 cp experiments/california-codas-held-out-marks.csv DATA/held-out-review/marks.csv
@@ -468,9 +469,43 @@ python3 -s -E experiments/california_review.py DATA held-out --score
 python3 -s -E experiments/california_leads.py DATA
 ```
 
+**A partial search is refused.** If a download fails, `--search` says how many files are missing and
+ends with an error. Run it again and it fetches only those. The review, the score and
+`california_leads.py` stop unless each listed file (997 held out, 621 development) has a table made
+from the recording with the listed MD5. Tables from before 22 December 2026 do not carry the MD5 and
+are fetched again. Both `--test` runs check the refusal, one on a download broken on purpose, without
+network.
+
 Expect 385 clips with the key in [this file](california-codas-held-out-key.csv), then the
 [score](california-codas-held-out.txt) with 9 of 245 proposed runs marked coda and no encounter
 that qualifies, and the [checks and reader comparison](california-codas-held-out-leads.txt).
+
+**The second look at the leads** ([rule](california-codas-leads-rule.md), [items](california-codas-leads-items.csv),
+[reader](california-codas-leads-reader.md), [marks](california-codas-leads-marks.csv)):
+
+```sh
+python3 -s -E experiments/california_second_look.py                              # the counts, no download
+python3 -s -E experiments/california_second_look.py DATA S19A.csv --procs 3      # again from the sound
+python3 -s -E experiments/california_second_look_trains.py DATA                  # trains hidden by the correlation cut
+python3 -s -E experiments/california_second_look_around.py DATA AllDetections_wGPS.csv
+python3 -s -E experiments/california_second_look_around.py --species AllDetections_wGPS.csv  # no sound needed
+```
+
+The first prints [these counts](california-codas-leads-check.txt). The second needs matplotlib and the tables of
+`--search held-out`, fetches 51 recordings and the clips of [S07](../SOURCES.md#s07-wham-clips), and took 3 minutes. It
+rebuilds the 54 items with seed 1507 and must say twice "equals the committed table". It also prints the SHA-256 of the 18
+sheets, to compare with the [list](california-codas-leads-reader.md#the-sheets). The marks are one saved reading and are not
+made again. The third prints
+[which leads go on as trains](california-codas-leads-trains.txt) and how often a planted train is noticed, in about 5 minutes.
+The fourth prints [the surroundings](california-codas-leads-around.txt), from the finder's clicks only. The fifth prints
+[other toothed whales near each lead](california-codas-leads-species.txt) from NOAA's list
+([S285A](../SOURCES.md#s285a-adrift-markers)), in minutes from the lead, and ends with an error if the page leaves one out.
+
+**Which 18 real codas:** the clip numbers are not listed, because being picked shows a caller label of
+[S19A](../SOURCES.md#s19a-retagged-deployment), which may only be linked. With that table the second command finds them again: codas of
+2 March 2015 with 4 to 10 clicks, not by the wearer, unclipped, then the 18 whose weakest click stands
+highest over the clip's median. It stops if their numbers do not match a stored SHA-256.
+
 `california_leads.py` was written after the score. The score lists encounters 62 and 63 apart;
 they are one, so 39 encounters were held out. For the development table, copy
 [its key](california-codas-development-key.csv) and [its marks](california-codas-development-marks.csv)
@@ -487,6 +522,39 @@ The three inputs are described in the program. `--check` joins 62 and 63 and fin
 development and held-out files. `--frozen` gives the split that was used. To mark anew, use the sheets before
 opening any of these files.
 
+## Click pace off Monterey
+
+[Result](../theories/current/monterey-pace.md) · [Plan](monterey-pace-plan.md) · [Program](monterey_pace.py) ·
+[Second scorer](monterey_pace_second.py), written from the plan's words · [Tables and git hashes](monterey-pace-tables.txt) ·
+[Tables and SHA-256](monterey-tables.sha256).
+Needs numpy 2.3.5, scipy 1.16.3 and numba 0.68.1. `DEV` and `HELD` are folders outside the checkout. Put the first 1,197
+tables of the git list into `DEV/raw` and the other 1,443 into `HELD/raw`, from `data/BLED` of
+[S470O](../SOURCES.md#s470o-monterey-catalogue) at commit `3b83f194`. The program stops if one is missing or differs.
+
+To download and check the tables against their [SHA-256](monterey-tables.sha256) (later ones 2.8 GB, development 3.2 GB):
+
+```sh
+bash experiments/monterey_tables.sh development DEV/raw
+bash experiments/monterey_tables.sh later HELD/raw
+```
+
+```sh
+python3 -s experiments/monterey_pace.py test DEV
+python3 -s experiments/monterey_pace.py trains DEV
+python3 -s experiments/monterey_pace.py score DEV
+python3 -s experiments/monterey_pace.py trains HELD --held-out
+python3 -s experiments/monterey_pace.py score HELD --held-out
+python3 -s experiments/monterey_pace_second.py trains DEV/raw DEV/second.npz
+python3 -s experiments/monterey_pace_second.py score DEV/second.npz
+python3 -s experiments/monterey_pace_second.py trains HELD/raw HELD/second.npz
+python3 -s experiments/monterey_pace_second.py score HELD/second.npz heldout
+python3 -s experiments/monterey_pace_after.py HELD/second.npz heldout
+```
+
+Expect the `score` part of [the development output](monterey-pace-development-3.txt), then
+[the held-out output](monterey-pace-held-out.txt): 114 visits, 101 closer, gain 0.197. The second scorer prints
+[the same digits](monterey-pace-second.txt). The last command is [post hoc](monterey-pace-after.txt).
+About two minutes on three cores.
 ## T-1880 · Does a longer interval replenish received click energy?
 
 [Result and input versions](../theories/current/gap-budget.md) · [Plan](gap-budget/plan.md) · [Analysis](gap-budget/run.py) · [Check](gap-budget/check.py)
@@ -40371,6 +40439,22 @@ python -I experiments/longer_faster_transfer_check.py "$D/rsos211737_si_002.xlsx
 
 Expect **27, 13 and 12 dates**, then **−1.034** for S01, then slopes **−0.373, −0.501 and −0.331** with **READING: unresolved**. The last line needs no packages, gives the same three slopes and lists every date. Each takes seconds.
 
+<a id="rare-types"></a>
+
+## T-1682 · Are rare coda types marking errors?
+
+[Finding](../theories/failed/rare-types.md) · [plan](rare-types-plan.md) · [planted worlds, compared within clans](rare-types-development.txt) · [error counts](rare-types-supply.txt) · [output](rare-types-results.txt) · [second program](rare-types-check.txt). Needs Python 3.10 or later with NumPy and SciPy, and `pacific_coda_data.csv` version 2 from [S02](../SOURCES.md#s02-pacific-codas), whose checksum is verified. Run from the repository root with the table in `$D`.
+
+```sh
+python -s -E experiments/rare_types.py "$D/pacific_coda_data.csv" --count
+python -s -E experiments/rare_types.py "$D/pacific_coda_data.csv" --supply
+python -s -E experiments/rare_types.py "$D/pacific_coda_data.csv" --control 3 clan
+python -s -E experiments/rare_types.py "$D/pacific_coda_data.csv" --score 3
+python -I experiments/rare_types_check.py "$D/pacific_coda_data.csv"
+```
+
+Expect **29 rare types, 3674 of 18976 codas**, then **325 (8.8%)** at 5.0% errors with equal click odds and **at most 1211 (33.0%)** with nothing assumed, then **matched by any 15.3%** and **32.3%**. `--score 3` takes about 25 minutes on three processes, `--control` about 12, the others seconds. The last line needs no packages, stops unless the table has the expected SHA-256, and gives the same matches (562 and 1,185 rows) and the same 1211. In the output a parent beside a match of 0.00 is only the first in the list.
+
 <a id="count-rhythm"></a>
 
 ## T-1650 · Click count and rhythm
@@ -41877,6 +41961,41 @@ $P/adeon_coupling_lag.py --gate "$D/real.npz" "$D/never41.npz,$D/never42.npz,$D/
 The scan streams 14.7 GB and the control another 16.7 GB. Only click tables and numbers stay on disk. A failed download stops the run. Start again and finished files are skipped.
 
 Expect 624 files, 1,896,685 clicks and SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93`. Compare this sum, not the `.npz` files, whose bytes differ between machines. The supply ends with `all: 624, 4769; 9176, 2282; 11680, 11633; 58.100, 58.007`. The score has 11,633 pair-minutes and a beat of −0.318 ms². The control has 7,239 pair-minutes of added files. Everything else is in the development output. Sums can differ in the last digits, because they are added in the order in which processes finish.
+
+## Northeast Channel season
+
+[Result](aeon-season/README.md) · [plan](aeon-season/plan.md) · [S-AEON](../SOURCES.md#s-aeon-aeon-recordings), [S-PACM](../SOURCES.md#s-pacm-noaas-daily-sperm-whale-detections).
+Python 3.12 or later with numpy and scipy, soundfile for the audio, matplotlib for the
+figure. The scripts import neighbours, so use `-s -E`, not `-I`.
+
+```sh
+A=experiments/aeon-season
+"$P" -s -E $A/season.py                          # all numbers of our count, no download, seconds
+"$P" -s -E $A/season.py --noaa "$N" --write      # also NOAA's column, table.csv and season.svg
+```
+
+`$N` holds `deployments.json` and `detections.csv` of the map's sperm whale layer
+([addresses and SHA-256](../SOURCES.md#s-pacm-noaas-daily-sperm-whale-detections)). NOAA gives copies on
+request, so no script fetches them. The output counts every raw value of `presence` by deployment. Expect
+[output.txt](aeon-season/output.txt), with `Jun-Dec 111/145, Jan-May 16/153`,
+`2 of 924 orders, p 0.0022` and `not detected on 0 of our 49 train days`. If either NOAA file differs from
+the version we read, the script stops.
+
+From the public audio, streamed and not stored:
+
+```sh
+"$P" -s -E $A/scan.py "$W" scan --procs 4        # 48 GB; add --only 20 for a check
+"$P" -s -E $A/scan.py "$W" species --procs 4     # 13 GB
+"$P" -s -E $A/scan.py "$W" donors                # real clicks and rhythms, needs the whole scan
+"$P" -s -E $A/scan.py "$W" plant --procs 4       # 10 GB
+"$P" -s -E $A/scan.py "$W" compare
+```
+
+In our check 20 of 20 scanned files and 8 of 8 grades came out equal to `files.csv`.
+**Planting repeats closely, not exactly:** `planting.csv` used rhythms from 186 trains of an
+earlier uneven sample, and this script takes them from the scan. On 50 files the shares
+found differ by at most .08 at any level. Two AI models judged the pictures
+([how](aeon-season/pictures.md)).
 
 ## Codas on ADEON
 
@@ -43393,6 +43512,26 @@ P="$D/env/bin/python"; E=experiments/last-minute
 About a minute each at most. Expect 0 of 10, 1.5 by luck, `a coda is not the usual last step`. `after.py` was written after the score, `review.py` after @abarsegov's comment.
 
 
+## Labels use
+
+[Result](labels-use/README.md) · [Expected output](labels-use/output.txt).
+The budget needs only numpy and the files here. `bouts.csv` comes from the behaviour labels of [#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632): from the folder beside it if it is the pinned version, else from the pinned commit, checked by hash. Python 3.12, numpy 2.3.5, matplotlib 3.11.2 for the figure.
+
+```sh
+P="$D/env/bin/python"; E=experiments/labels-use
+"$P" $E/budget.py
+"$P" $E/figure.py
+"$P" $E/recount.py experiments/behaviour-labels/bouts.csv
+```
+
+Expect 65.6% in deep dives over all hours, 60.9% over valid hours, and 150 deep dives. `budget.py` takes a few seconds. `python3 $E/state_depth.py` prints [the depth of each state](labels-use/state_depth.txt). To make the four small tables again, use the behaviour-labels folder of #1632 as `$B`, the 27 S06 v2 files in `$D/S06` and the S19A table as `$D/s19a.csv`. This needs scipy too.
+
+```sh
+"$P" $E/depths.py "$D/S06" "$B" "$D/out"        # dives.csv, off_whale.csv
+"$P" $E/clock.py "$D/s19a.csv"                  # clock.csv
+"$P" $E/state_depth.py "$D/S06" "$B"            # state_depth.csv, written beside the program
+```
+
 ## Who bends first
 
 [Shared clock bounds](who-bends-first/clock-bounds.md) replay the ten corrected pairs using the printed summary and independent interval checks. Run `python -I experiments/who-bends-first/clock_bounds.py` and `python -I experiments/who-bends-first/clock_bounds_check.py` from the repository root.
@@ -43445,6 +43584,30 @@ python3 -I -B experiments/pulse_swap_field.py "$D" "$DECODER"
 ```
 
 The first verifies the 295 panel entries before scoring. Entries repeat material across roles, quality rules and alternate file lists. Panel 23+ includes file 8. Clean 1, role 0, base total gives 7/7 and 13/14 searched waveform wins. The second verifies 128 stored prediction patterns by digest before comparing them with hidden marks, including 12 rows from file 8. The two main panels give 54/76 and 38/40. The programs read input files locally and print summaries. No listening step.
+
+## Slow trains by night off Monterey
+
+[Result](../theories/failed/monterey-night.md) · [Plan](monterey-rhythm/plan.md) · Expected: [held-out](monterey-rhythm/held-out.txt), [development](monterey-rhythm/development-4.txt), [second scorer](monterey-rhythm/second-scorer.txt), [each visit](monterey-rhythm/held-out-visits.csv).
+Put the daily tables (`data/BLED/*/`) of [S470O](../SOURCES.md#s470o-monterey-catalogue) at commit `3b83f194` into `$D/dev/raw` (up to 10 December 2018) and `$D/held/raw` (later), without the year folders. The program checks each file against the git hashes in [tables.txt](monterey-rhythm/tables.txt). `noise` streams about 2 GB of public sound from [S470M](../SOURCES.md#s470m-monterey-recordings) and takes about ten minutes. Python 3.12, numpy 2.3.5, numba 0.68.1.
+
+[This script](monterey_tables.sh) fetches the tables (3.2 and 2.8 GB) and stops unless each has its [listed SHA-256](monterey-tables.sha256):
+
+```sh
+bash experiments/monterey_tables.sh development "$D/dev/raw"
+bash experiments/monterey_tables.sh later "$D/held/raw"
+```
+
+```sh
+P="python3 -s -E"; E=experiments/monterey-rhythm
+$P $E/rhythm.py test "$D/dev"
+for step in trains noise score; do $P $E/rhythm.py $step "$D/dev"; done
+for step in trains noise score; do $P $E/rhythm.py $step "$D/held" --held-out; done
+$P $E/second_scorer.py trains "$D/held/raw" "$D/second.npz" held
+$P $E/second_scorer.py noise "$D/second.npz" "$D/second-noise.json" --held
+$P $E/second_scorer.py score "$D/second.npz" "$D/second-noise.json" --held
+```
+
+Expect −0.141 in 65 visits on the development years and −0.035 in 59 on the reserved ones, p .3492. No step is manual. The last two lines of `second-scorer.txt` compare visits with the program and are not printed by this replay.
 
 ## Size and pace
 
@@ -45119,6 +45282,52 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
 [T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
+
+## Day talk
+
+[Result](../theories/failed/day-talk.md) · [Plan](day-talk/plan.md) · [Expected output](day-talk/output.txt) · [Hashes](day-talk/inputs.sha256).
+Needs two public files in `$D`, outside the repository. Python 3.13, numpy 2.5.3. No manual steps, seconds each. The scorer checks the SHA-256.
+
+```sh
+curl -fsSo "$D/codas.csv" https://raw.githubusercontent.com/Project-CETI/galapagos-spectral-properties/f573b83c54e771adf37248698f33a1b8e66a15ed/codasp.galapagos.20260423.csv
+curl -fsSo "$D/states.csv" https://raw.githubusercontent.com/anaeguiguren/SpermWhales_Fear/b0f9a9f638680af946a1e3c9b7933016a9f0c66c/Data/Processed_Data/summary_5min_behavioural_state.csv
+python3 -I experiments/day-talk/day_talk.py "$D/codas.csv" "$D/states.csv" --plan
+python3 -I experiments/day-talk/day_talk.py "$D/codas.csv" "$D/states.csv"
+python3 -B experiments/day-talk/checks.py "$D/codas.csv" "$D/states.csv"
+python3 -I experiments/day-talk/recount.py "$D/codas.csv" "$D/states.csv"
+python3 -B experiments/day-talk/review.py "$D/codas.csv" "$D/states.csv"
+```
+
+Expect p .6335 on 21 days and .1269 on 15. The recount deals its own chance and gives .637 and .114. `review.py` was added after review. Both programs stop on another version of a file. `states.csv` is 134,689 bytes, Git blob `e1cb06a25d624eb1197e605155e36d66a608eb46` in the authors' repository.
+
+## Buzz next move
+
+[Result](../theories/failed/buzz-next-move.md) · [Plan](buzz-next-move/plan.md) · [Expected output](buzz-next-move/output.txt) · [Hash](buzz-next-move/inputs.sha256). Second part of [Day talk](#day-talk).
+Needs one public file in `$D`, outside the repository, and `pip install numpy pandas rdata`. No manual steps. The scorer checks the hash. Seconds for the score, some minutes each for `--plan`, the checks and the recount.
+
+```sh
+curl -fsSLo "$D/Supplementary_data.Rdata" https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata
+python3 -I experiments/buzz-next-move/next_move.py "$D/Supplementary_data.Rdata" --plan
+python3 -I experiments/buzz-next-move/next_move.py "$D/Supplementary_data.Rdata"
+python3 -B experiments/buzz-next-move/checks.py "$D/Supplementary_data.Rdata"
+python3 -I experiments/buzz-next-move/recount.py "$D/Supplementary_data.Rdata"
+python3 -B experiments/buzz-next-move/full_fit.py "$D/Supplementary_data.Rdata"
+```
+
+Expect p .2248 over all four moves. The recount deals its own chance and gives .195. `full_fit.py` was added after review. It takes some minutes, or give it a part from 1 to 4 as a last argument.
+
+**Three whales of 2005.** [Result](../theories/failed/buzz-next-move.md#three-whales-of-another-year) · [Plan](buzz-next-move/other-night-plan.md) · [Expected output](buzz-next-move/other-night-output.txt). About half a minute for the score on four cores, a minute or two for the checks, some ten for `--plan`.
+
+```sh
+curl -fsSLo "$D/Manuscript_mtab_etab.Rd" https://raw.githubusercontent.com/Saana-I/CASvsPAS/a57ccc287a3db4eb394f836489454ac99c879c0f/Manuscript_mtab_etab.Rd
+python3 -I experiments/buzz-next-move/other_night.py "$D/Manuscript_mtab_etab.Rd" --plan
+python3 -I experiments/buzz-next-move/other_night.py "$D/Manuscript_mtab_etab.Rd"
+python3 -I experiments/buzz-next-move/other_night.py "$D/Manuscript_mtab_etab.Rd" --checks
+python3 -I experiments/buzz-next-move/other_night_recount.py "$D/Manuscript_mtab_etab.Rd"
+python3 -B experiments/buzz-next-move/clock_fix.py "$D/Supplementary_data.Rdata"
+```
+
+Expect p .1336, .2164 and .4694 for the three tests. The recount gives .153, .247 and .478 with its own chance and the same slopes. `clock_fix.py` corrects the clocks of the 2019 score: .22 becomes .30.
 
 ## Sonar wait
 
