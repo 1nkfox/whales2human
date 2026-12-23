@@ -41191,6 +41191,24 @@ P="$D/env/bin/python"; E=experiments/calls-after-leaving
 
 Expect 60 dives on dates already scored and 0 on the others, 6 of 20 windows shown at the surface, and 80% for equal calling at .25 with 32 dives. An ear at 2 to 5 m before and 50 to 200 m after passes by mistake in 20% of worlds at 13 dates, and in 1% with the correction. Under a minute.
 
+## Blue whale pitch by year
+
+[Results](../discoveries/other-whales.md) · [score](blue-pitch/score.py) · [all-months daily table](blue-pitch/daily.csv) · [1 s gap histogram](blue-pitch/spacing_1s.csv) · [33 sample calls with MBARI keys & offsets](blue-pitch/sample_calls.csv).
+Exploratory, no plan committed. Set D to an external directory.
+Python 3.11+, numpy, pandas (plus pyarrow if reading `calls.parquet`). `calls.parquet` is 15 MB (SHA-256 `8b7571ddb8307716c62b029416ec18ce5d9c7b6274f1c219b9c8b1c04f939c31`).
+
+```sh
+# Zero-download replay of every number on the page from committed tables:
+python3 experiments/blue-pitch/score.py --from-tables experiments/blue-pitch/daily.csv experiments/blue-pitch/spacing_1s.csv
+
+# Full replay from OpenWhale calls.parquet:
+curl -fL https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/25421aa29dc35791a5f2c7da71677c199b0f6419/data/calls.parquet -o "$D/calls.parquet"
+shasum -a 256 "$D/calls.parquet"
+python3 experiments/blue-pitch/score.py "$D/calls.parquet"
+```
+
+Expect Sep–Oct `score >= 2.0`: `210,331` calls on `638` days across `11` years (`2024` has `0` Sep–Oct recordings), slope `−0.240 Hz/yr` (OLS 95% t-CI across 11 years `[−0.262, −0.218]`, leave-one-year-out `[−0.250, −0.233]`, DOY-adjusted `−0.240 Hz/yr`, `58/210,331 = 0.03%` at `39.5/47.5 Hz` grid edges). Expect `score >= 3.0`: `36,158` calls on `524` days, `−0.245 Hz/yr` (`[−0.264, −0.225]`, DOY-adjusted `−0.244 Hz/yr`, `0/36,158 = 0.00%` at edges). All-months including `2024` (`12` years): `−0.252 Hz/yr` (`[−0.291, −0.213]`) at `>= 2.0` and `−0.262 Hz/yr` (`[−0.312, −0.212]`) at `>= 3.0`. Spacing peaks (`< 200 s` gaps): `blue` mode `53 s` (`26,658` of `478,921`), `fin` mode `44 s` (`16,979` of `474,219`; `41–45 s` range `15,879–16,979`). The detector itself (`mars-blue-shape-2`: `250 Hz`, `2 s` frames every `0.5 s`, `34–53 Hz`, fixed 17-pitch grid `39.5–47.5 Hz`) is not included here; `sample_calls.csv` gives MBARI WAV filenames and `2 kHz` sample offsets for direct audio checks.
+
 ## Leaving or hearing
 
 [Result](../theories/failed/leaving-or-hearing.md) · [Plan](leaving-or-hearing/plan.md) · [Expected output](leaving-or-hearing/output.txt).

@@ -1638,6 +1638,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241) | [T02](theories/failed/pulse-risk.md) | Reuse [S08](#s08-hawaiian-array) and [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) delay detector. Check 36 minutes, forecast empty windows on separate bearings and compare rotations. After review separate August 19 (168 and 169) as date reuse from #55. |
 | 2026-12-22 | @ZabelinK · [#1497](https://github.com/DenisSergeevitch/whales2human/pull/1497) | [T02 · Opening order and generic responses](theories/current/answer-order.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) for times, roles and order and Sharma et al. [S01](#s01-dominica-dialogues) for excerpt restoration on 061b. Same DSWP deployments, Project CETI curation. Seven earlier and seven later dates with separate alternate views. Count feasible paths and cue directions without testing recorded agreement. |
 | 2026-12-22 | @yesetsissenov · [#1630](https://github.com/DenisSergeevitch/whales2human/pull/1630) | [T-1630 Calls after leaving, on new dates](theories/failed/calls-after-leaving.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of all 27 tags and [S19A](#s19a-retagged-deployment) Tag and TsTo for the first and last coda of each tag, and TsTo, nClicks and ICI1 to ICI40 to compare the tables of two tags at the surface. Hashes in [inputs.sha256](experiments/calls-after-leaving/inputs.sha256). Planted worlds use the published counts of T-1502. Counts only. |
+| 2026-12-22 | @crimeacs · [#1574](https://github.com/DenisSergeevitch/whales2human/pull/1574) | [T-1574 What other whales, old tapes and detectors teach us](discoveries/other-whales.md) | Use [S1574O](#s1574o-openwhale-findings) `calls.parquet` (derived from [S470M](#s470m-monterey-recordings)) for the blue whale pitch trend and blue/fin `1 s` inter-call spacing counts (reproducible from committed `daily.csv` and `spacing_1s.csv`). Cite [S1574R](#s1574r-blue-whale-pitch), [S1574D](#s1574d-dolphins-and-echo-phase), [S63W](#s63w-watkins-database), and [S07](#s07-wham-clips) (via merged `#83`). No audio or catalogue rows redistributed. |
 | 2026-12-22 | @Danikanik · [#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502) | [Leaving or hearing?](theories/failed/leaving-or-hearing.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 12 tags (119a/b, 061b, 078a/b/c, 090a/b, 091a/b, 133a/b) and [S19A](#s19a-retagged-deployment) Tag, TsTo and Focal. Hashes in [inputs.sha256](experiments/leaving-or-hearing/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md) in `after.py` only. Counts only. |
 | 2026-12-22 | @artkruglov with OpenAI Codex · [#1513](https://github.com/DenisSergeevitch/whales2human/pull/1513) | [T02 · Following an interval during overlap](theories/failed/follow-gap.md) | [Forecast inter-click intervals](experiments/README.md#following-an-interval-during-overlap) from all 3,933 marks of [Assayag et al. and DSWP S19A](#s19a-retagged-deployment). Compare [Sharma et al., CETI and DSWP S01](#s01-dominica-dialogues) (dialogues, also sw061b lookup), [Gero and DSWP S81A](#s81a-april-annotations) (AllCodas) and [Gubnitsky et al. S04](#s04-may-recordings) (30 sheet and FLAC pairs, 27 retained, peak checks). Check prior movement in all 23 matching files of [Jacobs et al. S06](#s06-depth-and-posture). Coverage only for [CETI, DSWP and Haifa S62R](#s62r-remote-codas) (33 WAV and XLS pairs) and [Paradise et al. S07](#s07-wham-clips) (clip lengths). No source files included. |
 | 2026-12-22 | @Danikanik · [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526) | [Who waits?](theories/failed/who-waits.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 13 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b, 133a/b), hashes in [inputs.sha256](experiments/who-waits/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), 133b from shared codas of [S19A](#s19a-retagged-deployment) (#1452), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). `output.txt` lists single gaps and rests, credit to Jacobs et al., CC BY 4.0. No traces included. |
@@ -8051,3 +8052,32 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 **Hal Whitehead, Tim D. Smith and Luke Rendell** (2021), [Adaptation of sperm whales to open-boat whalers: rapid social learning on a large scale?](https://doi.org/10.1098/rsbl.2021.0030), *Biology Letters* 17, 20210030. Data and code: [figshare, doi:10.6084/m9.figshare.14198524](https://doi.org/10.6084/m9.figshare.14198524.v2), CC BY 4.0. The workbook `rsbl20210030_si_002.xlsx` ([file](https://ndownloader.figshare.com/files/26775790), SHA-256 `a7b23351d555c43bb43b784a42fae5785cdd9696beffc4633408d1cd891a2d70`) has 83,664 rows of 240 voyages in the North Pacific. The logbooks were compiled by **Matthew Fontaine Maury** (1851) and by the Census of Marine Life project (**Tim D. Smith, Randall R. Reeves, Elizabeth A. Josephson and Judith N. Lund** 2012, [doi:10.1371/journal.pone.0034905](https://doi.org/10.1371/journal.pone.0034905)). The full logbook files are at [whalinghistory.org](https://whalinghistory.org/participate/download/), not used here. From there we use **American Offshore Whaling Voyages: A Database**, New Bedford Whaling Museum, Nantucket Historical Association and Mystic Seaport Museum, CC BY 4.0, version of 19 June 2026: `voyages_20260619.txt` in [AmericanOffshoreWhalingVoyages.zip](https://whalinghistory.org/aowv/AmericanOffshoreWhalingVoyages.zip) (SHA-256 of the text file `ad7731b41e8f27ae924a1bf35c14e96de18cc8d2a4b6fe8885ec402c989fa260`). Its page [About Maury's Logbook Data](https://whalinghistory.org/av/logs/maury/about/) warns about strikes and about the word "whale". We read the authors' posted copy of the paper and the supplement.
 
 70 of the 194 voyages from Maury's compilation record no strike of any species ([T-1834](theories/current/whalers.md)). Do not count their sightings as failed hunts.
+
+## S1574O OpenWhale findings
+
+**Artemii Novoselov (@crimeacs)**, [OpenWhale](https://huggingface.co/datasets/crimeacs/OpenWhale), 2026.
+[Findings list](https://huggingface.co/datasets/crimeacs/OpenWhale/blob/25421aa29dc35791a5f2c7da71677c199b0f6419/FINDINGS.md)
+at the pinned revision. Sound comes from the archives credited there. The blue
+whale times and pitches derive from [S470M](#s470m-monterey-recordings), by the
+MBARI Ocean Soundscape Team, CC BY 4.0. `data/calls.parquet` SHA-256
+`8b7571ddb8307716c62b029416ec18ce5d9c7b6274f1c219b9c8b1c04f939c31`.
+Labels are Apache 2.0, except where a source sets other terms. Calls were picked
+by software and samples were checked by two AI models, not by a marine scientist.
+A fuller ledger entry for the dataset is proposed in
+[#1373](https://github.com/DenisSergeevitch/whales2human/pull/1373).
+
+## S1574R Blue whale pitch
+
+**Ally Rice, Ana Širović, John A. Hildebrand, Megan Wood, Alex Carbaugh-Rutland
+and Simone Baumann-Pickering** (2022). [Update on frequency decline of Northeast
+Pacific blue whale (Balaenoptera musculus) calls](https://doi.org/10.1371/journal.pone.0266469),
+*PLOS ONE*, CC BY 4.0. Abstract read. Rate cited, no data used.
+
+## S1574D Dolphins and echo phase
+
+Abstracts read, results cited, no data used.
+
+- **James J. Finneran, Ryan Jones, Jason Mulsow, Dorian S. Houser and Patrick W. Moore** (2018). [Jittered echo-delay resolution in bottlenose dolphins](https://doi.org/10.1007/s00359-018-1309-6), *Journal of Comparative Physiology A*, CC BY 4.0.
+- **James J. Finneran, Madelyn G. Strahan, Jason Mulsow and Dorian S. Houser** (2023). [Effects of echo phase on bottlenose dolphin jittered-echo detection](https://doi.org/10.1121/10.0019717), *JASA*.
+- **Stuart D. Ibsen, Mark W. Muller, Whitlow W. L. Au, Paul E. Nachtigall and Marlee Breese** (2013). [Discrimination of phase altered targets by an echolocating Atlantic bottlenose dolphin](https://doi.org/10.1121/1.4770250), *JASA*.
+
