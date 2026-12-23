@@ -57,3 +57,6 @@ The independent checker now matched source rows, eligibility, ending classes, co
 ### 2026-12-23 · Independent change-count assertion correction
 
 A second checker assertion still addressed the comparison summary on the treatment object rather than the panel object. Corrected its right-hand side; all main statistics had matched before this path error. Rerun the independent checker before accepting validation.
+### 2026-12-23 · Phase-null stream eligibility correction
+
+The all-tag replay's observed data were correct, but its phase-null generator included valid streams with no timing-eligible triple. The original #1853 scorer uses only streams with at least one candidate passing the common B/C/D clock guard before constructing cyclic shifts (regardless of the role order). The plan and both implementations now freeze that same null population. Observed contrast denominators do not change; prior phase summaries are superseded and will be recomputed.

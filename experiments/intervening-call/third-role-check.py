@@ -110,9 +110,16 @@ def eval_score(rows,relabeled=None):
 
 def null(seg,rows,observed):
  rng=np.random.default_rng(1851); draws=[]
+ active=set()
+ for key,series in seg:
+  for j in range(2,len(series)):
+   b,c,d=series[j-2:j+1]
+   if max(b['time']+sum(b['gaps']),c['time']+sum(c['gaps']))<=d['time']-Decimal('.1'):
+    active.add(id(series)); break
  for _ in range(999):
   changed={}
   for key,series in seg:
+   if id(series) not in active: continue
    for role in sorted({x['role'] for x in series}):
     positions=[i for i,x in enumerate(series) if x['role']==role]
     vals=np.array([series[i]['class'] for i in positions],dtype=np.int8)

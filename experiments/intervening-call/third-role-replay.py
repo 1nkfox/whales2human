@@ -127,11 +127,18 @@ def score(cs):
 
 def phase(streams,records,observed,panel,mode):
     rng=np.random.default_rng(1851)
-    triples=[z for z in records if z['key'][0] in set(r['key'][0] for r in records)]
+    # Match #1853: keep streams with at least one clock-eligible triple, regardless of role order.
+    active=set()
+    for key,seg in streams:
+        for j in range(2,len(seg)):
+            b,c,d=seg[j-2:j+1]
+            if max(b['t']+sum(b['g']),c['t']+sum(c['g']))<=d['t']-D('.1'):
+                active.add(id(seg)); break
     sims=[]
     for _ in range(999):
         ys={}
         for key,seg in streams:
+            if id(seg) not in active: continue
             for role in sorted({r['role'] for r in seg}):
                 ix=[i for i,r in enumerate(seg) if r['role']==role]
                 vals=np.array([seg[i]['y'] for i in ix],dtype=np.int8)
