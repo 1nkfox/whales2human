@@ -6,9 +6,9 @@
 
 **For click pace the test is undecided.** The instruments again gave nothing (+2%, 0 to +4). The earlier whales gave -25%, but the interval reaches +11%.
 
-**This is no sign that whales listen.** Only earlier whales in a similar direction help. Whales 60 degrees away or more add nothing.
+**This is no sign that whales listen.** Beyond the instruments, whales 60 degrees away or more and at most 45 minutes earlier added nothing. That is one named reading, not a rule about direction. @lwroo [found](https://github.com/DenisSergeevitch/whales2human/pull/2135#issuecomment-7995596482) that over the whole 12 to 90 minutes far whales foretell the course about as well as near ones, if every whale counts alike.
 
-Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/instruments/plan.md) frozen in 1844a4c33 before the echosounder and thermometer files of the two test seasons were opened. The paces and courses had been used before for other questions. No second person has checked it.
+Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/instruments/plan.md) frozen in 1844a4c33 before the echosounder and thermometer files of the two test seasons were opened. The paces and courses had been used before for other questions. @siriusfreak [rebuilt the course test](https://github.com/DenisSergeevitch/whales2human/pull/2135#issuecomment-7994976462) from the tables.
 
 ![Change of the error of the forecast for the pace and the course of the next whale. Every instrument stays near zero. Earlier whales reach -22 percent for pace with an interval across zero, and -16 percent for course with an interval below zero.](../experiments/instruments/instruments.png)
 
@@ -49,7 +49,9 @@ Yes. We let the pace follow the echo or the temperature, as strongly as whales a
 - **One week?** Without any single week the gain for course is 14 to 18%. For pace it is 18 to 38%. A few weeks with one to nine whales swing it both ways.
 - **Is it the same whale again?** Two whales in one recording are surely two. At 12 to 60 degrees apart they are as alike as whales an hour apart: course +0.55 and +0.78 against +0.50 and +0.66 (0 no relation, 1 the same). So the same whale is not needed.
 - **The stricter check, added later.** One recording holds two whales for certain, and they share a course: likeness +0.50 (+0.29 to +0.73). A later whale behind the earlier one does not, +0.03 (-0.11 to +0.21). One ahead, where the first may have gone, is at +0.71 (+0.54 to +0.89). 2018-2019 gives the same picture: +0.27, 0.00 and +0.63. The check is too strict in two ways. Companions that swim on are ahead as well. And once a company has swum on, the whales found behind a first one are mostly those whose first one had strayed from the common course. In a [simulated company](../experiments/instruments/behind.txt) with a likeness of +0.36 in one recording and no whale counted twice, those behind give -0.10. So +0.03 is what true companions would give too, and we cannot tell how much of the 16% is the whale itself and how much its company ([output](../experiments/instruments/again.txt)).
-- **Does direction matter?** Yes. With earlier whales 60 degrees away or more, at most 45 minutes before, nothing is left: course -0.5% (-7 to +9), pace -1% (-3 to 0). This reading was named in the plan ([output](../experiments/instruments/after.txt)).
+- **Does direction matter?** Open. With earlier whales 60 degrees away or more, at most 45 minutes before, nothing is left: course -0.5% (-7 to +9), pace -1% (-3 to 0). This reading was named in the plan ([output](../experiments/instruments/after.txt)). On 92 whales with both kinds of partner in the same earlier recordings @lwroo finds 9.4% less error from far and 9.5% from near partners. With weeks weighed alike far partners win, but seven weeks with one whale each decide that.
+- **One reading was left out.** The plan names the echo near the surface at both frequencies. The frozen program holds only the one at 38 kHz, as @siriusfreak [found](https://github.com/DenisSergeevitch/whales2human/pull/2135#issuecomment-7994976462). With 125 kHz added the instruments give +0.4% (-2.7 to +4.0) for course and +1.2% (0.0 to +3.7) for pace, and the earlier whales beyond them -16.5% (-26.7 to -5.9) and -24.6% (-48.0 to +11.0). The verdicts stay. We keep the frozen score.
+- **A second person recounted the course test** from our tables with their own code: every number the same, and no single week decides it (14 to 18%).
 
 ## What it does not show
 
