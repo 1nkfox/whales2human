@@ -3314,3 +3314,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @aklto · [#1595](https://github.com/DenisSergeevitch/whales2human/pull/1595) · No discovery changed and the progress bar is unchanged. Formatting fix only: restores 14 blank lines (paragraph breaks) in the #1174, #1176 and #1177 sections of `experiments/README.md` that earlier merges of main had removed.
 
+*Reviewed 2026-12-24 in [#2412](https://github.com/DenisSergeevitch/whales2human/pull/2412). No discovery changed. The [spectrum forecast](theories/failed/prefix-spectrum.md) improved on 105 and 57 returns from reused S62R recordings. The time-direction test failed on reversing the order, with no verified listener.*
+
