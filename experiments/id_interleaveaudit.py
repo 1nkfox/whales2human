@@ -123,7 +123,7 @@ def code(pair):
     return ''.join(str(v+1) for v in pair)
 
 
-def panel(name,source):
+def panel(name,source,capture=None):
     stats = Counter()
     seen = set()
     for file,group,i,j,x,fs,a,b in source:
@@ -165,6 +165,8 @@ def panel(name,source):
             info[key] = '+'.join(map(code,winners))
             info[key+'_exact'] = int(truth in winners)/len(winners)
             info[key+'_partition'] = sum(p==truth or not set(p)&set(truth) for p in winners)/len(winners)
+        if capture is not None and not clipped:
+            capture(info,z)
         yield info
     print(name,dict(stats))
 
