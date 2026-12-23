@@ -1256,6 +1256,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1072 · Posture at the last click](head-hold.md)
 
+[T-2156 · Matching the next distinct transient in a run](id-hydroseries.md)
+
 [T-1677 · Finding the next click on one channel](id-driftsearch.md)
 
 [T-1538 · Verification against a missing caller](id-verifier.md)
