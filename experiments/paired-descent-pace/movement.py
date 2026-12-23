@@ -256,7 +256,7 @@ def summarize(rows):
             print(label, "0")
 
 
-def matches(a, b, f, displacement, marks=None):
+def matches(a, b, f, displacement, marks=None, *, indices=False):
     """Signed differences (B minus A) at matched starts. Every B mark must be observable."""
     op = a.opens[f.i]
     marks = op.marks if marks is None else marks
@@ -276,7 +276,7 @@ def matches(a, b, f, displacement, marks=None):
             if b.t[k + 5] <= stop and all(
                 abs(b.t[k + j + 1] - b.t[k + j] - gap) <= 2000 for j, gap in enumerate(d)
             ):
-                found.add(b.t[k] - u)
+                found.add((bisect_left(a.t, x), k) if indices else b.t[k] - u)
     return found
 
 

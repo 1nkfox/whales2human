@@ -70,6 +70,63 @@ def drift(tracks, rows):
         )
 
 
+def supporting(a, b):
+    """Reconstruct T-1284's densest lag interval. Return starts of the supporting patterns."""
+    from scipy.spatial import cKDTree
+
+    def patterns(track):
+        gaps = np.lib.stride_tricks.sliding_window_view(np.diff(track.t), 5)
+        indices = np.flatnonzero(
+            (gaps.min(axis=1) > 150000) & (gaps.max(axis=1) < 3000000) & (np.ptp(gaps, axis=1) > 20000)
+        )
+        return indices, cKDTree(gaps[indices])
+
+    left, x = patterns(a)
+    right, y = patterns(b)
+    pairs = x.query_ball_tree(y, 1500, p=np.inf)
+    candidates = sorted((a.t[i] - b.t[right[j]], i, right[j]) for i, choices in zip(left, pairs) for j in choices)
+    delays = [d for d, _, _ in candidates]
+    sizes = [bisect_right(delays, d + 1500000) - k for k, d in enumerate(delays)]
+    start = sizes.index(max(sizes))
+    return [(i, j) for _, i, j in candidates[start : start + max(sizes)]]
+
+
+def check_train(a, b, f, starts):
+    pairs = {(i + k, j + k) for i, j in starts for k in range(6)}
+    shift = b.opens[f.j].start - f.lag - a.opens[f.i].start
+    lag = [(b.t[j] - a.t[i] - shift) / U for i, j in sorted(pairs)]
+    travel = [abs(a.z[a.t[i]] - b.z[b.t[j]]) / 1600 for i, j in sorted(pairs)]
+    print(
+        "history hit",
+        f.day,
+        f.a,
+        f.history + 1,
+        "B",
+        f.b,
+        f.j + 1,
+        "starts and marks",
+        len(starts),
+        len(pairs),
+        "B before opening",
+        min(b.t[j] for _, j in pairs) < b.opens[f.j].start,
+    )
+    print(
+        "lag range, deficits A to B and B to A, ms",
+        *(
+            round(v * 1000, 3)
+            for v in (
+                min(lag),
+                max(lag),
+                *(max(0, max(t - d * sign for t, d in zip(travel, lag))) for sign in [1, -1]),
+            )
+        ),
+    )
+    if f.day == "2003-09-10":
+        chosen = supporting(a, b) if f.a < f.b else [(j, i) for i, j in supporting(b, a)]
+        remaining = sum(not any(abs(i - x) < 6 or abs(j - y) < 6 for x, y in starts) for i, j in chosen)
+        print("clock starts, identical, left without overlap", len(chosen), len(set(chosen) & starts), remaining)
+
+
 def runs(tracks, decisions, rows):
     hits = defaultdict(set)
     counts = Counter()
@@ -86,7 +143,10 @@ def runs(tracks, decisions, rows):
             end = min(end, a.starts[i])
         marks = a.t[bisect_left(a.t, start + 600 * U) : bisect_left(a.t, end)]
         for delta in [0, -60, 60]:
-            if m.matches(a, tracks[f.b], f, delta, marks):
+            starts = m.matches(a, tracks[f.b], f, delta, marks, indices=True)
+            if starts:
+                if delta == 0:
+                    check_train(a, tracks[f.b], f, starts)
                 hits[delta].add((f.b, f.j))
                 counts[delta] += 1
     print(
