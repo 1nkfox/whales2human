@@ -25,3 +25,13 @@ Written on 2026-12-23 by an AI coding agent under the direction of @boris-timofe
 **Power, before the score** (`results/planted.txt`): 18 tags on 13 dates, 739 windows, median speed 1.55 m/s, scatter within dives 24%, trust 0.92. A true slope of 0 is called "not the speed" in 90% of made-up sets, a true slope of 1 "the speed" in 90%, and neither is ever taken for the other. A slope of 0.5 is called "between" always.
 
 **Second program.** No shared code: pairs of windows of one dive with like tilt, depth and gap, and speeds that differ by 15% or more. Does the nose of the faster one turn faster, and by how much?
+
+---
+
+**Note of 2026-12-23, after the score,** asked for by @YevgeniyMovsesov. The plan took these from T-1894 without saying them.
+
+- **Buzzes and pauses.** A gap below 0.25 s or above 4 s shuts out a window if it *starts* between 20 s before the window and 20 s after its end. Where it ends does not matter.
+- **Turning sideways.** Acceleration and compass are smoothed below 0.08 Hz (second-order Butterworth, both ways) and read once a second. The turning is the size of the change of bearing from second to second times the cosine of the tilt, as a mean over the 20 s, then its logarithm. Less smoothing gives larger values.
+- **Trust of the speed** is one number for all tags together, from the correlation of the two halves over all windows, each taken with depth, place and tilt out within dives.
+- **Files.** `sw*prh10.mat` and, for sw16, `sw*prh13.mat` of version 2 of S06. Clicks of sw16_134a are those listed as sw16_134ad. Without that swap most of its windows are lost.
+

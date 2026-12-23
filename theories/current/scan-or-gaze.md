@@ -1,6 +1,6 @@
 # T-1990 · With the nose tilted, the turning of a searching sperm whale does not follow its speed
 
-**A sperm whale on the search turns its nose sideways by an even step from click to click ([T-1894](scan-step.md)). The strongest rival was plain geometry: a whale that keeps its nose on one thing while it swims past would show the same. Then it would have to turn faster when it swims faster. It does not.** At a given gap between clicks, a whale that swims 10% faster turns its nose 2% more slowly: slope −0.23 (95% from −0.41 to −0.07), where a gaze on a thing at rest needs +1. A second program gives −0.20. This was foretold as one of two outcomes and excludes the other in these windows. **What that rules out is a simple picture:** one thing at rest, looked at under the same angle, by a whale that swims along its nose. A gaze on something that moves, or that changes from moment to moment, is not excluded. A moving thing would have to cross the sight at some 5 m/s.
+**A sperm whale on the search turns its nose sideways by an even step from click to click ([T-1894](scan-step.md)). The strongest rival was plain geometry: a whale that keeps its nose on one thing while it swims past would show the same. Then it would have to turn faster when it swims faster. It does not.** At a given gap between clicks the slope of the turning on the speed is −0.23 (95% from −0.41 to −0.07), where a gaze on a thing at rest needs +1. A second program gives −0.20. **What holds is that it is not +1.** Whether it is a little below 0 hangs on how windows are chosen. This was foretold as one of two outcomes and excludes the other in these windows. **What that rules out is a simple picture:** one thing at rest, looked at under the same angle, by a whale that swims along its nose. A gaze on something that moves, or that changes from moment to moment, is not excluded. A moving thing would have to cross the sight at some 5 m/s.
 
 2026-12-23 · planned test, passed for one of two readings, tags used before · @boris-timofeenko · [#1990](https://github.com/DenisSergeevitch/whales2human/pull/1990) · [Plan and power](../../experiments/scan-or-gaze/plan.md) in [616b536](https://github.com/boris-timofeenko/whales2human/commit/616b53675ff3094171067b3adf34d97bff316658), before any turning was set against a speed · [Output](../../experiments/scan-or-gaze/results/)
 
@@ -21,6 +21,8 @@ Speed is the change of depth over the sine of the tilt, so it is known only wher
 | **The vote,** error of the speed allowed for | **−0.23** | −0.41 to −0.07 | 4 of 18 tags |
 | Second program, 2,493 pairs of like stretches | −0.20 | −0.34 to −0.07 (over tags) | 7 of 22 |
 | *What a gaze on a thing at rest, or a curved path, would give* | *+1* | | |
+
+**A program from the plan alone,** by @YevgeniyMovsesov, had to guess how near a buzz or pause may lie. With one guess it finds −0.17 (−0.48 to +0.17) on 889 windows, with the other +0.31 (−0.22 to +0.84) on 280. Both leave out +1 and hold 0. So the verdict of the plan stands, and the sign does not. The rule is written down in a note to the plan now.
 
 In made-up sets a true slope of 0 was called right in 90%, a true slope of 1 in 90%, and neither was ever taken for the other.
 
