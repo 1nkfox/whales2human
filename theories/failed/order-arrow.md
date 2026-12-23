@@ -2,6 +2,8 @@
 
 **Not shown. An order kept by every clan at once in 56 of 100 cases would usually have been seen.** If codas were combined by rules of order, some pairs should come mostly one way round: A then B, seldom B then A. In the Pacific, the direction seen on a clan's other days guessed which of two neighboring codas came first **49.5%** of the time. A coin gives up to 51.3% (p .73).
 
+**Two more seas agree.** The Mediterranean gives 49.9% (p .51) and the Eastern Caribbean 52.3% (p .056), which misses the limit but leans.
+
 **Played backwards, a day of Pacific codas looks the same to this test.** Runs and favorite types remain. They have no direction.
 
 2026-12-22 · exploratory, on tables used many times · @makifag with Claude Opus 5.6 · [#1751](https://github.com/DenisSergeevitch/whales2human/pull/1751) · [Plan before scoring](../../experiments/order-arrow-plan.md) · [Replay](../../experiments/README.md#order-arrow) · [S02](../../SOURCES.md#s02-pacific-codas), [S01](../../SOURCES.md#s01-dominica-dialogues)
@@ -42,6 +44,21 @@ So **an even order of about 56 in 100, kept by every clan at once**, would usual
 
 A second script without shared code gives 49.5% and p .74. It left out 4 sorted days and not 5, because a random shuffle decides about one day on the edge (11,610 neighbors).
 
+## Two more tables
+
+[Planned](../../experiments/order-arrow-plan.md#two-more-tables-23-december-2026) in 93cd2e45f before any direction in them was scored, limit .025 for each. A block here is one recording file, and a pair counts if it occurs on two dates.
+
+| Table | Neighbors | Right | Chance, upper 5% | p |
+| --- | ---: | ---: | ---: | ---: |
+| [Mediterranean](../../SOURCES.md#s782m-mediterranean-dialects), 344 files | 2,623 | 49.9% | 52.6% | .51 |
+| [Eastern Caribbean](../../SOURCES.md#s28v-caribbean-repertoires), 1981–1995 and 2018–2020, 398 files | 2,828 | 52.3% | 52.3% | .056 |
+
+Neither passes, as predicted. An even order of 60 in 100 in all groups at once was found in 100 of 100 planted worlds in both tables, one of 56 in 100 in only about half.
+
+**The Caribbean lean, looked at after the result.** The recordings of 2018–2020 alone give 53.3% (p .017), those of 1981–1995 52.3% (p .20, 352 neighbors). By number of clicks only, without the rhythm, 50.4% (p .37). The Dominica set above leans too (54.2%, p .066). These are several looks at one lead, not a finding. The order of calls inside a file is taken from the catalogue and was not checked against time.
+
+A separate program gives 49.9% (p .48) and 52.3% (p .055). It leaves out 25 sorted Caribbean files and not 26, because a random shuffle decides the edge.
+
 ## What this does not exclude
 
 - **Order in one speaker.** Pacific neighbors often come from different whales. If only the order within one whale matters, mixing voices hides much of it. The Dominica set has the voices, but too few pairs.
@@ -54,6 +71,6 @@ A second script without shared code gives 49.5% and p .74. It left out 4 sorted 
 
 **Playing whole blocks backwards** is an exact test for direction. It needs no model of runs, moods or favorite types, and works for any sequence.
 
-**Next test.** Dominica with callers tracked across a day. About 650 neighbors gave no power here. The Pacific test needed thousands.
+**Next test.** Caribbean calls with known callers and times, on dates after 2020, with the direction of each pair fixed from the 2018–2020 files. The lean above is the only lead. About 2,800 neighbors were too few for a loose order.
 
 Related: #1698 found too few cases to test if the order of two forms predicts which returns. [T-1479](greeting.md) compared the ends of a day with its middle.

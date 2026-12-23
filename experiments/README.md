@@ -40658,6 +40658,17 @@ python3 -I experiments/order_arrow.py --dialogues "$D/S01/sperm-whale-dialogues.
 
 Each takes about two minutes or less. Expect 49.5% (p .73) for the Pacific and 54.2% (p .066) for Dominica.
 
+Two more tables, S782M `codas.csv` and S28V `rsos211737_si_002.xlsx`, with [their analysis](order_arrow_transfer.py) and [separate check](order_arrow_transfer_check.py). Both refuse any other file. Add `--even 100` to the first for the planted worlds.
+
+```sh
+python3 -I experiments/order_arrow_transfer.py mediterranean "$D/S782M/codas.csv"
+python3 -I experiments/order_arrow_transfer.py caribbean "$D/S28V/rsos211737_si_002.xlsx"
+python3 -I experiments/order_arrow_transfer_check.py mediterranean "$D/S782M/codas.csv"
+python3 -I experiments/order_arrow_transfer_check.py caribbean "$D/S28V/rsos211737_si_002.xlsx"
+```
+
+Under a minute each. Expect 49.9% (p .51) and 52.3% (p .056).
+
 With `--even 100 --share .537 .55 .56` the first script plants an order that every neighbor obeys alike. `--clan PO` plants it in one clan. Expect 17, 58 and 94 of 100 for every clan. About 40 seconds for each share.
 
 ## Agreement scale
