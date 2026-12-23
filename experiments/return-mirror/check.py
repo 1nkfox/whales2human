@@ -122,12 +122,15 @@ def summarize(groups, filtered):
         case_rows.extend((day, c) for c in cases)
         eligible = [c for c in cases if not c["overlap"]]
         pairs = Counter((c["observed"], c["mirror"]) for c in eligible)
+        obs_only = pairs[("valid", "absent")] + pairs[("valid", "ambiguous")]
+        mir_only = pairs[("absent", "valid")] + pairs[("ambiguous", "valid")]
         no, nm = sum(c["observed"] == "valid" for c in eligible), sum(c["mirror"] == "valid" for c in eligible)
         daily[day] = {"rows": len(raw), "echo_flags": len(echoes), "max_prior_rows_8s": widest,
                       "prefixes": len(cases), "overlap_excluded": len(cases) - len(eligible),
                       "eligible": len(eligible), "observed": dict(Counter(c["observed"] for c in eligible)),
                       "mirror": dict(Counter(c["mirror"] for c in eligible)),
                       "paired": {f"{a}/{b}": n for (a, b), n in sorted(pairs.items())},
+                      "observed_only": obs_only, "mirror_only": mir_only,
                       "observed_rate": no / len(eligible) if eligible else None,
                       "mirror_rate": nm / len(eligible) if eligible else None}
     active = [d for d in DAYS if daily[d]["eligible"]]
@@ -138,6 +141,9 @@ def summarize(groups, filtered):
     obs_only = pairs[("valid", "absent")] + pairs[("valid", "ambiguous")]
     mir_only = pairs[("absent", "valid")] + pairs[("ambiguous", "valid")]
     n = sum(daily[d]["eligible"] for d in DAYS)
+    net_excess = obs_only - mir_only
+    largest_share = (max((daily[d]["observed_only"] - daily[d]["mirror_only"] for d in DAYS), default=0)
+                     / net_excess if net_excess > 0 else None)
     support = n >= 10 and len(active) >= 3
     positives = sum(x > 0 for x in delta)
     avg = sum(delta) / len(delta) if delta else None
@@ -147,6 +153,7 @@ def summarize(groups, filtered):
             "date_equal_observed_minus_mirror": avg, "date_differences": dict(zip(active, delta)),
             "leave_one_date_out_range": [min(loo), max(loo)] if loo else None,
             "observed_only": obs_only, "mirror_only": mir_only, "positive_dates": positives,
+            "largest_date_share_of_net_excess": largest_share,
             "pattern_gate": pattern,
             "verdict": "exploratory pattern present" if pattern else
             ("inconclusive" if not support else "specificity pattern not supported")}, case_rows
