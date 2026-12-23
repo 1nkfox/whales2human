@@ -148,6 +148,14 @@ def main(root, out):
         allrows.append(rows)
     assert len(allrows) == 2401
     interaction(out, data)
+    with (out / "readings.csv").open("x", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["roles", "ticks", "linear_sum", "quadratic_sum"])
+        for point in allrows:
+            if point["accepted"] and point["fixed"]:
+                writer.writerow(
+                    [point["code"], point["n"], point["slope"], point["square"]]
+                )
     outdata = {
         "accepted": len(db),
         "above_cut": sum(d >= -6 for d in db),

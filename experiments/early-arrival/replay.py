@@ -1,6 +1,7 @@
 """Offline replay on private inputs. Run in a clean copy of the study repository."""
 
 import argparse
+import csv
 from hashlib import sha256
 import json
 import math
@@ -15,6 +16,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cohorts import manifest, checked, P
+from check_summary import check, rows, compare
 import numpy
 import scipy
 
@@ -96,6 +98,66 @@ def safe_results(report):
     for e in r["permutation"].values():
         e["sensitivity"] = {k: v["hits"] for k, v in e["sensitivity"].items()}
     return r
+
+
+def export_tables(r, tmp, out):
+    """Regenerate the public tables in the output only and check them against the release."""
+    with (tmp / "dates.csv").open("x", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(
+            [
+                "date",
+                "source",
+                "sets",
+                "joins",
+                "ready",
+                "early",
+                "expected",
+                "cap_early",
+                "ticks",
+                "starts",
+                "exposed",
+                "hits",
+                "brier_gain",
+                "log_gain",
+            ]
+        )
+        for name, model in (("S19A", "common"), ("S04", "may")):
+            matched = r["frontier"][name]["adjusted"]["third"]["date"]
+            grid = r["clock"]["20"][model]["by_date"]
+            assert set(matched) == set(grid)
+            for day in sorted(matched):
+                m, g = matched[day], grid[day]
+                w.writerow(
+                    [
+                        day,
+                        name,
+                        m["n"],
+                        m["joins"],
+                        m["ready"],
+                        m["early"],
+                        m["expected"],
+                        m["cap_E"],
+                        g["n"],
+                        g["events"],
+                        g["E"],
+                        g["E_hits"],
+                        g["brier"],
+                        g["nats"],
+                    ]
+                )
+    check(tmp)
+    for name in ("dates.csv", "influence.csv", "readings.csv"):
+        for actual, expected in zip(
+            rows(tmp, name), rows(HERE / "results", name), strict=True
+        ):
+            assert actual.keys() == expected.keys()
+            for key, value in expected.items():
+                if key in ("date", "record", "roles", "source"):
+                    assert actual[key] == value
+                else:
+                    compare(float(actual[key]), float(value))
+        shutil.copyfile(tmp / name, out / name)
 
 
 def run(root, out, alt, lean):
@@ -216,6 +278,7 @@ def run(root, out, alt, lean):
             (out / "axioms.txt").write_bytes(ax)
         r = {f.stem: json.loads(f.read_text()) for f in sorted(tmp.glob("*.json"))}
         receipt["fixed_fields"] = verify(r)
+        export_tables(r, tmp, out)
         for k, v in safe_results(r).items():
             (out / (k + ".json")).write_text(
                 json.dumps(v, indent=2, sort_keys=True, allow_nan=False) + "\n"
