@@ -51,3 +51,6 @@ The first independent recount disagreed with the primary. Inspection found its e
 ### 2026-12-23 · Independent assertion guard correction
 
 After fixing the ending ratio, the checker reached its final equality assertions and failed on a redundant assertion that tried to read a change-count entry for the baseline itself. Removed that invalid baseline-only lookup; treatment change counts continue to be asserted for all three alternatives. No independent check was accepted from that run.
+### 2026-12-23 · Independent comparison-path correction
+
+The independent checker now matched source rows, eligibility, ending classes, conflict counts, score and phase null, but a final equality assertion looked for change counts inside one treatment object instead of its panel-level comparison object. Corrected the assertion path. No handoff was made from the failed assertion run.
