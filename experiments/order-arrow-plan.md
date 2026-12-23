@@ -43,3 +43,24 @@ So the Pacific test would see even a loose habit if it held across a clan's days
 ## Limits
 
 Catalogue order is taken as time order. Pacific neighbors often come from different whales, so this is the order in the group, not in one speaker. A second script without shared code will recount.
+
+## Two more tables (23 December 2026)
+
+Written after the Pacific result and before any direction in these two tables was scored. Only counts of files and neighbors and planted worlds had been looked at.
+
+- **[S782M](../SOURCES.md#s782m-mediterranean-dialects) Mediterranean**, published types, two areas as groups, order by `codanum` inside a recording file.
+- **[S28V](../SOURCES.md#s28v-caribbean-repertoires) Eastern Caribbean**, 1981–1995 and 2018–2020. The years 1996–2017 are left out: they overlap S01, and 2005–2010 are sorted by click count. Kinds as in the Dominica set above, one group, order by `coda#` inside a recording file.
+
+A block is one recording file. Files of 10 calls or more are left out by the same rule for sorted days (13 and 26 files). Shorter sorted files cannot be recognized. Everything else is as above.
+
+**Limit:** one-sided p .025 for each table. A table with p below it supports a direction, otherwise it is *not shown* there. No pooling with the Pacific.
+
+Planted order that every neighbor obeys alike, 100 worlds each:
+
+| Neighbors in the fixed order | 50% | 56% | 60% | 65% |
+| --- | ---: | ---: | ---: | ---: |
+| Mediterranean or Eastern Caribbean, the lower of the two | 0 | 51 | 100 | 100 |
+
+So these tables can miss an order of 56 in 100 that the Pacific would show. They can answer for an order of 60 in 100 in all groups at once.
+
+**Prediction:** no direction in either.
