@@ -38,6 +38,13 @@ increase regardless of duration.
 
 ## The decisive comparison
 
+The cue saves .01267 over B alone, compared
+with .0229 over the blend with A. The [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2067#pullrequestreview-6477852881) found that outcomes exceeded
+the blend in 100%, 63% and 83% of cases by date, with mean residuals
+of +.158, +.021 and +.075. That gives an upward adjustment a reason to
+help even without call timing. A future comparison could estimate a
+correction on separate encounters and freeze it before scoring.
+
 The two rules differ only on the 37 calls that did not shorten.
 On March 19, S19A lines 1356 → 1482 followed 1350 → 1478.
 B's score was .801 just before the call, .612 at issue and .888
