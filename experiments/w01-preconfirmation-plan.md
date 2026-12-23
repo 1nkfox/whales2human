@@ -32,4 +32,3 @@ The primary emits the private case artifact required by the independent checker.
 python3 -I experiments/w01_preconfirmation.py "$D/S01/sperm-whale-dialogues.csv" --cases "$D/w01-preconfirmation-cases.json"
 python3 -I experiments/w01_preconfirmation_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/w01-preconfirmation-cases.json"
 ```
-
