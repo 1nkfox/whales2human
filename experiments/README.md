@@ -980,6 +980,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
 
+[T-1615 · Single receiving channel without supplied marks](id-crossmono.md)
+
 [T-1441 · Returning a set of possible names](id-candidates.md)
 
 [T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
@@ -43463,6 +43465,99 @@ Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_au
 - Plan (`6b6cab0b7`): [plan.md](tempo-decades-confounds/plan.md) · Score: [score.py](tempo-decades-confounds/score.py) · Independent check: [check.py](tempo-decades-confounds/check.py) · Report: [tempo-decades-confounds.md](../theories/failed/tempo-decades-confounds.md)
 - Run: `python3 -I experiments/tempo-decades-confounds/score.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"` and `python3 -I experiments/tempo-decades-confounds/check.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"`
 
+## W01 long codas
+
+[Plan](w01-long-plan.md) · [analysis](w01_long.py) · [independent check](w01_long_check.py) · [robustness](w01_long_robust.py) · [result](../discoveries/closing-ceiling.md).
+[T-184](https://github.com/DenisSergeevitch/whales2human/pull/184) asks whether the
+[W01](../discoveries/closing.md) ending cue survives on codas long enough to fail
+(≥12 clicks). A length split of the launch matched rows uses the final annotated
+length, which is unknown at forecast time. A second split groups those forecasts
+by trigger click. The W01 rule is unchanged. Use
+[S02](../SOURCES.md#s02-pacific-codas), [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S05](../SOURCES.md#s05-birth-encounter) under the external `D`; all SHA-256
+are checked through `closing.py`. Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/w01_long.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" \
+    --csv experiments/w01-long-by-date.csv
+python3 -I experiments/w01_long_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv"
+python3 -I experiments/w01_long_robust.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/sperm-whale-dialogues.csv" --boot 10000 --seed 184
+```
+
+Expect the launch full Pacific guard to pass (354 eligible, 268/285, matched
+123/129 vs 105.17). The Pacific length split (full peer pool, uses the outcome)
+gives `trivial_le11` 105/105 vs 89.83 (O−E +15.1667) and `long_ge12` 18/24 vs 15.33
+(O−E +2.6667). The trigger-click split gives Pacific clicks 9–11: 237 forecasts,
+11 misses, matched 109/112 vs 95.8333; click 12 or later: 48 forecasts, 6 misses,
+matched 14/17 vs 9.3333. Dominica clicks 9–11 give 3/3 vs 2.6667 and click 12 or
+later 49/51 vs 30.00. Birth clicks 9–11 give 1/2 vs 0.00 and click 12 or later
+71/74 vs 42.1667. The restricted Pacific long pool gives 96 eligible, 46/63, matched
+18/22 vs 13.33 and `PRIMARY verdict: inconclusive (underpowered)`. Dominica dev
+long gives matched 49/51 vs 30.00 (O−E +19.00) and birth long 71/75 vs 42.17
+(O−E +28.83). The frozen script labels are pre-registered numeric gates; they do
+not settle annotation effects or a regional difference. The birth full guard
+reproduces 79/84, 72/76 vs 42.17. The descriptive subset (`len − k ≥ 3`) is
+0/17 Pacific, 0/3 Dominica and 0/5 birth (0/25 total); that zero is guaranteed
+because the subset is exactly the ≤2-rule misses.
+The check prints `OK: independent recount agrees on every decisive count.` and
+asserts the ≤11-click algebra (222/222 ≤11-click forecasts hit; earliest trigger
+click 9) and the trigger-click table. The robustness script (descriptive, no gate
+change) prints date-bootstrap 95% intervals — Pacific long O−E [−0.67, +10.33]
+spans 0, ≤11-click advantage [+3.33, +34.00] and Dominica long [+3.67, +42.00]
+exclude 0 — the leave-one-date-out range [+2.67, +5.67], a 36-setting
+matching-sensitivity grid, and the ≤11-click forecast peer-weight from ≥12-click
+codas (0.210). The derived [per-date table](w01-long-by-date.csv) holds Pacific long
+matched counts and expectations. No manual steps; no source rows are republished.
+
+## T01 deeper endpoint
+
+[Plan](t01-deeper-endpoint-plan.md) · [analysis](listener_dive.py) · [independent check](listener_dive_check.py) · [result](../discoveries/t01-deeper-endpoint.md).
+[T-239](https://github.com/DenisSergeevitch/whales2human/pull/239) reuses F05's
+37 shallow-listener windows and asks whether depth crosses 30 m within 60 s of
+click five. Requires the seven F05 primary [S06](../SOURCES.md#s06-depth-and-posture)
+files and [S01](../SOURCES.md#s01-dominica-dialogues); NumPy and SciPy.
+
+```sh
+python3 -I experiments/listener_dive.py "$D" --details
+python3 -I experiments/listener_dive_check.py "$D"
+```
+
+Expect 37 windows, 0 crossings within 60 s, max depth 27.2 m, 3 windows reaching
+30 m within 120 s and 4 within 300 s. Those later reaches are one shared sw061b
+crossing at file second 17404.6. 32 of the 37 windows overlap the screened
+openings of [#2](../theories/current/one-minute-departure.md). The check prints
+`OK: independent recount agrees on every decisive count.`
+
+## W01 closing cue and the next start
+
+[T-463](../theories/failed/w01-listener-start.md) uses the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV. Both scripts
+check SHA-256 and use only the Python standard library. From the
+repository root:
+
+```sh
+python3 -I experiments/w01_listener_start.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/w01_listener_start_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The [plan](w01-listener-start-plan.md) was frozen at `e32a1e03` before
+any latency was computed. Expect 266 disputed calls, 69 trigger
+opportunities and 712 peer opportunities, then 34 scored triggers and
+233 scored peers. Equal-date gain **−0.00556** on five scored dates,
+coefficient positive in 5/5 folds, shuffle *p* 0.937, matched
+peer-minus-trigger **−0.24576**, bound −0.00384, verdict `failed`.
+The planned secondary Brier score uses a leave-one-date-out rate
+model: the baseline probability is the training-set share of starts
+within 2 s, and the full probability is that share among triggers or
+among peers. Expect pooled Brier **0.36117 → 0.37562** and equal-date
+Brier **0.31900 → 0.31603**.
+The checker reprints the same counts, date MAEs, matched sign and
+Brier scores.
+A post-score case audit is in the [failed-theory page](../theories/failed/w01-listener-start.md#case-audit-after-the-score).
+It does not change the frozen verdict.
 ### Episode vs moment tempo agreement (`experiments/tempo-agreement-scale/`)
 
 - Plan (`3cc6d386d`): [plan.md](tempo-agreement-scale/plan.md) · Score: [score.py](tempo-agreement-scale/score.py) · Independent check: [check.py](tempo-agreement-scale/check.py) · Post-hoc falsification: [posthoc_falsify.py](tempo-agreement-scale/posthoc_falsify.py) · Report: [tempo-agreement-scale.md](../theories/current/tempo-agreement-scale.md)
