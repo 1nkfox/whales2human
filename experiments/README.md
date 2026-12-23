@@ -13697,6 +13697,20 @@ The last one leaves out the nine tags exposed to sonar ([plan](shared-layer/sona
 
 Expect +0.36 (p 0.0153) for pairs together, +0.10 (p 0.3036) for pairs apart and the verdict UNDECIDED. Up to a minute each.
 
+## A shared drift at a distance
+
+[Second test of T-1401](../theories/current/far-drift.md) · [plan and definitions](far-drift/plan.md) · expected output: [power](far-drift/power.txt), [score](far-drift/output.txt), [checks](far-drift/checks.txt), [second program](far-drift/recount.txt).
+Needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D/GOC` ([direct link to gps.csv](https://datarepository.movebank.org/server/api/core/bitstreams/c4d5b47d-1df6-4ffb-a86c-863a09ed1e61/content)), checked by hash. Python 3.11 or newer with NumPy 2.5.5 (`P`). The second program needs no packages. The first run keeps the depths beside the archive as `depths.npz`. No manual steps.
+
+```sh
+"$P" -I experiments/far-drift/far_drift.py "$D/GOC" --plan
+"$P" -I experiments/far-drift/far_drift.py "$D/GOC"
+"$P" -I experiments/far-drift/checks.py "$D/GOC"
+"$P" -I experiments/far-drift/recount.py "$D/GOC"
+```
+
+Expect +0.55 (p 0.0001) under 3 km, +0.21 (p 0.1035) at 3 to 20 km, -0.27 over 20 km and the verdict BEING TOGETHER. Up to a minute each.
+
 ## Sonar onset
 
 [T-1284](../theories/failed/sonar-on.md) · [plan](sonar-on/plan.md) · expected output:

@@ -4,7 +4,7 @@
 But the pairs apart are too few to say that the two groups differ.
 
 **Corrected on 23 December 2026: nine of these tags were on whales exposed to sonar**, and the page did not say so. They are all of our tags off Norway: 241a/b, which holds 73% of the weight of +.36, and every pair with a measured distance.
-Without them the companions still agree (+.55), but no pair at a known distance is left. **So the question of the title has not been tested on whales without known sonar** ([below](#without-the-whales-exposed-to-sonar)).
+Without them the companions still agree (+.55), but no pair at a known distance is left. **So the question of the title was not tested here on whales without known sonar** ([below](#without-the-whales-exposed-to-sonar)). We then asked it of [other whales, with GPS](far-drift.md): a group agrees again (+.55), and whales kilometres apart do not (+.02 in April).
 
 **In warm water the agreement is stronger: +.55 on 14 pairs (p = .0001).** One pair off Norway holds 73% of the weight of +.36 and hides this.
 
@@ -98,4 +98,4 @@ Time of day and getting used to the tag would both do this, and we did not separ
 - **Sonar.** All pairs known to be far apart were in [sonar trials](#without-the-whales-exposed-to-sonar). Leaving out hunts after the first active sonar of 2017 changes nothing (+.09), but that keeps the hunts of 2019 after sonar.
 - [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) finds similar depths in the same minute on seafloor recordings, between whales near one lander. It has no far pairs either.
 
-**What would settle it:** more pairs tagged on one day in warm water, a known distance of several kilometres apart.
+**What would settle it:** more pairs tagged on one day in warm water, a known distance of several kilometres apart. [A second test](far-drift.md) had such pairs in the Gulf of California, but tagged a week after the group they are compared with.
