@@ -394,23 +394,18 @@ def leading_review_pr(line: str) -> int | None:
     return None
 
 
-def is_attached_to_table(lines: list[str], row_idx: int, base_lines: set[str] | None = None) -> bool:
-    """Confirm row_idx is attached to a real table block (not a newly detached 1- or multi-row orphan block)."""
-    if row_idx == 0 or not lines[row_idx - 1].strip().startswith("|"):
-        return False
+def is_in_valid_gfm_table(lines: list[str], row_idx: int, expected_cols: int) -> bool:
+    """Walk up contiguous pipe lines from row_idx and require a GFM header + separator with expected_cols."""
     top = row_idx
     while top > 0 and lines[top - 1].strip().startswith("|"):
         top -= 1
-    # Valid GFM table block starting with header + separator
-    if row_idx >= top + 2:
-        sep_cols = split_markdown_row(lines[top + 1])
-        if sep_cols and all(re.fullmatch(r":?-{3,}:?", c) for c in sep_cols):
-            return True
-    # Without --base we cannot distinguish a pre-existing historical break on main from a multi-row orphan block
-    if base_lines is None:
-        return True
-    # With --base: attached if the contiguous block's top row already existed on merge-base
-    return lines[top].strip() in base_lines
+    if row_idx < top + 2:
+        return False
+    hdr_cols = split_markdown_row(lines[top])
+    sep_cols = split_markdown_row(lines[top + 1])
+    if len(hdr_cols) != expected_cols or len(sep_cols) != expected_cols:
+        return False
+    return all(re.fullmatch(r":?-{3,}:?", c) for c in sep_cols)
 
 
 def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
@@ -427,14 +422,6 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
         else:
             merge_base = mb.stdout.strip()
 
-    def base_line_set(rel: str) -> set[str] | None:
-        if not merge_base:
-            return None
-        res = run_git(root, ["show", f"{merge_base}:{rel}"])
-        if res.returncode != 0:
-            return set()
-        return {ln.strip() for ln in res.stdout.splitlines() if ln.strip().startswith("|")}
-
     # 1. DISCOVERY_REVIEWS.md (match only the leading PR link of a review entry, not later citations)
     dr_path = root / "DISCOVERY_REVIEWS.md"
     if not dr_path.exists():
@@ -447,7 +434,7 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
         if len(dr_hits) != 1:
             errors.append(f"DISCOVERY_REVIEWS.md: expected 1 entry led by PR #{pr_num}, found {len(dr_hits)}")
 
-    # 2. LOG.md (match PR column 4 only in Contributions table, require 8 columns & table attachment)
+    # 2. LOG.md (match PR column 4 only in Contributions table, require 8 columns & valid GFM table block)
     log_path = root / "LOG.md"
     if not log_path.exists():
         errors.append("LOG.md missing")
@@ -469,10 +456,10 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
             row_idx, row_cols = log_rows[0]
             if len(row_cols) != 8:
                 errors.append(f"LOG.md: PR #{pr_num} row has {len(row_cols)} columns (expected 8)")
-            if not is_attached_to_table(contrib_lines, row_idx, base_line_set("LOG.md")):
-                errors.append(f"LOG.md: PR #{pr_num} row is detached from the table (not connected to a GFM header/separator or base table)")
+            if not is_in_valid_gfm_table(contrib_lines, row_idx, 8):
+                errors.append(f"LOG.md: PR #{pr_num} row is detached from the table (block has no 8-column GFM header/separator)")
 
-    # 3. SOURCES.md (match Owner and PR column 2 only inside ## Use log, require 4 columns & table attachment)
+    # 3. SOURCES.md (match Owner and PR column 2 only inside ## Use log, require 4 columns & valid GFM table block)
     src_path = root / "SOURCES.md"
     if not src_path.exists():
         errors.append("SOURCES.md missing")
@@ -494,11 +481,11 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
             row_idx, row_cols = src_rows[0]
             if len(row_cols) != 4:
                 errors.append(f"SOURCES.md: PR #{pr_num} row has {len(row_cols)} columns (expected 4)")
-            if not is_attached_to_table(use_log_lines, row_idx, base_line_set("SOURCES.md")):
-                errors.append(f"SOURCES.md: PR #{pr_num} row is detached from the table (not connected to a GFM header/separator or base table)")
+            if not is_in_valid_gfm_table(use_log_lines, row_idx, 4):
+                errors.append(f"SOURCES.md: PR #{pr_num} row is detached from the table (block has no 4-column GFM header/separator)")
 
     # 4. If base is supplied, check branch-changed non-ledger Markdown files for broken local links
-    #    and check theories/failed/README.md row column count & table attachment if modified
+    #    and check theories/failed/README.md row column count & valid GFM table block if modified
     if merge_base:
         diff = run_git(root, ["diff", "--name-only", merge_base, "HEAD"])
         if diff.returncode != 0:
@@ -508,7 +495,6 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
             for rel in changed_files:
                 if rel == "theories/failed/README.md":
                     flines = (root / rel).read_text(encoding="utf-8").splitlines()
-                    f_base = base_line_set(rel)
                     t_pat = re.compile(rf"\bT-{pr_num}\b")
                     for fidx, row in enumerate(flines):
                         if not row.strip().startswith("|") or not (t_pat.search(row) or pr_url in row):
@@ -516,8 +502,8 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
                         cols = split_markdown_row(row)
                         if len(cols) != 3:
                             errors.append(f"theories/failed/README.md: row for PR #{pr_num} has {len(cols)} columns (expected 3)")
-                        if not is_attached_to_table(flines, fidx, f_base):
-                            errors.append(f"theories/failed/README.md: PR #{pr_num} row is detached from the table (not connected to a GFM header/separator or base table)")
+                        if not is_in_valid_gfm_table(flines, fidx, 3):
+                            errors.append(f"theories/failed/README.md: PR #{pr_num} row is detached from the table (block has no 3-column GFM header/separator)")
                 if rel in SHARED_LEDGERS or not rel.endswith(".md"):
                     continue
                 md_path = root / rel
