@@ -2658,6 +2658,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1786](https://github.com/DenisSergeevitch/whales2human/pull/1786) · No discovery changed. The [receiver subtraction test](theories/failed/array-shadow.md) failed on digital mixtures. It does not reassign any natural click or establish a listener response.
 
+2026-12-23 · @ERuban · [#2264](https://github.com/DenisSergeevitch/whales2human/pull/2264) · No discovery changed. The [stereo detector](theories/failed/echo-or-pair.md) missed most digital additions at recorded levels. This does not reassign a natural click, test a listener or change a progress check.
+
 *Reviewed 2026-12-22 in [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171). No discovery changed. [Side by side](theories/current/side-by-side.md) followed up to 16 foraging whales at once by direction. Others follow less than about 5% of a whale's change of click rate in the next 10 s (3.6% by the frozen rule, 5.1% and undetermined in a stricter recount), and they do not converge on a pace. A push of about 2 ms from one whale's click on another's next click passed the frozen test (p 0.010), but it rests on few moments and fails the stricter recount (p 0.083), so it stays a lead. This concerns search clicks, not the codas of [two voices change together](discoveries/paired-starts.md).*
 
 *Reviewed 2026-12-22 in [#1728](https://github.com/DenisSergeevitch/whales2human/pull/1728). No discovery changed. The comparison behind [Side by side](theories/current/side-by-side.md) gives p ≤ 0.05 in 5.9% and 5.5% of sets of whales that could not hear each other, so its p of 0.010 needs no correction. The 2 ms push stays a lead that rests on few moments. No progress check moves.*
