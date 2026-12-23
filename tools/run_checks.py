@@ -52,7 +52,7 @@ def run_suite(root: Path, checks: list[str]) -> int:
                 print(res.stderr.strip(), file=sys.stderr)
             failed += 1
 
-    print(f"\nSummary: {passed}/{passed + failed} offline checks passed.")
+    print(f"\nSummary: {passed}/{passed + failed} curated offline checks passed (partial list).")
     return 0 if failed == 0 else 1
 
 
