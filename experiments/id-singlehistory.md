@@ -48,12 +48,12 @@ interpretation. No source identity or prospective reliability follows.
 
 ## Replay
 
-Supply the [weaksingle](id-weaksingle.md) and [weakrecover](id-weakrecover.md)
+Supply the [weaksingle](id-weaksingle.md) and [weakrecover](https://github.com/alitsvin/whales2human/tree/537886ee910fc738dd843eb84191b1713b7e6a40/experiments)
 CSVs in that order. Python standard library only. Derived from NOAA ADEON,
 UNH and JASCO. Regenerate the four tables and counts from the repository root
 
 ```sh
-python3 -IB experiments/id_singlehistory.py experiments/id-weaksingle-calls.csv experiments/id-weakrecover-calls.csv > experiments/id-singlehistory-counts.txt
+python3 -IB experiments/id_singlehistory.py experiments/id-weaksingle-calls.csv ../review2327/experiments/id-weakrecover-calls.csv | cmp - experiments/id-singlehistory-counts.txt
 ```
 
 The script verifies the historical multi decisions and disjoint window

@@ -57,18 +57,29 @@ operating points on repeated, automatically tracked events. Different
 query windows may share files with the original multi-link work. Only
 the historical threshold is chronological. No source identity follows.
 
+## Follow-up with a different calibration pool
+
+[Strictly earlier single-link scores](id-singlehistory.md) recovered
+166/327 and 186/501. This post hoc alternative admitted five and two
+outsiders respectively. Each panel gained an extra false acceptance
+on dates where both histories existed. The single-link pool includes
+earlier dates from either panel. It is a chronological comparison,
+not independent validation on an unseen deployment.
+
 ## Replay
 
 Follow [#1631](id-lagtag.md) and its extension for the dual-audio and
 dual-interior recordings and twoarrays and twoarrays-interior caches.
 Credit UNH and JASCO via [NOAA ADEON](https://doi.org/10.25921/0ysj-0c90).
-Supply the [#2327](https://github.com/DenisSergeevitch/whales2human/pull/2327)
+Supply the [#2327](https://github.com/alitsvin/whales2human/tree/537886ee910fc738dd843eb84191b1713b7e6a40/experiments)
 experiments directory containing id_weakmask.py and id-weakrecover-calls.csv
 as the second argument. Omit it if both are in this experiments folder.
 Use NumPy 2.3.5, SciPy 1.17.1 and SoundFile 0.13.1.
 
 ```sh
-python3 -IB experiments/id_weaksingle.py ../inputs ../review2327/experiments > experiments/id-weaksingle-counts.txt
+set -eo pipefail
+python3 -IB experiments/id_weaksingle.py ../inputs ../review2327/experiments | cmp - experiments/id-weaksingle-counts.txt
+git diff --exit-code -- experiments/id-weaksingle-calls.csv
 ```
 
 The script also regenerates the calls CSV. Ranking scores increase
