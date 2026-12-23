@@ -19,6 +19,7 @@ python3 -I $E/turns.py DIR                                                      
 python3 -I $E/turn_attack.py DIR                                                  # tilted axes, edges of spells
 python3 -I $E/sperm_turns.py S06 S06_NEW                                          # the same for sperm whales
 python3 -I $E/sperm.py S06 S06_NEW                                                # sperm whales
+python3 -I $E/sperm_rock.py S06 S06_NEW                                           # sperm whales take sides in turn
 python3 -I $E/figure.py DIR case_study_2_data.csv case_study_1_data.csv side.png
 ```
 

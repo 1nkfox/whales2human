@@ -75,7 +75,7 @@ From the heading in the files, over single spells of 10 s or more, the right sid
 ## What it may mean
 
 - **It goes with deep hunting.** The bottom is below, the light above. On its right side a whale has the left eye up and the right one down, and turns its jaw and its sound beam by a quarter. Which of these matters, the records cannot tell.
-- **Not all toothed whales do it.** Sperm whales off Dominica are on a side for 45% of the time below 400 m, and as often on the left as on the right (49%, 23 tags).
+- **Not all toothed whales do it.** Sperm whales off Dominica are on a side for 45% of the time below 400 m, and as often on the left as on the right (49%, 23 tags). They seem to take the sides in turn: at the bottom of their dives 19 of 20 tags lie between 46 and 54% right, and after a spell on one side the next one is on the other in 61% of 6,104 cases (over half on 22 of 23 tags, `sperm_rock.py`). One kind rocks from side to side, the other keeps to the right.
 - The difference between Southern and Northern Residents of #1850 is about how they roll over, not about how they lie. Here both go right.
 
 **Next decisive tests.** The turn toward the belly on tags that were not used here: left on the right side, one-sided p < .05 over whales. And killer whales that eat seals or herring, or live elsewhere. Frozen: the same measure below 30 m, at least 8 whales, one-sided p < .05 for the right. If it fails there, it belongs to salmon hunting in this sea and not to the species. And the authors can settle the sign with one look at a video.
