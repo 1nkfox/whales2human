@@ -1,6 +1,8 @@
 """Offline tests of tools/affected.py: python3 -I tools/test_affected.py"""
 import csv
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -45,14 +47,42 @@ class Judge(unittest.TestCase):
         self.assertEqual(judge({"recordings": "sw14_119b", "fields": "p"}, old)[0], "UNKNOWN")
 
     def test_other_spellings_of_a_wrong_tag(self):
-        for tape in ("SW14-119B", "sw14_119bprh10.mat"):
-            self.assertEqual(note(tape, "head"), "AFFECTED", tape)
+        for tag in ("sw14_106b", "sw14_114b", "sw14_119b"):
+            for tape in (tag, tag[2:], "sw" + tag[5:], tag[5:], tag.upper().replace("_", "-"), tag + "prh10.mat", tag[2:] + "prh10.mat", "S06/" + tag + "prh10.mat"):
+                self.assertEqual(note(tape, "head p fs"), "AFFECTED", tape)
+                self.assertEqual(note("sw14_119a " + tape, "head"), "AFFECTED", tape)
+
+    def test_only_recordings_listed_as_sound_clear_a_note(self):
+        for tapes in ("all", "S06", "sw14_119", "14_119", "sw14_119ab", "sw14_119a/b", "sw15_119b", "sw14_119a all", "-"):
+            self.assertEqual(note(tapes, "head"), "UNKNOWN", tapes)
+            self.assertEqual(note(tapes, "p fs"), "NOT AFFECTED", tapes)
+        old = {k: v for k, v in C.items() if k != "sound_recordings"}
+        self.assertEqual(judge({"recordings": "sw14_119a", "fields": "head"}, old)[0], "UNKNOWN")
+
+    def test_a_recording_with_another_fault_is_not_cleared(self):
+        status, reason = judge({"recordings": "sw16_133b", "fields": "head"}, C)
+        self.assertEqual(status, "UNKNOWN")
+        self.assertIn("sw16_133b", reason)
+
+    def test_the_correction_names_each_checked_recording_once(self):
+        checked = [line.split()[0] for line in (ROOT / "experiments/compass-repair/check.txt").read_text(encoding="utf-8").splitlines() if line.startswith("sw")]
+        self.assertEqual(sorted([*C["recordings"], *C["sound_recordings"], "sw16_133b"]), sorted(checked))
+        for tag, others in [*C["recordings"].items(), *C["sound_recordings"].items()]:
+            self.assertEqual(others, [tag[2:], "sw" + tag[5:], tag[5:]])
+
+    def test_a_recording_cannot_be_wrong_and_sound(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "c.json"
+            path.write_text(json.dumps({**C, "sound_recordings": {"119b": []}}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_correction(path)
 
     def test_depth_only_on_a_wrong_tag(self):
         self.assertEqual(note("sw14_119b", "p pitch fs"), "NOT AFFECTED")
 
     def test_turns_on_sound_tags(self):
-        self.assertEqual(note("sw14_119a sw15_078a", "head"), "NOT AFFECTED")
+        for tapes in ("sw14_119a sw15_078a", "14_119a 078a", "sw14_119aprh10.mat"):
+            self.assertEqual(note(tapes, "head"), "NOT AFFECTED", tapes)
 
     def test_open_or_missing_lists_stay_unknown(self):
         for tapes, fields in (("", ""), ("", "head"), ("sw14_119b", ""), ("sw14_119a and-others", "head"), ("sw14_119b", "p and-others")):

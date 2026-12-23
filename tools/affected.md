@@ -8,17 +8,18 @@ A tool with one pilot. No study was run and no result changes.
 
 ## How it decides
 
-You describe the error in [a small file](../experiments/affected-uses/compass.json): the source, the wrong recordings, the wrong fields, what is derived from them, the fields known to be sound, and the evidence. The lookup reads the [use log](../SOURCES.md#use-log) and, if there are any, [notes](../experiments/affected-uses/notes.csv) on single results.
+You describe the error in [a small file](../experiments/affected-uses/compass.json): the source, the wrong recordings and those known to be sound, the wrong fields, what is derived from them, the fields known to be sound, and the evidence. The lookup reads the [use log](../SOURCES.md#use-log) and, if there are any, [notes](../experiments/affected-uses/notes.csv) on single results.
 
 | Answer | When |
 | --- | --- |
 | **AFFECTED** | a note says that the result uses a wrong field of a wrong recording, or something derived from it, such as a turn |
-| **NOT AFFECTED** | a note lists all recordings of the result and none is wrong, or all its fields and each is listed as sound |
+| **NOT AFFECTED** | a note lists all recordings of the result, or all its fields, and the description lists each of them as sound |
 | **UNKNOWN** | everything else |
 
 - **The log alone never clears a study.** Most rows name only the source. They stay UNKNOWN, also when they say "depth only".
 - **A note clears one result, not its pull request.** The rest of that pull request stays UNKNOWN.
 - **A field that the description does not mention clears nothing.** For the compass error only depth, pitch and the sample rate are listed as sound. Roll and acceleration are not: if the accelerometer is the faulty sensor, they are mirrored.
+- **Nor does a recording that it does not mention.** `all`, `S06` or `sw14_119` leave the result UNKNOWN. For the compass error 23 tags are listed as sound, each in four spellings: `sw14_119a`, `14_119a`, `sw119a` and `119a`. The name of the movement file counts too. The last tag, `sw16_133b`, is not on either list. Its field varies by 14%, so its heading is not known to be right and [cannot be repaired](../discoveries/compass-repair.md#how-we-know).
 - UNKNOWN is sorted: first the rows that name a wrong recording, then the rows that mention a wrong field.
 - AFFECTED means "check it". Whether the verdict changes only a rerun can tell.
 
@@ -54,7 +55,7 @@ Standard library only, about a second. `--all` also lists the studies of which t
 
 ## Corrected in review
 
-The first version compared a note only with the names of the wrong file fields. A note that said `turn` instead of `head` was cleared by mistake. @siriusfreak found this [in review](https://github.com/DenisSergeevitch/whales2human/pull/2104). None of the four pilot answers was affected. Rows of the log without a pull request were also counted as one, so the page said 414 instead of 413.
+The first version compared a note only with the names of the wrong file fields. A note that said `turn` instead of `head` was cleared by mistake. @siriusfreak found this [in review](https://github.com/DenisSergeevitch/whales2human/pull/2104). None of the four pilot answers was affected. The second version still did this with recordings: `14_119b`, `all` or `sw14_119` with `head` were cleared, as the maintainer found, and so was `sw16_133b`. The pilot answers and the counts stay the same. Rows of the log without a pull request were also counted as one, so the page said 414 instead of 413.
 
 ## Limits
 

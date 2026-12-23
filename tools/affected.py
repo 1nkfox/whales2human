@@ -4,7 +4,7 @@
 
 Reads the use log of SOURCES.md and, if given, notes that name the recordings and fields of single results.
 AFFECTED      a note names a wrong recording and a wrong field, or a quantity derived from one, such as a turn
-NOT AFFECTED  a note names all recordings of a result and none is wrong, or all fields and each is listed as sound
+NOT AFFECTED  a note names all recordings of a result or all its fields, and the correction lists each of them as sound
 UNKNOWN       everything else, including every study without a note. The log alone never clears a study.
 It runs no study and changes no file. See tools/affected.md."""
 import argparse
@@ -31,7 +31,16 @@ def load_correction(path):
     missing = [k for k in NEEDED if not c.get(k)]
     if missing:
         raise ValueError(f"{path}: missing {missing}")
+    twice = [k for k in c.get("sound_recordings", {}) if named(k, c["recordings"])]
+    if twice:
+        raise ValueError(f"{path}: wrong and sound at once: {twice}")
     return c
+
+
+def named(name, listed):
+    """The recording of `listed` that a name or the name of a movement file means, or None."""
+    short = re.sub(r"prh\d*(mat)?$", "", plain(name))
+    return next((key for key, others in listed.items() if short in map(plain, (key, *others))), None)
 
 
 def use_log(text):
@@ -53,22 +62,22 @@ def use_log(text):
 
 def judge(note, c):
     """Status and reason of one noted result."""
-    names = {plain(a): key for key, others in c["recordings"].items() for a in (key, *others)}
     tapes, fields = note["recordings"].split(), note["fields"].split()
-    hit = {names[plain(t)] for t in tapes if plain(t) in names}
-    hit = sorted(hit | {key for key in c["recordings"] for t in tapes if plain(key) in plain(t)})     # also file names
+    hit = {named(t, c["recordings"]) for t in tapes} - {None}
+    hit = sorted(hit | {key for key in c["recordings"] for t in tapes if plain(key) in plain(t)})     # also within a path
+    strange = sorted({t for t in tapes if t != OPEN and not named(t, c.get("sound_recordings", {}))})
     wrong = sorted(set(fields) & {*c["wrong_fields"], *c.get("derived_fields", ())})
     unclear = sorted(set(fields) - {OPEN, *wrong, *c.get("sound_fields", ())})
     if hit and wrong:
         return "AFFECTED", f"uses {', '.join(wrong)} of {', '.join(hit)}"
     if fields and OPEN not in fields and not wrong and not unclear:
         return "NOT AFFECTED", f"reads only {' '.join(fields)}"
-    if tapes and OPEN not in tapes and not hit:
-        return "NOT AFFECTED", "uses none of the wrong recordings"
-    if unclear and not wrong:
-        return "UNKNOWN", f"the correction does not say whether {', '.join(unclear)} is sound"
+    if tapes and OPEN not in tapes and not hit and not strange:
+        return "NOT AFFECTED", "uses only recordings listed as sound"
+    doubts = ([] if hit else strange) + ([] if wrong else unclear)
     gaps = [n for n, v, h in (("recordings", tapes, hit), ("fields", fields, wrong)) if not h and (not v or OPEN in v)]
-    return "UNKNOWN", f"note does not give all {' and '.join(gaps)}"
+    why = [f"the correction does not say whether {', '.join(doubts)} is sound"] if doubts else []
+    return "UNKNOWN", "; ".join(why + ([f"note does not give all {' and '.join(gaps)}"] if gaps else []))
 
 
 def candidates(c, log, notes):
