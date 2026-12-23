@@ -42374,6 +42374,10 @@ Expected output:
 
 A second implementation written only from the [plan](matched-rate-plan.md) gave the same counts and verdicts. Its p values differ by under 0.02 because it uses a separate random stream.
 
+## Complement rhythm
+
+[T-1779](../theories/failed/complement-rhythm.md) · [Frozen plan](complement-rhythm-plan.md) · [Scores, inputs and commands](complement-rhythm-results.md) · [Scorer](complement_rhythm.py). Standard library only; pinned raw CSVs stay outside Git. Run `--self-test`, then `--gate`, then the full command in the result page. Expected primary result: 177 strict role-2 S01 exchanges, equal-date complement error 0.058222820 and combined contrast −0.038647089; exact sign-flip p = 0.03125 and all leave-one-date-out values negative. The no-role-1-overlap subset has 60 exchanges and combined −0.038490942; synchronized S19A tag `sw103a` has one exchange, too few to judge.
+
 ## Other-voice strokes
 
 ```sh
