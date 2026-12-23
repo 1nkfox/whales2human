@@ -62,8 +62,8 @@ def opportunities(directory):
         prey = np.atleast_1d(e["prey"])
         if prey.ndim == 2:
             prey = [prey]
-        times = defaultdict(set)
-        for track in prey:
+        times = defaultdict(dict)
+        for ordinal, track in enumerate(prey):
             if not isinstance(track, np.ndarray) or track.ndim != 2 or min(track.shape) < 2:
                 continue
             t1, d1 = map(float, track[0, :2])
@@ -74,7 +74,7 @@ def opportunities(directory):
             r1, r2 = find(reg, t1), find(reg, t2)
             if (min(a, b, r1, r2) >= 0 and a < b and abs(clicks[a] - reg[r1]) <= .001
                     and abs(clicks[b] - reg[r2]) <= .001):
-                times[b].add((d2, t2, t1, d1))
+                times[b].setdefault((d2, t2, t1, d1), ordinal)
         starts = np.atleast_1d(w["buzz_start"])
         held_until = -math.inf
         for b, options in sorted(times.items()):
@@ -84,7 +84,7 @@ def opportunities(directory):
             gaps = [clicks[i] - clicks[i - 1] for i in range(b - 5, b + 1)]
             if not all(.15 <= gap <= 2.50 for gap in gaps):
                 continue
-            d2, t2, t1, d1 = min(options, key=lambda values: values[:2])
+            d2, t2, t1, d1 = min(options, key=lambda values: (*values[:2], options[values]))
             span = t2 - t1
             if q < start + 30 or q + 15 > min(end - 30, clicks[-1]) or q < held_until:
                 continue

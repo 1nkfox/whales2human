@@ -127,7 +127,7 @@ def replay_rows(directory):
             before = q
             shared = [np.log(len(group)), 750 * delay2, span, gaps[-1], gaps.mean(),
                       gaps[3:].mean() - gaps[:3].mean(), (q - start) / (end - start)]
-            rows.append({"dive": dive, "click": j + 1, "cell": ordinal, "q": q, "first": t1,
+            rows.append({"dive": dive, "click": int(j + 1), "cell": ordinal, "q": q, "first": t1,
                          "block": int((q - start) // 120), "x": [shared + a for a in posture],
                          "rate": float(np.clip(750 * (delay1 - delay2) / span, -20, 20))})
         starts = whale["buzz_start"].ravel()
