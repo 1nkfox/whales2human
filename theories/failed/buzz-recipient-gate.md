@@ -142,3 +142,8 @@ The frozen comparison excludes cases without a score at every offset,
 giving 1,172/2,871 (533/1,288 on 241). The other three groups retain
 all their nominal targets. The [replay](../../experiments/README.md#t01-recipient-state-gate)
 prints both inventories before reporting the comparison.
+
+
+## Post hoc subgroup scores
+
+After two consecutive zero B minutes, the uniform cue update saved log loss in all four deployments (241, 245, 255, 259): +0.004371, -0.005299, -0.002702 and +0.013479 nats, mean +0.002462. Starting the comparison at the recent B start instead gave +0.009802, -0.004106, -0.000170 and +0.001229 nats, mean +0.001689. Both timing rules helped on the same two deployments, so subgroup direction does not establish a useful gate. Prior evidence from my [#1226](https://github.com/DenisSergeevitch/whales2human/pull/1226) likewise argued against an active-only gate: a different timing rule saved 0.003606 nats after two B zeros, while losing 0.001144 on the other 1,588 minutes.
