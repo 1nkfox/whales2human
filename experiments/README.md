@@ -15454,6 +15454,18 @@ python3 tide.py same season-windows.csv season-pairs.csv
 
 Expect for M2 -0.0121 in 2019-2020 and +0.0166 in 2017-2018, tides excluded from 0.01 and 0.12 up, and with the careful rule from 0.04 and 0.12. The difference between 12.4 and 6.2 hours is -0.012 (-0.153 to 0.079). Whales heard together at this site alone: +0.167 and +0.412. The +0.166 for 2018-2019 is the value of [`heading.py`](adeon/heading.py) for all sites and needs the tracks. No step needs a manual decision.
 
+The depth at which they hunt, against the same tide ([page](../theories/current/tide-depth.md), [plan](adeon/tide-depth-plan.md)), a minute:
+
+```sh
+cd experiments/adeon
+python3 tide_depth.py development tide-depth-development.csv
+python3 tide_depth.py score tide-depth-test.csv
+python3 tide_depth_after.py tide-depth-development.csv tide-depth-test.csv tide-depth-checked.csv
+python3 rays.py
+```
+
+The second command is the planned test. Expect **+30 m (+3 to +57)** ([output](adeon/tide-depth-test.txt), [checks](adeon/tide-depth-after.txt), [bent sound](adeon/rays.txt)). `tide-depth-checked.csv` holds only whales whose [echo fits](https://github.com/DenisSergeevitch/whales2human/pull/2272). The tables come from the tracks of [`scan.py`](adeon/scan.py).
+
 ## Overlap and the wearer's tempo
 
 [T-435](../theories/failed/overlap-tempo.md) · @Takexito · [#435](https://github.com/DenisSergeevitch/whales2human/pull/435) · [Plan](overlap-tempo-plan.md)
