@@ -21,20 +21,13 @@ A pause counts after eight even clicks and before five regular ones. Its length 
 
 A second program with a line through seven clicks finds 50.2% of the first clicks within a quarter of the beat, and 50.1% when the beats are swapped between pauses (p = .46).
 
-**The trap was missed clicks.** If the program misses three clicks in a row, the "pause" is a whole number of gaps by itself. So the vote is on pauses that begin with a late last click, the sign of a true stop. The small rise in short pauses is where one would expect missed clicks. It was not planned and we do not read it as a beat.
+**The trap was missed clicks.** If the program misses three clicks in a row, the "pause" is a whole number of gaps by itself. So the vote is on pauses that begin with a late last click, the sign of a true stop. The small rise in short pauses was not planned and is a raw mean, not set against a smooth fall. We do not read it as a beat.
+
+A pause is a gap in the list of clicks. That the whale was silent is not documented.
 
 ## Trying to save the idea
 
-- **The beat of the clicks before the late one.** A late click is off the beat, so the clock might run on from the click before it. At first this looked like a trace: +0.037 (p = .009). On one and the same set of pauses it breaks up:
-
-  | Length in usual gaps | Pauses | From the last click | From the one before |
-  | --- | ---: | ---: | ---: |
-  | 2.5 to 3.5 | 301 | −0.022 | **+0.199** (p < .001) |
-  | 3.5 to 5.5 | 412 | −0.026 | −0.095 |
-  | 5.5 to 7.5 | 1,126 | +0.020 | +0.004 |
-  | 7.5 to 10.5 | 2,015 | −0.012 | −0.011 |
-
-  All of it sits in the shortest pauses, where two missed clicks are enough. A whale that skips two clicks on purpose would look the same, and we cannot tell. From 3.5 gaps on nothing is left.
+- **The beat of the clicks before the late one.** A late click is off the beat, so the clock might run on from the click before it. That seemed to leave a trace, +0.037 (p = .009). **The method makes it.** When the lateness is shuffled between the pauses of a tag, the same comes out: +0.031 found, +0.034 shuffled (p = .67). In pauses of 2.5 to 3.5 gaps it is +0.174 against +0.131 (p = .07). @siriusfreak found this. A first version read those short pauses as missed clicks, which nothing shows.
 - **Any fixed place on the beat,** say always half a beat off. The mean has a length of 0.009, whales turned at random give 0.015 (p = .78).
 
 ## What this excludes, corrected after review
@@ -47,7 +40,7 @@ The first version said that silence stops the clock, and that a beat kept in mor
 | 50% | 100% | 38% |
 | every pause | | 91% |
 
-The upper end of the interval, +0.025, is 66% of what a beat kept always would give. So a clock that runs on through half of the pauses could be there unseen. By the letter of the plan the answer was "does not". With the right benchmark it is **not shown, and little is excluded.**
+The upper end of the interval, +0.025, is 66% of what a beat kept always would give. So a clock that runs on through half of the pauses could be there unseen. And that upper end lies on the very limit of the plan: 0.0250 as planned, 0.0251 with a centred error, against 0.025. By other fair choices the verdict of the plan would be "undecided". By the letter of the plan the answer was "does not". With the right benchmark it is **not shown, and little is excluded.**
 
 ## What it may mean
 

@@ -8,6 +8,7 @@ Python 3.11 or newer with NumPy, pandas and SciPy. Inputs: `clall.txt` and `List
 python3 -I experiments/silent-beat/score.py clall.txt SW17 --real     # also --planted
 python3 -I experiments/silent-beat/check.py clall.txt
 python3 -I experiments/silent-beat/grid.py clall.txt ListOfTagsUsed.txt
+python3 -I experiments/silent-beat/shuffle.py clall.txt               # after review: the trace is made by the method
 python3 -I experiments/silent-beat/power.py clall.txt                 # after review: the power under the vote's own conditions
 ```
 
