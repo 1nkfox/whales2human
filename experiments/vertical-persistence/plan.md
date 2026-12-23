@@ -251,3 +251,19 @@ retime using these results. The early 5 s mean ends at t−55, so is
 All new diagnostics are post hoc. Report the two-sided rotation tail
 with a 1e−12 numerical tie tolerance alongside the original literal
 floating point comparison. This is relevant when many shifts tie.
+
+## 2026-12-23 · Review check on repeated wearer labels
+
+After seeing [the recount](https://github.com/DenisSergeevitch/whales2human/pull/2034#pullrequestreview-6477992932),
+check the reported 109 exclusions rather than infer robustness from
+unchanged totals. Reuse S19A, the same four primary pairs, original
+minute grid and the repeated-label rule above. Verify the flagged
+set independently using sorted interval vectors. Count affected A
+windows, the ones losing their last listing and the ones changing
+wearer indicator, both across all usable minutes and in each risk
+set. Compare actual membership by tag and pivot, prior and future
+splits, persistence errors, same-date matches and the original 999
+rotations for the close-depth set. Report differences even if the
+totals agree. Leave the three auxiliary dates separate. This concerns
+the binary A listing only. Rerun the separate Gulf control from the
+pinned inputs. Neither check is new biological evidence.
