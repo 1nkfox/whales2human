@@ -1,8 +1,9 @@
 """Rebuild the tables of again.py from the public ADEON recordings: whale speeds from click bearings that are not smoothed.
 
-    python3 experiments/unseen-turns/rebuild.py read WORK      stream 1,298 recordings, keep click times and delays (20 min, 40 GB read, nothing stored)
+    python3 experiments/unseen-turns/rebuild.py read WORK      stream 1,298 recordings, keep click times and delays (20 min, 31 GB read, nothing stored)
     python3 experiments/unseen-turns/rebuild.py track WORK     calibrate each recorder and follow the whales (25 min on two cores)
     python3 experiments/unseen-turns/rebuild.py tables WORK    write the three tables into WORK (1 min)
+    python3 experiments/unseen-turns/rebuild.py scatter WORK   one whale at a time, with and without smoothing (1 min)
 
 WORK is a directory outside the checkout. Needs numpy, scipy, numba, soundfile. Reading, calibration and tracking are the
 unchanged programs of experiments/adeon by @abarsegov. New here: which recordings, and the speeds."""
@@ -104,12 +105,14 @@ def bearings(x, depth):
     return x["t"], raw, smooth, ~x["amb"], np.sqrt(np.maximum(x["r"] ** 2 - (depth - x["dep"]) ** 2, 0))
 
 
-def speeds(x, depth, seconds, T=ROUND, least=12):
-    """Sideways speed and range for windows of T seconds that start every 30 s."""
-    t, raw, _, good, flat = bearings(x, depth)
-    v = np.full((max(int((seconds - T) // ROUND) + 1, 0), 2), np.nan)
+def speeds(x, depth, seconds, T=ROUND, least=12, step=ROUND, smoothed=False):
+    """Sideways speed and range for windows of T seconds that start every step seconds."""
+    t, raw, smooth, good, flat = bearings(x, depth)
+    if smoothed:
+        raw, good = smooth, np.ones(len(t), bool)
+    v = np.full((max(int((seconds - T) // step) + 1, 0), 2), np.nan)
     for k in range(len(v)):
-        a = k * ROUND
+        a = k * step
         m = (t >= a) & (t < a + T) & good
         if m.sum() < least or np.ptp(t[m]) <= 0.7 * T:
             continue
@@ -141,6 +144,24 @@ def steps(files, groups=3, clip=6.0):
                 yield T, b, lag, f"{s / n:.4f}", f"{(s2 / n) ** 0.5 / (n / 4) ** 0.5:.4f}", round(r / n)
 
 
+def scatter(work):
+    """Does it help not to smooth the bearings? Speeds above 3.5 m/s left out, as in the published tables."""
+    for name, T in (("2017-2018", 60), ("2018-2019", 30), ("2019-2020", 30)):
+        files = season(work, name)
+        for how in (True, False):
+            tab = [speeds(x, f["depth"], f["seconds"], T, 12, T, how)[:, 0] for f in files for x in f["w"]]
+            tab = [np.where(abs(v) <= 3.5, v, np.nan) for v in tab]
+            c, n = np.zeros((2, 9))
+            for v in tab:
+                for q in range(min(9, len(v))):
+                    p = v[:len(v) - q] * v[q:]
+                    c[q] += np.nansum(p)
+                    n[q] += np.isfinite(p).sum()
+            use = (np.arange(9) * T >= 120) & (np.arange(9) * T <= 240)
+            c0, later = c[0] / n[0], c[use].sum() / n[use].sum()
+            print(f"{name}, windows of {T} s, bearings {'smoothed' if how else 'not smoothed'}: mean square {c0:.2f}, next window {c[1] / n[1]:.2f}, 2 to 4 minutes {later:.2f}, scatter {c0 - later:.2f} m2/s2")
+
+
 def tables(work):
     w, p, c = (csv.writer(open(work / f"fine-{k}.csv", "w", newline=""), lineterminator="\n") for k in ("windows", "pairs", "steps"))
     w.writerow("season station_day recording whale window speed bearing range".split())
@@ -166,4 +187,4 @@ def tables(work):
 
 
 if __name__ == "__main__":
-    dict(read=read, track=track, tables=tables)[sys.argv[1]](Path(sys.argv[2]))
+    dict(read=read, track=track, tables=tables, scatter=scatter)[sys.argv[1]](Path(sys.argv[2]))

@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-2229 · Does a hunting whale follow its neighbour's turn?](unseen-turns.md) | Not testable so far: the seafloor test notices 80% copied turns in 11% of runs. Fit the bearings of the open ADEON recordings again without smoothing. With a quarter of the scatter variance the sharper test sees 80% copying in 88% of runs. Fails if its range then excludes 50% copying. |
+| [T-2229 · Does a hunting whale follow its neighbour's turn?](unseen-turns.md) | No sign of it: common part of the turning +0.026 (−0.093 to +0.182), copying of half or more excluded. The lasting course is shared, 0.74 again in a new season. Next: both tests unchanged at another site. Fails if neighbours there share more than 0.29 of their turning. |
 | [T-1894 · An even step from click to click](scan-step.md) | Sideways, a searching sperm whale turns by about 0.4 degrees from click to click, however fast it clicks. Fails if the tie goes once the distance of the echoes is taken out, or if whales elsewhere show a slope above −0.5. |
 | [T-1850 · The side of rolling killer whales](orca-side.md) | No common side shown, vote undecided. Tags differ more than chance. Fails as a trait of the whale if two tags of one whale differ as much as tags of two whales. |
 | [T-1905 · Can an intervening direction help predict the rhythm of a returning direction off Hawaii?](island-returns.md) | Only six returns on three dates qualified against 30 required on four. One survived both delay shifts, while leaving echoes in gave seven returns. Seek verified click-by-click directions on independently localized recordings before testing the rhythm forecast. |

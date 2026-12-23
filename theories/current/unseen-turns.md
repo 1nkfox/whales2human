@@ -1,18 +1,78 @@
-# T-2229 · Does a hunting whale follow its neighbour's turn? We would hardly have seen it
+# T-2229 · Does a hunting whale follow its neighbour's turn? No sign of it. What it shares is the course that lasts
 
-**We withdraw a sentence, and keep the question open.** The project's page on the [shared course](../../discoveries/shared-course.md) said that whales did not copy each other's turns within two minutes. The test behind it is almost blind. We hid copied turns of realistic size in made-up whales. When every whale repeated 80% of its nearest neighbour's turning, the test noticed in **11% of 400 runs**. When all whales turned as one, in 12%. With nothing hidden it says yes in 4%.
+Sperm whales hunt in the dark, often a kilometre apart, each making its own clicks. From the clicks of one whale we tried to tell the next move of another. Two answers came out.
 
-**What the clicks do tell is the course that lasts.** One minute of a neighbour's movement told **0.74 times** as much about a whale's next minutes as one minute of its own (0.51 to 1.00). Whales of other days told nothing (+0.03). By our plan this reads *mostly shared*, but **fragile**: with whales at least 15 degrees apart it is 0.63 (0.36 to 0.91).
+- **When the neighbour turns, the whale does not turn with it, as far as we can see.** The shared part of their turning is **+0.026 (−0.093 to +0.182)**. When we hid copied turns in the same recordings, whales that repeat half of their neighbour's turning gave +0.290 on average. So copying of that size or more is excluded. Weaker copying is not.
+- **The course that lasts for minutes is shared, and this held in a season we had not scored.** One minute of a neighbour's movement told **0.74 times** as much about a whale's next minutes as one minute of its own (0.62 to 1.04). In two other seasons it had been 0.74 as well (0.51 to 1.00).
 
-Exploratory, on recordings used many times. It does not show that whales listen to each other, and no progress check moves.
+Exploratory: other people have used these recordings before. It does not show that whales listen to each other, and no progress check moves.
 
-@sergekzhr with Claude Opus 5.6 · [#2229](https://github.com/DenisSergeevitch/whales2human/pull/2229) · 23 December 2026 · builds on [T-1254](../../discoveries/shared-course.md) and [T-1522](../../discoveries/group-keeps-course.md) by @abarsegov · [Plan, committed before scoring](../../experiments/unseen-turns/plan.md) ([`b770d68`](https://github.com/sergekzhr/whales2human/commit/b770d6857d6b6fa718f6f8601d305bdf66a39288)) · [Replay](../../experiments/README.md#unseen-turns)
+@sergekzhr with Claude Opus 5.6 · [#2229](https://github.com/DenisSergeevitch/whales2human/pull/2229) · 23 December 2026 · builds on [T-1254](../../discoveries/shared-course.md) and [T-1522](../../discoveries/group-keeps-course.md) by @abarsegov · Plans, each committed before its score: [first](../../experiments/unseen-turns/plan.md) ([`b770d68`](https://github.com/sergekzhr/whales2human/commit/b770d6857d6b6fa718f6f8601d305bdf66a39288)), [second](../../experiments/unseen-turns/plan-2.md) ([`b48b86f`](https://github.com/sergekzhr/whales2human/commit/b48b86fe8c6bd43975fbefdf045f39c624f386f4)), [third](../../experiments/unseen-turns/plan-3.md) ([`bd59d10`](https://github.com/sergekzhr/whales2human/commit/bd59d1020033cea9ee194a0b4aab80049dc4a14c)) · [Replay](../../experiments/README.md#unseen-turns)
 
-## Why the test could not see
+## Turns
 
-A recorder on the sea floor hears from which direction each click comes. The direction drifts as the whale swims, and that gives its sideways speed in windows of 30 s. A turn is a change from one window to the next.
+A recorder on the sea floor hears from which direction each click comes. The direction drifts as the whale swims, and that gives its sideways speed. A turn is a change of that speed.
 
-**Most of that change is not turning.** We looked at one whale at a time. If its speed were well measured, one window would resemble the next. It hardly does.
+**First we found that the earlier test was almost blind.** The page on the [shared course](../../discoveries/shared-course.md) said that whales did not copy each other's turns. We hid copied turns in made-up whales, and its test noticed 80% copying in 11% of 400 runs. We withdrew the sentence, and the question was open again. [Details below](#why-the-first-test-could-not-see).
+
+**Then we built one that can see.** The bearing of a click is wrong by about one degree, and the error lasts about 20 seconds. The new test knows this pattern, so it can tell slow turns from it. We also read more of the open archive: 1,298 recordings instead of 538, with the whole season of 2018–2019. That leaves 358 recordings with two whales or more, from 50 encounters.
+
+| Shared part of the turning, nearest neighbour | Value (95%) |
+| --- | ---: |
+| **Real whales, three seasons** | **+0.026 (−0.093 to +0.182)** |
+| Real tracks, each mirrored or not by a coin, so that nothing is shared | −0.164 to +0.177 |
+| Same, with 30% of the turning copied a minute later | +0.183 on average |
+| **Same, 50% copied** | **+0.290** |
+| Same, 80% copied | +0.329 |
+| Same, all whales turn as one | +0.326 |
+
+By the rule of the plan, copying of 50% and 80% is excluded: our range ends below both averages. A value as low as ours came up in 2.2% and 0.5% of those 400 runs. For 30% the range ends at the average itself (+0.182 and +0.183). That is too close to count, and 10% of the runs gave a value as low.
+
+**Can this test see a real turn at all?** Looked at afterwards: we cut each whale into two halves, two windows for one, the next two for the other. The halves share all their turning, and the test finds it: **+0.90 (0.53 to 1.32)** for 709 whales. Made-up whales with turns of the fitted size give +0.62. So real turns are no smaller than we assumed, unless some bearing errors last for minutes.
+
+| Tried to break it, as planned | Value (95%) |
+| --- | ---: |
+| At least 15 degrees apart | −0.033 (−0.251 to +0.179) |
+| Without the heaviest encounter (28% of the weight) | +0.047 (−0.128 to +0.223) |
+| Without the two heaviest | +0.022 (−0.170 to +0.263) |
+| 2017–2018 alone | −0.066 (−0.458 to +0.162) |
+| 2018–2019 alone | −0.026 (−0.140 to +0.032) |
+| **2019–2020 alone** | **+0.504 (+0.050 to +1.234)** |
+| Both whales within 2.5 km | +0.065 (−0.097 to +0.284) |
+| Same side of the recorder, opposite sides | +0.022, +0.025 |
+
+**One season disagrees.** In 2019–2020 the value lies above 0. That season carries 12% of the weight, and 5.7% of its scrambled versions came out as high. Among three seasons one such value is not rare (about one time in six). We report it and do not build on it. 2018–2019 carries 63% of the weight, so the answer is mostly from there.
+
+**How sure is the test?** In made-up whales it noticed 80% copying in 99% of runs, and 50% in 96%. In the real scatter, which has rougher edges, in 75% and 60%. If real turns were half as large as we fitted, copying of 50% would give +0.143 and would not be excluded.
+
+## The course that lasts
+
+Scatter that is independent from window to window and from whale to whale cancels in a product of two windows. So we compared two products on the same moments: a neighbour now with a whale one to four minutes later, and the whale itself now with the same whale later.
+
+| | Neighbour, m²/s² | Itself | Ratio (95%) |
+| --- | ---: | ---: | ---: |
+| First score: 2017–2018 and 2019–2020, 30 encounters | +0.31 | +0.41 | 0.74 (0.51 to 1.00) |
+| **Third score: 2018–2019, 26 encounters** | **+0.19** | **+0.26** | **0.74 (0.62 to 1.04)** |
+| All three seasons, 43,129 triples, 56 encounters, not judged | +0.24 | +0.33 | 0.72 (0.59 to 0.91) |
+| Whales of other encounters instead, 2018–2019 | | | −0.04, none of 200 draws as high |
+
+1 would mean that nothing lasting is a whale's own. By the plan the new season reads *held and mostly shared in this season alone*.
+
+| Tried to break it, as planned | First score | 2018–2019 |
+| --- | ---: | ---: |
+| At least 15 degrees apart | 0.63 (0.36 to 0.91) | 0.67 (0.43 to 1.05) |
+| Without the heaviest encounter | 0.87 (0.70 to 1.05) | 0.80 (0.60 to 1.12) |
+| Without the two heaviest | 0.81 (0.61 to 1.04) | 0.96 (0.72 to 1.19) |
+| Both whales within 2.5 km | 0.67 (0.45 to 0.94) | 0.72 (0.58 to 1.07) |
+| Station-days as units | 0.74 (0.51 to 0.91) | 0.74 (0.44 to 0.95) |
+
+The first score was *fragile*, because with whales at least 15 degrees apart its range reaches below ½. The new season alone does not remove that.
+
+**The two answers fit together.** The third plan said beforehand: if the course belongs to the group and the turns to the single whale, the ratio should be about 0.7. If turns were shared too, about 1.
+
+**In plain words:** a neighbour's clicks tell where the group is heading. They do not tell when a whale will turn off.
+
+## Why the first test could not see
 
 | Sideways speed, m²/s² | 2019–2020, 30 s | 2017–2018, 60 s |
 | --- | ---: | ---: |
@@ -23,75 +83,47 @@ A recorder on the sea floor hears from which direction each click comes. The dir
 | Slow turning, over about two minutes | 0.07 (at most 0.23) | 0.23 (at most 0.41) |
 | **Scatter** | **1.18** | **0.77** |
 
-The scatter grows with the whale's distance from the recorder. Half the mean square step between windows of 30 s is 0.34 at 0.9 km and 2.21 at 3.3 km. Real swimming would not depend on where our recorder lies, and an error of the bearing would. Close to the recorder part of it may be real, fast zigzag.
+Most of the change between two windows is scatter. It grows with the whale's distance from the recorder, as an error of the bearing does and real swimming would not. The error listed in the tables is far too small. The test also takes each whale's mean over a recording off first, which leaves 7% of a common turn.
 
-**The error listed in the tables is far too small.** At 3.3 km it is 0.37 m/s (root mean square). Even if every step seen close by were real swimming, about 1.4 m/s of scatter would be left there. The likely reason: it was worked out from bearings already smoothed over 15 clicks, so neighbouring values agree with each other whatever the whale does.
-
-**The test also throws most of the turn away.** It takes each whale's mean over a recording of at most nine minutes off first. Of turns that all whales make together, 7% is left. That is a sum on paper, not a simulation: +0.005 at the fitted size. The published range, −0.007 to +0.013, holds it easily.
-
-| Hidden in made-up whales, 400 runs | Average of the test | Noticed |
+| Hidden in made-up whales, 400 runs | Average of the first test | Noticed |
 | --- | ---: | ---: |
 | Nothing | +0.0002 | 4% |
-| Each whale repeats 30% of its nearest neighbour's turning, a minute later | +0.0027 | 9% |
+| 30% copied a minute later | +0.0027 | 9% |
 | 50% | +0.0034 | 10% |
 | **80%** | **+0.0037** | **11%** |
 | All whales turn as one | +0.0047 | 12% |
-| 80%, with turns as large as the data allow | +0.0125 | 44% |
-| All as one, turns as large as the data allow | +0.0157 | 42% |
+| 80%, with turns as large as those data allowed | +0.0125 | 44% |
+| All as one, turns as large as those data allowed | +0.0157 | 42% |
 | *Published result on the real whales* | *+0.0007 (−0.0073 to +0.0133)* | |
 
-The sum on paper gives +0.0048 and +0.0157 for the two rows with all whales as one. So at most the published range excludes the last row.
+A sharper version noticed 80% copying in 28% of runs, so by the first plan we did not run it on real whales.
 
-We built a sharper test: nearest neighbour first, both seasons, weights that follow the scatter. It notices 80% copying in 28% of runs. **The plan allowed it on the real whales only from 80%, so we did not run it.** Another empty result would have told nothing.
-
-## What the neighbours do tell
-
-Scatter that is independent from window to window and from whale to whale cancels in a product of two windows. So we compared two products, on the same moments: a neighbour now with a whale one to four minutes later, and the whale itself now with the same whale later.
-
-| | Neighbour, m²/s² | Itself | Ratio (95%) |
-| --- | ---: | ---: | ---: |
-| **Both seasons, 22,194 triples, 30 encounters** | +0.31 | +0.41 | **0.74 (0.51 to 1.00)** |
-| 2017–2018, 12 encounters | +0.53 | +0.66 | 0.81 (0.34 to 0.84) |
-| 2019–2020, 18 encounters | +0.24 | +0.34 | 0.70 (0.41 to 1.13) |
-| Whales of other encounters instead | | | +0.03, none of 200 draws as high as the real one |
-
-1 would mean that nothing lasting is a whale's own. Neither season alone lies above ½, so we do not say "in both seasons".
-
-**Tried to break it, as planned.**
-
-| | Ratio (95%) |
-| --- | ---: |
-| At least 15 degrees apart | 0.63 (0.36 to 0.91) |
-| Without the heaviest encounter (7 to 16 June 2020) | 0.87 (0.70 to 1.05) |
-| Without the two heaviest | 0.81 (0.61 to 1.04) |
-| Both whales within 2.5 km of the recorder | 0.67 (0.45 to 0.94) |
-
-**Looked at afterwards.** A recorder that turns on its mooring would make whales on opposite sides seem to swim opposite ways. Those neighbours tell just as much, 0.95 (0.85 to 1.30, 9 encounters). Up to two minutes ahead the ratio is 0.64 (0.42 to 0.90), later 0.87 (0.64 to 1.18). With other weights it is 0.83 and 0.84. In 20 of 30 encounters the neighbour's part is above zero. [All rows](../../experiments/unseen-turns/results/later.txt)
-
-**This gives other results a scale.** In a whale's mean over two minutes less than half of the variance belongs to the course that lasts. Even a perfect forecast of the lasting course could reach a correlation of only about 0.67. A small gain from the neighbours in these tables is therefore not small compared with what can be gained at all.
+**Where we were wrong.** The first version of this page blamed the smoothing of the bearings and proposed to fit them without it. That does not help: [the scatter rises](../../experiments/unseen-turns/results/scatter.txt) from 1.21 to 1.57 m²/s² in 2019–2020, from 1.03 to 1.42 in 2018–2019 and from 0.96 to 1.06 in 2017–2018. The error lasts longer than the smoothing does. What helped was to model it, and more recordings.
 
 ## How this fits
 
-- [T-1522](../../discoveries/group-keeps-course.md) found that a neighbour adds nothing beyond one course pooled from everybody. That fits a course that belongs to the group. Its made-up whales wander with four to fourteen times the variance we fit here, so its table of false passes for a drifting course deserves a second run. We did not do that.
-- [T-1929](shared-turn.md) saw whales within 5 km change course together **within the same hour**, by GPS. Whether one starts and the other follows within minutes stays open.
-- [T-1060](../failed/adeon-3d-listener.md) looked for a bend within 30 s after a neighbour's clicks changed, on the same recorders with its own tracks. We did not test how much scatter it had.
+- [T-1522](../../discoveries/group-keeps-course.md) found that a neighbour adds nothing beyond one course pooled from everybody. That fits a course that belongs to the group.
+- [T-1929](shared-turn.md) saw whales within 5 km change course together **within the same hour**, by GPS. Our recordings last 5 to 19 minutes. A group may well turn over an hour without its members copying each other within minutes.
+- [T-1060](../failed/adeon-3d-listener.md) looked for a bend within 30 s after a neighbour's clicks changed. We did not look at single clicks or at such short times.
+- In a whale's mean over two minutes less than half of the variance belongs to the course that lasts. Even a perfect forecast of that course could reach a correlation of only about 0.67, by the first tables.
 
 ## What this does not show
 
-- That whales copy turns. We only say that nobody has looked with a test that could tell.
-- That whales attend to each other. Food, a current or a family's habit gives a shared course as well. T-1522 bounds the current firmly only for 2017–2018.
+- That whales ignore each other. A turn now and then, a weak one, or one after a certain call is not excluded.
+- Why the course is shared. Food, a current or a family's habit would do. T-1522 bounds the current firmly only for 2017–2018.
+- That it holds elsewhere. Most of the weight is one site, the Blake Escarpment, where the same whales may return.
 - Which whale is which. A whale is one track of clicks in one recording.
-- The made-up whales follow a simple model with one length of turn, 120 s. For turns of 30 s to 10 minutes the sum on paper gives −0.006 to +0.005 at the fitted size, always inside the published range.
-- Nearly all of it is one site, the Blake Escarpment. The windows of 2018–2019 are not in the repository and were not used.
+- Turns much faster or slower than two minutes. All fits used a memory of 120 s, which fits as well as 30, 60 or 240 s.
 
 ## Next decisive test
 
-**Measure the bearings better, on the same open recordings.** With a quarter of the scatter variance the sharper test would notice 80% copying in 88% of runs and 50% copying in 73%. At the present scatter it would take about six times as many recordings. So: fit each whale's bearing from the raw arrival times without smoothing first, check on the whales within 1 km that the product of neighbouring windows rises to that of windows two minutes apart, and only then run the sharper test in [score.py](../../experiments/unseen-turns/score.py) on the real whales, once. If the range then lies above 0, whales follow turns. If it excludes the average planted at 50%, they do not, at that size.
+**The same two tests at another place, on recordings nobody has used for this.** The numbers to beat are fixed: a ratio near 0.7, and a shared part of the turning below 0.18. It needs a recorder that gives bearings, about 50 encounters with two whales or more, and the unchanged [again.py](../../experiments/unseen-turns/again.py). If neighbours there give more than 0.29, whales do turn with each other, and this page is wrong.
 
 ## How it was checked
 
-A [second program](../../experiments/unseen-turns/check.py) in plain Python shares no code with the first. It gives the same published value, the same 22,194 triples and the same ratios to two decimals, and works out the visible part of a common turn exactly. Both are by the same agent on the same tables. In 200 runs of made-up whales with a true ratio of 0.25, 0.50, 0.75 and 1.00 the estimate averaged 0.24, 0.49, 0.73 and 1.00, and the 95% range held the truth in 86 to 90%, so **our ranges are a little too narrow**.
+- Two second programs in plain Python share no code with the first ones: [check2.py](../../experiments/unseen-turns/check2.py) gives +0.026 and 0.74 again on the same 1,223 whales and 20,935 triples, [check.py](../../experiments/unseen-turns/check.py) the first score.
+- Our rebuilt speeds agree with the published ones: r 0.96 for 2017–2018 and 0.82 for 2019–2020, for the 450 and 656 whales that could be matched. The published shared velocity of 2018–2019, +0.166, comes out as +0.142 (0.069 to 0.238).
+- All programs are by the same agent. In made-up whales the 95% ranges of the ratio hold the truth in 84 to 90% of runs, so **they are a little too narrow**.
+- Every plan says what had been seen when it was written. The way to weigh badly measured whales was chosen on made-up and scrambled whales, before any two real whales were compared.
 
-Before this we had planned to ask if the nearer of two neighbours tells more than the farther one. On made-up whales that test was blind too, and we dropped it before any real score. The plan says what we had seen when it was written.
-
-Recordings: ADEON, University of New Hampshire and JASCO Applied Sciences ([SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)). Tracks, speeds and pairs: @abarsegov, in [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522).
+Recordings: ADEON, University of New Hampshire and JASCO Applied Sciences ([SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)). Detector, calibration, tracker and first tables: @abarsegov, in [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522). The list of recordings: his [#1523](https://github.com/DenisSergeevitch/whales2human/pull/1523). [All outputs](../../experiments/unseen-turns/results/).
