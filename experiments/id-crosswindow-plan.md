@@ -38,3 +38,17 @@ at least half the original full roster hits retained, no fewer hits
 than matched slack, and positive masked savings on shared-PCM exclusion.
 Alternation is diagnostic only. Count clips descriptively, never
 infer independent replicates from related masks or shared recordings.
+
+## Extraction detail, 2026-12-23 before scoring
+
+Use the [#1399](id_pulse.py) matched anchors at 44100 Hz. For each,
+mean-center 441 samples starting 88 samples before the mark. Use
+absolute autocorrelation divided by zero-lag energy and the real
+cepstrum ([implementation](id_cepstrum.py), log Fourier magnitude
+floored at 1e-6 times maximum, 1024-point transform, inverse real
+transform). Silence gives zeros. Average curves over selected clicks
+at integer lags 89 through 220. Take earliest maximum AC lag in samples,
+and maximum per bin floor(lag × 10000 / 44100) for both curves. Center
+each 30-vector before cosine, use zero similarity for flat vectors.
+See [#1754](id-pooledlag.md) for inherited join and exclusions. This
+tests catalog retrieval only. No listener or future action is scored.
