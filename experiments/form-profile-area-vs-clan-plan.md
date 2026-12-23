@@ -20,7 +20,7 @@ Sort eligible dates ascending. Initialize a separate `random.Random(20261224)` a
 
 Fewer than 10 paired dates or 3 areas means unresolved support. Positive interval wholly above zero favors clan-profile transfer; wholly below zero favors geographic locality. An interval including zero or a sign reversal on omitting any one date is inconclusive. No post-score threshold or type restriction.
 
-Replay from the worktree after placing a local, uncommitted copy matching the SHA at its root: `python -I experiments/form_profile_transfer.py --input pacific_coda_data.csv`. Independently verify date support and the primary difference before claiming a result.
+Replay from the worktree after placing a local, uncommitted copy matching the SHA at its root: `python -I experiments/form_profile_transfer.py --input pacific_coda_data.csv`. Independent check: `python -I experiments/form_profile_transfer_check.py --input pacific_coda_data.csv`.
 
 
 **2026-12-23 data-screen correction, before rescoring.** The initial script treated literal `#N/A` strings as labels. Exclude `#N/A` in `clan_name` and `coda_type` as required by the source table and the 3–10-click typed subset. The initial output is invalid and will not be used; this corrects the screen, not a score-based choice.
