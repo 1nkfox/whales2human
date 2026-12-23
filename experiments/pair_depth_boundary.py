@@ -27,7 +27,7 @@ def read_inputs(root, c):
         path = root / rel
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"SHA-256 mismatch: {rel}")
-    sensors = {name[5:9]: root / name for name in INPUTS if name.startswith("S06/")}
+    sensors = {Path(name).name[5:9]: root / name for name in INPUTS if name.startswith("S06/")}
     calls, labels = defaultdict(list), defaultdict(list)
     with (root / "S01/sperm-whale-dialogues.csv").open(encoding="utf-8-sig", newline="") as f:
         for line, row in enumerate(csv.DictReader(f), 2):
