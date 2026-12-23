@@ -8,7 +8,7 @@
 
 ## The test
 
-A program finds trains of evenly spaced clicks in the daily detections of the Monterey hydrophone ([S470O](../../SOURCES.md#s470o-monterey-catalogue)). For two hours of one visit, 2 to 6 clock hours apart, we take the difference in log pace. **Gain** is how much larger that difference is against hours of other visits. The visit is the unit. The rules were made on 2015 to 2018, and the later visits were scored once.
+A program finds trains of evenly spaced clicks in the daily detections of the Monterey hydrophone ([S470O](../../SOURCES.md#s470o-monterey-catalogue), [SHA-256 of each table](../../experiments/monterey-tables.sha256)). For two hours of one visit, 2 to 6 clock hours apart, we take the difference in log pace. **Gain** is how much larger that difference is against hours of other visits. The visit is the unit. The rules were made on 2015 to 2018, and the later visits were scored once.
 
 | Hours apart | Visits | Closer in the same visit | Gain | p | r | Gain 2015 to 2018 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
