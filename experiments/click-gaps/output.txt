@@ -71,3 +71,69 @@ listener map with sw14_119b cut at 9600 s:
 largest of 45: began to click, 5 min / leaves the surface, |z| 3.33, needed 3.50, p of the whole map 0.0720 -> nothing shown
 as planned: largest began to click, 5 min / leaves the surface, |z| 3.33, needed 3.50, p of the whole map 0.0720
 trimmed: largest stopped clicking, 5 min / next minute: towards the caller's depth, |z| 3.01, needed 3.47, p of the whole map 0.1540
+
+norway.py, planned in norway-plan.md at de4e2ce7f:
+above 20 m, gaps of 480 s or more: 206 of 209; mean of 12 whales 0.981, one-sided 95% limits 0.955 and 1.000; no shallow mark but a visit between two marks possible 1 -> the rule holds
+above 20 m, gaps of 120 to 480 s: 80 of 128; mean of 9 whales 0.561, one-sided 95% limits 0.422 and 0.679; no shallow mark but a visit between two marks possible 10 -> often surfacings
+above 10 m, gaps of 480 s or more: 203 of 209; mean of 12 whales 0.969, one-sided 95% limits 0.937 and 0.996; no shallow mark but a visit between two marks possible 4
+above 10 m, gaps of 120 to 480 s: 70 of 128; mean of 9 whales 0.488, one-sided 95% limits 0.354 and 0.616; no shallow mark but a visit between two marks possible 20
+  gaps of 2 to 3 min: surfaced in 5 of 36
+  gaps of 3 to 4 min: surfaced in 6 of 13
+  gaps of 4 to 6 min: surfaced in 12 of 21
+  gaps of 6 to 8 min: surfaced in 57 of 58
+  gaps of 8 to 10 min: surfaced in 47 of 48
+  gaps of 10 to 15 min: surfaced in 132 of 134
+  gaps of 15 to 30 min: surfaced in 22 of 22
+  gaps of 30 to 60 min: surfaced in 1 of 1
+  gaps of 60 to inf min: surfaced in 4 of 4
+rests above 20 m between two dives below 250 m: 222, without a gap of 480 s 40
+dives below 250 m inside the list: 228, without a listed click 0
+
+norway_recount.py:
+gaps of 480 s or more: 206 of 209, mean of whales 0.981
+gaps of 120 to 480 s: 80 of 128, mean of whales 0.561
+gaps of 360 s or more: 263 of 267, mean of whales 0.988
+gaps of 120 to 360 s: 23 of 70, mean of whales 0.276
+rests, and those without a gap of that length: {480: [222, 40], 360: [222, 10]}
+
+six_minutes.py 480 experiments/dive-memory/dive_memory.py:
+  43 tags on 43 dates, 421 dives; 15 tags off Norway
+  length  neighbours -0.078, own dives in random order -0.162, p 0.0524  -> not shown
+  pause   neighbours +0.056, own dives in random order -0.163, p 0.0002  -> the last dive counts more
+  depth   neighbours +0.136, own dives in random order -0.164, p 0.0002  -> the last dive counts more
+
+six_minutes.py 360 experiments/dive-memory/dive_memory.py:
+  44 tags on 44 dates, 473 dives; 16 tags off Norway
+  length  neighbours -0.047, own dives in random order -0.145, p 0.0220  -> not shown
+  pause   neighbours +0.110, own dives in random order -0.145, p 0.0002  -> the last dive counts more
+  depth   neighbours +0.200, own dives in random order -0.146, p 0.0002  -> the last dive counts more
+
+six_minutes.py 480 experiments/good-hunt/good_hunt.py:
+  35 tags on 29 dates, 379 whole hunts; 21 tags off Norway
+  buzz rate against nearness of the next hunt: -0.176 over 29 dates, p 0.9968  -> not shown
+
+six_minutes.py 360 experiments/good-hunt/good_hunt.py:
+  37 tags on 31 dates, 448 whole hunts; 23 tags off Norway
+  buzz rate against nearness of the next hunt: -0.148 over 31 dates, p 0.9952  -> not shown
+
+six_minutes.py 480 experiments/first-click-cue/first_click_cue.py:
+  all               at 2 m/s: already gone in 14 of 38 (37%, dates resampled at least 21%)  -> it may be
+  all               at 3 m/s: already gone in 12 of 38 (32%, dates resampled at least 17%)
+  on both lists     at 2 m/s: already gone in 9 of 13 (69%, dates resampled at least 43%)
+  on both lists     at 3 m/s: already gone in 8 of 13 (62%, dates resampled at least 38%)
+  on one list only  at 2 m/s: already gone in 5 of 25 (20%, dates resampled at least 12%)
+  on one list only  at 3 m/s: already gone in 4 of 25 (16%, dates resampled at least 6%)
+  one whale's day moved by 20 to 90 min: 19 joint starts instead of 38 (as many in 0 of 199), already gone in 18% (as often in 9 of 199)
+  second whale's depth at its first click: median 216 m; delay: median 172 s
+  the 24 that could have heard it first left at the earliest within 1 min 5, 1 to 3 min 7, later 12
+
+six_minutes.py 360 experiments/first-click-cue/first_click_cue.py:
+  all               at 2 m/s: already gone in 14 of 38 (37%, dates resampled at least 21%)  -> it may be
+  all               at 3 m/s: already gone in 12 of 38 (32%, dates resampled at least 17%)
+  on both lists     at 2 m/s: already gone in 9 of 13 (69%, dates resampled at least 43%)
+  on both lists     at 3 m/s: already gone in 8 of 13 (62%, dates resampled at least 38%)
+  on one list only  at 2 m/s: already gone in 5 of 25 (20%, dates resampled at least 12%)
+  on one list only  at 3 m/s: already gone in 4 of 25 (16%, dates resampled at least 6%)
+  one whale's day moved by 20 to 90 min: 19 joint starts instead of 38 (as many in 0 of 199), already gone in 18% (as often in 9 of 199)
+  second whale's depth at its first click: median 216 m; delay: median 172 s
+  the 24 that could have heard it first left at the earliest within 1 min 5, 1 to 3 min 7, later 12
