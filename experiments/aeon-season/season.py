@@ -1,8 +1,8 @@
 """Usage: python3 -s -E experiments/aeon-season/season.py [--noaa FOLDER] [--write]
 
-Every number of README.md from files.csv, planting.csv and pictures.csv beside this file. No audio needed.
+Every number of README.md from files.csv, opened.csv, planting.csv and pictures.csv beside this file. No audio needed.
 --noaa reads NOAA's daily sperm whale table (S-PACM: deployments.json and detections.csv) from FOLDER. NOAA asks for requests
-for copies through its form, so nothing here downloads it. Only the dates of files.csv are counted, and no row is published. --write rewrites table.csv and season.svg.
+for copies through its form, so nothing here downloads it. Another version of the two files stops the run. Only the dates of files.csv are counted, and no row is published. --write rewrites table.csv and season.svg.
 """
 
 import argparse
@@ -12,6 +12,7 @@ import itertools
 import json
 from collections import Counter, defaultdict
 from datetime import date as Day
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +22,7 @@ PINNED = {  # the version read on 22 December 2026
     "deployments.json": "d4a8609d5f7502e3f94fd84de75c04bf07a76d55383e3bc659582e478c7d5e21",
     "detections.csv": "ac0242a0cc3f5e660ab730206c47a7aeb0832d72b07dfc445eabbb45ca19aeb1",
 }
+BLOCK_ONE = "2022-01-06"  # first recording day, from which the blocks of 28 dates are counted
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 RECORDERS = {"AMAR511": "Jan 2022 to Feb 2023", "AMAR700": "Feb 2023 to Feb 2024", "AMAR370": "Apr 2024 to Apr 2025"}
 
@@ -73,24 +75,51 @@ def stretch(here):
     return (1 + r) / (1 - r)
 
 
+def chance(parts):
+    """Share of label orders with a contrast at least as large, in exact fractions. parts: (days with trains, days, June to
+    December?, group). Labels change places only inside a group."""
+    groups = [[p for p in parts if p[3] == g] for g in dict.fromkeys(p[3] for p in parts)]
+    n = sum(p[1] for p in parts)
+    k = sum(p[0] for p in parts)
+
+    def gain(some):
+        a, b = sum(p[0] for p in some), sum(p[1] for p in some)
+        return Fraction(a, b) - Fraction(k - a, n - b)
+
+    real = gain([p for p in parts if p[2]])
+    every = [gain(sum(c, ())) for c in itertools.product(*(itertools.combinations(g, sum(p[2] for p in g)) for g in groups))]
+    hits = sum(v >= real for v in every)
+    return f"{hits} of {len(every)} orders, p {hits / len(every):.4f}"
+
+
+def whole(here, blocks, group=lambda b: 0):
+    """One part a run. A run with days on both sides of 1 June cannot carry one label and is left out."""
+    return [(sum(v), len(v), late(b[0]), group(b)) for b in blocks if late(b[0]) == late(b[-1]) and (v := [here[d] for d in b if d in here])]
+
+
+def cut(here, blocks):
+    """The rule of the first version: the run across 1 June is cut there and its two parts change labels separately."""
+    return [(sum(v), len(v), s, 0) for b in blocks for s in (False, True) if (v := [here[d] for d in b if d in here and late(d) == s])]
+
+
+def tally(parts):
+    return ", ".join(f"{name} {sum(p[0] for p in parts if p[2] == s)}/{sum(p[1] for p in parts if p[2] == s)}" for name, s in (("Jun-Dec", True), ("Jan-May", False)))
+
+
 def contrast(name, here, blocks):
     """June to December against January to May; season labels change places between whole runs of dates."""
-    g = [(sum(v), len(v), s) for b in blocks for s in (0, 1) if (v := [here[d] for d in b if d in here and late(d) == s])]
-    k, n, s = np.array(g).T
-
-    def gain(s):
-        return k[s == 1].sum() / n[s == 1].sum() - k[s == 0].sum() / n[s == 0].sum()
-
-    every = [gain(np.isin(np.arange(len(s)), c)) for c in itertools.combinations(range(len(s)), int(s.sum()))]
-    p = np.mean([v >= gain(s) - 1e-12 for v in every])
-    print(f"{name}: Jun-Dec {k[s == 1].sum()}/{n[s == 1].sum()}, Jan-May {k[s == 0].sum()}/{n[s == 0].sum()}, {s.sum()}+{(1 - s).sum()} parts of runs, p {p:.4f}")
+    runs_, parts = whole(here, blocks), cut(here, blocks)
+    n = sum(p[2] for p in runs_)
+    print(f"{name}: all days {tally(parts)}")
+    print(f"    whole runs {n}+{len(runs_) - n}, {tally(runs_)}: {chance(runs_)}")
+    print(f"    run across 1 June cut there, {len(parts)} parts (rule of the first version): {chance(parts)}")
 
 
 def table_of_noaa(folder, days, trains):
     """{date: detected} for this recorder, only for our dates. The map writes y, n or na; only y and n are counted."""
     for name, sha in PINNED.items():
         if hashlib.sha256((folder / name).read_bytes()).hexdigest() != sha:
-            print(f"note: {name} differs from the version we read; counts may differ")
+            raise SystemExit(f"{name} is not the version we read (SHA-256 {sha}). Stopped: its counts would not be those of README.md")
     site = {d["id"]: d for d in json.loads((folder / "deployments.json").read_text()) if (d.get("site") or "").startswith("AEON1")}
     raw, written = defaultdict(list), set()
     with (folder / "detections.csv").open(newline="") as f:
@@ -180,6 +209,29 @@ def main():
         contrast(f"loudest train at or above {level} dB", {d: int(here[d] and top[d] >= level) for d in here}, blocks)
     for rec, when in RECORDERS.items():
         contrast(when, {d: here[d] for d in here if rec in day[d][0]["path"]}, blocks)
+
+    print("\nplanned, first reported after review: dates without any of the 258 files that gave the hint (opened.csv)")
+    opened = read("opened.csv")
+    seen = {r["date"] for r in opened} & day.keys()
+    fresh = {d: here[d] for d in here if d not in seen}
+    print(f"{len(opened)} files on {len({r['date'] for r in opened})} dates; {len(seen)} of them in this sample, with {sum(r['date'] in seen for r in opened)} files; {len(fresh)} dates remain")
+    print("dates in both:", *sorted(seen))
+    contrast("dates without those files", fresh, blocks)
+    contrast("dates without those files, clear only", {d: int(grade[d] == "clear") for d in fresh}, blocks)
+    contrast("dates with those files", {d: here[d] for d in seen}, blocks)
+
+    print("\nplanned, first reported after review: pairs of years")
+    for pair in itertools.combinations(("2022", "2023", "2024", "2025"), 2):
+        print(*pair, tally(cut({d: here[d] for d in here if d[:4] in pair}, blocks)))
+
+    print("\npost hoc, after review: other ways to exchange whole runs, trains, species rule passed")
+    recorder = lambda b: Counter(Path(day[d][0]["path"]).name[:7] for d in b).most_common(1)[0][0]  # one run spans two recorders
+    print("labels change places only within the recorder of most of a run's days:", chance(whole(here, blocks, recorder)))
+    most = [(sum(here[d] for d in b), len(b), 2 * sum(map(late, b)) > len(b), 0) for b in blocks]
+    print(f"the run across 1 June kept whole, as June: {tally(most)}, {chance(most)}")
+    first = Day.fromisoformat(BLOCK_ONE).toordinal()
+    split = [list(v) for _, v in itertools.groupby(sorted(day), lambda d: (Day.fromisoformat(d).toordinal() - first) // 28)]
+    print(f"{len(split)} blocks of 28 dates, two neighbours not joined:", chance(whole(here, split)))
 
     print("\nnoise")
     levels = [int(k) for k in planted[0] if k[0] == "-"]

@@ -1,5 +1,7 @@
 *Text as written on 22 December 2026 before the sample was opened. Not public then. `aeon-coupling` is another test of ours on the same recorder, not yet published; its code for trains and species is in [whales.py](whales.py). What changed later: [Limits](README.md#limits).*
 
+*Note of 23 December 2026, after review. (1) "Never opened before" is true only of the [258 files](opened.csv): development work for `aeon-coupling` had already run a click detector over all files of the sample. (2) The first version of the page did not exchange labels over whole runs, and left out the test on the remaining dates and the pairs of years. The page now has all three. (3) "The 28-date blocks" are 14, two of them neighbours. We join these two, which gives 13 runs. (4) Pictures: 60, 25 and 15 were drawn instead of up to 120, 40 and 20.*
+
 # Plan, frozen before the even sample was opened (four files had been read as a speed test: 8 Feb 2025, 16 Jul 2023, 13 Jan and 6 Sep 2022)
 Question: are sperm whale trains at the Northeast Channel recorder commoner from June to December than from January to May, once noise is allowed for? The hint came from 258 opened files; part of our dates overlap with them, so the test is repeated on dates never opened before.
 Sample: `files.csv` (code/sample.py): all 298 development dates of aeon-coupling with files, four 293 s files a date, six hours apart. The register check is clear. Held-out dates and their buffers stay closed.

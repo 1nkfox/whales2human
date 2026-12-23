@@ -8035,6 +8035,7 @@ accessed on 2026-12-22 via PACM.
   download: copies are requested through the North Atlantic Right
   Whale Consortium form, reviewed, and may carry conditions. So we
   publish counts and no rows. No data licence is stated.
+
 ## S1812G Gulf receivers
 
 BOEM, Cornell University and Woods Hole Oceanographic Institution (2023).
