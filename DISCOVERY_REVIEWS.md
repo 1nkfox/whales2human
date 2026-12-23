@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-24 in [#2439](https://github.com/DenisSergeevitch/whales2human/pull/2439). No discovery changed and the progress bar is unchanged. [The shape of the push of a resting sperm whale](theories/failed/heart-shape.md): three planned tests failed. No call between whales.*
+
 *Reviewed 2026-12-23 in [#1869](https://github.com/DenisSergeevitch/whales2human/pull/1869). No discovery changed and the progress bar is unchanged. [The right side of killer whales at depth](theories/current/orca-right.md): a prediction frozen on older tags held on tags of 2020, narrowly. Another species and no call involved, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#201](https://github.com/DenisSergeevitch/whales2human/pull/201). No discovery changed. The [Galápagos length summaries](discoveries/galapagos-cross-era.md) report 5,008/10,959 S02 GAL and 480/687 S03 codas with ≤5 clicks, plus W01 ≤11-click pools 122/164 and 13/18. 306 S02 GAL codas have no clan label. Gate 1 is a screen fixed after those summaries were seen. The exploratory comparison stays out of the discovery list.*

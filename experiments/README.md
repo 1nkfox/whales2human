@@ -1259,6 +1259,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1894 · An even step from click to click](scan-step/README.md)
 
+[T-2439 · The shape of the push of a resting whale](lub-dub/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)

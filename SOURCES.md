@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @boris-timofeenko · [#2439](https://github.com/DenisSergeevitch/whales2human/pull/2439) | [T-2439 The shape of the push](theories/failed/heart-shape.md) | Acceleration of eight tags of [S06](#s06-depth-and-posture) at rest and of 13 after they came off. Acceleration of a blue whale [S2439B](#s2439b-heart-of-a-blue-whale), new. No source rows published. |
 | 2026-12-23 | @Serouce · [PR #201](https://github.com/DenisSergeevitch/whales2human/pull/201) | [T-201](discoveries/galapagos-cross-era.md) | Reuse [S02](#s02-pacific-codas) GAL rows (1978–2014) and [S03](#s03-galapagos-codas) 2023 rows. Length summaries, three marginal ranges and the unchanged W01 rule. SHA-256 checked; no new data, no source rows republished. |
 | 2026-12-23 | @Serouce · [PR #224](https://github.com/DenisSergeevitch/whales2human/pull/224) | [T-224](discoveries/dive-redundancy.md) | Reuse the published derived [dive-events.csv](experiments/dive-events.csv) from [W02](discoveries/dive.md), originally [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture). Count agreement and the five discordant events by date. No new data. |
 | 2026-12-22 | @meowfield · [#1425](https://github.com/DenisSergeevitch/whales2human/pull/1425) | [T-1425 Open data scout + DCLDE 2015 click-pace coupling](theories/current/dclde15-pace-coupling.md) | New [SDCLDE15](#sdclde15-dclde-2015-california-harps) (Scripps Institution of Oceanography / NOAA NCEI, `doi:10.25921/shcg-1p67`, public GCS `noaa-passive-bioacoustic/dclde/2015/`). Six annotation CSVs (`SOCAL-E`/`R`, `CINMS-B`/`C`, `DCPP-C`), 8 `DEV` and 14 `EVAL` `.x.flac` recordings streamed one at a time (`< 500 MB` peak disk, deleted immediately after click extraction), all 28 full 64-character SHA-256s in [dclde15-pace-coupling-archives.sha256](experiments/dclde15-pace-coupling-archives.sha256). Derived 10-s bin tables only ([dclde15-pace-coupling-bins.tsv](experiments/dclde15-pace-coupling-bins.tsv), [dclde15-pace-coupling-rows.tsv](experiments/dclde15-pace-coupling-rows.tsv), and post-hoc line-32 corrected-interval rows [dclde15-pace-coupling-posthoc-l32-rows.tsv](experiments/dclde15-pace-coupling-posthoc-l32-rows.tsv)); no raw audio or mooring coordinates redistributed. Also records systematic open-data screen [S1425D](#s1425d-open-data-scout-screen-2026-12-22) (metadata only; no other datasets downloaded or scored). |
@@ -8433,6 +8434,14 @@ Abstracts read, results cited, no data used.
 - **James J. Finneran, Ryan Jones, Jason Mulsow, Dorian S. Houser and Patrick W. Moore** (2018). [Jittered echo-delay resolution in bottlenose dolphins](https://doi.org/10.1007/s00359-018-1309-6), *Journal of Comparative Physiology A*, CC BY 4.0.
 - **James J. Finneran, Madelyn G. Strahan, Jason Mulsow and Dorian S. Houser** (2023). [Effects of echo phase on bottlenose dolphin jittered-echo detection](https://doi.org/10.1121/10.0019717), *JASA*.
 - **Stuart D. Ibsen, Mark W. Muller, Whitlow W. L. Au, Paul E. Nachtigall and Marlee Breese** (2013). [Discrimination of phase altered targets by an echolocating Atlantic bottlenose dolphin](https://doi.org/10.1121/1.4770250), *JASA*.
+
+## S2439B Heart of a blue whale
+
+**Max F. Czapanskiy, Paul J. Ponganis, James A. Fahlbusch and Jeremy A. Goldbogen** (2022), [An accelerometer-derived ballistocardiogram method for detecting heart rate in free-ranging marine mammals](https://doi.org/10.1242/jeb.243872), *Journal of Experimental Biology* 225, jeb243872, with the compendium [github.com/FlukeAndFeather/cetaceanbcg](https://github.com/FlukeAndFeather/cetaceanbcg). Its README gives the data under CC0 and asks for credit.
+
+Used: `data/bw180905_53_400hz.rda` (SHA-256 `e7a78e840924ff960d55f79842dbe5027320d3f99d12b00e2512fccd0c6e436d`), two hours of acceleration of one blue whale at 400 samples a second, and `data/bw180905_53_elg.rda` (`74108e8674ad1eb280d5f5045eff3973f7d6f8fa1f311a871552e867b663ca23`), the stretches without movement marked by the authors. The compendium also holds a killer whale in human care with an electrocardiogram, which was looked at and not used. Another species, so nothing overlaps with the sperm whale recordings. The tables are read as plain data. No source rows are published.
+
+- [T-2439](theories/failed/heart-shape.md) measures how long the push of its heart lasts and sets that against the gap between beats.
 
 ## S1850K Killer whale tags
 
