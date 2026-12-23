@@ -1,6 +1,6 @@
 # Plan · Does 5R1 direction survive a strictly pre-call phase label?
 
-Owner: @SeiOkami, Codex research slot 31. Adversarial audit of the exact exploratory events in [T-1947](../theories/current/way-down.md), using verified PR head `ef4e1b3e61aab969f6d49c865907b2b0b2ed9a14`. That result reports 5R1 on 55% of calls during descent and 0/91 during ascent at 60–250 m. The primary phase label uses movement from 10 s before through 10 s after the call. Does the association remain when phase uses only information before call onset? This reuses previously examined encounters; it is neither a new sample nor replication.
+Owner: @SeiOkami, Codex research slot 31. Adversarial audit of the exact exploratory events in [T-1947](https://github.com/boris-timofeenko/whales2human/blob/ef4e1b3e61aab969f6d49c865907b2b0b2ed9a14/theories/current/way-down.md), using verified PR head `ef4e1b3e61aab969f6d49c865907b2b0b2ed9a14`. That result reports 5R1 on 55% of calls during descent and 0/91 during ascent at 60–250 m. The primary phase label uses movement from 10 s before through 10 s after the call. Does the association remain when phase uses only information before call onset? This reuses previously examined encounters; it is neither a new sample nor replication.
 
 ## Question and rival
 
