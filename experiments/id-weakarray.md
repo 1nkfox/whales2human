@@ -67,3 +67,11 @@ All FLAC hashes and channel counts are checked. Direct window
 correlations agreed with rolling moments within 1e-8. Recounting
 from the original twoarrays NPZ track times confirmed all sample
 classifications independently of the bundled time table.
+
+## Does the alignment persist on other channels?
+
+[Channel checks](id-weakassign.md) hold the channel 2 alignment
+fixed after early offset corrections. On 83 ungrouped cases with
+a comparable shifted peak, channels 1, 3 and 4 averaged 0.355
+versus 0.134 for controls. Only 43 of 83 aligned within 1 ms of
+a peak. This limits attribution to the nearby detection.
