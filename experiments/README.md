@@ -619,6 +619,17 @@ python3 -I experiments/wearer_physics_stereo_diag.py --tsv experiments/wearer-ph
 
 [Plan](shared-activity/plan.md) · [Replay](../theories/failed/shared-activity.md#replay). Expect 755 screened forecasts and 410 cues. Shared 1.30925 vs separate 1.26772, May 1.35196 vs 1.25014. [Review decomposition](shared-activity/review.py) tests hidden histories.
 
+## T-1884 · Which click inherits a competing arrival as a pulse interval?
+
+[Result and input versions](../theories/current/pulse-direction.md) · [Plan](pulse-direction/plan.md) · [Analysis](pulse-direction/run.py) · [Check](pulse-direction/check.py)
+
+In 96 isolated pairs on 12 dates, the earlier pulse interval matched the gap 23 times and the later one 14 times. The equal-date difference was 12.28 points, falling to 4.30 without one singleton date. Use the external paths in the report.
+
+```sh
+python3 -I experiments/pulse-direction/run.py "$D/S19A/roles.csv"
+python3 -I experiments/pulse-direction/check.py "$D/S19A/roles.csv"
+```
+
 ## T-1429 · Vertical-stereo click-rate coupling (PASCAL 2016 + CCES 2018)
 
 [Failed theory](../theories/failed/california-rate-coupling.md) · [Frozen plan](california-rate-coupling-plan.md) · [Manifest](california-rate-coupling-manifest.tsv) · [Derived pairs](california-rate-coupling-pairs.jsonl) · [Derived table](california-rate-coupling-rows.tsv) · [File counts](california-rate-coupling-files.tsv) · [Archive SHA-256](california-rate-coupling-archives.sha256)
