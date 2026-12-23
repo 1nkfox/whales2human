@@ -4,6 +4,8 @@
 
 **The planned minute-resolution synchrony criterion failed.** Across seven reused Norway deployment dates, same-time overlap of interval-censored dive onsets was **0.02235**, below a within-pair state-rotation null mean of **0.03928** (difference **−0.01693**, one-sided `p = 0.6521`, 100,000 rotations). Only one date had an excess over its own null; every leave-one-date-out effect remained negative. This does not show that minute quantization caused a previously reported synchrony. It shows no excess at the rule and resolution tested.
 
+**Monte Carlo draw order.** The reported `p = 0.6521` depends on the draw order. Use a single Python `random.Random(35)` stream. For each of 100,000 draws, visit groups in listed order, then pairs within each group and blocks within each pair. Draw one shift per block. We reproduced [YevgeniyMovsesov’s check](https://github.com/DenisSergeevitch/whales2human/pull/1981#pullrequestreview-6479927030) by drawing all replicates for each pair before moving to the next. The null mean changed from 0.039276 to 0.039528 and the one-sided p-value from 0.6521 to 0.6541. The conclusion was unchanged.
+
 ## What the comparison asked
 
 T-339 ([#339](buzz-copy.md)) compared another tag's next-minute buzz flag and could not establish who led. T-373 ([#373](../current/dive-phase.md)) tested whether another whale's dive-cycle phase improved the next cycle-length forecast and was inconclusive. The question also differs from the buzz lead-lag test in [#1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) and dive-cycle phase test in [#1957](https://github.com/DenisSergeevitch/whales2human/pull/1957). Here the outcome was symmetric onset-interval overlap, not a sound or a directional response.
