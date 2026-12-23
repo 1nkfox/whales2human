@@ -1,6 +1,6 @@
-# T-PRNUM · Can an exchange of codas tell what the whale is doing?
+# T-1895 · Can an exchange of codas tell what the whale is doing?
 
-@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 23 December 2026 · exploratory, on spent dates · [Plan, not public before the score](../../experiments/exchange-state/plan.md) · [Replay](../../experiments/exchange-state/README.md)
+@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#1895](https://github.com/DenisSergeevitch/whales2human/pull/1895) · 23 December 2026 · exploratory, on spent dates · [Plan, not public before the score](../../experiments/exchange-state/plan.md) · [Replay](../../experiments/exchange-state/README.md)
 
 **Going down can be told from the rest. Codas are short on the way down.** We gave a simple rule whole exchanges of codas and asked whether the tagged whale was going down, coming up or staying shallow. Of two exchanges from one encounter in different situations it ranked **95.6%** right on seven encounters (chance 50%, p = .0002). Unchanged, it ranked **90.5%** right on four encounters we had set aside (chance 51%, p = .004).
 

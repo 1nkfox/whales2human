@@ -1,4 +1,4 @@
-"""T-PRNUM. Does the wearer's next coda period follow another role's pace?
+"""T-1895. Does the wearer's next coda period follow another role's pace?
 
 Plan: experiments/pace-following-plan.md (frozen before scoring).
 Standard library only. Usage: python3 -I experiments/pace_following.py "$D" [--details] [--no-screen]
