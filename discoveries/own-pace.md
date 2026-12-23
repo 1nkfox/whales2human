@@ -27,6 +27,8 @@ A click of a sperm whale is a series of pulses. Sound runs through the head and 
 
 So the same whales are heard again for some hours. After a day we cannot tell them from others by this alone.
 
+**Not noise.** Every other click of a track, each half read by itself, gives the same spacing within 0.1 ms in 99.8% of 1,667 whales, and in none one more than 0.5 ms off ([output](../experiments/who/reading.txt)). A whale turned another way may still show another peak, which this does not test.
+
 **Not the place.** A layer under the sea floor could give a fixed spacing for one direction. But whales on the same bearing a month or more apart agree in 9%, on other bearings in 6 to 8%. In 2022 whales with 4.9 ms were common for six weeks from August and those with 7.0 ms in July.
 
 ## The test

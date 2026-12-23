@@ -5684,6 +5684,7 @@ python3 sizes.py georges2022 georges2023 georges2024 jordan2023 wilkinson2024 ba
 D="$HOME/whales2human-inputs/aeon"
 python3 pull.py "$D/spacing2023" "$D/aeon1700" ../aeon/pace.csv        # 2022: aeon1511 with sides-pace.csv, 2024: aeon1370 with last-pace.csv
 python3 who.py table 2023-peaks.csv "$D/spacing2023"
+python3 reading.py "$D/spacing2023"                                    # how often noise misleads us
 ```
 
 No step needs a manual decision.
