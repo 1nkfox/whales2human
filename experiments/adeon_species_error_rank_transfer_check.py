@@ -103,7 +103,10 @@ def main():
    for k in ("n","missing","disagreements","validated0_auto0","validated0_auto1","validated1_auto0","validated1_auto1"):
     if ours[s][k]!=theirs[s][k]:raise SystemExit("FAIL table "+dep+" "+site+" "+s+" "+k)
     checks+=1
-   if not close(ours[s]["rate"],theirs[s]["rate"]):raise SystemExit("FAIL rate");checks+=1
+   if not close(ours[s]["rate"],theirs[s]["rate"]):raise SystemExit("FAIL rate")
+   checks+=1
+ if not close(rho([sav["ADEON3"][s]["rate"] for s in SP],[sav["ADEON4"][s]["rate"] for s in SP]),primary["descriptive_sav"]["rho"]):raise SystemExit("FAIL SAV rho")
+ checks+=1
  for key,val in [("rho",observed)]:
   if not close(val,primary["primary_ble"][key]):raise SystemExit("FAIL observed rho")
   checks+=1
