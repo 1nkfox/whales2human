@@ -27,11 +27,15 @@ If the prevalence-only speaking share reaches 80%, prevalence alone can pass the
 From this worktree, with the already existing project environment/dependencies and paths set explicitly:
 
 ```powershell
-python -I experiments\content_test_prevalence.py baseline --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --out "../private/baseline.csv"
-python -I experiments\content_test_prevalence.py prevalence --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --out "../private/prevalence.csv"
+python -s -E experiments\content_test_prevalence.py baseline --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --out "../private/baseline.csv"
+python -s -E experiments\content_test_prevalence.py prevalence --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --out "../private/prevalence.csv"
 ```
 
 The baseline command must pass the frozen stop gate before the prevalence command is run. NumPy randomness is fixed inside the script; dependencies are NumPy 2.5.5 and the bundled `content_data.py` / `content_test.py` routines at the plan commit. Source checksums and this plan are the prescore pins. The detailed replay output is aggregate only.
+
+## Execution correction before scoring (23 December 2026)
+
+The first command attempt used `python -I`, which excluded the script directory and failed to import the bundled `content_data.py` before reading any input. The exact replay command is corrected to the repository's established `python -s -E` mode; no data were read and no outcome was computed in that failed attempt.
 
 ## Revision before scoring (23 December 2026)
 
