@@ -8,6 +8,7 @@ Python 3.11 or newer with NumPy, SciPy and pandas. Inputs: the table of [S19A](.
 E=experiments/gesture
 python3 -I $E/score.py S19A.csv S06 S06_NEW --real      # also --count --planted
 python3 -I $E/check.py S19A.csv S06 S06_NEW             # second program
+python3 -I $E/first_measure.py S19A.csv S06 S06_NEW     # after review: the measure frozen first, double credits, types over all calls
 ```
 
 Expect +3%, one-sided p .32, and +14%, p .16.

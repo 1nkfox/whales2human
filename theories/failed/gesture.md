@@ -1,6 +1,6 @@
-# T-1897 · Does the posture of a calling sperm whale go with the type of its call?
+# T-1897 · Within a bout of calls, does the posture of a sperm whale change with the type?
 
-**No sign of it.** People move with what they say. We asked if a sperm whale takes another posture when it changes from one type of call to another. Its body turns by 7 degrees in the median from one call to the next. That is no more when the type changes than when it stays: +3%, one-sided p = .32. If the commonest type had a posture 10 degrees apart from the others, the test would have found it in 78% of made-up sets, and 15 degrees nearly always.
+**No sign of it within a bout. Between bouts posture and type go together strongly.** People move with what they say. We asked if a calling sperm whale takes another posture when it goes from one type of call to another. Within a bout its body turns by 7 degrees in the median from one call to the next, and no more when the type changes than when it stays: +3%, one-sided p = .32. **But the types belong to different moments of the day.** @DenisSergeevitch pointed out that all 170 calls of type 5R1 used here were made with the nose more than 45 degrees down (median −78), and 1+1+3 mostly near level (−11). The likely reason is the dive: 5R1 comes on the way down.
 
 2026-12-23 · planned prediction failed · @boris-timofeenko · [#1897](https://github.com/DenisSergeevitch/whales2human/pull/1897) · [Plan](../../experiments/gesture/plan.md) in [c033588](https://github.com/boris-timofeenko/whales2human/commit/c033588fb7d81fb955c78bd1361d79bc034513ae), measure changed before the score and marked there · [Output](../../experiments/gesture/results/)
 
@@ -15,13 +15,16 @@ Sperm whales roll and turn around each other while they call. A type of call wit
 | Change of posture from one call to the next, when the type changes | Difference | One-sided p, limit .025 |
 | --- | ---: | ---: |
 | **The vote,** time between the calls taken out | **+3%** (chance reaches +13%) | **.32** |
+| The measure frozen first: share of the scatter of posture within bouts that lies between types | 18.5%, chance 14.8% | .030 |
+| The vote without 35 calls that the table credits to two wearers | +4% | .27 |
 | Second program: the odd one of three calls, A B A against A A A | +14%, 50 odd ones in 28 bouts | .16 |
 
 For chance the types of a bout were moved round against the postures. That keeps runs of one type and the slow turning of the body.
 
 ## What it means
 
-- The type of a call is not told by the posture of its caller, at least not by 10 degrees or more in the common types.
+- Within a bout a change of type brings no change of posture, at least none of 10 degrees or more for the commonest type. That is all the test can say. Of its 213 changes of type only 7 are between 1+1+3 and 5R1.
+- **Taken over all calls, posture does tell the type,** since some types are made on the way down and others near the surface. That is a matter of when a type is used and not a gesture. It deserves a page of its own.
 - **A gesture shorter than two seconds, or a move of the head or the jaw alone, would be missed.** The tag sits on the back.
 - Posture and calls together would still be worth a look for who the caller faces. That needs two tags and their places.
 
@@ -30,7 +33,7 @@ For chance the types of a bout were moved round against the postures. That keeps
 - 821 of the 1,423 calls of wearers are of one type, 1+1+3, so rare types say little.
 - Who calls is taken from the label of the table, which is wrong at times ([T-748](../current/caller-audio.md)).
 - All tags have served other questions here.
-- The first measure of the plan was changed before the score, since it would have found 30 degrees in only 14% of made-up sets. A mistake in the names of the tags was mended at the same time.
+- The first measure of the plan was changed before the score, since it would have found 30 degrees in only 14% of made-up sets. Its own result, p = .030, misses the limit of .025 by little. A mistake in the names of the tags was mended at the same time.
 
 ## What to preserve
 
