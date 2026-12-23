@@ -8,7 +8,7 @@ Closest: T-680 / [#680](https://github.com/DenisSergeevitch/whales2human/pull/68
 
 ## Data and row rules
 
-Use S02 Pacific table v2 (`pacific_coda_data.csv`; Hersh et al. and Pacific archive teams, OSF v2), SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`. SOURCES.md reports no separate dataset license apparent; publish summaries/code only and retain source credit. Keep rows with valid ISO `date`, matching `year`, nonempty `loc`, `clan_name`, `coda_type`, and integer `nclicks` 3–10. Keep the first row per `(date, grpvar, coda_number)`. Types are supplied only for 3–10 clicks. Exclude every row on a target calendar date from both donor pools, across areas and clans. Treat date as the conservative grouping for possibly connected records; do not infer independent animals or encounters.
+Use S02 Pacific table v2 (`pacific_coda_data.csv`; Hersh et al. and Pacific archive teams, OSF v2), SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`. SOURCES.md reports no separate dataset license apparent; publish summaries/code only and retain source credit. Keep rows with valid ISO `date`, matching `year`, nonempty `loc`, `clan_name`, `coda_type` (excluding literal `#N/A` in clan or type), and integer `nclicks` 3–10. Keep the first row per `(date, grpvar, coda_number)`. Types are supplied only for 3–10 clicks. Exclude every row on a target calendar date from both donor pools, across areas and clans. Treat date as the conservative grouping for possibly connected records; do not infer independent animals or encounters.
 
 ## Frozen comparison
 
@@ -21,3 +21,6 @@ Sort eligible dates ascending. Initialize a separate `random.Random(20261224)` a
 Fewer than 10 paired dates or 3 areas means unresolved support. Positive interval wholly above zero favors clan-profile transfer; wholly below zero favors geographic locality. An interval including zero or a sign reversal on omitting any one date is inconclusive. No post-score threshold or type restriction.
 
 Replay from the worktree after placing a local, uncommitted copy matching the SHA at its root: `python -I experiments/form_profile_transfer.py --input pacific_coda_data.csv`. Independently verify date support and the primary difference before claiming a result.
+
+
+**2026-12-23 data-screen correction, before rescoring.** The initial script treated literal `#N/A` strings as labels. Exclude `#N/A` in `clan_name` and `coda_type` as required by the source table and the 3–10-click typed subset. The initial output is invalid and will not be used; this corrects the screen, not a score-based choice.

@@ -37,7 +37,7 @@ def parse(path):
             area, clan, form = (row[k].strip() for k in ("loc", "clan_name", "coda_type"))
             if date.year != int(row["year"]):
                 continue
-            if not area or not clan or not form or not 3 <= nclicks <= 10:
+            if not area or not clan or not form or clan == "#N/A" or form == "#N/A" or not 3 <= nclicks <= 10:
                 continue
             key = (date, row["grpvar"].strip(), row["coda_number"].strip())
             if key in seen:
