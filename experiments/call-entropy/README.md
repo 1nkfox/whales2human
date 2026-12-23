@@ -8,6 +8,7 @@ Python 3.11 or newer with NumPy, pandas and SciPy. Inputs: the Pacific table of 
 python3 -I experiments/call-entropy/score.py S02.csv S19A.csv --real     # also --count --planted
 python3 -I experiments/call-entropy/check.py S02.csv
 python3 -I experiments/call-entropy/attack.py S02.csv S19A.csv
+python3 -I experiments/call-entropy/seeds.py S02.csv S19A.csv --part=0       # parts 0 to 3, 40 starts of the letters
 python3 -I experiments/call-entropy/miscount.py S02.csv                 # neighbours one click apart cut out
 ```
 

@@ -15,6 +15,15 @@ from scipy.cluster.vq import kmeans2
 BLOCK, LEAST = 10, 20
 
 
+SEED = next((int(a[7:]) for a in sys.argv if a.startswith("--seed=")), 1)
+MONTHS = {"מרץ": "03", "אפר": "04", "מאי": "05"}  # S19A spells some dates twice, 31-03-2015 and 31-מרץ-2015
+
+
+def day_of(text):
+    d, m, y = str(text).replace("/", "-").split("-")
+    return f"{y}-{int(next((v for k, v in MONTHS.items() if m.startswith(k)), m)):02d}-{int(d):02d}"
+
+
 def types(gaps, per=6):
     """A letter for each call: click count, then up to `per` groups of calls with like gaps, all calls pooled."""
     n = np.array([len(g) for g in gaps])
@@ -23,7 +32,7 @@ def types(gaps, per=6):
         i = np.flatnonzero(n == k)
         c = min(per, max(1, len(i) // 40))
         x = np.log(np.array([gaps[j] for j in i]))
-        lab = kmeans2(x, c, minit="++", seed=1)[1] if c > 1 else np.zeros(len(i), int)
+        lab = kmeans2(x, c, minit="++", seed=SEED)[1] if c > 1 else np.zeros(len(i), int)
         for a, b in zip(i, lab):
             out[a] = (k, int(b))
     code = {t: chr(200 + j) for j, t in enumerate(sorted(set(out)))}
@@ -55,7 +64,8 @@ def pacific(path):
 def callers(path):
     """Dominica: one tag a day, the calls of each caller apart."""
     d = pd.read_csv(path, low_memory=False)
-    d = d[d.Tag != "sw133b"]
+    d = d[d.Tag != "sw133b"].copy()
+    d["Date"] = d.Date.map(day_of)
     n = d.groupby(["Date", "Tag"]).size()
     d = d[[n[a, b] == n[a].max() for a, b in zip(d.Date, d.Tag)]].reset_index(drop=True)
     g = gaps_of(d)
