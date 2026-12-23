@@ -32,7 +32,7 @@ Test 3 was added after we had seen the first two, with the same code and rule an
 All of this came after the scores. [Output](../experiments/adeon/pace-after.txt).
 
 - **One whale counted twice?** An echo follows its whale with a steady delay, and a train split in two makes one steady train again. Both occur in about 1% of pairs, as often as after one whale's clicks are shifted by 37 s. Without them the score is +0.50.
-- **Noise, loudness, time of day or year?** Each taken out alone leaves +0.36 to +0.48. Missed clicks matter most in both sets and leave +0.36 and +0.39.
+- **Noise, loudness, number of whales in the recording, time of day or year?** Each taken out alone leaves +0.36 to +0.48. Missed clicks matter most in both sets and leave +0.36 and +0.39.
 - **Why did test 1 fail?** Ten of its 31 station-days hold a single pair, and each counts as much as a day with 727. The same recordings counted by a stricter program that also knows depth give +0.37 (0.18 to 0.56). This was found afterwards and does not turn the verdict.
 - **Whales with company against lone ones.** A whale with no other in the recording clicks 7 to 8% more slowly, averaged over days. An early version of our measure mixed the two and gave +0.62. Now only whales with company are compared.
 

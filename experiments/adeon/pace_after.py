@@ -152,7 +152,8 @@ def last(tables):
     f = fit(w)
     print(f"  weight of the neighbours now {f[0]:.2f} ({q[0, 0]:.2f} to {q[1, 0]:.2f}), of whales heard 1 to 24 hours before {f[1]:.2f} ({q[0, 1]:.2f} to {q[1, 1]:.2f}), {len(x)} whales")
     h, y = 2 * np.pi * d["hour"], np.log(d["pace"])
-    for name, c in (("noise", [d["noise"]]), ("loudness", [d["snr"]]), ("missed clicks", [d["steady"] / (d["end"] - d["start"] + 60) * d["pace"]]),
+    at, many = np.unique(d["recording"], return_inverse=True, return_counts=True)[1:]
+    for name, c in (("noise", [d["noise"]]), ("number of whales", [np.log(many[at])]), ("loudness", [d["snr"]]), ("missed clicks", [d["steady"] / (d["end"] - d["start"] + 60) * d["pace"]]),
                     ("time of day", [f(k * h / 24) for f in (np.sin, np.cos) for k in (1, 2)]), ("time of year", [f(k * h / 8766) for f in (np.sin, np.cos) for k in (1, 2)])):
         r = y.copy()
         for s in np.unique(d["season"]):
