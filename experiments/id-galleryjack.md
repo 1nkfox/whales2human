@@ -69,3 +69,13 @@ and [frozen decisions](https://raw.githubusercontent.com/alitsvin/whales2human/b
 in the input directory. All 449 original decisions matched and a
 second run produced byte-identical tables. An independent recount
 from the trace reproduced all survival and disappearance indicators.
+
+## Dependence on the reference recordings
+
+[Component weighting](id-gallerydepend.md) traced all 24 natural hits
+to 23 recording components of label 5703 on February 18. Keeping one
+[reference per component](id-galleryrare.md) preserved all decisions.
+Keeping only one clip per label and day changed both errors and
+issuance. Across 2,000 [random orderings](id-galleryrange.md), errors
+after the veto exceeded the full gallery in 1,751 natural and 1,878
+masked draws. These are sensitivity counts on the same recordings.
