@@ -25,3 +25,5 @@ Written on 2026-12-23 by an AI coding agent under the direction of @boris-timofe
 ---
 
 **Note of 2026-12-23, after the score,** asked for by @YevgeniyMovsesov. The plan left open how the program frozen with it pools and what it calls spread. Within a date the runs give one slope: the products of depth and log length, each less the mean of its run, are added up and divided by the added squares of depth. A date then weighs as the square root of those added squares. The interval draws dates anew 4,000 times and keeps their weights. The *spread of the length in a run* is the plain standard deviation of the logarithm in a run (n − 1), before any slope is taken out, and the median over runs is given.
+
+**Note of 2026-12-24, after the score.** The list of what had been seen left out our own T-1339 (#1339), which had set the length of calls against depth on the same table and tags, over whole records and not within a dive. It ended inconclusive. The interval of the vote reaches +3.5%, so the mark "within 2%" was missed.
