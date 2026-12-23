@@ -1210,6 +1210,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
+[T-2296 · The component quota blocked every two-name test with past references](id-namefour.md)
+
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-1392 · Rival days and false names](id-veto.md)

@@ -1744,6 +1744,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1446](https://github.com/DenisSergeevitch/whales2human/pull/1446). No discovery changed. [T-1446](theories/failed/id-margin.md) The measurement screen did not improve label selection.*
 
+*Reviewed 2026-12-23 in [#2296](https://github.com/DenisSergeevitch/whales2human/pull/2296). No discovery changed. [T-2296](theories/failed/id-namefour.md) Even at 13 peaks per second only ten of the twenty fixed quartets survived. Moving their centers yielded six correct orders, three ties and one reversal. These assisted tests do not establish caller identity.*
+
 *Reviewed 2026-12-22 in [#1201](https://github.com/DenisSergeevitch/whales2human/pull/1201). No discovery changed. [T-1201](theories/failed/id-verification.md) The robustness test failed.*
 
 *2026-12-22 · @Nafarion · [#1275](https://github.com/DenisSergeevitch/whales2human/pull/1275). No discovery changed. [Caller by type](theories/current/caller-by-type.md) favored 5R1 over 1+1+3, but matching historical age and unit erased the gain over guessing. Reused catalogue IDs cannot establish listener recognition.*
