@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import itertools
+import json
 import math
 import pathlib
 import sys
@@ -13,12 +14,11 @@ LENGTHS = tuple(range(4, 11))
 CLAN_MISSING = {"", "NA", "#N/A"}
 
 
-def load(path, include_1992=False):
+def load(path, measure, include_1992=False):
     raw = pathlib.Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != EXPECTED:
         raise SystemExit("unexpected S02 v2 SHA-256")
     calls = []
-    blocks = defaultdict(lambda: defaultdict(list))
     with pathlib.Path(path).open(encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             date = row["date"]
@@ -40,19 +40,23 @@ def load(path, include_1992=False):
                 continue
             if not all(math.isfinite(g) and g > 0 for g in gaps):
                 continue
-            speed = math.log(sum(gaps) / len(gaps))
+            if measure == "last":
+                value = math.log(gaps[-1] / (sum(gaps[:-1]) / (len(gaps) - 1)))
+            elif measure == "first":
+                value = math.log(gaps[0] / (sum(gaps[1:]) / (len(gaps) - 1)))
+            else:
+                value = math.log(sum(gaps) / len(gaps))
             year = 1992 if year_only else int(date[:4])
             day = row["loc"] + date
-            calls.append((clan, day, year, n, speed))
-            blocks[(clan, day)][n].append(speed)
-    return calls, blocks
+            calls.append((clan, day, year, n, value))
+    return calls
 
 
 def cells(calls):
     sums = defaultdict(lambda: [0.0, 0])
-    for clan, day, year, n, speed in calls:
+    for clan, day, year, n, value in calls:
         a = sums[(clan, day, year, n)]
-        a[0] += speed
+        a[0] += value
         a[1] += 1
     return [(clan, day, year, n, total / count, count)
             for (clan, day, year, n), (total, count) in sums.items() if count >= 3]
@@ -75,145 +79,115 @@ def era_table(cell_rows, era, clans):
     return out
 
 
-def corr_for(early, late, clans, order):
-    xs, ys = [], []
-    for i, g in enumerate(clans):
-        h = clans[order[i]]
-        for n in LENGTHS:
-            for m in LENGTHS:
-                if n == m:
-                    continue
-                if n in early[g] and m in late[h]:
-                    xs.append(early[g][n])
-                    ys.append(late[h][m])
-                else:
-                    xs.append(0.0)
-                    ys.append(0.0)
-    den = math.sqrt(sum(x * x for x in xs) * sum(y * y for y in ys))
-    return sum(x * y for x, y in zip(xs, ys)) / den if den else float("nan")
+def scores(early, late, clans, order):
+    """Return the additive clan contributions to each estimand."""
+    pooled = [0.0] * len(clans)
+    pearson = [0.0] * len(clans)
+    ssx, ssy, pairs = 0.0, 0.0, 0
+    for n, m in itertools.permutations(LENGTHS, 2):
+        points = [(i, early[g][n], late[clans[order[i]]][m])
+                  for i, g in enumerate(clans) if n in early[g] and m in late[clans[order[i]]]]
+        for i, x, y in points:
+            pooled[i] += x * y
+            ssx += x * x
+            ssy += y * y
+        if len(points) < 4:
+            continue
+        xbar = sum(x for _, x, _ in points) / len(points)
+        ybar = sum(y for _, _, y in points) / len(points)
+        centered = [(i, x - xbar, y - ybar) for i, x, y in points]
+        den = math.sqrt(sum(x * x for _, x, _ in centered) * sum(y * y for _, _, y in centered))
+        if den:
+            pairs += 1
+            for i, x, y in centered:
+                pearson[i] += x * y / den
+    pooled_den = math.sqrt(ssx * ssy)
+    return {
+        "pooled": [value / pooled_den for value in pooled],
+        "pearson": [value / pairs for value in pearson],
+    }
 
 
-def mean_pair_pearson(early, late, clans, order):
-    """Literal plan reading: average the Pearson r for each of 42 length pairs."""
-    rs = []
-    for n in LENGTHS:
-        for m in LENGTHS:
-            if n == m:
-                continue
-            xs, ys = [], []
-            for i, g in enumerate(clans):
-                h = clans[order[i]]
-                if n in early[g] and m in late[h]:
-                    xs.append(early[g][n])
-                    ys.append(late[h][m])
-            if len(xs) < 4:
-                continue
-            xbar, ybar = sum(xs) / len(xs), sum(ys) / len(ys)
-            xx = [x - xbar for x in xs]
-            yy = [y - ybar for y in ys]
-            den = math.sqrt(sum(x * x for x in xx) * sum(y * y for y in yy))
-            if den:
-                rs.append(sum(x * y for x, y in zip(xx, yy)) / den)
-    return sum(rs) / len(rs) if rs else float("nan")
-
-
-def evaluate(cell_rows, omit_day=None, omit_clan=None):
-    if omit_day is not None:
-        cell_rows = [q for q in cell_rows if not (q[0] == "SH" and q[1] == omit_day)]
+def evaluate(cell_rows, *, permute=False):
     early_groups = {g for g, _d, y, _n, _v, _k in cell_rows if y <= 1995}
     late_groups = {g for g, _d, y, _n, _v, _k in cell_rows if y >= 1999}
     clans = sorted(early_groups & late_groups)
-    if omit_clan is not None:
-        clans = [g for g in clans if g != omit_clan]
     early, late = era_table(cell_rows, "early", clans), era_table(cell_rows, "late", clans)
-    real = corr_for(early, late, clans, tuple(range(len(clans))))
-    null = [corr_for(early, late, clans, o) for o in itertools.permutations(range(len(clans)))]
-    null_sorted = sorted(null)
-    at = (len(null_sorted) - 1) * 0.95
-    lo = math.floor(at)
-    q95 = null_sorted[lo] + (at - lo) * (null_sorted[min(lo + 1, len(null_sorted) - 1)] - null_sorted[lo])
-    p = sum(v >= real - 1e-12 for v in null) / len(null)
-    return clans, early, late, real, sum(null) / len(null), q95, p
+    identity = tuple(range(len(clans)))
+    contributions = scores(early, late, clans, identity)
+    observed = {method: sum(values) for method, values in contributions.items()}
+    if not permute:
+        return observed
+
+    null = {method: [] for method in observed}
+    for order in itertools.permutations(identity):
+        for method, values in scores(early, late, clans, order).items():
+            null[method].append(sum(values))
+    stats = {}
+    for method, values in null.items():
+        ordered = sorted(values)
+        at = (len(ordered) - 1) * 0.95
+        lo = math.floor(at)
+        q95 = ordered[lo] + (at - lo) * (ordered[lo + 1] - ordered[lo])
+        stats[method] = {
+            "r": observed[method],
+            "null_mean": sum(values) / len(values),
+            "null95": q95,
+            "p": sum(value >= observed[method] - 1e-12 for value in values) / len(values),
+            "contributions": dict(zip(clans, contributions[method])),
+        }
+    return {
+        "n_cells": len(cell_rows),
+        "early": {g: [early[g].get(n) for n in LENGTHS] for g in clans},
+        "late": {g: [late[g].get(n) for n in LENGTHS] for g in clans},
+        "stats": stats,
+    }
 
 
-def evaluate_plan_literal(cell_rows, omit_day=None, omit_clan=None):
-    if omit_day is not None:
-        cell_rows = [q for q in cell_rows if not (q[0] == "SH" and q[1] == omit_day)]
-    early_groups = {g for g, _d, y, _n, _v, _k in cell_rows if y <= 1995}
-    late_groups = {g for g, _d, y, _n, _v, _k in cell_rows if y >= 1999}
-    clans = sorted(early_groups & late_groups)
-    if omit_clan is not None:
-        clans = [g for g in clans if g != omit_clan]
-    early, late = era_table(cell_rows, "early", clans), era_table(cell_rows, "late", clans)
-    permutations = list(itertools.permutations(range(len(clans))))
-    real = mean_pair_pearson(early, late, clans, tuple(range(len(clans))))
-    null = [mean_pair_pearson(early, late, clans, o) for o in permutations]
-    null_sorted = sorted(null)
-    at = (len(null_sorted) - 1) * 0.95
-    lo = math.floor(at)
-    q95 = null_sorted[lo] + (at - lo) * (null_sorted[min(lo + 1, len(null_sorted) - 1)] - null_sorted[lo])
-    p = sum(v >= real - 1e-12 for v in null) / len(null)
-    return clans, early, late, real, sum(null) / len(null), q95, p
+def controls(calls, day_cells):
+    counts = defaultdict(int)
+    for clan, day, year, _n, _value in calls:
+        if clan == "SH" and year <= 1995:
+            counts[day] += 1
+    cells_per_day = defaultdict(int)
+    for clan, day, year, _n, _value, _count in day_cells:
+        if clan == "SH" and year <= 1995:
+            cells_per_day[day] += 1
+    return [(day, counts[day], count) for day, count in sorted(cells_per_day.items())
+            if 8 <= counts[day] <= 18]
 
 
-def main(path):
-    base_calls, _ = load(path)
-    inc_calls, _ = load(path, include_1992=True)
-    base_cells, inc_cells = cells(base_calls), cells(inc_calls)
-    base = evaluate(base_cells)
-    inc = evaluate(inc_cells)
-    print("baseline clans", ",".join(base[0]), "cells", len(base_cells))
-    print("pooled_cosine_baseline_r/null_mean/null95/p", *(f"{x:.8f}" for x in base[3:]))
-    print("pooled_cosine_include_1992_r/null_mean/null95/p", *(f"{x:.8f}" for x in inc[3:]))
-    print("pooled_cosine_delta_r", f"{inc[3] - base[3]:+.8f}")
-    base_plan, inc_plan = evaluate_plan_literal(base_cells), evaluate_plan_literal(inc_cells)
-    print("plan_literal_mean_pearson_baseline_r/null_mean/null95/p", *(f"{x:.8f}" for x in base_plan[3:]))
-    print("plan_literal_mean_pearson_include_1992_r/null_mean/null95/p", *(f"{x:.8f}" for x in inc_plan[3:]))
-    print("plan_literal_mean_pearson_delta_r", f"{inc_plan[3] - base_plan[3]:+.8f}")
-    by_length = defaultdict(list)
-    for clan, day, year, n, speed in inc_calls:
-        if day.endswith("1992") and year == 1992 and clan == "SH":
-            by_length[n].append(speed)
-    print("1992_qualified_lengths", ",".join(str(n) for n in LENGTHS if len(by_length[n]) >= 3))
-    print("1992_eligible_calls_in_qualified_cells", sum(len(by_length[n]) for n in LENGTHS if len(by_length[n]) >= 3))
-    print("included_leave_one_clan_out_delta_r")
-    for clan in inc[0]:
-        deleted = evaluate(inc_cells, omit_clan=clan)[3]
-        print(clan, f"{deleted:.8f}", f"delta_from_full={deleted - inc[3]:+.8f}")
-    print("leave_one_clan_out_pooled_range", f"{min(evaluate(inc_cells, omit_clan=c)[3] for c in inc[0]):.8f}",
-          f"{max(evaluate(inc_cells, omit_clan=c)[3] for c in inc[0]):.8f}")
-    base_loo = [evaluate(base_cells, omit_clan=c)[3] for c in base[0]]
-    print("baseline_leave_one_clan_out_pooled_range", f"{min(base_loo):.8f}", f"{max(base_loo):.8f}")
-    plan_loo = [evaluate_plan_literal(inc_cells, omit_clan=c)[3] for c in inc_plan[0]]
-    print("leave_one_clan_out_plan_literal_range", f"{min(plan_loo):.8f}", f"{max(plan_loo):.8f}")
-    without_ri_base = evaluate([q for q in base_cells if q[0] != "RI"])[3]
-    without_ri_inc = evaluate([q for q in inc_cells if q[0] != "RI"])[3]
-    print("pooled_delta_without_RI", f"{without_ri_inc - without_ri_base:+.8f}")
-    plan_without_ri_base = evaluate_plan_literal([q for q in base_cells if q[0] != "RI"])[3]
-    plan_without_ri_inc = evaluate_plan_literal([q for q in inc_cells if q[0] != "RI"])[3]
-    print("plan_literal_delta_without_RI", f"{plan_without_ri_inc - plan_without_ri_base:+.8f}")
-    controls = []
-    for day in sorted({d for clan, d, y, _n, _v, _k in base_cells if clan == "SH" and y <= 1995}):
-        call_count = sum(1 for g, d, y, n, _v in base_calls if g == "SH" and d == day and y <= 1995)
-        day_cells = [q for q in base_cells if q[0] == "SH" and q[1] == day]
-        if 8 <= call_count <= 18 and day_cells:
-            controls.append((day, call_count))
-    deltas = []
-    plan_deltas = []
-    for index, (day, count) in enumerate(controls, 1):
-        r = evaluate(base_cells, omit_day=day)[3]
-        deltas.append(r - base[3])
-        plan_deltas.append(evaluate_plan_literal(base_cells, omit_day=day)[3] - base_plan[3])
-        print("matched_day_omission", index, "valid_calls", count, "delta_r", f"{r - base[3]:+.8f}")
-    max_abs = max((abs(x) for x in deltas), default=0.0)
-    print("control_count", len(controls), "max_abs_day_delta", f"{max_abs:.8f}",
-          "year_only_abs_delta_exceeds_control", abs(inc[3] - base[3]) > max_abs,
-          "sign_reversed", (base[3] > 0) != (inc[3] > 0))
-    print("plan_literal_matched_day_delta_range", f"{min(plan_deltas):+.8f}", f"{max(plan_deltas):+.8f}",
-          "max_abs", f"{max(abs(x) for x in plan_deltas):.8f}")
+def audit(path):
+    output = {"measures": {}}
+    for measure in ("speed", "last", "first"):
+        included_calls = load(path, measure, include_1992=True)
+        exact_calls = [row for row in included_calls if not row[1].endswith("1992")]
+        base_cells, added_cells = cells(exact_calls), cells(included_calls)
+        if measure == "speed":
+            matches = controls(exact_calls, base_cells)
+            output["qualified_1992"] = sorted([n, count] for _g, day, _y, n, _v, count
+                                             in added_cells if day.endswith("1992"))
+        base = evaluate(base_cells, permute=True)
+        added = evaluate(added_cells, permute=True)
+        omissions = []
+        for day, calls, n_cells in matches:
+            kept = [row for row in base_cells if (row[0], row[1]) != ("SH", day)]
+            shifted = evaluate(kept)
+            delta = {method: value - base["stats"][method]["r"] for method, value in shifted.items()}
+            omissions.append({"calls": calls, "cells": n_cells, "delta": delta})
+        clan_deletions = {}
+        for clan in base["early"]:
+            old = evaluate([row for row in base_cells if row[0] != clan])
+            new = evaluate([row for row in added_cells if row[0] != clan])
+            clan_deletions[clan] = {"base": old, "added": new}
+        output["measures"][measure] = {
+            "base": base, "added": added,
+            "controls": omissions, "clan_deletions": clan_deletions,
+        }
+    return output
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("usage: python -I experiments/accent/date-resolution.py S02_V2.csv")
-    main(sys.argv[1])
+    print(json.dumps(audit(sys.argv[1]), indent=2, allow_nan=False))

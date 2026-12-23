@@ -1,6 +1,6 @@
-# T-1709 · The year-only 1992 block and Pacific accent transfer
+# T-1709 · Pacific clan-speed shifts stay within matched day omissions
 
-**Date precision does not materially change the across-era result in this catalogue.** The exploratory transfer of clan speed across call lengths remains positive when the year-only 1992 block is included as one indivisible early-era block.
+**For Pacific clan speed, the across-era estimate stays positive and moves less than the largest matched exact-day omission.** The exploratory comparison adds the year-only 1992 rows as one indivisible early-era block.
 
 2026-12-23 · exploratory reanalysis of reused S02 · @SeiOkami with OpenAI Codex · [#1959](https://github.com/DenisSergeevitch/whales2human/pull/1959) · plan [frozen in `8093b7a`](../../experiments/accent/date-resolution-plan.md) after a preserved empty file-path commit `f882ea2d2cf2fbd213a9dd7205ac6261942494e9` (no outcomes read before the complete plan) · follows [T-1709/#1709](https://github.com/DenisSergeevitch/whales2human/pull/1709)
 
@@ -16,6 +16,6 @@ The exact-date pooled cosine ranges from 0.55367 to 0.78834 when one clan is rem
 
 ## Limits
 
-This resolves the narrow date-key sensitivity on one already-used catalogue. The only ambiguous block belongs to one clan and one `grpvar`; assigning it to an early era is clear, but its calendar day and within-session dependence are not. The test cannot establish a general effect of date imputation, demonstrate independent transfer, or show that whales use the accent. S02 reuse and unclear standalone reuse terms are recorded in [SOURCES.md](../../SOURCES.md#s02-pacific-codas). The independent calculation matched the primary statistics and matched-day changes; the source rows and coordinates are not redistributed.
+This resolves the narrow date-key sensitivity on one already-used catalogue. The only ambiguous block belongs to one clan and one `grpvar`; assigning it to an early era is clear, but its calendar day and within-session dependence are not. The test cannot establish a general effect of date imputation, demonstrate independent transfer, or show that whales use the accent. S02 reuse and unclear standalone reuse terms are recorded in [SOURCES.md](../../SOURCES.md#s02-pacific-codas). The independent calculation matched the statistics, cell values, clan contributions and matched-day changes. Only aggregate results are reported.
 
-Replay: `python3 -I experiments/accent/date-resolution.py PATH_TO_PINNED_S02_V2.csv`. The independent NumPy/pandas check matched both formulas, the 1992 cell counts and all matched-day changes.
+The [full replay and review correction](../../experiments/accent/date-resolution-result.md#replay-and-scope) provide both replay commands and the planned descriptive secondary measures, clan contributions and centered era cells that the first report omitted.
