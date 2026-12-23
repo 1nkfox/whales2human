@@ -17,11 +17,13 @@ def valid_depth(x):
         return False
 
 
-def feature(rows, i):
+def feature(rows, i, expected_label=None):
     if i < 5:
         return None
     w = rows[i-5:i]
     if len(w) != 5 or any(abs(float(w[k]["sfromtot"]) - float(w[k-1]["sfromtot"]) - 60.0) > .001 for k in range(1, 5)):
+        return None
+    if expected_label is not None and any(r["experiment"].strip() != expected_label for r in w):
         return None
     if not all(valid_depth(r["depth"]) for r in w):
         return None
@@ -93,11 +95,11 @@ def summarize(path):
                     if i == 0:
                         missing_start[(kind, lab, tag)] += 1
                     else:
-                        f = feature(rows, i)
+                        f = feature(rows, i, labels[i-1])
                         if f is not None:
                             onsets[(kind, lab, tag)].append(f)
             if lab == BASE:
-                f = feature(rows, i)
+                f = feature(rows, i, BASE)
                 if f is not None and all(labels[j] == BASE for j in range(i-5, i)):
                     vals[i] = f
         pool = [vals[i] for i in range(len(vals)) if vals[i] is not None]
