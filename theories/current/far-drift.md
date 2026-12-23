@@ -7,7 +7,7 @@ One pair of April was near on four dates and apart on seven. It did not agree wh
 
 **What holds.**
 
-- **In April whales kilometres apart did not go up and down together**, as a wide layer of food would make them. If they had shared half of their drift, we would have seen it in 98 to 100% of tries.
+- **In April whales kilometres apart did not go up and down together**, as a wide layer of food would make them. If they had shared half of their drift, we would have seen it in 98 to 100% of tries (96 to 100% in a [larger run](https://github.com/DenisSergeevitch/whales2human/pull/2040#issuecomment-7988403812) of 1,500 made-up seas by @siriusfreak).
 - **Companions share a drifting depth in a second sea.** T-1401 had +.55 on tags in the Gulf of Mexico, the Azores and Dominica. Here it is +.55 again, on other whales, with pressure instead of clicks and no sonar trial that we know of.
 
 **What stays open** is why the March group agrees: the whales may attend to each other, or one patch of food or one slope of the sea floor lay under all of them. No whale was tagged far from that group in March. There is no sound in these records, so this says nothing about communication.
@@ -38,7 +38,7 @@ Chosen after the score. Without 29 March the agreement at 3 to 20 km falls from 
 | Tagged on 2 April, 4 whales | +.09 (p .42), 33 matches, 5 dates | **+.02** (p .41), 151 matches, 7 dates |
 
 - **Inside a group the distance changes nothing we can see.** Near minus apart is +.08 in March and +.08 in April (95% -.31 to +.29). March has only one date with whales apart.
-- **The two bold cells are strong and the two others are weak.** With half of the drift in common, the April whales would have passed when near in 59 to 71% of tries, and the March whales when apart in 32 to 36%.
+- **The two bold cells are strong and the two others are weak.** With half of the drift in common, the April whales would have passed when near in 59 to 71% of tries (55 to 69% in @siriusfreak's run), and the March whales when apart in 32 to 36%.
 - So the planned comparison sets one group of three days against other whales of the next week. Place, week and company differ along with distance.
 
 ## Other attempts to break it
