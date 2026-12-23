@@ -44219,3 +44219,23 @@ The second independently buckets the same input and checks the missing
 outcome bound. Expect 42 and 151 scored ticks, updated MAE 1.177494 and
 2.216121 versus shared 0.982015 and 1.873233 m. Minimum excess including
 all missing ticks is 0.117237 and 0.126001 m. No manual decisions in scoring.
+
+## Gulf bend
+
+[T-1967 result](../theories/failed/gulf-bend.md), [plan](gulf-bend-plan.md) and [archive screen](gulf-bend-archive.md).
+Set CLALL to the external [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+clall.txt file. Python 3.9+ standard library, no manual scoring. Run in order
+for checksum verification, sensitivity and independent recount.
+
+```sh
+python3 -I experiments/gulf_bend.py "$CLALL"
+python3 -I experiments/gulf_bend.py "$CLALL" --keep-time
+python3 -I experiments/gulf_bend_check.py "$CLALL"
+python3 -I experiments/gulf_bend.py "$CLALL" --clip-cues
+python3 -I experiments/gulf_bend_edges.py "$CLALL"
+```
+
+Expect 11,787 supported offsets, 5,937 adjusted positives (also when keeping
+the terminal timestamp), and 42 positive versus 51 negative near tag-on.
+The original clipped run gives 11,785 supported offsets. The post hoc
+subsecond check gives 36,187 intervals and 33.434 s with both signs positive.

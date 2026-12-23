@@ -25,3 +25,5 @@ does not replace the full robustness test. [#1712](https://github.com/DenisSerge
 forecast departure from prior course on other dates. Here both
 displacements in the target follow the cue. A change to a steady
 new speed alone gives zero future bend.
+
+2026-12-23 before any score, the finite check stopped parsing on the last A mark (NA depth). Exclude that row under the finite rule. Check keeping its time separately since A uses counts only.
