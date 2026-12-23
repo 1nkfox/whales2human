@@ -1,4 +1,4 @@
-# [NEW] · In the Gulf of Maine, too, whales heard within hours share a click pace
+# T-2022 · In the Gulf of Maine, too, whales heard within hours share a click pace
 
 At the entrance to the Gulf of Maine we heard sperm whales for three years. **Whales heard together clicked at a similar pace in every year**: +0.39, +0.26 and +0.36, on a scale where 1 is always the same pace and 0 no relation. Each year was a planned test, and each held. The rule had been fixed on recorders 1,000 km and more to the south.
 
