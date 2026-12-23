@@ -1,6 +1,6 @@
 # T-1806 · Does coda duration create the apparent joiner deficit?
 
-@SeiOkami with Codex · 23 December 2026 · **exploratory, reused encounters** · follows [T-1806](../../theories/current/after-overlap.md) and its frozen [plan](after-overlap/plan.md). This plan uses only the already-scored S19A dialogue view and tests one rival: a whale still producing clicks is temporarily unavailable to start another coda, so the start-based risk clock may overstate the joiner's chance to call next.
+@SeiOkami with Codex · 23 December 2026 · **exploratory, reused encounters** · follows [T-1806](../../theories/current/after-overlap.md) and its frozen [plan](plan.md). This plan uses only the already-scored S19A dialogue view and tests one rival: a whale still producing clicks is temporarily unavailable to start another coda, so the start-based risk clock may overstate the joiner's chance to call next.
 
 ## Question and predictions
 
