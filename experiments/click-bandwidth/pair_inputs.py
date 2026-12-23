@@ -41,7 +41,9 @@ def hashes():
     return {name: digest for digest, name in (line.split() for line in lines)}
 
 
-def check_metadata(recording, filename):
+def check_metadata(recording, filename, channels=CHANNELS, start=None, seconds=SECONDS):
+    if start is None:
+        start = FILES[filename]
     group = recording["recorders/Rec-C"]
     stamp = datetime.strptime(filename[:20], "%Y-%m-%d--%H-%M-%S")
     if (recording.attrs["sample_rate_hz"] != RATE
@@ -50,7 +52,7 @@ def check_metadata(recording, filename):
             or group.attrs["array_depth_m"] != 19.4):
         raise ValueError(f"Unexpected array or time in {filename}")
     serials = set()
-    for key in CHANNELS:
+    for key in channels:
         channel = group["channels"][key]
         attrs = channel.attrs
         serials.add(attrs["hydrophone_serial_number"])
@@ -59,9 +61,9 @@ def check_metadata(recording, filename):
                 raise ValueError(f"Channel {field} mismatch in {filename}")
         if (attrs["sample_rate"] != RATE or attrs["sample_period"] != 10_000_000
                 or attrs["sample_period_unit"] != "ps" or attrs["signal_unit"] != "Pa"
-                or channel.chunks != (RATE,) or len(channel) < (FILES[filename] + SECONDS) * RATE):
+                or channel.chunks != (RATE,) or len(channel) < (start + seconds) * RATE):
             raise ValueError(f"Unexpected channel format in {filename}")
-    if len(serials) != 2:
+    if len(serials) != len(channels):
         raise ValueError(f"Duplicate hydrophone in {filename}")
 
 

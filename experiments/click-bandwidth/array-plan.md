@@ -112,3 +112,43 @@ Top/A matches and through step 3. Never substitute either diagnostic
 for the primary. Report paired wins and losses, date omissions,
 first misses and direct-product recounts. No training or causal claim.
 We cannot identify species, individual or recipient from this test.
+
+## Implementation notes before the wildlife run · 23 December
+
+For the early screen compare to the absolute peak in ±35 samples around
+each channel's main match. Exclude if the earlier pulse has less than
+800 samples before it or 2,900 samples through the end of its piece
+(require index + 2,900 strictly before the end). For a single, use the
+main peak itself as the first pulse and no second-pulse screen. Compute
+the echo curves at 3–15 kHz. Give an underpowered copy a score of −1,
+round predicted delays to the nearest integer with ties to even and
+apply thresholds before printing six decimal places. Use the same
+shifted A in the entire matching pipeline, holding Top, B and C fixed.
+Compare shifted counts to real counts at each stage. Confirm every
+primary pair and the first passing single per date visually by plotting
+the four aligned traces including the later path. Keep all decisions.
+
+### Separate calibration
+
+This instrument check is exploratory. I inspected the transmitted
+spectrum and several matched-filter peaks when choosing its settings.
+Use the first entry of the January file's emissions group. It has
+the shortest initial range to Rec-C in that file. Compare the archived
+speaker voltage to each pressure channel in the same 21 UTC seconds.
+Bandpass both at 3–22 kHz using the original fourth-order filter.
+Take the stronger broadband segment, seconds [6, 10), in 16 consecutive
+250 ms windows. At each delay 40–65 ms inclusive compute the cosine
+between the source window and equally long receiver window. Pick local
+maxima of absolute cosine ≥0.15, separated by ≥60 samples, using
+SciPy `find_peaks`. Read the first two in time order. Check a control
+with the receiver advanced by 137 ms. Recount all peak products directly.
+
+Use the first 1 Hz positions in each window. For horizontal separation
+r, receiver depth h and source depth z, divide hypot(r, h − z) and
+hypot(r, h + z) by 1,450 m/s to predict the direct and surface times.
+Require the first time within 4 ms (allowance for positioning, sound
+speed and electronics), spread across sensors ≤36 samples, and second
+minus first within 0.30 ms of the predicted difference on all four.
+This shallow, known transmitter checks separate arrivals and timing.
+It cannot validate the direction rule for a deep animal. No calibration
+outcome or window enters the wildlife denominator.
