@@ -2,7 +2,7 @@
 
 [Result](../../theories/current/orca-side.md) · [Plan](plan.md) · [Saved output](results/)
 
-Python 3.11 or newer with NumPy and SciPy, Matplotlib for the figure. Inputs: the 25 files `oo*prh50.mat` of [S1850K](../../SOURCES.md#s1850k-killer-whale-tags), 2.1 GB, checksums in [inputs.md5](inputs.md5). The first two commands run once per file and fill a folder `DIR` of about 60 MB. The others take a minute or two each.
+Python 3.11 or newer with NumPy and SciPy, Matplotlib for the figure. Inputs: the 25 files `oo*prh50.mat` of [S1850K](../../SOURCES.md#s1850k-killer-whale-tags), 2.1 GB, checksums in [inputs.sha256](inputs.sha256) and [inputs.md5](inputs.md5). The first two commands run once per file and fill a folder `DIR` of about 60 MB. The others take a minute or two each.
 
 ```sh
 E=experiments/orca-side

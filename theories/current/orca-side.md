@@ -8,7 +8,7 @@
 
 ## Why ask
 
-Is a side a matter of all whales, or does each kind have its own? Blue whales roll left in full turns ([Friedlaender and colleagues 2017](https://doi.org/10.1016/j.cub.2017.10.023)), Risso's dolphins spin right ([Visser and colleagues 2021](https://doi.org/10.1098/rsos.202320)). For killer whales we found no report from tags.
+Is a side a matter of all whales, or does each kind have its own? Blue whales roll left in full turns ([Friedlaender and colleagues 2017](https://doi.org/10.1016/j.cub.2017.10.023)), Risso's dolphins spin right ([Visser and colleagues 2021](https://doi.org/10.1098/rsos.202320)). For killer whales we found no report from tags. At the surface, residents were seen to lunge to the right in 75% of cases when foraging, and showed no side when breaching ([Karenina and colleagues 2016](https://doi.org/10.1007/s10071-015-0899-4), of which we read the abstract only). The Northern Residents here lean the same way.
 
 The data are new to this project: 25 tags on killer whales that eat salmon, northeast Pacific, 2009 to 2014, 99 hours, made and shared by Tennessen, Holt, Wright and colleagues.
 
@@ -61,12 +61,13 @@ Looked at after the score and after the review (`population.py`). The two popula
 | The same without 10_264m | 60%, 3 tags | 37% | .07 |
 | Full turns | 86%, 3 tags | 58%, 8 tags | .13 |
 | Second program, beyond 135 degrees | 70%, 4 tags | 41%, 11 tags | .02 |
+| The same without 10_264m | 64%, 3 tags | 41% | .10 |
 
-By themselves the northern whales go by the right: 38% by the left, exact p = .048, and .02 beyond 90 degrees.
+By themselves the northern whales go by the right: 38% by the left, exact p = .048, and .02 beyond 90 degrees. The second program does not confirm this: 41% on 11 tags, p = .14.
 
 **A shore or a current on one hand** would tie the side to the heading. In the southern whales it is not tied (p = .71). In the northern ones it is a little (p = .04), but the most one-sided of them, 09_237d and 10_256a, go right on every heading (`shore.py`).
 
-**The dull rival: two teams, two ways of making the files.** The heading in the southern files is corrected for the declination of the compass, in the northern ones not. So they passed through different hands. If one team had left and right the other way round in both sensors, the dip of the field would not show it. Two things speak against that. The same instruments, by their numbers in the table, were used on both populations. And two of the southern whales swim along an axis of 138 degrees by the compass, about 155 true. That is the way Haro Strait runs, their home. In a mirrored file it would be the other diagonal. **10_264m does swim along the other diagonal** (45 degrees), has an odd zero, and its field is off on the back. So we do not trust it, and the table gives the numbers without it.
+**The dull rival: two teams, two ways of making the files.** The heading in the southern files is corrected for the declination of the compass, in the northern ones not. So they passed through different hands. If one team had left and right the other way round in both sensors, the dip of the field would not show it. Two things speak against that. The same instruments, by their numbers in the table, were used on both populations. And two of the southern whales swim along an axis of 138 degrees by the compass, about 155 true. That is the way Haro Strait runs, their home. In a mirrored file it would be the other diagonal. But one of the two, 10_261m, has no scored roll. So this vouches for one of the four scored southern tags, 14_263m. **10_264m does swim along the other diagonal** (45 degrees), has an odd zero, and its field is off on the back. So we do not trust it, and the table gives the numbers without it.
 
 ## Trying to break it
 
@@ -81,7 +82,7 @@ By themselves the northern whales go by the right: 38% by the left, exact p = .0
 - **A side of the kind and a side of the animal may be two things.** Sperm whales off Dominica have the first and not the second. In killer whales neither is shown for sure.
 - Killer whales share prey and hunt in company. A whale that always works on one side of the others, or along one shore, would look one-sided for a day without being so by nature.
 
-**If the populations do differ,** it could be a habit handed down, as their calls are. It could also be the place: a shore on one side, or fish that flee one way.
+**If the populations do differ,** it could be a habit handed down, as their calls are. It could also be the place. The two were tagged at opposite ends of Vancouver Island ([Tennessen and colleagues 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10183210/)), so population and place cannot be told apart here.
 
 **Next decisive tests.** Southern Residents tagged by others, frozen now: more than half of the rolls by the left in most tags, one-sided p < .05 by sign flips over whales. And killer whales tagged twice on different days, with names. Frozen: two tags of one whale differ less than tags of two whales, one-sided p < .05 by shuffling names, with at least 8 whales. If not, the side belongs to the day.
 
