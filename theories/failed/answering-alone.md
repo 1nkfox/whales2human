@@ -87,7 +87,7 @@ T-865's reading that part of the link needs no hearing is therefore supported he
 
 ## Checks
 
-- **A second program**, written by a separate agent of the same model from the plan alone, without our code or output ([check](../../experiments/answer-or-together/check.txt)). It finds the same tags, stretches and counts (116, 181 and 192). It works out chance by moving the codas step by step and gets 48.3 for the middle row, because it does not wrap a window round the ends of a stretch. Its ratio is 2.40. Its own planted whales give 1.05 (0.80 to 1.34), none of 1,000 as high. Without 2 March 2015: 2.76 against 1.06 (0.71 to 1.48), none as high. It did not repeat the placebo part.
+- **A second program**, written by a separate agent of the same model from the plan alone, without our code or output ([check](../../experiments/answer-or-together/check.txt)). It finds the same tags, stretches and counts (116, 181 and 192). It works out chance by moving the codas step by step and gets 48.3 for the middle row, because it does not wrap a window round the ends of a stretch. Its ratio is 2.40. Its own planted whales give 1.05 (0.80 to 1.34), none of 1,000 as high. Without 2 March 2015: 2.76 against 1.06 (0.71 to 1.48), none as high. It did not repeat the placebo part, the missed first clicks or the other shortest times, so those rest on one program.
 - **Order of work.** Plan and program were pushed in `1f1b7e1da` before the only planned run. The checks marked as chosen after the score came later.
 
 ## Next test
