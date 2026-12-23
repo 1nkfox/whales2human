@@ -234,29 +234,42 @@ on both tags. The row pairs were 2688/2758 → 2689/2759 and
 | 1 ms sensitivity | 2687/2757 → 2688/2758 (1 April) | 0.842 ms | 1.483 ms | 0.858 ms |
 | Both, known day | 3553/3647 → 3554/3648 and 3554/3648 → 3555/3649 | 1.450 ms | 0.242 ms | 0.050 ms |
 
-On 31 March, five of seven readings on sw090a (S19A line 2147)
-were in the half band relative to sw090b (line 2435). Clicks 2 and 3
-already agreed. The even-click readings on sw090a were 3.275, 1.658
-and 1.517 ms, against 3.225, 3.333 and 3.333 ms on sw090b. Doubling
-all three changed their absolute errors to 3.325, 0.017 and 0.300 ms.
-The first error drives the mean of 1.214 ms, even though the
-whole-coda adjustment removes the one-tag change in even-click
-medians. This comparison tests whole-coda doubling. The mixed
-readings leave a per-click half-interval explanation open.
+On 31 March, three of seven readings on sw090a (S19A line 2147)
+were in the 0.44–0.56 half band relative to sw090b (line 2435).
+The ratios in click order were 0.568, 1.016, 0.995, 0.498, 0.477,
+0.455 and 0.422. Clicks 4–6 fell in the band, clicks 1 and 7 fell
+just outside it, and clicks 2 and 3 already agreed. The odd-click
+median ratio of 0.523 met the planned half-candidate rule, with a
+near-unity median ratio of 1.015 in the next coda.
+
+The even-click readings on sw090a were 3.275, 1.658 and 1.517 ms,
+against 3.225, 3.333 and 3.333 ms on sw090b. Doubling all three
+changed their absolute errors to 3.325, 0.017 and 0.300 ms, with the
+first error driving the mean of 1.214 ms. The same-coda additive
+offset gave the lowest held-even error (0.661 ms) and left a
+0.217 ms change in the even-click medians on sw090a, above the
+0.20 ms threshold. Doubling brought that change below the threshold
+to 0.117 ms. The mixed readings leave a per-click half-interval
+explanation open.
 
 On 29 April, doubling reduced the error to 0.242 ms and left the
 even-click change in place. The additive fit removed the change and
 gave 0.050 ms error. Both transitions share the same corrected coda.
 An offset fitted on odd clicks of the same coda can also absorb a
 genuine half reading if the IPI is approximately constant within that
-coda. Test an additive model fitted on other codas before comparing
-its ability to predict receiver errors on new codas. The stricter match increased the
-cohort to 190 transitions because fewer rhythm matches competed for
-unique partners. It replaced the sole primary case with a different
-date, where neither adjustment removed the change. Omitting the sole
-scored date empties each comparison, and the disjoint check leaves each
-primary count unchanged. An independent recount rebuilt both cohorts
-and matched every scored row and error.
+coda. In an exploratory follow-up on the 31 March tag pair at 2 ms,
+@abarsegov excluded both codas in the transition and estimated a median
+offset of +0.008 ms from 171 other matched codas. This reduced the
+held-even error from 1.181 to 1.178 ms, compared with 0.661 ms for the
+same-coda fit. [Follow-up comment](https://github.com/DenisSergeevitch/whales2human/pull/1717#issuecomment-7980647079).
+
+The stricter match increased the cohort to 190 transitions because
+fewer rhythm matches competed for unique partners. It replaced the
+sole primary case with a different date, where neither adjustment
+removed the change. Omitting the sole scored date empties each
+comparison, and the disjoint check leaves each primary count unchanged.
+An independent recount rebuilt both cohorts and matched every scored
+row and error.
 
 **Method record, 22 December 2026.** Scored the frozen rules after the
 draft opened. Printed the row locators for the planned 1 ms sensitivity
