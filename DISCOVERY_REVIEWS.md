@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2075](https://github.com/DenisSergeevitch/whales2human/pull/2075) · @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. The sw061b pooled level estimate varies by 1.062 dB under one imposed −4.25 ms channel offset; this one-date sensitivity audit cannot establish actual clock drift or physical clipping, nor transfer to a whale group.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -105,6 +103,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1742](https://github.com/DenisSergeevitch/whales2human/pull/1742). No discovery changed and the progress bar is unchanged. [A clan's calls near strangers](theories/current/near-strangers.md) are not more typical of the clan. A difference in manner the other way passed its limit but is not shown among calls of one type.*
 
 *2026-12-22 · @Nafarion · [#1748](https://github.com/DenisSergeevitch/whales2human/pull/1748). No discovery changed. [Pace after pauses](theories/current/pace-reset.md) failed the fixed-reset forecast. Matched triples were exploratory.*
+
+*Reviewed 2026-12-23 in [#2075](https://github.com/DenisSergeevitch/whales2human/pull/2075) · @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. The sw061b pooled level estimate varies by 1.062 dB under one imposed −4.25 ms channel offset; this one-date sensitivity audit cannot establish actual clock drift or physical clipping, nor transfer to a whale group.*
 
 2026-12-23 · @weals-theater · [#1884](https://github.com/DenisSergeevitch/whales2human/pull/1884) · No discovery changed. [The earlier click alone matched the separation in nine pairs, the later alone in none](theories/current/pulse-direction.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
