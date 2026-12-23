@@ -1,4 +1,4 @@
-# [NEW] · Off California, too, whales heard together click at a similar pace
+# T-1979 · Off California, too, whales heard together click at a similar pace
 
 **Sperm whales heard together off California click at a similar pace.** On a scale where 1 means always the same pace and 0 as different as whales of other encounters, they score **+0.53** (0.32 to 0.74). All three rules of a [plan frozen before the test](../experiments/pacific-pace/plan.md) were met on recordings kept aside.
 
@@ -24,7 +24,7 @@ NOAA's drifting buoys PASCAL 2016 and CCES 2018 carry two hydrophones, one above
 
 PASCAL alone gives +0.50 (0.15 to 0.91), CCES +0.55 (0.35 to 0.75). Two whales heard together typically differ by 18% in pace, whales of other encounters by 24%. The likeness is real but loose.
 
-[Whales of the western Atlantic](https://github.com/abarsegov/whales2human/blob/claude/adeon-click-pace/discoveries/shared-pace.md) had shown a common pace before, +0.49. There the number of whales in the recording explains none of it. The two results may have different causes.
+[Whales of the western Atlantic](https://github.com/DenisSergeevitch/whales2human/pull/1978) had shown a common pace before, +0.49. There the number of whales in the recording explains none of it. The two results may have different causes.
 
 ## What it rests on
 
