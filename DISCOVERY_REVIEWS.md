@@ -1818,6 +1818,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1071](https://github.com/DenisSergeevitch/whales2human/pull/1071). No discovery changed. [T-1071](theories/current/slower-retries.md) lacked enough matched repeats to assess slowing after an unfilled gap.*
 
+*Reviewed 2026-12-23 in [#2149](https://github.com/DenisSergeevitch/whales2human/pull/2149). No discovery changed. [T-2149](theories/current/id-externalpanel.md) This tests repeatability across devices. The caller remains unknown.*
+
 *Reviewed 2026-12-22 in [#1668](https://github.com/DenisSergeevitch/whales2human/pull/1668). No discovery changed. [T-1668](theories/current/id-driftvoice.md) Supplied return times and stereo paths do not identify individual animals.*
 
 *Reviewed 2026-12-22 in [#1544](https://github.com/DenisSergeevitch/whales2human/pull/1544). No discovery changed. [T-1544](theories/current/id-cepstrum.md) After excluding shared audio, 76.67% trailed rhythm alone at 77.22%.*

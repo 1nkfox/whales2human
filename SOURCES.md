@@ -1101,6 +1101,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @alitsvin · [#1069](https://github.com/DenisSergeevitch/whales2human/pull/1069) | [T-1069](theories/failed/late-surprise.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment). Compare endpoint deviations with onset history and call shape 1.5 s after a nonwearer starts, conditional on a marked wearer return within the next six seconds. |
 | 2026-12-22 | @alitsvin · [#1465](https://github.com/DenisSergeevitch/whales2human/pull/1465) | [T-1465](theories/current/id-overlap.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings). Match final clicks on overlapping annotated trains across 27 launch files. |
 | 2026-12-22 | @alitsvin · [#1071](https://github.com/DenisSergeevitch/whales2human/pull/1071) | [T-1071](theories/current/slower-retries.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment). Match same-type wearer repeats on initial timing, opportunity length and prior activity within recordings. |
+| 2026-12-23 | @alitsvin · [#2149](https://github.com/DenisSergeevitch/whales2human/pull/2149) | [T-2149](theories/current/id-externalpanel.md) | New source from Jankauskaite et al. [S2149H](#s2149h-hydromoth-paired-deployments). Align disjoint calibration segments and compare pulse profiles on held segments of three 48/192 kHz pairs. |
 | 2026-12-22 | @alitsvin · [#1668](https://github.com/DenisSergeevitch/whales2human/pull/1668) | [T-1668](theories/current/id-driftvoice.md) | Reuse NOAA SWFSC [S279A](#s279a-california-current-audio), Rankin et al. [S285A](#s285a-adrift-markers) and Simonis et al. [S279R](#s279r-california-current-field-methods). Reuse #443 stereo paths on 58 files. |
 | 2026-12-22 | @alitsvin · [#1544](https://github.com/DenisSergeevitch/whales2human/pull/1544) | [T-1544](theories/current/id-cepstrum.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Compare two adult labels within 1+1+3. Conditional rejection adds Assayag et al. [S19A](#s19a-retagged-deployment) and S07 sw061b via #914. |
 | 2026-12-22 | @alitsvin · [#1411](https://github.com/DenisSergeevitch/whales2human/pull/1411) | [T-1411](theories/current/id-block.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Does the delay profile help with training restricted to earlier dates? |
@@ -8161,3 +8162,21 @@ Abstracts read, results cited, no data used.
 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
 - [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes of all 25 files, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-side/inputs.sha256) and [inputs.md5](experiments/orca-side/inputs.md5).
+
+## S2149H HydroMoth paired deployments
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+Use Supplementary_table.xlsx and the species annotations to locate
+three simultaneous 48/192 kHz deployment pairs. From
+Physeter_macrocephalus.zip use the six complete WAV members beginning
+at 09:26 and 09:55 UTC on May 12, 2024 (B_D09/10, B_D11/12) and
+12:56 UTC on June 13, 2024 (B_D15/16). No annotation excerpts used
+as additional observations. Downsample, filter and compare transient
+timing and autocorrelation across devices. The two May windows share
+a date. No assumption of verified synchronization or individual identity.
+Only derived statistics and code distributed.
