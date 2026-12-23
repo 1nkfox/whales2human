@@ -18,18 +18,18 @@ On the pre-registered primary sample (`ALL_4_10_CLEAN`: `79` dates, `237` groups
 
 | Subset | Dates | Groups | Calls | Gaps | `NLL(M_ms)` | `NLL(M_pct)` | `NLL(M_fit)` | `delta_nll` (`pct - ms`) [95% CI] | Equal-date `delta_nll` (dates `> 0`) | LODO `beta_fit` | Median RMS / MAD | Uneven `pos_beta` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
-| **`ALL_4_10_CLEAN`** (primary) | 79 | 237 | 3,426 | 11,013 | 4.66126 | 4.89679 | 4.53932 | **`+0.23553 [+0.12650, +0.37810]`** | `+0.30668` (`63/79`) | `+0.3894` | `19.33 / 14.55 ms` | `+0.6515` |
-| **`NC_5_10_CLEAN`** (`T-1843` range) | 31 | 68 | 606 | 2,553 | 4.74957 | 4.69162 | 4.64387 | **`-0.05795 [-0.13464, +0.02274]`** | `-0.03272` (`12/31`) | `+0.6019` | `19.57 / 16.81 ms` | `+1.0006` |
-| `ALL_4_10_WITH_CONTAM` | 81 | 252 | 3,696 | 11,886 | 4.75684 | 4.93483 | 4.62135 | `+0.17799 [+0.08203, +0.31182]` | `+0.24594` (`57/81`) | `+0.4255` | `21.48 / 15.51 ms` | `+0.6537` |
-| `BAL_CLEAN` (Balearic) | 43 | 104 | 1,936 | 6,214 | 4.70240 | 4.82651 | 4.66341 | `+0.12411 [+0.07423, +0.17673]` | `+0.10426` (`33/43`) | `+0.2570` | `21.67 / 16.33 ms` | `+0.6455` |
-| `HEL_CLEAN` (Hellenic) | 38 | 133 | 1,490 | 4,799 | 4.60208 | 4.74754 | 4.43288 | `+0.14546 [+0.02149, +0.32942]` | `+0.20075` (`22/38`) | `+0.4423` | `17.63 / 13.64 ms` | `+0.6566` |
-| `EVEN_CLEAN` (`ratio < 1.3`) | 12 | 17 | 119 | 412 | 4.30464 | 4.62860 | 4.30613 | `+0.32396 [-0.06603, +1.07118]` | `+0.29302` (`5/12`) | `+0.1694` | `18.17 / 12.67 ms` | — |
-| `UNEVEN_CLEAN` (`ratio >= 1.3`) | 78 | 220 | 3,307 | 10,601 | 4.67542 | 4.90968 | 4.55290 | `+0.23426 [+0.12887, +0.38475]` | `+0.30134` (`61/78`) | `+0.3907` | `19.35 / 14.62 ms` | `+0.6515` |
+| **`ALL_4_10_CLEAN`** (primary) | 79 | 237 | 3,426 | 11,383 | 4.48739 | 4.72292 | 4.41128 | **`+0.23553 [+0.12650, +0.37810]`** | `+0.30668` (`63/79`) | `+0.3894` | `19.33 / 14.55 ms` | `+0.6515` |
+| **`NC_5_10_CLEAN`** (`T-1843` range) | 31 | 68 | 606 | 2,923 | 4.60464 | 4.54670 | 4.48702 | **`-0.05795 [-0.13464, +0.02274]`** | `-0.03272` (`12/31`) | `+0.6019` | `19.57 / 16.81 ms` | `+1.0006` |
+| `ALL_4_10_WITH_CONTAM` | 81 | 252 | 3,696 | 12,442 | 4.62739 | 4.80538 | 4.53609 | `+0.17799 [+0.08203, +0.31182]` | `+0.24594` (`57/81`) | `+0.4255` | `21.48 / 15.51 ms` | `+0.6537` |
+| `BAL_CLEAN` (Balearic) | 43 | 104 | 1,936 | 5,924 | 4.56233 | 4.68643 | 4.54843 | `+0.12411 [+0.07423, +0.17673]` | `+0.10426` (`33/43`) | `+0.2570` | `21.67 / 16.33 ms` | `+0.6455` |
+| `HEL_CLEAN` (Hellenic) | 38 | 133 | 1,490 | 5,459 | 4.39258 | 4.53803 | 4.25929 | `+0.14546 [+0.02149, +0.32942]` | `+0.20075` (`22/38`) | `+0.4423` | `17.63 / 13.64 ms` | `+0.6566` |
+| `EVEN_CLEAN` (`ratio < 1.3`) | 12 | 17 | 119 | 391 | 4.78687 | 5.11082 | 5.15930 | `+0.32396 [-0.06603, +1.07118]` | `+0.29302` (`5/12`) | `+0.1694` | `18.17 / 12.67 ms` | — |
+| `UNEVEN_CLEAN` (`ratio >= 1.3`) | 78 | 220 | 3,307 | 10,992 | 4.48108 | 4.71534 | 4.40322 | `+0.23426 [+0.12887, +0.38475]` | `+0.30134` (`61/78`) | `+0.3907` | `19.35 / 14.62 ms` | `+0.6515` |
 
 ## Limits & Interpretation
 
 - **Row hygiene (`ALL_4_10_CLEAN`):** `5,291` total rows → `4,375` eligible calls (`412` dropped for `codacontam != clean`, `412` outside `4–10` clicks, `91` within-`(date, loc, nclicks)` `<= 2 ms` duplicates, `1` short/bad gap) → `3,426` calls in `237` groups of `>= 5` calls (`949` calls in smaller groups).
-- **Fitted power law beats both extremes everywhere:** `NLL(M_fit)` beats both `M_ms` and `M_pct` on `ALL_4_10_CLEAN` (`4.539` vs `4.661` / `4.897`, `beta = 0.39`) and `NC_5_10_CLEAN` (`4.644` vs `4.750` / `4.692`, `beta = 0.60`), and within-group uneven `pos_beta` is strongly positive (`+0.65` overall, `+1.00` on `5–10` clicks), showing that scatter grows with gap length at an intermediate exponent (~0.4–0.6) rather than following a pure constant-ms floor.
+- **Fitted power law beats both extremes:** `NLL(M_fit)` beats both `M_ms` and `M_pct` on `ALL_4_10_CLEAN` (`4.41128` vs `4.48739` / `4.72292`, `beta = 0.3894`) and `NC_5_10_CLEAN` (`4.48702` vs `4.60464` / `4.54670`, `beta = 0.6019`), and within-group uneven `pos_beta` is strongly positive (`+0.65` overall, `+1.00` on `5–10` clicks), showing that scatter grows with gap length at an intermediate exponent (~0.4–0.6) rather than following a pure constant-ms floor.
 - **As-marked catalogue scatter only:** Like `T-1427` and `T-1843`, this cannot separate biological timing noise from annotation/marking error without sub-millisecond audio re-marking.
 - **Next step:** Separate biological timing variance from click-marking error on raw Mediterranean or multi-sensor audio, and test why 4-click `3+1` codas show lower `beta_fit` (`0.39`) than 5–10 click codas (`0.60`).
 
