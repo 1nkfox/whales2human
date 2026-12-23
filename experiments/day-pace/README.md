@@ -21,6 +21,7 @@ python3 -I $E/confirm.py clall.txt ListOfTagsUsed.txt --score                   
 python3 -I $E/confirm_after.py clall.txt ListOfTagsUsed.txt                      # confirm-after.txt, the shared depth, not planned
 python3 -I $E/next_minutes.py clall.txt ListOfTagsUsed.txt                       # next-minutes.txt, after a comment, not planned
 python3 -I $E/clock_shift.py clall.txt ListOfTagsUsed.txt                        # clock-shift.txt, the same
+python3 -I $E/same_or_next.py clall.txt ListOfTagsUsed.txt                       # same-or-next.txt, after #2097, not planned
 ```
 
 Expect r +0.37, p .0298 from the vote and +0.23, p .16 with the depth of each hunt held. Each run takes ten seconds to a minute.
