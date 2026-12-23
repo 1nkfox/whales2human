@@ -2,6 +2,35 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Mirror-rhythm reply
+
+[T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
+[plan frozen before scoring](mirror-rhythm-plan.md). Save the pinned
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV outside the
+checkout. No packages or manual selections are needed.
+
+```sh
+python3 -I experiments/mirror_rhythm.py --self-test
+python3 -I experiments/mirror_rhythm.py \
+  --dominica "$D/S01/sperm-whale-dialogues.csv" \
+  --retagged "$D/S19A/retag.csv" --details
+python3 -I experiments/mirror_rhythm.py \
+  --dominica "$D/S01/sperm-whale-dialogues.csv" \
+  --retagged "$D/S19A/retag.csv" --strict-history
+```
+
+Expect 201 S01 exchanges and equal-date history/forward/reversed/decoy errors
+`.00100931 / .00308400 / .05965055 / .05598093`, combined mirror contrast
+`−.03962580`. S19A has two eligible exchanges under that lookup, one slightly
+positive and one negative, with mean `−.00134411`, below the frozen transfer
+floor. The published lookup skipped an overlapping immediate predecessor in
+132/201 S01 cases. Literal plan rule 3 leaves 71, with H/F/R/D
+`.00080428 / .00376792 / .05924258 / .05686951`, combined `−.03876200`, and no
+S19A cases. `--gate` prints eligibility without scoring outcomes. `--details`
+prints every source row and decoy set.
+
+
 ## Dive floor
 
 [T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).
@@ -730,6 +759,12 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1756 · Occasions of calls](topic-words/README.md)
 
 [T-1767 · A late click before a pause](late-click/README.md)
+
+[T-1762 · Rhythms of three oceans](rhythm-universals/README.md)
+
+[T-1794 · Calls broken off and started again](slips/README.md)
+
+[T-1796 · Bits a second in nine clans](bit-rate/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
@@ -33884,6 +33919,19 @@ both give reversed grid (0 or 1), A cue row, B and C boundary rows
 straight projection, base, update and gain. The checker gives base
 and update. No manual decisions. Keep cases local.
 
+## T-1787 Similar hunting depths
+
+[Open question](../theories/current/prey-profiles.md) · [Local plan](prey_overlap/PLAN.md) ·
+[Downloads, commands and expected output](prey_overlap/README.md).
+Use the pinned T-1636 inputs. Compare marked and unmarked depth profiles,
+then [cross intact stretches](prey_overlap/SWAP.md). Expect 31 eligible
+2019 overlaps, scores .12726 versus .10223, and insufficient matched
+support for targeting. The separate reader checks all 241 and 171 approaches.
+
+## T-1803 · Pair 241: depth versus timing
+
+[Replay and inputs](pair241/README.md) · [retired forecast](../theories/failed/pair241-timing.md). Rebuild 18 deep overlaps, compare marked minutes within depth bands and check 641 next-minute forecasts in both directions.
+
 ## T-1636 Near or short
 
 [Three outcomes on the T-629 approaches](../theories/failed/layer-landing.md) ·
@@ -42419,6 +42467,10 @@ python3 -I -B experiments/third_contour_trade.py
 ```
 
 Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
+
+## Click attraction transfer
+
+[T-1792](../theories/current/click-avoidance.md#may-2018-transfer-of-the-attraction-lead) · [Frozen plan](click-attraction-plan.md) · [Scores and inputs](click-attraction-results.md) · [Scorer](click_attraction.py). Python 3.11+ and xlrd; pinned S01, S19A and S04 sources stay outside Git. Run `--gate`, then `--details`. Expected: 14 May near opportunities, fixed M0/M1 squared error 394.420208/394.914899, exact coda-sign-flip attraction p .64136, and post-hoc clipped local-pace M0/M1 439.899347/440.418473; inconclusive.
 
 ## Evidence for a split opening
 
