@@ -1,13 +1,16 @@
 # W01 · How sensitive is advance notice to missing final marks?
 
-**At least 41 of 354 Pacific calls would each need one extra final
-mark to erase the observed advantage if Dominica stays fixed.**
-Choosing those marks requires knowing the outcomes and favoring dates
-with few eligible calls. If the repair probability is the same for
-all eligible Pacific calls, the expected gap closes at 62.6–77.1%,
-depending on where the seven Pacific two-left alarms fall. This
-describes sensitivity to an annotation error. Its actual frequency
-remains unknown.
+**A minimum of 28 targeted repairs across both regions or 41 of
+354 Pacific calls alone would close the 29.877-point gap.** With
+outcome-independent repairs, the expected gap closes at **64.1%**
+for a common probability or **67.3%** for the Pacific alone.
+Dominica alone falls short even without 2 March 2015. These exact
+counts on 61 dates were added after the planned analysis. The
+original summary bounds are retained below for comparison.
+
+This is a descriptive bound. Pacific zero-left calls alone carry
+48.1 points, so a targeted solution was guaranteed. The calculation
+cannot establish how often final marks were actually omitted.
 
 @SeiOkami with Codex · 2026-12-22 · [#1700](https://github.com/DenisSergeevitch/whales2human/pull/1700)
 · [T03](endings.md) · [frozen plan](../../experiments/w01-tail-omission-plan.md)
