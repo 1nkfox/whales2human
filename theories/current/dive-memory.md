@@ -3,6 +3,8 @@
 **On 43 dates with one tagged whale each, neighbouring dives were alike in depth and in the silence before them, more than the same dives in random order** (p = .0002 for both).
 For the length of the hunt this was not shown (p = .052).
 
+A pressure-based exploratory comparison from 13 reused S06 date codes also found adjacent depth similarity against shuffled dive order (+.056 vs −.198, p .0044), but the score reversed after removing a linear trend (−.338, p .979). This does not separate short-term carryover from slow within-deployment change ([T-1376 pressure audit](../failed/s06-depth-carryover.md), [#2074](https://github.com/DenisSergeevitch/whales2human/pull/2074)).
+
 **Why it matters here.** A listener test asks what a whale would have done without the other whale. Several take the answer from the whale's own other dives in any order.
 [T-1229](companion-stop.md) and [T-1328](silence-or-schedule.md) shuffle the **lengths** of hunts, where we found no clear problem. Our [T-1357](https://github.com/DenisSergeevitch/whales2human/pull/1357) also shuffles **pauses**, which are not quite free. A test on depth would be affected most.
 **The damage we could measure is small:** a false alarm rate of 7 to 8% instead of 5%.

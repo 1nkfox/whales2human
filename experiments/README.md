@@ -39887,6 +39887,17 @@ margin. None keeps A on stretch 33. With A there expect 20.008312 →
 18.663899 m. The extra direct-path check on 30–31 separates those
 53 into groups of 12 and 41. See the checks for all assumptions.
 
+## T-1376 · Pressure-defined adjacent-dive depth
+
+[T-1376 pressure comparison](../theories/failed/s06-depth-carryover.md) · [Frozen plan](s06-depth-carryover-plan.md). The exploratory S06 v2 comparison uses only `p` and `fs` from the 22 files named and pinned in [inputs.sha256](inputs.sha256). Put those exact files in `$D/S06`. Python 3.11+, NumPy and SciPy are required.
+
+```sh
+python3 -I experiments/s06_depth_carryover.py "$D/S06" --details
+python3 -I experiments/s06_depth_carryover_check.py "$D/S06" --details
+```
+
+Expect 13 date codes, 19 eligible deployments and 120 scored dives. Date-equal lag-one score +0.05623365 against a shuffled mean −0.19751940 (21/4,999, p .0044); linear detrending reverses it (−0.33778134, p .9788). The second program independently reconstructs episode boundaries. No raw pressure rows or traces are included.
+
 ## Dive memory
 
 [Result](../theories/current/dive-memory.md) · [Plan](dive-memory/plan.md) · [Expected output](dive-memory/output.txt).
