@@ -210,13 +210,13 @@ def write_outputs(result, counts, digest, support, outdir):
     with (outdir / "date_scores.csv").open("w", encoding="utf-8", newline="") as f:
         fields = ("date", "cells", "n_scored", "n_excluded", "types_mean",
                   "date_accuracy", "unit_accuracy", "difference")
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         for row in result["date_results"]:
             w.writerow({k: (f"{row[k]:.12g}" if isinstance(row[k], float) else row[k]) for k in fields})
     with (outdir / "unit_scores.csv").open("w", encoding="utf-8", newline="") as f:
         fields = ("unit", "cells", "n_scored", "date_accuracy", "unit_accuracy", "difference")
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         for row in result["unit_results"]:
             w.writerow({k: (f"{row[k]:.12g}" if isinstance(row[k], float) else row[k]) for k in fields})
@@ -231,7 +231,7 @@ def write_outputs(result, counts, digest, support, outdir):
                "candidate_count_histogram": result["candidate_count_histogram"],
                "unsupported_test_labels_by_type": result["excluded_by_type"],
                "leave_one_unit_out": result["loo"]}
-    (outdir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (outdir / "summary.json").write_bytes((json.dumps(summary, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     return summary
 
 
