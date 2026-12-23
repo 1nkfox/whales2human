@@ -1312,6 +1312,17 @@ Keep detailed outputs outside the public tree.
 
 The [separate extensions](galapagos-ocean/extensions/) preserve those 103 dates, add 19 Galápagos and 134 other Pacific region-days and link Dominica dialogues to shipping labels, nearby calls and tag movement. See [coverage](galapagos-ocean/extensions/pacific/coverage.csv) and [deployment summaries](galapagos-ocean/extensions/dominica/deployments.csv). The [noise-only rebuild](galapagos-ocean/extensions/README.md#reproduce) works without downloading tag traces.
 
+## T-1890 · Could both opening pairs of a marked coda be surface reflections?
+
+[Result and input versions](../theories/failed/mirror-window.md) · [Plan](mirror-window/plan.md) · [Analysis](mirror-window/run.py) · [Check](mirror-window/check.py)
+
+Both gaps fit in 25 openings versus 18.47 expected after rotating depths. With equal group weights the excess was 1.18 percentage points, below the required two. Use the external paths in the report.
+
+```sh
+python3 -IB experiments/mirror-window/run.py "$D"
+python3 -IB experiments/mirror-window/check.py "$D"
+```
+
 ## Search clicks and movement
 
 [T-687](../theories/failed/search-effort.md) · [Plan, input versions and replay](search-effort/README.md). Adding the other tag’s change in click pace increased mean squared error on both clocks (.180180 to .180244 originally, .179993 to .180071 after correction). [Replay both fits, rotations and 1,308 separate April forecasts without Mendeley](search-effort/README.md#replay-without-mendeley).

@@ -112,6 +112,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599). No discovery changed and the progress bar is unchanged. 3,077 Pacific calls on 55 days were restored to [the last-gap test](theories/current/last-gap.md). Its answers are the same.*
 
+2026-12-23 · @weals-theater · [#1890](https://github.com/DenisSergeevitch/whales2human/pull/1890) · No discovery changed. [Two surface paths fit 25 of 1,225 openings, short of the planned excess](theories/failed/mirror-window.md). The prediction failed on reused data.
+
 *Reviewed 2026-12-22 in [#1605](https://github.com/DenisSergeevitch/whales2human/pull/1605). No discovery changed and the progress bar is unchanged. [Common calls](theories/failed/worn-words.md) are not shown to be shorter than rare ones of the same type.*
 
 *Reviewed 2026-12-22 in [#1607](https://github.com/DenisSergeevitch/whales2human/pull/1607). No discovery changed and the progress bar is unchanged. [The last call of an exchange](theories/failed/last-word.md) is not slower and not of another type than other late calls.*
