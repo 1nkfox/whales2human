@@ -107,7 +107,7 @@ def load_s19a(path: Path) -> list[tuple[str, str, str, float, tuple, float]]:
     ]
 
 
-def check_corpus(rows: list[tuple[str, str, str, float, tuple, float]], same_kind: bool = False) -> tuple[int, float, float, float, float]:
+def check_corpus(rows: list[tuple[str, str, str, float, tuple, float]], same_kind: bool = False) -> tuple[int, float, float, float, float, float, float]:
     by_k: dict[tuple, list[float]] = defaultdict(list)
     for item in rows:
         by_k[item[4]].append(item[5])
@@ -120,7 +120,7 @@ def check_corpus(rows: list[tuple[str, str, str, float, tuple, float]], same_kin
         by_ep[item[1]].append(i)
         by_day[item[0]].append(i)
 
-    day_recs: dict[str, list[tuple[float, float, float]]] = defaultdict(list)
+    day_recs: dict[str, list[tuple[float, float, float, float]]] = defaultdict(list)
     elig_neighbors: list[tuple[str, int, list[int], list[int]]] = []
     for ep, idxs in by_ep.items():
         day = rows[idxs[0]][0]
@@ -138,13 +138,19 @@ def check_corpus(rows: list[tuple[str, str, str, float, tuple, float]], same_kin
             dm = sum(abs(vi - vals[j]) for j in m_idx) / len(m_idx)
             de = sum(abs(vi - vals[j]) for j in e_idx) / len(e_idx)
             dd = sum(abs(vi - v) for v in other_ep) / len(other_ep)
-            day_recs[day].append((dm, de, dd))
+            do = sum(abs(vi - v) for v in other_day) / len(other_day)
+            day_recs[day].append((dm, de, dd, do))
             elig_neighbors.append((day, i, m_idx, e_idx))
 
     days = sorted(day_recs)
     nd = len(days)
-    step_mom = sum(sum(x[1] - x[0] for x in day_recs[d]) / len(day_recs[d]) for d in days) / nd
-    step_ep = sum(sum(x[2] - x[1] for x in day_recs[d]) / len(day_recs[d]) for d in days) / nd
+    d_mom = sum(sum(x[0] for x in day_recs[d]) / len(day_recs[d]) for d in days) / nd
+    d_ep = sum(sum(x[1] for x in day_recs[d]) / len(day_recs[d]) for d in days) / nd
+    d_day = sum(sum(x[2] for x in day_recs[d]) / len(day_recs[d]) for d in days) / nd
+    d_oth = sum(sum(x[3] for x in day_recs[d]) / len(day_recs[d]) for d in days) / nd
+    step_mom = d_ep - d_mom
+    step_ep = d_day - d_ep
+    share = step_mom / (d_oth - d_mom)
     lodo_min = min(
         sum(sum(x[1] - x[0] for x in day_recs[d]) / len(day_recs[d]) for d in days if d != drop) / (nd - 1)
         for drop in days
@@ -172,7 +178,7 @@ def check_corpus(rows: list[tuple[str, str, str, float, tuple, float]], same_kin
             dc[day] += 1
         if abs(sum(ds[d] / dc[d] for d in days) / nd) >= abs(step_mom) - 1e-12:
             ge += 1
-    return len(elig_neighbors), step_mom, step_ep, lodo_min, (ge + 1) / 200.0
+    return len(elig_neighbors), step_mom, step_ep, d_oth, share, lodo_min, (ge + 1) / 200.0
 
 
 def main() -> None:
@@ -183,19 +189,21 @@ def main() -> None:
     assert len(s01) == 3774, len(s01)
     assert len(s19a) == 3189, len(s19a)
 
-    n1, sm1, se1, lodo1, p1 = check_corpus(s01, same_kind=False)
-    assert n1 == 2124 and abs(sm1 - 0.04781) < 1e-4 and abs(se1 - 0.12857) < 1e-4 and lodo1 > 0.035 and p1 <= 0.01
-    n1s, sm1s, se1s, lodo1s, p1s = check_corpus(s01, same_kind=True)
-    assert n1s == 1125 and abs(sm1s - 0.06285) < 1e-4 and lodo1s > 0.045 and p1s <= 0.01
+    n1, sm1, se1, do1, sh1, lodo1, p1 = check_corpus(s01, same_kind=False)
+    assert n1 == 2124 and abs(sm1 - 0.04781) < 1e-4 and abs(se1 - 0.12857) < 1e-4
+    assert abs(do1 - 0.54271) < 1e-4 and abs(sh1 - 0.203) < 2e-3 and lodo1 > 0.035 and p1 <= 0.01
+    n1s, sm1s, _, do1s, sh1s, lodo1s, p1s = check_corpus(s01, same_kind=True)
+    assert n1s == 1125 and abs(sm1s - 0.06285) < 1e-4 and abs(do1s - 0.59910) < 1e-4 and abs(sh1s - 0.167) < 2e-3 and lodo1s > 0.045 and p1s <= 0.01
 
-    n2, sm2, se2, lodo2, p2 = check_corpus(s19a, same_kind=False)
-    assert n2 == 1799 and abs(sm2 - 0.06869) < 1e-4 and abs(se2 - 0.12017) < 1e-4 and lodo2 > 0.030 and p2 <= 0.01
-    n2s, sm2s, _, lodo2s, p2s = check_corpus(s19a, same_kind=True)
-    assert n2s == 860 and abs(sm2s - 0.07364) < 1e-4 and lodo2s > 0.035 and p2s <= 0.01
+    n2, sm2, se2, do2, sh2, lodo2, p2 = check_corpus(s19a, same_kind=False)
+    assert n2 == 1799 and abs(sm2 - 0.06869) < 1e-4 and abs(se2 - 0.12017) < 1e-4
+    assert abs(do2 - 0.49907) < 1e-4 and abs(sh2 - 0.311) < 2e-3 and lodo2 > 0.030 and p2 <= 0.01
+    n2s, sm2s, _, do2s, sh2s, lodo2s, p2s = check_corpus(s19a, same_kind=True)
+    assert n2s == 860 and abs(sm2s - 0.07364) < 1e-4 and abs(do2s - 0.55180) < 1e-4 and abs(sh2s - 0.215) < 2e-3 and lodo2s > 0.035 and p2s <= 0.01
 
     print(
-        f"CHECK PASS: S01 kind_centered step_moment={sm1:+.5f} (p_indep={p1:.3f}, LODO_min={lodo1:+.5f}), "
-        f"same_kind={sm1s:+.5f}; S19A kind_centered={sm2:+.5f} (p_indep={p2:.3f}), same_kind={sm2s:+.5f}."
+        f"CHECK PASS: S01 kind_centered step_moment={sm1:+.5f} (other_day={do1:.5f}, share={sh1:.3f}, p_indep={p1:.3f}, LODO_min={lodo1:+.5f}), "
+        f"same_kind={sm1s:+.5f}; S19A kind_centered={sm2:+.5f} (other_day={do2:.5f}, share={sh2:.3f}, p_indep={p2:.3f}), same_kind={sm2s:+.5f}."
     )
 
 
