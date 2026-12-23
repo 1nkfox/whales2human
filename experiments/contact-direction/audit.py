@@ -222,7 +222,7 @@ paths = {}
 for j in range(1,6):
     raw = np.loadtxt(D / "S185B" / f"autec{j}.txt")
     paths[j] = {int(t):complex(x,y) for t,x,y,_ in raw}
-courses = []
+courses, bounded = [], []
 for j, v in paths.items():
     for t in range(0, max(v)+1,10):
         if not {t-20,t-10,t,t+10}.issubset(v):
@@ -238,7 +238,14 @@ for j, v in paths.items():
         bearing = np.angle((paths[i][t]-v[t])/b)
         if abs(math.sin(bearing)) < .25:
             continue
-        away = int(r-abs(paths[i][t-10]-v[t-10])>=5)
+        increase = r-abs(paths[i][t-10]-v[t-10])
+        away = int(increase>=5)
+        # Independent check of the illustrative 2 m error bound.
+        # Each displacement has at most 4 m error. Each range change has 8 m.
+        if r>=54 and min(abs(a),abs(b))>=9 and (increase < -3 or increase >= 13):
+            margin = min(abs(bearing), math.pi-abs(bearing))-math.asin(.25)
+            if margin>=math.asin(4/abs(b))+math.asin(4/r):
+                bounded.append(away)
         actual = math.degrees(np.angle(c/b))
         base = max(-22.5,min(22.5,math.degrees(np.angle(b/a))/2))
         delta = math.copysign(5.,bearing)*away
@@ -251,6 +258,9 @@ assert max(abs(z.mean(0)[1:4]-[track[k] for k in ("straight","history","geometry
 assert abs(z[z[:,0]==1,4].mean()-report("stress.json")["bahamas"]["steer"])<1e-8
 print("Track windows",len(z),"separating",int(z[:,0].sum()),"all geometry means agree")
 
+bench = report("stress.json")["bahamas"]
+assert (len(bounded), sum(bounded)) == (bench["guard_all"], bench["guard_separating"])
+print("With 2 m per point",len(bounded),"remain,",sum(bounded),"separating")
 for name in ("season","heading"):
     readings = defaultdict(dict)
     for r in read_csv(DATA/(name+"-windows.csv")):
@@ -279,4 +289,6 @@ for name in ("season","heading"):
     assert max(abs(back-[published[k]["mean"] for k in ["shared","later"]]))<1e-8
     direct = np.mean([.25*x/(x+2*y) for _,x,y in counts.values() if x+y])
     assert abs(direct-published["artifact"]["mean"])<1e-8
+    assert len(signed)==published["shared"]["dates"]
+    assert sum(map(len,signed.values()))==published["shared"]["n"]
     print(name,len(signed),"dates,",sum(map(len,signed.values())),"trials, induced effect",round(direct,6))
