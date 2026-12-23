@@ -12,6 +12,11 @@ rotation null (same scheme as the scorer).
       in the outcome window.
   P4  Tags left unrotated by the null (covered time <= 120 s).
 
+Note added after a second, independent review: P1 has no time condition, so on
+sw091a/b five of its matches lie hours apart and are not copies. R5 in
+caller_own_turn_review.py adds a shared-offset condition (102 codas, not 109);
+the gains do not change.
+
     python3 -I experiments/caller_own_turn_posthoc.py --retag RETAG.csv --tags S06_DIR
 """
 import argparse

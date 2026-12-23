@@ -37782,9 +37782,15 @@ whether the wearer's own coda forecasts its own 10 s net heading change
 beyond a rival built from its own motion, posture and calling.
 [Plan](caller-own-turn-plan.md) (committed first),
 [development freeze](caller-own-turn-dev.md) (committed before the held run).
+The plan's "held" dates are the later dates of
+[Which recordings count](#which-recordings-count), already scored, plus
+2016-04-12 (sw103a, used before for other outcomes, no cue point here). So this
+is a planned sensitivity check on reused dates, not a held test (read after
+independent review; the scripts keep the name `--held`).
 It uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` and 22
 [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files, all SHA-256 pinned in
-the script. `D` holds `S01/retag.csv` and `S06/`.
+the script. `D` is a local copy of the source files listed in SOURCES.md,
+holding `S01/retag.csv` and `S06/`.
 
 ```sh
 python3 -I experiments/caller_own_turn.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dev
@@ -37806,7 +37812,22 @@ python3 -I experiments/caller_own_turn_posthoc.py --retag "$D/S01/retag.csv" --t
 ```
 
 It prints the reference rerun with 499 draws (+2.8292, p 0.134). P1 drops 109
-double-credited own codas: +3.5999, 2/4, p 0.144. P2 adds a surface-state
-rival: +1.5473, 3/4, p 0.156. P3 uses a past-only steep gate: +2.3277, 3/4,
-p 0.134. P4 lists the covered time per held tag; none is 120 s or shorter.
+own codas matched by shape across paired tags: +3.5999, 2/4, p 0.144. P2 adds a
+surface-state rival: +1.5473, 3/4, p 0.156. P3 uses a past-only steep gate:
++2.3277, 3/4, p 0.134. P4 lists the covered time per held tag; none is 120 s or
+shorter. P1 has no time condition; R5 below replaces its count.
+
+Post hoc, after a second, independent review (verdict unchanged):
+
+```sh
+python3 -I experiments/caller_own_turn_review.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+```
+
+A few seconds. Expected output: [caller-own-turn-review-output.txt](caller-own-turn-review-output.txt).
+R1: mean gain +2.829, random-label gain +1.024, level-free contrast +3.71°
+(+0.91° without 2016-04-24), rotation p 0.260. R2: the 50 points of sw115b at
+49–275 m, 50–295 s after tag-on, all descending; own codas at 67–100 m. R3:
+2016-04-24 gives 84% of the P2 drop; development cue coefficient +1.428° →
++0.997°. R4: placebo minus real +1.814, +0.695, +1.072, −0.620. R5: 102 own
+codas at a shared offset (8, 6 and 37 pairs), +3.5999, 2/4, p 0.127.
 
