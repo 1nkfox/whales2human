@@ -8055,12 +8055,6 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 
 70 of the 194 voyages from Maury's compilation record no strike of any species ([T-1834](theories/current/whalers.md)). Do not count their sightings as failed hunts.
 
-## S1850K Killer whale tags
-
-**Jennifer Beissinger Tennessen, Marla Holt and Brianna Wright** (2024), [Males miss and females forgo: auditory masking from vessel noise impairs foraging efficiency and success in killer whales, calibrated movement data and variables supporting analyses](https://doi.org/10.5281/zenodo.13308835), Zenodo, CC BY 4.0. The study: Jennifer B. Tennessen, Marla M. Holt, Brianna M. Wright, M. Bradley Hanson, Candice K. Emmons, Deborah A. Giles, Jeffrey T. Hogan, Sheila J. Thornton and Volker B. Deecke (2024), [Males miss and females forgo](https://doi.org/10.1111/gcb.17490), *Global Change Biology*.
-
-25 calibrated files `oo*prh50.mat` of tags on fish-eating killer whales of the northeast Pacific, 2009 to 2014, 99 hours, and `foraging_data.csv` with sex, population and catches but no names of whales. SHA-256 of the 25 tag files in [inputs.sha256](experiments/orca-right/inputs.sha256). [T-1869](theories/current/orca-right.md) uses depth, roll and acceleration, cut to 5 samples a second. No source rows are published. Another species, so nothing here overlaps with the sperm whale recordings. The entry is the same as in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850).
-
 ## S1869P Killer whales of 2020
 
 **Evan Sidrow, Nancy Heckman, Tess M. McRae, Beth L. Volpov, Andrew W. Trites, Sarah M. E. Fortune and Marie Auger-Méthé** (2025), [Incorporating sparse labels into hidden Markov models using weighted likelihoods improves accuracy and interpretability in biologging studies](https://doi.org/10.1371/journal.pone.0325321), *PLOS One*. Tables in [evsi8432/PHMM](https://github.com/evsi8432/PHMM) at `5e2512ff7ca29e9c84dd9ff436df850f6cca1aa8`.
@@ -8101,4 +8095,4 @@ Abstracts read, results cited, no data used.
 25 calibrated files `oo*prh50.mat` of tags on fish-eating killer whales of the northeast Pacific, 2009 to 2014, 99 hours, and `foraging_data.csv` with sex, population and catches but no names of whales. Another species, so nothing here overlaps with the sperm whale recordings. No source rows are published. The entry is the same as in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850).
 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
-
+- [T-1869](theories/current/orca-right.md) uses depth, roll and acceleration of all 25 files and the marks of catches, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-right/inputs.sha256).
