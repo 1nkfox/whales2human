@@ -11,6 +11,7 @@ python3 -I $E/check.py Supplement_data.csv             # second program
 python3 -I $E/attack.py Supplement_data.csv            # attempts to break it, two minutes
 python3 -I $E/speed.py Supplement_data.csv --real      # second plan: does the turning follow the speed
 python3 -I $E/coarse.py clall_dominica.txt S06 S06_NEW                 # the trial on Dominica, run before the plan
+python3 -I $E/coarse_tags.py clall_dominica.txt S06 S06_NEW            # after review: the same tag by tag, and with other choices
 python3 -I $E/size.py Supplement_data.csv clall_dominica.txt S06 S06_NEW    # the size of the step in both seas
 python3 -I $E/speed_check.py Supplement_data.csv       # second program for it, also --few
 ```
