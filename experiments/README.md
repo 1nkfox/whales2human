@@ -32840,6 +32840,29 @@ python -B experiments/coda_1117_check.py /path/to/S04
 
 Expect 12 and 0 losses at ratio 16, no interior or context losses, and equal-file rearming gains .393719 and .391837. Each delay table prints echo, pair and single rows with fixed then adaptive columns. The check shares the verified input reader, mark eligibility and reporting. It computes edge support by masking individual neighbors and rearming by direct sums with a running minimum. The two outputs agree for all file and date summaries.
 
+## W01 final-mark omission replay
+
+[Frozen plan](w01-tail-omission-plan.md) ·
+[Aggregate bounds and review replay](../theories/current/w01-tail-omission.md).
+
+Run from the repository root with Python 3.11+ and the original
+[S01 and S02 input CSVs](#other-recordings) outside the checkout.
+
+```sh
+python -I -B experiments/w01_tail_omission.py --details
+python -I -B experiments/w01_tail_omission_exact.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
+```
+
+The second command is a post hoc review replay. Use the pinned launch
+hashes and #223's original eligibility, duplicate screen and alarm.
+Compare the eligible and outcome counts for all 61 dates to the #223
+table and check the one-/two-left split against the F03 archive totals.
+Print the split on each date, then repeat the targeted and
+outcome-independent calculations using the recovered two-left counts.
+Expect 28 pooled targeted repairs, a 64.1% common repair threshold
+and a 67.3% Pacific-only threshold. Dominica-only targeted correction
+is unreachable with or without 2015-03-02.
+
 ## Advance warning replay
 
 [Advance-warning sensitivity of W01](../theories/failed/advance-warning.md). Python 3.11+ standard library; from the checkout root. Use the original **S01, S02 and S03** CSVs in the [launch inventory](#other-recordings) outside the checkout. The parser verifies the exact launch SHA-256. No download is performed by these scripts.

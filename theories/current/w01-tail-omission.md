@@ -124,6 +124,41 @@ deletion under constant repair probability. These are thresholds
 on expected scores. They give no confidence interval for a
 biological effect or probability that a specific sample would flip.
 
+## Review replay with exact date counts · 2026-12-23
+
+The replay reopened the pinned [S01 dialogue CSV](../../SOURCES.md#s01-dominica-dialogues)
+and [S02 Pacific CSV](../../SOURCES.md#s02-pacific-codas) with the
+[#223 loader and alarm](../../experiments/README.md#advance-warning-replay).
+The one-/two-left split was recovered for all 61 date rows. All date
+denominators and the other outcome counts agree with #223. The
+one- and two-left archive totals agree with F03.
+
+| Dominica date | One left | Two left |
+| --- | ---: | ---: |
+| 2015-03-02 | 26 | 10 |
+| 2015-03-19 | 3 | 0 |
+| 2015-03-26 | 3 | 5 |
+| 2015-03-31 | 9 | 1 |
+| 2014-04-16 | 5 | 1 |
+
+With exact counts, the minimum is **28 targeted pooled repairs** or
+**41 Pacific-only repairs**. A common outcome-independent repair
+probability of **64.1%** closes the gap in expectation. With Dominica
+held fixed, the Pacific-only probability is **67.3%**. Dominica
+alone cannot close the gap even when its busiest date, 2015-03-02,
+is omitted. In that deletion the pooled minimum is 19 and the
+Pacific-only minimum is 32. The original aggregate bounds above
+describe what was identifiable from the summaries used in the
+frozen analysis.
+
+The targeted Pacific-only scenario is guaranteed to have a solution
+under this construction. Pacific zero-left alarms carry 48.1
+percentage points of equal-date weight, more than the 29.9-point
+starting gap, and each can be changed to a one-left alarm. The
+minimum budgets and probability thresholds describe this assumed
+repair model on already scored dates. They provide no evidence
+about actual omission frequency.
+
 ## Replay and next test
 
 From the repository root with Python 3.10+ and its standard library:
@@ -144,7 +179,7 @@ and the F03 note SHA-256
 A second implementation used integer weights, enumerated feasible
 Dominica assignments and used date-level count states to verify
 scores, thresholds and the full targeted budget tradeoff on all
-65 reported panels. The 12-22 scoring followed the frozen plan.
+65 reported panels. The 12-22 scoring followed the frozen plan. The [review replay](../../experiments/README.md#w01-final-mark-omission-replay) prints the exact date counts and exact-score panels.
 
 The contrasts concern one missing post-alarm mark on dates with
 known published outcomes. The inclusive W01 comparison and the
