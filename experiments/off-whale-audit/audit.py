@@ -172,6 +172,8 @@ def place(given, root, out, names):
         if b.startswith(f"{root}/") and not Path(b).exists():
             b = str(root / "S06") if "S06" in n else str(names[n]) if n in names else \
                 str(root) if "." not in n and ("input" in a or not option and not done) else str(out / n)
+        elif b in ("S06", "S06_NEW") and not option:               # one folder, or two that share the records
+            b = str(root / ("S06_OLD" if b == "S06" and "S06_NEW" in words else b))
         elif "/" not in b and b in names and not b.startswith("S0"):
             b = str(names[b])
         done.append(option + b)

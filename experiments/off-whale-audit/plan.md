@@ -60,7 +60,7 @@ If no verdict changes, that is the result, and the table shows for which program
 
 - **The start of seven records**, 6.6 hours before the tag was on a whale. No call or click is listed there. Leaving it out would shift the clock of the record against every table. I only count the programs that open one of the seven.
 - Programs that need inputs I lack, such as sound.
-- Tables made earlier from S06, such as the behaviour labels. They stay as they are. So do the tables of S58B, which give dates and not seconds.
+- Tables made earlier from S06, such as the behaviour labels. They stay as they are. So do the tables of S58B, which give dates and not seconds, and the workbook of S81A.
 - Tag collections other than S06, which have their own release times.
 - The nine tags that moved on the whale (T-1632) and the sensor faults (#2032). Each audit makes one change at a time.
 
