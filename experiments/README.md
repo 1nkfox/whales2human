@@ -671,6 +671,10 @@ python3 -I experiments/file-tempo/run.py "$D/S782M/med.csv"
 python3 -I experiments/file-tempo/check.py "$D/S782M/med.csv"
 ```
 
+## T-1882 follow-up · Within-recording span agreement
+
+[Report and replay](../theories/failed/local-file-span.md#replay) · [Plan](local-file-span/plan.md). The pinned S782M CSV gives 199 contrasts on 47 dates and 46.53% agreement against 50%. The independent check verifies all quartets and bootstrap endpoints.
+
 ## Turns and motion
 
 The [T01 report](../theories/failed/turns-motion.md) compares one and two
