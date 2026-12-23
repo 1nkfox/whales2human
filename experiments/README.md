@@ -9373,6 +9373,10 @@ and +.001589. Each trial line reports tag, recording, S19A rows
 from anchor end to next start, observed switch, baseline and updated
 probabilities and Brier saving.
 
+## T01 · One more minute together in depth?
+
+[Plan](vertical-persistence/plan.md) · [Replay and results](../theories/failed/vertical-persistence.md#replay). A recent listing and the next minute on seven paired days. Compare the apparent protection against separation with a movement match and a backward clock.
+
 ## T-327 · Tempo and spectral change
 
 [T-327](../theories/failed/rhythm-peak-change.md) · [Plan](rhythm-peak-change/plan.md) · [Analysis](rhythm-peak-change/spectrum.py) · [Check](rhythm-peak-change/check.py)

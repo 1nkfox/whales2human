@@ -1,0 +1,189 @@
+# Did the pair already move together before a coda listing?
+
+T01 · @Nafarion with OpenAI Codex · [#2034](https://github.com/DenisSergeevitch/whales2human/pull/2034)
+· 23 December 2026 · exploratory, no reliable lead
+· [Plan with prior local scores](https://github.com/Nafarion/whales2human/blob/f58816b69f2e5997bbf95e5de85ba10584e89aa0/experiments/vertical-persistence/plan.md)
+· [Post hoc crossing check](https://github.com/Nafarion/whales2human/blob/6770d7528c632c9738ee6389712f27ee0e1863e1/experiments/vertical-persistence/plan.md)
+
+**The apparent protection against separation has no support in
+our movement matches.** When two tagged whales are within 10 m of
+each other in depth, will their depths differ by at least 30 m one
+minute later? With a recent coda listing the answer was yes **0/41**
+times, without one **37/311**. Match their prior motion on the same
+date and the numbers become **0/17 on each side**. The comparison
+now has no events to distinguish the forecasts.
+
+This was a secondary question. The original question about joint
+departure had hardly any joint departures. We kept both failures.
+Unlike [#1710](calling-together.md), sample every minute without
+waiting for a complete rest, a call or an eventual dive. Unlike
+[#2021](https://github.com/DenisSergeevitch/whales2human/pull/2021),
+compare future movement with earlier listings, on clocks calibrated
+without the social coda tables.
+
+## A directional check
+
+Take one direction per day, recorder A first alphabetically in the
+selected pair. A mark is a complete listed train of 3–41 clicks
+on A in the preceding 30 s, ending strictly before the last second.
+A missing mark is a table property. The recordings are reused.
+Coda boundaries, validity and wear are given retrospectively.
+
+| Date and tags | Seconds added to B | Splits with mark | Without | Matched pairs |
+| --- | ---: | ---: | ---: | ---: |
+| 2014-04-29 119ab | 1870.1730 | — | 12/25 | 0 |
+| 2015-03-02 061bc | 3833.8352 | 0/20 | 6/59 | 9 |
+| 2015-03-31 090ab | 1449.8021 | 0/17 | 10/192 | 7 |
+| 2015-04-01 091ab | 2000.2433 | 0/4 | 9/35 | 1 |
+
+Only three dates have both exposures. Removing any one leaves the
+direction in the other two but 12 of the 37 unmarked splits come
+from a day without a single marked opportunity. The equal-date
+contrast on days with both exposures is −13.7 percentage points.
+119/999 rotations of the marks over eligible minutes give at least
+this absolute difference. Rotations compress gaps and may break
+dive phase. Whole-day sign exchanges on the matched rates tie 8/8.
+119b and 091a may be the same animal. Dropping both dates gives
+−7.7 points before matching.
+
+The [matching rules](../../experiments/vertical-persistence/plan.md)
+balance both depths, speeds, pitches and 30 s changes with at least
+two minutes between the members of a pair. Median standardized
+distance .51. Only 17 of 41 marked and 17 of 311 unmarked minutes
+have a partner under this rule. Different pairs can still sample the
+same dive. At a pivot, changes in depth or posture might have started
+even before the mark. Matching them asks about incremental prediction
+at the pivot, not the causal effect of an earlier call.
+
+* **Look backward.** Compare the first five seconds of the previous
+  minute with the five seconds ending at the pivot. A gap of ≥30 m
+  before the listing window occurs in 1/41 marked and 34/311 unmarked
+  cases. Thus the contrast is already visible in the past. In the
+  matched set this becomes 1/17 on both sides. The backward interval
+  between means is 55 s, the forward interval 60 s.
+* **Use metres.** Predict the next gap by the current one. Absolute
+  error is 2.06 vs 8.89 m across all marked and unmarked pivots,
+  then 1.73 vs .72 m matched. With equal contribution per matched
+  date the latter difference is +.57 m. The change in error from
+  backward to forward is 1.93 m larger for marked windows on average
+  across dates, with different signs by date. This fails the proposed
+  stabilisation criterion.
+* **Move the grid.** None of the 60 integer phases has a marked
+  split (38–46 eligible marked minutes per phase). Unmarked rates
+  range from 6.3% to 12.5%. Only 21 grids have even one split in
+  the motion matches. The matched absolute error favours marked in
+  31/60 grids and the before-to-after contrast in 49/60. These
+  grids share observations. Combining eligible marked pivot seconds
+  into runs separated by >60 s gives just 7, 9 and 2 runs on 061,
+  090 and 091. None includes a split. This robustness to the clock
+  grid does not prove stability beyond earlier motion.
+
+## A counterexample on another clock
+
+Three dates have rough alignment supported by [@AndreyBobrov's
+photo audit, #2023](https://github.com/AndreyBobrov/whales2human/blob/261ee6e131bafc70d23b2c1870d742b712125542/experiments/dive-order/clocks.txt).
+Use the reported tag-time differences, 106ab +12898, 114ab +4286,
+100ab +2751 s. The underlying photos were not rechecked. This panel
+has 14/188 splits without a mark and one marked opportunity at
+the original phase. **It splits.** There is no comparable empty
+motion match. This panel cannot replicate the effect.
+
+On April 10, 2015, at 6,780 s on 100b, A minus B depth goes from
++137.68 to −1.08 to −160.04 m. A was rising at 1.21 m/s while B
+was descending at 1.38 m/s. Just extending their speeds predicts
+−156.34 m, missing by 3.70 m. The two depths cross. Proximity in
+depth for one moment need not mean travelling together.
+
+Both roles are listed on A and no qualifying listing occurs on B.
+Every integer offset perturbation from −10 to +10 s admits seven or
+eight marked pivot seconds on the full second grid, all with opposite
+speeds, a crossing and later separation. Both S01 and S19A give this
+result. That is **one** episode. B's table entry is not needed for
+the trajectory, and we cannot assign the other voice on A to B.
+The crossing check followed the discovery of the counterexample.
+The same linear extrapolation catches 24/37 unmarked splits on the
+acoustic clocks, with seven false alarms. It predicts no split
+for all 41 marked cases.
+
+## Departure and reunion
+
+Among the four acoustically aligned days, start both whales shallower than
+30 m, excluding an ongoing
+steep pitch or downward speed on either. Require both depths ≥30 m
+and both increases ≥20 m after 60 s. **0/19** marked versus **2/187**
+unmarked qualify. Calling every marked window a joint departure
+gives 19 false alarms and misses both events. Both crossing times
+are tied within 2 s. In six unmarked cases just one trajectory
+qualifies. In all 19 marked cases neither qualifies. Only 11 of
+the 19 have both roles on A (six agreeing endings), nine allow
+a same-role tempo comparison (one accelerates). No variation in
+their joint outcome to predict. Dropping the pitch and speed check
+gives 0/21 vs 6/251. In 16 original matched pairs the count is
+0 vs 1. The equal-date timing contrast was matched or exceeded in
+799/999 rotations. Auxiliary dates add 169 valid opportunities
+with no mark and no joint departure. One 114a opportunity lost
+follow-up among the combined 2,340 full-history minutes.
+
+Starting ≥30 m apart, a return to ≤10 m occurs after 0/34 marked
+versus 36/876 unmarked minutes. All 34 marked minutes are on 061.
+A one-second clock shift changes that zero to one. The three
+alternative quarter-minute grids yield 1/32, 2/34 and 1/33.
+No stable precursor to reunion or general order is identified.
+
+## Replay
+
+[Full rules, dates, caveats and amendments](../../experiments/vertical-persistence/plan.md).
+Four of 16 same-day candidate pairs pass the ordinary-click clock
+check. Only use time after the calibration prefix plus a 60 s buffer
+and a further 60 s of history. The first three clocks used two hours
+per device, 091 three hours with the [known break](next-click.md).
+We already knew which pairs aligned over the whole recording.
+Shared detections can select for hearing conditions. Wear is
+supported by the S1639B deployment reading of S06, with coverage
+and abrupt pressure jumps checked separately. No tag, clock or label
+establishes an acoustic path, horizontal range, identity or group
+composition. Independent coverage, tracked sources and more dates
+with observed transitions in **both** motion-matched conditions
+would decide the question.
+
+Shane Gero and the Dominica Sperm Whale Project collected and
+annotated the encounters. Assayag et al. [S19A](../../SOURCES.md#s19a-retagged-deployment),
+Sharma et al. with Project CETI [S01](../../SOURCES.md#s01-dominica-dialogues),
+Jacobs et al. [S06](../../SOURCES.md#s06-depth-and-posture) v2 CC BY 4.0,
+@yesetsissenov [S1639B](../../SOURCES.md#s1639b-wear-intervals-for-surface-crossings),
+Tiago A. Marques and the original tag teams [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+Use authorized copies. Separate terms for the linked tables are
+unclear. No detection records included.
+
+Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. Run from the repository
+root. Get clall.txt via Related Files in the [pinned supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+and set CLALL to its path. The helper below uses only that public
+file, the three named CSVs and the published S06 files.
+```bash
+set -eu
+D=$(mktemp -d)
+G=https://raw.githubusercontent.com
+curl -fsSL "$G/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv" -o "$D/dialogues.csv"
+curl -fsSL "$G/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv" -o "$D/roles.csv"
+curl -fsSL "$G/yesetsissenov/whales2human/e33605985a5ebffab84a531f1ef7bdd573ea38a1/experiments/behaviour-labels/deployments.csv" -o "$D/deployments.csv"
+mkdir -p "$D/S06"
+python -I experiments/frame-qc/get_inputs.py "$D/S06"
+cp "$CLALL" "$D/clall.txt"
+E=experiments/vertical-persistence
+for name in clocks landmarks score reverse crossing
+do
+  python -I "$E/$name.py" "$D" "$PWD"
+done
+```
+
+SHA-256 pins in the scripts and frame-qc/files.tsv. Check the four
+clock offsets against the table before using their fixed values.
+Score prints (events, eligible) for marked then unmarked, in order
+joint, relaxed joint, split, return. Reverse prints number of pivots,
+prior splits, subsequent splits then means of the earlier, current,
+later gaps, backward and forward absolute errors and their change.
+Check 41 / 1 / 0 against 311 / 34 / 37. A separate implementation
+rebuilt the risk sets and endpoints from source, including the single
+censored window. A separate pressure calculation recovered the signed
+crossing. Longer ordinary-click runs excluding coda neighbourhoods
+also recovered the same four usable pairs.
