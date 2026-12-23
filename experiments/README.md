@@ -44457,3 +44457,28 @@ Each takes under a minute. Expect agreement +0.699, p .0001, `they change togeth
 
 - Plan (`3cc6d386d`): [plan.md](tempo-agreement-scale/plan.md) · Score: [score.py](tempo-agreement-scale/score.py) · Independent check: [check.py](tempo-agreement-scale/check.py) · Post-hoc falsification: [posthoc_falsify.py](tempo-agreement-scale/posthoc_falsify.py) · Report: [tempo-agreement-scale.md](../theories/current/tempo-agreement-scale.md)
 - Run: `python3 -I experiments/tempo-agreement-scale/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"` and `python3 -I experiments/tempo-agreement-scale/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"`
+
+## Strangers
+
+[Result](../theories/current/strangers.md) · [Plan](strangers/plan.md) · [Expected output](strangers/output.txt).
+Needs `clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)) in `$D`. Uses `experiments/companion-stop/` and `experiments/hunt-together/`. Python 3.12.16, numpy 2.2.6.
+
+```sh
+E=experiments/strangers
+python $E/strangers.py "$D/clall.txt" --plan
+for a in 10 180; do
+  python $E/strangers.py "$D/clall.txt" $a
+  python $E/strangers.py "$D/clall.txt" $a 7
+  python $E/checks.py "$D/clall.txt" six $a
+  python $E/checks.py "$D/clall.txt" warm $a
+done
+python $E/recount.py "$D/clall.txt"
+for k in "nomemory 10" "gap 20" "gap 40" "gap 65" "gap 100" "power 25" "power 50"; do
+  python $E/checks.py "$D/clall.txt" ${=k}   # zsh; in bash write $k
+done
+python $E/replay_1351.py "$D/clall.txt"
+python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 in after-tagging/inputs.sha256
+```
+
+About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
+
