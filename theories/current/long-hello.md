@@ -1,8 +1,14 @@
 # T-1985 · Do sperm whales open a conversation with a long call?
 
-**Off Dominica yes, and it held on recordings of other years. In other seas there is no sign of it.** On tags of 2014 to 2016 the first call of an exchange has 1.3 clicks more than the calls that follow. We foretold it for 33 recordings that others had made from boats in 2022 and 2023. **It held: +0.78 clicks (95% from +0.37 to +1.21), in 13 of 17 encounters,** one-sided p = .0013 over encounters. Only the very first call is longer. The second is not, and neither is the last. We had also foretold it for the Mediterranean, another clan. **That failed:** −0.14 clicks (−0.28 to +0.01, p = .96). So it looks like a habit of one clan and no rule of the species.
+**Off Dominica often, but not on every day, and there is no sign of it in other seas.** On tags of 2014 to 2016 the first call of an exchange has 1.3 clicks more than the calls that follow. We foretold it for three other sets, and it held on one of them.
 
-2026-12-23 · held on new recordings of the same clan, failed in another clan · @boris-timofeenko · [#1985](https://github.com/DenisSergeevitch/whales2human/pull/1985) · [Plan and power](../../experiments/long-hello/plan.md) in [eb47114](https://github.com/boris-timofeenko/whales2human/commit/eb47114755e947591db62dd5b8796a9d60c562e2), after the look at Dominica and before the other sets · [second plan](../../experiments/long-hello/plan-2.md) in [e94ced3](https://github.com/boris-timofeenko/whales2human/commit/e94ced3b9b93f0181ee961927eb107714d87ff47), before the recordings of 2022 and 2023 were scored · [Output](../../experiments/long-hello/results/)
+- **Held:** 33 recordings that others made from boats off Dominica in 2022 and 2023, +0.78 clicks (+0.37 to +1.21), 13 of 17 encounters, one-sided p = .0013. But these recordings begin within seconds of their first call, so nobody knows if it opened the talk.
+- **Failed:** the same clan on 8 July 2023, the day of a birth. Here the silence before 11 exchanges is on record, and their first calls are 0.38 clicks *shorter*, longer in none of 11 (p = .99).
+- **Failed:** the Mediterranean, another clan, −0.14 clicks (p = .96).
+
+So a long opening is a habit seen on many days of this clan and no rule, not even there. The set on which it held is the one with the weakest record of openings.
+
+2026-12-23 · held on one new set of the same clan, failed on another and in another clan · @boris-timofeenko · [#1985](https://github.com/DenisSergeevitch/whales2human/pull/1985) · [Plan and power](../../experiments/long-hello/plan.md) in [eb47114](https://github.com/boris-timofeenko/whales2human/commit/eb47114755e947591db62dd5b8796a9d60c562e2), after the look at Dominica and before the other sets · [second plan](../../experiments/long-hello/plan-2.md) in [e94ced3](https://github.com/boris-timofeenko/whales2human/commit/e94ced3b9b93f0181ee961927eb107714d87ff47), before the recordings of 2022 and 2023 were scored · [Output](../../experiments/long-hello/results/)
 
 ## The test on 2022 and 2023
 
@@ -19,6 +25,18 @@ Of the first calls 25% have 7 clicks, and of the later ones 11% have 7 or more. 
 **What was not as we had asked.** The page wanted exchanges that begin after a minute of silence. These recordings all begin within 16 s of their first call, so some may start in the midst of an exchange. That would thin out the effect and not make it. Nor can we rule out that whoever cut the recordings began them at a striking call.
 
 **Trying to break it** (`later_attack.py`). Calls one click longer than the usual one left out, which [Sharma and colleagues (2024)](https://doi.org/10.1038/s41467-024-47221-8) had found at the start of sequences: +0.79, p = .001. Longer exchanges alone: +0.97. Marks close together taken as one or two clicks in other ways: +0.56 to +0.74, all p below .025. Encounters drawn wider or narrower: +0.62 to +1.09. Exchanges of fewer than 20 calls are the weakest, +0.44, p = .037. The long first calls are quick ones. In ten of the eleven with 6 clicks or more no gap is longer than 0.25 s, and usual clicks come at about 0.5 s, so they are no runs of usual clicks.
+
+## Openings with the silence on record, 8 July 2023: it fails
+
+The Haifa table of a birth ([S05](../../SOURCES.md#s05-birth-encounter)) holds 17 long recordings of one encounter. Within them talk begins again after a silence of more than a minute 11 times, so these openings are real. We foretold a longer first call ([fifth plan](../../experiments/long-hello/plan-5.md) in [20fe0b0](https://github.com/boris-timofeenko/whales2human/commit/20fe0b0c16f778a568ceeadaf95a90fd4cc278d2)).
+
+| Silence before the first call | Exchanges | First call against the others | Longer in | One-sided p |
+| --- | ---: | ---: | ---: | ---: |
+| **over 60 s, the vote** | 11 | **−0.38** | **0** | **.99** |
+| over 30 s | 20 | +0.01 | 1 | .42 |
+| over 15 s | 49 | +0.07 | 12 | .28 |
+
+One click more would have been found in 92% of made-up sets. **It cuts both ways.** It was one unusual day with many whales around a newborn. But it is the only new set in which openings can be seen, and it says no. The set of the second plan says yes and may have been cut at striking calls. On the tags of 2014 to 2016 the silence is on record as well, and there the first call is longer on 10 of 14 dates.
 
 ## Does a call grow with the silence it ends? Not shown
 
@@ -94,9 +112,9 @@ A listener could tell from a long call that a conversation begins. A long call m
 
 ## What to preserve
 
-- Test a pattern of one clan on another before giving it to the species. This one held in its own clan and did not travel.
+- Test a pattern of one clan on another before giving it to the species. And test it on another day of its own clan. This one held on one set and failed on the next.
 - The place in the exchange belongs in models of the next call.
 
 ## Credit
 
-Mediterranean: [S782M](../../SOURCES.md#s782m-mediterranean-dialects). Pacific: [S02](../../SOURCES.md#s02-pacific-codas). Dominica: [S19A](../../SOURCES.md#s19a-retagged-deployment), [S04](../../SOURCES.md#s04-may-recordings), [S62R](../../SOURCES.md#s62r-remote-codas), [S06](../../SOURCES.md#s06-depth-and-posture), with the Dominica Sperm Whale Project and Project CETI. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Mediterranean: [S782M](../../SOURCES.md#s782m-mediterranean-dialects). Pacific: [S02](../../SOURCES.md#s02-pacific-codas). Birth of 8 July 2023: [S05](../../SOURCES.md#s05-birth-encounter). Dominica: [S19A](../../SOURCES.md#s19a-retagged-deployment), [S04](../../SOURCES.md#s04-may-recordings), [S62R](../../SOURCES.md#s62r-remote-codas), [S06](../../SOURCES.md#s06-depth-and-posture), with the Dominica Sperm Whale Project and Project CETI. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
