@@ -1,0 +1,14 @@
+clicks with a gap below 0.25 s or above 4 s, share of all listed, median and range by place: Azores 4% (1 to 54), Delaware 2% (1 to 2), Dominica 44% (39 to 52), GoM 2% (1 to 4), Kaikoura 42% (33 to 42), Mediterranean 30% (21 to 63), Norway 66% (7 to 82)
+usual clicks, all tags, 44 tags: gap +0.65 (+0.28 to +0.93); time -0.19 (-0.65 to +0.30); number -1.29 (-1.83 to -0.73) -> same time
+usual clicks, all tags, place taken out, 44 tags: gap +0.48 (-0.68 to +0.99); time +0.21 (-1.02 to +1.03); number -0.58 (-1.46 to +0.53)
+usual clicks, all tags, depth taken out, 44 tags: gap +0.61 (+0.31 to +0.98); time -0.11 (-0.48 to +0.29); number -1.23 (-1.77 to -0.75)
+usual clicks, tags with under 10% of fast clicks, 20 tags: gap +1.03 (-1.34 to +1.60); time -0.66 (-1.17 to +1.01); number -1.80 (-2.72 to +2.01) -> neither
+usual clicks, without Norway, 35 tags: gap +0.38 (-0.28 to +0.85); time +0.51 (-0.28 to +0.82); number -0.48 (-1.06 to -0.09) -> neither
+usual clicks, without Norway and Kaikoura, 32 tags: gap +0.61 (-0.67 to +1.08); time +0.40 (-0.78 to +0.83); number -0.61 (-1.66 to +0.17) -> neither
+   Azores: 15 tags, 9.0 m, gap 0.57 s, hunt 35 min, 3116 usual clicks, filling 83% of the hunt
+   Delaware: 2 tags, 8.5 m, gap 0.50 s, hunt 33 min, 3368 usual clicks, filling 85% of the hunt
+   Dominica: 5 tags, 9.1 m, gap 0.48 s, hunt 38 min, 3318 usual clicks, filling 81% of the hunt
+   GoM: 5 tags, 9.1 m, gap 0.44 s, hunt 36 min, 4191 usual clicks, filling 83% of the hunt
+   Kaikoura: 3 tags, 12.0 m, gap 0.51 s, hunt 45 min, 3062 usual clicks, filling 59% of the hunt
+   Mediterranean: 5 tags, 10.1 m, gap 0.60 s, hunt 34 min, 2849 usual clicks, filling 77% of the hunt
+   Norway: 9 tags, 12.7 m, gap 0.75 s, hunt 28 min, 1496 usual clicks, filling 75% of the hunt
