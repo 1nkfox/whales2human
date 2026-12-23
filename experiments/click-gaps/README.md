@@ -41,9 +41,10 @@ The dives are missing for `sw14_119b` (9,653 to 17,300 s on its tag) and `sw15_0
 | --- | --- | --- |
 | [T-1351](../../theories/current/hunt-together.md), companions hunt in the same minutes | +.386, p .0002 | +.371, p .0002 |
 | [T-1362](../../theories/current/first-click-cue.md), second whale already gone before the first one clicks | 14 of 38 | 12 of 33 |
+| [T-1667](../../theories/current/listener-map.md), nine sounds against five moves | p .036, .55 after trimming | p .072, .15 after trimming |
 | [T-1376](../../theories/current/dive-memory.md), neighbouring pauses alike | p .0002 | p ≤ .0004 without pauses over 1, 1.5, 2 or 3 hours |
 
-T-1376 and T-1387 do not use the two tags. T-1376 has pauses of up to 14 hours, though, where dives may be missing too. **Not rerun:** [T-1328](../../theories/current/silence-or-schedule.md), whose second file we do not hold, and T-1577 and T-1667, which use `sw14_119b`.
+T-1376 and T-1387 do not use the two tags. T-1376 has pauses of up to 14 hours, though, where dives may be missing too. T-1577 uses no clicks of this table. For T-1667 the planned map no longer passes .05. Its page already took that pass back after trimming, so its conclusion stands. **Not rerun:** [T-1328](../../theories/current/silence-or-schedule.md), whose second file we do not hold.
 
 ## How sure
 
@@ -65,5 +66,7 @@ python experiments/click-gaps/silent_dives.py "$D/clall.txt" "$D/S06"
 python experiments/click-gaps/without.py experiments/hunt-together/hunt_together.py "$D/clall.txt"      # T-1351
 python experiments/click-gaps/without.py experiments/first-click-cue/first_click_cue.py "$D/clall.txt"  # T-1362
 ```
+
+For T-1667, copy `experiments/listener-map`, set `END` in its `data.py` to `{"sw15_078c": 16346, "sw14_119b": 9600}` and run `gap.py listener_map` and `gap.py trimmed` as in its [replay](../README.md#listener-map).
 
 [Output](output.txt). Credit: Tiago A. Marques and the tag teams (S429C), Jacobs et al. and the Dominica Sperm Whale Project (S06, CC BY 4.0).

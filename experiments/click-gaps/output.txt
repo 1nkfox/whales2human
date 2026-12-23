@@ -66,3 +66,8 @@ without.py experiments/first-click-cue/first_click_cue.py:
   one whale's day moved by 20 to 90 min: 15 joint starts instead of 33 (as many in 0 of 199), already gone in 17% (as often in 8 of 199)
   second whale's depth at its first click: median 213 m; delay: median 152 s
   the 21 that could have heard it first left at the earliest within 1 min 5, 1 to 3 min 7, later 9
+
+listener map with sw14_119b cut at 9600 s:
+largest of 45: began to click, 5 min / leaves the surface, |z| 3.33, needed 3.50, p of the whole map 0.0720 -> nothing shown
+as planned: largest began to click, 5 min / leaves the surface, |z| 3.33, needed 3.50, p of the whole map 0.0720
+trimmed: largest stopped clicking, 5 min / next minute: towards the caller's depth, |z| 3.01, needed 3.47, p of the whole map 0.1540
