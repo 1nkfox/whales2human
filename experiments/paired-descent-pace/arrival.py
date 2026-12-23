@@ -1,0 +1,91 @@
+"""Bound receiver order from paired marks, or find a pulse pattern in a clip.
+
+All times in seconds on local clocks. See arrival-plan.md. The functions
+neither assign a caller nor infer a direct path from arrival order.
+"""
+
+from dataclasses import dataclass
+from math import inf, isfinite
+
+import numpy as np
+
+
+@dataclass(frozen=True)
+class Timing:
+    clock: tuple[float, float]  # add to B at the first queried B mark
+    delay: tuple[float, float]  # envelope of corrected B minus A, all marks
+    first: str  # A, B, ?, or conflict
+    paths: str  # directions still possible in the relaxation
+
+
+def assess(run, earlier=(), *, clock=(-inf, inf), cap=1.0, error=0.020, ppm=50.0):
+    """Run rows (a, b, min_travel_s), strictly increasing on each clock.
+    Earlier rows (a, b) can come from any source. Pass a separately measured
+    offset interval as clock if available. An empty path set is reported as '-'.
+    """
+    run, earlier = list(run), list(earlier)
+    if not run or not all(map(isfinite, (cap, error, ppm))) or cap <= 0 or min(error, ppm) < 0:
+        raise ValueError("Need a run, positive cap and nonnegative finite errors")
+    lo, hi = clock
+    if not -inf <= lo <= hi <= inf or lo == inf or hi == -inf:
+        raise ValueError("Invalid prior bounds")
+    a0, b0, _ = run[0]
+    for a, b in earlier:
+        if not (isfinite(a) and isfinite(b) and a < a0 and b < b0):
+            raise ValueError("Calibration must precede the train on both clocks")
+        slack = cap + error + ppm * 1e-6 * (b0 - b)
+        lo, hi = max(lo, a - b - slack), min(hi, a - b + slack)
+
+    # Intersect offsets, not independently chosen delays for different pulses.
+    bounds = {"A": (lo, hi), "B": (lo, hi)}
+    low, high = inf, -inf
+    prev_a = prev_b = -inf
+    for a, b, minimum in run:
+        if not (all(map(isfinite, (a, b, minimum))) and a > prev_a and b > prev_b and minimum >= 0):
+            raise ValueError("Need ordered finite times and nonnegative path minima")
+        prev_a, prev_b = a, b
+        d = b - a
+        r = error + ppm * 1e-6 * (b - b0)
+        low, high = min(low, d + lo - r), max(high, d + hi + r)
+        for name, start, end in (("A", minimum, cap), ("B", -cap, -minimum)):
+            left, right = bounds[name]
+            bounds[name] = (max(left, start - d - r), min(right, end - d + r)) if start <= end else (inf, -inf)
+    if lo > hi:
+        return Timing((lo, hi), (inf, -inf), "conflict", "-")
+    sign = "A" if low > 0 else "B" if high < 0 else "?"
+    paths = "".join(k for k, (x, y) in bounds.items() if x <= y)
+    return Timing((lo, hi), (low, high), sign, paths or "-")
+
+
+def locate(pattern, times, clipped, tolerance=0.002):
+    """All first-pulse placements as (time, flagged), with competing peaks retained.
+
+    Supply sorted detector times and their clipping flags. Flag a placement
+    when any subsequent pulse has multiple candidates or any member clips.
+    """
+    q, t = np.asarray(pattern, float), np.asarray(times, float)
+    flags = np.asarray(clipped, bool)
+    if not (
+        isfinite(tolerance)
+        and tolerance >= 0
+        and q.ndim == t.ndim == 1
+        and len(q) >= 2
+        and flags.shape == t.shape
+        and np.isfinite(q).all()
+        and np.isfinite(t).all()
+        and np.all(np.diff(q) > 2 * tolerance)
+        and np.all(np.diff(t) > 0)
+    ):
+        raise ValueError("Check times, flags, tolerance and separation of query pulses")
+    indices = np.arange(len(t))
+    uncertain = flags.copy()
+    for delta in q[1:] - q[0]:
+        targets = t[indices] + delta
+        left = t.searchsorted(targets - tolerance)
+        right = t.searchsorted(targets + tolerance, side="right")
+        keep = right > left
+        indices = indices[keep]
+        uncertain[indices] |= (right[keep] - left[keep] > 1) | flags[left[keep]]
+        if not len(indices):
+            break
+    return [(float(t[i]), bool(uncertain[i])) for i in indices]

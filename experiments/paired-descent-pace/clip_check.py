@@ -1,0 +1,128 @@
+"""T-2126. Query the 21 May 20 S04 clips, with the T-749 detector unchanged."""
+
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+import score as s
+import two_tag_labels as detector
+from arrival import locate
+
+OFFSETS = {("a15", "b19"): 1.190, ("a16", "b21"): -18.280}
+OFFSETS.update({(b, a): -dt for (a, b), dt in OFFSETS.items()})
+
+
+def read(folder):
+    names = set()
+    for manifest in ("inputs.sha256", "may-audio.sha256", "sensor-shape.sha256"):
+        for line in (HERE.parent / manifest).read_text(encoding="utf-8").splitlines():
+            if "sw140" in line:
+                digest, rel = line.split()
+                path = folder / Path(rel).name
+                s.verify(path, digest)
+                if path.suffix == ".flac":
+                    names.add(path)
+    if len(names) != 21:
+        raise ValueError("Expected 21 pinned recordings")
+    clips, queries = {}, []
+    tally = Counter()
+    for path in sorted(names):
+        tag = path.stem[5] + path.stem.split("_")[-1]
+        info = detector.sf.info(path)
+        if info.channels != 1 or info.samplerate != 60_000:
+            raise ValueError("Expected 60 kHz mono")
+        clips[tag] = detector.clicks_of(path)
+        for row in detector.read_rows(path.with_suffix(".xls")):
+            q = np.array(row["toa"][:6])
+            if len(q) < 6:
+                tally["short"] += 1
+            elif np.min(np.diff(q)) <= 0.004:
+                tally["close"] += 1
+            else:
+                tally["used"] += 1
+                queries.append((tag, q))
+    print(
+        "clips, seconds, detections, clipped",
+        len(clips),
+        round(sum(c["dur"] for c in clips.values()), 2),
+        sum(len(c["onset"]) for c in clips.values()),
+        sum(int(c["clip"].sum()) for c in clips.values()),
+    )
+    print("worksheets", dict(tally), "source clips", len({src for src, q in queries}))
+    return clips, queries
+
+
+def placements(q, c, key, rev):
+    q = np.asarray(q)
+    if rev:
+        q = q[-1] - q[::-1]
+    return locate(q, c[key], c["clip"])
+
+
+def controls(clips, queries, key, rev):
+    stats = defaultdict(Counter)
+    by_source = defaultdict(Counter)
+    for src, q in queries:
+        for dst, c in clips.items():
+            found = placements(q, c, key, rev)
+            offset = OFFSETS.get((src, dst))
+            if src == dst:
+                label, offset, tol = "own", 0.0, 0.002
+            elif offset is not None:
+                label = "partner" if 0 <= q[0] + offset and q[-1] + offset < c["dur"] else "outside"
+                tol = 0.040
+            else:
+                label = "same-tag wrong" if src[0] == dst[0] else "other-tag wrong"
+            out = stats[label]
+            out["checks"] += 1
+            out["hits"] += bool(found)
+            out["placements"] += len(found)
+            if offset is not None:
+                close = [flag for t, flag in found if abs(t - (q[0] + offset)) <= tol]
+                out["correct"] += bool(close)
+                out["wrong locations"] += len(found) - len(close)
+                out["clean unique"] += len(found) == 1 and close == [False]
+                if label != "outside":
+                    by_source[src][label] += bool(close)
+                    by_source[src][label + " n"] += 1
+    for label, count in sorted(stats.items()):
+        print("  ", label, dict(count))
+    if not rev:
+        print("  by query clip", {k: dict(v) for k, v in by_source.items()})
+
+
+def search(clips, may, key, rev):
+    stat = Counter()
+    for pair in may:
+        choices = []
+        for side, q in zip("ab", pair):
+            found = [
+                (name, t, flag)
+                for name, c in clips.items()
+                if name[0] == side
+                for t, flag in placements(q, c, key, rev)
+            ]
+            stat[side + " hits"] += bool(found)
+            stat[side + " locations"] += len(found)
+            stat[side + " flagged"] += sum(flag for name, t, flag in found)
+            stat[side + " multiple"] += len(found) > 1
+            if len(found) == 1 and not found[0][2]:
+                choices.append(found[0])
+        if len(choices) == 2:
+            (a, t, _), (b, u, _) = choices
+            if (a, b) in OFFSETS and abs(u - t - OFFSETS[a, b]) <= 0.040:
+                stat["both"] += 1
+    print("  May candidate starts", len(may), dict(stat))
+
+
+def check_audio(folder, may):
+    clips, queries = read(folder)
+    for key in ("onset", "peak"):
+        for rev in [False, True]:
+            print(key, "reversed" if rev else "forward")
+            search(clips, may, key, rev)
+            controls(clips, queries, key, rev)
