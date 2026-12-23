@@ -20,6 +20,10 @@ For each of the 76 overlap components and each condition, take the median of tha
 
 This isolates finite-window truncation and padding after the already-filtered waveform is fixed. It does not estimate how refiltering a physically cut file changes filter transients or generalize beyond these clips. The most informative counterexample is a large, distance-dependent drift under either padding rule despite a stable full-context estimate.
 
+### Dated clarification before scoring · 2026-12-23
+
+A component sign reversal means its perturbed contrast and full-context contrast are both nonzero and have opposite signs. A zero contrast in either condition is not a reversal. The 0.02 NCC threshold applies to the median of the 76 absolute component changes in a condition. These definitions only make the already-frozen summaries explicit; no outcomes were read.
+
 ## Replay after Draft authorization
 
 The implementation and independent checker will be separate and use the pinned inputs above. Planned commands from this checkout:
