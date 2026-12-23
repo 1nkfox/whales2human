@@ -15,3 +15,16 @@ Committed on 2026-12-23 while the clicks of five recorders were being searched a
 **Prediction.** The first yes, the second no.
 
 **Limits known now.** Weather moves over the Gulf and changes what every recorder hears, which can make stations alike without any whale being alike. The planted runs show how small a common part would be missed.
+
+## Outcome, 23 December 2026, 15:21 UTC
+
+Scored once, [output](gulf-wide.txt). **Both predictions held.** 1,505 new whales.
+
+| Likeness of pace, 95% | |
+| --- | --- |
+| One recording, two whales for certain | +0.41 (+0.21 to +0.63), 452 pairs |
+| Same station, within 12 hours | +0.26 (+0.16 to +0.40) |
+| Another station, 85 km away or more, within 12 hours | +0.03 (-0.03 to +0.10), 17,500 pairs |
+| **One recording less another station** | **+0.38 (+0.18 to +0.58), local** |
+
+A part common to the whole Gulf that makes up 20% of the spread of pace would have been found in 98% of planted runs, 10% in 70%. So a common rhythm of the Gulf is small or absent.

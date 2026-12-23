@@ -22486,11 +22486,14 @@ python3 place.py
 python3 reach_figure.py
 python3 wide.py pace-stations.csv test
 python3 wide_after.py pace-stations.csv
+python3 gulf_wide.py gulf-known-pace.csv --new gulf-pace.csv
 ```
 
 The first command is the planned test. Expect for whales 3 km apart or more **+0.96 (+0.24 to +1.76)** in course and **+0.41 (+0.15 to +0.92)** in pace, near less far -0.50 and **-0.05 (-0.46 to +0.25)** ([output](moves-together/reach-test.txt), [2018-2019](moves-together/reach-development.txt), [planted](moves-together/reach-planted.txt), [checks](moves-together/reach-after.txt)). `place.py` puts whales of other days at the same places in the stead of each pair of the shared depth ([output](moves-together/place.txt)). The tables come from `hour.py` [above](#an-hour-not-a-moment).
 
-`wide.py` is the second planned test, [frozen before the score](moves-together/wide-plan.md). Expect same station +0.31 (+0.22 to +0.43), another station +0.02 (-0.07 to +0.12), difference **+0.28 (+0.18 to +0.42)** ([output](moves-together/wide-test.txt), [2018-2019](moves-together/wide-development.txt), [checks](moves-together/wide-after.txt)). `pace-stations.csv` joins the pace tables of [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978). No step needs a manual decision.
+`wide.py` is the second planned test, [frozen before the score](moves-together/wide-plan.md). Expect same station +0.31 (+0.22 to +0.43), another station +0.02 (-0.07 to +0.12), difference **+0.28 (+0.18 to +0.42)** ([output](moves-together/wide-test.txt), [2018-2019](moves-together/wide-development.txt), [checks](moves-together/wide-after.txt)). `pace-stations.csv` joins the pace tables of [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978).
+
+`gulf_wide.py` is the third planned test, [frozen before any of these whales was tracked](moves-together/gulf-wide-plan.md). Expect another station **+0.03 (-0.03 to +0.10)** and one recording less another station **+0.38 (+0.18 to +0.58)** ([output](moves-together/gulf-wide.txt), [seen before](moves-together/gulf-wide-development.txt)). The paces come from the audio with the commands of [#2022](https://github.com/DenisSergeevitch/whales2human/pull/2022): `gulf-known-pace.csv` joins its three tables, `gulf-pace.csv` is new. No step needs a manual decision.
 
 ## Study T-711 role renaming
 

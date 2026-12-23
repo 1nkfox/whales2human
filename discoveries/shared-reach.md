@@ -4,7 +4,7 @@
 
 **So what they share is not a matter of close company.** It covers at least 3 km around one recorder. That fits one big group spread out over kilometres, or water and prey that all of them meet. It does not fit whales that match only their nearest neighbour.
 
-**It does not reach the next station, 97 km away or more.** In a second frozen test whales of the same half day are alike in pace at one station (+0.31, +0.22 to +0.43) and not between two (+0.02, -0.07 to +0.12). So the season, the moon or the weather of the whole coast is not the main cause. Between 5 and 97 km we know nothing.
+**It does not reach the next station, 97 km away or more.** In a second frozen test whales of the same half day are alike in pace at one station (+0.31, +0.22 to +0.43) and not between two (+0.02, -0.07 to +0.12). So the season, the moon or the weather of the whole coast is not the main cause. **It is the same inside the Gulf of Maine**, a basin of its own: +0.03 (-0.03 to +0.10) between stations 85 km apart or more, in a third frozen test on recorders that nobody here had tracked. Between 5 and 85 km we know nothing.
 
 **A whale's clicks therefore tell about whales some kilometres away too.** Sperm whales can hear each other over such distances, so this does not rule out contact. It shows none either.
 
@@ -56,6 +56,19 @@ Only the first row was planned. The difference stands in each season and without
 
 **A weak common part of the whole coast is not excluded.** We planted one that changes every 12 hours. If it carried 30% of the spread in pace, the interval of another station would lie above 0 in 68% of runs, and at 10% in only 10%.
 
+## The same question inside one sea basin
+
+[Third plan](../experiments/moves-together/gulf-wide-plan.md), frozen in da8ddd548 before any whale in five recorders inside the Gulf of Maine was tracked. A basin with one deep entrance and strong tides is a better place for a common rhythm than an open coast. 1,505 new whales, January 2022 to April 2025, compared with each other and with 5,247 older ones.
+
+| Likeness of click pace, 95% intervals | |
+| --- | --- |
+| One recording, two whales for certain | +0.41 (+0.21 to +0.63) |
+| Same station, within 12 hours | +0.26 (+0.16 to +0.40) |
+| **Another station, 85 km away or more, within 12 hours** | **+0.03 (-0.03 to +0.10)**, 17,500 pairs |
+| **One recording less another station** | **+0.38 (+0.18 to +0.58), held** |
+
+This test is sharper than the one before. A rhythm common to the whole Gulf that carried 20% of the spread in pace would have been seen in 98% of [planted runs](../experiments/moves-together/gulf-wide.txt), and 10% in 70%. **So whales of the Gulf do not follow one clock.** Whatever makes them alike sits at the place.
+
 ## Depth, for the record
 
 Depth was left out, because it is measured together with distance. But we checked whether the [shared depth](shared-depth.md) could be an error that goes with the place. We replaced both whales of a pair by whales of other days [at the same places](../experiments/moves-together/place.txt), same range and same bearing.
@@ -71,7 +84,7 @@ The place does not explain the shared depth in two seasons. In 2019-2020 nothing
 ## What it does not show
 
 - **Other sites.** Nearly all pairs come from Blake Escarpment, 850 to 900 m deep.
-- **Where it ends.** Beyond 5 km there are few pairs and rough distances, and the next station is 97 km away. For course only the first test was made.
+- **Where it ends.** Beyond 5 km there are few pairs and rough distances, and the next stations are 85 to 97 km away. For course only the first test was made.
 - **Very close companions.** Whales less than 15 degrees apart are left out.
 - **Why.** One group and one patch of prey look the same here.
 
