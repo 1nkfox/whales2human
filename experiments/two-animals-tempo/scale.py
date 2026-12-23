@@ -4,6 +4,7 @@ Rules and constants are in plan.md, "Second question". Needs NumPy and score.py 
 
     python3 -I scale.py controls S19A.csv        # made worlds only, no real step
     python3 -I scale.py score S19A.csv S01.csv   # the real steps and the decision
+    python3 -I scale.py posthoc S19A.csv         # readings chosen after the score
 """
 
 from __future__ import annotations
@@ -290,10 +291,104 @@ def score(s19a: str, s01: str) -> None:
     report(s1, s1.z, rng, "S01 (same recordings, other table), OVERLAP", "OVERLAP")
 
 
+WORLD_SIZE = {
+    "SHORT": 0.2147,
+    "SLOW": 0.2550,
+    "LINE": 0.0047,
+    "NONE": 0.0,
+}  # from scale-controls.txt
+BIG = ("sw061", "sw078", "sw085", "sw090")  # the four dates with the most scored codas
+
+
+def readings(corpus: Corpus, arm: Arm, z: np.ndarray) -> dict[str, float]:
+    """One step read four ways: dates equal, codas equal, the four big dates, the other dates."""
+    d, n = arm.by_day(z), arm.codas * arm.counts
+    big = np.array([day in BIG for day in corpus.days]) & arm.counts
+    rest = ~big & arm.counts
+    return {
+        "dates equal": float(d[arm.counts].mean()),
+        "codas equal": float((d * n).sum() / n.sum()),
+        "four big dates": float((d * n)[big].sum() / n[big].sum()),
+        "other dates": float((d * n)[rest].sum() / n[rest].sum()),
+    }
+
+
+def posthoc(s19a: str) -> None:
+    """Chosen after the score: does the verdict depend on how dates are weighted?"""
+    rng = np.random.default_rng(SEED)
+    corpus = Corpus(read(s19a, "S19A"))
+    zt = type_z(corpus)
+    print(
+        "After the score. S19A, OVERLAP. p from 1,999 rotations, one-sided; range from 1,999 draws of whole dates."
+    )
+    for title, z in (("class of the plan", corpus.z), ("listed coda type", zt)):
+        short, long = band_arms(corpus, "OVERLAP")[:2]
+        real = {a.name: readings(corpus, a, z) for a in (short, long)}
+        ge = {a.name: dict.fromkeys(real[a.name], 0) for a in (short, long)}
+        for _ in range(DRAWS):
+            zr = corpus.rotate(rng, z)
+            for a in (short, long):
+                for k, v in readings(corpus, a, zr).items():
+                    ge[a.name][k] += v >= real[a.name][k] - 1e-12
+        days = np.nonzero(short.counts)[0]
+        ds, dl, n = short.by_day(z), long.by_day(z), short.codas
+        pick = days[rng.integers(0, len(days), (DRAWS, len(days)))]
+        ws, wl = (
+            (ds * n)[pick].sum(1) / n[pick].sum(1),
+            (dl * n)[pick].sum(1) / n[pick].sum(1),
+        )
+        ratio = dl[pick].mean(1) / ds[pick].mean(1)
+        print(f"\n   Tempo within the {title}")
+        print(
+            "      reading          codas   short step   p        long step    p        long / short"
+        )
+        big = np.array([day in BIG for day in corpus.days]) & short.counts
+        count = {
+            "dates equal": int(n[short.counts].sum()),
+            "codas equal": int(n[short.counts].sum()),
+            "four big dates": int(n[big].sum()),
+            "other dates": int(n[~big & short.counts].sum()),
+        }
+        for k in real["short"]:
+            s_, l_ = real["short"][k], real["long"][k]
+            print(
+                f"      {k:15s} {count[k]:6d}   {s_:+.4f}     {(1 + ge['short'][k]) / (DRAWS + 1):.4f}   "
+                f"{l_:+.4f}     {(1 + ge['long'][k]) / (DRAWS + 1):.4f}   {l_ / s_:5.2f}"
+            )
+        print(
+            f"      codas equal, 95% range: short [{np.quantile(ws, 0.025):+.4f}, {np.quantile(ws, 0.975):+.4f}], "
+            f"long [{np.quantile(wl, 0.025):+.4f}, {np.quantile(wl, 0.975):+.4f}]"
+        )
+        print(
+            f"      dates equal, long / short, 95% range: [{np.quantile(ratio, 0.025):.2f}, {np.quantile(ratio, 0.975):.2f}]"
+        )
+    world = worlds(corpus, rng)
+    short, long = band_arms(corpus, "OVERLAP")[:2]
+    print(
+        f"\n   The same readings in the made worlds of the plan (class of the plan, mean of {WORLDS} worlds)"
+    )
+    print("      world   reading          short step   long step   long / short")
+    for name, size in WORLD_SIZE.items():
+        total = {a.name: defaultdict(float) for a in (short, long)}
+        for _ in range(WORLDS):
+            zw = world(name, size)
+            for a in (short, long):
+                for k, v in readings(corpus, a, zw).items():
+                    total[a.name][k] += v / WORLDS
+        for k in total["short"]:
+            s_, l_ = total["short"][k], total["long"][k]
+            ratio_text = f"{l_ / s_:5.2f}" if name != "NONE" else "    -"
+            print(
+                f"      {name:6s}  {k:15s}  {s_:+.4f}      {l_:+.4f}     {ratio_text}"
+            )
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "controls":
         controls(sys.argv[2])
     elif len(sys.argv) == 4 and sys.argv[1] == "score":
         score(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) == 3 and sys.argv[1] == "posthoc":
+        posthoc(sys.argv[2])
     else:
         sys.exit(__doc__)

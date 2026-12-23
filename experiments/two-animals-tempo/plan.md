@@ -128,7 +128,7 @@ Rules the text above left open, settled while writing the program. No arm had be
 [Output](controls.txt) of `score.py controls`. It uses planted and made data only.
 
 10. **`SIZE` is a valid certificate.** Of the false pairs made by cutting a wearer's voice in two, 0.1% pass it (0.9% for all voices). The limit was 10%.
-11. **`SIZE` is weak.** Only 6 days have 10 scored codas there (236 codas, 532 near pairs). When a shared tempo of the reported size is
+11. **`SIZE` is weak.** Only 6 days have 10 scored codas there (236 codas, 532 near pairs; 506 on the six dates, see note 17). When a shared tempo of the reported size is
     planted between all voices, `ALL` passes in 80% of worlds, `OVERLAP` in 72% and `SIZE` in 14%, so the joint rule gives "labels do not explain it" in 13%.
     This is below the 50% set above. **A miss in `SIZE` will therefore be called undecided, and not evidence for split labels.**
     With no link planted, `SIZE` is at most a third of .04 with its upper end below .04 in 50% of worlds, `OVERLAP` in 71%.
@@ -240,3 +240,14 @@ so the answer describes long exchanges. Seven of ten scored codas are expected t
     the closeness reaches beyond 45 s. It does not tell a straight drift from a slow wander.
 23. **Count corrected.** The 1,501 codas named above are those of all dates. The 11 dates that count hold 1,494.
 24. **Program.** `scale.py` takes rows, arms, rotation and intervals from `score.py`. On made data it checks that the two steps add up to `D(far) − D(near)`.
+
+### Found after the second score, 23 December 2026
+
+25. **The rule gives "short range", and it is not safe.** See the [result page](../../theories/current/two-animals-tempo.md#trying-to-break-it-1). Dates count equally, so dates of 10 to 62 codas
+    outweigh the four dates that hold 1,203 of the 1,494 codas. On those four the long step is as large as the short one. [Output](scale-posthoc.txt) of `scale.py posthoc`.
+26. **The plan should have fixed codas counted equally as a second reading, and did not.** The first part printed it for every arm. Here it was added after the score.
+27. **"A coda of the arm" was not defined.** The recount read it as the scorer does: under `OVERLAP` every coda of `w` that is no echo of `i` is a partner, once the labels of `i` and `w` have
+    one pair of codas that run at the same time in that exchange.
+28. **Dates.** "The same 14 dates" are those of the table. 13 have a scored coda and 11 have at least 10. The rule of 10 codas comes from note 3.
+29. **Recount.** [scale_check.py](scale_check.py) takes rows, tempo, echoes and the overlap test from `check.py` and counts the bands in new code. It agrees with `scale.py` in every digit for
+    `OVERLAP` and `ALL`, on every date.
