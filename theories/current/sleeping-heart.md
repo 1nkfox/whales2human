@@ -1,6 +1,6 @@
 # T-1773 · The heart of a sperm whale at rest and gliding, seen in its tag
 
-**Every sleeping whale we could look at carries a beat of 11 to 16 a minute, and it behaves like a heart.** It is there in all 28 rests of seven tags that were kept apart, by a method built on an eighth tag. Each beat pushes the body by about a thousandth of g, in a shape that repeats. Two whales that sleep side by side at the same moment beat at different rates. The beat is not in the water pressure, not in the compass of the tag, and it does not run on at that rate when the whale is awake. A paper of 2026 calls the heart rate of diving sperm whales unknown. We found no earlier measurement. Once a tag has come off the whale the beat is not found (0 of 89 windows, in a band chosen afterwards, because [the planned one was blind](#the-same-tags-without-a-whale)). In silent glides up from 130 to 520 m a rhythm of 11 a minute at depth and 14 to 15 near the surface is found, which is weaker evidence. **This is indirect.** It is a push on the skin and no electrocardiogram, on eight whales, by one method on one kind of tag.
+**Every sleeping whale we could look at carries a beat of 11 to 16 a minute, and it is consistent with a heart.** It is there in all 28 rests of seven tags that were kept apart, by a method built on an eighth tag. Each beat pushes the body by about a thousandth of g, in a shape that repeats. Two whales that sleep side by side at the same moment beat at different rates. The beat is not in the water pressure, not in the compass of the tag, and it does not run on at that rate when the whale is awake. A paper of 2026 calls the heart rate of diving sperm whales unknown. We found no earlier measurement. Once a tag has come off the whale the beat is not found (0 of 89 windows, in a band chosen afterwards, because [the planned one was blind](#the-same-tags-without-a-whale)). In silent glides up from 130 to 520 m a rhythm of 11 a minute at depth and 14 to 15 near the surface is found, which is weaker evidence. **This is indirect.** It is a push on the skin and no electrocardiogram, on eight whales, by one method on one kind of tag.
 
 ![Push on the body in 40 s of a rest, and the rate of every rest by tag](../../experiments/sleeping-heart/results/heart.png)
 
@@ -14,16 +14,16 @@
 
 The method was built on sw15_078a, three rests. Then 28 rests on seven other tags were opened once.
 
-| Test | Asked | Found |
-| --- | --- | --- |
-| 1. A beat, above 99% of shuffled copies | 80% of rests | **28 of 28** |
-| 2. Rates of one tag agree better than those of different tags | p < .05 | **p = .0001** |
-| 3. The push has a fixed shape, above the best of 100 copies with random phases | 80% of rests | **24 of 28** |
-| 4a. No link with water pressure at the beat | 80% of rests | **27 of 28** |
-| 4b. Two whales asleep at the same time do not beat together | 7 of 9 common rests | **9 of 9** |
-| 5. The rate climbs through a rest, as in blue whales | p < .05 | **no**, p = .34, 11 of 27 rests |
+| Test | Asked | Found | Without 10 April 2015 |
+| --- | --- | --- | --- |
+| 1. A beat, above 99% of shuffled copies | 80% of rests | **28 of 28** | 18 of 18 |
+| 2. Rates of one tag agree better than those of different tags | p < .05 | **p = .0001** | not counted again |
+| 3. The push has a fixed shape, above the best of 100 copies with random phases | 80% of rests | **24 of 28** | **14 of 18, 78%** |
+| 4a. No link with water pressure at the beat | 80% of rests | **27 of 28** | 18 of 18 |
+| 4b. Two whales asleep at the same time do not beat together | 7 of 9 common rests | **9 of 9** | 5 of 5 |
+| 5. The rate climbs through a rest, as in blue whales | p < .05 | **no**, p = .34, 11 of 27 rests | not counted again |
 
-The plan asked for 1, 3 and 4 and one of 2 and 5 to speak of a heartbeat. That is met. The climb seen on the first tag does not hold in others.
+The plan asked for 1, 3 and 4 and one of 2 and 5 to speak of a heartbeat. On all 28 rests that is met. **But 10 April 2015 (100a and 100b, 10 of the 28) is a date that this project had [already scored](../../experiments/README.md) for other questions, and we had not marked it.** Nobody had looked for a beat in it. Without it test 3 stands at 78%, just under the frozen 80%, and the plan's condition for a heartbeat is not met on the other dates alone. @DenisSergeevitch pointed this out in review. The climb seen on the first tag does not hold in others.
 
 | Tag | Whale | Rests | Beats a minute |
 | --- | --- | ---: | --- |
