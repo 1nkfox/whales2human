@@ -23,7 +23,7 @@ from pathlib import Path
 from statistics import median
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import closing  # hashes only
+import closing  # input check only
 
 CLANS = ["REG", "PO", "PALI", "SH", "SI", "FP", "RI"]
 K = 30

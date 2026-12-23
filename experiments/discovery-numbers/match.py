@@ -1,6 +1,6 @@
 """Which numbers of the pages do the saved outputs print? Plan: plan.md.
 
-python3 experiments/discovery-numbers/match.py OUT [--missing FILE]   OUT is the folder written by run.py
+python3 experiments/discovery-numbers/match.py OUT [--missing FILE] [--printed FILE]   OUT is the folder written by run.py
 """
 import argparse
 import csv
@@ -98,11 +98,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=pathlib.Path)
     p.add_argument("--missing", type=pathlib.Path)
+    p.add_argument("--printed", type=pathlib.Path, help="also list the numbers that were found")
     a = p.parse_args()
     guide, rng = at_base("experiments/README.md"), random.Random(23)
     pages = list(dict.fromkeys(l.split("\t")[0] for l in (pathlib.Path(__file__).parent / "commands.tsv").read_text(encoding="utf8").splitlines()))
     kinds = {k: [0, 0, 0, 0, 0] for k in ("fraction", "percent", "decimal", "whole")}     # all, printed, same line, altered tried, altered found
-    rows = []
+    rows, found = [], []
     for page in pages:
         text = "\n".join(f.read_text(encoding="utf8", errors="replace") for f in sorted((a.out / page).iterdir()) if f.suffix != ".err")
         tab = tables(page, guide)
@@ -120,12 +121,17 @@ def main():
                     if x.replace(" ", "") != t.replace(" ", "").replace(" of ", "/"):
                         c[3] += 1
                         c[4] += o.has(kind, x) == "printed"
-            if r != "printed":
+            if r == "printed":
+                found.append((page, line, kind, t))
+            else:
                 rows.append((page, line, kind, t, r))
                 miss += not r
         print(f"{page}: {len(every)} scored, {miss} not found, tables {len(tab)}")
     for k, (n, y, s, t, f) in kinds.items():
         print(f"{k}: {n} scored, {y} printed, {s} in one line, altered numbers found {f}/{t} = {f / max(t, 1):.0%}")
+    if a.printed:
+        with a.printed.open("w", encoding="utf8", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows([("page", "line", "kind", "number"), *found])
     if a.missing:
         with a.missing.open("w", encoding="utf8", newline="") as f:
             csv.writer(f, lineterminator="\n").writerows([("page", "line", "kind", "number", "found"), *rows])

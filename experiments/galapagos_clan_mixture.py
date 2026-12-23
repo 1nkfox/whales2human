@@ -22,7 +22,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import closing  # hashes only
+import closing  # input check only
 
 CLANS = ["REG", "PO", "PALI", "SH", "SI", "FP", "RI"]
 K = 30  # bins 1..30

@@ -23,7 +23,7 @@ from pathlib import Path
 from statistics import mean, median
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import closing  # published opening rule + hash (unchanged)
+import closing  # published opening rule and input check
 
 QUALIFY = {"PALI", "SH", "RI"}  # >=15 matched on >=4 dates in #46
 

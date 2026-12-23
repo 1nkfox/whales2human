@@ -2,6 +2,7 @@
 
 python3 experiments/discovery-numbers/starts.py INPUTS OUT          run, then compare
 python3 experiments/discovery-numbers/starts.py INPUTS OUT --read   compare outputs that are there already
+--only N,N,... runs these commands again and compares all
 The last Balearic command needs the lock that run.py writes: give OUT the same folder as run.py, or run command 60 first.
 """
 import os
@@ -20,7 +21,7 @@ for n, line in enumerate((here / "commands.tsv").read_text(encoding="utf8").spli
     page, command = line.split("\t")
     words = command.split()
     source = (here.parent / words[0]).read_text(encoding="utf8")
-    if DRAWS.search(source) and not words[0].endswith("_check.py") and "--train-only" not in words and "--med" not in words and n <= 61:
+    if DRAWS.search(source) and "--med" not in words:                      # S28M could not be downloaded
         jobs.append((n, page, words))
 
 
@@ -36,11 +37,13 @@ def run(job):
         print("EXIT", n, k, r.stderr.decode("utf8", "replace")[-200:])
 
 
+only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else []
 if "--read" not in sys.argv:
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(run, [(j, k) for k in range(6) for j in jobs]))
+        list(pool.map(run, [(j, k) for k in range(6) for j in jobs if not only or str(j[0]) in only]))
 NUM = r"[-+]?\d*\.?\d+"
-changed = 0
+LIMITS = 0, .01, .025, .05, 1                               # sides that a verdict may hang on
+changed = crossed = 0
 for n, page, words in jobs:
     texts = [(out / "starts" / f"{n:02}_{k}.txt").read_text(encoding="utf8").splitlines() for k in range(6)]
     moved = [lines for lines in zip(*texts) if len(set(lines)) > 1]
@@ -49,5 +52,7 @@ for n, page, words in jobs:
     print(f"## {n} {page}, {words[0]}: {len(texts[0])} lines, {len(moved)} with a number that moves, {len(new_words)} with other words")
     for lines in moved:
         columns = list(zip(*(re.findall(NUM, x) for x in lines)))
-        print("  ", re.sub(r"\s+", " ", re.sub(NUM, "#", lines[0])).strip()[:90], "|", ", ".join(f"{c[0]} ({min(c, key=float)} to {max(c, key=float)})" for c in columns if len(set(c)) > 1))
-print(f"commands {len(jobs)}, lines whose words change: {changed}")
+        cross = [f"{c[0]} crosses {x}" for c in columns for x in LIMITS if len({float(v) > x for v in c}) > 1]
+        crossed += bool(cross)
+        print("  ", re.sub(r"\s+", " ", re.sub(NUM, "#", lines[0])).strip()[:90], "|", "; ".join(cross).upper(), ", ".join(f"{c[0]} ({min(c, key=float)} to {max(c, key=float)})" for c in columns if len(set(c)) > 1))
+print(f"commands {len(jobs)}, lines whose words change: {changed}, lines with a number on both sides of {LIMITS}: {crossed}")

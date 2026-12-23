@@ -48,3 +48,11 @@ The same number twice on a page counts once.
 P3 is the reason for the audit. If it fails, the pages are better than mine were, and that is worth knowing.
 
 A difference is reported on the page concerned only after a second look at the author's plan and pull request, since a missing choice can explain it.
+
+## Note after review, 23 December 2026
+
+Nothing above was changed. The plan left these things out:
+
+- **Known before.** #2157 had already corrected .204 and .333 on `fourth-click-tail-opening`. P3 could therefore not fail for my pages.
+- **Rules settled while writing the programs.** Fractions whose two parts only share a line of output were read by hand (74). Numbers from 1800 to 2099 without a comma were taken for years. "Same" for a random draw means no further apart than two random starts. The 69 commands are listed in `commands.tsv`, eight of them added while reading.
+- **Step 5** was first run for 22 of the 33 programs that draw at random and could run. The other 11 were added after review, with a comparison against the limits 0, .01, .025, .05 and 1.
