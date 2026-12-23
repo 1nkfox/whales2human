@@ -44537,7 +44537,7 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 
 ## Buzz dispersion and depth
 
-[Plan](buzz-depth-band-plan.md) · [Result](../theories/failed/buzz-depth-band.md)
+T-1995 · [#1995](https://github.com/DenisSergeevitch/whales2human/pull/1995) · [Plan](buzz-depth-band-plan.md) · [Result](../theories/failed/buzz-depth-band.md)
 · [S601Z](../SOURCES.md#s601z-dominica-movement). Tested with Python
 3.14.8 and NumPy 2.5.4. Use an empty external directory for DATA.
 From the repository root with these dependencies installed, set DATA

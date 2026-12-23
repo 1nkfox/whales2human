@@ -1,6 +1,6 @@
 # Uneven early clicks made a worse forecast of leaving a depth band
 
-2026-12-23 · @apodgaiko with Codex · PR TBD ·
+2026-12-23 · @apodgaiko with Codex · [#1995](https://github.com/DenisSergeevitch/whales2human/pull/1995) ·
 [Plan](../../experiments/buzz-depth-band-plan.md) at
 `743885a73e44c102952ef6d01b61c530d0fd59ad` ·
 [Replay](../../experiments/README.md#buzz-dispersion-and-depth)

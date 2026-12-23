@@ -1,6 +1,6 @@
 # Will uneven early buzz gaps predict leaving a depth band?
 
-2026-12-23 · @apodgaiko with Codex · PR TBD · Stage 3 caller
+2026-12-23 · @apodgaiko with Codex · [#1995](https://github.com/DenisSergeevitch/whales2human/pull/1995) · Stage 3 caller
 
 An uneven approach to prey may precede a vertical chase. At click 21,
 raise the chance of a 10 m excursion within 30 s if the first 20
