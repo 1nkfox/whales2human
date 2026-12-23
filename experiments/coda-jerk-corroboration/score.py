@@ -10,9 +10,13 @@ from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import random
 from statistics import mean
+
+for variable in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
+    os.environ[variable] = "1"
 
 import numpy as np
 from scipy.io import loadmat
@@ -429,13 +433,27 @@ def report(records, failures, control, files):
             checks.append({"kind": kind, "stride": stride, "phase": phase, **tally,
                            "required": kind not in ("quiet", "one sample") or (kind == "one sample" and stride == 1),
                            "correct": tally[desired], "total": sum(tally.values())})
+    omissions = {day: effect({k: v for k, v in groups.items() if k != day}) for day in groups}
+    primary = effect(groups)
+    clock_effects = [result[1][2] for name, result in variants.items()
+            if name.startswith("clock ") and result[0] >= 8]
+    implants_pass = all(c["total"] >= 40 and c["correct"] * 5 >= c["total"] * 4
+                        for c in checks if c["required"])
+    decision = "inconclusive"
+    if len(groups) >= 8 and implants_pass:
+        if interval[1] < .05:
+            decision = "target ruled out"
+        elif (primary[2] >= .05 and interval[0] > 0 and all(v[2] > 0 for v in omissions.values())
+              and len(clock_effects) == 4 and min(clock_effects) > 0 and placebo_control is not None
+              and variants["placebo"][0] >= 8 and variants["placebo"][1][2] < placebo_control[2]):
+            decision = "selective enrichment supported"
     return {
+        "decision": decision, "implant_gate_pass": implants_pass,
         "files_verified": files, "excluded": dict(failures), "rows": len(records),
         "counts": {date: {" ".join(map(str, key)): value for key, value in sorted(table.items())}
                    for date, table in sorted(counts.items())},
         "support": {key: dict(value) for key, value in sorted(support.items())},
-        "groups": groups, "estimates": effect(groups), "interval": interval,
-        "leave_group_out": {day: effect({k: v for k, v in groups.items() if k != day}) for day in groups},
+        "groups": groups, "estimates": primary, "interval": interval, "leave_group_out": omissions,
         "variants": variants, "native_on_placebo_rows": placebo_control, "implants": checks,
     }
 
