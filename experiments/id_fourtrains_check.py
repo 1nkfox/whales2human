@@ -35,7 +35,7 @@ def report(title,sub):
     print(title,len(sub),end=' ')
     for k in ('shape','level'):
         print(k,sum(r[k+'_set'] for r in sub),sum(r[k+'_row']==r['line'] for r in sub),
-              round(mean(r[k+'_win'] for r in sub),4) if sub else '-',end=' ')
+              round(mean(r[k+'_win'] for r in sub),4) if sub else '-',end=' ' if k=='shape' else '')
     print()
 
 
@@ -96,3 +96,35 @@ for share in range(4):
     clips = sorted({p[0] for p in pairs})
     print('shared, comparisons, clips',share,len(pairs),len(clips),
           [round(mean(mean(p[k] for p in pairs if p[0]==i) for i in clips),4) for k in (2,3)] if clips else '-')
+
+# Post hoc diagnostic. Retain all matching sets for each locator.
+compat = []
+for r in results:
+    if not r['targets']:
+        continue
+    i = r['clip']
+    s = groups[i]
+    assert not r['unsupported']
+    a = [v for v in s if r['line'] in v['lines']]
+    b = [v for v in s if r['line'] not in v['lines']]
+    row = {k:r[k] for k in ('clip','component','day','focus','sets','targets')}
+    row['random']=len(a)/len(s)
+    for k in ('shape','level'):
+        w = winner(s,k)[0]
+        row[k+'_compatible']=int(w in a)
+        row[k+'_others']=len(w['lines'])-1 if w in a else ''
+        for h in ('all',0,1,2,3):
+            values = [compare(x,y,k) for x in a for y in b if h=='all' or len(x['samples']&y['samples'])==h]
+            row[k+'_'+str(h)] = mean(values) if values else ''
+    compat.append(row)
+write('compatible',compat)
+print('post hoc: subset clips components uncontested expected shape-compat/extra level-compat/extra')
+for label,sub in [('all',compat),('seven',[r for r in compat if r['focus']])]+[
+        (day,[r for r in compat if r['day']==day]) for day in sorted({r['day'] for r in compat})]:
+    print(label,len(sub),len({r['component'] for r in sub}),sum(r['random']==1 for r in sub),
+          round(sum(r['random'] for r in sub),3),
+          [(sum(r[k+'_compatible'] for r in sub),sum(r[k+'_others'] or 0 for r in sub)) for k in ('shape','level')])
+    for h in ('all',0,1,2,3):
+        part = [r for r in sub if r['shape_'+str(h)]!='']
+        if part:
+            print('shared',h,len(part),*[round(mean(r[k+'_'+str(h)] for r in part),3) for k in ('shape','level')])
