@@ -89,7 +89,7 @@ About half of a planted reaction arrives in the score, because some of these wha
 - **The controls and the forecast used the same flags, so they were repeated with the cut.** Just before the coda +0.8 points (p .65), after ordinary clicks −0.5 (.68), after a burst +0.7 (.84). Fewer lost tracks just before the coda, −3.9 (.04). Adding the coda raises the Brier error by .0008 and helps in 1 of 5 encounters, as before. The codas from another recording and the planted pauses were not repeated.
 - **No version shows more pauses after a coda, but the "8 points" hang on the choice.** With the median of past intervals, or with the three large encounters alone, the range is wider than 8 points and the frozen rule would read "undetermined".
 - **Echoes.** A whale's echo from the surface or the bottom could pass for a second whale. None of the 448 listeners repeats another track at one lag. The same screen finds 409 of 448 made-up echoes. An echo whose delay changes fast could still slip through.
-- **The tables were built again from NOAA's audio**, see the [replay](../../experiments/README.md#a-pause-after-a-coda). The rebuilt files do not match the pinned hashes, for a reason we did not find. Their tracks do match the published ones, and the primary score came out the same digit for digit.
+- **The tables were built again from NOAA's audio**, see the [replay](../../experiments/README.md#a-pause-after-a-coda). The rebuilt files do not match the pinned hashes, for a reason we did not find. Their tracks do match the published ones, which exist for three of the four, and the primary score came out the same digit for digit.
 
 ## Limits
 
