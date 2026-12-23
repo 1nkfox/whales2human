@@ -866,6 +866,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1152 · ADEON acceleration forecast](adeon-onsets/) · [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) · [All test dates and losses of the second track](adeon-onsets/results/days.csv)
 
+See [the acoustic time-order check](watkins-reunion/README.md) and [behavioral limits](../theories/current/watkins-reunion.md) for the historic reunion and matched counts.
+
 For the T02 [first-click timing test](../theories/current/first-beat.md), see the [inputs, commands and checks](first-beat-replay.md).
 
 See [the skipped-turn replay](skipped-replay.md) for paired coda forecasts, missed starts and a search for overlapping pulses.
@@ -3467,6 +3469,10 @@ No manual labels or downloaded code required.
   checked within .000001. For the development checkpoint alone,
   replace `--all` with `--development` and also pass
   `--development` to the checker on that shorter output.
+
+## T02 · Three openings and movement
+
+[Plan](ordered-motion/plan.md) · [Replay and results](../theories/failed/ordered-motion.md#replay). Expect 579 and 189 windows. O vs U .07709 vs .07707 then .07635 vs .07629 m/s. Rebuild forecasts independently and check alternative tag views. [Design sensitivity](ordered-motion/resolution.py) is post-score.
 
 ## Two-buoy pace test
 
@@ -43242,3 +43248,7 @@ the sole strict pair. Expect current-click upper bounds near
 −254, −315 and −360 ms, with both signs possible for the return.
 The coarse check gives +4, −26 and −34 ms.
 
+### Pacific click-timing tolerance beyond Regular (`experiments/weber-all-clans/`)
+
+- Plan (`0484b25b4`): [plan.md](weber-all-clans/plan.md) · Score: [score.py](weber-all-clans/score.py) · Independent check: [check.py](weber-all-clans/check.py) · Report: [weber-all-clans.md](../theories/failed/weber-all-clans.md)
+- Run: `python3 -I experiments/weber-all-clans/score.py "$D/S02/pacific_coda_data.csv"` and `python3 -I experiments/weber-all-clans/check.py "$D/S02/pacific_coda_data.csv"`
