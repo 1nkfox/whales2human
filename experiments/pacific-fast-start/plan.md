@@ -60,6 +60,8 @@ With 15 fast and 30 slower encounters, a tie as strong as on the tags (.9 agains
 
 **Recount.** A second program, written from this text and not from the first, reads every call that enters the test again. The page reports each difference.
 
+*Note of 23:20 UTC, 23 December, while the recordings were being read and before any direction was counted:* the second program is [recount.py](recount.py). It reads all calls in bouts that the first program lists (any line of score 5 or more), chooses the first of each kind for itself and makes its own count.
+
 ## What could fool it
 
 | Rival | Guard |

@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""A second reading of the listed calls and a second count, written from the words of plan.md
+and sharing no code with scan.py, collect.py or score.py.
+
+    python3 recount.py calls.csv recount.csv [DIRECTORY WITH SAVED SOUND]
+
+Without saved sound every recording is fetched from NOAA's public bucket (tens of GB in all).
+"""
+import calendar, csv, io, math, os, struct, sys, time, urllib.request
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np
+import soundfile
+from scipy.ndimage import maximum_filter1d
+from scipy.signal import butter, lfilter
+
+HOME = "https://storage.googleapis.com/noaa-passive-bioacoustic/pifsc/audio/pipan_10/"
+DELAY = np.arange(15, 600)            # bins of 2 ms: 30 to 1,198 ms
+SLOPE = np.arange(-25, 26) / 10       # ms of delay per s
+
+
+def fetch(url, upto=None):
+    q = urllib.request.Request(url)
+    if upto: q.add_header("Range", f"bytes=0-{upto - 1}")
+    for wait in (1, 5, 20, None):
+        try:
+            with urllib.request.urlopen(q, timeout=300) as r: return r.read()
+        except OSError:
+            if wait is None: raise
+            time.sleep(wait)
+
+
+def address(recorder, file):
+    return f"{HOME}{recorder.rsplit('_', 1)[0]}/pipan_{recorder}/audio/{file}.d20.x.flac"
+
+
+def raw_pieces(head):
+    """(second in the file, clock) of every stretch the recorder wrote without a break."""
+    p = head.find(b"riffharp"); body = head[p + 12:]
+    n = int.from_bytes(body[36:38], "little"); out = []; at = 0.0
+    for k in range(n):
+        y, mo, d, h, mi, s, ms = struct.unpack_from("<6BH", body, 56 + 32 * k)
+        size, rate = struct.unpack_from("<I", body, 56 + 32 * k + 12)[0], struct.unpack_from("<I", body, 56 + 32 * k + 20)[0]
+        out.append((at, calendar.timegm((2000 + y, mo, d, h, mi, s)) + ms / 1000)); at += size / (2 * rate)
+    return out
+
+
+def clicks(x, fs):
+    b, a = butter(4, [1800, 4800], "bandpass", fs=fs)
+    y = lfilter(b, a, x.astype("f8")); e = np.convolve(y * y, np.ones(6) / 6, "same")
+    at = np.arange(0, len(e), fs // 4); noise = np.interp(np.arange(len(e)), at, [np.median(e[max(0, i - fs):i + fs]) for i in at])
+    top = np.flatnonzero((e == maximum_filter1d(e, 121)) & (e >= 10 * noise))
+    return y, top / fs, 10 * np.log10(e[top] / noise[top])
+
+
+def call_at(t, s, when):
+    """The call of the plan that begins at this second, or None."""
+    loud = s >= 16; T, S = t[loud], s[loud]; start = int(np.argmin(abs(T - when)))
+    lo = start
+    while lo > 0 and T[lo] - T[lo - 1] <= .55: lo -= 1
+    hi = start
+    while hi + 1 < len(T) and T[hi + 1] - T[hi] <= .55: hi += 1
+    if hi - lo + 1 > 120 or hi - lo < 4: return None
+    level = np.median(np.sort(S[lo:hi + 1])[-4:]); chosen = []
+    for i in range(lo, hi + 1):
+        if S[i] < level - 10: continue
+        if chosen and T[i] - T[chosen[-1]] < .03:
+            if S[i] > S[chosen[-1]]: chosen[-1] = i
+            continue
+        chosen.append(i)
+    c, g = T[chosen], np.diff(T[chosen])
+    if not 5 <= len(c) <= 20 or g.max() > .55 or not .05 <= np.median(g) <= .3 or np.median(S[chosen]) < 17 or np.std(S[chosen]) > 4.5: return None
+    if sorted(abs(np.log(g[1:] / g[:-1])))[-2] >= .35: return None
+    around = [(c[0] - .6 <= u < c[0] - .03 or c[-1] + .03 < u <= c[-1] + .6) and v >= level - 10 for u, v in zip(T, S)]
+    return None if any(around) else (c, S[chosen])
+
+
+def echo_table(level, own_t, own_s, t, s, back):
+    """One row per click: level after every delay (before the click if back), less the level around it."""
+    step = -1 if back else 1; out = np.full((len(own_t), len(DELAY)), np.nan); pad = 30; far = 600 + pad
+    for q, (u, v) in enumerate(zip(own_t, own_s)):
+        i = round(u / .002) + step * np.arange(far); row = np.full(far, np.nan); ok = (i >= 0) & (i < len(level)); row[ok] = np.minimum(level[i[ok]], 12)
+        for w in t[(abs(t - u) >= .004) & (s >= v - 8)]:
+            j = round((w - u) * step / .002)
+            if -40 < j < far + 40:
+                a, b = (j - 3, j + 15) if not back else (j - 16, j + 2); row[max(0, a):max(0, b + 1)] = np.nan
+        for m, j in enumerate(DELAY):
+            mid = row[j - 1:j + 2]; side = np.r_[row[max(5, j - 16):j - 4], row[j + 14:j + 26]]
+            if np.isfinite(mid).sum() >= 2 and np.isfinite(side).sum() >= 8: out[q, m] = np.nanmean(mid) - np.nanmean(side)
+    return out
+
+
+def scores(table, seconds, slopes, share):
+    rms = np.sqrt(np.nanmean(table ** 2)); n, m = table.shape; out = np.full((len(slopes), m), np.nan)
+    for a, v in enumerate(slopes):
+        moved = np.full((n, m), np.nan)
+        for q in range(n):
+            k = int(np.rint(v * seconds[q] / 2))
+            if k >= 0: moved[q, :m - k] = table[q, k:]
+            else: moved[q, -k:] = table[q, :m + k]
+        count = np.isfinite(moved).sum(0); good = (count >= 3) & (count >= share * n)
+        out[a, good] = np.nansum(moved[:, good], 0) / np.sqrt(count[good]) / rms
+    return out
+
+
+def read(job):
+    row, sound = job; name = f"{row['file']}_{float(row['at_s']):.2f}.flac"; at = float(row["at_s"]); out = dict(recorder=row["recorder"], file=row["file"], at_s=row["at_s"])
+    url = address(row["recorder"], row["file"])
+    if sound and os.path.exists(os.path.join(sound, name)):
+        x, fs = soundfile.read(os.path.join(sound, name)); head = fetch(url, 400000); piece = at // 2250 * 2250; first = max(piece, at - 75)
+    else:
+        whole = fetch(url); head = whole[:400000]
+        with soundfile.SoundFile(io.BytesIO(whole)) as f:
+            fs = f.samplerate; piece = at // 2250 * 2250; first = max(piece, at - 75); f.seek(int(round(first * fs)))
+            x = f.read(int(fs * (min(at + 90, piece + 2250) - first)), always_2d=True)[:, 0]
+    y, t, s = clicks(x, fs); found = call_at(t, s, at - first)
+    if found is None: return dict(out, found="no")
+    c, cs = found; mid = c.mean(); keep = t < c[-1] + 75; t, s = t[keep], s[keep]
+    begins, clocks = np.array(raw_pieces(head)).T
+    def clock(u): k = np.searchsorted(begins, u + first + 1e-6) - 1; return clocks[k] + u + first - begins[k]
+    n = len(y) // 20; power = (y[:n * 20] ** 2).reshape(n, 20).mean(1); mids = np.arange(max(1, n // 1000))
+    typical = [np.median(power[k * 1000:(k + 1) * 1000 if k < mids[-1] else n]) for k in mids]
+    level = 10 * np.log10(power / np.interp(np.arange(n), mids * 1000 + 500, typical) + 1e-3)
+    near = np.array([v >= 14 and v >= s[abs(t - u) < .03].max() for u, v in zip(t, s)]); ft, fs_ = t[near], s[near]
+    wall = clock(ft) - clock(mid); out.update(found="yes", opening_ms=round(1e3 * (c[4] - c[0]), 1), utc=round(float(clock(c[0])), 3))
+    for label, back in (("line", False), ("backwards", True)):
+        own = scores(echo_table(level, c, cs, t, s, back), c - mid, [0.0], .4)[0]
+        beside = np.fmax(own, np.fmax(np.r_[np.nan, own[:-1]], np.r_[own[1:], np.nan]))
+        q = np.flatnonzero((wall >= 3) & (wall <= 60))
+        if len(q) < 5: continue
+        if not back: out["clicks"] = len(q); out["until_s"] = round(float(np.percentile(wall[q], 90)), 1)
+        if len(q) > 250: q = q[np.linspace(0, len(q) - 1, 250).astype(int)]
+        Z = scores(echo_table(level, ft[q], fs_[q], t, s, back), wall[q], SLOPE, .3); Z[:, ~(beside >= 3.5)] = np.nan
+        if np.isfinite(Z).any():
+            a, j = np.unravel_index(np.nanargmax(Z), Z.shape); out.update({label + "_z": round(Z[a, j], 2), label + "_v": SLOPE[a], label + "_delay_ms": DELAY[j] * 2})
+    return out
+
+
+def count(R):
+    """Encounters, the first readable call of each kind in them, and how many of those callers went down."""
+    group = {"saipan": "marianas", "tinian": "marianas", "pagan": "marianas", "laddsm": "ladd"}
+    for r in R: r["place"] = r["recorder"].split("_")[0]; r["place"] = group.get(r["place"], r["place"])
+    good = sorted((r for r in R if r["found"] == "yes" and r.get("line_z", 0) >= 6 > r.get("backwards_z", 0) and r["clicks"] >= 20 and r["until_s"] >= 20), key=lambda r: (r["place"], r["utc"]))
+    tally = {"fast": [0, 0], "slower": [0, 0]}; number = 0; before = None
+    for r in good:
+        if before is None or before["place"] != r["place"] or r["utc"] - before["utc"] >= 6 * 3600: number += 1; had = set()
+        before = r; kind = "fast" if r["opening_ms"] < 500 else "slower"; r["encounter"] = number
+        if kind not in had: had.add(kind); r["votes"] = kind; tally[kind][0] += r["line_v"] >= .3; tally[kind][1] += 1
+    return len(good), number, tally
+
+
+if __name__ == "__main__":
+    rows = [r for r in csv.DictReader(open(sys.argv[1])) if int(r["near"]) >= 1]; sound = sys.argv[3] if len(sys.argv) > 3 else None
+    with ProcessPoolExecutor(int(os.environ.get("PROCESSES", 2))) as pool: R = list(pool.map(read, [(r, sound) for r in rows]))
+    good, number, tally = count(R)
+    names = ["recorder", "file", "at_s", "found", "utc", "opening_ms", "clicks", "until_s", "line_z", "line_v", "line_delay_ms", "backwards_z", "encounter", "votes"]
+    with open(sys.argv[2], "w", newline="") as f:
+        w = csv.DictWriter(f, names, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(R)
+    print(f"{len(rows)} calls in company, {sum(r['found'] == 'yes' for r in R)} found again, {good} readable, {number} encounters")
+    for kind, (k, n) in tally.items(): print(f"  {kind:6s} start: the caller goes down in {k} of {n}")
+    (a, n), (c, m) = tally["fast"], tally["slower"]
+    if n and m: print("  one-sided Fisher p %.3g" % (sum(math.comb(n, x) * math.comb(m, a + c - x) for x in range(a, min(n, a + c) + 1)) / math.comb(n + m, a + c)))
