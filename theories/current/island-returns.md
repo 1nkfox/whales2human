@@ -40,7 +40,9 @@ These are the same four array encounters as [#1437](../../theories/current/near-
 
 The next step is independently localized calls with click-by-click delays and calibrated error bounds. Verify assignments from the first three clicks against other receivers and establish enough returns before using the prediction rule.
 
-## Signed return versus mirror-band decoy (#2278)
+## Signed return versus mirror-band decoy
+
+Follow-up [#2278](https://github.com/DenisSergeevitch/whales2human/pull/2278) by @SeiOkami.
 
 The frozen follow-up [plan](../../experiments/return-mirror/plan.md) asked whether valid first returns to the B0/B1 signed-delay band outnumber first returns to its equal-width opposite-sign mirror, using the same A3 clock and five-second window. This is a geometry-motivated alias control, not an estimate of reflection probability. It reuses the same four previously examined S08 encounter groups and the same derived table as [#1437](near-join.md) and [#1905](https://github.com/DenisSergeevitch/whales2human/pull/1905); the comparison is exploratory.
 
