@@ -42913,19 +42913,12 @@ The first verifies the 295 panel entries before scoring. Entries repeat material
 [Result](../theories/failed/monterey-night.md) · [Plan](monterey-rhythm/plan.md) · Expected: [held-out](monterey-rhythm/held-out.txt), [development](monterey-rhythm/development-4.txt), [second scorer](monterey-rhythm/second-scorer.txt), [each visit](monterey-rhythm/held-out-visits.csv).
 Put the daily tables (`data/BLED/*/`) of [S470O](../SOURCES.md#s470o-monterey-catalogue) at commit `3b83f194` into `$D/dev/raw` (up to 10 December 2018) and `$D/held/raw` (later), without the year folders. The program checks each file against the git hashes in [tables.txt](monterey-rhythm/tables.txt). `noise` streams about 2 GB of public sound from [S470M](../SOURCES.md#s470m-monterey-recordings) and takes about ten minutes. Python 3.12, numpy 2.3.5, numba 0.68.1.
 
-The [SHA-256, bytes and path](monterey-tables.sha256) of all 2,640 tables are in one list: the 1,443 later ones first (2.8 GB), then
-the 1,197 of development (3.2 GB). These lines download the later ones and check every file. They print 1443 only if all are there and
-unchanged. For development use `later=0` and `$D/dev/raw`.
+[This script](monterey_tables.sh) fetches the tables (3.2 and 2.8 GB) and stops unless each has its [listed SHA-256](monterey-tables.sha256):
 
 ```sh
-L=$PWD/experiments/monterey-tables.sha256; mkdir -p "$D/held/raw"; cd "$D/held/raw"
-U=https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54
-awk -v later=1 -v u="$U" '!/^#/ {n = $3; sub(".*/", "", n); if ((substr(n, 6, 8) > 20181210) == later) {
-  print $1 "  " n > "want"; print "url = " u "/" $3 "\noutput = " n}}' "$L" > get
-curl -sS --fail --fail-early --retry 4 --parallel --parallel-max 6 -K get && sha256sum -c --quiet want && wc -l < want
+bash experiments/monterey_tables.sh development "$D/dev/raw"
+bash experiments/monterey_tables.sh later "$D/held/raw"
 ```
-
-Then, from the repository root:
 
 ```sh
 P="python3 -s -E"; E=experiments/monterey-rhythm
