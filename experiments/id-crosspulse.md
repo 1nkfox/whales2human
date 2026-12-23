@@ -91,3 +91,5 @@ distances reproduced all 793 primary ranks. Block counts agreed with
 the prior timing-only inventory in all 342 locked block and shift rows.
 
 [Post hoc proximity and level controls](id-crosspulse-local.md) found a weaker advantage that failed one date omission.
+
+[Four-date transfer](id-crosspulse-interior.md) retained the ranking advantage, with a 64.73% win rate and 20.38% top-one recovery.

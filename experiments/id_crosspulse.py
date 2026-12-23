@@ -22,17 +22,24 @@ def inputs(root, name, offset):
     return t[ids]-offset,v[ids]
 
 
-def links(root, shifts=SHIFTS):
+def links(root, shifts=SHIFTS, interior=None):
     seen = set()
-    with (HERE/'id-twoarrays.csv').open() as f:
+    manifest = 'id-lagtag-interior.csv' if interior else 'id-twoarrays.csv'
+    with (HERE/manifest).open() as f:
         for r in csv.DictReader(f):
             stamp = r['first'].split('.')[1]
             day = stamp[:8]
             split = 'transfer' if day in seen else 'screen'
             seen.add(day)
             offset = int(r['offset'])-51
-            x, first = inputs(root,r['first'],0)
-            y, second = inputs(root,r['second'],offset)
+            if interior:
+                split = 'interior'
+                x, first = interior(root,r,'first')
+                y, second = interior(root,r,'second')
+                y = y-offset
+            else:
+                x, first = inputs(root,r['first'],0)
+                y, second = inputs(root,r['second'],offset)
             for block in range(9):
                 a,b = x-block*20,y-block*20
                 v = votes(a[(a>=2)&(a<7)], b[(b>=0)&(b<10)])
@@ -87,11 +94,11 @@ def save(name,rows):
         writer.writerows(rows)
 
 
-def run(root):
+def run(root, interior=None):
     rng = np.random.default_rng(2214)
     blocks,pairs = [],[]
     tables = defaultdict(dict)
-    for meta,a,b,x,y in links(root):
+    for meta,a,b,x,y in links(root,interior=interior):
         blocks.append(meta)
         n = len(a)
         if n<2:
@@ -109,11 +116,12 @@ def run(root):
             pairs.append(dict(**meta,a=a[j],b=b[j],nearest_b=b[other[j]],
                               rank=r[j,j],level=level[j,j],near=m[j],near_level=l[j],
                               top=t[j],top_level=u[j]))
-    save('blocks',blocks)
-    save('pairs',pairs)
+    prefix = 'interior-' if interior else ''
+    save(prefix+'blocks',blocks)
+    save(prefix+'pairs',pairs)
     print('split shift scope blocks matches singletons')
     print('date rank level near near_level top top_level chance null95 permutation_p')
-    for split in ('transfer','screen'):
+    for split in (('interior',) if interior else ('transfer','screen')):
         common = set.intersection(*(set(tables[split,s]) for s in SHIFTS))
         for shift in SHIFTS:
             for scope in ('all','common'):

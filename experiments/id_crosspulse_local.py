@@ -13,8 +13,8 @@ SHIFTS = (0,-50,50,-100,100)
 MODES = ('nearest','level_first','nearest_first')
 
 
-def compare(root):
-    for meta,a,b,x,y in links(root,SHIFTS):
+def compare(root,interior=None):
+    for meta,a,b,x,y in links(root,SHIFTS,interior):
         if len(a)<2:
             continue
         for i in range(len(a)):
@@ -38,7 +38,7 @@ def compare(root):
 
 
 def summaries(rows):
-    for split in ('transfer','screen'):
+    for split in (('interior',) if rows[0]['split']=='interior' else ('transfer','screen')):
         for mode in MODES:
             groups = {s:defaultdict(list) for s in SHIFTS}
             for r in rows:
