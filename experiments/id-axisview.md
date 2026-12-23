@@ -60,6 +60,16 @@ window choice only, given [#2026](https://github.com/DenisSergeevitch/whales2hum
 A direct test needs synchronized source locations, independently measured
 source axes and receiver geometry across new encounters.
 
+## Separate calculation
+
+The [post-score check](id-axisview-check-plan.md) removed group means
+and inverted the covariance matrix to [recount](id-axisview-check.txt)
+both main correlations. Greedily keeping each coda in at most one pair
+left 74 pairs with delay r = +0.048 and receiver angle r = +0.190.
+Among 99 scheduled rotations in the original panel, only 67 shifts
+were distinct and three left every row in place. These checks reuse
+the same extracted measurements.
+
 ## Replay
 
 From repository root, Python 3.11 and NumPy 2.3.5 suffice for the
@@ -71,6 +81,7 @@ as in [the manifest](stereo-caller-label.sha256). The raw command
 checks hashes and prints coverage before the same counts.
 
 ~~~sh
+python3 -IB experiments/id_axisview_check.py | cmp - experiments/id-axisview-check.txt
 python3 -IB experiments/id_axisview.py > ../axis-results.txt
 cmp ../axis-results.txt experiments/id-axisview.txt
 python3 -IB experiments/id_axisview.py ../inputs
