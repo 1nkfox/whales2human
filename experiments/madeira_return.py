@@ -51,21 +51,37 @@ def profile(raw, y, peak):
     return unit(np.correlate(z, z, "full")[len(z) - 1 + 44 : len(z) + 168])
 
 
-def history(raw, y, marks):
+def candidates(y, marks, interleaved):
     for i in range(3, len(marks)):
         if marks[i] > 8 * FS:
             break
-        four = marks[i - 3 : i + 1]
+        if not interleaved:
+            yield i, marks[i - 3 : i + 1], 0
+            continue
+        for j in range(i - 2):
+            if marks[i] - marks[j] > 4.5 * FS:
+                continue
+            ranked = sorted(marks[j : i + 1], key=lambda pos: -abs(y[pos]))
+            four = sorted(ranked[:4])
+            if (four[0], four[-1]) != (marks[j], marks[i]):
+                continue
+            threshold = abs(y[ranked[3]])
+            if len(ranked) == 4 or abs(y[ranked[4]]) < threshold:
+                yield i, four, threshold
+
+
+def history(raw, y, marks, interleaved):
+    for i, four, threshold in candidates(y, marks, interleaved):
         d = np.diff(four)
         if d.min() < FS // 4 or d.max() > 1.5 * FS or 4 * d.max() > 5 * d.min():
             continue
         v = [profile(raw, y, j) for j in four]
         past = None if any(p is None for p in v) else unit(np.mean(v, axis=0))
-        return i, np.median(d) / FS, past
+        return i, np.median(d) / FS, past, threshold
     return None
 
 
-def panel(path, digest):
+def panel(path, digest, interleaved):
     with path.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != digest:
             raise ValueError(f"Check version of {path.name}")
@@ -77,29 +93,31 @@ def panel(path, digest):
             raw = np.frombuffer(f.readframes(10 * FS), "<i2") / 32768.0
             y = sosfilt(SOS, raw)
             marks = peaks(y)
-            pick = history(raw, y, marks)
+            pick = history(raw, y, marks, interleaved)
             if pick is None:
                 counts["no history"] += 1
                 continue
-            i, pace, past = pick
+            i, pace, past, threshold = pick
             stop = marks[i] + FS // 50 + 1
             short = sosfilt(SOS, raw[:stop])
             before = peaks(short)
-            ii, pp, vv = history(raw[:stop], short, before)
+            ii, pp, vv, limit = history(raw[:stop], short, before, interleaved)
+            assert threshold == limit
             assert (ii, pp) == (i, pace) and before[: i + 1] == marks[: i + 1]
             assert np.array_equal(vv, past)
             if past is None:
                 counts["bad history"] += 1
                 continue
             counts["attempts"] += 1
-            if i + 1 == len(marks) or marks[i + 1] - marks[i] > 1.8 * FS:
+            k = next((k for k in marks[i + 1 :] if abs(y[k]) >= threshold), None)
+            if k is None or k - marks[i] > 1.8 * FS:
                 counts["missing"] += 1
                 continue
-            target = profile(raw, y, marks[i + 1])
+            target = profile(raw, y, k)
             if target is None:
                 counts["bad return"] += 1
                 continue
-            out.append(Trial(block, pace, past, (marks[i + 1] - marks[i]) / FS, target))
+            out.append(Trial(block, pace, past, (k - marks[i]) / FS, target))
     print(path.name, dict(counts), "scored", len(out))
     return counts["attempts"], out
 
@@ -172,6 +190,11 @@ if __name__ == "__main__":
     plan = Path(__file__).with_name("madeira-return-plan.md").read_text(encoding="utf8")
     inputs = [r.split() for r in plan.splitlines() if r.endswith("_Pm.wav")]
     assert len(inputs) == 3
-    a, b, c = [panel(Path(sys.argv[1]) / name, digest) for digest, name in inputs]
-    for left in (a, b):
-        summarize(left, c)
+    for interleaved in (False, True):
+        print("interleaved" if interleaved else "consecutive")
+        a, b, c = [
+            panel(Path(sys.argv[1]) / name, digest, interleaved)
+            for digest, name in inputs
+        ]
+        for left in (a, b):
+            summarize(left, c)
