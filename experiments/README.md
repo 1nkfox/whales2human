@@ -1068,6 +1068,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1709 · The accent of a clan across numbers of clicks](accent/README.md)
 
+[T-2371 · Four gaps and four movements](motion-replay/README.md)
+
 [T-1671 · The pulse interval of one whale, depth and the last dive](cold-head/README.md)
 
 [T-1616 · Loudness in company](louder/README.md)
