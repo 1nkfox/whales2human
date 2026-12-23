@@ -3270,5 +3270,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
 *Reviewed 2026-12-22 for the identity near PR [#1334](https://github.com/DenisSergeevitch/whales2human/pull/1334). No discovery changed and the progress bar is unchanged. Whether clans [avoid a neighbour's identity codas where they meet](theories/current/identity-near.md) is unresolved.*
+2026-12-22 · [#1589](https://github.com/DenisSergeevitch/whales2human/pull/1589) · No discovery changed. [T02 · Cross-call pace change](theories/failed/third-pull.md) failed the date omission check on reused recordings.
 
 2026-12-23 · [#2178](https://github.com/DenisSergeevitch/whales2human/pull/2178) · No discovery changed. [T02 · A gap before the first mark](theories/failed/opening-gap.md) missed the planned lead. The ordering on older tags depends on date weighting. The next-start prediction failed on both May dates. No progress change.
