@@ -291,7 +291,7 @@ def self_test():
     assert (approach[:, :-1] == begins(made[2])).all() and (coda[:, :-1] == made[4]).all()
     # Rows that a decimal comma has split, times that are no numbers, and moves that stop before they start.
     with tempfile.TemporaryDirectory() as folder:
-        for row in ("f,approach,40,5,55", 'f,approach,"40,5",55', "f,approach,55,40"):
+        for row in ("f,approach,40,5,55", 'f,approach,"40,5",55', "f,approach,,55", "f,approach,55,40"):
             pathlib.Path(f"{folder}/moves.csv").write_text(f"film,kind,start_s,stop_s\n{row}\n", encoding="utf-8")
             try:
                 taken = rows(f"{folder}/moves.csv", "film", "start_s")
@@ -325,10 +325,13 @@ def rows(path, *columns):
         listed = list(table)
     for r in listed:
         try:
-            # A decimal comma, as in 40,5, splits a time into two fields and shifts the others.
-            times = {k: float(v) for k, v in r.items() if k is None or (k.endswith("_s") and v)}
+            # Columns in _s are times. A decimal comma, as in 40,5, splits one into two fields and shifts the others.
+            times = {k: float(v or "") for k, v in r.items() if k is None or k.endswith("_s") and (v or k != "stop_s")}
+            fits = all(0 <= x < np.inf for x in times.values())
         except (TypeError, ValueError):
-            raise SystemExit(f"{path}: times must be numbers such as 95 or 95.4, with a point: {r}") from None
+            fits = False
+        if not fits:
+            raise SystemExit(f"{path}: times must be numbers such as 95 or 95.4, with a point: {r}")
         if times.get("stop_s", np.inf) < times.get("start_s", 0):
             raise SystemExit(f"{path}: this stops before it starts: {r}")
     return listed

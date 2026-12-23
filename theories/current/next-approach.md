@@ -19,7 +19,7 @@ Take the moments when no whale in view is approaching or touching another. After
 - If a call leads to a move, the first 10 seconds have more.
 - If the whales are just in a lively mood, both have about the same.
 
-The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it is clearly below 1.5, and otherwise **cannot tell**. If both hold, it is yes. A yes counts only after someone has looked at 30 of the approaches without hearing the sound, to make sure that the call really came before the turn.
+The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it is clearly below 1.5, and otherwise **cannot tell**. If both hold, it is yes. A yes counts only after someone has looked at 30 of the approaches without hearing the sound, to see whether the calls really came before the turns.
 
 ## What made-up logs taught us
 

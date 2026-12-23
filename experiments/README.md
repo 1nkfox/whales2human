@@ -42344,6 +42344,7 @@ No data are needed for these commands. They use made-up logs. Python 3.11 or new
 
 ```sh
 E=experiments/next-approach
+D=$(mktemp -d)
 python3 -I $E/next_approach.py --self-test
 python3 -I $E/next_approach.py --example "$D/example"
 python3 -I $E/next_approach.py --log "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv" --counts "$D/counts.csv"
