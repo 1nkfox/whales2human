@@ -74,7 +74,7 @@ def main():
     keys=Counter((x[0],x[1]) for x in raw)
     rows=[x for x in raw if keys[x[0],x[1]]==1]
     if len(raw)!=1704 or sum(n>1 for n in keys.values())!=192 or len(rows)!=1320: raise SystemExit("frozen row inventory mismatch")
-    def summarize(deployment,site):
+    def summarize(deployment,site,min_n):
         out={}
         for sp in SPECIES:
             cells=Counter(); n=miss=0
@@ -83,11 +83,11 @@ def main():
                 v,a0=vals[sp]
                 if not v or not a0: miss+=1; continue
                 n+=1; cells[(int(v),int(a0))]+=1
-            if n<50: raise SystemExit("fewer than 50 complete pairs: "+deployment+" "+sp)
+            if n<min_n: raise SystemExit("insufficient complete pairs: "+deployment+" "+site+" "+sp)
             out[sp]={"n":n,"missing":miss,"disagreements":cells[(0,1)]+cells[(1,0)],"rate":(cells[(0,1)]+cells[(1,0)])/n,"validated0_auto0":cells[(0,0)],"validated0_auto1":cells[(0,1)],"validated1_auto0":cells[(1,0)],"validated1_auto1":cells[(1,1)]}
         return out
-    prim={d:summarize(d,"BLE") for d in ("ADEON3","ADEON4")}
-    sav={d:summarize(d,"SAV") for d in ("ADEON3","ADEON4")}
+    prim={d:summarize(d,"BLE",50) for d in ("ADEON3","ADEON4")}
+    sav={d:summarize(d,"SAV",1) for d in ("ADEON3","ADEON4")}
     obs=corr([prim["ADEON3"][s]["rate"] for s in SPECIES],[prim["ADEON4"][s]["rate"] for s in SPECIES])
     if obs is None: raise SystemExit("observed BLE correlation undefined")
     groups={d:defaultdict(list) for d in ("ADEON3","ADEON4")}

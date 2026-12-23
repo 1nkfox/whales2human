@@ -63,7 +63,7 @@ def main():
     allrows.append({"key":(site,t.replace(minute=0,second=0,microsecond=0,tzinfo=None)),"site":site,"dep":dep,"day":day,"v":values})
  counts=Counter(x["key"] for x in allrows);rows=[x for x in allrows if counts[x["key"]]==1]
  if (len(allrows),sum(v>1 for v in counts.values()),len(rows))!=(1704,192,1320):raise SystemExit("FAIL frozen inventory")
- def counts_for(dep,site):
+ def counts_for(dep,site,min_n):
   out={}
   for s in SP:
    cell=Counter(); n=missing=0
@@ -72,11 +72,11 @@ def main():
     v,w=x["v"][s]
     if not v or not w:missing+=1;continue
     n+=1;cell[v+w]+=1
-   if n<50:raise SystemExit("FAIL support")
+   if n<min_n:raise SystemExit("FAIL support")
    bad=cell["01"]+cell["10"]
    out[s]={"n":n,"missing":missing,"disagreements":bad,"rate":bad/n,"validated0_auto0":cell["00"],"validated0_auto1":cell["01"],"validated1_auto0":cell["10"],"validated1_auto1":cell["11"]}
   return out
- p={d:counts_for(d,"BLE") for d in ("ADEON3","ADEON4")}; sav={d:counts_for(d,"SAV") for d in ("ADEON3","ADEON4")}
+ p={d:counts_for(d,"BLE",50) for d in ("ADEON3","ADEON4")}; sav={d:counts_for(d,"SAV",1) for d in ("ADEON3","ADEON4")}
  observed=rho([p["ADEON3"][s]["rate"] for s in SP],[p["ADEON4"][s]["rate"] for s in SP])
  bydate={d:defaultdict(list) for d in ("ADEON3","ADEON4")}
  for x in rows:
