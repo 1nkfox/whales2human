@@ -314,7 +314,8 @@ def assess(full, decoy, common):
     clock = all(sum(v["counts"][0] > 0 for v in p["group"].values()) >= 2
                 and all(p["mean"].get(g, -math.inf) > 0 for g in gains)
                 for p in common.values())
-    largest = min(decoy["group"], key=lambda g: (-decoy["group"][g]["counts"][0], g),
+    decoy_groups = [g for g, entry in decoy["group"].items() if entry["counts"][0]]
+    largest = min(decoy_groups, key=lambda g: (-decoy["group"][g]["counts"][0], g),
                   default=None)
     lead = (meets and len(winning) >= 2 and all(nominal.get(g, -math.inf) >= .005 for g in gains)
             and full_gain > 0 and clock and all(

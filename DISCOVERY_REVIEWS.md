@@ -3268,3 +3268,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
+*Reviewed 2026-12-23 in [#2275](https://github.com/DenisSergeevitch/whales2human/pull/2275) (@SeiOkami). No discovery changed. [Signed feeding pace](theories/current/signed-buzz-pace.md) was inconclusive on 24 forecasts across three reused encounters. Loss rose from .415654 to .415785 and zero same-stage blocks met the planned support floor. Stage 4 stays open.*
