@@ -10,10 +10,14 @@ This script never counts clicks of a located coda and prints no clip ID.
   --cases    experiments/w04-transfer-cases.csv (#28, SHA-256 71aa89c7...ac60)
   --masters  directory with one sub-directory per tape (e.g. 90009/) holding that tape's
              mono channel files (*.wav) as downloaded from the museum catalogue
+  --manifest experiments/w04-master-recount.sha256: the run stops unless the tape folders hold
+             exactly the listed files with the listed SHA-256 values (added 2026-12-23, after review)
+  --check-only     stop after that check
   --cache    optional directory for detected peak times (speeds up reruns)
   --clips, --key   optional: write blind clips and the sealed key
 
-Needs numpy and scipy. Run with python3 -I. Takes about 10-20 minutes for five tapes.
+Needs numpy and scipy. Run with python3 -I. Takes about 80 minutes for the 39 files of 11 tapes
+on one laptop core (about 20 for peaks, which --cache keeps for reruns).
 """
 import argparse
 import csv
@@ -147,15 +151,43 @@ def ncat(n):
     return min(n, 9)              # click counts 9-12 pooled for the decoy gate
 
 
+def check_manifest(masters, manifest):
+    """Stop unless masters/ holds exactly the files listed in the manifest, with those SHA-256 values."""
+    want = {}
+    for line in manifest.read_text().splitlines():
+        if line.strip():
+            digest, name = line.split(None, 1)
+            want[name.strip().lstrip("*")] = digest
+    have = {str(p.relative_to(masters)) for p in masters.glob("*/*.wav")}
+    extra, missing = sorted(have - set(want)), sorted(set(want) - have)
+    bad = []
+    for name in sorted(set(want) & have):
+        h = hashlib.sha256()
+        with (masters / name).open("rb") as f:
+            for block in iter(lambda: f.read(1 << 22), b""):
+                h.update(block)
+        if h.hexdigest() != want[name]:
+            bad.append(name)
+    if extra or missing or bad:
+        sys.exit(f"Manifest check failed. Not listed: {extra}. Missing: {missing}. Hash differs: {bad}")
+    print(f"Manifest check: {len(want)} files, all SHA-256 values match, no other WAV file present.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vachon", type=Path, required=True)
     ap.add_argument("--cases", type=Path, required=True)
     ap.add_argument("--masters", type=Path, required=True)
+    ap.add_argument("--manifest", type=Path)
+    ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--cache", type=Path)
     ap.add_argument("--clips", type=Path)
     ap.add_argument("--key", type=Path)
     args = ap.parse_args()
+    if args.manifest:
+        check_manifest(args.masters, args.manifest)
+    if args.check_only:
+        return
 
     rows = []
     for r in xlsx_rows(args.vachon, "FULL"):
