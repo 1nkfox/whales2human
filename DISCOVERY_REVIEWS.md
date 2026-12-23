@@ -2996,3 +2996,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#307](https://github.com/DenisSergeevitch/whales2human/pull/307). No discovery changed. The [joint acceleration forecast](theories/current/conductor.md) lacked training support.*
 
+*Reviewed 2026-12-20 in [#315](https://github.com/DenisSergeevitch/whales2human/pull/315). No discovery changed. The [full-turn test](theories/current/tempo-loop.md) had three strict hits in one overlapping passage.*
+
