@@ -1,3 +1,4 @@
+*Reviewed 2026-12-23 in [#2056](https://github.com/DenisSergeevitch/whales2human/pull/2056) by @SeiOkami with OpenAI Codex. No discovery changed. The exploratory S23 categorical state-change hazard audit scored 4 of 31 exposure starts on 4 groups after exact same-tag state/history matching; 27 abstained for insufficient matched pseudo-starts. Equal-group risk difference −0.0810, sign-flip p .75. The frozen five-group minimum was missed, so the result is inconclusive. #89/#449 already used these outcomes; no independent evidence or progress check moves. [Details](theories/failed/state-onset-hazard.md).*
 # Discovery review history
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
