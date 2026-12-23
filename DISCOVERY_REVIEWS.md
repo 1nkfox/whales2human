@@ -2652,6 +2652,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 2026-12-22 · @SeiOkami · [#1694](https://github.com/DenisSergeevitch/whales2human/pull/1694) · No discovery changed. [T-49 · Recipient depth trend](theories/failed/recipient-depth-trend.md) found higher equal-date error after adding the possible sender's prior motion on three reused encounters.
+
 *Reviewed 2026-12-22 in [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452). No discovery changed. [Last minute, new pair](theories/failed/last-minute-new-pair.md) tried to test the two leads of #1405 on 133a and 133b, a pair not used there but on an already scored date, by a plan pushed before the download. The pair never left the surface together after a shared stay (0 of 4), so there is no verdict. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1551](https://github.com/DenisSergeevitch/whales2human/pull/1551). No discovery changed. [Predicting B’s last click](theories/failed/partner-ending.md) from A’s first two gaps increased later error. This tests a different forecast from the within-call slowdown and fourth-click findings. No progress check changes.*
