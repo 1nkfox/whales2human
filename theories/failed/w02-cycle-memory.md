@@ -21,9 +21,11 @@ The fixed excursion-duration rule uses the 10 m band. After W02’s five-sample 
 
 The primary date-weighted difference is opening minus previous-excursion duration: **+0.232710**, exact two-sided sign-flip `p = 0.125` over all 128 sign assignments of seven date differences. It stays positive after dropping any one date, but does not meet the frozen `p ≤ .05` rule. Removing the whole 31 March date (which contains the two previously identified pairs of shared descents) leaves excursion duration 22/29, opening 27/29 and descent 28/29; the equal-date difference is +0.160384 (`p = 0.25`). These are descriptive checks on repeated and shared observations, not population-level uncertainty estimates.
 
+Two dates tie on the primary opening comparison. Even if the other five differences all had the same sign, the smallest possible two-sided p-value would be 2/32 = 0.0625. The planned 0.05 rule was therefore unattainable on this sample.
+
 Post-score diagnostics also show how shallow this comparison is. The previous excursion below 10 m never passed 50 m in 25/41 cases and never passed 300 m in 28/41. All 13 cases whose excursion passed 300 m lasted at least 20 minutes. Of the 16 excursion-duration misses, 11 followed excursions that did not pass 300 m. These are descriptive, post-score diagnostics; no new depth cutoff or forecast was tested, and they do not support a general inference about last-dive length.
 
-As a post-score rival check, descent minus excursion-duration accuracy was +0.250567 date-weighted (exact two-sided sign-flip `p = 0.125`); without 31 March it was +0.181217 (`p = 0.25`). The date differences are 0, +0.5, 0, 0, +0.142857, +0.444444 and +0.666667. Three dates are tied at zero, leaving four nonzero dates; therefore the smallest attainable two-sided p-value for this comparison is 0.125, not 0.0625. A `p ≤ .05` result is unattainable with this date-sign test and sample, even before considering dependence.
+As a post-score rival check, descent minus excursion-duration accuracy was +0.250567 date-weighted (exact two-sided sign-flip `p = 0.125`); without 31 March it was +0.181217 (`p = 0.25`). The date differences are 0, +0.5, 0, 0, +0.142857, +0.444444 and +0.666667. Three dates are tied at zero, leaving four nonzero dates; therefore the smallest attainable two-sided p-value for this comparison is 0.125. A `p ≤ .05` result is unattainable with this date-sign test and sample, even before considering dependence.
 
 The complete miss lists use the S01 dialogue row numbers (header = row 1):
 

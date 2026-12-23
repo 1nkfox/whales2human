@@ -1,4 +1,4 @@
-"""Exploratory W02 previous-dive memory comparison on the fixed 45-row manifest."""
+"""W02 previous excursion below 10 m on the fixed 45-row manifest."""
 import argparse
 import csv
 import hashlib
@@ -67,7 +67,7 @@ def load_tag(path, tag, pins):
     return depth, visits_for_depth(depth)
 
 
-def summarize(cases):
+def summarize(cases, predictor="sound"):
     by_date = defaultdict(list)
     for c in cases:
         by_date[c["date"]].append(c)
@@ -75,7 +75,7 @@ def summarize(cases):
     date_diff = {}
     for date in dates:
         rows = by_date[date]
-        date_diff[date] = sum(c["sound"] == c["away"] for c in rows) / len(rows) - sum(c["memory"] == c["away"] for c in rows) / len(rows)
+        date_diff[date] = sum(c[predictor] == c["away"] for c in rows) / len(rows) - sum(c["memory"] == c["away"] for c in rows) / len(rows)
     observed = sum(date_diff.values()) / len(dates)
     permuted = []
     for signs in itertools.product((-1, 1), repeat=len(dates)):
@@ -147,6 +147,7 @@ def main():
             cases.append({
                 "date": event["date"], "tag": tag, "row": row,
                 "memory": int(duration >= 1200), "sound": int(event["fast"]),
+                "maximum_depth": float(depth[depart:v1+1].max()),
                 "movement": int(event["descending"]), "away": int(event["away"]),
             })
     if len(cases) != 41 or len(excluded) != 4:
@@ -171,6 +172,19 @@ def main():
     print(f"  equal-date sound-minus-memory={bmean:+.6f}; exact date sign-flip p={bp:.6f}; verdict={bverdict}")
     for d in sorted(bm):
         print(f"  {d}: n={len(bm[d])}")
+    # Post-score description only. Depth never enters the forecast.
+    for limit in (50, 300):
+        print("excursions not deeper than", limit, sum(c["maximum_depth"] <= limit for c in cases))
+    print("deeper than 300 m and at least 20 minutes",
+          sum(c["maximum_depth"] > 300 and c["memory"] for c in cases))
+    print("misses following excursions no deeper than 300 m",
+          sum(c["maximum_depth"] <= 300 and c["memory"] != c["away"] for c in cases))
+    for panel, subset in (("all", cases), ("without March 31", no_march)):
+        for model in ("sound", "movement"):
+            _, diffs, gain, tail, _ = summarize(subset, model)
+            k = sum(abs(x) > 1e-12 for x in diffs.values())
+            print(panel, model, "minus excursion", f"{gain:+.6f}", "p", f"{tail:.6f}",
+                  "tied dates", len(diffs) - k, "minimum two-sided p", min(1, 2 ** (1-k)))
 
 
 if __name__ == "__main__":
