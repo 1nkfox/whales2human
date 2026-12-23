@@ -122,3 +122,19 @@ Rules the text above left open, settled while writing the program. No arm had be
    one draw per exchange, added to every label. Its size is set on 30 worlds so that `ALL` rises by .04 on average.
 8. **Draws in the made worlds.** 199 rotations and 199 bootstrap draws per world, to keep the run short. The real score uses 1,999.
 9. **Program.** The scorer uses NumPy. The recount uses the standard library only and shares no code with it.
+
+## Control results, 23 December 2026, before any real arm was scored
+
+[Output](controls.txt) of `score.py controls`. It uses planted and made data only.
+
+10. **`SIZE` is a valid certificate.** Of the false pairs made by cutting a wearer's voice in two, 0.1% pass it (0.9% for all voices). The limit was 10%.
+11. **`SIZE` is weak.** Only 6 days have 10 scored codas there (236 codas, 532 near pairs). When a shared tempo of the reported size is
+    planted between all voices, `ALL` passes in 80% of worlds, `OVERLAP` in 72% and `SIZE` in 14%, so the joint rule gives "labels do not explain it" in 13%.
+    This is below the 50% set above. **A miss in `SIZE` will therefore be called undecided, and not evidence for split labels.**
+    With no link planted, `SIZE` is at most a third of .04 with its upper end below .04 in 50% of worlds, `OVERLAP` in 71%.
+12. **Tried on control data, not adopted.** Other limits for `SIZE` (quality 0.15 to 1.0 ms, difference 0.2 to 0.5 ms) pass in 18 to 43% of 100 worlds, never in half.
+    Certifying only the near pairs passes in 26% and falls to −.029 when wrong labels are planted, because the uncertified far pairs then hold the whale's own codas.
+    Arms, limits and the decision rule stay as first written.
+13. **A control added.** In worlds with no link, 10% of codas are credited to another voice of their exchange. 10% is about the ceiling that
+    [T-1232](../../theories/current/wrong-labels.md) derives from overlaps. This gives `ALL` +.012 and `OVERLAP` +.007 on average, and `SIZE` −.002.
+14. **Printed beside each step:** its mean under the rotation, as the review of #1866 asked.
