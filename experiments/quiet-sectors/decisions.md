@@ -128,3 +128,28 @@ No independent encounters remain in this comparison.
   arrivals, reflections or false matches. The rotated sectors are
   controls for accidental matches, without ground truth. Do not tune
   another detector on these recordings.
+
+**23 December, post hoc check scored.** Code in 477fc7440. Joint
+steering recovered 10/171 and 25/171. It found five forward matches
+(all five among 52 with controls), eight matches in the 393 comparison
+directions and 26/29 reverse pairs. Three forward matches were on
+one deployment. Four had no hit under the primary rule, and even in
+line 1092 the two first quartets shared just one peak. We inspected
+their times, original sector marks and first strong angles. [All
+votes](steered.csv) and [output](steering.txt) remain exploratory.
+
+As an assignment check only, use the same separate delay calculation
+as for 1092 on each first steered quartet in the matched forwards and
+their rotations, including all eight control hits. At each fixed time
+apply a third-order 1.8–7.2 kHz zero-phase Butterworth bandpass on
+±640 samples (right excluded) and take ±32 samples inclusive about
+the peak. Upsample 32 times by polyphase filtering and use a symmetric
+Hann window between the two end samples. Take the largest correlation
+for each of the six pairs within ±9 original samples. Fit the vector
+by least squares. Report offsets from the center, RMS misclosure and
+calibrated lengths. Count peaks that agree to <6° in azimuth and
+≤8° in elevation with RMS <0.5 sample and length within 0.12 of
+one, as in the geometric part of the original check. No replacement
+times or votes. Amplitude ratios and competing correlation lobes can
+affect both methods. This is a check on identification at the array,
+not an independent observation of a whale.
