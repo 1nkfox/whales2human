@@ -160,7 +160,7 @@ def main(rpath,dpath,out):
    assert a['conflicts']==b['conflicts'],(p,m,'conflicts',a['conflicts'],b['conflicts'])
    assert abs(a['primary']-b['primary'])<1e-12,(p,m,'primary')
    assert a['phase']==b['phase'],(p,m,'phase',a['phase'],b['phase'])
-   if m!='drop_join': assert primary['panels'][p]['changed_vs_drop_join'][m]['n_changed']==b['changed_vs_drop_join'][m]['n_changed'],(p,m,'changes')
+   if m!='drop_join': assert primary['panels'][p]['changed_vs_drop_join'][m]['n_changed']==result['panels'][p]['changed_vs_drop_join'][m]['n_changed'],(p,m,'changes')
  print('Independent stdlib source reconstruction + separate scoring implementation agrees for every panel/treatment denominator, conflict count, score, phase-null summary and changed-triple count.')
 
 if __name__=='__main__':

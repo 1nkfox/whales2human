@@ -54,3 +54,6 @@ After fixing the ending ratio, the checker reached its final equality assertions
 ### 2026-12-23 · Independent comparison-path correction
 
 The independent checker now matched source rows, eligibility, ending classes, conflict counts, score and phase null, but a final equality assertion looked for change counts inside one treatment object instead of its panel-level comparison object. Corrected the assertion path. No handoff was made from the failed assertion run.
+### 2026-12-23 · Independent change-count assertion correction
+
+A second checker assertion still addressed the comparison summary on the treatment object rather than the panel object. Corrected its right-hand side; all main statistics had matched before this path error. Rerun the independent checker before accepting validation.
