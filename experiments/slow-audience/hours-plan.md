@@ -31,3 +31,11 @@ A shared cause, such as food that draws them all, puts as many other whales befo
 ## What it cannot tell
 
 Two effects may cancel: whales that come to slow clicks, and males that begin to make them once others have come. A whale that answers by coming no nearer than we can hear is missed, as is one that is silent. The recorder hears usual clicks for some kilometres, slow clicks from further, so a caller may be beyond the place we count.
+
+## Outcome, 2026-12-23
+
+Scored once on 2023 and 2024 to 2025 with `hours.py` as frozen in c440555ba, then on branch `claude/slow-click-listeners`. [Output](hours-test.txt). 428 hours with slow clicks in 56 weeks.
+
+After less before, 1 to 3 hours: **-0.02 whales (-0.11 to +0.07), -3% (-13% to +9%) of 0.82. Neither drawn nor driven away, by the rule.**
+
+**A correction to "Seen before".** We wrote that the number of whales in the hours around had not been looked at. That is wrong. Our page of the first test had already printed something close for all three seasons, without a vote: [hunting whales 1 to 2 hours after a bout less before](../slow-listeners/after.txt), +0.13 (-0.08 to +0.32) in 2023 and +0.12 (-0.01 to +0.24) in the other two. It counted the caller too and only hours that had been read. We noticed this after the score. So this test is a planned recount with a stricter rule, not a blind one.

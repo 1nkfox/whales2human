@@ -36,3 +36,13 @@ Our guess: no audience effect. Reported without a vote: 15 and 60 degrees, one h
 - The audience is what our recorder hears. Whales that are silent, or far from us and near the caller, are missed.
 - Slow clicks carry further than usual clicks. They may be meant for whales many kilometres away. Then the number near by should not matter, as we expect.
 - A caller is a direction, not a known male. Two effects may cancel: more listeners, and fewer males among larger companies. The comparison within two hours limits that but does not remove it.
+
+## Outcome, 2026-12-23
+
+Scored once with `audience.py` as frozen in 512187e9b. [Output](audience-test.txt).
+
+Odds of slow clicks for each other whale: **x1.02 (0.87 to 1.21)**, 421 recordings in 47 weeks. **No audience effect, by the rule.**
+
+- The two seasons differ: 2023 x0.90 (0.75 to 1.08), 2024 to 2025 x1.23 (0.90 to 1.60). The second alone is undecided. [Each season](audience-seasons.txt).
+- [Planted rows](audience-planted.txt): 88 and 89% found, 84 to 91% with one to six others.
+- [Power](audience-power.txt), computed after the score on the same sets: with no effect the test says so in 86% of trials, a true x1.25 is found in 90% and missed as "no effect" in 2%.
