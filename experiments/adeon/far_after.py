@@ -1,7 +1,7 @@
 """After the score of far.py: could the test have seen a shared course, and what about the days it left out? Nothing here votes.
 
     python3 far_after.py control far-control.csv WORK [WORK ...]     pairs of recorders where the shared course is known
-    python3 far_after.py whales far-whales.csv far-test.csv far-development.csv WORK [WORK ...]     rhythm, band and level of every whale
+    python3 far_after.py whales far-whales.csv far-test.csv.gz far-development.csv.gz WORK [WORK ...]     rhythm, band and level of every whale
     python3 far_after.py files far-files.csv WORK [WORK ...]         size and MD5 of every recording read, from the archive
     python3 far_after.py figure far.png
     python3 far_after.py compare                                     all numbers of the page, from the tables, two minutes
@@ -121,8 +121,8 @@ def compare():
     for r in rows("far-codas.csv"):
         used.setdefault(r["station_day"], set()).add(r["used_by"])
     early = {r["station_day"] for r in rows("far-spent.csv")}
-    season = {k: v for k, v in far.read(HERE / "far-test.csv")[0].items() if k[1][3:] < LAST.get(k[1][:3], "9")}
-    before = far.read(HERE / "far-development.csv")[0]
+    season = {k: v for k, v in far.read(HERE / "far-test.csv.gz")[0].items() if k[1][3:] < LAST.get(k[1][:3], "9")}
+    before = far.read(HERE / "far-development.csv.gz")[0]
     sets = {"2018-2019": far.pairs(season), "2019-2020": far.pairs(before)}
     c = rows("far-control.csv")
     known = np.array([r["station_day"] for r in c]), np.array([[r["cosine"], r["drift_1"], r["drift_2"]] for r in c], float)

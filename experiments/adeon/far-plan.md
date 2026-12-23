@@ -34,7 +34,7 @@ Hours enter with at least 30 low clicks in the first 45 s. In 2019-2020 such hou
 
 ## What we saw in development
 
-[All output](far-development.txt), [every whale](far-development.csv). Score **+0.61** (0.46 to 0.74) from 132 pairs on 44 station-days. Whales of different days at the same bearings give +0.04, 95% below +0.21.
+[All output](far-development.txt), [every whale](far-development.csv.gz). Score **+0.61** (0.46 to 0.74) from 132 pairs on 44 station-days. Whales of different days at the same bearings give +0.04, 95% below +0.21.
 The settings above are the first we tried. We did not vary them after seeing a score. The same measure gave +0.37 (0.29 to 0.45) on BLE 2018-2019, where the shared course is known.
 
 ## Prediction and failure

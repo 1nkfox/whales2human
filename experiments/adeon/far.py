@@ -10,6 +10,7 @@ same side of the lander the drifts have the same sign, on opposite sides opposit
 sum(cos * z1 * z2) / sum(|cos * z1 * z2|), from -1 to +1, where z is a drift divided by its error, cut at 3."""
 import argparse
 import csv
+import gzip
 import json
 import pickle
 from multiprocessing import Pool
@@ -178,8 +179,12 @@ def make(work, jobs):
           f"{sum(n)} whales in {len(n)} files, {sum(x > 1 for x in n)} files with two or more")
 
 
+def table(path, mode="rt"):
+    return gzip.open(path, mode) if str(path).endswith(".gz") else open(path, mode)
+
+
 def write(out, works):
-    with open(out, "w") as f:
+    with table(out, "wt") as f:
         f.write("recording,station_day,tilt,whale,second,bearing\n")
         for w in works:
             for tilt, files in enumerate(pickle.load(open(w / "far.pkl", "rb"))["found"]):
@@ -191,7 +196,7 @@ def write(out, works):
 
 def read(path):
     out = [{} for _ in range(7)]
-    for r in csv.DictReader(open(path)):
+    for r in csv.DictReader(table(path)):
         out[int(r["tilt"])].setdefault((r["recording"], r["station_day"]), {}).setdefault(int(r["whale"]), []).append((float(r["second"]), float(r["bearing"])))
     return [{k: [np.array(w) for w in v.values()] for k, v in f.items()} for f in out]
 
