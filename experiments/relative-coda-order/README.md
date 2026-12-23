@@ -14,6 +14,8 @@ The annotated recordings supplied **zero eligible contrasts**. Of 1,019 marked w
 | At least one type outside the five | 2 | 2 |
 | Scored | **0** | **0** |
 
+A [review follow-up](https://github.com/DenisSergeevitch/whales2human/pull/1698#pullrequestreview-6473680299) checked the two pairs excluded by the vocabulary rule. Both were `3D` followed by `3D` at both margins. All 11 pairs at 0.5 s thus repeated a form. Including those labels would still leave no contrast. The five-form rule and the original counts above are unchanged.
+
 A separate selector written from the archived fields, without importing the forecast implementation for the data recount, reproduced all gates through cue type and separated the two kinds of type exclusion. A fictitious recency plant verified that the scorer rewards correct order and penalizes reversal. Changing a fictitious X's form and end left the baseline features and probabilities unchanged.
 
 Coda annotations are from Assayag, Gero, Paradise and Diamant and the DSWP, [S19A](../../SOURCES.md#s19a-retagged-deployment). Its encounter views overlap those of T-1280, T-473, T-1164, T-1443 and S01. Coverage is incomplete for an all-voices sequence and timing is from one tag per date. The outcome-free exclusions are specific to this design. The count gives no effect-size bound or conclusion about listening. The next decisive observation is repeated order reversals of the same distinct forms across continuously annotated encounters, with independently localized sources and comparable wearer histories.

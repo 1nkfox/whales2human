@@ -51,4 +51,4 @@ New encounters with a documented identity for the heard caller and several times
 
 ## Two-form order extension
 
-[Draft #1698](https://github.com/DenisSergeevitch/whales2human/pull/1698) tested whether cue order matters when both distinct types are available. The [replay](../../experiments/relative-coda-order/README.md) found zero eligible contrasts among 1,019 marked wearer starts. An order effect remains unestimated.
+[#1698](https://github.com/DenisSergeevitch/whales2human/pull/1698) tested whether cue order matters when both distinct types are available. The [replay](../../experiments/relative-coda-order/README.md) found zero eligible contrasts among 1,019 marked wearer starts. An order effect remains unestimated.

@@ -32,6 +32,7 @@ for margin in (0.5, 1):
     stages = Counter()
     reasons = Counter()
     observations = []
+    outside = Counter()
     for marks in streams.values():
         focal = sorted([m for m in marks if m[3] == "1.0"], key=lambda m: (m[0], m[2]))
         stages["anchor"] += bool(focal)
@@ -68,6 +69,7 @@ for margin in (0.5, 1):
             elif any(not typ or "NOISE" in typ.upper() for typ in form):
                 reasons["blank/noise"] += 1
             else:
+                outside[form] += 1
                 reasons["typed outside five-form vocabulary"] += 1
             observations.append((x[2], earlier[2], later[2]))
     expected = Counter(anchor=124, boundary=358, count=519, timing=7 if margin == .5 else 11)
@@ -75,6 +77,8 @@ for margin in (0.5, 1):
     assert len(observations) == (11 if margin == .5 else 7)
     assert reasons == Counter({"same recognized type": 9 if margin == .5 else 5,
                                "typed outside five-form vocabulary": 2}), reasons
+    assert outside == Counter({("3D", "3D"): 2}), outside
+    print(margin, "outside vocabulary:", dict(outside))
     print(margin, "recount:", dict(stages), "last-two forms:", dict(reasons))
 
 
