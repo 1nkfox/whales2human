@@ -57,7 +57,7 @@ This is an audit of a timing association on old, reused annotations, not a biolo
 
 ## Owner-review exploratory correction (2026-12-23)
 
-This is a dated post-result reanalysis prompted by [owner review 6474426120](https://github.com/DenisSergeevitch/whales2human/pull/1911#pullrequestreview-6474426120). It preserves the original score and its interpretation above. The revised analysis remains exploratory and reuses the same S01 release; it is not a confirmation or a causal test.
+The coordinator read [owner review 6474426120](https://github.com/DenisSergeevitch/whales2human/pull/1911#pullrequestreview-6474426120) after the original analysis had been scored; the review comment’s authoring time relative to that score is not established here. The correction below was therefore a post-result step in this work sequence and is exploratory. It preserves the original score and reuses the same S01 release; it is not a confirmation or a causal test.
 
 ### Source and duplicate audit
 
