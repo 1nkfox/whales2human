@@ -19,3 +19,5 @@ Frozen before the length of any rest was set beside the length of a hunt. Owner 
 **Rivals if it holds:** a slow change of the prey through the day that lengthens both, beyond the place in the record. It would show as strongly between the rest and the hunt before the last. Social stays at the surface, cut by the limit of 30 minutes.
 
 **Power** is reported before the score. **Check:** a second program that uses ranks within tags, and depth records of [S06](../../SOURCES.md#s06-depth-and-posture) for the stay at the surface itself. Its tags are in this table too, so that is a check of the measure and no new sample.
+
+**Power, before the score:** 875 rests on 87 tags and 70 dates. A hunt 2% longer after a rest 10% longer would be found in 54% of made-up sets, one 3% longer in 88%, with 3% false alarms.
