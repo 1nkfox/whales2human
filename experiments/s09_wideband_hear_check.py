@@ -966,10 +966,10 @@ def main() -> None:
             pm = rec["partner_matches"][ob]
             if d_ob is None or len(pm) < 30:
                 continue
-            dd_m = abs(d_ob - d_ref)
-            if dd_m <= 3.0 and (best_sd is None or len(pm) > len(rec["partner_matches"][best_sd])):
+            delta_d = abs(d_ob - d_ref)
+            if delta_d <= 3.0 and (best_sd is None or len(pm) > len(rec["partner_matches"][best_sd])):
                 best_sd = ob
-            if dd_m >= 5.0 and (best_cd is None or len(pm) > len(rec["partner_matches"][best_cd])):
+            if delta_d >= 5.0 and (best_cd is None or len(pm) > len(rec["partner_matches"][best_cd])):
                 best_cd = ob
         for tag, ob in (("same_depth", best_sd), ("cross_depth", best_cd)):
             if ob is None:
