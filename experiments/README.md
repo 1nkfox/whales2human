@@ -44510,6 +44510,33 @@ Each takes under a minute. Expect agreement +0.699, p .0001, `they change togeth
 - Plan (`3cc6d386d`): [plan.md](tempo-agreement-scale/plan.md) · Score: [score.py](tempo-agreement-scale/score.py) · Independent check: [check.py](tempo-agreement-scale/check.py) · Post-hoc falsification: [posthoc_falsify.py](tempo-agreement-scale/posthoc_falsify.py) · Report: [tempo-agreement-scale.md](../theories/current/tempo-agreement-scale.md)
 - Run: `python3 -I experiments/tempo-agreement-scale/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"` and `python3 -I experiments/tempo-agreement-scale/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"`
 
+## Galapagos cross-era
+
+[Plan](galapagos-cross-era-plan.md) · [analysis](galapagos_cross_era.py) · [independent check](galapagos_cross_era_check.py) · [result](../discoveries/galapagos-cross-era.md).
+[T-201](https://github.com/DenisSergeevitch/whales2human/pull/201) compares
+[S02](../SOURCES.md#s02-pacific-codas) Galápagos (`GAL`, 1978–2014) with
+[S03](../SOURCES.md#s03-galapagos-codas) Galápagos (2023). The W01 rule is unchanged.
+Both CSVs under the external `D`; SHA-256 checked. Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/galapagos_cross_era.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" \
+    --csv experiments/galapagos-cross-era-by-group.csv --boot 10000 --seed 201
+python3 -I experiments/galapagos_cross_era_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect S02 GAL n=10959 (≤5 clicks 5008/10959, median 6, ≥9 fraction 0.136) and
+S03 n=687 (≤5 clicks 480/687, median 5, ≥9 0.083). The seven clan rows sum to
+10,653; 306 S02 GAL codas have clan label `#N/A`, and 126 of them have at most
+five clicks. Gate 1 is a screen fixed after those summaries were seen. Gate 3
+date-bootstrap intervals are median clicks [-1.00, +0.00] and ≥9 fraction
+[-0.088, -0.018]; only the second excludes 0. The frozen script label
+`consistent with clan mix` records only that three S03 marginals fall inside the
+seven-clan ranges. W01: S02 GAL eligible 164, ≤11 pool 122/164 (74.4%); S03
+eligible 18, ≤11 pool 13/18 (72.2%). The check prints `OK: independent recount
+agrees on every decisive count.` No manual steps; no source rows republished.
+
 ## Strangers
 
 [Result](../theories/current/strangers.md) · [Plan](strangers/plan.md) · [Expected output](strangers/output.txt).
