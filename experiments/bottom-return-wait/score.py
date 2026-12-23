@@ -249,9 +249,7 @@ def analyze(rows):
             b = fit(x[0], target, drop[dive_index] / sizes[dive_index])[0][2]
             deletions.append(b)
             print("DIVE LANDMARK", d, sizes[j], "deletion", f"{100*b:.9f}")
-    if len(rows) < 100 or len(dives) < 6 or spread < .05 or rms < .01:
-        print("LANDMARK insufficient coverage or delay variation, unresolved")
-        return
+    supported = len(rows) >= 100 and len(dives) >= 6 and spread >= .05 and rms >= .01
     rng = np.random.default_rng(1793)
     boot = []
     for _ in range(1999):
@@ -273,7 +271,9 @@ def analyze(rows):
     fraction = (at_least + 1) / 2000
     print("LANDMARK 95% interval, finite draws:", display(100 * np.array([lo, hi])), len(finite))
     print("LANDMARK rotation at least, fraction:", at_least, f"{fraction:.6f}")
-    if (len(finite) >= 1900 and beta[0] > 0 and beta[2] >= .1 and lo > 0 and fraction <= .05
+    if not supported:
+        print("LANDMARK insufficient coverage or delay variation, unresolved")
+    elif (len(finite) >= 1900 and beta[0] > 0 and beta[2] >= .1 and lo > 0 and fraction <= .05
             and all(v > 0 for v in deletions) and all(v > 0 for v in offset)):
         print("LANDMARK directional support within this encounter")
     elif len(finite) >= 1900 and hi < .1 and all(v < .1 for v in offset):
@@ -306,6 +306,10 @@ def main():
         print("ORDER example (dive click track knot delay preceding following margin):", *ex)
     print("ORDER largest margin after deletion, min/max:",
           min(max(v for j, v in largest.items() if j != d) for d in largest), max(largest.values()))
+    for dive in counts:
+        remaining = [r[-1] for r in order if r[0] != dive]
+        print("DIVE ORDER deletion", dive, sum(v > .010 for v in remaining),
+              sum(v > .025 for v in remaining), f"max margin {max(remaining, default=np.nan):.9f} s")
     if args.cases:
         with args.cases.open("w", encoding="utf-8", newline="\n") as out:
             out.write("dive\tclick\ttrack\tknot\tdelay_s\tpreceding_s\tfollowing_s\tmargin_s\tlandmark\n")
