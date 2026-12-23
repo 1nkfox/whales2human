@@ -36841,6 +36841,32 @@ python -I experiments/rare_types_check.py "$D/pacific_coda_data.csv"
 ```
 
 Expect **29 rare types, 3674 of 18976 codas**, then **325 (8.8%)** at 5.0% errors, then **matched by any 15.3%** and **32.3%**. `--score 3` takes about 25 minutes on three processes, `--control` about 12, the others seconds. The last line needs no packages and gives the same matches (562 and 1,185 rows). In the output a parent beside a match of 0.00 is only the first in the list.
+Expect **29 rare types, 3674 of 18976 codas**, then **325 (8.8%)** at 5.0% errors with equal click odds and **at most 1211 (33.0%)** with nothing assumed, then **matched by any 15.3%** and **32.3%**. `--score 3` takes about 25 minutes on three processes, `--control` about 12, the others seconds. The last line needs no packages, stops unless the table has the expected SHA-256, and gives the same matches (562 and 1,185 rows) and the same 1211. In the output a parent beside a match of 0.00 is only the first in the list.
+<a id="count-rhythm"></a>
+
+## T-1650 · Click count and rhythm
+
+[Finding](../theories/current/count-rhythm.md) · [plan](count-rhythm-plan.md) · [checks on shuffled data](count-rhythm-development.txt) · [output](count-rhythm-results.txt) · [later checks](count-rhythm-stress.txt) · [second program](count-rhythm-check.txt). Needs Python 3.10 or later with NumPy and the three tables of [T-1298](#longer-faster) in `$D`. Only the Pacific table, [S02](../SOURCES.md#s02-pacific-codas) version 2, is scored. Run from the repository root.
+
+```sh
+T="$D/DominicaCodas.csv $D/pacific_coda_data.csv $D/data_MedSpermWhales_RawCodas.csv"
+python -s -E experiments/count_rhythm.py $T --count --control
+python -s -E experiments/count_rhythm.py $T --score
+python -s -E experiments/count_rhythm_stress.py $T
+python -I experiments/count_rhythm_check.py "$D/pacific_coda_data.csv"
+```
+
+Expect **62** encounters, then link **+0.616** and **READING: shared rhythm beyond clan**, then **+0.755** for slow endings only, then **+0.616** again. `--control` takes two minutes, `--score` about ten and the others under one. A NumPy warning about an invalid divide comes from strata left empty on purpose and is harmless.
+
+The [independent check](../theories/current/count-rhythm.md#independent-check-22-december-2026) needs NumPy 2 and only the Pacific table:
+
+```sh
+for s in recount attacks followups wrong_counts joins; do
+  python -s -E experiments/count-rhythm-audit/$s.py "$D/pacific_coda_data.csv"
+done
+```
+
+Expect [+0.617](count-rhythm-audit/recount.txt) over 64 encounters from the first and [+0.616](count-rhythm-audit/attacks.txt) over 62 from the second. Each takes up to two minutes.
 <a id="missed-click-slope"></a>
 
 ## T-1554 · Missed clicks and faster long codas
