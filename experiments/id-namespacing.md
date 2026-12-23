@@ -66,3 +66,22 @@ curl -fsSL "$base/f2ca077273316398d77b6bdc8ea0d627ca8a263d/experiments/id-nameat
 python3 -IB experiments/id_namespacing.py ../inputs "$tmp/anchors.csv" "$tmp" "$tmp/marks.csv"
 git diff --exit-code -- experiments/id-namespacing-*.csv
 ```
+
+## What changes with a shorter exclusion interval?
+
+These follow-ups were planned after the spacing result. The
+shorter interval is twice the matching tolerance. Reference
+isolation stayed fixed. Run the first replay before the third.
+
+- [Catalogue detection](id-nameguard.md). With 13 peaks per
+  second the number of matched isolated marks rose from 861
+  to 959 of 1,116. Of the 20 preselected quartets, 14 survived
+  instead of ten.
+- [Other recordings](id-rowguard.md). At 13 peaks per second,
+  clean matches rose by 44 on Remote and fell by 11 on S04.
+  With just four peaks they fell by 53 and 29 respectively.
+- [Catalogue assignment](id-guardgroup.md). Selecting peaks with
+  annotation assistance added one correct pair. Without that
+  assistance, both radii gave zero exact assignments across the
+  257 seconds. The extra detected marks do not demonstrate
+  improved identification.
