@@ -50,7 +50,16 @@ def rebuild(data, groups):
                     k for k, op in enumerate(left) if op[0][0] + time[a] > right[j][0][0] + time[b] + 1200000000
                 ]
                 future = (left[later[0]][2] - left[later[0] - 1][2]) / 8 if later else np.nan
-                records[key].append([y, own, usual, full - m, full, full + 50 * cue, older, future])
+                # Depth audit. Work in common-clock midpoints, withholding the latest available A depth.
+                mid = right[j][0][0] + time[b] + 900000000
+                points = [(v[0][0] + time[a] + 900000000, v[3]) for v in left if np.isfinite(v[3])]
+                known = [(t, d) for t, d in points if t + 420000000 <= cut + time[b]]
+                ahead = [(t, d) for t, d in points if t > mid + 1200000000]
+                old = known[-2][1] if len(known) > 1 else np.nan
+                new = ahead[0][1] if known and ahead else np.nan
+                smooth = np.interp(mid, *zip(known[-2], ahead[0])) if len(known) > 1 and ahead else np.nan
+                rivals = own + (np.array([old, new, smooth]) - prev) / 4
+                records[key].append([y, own, usual, full - m, full, full + 50 * cue, older, future, *rivals])
     return {k: np.mean(v, axis=0) for k, v in records.items()}
 
 
@@ -85,6 +94,7 @@ def check(path):
     report(extended)
     del data
 
+    import depth_check
     import movement
     import score
 
@@ -94,7 +104,10 @@ def check(path):
         pred = movement.combine(tracks, screen)
         assert pred.keys() == alt.keys()
         for p, y, after in movement.evaluate(tracks, pred):
-            row = np.array([y, p.own, p.usual, p.h, p.full, p.full + p.beat, p.earlier, after], dtype=float)
+            rivals = depth_check.alternatives(p, tracks)
+            row = np.array(
+                [y, p.own, p.usual, p.h, p.full, p.full + p.beat, p.earlier, after, *rivals], dtype=float
+            )
             np.testing.assert_allclose(alt[p.b, p.j], row, atol=1e-8, rtol=0)
         seen = 0
         for day, clocks in group.items():

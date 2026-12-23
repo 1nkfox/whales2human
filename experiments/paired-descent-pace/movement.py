@@ -256,19 +256,20 @@ def summarize(rows):
             print(label, "0")
 
 
-def matches(a, b, f, displacement):
+def matches(a, b, f, displacement, marks=None):
     """Signed differences (B minus A) at matched starts. Every B mark must be observable."""
     op = a.opens[f.i]
+    marks = op.marks if marks is None else marks
     stop = b.opens[f.j].start + 180 * U
     shift = b.opens[f.j].start - f.lag - op.start + displacement * U
     found = set()
-    for i, x in enumerate(op.marks[:-5]):
+    for i, x in enumerate(marks[:-5]):
         u = x + shift
         lo = bisect_left(b.t, u - 2_500_000)
         hi = min(len(b.t) - 5, bisect_right(b.t, u + 2_500_000))
         if lo >= hi:
             continue
-        d = [y - x for x, y in pairwise(op.marks[i : i + 6])]
+        d = [y - x for x, y in pairwise(marks[i : i + 6])]
         if min(d) < U // 5 or max(d) > 3 * U or pstdev(d) <= 25000:
             continue
         for k in range(lo, hi):
