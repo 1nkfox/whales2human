@@ -79,6 +79,22 @@ def draw(d, sd, part, rng):
     return np.array([rng.multinomial(int(n), q) for n, q in zip(d.counts.sum(1), p)], float)
 
 
+def one_type(d, share, rng):
+    """After review: days dealt within each whale, then a share of the calls of every whale on a day
+    becomes one type, drawn for that unit and day from the calls of the unit."""
+    counts = d.counts[d.orders(1, rng)[0]].copy()
+    unit = np.array([k[0] for k in d.cells])
+    for day in np.unique(d.day):
+        at = np.flatnonzero(d.day == day)
+        pool = d.counts[unit == unit[at[0]]].sum(0)
+        t = rng.choice(len(pool), p=pool / pool.sum())
+        for a in at:
+            gone = rng.binomial(counts[a].astype(int), share)
+            counts[a] -= gone
+            counts[a, t] += gone.sum()
+    return counts
+
+
 def spread(x):
     return (x ** 2).sum(1).mean()
 
@@ -87,12 +103,23 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("table")
     a.add_argument("--part", type=float, help="planted worlds with this common part, instead of the score")
+    a.add_argument("--type-share", type=float, help="after review: this share of all calls of a day is one type common to the unit")
     a.add_argument("--worlds", type=int, default=400)
     a = a.parse_args()
     table, rng = read(a.table), np.random.default_rng(23122026)
     d = Days(table)
     x = d.lean(d.counts)
     real = d.shared(x)[0]
+    if a.type_share is not None:
+        got, both = [], 0
+        for _ in range(a.worlds):
+            y = d.lean(one_type(d, a.type_share, rng))
+            got.append(d.shared(y)[0])
+            both += d.p(y, 999, rng) <= .05 and d.p(y, 999, rng, True) <= .05
+        got = np.array(got)
+        print(f"one common type in {a.type_share:.0%} of the calls: shared part median {np.median(got):+.3f}, "
+              f"found in both shuffles in {both}, larger than the real one in {(got > real).sum()} of {a.worlds}")
+        return
     if a.part is not None:
         lo, hi = 0., 8.
         for _ in range(9):

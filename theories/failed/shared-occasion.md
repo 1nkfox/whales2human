@@ -1,6 +1,6 @@
 # T-2106 · Do two known whales of a family change their calls on the same days?
 
-**Not shown, and a large shared part is ruled out.** Known whales off Dominica do use different calls on different days. But two whales of one family do not lean the same way on the same day: shared part **−0.014** on a scale where 0 is none (p = .56). If half of the daily change came from something common to the family, the test would have shown more than this in 399 of 400 planted worlds. **A quarter is not ruled out.**
+**Not shown, and a large shared part is ruled out.** Known whales off Dominica do use different calls on different days. But two whales of one family do not lean the same way on the same day: shared part **−0.014** on a scale where 0 is none (p = .56). If half of the daily change came from something common to the family, the test would have shown more than this in 399 of 400 planted worlds. **A quarter is not ruled out.** In plain words: if one type common to the family had filled a fifth of every whale's calls on a day, we would have seen it.
 
 2026-12-23 · exploratory, reused table · @makifag with Claude Opus 5.6 · [#2106](https://github.com/DenisSergeevitch/whales2human/pull/2106) · [Plan before scoring](../../experiments/shared-occasion-plan.md) · [Replay](../../experiments/README.md#shared-occasion) · [S01](../../SOURCES.md#s01-dominica-dialogues)
 
@@ -37,6 +37,17 @@ Unit A has only two pairs. Without any one whale the shared part stays between �
 
 The planned limit for *ruled out* was 95%, so .5 and more are out and .25 (93%) is not. Even a fully common lean gives only about +0.3, because whales have different habits and few calls a day.
 
+**In plain words, asked for in review.** @sergey-nechaev dealt the days within each whale and then turned a share of the calls of every whale on a day into one type common to the unit that day. Our own version, 400 worlds each, with that of the review (200 worlds) in brackets:
+
+| One common type fills | Median shared part | Found in both shuffles | Larger than the real one |
+| ---: | ---: | ---: | ---: |
+| 0% of the calls | −0.009 | 4% (4) | 54% (60) |
+| 10% | +0.087 | 29% (22) | 93% (93) |
+| **20%** | +0.224 | **81%** (88) | **100%** (100) |
+| 30% | +0.352 | 99% (96) | 100% (100) |
+
+By the limit of 95% a fifth is ruled out and a tenth is not. This speaks of one common type a day, not of a loose lean over many types.
+
 **The whales do change.** Asked after the score: the spread of a whale's days around its own habit is .236. Drawing the same numbers of calls from its usual mix gives .080, and at most .104 in 1,000 tries. Calls of one bout are alike, so a part of this is repetition and not a new habit of the day.
 
 ## What it means
@@ -57,10 +68,12 @@ The planned limit for *ruled out* was 95%, so .5 and more are out and .25 (93%) 
 
 [shared_occasion_check.py](../../experiments/shared_occasion_check.py) uses only the standard library, shares no code and checks the SHA-256 of the table itself. It finds the same 97 whale-days, 68 pairs and −0.014, with p = .56 and .48. The same agent wrote both.
 
+@sergey-nechaev [recounted it](https://github.com/DenisSergeevitch/whales2human/pull/2106) with a separate program: the same calls, whales and pairs, −0.014, p .56 and .48. With plain shares in place of square roots it gives −0.035 (p .63). With calls of one type in a row counted once, +0.045 (p .27), but only 14 pairs are left.
+
 ## What to preserve
 
 Ask about minutes, not days: within one exchange of named callers, does a change of type by one whale go with a change by another beyond copying? That needs call times with names. For whole days, by worlds planted after the score, about twice as many pairs of named whales would be needed to rule out a quarter, and about four times as many to find it in 8 of 10 tries.
 
 ## Credit
 
-Calls, names and types: Sharma, Gero, Payne, Gruber, Rus, Torralba and Andreas, Project CETI and the Dominica Sperm Whale Project, see [S01](../../SOURCES.md#s01-dominica-dialogues). The question follows @boris-timofeenko's T-1756.
+Calls, names and types: Sharma, Gero, Payne, Gruber, Rus, Torralba and Andreas, Project CETI and the Dominica Sperm Whale Project, see [S01](../../SOURCES.md#s01-dominica-dialogues). The question follows @boris-timofeenko's T-1756. @sergey-nechaev for the recount and the plain measure of what the test can see.

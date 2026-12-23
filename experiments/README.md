@@ -41907,7 +41907,7 @@ python3 -I experiments/shared_occasion.py "$D/S01/DominicaCodas.csv" --part .5
 python3 -I experiments/shared_occasion_check.py "$D/S01/DominicaCodas.csv"
 ```
 
-Each takes seconds. Expect 68 pairs on 28 days, shared part −0.014, p 0.5558 and within years 0.4905. With `--part .5` expect 399 of 400 worlds above the real value.
+Each takes seconds. Expect 68 pairs on 28 days, shared part −0.014, p 0.5558 and within years 0.4905. With `--part .5` expect 399 of 400 worlds above the real value. `--type-share .2` plants one common type in a fifth of the calls of a day: found in 322 of 400.
 
 ## Call memory
 
