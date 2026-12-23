@@ -2,6 +2,10 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838). No discovery changed and the progress bar is unchanged. [Hunting whales roll over by the left side](theories/current/left-roll.md): planned test passed on 18 whales of one island. Movement, no call involved.*
+
+*Reviewed 2026-12-23 in [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845). No discovery changed and the progress bar is unchanged. [The corkscrew of diving sperm whales](theories/failed/corkscrew.md): the planned prediction failed.*
+
 *Reviewed 2026-12-23 in [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833). No discovery changed and the progress bar is unchanged. [The beat of hunting clicks through a silence](theories/failed/silent-beat.md): no kept beat found, and only one kept nearly always is excluded.*
 
 *Reviewed 2026-12-23 in [#1829](https://github.com/DenisSergeevitch/whales2human/pull/1829). No discovery changed and the progress bar is unchanged. [The beat of resting whales after they turn head up](theories/current/heart-turn.md): planned test passed on two whales. Physiology, no call involved.*
@@ -72,6 +76,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1616](https://github.com/DenisSergeevitch/whales2human/pull/1616). No discovery changed and the progress bar is unchanged. [Loudness in company](theories/current/louder.md) is not shown on four whales off Dominica and in one encounter off Hawaii. A rise of more than about 3 dB in the measured level is unlikely. Revised after review: nine calls credited to two whales are left out, and the claims are limited to the measured level.*
 
 *Reviewed 2026-12-22 in [#1747](https://github.com/DenisSergeevitch/whales2human/pull/1747). No discovery changed and the progress bar is unchanged. [Coda vowel and call length](theories/current/vowel-length.md): the published 0.13 s difference between `a` and `i` codas is reproduced, but it is about 0.02 s between neighbours, 0.05 s inside bouts ended by 10 s of silence and 0.11 s with 60 s. Depth may explain part of it. The planned rule reads inconclusive.*
+
+*2026-12-23 · @Nafarion · [#1837](https://github.com/DenisSergeevitch/whales2human/pull/1837). No discovery changed. [Shared activity](theories/failed/shared-activity.md) lost to separate histories. No reliable switch cue. After credit and view corrections the latest-bin gain depends on tag selection.*
 
 *Reviewed 2026-12-22 in [#1756](https://github.com/DenisSergeevitch/whales2human/pull/1756). No discovery changed and the progress bar is unchanged. [Occasions of calls](theories/current/topic-words.md) shared by clans are not shown and not ruled out.*
 
@@ -158,6 +164,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1317](https://github.com/DenisSergeevitch/whales2human/pull/1317). No discovery changed and the progress bar is unchanged. [Unanswered codas](theories/failed/unanswered.md): a tag wearer stopped calling after 21/153 unanswered codas against 48/772 answered ones, but the same scorer with time reversed gives 17/139 against 46/784, so shared starts and ends of sessions are enough. The dates were already used here and the test is exploratory.*
 
+*2026-12-23, [#1311](https://github.com/DenisSergeevitch/whales2human/pull/1311). No discovery changed. [Historic matched-count reunion](theories/current/watkins-reunion.md) is a proposal for independent remeasurement. The maintainer reproduced arithmetic from the reported table, not the measurements from the original recording.*
+
 *Reviewed 2026-12-22 in [#1055](https://github.com/DenisSergeevitch/whales2human/pull/1055). No discovery changed and the progress bar is unchanged. [A reply did not shorten the caller's next coda](theories/failed/reply-shortening.md): with another role's coda between two successive codas of one role, the second was 1.1% shorter than the first predicts, against a shuffled spread of about ±4% (p .61; 262 pairs with a reply, 309 without; seven development dates of S01, one view per exchange). Click counts did not drop (p .34) and ten planned variants agree. The first frozen instrument read a shortening in 111 of 200 synthetic worlds where a long coda only draws a reply; it was replaced before any real pair was scored, and also finds nothing. A failed prediction on reused recordings, so no check moves. Amended after review (@vezmenov): the page no longer says a shared state is ruled out, since only two short windows are matched in time and 86 of 309 unanswered pairs have no other role in the 20 s after q against 5 of 262 answered ones; with one required there the difference is −0.9% (p .68).*
 
 *Reviewed 2026-12-22 in [PR #222](https://github.com/DenisSergeevitch/whales2human/pull/222). No discovery changed. The S01 audit finds 3,030 raw rows, 2,759 after the first package filter and 2,748 after the additional shape filter, compared with the frozen plan's 2,381 total across seven dates (+367 after both filters). The 93 difference applies only if that total is reinterpreted as a same-label-successor count. The S01 hit/baseline median is 0.862; S05's 77-pair median is 1.019 but comes from one encounter with overlap-derived local labels. This remains an annotation-level audit, not evidence of a biological pause or a resolution of T03.*
@@ -235,6 +243,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#158](https://github.com/DenisSergeevitch/whales2human/pull/158). No discovery changed. The [partner comparison](theories/current/partner-switch.md) remains inconclusive because two local role numbers matched one possible caller.*
 
 *Reviewed 2026-12-20 in [#176](https://github.com/DenisSergeevitch/whales2human/pull/176). No discovery changed. The [pulse intervals](theories/current/alternating-voices.md) supported the recorded grouping in 17 of 75 matched windows, but cannot identify the individual callers.*
+
+*2026-12-23 · @Nafarion · [#1846](https://github.com/DenisSergeevitch/whales2human/pull/1846). No discovery changed. [Three openings and movement](theories/failed/ordered-motion.md) found no ordered gain. Sparse disjoint support cannot exclude modest effects.*
 
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 
@@ -2767,6 +2777,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #200](https://github.com/DenisSergeevitch/whales2human/pull/200). No discovery changed. The [delayed reply profile](theories/failed/reply-window.md) increased timing error on all three later dates.
 
+*Reviewed 2026-12-21 in [#1082](https://github.com/DenisSergeevitch/whales2human/pull/1082). No discovery changed. Source ledger update cataloging planned low-frequency (`<150 Hz`) baleen/SOFAR reference [S1082B](SOURCES.md#s1082b-iwc-sorp-acoustic-trends-bluefin-library) (IWC-SORP/AADC `AcousticTrends_BlueFinLibrary`, Miller et al. 2021, BioDCASE 2025 Task 2 Dev set `15092732` repackaging those 11 site-years, and separate Eval set `15533492` covering `ddu2021` and `kerguelen2020`, all CC BY 4.0); no recordings were reanalyzed.*
+
 
 *Reviewed 2026-12-22 in [#1351](https://github.com/DenisSergeevitch/whales2human/pull/1351). No discovery changed. [Hunting together](theories/current/hunt-together.md) finds that whales tagged side by side hunt in the same minutes more than chance on nine reused dates (+.39 vs .00). Two far pairs do not, nor do two of the 14 near pairs. It shows coordination that listener tests can try to explain, not a signal. No progress check moves.*
 
@@ -3054,4 +3066,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#608](https://github.com/DenisSergeevitch/whales2human/pull/608). No discovery changed. [T02](theories/current/arrival-rebound.md) had zero adjusted forecasts. One conditional path contradiction concerns unidentified sonar sources and leaves the next click unresolved. No listener check passed.*
 
+2026-12-23 · [#1843](https://github.com/DenisSergeevitch/whales2human/pull/1843) · **No discovery changed.** Follow-up to [T-1427](theories/current/weber.md) on [S02](SOURCES.md#s02-pacific-codas) (402 groups, 10,581 calls, 130 dates) extends T-1427's scope limit (retires no T-1427 claim): fixed-ms beats fixed-% in Regular all (even-only `+0.04492 [-0.00164, +0.08011]`; all `REG` (`delta = +0.06165 [+0.01999, +0.10729]`, median `7.96 ms`) but ties in the other 6 Pacific clans combined (`delta = +0.00201 [-0.09302, +0.10622]`, 3–3 clan split, `RI` significantly favors fixed-% at `-0.16093 [-0.37498, -0.04520]`, median `19.97 ms`), where `M_fit` (`4.61908`, `lodo_beta +0.489`) beats both extremes and within-uneven-coda `pos_beta = +0.527 [+0.448, +0.614]`. See [weber-all-clans.md](theories/failed/weber-all-clans.md).
+2026-12-23 · [#1844](https://github.com/DenisSergeevitch/whales2human/pull/1844) · No discovery changed. Tooling only: adds read-only stdlib corpus hygiene pre-screen (`tools/check_corpus_hygiene.py`) for `S19A`, `S02`, and `S01` catching Hebrew-month dates / cross-tag duplicates (`#1290`), malformed dates / `#N/A` labels (`#1291`, `#1377`), and `-NOISE` / short-ICI rows (`#1815`).
 2026-12-23 · [#1849](https://github.com/DenisSergeevitch/whales2human/pull/1849) · No discovery changed. Tooling only: expands `tools/run_checks.py` curated offline stdlib check list from 6 to 8 by adding `tools/test_pr_hygiene.py` (#1556) and `tools/test_replays.py`.
