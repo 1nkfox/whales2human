@@ -102,4 +102,14 @@ We tried 21 statistics and 7 kinds of symbol on the building half, all listed in
 
 **What would settle more:** about three times as many pairs from new encounters, or callers confirmed on two tags so that copying can be tested as well.
 
+## Role-direction check (#2010)
+
+@SeiOkami with Codex · [#2010](https://github.com/DenisSergeevitch/whales2human/pull/2010) · 23 December 2026 · [Frozen plan](../../experiments/task-role-control-plan.md) · [Replay](../../experiments/README.md#t-2010-map-task-role-direction-control)
+
+The same frozen test has different sensitivity by Map Task speaker direction. In 200 matched samples of 897 total pair opportunities, each direction had at least 404 pairs and all 200 passed the six-group coverage gate. The test found a pair-response pattern in `g→f` in 115/200 samples (57.5%), compared with `f→g` in 175/200 (87.5%), a 30-point gap. All eight leave-one-group-out gaps stayed negative (−29.5 to −44.0 points; median absolute gap 39.0), so the frozen rule meets its directional-dependence criterion.
+
+This is a qualification of the T-1533 human positive control: it is sensitive to role-conditioned interaction in these task dialogues, but its hit rate is not direction-neutral. A shared task may create this asymmetry; the annotations do not independently measure route progress, so task progression is not identified as its cause. This reuses the same eight held-out groups from T-1533, with no independent human groups and no whale outcomes. It does not change the T-1533 whale result or support a claim about whale communication. A new Map Task group set or a human control without imposed asymmetric roles would distinguish the remaining explanations.
+
+The output table contains only sample counts, p-values and binary hits, not words or source rows: [200 matched samples](../../experiments/task-role-control-samples.csv) and [eight group omissions](../../experiments/task-role-control-loo.csv). The checker independently verifies the source digest and licence and recomputes the summary arithmetic from these tables; it does not independently refit the directional ridge statistic.
+
 [Test](../../experiments/content_test.py) · [Whale output](../../experiments/content-test-whales.txt) · [Building half](../../experiments/content-test-build.csv) · [Confirmation](../../experiments/content-test-confirm.csv) · [Review checks](../../experiments/content-test-review.txt) · [Credit](../../SOURCES.md#s1533m-map-task-dialogues) · [Log](../../LOG.md)
