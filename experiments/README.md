@@ -42783,6 +42783,18 @@ row gives tag, REC, the four S01 or S19A row numbers (header is row
 one), local role, I1–I3 in seconds, the cue and the outcome (1 if
 another role started within 10 s). No manual choices.
 
+## T-1291 · Opening tempo and closing slowdown across Pacific clans
+
+[Plan](opening-tempo-closing/plan.md) · [Results](../theories/failed/opening-tempo-closing.md) · [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291). Standard library only (Python 3.11+). Keep [S01](../SOURCES.md#s01-dominica-dialogues) and [S02](../SOURCES.md#s02-pacific-codas) outside the checkout.
+
+```sh
+python3 -I experiments/opening-tempo-closing/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/opening-tempo-closing/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/opening-tempo-closing/posthoc_disjoint.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
+```
+
+Expect 378 S01 DEV codas (slope −0.070505) and 9,250 S02 codas across 7 supported clans (frozen retrospective rule: 6/7 pass, PO fails at +0.2785/+0.00001). `check.py` must print `Independent check passed`. `posthoc_disjoint.py` runs the 199-draw last-gap shuffle null (reproducing nearly all disjoint gains via denominator scaling) and within-published-`coda_type` centered slopes (PO −0.2401 frozen, −0.2780 disjoint).
+
 ## T-354 Stroke matching
 
 [Question and misses](../theories/failed/stroke-matching.md) ·
