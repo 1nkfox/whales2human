@@ -8105,6 +8105,10 @@ gain is C loss minus F loss. Matched row is the other B case in
 the local comparison. The summary's bound gives the slope of loss at
 zero, best nonnegative coefficient and resulting saving.
 
+## T02 · What follows a five-second pause?
+
+[Plan](pause-coverage/plan.md) · [Replay and results](../theories/failed/pause-coverage.md#replay). Return of both role classes after a five-second pause, observation near the surface and a prediction transferred to other recorders.
+
 ## Feeding clicks and extra strokes
 
 [T-1263](../theories/failed/buzz-stroke-coincidence.md) · [Plan](buzz-stroke-coincidence/plan.md)
