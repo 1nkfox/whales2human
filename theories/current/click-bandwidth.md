@@ -2,6 +2,11 @@
 
 @AlexandrYZ with OpenAI Codex · 23 December 2026 · [PR #2107](https://github.com/DenisSergeevitch/whales2human/pull/2107)
 
+**Update from two synchronized hydrophones.** The [Norway follow-up](../failed/click-bandwidth-pair.md)
+had enough matches on all four dates. The wider band gained 5.64
+percentage points and missed both targets. The single-channel results
+below remain inconclusive. A direct-path reference is still missing.
+
 On each impulsive arrival compare the lag estimated at 3–11 kHz and
 3–7 kHz against the lag estimated at 3–15 kHz on the same native
 sample grid. Count a hit within 0.10 ms. The target was at least 90%
@@ -74,17 +79,18 @@ estimates share its sample grid, and a strong, unambiguous peak is
 required before either condition is scored. The experiment therefore
 does not estimate accuracy for all clicks, determine whether a lag
 is a direct pulse interval or echo, or identify a caller or listener.
-The first experiment had insufficient opportunities. The one
-follow-up increased time coverage only, with the rule frozen again
+The first experiment had insufficient opportunities. The California
+extension increased time coverage only, with the rule frozen again
 before scoring a new panel. Further windows from either panel are
 spent for this question.
 
-The next decisive measurement is a blind, per-click direct-path
-reference from a second synchronized wideband receiver on four new
-encounter dates, with enough manually verified repeated pulses to
-score at least ten on three dates. Keep the same band limits and
-tolerance. Where two recorders disagree about the reference, log
-the disagreement before comparing reduced-band scores.
+The [two-receiver test](../failed/click-bandwidth-pair.md) logged
+full-band disagreements before scoring. Only 883 of 1,707 matches
+agreed at full bandwidth. A common reflection can reach both sensors.
+The next test needs independent labels for direct pulses on four new
+dates. Use additional array channels to locate each arrival, blind the
+labeler to both band estimates and require at least ten verified
+intervals on each of three dates. Keep the band limits and tolerance.
 
 [Replay](../../experiments/click-bandwidth/README.md) ·
 [California sources](../../SOURCES.md#s2107c-california-click-bandwidth) ·
