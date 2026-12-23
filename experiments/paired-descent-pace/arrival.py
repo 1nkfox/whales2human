@@ -4,10 +4,13 @@ All times in seconds on local clocks. See arrival-plan.md. The functions
 neither assign a caller nor infer a direct path from arrival order.
 """
 
+from collections import Counter
 from dataclasses import dataclass
 from math import inf, isfinite
 
 import numpy as np
+
+ROUNDING = 1e-10  # seconds, for inclusive waveform comparisons. See arrival-plan.md.
 
 
 @dataclass(frozen=True)
@@ -84,11 +87,29 @@ def locate(pattern, times, clipped, tolerance=0.002):
     uncertain = flags.copy()
     for delta in q[1:] - q[0]:
         targets = t[indices] + delta
-        left = t.searchsorted(targets - tolerance)
-        right = t.searchsorted(targets + tolerance, side="right")
+        left = t.searchsorted(targets - tolerance - ROUNDING)
+        right = t.searchsorted(targets + tolerance + ROUNDING, side="right")
         keep = right > left
         indices = indices[keep]
         uncertain[indices] |= (right[keep] - left[keep] > 1) | flags[left[keep]]
         if not len(indices):
             break
     return [(float(t[i]), bool(uncertain[i])) for i in indices]
+
+
+def corroborate(hits, prior, spacing, *, tolerance=0.002, veto=True):
+    """Use disjoint patterns observed on the same clock, with known start spacing.
+
+    Both lists contain (clip, time, flagged) triples from locate. Supply every
+    placement, including clipped ones. Only a sole unflagged result merits
+    manual review. veto=False reproduces a rule that missed competing peaks.
+    """
+    if not (isfinite(spacing) and spacing > 0 and isfinite(tolerance) and tolerance >= 0):
+        raise ValueError("Check reference spacing and tolerance")
+    hits, prior = list(hits), list(prior)
+    counts = Counter(name for name, _, _ in hits)
+    return [
+        (name, t, flag or (veto and counts[name] > 1))
+        for name, t, flag in hits
+        if any(c == name and not bad and abs(t - p - spacing) <= 2 * tolerance + ROUNDING for c, p, bad in prior)
+    ]

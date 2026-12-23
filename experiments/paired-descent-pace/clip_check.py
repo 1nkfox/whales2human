@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import score as s
 import two_tag_labels as detector
-from arrival import locate
+from arrival import ROUNDING, corroborate, locate
 
 OFFSETS = {("a15", "b19"): 1.190, ("a16", "b21"): -18.280}
 OFFSETS.update({(b, a): -dt for (a, b), dt in OFFSETS.items()})
@@ -82,7 +82,7 @@ def controls(clips, queries, key, rev):
             out["hits"] += bool(found)
             out["placements"] += len(found)
             if offset is not None:
-                close = [flag for t, flag in found if abs(t - (q[0] + offset)) <= tol]
+                close = [flag for t, flag in found if abs(t - (q[0] + offset)) <= tol + ROUNDING]
                 out["correct"] += bool(close)
                 out["wrong locations"] += len(found) - len(close)
                 out["clean unique"] += len(found) == 1 and close == [False]
@@ -114,12 +114,41 @@ def search(clips, may, key, rev):
                 choices.append(found[0])
         if len(choices) == 2:
             (a, t, _), (b, u, _) = choices
-            if (a, b) in OFFSETS and abs(u - t - OFFSETS[a, b]) <= 0.040:
+            if (a, b) in OFFSETS and abs(u - t - OFFSETS[a, b]) <= 0.040 + ROUNDING:
                 stat["both"] += 1
     print("  May candidate starts", len(may), dict(stat))
 
 
-def withhold(clips, queries, key, known=True):
+def inspect_late(folder, src, clip, q, t, hits):
+    """Look behind the context decision on the transfer recording."""
+    path = folder / f"sw143a_Coda_{src[1:]}.flac"
+    x, fs = detector.sf.read(path)
+    times = clip["onset"]
+    near = np.abs(times[None, :] - q[:, None]) <= 0.002 + ROUNDING
+    chosen = times[np.abs(times[None, :] - (q - q[0] + t)[:, None]).argmin(axis=1)]
+    print(
+        "  missed on",
+        src,
+        "had placement",
+        any(name == src and abs(p - q[0]) <= 0.002 + ROUNDING for name, p, _ in hits),
+        "detected / flagged",
+        near.any(axis=1).sum(),
+        (near & clip["clip"]).any(axis=1).sum(),
+    )
+    for label, marks in [("annotated", q), ("returned", chosen)]:
+        peaks = [np.max(np.abs(x[max(0, j - 300) : j + 301])) for j in np.rint(marks * fs).astype(int)]
+        print(
+            "    ",
+            label,
+            "clipped",
+            sum(v >= 0.999 for v in peaks),
+            "range",
+            round(min(peaks), 5),
+            round(max(peaks), 5),
+        )
+
+
+def withhold(clips, queries, key, known=True, transfer_folder=None):
     """Compare unique placements with and without the true clip and prior context."""
     matches = []
     for src, q in queries:
@@ -142,14 +171,8 @@ def withhold(clips, queries, key, known=True):
             k = max(previous, key=lambda k: queries[k][1][0])
             gap = q[0] - queries[k][1][0]
             settings["comparable"] = hits
-            settings["context"] = [
-                h
-                for h in hits
-                if any(
-                    not flagged and name == h[0] and abs(h[1] - t - gap) <= 0.004
-                    for name, t, flagged in matches[k]
-                )
-            ]
+            settings["context"] = corroborate(hits, matches[k], gap, veto=False)
+            settings["veto"] = corroborate(hits, matches[k], gap)
         for label, found in settings.items():
             for remove in [False, True] if known else [False]:
                 available = [h for h in found if not remove or h[0] != src]
@@ -160,12 +183,14 @@ def withhold(clips, queries, key, known=True):
                     name, t, _ = available[0]
                     counts["issued"] += 1
                     if known:
-                        correct = int(name == src and abs(t - q[0]) <= 0.002)
+                        correct = int(name == src and abs(t - q[0]) <= 0.002 + ROUNDING)
                         counts["correct"] += correct
                         counts["wrong file"] += int(name != src)
                         if name == src and not correct:
                             errors[label].append(round(float((t - q[0]) * 1000), 3))
-                        if not remove and label != "alone":
+                            if transfer_folder and label == "context" and key == "onset":
+                                inspect_late(transfer_folder, src, clips[src], q, t, hits)
+                        if not remove and label in ("comparable", "context"):
                             gain[src] += correct if label == "context" else -correct
     for label, counts in results.items():
         print("  retrieval", "controls" if known else queries[0][0], label, dict(counts))
@@ -195,7 +220,7 @@ def transfer(folder):
     clips, queries = read(folder, "sw143")
     for key in ("onset", "peak"):
         print("23 May", key)
-        withhold(clips, queries, key)
+        withhold(clips, queries, key, transfer_folder=folder)
 
 
 if __name__ == "__main__":

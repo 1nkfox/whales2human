@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from arrival import assess, locate
+from arrival import assess, corroborate, locate
 
 
 class TimingTest(unittest.TestCase):
@@ -44,6 +44,14 @@ class TimingTest(unittest.TestCase):
         self.assertEqual(locate(q, t[1:3], [False] * 2), [])
         with self.assertRaises(ValueError):
             locate([0.5, 0.503], t, [False] * 7)
+
+    def test_context_cannot_hide_an_alternative(self):
+        earlier = [("A", 1.0, False)]
+        hits = [("A", 10.0, True), ("A", 10.008, False), ("B", 10.008, False)]
+        self.assertEqual(corroborate(hits, earlier, 9.008), [("A", 10.008, True)])
+        self.assertEqual(corroborate(hits[1:], earlier, 9.008), [("A", 10.008, False)])
+        self.assertEqual(corroborate(hits, [], 9.008), [])
+        self.assertEqual(locate([0.2, 0.3], [55.0, 55.102], [False, False]), [(55.0, False)])
 
 
 if __name__ == "__main__":
