@@ -7,9 +7,18 @@
 **Retire this rule.** We learned the typical rhythm of the first four
 clicks for males and females in one family. On another family it scored
 **39.2% balanced accuracy**. Always guessing either sex would score 50%.
-When a second whale was already clicking, following the first whale's
-rhythm only on a predicted sex match made timing worse on every scoring
-date in both samples.
+On **143 tag turns**, following the first whale’s rhythm only on a
+predicted match increased the fourth-click error from **13.23 to
+16.81 ms**. It lost to history on all five scoring dates.
+
+**Correction, 23 December 2026.** The timing verdict rests on the
+tags alone. [T-1011](../../experiments/s07-join-audit/README.md) found that matching
+a clip’s length to a catalogue row does not reliably locate its clicks.
+The [maintainer’s independent check](https://github.com/DenisSergeevitch/whales2human/pull/776#pullrequestreview-6471484106)
+found the corresponding clicks at the expected position in just one
+of the 279 historical clips. **All 2010 timing results below are
+sensitivity checks only.** The sex marker uses intervals from the
+tables and needs no clip alignment.
 
 This is an exploratory test of [shared rhythm](../current/shared-rhythm.md).
 [#535](https://github.com/DenisSergeevitch/whales2human/pull/535) used field
@@ -61,8 +70,9 @@ on 8/22 by rhythm. Fork went from 34/35 male votes to 43/199 on her
 
 ## Did a predicted match help time B's next click?
 
-A started up to two seconds before B. At B's third click, A's fourth
-had already reached the recorder by at least 100 ms. Predict the time
+The selection rule requires A to start up to two seconds before B
+and A’s fourth click to precede B’s third by at least 100 ms at the
+recorder. Only the tags provide usable order here. Predict the time
 to B's fourth, given a marked continuation. **History** takes the median
 third gap among the 15 closest 2005 openings by B's first two gaps.
 Give one quarter weight to B's most recent eligible third gap within
@@ -73,9 +83,9 @@ and move history one quarter of the way toward that value.
 
 | Date | Followed / scored | History | Match | Follow all |
 | --- | ---: | ---: | ---: | ---: |
-| 2010-02-11 | 16/35 | 10.88 | 11.59 | 11.91 |
-| 2010-03-04 | 5/5 | 14.58 | 20.53 | 20.53 |
-| **Historical, equal dates** | **21/40** | **12.73** | **16.06** | **16.22** |
+| 2010-02-11 (sensitivity) | 16/35 | 10.88 | 11.59 | 11.91 |
+| 2010-03-04 (sensitivity) | 5/5 | 14.58 | 20.53 | 20.53 |
+| Historical, equal dates (sensitivity only) | **21/40** | **12.73** | **16.06** | **16.22** |
 | 2014-04-29 | 1/1 | 17.80 | 28.65 | 28.65 |
 | 2015-03-02 | 70/99 | 18.94 | 21.98 | 28.77 |
 | 2015-03-19 | 1/2 | 7.50 | 8.61 | 12.05 |
@@ -84,14 +94,19 @@ and move history one quarter of the way toward that value.
 | **Tags, equal dates** | **100/143** | **13.23** | **16.81** | **19.33** |
 
 Mean absolute error in milliseconds. At the planned coverage, tying
-or losing to history or following all retires the rule. Match improved
+or losing to history or following all retires the rule. The tags clear
+the minimum of 20 cases on two dates with both decisions represented
+(100 updates and 43 skips). Match improved
 7 historical forecasts, worsened 14 and tied 19. On tags those counts
 were 26, 74 and 43. Removing any single date or recipient kept the loss
 to history. Without the 99-turn day, match still missed by 15.52 ms
 vs 11.80. Only two tag cases had a male B. **Incoming tag voices have
 no known sex.** Their score tests the acoustic rule alone.
 
-* On historical keys 1609 → 1681, Scar's rhythm was classified female.
+* **Sensitivity only.** The linked clips 655 and 727 both fail the
+  crop-position check. They do not establish that Scar preceded
+  Fingers or that the cue cleared the 100 ms margin. Using the assumed
+  order on historical keys 1609 → 1681, Scar’s rhythm was classified female.
   Following it for Fingers moved 112.4 ms down to 93.6. She took
   130.7 ms. These keys also feature in #535. In the opposite direction,
   on [S01](../../SOURCES.md#s01-dominica-dialogues) dialogue lines
@@ -140,7 +155,8 @@ It cannot identify an effect of movement.
   279 (1,491 marks) formed 147 fragments. Exclude 147 first starts,
   86 source failures and six late cues. The 40 pairs use 28 fragments
   and five recipients. [Exact audio overlaps](../../SOURCES.md#s535l-clip-links)
-  reproduced the relative clocks. All 279 clip lengths matched the
+  reproduced the relative positions of the clips, leaving the calls
+within them unverified. All 279 clip lengths matched the
   annotated span plus a second within one sample. That same duration
   helped link the clips. On channel one just 7/320 mark positions
   passed the peak screen vs 14.25 on average at displaced positions,
