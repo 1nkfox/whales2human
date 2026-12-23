@@ -1,30 +1,42 @@
-# Do the two views of one coda name the same caller?
+# T-1940 · Do the two views of one coda name the same caller?
 
-@aklto with Claude Code · 2026-12-22, revised 2026-12-23 after independent review · [#1940](https://github.com/DenisSergeevitch/whales2human/pull/1940) · reused recordings
+@aklto with Claude Code · 2026-12-22, revised 2026-12-23 after independent review and the maintainer's review · [#1940](https://github.com/DenisSergeevitch/whales2human/pull/1940) · reused recordings
 
 **The frozen gates were met, but they could not settle the question. The progress bar does not move.**
 *(Replaced: "The frozen gates passed, but on one date.")*
 A coda logged on two tags of one day is one call by one whale. We used
 those codas to check caller rules. A pulse-interval rule chosen on
 31 March 2015 never gave a held-out coda to both wearers (0 of 57
-decided). Where the two views could be timed against each other, the
-whale it named was the one whose tag heard the call first in 73 of 77
-comparisons. That meets every frozen gate. **Post hoc, after an
+decided). Where two of its calls in one excerpt could be timed against
+each other, relative arrival order agreed with it in 73 of 77
+comparisons. That meets every frozen gate. Agreement means that the call
+it gave to A's wearer reached tag A earlier, relative to tag B, than the
+call it gave to B's wearer did. With the clock zero unknown, the test
+cannot show which tag heard either call first. Both calls could have
+reached the same tag first. **Post hoc, after an
 independent review, the first gate turns out to test nothing.** The two
 views of one coda carry almost the same pulse interval. A rule that
 always names the wrong whale (the two signatures swapped) also gives
 0 of 57. Only its arrival score changes, to 4 of 77. So only the arrival
 gate carries information. It rests on 38 codas in two bouts on
-**1 April 2015**, a spent date. There the timing gaps are under 1 ms, and
-only 1 of the 73 concordant comparisons clears the motion allowance of
-[#81](two-tag-order.md). Even a clean pass could not have ruled out the
+**1 April 2015**, a spent date. There the timing gaps are under 1 ms in
+three of the four excerpts, and only 1 of the 73 concordant comparisons
+clears the motion allowance of [#81](two-tag-order.md). *(Replaced
+2026-12-23: "There the timing gaps are under 1 ms". The fourth excerpt
+has +4.3 ms.)* Even a clean pass could not have ruled out the
 plan's rival, because the signatures come from `Focal` credits on the
 same dates. On the development date the rule contradicted itself on 8 of
 79 codas, and arrival order there was no better than chance. The authors'
 `Focal` credits gave the call to **both** wearers on 51 of 213 decided
 matched codas, and on 37 of 61 on 29 April 2014. Where only one tag
-credits its wearer, that tag heard the call first in 149 of 153 held-out
-comparisons.
+credits its wearer, relative arrival order agreed with the credits in
+149 of 153 held-out comparisons. These comparisons reuse 62 codas, and
+only 1 of the 149 clears the motion allowance of #81.
+*(Replaced 2026-12-23, after the maintainer's review: "the whale it
+named was the one whose tag heard the call first in 73 of 77
+comparisons" and "that tag heard the call first in 149 of 153 held-out
+comparisons". The test compares the offsets of two calls in one excerpt,
+so it gives relative order only.)*
 
 [Plan](../../experiments/hear-who-cross-view-plan.md) (first commit; git shows order only) ·
 [Matcher](../../experiments/hear_who_match.py) ·
@@ -32,6 +44,7 @@ comparisons.
 [Post hoc checks](../../experiments/hear_who_posthoc.py) ·
 [Review checks](../../experiments/hear_who_review.py) ([output](../../experiments/hear-who-review-output.txt)) ·
 [Independent recount](../../experiments/hear_who_check.py) ·
+[R1 arrival check](../../experiments/hear_who_r1_arrival.py) ([output](../../experiments/hear-who-r1-arrival-output.txt)) ·
 [Clock table](../../experiments/hear-who-clocks.tsv) ·
 [Replay](../../experiments/README.md#cross-view-callers)
 
@@ -48,7 +61,9 @@ work scored pulse-interval votes **against** those credits
 ground truth is the match itself. The two views are one call, so a rule
 must name one whale in both. Arrival order adds a physical check that
 needs no clock zero. Within one excerpt, a call by A's wearer should give
-a smaller `tA − tB` than a call by B's wearer a few seconds later.
+a smaller `tA − tB` than a call by B's wearer a few seconds later. This
+is a relative order only. It cannot say which tag heard either call
+first.
 
 **Related work.** The closest earlier cross-view test of pulse intervals
 is [#1825](https://github.com/DenisSergeevitch/whales2human/pull/1825)
@@ -193,9 +208,12 @@ gates.
   the one above is decisive.
 - **The rival was out of reach.** The signatures are fitted from
   `Focal` codas on the test dates themselves. #748 found `Focal` almost
-  perfectly predicted by loudness on four other tags. Arrival order puts
+  perfectly predicted by loudness on four other tags. At most, relative
+  arrival order puts one call's source nearer tag A, relative to tag B,
+  than another call's source. It cannot tell a wearer from a loud
+  companion beside the wearer. *(Replaced 2026-12-23: "Arrival order puts
   a source nearer one tag. It cannot tell that tag's wearer from a loud
-  companion beside it. So even a clean pass would not have ruled out the
+  companion beside it.")* So even a clean pass would not have ruled out the
   plan's rival, that credits follow loudness rather than the source.
   This design could not move "settled".
 
@@ -241,7 +259,12 @@ gates.
 ## What this shows and what it cannot
 
 - On tag pairs, a `Focal` credit on one tag only is consistent with
-  arrival order on the excerpts that can test it (149 / 153). A credit on
+  relative arrival order on the excerpts that can test it (149 / 153).
+  These 153 comparisons reuse 62 codas (46 on 091a/b, 16 on 119a/b), and
+  only 1 of the 149 clears the motion allowance of #81, the same pair as
+  for R2 ([output](../../experiments/hear-who-r1-arrival-output.txt)).
+  *(Replaced 2026-12-23: "consistent with arrival order on the excerpts
+  that can test it (149 / 153)".)* A credit on
   both tags is always wrong for one of them. Such double credits make up
   9 % of decided matched codas on 090a/b, 10 % on 091a/b and 61 % on
   119a/b. Over all 334 shared codas that is 51, or 15 % (24 % of the 213
