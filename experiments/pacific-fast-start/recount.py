@@ -13,7 +13,7 @@ import soundfile
 from scipy.ndimage import maximum_filter1d
 from scipy.signal import butter, lfilter
 
-HOME = "https://storage.googleapis.com/noaa-passive-bioacoustic/pifsc/audio/pipan_10/"
+HOME = "https://storage.googleapis.com/noaa-passive-bioacoustic/"
 DELAY = np.arange(15, 600)            # bins of 2 ms: 30 to 1,198 ms
 SLOPE = np.arange(-25, 26) / 10       # ms of delay per s
 
@@ -30,7 +30,9 @@ def fetch(url, upto=None):
 
 
 def address(recorder, file):
-    return f"{HOME}{recorder.rsplit('_', 1)[0]}/pipan_{recorder}/audio/{file}.d20.x.flac"
+    """The archive names files with different endings, so ask it."""
+    folder = f"pifsc/audio/pipan_10/{recorder.rsplit('_', 1)[0]}/pipan_{recorder}/audio/{file}"
+    return HOME + fetch(f"{HOME}?prefix={folder}&max-keys=1").decode().split("<Key>")[1].split("</Key>")[0]
 
 
 def raw_pieces(head):
