@@ -524,6 +524,17 @@ Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 o
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## T-1883 · Are named callers a narrower sample of the same coda type?
+
+[Result and input versions](../theories/failed/named-spread.md) · [Plan](named-spread/plan.md) · [Analysis](named-spread/run.py) · [Check](named-spread/check.py)
+
+Across 14 dates, mean shape distance was 0.05039 for anonymous pairs and 0.04759 for named pairs. The 0.00280 gap missed 0.005 and reversed to −0.03320 when names had to differ. Use the external paths in the report.
+
+```sh
+python3 -I experiments/named-spread/run.py "$D/S01/DominicaCodas.csv"
+python3 -I experiments/named-spread/check.py "$D/S01/DominicaCodas.csv"
+```
+
 ## T02 · Return to earlier timing
 
 [Plan](phase-return/plan.md) · [Pinned inputs, commands and report](../theories/failed/phase-return.md#replay). Expect 3/9 old-offset wins and 242 tempo forecasts.
