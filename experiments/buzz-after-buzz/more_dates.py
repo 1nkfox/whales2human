@@ -17,6 +17,8 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "thirty"))
 import a1  # noqa: E402
 
+PLAIN = a1.bad_times
+
 SHA = {"clall.txt": "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2",
        "Supplementary_data.Rdata": "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8"}
 # (first, second, seconds): second tag's time + seconds = first tag's time.
@@ -52,8 +54,7 @@ def load(folder):
 
 def main():
     R, loud = load(Path(sys.argv[1]))
-    plain = a1.bad_times
-    a1.bad_times = lambda R, pairs: {k: np.unique(np.r_[v, loud.get(k, [])]) for k, v in plain(R, pairs).items()}
+    a1.bad_times = lambda R, pairs: {k: np.unique(np.r_[v, loud.get(k, [])]) for k, v in PLAIN(R, pairs).items()}
     if "--calibrate" in sys.argv:
         a1.calibrate(a1, R, PAIRS)
     elif "--score" in sys.argv:
@@ -85,7 +86,7 @@ def main():
             show(f"only {a[2:]} and {b[2:]}", a1, [(a, b, o)])
         for step in (-10, 10):
             show(f"clock of the second tag {step:+d} s", a1, [(a, b, o + step) for a, b, o in PAIRS])
-        a1.bad_times = plain
+        a1.bad_times = PLAIN
         show("sonar minutes left in", a1)
         for a, b, o in PAIRS:                                # one buzz on two lists
             x, y = a1.buzzes(R[a])[0], a1.buzzes(R[b])[0] + o
@@ -93,4 +94,5 @@ def main():
             print(f"   {a[2:]} and {b[2:]}: {n[0]} buzz starts within 3 s of one on the other tag, {np.mean(n[1:]):.1f} at wrong clocks")
 
 
-main()
+if __name__ == "__main__":
+    main()
