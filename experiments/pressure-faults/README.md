@@ -28,7 +28,7 @@ The first shape looks like a filter starting up and not like a sensor that broke
 
 There are 33 faults in all. The other 13 come later, and four of them are the later false dives above. The rest change no dive. Some of the small ones, such as 381 m against 376 m around it in 119b, may be real movement.
 
-**Other sensors break in 8 of the 33.** In the three largest faults of 133b the accelerometer and the magnetometer show about four times their usual size. In five more, acceleration and pitch are missing for about 2 s: 078b at 3,524 s (21 samples), 115b at 7,038 and 7,092 s (22 each), 134a at 25,076 and 25,093 s (22 and 23). S06 has no other missing samples of either. A program that skips samples without acceleration therefore already avoids the later false dives of 078b and 134a. It does not avoid the false starts. An earlier version of this page left the missing samples out.
+**Other sensors break in 10 of the 33.** Five pass the planned line, more than twice the median of the file in either sensor. In the three largest faults of 133b the accelerometer and the magnetometer show about four times their usual size. At the start of 115b and of 103a only the magnetometer passes, with 2.39 and 2.01 times. In five more, acceleration and pitch are missing for about 2 s: 078b at 3,524 s (21 samples), 115b at 7,038 and 7,092 s (22 each), 134a at 25,076 and 25,093 s (22 and 23). S06 has no other missing samples of either. A program that skips samples without acceleration therefore already avoids the later false dives of 078b and 134a. It does not avoid the false starts. Earlier versions of this page left the missing samples out, and then the starts of 115b and 103a.
 
 ## How to use it
 
