@@ -187,8 +187,9 @@ def main():
     print("null_median_ms", f"{float(q[i50] / 1_000_000):.6f}",
           "null_p95_ms", f"{float(q[i95] / 1_000_000):.6f}",
           "upper_p", f"{(1 + exceed) / (1 + args.shifts):.6f}", "ge", exceed)
+    print("DATE date entry_n no_entry_n residual_difference_ms")
     for day in sorted(per):
-        yesn, non = per[day]
+        non, yesn = per[day]
         print("DATE", day, len(yesn), len(non),
               f"{float(by.get(day, Fraction(0)) / 1_000_000):.6f}")
     print("missing_followup_host_gaps", sum(missing.values()))
