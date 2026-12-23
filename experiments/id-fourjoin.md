@@ -99,3 +99,9 @@ three have one set, and only one of those has competing sets for
 other rows. A post hoc test credited any compatible winner. On the
 20 clips with a compatible set, spectral similarity scored 19 and
 level 17. The compatible spectral winners also fit 37 other rows.
+
+[Crop geometry controls](id-trainplacebo.md) found a compatible
+peak set among the best endpoint matches in all 20 supported clips,
+with ties in 16. Breaking those ties by spectral similarity gave 20
+compatible choices and by level gave 19. Only clip 273 separated the
+two methods. Both endpoints reflect the original cropping convention.

@@ -26,9 +26,9 @@ Unrestricted level missed clips 273, 298 and 301. Spectrum missed only 298. Rest
 
 ## Replay
 
-Python standard library. Pass the original S07 WAV directory and experiments directory from fourtrains commit 2c945c6a1ced26251e8485d02a522e97bd9875e9. Three CSV digests are checked. Only frame counts and WAV formats are read.
+Python standard library. Pass the original S07 WAV directory and the experiments directory from this checkout. Three CSV digests are checked. Only frame counts and WAV formats are read.
 
 ```
-python3 -IB experiments/id_trainplacebo.py ../inputs/S07 ../research-id-fourtrains/experiments | cmp - experiments/id-trainplacebo-results.txt
+python3 -IB experiments/id_trainplacebo.py ../inputs/S07 experiments | cmp - experiments/id-trainplacebo-results.txt
 git diff --exit-code -- 'experiments/id-trainplacebo-*.csv'
 ```
