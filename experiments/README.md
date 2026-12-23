@@ -1542,6 +1542,18 @@ The unjoined baseline must match W01: Dominica **71/74**, **52/54 vs 32.67**, O�
 
 For S05, `SegmentWhale` is an **overlap index**, not a proven caller; any-voice joining is a sensitivity control, and a recurring number does not establish continuity of caller. The independent checker reproduces the full report, including coverage, short-call, planted-cut, hit-to-miss, deletion, sweep and verdict logic, without importing either project module. The [results record](moved-boundary-results.md#review-comparison) includes both implementations’ counts, all 18 changed cases and all 24 date/recording omissions with omitted-forecast counts. These are calculation checks on reused encounters, not independent biological replication or uncertainty intervals.
 
+## T-1892 · Do the decimals of a click depth give away the lookup rule?
+
+[Result and input versions](../theories/failed/pressure-decimals.md) · [Plan](pressure-decimals/plan.md) · [Analysis](pressure-decimals/run.py) · [Check](pressure-decimals/check.py)
+
+Interpolation matched zero of 461,842 click depths to a micrometre. The previous sample and interpolation one sample earlier each matched one row, nearest rounding none. Use the external paths in the report.
+
+```sh
+python3 -IB experiments/pressure-decimals/run.py "$D"
+python3 -IB experiments/pressure-decimals/check.py "$D"
+python3 -IB experiments/pressure-decimals/extra.py "$D"
+```
+
 ## Blind endings (T03)
 
 [Plan](blind-endings-plan.md) · [Result](../theories/current/post-ending-audio.md) · [PR #619](https://github.com/DenisSergeevitch/whales2human/pull/619). Looks for same-call clicks in the half second of [WhAM](../SOURCES.md#s07-wham-clips) audio after each annotated coda end, blind to whether the call is a W01 forecast. Put the 1,501 WAVs from revision `a2e5d6dd` in `$D/S07` as `1.wav` … `1501.wav`. The script checks the T-133 inventory digest and reuses `window_check.py` for duplicate groups and `closing.py` for W01. Use Python 3.11+ with NumPy and SciPy. It runs in about 30 s.
