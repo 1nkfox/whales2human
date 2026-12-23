@@ -83,3 +83,25 @@ echo or reaction-time claim. Recount with a separate implementation.
 Replay from root in the earlier environment with
 `python3 -I experiments/tilt-or-travel/earlier.py S01.csv S06_FOLDER S19A.csv`.
 No new remaining times for these views have been computed for this test.
+
+### Challenge after the primary readout
+
+The four A cases were all on 119b, all ended by a slowdown within
+2.04 seconds and all four updates hurt. The three positive contrasts
+had longer observed times than the single negative contrast. This is
+descriptive and selected after scoring. C and partial B counts are also
+known. Do not select different opportunities or change predictions.
+
+Does a one-second interruption split up an otherwise continuing ascent?
+For the four A rows only, check whether three consecutive inactive
+whole seconds follow the last active one. If movement resumes, give
+the first later time of a three-second sustained interruption (surface
+entry still ends immediately). Keep overlapping cases visible, never
+count them as more independent rises. Also show depth and change over
+the two seconds at issue, first-minus-second gap in milliseconds and
+which gap orders survive ±2 ms per gap. For apparent sibling wearer
+matches, check mutual uniqueness, gap order and the range of onset
+offsets. The matching check uses later clicks only after scoring.
+For each primary row, hold the signed model fixed and compare its
+prediction under each possible order to separate the learned direction
+from changes to other coefficients when refitting.

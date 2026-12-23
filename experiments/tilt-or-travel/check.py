@@ -81,15 +81,20 @@ def refit(x, y, train):
     return design @ coef, coef[-1]
 
 
-def read_calls(source, extra):
+def read_calls(source, extra, tags=None):
     key = "S14/dswp-2014-2016-retagged-maor-2025.csv" if extra else "S01/sperm-whale-dialogues.csv"
-    tags = {d[3:] for d in (EXTRA if extra else [*EARLY, *LATE])}
+    if tags is None:
+        tags = {d[3:] for d in (EXTRA if extra else [*EARLY, *LATE])}
     with verify(source, key).open(newline="", encoding="utf-8-sig") as stream:
         for i, row in enumerate(csv.DictReader(stream), 2):
             if row["REC"][2:6] not in tags:
                 continue
             role = int(row["Whale"])
-            if extra and float(row["Focal"]) != (role == 1):
+            if extra and row["REC"][2:6] == "133b":
+                if row["Focal"]:
+                    raise ValueError(f"Unexpected credit for anonymous S19A line {i}")
+                role = 2  # Include every start as anonymous, never a wearer assignment.
+            elif extra and float(row["Focal"]) != (role == 1):
                 raise ValueError(f"Disputed Focal at S19A line {i}")
             fields = ["TsTo"] + [f"ICI{k}" for k in range(1, int(row["nClicks"]))]
             marks = tuple(accumulate(round(T*Decimal(row[f])) for f in fields))

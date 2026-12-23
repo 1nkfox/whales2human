@@ -12,12 +12,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import EARLY, LATE, T, read_calls, refit, verify
 
 
-def episodes(day, data, folder, cap):
-    name = f"sw{day}prh{13 if day == '16_134a' else 10}.mat"
+def episodes(day, data, folder, cap, *, stop_seconds=np.inf, details=True):
+    high_rate = day in ("16_133b", "16_134a")
+    name = f"sw{day}prh{13 if high_rate else 10}.mat"
     mat = loadmat(verify(folder/name, "S06/"+name), squeeze_me=True, variable_names=["p", "pitch", "fs"])
-    step = 800000 if day == "16_134a" else 1000000
+    step = 800000 if high_rate else 1000000
     assert step*mat["fs"] == T
-    stop = min(len(mat["p"])*step, EARLY.get(day, np.inf)*T)
+    stop = min(len(mat["p"])*step, EARLY.get(day, np.inf)*T, stop_seconds*T)
 
     @cache
     def read(t, field="p"):
@@ -69,7 +70,7 @@ def episodes(day, data, folder, cap):
             if t+cap*T <= stop and np.isfinite(read(t+cap*T)):
                 yield i, x, float(cap)
         elif rising(end) is False:
-            if cap == np.inf:
+            if details and cap == np.inf:
                 print("endpoint", day, i, end//T, "elapsed", (t-(k+1)*T)/T,
                       "gap order stable", abs(a-b) > 40000)
             yield i, x, (end-t)/T
