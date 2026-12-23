@@ -1,10 +1,10 @@
-# T-NNNN · Killer whales lie on their right side when they hunt deep
+# T-1869 · Killer whales lie on their right side when they hunt deep
 
 **Salmon-eating killer whales often swim on their side at depth. They do it on the right side.** On 18 tags of 2009 to 2014 the right side holds 71% of the time on a side below 30 m, on 16 of 18 tags. We found this by looking, wrote the prediction down, and opened a table of eleven killer whales tagged in 2020 by another team with other instruments. **There it is 72%, on 6 of 7 whales** (exact one-sided p = .023, limit .025). The deeper, the stronger: below 100 m it is 83 and 84%. We found no report of it.
 
 ![Share of the time on the right side by depth, two sets of tags](../../experiments/orca-right/results/side.png)
 
-2026-12-23 · planned prediction held on new recordings, narrowly · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/orca-right/plan.md) in [7e8e7cc](https://github.com/boris-timofeenko/whales2human/commit/7e8e7cceb6c55dda38b34f29c128de25791c32d2), before the roll of 2020 was looked at · [Output](../../experiments/orca-right/results/)
+2026-12-23 · planned prediction held on new recordings, narrowly · @boris-timofeenko · [#1869](https://github.com/DenisSergeevitch/whales2human/pull/1869) · [Plan](../../experiments/orca-right/plan.md) in [7e8e7cc](https://github.com/boris-timofeenko/whales2human/commit/7e8e7cceb6c55dda38b34f29c128de25791c32d2), before the roll of 2020 was looked at · [Output](../../experiments/orca-right/results/)
 
 ## Why ask
 
@@ -62,4 +62,4 @@ The seven whales are A113, D21, D26, I107, I129 and I145 of the Northern Residen
 
 ## Credit
 
-Tags of 2009 to 2014: **Jennifer B. Tennessen, Marla M. Holt, Brianna M. Wright and colleagues**, [S1850K](../../SOURCES.md#s1850k-killer-whale-tags). Tags of 2020: **Evan Sidrow and colleagues**, [SNNNNP](../../SOURCES.md#snnnnp-killer-whales-of-2020). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Tags of 2009 to 2014: **Jennifer B. Tennessen, Marla M. Holt, Brianna M. Wright and colleagues**, [S1850K](../../SOURCES.md#s1850k-killer-whale-tags). Tags of 2020: **Evan Sidrow and colleagues**, [S1869P](../../SOURCES.md#s1869p-killer-whales-of-2020). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.

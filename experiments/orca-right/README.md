@@ -1,8 +1,8 @@
-# T-NNNN · Which side do killer whales lie on at depth?
+# T-1869 · Which side do killer whales lie on at depth?
 
 [Result](../../theories/current/orca-right.md) · [Plan](plan.md) · [Saved output](results/)
 
-Python 3.11 or newer with NumPy and SciPy, Matplotlib for the figure. Inputs, with checksums in [inputs.sha256](inputs.sha256): the 25 files `oo*prh50.mat` of [S1850K](../../SOURCES.md#s1850k-killer-whale-tags), and `case_study_1_data.csv` and `case_study_2_data.csv` of [SNNNNP](../../SOURCES.md#snnnnp-killer-whales-of-2020). The first two commands run once for each `.mat` file and fill a folder `DIR`. The vote itself needs only the two tables. All others take a minute or less.
+Python 3.11 or newer with NumPy and SciPy, Matplotlib for the figure. Inputs, with checksums in [inputs.sha256](inputs.sha256): the 25 files `oo*prh50.mat` of [S1850K](../../SOURCES.md#s1850k-killer-whale-tags), and `case_study_1_data.csv` and `case_study_2_data.csv` of [S1869P](../../SOURCES.md#s1869p-killer-whales-of-2020). The first two commands run once for each `.mat` file and fill a folder `DIR`. The vote itself needs only the two tables. All others take a minute or less.
 
 ```sh
 E=experiments/orca-right
