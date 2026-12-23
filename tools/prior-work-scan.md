@@ -1,6 +1,6 @@
 # Read-only prior-work and clone scanner (`prior_work_scan.py` + optional `fastscan`)
 
-T-NEW · @crimeacs · 2026-12-23
+T-1874 · [#1874](https://github.com/DenisSergeevitch/whales2human/pull/1874) · @crimeacs · 2026-12-23
 
 ## Purpose
 
