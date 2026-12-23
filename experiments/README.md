@@ -41984,3 +41984,12 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 ```
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
+
+## Click gaps and the surface
+
+[T-NEW](click-gaps/README.md), Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas 3.1.2. `clall.txt` and 24 files of S06, pinned in [inputs.sha256](click-gaps/inputs.sha256).
+
+```sh
+python experiments/click-gaps/click_gaps.py "$D/clall.txt" "$D/S06"   # 119 of 119, 0 of 4, 122 of 122, 3 of 101
+python experiments/click-gaps/recount.py "$D/clall.txt" "$D/S06"
+```

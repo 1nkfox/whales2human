@@ -1,0 +1,18 @@
+  sw14_119b: a dive to 937 m of 57 min without a listed click
+  sw14_119b: a dive to 871 m of 61 min without a listed click
+  sw15_078a: 216 s without a click, depth 787 m before, 865 m after, 785 m at the shallowest
+  sw15_078c: a dive to 843 m of 41 min without a listed click
+  sw15_085a: 283 s without a click, depth 728 m before, 820 m after, 728 m at the shallowest
+  sw15_085a: 271 s without a click, depth 788 m before, 785 m after, 785 m at the shallowest
+  sw16_103a: 143 s without a click, depth 152 m before, 334 m after, 152 m at the shallowest
+21 tags on 12 dates. Left out, click depth and tag depth differ: sw16_115b (8 m), sw16_134a (309 m)
+gaps of 480 s or more: 119, whale above 5 m in 119
+gaps of 120 to 480 s: 4, whale above 5 m in 0
+rests above 20 m between two dives below 250 m: 122, with a gap of 480 s or more 122, with a listed click during the rest 1
+whole dives below 250 m: 101, without any listed click 3
+last click to the surface: median 6.0 min, middle 90% 4.9 to 7.6
+leaving the surface to the first click: median 3.0 min, middle 90% 0.7 to 5.7
+fastest climb or descent over a minute: 2.22 m/s
+
+recount.py:
+{'long': 119, 'long_up': 119, 'short': 4, 'short_up': 0, 'rest': 122, 'rest_gap': 122}
