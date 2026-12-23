@@ -45,14 +45,13 @@ dual-interior and twoarrays-interior under ../inputs. Credit UNH
 and JASCO via [NOAA ADEON](https://doi.org/10.25921/0ysj-0c90).
 Use the same packages as [weaksingle](id-weaksingle.md) and supply
 the forward singleton table and [history](id-singlehistory.md)
-cutoffs. With id_weakmask.py and both CSVs beside this script run
+cutoffs. With the pinned #2327 tree at ../review2327 run
 
 ```sh
-python3 -IB experiments/id_singlereverse.py ../inputs > experiments/id-singlereverse-counts.txt
+python3 -IB experiments/id_singlereverse.py ../inputs ../review2327/experiments experiments/id-weaksingle-calls.csv experiments/id-singlehistory-thresholds.csv > experiments/id-singlereverse-counts.txt
 ```
 
-Alternatively append the #2327 experiments directory, weaksingle calls CSV
-and singlehistory thresholds CSV in that order. The script checks
+The script checks
 all 1,668 forward query keys, groups and historical medians. A separate
 integer replay of weakreverse c004fbcd1, selecting exactly one reverse
 link, matched all 1,730 reverse query keys, labels, lags and residuals.

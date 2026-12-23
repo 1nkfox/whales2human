@@ -87,3 +87,7 @@ with preference, so residual in samples and spectral distance are
 negated. Natural timing and spectral counts checked separately against
 [transfer](id-lagtag-single.txt) and [interior](id-lagtag-interior.txt)
 match on all ten dates. No audio or cache is redistributed.
+
+[Reversing receiver roles](id-singlereverse.md) with the earlier
+forward single-link cutoff gave 149/158 and 236/238 correct. Nearly
+all queries were from file pairs already used in the forward analysis.
