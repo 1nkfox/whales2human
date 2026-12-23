@@ -268,8 +268,7 @@ def main():
     days = coda_days(args.codas)
     if args.misses:
         with args.misses.open("x", encoding="utf-8", newline="") as output:
-            result = run(grouped, days, csv.writer(output, lineterminator="
-"))
+            result = run(grouped, days, csv.writer(output, lineterminator=chr(10)))
     else:
         result = run(grouped, days)
     print(json.dumps({"input_audit": dict(audit), "coda_dates_in_catalogue": len(days), **result}, indent=2))
