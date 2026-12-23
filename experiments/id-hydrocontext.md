@@ -72,3 +72,11 @@ get_table 5e5edbe74e64d6d9c45af4c32eb99918750aab87 id-phasebank-decisions.csv
 python3 -IB experiments/id_hydrocontext.py ../inputs/externalpanel/wav "$tmp"
 git diff --exit-code -- experiments/id-hydrocontext-*.csv
 ```
+
+## Why can a confident retrieval disagree with the recording clock?
+
+The [candidate audit](id-hydropool.md) finds no above-threshold peak
+within 3 ms for all 28 unlinked May offers. In the [wrong-minute
+control](id-hydrodecoy.md), a single unrelated peak attracted 59 raw
+June offers. Earlier peak normalization reduced the count to one.
+The three earlier windows showed no reduction under replacement.

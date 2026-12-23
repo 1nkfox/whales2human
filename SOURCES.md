@@ -1066,6 +1066,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Nafarion · [#1275](https://github.com/DenisSergeevitch/whales2human/pull/1275) | T02 · [Caller by type](theories/current/caller-by-type.md) | Reused [#1201](experiments/id-verification.md) [S01](#s01-dominica-dialogues) catalogue by Sharma et al., 2005–10 ID, unit, date, type and intervals for single-coda matches and five development dates for transfer. [#27 labels](experiments/role_from_voice.py) from Gero [S27G](#s27g-gero-thesis) and Konrad [S27K](#s27k-konrad-thesis) for the historical age check. [Published context](discoveries/published.md). |
 | 2026-12-22 | @SeiOkami · [#1501](https://github.com/DenisSergeevitch/whales2human/pull/1501) | T02 · [Caller variability](theories/failed/caller-variability.md) | Reuse the [#1275 historical catalogue](theories/current/caller-by-type.md), Sharma et al. [S01](#s01-dominica-dialogues) with DSWP fieldwork and annotation and CETI curation. Use keys 1–4930, date, unit, IDN, type, click count and four gaps for same-day caller comparisons. Cite [S24G](#s24g-identity-cues) for the published context. No source rows redistributed. |
 | 2026-12-22 | @alitsvin · [#1392](https://github.com/DenisSergeevitch/whales2human/pull/1392) | [T-1392](theories/failed/id-veto.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) full Dominica table with the #27 labels from Gero [S27G](#s27g-gero-thesis) and Konrad [S27K](#s27k-konrad-thesis). Check earlier rival days against the same anonymous bundles as #1204. |
+| 2026-12-23 | @alitsvin · [#2322](https://github.com/DenisSergeevitch/whales2human/pull/2322) | [T-2322](theories/failed/id-hydrocontext.md) | Reuse Jankauskaite et al. [S2322H](#s2322h-hydromoth-transient-spectra). Compare normalization and negative controls across devices. |
 | 2026-12-22 | @alitsvin · [#1638](https://github.com/DenisSergeevitch/whales2human/pull/1638) | [T-1638](theories/failed/id-oneanchor.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Score individual BLE marks without grouped second-receiver data. |
 | 2026-12-22 | @alitsvin · [#1477](https://github.com/DenisSergeevitch/whales2human/pull/1477) | [T-1477](theories/failed/id-detector.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings) and Project CETI, DSWP and Haifa [S62R](#s62r-remote-codas). Replace event marks with a whole-file peak search. |
 | 2026-12-21 | @alitsvin · [#1043](https://github.com/DenisSergeevitch/whales2human/pull/1043) | [T-1043](theories/failed/sensor-bias.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings). Compare centered log power across 65 held-out paired clicks in sw140a 15 and 16 and sw140b 19 and 21. |
@@ -8161,3 +8162,20 @@ Abstracts read, results cited, no data used.
 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
 - [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes of all 25 files, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-side/inputs.sha256) and [inputs.md5](experiments/orca-side/inputs.md5).
+
+## S2322H HydroMoth transient spectra
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+
+Use the 18 original 55-second WAV files in Physeter_macrocephalus.zip
+listed with SHA-256 in [three pairs](https://github.com/alitsvin/whales2human/blob/a32f07df579fe7fe44603336532a3ae067b3dcb4/experiments/id-hydroblind-hashes.txt)
+and [six later pairs](https://github.com/alitsvin/whales2human/blob/62e4d7da35025cb3c269661dae8e297282b1cfe9/experiments/id-hydrohold-hashes.txt).
+These May 12 and June 13, 2024 recordings were also used in #2155.
+Resample to 48 kHz, filter and normalize by spectra from preceding
+segments. Only derived measurements and code are distributed. Timing
+comparisons cannot establish the biological origin of a transient.
