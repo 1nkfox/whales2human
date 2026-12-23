@@ -23,7 +23,7 @@ def main(path):
     def n(r): return int(float(r['nClicks']))
     def gap(r,k): return Decimal(r.get('ICI%d'%k,'') or '0')
     def end(r): return r['_t']+Decimal(r['Duration'])
-    def prev(items,t): return max((x for x in items if end(x)<=t),key=lambda x:x['_t'],default=None)
+    def prev(items,t): return max((x for x in items if x['_t']<t),key=lambda x:x['_t'],default=None)
     for rec,rs in recs.items():
         rs.sort(key=lambda r:(r['_t'],r['_i']))
         by=defaultdict(list)
@@ -31,7 +31,7 @@ def main(path):
         for a,b in zip(rs,rs[1:]):
             if a['Whale']==b['Whale'] or abs(a['_t']-b['_t'])>Decimal('1.5') or min(n(a),n(b))<2: continue
             t=min(a['_t'],b['_t']); pa,pb=prev(by[a['Whale']],t),prev(by[b['Whale']],t)
-            if pa is None or pb is None or a['_t']-pa['_t']>16 or b['_t']-pb['_t']>16: continue
+            if pa is None or pb is None or end(pa)>t or end(pb)>t or a['_t']-pa['_t']>16 or b['_t']-pb['_t']>16: continue
             def split(r):
                 if n(r)!=5:return False
                 g=[gap(r,k) for k in range(1,5)]
@@ -93,6 +93,13 @@ def main(path):
         q=Decimal(ms)/1000
         phases=defaultdict(Decimal)
         z=val(phases,q); show(ms+'ms-zero',z,q,phases)
+        entering=leaving=0
+        for o in kept:
+            old=abs(o['a']['_t']-o['b']['_t'])<=Decimal('.250')
+            new=abs(qtime(o['a']['_t'],q)-qtime(o['b']['_t'],q))<=Decimal('.250')
+            entering += int(not old and new); leaving += int(old and not new)
+        print(' zero_phase_threshold_crossings_far_to_close',entering,'close_to_far',leaving,
+              'eligible_margin_bound_pairs',sum(int(abs(abs(o['a']['_t']-o['b']['_t'])-Decimal('.250'))<=q) for o in kept))
         ctr=[]
         for j in range(999):
             phases={r: q*Decimal(j)/Decimal(999) for r in recs}

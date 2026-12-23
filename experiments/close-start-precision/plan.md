@@ -24,3 +24,7 @@ python -I experiments/close-start-precision/check.py "$D/sperm-whale-dialogues.c
 ```
 
 No outcome scoring, control evaluation or implementation that emits event lists is authorized until a real Draft PR or explicit local-mode clearance.
+
+## Dated clarification after review · 2026-12-23
+
+The frozen primary uses the immediately preceding call for each role by start order: both preceding calls must already have ended by the earlier of the two new starts. The earlier scorer searched for a completed prior call separately at the applicable start deadline and could skip an intervening call that began but had not ended. The reviewer-described own-start reading was independently rerun and gives the same prior 907 opportunities / 695 deduplicated development pairs and 24/232 versus 17/463 result. Preserve that result as prior implementation sensitivity. The literal frozen primary is 901 / 689 and 24/232 versus 17/457. The start-order rule is now explicit in the primary scorer and independent recount; no other eligibility or precision constants changed.

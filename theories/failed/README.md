@@ -5,7 +5,7 @@ A failed prediction rules out a particular explanation under particular conditio
 Looking for a question to test? The [map of the failed theories](../failure-map.md) groups these pages by what they asked and what stopped them.
 
 | Claim we set aside | What defeated it | What to preserve |
-| [T-2041 · Close-start timestamp precision](close-start-precision.md) | The S01 close-minus-far joint-switch sign stays positive under deterministic rounding through 10 ms and matched grid phases; timestamp accuracy itself is unknown. | Calibrate timing uncertainty independently before making a precision claim. |
+| [T-2041 · Close-start timestamp precision](close-start-precision.md) | The literal S01 immediate-prior-call replay is 24/232 close vs 17/457 far (+3.943 pp), versus earlier 24/232 vs 17/463 (+3.962 pp). Both stay positive through 10 ms; timestamp accuracy is unknown. | Calibrate timing uncertainty independently before making a precision claim. |
 | --- | --- | --- |
 | [T-1896 · Delaware braking](delaware-braking.md) | Reducing vertical travel after more irregular spacing on the other tag raised error on both dates. | Even best-case missing outcomes cannot erase the losses. Verify arrivals and continuous pressure. |
 | [T-1862 · A sperm whale rests longer before a longer hunt](breath-ahead.md) | Not supported as planned: slope −0.07 (−0.28 to +0.17) over 875 rests on 87 tags, p .75. With a shorter silence as the end of a hunt +0.15 to +0.17. | The rest grows with the depth of the last hunt, not with its length at a given depth. Try several limits for the end of a hunt. |

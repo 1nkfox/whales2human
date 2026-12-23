@@ -27,9 +27,9 @@ def candidates(rs):
   a,b=rs[i-1],r
   if a['Whale']==b['Whale'] or abs(a['_start']-b['_start'])>1.5 or min(int(float(a['nClicks'])),int(float(b['nClicks'])))<2:continue
   t=min(a['_start'],b['_start'])
-  def prior(role): return max((v for v in history[role] if v['_end']<=t),key=lambda v:v['_start'],default=None)
+  def prior(role): return max((v for v in history[role] if v['_start']<t),key=lambda v:v['_start'],default=None)
   pa,pb=prior(a['Whale']),prior(b['Whale'])
-  if pa is None or pb is None or a['_start']-pa['_start']>16 or b['_start']-pb['_start']>16:continue
+  if pa is None or pb is None or pa['_end']>t or pb['_end']>t or a['_start']-pa['_start']>16 or b['_start']-pb['_start']>16:continue
   out.append((a,b,isjoint(a,b)))
  return out
 allpairs=[]
@@ -43,19 +43,21 @@ for a,b,j in allpairs:
  if not duplicate: kept.append((a,b,j))
 print('independent rows',len(rows),'candidate pairs',len(allpairs),'development dedup',len(kept))
 for ms in (0,.1,1,2,5,10,20,50):
- g=defaultdict(lambda:[0,0,0,0]); ties=rev=0
+ g=defaultdict(lambda:[0,0,0,0]); ties=rev=enter=leave=bound=0
  for a,b,j in kept:
   x,y=a['_start'],b['_start']; old=x-y
   if ms:
    q=ms/1000
    x=round(x/q)*q; y=round(y/q)*q
+   prior_close=abs(old)<=.250; new_close=abs(x-y)<=.250
+   enter+=int(not prior_close and new_close);leave+=int(prior_close and not new_close);bound+=int(abs(abs(old)-.250)<=q)
   if x==y:ties+=1
   if old*(x-y)<-1e-14:rev+=1
   z=g[a['_date']]
   if abs(x-y)<=.250:z[0]+=int(j);z[1]+=1
   else:z[2]+=int(j);z[3]+=1
  ds=[(v[0]/v[1]-v[2]/v[3]) for v in g.values() if v[1] and v[3]]
- print('q_ms',ms,'mean_pp',round(sum(ds)/len(ds)*100,5),'ties',ties,'reversals',rev,'date_counts',dict((d,tuple(v)) for d,v in sorted(g.items())))
+ print('q_ms',ms,'mean_pp',round(sum(ds)/len(ds)*100,5),'ties',ties,'reversals',rev,'far_to_close',enter,'close_to_far',leave,'bound_pairs',bound,'date_counts',dict((d,tuple(v)) for d,v in sorted(g.items())))
  loo=[]
  for omitted in sorted(g):
   left=[x/j-y/k for d,(x,j,y,k) in g.items() if d!=omitted and j and k]
