@@ -41646,7 +41646,7 @@ python -I experiments/spatial_word_role.py --archive "$MAPTASK_ZIP"
 python -I experiments/spatial_word_role_check.py "$MAPTASK_ZIP"
 ```
 
-The independent checker uses a separate `minidom` reader. Both report 3,260 opportunities, 2,927 scored, 574 non-singleton shuffle cells, mean partner-minus-own match difference +0.109590, 14/16 positive group means and `p = .001`. All 16 groups meet the planned 20-opportunity coverage floor. The historical numerical rule passes as a qualified human control. The shuffle can make the partner candidate equal the target’s own-history candidate, so its tail cannot establish transfer; move labels also omit timed route direction. The post hoc role-preserving and small-cell-exclusion sensitivities are printed separately. See the result page for earlier implementation errors.
+The independent checker uses a separate `minidom` reader. Both report 3,260 opportunities, 2,927 scored, 574 non-singleton shuffle cells, mean partner-minus-own match difference +0.109590, 14/16 positive group means and `p = .001`. The 999 shuffles gave mean +0.088419 and sample SD 0.003243, about four-fifths of the observed advantage. All 16 groups meet the planned 20-opportunity coverage floor. The historical numerical rule passes as a qualified human control. The shuffle can make the partner candidate equal the target’s own-history candidate, and the observed partner candidate always ends later. Move labels omit timed route direction. The post hoc role-preserving and small-cell-exclusion sensitivities are printed separately. See the result page for earlier implementation errors.
 
 ## End together
 

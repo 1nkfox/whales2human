@@ -2,11 +2,11 @@
 
 @SeiOkami with Codex · [#2073](https://github.com/DenisSergeevitch/whales2human/pull/2073) · 2026-12-23 · [Plan](../../experiments/spatial-word-role-plan.md) · [Replay](../../experiments/README.md#t-2073-spatial-word-role-control)
 
-**The historical primary passes its numerical human-control rule, with an important interpretation limit.** Across 3,260 eligible spatial-word opportunities in 16 already-used participant groups, 2,927 belonged to group×target-role×target-move strata with at least five events. The equal-group mean partner-minus-own match difference was +0.10959; 14/16 groups were positive, and every leave-one-group-out mean remained positive (+0.09762 to +0.11925). The frozen shuffle tail was 0/999, `p = .001` across 574 non-singleton shuffle cells.
+**The historical primary passes its numerical human-control rule, with an important interpretation limit.** Across 3,260 eligible spatial-word opportunities in 16 already-used participant groups, 2,927 belonged to group×target-role×target-move strata with at least five events. The equal-group mean partner-minus-own match difference was +0.10959; 14/16 groups were positive, and every leave-one-group-out mean remained positive (+0.09762 to +0.11925). The frozen shuffle tail was 0/999 (`p = .001`) across 574 non-singleton shuffle cells. The 999 shuffled statistics averaged +0.088419 (sample SD 0.003243), about four-fifths of the observed +0.10959 difference.
 
 All 16 groups had at least 20 eligible opportunities; 157 group×role×move strata met the five-event rule. By target role, giver-cue→follower-target (`f`, 1,396 scored opportunities) gave partner match 0.2629 versus own-history match 0.4993 (difference −0.2364). Follower-cue→giver-target (`g`, 1,531) gave 0.4095 versus 0.2319 (+0.1777). The positive aggregate is therefore role-asymmetric.
 
-**The shuffle does not establish transfer.** Opportunity selection requires partner and own-history candidate words to differ, but a shuffle can assign the target a partner candidate equal to its own-history candidate. Thus the `p = .001` decoy contrast does not preserve that eligibility relation and cannot show that a real partner cue changed the target’s next word. Shared route progress and instruction content remain plausible explanations; the annotations have move labels but no timed physical route direction.
+**The shuffle does not establish transfer.** Opportunity selection requires partner and own-history candidate words to differ, but a shuffle can assign the target a partner candidate equal to its own-history candidate. Thus the `p = .001` decoy contrast does not preserve that eligibility relation and cannot show that a real partner cue changed the target’s next word. The partner candidate always ends later than the own-history candidate by construction, so recency can favor the partner even without a partner-specific effect. Shared route progress and instruction content also remain plausible explanations. The annotations have move labels but lack timed physical route direction.
 
 Post hoc sensitivities are disclosed separately: adding target role to shuffle cells but retaining small cells kept the mean +0.10959 (`p=.001`); dropping cells smaller than five without target role changed it to −0.07162 (855 scored opportunities, 125 cells); doing both gave −0.07236 (845 scored, 123 cells). These are not the primary result.
 
@@ -24,7 +24,7 @@ Using `b.end ≥ t.start − 30 s` for the lower 30-second bound reproduces the 
 
 ## Limits and next evidence
 
-This reuses HCRC Map Task v2.2, already used by T-1533 and structurally audited in T-2045. It is not an independent human sample or whale replication. Move labels and recent words are controlled, but the corpus does not encode timed physical route direction; shared route progress and instruction content remain plausible explanations. The result is a qualified positive control for this annotation-level statistic, not evidence of lexical accommodation or whale meaning. A stronger human control would need independent dialogues with timed route-step direction, and a shuffle preserving candidate inequality. No discovery changed and the translation progress bar is unchanged.
+This reuses HCRC Map Task v2.2, already used by T-1533 and structurally audited in T-2045. It is not an independent human sample or whale replication. Move labels and recent words are controlled, but the corpus does not encode timed physical route direction; shared route progress and instruction content remain plausible explanations. The result is a qualified positive control for this annotation-level statistic, not evidence of lexical accommodation or whale meaning. A stronger human control would need independent dialogues with timed route-step direction and a recency-matched comparison that preserves candidate inequality. No discovery changed and the translation progress bar is unchanged.
 
 ## Reproduction
 
@@ -40,4 +40,4 @@ The first command checks the digest before parsing. The independent standard-lib
 python -I experiments/spatial_word_role_check.py "$MAPTASK_ZIP"
 ```
 
-Expected primary values: 3,260 opportunities, 2,927 scored, 574 shuffle cells, +0.109590, 14/16 positive groups, one-sided shuffle `p = .001`. The checker reports the same values and 16 group means, plus the post hoc sensitivities.
+Expect 3,260 opportunities, 2,927 scored, 574 shuffle cells, +0.109590, 14/16 positive groups, a one-sided shuffle `p = .001`, shuffle mean +0.088419 and sample SD 0.003243. The checker reports the same values and 16 group means, plus the post hoc sensitivities.

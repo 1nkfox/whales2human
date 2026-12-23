@@ -87,6 +87,7 @@ def evaluate(ev, preserve_role=False, drop_small=False):
         groupmeans[g]=sum(sm)/len(sm) if sm else None
     good=[x for x in groupmeans.values() if x is not None]
     observed=sum(good)/len(good); rng=random.Random(20261223); exceed=0
+    null_scores = []
     for _ in range(999):
         over={}
         for ids in cells.values():
@@ -98,20 +99,25 @@ def evaluate(ev, preserve_role=False, drop_small=False):
                 if i in included and e['group']==g: strata[(e['role'],e['move'])].append(int(e['target']==over.get(i,e['partner']))-int(e['target']==e['own']))
             v=[sum(x)/len(x) for x in strata.values() if len(x)>=5]
             if v: gm.append(sum(v)/len(v))
-        exceed += sum(gm)/len(gm) >= observed-1e-12
+        shuffled = sum(gm) / len(gm)
+        null_scores.append(shuffled)
+        exceed += shuffled >= observed - 1e-12
     loo=[(sum(good)-v)/(len(good)-1) for v in good]
-    return included,cells,groupmeans,observed,(1+exceed)/1000,loo
+    center = sum(null_scores) / len(null_scores)
+    sd = (sum((score - center) ** 2 for score in null_scores) / (len(null_scores) - 1)) ** .5
+    return included,cells,groupmeans,observed,(1+exceed)/1000,loo,center,sd
 
 def main(path):
     data=open(path,'rb').read()
     if hashlib.sha256(data).hexdigest()!=EXPECTED: raise SystemExit('digest mismatch')
     z=zipfile.ZipFile(io.BytesIO(data)); ev=events_for(source(z))
-    included,cells,groupmeans,observed,p,loo=evaluate(ev)
-    _,rolecells,_,role,p_role,_=evaluate(ev,preserve_role=True)
-    _,smallcells,_,small,p_small,_=evaluate(ev,drop_small=True)
-    _,bothcells,_,both,p_both,_=evaluate(ev,preserve_role=True,drop_small=True)
+    included,cells,groupmeans,observed,p,loo,null_mean,null_sd=evaluate(ev)
+    _,rolecells,_,role,p_role,_,_,_=evaluate(ev,preserve_role=True)
+    _,smallcells,_,small,p_small,_,_,_=evaluate(ev,drop_small=True)
+    _,bothcells,_,both,p_both,_,_,_=evaluate(ev,preserve_role=True,drop_small=True)
     good=[x for x in groupmeans.values() if x is not None]
     print('historical primary',len(ev),'included',len(included),'cells',len(cells),'estimate',f'{observed:.6f}','p',p,'positive_groups',sum(v>0 for v in good),'groups',len(good),'loo_range',f'{min(loo):.6f}',f'{max(loo):.6f}')
+    print("shuffle_mean", f"{null_mean:.6f}", "shuffle_sample_sd", f"{null_sd:.6f}")
     print('posthoc role',f'{role:.6f}','p',p_role,'cells',len(rolecells))
     print('posthoc small',f'{small:.6f}','p',p_small,'cells',len(smallcells))
     print('posthoc both',f'{both:.6f}','p',p_both,'cells',len(bothcells))

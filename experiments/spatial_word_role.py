@@ -7,6 +7,7 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from statistics import mean, stdev
 
 SHA = "d6126b417d111233806c6319b0c3fbddf58fa0ccb9c80405ba87f760b9504416"
 LEX = {"left", "right", "straight", "up", "down", "north", "south", "east", "west"}
@@ -134,6 +135,7 @@ def evaluate(events, preserve_role=False, drop_small=False):
     observed = sum(used) / len(used) if used else None
     rng = random.Random(20261223)
     exceed = 0
+    shuffled_scores = []
     for _ in range(999):
         override = {}
         for ixes in cells.values():
@@ -141,9 +143,12 @@ def evaluate(events, preserve_role=False, drop_small=False):
             rng.shuffle(vals)
             override.update(zip(ixes, vals))
         vals = [v for v in group_scores(events, override, included).values() if v is not None]
-        if vals and sum(vals) / len(vals) >= observed - 1e-12:
-            exceed += 1
-    return means, observed, (1 + exceed) / 1000, len(used), len(cells), included
+        if vals:
+            shuffled = sum(vals) / len(vals)
+            shuffled_scores.append(shuffled)
+            exceed += shuffled >= observed - 1e-12
+    null_summary = (mean(shuffled_scores), stdev(shuffled_scores)) if shuffled_scores else (None, None)
+    return means, observed, (1 + exceed) / 1000, len(used), len(cells), included, null_summary
 
 
 def main():
@@ -157,14 +162,16 @@ def main():
     import io
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         events = opportunities(parse(z))
-    means, estimate, p, n_groups, n_cells, included = evaluate(events)
-    _, role_estimate, role_p, _, role_cells, role_included = evaluate(events, preserve_role=True)
-    _, small_estimate, small_p, _, small_cells, small_included = evaluate(events, drop_small=True)
-    _, strict_estimate, strict_p, _, strict_cells, strict_included = evaluate(events, preserve_role=True, drop_small=True)
+    means, estimate, p, n_groups, n_cells, included, (null_mean, null_sd) = evaluate(events)
+    _, role_estimate, role_p, _, role_cells, role_included, _ = evaluate(events, preserve_role=True)
+    _, small_estimate, small_p, _, small_cells, small_included, _ = evaluate(events, drop_small=True)
+    _, strict_estimate, strict_p, _, strict_cells, strict_included, _ = evaluate(events, preserve_role=True, drop_small=True)
     group_counts = {g: sum(e["group"] == g for e in events) for g in {e["group"] for e in events}}
     print("archive", digest)
     print("dialogue_groups", len(group_counts), "opportunities", len(events), "groups_with_20", sum(n >= 20 for n in group_counts.values()), "scored_opportunities", len(included), "eligible_groups", n_groups, "shuffle_cells", n_cells)
     print("partner_minus_own", "NA" if estimate is None else f"{estimate:.6f}", "shuffle_p", f"{p:.3f}")
+    print("shuffle_mean", "NA" if null_mean is None else f"{null_mean:.6f}",
+          "shuffle_sample_sd", "NA" if null_sd is None else f"{null_sd:.6f}")
     print("posthoc_role_preserving_shuffle", f"delta={role_estimate:.6f}", f"p={role_p:.3f}", f"scored={len(role_included)}", f"cells={role_cells}")
     print("posthoc_smallcell_exclusion", f"delta={small_estimate:.6f}", f"p={small_p:.3f}", f"scored={len(small_included)}", f"cells={small_cells}")
     print("posthoc_both", f"delta={strict_estimate:.6f}", f"p={strict_p:.3f}", f"scored={len(strict_included)}", f"cells={strict_cells}")
