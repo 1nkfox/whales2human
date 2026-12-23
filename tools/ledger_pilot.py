@@ -453,7 +453,7 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
                 matched = (
                     (len(ocols) >= 1 and t_pat.search(ocols[0]))
                     or (len(ocols) >= 4 and pr_pat.search(ocols[3]))
-                    or (len(ocols) < 4 and (t_pat.search(oln) or pr_pat.search(oln)))
+                    or (len(ocols) != 4 and (t_pat.search(oln) or pr_pat.search(oln)))
                 )
                 if not matched:
                     continue
@@ -505,7 +505,7 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
                 errors.append(f"SOURCES.md: PR #{pr_num} row is detached from the table (block has no 4-column GFM header/separator)")
 
     # 4. If base is supplied, check branch-changed non-ledger Markdown files for broken local links
-    #    and check modified index tables (failed, current, discoveries) for column count & valid GFM table block
+    #    and check all diff-changed pipe rows in modified index tables (failed, current, discoveries)
     index_table_cols = {
         "theories/failed/README.md": 3,
         "theories/current/README.md": 2,
@@ -517,18 +517,32 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
             errors.append(f"git diff against '{base}' failed: {diff.stderr.strip()}")
         else:
             changed_files = [ln.strip() for ln in diff.stdout.splitlines() if ln.strip()]
+            hunk_re = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
             for rel in changed_files:
                 if rel in index_table_cols:
                     expected_cols = index_table_cols[rel]
                     flines = (root / rel).read_text(encoding="utf-8").splitlines()
+                    changed_indices: set[int] = set()
+                    udiff = run_git(root, ["diff", "-U0", merge_base, "HEAD", "--", rel])
+                    if udiff.returncode == 0:
+                        for dln in udiff.stdout.splitlines():
+                            hm = hunk_re.match(dln)
+                            if hm:
+                                start_l = int(hm.group(1))
+                                count_l = int(hm.group(2)) if hm.group(2) is not None else 1
+                                for lno in range(start_l, start_l + count_l):
+                                    if 1 <= lno <= len(flines):
+                                        changed_indices.add(lno - 1)
                     for fidx, row in enumerate(flines):
-                        if not row.strip().startswith("|") or not (t_pat.search(row) or pr_pat.search(row) or pr_url in row):
+                        if not row.strip().startswith("|"):
+                            continue
+                        if fidx not in changed_indices and not (t_pat.search(row) or pr_pat.search(row) or pr_url in row):
                             continue
                         cols = split_markdown_row(row)
                         if len(cols) != expected_cols:
-                            errors.append(f"{rel}: row for PR #{pr_num} has {len(cols)} columns (expected {expected_cols})")
+                            errors.append(f"{rel}: line {fidx + 1} has {len(cols)} columns (expected {expected_cols})")
                         if not is_in_valid_gfm_table(flines, fidx, expected_cols):
-                            errors.append(f"{rel}: PR #{pr_num} row is detached from the table (block has no {expected_cols}-column GFM header/separator)")
+                            errors.append(f"{rel}: line {fidx + 1} row is detached from the table (block has no {expected_cols}-column GFM header/separator)")
                 if rel in SHARED_LEDGERS or not rel.endswith(".md"):
                     continue
                 md_path = root / rel
