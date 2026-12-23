@@ -337,6 +337,10 @@ python3 -I experiments/turns_boundaries_check.py "$D" "$D/clicks.csv"
 Expect 22,152 S19A arrivals, 21,654 S01 arrivals, 17 disputed breaks
 on primary shared edges and 424 usable pressure landmarks.
 
+## T02 · Run boundaries
+
+[Plan](run-boundaries/plan.md) · [Replay and report](../theories/failed/run-boundaries.md#replay). Expect 1,108 gaps, 49 complete runs and 343 forecasts.
+
 ## Long marks and three fives
 
 [Results](../theories/current/turns-long.md) · [Plan and amendments](turns-long-plan.md).
