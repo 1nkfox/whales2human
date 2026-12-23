@@ -1,4 +1,4 @@
-# T-2229 · Does a hunting whale follow its neighbour's turn? We could not have seen it
+# T-2229 · Does a hunting whale follow its neighbour's turn? We would hardly have seen it
 
 **We withdraw a sentence, and keep the question open.** The project's page on the [shared course](../../discoveries/shared-course.md) said that whales did not copy each other's turns within two minutes. The test behind it is almost blind. We hid copied turns of realistic size in made-up whales. When every whale repeated 80% of its nearest neighbour's turning, the test noticed in **11% of 400 runs**. When all whales turned as one, in 12%. With nothing hidden it says yes in 4%.
 
@@ -25,7 +25,7 @@ A recorder on the sea floor hears from which direction each click comes. The dir
 
 The scatter grows with the whale's distance from the recorder. Half the mean square step between windows of 30 s is 0.34 at 0.9 km and 2.21 at 3.3 km. Real swimming would not depend on where our recorder lies, and an error of the bearing would. Close to the recorder part of it may be real, fast zigzag.
 
-**The error listed in the tables is far too small.** At 3.3 km it is 0.37 m/s (root mean square). Even if every step seen close by were real swimming, about 1.4 m/s of scatter would be left there. It was worked out from bearings already smoothed over 15 clicks, so neighbouring values agree with each other whatever the whale does.
+**The error listed in the tables is far too small.** At 3.3 km it is 0.37 m/s (root mean square). Even if every step seen close by were real swimming, about 1.4 m/s of scatter would be left there. The likely reason: it was worked out from bearings already smoothed over 15 clicks, so neighbouring values agree with each other whatever the whale does.
 
 **The test also throws most of the turn away.** It takes each whale's mean over a recording of at most nine minutes off first. Of turns that all whales make together, 7% is left. That is a sum on paper, not a simulation: +0.005 at the fitted size. The published range, −0.007 to +0.013, holds it easily.
 

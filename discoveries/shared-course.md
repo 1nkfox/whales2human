@@ -37,7 +37,7 @@ Tables: [every whale and 30 s](../experiments/adeon/heading-windows.csv), [every
 The signal lasts from one recording to the next for about four hours. At 4 to 12 hours it has turned slightly against the first course, -0.085 (-0.127 to -0.021), where we had predicted nothing. In different recordings it can be the same whale heard again, so this shows how long a course lasts, not how long two whales share it. Changes of course within a recording were
 not seen to be shared (+0.001, -0.007 to 0.013).
 
-**Corrected on 23 December 2026 ([#2229](https://github.com/DenisSergeevitch/whales2human/pull/2229)).** This page went on: "Whales did not copy each other's turns within two minutes." That sentence is withdrawn. The test could not have seen it: with copied turns of realistic size hidden in made-up whales it noticed 80% copying in 11% of 400 runs. Most of the change between two windows of 30 s is scatter of the bearing, not turning. [Whether whales follow a turn stays open](../theories/current/unseen-turns.md). The shared course itself is not affected.
+**Corrected on 23 December 2026 ([#2229](https://github.com/DenisSergeevitch/whales2human/pull/2229)).** This page went on: "Whales did not copy each other's turns within two minutes." That sentence is withdrawn. The test would hardly ever have seen it: with copied turns of realistic size hidden in made-up whales it noticed 80% copying in 11% of 400 runs. Most of the change between two windows of 30 s is scatter, most likely of the bearing, and not lasting change of course. [Whether whales follow a turn stays open](../theories/current/unseen-turns.md). The shared course itself is not affected.
 
 ## A leak we found later
 
