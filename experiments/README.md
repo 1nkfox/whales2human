@@ -3890,6 +3890,10 @@ for the difference between log turns are 0.86592338, 0.86232811 and
 independent calculation also reproduced the 29 selections, all three
 residual differences before and after onset and the 14 angle comparisons.
 
+## One surviving match on the Hawaiian array
+
+[T02 · #1840](https://github.com/DenisSergeevitch/whales2human/pull/1840) · @ERuban · [Failed prediction](../theories/failed/third-hydrophone.md) · [Setup and replay](wave-witness/README.md#reproduce). Reuse the 20 [S08](../SOURCES.md#s08-hawaiian-array) minutes from [#1831](https://github.com/DenisSergeevitch/whales2human/pull/1831). The combined score correctly kept at most 32.23% by weight at ≤10% false acceptance. In a separate [matched comparison](wave-witness/scores.txt), one replacement passed more often than two (18.96% vs 10.43%); [balancing both sides](wave-witness/balance.txt) kept the difference.
+
 ## Changing only the query recorder
 
 [T02 result](../theories/failed/voice-recorder.md) · [plan](voice-id/plan.md) · [inputs, scores and replay](voice-id/README.md). Two examples stay on the first recorder. Switching the third S19A reading changed 23 of 174 choices, 19 on ten [short-reading links](voice-id/README.md#replaying-the-review-23-december-post-hoc). The [independent calculation](voice-id/check.txt) checks a post-score calibration limit, not animal identity.
