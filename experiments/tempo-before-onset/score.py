@@ -6,7 +6,9 @@ import math
 import random
 import re
 from collections import Counter, defaultdict
+from functools import reduce
 from itertools import combinations
+from operator import add
 from pathlib import Path
 from statistics import fmean, median
 from typing import NamedTuple
@@ -122,7 +124,7 @@ def audit(raw, cross, guard, details):
                 distances.append(d)
                 if a.t + a.gaps[0] >= b.t - guard:
                     j = 0
-                elif a.t + sum(a.gaps) >= b.t - guard:
+                elif a.t + reduce(add, a.gaps) >= b.t - guard:
                     j = 1
                 else:
                     j = 2
@@ -266,7 +268,6 @@ def forecast(raw, tags, guard, label, details):
     selected = [c for c in raw if c.tag in tags]
     tally, scores, pre = Counter(), [], []
     checks, first = [], []
-    index = {c.line: c for c in selected}
     for rec, calls in groups(selected, lambda c: c.rec).items():
         block = [Opening(c.line, c.role, c.t, c.gaps[0] if c.gaps else math.nan)
                  for c in sorted(calls, key=lambda c: c.t)]
@@ -286,9 +287,7 @@ def forecast(raw, tags, guard, label, details):
                     reason = "scored"
                     losses = tuple(abs(y - math.log(b.gap)) for y in guesses)
                     scores.append((rec[2:5], losses))
-                    p = guesses[0]
-                    d = math.log(index[lines[1]].gaps[0]) - p
-                    checks.append((rec[2:5], math.log(b.gap), p, d, losses[2] - losses[3]))
+                    checks.append((rec[2:5], math.log(b.gap), guesses, losses[2]-losses[3]))
                     if earlier:
                         pre.append(scores[-1])
                         first.append(checks[-1])
@@ -304,8 +303,11 @@ def forecast(raw, tags, guard, label, details):
     if label == "main":
         summarize("omit 090+091", [r for r in scores if r[0] not in ("090", "091")])
         summarize("P before O", pre)
-        weights("main", checks)
-        weights("before", first)
+        for name, sample in [("main", checks), ("before", first)]:
+            for k, cue in [(3, ""), (1, "-older"), (2, "-midpoint")]:
+                # Undo the quarter weight to recover each direction from P.
+                weights(name + cue, [(d, y, g[0], 4*(g[k]-g[0]), gain)
+                                     for d, y, g, gain in sample])
 
 
 if __name__ == "__main__":

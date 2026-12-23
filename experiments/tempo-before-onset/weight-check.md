@@ -33,3 +33,15 @@ main and P-before-O rows. Independently verify all three minima using
 the weighted median of (y−p)/d with weight |d| divided by that day's
 row count, clamped to [0,1]. Zero directions contribute constant loss.
 No reclassification of the primary result or claim of generalization.
+
+## Distance control, added after comparing the three bounds
+
+In hindsight the fresh opening allows a slightly larger improvement
+than the older one in both sets. The fresh cue might simply disturb
+persistence less. As a final diagnostic suggested by Astra, compare
+directions at exactly equal step size on the same rows. Move a quarter
+of the smaller absolute log displacement from P toward N or toward O.
+Include rows where the two moves coincide, counting how many distinguish
+them. Report older minus fresh absolute error as before with equal dates,
+its omission range and the same check on P-before-O. This isolates
+direction only and cannot rescue the failed rule. Stop here on S01.

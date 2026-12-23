@@ -128,7 +128,33 @@ def audit(raw, screen, guard):
     assert round(total, 5) == (.05228 if screen else .04781)
 
 
-def forecast(raw, tags, guard=0, before=False):
+def check_weights(samples):
+    """Best hindsight gains via a weighted median, independent of the grid search."""
+    by_day = group(samples, lambda x: x[0])
+    for pos, label in ((3, "fresh"), (4, "older"), (5, "midpoint")):
+        points = []
+        for rs in by_day.values():
+            for row in rs:
+                d = row[pos] - row[2]
+                if d:
+                    points.append(((row[1]-row[2])/d, abs(d)/len(rs)))
+        total = sum(mass for x, mass in points)
+        left, w = 0, 0
+        for x, mass in sorted(points):
+            left += mass
+            if left >= total/2:
+                w = min(1, max(0, x))
+                break
+
+        def gain(r):
+            return abs(r[1]-r[2]) - abs(r[1] - (1-w)*r[2] - w*r[pos])
+
+        print(label, "maximum reduction", "%.9f" %
+              fmean(fmean(map(gain, rs)) for rs in by_day.values()))
+
+
+def forecast(raw, tags, guard=0, before=False, check=False):
+    samples = []
     errors = defaultdict(list)
     for rec, calls in group(raw, lambda m: m.rec).items():
         if rec[2:6] not in tags:
@@ -160,7 +186,10 @@ def forecast(raw, tags, guard=0, before=False):
             last, new, old = (log(m.gaps[0]) for m in hist)
             estimates = (last, (3*last + new)/4, (3*last + old)/4, (6*last + new + old)/8)
             if b.gaps and .015 <= b.gaps[0] <= 1:
+                samples.append((rec[:5], log(b.gaps[0]), last, new, old, (new+old)/2))
                 errors[rec[:5]].append([abs(log(b.gaps[0])-x) for x in estimates])
+    if check:
+        check_weights(samples)
     print("day n persistence fresh older midpoint gain")
     means = []
     for d, cases in sorted(errors.items()):
@@ -181,4 +210,5 @@ if __name__ == "__main__":
     for variant in ("primary", "guard", "alternate", "omit", "before"):
         print(variant)
         tags = {"alternate": alt, "omit": primary - {"090a", "091b"}}.get(variant, primary)
-        forecast(data, tags, .25 if variant == "guard" else 0, variant == "before")
+        forecast(data, tags, .25 if variant == "guard" else 0, variant == "before",
+                 variant in ("primary", "before"))
