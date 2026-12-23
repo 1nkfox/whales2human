@@ -42556,6 +42556,29 @@ done
 
 The first pair of commands needs only the standard library. The screen prints deletion count, fields, disjoint pairs, fields with at least three, all pairs, episodes and seconds. Expect primary 3, 1, 3, 1, 4, 3, .7634. Each audio replay reads the last 23 seconds in six-channel sample order and checks both original and decoded hashes. The no-argument runs test synthetic inputs or arithmetic only. Expect one pair at all widths, opposite hearing orders across the sound-speed interval, two of six target windows and minimum missing counts of six, six and four. The additional [phone 2 check](prefix-checks.md#phone-2-search-center) prints own and unique decisions for both centers. Row 421 loses uniqueness on click two only at the widest lookup when centered on the prediction. An audio or catalogue change requires a new analysis.
 
+## T-1822
+
+[Five-click shape and duration in May](../theories/current/may-five.md)
+· [Plan and file list](may-five/plan.md). Put the 17 original XLS and
+17 matching mono FLAC files from [S04](../SOURCES.md#s04-may-recordings)
+in `$D/S04` with their original names, e.g. `sw140b_Coda_25.xls`.
+Both scripts verify the [worksheet](inputs.sha256) and [audio](may-audio.sha256)
+hashes. Tested with Python 3.14.6, xlrd 2.0.2, NumPy 2.5.5 and
+soundfile 0.14.0. No manual mark selection.
+
+```sh
+python3 -I experiments/may-five/audit.py "$D/S04"
+python3 -I experiments/may-five/check.py "$D/S04"
+```
+
+Expect 3 and 7 primary issues, 128 and 0 within-clip C/O pairs
+before eligibility, zero after it and zero comparison sets. The
+separate 140a check gives 9 issues and two pairs, neither matched.
+The backward check prints the same prior rows at zero and relaxed
+timing, all 20 inversions using 140b clip 25 row 49, 52 and 65 primary
+peaks against 5 and 0 shifted, and a synthetic tie on 140a clip 3.
+No B returns scored.
+
 ## Voice quorum
 
 [Several voices did not precede a listener's dive](../theories/failed/voice-quorum.md) needs the S19A table and the S06 `prh10.mat` files of the 21 listed tags. All 27 S06 checksums are now in [inputs.sha256](inputs.sha256).
