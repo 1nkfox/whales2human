@@ -18,8 +18,29 @@ The cycle-minus-cue gain was −0.049260, positive on two dates, with 13 of 16 w
 
 Of 2,819 table rows on the named tags, 1,847 did not carry the wearer flag and 33 had invalid or short openings. Of the 939 candidate openings, 649 missed the shallow rule, 102 had no known prior cycle, and 173 were later eligible calls in an already selected shallow visit. All 15 selected calls had follow-up. The other seven dates had no scored calls. At probability ≥0.5 the motion model missed lines 366, 773, 1748 and 1871. The cycle and cue fits both missed 449, 852, 1156, 1748 and 1871. Motion with fast missed 449, 773, 1748 and 1871. These S19A locators count the header as line 1. The two fast crossings were missed in every model.
 
+The frozen cohort was the eleven tags listed in the plan, one per
+date. The plan gives no exclusion reason for the available S06 v2 and
+S19A overlaps of 1 April 2015 (091a/b) and 12 May 2016 (133a). The
+[existing input ledger](../../experiments/inputs.sha256) already lists
+the three pressure files. In a post hoc expansion, reviewer
+[@DenisSergeevitch](https://github.com/DenisSergeevitch) added these
+recordings and found three additional eligible calls and zero
+additional exits. Two dates still met the support requirement for
+both opening classes and both outcomes. The date-mean cycle-minus-cue
+gain under the expansion was −0.040.
+
 Codex fit the frozen forecast, then independently recounted outcomes and row dispositions using a sequential walk through the original pressure records and refit by Newton iterations. That check reproduced 2,819 dispositions, all 15 selected cases, all four crossings and every prediction within 1e-7. No decision rules changed after scoring.
 
-This asks about the caller before the crossing. The established [W02](../../discoveries/dive.md) comparison concerns the caller's later stay after crossing. A caller may already be starting to descend while above 10 m. The baseline uses trailing movement, and the pressure threshold cannot locate the beginning of a turn. The cohort is limited to marked, provisionally wearer-attributed codas and known prior dive cycles. The dates are reused, and repeated whales can link folds. This sample cannot resolve whether earlier cycle state or tempo improves forecasts in other encounters. New known-cycle tags with verified assignment, pressure–sound alignment and dates containing both opening classes and outcomes would test that distinction.
+This asks about the caller before the crossing. The established [W02](../../discoveries/dive.md) comparison concerns the caller's later stay after crossing.
+[#1590](surface-opening.md) also sampled wearer codas within the top
+10 m, timing departure into a dive past 30 m. Here a 60 s forecast asks
+whether the wearer starts at least five seconds below 10 m within the
+next minute, including excursions that never reach 30 m. It tests the
+immediate depth transition beyond movement and known cycle state.
+[#1487](deaf-surface.md) documents missing S19A calls near the
+surface, and [#1590](surface-opening.md#how-close-codas-come-to-a-departure)
+finds few annotated wearer calls shallower than 2 m. The selected
+coda is the first eligible **annotated** wearer call per shallow visit.
+A caller may already be starting to descend while above 10 m. The baseline uses trailing movement, and the pressure threshold cannot locate the beginning of a turn. The cohort is limited to marked, provisionally wearer-attributed codas and known prior dive cycles. The dates are reused, and repeated whales can link folds. This sample cannot resolve whether earlier cycle state or tempo improves forecasts in other encounters. New known-cycle tags with verified assignment, pressure–sound alignment and dates containing both opening classes and outcomes would test that distinction.
 
 [Assayag et al. and DSWP, S19A](../../SOURCES.md#s19a-retagged-deployment) · [Jacobs et al., S06 v2](../../SOURCES.md#s06-depth-and-posture).
