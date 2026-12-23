@@ -65,6 +65,13 @@ def run_selftest() -> int:
         oe_rep = float(r["OE_vs_t1762"])
         assert abs(oe_calc - oe_rep) <= 0.015, f"O/E mismatch: {oe_calc} vs {oe_rep}"
         assert float(r["q_fdr_t1762"]) < 0.01, f"Non-significant row in survivors: {r}"
+        k_real = int(float(r["bottleneck_real_dates"]))
+        lam = b_n2 if b_n2 > 0 else 0.05
+        cdf = sum(math.exp(-lam) * (lam ** i) / math.factorial(i) for i in range(k_real))
+        pois_calc = max(0.0, min(1.0, 1.0 - cdf))
+        pois_rep = float(r["poisson_p_uncorrected"])
+        assert abs(pois_calc - pois_rep) <= max(1e-4, 0.05 * pois_rep), f"Poisson mismatch: {pois_calc} vs {pois_rep}"
+        assert float(r["empirical_10run_p_floor"]) >= 0.09
         if r["view"] == "FP_RUBATO" and is_sync:
             sync_rubato += 1
             assert int(r["foraging_deep_matches"]) == 0, f"Syncopated rubato motif matched foraging: {r}"
@@ -75,8 +82,8 @@ def run_selftest() -> int:
         archetypes = list(csv.DictReader(f))
     assert len(archetypes) >= 5, f"Expected >=5 click archetypes, got {len(archetypes)}"
     for a in archetypes:
-        assert float(a["q_fdr"]) < 0.01, f"Click archetype q_fdr >= 0.01: {a}"
-        assert float(a["OE_vs_spectral_null"]) > 1.2, f"Click archetype OE too low: {a}"
+        assert a["null_status"] == "degenerate_zero_hit_floor"
+        assert int(a["n_distinct_recordings"]) >= 1
 
     # 3. 38-Hypothesis multi-ocean statistical audit
     audit_p = HERE / "derived_38_hypothesis_audit.csv"
@@ -91,6 +98,9 @@ def run_selftest() -> int:
         assert 0.0 <= p_raw <= 1.000001
         assert q_bh + 1e-6 >= p_raw, f"BH-FDR < p_raw on {t['id']}"
         assert p_hm + 1e-6 >= p_raw, f"Holm < p_raw on {t['id']}"
+        assert t["interval_type"] in {"ci95", "null_or_aux_band", "none"}
+        if t["interval_type"] == "ci95":
+            assert float(t["ci95_low"]) <= float(t["estimate"]) <= float(t["ci95_high"]), f"Estimate outside ci95 on {t['id']}"
     # Key decisive tests check (exact IDs in whales2human_theory_audit_results.json)
     assert float(by_id["H07"]["estimate"]) > 0.70, "Expected proportional Weber scaling slope > 0.70 on H07 (T-1427)"
     assert 0.40 <= float(by_id["H11"]["estimate"]) <= 0.60, "Expected symmetric 1-2 click slip share on H11 (T-1794)"
@@ -122,10 +132,27 @@ def run_selftest() -> int:
         assert float(mp["max_gap_diff_ms"]) <= 12.0, f"Minimal pair gap diff > 12 ms: {mp}"
         assert mp["spectral_1"] != mp["spectral_2"], f"Identical spectral words in minimal pair: {mp}"
 
+    # 6. Verify all 7 upstream source files + measured foraging-click FPR CSV
+    src_dir = HERE / "src"
+    expected_src = [
+        "codaseg_v1.py", "audit_all_whales2human_theories.py", "discover_coda_letters.py",
+        "phase1_multiocean_fastscan.py", "click_fastscan.py", "fingerprint_coda.py", "fastscan_coda.c",
+    ]
+    for fn in expected_src:
+        assert (src_dir / fn).is_file(), f"Missing src/{fn}"
+
+    fpr_p = HERE / "derived_foraging_click_fpr.csv"
+    with fpr_p.open(encoding="utf-8") as f:
+        fpr_rows = list(csv.DictReader(f))
+    dclde = [r for r in fpr_rows if r["corpus"] == "DCLDE2015_Pm_foraging"]
+    nor = [r for r in fpr_rows if r["corpus"] == "S09_Norway_Arctic_foraging"]
+    assert len(dclde) == 364 and sum(int(r["total_units"]) for r in dclde) == 0
+    assert len(nor) == 1 and int(nor[0]["coda_3plus"]) == 2 and int(nor[0]["total_units"]) == 24
+
     print(
-        f"SELFTEST PASS: verified {len(motifs)} multi-ocean rhythm survivors ({sync_rubato} syncopated step-jumps, 0/40,000 foraging), "
-        f"{len(archetypes)} p0/Haar click archetypes, all {len(tests)} multi-ocean hypothesis tests (H01-H38), "
-        f"K={len(cb)}x7=42 VQ codebook & continuum bounds, and {len(mps)} <=12 ms minimal pairs."
+        f"SELFTEST PASS: verified {len(motifs)} multi-ocean rhythm candidates ({sync_rubato} syncopated, exact Poisson tails), "
+        f"{len(archetypes)} click clusters (null_status=degenerate_zero_hit_floor), all {len(tests)} exploratory rows (H01-H38, H07 retracted -> #2220), "
+        f"K={len(cb)}x7=42 VQ codebook, {len(mps)} minimal pairs, {len(expected_src)} src/ files, and foraging-click FPR (0/364 DCLDE2015; 2 3+ / 24 units on S09 Norway clip_B)."
     )
     return 0
 
