@@ -46,3 +46,22 @@ The other recorder is used to check coverage only. As in [#1487](../moved-first/
 For each main forecast remove calibration pairs if either main time or offset-adjusted other time is within 55 s of t inclusive. Refit with the same rule. Abstain if the fit fails or the offset changes by >0.5 s. Require the whole 55 s in bounds on both recorders with valid pressure as above, rounding other bounds outward to whole microseconds. Omit spans on 091a touching [6402,6462] or on 078c reaching 16316. Do not require a mark on the other recorder to enter the comparison. Count unique main opportunities with a second-recorder onset in (t+1,t+19] during an empty main outcome, and separately in (t−4,t−1] during the gap. Repeat with offsets shifted ±1 s, holding eligibility fixed. Row identifiers refer to CSV lines.
 
 For the exceptions refit on earlier anchors only, both starts strictly before t−55 on the provisional common clock. Check the inner (t+2,t+18] interval. Count distinct main starts in [t−35,t−5] matching within 0.5 s of the gap-excluded offset as local support. Compare main pressure at the alternate onset projected by that offset (nearest microsecond, ties even) and the other pressure at the original time. See the [audit](audit-notes.md) for a separate earlier-only calculation. A stable fitted lag cannot distinguish caller identity, copied intervals, hearing or the cause of missing annotations.
+
+## 2026-12-23 · Review check on date weights
+
+[The reviewer](https://github.com/DenisSergeevitch/whales2human/pull/2044#pullrequestreview-6477992535)
+noted seven dates with at most three windows. The held-date scores
+are known. On the original main panel keep training weights, folds,
+models and exclusions unchanged. Score each held window once.
+Report both mean daily log loss and pooled log loss per window.
+Compare constant K against pressure M for any listing and history H
+against H plus overlap J for both roles, including the other baselines.
+Use baseline minus extended loss throughout. Repeat the original 999
+rotations with both evaluation weights. Check the pooled gains when
+dropping each date from scoring without refitting. Also remove the
+largest date from training and scoring and refit, then do the same
+for all dates with at most three windows. Keep training dates equally
+weighted in every fit. Check the four main losses under both weights
+with another optimiser. A reversal would qualify the direction of
+the small gain. No alternative weighting rescues a failed original
+criterion. These exploratory checks reuse all original dates.
