@@ -42644,6 +42644,18 @@ python3 -I experiments/independent-recording-leads/galapagos-audit.py frames.csv
 ```
 Expect [galapagos-output.txt](independent-recording-leads/galapagos-output.txt), including 38 multi-label snapshot-time groups on 12 dates, and zero common media-extension blobs. Connector-delivered UTF-8 data were used for the replay and a separate JS parser; no raw metadata rows or media are committed. A metadata snippet is not a trajectory or hearing event.
 
+### Bleik release inventory
+
+23 December post-plan availability check at the unchanged T-1575 gate. Reuse [S382B](../SOURCES.md#s382b-bleik-stereo), not a fresh acoustic sample; metadata only. Python 3.9+ standard library and curl. Fetch public snapshot, root file and folder listings for each of the four versions into an external directory.
+
+```sh
+D=$(mktemp -d)
+python3 -I experiments/independent-recording-leads/bleik_inventory.py "$D" --fetch
+python3 -I experiments/independent-recording-leads/bleik_inventory.py "$D"
+```
+
+Expect [bleik-output.txt](independent-recording-leads/bleik-output.txt): all four have zero folders, one audio file, no video; only v3's title mentions video. Fail rather than report success if a folder exists, list is unexhausted or advertised media hash changes. The script compares the *advertised* checksum to S382B, not a fresh hash of the audio bytes. Read the article's 2011 narrative, methods and Fig. 6 separately for the documented 2008 video and absent individual identities; no behavior scored.
+
 ## T-792 Depth peer
 
 [Plan](depth-peer-plan.md) · [After scoring](depth-peer-check.md) · [Report](../theories/failed/depth-peer.md)
