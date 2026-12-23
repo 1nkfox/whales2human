@@ -42,12 +42,21 @@ A boat with a bent keel turns to one side all the time. If whales rolled left fo
 
 **They do not.** The mean turn is −0.9 degrees a minute (95% from −3.6 to +1.8), to the right in 8 of 18 whales, p = .55. That is less than a full circle in an hour and a half. A second program from the raw axes gives −0.7 (error 1.6). Tags that turn more to one side do not roll over more by one side (rank r = .15, p = .46). Upright whales hold a mean roll of −1 degree. So by the plan it is **not a crooked body.** The side belongs to the act of rolling over.
 
+## At the catch, or whenever it rolls?
+
+This list of clicks leaves out the buzzes with which a whale takes its prey, but they show as breaks in the usual clicks. A [third plan](../../experiments/right-handed/plan-3.md), frozen in [0c6480e](https://github.com/boris-timofeenko/whales2human/commit/0c6480e9bf5fd894ca03b2da25aead885cd45ce5), used a break of 2 to 30 s as a stand-in for a catch, on 1,724 rolls of 17 whales.
+
+- **Rolling over goes with the hunt.** A break lies near 61% of the rolls and near 39% of any other moments at depth, more in 23 of 24 tags (p < .0001).
+- **The side does not depend on it.** At a break 62.8% go by the left side, away from one 59.9%. The difference is +2.9 points (95% from −4.2 to +9.9, p = .43). By the plan that is **a side of rolling as such.** A second program with another stand-in gives 52.9% and 64.5%, a difference of -11.6 (error 5.2, p = 0.048).
+
+The stand-in mixes catches with pauses, so a small extra at the catch could be missed.
+
 ## What it may mean
 
 - **The hunt has a handedness.** After going over the left side the whale mostly goes on round, 70% of the time, and comes up by the right one. After the right side it does so in 59%. So hunting whales screw through the water, counterclockwise as seen from behind.
 - **The lopsided head** is the first thing to think of. A beam that points a little to one side, or a jaw that closes better on one side, would favor one way round. We have no test of that.
 - **Risso's dolphins turn the other way,** and their heads are lopsided too. So a lopsided head alone does not say which way.
-- It need not be about prey. We have no list of catches for these tags here, and have not looked at what the whale does when it rolls.
+- **It is not a trick of the last second of a catch.** The whale has the same side when it rolls over in between.
 
 **Next decisive test.** Tags from another sea, by the program as it stands. Frozen: more than half of the rolls by the left side in at least 8 of 10 whales. Males of the high north would tell whether it belongs to the kind.
 

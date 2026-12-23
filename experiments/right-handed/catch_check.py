@@ -41,7 +41,7 @@ for path in sorted(glob.glob(sys.argv[1] + "/*.mat") + glob.glob(sys.argv[2] + "
                 continue
             near = np.searchsorted(t, i + 15) - np.searchsorted(t, i - 5)
             usual = np.median(np.diff(t[max(0, np.searchsorted(t, i) - 60):np.searchsorted(t, i) + 60]))
-            out[near > 10 / usual].append(np.sign(lean[i]))
+            out[int(near > 10 / usual)].append(np.sign(lean[i]))
     if min(map(len, out)) >= 5:
         for k in (0, 1):
             who[NAME.get(tag[2:], tag)][k].append(np.mean(out[k]))
