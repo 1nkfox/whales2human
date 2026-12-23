@@ -41811,6 +41811,45 @@ their clocks and attribution without scoring the calls.
   to .2383. All six decisions agreed. These checks test arithmetic
   and reading precision. The observations are the same.
 
+## The 2 ms push at ADEON
+
+[#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545) · [Result](adeon-coupling.md) · [Unscored plan](adeon-coupling-plan.md) · [Development output](adeon-coupling-dev.txt) · [Files and split](adeon-coupling-files.csv) · [Counts by date](adeon-coupling-supply.csv)
+
+**Development only. The held-out files are reserved, and nothing below touches them.** The commands read a list without held-out rows. With that list even `--split held` stops, because it finds no file.
+
+Public data, no key. Run in **bash** on Linux or macOS from the root of a clone. `$D` is an empty folder outside it, without spaces in its path.
+
+```sh
+(
+set -euo pipefail
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3 soundfile==0.13.1 numba==0.68.1
+export OPENBLAS_NUM_THREADS=1
+P="$D/env/bin/python -s -E experiments"; C="$D/clicks-dev"; L="$D/dev.csv"
+awk -F, 'NR == 1 || $4 == "dev"' experiments/adeon-coupling-files.csv > "$L"
+$P/adeon_coupling_score.py --test
+$P/adeon_coupling.py --test
+$P/adeon_coupling.py --scan "$C" "$L" --procs 8
+$P/adeon_coupling.py --digest "$C" "$L"
+$P/adeon_coupling.py --supply "$C" "$L" --procs 8
+$P/adeon_coupling.py --moved "$C" "$L" --procs 8 --real --out "$D/real.npz"
+$P/adeon_coupling.py --moved "$C" "$L" --procs 8 --sizes 2 3 --out "$D/planted.npz"
+$P/adeon_coupling_score.py "$D/real.npz" "$D/planted.npz"
+$P/adeon_coupling_score.py "$D/real.npz" "$D/planted.npz" --power 1000 --design experiments/adeon-coupling-supply.csv
+$P/adeon_coupling_control.py "$C" "$L" --files-used 1000 --procs 8 --out "$D/control.npz"
+$P/adeon_coupling_control.py --report "$D/control.npz"
+$P/adeon_coupling_control.py "$C" "$L" --echoes --procs 8
+$P/adeon_coupling_lag.py --test "$C"
+for s in 41 42 43 44 45; do $P/adeon_coupling_lag.py "$C" "$D/never$s.npz" never --seed $s; done
+for r in 3 10; do $P/adeon_coupling_lag.py "$C" "$D/km$r.npz" hear:$r:1 --worlds $((r == 3 ? 12 : 8)) --sizes 0 2.064 3.752 --seed 52; done
+$P/adeon_coupling_lag.py --gate "$D/real.npz" "$D/never41.npz,$D/never42.npz,$D/never43.npz,$D/never44.npz,$D/never45.npz" "$D/km3.npz" "$D/km10.npz"
+)
+```
+
+The scan streams 14.7 GB and the control another 16.7 GB. Only click tables and numbers stay on disk. A failed download stops the run. Start again and finished files are skipped.
+
+Expect 624 files, 1,896,685 clicks and SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93`. Compare this sum, not the `.npz` files, whose bytes differ between machines. The supply ends with `all: 624, 4769; 9176, 2282; 11680, 11633; 58.100, 58.007`. The score has 11,633 pair-minutes and a beat of −0.318 ms². The control has 7,239 pair-minutes of added files. Everything else is in the development output. Sums can differ in the last digits, because they are added in the order in which processes finish.
+
 ## Codas on ADEON
 
 [#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) · [Page](../theories/current/adeon-codas.md) · [Plan](adeon-codas-plan.md) · [Script](adeon_codas.py) · [Second program](adeon_codas_check.py) · Outputs: [development](adeon-codas-dev.txt), [held out](adeon-codas-held.txt)
