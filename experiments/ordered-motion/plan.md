@@ -151,3 +151,46 @@ roles. Matures at sample floor((t+11)fs). Verification of prefixes
 uses only archived samples through u and marks with onset < t,
 accessing ICI1 and ICI2 only at the three selected starts. Equal-date
 averages on subsets include dates with surviving cases only.
+
+## Post-score · Is the unordered gain local to the right opening?
+
+O failed, with all eight distinct coefficients negative. U improved
+on C by .00086 and .00169 m/s, 4 and 6 date wins. This advantage
+reversed in development without 061b and in late disjoint windows.
+Check the rival that earlier openings represent a persistent local
+rate or differences between recordings. No new pass criterion and
+no second chance for O. Keep date splits and errors unchanged.
+
+1. Separate the mean log span from absolute span difference. Fit
+   C plus each alone, and replace the two summaries in U by the two
+   **individual** ordered log spans z(a),z(b) for a check on the ridge
+   parameterization. The unordered mean could just stabilize a noisy
+   most recent measurement. Also fit M plus h,k, count and role count
+   without any acoustic spans. In C and U compare a copy with pitch,
+   pitch change and A omitted (first 14 movement features only).
+2. Keep the time, role, c, context and movement of every row. Shift
+   U's two extra features together by one random circular offset per
+   group as defined above, independently across groups, including
+   identity. For 999 draws in sorted group order use floor(n times
+   uniform), NumPy default_rng(2304), array (999,groups). Use the
+   earlier row at that offset wrapping within group. Refit each draw.
+   Also replace the pair by its own whole-group arithmetic means.
+   These two controls use later data, never as real forecasts.
+3. Test a different persistent-rate explanation using strictly earlier
+   marks. For each a,b,c consider starts strictly before a of the same
+   role in the same block within 30 s of a. Require the identical gap
+   prefix screen as in primary and that the second gap finished by a.
+   If at least two exist, take the two latest. On these matched cases
+   compare the *same* original C and U predictions to the U model
+   evaluated with the distant pair summaries instead. Report support
+   and held-date gains as well as whether the earlier pair shares a
+   mark with the current pair (must not). No imputation.
+4. For a stronger momentum comparison fit C and U using Huber loss
+   instead of squared error with the same standardization and penalty.
+   Ten iteratively reweighted fits initialized at the ridge solution.
+   Multipliers min(1,.05/abs(residual)) using m/s, 1 at zero. Keep
+   feature scaling fixed, refit the intercept, no weight renormalization.
+   Repeat without 061b. Also report U vs C by known social unit and
+   within the first 30 seconds after the first recorded non-wearer mark
+   in that REC part versus later (c onset minus first recorded other
+   start <30 s). This clock measures annotation position only.
