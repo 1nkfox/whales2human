@@ -3,7 +3,6 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 from runpy import run_path
-from math import log
 import sys
 import numpy as np
 
@@ -87,7 +86,7 @@ def emission(p):
 symbols = np.array([[0,0],[0,1],[1,0],[1,1]])
 
 
-def fit(seqs):
+def fit(seqs,init=None):
     # Scaled forward-backward on padded parallel sequences.
     m = len(seqs)
     lengths = np.array([len(s) for s in seqs])
@@ -98,12 +97,14 @@ def fit(seqs):
     idx = X.astype(int)@[2,1][:X.shape[2]]
     T = np.array([[.85,.15],[.15,.85]])
     p = np.tile([[.2],[.8]],(1,X.shape[2]))
-    a = np.empty((*mask.shape,2))
+    if init is not None:
+        T,p = init
+    a = np.empty((*mask.shape,len(T)))
     b = np.ones_like(a)
     for _ in range(20):
         E = emission(p)[idx]
         for j in range(len(X)):
-            f = E[j]*(.5 if j==0 else a[j-1]@T)
+            f = E[j]*(1/len(T) if j==0 else a[j-1]@T)
             a[j] = f/f.sum(1,keepdims=True)
         for j in range(len(X)-2,-1,-1):
             g = (b[j+1]*E[j+1])@T.T
@@ -120,7 +121,7 @@ def fit(seqs):
 
 def predict(model,seq):
     T,p = model
-    dist = np.array([.5,.5])
+    dist = np.full(len(T),1/len(T))
     probs = []
     for v in seq[:-1]:
         dist *= np.prod(np.where(v,p,1-p),1)
@@ -162,11 +163,20 @@ def report(name,scores):
 def states(rows,mode):
     scores = defaultdict(dict)
     cache = {}
+    alternatives = {}
+    calibration = defaultdict(list)
     for dt in sorted({r[0] for r in rows}):
         key = dt if dt.year<2018 else 'may'
         if key not in cache:
             cache[key] = train([r for r in rows if split(r[0],dt)])
         joint,sep,freq,M,rate = cache[key]
+        if mode=='main' and key not in alternatives:
+            seqs = [r[2] for r in rows if split(r[0],dt)]
+            T = np.kron(sep[0][0],sep[1][0])
+            p = np.array([[sep[0][1][i,0],sep[1][1][j,0]] for i,j in symbols])
+            alternatives[key] = (fit(seqs,(T,p)),
+                                 fit(seqs,(np.array([[.85,.15],[.15,.85]]),
+                                            np.array([[.2,.8],[.8,.2]]))))
         print('fit',mode,dt,*joint[0].flatten(),*joint[1].flatten())
         losses = defaultdict(list)
         for d,name,bits,codes,_ in rows:
@@ -178,6 +188,8 @@ def states(rows,mode):
             sham = bits.copy()
             sham[:,1] = np.roll(bits[:,1],1)
             R = predict(joint,sham)
+            if mode=='main':
+                four,opposite = [predict(model,bits) for model in alternatives[key]]
             for j in range(1,len(bits)-1):
                 c,y = codes[j:j+2]
                 probs = np.array([P[j-1],I[j-1],M[c],R[j-1],freq])
@@ -187,10 +199,18 @@ def states(rows,mode):
                 losses['change'].append((change-int(c!=y))**2)
                 losses['marginal'].append(((probs[:2]@symbols-bits[j+1])**2).flatten())
                 if mode=='main':
+                    running = (np.bincount(codes[:j+1],minlength=4)+1)/(j+5)
+                    extra = np.array([I[j-1],four[j-1],opposite[j-1],running,M[c],freq])
+                    losses['compare'].append(-np.log(extra[:,y]))
+                    alt = 1-extra[:,c]
+                    calibration[dt.year==2018,alt[0]>=.5].append([alt[0],int(c!=y)])
+                    losses['switch'].append((np.r_[alt,rate]-int(c!=y))**2)
                     print('case',dt,name,j,c,y,*probs.flatten(),rate)
         for task,v in losses.items():
             scores[task][dt] = np.mean(v,0)
             print('day',mode,task,dt,len(v),*scores[task][dt])
+    for band,obs in calibration.items():
+        print('calibration',band,len(obs),*np.mean(obs,0))
     for task,v in scores.items():
         if task!='marginal':
             report(mode+'-'+task,v)
@@ -199,10 +219,14 @@ def states(rows,mode):
 def signal(rows,mode):
     cases = []
     for d,name,_,codes,cues in rows:
-        if mode=='multi' and len(cues)<2 or mode=='type' and d.year==2018:
+        if mode=='same':
+            cues = [r for r in cues if codes[r[0]] in (0,3)]
+        if mode=='multi' and len(cues)<2 or mode in ('type','labels') and d.year==2018:
             continue
         for h,(j,i,y,x,z) in enumerate(cues):
             q = cues[h-1][-1]
+            if mode=='labels':
+                x,z,q = x+z[:1],[ends[i][2]],[ends[cues[h-1][1]][2]]
             if mode=='type':
                 x,z,q = x+z[:1],z[1:],q[1:]
             cases.append((d,name,j,i,y,x,z,q,codes[j]))
@@ -217,7 +241,17 @@ def signal(rows,mode):
         avg = np.average(Y[tr],weights=wt)
         ps = []
         for col in [6,5,7]:
-            X = np.array([r[5]+(r[col][:2 if mode=='type' else 1] if col!=5 else []) for r in cases])
+            if mode=='labels':
+                support = defaultdict(set)
+                for row in cases:
+                    k = row[6][0]
+                    if split(row[0],dt) and k and 'NOISE' not in k:
+                        support[k].add(row[0])
+                labels = sorted(k for k,v in support.items() if len(v)>=3)
+                X = np.array([r[5]+([int(r[col][0]==k) for k in labels] if col!=5 else []) for r in cases])
+            else:
+                width = 2 if mode=="type" else 1
+                X = np.array([r[5]+(r[col][:width] if col!=5 else []) for r in cases])
             mu = np.average(X[tr],0,wt)
             sd = np.sqrt(np.average((X[tr]-mu)**2,0,wt))
             Z = (X-mu)/np.where(sd<1e-10,1,sd)
@@ -237,5 +271,5 @@ main = list(segments('main'))
 states(main,'main')
 for mode in ['offset','two']:
     states(list(segments(mode)),mode)
-for mode in ['five','type','multi']:
+for mode in ['five','type','multi','same','labels']:
     signal(main,mode)
