@@ -31,12 +31,12 @@ agree when near and not when apart.
 | of these, 3 pairs in warm water, distance not measured | +.80 | .015 | +.87, +.05 |
 | Difference | | | 95% -.43 to +.67 |
 
-The four dates apart are 24 April 2014, 19 March 2015, 5 July 2017 and 12 September 2019. The last two hold 96% of the weight. The program also prints an interval for Apart, +.02 to +.80. It cannot reach zero, because all four dates are above it, so do not read it as evidence.
+The four dates apart are 24 April 2014, 19 March 2015, 5 July 2017 and 12 September 2019. The last two hold 96% of the weight. Weight on this page is always a pair's or a date's share of the divisor of the score. The program also prints an interval for Apart, +.02 to +.80. It cannot reach zero, because all four dates are above it, so do not read it as evidence.
 
 Each hunt is compared with its own whale's mean of the day, for hunts of two whales that overlap by five minutes or more. Chance turns each whale's depths round within its day. The plan asked for a clear difference to say "together" and for a
 yes in Apart to say "a wide layer". Neither happened.
 
-**Within one region the pairs together do not agree more than the pairs apart.** @sergey-nechaev pointed this out [in review](https://github.com/DenisSergeevitch/whales2human/pull/1401#issuecomment-7956066739). So +.55 says that warm-water whales of one day agree. It does not say that being near matters.
+**Within one region these pairs do not show that being together adds agreement.** Off Norway the pair together has +.29 and the four pairs apart +.07. In warm water it is the other way round: +.55 on 14 pairs together, +.80 on three apart. We made no test of the difference by region, and one pair and three pairs could not decide one. @sergey-nechaev pointed to the regions [in review](https://github.com/DenisSergeevitch/whales2human/pull/1401#issuecomment-7956066739). Our first wording said that pairs together do not agree more in either region, which is false off Norway, as @siriusfreak [found](https://github.com/DenisSergeevitch/whales2human/pull/2040#issuecomment-7988403812). So +.55 says that warm-water whales of one day agree. It does not say that being near matters.
 
 **The divisor.** The plan says "the same sum of sizes". The program divides, for each pair, by the root of the product of the two weighted sums of squares. With the plain sum of the sizes of the products the score is +.41 (p .04) and +.18 (p .29), and the verdict is the same.
 
