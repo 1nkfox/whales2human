@@ -14,6 +14,19 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## T-2472 · Search-train acoustics vs. 3D kinematics forecasting feeding buzzes (`S299R`)
+
+[Result](../theories/current/s299r-search-to-buzz.md) · [Plan](s299r-search-to-buzz/plan.md) · [Primary scorer](s299r-search-to-buzz/score.py) · [Independent L-BFGS-B checker](s299r-search-to-buzz/check.py). Place the pinned [S299R](../SOURCES.md#s299r-regular-search-trains) (`Supplement_data.csv` or `s299r_supplement.csv`) file in `$DATA` outside the checkout. Both scripts verify its SHA-256 digest before scoring.
+
+```sh
+python3 -I experiments/s299r-search-to-buzz/score.py --self-test
+python3 -I experiments/s299r-search-to-buzz/score.py --data-dir "$DATA" --out results.json
+python3 -I experiments/s299r-search-to-buzz/check.py --data-dir "$DATA" --primary-json results.json
+```
+
+Expect LODO `ΔLL = +0.02768` (`p = .0081`, 10/12 clusters positive), timing-only `+0.01575` (`p = .0150`), `ln_accel` alone `+0.01689` (`p = .0135`), raw pace `−0.00030` (`p = .695`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-6`).
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·

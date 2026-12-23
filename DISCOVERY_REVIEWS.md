@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-24 · @kviz781 · [#2472](https://github.com/DenisSergeevitch/whales2human/pull/2472) · No discovery changed and the progress bar is unchanged. [Intra-train search-click acceleration forecasting imminent feeding buzzes beyond 3D kinematics (`S299R`, 4,791 baseline trains, 15 Norway tags, 12 day-clusters)](theories/current/s299r-search-to-buzz.md): passed frozen LODO criteria (`ΔLL = +0.02768` nats/train, `p = .0081`, 10/12 clusters, `ΔAUC = +0.0282`; timing-only guard without `zpeak0` `+0.01575`, `p = .0150`, 9/12; `ln_accel` alone `+0.01689`, `p = .0135`; raw pace `−0.00030`, `p = .695`) and survived post hoc prior-buzz history controls (`+0.02889` full, `+0.01574` `ln_accel`). Independent L-BFGS-B checker agreed to `2.189e-09`. Reused biosonar archive; no social call or listener claim.
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
