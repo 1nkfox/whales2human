@@ -130,3 +130,37 @@ histories fixed. Also delete *all* triples that contain an omitted
 wearer ID in any slot. Position diagnostics use first j=3 and last
 j=stream length (can coincide), separately. No online interpretation
 of retrospective role, length, disputed-mark or end screens.
+
+### 2026-12-23 · After primary scoring
+
+The two incoming wearer contrasts are positive on all panels but
+May 211 reverses dropping May 23. The primary minimum beats only
+876, 792 and 132 rotations out of 999. Now separate the ingredients.
+
+1. On all clock-eligible slots of orders 121 and 211, compute the
+   exact expected number of conflicts, own hits on conflicts and other
+   hits on conflicts under within-role shuffle. For wearer and other
+   class counts n_i,m_i and totals N,M these probabilities are
+   1−sum n_i m_i/(NM), sum n_i(n_i−1)(M−m_i)/(N(N−1)M) and
+   sum m_i n_i(N−n_i)/(N(N−1)M). Do not take the ratio as an expected
+   ratio. For each role's circular shifts enumerate *joint* offsets
+   per stream, recomputing conflicts. Report expected counts and the
+   number of streams where they can change. Cross-check on small
+   synthetic sequences by brute force.
+2. Look directly for the other role's contribution. Hold every wearer
+   mark fixed and rotate only the other role's classes within stream.
+   On the same eligible slots, count how often the other role gets D
+   right when copying the wearer gets it wrong. This is an upper bound
+   on possible extra hits from choosing between the two. No information
+   about D is used to make a choice. Also count correct other calls on
+   all slots. Convolve the full per-stream histograms, including zero
+   shifts. Give both tails including ties, dates and drop March 2.
+   A useful rescue should exceed the 97.5th percentile in both S19A
+   panels in 121, when the intervening train has the other role.
+   Compare to 211 where it came earlier. A phase shift also moves
+   a shared trend and does not randomize identity.
+3. Retain only one alternate tag with at least one labelled wearer
+   per day for the last-view check (#1837, replace sw133b with sw133a).
+   Also require equal B and C click counts, with no condition on D
+   count. Separately remove *all* 2015-03-02 data. Show cases with
+   D a third ending. No new confirmation on reused data.

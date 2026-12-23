@@ -134,3 +134,113 @@ if __name__=='__main__':
         print(p,dict(audit[p]))
         if p in ('early','late','S04'):
             support(w)
+
+
+def strings(w,method,n=999):
+    # Global indices, order of draws as in the plan.
+    rng=np.random.default_rng(1851)
+    full=np.concatenate([z['y'] for z in w])
+    if method=='observed':
+        return full[None,:]
+    slots=[]
+    i=0
+    for z in w:
+        if method=='pool':
+            slots.append(np.arange(i,i+len(z['y'])))
+        else:
+            for r in np.unique(z['r']):
+                slots.append(i+np.flatnonzero(z['r']==r))
+        i+=len(z['y'])
+    result=np.empty((n,len(full)),np.int8)
+    for row in result:
+        for ix in slots:
+            if method=='rotate':
+                k=rng.integers(len(ix))
+                row[ix]=full[np.roll(ix,k)]
+            else:
+                row[ix]=full[rng.permutation(ix)]
+    return result
+
+
+def positions(w,key):
+    offset=np.cumsum([0]+[len(z['y']) for z in w[:-1]])
+    return np.concatenate([z[key]+v for z,v in zip(w,offset)])
+
+
+def matches(Y,t):
+    b,c,d=Y[:,t-2],Y[:,t-1],Y[:,t]
+    return b!=c,b==d,c==d
+
+
+def contrast(Y,t,order,mask=True,detail=False,other=False):
+    disagree,hit_b,hit_c=matches(Y,t)
+    scores=[]
+    summary=[]
+    for role in ([212,122] if other else [121,211]):
+        take=disagree & (order==role) & mask
+        n=take.sum(1)
+        b=(take&hit_b).sum(1)
+        c=(take&hit_c).sum(1)
+        v=b-c if role in (121,212) else c-b
+        scores.append(np.divide(v,n,out=np.full(len(n),-1.),where=n>0))
+        if detail:
+            summary.extend([int(n[0]),int(b[0]),int(c[0])])
+    if detail:
+        return (*summary,*(round(float(a[0]),4) if n else None for a,n in zip(scores,summary[::3])))
+    return np.minimum(*scores)
+
+
+def quartet(Y,q):
+    a,b,c,d=[Y[:,q-i] for i in (3,2,1,0)]
+    for mask in [np.ones_like(d,bool),a!=c,a!=b]:
+        n=mask.sum(1)
+        x=((b==d)&mask).sum(1)
+        y=((c==d)&mask).sum(1)
+        yield n,x,y,np.divide(x-y,n,out=np.full(len(n),np.nan),where=n>0)
+
+
+def display(p,w,full):
+    Y=strings(w,'observed')
+    t=positions(w,'t')
+    order=np.concatenate([z['order'] for z in w])
+    def show(mask=True,other=False):
+        return contrast(Y,t,order,mask,True,other)
+    def pooled(mask=True):
+        different,b,c=matches(Y,t)
+        return tuple(int(np.sum(v&mask)) for v in [np.ones_like(b),b,c,different])
+    print('observed',p,show(),show(other=True),pooled())
+    if not full:
+        return
+    first=np.concatenate([z['t']==2 for z in w])
+    last=np.concatenate([z['t']==len(z['y'])-1 for z in w])
+    for k,mask in [('first',first),('later',~first),('last',last),('middle',~(last|first))]:
+        print(k,p,pooled(mask),show(mask))
+    if np.any(order):
+        days=np.array([z['key'][0] for z in w for _ in z['t']])
+        animals=np.array([idn for z in w for idn in z['animal']])
+        anyslot=[{u[4] for u in z['part'][j-2:j+1]} for z in w for j in z['t']]
+        for day in sorted(set(days)):
+            print('day',day,show(days==day),'drop',show(days!=day))
+        for a in sorted(set.union(*anyslot)-{''}):
+            print('drop id',p,a,show(animals!=a),show(np.array([a not in x for x in anyslot])))
+        observed=contrast(Y,t,order)[0]
+        for method in ['rotate','shuffle']:
+            sim=contrast(strings(w,method),t,order)
+            print(method,p,round(observed,4),int(sum(sim<observed)),int(sum(sim==observed)),
+                  np.round(np.quantile(sim,[.025,.5,.975]),4))
+    q=positions(w,'q')
+    orig=list(quartet(Y,q))
+    draws=quartet(strings(w,'pool'),q)
+    for label,(n,b,c,g),(_,_,_,s) in zip(['any','AC','AB'],orig,draws):
+        print('filter',p,label,int(n[0]),int(b[0]),int(c[0]),round(g[0],4),
+              round(np.nanmean(s),4),np.round(np.nanquantile(s,[.025,.975]),4),int(sum(s<g[0])))
+
+
+if __name__=='__main__' and 'score' in sys.argv:
+    for p,w in panels.items():
+        display(p,w,True)
+    for mode in ['min','max','two','strict','clear','both']:
+        for p,w in windows(src,mode)[0].items():
+            if p=='S04' and mode not in ['min','clear','both'] or p!='S04' and mode=='both':
+                continue
+            display(mode+'-'+p,w,mode=='both')
