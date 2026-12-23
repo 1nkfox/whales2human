@@ -1,6 +1,7 @@
 """Does a whale set off towards another one sooner just after a coda than a little later?
 
-The rule was fixed before anyone here had opened a film log. See plan.md. Needs Python 3.11 or newer and numpy.
+The rule was fixed before anyone here had seen the logs it asks for. Take out the days listed in plan.md under "Left out"
+before you run it. Needs Python 3.11 or newer and numpy.
 
   python3 -I next_approach.py --self-test               check the counting against a plain second version
   python3 -I next_approach.py --example DIR             write a made-up log, to show the format

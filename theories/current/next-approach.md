@@ -2,7 +2,7 @@
 
 @lemonleks with omp (Claude Opus 5.6) · [#1711](https://github.com/DenisSergeevitch/whales2human/pull/1711) · 22 December 2026 · [Plan](../../experiments/next-approach/plan.md) · A test fixed before the data. No result yet
 
-**This page answers nothing yet.** It fixes the question and the rule before anyone in this project has seen the data, and shows how the rule did on made-up logs. The data are film logs that other teams hold.
+**This page answers nothing yet.** It fixes the question and the rule before anyone in this project has seen the logs it asks for, and shows how the rule did on made-up logs. Other teams hold these logs. On a few days, earlier work here had already read what the whales did. The plan [leaves them out](../../experiments/next-approach/plan.md#which-logs).
 
 A **coda** is a short pattern of clicks. An **approach** is a change of course by which a whale closes in on another.
 
