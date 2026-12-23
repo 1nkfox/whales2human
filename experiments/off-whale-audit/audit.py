@@ -28,6 +28,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LIMIT = float(os.environ.get("AUDIT_LIMIT", 120))                  # s for one command
 ORDER = "same", "differs", "stops on the cut records"               # tested, from the least to the most that a cut can do
+PASSES = dict(whole=("cut.py", "whole"), cut=("cut.py", "run"), again=("cut.py", "whole"), inside=("inside.py",))
 LONG = re.compile(r"-?\d+\.\d{8,}(?:[eE][-+]?\d+)?|-?\d(?:\.\d+)?[eE]-\d+")
 HOME = str(Path.home())
 FENCE = ('(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath "%s")(subpath "/dev"))(deny file-read* '
@@ -180,8 +181,8 @@ def place(given, root, out, names):
     return done
 
 
-def once(s, cut, work, root, names, printed):
-    """Run one step on the inputs in `root`. Returns its exit code, text, files and the S06 files it opened."""
+def once(s, how, work, root, names, printed):
+    """Run one step in one of the PASSES on the inputs in `root`. Returns its exit code, text, files and the S06 files it opened."""
     out, repo, log, start = work / "OUT", work / "repo", work / "log", time.time()
     log.write_text("")
     args = place(s["given"], root, out, names)
@@ -189,7 +190,8 @@ def once(s, cut, work, root, names, printed):
     if s["stdin"]:
         (work / "in").write_text(printed if s["stdin"] == "|" else Path(place([s["stdin"]], root, out, names)[0]).read_text(errors="replace"))
         stdin = open(work / "in")
-    command = [sys.executable, "-I", "-B", str(HERE / "cut.py"), *(["run", str(root)] if cut else ["whole"]), s["program"], *args]
+    helper, *mode = PASSES[how]
+    command = [sys.executable, "-I", "-B", str(HERE / helper), *mode, *([str(root)] if how == "cut" else []), s["program"], *args]
     if sys.platform == "darwin":
         command = ["/usr/bin/sandbox-exec", "-p", FENCE % work.resolve(), *command]
     env = dict(PATH="/usr/bin:/bin", HOME=str(work / "home"), TMPDIR=str(out), CUT_LOG=str(log), PYTHONDONTWRITEBYTECODE="1",
@@ -234,17 +236,20 @@ def tail(s):
     return {Path(a).name for a in words if Path(a).suffix or "mktemp/" in a}
 
 
-def run_block(work, roots, names, all_steps):
-    """All steps that read a record, and before them the steps that write a file they name. Whole, cut and, if needed, whole again."""
+def run_block(work, roots, names, all_steps, before=None):
+    """All steps that read a record, and before them the steps that write a file they name, in each of the PASSES that is missing in
+    `before`. The last two are needed only if the first two differ."""
     todo = []
     for k in range(len(all_steps) - 1, -1, -1):
         s = all_steps[k]
         if s["id"] or any(tail(s) & tail(t) for t in todo if t["id"]) or any(t["stdin"] == "|" for t in todo[-1:]):
             todo.append(s)
-    todo, passes = todo[::-1], {}
-    for name in ("whole", "cut", "again"):
-        cut = name == "cut"
-        if name == "again" and all((a["out"], a["files"]) == (b["out"], b["files"]) for a, b in zip(passes["whole"], passes["cut"])):
+    todo = todo[::-1]
+    passes = {n: [s[n] for s in before["steps"]] for n in PASSES if before and n in before["steps"][0]}
+    for name in PASSES:
+        if name in passes:
+            continue
+        if name in ("again", "inside") and all((a["out"], a["files"]) == (b["out"], b["files"]) for a, b in zip(passes["whole"], passes["cut"])):
             break
         shutil.rmtree(work / "OUT", ignore_errors=True)
         (work / "OUT").mkdir()
@@ -256,12 +261,14 @@ def run_block(work, roots, names, all_steps):
             made = set(os.listdir(work / "OUT"))
             first = {maker[n] for n in tail(s) & made if n in maker} | ({len(passes[name]) - 1} if s["stdin"] == "|" else set())
             try:
-                r, printed = once(s, cut, work, roots[cut], names[cut], printed)
+                r, printed = once(s, name, work, roots[name == "cut"], names[name == "cut"], printed)
             except FileNotFoundError as e:
                 r = dict(code="stdin", sec=0, out="", err=f"input missing: {Path(str(e.filename)).name}", files={}, opened={}, args="")
             for n in set(os.listdir(work / "OUT")) - made:
                 maker[n] = len(passes[name])
             passes[name].append(r | dict(first=sorted(first)))
+    if "inside" not in passes:
+        passes["equal"] = [True] * len(todo)
     return [dict(id=s["id"], program=s["program"], stdin=s["stdin"], first=passes["whole"][k]["first"], **{n: p[k] for n, p in passes.items()})
             for k, s in enumerate(todo)]
 
@@ -282,8 +289,10 @@ def run(whole, cut, work, part=""):
         subprocess.run(["tar", "-x", "-C", str(work / "repo")], input=tar, check=True)
     jobs = queue.Queue()
     for n, (page, line, all_steps) in enumerate(all_blocks):
-        if any(s["id"] in wanted for s in all_steps) and not (work / "runs" / f"{n:04d}.json").exists():
-            jobs.put((n, page, line, all_steps))
+        done = work / "runs" / f"{n:04d}.json"
+        before = json.loads(done.read_text()) if done.exists() else None
+        if any(s["id"] in wanted for s in all_steps) and not (before and set(before["steps"][0]) & {"inside", "equal"}):
+            jobs.put((n, page, line, all_steps, before))
     print(jobs.qsize(), "blocks to run", flush=True)
 
     def worker(i):
@@ -294,11 +303,11 @@ def run(whole, cut, work, part=""):
         (w / "home").mkdir(exist_ok=True)
         while True:
             try:
-                n, page, line, all_steps = jobs.get_nowait()
+                n, page, line, all_steps, before = jobs.get_nowait()
             except queue.Empty:
                 return
             try:
-                done = run_block(w, roots, names, all_steps)
+                done = run_block(w, roots, names, all_steps, before)
             except Exception as e:                                 # one odd block must not stop the others
                 print("block", n, page, line, repr(e), flush=True)
                 continue
@@ -331,10 +340,10 @@ def moved(a, b, c):
     return False
 
 
-def verdict(block, k):
-    """(result, note) of one step."""
+def verdict(block, k, how="cut"):
+    """(result, note) of one step: the whole run beside the cut run, or beside the run with inside.py."""
     s = block["steps"][k]
-    a, b = s["whole"], s["cut"]
+    a, b = s["whole"], s[how]
     last = lambda r: (r["err"].strip().splitlines() or r["out"].strip().splitlines() or [""])[-1][:110]
     came_off = lambda k: "1" in block["steps"][k]["whole"]["opened"].values() or any(map(came_off, block["steps"][k]["first"]))
     failed = lambda r: r["code"] != 0 and ("Traceback" in r["err"] or not r["opened"] and not r["out"])
@@ -386,32 +395,35 @@ NUMBER = re.compile(r"[-+\u2212]?\d+\.?\d*(?:[eE][-+]?\d+)?")
 
 
 def read(work, part=""):
-    """What to read next to the page: signs, limits of p and words that the cut changes in a line that two whole runs share."""
-    value = lambda x: float(x.replace("\u2212", "-"))
+    """What to read next to the page. Lines with the same words are compared in their order, if there are as many of them in both
+    runs. Shown are numbers that change sign or cross .01, .05 or .1, and words that only one run prints on three lines or fewer."""
+    value, shape = lambda x: float(x.replace("\u2212", "-")), lambda x: NUMBER.sub("#", x)
     for (program, args), (result, note, block, k) in sorted(results(work).items()):
         if part not in program or result not in ORDER[1:]:
             continue
-        s, hits, count = block["steps"][k], [], 0
+        s, hits = block["steps"][k], []
         texts = [{"": r["out"], **r["files"]} for r in (s["whole"], s["cut"], s.get("again", s["whole"]))]
         for name in texts[0]:
-            a, b, c = (lines(t.get(name, "")) for t in texts)
-            if len(a) != len(b):
-                hits.append(f"  {name} {len(a)} lines -> {len(b)}")
-                continue
-            for x, y, z in zip(a, b, c if len(c) == len(a) else a):
-                if x == y or x != z:
+            a, b, c = ({}, {}, {})
+            for text, found in zip(texts, (a, b, c)):
+                for x in lines(text.get(name, "")):
+                    found.setdefault(shape(x), []).append(x)
+            for w in [*a, *(w for w in b if w not in a)]:
+                x, y, z = a.get(w, []), b.get(w, []), c.get(w, [])
+                if len(x) != len(y):
+                    if max(len(x), len(y)) <= 3 and len(x) == len(z):
+                        hits += [f"  - {t[:170]}" for t in x] + [f"  + {t[:170]}" for t in y]
                     continue
-                count += 1
-                if NUMBER.sub("#", x) != NUMBER.sub("#", y):
-                    hits.append(f"  WORD {x[:150]}\n    -> {y[:150]}")
-                    continue
-                for u, v in zip(NUMBER.findall(x), NUMBER.findall(y)):
-                    p, q = value(u), value(v)
-                    crossed = any((p - t) * (q - t) < 0 for t in (.01, .05, .1)) and 0 <= p <= 1 and 0 <= q <= 1 and "." in u
-                    if p * q < 0 or crossed and re.search(r"\bp\b|p=|p_|_p\b|sided|chance|share of", x):
-                        hits.append(f"  {'SIGN' if p * q < 0 else 'LIMIT'} {u} -> {v} | {x[:120]}")
-        print(f"## {program} {args}\n   {block['page']}:{block['line']} | {result} {note} | lines that differ: {count}")
-        print("\n".join(hits[:40]))
+                for p, q, r in zip(x, y, z if len(z) == len(x) else x):
+                    if p == q or p != r:
+                        continue
+                    for u, v in zip(NUMBER.findall(p), NUMBER.findall(q)):
+                        i, j = value(u), value(v)
+                        limit = any((i - t) * (j - t) < 0 for t in (.01, .05, .1)) and 0 <= i <= 1 and 0 <= j <= 1 and "." in u
+                        if i * j < 0 or limit and re.search(r"\bp\b|p=|p_|_p\b|sided|chance|share", p):
+                            hits.append(f"  {'SIGN' if i * j < 0 else 'LIMIT'} {u} -> {v} | {p[:140]}")
+        print(f"## {program} {args}\n   {block['page']}:{block['line']} | {result} {note}")
+        print("\n".join(hits[:60] + [f"  and {len(hits) - 60} more"] * (len(hits) > 60)))
 
 
 if __name__ == "__main__":

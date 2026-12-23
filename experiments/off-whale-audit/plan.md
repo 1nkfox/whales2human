@@ -41,6 +41,8 @@ Each block runs in its own order in a copy of the repository, without network an
 
 A command counts as **tested** if both runs end and open at least one of the 25 records. A command that ends both times with the error code its program uses for a failed test counts too. If only the cut run stops with an error, I name the program.
 
+**Note, 24 December, after 114 of the 445 blocks.** Two things came up. Rows that are missing in a table shift the row numbers that many programs print, so an output can differ without any other result. And the 61 calls after the tag of 106a had come off are real calls, even if its wearer did not make them. So a command that differs also runs a third way, with `inside.py`: the records end at the same times and all tables stay whole. I report both. A study whose result changes only through the tables is listed apart. That first run ended early and was started again with this change.
+
 ## What counts as a change
 
 - **Output differs.** The printed lines or the files differ, with numbers taken to nine digits. If so, the whole run is repeated. Lines that differ between the two whole runs are random and do not count.
