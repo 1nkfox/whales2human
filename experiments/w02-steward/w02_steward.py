@@ -117,6 +117,8 @@ def read_inputs(folder):
         fs = num(r["fs_hz"], f"tags.csv line {k} fs_hz")
         if not (fs > 0 and math.isfinite(fs)):
             raise SystemExit(f"tags.csv line {k}: fs_hz must be positive")
+        if round(5 * fs) < 1:  # plan amendment 7: a 5 s visit must hold at least one sample
+            raise SystemExit(f"tags.csv line {k}: fs_hz must be above 0.1")
         t0 = num(r.get("t0_s") or "0", f"tags.csv line {k} t0_s")
         t0 = 0.0 if math.isnan(t0) else t0
         rel = num(r.get("release_s") or "", f"tags.csv line {k} release_s")
@@ -193,9 +195,11 @@ def load_depth(raw, fs, release):
     raw = np.asarray(raw, float).copy()
     if release is not None:
         raw = raw[:round(fs * (release - 30))]
-    if len(raw) < 2 or not np.isfinite(raw).any():
+    if len(raw) < 2:
         raise SystemExit("a depth record has no samples before its release time")
     raw[0] = raw[1]
+    if not np.isfinite(raw).any():  # plan amendment 7: checked after sample 0 is replaced
+        raise SystemExit("a depth record has no finite sample after its first")
     w = 2 * round(0.25 * fs) + 1  # 5 samples at 10 Hz, as in dive.py
     good = np.isfinite(raw)
     filled = np.where(good, raw, np.interp(np.arange(len(raw)), np.flatnonzero(good), raw[good]))
@@ -291,7 +295,8 @@ def events(calls, deps, tags, dates, excluded, outcomes=True):
         fs, depth, end, t0, trim = rec["fs"], rec["depth"], rec["end"], rec["t0"], rec["trim"]
         L5, H, cov = round(5 * fs), round(1200 * fs), round(1205 * fs)
         near = np.nan_to_num(depth[:end], nan=99.0) <= 10  # a visit is seen only on observed samples
-        vis = np.convolve(near.astype(int), np.ones(L5, int), "valid") == L5
+        # plan amendment 7: a window shorter than a visit (or empty, E = 0) holds no visit
+        vis = (np.convolve(near.astype(int), np.ones(L5, int), "valid") == L5) if end >= L5 else np.zeros(0, bool)
         vstart = np.flatnonzero(vis)
         taken_excursion = set()
         for c in calls.get(tag, []):
@@ -522,7 +527,10 @@ def run(folder, allow_spent=False, outcomes=True):
     deps = {}
     for m in meta:
         raw = read_depth(m["path"], f"depth file of tags.csv line {m['line']}")
-        d = load_depth(raw, m["fs"], None if m["release"] is None else m["release"] - m["t0"])
+        try:
+            d = load_depth(raw, m["fs"], None if m["release"] is None else m["release"] - m["t0"])
+        except SystemExit as x:  # plan amendment 7: name the input file and line, never its path
+            raise SystemExit(f"depth file of tags.csv line {m['line']}: {x}") from None
         d["t0"] = m["t0"]
         deps[m["tag"]] = d
     excluded = duplicates(calls, tags, dates) | conflicts(calls)

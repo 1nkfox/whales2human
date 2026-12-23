@@ -822,6 +822,20 @@ def main():
           (len(res["events"]), info["pairs with trips and no common clock"], info[R.LOOSE], res["links"]["linked trip pairs"],
            len(res["once"])), (35, 0, 0, 14, 21))
 
+    sh = rewrite(syn, work / "synthetic-shallow")  # plan amendment 7: a tag that never goes deeper than 10 m (E = 0)
+    with open(sh / "tags.csv", "a", newline="") as fh:
+        csv.writer(fh).writerow(["t7", "2019-06-20", "depth/t7.csv", "5.0", "0", "", ""])
+    (sh / "depth" / "t7.csv").write_text("depth_m\n" + "2.0\n" * 3000)
+    with open(sh / "codas.csv", "a", newline="") as fh:
+        csv.writer(fh).writerow(["t7", "c-shallow", "1", "100.0", "0.1 0.1 0.1 0.1", "5"])
+    outs = [run_cli(mode, str(sh)) for mode in ("--inventory", "--score")]
+    key = lambda r: sorted((e["tag"], e["row"], e["fast"], e["descending"], e["away"]) for e in r["events"])
+    res = R.run(sh)
+    check("a tag never deeper than 10 m beside the synthetic tags: both runs exit 0 without a traceback, it gives no "
+          "trip, the other tags' trips are unchanged (amendment 7, regression pin)",
+          (all(cd == 0 and "Traceback" not in o for cd, o in outs), sum(e["tag"] == "t7" for e in res["trips"]),
+           key(res) == key(R.run(syn))), (True, 0, True))
+
     print("\n== bad inputs: a message, no traceback, no path")
     bad = rewrite(syn, work / "synthetic-bad", lambda r: dict(r, depth_file="depth/none.csv") if r["tag"] == "t3" else r)
     for label, folder, want in (
@@ -832,7 +846,13 @@ def main():
              "n_clicks must be a whole number"),
             ("an interval inf (amendment 4)", rewrite(syn, work / "synthetic-inf", None,
                                                       lambda r: dict(r, ici_s=r["ici_s"] + " inf")),
-             "ici_s must hold numbers")):
+             "ici_s must hold numbers"),
+            ("a depth file whose only finite sample is its first (amendment 7, regression pin)",
+             edit_depth(syn, work / "synthetic-first", {Path("depth/t3.csv"): lambda v: v[:1] + [""] * (len(v) - 1)}),
+             "depth file of tags.csv line 4: a depth record has no finite sample after its first"),
+            ("fs_hz 0.05, where a 5 s visit holds no sample (amendment 7, regression pin)",
+             rewrite(syn, work / "synthetic-slow", lambda r: dict(r, fs_hz="0.05") if r["tag"] == "t3" else r),
+             "tags.csv line 4: fs_hz must be above 0.1")):
         code, out = run_cli("--inventory", str(folder))
         check(f"{label}: refused with a message", (code != 0, want in out, "Traceback" in out, str(work) in out),
               (True, True, False, False))

@@ -398,3 +398,20 @@ These refusals cannot change a count on valid input. An independent review of a 
 No public input meets them, and the counts above are unaffected. A fix would be a separate code amendment.
 
 **Seen since amendment 5:** the clean-room recount and its list of guesses, the counts of the readings other than those stated above (computed on the public sets), and one independent review of a first draft of this amendment (a different model, not public). After that review, several statements were added: the duplicate screen's compared intervals, the click screen's first click, the clock groups and shared-descent chains, the selection counts, mutually exclusive outcomes, the scored-trip readouts, design calculation 2's procedure, the hash bytes, and invalid input and known limits (item 9). The claim was also narrowed to valid input. Still no unreleased tag, and no data holder has been contacted.
+
+## Amendment 7 (2026-12-23, three inputs that stopped the runner, before any holder data)
+
+Nothing above is edited. An independent review of a first draft of amendment 6 found three inputs on which the runner stopped with a Python error instead of giving a count or a refusal (amendment 6, item 9). The first is plausible on holder data: a single tag that never goes deeper than 10 m stopped the whole run. This amendment changes the runner for these three cases only. It supersedes the sentence "The runner currently stops with an error on such a tag instead" in amendment 6, item 2, and the list of unhandled cases in amendment 6, item 9.
+
+1. **A tag never deeper than 10 m.** Its window is empty (E = 0), and the search for visits failed on it. A window with fewer samples than a visit now holds no visit, so such a tag gives no trip, as amendment 6, item 2 states. The other tags are unaffected.
+2. **A depth record whose only finite sample is its first.** The first sample is replaced by the second before smoothing, which left no observed sample. The check for an observed sample now comes after that replacement, and such a record is refused. The message names the depth file by its line in `tags.csv`, as for other bad inputs, never by its path. The existing refusal of a record with no samples before its release time now names the file in the same way.
+3. **An `fs_hz` of 0.1 Hz or less.** A 5 s visit would then hold round(5·fs) = 0 samples. Such a rate is now refused ("fs_hz must be above 0.1").
+
+**No count, readout or verdict changes.** The three changes act only where the runner used to stop. On the three public sets, the score and inventory printouts are identical before and after, apart from the runner hash.
+
+**Self-test.** `self_test.py` runs 149 checks, all pass, from a clean `git archive` of the branch. Three checks are new, all regression pins:
+
+- a tag at 2 m beside the synthetic tags: both runs finish without an error, the tag gives no trip, and the other trips are unchanged;
+- the other two cases: each is refused with a message, with no traceback and no path.
+
+**Seen since amendment 6:** the three synthetic inputs above and the runner's output on them. Still no unreleased tag, and no data holder has been contacted.
