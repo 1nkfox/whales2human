@@ -2,6 +2,18 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-2443 · Hunting whale swimming speed alone vs in company
+
+[Result](../theories/current/adeon-company-speed.md) · [Frozen plan](adeon-company-speed/plan.md) · [Scorer](adeon-company-speed/score.py) · [Independent checker](adeon-company-speed/check.py). Runs offline directly on the committed derived tables `experiments/adeon/season-windows.csv` and `experiments/adeon/heading-windows.csv` (no external downloads required). Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
+
+```sh
+python3 -I experiments/adeon-company-speed/score.py --self-test
+python3 -I experiments/adeon-company-speed/score.py --json-out "$D/t2443.json"
+python3 -I experiments/adeon-company-speed/check.py --compare-json "$D/t2443.json"
+```
+
+Expect `VERDICT: INCONCLUSIVE`, 323 within-whale tracks across 52 station-days, P1 `v_sq = −0.1859` m²/s² (*p* = .2145), P2 high-precision `|speed| = −0.0395` m/s (237 tracks / 45 days, 95% CI −0.1490 to +0.0630, *p* = .4847), D1 `error = −0.0008` m/s (*p* = .9653), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 

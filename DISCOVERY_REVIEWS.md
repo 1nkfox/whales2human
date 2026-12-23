@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-24 in [#2443](https://github.com/DenisSergeevitch/whales2human/pull/2443). No discovery changed and the progress bar is unchanged. [T-2443](theories/current/adeon-company-speed.md) compared within-whale sideways swimming speed in company (`n_active >= 2`) versus alone (`n_active == 1`) across 323 tracks on 52 station-days in two reused ADEON seasons (plan `345709dd1`). Noise-debiased `v_sq` changed by −0.1859 m²/s² (*p* = .215) and high-precision `|speed|` (`error <= 0.15` m/s, 237 tracks / 45 days) changed by −0.0395 m/s (95% CI −0.1490 to +0.0630, *p* = .485), with opposite signs across seasons and exact agreement (`< 1e-9`) from an independent stdlib checker. Verdict is inconclusive under the frozen ±0.10 m/s equivalence band (speedups > +0.063 m/s ruled out).*
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
