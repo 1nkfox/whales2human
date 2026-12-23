@@ -231,6 +231,22 @@ def summarize(label, results, verbose=False):
             print("retire")
 
 
+def direction(label, cases):
+    """Ask whether recency helps when the two shifts have equal magnitude."""
+    by_day = defaultdict(list)
+    different = 0
+    for day, y, (p, older, _, fresh), _ in cases:
+        step = min(abs(older - p), abs(fresh - p))
+        a = math.copysign(step, older - p)
+        b = math.copysign(step, fresh - p)
+        different += a != b
+        by_day[day].append(abs(y-p-a) - abs(y-p-b))
+    gain = {d: fmean(rs) for d, rs in by_day.items()}
+    omit = [fmean(v for k, v in gain.items() if k != day) for day in gain]
+    print("equal steps", label, "different", different, "of", len(cases),
+          "gain and omission range", fmt([fmean(gain.values()), min(omit), max(omit)]))
+
+
 def weights(label, cases):
     """Post hoc convex bound, keeping one observation per original decision."""
     by_day = groups(cases, lambda r: r[0])
@@ -247,7 +263,8 @@ def weights(label, cases):
     for day, rs in sorted(by_day.items()):
         slopes[day] = fmean(map(slope, rs))
         gains[day] = fmean(r[-1] for r in rs)
-        print("weight", label, day, len(rs), "slope gain", fmt([slopes[day], gains[day]]))
+        if label in ("main", "before"):
+            print("weight", label, day, len(rs), "slope gain", fmt([slopes[day], gains[day]]))
     right = fmean(slopes.values())
     omit = [fmean(v for k, v in slopes.items() if k != day) for day in slopes]
     knots = [(y-p)/d for _, y, p, d, _ in cases if d and (y-p)/d > 0]
@@ -258,7 +275,7 @@ def weights(label, cases):
           "right omit_lo omit_hi h diff", fmt([right, min(omit), max(omit), h, diff]))
     if right < 0:
         best = min(objective(w) for w in [0, 1] + [v for v in knots if v < 1])
-        print("oracle reduction", fmt([objective(0)-best]))
+        print(label, "maximum reduction", fmt([objective(0)-best]))
     if label == "before":
         top = max(gains, key=gains.get)
         print("gain without", top, fmt([fmean(g for k, g in gains.items() if k != top)]))
@@ -274,7 +291,7 @@ def forecast(raw, tags, guard, label, details):
         for b in block:
             decision = predict(block, b.t, b.role, guard)
             # Re-run without future rows, the outcome or any first gap still in flight.
-            prefix = [x if x.t + x.gap < b.t else x._replace(gap=math.nan)
+            prefix = [x if x.t + x.gap < b.t - guard else x._replace(gap=math.nan)
                       for x in block if x.t <= b.t]
             assert decision == predict(prefix, b.t, b.role, guard)
             note = ""
@@ -293,7 +310,7 @@ def forecast(raw, tags, guard, label, details):
                         first.append(checks[-1])
                     note += " " + fmt(losses)
                 else:
-                    reason = "outcome_missing"
+                    reason = "unscorable"
             tally[reason] += 1
             if details:
                 print("target", label, rec, b.line, reason, note)
@@ -304,6 +321,7 @@ def forecast(raw, tags, guard, label, details):
         summarize("omit 090+091", [r for r in scores if r[0] not in ("090", "091")])
         summarize("P before O", pre)
         for name, sample in [("main", checks), ("before", first)]:
+            direction(name, sample)
             for k, cue in [(3, ""), (1, "-older"), (2, "-midpoint")]:
                 # Undo the quarter weight to recover each direction from P.
                 weights(name + cue, [(d, y, g[0], 4*(g[k]-g[0]), gain)
