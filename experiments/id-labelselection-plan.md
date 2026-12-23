@@ -41,3 +41,17 @@ all-date score (no refit). Also show dropping 2011–12 from evaluation
 because #2131 found no unambiguous positives then. Provide counts by
 year and date, plus the same split after excluding ambiguous ID strings
 (nonempty nondigits). No independent replication or causal hypothesis.
+
+## 2026-12-23 after observing the main null result
+
+S1054K supplies a static assignment and number of years, without
+membership by calendar year. As a sensitivity, hold out 2010 together,
+fit on earlier dates only and exclude later years. Compare original
+S1054K counts with counts including only photographed IDs that also
+have at least one unambiguous S01 entry in the same unit before 2010.
+Keep the same training rows for the two fits and all 2010 test rows.
+Use the same historical subset of S1054K throughout each fit. This
+uses older training labels only and may itself select photo-visible
+animals. No claim of independent membership follows. Compare means
+over all 2010 test dates without roster swaps. Also count unit-link
+disagreements and missing links among the positive rows.
