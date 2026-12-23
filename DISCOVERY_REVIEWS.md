@@ -2477,6 +2477,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1803](https://github.com/DenisSergeevitch/whales2human/pull/1803) · No discovery changed. [T-1803](theories/failed/pair241-timing.md) reuses one deployment: similar depths did not yield extra near-timed buzzes or improve on the recipient’s history.
 
+2026-12-23 · [#1819](https://github.com/DenisSergeevitch/whales2human/pull/1819) · No discovery changed. Only three [forecasts after a change in hunting depth](experiments/layer_follow/README.md) could be scored in 2019 and seven in the earlier check. Neither panel reached its minimum. The 2019 gain over repeating the whale's last depth reversed without pair 259.
+
 *Reviewed 2026-12-21 (updated 2026-12-22) in [#643](https://github.com/DenisSergeevitch/whales2human/pull/643). No discovery changed. In [T-643 overlap phase reset](theories/failed/overlap-phase-reset.md), adding whether another whale overlapped the wearer's coda vs answered cleanly within 0.5 s worsened held-out $\log_{10}$-wait MSE across seven S01 dates (0.051364 → 0.051644, gain −0.000281, permutation $p = 0.4810$) and on `sw103a` transfer (13 turns, gain −0.000153); no sensitivity met pass criteria. Translation progress bar unchanged.*
 
 *Reviewed 2026-12-22 in [#1295](https://github.com/DenisSergeevitch/whales2human/pull/1295). No discovery changed. [T01 clock agreement](theories/failed/buzz-agreement.md) missed its minimum across 81 clock settings on reused records. B’s activity already differed before the candidate signal. No listener check or progress change.*

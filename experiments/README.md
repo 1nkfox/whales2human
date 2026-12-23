@@ -10884,6 +10884,14 @@ There are 65 and 7 distinct SP1 recording labels. Labels can be truncated and se
 
 A separate calculation on these same files used integer nanoseconds, sine and cosine projections, and least squares with penalty rows in original units. It recovered all 368 decisions, the seven pairings, both rotation counts and the forecast errors to eight decimal places. This checks arithmetic on the same recordings.
 
+## T-1819 Following a change in hunting depth
+
+[Question and verdict](../theories/current/layer-follow.md) · [Protocols and results](layer_follow/README.md) · [Inputs and exact replay](layer_follow/INPUTS.md).
+At a new descent, use two completed marked excursions of the other whale.
+Run `follow.py` on S160W, `earlier.py` on the two-archive directory and
+`verify.py` for the separate UTC join. Three scored forecasts in 2019 and
+seven on earlier tags. Neither panel met its coverage rule.
+
 ## T-331 Dive depth after feeding clicks
 
 [Plan and decisions](dive-layer-plan.md) · [Scorer](dive_layer.py) ·

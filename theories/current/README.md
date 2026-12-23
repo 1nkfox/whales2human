@@ -203,6 +203,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1316 - A short gap on two recorders](pause-across-tags.md) | Test finished calls and overlaps separately with blind marks and localized voices on fresh dates. |
 | [T-481 · Staying near a feeding depth](layer-stay.md) | [Three overlapping forecasts](layer-stay.md#one-ascent-three-forecasts) tracked one ascent. Define separate approaches before testing new dates with measured arrivals and prey depth. |
 | [T-481 · Depth band entries](layer-clocks.md) | The recipient was already in range in 69/130 runs. Of 61 entries, 40 show movement toward that depth before the cue minute. Fix the target independently of the caller's clock. |
+| [T-1819 · Following a change in hunting depth](layer-follow.md) | Only three forecasts could be scored in 2019 and seven on earlier tags. Test completed changes on new pairs with measured range, prey and sound arrivals. |
 | [T-485 · Competing sound paths](echo-assignments.md) | Check two overlapping series against synchronized recorders and independent source positions. |
 | [T-486 · Contact calls](contact-calls.md) | Independent three-whale encounters to test whether a caller copies one specific listener’s rhythm. |
 | [T-486 · Borrowed rhythm](borrowed-rhythm.md) | Three independently attributed voices with earlier 5R1 profiles and continuous timing across the next turn. |
