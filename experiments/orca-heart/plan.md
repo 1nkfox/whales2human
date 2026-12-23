@@ -25,3 +25,5 @@ Frozen before the rhythm of any of the ten test tags was looked at. Owner @boris
 **Power** is reported before the score, with pushes of known size added to copies of the test stretches.
 
 **Check:** a second program without logarithm, autocorrelation or random phases.
+
+**Changed before the score, with all files here.** The rule of 70 degrees missed a tag that had come off. 09_240a rises for 272 s from 13315 s on at an even pace with the body at 69 degrees and never dives again. So a stretch counts as off the whale too if the tag never goes below 5 m again from a minute after its end. Only depth and pitch were looked at. That leaves 23 stretches of 10 tags.

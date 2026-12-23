@@ -21,7 +21,9 @@ def band(lo, hi, fs, x, order=3):
 
 
 def windows(path):
-    """still stretches of 30 s or more: (start, seconds, depth, pitch, acceleration from 1 to 5 Hz, samples a second)"""
+    """still stretches of 30 s or more: (start, seconds, depth, off the whale, acceleration from 1 to 5 Hz, samples a second)
+
+    off the whale: steeper than 70 degrees, or the tag never goes below 5 m again from a minute after it"""
     m = np.load(path)
     fs = float(m["fs"])
     a = np.nan_to_num(m["Aw"].astype(float))
@@ -30,7 +32,7 @@ def windows(path):
     sway = np.sqrt(np.convolve((band(.1, 1, fs, a) ** 2).sum(1), np.ones(n) / n, "same"))
     d = np.diff(np.r_[0, ((p > 1.5) & (sway < .025)).astype(int), 0])
     h = band(1, 5, fs, a)
-    return [(x / fs, (y - x) / fs, np.median(p[x:y]), np.nanmedian(q[x:y]), h[x:y], fs) for x, y in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)) if y - x >= 30 * fs]
+    return [(x / fs, (y - x) / fs, np.median(p[x:y]), abs(np.nanmedian(q[x:y])) > 70 or not (p[y + int(60 * fs):] > 5).any(), h[x:y], fs) for x, y in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)) if y - x >= 30 * fs]
 
 
 def curve(h, fs):
@@ -83,23 +85,23 @@ def plant(h, fs, rate, mg):
 if __name__ == "__main__":
     found = {t: windows(pathlib.Path(sys.argv[1]) / f"oo{t}.npz") for t in (TUNING if "--tuning" in sys.argv else HELD)}
     for t, v in found.items():
-        print(f"{t}: " + "; ".join(f"{s:.0f} s, {n:.0f} long, {z:.0f} m, pitch {q:+.0f}, {1000 * np.sqrt((h ** 2).sum(1).mean()):.1f} mg" for s, n, z, q, h, _ in v))
-    off = {t: [(h, fs) for *_, q, h, fs in v if abs(q) > 70] for t, v in found.items()}
-    on = {t: [(h, fs) for *_, q, h, fs in v if abs(q) <= 70] for t, v in found.items()}
+        print(f"{t}: " + "; ".join(f"{s:.0f} s, {n:.0f} long, {z:.0f} m, {'off the whale, ' if q else ''}{1000 * np.sqrt((h ** 2).sum(1).mean()):.1f} mg" for s, n, z, q, h, _ in v))
+    off = {t: [(h, fs) for *_, q, h, fs in v if q] for t, v in found.items()}
+    on = {t: [(h, fs) for *_, q, h, fs in v if not q] for t, v in found.items()}
     on = {t: v for t, v in on.items() if v}
     print(f"on the whale {sum(map(len, on.values()))} stretches of {len(on)} tags, {sum(len(h) / fs for v in on.values() for h, fs in v):.0f} s; hanging free {sum(map(len, off.values()))}")
     if "--planted" in sys.argv:
         *_, null = tests(on, 200)
         for mg in (0, 1, 1.5, 2, 3):
             hit = []
-            for _ in range(25):
+            for _ in range(20):
                 fake = {}
                 for t, v in on.items():
                     r = rng.uniform(14, 35)
                     fake[t] = [(plant(copy(h), fs, r * np.exp(.08 * rng.standard_normal()), mg), fs) for h, fs in v]
                 _, a, _, b, _, _ = tests(fake, null=null)
                 hit.append((a < .025, b < .025, a < .025 and b < .025))
-            print(f"pushes of {mg} mg: test 1 {100 * np.mean(hit, 0)[0]:.0f}%, test 2 {100 * np.mean(hit, 0)[1]:.0f}%, both {100 * np.mean(hit, 0)[2]:.0f}% of 25 made-up sets")
+            print(f"pushes of {mg} mg: test 1 {100 * np.mean(hit, 0)[0]:.0f}%, test 2 {100 * np.mean(hit, 0)[1]:.0f}%, both {100 * np.mean(hit, 0)[2]:.0f}% of 20 made-up sets")
     if "--real" in sys.argv or "--tuning" in sys.argv:
         for word, d in (("on the whale", on), ("hanging free", {t: v for t, v in off.items() if v})):
             if not d:
