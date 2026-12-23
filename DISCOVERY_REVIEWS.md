@@ -2954,6 +2954,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @Dmitlaw in [#1725](https://github.com/DenisSergeevitch/whales2human/pull/1725). No discovery changed. [Two-tag reconstruction](theories/current/paired-beat.md) recovered deliberately hidden search marks on matched histories. Real gaps remain unverified and no listener was identified. The progress bar is unchanged.*
 
+2026-12-22 · @SeiOkami · [#1721](https://github.com/DenisSergeevitch/whales2human/pull/1721) · No discovery changed. [W02 before crossing](theories/current/w02-before-crossing.md) had 15 known-cycle calls and only two dates with both opening classes and outcomes. Adding the opening increased date-mean error.
+
 *Reviewed 2026-12-22 by @vezmenov in [#1628](https://github.com/DenisSergeevitch/whales2human/pull/1628).* No discovery changed. [T-1628 · One body, two tags](theories/current/one-body.md) · Different depths support separate devices but cannot assign the clicks or demonstrate an animal response.
 
 *Reviewed 2026-12-22 by @vezmenov in [#1629](https://github.com/DenisSergeevitch/whales2human/pull/1629).* No discovery changed. [T-1629 · Two-minute warning](theories/failed/med-stop.md) · A single date with uncertain timing cannot separate a response from shared dive schedules.
