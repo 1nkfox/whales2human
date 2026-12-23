@@ -266,6 +266,10 @@ dates, affected rows and both controls. Add `--cases` for all S19A
 rows B, B0, A1 and A0 (header 1) and both errors. Omit `--dialogues`
 and its argument to run the original comparison alone.
 
+## T02 · Period changes
+
+[Plan](period-change/plan.md) · [Replay](../theories/failed/period-change.md#replay). Expect 378 matched histories and 65 May histories. [Review checks](period-change/review.py) enumerate the paired date bootstrap.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
