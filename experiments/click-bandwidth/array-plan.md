@@ -152,3 +152,28 @@ minus first within 0.30 ms of the predicted difference on all four.
 This shallow, known transmitter checks separate arrivals and timing.
 It cannot validate the direction rule for a deep animal. No calibration
 outcome or window enters the wildlife denominator.
+
+## Locked full-band review and extension · 23 December
+
+Before running the reduced bands, I froze [the four-date screens](array-screens.csv)
+and [per-event digests](array-lock.sha256). Both arithmetic methods gave
+the same rows. Eleven single arrivals passed. Of 788 Top/A references
+only one passed the direction screen, and none passed the reflection
+screen. At Top sample 597081816 on 11 December a burst near 23.92 ms
+was visible after the 3.50 ms candidate interval. Its minimum cosine
+was 0.577558, below 0.60. The first passing single on that date
+(597254463) had a distinct later burst. On 24 December at 302774760
+the oscillations continued through the proposed echo. The screen is
+model-based. Visual review excluded nothing.
+
+For a **separate reanalysis** add Tetra-B and Tetra-C to each of the
+four [previous Top/A windows](pair-plan.md#four-date-groups). Their
+1,707 matches and band outcomes are known. B and C have not yet been
+examined for this test. Reuse every spatial rule and both edge lengths
+unchanged to check how many of the original lags survive. Verify all
+Top/A reference rows and scores against the previous run. Keep this
+audit separate from the four fresh dates, even if it qualifies.
+For both panels, also list the band estimates for every single with a
+Top/A opportunity to see whether the nominal interval can coincide
+with a reflection. That overlap check is descriptive, outside the
+original decision rule.
