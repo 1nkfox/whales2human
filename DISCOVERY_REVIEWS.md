@@ -236,7 +236,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#176](https://github.com/DenisSergeevitch/whales2human/pull/176). No discovery changed. The [pulse intervals](theories/current/alternating-voices.md) supported the recorded grouping in 17 of 75 matched windows, but cannot identify the individual callers.*
 
-*2026-12-23 · @Nafarion · [#1846](https://github.com/DenisSergeevitch/whales2human/pull/1846). No discovery changed. [Three openings and movement](theories/failed/ordered-motion.md) found no ordered gain. A small unordered difference also precedes the calls.*
+*2026-12-23 · @Nafarion · [#1846](https://github.com/DenisSergeevitch/whales2human/pull/1846). No discovery changed. [Three openings and movement](theories/failed/ordered-motion.md) found no ordered gain. Sparse disjoint support cannot exclude modest effects.*
 
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 

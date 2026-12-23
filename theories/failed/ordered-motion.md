@@ -8,7 +8,15 @@ expected a decrease in absolute vertical speed. The fitted sign was
 opposite on all eight distinct training sets. Keeping the order
 slightly **increased** error in both panels. Unordered features gave
 a small later improvement, but a similar improvement occurred for
-motion ending well before the sound.
+motion ending well before the sound. **Too few separate windows
+to rule out modest effects.**
+
+[#1217](opening-vertical-speed.md) found that an opening change in the
+wearer's own calls raised vertical speed error to .130 m/s vs .087
+carrying speed forward. Here an earlier external cue might lead a
+turn that an animal's own call merely accompanies. We test other
+local voices at a fixed time horizon, including where the wearer stops
+calling. The two error scales are not directly comparable.
 
 ## Observation
 
@@ -92,6 +100,52 @@ and 478, I beat 575 and 227. Each needed 950. Circular one-row
 controls for O scored .077126 and .076287, for I .077355 and .075802.
 These are diagnostics using wraparound, never deployed forecasts.
 
+## Can these dates resolve an effect?
+
+[Denis's support review](https://github.com/DenisSergeevitch/whales2human/pull/1846#pullrequestreview-6471966090)
+independently counted the windows. **The results were already known**
+when this arrived. Commit 2acaa0a46 recorded them before the review.
+The stricter floor and simulations below were specified afterwards
+in 7b515f985. They cannot make the original design prospective.
+
+Separate 42-second windows per date in table order are 2, 1, 3, 63,
+4, 13, 9 then 8, 4, 8, 8, 4, 2, 4. Set a minimum of five per date
+so that no one window contributes over 20% on that date in the
+disjoint analysis. Require four such dates per panel and at least
+52 separate training windows per fold (twice the 26 O slopes). Only
+three dates each qualify. Holding out 061b leaves 32 training windows.
+The stricter design is under-supported. Refitting on qualifying dates
+alone gives O vs U .075715 vs .075727 on 521 and .081092 vs .081287
+on 117, small reversals without adequate support. Fitting and testing
+only on disjoint windows gives .06765 vs .07064 early and .07513 vs
+.07404 later. This differs from subsetting fixed forecasts below.
+
+We injected a signed change in m/s per doubling of opening span,
+holding the actual features fixed. Use U forecasts plus sign-randomized
+residuals and the injected change, clipping future absolute speed
+at zero. Share signs within 170 time cells or across each of 14
+dates. Refit on every draw. The lighter check requires average and
+majority wins over U in both panels. Full adds the original slope,
+comparators, deletion and 999-swap criteria. Each cell gives passes
+out of 2,000 per scheme.
+
+| m/s per doubling | 42 s lighter | 42 s full | date lighter | date full |
+|---|---:|---:|---:|---:|
+|0|224|0|109|0|
+|.025|354|0|407|0|
+|.05|764|5|702|0|
+|.10|1458|115|1466|33|
+|.20|1952|1267|1957|751|
+|.40|2000|1993|2000|1928|
+
+Of the values tried only .40 reached 80% full sensitivity in both
+schemes. This is an illustration, not an estimated biological threshold.
+At .10 the full rule passed only 5.75% or 1.65% of trials. Clipping
+affected about 5–11% of outcomes. Shared fits, signal in the residuals,
+overlap across cell boundaries, few dates and simulated changes that
+need not form continuous paths limit interpretation. Linear operators
+were checked against direct fits and the original swap counts.
+
 ## Where the order comparison fails
 
 - Without 061b, O vs U .08329 vs .08298 and .07760 vs .07780.
@@ -164,6 +218,7 @@ python3 -I experiments/ordered-motion/check.py "$D" > "$D/check"
 python3 -I experiments/ordered-motion/compare.py "$D/main" "$D/check"
 python3 -I experiments/ordered-motion/context.py "$D"
 python3 -I experiments/ordered-motion/align.py "$D"
+python3 -I experiments/ordered-motion/resolution.py "$D"
 ```
 
 A separate Codex implementation reconstructed events, sensor summaries
@@ -172,6 +227,7 @@ with maximum discrepancy below 1e−10. Main result columns M,C,U,O,R,I,
 IR,carry. Context averages give no shape,C,U,mean only,difference only,
 two ordered spans,group mean,C and U without pitch and A,Huber C and U.
 Align averages give C,U and the exchanged control where available.
+Resolution prints lighter, pre-swap and full pass counts.
 Sensitivity fits and draws use the main implementation.
 
 [Credits](../../SOURCES.md) include Gero and DSWP field recordings,
