@@ -486,6 +486,7 @@ that qualifies, and the [checks and reader comparison](california-codas-held-out
 ```sh
 python3 -s -E experiments/california_second_look.py                              # the counts, no download
 python3 -s -E experiments/california_second_look.py DATA S19A.csv --procs 3      # again from the sound
+python3 -s -E experiments/california_second_look_trains.py DATA                  # trains hidden by the correlation cut
 python3 -s -E experiments/california_second_look_around.py DATA AllDetections_wGPS.csv
 python3 -s -E experiments/california_second_look_around.py --species AllDetections_wGPS.csv  # no sound needed
 ```
@@ -494,7 +495,9 @@ The first prints [these counts](california-codas-leads-check.txt). The second ne
 `--search held-out`, fetches 51 recordings and the clips of [S07](../SOURCES.md#s07-wham-clips), and took 3 minutes. It
 rebuilds the 54 items with seed 1507 and must say twice "equals the committed table". It also prints the SHA-256 of the 18
 sheets, to compare with the [list](california-codas-leads-reader.md#the-sheets). The marks are one saved reading and are not
-made again. The third prints [the surroundings](california-codas-leads-around.txt). The fourth prints
+made again. The third prints
+[which leads go on as trains](california-codas-leads-trains.txt) and how often a planted train is noticed, in about 5 minutes.
+The fourth prints [the surroundings](california-codas-leads-around.txt), from the finder's clicks only. The fifth prints
 [other toothed whales near each lead](california-codas-leads-species.txt) from NOAA's list
 ([S285A](../SOURCES.md#s285a-adrift-markers)), in minutes from the lead, and ends with an error if the page leaves one out.
 

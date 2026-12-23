@@ -435,7 +435,8 @@ def build(data, table, procs):
 def score():
     items, marks = rd(ITEMS), {r["number"]: r["mark"] for r in rd(MARKS)}
     assert sorted(marks) == sorted(r["number"] for r in items)
-    print("Second look at the nine leads, 22 December 2026. Counts only: no sound, and nothing of the single S07 codas.\n")
+    assert not any(r["E"] == "1" and int(r["joined"]) >= 3 and int(r["joined"]) > float(r["joined_chance95"]) for r in items if r["joined"])
+    print("Second look at the nine leads, 22 December 2026. Counts only: no sound, and nothing of the single S07 codas.\nParts B and E corrected on 23 December 2026: a train that the finder's correlation cut hid now fails them.\n")
     print("kind | items | fresh reader: coda, unsure, no | all clicks found | measured rule passes | A B C D E")
     for kind, name in KINDS.items():
         v = [r for r in items if r["kind"] == kind]
@@ -445,10 +446,10 @@ def score():
     v = [r for r in items if r["kind"] == "real" and r["all_found"] == "1"]
     coda, passed = sum(marks[r["number"]] == "coda" for r in v), sum(all(r[k] == "1" for k in "ABCDE") for r in v)
     print(f"\ncounted afterwards, real codas found whole: {len(v)}, reader says coda {coda}, measured rule passes {passed}")
-    print("\nThe leads. Letters as in the rule, - where a part fails; clicks going on = part E's count\nclip | reader | measures | level dB | clicks going on")
+    print("\nThe leads. Letters as in the rule, - where a part fails; clicks going on = part E's count with the finder's clicks;\ncarried on = clicks that carry the row on without its correlation cut, and the 95th percentile of that at other delays\nclip | reader | measures | level dB | clicks going on | carried on | 95%")
     leads = sorted((r for r in items if r["kind"] == "lead"), key=lambda r: int(r["lead"]))
     for r in leads:
-        print(r["lead"], marks[r["number"]], "".join(k if r[k] == "1" else "-" for k in "ABCDE"), r["level_found_db"], r["going_on"], sep=" | ")
+        print(r["lead"], marks[r["number"]], "".join(k if r[k] == "1" else "-" for k in "ABCDE"), r["level_found_db"], r["going_on"], r["joined"], r["joined_chance95"], sep=" | ")
 
     other = rd(VOICES)
     print("\nThe rule for a second voice, counted after the review: rows of 3 or more clicks within 3 s at another delay\nkind | items | with such a row | with one alike | with one alike and not a copy (meets the rule)")

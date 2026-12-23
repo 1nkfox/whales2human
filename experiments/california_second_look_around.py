@@ -2,7 +2,8 @@
        python3 -s -E experiments/california_second_look_around.py --species AllDetections_wGPS.csv
 
 What lies around the nine leads: the source of the table "What the surroundings show" in california-codas.md. Descriptive, read
-after the marks, and it classifies nothing. Run california_second_look.py DATA_DIR S19A.csv first: this reads its item sounds,
+after the marks, and it classifies nothing. Its clicks are the finder's, which drops many in a busy file: a silence here can be
+false, see california_second_look_trains.py. Run california_second_look.py DATA_DIR S19A.csv first: this reads its item sounds,
 its recordings, the finder's tables in DATA_DIR/held-out and NOAA's published detections (S285A). Prints for each lead
 - the clicks within 45 s at its elevation (0.3 ms), with their level;
 - the finder's other runs, within 3 s at another elevation and anywhere in the file at this one;

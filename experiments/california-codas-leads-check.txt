@@ -1,25 +1,27 @@
 Second look at the nine leads, 22 December 2026. Counts only: no sound, and nothing of the single S07 codas.
+Parts B and E corrected on 23 December 2026: a train that the finder's correlation cut hid now fails them.
 
 kind | items | fresh reader: coda, unsure, no | all clicks found | measured rule passes | A B C D E
-leads | 9 | 5, 3, 1 | 9 | 5 | 9 9 9 8 5
+leads | 9 | 5, 3, 1 | 9 | 4 | 9 8 9 8 4
 real codas put in (S07) | 18 | 10, 4, 4 | 10 | 6 | 10 16 13 17 16
-rejected, wrong rhythm | 9 | 0, 2, 7 | 9 | 1 | 9 7 4 8 5
-rejected by both readers | 9 | 0, 0, 9 | 9 | 4 | 9 7 7 8 5
+rejected, wrong rhythm | 9 | 0, 2, 7 | 9 | 0 | 9 4 4 8 4
+rejected by both readers | 9 | 0, 0, 9 | 9 | 3 | 9 6 7 8 4
 empty places | 9 | 0, 0, 9 | 1 | 0 | 1 0 1 1 1
 
 counted afterwards, real codas found whole: 10, reader says coda 9, measured rule passes 6
 
-The leads. Letters as in the rule, - where a part fails; clicks going on = part E's count
-clip | reader | measures | level dB | clicks going on
-68 | coda | ABCDE | 30.3 | 2
-99 | unsure | ABCDE | 12.2 | 0
-132 | coda | ABCDE | 13.6 | 0
-181 | coda | ABCDE | 9.4 | 0
-223 | no | ABCD- | 15.8 | 3
-232 | unsure | ABCDE | 12.0 | 1
-249 | coda | ABC-- | 19.1 | 4
-328 | coda | ABCD- | 20.5 | 4
-379 | unsure | ABCD- | 15.9 | 3
+The leads. Letters as in the rule, - where a part fails; clicks going on = part E's count with the finder's clicks;
+carried on = clicks that carry the row on without its correlation cut, and the 95th percentile of that at other delays
+clip | reader | measures | level dB | clicks going on | carried on | 95%
+68 | coda | A-CD- | 30.3 | 2 | 24 | 4.5
+99 | unsure | ABCDE | 12.2 | 0 | 1 | 15.0
+132 | coda | ABCDE | 13.6 | 0 | 2 | 2.0
+181 | coda | ABCDE | 9.4 | 0 | 0 | 2.0
+223 | no | ABCD- | 15.8 | 3 | 1 | 3.0
+232 | unsure | ABCDE | 12.0 | 1 | 9 | 25.0
+249 | coda | ABC-- | 19.1 | 4 | 0 | 0.0
+328 | coda | ABCD- | 20.5 | 4 | 2 | 0.0
+379 | unsure | ABCD- | 15.9 | 3 | 2 | 0.0
 
 The rule for a second voice, counted after the review: rows of 3 or more clicks within 3 s at another delay
 kind | items | with such a row | with one alike | with one alike and not a copy (meets the rule)
