@@ -62,14 +62,22 @@ daily presence therefore conceals repeated attribution errors.
 
 Use [#1754 features](id-pooledlag-features.csv) from S01/S07 via
 [#1399](id-pulse.md) (Sharma et al., Paradise et al. and DSWP,
-CC BY 4.0). [#2144](https://github.com/alitsvin/whales2human/blob/cfe16459a3ecb736d6f6f8a968b207cd2ed27646/experiments/id-pcmfolds-results.txt)
-has 172 components among 231 clips (126 singles, 38 pairs, 4 triples,
-3 groups of four and 1 of five). Component IDs are minimum clip numbers.
-All 1,723 #2144 decision rows covering 190 eligible clips match the
-reconstructed assignment. The other clips use the same edge closure.
+CC BY 4.0). [#2144 anchors](https://github.com/alitsvin/whales2human/blob/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv)
+supply 173 components for all 231 labelled clips through 1,275 marks.
+That clock requires a unique shift and at least 2,205 shared samples
+with full overlap agreement, allowing paths via unlabelled crops.
+
+An initial replay mistakenly used [#2141](https://github.com/DenisSergeevitch/whales2human/pull/2141)
+(172 components, 1,102-sample matches on labelled clips only). The script
+checks that reconstruction against all 1,723 #2141 rows covering 190
+clips and compares every pair with #2144. Twenty-four numeric IDs
+change but only two pair memberships differ. Clip 77 separates from
+66 and 84 on Jan 23, a training-only day. Components enter only at
+test aggregation. The corrected #2144 replay gives identical daily
+decisions in every natural and masked test.
 
 Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.
-Only three CSV inputs are external. The script checks their SHA-256.
+Only four CSV inputs are external. The script checks their SHA-256.
 
 ```bash
 set -eo pipefail
@@ -80,6 +88,7 @@ audit=$base/42dceee02db1197fac2bb23d423962248645cec0/experiments
 curl -fsSL "$pcm/id-pcmfolds-edges.csv" -o "$tmp/edges.csv"
 curl -fsSL "$audit/id-forwardaudit-decisions.csv" -o "$tmp/audit.csv"
 curl -fsSL "$pcm/id-pcmfolds-decisions.csv" -o "$tmp/pcm.csv"
-OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_presencealert.py "$tmp/edges.csv" "$tmp/audit.csv" "$tmp/pcm.csv" | cmp - experiments/id-presencealert-results.txt
+curl -fsSL "$base/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv" -o "$tmp/anchors.csv"
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_presencealert.py "$tmp/edges.csv" "$tmp/audit.csv" "$tmp/pcm.csv" "$tmp/anchors.csv" | cmp - experiments/id-presencealert-results.txt
 git diff --exit-code -- experiments/id-presencealert-decisions.csv experiments/id-presencealert-votes.csv
 ```

@@ -30,16 +30,29 @@ adj = np.zeros((len(rows), len(rows)), dtype=int)
 for r in edges:
     adj[pos[r['a']], pos[r['b']]] = 1
 n, block = connected_components(adj, directed=False)
-# Use #2144 component IDs (minimum integer clip) instead of SciPy indices.
+# Use #2141 component IDs (minimum integer clip) instead of SciPy indices.
 block = np.array([clip[block==c].astype(int).min() for c in block])
 mapping = dict(zip(clip, block))
 fold_rows = read(Path(sys.argv[3]), 'db162823e4387f21def9e6559e96cdea5a21fdc83fff36a302f25fcb02134a9c')
 assert all(mapping[r['clip']]==int(r['block']) for r in fold_rows)
-print('2144 matched clips rows',len(set(r['clip'] for r in fold_rows)),len(fold_rows))
+print('2141 matched clips rows',len(set(r['clip'] for r in fold_rows)),len(fold_rows))
 assert all(len(set(day[block==c]))==1 for c in set(block))
 assert n==172 and Counter(Counter(block).values())=={1:126,2:38,3:4,4:3,5:1}
 assert sum(k for k in Counter(block).values() if k>1)==105
-print('clips components mixed', len(rows), n, sum(len(set(y[block==c]))>1 for c in set(block)))
+anchors = read(Path(sys.argv[4]), '5d5260d9849c10fb7fd247e520aace1c392cdefeb2f82a7e7b26da4d55105d69')
+clock = {r['clip']:int(r['component']) for r in anchors}
+assert len(anchors)==1275 and set(clock)==set(clip)
+assert all(clock[r['clip']]==int(r['component']) for r in anchors)
+early = block
+block = np.array([clock[c] for c in clip])
+n = len(set(block))
+assert n==173 and all(len(set(day[block==c]))==1 for c in set(block))
+i,j = np.triu_indices(len(clip),1)
+diff = (early[i]==early[j]) != (block[i]==block[j])
+print('2141 vs 2144 ID changes',int((early!=block).sum()),'membership changes',
+      [(str(day[a]),str(clip[a]),str(clip[b])) for a,b in zip(i[diff],j[diff])])
+assert all(day[a]<sorted(set(day))[2] for a in i[diff])
+print('2144 clips components mixed', len(rows), n, sum(len(set(y[block==c]))>1 for c in set(block)))
 dates = sorted(set(day))
 v = runpy.run_path(str(here/'id_verifier.py'))
 

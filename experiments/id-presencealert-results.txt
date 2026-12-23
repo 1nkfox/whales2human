@@ -1,5 +1,6 @@
-2144 matched clips rows 190 1723
-clips components mixed 231 172 45
+2141 matched clips rows 190 1723
+2141 vs 2144 ID changes 24 membership changes [('2005-01-23', '66', '77'), ('2005-01-23', '77', '84')]
+2144 clips components mixed 231 173 45
 positive negative then TP FP for any two_clips alert single prior then TP with <2 correct blocks
 natural 13 21 5 2 3 2 3 2 3.0 2.0 1.2 3.8 1
 day 2005-02-01 1 3 0 2 0 2 0 2 0.0 2.0 0.0 2.0 0
