@@ -44,7 +44,7 @@ Twelve clicks in a row give one curve (a cepstrum), and the curves of a train ar
 - **22 trains got two values more than 0.3 ms apart** although both programs accepted them. They have no `spacing_ms`. In five of them (rows 1034, 1214, 2113, 3296 and 3456) one value is about half the other (ratio 0.45 to 0.55), as in the [half-interval readings of tags](../../discoveries/pulse-views.md). In all five the two halves of the train also disagree in both programs (grade B). So a lone `first_ms` or `second_ms` can be a half or a double. We have not tested what causes the other 17.
 - **Large values are few:** 39 over 5.5 ms, of which 17 are from 6 and 7 June 2020. Twelve are from the encounter of October 2019, where they are 1 in 40 and stay doubtful.
 - **An echo from the bottom does not explain the values.** Its lag would change with the whale's elevation. In all 12 groups of 12 or more trains (one encounter, one size class, second program, grade A) one fixed spacing fits better: the median miss is 0.04 to 0.16 ms, against 0.33 to 1.78 ms for one fixed height. Ringing of the instrument is not tested here.
-- **Known flaw:** both programs limit single peaks, which can flatten the top of a very clear train and make the value too low (up to 0.2 ms in made-up trains). In the real trains it moves 5 of 942 values by more than 0.1 ms. `unclipped_ms` shows it.
+- **Known flaw:** both programs limit single peaks, which can flatten the top of a very clear train and shift the value. In the real trains it moves 5 of 942 values by more than 0.1 ms. `unclipped_ms` shows it.
 
 ### The planted whales
 

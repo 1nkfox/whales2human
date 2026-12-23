@@ -219,6 +219,7 @@ def agreement(t):
     print(f"{len(t)} trains tried; first program accepts {sum(bool(r['first_ms']) for r in t)}, second {sum(bool(r['second_ms']) for r in t)}, both {len(both)}")
     near(d, "same train, two programs")
     print(f"  apart by more than {AGREE} ms: {np.sum(np.abs(d) > AGREE)}")
+    print(f"  moved by more than 0.1 ms without the limit on single peaks: {sum(abs(num(r, 'unclipped_ms') - num(r, 'spacing_ms')) > 0.1 for r in use)}")
     kind = [("small", "medium", "large")[(num(r, "spacing_ms") >= 3.5) + (num(r, "spacing_ms") > 5.5)] for r in use]
     print(f"  with a spacing: {len(use)}, of the first recorder {sum(bool(r['train']) for r in use)}; {({k: kind.count(k) for k in ('small', 'medium', 'large')})}")
     where = [f"{r['recorder']} {r['file'].split('.')[1][:8]}" for r, k in zip(use, kind, strict=True) if k == "large"]
