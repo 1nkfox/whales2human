@@ -70,7 +70,7 @@ The first version of this page said that the vote hangs on a straight line laid 
 ## What to preserve
 
 - Set like beside like where two causes are tangled, and look at the plain means first. When the fit and the matching part, test the reason before naming it. We named the straight line and had not tried steps.
-- The tilt of the nose is a strong cause of the click gap. Take it into account in any work on search clicks.
+- The tilt of the nose is a strong cause of the click gap. [Hartvig (2011)](https://hdl.handle.net/10023/3139) already saw slight signs of longer gaps with the nose down in a first look. Take it into account in any work on search clicks.
 
 ## Credit
 
