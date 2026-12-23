@@ -34,20 +34,23 @@ dates = sorted(set(day[keep]))
 results = {}
 for d in sorted(set(day)):
     print("available", d, *sorted(Counter(y[day == d]).items()))
-with (here/"id-missingfamily-decisions.csv").open("w") as out:
-    writer = csv.writer(out, lineterminator="\n")
-    writer.writerow(["removed", "date", "clip", "label", "issued"])
-    for omit in [()] + pairs:
-        rows = results[omit] = []
-        for d in dates:
-            train = (day != d) & ~np.isin(y, omit)
-            test = (day == d) & keep
-            assert set(y[train]) == set(y) - set(omit)
-            pred, support = v["verify"](x[train], y[train], day[train], x[test])
-            for i, a, b in zip(np.array(u["g"]["idx"])[test], y[test], pred):
-                writer.writerow(["+".join(omit), d, i, a, b])
-                rows.append((d, a, b))
-        assert len(rows) == 190
+
+
+def score(filename, extra):
+    with (here/filename).open("w") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["removed", "date", "clip", "label", "issued"])
+        for omit in [()] + pairs:
+            rows = results[omit] = []
+            for d in dates:
+                train = (day != d) & ~np.isin(y, omit + extra)
+                test = (day == d) & keep
+                assert set(y[train]) == set(y) - set(omit + extra)
+                pred, support = v["verify"](x[train], y[train], day[train], x[test])
+                for i, a, b in zip(np.array(u["g"]["idx"])[test], y[test], pred):
+                    writer.writerow(["+".join(omit), d, i, a, b])
+                    rows.append((d, a, b))
+            assert len(rows) == 190
 
 
 def rate(rows, labels, condition):
@@ -82,6 +85,7 @@ def report(pair, drop):
           *(f"{value:.5f}" for value in (f, c, c-f, h, h/n if n else np.nan)))
 
 
+score("id-missingfamily-decisions.csv", ())
 print("removed dropped absent false retained hit wrong equal_false control saved equal_hit equal_precision")
 for pair in pairs:
     for drop in [None] + dates:
@@ -94,3 +98,12 @@ for pair in pairs[:3]:
         print("+".join(pair), d, n, len(rows)-n, sum(b is not None for a,b in rows),
               sum(b in names and (a in pair)==(b in pair) for a,b in rows),
               sum(a==b for a,b in rows))
+
+print("primary confusion (actual issued count)")
+for (a, b), n in sorted(Counter((str(a), str(b)) for _, a, b in results[pairs[0]]).items()):
+    print(a, b, n)
+print("diagnostic additionally remove 5130")
+score("id-missingfamily-reduced.csv", ("5130",))
+for pair in pairs:
+    for drop in [None] + dates:
+        report(pair, drop)
