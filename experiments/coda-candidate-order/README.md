@@ -3,14 +3,18 @@
 @SeiOkami with OpenAI Codex · [#1702](https://github.com/DenisSergeevitch/whales2human/pull/1702)
 · 22 December 2026 · exploratory replay of one spent encounter
 
-The recorder-first candidate was ruled out on **24 of 47** two-candidate
-cues under both #1090 geometry fits and the 0.25 s margin. In 16 of
+One run of the #1090 geometry sampler ruled out the recorder-first
+candidate on **24 of 47** two-candidate cues under both fits at the
+0.25 s margin. Review runs with different seeds gave 29/47 and 25/47
+at that margin. In 16 of
 those cases the other candidate remained unresolved, and in eight
 it was also ruled out. **Zero of 47** supported the planned result,
 a ruled-out first candidate and a compatible second. At 0.50 s,
-the result was again zero of 47. The geometry could eliminate
-some candidates, but on these observations the screen could not
-certify one from the other.
+the result was again zero of 47. The post hoc reachability check
+below shows that neither candidate could qualify as compatible within
+10 s for any of these cues under the original fits and either margin.
+The frozen primary is uninformative about candidate selection on
+this encounter.
 
 This extends [#1090's pairwise lag counts](../../theories/failed/distant-groups.md)
 to two observed candidates for the same cue. It differs from the depth
@@ -61,10 +65,59 @@ These are sensitivity checks within one encounter.
 On leg 2 the group D mark at 2832.3706 s was followed by C 4.2943 s
 later and A 7.5437 s later. Both fitted lower limits for C exceed
 8.41 s, so C is excluded. The respective upper limits for A are
-12.16 s and 19.66 s, so A remains unresolved even in the after-cue
-case closest to the planned result. Times are relative to 19 July at
+12.16 s and 19.66 s, so the observed geometry would require at least
+19.91 s at the 0.25 s margin. A remains unresolved at its 7.54 s
+lag in the after-cue case closest to the planned result. Times are relative to 19 July at
 00:00 UTC. The JSON replay lists all 94 after-cue candidate marks,
 the 88 earlier-mark candidates, every limit and the exclusion counts.
+
+## Post hoc reachability within 10 seconds
+
+For each of the 94 candidates after the cue, the required lag is the
+larger of the two fits' 97.5th-percentile path excesses plus the
+margin, holding the two recorder locations at their observed times.
+We also recalculate the requirement after putting the candidate-side
+recorder at the cue time plus 10 s. For any draw, changing the lag
+changes the candidate-to-recorder path by at most the distance the
+array travels. The reconstructed array is slower than sound, so the
+required lag can increase by less than the increase in elapsed
+time. Both the quantile and the larger-of-two rule preserve that
+bound. The compatibility inequality is therefore easiest to meet
+at the window endpoint.
+
+From the worktree root run the [reachability check](reachability.py)
+with the same inputs and NumPy version as the frozen scorer.
+
+    python -X utf8 -B experiments/coda-candidate-order/reachability.py
+
+| Leg | Cue → candidate | Marks | Min observed requirement (s), 0.25 / 0.50 | Min requirement at 10 s (s), 0.25 / 0.50 | Reachable within 10 s, 0.25 / 0.50 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | A → C | 1 | 79.89 / 80.14 | 79.895 / 80.145 | 0 / 0 |
+| 1 | A → D | 1 | 44.00 / 44.25 | 44.000 / 44.250 | 0 / 0 |
+| 1 | D → A | 1 | 20.21 / 20.46 | 20.221 / 20.471 | 0 / 0 |
+| 1 | D → C | 1 | 76.28 / 76.53 | 76.294 / 76.544 | 0 / 0 |
+| 2 | A → C | 9 | 80.14 / 80.39 | 80.142 / 80.392 | 0 / 0 |
+| 2 | A → D | 9 | 43.14 / 43.39 | 43.125 / 43.375 | 0 / 0 |
+| 2 | C → A | 4 | 17.75 / 18.00 | 17.740 / 17.990 | 0 / 0 |
+| 2 | C → D | 4 | 40.91 / 41.16 | 40.894 / 41.144 | 0 / 0 |
+| 2 | D → A | 7 | 19.81 / 20.06 | 19.807 / 20.057 | 0 / 0 |
+| 2 | D → C | 7 | 76.64 / 76.89 | 76.645 / 76.895 | 0 / 0 |
+| 4 | A → C | 5 | 80.49 / 80.74 | 80.483 / 80.733 | 0 / 0 |
+| 4 | A → D | 5 | 42.40 / 42.65 | 42.414 / 42.664 | 0 / 0 |
+| 4 | C → A | 2 | 15.23 / 15.48 | 15.227 / 15.477 | 0 / 0 |
+| 4 | C → D | 2 | 37.96 / 38.21 | 37.971 / 38.221 | 0 / 0 |
+| 4 | D → A | 8 | 18.52 / 18.77 | 18.527 / 18.777 | 0 / 0 |
+| 4 | D → C | 8 | 76.91 / 77.16 | 76.904 / 77.154 | 0 / 0 |
+| 5a | A → C | 5 | 80.81 / 81.06 | 80.805 / 81.055 | 0 / 0 |
+| 5a | A → D | 5 | 41.56 / 41.81 | 41.555 / 41.805 | 0 / 0 |
+| 5a | C → A | 2 | 10.02 / 10.27 | 10.005 / 10.255 | 0 / 0 |
+| 5a | C → D | 2 | 31.60 / 31.85 | 31.591 / 31.841 | 0 / 0 |
+| 5a | D → A | 3 | 16.51 / 16.76 | 16.505 / 16.755 | 0 / 0 |
+| 5a | D → C | 3 | 76.15 / 76.40 | 76.153 / 76.403 | 0 / 0 |
+
+The lowest endpoint requirements were 10.005 s and 10.255 s for
+A after C on leg 5a. The 94 marks are two per cue, so the screen
+had zero reachable candidates on all 47 cues at both margins.
 
 ## Reproduction
 
