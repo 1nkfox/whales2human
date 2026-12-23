@@ -25,3 +25,7 @@ Thirty deployments that played no part in finding it: 28 of ADEON, November 2017
 **What it can see** ([output](others-plant.txt)). If 1 stop in 100 is followed by a start, 78% of trials find it, with 2 in 100 all. Without any, 2% do.
 
 **We expect** that it shrinks and is not confirmed.
+
+## Outcome
+
+Scored once on 2026-12-23 ([output](others-test.txt)). Stop then start: **+0.4 for every 100 stops (-0.1 to +0.9), not confirmed**, and dropped. The control, start then stop: -0.8 (-1.4 to -0.2). Start with start +1.4 (+0.6 to +2.3) and stop with stop +1.0 (+0.3 to +1.8) stay within the limits. [The page](../../theories/failed/start-stop.md) shows why these small excesses are mostly one passing whale.
