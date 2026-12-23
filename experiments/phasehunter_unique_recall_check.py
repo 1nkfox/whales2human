@@ -49,6 +49,8 @@ def recount(name, spec):
                 usable[s].add(i)
 
     hit_by_event = {s: set() for s in event_time}
+    event_n = {s: {} for s in event_time}
+    event_k = {s: {} for s in event_time}
     hit_count = total_count = 0
     for w in rows:
         s = w["stem"]
@@ -68,14 +70,25 @@ def recount(name, spec):
             assert abs(t - event_time[s][ix]) <= .001
             if ix in usable[s]:
                 total_count += 1
+                event_n[s][ix] = event_n[s].get(ix, 0) + 1
                 if k in hit_indices:
                     hit_count += 1
                     hit_by_event[s].add(ix)
+                    event_k[s][ix] = event_k[s].get(ix, 0) + 1
     units = sum(map(len, usable.values()))
     hits = sum(len(usable[s] & hit_by_event[s]) for s in usable)
+    fractions = [event_k[s].get(i, 0) / event_n[s][i] for s in usable for i in usable[s]]
+    equal_mean = sum(fractions) / units
+    all_hit = sum(event_k[s].get(i, 0) == event_n[s][i] for s in usable for i in usable[s])
+    mixed = sum(0 < event_k[s].get(i, 0) < event_n[s][i] for s in usable for i in usable[s])
     return {"units": units, "event_hits": hits, "occurrences": total_count,
             "occurrence_hits": hit_count, "event_recall": hits / units,
             "occurrence_recall": hit_count / total_count,
+            "equal_start_mean_fraction_hit": equal_mean,
+            "all_occurrences_hit_starts": all_hit, "mixed_hit_miss_starts": mixed,
+            "all_occurrences_missed_starts": units - all_hit - mixed,
+            "reweighting_pp": 100 * (equal_mean - hit_count / total_count),
+            "any_hit_pp": 100 * (hits / units - equal_mean),
             "difference_pp": 100 * (hits / units - hit_count / total_count)}
 
 

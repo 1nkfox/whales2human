@@ -79,6 +79,8 @@ def score(rows: list[dict]) -> dict:
                           if all(i == j or abs(t - u) >= MIN_START_GAP_S
                                  for j, u in enumerate(ts))}
     hit_events: dict[str, set[int]] = defaultdict(set)
+    event_occurrences: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    event_occurrence_hits: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
     occ_total = occ_hit = 0
     per_stem: dict[str, dict[str, int]] = {
         stem: {"events": len(eligible[stem]), "excluded_close": len(cs[stem]) - len(eligible[stem]),
@@ -102,12 +104,22 @@ def score(rows: list[dict]) -> dict:
                 continue
             per_stem[stem]["occurrences"] += 1
             occ_total += 1
+            event_occurrences[stem][event_i] += 1
             if j in matched:
                 hit_events[stem].add(event_i)
+                event_occurrence_hits[stem][event_i] += 1
                 per_stem[stem]["occurrence_hit"] += 1
                 occ_hit += 1
     event_total = sum(len(x) for x in eligible.values())
     event_hit = sum(len(hit_events[s] & eligible[s]) for s in eligible)
+    event_fractions = [event_occurrence_hits[s][i] / event_occurrences[s][i]
+                       for s in eligible for i in eligible[s]]
+    equal_start_fraction = sum(event_fractions) / event_total if event_total else None
+    all_hit = sum(event_occurrence_hits[s][i] == event_occurrences[s][i]
+                  for s in eligible for i in eligible[s])
+    mixed = sum(0 < event_occurrence_hits[s][i] < event_occurrences[s][i]
+                for s in eligible for i in eligible[s])
+    all_miss = event_total - all_hit - mixed
     for stem in cs:
         per_stem[stem]["event_hit"] = len(hit_events[stem] & eligible[stem])
     omission = {}
@@ -130,10 +142,20 @@ def score(rows: list[dict]) -> dict:
         "unique_recall": event_hit / event_total if event_total else None,
         "unique_hit": event_hit,
         "occurrence_recall": occ_hit / occ_total if occ_total else None,
+        "equal_start_mean_fraction_hit": equal_start_fraction,
+        "all_occurrences_hit_starts": all_hit,
+        "mixed_hit_miss_starts": mixed,
+        "all_occurrences_missed_starts": all_miss,
         "occurrence_hit": occ_hit,
         "occurrences": occ_total,
         "recall_difference_pp": 100 * (event_hit / event_total - occ_hit / occ_total)
         if event_total and occ_total else None,
+        "decomposition_pp": {
+            "equal_start_fraction_minus_occurrence_recall": 100 * (equal_start_fraction - occ_hit / occ_total)
+            if event_total and occ_total else None,
+            "any_hit_minus_equal_start_fraction": 100 * (event_hit / event_total - equal_start_fraction)
+            if event_total and occ_total else None,
+        },
         "per_stem": per_stem,
         "omit_one_stem": omission,
         "missed_by_stem": {s: len(eligible[s] - hit_events[s]) for s in cs},
@@ -152,10 +174,11 @@ def self_test() -> None:
         {"win_id": "a_c000_r0", "stem": "a", "t0_s": 0.0,
          "truth_starts_s": [1.0], "pred_starts_s": [1.0]},
         {"win_id": "a_c000_r1", "stem": "a", "t0_s": 0.5,
-         "truth_starts_s": [0.5], "pred_starts_s": [0.5]},
+         "truth_starts_s": [0.5], "pred_starts_s": []},
     ]
     r = score(synthetic)
-    assert (r["unique_hit"], r["eligible_starts"], r["occurrence_hit"], r["occurrences"]) == (1, 1, 2, 2)
+    assert (r["unique_hit"], r["eligible_starts"], r["occurrence_hit"], r["occurrences"]) == (1, 1, 1, 2)
+    assert (r["equal_start_mean_fraction_hit"], r["mixed_hit_miss_starts"]) == (0.5, 1)
     # A single prediction cannot create two independent hits inside 90 ms.
     close = [
         {"win_id": "b_c000_r0", "stem": "b", "t0_s": 0.0,
