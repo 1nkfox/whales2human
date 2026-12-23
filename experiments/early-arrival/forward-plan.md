@@ -69,3 +69,16 @@ of independent animals. An A mark is never a statement of hearing.
   Mark whether any other-tag worksheet entry is within 10 ms of each such pulse.
   Record any frequency dependence or alternative label. Temporal support is
   not proof of two identities.
+
+## Additional pressure screen
+
+After the main comparisons we found zero #1927 flagged pressure spans within
+16 s of the 98,058 retrospective positions or the 115 earlier movement-screened
+shape origins. In the preceding, separate half-second study, 30 of 13,914 grid
+points had a listed fault within that conservative interval. A window touching a
+fault does not mean an affected sample was used. Check both the present .2 s and
+previous .5 s grid. Refuse every time t with a flagged fault touching [t−16,t],
+retain every eligible recording view otherwise and completely refit both columns.
+Also count actual sampled pressure hits at lags 1.5, 3.5, 11.5, .3 and 15.3 s.
+Only inspect the .3 and 15.3 pressure lags for the phase term of the .5 s model.
+The prior study's core frozen result remains historical. This is a sensitivity only.

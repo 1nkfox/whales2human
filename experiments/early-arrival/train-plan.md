@@ -70,3 +70,11 @@ mapped marks of a15.9 or a15.16. Keep both well-localized examples exploratory.
   omitted or saturated pulses as such. Never claim first-click identity from
   knowing later clicks. Prepare a blinded inspection queue locally with pilot and
   control windows but no audio copied into the repository.
+
+**Numerical note after the sweep.** The full worksheet median is
+1.1904500000000269 s. Rounding the shift to 1.19045 s puts pulse 5 of a15 row 16
+on the other side of a half-millisecond bin boundary. The full precision count
+is 9/9 and the rounded-clock one 8/9. Report the latter conservatively. For
+leave-one-out summation omit each term directly, instead of subtracting it
+from the total. Resolve log-score ties at 1e-12 in the specified order.
+Repeat all checks. This does not change the top-10% or count thresholds.

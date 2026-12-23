@@ -31,15 +31,17 @@ def score(pattern, ref, q, annotation_mask=None):
         total += a
         top = np.maximum(a, top)
     trim = total - top
-    sel = np.argmax(trim, axis=1)
+    sel = np.argmax(trim >= trim.max(axis=1)[:, None] - 1e-12, axis=1)
     final = trim[np.arange(len(sel)), sel]
     offset = OFFSETS[sel] + MOVES
     val = energy[frames + offset[0]]
     leave = np.zeros(len(MOVES), int)
     loo = []
-    for k in frames:
-        keep = total - energy[k + choices]
-        pos = MOVES + OFFSETS[keep.argmax(axis=1)]
+    for held, k in enumerate(frames):
+        # Skip the held value completely, including during floating summation.
+        keep = sum(energy[v + choices] for j, v in enumerate(frames) if j != held)
+        chosen = np.argmax(keep >= keep.max(axis=1)[:, None] - 1e-12, axis=1)
+        pos = MOVES + OFFSETS[chosen]
         rank = np.exp(-energy[k + pos])
         leave += rank <= 0.1 + 1e-12
         loo.append([int(pos[0]), float(rank[0])])

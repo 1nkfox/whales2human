@@ -57,6 +57,7 @@ def build(root):
         counts = prior.two_tags(str(run))
         assert counts == (64, 4), counts
         found = []
+        newrows = {}
         for a, b in [(stems[0], stems[2]), (stems[1], stems[3])]:
             A, B = [prior.marks(str(run / f"S04/{k}.xls")) for k in (a, b)]
             ds = [
@@ -79,6 +80,13 @@ def build(root):
                         np.mean([min(abs(yy - v)) < 0.012 for v in shifted]) for yy in y
                     )
                     peaks = np.sum([np.min(abs(t - v)) < 0.005 for v in shifted])
+                    if k == stems[0] and i in (8, 9, 16):
+                        newrows[i] = dict(
+                            clicks=len(m),
+                            peaks=int(peaks),
+                            max_list_fraction=float(coverage),
+                            lag=float(lag),
+                        )
                     if coverage < 0.6 and peaks >= 0.75 * len(m):
                         found.append(
                             dict(
@@ -123,6 +131,7 @@ def build(root):
         return dict(
             both=counts[0],
             prior=found,
+            source_lines=newrows,
             worksheet19=dict(
                 reviewed=len(clean),
                 accepted=sum(c in "yp" for c in accepted),
