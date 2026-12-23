@@ -1,4 +1,4 @@
-# [NEW] Within-coda octave-like recurrence versus a persistent boundary
+# [T-1958] Within-coda octave-like recurrence versus a persistent boundary
 
 2026-12-23 · @SeiOkami with OpenAI Codex · preregistered descriptive audit
 
@@ -14,7 +14,7 @@ Closest work: [T-897 / #897](../theories/failed/pulse-slip.md) tests whether an 
 
 Input is Assayag, Gero, Paradise & Diamant's S19A table at revision `aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93`, CSV SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Source credit and terms are recorded in [SOURCES.md](../SOURCES.md#s19a-retagged-deployment); the standalone dataset license is unclear, so cite and link only, publish no input rows or raw IPI values. A hash mismatch, missing required field, duplicate table row key, or unparsable `nClicks` is an implementation/input failure; stop without scoring.
 
-The row key is the one-based CSV data-row number. Read `Tag`, `Date`, `REC`, `nClicks`, and `IPI1`–`IPI40`. For each row, consider only slots `1` through `min(nClicks, 40)`; never use an IPI beyond `nClicks`. Parse finite decimal text exactly as written. A blank, unparsable value, nonpositive value, `65535`, or value outside inclusive 1–10 ms is invalid. Do not impute, round, skip across an invalid slot, or bridge a gap. A candidate window is exactly three consecutive eligible slots `i,i+1,i+2` in the row. Report excluded rows and windows by reason. No field outside the listed columns affects eligibility or score.
+The row key is the one-based CSV line number counting the header as row 1. Read `Tag`, `Date`, `REC`, `nClicks`, and `IPI1`–`IPI40`. For each row, consider only slots `1` through `min(nClicks, 40)`; never use an IPI beyond `nClicks`. Parse finite decimal text exactly as written. A blank, unparsable value, nonpositive value, `65535`, or value outside inclusive 1–10 ms is invalid. Do not impute, round, skip across an invalid slot, or bridge a gap. A candidate window is exactly three consecutive eligible slots `i,i+1,i+2` in the row. Report excluded rows and windows by reason. No field outside the listed columns affects eligibility or score.
 
 ## Fixed event definitions
 
@@ -46,3 +46,8 @@ Planned replay from the repository root after implementation (the external `D` d
 ## Dated implementation correction before the corrected score · 2026-12-23
 
 The first local scorer grouped the `Date` text literally. A structural review of its date output showed that the source writes some calendar dates in numeric and Hebrew-month forms, splitting one encounter date into multiple groups. That pass is provisional and is not the planned estimate. Before the corrected score, normalize each `Date` to the calendar key `YYYY-MM-DD`: accept the source's numeric month form and full/abbreviated English or Hebrew month names; reject an unrecognized or impossible date. All IPI rules, exclusions, units, group hierarchy and decision criteria above remain unchanged. This correction prevents views of one encounter from being treated as separate dates. The scorer and independent checker implement the normalization separately and must agree.
+
+
+## Dated documentation correction after source-row audit · 2026-12-23
+
+The scorer's `--details` row locator counts the CSV header as row 1, matching the source ledger convention. The plan originally called this a data-row number. Corrected that description only; the row IDs and all scores are unchanged. The documented title now uses confirmed track T-1958 and links to Draft PR #1958.
