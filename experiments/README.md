@@ -21254,6 +21254,19 @@ Excluding GAL gives 11 and 30 dates and errors .111250, .096365
 and .098735. The check verifies 7,300 draw records across both
 panels, which reuse the same samples on common dates.
 
+## T-1968 bandwise stereo ending profiles
+
+[#2000](https://github.com/DenisSergeevitch/whales2human/pull/2000) · [Plan](stereo-band-stability/plan.md) · [Finding](../theories/failed/stereo-band-stability.md)
+
+Uses the pinned 219 S07 WAVs and S19A retagged CSV listed in [SOURCES](../SOURCES.md#s07-wham-clips). Keep both outside the checkout. The result is exploratory and reuses the same sw061b day as #1968 and #914. It does not test an independent encounter.
+
+```sh
+python3 -I experiments/stereo-band-stability/run.py --s07 "$D/S07" --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/stereo-band-stability/check.py --s07 "$D/S07" --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect 219 S07 hashes verified, 115 codas measurable in both bands and 60 common targets across five existing clusters. The equal-cluster median absolute difference between low/high endpoint shifts is 0.7813 µs (23/60 within #914's 0.59 µs scale reference). Profile error versus the single-opening baseline is +20.3% in 4–12 kHz, +31.3% in 16–32 kHz, and +10.3% for nearest level. The checker independently verifies inputs and recomputes row-ledger aggregates. No audio or annotation rows are redistributed.
+
 ## Stereo delay and level
 
 [T-677 report](../theories/current/stereo-lead.md) · [Original plan](stereo-lead-plan.md)
