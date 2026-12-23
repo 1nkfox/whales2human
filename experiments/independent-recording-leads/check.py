@@ -3,6 +3,7 @@
 from collections import Counter
 from hashlib import sha256
 import json
+import re
 from lzma import open as xopen
 from pathlib import Path
 import sys
@@ -48,6 +49,13 @@ def main():
     for p in sorted({x['record_number'][:5] for x in first}):
         rows = [x for x in first if x['record_number'].startswith(p)]
         print(p, 'distinct notes', len({x['note'] for x in rows}), 'distinct cues', len({x['signal']['position'].get('cue') for x in rows}), 'cut-duration sum (s)', round(sum(float(x['signal']['cut_size']) for x in rows), 4), 'nonempty position time', sum(x['signal']['position'].get('time') is not None for x in rows), 'tag #7 exact substring',sum('tag #7' in x['note'].lower() for x in rows), 'Dominica name',sum(any('dominica' in loc.lower() for loc in x['location']['name']) for x in rows))
+    # Post-review audit: count catalog attributions and competing species,
+    # not verified callers. The two conversions are the same archive.
+    for version, target in [('2019', first), ('2018', older)]:
+        a = [x for x in target if x['record_number'].startswith('91003')]
+        b = [x for x in target if x['record_number'].startswith('91012')]
+        print(version, '91003 tagged-lone-clicker notes', sum('lone clicker - tagged whale' in x['note'].lower() for x in a), '/', len(a), 'two other whales heard', sum('two other whales heard' in x['note'].lower() for x in a), 'tutorial among these', sum(x['record_number']=='91003005' and 'two other whales heard' in x['note'].lower() for x in a))
+        print(version, '91012 melon-headed co-labels', sum(any(g.get('name', '').lower()=='peponocephala electra' for g in x['animal']['genus']) for x in b), '/', len(b), 'background/bckgnd notes', sum(bool(re.search(r'\b(?:background|bckgnd)\b', x['note'], re.I)) for x in b), 'explicit sp wh click-background pattern', sum(bool(re.search(r'\bsp\.?\s*wh\.?\s+clicks?\b[^.]{0,40}\b(?:background|bckgnd)\b', x['note'], re.I)) for x in b))
 
 
 if __name__ == '__main__':

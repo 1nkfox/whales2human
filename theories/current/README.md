@@ -434,6 +434,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-509 · Search pace and departure](shallow-search.md) | Verify arrivals and tag attachment on new pairs. Test once per surface visit against time shallow and both movement histories. |
 | [T-610 · Turns after shared search clicks](shared-search.md) | Determine whether callers switch within a train. With one caller per bout, the five-second forecast always lost on average to keeping direction. |
 
-| [T-1575 · Independent recording leads](independent-recording-leads.md) | No eligible new group. Seek Galápagos 2023 group-follow video and attributed audio/clock (38 multi-label snapshot-time groups across 12 dates); 1991 tapes 91003/91012 and sonar paths; or NOAA July 2014 paired tag days with sufficiently resolved independent movement. No behavioral outcome scored. |
+| [T-1575 · Independent recording leads](independent-recording-leads.md) | No eligible new group. First seek 1991 tape 91003 and paired sonar paths (76 unverified tagged-caller attributions; 91012 secondary); then Galápagos 2023 group-follow video and attributed audio/clock (38 multi-label snapshot-time groups across 12 dates); third NOAA July 2014 paired tag days with sufficiently resolved independent movement. No behavioral outcome scored. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

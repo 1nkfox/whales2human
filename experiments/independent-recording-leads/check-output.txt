@@ -16,3 +16,7 @@ tutorial date 1991-10-21
 post-screen counts for 2019:
 91003 distinct notes 4 distinct cues 4 cut-duration sum (s) 106.979 nonempty position time 0 tag #7 exact substring 76 Dominica name 76
 91012 distinct notes 12 distinct cues 10 cut-duration sum (s) 14.9298 nonempty position time 0 tag #7 exact substring 0 Dominica name 15
+2019 91003 tagged-lone-clicker notes 76 / 76 two other whales heard 4 tutorial among these 1
+2019 91012 melon-headed co-labels 13 / 15 background/bckgnd notes 10 explicit sp wh click-background pattern 8
+2018 91003 tagged-lone-clicker notes 76 / 76 two other whales heard 4 tutorial among these 1
+2018 91012 melon-headed co-labels 13 / 15 background/bckgnd notes 10 explicit sp wh click-background pattern 8
