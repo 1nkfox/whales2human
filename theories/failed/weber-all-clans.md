@@ -2,7 +2,7 @@
 
 **Verdict:** Retired for a Pacific-wide fixed-ms tolerance rule. On [S02](../../SOURCES.md#s02-pacific-codas) (402 `(date, clan, coda_type, nclicks)` groups, 10,581 calls of 5–10 clicks, 130 dates), [T-1427](../current/weber.md)'s practical recommendation — use a fixed-millisecond tolerance instead of a fixed percentage — replicates in **Regular (`REG`)** (`delta NLL = +0.06165 [+0.01999, +0.10729]`, median scatter `7.96 ms`), but **fails in the other six Pacific clans combined** (`delta NLL = +0.00201 [-0.09302, +0.10622]`, 3–3 clan split, median scatter `19.97 ms`).
 
-2026-12-22 · confirmatory (as-marked catalogue tolerance) · @lebedevilya · [Plan](../../experiments/weber-all-clans/plan.md) frozen in `0484b25b4` before scoring · [Score](../../experiments/weber-all-clans/score.py) · [Check](../../experiments/weber-all-clans/check.py)
+2026-12-22 · confirmatory (as-marked catalogue tolerance) · @lebedevilya · [#1843](https://github.com/DenisSergeevitch/whales2human/pull/1843) · [Plan](../../experiments/weber-all-clans/plan.md) frozen in `0484b25b4` before scoring · [Score](../../experiments/weber-all-clans/score.py) · [Check](../../experiments/weber-all-clans/check.py)
 
 ## Why this was tested
 
