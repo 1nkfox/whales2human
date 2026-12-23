@@ -20,6 +20,12 @@ Of the first calls 25% have 7 clicks, and of the later ones 11% have 7 or more. 
 
 **Trying to break it** (`later_attack.py`). Calls one click longer than the usual one left out, which [Sharma and colleagues (2024)](https://doi.org/10.1038/s41467-024-47221-8) had found at the start of sequences: +0.79, p = .001. Longer exchanges alone: +0.97. Marks close together taken as one or two clicks in other ways: +0.56 to +0.74, all p below .025. Encounters drawn wider or narrower: +0.62 to +1.09. Exchanges of fewer than 20 calls are the weakest, +0.44, p = .037. The long first calls are quick ones. In ten of the eleven with 6 clicks or more no gap is longer than 0.25 s, and usual clicks come at about 0.5 s, so they are no runs of usual clicks.
 
+## Does a call grow with the silence it ends? Not shown
+
+If the length of a call grew by degrees with the silence before it, the long opening would be the far end of a slope and no mark of its own. Then it must show inside exchanges too, first calls left out. We foretold that for both sets ([fourth plan](../../experiments/long-hello/plan-4.md) in [9c03fe0](https://github.com/boris-timofeenko/whales2human/commit/9c03fe08243cbefadbae339ac42312abeb2737d6)). **Neither passed.** For each doubling of the silence a call has +0.051 clicks more on the tags of 2014 to 2016 (−0.018 to +0.108, p = .016 with calls dealt anew but .097 by sign flips over dates, and both were asked for), and +0.016 on the boats of 2022 and 2023 (−0.079 to +0.077, p = .30 and .36). A tenth of a click would have been found in 98 and 90% of made-up sets.
+
+So a strong slope is out. On the tags, calls after 5 to 60 s of silence are 0.2 to 0.4 clicks longer than usual, which leaves room for a weak one. The opening stands out with one click. It goes with the start of the talk rather than with silence as such.
+
 ## Does it call others in? No sign of it
 
 If the long opening were an invitation, another whale should join sooner after it. We foretold that and tried it on the tags of 2014 to 2016 ([third plan](../../experiments/long-hello/plan-3.md) in [d423e36](https://github.com/boris-timofeenko/whales2human/commit/d423e3653987c2163520cf68e7d62599d5009750), before the score). **It failed.** After a first call of 7 clicks or more another whale joins in 1.47 times the time that it takes after a shorter one, where chance gives 0.48 to 2.12 (one-sided p for sooner = .85, sooner on 3 of 8 dates).
