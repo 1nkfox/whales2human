@@ -302,7 +302,7 @@ def print_locators(all_pairs, kept):
     print("date\tREC\tnew CSV lines\tprevious CSV lines\tlag_ms\thistory\tkept_3ms")
     for opp in sorted((o for o in all_pairs if static(o, regular)),
                       key=lambda o: (date(o), o["a"]["REC"], onset(o["a"]))):
-        history = {0: "joint-transition", 1: "one-change", 2: "persistent"}[changes(opp, regular)]
+        history = {0: "persistent", 1: "one-change", 2: "joint-transition"}[changes(opp, regular)]
         lag_ms = 1000 * abs(onset(opp["a"]) - onset(opp["b"]))
         print("%s\t%s\t%d/%d\t%d/%d\t%.3f\t%s\t%s" % (
             date(opp), opp["a"]["REC"], opp["a"]["_line"], opp["b"]["_line"],
