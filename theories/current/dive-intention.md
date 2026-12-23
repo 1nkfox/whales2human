@@ -64,6 +64,8 @@ before the opening and tested slower travel during the ongoing rise or descent.
 Opening speed increased forecast error on both reused date panels. Compare the
 next rule with the recipient's speed and the sender's own motion on synchronized tags.
 
+The [search pace audit](pace-before-tilt.md) found 25 decisions with late movement inputs on revised clocks. At the first eligible warning before detectable tilt, only one date supplied departures, one after each pace.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
