@@ -6808,12 +6808,13 @@ tested pauses on overlapping events.
 [Calves as social hubs. Dynamics of the social network within sperm whale units](https://doi.org/10.1098/rspb.2013.1113),
 Proceedings of the Royal Society B 280, 20131113.
 [Unit F account and Fig. 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3774244/).
-Historical composition, ages and sex in [T-605](theories/failed/variety-sex.md).
-Publisher terms. No figure or table reproduced. ID follows
-[#196](https://github.com/DenisSergeevitch/whales2human/pull/196).
 
 [T-535](theories/failed/sex-turn.md) used §3a and the discussion
 to check historical membership, Scar’s age and Thumb’s sex.
+
+Historical composition, ages and sex in [T-605](theories/failed/variety-sex.md).
+Publisher terms. No figure or table reproduced. ID follows
+[#196](https://github.com/DenisSergeevitch/whales2human/pull/196).
 
 ## S535L Clip links
 
