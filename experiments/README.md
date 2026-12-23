@@ -2,6 +2,18 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-2441 · May 2018 transfer of within-coda tempo slope contagion
+
+[Result](../theories/failed/coda-contour-may-transfer.md) · [Frozen plan](coda-contour-may-transfer/plan.md) · [Scorer](coda-contour-may-transfer/score.py) · [Independent checker](coda-contour-may-transfer/check.py). Place `S19A.csv`, `DominicaCodas.csv`, and the 27 launch May 2018 [S04](../SOURCES.md#s04-may-recordings) `.xls` workbooks under `$D/S04`. Both programs verify all 29 SHA-256 digests before scoring. Requires `xlrd==2.0.2` (scorer also uses `numpy` and `pandas`; checker uses stdlib + `xlrd` only).
+
+```sh
+python3 -I experiments/coda-contour-may-transfer/score.py --self-test
+python3 -I experiments/coda-contour-may-transfer/score.py --data-dir "$D" --json-out "$D/t2441.json"
+python3 -I experiments/coda-contour-may-transfer/check.py --data-dir "$D" --compare-json "$D/t2441.json"
+```
+
+Expect `VERDICT: TRANSFER_FAILED`, frozen `S19A` `beta_A = +0.079031` (`n = 409`), May 2018 `n = 85` triples (2 dates), equal-date MSE `0.097821 -> 0.105351` (`ΔMSE = −0.007530`, `−7.70%`; pooled `−6.50%`), same click count `−44.43%`, and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 

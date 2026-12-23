@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-24 in [#2441](https://github.com/DenisSergeevitch/whales2human/pull/2441). No discovery changed and the progress bar is unchanged. [T-2441](theories/failed/coda-contour-may-transfer.md) evaluated the frozen 2014–2016 `S19A` within-coda slope ridge model from [#2434](https://github.com/DenisSergeevitch/whales2human/pull/2434) unchanged on 85 strictly causal triples across the 27 launch May 2018 `S04` workbooks (plan `d2c4674c1`). Forecast MSE worsened on both dates and all three tags (equal-date `ΔMSE = −0.007530`, −7.70%; pooled −6.50%; same click count −44.43%), verified to `< 1e-9` by an independent stdlib + `xlrd` checker.*
+
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
 
 *Reviewed 2026-12-23 in [#1900](https://github.com/DenisSergeevitch/whales2human/pull/1900). No discovery changed and the progress bar is unchanged. [The turn of sleeping sperm whales](theories/failed/sleep-spin.md): no common side shown, exploratory. No call between whales involved.*
