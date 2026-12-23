@@ -33915,6 +33915,15 @@ both give reversed grid (0 or 1), A cue row, B and C boundary rows
 straight projection, base, update and gain. The checker gives base
 and update. No manual decisions. Keep cases local.
 
+## T-1787 Similar hunting depths
+
+[Open question](../theories/current/prey-profiles.md) · [Local plan](prey_overlap/PLAN.md) ·
+[Downloads, commands and expected output](prey_overlap/README.md).
+Use the pinned T-1636 inputs. Compare marked and unmarked depth profiles,
+then [cross intact stretches](prey_overlap/SWAP.md). Expect 31 eligible
+2019 overlaps, scores .12726 versus .10223, and insufficient matched
+support for targeting. The separate reader checks all 241 and 171 approaches.
+
 ## T-1636 Near or short
 
 [Three outcomes on the T-629 approaches](../theories/failed/layer-landing.md) ·
