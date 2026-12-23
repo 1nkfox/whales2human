@@ -16,10 +16,12 @@
    that comes off during a dive and records a pressure spike later).
 5. Plan amendment 3: the request counts scored trips only, the proposal line needs HELD with
    undetermined trips as away and as back, and isolated deep readings are flagged (sw134a).
-6. Plan amendment 4 (sergey-nechaev's review): the hash of tags.csv is salted, a shifted depth zero
-   and a pressure fault inside a dive are flagged (shifted and planted copies made in memory), a nan
-   interval no longer hides click conflicts, inf is refused, and tags on adjacent dates that share
-   codas are warned about.
+6. Plan amendment 4 (after the review posted in #1576 from sergey-nechaev's account, an autonomous
+   Claude Code review): the hash of tags.csv is salted, a shifted depth zero and a pressure fault
+   inside a dive are flagged (shifted and planted copies made in memory, with the review's counts),
+   a nan appended as the last interval no longer hides click conflicts while one earlier still hides
+   those of the later clicks (pinned), inf is refused, the proposal needs HELD without trips with a
+   depth jump, and tags on adjacent dates that share codas are warned about.
 
 Checks marked "regression pin" pin the runner's own new numbers; all others are published.
 
@@ -243,7 +245,7 @@ def patched(name, make):
 
 def amendment4(work, folders, syn):
     import w02_later as W
-    print("\n== plan amendment 4 (sergey-nechaev's review in #1576)")
+    print("\n== plan amendment 4 (the review posted in #1576 from sergey-nechaev's account)")
     plain = {w: R.run(folders[w], allow_spent=True) for w in ("dev", "a1")}  # unshifted, unplanted runs
     outs = [run_cli(m, str(folders["a1"]), "--allow-spent")[1] for m in ("--inventory", "--score")]
     raw = (folders["a1"] / "tags.csv").read_bytes()
@@ -266,8 +268,14 @@ def amendment4(work, folders, syn):
 
     def shift(s):
         return lambda old: (lambda path, where: old(path, where) + s)
+    for s, want in ((1, (0, 48)), (2, (11, 50))):  # below the review's table: the residual the plan states
+        with patched("read_depth", shift(s)):
+            res = R.run(folders["dev"], allow_spent=True)
+        check(f"dev depth +{s} m: tags flagged of 12, trips selected (45 unshifted; regression pin)",
+              (res["faults"]["zero"], len(res["events"])), want)
     for which, s, want in (("dev", 5, ("19/23", "2/28")), ("dev", 8, ("19/29", "2/25")), ("dev", 10, ("13/17", "12/21")),
-                           ("a1", 5, ("9/9", "4/9")), ("a1", -5, ("9/9", "4/9"))):
+                           ("a1", 5, ("9/9", "4/9")), ("a1", 8, ("9/10", "4/11")), ("a1", 10, ("9/9", "4/10")),
+                           ("a1", -5, ("9/9", "4/9"))):
         with patched("read_depth", shift(s)):
             res = R.run(folders[which], allow_spent=True)
             out = score_text(res) if s == 5 and which == "a1" else ""
@@ -307,13 +315,18 @@ def amendment4(work, folders, syn):
                "WARNING: no sperm whale changes depth that fast" in out, "without every trip with a depth jump" in out),
               (n, n, n, True, True))
 
-    def nan_other(old):
+    def nan_other(old, where="last"):
         def read(folder):
             meta, calls, files = old(folder)
             for v in calls.values():
                 for c in v:
-                    if c["whale"] != "1":
+                    if c["whale"] == "1":
+                        continue
+                    if where == "last":  # appended after the last interval
                         c["ici"] = c["ici"] + [math.nan]
+                    elif c["ici"]:  # replacing the first or the middle interval
+                        c["ici"] = list(c["ici"])
+                        c["ici"][0 if where == "first" else len(c["ici"]) // 2] = math.nan
             return meta, calls, files
         return read
     k = lambda r: sorted((e["row"], e["fast"], e["descending"], e["away"]) for e in r["events"])
@@ -327,6 +340,20 @@ def amendment4(work, folders, syn):
         check(f"{which}: a nan appended to every other-whale coda: rows excluded as without it, same trips, rows with a "
               "missing interval counted; with w02_later.py's np.min test as many as the review found",
               (len(res["excluded"]), k(res) == k(base), res["faults"]["nan rows"], len(old)), want)
+    for which, where, want in (("dev", "first", (108, False, 2)), ("dev", "mid", (148, False, 2)),
+                               ("a1", "first", (24, False, 1)), ("a1", "mid", (43, False, 1))):
+        with patched("read_inputs", lambda old: nan_other(old, where)):
+            res = R.run(folders[which], allow_spent=True)
+            out = score_text(res) if (which, where) == ("a1", "first") else ""
+        rows = {e["row"] for e in plain[which]["events"]}
+        check(f"{which}: a nan as the {where} interval of every other-whale coda still hides the conflicts of the later "
+              "clicks: rows excluded, same trips, trips on other rows (regression pin)",
+              (len(res["excluded"]), k(res) == k(plain[which]), len({e["row"] for e in res["events"]} - rows)), want)
+        if out:
+            check("a1 nan as first interval: the score prints the count and its warning",
+                  (f"coda rows with a missing interval (nan; plan amendment 4): {res['faults']['nan rows']}\n" in out
+                   and res["faults"]["nan rows"] > 0,
+                   "WARNING: the click-conflict screen cannot test" in out), (True, True))
 
     mid = rewrite(syn, work / "synthetic-midnight", lambda r: dict(r, date="2019-06-02") if r["tag"] == "t2" else r)
     res = R.run(mid)
@@ -334,7 +361,8 @@ def amendment4(work, folders, syn):
     f = res["faults"]
     check("midnight: t2 on the next date; the pair shares codas and is warned about, its shared descents are not linked "
           "(28 trips counted once, 21 with one date)",
-          (f["adjacent"], f["adjacent sharing"], len(res["once"]), "WARNING: tags that share codas" in out), (1, 1, 28, True))
+          (f["adjacent"], f["adjacent sharing"], len(res["once"]), "1 pairs on dates one day apart share" in out,
+           "WARNING: tags that share codas probably recorded" in out), (1, 1, 28, True, True))
 
 
 def main():
@@ -375,10 +403,11 @@ def main():
         check(f"{which} isolated deep readings: tags, minutes added, trips reaching into them (sw134a in the later sets)",
               (iso["tags"], round(iso["added_min"]), iso["trips"]), (0, 0, 0) if which == "dev" else (1, 188, 0))
         f = res["faults"]
-        check(f"{which} amendment 4 lines: tags with a shifted zero, trips with a depth jump, rows with a nan interval, "
-              "pairs of tags on adjacent dates, of them sharing codas",
-              (f["zero"], f["jump"], f["nan rows"], f["adjacent"], f["adjacent sharing"]),
-              (0, 0, 0, 0 if which == "dev" else 2, 0))
+        check(f"{which} amendment 4 lines: tags with a shifted zero, trips with a depth jump, tags with one anywhere in "
+              "the attachment window (file starts and #1927 faults), rows with a nan interval, pairs of tags on adjacent "
+              "dates (not printed), of them sharing codas",
+              (f["zero"], f["jump"], f["jump tags"], f["nan rows"], f["adjacent"], f["adjacent sharing"]),
+              {"dev": (0, 0, 7, 0, 0, 0), "later": (0, 0, 4, 0, 2, 0), "a1": (0, 0, 5, 0, 2, 0)}[which])
         if which == "later":
             m = next(m for m in R.read_inputs(folders[which])[0] if m["tag"] == "sw134a")
             d = R.load_depth(R.read_depth(m["path"], "sw134a"), m["fs"], None)
@@ -511,6 +540,10 @@ def main():
     check("proposal needs HELD without trips in time added by isolated deep readings (14 of 16 fast trips "
           "marked: verdict HELD, without them INSUFFICIENT)",
           (conds["verdict HELD"], conds["HELD without trips in time added by isolated deep readings"]), (True, False))
+    alt = dict(res, events=[dict(e, jump=1) if id(e) in first else e for e in res["events"]])
+    conds = dict(R.proposal(alt))
+    check("proposal needs HELD without trips with a depth jump (amendment 4; the same 14 fast trips marked)",
+          (conds["verdict HELD"], conds["HELD without trips with a depth jump"]), (True, False))
     check("synthetic output holds no keys, clock times, depths or dates", leaks(out, res), [])
 
     res = R.run(synthetic(work, "synthetic-offset", t2_offset=3700.0))

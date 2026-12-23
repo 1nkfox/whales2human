@@ -26,7 +26,7 @@
 
 **Time.** Conversion with your own scripts: probably an hour or two. Each run takes seconds to minutes (about 10 s for 12 tags on a 2019 laptop; the coda comparison between tags of one day grows with the square of their coda counts).
 
-**What we see.** Only the printout: the number of tags, dates and coda rows; for each date, in date order with its year (D1, D2, ...), the trips and how many were fast, slower, away and correctly forecast (on a date with one trip, that is the trip's own result); the totals, the verdicts, the minutes that isolated deep readings add to attachment windows (a total), the number of tags whose depth zero looks shifted, of trips with an impossible depth jump in their window, of coda rows with a missing interval and of tag pairs on adjacent dates that share codas, and SHA-256 hashes of the inputs, the runner and the trip table. The hash of `tags.csv` is salted with a hash of all inputs, so a short file cannot be guessed from it. No times, depths, tag names, coda keys, positions or identities. If you have few deployments in a year, the date order may let a reader guess which day is which. The script writes no file, and its error messages name the input file and line, never its path. You can check that by reading it (about 780 lines) or with `self_test.py`.
+**What we see.** Only the printout: the number of tags, dates and coda rows; for each date, in date order with its year (D1, D2, ...), the trips and how many were fast, slower, away and correctly forecast (on a date with one trip, that is the trip's own result); the totals, the verdicts, the minutes that isolated deep readings add to attachment windows (a total), the number of tags whose depth zero looks shifted, of trips with an impossible depth jump in their window (and of tags with one anywhere in their record), of coda rows with a missing interval and of tag pairs on adjacent dates that share codas, and SHA-256 hashes of the inputs, the runner and the trip table. The hash of `tags.csv` is salted with a hash of all inputs, so a short file cannot be guessed from it. No times, depths, tag names, coda keys, positions or identities. If you have few deployments in a year, the date order may let a reader guess which day is which. The script writes no file, and its error messages name the input file and line, never its path. You can check that by reading it (about 790 lines) or with `self_test.py`.
 
 ### Input schema (one folder)
 
@@ -35,7 +35,7 @@
 | Column | Meaning |
 | --- | --- |
 | `tag` | Any key you like (never printed) |
-| `date` | Local calendar date of tag-on, `YYYY-MM-DD` (only the year is printed). This date is what the script checks against the spent dates. Tags that were recording at the same time take one date, the earliest tag-on date among them (for example a whale tagged in the evening and another the next morning): the script looks for doubled codas and shared descents only between tags of one date |
+| `date` | Local calendar date of tag-on, `YYYY-MM-DD` (only the year is printed). This date is what the script checks against the spent dates. Tags whose records overlap, directly or through other tags, form a chain, and every tag in a chain takes the earliest tag-on date in the chain (for example a whale tagged in the evening and another the next morning): the script looks for doubled codas and shared descents only between tags of one date. Leave out every chain that contains a tag whose own tag-on date is one of the spent dates; the script cannot check this |
 | `depth_file` | Path of the tag's depth file, relative to the folder |
 | `fs_hz` | Depth sample rate |
 | `t0_s` | Tag-clock time of the first depth sample (default 0) |
@@ -52,7 +52,7 @@ Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, posit
 | `coda_id` | Any unique key (never printed) |
 | `wearer` | `1` if the tag wearer made it, `0` if another whale did, blank if unknown |
 | `start_s` | First click, tag clock, seconds |
-| `ici_s` | The inter-click intervals in seconds, separated by spaces; `nan` for an interval you could not measure |
+| `ici_s` | The inter-click intervals in seconds, separated by spaces; `nan` for an interval you could not measure. The script then cannot screen the clicks after it for conflicts with other rows, since their times are unknown, and it warns. On the public sets, a `nan` appended as the last interval of every other-whale coda leaves the 192 and 56 excluded rows as they are; as the first interval it leaves 108 and 24 |
 | `n_clicks` | Optional; defaults to the number of intervals plus one (`5` and `5.0` both work) |
 
 ### Converting common formats
@@ -64,19 +64,21 @@ Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, posit
 
 ## For the maintainer
 
-**What is frozen.** The rule and the verdict are the ones #876 tested ([`w02-later-plan.md`](../w02-later-plan.md), implemented by [`w02_later.py`](../w02_later.py) at the #876 merge), on all trips. The runner copies its selection and scoring code. Beside the verdict it prints the count with each descent shared by two tagged whales counted once, which #876's second review asked to see, using the 120 s link of #876's post hoc review script, and how many trips are on tags lacking a common clock with another tag of their date that has trips. The [plan](plan.md) also fixes the order of a run: an outcome-blind inventory as often as needed, posted publicly, then a single score run on the same input hashes. Its amendment 2 lists every change made after two internal reviews (separate Claude sessions for the same owner, not public), before any holder data, and every difference between the plan text and the code. Amendment 3 makes the two changes asked for in the maintainer's review of #1576, also before any holder data.
+**What is frozen.** The rule and the verdict are the ones #876 tested ([`w02-later-plan.md`](../w02-later-plan.md), implemented by [`w02_later.py`](../w02_later.py) at the #876 merge), on all trips. The runner copies its selection and scoring code. Beside the verdict it prints the count with each descent shared by two tagged whales counted once, which #876's second review asked to see, using the 120 s link of #876's post hoc review script, and how many trips are on tags lacking a common clock with another tag of their date that has trips. The [plan](plan.md) also fixes the order of a run: an outcome-blind inventory as often as needed, posted publicly, then a single score run on the same input hashes. Its amendment 2 lists every change made after two internal reviews (separate Claude sessions for the same owner, not public), before any holder data, and every difference between the plan text and the code. Amendment 3 makes the two changes asked for in the maintainer's review of #1576, also before any holder data. Amendment 4 answers the review posted in #1576 from sergey-nechaev's account (an autonomous Claude Code review), before any holder data: selection and scoring are unchanged on every input without a missing or infinite interval; an infinite interval is refused, `date` is clarified for tags recording at the same time, and the proposal gains one condition (below).
 
-**Self-test.** `self_test.py` converts #876's public inputs and runs the runner on them. It reproduces every published count: development 19/20 against 2/25, sound 42/45, movement 43/45, within-tag expectation 26.24, and 44 of 45 manifest rows (1550 for 1553); later dates 14 trips, 9/9 against 2/5, p 0.02747, HELD; with sw103a 18 trips, 9/9 against 4/9, 14/18, movement 16/18, p 0.01471, WEAKENED. It also reproduces #876's readouts: Clopper–Pearson 52.4–93.6 %, always "away" 13/18, the 6 disagreements, without 1 April FAILED, the two shared 1 April descents, one trip per shared descent (16 trips, p 0.0288), and the 30-minute sensitivity on step 1 (14 trips, HELD). The runner's trips are identical to `w02_later.py`'s, trip by trip. Without `--allow-spent` it refuses these dates. It also flags sw134a's pressure spike (below) and checks the request and the proposal conditions on synthetic data, and the warnings of amendment 4 on shifted, planted and synthetic copies made in memory, with the review's counts. 118 checks, all pass; those marked "regression pin" pin the runner's own new numbers.
+**Self-test.** `self_test.py` converts #876's public inputs and runs the runner on them. It reproduces every published count: development 19/20 against 2/25, sound 42/45, movement 43/45, within-tag expectation 26.24, and 44 of 45 manifest rows (1550 for 1553); later dates 14 trips, 9/9 against 2/5, p 0.02747, HELD; with sw103a 18 trips, 9/9 against 4/9, 14/18, movement 16/18, p 0.01471, WEAKENED. It also reproduces #876's readouts: Clopper–Pearson 52.4–93.6 %, always "away" 13/18, the 6 disagreements, without 1 April FAILED, the two shared 1 April descents, one trip per shared descent (16 trips, p 0.0288), and the 30-minute sensitivity on step 1 (14 trips, HELD). The runner's trips are identical to `w02_later.py`'s, trip by trip. Without `--allow-spent` it refuses these dates. It also flags sw134a's pressure spike (below) and checks the request and the proposal conditions on synthetic data, and the warnings of amendment 4 on shifted, planted and synthetic copies made in memory, with the review's counts. 128 checks, all pass; those marked "regression pin" pin the runner's own new numbers.
 
 **A latent issue in the merged code.** `w02_later.py` counts a missing depth sample as deeper than 10 m, so a surfacing inside a gap would be scored as a 20-minute stay. None of the 22 public depth files has a missing sample, so this never acted on #876's numbers. The runner treats such a trip as undetermined (plan, amendment 2); `w02_later.py` is not edited here.
 
+**A second latent issue.** `conflicts()` in `w02_later.py` takes `np.min` over the distances between two rows' clicks. With a `nan` interval that minimum is `nan`, so every conflict of the pair is missed. None of the intervals it reads from the public files is missing, so this never acted either. The runner compares the clicks with known times and warns about rows with a missing interval (plan, amendment 4).
+
 **Pressure spikes.** The attachment window ends 60 s after the last reading deeper than 10 m, so a pressure spike after the tag came off extends it: sw134a's bursts at an impossible 2,145 m move its end from 13,875 s to 25,155 s ([dive.md](../../discoveries/dive.md)). If a tag came off during a dive and a spike came later, the floating tag would sit inside the window and its trip would score as an early return, a correct forecast after a slower opening. The frozen rule is kept. Both runs flag isolated deep readings (deeper than 10 m for under 60 s, 20 minutes or more after the previous such reading), and print the minutes they add and how many trips reach into that time; the score then prints the verdict without those trips (plan, amendment 3). On the public sets this flags sw134a only, with no trip affected. A holder who sees the warning can give `release_s` from the tag's records.
 
-**Depth faults, missing intervals and tags across midnight.** After sergey-nechaev's review in #1576, plan amendment 4 adds four outcome-blind lines to both runs, each with a warning when it is not 0: tags whose shallowest 1 % of depth readings lies more than 3 m from 0 m (a shifted zero; +10 m reverses the development result), trips with a change of smoothed depth faster than 10 m/s in their window (a pressure fault inside a dive; 5 s of false shallow readings score a trip as an early return), coda rows with a `nan` interval (the click-conflict screen now compares the clicks with known times instead of missing every conflict of such a row), and pairs of tags on adjacent dates that share codas (they were probably recording at the same time, but only tags of one date are compared). The score also prints the frozen rule without trips with a depth jump. On the public sets every line reads 0, apart from 2 adjacent-date pairs that share no codas, and no count changes. The hash of `tags.csv` is salted like the trip table.
+**Depth faults, missing intervals and tags across midnight.** After the review, plan amendment 4 adds four outcome-blind lines to both runs, each with a warning when it is not 0. (1) Tags whose shallowest 1 % of depth readings lies more than 1 m above or 3 m below 0 m: a shifted zero; +10 m reverses the development result, and upward shifts under about 1 m pass unflagged. (2) Trips with a change of smoothed depth faster than 10 m/s over about 1 s in their window: a pressure fault inside a dive, since 5 s of false shallow readings score a trip as an early return. The line also counts tags with such a change anywhere in their record, for information (public sets: 7, 4 and 5 tags, all at file starts or #1927 faults). The score prints the frozen rule without those trips, and a proposal needs HELD without them. Do not edit depth inside trip windows; any repair goes in before the inventory, by a rule stated in advance and applied to the whole record, and the inventory is posted again. (3) Coda rows with a `nan` interval: the click-conflict screen now compares the clicks with known times, but cannot screen the clicks after the gap. (4) Pairs of tags on dates one day apart that share codas: they probably recorded at the same time, but only tags of one date are compared; the number of pairs tested is not printed. On the public sets every count is 0 apart from the informative tag count, and no published count changes. The hash of `tags.csv` is salted like the trip table.
 
 **How a result would be recorded.** We would put the holder's printouts, unedited, into a new PR under `experiments/w02-steward/`, with a LOG row, a DISCOVERY_REVIEWS entry and a "held test on new tags" section in [dive.md](../../discoveries/dive.md). The runner hash in the printout must equal the committed file's, and the score printout must show the same input hashes as the inventory posted before it. We would propose moving CALLER from *found* to *held* only if all of these hold:
 
-- the verdict is HELD, and stays HELD with undetermined trips set to away and to back, and without trips in time added by isolated deep readings;
+- the verdict is HELD, and stays HELD with undetermined trips set to away and to back, without trips in time added by isolated deep readings, and without trips with a depth jump;
 - the count with shared descents counted once is HELD too;
 - the plan's request is met, counting scored trips only;
 - the inventory was posted before the score run;
@@ -110,18 +112,18 @@ Set `D` to a folder that holds `S01/sperm-whale-dialogues.csv`, `S01/retag.csv` 
 (cd "$D" && shasum -a 256 -c -) < experiments/w02-later.sha256
 python3 -I experiments/w02-steward/power.py                     # design calculation 1
 python3 -I experiments/w02-steward/self_test.py --dialogues "$D/S01/sperm-whale-dialogues.csv" \
-    --retag "$D/S01/retag.csv" --tags "$D/S06" --work "$W"      # ends with ALL PASS (118 checks)
+    --retag "$D/S01/retag.csv" --tags "$D/S06" --work "$W"      # ends with ALL PASS (128 checks)
 python3 -I experiments/w02-steward/power_dates.py "$W"          # design calculation 2, version 2
 python3 -I experiments/w02-steward/w02_steward.py --score "$W/a1" --allow-spent
 ```
 
-Tested with Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3; the self-test also passes with Python 3.9.19, NumPy 1.26.4 and SciPy 1.13.1, with the same printout apart from the version line. The self-test takes about 270 s, `power.py` 15 s and `power_dates.py` 55 s. The last command prints the example block below, marked as a replay on spent dates.
+Tested with Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3; the self-test also passes with Python 3.9.19, NumPy 1.26.4 and SciPy 1.13.1, with the same printout apart from the version line. The self-test takes about 320 s, `power.py` 15 s and `power_dates.py` 55 s. The last command prints the example block below, marked as a replay on spent dates.
 
 <details><summary>Example printout (public later dates with sw103a, a replay)</summary>
 
 ```text
 W02 holder run · SCORE (run once) · rule experiments/w02_later.py at the #876 merge (26405685)
-runner sha256 6131a73f8b07998c7626c4eeec493df8d25048ba0684724958bff99740a39e6c · Python 3.10.4, NumPy 2.2.6, SciPy 1.15.3
+runner sha256 775f6bfd72236c72b1923eb8317ba27f39674524ba57ce5bc783f4da66eaf2ec · Python 3.10.4, NumPy 2.2.6, SciPy 1.15.3
 inputs: 10 tags on 7 dates; years 2015, 2016
   tags.csv  417647896fdd712c34b8fd4ddd55bf377c4ebf4ca58a68878c33ba2b5ef348c0 (salted with a hash of all inputs; plan amendment 4)
   codas.csv 0370e0b35347a5458f68723dd3de4b77b19472870be88dc669d982f484aa6ecf
@@ -138,16 +140,16 @@ inputs: 10 tags on 7 dates; years 2015, 2016
   inputs digest 119c70ae37eb04a201c656e029337a6e5f0b45c9b758d34c4b03b35d98c7c622
 SPENT DATES: 10 tag(s) are on already-scored dates. This is a replay, NOT a held test.
 codas: 308 wearer rows, 636 other or unattributed rows; 56 rows excluded by the duplicate and click-conflict screens
-coda rows with a missing interval (nan; plan amendment 4): 0; the click-conflict screen compares only clicks with known times
+coda rows with a missing interval (nan; plan amendment 4): 0
 selection: eligible call excluded (duplicate or conflict) 2
 clock offsets: 3 same-date tag pairs; 2 aligned by shared codas, 0 by holder offsets only; holder offsets disagree with the coda estimate (> 2 s, coda estimate used) on 0; same-date pairs of tags with trips and no common clock 1
   WARNING: 4 trips are on tags lacking a common clock with another tag of their date that has trips, so shared descents there cannot be found. The plan asks for clock_offset_s on every such tag.
 missing depth: 0 of 18 trips have a missing sample in their 1,205 s window; 0 have no descent speed (scored not descending)
 isolated deep readings (deeper than 10 m for under 60 s, 20 min or more after the previous such reading; plan amendment 3): they end the attachment window on 1 tag(s), adding 188 min in total; 0 trips have a 1,205 s window that reaches into the added time
   WARNING: such readings are usually pressure spikes after the tag came off. The frozen rule keeps the window they set. Check these tags' records and give release_s where the tag came off before them.
-depth zero (plan amendment 4): 0 of 10 tags have their shallowest 1% of depth readings more than 3 m from 0 m
-depth jumps (plan amendment 4): 0 of 18 trips have a change of smoothed depth faster than 10 m/s over 1 s in their 1,205 s window
-tags on adjacent dates (plan amendment 4): 2 pairs; 0 share 5 or more codas at one clock offset (the duplicate screen's test)
+depth zero (plan amendment 4): 0 of 10 tags have their shallowest 1% of depth readings more than 1 m above or 3 m below 0 m
+depth jumps (plan amendment 4): 0 of 18 trips have a change of smoothed depth faster than 10 m/s over about 1 s in their 1,205 s window; 5 of 10 tags have one anywhere in their attachment window (informative)
+tags on adjacent dates (plan amendment 4): 0 pairs on dates one day apart share 5 or more codas at one clock offset (the duplicate screen's test)
 
 per date: trips · fast away/fast · slower away/slower · sound correct · movement correct
   D1 (2015): 7 · 5/5 · 0/2 · 7 · 6
@@ -163,7 +165,7 @@ VERDICT: WEAKENED
 plan request (20 trips with shared descents counted once, on 3 or more dates; scored trips only): 16 trips on 6 dates, NOT met (below the planned size)
   (spent dates: a replay, not a held test)
 undetermined (missing depth in the window, no surfacing seen; excluded): 0 of 0 trips with a gap in their window
-proposal conditions shown here (plan amendment 3): fresh dates no; verdict HELD no; HELD with undetermined trips as away and as back no; HELD without trips in time added by isolated deep readings no; shared descents counted once HELD no; request met no; not all met: no proposal to move CALLER to held
+proposal conditions shown here (plan amendments 3 and 4): fresh dates no; verdict HELD no; HELD with undetermined trips as away and as back no; HELD without trips in time added by isolated deep readings no; HELD without trips with a depth jump no; shared descents counted once HELD no; request met no; not all met: no proposal to move CALLER to held
 
 reported beside the verdict, not deciding it:
   shared descents counted once: 16 trips on 6 dates; fast 7/7 away, slower 4/9 away; difference +0.556; sound 12/16; movement 14/16; Fisher one-sided p 0.02885; WEAKENED

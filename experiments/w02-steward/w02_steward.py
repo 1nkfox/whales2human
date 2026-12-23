@@ -52,9 +52,11 @@ LOOSE = "trips on tags lacking a common clock with another tag of their date tha
 # under 60 s and the reading deeper than 10 m before them is 20 min or more earlier.
 ISOLATED_SPAN_S, ISOLATED_QUIET_S = 60.0, 1200.0
 # Plan amendment 4, warnings only (outcome-blind): a tag whose shallowest 1% of smoothed readings in its record
-# lies more than ZERO_TOL_M from 0 m (a shifted zero), and a trip whose 1,205 s window holds a change of smoothed
-# depth faster than JUMP_MPS over 1 s (a pressure fault inside a dive). The hash of tags.csv is salted.
-ZERO_TOL_M, JUMP_MPS = 3.0, 10.0
+# lies more than ZERO_ABOVE_M above or ZERO_BELOW_M below 0 m (a shifted zero), and a trip whose 1,205 s window
+# holds a change of smoothed depth faster than JUMP_MPS over round(fs) samples, about 1 s (a pressure fault inside
+# a dive; at 2 Hz or below the median window is one sample, so "smoothed" is the raw depth there). The hash of
+# tags.csv is salted.
+ZERO_ABOVE_M, ZERO_BELOW_M, JUMP_MPS = 1.0, 3.0, 10.0
 SALT_TAGS = b"W02 tags.csv salt\n"
 
 
@@ -215,7 +217,9 @@ def load_depth(raw, fs, release):
     # hold too little surface time: sw115b's has 1.2%). Reported only.
     seen = depth[np.isfinite(depth)]
     q01 = float(np.quantile(seen, 0.01)) if len(seen) else math.nan
-    return {"fs": fs, "depth": depth, "end": end, "trim": trim, "isolated": isolated, "q01": q01}
+    lag, win = max(1, round(fs)), depth[:end]  # plan amendment 4: a depth jump anywhere in the attachment window
+    jumps = bool(np.any(np.abs(win[lag:] - win[:-lag]) > JUMP_MPS * lag / fs)) if end > lag else False
+    return {"fs": fs, "depth": depth, "end": end, "trim": trim, "isolated": isolated, "q01": q01, "jumps": jumps}
 
 
 def same(a, b, tol=0.003):
@@ -536,10 +540,10 @@ def run(folder, allow_spent=False, outcomes=True):
                                                         Path(files["tags.csv"]).read_bytes()).hexdigest()})
     day = {t: datetime.date.fromisoformat(dates[t]) for t in tags}
     adjacent = [(x, y) for x in sorted(tags) for y in sorted(tags) if x < y and abs((day[x] - day[y]).days) == 1]
-    faults = {"zero": sum(abs(d["q01"]) > ZERO_TOL_M for d in deps.values()), "tags": len(deps),
-              "jump": sum(e["jump"] for e in trips),
+    faults = {"zero": sum(d["q01"] > ZERO_ABOVE_M or d["q01"] < -ZERO_BELOW_M for d in deps.values()),
+              "tags": len(deps), "jump": sum(e["jump"] for e in trips), "jump tags": sum(d["jumps"] for d in deps.values()),
               "nan rows": sum(any(math.isnan(x) for x in c["ici"]) for v in calls.values() for c in v),
-              "adjacent": len(adjacent),  # the duplicate screen's offset test on each pair, as if one date
+              "adjacent": len(adjacent),  # not printed: it would show that some dates are consecutive
               "adjacent sharing": sum(bool(pair_offsets(calls, [x, y], {x: "", y: ""})) for x, y in adjacent)}
     ev = [e for e in trips if not outcomes or e["away"] is not None]
     und = [e for e in trips if outcomes and e["away"] is None]
@@ -575,7 +579,7 @@ def request(res):
 
 
 def proposal(res):
-    """Plan amendment 3: the conditions for proposing found -> held that the score printout can show.
+    """Plan amendments 3 and 4: the conditions for proposing found -> held that the score printout can show.
     The posted inventory and the second analyst are checked outside the script."""
     ev, und = res["events"], res["undetermined"]
 
@@ -587,6 +591,7 @@ def proposal(res):
             ("HELD with undetermined trips as away and as back",
              held(ev + [dict(e, away=1) for e in und]) and held(ev + [dict(e, away=0) for e in und])),
             ("HELD without trips in time added by isolated deep readings", held([e for e in ev if not e["added"]])),
+            ("HELD without trips with a depth jump", held([e for e in ev if not e["jump"]])),  # plan amendment 4
             ("shared descents counted once HELD", held(res["once_scored"])),
             ("request met", request(res)[0])]
 
@@ -614,8 +619,10 @@ def header(res, mode):
     print(f"codas: {nwear} wearer rows, {nother} other or unattributed rows; "
           f"{len(res['excluded'])} rows excluded by the duplicate and click-conflict screens")
     f = res["faults"]
-    print(f"coda rows with a missing interval (nan; plan amendment 4): {f['nan rows']}; the click-conflict screen "
-          "compares only clicks with known times")
+    print(f"coda rows with a missing interval (nan; plan amendment 4): {f['nan rows']}")
+    if f["nan rows"]:
+        print("  WARNING: the click-conflict screen cannot test the clicks after a missing interval, whose times are "
+              "unknown, so conflicts there are missed. Give every interval you can measure.")
     print("selection: " + ("; ".join(f"{k} {v}" for k, v in sorted(res["log"].items())) or "no exclusions"))
     c = res["clock"]["info"]
     print(f"clock offsets: {c['same-date tag pairs']} same-date tag pairs; {c['by shared codas']} aligned by shared "
@@ -638,22 +645,24 @@ def header(res, mode):
         print("  WARNING: such readings are usually pressure spikes after the tag came off. The frozen rule keeps the "
               "window they set. Check these tags' records and give release_s where the tag came off before them.")
     print(f"depth zero (plan amendment 4): {f['zero']} of {f['tags']} tags have their shallowest 1% of depth readings "
-          f"more than {ZERO_TOL_M:g} m from 0 m")
+          f"more than {ZERO_ABOVE_M:g} m above or {ZERO_BELOW_M:g} m below 0 m")
     if f["zero"]:
         print("  WARNING: a shifted zero moves every surfacing against the 10 m threshold. Check these tags' pressure "
-              "calibration before the score run; the frozen rule uses the depth as given.")
+              "calibration; a correction goes in before the inventory, which is then posted again. The frozen rule "
+              "uses the depth as given.")
     print(f"depth jumps (plan amendment 4): {f['jump']} of {len(tr)} trips have a change of smoothed depth faster than "
-          f"{JUMP_MPS:g} m/s over 1 s in their 1,205 s window")
+          f"{JUMP_MPS:g} m/s over about 1 s in their 1,205 s window; {f['jump tags']} of {f['tags']} tags have one "
+          "anywhere in their attachment window (informative)")
     if f["jump"]:
         print("  WARNING: no sperm whale changes depth that fast; such a change is usually a pressure fault, and 5 s of "
-              "false shallow readings inside a dive score the trip as an early return. Check these records and blank "
-              "faulty samples (they then count as missing depth) before the score run.")
-    print(f"tags on adjacent dates (plan amendment 4): {f['adjacent']} pairs; {f['adjacent sharing']} share 5 or more "
-          "codas at one clock offset (the duplicate screen's test)")
+              "false shallow readings inside a dive score the trip as an early return. Do not edit depth inside trip "
+              "windows: the score prints the frozen rule without these trips, and a proposal needs HELD without them.")
+    print(f"tags on adjacent dates (plan amendment 4): {f['adjacent sharing']} pairs on dates one day apart share 5 or "
+          "more codas at one clock offset (the duplicate screen's test)")
     if f["adjacent sharing"]:
-        print("  WARNING: tags that share codas were recording at the same time, but the frozen screens compare only "
-              "tags of one date, so doubled codas and shared descents between them are not looked for. Give tags that "
-              "were recording at the same time one date, the earlier, and clock offsets on one clock.")
+        print("  WARNING: tags that share codas probably recorded at the same time, but the frozen screens compare only "
+              "tags of one date, so doubled codas and shared descents between them are not looked for. Give every chain "
+              "of tags with overlapping records the earliest tag-on date in the chain, and clock offsets on one clock.")
 
 
 def inventory(res):
@@ -718,7 +727,7 @@ def score(res):
     if res["faults"]["jump"]:
         print(f"  without every trip with a depth jump in its window (outcome-blind): {line([e for e in ev if not e['jump']])}")
     conds = proposal(res)
-    print("proposal conditions shown here (plan amendment 3): " + "; ".join(f"{k} {'yes' if v else 'no'}" for k, v in conds)
+    print("proposal conditions shown here (plan amendments 3 and 4): " + "; ".join(f"{k} {'yes' if v else 'no'}" for k, v in conds)
           + ("; all met (the posted inventory and a second analyst are checked outside the script)"
              if all(v for _, v in conds) else "; not all met: no proposal to move CALLER to held"))
     print("\nreported beside the verdict, not deciding it:")
