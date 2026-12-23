@@ -6,7 +6,7 @@
 
 ## The planned tests
 
-28 rests of seven tags, about 5,480 beats, each aligned on the mean of the others within 1 s of its middle.
+28 rests of seven tags, about 5,490 beats, each aligned on the mean of the others within 1 s of its middle.
 
 | | sw15_078a, where it was seen | 13 bare tags | **Seven held-out tags** | One-sided p |
 | --- | ---: | ---: | ---: | ---: |
