@@ -10,7 +10,7 @@ import numpy as np
 import content_test as ct
 import content_test_review as review
 
-ARMS = ("Random", "Other", "Files", "Both", "Short")
+ARMS = ("Random", "Other", "Files", "Both", "Short", "Targets", "Matched")
 
 
 def links(records, keep):
@@ -48,18 +48,33 @@ def masks(records, pairs, keys, order):
         stop = max(math.ceil(len(order) / 10), np.searchsorted(counts[order].cumsum(), target) + 1)
         inside = np.isin(file[ids], order[:stop])
         take = max(target, budget - int((~inside).sum()))
-        return np.r_[ids[inside][:take], ids[~inside][:budget - take]]
+        return np.r_[ids[inside][:take], ids[~inside][:budget - take]], stop
 
     lag = np.full(len(keys), np.inf)
     for k, (_, seconds) in pairs.items():
         lag[k] = seconds
-    short = rank[lag[rank].argsort(kind="stable")]
-    for ids in (all_ids[:budget], others[:budget], clustered(all_ids), clustered(others), short[:budget]):
+    short = rank[lag[rank].argsort(kind="stable")][:budget]
+
+    # Post hoc. Preserve eligibility, then also the file and side mix of Short.
+    eligible = rank[np.isfinite(lag[rank])]
+    fallback = short[len(eligible):]
+    targets = np.r_[eligible[:budget], fallback]
+    group = 2 * file + other
+    quota = Counter(group[short[:len(eligible)]])
+    matched = list(fallback)
+    for k in eligible:
+        if quota[group[k]]:
+            matched.append(k)
+            quota[group[k]] -= 1
+    if Counter(group[matched]) != Counter(group[short]):
+        raise ValueError("file and side quotas changed")
+    for ids, prefix in ((all_ids[:budget], 0), (others[:budget], 0), clustered(all_ids),
+                        clustered(others), (short, 0), (targets, 0), (matched, 0)):
         keep = np.ones(len(keys), bool)
         keep[ids] = False
         if (~keep).sum() != budget:
             raise ValueError("unmatched deletion budget")
-        yield keep, int(other[~keep].sum())
+        yield keep, int(other[~keep].sum()), prefix
 
 
 def subset(records, keep, files):
@@ -97,14 +112,14 @@ def draw(job):
     order = rng.permutation(len(base))
     old, _ = links(base, np.ones(len(keys), bool))
     result = []
-    for keep, other in masks(base, old, keys, order):
+    for keep, other, prefix in masks(base, old, keys, order):
         after, files = links(base, keep)
         same = sum(old[k][0] == after[k][0] for k in old.keys() & after.keys())
         new = len(after.keys() - old.keys())
         yes, no = (subset(t, keep, files) for t in (planted, base))
         result.append((len(keys), int((~keep).sum()), other, len(old), len(after), same,
                        len(after) - same - new, new, len(old.keys() - after.keys()),
-                       score(yes, i), score(no, i)))
+                       len(base), prefix, score(yes, i), score(no, i)))
     return result
 
 
@@ -130,19 +145,24 @@ def wilson(p, n):
 
 def report(rows):
     n = len(rows)
-    print("arm    calls  drop  other  before  after  same  changed  new  lost   (means)")
+    print("arm      calls   drop  other before  after   same change    new   lost  files prefix  (means)")
     for name, arm in zip(ARMS, rows.transpose(1, 0, 2)):
-        print(f"{name:6}", " ".join(f"{v:6.1f}" for v in arm[:, :-2].mean(axis=0)))
-    print(f"arm    hits/{n}   gain/loss vs Random    delta pp (95% MC)     null hits (95% Wilson %)")
+        print(f"{name:7}", " ".join(f"{v:6.1f}" for v in arm[:, :-2].mean(axis=0)))
+    print(f"arm     hits/{n}   gain/loss vs Random    delta pp (95% MC)     null hits (95% Wilson %)")
     hits = (rows[:, :, -2] <= 5).astype(int)
-    for j, name in enumerate(ARMS):
-        d = hits[:, j] - hits[:, 0]
+
+    def contrast(d):
         change, half = 100 * d.mean(), 196 * d.std(ddof=1) / math.sqrt(n)
+        return f"{sum(d > 0):3}/{sum(d < 0):3}       {change:+6.2f} [{change-half:+6.2f},{change+half:+6.2f}]"
+
+    for j, name in enumerate(ARMS):
         null = int((rows[:, j, -1] <= 5).sum())
         low, high = wilson(null / n, n)
-        print(f"{name:6} {hits[:, j].sum():4} ({100*hits[:, j].mean():5.1f}%)"
-              f"   {sum(d > 0):3}/{sum(d < 0):3}       {change:+6.2f} [{change-half:+6.2f},{change+half:+6.2f}]"
+        print(f"{name:7} {hits[:, j].sum():4} ({100*hits[:, j].mean():5.1f}%)"
+              f"   {contrast(hits[:, j] - hits[:, 0])}"
               f"    {null:3} ({100*null/n:4.1f}%) [{low:.2f},{high:.2f}]")
+    for control in ("Targets", "Matched"):
+        print("Post hoc Short minus", control, contrast(hits[:, ARMS.index("Short")] - hits[:, ARMS.index(control)]))
     for diff in (-1, 1):
         at = np.flatnonzero(hits[:, 3] - hits[:, 0] == diff)
         if len(at):
@@ -180,7 +200,8 @@ def main():
     if args.csv:
         with open(args.csv, "w", encoding="utf-8", newline="") as f:
             writer = csv.writer(f)
-            writer.writerow("omit_march2 draw arm calls drop other before after same changed new lost plant_p100 null_p100".split())
+            writer.writerow(("omit_march2 draw arm calls drop other before after same changed new lost "
+                             "files prefix plant_p100 null_p100").split())
             for omit, rows in enumerate(results):
                 for i, arms in enumerate(rows, 10000):
                     for name, row in zip(ARMS, arms):
