@@ -27,5 +27,3 @@ likeness of a day, 2003 alone: +1.03, p 0.0010, 7 pairs
 likeness of a day, Dominica: +0.23, p 0.1516, 18 pairs
 likeness of a day, the rest: +0.64, p 0.0102, 15 pairs
 body length itself, alike on one day: +0.38, p 0.0582, 14 pairs
-
-real	0m17.757s
