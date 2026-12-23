@@ -105,3 +105,14 @@ reverse, <=5% of signs at least as good, and gain on >=10 shared
 cases. Otherwise inconclusive. Independently rebuild the decisive
 measurements and verify the time cut by truncating the input.
 No confirmation or claim of identified callers.
+
+## Arithmetic correction after the first score · 24 December 2026
+
+The first run at 297aae0f9 followed the parent program's floating
+geomspace boundaries. It placed 3 and 6 kHz in the preceding band
+because the computed edges were higher by less than 1e−11 Hz.
+Independent direct Fourier reconstruction exposed this difference.
+Report both runs. Use the written left-closed intervals for the
+decision, i.e. edges ceil(32 times 2 to the power j/8) in Fourier
+indices for j=0 through 24. Freeze this fix before the corrected
+score. No other change.

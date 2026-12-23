@@ -16,8 +16,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import remote_shortage as pulse
 
 FS = 96000
-EDGES = np.geomspace(1500, 12000, 25)
-BINS = np.searchsorted(np.fft.rfftfreq(2048, 1 / FS), EDGES)
+# 1500 Hz is exactly bin 32. Keep 3 and 6 kHz in the upper band.
+BINS = np.ceil(32 * 2 ** (np.arange(25) / 8)).astype(int)
+assert list(BINS[::8]) == [32, 64, 128, 256]
 HANN = np.hanning(288)
 HIGH = butter(4, 800, fs=FS, btype="highpass", output="sos")
 FIR = firwin(801, [1200, 22000], fs=FS, pass_zero=False)
