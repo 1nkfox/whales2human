@@ -47,3 +47,15 @@ Programs, entry rule, pairs, weights and weeks are those of the first plan. [`si
 ## What it cannot say
 
 Two whales on one side may be a group, or feed in one place. A pass does not tell these apart and is no evidence that whales listen to each other. "Side" is an angle and not a distance.
+
+## Before the score
+
+Written on 2026-12-23 after the whales were formed and before any pace or pair was looked at. Only what the plan's gate needs was read.
+
+| Recorder | Loud clicks that fit one array | Recordings with whales | With two or more |
+| --- | ---: | ---: | ---: |
+| AEON1 AMAR511, 2022 | 97% | 1,495 | 495 |
+| AEON2-ECS AMAR705, 2023 | 91% | 189 | 36 |
+| AEON1-NEC AMAR370, 2024-2025 | **0%, the fit fails** | | |
+
+**AMAR370 is left out**, as the rule says. We do not repair its array now, although that may be possible. Its year stays unread and can serve a later test. The verdict comes from the other two, and nearly all of it from the Northeast Channel in 2022.
