@@ -44534,3 +44534,19 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+
+## Phrase return
+
+[Result](../theories/failed/phrase-return.md) · [Plan](phrase-return/plan.md) · [Expected output](phrase-return/real.txt).
+Needs the S19A and S02 tables, checked by hash. Python 3.11, numpy and pandas; `check.py` needs only the standard library.
+
+```sh
+A="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"; P="$D/S02/pacific_coda_data.csv"; E=experiments/phrase-return
+python3 -I $E/score.py "$A" "$P" --count
+python3 -I $E/score.py "$A" "$P" --planted
+python3 -I $E/score.py "$A" "$P" --real
+python3 -I $E/check.py "$P"
+python3 $E/by_clan.py "$P"
+```
+
+Expect 10,617 runs and 4,934 returns from both programs, p .3516 and .2857. `--planted` and `--real` take about five minutes each. `by_clan.py` was written after the score.
