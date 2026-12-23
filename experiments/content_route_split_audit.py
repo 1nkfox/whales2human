@@ -83,7 +83,7 @@ def components(graph):
 
 
 def summarize(name, side_a, side_b, dialogue_by_group, maps_by_group, landmarks_by_map,
-              words_by_group, cues_by_group, vocabulary_dialogues):
+              words_by_group, cues_by_group, vocabulary_dialogues, landmark_names_by_map, landmark_terms):
     def gather(groups, mapping):
         return set().union(*(mapping[g] for g in groups)) if groups else set()
 
@@ -108,6 +108,10 @@ def summarize(name, side_a, side_b, dialogue_by_group, maps_by_group, landmarks_
           f"landmarks={len(lands_a)}/{len(lands_b)} landmark_intersection={len(lands_a & lands_b)}")
     print(f"  transcript_types={len(words_a)}/{len(words_b)} shared={word_i} union={word_u} jaccard={word_j:.6f}")
     print(f"  cue_types={len(cues_a)}/{len(cues_b)} shared={cue_i} union={cue_u} jaccard={cue_j:.6f}")
+    names_a, names_b = gather(maps_a, landmark_names_by_map), gather(maps_b, landmark_names_by_map)
+    filtered_i, filtered_u, _ = overlap(cues_a - landmark_terms, cues_b - landmark_terms)
+    print(f"  post_score landmark_names_shared={len(names_a & names_b)} "
+          f"cue_types_without_landmark_terms_shared={filtered_i} union={filtered_u}")
 
 
 def main():
@@ -129,11 +133,15 @@ def main():
                 map_groups[map_id].add(group)
 
         resource = ET.fromstring(z.read(ROOT + "corpus-resources/maptask-landmarks.xml"))
-        landmarks_by_map = {
-            item.get("id"): {child.get("id") for child in item
-                              if child.tag.split("}")[-1] == "landmark"}
-            for item in resource if item.tag.split("}")[-1] == "map"
-        }
+        map_entries = {item.attrib["id"]: [child for child in item if child.tag.split("}")[-1] == "landmark"]
+                       for item in resource if item.tag.split("}")[-1] == "map"}
+        landmarks_by_map = {key: {entry.attrib["id"] for entry in entries}
+                            for key, entries in map_entries.items()}
+        # These post-score checks do not affect the split or the 20-run inclusion rule.
+        landmark_names_by_map = {key: {entry.attrib["name"] for entry in entries}
+                                 for key, entries in map_entries.items()}
+        landmark_terms = {term for names in landmark_names_by_map.values() for name in names
+                          for term in re.findall(r"[a-z']+", name.lower())}
         graph = {group: set() for group in maps_by_group}
         for group, map_set in maps_by_group.items():
             for map_id in map_set:
@@ -180,7 +188,7 @@ def main():
               f"vocabulary_dialogues={sum(map(len, vocabulary_dialogues.values()))}")
         summarize("T-1533-hash-split", original_a, original_b, dialogue_counts,
                   maps_by_group, landmarks_by_map, words_by_group, cues_by_group,
-                  vocabulary_dialogues)
+                  vocabulary_dialogues, landmark_names_by_map, landmark_terms)
         for chosen in itertools.combinations(range(4), 2):
             if 0 not in chosen:
                 continue
@@ -188,7 +196,7 @@ def main():
             side_b = set(graph) - side_a
             summarize("component-split-" + "".join(map(str, chosen)), side_a, side_b,
                       dialogue_counts, maps_by_group, landmarks_by_map,
-                      words_by_group, cues_by_group, vocabulary_dialogues)
+                      words_by_group, cues_by_group, vocabulary_dialogues, landmark_names_by_map, landmark_terms)
 
 
 if __name__ == "__main__":
