@@ -85,7 +85,7 @@ Whales that could not hear each other take the place of the real pairs. Everythi
 ## What this does and does not show
 
 - **It is about search clicks, not codas.** Whales that call in codas do start together more often than chance ([#548](https://github.com/DenisSergeevitch/whales2human/pull/548), [#737](https://github.com/DenisSergeevitch/whales2human/pull/737)).
-- **A loud sound does not move the beat either.** After an air-gun shot the next click does not come 20 ms later or sooner ([T-2184](air-gun-beat.md)).
+- **A loud sound does not move the beat either.** A delay of 20 ms after every air-gun shot is ruled out ([T-2184](air-gun-beat.md)).
 - **It does not show that they ignore each other.** They may respond in other ways, by turning or diving.
 - **Distances between the whales are unknown,** so a stronger effect of the nearest neighbour may be diluted. With only the whale closest in direction, the beat gives p = 0.06.
 - **Three encounters, one season, one archive.**

@@ -44552,12 +44552,14 @@ Expect `delay: no`, `pause: undecided`, `verdict: undecided`.
 
 **What the rule does on made-up data.** `python3 rule.py 100 3000 7` and `python3 rule.py worth 12000 7` write [rule.txt](air-gun-beat/rule.txt), half an hour with seven processes. `attacks.py` names its command and writes [attacks.txt](air-gun-beat/attacks.txt).
 
-**From the recordings.** `python3 air_gun_beat.py --scan test OUT` streams 700 GB from NOAA and keeps none of it. `python3 air_gun_beat.py --score OUT` gives the verdict, `python3 posthoc.py OUT 4` the [look after the verdict](air-gun-beat/posthoc.txt). We ran all of it on GitHub's runners with public logs: [scan](https://github.com/lemonleks/whales2human/actions/runs/51390416315), [score](https://github.com/lemonleks/whales2human/actions/runs/51397648615), [after the verdict](https://github.com/lemonleks/whales2human/actions/runs/51401715882), [second program](https://github.com/lemonleks/whales2human/actions/runs/51391314436). The logs expire after 90 days. 372 recordings were also scanned on a Mac, with the same shots and clicks to the last digit.
+**From the recordings.** `python3 air_gun_beat.py --scan test OUT` streams 700 GB from NOAA and keeps none of it. `python3 air_gun_beat.py --score OUT` gives the verdict, `python3 posthoc.py OUT 4` the [look after the verdict](air-gun-beat/posthoc.txt), `python3 check_trips.py OUT/test.jsonl` [what trips our check](air-gun-beat/check_trips.txt). We ran all of it on GitHub's runners with public logs: [scan](https://github.com/lemonleks/whales2human/actions/runs/51390416315), [score](https://github.com/lemonleks/whales2human/actions/runs/51397648615), [after the verdict](https://github.com/lemonleks/whales2human/actions/runs/51401715882), [second program](https://github.com/lemonleks/whales2human/actions/runs/51391314436). The logs expire after 90 days. 372 recordings were also scanned on a Mac, with the same shots and clicks to the last digit.
 
-**The second program**, in `second/`. The first command makes its list of recordings, the second is run for every K from 0 to 9:
+**The second program**, in `second/`. The third command makes its list of recordings, the fourth is run for every K from 0 to 9:
 
 ```sh
-cp ../opened-before.txt.gz . && python3 -c "import second; second.manifest('test')"
+cp ../opened-before.txt.gz . && shasum -a 256 second.py > second.sha256
+python3 second.py synthetic > synthetic.txt && python3 second.py dev
+python3 -c "import second; second.manifest('test')"
 python3 run_slice.py K 10 part-K
 python3 merge_slices.py . part-* && python3 second.py score
 ```
