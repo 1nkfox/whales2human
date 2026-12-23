@@ -2,7 +2,7 @@
 
 [Plan](id-pcmoffers-plan.md) · [Ranges](id-pcmoffers-summary.csv) · [Query outcomes](id-pcmoffers-cases.csv) · [Distinct histories](id-pcmoffers-history.csv)
 
-All 8,192 minimum deletion subsets from [pcmexclusive](../../research-id-pcmexclusive/experiments/id-pcmexclusive.md)
+All 8,192 minimum deletion subsets from [pcmexclusive](id-pcmexclusive.md)
 leave the same three incorrect .80 agreement calls. On Feb 1, label
 5130 had no earlier clip. Query 185 still received 5561 and 187 and
 192 still received 5727. All three remain even when excluded queries
@@ -58,10 +58,10 @@ local id-pooledlag-features.csv.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmoffers.py \
-  ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv \
+python3 -IB experiments/id_pcmoffers.py \
+  ../inputs/id-sharedmarks-anchors.csv \
   ../research-id-markambiguity/experiments/id-markambiguity-sets.csv \
-  ../research-id-pcmfolds/experiments/id-pcmfolds-edges.csv \
+  ../inputs/id-pcmfolds-edges.csv \
   ../research-id-runoff/experiments/id-runoff-decisions.csv
 git diff --exit-code -- 'experiments/id-pcmoffers-*.csv'
 ```

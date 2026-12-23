@@ -45,6 +45,8 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [All tied placements](id-pcmoffset.md) still leave [13 disjoint cross-label conflicts](id-pcmexclusive.md) requiring at least one clip withdrawal each. The 8,192 minimum withdrawal sets preserve [all 20 occupied label-date cells](id-pcmroster.md) and the historical coverage status of every original query. This does not resolve source identity.
 
+[Scoring each minimum exclusion set](id-pcmoffers.md) keeps the same three false agreement calls on label 5130. Correct calls range from 30 to 34 among 144 original queries. This comparison fixes the trained models and timing choices.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.
