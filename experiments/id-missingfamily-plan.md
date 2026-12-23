@@ -27,3 +27,11 @@ controls for every deletion. Show intact issued counts and binary group
 errors for all three two-versus-two partitions with identical coverage,
 counting an issued extra label as wrong. Show how many dates include
 both sides. Day segregation would limit interpretation. No tuning.
+
+## Diagnostic after inspecting primary assignments
+
+38 of 43 false names were 5130 (two training dates). Refit all
+deletions on the same held queries after also removing 5130 from
+training. Keep the primary gate. Count retained hits and errors and
+equal-label/day contrasts. A shift may reflect retraining as well as a
+changed candidate set. This check cannot rescue the original screen.
