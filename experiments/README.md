@@ -43167,7 +43167,7 @@ four primary contrasts and both device tables.
 
 ## Alike control
 
-[T-PRNUM](../theories/current/alike-control.md) · [plan](alike-control/plan.md) · [expected output](alike-control/output.txt). Input: the zip of
+[T-2469](../theories/current/alike-control.md) · [plan](alike-control/plan.md) · [expected output](alike-control/output.txt). Input: the zip of
 [SAMI](../SOURCES.md#sami-human-meetings), checked by its SHA-256. Needs NumPy and SciPy. No manual steps. Run from the repository root.
 
 ```sh

@@ -1,4 +1,4 @@
-# T-PRNUM · Our broadest test of alike moves does not notice people
+# T-2469 · Our broadest test of alike moves does not notice people
 
 **[T-1079](../failed/same-call.md) asks whether listeners move alike after alike codas. On whales it said no. We ran it on
 people in meetings, who listen and nod, with the same shape of sample. It said yes in 1 of 100 samples, as rarely as for people who never met.**
@@ -8,7 +8,7 @@ So its "no" is weak evidence about whales.
 18.5 standard deviations above chance, and −0.3 for strangers. It holds when the listener says nothing (12.3), and there is nothing
 of the kind before those remarks (0.2). The score works. **It needs about eight times as many calls as we have from whales.**
 
-@solucas1 with Claude Code · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 23 December 2026 · exploratory check of our own test ·
+@solucas1 with Claude Code · [#2469](https://github.com/DenisSergeevitch/whales2human/pull/2469) · 23 December 2026 · exploratory check of our own test ·
 Design: Claude Fable 5.2, code and checks: Claude Opus 5.6 · [plan, committed before the score](../../experiments/alike-control/plan.md) ·
 [output](../../experiments/alike-control/output.txt), [variants](../../experiments/alike-control/more.txt), [data needed](../../experiments/alike-control/need.txt) · [replay](../../experiments/README.md#alike-control)
 
@@ -95,7 +95,7 @@ A window that opens with the call and not after it needs less. In whales a coda 
 | Form at scale 0.1, 0.5 | | | 2, 2 | |
 
 
-- **A second program** by the same agent, with its own reader, windows and fit, gives the same sums for one sample to 0.001.
+- **A second program** by the same agent, with its own reader, windows and fit, gives the same sums for two samples to 0.001.
 - **A mistake of ours.** Rare movements that occur in no or one listener of a sample got a score made of rounding noise. We found it when a variant said
   yes in 100 of 100. The gate and score were run again twice. People: 3, then 1, then 1 of 100, by kind and by form. No verdict changed.
 
