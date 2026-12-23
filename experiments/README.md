@@ -37788,6 +37788,7 @@ python3 -I experiments/w01_previous_template.py --dominica "$S01" --pacific "$S0
 python3 -I experiments/w01_previous_template_check.py "$S01" "$S02" 50
 python3 -I experiments/w01_previous_template_diag.py --dominica "$S01" --pacific "$S02"   # post hoc
 python3 -I experiments/w01_previous_template_check.py "$S01" "$S02" 50 --extra             # post hoc, after review
+python3 -I experiments/w01_previous_template_review.py --dominica "$S01" --pacific "$S02" # post hoc, after independent review
 ```
 The `--extra` run (added after review) also recomputes P0, W, PW, R3 and P3,
 the template-state table, dates won and lost (26/30, 25/31) and the 1989
@@ -37800,4 +37801,15 @@ them). Expect 115 Dominica and 354 Pacific codas, R2 3.00358 and P 2.89003
 decimals, its own year intervals (−0.17358 to +0.53367, −0.00970 to +0.45172),
 placebo shares 0.040 and 0.180 from 50 draws, and `INCONCLUSIVE`. The diagnostic
 shows 1989 contributing +0.1349 (A) and +0.1193 (B) to the gains.
+The last command (post hoc, after the independent review) runs in seconds and
+matches the saved [output](w01-previous-template-review-output.txt). Expect the
+largest coda shares +0.0433 (1987-03-09, template features all zero), +0.0409
+and +0.0345 in A and +0.0773, +0.0325 and +0.0321 in B, leaving −0.00512 and
++0.00092 when set to zero. In S01, 19 of 103 previous codas end after the
+current coda starts, and 151 of 804 forecast clicks (0 of 230 rhythm-matched)
+come before the previous coda ends. Split A gives +0.11264 with the latest coda
+that had ended and +0.11355 with none. The probe recount gives 23,284 of 23,980
+`coda_number` steps of +1, 7,914 same-type neighbours (4,459 in random order),
+17,872 nondecreasing click counts (16,496), 75/75/83 dates not increasing / not
+contiguous / either, and 24 of 56 test dates with one or two codas.
 

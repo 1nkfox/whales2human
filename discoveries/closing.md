@@ -51,7 +51,7 @@ We can forecast how the annotation ends. Consistent rules for cutting a recordin
 
 A [learned stopping model](../theories/failed/w01-count-clock.md) that already sees the current gap's length, through elapsed time before and after it, gained nothing stable from the 100 ms threshold on held-out Pacific dates (−0.050 and +0.026 bits per coda; both intervals include zero). That tests the threshold as a feature, not the matched-peer comparison above.
 
-The [previous coda in the same recording](../theories/current/w01-previous-template.md) gave no stable gain over that same stopping model either. The average was positive (+0.114 and +0.143 bits per coda), but both year intervals include zero, more dates lost than won, and one year (1989) supplies most of it. The trigger added nothing stable beyond it. Inconclusive; the counting rival is not ruled out.
+The [previous coda in the same recording](../theories/current/w01-previous-template.md) gave no stable gain over that same stopping model either. The average was positive (+0.114 and +0.143 bits per coda), but both year intervals include zero, more dates lost than won, and three codas carry the whole average (by year, mostly 1989). The trigger added nothing stable beyond it. Inconclusive; the counting rival is not ruled out.
 
 [Rejoining rows](../theories/current/moved-boundary.md) less than 600 ms apart left the Dominica gain over peers at +18.33, from +19.33. The planned check on that test could not pass as written, so it gives no verdict. The birth labels count overlapping calls, so they cannot show one caller continuing.
 
