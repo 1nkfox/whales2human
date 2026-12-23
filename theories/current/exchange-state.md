@@ -81,6 +81,20 @@ Our own simulation had said that a medium link would be found only 72% of the ti
 
 It holds for the wearer's own codas and for those of the others. Depth alone does not do it, because codas are fast again on the way down at 100 m and more. So the slow form goes with coming up and hanging below the surface, the fast one with lying at the surface and going down. What the two have in common we do not know. Tables miss most calls at the surface, and in 097+100 each mean is one five-minute piece.
 
+## It tells the state, not the next move
+
+*Added on 23 December 2026 after a comment by [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1895#issuecomment-7981665935).*
+
+Does the duration of another whale's `1+1+3` help to forecast how fast the tagged whale moves up or down in the next 30 s? **Not usefully.** Five encounters, each forecast from the other four, mean absolute error in m/s:
+
+| Forecast | [@abarsegov](https://github.com/abarsegov/whales2human/blob/26402ab1ee3cef30eeacb719087a176cf214ebf2/experiments/duration-depth.md), 101 decisions | [Our own program](../../experiments/exchange-state/forecast.py), 102 decisions |
+| --- | ---: | ---: |
+| Depth and recent movement | 0.1110 | 0.1098 |
+| The same and the duration | 0.1091 | 0.1040 |
+| **The last 15 s of speed carried on** | **0.0977** | **0.0956** |
+
+With all calls and not one a minute, the duration makes the forecast slightly worse in both programs. So short codas go with a whale that is already going down. That they warn of it is not shown.
+
 ## Trying to break it
 
 **A second agent recounted everything** from [a page of method in words](../../experiments/exchange-state/recount/METHOD.md), without our programs or results. It gets 95.6% and 90.5%, and it tried to break them ([output](../../experiments/exchange-state/recount/output.txt)).

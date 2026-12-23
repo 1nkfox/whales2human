@@ -33,6 +33,7 @@ python3 -I experiments/exchange-state/new_tags.py CODAS.csv DEPTH.csv   # prints
 ```sh
 python3 -I experiments/exchange-state/activity.py "$D"        # activity-output.txt
 python3 -I experiments/exchange-state/birth.py BIRTH.csv      # birth-output.txt
+python3 -I experiments/exchange-state/forecast.py "$D"        # forecast-output.txt, after a comment on the PR
 ```
 
 The recount reads its inputs from a folder `in/` beside the programs:
