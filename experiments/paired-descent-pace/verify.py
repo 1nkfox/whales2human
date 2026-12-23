@@ -1,7 +1,9 @@
 """T-2126. Rebuild the screen and losses independently, then try to change the future."""
 
 import hashlib
+import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -22,8 +24,9 @@ def rebuild(path, expected_tags):
         for line in f:
             _, t, key, z = line.split()
             key = key.strip('"')
-            if key in selected and "NA" not in (t, z):
-                selected[key].append((float(t), float(z)))
+            if key in selected and "NA" not in (t, z) and math.isfinite(float(t)):
+                # Preserve half-microsecond ties before conversion to binary floating point.
+                selected[key].append((round(Fraction(t) * U) / U, float(z)))
     return {key: parse(np.array(data)) for key, data in selected.items()}
 
 
