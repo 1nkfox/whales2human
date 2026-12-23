@@ -18,8 +18,9 @@ HERE = Path(__file__).resolve().parent
 ARCTIC_SHA256 = "7fc0d9ecb55946eedfc6088ac2657c9e331b61f1876cae34c6895b416ce822e5"
 
 
-def recordings(directory):
-    with (HERE / "inputs.tsv").open() as handle:
+def recordings(directory, extension):
+    manifest = "extension.tsv" if extension else "inputs.tsv"
+    with (HERE / manifest).open() as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
             path = directory / Path(row["object"]).name
             with path.open("rb") as audio:
@@ -27,10 +28,18 @@ def recordings(directory):
             if path.stat().st_size != int(row["bytes"]) or digest != row["md5_b64"]:
                 raise ValueError(f"Different NOAA input {path.name}")
             with sf.SoundFile(path) as audio:
-                if audio.frames < 120 * audio.samplerate:
-                    raise ValueError(f"Short California excerpt {path.name}")
-                yield row["date_utc"], row["site"], path.name, audio.read(120 * audio.samplerate), audio.samplerate
+                rate = audio.samplerate
+                start = int(row.get("offset_s", 0))
+                seconds = int(row.get("duration_s", 120))
+                if audio.frames < (start + seconds) * rate or audio.channels != 1:
+                    raise ValueError(f"Expected sufficient mono audio in {path.name}")
+                audio.seek(start * rate)
+                pieces = ((audio.read(min(120, seconds - i) * rate), (start + i) * rate)
+                          for i in range(0, seconds, 120))
+                yield row["date_utc"], row["site"], path.name, rate, pieces
 
+    if extension:
+        return
     path = directory / "arctic.zip"
     with path.open("rb") as audio:
         if hashlib.file_digest(audio, "sha256").hexdigest() != ARCTIC_SHA256:
@@ -39,7 +48,7 @@ def recordings(directory):
         for name in sorted(archive.namelist()):
             if name.endswith(".wav"):
                 samples, rate = sf.read(io.BytesIO(archive.read(name)))
-                yield "undated", "Svalbard", Path(name).name, samples, rate
+                yield "undated", "Svalbard", Path(name).name, rate, [(samples, 0)]
 
 
 def band(samples, rate, high):
@@ -70,7 +79,7 @@ def lag(samples, rate, reference=False, direct=False):
     return int(first + winner)
 
 
-def candidate_centers(full_band, rate, site, counts):
+def candidate_centers(full_band, rate, site, counts, offset):
     amplitude = abs(full_band)
     step, radius = round(.250 * rate), round(.025 * rate)
     counts["blocks"] = len(amplitude) // step
@@ -83,7 +92,7 @@ def candidate_centers(full_band, rate, site, counts):
             counts["edge"] += 1
         elif np.argmax(amplitude[center - radius:center + radius + 1]) != radius:
             counts["local"] += 1
-        elif site == "DCPP-C" and 38 * rate <= 10 * (center % (75 * rate)) <= 50 * rate:
+        elif site == "DCPP-C" and 38 * rate <= 10 * ((offset + center) % (75 * rate)) <= 50 * rate:
             counts["phase"] += 1
         else:
             yield center
@@ -93,14 +102,14 @@ def hit(reference, estimate, rate):
     return estimate is not None and abs(reference - estimate) * 10_000 <= rate
 
 
-def score(samples, rate, site, direct):
+def score(samples, rate, site, direct, offset):
     if samples.ndim != 1 or rate <= 30_000:
         raise ValueError("Expected one channel sampled above 30 kHz")
     views = [band(samples, rate, high) for high in (15_000, 11_000, 7_000)]
     counts = dict.fromkeys(("blocks", "level", "edge", "local", "phase", "no_reference"), 0)
     results = []
     radius = round(.016 * rate)
-    for center in candidate_centers(views[0], rate, site, counts):
+    for center in candidate_centers(views[0], rate, site, counts, offset):
         indices = slice(center - radius, center + radius + 1)
         ref = lag(views[0][indices], rate, reference=True, direct=direct)
         if ref is None:
@@ -108,7 +117,7 @@ def score(samples, rate, site, direct):
             continue
         wide = lag(views[1][indices], rate, direct=direct)
         narrow = lag(views[2][indices], rate, direct=direct)
-        results.append((center, ref, wide, narrow))
+        results.append((offset + center, ref, wide, narrow))
     return counts, results
 
 
@@ -139,6 +148,7 @@ def summarize(rows, rate, column):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, nargs="?")
+    parser.add_argument("--extension", action="store_true", help="Score the longer second panel")
     parser.add_argument("--direct", action="store_true", help="Recount using time-domain dot products")
     parser.add_argument("--planted", action="store_true", help="Run synthetic checks only")
     parser.add_argument("--arrivals", type=Path, help="Save scored locators to a local CSV")
@@ -156,8 +166,14 @@ def main():
                      "first_miss_11k", "hits_7k", "absent_7k", "first_miss_7k"])
     arrivals = []
     gains = []
-    for date, site, name, samples, rate in recordings(args.directory):
-        counts, rows = score(samples, rate, site, args.direct)
+    for date, site, name, rate, pieces in recordings(args.directory, args.extension):
+        counts = dict.fromkeys(("blocks", "level", "edge", "local", "phase", "no_reference"), 0)
+        rows = []
+        for samples, offset in pieces:
+            piece_counts, piece_rows = score(samples, rate, site, args.direct, offset)
+            for key, value in piece_counts.items():
+                counts[key] += value
+            rows.extend(piece_rows)
         wide, narrow = summarize(rows, rate, 2), summarize(rows, rate, 3)
         report.writerow([date, site, name, rate, *counts.values(), len(rows), *wide, *narrow])
         arrivals.extend((name, rate, *row) for row in rows)
