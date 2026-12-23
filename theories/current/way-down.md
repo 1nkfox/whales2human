@@ -1,10 +1,10 @@
-# T-NNNN · A type of call for the way down
+# T-1947 · A type of call for the way down
 
 **Sperm whales off Dominica make the call 5R1, five even clicks, almost only while they dive.** Of 201 such calls by nine tagged whales 96% came on the steep way down, none on the way up and none at the surface. The commonest call, 1+1+3, is made mostly near the surface, and on the way up as well. **At one and the same depth, 60 to 250 m, whales going down make 5R1 in 55% of their calls, and whales going up in 0 of 91.** All nine whales that use both types show the same difference (exact p = .004). **That types of call go with the phase of a dive is not new,** neither here ([F04](../failed/dive-state.md), [T-539](companion-regular.md)) nor in print. New are the comparison at one depth, the count whale by whale, and the whales that do otherwise. It is exploratory: every open table with types and depth holds these same tags.
 
 ![Depth and vertical speed at each call, 5R1 on the left and 1+1+3 on the right](../../experiments/way-down/results/calls.png)
 
-2026-12-23 · exploratory, awaits new tags · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Output](../../experiments/way-down/results/)
+2026-12-23 · exploratory, awaits new tags · @boris-timofeenko · [#1947](https://github.com/DenisSergeevitch/whales2human/pull/1947) · [Output](../../experiments/way-down/results/)
 
 ## Why it matters
 
