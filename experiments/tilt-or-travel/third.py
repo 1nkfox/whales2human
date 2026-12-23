@@ -85,6 +85,38 @@ def run(label, events, wait, detail=False):
             describe(test, predict, pred, loss, wait)
 
 
+def diagnostics(views, primary):
+    """Post-score checks. Never change selection or forecasts above."""
+    predict, _ = fixed.fit([e for e in primary if e.day in fixed.TRAIN])
+    by_day = {v[0]: v for v in views}
+    for day in NEW:
+        flow = Counter()
+        loose = list(fixed.cases(by_day[day], 0, flow, third=True, allow_clash=True))
+        print("allow clashes", day, dict(flow))
+        if loose:
+            pred = predict(loose)
+            fixed.report("contaminated", loose, fixed.errors(loose, pred))
+            for e, p in zip(loose, pred):
+                print("contaminated case", e.day, e.line, e.n, e.q, e.y, *p[2:])
+
+    adult, other = (by_day[day][1] for day in ("16_133a", "16_133b"))
+    scored = {e.line for e in primary if e.day == "16_133b"}
+    pairs = [(i, j, k, (t[0]-u[0])/S) for t, i, _, k in adult for u, j, _, _ in other
+             if 4 <= len(t) == len(u) and max(abs(np.diff(t)-np.diff(u))) <= S//500]
+    left = Counter(r[0] for r in pairs)
+    right = Counter(r[1] for r in pairs)
+    for i, j, k, dt in pairs:
+        if left[i] == right[j] == 1:
+            print("clock pair", i, j, k, dt, "scored", j in scored)
+
+    original = [e for v in views if v[0] in fixed.DAYS for e in fixed.cases(v, 0, Counter())]
+    old = {e.line for e in original if e.day in fixed.TEST}
+    repeated = [e for e in primary if e.day in fixed.TEST and e.line in old]
+    print("shared lines", sorted(e.line for e in repeated))
+    if repeated:
+        fixed.report("shared at three", repeated, fixed.errors(repeated, predict(repeated)))
+
+
 def main(s01, sensors, s19):
     views = list(fixed.inputs(fixed.annotations(s01), sensors))
     views += list(fixed.inputs(fixed.annotations(s19, extra=True), sensors,
@@ -119,6 +151,7 @@ def main(s01, sensors, s19):
     run("spaced", spaced, wait)
     big = Counter(e.day for e in primary if e.day in fixed.TRAIN).most_common(1)[0][0]
     run("omit "+big, [e for e in primary if e.day != big], wait)
+    diagnostics(views, primary)
 
 
 if __name__ == "__main__":

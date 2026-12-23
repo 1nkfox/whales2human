@@ -96,9 +96,11 @@ def prefix(t, line, marks, owners, third=False):
     return log((a+b)/S), (a-b)/(a+b)
 
 
-def cases(view, offset, flow, third=False):
+def cases(view, offset, flow, third=False, allow_clash=False):
     day, rows, signals, stop, step = view
     marks, owners = zip(*sorted((x, i) for t, i, _, _ in rows for x in t))
+    if allow_clash:  # Remove only the competing-mark veto for the coverage audit.
+        marks, owners = (), ()
 
     def read(end, depth_only=False):
         if end < S//2 or end > stop:

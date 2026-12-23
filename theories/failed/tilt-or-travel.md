@@ -4,8 +4,8 @@
 later cases the tag was rising with the nose angled down. All five ended
 shallower, as both models predicted. Allowing an accelerating opening to
 predict more travel toward the nose raised the error in metres squared
-from **0.284 to 0.302**. Retire this forecast. Whether the effect reverses
-when the nose points up is unresolved.
+from **0.284 to 0.302**. Retire this forecast. [Waiting for click three](#what-if-we-decide-exactly-on-click-three)
+restored eight nose-up cases, all in one excerpt, and also raised error.
 
 [T-1955](https://github.com/DenisSergeevitch/whales2human/pull/1955)
 · @sotnik000 with OpenAI Codex · 23 December 2026 · exploratory
@@ -149,3 +149,115 @@ A future test needs synchronized independently assigned sources, both
 orientations across several encounters and a deadline checked for coverage
 before reserving outcomes. That would separate ordinary surfacing from
 a response that changes direction with posture.
+
+## What if we decide exactly on click three?
+
+**Eight of the 17 missed cases returned. The interaction still hurt.**
+On the previously used recordings, the two fits made 19 forecasts.
+Giving acceleration a different effect for nose up and nose down
+increased mean squared error by **4.08%**, from .188014 to .195694 m².
+On the two additional dates, **none of 108 outside starts qualified**.
+The new rule failed on reused data. Its transfer to an independently
+labelled encounter is unscored.
+
+[Follow-up plan before new scores](https://github.com/sotnik000/whales2human/blob/f7dc30236db912f5c2e69e5c7bee5aa2114da832/experiments/tilt-or-travel/third-plan.md)
+· [Additional checks after scoring](../../experiments/tilt-or-travel/third-plan.md#additional-checks-after-the-primary-score)
+· [Commands](../../experiments/README.md#at-click-three)
+
+### Two more dates, no eligible conflicts
+
+Apply the frozen models to dates outside the original 12. Assayag et al.'s
+[S19A](../../SOURCES.md#s19a-retagged-deployment) Focal and Whale fields
+agree on all 186 rows of 103a and 133a. Use local outside roles and the
+native [S06](../../SOURCES.md#s06-depth-and-posture) 10 Hz clock.
+The 133a [clock comparison](jocasta.md) supports S19A times as supplied.
+Using the S01 time instead would move every start by 7,446.3355 seconds.
+Both deployments have a depth reading over 20 m after the last series.
+This supports continuing attachment without proving it. These dates have
+appeared in [other work](../current/count-repeat-transfer.md). They are
+separate recordings from the original test, drawn from the same collection.
+
+| 2016 date | Tag | REC | Series / clicks | Outside | Competing mark | No prior conflict among remaining | Scored |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Apr 12 | 103a | 14 | 134 / 659 | 87 | 28 | 59 | 0 |
+| May 12 | 133a | 8 | 52 / 266 | 21 | 13 | 8 | 0 |
+
+After scoring we also let in all 41 competing prefixes. **Even then,
+no outside start had the required pitch and pressure disagreement.**
+With movement sampled 0.5 s earlier, line 3699 on 133a alone qualified
+(3.01687 to 3.03224 m²). Sampling 0.5 s later left none. We kept the
+recorded clock. A missing opportunity says nothing about a response.
+
+### What the third mark changed
+
+The decision, competition check, last movement sample and five-second
+target now follow the third recorded mark, however long it takes. Tilt
+and prior travel must still oppose each other before mark one. Both
+models know how long we waited and how the wearer moved by mark three.
+Refit both on the same seven earlier dates. The interaction slope was
++.04511 m per training SD. Exposure to the fixed-clock results makes
+the reanalysis exploratory.
+
+| S01 panel | Outside | <3 marks | Tiny gap | Competing mark | History or stop | No conflict | Scored |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Earlier | 1525 | 7 | 3 | 666 | 23 | 650 | 176 |
+| Later | 273 | 0 | 0 | 88 | 0 | 166 | 19 |
+
+No missing outcomes after eligibility in any panel. The same five
+original later decisions remain. On just those lines, error at click
+three rose from .499935 to .507458 m². Comparing .188014 directly to
+the old .283874 as a timing benefit would change the sample, training
+and target together. The checked scripts reproduce both clocks.
+
+Of the original 17 nose-up conflicts, lines 3073–3080 and 3084 had
+a competing mark by click three. The other eight all had a shorter
+second gap, in one REC on 100b. Six ended shallower. In two, the rise
+was already underway at issue. Both models predicted a rise in all
+eight. The interaction helped only two, raising error from .015270 to
+.017542 m². At line 3065 the nose pointed up, but the tag went 9.2 cm
+deeper. The update predicted a 20.5 cm rise instead of 19.4 cm.
+Across 11 nose-down cases, error rose from .192842 to .200203 m².
+
+| Later tag | Cases | Base | Add interaction | Cases helped | Gain omitting date |
+|---|---:|---:|---:|---:|---:|
+| 091a | 4 | .414904 | .436765 | 1 | −.000590 |
+| 100b | 14 | .026133 | .027686 | 5 | −.010744 |
+| 134a | 1 | .123006 | .122632 | 1 | −.011707 |
+
+097a and 115b again had no decisions. Zero and persistence scored
+.426202 and .319035 m². The gain was −.007680 m², with a descriptive
+95% interval of −.017461 to −.000044 across 27 ordered date resamples.
+Only three dates contributed. The required 2% gain, majority of dates,
+minimum ten cases per orientation and gains in both orientations failed.
+
+### Attempts to break the link
+
+* Of 999 rotations within recording, 796 matched or beat the gain.
+  Eighteen cases could move. The 95th percentile was +.025540 m².
+  Swapping the two gaps while preserving their sum gave a larger gain
+  (+.001096 m²), though both swapped forecasts were worse in absolute terms.
+* Shifting motion ten seconds earlier gave a 2.64% improvement with
+  the opposite slope (8.20318 to 7.98660 m² on 20 cases). Simply
+  repeating prior travel scored .16602. That check uses future sounds
+  to probe timing and cannot be used as a live forecast.
+* Among 11 cases still in conflict at issue, error rose from .147031
+  to .149813. Rebuilding at −0.5 and +0.5 s gave losses of 2.40%
+  (21 cases) and 3.74% (25). Requiring 5° and 5 cm lost 17.01%
+  (4 cases). Spacing decisions by 6 s lost 1.47% (13). Leaving out
+  061b, the largest training date with 80 cases, lost 2.13%.
+* The other tag on May 12, 133b, has **no Focal values** in S19A.
+  Treat all starts as anonymous marks on this one 12.5 Hz view.
+  Among 157 series (14 REC, 910 clicks), 56 had competing marks, 85
+  lacked conflict and 16 qualified. Error rose from .285691 to .311120
+  m², eight cases helped and eight hurt. The −0.5 s check improved
+  by 0.69% on nine cases. This cannot identify a listener. Rechecking
+  the [nine paired timing matches](jocasta.md) after scoring gave
+  offsets of 109.2366–109.3769 s. **None** of the 16 scored cases
+  matched. Full trains serve only this retrospective check.
+
+The second implementation reproduced the 19 labelled predictions and
+both empty dates. S19A and S01 line numbers are local to each CSV.
+The next useful recordings would contain both shortening and lengthening
+openings in each orientation, with independent caller assignments and
+enough pre-onset disagreement on several dates. Inspect eligibility
+before looking at the later movement.
