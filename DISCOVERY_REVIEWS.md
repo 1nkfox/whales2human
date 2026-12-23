@@ -43,6 +43,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1685](https://github.com/DenisSergeevitch/whales2human/pull/1685), revised after a review by @RenatBogdanov: shuffle bands are no longer called intervals, the mixing of the shuffle is checked, and the claim is limited to these seven clans. No discovery changed and the progress bar is unchanged. [Calls of one clan](theories/current/contrast.md) resemble each other more than chance in the Pacific. Exploratory, one ocean.*
 
+*2026-12-22 · @Nafarion · [#1708](https://github.com/DenisSergeevitch/whales2human/pull/1708). No discovery changed. [Relative pace](theories/failed/relative-role.md) failed across type switches. Within-type rank persistence does not establish coordination.*
+
 *Reviewed 2026-12-22 in [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699). No discovery changed and the progress bar is unchanged. [A map of dialects inside clans](theories/failed/dialect-map.md) shows no clear change with distance.*
 
 *Reviewed 2026-12-23 in [#1712](https://github.com/DenisSergeevitch/whales2human/pull/1712). No discovery changed. [T-1712 · Vertical course](theories/current/course-error.md) had fewer than five comparisons per date and no verified arrivals. No progress check changed.*
@@ -2915,6 +2917,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1596](https://github.com/DenisSergeevitch/whales2human/pull/1596) · No discovery changed. [T-1596 · Depth band exit](theories/failed/buzz-band-exit.md) lost to movement and buzz history on three of four transfer dates.
 
+*Reviewed 2026-12-22 in [#1711](https://github.com/DenisSergeevitch/whales2human/pull/1711). No discovery changed. [T-1711](theories/current/next-approach.md) fixes a test for film logs that nobody here has seen, and shows how the rule did on made-up logs. It has no result yet and changes no progress check.*
 2026-12-22 · [#1704](https://github.com/DenisSergeevitch/whales2human/pull/1704) · @Dmitlaw · No discovery changed. [T-1704 · Where click three falls](theories/failed/coda-midpoint.md) gave more error than the returning role’s history when averaging six dates. A post hoc check found that the real order also beat shifted calls when predicting marks already made. The [paired replay](theories/failed/coda-midpoint.md#sam-and-tbb-on-1-april-2015) split by direction in one reused bout. No listener check or change to the bar.
 
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
