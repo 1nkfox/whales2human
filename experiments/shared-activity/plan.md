@@ -120,3 +120,19 @@ full added vector. No per-label selection by outcomes. Report leading
 label counts. No transfer claims for labels missing in May. These are
 falsification checks only. Stop after these and independent verification
 on this material, without tuning bin widths or targeting rare subgroups.
+
+### 2026-12-23 · Response to an independent decomposition
+
+[@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1837#issuecomment-7974846405)
+already reported that hiding the partner history does not hurt average
+wearer log loss. Verify that main-panel calculation using our original
+fits, keeping both the segment selection and future test flags unchanged.
+Use the four-state fit. Forecast each role separately with own past only
+(integrate the other emission out at every step), and reveal the other
+past one bin, two bins or all bins back, i.e. the last k observed flags.
+Compare marginal log losses at the same boundaries. Sum both role losses
+at each level. Decompose separate minus joint loss into changes in fit,
+revealing just the latest bin, adding the preceding one, adding the
+rest, and scoring the joint distribution instead of the product of its
+marginals. Report by date and equal-date averages as before. All outcomes
+already seen. No criterion change or biological interpretation.
