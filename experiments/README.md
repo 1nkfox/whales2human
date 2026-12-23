@@ -26056,6 +26056,37 @@ The [post hoc review](pulse-confirmation/review.md) checks 50 and 11
 eligible mixtures, B marks in 110 and 233 confirming frames, raw logit
 gains +2.650 and +1.028 and confirmed logit gains +.107 and −.174.
 
+## Which pulse confirmed the alarm
+
+[T02 report](../theories/failed/pulse-origin.md) · [Plan and file list](pulse-origin/plan.md)
+· [Additional checks](pulse-origin/challenge.md). From [S04](../SOURCES.md#s04-may-recordings)
+place the 17 original FLAC/XLS pairs plus sw140b 19 and 21 in DATA/S04
+outside the checkout. Use the original names, e.g. sw140a_Coda_15.flac.
+The first command below installs the tested packages in an active
+Python 3.14 environment. The independent check also needs ffmpeg
+(tested with 9.1). Set DATA to the external directory.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+python3 -I experiments/pulse-origin/audit.py "$DATA" > "$DATA/alarms.txt"
+python3 -I experiments/pulse-origin/check.py "$DATA" "$DATA/alarms.txt"
+```
+
+All 38 files are checked against the three manifests before scoring.
+Expect 2,648 and 2,108 ticks, late prefix counts [0,1,4,4,5] and
+[0,0,0,0,2] at −10, −2, 0, +2, +10 ms. Times t, j, k in the alarm
+log are zero-based 10 ms indices. Eight winning frames started after
+the mark. Only four on May 20 straddled it (4/4 pass at the mark,
+1/4 at −2 ms), none on May 23. The 23 ready frames pass by construction.
+In the checker, sum the two columns after `all prefixes` separately
+for the post hoc rescan (1/12 at −2 ms, 5/12 at the mark). At tick
+17140 the pre-mark comparison is .681 against .366 and .409.
+Paired comparisons give 4 raw,
+2 robust and 0 slip-resistant wins on a15/b19, no comparisons on
+a16/b21. The checker uses only the exported tick and candidate indices
+to recompute each late case, then compares it to the report (verified 12).
+No manual peak selection.
+
 ## Pacific five of six
 
 [T-868](../theories/failed/pacific-edges.md). Use Python 3.11+ and
@@ -45635,3 +45666,15 @@ largest miss and gain on each date by the seventh mark's source row.
 The last block flags three original decisions beyond estimated wear on
 both tags and rebuilds the comparison with a 30 s inward buffer.
 Expect 1,225 matches and squared errors of 0.11467830 and 0.12522954.
+
+## T-1827 Descent beat
+
+[Result](../theories/failed/descent-beat.md) · [Plan](descent-beat/plan.md) · [Replay, scorer, checks and second program](descent-beat/README.md) · [Errors by date](descent-beat/dates.csv)
+
+```sh
+python3 -I experiments/descent-beat/score.py clall.txt ListOfTagsUsed.txt score
+python3 -I experiments/descent-beat/recount.py clall.txt ListOfTagsUsed.txt
+```
+
+Two files of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) are needed and stay outside this repository. Expect a forecast error of 182.0 → 189.6 m on set A and 112.1 → 120.7 m on set B.
+
