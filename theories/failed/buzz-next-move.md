@@ -89,10 +89,11 @@ The first scorer matched the minutes of two tags by their number. They begin up 
 | --- | ---: | ---: |
 | All four moves, all dates | p .22 | p .30 (one step: .21 and .28) |
 | All four moves, without 12 September | p .054 | p .086 |
+| Leaving the surface alone, all dates | ×1.17, p .083 | ×1.17, p .077 (one step: .053 and .047) |
 | 241a/b leave the surface | ×1.59, p .011 | ×1.50, p .015 |
 | 241b listens to 241a, which ran 35 s over | ×2.11, p .017 | ×1.92, p .029 |
 
-Without 12 September leaving the surface alone gives ×1.46, p = .009 (.006 as scored). It was picked after the score from one of seven variants and four moves, and it is this link that 2005 did not repeat. The numbers in the sections on 2019 above are as first scored.
+With the planned one-step slope leaving the surface alone now falls just under .05, not corrected for four moves. Without 12 September leaving the surface alone gives ×1.46, p = .009 (.006 as scored). It was picked after the score from one of seven variants and four moves, and it is this link that 2005 did not repeat. The numbers in the sections on 2019 above are as first scored.
 
 ## What would settle it
 
