@@ -100,3 +100,31 @@ on changes. Rotate with positive roll, one draw per file with cases.
 Add a collision check for #636 and #1470. Drop a quartet if any OTHER
 row's marked click lies within 5 ms inclusive of A, C or D opening.
 This uses later labels for sensitivity only.
+
+### After accuracy · 2026-12-23
+
+May level copying scored 41/66 against 32 spectrum and 30 recency.
+The same rule lost to spectrum on Remote. Check mechanism, no new
+success criterion. On the 30 May different-role contests count how
+often level selects D's marked role, how often it would select A
+every time by chance given the observed choices and role frequencies
+within each file (expected correct under uniform permutation of
+selection), and compare that to spectrum. Repeat for same-role contests
+where possible. Give every tag and deletion. If the apparent level
+gain comes from tag position it should favor the correct role yet
+need not help between like roles. Level comparisons also at −20 ms.
+Report what happens to both controls when the loudest squared sample
+in the on-mark segment is less than four times that in the earlier
+segment for any of A C D (drop that row). Retain all in primary.
+Class B beat C in all three worksheet panels. This comparison conditions
+on A differing from C and deserves a separate selection audit.
+
+### After level split · 2026-12-23
+
+Following the 26/30 role match, rotate the whole D waveform feature
+bundle within each file's mixed-role contests, as in the primary
+rotation but restricted to these contests. Measure both level's
+selection of the labelled role and its extra correct endings over
+always choosing A (20/30), a strong alternative discovered here.
+Report whether a choice ever changes the outcome against A when
+the role matches. Check both dates separately, 999 draws per set.

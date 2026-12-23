@@ -124,10 +124,19 @@ def prepare(root,detectors):
                         cnt['missing']+=1
                         continue
                     l,h,k = [v[1] for v in f]
+                    def peak(u):
+                        j = int(u*fs+D(".5"))-fs//1000
+                        return float(np.max(np.abs(x[j:j+fs//250].astype(float))))
+                    early = [feature(x,fs,u,-20) for u in on]
+                    assert all(v is not None for v in early)
+                    e,g,m = [v[1] for v in early]
                     panels[name].append(dict(file=stem,day=day,i=i,line=w[-1][1],a=a,b=b,c=c,d=d,
-                        pick=pick,level=abs(l-k)<abs(h-k),before=similar(*(feature(x,fs,u,-20) for u in on)),
+                        levels=(l,h,k),pick=pick,level=abs(l-k)<abs(h-k),before=similar(*(feature(x,fs,u,-20) for u in on)),
+                        noise=abs(e-m)<abs(g-m),strong=all(peak(u)>=2*peak(u-D(".02")) for u in on),
                         diff=f[0][0]-f[1][0],sound=f[2][0],roles=[r[4] for r in w],
                         clear=all(p[-1]<q[0] for p,q in zip(t,t[1:])),
+                        isolated=not any(abs(z-u)<=D(".005") for j,u in zip((i-3,i-1,i),on)
+                                         for k,row in enumerate(s) if j!=k for z in row[2]),
                         unique=not any(duplicate(p,q) for p,q in zip(t,t[1:]))))
     return panels,flow
 
@@ -153,3 +162,126 @@ if __name__=='__main__':
     for name,panel in sorted(panels.items()):
         print(name,dict(flow[name]))
         support(panel)
+
+
+def correct(r,rule):
+    a,b,c = r['a'],r['b'],r['c']
+    return (r[rule] if rule in 'abc' else
+            (b if a==b else c) if rule=='vote' else
+            a if r[rule] else c)==r['d']
+
+
+def stats(p):
+    switch = [r for r in p if r['pick']]
+    return (len(p),*[sum(correct(r,k) for r in p) for k in ('pick','c','a','b','vote','level')],
+            len(switch),*[sum(correct(r,k) for r in switch) for k in 'ac'])
+
+
+def rotations(p):
+    rng = np.random.default_rng(1841)
+    by = defaultdict(list)
+    for r in p:
+        by[r['file']].append(r)
+    scores = []
+    for _,group in sorted(by.items()):
+        delta = np.stack([r['diff'] for r in group])
+        x = np.stack([r['sound'] for r in group])
+        wins = np.array([int(correct(r,'a'))-int(correct(r,'c')) for r in group])
+        dots = delta@x.T
+        scores.append([sum(wins[dots[np.arange(len(group)),np.roll(np.arange(len(group)),i)]>1e-12])
+                       for i in range(len(group))])
+    obs = sum(s[0] for s in scores)
+    assert obs==stats(p)[1]-stats(p)[2]
+    null = np.array([sum(s[rng.integers(len(s))] for s in scores) for _ in range(999)])
+    print('rotation',obs,(null<obs).sum(),(null==obs).sum(),round(null.mean(),3))
+
+
+def score(name,p):
+    print(name,stats(p))
+    rotations(p)
+    base = [r for r in p if r['before'] is not None]
+    print('background',len(base),sum(correct(r,'pick') for r in base),sum(correct(r,'before') for r in base))
+    for k in ('clear','unique','isolated'):
+        print(k,stats([r for r in p if r[k]]))
+    print('ABB',stats([r for r in p if r['b']==r['c']]))
+    for day in sorted({r['day'] for r in p}-{'?'}):
+        print(day,stats([r for r in p if r['day']==day]),'omit',stats([r for r in p if r['day']!=day])[:3])
+    if name=='xls-May':
+        print('no140a',stats([r for r in p if not r['file'].startswith('sw140a')]))
+        for day in ['2018-05-20','2018-05-23','both']:
+            q = [r for r in p if r['roles'][0]!=r['roles'][2] and day in (r['day'],'both')]
+            print('role',day,stats(q),sum(r['pick']==(r['roles'][0]==r['roles'][3]) for r in q),
+                  sum(correct(r,'a' if r['roles'][0]==r['roles'][3] else 'c') for r in q))
+
+
+if __name__=='__main__' and sys.argv[2]=='score':
+    lines = []
+    for name,p in sorted(panels.items()):
+        score(name,p)
+        if name.startswith('xls'):
+            lines.extend(f"{r['file']}:{r['line']}:{int(r['pick'])}:{r['d']}\n" for r in p)
+    print('worksheet digest',hashlib.sha256(''.join(sorted(lines)).encode()).hexdigest())
+
+
+def choices(group,k):
+    by = defaultdict(list)
+    for r in group:
+        by[r['file']].append(r)
+    obs = exp = 0
+    for q in by.values():
+        na = sum(t[k] for t in q)
+        same = [t['roles'][0]==t['roles'][3] for t in q]
+        obs += sum(t[k]==u for t,u in zip(q,same))
+        exp += (na*sum(same)+(len(q)-na)*(len(q)-sum(same)))/len(q)
+    return int(obs),round(float(exp),2)
+
+
+if __name__=='__main__' and sys.argv[2]=='score':
+    for name,p in sorted(panels.items()):
+        q = [r for r in p if r['strong']]
+        print('strong',name,stats(q),'earlier level',sum(correct(r,'noise') for r in p))
+    for tag in ('sw140a','sw140b','sw143a','all'):
+        for omit in range(1+(tag!='all')):
+            for unequal in [True,False]:
+                q = [r for r in panels['xls-May'] if (r['file'].startswith(tag) != bool(omit) or tag=='all')
+                     and (r['roles'][0]!=r['roles'][2])==unequal]
+                print(tag,omit,unequal,stats(q),*(choices(q,k) for k in ('level','pick','noise') if unequal))
+
+
+def mixed(p):
+    by = defaultdict(list)
+    for r in p:
+        if r['roles'][0]!=r['roles'][2]:
+            by[r['file']].append(r)
+    tables = []
+    for _,group in sorted(by.items()):
+        def trial(j):
+            role = hits = diff = 0
+            for i,r in enumerate(group):
+                a,c,_ = r['levels']
+                z = group[(i-j)%len(group)]['levels'][2]
+                take = abs(a-z)<abs(c-z)
+                same = take==(r['roles'][0]==r['roles'][3])
+                gain = correct(r,'a' if take else 'c')-correct(r,'a')
+                role += int(same)
+                hits += gain
+                diff += int(same and gain!=0)
+            return role,hits,diff
+        tables.append([trial(j) for j in range(len(group))])
+    rng = np.random.default_rng(1841)
+    obs = np.sum([s[0] for s in tables],axis=0)
+    sims = np.array([np.sum([s[rng.integers(len(s))] for s in tables],axis=0) for _ in range(999)])
+    print('mixed',len(p),obs,(sims<obs).sum(0),(sims==obs).sum(0),sims.mean(0))
+
+
+if __name__=='__main__' and sys.argv[2]=='score':
+    may = panels['xls-May']
+    for day in ['2018-05-20','2018-05-23','both']:
+        mixed([r for r in may if day in ('both',r['day'])])
+    for name,p in sorted(panels.items()):
+        if name.startswith('xls'):
+            for cls in 'acd':
+                case = next((r for r in p if r['pick'] and
+                             (r['d']==r[cls] if cls!='d' else r['d'] not in (r['a'],r['c']))),None)
+                if case:
+                    print(name,cls,case['file'],case['line'],[case[j] for j in 'abcd'])

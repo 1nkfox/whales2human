@@ -3831,6 +3831,10 @@ sorted distances and linear programming for the hindsight bounds.
 It checks every forecast, reports the two young savings −0.664384°
 and −1.069429°, and prints `young rotation tail 13 / 20`.
 
+## T02 · Which ending sounds closer?
+
+[Plan](audible-returns/plan.md) · [Replay and results](../theories/failed/audible-returns.md#replay). Expect 32/66 and 29/52 vs recency 30 and 24. Two alternative segmentations, level and role controls, separate reconstruction.
+
 ## Vertical gap
 
 [T-49 evidence](../theories/current/convergence.md) · [plan](convergence-plan.md) ·
