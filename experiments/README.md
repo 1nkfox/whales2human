@@ -36647,6 +36647,20 @@ they exist, and `--posthoc-split`. All frozen and earlier post hoc lines are
 unchanged, including `VERDICT: supported`. The two case tables still agree on
 all 1,774 intervals, apart from the 47 `target_line` blanks.
 
+## Joining when others are calling
+
+[Result](../theories/current/joining-when-busy.md) · [plan](joining-when-busy-plan.md) · [first program](joining_when_busy.py), [output](joining-when-busy.txt) · [second program](joining_when_busy_check.py), [output](joining-when-busy-check.txt). Inputs in `$D` as for [joining beyond the own cycle](#joining-beyond-the-own-cycle). Python 3.12 and numpy 2.3.5.
+
+```sh
+python3 -s -E experiments/joining_when_busy.py "$D" power      # what the data could show, 30 s on 10 cores
+python3 -s -E experiments/joining_when_busy.py "$D" score      # the 13 days that decide
+python3 -s -E experiments/joining_when_busy.py "$D" checks
+python3 -s -E experiments/joining_when_busy.py "$D" pooled --studies 300    # all 14 days, not planned
+python3 -s -E experiments/joining_when_busy_check.py "$D" --studies 2000
+```
+
+The first program stops unless it finds T-548's published 1.9233. Expect `13 days: slope -0.1327, widest range -0.765 to +0.500 (wearer jackknife, t)`, `NOT SHOWN` and `NOT EXCLUDED`.
+
 ## In step through the last round
 
 [Plan](in-step-plan.md) · [scorer](in_step.py) · [independent recount](in_step_check.py) · [post hoc checks](in_step_posthoc.py) · [recorded outputs](in-step-checks.md) · [result](../theories/failed/last-round.md).

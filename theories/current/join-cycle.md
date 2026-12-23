@@ -7,7 +7,9 @@ ratio is 1.92 (1.03–3.60), a narrow survival. The excess sits mainly in other-
 whose pulse interval matches the wearer's. Without them the effect is not distinguishable
 from none: HR 1.49 (0.89–2.50) per tag and 1.38 (0.82–2.30) per voice. This is an open
 question, not a discovery. (Earlier versions of this status line: "supported on reused
-recordings (exploratory)", then the same status without the per-voice numbers.)
+recordings (exploratory)", then the same status without the per-voice numbers.) *Added 23
+December 2026:* whether joining weakens when other whales are already calling is
+[not shown](joining-when-busy.md), for lack of data.
 
 **Matched to each voice's own silences (post hoc), other voices (annotated non-wearer roles)
 start a coda in the first second after a tag wearer's coda onset about 1.5 times as often as
