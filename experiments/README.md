@@ -41188,6 +41188,30 @@ rebuild of all pair assignments and endpoint counts. On unshifted
 clocks the pooled B starts are 2/3 versus 2/3 after the cue and 1/3
 versus 1/3 before it. The forecast abstains under its support rule.
 
+## T01 matched lead-lag around partner buzz starts
+
+[Draft PR #1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) ·
+[result](../theories/current/buzz-lead-lag.md) · [plan](buzz-lead-lag/plan.md) ·
+[pre-score timing and grouping decisions](buzz-lead-lag/decisions.md).
+Uses S160W `Supplementary_data.Rdata` pinned at SHA-256
+`aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`.
+No input or case rows are distributed. Run with Python 3.11.9,
+`rdata==1.0.0`, NumPy 1.26.4 and pandas 2.2.3:
+
+```sh
+"$P" -I experiments/buzz-lead-lag/score.py "$D/Supplementary_data.Rdata" --cases "$D/cases.csv"
+"$P" -I experiments/buzz-lead-lag/check.py "$D/Supplementary_data.Rdata" "$D/cases.csv"
+```
+
+Expect 9 matched anchor pairs over 241 (3), 244 (0), 255 (0) and 259 (6).
+No deployment reaches the planned 10-pair support floor. The independent
+implementation rebuilds each matched pair and contrast; it prints
+`Independent recount agrees with every case/control match and contrast.`
+Output includes local row locators and belongs outside the checkout. Minute
+grid offsets are resolved by taking B's last full interval ending by A's
+start and first full interval beginning after A's cue minute ends; this does
+not establish an arrival or hearing.
+
 ## Which opening orders could change
 
 [T02 · Open question](../theories/current/answer-order.md) · [Plan](answer-order-plan.md) · [Additional plan](answer-order-specificity-plan.md) · [Checks](answer-order-checks.md)

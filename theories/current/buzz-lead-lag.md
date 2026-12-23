@@ -1,0 +1,32 @@
+# T01 · Paired buzz starts: matched lead-lag comparison
+
+**Inconclusive on the planned support rule.** The fixed match produced 9 case-control anchor pairs across four previously studied 2019 paired deployments. The plan required 10 per deployment and at least three supported deployments; none reached 10. The signed contrasts vary by direction, so the available cases do not settle whether the receiver's own activity can account for an apparent post-start increase.
+
+@SeiOkami with OpenAI Codex · [Draft PR #1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) · exploratory reuse · [plan](../../experiments/buzz-lead-lag/plan.md) · [pre-score decisions](../../experiments/buzz-lead-lag/decisions.md) · [scorer](../../experiments/buzz-lead-lag/score.py) · [independent check](../../experiments/buzz-lead-lag/check.py).
+
+## Question and closest work
+
+At an A-tagged donor start minute, compare the receiver B's marked-start outcome in its last complete minute before A's minute with B's outcome in the first complete minute after A's minute. Subtract the same lead-to-lag change around a matched A minute with no marked start. The matching uses pair and B/A activity and movement history only before either B outcome. It does not select only receiver-quiet moments. The leads are negative-control outcomes; the metric is a minute-level association and cannot show reception or causation.
+
+Closest is [T-368](../failed/buzz-direction.md), which forecasts B's next-minute start after an additional A start and requires a recent B-start gap. [#339](../failed/buzz-copy.md) used a role-swapped reversal over mostly the same minute pairs. [T-1457](buzz-start-or-carry.md) compared a new A start with an ongoing-buzz minute, but had only one fully matched contrast in each of three old groups. The present test instead measures within-recipient lead-lag asymmetry against matched no-start anchors. All S160W dates were already used in those and other analyses; this is not replication or an independent holdout.
+
+## Results by direction
+
+| Deployment group | Direction | Eligible A anchors (start / no start) | Matched pairs | Mean difference-in-differences |
+| --- | --- | ---: | ---: | ---: |
+| 241 | 241a → 241b | 230 / 253 | 2 | 0.000 |
+| 241 | 241b → 241a | 213 / 268 | 1 | −2.000 |
+| 244 | 244a → 245a | 47 / 129 | 0 | — |
+| 244 | 245a → 244a | 44 / 131 | 0 | — |
+| 255 | 255b → 255c | 95 / 148 | 0 | — |
+| 255 | 255c → 255b | 107 / 136 | 0 | — |
+| 259 | 259a → 259b | 96 / 76 | 3 | −0.667 |
+| 259 | 259b → 259a | 102 / 70 | 3 | +0.667 |
+
+Each difference is `(B lag start − B lead start) at the A-start anchor − the same difference at its matched A-zero anchor`. The deployment totals are 3, 0, 0 and 6 pairs. No group meets the planned 10-pair floor. Therefore there is no supported group mean, leave-one-group-out estimate, or decision-level sign-flip result. Empty directions were not assigned zero effects. The independent implementation rebuilt all 9 assignments and their contrasts exactly.
+
+## Limits and next test
+
+The four pair grids differ by seconds, so B lead is the last complete B interval ending by A's minute start, and B lag is the first complete B interval starting after A's minute ends. Minute labels do not bound arrival or within-minute order. `BUZZ_pres` records start presence, not buzz duration, an ongoing buzz, or whether B heard A. The very small matched sample also makes the estimate underpowered even before considering repeated individuals and shared prey or dive phase.
+
+No discovery or progress-bar check changes. The result is **hold** because the narrow test is unresolved by insufficient matched support. A next test needs more distinct paired deployments with full start annotations and synchronized, bounded arrival times; do not treat minutes or opposite directions as independent animals.

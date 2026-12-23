@@ -3410,6 +3410,15 @@ Link only. No raw tracks, code or tables redistributed.
   241a/b, 244a with 245a, 255b/c and 259a/b. Use the published
   S164F assignment to exclude double deployments.
 
+  [T01 matched lead-lag, @SeiOkami, #1914](https://github.com/DenisSergeevitch/whales2human/pull/1914)
+  uses `mtab` `ind`, `datetime`, `depth_first`, `BUZZ_pres` and
+  `fitBool_baseline` on 241a/b, 244a/245a, 255b/c and 259a/b. A
+  minute-grid lead-placebo association reanalysis on previously used
+  recordings; no raw source rows are redistributed. Credit Wensveen et
+  al. and the 3S-2019-OPS field and annotation teams above. The source
+  article is CC BY 4.0; the ledger identifies no separate license for
+  the study repository.
+
 - [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
   Consulted for the field names. No supplied R code executed.
