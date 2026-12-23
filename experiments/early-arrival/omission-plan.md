@@ -56,3 +56,36 @@ Do not use a retrospective coda finder as an online predictor.
   zero of the sum of per-clip optimal margins (gain minus λ times tick count),
   check a realizing assignment and check a direct Cartesian product where tractable.
   Check zero additions against the original predictions. Fixed encounter data only.
+
+## Continuous offsets, follow-up after 5d6adb4d6
+
+The y/p pool had 32 rows on the 19 sheets. On the 17 forecast clips, all 16 screened-in
+candidates, including nine y/p, gave opposite Brier signs by day over the three-point
+timing probe in every role scenario. No candidate lies within 20 ms of an original B
+start or 40 ms of another candidate in its file. Even a ±20 ms shift remains in the
+file. This makes a continuous check possible. We know the discrete extrema already.
+
+* Use a separate implementation with the #1810 independent reader, xlrd, rational
+  sample positions, and logistic regression fitted afresh by BFGS on the older
+  design checked in independent.py. Compare the 17 clips with no additions, then
+  recalculate the discrete extrema by conditioning on total eligible ticks and
+  adding per-clip attainable sums at each count (no ratio optimizer). Verify both
+  daily endpoints and pooled endpoints against the previous routine.
+* Hold all original rows fixed. Permit every one of the 16 finds to be absent,
+  A, or B with a constant real time shift on the whole train anywhere in ±20 ms.
+  For each tick bound eligibility, target and histories with intervals. An onset
+  that can cross t is either at/after t or too recent for an eligible tick.
+  Hence the latest B in an eligible history is the last one certainly before t.
+  Its identity is invariant within a fixed role assignment at that tick. Use lower
+  and upper counts, ranges for due status, age, available clicks, last gap and
+  categories. When eligible or absent are both possible, allow a zero contribution
+  from an omitted tick. Bound the change in squared loss from ranges of logits and
+  their difference. Combine conservative bounds at every eligible tick and sum
+  by clip. Relax dependence across ticks but keep roles consistent per clip.
+  This can lose precision. It does not rely on smooth loss across a label switch.
+* The target is the sign in each May arm with a strictly positive number of scored
+  ticks and positive pooled gain. Compare bounds to individual discrete checks.
+  If the range spans zero, report inconclusive. Scores are floating-point evaluations
+  of real-arithmetic inequalities, not interval-certified machine arithmetic.
+  The extension is about omissions at these locations only. It cannot repair
+  misidentified listed codas, other omissions or dependence within a day.
