@@ -59,5 +59,5 @@ for n, line in enumerate((here / "commands.tsv").read_text(encoding="utf8").spli
             print(f"  {c:3} x -> {y} | {x}")
 if "--table" in sys.argv:
     pathlib.Path(sys.argv[sys.argv.index("--table") + 1]).write_text(
-        "command\tsection\tprogram\tkind\twords or reason\tstarts\tother words\tp crosses .05\tp values\tstopped with an error\n" + "".join("\t".join(map(str, r)) + "\n" for r in rows), encoding="utf8", newline="\n")
+        "command\tsection\tprogram\tkind\twords or reason\tstarts\tother words\tp crosses .05\tp values\tstopped with an error\n" + "".join("\t".join(map(str, r)).rstrip() + "\n" for r in rows), encoding="utf8", newline="\n")
 print(collections.Counter(r[3] for r in rows), "| changed word:", [(r[0], r[6]) for r in rows if r[6]], "| crossed:", [(r[0], r[7]) for r in rows if r[7]], "| stopped:", [(r[0], r[9]) for r in rows if r[9]])

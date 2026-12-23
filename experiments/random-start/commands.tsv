@@ -32,7 +32,7 @@ Galapagos clan mixture	experiments/clan_mixture_gate_posthoc.py	--pacific {D}/S0
 S03 misfit diagnosis	experiments/s03_misfit_diagnosis.py	--pacific {D}/S02/pacific_coda_data.csv --galapagos {D}/S03/codasp.galapagos.20260423.csv --csv experiments/s03-misfit-diagnosis.csv --boot 300 --seed 229
 Historical IDcall fourth-click check	experiments/idcall_w04.py	{D}/idcall/IDcallR_SpermWhaleCodas.csv --csv experiments/idcall-w04-cases.csv --details
 Retagged Dominica ending reproduction	experiments/retagged_closing.py	{D}/S19A/dswp-2014-2016-retagged-maor-2025.csv --csv experiments/retagged-closing-cases.csv --details
-Recent source coverage	experiments/recent_source.py	
+Recent source coverage	experiments/recent_source.py
 Recent source coverage	experiments/recent_source.py	{D} --output {D}/comparisons.json
 Historical coda pace	experiments/watkins/within_coda.py	{D}/S01/sperm-whale-dialogues.csv --train-only
 Historical coda pace	experiments/watkins/within_coda.py	{D}/S01/sperm-whale-dialogues.csv {D}/IDcall/IDcallR_SpermWhaleCodas.csv --csv {D}/watkins-aggregate.csv
@@ -49,7 +49,7 @@ Count order	experiments/count_order.py	{D}/S01/sperm-whale-dialogues.csv {D}/S19
 T-253	experiments/ending_following.py	{D}/S01/sperm-whale-dialogues.csv
 Rhythm reciprocity	experiments/reciprocity.py	{D}/S01/sperm-whale-dialogues.csv {D}/S19A/retagged.csv --out {D}/turns-run
 Positive control	experiments/positive_control.py	{D}/S23/spermwhale_sonar_state_series.csv --explore
-Continuous positive control	experiments/continuous_pos_control_replay_table.py	
+Continuous positive control	experiments/continuous_pos_control_replay_table.py
 Continuous positive control	experiments/continuous_pos_control.py	--selftest
 Continuous positive control	experiments/continuous_pos_control.py	{D}
 Positive rate control	experiments/positive_rate_check.py	--self-test
