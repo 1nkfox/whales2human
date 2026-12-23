@@ -36585,7 +36585,7 @@ python3 -I experiments/join_cycle_check.py "$D" --posthoc-voice
 
 The scorer skips the frozen run. It fits one baseline per recipient voice
 (Tag, REC, Whale), the per-tag baseline plus r = log(1 + the voice's own
-onsets in (t − 60, t]), and both together. It fits each on the frozen cohort
+onsets in (t − 60, t)), and both together. It fits each on the frozen cohort
 and with the IPI-near rows removed. Rotations (default 499) run only for
 the two per-voice fits on the frozen cohort. With 3 processes it took about
 45 minutes on a loaded 4-core machine. `--rotations 0` takes about
@@ -36599,20 +36599,23 @@ the two per-voice fits on the frozen cohort. With 3 processes it took about
   154.1283, median rotated beta 0.010746, p_upper 0.0020, p_lower 1.0000;
   frozen gates applied post hoc: supported`
 - `tag strata + own-rate covariate r, frozen cohort: ... E_own 156.3488,
-  O/E_own 1.7589, beta 0.801783, HR 2.2295, ... CI 1.3768 to 3.6103`; gain
-  0.022534, 9 of 13; beta r 0.811543
-- `voice strata + own-rate covariate r, frozen cohort: ... beta 0.717255,
-  HR 2.0488, ... CI 1.2181 to 3.4460`; gain 0.026155, 10 of 13; beta r
-  0.641025; rotations: median rotated beta 0.060839, p_upper 0.0020,
+  O/E_own 1.7589, beta 0.740777, HR 2.0976, ... CI 1.2619 to 3.4867`; gain
+  0.014449, 8 of 13; beta r 0.265445
+- `voice strata + own-rate covariate r, frozen cohort: ... beta 0.650373,
+  HR 1.9163, ... CI 1.0223 to 3.5919`; gain 0.008754, 9 of 13; beta r
+  -0.034339; rotations: median rotated beta 0.004571, p_upper 0.0020,
   `supported`
 - `voice strata ..., IPI-near rows removed: intervals 1156, events 1003,
   O 139, E_own 113.5446, O/E_own 1.2242, beta 0.319586, HR 1.3766,
   jackknife SE 0.261260, HR 95% CI 0.8249 to 2.2971`; 49 of 1003 alone;
   gain 0.001885, 9 of 12; without 2015-03-02 HR 1.7850
 - `tag strata + own-rate covariate r, IPI-near rows removed: ... beta
-  0.511347, HR 1.6675, ... CI 1.1120 to 2.5006`; gain 0.007585, 9 of 12
+  0.450330, HR 1.5688, ... CI 0.9879 to 2.4913`; gain -0.000111, 9 of 12
 - `voice strata + own-rate covariate r, IPI-near rows removed: ... beta
-  0.448310, HR 1.5657, ... CI 1.0775 to 2.2749`; gain 0.018937, 10 of 12
+  0.334500, HR 1.3972, ... CI 0.8696 to 2.2449`; gain 0.000540, 9 of 12
+
+*Corrected 23 December 2026 (this PR):* r counted a start at t itself until then. The four lines
+with r are new, the others are unchanged. Before, they read HR 2.2295, 2.0488, 1.6675 and 1.5657.
 
 The checker takes about 5 minutes and prints the same six fits, for example
 `POST HOC voice strata, frozen cohort: intervals=1774 events=1617 O=275
@@ -36624,7 +36627,7 @@ include the counterexample `synth_clock`. It has six tags, a wearer every
 2 s and two voices on fixed 1.8 s and 19.8 s pauses at different phases,
 with no response. The frozen model calls it `supported` (HR 14.2885, 19
 rotations). Per-voice strata give β 0 (HR 1.0000). The per-tag baseline
-plus r still gives HR 6.3054, so r alone does not control the rival. The
+plus r still gives HR 7.7971 (6.3054 before the correction), so r alone does not control the rival. The
 scorer self-tests now take about 95 s.
 
 After the code-review check was added, every command in this section was
