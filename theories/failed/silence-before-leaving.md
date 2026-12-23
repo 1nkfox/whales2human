@@ -5,7 +5,7 @@
 **One date matters.** Without 31 March 2015 the earlier window gives 2 against 4.5, p = .08, and the planned rule would say "only the last minute".
 **Corrected on 24 December 2026.** The first score had 19 rests. One of them came from a [fault of the depth sensor](#corrected-a-sensor-fault-made-one-of-the-19-rests), not from a dive. The verdict is the same.
 
-@kateryna-che · [#1606](https://github.com/DenisSergeevitch/whales2human/pull/1606) · 22 December 2026 · exploratory, on reused dates. Question, plan, scoring and recount by Claude (Opus 5.6) through Claude Code
+@kateryna-che · [#1606](https://github.com/DenisSergeevitch/whales2human/pull/1606) · 22 December 2026 · exploratory, on reused dates. Question, plan, scoring and recount by Claude Code
 · [plan, public before the score](../../experiments/deaf-minute/plan.md) · [output without the fault](../../experiments/deaf-minute/mended-output.txt) · as first scored, corrected since: [output](../../experiments/deaf-minute/output.txt), [checks](../../experiments/deaf-minute/checks-output.txt) · [replay](../../experiments/README.md#silence-before-leaving)
 
 ## Why we asked
@@ -66,7 +66,7 @@ The plan, the scorer and the first outputs are kept as they were.
 
 @YevgeniyMovsesov [recounted this from the plan alone](https://github.com/DenisSergeevitch/whales2human/pull/1606) on 17 of the 19 rests, found the same 0 and 3, and named two weak places. Both hold ([check](../../experiments/deaf-minute/after-review-output.txt)).
 
-- **The 19 rests are not 19 separate events.** 090a and 090b were at the surface together on 31 March 2015. The review names one shared rest, and we find three, each ending within seconds on both tags. The table above now stands beside the count with each taken once.
+- **The 19 rests are not 19 separate events.** 090a and 090b were at the surface together on 31 March 2015. The review names one shared rest, and we find three, each ending within seconds on both tags. The count with each taken once now stands under the main table.
 - **One of the 3 hits was certain.** In the rest of 134a every turn filled the earlier window. We first put that down to its short length. The reason is the sensor fault above, and the rest is out.
 
 ## Withdrawn after a comment: the dive comes five to ten minutes after the last coda
@@ -86,7 +86,7 @@ The comment also reports a warning that does not need to know which coda is the 
 - **Power.** A hold as strong as T-1577 reports would have been called "only the last minute" in 46% of made-up seas, "not shown" in 47%. That was computed before the score, with the 19 rests.
 - `Focal` 0 means "not the wearer". Who called, from where, and whether the wearer heard it is not known.
 
-A correction to the plan: of its 22 tags, 061c has no row in the coda table, and ten tags, not nine, were outside T-1577. Six of those ten supply rests. No number changes.
+A correction to the plan: of its 22 tags, 061c has no row in the coda table, and ten tags, not nine, were outside T-1577. Five of those ten supply rests, now that 134a is out. No number changes.
 
 ## What would settle it
 
