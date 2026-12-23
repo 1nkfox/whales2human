@@ -2,7 +2,7 @@
 
 **A table to correct for missing calls, not a finding. Our tag tables list most calls while the wearer is at 2 to 200 m and few while it is at the surface.** Every comparison of calling at two depths needs this. The surface number is uncertain: nearly all of the listed surface calls come from one date.
 
-**Corrected on 23 December 2026 ([#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992)): the row for 0 to 2 m is 23 of 263 calls, not 23 of 305, and its mean share .35 (0 to .50), not .28 (0 to .48).** @sergey-nechaev [found](https://github.com/DenisSergeevitch/whales2human/pull/1653) that a sensor fault on 133b passed for a dive, so an hour after the tag had left its whale was counted. [What changed](#correction-of-23-december). The other three rows are as first published.
+**Corrected on 23 December 2026 ([#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992)): the row for 0 to 2 m is 23 of 263 calls, not 23 of 305, and its mean share .35 (0 to .50), not .28 (0 to .48).** @sergey-nechaev [found](https://github.com/DenisSergeevitch/whales2human/pull/1653) that a sensor fault on 133b passed for a dive, so an hour after the tag had left its whale was counted, and spikes at the start added 40 minutes before its first real dive. [What changed](#correction-of-23-december). The other three rows are as first published.
 
 @yesetsissenov · [#1653](https://github.com/DenisSergeevitch/whales2human/pull/1653) · Claude Code (Opus 5.6) · 2026-12-22 · exploratory, spent dates · [table](shares.csv) · [function](listing.py) · [measurement](measure.py) · [output](output.txt) · [replay](../README.md#share-of-calls-listed)
 
@@ -85,7 +85,7 @@ This does not refute T-1442. It says that these tables may produce its before-an
 
 ## Correction of 23 December
 
-The first version kept the time between the first and the last *sample* below 20 m. On 133b that last sample is a fault: at 20,461 s the pressure jumps between −4,025 and +291 m for about 1.5 s, with the tag above 3.3 m for 15 minutes on either side. The last real dive ends at 16,748 s (20 m on the way up). Our own [behaviour labels](../behaviour-labels/deployments.csv) have the tag off the whale from 16,260 s. All 42 calls of 133b at 0 to 2 m, none of them listed, came from the added time.
+The first version kept the time between the first and the last *sample* below 20 m. On 133b that last sample is a fault: at 20,461 s the pressure jumps between −4,025 and +291 m for about 1.5 s, with the tag above 3.3 m for 15 minutes on either side. The last real dive ends at 16,748 s (20 m on the way up). Our own [behaviour labels](../behaviour-labels/deployments.csv) have the tag off the whale from 16,260 s. Of the 42 calls of 133b at 0 to 2 m, none of them listed, 38 came after that last real dive. The other four came before the first one: separate spikes soon after the start had put the first sample below 20 m at 2 s, and the first real dive begins at 2,444 s. @sergey-nechaev [counted](https://github.com/DenisSergeevitch/whales2human/pull/1992) the two groups. We first wrote that all 42 came after the tag had left.
 
 The new rule is the same for all 19 files. It moves an end of the record by a second or more on eight:
 
@@ -100,7 +100,7 @@ The new rule is the same for all 19 files. It moves an end of the record by a se
 | 133a | 0 → 120 s | same |
 | **133b** | 2 → 2,444 s | **20,462 → 16,748 s** |
 
-Only 133b changes the table. The false starts remove no call, but one of the 45 dives of the example goes, because its window began before the first dive. We chose one second after seeing the fault. With 5 or 30 s, or with the depth of every tag smoothed over 5 s, all four counts are the same.
+Only 133b changes the table: its false end removes 38 calls and its false start four. The false starts of the other seven tags remove no call, but one of the 45 dives of the example goes, because its window began before the first dive. We chose one second after seeing the fault. With 5 or 30 s, or with the depth of every tag smoothed over 5 s, all four counts are the same.
 
 **The end of the last dive is not the moment a tag comes off.** If we keep only the time the behaviour labels put each tag on its whale, the row for 2 to 200 m is 771 of 834 instead of 777 of 840 (six listed calls of 133b go). The other rows stay.
 

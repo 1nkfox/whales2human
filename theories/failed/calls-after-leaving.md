@@ -26,7 +26,7 @@ The two tag dates of May 2018 ([S04](../../SOURCES.md#s04-may-recordings)) have 
 Two tags show that many calls are missing from the table of a tag at the surface: in 6 of 8 exchanges of three calls or more none was listed ([#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487), open).
 We also counted it in the unit of this test ([code](../../experiments/calls-after-leaving/cover.py)). In 15 windows of two minutes with a tag above 5 m, a companion's table lists a coda. The tag's own table shows one in 6 of them (40%, 95% range 16 to 68%), and in 2 of 10 above 2 m (20%, 3 to 56%). We planted 10%, 25% and 50%.
 
-*Corrected on 23 December 2026 ([#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992)): first published as 6 of 20 (30%) and 2 of 15. Five windows of 133b came after the tag had left its whale. A [sensor fault](../../experiments/listing-share/README.md#correction-of-23-december), found by @sergey-nechaev, had passed for a dive. The planted worlds and the count of dives do not change.*
+*Corrected on 23 December 2026 ([#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992)): first published as 6 of 20 (30%) and 2 of 15. Five windows of 133b fell outside its dives: four after the tag had left its whale and one before its first real dive. A [sensor fault](../../experiments/listing-share/README.md#correction-of-23-december), found by @sergey-nechaev, had passed for a dive. The planted worlds and the count of dives do not change.*
 
 We planted whales that call **equally often** before and after leaving, and let the table keep surface calls in only some of the windows.
 
