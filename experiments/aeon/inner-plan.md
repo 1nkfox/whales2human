@@ -21,3 +21,16 @@ Committed on 2026-12-23 while the clicks of these recorders were being searched 
 Fewer than ten weeks: no verdict. Each place alone, and old and new recorders together, are readings without a vote.
 
 **Prediction.** Pace held, course not confirmed.
+
+## Outcome, 23 December 2026, 15:21 UTC
+
+Scored once, [output](inner.txt). 1,757 whales, 331 recordings with two or more, 25 weeks with a pair. **Both predictions were wrong.**
+
+| All five recorders | Likeness, 95% | Whales of other days as high | By the rule |
+| --- | --- | --- | --- |
+| Pace, number of whales taken out | +0.24 (-0.08 to +0.46), 208 pairs | 0.1% | **Not confirmed** |
+| Course | +0.37 (+0.24 to +0.56), 238 pairs | 0.05% | **Held** |
+
+- The pace is not refuted. Its value is near that of the Northeast Channel, but Jordan Basin, two thirds of the pairs, gives +0.01 (-0.45 to +0.48).
+- Georges Basin and Wilkinson Basin give 1 and 4 pairs of a course, too few to read.
+- The usual fit of the array held at all five (80 to 97% of the loud clicks), so the ring-only fit was not used.
