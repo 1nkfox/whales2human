@@ -38,8 +38,12 @@ def load(w,p,season):
                 out.append((season,day,rec,B,k,clip(np.mean([x[0] for x in f])),1/(err**2+.49),p4[-1][0],np.mean([x[0] for x in p8]),U@qb,r,qb@np.array([nx,ny])))
     return out
 Q=load("heading-windows.csv","heading-pairs.csv","ADEON4")+load("season-windows.csv","season-pairs.csv","ADEON2"); s,day,rec=(np.array([q[i] for q in Q]) for i in (0,1,2)); y,w,v1,v8,g,d,al=(np.array([q[i] for q in Q],float) for i in range(5,12)); X=np.column_stack([np.ones(len(y)),v1,v8,g]); e=np.zeros(len(y))
-for q in np.unique(day): t=day!=q; Z=X[t]*w[t,None]; e[~t]=y[~t]-X[~t]@np.linalg.solve(Z.T@X[t],Z.T@y[t])
+e2=e.copy()  # e: one baseline fitted to both seasons together. e2: a baseline for each season, added after the review
+for q in np.unique(day):
+    for o,t in ((e,day!=q),(e2,(day!=q)&(s==s[day==q][0]))): Z=X[t]*w[t,None]; o[day==q]=y[day==q]-X[day==q]@np.linalg.solve(Z.T@X[t],Z.T@y[t])
 def slope(m,e=e,seed=1,n=10000):
     u,i=np.unique(day[m],return_inverse=True); N=np.bincount(i,(w*e*al)[m]); D=np.bincount(i,(w*al**2)[m]); r=np.random.default_rng(seed); k=r.integers(len(u),size=(n,len(u))); b=N[k].sum(1)/D[k].sum(1); f=(r.choice((-1,1),(n,len(u)))*N).sum(1)/D.sum(); o=N.sum()/D.sum(); return o,np.quantile(b,(.025,.975)),(1+np.sum(abs(f)>=abs(o)-1e-12))/(n+1),len(u),int(m.sum()),(int((N>0).sum()),int((N<0).sum()))
 near=d<900; print(len(y),"forecasts,",len(set(rec)),"recordings,",len(set(day)),"days; near",near.sum())
-for n,m in (("near, both seasons",near),("  ADEON4",near&(s=="ADEON4")),("  ADEON2",near&(s=="ADEON2")),("wide",(d>=900)&(d<2200))): o=slope(m); print(f"{n:20s} {o[0]:+.4f} CI {o[1][0]:+.4f} to {o[1][1]:+.4f}, p {o[2]:.4f}, {o[3]} days, n {o[4]}, days +/- {o[5]}")
+for c,x in (("one baseline for both seasons",e),("a baseline for each season",e2)):
+  print(c)
+  for n,m in (("near, both seasons",near),("  ADEON4",near&(s=="ADEON4")),("  ADEON2",near&(s=="ADEON2")),("wide",(d>=900)&(d<2200))): o=slope(m,x); print(f"{n:20s} {o[0]:+.4f} CI {o[1][0]:+.4f} to {o[1][1]:+.4f}, p {o[2]:.4f}, {o[3]} days, n {o[4]}, days +/- {o[5]}")

@@ -1,6 +1,7 @@
 """After the score: what does the interval exclude, and how often would a push be found? Uses the functions of score.py, which stays as frozen.
 
-    python3 -I experiments/rank-spacing/power.py            (from the repository root, about a minute on twelve cores)
+    python3 -I experiments/rank-spacing/power.py              (from the repository root, two minutes on twelve cores)
+    python3 -I experiments/rank-spacing/power.py --by-season  (a baseline for each season, three of the pushes, one minute)
 
 The audit in score.py runs 12 tries that differ only in the range noise. Here 200 tries, and the station-days are drawn anew in each, with the effect that the real data show taken out first.
 """
@@ -14,6 +15,9 @@ import score as s
 
 ROOT = Path(__file__).resolve().parents[2]
 TESTS = [("no push", 0.0), ("reactive", -0.20), ("reactive", -0.25), ("reactive", 0.25), ("persistent", -0.20), ("persistent", -0.30), ("persistent", -0.40), ("persistent", -0.50)]
+BY_SEASON, SEASON2 = "--by-season" in sys.argv, set()
+if BY_SEASON:
+    TESTS = [("reactive", -0.25), ("persistent", -0.30), ("persistent", -0.50)]
 
 
 def tracks():
@@ -21,11 +25,17 @@ def tracks():
     a = ROOT / "experiments/adeon"
     one = s.load_season_tables(a / "heading-windows.csv", a / "heading-pairs.csv", "ADEON4_2019_2020")
     two = s.load_season_tables(a / "season-windows.csv", a / "season-pairs.csv", "ADEON2_2017_2018")
+    SEASON2.update(two[0])
     return tuple({**x, **y} for x, y in zip(one, two))
 
 
 def by_day(rows):
-    e, _ = s.weighted_lodo_fit(rows, ["v_b_last", "v_b_mean", "v_grp_all"])
+    # score.py fits the pooled number with one baseline for both seasons. --by-season fits each season alone
+    two = np.array([r["rec"] in SEASON2 for r in rows]) if BY_SEASON else np.zeros(len(rows), bool)
+    e = np.zeros(len(rows))
+    for v in np.unique(two):
+        i = np.flatnonzero(two == v)
+        e[i] = s.weighted_lodo_fit([rows[j] for j in i], ["v_b_last", "v_b_mean", "v_grp_all"])[0]
     near = np.array([r["d0"] for r in rows]) < s.D_NEAR_M
     day = np.unique(np.array([r["day"] for r in rows])[near], return_inverse=True)[1]
     a, w = (np.array([r[k] for r in rows])[near] for k in ("alpha", "w_prec"))

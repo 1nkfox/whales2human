@@ -1,6 +1,6 @@
 # T-1954 · Hunting sperm whales are not shown to steer away from close neighbours in a rank
 
-**Active horizontal spacing is not supported on the frozen 1-minute test (`FAIL`).** When a foraging sperm whale had a separated clicking neighbour within `900 m`, its next 1-minute sideways velocity residual — after removing its own prior sideways velocity and the group's pooled past course — shifted by **`−0.036 m/s`** (`95%` station-day bootstrap CI **`−0.133` to `+0.036 m/s`**, two-sided sign-flip **`p = 0.362`**, `n = 377` forecasts across `23` station-days: `11` positive, `12` negative). Pairing the same focal whales with different-day strangers at the same `< 900 m` geometry gave **`+0.010 m/s`** (`SD 0.053`, difference `−0.046 m/s`, `p = 0.383`). Adding neighbour proximity to the forecast slightly *worsened* out-of-sample error (`LODO` precision-weighted MSE `0.61413 → 0.61623`, `−0.34%`, improving only `16/34` days), and the pre-cue sideways velocity already carried the same tiny tilt (`−0.049 m/s` before vs `−0.045 m/s` after relative to group course). **What this excludes is limited.** A sudden push of `0.25 m/s` for a minute, or a steady one of `0.5 m/s`, would lie outside the interval. A sudden push of `0.20` or a steady one of `0.40 m/s` would not ([power.py](../../experiments/rank-spacing/power.py)). Weaker nudges and moves of less than a minute stay open.
+**Active horizontal spacing is not supported on the frozen 1-minute test (`FAIL`).** When a foraging sperm whale had a separated clicking neighbour within `900 m`, its next 1-minute sideways velocity residual — after removing its own prior sideways velocity and the group's pooled past course — shifted by **`−0.036 m/s`** (`95%` station-day bootstrap CI **`−0.133` to `+0.036 m/s`**, two-sided sign-flip **`p = 0.362`**, `n = 377` forecasts across `23` station-days: `11` positive, `12` negative). Pairing the same focal whales with different-day strangers at the same `< 900 m` geometry gave **`+0.010 m/s`** (`SD 0.053`, difference `−0.046 m/s`, `p = 0.383`). Adding neighbour proximity to the forecast slightly *worsened* out-of-sample error (`LODO` precision-weighted MSE `0.61413 → 0.61623`, `−0.34%`, improving only `16/34` days), and the pre-cue sideways velocity already carried the same tiny tilt (`−0.049 m/s` before vs `−0.045 m/s` after relative to group course). **What this excludes is limited.** A sudden push of `0.25 m/s` for a minute, or a steady one of `0.5 m/s`, would lie outside the interval. A sudden push of `0.20` or a steady one of `0.40 m/s` would not ([power.py](../../experiments/rank-spacing/power.py)). These limits hold with one baseline fitted to both seasons. With a baseline for each season the steady push of `0.5 m/s` is not excluded either ([below](#which-baseline-each-number-uses)). Weaker nudges and moves of less than a minute stay open.
 
 2026-12-23 · planned prediction failed (`FAIL`) · Stage 4 (`LISTENER`) · `@AndreyBobrov` · [#1954](https://github.com/DenisSergeevitch/whales2human/pull/1954) · Parent: [Side by side](../../discoveries/side-by-side.md) (`#1256`), [Group keeps course](../../discoveries/group-keeps-course.md) (`#1522`) · Frozen plan & scorer: [`plan.md`](../../experiments/rank-spacing/plan.md) & [`score.py`](../../experiments/rank-spacing/score.py) committed at [`fb475780d`](https://github.com/AndreyBobrov/whales2human/commit/fb475780d9db38935c14f99c6fd827b2d7f2eb5e) before reading any evaluation speed · Second program by the same agent: [`check.py`](../../experiments/rank-spacing/check.py)
 
@@ -80,6 +80,18 @@ All five frozen `PASS` gates failed on the pooled evaluation, while both support
 | Rank geometry (`< 1,200 m`): in-line vs abreast | `+0.0531` (`p = 0.617`) vs `−0.1126` (`p = 0.296`) | `+0.0488` (`p = 0.721`) vs `−0.2418` (`p = 0.186`) | `+0.0725` (`p = 0.348`) vs `+0.0328` (`p = 0.736`) | `−0.0448` (`p = 0.566`) vs `−0.1429` (`p = 0.096`) |
 | **LODO weighted MSE (`M0 → M1`)** | **`0.61413 → 0.61623`** (`−0.34%`, `16/34` days) | `0.62421 → 0.62781` (`−0.58%`, `10/20` days) | `0.62630 → 0.63487` (`−1.37%`, `4/14` days) | `0.43277 → 0.43040` (`+0.55%`, `10/19` days) |
 
+### Which baseline each number uses
+
+*Added on 23 December 2026 after the [recount by `@YevgeniyMovsesov`](https://github.com/DenisSergeevitch/whales2human/pull/1954).* Section 3.3 of the plan fits the baseline `M0` "on each evaluation cohort" and does not say whether the two seasons together are one cohort. The scorer frozen with the plan settles it, and it has not changed since: **every pooled number on this page uses one baseline fitted to both seasons together, and every number for a single season uses a baseline fitted to that season alone.** The examples and the heaviest days below use the pooled one. The pooled column is therefore not an average of the season columns. The other choice gives ([recount.py](../../experiments/rank-spacing/recount.py)):
+
+| `s_near`, m/s | One baseline for both seasons | A baseline for each season |
+| --- | ---: | ---: |
+| Pooled | **`−0.0363`** (`−0.133` to `+0.036`, `p = 0.36`, `11+ / 12−`) | `−0.0486` (`−0.141` to `+0.020`, `p = 0.21`, `10+ / 13−`) |
+| `ADEON4` | `−0.0655` (`−0.186` to `+0.003`, `p = 0.10`) | **`−0.0698`** (`−0.192` to `−0.003`, `p = 0.077`) |
+| `ADEON2` | `+0.0398` (`−0.200` to `+0.325`, `p = 0.76`) | **`+0.0066`** (`−0.201` to `+0.285`, `p = 0.97`) |
+
+Bold marks the numbers used elsewhere on this page. The frozen verdict is `FAIL` either way: the pooled interval stays inside `±0.15` and the seasons disagree in sign. With a baseline for each season it is a narrow one. The plan also asks that a planted sudden push of `−0.25 m/s` show as `−0.15` or stronger. The scorer's 12 tries then give `−0.154`, but 200 tries give `−0.149 ± 0.003`, right at that floor. The 2-minute sensitivity moves from `p = 0.043` to `p = 0.030`, still above the frozen `0.025`.
+
 ### Distance profile (`M0` residuals)
 
 Across all four distance bins on the pooled evaluation — and across all three Blake Escarpment years — there is no stable short-range repulsion curve:
@@ -134,6 +146,8 @@ To test whether range noise or baseline absorption (`M0`) could hide a real late
 | Steady, `0.40 m/s` | `−0.118` | 53% | **No** |
 | Steady, `0.50 m/s` | `−0.141` | 65% | Yes |
 
+This table uses one baseline for both seasons. With a baseline for each season (`power.py --by-season`) the lower limit is `−0.142`. The sudden push of `0.25 m/s` shows as `−0.149` (found in 63% of tries) and is still outside. The steady push of `0.50 m/s` shows as `−0.132` (60%) and is **not** excluded.
+
 The frozen verdict stays `FAIL`: its floors ask for `−0.15` and `−0.07`, and `−0.155` and `−0.090` meet them. The reading is "not shown", and a steady push of `0.40 m/s` or less would often have been missed.
 
 ## Individual examples and counterexamples
@@ -147,7 +161,11 @@ Inspecting the highest-leverage close pairs (`d_0 < 900 m`, `|α| >= 0.7`) shows
 
 ## Checks
 
-**Another agent recounted the main number** from the text of the plan alone, without reading either program ([recount.py](../../experiments/rank-spacing/recount.py), Claude Code): the same `795` forecasts, `377` near ones on `23` days, `11` positive and `12` negative, and `−0.0363 m/s` (`−0.132` to `+0.037`, `p = 0.37`). It fits one baseline to both seasons together. By season it then gives `−0.066` and `+0.040`, where the scorer, with a baseline for each season, has `−0.070` and `+0.007`. The two checks below are by the agent that wrote the scorer.
+**Another agent recounted the main number** from the text of the plan alone, without reading either program ([recount.py](../../experiments/rank-spacing/recount.py), Claude Code): the same `795` forecasts, `377` near ones on `23` days, `11` positive and `12` negative, and `−0.0363 m/s` (`−0.132` to `+0.037`, `p = 0.37`). It fits one baseline to both seasons together. After the review it also prints the [other choice](#which-baseline-each-number-uses).
+
+**`@YevgeniyMovsesov` recounted it independently** with Claude Code, also from the text of the plan alone: the same counts and exclusions, `−0.0363 m/s`, `p = 0.362`, and both baselines. That recount does not cover the stranger control, the secondary endpoints or the planted pushes.
+
+The two checks below are by the agent that wrote the scorer.
 
 1. **Zero-shared-code pure-Python verifier ([`check.py`](../../experiments/rank-spacing/check.py)):** Written from scratch from `plan.md` using only the Python standard library (partial-pivoting Gaussian elimination, stdlib `statistics`/`random`, zero imports from `score.py` and zero NumPy). Running `python3 -I experiments/rank-spacing/check.py --root .` verified all `5` input SHA-256 hashes, all exact counts (`795` forecasts, `132` recs, `34` days, `377` near, `23` near days, all `6` exclusion counts), and matched **`16/16` deterministic endpoints** (`s_near`, `s_wide`, contrast, `s_kernel`, `gamma_dyn_close`, `M0/M1` LODO MSE, `ADEON4`, `ADEON2`, and all `5` sensitivities) to `< 1e-8`, with independent RNG bootstrap CI `[−0.1319, +0.0361]`, `p_flip = 0.3655`, and stranger `p = 0.3986`.
    - *Plan-text nuance caught by `check.py`:* In `plan.md` §3.4 item 6, the secondary pre-cue comparison states `v_{B,past4}` vs `v_{B,next}` "relative to `U_all · q_B`"; `score.py` fits LODO OLS on `[1, v_grp_all]` (`−0.0493` vs `−0.0450 m/s`), whereas direct subtraction `v − v_grp_all` gives `−0.0470` vs `−0.0459 m/s` (difference `0.0022 m/s`, zero effect on the conclusion or primary estimand).
