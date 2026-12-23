@@ -1,0 +1,74 @@
+$ course_again.py S06 --old
+weights on the old pairs [0.464 0.333]
+old pairs, own weights: agreement +0.207, by chance +0.020 (to +0.091), p 0.0001, 404 moments {'061b-c': 65, '078a-b': 55, '078a-c': 46, '078b-c': 46, '090a-b': 101, '091a-b': 91}
+old pairs, frozen weights: agreement +0.205, by chance +0.019 (to +0.091), p 0.0001, 404 moments {'061b-c': 65, '078a-b': 55, '078a-c': 46, '078b-c': 46, '090a-b': 101, '091a-b': 91}
+
+$ course_again.py S06 --plan
+175 moments every five minutes {'106a-b': 52, '114a-b': 70, '100a-b': 53}
+whales of different dates, 480 made-up seas each: shared 0% found in 2%, shared 10% found in 39%, shared 20% found in 92%, shared 30% found in 100%, shared 40% found in 100%
+
+$ course_again.py S06
+three new pairs, 10 min: agreement +0.191, by chance +0.023 (to +0.135), p 0.0067, 175 moments {'106a-b': 52, '114a-b': 70, '100a-b': 53}
+-> repeated
+  14_106a and b: agreement +0.525, by chance +0.036 (to +0.216), p 0.0005, 52 moments {'106a-b': 52}
+  14_114a and b: agreement +0.025, by chance +0.016 (to +0.213), p 0.4315, 70 moments {'114a-b': 70}
+  15_100a and b: agreement +0.245, by chance +0.030 (to +0.198), p 0.0330, 53 moments {'100a-b': 53}
+  5 min: agreement +0.157, by chance +0.020 (to +0.105), p 0.0085, 187 moments {'106a-b': 56, '114a-b': 74, '100a-b': 57}
+  20 min: agreement +0.520, by chance +0.019 (to +0.153), p 0.0005, 151 moments {'106a-b': 44, '114a-b': 62, '100a-b': 45}
+  30 min: agreement +0.704, by chance +0.024 (to +0.173), p 0.0005, 127 moments {'106a-b': 36, '114a-b': 54, '100a-b': 37}
+  own weights: agreement +0.200, by chance +0.020 (to +0.133), p 0.0040, 175 moments {'106a-b': 52, '114a-b': 70, '100a-b': 53}
+  the magnetometer blamed for 106b and 114b: agreement +0.096, by chance -0.001 (to +0.098), p 0.0525, 175 moments {'106a-b': 52, '114a-b': 70, '100a-b': 53}
+
+$ recount.py S06
+weights from the old whales [0.47 0.33]; 175 moments
+agreement +0.191, whales of other dates in place of the second -0.005 (to +0.102), p 0.0020
+  without 106: +0.137
+  without 114: +0.313
+  without 100: +0.149
+taken apart in time, minutes: -60 -0.11, -50 -0.02, -40 +0.10, -30 +0.13, -20 +0.12, -10 +0.06, +0 +0.19, +10 +0.06, +20 +0.01, +30 +0.15, +40 +0.14, +50 +0.02, +60 +0.04
+
+$ attack.py S06   (after the score)
+without sw14_106: agreement +0.137, by chance +0.020 (to +0.152), p 0.0720, 123 moments {'114a-b': 70, '100a-b': 53}
+without sw14_114: agreement +0.313, by chance +0.030 (to +0.155), p 0.0002, 105 moments {'106a-b': 52, '100a-b': 53}
+without sw15_100: agreement +0.149, by chance +0.022 (to +0.177), p 0.0868, 122 moments {'106a-b': 52, '114a-b': 70}
+both deeper than 100 m on average in the next ten minutes: +0.130, by chance +0.043 (to +0.221), p 0.2070, 70 moments
+one of them shallower: +0.223, by chance +0.016 (to +0.153), p 0.0062, 105 moments
+second clocks -120 s: agreement +0.179, by chance +0.022 (to +0.141), p 0.0150, 176 moments {'106a-b': 52, '114a-b': 70, '100a-b': 54}
+second clocks -30 s: agreement +0.195, by chance +0.022 (to +0.138), p 0.0080, 175 moments {'106a-b': 52, '114a-b': 70, '100a-b': 53}
+second clocks +30 s: agreement +0.203, by chance +0.026 (to +0.137), p 0.0030, 174 moments {'106a-b': 51, '114a-b': 70, '100a-b': 53}
+second clocks +120 s: agreement +0.195, by chance +0.023 (to +0.146), p 0.0155, 174 moments {'106a-b': 51, '114a-b': 70, '100a-b': 53}
+windows that do not overlap: +0.246, 88 moments
+  106a 106b: both turned by over 45 degrees in 0 of 26 ten minutes, to the same side in 0
+  114a 114b: both turned by over 45 degrees in 0 of 35 ten minutes, to the same side in 0
+  100a 100b: both turned by over 45 degrees in 4 of 27 ten minutes, to the same side in 1
+
+$ turns.py S06   (after the score)
+three new pairs
+  turn between the last 5 and the next 5 min: +0.007, by chance +0.012 (to +0.130), p 0.5068, 193 moments; by pair +0.21 -0.03 -0.04; median size 22 degrees
+  turn between the last 10 and the next 10 min: +0.009, by chance +0.023 (to +0.172), p 0.5478, 187 moments; by pair +0.34 -0.05 -0.04; median size 21 degrees
+  turn between the last 30 and the next 10 min: +0.140, by chance +0.051 (to +0.273), p 0.3006, 175 moments; by pair +0.43 -0.05 +0.25; median size 24 degrees
+  turn between the last 20 and the next 20 min: +0.302, by chance +0.061 (to +0.297), p 0.0446, 175 moments; by pair +0.37 +0.05 +0.58; median size 22 degrees
+  turn between the last 30 and the next 30 min: +0.449, by chance +0.167 (to +0.361), p 0.0042, 163 moments; by pair +0.30 +0.37 +0.63; median size 23 degrees
+  the planned news, along the own last course: agreement +0.183, by chance +0.012 (to +0.087), p 0.0004, 175 moments {'106a-b': 52, '114a-b': 70, '100a-b': 53}
+  the planned news, across it: agreement +0.144, by chance +0.012 (to +0.127), p 0.0324, 175 moments {'106a-b': 52, '114a-b': 70, '100a-b': 53}
+six old pairs
+  turn between the last 5 and the next 5 min: +0.057, by chance +0.003 (to +0.077), p 0.1150, 440 moments; by pair +0.22 +0.13 +0.11 +0.05 -0.01 -0.11; median size 22 degrees
+  turn between the last 10 and the next 10 min: +0.191, by chance -0.002 (to +0.092), p 0.0002, 428 moments; by pair +0.47 +0.21 +0.11 +0.37 +0.25 -0.22; median size 22 degrees
+  turn between the last 30 and the next 10 min: +0.164, by chance -0.039 (to +0.075), p 0.0010, 404 moments; by pair +0.57 +0.16 +0.02 +0.34 +0.11 -0.24; median size 22 degrees
+  turn between the last 20 and the next 20 min: +0.170, by chance -0.041 (to +0.078), p 0.0014, 404 moments; by pair +0.53 +0.17 +0.03 +0.36 +0.08 -0.22; median size 20 degrees
+  turn between the last 30 and the next 30 min: +0.167, by chance -0.124 (to -0.007), p 0.0002, 380 moments; by pair +0.67 +0.08 +0.06 +0.29 -0.05 -0.10; median size 20 degrees
+  the planned news, along the own last course: agreement +0.159, by chance +0.006 (to +0.070), p 0.0006, 404 moments {'061b-c': 65, '078a-b': 55, '078a-c': 46, '078b-c': 46, '090a-b': 101, '091a-b': 91}
+  the planned news, across it: agreement +0.138, by chance +0.012 (to +0.084), p 0.0016, 404 moments {'061b-c': 65, '078a-b': 55, '078a-c': 46, '078b-c': 46, '090a-b': 101, '091a-b': 91}
+
+$ hourly.py gps.csv   (after the score)
+weights [ 0.94 -0.25] sum 0.69
+  planned news                                  0-5 km: +0.699, p 0.0001, 187 pair-hours
+  planned news                                  20-300 km: -0.068, p 0.8237, 181 pair-hours
+  plain change of velocity, last hour to next   0-5 km: +0.684, p 0.0001, 187 pair-hours
+  plain change of velocity, last hour to next   20-300 km: -0.058, p 0.7646, 181 pair-hours
+  plain change, last three hours to next        0-5 km: +0.769, p 0.0001, 187 pair-hours
+  plain change, last three hours to next        20-300 km: -0.094, p 0.9086, 181 pair-hours
+  change of direction only, length one          0-5 km: +0.594, p 0.0001, 187 pair-hours
+  change of direction only, length one          20-300 km: -0.077, p 0.8806, 181 pair-hours
+  change of speed only                          0-5 km: +0.711, p 0.0001, 187 pair-hours
+  change of speed only                          20-300 km: -0.047, p 0.7068, 181 pair-hours
