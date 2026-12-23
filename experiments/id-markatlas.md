@@ -29,9 +29,9 @@ The other five pairs require at least two additional shared day-type cells per p
 
 ## Replay
 
-Python standard library with S01 under D/S01, #2141 edges and #2144 anchors in D, plus markambiguity b5058e110. The script checks input hashes. All ten pairs are retained including zero cells.
+Python standard library with S01 under ../inputs/S01, #2141 edges and #2144 anchors in ../inputs, plus [markambiguity](https://github.com/alitsvin/whales2human/blob/4db5d7aeb0440b69c4128848975459fa7e67697f/experiments/id-markambiguity-sets.csv). The script checks input hashes. All ten pairs are retained including zero cells.
 
 ```
-python3 -IB experiments/id_markatlas.py D ../research-id-markambiguity/experiments/id-markambiguity-sets.csv | cmp - experiments/id-markatlas-results.txt
+python3 -IB experiments/id_markatlas.py ../inputs ../research-id-markambiguity/experiments/id-markambiguity-sets.csv | cmp - experiments/id-markatlas-results.txt
 git diff --exit-code -- 'experiments/id-markatlas-*.csv'
 ```

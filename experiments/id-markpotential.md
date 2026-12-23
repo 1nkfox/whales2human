@@ -6,7 +6,7 @@ This is a **minimum acquisition bound** for two available earlier
 dates after removing any single PCM component. Each new block must
 be independently sourced, correctly labelled and usable. Meeting
 the bound says nothing about whether daily scores will pass .80.
-[Markdays](../../research-id-markdays/experiments/id-markdays.md)
+[Markdays](id-markdays.md)
 showed how scores can change even when both dates remain.
 
 ## Enrolled queries
@@ -77,9 +77,9 @@ can include several labels. Summing their per-label counts would
 double-count joint audio. A distinct historical PCM block does
 not establish an independent encounter or biological identity.
 
-Use Python 3.11 with [markambiguity](../../research-id-markambiguity/experiments/id-markambiguity.md)
-at b5058e110 and [markcoverage](../../research-id-markcoverage/experiments/id-markcoverage.md)
-at 415664fa7. The script verifies table hashes and all comparable
+Use Python 3.11 with [markambiguity](https://github.com/alitsvin/whales2human/blob/4db5d7aeb0440b69c4128848975459fa7e67697f/experiments/id-markambiguity.md)
+in ../research-id-markambiguity at 4db5d7aeb and [markcoverage](id-markcoverage.md)
+from this checkout. The script verifies table hashes and all comparable
 natural rosters. No prediction scores are required.
 
 ```sh

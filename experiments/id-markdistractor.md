@@ -31,6 +31,8 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [Matched support for 5560 and 5561](id-marktwins.md) falls to one potential same-day, same-type contrast after excluding shared crops and ambiguous marks. None remains within the supported finalist queries.
 
+[All ten label pairs](id-markatlas.md) lack a repeated shared type across dates after the full crop screens. [Taking one representative per unmixed block](id-markblocks.md) does not restore any pair. [Historical coverage bounds](id-markpotential.md) count the missing sessions under separate support requirements. They cannot establish future accuracy.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.

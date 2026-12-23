@@ -10,9 +10,9 @@ Every possible choice leaves exactly the same five shared day-type cells and **z
 
 ## Replay
 
-As in markatlas e8ea30244, use S01, #2141 edges and #2144 anchors under D plus markambiguity b5058e110 sets. Standard library only.
+As in [markatlas](id-markatlas.md), use S01, #2141 edges and #2144 anchors under ../inputs plus markambiguity 4db5d7aeb sets. Standard library only.
 
 ```
-python3 -IB experiments/id_markblocks.py D ../research-id-markambiguity/experiments/id-markambiguity-sets.csv | cmp - experiments/id-markblocks-results.txt
+python3 -IB experiments/id_markblocks.py ../inputs ../research-id-markambiguity/experiments/id-markambiguity-sets.csv | cmp - experiments/id-markblocks-results.txt
 git diff --exit-code -- 'experiments/id-markblocks-*.csv'
 ```
