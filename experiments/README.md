@@ -940,6 +940,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
 
+[T-1543 · Repeatable short lags on a glider](id-cabrera.md)
+
 [T-1423 · Counting calls and matching types](id-presence.md)
 
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
