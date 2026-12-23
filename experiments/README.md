@@ -11739,6 +11739,38 @@ python3 -I experiments/onset-and-form.py /path/to/retagged.csv
 
 755/3,923 bins contained a focal start. Brier rose from 0.121324 to 0.121485. Own history beat other history on 12 dates for each form measure.
 
+## State before joining
+
+[T02 · #1810](../theories/failed/earlier-state.md) · [Plan](before-joining/plan.md).
+Use Python 3.11+ with NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1).
+Outside the checkout put [S19A](../SOURCES.md#s19a-retagged-deployment) and
+[S01](../SOURCES.md#s01-dominica-dialogues) in the two [manifest paths](wearer-join.sha256)
+under `$D`. In `$D/S06` place the [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture)
+[MAT files](translator/sensors.sha256) for 106a/b, 114b, 119a, 061b, 078a/b, 085a,
+090a/b, 091b, 097a, 100a/b, 103a, 115b and 134a. Save the original
+[wear bounds CSV](https://raw.githubusercontent.com/yesetsissenov/whales2human/bc9f08023039d4dfd22b32d861d4913583ce358c/experiments/behaviour-labels/deployments.csv)
+as `$D/deployments.csv`. The first command checks all 20 digests. Leave the inputs unchanged for the second.
+
+```sh
+python3 -IB experiments/before-joining/score.py "$D" --detail > "$D/state.txt"
+python3 -IB experiments/before-joining/check.py "$D" "$D/state.txt"
+```
+
+Expect 959 parent events (+.050174), then 860 in 98,058 candidate places.
+The cue gains .045877, .045319 and .045874 as history, own activity and movement
+enter. The checker rebuilds events, compares all six log scores within .00001
+and prints 419 pairs, 43 disagreements and 13 state wins. No manual matching.
+
+In `state.txt`, the main gains after the first two use movement ending 1.5, 1.25,
+1.75, 3, 1 and 0 s back, then state over H and displaced cue over state.
+The last two lags are post hoc. Each `event` gives date, target and origin lines,
+set size, log1p recent count, log probabilities without and with the cue in
+that order for each baseline and finally the displaced model. A lower second
+score is a miss. Each `pair` gives date, target, correct and rival origin lines,
+then score margins for state and the challenger. Positive favors the correct
+pause. The first block compares the two fits and the second compares state
+with count alone. Lines refer to S19A with header 1.
+
 ## Off-beat starts
 
 [Result](../theories/current/off-beat-join.md) · [Plan and amendment](off-beat/plan.md) ·
