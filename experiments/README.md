@@ -375,6 +375,17 @@ opening any of these files.
 
 [Plan](cycle-surprise/plan.md) · [Replay](../theories/failed/cycle-surprise.md#replay). Expect 637 type cases, 22 matched cells and 630 returns.
 
+## T-1924 · If one coda type starts faster, does another finish faster?
+
+[Result and input versions](../theories/failed/tempo-edges.md) · [Plan](tempo-edges/plan.md) · [Analysis](tempo-edges/run.py) · [Check](tempo-edges/check.py)
+
+First-to-last agreement across forms reached 57.14% in the Mediterranean and 50.36% in Dominica against a 55% target. Removing both end gaps still gave 59.72% and 57.98%, failing the single-boundary alternative too. See the report for inputs and expected counts.
+
+```sh
+python3 -IB experiments/tempo-edges/run.py "$D/S782M/med.csv" "$D/S82R/Results.xlsx" --dates
+python3 -IB experiments/tempo-edges/check.py "$D/S782M/med.csv" "$D/S82R/Results.xlsx"
+```
+
 ## Click boundaries
 
 [Results](../theories/current/turns-boundaries.md) · [Plan and amendments](turns-boundaries-plan.md).
