@@ -79,7 +79,7 @@ It is the same kind of AI as ours and not a human referee.
 ## Limits
 
 - **Two whales turn, three do not.** Whale and turn are entangled. Only the comparison with later places in the same rests is free of that.
-- Three tags, one place, one spring. The tags were used in #1773, though never for this.
+- Three tags, one place, one spring. The tags were used in #1773, though never for this. **All dates are spent in this project** for other questions, 10 April 2015 (100a, among the rests without a turn) as an already scored one. Without 100a the four rests left drift by −2.5%, and the difference is +11.3% (p < .0001).
 - The thirds of each rest had been printed for #1773, and in them FORK and PINCHY speed up. So the direction of the change was half known, its place at the turn was not.
 - p-values count turns, and turns of one whale are not independent. With two whales no test over whales is possible.
 - FORK on 19 March shows little.
