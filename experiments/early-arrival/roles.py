@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from continuous import S, source, weights
 from independent import generate, readmod
 from triage import inspect_roles
+from influence import interaction
 
 
 def sound(root, key, base, pool):
@@ -123,7 +124,7 @@ def main(root, out):
             if row["review"] != "meta":
                 labels.setdefault(row["record"], []).append(row["review"])
     beta = weights(out)
-    data = []
+    data = {}
     db = []
     for name, duration, raw, pool in source(root, out):
         if not name.startswith("sw143a"):
@@ -131,11 +132,11 @@ def main(root, out):
         found, levels = local(
             root, name, duration, raw, pool, labels.get(name, []), beta
         )
-        data.append(found)
+        data[name] = found
         db.extend(v for v, j in zip(levels, labels.get(name, [])) if j in "yp")
     assert len(data) == 8 and len(db) == 3
     allrows = []
-    for c in itertools.product(*data):
+    for c in itertools.product(*data.values()):
         rows = {k: sum(r[k] for r in c) for k in ("n", "slope", "square", "A", "B")}
         rows.update(
             {
@@ -146,6 +147,7 @@ def main(root, out):
         rows["code"] = "".join(r["code"] for r in c)
         allrows.append(rows)
     assert len(allrows) == 2401
+    interaction(out, data)
     outdata = {
         "accepted": len(db),
         "above_cut": sum(d >= -6 for d in db),

@@ -16,6 +16,7 @@ import soundfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from independent import maybook
+from influence import deletions
 from fractions import Fraction
 
 # A common time unit for 60 kHz sample numbers, 20 ms, and binary worksheets.
@@ -321,10 +322,12 @@ def main(root, out):
     ref = json.loads((out / "omissions.json").read_text())["transfer"]["all"]["shift20"]
     theta = weights(out)
     by = {}
+    per_clip = {}
     for name, duration, base, pool in source(root, out):
         f = file_bounds(duration, base, pool, theta)
         date = "2018-05-" + ("20" if name.startswith("sw140") else "23")
         by.setdefault(date, []).append(f)
+        per_clip[name] = f
         print(name, len(pool), f[2], flush=True)
     results = {k: combine(v) for k, v in by.items()}
     results["combined"] = combine([f for rows in by.values() for f in rows])
@@ -338,6 +341,7 @@ def main(root, out):
         assert abs(h["selective"] - original_err[used].mean()) < 1e-7
         assert abs(h["upward"] - (original_err * raw["ym"])[used].mean()) < 1e-7
         print(k, h, flush=True)
+    deletions(out, per_clip, results, combine)
     (out / "continuous.json").write_text(
         json.dumps(results, indent=2, sort_keys=True, allow_nan=False) + "\n"
     )
