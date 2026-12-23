@@ -184,6 +184,24 @@ def errors(exchange):
     return e_c, e_f, e_r, e_h, e_d
 
 
+def exact_sign_flip(values):
+    """Two-sided exact sign-flip test using the magnitudes of the date values."""
+    if not values:
+        return 1.0
+    observed = abs(math.fsum(values))
+    extreme = sum(
+        abs(math.fsum(sign * value for sign, value in zip(signs, values))) >= observed
+        for signs in itertools.product((-1, 1), repeat=len(values))
+    )
+    return extreme / (2 ** len(values))
+
+
+def role1_during_a(exchange, all_codas):
+    a = exchange[0]
+    return any(c.rec == a.rec and c.role == 1 and c.start < a.end and c.end > a.start
+               for c in all_codas)
+
+
 def aggregate(exchanges):
     by_date = defaultdict(list)
     for exchange in exchanges:
@@ -201,15 +219,11 @@ def aggregate(exchanges):
     e_c, e_f, e_r, e_h, e_d = means
     gains = (e_f - e_c, e_h - e_c, e_d - e_c)
     combined = sum(gains) / 3
-    signs = [1 if row["combined"] > 0 else -1 if row["combined"] < 0 else 0 for row in rows]
-    positive = sum(value > 0 for value in signs)
-    nonzero = sum(value != 0 for value in signs)
-    tail = sum(math.comb(nonzero, k) for k in range(positive, nonzero + 1)) / (2 ** nonzero) if nonzero else 1
-    p_value = min(1.0, 2 * tail)
+    p_value = exact_sign_flip([row["combined"] for row in rows])
     return rows, means, gains, combined, p_value
 
 
-def report(label, exchanges):
+def report(label, exchanges, all_codas=None):
     rows, means, gains, combined, p_value = aggregate(exchanges)
     print(f"\n{label}: {len(exchanges)} exchanges, {len(rows)} informative dates")
     print("date n E_C E_F E_R E_H E_D forward_gain history_gain decoy_gain combined")
@@ -219,6 +233,13 @@ def report(label, exchanges):
     print("equal-date E_C E_F E_R E_H E_D:", *(f"{x:.9f}" for x in means))
     print("gains forward/history/decoy:", *(f"{x:.9f}" for x in gains))
     print(f"combined={combined:.9f} sign_flip_p={p_value:.9f}")
+    if all_codas is not None:
+        strict = [exchange for exchange in exchanges if not role1_during_a(exchange, all_codas)]
+        strict_rows, _, _, strict_combined, _ = aggregate(strict)
+        negative = sum(row["combined"] < 0 for row in strict_rows)
+        print(f"role1_during_A={len(exchanges) - len(strict)} no_role1_during_A={len(strict)}")
+        print(f"no_role1_during_A combined={strict_combined:.9f} "
+              f"negative_dates={negative}/{len(strict_rows)}")
     omissions = []
     for omitted in sorted({exchange[0].date for exchange in exchanges}):
         kept = [exchange for exchange in exchanges if exchange[0].date != omitted]
@@ -253,6 +274,8 @@ def self_test():
     answer = coda([0.2, 0.4, 0.15, 0.9])
     assert mse(answer.shape(), irregular.shape("complement")) < 1e-12
     assert mse(answer.shape(), irregular.shape("reverse")) > 0.001
+    assert exact_sign_flip([1.0] * 7) == 0.015625
+    assert exact_sign_flip([1.0, -2.0, -3.0, -4.0, -5.0, -6.0, -7.0]) == 0.03125
     print("SELF_TEST_OK", e_c, e_f, e_r, e_h, e_d)
 
 
@@ -281,29 +304,34 @@ def main():
         print(key, counts[key])
     if args.gate:
         return
-    s01_rows = report("S01", exchanges)
+    s01_rows = report("S01", exchanges, codas)
     transfer = []
+    transfer_codas = []
     if args.s19a:
         digest = hashlib.sha256(args.s19a.read_bytes()).hexdigest()
         print("S19A", digest, "expected", S19A_SHA, "match", digest == S19A_SHA)
         if digest != S19A_SHA:
             raise SystemExit("S19A checksum mismatch")
-        transfer, transfer_counts = select_exchanges(parse_csv(args.s19a, None, "2016-04-12"))
+        transfer_codas = parse_csv(args.s19a, "sw103a", "2016-04-12")
+        transfer, transfer_counts = select_exchanges(transfer_codas)
         print("S19A selection counts")
         for key in sorted(transfer_counts):
             print(key, transfer_counts[key])
-        report("S19A transfer (underpowered if fewer than 20)", transfer)
+        report("S19A sw103a 2016-04-12 (one exchange is too few to judge)", transfer)
     if args.rows:
         with args.rows.open("w", newline="") as handle:
             writer = csv.writer(handle)
             writer.writerow(["source", "date", "A_row", "B_row", "history_row", "decoy_rows",
-                             "A_clicks", "B_clicks", "E_C", "E_F", "E_R", "E_H", "E_D"])
-            for source, panel in (("S01", exchanges), ("S19A", transfer)):
+                             "A_clicks", "B_clicks", "E_C", "E_F", "E_R", "E_H", "E_D",
+                             "role1_during_A"])
+            for source, panel, panel_codas in (("S01", exchanges, codas),
+                                               ("S19A", transfer, transfer_codas)):
                 for exchange in panel:
                     a, b, history, decoys = exchange
                     writer.writerow([source, a.date, a.row, b.row, history.row,
                                      "|".join(str(d.row) for d in decoys), a.clicks, b.clicks,
-                                     *(f"{x:.12f}" for x in errors(exchange))])
+                                     *(f"{x:.12f}" for x in errors(exchange)),
+                                     int(role1_during_a(exchange, panel_codas))])
 
 
 if __name__ == "__main__":

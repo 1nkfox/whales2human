@@ -20,17 +20,19 @@ The prediction is issued at A's final click. B is the next annotated opposite-ro
 | A rank-inverted | **0.058223** |
 | Matched decoys, also rank-inverted | 0.054552 |
 
-The primary combined contrast was **−0.038647**, against the required +0.003. Forward minus complement was −0.055089, history minus complement −0.057182 and decoys minus complement −0.003671. Six of seven dates were negative; the positive date had five exchanges and still favored history and decoys. Exact sign-flip p = 1.0.
+The primary combined contrast was **−0.038647**, against the required +0.003. Forward minus complement was −0.055089, history minus complement −0.057182 and decoys minus complement −0.003671. Six of seven dates were negative; the positive date had five exchanges and still favored history and decoys. The planned two-sided exact sign-flip test over the seven date values gave **p = 0.03125**, in the direction against the complement.
+
+Role 1 also called during A in **117 of 177** exchanges, including the exchange with A at source row 16, so the selected previous role-1 coda was often not its latest coda at response time. For the other **60** exchanges, with no role-1 call overlapping A, combined contrast was **−0.038491**, negative on **six of seven dates**. The original primary contrast and leave-one-date-out results remain unchanged.
 
 Every leave-one-date-out combined value remained negative, from −0.045259 to −0.035591. Removing the dominant 2015-03-02 group of 73 exchanges left −0.038375. Thus the failure is not supplied by one date.
 
-A separate strict-role full S19A 2016-04-12 panel gave 277 eligible exchanges on one date and combined −0.027422. It is negative but underpowered for transfer under the frozen two-date requirement. Several cross-recording A→B assignments lack a frozen tie-break, so it remains secondary and is not used for the primary verdict.
+A separate synchronized-tag S19A panel selecting only `sw103a` on 2016-04-12 gave **one** eligible exchange and combined **−0.002755**. One exchange on one date is **too few to judge** and is not transfer. The withdrawn whole-table panel had mixed unrelated tag clocks and is not evidence.
 
 ## Review correction
 
 The first implementation admitted non-role-1 A codas, contrary to the plan. Its 205-row result (combined −0.038494982) remains in branch history but is not the primary result. An independent reconstruction identified the mismatch; the strict role-2 rerun gives the 177 rows above. It also clarified that the shape interpolates at quarter click-index positions. No threshold or outcome formula was changed.
 
-Across both files and 7,338 valid codas, the independent implementation found exact preservation of the sorted-gap multiset and maximum span drift 4.44×10⁻¹⁶. Strict S01 agreement was complete: **177/177 rows**, every A/B/history/decoy locator and click count, all eligibility counts, and zero row-score difference at 12-decimal output precision. Independent combined was −0.038647089367; aggregate differences were below 4.9×10⁻¹⁰, consistent with nine-decimal reporting. Strict S19A had 275/277 identical rows and two contested-B assignments; independent combined −0.027524074 versus published −0.027422251, both negative.
+Across both files and 7,338 valid codas, the independent implementation found exact preservation of the sorted-gap multiset and maximum span drift 4.44×10⁻¹⁶. Strict S01 agreement was complete: **177/177 rows**, every A/B/history/decoy locator and click count, all eligibility counts, and zero row-score difference at 12-decimal output precision. Independent combined was −0.038647089367; aggregate differences were below 4.9×10⁻¹⁰, consistent with nine-decimal reporting. The corrected independent check reproduces the 117/60 overlap split, strict-subset combined −0.038490942 and six negative dates, plus the single `sw103a` exchange at combined −0.002755375.
 
 ## What survives
 
@@ -42,6 +44,6 @@ The marks do not independently establish two localized callers, hearing, recepti
 
 ## Verification and next test
 
-The pinned S01 and S19A SHA-256s match. The scorer has planted-complement synthetic tests and emits every scored row and decoy set. The full strict replay completed with 177 S01 and 277 S19A rows; repeated output and row manifests were byte-identical. An independent implementation rebuilt eligibility and scores without importing the scorer and caught the role-selection error before publication.
+The pinned S01 and S19A SHA-256s match. The scorer has planted-complement synthetic tests and emits every scored row, decoy set and role-1-overlap flag. The corrected strict replay completed with 177 S01 rows and one `sw103a` S19A row; an independent implementation rebuilt eligibility and scores without importing the scorer and caught the role-selection error before publication.
 
 A materially new test should start with independently localized callers and an untouched encounter, then freeze one biologically motivated contrast before seeing the reply. Retrying these tables with another permutation would add selection pressure, not independent evidence.
