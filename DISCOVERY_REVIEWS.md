@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 by @SeiOkami in [#1974](https://github.com/DenisSergeevitch/whales2human/pull/1974). No discovery changed. The T-1947 5R1 direction contrast remains when phase is determined only from the ten seconds before the call (184/333 down vs 0/90 up), beside the centered 183/333 vs 0/91. This is a reanalysis of the same spent Dominica events, not independent transfer or listener evidence.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -83,6 +81,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-22 · @Nafarion · [#1828](https://github.com/DenisSergeevitch/whales2human/pull/1828). No discovery changed. [Personal cycle](theories/failed/personal-cycle.md) found no consistent individual advantage. The review audit found no robust gain for updating the period.*
 
 *Reviewed 2026-12-23 in [#1813](https://github.com/DenisSergeevitch/whales2human/pull/1813). No discovery changed and the progress bar is unchanged. [Same company in different clans](theories/failed/same-company.md): the planned vote passed and the claim was withdrawn after checks.*
+
+*Reviewed 2026-12-23 by @SeiOkami in [#1974](https://github.com/DenisSergeevitch/whales2human/pull/1974). No discovery changed. The T-1947 5R1 direction contrast remains when phase is determined only from the ten seconds before the call (184/333 down vs 0/90 up), beside the centered 183/333 vs 0/91. This is a reanalysis of the same spent Dominica events, not independent transfer or listener evidence.*
 
 2026-12-23 · @weals-theater · [#1882](https://github.com/DenisSergeevitch/whales2human/pull/1882) · No discovery changed. [Different coda types ranked files by speed alike 64% of the time after balancing dates](theories/current/file-tempo.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
