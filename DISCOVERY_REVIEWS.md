@@ -602,6 +602,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
 
+*Reviewed 2026-12-23 in [#86](https://github.com/DenisSergeevitch/whales2human/pull/86). No launch finding changed. [W04](discoveries/fourth-click-dominica.md) now has a cross-annotation reproduction on reused S01 encounters: 29/62 sharp cases reached seven clicks versus 7.6667 expected, with 364 mild openings. The full-call-label and broad-group comparisons are descriptive.*
 *Reviewed 2026-12-20 in [#15](https://github.com/DenisSergeevitch/whales2human/pull/15). No discovery changed. The [click-count forecast](theories/failed/count-copy.md) lost to repeating the wearer’s own count, 82 to 104 correct in 114 cases.*
 
 *Reviewed 2026-12-20 in [PR #136](https://github.com/DenisSergeevitch/whales2human/pull/136). No discovery changed. Restored and checked the [spectral](experiments/README.md#spectral-entry-test) and [paired](experiments/README.md#paired-opening-test) replay instructions.*

@@ -1793,6 +1793,49 @@ To compare checksums for the files you have, run this from the checkout on macOS
 grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 ```
 
+## Caribbean W04 broad repertoire controls
+
+This exploratory check keeps the PR #28 transfer unchanged, then requires mild peers to share `FVgrp` or `FVgvOLD`. It uses the original S28V workbook, CC BY 4.0:
+
+```sh
+python3 -I experiments/caribbean_w04_repertoire.py \
+  "$D/S28V/rsos211737_si_002.xlsx" \
+  --csv experiments/caribbean-w04-repertoire-cases.csv
+```
+
+All three modes must give **7/19 versus 1/3**, with **0/24 changed peer lists** for both group restrictions. S28V has no per-coda type labels; this is not the exact Dominica within-type test.
+
+## Pacific W04 exact-type and clan controls
+
+This exploratory analysis reuses the published Pacific outcomes and then restricts mild peers by `coda_type` or nonmissing `clan_name`:
+
+```sh
+python3 -I experiments/pacific_w04_repertoire.py \
+  "$D/T86/pacific_coda_data.csv" \
+  --csv experiments/pacific-w04-repertoire-cases.csv
+```
+
+Expected scores are **5/19 vs 4** ordinary, **2/14 vs 2** within exact type and **4/18 vs 3** within clan. These are descriptive, answer-conditioned comparisons. On the same 14 type-testable cases, the ordinary reference is **2 vs 1.5**, so the original advantage there was only 0.5 and only one peer list changes; the full-call type label also fixes click count.
+
+## Birth-encounter W04 context controls
+
+This exploratory analysis restricts mild peers to the same `SegmentWhale` or `Recording`:
+
+```sh
+python3 -I experiments/birth_w04_context.py \
+  "$D/S05/Haifa_annotations.csv" \
+  --csv experiments/birth-w04-context-cases.csv
+```
+
+Expected scores are **10/21 vs 5/3** ordinary, **10/21 vs 1/3** within whale and **8/18 vs 1/2** within recording. The context controls do not attenuate the association; exact coda type is unavailable.
+
+## May 20 W04 encounter
+
+Use the 18 pinned `sw140a`/`sw140b` worksheets and `xlrd==2.0.2`. The frozen W04 rule gives **3/9 versus 1/3** under ordinary and same-tag matching on this original May date. The re-extraction has **9 sharp / 65 mild**, not the original **4 / 42** case set; it reuses the encounter and is not new biological encounter evidence.
+
+```sh
+python3 -I experiments/may20_w04.py "$D/S04" --csv experiments/may20-w04-cases.csv
+```
 ## Check input versions
 
 The [launch list](launch-files.txt) selects 44 paths relative to `$D` from the [shared checksums](inputs.sha256). Adding later tags or aliases to the shared file leaves this selection unchanged. Check one file, a whole collection or several together with [check_inputs.py](check_inputs.py). It needs only Python 3.11 or newer. It reads local bytes without parsing the data or downloading anything.
@@ -3184,6 +3227,19 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Dominica fourth-click cross-annotation reproduction
+
+[T-86](../discoveries/fourth-click-dominica.md) tests W04 on retagged versions of the **same S01 development encounters**, not new biological encounters, using the [retagged table](../SOURCES.md#s19a-retagged-deployment). Python 3.11+ standard library only:
+
+```sh
+python3.11 -I experiments/retagged_w04.py \
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
+  --csv experiments/retagged-w04-cases.csv --details
+```
+
+Expect **29/62 versus 7.6667 expected**, numeric verdict **reproduces**, and the descriptive same-`guy_coda_type` subset **13 versus 13.0000 on 45 cases**. The alternative decision-tree labels give **23 versus 21.5000 on 56 cases**. Both labels use complete codas and condition on the answer; neither is a fair click-four control or proof of a repertoire explanation. The [plan](retagged-w04-plan.md) predates length outcomes but contains a corrected, mistaken independence premise. Report only cross-annotation reproduction plus descriptive label breakdowns.
+
+`python3.11 -I experiments/retagged_w04.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --coverage` checks the six F04-spent dates without scoring endings: **12 sharp and 49 mild**, seven ordinary matches and one same-decision-tree match (rows 2787 and 2774), after grouping simultaneous views. `--later-coverage` checks only additional `sw103a`: **127 rows and no eligible opening**. Neither command scores an ending; the reserves cannot resolve the type-blind question.
 ### Fourth click and the other voice
 
 [T-209](../theories/failed/fourth-return.md) · [Plan and diagnostic](fourth-return-plan.md).
