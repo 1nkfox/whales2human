@@ -52,6 +52,12 @@ This list of clicks leaves out the buzzes with which a whale takes its prey, but
 
 A list of buzzes for these tags would settle it.
 
+## Does it unwind? No
+
+Turns pile up to the left through a dive, about one more in every 18 minutes than to the right. A [fourth plan](../../experiments/right-handed/plan-4.md), frozen in [028b9e0](https://github.com/boris-timofeenko/whales2human/commit/028b9e0fc1495870c9609cffdfbcbf7d3d00bc61), asked if a roll by one side makes the next by the other side more likely, as in a swimmer who feels the turns.
+
+**It does not. If anything the whale runs on:** 56.6% of 1,605 next rolls go by the same side, 53.7% by chance (p = .013). The effect is small, and part of it may be that whole dives lean to one side: with the sides dealt within each dive it is 56.6 against 54.7% (p = .08), and by whale +3.0 points (12 of 18, p = .13). A second program that adds up all turning in blocks of three minutes finds the same sign (r = .07, p < .001). An unwinding of 5 points would have been found in 96% of made-up sets.
+
 ## What it may mean
 
 - **The hunt has a handedness.** After going over the left side the whale mostly goes on round, 70% of the time, and comes up by the right one. After the right side it does so in 59%. So hunting whales screw through the water, counterclockwise as seen from behind.

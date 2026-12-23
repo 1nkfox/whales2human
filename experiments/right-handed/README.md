@@ -1,6 +1,6 @@
 # T-1838 · By which side do sperm whales roll over?
 
-[Result](../../theories/current/left-roll.md) · [Plan](plan.md) · [Second plan, a crooked body](plan-2.md) · [Third plan, the catch](plan-3.md) · [Saved output](results/)
+[Result](../../theories/current/left-roll.md) · [Plan](plan.md) · [Second plan, a crooked body](plan-2.md) · [Third plan, the catch](plan-3.md) · [Fourth plan, unwinding](plan-4.md) · [Saved output](results/)
 
 Python 3.11 or newer with NumPy and SciPy, for the figure Matplotlib. Inputs: a folder with the 2014 to 2016 tag files of [S06](../../SOURCES.md#s06-depth-and-posture) and a second one with `sw15_061a`, `sw15_061c` and `sw16_115a` of the same (one folder split in two is fine).
 
@@ -15,6 +15,7 @@ python3 -I $E/more.py S06 S06_NEW
 python3 -I $E/circle.py S06 S06_NEW            # second plan, and circle_check.py
 python3 -I $E/catch.py S06 S06_NEW clall.txt --real   # third plan, and catch_check.py
 python3 -I $E/catch_why.py S06 S06_NEW clall.txt      # why those two disagree
+python3 -I $E/unwind.py S06 S06_NEW --real           # fourth plan, and unwind_check.py
 python3 -I $E/figure.py S06 S06_NEW side.png
 ```
 
