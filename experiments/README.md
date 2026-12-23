@@ -4159,6 +4159,20 @@ products reproduced the evaluation counts and all 25 persistent locators.
 
 [Replay the matched recordings and controlled signal additions](receiver-overlap/README.md) for [T02](../theories/current/receiver-overlap.md). Includes the six-date Norway check, all primary misses and waveform recounts.
 
+## Pulse spacing against same-date reference tags
+
+[T02 result](../theories/current/ipi-reference-date.md) · [Plan](ipi-reference-date/plan.md).
+Use the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) CSV and Python 3.9+.
+
+```sh
+python -I experiments/ipi-reference-date/score.py PATH_TO_RETAGGED_CSV
+```
+
+Expect 11 matched triples, 149 unmatched controls and 11 comparable
+calibration triples. The weighted scores are 1.000000, 0.960621,
+1.000000 and 1.000000 for matched rank, unmatched rank, date-only
+verification and date-plus-name verification. No manual selection.
+
 ## First arrivals and pulse spacing
 
 [Results and exact replay](pulse-path.md#replay) · [Plans and failures](pulse-path-plan.md)
