@@ -1,6 +1,6 @@
 # Could unlisted trains change the conclusions?
 
-23 December 2026. Exploratory extension after ae4456f0e, prior to measuring the new
+23 December 2026. Exploratory extension after b6b4133a4, prior to measuring the new
 contrasts. First read [the original test](plan.md) and [forward test](forward-plan.md).
 We know the original Brier signs by day (+20, −23 May), the cap results, the per-file
 totals and second-judge strings in [#1647](../../theories/current/missing-codas.md),
@@ -57,7 +57,7 @@ Do not use a retrospective coda finder as an online predictor.
   check a realizing assignment and check a direct Cartesian product where tractable.
   Check zero additions against the original predictions. Fixed encounter data only.
 
-## Continuous offsets, follow-up after 5d6adb4d6
+## Continuous offsets, follow-up after 05fe6dcc7
 
 The y/p pool had 32 rows on the 19 sheets. On the 17 forecast clips, all 16 screened-in
 candidates, including nine y/p, gave opposite Brier signs by day over the three-point
@@ -92,7 +92,7 @@ file. This makes a continuous check possible. We know the discrete extrema alrea
 
 ## Can four hidden trains defeat the May bound? What can an E-only forecast save?
 
-Written after dd25aa183. The first coverage bound gives 4–5 hidden trains in May
+Written after 8eaac0aa6. The first coverage bound gives 4–5 hidden trains in May
 and 8–14 in S19A to lose the half-margin. We have seen that all 16 detector finds
 together leave the Brier signs intact under continuous offsets. The questions below
 are post hoc. Keep the old checks in place.
@@ -132,7 +132,7 @@ Also report the analogous cap if forecasts on E can only increase. These are
 ceilings on this particular deployment rule, not on a retrained regression which
 may change probabilities on O and G. Do not select a replacement model by May loss.
 
-### Independent four/five verification after 5eb3a66c2
+### Independent four/five verification after d46e7a200
 
 The improved floating-point upper bound 5.153095 is below the May margin 5.185511.
 Five constructed additions reduced the ratio to .499413. Verify the gap independently
@@ -148,7 +148,7 @@ does not mean any of these signals was present. No field times in the delivery.
 
 ## Does shrinking the update solve the forecast problem?
 
-Post hoc after 77753d8a9. The full update helped 20 May and hurt 23 May across
+Post hoc after edea6cb88. The full update helped 20 May and hurt 23 May across
 all considered assignments. We know the two retrospective optimal step sizes
 (1 and about 0.107 on the original labels). This is a calibration diagnostic,
 not a second attempt to pass the original forecast test.
@@ -195,7 +195,7 @@ separately from the b19 pilot. Do not publish audio, times or keys.
 
 ## Triage before blind review
 
-After d8f979421 we know a negative slope is possible on 23 May for three of 27
+After 717155304 we know a negative slope is possible on 23 May for three of 27
 assignments of the three accepted candidates, and for one of eight if all three
 must be present. Neither the 6 dB rule nor excluding overlaps removed all failures.
 Test which role information is sufficient. Order findings by the corrected #1647
@@ -211,7 +211,7 @@ q−p. If any bound straddles zero report that role combination as unresolved.
 This diagnostic addresses shrinkage only. No information from it goes into the
 blinded listener folders. The roles may not be identifiable by listening.
 
-### Narrower intervals after 9d1e541fd
+### Narrower intervals after 197dae722
 
 The continuous outer check left ABA unresolved. Preserve that first result. For
 this role pattern only, split each additional A shift at every threshold

@@ -1,6 +1,6 @@
 # Extension. Can an early mark warn on a fixed clock?
 
-Post hoc with respect to the f43c1bcdc tests. We saw the risk-set results, May
+Post hoc with respect to the ea9dd9dcc tests. We saw the risk-set results, May
 amplitude and timing checks, the earlier 0.5 s pilot, and [#864](../../theories/failed/audible-start.md)
 and [#1808](https://github.com/DenisSergeevitch/whales2human/pull/1808).
 We have not scored the following comparison. Do not promote a previous test on this basis.

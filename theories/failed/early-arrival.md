@@ -1,15 +1,48 @@
-# An early click warning reverses on the second May day
+# Can missed calls explain a warning that helps on one day and hurts on another?
 
-Local exploratory study · 23 December 2026 · @astandrik with OpenAI Codex · [Replay](../../experiments/early-arrival/README.md) · [First plan](../../experiments/early-arrival/plan.md) · [Forecast plan](../../experiments/early-arrival/forward-plan.md) · [Omissions](../../experiments/early-arrival/omission-plan.md)
+Exploratory reanalysis · 23 December 2026 · @astandrik with OpenAI Codex · [T02](../current/shared-rhythm.md) · [Plans and replay](../../experiments/early-arrival/README.md) · [Date scores](../../experiments/early-arrival/results/dates.csv)
 
-**Retire the proposed warning as a reliable transfer.** On older Dominica recordings
-we trained one rule to predict a new start by the tag-wearer role in the next 200 ms.
-On 20 May 2018 adding the other role's unfinished opening improved the Brier score
-by .000921. On 23 May it worsened the score by .000259. Averaging the dates hides
-the reversal. Both signs survive every assignment of 16 candidate missing trains
-to either role or neither, even when each added train can move by up to 20 ms.
-This is a sensitivity result on two dates, conditional on the original labels.
-There is no claim of a general response or an effect of hearing.
+**The warning fails its two-day test.** Before another whale has finished its
+first two click intervals, does the start of that series help predict a new call
+by the whale carrying the recorder in the next 200 ms? A rule trained on older
+Dominica recordings reduced mean squared probability error by .000921 on 20 May
+2018 and increased it by .000259 on 23 May. Pooling the days hides the failure.
+
+We let each of 16 possible unlisted calls belong to either role or neither.
+If a call belongs to the wearer, it changes the history, which forecasts qualify
+and sometimes the answer. **Both daily signs hold on the full recordings** even
+with a separate time offset of up to 20 ms per additional call. Dropping any one
+recording alone also preserves the signs on the published labels. But dropping
+one file **and** adding two calls in another can turn the second day's loss
+into a small gain. We retain the full sample.
+
+## What this adds
+
+The contribution is an audit of **when** information becomes available and
+**where** omissions could change an inference. The same records can support
+a strong association between starts and a poor forecast. We give a bound on
+models that wait for the third click, a finite test of omitted calls at measured
+locations, and a separate worst case for unobserved starts anywhere. We claim
+no priority for conditional choice models, interval covering or Brier algebra.
+
+| Earlier work | What we use or share | Question resolved here |
+|---|---|---|
+| [#737](https://github.com/DenisSergeevitch/whales2human/pull/737) · @Takexito | Matched pauses on the older tags and the two May dates. Its review withdrew a reaction-time inference from a short lag alone. | Can altering only the options with two intervals available reproduce early and total counts together? |
+| [#1647](https://github.com/DenisSergeevitch/whales2human/pull/1647) · @yesetsissenov | The detector, corrected second-judge decisions and overlapping May recordings. | Which of its finds can change the **forecast** when their sender and presence are unknown? |
+| [#1810](https://github.com/DenisSergeevitch/whales2human/pull/1810) and [#1820](https://github.com/DenisSergeevitch/whales2human/pull/1820) · @ormeilu | The 860 older returns, earlier wearer state and acceleration ending .3 s before the mark. | Does an opening still help on an operating clock that includes misses and false alarms? |
+| [#1887](https://github.com/DenisSergeevitch/whales2human/pull/1887) · @weals-theater | Its two intervals predict the **shape** of a listed return. The [later comparison](https://github.com/DenisSergeevitch/whales2human/pull/1898) missed one benchmark. All seven dates occur in our older panel. | How much of an *onset* excess remains beyond what a model waiting for that prefix can match? We do not rescore its shape task. |
+| [#1895](https://github.com/DenisSergeevitch/whales2human/pull/1895) · @AndreyBobrov | Whole exchanges rank current dive situations. This motivates a past-only vertical trend in our older controls. | We keep phase ahead of the prediction deadline. May has no equivalent sensor adjustment. |
+| [#1994](https://github.com/DenisSergeevitch/whales2human/pull/1994) · @storozhukkk | Its [simulation](https://github.com/DenisSergeevitch/whales2human/blob/6896eae47817ed16b4a7ac4c79ecbba1d7e5fc31/theories/failed/content-loss.md) deletes calls after planting type dependence in S19A. It uses S04 to motivate masks. | We insert candidates measured on S04 audio, regenerate eligible forecasts and test their signs without planting an answer. |
+
+[The nearest May forecast, #864](audible-start.md), already found an inconclusive
+second date and a change of sign when comparing an opening with ordinary clicks.
+It also tested single-sheet deletion with refitting. Our comparison is the
+additional early indicator **given a completed-prefix indicator**. Both columns
+come from older dates, stay frozen and face the combined challenge above.
+[The two-pulse detector in #1808](https://github.com/DenisSergeevitch/whales2human/pull/1808)
+also asks about timeliness. [#1310](https://github.com/DenisSergeevitch/whales2human/pull/1310)
+tests matching of coda types and [#1836](https://github.com/DenisSergeevitch/whales2human/pull/1836)
+uses two opening gaps. None of these recording views adds an independent encounter here.
 
 ## Two different clocks
 
@@ -21,14 +54,25 @@ a two-interval rhythm feature. A single click can already carry other informatio
 A and B are annotation roles. We do not assume stable individual identity or
 equate an unmarked interval with silence.
 
-**1. A retrospective constraint.** Keep [the original matched waits](../current/wearer-join.md)
+### The retrospective constraint
+
+Keep [the original matched waits](../current/wearer-join.md)
 after the [earlier state](earlier-state.md) and [movement](click-edge.md) checks
 on 13 dates in 2014–16. Separately use [the May sets](../current/may-wearer-join.md).
 Each return has a set of alternatives, including itself, on the same tag at the
 same elapsed wait. Fit the baseline on other dates. Older controls include earlier
 calls, pressure, pitch, acceleration and a preceding vertical trend. The May
 comparison has four acoustic history terms including retrospective end labels.
-There is no May depth control. [Details and dates](../../experiments/early-arrival/plan.md).
+May lacks a corresponding depth adjustment.
+
+The [older exclusions](earlier-state.md) take 1,002 intervals to 959 returns
+after 43 censored waits. The sensor and wear screens remove 91 returns and
+eight more have no remaining rival. In May 19 of the original 27 sheets have
+roles. The matched comparison uses 248 events in 258 intervals. The forward
+comparison below additionally excludes two disputed files. All items in
+[the date table](../../experiments/early-arrival/results/dates.csv) are reused.
+These are two samples of calls on different dates. Neither animal identity
+across dates nor complete observation of silent time is known. [Details and dates](../../experiments/early-arrival/plan.md).
 
 For a proposed time t, C means at least one marked A1 in [t−1,t). G means that
 one of those starts has A3 strictly before t, even allowing zero processing delay.
@@ -56,7 +100,7 @@ and 77.14%. Refitting without 2 March 2015 or sw140b gives 71.74% and 85.86%.
 Screening duplicates with all 30 sheets gives 69.55%. Omitting two disputed
 sheets gives 66.96%. Removing A trains whose first five clicks span less than
 half a second gives 73.80% in S19A.
-The half-excess criterion passes. With **A2** as the cutoff the ratios fall to
+The planned test required R ≥ 50% under both baselines in both panels. It passes. With **A2** as the cutoff the ratios fall to
 21.99% and 42.58%. The obstruction is weaker for a single interval.
 
 If total expected C must also match observed C, the suprema for E fall to
@@ -79,14 +123,20 @@ cells retains 45.20 of 83.49 excess joins and 12.06 of 22.99. Shared bursts
 can produce the same algebra without any response, as a [control](../../experiments/early-arrival/test_controls.py)
 demonstrates. These results block a directional interpretation.
 
-**2. An actual forecast clock.** Keep every eligible 200 ms tick after a previous
+### A forecast every 200 ms
+
+Keep every eligible 200 ms tick after a previous
 B start aged 1–8 s. Target a B start in [t,t+.2). At t, use A1 in [t−.8,t−.02);
 G requires A3 before t−.02. The 20 ms recognition assumption and the use of
 annotated roles are optimistic. The availability of a labelled first click at
 that latency has not been demonstrated. Compare B history plus G with the same
 design plus E. Logistic coefficients for both May days come solely from older
-data. The older scores leave out linked dates together. Give positive numbers
-for reduced loss.
+data. The older scores leave out linked dates together.
+Brier gain is mean squared error before the extra feature minus the error
+afterwards. Positive is better. The [forecast plan](../../experiments/early-arrival/forward-plan.md)
+requires improvement in **both** losses on **each** May date among other checks.
+A loss on one date suffices to retire this rule. This clock was a locally planned
+follow-up after the matched comparison. Neither study was registered on new data.
 
 | Test | Ticks | Starts | Brier gain | Log gain, nats |
 |---|---:|---:|---:|---:|
@@ -130,7 +180,7 @@ differ on non-E ticks, outside this particular bound.
 [The detector audit by @yesetsissenov](../current/missing-codas.md) supplied a
 defined candidate pool. We reproduced the 54 screened-in sequences on 19 launch
 sheets with role labels, including the 32 accepted by that second AI judge.
-Original recordings and manually assigned calls retain their original roles.
+All previously listed calls retain their original roles.
 
 * **Matched test.** On adding all 32 as A, 79 of 12,817 positions change cells,
   including one winner. No E winner becomes G. Even all 54 candidates change only
@@ -167,12 +217,44 @@ conservatively drops shared timing constraints. This is a floating-point
 evaluation of algebraic bounds, without directed rounding. Log loss on the
 second date can change sign. The Brier statement is specific to that score.
 
-**Could a smaller update help?** Replacing p by p+λ(q−p) saves
+### A failure that requires two changes
+
+[Whole-file sensitivity](../../experiments/early-arrival/influence-plan.md) was added after the main comparison.
+On the listed rows, five of nine files improve on 20 May and two of eight on 23 May.
+Equal file weights give +.000938 and −.000277. With no change to the labels,
+reversing the sign requires omitting at least four files on the first day and three
+on the second. All 510 and 254 nonempty proper subsets were checked respectively.
+Of the older 11 linked date groups, eight improve after movement adjustment.
+Omitting one group at a time from those issued forecasts gives +.000140 to +.000257.
+The group sign-flip diagnostic gives .0542 for that score. Dependence between
+nearby days and reuse of training data limit this diagnostic.
+
+Only sw143a clip 7 can reverse a daily sign in combination with reannotation
+and one file deletion. It contributes 65 of 84 E ticks and 72.36% of the second
+day's net loss. In sw143a clip 2 take the three accepted finds in corrected
+chronological order. Assign the first to A and the second to B, omit the third
+(`AB-`), and leave all times unchanged.
+
+| 23 May Brier gain | All eight files | Without clip 7 |
+|---|---:|---:|
+| Listed only | −.000259 | −.000099 |
+| AB- in clip 2 | −.000164 | **+.000030** |
+
+This is the only reversal in the 27 unshifted assignments restricted to those
+three candidates. It passes the overlap and 6 dB screens. Requiring all three
+to exist gives none in eight assignments. With three offsets per added call
+the corresponding counts are 9/343 and 0/216. Scenario counts have no sampling
+probabilities. There is no evidence for excluding clip 7. [Per-file sums](../../experiments/early-arrival/results/influence.csv)
+and [role coefficients](../../experiments/early-arrival/results/readings.csv)
+allow a direct check by subtracting the contribution of clip 7.
+
+### Can shrinking the update help?
+
+Replacing p by p+λ(q−p) saves
 λ(L−λQ) in summed squared error, L=2Σ(y−p)(q−p), Q=Σ(q−p)². In the original
-23 May table the hindsight optimum is .10725, saving .0000038. With three
-accepted candidates on that day, the first two assigned to B and A respectively
-and the third to A already give L<0. Two additions suffice, one does not.
-This makes *every* positive step harmful for at least one plausible reading.
+23 May table the hindsight optimum is .10725, saving .0000038. Two of the three accepted
+candidates suffice for L<0. No single candidate suffices.
+For at least one allowed reading *every* positive step hurts.
 The counterexample survives requiring no overlapping B trains and requiring
 added B calls to be within 6 dB below the faintest labelled B or louder.
 The three candidates are 3.48–5.59 dB above that reference. These filters
@@ -186,14 +268,16 @@ parts per A cell made its lower bound positive, checked at 125 intermediate
 points. The finding is about the three accepted candidates only. If the third
 is absent or belongs to B, or the first belongs to A, the slope is positive
 regardless of the other two. No fixed pair of readings settles every case.
-Start blind review with the **whole** clip. Keep these hints from reviewers.
+Give each annotator a separately shuffled copy of all eight files from the day.
+Keep these hints from reviewers. The shrinkage result concerns the slope near zero.
+The AB- example above concerns the full update after a recording is lost.
 
 ### Beyond the detector
 
 The candidate list cannot bound all missing sound. At fixed matched B and baseline
-probabilities we find a sharp threshold for May. **Any four more A starts cannot
-break the half-margin. Five can.** This uses arbitrary locations, not just detector
-finds. A hidden start a can affect many rows in the same stream during (a,a+1].
+probabilities we find a sharp threshold for May. **Four missing A starts always
+preserve R ≥ 50%. Five can defeat it.** Here the adversary can place the
+extra starts anywhere. A hidden start a can affect many rows in the same stream during (a,a+1].
 Allow any O→E, O→G or E→G inside the union, overrelaxing physical timing.
 
 For each set let s=e+o, w be its winner mass, u the covered nonwinner O mass.
@@ -204,7 +288,11 @@ winner to G reduces s, increasing that price. To charge that interaction once,
 bound u jointly with covering the winner inside that set. Give it unit bonus,
 run the same interval recursion, then subtract one. This gives outcome-specific
 upper charges for a second global weighted interval recursion with one shared
-window budget. [Derivation and limits](../../experiments/early-arrival/omission-plan.md).
+window budget. Sort times by stream and then time. For each last point either skip
+it or end a one-second window there and add the previous optimum up to its open
+left endpoint in that stream with one fewer window. Earlier streams remain in
+that previous optimum. This bounds the joint loss without counting a covered
+alternative twice. [Derivation and limits](../../experiments/early-arrival/omission-plan.md).
 
 [Exact rational verification](../../experiments/early-arrival/certificate.py)
 renormalizes the stored binary probabilities in every set, then rounds losses
@@ -252,25 +340,41 @@ row 9 on 76 shifts and row 16 on none. Preserving endpoints and permuting interv
 gives rank 1/24 and 1/40,320, respectively. Without endpoint scores the latter
 is second. No eligible unlisted template survived the edge rule in the other
 overlap. These are descriptive specificity checks on selected records.
+The search excluded b19 from both forecast samples. Its candidates change neither
+of the two May scores. [#1583](https://github.com/DenisSergeevitch/whales2human/pull/1583)
+also challenges stereo separation on the same 37 pairs under frequency weighting.
+Our two-band screen checks temporal order and leaves source attribution unresolved.
 
-**Contribution and credit.** [#1810](https://github.com/DenisSergeevitch/whales2human/pull/1810)
-and [#1820](https://github.com/DenisSergeevitch/whales2human/pull/1820) supply the
-older controls. [#1887](https://github.com/DenisSergeevitch/whales2human/pull/1887)
-asks about the next rhythm. [#1895](https://github.com/DenisSergeevitch/whales2human/pull/1895)
-motivates phase controls. [#1994](https://github.com/DenisSergeevitch/whales2human/pull/1994)
-studies clustered deletions of planted answers. Here actual detector finds can change the
-source, history, endpoint and denominator. We separate that finite challenge from
-arbitrary hidden starts. Omission simulations, calibrated timing and latent
-causality are different questions.
+## Practical use and credit
 
-[Data, credits, plans and checks](../../experiments/early-arrival/README.md).
-OpenAI Codex proposed the tests, wrote the implementations and ran them. OpenResearch
-checked three mathematical subproblems on synthetic data. Lean checks abstract
-identities. The field values are computed and the new findings await independent
-review. Next use a separately localized encounter with synchronized clocks and
-a decision stream that reports its detection delays. Record every false alarm.
+For a reviewer with only the public summaries, [the short audit](../../experiments/early-arrival/check_summary.py)
+recombines date and file sums. For a dataset curator, keep clip 7, check the
+three candidates in clip 2 and monitor false alarms before claiming an early
+warning. For a new study, record the detector's actual output time and identify
+both sources independently on fresh, synchronized encounters.
 
-### Related methods and limits of novelty
+The [source and input table](../../experiments/early-arrival/README.md#inputs)
+credits the original teams. The Dominica Sperm Whale Project collected the
+recordings. We used Sharma et al. [S01](../../SOURCES.md#s01-dominica-dialogues)
+and Assayag et al. [S19A](../../SOURCES.md#s19a-retagged-deployment) for dates,
+calls and the reference rhythms. Jacobs et al. [S06](../../SOURCES.md#s06-depth-and-posture)
+and [S1821W](../../SOURCES.md#s1821w-wear-estimates) supply sensor histories and
+estimated wear bounds. Sensor coverage does not continuously verify attachment.
+The pressure exclusion uses [the list in #1927](https://github.com/DenisSergeevitch/whales2human/pull/1927).
+Gubnitsky et al. [S04](../../SOURCES.md#s04-may-recordings) provide May sheets and
+sound. Paradise et al. [S07](../../SOURCES.md#s07-wham-clips) supply stereo excerpts
+of an old encounter. Source attribution, earlier work and uncertainty travel
+with the original recordings.
+
+@astandrik owns this contribution. OpenAI Codex designed, implemented, ran and
+wrote the study. OpenResearch checked the attainable region, uncertain categories
+and window costs on synthetic inputs. A second implementation checked 110,875
+positions and cropped histories at 30,967 ticks. Lean checks abstract rational
+identities. The field calculations, animal identities and biological interpretation
+are outside those proofs. There has been no human blind review of these candidates
+as part of this study.
+
+### Other checks and method sources
 
 * [@Takexito's #737](https://github.com/DenisSergeevitch/whales2human/pull/737)
   already reports an early joining excess and explicitly withdrew the inference
@@ -278,10 +382,10 @@ a decision stream that reports its detection delays. Record every false alarm.
   with the **arrival of the particular later click** and with the mass assigned
   to options lacking that prefix. [#917](pre-entry-cues.md) also studies
   information available before entry.
-* [Kang et al. (2026)](https://arxiv.org/abs/2603.05938) allow excitation and
+* [Kang et al. (2026)](https://arxiv.org/abs/2603.05938v1) allow excitation and
   inhibition in models of animal calls. We allow both in the audit without
   fitting a Hawkes process. The coarse-cell comparison is motivated by
-  [conditional jitter](https://doi.org/10.1152/jn.00633.2011). It is a
+  [conditional jitter](../../SOURCES.md#s1028j-timing-resolution). It is a
   descriptive control, without a claim of within-cell exchangeability.
 * [#1972](https://github.com/DenisSergeevitch/whales2human/pull/1972)
   contrasts fixed forecasts and updated histories for a different behavior.

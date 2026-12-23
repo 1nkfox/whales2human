@@ -1,4 +1,4 @@
-"""Make a local blind pass over a whole tag recording. Never write audio to Git."""
+"""Make a local blind pass over a recording or the full 23 May panel. Never write audio to Git."""
 
 import argparse
 import csv
@@ -16,14 +16,15 @@ from acoustics import decode
 
 NOTE = """# Independent listening and marking
 
-One anonymized recording, in randomized order. Wear headphones in a quiet room.
+Anonymized windows in randomized order. Wear headphones in a quiet room.
 Do not play sound to animals. Keep all materials local.
 No cue type, number of candidate locations or time hints are provided.
 
 * Each file contains 12 seconds, with context at both ends. Record a train only if
   it begins from 2.000 s inclusive to 10.000 s exclusive in this file. A train
   continuing beyond that boundary may use the trailing context. Mark uncertain
-  cases as uncertain. Do not force individual identities.
+  cases as uncertain. Do not force individual identities. At a recording edge
+  left or right context can include zero padding.
 * In marks.csv enter one row per train. Fields are the item, your local train ID,
   confidence (clear or uncertain), and ascending click times in seconds since the
   start of the file, separated by spaces. Include doubtful sounds separately. Use
@@ -58,48 +59,76 @@ def prepare(root, dest, recording):
         raise ValueError(
             "Use a fresh private directory outside the repository and input collection"
         )
-    name = "S04/" + recording + ".flac"
-    hashes = manifest("may-audio.sha256")
-    hashes.update(manifest("third-pulse-views.sha256"))
-    original = checked(root / name, hashes[name])
-    fs, x = decode(original)
-    assert fs == 60000
-    pcm = np.rint(x * 32768).astype("<i2")
-    assert np.array_equal(pcm.astype(float) / 32768, x)
+    if not __debug__:
+        raise RuntimeError("Keep assertions enabled")
+    names = (
+        [f"sw143a_Coda_{i}" for i in (1, 2, 3, 4, 5, 6, 7, 9)]
+        if recording == "may23"
+        else [recording]
+    )
+    pins = manifest("may-audio.sha256")
+    pins.update(manifest("third-pulse-views.sha256"))
+    waiting = []
+    raw = {}
+    for stem in names:
+        name = "S04/" + stem + ".flac"
+        fs, x = decode(checked(root / name, pins[name]))
+        assert fs == 60000
+        pcm = np.rint(x * 32768).astype("<i2")
+        assert np.array_equal(pcm.astype(float) / 32768, x)
+        raw[name] = pcm
+        waiting.extend(
+            (name, start, n, samples) for start, n, samples in slices(pcm, fs)
+        )
     dest.mkdir(mode=0o700, exist_ok=False)
     key = dest / "coordinator"
     key.mkdir(mode=0o700)
-    for pass_id in ["R1", "R2"]:
-        d = dest / pass_id
-        d.mkdir(mode=0o700)
-        (d / "INSTRUCTIONS.md").write_text(NOTE)
-        items = slices(pcm, fs)
-        secrets.SystemRandom().shuffle(items)
-        k = {}
-        for j, (pos, n, y) in enumerate(items, 1):
-            tag = f"{pass_id}-{j:02d}"
-            f = d / (tag + ".wav")
-            with wave.open(str(f), "wb") as w:
-                w.setparams((1, 2, fs, 0, "NONE", "not compressed"))
-                w.writeframes(y.tobytes())
-            k[tag] = [pos, n, filehash(f)]
-        with (d / "marks.csv").open("w", newline="") as out:
-            csv.writer(out).writerow(["item", "train", "confidence", "clicks_s"])
-        with (d / "review.csv").open("w", newline="") as out:
-            w = csv.writer(out)
-            w.writerow(["item", "status", "notes"])
-            w.writerows((i, "", "") for i in k)
-        (key / (pass_id + ".json")).write_text(json.dumps(k, indent=2) + "\n")
-        cursor = 0
-        for tag, (pos, n, sha) in sorted(k.items(), key=lambda z: z[1][0]):
-            assert pos == cursor and filehash(d / (tag + ".wav")) == sha
-            with wave.open(str(d / (tag + ".wav")), "rb") as w:
-                assert w.getnframes() == 12 * fs and w.getframerate() == fs
-                w.setpos(2 * fs)
-                assert w.readframes(n) == pcm[pos : pos + n].tobytes()
-            cursor += n
-        assert cursor == len(x)
-        print(pass_id, len(k), "files,", cursor, "central samples checked")
+    prev = []
+    for code in ("R1", "R2"):
+        path = dest / code
+        path.mkdir(mode=0o700)
+        bag = list(waiting)
+        secrets.SystemRandom().shuffle(bag)
+        now = [(name, start) for name, start, n, y in bag]
+        assert now != prev
+        prev = now
+        record = {}
+        for i, (name, start, n, y) in enumerate(bag, 1):
+            item = f"{code}-{i:03d}"
+            file = path / (item + ".wav")
+            with wave.open(str(file), "wb") as f:
+                f.setparams((1, 2, fs, 0, "NONE", "not compressed"))
+                f.writeframes(y.tobytes())
+            record[item] = [name, start, n, filehash(file)]
+        (path / "INSTRUCTIONS.md").write_text(NOTE, encoding="utf-8")
+        with (path / "marks.csv").open("x", newline="") as f:
+            csv.writer(f).writerow(
+                ["item", "local_id", "confidence", "times_s", "comment"]
+            )
+        with (path / "review.csv").open("x", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["item", "status", "comment"])
+            w.writerows([label, "", ""] for label in record)
+        (key / (code + ".json")).write_text(json.dumps(record, indent=2) + "\n")
+        current = {s: 0 for s in raw}
+        for item, (name, start, n, h) in sorted(record.items(), key=lambda q: q[1][:2]):
+            file = path / (item + ".wav")
+            assert start == current[name] and filehash(file) == h
+            with wave.open(str(file), "rb") as f:
+                assert f.getnframes() == 12 * fs and f.getframerate() == fs
+                f.setpos(2 * fs)
+                assert f.readframes(n) == raw[name][start : start + n].tobytes()
+            current[name] += n
+        assert all(current[k] == len(y) for k, y in raw.items())
+        print(
+            code,
+            len(record),
+            "windows",
+            len(current),
+            "recordings",
+            sum(current.values()),
+            "central samples verified",
+        )
 
 
 if __name__ == "__main__":
@@ -108,7 +137,7 @@ if __name__ == "__main__":
     cli.add_argument("dest", type=Path)
     cli.add_argument(
         "--recording",
-        choices=["sw140b_Coda_19", "sw143a_Coda_2"],
+        choices=["sw140b_Coda_19", "sw143a_Coda_2", "may23"],
         default="sw140b_Coda_19",
     )
     args = cli.parse_args()
