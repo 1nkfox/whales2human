@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2020](https://github.com/DenisSergeevitch/whales2human/pull/2020) by @SeiOkami. No discovery changed and the progress bar is unchanged. The S02 same-date near-collision rate is 5.667% vs 3.554% under form-, length- and duration-conditioned date-label permutations. This is an exploratory catalogue concentration, not proof of duplicate rows or observer error; original source provenance is unavailable.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -48,6 +46,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845). No discovery changed and the progress bar is unchanged. [The corkscrew of diving sperm whales](theories/failed/corkscrew.md): the planned prediction failed.*
 
 *Reviewed 2026-12-23 in [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833). No discovery changed and the progress bar is unchanged. [The beat of hunting clicks through a silence](theories/failed/silent-beat.md): no kept beat found, and only one kept nearly always is excluded.*
+
+*Reviewed 2026-12-23 in [#2020](https://github.com/DenisSergeevitch/whales2human/pull/2020) by @SeiOkami. No discovery changed and the progress bar is unchanged. The S02 same-date near-collision rate is 5.667% vs 3.554% under form-, length- and duration-conditioned date-label permutations. This is an exploratory catalogue concentration, not proof of duplicate rows or observer error; original source provenance is unavailable.*
 
 2026-12-23 · @weals-theater · [#1924](https://github.com/DenisSergeevitch/whales2human/pull/1924) · No discovery changed. [First and last gaps ranked recordings alike in 57.14% of Mediterranean comparisons and 50.36% in Dominica](theories/failed/tempo-edges.md). Neither a shared endpoint change nor the one-boundary explanation passed in both original cohorts.
 
