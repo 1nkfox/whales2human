@@ -1,0 +1,11 @@
+# T-2076 · Catalogue sharing and acoustic overlap between Dominica units
+
+**Shared coda labels did not predict closer four-gap profiles across unit pairs in this reused catalogue.** Across 10 EC1 units, the 45-pair Spearman association between type-set Jaccard and negative scaled distance between four median log-ICI values was `−0.07041059`. The date-preserving null gave one-sided `p = 1.0000` (`9,999/9,999` null values at least as large; null median `0.16697`, 2.5th–97.5th percentiles `−0.04218` to `0.18200`). The frozen positive association criterion failed.
+
+2026-12-23 · exploratory reused archive · @SeiOkami · [#2076](https://github.com/DenisSergeevitch/whales2human/pull/2076) · [Plan](../../experiments/between-unit-overlap-plan.md) frozen in `b60bf8073cc37e189c06819a5d9369de920e0a43` before scoring. Source: Sharma et al. [S01](../../SOURCES.md#s01-dominica-dialogues), pinned `DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`.
+
+The eligible archive has 5,467 five-click codas from 10 EC1 units over 86 normalized dates. The null shuffled unit labels within date and preserved each unit's date-specific call count. Only 9 dates could change (8 with two eligible units and one with three), covering 1,166 rows across 9 units; 77 dates stayed fixed. Each mixable date was redrawn if the permutation left its assignments unchanged. This limited date support makes the result exploratory. The strongest label-overlap pairs (including U–V and J–V, both Jaccard 1.0) do not establish generally close interval profiles.
+
+The independent checker used a separate implementation and a different fixed random seed: it reproduced `rho = −0.07041059` and `p = 1.0000` (`9,999/9,999`). Commands, pair scores and null draws are indexed in [experiments/README.md](../../experiments/README.md#t-2076-between-unit-catalogue-and-acoustic-overlap). No discovery changed. This is not an identity, reception, transmission or biological replication result. `CodaType` and ICI both describe acoustics, unit labels are retrospective, and most dates cannot contribute to the permutation contrast.
+
+**Next decisive test.** Use a recording collection with many dates on which multiple independently assigned units are observed, and evaluate the same frozen pairwise contrast on new dates.
