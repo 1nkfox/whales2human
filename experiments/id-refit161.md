@@ -1,6 +1,6 @@
 # Removing positive pairs reproduced all 53 losses where 5703 lost its second date
 
-T-2207 supplement · [Post hoc plan b77e8baeb](id-refit161-plan.md) · [Code](id_refit161.py) · [Decisions](id-refit161-decisions.csv) · [Each fold](id-refit161-results.txt)
+T-2207 supplement · [Post hoc plan f30a06480](id-refit161-plan.md) · [Code](id_refit161.py) · [Decisions](id-refit161-decisions.csv) · [Each fold](id-refit161-results.txt)
 
 **The training pairs account for much of the observed sensitivity.**
 In four held-date exclusions, removing component 161 left no positive
@@ -60,7 +60,7 @@ identity. No deletion policy follows from it.
 
 ## Replay
 
-Use the [main environment, credits and inputs](id-blockinfluence.md#replay).
+Use the [main environment, credits and inputs](id-blockinfluence.md#design-and-replay).
 The optional second argument is the experiments directory containing
 the original baseline, support and changes tables. The script checks
 all three hashes and reproduces all three original decision columns.

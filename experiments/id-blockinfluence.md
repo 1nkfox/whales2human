@@ -17,6 +17,18 @@ there were 1,806 possible one-component deletions. Every deletion
 retained all remaining names and both pair classes. Of these, 31 lost
 a name-day cell. The others preserved every cell.
 
+## Previous result and follow-up
+
+[#1729](id-coloration.md) already identified the dependence on clip
+161. On February 18, dropping that clip from fitting alone reduced
+27 hits to two on 28 queries. That analysis pointed out the missing
+same-label cross-date pairs. Here we tested every component under
+the #2144 exclusions and then [removed just the positive training
+pairs](id-refit161.md) while retaining the gallery. The latter
+post hoc check reproduced all 53 losses in the four folds where 5703
+lost its second training date, plus seven further losses. The changes
+also affect model scaling and training weights.
+
 ## Three components that removed date support
 
 Each row sums over eligible folds. The last column counts changes from
