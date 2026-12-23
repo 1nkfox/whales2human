@@ -8,7 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
-| T-1784 | [Which way sleeping whales face](theories/failed/sleepers-face.md) · Not shown | Resting whales of another place: do the backs of ten new whales point nearer to magnetic north than south in 8? | @boris-timofeenko · [#1784](https://github.com/DenisSergeevitch/whales2human/pull/1784) |
+| T-1784 | [Which way sleeping whales face](theories/failed/sleepers-face.md) · Not shown | Resting whales of another place, only time head up (pitch above 45 degrees, a minute or more in a rest): do the backs of ten new whales point nearer to magnetic north than south in 8? | @boris-timofeenko · [#1784](https://github.com/DenisSergeevitch/whales2human/pull/1784) |
 | T-1621 | [Rest in step](theories/current/asleep.md) · Exploratory, two pairs | Listen to 090a and 090b in the two minutes before each of five common starts. Repeat on new dates with two resting tagged whales. | @boris-timofeenko · [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) |
 | T-1685 | [Contrast or style between the calls of one clan](theories/current/contrast.md) · Style seen in one ocean | Another ocean with several clans and one way of sorting. Frozen: nearest type of the same clan below 0.95 of chance. | @boris-timofeenko · [#1685](https://github.com/DenisSergeevitch/whales2human/pull/1685) |
 | T-1699 | [A map of dialects inside clans](theories/failed/dialect-map.md) · Not shown | Several groups of the Short clan at each of a few places, on many days. | @boris-timofeenko · [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699) |

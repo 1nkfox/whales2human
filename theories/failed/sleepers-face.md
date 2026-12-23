@@ -42,7 +42,7 @@ PINCHY and FORK go through this turn in every common rest. While both hang head 
 
 It is the kind of result that comes and goes with few whales. PINCHY and FORK rested side by side on one day and FORK is there three times, so there are fewer than eight independent directions. A current that turns floating bodies, or the light of the sun, could do the same as a magnetic sense. We do not pursue it on these data.
 
-**Next decisive test.** Tags on resting whales of another place. Frozen: the mean directions of the backs of new whales, one for each, lie closer to magnetic north than to south in at least 8 of 10.
+**Next decisive test.** Tags on resting whales of another place. Frozen: only seconds with the whale head up, pitch above 45 degrees, at least one minute of them in a rest. The mean direction of the back over all such time, one for each whale, lies closer to magnetic north than to south in at least 8 of 10. Head down, pitch below −45 degrees, is reported beside it and has no vote.
 
 ## What to preserve
 
