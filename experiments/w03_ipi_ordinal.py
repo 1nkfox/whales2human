@@ -213,6 +213,8 @@ def main(argv):
     for item in excluded:
         print(f"posthoc_nclick_excluded rows={item['earlier']}/{item['later']} class={item['baseline_class']} matches={item['posthoc_nclick_match']}")
     posthoc_transitions = sum(len(x["transitions"]) for x in retained)
+    retained_deletions = sum(sum(side["eligible_deletions"] for side in x["sides"].values()) for x in retained)
+    print(f"posthoc_nclick_retained_eligible_deletions={retained_deletions}")
     print(f"posthoc_nclick_retained_transitions={posthoc_transitions}")
     for item in decisive:
         print(f"posthoc_decisive rows={item['earlier']}/{item['later']} retained={item.get('posthoc_nclick_retained')} baseline={item.get('baseline_class')} transitions={len(item.get('transitions', []))}")

@@ -190,9 +190,11 @@ def run(paths):
     excluded = [row for row in scored if not row["posthoc_nclick_retained"]]
     classes = {name: sum(row["baseline_class"] == name for row in retained) for name in ("distinct", "same", "ambiguous")}
     retained_transitions = sum(len(row["transitions"]) for row in retained)
+    retained_deletions = sum(sum(side["eligible_deletions"] for side in row["sides"].values()) for row in retained)
     print(f"posthoc_nclick_match all_rows={len(expected)} original_abstentions={len(expected)-len(scored)} retained={len(retained)} excluded={len(excluded)} classes={classes}")
     for row in excluded:
         print(f"posthoc_nclick_excluded rows={row['earlier']}/{row['later']} class={row['baseline_class']} matches={row['posthoc_nclick_match']}")
+    print(f"posthoc_nclick_retained_eligible_deletions={retained_deletions}")
     print(f"posthoc_nclick_retained_transitions={retained_transitions}")
     for pair in (("1784", "1785"), ("1917", "1918")):
         row = next(row for row in expected if (row["earlier"], row["later"]) == pair)
