@@ -39,6 +39,19 @@ Seasons 2017-2018 and 2019-2020. The last row compares the first two on the same
 
 2018-2019 gives [the same picture](../experiments/moves-together/hour-development.txt).
 
+## The same at other places, one measure each
+
+These recorders give no distance, so the second whale can be the first one again. All of it was seen before we asked this question.
+
+| Whales of different recordings | Up to 1.5 or 2 hours | Up to 6 hours | Later |
+| --- | --- | --- | --- |
+| Course, Virginia canyons, two seasons ([#1976](https://github.com/DenisSergeevitch/whales2human/pull/1976)) | +0.27 (0.18 to 0.38), +0.38 (0.18 to 0.58) | +0.04, +0.08 | 0 after a day |
+| Course, Hatteras, three seasons (#1976) | +0.35, +0.42, +0.31, all above 0 | +0.02, +0.32, +0.27 | 0 after a day in one season, some +0.2 for days in two |
+| Pace, Gulf of Maine, three years ([#2022](https://github.com/DenisSergeevitch/whales2human/pull/2022)) | +0.37 (0.25 to 0.48) | +0.18 (0.07 to 0.29) | 0.00 after six hours |
+| Pace, California ([#1979](https://github.com/DenisSergeevitch/whales2human/pull/1979)) | +0.58 | +0.09 (-0.14 to 0.32) | |
+
+So an hour or two looks like a common length in both oceans. Hatteras is the exception. There a lasting current or the slope may add to it.
+
 ## Tried to break it
 
 - **The same whale heard twice.** An hour later the "second" whale may be the first one again, and it surely resembles itself. So we kept only partners further away than a whale could swim at 2 m/s in the time between. The likeness an hour apart stays: course +0.53, depth +0.38, pace +0.28. Down or up gets too weak to tell, +0.09 (-0.08 to 0.24). At 2.5 m/s nothing changes.
