@@ -67,6 +67,8 @@ A pull of 2.1 m, the size of the lean, would have been found here in half of all
 So this set speaks against the lean as a general rule, less against a response between close whales. The one Norwegian pair known to have been close, sw19_241a/b, gave +0.20 m on 366 buzzes.
 The same minutes were scored by the minute in earlier work here, so they are not new recordings.
 
+After the score, one side check stopped on a listener whose list holds no buzz. That was repaired in `other_dates.py` and the total over seven dates added. The score and the plan output came out the same to the last digit.
+
 ## Trying to break the first "no"
 
 Chosen after the first score, in [after.py](../../experiments/towards-buzz/after.py).
