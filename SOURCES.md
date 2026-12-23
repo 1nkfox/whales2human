@@ -4426,6 +4426,8 @@ No separate data license identified. No source rows or positions included.
 
 **`heading_whale` is not the heading of the whale on eight tags:** all of 2016 (sw16_126a, 130a, 131a, 134a, 134b, 135a, 136a) and sw17_184a. There it stands still in 93 to 98% of the steps from row to row and changes only between fixes of the position, so it is the course over ground. `HAngle` is made from it. For 2016 the authors say that the magnetometer failed and that they drew straight lines between fixes ([accepted manuscript](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf)). For sw17_184a it is inferred from the same pattern. On the other seven tags of 2017 it moves in 96% of the steps or more ([T-2002](theories/current/step-norway.md)).
 
+**`BP` does not mean "before any sonar".** The mark comes back between and after the exposures. On 13 of 15 tags rows of `CAS`, `HPS` or `MPS` follow, and 3,018 of the 8,087 `BP` rows come after the first of them. Cut each tag there ([before_sonar.py](experiments/step-norway/before_sonar.py), found by @DenisSergeevitch in [#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002)).
+
 T-1659 also checked the same authors' [accepted manuscript](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf)
 lines 143–149 for manual audit methods (SHA-256
 `24bd2ac99250df46ee44fd18dab0e268e7facf01eed902b00e1148b1f25c269f`).

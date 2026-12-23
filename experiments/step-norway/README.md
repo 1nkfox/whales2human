@@ -6,7 +6,8 @@ Python 3.11 or newer with NumPy and pandas. Input: `Supplement_data.csv` of [S29
 
 ```sh
 E=experiments/step-norway
-python3 -I $E/score.py Supplement_data.csv --real      # the vote, a minute, also --planted
+python3 -I $E/before_sonar.py Supplement_data.csv BEFORE.csv   # rows before the first sonar of each tag, as the plan asks
+python3 -I $E/score.py BEFORE.csv --real      # the vote, a minute, also --planted
 python3 -I $E/check.py Supplement_data.csv             # second program
 python3 -I $E/attack.py Supplement_data.csv            # attempts to break it, two minutes
 python3 -I $E/speed.py Supplement_data.csv --real      # second plan: does the turning follow the speed
@@ -16,4 +17,4 @@ python3 -I $E/size.py Supplement_data.csv clall_dominica.txt S06 S06_NEW    # th
 python3 -I $E/speed_check.py Supplement_data.csv       # second program for it, also --few
 ```
 
-Expect −0.86 (p .0005) in the vote. Three tags whose heading is the course over ground are left out. With `--all` they are in, as in the frozen score: −0.59 (p .0005), and 52.9% (p .22) in the second program.
+Expect −0.64 (p .002) in the vote and −0.45 (p .0015) with `--all`, outputs in `results/before-sonar`. All programs take either table. On the full table, which holds time after sonar, expect −0.86 (p .0005). Three tags whose heading is the course over ground are left out. With `--all` they are in, as in the frozen score: −0.59 (p .0005), and 52.9% (p .22) in the second program.

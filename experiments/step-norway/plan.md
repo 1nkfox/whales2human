@@ -29,3 +29,5 @@ Written on 2026-12-23 by an AI coding agent under the direction of @boris-timofe
 ---
 
 **Note of 2026-12-23, after the score,** asked for by @YevgeniyMovsesov. The trial on Dominica was run before this plan with a program that was not in the commit. It is `coarse.py` now, unchanged in what it does: stretches one after the other, deeper than 200 m and than *half* the greatest depth of the dive (the later programs use 70%), the net change of bearing *not* reduced by the tilt, 8 clicks or more, and no gap below 0.25 or above 4 s that starts within. Depth, place, its square, and the tilt with and without sign are taken out within dives. The interval draws tags and not dates.
+
+**Second note, of 2026-12-24, after the score.** "Only rows marked `BP`, before any sonar" was wrong as a description of the table: `BP` rows also stand between and after the exposures. @DenisSergeevitch found it. What the plan asks for is time before any sonar. `before_sonar.py` cuts each tag at its first row of `CAS`, `HPS` or `MPS`. Rows after an approach without sonar (`NS`) are kept. All programs were run again on the cut table, unchanged. Both versions of the vote pass.
