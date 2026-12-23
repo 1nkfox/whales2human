@@ -183,4 +183,82 @@ theorem slack_iff (e t limit o : Rat) (h : 0 < e+o) :
     have := Rat.mul_le_mul_of_nonneg_right a (Rat.le_of_lt h)
     grind
 
+
+/-- Removing non-G mass can increase the early cap by at most the
+    outside mass removed divided by the old non-G mass. -/
+theorem missing (e o u v : Rat) (old : 0 < e+o)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (smaller : u+v ≤ e+o) :
+    u/(u+v) - e/(e+o) ≤ (o-v)/(e+o) := by
+  apply Rat.le_of_mul_le_mul_right _ old
+  have hf := Rat.div_mul_cancel (a := e) (Rat.ne_of_gt old)
+  have hd := Rat.div_mul_cancel (a := o-v) (Rat.ne_of_gt old)
+  by_cases fresh : u+v = 0
+  · have : u = 0 := by grind
+    rw [this]
+    grind
+  have pos : 0 < u+v := by grind
+  have den := Rat.div_mul_cancel (a := u) fresh
+  have cost := Rat.mul_nonneg hv (show 0 ≤ e+o-(u+v) by grind)
+  have main : u/(u+v)*(e+o) ≤ e+o-v := by
+    apply Rat.le_of_mul_le_mul_right _ pos
+    have ringEq : u/(u+v)*(e+o)*(u+v) = u*(e+o) := by
+      rw [Rat.mul_assoc, Rat.mul_comm (e+o) (u+v), ← Rat.mul_assoc, den]
+    rw [ringEq]
+    grind
+  grind
+
+/-- The correct sign of a common shrinkage step is determined by a linear margin. -/
+theorem shrink (p q y t : Rat) :
+    (p-y)*(p-y) - (p+t*(q-p)-y)*(p+t*(q-p)-y) =
+      t*(2*(y-p)*(q-p)-t*((q-p)*(q-p))) := by
+  grind
+
+theorem never_help (a b t : Rat) (ha : a ≤ 0) (hb : 0 < b) (ht : 0 < t) :
+    t*(a-t*b) < 0 := by
+  have := Rat.mul_pos ht hb
+  have := Rat.mul_pos ht (show 0 < t*b-a by grind)
+  grind
+
+structure Repair where
+  p : Rat
+  q : Rat
+  y : Rat
+  available : Bool
+  unchanged : available = false → q = p
+
+def improvement (u : Repair) :=
+  (u.p-u.y)*(u.p-u.y)-(u.q-u.y)*(u.q-u.y)
+
+def budget (u : Repair) := if u.available then (u.p-u.y)*(u.p-u.y) else 0
+
+theorem selective_point (u : Repair) : improvement u ≤ budget u := by
+  unfold improvement budget
+  by_cases h : u.available = false
+  · simp only [h, u.unchanged h, Bool.false_eq_true, ↓reduceIte]
+    grind
+  have : u.available = true := by cases h' : u.available <;> grind
+  simp only [this, ↓reduceIte]
+  by_cases hq : 0 ≤ u.q-u.y
+  · have := Rat.mul_nonneg hq hq
+    grind
+  · have hn : 0 ≤ u.y-u.q := by grind
+    have := Rat.mul_nonneg hn hn
+    grind
+
+theorem selective_total (xs : List Repair) :
+    (xs.map improvement).sum ≤ (xs.map budget).sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have := selective_point x
+    simp only [List.map_cons, List.sum_cons]
+    grind
+
+theorem signed_bounds (A B D L : Rat) (n : 0 < D)
+    (a : L ≤ A) (b : B ≤ L) :
+    0 ≤ (A-B)/D := by
+  have h := Rat.div_mul_cancel (a := A-B) (Rat.ne_of_gt n)
+  apply Rat.le_of_mul_le_mul_right _ n
+  grind
+
 end Arrival

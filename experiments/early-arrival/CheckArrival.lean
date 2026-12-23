@@ -29,3 +29,15 @@ import Arrival
 #print axioms Arrival.endpoints
 #check Arrival.slack_iff
 #print axioms Arrival.slack_iff
+#check Arrival.missing
+#print axioms Arrival.missing
+#check Arrival.shrink
+#print axioms Arrival.shrink
+#check Arrival.never_help
+#print axioms Arrival.never_help
+#check Arrival.selective_point
+#print axioms Arrival.selective_point
+#check Arrival.selective_total
+#print axioms Arrival.selective_total
+#check Arrival.signed_bounds
+#print axioms Arrival.signed_bounds
