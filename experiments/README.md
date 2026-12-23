@@ -3107,6 +3107,10 @@ Expect 136 scoreable codas on 13 days in 10 components. The new model gives 93.7
 
 On a second environment with the documented Python, NumPy and SciPy versions, five per-date `new intercept` training errors differed from the frozen JSON by at most 2.5 × 10⁻¹⁴ ms. The strict comparison therefore stopped before scoring. As a diagnostic only, passing that environment's regenerated S01 output with `--training-lock` reproduced the expected score report and aggregate CSV byte for byte. This does not establish an exact match to the original training lock. The archived lock and strict check remain unchanged.
 
+## T02 · A return on the fourth call
+
+[Plan](fourth-return/plan.md) · [Replay and results](../theories/current/fourth-return.md#replay). Expect 1 vs 1.38 on 1,658 S19A windows after the single-view screen. Only one movable piece. Scripts check exact triple margins, run lengths and role rotations.
+
 ## Audit preliminary decisions at B1
 
 [T02 check and limits](prefix-audit.md) · [#141](https://github.com/DenisSergeevitch/whales2human/pull/141). 194 candidates vs 174 scored pairs. All retained row IDs match #62.
@@ -41159,6 +41163,38 @@ P="$D/env/bin/python"; E=experiments/after-tagging
 ```
 
 Expect 6 joint departures from hour 3 on, p .0009.
+
+## Behaviour labels
+
+[Data card](behaviour-labels/README.md) · [Table](behaviour-labels/bouts.csv) · [Expected output](behaviour-labels/output.txt).
+To use the table you need nothing but [bouts.csv](behaviour-labels/bouts.csv). To make it again, put the 27 files named in [inputs.sha256](behaviour-labels/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`. Each is checked by hash. Python 3.12.3 with numpy 2.3.5 and scipy 1.16.3. The first version of the table also came out the same with numpy 2.5.5 and scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/behaviour-labels
+(cd $E && sha256sum -c bouts.sha256)
+"$P" $E/build.py "$D/S06" "$D/bouts.csv" && cmp "$D/bouts.csv" $E/bouts.csv
+"$P" $E/lookahead.py "$D/S06" > "$D/cuts.txt" && "$P" $E/lookahead.py --sum "$D/cuts.txt"
+mkdir -p "$D/seconds" && "$P" $E/labels.py "$D/S06" --seconds "$D/seconds"
+"$P" $E/labels.py "$D/S06" --at sw15_091a 9000
+```
+
+Expect 4,099 bouts on 14 dates (11 encounters), phase kappa 0.87 and 1,097 cuts. The build takes about two minutes. The last line prints the labels as they were known at second 9,000: bottom, 845.3 m. The times on the whale and the blind answers in [blind.csv](behaviour-labels/blind.csv) were read by hand and cannot be recomputed. Count them with
+
+```sh
+awk -F, 'NR>1{n[$1]++; a[$1]+=($5==$6)} END{for(d in n) print d, a[d], n[d]}' $E/blind.csv
+```
+
+The [second rule for moved tags](behaviour-labels/README.md#second-rule-for-moved-tags-22-december-2026) needs the same 27 files. Expect the last line `all 31.4 31.6 30.0 37.7`: hours marked, hours `moved` in the table, both, and hours 7.5 to 15° off.
+
+```sh
+"$P" $E/moved_again.py "$D/S06" | diff - $E/moved_again.txt
+```
+
+The [check against sound](behaviour-labels/README.md#checked-against-sound-22-december-2026) needs four more inputs: `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment), the [S590Z](../SOURCES.md#s590z-dominica-feeding-buzzes) release at the revision named there with `data/dswp`, and the [S07](../SOURCES.md#s07-wham-clips) clips named for 061b in [wham.csv](recipient/wham.csv). The first three are checked by hash.
+
+```sh
+"$P" $E/sound.py "$D/S06" "$D/clall.txt" "$D/s19a.csv" "$D/sperm-whale-foraging-tactics" "$D/S07" | diff - $E/sound.txt
+```
 
 ## Stroke restart
 

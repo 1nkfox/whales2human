@@ -220,6 +220,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-23 · @Nafarion · [#1839](https://github.com/DenisSergeevitch/whales2human/pull/1839). No discovery changed. [Three calls before an ending](theories/failed/sequence-cue.md) lost to persistence. Excluding disputed credits also failed the swap gate.*
 
+*2026-12-23 · @Nafarion · [#1841](https://github.com/DenisSergeevitch/whales2human/pull/1841). No discovery changed. [A return on the fourth call](theories/current/fourth-return.md) has just one movable development date. Return after repeats was sensitive to role order.*
+
 *Reviewed 2026-12-20 in [#166](https://github.com/DenisSergeevitch/whales2human/pull/166). No discovery changed. The [three-click rule](theories/failed/remote-voice.md) exceeded the limit on false names for callers absent from the library.*
 
 *Reviewed 2026-12-20 in [#192](https://github.com/DenisSergeevitch/whales2human/pull/192). No discovery changed. A [pulse spacing difference](theories/failed/pulse-repeat.md) repeated in 60 of 127 measurable pairs. The majority prediction depended on one date with one pair. These differences alone cannot justify reassigning callers.*
@@ -2815,6 +2817,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-22 · T02, @aaomelchenko, [#1270](https://github.com/DenisSergeevitch/whales2human/pull/1270). No discovery changed. [Gap magnitude](theories/failed/gap-size.md) missed the forecast margin on reused dates. The [boundary and encounter checks](theories/failed/gap-size-checks.md) also missed the margin.*
 
 *Reviewed 2026-12-22 in [#1546](https://github.com/DenisSergeevitch/whales2human/pull/1546). No discovery changed. [Joint departures after tagging](theories/current/after-tagging.md) asks whether companions leave the surface together only as a first reaction to the tags. From hour 3 on there are 6 joint departures against 0.8 by chance (p .0009), as many as in the first three hours. They outlast the first hours. The boat is not ruled out and no signal is claimed. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632). No discovery changed. The [behaviour labels](experiments/behaviour-labels/README.md) are data for later tests: dive phases, vertical rest and lying at the surface for the 27 S06 tag files, with the seconds before each tag was on the whale and the stretches where it moved. No coda was read to make them. A later check against sound supports the phases, not the resting labels. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502). No discovery changed. [Leaving or hearing?](theories/failed/leaving-or-hearing.md) compares the first two minutes under water with the last two, where the tag can hear. A listed coda in 15 and 11 of 38 dives, only down 9, only up 5, two-sided p .42. This limits #1405 and #1442: listed codas are not shown to belong to leaving the surface. No progress check moves.*
 *Reviewed 2026-12-22 in [#1513](https://github.com/DenisSergeevitch/whales2human/pull/1513). No discovery changed. [Following an interval during overlap](theories/failed/follow-gap.md) missed the planned error reduction. The next-gap comparison leaves the paired-start arrival result and all progress checks unchanged.*
