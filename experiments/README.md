@@ -43887,7 +43887,8 @@ null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 ```sh
 python3 -I experiments/caller_truth_screen.py "$D/caller-truth-screen"   # network; prints HTTP status and listings
 python3 -I experiments/gero2016_identity_load.py "$D"
+python3 -I experiments/gero2016_paper_check.py "$D"   # post hoc, after the maintainer's review
 ```
 
-The loader prints 21 types once `NOISE` is excluded, 0.650 for 1+1+3 + 5R1 among typed codas, and 4116/4116 rows matched to S01 (1,555 same ID, 0 different), with 146 of 1,701 labels not in S01, all `6070/6068`. Keys are rounded to 4 decimals since a post hoc fix after the second review; the first version's 3-decimal keys gave 4056/4116 and 195. Runs in seconds. No manual decisions. The screen's listings depend on the live endpoints.
+The loader prints 21 types once `NOISE` is excluded, 0.650 for 1+1+3 + 5R1 among typed codas, and 4116/4116 rows matched to S01 (1,555 same ID, 0 different), with 146 of 1,701 labels not in S01, all `6070/6068`. Keys are rounded to 4 decimals since a post hoc fix after the second review; the first version's 3-decimal keys gave 4056/4116 and 195. Runs in seconds. No manual decisions. The screen's listings depend on the live endpoints. The paper check needs only the workbook and must print [this output](gero2016-paper-check-output.txt): 4,116 codas, 3,876 typed and 0.650 as in the paper's Results, 21 of 21 types and 9 of 9 units equal to Figure 1, and 1,602 typed labelled codas equal to the paper's per-individual figures, against 1,502 in its text (gap of 100, unexplained). Its paper counts are typed in from the article and supplement.
 

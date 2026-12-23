@@ -6,10 +6,16 @@ DATA_DIR holds S24G/gero2016_identity_cues_ici.xlsx (Zenodo 4963528, same MD5
 as Dryad doi:10.5061/dryad.ck4h0) and S01/DominicaCodas.csv.
 
 1. Verifies SHA-256 of both inputs.
-2. Compares with the abstract (Gero et al. 2016): 21 coda types, '1+1+3' and
-   '5R1' = 65% of codas, nine units, six years. The 4,116 row count is the
-   workbook's, not a published figure. Excluding NOISE for the 65% was a
-   choice made after seeing 0.612 over all rows (post hoc, labelled).
+2. Compares with the Results of Gero et al. (2016), section 3, page 4: 4,116
+   codas attributed to nine units in five different years; noise codas
+   excluded and the remaining 3,876 typed into 21 types; '1+1+3' and '5R1'
+   65.0% of the typed codas (1,512 and 1,007 in Figure 1). The paper's six
+   years are the 2005-2010 study span, with recordings in five of them.
+   Replaced (23 December 2026, after the maintainer's review): this item
+   compared with the abstract only and said that 4,116 is not a published
+   figure, that excluding NOISE for the 65% was a choice made after seeing
+   0.612 over all rows, and that the years disagree. The Results give all
+   three. gero2016_paper_check.py compares the paper's figures in detail.
 3. Matches each workbook row to S01 DominicaCodas on date, click count,
    duration and ICIs, then compares WhaleID with S01 IDN. This tells whether
    the caller labels are new or already in S01.

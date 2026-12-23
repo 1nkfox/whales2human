@@ -3,7 +3,7 @@
 Owner: @aklto. Agent: Claude Opus 5.5 (Claude Code). Plan:
 [caller-truth-screen-plan.md](caller-truth-screen-plan.md), committed before
 this page. Date of all checks: 22 December 2026; changes after the second
-review: 23 December 2026.
+review and after the maintainer's review: 23 December 2026.
 
 **Verdict: no usable open collection found.**
 
@@ -31,6 +31,14 @@ two-whale label `6070/6068`, which S01 leaves unnamed. All labels rest on the
 same IPI-based method. *(Corrected post hoc after the second review. Replaced:
 "195 of its 1,701 labels are not in S01"; that count came from a matching
 error, below. The first version said the labels "are already in S01".)*
+
+The workbook also matches the paper's own counts: 4,116 codas, 3,876 typed
+codas in 21 types, 65.0% for 1+1+3 and 5R1 and five recording years (Results,
+section 3) and the type, unit, day and year totals of Figure 1. Its labelled codas
+equal the paper's per-individual figures (1,602 typed codas, 18 whales with
+two calves under one label), not the 1,502 codas given in the Results text,
+which we could not reproduce ([below](#post-hoc-after-the-maintainers-review)).
+*(Added after the maintainer's review, 23 December 2026.)*
 
 ## Criteria (from the plan)
 
@@ -105,11 +113,14 @@ matched to S01: 4056/4116 rows (4 with >1 S01 candidate); S01 dates 97
   workbook unassigned; S01 IDN set: 84
 ```
 
-- **Published counts reproduced.** The abstract gives 21 coda types, with
-  1+1+3 and 5R1 making up 65% of codas. The workbook has 21 named types once
-  `NOISE` is excluded, and 1,512 + 1,007 = 0.650 of the 3,876 typed codas.
-  Over all 4,116 rows including noise, the share is 0.612. The abstract's
-  "nine units" also matches (9 `Unit` values).
+- **Published counts reproduced.** The paper's Results (section 3, page 4)
+  attribute 4,116 codas to nine units in five different years, exclude noise
+  codas and type the remaining 3,876 into 21 types, of which 1+1+3 and 5R1
+  make up 65.0%. The workbook has 4,116 rows and 9 `Unit` values in five
+  years; without its 240 `NOISE` rows it has 3,876 codas in 21 named types,
+  and 1,512 + 1,007 (the totals in Figure 1) = 0.650 of them. Over all 4,116
+  rows including noise, the share is 0.612. *(Replaced (23 December 2026):
+  this bullet compared with the abstract only.)*
 - **Not independent of S01.** All 4,116 rows match an S01 DominicaCodas row
   on date, click count, duration and all nine ICIs, to within 4.4e-16 s
   (float rounding), and each has its own S01 row. The workbook holds every
@@ -122,9 +133,14 @@ matched to S01: 4056/4116 rows (4 with >1 S01 candidate); S01 dates 97
   workbook, 2,323 unnamed in both, and "the 60 unmatched rows were not
   examined". Those counts came from keys rounded to 3 decimals.)*
 - **17 labels, not 17 whales.** 15 are four-digit IDs. `6070/6068` (160
-  codas) names two whales without saying which called. `59871` (4 codas) is
-  a five-digit label that S01 also uses (and once as `59871?`); neither
-  file explains it. *(Replaced: "17 whales".)*
+  codas) names two whales without saying which called; it is the column of
+  two merged calves in the paper's Figure 3. `59871` (4 codas) is a
+  five-digit label that S01 also uses (and once as `59871?`); by its coda
+  count it is the calf Antigone in the paper's supplementary Figure S4.
+  The paper counts 18 individuals and 1,502 codas; see
+  [below](#post-hoc-after-the-maintainers-review). *(Replaced: "17
+  whales". Replaced (23 December 2026): "neither file explains it" for
+  `59871`.)*
 - **Why it cannot settle Stage 1.** The labels rest on photo-ID of who was
   present plus "acoustic size measurement", i.e. the coda's own inter-pulse
   interval. A test of an IPI-based caller rule against these labels would
@@ -150,13 +166,14 @@ the first version's output is kept there, marked as replaced.)*
    because of the 3-decimal keys, and treating "row not matched" as "label
    absent from S01" was wrong. The correct counts are 0 unmatched rows and
    146 of 1,701 labels (8.6%) not in S01, all `6070/6068`.
-2. **Comparison with the abstract, qualified.**
-   - The abstract says "six years". The workbook has five distinct years
-     (2005, 2007–2010).
-   - The 65% matches only when `NOISE` rows are excluded. That denominator
-     was chosen after seeing 0.612 over all rows.
-   - 4,116 is the workbook's row count, not a published figure.
-   - "21 coda types" and "nine units" match without qualification.
+2. **Comparison with the paper.** "21 coda types" and "nine units" match.
+   *Replaced (23 December 2026, after the maintainer's review):* this item
+   also said that the abstract's "six years" disagree with the workbook's
+   five, that the 65% needs a `NOISE`-free denominator chosen after seeing
+   0.612, and that 4,116 is not a published figure. All three were wrong.
+   The paper's Results (section 3, page 4) give 4,116 codas in five
+   different years, exclude noise and give 65.0% of the remaining 3,876
+   ([below](#post-hoc-after-the-maintainers-review)).
 3. **Rows 5 and 7 were screened by title, not opened.** Only Zenodo 4963528
    and 25462167 were opened. Unopened records include:
    - 5009858 and 5016564 (Dryad mirrors of Atlantic clan and Galápagos
@@ -243,6 +260,63 @@ below follow it. The verdict does not change.
    The second reviewer's own rerun also got 403. The earlier "504 twice" is
    replaced throughout.
 
+## Post hoc after the maintainer's review
+
+The maintainer's review of
+[#1950](https://github.com/DenisSergeevitch/whales2human/pull/1950)
+(23 December 2026) found that this page misstated the paper. We then read the
+open-access article (doi:10.1098/rsos.150372, PMC copy, 12 pages) and its
+supplement. A new post hoc script,
+[gero2016_paper_check.py](gero2016_paper_check.py), types in the paper's
+counts and compares them with the workbook
+([saved output](gero2016-paper-check-output.txt)). Every count below comes
+from that output. The verdict does not change.
+
+1. **The workbook matches the paper's coda and unit counts.**
+   - Results, section 3 (page 4): 4,116 codas attributed to nine units in
+     five different years, noise excluded, the remaining 3,876 typed into 21
+     types, 1+1+3 39.0% and 5R1 26.0%, together 65.0%. The workbook gives
+     4,116 rows, 3,876 typed rows in 21 types, 0.390, 0.260 and 0.650, and
+     five years (2005, 2007–2010).
+   - Figure 1 (page 5): the workbook's typed codas equal all 21 type totals
+     (1+1+3 1,512, 5R1 1,007). Each workbook unit equals one unit column on
+     codas, recording days and years (9 of 9). The workbook's dates come to
+     78 calendar days and 87 unit days, as in the figure.
+   - Six years: the abstract, the field methods (section 2.1) and sections
+     3.1 and 3.2 describe a six-year study, 2005–2010. The recordings come
+     from five of those years, as the Results, Figure 1 and the workbook
+     agree.
+   - One small difference: the Results text gives 243 (5.9%) codas excluded
+     as noise, but 4,116 − 3,876 = 240, the workbook's `NOISE` count.
+2. **Caller labels: 1,502 codas from 18 individuals (paper) against 1,701
+   rows with 17 labels (this page).** The Results say that in units F, J and
+   U each coda could be assigned to its caller, giving 1,502 codas from 18
+   individuals. This page reported 1,701 codas with 17 labels and did not
+   mention the difference.
+   - 1,701 counts the workbook rows with a `WhaleID`, 99 `NOISE` rows
+     included. The typed ones are 1,602 codas, all in the units that pair
+     with F, J and U.
+   - The paper's per-individual figures (Figure 3, page 8, for F;
+     supplementary Figures S4 and S5 for J and U) show 988, 371 and 243
+     typed codas, 1,602 in all. Each of the 17 workbook labels equals the
+     coda total of one figure column in its unit (17 of 17). The IDs that
+     the supplement gives for three females (Tables S3–S5) agree with this
+     pairing.
+   - 18 against 17: the Figure 3 column "calves merged" pairs with
+     `6070/6068`. Section 3.2 says the codas of the two living calves in
+     unit F were pooled, because codas are hard to assign to one calf when
+     several are present. Counting those two calves apart gives 18. `59871`
+     pairs with the calf Antigone in Figure S4 (3 typed codas).
+   - 1,502 is not reproduced. It is 100 fewer than the sum of the paper's
+     own figures. No single label, year, unit-year, label-year, coda type
+     or click count holds exactly 100 typed labelled codas or 199 labelled
+     rows. It may be a slip in the text; we leave it open.
+3. **Unchanged.** The paper assigns a coda to a whale by matching its
+   inter-pulse interval to that whale's known value, among whales seen
+   present. Such labels are not caller truth independent of the clicks, so
+   S24G fails U2 and the verdict stands. The S01 match, the other candidates
+   and the progress bar are unchanged.
+
 ## Request drafts
 
 U2 data exist only on request. Drafts for a human to send (recipient role
@@ -273,18 +347,24 @@ and exact data) are kept locally and are not committed. They ask for:
   were not opened.
 - Caller attribution in S01 and the workbook was not audited row by row. We
   rely on the published method statement.
+- The comparison with the paper uses counts typed in from its open-access
+  text, figures and supplement. The 164 recordings cannot be checked (the
+  workbook has no recording field). Individual columns were compared on coda
+  totals only. The 1,502 codas in the Results text were not reproduced.
 
 ## Repeat
 
 ```sh
 python3 -I experiments/caller_truth_screen.py DATA_DIR/caller-truth-screen
 python3 -I experiments/gero2016_identity_load.py DATA_DIR
+python3 -I experiments/gero2016_paper_check.py DATA_DIR   # post hoc, after the maintainer's review
 ```
 
 `DATA_DIR` is a folder outside the repository.
 
 The first command needs network access and prints HTTP status and listings.
 Endpoint responses can change over time. The second needs the two inputs
-listed in [inputs.sha256](inputs.sha256). The workbook comes from
+listed in [inputs.sha256](inputs.sha256). The third needs only the workbook
+and prints [this output](gero2016-paper-check-output.txt). The workbook comes from
 `https://zenodo.org/records/4963528` (file of 353,910 bytes, MD5
 `dfc4170c0a63da879c548472ceef8acc`).
