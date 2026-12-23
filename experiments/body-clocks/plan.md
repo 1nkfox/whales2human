@@ -206,3 +206,17 @@ seeing that shortage. No change of the primary outcomes.
    forecast cutoff only and show why the role may be uncertain.
    Dates with one tag or with no peer annotation do not supply a
    negative paired result. Use no additional significance claims.
+
+## Audit following the individual-start check
+
+Four of 14 close starts passed both opposite-recorder checks. The
+March 31 triplet (2072, 2074, 2076) has differing coda labels between
+voices, negative tilt correlations on the first two and visible but
+less exact matches on the opposite recorder. For all 14, show both
+local onset separations on each recorder where both marks are
+uniquely found. Keep the 2 ms limit. Describe sensitivity at 5 and
+10 ms per gap, no claim of validated identity at those limits.
+Also compare the original maximum matching with shifts using only
+marks with a 2 ms reciprocal candidate, filtering both sides first.
+This asks whether both marks also have support elsewhere in the
+catalogue. The catalogue may share annotations across devices.

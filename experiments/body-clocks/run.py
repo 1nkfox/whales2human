@@ -65,7 +65,7 @@ def own_clock(blocks, motion):
 
 
 def single_summary(name,rows,detail=False):
-    v = [r for r in rows if r['y'] is not None]
+    v = [dict(r) for r in rows if r['y'] is not None]
     if not v:
         print(name,len(rows),'no score')
         return
