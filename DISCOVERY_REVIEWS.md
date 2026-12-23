@@ -3268,3 +3268,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
+2026-12-23 · @hey-dmitri · [#2090](https://github.com/DenisSergeevitch/whales2human/pull/2090) · No discovery changed; progress bar unchanged. [Survey-day social context](theories/failed/pacific-day-social-context.md) found no improvement from adding coda-type diversity to context predictors (48 date matches, five years; MSE 3.71% worse). Exact site/date does not establish a common group or a recipient outcome; exploratory negative only.
