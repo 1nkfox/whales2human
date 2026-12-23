@@ -1,5 +1,5 @@
 """How many new pairs of steps does the frozen two-voice test of joint changes need?
-Added after the result. Draws whole two-voice episodes of the seven smaller dates, with replacement.
+Added after the result. Draws whole two-voice episodes of the twelve other dates, with replacement.
 
 python3 -I experiments/joint_switch_size.py --dialogues CSV [--pairs N ...]
 """

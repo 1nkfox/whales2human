@@ -2,7 +2,7 @@
 
 **Not shown over all recordings, but a lead remains.** When one whale off Dominica changed its kind of coda, the other voices did not change at the same time more often than chance (correlation −.02, p .75). That was the planned test.
 
-One date, 2 March 2015, supplies three quarters of the pairs. **On the other seven dates changes did come together** (+.09, p .003), mostly when just **two** voices were calling. We saw this after the result. It is a question for new recordings and not a finding.
+One date, 2 March 2015, supplies three quarters of the pairs. **On the twelve other dates changes did come together** (+.09, p .003), mostly when just **two** voices were calling. We saw this after the result. It is a question for new recordings and not a finding.
 
 2026-12-22 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#1752](https://github.com/DenisSergeevitch/whales2human/pull/1752) · [Plan before scoring](../../experiments/joint-switch-plan.md) · [Replay](../../experiments/README.md#joint-switch) · [S01](../../SOURCES.md#s01-dominica-dialogues)
 
@@ -16,15 +16,17 @@ A step runs from one call of a voice to its next. Two steps of two voices are pa
 | --- | ---: | ---: | ---: | ---: |
 | **All pairs, planned** | 3,164 | **−.023** | −.007 | **.75** |
 | 2 March 2015 | 2,390 | −.060 | −.008 | .95 |
-| The seven other dates | 774 | +.089 | −.003 | .003 |
+| The twelve other dates | 774 | +.089 | −.003 | .003 |
 
-With dates counted equally the value is +.108 [+.031, +.189], 6 of 8 dates. The plan listed this and the other dates alone as checks, and the verdict as all pairs.
+With dates counted equally the value is +.108 [+.031, +.189], 6 of 8 dates. This counts only dates with 20 pairs or more. The plan listed this and the other dates alone as checks, and the verdict as all pairs.
+
+**Seven of the twelve dates carry the lead.** `sw078`, `sw085`, `sw090`, `sw091`, `sw100`, `sw106` and `sw133` hold 715 of the 774 pairs and give +.105. `sw097`, `sw114`, `sw115`, `sw119` and `sw134` hold 59 and point the other way, about −.17 (p .9), too few to say much. An earlier version of this page called all twelve "the seven other dates". The maintainer found the error in [review](https://github.com/DenisSergeevitch/whales2human/pull/1752).
 
 Before scoring, the planned test found a change that spreads to the other voices in 33 of 40 worlds if it happened for 10% of changes, and in 40 of 40 for 20%. It is nearly blind to a shared mix of kinds that drifts.
 
 ## What is behind the lead?
 
-All of this was looked at after the result, on the seven other dates unless stated.
+All of this was looked at after the result, on the twelve other dates unless stated.
 
 | Question | Answer |
 | --- | --- |
@@ -40,9 +42,9 @@ All of this was looked at after the result, on the seven other dates unless stat
 
 **Frozen for the next set:** episodes with exactly two voices, four calls or more each, the same steps, kinds, model and rotation, one-sided p with limit .05. It needs dates outside S01 with a caller for every call.
 
-The table above counts voices with four calls or more, so some of its episodes hold a third voice with fewer. **Exactly two voices** is stricter. On the spent dates it gives +.185 on the seven other dates (43 episodes, 385 pairs, p .003), +.006 on 2 March (8 episodes, 122 pairs, p .48) and +.138 on all dates (507 pairs, p .008). These are the dates that suggested the rule, so they cannot confirm it.
+The table above counts voices with four calls or more, so some of its episodes hold a third voice with fewer. **Exactly two voices** is stricter. On the spent dates it gives +.185 on the twelve other dates (43 episodes, 385 pairs, p .003), +.247 on the seven named above (336 pairs), +.006 on 2 March (8 episodes, 122 pairs, p .48) and +.138 on all dates (507 pairs, p .008). These are the dates that suggested the rule, so they cannot confirm it.
 
-**How much is enough?** We drew whole two-voice episodes of the seven dates again, 60 samples per size, and weakened the link in some by starting one voice's kinds elsewhere.
+**How much is enough?** We drew whole two-voice episodes of the twelve dates again, 60 samples per size, and weakened the link in some by starting one voice's kinds elsewhere.
 
 | New pairs of steps | 60 | 150 | 300 | 600 | 1,200 |
 | --- | ---: | ---: | ---: | ---: | ---: |

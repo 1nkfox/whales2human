@@ -143,7 +143,7 @@ def main():
         for r in rows:
             who[r["rec"]][r["who"]] += 1
         rows = [r for r in rows if len(who[r["rec"]]) == 2 and min(who[r["rec"]].values()) >= MIN_CALLS]
-        for name, part in (("seven other dates", [r for r in rows if r["date"] != "sw061"]), ("2 March 2015", [r for r in rows if r["date"] == "sw061"]), ("all dates", rows)):
+        for name, part in (("twelve other dates", [r for r in rows if r["date"] != "sw061"]), ("2 March 2015", [r for r in rows if r["date"] == "sw061"]), ("all dates", rows)):
             s = Steps(part)
             real, m, p = s.test([r["kind"] for r in part], 2000, np.random.default_rng(1))
             print(f"{name}: {len({r['rec'] for r in part})} episodes, {s.pairs.shape[1]} pairs, correlation {real[0][0]:+.3f}, rotated {m[:, 0].mean():+.3f}, p {p[0]:.4f}")
