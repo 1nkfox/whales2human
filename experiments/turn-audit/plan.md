@@ -44,3 +44,30 @@ No classification of missing audio as silence. With no usable source,
 stop at the audit and synthetic design. Freeze any further rules before
 scoring. No acoustic extension until a movement effect survives controls
 and another independent batch is available.
+
+## Audit decisions before the extra calculations
+
+The first inventory revealed starts before midnight with decisions on the
+next date and seven nearby day pairs. These are post hoc checks on known
+data. Join original station-days transitively when a scored file at the
+same station starts more than zero and at most 5,400 seconds before another
+scored file, exactly the earlier-file lookup in season.rows. Independently
+compare intersections of [decision − 5400, decision + 120] on one device.
+Use the file rule for resampling. Test actual carryover in season one by
+rebuilding the older term from season-windows using the published weights,
+all site files in that lookback, and current file minutes ending by t − 240.
+Compare projection to CSV to 0.001 m/s (rounding), with and without earlier
+dates. Only count a changed projection if both can be computed and differ
+by more than 0.001, count loss of all evidence separately. Report the same
+scores and fixed-residual intervals on joined groups, largest and most
+influential group deletions with refits. This changes no underlying model.
+
+A preliminary reader already found many inter-receiver time differences
+outside ±772/1400 seconds for LISTEN. This is an exploratory test of
+using the table as a clock reference. Even allowing a free constant offset
+per species × ID × UTC minute of GC01, how many rows cannot fit one
+direct-click bound? Count max in any closed interval of width 2 × 0.56 s
+in each bin (give extra slack for rounding and array size), sum deficits.
+Also count timestamps paired to distinct opposite times. This cannot
+identify a clock error, or invalidate a track based on directions at
+nearby times. Check the product's own documentation.
