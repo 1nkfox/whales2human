@@ -23,7 +23,7 @@ def load():
         next(r)
         for x in r:
             if x[4] == "1.0":
-                calls.setdefault(x[0][2:], []).append((float(x[1]), float(x[2]), x[3]))
+                calls.setdefault(x[0][2:].lstrip("0"), []).append((float(x[1]), float(x[2]), x[3]))
     bouts = []
     for path in sorted(glob.glob(sys.argv[2] + "/sw*prh*.mat") + glob.glob(sys.argv[3] + "/sw*prh*.mat")):
         t = re.search(r"sw\d\d_(\d+[a-z])", path)[1].lstrip("0")
@@ -44,23 +44,23 @@ def load():
     return bouts
 
 
-def tie(types, v):
-    """share of the scatter of posture in a bout that goes with the type, slow drift (a line in the order of the calls) taken out"""
-    n = len(v)
-    X = np.column_stack([np.ones(n), np.arange(n)])
-    v = v - X @ np.linalg.lstsq(X, v, rcond=None)[0]
-    b = sum((types == k).sum() * (v[types == k].mean(0) ** 2).sum() for k in np.unique(types))
-    return b, (v ** 2).sum()
+def pairs(bout):
+    """for each call and the next one: logarithm of the angle between the postures, of the time between them, place in the bout"""
+    _, s, k, v = bout
+    turn = np.degrees(np.arccos(np.clip((v[1:] * v[:-1]).sum(1), -1, 1)))
+    return np.log(turn + 1), np.log(np.diff(s))
 
 
 def total(bouts, shift=False):
-    b = w = 0
-    for _, _, k, v in bouts:
-        if shift:
-            k = np.roll(k, rng.integers(1, len(k)))
-        x, y = tie(k, v)
-        b, w = b + x, w + y
-    return b / w
+    """how much more the posture changes when the type changes, in log units, time between the calls taken out, within bouts"""
+    x, g, c = [], [], []
+    for b in bouts:
+        y, d = pairs(b)
+        k = np.roll(b[2], rng.integers(1, len(b[2]))) if shift else b[2]
+        z = (k[1:] != k[:-1]).astype(float)
+        x.append(y - y.mean()), g.append(d - d.mean()), c.append(z - z.mean())
+    M = np.column_stack([np.concatenate(c), np.concatenate(g)])
+    return np.linalg.lstsq(M, np.concatenate(x), rcond=None)[0][0]
 
 
 if __name__ == "__main__":
@@ -83,4 +83,4 @@ if __name__ == "__main__":
             print(f"the commonest type {deg} degrees further round than the others: found in {hit / 2:.0f}% of 200 sets")
     if "--real" in sys.argv:
         x, z = total(B), np.array([total(B, True) for _ in range(5000)])
-        print(f"THE VOTE: {100 * x:.2f}% of the scatter of posture goes with the type, types moved round {100 * z.mean():.2f}% (97.5% below {100 * np.quantile(z, .975):.2f}), one-sided p {(1 + (z >= x).sum()) / 5001:.4f}")
+        print(f"THE VOTE: posture changes by {100 * (np.exp(x) - 1):+.0f}% more when the type changes, types moved round {100 * (np.exp(z.mean()) - 1):+.0f}% (97.5% below {100 * (np.exp(np.quantile(z, .975)) - 1):+.0f}%), one-sided p {(1 + (z >= x).sum()) / 5001:.4f}")

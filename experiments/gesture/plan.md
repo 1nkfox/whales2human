@@ -18,3 +18,7 @@ Frozen before any posture was set beside any type. Owner @boris-timofeenko.
 **Rivals if it holds:** depth, since both posture and type may change on the way down. The phase of a bout. A caller label that is wrong more often in one posture.
 
 **Power** is reported before the score. **Check:** a second program that uses pitch and roll by themselves, and pairs of neighbouring calls.
+
+**Changed before the score, twice.** (1) The program lost the tags with a leading zero in their number and kept 6 of 16. Mended. (2) With all of them the measure above would find a posture 30 degrees apart in only 14% of made-up sets, since a few bouts of whales that spin make up most of the scatter. So the measure is now this one: **does the posture change more from one call to the next when the type changes?** Logarithm of the angle between the two postures (plus one degree), within bouts, with the logarithm of the time between the calls taken out. Chance and limit stay as they were. No posture has been set beside a type.
+
+**Power of the new measure, before the score:** 51 bouts, 16 tags, 1,013 calls. The commonest type 10 degrees further round than the others would be found in 78% of made-up sets, 15 degrees in 99%, 5 degrees in 12%, with 2% false alarms.
