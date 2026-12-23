@@ -1,0 +1,33 @@
+# T-2054 · After a fast start the caller is deeper a little later
+
+**By the words of the plan the forecast held on two unscored dates: the caller was deeper within a minute after 5 of 5 fast starts and 1 of 6 slower ones (one-sided p .013). Our frozen program left out one bin of 0.5 ms that the words include. It reads one of the five fast cases as not deeper and misses the bar (4 of 5, p .067).** Which of the two counts is for the maintainer to decide. The progress bar is unchanged until then.
+
+[W02](../../discoveries/dive.md) says: when the first five clicks of a call take less than 0.5 s, the caller stays down long. [T-1947](https://github.com/DenisSergeevitch/whales2human/pull/1947) shows that such calls are made on the way down. Both rest on tags of 2014 to 2016. We asked the same of three tags on 20 and 23 May 2018 ([S04](../../SOURCES.md#s04-may-recordings)), where the callers are marked but no depth is given. We read the depth from the sound: each click comes back from the sea surface after 1.3 ms for each metre of depth. The [plan](../../experiments/fast-call-deeper/plan.md) with all rules was [public](https://github.com/DenisSergeevitch/whales2human/commit/47f5a5b6da9f7147772cd268a118c6491de402ea) before any depth was read.
+
+## Result
+
+| | Fast start, deeper | Slower start, deeper | One-sided p |
+| --- | ---: | ---: | ---: |
+| **Words of the plan** ([second program](../../experiments/fast-call-deeper/second.py), written by an agent that saw only the text) | **5 of 5** | **1 of 6** | **.013** |
+| **Frozen program** ([score.py](../../experiments/fast-call-deeper/score.py), run once) | **4 of 5** | **1 of 6** | **.067** |
+| 20 May, words / program | 1 of 1 / 0 of 1 | 1 of 5 | .33 / 1 |
+| 23 May, both | 4 of 4 | 0 of 1 | .20 |
+| Single calls, words / program | 24 of 24 / 22 of 24 | 6 of 58 | not independent |
+
+The plan asked for at least 80% deeper after fast starts, p of at most .05, and a higher fast share on every date. The two clips with uncertain callers could not be read, so they change nothing. Within one tag the test is not significant (p .5, 1 and .2).
+
+**The one bin.** Around each other click the plan blanks "the bins from 7 ms before to 30 ms after". Our program stopped one bin short of 30 ms. We tried all 16 [readings](../../experiments/fast-call-deeper/readings.txt) of the four places where text and program could differ. The result depends on this bin alone: with it always 5 of 5 (p .013), without it 4 of 5 or 3 of 4 (p .067 or .119).
+
+**Which reading is true for that whale?** After seeing the result we followed `sw140a_Coda_16` through [all its calls](../../experiments/fast-call-deeper/after.txt), beyond the 60 s of the plan. Both versions agree on every other call. The whale is at 55 m at the first call, at 149 m 66 s later and at 208 m after 116 s. The disputed reading is only about seconds 15 and 20: 80 and 88 m by the words, 65 and 64 m by the program. The whale was going down, at 1.4 m/s on average. So the missed case is most likely an error of our reading of depth and not a counterexample. This check was not planned.
+
+## What this shows and what it does not
+
+- **The tie is there on dates that did not suggest it.** But it is a small test: eleven trips, two dates, and four of the five fast ones come from one whale on one day. The whales may be the same as in 2014 to 2016.
+- **The strongest rival stands.** The whale may already be sinking when it calls, and then the call adds nothing. Where the movement before a call was known, it forecast 52 of 56 calls, and so did the start. Only one of the eleven trips has a known movement before its first call.
+- **A counterexample.** `sw140b_Coda_21` starts slower, and its caller was deeper later. It was already sinking at 1.15 m/s.
+- **Not read:** 17 fast calls, 9 without a clear echo and 8 without a later call to compare. All are on 23 May.
+- This is not W02's outcome. We did not compute the time to the next surfacing on these tags, as [T-1576](https://github.com/DenisSergeevitch/whales2human/pull/1576) asks. A holder can still run that test on them.
+
+## Next
+
+The same reading of depth works on any recorder that hears a whale and its echo, also without a tag. The next step is a fixed recorder in another ocean. The tie fails there if callers sink as often after slower starts as after fast ones.

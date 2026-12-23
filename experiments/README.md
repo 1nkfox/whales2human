@@ -43,6 +43,21 @@ S19A cases. `--gate` prints eligibility without scoring outcomes. `--details`
 prints every source row and decoy set.
 
 
+## T-2054 · After a fast start the caller is deeper a little later
+
+[#2054](https://github.com/DenisSergeevitch/whales2human/pull/2054) · [Page](../theories/current/fast-call-deeper.md) · [Plan](fast-call-deeper/plan.md) · Programs: [reading of depth](fast-call-deeper/echo_depth.py), [frozen score](fast-call-deeper/score.py), [second program](fast-call-deeper/second.py), [16 readings](fast-call-deeper/readings.py), [post hoc path](fast-call-deeper/after.py), [rehearsal](fast-call-deeper/rehearse.py), [rule on the old tags](fast-call-deeper/develop.py)
+
+`$S04` holds the May 2018 sound and worksheets named in [sensor-shape.sha256](sensor-shape.sha256) and [may-audio.sha256](may-audio.sha256). Python 3.13 with NumPy, SciPy, SoundFile and xlrd.
+
+```sh
+python3 -I experiments/fast-call-deeper/score.py $S04 calls.csv
+python3 -I experiments/fast-call-deeper/second.py $S04 second.csv
+python3 experiments/fast-call-deeper/readings.py $S04
+python3 -I experiments/fast-call-deeper/after.py $S04
+```
+
+Expect [4 of 5 against 1 of 6, p .0671](fast-call-deeper/score.txt), then [5 of 5 against 1 of 6, p .0130](fast-call-deeper/second.txt), [the readings](fast-call-deeper/readings.txt) and [the paths](fast-call-deeper/after.txt). Tables by call: [frozen program](fast-call-deeper/calls.csv), [second program](fast-call-deeper/second.csv). In the published output of the second program the times of the calls are cut out.
+
 ## Codas in the Gulf of Mexico
 
 [#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765) · [Page](../theories/current/gulf-codas.md) · [Plan](gulf-codas-plan.md) · [Second look](gulf-codas-second.md) · Programs: [detector, tests and scorer](gulf_codas.py), [cards](gulf_codas_cards.py), [W01 rule](gulf_codas_closing.py), [second look](gulf_codas_second.py), [second analyst](gulf_codas_recount.py)
