@@ -16808,6 +16808,35 @@ for r in csv.DictReader(open(sys.argv[1])):
         print(*(r[k] for k in "A a_row B b_row X Y H D".split()))' "$D/placement.csv"
 ```
 
+## Search time and vertical travel
+
+[T-549 follow-up](../theories/failed/search-travel.md) · [Frozen plan](search-travel-plan.md)
+· [S148M from Isojunno and the field teams](../SOURCES.md#s148m-norwegian-minute-records).
+From the repository root with Python 3.12.16 and curl, run
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 numpy==2.3.5 pandas==3.1.2 xarray==2026.12.0
+f=Manuscript_mtab_etab.Rd
+curl -fLsS "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$f" -o "$D/$f"
+"$P" -IB experiments/search_travel.py "$D/$f" --cases > "$D/travel.txt"
+"$P" -IB experiments/search_travel_check.py "$D/$f" < "$D/travel.txt"
+```
+
+Each script verifies the archive SHA-256 before parsing. R class
+warnings for POSIXct and POSIXt leave the underlying seconds. The
+scorer checks minute spacing. The output ends with CSV beginning
+`direction,ar,br` (R row names on A and B), including every miss.
+Negative gain means larger squared error with the click adjustment.
+Expect **368 + 141 + 181** cases, equal-group MSE in m² of 508.43476
+for B history, 545.02153 for both histories and 545.76266 with the
+cue, rotation tail .467 and verdict `retire`. The independent check
+matches 690 pairs, reports the missing 2424→3899 follow-up and
+finds 44/155 small-pitch minutes with at least 10 m of travel.
+No manual selection. Leave the input and results outside the checkout.
+
 ## Search time and pitch
 
 [T-549](../theories/current/search-pitch.md) uses [S148M](../SOURCES.md#s148m-norwegian-minute-records)
