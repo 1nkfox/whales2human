@@ -35382,7 +35382,7 @@ See [S01](../SOURCES.md#s01-dominica-dialogues),
 
 [PR #1038](https://github.com/DenisSergeevitch/whales2human/pull/1038) tests completed feeding buzz flags against an impossible future cue on the same eligible one-minute movement forecasts. [Plan](buzz-time-direction-plan.md) · [report and exact replay](../theories/failed/buzz-time-direction.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). With the pinned Rdata archive and Python/NumPy, run `python3 experiments/buzz_time_direction.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`, then `python3 experiments/buzz_time_direction_verify.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`. The first gate-only attempt is replayable with `--strict-coverage` (229 cases on one pair, inconclusive). Amended test: 1,738 cases across four paired groups, own 36.669, joint 37.204, past 37.263, future 37.246 and rotated 37.203 m equal-pair RMSE. The verifier reconstructs all cases and 8,690 predictions; no raw data included.
 
-## T01 · Next-minute depth availability
+## T01 · Next-minute baseline-mask coverage
 
 [Audit and replay](../theories/failed/buzz-target-coverage.md) · [Frozen plan](buzz-target-coverage/plan.md). Run `python -I -B experiments/buzz-target-coverage/score.py /path/to/Supplementary_data.Rdata` on the pinned S160W archive. For the primary next row inside the baseline mask, expect eight exclusions among 1,760 histories and a matched −1.0929-point difference driven by one pair. For the finite-depth sensitivity, run `python -I -B experiments/buzz-target-coverage/depth_only.py /path/to/Supplementary_data.Rdata`. It recovers seven finite-depth rows outside the mask and gives a matched −0.5464-point difference.
 
