@@ -436,13 +436,11 @@ python3 -I $O/figure.py           # presence.svg
 ```
 
 Expect [output.txt](oregon-pair/output.txt), with `files with a whale 61 of 606 (10%)` for autumn, and `0 differences`.
-With Python 3.12.3, numpy 2.3.5, scipy 1.16.3, numba 0.68.1 and obspy 1.5.2, 10 of 10 files, the three and seven at random, came out equal to `files.csv`.
-No sound is stored. The planting and the shuffled copies are described in the page, with their
-results in [planting.csv](oregon-pair/planting.csv); they and the pictures for the judges are not repeated by these commands.
 With Python 3.12.3, numpy 2.3.5, scipy 1.16.3, numba 0.68.1 and obspy 1.5.2, on 23 December all 2,540 slots (3,653 files, 142 GB) were read again from sound and every value
 except `first_rule` came out equal to `files.csv`. `check.py` stops at a file whose SHA-256 is not in [inputs.csv](oregon-pair/inputs.csv).
-No sound is stored. The planting, the shuffled copies under the first rule, the `first_rule` column and the pictures
+No sound is stored. The planting ([results](oregon-pair/planting.csv)), the shuffled copies under the first rule, the `first_rule` column and the pictures
 for the judges are described in the page and not repeated by these commands.
+
 ## T-1879 · Does the background drop after a strong click?
 
 [Result and input versions](../theories/current/floor-dip.md) · [Plan](floor-dip/plan.md) · [Analysis](floor-dip/run.py) · [Check](floor-dip/check.py)
