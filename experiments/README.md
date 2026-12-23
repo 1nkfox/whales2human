@@ -43466,7 +43466,6 @@ Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_au
 
 - Plan (`6b6cab0b7`): [plan.md](tempo-decades-confounds/plan.md) · Score: [score.py](tempo-decades-confounds/score.py) · Independent check: [check.py](tempo-decades-confounds/check.py) · Report: [tempo-decades-confounds.md](../theories/failed/tempo-decades-confounds.md)
 - Run: `python3 -I experiments/tempo-decades-confounds/score.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"` and `python3 -I experiments/tempo-decades-confounds/check.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"`
-
 ## W01 long codas
 
 [Plan](w01-long-plan.md) · [analysis](w01_long.py) · [independent check](w01_long_check.py) · [robustness](w01_long_robust.py) · [result](../discoveries/closing-ceiling.md).
@@ -43560,4 +43559,13 @@ The checker reprints the same counts, date MAEs, matched sign and
 Brier scores.
 A post-score case audit is in the [failed-theory page](../theories/failed/w01-listener-start.md#case-audit-after-the-score).
 It does not change the frozen verdict.
+## T-1377 · Raw final-gap scaling within Pacific coda types
 
+[Plan](raw-final-gap-within-type/plan.md) · [Results](../theories/failed/raw-final-gap-within-type.md) · [#1377](https://github.com/DenisSergeevitch/whales2human/pull/1377). Standard library only (Python 3.11+). Keep [S02](../SOURCES.md#s02-pacific-codas) outside the checkout.
+
+```sh
+python3 -I experiments/raw-final-gap-within-type/score.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/raw-final-gap-within-type/check.py "$D/S02/pacific_coda_data.csv"
+```
+
+Expect 15,413 deduplicated codas (121 dropped), 59 supported panels (12,098 codas), equal-panel MAE M0=0.196515, M0.5=0.187252, M1=0.217461, Mfit=0.164284 (499-shuffle p95 +0.013958, tail 0.0020). `check.py` must print `Independent check passed`.
