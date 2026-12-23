@@ -1,4 +1,4 @@
-# T-1827 · The beat of a descending whale's clicks does not give away how deep it will dive
+# T-1827 · The beat of a descending whale's clicks does not improve a forecast of how deep it will dive
 
 23 December 2026 · @ponikarovskii with Claude · [#1827](https://github.com/DenisSergeevitch/whales2human/pull/1827) · [Plan, frozen before the score](../../experiments/descent-beat/plan.md) · [Replay](../../experiments/descent-beat/README.md)
 
@@ -27,7 +27,9 @@ They had no vote and were [written before the score](../../experiments/descent-b
 - **The last dive of each record** may be cut by the end of the tag. Without it A gives +136 m (p .091) and B +89 m (p .030).
 - **One date left out** at a time: 144 to 211 m in A (largest p .018), 73 to 116 m in B (largest p .061).
 - **One minute earlier** in the dive the slope is +83 m (p .093) and +74 m (p .033).
-- **Fitted anew in the same sea**, date by date, the beat changed the squared error by −0.5% in A and +2.1% in B, both with intervals across zero. So a better size would not rescue the forecast.
+- **One dive carries more than half of the loss in A.** It is the scored dive of the tag pm13_057a off Kaikoura, 56% of the added squared error. Without it A is 3.9% worse, from 11.2% worse to 0.4% better. A still fails, but the 8.5% depends on that dive.
+- **Fitted anew in the same sea**, date by date (check 6), the beat raised the squared error by 0.5% in A (4.1% higher to 3.6% lower) and lowered it by 2.1% in B (4.9% higher to 7.9% lower).
+- **The same fit without the earlier dives** (check 7), as if each whale were met for the first time, favours the beat most: 0.1% less squared error in A (6.8% more to 8.0% less) and 8.2% less in B (2.1% more to 16.0% less). Neither check shows a clear gain, all four intervals cross zero.
 - **By sea** inside A: Gulf of Mexico +65 m, Mediterranean +91 m, Kaikoura +65 m, Norway +241 m. All four are positive. Only Norway has a small p (.029). Delaware has too few dives for a slope: seven on three tags, which the five known quantities fit exactly. Until 23 December 2026 this page gave +264 m for it, which was rounding error. The maintainer found that.
 
 ## What can be said
@@ -39,5 +41,7 @@ A whale that clicks more slowly three minutes into its descent tends to end up s
 A second program, [recount.py](../../experiments/descent-beat/recount.py), was written by another agent from the plan text without opening ours. It returned the same dives, slopes, errors and verdict. It found one gap in the plan: "each dive weighted by 1/√(dives of its date)" gives our coefficients only if the weight multiplies the *squared* error. If it multiplies the rows, the change in squared error is 6.8% worse in A and 10.6% worse in B. The verdict is the same.
 
 [Errors by date](../../experiments/descent-beat/dates.csv). Click times and depths are from [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and are not copied here.
+
+**Corrected on 23 December 2026** after a recount by @siriusfreak and a review by the maintainer. The signs of check 6 were reversed here, check 7 was missing, and the weight of one dive in A was not said. The scores and the verdict are the same.
 
 **Next.** Do not retry with a smaller slope on these dates, which are now spent. A new test needs new tags and should ask for the size and not the sign.
