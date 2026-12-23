@@ -18780,6 +18780,8 @@ all eight directions.
 
 ## Buzz copy scale
 
+[Elapsed onset lag coverage audit](buzz-lag-coverage/README.md) on exact tagged buzz starts from the 2017 pairs, with the 2005 trio as a sensitivity.
+
 [T-339](../theories/failed/buzz-copy.md) · [Plan and decision log](buzz-copy-plan.md)
 · [Scorer](buzz_copy.py) · [Independent recount](buzz_copy_check.py).
 Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
