@@ -4,7 +4,9 @@
 
 Most of these are whales that turn towards the recorder or away from it. For the 3,500 starts that look like the beginning of a hunt the answer is the same: **-0.2 in 100** (-1.0 to +0.6). In [our earlier test](dive-follow.md) with 36 pairs a habit of 50% would have been needed.
 
-Owner @abarsegov, with a Claude Code agent. @siriusfreak rebuilt both planned tests from the tables on 23 December 2026 with code of their own and got every number. The wording was narrowed after that review.
+**Nor does a whale change its own clicks when another starts or stops.** In a third frozen test its pace moved by -0.02% (-0.65 to +0.57) and its loudness by +0.03 dB (-0.01 to +0.08). [More](#does-the-listener-change-its-own-clicks).
+
+Owner @abarsegov, with a Claude Code agent. @siriusfreak rebuilt the first two planned tests from the tables on 23 December 2026 with code of their own and got every number. The wording was narrowed after that review.
 
 ![Pairs of whales by the time between them, from two minutes before to two minutes after. Start after a start, stop after a stop and start after a stop all lie within a tenth of what chance gives.](../../experiments/start-stop/together.png)
 
@@ -41,6 +43,24 @@ After the scores we therefore kept only events with **two minutes without a sing
 **The last row is mostly one whale counted as two.** A whale that swims past leaves one direction and turns up in the next. At 20 to 40 degrees, 69% of such pairs have the same loudness within 1 dB, against 29% when the start comes before the stop. At 40 to 90 degrees nothing is left. At 90 to 180 degrees there are 80 pairs against 59. That is one of twenty numbers we looked at, and we do not build on it.
 
 @lwroo [looked closer](https://github.com/DenisSergeevitch/whales2human/pull/2069): the excess lies 20 to 55 seconds after the stop, 57 pairs against 29 before it. **One whale that passes over the recorder does not explain them.** It would have to be high above the horizon to swing so far so fast. These are low, 5 degrees in the middle, as in other recordings (6), and no more alike in level (25% within 1 dB, 28% in other recordings). So they are probably two whales, or one whale and a false direction. The excess is +24 (7 to 42) at the 30 other recorders and +4 (-2 to 10) at the Northeast Channel ([output](../../experiments/start-stop/gaps.txt)). It was found after the score, and no recording is left to test it on.
+
+## Does the listener change its own clicks?
+
+A reaction could be subtler than starting or stopping. So we took whales that clicked on while another one, 30 degrees away or more, started or stopped. We compared the minute after with the minute before, and with the other moments of the same whale. [Third plan](../../experiments/start-stop/react-plan.md), made on two deployments, frozen in fa7f96553, scored once on the other 31 ([output](../../experiments/start-stop/react-test.txt)).
+
+| 97.5% intervals | Gap between clicks | Loudness, as measured |
+| --- | --- | --- |
+| After another whale's start | +0.34% (-0.52 to +1.15) | +0.05 dB (-0.01 to +0.11) |
+| After another whale's stop | +0.38% (-0.44 to +1.26) | -0.01 dB (-0.07 to +0.04) |
+| Effect of company, half the difference | **-0.02% (-0.65 to +0.57)** | **+0.03 dB (-0.01 to +0.08)** |
+| Limit set by the plan | 1% | 0.2 dB |
+| Cases, weeks | 4,576 in 237 | 22,336 in 617 |
+
+**No reaction, as predicted.** [A planted change](../../experiments/start-stop/react-test-planted.txt) of 1% in pace or 0.5 dB in loudness is found, longer or shorter, louder or fainter. After likely hunt starts and ends alone, looked at after the score, pace gives -0.7% (-2.6 to +1.2) and loudness +0.01 dB (-0.12 to +0.13).
+
+**A trap:** whales first seemed 0.28 dB louder after a start and 0.18 dB fainter after a stop. The other whale's clicks raise the noise, and noise hides faint clicks. With one floor for both minutes this is gone. Anyone who looks for whales that raise their voice in company should check it.
+
+This is an average over the next minute. A change of a few seconds, or one in only a few whales, would be missed. As most starts are whales that turn, the listener may have heard them all along.
 
 ## What it does not say
 

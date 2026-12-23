@@ -9,6 +9,7 @@ would be heard in the noisiest second of both minutes, because the other whale's
 Change: the minute after less the minute before, less the mean change of the same whale at all other moments of the recording 30 s away or more."""
 import argparse
 import csv
+import gzip
 import json
 import re
 from multiprocessing import Pool
@@ -81,7 +82,7 @@ def cases(pairs, out, up, more):
 
 
 def read(files):
-    R = [r for f in files for r in csv.DictReader(open(f))]
+    R = [r for f in files for r in csv.DictReader(gzip.open(f, "rt") if f.endswith(".gz") else open(f))]
     day = ["-".join(re.search(r"(\d{4})(\d\d)(\d\d)T", r["recording"]).groups()) for r in R]
     place = np.array([r["recorder"] if len(r["recorder"]) > 4 else "NEC" + r["recorder"] for r in R])
     week = np.array([p[:3] + str(int(np.datetime64(d).astype(int)) // 7) for p, d in zip(place, day)])

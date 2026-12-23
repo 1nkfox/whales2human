@@ -27,3 +27,7 @@ Written 2026-12-23, 13:02 UTC, before any pace or loudness around a start or sto
 **Known before.** The times of the starts and stops in all deployments, and that they are independent. In four of the test deployments (Blake Escarpment, Savannah and Wilmington 2019-2020, Charleston Bump 2019-2020) we had asked whether the next gap changes after single clicks of a neighbour ([T-1255](../../theories/failed/neighbour-clicks.md)), with no clear change. 55 starts at Blake Escarpment 2018-2019 were looked at early on.
 
 **Limits known now.** Most starts are whales that turn towards the recorder and not whales that begin to click. That dilutes a reaction. Nobody knows whether the listener heard the other whale. A reaction shorter than about 30 seconds is diluted too.
+
+## Outcome
+
+Scored once on 2026-12-23, 13:06 UTC, nothing changed. **No reaction beyond the limit in both measures, as predicted.** Pace -0.02% (-0.65 to +0.57) from 4,576 cases, loudness +0.03 dB (-0.01 to +0.08) from 22,336 ([output](react-test.txt)). Planted in the test recordings, 1% of pace comes out as +0.85% more and 0.5 dB as +0.18 dB more, both found ([output](react-test-planted.txt)). At Wilmington loudness alone is -0.08 dB (-0.15 to -0.01), one of sixteen numbers by site.
