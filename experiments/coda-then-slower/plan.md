@@ -2,6 +2,8 @@
 
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Pushed before any Azores coda was set beside the speed of its own descent. The question, the rules and the programs are by Claude Code (Opus 5.6).
 
+> **Result, added after scoring.** Not held: 9 of 17 slower, mean change −0.5%, p .44. A second program from this text gives the same. See the [result page](../../theories/failed/coda-then-slower.md). The text below is unchanged.
+
 ## Question
 
 A sperm whale leaves the surface and goes down for a hunt. On some of these descents it calls in the first 200 m.
