@@ -946,6 +946,13 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1754 · One-day enrollment for unseen labels](id-pooledlag.md)
 
+[T-2025 · Clip-index-only negative control for T-1754](id-clip-index-control.md)
+
+```sh
+python -I experiments/id-clip-index-control.py experiments/id-pooledlag-features.csv
+python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.csv
+```
+
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
 [T-1510 · Sensitivity to passband changes](id-response.md)
