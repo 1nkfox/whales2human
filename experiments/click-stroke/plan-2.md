@@ -21,4 +21,4 @@ Frozen after the first score and the attacks on it, before any gap of these reco
 
 ---
 
-**Note of 23 December 2026, after review. The text above is as frozen.** `sw17_196a` was recorded off the Azores and not off Norway ([S744A](../../SOURCES.md#s744a-azores-click-trains)). The link to S1767C above points to a page and should point to the ledger. The clocks of `sw16_115b` and `sw16_134a` are not good to a second: the first is 3.75 s off, and the clicks listed as `sw16_134a` do not belong to that file at all. Scripts and saved output keep the word "Norway" as a label.
+**Note of 23 December 2026, after review. The text above is as frozen.** `sw17_196a` was recorded off the Azores and not off Norway ([S744A](../../SOURCES.md#s744a-azores-click-trains)). The link to S1767C above points to a page and should point to the ledger. The clicks listed as `sw16_134a` do not belong to that file, those of `sw16_134ad` do. An earlier version of this note said that the clock of `sw16_115b` is 3.75 s off. That was wrong: its depths differ by a constant 8 m, and its clock is good. Scripts and saved output keep the word "Norway" as a label.

@@ -1,8 +1,8 @@
 # T-1793 · The gaps between hunting clicks vary by about 1% with the phase of the stroke
 
-**Off Dominica the gap between two hunting clicks swings by 1.3% to each side once in every stroke of the tail** (21 tags, p ≤ .0005), longest while the nose falls. Four more tags show the same moment once their clocks are set right by depth (+1.3%, p = .003), which was done after a first score had missed. In one whale off the Azores the swing is 7%, or 24 ms, at a moment that drifts with the clock of its record. **What makes the tie is open.** Bats call in step with their wings because muscles are shared. For whales the aim of the nose is another idea, and neither is tested.
+**Off Dominica the gap between two hunting clicks swings by 1.3% to each side once in every stroke of the tail** (21 tags, p ≤ .0005), longest while the nose falls. **Four more tags do not show the same moment** (+0.04% along it, p = .51), so it is not confirmed. In one whale off the Azores the swing is 7%, or 24 ms, at a moment that drifts with the clock of its record. **What makes the tie is open.** Bats call in step with their wings because muscles are shared. For whales the aim of the nose is another idea, and neither is tested.
 
-2026-12-23 · first plan passed, second plan undecided as scored · corrected after review · @boris-timofeenko · [#1793](https://github.com/DenisSergeevitch/whales2human/pull/1793) · [Plan](../../experiments/click-stroke/plan.md) in [6817523](https://github.com/boris-timofeenko/whales2human/commit/68175230cb6211b5f633fbb16adc063b09f4214a), [second plan](../../experiments/click-stroke/plan-2.md) in [a633568](https://github.com/boris-timofeenko/whales2human/commit/a633568216ca723ad93b21c29254accbcf56d679), each before its score · [Output](../../experiments/click-stroke/results/)
+2026-12-23 · first plan passed, second plan not confirmed off Dominica · corrected twice after review · @boris-timofeenko · [#1793](https://github.com/DenisSergeevitch/whales2human/pull/1793) · [Plan](../../experiments/click-stroke/plan.md) in [6817523](https://github.com/boris-timofeenko/whales2human/commit/68175230cb6211b5f633fbb16adc063b09f4214a), [second plan](../../experiments/click-stroke/plan-2.md) in [a633568](https://github.com/boris-timofeenko/whales2human/commit/a633568216ca723ad93b21c29254accbcf56d679), each before its score · [Output](../../experiments/click-stroke/results/)
 
 ## Why ask
 
@@ -25,12 +25,12 @@ Alone, 16 of 21 tags pass at .05. A second program with turning points in place 
 | --- | ---: | ---: | --- |
 | Azores, one whale, 17,747 gaps | 0.83% | .004 | **6.98%, longest at 15°** |
 | Four more tags off Dominica, as scored, 3,959 gaps | −0.76% | .92 | 0.76%, inside chance |
-| *The four tags with clocks set by depth, after review, 4,372 gaps* | *+1.28%* | *.003* | *1.50%, longest at 67°* |
+| The four tags with the clicks of `sw16_134ad` in place of 134a, lag and depth offset fitted, after review, 4,376 gaps | +0.04% | .51 | 0.65%, longest at 185° |
 
 **The first version of this page named the wrong place and read two of these rows wrongly.** `sw17_196a` was recorded off the Azores, not off Norway, as @DenisSergeevitch pointed out. And @siriusfreak checked the clocks, which we had not:
 
-- **Two of the four Dominica tags could not test a moment.** The depth listed with each click fits the pressure of `sw16_115b` only when moved by 3.75 s. The clicks listed as `sw16_134a` fit their file at no lag. The list holds other clicks, `sw16_134ad`, that do fit it, 4.75 s off. A stroke takes about 6.5 s, so such a clock turns the moment by more than half a circle.
-- **With every clock set by depth alone the prediction holds,** +1.28% against a chance limit of 0.88%. By tag: 061c +1.60% (p = .003), 115b +3.69% (p = .01), 061a +0.15%, 134ad −0.31%. The lags know nothing of the gaps. But we did this after the planned score had failed, so it supports the prediction and does not replace the test. The wave twice a stroke is not repeated (−0.41%).
+- **The clicks listed as `sw16_134a` do not belong to that tag file.** They fit it at no lag. The list holds other clicks, `sw16_134ad`, that do. We use those now.
+- **Our first repair of the clocks was wrong.** For `sw16_115b` and `sw16_134ad` the depth listed with the clicks and the depth in the tag file differ by a constant 8 m. We fitted a lag alone, and it turned the 8 m into 4 to 5 s. With these false lags the prediction seemed to hold (+1.28%, p = .003 to .008), and a version of this page said so. @DenisSergeevitch found the offset. With lag and offset fitted together the clocks are good to a second (0 to 1 s, error 0.2 to 0.8 m), and the wave along the prediction is +0.04%. Without any lag it is −0.03%. By tag it is +2.29% for 061a, +1.44% for 061c, −3.30% for 115b and −0.27% for 134ad.
 - **In the Azores whale the moment wanders:** 357° in dives of the first six hours, 26° from hour 7 to 18, 85° from hour 20 on. A click list that drifts by up to two seconds against the sensors would do that. So its angle says little, and by the letter of the plan the prediction held there by a margin we do not count. The size of the wave does not need the clock.
 
 ## Tail or aim?
@@ -58,7 +58,7 @@ This is exploration on records already scored, and the reading by echo is not te
 
 - A running median of 21 gaps wipes out slow change. Our first look at slow turns ([bands](../../experiments/click-stroke/results/bands.txt)) found almost nothing for that reason. Use `slow.py`.
 - Give a prediction about a moment its own limit for the angle. Ours could pass with the wave pointing elsewhere.
-- Before testing a moment within seconds, fit the depth listed with the clicks to the pressure of the tag (`review.py`).
+- Before testing a moment within seconds, fit the depth listed with the clicks to the pressure of the tag, **with an offset of depth as well as a lag** (`review.py`). An offset alone can pass for a lag.
 - Hunting clicks are not an even clock. Analyses of small changes of the gap, ours of [the late click](https://github.com/DenisSergeevitch/whales2human/pull/1767) too, should keep the pitch in view.
 
 ## Limits
