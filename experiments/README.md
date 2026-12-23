@@ -37784,7 +37784,9 @@ python3 -I experiments/hear_catalogue.py --dominica $D/S01/DominicaCodas.csv --r
 python3 -I experiments/hear_catalogue_check.py $D/S01/DominicaCodas.csv $D/S01/retag.csv
 ```
 
-Expect 3,874 test codas on 14 dates: accuracy 0.9128 (0.8968–0.9374), count only 0.6267, tempo families 0.9674 vs 0.7472, lowest date 0.8324, `VERDICT (Hear . held re-check): CONFIRMED`. The Pacific line gives 0.7376 on 10,544 codas. The recount prints `RECOUNT VERDICT: CONFIRMED`.
+Expect 3,874 test codas on 14 dates: accuracy 0.9128 (0.8968–0.9374), count only 0.6267, tempo families 0.9674 vs 0.7472, lowest date 0.8324, `VERDICT (Hear . held re-check): CONFIRMED`. The Pacific line gives 0.7376 on 10,544 codas. The recount prints `RECOUNT VERDICT: CONFIRMED`. Both apply the planned scoring; the result page reports **held, qualified**, because P1 is decided by the denominator and the labels share the catalogue's scheme.
 
 Post hoc after review: `python3 -I experiments/hear_catalogue_posthoc.py $D/S01/DominicaCodas.csv $D/S01/retag.csv` scores all 3,933 codas with out-of-library labels counted as misses. Expect 0.8991 and `P1 under this scoring: fail -> verdict would be QUALIFIED`. It then prints tempo adding +0.0718 overall and +0.1399 inside the tempo families. The recount's post hoc block prints 0.8991, the drop-one-date range 0.9092–0.9244 and 0.9064 with later views dropped.
+
+Post hoc after an independent review: `python3 -I experiments/hear_catalogue_posthoc2.py $D/S01/DominicaCodas.csv $D/S01/retag.csv $D/pacific_coda_data.csv` prints the denominator table, the label-scheme figures and the Pacific filter count ([saved output](hear-catalogue/posthoc2.txt)). Expect every all-coda variant of the frozen rule to fail P1 (0.8933–0.8996) and every library-label variant to pass (0.9064–0.9196). 1-NN, 5-NN and pooled covariance give 0.9108–0.9153 on all codas. The frozen rule matches the catalogue's own 2014–2016 labels on 0.9876 and its 2005–2012 training labels on 0.9775. The ≥3-click filter removes 0 of 23,429 labelled S02 codas.
 
