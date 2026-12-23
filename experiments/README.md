@@ -407,6 +407,10 @@ Keep detailed output private. Omit --details for the summary alone.
 The check should report 129/82/8/2 histories, original pairs, selected
 windows and selected passes at 2 ms, then 122/76/7/1 at 1 ms.
 
+## T02 · Pace triangles
+
+[Plan](pace-triangles/plan.md) · [Replay and report](../theories/failed/pace-triangles.md#limits-and-replay). Expect 2/11 three-date wins and 133 primary context windows.
+
 ## Turns and motion
 
 The [T01 report](../theories/failed/turns-motion.md) compares one and two
