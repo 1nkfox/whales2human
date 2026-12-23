@@ -305,6 +305,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-23 · @Nafarion · [#1853](https://github.com/DenisSergeevitch/whales2human/pull/1853). No discovery changed. [Which role supplies the ending?](theories/current/intervening-call.md) shows a switch in the stronger lag by incoming role, compatible with independently persistent streams.*
 
+*2026-12-23 · @SeiOkami · [#1909](https://github.com/DenisSergeevitch/whales2human/pull/1909). No discovery changed. Rechecking [#1853](https://github.com/DenisSergeevitch/whales2human/pull/1853), omitting S19A third-role marks alters 14 early conflicting triples and shifts the barrier phase count to 984/999, but later remains 744/999; this is a reused-data annotation sensitivity, not independent confirmation. [Full result and limits](theories/current/intervening-call.md#follow-up-on-omitted-third-role-marks).*
+
 *Reviewed 2026-12-20 in [#38](https://github.com/DenisSergeevitch/whales2human/pull/38). No discovery changed. A [sixth annotated mark](theories/failed/sixth-click.md) did not reliably improve forecasts on new dates. Close marks and uncertain tag attachment limit interpretation.*
 
 *Reviewed 2026-12-20 in [#133](https://github.com/DenisSergeevitch/whales2human/pull/133). The [clip boundary check](theories/failed/window-timing.md) leaves the launch findings unchanged.*

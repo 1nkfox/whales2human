@@ -4239,6 +4239,8 @@ and again at 44337, with `p` = pitch and `h` = heading in radians
 
 [Plan](intervening-call/plan.md) · [Replay and results](../theories/current/intervening-call.md#replay). Expect 73/46 and 25/19 conflicts by order. Exact rescue counts 10 and 7 vs 9.04 and 5.75. Separate implementation checks all role counts.
 
+[T-1853 follow-up / #1909](intervening-call/third-role-result.md) audits the effect of omitted third-role marks under drop-and-join, barrier, retain-as-other and whole-block-drop. Replays: `python -I experiments/intervening-call/third-role-replay.py "$D/roles.csv" "$D/dialogues.csv" "$OUT"`; separate reconstruction: `python -I experiments/intervening-call/third-role-check.py "$D/roles.csv" "$D/dialogues.csv" "$OUT"`. See the report for all denominators, phase-null comparisons and the exploratory limit.
+
 ## Pitch delay
 
 [T-132 result](../theories/failed/pitch-delay.md) · [Plan and checks](pitch-delay-plan.md)
