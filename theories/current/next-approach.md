@@ -19,15 +19,15 @@ Take the moments when no whale in view is approaching or touching another. After
 - If a call leads to a move, the first 10 seconds have more.
 - If the whales are just in a lively mood, both have about the same.
 
-The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it is clearly below 1.5, and otherwise **cannot tell**. If both hold, it is yes. A yes counts only after someone has checked 30 noted starts against the picture, without hearing the sound.
+The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it is clearly below 1.5, and otherwise **cannot tell**. If both hold, it is yes. A yes counts only after someone has looked at 30 of the approaches without hearing the sound, to make sure that the call really came before the turn.
 
 ## What made-up logs taught us
 
 **Counting touches does not work.** Our first version asked whether a touch begins sooner after a coda. But whales may simply call more while they close in, and the touch follows from the approach. The first version said yes in 100% of made-up logs of that kind, although no coda had any effect. This is not far-fetched. In a [poster of 2018](https://www.longitude181.org/pdf/Poster_preliminary_etho-acoustic_study_DCLDE_2018.pdf) the Mauritius team counted 12% of codas while the distance between whales was shrinking and 3% while it grew. [T-1080](adult-coda-approach.md) had pointed to this before us.
 
-**The new version stays quiet in such logs.** In all ordinary cases we tried, it says yes wrongly in at most 6% of logs.
+**The new version stays quiet in such logs.** At the sizes of the published logs, it says yes wrongly in at most 6% of logs in the ordinary cases we tried. With five times the film this rises to at most 11%.
 
-**Two things can still fake a yes.** One is approaches that were noted much too late. The check against the picture is there for that. The other is anything that draws both a coda and an approach, such as a whale coming into view. These films cannot rule that out.
+**Two things can still fake a yes.** One is approaches that were noted too late, so that a call made during the turn seems to come before it. The look at 30 approaches is there for that. In our worst case it cuts such wrong yeses from 98% to at most 3%, or 7% if the viewer is up to a second off. The other is anything that draws both a coda and an approach, such as a whale coming into view. These films cannot rule that out.
 
 **Small logs cannot settle it.** Chance of a yes if a coda really
 
@@ -37,7 +37,7 @@ The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it
 | 2020 paper, 1,324 codas, if all film was coded | 17–27% | 75–92% |
 | The same codas, if about 8 hours were coded | 9–12% | 38–52% |
 
-With five times the film of the 2020 paper, a doubling was found in 69 to 81% of made-up logs.
+With five times the film of the 2020 paper, a doubling was found in 69 to 81% of made-up logs if all of it was coded. If only about 8 of every 25 hours were, it was found in 33 to 47%.
 
 ## What would move this forward
 
@@ -56,4 +56,5 @@ With five times the film of the 2020 paper, a doubling was found in 69 to 81% of
 
 - [T-1080](adult-coda-approach.md) by @Grisha-Pochuev asks the same about single pairs with a known caller, and needs matched pairs with both whales in view. This test needs no known caller, but many films.
 - [#1575](https://github.com/DenisSergeevitch/whales2human/pull/1575) by @hey-dmitri lists the Galápagos season among possible sources.
+- @abarsegov [showed](https://github.com/abarsegov/whales2human/blob/2598826dca99c4fddfd2b67c77d5e8ace6873152/experiments/approach-audit.md) that our first check against the picture let late notes pass. The present one goes back to that.
 - Parent: [T01](dive-intention.md).

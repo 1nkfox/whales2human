@@ -3796,6 +3796,8 @@ distribution terms. Individual facts only. ID follows
 
 [T-1711](theories/current/next-approach.md) uses published totals of these three works, the thesis definition of an approach, and the 2020 paper's idea that codas act as calls for contact. Version of the 2020 paper: SHA-256 `7c2daddf9a50a69a21b4d69b893eeecd9b925faa34a4c53a276ff0bc3d488acf`. No recordings, no log and no redistribution.
 
+Terms, looked up on 23 December 2026. None of the three has an open licence. The thesis is under copyright. MatheO's notice on its first page allows reading, copying and other lawful use with full credit, forbids commercial use, and asks for the author's permission for changes or a summary. The poster names no licence. The [legal notice](https://www.longitude181.org/mentions-legales/) of the site that hosts it allows private, non-commercial use of its material. For the 2020 paper, [HAL](https://hal.science/hal-03230838) lists its own [deposit agreement](https://about.hal.science/hal-authorisation-v1/). We cite facts with their source and reproduce no table or figure.
+
 ## S147C Logger
 
 **D. M. Vogt, J. DelPreto, M. Salino-Hugg and colleagues**, [An open-source bio-logger for studying cetacean behavior and communication](https://doi.org/10.1371/journal.pone.0337093), PLOS ONE 20, e0337093 (2025), published article, CC BY. Cited for audio and motion synchronization capabilities only. No claim about public access to paired deployments or reuse rights for any field data.

@@ -1,6 +1,6 @@
 # Plan: does a whale set off towards another one sooner just after a coda than a little later?
 
-Fixed on 22 December 2026, before anyone in this project had opened a film log. @lemonleks with omp (Claude Opus 5.6). Program: [next_approach.py](next_approach.py). Parent tracks: [T01](../../theories/current/dive-intention.md) and [T-1080](../../theories/current/adult-coda-approach.md).
+Fixed on 22 December 2026, before anyone in this project had opened a film log. The check of a yes was changed on 23 December, also before that. @lemonleks with omp (Claude Opus 5.6). Program: [next_approach.py](next_approach.py). Parent tracks: [T01](../../theories/current/dive-intention.md) and [T-1080](../../theories/current/adult-coda-approach.md).
 
 ## Question
 
@@ -43,7 +43,7 @@ A film listed twice, an unknown film, or a time outside its film stops the progr
 - **No:** otherwise, if in both counts there is enough to compare and the whole range is below 1.5. A response within 3 seconds shows mainly in the second count, so it is hardly ever called no by mistake.
 - **Cannot tell:** anything else.
 
-**Check of a yes.** Someone who does not hear the sound looks at 30 approaches, drawn at random from the compared ones, and notes when the change of course began. If more than 3 of the 30 began over 4 seconds before the noted start, the yes becomes "cannot tell".
+**Check of a yes.** Someone who does not hear the sound looks at 30 approaches, drawn at random from the compared ones, and notes the second in which the change of course began. Only then are the codas laid beside it. An approach is doubtful if it counted as following a fresh coda, but all its fresh codas came in that second or later. If more than 3 of the 30 are doubtful, the yes becomes "cannot tell". Three in 30 would lift a result of 1 only to about 1.2. We publish how far the 30 noted starts were off, for fresh and older codas apart.
 
 ## What the rule says on made-up logs
 
@@ -67,9 +67,13 @@ A film listed twice, an unknown film, or a time outside its film stops the progr
 | Triples it | 16–41% | 75–92% | 38–52% |
 | Triples it, but only for 3 s | 0% | 0% | 0–1% |
 
-**Two cases fake a yes.** Late notes are what the check of a yes is for. An outside prompt cannot be told apart from an effect on these films. It is the first limit below.
+**Two cases fake a yes.** An outside prompt cannot be told apart from an effect on these films. It is the first limit below. Late notes are what the check of a yes is for ([program](late_check.py), [output](late_check.txt)). In the worst case we tried, one approach in six begins in the same second as a coda and is noted 4 seconds late. Up to 98% of such logs give a yes although no coda does anything. After the check at most 3% do, or 7% if the viewer is up to a second off. The case with notes up to 10 s late drops to 0%, or 1%. Real effects lose at most 1 or 4 points.
 
-**Small logs stay open.** The thesis log alone will most likely end in "cannot tell". The 2020 log can settle a tripling if all its film was coded. With five times that film, a plain doubling is found in 69 to 81% (100 logs per case, [output](simulation-5x.txt)). More film does not help against the two cases above. They then fake a yes in 48 to 100%. A real doubling shows up as a result of about 1.5 to 1.6 in the main count, because placing starts earlier blurs the line between fresh and older codas.
+**Small logs stay open.** The thesis log alone will most likely end in "cannot tell". The 2020 log can settle a tripling if all its film was coded.
+
+**Five times the film** (100 logs per case, [output](simulation-5x.txt)) finds a plain doubling in 69 to 81% if all film of the 2020 paper was coded, but only in 33 to 47% if about 8 hours of it were. It also makes wrong yeses more likely. In the ordinary cases they rise from at most 6% to at most 11%, highest in lively quarter minutes. The two cases above then fake a yes in 48 to 100% if all film was coded, before the check.
+
+A real doubling shows up as a result of about 1.5 to 1.6 in the main count, because placing starts earlier blurs the line between fresh and older codas.
 
 **A no is seldom wrong in these logs.** A real effect is called "no" in at most 1% of them. The third limit below is a way to get a wrong one. If nothing links codas and moves, the rule says no in 0 to 50% of logs, more often in larger ones, and otherwise "cannot tell".
 
@@ -85,6 +89,8 @@ The first version, at [commit a57ed10](https://github.com/DenisSergeevitch/whale
 So the event is now the start of the approach. Shorter trial runs on made-up logs, not kept here, settled the rest: starts are placed 3 seconds earlier, and fresh codas are compared with older ones. The first version compared the log with copies of itself in which codas were moved in time. That hid real effects whenever calls and moves were livelier just after a touch. [T-1674](../../tools/null-bench.md) by @yesetsissenov describes other traps of comparisons with moved calls.
 
 Another model (GPT-6.2 in omp) then tried to break the new rule. A log without any older coda had come out as "no", and so had responses within 3 seconds. That led to the second count and to the present form of "enough to compare". It also showed that late notes and an outside prompt can fake a yes. That led to the check of a yes and to the first limit below.
+
+The check of a yes first asked for starts noted over 4 seconds late. @abarsegov [showed](https://github.com/abarsegov/whales2human/blob/2598826dca99c4fddfd2b67c77d5e8ace6873152/experiments/approach-audit.md) that a delay of exactly 4 seconds passes it, and is enough to turn a coda in the same second into a fresh one. In his replay no coda did anything, one approach in six began together with a coda, and all were noted 4 seconds late. The rule then said yes in 199 of 200 logs. Asking for 4 seconds or more stops that too, but throws out most real yeses: with a tripling and notes up to 4 s late, 5% are left of 99%. So the check now asks whether the coda came first. He had suggested counting that.
 
 ## Independent recount
 
