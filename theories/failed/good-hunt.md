@@ -3,7 +3,7 @@
 **Failed: that a hunt with many feeding buzzes is followed by a hunt at the same depth.** On 29 dates more buzzes did not bring the next hunt nearer (-.18, one-sided p = .997).
 The sign is the opposite of what we predicted, but that is not stable: it shrinks to -.07 with two other reasonable choices ([below](#the-opposite-sign)), and without the whales exposed to sonar it is not shown (-.11, two-sided p = .27).
 
-*Corrected 2026-12-23 in [#PR](PRURL), after [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko:* 18 of the 35 tags are from whales exposed to sonar. We had written only "some". See [Without the exposed whales](#without-the-exposed-whales).
+*Corrected 2026-12-23 in [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373), after [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko:* 18 of the 35 tags are from whales exposed to sonar. We had written only "some". See [Without the exposed whales](#without-the-exposed-whales).
 
 **Why we asked.** To say that one whale changed another's next move, we need to know what sets that move without company. [T-1376](https://github.com/DenisSergeevitch/whales2human/pull/1376) found that neighbouring hunts are alike in depth and left open why.
 Staying where the food was is the simplest reason. It does not hold here.

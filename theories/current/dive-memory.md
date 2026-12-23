@@ -36,7 +36,7 @@ The first three rows were named in the plan, the others chosen after the score.
 | Two dives back | p .13 | p .008 |
 | A second program sharing no code | same score, 0 of 2,000 as high | same score, 0 of 2,000 as high |
 
-So it is a warm-water result. For depth, part of it is slow drift through the day. Most of it fades within two or three dives. The table does not mark which tags were exposed to sonar or air guns, but its authors do in another file: 11 of our 43 were exposed to sonar. *Corrected 2026-12-23 in [#PR](PRURL), after [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko:* Without them the verdicts stay ([table](#without-the-exposed-whales)).
+So it is a warm-water result. For depth, part of it is slow drift through the day. Most of it fades within two or three dives. The table does not mark which tags were exposed to sonar or air guns, but its authors do in another file: 11 of our 43 were exposed to sonar. *Corrected 2026-12-23 in [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373), after [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko:* Without them the verdicts stay ([table](#without-the-exposed-whales)).
 
 ## What it means for listener tests
 

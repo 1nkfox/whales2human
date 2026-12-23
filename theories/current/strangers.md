@@ -49,7 +49,7 @@ By the rule in the plan up to 7% is fair, 7 to 10% a little easy, above 10% too 
 | --- | --- |
 | Six pairs in a study instead of 14, within 10 min | scatter 33%, slide 19%, shuffle 7% |
 | Without Norway, 34 whales, within 10 min | scatter 56%, slide 30%, shuffle 8% |
-| **Without the 12 whales exposed to sonar**, 38 left, within 10 min *(2026-12-23, [#PR](PRURL))* | scatter 57%, slide 32%, short slide 33%, shuffle 7% |
+| **Without the 12 whales exposed to sonar**, 38 left, within 10 min *(2026-12-23, [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373))* | scatter 57%, slide 32%, short slide 33%, shuffle 7% |
 | The same, up to 3 h | scatter 12%, slide 9%, short slide 10%, shuffle 8% |
 | Whales without memory, within 10 min *(later)* | scatter 61%, slide 34%, shuffle 5% |
 | Whales without memory, up to 3 h | scatter 8%, slide 4%, shuffle 3% |

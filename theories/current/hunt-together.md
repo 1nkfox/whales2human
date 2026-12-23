@@ -76,7 +76,7 @@ The trio hunts together (+.45 to +.74) without any sign of shared clicks. Its cl
 
 ## Sonar
 
-*Corrected 2026-12-23 in [#PR](PRURL), after [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko:* **both far pairs, 182a/b and 186a/b, are exposed too.** So this page has no control pair without exposure, and the -.06 for whales 5 to 54 km apart does not tell what undisturbed whales do. The main score does not use them. Of its 14 pairs only 241a/b is exposed.
+*Corrected 2026-12-23 in [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373), after [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko:* **both far pairs, 182a/b and 186a/b, are exposed too.** So this page has no control pair without exposure, and the -.06 for whales 5 to 54 km apart does not tell what undisturbed whales do. The main score does not use them. Of its 14 pairs only 241a/b is exposed.
 
 241a/b were in a naval sonar experiment on 29 August 2019 ([S164F](../../SOURCES.md#s164f-double-deployments), Table 3.4, first run at 16:43 UTC). Our first version did not say so.
 Of their 172 minutes away from shared clicks 127 precede that run, and 241a hunts in none of them, so no unexposed score exists for this pair in the stricter form. Without the pair the result holds (table above).
