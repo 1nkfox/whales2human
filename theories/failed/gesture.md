@@ -10,7 +10,7 @@ Sperm whales roll and turn around each other while they call. A type of call wit
 
 ## Result
 
-49 bouts of calls from 16 tag wearers off Dominica, 989 calls of 18 types. **Corrected on 2026-12-23:** the first score held 25 calls that the table credits to the wearer of `sw14_106a` after its tag had come off (T-298). With them it was 51 bouts, +3% and p = .32. Posture is where up lies in the frame of the body, so it holds pitch and roll and no heading.
+49 bouts of calls from 16 tag wearers off Dominica, 989 calls of 18 types. **Corrected on 2026-12-23:** the table credits 25 calls to the wearer of `sw14_106a` after its tag had come off (T-298), and 24 of them were in the bouts of the first score. With them it was 51 bouts, +3% and p = .32. Posture is where up lies in the frame of the body, so it holds pitch and roll and no heading.
 
 | Change of posture from one call to the next, when the type changes | Difference | One-sided p, limit .025 |
 | --- | ---: | ---: |
@@ -23,7 +23,7 @@ For chance the types of a bout were moved round against the postures. That keeps
 
 ## What it means
 
-- Within a bout a change of type brings no change of posture, at least none of 10 degrees or more for the commonest type. That is all the test can say. Of its 203 changes of type only 7 are between 1+1+3 and 5R1.
+- Within a bout no change of posture with the type is seen. A change of 15 degrees for the commonest type would have been found in 98% of made-up sets, one of 10 degrees in 60%, one of 5 degrees in 11%. So the test speaks against some 15 degrees and leaves 10 open. *(A first version excluded 10 degrees. That rested on the power of the 51 bouts, which held calls from a tag that lay almost still.)* Of its 203 changes of type only 7 are between 1+1+3 and 5R1.
 - **Taken over all calls, posture does tell the type,** since some types are made on the way down and others near the surface. That is a matter of when a type is used and not a gesture. It deserves a page of its own.
 - **A gesture shorter than two seconds, or a move of the head or the jaw alone, would be missed.** The tag sits on the back.
 - Posture and calls together would still be worth a look for who the caller faces. That needs two tags and their places.
