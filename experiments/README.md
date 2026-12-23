@@ -44534,3 +44534,12 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+
+## Multi-window tempo agreement (`0–5 s`, `5–10 s`, `10–15 s`, `> 15 s`, `[NEW]`)
+
+Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag windows side by side under keep-one-copy cross-tag deduplication on [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment), with explicit within-`(episode, caller)` permutation null means and matched `0–5 s` vs `5–15 s` contrasts.
+
+- Plan (frozen before scoring): [experiments/tempo-agreement-windows/plan.md](tempo-agreement-windows/plan.md)
+- Scoring script: [experiments/tempo-agreement-windows/score.py](tempo-agreement-windows/score.py)
+- Independent verifier: [experiments/tempo-agreement-windows/check.py](tempo-agreement-windows/check.py)
+- Report: [theories/current/tempo-agreement-windows.md](../theories/current/tempo-agreement-windows.md)
