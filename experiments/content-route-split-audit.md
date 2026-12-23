@@ -19,6 +19,8 @@ The component pairs were enumerated, not selected by their vocabulary results. C
 
 Under the planned 20-run inclusion rule, the number of transcript types occurring in exactly 1 through 16 groups was `1108, 275, 168, 231, 71, 55, 38, 66, 41, 30, 35, 42, 34, 24, 33, 160`. For first-word cue types it was `400, 119, 56, 32, 20, 21, 12, 16, 15, 14, 6, 6, 9, 12, 13, 48`. These counts sum to 2,411 transcript types and 799 cue types.
 
+**Step 5 coverage (added in review).** Of the 256 speaker-side files, 255 passed the 20-run rule. A dialogue contributes vocabulary if either side passes. Both sides passed in 127 dialogues, and one side passed in the remaining dialogue. All 128 dialogues therefore contributed vocabulary, with 64 on each side of each split.
+
 ## Limits and next step
 
 This is a split-feasibility and lexical-overlap audit, not a rerun of T-1533’s transition statistic, a test of response, or an independent human control. A shared English word can recur without shared route content or interaction. Group prefixes are the group unit used by T-1533; the audit does not independently identify participants across prefixes. The next discriminating check would apply the frozen transition statistic to these route-disjoint groups, clearly marked exploratory; a truly untouched positive-control replication needs new speakers and map routes.

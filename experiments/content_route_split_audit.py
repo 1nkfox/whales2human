@@ -83,7 +83,7 @@ def components(graph):
 
 
 def summarize(name, side_a, side_b, dialogue_by_group, maps_by_group, landmarks_by_map,
-              words_by_group, cues_by_group):
+              words_by_group, cues_by_group, vocabulary_dialogues):
     def gather(groups, mapping):
         return set().union(*(mapping[g] for g in groups)) if groups else set()
 
@@ -94,6 +94,8 @@ def summarize(name, side_a, side_b, dialogue_by_group, maps_by_group, landmarks_
     cues_a, cues_b = gather(side_a, cues_by_group), gather(side_b, cues_by_group)
     dialogues_a = sum(dialogue_by_group[g] for g in side_a)
     dialogues_b = sum(dialogue_by_group[g] for g in side_b)
+    vocabulary_a = len(gather(side_a, vocabulary_dialogues))
+    vocabulary_b = len(gather(side_b, vocabulary_dialogues))
 
     def overlap(a, b):
         return len(a & b), len(a | b), (len(a & b) / len(a | b)) if a | b else 0.0
@@ -101,6 +103,7 @@ def summarize(name, side_a, side_b, dialogue_by_group, maps_by_group, landmarks_
     word_i, word_u, word_j = overlap(words_a, words_b)
     cue_i, cue_u, cue_j = overlap(cues_a, cues_b)
     print(f"{name}: groups={len(side_a)}/{len(side_b)} dialogues={dialogues_a}/{dialogues_b} "
+          f"vocabulary_dialogues={vocabulary_a}/{vocabulary_b} "
           f"maps={len(maps_a)}/{len(maps_b)} map_intersection={len(maps_a & maps_b)} "
           f"landmarks={len(lands_a)}/{len(lands_b)} landmark_intersection={len(lands_a & lands_b)}")
     print(f"  transcript_types={len(words_a)}/{len(words_b)} shared={word_i} union={word_u} jaccard={word_j:.6f}")
@@ -140,6 +143,8 @@ def main():
             raise SystemExit("unexpected group/map component structure; frozen audit stopped")
 
         dialogue_by_group = defaultdict(set)
+        vocabulary_dialogues = defaultdict(set)
+        vocabulary_files = 0
         words_by_group = defaultdict(set)
         cues_by_group = defaultdict(set)
         for filename in timed_files:
@@ -148,6 +153,8 @@ def main():
             ws = timed_words(z, filename)
             rs = runs(ws)
             if len(rs) >= 20:
+                vocabulary_dialogues[group].add(dialogue_key(filename))
+                vocabulary_files += 1
                 words_by_group[group].update(word for _, _, word in ws)
                 cues_by_group[group].update(word for _, _, word in rs)
         dialogue_counts = {group: len(ids) for group, ids in dialogue_by_group.items()}
@@ -169,8 +176,11 @@ def main():
               f"components={','.join(map(str, sorted(map(len, parts))))}")
         print(f"type_recurrence_by_group_count: transcript={recurrence(words_by_group)} "
               f"cue={recurrence(cues_by_group)}")
+        print(f"vocabulary_speaker_files={vocabulary_files}/{len(timed_files)} "
+              f"vocabulary_dialogues={sum(map(len, vocabulary_dialogues.values()))}")
         summarize("T-1533-hash-split", original_a, original_b, dialogue_counts,
-                  maps_by_group, landmarks_by_map, words_by_group, cues_by_group)
+                  maps_by_group, landmarks_by_map, words_by_group, cues_by_group,
+                  vocabulary_dialogues)
         for chosen in itertools.combinations(range(4), 2):
             if 0 not in chosen:
                 continue
@@ -178,7 +188,7 @@ def main():
             side_b = set(graph) - side_a
             summarize("component-split-" + "".join(map(str, chosen)), side_a, side_b,
                       dialogue_counts, maps_by_group, landmarks_by_map,
-                      words_by_group, cues_by_group)
+                      words_by_group, cues_by_group, vocabulary_dialogues)
 
 
 if __name__ == "__main__":

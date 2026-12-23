@@ -41645,7 +41645,7 @@ A few minutes each on two processes, the last one 20 minutes on one. All use fix
 python -I experiments/content_route_split_audit.py --archive "$MAPTASK_ZIP"
 ```
 
-The command checks the archive hash and prints aggregate route, landmark, dialogue and vocabulary overlap only. It does not print words or per-dialogue rows.
+The command checks the archive hash and prints aggregate route, landmark, dialogue and vocabulary overlap. The 20-run vocabulary filter retains 255 of 256 speaker-side files and all 128 dialogues, with 64 included dialogues on each side of every split.
 
 ## End together
 
