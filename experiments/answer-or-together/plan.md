@@ -63,3 +63,8 @@ g, p_w and p_o are tuned for each world so that the mean number of codas and the
 ## What it cannot show
 
 A rejection says that something other than answers to codas, at least as fast as L, is needed. It does not say what: a shared moment, a glance, sonar clicks, anticipation, or marking habits of the annotators. "Enough" would not show that the whales do answer. No progress check moves either way.
+
+## Notes added after scoring
+
+- **2026-12-23, correction.** "Nobody has scored it" is too strong. We had missed that [T-1099](../../theories/failed/last-round.md) (test 3) already counted starts within 0.15 s on these dates, 62 against 40.8 expected, and read them as "faster than a reaction". It had no planted world of whales that answer, called its result undetermined without 2 March 2015, and named missed first clicks as untested. Those three are what this plan adds. The rules above are unchanged.
+- **2026-12-23, details the text leaves out.** Gaps between two starts of one voice count only if above zero. For S01 labels, rows are joined by tag, `TsTo` to 1 ms and number of clicks. In the T-865 run each cluster is its own unit within its tag, no row is flagged as a duplicate, since one tag per date is used, and only the first and last click of a coda are passed on.
