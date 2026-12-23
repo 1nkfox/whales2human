@@ -449,6 +449,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#644](https://github.com/DenisSergeevitch/whales2human/pull/644). No discovery changed. [T-644](theories/failed/spectral-glide.md) failed to improve on repeating the other whale’s last turn. The listener stage stays open.*
 
+*Reviewed 2026-12-23 in [#1788](https://github.com/DenisSergeevitch/whales2human/pull/1788). No discovery changed. [Click positions](theories/failed/spectral-order-turn.md) raised turn forecast error on three of four reused dates. The listener stage stays open.*
+
 *Reviewed 2026-12-20 in [#161](https://github.com/DenisSergeevitch/whales2human/pull/161). No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a run of codas by one annotated role did not predict the length of the next annotated role's run on S01 development dates. Roles are tag-local labels, not identified whales.*
 
 *Reviewed 2026-12-20 in [#131](https://github.com/DenisSergeevitch/whales2human/pull/131). No discovery changed. The [matched-reply](theories/failed/matched-reply.md) test is inconclusive after review. The annotations cannot show that the other whale was silent, so the earlier failed verdict is withdrawn. The S05 birth-encounter transfer is [withdrawn as recipient evidence](theories/failed/matched-reply.md#why-s05-was-withdrawn-correction-after-the-plan) because its `SegmentWhale` labels are overlap order, as #159 found for #88. Nothing supports the hypothesis. Earlier: in [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) the [quick opening test](theories/current/paired-opening.md) lacked support across dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
@@ -762,6 +764,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#481](https://github.com/DenisSergeevitch/whales2human/pull/481). No discovery changed. [Staying near a feeding depth](theories/current/layer-stay.md) was harder to predict on average after the buzz adjustment in both tests. Only two groups in each met the minimum coverage. The two extra pairs on one reused date gave opposite gains per forecast. Three overlapping forecasts covered [one ascent](theories/current/layer-stay.md#one-ascent-three-forecasts). Both pairs lost with [equal weight per episode](theories/current/layer-stay.md#equal-weight-per-episode).*
 
+*Reviewed 2026-12-23 in [#1781](https://github.com/DenisSergeevitch/whales2human/pull/1781). No discovery changed. In [69 of 130 runs](theories/current/layer-clocks.md#did-b-enter-the-band-or-did-the-band-move) the recipient was already within the forecast band a minute earlier. Only two of four Norwegian pairs can meet T-481 coverage within ±20 s. These reused records leave the [shared depth finding](discoveries/shared-depth.md) intact. No listener check passed.*
+
 *Reviewed 2026-12-21 in [#482](https://github.com/DenisSergeevitch/whales2human/pull/482). No discovery changed. [T02 · Skipped turns](theories/current/skipped-turns.md) · The nine gaps test waiting for a recorded return. They cannot establish who heard an omission or change the earlier timing findings. No progress check changed.*
 
 *Reviewed 2026-12-20 in [#483](https://github.com/DenisSergeevitch/whales2human/pull/483). No discovery changed. [T-483](theories/failed/stroke-range.md) increased stroke range forecast error on average on four reused pairs. No listener check passed.*
@@ -923,6 +927,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#492](https://github.com/DenisSergeevitch/whales2human/pull/492). No discovery changed. [Sea range](theories/failed/sea-range.md) rules out a simple delay shortcut on controlled transmissions. No whale response was measured.*
 
 *Reviewed 2026-12-21 in [#503](https://github.com/DenisSergeevitch/whales2human/pull/503). No discovery changed. The [surface timing check](theories/failed/echo-clock.md) missed its margin. The apparent recovery advantage of one clock disappears without a single dive on one deployment. No listener or progress change.*
+
+*Reviewed 2026-12-22 on [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522). **One finding added, two strengthened, one open question answered with no.** [At one site, neighbours added nothing we could detect beyond a course pooled from them and the whales heard before](discoveries/group-keeps-course.md). The planned test of a neighbour's movement passed, and a comparison made after scoring limits what it shows. The [shared course](discoveries/shared-course.md) and the [shared depth](discoveries/shared-depth.md) held in a season nobody had opened, under a frozen plan. The drift towards the depth of neighbours failed there. An [ocean model](discoveries/group-keeps-course.md#could-the-water-carry-them) gives currents far too weak for the shared course of 2017-2018. For 2019-2020 a current is unlikely but not excluded. The progress bar does not move. The result shows how much of a recipient's movement needs no listening.*
 
 *Reviewed 2026-12-21 in [#555](https://github.com/DenisSergeevitch/whales2human/pull/555). No discovery changed. [T-555 Earlier and later peaks](theories/failed/peak-arrow.md) failed the timing comparison on reused dates.*
 
@@ -2328,6 +2334,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @alex-karo in [#1581](https://github.com/DenisSergeevitch/whales2human/pull/1581).* No discovery changed. [Click pace and depth](theories/failed/depth-direction.md) failed on five of six reused dates. The pressure check recovered missing outcomes without a net gain. No listener check passed.
 
+*Reviewed 2026-12-22 by @alex-karo in [#1785](https://github.com/DenisSergeevitch/whales2human/pull/1785).* No discovery changed. [A late click](theories/failed/whose-warning.md) predicted a long gap mainly on its own tag. The other tag missed the five-per-thousand threshold on reused dates. No listener check passed.
+
 *Reviewed 2026-12-21 by @ZabelinK in [#1040](https://github.com/DenisSergeevitch/whales2human/pull/1040). No discovery changed. The [recurrence study](experiments/recurrence-power.md) bounds power over disjoint schedules for a specified recurrence comparison. The design failed before scoring the association.*
 
 *Reviewed 2026-12-22 in [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046). No discovery changed. [Guarded wearer-start prior-label screen](theories/failed/noise-wearer-join.md) missed the frozen effect and date criteria (D +.01163 vs +.05; 2/7 dates). Reused marks, uncertain source assignment and prior-label proxy, not actual received sound; no progress check changed.*
@@ -2898,5 +2906,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), author @siriusfreak. No discovery changed. A [voice-quorum test](theories/failed/voice-quorum.md) found no dives after several voices, with low sensitivity.*
 
 *Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
+
+2026-12-22 · [#1705](https://github.com/DenisSergeevitch/whales2human/pull/1705) · No discovery changed and the progress bar is unchanged. The lead of the heard coda in [T-865](theories/current/lead-placebo.md), an exploratory result outside the discovery table, is [fragile](theories/current/lead-placebo-interval.md): its range widens from 1.12–2.19 to a sensitivity range of 1.02–2.39, which is not calibrated to 95%. The frozen verdict is kept as scored.
 
 2026-12-23 · this PR · No discovery changed and the progress bar is unchanged. [Three blind readers](experiments/plan-gaps/readers.md) recounted #1354, #1369 and #1445 from their plans. In two of the three they followed the text and not the program. Every verdict came out as published. No finding in the discovery table rests on these three.
