@@ -5,8 +5,13 @@ reduced Brier loss from **0.183673 to 0.169587**, but strengthening the same
 vote from movement alone reduced it to **0.074380**. On the only excursion
 where the updates differed, the sound changed a correct stay forecast into
 an incorrect return forecast. Fast openings and returns each appeared on
-just one date, below the planned floor of two apiece. The sample leaves
-the added value of tempo in such cases unresolved.
+just one date, below the planned floor of two apiece. The earlier motion majority was correct on all 34/34 trips, as reported in the
+[long-return result](../theories/failed/long-return.md). The confidence rival
+strengthens that majority, so it also moves in the correct direction on every
+row. Because tempo applies the same odds step at click five, it could only tie
+or lose to that rival on this table; a win was impossible here. New records
+must include trips where the motion majority is wrong to test whether tempo
+adds value.
 
 ## Three forecasts
 
@@ -16,7 +21,9 @@ movement neighbors from other dates. The movement features end one second
 before the first click. The acoustic update becomes available at click five,
 while the measured whale is below 10 m. It doubles stay odds after a fast
 opening (<500 ms) and halves them after a slower one. The confidence control
-uses the same adjustment toward the motion majority. A stay means at least
+uses the same odds-doubling step toward the motion majority, applied at the
+pre-call movement vote. Tempo uses that same step at click five, so the
+adjustment is identical but registration occurs at different times. A stay means at least
 20 more minutes before a sustained five-second visit to the top 10 m.
 
 | Date | S01 row | W02 row on same excursion | Votes for stay | Opening | Outcome | Motion | Confidence | Sound |
@@ -107,6 +114,3 @@ reannotations (S19A)](../SOURCES.md#s19a-retagged-deployment) informed #211's
 source checks. No external input was read. See the linked ledger for terms.
 
 @SeiOkami · [#1696](https://github.com/DenisSergeevitch/whales2human/pull/1696)
-
-
-The earlier [long-return result](../theories/failed/long-return.md) had motion alone correct on 34/34 trips. Since tempo is measured at the same step as that motion vote, a confidence update from motion cannot be beaten by adding tempo unless tempo corrects motion errors on new trips.
