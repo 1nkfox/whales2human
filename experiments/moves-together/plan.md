@@ -34,3 +34,14 @@
 1. **A common schedule.** Groups at the surface begin dives together. A held score says whales go down together, not that one hears the other.
 2. **A layer of prey that moves.** It would act over hours, and also between recordings 20 to 90 minutes apart.
 3. **One whale counted twice.** Excluded by the bearings, as far as they are right.
+
+## Outcome, 2026-12-23
+
+Scored once with the program of commit 262cf06ff. **Held:** +0.165 (+0.067 to +0.323), 946 pairs on 45 station-days, second whales from three days away or more 95% below +0.067. [Output](test.txt), [strangers](test-strangers.txt).
+
+- Each season alone: 2019-2020 +0.18 (-0.03 to +0.51), 2017-2018 +0.14 (+0.01 to +0.43).
+- **Second whales from 0.2 to 1.5 hours away give +0.24** ([output](test-away.txt)), as much as those of the same recording. On the same station-days +0.17 against +0.15. So the score is a matter of the hour and not of the moment. This was foreseen as explanation 2 and has the last word on what the test means.
+- Turns -0.06 (-0.20 to +0.08), no verdict.
+- The entry "both whales deeper than 300 m" was announced as a look without a vote and is not in the program. It was not made.
+
+After the score we wrote [`after.py`](after.py) and [`hour.py`](hour.py), which compares course, depth, vertical speed and pace with one yardstick. [Page](../../discoveries/shared-hour.md).
