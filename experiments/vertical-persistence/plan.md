@@ -230,3 +230,24 @@ the counts of runs, their first pivots with separation and the number
 with any separation at all. If any counterexample arises, locate it
 at tag/day resolution and report dependence on shifts and clock quality.
 Any numerical lead remains descriptive. No additional tuning.
+
+### 09:00 UTC after the phase scan
+
+None of 18 groups on the acoustic-clock panel has a split. On the
+auxiliary panel an isolated 100a group does. At the original grid
+point its gaps are 137.7, 1.1 and 160.0 m (absolute). To check for
+crossing trajectories, show signed depth differences A−B, vertical
+speeds and the absolute error of persistence and linear extrapolation
+over 60 seconds using the last 5 s speeds. At each pivot predict a
+≥30 m endpoint from the magnitude of this signed extrapolation.
+Report both kinds of error in the original close-depth set and
+conditional on marker status. For the 100a counterexample inspect
+every close marked pivot on this date with integer shifts of A from
+−10 to +10 inclusive. Count distinct pivot seconds and splits, signs
+of earlier and later gaps and whether speeds have opposite signs.
+Check for both labels on A, listings on B and S01 support. Do not
+retime using these results. The early 5 s mean ends at t−55, so is
+55 s before the pivot mean, not a perfectly symmetric reversal.
+All new diagnostics are post hoc. Report the two-sided rotation tail
+with a 1e−12 numerical tie tolerance alongside the original literal
+floating point comparison. This is relevant when many shifts tie.
