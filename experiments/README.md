@@ -41880,6 +41880,22 @@ P="$D/env/bin/python"; E=experiments/who-waits
 
 Expect 19 cases, .49 and .44, both `not shown`. `after.py` and the end of `checks.py` were chosen after the score.
 
+## Odd calls
+
+[Plan](odd-calls-plan.md) · [analysis](odd_calls.py) · [separate check](odd_calls_check.py) · [result](../theories/current/odd-calls.md).
+
+Uses the Pacific table of [S02](../SOURCES.md#s02-pacific-codas) and `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues). Both programs verify the SHA-256 and refuse any other file. NumPy for the analysis, standard library for the check. Tested on Python 3.11.0 and NumPy 2.4.6.
+
+```sh
+python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv" --planted
+python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv" --deals 20
+python3 -I experiments/odd_calls.py "$D/S01/DominicaCodas.csv" --name dominica
+python3 -I experiments/odd_calls_check.py pacific "$D/S02/pacific_coda_data.csv"
+```
+
+Up to five minutes each on eight cores (`--jobs`), the check about a minute. Expect 2,437 calls, with a twin 0.192, slips mean 0.100, dates shuffled mean 0.136, and the same first two numbers from the check.
+
 ## Zipf brevity
 
 [Plan](zipf-brevity-plan.md) · [analysis](zipf_brevity.py) · [separate check](zipf_brevity_check.py) · [result](../theories/failed/zipf-brevity.md).

@@ -57,6 +57,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1794](https://github.com/DenisSergeevitch/whales2human/pull/1794). No discovery changed and the progress bar is unchanged. [Calls broken off and started again](theories/failed/slips.md): not shown.*
 
+*Reviewed 2026-12-23 ([#PENDING](https://github.com/DenisSergeevitch/whales2human/pull/PENDING)). No discovery changed. [Does an unfamiliar call come back the same day?](theories/current/odd-calls.md) finds twins for 19.2% of unfamiliar Pacific calls against 10.0% for simulated slips, just short of the planned margin. No finding used this idea. The listener stage remains open.*
+
 2026-12-23 · @weals-theater · [#1922](https://github.com/DenisSergeevitch/whales2human/pull/1922) · No discovery changed. [Caribbean click patterns ranked recordings alike on 55.41% of date-balanced comparisons](theories/current/caribbean-orders.md). The survey transfer uses relative gap patterns as a proxy for assigned types and cannot identify a recipient.
 
 *Reviewed 2026-12-23 in [#1793](https://github.com/DenisSergeevitch/whales2human/pull/1793). No discovery changed and the progress bar is unchanged. [Hunting click gaps and the phase of the stroke](theories/current/click-stroke.md): the tie exists, its cause is open. No calls between whales are involved.*
