@@ -10,7 +10,10 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "adeon"))
-PACE = {"2022": "sides-pace.csv", "2023": "pace.csv", "2024": "last-pace.csv"}
+PACE = {"2022": ("sides-pace.csv", "aeon1"), "2023": ("pace.csv", "aeon1-nec"), "2024": ("last-pace.csv", "aeon1-nec"),
+        # six recorders inside the Gulf of Maine, see inside-plan.md
+        "georges2022": ("inner-pace.csv", "aeon2"), "georges2023": ("sides-pace.csv", "aeon2-ecs"), "georges2024": ("inner-pace.csv", "aeon2-ecs"),
+        "jordan2023": ("inner-pace.csv", "aeon4-job"), "wilkinson2024": ("inner-pace.csv", "aeon5-wib"), "basin2023": ("inner-pace.csv", "aeon3-geb")}
 LOW, HIGH = 4.3, 9.0                 # ms. Below it single peaks do not repeat from one recording to the next
 STRONG, LEAD = 12.0, 2.0             # height of the best peak over the scatter, and over the next best
 SAME, OTHER = 0.1, 0.3               # ms: less apart is one whale, more apart are two
@@ -47,7 +50,7 @@ def load(name):
     P = {}
     for r in csv.DictReader(open(HERE / f"{name}-peaks.csv")):
         P[r["recording"], r["whale"]] = np.array([[float(v) for v in x.split("/")] for x in r["peaks"].split()]).reshape(-1, 2)
-    rows = [r for r in csv.DictReader(open(HERE.parent / "aeon" / PACE[name])) if r["station_day"].startswith("aeon1")]
+    rows = [r for r in csv.DictReader(open(HERE.parent / "aeon" / PACE[name][0])) if r["station_day"][:-8] == PACE[name][1]]
     out = dict(rec=np.array([r["recording"] for r in rows]), t=np.array([float(r["hour"]) for r in rows]), pace=np.log([float(r["pace"]) for r in rows]),
                bearing=np.array([float(r["bearing"]) for r in rows]), peaks=[P.get((r["recording"], r["whale"]), np.zeros((0, 2))) for r in rows])
     near = abs(out["t"][:, None] - out["t"]) < USUAL
