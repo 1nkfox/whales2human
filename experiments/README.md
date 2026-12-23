@@ -10,6 +10,8 @@ See the [opening memory replay](../theories/failed/address-memory.md#coverage-an
 See the [interleaved pair replay](../theories/current/interleaved.md#coverage-and-replay) for S01 quartet forecasts.
 
 See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-replay) for S01 timing after a four-role cycle.
+
+See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·

@@ -2994,3 +2994,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#290](https://github.com/DenisSergeevitch/whales2human/pull/290). No discovery changed. The [skipped turn check](theories/current/skipped-turn.md) found seven bypasses on two dates.*
 
+*Reviewed 2026-12-20 in [#307](https://github.com/DenisSergeevitch/whales2human/pull/307). No discovery changed. The [joint acceleration forecast](theories/current/conductor.md) lacked training support.*
+
