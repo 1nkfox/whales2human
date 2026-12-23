@@ -69,3 +69,19 @@ Refit from scratch on the seven earlier dates with this clock.
 From the root use the original Python environment and run
 `python3 -I experiments/tilt-or-travel/third.py S01.csv S06_FOLDER S19A.csv`.
 No outcome under this new clock has been computed for this study yet.
+
+## Additional checks after the primary score
+
+The update lost 4.08% on 19 reused cases. Neither additional date had
+an eligible primary decision. The separate anonymous 133b comparison
+lost 8.90% on 16 cases. Keep those results. Before further tabulation,
+check whether any of the 41 excluded competing prefixes on 103a and
+133a even had a conflict. For coverage only, remove the competing-mark
+filter on these two dates without refitting. Report any such predictions
+as contaminated. Also intersect the 16 anonymous cases with the
+[paired clock witnesses](../../theories/failed/jocasta.md). Use mutually
+unique equal-length series of at least four clicks, every gap within 2 ms,
+and report offsets and 133a roles. This uses later marks only to assess
+support for attribution. Do not select primary decisions with it. Finally
+compare both clocks on their shared later S01 rows to separate changes
+of sample from changes of timing, targets and training.

@@ -1,4 +1,4 @@
-"""Primary-only recount using raw tick searches and augmented least squares."""
+"""Primary recount. Pass S19A as a third path to switch from 0.8 s to click three."""
 import csv
 import hashlib
 import sys
@@ -14,6 +14,7 @@ T = 10_000_000
 EARLY = dict(zip("14_106a 14_114b 14_119a 15_061b 15_078a 15_085a 15_090a".split(),
                  [30625, 23360, 33440, 26800, 35570, 34230, np.inf]))
 LATE = "15_091a 15_097a 15_100b 16_115b 16_134a".split()
+EXTRA = ["16_103a", "16_133a"]
 
 
 def verify(path, key):
@@ -26,7 +27,7 @@ def verify(path, key):
     return path
 
 
-def sample(day, data, folder):
+def sample(day, data, folder, third=False):
     suffix = "13" if day == "16_134a" else "10"
     name = f"sw{day}prh{suffix}.mat"
     mat = loadmat(verify(folder/name, "S06/"+name), squeeze_me=True, variable_names=["p", "pitch", "fs"])
@@ -48,7 +49,7 @@ def sample(day, data, folder):
         if role <= 1 or len(marks) < 3:
             continue
         t = marks[0]
-        issue = t+8_000_000
+        issue = marks[2] if third else t+8_000_000
         g, h = marks[1]-t, marks[2]-marks[1]
         if min(g, h) < 100000 or marks[2] > issue or issue >= stop:
             continue
@@ -80,28 +81,60 @@ def refit(x, y, train):
     return design @ coef, coef[-1]
 
 
-if __name__ == "__main__":
-    source, folder = map(Path, sys.argv[1:])
-    data = []
-    with verify(source, "S01/sperm-whale-dialogues.csv").open(newline="") as stream:
+def read_calls(source, extra):
+    key = "S14/dswp-2014-2016-retagged-maor-2025.csv" if extra else "S01/sperm-whale-dialogues.csv"
+    tags = {d[3:] for d in (EXTRA if extra else [*EARLY, *LATE])}
+    with verify(source, key).open(newline="", encoding="utf-8-sig") as stream:
         for i, row in enumerate(csv.DictReader(stream), 2):
+            if row["REC"][2:6] not in tags:
+                continue
+            role = int(row["Whale"])
+            if extra and float(row["Focal"]) != (role == 1):
+                raise ValueError(f"Disputed Focal at S19A line {i}")
             fields = ["TsTo"] + [f"ICI{k}" for k in range(1, int(row["nClicks"]))]
             marks = tuple(accumulate(round(T*Decimal(row[f])) for f in fields))
-            data.append((i, row["REC"], int(row["Whale"]), marks))
-    days, ids, x, y = zip(*(r for day in [*EARLY, *LATE] for r in sample(day, data, folder)))
+            yield i, row["REC"], role, marks
+
+
+if __name__ == "__main__":
+    if len(sys.argv) not in (3, 4):
+        sys.exit("check.py S01.csv S06_FOLDER [S19A.csv]")
+    source, folder = map(Path, sys.argv[1:3])
+    third = len(sys.argv) == 4
+    data = list(read_calls(source, False))
+    panels = [LATE]
+    if third:
+        data.extend(read_calls(Path(sys.argv[3]), True))
+        panels.append(EXTRA)
+    tags = [*EARLY, *LATE] + (EXTRA if third else [])
+    days, ids, x, y = zip(*(r for day in tags for r in sample(day, data, folder, third)))
     x, y = np.array(x), np.array(y)
     train = np.isin(days, list(EARLY))
     base, _ = refit(x[:, :-1], y, train)
     augmented, slope = refit(x, y, train)
     print("train", train.sum(), "test", (~train).sum(), "interaction", slope)
-    errors = []
-    for day in [*EARLY, *LATE]:
+    for day in EARLY:
         sel = np.array(days) == day
         print("date", day, sel.sum(), "down", sum(x[sel, 0] == 1))
-        if day in LATE and sel.any():
+    for panel in panels:
+        if third:
+            print("panel", "S01" if panel == LATE else "S19A")
+        errors = []
+        for day in panel:
+            sel = np.array(days) == day
+            print("date", day, sel.sum(), "down", sum(x[sel, 0] == 1))
+            if not sel.any():
+                continue
             for j in np.flatnonzero(sel):
-                print("case", day, ids[j], *(f"{v:.10f}" for v in (y[j], base[j], augmented[j])))
-            mse = [np.mean((p[sel]-y[sel])**2) for p in (base, augmented)]
+                info = ["down" if x[j, 0] == 1 else "up", f"q={x[j, -2]:.6f}"] if third else []
+                print("case", day, ids[j], *(f"{v:.10f}" for v in (y[j], base[j], augmented[j])), *info)
+            models = (base, augmented)
+            if third:
+                models += (np.zeros_like(y), x[:, 3])  # zero, prior five-second travel
+            mse = [np.mean((p[sel]-y[sel])**2) for p in models]
             print("mse", day, *mse)
             errors.append(mse)
-    print("equal-date MSE", *np.mean(errors, axis=0))
+        if errors:
+            print("equal-date MSE", *np.mean(errors, axis=0))
+        else:
+            print("No eligible test cases")

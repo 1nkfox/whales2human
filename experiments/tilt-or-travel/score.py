@@ -43,21 +43,29 @@ def verify(file, key):
             raise ValueError(f"Unexpected digest for {key}")
 
 
-def annotations(table):
-    verify(table, "S01/sperm-whale-dialogues.csv")
+def annotations(table, extra=False):
+    verify(table, "S19A/dswp-2014-2016-retagged-maor-2025.csv" if extra
+           else "S01/sperm-whale-dialogues.csv")
     tags = defaultdict(list)
     with table.open(newline="", encoding="utf-8-sig") as f:
         for i, row in enumerate(csv.DictReader(f), 2):
+            tag = row["REC"][2:6]
+            if extra:
+                if tag not in ("103a", "133a", "133b"):
+                    continue
+                assert row["Tag"] == "sw"+tag
+                assert row["Focal"] == ("" if tag == "133b" else
+                                        "1.0" if row["Whale"] == "1" else "0.0")
             cols = ["TsTo"] + [f"ICI{j}" for j in range(1, int(row["nClicks"]))]
             t = tuple(accumulate(round(float(row[k])*S) for k in cols))
             assert all(a < b for a, b in zip(t, t[1:]))
-            tags[row["REC"][2:6]].append((t, i, row["REC"], int(row["Whale"])))
+            tags[tag].append((t, i, row["REC"], int(row["Whale"])))
     return tags
 
 
-def inputs(tags, sensors):
-    for day, bound in DAYS.items():
-        step = 800_000 if day.endswith("134a") else S//10
+def inputs(tags, sensors, days=DAYS):
+    for day, bound in days.items():
+        step = 800_000 if day.endswith(("133b", "134a")) else S//10
         name = f"sw{day}prh{13 if step == 800_000 else 10}.mat"
         verify(sensors/name, "S06/"+name)
         mat = loadmat(sensors/name, variable_names=["fs", "p", "pitch"], squeeze_me=True)
@@ -71,8 +79,10 @@ def inputs(tags, sensors):
         yield day, rows, signals, stop, step
 
 
-def prefix(t, line, marks, owners):
-    issue = t[0]+WAIT
+def prefix(t, line, marks, owners, third=False):
+    if third and len(t) < 3:
+        return "short"
+    issue = t[2] if third else t[0]+WAIT
     visible = t[:bisect_right(t, issue)]
     if len(visible) < 3:
         return "short"
@@ -86,7 +96,7 @@ def prefix(t, line, marks, owners):
     return log((a+b)/S), (a-b)/(a+b)
 
 
-def cases(view, offset, flow):
+def cases(view, offset, flow, third=False):
     day, rows, signals, stop, step = view
     marks, owners = zip(*sorted((x, i) for t, i, _, _ in rows for x in t))
 
@@ -102,18 +112,19 @@ def cases(view, offset, flow):
     for t, i, rec, role in rows:
         if role <= 1:
             continue
-        cue = prefix(t, i, marks, owners)
+        cue = prefix(t, i, marks, owners, third)
+        wait = t[2]-t[0] if third and len(t) >= 3 else WAIT
         if offset == 0:
-            limit = bisect_right(marks, t[0]+WAIT)
-            assert cue == prefix(t[:bisect_right(t, t[0]+WAIT)], i,
-                                 marks[:limit], owners[:limit])
+            limit = bisect_right(marks, t[0]+wait)
+            assert cue == prefix(t[:bisect_right(t, t[0]+wait)], i,
+                                 marks[:limit], owners[:limit], third)
         if isinstance(cue, str):
             flow[cue] += 1
             continue
         span, q = cue
         onset = t[0]+round(offset*S)
-        issue = onset+WAIT
-        hist = [read(onset+dt) for dt in (0, -2*S, -5*S, WAIT)]
+        issue = onset+wait
+        hist = [read(onset+dt) for dt in (0, -2*S, -5*S, wait)]
         if issue >= stop or any(x is None for x in hist):
             flow["history"] += 1
             continue
