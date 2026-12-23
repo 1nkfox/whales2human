@@ -45,3 +45,9 @@ The 95% intervals draw whole weeks. For each of the three:
 ## What it cannot show
 
 Whales that answer after more than two minutes, or that dive together without clicking. And not why whales are independent: they may hear each other and not care.
+
+## Outcome
+
+Scored once on 2026-12-23, 08:58 UTC ([output](test.txt)). All three fell inside the limits: +0.2 (-0.6 to +1.1), +0.5 (-0.5 to +1.6) and +1.9 (+0.8 to +2.9). The third also lies above 0, so by our rule it is real and small in these two years. In 2023 it was +0.2. We test it on other recorders in [others-plan.md](others-plan.md).
+
+**Our guess about dives was wrong.** We wrote that a quarter of the starts can be dives. [Counted after the score](after.txt) it is at most 13%: we hear 12.6 starts in an hour of clicking, and a whale makes about 1.65. Nearly all of our starts and stops are whales that turned towards the recorder or away from it. The test therefore says little about dives.

@@ -163,7 +163,7 @@ def figure(out, years):
     for ax, (a, b, _), title in zip(axes, KINDS, ("Start after a start", "Stop after a stop", "Start after a stop")):
         x = lags(R, a, b)
         edges = np.arange(-24, 25, 3)
-        seen = np.histogram(x[:, 1] + 0.5 * (a == b) * 0, edges)[0]
+        seen = np.histogram(x[x[:, 1] < edges[-1], 1], edges)[0]
         q = x[:, 2][:, None] + edges[None]
         chance = (np.diff(np.clip(q, x[:, 3:4], x[:, 4:5]), axis=1) / (x[:, 4] - x[:, 3])[:, None]).sum(0)
         t = (edges[:-1] + 1.5) * BIN
@@ -174,7 +174,7 @@ def figure(out, years):
         ax.set_title(title, color=ink, fontsize=10.5, loc="left")
         ax.set_xticks([-120, -60, 0, 60, 120], ["-2 min", "-1", "0", "1", "2 min"], color=soft, fontsize=9)
         ax.tick_params(length=0, labelcolor=soft, labelsize=9)
-        ax.set_ylim(0)
+        ax.set_ylim(0, 450)
         for k in ax.spines.values():
             k.set_visible(False)
     axes[0].set_ylabel("Pairs of whales in 15 s", color=soft, fontsize=9)
