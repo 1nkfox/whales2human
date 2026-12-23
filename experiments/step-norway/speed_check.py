@@ -11,6 +11,9 @@ F = ("sfromtot", "duration", "ICI_med", "ClickN", "depth_first", "depth_last", "
 sxy = sxx = win = tot = 0
 tags = {}
 for tag, v in rows.items():
+    h = [float(x["heading_whale"]) for x in v if x["heading_whale"] not in ("", "NA")]
+    if sum(abs(a - b) < .01 for a, b in zip(h, h[1:])) > len(h) / 2 and "--all" not in sys.argv:  # course over ground, see score.py
+        continue
     z = []
     for x in v:
         try:
@@ -39,9 +42,9 @@ for tag, v in rows.items():
             if abs(p[1] - q[1]) < .25 and abs(p[2] - q[2]) < 120 and abs(p[3] - q[3]) < .4 and abs(p[4] - q[4]) < .15 and abs(p[5] - q[5]) > .1:
                 a, b = p[5] - q[5], p[6] - q[6]
                 x2, xy, n, w = x2 + a * a, xy + a * b, n + 1, w + (a * b > 0)
-    if n >= 20:
+    if n >= (5 if "--few" in sys.argv else 20):
         tags[tag] = xy / x2, w / n, n
 m = [v[0] for v in tags.values()]
-sd = math.sqrt(sum((x - sum(m) / len(m)) ** 2 for x in m) / (len(m) - 1))
+sd = math.sqrt(sum((x - sum(m) / len(m)) ** 2 for x in m) / max(len(m) - 1, 1))
 print(f"{len(m)} tags, {sum(v[2] for v in tags.values())} pairs: slope of the turning on the speed {sum(m) / len(m):+.2f} (error {sd / math.sqrt(len(m)):.2f} over tags); the faster train turns more in {100 * sum(v[1] for v in tags.values()) / len(m):.0f}%")
 print("   " + ", ".join(f"{t[2:]} {a:+.2f} ({n})" for t, (a, _, n) in tags.items()))

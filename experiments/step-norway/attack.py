@@ -59,7 +59,5 @@ say("no chase right before or after", keep(lambda r: (r[:, 8] == 0) & (r[:, 9] =
 say("gaps under 1.2 s", keep(lambda r: r[:, 2] < np.log(1.2)))
 say("below 400 m", keep(lambda r: r[:, 4] > .4))
 say("above 400 m", keep(lambda r: r[:, 4] <= .4))
-for y in ("16", "17"):
-    say(f"tags of 20{y}", {t: r for t, r in D.items() if t[2:4] == y})
 for a in (1, 10):
     say(f"turn + {a} degrees in place of 3", {t: np.column_stack([r[:, :3], np.log(np.exp(r[:, 3]) - 3 + a), r[:, 4:]]) for t, r in D.items()})

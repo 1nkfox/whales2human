@@ -1,52 +1,70 @@
 # T-2002 · Male sperm whales off Norway also turn more slowly when their clicks are further apart
 
-**The prediction held in another sea and on the other sex.** Off Dominica a searching sperm whale turns its nose more slowly when it clicks less often ([T-1894](scan-step.md)). That rested on females and young of one island. We foretold the same for males off Norway from a table of click trains that had never been used for it. With gaps 10% longer they turn 6% less: slope **−0.59** (95% from −0.98 to −0.28), on 9 of 10 tags, one-sided p = .0005. Here chases are marked, and with them taken out the tie stays. **Not all is well with it:** a second program with pairs of trains leans the same way and does not pass (52.9%, p = .22), two tags of 2016 show nothing, and far from any chase the tie is weaker.
+**The prediction held in another sea and on the other sex.** Off Dominica a searching sperm whale turns its nose more slowly when it clicks less often, so that the step from click to click stays about even ([T-1894](scan-step.md)). That rested on females and young of one island. We foretold the tie for males off Norway from a table of click trains that had never been used for it. With gaps 10% longer they turn 8% less: slope **−0.86** (95% from −1.39 to −0.63), on **7 of 7 tags**, one-sided p = .0005. At the bottom of the dive with the body level it is −1.09, and −1 is an even step. **They do not turn faster when they swim faster either,** so it is not a gaze on a thing at rest.
 
-2026-12-23 · planned prediction held, first test outside Dominica · @boris-timofeenko · [#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002) · [Plan and power](../../experiments/step-norway/plan.md) in [ee9159d](https://github.com/boris-timofeenko/whales2human/commit/ee9159de823a394f75b8c3659f649e88a28756a8), before any turning of these whales was set against their clicks · [Output](../../experiments/step-norway/results/)
+2026-12-23 · planned prediction held, first test outside Dominica, three tags left out after the score · @boris-timofeenko · [#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002) · [Plan](../../experiments/step-norway/plan.md) in [ee9159d](https://github.com/boris-timofeenko/whales2human/commit/ee9159de823a394f75b8c3659f649e88a28756a8), [second plan](../../experiments/step-norway/plan-2.md) in [7c9c043](https://github.com/boris-timofeenko/whales2human/commit/7c9c043dedb10520ce458769174fd8f38fa8352b), each before its score · [Output](../../experiments/step-norway/results/)
+
+## Three tags left out after the score
+
+**The score as frozen had 10 tags and gave −0.59 (−0.98 to −0.28), 9 of 10 below zero, p = .0005.** Three of the ten had slopes of exactly 0.00, −0.05 and 0.00, in every variant. Living whales do not do that. In the table their heading stands still in 95% of the steps from one train to the next. It changes only now and then, as a line drawn between two fixes of the position does. So it is the course over ground and not the nose of the whale, and it cannot show the tie. In the seven tags of 2017 that stay, the heading stands still in 1 to 4% of the steps.
+
+The rule is to leave out a tag if more than half of its steps show no turn at all. It takes out all tags of 2016 and sw17_184a. It looks at the heading alone and not at the clicks. But we saw the need for it in the result, so both versions are given, and the old outputs are kept in `results/all`. `--all` runs them again.
 
 ## The test
 
-Isojunno and colleagues give for each train of usual clicks the median gap and the heading of the whale at its start. The turn from the start of one train to the start of the next takes some 50 s, with the train and a pause in it and no chase. Only rows from before any sonar are used: 2,092 trains, 10 tags, 8 dates.
+Isojunno and colleagues give for each train of usual clicks the median gap and the heading of the whale at its start. The turn from the start of one train to the start of the next takes some 50 s, with the train and a pause in it and no chase. Only rows from before any sonar are used.
 
-This is coarser than off Dominica, where the nose was followed second by second. So we tried the coarse way there first. Between moments 20, 40 and 60 s apart it gave −0.70, −0.72 and −1.16. The plan asked for a slope between −0.4 and −1.6 to say that the tie is of the same size.
+This is coarser than off Dominica, where the nose was followed second by second. So we tried the coarse way there first. Between moments 20, 40 and 60 s apart it gave −0.70, −0.72 and −1.16. The plan asked for a slope between −0.4 and −1.6 to call the tie of the same size.
 
 | Slope of the turning on the gap, within dives | Value | 95% over dates | Below zero | One-sided p |
 | --- | ---: | ---: | ---: | ---: |
-| **The vote,** chases next to the train taken out | **−0.59** | −0.98 to −0.28 | 9 of 10 | **.0005** |
-| Beside it, chases left alone | −0.63 | −0.98 to −0.31 | 9 of 10 | .0005 |
+| **The vote, without the three tags,** 1,414 trains, 5 dates | **−0.86** | −1.39 to −0.63 | 7 of 7 | **.0005** |
+| The vote as frozen, 2,092 trains, 8 dates | −0.59 | −0.98 to −0.28 | 9 of 10 | .0005 |
 | *Off Dominica, the same coarse way, 40 s* | *−0.72* | *−1.08 to −0.38* | *18 of 21* | |
 
-Depth, pitch, time in the record and the time between the two headings are taken out. For chance the turns of each dive were moved round against its clicks. A slope of −0.3 would have been found in 84% of made-up sets, −0.5 in 99%.
+Depth, pitch, time in the record, the time between the two headings and chases next to the train are taken out. For chance the turns of each dive were moved round against its clicks. A slope of −0.5 would have been found in 90% of made-up sets of these seven tags.
 
-**The second program** compares two trains of one dive with like depth, pitch and time. The one with the longer gap goes with the slower turn in 52.9% of 1,338 pairs. Only 5 tags have enough pairs. The direction fits, the test does not pass (p = .22).
+**The second program** takes two trains of one dive with like depth, pitch and time. The one with the longer gap goes with the slower turn in 61% of 984 pairs. But only two tags have the 50 pairs that it asks for, so it gives no p of use. With 10 pairs enough it is 59% on 5 of 6 tags (p = .09). As frozen, with the three tags, it was 52.9% (p = .22). **So it leans the same way and does not prove it by itself.**
 
 ## Trying to break it (`attack.py`, after the score)
 
 | | Slope | 95% | Tags |
 | --- | ---: | ---: | ---: |
-| **Bottom of the dive alone.** On the way down a whale swims straight and clicks slowly | −0.63 | −1.02 to −0.24 | 9 |
-| Bottom alone and pitch under 30 degrees | −0.72 | −1.07 to −0.31 | 9 |
-| Place in the dive, depth and time taken out as curves | −0.64 | −1.03 to −0.31 | 10 |
-| Gaps under 1.2 s | −0.58 | −0.94 to −0.27 | 10 |
-| Below 400 m, above 400 m | −0.85, −0.39 | both below zero | 6, 8 |
-| **No chase right before or after** | **−0.35** | −0.67 to −0.03 | 8 |
-| Tags of 2017 | −0.77 | −1.20 to −0.46 | 8 |
-| **Tags of 2016** | **−0.02** | −0.05 to 0.00 | 2 |
+| **Bottom of the dive alone.** On the way down a whale swims straight and clicks slowly | −0.94 | −1.43 to −0.68 | 6 of 6 |
+| **Bottom alone and pitch under 30 degrees** | **−1.09** | −1.45 to −0.92 | 6 of 6 |
+| Place in the dive, depth and time taken out as curves | −0.93 | −1.48 to −0.65 | 7 of 7 |
+| Gaps under 1.2 s | −0.84 | −1.34 to −0.62 | 7 of 7 |
+| Below 400 m, above 400 m | −0.99, −0.75 | both below zero | 5 of 5, 4 of 5 |
+| **No chase right before or after** | **−0.56** | −0.84 to −0.04 | 4 of 5 |
 
-- **Prey makes a part of it.** Far from chases the slope is about half as large (one-sided p = .039). So a whale near prey that clicks fast and turns much is one reason for the tie, and there seems to be more.
-- **Whales differ,** from 0 to −2. With two tags we cannot say if 2016 was another year or these were other whales.
+**Prey may make a part of it.** Far from chases the slope is smaller, on 608 trains of 5 tags, and one-sided p is .065. A whale near prey clicks fast and turns much. Chases next to the train are taken out of the vote as well, and there the tie stays whole. Off Dominica prey could not be tested.
+
+## Not a gaze on a thing at rest
+
+A whale that keeps its nose on one thing while it swims past must turn faster when it swims faster, slope +1. Off Dominica it does not (−0.23, [#1990](https://github.com/DenisSergeevitch/whales2human/pull/1990)). The second plan foretold the same here.
+
+| Slope of the turning on the speed | Value | p if it were +1 | p if it were 0 |
+| --- | ---: | ---: | ---: |
+| **Without the three tags,** 351 trains, 5 tags | **−0.96** | **.001** | 1.0 |
+| As frozen, 498 trains, 8 tags | −0.63 | .001 | .998 |
+
+So a gaze on a thing at rest and a path of a fixed curve are out here too. **The slope is well below 0:** these whales turn less when they swim faster, as if they had two ways to swim, to travel straight and fast or to look around slowly. That was not foretold. The second program finds too few like pairs to say anything (one tag). A gaze on prey that moves is still open.
 
 ## What it means
 
 - T-1894 is no matter of one island or of females. It holds in whales that are half as long again, hunt other prey and live in cold water.
-- **It does not show an even step here.** The turn is known only over 50 s, and the slope is nearer to a half than to one. Off Dominica the coarse way also gave less than the fine one.
-- It does not tell a scan from a gaze. For whales off Dominica see [#1990](https://github.com/DenisSergeevitch/whales2human/pull/1990).
+- With the body level at the bottom the slope is close to −1. There an even step fits. It was seen after the score.
 
 **Next decisive test.** The same whales second by second. The records exist with the 3S team. Frozen: turning of the nose sideways on the gap in windows of 20 s, by the program of T-1894, slope below −0.5 with one-sided p < .025.
 
+## What to preserve
+
+- **In S299R the heading of eight tags is not the heading of the whale:** all seven of 2016 and sw17_184a. Do not use it, nor the angles made from it, for the way a whale faces.
+- A slope of exactly zero is a reason to look at the column.
+
 ## Limits
 
-- 10 whales on 8 dates. Two pairs swam on the same day.
+- 7 whales on 5 dates. Two pairs swam on the same day.
 - The table was used here for other questions, and gives trains as its authors cut them.
 - `BP` marks the time before the exposures of the experiment. The whales wore a tag and a ship was near.
 

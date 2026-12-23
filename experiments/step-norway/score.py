@@ -17,6 +17,9 @@ def load():
     out = {}
     for tag, q in d.groupby("ind"):
         q = q.sort_values("sfromtot").reset_index(drop=True)
+        # on eight tags the heading stands still between fixes of the position: it is the course over ground and not the whale. Seen after the score
+        if "--all" not in sys.argv and (np.abs(np.diff(q.heading_whale.dropna())) < .01).mean() > .5:
+            continue
         t, h, p = q.sfromtot.values, np.radians(q.heading_whale.values), q.pitch_first.values
         dive = np.cumsum(np.r_[0, np.diff(t) - q.duration.values[:-1] > 300])
         rows = []

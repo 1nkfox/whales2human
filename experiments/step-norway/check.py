@@ -21,6 +21,9 @@ def num(x, k):
 share = {}
 for tag, v in rows.items():
     v.sort(key=lambda x: num(x, "sfromtot"))
+    h = [num(x, "heading_whale") for x in v if not math.isnan(num(x, "heading_whale"))]
+    if sum(abs(a - b) < .01 for a, b in zip(h, h[1:])) > len(h) / 2 and "--all" not in sys.argv:  # course over ground, see score.py
+        continue
     trains, dive = [], 0
     for a, b in zip(v, v[1:]):
         s, e = num(a, "sfromtot"), num(b, "sfromtot")
@@ -41,7 +44,7 @@ for tag, v in rows.items():
             if abs(a[1] - b[1]) < 60 and abs(math.log(a[2] / b[2])) < .35 and abs(a[3] - b[3]) < .35 and a[6] == b[6] and abs(math.log(a[4] / b[4])) > .1 and a[5] != b[5]:
                 tot += 1
                 win += (a[4] > b[4]) == (a[5] < b[5])
-    if tot >= 50:
+    if tot >= (10 if "--few" in sys.argv else 50):
         share[tag] = win / tot, tot
 x = [a - .5 for a, _ in share.values()]
 m = sum(x) / len(x)
