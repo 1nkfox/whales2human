@@ -42,3 +42,14 @@ Require >=10 unclipped reversals in >=4 files per panel, reversal
 accuracy >=75%, balanced accuracy >=75%, reversal margin >=5 points
 over level, interval, envelope and earlier spectrum, and reversal
 accuracy >50% dropping each file. No pooling to rescue sparse panels.
+
+## After observing 29/30 Remote reversals
+
+Hold the original trial sets fixed. Translate all spectral cuts by
+−1 and +1 ms separately to test dependence on centering. Report
+Remote reversal counts and equal-file accuracy. Compute the exact
+paired one-sided tail for the spectral advantage over level, swapping
+methods within each file as a block. Also report simultaneous omission
+of both large undated Remote groups 203 and 223, and keep only files
+dated directly by S120 or WAV header as a separate check. Compare
+against level without changing the primary margins.
