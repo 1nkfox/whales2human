@@ -42,33 +42,34 @@ def main() -> None:
         assert d1["cross_tag_dup_rows_by_raw_date"] == 0
         assert d1["cross_tag_dup_rows_missed_by_raw_date"] == 2
 
-        # 2. S02 synthetic test: malformed date, #N/A clan, short ICI, near-duplicate
+        # 2. S02 synthetic test: malformed date, impossible calendar date (2024-02-30), #N/A clan, short ICI, near-duplicate
         s02 = root / "s02.csv"
         s02.write_text(
             "clan_name,coda_type,date,nclicks,ICI1,ICI2\n"
             "REG,3R,2014-05-01,3,0.100,0.200\n"
             "REG,3R,2014-05-01,3,0.101,0.201\n"
             "#N/A,3R,bad-date,3,0.150,0.250\n"
+            "REG,3R,2024-02-30,3,0.160,0.260\n"
             "FP,-NOISE,2014-05-02,3,0.001,0.250\n",
             encoding="utf-8",
         )
         r2 = run(["--corpus", "s02", str(s02), "--json"])
         assert r2.returncode == 0, r2.stderr
         d2 = json.loads(r2.stdout)
-        assert d2["rows"] == 4
-        assert d2["bad_date_rows"] == 1
+        assert d2["rows"] == 5
+        assert d2["bad_date_rows"] == 2
         assert d2["missing_or_na_clan_rows"] == 1
         assert d2["missing_or_unclassified_type_rows"] == 1
         assert d2["bad_or_short_ici_rows"] == 1
         assert d2["near_dup_rows_within_date_clan_nclicks"] == 1
 
-        # 3. S01 synthetic test: unclassified -NOISE type, missing TsTo, duplicate
+        # 3. S01 synthetic test: unclassified -NOISE type, missing TsTo and Whale, duplicate
         s01 = root / "s01.csv"
         s01.write_text(
-            "REC,nClicks,ICI1,ICI2,TsTo,CodaType\n"
-            "sw14_01,3,0.120,0.220,10.5,1+1+3\n"
-            "sw14_01,3,0.121,0.219,12.0,1+1+3\n"
-            "sw14_01,3,0.150,0.250,,-NOISE\n",
+            "REC,nClicks,ICI1,ICI2,TsTo,Whale,CodaType\n"
+            "sw14_01,3,0.120,0.220,10.5,1,1+1+3\n"
+            "sw14_01,3,0.121,0.219,12.0,2,1+1+3\n"
+            "sw14_01,3,0.150,0.250,,,-NOISE\n",
             encoding="utf-8",
         )
         r3 = run(["--corpus", "s01", str(s01), "--json"])
@@ -76,10 +77,11 @@ def main() -> None:
         d3 = json.loads(r3.stdout)
         assert d3["rows"] == 3
         assert d3["missing_tsto_rows"] == 1
+        assert d3["missing_whale_rows"] == 1
         assert d3["unclassified_type_rows"] == 1
         assert d3["near_dup_rows_within_rec_nclicks"] == 1
 
-        # 4. Fail-closed checks: --verify-sha mismatch, missing file, missing required column
+        # 4. Fail-closed checks: --verify-sha mismatch, missing file, missing required columns (including TsTo/Whale on S01)
         r_sha = run(["--corpus", "s19a", str(s19a), "--verify-sha"])
         assert r_sha.returncode == 1 and "SHA-256 mismatch" in r_sha.stderr, r_sha.stderr
 
@@ -87,9 +89,9 @@ def main() -> None:
         assert r_miss.returncode == 1 and "file not found" in r_miss.stderr, r_miss.stderr
 
         bad_cols = root / "bad.csv"
-        bad_cols.write_text("foo,bar\n1,2\n", encoding="utf-8")
+        bad_cols.write_text("REC,nClicks,ICI1\nsw14_01,2,0.120\n", encoding="utf-8")
         r_col = run(["--corpus", "s01", str(bad_cols)])
-        assert r_col.returncode == 1 and "missing required columns" in r_col.stderr, r_col.stderr
+        assert r_col.returncode == 1 and "missing required columns" in r_col.stderr and "TsTo" in r_col.stderr and "Whale" in r_col.stderr, r_col.stderr
 
     print("All check_corpus_hygiene tests passed.")
 

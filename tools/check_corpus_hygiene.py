@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import hashlib
 import json
 import math
@@ -51,6 +52,16 @@ ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MIN_GAP_S = 0.015
 DUP_TOL_S = 0.002
 UNCLASSIFIED_TYPES = frozenset({"noise", "-noise", "i", "na", "#n/a", ""})
+
+
+def is_valid_iso_date(val: str) -> bool:
+    if not ISO_DATE_RE.match(val):
+        return False
+    try:
+        datetime.date.fromisoformat(val)
+        return True
+    except ValueError:
+        return False
 
 
 def parse_float(val: str | None) -> float | None:
@@ -197,11 +208,12 @@ def audit_s02(path: Path) -> dict:
             clan = (r.get("clan_name") or "").strip()
             ctype = (r.get("coda_type") or "").strip()
             date = (r.get("date") or "").strip()
+            date_ok = is_valid_iso_date(date)
             if not clan or clan.lower() in {"#n/a", "na"}:
                 missing_clan += 1
             if not ctype or ctype.lower() in UNCLASSIFIED_TYPES:
                 missing_type += 1
-            if not ISO_DATE_RE.match(date):
+            if not date_ok:
                 bad_date += 1
             nc_f = parse_float(r.get("nclicks"))
             if nc_f is None or int(nc_f) != nc_f or int(nc_f) < 2:
@@ -212,7 +224,7 @@ def audit_s02(path: Path) -> dict:
             if gaps is None:
                 bad_ici += 1
                 continue
-            if clan and clan.lower() not in {"#n/a", "na"} and ISO_DATE_RE.match(date):
+            if clan and clan.lower() not in {"#n/a", "na"} and date_ok:
                 key = (date, clan, nc)
                 if any(max(abs(a - b) for a, b in zip(gaps, prev)) <= DUP_TOL_S for prev in seen[key]):
                     dups += 1
@@ -234,7 +246,7 @@ def audit_s01(path: Path) -> dict:
     with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         fields = set(reader.fieldnames or [])
-        required = {"REC", "nClicks", "ICI1"}
+        required = {"REC", "nClicks", "ICI1", "TsTo", "Whale"}
         missing = sorted(required - fields)
         if missing:
             raise ValueError(f"S01 missing required columns: {missing}")
@@ -243,6 +255,7 @@ def audit_s01(path: Path) -> dict:
         total = 0
         missing_rec = 0
         missing_tsto = 0
+        missing_whale = 0
         bad_ici = 0
         unclassified_type = 0
         dups = 0
@@ -253,8 +266,11 @@ def audit_s01(path: Path) -> dict:
             rec = (r.get("REC") or "").strip()
             if not rec:
                 missing_rec += 1
-            if "TsTo" in fields and parse_float(r.get("TsTo")) is None:
+            if parse_float(r.get("TsTo")) is None:
                 missing_tsto += 1
+            whale = (r.get("Whale") or "").strip()
+            if not whale or whale.lower() in {"na", "#n/a"}:
+                missing_whale += 1
             if type_col is not None:
                 ct = (r.get(type_col) or "").strip().lower()
                 if ct in UNCLASSIFIED_TYPES:
@@ -279,6 +295,7 @@ def audit_s01(path: Path) -> dict:
         "rows": total,
         "missing_rec_rows": missing_rec,
         "missing_tsto_rows": missing_tsto,
+        "missing_whale_rows": missing_whale,
         "bad_or_short_ici_rows": bad_ici,
         "type_column_checked": type_col,
         "unclassified_type_rows": unclassified_type,
