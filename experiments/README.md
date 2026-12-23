@@ -4463,6 +4463,35 @@ span in seconds, depths and saving in metres. Negative gain means a
 miss versus H. D projects the caller's vertical change onto B, L projects
 B's own change. The exact shift counts include the original arrangement.
 
+## Same-sex companions
+
+[T-196 plan](sex-pairs-plan.md) · [results](../theories/failed/sex-pairs.md) ·
+[scorer](sex_pairs.py) · [workbook check](sex_pairs_check.py).
+Use the [two downloads and environment above](#later-repertoire) with
+openpyxl 3.1.5. Tested on Python 3.14.6. The scorer imports the T-82
+loader, duplicate filter and date weights from this directory.
+
+```sh
+"$D/env/bin/python" experiments/sex_pairs.py "$D" --details > "$D/sex-pairs.txt"
+"$D/env/bin/python" -I experiments/sex_pairs_check.py "$D" < "$D/sex-pairs.txt"
+```
+
+The only manual choice is the [fixed roster](sex-pairs-plan.md#population-and-comparisons).
+Expect 57 forecasts, ten without follow-up. Each detail row lists B,
+issue and target dates, companions with prior and updated rates,
+observed fives/total, seven predictions, two squared errors and saving.
+The check uses only the workbook to rebuild the targets and predictions.
+It verifies those columns and prints mean squared errors in order of B
+alone, prior, all, half, other sex, same stage and same sex.
+
+```text
+early 21 12 0.06979482 0.07042672 0.06727841 0.06844927 0.07098444 0.06670986 0.06670986
+late 26 11 0.10864829 0.12051702 0.12505503 0.12266696 0.12179416 0.12409405 0.12378050
+```
+
+Use `--early-only` on the scorer alone to replay development. The
+checker expects the full detail run with Python assertions enabled.
+
 ## Young whales and tilt
 
 [T-287 evidence and counterexamples](../theories/current/young-tilt.md)

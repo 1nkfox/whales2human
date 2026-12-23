@@ -300,6 +300,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) | [T01 / F05](theories/failed/fast-listener.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps with [S06](#s06-depth-and-posture) v2 pressure and pitch from the [W02 inputs](experiments/README.md#dive-forecasts). [Listener replay](experiments/README.md#listener-depth) selects one tag per development date, forecasts 20 s depth changes and checks alternate tags, movement and interleaving. No new data. |
 | 2026-12-20 | @Waland2 · [#169](https://github.com/DenisSergeevitch/whales2human/pull/169) | [T01 / F05 audit](theories/failed/listener-clock.md) | Reuse [S01](#s01-dominica-dialogues) dialogues, reported DTag audio rate and [S06](#s06-depth-and-posture) v2 pressure and pitch from [#1](theories/failed/fast-listener.md). Compare [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) on the same seven tags. Audit counts and duration residuals, rebuild fifth arrivals and histories, shift sensor lookups and refit. No new recordings. |
 | 2026-12-20 | @Waland2 · [#198](https://github.com/DenisSergeevitch/whales2human/pull/198) | [T02 May audit](theories/failed/may-opening.md) | Reuse [S04](#s04-may-recordings) from [#5](theories/failed/latest-gap.md) and [#108](theories/failed/early-entry.md). Check the 27 [first sheets](experiments/inputs.sha256) and [FLACs](experiments/early-audio.sha256) for timing, overlapping wearer labels, pulse shapes and full-scale samples. Remeasure gaps and test exclusions. No new recordings. |
+| 2026-12-20 | @Waland2 · [#196](https://github.com/DenisSergeevitch/whales2human/pull/196) | [T-196](theories/failed/sex-pairs.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md), keys 1–4930. Use recording, date, unit, ID, click counts and gaps to remove copies, forecast the next recorded day's five-click share in F and U and independently recount from the workbook. [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis), [S196F](#s196f-unit-f), [S196I](#s196i-thumb) for sex and stage. [S196T](#s196t-tag-inventory) and [S19A](#s19a-retagged-deployment) for sample choice only. |
 | 2026-12-20 | @Tmit1 · [#8](https://github.com/DenisSergeevitch/whales2human/pull/8) | [T02 quarter step](theories/failed/quarter-step.md) | Reused [S01](#s01-dominica-dialogues) dialogues and source assignment methods from Sharma et al. Seven development dates, recording IDs, local roles, onsets and first intervals for wearer forecasts, full gaps for duplicate checks. No source rows redistributed. |
 | 2026-12-20 | @vezmenov · [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) | [T-11](theories/failed/overlap.md) | Reuse [S01](#s01-dominica-dialogues) dialogues and [S04](#s04-may-recordings) worksheets from [W03](discoveries/paired-starts.md) sources for within-call timing and role assignments. Use [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md) for a separate segment-local overlap comparison. No new data. |
 | 2026-12-20 | @yesetsissenov · [PR #251](https://github.com/DenisSergeevitch/whales2human/pull/251) | [T-251](theories/failed/count-direction.md) | Reuse [S01](#s01-dominica-dialogues) pinned dialogue CSV, SHA-256 checked, not bundled. Inter-click intervals, onsets and local roles on seven development tags and, once, six later tags. No new data or external material. |
@@ -2849,6 +2850,10 @@ No separate file licence identified. Link only.
 Source ID follows [#196](https://github.com/DenisSergeevitch/whales2human/pull/196).
 Springer copyright. Use field facts only. No table reproduced.
 
+Compared the listed sex and age classes with [S19A](#s19a-retagged-deployment)
+tag names, IDs and dates for feasibility only. No tag outcomes entered
+T-196. Springer copyright, no table reproduced.
+
 [T-210](theories/current/recipient-sex.md) matches sex and age class to
 [these eight deployments](experiments/recipient-sex-plan.md#before-scoring)
 of six whales. Fieldwork and attribution by the Dominica Sperm Whale
@@ -2863,6 +2868,13 @@ See [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)
 and [#76](https://github.com/DenisSergeevitch/whales2human/pull/76)
 for the pulse check precedent. We calculated the pairings, forecasts
 and diagnostic comparisons. No source files included.
+
+## S196I Thumb
+
+**Shane Gero**, interview with Brooke Gladstone, WNYC Studios,
+On the Media, [Do Sperm Whales Talk to Each Other?](https://www.wnycstudios.org/podcasts/otm/articles/do-sperm-whales-talk-to-each-other)
+(26 June 2024 transcript, accessed 2026-12-20). Gero's recollection
+about Digit confirms Thumb's sex. No open license assumed. Fact only.
 
 ## S82R Recording identifiers
 
@@ -4041,6 +4053,12 @@ the F, J and U accounts on pp. 24–27 and 79–84.
 ID and roster lead from @vsem-azamat in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
 Author copyright, DalSpace distribution licence. Facts only.
 
+[T-196](theories/failed/sex-pairs.md) uses the [deposited thesis](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/10ee017e-2a29-430d-82e5-385bdcac78a3/content)
+for units F and U on pp. 23–28 and 79–86, including Fig. 3-1 and the
+account of Quasimodo in chapter 3. Match individual numbers to sex
+and broad life stage. Credit the Dominica Sperm Whale Project for
+fieldwork. Only individual facts used.
+
 ## S28M Mediterranean dialects
 
 **Taylor A. Hersh, Paraskevi Alexiadou, José María Brotons, Margalida Cerdà, Enrico Pirotta, Alexandros Frantzis and Luke Rendell**. *Dialect variation in Mediterranean sperm whales shows evidence of cultural evolution in an isolated population*, *Proceedings of the Royal Society B* (2026), [doi:10.1098/rspb.2026.0165](https://doi.org/10.1098/rspb.2026.0165). Data and code: [OSF registration w39rm](https://osf.io/w39rm/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Field recordings were collected by the Balearic and Hellenic Trench research teams credited in the paper.
@@ -4319,6 +4337,10 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 ## S27K Konrad thesis
 
 **Christine M. Konrad**. *Kinship in sperm whale society: effects on association, alloparental care and vocalizations*. MSc thesis, Dalhousie University, Halifax (December 2017). [DalSpace handle 10222/73515](https://dal.scholaris.ca/handle/10222/73515). Copyright Christine M. Konrad, distributed under the DalSpace non-exclusive distribution licence, with no open licence. We cite facts by table and do not reproduce the tables. First written as S16 in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
+
+[T-196](theories/failed/sex-pairs.md) used the [deposited version](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/78e4d6c0-0daf-4367-a254-b824921836e7/content),
+§3.4 for the juvenile classifications of Canopener and Scar and
+Table 4.5 for Scar’s sex.
 
 [T-27](theories/current/role-from-voice.md) uses facts that confirm the life stage and sex of Scar (5727) and Canopener (6058) and the mother–calf pairs of unit F: Table 3.1 (calves and their genetically determined mothers, p. 58), the section 3.4 discussion of allocare (about p. 70), which calls Canopener a juvenile female and Scar a juvenile male, and Table 4.5 (p. 89), which lists Scar as a male with mother Pinchy.
 
@@ -7015,6 +7037,10 @@ to check historical membership, Scar’s age and Thumb’s sex.
 Historical composition, ages and sex in [T-605](theories/failed/variety-sex.md).
 Publisher terms. No figure or table reproduced. ID follows
 [#196](https://github.com/DenisSergeevitch/whales2human/pull/196).
+
+[T-196](theories/failed/sex-pairs.md) checked Unit F’s 2005–10
+membership, sex assignments and ages against the unit account
+and Fig. 1. No figure or pedigree reproduced.
 
 ## S535L Clip links
 
