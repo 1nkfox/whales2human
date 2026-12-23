@@ -125,6 +125,7 @@ def run(path, report):
                     any_flip |= flip
                     ties |= alt == 0
                     row["bounds"].append([a, d, int(flip.sum() // 2), component_bound(flip)])
+                assert test["union_bound"] == component_bound(any_flip)
                 assert test["flip"] == any_flip.sum() // 2
                 assert test["total"] == len(z) * (len(z) - 1) // 2
                 assert test["lost"] == test["total"] * lost

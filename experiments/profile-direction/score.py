@@ -77,13 +77,34 @@ def axis(b, c, drop=None):
     return difference(x, y) if x and y else None
 
 
+def reference_axes(left, right):
+    """Histories must contain only earlier dates, with IDs fixed independently."""
+    return {
+        "full": axis(left, right),
+        **{k: axis(left, right, k) for k in sorted(left.keys() | right.keys())},
+    }
+
+
+def decide(current, previous, axes):
+    """Positive favors B, negative favors C. Abstain on any missing or unstable vote."""
+    delta = difference(current, previous)
+    votes = {k: vote(delta, v) for k, v in axes.items() if v is not None}
+    values = set(votes.values())
+    stable = len(votes) == len(axes) and len(values) == 1 and 0 not in values
+    return (votes["full"] if stable else None), votes
+
+
 def challenge(calls, axes):
     counts = Counter()
     example = None
+    # Merge calls whenever their comparison has no strict flip.
+    components = {i: i for i in calls}
     for i, j in combinations(sorted(calls), 2):
-        d = difference(calls[i], calls[j])
-        scores = {k: vote(d, v) for k, v in axes.items() if v}
+        choice, scores = decide(calls[i], calls[j], axes)
         flips = [k for k, s in scores.items() if s * scores["full"] < 0]
+        if not flips and components[i] != components[j]:
+            old, new = components[j], components[i]
+            components = {k: new if v == old else v for k, v in components.items()}
         if flips and not example:
             example = {"ids": [i, j], "full": scores["full"], "reversed_by": flips}
         lost = len(scores) < len(axes)
@@ -93,8 +114,9 @@ def challenge(calls, axes):
             lost=int(lost),
             tie=int(tie),
             flip=int(bool(flips)),
-            robust=int(not (lost or tie or flips)),
+            robust=int(choice is not None),
         )
+    counts["union_bound"] = len(set(components.values())) - 1
     return dict(counts, example=example, rate=counts["robust"] / counts["total"])
 
 
@@ -117,12 +139,11 @@ def score(days, audit):
         for b, c in combinations(sorted(today), 2):
             audit["pair_days"] += 1
             left, right = past[unit, b], past[unit, c]
-            full = axis(left, right)
+            axes = reference_axes(left, right)
+            full = axes["full"]
             if not full:
                 audit["lack_history"] += 1
                 continue
-            axes = {"full": full}
-            axes.update({k: axis(left, right, k) for k in sorted(left.keys() | right.keys())})
             base = {"day": day, "unit": unit, "pair": [b, c]}
             keys = list(product(today[b], today[c]))
             used.update(today[b])
