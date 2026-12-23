@@ -1,0 +1,4 @@
+people    kind                    yes   3 of 100  steps   4  33  32  p>.05  86  calls   1718  exchanges 75.9  largest measure [23 12 14 21 30]
+strangers kind                    yes   2 of 100  steps   2  27  24  p>.05  94  calls   1552  exchanges 74.9  largest measure [10 18 16 26 30]
+people    form                    yes   3 of 100  steps   3  29  30  p>.05  88  calls   1718  exchanges 75.9  largest measure [23 20 14 15 28]
+strangers form                    yes   3 of 100  steps   3  16  20  p>.05  94  calls   1552  exchanges 74.9  largest measure [16 23  8 18 35]
