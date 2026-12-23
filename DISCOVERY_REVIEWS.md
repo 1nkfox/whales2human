@@ -3268,3 +3268,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
+*Reviewed 2026-12-23 in [#1870](https://github.com/DenisSergeevitch/whales2human/pull/1870). No discovery changed. [Slow clicks after the last hunting click](theories/failed/slow-click-surfacing.md) were planned as a test for the caller stage, check "held", and failed: 4 of 17 cases without hunting for ten minutes against 20% of matched silences, p .24. No progress check moves.*
