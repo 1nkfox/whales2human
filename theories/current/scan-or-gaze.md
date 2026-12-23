@@ -1,6 +1,6 @@
-# T-1990 · The turning of a searching sperm whale does not follow its speed: no gaze on a fixed thing
+# T-1990 · With the nose tilted, the turning of a searching sperm whale does not follow its speed
 
-**A sperm whale on the search turns its nose sideways by an even step from click to click ([T-1894](scan-step.md)). The strongest rival was plain geometry: a whale that keeps its nose on one thing while it swims past would show the same. Then it would have to turn faster when it swims faster. It does not.** At a given gap between clicks, a whale that swims 10% faster turns its nose 2% more slowly: slope −0.23 (95% from −0.41 to −0.07), where a gaze on a thing at rest needs +1. A second program gives −0.20. This was foretold as one of two outcomes and excludes the other by far. **A gaze on something that itself moves is not excluded,** but it would have to cross the sight at some 5 m/s.
+**A sperm whale on the search turns its nose sideways by an even step from click to click ([T-1894](scan-step.md)). The strongest rival was plain geometry: a whale that keeps its nose on one thing while it swims past would show the same. Then it would have to turn faster when it swims faster. It does not.** At a given gap between clicks, a whale that swims 10% faster turns its nose 2% more slowly: slope −0.23 (95% from −0.41 to −0.07), where a gaze on a thing at rest needs +1. A second program gives −0.20. This was foretold as one of two outcomes and excludes the other in these windows. **What that rules out is a simple picture:** one thing at rest, looked at under the same angle, by a whale that swims along its nose. A gaze on something that moves, or that changes from moment to moment, is not excluded. A moving thing would have to cross the sight at some 5 m/s.
 
 2026-12-23 · planned test, passed for one of two readings, tags used before · @boris-timofeenko · [#1990](https://github.com/DenisSergeevitch/whales2human/pull/1990) · [Plan and power](../../experiments/scan-or-gaze/plan.md) in [616b536](https://github.com/boris-timofeenko/whales2human/commit/616b53675ff3094171067b3adf34d97bff316658), before any turning was set against a speed · [Output](../../experiments/scan-or-gaze/results/)
 
@@ -22,7 +22,7 @@ In made-up sets a true slope of 0 was called right in 90%, a true slope of 1 in 
 
 ## Trying to break it (`attack.py`, after the score)
 
-- **A lasting error of the tilt** would hide a slope of +1. It is small where the nose is steep. With more than 30 degrees the slope is −0.31, but on 264 windows it reaches from −1.28 to +0.26. With more than 40 degrees only 49 windows of 3 tags are left, and they give +1.0 (+0.2 to +1.6). **So the steepest windows do not back the result.** They are too few to speak against it.
+- **A lasting error of the tilt** would hide a slope of +1. It is small where the nose is steep. With more than 30 degrees the slope is −0.31, but on 264 windows it reaches from −1.28 to +0.26. With more than 40 degrees only 49 windows of 3 tags are left, and they give +1.0 (+0.2 to +1.6). **So where the speed is surest the result points the other way,** toward +1. These are 3 tags on 3 dates. They do not overturn the planned vote on 739 windows, but the claim does not extend to steep windows.
 - **Nose down and nose up apart:** −0.14 (−0.49 to +0.33) and +0.09 (−1.07 to +1.44). Down still leaves out +1, up says nothing.
 - **A brake in the turn.** The speed of the first half of a window gives −0.17 and that of the second −0.22, so there is no sign that turning slows the whale much.
 - **The step is less even in these windows.** The slope of the turning on the gap is −0.43 (−0.87 to −0.10), and in all windows −0.99. So the test was made where the even step is weaker than elsewhere. It speaks about the turning of searching whales with the nose tilted, and only by extension about the level ones.
@@ -33,14 +33,17 @@ A gaze on prey that crosses the sight does not depend on the speed of the whale.
 
 ## What it means
 
-- **The even step is not made by swimming past something.** What is left is a turning tied to the clicks, or a gaze on moving prey at close range.
-- For T-1894 the main rival is gone in its plain form. The lead is stronger and still a lead.
+- **In these windows the turning is not made by swimming past one thing at rest,** nor by paths of one fixed curve. A whale that takes wider curves when it swims faster, or that chooses what to look at by its speed, would not show +1 and is not ruled out.
+- For T-1894 the main rival is gone in its plainest form only. The lead is stronger and still a lead.
+- Off Norway the same prediction held on 5 tags of males ([#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002)), with a coarser measure.
 
 **Next decisive test.** Tags with sound, where the echo gives the distance. Frozen: with the distance taken out, the slope of turning on the gap stays below −0.5, one-sided p < .025, on at least 5 tags.
 
 ## Limits
 
 - Dominica, 18 tags, all used before. Six or more of the whales wore two or three of them.
+- The trust of the speed comes from the two halves of a window. They share the depth in the middle, and an error of the tilt that lasts would be in both. Two other ways to allow for the error by @siriusfreak give the same (−0.23).
+- The ends of the intervals move by about 0.01 with the random draws.
 - Speed is worked out and not measured. It takes for granted that a whale swims along its nose. A whale that drifts or crabs does not.
 - Where the nose is level, the speed is unknown and nothing was tested.
 
