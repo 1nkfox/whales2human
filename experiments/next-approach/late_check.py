@@ -74,7 +74,7 @@ def job(task):
         about = r + rng.integers(-1, 2)
         before = n - r > 4, n - r >= 4, *(first is not None and first >= x for x in (r, about, r + 1))
         viewers = r, about, r + 1, r + 2, r - 1, None if blur < 0.1 else r, None if blur < 0.2 else r
-        looked.append((*before, *(doubtful(beside(Place("", 0, 0, "", n, first), x)) for x in viewers)))
+        looked.append((*before, *(doubtful(beside(Place("", 0, 0, 0, "", n, first), x)) for x in viewers)))
     return [True, *(rng.permutation(looked)[:LOOKED_AT].sum(0) <= ALLOWED)]
 
 
