@@ -32,6 +32,7 @@ raws, full, prefix_cache = {}, {}, {}
 seen = Counter()
 trans = Counter()
 date_counts = Counter()
+date_mismatches = Counter()
 for code, date, tag, onset, name in locators:
     m = bounds[tag]
     a, b = int(m["on_whale_s"]), int(m["off_whale_s"])
@@ -62,6 +63,7 @@ for code, date, tag, onset, name in locators:
     old, new = labels.PHASE[int(whole[j - 1])], labels.PHASE[int(past[j - 1])]
     trans[old, new] += 1
     date_counts[date] += 1
+    date_mismatches[date] += old != new
     seen["eligible"] += 1
 
 ph = labels.PHASE
@@ -69,6 +71,23 @@ n = sum(trans.values())
 miss = sum(v for (x, y), v in trans.items() if x != y)
 print("recount", "locators", len(locators), "eligible", n, "mismatches", miss, "rate", f"{miss/n:.6f}", "dates", len(date_counts))
 print("transition_matrix", [(x, [trans[x, y] for y in ph]) for x in ph])
+# Primary encounter summary pools events inside each encounter first.
+dates = sorted(date_counts)
+encounters, last, group = {}, None, 0
+for date in dates:
+    if last is None or (date - last).days > 3:
+        group += 1
+    encounters[date] = group
+    last = date
+by_enc = {}
+for date, encounter in encounters.items():
+    slot = by_enc.setdefault(encounter, [0, 0, []])
+    slot[0] += date_mismatches[date]
+    slot[1] += date_counts[date]
+    slot[2].append(date_mismatches[date] / date_counts[date])
+pooled_enc = sum(a / b for a, b, _ in by_enc.values()) / len(by_enc)
+date_first_enc = sum(sum(c) / len(c) for _, _, c in by_enc.values()) / len(by_enc)
+print("encounter_weights", "groups", len(by_enc), "pool_events_then_equal_encounters", f"{pooled_enc:.6f}", "mean_date_rates_within_encounter_then_equal_encounters", f"{date_first_enc:.6f}")
 print("counts", sorted(seen.items()))
 # The staged repo now includes a repaired full boundary statement: this verifies signal events are unexposed to the noted intervals.
 faults = {"sw15_078b": (3524.0, 3527.6), "sw14_114b": (0.0, 1.2), "sw16_103a": (0.0, 1.2), "sw16_134a": (0.0, 1.2)}

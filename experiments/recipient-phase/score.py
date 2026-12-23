@@ -90,7 +90,7 @@ def main(folder, retag):
         print("focal0", counts["focal0"], "eligible", len(rows), "dates", len(by_date), "encounters", len(by_enc))
         print("mismatches", mismatches, "rate", f"{mismatches/len(rows):.6f}")
         print("equal_date_rate", f"{sum(map(lambda x: sum(x)/len(x), by_date.values()))/len(by_date):.6f}")
-        print("equal_encounter_rate", f"{sum(map(lambda x: sum(x)/len(x), by_enc.values()))/len(by_enc):.6f}")
+        print("event_pool_within_encounter_then_equal_encounters", f"{sum(map(lambda x: sum(x)/len(x), by_enc.values()))/len(by_enc):.6f}")
         print("transitions full_rows_then_prefix_columns")
         print("full\\prefix", *labels.PHASE)
         for a in labels.PHASE:

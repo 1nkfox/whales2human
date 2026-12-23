@@ -37,9 +37,15 @@ sw15_078cprh10.mat 88f7fb43f9a8c70a68f669f66cdd297755e5afd86631bfeb2da7005da54e9
 sw15_085aprh10.mat 4eb203ba4c8e54d6a8531677f4bcaae9f7388c2899bfa65f1e012993b87491bc
 sw15_090aprh10.mat 3ea8e4faaeaba078b3497b354ee3f0212bd42bd3a08940d435ce816a0d1ec371
 sw15_090bprh10.mat 277e832d6a0729ed0b7a0fae3a1127c0dbfc4d0a2aebe724612671b1613c7ff8
-sw15_097aprh10.mat 10bc24d323132cfc7db2fbde61b60b9dd98e6ec460ed84d7e96b86cac378aac5b
+sw15_097aprh10.mat 10bc24d323132cfc7db2fbde61b60b9dd98e6ec460ed84d7e96b86cac378aac5
 sw15_100bprh10.mat 4d379bf111dc7341e2115b9fc4dc101b877f0358a546630e89f8c696a008467b
 sw16_103aprh10.mat 5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d
 sw16_115bprh10.mat e15234d27247d4f55229e7116210c88b654761db105df60cff16fb31ef0fe274
 sw16_134aprh13.mat c325460e2ad22bbdc32c7c736cf769d5f2fdedbf7959d04efdc71ea652349ed6
 ```
+
+### 2026-12-23 clarification: pinned digest and encounter weighting
+
+The frozen plan line for `sw15_097aprh10.mat` had an accidental trailing `b`, giving a 65-character string. The corrected 64-digit pin is `10bc24d323132cfc7db2fbde61b60b9dd98e6ec460ed84d7e96b86cac378aac5`, matching `experiments/behaviour-labels/inputs.sha256` and the staged file. This is a transcription correction only; it does not alter an input or analysis choice.
+
+For clarity, the primary equal-encounter summary pools event rows within each encounter before averaging the 11 encounter rates: `0.424325`. A separate date-weighted summary first averages date rates within each encounter and then averages the encounters: `0.439887`. The event-weighted pooled rate remains `468/2,133 = 0.219409`, and the equal-date rate remains `0.451508`.

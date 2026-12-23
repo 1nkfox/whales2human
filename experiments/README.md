@@ -41980,7 +41980,7 @@ python -I experiments/recipient-phase/score.py "$D/S06" "$D/retag.csv"
 python -I experiments/recipient-phase/check.py "$D/S06" "$D/retag.csv"
 ```
 
-Expect 2,133 eligible events across 12 dates and 11 encounters, 468/2,133 phase mismatches (0.219409), equal-date mismatch 0.451508, equal-encounter mismatch 0.424325, and an identical transition matrix from the independent row extraction. Per-date mismatches / eligible events:
+Expect 2,133 eligible events across 12 dates and 11 encounters, 468/2,133 phase mismatches (0.219409), equal-date mismatch 0.451508, pooling events within each encounter then averaging encounters 0.424325, and averaging date rates within each encounter then averaging encounters 0.439887; the independent row extraction returns the same transition matrix. Per-date mismatches / eligible events:
 
 | Date | Mismatches / events |
 | --- | ---: |
@@ -41999,7 +41999,7 @@ Expect 2,133 eligible events across 12 dates and 11 encounters, 468/2,133 phase 
 
 As an exploratory clock sensitivity, excluding the four sw15_078c S19A onsets after the known 16,346 s skipped-clock step leaves 465/2,129 mismatches (21.8412%); 2015-03-19 is 11/149. This does not replace the frozen primary. Run `python -I experiments/recipient-phase/clock_sensitivity.py "$D/S06" "$D/retag.csv"` to inspect the four transitions. The known pressure-fault intervals at sw15_078b 3,524.0–3,527.6 s and at the start of sw14_114b, sw16_103a and sw16_134a contained no eligible onset.
 
-This is a retrospective label-availability audit on already examined recordings, not a response forecast.
+Of 468 mismatches, 466 are in three future-dependent transitions: descent→shallow (340), ascent→bottom (53), and shallow→surface (73). Full-record phase uses eventual excursion maximum (10 m / 200 m boundaries) and the last downward pitch, so these are mainly early descent or late ascent unavailable at cue time; the other two are boundary transitions. This is a retrospective label-availability audit on already examined recordings, not a response forecast; a real-time response test needs an online state definition and verified arrival plus continuous post-arrival movement.
 
 ## Stroke restart
 
