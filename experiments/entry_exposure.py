@@ -56,18 +56,22 @@ def load(path: Path):
     if digest != PIN:
         raise ValueError(f"S01 checksum mismatch: {digest}")
     rows: list[Row] = []
-    bad_rec: set[str] = set()
+    bad_rec: dict[str, set[str]] = defaultdict(set)
     bad_rows = 0
+    source_rows = 0
+    canonical_rows = 0
     with path.open(encoding="utf-8-sig", newline="") as inp:
         for line, raw in enumerate(csv.DictReader(inp), 2):
+            source_rows += 1
             tag = raw["REC"][:6]
             if tag not in TAGS:
                 continue
+            canonical_rows += 1
             rec = raw["REC"]
             try:
                 role = int(raw["Whale"])
                 if role not in {1, 2, 3, 4, 5}:
-                    raise ValueError("non-binary role")
+                    raise ValueError("invalid role")
                 count = int(raw["nClicks"])
                 if count < 1:
                     raise ValueError("empty coda")
@@ -75,8 +79,9 @@ def load(path: Path):
                 if any(g <= 0 for g in gaps):
                     raise ValueError("nonpositive gap")
                 start = to_ns(raw["TsTo"])
-            except (KeyError, ValueError, ArithmeticError):
-                bad_rec.add(rec)
+            except (KeyError, ValueError, ArithmeticError) as exc:
+                why = "role" if "role" in str(exc) or not raw["Whale"].strip() else "timing"
+                bad_rec[rec].add(why)
                 bad_rows += 1
                 continue
             clock = [start]
@@ -88,10 +93,10 @@ def load(path: Path):
     for row in rows:
         rec_rows[row.rec].append(row)
     for rec, group in rec_rows.items():
-        if any(r.rec == rec and r.role not in {1, 2, 3, 4, 5} for r in group):
-            bad_rec.add(rec)
+        if any(r.role not in {1, 2, 3, 4, 5} for r in group):
+            bad_rec[rec].add("role")
     rows = [r for r in rows if r.rec not in bad_rec]
-    return digest, rows, bad_rec, bad_rows
+    return digest, rows, bad_rec, bad_rows, source_rows, canonical_rows
 
 
 def build(rows: list[Row]):
@@ -102,6 +107,7 @@ def build(rows: list[Row]):
     strata: dict[tuple[str, int], list[Case]] = defaultdict(list)
     other_trains: dict[tuple[str, int], list[int]] = {}
     t0_t: dict[str, tuple[int, int]] = {}
+    missing_followup: dict[str, list[tuple[str, int, int]]] = defaultdict(list)
     for rec, group in sorted(by_rec.items()):
         all_times = [t for r in group for t in r.times]
         t0, t1 = min(all_times), max(all_times)
@@ -109,6 +115,8 @@ def build(rows: list[Row]):
         for role in sorted({r.role for r in group}):
             other_trains[(rec, role)] = [t for r in group if r.role != role for t in r.times]
         for row in sorted(group, key=lambda r: r.line):
+            if len(row.times) >= 2:
+                missing_followup[row.date].append((rec, row.role, row.line))
             for j in range(len(row.times) - 2):
                 left, middle, right = row.times[j:j + 3]
                 x, y = middle - left, right - middle
@@ -124,7 +132,7 @@ def build(rows: list[Row]):
                             middle, x, y, y - x, tuple(sorted(hit_lines)))
                 cases.append(case)
                 strata[(rec, row.role)].append(case)
-    return cases, strata, other_trains, t0_t
+    return cases, strata, other_trains, t0_t, missing_followup
 
 
 def contrast(cases: list[Case], event: dict[tuple[str, int], set[tuple[int, int]]], dates=None):
@@ -192,8 +200,8 @@ def fmt_ms(value: Fraction) -> str:
 
 
 def run(path: Path, shifts: int, seed: int, details: bool):
-    digest, rows, bad_rec, bad_rows = load(path)
-    cases, strata, trains, t0_t = build(rows)
+    digest, rows, bad_rec, bad_rows, source_rows, canonical_rows = load(path)
+    cases, strata, trains, t0_t, missing_followup = build(rows)
     observed_events = classify(strata, trains, t0_t)
     observed, by_date, counts = contrast(cases, observed_events)
     eligible_dates = sorted(by_date)
@@ -217,12 +225,19 @@ def run(path: Path, shifts: int, seed: int, details: bool):
     q50 = ordered[(50 * shifts + 99) // 100 - 1]
     q95 = ordered[(95 * shifts + 99) // 100 - 1]
     print(f"input_sha256 {digest}")
-    print(f"selected_rows {len(rows)} excluded_rec_due_bad_input {len(bad_rec)} bad_rows {bad_rows}")
+    print(f"source_rows {source_rows} canonical_view_rows {canonical_rows} retained_rows {len(rows)} "
+          f"excluded_REC {len(bad_rec)} excluded_bad_rows {bad_rows}")
+    for rec, why in sorted(bad_rec.items()):
+        print("EXCLUDED_REC", rec, "+".join(sorted(why)))
+    print("excluded_noncanonical_tag_rows", source_rows - canonical_rows)
     print(f"scored_gaps {len(cases)} dates {len(by_date)} eligible_dates {len(eligible_dates)}")
     print("date entry_n no_entry_n residual_difference_ms")
     for date in sorted(counts):
         a, b = counts[date]
         print(date, a, b, fmt_ms(by_date.get(date, Fraction(0))))
+    print("missing_followup_host_gaps", sum(len(v) for v in missing_followup.values()))
+    for date in sorted(missing_followup):
+        print("MISSING", date, len(missing_followup[date]))
     print("observed_equal_date_difference_ms", fmt_ms(observed))
     print("null_replicates", shifts, "median_ms", fmt_ms(q50), "p95_ms", fmt_ms(q95),
           "upper_p", f"{float(p):.6f}", "ge", ge)

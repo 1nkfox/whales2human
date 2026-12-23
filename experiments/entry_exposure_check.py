@@ -35,15 +35,19 @@ def read_rows(path):
     if hashlib.sha256(content).hexdigest() != PIN:
         raise ValueError("input checksum mismatch")
     rows, bad = [], set()
+    source_rows = 0
+    canonical_rows = 0
     with path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.reader(f)
         header = next(reader)
         col = {name: i for i, name in enumerate(header)}
         for lineno, cells in enumerate(reader, 2):
+            source_rows += 1
             rec = cells[col["REC"]]
             tag = rec[:6]
             if tag not in DATE:
                 continue
+            canonical_rows += 1
             try:
                 role = int(cells[col["Whale"]])
                 n = int(cells[col["nClicks"]])
@@ -61,7 +65,8 @@ def read_rows(path):
                 bad.add(rec)
                 continue
             rows.append((rec, DATE[tag], role, lineno, clicks))
-    return hashlib.sha256(content).hexdigest(), [r for r in rows if r[0] not in bad], bad
+    return (hashlib.sha256(content).hexdigest(), [r for r in rows if r[0] not in bad],
+            bad, source_rows, canonical_rows)
 
 
 def reconstruct(rows):
@@ -147,8 +152,16 @@ def main():
     ap.add_argument("--shifts", type=int, default=9999)
     ap.add_argument("--seed", type=int, default=26122304)
     args = ap.parse_args()
-    digest, rows, bad = read_rows(args.s01)
+    digest, rows, bad, source_rows, canonical_rows = read_rows(args.s01)
     cases, strata, other, windows = reconstruct(rows)
+    retained_recs = defaultdict(list)
+    for row in rows:
+        retained_recs[row[0]].append(row)
+    missing = defaultdict(int)
+    for rec, group in retained_recs.items():
+        for row in group:
+            if len(row[4]) >= 2:
+                missing[row[1]] += 1
     yes = flags(strata, other, windows)
     observed, by, per = score(cases, yes)
     eligible = sorted(by)
@@ -165,8 +178,11 @@ def main():
     i50 = (50 * len(q) + 99) // 100 - 1
     i95 = (95 * len(q) + 99) // 100 - 1
     print("input_sha256", digest)
-    print("retained_rows", len(rows), "excluded_REC", len(bad), "cases", len(cases),
+    print("source_rows", source_rows, "canonical_view_rows", canonical_rows,
+          "retained_rows", len(rows), "excluded_REC", len(bad), "cases", len(cases),
           "estimable_dates", len(eligible))
+    print("excluded_noncanonical_tag_rows", source_rows - canonical_rows)
+    print("excluded_REC_ids", *sorted(bad))
     print("observed_equal_date_ms", f"{float(observed / 1_000_000):.6f}")
     print("null_median_ms", f"{float(q[i50] / 1_000_000):.6f}",
           "null_p95_ms", f"{float(q[i95] / 1_000_000):.6f}",
@@ -175,6 +191,9 @@ def main():
         yesn, non = per[day]
         print("DATE", day, len(yesn), len(non),
               f"{float(by.get(day, Fraction(0)) / 1_000_000):.6f}")
+    print("missing_followup_host_gaps", sum(missing.values()))
+    for day in sorted(missing):
+        print("MISSING", day, missing[day])
 
 
 if __name__ == "__main__":
