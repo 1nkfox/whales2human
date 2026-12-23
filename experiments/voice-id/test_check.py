@@ -15,6 +15,24 @@ class Independent(unittest.TestCase):
         self.assertEqual(dp([(2, 5, 10, 10), (2, 9, 13, 9)]), 2)
         self.assertEqual(dp([(2, 8, 8, 8)]), 0)
 
+    def test_query_views(self):
+        # Reverse directions share one link even if both medians are exactly 2 ms.
+        # Low example values never exclude a query. Count a one-way link once.
+        from types import SimpleNamespace
+
+        def case(x, y):
+            return SimpleNamespace(ids=(1, 2, x, y))
+
+        rows = [case(3, 4), case(4, 3), case(5, 6), case(6, 5), case(8, 7)]
+        p = dict(
+            enumerate([10, 20, 2000000, 2000000, 1999999, 2000000, 1500000, 3100000], 1)
+        )
+        focal = {3: "1.0", 4: "0.0", 5: "0.0", 6: "1.0", 7: "", 8: "0.0"}
+        kept, counts, sides = c["query_views"](rows, p, focal)
+        self.assertEqual(kept, rows[:2])
+        self.assertEqual(counts, [(1, 3), (0, 2), (1, 1)])  # other, wearer, unknown
+        self.assertEqual(sides, {("other", "wearer"): 1, ("unknown", "other"): 1})
+
     def test_labels(self):
         self.assertEqual(c["choose"](110000, 230000, 130000), ("A", "A"))
         self.assertEqual(c["choose"](110000, 230000, 170000), ("=", "-"))

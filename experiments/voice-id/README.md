@@ -2,7 +2,7 @@
 
 T02 prerequisite · 23 December 2026 · @ERuban with My Hermes · exploratory negative result and a post-score calibration bound. No discovery or progress change proposed.
 
-**Keep two examples A and B fixed. Which is the third series X closer to?** When only the pulse reading of X came from a second recorder, **23 of 174** two-way choices changed. These were **13 of 93** distinct candidate links; ten changed in both directions. Even a calibration given all the desired answers cannot recover more than **159 of 174** original choices strictly if it preserves the order of measurements within each directed recorder pair. This is a limit on one scalar matching rule, not on whale recognition.
+**Keep two examples A and B fixed. Which is the third series X closer to?** When only the pulse reading of X came from a second recorder, **23 of 174** two-way choices changed. These were **13 of 93** distinct candidate links; ten changed in both directions. Even a calibration given all the desired answers cannot recover more than **159 of 174** original choices strictly if it preserves the order of measurements within each directed recorder pair. This failure applies to **S19A’s published readings**. Ten links with a short reading account for 19 of the 23 changes; [without them](#replaying-the-review-23-december-post-hoc) the calibration ceiling reaches 155/155 post hoc.
 
 The task is **retrospective attribution**, not forecasting a reply. We need to know which series belong together before we can interpret an apparent exchange. No animal was located by this test. The references are local annotation roles. S01 speaker assignment itself drew on acoustic features including pulse intervals [3]. Agreement with these labels is not an independent test of identity.
 
@@ -10,7 +10,7 @@ The task is **retrospective attribution**, not forecasting a reply. We need to k
 
 Local Git history, not a public preregistration. The recordings and earlier results were familiar. See [plan](plan.md) (`fc34bc442`, before A/B/X scores), [calibration challenge](challenge.md) (`ea728632b`, after saving scores), [May transfer](transfer.md) (`a8c6fccc7`, after calibration, before May scores), [level shortcut](shortcut.md) (`0dab6ba98`, after May scores). The base was `ef49090507958d655e957c5d23101dbd4205506e`. Hashes of the earlier reports are recorded in the follow-ups. The decisions to test short readings, an oracle, extra joins, a hybrid rule, then an alternative year and finally one-bit and donor controls were **not** part of the first test.
 
-Prior work examined wearer averages and names [6][7][12]. We adapt the clock matching approach [8] and compare to local role changes [9][10]. Related analyses examined within-call fingerprints and recorder disagreement [11][13]. Others studied level or delay [14][15]. Bøttcher et al. discuss aspects of within-individual IPI variation [5]. The contrast here holds **both original templates and the target label** fixed. It neither equates role numbers across tags nor attributes disagreements to instrument hardware.
+Prior work examined wearer averages and names [6][7][12]. We adapt the clock matching approach [8] and compare to local role changes [9][10]. Related analyses examined within-call fingerprints and recorder disagreement [11][13]. The audio audit [14] found errors in published pulse intervals; other work examined level or delay [15]. Bøttcher et al. discuss aspects of within-individual IPI variation [5]. The contrast here holds **both original templates and the target label** fixed. It neither equates role numbers across tags nor attributes disagreements to instrument hardware.
 
 ## Primary: match by pulse interval across receivers
 
@@ -28,7 +28,7 @@ Of 3,840 S01 rows, 2,701 had usable first-three S19A measurements by exact join.
 | Equal groups (primary) | | 93.42% | 87.45% | 89.49% |
 | Equal groups without 078 | | 91.22% | 83.26% | 85.99% |
 
-**Failed.** The preselected equal-group drop exceeded five percentage points and timing beat the alternate IPI. Pooled accuracy alone would hide the second failure. Of 160 original hits, 18 became misses; five errors were corrected, 142 stayed right and nine stayed wrong. No ties here. Alternate accuracy on A was 78.95%, on B 95.00%. Omitting 091 reverses the timing comparison but not the overall verdict. A stricter clock and gap screen alone gives 94.79% local versus 90.16% alternate and 88.01% timing. Removing nearby clicks in all four views gives 90.62%, 82.31% and 86.67%. These screens change the cohort. Five-click and greedy nonoverlap scores are also in `scores.txt`.
+**Failed with S19A’s published readings.** The preselected equal-group drop exceeded five percentage points and timing beat the alternate IPI. Pooled accuracy alone would hide the second failure. Of 160 original hits, 18 became misses; five errors were corrected, 142 stayed right and nine stayed wrong. No ties here. Alternate accuracy on A was 78.95%, on B 95.00%. Omitting 091 reverses the timing comparison but not the overall verdict. A stricter clock and gap screen alone gives 94.79% local versus 90.16% alternate and 88.01% timing. Removing nearby clicks in all four views gives 90.62%, 82.31% and 86.67%. These screens change the cohort. Five-click and greedy nonoverlap scores are also in `scores.txt`.
 
 **An unseen option matters.** Accept the nearer slot only within .05 ms when the other is at least .10 ms away. On 960 local A/B cases: 481 right, 27 wrong, 452 declined. On 59 third-role queries, eight falsely accepted, above the 10% limit. Neither of two third-role paired queries was accepted, but that is far short of the required 20 on at least three groups. No open-set validation.
 
@@ -64,6 +64,21 @@ Separate optima per direction and objective. Ties do not count as wins here. The
 
 - Start with the 174 paired A/B decisions. Group the two possible directions by the unordered pair of S01 X line numbers. Flag a link if **either X** has first-three median IPI strictly below 2 ms. Do not screen A or B. Count changes and distinct links separately. Remove both directions of every flagged query link, then recompute the strict maximum for **restoring the local choice**, per directed pair with A and B fixed. Check by both conflict matching and dynamic programming. Any remaining conflict would contradict full recovery on this subset.
 - For each distinct X view use the exact S19A join and its `Focal` annotation (1 wearer, 0 other, otherwise unknown), never the role number across tags. Count sub-2 ms views by flag value against all query views of that class. For links straddling 2 ms, count the flags on the low and high sides separately. Report by date and pooled. Short readings on both wearer and other views at similar rates would weaken the measurement explanation from [the sw061b audio audit](../../theories/current/audio-ipi.md). Only paired audio with independent source assignments could adjudicate these particular readings.
+
+**Leading alternative: the table can underestimate pulse spacing for other whales.** [@egbred’s audio audit (#748)](../../theories/current/audio-ipi.md) estimated errors in published S19A pulse intervals for 22.5% of non-wearer views versus 0% of wearer views on **sw061b**. Of 20 table errors in its large-disagreement census, 19 were too low. That tag is not one of our paired groups. The audit motivates a check here, not a transferable error rate.
+
+The ten flagged links accounted for **19 of 23 changes**. Each had just one short view, always attributed to a whale other than that tag’s wearer. The higher reading was attributed to the wearer in eight links and to another whale in two. Among all 186 distinct X views, **10/118** marked other and **0/68** marked wearer were short; none had an unknown flag. Six of the ten links came from 091. These labels are not independent localization, and a low value alone does not establish an error.
+
+| Group | Short / other views | Short / wearer views | Flagged links | Retained decisions | Raw changes retained |
+|---|---:|---:|---:|---:|---:|
+| 078 | 0/1 | 0/1 | 0 | 1 | 0 |
+| 090 | 2/76 | 0/32 | 2 | 95 | 4 |
+| 091 | 6/28 | 0/28 | 6 | 44 | 0 |
+| 119 | 2/13 | 0/7 | 2 | 15 | 0 |
+
+**Post hoc calibration.** On the 83 remaining links, 151/155 choices already agreed after the swap. Allowing a shift per direction raised that to 152; refitting a nondecreasing curve per direction with the answers known restored **155/155** strictly. Only **146/155** original choices matched the annotations. The full set’s 15 unavoidable losses therefore depend on including the flagged links, not necessarily on 15 incorrect readings. We selected the split after seeing errors and have no paired audio check of these calls. The planned rule still fails on S19A’s published readings.
+
+[Recount](check.txt): `check.py` verifies the joins, compares the two optimizers on the retained decisions (`DP post-hoc-retained local`: cases, best shift, best nondecreasing) and prints `post hoc` counts by group and pooled (`None`). The two directions can share a link even when the X medians tie; we use row IDs, not pulse order, to count it once.
 
 ## Different year: what the recorder alone can tell us
 

@@ -3667,7 +3667,7 @@ residual differences before and after onset and the 14 angle comparisons.
 
 ## Changing only the query recorder
 
-[T02 result](../theories/failed/voice-recorder.md) · [plan](voice-id/plan.md) · [inputs, scores and replay](voice-id/README.md). Two examples stay on the first recorder. Switching the third reading changed 23 of 174 choices. The [independent calculation](voice-id/check.txt) checks a post-score calibration limit, not animal identity.
+[T02 result](../theories/failed/voice-recorder.md) · [plan](voice-id/plan.md) · [inputs, scores and replay](voice-id/README.md). Two examples stay on the first recorder. Switching the third S19A reading changed 23 of 174 choices, 19 on ten [short-reading links](voice-id/README.md#replaying-the-review-23-december-post-hoc). The [independent calculation](voice-id/check.txt) checks a post-score calibration limit, not animal identity.
 
 ## Pulse lag in synchronized audio
 

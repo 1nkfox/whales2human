@@ -199,6 +199,27 @@ def pairs(tags):
     return links, strict, bad
 
 
+def query_views(rows, p, focal):
+    """Post hoc: count each query view once, then filter whole X links."""
+    links = {tuple(sorted(r.ids[2:])) for r in rows}
+    views = {i for link in links for i in link}
+    assert len(views) == 2 * len(links)
+    low = {i for i in views if p[i] < 2_000_000}
+    labels = {"0.0": "other", "1.0": "wearer"}
+    role = {i: labels.get(focal[i], "unknown") for i in views}
+    counts = []
+    for label in ("other", "wearer", "unknown"):
+        group = {i for i in views if role[i] == label}
+        counts.append((len(low & group), len(group)))
+    sides = Counter()
+    for i, j in links:
+        if (i in low) != (j in low):
+            a, b = (i, j) if i in low else (j, i)
+            sides[role[a], role[b]] += 1
+    kept = [r for r in rows if low.isdisjoint(r.ids[2:])]
+    return kept, counts, sides
+
+
 def first(root):
     c = runpy.run_path(str(HERE / "calibrate.py"))
     v = c["v"]
@@ -259,15 +280,23 @@ def first(root):
     )
     known = [r for r in rows if r.swap and r.truth != "O"]
     tags_by_id = {i: tag for tag, rs in tags.items() for i in rs}
-    for name, block in [
-        ("known", known),
-        ("correct", [r for r in known if r.local == r.truth]),
-        ("strict-clean", [r for r in known if {"strict", "clean4"} <= r.flags]),
+    with (root / "retag.csv").open(encoding="utf-8-sig", newline="") as f:
+        flags = {j: r["Focal"] for j, r in enumerate(csv.DictReader(f), 2)}
+    focal = {i: flags[joined[i]] for r in known for i in r.ids[2:]}
+    assert len({joined[i] for i in focal}) == len(focal)
+    retained, _, _ = query_views(known, p, focal)
+    assert retained == [r for r in known if min(r.v[2:]) >= 2_000_000]
+    both = ("local", "truth")
+    for name, block, goals in [
+        ("known", known, both),
+        ("correct", [r for r in known if r.local == r.truth], both),
+        ("strict-clean", [r for r in known if {"strict", "clean4"} <= r.flags], both),
+        ("post-hoc-retained", retained, ("local",)),
     ]:
         sub = defaultdict(list)
         for r in block:
             sub[tuple(tags_by_id[i] for i in r.ids[2:])].append(r)
-        for goal in ("local", "truth"):
+        for goal in goals:
             best = shift = 0
             for part in sub.values():
                 q = [
@@ -313,6 +342,22 @@ def first(root):
             "sub2 decisions/links",
             sum(min(r.v[2:]) < 2000000 for r in rs),
             len(low),
+        )
+        kept, counts, sides = query_views(rs, p, focal)
+        changed = [r for r in kept if r.local != r.swap]
+        print(
+            "post hoc",
+            g,
+            "sub2/total other wearer unknown",
+            *(f"{n}/{total}" for n, total in counts),
+            "| low:high",
+            *(f"{a}:{b}={n}" for (a, b), n in sorted(sides.items())),
+            "| kept decisions/links, raw changes/links, local label hits",
+            len(kept),
+            len(keys - low),
+            len(changed),
+            len(flips.keys() - low),
+            sum(r.local == r.truth for r in kept),
         )
     for i in (2214, 2076):
         (r,) = [z for z in known if z.ids[2] == i]
