@@ -15,11 +15,109 @@ from joint import choices, worst
 from evaluate import classification
 from stress import interval_sets
 from wavecheck import align
-from clock import marks, stream, raw_cue
+from clock import marks, stream, raw_cue, histories
+from budget import ordered, sweep, prices
+from omissions import extremes
+from calibration import shrink
+from independent import controls
+from continuous import envelope, S
+from scipy.special import expit
 from blind import slices
 
 
 class Controls(unittest.TestCase):
+    def test_current_start_never_contributes_to_own_history(self):
+        rows = [(U, U + U // 10), (4 * U, 4 * U + U // 10), (7 * U,)]
+
+        def history(k):
+            return histories(([x[0] for x in rows[:k]], rows[:k]), 7 * U)
+
+        self.assertEqual(history(2), history(3))
+        self.assertEqual(history(3)[11], 1)
+        self.assertTrue(history(3)[14])
+
+    def test_window_cost_and_edge(self):
+        x = [0, U - 1, U, 2 * U]
+        ix = ordered(["A"] * 4, x)
+        self.assertEqual(list(sweep(ix, np.ones(4), 3)), [2, 3, 4])
+        # A previously unmarked train can change two distinct winners at once.
+        p = np.array([0.5, 0.5, 0.5, 0.5])
+        z = np.array([1, 0, 1, 0])
+        f = np.array([0, 2])
+        w = prices(p, z, f, 0.5)
+        self.assertEqual(w.tolist(), [1.0, 0.25, 1.0, 0.25])
+        self.assertEqual(next(sweep(ordered(["A", "B", "A", "C"], [0] * 4), w, 1)), 2.0)
+
+    def test_changing_sample_size(self):
+        # Extremizing a sum need not extremize a per-tick score.
+        rows = [np.array([[10, 4, 0.9], [90, 4, 1.1]]), np.array([[1, 0, 0]])]
+        report = extremes(rows, 2)
+        self.assertAlmostEqual(report["min"], 1.1 / 91)
+        self.assertAlmostEqual(report["max"], 0.9 / 11)
+
+    def test_updates_inhibit_shrinking(self):
+        rows = [
+            np.array([[1, 1, 0, 0, 0.1, 0.4, 0, 0], [1, 1, 0, 0, -0.2, 0.1, 1, 0]]),
+            np.array([[1, 0, 0, 0, 0.1, 0.5, 0, 0]]),
+        ]
+        self.assertTrue(shrink(rows)["fails_all_positive_steps"])
+        self.assertEqual(shrink(rows)["witness"]["additions"], 1)
+        self.assertFalse(shrink([a[:1] for a in rows])["fails_all_positive_steps"])
+
+    def test_envelopes_contain_true_clocks(self):
+        # Includes a B straddling the exact target and A3 straddling its deadline.
+        # All uncertain B onsets are separated by more than the uncertainty.
+        rng = np.random.default_rng(5163)
+        lag = S // 50
+        t = 20 * S
+        probed = active = 0
+        for i in range(180):
+            a, b = rng.normal(0, 0.3, (2, 17))
+            a[-1] = 0
+            beta = np.array([a, b, b - a])
+            time = [1, 2, 7, 8][i % 4]
+            starts = [16 * S, 12 * S, 8 * S, 3 * S, 2 * S, S, S // 2, 0, -S // 5]
+            starts = [w for w in starts if w > time * S or w == time * S or w <= 0]
+            chosen = [
+                (1, (t - s, t - s + 3 * S // 10), int(rng.integers(2)) * lag)
+                for s in starts
+            ]
+            chosen += [
+                (0, (t - 4 * S // 5, t - S // 2, t - lag), lag),
+                (0, (t - lag, t + S // 5, t + S), lag),
+            ]
+            bounds = envelope(chosen, t, beta)
+            deriv = envelope(chosen, t, beta, True)
+            for _ in range(12):
+                raw = []
+                for role, pulses, h in chosen:
+                    offset = int(rng.integers(-4, 5)) * h // 4
+                    series = [F(z + offset, S) for z in pulses]
+                    raw.append((series[0], role, series))
+                features = controls(sorted(raw), F(20), F)
+                probed += 1
+                if features is None:
+                    self.assertEqual(bounds[0], 0)
+                    self.assertLessEqual(bounds[2], 0)
+                    self.assertGreaterEqual(bounds[3], 0)
+                    continue
+                active += 1
+                y = int(any(r == 1 and 20 <= u < F(101, 5) for u, r, _ in raw))
+                p, q = expit(beta[:2] @ features)
+                self.assertEqual(bounds[1], 1)
+                for val, interval in [
+                    ((p - y) ** 2 - (q - y) ** 2, bounds),
+                    (2 * (y - p) * (q - p), deriv),
+                ]:
+                    self.assertLessEqual(interval[2] - 1e-10, val)
+                    self.assertGreaterEqual(interval[3] + 1e-10, val)
+                self.assertGreaterEqual(bounds[4] + 1e-10, (p - y) ** 2 * features[-1])
+                self.assertGreaterEqual(
+                    bounds[5] + 1e-10, (p - y) ** 2 * features[-1] * y
+                )
+        self.assertEqual(probed, 2160)
+        self.assertTrue(0 < active < probed)
+
     def test_common_drive_with_no_trigger(self):
         # Conditional independence of A, B within each state. No effect of A.
         pa = [F(1, 10), F(7, 10)]

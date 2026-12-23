@@ -77,6 +77,19 @@ def verify(res):
 def safe_results(report):
     # Do not package actual times, offsets per mark, waveforms or individual choices.
     r = json.loads(json.dumps(report))
+    r["views"]["stereo"].pop("cases", None)
+    for v in r["trains"]["views"].values():
+        if "records" in v:
+            rows = v.pop("records")
+            v["candidates"] = [
+                {
+                    k: x
+                    for k, x in z.items()
+                    if k not in ("misses", "offset_ms", "unmasked")
+                }
+                for z in rows
+                if z.get("queue")
+            ]
     for e in r["dense"].values():
         e.pop("frames", None)
         e.pop("hidden_one_at_a_time", None)
@@ -137,10 +150,8 @@ def run(root, out, alt, lean):
             .decode()
             .strip()
         )
-        controls = step(
-            "self-check", [sys.executable, "-IB", HERE / "test_controls.py", "-v"]
-        )
-        (out / "controls.txt").write_bytes(re.sub(rb"in [0-9.]+s\n", b"\n", controls))
+        controls = step("self-check", [alt, "-IB", HERE / "test_controls.py", "-v"])
+        (out / "controls.txt").write_bytes(re.sub(rb" in [0-9.]+s\n", b"\n", controls))
         for name in (
             "evaluate",
             "stress",
@@ -156,8 +167,27 @@ def run(root, out, alt, lean):
             "pressure",
             "independent",
             "overlap",
+            "pool",
+            "omissions",
+            "continuous",
+            "budget",
+            "sharp",
+            "certificate",
+            "roles",
         ):
-            py = alt if name in ("independent", "overlap") else sys.executable
+            py = (
+                alt
+                if name
+                in (
+                    "independent",
+                    "overlap",
+                    "pool",
+                    "continuous",
+                    "certificate",
+                    "roles",
+                )
+                else sys.executable
+            )
             step(name, [py, "-IB", HERE / (name + ".py"), root, tmp])
         if lean:
             env.update(PATH=str(lean) + os.pathsep + env["PATH"], LEAN_PATH=str(tmp))
@@ -180,7 +210,7 @@ def run(root, out, alt, lean):
             ax = step("signatures", [lean / "lean", "-j1", "CheckArrival.lean"], tmp)
             assert (
                 ax.count(b"depends on axioms: [propext, Classical.choice, Quot.sound]")
-                == 15
+                == 21
             )
             assert b"sorryAx" not in ax
             (out / "axioms.txt").write_bytes(ax)
