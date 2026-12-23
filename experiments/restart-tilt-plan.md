@@ -107,3 +107,31 @@ descriptive symmetry check. Below ten matches on any primary date or if
 a sensitivity loses a whole date call the test inconclusive. Otherwise
 retire the prediction if any requirement fails. A pass motivates a frozen
 test on fresh synchronized encounters with independently localized sound.
+
+## Post hoc wear check, 2026-12-24
+
+The primary results are already known. An audit of the selected windows
+found six tag end margins below zero on 091a/b, the worst about −43.4 s,
+relative to [S1821W](../SOURCES.md#s1821w-wear-estimates). These are
+sensor checks, potentially two per decision. Preserve all original
+results. Record the count per tag, unique decisions and affected pairs.
+This check can weaken confidence in the primary sample. It cannot rescue
+the retired forecast.
+
+Before rematching, rerun the primary sample at the nominal offsets with
+the original four-delay screen. After the original sensor screens require
+the full interval from t − 40 through t + 4 on **both** tags to lie
+within the [wear estimates](behaviour-labels/deployments.csv), leaving
+30 s at either end as in [#1821](../theories/current/before-answer.md).
+The 40 s covers even the longest seven-mark history (38.5 s). Include
+equality. Use exact decision time in local seconds, t minus each tag's
+offset. On 091a subtract 11.23 s after local 6432 s as in the
+[sound comparison](behaviour-labels/sound.py). The existing ±80 s
+exclusion keeps the entire interval clear of that break. The table uses
+[sensor time](behaviour-labels/README.md). Its SHA-256 after normalizing
+CRLF to LF must match the S1821W ledger.
+
+Refit on the resulting matched pairs and report the same primary metrics,
+losses by date, and difference in eligible samples. Use the original
+unchanged baseline, correction and scoring rules. No other variants are
+planned for this diagnostic.
