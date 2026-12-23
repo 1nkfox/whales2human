@@ -343,7 +343,7 @@ def implants(recording, data):
 
         def rotate(channel):
             step = channel.copy()
-            tail = channel[i:i+21]
+            tail = channel[610:]
             step[610:] = (tail * np.cos(theta) + np.cross(axis, tail) * np.sin(theta)
                           + np.outer(tail @ axis, axis) * (1 - np.cos(theta)))
             return step
