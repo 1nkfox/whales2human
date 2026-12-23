@@ -53,12 +53,15 @@ and DSWP [S07](../SOURCES.md#s07-wham-clips) and Sharma et al.
 NumPy 2.3.5. All inputs are digest checked. The verifier independently
 recalculates shifted lags with full correlations. From repository root
 
-```sh
+```bash
+set -eo pipefail
+tmp=$(mktemp -d)
 e=experiments
-a=INPUT/id-sharedmarks-anchors.csv
+a="$tmp/anchors.csv"
+curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv" -o "$a"
 q=$e/id-nameref-decisions.csv
 p=$e/id-namedaypool-peaks.csv
-python -IB "$e/id_namechain.py" INPUT "$a" "$e/id-namefour-seconds.csv" "$q" "$p" "$e/id-namedaypool-decisions.csv" | cmp - "$e/id-namechain-results.txt"
-python -IB "$e/id_namechain_check.py" INPUT "$a" "$q" "$p"
+python3 -IB "$e/id_namechain.py" ../inputs "$a" "$e/id-namefour-seconds.csv" "$q" "$p" "$e/id-namedaypool-decisions.csv" | cmp - "$e/id-namechain-results.txt"
+python3 -IB "$e/id_namechain_check.py" ../inputs "$a" "$q" "$p"
 git diff --exit-code -- experiments/id-namechain-*.csv
 ```

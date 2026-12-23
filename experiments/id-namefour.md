@@ -32,7 +32,7 @@ then the linked replays in order.
 
 These checks test correspondence to existing annotations. They do
 not estimate identification accuracy on new animals. Acoustic
-measurements contributed to catalogue attribution, limiting the
+measurements [may inform catalogue labels](id-pooledlag.md), limiting the
 independence of the reference labels.
 
 ## Opportunity before the quota
