@@ -11,7 +11,7 @@ long panels
   sure codas of reader 1 268 also marked by reader 2 57 (sure 24)
   same window backward: sure forward 27 marked again 27 same count 21
 linked pairs of cuts 318 | marks 404 sure 292 | already listed in another cut 52 | links of codas that do not hold 0
-sure marks whose sound is also in another long cut 170 marked there too 101
+sure marks whose sound is also in another long cut 170 shown to the eye there too 110 and marked there 100
 decade {'cuts': 1422, 'moments': 987, 'moments_with_coda': 67, 'codas': 247, 'of_these_high': 24, 'unsure': 105, 'note_mentions': 144, 'both': 60, 'sound_only': 7}
 place {'cuts': 1422, 'moments': 987, 'moments_with_coda': 67, 'codas': 247, 'of_these_high': 24, 'unsure': 105, 'note_mentions': 144, 'both': 60, 'sound_only': 7}
 tape {'cuts': 1422, 'moments': 987, 'moments_with_coda': 67, 'codas': 247, 'of_these_high': 24, 'unsure': 105, 'note_mentions': 144, 'both': 60, 'sound_only': 7}
