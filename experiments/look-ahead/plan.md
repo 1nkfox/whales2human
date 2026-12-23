@@ -23,3 +23,5 @@ Frozen after a look at Dominica and before any other sea was opened with this qu
 **Rivals if it holds:** the tilt of the nose. A whale that points down listens farther, and it goes on to go down. The speed now and before takes most of that out, but a nose that has just turned down has not yet moved the body. On the tags of Dominica with posture this can be told apart, and it is looked at next.
 
 **Power** is reported before the score. **Check:** a second program that compares, within a dive, moments of like depth and speed.
+
+**Power, before the score:** 35 tags outside Dominica have enough rows, 7,811 in all (Azores 20, Gulf of Mexico 7, Norway 3, Mediterranean 2, Kaikoura 1, not named 2). A slope of 0.02 would be found in 69% of made-up sets, 0.04 always, with 1% false alarms.
