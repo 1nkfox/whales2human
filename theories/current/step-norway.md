@@ -1,6 +1,6 @@
 # T-2002 · Male sperm whales off Norway also turn more slowly when their clicks are further apart
 
-**The prediction held in another sea and on the other sex, and its direction was known there.** Off Dominica a searching sperm whale turns its nose more slowly when it clicks less often, so that the step from click to click stays about even ([T-1894](scan-step.md)). That rested on females and young of one island. We foretold the tie for males off Norway from a table of click trains that had not been used for it here. **After the score we read [Fais and colleagues (2015)](https://research-repository.st-andrews.ac.uk/bitstream/10023/8168/1/Fais_et_al_BES_final.pdf) in full: they had shown the same direction in 2015** in eight other males off Norway, for the moments after a chase. So this is a confirmation with other whales, and it adds the size of the tie and the search away from chases. With gaps 10% longer they turn 8% less: slope **−0.86** (95% from −1.39 to −0.63), on **7 of 7 tags**, one-sided p = .0005. At the bottom of the dive with the body level it is −1.09, and −1 is an even step. **They do not turn faster when they swim faster either,** so it is not a gaze on one thing at rest.
+**The prediction held in another sea and on the other sex, and its direction was known there.** Off Dominica a searching sperm whale turns its nose more slowly when it clicks less often, so that the step from click to click stays about even ([T-1894](scan-step.md)). That rested on females and young of one island. We foretold the tie for males off Norway from a table of click trains that had not been used for it here. **After the score we read [Fais and colleagues (2015)](https://research-repository.st-andrews.ac.uk/bitstream/10023/8168/1/Fais_et_al_BES_final.pdf) in full: they had shown the same direction in 2015** in eight other males off Norway, for the moments after a chase. So this is a confirmation with other whales, and it adds the size of the tie and the search away from chases. With gaps 10% longer the turn, counted with 3 degrees added, is 8% less: slope **−0.86** (95% from −1.39 to −0.63), on **7 of 7 tags**, one-sided p = .0005. At the bottom of the dive with the body level it is −1.09, and −1 is an even step. **They do not turn faster when they swim faster either,** so the simple picture of a gaze on one thing at rest, always under the same angle, does not fit.
 
 2026-12-23 · planned prediction held, direction known since 2015, three tags left out after the score · @boris-timofeenko · [#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002) · [Plan](../../experiments/step-norway/plan.md) in [ee9159d](https://github.com/boris-timofeenko/whales2human/commit/ee9159de823a394f75b8c3659f649e88a28756a8), [second plan](../../experiments/step-norway/plan-2.md) in [7c9c043](https://github.com/boris-timofeenko/whales2human/commit/7c9c043dedb10520ce458769174fd8f38fa8352b), each before its score · [Output](../../experiments/step-norway/results/)
 
@@ -11,7 +11,7 @@
 
 ## Three tags left out after the score
 
-**The score as frozen had 10 tags and gave −0.59 (−0.98 to −0.28), 9 of 10 below zero, p = .0005.** Three of the ten had slopes of exactly 0.00, −0.05 and 0.00, in every variant. Living whales do not do that. In the table their heading stands still in 95% of the steps from one train to the next. It changes only now and then, as a line drawn between two fixes of the position does. So it is the course over ground and not the nose of the whale, and it cannot show the tie. In the seven tags of 2017 that stay, the heading stands still in 1 to 4% of the steps.
+**The score as frozen had 10 tags and gave −0.59 (−0.98 to −0.28), 9 of 10 below zero, p = .0005.** Three of the ten had slopes of exactly 0.00, −0.05 and 0.00, in every variant. Living whales do not do that. In the table their heading stands still in 95% of the steps from one train to the next. It changes only now and then, as a line drawn between two fixes of the position does. So it is the course over ground and not the nose of the whale, and it cannot show the tie. **For the tags of 2016 the authors say so themselves:** the magnetometer failed in that trial, and the orientation was made by straight lines between fixes of the position ([accepted manuscript](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf), methods, pointed out by @siriusfreak). For sw17_184a we infer it from the same pattern. With only the tags of 2016 out the slope is −0.77 (−1.20 to −0.46) on 8 tags. In the seven tags of 2017 that stay, the heading stands still in 1 to 4% of the steps.
 
 The rule is to leave out a tag if more than half of its steps show no turn at all. It takes out all tags of 2016 and sw17_184a. It looks at the heading alone and not at the clicks. But we saw the need for it in the result, so both versions are given, and the old outputs are kept in `results/all`. `--all` runs them again.
 
@@ -42,7 +42,7 @@ Depth, pitch, time in the record, the time between the two headings and chases n
 | Below 400 m, above 400 m | −0.99, −0.75 | both below zero | 5 of 5, 4 of 5 |
 | **No chase right before or after** | **−0.56** | −0.84 to −0.04 | 4 of 5 |
 
-**Prey may make a part of it.** Far from chases the slope is smaller, on 608 trains of 5 tags, and one-sided p is .065. A whale near prey clicks fast and turns much. Chases next to the train are taken out of the vote as well, and there the tie stays whole. Off Dominica prey could not be tested.
+**Prey may make a part of it.** Far from chases the slope is smaller, on 608 trains of 5 tags, and one-sided p is .065, so by itself it would not pass. Away from chases the evidence is much weaker. A whale near prey clicks fast and turns much. Chases next to the train are taken out of the vote as well, and there the tie stays whole. Off Dominica prey could not be tested.
 
 ## Not a gaze on a thing at rest
 
@@ -73,7 +73,7 @@ Measured in the same coarse way at the bottom of dives (`size.py`, after the sco
 
 ## Limits
 
-- 7 whales on 5 dates. Two pairs swam on the same day.
+- 7 whales on 5 dates. Two pairs swam on the same day, so these are not seven independent trials.
 - The table was used here for other questions, and gives trains as its authors cut them.
 - `BP` marks the time before the exposures of the experiment. The whales wore a tag and a ship was near.
 
