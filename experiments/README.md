@@ -8,6 +8,8 @@ See the [brief reply replay](../theories/current/backchannel.md#coverage-and-rep
 See the [opening memory replay](../theories/failed/address-memory.md#coverage-and-replay) for S01 two-candidate forecasts.
 
 See the [interleaved pair replay](../theories/current/interleaved.md#coverage-and-replay) for S01 quartet forecasts.
+
+See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-replay) for S01 timing after a four-role cycle.
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·

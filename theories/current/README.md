@@ -123,6 +123,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Shorter-wait calibration](wait-count-power.md) | No sample size recommended: 4/24 null scenarios exceeded the stop. Calibrate the complete test on simulated encounters with shared conditions and missing follow-up. |
 | [T02 · Brief replies](backchannel.md) | Verify short endings on paired tags and compare within prior rhythms. |
 | [T02 · Interleaved pairs](interleaved.md) | Distinguish shared order from two conversations after a skipped turn. |
+| [T02 · Skipped turns](skipped-turn.md) | Test all returns on four localized tracks regardless of order. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
 | [W03 · First short gap](w03-short-gap.md) | The earlier fourth mark precedes the later fourth mark in all three selected switches, with source and path uncertainty. Seek separately localized and independently marked clicks. |
