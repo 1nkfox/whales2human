@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-23 | @SeiOkami · [#2012](https://github.com/DenisSergeevitch/whales2human/pull/2012) | [T-1765 · Within-hour Gulf coda clustering](experiments/gulf-coda-bursts-plan.md) | Reuse the four derived S6 tables and 40 selected hours of BOEM, Cornell and WHOI via NOAA [SRHGOM](#srhgom-gulf-rockhopper-recordings), as previously used in [#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765). Input SHA-256s and the accepted-vote join are in the plan and checker. Publish only aggregate results; no source rows or audio. |
 | 2026-12-23 | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) | [T-1850 The side of rolling killer whales](theories/current/orca-side.md) | Depth, body angles and raw axes of 25 killer whale tags of Tennessen, Holt, Wright and colleagues, [S1850K](#s1850k-killer-whale-tags). New source. No source rows published. |
 | 2026-12-23 | @Serouce · [#184](https://github.com/DenisSergeevitch/whales2human/pull/184) | [T-184](discoveries/closing-ceiling.md) | Reuse [S02](#s02-pacific-codas) Pacific v2 intervals, [S01](#s01-dominica-dialogues) dialogue development dates and [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md). Split each launch matched advantage by final length and by trigger click, and score a ≥12-click restricted pool with the unchanged W01 rule and launch matching. SHA-256 checked; no new data, no source rows republished. |
 | 2026-12-23 | @Serouce · [PR #239](https://github.com/DenisSergeevitch/whales2human/pull/239) | [T-239](discoveries/t01-deeper-endpoint.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles and starts with [S06](#s06-depth-and-posture) v2 pressure on the seven F05 primary tags. Reuse F05 processing unchanged and score a 30 m crossing within 60 s. SHA-256 checked; no new data, no sensor traces redistributed. |
@@ -7939,6 +7940,11 @@ rights for reports and third-party annotations unclear. No source material inclu
   [gulf-codas.csv and gulf-codas-second.csv](https://github.com/ponikarovskii/whales2human/tree/14a75d40973ad43a96814f4998e194ea820411a2/experiments).
   Machine detection and vote cards, encounter 13. Reuse 12 marked rhythms
   as templates on the same day. Group both receivers and all channels together.
+- @SeiOkami (2026), [#2012](https://github.com/DenisSergeevitch/whales2human/pull/2012),
+  reuses the derived `gulf-codas.csv`, `gulf-codas-second.csv`,
+  `gulf-codas-hours.csv` and `gulf-codas-sources.csv` tables for an accepted-
+  coda timing check across the same selected 40 S6 hours. No source rows or
+  audio are republished; grouping follows the #1765 encounter manifest.
 
 [Exact paths and commands](experiments/gulf-receiver/) · SHA-256 for audio,
 tables and JSON in [audit.py](experiments/gulf-receiver/audit.py), both reports
