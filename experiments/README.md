@@ -31709,6 +31709,47 @@ The two May dates are shown separately with no interval. Miss
 locators give REC and rows starting at one including headers.
 Expect 16 failures and 32 successful checks including disjoint runs.
 
+## Coda 1578
+
+[Does B spin more than it turns?](../theories/failed/coda-1578.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/dcd67aa4ea6a1d07d2a1df26d225926fefd720cf/experiments/axial-motion-plan.md)
+
+Use Python 3.12+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1578.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1578_check.py experiments/coda_1578.py experiments "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep -v '^flow ' "$D/main.log" | diff -u "$D/check.log" -
+grep -E '^(input|flow|direction|day|mean) ' "$D/main.log"
+```
+
+Expect an empty diff over 29,742 case lines and date summaries. The check reuses [T-1219](coda_1219.py) input loading and the main fold assembly and printing. It uses an independent scan, [alternate binning and copy checks](coda_1219_check.py), explicit rotation matrices, skew and trace for rotation vectors, tree neighbors and integer loss numerators.
+
+* The four setting values are second-tag shift in seconds, step in samples, pitch multiplier and maximum prior absolute pitch in degrees (zero disables that limit).
+* Flow lists B, grid size, successive counts after recency, regularity, copy check, motion history and axial restriction. Then missing follow-up and retained counts, each split into triggers and others.
+* Case gives B, q, trigger, sign of five-step depth change, switch, previous and next flags, shared and B votes out of 26 and updated, shared and B losses. Use updated losses on each flag's own cases. Direction lists B, triggers and switches on them.
+* Day lists date, windows, triggers, switches on triggers and others, trigger overlap with previous flags, three trigger losses and both rotated gains. Mean averages dates equally. Expect .20072320 vs .19820337 shared and .19557095 B alone.
+
+Added after scoring, run the [sensor audit](axial_audit.py) with the same inputs.
+
+```sh
+python3 -IB experiments/axial_audit.py "$CLICKS" "$ROLES" "$MOTION" > "$D/audit.log"
+grep -E '^(geometry|screen|mean) ' "$D/audit.log"
+```
+
+Geometry gives valid and omitted samples, then median angles to vertical in degrees with negative and positive pitch in Ry. Each screen sets the last allowed decision in seconds on 19 March and removes B = 119b throughout. Flow is before screening. Compare case, direction, day and mean lines after each screen with their repeat after `alternate`. Expect 4,745 rows at 17,580 and 4,743 at 17,575. Both give 264 switches on 1,204 triggers. Updated Brier .20568431 and .20567742 respectively.
+
+List the 1,166 nominal triggers without a switch using
+
+```sh
+awk '$1=="case" && $2==0 && $3==1 && $4==-1 && $5==0 && $8==1 && $10==0' "$D/main.log"
+```
+
 ## Excluding wearers and units
 
 [T-1004 plan](role-holdout-plan.md) · [Results](../theories/current/role-holdout.md)

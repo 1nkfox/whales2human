@@ -2077,6 +2077,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#811](https://github.com/DenisSergeevitch/whales2human/pull/811). No discovery changed. [T-811](theories/current/coda-811.md) The observed gain persists within rows but using A failed to beat B alone in both windows. Both windows reuse one day.
 
+2026-12-22 · @weals-theater · [#1578](https://github.com/DenisSergeevitch/whales2human/pull/1578). No discovery changed. [T-1578](theories/failed/coda-1578.md) Three lengthening intervals failed to improve the axial motion forecast over shared history on two dates. The 23 December compass and clock exclusions retain the failure. Source and reception remain unresolved.
+
 2026-12-22 · @weals-theater · [#813](https://github.com/DenisSergeevitch/whales2human/pull/813). No discovery changed. [T-813](theories/failed/coda-813.md) Failed descriptive thresholds in previously studied excerpts do not support a discovery change.
 
 2026-12-22 · @weals-theater · [#815](https://github.com/DenisSergeevitch/whales2human/pull/815). No discovery changed. [T-815](theories/current/coda-815.md) These are catalogue associations. Editing and classification can account for them, and recording order needs independent verification.
