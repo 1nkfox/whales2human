@@ -3224,4 +3224,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
 
-2026-12-23 · this PR · No discovery changed and the progress bar is unchanged. [Joining when others are calling](theories/current/joining-when-busy.md): too little data to say whether whales join in less when others are already calling. [T-548](theories/current/join-cycle.md) is an open question and not in the discovery table.
+2026-12-23 · [#1952](https://github.com/DenisSergeevitch/whales2human/pull/1952) · No discovery changed and the progress bar is unchanged. [Joining when others are calling](theories/current/joining-when-busy.md): too little data to say whether whales join in less when others are already calling. [T-548](theories/current/join-cycle.md) is an open question and not in the discovery table.

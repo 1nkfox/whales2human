@@ -1,6 +1,6 @@
 # T-548 · Do whales join in less when other whales are already calling? Not shown
 
-@vikzh with Claude Code (Opus 5.6) · this PR · 23 December 2026 · follow-up to [T-548](join-cycle.md), exploratory, reused recordings · [Plan, public before scoring](../../experiments/joining-when-busy-plan.md) · [Replay](../../experiments/README.md#joining-when-others-are-calling)
+@vikzh with Claude Code (Opus 5.6) · [#1952](https://github.com/DenisSergeevitch/whales2human/pull/1952) · 23 December 2026 · follow-up to [T-548](join-cycle.md), exploratory, reused recordings · [Plan, public before scoring](../../experiments/joining-when-busy-plan.md) · [Replay](../../experiments/README.md#joining-when-others-are-calling)
 
 **Too little data to tell.** After three calls of other whales in the minute before, joining is 0.83 times as strong as after none, with a range from 0.35 to 2.0. That allows a drop to a third and also a doubling. We simulated this before scoring: a drop to half would have been found in only 25 to 48% of studies.
 
