@@ -3833,6 +3833,10 @@ sorted distances and linear programming for the hindsight bounds.
 It checks every forecast, reports the two young savings −0.664384°
 and −1.069429°, and prints `young rotation tail 13 / 20`.
 
+## T02 · Which ending sounds closer?
+
+[Plan](audible-returns/plan.md) · [Replay and results](../theories/failed/audible-returns.md#replay). Expect 32/66 and 29/52 vs recency 30 and 24. Two alternative segmentations, level and role controls, separate reconstruction.
+
 ## Vertical gap
 
 [T-49 evidence](../theories/current/convergence.md) · [plan](convergence-plan.md) ·
@@ -4170,6 +4174,10 @@ by ten and round down to 44287. In `sw16_103aprh10.mat`, sum the ten
 vectors `(cos(p) cos(h), cos(p) sin(h), sin(p))` ending at that sample
 and again at 44337, with `p` = pitch and `h` = heading in radians
 (`pitch` and `head` fields). The angle between sums is 9.7751°.
+
+## T02 · Which role supplies the ending?
+
+[Plan](intervening-call/plan.md) · [Replay and results](../theories/current/intervening-call.md#replay). Expect 73/46 and 25/19 conflicts by order. Exact rescue counts 10 and 7 vs 9.04 and 5.75. Separate implementation checks all role counts.
 
 ## Pitch delay
 
@@ -43089,6 +43097,23 @@ row gives tag, REC, the four S01 or S19A row numbers (header is row
 one), local role, I1–I3 in seconds, the cue and the outcome (1 if
 another role started within 10 s). No manual choices.
 
+## Claims and multiplicity
+
+[W01 and W04 recounted, and the tests counted](claims-multiplicity/README.md). Needs Python 3.12 with `numpy`, `scipy` and `xlrd`, and a folder `$D` with the launch inputs of S01 to S05. The first three commands read source data and take about four minutes in all. The rest read only this repository.
+
+```sh
+P=experiments/claims-multiplicity
+.venv/bin/python -I $P/w01.py "$D"
+.venv/bin/python -I $P/w04.py "$D"
+.venv/bin/python -I $P/check.py "$D"
+git worktree add /tmp/log-base 15e5f526d
+.venv/bin/python -I $P/extract.py /tmp/log-base /tmp/log-rows.csv
+.venv/bin/python -I $P/multiplicity.py /tmp/log-base /tmp/log-rows.csv
+.venv/bin/python -I $P/reuse.py /tmp/log-base /tmp/log-rows.csv show
+```
+
+Expect W01 154/162 and 268/285, W04 47/98 vs 12.00, and an estimate of 104 held rows (87 to 156), or 145 (99 to 242) from the blind labels only. The hand labels use row numbers of the log at `15e5f526d`, so the last three read that version.
+
 ## T-1783 Two kinds
 
 [Result](../theories/current/two-kinds.md) · [First plan](two-kinds-plan.md) · [Follow-up plan](two-kinds-follow-plan.md) · [Expected output](two-kinds-output.txt)
@@ -43254,6 +43279,25 @@ The coarse check gives +4, −26 and −34 ms.
 
 - Plan (`0484b25b4`): [plan.md](weber-all-clans/plan.md) · Score: [score.py](weber-all-clans/score.py) · Independent check: [check.py](weber-all-clans/check.py) · Report: [weber-all-clans.md](../theories/failed/weber-all-clans.md)
 - Run: `python3 -I experiments/weber-all-clans/score.py "$D/S02/pacific_coda_data.csv"` and `python3 -I experiments/weber-all-clans/check.py "$D/S02/pacific_coda_data.csv"`
+
+## ADEON single-hydrophone click attribution timescale decay
+
+[Report](../theories/current/adeon-timescale-decay.md) · [Method specification](adeon-timescale-decay-plan.md) · [Primary scorer](adeon_timescale_decay.py) · [Independent companion verifier](adeon_timescale_decay_check.py) · [Primary output](adeon-timescale-decay.json) · [Checker output](adeon-timescale-decay-check.json) · [Checksums](adeon-listener.sha256).
+
+Reuses the exact `26` pinned external [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) deep-lander evaluation FLACs (`734.86 MB`, `13 BLE + 13 SAV`) from [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) and [T-1435](#adeon-single-hydrophone-click-attribution) (`0` new downloads, `0` new dates opened), kept outside the checkout under `$D` and SHA-256 verified internally before decoding. Tested offline with Python 3.12, NumPy, SciPy, SoundFile, and system `flac` CLI (`uv run --offline --with numpy --with scipy --with soundfile`; zero `sklearn`). About 3 min for the primary run and 7 min for the companion verifier + `checker1060` cross-tracker + post-hoc sensitivities.
+
+```sh
+python3 -I experiments/adeon_timescale_decay.py --selftest
+python3 -I experiments/adeon_timescale_decay.py \
+  --adeon-dir "$D" --sha256 experiments/adeon-listener.sha256 \
+  --out-json experiments/adeon-timescale-decay.json
+python3 -I experiments/adeon_timescale_decay_check.py \
+  --adeon-dir "$D" --sha256 experiments/adeon-listener.sha256 \
+  --primary-json experiments/adeon-timescale-decay.json \
+  --out-json experiments/adeon-timescale-decay-check.json
+```
+
+Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_auc = 0.000031`, `dt_sanity_auc = 0.4995 / 0.500001`): `M_AMP` `0.7987 → 0.6590` (`+0.1397`), `M_SPEC_16K` `0.8204 → 0.6248` (`+0.1955`), `M_ACOUST_16K` `0.8605 → 0.6882` (`+0.1723`); companion verifier `648` strict `M_AMP`/`M_SPEC`/`dt`/count/verdict checks (`1.98e-7` agg / `7.50e-7` per-date) + `16` `IPI`-mean checks (`5.13e-3` `< 1e-2` tol) + `238` `IPI` secondary diagnostics (`0.1367` lev / `0.1087` per-date on `2020-04-12 SHORT` cepstrum), `checker1060` cross-tracker `15/15` (`p = 0.000061`: `M_AMP +0.1422`, `M_SPEC_16K +0.1732`, `M_ACOUST_16K +0.1651`), strict both-endpoints overlap (`0 / 47,727` `SHORT` & `0 / 56,062` `LONG` outside-span neg pairs: `14/15` `M_AMP`, `15/15` `M_SPEC`), track-pair composition balancing (`15/16` `M_AMP`, `16/16` `M_SPEC`), and deployment-cluster sign-flip (`4/4` deployments, equal-deployment drops `+0.1368 / +0.1987 / +0.1687`, `p_deploy = 0.125`).
 ## T-1377 · Raw final-gap scaling within Pacific coda types
 
 [Plan](raw-final-gap-within-type/plan.md) · [Results](../theories/failed/raw-final-gap-within-type.md) · [#1377](https://github.com/DenisSergeevitch/whales2human/pull/1377). Standard library only (Python 3.11+). Keep [S02](../SOURCES.md#s02-pacific-codas) outside the checkout.
