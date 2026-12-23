@@ -9,6 +9,12 @@ to catalogue duration plus one second, within one sample. All seven
 the proposed timing. It provides little evidence for choosing among
 multiple catalogue rows or for a biological identity.
 
+The [duration-free audit](id-fouranchor.md) found 2–47 competing
+four-hit rows per provisional 5722 crop. All seven files matched
+by length alone. None supports independent enrolment of a caller.
+When the proposed rows were removed across all crops, the combined
+rule admitted two alternatives versus eleven for length alone.
+
 ## Support
 
 The screen tested 362 mono S07 crops against 8,705 valid S01 rows
@@ -70,10 +76,11 @@ verification. No classifier was trained.
 
 ## Replay
 
-From the checkout at base 4ba6d7d26 with the [S01 and S07 releases](../SOURCES.md)
+From this PR checkout with the [S01 and S07 releases](../SOURCES.md)
 under D, using Python 3.11, NumPy 2.3.5 and SciPy 1.17.1, run
 
-```sh
+```bash
+set -eo pipefail
 python -IB experiments/id_fourjoin.py D | cmp - experiments/id-fourjoin-blind.txt
 python -IB experiments/id_fourjoin_check.py D | cmp - experiments/id-fourjoin-results.txt
 git diff --exit-code -- 'experiments/id-fourjoin-*.csv'

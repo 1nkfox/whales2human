@@ -59,14 +59,14 @@ It cannot verify an individual. No acoustic classifier was trained.
 
 ## Replay
 
-Use base 4ba6d7d26 and the sibling [fourjoin](../../research-id-fourjoin/experiments/id-fourjoin.md)
-at 1959820ebf1e9b52116eb1b65544e960b5a20142, with identical S01
-and S07 inputs D and Python environment. The large intermediate
-score file is regenerated locally. Its digest was committed before
-opening the locators for this comparison.
+Use the [fourjoin](id-fourjoin.md) instructions in this checkout
+with the same S01 and S07 inputs D and Python environment. The large
+intermediate score file is regenerated locally. Its digest was committed
+at e58a5d77a before opening the locators for this comparison.
 
-```sh
-F=../research-id-fourjoin/experiments
+```bash
+set -eo pipefail
+F=experiments
 python -IB experiments/id_fouranchor.py D "$F"
 shasum -c experiments/id-fouranchor-scores.sha256
 python -IB experiments/id_fouranchor_check.py D "$F" | cmp - experiments/id-fouranchor-results.txt
