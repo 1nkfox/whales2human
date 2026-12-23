@@ -2,6 +2,10 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T02 · Two stereo click trains
+
+[Replay and results](../theories/current/stereo-spacing.md#replay) · [Plan](stereo-spacing/plan.md) · [Decisions](stereo-spacing/output.txt). Use the [S2094P](../SOURCES.md#s2094p-pamguard-stereo-examples) ZIP and NumPy. Expect 40 development and eight later returns, 60.898 → 61.879 ms later.
+
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 

@@ -1,5 +1,4 @@
 """T02. Pass PAMGuard v1 ZIP or the exact SpermSurvey.wav."""
-import csv
 import hashlib
 import io
 import sys

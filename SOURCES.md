@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-23 | @alexalexalex333000-ctrl · [#2094](https://github.com/DenisSergeevitch/whales2human/pull/2094) | T02 · [Two stereo click trains](theories/current/stereo-spacing.md) | New [S2094P](#s2094p-pamguard-stereo-examples). Verify PAMGuard v1 archive, screen three WAVs, derive stereo delays, compare next detection times and audit missing returns. |
 | 2026-12-23 | @loglapa · [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896) | T-1896 · [Delaware braking](theories/failed/delaware-braking.md) | Reuse Tiago A. Marques and R/V Delaware DTAG field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales) f35af43 clall.txt, hash checked, local analysis only. Compare gap spreads and depth changes on sw03_197a/b and sw03_206a/c. Rechecked Palka and Johnson (eds.) [S300C](#s300c-which-tags-overlapped) report hash, Table 2 and §4.1 for clocks, attachment and sensor specifications. Stress Ward start discrepancy and consult [S300D](#s300d-atlantic-archives-and-azores-tags) for coverage. [Archive checks](experiments/delaware-braking/archives.md) include the NEFSC index, [DataCite](#s1230d-dataset-search) and Engelhaupt et al. [S300E](#s300e-virginia-pair) via the [VACAPES catalogue](https://doi.org/10.82144/a2e917eb). Public metadata only. |
 | 2026-12-23 | @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) | [T-1894 An even step from click to click](theories/current/scan-step.md) | Click times of [S429C](#s429c-click-times-of-tagged-sperm-whales) and posture of the same 23 tags in [S06](#s06-depth-and-posture). No new source and no source rows published. |
 | 2026-12-23 | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) | [T-1850 The side of rolling killer whales](theories/current/orca-side.md) | Depth, body angles and raw axes of 25 killer whale tags of Tennessen, Holt, Wright and colleagues, [S1850K](#s1850k-killer-whale-tags). New source. No source rows published. |
@@ -8161,3 +8162,17 @@ Abstracts read, results cited, no data used.
 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
 - [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes of all 25 files, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-side/inputs.sha256) and [inputs.md5](experiments/orca-side/inputs.md5).
+
+## S2094P PAMGuard stereo examples
+
+**PAMGuard** (creator listed as “PAMGuad, PAMGuard”), [PAMGuard Tutorial dataset (for review)](https://doi.org/10.5281/zenodo.15878143), Zenodo v1, 14 July 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per [v1 metadata](https://zenodo.org/api/records/15878143), accessed 23 December 2026. Pin this release by ID. Individual field recordists, dates, source labels and separate recording terms unknown. Credit PAMGuard for curation and the survey crews for collection. The [tutorial](https://zenodo.org/records/15878143/files/PAMGUARDTrainingTutorial2024.pdf), pp. 14 and 32, describes a survey vessel off Australia and a separate example with gated seismic noise. PDF SHA-256 `631acebadb0ca03d0f8aeed485305f72b904a5733d5301a1d4aec505c6f42ff8`. [Earlier guide](https://gisserver.intertek.com/JIP/DMS/ProjectReports/Cat4/PAMGuard/JIP-Proj4.2.1_PamGuard%20finalreport_2008.pdf#page=61) identifies the Gulf example by name.
+
+[webTutorialDataset.zip](https://zenodo.org/records/15878143/files/webTutorialDataset.zip), MD5 `2e91ae407a9bab5baef64b3719ce97db` matched Zenodo. Under webTutorialDataset/ all three WAVs have two channels, 48 kHz, 16-bit PCM. SHA-256 of uncompressed members below. No waveforms redistributed.
+
+| Member | SHA-256 | Use for [#2094](https://github.com/DenisSergeevitch/whales2human/pull/2094) |
+| --- | --- | --- |
+| SpermSurvey.wav | `3b10094ad7d7c6a5a2656f8bf2f04026882e8e147b92892e1994880b814286e5` | Develop on 0–150 s and check 150–358 s, one group. Delay bands, intervals and next detection errors. |
+| spermWhalesPlusSeismic.wav | `8a8f0579b04bdfea1e5707b34030e262283adc90444eeeb90d2ef6baa24c0f3e` | Additional 0–291 s screen for duplicate audio and qualifying histories. No forecasts. |
+| GomSpermWhales.wav | `8bd5807e2ed73b88e1a254bdc753b0ad84ae8d2bcacfb0e91253979afe405b8d` | 179 s preliminary delay inspection only. No clear pair selected. No outcome analysis. |
+
+Keep both channels, all excerpts and possible copies together. Unknown dates and original recording IDs prevent an independence claim. All derived detections and [timing comparisons](theories/current/stereo-spacing.md) are ours.

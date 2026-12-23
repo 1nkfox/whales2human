@@ -45,7 +45,8 @@ def audit(rows, data):
     loss, shifts, counts = [], [], Counter()
     spans, separations, agree = [], [], []
     print("B frame P follow target gain (ms) / both frequencies agree on six")
-    for band, t, _, age, a0, a, b0, b, y in rows:
+    for row in rows:
+        band, t, _, age, a0, a, b0, b, y = row
         cue = max(-F(1, 50), min(F(1, 50), F(a-a0, 10*a0)))
         pred = b + max(-960, min(960, F(b-b0, 4)))
         following = pred + b*cue
@@ -65,7 +66,7 @@ def audit(rows, data):
             print(band, t, "missing", ok)
             continue
         peers = [r for r in rows if r[0] == band and r[-1]]
-        prev = peers[(peers.index((band, t, _, age, a0, a, b0, b, y))-len(peers)//2) % len(peers)]
+        prev = peers[(peers.index(row)-len(peers)//2) % len(peers)]
         displaced = min(F(1, 50), max(-F(1, 50), F(prev[5]-prev[4], 10*prev[4])))
         preds = [b, pred, following, pred-b*cue, pred+b*displaced]
         errors = [F(abs(y-v), 48) for v in preds]
