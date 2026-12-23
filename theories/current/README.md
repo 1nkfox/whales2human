@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-1850 · The side of rolling killer whales](orca-side.md) | Killer whales show no common side, but each tag seems to keep its own. Fails as a trait of the whale if two tags of one whale differ as much as tags of two whales. |
+| [T-1850 · The side of rolling killer whales](orca-side.md) | No common side shown, vote undecided. Southern Residents seem to roll by the left and Northern by the right, seen after the score. Fails if more Southern Residents do not go by the left. |
 | [T-1793 · Hunting click gaps and the phase of the stroke](click-stroke.md) | A whale tagged with floor echoes in the sound: the tie stays in midwater, or the gap does not follow the echo within a stroke. Then aim is not the cause. |
 | [T-1829 · The beat of resting whales after they turn head up](heart-turn.md) | In two resting whales the beat is 9% faster after the turn from head down to head up (11 of 12 turns), and sinks in whales that never turn. Fails if in fewer than 8 of 10 new whales the change at the true turn is above that at false turns before it (pieces of 60 s). |
 | [T-1838 · Hunting whales roll over by the left side](left-roll.md) | Hunting whales go onto their back by the left side in 62% of 1,769 rolls, 16 of 18 whales. Fails if in another sea fewer than 8 of 10 whales prefer the left. |

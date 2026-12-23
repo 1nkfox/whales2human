@@ -1,6 +1,6 @@
-# T-1850 · Killer whales have no common side, but each tag seems to keep one of its own
+# T-1850 · Do killer whales roll over by one side? No common side shown, vote undecided
 
-**Sperm whales roll onto their back by the left side ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). Killer whales as a kind show no side:** 46% of the rolls go by the left (95% from 36 to 57%, 16 tags, 298 rolls, p = .52). By the frozen plan that is undecided. **But the tags differ far more than chance allows,** from 12 to 90% by the left (p = .005), and one half of a tag's dives foretells the other (r = .72). It looks as if some killer whales are left-sided and some right-sided, as people are. That part was named in the plan without a vote, so it is exploratory.
+**Sperm whales roll onto their back by the left side ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). For killer whales as a kind no common side is shown, and the vote is undecided:** 46% of the rolls go by the left (95% from 36 to 57%, 16 tags, 298 rolls, p = .52). **The tags differ more than chance allows** (p = .005), **and a good part of that may be the population.** The four tags on Southern Residents go left in 71%, the twelve on Northern Residents in 38% (exact p = .009). This split was seen after the score, thanks to a remark by @DenisSergeevitch, and rests on four tags. It is a lead and no finding.
 
 ![Share of rolls by the left side for each tag](../../experiments/orca-side/results/side.png)
 
@@ -22,6 +22,7 @@ A roll over goes from upright (within 45 degrees) to upside down (beyond 135), a
 | Beyond 90 degrees, 19 tags, 522 rolls | 44% | 7 | .23 |
 | Deeper than 20 m, 12 tags | 44% | 5 | .31 |
 | Second program, 15 tags, 298 rolls | 49% | 7 | .84 |
+| First version of the second program, which counts repeated crossings, 18 tags, 491 rolls | 47.5% | 8 | .68 |
 
 A share of 62% like that of sperm whales would have been found in 88% of made-up sets if all tags were alike, and in 62% if they differ by 15 points. The interval reaches a little beyond the 40% that the plan allowed for "no common side", hence "undecided". A left side like that of the sperm whale lies outside the interval.
 
@@ -37,29 +38,56 @@ Whole dives were dealt out to the tags anew, since rolls of one dive may go toge
 
 **It keeps.** Every other dive against the rest gives r = .72 (13 tags, p = .003), beyond 90 degrees r = .53 (16 tags, p = .02). The first half of the rolls against the second gives r = .50 (p = .04) and .64 (p = .007).
 
+**But much of it hangs on five files, four of them scored.** They end in "m", and @DenisSergeevitch saw that they lean left. The table of the authors says what they are: the Southern Residents, tagged in 2010 and 2014. All others are Northern Residents. Without them:
+
+| Northern Residents alone | Spread of the tags | By chance | p | Every other dive against the rest |
+| --- | ---: | ---: | ---: | --- |
+| Beyond 135 degrees, 12 tags | 14.8 points | 12.0 | .10 | r = .66, p = .02 |
+| Beyond 90 degrees, 15 tags | 16.7 | 10.4 | .001 | r = .45, p = .06 |
+
+So a side of its own for each tag is weakened. It holds within one population for rolls beyond 90 degrees and is not shown beyond 135.
+
 In sperm whales the same test shows no side of their own once three faulty tags are left out (7.4 points against 6.4, p = .12).
+
+## Two populations, two sides?
+
+Looked at after the score and after the review (`population.py`). The two populations live side by side off British Columbia and Washington, both eat salmon, and do not mix. The chance is exact, over all ways to call four of the tags southern.
+
+| By the left side | Southern | Northern | Exact p |
+| --- | ---: | ---: | ---: |
+| **Beyond 135 degrees** | **71%**, 4 tags, 85 rolls | **38%**, 12 tags, 213 rolls | **.009** |
+| The same without 10_264m | 64%, 3 tags | 38% | .04 |
+| Beyond 90 degrees | 67%, 4 tags | 37%, 15 tags | .01 |
+| The same without 10_264m | 60%, 3 tags | 37% | .07 |
+| Full turns | 86%, 3 tags | 58%, 8 tags | .13 |
+
+By themselves the northern whales go by the right: 38% by the left, exact p = .048, and .02 beyond 90 degrees.
+
+**The dull rival: two teams, two ways of making the files.** The heading in the southern files is corrected for the declination of the compass, in the northern ones not. So they passed through different hands. If one team had left and right the other way round in both sensors, the dip of the field would not show it. Two things speak against that. The same instruments, by their numbers in the table, were used on both populations. And two of the southern whales swim along an axis of 138 degrees by the compass, about 155 true. That is the way Haro Strait runs, their home. In a mirrored file it would be the other diagonal. **10_264m does swim along the other diagonal** (45 degrees), has an odd zero, and its field is off on the back. So we do not trust it, and the table gives the numbers without it.
 
 ## Trying to break it
 
-- **The place of the tag.** A killer whale is far smaller than a sperm whale, and a tag on one flank might turn it. It does not: 5 tags sat on the left flank and 11 on the right, and the lean says nothing about the side (r = .10, p = .72, and .02 beyond 90 degrees). With the lean taken out the tags still differ (p = .03 and .0003).
+- **The place of the tag.** A killer whale is far smaller than a sperm whale, and a tag on one flank might turn it. It does not: 5 tags sat on the left flank and 11 on the right, and the lean says nothing about the side (r = .10, p = .72, and −.05 beyond 90 degrees). With the lean taken out the tags still differ (p = .03 and .0003).
 - **A crooked zero of the roll.** Moved by 20 degrees either way the spread stays (p = .005 and .0007), and with the zero set by the surface too (p = .001). On five tags the roll at the surface is more than 30 degrees off level (09_234a, 10_261m, 10_264m, 10_265m, 11_224a). Without them 12 tags are left with 41% by the left, and they still differ (18.1 points against 12.0, p = .005).
-- **Faulty axes.** The field of the earth dips by 68 to 72 degrees in all 25 files, right for that sea, also when the whale lies on its back. Only 10_264m is off by 10 degrees there. No file is mirrored between tag and whale.
-- **Full turns** of 300 degrees need no zero. Alone they are too few to tell the tags apart, 81 on 11 tags (p = .14). But they go the same way as the rolls of the same tag (r = .64, p = .016).
+- **Faulty axes.** The field of the earth dips by 68 to 72 degrees in all 25 files, right for that sea, also when the whale lies on its back. Only 10_264m is off by 10 degrees there. No file is mirrored between tag and whale. That is now checked on all 25 (10_261m, 11_244b, 11_248a and 11_248b were missing in the first version).
+- **Full turns** of 300 degrees need no zero. Alone they are too few to tell the tags apart, 81 on 11 tags (p = .14). They go the same way as the rolls of the same tag (r = .64, p = .016), but in part they are the same rolls counted again, so this says little.
 - **One tag.** With each tag left out in turn the largest p is .03, without 14_263m, and .0007 beyond 90 degrees.
 
 ## What it may mean
 
-- **A side of the kind and a side of the animal may be two things.** Sperm whales off Dominica have the first and not the second, killer whales perhaps the second and not the first.
+- **A side of the kind and a side of the animal may be two things.** Sperm whales off Dominica have the first and not the second. In killer whales neither is shown for sure.
 - Killer whales share prey and hunt in company. A whale that always works on one side of the others, or along one shore, would look one-sided for a day without being so by nature.
 
-**Next decisive test.** Killer whales tagged twice on different days, with names. Frozen: two tags of one whale differ less than tags of two whales, one-sided p < .05 by shuffling names, with at least 8 whales. If not, the side belongs to the day.
+**If the populations do differ,** it could be a habit handed down, as their calls are. It could also be the place: a shore on one side, or fish that flee one way.
+
+**Next decisive tests.** Southern Residents tagged by others, frozen now: more than half of the rolls by the left in most tags, one-sided p < .05 by sign flips over whales. And killer whales tagged twice on different days, with names. Frozen: two tags of one whale differ less than tags of two whales, one-sided p < .05 by shuffling names, with at least 8 whales. If not, the side belongs to the day.
 
 ## Limits
 
-- **A tag is not a whale.** The table that comes with the data gives sex and population and no names. If a whale wore two tags they count twice here. The two of 2014, on neighboring days, both lean to the left.
+- **A tag is not a whale.** The table that comes with the data gives sex and population and no names. If a whale wore two tags they count twice here.
 - Records last 1 to 8 hours. "Of its own" means for that time.
 - Many tags have few rolls. Tags with 5 to 10 rolls can reach 90% by luck, and the test allows for that.
-- Left is left by the convention of the tag files, as in #1838. If a file were mirrored in both sensors at once, nobody would see it, and such files would make false differences. All 25 come from one team.
+- Left is left by the convention of the tag files, as in #1838. If a file were mirrored in both sensors at once, nobody would see it, and such files would make false differences. The 25 come from two teams, see above.
 
 ## What to preserve
 

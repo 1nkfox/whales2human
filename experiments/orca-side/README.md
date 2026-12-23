@@ -16,6 +16,9 @@ python3 -I $E/attack.py DIR              # zero of the roll, full turns
 python3 -I $E/drop.py DIR                # without tags of odd zero, one tag out in turn
 python3 -I $E/place.py DIR               # lean of the tag against the side
 python3 -I $E/dip.py DIR                 # are the axes sound
+python3 -I $E/groups.py DIR              # after review: without the files in m
+python3 -I $E/population.py DIR          # after review: Southern and Northern Residents
+python3 -I $E/headings.py DIR            # after review: is a file mirrored?
 python3 -I $E/figure.py DIR side.png
 ```
 
