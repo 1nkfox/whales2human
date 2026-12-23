@@ -109,6 +109,12 @@ def run(path):
         print("eligibility", day, *flow[day])
     for (day, j), x in sorted(counts.items()):
         print("stage", day, j, *x)
+    print("all_date_stage_rd (post-score decomposition) day stage sharp_next sharp_risk mild_next mild_risk rd_or_NA")
+    for day in sorted(flow):
+        for j in STAGES:
+            x = counts.get((day, j), [0, 0, 0, 0])
+            value = x[1]/x[0]-x[3]/x[2] if x[0] and x[2] else None
+            print("date_stage_rd", day, j, x[1], x[0], x[3], x[2], "NA" if value is None else f"{value:+.9f}")
     print("pooled_stage_rates stage sharp_risk sharp_next mild_risk mild_next")
     for j in STAGES:
         cells=[x for (d,stage),x in counts.items() if stage==j]
