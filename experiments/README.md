@@ -40414,6 +40414,22 @@ python -I experiments/longer_faster_transfer_check.py "$D/rsos211737_si_002.xlsx
 
 Expect **27, 13 and 12 dates**, then **−1.034** for S01, then slopes **−0.373, −0.501 and −0.331** with **READING: unresolved**. The last line needs no packages, gives the same three slopes and lists every date. Each takes seconds.
 
+<a id="rare-types"></a>
+
+## T-1682 · Are rare coda types marking errors?
+
+[Finding](../theories/failed/rare-types.md) · [plan](rare-types-plan.md) · [planted worlds, compared within clans](rare-types-development.txt) · [error counts](rare-types-supply.txt) · [output](rare-types-results.txt) · [second program](rare-types-check.txt). Needs Python 3.10 or later with NumPy and SciPy, and `pacific_coda_data.csv` version 2 from [S02](../SOURCES.md#s02-pacific-codas), whose checksum is verified. Run from the repository root with the table in `$D`.
+
+```sh
+python -s -E experiments/rare_types.py "$D/pacific_coda_data.csv" --count
+python -s -E experiments/rare_types.py "$D/pacific_coda_data.csv" --supply
+python -s -E experiments/rare_types.py "$D/pacific_coda_data.csv" --control 3 clan
+python -s -E experiments/rare_types.py "$D/pacific_coda_data.csv" --score 3
+python -I experiments/rare_types_check.py "$D/pacific_coda_data.csv"
+```
+
+Expect **29 rare types, 3674 of 18976 codas**, then **325 (8.8%)** at 5.0% errors with equal click odds and **at most 1211 (33.0%)** with nothing assumed, then **matched by any 15.3%** and **32.3%**. `--score 3` takes about 25 minutes on three processes, `--control` about 12, the others seconds. The last line needs no packages, stops unless the table has the expected SHA-256, and gives the same matches (562 and 1,185 rows) and the same 1211. In the output a parent beside a match of 0.00 is only the first in the list.
+
 <a id="count-rhythm"></a>
 
 ## T-1650 · Click count and rhythm
@@ -41920,6 +41936,41 @@ $P/adeon_coupling_lag.py --gate "$D/real.npz" "$D/never41.npz,$D/never42.npz,$D/
 The scan streams 14.7 GB and the control another 16.7 GB. Only click tables and numbers stay on disk. A failed download stops the run. Start again and finished files are skipped.
 
 Expect 624 files, 1,896,685 clicks and SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93`. Compare this sum, not the `.npz` files, whose bytes differ between machines. The supply ends with `all: 624, 4769; 9176, 2282; 11680, 11633; 58.100, 58.007`. The score has 11,633 pair-minutes and a beat of −0.318 ms². The control has 7,239 pair-minutes of added files. Everything else is in the development output. Sums can differ in the last digits, because they are added in the order in which processes finish.
+
+## Northeast Channel season
+
+[Result](aeon-season/README.md) · [plan](aeon-season/plan.md) · [S-AEON](../SOURCES.md#s-aeon-aeon-recordings), [S-PACM](../SOURCES.md#s-pacm-noaas-daily-sperm-whale-detections).
+Python 3.12 or later with numpy and scipy, soundfile for the audio, matplotlib for the
+figure. The scripts import neighbours, so use `-s -E`, not `-I`.
+
+```sh
+A=experiments/aeon-season
+"$P" -s -E $A/season.py                          # all numbers of our count, no download, seconds
+"$P" -s -E $A/season.py --noaa "$N" --write      # also NOAA's column, table.csv and season.svg
+```
+
+`$N` holds `deployments.json` and `detections.csv` of the map's sperm whale layer
+([addresses and SHA-256](../SOURCES.md#s-pacm-noaas-daily-sperm-whale-detections)). NOAA gives copies on
+request, so no script fetches them. The output counts every raw value of `presence` by deployment. Expect
+[output.txt](aeon-season/output.txt), with `Jun-Dec 111/145, Jan-May 16/153`,
+`2 of 924 orders, p 0.0022` and `not detected on 0 of our 49 train days`. If either NOAA file differs from
+the version we read, the script stops.
+
+From the public audio, streamed and not stored:
+
+```sh
+"$P" -s -E $A/scan.py "$W" scan --procs 4        # 48 GB; add --only 20 for a check
+"$P" -s -E $A/scan.py "$W" species --procs 4     # 13 GB
+"$P" -s -E $A/scan.py "$W" donors                # real clicks and rhythms, needs the whole scan
+"$P" -s -E $A/scan.py "$W" plant --procs 4       # 10 GB
+"$P" -s -E $A/scan.py "$W" compare
+```
+
+In our check 20 of 20 scanned files and 8 of 8 grades came out equal to `files.csv`.
+**Planting repeats closely, not exactly:** `planting.csv` used rhythms from 186 trains of an
+earlier uneven sample, and this script takes them from the scan. On 50 files the shares
+found differ by at most .08 at any level. Two AI models judged the pictures
+([how](aeon-season/pictures.md)).
 
 ## Codas on ADEON
 

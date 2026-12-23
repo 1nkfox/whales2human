@@ -1618,8 +1618,10 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @solucas1 · [#1288](https://github.com/DenisSergeevitch/whales2human/pull/1288) | [Turn speed](theories/failed/turn-speed.md) | [S01](#s01-dominica-dialogues) `REC`, `Whale`, `TsTo` and `Duration` from `sperm-whale-dialogues.csv` at the pinned revision, checksum verified. The claim tested is from Andrew H. Bond, [bioRxiv 2026.03.11.711226](https://doi.org/10.64898/2026.03.11.711226). We read the gap calculation in his [eris-ketos code](https://github.com/ahb-sjsu/eris-ketos/blob/60e50ed410cdca99b25ef799df26e6037e1b490e/notebooks/cetacean_geometric_analysis.py) (MIT) as text and did not run or copy it. No rows redistributed. |
 | 2026-12-22 | @lebedevilya · [#1290](https://github.com/DenisSergeevitch/whales2human/pull/1290) | [T-1290 · Final-gap latency](theories/failed/final-gap-latency.md) | Reuse [S19A](#s19a-retagged-deployment) (Assayag et al., SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`): `Tag`, `Date`, `REC`, `Whale`, `Focal`, `nClicks`, `TsTo`, `ICI1..ICI_{k-1}` for turn-latency ridge scoring and cross-tag role-1 <=2 ms duplicate screening. No source rows redistributed. |
 | 2026-12-22 | @solucas1 · [#1298](https://github.com/DenisSergeevitch/whales2human/pull/1298) | [Longer, faster](theories/current/longer-faster.md) | Clan or region, date, click count and intervals from [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, [S02](#s02-pacific-codas) version 2 and [S28M](#s28m-mediterranean-dialects) raw codas, checksums verified. The claims tested come from Andrew H. Bond, [bioRxiv 2026.03.11.711226](https://doi.org/10.64898/2026.03.11.711226), with his [code](https://github.com/ahb-sjsu/eris-ketos/blob/60e50ed410cdca99b25ef799df26e6037e1b490e/notebooks/cetacean_geometric_analysis.py) read as text, and Mason Youngblood, [Science Advances 11, eads6014](https://doi.org/10.1126/sciadv.ads6014). No rows redistributed. |
+| 2026-12-22 | @yesetsissenov · [#1675](https://github.com/DenisSergeevitch/whales2human/pull/1675) | [T-1675 · Season at the Northeast Channel](experiments/aeon-season/README.md) | New [S-AEON](#s-aeon-aeon-recordings): 1,185 four-channel files of 293 s at 16 kHz on 298 dates, each checked by MD5, and the neighbouring 512 kHz minutes of 134 of them. New [S-PACM](#s-pacm-noaas-daily-sperm-whale-detections): sperm whale detected or not on 285 of those dates, counts only. Detector of [T-1152](experiments/adeon-onsets/) and intervals of T-1171 reused. No audio and no NOAA rows included. |
 | 2026-12-22 | @yesetsissenov · [#1665](https://github.com/DenisSergeevitch/whales2human/pull/1665) | [T-397 · Missing class labels in the Gulf](experiments/gulf-visits/README.md) | Reuse Hildebrand's [S397G](#s397g-gulf-click-classes), all 218 XML files, same pinned hash: bin times, click counts, effort and class flags. Visit lengths for 2010–2013 only. Labelling rule from Solsona-Berga et al. 2022 (PDF hash in S397G) and unassigned bins from Solsona-Berga et al. 2024, both linked, not copied. |
 | 2026-12-22 | @yesetsissenov · [#1489](https://github.com/DenisSergeevitch/whales2human/pull/1489) | [T-1489 · Longer codas off three Caribbean islands](theories/current/longer-faster-caribbean.md) | Reuse Vachon et al. [S28V](#s28v-caribbean-repertoires) sheet `FULL`, same SHA-256, CC BY 4.0: place, date, unit, click count and gaps of 1981–1995 and 2018–2020. The 2005–2016 rows are left out as they overlap S01. `DominicaCodas.csv` of Sharma et al. [S01](#s01-dominica-dialogues) for development and power only. Mason Youngblood, [Science Advances 11, eads6014](https://doi.org/10.1126/sciadv.ads6014) (2025), read for its list of sperm whale tables, which includes S28V. For the [lead matrix](experiments/coda-lead-matrix.md), dates and gaps of [S02](#s02-pacific-codas), [S03](#s03-galapagos-codas), [S19](#s19-idcall-watkins-and-balearic-codas) and [S782M](#s782m-mediterranean-dialects) were compared to count shared rows. No source rows included. |
+| 2026-12-22 | @yesetsissenov · [#1682](https://github.com/DenisSergeevitch/whales2human/pull/1682) | [T-1682 · Are rare coda types marking errors?](theories/failed/rare-types.md) | Reuse Hersh et al. [S02](#s02-pacific-codas) version 2, checksum verified: clan, date, group, list number, published type, click count and intervals. The 5% limit for wrong click counts comes from [#1554](https://github.com/DenisSergeevitch/whales2human/pull/1554). Guy Gubnitsky, Yaly Mevorach, Shane Gero, David F. Gruber and Roee Diamant, [Scientific Reports 15 (2025)](https://doi.org/10.1038/s41598-025-97009-z), for the share of codas their detector leaves incomplete. Median gaps by type are published, no source rows. |
 | 2026-12-22 | @yesetsissenov · [#1650](https://github.com/DenisSergeevitch/whales2human/pull/1650) | [T-1650 · Click count and rhythm](theories/current/count-rhythm.md) | Reuse Hersh et al. [S02](#s02-pacific-codas) version 2, checksum verified: clan, place, date, click count and intervals, with the row rules of [T-1298](theories/current/longer-faster.md). Type labels not used. The [paper](https://doi.org/10.1073/pnas.2201692119) and Sharma et al., [Nature Communications 15, 3617](https://doi.org/10.1038/s41467-024-47221-8) (2024), read for what is known about rhythm across click counts. No new source and no source rows included, only encounter means. |
 | 2026-12-22 | @yesetsissenov · [#1645](https://github.com/DenisSergeevitch/whales2human/pull/1645) | [T-1645 · Do associated units grow alike?](theories/current/unit-drift.md) | New: Konrad et al. [S1645B](#s1645b-dominica-sighting-records), times and whale numbers of all identifications, with the list of units in the supplement of [S1054K](#s1054k-unit-association-history) (`rsos180914_si_002.xlsx`, sheet Individuals) and its Table S4 as a check. Derived days together by pair and year are committed. Reuse Vachon et al. [S28V](#s28v-caribbean-repertoires) sheet `FULL`, five-click codas of single units: gaps of 2005–2010, and for 2014–2019 only types and dates. Reuse [S01](#s01-dominica-dialogues) `DominicaCodas.csv` 2005–2010 for the type medians. [S1645A](#s1645a-repertoire-and-association) is cited from its abstract. No source rows published. |
 | 2026-12-22 | @yesetsissenov · [#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539) | [T-1539 · Codas off Hawaii, 2017](experiments/hawaii-codas-card.md) | [S08](#s08-hawaiian-array): 2,915 minutes of 56 detections, [names and MD5](experiments/hawaii-codas.md5) for the 45 detections that #1090 and #1171 did not read. [S1090S](#s1090s-samos-ship-track): daily ship files, [SHA-256](experiments/hawaii-codas-ship.sha256). Detector of @lemonleks, [#1090](https://github.com/DenisSergeevitch/whales2human/pull/1090) and [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171), unchanged. Our measurements only, no audio. |
@@ -8136,6 +8138,55 @@ The same publisher URL also served the landscape-page PDF with SHA-256 `3492c5d8
 **Shawn R. Smith and colleagues, COAPS, Florida State University**, with NOAA Ship *Oscar Elton Sette*. [Quality-Controlled Underway Oceanographic and Meteorological Data, Shipboard Automated Meteorological and Oceanographic System (SAMOS)](https://doi.org/10.7289/v5qj7f8r), NOAA National Centers for Environmental Information. Research-quality daily files [18 July 2017](https://tds.coaps.fsu.edu/thredds/fileServer/samos/data/research/WTEE/2017/WTEE_20170718v30001.nc) (SHA-256 `1c25b5dc5348939227893ef1dc640e048ae815d5faef83d2e191c6d4b3180917`) and [19 July 2017](https://tds.coaps.fsu.edu/thredds/fileServer/samos/data/research/WTEE/2017/WTEE_20170719v30001.nc) (`66229b6118b01f9dc3b9c7bdc73853f0545fc311eeb0c3ca2ef79b512454ac83`), accessed 22 December 2026. [T-1090](theories/failed/distant-groups.md) uses the one-minute means of speed (`PL_SPD`), course (`PL_CRS`) and heading (`PL_HD`) for 420 minutes, copied to [far-groups-ship.csv](experiments/far-groups-ship.csv). Positions there are rounded to 0.01° and not used. No licence is stated in the files; credit the SAMOS initiative and the ship.
 
 [T-1539](experiments/hawaii-codas-card.md) uses the same values for 33 days of 2017, from NOAA Ships *Oscar Elton Sette* (`WTEE`) and *Reuben Lasker* (`WTEG`) ([names and SHA-256](experiments/hawaii-codas-ship.sha256)).
+
+## S-AEON AEON recordings
+
+**University of New Hampshire and JASCO Applied Sciences**. 2025.
+*AEON Raw Passive Acoustic Data*. NOAA National Centers for
+Environmental Information. [doi:10.25921/3xxc-dy12](https://doi.org/10.25921/3xxc-dy12),
+accessed 2026-12-22. Acoustic and Environmental Observation Network
+in the Northwest Atlantic, 2021–2026.
+
+- **Used:** site AEON1 / AEON1-NEC, Northeast Channel, recorders
+  AMAR511, AMAR700 and AMAR370, January 2022 to April 2025, from the
+  public bucket `noaa-passive-bioacoustic/aeon/audio/`. Names, sizes
+  and MD5 of all files: [files.csv](experiments/aeon-season/files.csv).
+- **Terms:** the archive asks for the citation above and gives no
+  warranty of accuracy. The
+  [data.gov entry](https://catalog.data.gov/dataset/acoustic-and-environmental-observation-network-in-the-northwest-atlantic-aeon-2021-2026)
+  names CC0 but also says "non-public", although the audio is openly
+  served. We link it and share no audio.
+
+## S-PACM NOAA's daily sperm whale detections
+
+**Passive Acoustic Cetacean Map (PACM)**. 2026. Woods Hole (MA):
+NOAA Northeast Fisheries Science Center.
+[passiveacoustics.fisheries.noaa.gov/pacm](https://passiveacoustics.fisheries.noaa.gov/pacm/).
+**University of New Hampshire** and **JASCO Applied Sciences**. 2026.
+Passive acoustic monitoring data retrieved from the NOAA Fisheries
+[Passive Acoustic Reporting System (PARS)](https://passiveacoustics.fisheries.noaa.gov/pars/),
+accessed on 2026-12-22 via PACM.
+
+- **Used:** sperm whale, deployments `UNH_GOM_202201_HF_AEON1`,
+  `UNH_Gulf-of-Maine_2022-12_AEON1-NEC-HF` and
+  `UNH_GOM_202403_HF_AEON1-NEC`, detected or not by day, on the dates
+  of T-1675 only. Two files that the public map loads, read on
+  2026-12-22, and fetched again after review with the same hashes:
+  - [`deployments.json`](https://passiveacoustics.fisheries.noaa.gov/pacm/data/sperm/deployments.json),
+    1,591,984 bytes, SHA-256
+    `d4a8609d5f7502e3f94fd84de75c04bf07a76d55383e3bc659582e478c7d5e21`
+  - [`detections.csv`](https://passiveacoustics.fisheries.noaa.gov/pacm/data/sperm/detections.csv),
+    5,580,103 bytes, SHA-256
+    `ac0242a0cc3f5e660ab730206c47a7aeb0832d72b07dfc445eabbb45ca19aeb1`
+- **Values:** `presence` is `y`, `n` or `na` in the whole file. On
+  our dates only `y` and `n` occur, one row a date.
+- **Method named there:** Kowarski, Delarue, Gaudet and Martin (2021),
+  [JASA Express Letters 1(5), 051201](https://doi.org/10.1121/10.0004851).
+  Only the abstract was open to us.
+- **Terms:** the map asks for these citations. It offers no direct
+  download: copies are requested through the North Atlantic Right
+  Whale Consortium form, reviewed, and may carry conditions. So we
+  publish counts and no rows. No data licence is stated.
 
 ## S1812G Gulf receivers
 
