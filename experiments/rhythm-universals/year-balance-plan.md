@@ -35,3 +35,7 @@ python3 -I experiments/rhythm-universals/year_balance.py "$D/S02/pacific_coda_da
 ```
 
 The scorer must verify the SHA-256 before reading rows. Before reporting a result, independently recalculate annual contrasts and the sorted deletion bound in a second implementation, and verify the historical date-balanced percentages from direct source rows. No source rows, coordinates, private paths or raw table will be committed.
+
+## Dated implementation correction, before the scored replay · 2026-12-23
+
+The first mechanical replay treated the CSV literal `#N/A` as an eighth clan. The T-1762 reader uses pandas' default missing-value handling, which treats this exact token as missing, and the plan requires a named clan. Exclude `clan_name == "#N/A"` as missing in every pass. The first replay is discarded; no outcome from it is used in the result. The exact-token exclusion is an input-parsing correction, not a change to the frozen contrast, weighting, cutoff or date rules.

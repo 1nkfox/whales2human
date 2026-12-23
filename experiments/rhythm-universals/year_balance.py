@@ -38,7 +38,7 @@ def read_rows(path):
                 n = int((row.get("nclicks") or "").strip())
             except ValueError:
                 continue
-            if not clan or n not in LENGTHS:
+            if not clan or clan == "#N/A" or n not in LENGTHS:
                 continue
             intervals = []
             good = True
@@ -163,10 +163,13 @@ def show(label, rows, hit_key):
 
 def main(path):
     all_rows = list(read_rows(path))
+    with Path(path).open(encoding="utf-8-sig", newline="") as stream:
+        missing_clan = sum((row.get("clan_name") or "").strip() == "#N/A" for row in csv.DictReader(stream))
     primary = [r for r in all_rows if r["kind"] == "full"]
     counters = Counter(r["kind"] for r in all_rows)
     mismatches = sum(r["mismatch"] for r in primary)
     print(f"S02 SHA-256 {WANT}; candidate named-clan 5-8 click codas with positive finite required intervals: {len(all_rows)}")
+    print(f"clan_name #N/A sentinel rows skipped as missing={missing_clan}")
     print("date classes (same candidate screen): " + ", ".join(f"{key}={counters[key]}" for key in ("full", "year-only", "blank", "incomplete", "invalid-full")))
     print(f"full-date year-field disagreements={mismatches}")
     show("PRIMARY: complete dates, strict unique terminal maximum", primary, "strict")
