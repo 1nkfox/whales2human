@@ -33,3 +33,12 @@ shift per window, >=90% agreement, >=25% recovery of linked peaks
 and <=10% issues on unlinked queries per date, under both offsets,
 with >=10 linked and >=10 unlinked per date. Otherwise no general
 transfer claim. Report reclassifications under local offsets.
+
+## Diagnostic after observing 26 decisions for one candidate
+
+Count distinct candidates and maximum multiplicity among issued
+answers by window. Withhold all issues to any candidate selected by
+more than one issued query in that window. Compare against keeping the
+same count of highest original gaps per window (query index breaks
+exact ties). Preserve all denominators and compare under both offsets.
+This uses a full batch on previously scored windows.
