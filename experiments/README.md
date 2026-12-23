@@ -8605,6 +8605,21 @@ filter with explicit sample windows matched the odd and even counts
 on 225 at 0 and 20 s and all 56 pairs of raw and filtered peaks.
 No manual selection or audio export.
 
+## Delayed matches to echo intervals
+
+[T-1907](../theories/failed/echo-recurrence.md) · [First plan](echo-recurrence-plan.md) · [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-foraging-clicks-and-potential-prey-traces)
+
+Save sw17_196a_data.mat and sw17_196a_echo.mat from
+[Dryad v1 on Zenodo](https://zenodo.org/records/3981161) together outside the
+checkout in DATA. Use Python 3.11 or later with NumPy and SciPy.
+The program verifies both SHA-256 values in sonar-prefix/inputs.sha256.
+
+```sh
+python3 -I experiments/echo_recurrence.py DATA
+```
+
+At 30 to 120 s the raw discrepancy was 0.47068 s against 0.47139 s rotated on 417 scenes.
+
 ## Azores turns
 
 [T-117](../theories/failed/azores-turn.md) · [Plan](azores-turn-plan.md).
