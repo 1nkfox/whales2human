@@ -66,12 +66,14 @@ NCEI. Reuse the [#2187 marks](https://github.com/alitsvin/whales2human/blob/e05f
 from the peak condition of [#2189](https://github.com/DenisSergeevitch/whales2human/pull/2189)
 and the [separate pilot marks](id-delayreplicate-marks.csv).
 Both inputs are SHA-256 checked. Python 3.11.6, NumPy 2.3.5, SciPy 1.17.1.
-From the repository root with the first table downloaded to /tmp and
+From the repository root with
 the pilot replay alongside these files, run the following.
 
 ```bash
 set -eo pipefail
-set -- /tmp/id-channelcheck-marks.csv experiments/id-delayreplicate-marks.csv
+tmp=$(mktemp -d)
+curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/e05f1981fdcfcc36319676256b8d53cd7f02142d/experiments/id-channelcheck-marks.csv" -o "$tmp/id-channelcheck-marks.csv"
+set -- "$tmp/id-channelcheck-marks.csv" experiments/id-delayreplicate-marks.csv
 python3 -IB experiments/id_delayreplica.py "$@" | cmp - experiments/id-delayreplica-coverage.txt
 git diff --exit-code -- experiments/id-delayreplica-pairs.csv
 python3 -IB experiments/id_delayreplica_score.py "$@" | cmp - experiments/id-delayreplica-results.txt

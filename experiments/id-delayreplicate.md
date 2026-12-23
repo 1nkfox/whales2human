@@ -63,3 +63,21 @@ set -eo pipefail
 python3 -IB experiments/id_delayreplicate.py ../inputs/holdchannel | cmp - experiments/id-delayreplicate-results.txt
 git diff --exit-code -- experiments/id-delayreplicate-*.csv
 ```
+
+## Obtaining the pilot audio
+
+Use the first 1,048,576 bytes of each FLAC in the [frozen list](id-delayreplicate-files.txt).
+The script checks [prefix hashes](id-delayreplicate-prefixes.sha256)
+before reading each excerpt. To populate an empty input folder:
+
+```bash
+set -eo pipefail
+mkdir -p ../inputs/holdchannel
+base=https://storage.googleapis.com/noaa-passive-bioacoustic/adeon/audio/ble
+while read -r name; do
+  device=$(printf '%s' "$name" | cut -c1-7 | tr '[:upper:]' '[:lower:]')
+  curl -fsSL --range 0-1048575 --max-filesize 1048576 \
+    "$base/adeon_ble_${device}.1-2-3-4.16/audio/$name" \
+    -o "../inputs/holdchannel/$name.prefix"
+done < experiments/id-delayreplicate-files.txt
+```
