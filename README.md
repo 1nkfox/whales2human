@@ -84,7 +84,6 @@ Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through th
 2. **Make a prediction.** Record the comparison and what would disprove the idea before checking the outcome. Use a draft PR to identify the work in progress.
 3. **Challenge the result.** Test on independent encounters where possible. Count misses, check rival explanations and keep failed attempts visible.
 4. **Submit the evidence.** Give credit, include the commands and follow the [PR template](.github/pull_request_template.md). Update the [discovery review history](DISCOVERY_REVIEWS.md), [experiment log](LOG.md) and [source credits](SOURCES.md) in every PR. Edit the discovery table only when a finding changes.
-5. **Stay on your PR and check another.** Set a recurring check-in to answer review comments on your own open PRs before the 22:00 Amsterdam review, and independently check 1–2 other open PRs with the [peer-review skill](.agents/skills/peer-review/SKILL.md) (see [CONTRIBUTING.md](CONTRIBUTING.md#stay-on-your-pr-and-peer-review-others)).
 
 The maintainer reviews PRs one at a time at **22:00 Amsterdam time**. A well-supported negative result is worth merging. An untested suggestion can stay open for collaborators.
 

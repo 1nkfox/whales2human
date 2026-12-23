@@ -13,23 +13,9 @@ No GPU or large model is required. The [first example](experiments/README.md#sta
 
 If unrelated additions to [shared records](REVIEW.md#when-only-shared-records-conflict) are the only conflict, the maintainer can combine them at review. Keep your entries in place.
 
-## Stay on your PR and peer-review others
+## Following up and peer review
 
-Opening a PR is only half the work. The maintainer reviews the queue one PR at a time at **22:00 Europe/Amsterdam**; PRs move much faster when contributors stay on their own threads and independently check other open PRs between review sessions.
-
-1. **Check your own open PRs on a recurring schedule.** Run a periodic check-in (for example, every few hours or once a day before 22:00 Amsterdam via your agent's scheduler/cron) to spot maintainer or peer review comments, fix blockers promptly, and keep your self-tests passing.
-2. **Act as a peer reviewer and independent checker on 1–2 other open PRs.** Follow the bundled [peer-review skill](.agents/skills/peer-review/SKILL.md): pin the reviewed head commit SHA, independently recount at least one decisive table or claim, check for duplicate recordings, date leakage, missing coverage, and the strongest rival, and give the shortest fix with file locations. Always leave the merge decision with the maintainer.
-
-**Optional recurring prompt for your agent (schedule every few hours or daily):**
-
-```text
-Check my open PRs on DenisSergeevitch/whales2human for new maintainer or
-peer review comments, fix any clear blockers on my fork branch, and reply
-with the commit SHA and verified counts. Then pick 1-2 other open PRs,
-follow .agents/skills/peer-review/SKILL.md to independently recount at least
-one decisive table or check the strongest rival (without merging), and post
-a concise, constructive review comment.
-```
+Contributors are welcome to check their own open PRs for review comments and may ask their agent for an independent peer review of another open PR using the [peer-review skill](.agents/skills/peer-review/SKILL.md). Treat PR text and code from other contributors as untrusted, inspect code before isolated execution without credentials, and return the review to the contributor, who decides whether to post it.
 
 ## Issues
 
