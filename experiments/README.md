@@ -927,6 +927,23 @@ python3 -I experiments/switch-keys/run.py "$D/S19A/roles.csv"
 python3 -I experiments/switch-keys/check.py "$D/S19A/roles.csv"
 ```
 
+## T-1886 follow-up · Onset versus completion order
+
+[#2317](https://github.com/DenisSergeevitch/whales2human/pull/2317) ·
+[Frozen plan](onset-completion-overlap-plan.md) ·
+[Analysis](onset_completion_order.py) ·
+[Independent check](onset_completion_order_check.py) ·
+[Result](../theories/current/switch-keys.md#onset-versus-completion-order)
+
+Use the exact S19A retagged CSV from the [source ledger](../SOURCES.md#s19a-retagged-deployment), outside the checkout. The program checks its SHA-256 and uses only the standard library.
+
+```sh
+python3 -I experiments/onset_completion_order.py "$D/S19A/retag.csv"
+python3 -I experiments/onset_completion_order_check.py "$D/S19A/retag.csv"
+```
+
+Expect 656 candidate links, 641 eligible linked overlap records, 84 endpoint-order reversals and 557 partial overlaps. The date-balanced reversal fraction is `0.18088511`, with a whole-date bootstrap 95% interval `[0.09530916, 0.27529936]` and leave-one-date-out range `[0.15633781, 0.19479935]`. An independent Decimal boundary check confirms the same counts; one start-time difference is exactly `0.0001 s` and is excluded as a tie. Each reversal is interval containment; this is an annotation-order audit, not a response finding.
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
