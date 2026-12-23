@@ -58,10 +58,10 @@ def pace(times, end):
         return log(gaps[2])
 
 
-def copies(a, b, strict):
+def copies(a, b, strict, width=.004):
     delays = sorted(x-y for x in a for y in b if abs(x-y) <= 3)
     n = max(3 if strict else 4, -(-min(len(a), len(b)) // (10 if strict else 5)))
-    return any(y-x <= .004 for x, y in zip(delays, delays[n-1:]))
+    return any(y-x <= width for x, y in zip(delays, delays[n-1:]))
 
 
 def decision(A, B, i, strict):
@@ -177,7 +177,8 @@ def score(cases, detail=False):
             rotated = mean((e+.1*v)**2 for v in others or [c.cue])
             rows.append([v*v for v in errors] + [rotated, 2*e*c.cue, c.cue**2])
             if detail:
-                print("case", c.tag, c.row, *fmt([c.cue,c.y,*errors]))
+                # Preserve binary64 values for the per-return comparison.
+                print("case", c.tag, c.row, c.cue, c.y, *errors)
         by_date[day] = (len(rows), list(map(mean, zip(*rows))))
     return by_date, list(map(mean, zip(*(loss for n, loss in by_date.values()))))
 

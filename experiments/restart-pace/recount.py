@@ -82,13 +82,13 @@ def rebuild(a, b):
         yield b[i][1], features, math.log(a2/a1), math.log(target/b1)
 
 
-def check(day, data, printed):
+def check(day, data, printed, size):
     # Coordinate descent with a variance penalty on unscaled slopes.
-    train = [x+[y] for (tag,row),(x,c,y) in data.items() if tag[:-1] != day]
+    train = [x[:size]+[y] for (tag,row),(x,c,y) in data.items() if tag[:-1] != day]
     means = list(map(fmean,zip(*train)))
     cols = [[v-m for v in col] for m,col in zip(means,zip(*train))]
     residual = cols.pop()
-    weights = [0.]*9
+    weights = [0.]*size
     for _ in range(5000):
         changes = []
         for j, col in enumerate(cols):
@@ -107,10 +107,12 @@ def check(day, data, printed):
         if key[0][:-1] == day:
             e = means[-1]+sum(w*(v-m) for w,v,m in zip(weights,x,means))-y
             fixed = e+c/10
-            if max(abs(a-b) for a,b in zip((c,y,e,fixed),printed[key])) > 1e-8:
+            cue, target, own, shared, update = printed[key]
+            reference = (own, own+.1*cue) if size == 5 else (shared, update)
+            if max(abs(c-cue), abs(y-target), abs(e-reference[0]), abs(fixed-reference[1])) > 1e-8:
                 raise ValueError(key)
             losses.append((e*e,fixed*fixed))
-    print(day,len(losses),*(f"{fmean(v):.9f}" for v in zip(*losses)))
+    print(day,"B" if size == 5 else "shared",len(losses),*(f"{fmean(v):.9f}" for v in zip(*losses)))
 
 
 raw = load(sys.argv[1])
@@ -124,19 +126,26 @@ with open(sys.argv[2]) as output:
     for line in output:
         if line.startswith("case sw"):
             f = line.split()
-            printed[f[1],int(f[2])] = [float(f[i]) for i in (3,4,7,8)]
+            key = f[1], int(f[2])
+            if key in printed:
+                raise ValueError(f"Duplicate case {key}")
+            printed[key] = [float(f[i]) for i in (3,4,6,7,8)]
+if not any(round(v[3], 9) != v[3] for v in printed.values()):
+    raise ValueError("Regenerate the case file at full precision with score.py --cases")
 if data.keys() != printed.keys() or not data:
     raise ValueError("Different case lists")
 for day in sorted({tag[:-1] for tag in limits}):
-    check(day,data,printed)
+    for size in (5,9):
+        check(day,data,printed,size)
 
 # Post hoc. Inspect the only date that improved, keeping forecasts fixed.
-gains = {key: e*e-fixed*fixed for key,(_,_,e,fixed) in printed.items()}
+gains = {key: e*e-fixed*fixed for key,(_,_,_,e,fixed) in printed.items()}
 print("better, tied, worse", sum(g>0 for g in gains.values()),
       sum(g==0 for g in gains.values()), sum(g<0 for g in gains.values()))
 for b in ("sw21_215a", "sw21_215b"):
     values = [g for (tag,row),g in gains.items() if tag == b]
-    print(b,len(values),"total gain",round(sum(values),8))
+    print(b, len(values), "better", sum(g>0 for g in values),
+          "worse", sum(g<0 for g in values), "total gain", round(sum(values),8))
 ranked = sorted(((g,row) for (tag,row),g in gains.items() if tag.startswith("sw21_215")),
                 reverse=True)
 for drop in range(1,5):
