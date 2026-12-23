@@ -87,3 +87,12 @@ git diff --exit-code -- 'experiments/id-runoff-*.csv'
 ```
 
 [Post hoc masked trials and agreement checks](id-runoffmask.md)
+
+## Sensitivity to shared recordings
+
+[Removing non-isolated crops before both fits](id-callerblind.md)
+left 75 enrolled queries on the original schedule. Reranking improved
+45 to 52 correct choices. Omitting queries labelled 5560 reversed
+the comparison to 34 versus 33. Only one natural newcomer query
+survived isolation, and the agreement rule falsely accepted it.
+The labels cannot independently confirm a human-assigned identity.

@@ -79,5 +79,5 @@ from that revision and [#2144 anchors](https://github.com/alitsvin/whales2human/
 in ../inputs. Use the #2221 environment with scikit-learn 1.7.2.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_callerblind.py ../inputs ../review2221/experiments > experiments/id-callerblind-counts.txt
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_callerblind.py ../inputs experiments > experiments/id-callerblind-counts.txt
 ```
