@@ -46,6 +46,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @weals-theater · [#1901](https://github.com/DenisSergeevitch/whales2human/pull/1901) · No discovery changed. [Row order lost 4.25 percentage points of label changes in May and none at the birth](theories/failed/export-runs.md). The test concerns export order. The original catalogue key is absent.
 
+*Reviewed 2026-12-23 in [#1957](https://github.com/DenisSergeevitch/whales2human/pull/1957), owner @SeiOkami. No discovery changed and the progress bar is unchanged. The T-373 partner-phase forecast did not improve inside the same supplied baseline episodes (106 cases, 78 distinct B cycles; equal-date skill −0.140; 52/199 within-episode phase rotations at least as good). This exploratory reanalysis does not change the original inconclusive T-373 result or show hearing.*
+
 *Reviewed 2026-12-23, [#1847](https://github.com/DenisSergeevitch/whales2human/pull/1847). No discovery changed and the progress bar is unchanged. [W01 and W04 were recounted](experiments/claims-multiplicity/README.md) from their text and both stand on reused recordings. The W04 page now names the May sheets it leaves out.*
 
 *Reviewed 2026-12-23 by @SeiOkami in [#1918](https://github.com/DenisSergeevitch/whales2human/pull/1918). No discovery changed. The [T-103 state-matched pseudo-issue audit](theories/failed/turn-reversal-placebo.md) matched 77 events but had only seven real reversals, below its frozen support requirement. Post-score date omissions change the real-minus-pseudo contrast's sign, and recent annotated call activity differs between the real and pseudo windows. The audit remains inconclusive; the progress bar is unchanged.*
