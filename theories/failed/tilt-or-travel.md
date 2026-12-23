@@ -261,3 +261,40 @@ The next useful recordings would contain both shortening and lengthening
 openings in each orientation, with independent caller assignments and
 enough pre-onset disagreement on several dates. Inspect eligibility
 before looking at the later movement.
+
+### Did the nine paired series fail because of competing marks?
+
+**No. The tag was already rising before every series.** In two bouts
+on 12 May, the 133b nose was up by 17.6°–69.9° at onset. Depth had
+already decreased by 1.34–2.44 m over two seconds. It decreased by
+another 0.77–1.47 m by the third mark. A forecast starting there cannot
+explain the start of those rises. No competing mark blocked any prefix.
+Moving sensor time half a second either way produced zero conflicts again.
+
+[Audit plan after learning there was no overlap](https://github.com/sotnik000/whales2human/blob/e17fe07fb55b9de31e23fc8cc1b2d8c3b149b6d3/experiments/tilt-or-travel/third-plan.md#paired-timing-audit-after-finding-zero-overlap).
+Use the same [S19A](../../SOURCES.md#s19a-retagged-deployment) full
+matches. Read [S06](../../SOURCES.md#s06-depth-and-posture) on 133b
+alone, with no transfer of timestamps between devices. The two columns
+of rises below are positive metres upward. At onset the trailing median
+uses six ticks. At click three it uses six or seven, none shared.
+
+| 133a line | 133b line | Opening candidates on a / b | Rise before onset | Rise to mark three |
+|---:|---:|---:|---:|---:|
+| 3688 | 3750 | 1 / 1 | 2.43 | 1.39 |
+| 3689 | 3751 | 2 / 2 | 2.44 | 1.16 |
+| 3690 | 3752 | 1 / 1 | 2.44 | 1.16 |
+| 3691 | 3886 | 3 / 4 | 1.34 | 0.77 |
+| 3692 | 3887 | 1 / 1 | 1.65 | 0.89 |
+| 3694 | 3889 | 1 / 1 | 2.08 | 1.23 |
+| 3695 | 3890 | 2 / 3 | 2.25 | 1.47 |
+| 3696 | 3891 | 2 / 2 | 2.33 | 1.32 |
+| 3697 | 3892 | 2 / 2 | 2.44 | 1.32 |
+
+Both devices agree on the sign of the gap contrast in all nine pairs.
+Only 3752 slowed. Using the first two gaps alone (2 ms tolerance each,
+any length and role across the other file), only **4/9** matches were
+unique in both directions. This tests the information in the opening,
+without a clock model. The nine full matches require later clicks.
+Neither matching procedure establishes who emitted the series. These
+are correlated samples from one date. A separate recount from the
+original tables and native ticks agreed. No new forecasts were added.

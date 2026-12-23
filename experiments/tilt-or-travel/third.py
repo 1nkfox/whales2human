@@ -85,6 +85,40 @@ def run(label, events, wait, detail=False):
             describe(test, predict, pred, loss, wait)
 
 
+def paired_timing(a, b, adult, other, view):
+    """Prefix ambiguity and movement by click three. Full matches are retrospective."""
+    _, _, motion, stop, step = view
+    marks, owners = zip(*sorted((x, i) for seq, i, _, _ in other for x in seq))
+    t = next(seq for seq, i, _, _ in adult if i == a)
+    u = next(seq for seq, j, _, _ in other if j == b)
+    clash = fixed.prefix(u, b, marks, owners, third=True) == "clash"
+
+    def count(seq, pool):
+        gaps = np.diff(seq[:3])
+        return sum(len(x) >= 3 and max(abs(np.diff(x[:3])-gaps)) <= S//500
+                   for x, *_ in pool)
+
+    def read(end):
+        assert S//2 <= end < stop
+        bins = range((end-S//2+step-1)//step, (end+step-1)//step)
+        data = motion[bins.start:bins.stop]
+        assert len(data) and np.isfinite(data).all()
+        return np.median(data, axis=0), set(bins)
+
+    def contrast(x):
+        return 2*x[1]-x[0]-x[2]
+
+    print("opening", a, b, count(u, adult), count(t, other),
+          "signs", np.sign(contrast(t)), np.sign(contrast(u)), "clash", clash)
+    for lag in (0, -S//2, S//2):
+        (d, p), start = read(u[0]+lag)
+        (old, _), _ = read(u[0]+lag-2*S)
+        (now, _), end = read(u[2]+lag)
+        print("motion", b, lag/S, "pitch, before, through", *np.round(
+              [np.degrees(p), d-old, now-d], 6), "conflict", (d-old)*p > 0,
+              "ticks", len(start), len(end), "shared", len(start & end))
+
+
 def diagnostics(views, primary):
     """Post-score checks. Never change selection or forecasts above."""
     predict, _ = fixed.fit([e for e in primary if e.day in fixed.TRAIN])
@@ -108,6 +142,7 @@ def diagnostics(views, primary):
     for i, j, k, dt in pairs:
         if left[i] == right[j] == 1:
             print("clock pair", i, j, k, dt, "scored", j in scored)
+            paired_timing(i, j, adult, other, by_day["16_133b"])
 
     original = [e for v in views if v[0] in fixed.DAYS for e in fixed.cases(v, 0, Counter())]
     old = {e.line for e in original if e.day in fixed.TEST}

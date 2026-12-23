@@ -210,7 +210,10 @@ script also reports all 16 anonymous cases, nine clock pairs outside
 those cases, shifted decisions and every earlier missed nose-up line. The case
 columns give tag, CSV line, REC, nose sign (+1 down), gap contrast, wait
 in seconds, movement toward the nose by issue, actual metres and two
-forecasts. No manual matching.
+forecasts. No manual matching. For the paired check expect nine full
+matches, four unique openings in both directions and zero conflicts
+at each clock offset. The motion rows use signed depth changes in metres
+(negative for a rise). See [paired results](../theories/failed/tilt-or-travel.md#did-the-nine-paired-series-fail-because-of-competing-marks).
 
 ## Opening mismatch and count change
 
