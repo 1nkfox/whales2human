@@ -1264,6 +1264,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
 
+[T-2277 · A two-second acoustic lag slightly improved worksheet presence scores](id-activitymemory.md)
+
 [T-1430 · Interpolating exact pulse ties](id-refine.md)
 
 [T-1194 · Change toward the home unit](unit-convergence.md)
