@@ -35172,3 +35172,27 @@ P="$D/env/bin/python"; E=experiments/dive-memory
 
 About a minute each at most. Expect 43 tags, 421 dives, and p 0.0524 for length, 0.0002 for pause and 0.0002 for depth.
 
+## T-1852 Deterministic call order and time reversibility
+
+[Report](../theories/current/coda-order-reversibility.md) ·
+[Plan](coda-order-reversibility-plan.md) ·
+[Checks](coda-order-reversibility-checks.md) ·
+[Manifest](coda-order-reversibility.sha256)
+
+Stage the 31 external files outside the repository under `$D/` matching the relative paths in [coda-order-reversibility.sha256](coda-order-reversibility.sha256):
+[S782M](../SOURCES.md#s782m-mediterranean-dialects) (`S782M/mediterranean_codas.csv`),
+[S28V](../SOURCES.md#s28v-caribbean-repertoires) (`S28V/rsos211737_si_002.xlsx`),
+[S03](../SOURCES.md#s03-galapagos-codas) (`S03/codasp.galapagos.20260423.csv`),
+[S19A](../SOURCES.md#s19a-retagged-deployment) (`S19A/dswp-2014-2016-retagged-maor-2025.csv`), and
+the 27 launch [S04](../SOURCES.md#s04-may-recordings) `.xls` worksheets under `S04/`.
+Tested on Python 3.14 with `numpy` 2.5.5 and `xlrd` 2.0.2; all three scripts verify all 31 SHA-256 digests before reading data. No raw rows are printed or written to the checkout.
+
+```sh
+python3 -I experiments/coda_order_reversibility.py --test
+python3 -I experiments/coda_order_reversibility.py "$D" --all
+python3 -I experiments/coda_order_reversibility_check.py "$D" --workers 8
+python3 -I experiments/coda_order_reversibility_diagnostics.py "$D"
+```
+
+Expect `5/5` synthetic self-tests to pass (`--test`), `31/31` SHA-256 matches, valid counts `4,878` (`S782M`), `7,395` (`S28V 2018–2020`), `685` (`S03`), `3,068` (`S19A`, 14 dates), and `399` (`S04`, 17 sheets). Primary Test 1 (`COUNT strict_no_pm1`, `BLOCK=10`): `S782M` `ABA +0.0020 (p=0.4695)`, `S28V` `ABA +0.0336 (p=0.0010)` / `LZ +0.0379 (p=0.0250)`, `S03` `ABA +0.0500 (p=0.0180)` / `LZ -0.0326 (p=0.8402)`, pooled `ABA +0.0285 (p=0.0030)` / `LZ +0.0112 (p=0.2058)` (`Inconclusive`). Primary Test 2a (`S19A` single callers): `p_dir = 0.4074` (`by-Whale COUNT`) and `0.3230` (`RHYTHM_DET`) (`No time direction detected`). Primary Test 2b: `S782M` `0.9810`/`0.9003` (`Reversible`), `S03` `0.7245`/`0.1788` (`Reversible`), `S28V` `0.1553`/`0.0225` (L1O `0.0998`, `Inconclusive`). Post-hoc diagnostics: unbiased raw-reversal `S782M strict_no_pm1` `p_rawrev = 0.1904` (and `16/200` vs `3/200` FP at `0.025` on reversible Markov-1 chains); `S19A` pooled `strict_no_pm1` `A-B-A` speaker split `155/233 (66.5%)` `W1-W2-W1` vs `16/233 (6.9%)` `W-W-W`.
+

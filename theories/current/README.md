@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1852 · Deterministic call order, A-B-A return, and time reversibility](coda-order-reversibility.md) · @Against61 [#1852](https://github.com/DenisSergeevitch/whales2human/pull/1852) | Single-caller recordings outside Dominica (`EC2` or Pacific, ≥15 tagged days) with deterministic `COUNT`/`RHYTHM_DET`, `strict_no_pm1`, and raw-reversed whole-day `T_asym` (`collapse(x)` vs `collapse(rev(x))`), plus timed audio for `S28V` `10E → 9E` step-downs. Primary Test 1 was inconclusive across `S782M`/`S28V`/`S03`; `S19A` single callers were reversible (`p = 0.256–0.443`), and `66.5%` of pooled `S19A` `strict_no_pm1` `A-B-A` returns came from two whales alternating. |
 | [T-1374 · An inner clock in calls](inner-clock.md) | No clock. Long even calls hold one speed, and a slow last gap in the Pacific is only weakly tied to the opening. Test what sets that last gap. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T-1376 · Does the last dive count more?](dive-memory.md) | On 43 single-tag dates neighbouring dives are alike in depth and in the silence before them, not clearly in length. Do not shuffle a whale's dives freely in companion tests. |
