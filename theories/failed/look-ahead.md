@@ -24,6 +24,8 @@ A slope of 0.02 would have been found in 69% of made-up sets, 0.04 always. By th
 
 **The second program** takes pairs of moments of one dive with like depth and speed. The one with the longer gap goes deeper in 55.0% on 22 tags from Dominica (p = .006) and in 50.1% on 44 tags from other seas (11,467 pairs, p = .46).
 
+**Without sonar tags** (`no_sonar.py`, after the score). Three tags are of whales exposed to sonar, which the authors of the table drop ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). Two were in the vote. One, `sw16_136a`, stood under Dominica by mistake, because its number looks like one from there. Without them the vote is −0.000 (−0.030 to +0.032, p = .46, 33 tags) and Dominica +0.065 (+0.019 to +0.104, p = .002, 14 tags). Nothing changes.
+
 ## What it means
 
 - As a rule for sperm whales it is out. The next move cannot be read from the gap in this way.
