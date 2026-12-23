@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 by @SeiOkami in [#1980](https://github.com/DenisSergeevitch/whales2human/pull/1980). No discovery changed and the progress bar is unchanged. [Typed tempo in longer untyped codas](theories/current/typed-long-tempo.md): date-held prediction from typed 3–10-click calls beat the frequency-weighted pooled rate baseline by .1201 log-ICI units (95% interval .0597–.1799), including a positive GAL sensitivity. This reused S02 result does not independently verify the clan labels or identify listener use.*
+
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
 *Reviewed 2026-12-23 in [#1862](https://github.com/DenisSergeevitch/whales2human/pull/1862). No discovery changed and the progress bar is unchanged. [Resting before a longer hunt](theories/failed/breath-ahead.md): not supported under the planned definition, and the answer hangs on the silence that ends a hunt. The rest follows the depth of the last hunt. No call between whales involved.*
 
