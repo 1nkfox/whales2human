@@ -3460,6 +3460,10 @@ No manual labels or downloaded code required.
   replace `--all` with `--development` and also pass
   `--development` to the checker on that shorter output.
 
+## T02 · Three openings and movement
+
+[Plan](ordered-motion/plan.md) · [Replay and results](../theories/failed/ordered-motion.md#replay). Expect 579 and 189 windows. O vs U .07709 vs .07707 then .07635 vs .07629 m/s. Rebuild forecasts independently and check alternative tag views.
+
 ## Two-buoy pace test
 
 [Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).

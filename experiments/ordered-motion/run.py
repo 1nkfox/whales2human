@@ -31,7 +31,7 @@ class Case(NamedTuple):
     y: float
 
 
-def read(root):
+def read(root,alternate=False):
     reader = run_path(str(exp/'half-second/sections.py'))
     meta = reader['rows'](root/'roles.csv',roles_sha)
     orig = reader['rows'](root/'dialogues.csv',dialogues_sha)
@@ -55,7 +55,7 @@ def read(root):
             labels[tag].add((r['IDN'],r['Unit']))
         g = (D(r['ICI1'] or 0),D(r['ICI2'] or 0))
         groups[tag,r['REC'],parts.get(i,'')].append((D(r['TsTo']),i,role,g))
-    for tag in dev+later:
+    for tag in (sorted(set(labels)-set(dev+later)) if alternate else dev+later):
         (animal,unit), = labels[tag]
         mat = loadmat(files[tag][0],variable_names=['A','p','pitch','fs'],squeeze_me=True)
         fs = D(str(float(mat['fs'])))
@@ -268,7 +268,7 @@ if __name__=='__main__':
     rows = samples[D(0)]
     for name in ['main','id','unit']:
         evaluate(rows,name)
-    for tag in dev+later:
+    for tag in (sorted(set(labels)-set(dev+later)) if alternate else dev+later):
         evaluate([r for r in rows if r.group[0]!=tag],'omit-'+tag)
     evaluate([r for r in rows if r.group[0] not in ('061b','106a','091a')],'clock')
     for offset in map(D,('-.5','.5')):
