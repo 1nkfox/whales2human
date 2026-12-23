@@ -38,3 +38,48 @@ python3 -I experiments/task_role_control_check.py --archive "$P/hcrcmaptask.nxtf
 ```
 
 Both commands must verify the archive SHA-256 before reading annotations. The checker will independently extract run times and role direction from the archive; it must reproduce eligible counts, matched sample sizes, hit shares, and the eight leave-one-group-out summaries. Do not score or execute these replay commands until the coordinator verifies the Draft PR for this plan.
+
+## 23 December 2026 · Implementation details added after review
+
+This note records the scored implementation and corrects the original plan where they differ. The plan above is preserved. [Independent review by @YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/2010#pullrequestreview-6480549633)
+
+### Runs, windows and matching
+
+1. Read the pinned archive's timed-unit XML files in filename order. Use direct child elements named `w` or `tu` and the punctuation and category filters above. Take `starttime` and `endtime`, falling back to `start` and `end` when absent or empty. Lowercase the text and strip characters outside `[a-z']`. Sort the retained entries by (start, end, cleaned word, ID) and group each speaker's entries into runs. The merge condition is next start minus the current run's latest end strictly below 0.5 s. Extend the end to the maximum end of all words in the run, and label the run with its first word. Keep speakers with at least 20 runs. Filename order makes the conversation order within each group lexical and the speaker order within each conversation `f`, then `g`.
+2. In each window and for each target speaker B, use a stable end-time sort for both speakers. A target B run must start more than 0 and at most 30 s after the previous B run ends. Its cue is the last A run in end order with end strictly after the previous B end and **strictly before** the new B start. A cue ending exactly at the new B start is excluded. For the older-A predictor, use the last A run in the same window whose end is **at or before the previous B end**. This older A may overlap the previous B, and a tie at its end qualifies. The previous two B runs are taken from that window's B sequence. Missing older A or second-previous B is an all-zero indicator vector.
+3. For each full sample index `i=0..199`, seed a new NumPy `default_rng([20261222, i])`. Concatenate fresh permutations of the held-out group indices in the hash order above until there are at least 14 entries. Assign one group to each of the 14 date slots from this list, in order. Draw the following window sizes in pairs, in the displayed order within each date slot (84 windows and 897 requested pairs).
+
+   ```text
+   22 16 2 18 7 6 14 13 13 7 3 30 14 30 30 30 30 30 30 30 4
+   24 22 17
+   5 5 3 1 3 1 18 24 30 4 8 5 6 13 12 2 8
+   20 3 7 9 5 2 3 13 1 6 6
+   6 1 3 2 8 8 13
+   8 7
+   17 2 28 3 4
+   6 3 5 5 8 3
+   12 8 7
+   15 2
+   11
+   5 6
+   11 1
+   7 7
+   ```
+
+4. For each requested size `n`, draw a conversation index with `rng.integers(number_of_conversations)`, then a first-speaker slot with `rng.integers(2)`, both from the orders in step 1. The other speaker takes the second slot. Sort the eligible target start times from both speakers together, retaining ties. If there are fewer than `n`, retry from the conversation draw in the same group, up to 500 attempts total. Otherwise draw `i0=rng.integers(number_of_eligible_starts - n + 1)`. Use the start at zero-based index `i0+n-1` as the upper bound `hi`. Sort all run ends strictly below `hi` and binary search this list for the latest lower bound `lo` that retains at least `n` eligible pairs when both speakers are restricted to runs with end `≥ lo` and start `≤ hi`. The search starts with the lowest end as its lower index and the list length as its upper sentinel. An eligible count equal to `n` moves the lower index up. Recount pairs inside the accepted window. Several targets at the same upper boundary are kept if eligible.
+5. Pool all runs for the symbol dictionary in sample window order, first-speaker slot then second-speaker slot, in end order within each slot. Use `Counter.most_common(9)` (ties by first occurrence) and map every remaining label to the tenth symbol. Order the event list by sample window, then target slot (first then second), then ascending target run index. The implementation uses this order for both role-direction candidate arrays. Count common group support before matching and apply the coverage gates above. With one fresh `default_rng([20261223, i])`, call `rng.choice(indices, m, replace=False)` first for target `f` and then for target `g`, and keep the returned order, including when the candidate array already has length `m`. This differs from the group/conversation/time sort specified above.
+
+### Fit, table and null
+
+- For each direction fit ridge once on the `m` matched events. Stack one-hot vectors for B's previous run, second-previous run and older A, then the natural logs of the two gaps plus 0.05 s (target start minus previous B end, and target start minus cue end). Finish with date-by-target-slot indicators in order `2*date + slot`, with two columns per date from zero through the largest date in the matched events. The target symbol is one-hot. With outcome matrix `Y` and predictor matrix `X`, solve `(XᵀX+I)W=XᵀY`, penalizing every column with weight 1. Subtract the column means from the residuals `Y−XW`.
+- For target symbol `s`, set `q[s] = (number of matched B targets with symbol s)/m + 1/m`, without renormalizing. Sum centered residuals by heard label `h` and divide cell `(h,s)` by **`√((n_heard[h]+1) q[s])`**, where `n_heard[h]` is the heard count in the current observed or shifted alignment. The added heard count also defines the scale for unseen heard labels.
+- For each label `h`, count matched transitions from B's previous-run symbol `h` to each target symbol `s`. Add `q[s]` to each target cell and normalize the row by its sum to get `P[s|h]`. From heard row `h` remove the copy direction `(1[s=h]−q[s])/√q[s]`, then B's usual next-symbol direction **`(P[s|h]−q[s])/√q[s]`**. Orthogonalize the latter against the normalized copy row before removing it. Normalize each direction by its Euclidean norm with a floor of `10⁻⁹`. Sum the squares of the remaining cells.
+- Use the full source-run sequence within each accepted window to make null blocks, in the same sample window and target-slot order used for events. Each target slot contributes its opposite speaker's run blocks in end order, including blocks with no matched cue. Take blocks of eight runs, attaching a short remainder to the final block (one block if the sequence is shorter than eight). Score zero shifts first without a draw. For each of the 99 turns, draw `rng.random(number_of_blocks)` once in block order, multiply elementwise by block length and take the integer part. The new cue label is at the block start plus (cue's within-block index + shift) modulo block length. Hold the fit, habit directions, timings and all other labels fixed. Count a null score as large when it is at least the observed score minus `10⁻¹²`. Recompute the heard counts for each shift and use the same scale formula as for the observed score.
+- Draw null shifts with a fresh `default_rng([20261224, i, d])` for each direction (`d=0` for `g→f`, `d=1` for `f→g`). In each leave-one-group-out replay remove the group before drawing sample windows, keep the remaining groups in order, and restart the sampling and matching generators at the same seeds above. Use `default_rng([20261224, i, 2 + j, d])` for its null shifts, with `j` the omitted group's zero-based index in full hash order. A leave-one-group-out gap enters the scorer's verdict only when at least 180 of its 200 samples pass coverage.
+
+The scorer reconstructs the windows and fits the directional statistic. The supplied checker reads the score exports and checks the source digest, licence and role-file manifest, full-sample coverage and hit flags, and summary arithmetic. In the checker command, `--samples` names the full score CSV. To replay from the repository root, set `MAPTASK_ZIP` to the pinned archive in a writable private directory and `OUT` to an existing output directory.
+
+```sh
+python3 -BI experiments/task_role_control.py --archive "$MAPTASK_ZIP" --samples 200 --turns 99 --output "$OUT/full.csv" --loo-output "$OUT/loo.csv"
+python3 -BI experiments/task_role_control_check.py --archive "$MAPTASK_ZIP" --turns 99 --samples "$OUT/full.csv" --loo "$OUT/loo.csv"
+```
