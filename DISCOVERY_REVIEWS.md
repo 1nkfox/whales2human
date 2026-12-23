@@ -2943,6 +2943,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
 *Reviewed 2026-12-22 in [#1689](https://github.com/DenisSergeevitch/whales2human/pull/1689). No discovery changed. [Paired pitch rhythm](theories/failed/paired-pitch-rhythm.md) worsened the forecast on four reused dates. Six irregular openings give too little evidence about spacing. No progress check changed.*
+*Reviewed 2026-12-22 in [#1515](https://github.com/DenisSergeevitch/whales2human/pull/1515), author @egbred. No discovery changed. The [S06 entry](SOURCES.md#s06-depth-and-posture) now names a host that serves the v2 files to scripts, with a check that its catalogue hashes equal all 57 pins in this repository. No analysis was run.*
 
 2026-12-22 · [#1692](https://github.com/DenisSergeevitch/whales2human/pull/1692) · No discovery changed. [T-1692 · Opposite depth cues](theories/failed/depth-disagreement.md) improved the forecast of the next vertical rate in one season and worsened it in the other. [Simultaneous shared depth](discoveries/shared-depth.md) and the progress bar stand.
 
