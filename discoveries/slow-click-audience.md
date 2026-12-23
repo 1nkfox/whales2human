@@ -1,4 +1,4 @@
-# NEW · Slow clicks are as common with six hunting whales around as with one
+# T-2122 · Slow clicks are as common with six hunting whales around as with one
 
 Male sperm whales make *slow clicks*, one every 5 to 8 seconds, thought to be a signal to other whales. Many animals call more when more ears are near. **We see nothing of that here.** Slow clicks turn up in 11% of recordings with one hunting whale and in 11% of those with six or more.
 
