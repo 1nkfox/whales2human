@@ -1,0 +1,37 @@
+# T-2011 · Do sperm whales listen farther with the nose down?
+
+**Not off Norway.** Off Dominica the gap between searching clicks was 9% shorter with the nose straight up than level, on 21 of 22 tags ([#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908)). As the gap waits for the echo, those whales seem to listen farther down than up. We foretold the same for males off Norway. **It failed, and leans the other way:** from level to straight up the gap changes by +6.6% (95% from −0.4 to +13.5, one-sided p = .95 over dates). A second program finds nothing (49% of pairs). So it is no rule of the species.
+
+2026-12-23 · planned prediction failed on new whales · @boris-timofeenko · [#2011](https://github.com/DenisSergeevitch/whales2human/pull/2011) · [Plan and power](../../experiments/look-down/plan.md) in [10326de](https://github.com/boris-timofeenko/whales2human/commit/10326de15039e03645a665f7b49ad38c47b3a334), before any gap was set against the pitch off Norway · [Output](../../experiments/look-down/results/)
+
+## Result
+
+Trains of usual clicks at the bottom of dives, before any sonar: 2,248 trains, 11 tags, 10 dates. Depth, place in the dive and chases next to the train are taken out.
+
+| | Off Norway | Foretold from Dominica |
+| --- | ---: | ---: |
+| **From level to straight up** | **+6.6% (−0.4 to +13.5)** | −9.4% (−11.8 to −6.9) |
+| Tags in the foretold direction | 4 of 11 | 21 of 22 |
+| Second program: of two near trains the one that points lower has the longer gap | 49.0% of 3,598 pairs | over 50% |
+
+A change of 9% would have been found in 89% of made-up sets. The whales differ among themselves, from −14 to +23%.
+
+## What it means
+
+- **What a sperm whale hears above and below it is a matter of the place.** Off Dominica the hunt goes on far above a deep floor. Off Norway the whales hunt at many depths and near the floor too. We have not tested these reasons.
+- **Take the tilt of the nose into account by place** when you model the gap. Do not carry the 9% of Dominica elsewhere.
+- **It is a check on a neighbour.** The same table and like programs gave a clear yes to another pattern from Dominica, that turning slows as clicks come further apart ([#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002)). Here they give a no. So the table does not say yes to everything.
+
+## Limits
+
+- 11 tags. The pitch is a mean over a train of some 40 s.
+- Depth here is that of the whale. The distance to the floor is not in the score.
+- The table was used here for other questions.
+
+## What to preserve
+
+- A pattern from Dominica needs another sea. This is the fourth that did not travel. One did.
+
+## Credit
+
+**Saana Isojunno and colleagues** with the 3S team, [S299R](../../SOURCES.md#s299r-regular-search-trains). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
