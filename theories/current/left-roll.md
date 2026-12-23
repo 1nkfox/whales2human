@@ -43,6 +43,7 @@ The side of the kind stands in all three, and is a little clearer without the fa
 - **A tag that sits crooked** shifts the zero of the roll. We moved the zero by hand by up to 30 degrees each way: 59 to 63%, 15 to 17 whales. With the zero set by the surface it is 61.5%.
 - **Full turns.** A turn of 300 degrees one way passes every angle, so the zero does not matter. 1,175 of them: **66.2% by the left, 15 of 17 whales** (p < .0001).
 - **How far over.** Any limit from 90 to 170 degrees gives 59 to 63%.
+- **Dates in place of whales** (`dates.py`, added on 2026-12-23 in [#1993](https://github.com/DenisSergeevitch/whales2human/pull/1993)). Whales tagged on one day share the sea. With each of the 14 dates as one voice it is 60.9% by the left (57.7 to 64.0), over half on 13 of 14, exact p = .0002. Without the three tags with a turned axis it is 63.2% (60.1 to 66.0), again 13 of 14.
 - **The tag pulls the whale to its side.** The files hold the axes of the tag and of the whale, so one can see how the tag sat. 15 sat on the left flank and 10 on the right. The preference is the same: 62.7% (p = .0001) and 59.8% (p = .03). For a tag on the midline the fit gives 61%.
 - **A reaction to the tagging.** It should wear off. First half of the rolls of each tag 64%, 17 of 17 whales, second half 61%, 15 of 17.
 
