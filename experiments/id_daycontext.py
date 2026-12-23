@@ -27,6 +27,8 @@ dates = defaultdict(set)
 latest = {}
 held = defaultdict(Counter)
 counts = Counter()
+ambiguous = Counter()
+units_by_id = defaultdict(set)
 with s01.open(encoding='utf-8-sig') as f:
     for i,r in enumerate(csv.DictReader(f),2):
         if not 1<=int(r['codaNUM2018'])<=4930:
@@ -35,6 +37,10 @@ with s01.open(encoding='utf-8-sig') as f:
         if i in lines:
             mapped.add(d)
         n,u = r['IDN'],r['Unit']
+        if n and not n.isdigit():
+            ambiguous['prior' if d.year<2010 else 'held' if d.year==2010 else 'later']+=1
+        if n.isdigit() and int(n) and u:
+            units_by_id[n].add(u)
         if not n.isdigit() or not int(n) or not u:
             counts['unavailable']+=1
         elif d.year < 2010:
@@ -48,12 +54,15 @@ with s01.open(encoding='utf-8-sig') as f:
         else:
             counts['later']+=1
 print('historical',dict(counts))
+print('ambiguous',dict(ambiguous),'multi_unit',sum(len(v)>1 for v in units_by_id.values()))
 rosters = defaultdict(set)
+alternate = defaultdict(set)
 it = openpyxl.load_workbook(photos,read_only=True,data_only=True)['Pix'].values
 head = next(it)
 for row in it:
     r = dict(zip(head,row))
     if str(r['IDN']).isdigit() and int(r['IDN']) and r['Class']!='M':
+        alternate[r['DateTime'].date()].add(str(int(r['IDN'])))
         rosters[date(r['Year'],r['Month'],r['Day'])].add(str(int(r['IDN'])))
 
 
@@ -74,6 +83,7 @@ def fmt(values):
 def run(unmapped, by_dates, equal_ids):
     daily = defaultdict(list)
     total = Counter()
+    missing = set()
     for (d,u),targets in sorted(held.items()):
         if unmapped and d in mapped:
             continue
@@ -89,6 +99,8 @@ def run(unmapped, by_dates, equal_ids):
         yesterday = rosters[latest[u]]
         choices = [winners(freq,seen) for seen in [set(),rosters[d],yesterday]]
         unseen = sum(v for n,v in targets.items() if n not in freq)
+        missing.update((u,n) for n in targets if n not in freq)
+        total['alternate_unpictured']+=sum(v for n,v in targets.items() if n not in alternate[d])
         unpictured = sum(v for n,v in targets.items() if n not in rosters[d])
         total['eligible']+=size
         total['unseen']+=unseen
@@ -100,8 +112,8 @@ def run(unmapped, by_dates, equal_ids):
                   for selected in choices]
         daily[d].append(scores)
         print(d,u,size,len(targets),unseen,unpictured,len(freq),len(set(freq)&rosters[d]),
-              int(choices[0]!=choices[1]),fmt(scores))
-    print('counts',dict(total))
+              int(choices[0]!=choices[1]),*[len(c) for c in choices],fmt(scores))
+    print('counts',dict(total),'distinct_new',len(missing))
     by_day = {d:average(v) for d,v in daily.items()}
     for d,values in by_day.items():
         print('date',d,fmt(values))
@@ -112,7 +124,7 @@ def run(unmapped, by_dates, equal_ids):
     print('mean',len(by_day),fmt(average(by_day.values())))
 
 
-print('date unit rows distinct_IDs unseen unpictured candidates seen_candidates changed base photo previous')
+print('date unit rows distinct_IDs unseen unpictured candidates seen_candidates changed tiesBase tiesPhoto tiesPrevious base photo previous')
 for unmapped in (True,False):
     for by_dates,equal_ids in [(False,False),(True,False),(False,True)]:
         print('unmapped',unmapped,'train_by_dates',by_dates,'equal_test_IDs',equal_ids)
