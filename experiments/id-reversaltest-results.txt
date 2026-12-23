@@ -126,3 +126,10 @@ drop stem sw143a_Coda_7 spectrum reversed ordinary balanced 1.0 1.0 balanced all
 drop stem sw143a_Coda_8 spectrum reversed ordinary balanced 1.0 1.0 balanced all 1.0 0.94074 0.8506 0.94405 0.45615 0.5 0.45552
 drop block 2018-05-20 spectrum reversed ordinary balanced 1.0 1.0 balanced all 1.0 0.91667 0.91667 1.0 0.5 0.5 0.83333
 drop block 2018-05-23 spectrum reversed ordinary balanced 1.0 1.0 balanced all 1.0 0.93535 0.8461 0.94351 0.44459 0.5 0.45299
+diagnostic Remote reversal spectrum and level
+all trials files hits equal_files 30 13 29.0 26.0 0.974359 0.782051
+file swaps tail 1024 8192
+shift -1 hits equal_files 30.0 1.0
+shift 1 hits equal_files 30.0 1.0
+no203_223 trials files hits equal_files 14 10 14.0 11.0 1.0 0.75
+dated trials files hits equal_files 7 5 7.0 5.0 1.0 0.7

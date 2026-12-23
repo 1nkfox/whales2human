@@ -2,7 +2,7 @@
 from collections import Counter
 import csv
 from hashlib import file_digest,sha256
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 import re
 import sys
@@ -40,6 +40,9 @@ def inputs(panel):
                 files.setdefault(p.stem,{})[p.suffix.lower()] = p
     assert len(files)==(33 if panel=="Remote" else 27)
     return files
+
+
+checks = []
 
 
 def examples(panel):
@@ -95,6 +98,15 @@ def examples(panel):
             seen_cuts.update(hashes)
             clipped = int(abs(clips.astype(float)).max()>=.999*32768)
             counts["clipped"]+=clipped
+            if remote and rev and not clipped:
+                assert idx.min()>=ms and idx.max()+ms<len(x)
+                delta = []
+                for shift in (-ms,ms):
+                    block = x[idx+shift].astype(float)
+                    pair = spectrum(block-block.mean(axis=-1,keepdims=True)).mean(axis=2)
+                    diff = pair[:,0]-pair[:,1]
+                    delta.append((1+float(np.sign(diff[0]@diff[1])))/2)
+                checks.append((name,i,j,*delta))
             yield dict(panel=panel,stem=name,block=group(name),row1=i,row2=j,
                        reversed=rev,clipped=clipped),t,clips.astype(float),x[idx-30*ms].astype(float)
     print(panel,"support",dict(counts))
@@ -171,3 +183,20 @@ with (here/"id-reversaltest-decisions.csv").open("w") as f:
     writer = csv.DictWriter(f, fieldnames=records[0],lineterminator="\n")
     writer.writeheader()
     writer.writerows(records)
+
+print("diagnostic Remote reversal spectrum and level")
+subset = [r for r in records if r["panel"]=="Remote" and r["reversed"] and not r["clipped"]]
+assert [(r["stem"],r["row1"],r["row2"]) for r in subset]==[c[:3] for c in checks]
+for tag,sub in [("all",subset),("no203_223",[r for r in subset if r["block"] not in ("CETI23-203","CETI23-223")]),
+                ("dated",[r for r in subset if r["block"].startswith("20")])]:
+    files = sorted({r["stem"] for r in sub})
+    mat = np.array([rates([r for r in sub if r["stem"]==file])[:2] for file in files])
+    print(tag,"trials files hits equal_files",len(sub),len(files),*(rates(sub)[:2]*len(sub)),
+          *np.round(mat.mean(axis=0),6))
+    if tag=="all":
+        delta = mat[:,0]-mat[:,1]
+        null = np.array(list(product((-1,1),repeat=len(files))))@delta
+        print("file swaps tail",int((null>=delta.sum()-1e-12).sum()),len(null))
+        for shift,k in [(-1,3),(1,4)]:
+            means = [np.mean([c[k] for c in checks if c[0]==file]) for file in files]
+            print("shift",shift,"hits equal_files",sum(c[k] for c in checks),round(float(np.mean(means)),6))
