@@ -1,5 +1,143 @@
 # Does the earlier roll association survive body-axis measurement?
 
+**Unresolved under the recorded rule.** On 243 pairs from 11 reused Dominica
+dates, adding the later pulse-spacing flag reduced date-weighted loss
+by **0.30%** for earlier Euler returning roll and **12.87%** for earlier
+body-axis returning roll. Euler fell below the planned 3% recurrence
+threshold. The greater axial saving was sensitive to the encounter
+group, the sensor window and steep pitch.
+
+2026-12-23 · @SeiOkami with OpenAI Codex ·
+[T-536 follow-up, #2350](https://github.com/DenisSergeevitch/whales2human/pull/2350) ·
+[Parent result](../../theories/failed/roll-return.md) ·
+[Original plan commit](https://github.com/SeiOkami/whales2human/blob/fc3f2104fbc83e17a7cb5ed0fabffbd24b2e3724/experiments/precall-roll-frame/plan.md).
+The original forward verdict stands.
+
+## Identical cases and different roll measures
+
+T-536's exploratory analysis linked a later pulse-spacing change to
+less earlier Euler roll-and-return. The acoustic flag compares the
+median pulse spacings of adjacent marked nonwearer codas with similar
+openings on one tag. It is available only after the second coda.
+Both measures use four seconds ending before the first coda. Euler
+sums the signed wrapped differences of the stored roll angle. Axial
+uses the longitudinal component of the shortest relative rotation
+every 0.5 s. Both keep the smaller of the positive and negative travel
+totals and apply log(1 + degrees). Both history models include the
+corresponding earlier motion and the same other context, including the
+retrospective acoustic descriptors.
+
+Both use the same 243 pairs, of which 77 are flagged. Nine of 11 dates
+have both flag states. Seven grouped folds join nearby dates and repeated
+named wearers. Each fit leaves one of those groups out and weights dates
+equally. The multiple-date groups are 19 and 26 March 2015
+(repeated wearer) and 31 March, 1 April, 7 April and 10 April 2015
+(the date and repeated-wearer rules together).
+
+Among 2,790 adjacent candidates in the accepted tag panel, exclusions
+in gate order total 12 tied starts, 121 recording boundaries, 1,636
+wearer or uncertain credits, 12 invalid click counts or gaps, 70 long
+start separations, 160 overlaps, 15 missing pulse medians and 472
+opening mismatches. After those gates, 32 failed the pulse floor,
+seven the minimum gap and ten the attachment margin. No same-tag
+wearer copy or nonfinite motion caused an additional exclusion.
+
+## Paired losses
+
+| Earlier outcome | Four-second persistence | History | History + pulse flag | Relative saving |
+| --- | ---: | ---: | ---: | ---: |
+| Euler returning roll | .977827 | .965502 | .962575 | +.003032 |
+| Axial returning roll | 1.047406 | .725792 | .632388 | +.128692 |
+
+Loss is squared log-degree error. Relative saving is divided by that
+geometry's history loss. Pulse slopes were negative in all seven folds
+for each measure. Euler's one-sided rotation tail was .053, above .05.
+Euler minus axial relative saving was **−.125660**, with rotation
+tail .589, descriptive grouping sign tail 92/128, and a descriptive
+delete-group interval of −.567 to +.316. Refitting after each whole
+group deletion gave −.211 to +.066. Deleting the group linked to
+31 March changed the contrast to +.066.
+
+| Date | Pairs | Flagged | Euler saving | Axial saving | Euler minus axial |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 3 | 0 | +.055 | +.174 | −.120 |
+| 2014-04-29 | 12 | 2 | +.085 | +.163 | −.077 |
+| 2015-03-02 | 89 | 38 | −.004 | −.087 | +.083 |
+| 2015-03-19 | 14 | 9 | +.212 | +.209 | +.003 |
+| 2015-03-26 | 22 | 7 | +.064 | −.082 | +.147 |
+| 2015-03-31 | 50 | 6 | +.032 | +.012 | +.020 |
+| 2015-04-01 | 13 | 6 | −.169 | −.127 | −.042 |
+| 2015-04-07 | 11 | 2 | +.025 | −.006 | +.031 |
+| 2015-04-10 | 1 | 1 | −.570 | +.884 | −1.454 |
+| 2016-04-12 | 5 | 2 | +.239 | +.126 | +.113 |
+| 2016-04-24 | 23 | 4 | +.065 | +.150 | −.085 |
+
+Per-date savings use the global history loss for their own geometry.
+The 10 April pair (S19A rows 2916–2917, header at row 1) increased
+Euler loss from .219 to .770 yet lowered axial loss from 2.784 to 2.142.
+It represents one of the 11 date weights. On 2 March, rows 230–231
+went the other way. Euler error dropped from .756 to .364 and axial
+error rose from 1.094 to 2.106. The optional local paired-loss export
+lists both errors for every observation.
+
+| Sensitivity | Pairs | Dates / mixed | Euler saving | Axial saving | Euler minus axial |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Forward comparator | 243 | 11 / 9 | −.0664 | +.0583 | −.1247 |
+| Earlier window shifted 1 s earlier | 243 | 11 / 9 | −.0112 | +.0414 | −.0526 |
+| Earlier window shifted 2 s earlier | 243 | 11 / 9 | +.0002 | −.0222 | +.0224 |
+| Pitch within ±60° | 146 | 6 / 6 | −.0021 | −.0266 | +.0245 |
+| Omit 091a | 230 | 10 / 8 | +.0275 | +.1475 | −.1199 |
+| Tag-position audit marks the interval as OK | 199 | 8 / 7 | +.0083 | +.0324 | −.0241 |
+| Greedy disjoint cases | 130 | 11 / 9 | +.0177 | +.0481 | −.0304 |
+
+The forward row is a secondary comparison on reused encounters with
+no forward acceptance rule. It leaves the original failed forward
+forecast in place. The axial measure's larger nominal saving did not
+persist after the 2 s earlier shift or the pitch restriction.
+
+Alternating ±5° steps about the transverse axis at 60° pitch produced
+34.338° Euler return and 0° axial return in a noiseless test. Alternating
+the same steps about the body x axis returned exactly 20° by both.
+This demonstrates a way Euler roll can mix with transverse motion.
+The data decision remains unresolved because the earlier Euler
+association did not meet the recurrence gate on this stricter sample
+and the estimated difference was unstable. No independent sensor
+monitored attachment or calibrated the physical body axis throughout
+these windows. The annotation has no continuous negative coverage
+or independent source-path verification. Fresh synchronized audio
+and independently verified mount orientation on new encounters would
+separate these explanations.
+
+## Reproduce
+
+Use [S06 v2](../../SOURCES.md#s06-depth-and-posture) from Jacobs et al.
+and the Dominica Sperm Whale Project (CC BY 4.0). Put the 11
+[listed](plan.md#inputs-and-exposure) MAT files in an explicit external
+folder. Use Assayag et al.'s pinned
+[S19A table](../../SOURCES.md#s19a-retagged-deployment), named retag.csv
+below. Separate terms for that table remain unverified. Both programs
+verify source hashes. T-1632 by @yesetsissenov supplies repository
+attachment and tag-position estimates. Neither raw data nor a complete
+source-row table appears here.
+
+Run with Python 3.11, NumPy 1.26.4 and SciPy 1.16.2. Set the numerical
+libraries to one thread. In a POSIX shell, from the checkout root:
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I experiments/precall-roll-frame/score.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
+python -I experiments/precall-roll-frame/check.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
+~~~
+
+Pass --details with an explicit private output path to the scorer to export
+row-level losses. The checker reconstructs eligibility and grouping from
+the pinned inputs, obtains signed rotation vectors by explicit matrices
+and solves the weighted ridge models by augmented least squares. Both
+programs give the nominal row digest
+ec2437efad4053c4d983e6409ec607e0aece36a5bced11613f5f87fd8dba23cf
+and reproduce the six losses and paired contrast to nine printed
+decimal places.
+
 ## Before scoring
 
 The plan's SHA-256 for the repository's attachment estimates omitted a zero.
