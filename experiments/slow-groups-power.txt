@@ -136,6 +136,22 @@ no preferred size; voices of 14 July, ramp                     dates 29.0  D +0.
 70%; 8 voices; missed 20%, false 0%                            dates 29.0  D +2.39 (+1.87 to +2.91)  sure +1.37 on 13.4  main 1.000  one size 0.780  (pace per file 0.990)
 60%; 8 voices; missed 10%, false 10%                           dates 29.0  D +2.36 (+1.71 to +2.97)  sure +1.03 on 19.7  main 1.000  one size 0.845  (pace per file 0.980)
 70%; 8 voices; missed 10%, false 10%                           dates 29.0  D +2.92 (+2.31 to +3.68)  sure +1.18 on 20.2  main 1.000  one size 0.955  (pace per file 0.990)
+1 click in 4 lost evenly; drift 5%, ramp; jitter 2%, 10% in a third dates 29.0  D +31.34 (+30.13 to +32.42)  sure +1.75 on  6.0  main 1.000  one size 0.010  (pace per file 0.980)
+1 click in 4 lost evenly; drift 5%, wave; jitter 2%, 10% in a third dates 29.0  D +31.02 (+29.82 to +32.06)  sure +1.74 on  6.1  main 1.000  one size 0.015  (pace per file 0.615)
+1 click in 4 lost evenly; drift 5%, ramp; jitter 3%, 14% in a third dates 29.0  D +28.09 (+26.71 to +29.23)  sure +2.02 on 13.5  main 1.000  one size 0.740  (pace per file 1.000)
+1 click in 4 lost evenly; drift 5%, wave; jitter 3%, 14% in a third dates 29.0  D +27.99 (+26.77 to +29.22)  sure +1.99 on 13.1  main 1.000  one size 0.725  (pace per file 1.000)
+1 click in 4 lost evenly; drift 5%, ramp; jitter 3%, 18% in a third dates 29.0  D +24.93 (+23.78 to +26.11)  sure +2.07 on 17.4  main 1.000  one size 0.980  (pace per file 1.000)
+1 click in 4 lost evenly; drift 5%, wave; jitter 3%, 18% in a third dates 29.0  D +25.10 (+23.80 to +26.18)  sure +1.99 on 16.1  main 1.000  one size 0.960  (pace per file 0.995)
+1 click in 5 lost evenly; drift 5%, ramp; jitter 2%, 10% in a third dates 29.0  D +36.20 (+34.36 to +37.88)  sure +1.67 on  5.3  main 1.000  one size 0.000  (pace per file 0.965)
+1 click in 5 lost evenly; drift 5%, wave; jitter 2%, 10% in a third dates 29.0  D +35.65 (+33.86 to +37.48)  sure +1.61 on  5.8  main 1.000  one size 0.005  (pace per file 0.570)
+1 click in 5 lost evenly; drift 5%, ramp; jitter 3%, 14% in a third dates 29.0  D +30.66 (+29.10 to +32.25)  sure +1.53 on 15.2  main 1.000  one size 0.855  (pace per file 0.995)
+1 click in 5 lost evenly; drift 5%, wave; jitter 3%, 14% in a third dates 29.0  D +30.57 (+29.09 to +31.96)  sure +1.39 on 14.9  main 1.000  one size 0.870  (pace per file 0.980)
+1 click in 5 lost evenly; drift 5%, ramp; jitter 3%, 18% in a third dates 29.0  D +26.32 (+24.79 to +28.03)  sure +1.27 on 21.0  main 1.000  one size 0.935  (pace per file 0.995)
+1 click in 5 lost evenly; drift 5%, wave; jitter 3%, 18% in a third dates 29.0  D +26.38 (+24.96 to +27.80)  sure +1.25 on 20.6  main 1.000  one size 0.920  (pace per file 0.960)
+1 click in 4 lost evenly; same, ramp; 3%, 14% in a third; 2-3.5 min dates 29.0  D +19.84 (+18.95 to +20.65)  sure +1.67 on  7.2  main 1.000  one size 0.030  (pace per file 0.925)
+1 click in 4 lost evenly; same, wave; 3%, 14% in a third; 2-3.5 min dates 29.0  D +19.85 (+18.92 to +20.74)  sure +1.67 on  6.6  main 1.000  one size 0.015  (pace per file 0.675)
+1 click in 4 lost evenly; same, ramp; 3%, 18% in a third; 2-3.5 min dates 29.0  D +17.60 (+16.68 to +18.58)  sure +1.78 on 10.0  main 1.000  one size 0.270  (pace per file 0.985)
+1 click in 4 lost evenly; same, wave; 3%, 18% in a third; 2-3.5 min dates 29.0  D +17.83 (+16.84 to +18.66)  sure +1.72 on  9.0  main 1.000  one size 0.165  (pace per file 0.940)
 one date, 22 voices, 20% in one size, missed 0%:  D +2.6 / +5.2 / +7.9   sure -0.5 / +1.2 / +3.0
 one date, 22 voices, 30% in one size, missed 0%:  D +6.2 / +10.1 / +13.1   sure +0.1 / +2.1 / +4.7
 one date, 22 voices, 40% in one size, missed 0%:  D +11.7 / +15.3 / +19.9   sure +1.1 / +3.2 / +6.5

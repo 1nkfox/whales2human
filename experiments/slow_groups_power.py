@@ -57,10 +57,12 @@ def pace(rng, shape, first, length):
     return (lambda t: side * 12 ** .5 * ((t - first) / length - .5)) if shape == "ramp" else lambda t: 2 ** .5 * np.sin(2 * np.pi * (t - first) / wave + start)
 
 
-def fading(rng, every, drift, jitter, shape, gone=1):
-    """An even series of 2 to 7 minutes, one click every 4 to 6 s, the last `gone` of every `every` clicks lost."""
-    m, length = rng.uniform(4, 6), rng.uniform(120, 420); t = [rng.uniform(5, 590 - length)]; u = pace(rng, shape, t[0], length)
-    while t[-1] < t[0] + length: t.append(t[-1] + m * max(.3, (1 + drift * u(t[-1])) * (1 + jitter * rng.normal())))
+def fading(rng, every, drift, jitter, shape, gone=1, loose=None, span=(120, 420)):
+    """An even series of 2 to 7 minutes (span, in s), one click every 4 to 6 s, the last `gone` of every `every` clicks lost.
+    loose: the jitter in one unbroken third of the series, at a random place."""
+    m, length = rng.uniform(4, 6), rng.uniform(*span); t = [rng.uniform(5, 590 - length)]; u = pace(rng, shape, t[0], length)
+    a = t[0] + length * rng.uniform(0, 2 / 3) if loose else 0; spread = lambda x: loose if loose and a <= x < a + length / 3 else jitter
+    while t[-1] < t[0] + length: t.append(t[-1] + m * max(.3, (1 + drift * u(t[-1])) * (1 + spread(t[-1]) * rng.normal())))
     return np.array([x for i, x in enumerate(t[:-1]) if i % every < every - gone])
 
 
@@ -72,10 +74,10 @@ def drifting(rng, drift, jitter, shape, **how):
     return t[t < END]
 
 
-def made(rng, like=None, shape=None, drift=0., jitter=.03, every=0, gone=1, **how):
+def made(rng, like=None, shape=None, drift=0., jitter=.03, every=0, gone=1, loose=None, span=(120, 420), **how):
     """One voice. like: take drift and jitter of one development voice of that place."""
     if like: drift, jitter = (x / 100 for x in VOICES[like][rng.integers(len(VOICES[like]))])
-    if every: return fading(rng, every, drift, jitter, shape, gone)
+    if every: return fading(rng, every, drift, jitter, shape, gone, loose, span)
     return drifting(rng, drift, jitter, shape, **how) if shape else series(rng, rng.choice(CLICKS), **how)
 
 
@@ -125,6 +127,9 @@ ROWS += [(f"1 click in {n} lost evenly; drift 10%, {s}", 8, dict(every=n, drift=
 ROWS += [(f"2 clicks in {n} lost together; voices of Norway, ramp", 8, dict(every=n, gone=2, like="Norway", shape="ramp")) for n in (5, 6, 7)]
 ROWS += [(f"2 clicks in {n} lost together; voices of Norway, ramp; 24 a date", 24, dict(every=n, gone=2, like="Norway", shape="ramp")) for n in (5, 6)]
 ROWS += [(f"{p:.0%}; 8 voices; missed {m:.0%}, false {f:.0%}", 8, dict(share=p, missed=m, false=f)) for m, f in ((.1, 0), (.2, 0), (.1, .1)) for p in (.6, .7)]
+ROWS += [(f"1 click in {n} lost evenly; drift 5%, {s}; jitter {j:.0%}, {k:.0%} in a third", 8, dict(every=n, drift=.05, jitter=j, loose=k, shape=s))
+         for n in (4, 5) for j, k in ((.02, .1), (.03, .14), (.03, .18)) for s in SHAPES]                                                  # uneven jitter, asked for in review
+ROWS += [(f"1 click in 4 lost evenly; same, {s}; 3%, {k:.0%} in a third; 2-3.5 min", 8, dict(every=4, drift=.05, loose=k, shape=s, span=(120, 210))) for k in (.14, .18) for s in SHAPES]
 
 
 def row(i, sets):
