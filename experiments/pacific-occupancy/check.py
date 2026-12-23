@@ -43,13 +43,15 @@ def records(path):
     for c, l, y, d, _ in retained:
         date_roster[(c, l, y)].add(d)
     allowed = {g for g, ds in date_roster.items() if len(ds) >= 5}
+    pre_gate_rows = len(retained)
+    pre_gate_strata = len(date_roster)
     retained = [r for r in retained if r[:3] in allowed]
     roster = defaultdict(set)
     for c, l, y, d, _ in retained:
         roster[(c, l, y)].add(d)
     assert len(roster) == 11 and sum(map(len, roster.values())) == 91
     assert len({d for ds in roster.values() for d in ds}) == 91
-    return retained, counts
+    return retained, counts, pre_gate_rows, pre_gate_strata
 
 
 def measures(rows):
@@ -124,10 +126,11 @@ def check_randomization(x, reps=REPS):
 
 
 def main(path):
-    rows, excluded = records(path)
+    rows, excluded, pre_gate_rows, pre_gate_strata = records(path)
     summary = measures(rows)
     mge, dge = check_randomization(summary)
-    print(f"independent_rows={len(rows)} dates={len(summary[1])} strata={len(summary[0])} long={sum(summary[3])} exclusions={dict(sorted(excluded.items()))}")
+    print(f"independent_pre_gate_rows={pre_gate_rows} pre_gate_strata={pre_gate_strata} excluded_by_stratum_gate={pre_gate_rows-len(rows)} exclusions_before_gate={dict(sorted(excluded.items()))}")
+    print(f"independent_rows={len(rows)} dates={len(summary[1])} strata={len(summary[0])} long={sum(summary[3])}")
     print(f"independent_mixture_T={summary[-2]:.12g} exceedances={mge}/{REPS} p={(mge+1)/(REPS+1):.8f}")
     print(f"independent_date_T={summary[-1]:.12g} exceedances={dge}/{REPS} p={(dge+1)/(REPS+1):.8f}")
 

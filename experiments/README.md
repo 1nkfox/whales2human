@@ -2,6 +2,17 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## S02 Pacific long-coda occupancy
+
+[T-1998](../theories/failed/pacific-long-coda-mixture.md) · [plan](pacific-occupancy/plan.md) · [scorer](pacific-occupancy/score.py) · [independent recount](pacific-occupancy/check.py). Reuse S02 v2 outside the checkout; no third-party packages are required. The scripts verify SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`.
+
+```sh
+python3 -I experiments/pacific-occupancy/score.py DATA/pacific_coda_data.csv
+python3 -I experiments/pacific-occupancy/check.py DATA/pacific_coda_data.csv
+```
+
+Expect 23,518 pre-gate rows across 73 strata; the five-date gate retains 8,965 codas in 11 strata across 91 dates, including 376 codas of 11+ clicks. The between-stratum statistic is `4.24814841911` and the residual date-clustering statistic is `308.706212461`; both have 0/99,999 exceedances (`p = .00001`, plus-one). The independent recount matches. Add `--details` after `score.py` to print date-level counts for private review; they are not part of the public result.
+
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 

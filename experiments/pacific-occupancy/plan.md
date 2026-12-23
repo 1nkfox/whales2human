@@ -1,4 +1,4 @@
-# S02 Pacific long-coda occupancy and exchangeability
+# T-1998 · S02 Pacific long-coda occupancy and exchangeability
 
 Frozen before inspecting long-coda outcomes. Owner @SeiOkami; prepared with OpenAI Codex.
 
@@ -53,3 +53,5 @@ python3 -I experiments/pacific-occupancy/check.py DATA/pacific_coda_data.csv
 ```
 
 The scorer must verify the pinned SHA, print exact sample exclusions, stratum/date totals, all date-level rates, the two observed statistics and permutation p-values, plus leave-one-stratum-out results. The checker must independently reconstruct inclusion and counts from the CSV and confirm the key statistics; it must not reuse the scorer's functions. Expected structural guard before outcomes: 11 strata, 91 non-overlapping dates, and the exact roster above. Any mismatch stops scoring for correction to the data interpretation, not the thresholds.
+
+**2026-12-23 output note, after scoring.** To keep the committed replay aggregate-only, `score.py` prints the 91 date numerator/denominator pairs only with `--details`. The two commands above still reproduce the inclusion counts, statistics and p-values. The private date-level report used for review is produced with `python3 -I experiments/pacific-occupancy/score.py --details DATA/pacific_coda_data.csv`. This changes display only; no eligibility, statistic, null, seed, permutation count or threshold changed.

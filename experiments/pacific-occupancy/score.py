@@ -72,6 +72,8 @@ def load(path):
     for clan, loc, year, date, _ in eligible:
         all_strata_dates[(clan, loc, year)].add(date)
     active = {key for key, dates in all_strata_dates.items() if len(dates) >= 5}
+    pre_gate_rows = len(eligible)
+    pre_gate_strata = len(all_strata_dates)
     data = [r for r in eligible if r[:3] in active]
     roster = defaultdict(set)
     for clan, loc, year, date, _ in data:
@@ -81,7 +83,7 @@ def load(path):
         raise SystemExit("eligible strata/date roster differs from the frozen plan")
     if len(data) == 0 or all(r[4] for r in data) or not any(r[4] for r in data):
         raise SystemExit("eligible sample has zero or all long calls; frozen test is uninformative")
-    return source, exclusions, data
+    return source, exclusions, data, pre_gate_rows, pre_gate_strata
 
 
 def describe(data):
@@ -170,8 +172,8 @@ def arrays_for(data):
     return keys, date_keys, n_s, k_s, row_stratum, row_dates, sizes, counts
 
 
-def main(path):
-    source, exclusions, data = load(path)
+def main(path, details=False):
+    source, exclusions, data, pre_gate_rows, pre_gate_strata = load(path)
     keys, date_keys, n_s, k_s, row_stratum, row_dates, sizes, counts = arrays_for(data)
     observed_mix = mixture_stat(n_s, k_s)
     observed_date = date_stat(n_s, k_s, sizes, counts, None)
@@ -180,16 +182,18 @@ def main(path):
     mix_p = (mix_ge + 1) / (n_mc + 1)
     date_p = (date_ge + 1) / (n_mc + 1)
     print(f"source_sha256={PINNED_SHA256}")
-    print(f"input_rows={len(source)} exclusions={dict(sorted(exclusions.items()))}")
+    print(f"input_rows={len(source)} exclusions_before_stratum_gate={dict(sorted(exclusions.items()))}")
+    print(f"pre_gate_rows={pre_gate_rows} pre_gate_strata={pre_gate_strata} excluded_by_stratum_gate={pre_gate_rows-len(data)}")
     print(f"included_rows={len(data)} strata={len(keys)} dates={len(date_keys)} long={sum(k_s)} share={sum(k_s)/len(data):.8f}")
     print(f"mixture_T={observed_mix:.12g} exceedances={mix_ge}/{n_mc} p={mix_p:.8f} wilson95={wilson(mix_ge,n_mc)}")
     print(f"date_T={observed_date:.12g} exceedances={date_ge}/{n_mc} p={date_p:.8f} wilson95={wilson(date_ge,n_mc)}")
     print("stratum clan locality year N long rate")
     for key, n, k in zip(keys, n_s, k_s):
         print("STRATUM", *key, n, k, f"{k/n:.8f}")
-    print("date clan locality year date N long")
-    for (key, date), n, k in zip(date_keys, [v for group in sizes for v in group], [v for group in counts for v in group]):
-        print("DATE", *key, date, n, k)
+    if details:
+        print("date clan locality year date N long")
+        for (key, date), n, k in zip(date_keys, [v for group in sizes for v in group], [v for group in counts for v in group]):
+            print("DATE", *key, date, n, k)
     print("leave_one_stratum_out: omitted clan locality year; mixture_T; date_T; mixture p; date p")
     for omitted, omit_key in enumerate(keys):
         subset = [r for r in data if r[:3] != omit_key]
@@ -201,6 +205,10 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: python3 -I experiments/pacific-occupancy/score.py DATA/pacific_coda_data.csv")
-    main(sys.argv[1])
+    args = sys.argv[1:]
+    details = args[:1] == ["--details"]
+    if details:
+        args = args[1:]
+    if len(args) != 1:
+        raise SystemExit("usage: python3 -I experiments/pacific-occupancy/score.py [--details] DATA/pacific_coda_data.csv")
+    main(args[0], details=details)
