@@ -25,4 +25,6 @@ python3 -I experiments/coda-boundary/score.py "$T" --power   # results/power.txt
 
 Expected: 163 development and 37 later cases, the wearer next in 79 and 25. Both programs give these counts on every date.
 
+A [tempo-bin variant](../coda-boundary-tempo/README.md) with its own programs in [prefix-transitions](../prefix-transitions/) fails in the same way.
+
 Nothing here can be repeated from the sound. Roles and types are the source authors' labels.

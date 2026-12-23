@@ -42,6 +42,10 @@ The slope of the cue on all development cases is −0.037 per bit, against the p
 
 [check.py](../../experiments/coda-boundary/check.py) shares no code with the scorer and fits nothing. It finds the same 163 and 37 cases and the same number with B next on every date. It then compares calls that **changed** type with calls that repeated it, whatever the table says. Development: B next after 8 of 19 changes and 71 of 144 repeats, mean difference inside a date −0.040 on 4 dates, permutation p = .87. Later: 4 of 6 against 21 of 31, +0.252 on 5 dates, p = .31.
 
+## A second way of measuring the change
+
+The same day the owner ran a variant with another agent (OpenAI Codex) that never uses the type labels. It bins the opening tempo of three calls in a row, scores how unlikely the sequence is, and forecasts at A's **fourth** click instead of its last. [Its page](../../experiments/coda-boundary-tempo/README.md) reports 188 development and 49 later cases: adding the between-call score to a forecast that already had the within-call score changed the error by **−0.633% and −4.703%**. We ran its programs again for this PR and its own audit recovered all 237 targets. Its plan was not committed before its score, so it counts as a sensitivity check. Two cues, two decision times and two programs give the same answer.
+
 ## What this does not exclude
 
 Before scoring, the program planted an effect on the real cases with invented outcomes. A rise of 0.4 in the chance that B is next after a flagged call reached the 2% gain in 105 of 200 tries, a rise of 0.2 in 40, no effect in 5. **So a moderate effect could hide here.** The result retires this cue on this table. It does not show that whales ignore a change of type.
