@@ -1200,6 +1200,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2166 · Counting worksheet tracks from seven marks](id-trackcount.md)
+
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
