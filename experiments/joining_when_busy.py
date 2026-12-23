@@ -5,6 +5,7 @@ Implements experiments/joining-when-busy-plan.md. Needs Python 3.11+ and numpy.
     python3 -s -E experiments/joining_when_busy.py "$D" power [--studies 2000] [--procs 8]   # before the score
     python3 -s -E experiments/joining_when_busy.py "$D" score [--studies 2000]
     python3 -s -E experiments/joining_when_busy.py "$D" checks
+    python3 -s -E experiments/joining_when_busy.py "$D" pooled --studies 300   # post hoc, not in the plan
 
 D holds S01/DominicaCodas.csv and S19A/dswp-2014-2016-retagged-maor-2025.csv. join_cycle.py checks
 both files and builds the silences, risk sets and T-548's covariates. The fit is the Cox class of
@@ -176,14 +177,15 @@ def profile(M, b):
     return tuple(ends)
 
 
-def report(title, M, dates=True, show=False):
+def report(title, M, dates=True, show=False, voices=False):
     b = M.fit(M.obs)
     e = errors(M, M.obs, b)
     R = {"profile": profile(M, b)}
     if dates:
         R["date sandwich, t"] = (b[0] - t_of(M, 0) * e[1], b[0] + t_of(M, 0) * e[1])
         R["date jackknife, t"] = (b[0] - t_of(M, 0) * e[2], b[0] + t_of(M, 0) * e[2])
-    R["wearer jackknife, t"] = (b[0] - t_of(M, 1) * e[3], b[0] + t_of(M, 1) * e[3])
+    if M.speaks[1].sum() > 1:
+        R["voice jackknife, t" if voices else "wearer jackknife, t"] = (b[0] - t_of(M, 1) * e[3], b[0] + t_of(M, 1) * e[3])
     wide = max(R, key=lambda k: R[k][1] - R[k][0])
     print(f"{title}: slope {b[0]:+.4f}, widest range {R[wide][0]:+.3f} to {R[wide][1]:+.3f} ({wide})", flush=True)
     if show:
@@ -226,6 +228,25 @@ def ends(M, r):
     return r[:, 0] - half, r[:, 0] + half
 
 
+def pooled(root, d, a):
+    """Post hoc: all 14 days, each centred by itself, and attempts to break the result."""
+    v, M = d.v, d.main()
+    rest = [v[k] for k in ("z", "c", "w", "b", "q")]
+    b, _, _ = report("all 14 days", M, show=True)
+    report("without the suspicious calls", Data(root, drop_near=True).main())
+    for k in ("voices", "all"):
+        report(f"busy measured as {k}", d.cox([d.slope(k), v["z"], v["c"], v["w"], v[k], v["q"]]))
+    report("centred by voice", d.cox([d.slope(by="voice")] + rest))
+    report("wearer start 3 to 4 s before", d.cox([d.slope(cue="late"), v["late"]] + rest))
+    _S.update(M=M, b0=held(M, 0.0, np.zeros(M.p)))
+    with mp.get_context("fork").Pool(a.procs) as pool:
+        for level, name in enumerate(("days differ", "wearers differ")):
+            for sd in (0.0, 0.3):
+                r = worlds(pool, 300 + 2 * level + (sd > 0), level, sd, 0.0, a.studies)
+                print(f"no slope, {name}, slope SD {sd}: a slope this low in {100 * (r[:, 0] <= b[0]).mean():.1f}%, "
+                      f"range below 0 in {100 * (ends(M, r)[1] < 0).mean():.1f}%", flush=True)
+
+
 def gate(full):
     keep = [full.v[k] for k in ("z", "c", "w", "o", "q")]
     a = math.exp(full.cox(keep).fit(full.cox(keep).obs)[0])
@@ -241,7 +262,7 @@ def gate(full):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path)
-    ap.add_argument("step", choices=("power", "score", "checks"))
+    ap.add_argument("step", choices=("power", "score", "checks", "pooled"))
     ap.add_argument("--studies", type=int, default=2000)
     ap.add_argument("--procs", type=int, default=8)
     a = ap.parse_args()
@@ -255,6 +276,9 @@ def main():
     b0 = held(M, 0.0, np.zeros(M.p))
     _S.update(M=M, b0=b0)
     levels = ("days differ", "wearers differ")
+    if a.step == "pooled":
+        pooled(a.root, full, a)
+        return
     if a.step == "power":
         print(f"dates that speak {int(M.speaks[0].sum())}, wearers {int(M.speaks[1].sum())}; {a.studies} studies per world")
         with mp.get_context("fork").Pool(a.procs) as pool:
@@ -319,8 +343,7 @@ def main():
             O, E = cue[first].sum(), (cue * x.weight).sum()
             print(f"8. {title}, {name:14s}: joins {int(O):3d}, expected {E:7.2f}, ratio {O / E if E else float('nan'):.2f}; "
                   f"all starts {int(on[first].sum())}")
-    report(f"9. inside {BIG}", big.main(), dates=False, show=True)
-    report(f"9. inside {BIG}, voices left out", big.main(second=list(big.voice)), dates=False)
+    report(f"9. inside {BIG}, one wearer", big.main(second=list(big.voice)), dates=False, voices=True)
 
 
 if __name__ == "__main__":
