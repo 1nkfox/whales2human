@@ -1,8 +1,13 @@
 # T-2002 · Male sperm whales off Norway also turn more slowly when their clicks are further apart
 
-**The prediction held in another sea and on the other sex.** Off Dominica a searching sperm whale turns its nose more slowly when it clicks less often, so that the step from click to click stays about even ([T-1894](scan-step.md)). That rested on females and young of one island. We foretold the tie for males off Norway from a table of click trains that had never been used for it. With gaps 10% longer they turn 8% less: slope **−0.86** (95% from −1.39 to −0.63), on **7 of 7 tags**, one-sided p = .0005. At the bottom of the dive with the body level it is −1.09, and −1 is an even step. **They do not turn faster when they swim faster either,** so it is not a gaze on one thing at rest.
+**The prediction held in another sea and on the other sex, and its direction was known there.** Off Dominica a searching sperm whale turns its nose more slowly when it clicks less often, so that the step from click to click stays about even ([T-1894](scan-step.md)). That rested on females and young of one island. We foretold the tie for males off Norway from a table of click trains that had not been used for it here. **After the score we read [Fais and colleagues (2015)](https://research-repository.st-andrews.ac.uk/bitstream/10023/8168/1/Fais_et_al_BES_final.pdf) in full: they had shown the same direction in 2015** in eight other males off Norway, for the moments after a chase. So this is a confirmation with other whales, and it adds the size of the tie and the search away from chases. With gaps 10% longer they turn 8% less: slope **−0.86** (95% from −1.39 to −0.63), on **7 of 7 tags**, one-sided p = .0005. At the bottom of the dive with the body level it is −1.09, and −1 is an even step. **They do not turn faster when they swim faster either,** so it is not a gaze on one thing at rest.
 
-2026-12-23 · planned prediction held, first test outside Dominica, three tags left out after the score · @boris-timofeenko · [#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002) · [Plan](../../experiments/step-norway/plan.md) in [ee9159d](https://github.com/boris-timofeenko/whales2human/commit/ee9159de823a394f75b8c3659f649e88a28756a8), [second plan](../../experiments/step-norway/plan-2.md) in [7c9c043](https://github.com/boris-timofeenko/whales2human/commit/7c9c043dedb10520ce458769174fd8f38fa8352b), each before its score · [Output](../../experiments/step-norway/results/)
+2026-12-23 · planned prediction held, direction known since 2015, three tags left out after the score · @boris-timofeenko · [#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002) · [Plan](../../experiments/step-norway/plan.md) in [ee9159d](https://github.com/boris-timofeenko/whales2human/commit/ee9159de823a394f75b8c3659f649e88a28756a8), [second plan](../../experiments/step-norway/plan-2.md) in [7c9c043](https://github.com/boris-timofeenko/whales2human/commit/7c9c043dedb10520ce458769174fd8f38fa8352b), each before its score · [Output](../../experiments/step-norway/results/)
+
+## What was known, and what this adds
+
+- **Known:** [Fais and colleagues (2015)](https://research-repository.st-andrews.ac.uk/bitstream/10023/8168/1/Fais_et_al_BES_final.pdf) took the first ten clicks after a chase and the turning in the first 5 s after it, at the bottom of dives of eight males tagged off Andenes in 2005, 2009 and 2010. The faster the turning, the shorter the gap: rank r −.5 over 615 chases, the same sign in every whale. Blainville's beaked whales do so too ([Madsen and colleagues (2013)](https://cetaceos.webs.ull.es/papers/2013/Madsenetal.2013.Echolocation%20in%20Blainville%E2%80%99s%20beaked%20whales.pdf)). We had read only the abstract of the first when we froze the plan. The plan says that the tie was new to these whales. It was not.
+- **Added here:** other whales, of 2017. Trains of the whole search, with chases taken out. The size of the tie, a slope of −0.86, and near −1 at the bottom with the body level. And no rise of the turning with the speed of swimming.
 
 ## Three tags left out after the score
 
@@ -56,7 +61,7 @@ Measured in the same coarse way at the bottom of dives (`size.py`, after the sco
 
 ## What it means
 
-- T-1894 is no matter of one island or of females. It holds in whales that are half as long again, hunt other prey and live in cold water.
+- The tie of turning and clicking belongs to sperm whales of both sexes in two seas. With Fais and colleagues that makes 15 males off Norway beside the whales of Dominica.
 - With the body level at the bottom the slope is close to −1. There an even step fits. It was seen after the score.
 
 **Next decisive test.** The same whales second by second. The records exist with the 3S team. Frozen: turning of the nose sideways on the gap in windows of 20 s, by the program of T-1894, slope below −0.5 with one-sided p < .025.
