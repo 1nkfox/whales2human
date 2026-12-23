@@ -35,6 +35,8 @@ The confirmatory statistic for the selected C-after-D 8–10 s one-to-one count 
 ## Dated implementation clarification before scoring · 23 December 2026
 
 Implementation detail: the maximum-cardinality interval matching can be computed by the deterministic two-pointer rule rather than a general augmenting-path solver. Sort each leg’s earlier-group and later-group starts ascending. At the earliest available pair `(x,y)`, if `y−x < lo`, discard y; if `y−x ≥ hi`, discard x; otherwise match x to y and advance both. This earliest-eligible rule is maximum cardinality for ordered interval edges; it is the tie rule for multiple valid matchings and honors the same closed-lower/open-upper cell edges. The earlier augmenting-path wording above describes the same maximum-cardinality objective; this clarification freezes this implementation and tie rule.
+
+For the component summary, count connected components containing at least one cross-group edge; isolated single calls cannot contain a matched response pair and are not reported as episodes.
 +
 ## Dated correction before scoring · 23 December 2026
 
