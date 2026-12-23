@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). No discovery changed and the progress bar is unchanged. [The 100 ms limit for the end of a call also works in hunting buzzes, off Dominica but not off Norway](theories/current/ending-without-listener.md): the planned main form fails, the verdict is in between. A slowdown before the end does not by itself show a signal to listeners. W01 stands as a forecast and its page has a note.*
+*Reviewed 2026-12-23 in [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). No discovery changed and the progress bar is unchanged. [A gap of 100 ms also forecasts the end of hunting buzzes off Dominica (main form and Norway did not pass)](theories/current/ending-without-listener.md): the verdict is in between. A slowdown before the end does not by itself show a signal to listeners. W01 stands as a forecast and its page has a note.*
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
