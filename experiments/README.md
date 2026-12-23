@@ -45489,6 +45489,9 @@ Keep the original files outside the repository. Set `D` to their parent director
    `prh10.mat` files for sw14_119a/b, sw15_061b/c, sw15_078a/b, sw15_090a/b and
    sw15_091a/b in `$D/S06`. The program checks the [SHA-256 list](after-tagging/inputs.sha256)
    for these files.
+3. For the post hoc check the script verifies the [S1821W](../SOURCES.md#s1821w-wear-estimates)
+   wear estimates already in [deployments.csv](behaviour-labels/deployments.csv)
+   after normalizing line endings to LF.
 
 ```sh
 python -I experiments/restart_tilt.py "$D/clall.txt" "$D/S06"
@@ -45499,3 +45502,6 @@ on restarts rises from 0.11492038 to 0.12547830. Removing later marks
 preserves 2,454 feature vectors. The stricter copy screen and −1 and +1 s
 clock shifts give 1,101, 1,220 and 1,218 pairs. The program prints the
 largest miss and gain on each date by the seventh mark's source row.
+The last block flags three original decisions beyond estimated wear on
+both tags and rebuilds the comparison with a 30 s inward buffer.
+Expect 1,225 matches and squared errors of 0.11467830 and 0.12522954.

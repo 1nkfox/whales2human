@@ -1,5 +1,6 @@
 """Forecast apparent tilt on paired tags. See restart-tilt-plan.md."""
 import argparse
+import csv
 import hashlib
 import sys
 from collections import Counter
@@ -50,13 +51,51 @@ def patterns(t):
         yield r, len(ids), ids[np.r_[True, np.diff(bins) != 0]] if len(ids) else ids
 
 
+def sensor_time(tag, local):
+    if tag == "sw15_091a" and local > 6432*S:
+        return local - 1123*(S//100)
+    return local
+
+
+def wear_bounds():
+    path = HERE / "behaviour-labels/deployments.csv"
+    checksum = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    if checksum != "a0b497060102af95b64392ffe0b38e2e4267d6804df58b6800853fcb45f6a4ee":
+        raise ValueError("Unexpected S1821W release")
+    with path.open(encoding="utf-8", newline="") as f:
+        return {r["tag"]: (int(r["on_whale_s"])*S, int(r["off_whale_s"])*S)
+                for r in csv.DictReader(f)}
+
+
+def margins(bounds, tag, local):
+    t = sensor_time(tag, local)
+    start, end = bounds[tag]
+    return t-40*S-start, end-t-4*S
+
+
+def wear_audit(rows, bounds):
+    """A margin below zero puts some of this window outside estimated wear."""
+    counts, decisions, pairs = Counter(), set(), set()
+    for i, (day, order, d) in enumerate(rows):
+        pair = ORDERS[day]
+        for letter in pair:
+            tag = day+letter
+            zero = 0 if letter == pair[0] else PAIRS[day][pair]*(S//100)
+            left, right = margins(bounds, tag, d.time-zero)
+            if min(left, right) < 30*S:
+                print("wear", tag, order, "restart" if i%2 == 0 else "control",
+                      d.row, "margins (s)", left/S, right/S)
+            if min(left, right) < 0:
+                counts[tag] += 1
+                decisions.add(i)
+                pairs.add(i//2)
+    print("outside wear", dict(counts), "decisions", len(decisions), "pairs", len(pairs))
+
+
 def state(tag, sensor, local, follow):
-    if tag == "sw15_091a":
-        if abs(local - 6432*S) <= 80*S:
-            return "gap"
-        if local > 6432*S:
-            local -= 1123*(S//100)
-    i = local // (S//10)
+    if tag == "sw15_091a" and abs(local - 6432*S) <= 80*S:
+        return "gap"
+    i = sensor_time(tag, local) // (S//10)
     p, a = sensor
     end = min(len(p), 10*FLAGS.get("sw" + tag[5:], float("inf")))
     if i < 600 or i > end-600:
@@ -84,7 +123,7 @@ class Decision:
     y: float
 
 
-def eligible(clicks, data, a, b, a_zero, b_zero, limit, counts):
+def eligible(clicks, data, a, b, a_zero, b_zero, limit, counts, bounds=None):
     t, _, loc = clicks[a]
     t = t + a_zero
     u = clicks[b][0] + b_zero
@@ -111,6 +150,10 @@ def eligible(clicks, data, a, b, a_zero, b_zero, limit, counts):
             dest = state(b, data[b], now-b_zero, True)
             if isinstance(dest, str):
                 c[dest] += 1
+                continue
+            if bounds is not None and min(*margins(bounds, a, now-a_zero),
+                                          *margins(bounds, b, now-b_zero)) < 30*S:
+                c["wear"] += 1
                 continue
             da, va, la = source
             db, vb, lb = dest
@@ -139,13 +182,13 @@ def match(controls, restarts):
             yield restart, controls[best]
 
 
-def sample(clicks, data, shift, limit):
+def sample(clicks, data, shift, limit, bounds=None):
     for day, pair in ORDERS.items():
         offset = PAIRS[day][pair]*(S//100)
         counts = [Counter(), Counter()]
         for order, za, zb in ((pair, 0, offset), (pair[::-1], offset, 0)):
             a, b = (day+x for x in order)
-            picks = eligible(clicks, data, a, b, za, zb+shift*S, limit, counts)
+            picks = eligible(clicks, data, a, b, za, zb+shift*S, limit, counts, bounds)
             for event, control in match(*picks):
                 for decision in (event, control):
                     yield day, order, decision
@@ -227,6 +270,7 @@ if __name__ == "__main__":
         wins = score(rows, primary)
         if primary:
             reference = wins
+            original = rows
             audit_prefix(clicks, data, rows)
         else:
             same = reference.keys() & wins.keys()
@@ -234,3 +278,9 @@ if __name__ == "__main__":
             print("common restarts", len(same), "same controls",
                   sum(wins[k][0] == reference[k][0] for k in same),
                   "reversals", len(flips), "first three", flips[:3])
+    print("Post hoc S1821W wear check")
+    bounds = wear_bounds()
+    wear_audit(original, bounds)
+    rows = list(sample(clicks, data, 0, 4, bounds))
+    print("wear pairs", len(rows)//2)
+    score(rows, True)

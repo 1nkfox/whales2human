@@ -3,6 +3,8 @@
 **The forecast got worse on all five dates.** Across 1,227 restarts,
 predicting a drop in apparent tilt motion raised mean squared error from
 **0.11492 to 0.12548**. The update helped 511 times and hurt 716 times.
+Three decisions ran past estimated tag wear. The [post hoc wear
+check](#post-hoc-wear-check) gave the same verdict on 1,225 pairs.
 We retire this four-second prediction. A missed mark can create a gap,
 and the marks do not establish which sounds reached the second animal.
 
@@ -101,10 +103,50 @@ The last three columns compare each rebuild to the original. Row
 2168100 flipped with −1 s and 2168421 with +1 s. The clock shifts
 stress the result without bounding drift. The tag labels, deep pressure
 traces and distinct mark trains support separate deployments. The
-release buffers remove suspect ends. Attachment throughout, caller
+original release buffers missed suspect ends on 091. Attachment throughout, caller
 identity, annotation completeness, direct paths, masking, acceleration
 filter delay and the onset of any response are unresolved. We cannot
 tell if the one-second allowance sufficed for sound to travel to B.
+
+## Post hoc wear check
+
+After scoring, a second audit compared each decision to @yesetsissenov's
+[S1821W wear estimates](../../SOURCES.md#s1821w-wear-estimates) from
+the same S06 sensors. Six negative margins came from **three decisions
+in two pairs** on 1 April 2015. Both tags were past their estimated
+wear ends in each case. These timings are estimates from posture.
+They do not establish the precise instant of release.
+
+| Order | Seventh mark row | Class | Seconds from t + 4 to estimated end on 091a | On 091b |
+| --- | ---: | --- | ---: | ---: |
+| ab | 2585771 | Restart | −24.624 | −28.384 |
+| ab | 2585755 | Continuous | −9.337 | −13.097 |
+| ba | 2610267 | Restart | −39.607 | −43.367 |
+
+The [additional rule](../../experiments/restart-tilt-plan.md#post-hoc-wear-check-2026-12-24)
+was recorded in `6e652db1a` after finding these violations and before
+refitting. For both tags require t − 40 through t + 4 to lie at least
+30 s inside the wear estimates. Convert mark times to sensor seconds
+including the 11.23 s correction on 091a. Row 2610134, another selected
+continuous train, had just 27.252 s left on 091b.
+
+Before matching this excluded two eligible restarts and eleven eligible
+continuous trains, all on 091. Rebuilding the matches and refitting
+on each training split left 1,225 pairs from 7,377 available controls.
+
+| Held-out date | Pairs | Baseline | Updated | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| 2014-04-29 | 228 | 0.08552 | 0.09953 | −0.01401 |
+| 2015-03-02 | 235 | 0.12378 | 0.13465 | −0.01086 |
+| 2015-03-19 | 87 | 0.13448 | 0.14024 | −0.00576 |
+| 2015-03-31 | 365 | 0.12805 | 0.13947 | −0.01143 |
+| 2015-04-01 | 310 | 0.10156 | 0.11225 | −0.01069 |
+| Equal dates | | **0.11468** | **0.12523** | **−0.01055** |
+
+The update helped 510 times. Its advantage over the decoy was −0.00308
+(26/32 sign assignments at least as large). Continuous minus restart
+was −0.02338 after the forecast and −0.00989 in the earlier window.
+The wear screen leaves the failure intact.
 
 ## Provenance and checks
 
@@ -119,8 +161,10 @@ Codex chose the test, implemented it and wrote this report. A separate
 local calculation from the source files used scalar interval scans,
 angles from cross and dot products, and augmented least squares. Counts,
 date errors to eight decimal places and the strongest gain and loss
-locators per date agreed. Deleting later marks kept all 2,454 selected
-patterns and their model inputs. These are reproducibility checks.
-No scoring rule changed. To test whether a verified arrival precedes
+locators per date agreed for the original and restricted fits. The
+second implementation moved wear endpoints onto the mark clock and
+recovered the same exclusions. Deleting later marks kept all 2,454
+original selected patterns and their model inputs. These are
+reproducibility checks. No scoring rule changed. To test whether a verified arrival precedes
 a change, collect independent synchronized pairs with sound at both
 tags, known attachment, bounded delay and identifiable sources.
