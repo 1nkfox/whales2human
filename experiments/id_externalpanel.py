@@ -116,3 +116,33 @@ with (here/"id-externalpanel-matches.csv").open("w") as f:
 print("date coverage peak rotate median profile rotate")
 print("May 12",*np.round(np.mean(results[:2],axis=0),5))
 print("Jun 13",*np.round(results[2],5))
+
+
+def rotations(first, second, pairs, shift):
+    peaks, profiles = [], []
+    for z,indices in zip((first, second),zip(*pairs)):
+        lag,profile = zip(*(features(z,i-shift) for i in indices))
+        peaks.append(np.asarray(lag))
+        profiles.append(np.vstack(profile))
+    values = np.array([(np.mean(abs(peaks[0]-np.roll(peaks[1],j))<=4.8),
+                        np.sum(profiles[0]*np.roll(profiles[1],j,axis=0))/len(pairs))
+                       for j in range(len(pairs))])
+    for key,v in zip(("peak","profile"),values.T):
+        print(key,*(round(float(x),6) for x in (v[0],v[1:].mean(),v[0]-v[1:].mean())),
+              int(np.sum(v[1:]>=v[0])))
+
+
+print("diagnostic: full PCM rail counts / samples")
+for line in lines:
+    name = line.split()[0]
+    _,raw = wavfile.read(Path(sys.argv[1])/name)
+    print(name,int(np.sum((raw==-32768)|(raw==32767))),len(raw))
+print("shift_samples metric observed mean_rotation difference rotations_ge_observed")
+with (here/"id-externalpanel-matches.csv").open() as f:
+    rows = list(csv.DictReader(f))
+for n in (9,11,15):
+    pairs = [(int(r["sample48"])-20*fs,int(r["sample192_at48"])-20*fs)
+             for r in rows if int(r["first"])==n]
+    for shift in (0,1440):
+        print(n,shift,"rotations",len(pairs)-1)
+        rotations(audio[n][1],audio[n+1][1],pairs,shift)

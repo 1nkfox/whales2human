@@ -55,3 +55,13 @@ check background agreement, reporting paired minus mean rotation and
 the number of rotations at least as high. Do not treat rotations as
 independent replicates. Count clipping at the original PCM rails for
 each full file. No change to the primary criteria.
+
+## Sensitivity after the rotation diagnostic
+
+Drop the single matched event with the largest absolute filtered
+48 kHz peak in each window (first on ties). Recompute the same peak
+and profile contrasts against the remaining rotations. Also describe
+temporal concentration using consecutive matched 48 kHz times no more
+than one second apart, retaining singletons and reporting the median
+gap. This is a fixed descriptive grouping, without source labels or
+a claim of biological click trains.
