@@ -180,6 +180,7 @@ Each run was the same single scoring.
   including them gave 949 cues on 7 dates, D −0.0105 [−0.049, +0.020] and a
   date-mean gain of −0.00045, so the verdict stays failed. These are the
   reviewer's numbers; this PR's scripts were not rerun on the larger set.
+- **It does not see people who nod** (23 December 2026, [#2374](https://github.com/DenisSergeevitch/whales2human/pull/2374)). At this size and noise the same test says yes in 1% of samples of [people in meetings](../current/nod-control.md), who first hold still and then nod. The prediction stays failed, but this is no evidence that whales do not react.
 - **Sensitivity.** With 391 paired cues the interval still allows an effect
   of about +0.045 in spike probability. [#89](positive-control.md) shows how
   listener designs can miss known responses.
