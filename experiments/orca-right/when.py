@@ -35,6 +35,7 @@ for name,c in (('catch by movement (kindet)',4),('slow clicks (sc)',5),('buzz (b
         if a1[:,2].sum()>20 and a0[:,2].sum()>20: h.append(a1[:,3].sum()/a1[:,2].sum()-a0[:,3].sum()/a0[:,2].sum())
     fl=lambda u: np.mean([abs((np.array(s)*u).sum())>=abs(sum(u))-1e-12 for s in itertools.product((1,-1),repeat=len(u))]) if len(u)<16 else np.nan
     print(f"   within tags: on a side {100*np.mean(e):+.0f} points in such dives ({len(e)} tags, p {fl(np.array(e)):.3f}); right {100*np.mean(h):+.0f} points ({len(h)}, p {fl(np.array(h)):.3f})")
+R, L = [], []
 for f in sorted(glob.glob(S+'oo*.npz')):
     m=np.load(f); z=m['p'].astype(float); r=np.degrees(m['roll'].astype(float)); 
     for s,o in((-1,R),(1,L)):

@@ -8,3 +8,5 @@ slow clicks (sc)=0: 53 dives on 20 tags; depth 52 m; on a side 20% of the time b
 buzz (bzsounds)=1: 53 dives on 12 tags; depth 152 m; on a side 43% of the time below 30 m; of that on the right 78%
 buzz (bzsounds)=0: 111 dives on 22 tags; depth 60 m; on a side 24% of the time below 30 m; of that on the right 72%
    within tags: on a side +8 points in such dives (11 tags, p 0.134); right +8 points (10, p 0.562)
+right spells of 1 s and more 1550 median 3.4 s, 90% 17.0, longest 224; time in spells of 10 s+ 64% total 11836 s in 10 s+ 7576 s under 5 s 2180 s
+left spells of 1 s and more 661 median 2.6 s, 90% 10.4, longest 135; time in spells of 10 s+ 45% total 3260 s in 10 s+ 1453 s under 5 s 1026 s
