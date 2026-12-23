@@ -36969,7 +36969,7 @@ python -I experiments/far_groups_one_to_one.py
 python -I experiments/far_groups_one_to_one_check.py
 ```
 
-Both verify the three SHA-256 values, print all 240 all-pairs and one-to-one counts under the frozen 10,000-shift null, and report component counts and unmatched selected edges. Expect C after D at 8–10 s: 12/12 one-to-one pairs, across five matched components on legs 1, 2 and 4; p = 0.0266 against the maximum one-to-one score over all 240 cells. The first all-pairs scan remains p = 0.081.
+Both verify the three SHA-256 values, print all 240 all-pairs and one-to-one counts under the frozen 10,000-shift null, and report component counts and unmatched selected edges. Expect C after D at 8–10 s: 12/12 one-to-one pairs, across five matched components on legs 1, 2 and 4; selected-cell p = 0.0266 against the maximum one-to-one score over all 240 cells. This is a second look on the same encounter. The original all-pairs negative stands (p = 0.081): this selected lag is too short for plausible C-after-D sound travel (earliest median 40.4 s; lower bound 13.7 s, 8.6 s under wider errors). Across all lags C follows D about 1.5×; shifts break that shared activity. Own-average comparison p ≈ 0.37 (earlier recount ≈ 0.62). Leave-period-out counts and post-hoc leave-leg-out p-values are reported in the result page; deleting legs 1, 2 and 4 gives about 0.09, 1.00 and 0.06, respectively. These are diagnostics after scoring, not a new test.
 
 The [opening comparison](far-groups-opening.md) asks whether first gaps already resemble each other before a response could arrive. Run `python -IB experiments/far_groups_opening.py` with the [planned settings](far-groups-opening-plan.md). The apparent cue beat its predecessor in 12 of 24 comparisons. Its mean advantage reversed without the largest leg.
 
@@ -37011,7 +37011,7 @@ cmp "$D/far-groups-codas.csv" experiments/far-groups-codas.csv
 - **Question 2.** 61 far pairs within a second and 529 at 3–10 s, J 1.0124 (0.7996 to 1.2818), tags 1.4247 (1.2610 to 1.6098). "READING 2: joining needs whales near enough to react". The recount leaves out real dates and gets 1.2364 to 1.6417 for the tags.
 - **Recount.** The same pairs and J, p 0.0699, the same readings.
 - **Post hoc.** 1.089 and 0.067 for groups that call at random, and p 0.6179 against each pair's own average. The control between the three located groups gives J 1.0405 (0.7842 to 1.3808), and without A after D 1.0313 (0.8140 to 1.3066). Without any order that allows an answer within a second, 34 and 294 pairs give 1.0153 (0.7998 to 1.2889).
-- **One-to-one follow-up (#1913).** The selected C-after-D 8–10 s cell keeps all 12 event matches (12 all-pairs versus 12 unique pairs); they span five cross-call components on three legs. The selection-aware one-to-one score is p 0.0266 against the maximum of 240 cells. The separate direct recount and observed-data dynamic-programming matching check agree on all counts.
+- **One-to-one follow-up (#1913).** The selected C-after-D 8–10 s cell keeps all 12 event matches (12 all-pairs versus 12 unique pairs); they span five cross-call components on three legs. Selected-cell p = 0.0266 against the maximum of 240 cells. Second look on seen data; original no-answer result stands because the lag is too short for plausible sound travel. Own-average p ≈ 0.37; post-hoc leave-leg-out p ≈ 0.09, 1.00 and 0.06 without legs 1, 2 and 4. The separate direct recount and observed-data dynamic-programming matching check agree on all counts.
 
 ## Five-click tempo slope bridge (#1181)
 
