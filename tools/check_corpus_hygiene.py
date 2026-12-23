@@ -31,6 +31,7 @@ KNOWN_SHAS = {
     "s19a": "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
     "s02": "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
     "s01": "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2",
+    "s01-codas": "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
 }
 
 HEBREW_MONTHS = {
@@ -52,6 +53,11 @@ ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MIN_GAP_S = 0.015
 DUP_TOL_S = 0.002
 UNCLASSIFIED_TYPES = frozenset({"noise", "-noise", "i", "na", "#n/a", ""})
+
+
+def is_unclassified_type(val: str | None) -> bool:
+    ct = (val or "").strip().lower()
+    return ct in UNCLASSIFIED_TYPES or ct.endswith("-noise")
 
 
 def is_valid_iso_date(val: str) -> bool:
@@ -153,8 +159,7 @@ def audit_s19a(path: Path) -> dict:
                 non_ascii_dates += 1
                 if len(non_ascii_examples) < 5:
                     non_ascii_examples.add(f"{tag}:{raw_date}")
-            ctype = (r.get("guy_coda_type") or "").strip().lower()
-            if ctype in UNCLASSIFIED_TYPES:
+            if is_unclassified_type(r.get("guy_coda_type")):
                 unclassified_type += 1
             nc_f = parse_float(r.get("nClicks"))
             if nc_f is None or int(nc_f) != nc_f or int(nc_f) < 2:
@@ -211,7 +216,7 @@ def audit_s02(path: Path) -> dict:
             date_ok = is_valid_iso_date(date)
             if not clan or clan.lower() in {"#n/a", "na"}:
                 missing_clan += 1
-            if not ctype or ctype.lower() in UNCLASSIFIED_TYPES:
+            if is_unclassified_type(ctype):
                 missing_type += 1
             if not date_ok:
                 bad_date += 1
@@ -271,10 +276,8 @@ def audit_s01(path: Path) -> dict:
             whale = (r.get("Whale") or "").strip()
             if not whale or whale.lower() in {"na", "#n/a"}:
                 missing_whale += 1
-            if type_col is not None:
-                ct = (r.get(type_col) or "").strip().lower()
-                if ct in UNCLASSIFIED_TYPES:
-                    unclassified_type += 1
+            if type_col is not None and is_unclassified_type(r.get(type_col)):
+                unclassified_type += 1
             nc_f = parse_float(r.get("nClicks"))
             if nc_f is None or int(nc_f) != nc_f or int(nc_f) < 2:
                 bad_ici += 1
@@ -303,9 +306,51 @@ def audit_s01(path: Path) -> dict:
     }
 
 
+def audit_s01_codas(path: Path) -> dict:
+    """Audit S01 DominicaCodas.csv (codaNUM2018, Date, nClicks, ICI1.., CodaType)."""
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        fields = set(reader.fieldnames or [])
+        required = {"codaNUM2018", "Date", "nClicks", "ICI1", "CodaType"}
+        missing = sorted(required - fields)
+        if missing:
+            raise ValueError(f"S01-codas missing required columns: {missing}")
+
+        total = 0
+        missing_date = 0
+        noise_suffix = 0
+        unclassified_type = 0
+        bad_ici = 0
+
+        for r in reader:
+            total += 1
+            if not (r.get("Date") or "").strip():
+                missing_date += 1
+            ct = (r.get("CodaType") or "").strip().lower()
+            if ct.endswith("-noise"):
+                noise_suffix += 1
+            if is_unclassified_type(ct):
+                unclassified_type += 1
+            nc_f = parse_float(r.get("nClicks"))
+            if nc_f is None or int(nc_f) != nc_f or int(nc_f) < 2:
+                bad_ici += 1
+                continue
+            if extract_icis(r, int(nc_f)) is None:
+                bad_ici += 1
+
+    return {
+        "corpus": "s01-codas",
+        "rows": total,
+        "missing_date_rows": missing_date,
+        "noise_suffix_rows": noise_suffix,
+        "unclassified_type_rows": unclassified_type,
+        "bad_or_short_ici_rows": bad_ici,
+    }
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Read-only corpus hygiene pre-screen for S19A, S02, and S01.")
-    ap.add_argument("--corpus", choices=("s19a", "s02", "s01"), required=True)
+    ap = argparse.ArgumentParser(description="Read-only corpus hygiene pre-screen for S19A, S02, S01 dialogues, and S01 DominicaCodas.")
+    ap.add_argument("--corpus", choices=("s19a", "s02", "s01", "s01-codas"), required=True)
     ap.add_argument("csv_path", type=Path)
     ap.add_argument("--verify-sha", action="store_true", help="Fail if file SHA-256 does not match the pinned corpus hash.")
     ap.add_argument("--json", action="store_true", help="Emit JSON output.")
@@ -326,6 +371,8 @@ def main() -> int:
             report = audit_s19a(args.csv_path)
         elif args.corpus == "s02":
             report = audit_s02(args.csv_path)
+        elif args.corpus == "s01-codas":
+            report = audit_s01_codas(args.csv_path)
         else:
             report = audit_s01(args.csv_path)
     except (OSError, UnicodeDecodeError, csv.Error, ValueError) as exc:

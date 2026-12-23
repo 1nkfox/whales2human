@@ -63,13 +63,13 @@ def main() -> None:
         assert d2["bad_or_short_ici_rows"] == 1
         assert d2["near_dup_rows_within_date_clan_nclicks"] == 1
 
-        # 3. S01 synthetic test: unclassified -NOISE type, missing TsTo and Whale, duplicate
+        # 3. S01 dialogue synthetic test: missing TsTo and Whale, duplicate, optional CodaType with 5-NOISE
         s01 = root / "s01.csv"
         s01.write_text(
             "REC,nClicks,ICI1,ICI2,TsTo,Whale,CodaType\n"
             "sw14_01,3,0.120,0.220,10.5,1,1+1+3\n"
             "sw14_01,3,0.121,0.219,12.0,2,1+1+3\n"
-            "sw14_01,3,0.150,0.250,,,-NOISE\n",
+            "sw14_01,3,0.150,0.250,,,5-NOISE\n",
             encoding="utf-8",
         )
         r3 = run(["--corpus", "s01", str(s01), "--json"])
@@ -81,7 +81,26 @@ def main() -> None:
         assert d3["unclassified_type_rows"] == 1
         assert d3["near_dup_rows_within_rec_nclicks"] == 1
 
-        # 4. Fail-closed checks: --verify-sha mismatch, missing file, missing required columns (including TsTo/Whale on S01)
+        # 4. S01 DominicaCodas synthetic test: realistic 5-NOISE / 10-NOISE suffix labels + short ICI
+        s01c = root / "DominicaCodas.csv"
+        s01c.write_text(
+            "codaNUM2018,Date,nClicks,ICI1,ICI2,CodaType\n"
+            "1,04/03/2005,3,0.200,0.210,3R\n"
+            "2,04/03/2005,3,0.200,0.210,5-NOISE\n"
+            "3,04/03/2005,3,0.005,0.210,10-NOISE\n"
+            "4,,3,0.200,0.210,i\n",
+            encoding="utf-8",
+        )
+        r4 = run(["--corpus", "s01-codas", str(s01c), "--json"])
+        assert r4.returncode == 0, r4.stderr
+        d4 = json.loads(r4.stdout)
+        assert d4["rows"] == 4
+        assert d4["missing_date_rows"] == 1
+        assert d4["noise_suffix_rows"] == 2
+        assert d4["unclassified_type_rows"] == 3
+        assert d4["bad_or_short_ici_rows"] == 1
+
+        # 5. Fail-closed checks: --verify-sha mismatch, missing file, missing required columns (including TsTo/Whale on S01)
         r_sha = run(["--corpus", "s19a", str(s19a), "--verify-sha"])
         assert r_sha.returncode == 1 and "SHA-256 mismatch" in r_sha.stderr, r_sha.stderr
 
