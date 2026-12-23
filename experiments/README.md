@@ -1188,6 +1188,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
+[T-2137 · Agreement between early and late clicks](id-crosswindow.md)
+
 [T-1510 · Sensitivity to passband changes](id-response.md)
 
 [T-1395 · Spectral shape and catalogue ID](id-waveform.md)
