@@ -85,3 +85,5 @@ python3 -IB experiments/id_runoff.py ../inputs | cmp - experiments/id-runoff-res
 python3 -IB experiments/id_runoff_check.py ../inputs
 git diff --exit-code -- 'experiments/id-runoff-*.csv'
 ```
+
+[Post hoc masked trials and agreement checks](id-runoffmask.md)
