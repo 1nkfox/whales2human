@@ -14038,6 +14038,31 @@ Expect 95 wins in 155 disagreements in 2019–20 and 69 in 150 in
 the first sample and increased it in the second. The all-row check
 also compares with moving the forecast away from the older layer.
 
+## T-1789 Neighbour depth updates
+
+[Result and dates](../theories/current/depth-refresh.md) · [Frozen comparison](depth-refresh/plan.md)
+· [Post hoc check](depth-refresh/challenge.md) · [#1789](https://github.com/DenisSergeevitch/whales2human/pull/1789)
+
+From the repository root, Python 3.11+ standard library only.
+No downloads or manual choices. Both implementations check SHA-256 of
+the [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
+[forecast table](adeon/vertical-forecasts.csv) and [manifest](adeon/test-files.csv).
+This replays printed estimates, without reconstructing the audio.
+
+```sh
+python3 -I experiments/depth-refresh/test_score.py
+python3 -I experiments/depth-refresh/score.py
+python3 -I experiments/depth-refresh/check.py
+python3 -I experiments/depth-refresh/continuity.py
+```
+
+Expect three tests, including outcome substitution. Of 629 rows, 257
+match at 120 s. The scorer and the independent column-based recount
+give 125 wins over memory and 149 over focal history, equal-date savings
++.007522756 and +.016925927 (m/s)². Both print all loss lines. The
+post hoc script finds 58 reciprocal forecasts on nine dates and 18
+decisions after midnight in files started the previous day.
+
 ## T-379 Vertical speed
 
 [Plan](buzz-bend-plan.md) · [Results](../theories/failed/buzz-bend.md)
