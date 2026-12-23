@@ -1,6 +1,8 @@
 # T02 · Does a fast opening predict a sixth click?
 
-At the fourth click of the tag wearer's annotated series, a fast
+After the [attribution correction](#attribution-correction-after-review--2026-12-23), the adjustment still lost on 205 cases.
+
+In the original run, at the fourth click of a role 1 series, a fast
 opening from another role gave little reason to raise the forecast.
 **4 of 43** reached six clicks after fast openings, compared with
 **18 of 164** after slower ones. The fixed adjustment made forecasts
@@ -57,10 +59,38 @@ hearing. B may already have decided its length. Test new synchronized
 tags with independently attributed pulses and verified complete calls
 before drawing conclusions about listeners.
 
+## Attribution correction after review · 2026-12-23
+
+The original single-view rule left two March 31 B rows also
+credited to role 1 on a different tag. S01 lines 2379/2093 and
+2547/2259 differ by at most 0.0265 and 0.0156 ms per gap respectively.
+We cannot tell which tag wearer produced either series. The revised
+analysis excludes both scored B rows before training, evaluation
+and cue rotation. Alternate tags enter only the attribution screen.
+
+One negative outcome leaves each group. The corrected rates are
+**4/42 and 18/163** across 205 cases in 36 recordings. Refitting
+the 15 neighbors in each fold changes March 2 and March 26 as well
+as March 31. All three April dates and March 19 are unchanged.
+
+| Refit | Six or more / eligible | Baseline | Adjusted | Rotated |
+| --- | ---: | ---: | ---: | ---: |
+| 2015-03-02 | 13/117 | .09219 | .10317 | .09684 |
+| 2015-03-26 | 4/54 | .05893 | .06333 | .06062 |
+| 2015-03-31 | 0/7 | .02921 | .05286 | .05540 |
+| Equal dates | 22/205 | .07886 | .08516 | .08733 |
+
+The adjustment still loses to baseline by .00630 (date omission
+range .00341–.00794). The rebuilt rotation changes 32 cues. Both
+disputed rows already failed the proximity screen, so its 190 cases
+and scores remain unchanged. A separate decimal-time match and
+distance calculation reproduced both exclusions and all three means.
+
 ## Replay
 
 Download the linked S01 sperm-whale-dialogues.csv outside the checkout.
 Run `python3 -I experiments/sixth_opening.py ../sperm-whale-dialogues.csv`.
 The script verifies the hash. Each case prints recording, B and A
 CSV lines (header is line 1), outcome and all three probabilities,
-first for all pairs and then for the 2 ms check. No manual scoring.
+first for all pairs and then for the 2 ms check. After printing dual
+credits the script repeats both fits without them. No manual scoring.

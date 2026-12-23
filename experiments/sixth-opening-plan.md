@@ -28,3 +28,13 @@ mark. Labels cannot establish hearing, silence or distinct paths.
 
 Run python3 -I experiments/sixth_opening.py FILE on the S01 dialogue CSV
 pinned in SOURCES.md. Next seek independent paired tags.
+
+## 2026-12-23 · Attribution correction requested in review
+
+Retain the original runs. Before fitting or rotating, exclude any
+scored B row sharing role 1 credit with a different tag on that
+development day (same count, at least four clicks, every corresponding
+gap differs by strictly less than 2 ms). Scan all alternate tags,
+including unscored counterparts. Rebuild both the full and proximity
+samples, all training scales, neighbors and within-recording rotations.
+No thresholds changed. Reviewer identified lines 2379 and 2547.

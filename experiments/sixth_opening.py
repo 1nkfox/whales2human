@@ -19,11 +19,18 @@ def ticks(value):
 
 
 records = defaultdict(list)
+views = defaultdict(list)
+days = {tag[:3] for tag in tags}
 with path.open() as stream:
     for line, row in enumerate(csv.DictReader(stream), 2):
-        if row['REC'][2:6] in tags:
+        tag = row['REC'][2:6]
+        if tag[:3] in days:
             n = int(row['nClicks'])
             gaps = [ticks(row[f'ICI{i}']) for i in range(1, n)]
+            if int(row['Whale']) == 1 and n >= 4:
+                views[tag[:3], n].append((tag, line, gaps))
+            if tag not in tags:
+                continue
             assert all(g > 0 for g in gaps)
             records[row['REC']].append((ticks(row['TsTo']), line, int(row['Whale']), gaps))
 
@@ -54,8 +61,8 @@ for rec, rows in records.items():
 print(counts, len(events))
 
 
-def score(clean):
-    sample = sorted(e for e in events if not (clean and e[-1]))
+def score(clean, excluded=()):
+    sample = sorted(e for e in events if e[2] not in excluded and not (clean and e[-1]))
     groups = defaultdict(list)
     for e in sample:
         groups[e[0]].append(e)
@@ -91,3 +98,20 @@ def score(clean):
 
 score(False)
 score(True)
+
+
+# Scan alternate views before selecting training, evaluation and rotation rows.
+excluded = set()
+by_line = {line: gaps for rows in records.values() for _, line, _, gaps in rows}
+for rec, _, b, *_ in events:
+    tag = rec[2:6]
+    for alt, line, other in views[tag[:3], len(by_line[b])+1]:
+        if alt == tag:
+            continue
+        delta = max(abs(x-y) for x, y in zip(by_line[b], other))
+        if delta < 2_000_000:
+            print('dual credit', b, line, 'max gap difference ms', delta/1e6)
+            excluded.add(b)
+print('refit without dual credits', sorted(excluded))
+score(False, excluded)
+score(True, excluded)
