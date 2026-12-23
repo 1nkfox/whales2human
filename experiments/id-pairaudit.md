@@ -87,3 +87,5 @@ restoration. The final three columns give outcomes after review.
 python3 -IB experiments/id_pairaudit.py ../inputs
 git diff --exit-code -- experiments/id-pairaudit-*.csv
 ```
+
+[Post hoc tie sensitivity](id-pairaudit-ties.md) compares shared random priorities with the exact uniform expectation and paired uniform lists.
