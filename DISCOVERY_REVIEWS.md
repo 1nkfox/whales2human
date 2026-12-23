@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#1985](https://github.com/DenisSergeevitch/whales2human/pull/1985). No discovery changed and the progress bar is unchanged. [A long call to begin with](theories/current/long-hello.md): a planned prediction held on recordings of other years of the same clan and failed for the Mediterranean. No effect on a listener tested, and PATTERN stays at its level.*
+*Reviewed 2026-12-23 in [#1985](https://github.com/DenisSergeevitch/whales2human/pull/1985). No discovery changed and the progress bar is unchanged. [A long call to begin with](theories/current/long-hello.md): a planned prediction held on recordings of other years of the same clan and failed for the Mediterranean. A planned test on listeners found nothing. PATTERN and LISTENER stay at their levels.*
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 

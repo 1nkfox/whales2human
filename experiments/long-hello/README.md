@@ -1,6 +1,6 @@
 # T-1985 · Do sperm whales open a conversation with a long call?
 
-[Result](../../theories/current/long-hello.md) · [Plan](plan.md) · [Second plan](plan-2.md) · [Saved output](results/)
+[Result](../../theories/current/long-hello.md) · [Plan](plan.md) · [Second plan](plan-2.md) · [Third plan](plan-3.md) · [Saved output](results/)
 
 Python 3.11 or newer with NumPy, pandas, SciPy and xlrd. Inputs: `S782M_codas.csv` ([S782M](../../SOURCES.md#s782m-mediterranean-dialects)), `S02_pacific.csv` ([S02](../../SOURCES.md#s02-pacific-codas)), the worksheets of [S04](../../SOURCES.md#s04-may-recordings), the table of [S19A](../../SOURCES.md#s19a-retagged-deployment) and the files `sw*prh*.mat` of [S06](../../SOURCES.md#s06-depth-and-posture).
 
@@ -17,6 +17,13 @@ The second plan, on the 33 worksheets of [S62R](../../SOURCES.md#s62r-remote-cod
 ```sh
 python3 -I $E/later.py S62R --real             # the vote, also --planted
 python3 -I $E/later_attack.py S62R             # attempts to break it
+```
+
+The third plan, on listeners:
+
+```sh
+python3 -I $E/join.py S19A.csv S06 S06_NEW --real      # the vote, also --planted
+python3 -I $E/join_check.py S19A.csv                    # second program
 ```
 
 Expect −0.14 (p .96) for the Mediterranean, +1.27 (p .0002) in the look at Dominica, and +0.78 (p .0002 and .0013) for 2022 and 2023.

@@ -20,6 +20,19 @@ Of the first calls 25% have 7 clicks, and of the later ones 11% have 7 or more. 
 
 **Trying to break it** (`later_attack.py`). Calls one click longer than the usual one left out, which [Sharma and colleagues (2024)](https://doi.org/10.1038/s41467-024-47221-8) had found at the start of sequences: +0.79, p = .001. Longer exchanges alone: +0.97. Marks close together taken as one or two clicks in other ways: +0.56 to +0.74, all p below .025. Encounters drawn wider or narrower: +0.62 to +1.09. Exchanges of fewer than 20 calls are the weakest, +0.44, p = .037. The long first calls are quick ones. In ten of the eleven with 6 clicks or more no gap is longer than 0.25 s, and usual clicks come at about 0.5 s, so they are no runs of usual clicks.
 
+## Does it call others in? No sign of it
+
+If the long opening were an invitation, another whale should join sooner after it. We foretold that and tried it on the tags of 2014 to 2016 ([third plan](../../experiments/long-hello/plan-3.md) in [d423e36](https://github.com/boris-timofeenko/whales2human/commit/d423e3653987c2163520cf68e7d62599d5009750), before the score). **It failed.** After a first call of 7 clicks or more another whale joins in 1.47 times the time that it takes after a shorter one, where chance gives 0.48 to 2.12 (one-sided p for sooner = .85, sooner on 3 of 8 dates).
+
+| The exchange begins with the wearer | Long first call: joined, median wait | Shorter first call |
+| --- | ---: | ---: |
+| near the surface | 87% of 15, 5.5 s | 86% of 42, 6.3 s |
+| going down | 58% of 24, 44 s | 67% of 18, 18 s |
+
+The second program does not know the place. It finds others joining within 10 s after 40% of the long openings and 53% of the shorter ones, so fewer and not more. Long openings are commoner on the way down, where whales are joined less, which may be the reason.
+
+**This test sees only a strong pull:** joining in a third of the time would have been found in 69% of made-up sets, in half the time in 37%. A missing call in the table is not silence. So a weak effect on listeners is not excluded, and no effect is shown.
+
 ## The first vote and the sets beside it
 
 The number of clicks of the first call less the mean of the others, in each unit with 6 calls or more. Chance: the calls of the unit dealt anew.
@@ -59,9 +72,9 @@ An exchange is a run of calls of any whale without a silence of 60 s, 6 calls or
 
 ## What it may mean
 
-A listener could tell from a long call that a conversation begins. A long call may carry farther in the sense that some of its clicks get through, or say more of who calls. Nothing here tests that, and no listener was looked at.
+A listener could tell from a long call that a conversation begins. A long call may carry farther in the sense that some of its clicks get through, or say more of who calls. Nothing here shows that. The one test of listeners below found nothing.
 
-**Next decisive test.** What it does to a listener. Frozen: after a silence of a minute another whale joins sooner after a first call of 7 clicks or more than after a shorter one, one-sided p < .025, dates as units, with the place of the wearer taken out. And one clan elsewhere with times of all calls, for the rule.
+**Next decisive test.** Recordings of the same clan that run for minutes before the talk begins. Frozen: after a silence of a minute the first call has more clicks than the others, one-sided p < .025, at least 30 exchanges on 5 dates. And one clan elsewhere with times of all calls, for the rule.
 
 ## Limits
 
