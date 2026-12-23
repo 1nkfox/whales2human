@@ -2,10 +2,9 @@
 
 python3 -s listener.py counts S19A.csv MOVEDIR              codas and moments of each date, no movement score
 python3 -s listener.py copies S19A.csv MOVEDIR              can every date give 999 displaced copies? no score
-python3 -s listener.py test   S19A.csv MOVEDIR MODELDIR [WORLDS [COPIES [SEED]]]
-                                                            displaced codas, without and with planted reactions
 python3 -s listener.py real   S19A.csv MOVEDIR MODELDIR --plan-commit SHA
                                                             the real pairing, once, after the plan is public
+Trials on displaced codas, with and without planted reactions: power.py.
 """
 import collections
 import csv
@@ -18,7 +17,6 @@ import subprocess
 import sys
 
 import numpy as np
-from scipy.signal import lfilter
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -105,15 +103,14 @@ def moments(v, heard):
 
 
 def shifted(rng, v, g, moved):
-    """The stream moved 60 to 600 s, at least 60 s from its true place (moved = microseconds it already is away)."""
+    """The stream moved 60 to 600 s, at least 60 s from its true place (moved = microseconds each coda already is away)."""
     for _ in range(200):
         s = int(rng.integers(60 * SEC, 600 * SEC + 1)) * (1 if rng.integers(0, 2) else -1)
-        if moved is not None and abs(moved + s) < 60 * SEC:
+        if moved is not None and np.abs(moved + s).min() < 60 * SEC:
             continue
         keep = (g[:, 0] + s >= v["on"] * SEC) & (g[:, 1] + s < v["off"] * SEC)
         if keep.sum() >= 3 and 10 * keep.sum() >= 7 * len(g):
-            assert abs((moved or 0) + s) >= 60 * SEC
-            return g[keep] + np.array([s, s, 0]), (moved or 0) + s
+            return g[keep] + np.array([s, s, 0]), (np.zeros(len(g), np.int64) if moved is None else moved)[keep] + s
     return None, None
 
 
@@ -122,7 +119,7 @@ def cutdown(rng, t, cap):
     return t[a:a + cap]
 
 
-def copies(rng, v, g, moved, n):
+def copies(rng, v, g, moved, n, cap=None):
     """n displaced copies of the stream g, each with its own moments; None if the date cannot give them."""
     out = []
     for _ in range(6 * n):
@@ -131,24 +128,10 @@ def copies(rng, v, g, moved, n):
             return None
         t = moments(v, h)
         if len(t) >= 16:
-            out.append((h, cutdown(rng, t, v["cap"])))
+            out.append((h, cutdown(rng, t, cap or v["cap"])))
             if len(out) == n:
                 return out
     return None
-
-
-def plant(rng, v, g, share):
-    """The movement record after a full reaction to a random share of the codas."""
-    end = g[rng.random(len(g)) < share, 1]
-    z = -(-end // SEC)
-    z = z[(z > v["on"] + 20) & (z < v["off"] - 20)]
-    rec, n = v["rec"], len(v["rec"]["p"])
-    add, factor, swing = np.zeros(n), np.ones(n), np.zeros(n)
-    for a in z:
-        add[a:a + 10], factor[a:a + 10] = .3, 1.5
-    np.add.at(swing, z, np.radians(20) * rng.choice([-1, 1], len(z)))
-    down = lfilter([1.], [1., -math.exp(-1 / 300)], np.r_[0, add[:-1]])
-    return dict(rec, p=rec["p"] + down, level=rec["level"] * np.exp(1j * np.cumsum(swing)), **{k: rec[k] * factor for k in ("rate", "odba", "jerk")})
 
 
 def count(times, t, a, b):
@@ -173,7 +156,7 @@ def movement(v, rec, t, model):
 
 
 def ten_cues(v, g, t):
-    """The last coda that ended in [t-5, t)."""
+    """The last coda that ended in [t-5, t). The control window asks the same at t+71, after the longest outcome."""
     g = g[np.lexsort((g[:, 0], g[:, 1]))]
     own = v["own"][np.lexsort((v["own"][:, 0], v["own"][:, 1]))]
     n, last = count(g[:, 1], t, -5, 0), np.searchsorted(g[:, 1], t * SEC) - 1
@@ -199,14 +182,14 @@ def stream(v, g, t, grid, fixed):
     y, forecast, past, state = (x[np.searchsorted(grid, t)] for x in fixed)
     recent, rate = np.log1p(count(np.sort(g[:, 1]), t, -65, -5)), np.log1p(count(np.sort(g[:, 0]), t, -30, 0))
     return dict(y=y, main=(np.column_stack([past, recent]), forecast), other=(np.column_stack([state, rate]), forecast),
-                cues=ten_cues(v, g, t), now=timing(g, t), control=timing(g, t + 71))
+                cues=ten_cues(v, g, t), later=ten_cues(v, g, t + 71), now=timing(g, t), control=timing(g, t + 71), tag=v["tag"])
 
 
 def standard(a):
     return (a - a.mean(0)) / (a.std(0) + 1e-9)
 
 
-def leftover(Y, A, cuts, w):
+def leftover(Y, A, cuts, w, tags):
     """Outcomes after a ridge fitted on the other dates, scaled within dates, whitened. Also the design."""
     low, high = np.percentile(Y, [1, 99], 0)
     Y = np.clip(Y, low, high)
@@ -215,7 +198,7 @@ def leftover(Y, A, cuts, w):
     H = np.stack([M[a:b].T @ Y[a:b] * x for (a, b), x in zip(cuts, w)])
     ridge, r = np.diag(np.r_[1e-6, np.ones(A.shape[1])]), []
     for i, (a, b) in enumerate(cuts):
-        rest = np.arange(len(cuts)) != i
+        rest = tags != tags[i]                                         # one tag a date
         R = Y[a:b] - M[a:b] @ np.linalg.solve(G[rest].sum(0) + ridge, H[rest].sum(0))
         r.append((R - R.mean(0)) / np.sqrt((R**2).mean(0)))
     r = np.concatenate(r)
@@ -239,34 +222,35 @@ def five(M, r, c, cuts, w):
 
 
 def score(rows):
-    """main; then sum, on, ownon of the second score and of the control window. rows = one stream, a dict per date."""
-    m = np.array([len(r["y"]) for r in rows])
+    """main score now and in the control window; sum, on, ownon of the second score now and in the control window. rows = one stream, a dict per date."""
+    m, tags = np.array([len(r["y"]) for r in rows]), np.array([r["tag"] for r in rows])
     ends = np.cumsum(m)
     cuts, w = list(zip(ends - m, ends)), np.minimum(1, 400 / m)
     join = lambda key: np.concatenate([r[key] for r in rows])
     pair = lambda key: [np.concatenate([r[key][i] for r in rows]) for i in (0, 1)]
     Y = join("y")
-    M, r = leftover(Y, np.column_stack([standard(x) for x in pair("main")]), cuts, w)
-    U, V = sums(M, r, join("cues"), cuts, w, 1e-9)
-    x = w[:, None, None]
-    main = ((U * x).sum(0)**2 / ((V * x**2).sum(0) + 1e-9)).sum()
-    M, r = leftover(Y, np.column_stack([standard(x) for x in pair("other")]), cuts, w)
-    return [main, *five(M, r, join("now"), cuts, w), *five(M, r, join("control"), cuts, w)]
+    M, r = leftover(Y, np.column_stack([standard(x) for x in pair("main")]), cuts, w, tags)
+    x, main = w[:, None, None], []
+    for key in ("cues", "later"):
+        U, V = sums(M, r, join(key), cuts, w, 1e-9)
+        main.append(((U * x).sum(0)**2 / ((V * x**2).sum(0) + 1e-9)).sum())
+    M, r = leftover(Y, np.column_stack([standard(x) for x in pair("other")]), cuts, w, tags)
+    return [*main, *five(M, r, join("now"), cuts, w), *five(M, r, join("control"), cuts, w)]
 
 
 def places(S):
-    """S: streams by 7 scores, the observed one first. How many streams reach the observed one, itself included."""
+    """S: streams by 8 scores, the observed one first. How many streams reach the observed one, itself included."""
     S = np.floor(np.asarray(S) * 1e6 + .5).astype(np.int64)            # scores are compared as whole millionths
     reach = lambda x: (x[None] >= x[:, None]).sum(1)
-    out = {"main": int(reach(S[:, 0])[0])}
-    for name, first in (("second", 1), ("control", 4)):
+    out = {"main": int(reach(S[:, 0])[0]), "control": int(reach(S[:, 1])[0])}
+    for name, first in (("second", 2), ("second_control", 5)):
         q = reach(S[:, first]) * reach(S[:, first + 1]) * reach(S[:, first + 2])
         out[name] = int((q <= q[0]).sum())
     return out
 
 
-def compare(D, models, streams, records):
-    """Score every stream on all dates and without 2 March 2015."""
+def compare(D, models, streams, records, big=BIG):
+    """Score every stream on all dates and without the big one, 2 March 2015."""
     n = len(next(iter(streams.values())))
     rows = [[] for _ in range(n)]
     for d, s in streams.items():
@@ -274,8 +258,10 @@ def compare(D, models, streams, records):
         fixed = movement(D[d], records[d], grid, models[D[d]["tag"][:6]])
         for i, (g, t) in enumerate(s):
             rows[i].append(stream(D[d], g, t, grid, fixed))
-    keep = [i for i, d in enumerate(streams) if d != BIG]
-    S = {"all": [score(r) for r in rows], "without": [score([r[i] for i in keep]) for r in rows]}
+    keep = [i for i, d in enumerate(streams) if d != big]
+    S = {"all": [score(r) for r in rows]}
+    if big:
+        S["without"] = [score([r[i] for i in keep]) for r in rows]
     return {k: dict(scores=[float(x) for x in v[0]], places=places(v)) for k, v in S.items()}
 
 
@@ -301,30 +287,6 @@ def generator(seed, date, world):
     return np.random.default_rng([seed, int(date.replace("-", "")), world])
 
 
-def test(D, models, worlds, n, seed):
-    """Displaced codas play the observed ones. World 0, 3, 6...: nothing planted; 1, 4...: 1 coda in 3; 2, 5...: 1 in 5."""
-    for world in range(1, worlds + 1):
-        share, streams, records, moved = (0, 1 / 3, .2)[(world - 1) % 3], {}, {}, {}
-        for d, v in D.items():
-            rng = generator(seed, d, world)
-            for _ in range(40):
-                g, s = shifted(rng, v, v["heard"], None)
-                t = moments(v, g) if g is not None else []
-                if len(t) >= 16:
-                    break
-            else:
-                continue
-            t = cutdown(rng, t, v["cap"])
-            null = copies(rng, v, g, s, n)
-            if null is not None:
-                streams[d], moved[d] = [(g, t), *null], s
-                records[d] = plant(rng, v, g, share) if share else v["rec"]
-        assert all(abs(s) >= 60 * SEC for s in moved.values())
-        print(json.dumps(dict(world=world, planted=round(share, 3), copies=n, dates=len(streams), codas=sum(len(s[0][0]) for s in streams.values()),
-                              moments=sum(len(s[0][1]) for s in streams.values()), copy_moments=sum(len(t) for s in streams.values() for _, t in s[1:]),
-                              **{k: dict(scores=[round(x, 4) for x in v['scores']], places=v['places']) for k, v in compare(D, models, streams, records).items()})), flush=True)
-
-
 def public(commit):
     """The plan and these programs must be the ones in the named commit, and that commit must be on a remote branch."""
     git = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], capture_output=True)
@@ -332,7 +294,7 @@ def public(commit):
         sys.exit("refused: --plan-commit must be the full hash of a commit in this clone")
     if not git("branch", "-r", "--contains", commit).stdout.strip():
         sys.exit("refused: the plan commit is on no remote branch, so the plan is not public")
-    for name in ("plan.md", "listener.py", "forecast.py", "movement.py"):
+    for name in ("plan.md", "listener.py", "forecast.py", "movement.py", "power.py"):
         if git("show", f"{commit}:./{name}").stdout != (HERE / name).read_bytes():
             sys.exit(f"refused: {name} differs from the plan commit")
 
@@ -363,8 +325,6 @@ def main(a):
         for d, v in setup(*a[1:]).items():
             c = copies(generator(SEED, d, 0), v, v["heard"], None, COPIES)
             print(d, "no 999 copies" if c is None else f"999 copies, {sum(len(t) for _, t in c)} moments")
-    elif a[:1] == ["test"] and 4 <= len(a) <= 7:
-        test(setup(*a[1:3]), load_models(a[3]), *map(int, a[4:]), *(6, 99, 1)[len(a) - 4:])
     elif a[:1] == ["real"] and len(a) == 6 and a[4] == "--plan-commit":
         real(*a[1:4], a[5])
     else:

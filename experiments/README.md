@@ -41885,10 +41885,14 @@ python3 -s -E $L/movement.py movebank "$D/accessory.csv.zip" "$D/move"
 python3 -s -E $L/forecast.py "$D/move" "$D/models"               # about 10 minutes
 python3 -s -E $L/listener.py counts "$D/s19a.csv" "$D/move"
 python3 -s -E $L/listener.py copies "$D/s19a.csv" "$D/move"
-python3 -s -E $L/listener.py test "$D/s19a.csv" "$D/move" "$D/models"
+python3 -s -E $L/power.py test "$D/s19a.csv" "$D/move" "$D/models"   # half a minute
+python3 -s -E $L/power.py past "$D/s19a.csv" "$D/move" "$D/models"
+python3 -s -E $L/power.py table $L/power.csv
+python3 -s -E $L/power.py trials "$D/s19a.csv" "$D/move" "$D/models" "1 in 5" 1 3 199
 ```
 
-Expect 1,923 moments on 13 dates, 999 copies on every date, and [test.txt](listener-plan/test.txt) from the last command. All codas in the test are displaced by at least 60 s. The `real` command refuses to run without the hash of the public plan commit. It is to be run once, by the owner of the plan.
+Expect 1,923 moments on 13 dates, 999 copies on every date, and [test.txt](listener-plan/test.txt) from `test`. `past` replaces the sensor rows after t − 5 by noise and must report 0 changed inputs 39 times. `table` prints [power.txt](listener-plan/power.txt). The last command repeats the first three lines of that world in [power.csv](listener-plan/power.csv), about 5 s a trial. All codas in these commands are displaced by at least 60 s or come from another date. `movement.py` also writes about 550 MB of sensor rows to `$D/move/raw`. The `real` command of `listener.py` refuses to run without the hash of the public plan commit. It is to be run once, by the owner of the plan.
+
 ## T-1747 Vowel length
 
 [Result](../theories/current/vowel-length.md) · [Plan](vowel-length-plan.md) · [Expected output](vowel-length-output.txt)

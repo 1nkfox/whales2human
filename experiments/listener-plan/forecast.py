@@ -1,7 +1,7 @@
 """Forecast of a whale's next movement from its own past. Reads no call file. Step 2 of plan.md.
 
 python3 -s forecast.py MOVEDIR MODELDIR     trains the depth helpers and the seven folds (about 10 minutes)
-At moment t only seconds before t-4 are read. Needs scikit-learn 1.10.0.
+At moment t nothing later than t-5 is read: the depth at t-5 itself, else whole seconds before it. Needs scikit-learn 1.10.0.
 """
 import pathlib
 import pickle
@@ -39,8 +39,9 @@ def outcomes(rec, t):
     """Vertical speed 0-10 s, rotation 0-10 s, turn, vertical speed 0-60 s."""
     p, level, up, rate = rec["p"], total(rec["level"]), total(rec["up"]), total(rec["rate"])
     m = lambda c, a, b: (c[t + b] - c[t + a]) / (b - a)
+    # rate of second s compares it with the second before, so 1 to 10 is the rotation from t to t+11
     turn = angle((m(level, -15, -5), m(up, -15, -5)), (m(level, 0, 10), m(up, 0, 10)))
-    return np.column_stack([(p[t + 10] - p[t]) / 10, np.log(m(rate, 0, 10) + .1), np.log(turn + 1), (p[t + 60] - p[t]) / 60])
+    return np.column_stack([(p[t + 10] - p[t]) / 10, np.log(m(rate, 1, 11) + .1), np.log(turn + 1), (p[t + 60] - p[t]) / 60])
 
 
 def dives(p):
