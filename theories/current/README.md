@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1951 · Gulf layer](gulf-layer.md) | No strict matches. Test attraction to a click train’s depth with verified arrivals and continuous pressure. |
 | [T-1850 · The side of rolling killer whales](orca-side.md) | No common side shown, vote undecided. Tags differ more than chance. Fails as a trait of the whale if two tags of one whale differ as much as tags of two whales. |
 | [T-1842 · Weber's law in hunting clicks](hunt-weber.md) | Hunting clicks miss by about 2% of the gap at all lengths from 0.35 to 1.65 s. Fails as a law of time if slow clicks, which follow no target, miss by less than a third of that share. |
 | [T-1904 · Is there a pitch peak at an empty beat in Azores sonar?](azores-beat.md) | Pitch peaked in 1 of 4 Azores double intervals versus 3 controls, opposite to 18 versus 14 in 54 Dominica pairs. One independent encounter falls short of the six required and lacks three-axis acceleration. Collect at least 50 pairs on six independent encounter groups with synchronized audio and three-axis acceleration, then score audio blind to the predicted empty beat. |

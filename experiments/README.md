@@ -44178,3 +44178,17 @@ The second independently buckets the same input and checks the missing
 outcome bound. Expect 42 and 151 scored ticks, updated MAE 1.177494 and
 2.216121 versus shared 0.982015 and 1.873233 m. Minimum excess including
 all missing ticks is 0.117237 and 0.126001 m. No manual decisions in scoring.
+
+## Gulf layer
+
+[T-1951](../theories/current/gulf-layer.md) uses the external [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt. Run in order. The first verifies SHA-256. No manual scoring.
+
+```sh
+python3 -I experiments/gulf_layer.py "$DATA/clall.txt" --pairs
+python3 -I experiments/gulf_layer_check.py "$DATA/clall.txt"
+python3 -I experiments/gulf_capacity.py "$DATA/clall.txt"
+```
+
+The [post hoc coverage audit](gulf-coverage.md) in the third command should give at most ten joint histories. Use Python 3.10 or later.
+
+Expect zero strict matches, then 53 sparse matches in ten run pairs averaging −1.240189 m. Pair rows show sender (0 a, 1 b), fast and control local seconds since June 14 midnight, a and b run numbers, contrast and prior contrast in metres. The independent elapsed-time range search returns sole history 78330 then 475 joint histories, 53, 10 and −1.240189.

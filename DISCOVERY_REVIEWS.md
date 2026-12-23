@@ -3221,3 +3221,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
+
+Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/pull/1951). No discovery changed. [Gulf layer](theories/current/gulf-layer.md) had no strict matches and unstable sparse contrasts without verified arrivals. No progress check passed.
