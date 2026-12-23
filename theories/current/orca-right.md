@@ -41,6 +41,15 @@ The seven whales are A113, D21, D26, I107, I129 and I145 of the Northern Residen
 - **One whale left out:** the largest p is .001 for the older tags and .047 for 2020.
 - **Is right really right?** In the older files plus means right side up (`a2pr.m`), so the whale lies on its left. The files of 2020 come from the tools of Cade and colleagues, where plus means right side down (`calcprh.m`). We fixed the sign from that code before the score. If the authors turned it once more, 2020 would say left, and the two sets would contradict each other. That both give 71 to 72% and the same climb with depth speaks for the reading.
 
+## When they do it
+
+Looked at after the score, on the older tags only (`when.py`). The table of the authors marks dives with a catch.
+
+- **It is not the catch.** In deep dives with a catch 78% of the time on a side is on the right, in the others 69%. Within tags the difference is 5 points (12 tags, p = .59). The time spent on either side does not differ within tags (p = .69).
+- **It is a posture and not a turn.** Spells of 10 s or more hold 84% right (7,576 s against 1,453), spells under 5 s 68%. The longest on the right lasted 224 s.
+
+So it looks more like the way they search than the way they strike.
+
 ## What it may mean
 
 - **It goes with deep hunting.** The bottom is below, the light above. On its right side a whale has the left eye up and the right one down, and turns its jaw and its sound beam by a quarter. Which of these matters, the records cannot tell.
