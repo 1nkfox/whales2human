@@ -156,7 +156,7 @@ def main():
     for d,v in out.items(): print(DATES[d][0],sum(r['date']==d for r in core),v[3],f"{v[2]:+.9f}",f"{v[0]:.9f}",f"{v[1]:.9f}")
     rng=np.random.default_rng(20261223); groups=defaultdict(list)
     for i,r in enumerate(core): groups[(r['date'],r['a'],r['b'],r['ep'])].append(i)
-    null=[]; base=[r['p'] for r in core]
+    null=[]; base=np.array([r['p'] for r in core])
     for _ in range(199):
         q=base.copy()
         for key in sorted(groups):
