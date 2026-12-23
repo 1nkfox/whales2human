@@ -94,3 +94,19 @@ leaves the mechanism inconclusive even if the point forecast helps.
 
 Replay with Python 3.14 and the same NumPy and SciPy as before:
 `python3 -I experiments/tilt-or-travel/rise.py S01.csv S06_FOLDER S19A.csv`.
+
+### Additional independence checks before scoring
+
+The [S19A](../../SOURCES.md#s19a-retagged-deployment) Name and Unit
+columns identify repeated wearers across dates even when only a sibling
+tag overlaps. Refit without 114 and 119 (named overlap with test days),
+then also without 106 and 061 (shared known units). Report the latter
+on known evaluation units, omitting 103a with unknown wearer. These are
+proxies, not proof of distinct participants. Check for full-length copies
+of each scored S01 opening on sibling tags with all gaps within 2 ms
+and report sibling role labels retrospectively. No use of these matches
+in eligibility. No particular animal is assigned to prior start counts.
+When changing the cap, change the extrapolation and prediction clip too.
+Keep the first eligible decision even if later censored. For angular
+and pressure history use native medians with left endpoints included,
+right endpoints excluded, and integer second zero at sample zero.
