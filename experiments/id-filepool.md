@@ -78,3 +78,13 @@ curl -fsSL "$base/c41f277d47331b6ac858751dd0aee79e785abc69/experiments/id-heldle
 python3 -IB experiments/id_filepool.py ../inputs "$tmp/count.csv" "$tmp/inside.csv" "$tmp/outside.csv"
 git diff --exit-code -- experiments/id-filepool-*.csv
 ```
+
+## Supplemental transfer
+
+[Separate tag plan](id-tagpool-plan.md) · [Frozen choices](id-tagpool-budget.csv) · [Results and replay](id-tagpool.md)
+
+The same allocation rules added 44 versus 20 matches on channel
+one and 50 versus 23 on channel two compared with uniform allocation.
+This supplemental analysis used 139 eligible seconds from one tag,
+pooled across selected crops. The 1–12 mark eligibility filter
+remains in this test. It does not replicate the full-grid design.
