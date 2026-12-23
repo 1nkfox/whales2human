@@ -70,9 +70,10 @@ class Track:
         return median(means) if len(means) >= 8 else None
 
 
-def read(path):
+def read(path, extra_tags=()):
     verify(path, SHA)
     tables = {f'"{tag}"'.encode(): {} for x, y, _ in PAIRS.values() for tag in (x, y)}
+    tables.update({f'"{tag}"'.encode(): {} for tag in extra_tags})
     invalid, repeats = Counter(), Counter()
     with path.open("rb") as f:
         next(f)
