@@ -68,6 +68,6 @@ Joint starts recorded on **both** whales' tags with synchronised clocks, on new 
 
 ## How it was checked
 
-The [plan](../../experiments/after-overlap/plan.md) was pushed before any code (`f86c0cedc`), the scorer and its calibration before any real outcome (`29bceb4d7`). Later edits to the scorer left its output unchanged to the byte. Everything was replayed from a fresh download. A [second program](../../experiments/after-overlap/check.py) sharing no code returns the same 1,289 cases, outcomes, probabilities (within .0002) and both frozen coefficients. The same agent wrote it. It does not cover the intervals, the attempts to break the result or May 2018. No recording was listened to.
+The [plan](../../experiments/after-overlap/plan.md) was pushed before any code (`f86c0cedc`), the scorer and its calibration before any real outcome (`29bceb4d7`). Later edits to the scorer left its output unchanged to the byte. Every result on the recordings was replayed from a fresh download, and the calibrations were rerun with the final code. A [second program](../../experiments/after-overlap/check.py) sharing no code returns the same 1,289 cases, outcomes, probabilities (within .0002) and both frozen coefficients. The same agent wrote it. It does not cover the intervals, the attempts to break the result or May 2018. No recording was listened to.
 
 **Sources.** Assayag and colleagues' retagged Dominica table [S19A](../../SOURCES.md#s19a-retagged-deployment) and the May 2018 worksheets of Gubnitsky and colleagues [S04](../../SOURCES.md#s04-may-recordings).
