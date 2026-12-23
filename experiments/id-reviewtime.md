@@ -56,6 +56,14 @@ These cumulative caps are dependent. March uses selected crops from
 one day. Neither worksheet row pairs nor these episode counts verify
 animal identity.
 
+## Counting audio duration
+
+A [follow-up using the union of audio intervals](id-audiocost.md)
+confirmed the direction on Remote. At a 70.595 second limit, disjoint
+selection covered 52 episodes against 45 by file and 47 globally.
+On March the segment advantage again disappeared without cluster 0.
+Neither budget measures the time a human spends reviewing proposals.
+
 ## Replay
 
 Credit Project CETI, DSWP and University of Haifa annotators shared
