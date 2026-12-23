@@ -237,7 +237,7 @@ def table(sample, merge=False, quiet=False, start=False):
     for d in sample:
         if merge:
             a = d["q"]["layers"]
-            d = {**d, "q": {**d["q"], "layers": [a[0] + a[1] + a[2]] * 3 + a[3:]}}
+            d = {**d, "q": {**d["q"], "layers": [a[0] + a[1]] * 3 + a[3:]}}
         for r in d["rows"]:
             v = d["heard"][r]
             m = silent(d["q"], v) if quiet else np.ones(len(r), bool)

@@ -121,3 +121,5 @@ people's would have shown. "Blind" means the failure of T-1079 says little about
 - The sum over pairs is computed from a factor of the likeness and not from the table of all pairs. `--self-check` compares the two.
 - Not run: the pairing broken for half and three quarters of the calls. It was meant to find how weak an answer the test still sees, and it saw none.
 - Added: strangers beside each variant, and [posthoc.py](posthoc.py), all of it chosen after the score.
+- The variant with one measure for all head gestures first included `no_comm_head` by a slip in the code, which made it cover all time. The numbers in
+  [more.txt](more.txt) are from the rule as written above.

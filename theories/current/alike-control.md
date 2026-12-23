@@ -6,15 +6,15 @@ So its "no" is weak evidence about whales.
 
 **The people do answer.** With all 43,377 remarks of the 46 meetings, the same score finds that listeners nod alike after the same kind of remark:
 18.5 standard deviations above chance, and −0.3 for strangers. It holds when the listener says nothing (12.3), and there is nothing
-of the kind before those remarks (0.2). The test is sound. **It needs about @NEED@ times as many calls as we have from whales.**
+of the kind before those remarks (0.2). The score works. **It needs about eight times as many calls as we have from whales.**
 
 @solucas1 with Claude Code · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 23 December 2026 · exploratory check of our own test ·
 Design: Claude Fable 5.2, code and checks: Claude Opus 5.6 · [plan, committed before the score](../../experiments/alike-control/plan.md) ·
-[output](../../experiments/alike-control/output.txt) · [replay](../../experiments/README.md#alike-control)
+[output](../../experiments/alike-control/output.txt), [variants](../../experiments/alike-control/more.txt), [data needed](../../experiments/alike-control/need.txt) · [replay](../../experiments/README.md#alike-control)
 
 ## Why
 
-T-1079 is the only test here that asks about all rhythms at once: if codas tell listeners anything they act on, alike codas should be followed by
+T-1079 asks about all rhythms at once: if codas tell listeners anything they act on, alike codas should be followed by
 alike moves. Its power was measured with planted pushes, the same for every listener. Real answers are looser.
 [#2374](https://github.com/DenisSergeevitch/whales2human/pull/2374) by @NikitaZhidkov showed that another movement test, T-286, misses people who nod, and
 left the others open.
@@ -66,7 +66,13 @@ Standard deviations above chance for nods of agreement, all listeners:
 *Also after the score.* Random shares of the exchanges of all 60 listeners, 40 draws each, alike in kind.
 Steps 1 and 2 of T-1079. Its third step leaves out the largest date, and here there is none.
 
-@NEEDTABLE@
+| Calls | People, 5 s after the call | People, 5 s from its first word | Strangers, both |
+| ---: | ---: | ---: | ---: |
+| 2,071 | 4 of 40 | 4 of 40 | 2, 0 |
+| 4,000 | 4 | 22 | 1, 0 |
+| 8,000 | 9 | 29 | 0, 1 |
+| 16,000 | **31** | 40 | 0, 0 |
+| 24,000 | 40 | 40 | 0, 0 |
 
 A window that opens with the call and not after it needs less. In whales a coda lasts one or two seconds, so little can be gained there.
 
@@ -79,7 +85,15 @@ A window that opens with the call and not after it needs less. In whales a coda 
 
 ## Attempts to break it
 
-@MORE@
+- **Other readings of the same test**, named in the plan, yes of 100 samples:
+
+| | People, kind | Strangers, kind | People, form | Strangers, form |
+| --- | ---: | ---: | ---: | ---: |
+| All head gestures as one measure | 2 | 1 | 1 | 0 |
+| Listener silent until 5 s after the call, 745 calls | 2 | 3 | 1 | 1 |
+| Window from the first word | 9 | 0 | **11** | 0 |
+| Form at scale 0.1, 0.5 | | | 2, 2 | |
+
 
 - **A second program** by the same agent, with its own reader, windows and fit, gives the same sums for one sample to 0.001.
 - **A mistake of ours.** Rare movements that occur in no or one listener of a sample got a score made of rounding noise. We found it when a variant said
@@ -91,7 +105,7 @@ A window that opens with the call and not after it needs less. In whales a coda 
 - The movements are labels set by annotators, who named a nod "agreement" with the talk in their ears. That helps the test, and it failed all the same.
 - The kinds of remark were also named by people who knew the replies.
 - Samples overlap: 11 of 15 groups each. They show a spread and are not 100 independent trials. The same meetings served #2374.
-- The 60 listeners of the larger shares are more than the whales' 11, so "@NEED@ times" is for new listeners and not for more hours of the same ones.
+- The 60 listeners of the larger shares are more than the whales' 11, so "eight times" is for new listeners and not for more hours of the same ones.
 - Other movement tests, of dives and turns, are not checked here.
 
 Data: Carletta et al. 2005, [AMI Meeting Corpus](../../SOURCES.md#sami-human-meetings), CC BY 4.0. Test and sample shape: @gulldan,
