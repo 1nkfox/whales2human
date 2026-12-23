@@ -1278,6 +1278,17 @@ uses percentage points. No manual reassignment.
 group results and independent check. Eight rules retired and two lacked
 enough evidence. The studies share recordings and use different scores.
 
+## T-1888 · Do the motion and magnetic channels line up to one sample?
+
+[Result and input versions](../theories/current/dip-lag.md) · [Plan](dip-lag/plan.md) · [Analysis](dip-lag/run.py) · [Check](dip-lag/check.py)
+
+The recorded alignment won on 21 of 21 tags. Typical magnetic dip deviations were 0.566° at zero lag, 0.627° one sample earlier and 0.636° one sample later. Use the external paths in the report.
+
+```sh
+python3 -IB experiments/dip-lag/run.py "$D"
+python3 -IB experiments/dip-lag/check.py "$D"
+```
+
 ## Complementary rhythms
 
 [T02 · #1253](../theories/failed/complementary.md) · [Plan and diagnostic](complementary/plan.md).
