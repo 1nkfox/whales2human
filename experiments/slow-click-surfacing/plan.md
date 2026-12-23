@@ -75,6 +75,8 @@ A second agent wrote its own program from the steps above without opening ours, 
 
 ## What counts as held
 
+The first two rows became stricter [after review](#added-after-review-on-23-december-2026-before-any-test-date-was-scored).
+
 | Result on the test dates | Reading |
 | --- | --- |
 | At least 12 cases on 8 dates. Matched: difference at least 0.25 and p ≤ .01. Same date and model: difference above 0 and p ≤ .05 each | **The forecast held** |
@@ -86,6 +88,29 @@ A second agent wrote its own program from the steps above without opening ours, 
 If the second outcome (back in 10 to 35 minutes) also beats the matched peers with p ≤ .05, we may say that the whale comes back to hunt after a gap the length of a rest at the surface. Otherwise we say only "no hunting". It cannot rescue a failure.
 
 Also printed, deciding nothing: without the date with most cases, any overlap, overlap up to 5%, horizons of 5, 15 and 20 minutes, each winter, and the number of runs found when every slow click is moved by up to 8 s. A reader who does not know the outcomes will look at spectrograms of all runs and mark those that are not slow clicks. The result without them is shown beside the main one.
+
+## Added after review on 23 December 2026, before any test date was scored
+
+The maintainer read the plan and [asked for five points](https://github.com/DenisSergeevitch/whales2human/pull/1870). Nothing above is made easier. [score.py](score.py), [echo.py](echo.py) and [detect.py](detect.py) stay as they were. The new checks are in [checks.py](checks.py), were tried on the seen dates only ([numbers](dev-checks.txt), [echo pairs](dev-same-date.csv)), and are now **required**.
+
+**1. The echo test against the same date.** A second whale nearby on the same date is the rival, and other dates cannot speak to it. So the strongest echo of the slow clicks is also compared with the three strongest hunting echoes of every other stop in the table of that date (step 4 with at most 15% overlap), found as in step 9. Stops in the first 200 s or last 400 s of a day and stops without an echo are left out. For each case: fits its own stop (0 or 1) minus the share of the other stops it fits. Averaged and tested as in step 8. A case without another stop on its date is left out. On the seen dates 6 of 9 cases fit their own stop against 16% of the others (mean of dates +0.66, p .061, the least that five dates allow, so the test needs six). Against the other *cases* of the date only, which is the count in the review, it is 3 of 6 against 28% on two dates, which settles nothing. We print that count too.
+
+**2. Peers under the quiet rule.** A peer must now also be quiet in the way a run must be, at the same silence: at most one slow click from 30 s to 1 s before the time after the stop at which the case's run began, and at most one from there to the time of its fourth click. The level limit is that of the case, 6 dB under its first click. Then the peers are chosen as in step 7. On the seen dates they stay silent in 28% instead of 26% (difference +0.52, p .031, seven dates).
+
+**3. Prior use of the test dates.**
+- 164 of the 532 test dates lie in the visits of December 2018 to 2022 that [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) reserved for later plans: [dates-shared.txt](dates-shared.txt). [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651) and [#1673](https://github.com/DenisSergeevitch/whales2human/pull/1673) have used most of them, for the hourly pace of clicks and for day against night. They work from the released click table and say nothing about slow clicks or stops. Their results are public and we have read them. We print the score on these dates and on the others.
+- 17 and 19 March 2017 are next to a seen date, 18 March 2017. The score is also given without them.
+
+**4. The count of ten peers.** Text and program agree since [3556a741d](https://github.com/DenisSergeevitch/whales2human/commit/3556a741d): a peer is counted among the ten if its record reaches the forecast time. Peers with an unknown outcome then drop out of the mean only.
+
+**5. What had been opened, in UTC on 23 December.** The plan was pushed at 04:48. The screen of the test dates ran from 04:48 to 05:08. It fetched two minutes of every hour and wrote one number per date, the hours with a train. The first wording section was committed at 05:00, during the screen. The last change to it was committed at 05:08, when the tables of step 1 had just begun to be built. They are still being built while this is written. So test sound has been fetched and searched by the program since 04:48. Of its output we have looked at the list of dates kept (174 of the 527 with a file), how many hours with a train each had, and how many hours of tables were done. Nobody has opened a table, a stop, a slow click or an outcome of a test date, and score.py has not been run on them.
+
+**What counts as held, now.** The table above changes in two rows:
+
+| Result on the test dates | Reading |
+| --- | --- |
+| At least 12 cases on 8 dates. Matched: difference at least 0.25 and p ≤ .01, **with the peers of step 7 and also with the peers under the quiet rule, and both again without 17 and 19 March 2017**. Same date and model: difference above 0 and p ≤ .05 each | **The forecast held** |
+| That, and at least 8 cases with echoes on 5 dates with p ≤ .05 **against other dates and also against the other stops of the same date** | **It held, and the caller is the whale that had been hunting.** We then propose the check *held* for CALLER |
 
 ## What the seen dates showed (exploratory)
 
@@ -114,6 +139,7 @@ awk -F, '$2 + 0 > 0 {print $1}' screen.csv > active.txt      # "no file" and 0 d
 python3 -I detect.py active.txt tables 14                # about 4 GB per date, nothing kept but the tables
 python3 -I score.py tables test
 python3 -I echo.py tables test.csv test-echo.csv
+python3 -I checks.py tables test.csv test-echo.csv test-same-date.csv
 ```
 
 Needs Python 3 with NumPy and SciPy, and curl. No sound is redistributed.
