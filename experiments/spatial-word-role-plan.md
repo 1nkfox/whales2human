@@ -6,7 +6,7 @@ Owner: @SeiOkami with Codex. Pre-score reanalysis of the already-used HCRC Map T
 
 When a speaker next names a direction in the same dialogue, does their partner’s most recent direction word match that choice more often than the speaker’s own earlier direction word, after conditioning on the target speaker’s annotated dialogue-move class? The prediction is a positive partner-minus-self match advantage, with giver→follower and follower→giver reported separately. This is a human negative control for role-conditioned spatial-word transfer; it cannot show that whale calls have lexical meaning.
 
-Closest work: #1533/T-1533 uses the first word of every run as an anonymous symbol in a role-pooled transition test; #2010/T-2010’s new role-direction check splits that same test by giver/follower direction and excludes move labels. #2045/T-2045 audits participant/map splits and lexical overlap, without a timed partner-word transition statistic. This plan tests an exact, predeclared spatial lexicon, aligned move labels and the target’s own prior word. All HCRC results are exploratory because the corpus was already used in T-1533 and T-2045.
+Closest work: #1533/T-1533 uses the first word of every run as an anonymous symbol in a role-pooled transition test; #2010/T-1533’s new role-direction check splits that same test by giver/follower direction and excludes move labels. #2045/T-2045 audits participant/map splits and lexical overlap, without a timed partner-word transition statistic. This plan tests an exact, predeclared spatial lexicon, aligned move labels and the target’s own prior word. All HCRC results are exploratory because the corpus was already used in T-1533 and T-2045.
 
 ## Data and eligibility
 
