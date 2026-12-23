@@ -1,0 +1,8 @@
+# T-2041 · Timestamp precision and close-start order
+
+**Result: the S01 close-versus-far joint-switch sign is robust to the tested deterministic rounding grids, but this does not validate timestamp accuracy.** On the seven already examined development dates, the frozen F2 replay with two-tag copies removed reproduces 24/232 close joint versus 17/463 far joint. The equal-date mean close-minus-far difference is +3.962 percentage points. Half-even rounding `TsTo` to 0.1, 1, 2, 5 and 10 ms leaves it positive (+3.962, +3.962, +3.962, +3.767 and +4.880 points); the zero-origin grid is at or above the 5th percentile of all 999 same-REC phase controls at each tested q≤10 ms. Omitting the dominant 2015-03-02 date, the exact-grid date mean remains positive (+2.807 points). The 20 and 50 ms grids are stress checks only.
+
+The 3,840 source timestamp strings have heterogeneous written decimal places: 1–6 digits after the decimal, mostly four. This records string formatting, not measurement uncertainty. Across 695 deduplicated development opportunities, exact data have two tied starts and no strict orders reversed by any tested rounding grid; rounding produces 3 ties at 1–2 ms, 4 at 5–10 ms, 11 at 20 ms and 25 at 50 ms. The published positive direction does not depend on choosing the zero-origin phase for plausible ≤10 ms coarsening.
+
+This is a sensitivity audit of reused annotations, not a new encounter test. The rows and roles are retrospective; it cannot identify callers, establish what a whale heard, or distinguish a shared bout state from a response. Decimal precision is not actual timing accuracy. No discovery or progress-bar status changes. See the frozen [plan](../../experiments/close-start-precision/plan.md), scorer and independent recount.
+
