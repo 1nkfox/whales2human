@@ -44534,3 +44534,13 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## T-1848 · AIS shipping-noise control & 34-day MARS validation
+
+[#1848](https://github.com/DenisSergeevitch/whales2human/pull/1848) · [Page](../theories/current/ais-quiet-windows-and-openwhale.md) · [431-day summary](ais-noise-control/daily_431d_summary.csv) · [2-day minute validation](ais-noise-control/minute_validation_2d.csv) · [34-day per-day eval](ais-noise-control/per_unseen_day_v22.csv) · [Offline verifier](ais-noise-control/score.py)
+
+```sh
+python3 -I experiments/ais-noise-control/score.py
+```
+
+Expect `SCORE PASS`: 431 days (`620,640` min, 76.1% `<= -18 dB`), 429-day subset (`617,760` min, 76.1%), `20171118` Spearman `+0.743` (`0/67` shifts, `p = 0.0147`), `20210607` Spearman `+0.527` (`2/67` shifts, `p = 0.0441`; `+0.639` in 100–500 Hz), and 34 unseen days (`2,869` clips, `74.8%` positive base rate, 5 days `< 0.65` AUC).
+
