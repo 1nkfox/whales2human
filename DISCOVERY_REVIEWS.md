@@ -2750,6 +2750,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1348](https://github.com/DenisSergeevitch/whales2human/pull/1348). No discovery changed. [Stereo swing](theories/failed/stereo-swing.md) raised forecast error on one reused date and cannot establish a listener response. Progress unchanged.*
 
+*Reviewed 2026-12-22 by @SeiOkami in [#1696](https://github.com/DenisSergeevitch/whales2human/pull/1696).* No discovery changed. The [close-vote comparison](experiments/stay-close-vote.md) finds a higher error with five-click tempo than with a confidence update from movement alone, on three reused excursions below the support floor.
+
 *2026-12-22 · [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283). No discovery changed. [Latest observed gap](theories/failed/observed-tail-opening.md) saved .001209 log MAE against history on 42 marked returns from reused dates, below .02 required and worse than own repeat. Post-score review kept only two dates at ≥5 turns and added a latest-gap baseline; it did not resolve the support or persistence failure. No progress check moved.*
 
 *Reviewed 2026-12-22 ([#1473](https://github.com/DenisSergeevitch/whales2human/pull/1473)). Correction to [W04 · The fifth click](discoveries/fourth-click-fifth.md) (#1342): the primary test pooled two sources. S28V gives an odds ratio of 29.3 with an interval from 12.6. Older Dominica gives 4.1 with an interval that reaches zero. Its 11 sharp calls look alike but are too few to confirm the rule alone, and the oldest S28V dates carry most of the sharp support (recount and period split by @sergey-nechaev). The pooled counts and the frozen verdict are unchanged. No progress check is claimed.*
