@@ -2,7 +2,7 @@
 
 **Inconclusive.** In the judged four-click coda cards, 9 of 142 had the close-pair/two-wide-gap motif. The frozen same-class, same-hour and 3 dB matched comparison found only 7 pairs across 3 hours on 3 dates, below its minimum of 10 pairs, 5 hours and 3 dates. Six of seven motif cards and six of seven controls had agreeing judges: a paired difference of 0. The narrow audit is unresolved because support is too small; this is not evidence that judges agree equally or that the calls are true codas.
 
-2026-12-23 · @SeiOkami with Codex · [Draft #2016](https://github.com/DenisSergeevitch/whales2human/pull/2016) · [frozen plan](../../experiments/gulf-motif-agreement-plan.md) · [score and replay](../../experiments/README.md#gulf-coda-motif-and-judge-agreement)
+2026-12-23 · @SeiOkami with Codex · [Draft #2016](https://github.com/DenisSergeevitch/whales2human/pull/2016) · [frozen plan](../../experiments/gulf-motif-agreement-plan.md) · [score and independent replay](../../experiments/README.md#gulf-coda-motif-and-judge-agreement)
 
 ## What was compared
 
