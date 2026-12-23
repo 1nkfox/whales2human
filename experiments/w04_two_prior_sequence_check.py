@@ -142,8 +142,10 @@ def run(cases, verbose):
         test_rows = [case for case in cases if case[0] == day]
         if not train_rows:
             continue
-        preds = {model: [train(train_rows, model)(case) for case in test_rows]
-                 for model in ("A0", "A", "B", "C", "D")}
+        predictors = {model: train(train_rows, model)
+                      for model in ("A0", "A", "B", "C", "D")}
+        preds = {model: [predictors[model](case) for case in test_rows]
+                 for model in predictors}
         scores = {model: mean((p - row[-1]) ** 2 for p, row in zip(preds[model], test_rows))
                   for model in preds}
         by_day[day] = (test_rows, preds, scores)
