@@ -25,9 +25,23 @@ For the ten the time is 100 s before the first still minute, since the six of T-
 | sw16_133a | 22,280 | find.py | 0 of 31 |
 | sw15_061c | 21,860 | find.py | not in S19A |
 
-`find.py` also marks sw16_133b from 16,380 to 16,740 s. That record goes down to 291 m again afterwards, so it is not cut. No sign was found on the other ten records, which can mean that the tag came off near the surface.
+**Nine more, found by @sergey-nechaev in review.** The table [deployments.csv](../behaviour-labels/deployments.csv) of T-1632 already had off times for 25 of the 27 records, and ours agree with it within two minutes. I had not known of it. It adds nine:
 
-So for calls only sw14_106a matters. For depth, posture and quiet moments all sixteen do.
+| Tag | Off the whale from, s | Where |
+| --- | ---: | --- |
+| sw14_114a | 27,988 | surface |
+| sw15_078c | 36,143 | surface |
+| sw15_090a | 36,851 | surface |
+| sw15_100a | 20,510, by eye | surface |
+| sw16_103a | 22,118 | surface |
+| sw16_115a | 16,776 | surface |
+| sw16_115b | 2,908 or 3,220 | about 25 m |
+| sw16_133b | 16,260 | about 135 m |
+| sw16_134a | 13,194 or 13,510 | about 80 m |
+
+`find.py` marked sw16_133b from 16,380 s, but I left it uncut because the record "goes down to 291 m again". That dive is a fault of its pressure sensor ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)). `find.py` cannot see a tag that comes off at the surface. Where two times are given, the second is from the recount of @sergey-nechaev. `replay.py` uses the first, which cuts more. The times at which a recorder got onto its whale are in the same table and are not used here.
+
+So for calls only sw14_106a matters. For depth, posture and quiet moments all of them do.
 
 ## Does it change my earlier results?
 
@@ -59,6 +73,8 @@ Fifteen more programs of mine on S06 were run in the same way ([output with the 
 | `cold-head`, after a deep dive | +0.14%, p .66, 5 tags | −0.10%, p .70, 4 tags |
 | `which-ear`, calls of others | −0.28 degrees, p .67 | −0.32, p .64 |
 | `swim-rhythm`, own calls | 0.661, p .015 | 0.663, p .012 |
+
+**With the nine added** all 26 programs were run again ([output](results/cut-25.txt)). Twenty-two give what they gave with sixteen. Four move in the third digit and keep their verdicts: `corkscrew` on the way up +0.02 turns, p .78, `swim-rhythm` own calls 0.663, p .014, `which-ear` −0.34 degrees, p .62, and the calls lost at the surface +38 points, p .0002.
 
 *A first version of this page knew six tags and said that no roll falls after them. With sixteen, one of 1,769 does.*
 

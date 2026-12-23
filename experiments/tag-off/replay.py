@@ -2,7 +2,7 @@
 
 Usage: python3 -I experiments/tag-off/replay.py [--uncut] PROGRAM.py ARGUMENTS OF THE PROGRAM
 
-Sixteen tags of S06 came off in the middle of a dive and floated up from 140 to 610 m over 6 to 45 minutes. The depth looks
+Most tags of S06 recorded on after they had left the whale. Seventeen or more came off below the surface and floated up for up to 45 minutes. The depth looks
 like a whale on its way up. Tag records and rows of S19A after these moments (s) are left out.
 The program itself is not changed.
 """
@@ -15,7 +15,8 @@ import pandas as pd
 import scipy.io
 
 OFF = {"106a": 30625, "114b": 23360, "119a": 33440, "061b": 26800, "078a": 35570, "085a": 34230,  # T-298
-       "106b": 32120, "119b": 31580, "090b": 32480, "090c": 30140, "091a": 31520, "091b": 29540, "097a": 23060, "100b": 33920, "133a": 22280, "061c": 21860}  # find.py, 100 s before the first still minute
+       "106b": 32120, "119b": 31580, "090b": 32480, "090c": 30140, "091a": 31520, "091b": 29540, "097a": 23060, "100b": 33920, "133a": 22280, "061c": 21860,  # find.py, 100 s before the first still minute
+       "114a": 27988, "078c": 36143, "090a": 36851, "100a": 20510, "103a": 22118, "115a": 16776, "115b": 2908, "133b": 16260, "134a": 13194}  # deployments.csv of T-1632, most at the surface
 loadmat, read_csv = scipy.io.loadmat, pd.read_csv
 
 
