@@ -52,11 +52,11 @@ This exploratory check keeps the PR #28 transfer unchanged, then requires mild p
 
 ```sh
 python3 -I experiments/caribbean_w04_repertoire.py \
-  "$D/S14-original/rsos211737_si_002.xlsx" \
+  "$D/S28V/rsos211737_si_002.xlsx" \
   --csv experiments/caribbean-w04-repertoire-cases.csv
 ```
 
-All three modes must give **7/19 versus 1/3**, with **0/24 changed peer lists** for both group restrictions. S14 has no per-coda type labels; this is not the exact Dominica within-type test.
+All three modes must give **7/19 versus 1/3**, with **0/24 changed peer lists** for both group restrictions. S28V has no per-coda type labels; this is not the exact Dominica within-type test.
 
 ## Pacific W04 exact-type and clan controls
 
@@ -68,7 +68,7 @@ python3 -I experiments/pacific_w04_repertoire.py \
   --csv experiments/pacific-w04-repertoire-cases.csv
 ```
 
-Expected scores are **5/19 vs 4** ordinary, **2/14 vs 2** within exact type and **4/18 vs 3** within clan. The small original advantage therefore disappears on the 14 type-testable cases.
+Expected scores are **5/19 vs 4** ordinary, **2/14 vs 2** within exact type and **4/18 vs 3** within clan. These are descriptive, answer-conditioned comparisons. On the same 14 type-testable cases, the ordinary reference is **2 vs 1.5**, so the original advantage there was only 0.5 and only one peer list changes; the full-call type label also fixes click count.
 
 ## Birth-encounter W04 context controls
 

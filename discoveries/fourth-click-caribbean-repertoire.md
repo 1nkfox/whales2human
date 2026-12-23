@@ -26,11 +26,11 @@ The original outcome was already public before this analysis. This is a descript
 
 ## Reproduce
 
-Use [S14](../SOURCES.md#s14-eastern-caribbean-codas), CC BY 4.0. Standard library only:
+Use [S28V](../SOURCES.md#s28v-caribbean-repertoires), CC BY 4.0. Standard library only (the frozen plan's historical local label was S14):
 
 ```sh
 python3 -I experiments/caribbean_w04_repertoire.py \
-  "$D/S14-original/rsos211737_si_002.xlsx" \
+  "$D/S28V/rsos211737_si_002.xlsx" \
   --csv experiments/caribbean-w04-repertoire-cases.csv
 ```
 
@@ -38,4 +38,4 @@ The script verifies SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c
 
 A second independent implementation reproduced all source counts and scores, then agreed on **24/24 sharp cases**, both group labels, outcomes and every ordered peer list, peer outcome and reduced expectation, with zero differences.
 
-[Original W04](fourth-click.md) · [Dominica descriptive type breakdowns](fourth-click-dominica.md) · [Source credit](../SOURCES.md#s14-eastern-caribbean-codas) · [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86)
+[Original W04](fourth-click.md) · [Dominica descriptive type breakdowns](fourth-click-dominica.md) · [Source credit](../SOURCES.md#s28v-caribbean-repertoires) · [PR #86](https://github.com/DenisSergeevitch/whales2human/pull/86)
