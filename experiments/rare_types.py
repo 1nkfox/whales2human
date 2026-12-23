@@ -1,7 +1,7 @@
 """Are rare Pacific coda types common types with one click missed or added? See rare-types-plan.md.
 
   python -s -E rare_types.py pacific_coda_data.csv --count
-  python -s -E rare_types.py pacific_coda_data.csv --supply              rows that errors at a given rate can make, added after the plan
+  python -s -E rare_types.py pacific_coda_data.csv --supply              rows that errors at a given rate can make, added after the plan; other error models, added after the review
   python -s -E rare_types.py pacific_coda_data.csv --control [processes] [date|clan]   planted worlds only, no real fit is printed
   python -s -E rare_types.py pacific_coda_data.csv --score [processes] [date|clan]   a rare coda is compared with codas of its date (default) or of its clan
 
@@ -14,6 +14,7 @@ import hashlib
 import sys
 
 import numpy as np
+from scipy.optimize import linprog
 from scipy.spatial import cKDTree
 
 from missed_click_slope import LIMIT, SHA, TOLERANCE, extra_inner, merge
@@ -242,8 +243,8 @@ def budget(tab, rng):
 
 
 def supply(tab, rng, middle=False):
-    """{(kind, type): codas of that rare type expected if every coda of the table had one such error, any click alike}. The error
-    lands on the type of its nearest neighbour among typed codas of the resulting count, or with middle=True on the type with the nearest median. Added clicks: half inside, a quarter at each end."""
+    """{(kind, click, type): codas of that rare type if every coda of the table had this one error}. The error lands on the type of its
+    nearest neighbour among typed codas of the resulting count, or with middle=True on the type with the nearest median."""
     out = collections.Counter()
     codas = collections.defaultdict(list)
     for r in tab.rows:
@@ -256,15 +257,83 @@ def supply(tab, rng, middle=False):
         if middle:
             names, tree = np.array(of), cKDTree(np.array([np.median(np.log(tab.gaps[t]), 0) for t in of]))
         long, short = np.array(codas[n + 1]), codas[n - 1]
-        ways = [("missed", 1 / (n + 1), drop(long, click)) for click in range(n + 1)]
-        ways += [("added", 1 / 2, np.array([extra_inner(x, None, rng) for x in short])),
-                 ("added", 1 / 4, np.array([np.r_[x, rng.choice(x)] for x in short])),
-                 ("added", 1 / 4, np.array([np.r_[rng.choice(x), x] for x in short]))]
-        for kind, weight, g in ways:
+        ways = [("missed", click, drop(long, click)) for click in range(n + 1)]
+        ways += [("added", "inner", np.array([extra_inner(x, None, rng) for x in short])),
+                 ("added", "last", np.array([np.r_[x, rng.choice(x)] for x in short])),
+                 ("added", "first", np.array([np.r_[rng.choice(x), x] for x in short]))]
+        for kind, click, g in ways:
             for t, k in collections.Counter(names[tree.query(np.log(g), p=np.inf)[1]].tolist()).items():
                 if t in tab.rare:
-                    out[kind, t] += weight * k
+                    out[kind, click, t] += k
     return out
+
+
+def alike(tab, by_click):
+    """{(kind, type): the same if any click is as likely as another}. Added clicks: half inside, a quarter at each end."""
+    out = collections.Counter()
+    for (kind, click, t), k in by_click.items():
+        out[kind, t] += k * (1 / (tab.n[t] + 1) if kind == "missed" else 1 / 2 if click == "inner" else 1 / 4)
+    return out
+
+
+def inside(tab, by_click):
+    """{(kind, type): the same if errors fall on inner clicks only}"""
+    out = collections.Counter()
+    for (kind, click, t), k in by_click.items():
+        if kind == "added" and click == "inner":
+            out[kind, t] += k
+        elif kind == "missed" and 0 < click < tab.n[t]:
+            out[kind, t] += k / (tab.n[t] - 1)
+    return out
+
+
+def worst_place(tab, by_click):
+    """{(kind, type): the same if errors fall on the first click, the last or an inner one, whichever makes most codas of this type}"""
+    middle = inside(tab, by_click)
+    return {(kind, t): max(middle[kind, t], by_click[kind, ends[0], t], by_click[kind, ends[1], t])
+            for t in tab.rare for kind, ends in (("missed", (0, tab.n[t])), ("added", ("first", "last")))}
+
+
+def worst_click(tab, by_click):
+    """{(kind, type): the same if errors fall on the click that makes most codas of this type}"""
+    return {(kind, t): max([k for (a, _, u), k in by_click.items() if (a, u) == (kind, t)], default=0) for kind in ("missed", "added") for t in tab.rare}
+
+
+def most(tab, made, rate):
+    """Largest number of rare rows if codas of each click count have errors in at most `rate` of them, split between the errors of
+    `made` ({(kind, ..., type): codas}) in whatever way makes most. A type never gets more than it holds. Linear program."""
+    size = np.array([len(tab.index[t]) for t in tab.rare], float)
+    ways = sorted({(tab.n[k[-1]] + (1 if k[0] == "missed" else -1), *k[:-1]) for k in made}, key=str)  # (true click count, error)
+    gain = np.array([[made.get((*w[1:], t), 0) if w[0] == tab.n[t] + (1 if w[1] == "missed" else -1) else 0 for w in ways] for t in tab.rare])
+    counts = sorted({w[0] for w in ways})
+    share = np.array([[w[0] == m for w in ways] for m in counts], float)
+    fit = linprog(np.r_[np.zeros(len(ways)), -np.ones(len(size))],
+                  np.block([[-gain, np.eye(len(size))], [share, np.zeros((len(counts), len(size)))]]),
+                  np.r_[np.zeros(len(size)), np.full(len(counts), rate)], bounds=[(0, None)] * len(ways) + [(0, x) for x in size])
+    if not fit.success:
+        sys.exit("linear program failed: " + fit.message)
+    return -fit.fun
+
+
+def models(tab, by_click):
+    """How the number of rare rows depends on what is assumed about the errors, after the review of #1682."""
+    size = {t: len(tab.index[t]) for t in tab.rare}
+    rows = sum(size.values())
+    ways = {"any click alike": alike(tab, by_click), "inner clicks only": inside(tab, by_click),
+            "first, last or inner click, worst for each type": worst_place(tab, by_click), "worst click for each type": worst_click(tab, by_click)}
+    for rate in (.027, LIMIT, .1):
+        for title, made in ways.items():
+            one = sum(min(size[t], rate * max(made["missed", t], made["added", t])) for t in size)
+            both = sum(min(size[t], rate * (made["missed", t] + made["added", t])) for t in size)
+            print(f"  errors in {rate:.1%}, {title}: worse of missed and added {one:.0f} ({one / rows:.1%}), both together {both:.0f} ({both / rows:.1%})")
+        for title, made in (("any click alike, missed or added split freely", ways["any click alike"]), ("split freely between clicks, missed or added", by_click)):
+            k = most(tab, made, rate)
+            print(f"  errors in {rate:.1%} of each click count, {title}: at most {k:.0f} ({k / rows:.1%})")
+    worst = ways["worst click for each type"]
+    print("  type, codas | at 5.0%: any click alike, worse of the two | worst click, both together")
+    for t in tab.rare:
+        a, b = LIMIT * max(ways["any click alike"][k, t] for k in ("missed", "added")), LIMIT * sum(worst[k, t] for k in ("missed", "added"))
+        print(f"    {t:>4s} {size[t]:4d} | {a:5.1f} {a / size[t]:5.0%} | {b:5.1f} {b / size[t]:5.0%}")
 
 
 # --- same recordings: the parent is chosen on other dates, so that sharing a date is not built in
@@ -367,20 +436,22 @@ def main():
             print(f"  {t:>4s} {tab.n[t]} clicks {len(at):4d} codas {len(set(tab.date[at])):3d} dates {tab.share[t]:.1%}")
         return
     if mode == "--supply":
-        made = supply(tab, rng)
+        made = alike(tab, supply(tab, rng))
         size = {t: len(tab.index[t]) for t in tab.rare}
         print("type, codas | rows made by errors in 5% of all codas: missed, added | share of errors needed to make the whole type: missed, added")
         for t in tab.rare:
             m, a = made["missed", t], made["added", t]
             print(f"  {t:>4s} {size[t]:4d} | {LIMIT * m:5.1f} {LIMIT * a:5.1f} | {size[t] / max(m, 1e-9):8.1%} {size[t] / max(a, 1e-9):8.1%}")
         rows = sum(size.values())
+        by_click = {}
         for rule in ("nearest coda", "nearest median"):
-            made = supply(tab, rng, rule == "nearest median")
+            by_click[rule] = supply(tab, rng, rule == "nearest median")
+            made = alike(tab, by_click[rule])
             print(rule)
             for rate in (.027, LIMIT, .1, .2, .3):
                 v = [sum(min(size[t], rate * x[t]) for t in tab.rare) for x in ({t: made[k, t] for t in tab.rare} for k in ("missed", "added"))]
-                most = sum(min(size[t], rate * max(made["missed", t], made["added", t])) for t in tab.rare)
-                print(f"  errors in {rate:.1%} of codas, never more than a type holds: missed {v[0]:.0f} rows ({v[0] / rows:.1%}), added {v[1]:.0f} ({v[1] / rows:.1%}), the worse of the two for each type {most:.0f} ({most / rows:.1%})")
+                larger = sum(min(size[t], rate * max(made["missed", t], made["added", t])) for t in tab.rare)
+                print(f"  errors in {rate:.1%} of codas, never more than a type holds: missed {v[0]:.0f} rows ({v[0] / rows:.1%}), added {v[1]:.0f} ({v[1] / rows:.1%}), the worse of the two for each type {larger:.0f} ({larger / rows:.1%})")
         for group, types in (("rare", tab.rare), ("common", [t for t in tab.common if 4 <= tab.n[t] <= 9])):
             for kind in ("missed", "added"):
                 place_of, expected = collections.Counter(), 0
@@ -392,6 +463,16 @@ def main():
                         place_of["first" if click == 0 else "last" if click == last else "inner"] += 1
                         expected += 2 / (last + 1)
                 print(f"  {group} types with any match, {kind}: best click {dict(place_of)}, ends expected if any click {expected:.1f}")
+        print("added after the review: other assumptions about the errors")
+        for rule, made in by_click.items():
+            print(rule)
+            models(tab, made)
+        print("nothing assumed about which codas are wrong, how, or where they land: every wrong coda of the table is a rare one")
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            every = sum(1 for _ in csv.DictReader(f))
+        for rate in (.027, LIMIT, .1):
+            print(f"  errors in {rate:.1%} of all {every} codas: at most {min(rows, int(rate * every))} ({min(rows, int(rate * every)) / rows:.1%})")
+        print(f"  all {rows} rare rows need errors in at least {rows / every:.1%} of all codas, half of them {rows / 2 / every:.1%}")
         return
     targets = [t for t in tab.common if 4 <= tab.n[t] <= 9]
     types = tab.rare + (targets if mode == "--score" else [])

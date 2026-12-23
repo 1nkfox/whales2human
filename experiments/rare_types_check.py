@@ -2,15 +2,26 @@
 
   python -I rare_types_check.py pacific_coda_data.csv
 
-Prints for each rare type the best parent and click with the number of codas matched, for missed and added clicks,
-and how many rare rows one missed click would make.
+Stops unless the table is S02 version 2. Prints its checksum, then for each rare type the best parent and click with the number of
+codas matched, for missed and added clicks, and the most rare rows that wrong counts in 5% of all codas could be.
 """
 import collections
 import csv
+import hashlib
+import io
 import sys
 
-codas = collections.defaultdict(list)
-for r in csv.DictReader(open(sys.argv[1], encoding="utf-8-sig", newline="")):
+SHA = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"  # pacific_coda_data.csv, S02 version 2
+
+data = open(sys.argv[1], "rb").read()
+digest = hashlib.sha256(data).hexdigest()
+if digest != SHA:
+    sys.exit(f"not pacific_coda_data.csv version 2: SHA-256 {digest}, expected {SHA}")
+print("SHA-256 verified:", digest)
+
+codas, every = collections.defaultdict(list), 0
+for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline="")):
+    every += 1
     n = int(r["nclicks"])
     if 3 <= n <= 10:
         times = [0]
@@ -65,3 +76,5 @@ for n in range(4, 10):
             line += f" | {kind} {p:>4s} click {i + 1} {k:4d}, any {any_:4d}"
         print(line, flush=True)
 print("matched by any:", dict(total))
+rare = sum(k for n in range(4, 10) for t, k in size[n].items() if t not in common)
+print(f"wrong counts in 5% of all {every} codas: at most {every // 20} of {rare} rare rows ({every // 20 / rare:.1%})")
