@@ -82,3 +82,90 @@ retain every eligible recording view otherwise and completely refit both columns
 Also count actual sampled pressure hits at lags 1.5, 3.5, 11.5, .3 and 15.3 s.
 Only inspect the .3 and 15.3 pressure lags for the phase term of the .5 s model.
 The prior study's core frozen result remains historical. This is a sensitivity only.
+
+## After the independent review, 23 December 2026
+
+[The review](https://github.com/DenisSergeevitch/whales2human/pull/2015#pullrequestreview-6477220219)
+by @siriusfreak exposed ambiguous wording and missing summaries. This section
+records the implementation behind the published numbers. It was written after
+seeing the results. The original rule and scores are unchanged.
+
+### Exact B history
+
+Use seconds relative to the recording. Read older decimal marks exactly and
+preserve the stored binary values of the worksheet marks. Compare times as
+integers in units of 1/(10²² × 2⁶⁵) s. The grid has t = j/5. Never round a
+timestamp to the nearest grid point. Let u and v be the last and penultimate
+B starts strictly before t, so u is later. The repeat indicator is one exactly
+when v exists, 1.5 ≤ u−v ≤ 8 and **|t − (u + (u−v))| ≤ 0.5**. Both endpoints
+count. The predicted due time can lie on either side of t.
+
+For the B row beginning at u, take its increasing prefix of recorded clicks.
+Let k count all its clicks strictly before t, **including the opening click**
+and excluding any click at t. The two corresponding features are log(1+k)
+and min(3, t minus the last such click). Never count clicks from another B
+row in k. The B start counts include all starts in [t−12,t) and [t−3,t),
+respectively. Only the first count is logged with log1p.
+
+Use the two checked CSVs to join the older start dates by codaNUM2018. Take
+the most frequent known calendar date per tag as in #737. The wearer starts
+and outside starts use Focal 1 and 0. Unknown roles do not supply either.
+Use all such starts in the recording to generate histories. Only forecast
+times are clipped. The 19 tags below contribute ticks after requiring that
+u exists and 1 ≤ t−u ≤ 8. Boundaries on t are inclusive, from estimated
+attachment +90 s to estimated detachment −30 s, based on
+[the original wear table](../behaviour-labels/deployments.csv).
+
+| Tag | Date | Earliest t allowed (s) | Latest t allowed (s) | Scored ticks |
+|---|---|---:|---:|---:|
+| sw106a | 2014-04-16 | 10015 | 30568 | 436 |
+| sw106b | 2014-04-16 | 90 | 32087 | 838 |
+| sw114a | 2014-04-24 | 3140 | 27958 | 35 |
+| sw114b | 2014-04-24 | 90 | 23309 | 583 |
+| sw119a | 2014-04-29 | 787 | 33333 | 1165 |
+| sw119b | 2014-04-29 | 90 | 31542 | 981 |
+| sw061b | 2015-03-02 | 90 | 26708 | 7925 |
+| sw078a | 2015-03-19 | 90 | 35508 | 1505 |
+| sw078b | 2015-03-19 | 732 | 18900 | 164 |
+| sw085a | 2015-03-26 | 90 | 34123 | 4029 |
+| sw090a | 2015-03-31 | 90 | 36821 | 3191 |
+| sw090b | 2015-03-31 | 90 | 32393 | 897 |
+| sw091b | 2015-04-01 | 5463 | 29470 | 1211 |
+| sw097a | 2015-04-07 | 90 | 23030 | 311 |
+| sw100a | 2015-04-10 | 90 | 20480 | 510 |
+| sw100b | 2015-04-10 | 90 | 33887 | 1044 |
+| sw103a | 2016-04-12 | 90 | 22088 | 1185 |
+| sw115b | 2016-04-24 | 90 | 2878 | 71 |
+| sw134a | 2016-05-13 | 90 | 13164 | 130 |
+
+Skip sw078c, sw091a and sw133a following [#1810](../before-joining/plan.md).
+The other 12 May 2016 tag sw133b has no B-labelled rows and yields no
+eligible time within [2433,16230]. The linked May 12–13 group thus contributes
+only May 13. Each May 2018 sheet is a separate clock. Use sw140a clips 2, 3,
+15, 16, sw140b clips 11, 12, 13, 14, 25 and sw143a clips 1–7, 9. Start at
+j=15 and require j+1 ≤ floor(number of audio frames / 12000) at 60 kHz.
+The short replay uses only the final grid indices from the verified clip
+lengths. The full replay independently checks the audio lengths.
+
+### Post-review checks
+
+The reviewer reported a boundary case, alternative gains, clip intervals and
+nonunique deletion sets. We had already seen their rounded estimates before
+our recount. Report the forward-only alternative 0 ≤ due−t < 0.5 separately.
+Hold all other features fixed, rebuild this indicator at every eligible tick,
+then refit on the older labels. Keep the original symmetric comparison primary.
+
+Within each May day draw as many whole clips with replacement as observed.
+Give each clip equal selection probability. Use the same draws for the two
+fixed forecasts and divide the sum of paired loss differences by the number
+of ticks in that draw. Report both losses for the 20 ms H+G versus H+G+E
+comparison. Use the left inverse of the discrete CDF at .025 and .975, and
+the probability of a nonpositive gain with ties included. Also repeat within
+tag on 20 May, keeping four sw140a and five sw140b draws. This is a sensitivity
+to clip composition. There is only one encounter per day. Do not select a new
+model, fit to May, or infer population coverage from the bootstrap.
+
+For the control, recompute G and E as of t−8 s, keep B history, targets and
+eligibility at t and refit for those displaced features. Report the older
+and May panels and each May day, including the first H versus H+G step.
+Retain all minimum-cardinality sign reversals in the whole-clip deletion check.
