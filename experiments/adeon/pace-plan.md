@@ -55,3 +55,16 @@ Written on 2026-12-23 after the [first score](pace-test.txt). **Test 1 did not c
 - **Rule:** they share a pace there if the interval lies above 0 and at most 2.5% of the draws score as high. Otherwise not confirmed.
 - **All unread recorders together** (tests 1, 2 and 3) are reported as well. This number has no vote, because two of its parts were known when we chose it.
 - No fourth test will be added for this claim from ADEON. The verdict is written from the three as they stand.
+
+## Outcome
+
+Written on 2026-12-23 after all three scores. Everything above is unchanged since its commit.
+
+| Rule | Result | |
+| --- | --- | --- |
+| 1. Test 1, Blake Escarpment | +0.24 (-0.17 to 0.60), 1.35% of draws as high | **not confirmed**, the interval includes 0 |
+| 2. Test 2, other sites | +0.63 (0.21 to 0.88), 0.05% of draws, 15 station-days | met |
+| 3. Forecast in test 1 | -28.7% (-66.0 to -2.7) against the season, +3.9% (-4.5 to 9.9) beyond the own pace | **failed** |
+| Test 3, Savannah Deep and Wilmington | +0.59 (0.36 to 0.76), 0.05% of draws | met |
+
+CHB had no pair in 2017-2018. [Page](../../discoveries/shared-pace.md), [tests 1 and 2](pace-test.txt), [test 3](pace-test-3.txt), [checks after the scores](pace-after.txt).

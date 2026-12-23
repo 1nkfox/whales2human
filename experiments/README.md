@@ -14716,6 +14716,27 @@ python3 current.py season
 Expect for the nearest cell a 99% value of +0.073 against +0.173 (42%) in 2019-2020 and +0.039 against +0.422 (9%) in 2017-2018, and for days of one year 75% and 9%.
 `python3 current.py fetch` makes the table again from the public files in about 20 minutes. It reads single grid points of 1,607 files and downloads only a small part of each.
 
+## Shared click pace
+
+[Page](../discoveries/shared-pace.md), [plan with its addition](adeon/pace-plan.md). **Without the audio**, three minutes with Python 3.11, numpy, scipy, numba and matplotlib:
+
+```sh
+cd experiments/adeon
+python3 pace.py score pace-development.csv
+python3 pace.py score pace-test-ble.csv
+python3 pace.py score pace-test-other.csv
+python3 pace.py score pace-test-third.csv
+python3 pace_after.py report pace-twins.csv pace-test-ble.csv pace-test-other.csv pace-test-third.csv
+python3 pace_after.py last pace-test-ble.csv pace-test-other.csv pace-test-third.csv
+python3 pace_after.py depth pace-ranged-2017-2018.csv
+```
+
+Expect +0.49, **+0.24 (-0.17 to 0.60)**, **+0.63 (0.21 to 0.88)** and **+0.59 (0.36 to 0.76)** in the line "whales that hunt at the same time". Outputs: [development](adeon/pace-development.txt), [tests 1 and 2](adeon/pace-test.txt), [test 3](adeon/pace-test-3.txt), [checks made after the scores](adeon/pace-after.txt).
+
+Tables: one row per whale and recording, with [2018 to 2020](adeon/pace-development.csv), [test 1](adeon/pace-test-ble.csv), [test 2](adeon/pace-test-other.csv), [test 3](adeon/pace-test-third.csv). [Checks for echoes and split trains](adeon/pace-twins.csv), one row per pair. The same whales with depth: [2017-2018](adeon/pace-ranged-2017-2018.csv), [2018 to 2020](adeon/pace-ranged-2018-2020.csv).
+
+**From the audio.** Make the folders of clicks with `scan.py` and `far.py track` as in [shared course at other sites](#shared-course-at-other-sites), then `python3 pace.py table pace-test-ble.csv "$D/ble501" "$D/ble508"` and the same for the other tables. The recorders of each table are named in the plan. No step needs a manual decision.
+
 ## Reply gap audio
 
 [T-404](../theories/failed/reply-gap-marks.md) · [Plan](reply-gap-audio-plan.md) · [Gate before scoring](reply-gap-audio-checks.md) · [#404](https://github.com/DenisSergeevitch/whales2human/pull/404).

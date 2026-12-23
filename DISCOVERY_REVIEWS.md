@@ -1945,6 +1945,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#928](https://github.com/DenisSergeevitch/whales2human/pull/928). No discovery changed. [Two clocks](theories/failed/clock-choice.md) share a fifth-mark forecast and the cue loses to a simpler control in Dominica. No identified listener.*
 
+*Reviewed 2026-12-23 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/adeon-click-pace). **One finding added**: [whales that hunt together click at a similar pace](discoveries/shared-pace.md). Two of three planned tests on unread recordings held, +0.63 (0.21 to 0.88) and +0.59 (0.36 to 0.76). The first, at Blake Escarpment, did not confirm it (+0.24, -0.17 to 0.60), and the README row says so. It is a shared situation and no evidence of a listener, so the progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#938](https://github.com/DenisSergeevitch/whales2human/pull/938). No discovery changed. [Choosing two marks](theories/failed/choice-pairs.md) fails to transfer consistently across archives. No inference about recipients.
 
 *Reviewed 2026-12-21 in [#942](https://github.com/DenisSergeevitch/whales2human/pull/942). No discovery changed. [Another record gap](theories/failed/escape-window.md) fails three of four external transfers after controlling for order. This is a within-call comparison.*
