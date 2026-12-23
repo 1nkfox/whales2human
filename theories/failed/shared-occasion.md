@@ -1,8 +1,8 @@
-# T-PENDING · Do two known whales of a family change their calls on the same days?
+# T-2106 · Do two known whales of a family change their calls on the same days?
 
 **Not shown, and a large shared part is ruled out.** Known whales off Dominica do use different calls on different days. But two whales of one family do not lean the same way on the same day: shared part **−0.014** on a scale where 0 is none (p = .56). If half of the daily change came from something common to the family, the test would have shown more than this in 399 of 400 planted worlds. **A quarter is not ruled out.**
 
-2026-12-23 · exploratory, reused table · @makifag with Claude Opus 5.6 · [#PENDING](https://github.com/DenisSergeevitch/whales2human/pull/PENDING) · [Plan before scoring](../../experiments/shared-occasion-plan.md) · [Replay](../../experiments/README.md#shared-occasion) · [S01](../../SOURCES.md#s01-dominica-dialogues)
+2026-12-23 · exploratory, reused table · @makifag with Claude Opus 5.6 · [#2106](https://github.com/DenisSergeevitch/whales2human/pull/2106) · [Plan before scoring](../../experiments/shared-occasion-plan.md) · [Replay](../../experiments/README.md#shared-occasion) · [S01](../../SOURCES.md#s01-dominica-dialogues)
 
 ## Why ask
 
