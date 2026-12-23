@@ -163,7 +163,8 @@ def main():
             ix=groups[key]
             if len(ix)>1: q[ix]=np.roll([base[i] for i in ix],int(rng.integers(1,len(ix))))
         null.append(evaluate(core,q)[1])
-    tail=(1+sum(x>=obs-1e-12 for x in null))/200
-    print("independent rotations",len(null),"observed",f"{obs:+.9f}","p",f"{tail:.6f}","p95",f"{np.nanpercentile(null,95):+.9f}")
+    exceed=sum(x>=obs-1e-12 for x in null)
+    tail=(1+exceed)/200
+    print("independent rotations",len(null),"observed",f"{obs:+.9f}","at least observed",exceed,"add-one",f"{tail:.6f}","p95",f"{np.nanpercentile(null,95):+.9f}")
 
 if __name__=='__main__': main()

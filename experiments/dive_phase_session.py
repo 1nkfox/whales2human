@@ -209,8 +209,9 @@ def main():
                     if len(idx)>1:
                         q[idx]=np.roll(q[idx],int(rng.integers(1,len(idx))))
                 null.append(score(sub,q)[2])
-            tail=(1+sum(x>=mean-1e-12 for x in null))/(200)
-            print("rotation draws",len(null),"p",f"{tail:.6f}","95th",f"{np.nanpercentile(null,95):+.9f}")
+            exceed=sum(x>=mean-1e-12 for x in null)
+            tail=(1+exceed)/200
+            print("rotation draws",len(null),"at least observed",exceed,"add-one",f"{tail:.6f}","95th",f"{np.nanpercentile(null,95):+.9f}")
 
 if __name__ == '__main__':
     main()
