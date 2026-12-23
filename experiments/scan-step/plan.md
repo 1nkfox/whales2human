@@ -20,3 +20,5 @@ Frozen before any turning was set beside any gap. Owner @boris-timofeenko.
 **Rivals if it holds:** excitement. A whale near prey clicks faster and turns more, with no plan about steps. It would show as strongly in rolling, which moves the beam nowhere. So the same slope for the rate of roll is set beside it, no vote.
 
 **Power** is reported before the score. **Check:** a second program that works from click to click and uses ranks.
+
+**Power, before the score:** 20 tags, 13 dates, 2,674 windows. A slope of −0.2 would be found in 64% of made-up sets, −0.3 in 94%, −0.5 and −1 always, with 4% false alarms.
