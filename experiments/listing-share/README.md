@@ -17,7 +17,7 @@ Two tags on one date hear many of the same calls. For each call listed on the se
 | 200 to 400 m | 38 of 63, 60% | 38 to 100% | 9 of 11 | **.82**, see below | .75 to .86, too narrow | 2 |
 | deeper than 400 m | 0 of 199 | 0% | 0 of 13 | **0**, see below | 0 to .71 | 3 |
 
-**The row for 0 to 2 m holds an hour in which 133b was no longer on its whale** (added 23 December 2026, [check](../plan-gaps/pressure-fault.md)). A sensor fault looks like a dive and puts the end of its record an hour too late. Without it the row is 23 of 263 calls, 9%, 6 of 14 exchanges, mean share .35 (0 to .50), 3 encounters, and 133b has no calls at 0 to 2 m. The other rows stay. The table here and [shares.csv](shares.csv) are for the pressure as recorded.
+**The row for 0 to 2 m holds 42 calls from times when 133b was not on its whale** (added 23 December 2026, [check](../plan-gaps/pressure-fault.md)). Two separate sensor faults look like depth. One at 20,461 s puts the end of its record an hour too late and lets in 38 calls after the tag had left the whale. Spikes in the first 73 s put the start too early and let in 4 calls before the first dive. Without both the row is 23 of 263 calls, 9%, 6 of 14 exchanges, mean share .35 (0 to .50), 3 encounters, and 133b has no calls at 0 to 2 m. The other rows stay. The table here and [shares.csv](shares.csv) are for the pressure as recorded.
 
 Eleven tags, five dates, 2014 to 2016. An exchange is a run of calls with gaps under 120 s. Exchanges are mostly listed whole or not at all, so they are the better unit.
 

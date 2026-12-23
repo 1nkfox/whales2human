@@ -15,7 +15,7 @@ Each program ran unchanged, once on the pressure as recorded and once with a 1 s
 | [T-1653](../listing-share/README.md), calls listed at 0 to 2 m | 23 of 305, mean share .28 (0 to .48), 4 encounters | **23 of 263, .35 (0 to .50), 3 encounters** |
 
 - **T-1710.** Two of the four rests of 133a and 133b end in the false dive. Its verdict rests on the known dates and stays. The contradiction on the new dates gets weaker.
-- **T-1653.** The study keeps the time between the first and last moment below 20 m. The fault moves that last moment of 133b from 16,786 to 20,462 s. All 42 of its calls at 0 to 2 m, none of them listed, fall in the added hour. [Our own labels](https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/behaviour-labels/deployments.csv) have the tag off the whale at 16,260 s and floating by 18,000 s. So these calls say nothing about a whale at the surface. The other three depth bands stay as they are. In its example the share expected before leaving moves from .28 to .35, and its reading holds.
+- **T-1653.** The study keeps the time between the first and last moment below 20 m. Two separate faults of 133b stretch that time at both ends. The burst at 20,461 s moves the last moment from 16,748 to 20,462 s and lets in **38 calls** at 0 to 2 m, at 19,431 to 20,266 s. Spikes in the first 73 s move the first moment from 2,444 s, the first real descent, to 2 s and let in **4 calls**, at 178 to 192 s. None of the 42 is listed. [Our own labels](https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/behaviour-labels/deployments.csv) have the tag on the whale from 2,343 to 16,260 s and floating by 18,000 s. So these calls say nothing about a whale at the surface. Without the late burst alone the row is 23 of 267 calls, 6 of 15 exchanges, mean share .32 (0 to .48) and still 4 encounters. The numbers in the table need both faults removed, which the median does. An earlier version of this page put all 42 calls in the last hour and gave 16,786 s. The maintainer corrected both. The other three depth bands stay as they are. In its example the share expected before leaving moves from .28 to .35, and its reading holds.
 
 ## Where it changes little
 
@@ -37,7 +37,7 @@ Each program ran unchanged, once on the pressure as recorded and once with a 1 s
 
 I also smoothed every file. That changed no verdict except one, and 133b has no part in it. The plan of [dive-depth](../dive-depth-plan.md) leaves out dives with a jump of more than 10 m between samples. One dive of 114a goes out for a spike of 0.2 s at the surface, 30 m high, at 11,974 s. With a median of 0.5 s or more on that file the dive comes back, a dive without a cue. The held-out gain then goes from −74 to +44 m², and the program prints "supported" instead of "inconclusive".
 
-**This is not support for the idea.** The rule was frozen and was applied as written, and I saw both results. It shows how little the score can carry: one dive out of 105 decides it. The page's own reading, that the sign is not identified, fits this.
+**This is not support for the idea.** The rule was frozen and was applied as written, and I saw both results. It shows how little the score can carry: one dive out of the 68 development dives that are scored decides it. The page's own reading, that the sign is not identified, fits this.
 
 ## Limits
 
