@@ -1,4 +1,4 @@
-# NEW · Hunting whales kilometres apart are as alike as close neighbours
+# T-2150 · Hunting whales kilometres apart are as alike as close neighbours
 
 **Two sperm whales that hunt 3 km apart or more go the same way and click at a similar pace, no less than two within 1.5 km.** This held in a frozen test on two seasons at one site. In all three seasons together the likeness in click pace is +0.28 for close whales and +0.30 for far ones, difference -0.02 (-0.17 to +0.14).
 
