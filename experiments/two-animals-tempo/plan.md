@@ -101,3 +101,24 @@ activity, one whale following the other, or both following a third. A choice of 
 that call together, so the size of the step there is not that of all pairs. Annotation gaps are not silence.
 
 A second program that shares no code will recount `ALL`, `OVERLAP` and `SIZE` from this text.
+
+## Notes added on 23 December 2026, before any score
+
+Rules the text above left open, settled while writing the program. No arm had been scored.
+
+1. **Exchange without a number.** If `Bout` is empty the exchange is `REC`, as in T-1866.
+2. **Pulse interval of a coda.** The values above zero among `IPI1` to `IPI40`. A coda needs at least three. Its pulse interval is
+   their median, its range is largest minus smallest. A coda with fewer than three fails the 0.15 ms quality limit.
+3. **Small days.** A day counts in an arm if it has at least **10** scored codas there. The review of #1866 showed one day with
+   7 codas moving the day-equal mean by .037. The value over all days with at least one coda is printed beside it and does not decide.
+4. **Bootstrap** draws days from the days that count in that arm.
+5. **Planted split, which labels.** A split is one whale twice only if the label was one whale. The wearer's label (`Focal` = 1) is the
+   best supported. The 10% limit on false pairs that pass a certificate is read on wearer labels. All labels are printed beside it.
+   A wearer's label never overlaps itself, so this control can say nothing against `OVERLAP`; its weak point is single wrong
+   labels inside a certified pair, which `SIZE` and `BOTH` cover.
+6. **Echo guard, reported only.** Every arm is also printed with near pairs limited to 1 s < t(i) − t(j) ≤ 15 s. An echo with one
+   click missed would pass the copy screen and lies well within a second.
+7. **Smoothed walk in the power worlds.** A Gaussian series over the coda times of an exchange with correlation exp(−|Δt| / 10 s),
+   one draw per exchange, added to every label. Its size is set on 30 worlds so that `ALL` rises by .04 on average.
+8. **Draws in the made worlds.** 199 rotations and 199 bootstrap draws per world, to keep the run short. The real score uses 1,999.
+9. **Program.** The scorer uses NumPy. The recount uses the standard library only and shares no code with it.
