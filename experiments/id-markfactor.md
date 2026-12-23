@@ -38,9 +38,9 @@ Masked agreement errors change from 16 to 17 with all means. Four unchanged lead
 
 ## Replay
 
-Use markmean 7fec14189 inputs and environment. The first four arguments are identical. The fifth is the prior per-query CSV. The code checks the original and complete mean decisions and scores before saving the contrasts.
+Use [markmean](id-markmean.md) inputs and environment. The first four arguments are identical. The fifth is the prior per-query CSV. The code checks the original and complete mean decisions and scores before saving the contrasts.
 
 ```
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markfactor.py D ../research-id-markambiguity/experiments/id-markambiguity-sets.csv D/id-pcmfolds-edges.csv R ../research-id-markmean/experiments/id-markmean-queries.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markfactor.py ../inputs experiments/id-markambiguity-sets.csv ../inputs/id-pcmfolds-edges.csv ../research-id-runoff/experiments experiments/id-markmean-queries.csv
 git diff --exit-code -- 'experiments/id-markfactor-*.csv'
 ```

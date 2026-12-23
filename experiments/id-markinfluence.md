@@ -51,8 +51,8 @@ component from full history instead gives 91, gaining two and
 losing three.
 
 These are extremes among many correlated interventions on dates
-already identified in [markfit](../../research-id-markfit/experiments/id-markfit.md)
-and [markdrop](../../research-id-markdrop/experiments/id-markdrop.md).
+already identified in [markfit](id-markfit.md)
+and [markdrop](id-markdrop.md).
 The changes combine history size, component weights, gallery
 composition and two refits. They cannot be added or used to select
 training clips. A shared PCM component can include multiple labels.
@@ -60,8 +60,8 @@ There is no independent evidence for a biological signature.
 
 ## Replay
 
-As in markdrop at a51f0cd6d, use sibling runoff at 72e6cb5dc,
-markambiguity at b5058e110, markfit at 25348b6b6 and the three
+As in [markdrop](id-markdrop.md), use sibling runoff at 72e6cb5dc,
+markambiguity at b5058e110, [markfit](id-markfit.md) and the three
 original input tables in ../inputs. Use Python 3.11, NumPy 2.4.6,
 SciPy 1.17.1 and scikit-learn 1.7.2. The script confirms all
 original and filtered natural calls. In the changes file each

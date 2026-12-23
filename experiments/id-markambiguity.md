@@ -87,3 +87,17 @@ but reduced forced rerank hits to 81. At 0.80 with agreement, correct
 calls stayed at 31 while errors increased from three to eight. The
 additional errors include four more newcomer assignments. These
 checks do not justify changing the default selection rule.
+
+## Which records and features matter?
+
+[Restoring three clips](id-markinfluence.md) from one shared recording
+component to the filtered history raised the forced score from 73 to
+92. Removing that same component from the full history changed 92 to
+91. The large gain depends on the depleted reference set.
+
+[Separating features](id-markfactor.md) showed that averaging just the
+30 autocorrelation bins in historical clips reproduced all five extra
+agreement errors. All five queries had unique timing matches. The
+finalist pair stayed fixed. Three leading names changed and two
+unchanged leaders crossed 0.80. Four errors concerned the same new
+label on Feb 1.
