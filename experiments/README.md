@@ -20779,8 +20779,6 @@ local and reversed. With `--rows` each test line (CSV header 1) and
 date has four errors divided by the visible span, the same errors in
 ms and a direction score of 0, 0.5 or 1. No manual selection.
 
-## Annotation and recording audits
-
 ## Local density and catalogue-label disagreement
 
 [T02 result](../theories/failed/label-density.md) · [Frozen plan](s19a-density-disagreement-plan.md) · [Primary scorer](s19a_density_disagreement.py) · [Independent recount](s19a_density_disagreement_check.py) · [#2030](https://github.com/DenisSergeevitch/whales2human/pull/2030)
@@ -20793,6 +20791,8 @@ python -I experiments/s19a_density_disagreement_check.py --retagged "$D/S19A/ret
 ```
 
 Expect 3,915 usable rows, 73 matched cells in 31 records on 11 dates, and a date-weighted high-minus-low disagreement difference of `+0.006354612217385821` (95% date-resampling interval `−0.002658740933193727` to `+0.017254678980226187`). The scripts check the S19A SHA-256 and print aggregates only. The interval includes zero; this exploratory test does not show a reliable association.
+
+## Receiver class and second annotations
 
 [Related T02 audit · Vessel noise, spectral consistency and paired marks](mark-quality/README.md) · [#1769](https://github.com/DenisSergeevitch/whales2human/pull/1769)
 
