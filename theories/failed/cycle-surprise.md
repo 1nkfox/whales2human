@@ -132,3 +132,5 @@ and outcomes with decimal clocks and refits primary baseline and augmented
 models by augmented least squares using the emitted features. It rebuilds
 the personal comparison from the original rows including the 5151 deletion.
 Shift, thinning and post-onset count sensitivity use the primary path.
+
+The independent checker now verifies and prints all three SHA-256 digests before parsing. Missing or changed inputs stop the check.
