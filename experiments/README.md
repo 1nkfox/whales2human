@@ -5722,6 +5722,8 @@ Use the [two pinned CSVs](reunion/inputs.tsv) outside the checkout. Run `test_re
 [T02 · #1766](https://github.com/DenisSergeevitch/whales2human/pull/1766) · @ERuban · [Timing plan](click-bend/plan.md) · [Report and replay](click-bend/README.md#replay).
 From `experiments/click-bend/`, run `bend.py`, `fingerprint.py`, `views.py`, `position.py` and `recount.py` as in the report. Expect +0.04185 ms on 271 next-click scores, no clean split in 64 masked attempts, and a selected 2.4 ms disagreement at two positions vs at most 0.075 ms elsewhere in the same calls.
 
+**Correction · T02 · @ERuban · [#2240](https://github.com/DenisSergeevitch/whales2human/pull/2240).** The counts above reproduce the historical code. [Exclude missing pulse spacings](contact-35/README.md#replay) using the five pinned inputs and parent scripts. Expect 16 tests, four empty diffs, 35/35 vs 1/30 on the two main bands, eight links and no clean split in 62 attempts. The timing forecast did not use pulse spacings.
+
 ## Spectral pairs on the Hawaiian array
 
 [T02 · #1831](https://github.com/DenisSergeevitch/whales2human/pull/1831) · @ERuban · [Plans, sources and replay](wave-twin/README.md#reproduce) · [Failure](../theories/failed/spectral-pairs.md). With the 20 external [S08](../SOURCES.md#s08-hawaiian-array) files, both runs of `missing.py` give 2,994 supported pairs, 15,004 substitutions and a correct-coverage ceiling of 0.306954 at ≤10% false acceptance. Forced assignment on the same pairs scores 0.853566.
