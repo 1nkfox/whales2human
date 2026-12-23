@@ -1,6 +1,6 @@
 # T02 follow-up: omitted third-role marks
 
-2026-12-23 · @SeiOkami with Codex · [Draft PR #1909](https://github.com/DenisSergeevitch/whales2human/pull/1909) · [frozen plan](third-role-plan.md) · [replay](third-role-replay.py) · [independent recount](third-role-check.py)
+2026-12-23 · @SeiOkami with Codex · [#1909](https://github.com/DenisSergeevitch/whales2human/pull/1909) · [frozen plan](third-role-plan.md) · [replay](third-role-replay.py) · [independent recount](third-role-check.py)
 
 ## Result
 
