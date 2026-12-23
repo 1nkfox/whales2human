@@ -3294,3 +3294,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @aklto · [#1595](https://github.com/DenisSergeevitch/whales2human/pull/1595) · No discovery changed and the progress bar is unchanged. Formatting fix only: restores 14 blank lines (paragraph breaks) in the #1174, #1176 and #1177 sections of `experiments/README.md` that earlier merges of main had removed.
 
+2026-12-23 · [#2408](https://github.com/DenisSergeevitch/whales2human/pull/2408) · No discovery changed and the progress bar is unchanged. [Humpback reply](theories/failed/humpback-reply.md): quick replies between tagged humpbacks are not shown. They are gone among clear callers (13 against 15.4) and undecided in the 30% of calls made while every whale had a tag (5 against 3.5). External finding on another species.
