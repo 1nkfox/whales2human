@@ -60,3 +60,7 @@ Written after the first result (excess 9.2 points, 10 asked, 7.5 to 12.1 over ot
 Both tables: **the lead holds**. One: **mixed**. None: **the lead is dropped**. The first verdict on the Pacific table stays *undecided* in any case. No other limit or subset will decide.
 
 This can show that some unfamiliar calls are made again. It cannot tell a new call from a whale's steady own way of making a usual one.
+
+## Note after review, 23 December 2026
+
+The first plan speaks of calls of 4 to 10 clicks. The program also loaded calls of 3 and 11 clicks, which changed the dealing of dates and the count from 3,476 to 3,445. The plan did not say so. The [page](../theories/current/odd-calls.md#one-choice-that-decides-the-pacific-verdict) gives all readings. "Eastern Caribbean" in the second plan includes one day each off Atlantic Panama and in the Gulf of Mexico. Nothing above this note was changed.

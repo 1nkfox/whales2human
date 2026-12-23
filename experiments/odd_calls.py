@@ -50,7 +50,7 @@ def sheet(raw, name):
 
 
 class Calls:
-    def __init__(self, path, name, limit, deal=None):
+    def __init__(self, path, name, limit, deal=None, reading="code"):
         raw = pathlib.Path(path).read_bytes()
         if hashlib.sha256(raw).hexdigest() != SHA[name]:
             raise SystemExit(f"Expected the pinned {name} table from SOURCES.md")
@@ -75,6 +75,9 @@ class Calls:
             gaps = [float(r.get(f"ICI{k}") or 0) for k in range(1, n)]
             if min(gaps) > 0:
                 rows.append((n, clan, place, date, gaps, who))
+        if reading != "code":                    # after review: the plan speaks of calls of 4 to 10 clicks, the first program also loaded 3 and 11
+            days = {r[3] for r in rows if r[0] in SCORED}
+            rows = [r for r in rows if r[0] in SCORED or (reading == "dates" and r[3] in days)]
         half = {d: i % 2 for i, d in enumerate(sorted({r[3] for r in rows}))}
         if deal is not None:                     # another deal: neighbours still part, a coin says which half each gets
             coin = np.random.default_rng(deal).integers(0, 2, len(half) // 2 + 1)
@@ -195,8 +198,8 @@ class Calls:
 
 
 def world(args):
-    path, name, limit, seed, copied, clean = args
-    c = Calls(path, name, limit)
+    path, name, limit, seed, copied, clean, reading = args
+    c = Calls(path, name, limit, None, reading)
     out = []
     for s in seed:
         rng = np.random.default_rng(s)
@@ -212,8 +215,8 @@ def world(args):
 
 def other_deal(args):
     """Post hoc: real share and mean of 20 slip worlds for one deal of the dates, also without the five days with most twins."""
-    path, name, limit, deal = args
-    c, out = Calls(path, name, limit, deal), []
+    path, name, limit, deal, reading = args
+    c, out = Calls(path, name, limit, deal, reading), []
     for k in range(21):
         t = c.twins(c.real() if k == 0 else c.slips(np.random.default_rng(9000 + 100 * deal + k)), True)
         h = c.has(t)
@@ -242,7 +245,7 @@ def by_day(args):
 
 
 def worlds(a, copied, clean, count, first):
-    jobs = [(a.table, a.name, a.limit, list(range(first + k, first + count, a.jobs)), copied, clean) for k in range(a.jobs)]
+    jobs = [(a.table, a.name, a.limit, list(range(first + k, first + count, a.jobs)), copied, clean, a.reading) for k in range(a.jobs)]
     with ProcessPoolExecutor(a.jobs) as pool:
         return [w for block in pool.map(world, jobs) for w in block]
 
@@ -257,6 +260,8 @@ def main():
     p.add_argument("--planted", action="store_true", help="50 worlds with 30%% copies instead of the score")
     p.add_argument("--deals", type=int, help="post hoc: this many other deals of the dates into halves")
     p.add_argument("--days", type=int, help="post hoc: excess by the unfamiliar part of the day, over this many deals")
+    p.add_argument("--reading", choices=("code", "only", "dates"), default="code",
+                   help="after review: load only calls of 4 to 10 clicks, or take only the dates from them")
     a = p.parse_args()
     if a.days:
         with ProcessPoolExecutor(a.jobs) as pool:
@@ -268,12 +273,12 @@ def main():
         return
     if a.deals:
         with ProcessPoolExecutor(a.jobs) as pool:
-            x = np.array(list(pool.map(other_deal, [(a.table, a.name, a.limit, d) for d in range(a.deals)])))
+            x = np.array(list(pool.map(other_deal, [(a.table, a.name, a.limit, d, a.reading) for d in range(a.deals)])))
         for k, what in enumerate(("all days", "without the five days with most twins")):
             e = x[:, k] - x[:, k + 2]
             print(f"{a.name}, {a.deals} deals, {what}: with a twin {x[:, k].mean():.3f}, slips {x[:, k + 2].mean():.3f}, excess mean {e.mean():.3f}, {e.min():.3f} to {e.max():.3f}, 10 points or more in {(e >= .10).sum()}, above 0 in {(e > 0).sum()}, above all 20 slip worlds in {(x[:, k] > x[:, k + 4]).sum()}")
         return
-    c, rng = Calls(a.table, a.name, a.limit), np.random.default_rng(23)
+    c, rng = Calls(a.table, a.name, a.limit, None, a.reading), np.random.default_rng(23)
     if a.planted:
         base = worlds(a, 0., True, 200, 1000)
         top, mean = max(w[0] for w in base), np.mean([w[0] for w in base])
