@@ -1206,6 +1206,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 
+[T-2217 · Training-day agreement matched a simpler margin screen](id-refitconsensus.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
