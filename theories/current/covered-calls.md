@@ -69,3 +69,5 @@ All 22 tags of 2014 to 2016. *Worn* is the time between the first and the last m
 - Tables were compared, not sound.
 
 **Next.** Ask the Dominica Sperm Whale Project which stretches of each tag were annotated and whether sound exists for the rest. Only then is it worth listening for the calls that the second tag lists.
+
+**2026-12-23 follow-up.** The [coverage-gate audit](../../experiments/listing-disjoint/README.md) found 50/108 versus 29/79 confirmed listings under distinct coverage rules with a clock fitted outside the target window. Ambiguous source credit leaves the size of the rate difference unresolved. Continuous acoustic coverage still needs verification.
