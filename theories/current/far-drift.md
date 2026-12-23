@@ -12,7 +12,7 @@ One pair of April was near on four dates and apart on seven. It did not agree wh
 
 **What stays open** is why the March group agrees: the whales may attend to each other, or one patch of food or one slope of the sea floor lay under all of them. No whale was tagged far from that group in March. There is no sound in these records, so this says nothing about communication.
 
-@katymyk with Claude Opus 5.6 through Claude Code · follows [T-1401](shared-layer.md)
+@katymyk with Claude Opus 5.6 through Claude Code · [#2040](https://github.com/DenisSergeevitch/whales2human/pull/2040) · follows [T-1401](shared-layer.md)
 · [plan, committed before the score](../../experiments/far-drift/plan.md) · [score](../../experiments/far-drift/output.txt) · [checks](../../experiments/far-drift/checks.txt) · [replay](../../experiments/README.md#a-shared-drift-at-a-distance).
 A new question on used recordings: [T-1566](same-depth-again.md) and [T-1603](../failed/far-depth.md) scored the same dives in another way.
 

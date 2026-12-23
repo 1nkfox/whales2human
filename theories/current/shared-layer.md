@@ -3,7 +3,7 @@
 **Undecided.** Whales that we took for companions drift in hunting depth together (agreement +.36, where 1 is full and 0 is none, p = .015). For whales that are apart this is not shown (+.10, p = .30).
 But the pairs apart are too few to say that the two groups differ.
 
-**Corrected on 23 December 2026: nine of these tags were on whales exposed to sonar**, and the page did not say so. They are all of our tags off Norway: 241a/b, which holds 73% of the weight of +.36, and every pair with a measured distance.
+**Corrected on 23 December 2026 in [#2040](https://github.com/DenisSergeevitch/whales2human/pull/2040): nine of these tags were on whales exposed to sonar**, and the page did not say so. They are all of our tags off Norway: 241a/b, which holds 73% of the weight of +.36, and every pair with a measured distance.
 Without them the companions still agree (+.55), but no pair at a known distance is left. **So the question of the title was not tested here on whales without known sonar** ([below](#without-the-whales-exposed-to-sonar)). We then asked it of [other whales, with GPS](far-drift.md): a group agrees again (+.55), and whales kilometres apart do not (+.02 in April).
 
 **In warm water the agreement is stronger: +.55 on 14 pairs (p = .0001).** One pair off Norway holds 73% of the weight of +.36 and hides this.
