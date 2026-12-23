@@ -91,3 +91,20 @@ compare('pairs',comparisons)
 for n in range(4):
     compare(n,[r for r in comparisons if r['shared']==n])
 compare('same ends',[r for r in comparisons if r['same']])
+
+# Post hoc edge-tier tie breaking.
+ties = []
+for r in results:
+    pool = [s for s in scores if s['clip']==r['clip']]
+    tier = [s for s in pool if s['edges']==max(p['edges'] for p in pool)]
+    record = dict(clip=r['clip'],day=r['day'],tier=len(tier))
+    for k in ('shape','level'):
+        best = max(s[k] for s in tier)
+        record[k] = mean(s['match'] for s in tier if best-s[k]<=1e-12)
+    a,b = [set(max(pool,key=lambda s:s[k])['samples'].split('|')) for k in ('shape','level')]
+    record['common'] = len(a&b)
+    ties.append(record)
+    if r['level']==0:
+        print(record)
+print('edge tier totals',*[sum(r[k] for r in ties) for k in ('shape','level')])
+write('ties',ties)
