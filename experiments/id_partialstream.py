@@ -63,7 +63,7 @@ def assign(prefix,times,x,bg):
     return out
 
 
-def collect(remote):
+def collect(remote,probe=None):
     name = 'Remote' if remote else 'S04'
     paths = bootstrap['paths'](root,remote)
     clusters = bootstrap['groups'](paths)[0] if remote else {}
@@ -88,6 +88,8 @@ def collect(remote):
                       if isinstance(v,(int,float)))
             if t:
                 rows.setdefault(t,j+1)
+        if probe:
+            peaks = probe.detect(audio,fs,rows)
         for past,future in trials(rows,fs,len(audio)):
             times = np.array([t for t,_,_ in past+future])
             labels = {past[0][1]:'A',past[1][1]:'B'}
@@ -111,6 +113,8 @@ def collect(remote):
                              truth=truth,kind=kind,reversal=int(min(a,b)>0 and truth.startswith('B')),
                              clipped=int(np.max(abs(x))>=.999),close=int(min(np.diff(times))<=fs//100),
                              repeated=0,**predictions))
+            if probe:
+                probe.score(data[-1],times,x,peaks,audio,fs)
     for group in seen.values():
         if len(group)>1:
             count['duplicate_target_occurrences'] += sum(t for _,t in group)
@@ -146,32 +150,33 @@ def report(label,data):
         print('min gain omit',np.round((loo[:,0,None]-loo[:,1:]).min(0),5))
 
 
-print('methods',*methods)
-records = []
-for remote in (True,False):
-    rows = collect(remote)
-    records.extend(rows)
-    report('all',rows)
-    for k in ('one','unequal','equal','other'):
-        report(k,[r for r in rows if r['kind']==k])
-    report('2+2',[r for r in rows if sorted(r['truth'])==list('AABB')])
-    report('reversal',[r for r in rows if r['reversal']])
-    third = [r for r in rows if 'X' in r['truth']]
-    report('third',third)
-    print('third marks',sum(r['truth'].count('X') for r in third))
-    for k in methods:
-        print(k,'third assignments',dict(Counter(p for r in third for p,t in zip(r[k],r['truth']) if t=='X')))
-    first = {}
-    for r in rows:
-        first.setdefault(r['file'],r)
-    report('first',list(first.values()))
-    strict = [r for r in rows if not (r['clipped'] or r['close'] or r['repeated'])]
-    report('strict',strict)
-    report('strict one',[r for r in strict if r['kind']=='one'])
-    for group in sorted({r['group'] for r in rows}):
-        report(group,[r for r in rows if r['group']==group])
+if __name__ == '__main__':
+    print('methods',*methods)
+    records = []
+    for remote in (True,False):
+        rows = collect(remote)
+        records.extend(rows)
+        report('all',rows)
+        for k in ('one','unequal','equal','other'):
+            report(k,[r for r in rows if r['kind']==k])
+        report('2+2',[r for r in rows if sorted(r['truth'])==list('AABB')])
+        report('reversal',[r for r in rows if r['reversal']])
+        third = [r for r in rows if 'X' in r['truth']]
+        report('third',third)
+        print('third marks',sum(r['truth'].count('X') for r in third))
+        for k in methods:
+            print(k,'third assignments',dict(Counter(p for r in third for p,t in zip(r[k],r['truth']) if t=='X')))
+        first = {}
+        for r in rows:
+            first.setdefault(r['file'],r)
+        report('first',list(first.values()))
+        strict = [r for r in rows if not (r['clipped'] or r['close'] or r['repeated'])]
+        report('strict',strict)
+        report('strict one',[r for r in strict if r['kind']=='one'])
+        for group in sorted({r['group'] for r in rows}):
+            report(group,[r for r in rows if r['group']==group])
 
-with (here/'id-partialstream-decisions.csv').open('w') as f:
-    out = csv.DictWriter(f,fieldnames=list(records[0]),lineterminator='\n')
-    out.writeheader()
-    out.writerows(records)
+    with (here/'id-partialstream-decisions.csv').open('w') as f:
+        out = csv.DictWriter(f,fieldnames=list(records[0]),lineterminator='\n')
+        out.writeheader()
+        out.writerows(records)
