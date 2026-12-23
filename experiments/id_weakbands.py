@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import butter, find_peaks, resample_poly, sosfiltfilt
+from scipy.signal import butter, resample_poly, sosfiltfilt
 
 
 fs = 48000
@@ -120,3 +120,46 @@ for r in table(folder/'id-hydroblindweak-pools.csv','b7c788a01ddb9d77efc2db6c23a
 assert len(choices)==638
 rows = list(predict())
 write('proposals',rows)
+
+
+def summarize():
+    for date in ('20240512','20240613'):
+        stamps = sorted(s for s in files if s.startswith(date))
+        for band in ('low','high'):
+            for sub in ('all','below','original'):
+                for size in ('full','equal'):
+                    data = [r for r in decisions if r['stamp'] in stamps and r['search']==band and
+                            r['pool']==size and (sub=='all' or r[sub])]
+                    for scope,v in [('total','')]+[(name,s) for name in ['file','omit'] for s in stamps]:
+                        part = [r for r in data if scope=='total' or ((scope=='file')==(r['stamp']==v))]
+                        linked = [r for r in part if r['hit']]
+                        def avg(rows,key):
+                            by = defaultdict(list)
+                            for r in rows:
+                                by[r['stamp']].append(float(r[key]))
+                            return mean(mean(g) for g in by.values()) if by else ''
+                        yield dict(date=date,search=band,pool=size,subset=sub,scope=scope,key=v,n=len(part),
+                                   hit=len(linked),wrong_hit=sum(r['wrong_hit'] for r in part),
+                                   **{f'shift_{s}':sum(r[f'shift_{s}'] for r in part) for s in shifts[1:]},
+                                   held=avg(part,'held'),wrong=avg(part,'wrong'),advantage=avg(part,'advantage'),
+                                   delta=avg(part,'delta'),hit_held=avg(linked,'held'),hit_delta=avg(linked,'delta'))
+
+
+labels = {(r['stamp'],int(r['query'])):r for r in table(trace,
+          '478026bb964bce40a6dc9460fbe47301363af1c36b1eb34a94aeed8ea852b7a8') if r['shift']=='0'}
+decoys = {(r['stamp'],r['query'],r['search'],r['pool']):r for r in rows if r['stamp']!=r['other']}
+decisions = []
+for r in rows:
+    if r['stamp']!=r['other']:
+        continue
+    s,q = r['stamp'],r['query']
+    d = decoys[s,q,r['search'],r['pool']]
+    target = q+int(labels[s,q]['fixed_lag'])
+    decisions.append(dict(stamp=s,query=q,search=r['search'],pool=r['pool'],below=int(labels[s,q]['fixed']=='below'),
+                          original=int(abs(int(choices[s,q]['best'])-target)<=144),
+                          hit=int(abs(r['best']-target)<=144),wrong_hit=int(abs(d['best']-target)<=144),
+                          **{f'shift_{u}':int(abs(r['best']-target-48*u)<=144) for u in shifts[1:]},
+                          held=r['held'],wrong=d['held'],advantage=r['held']-d['held'],delta=r['delta']))
+assert len(decisions)==638*4 and sum(r['original'] for r in decisions)==29*4
+write('decisions',decisions)
+write('summary',list(summarize()))
