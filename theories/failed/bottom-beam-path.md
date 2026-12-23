@@ -8,7 +8,7 @@ The near-vertical floor model had a mean absolute error of **0.50 m** for the se
 
 [T-1793](../current/click-stroke.md) asked if the whale's click gaps vary with pitch. [#2279](https://github.com/DenisSergeevitch/whales2human/pull/2279) compared marked bottom echo arrival with adjacent click gaps. This comparison uses the first and last native echo knots of the same track. At the first knot, the measured range and sensor depth set a floor level under each geometry. At the last knot, predict the observed range from depth alone for the near-vertical path or from depth and nose pitch for the beam axis. A fixed prediction keeps the first range. The reversed-pitch comparison retains the starting angle and pressure term while inverting the angular multiplier. These are retrospective, paired tests of the ranges in the release.
 
-[Frozen plan](https://github.com/SeiOkami/whales2human/blob/ef0478b0a461aaced0d26ab0cc0034c3f87385c6/experiments/bottom-beam-path/plan.md) · [Aggregate output](../../experiments/bottom-beam-path/summary.json)
+[Frozen plan](../../experiments/bottom-beam-path/plan.md) · [Original plan commit](https://github.com/SeiOkami/whales2human/blob/ef0478b0a461aaced0d26ab0cc0034c3f87385c6/experiments/bottom-beam-path/plan.md) · [Aggregate output](../../experiments/bottom-beam-path/summary.json)
 
 | Model | Mean absolute error, equal dives (m) | Mean absolute error, pooled tracks (m) |
 | --- | ---: | ---: |
