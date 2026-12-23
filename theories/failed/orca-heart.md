@@ -1,8 +1,8 @@
-# T-NNNN · Can the heartbeat of a killer whale be read from its tag?
+# T-1856 · Can the heartbeat of a killer whale be read from its tag?
 
 **Not from these records.** The rhythm we planned to look for is there, about 11 to 29 a minute, and both planned tests passed with p = .002. **We withdraw it all the same: tags that had come off the whale show nearly as much of it.** With a fairer chance level the still stretches on the whale stand 0.87 spreads above chance (error 0.44), and two tags floating up by themselves 0.69 (error 0.33). So the rhythm is not shown to be the whale's.
 
-2026-12-23 · planned tests passed, claim withdrawn · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/orca-heart/plan.md) in [0518f50](https://github.com/boris-timofeenko/whales2human/commit/0518f502f14db2f6fd8fe707e567b1ecbb7c7910), before the rhythm of any test tag was looked at · [Output](../../experiments/orca-heart/results/)
+2026-12-23 · planned tests passed, claim withdrawn · @boris-timofeenko · [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856) · [Plan](../../experiments/orca-heart/plan.md) in [0518f50](https://github.com/boris-timofeenko/whales2human/commit/0518f502f14db2f6fd8fe707e567b1ecbb7c7910), before the rhythm of any test tag was looked at · [Output](../../experiments/orca-heart/results/)
 
 ## Why ask
 
@@ -25,7 +25,7 @@ Killer whales hardly rest on these tags. Still stretches of 30 s or more are gli
 - **The rate does not belong to the tag.** Rates of two stretches of one tag differ by 34%, those of any two by 38% (p = .22).
 - **A push of the expected size could not have been found.** Pushes of 3 thousandths of g were never found, of 6 in 67% of made-up sets, of 8 always. In sleeping sperm whales they are about 1. Water rushing past a gliding whale drowns it.
 
-It is not the tail: the body sways at another rate in most stretches.
+The tail is not the likely cause. In nearly all stretches the body sways most at 10 to 16 a minute, slower than the rhythm. A stroke that pushes twice in each cycle is not excluded.
 
 **The best lead left.** On 10_261m two stretches six minutes apart give 22.1 and 20.8 a minute, and the second program 22 and 21.5, with a third stretch at 21. That is near the 17 expected for a resting animal of four tons. Three stretches of one whale, picked after the score, are no evidence.
 
