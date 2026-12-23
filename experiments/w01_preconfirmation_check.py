@@ -48,6 +48,7 @@ def eligible(g):
 def clone(c, allrows):
     for x in allrows:
         if x["date"]!=c["date"] or x["tag"]==c["tag"] or x["n"]!=c["n"]: continue
+        if c["n"] < 2: continue
         if max(abs(a-b) for a,b in zip(c["gaps"],x["gaps"]))<.002: return True
     return False
 
