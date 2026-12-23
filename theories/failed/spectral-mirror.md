@@ -1,16 +1,16 @@
 # T-2387 · Does a whale's sound move toward the whale it has just heard?
 
-**A lead, not shown.** In recordings of 2022–23 off Dominica, a whale's next coda sounded about 11% nearer to the whale that had just called. The test was fixed beforehand and passed. But it rests on **who is taken for whom**. With a second way of telling the callers apart, the shift is gone (+1%, −6% to +14%).
+**Not confirmed.** In recordings of 2022–23 off Dominica, a whale's next coda sounded about 11% nearer to the whale that had just called. The test was fixed beforehand and passed. It then failed twice. With a second way of telling the callers apart the shift is +1% (−6% to +14%). Off Hawaii, where direction tells them apart, it is +2% (−11% to +15%). A shift of 20% is excluded there. One of 11% is not.
 
 2026-12-24 · @tot1342 · [#2387](https://github.com/DenisSergeevitch/whales2human/pull/2387) · Claude Code chose the question, wrote the programs and tried to break the result · [Plan](../../experiments/spectral-mirror/plan.md), [committed before scoring](https://github.com/tot1342/whales2human/commit/ed171374f) · [Output](../../experiments/spectral-mirror/output.txt) · [Replay](../../experiments/README.md#spectral-mirror)
 
 ## The question
 
-[T-1017](spectral-imitation.md), [T-168](vowel-match.md) and [T-445](vowel-switch.md) asked whether a whale copies the vowel, *a* or *i*, of the whale before it. Whales almost never change vowel, so there was little to see. T-1017 asked for new dates, one common recorder and callers told apart independently. Here we measure the sound itself, not its label.
+[T-1017](../current/spectral-imitation.md), [T-168](../current/vowel-match.md) and [T-445](../current/vowel-switch.md) asked whether a whale copies the vowel, *a* or *i*, of the whale before it. Whales almost never change vowel, so there was little to see. T-1017 asked for new dates, one common recorder and callers told apart independently. Here we measure the sound itself, not its label.
 
 Take whale B, then whale A, then B again: B1, A, B2. If both only drift, with depth, mood or the recorder, the tape looks the same played backwards, and B1 and B2 are on average equally near A. If B copies A, B2 is nearer. The share says how much of the way B went: 0 is none, 1 is all of it.
 
-The sound is the spectrum of each click from 1.5 to 12 kHz, without its loudness and with the noise taken off. Callers are told apart by the pulse interval inside their clicks, as in [T-1056](remote-shortage.md).
+The sound is the spectrum of each click from 1.5 to 12 kHz, without its loudness and with the noise taken off. Callers are told apart by the pulse interval inside their clicks, as in [T-1056](../current/remote-shortage.md).
 
 ## Result
 
@@ -59,14 +59,32 @@ These use the first way of telling callers. Those from the plan are marked P, th
 
 Three things speak for caution even so. B moved toward A in only 56% of sequences. Without the ten strongest of 194 the share is +0.016 (without the five strongest on either side +0.082). And the 2018 tags show nothing, though there the recorder sits on B itself, which hides much.
 
+## Hawaii: callers by direction
+
+Four encounters of 2017, one towed array, callers at least 1 ms (about 2°) apart. The [plan](../../experiments/spectral-mirror/plan-hawaii.md) was [published](https://github.com/tot1342/whales2human/commit/68c4ca0f5) before 24 of its 26 minutes of sound had arrived. Of 48 sequences, 22 had a clear enough signal.
+
+| Sequences | n | Share (95%) |
+| --- | ---: | ---: |
+| **Score: 6 dB, .3 ms, 15 s** | **22** | **+0.019 (−0.108 to +0.145)**, p .38 |
+| .5 ms, 30 s | 34 | −0.014 (−0.124 to +0.096) |
+| Signal of 3 dB | 35 | +0.029 (−0.070 to +0.129) |
+| Signal of 10 dB | 9 | +0.106 (−0.078 to +0.291) |
+| Measured again with separate code | 27 | −0.073, spread 0.089, p .72 |
+
+The frozen verdict is "a shift of .2 excluded". With the order hidden, a planted share of .2 was found in 80% of trials and .3 in 95%, but .1 in only 27%. So Hawaii speaks against a clear shift and is silent about a small one. These are also other clans in another ocean.
+
+The background noise gave +0.195 (−0.015 to +0.405) in the score, larger than the clicks did. It does not help the claim, and with 22 sequences we make nothing of it. The planned look at 19 July, groups kilometres apart, was not made: only 1 of its 18 minutes had been downloaded.
+
 ## What it would mean
 
-If it holds, a whale's next coda carries something of the coda it heard. That would be a small change in the listener. It need not be a change of voice: a whale turning toward the caller also sounds different at a distant recorder.
+Nothing yet about a listener. Had it held, a whale's next coda would carry something of the coda it heard. Even then it need not have been a change of voice: a whale turning toward the caller also sounds different at a distant recorder.
 
 Before this test we had looked at rhythm on the 2014–16 tags in several other ways and found no reply there. Those looks are not part of this claim, but they are part of the search that led here.
 
-## Next
+## What to keep
 
-The same test off Hawaii, where **direction** tells the callers apart and no pulse interval is needed. The [plan](../../experiments/spectral-mirror/plan-hawaii.md) and [program](../../experiments/spectral-mirror/hawaii.py) were [committed](https://github.com/tot1342/whales2human/commit/68c4ca0f5) while the sound was still downloading. With about 48 sequences it may stay undecided. Tags on both whales of an exchange would settle who called.
+- **The mirror.** B1, A, B2 played backwards is a control that shared drift cannot pass. It finds a share of .2 with some 20 to 200 sequences.
+- **The warning.** A result with p .01, stable without any one recording, vanished when the callers were told apart another way. Work that takes callers from pulse intervals should repeat its score with a second estimate.
+- **What would reopen it.** Tags on both whales of an exchange, or an array, with at least 100 clear sequences. That is a guess from the spread here, for a share of .1.
 
-**Sources.** Project CETI, the Dominica Sperm Whale Project and the University of Haifa team ([S62R](../../SOURCES.md#s62r-remote-codas)), Gubnitsky, Mevorach, Gero, Gruber and Diamant ([S04](../../SOURCES.md#s04-may-recordings)). The pulse interval is measured with the program of T-1056 by @lemonleks. No sound or worksheet is republished.
+**Sources.** Project CETI, the Dominica Sperm Whale Project and the University of Haifa team ([S62R](../../SOURCES.md#s62r-remote-codas)), Gubnitsky, Mevorach, Gero, Gruber and Diamant ([S04](../../SOURCES.md#s04-may-recordings)), NOAA PIFSC ([S08](../../SOURCES.md#s08-hawaiian-array)). Hawaiian calls and directions are from [T-1437](../current/near-join.md) by @ponikarovskii, on click tables by @lemonleks. The pulse interval is measured with the program of T-1056 by @lemonleks. No sound or worksheet is republished.

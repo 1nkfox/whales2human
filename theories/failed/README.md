@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2387 · A whale's sound moves toward the whale it has just heard](spectral-mirror.md) | Passed as planned off Dominica (+11% of the way), then +1% with a second way of telling callers apart and +2% (−11% to +15%) off Hawaii with callers by direction. | Compare a sequence with itself played backwards to rule out shared drift. Repeat any score that takes callers from pulse intervals with a second estimate. |
 | [T-1896 · Delaware braking](delaware-braking.md) | Reducing vertical travel after more irregular spacing on the other tag raised error on both dates. | Even best-case missing outcomes cannot erase the losses. Verify arrivals and continuous pressure. |
 | [T-1862 · A sperm whale rests longer before a longer hunt](breath-ahead.md) | Not supported as planned: slope −0.07 (−0.28 to +0.17) over 875 rests on 87 tags, p .75. With a shorter silence as the end of a hunt +0.15 to +0.17. | The rest grows with the depth of the last hunt, not with its length at a given depth. Try several limits for the end of a hunt. |
 | [T-1856 · Tags of gliding killer whales show a heartbeat of 11 to 29 a minute](orca-heart.md) | The planned chance level was invalid, noise without a beat passes it. With a better one little is left (by tag p .12), and tags that had come off show more. | Try the test on noise and on a tag without a whale first. Copies with random phases find rhythm in gusty noise. |
