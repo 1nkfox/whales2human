@@ -2,6 +2,7 @@
 
     python3 pace_review.py day table.csv [table.csv ...]                two whales of one recording against two whales of the same day in different recordings
     python3 pace_review.py wording out.csv WORK [WORK ...]              the table of pace.py with a steady interval as the plan words it
+    python3 pace_review.py weights table.csv [table.csv ...]            the score with every station-day weighing the same, one table at a time
 
 The plan calls an interval steady if it is within a fifth of the one before. The frozen code in pace.py takes a fifth of the later interval."""
 import sys
@@ -63,5 +64,16 @@ def wording(out, works):
     P.table(out, [Path(x) for x in works], 4)
 
 
+def weights(paths):
+    """The score divides two sums over station-days, so a day whose whales lie far from the mean weighs more. Here the ratio is taken for each day first."""
+    for path in paths:
+        d = P.read([path])
+        p = P.pairs(d)
+        u, N, M = sums(d["station_day"], P.centred(d, p), p)
+        k = np.random.default_rng(0).integers(0, len(u), (4000, len(u)))
+        for name, v, b in (("as scored", N.sum() / M.sum(), N[k].sum(1) / M[k].sum(1)), ("every station-day the same", (N / M).mean(), (N / M)[k].mean(1))):
+            print(f"{Path(path).name:24s} {name:28s} {v:+.2f}  95% [{np.percentile(b, 2.5):+.2f}, {np.percentile(b, 97.5):+.2f}]  {len(u)} station-days")
+
+
 if __name__ == "__main__":
-    day(sys.argv[2:]) if sys.argv[1] == "day" else wording(sys.argv[2], sys.argv[3:])
+    {"day": day, "weights": weights, "wording": lambda a: wording(a[0], a[1:])}[sys.argv[1]](sys.argv[2:])
