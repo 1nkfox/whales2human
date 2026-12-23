@@ -20,19 +20,19 @@ Killer whales hardly rest on these tags. Still stretches of 30 s or more are gli
 
 ## Why we withdraw it
 
-- **The chance level was too low.** Copies with random phases are smoother than any real record, which comes in gusts. With the record itself cut into pieces of 1 to 2 s and dealt anew, 1.83 falls to 0.91, and with 2 to 4 s to 0.67.
-- **Tags off the whale do it too.** 09_240a and 11_244b came off at depth and rose to the surface for four minutes each. Cut into pieces as long as the stretches on the whale they reach 0.69 against 0.87 (one-sided p = .41), and by the planned chance level 0.64 against 1.72 (p = .09).
+- **The chance level was too low.** Copies with random phases are smoother than any real record, which comes in gusts. With the record itself cut into pieces of 1 to 2 s and dealt anew, 1.83 falls to 0.91, and with 2 to 4 s to 0.67. **A rhythm above this chance is still there:** 4.4 and 3.2 standard errors over the 23 stretches, 5 of them with p < .05. So this point alone would not sink the claim.
+- **Tags off the whale do it too.** 09_240a and 11_244b came off at depth and rose to the surface for four minutes each. Cut into pieces as long as the stretches on the whale they reach 0.69 against 0.87 (one-sided p = .41), and by the planned chance level 0.64 against 1.72 (p = .09). **The withdrawal rests on this,** on 11 pieces of two tags, one of them a tuning tag.
 - **The rate does not belong to the tag.** Rates of two stretches of one tag differ by 34%, those of any two by 38% (p = .22).
 - **A push of the expected size could not have been found.** Pushes of 3 thousandths of g were never found, of 6 in 67% of made-up sets, of 8 always. In sleeping sperm whales they are about 1. Water rushing past a gliding whale drowns it.
 
-The tail is not the likely cause. In nearly all stretches the body sways most at 10 to 16 a minute, slower than the rhythm. A stroke that pushes twice in each cycle is not excluded.
+**The tail is not excluded.** The search for the sway starts at 10 a minute, and in 15 of 23 stretches it peaks there, at its lower edge. At half the beat the sway is more than five times its median in 21 of 23. A slow stroke that pushes twice in each cycle would look like this.
 
 **The best lead left.** On 10_261m two stretches six minutes apart give 22.1 and 20.8 a minute, and the second program 22 and 21.5, with a third stretch at 21. That is near the 17 expected for a resting animal of four tons. Three stretches of one whale, picked after the score, are no evidence.
 
 ## What it means
 
 - Nothing is said against a heartbeat in killer whales. The records are too restless for this way of looking.
-- **The sperm whales of T-1773 are not touched.** Their chance level was the shuffled record and not the random phases, their rests last 8 minutes and more, and their tags off the whale were tried. Only its test of shape uses copies with random phases, and it should be repeated with a fairer level.
+- **The sperm whales of T-1773 are not touched.** Their chance level was the shuffled record and not the random phases, their rests last 8 minutes and more, and their tags off the whale were tried. Two of its checks did use copies with random phases. The test of shape has been repeated with a fairer level and gives the same 24 of 28 rests ([#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860)). The other one, called "a stricter chance level" on that page, found a beat in all 28 rests. By what we learned here it is no stricter and says little by itself. The planned test with the shuffled record, also 28 of 28, does not depend on it.
 
 **What would settle it.** Resting killer whales, still for five minutes or more, or the full record at hundreds of samples a second.
 

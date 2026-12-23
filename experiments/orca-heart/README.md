@@ -2,7 +2,7 @@
 
 [Result](../../theories/failed/orca-heart.md) · [Plan](plan.md) · [Saved output](results/)
 
-Python 3.11 or newer with NumPy and SciPy. Inputs: 12 of the 25 files `oo*prh50.mat` of [Zenodo 13308835](https://doi.org/10.5281/zenodo.13308835), named in the plan. `cut.py` runs once per file and fills a folder `DIR` of 0.5 GB. The others take a minute or two each.
+Python 3.11 or newer with NumPy and SciPy. Inputs: 12 of the 25 files `oo*prh50.mat` of [S1850K](../../SOURCES.md#s1850k-killer-whale-tags), named in the plan, checksums in [inputs.md5](inputs.md5). `cut.py` runs once per file and fills a folder `DIR` of 0.5 GB. The others take a minute or two each.
 
 ```sh
 E=experiments/orca-heart
