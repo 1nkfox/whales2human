@@ -64,6 +64,8 @@ before the opening and tested slower travel during the ongoing rise or descent.
 Opening speed increased forecast error on both reused date panels. Compare the
 next rule with the recipient's speed and the sender's own motion on synchronized tags.
 
+The [turn-pause calibration](../../experiments/turn-pause-resolution/README.md) used planted motion in the S06 sensor windows. At two seconds the trailing readout recovered 43.0% of yaw interruptions, compared with 0.0% for causal low-pass and 43.5% after allowing for its delay. Both the long-interruption and continuation requirements failed. A listener test still needs motion and arrival evidence that can place the pause relative to the cue.
+
 The [search pace audit](pace-before-tilt.md) found 25 decisions with late movement inputs on revised clocks. At the first eligible warning before detectable tilt, only one date supplied departures, one after each pace.
 
 ## Proposed test
