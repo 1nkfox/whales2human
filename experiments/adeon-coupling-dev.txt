@@ -109,6 +109,7 @@ echo with 25% of the clicks, lag drifts 1.0 ms/s, jitter 1.0 ms: 267 pair-minute
 whales 3 minutes apart: 88045 pair-minutes, flagged by chance 0.0182
 
 == Score that searches the delay (adeon_coupling_lag.py --gate). Columns: first plan's beat, likelihood without a delay, the search, the search from the angle, largest over the delays, true delay known
+(rows with a push run again on 23 December, after the planted push was made to settle; all other rows came out the same)
 share of data sets with p <= 0.05 / also without any one encounter: beat | likelihood, lag 0 | search | search from the angle | largest over lags | true lag
 never met, 100 layouts, half A
   turns, a move a file       0.064/0.009  0.062/0.010  0.120/0.023  0.118/0.019  0.115/0.018  0.062/0.010
@@ -132,30 +133,30 @@ km3, 0.00 ms, 12 layouts, held-out size
   slides, real one counted   0.060/0.010  0.043/0.007  0.009/0.002  0.018/0.004  0.640/0.397  0.043/0.007
   search with slides, single layouts: 0.00 0.01 0.01 0.02 0.03 0.03 0.07 0.07 0.08 0.09 0.12 0.15
 km3, 2.06 ms, 12 layouts, held-out size
-  turns, a move a file       0.384/0.183  0.376/0.191  0.773/0.550  0.844/0.628  0.578/0.339  0.851/0.658
-  turns, a move an encounter 0.383/0.179  0.384/0.184  0.767/0.550  0.830/0.613  0.572/0.317  0.847/0.651
-  slides, real one counted   0.391/0.161  0.342/0.139  0.716/0.464  0.781/0.533  0.979/0.905  0.807/0.605
-  search with slides, single layouts: 0.31 0.50 0.52 0.56 0.60 0.64 0.69 0.70 0.73 0.80 0.83 0.93
+  turns, a move a file       0.372/0.174  0.359/0.175  0.778/0.558  0.853/0.637  0.576/0.344  0.853/0.659
+  turns, a move an encounter 0.372/0.170  0.369/0.171  0.771/0.554  0.836/0.612  0.570/0.319  0.851/0.651
+  slides, real one counted   0.365/0.152  0.319/0.132  0.723/0.475  0.784/0.531  0.979/0.905  0.811/0.604
+  search with slides, single layouts: 0.32 0.48 0.56 0.56 0.61 0.61 0.70 0.71 0.72 0.81 0.81 0.92
 km3, 3.75 ms, 12 layouts, held-out size
-  turns, a move a file       0.860/0.666  0.868/0.684  0.997/0.980  0.998/0.983  0.954/0.836  0.999/0.985
-  turns, a move an encounter 0.854/0.655  0.857/0.671  0.997/0.980  0.998/0.983  0.952/0.843  0.998/0.982
-  slides, real one counted   0.851/0.653  0.822/0.635  0.996/0.972  0.993/0.976  0.998/0.985  0.995/0.981
-  search with slides, single layouts: 0.97 0.98 0.98 0.98 0.99 0.99 0.99 0.99 0.99 0.99 0.99 1.00
+  turns, a move a file       0.854/0.660  0.860/0.683  0.999/0.978  0.998/0.983  0.954/0.855  0.999/0.983
+  turns, a move an encounter 0.843/0.660  0.847/0.680  0.997/0.971  0.997/0.981  0.950/0.848  0.999/0.982
+  slides, real one counted   0.848/0.647  0.827/0.619  0.996/0.972  0.995/0.975  1.000/0.987  0.995/0.980
+  search with slides, single layouts: 0.98 0.98 0.98 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 1.00
 km10, 0.00 ms, 8 layouts, held-out size
   turns, a move a file       0.077/0.022  0.081/0.022  0.052/0.011  0.088/0.024  0.059/0.011  0.081/0.022
   turns, a move an encounter 0.077/0.020  0.085/0.018  0.056/0.008  0.083/0.019  0.058/0.012  0.085/0.018
   slides, real one counted   0.060/0.009  0.043/0.008  0.015/0.001  0.036/0.007  0.650/0.403  0.043/0.008
   search with slides, single layouts: 0.01 0.03 0.03 0.04 0.04 0.07 0.08 0.14
 km10, 2.06 ms, 8 layouts, held-out size
-  turns, a move a file       0.267/0.115  0.279/0.112  0.466/0.225  0.490/0.246  0.266/0.118  0.397/0.193
-  turns, a move an encounter 0.258/0.117  0.269/0.117  0.449/0.213  0.483/0.238  0.260/0.112  0.397/0.195
-  slides, real one counted   0.278/0.114  0.229/0.097  0.301/0.107  0.355/0.144  0.916/0.776  0.257/0.101
-  search with slides, single layouts: 0.14 0.23 0.25 0.30 0.32 0.41 0.51 0.56
+  turns, a move a file       0.259/0.110  0.272/0.117  0.460/0.228  0.489/0.249  0.262/0.113  0.406/0.191
+  turns, a move an encounter 0.251/0.115  0.271/0.115  0.446/0.215  0.478/0.235  0.247/0.109  0.396/0.187
+  slides, real one counted   0.271/0.111  0.219/0.090  0.299/0.111  0.361/0.144  0.908/0.776  0.264/0.103
+  search with slides, single layouts: 0.12 0.23 0.26 0.30 0.32 0.47 0.52 0.55
 km10, 3.75 ms, 8 layouts, held-out size
-  turns, a move a file       0.391/0.196  0.402/0.209  0.892/0.709  0.900/0.716  0.629/0.379  0.922/0.774
-  turns, a move an encounter 0.381/0.193  0.400/0.206  0.878/0.705  0.888/0.709  0.611/0.367  0.925/0.778
-  slides, real one counted   0.390/0.196  0.355/0.164  0.815/0.596  0.791/0.567  0.987/0.936  0.904/0.747
-  search with slides, single layouts: 0.58 0.60 0.62 0.69 0.85 0.88 0.89 0.92
+  turns, a move a file       0.417/0.219  0.438/0.234  0.904/0.739  0.897/0.723  0.614/0.364  0.904/0.776
+  turns, a move an encounter 0.422/0.216  0.439/0.228  0.890/0.723  0.891/0.714  0.600/0.353  0.908/0.768
+  slides, real one counted   0.459/0.228  0.396/0.198  0.834/0.627  0.802/0.580  0.986/0.930  0.884/0.733
+  search with slides, single layouts: 0.55 0.58 0.62 0.65 0.85 0.86 0.92 0.98
 
 == Never-met whales that also pause together or have like pace (--pause, --like)
 -- never --pause 0.56 --seed 61 --worlds 20
@@ -220,7 +221,7 @@ dfbb6b53fb8b31664e050a59ae5c3ff85a6ddbdf8a50379877bf67fee459f2fb  adeon_clicks.p
 a53e56836e73425e094b4a361ddf3054c010475fbcf20960c3fe696f5c598c0b  adeon_coupling_score.py
 1a94f0ed89c26f8d8154f593d66249ba3a65e48db284f4c9770b04279fd63930  adeon_coupling_control.py
 9ae67f8edae512f2e1c2231116cc53cb8fce9dee88008b6b8937fafad4828513  adeon_coupling_second.py
-7346176ce90eb63ec2b5ab91d793b1d5c1883fdc8effcc65ef063815b8ebde0a  adeon_coupling_lag.py
+d4d3ec57b8a646b5cc3c208edac021a2b2edb68437507aec30da10a612f91f75  adeon_coupling_lag.py
 363c023e7faef3ca5395d737f7b236d013075a0435b137c66e42f0040afcb9a2  beat_pace.py
 945ae98bf5473196c2e7701ad8860bdb595e0c23f73b66832f7a7c6133488c01  adeon-coupling-files.csv
 1aaeaf40d15afedbee318e28b31751d76ee9c7cfa492283c61ad88fbbb79827a  adeon-coupling-supply.csv

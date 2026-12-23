@@ -2,7 +2,7 @@
 
 @yesetsissenov with Claude Code (Opus 5.6) · parent: [T-1171](../theories/current/side-by-side.md) · 23 December 2026 · method result, development data only
 
-**One four-channel recorder can follow two foraging whales click by click, but it does not hear A's click when B hears it.** If B answers what B hears, a push of 2.2 ms is mostly missed by the test we had planned (found in 0.20 to 0.39 of simulated data sets). A new score that searches the delay finds it in 0.72 if the whales are within 3 km, and in 0.30 if they are within 10 km. That is below the 0.80 we asked for.
+**One four-channel recorder can follow two foraging whales click by click, but it does not hear A's click when B hears it.** If B answers what B hears, a push of 2.2 ms is mostly missed by the test we had planned (found in 0.20 to 0.37 of simulated data sets). A new score that searches the delay finds it in 0.72 if the whales are within 3 km, and in 0.30 if they are within 10 km. That is below the 0.80 we asked for.
 
 **The plan is not scored, and nothing here speaks for or against a push between whales.** We did not compute a beat for two whales at the same moment in any held-out file. T-1171's lead of about 2 ms stands untested.
 
@@ -14,7 +14,7 @@
 
 | Question | Finding on development files | Consequence |
 | --- | --- | --- |
-| **Is the delay of the sound a problem?** | Yes, the largest. Made at the whale, a push keeps 15 to 22% of the size it has when planted at the recorder's times. The first plan's test then finds 2.2 ms in about 20 to 27% of data sets within 3 km, not 94%. In the later, kinder simulation [below](#the-best-score-we-found) it is 38%. | A "not found" would have excluded only pushes locked to the recorder's own timing. |
+| **Is the delay of the sound a problem?** | Yes, the largest. Made at the whale, a push keeps 15 to 22% of the size it has when planted at the recorder's times. The first plan's test then finds 2.2 ms in about 20 to 27% of data sets within 3 km, not 94%. In the later, kinder simulation [below](#the-best-score-we-found) it is 37%. | A "not found" would have excluded only pushes locked to the recorder's own timing. |
 | **Do whales that never met pass?** | Too often. With A turned inside its file, p ≤ 0.05 came up in 8.0% of 4,800 worlds: 12% for 5-minute files, which have six turns, and 6% for 9-minute files. | Slides of A by 5 to 60 s, with the real moment among them, give about 5%. |
 | **Does T-1171 have that fault?** | No. Its own comparison gives 5.9% and 5.5% ([#1728](https://github.com/DenisSergeevitch/whales2human/pull/1728)). | Its p of 0.010 needs no correction for this. |
 | **Do whales 20 to 40 minutes apart look coupled?** | A little, +1.05 ± 0.72 ms² (+1.24 ± 0.79 without the next rule). | Not explained, and not clearly above zero. |
@@ -35,20 +35,21 @@ For each ordered pair, A's cycle is read 0 to 4 s earlier in steps of 0.2 s. Eac
 
 Share of simulated data sets of the held-out size with p ≤ 0.05 / also without any one encounter. Pushes are made at the whale and shrunk for what the sound hides:
 
-| | never met | 2.2 ms, within 3 km | 4 ms, within 3 km | 2.2 ms, within 10 km | 4 ms, within 10 km |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| First plan's beat, turned pairs | 0.08 / 0.02 | 0.38 / 0.18 | 0.86 / 0.67 | 0.27 / 0.12 | 0.39 / 0.20 |
-| First plan's beat, slides | 0.05 / 0.01 | 0.39 / 0.16 | 0.85 / 0.65 | 0.28 / 0.11 | 0.39 / 0.20 |
-| Search, turned pairs | 0.13 / 0.04 | 0.77 / 0.55 | 1.00 / 0.98 | 0.47 / 0.23 | 0.89 / 0.71 |
-| **Search, slides** | **0.05 / 0.01** | **0.72 / 0.46** | **1.00 / 0.97** | **0.30 / 0.11** | **0.81 / 0.60** |
-| Search with delays guessed from the angle, slides | 0.05 / 0.01 | 0.78 / 0.53 | 0.99 / 0.98 | 0.35 / 0.14 | 0.79 / 0.57 |
-| Mean true delay known, slides | 0.04 / 0.01 | 0.81 / 0.60 | 0.99 / 0.98 | 0.26 / 0.10 | 0.90 / 0.75 |
+| | never met | no push, within 3 km | 2.2 ms, within 3 km | 4 ms, within 3 km | no push, within 10 km | 2.2 ms, within 10 km | 4 ms, within 10 km |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| First plan's beat, turned pairs | 0.08 / 0.02 | 0.073 / 0.022 | 0.37 / 0.17 | 0.85 / 0.66 | 0.077 / 0.022 | 0.26 / 0.11 | 0.42 / 0.22 |
+| First plan's beat, slides | 0.05 / 0.01 | 0.060 / 0.010 | 0.37 / 0.15 | 0.85 / 0.65 | 0.060 / 0.009 | 0.27 / 0.11 | 0.46 / 0.23 |
+| Search, turned pairs | 0.13 / 0.04 | 0.054 / 0.014 | 0.78 / 0.56 | 1.00 / 0.98 | 0.052 / 0.011 | 0.46 / 0.23 | 0.90 / 0.74 |
+| **Search, slides** | **0.05 / 0.01** | **0.009 / 0.002** | **0.72 / 0.48** | **1.00 / 0.97** | **0.015 / 0.001** | **0.30 / 0.11** | **0.83 / 0.63** |
+| Search with delays guessed from the angle, slides | 0.05 / 0.01 | 0.018 / 0.004 | 0.78 / 0.53 | 1.00 / 0.98 | 0.036 / 0.007 | 0.36 / 0.14 | 0.80 / 0.58 |
+| Mean true delay known, slides | 0.04 / 0.01 | 0.043 / 0.007 | 0.81 / 0.60 | 1.00 / 0.98 | 0.043 / 0.008 | 0.26 / 0.10 | 0.88 / 0.73 |
 
 - **Our bar was 0.80 at 2.2 ms.** The search does not reach it. The search with guessed delays does better only on paper: its guess comes from the same simulation that made the pushes.
+- **In these layouts the test is stricter than 5%.** The 0.05 comes from whales that never met. In the layouts used for power, without a push, the search with slides gives p ≤ 0.05 in 0.009 of sets within 3 km and 0.015 within 10 km. So 0.72 and 0.30 are the power of a test stricter than 5% there. With turned pairs, at 0.054 and 0.052, the search reaches 0.78 and 0.46, also below 0.80.
 - **This is not a confirmed choice.** We chose the score on half of the development encounters and read the other half once. Then we found that our program had raised the false alarms by drawing some worlds twice on one side, and corrected it. Corrected, whales that never met pass in 0.08 and 0.03 of sets on the two halves, and in 0.05 at the held-out size. So the rate is known only to a few hundredths, and nothing independent confirms it.
-- **What lost:** the largest value over all delays passes in 0.70 of never-met sets. Turned pairs with the search pass in 0.13. The first plan's beat passes its never-met check with slides (0.05) but sees 2.2 ms in only 0.39.
+- **What lost:** the largest value over all delays passes in 0.70 of never-met sets. Turned pairs with the search pass in 0.13. The first plan's beat passes its never-met check with slides (0.05) but sees 2.2 ms in only 0.37.
 - **We do not know the distances.** Where a surface echo gives a place (42% of pair-minutes), the median is 2.7 km and one in ten is beyond 4.8 km. Only 181 of 11,738 pair-minutes (counted with the first echo rule) have both whales within 1 km.
-- **Power depends on the layout of the whales.** Between single layouts, 2.2 ms is seen in 0.31 to 0.93 of data sets within 3 km (12 layouts) and in 0.14 to 0.56 within 10 km (8 layouts).
+- **Power depends on the layout of the whales.** Between single layouts, 2.2 ms is seen in 0.32 to 0.92 of data sets within 3 km (12 layouts) and in 0.12 to 0.55 within 10 km (8 layouts).
 
 **To reuse it:** `search(As, B, loud, mem)` in [adeon_coupling_lag.py](adeon_coupling_lag.py) is the score, `slide` with `SLIDES` the comparison, `heard` the push made at the whale, and `--gate` the table above. The head of the file defines every step. Scale, delays and slides were set on ADEON, so another site needs its own check with whales that never met.
 
@@ -76,6 +77,7 @@ Earlier versions of this plan gave figures that are wrong or too kind. Do not us
 - **False alarms of 4 to 5%, and 1 to 2% in the first power table.** Empty places in the comparison made the test look strict. The real rate was about 8%.
 - **"93 to 99% of whale-minutes survive company" and "57% survive".** One came from click tables, the other from adding a second background noise. With one, two and three other whales it is 90, 81 and 79%.
 - **The first split.** 303 of its files lay in weeks next to development weeks and 177 shared an encounter with development.
+- **The first power table of the new score.** Until 23 December the push at the whale was set in six rounds over the whole train. For two whales of nearly the same pace that did not settle: in 22 to 23% of 1,293 simulated trains at least one interval was more than 0.1 ms off. It now runs until it settles. The search with slides kept 0.72 and 0.30, and the first plan's beat with slides went from 0.39 to 0.37 within 3 km.
 
 ## Open
 
