@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2468 · A published test shows that whales have accents in `1+1+3`](whale-accent.md) | It calls one whale on two days different in 23 of 47 comparisons, and one of its four "whales" is the unidentified label. | Two whales in one recording do differ. Compare whales inside one recording, not across days. |
 | [T-1682 · Rare coda types as marking errors](rare-types.md) | Wrong click counts in 5% of codas could make at most 33% of 3,674 rare rows, wherever they fall. If any click is equally likely to go wrong, about 9 to 10%. | That rate is from Dominica. Rare types resemble trimmed common ones, but common types do so more. Mark Pacific codas again blind. |
 | [T-1816 · Heard codas help to forecast a whale's next 10 to 60 seconds](heard-codas-next-move.md) | Not shown, not refuted: the real codas take place 618 of 1,000 among copies moved by 1 to 10 minutes. | A forecast that reads nothing from the 5 s of the codas, one score for all cues, and tries with made-up reactions. Use new dates. |
 | [T-1896 · Delaware braking](delaware-braking.md) | Reducing vertical travel after more irregular spacing on the other tag raised error on both dates. | Even best-case missing outcomes cannot erase the losses. Verify arrivals and continuous pressure. |

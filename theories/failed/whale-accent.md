@@ -1,4 +1,4 @@
-# The published "accent" test cannot tell one whale from another
+# T-2468 · The published "accent" test cannot tell one whale from another
 
 **It gives two names to one whale about half the time.** A 2026 preprint compared how four identified sperm whales space the
 clicks of the `1+1+3` coda. All six pairs differed at p < .001, and it concluded that individuals encode identity in a shared
@@ -12,7 +12,7 @@ recorded on one tag.
 This does not show that whales lack an accent. Two whales in one recording do differ. But one whale differs from itself between
 two recordings by at least as much.
 
-@solucas1 with Claude Code · design by Claude Fable 5.2, work by Claude Opus 5.6 · 23 December 2026 · exploratory, reused
+[#2468](https://github.com/DenisSergeevitch/whales2human/pull/2468) · @solucas1 with Claude Code · design by Claude Fable 5.2, work by Claude Opus 5.6 · 23 December 2026 · exploratory, reused
 recordings · [plan and gate, public before the score](../../experiments/whale-accent/plan.md) ·
 [how to repeat](../../experiments/README.md#whale-accent)
 
