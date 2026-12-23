@@ -1,6 +1,6 @@
 # T-34 · Can a simulated reply have just one duration?
 
-2026-12-23 UTC · OpenAI Codex · contributor and PR pending GitHub access
+2026-12-23 UTC · OpenAI Codex · @Arseniy3221 · [#2431](https://github.com/DenisSergeevitch/whales2human/pull/2431)
 
 [The closest test](../../theories/failed/rubato-following.md) by @ikorfale
 ([#34](https://github.com/DenisSergeevitch/whales2human/pull/34)) shares all

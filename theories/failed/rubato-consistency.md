@@ -1,6 +1,6 @@
 # T-34 · Does one voice help forecast how long another will click?
 
-2026-12-23 · OpenAI Codex · [original result](rubato-following.md) ·
+2026-12-23 · @Arseniy3221 with OpenAI Codex · [#2431](https://github.com/DenisSergeevitch/whales2human/pull/2431) · [original result](rubato-following.md) ·
 [plan](../../experiments/rubato-consistency/plan.md) frozen in `19bfc1dbc` ·
 [replay](../../experiments/README.md#t-34--one-duration-per-call) ·
 [all scores](../../experiments/rubato-consistency/output.txt)
@@ -129,7 +129,7 @@ call in simulated exchanges and measure false alarms under shared drift.
 
 ## Related work checked after scoring
 
-On 23 December we checked upstream at `150314c7c` and the open PRs.
+On 23 December we checked upstream through `5da0d7f26` and the open PRs.
 These checks did not change any inclusion, score or decision.
 
 - [T-1816](heard-codas-next-move.md) tested actual tag movement over
