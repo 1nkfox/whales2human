@@ -30,8 +30,8 @@ In the rows of buzzes whales count equally. The limit of 100 ms makes a forecast
 - **Short pieces flatter it.** * In a piece of 9 to 11 clicks no forecast can be wrong. One row leaves them out. The calls then have 96% against 64%.
 - **The end, or any edge of a buzz?** * We read the starts backwards. Off Dominica the 100 ms limit is then right in 32%, no better than counting. Off Norway it is 64% against 66% at the ends, but 58% against 80% with every forecast counted once. For the one whale off the Azores it is 82% against 78%.
 - **Why the main form does not pass.** Its limit lies at 48 to 69 ms in the middle half of the pieces. * In 42% of its forecasts three clicks or more are still to come.
-- **Planned controls.** Cut at a random click in the middle of a buzz, the main form speaks in under 1% of the pieces off Dominica and in 6% off Norway, at the ends in 92% and 80%. The last gap is longer than the median of the five before it, by 173% off Dominica, 117% off Norway and 118% in the median call. The plan's reading, if the rule fails: buzzes slow down in a way of their own.
-- **Whole buzzes.** * Along uncut Dominica buzzes, 154 clicks at the median, we waited for six fast gaps in a row and then for 100 ms. With whales equal that gives a forecast in 82%, and 87% of these are right.
+- **Planned controls.** Cut at a random click in the middle of a buzz, the main form speaks in 0.3% of the pieces off Dominica and in 5.5% off Norway, at the ends in 92% and 80%. The last gap is longer than the median of the five before it, by 173% off Dominica, 117% off Norway and 118% in the median call. The plan's reading, if the rule fails: buzzes slow down in a way of their own.
+- **Whole buzzes.** * Along uncut Dominica buzzes, 154 clicks at the median, we waited for a fast stretch of six gaps and then for 100 ms. With whales equal that gives a forecast in 82%, and 87% of these are right.
 
 ## The slowdown hardly tells a pause from more clicks
 
