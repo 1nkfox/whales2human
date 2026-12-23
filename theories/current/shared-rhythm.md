@@ -126,6 +126,8 @@ Both labels returned within eight seconds in 120 of 154 later windows. Their sta
 
 This cannot tell us whether a whale will answer. Compare the two clocks on fresh staggered openings with both animals localized, their earlier motion measured and continuous coverage of possible nonreturns.
 
+Do they return on the same type? In [a follow-up](https://github.com/DenisSergeevitch/whales2human/pull/1753) by @ERuban, the voices began on different types in 69 of 83 scored cases and met on the next type eight times. A recent opening like the other role’s current one flagged two meetings, gave 17 false alarms and missed six meetings. [Giving that cue extra weight](../failed/remembered-openings.md) hurt the forecast. After scoring, [re-pairing the recorded transitions](../../experiments/reunion/README.md#how-much-can-a-pairing-change-the-total) showed that keeping the excerpt, role order by opening speed and both initial types forces at least eight matches. This constrains the count, not which calls match. Seek new, localized pairs with several plausible destinations before testing the specific pairings.
+
 ## Can one return settle several forecasts?
 
 Yes. In [#255](https://github.com/DenisSergeevitch/whales2human/pull/255)
@@ -145,6 +147,12 @@ The [elapsed time check](../failed/identified-floor.md#audit-after-scoring)
 also cautions against attributing the gain to a listener. On new
 recordings, track elapsed coverage and simulate sequences of starts
 so one return counts in every window it reaches.
+
+## When two rows share a pulse spacing
+
+An arriving click that was late by its own clock barely helped predict the other role’s next mark. The [timing update](../../experiments/click-bend/README.md#what-failed-before-that-observation) missed its target and hurt on both May dates. But the marks themselves raise a question. When two click times nearly coincide, are we measuring one peak twice?
+
+In a [selected comparison](../../experiments/click-bend/README.md#a-checkable-counterexample) by @ERuban ([#1766](https://github.com/DenisSergeevitch/whales2human/pull/1766)), both rows give 1.067 ms on one tag and 3.467 ms on the other. The eight other corresponding positions differ by at most 0.075 ms. The calls appear to match even when those two positions are hidden. This does not tell us which animal produced which peak. Before using agreement as evidence of identity, test whether blinded analysts can separate known mixtures from isolated clicks and then resolve the actual pair on synchronized recordings.
 
 ## Could one displaced click explain the disagreement between tags?
 
@@ -217,7 +225,9 @@ The [return clock](return-clock.md) tested time until the next marked start. It 
 In the [delayed-start test](../failed/recipient-clock.md), much of
 the peak also appeared at the same time since B last started. Adding
 A's actual ending worsened forecasts on all three later dates. Test
-a change of pace where the two schedules diverge.
+a change of pace where the two schedules diverge. Splitting those
+cases where [the two clocks disagree](divergent-clock.md) was
+inconclusive on the same dates: 1.43 on development dates, 1.08 later.
 
 The [order test](join-order.md) was inconclusive. A later timing check
 found 127 of 275 cued returns before click two against about 109 expected
