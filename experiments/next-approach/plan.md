@@ -22,9 +22,16 @@ Films with their own sound, on which approaches, touches and codas are noted wit
 
 **Seen beforehand.** The totals above, the number of codas per kind of behaviour, the usual order in the 2020 paper (two whales approach, touch, then swim together or part), the thesis table of coda types against the behaviour at the same moment, and the poster's shares: 12% of codas while the distance between whales was shrinking, 47% during contact, 3% while it grew, 38% without contact. No times, and nothing on what follows a coda.
 
-**Left out.** Days on which earlier work here has already read what the whales did or called:
+Earlier work here has also read tables from these seasons. None of them can show what a whale did after a coda, so their days stay:
 
-- Mauritius, 26 March 2019 ([T-1133](../../theories/failed/long-partner.md), the order of codas in one recording) and 27 March 2019 ([T-1080](../../theories/current/adult-coda-approach.md), a diary entry on an approach with codas).
+- Mauritius: start, length and posture of 113 nursing films on 47 days of 2017 to 2019 ([Sarano and colleagues, Table S1](https://doi.org/10.26451/abc.10.02.02.2023), used in [T-544](../../theories/current/nursery-mew.md)). No codas and no approaches.
+- Mauritius, 1 April 2019: three single clicks in one film ([T-249](../../theories/failed/juvenile-voice.md)). No codas and no approaches.
+- Galápagos, 2023: the [public codas](../../SOURCES.md#s03-galapagos-codas) of that season, with dates but no time of day. No approaches.
+- Azores, 2021: clicks and depths of tagged whales ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)). No codas and no approaches are marked.
+
+**Left out.** Days of which earlier work here has read a scene with codas or an approach:
+
+- Mauritius, 26 March 2019 ([T-1133](../../theories/failed/long-partner.md), the order of codas in one recording), 27 March 2019 ([T-1080](../../theories/current/adult-coda-approach.md), a diary entry on an approach with codas) and 5 April 2019 ([T-544](../../theories/current/nursery-mew.md), a diary entry on nursing with codas, in which a third whale arrives).
 - The three open scenes of [S117A](../../SOURCES.md#s117a-azores-audit), read in [T-113](../../theories/failed/gudbk.md): Azores, 12 August 2020 and 28 July 2022, and Balearic Islands, 19 August 2022.
 
 For logs of other places or seasons, such a list is written before any times are read. **The holder takes these days out of all files before running the program.** In the table of counts the days are only numbered, so nobody can remove them later.
@@ -33,9 +40,9 @@ For logs of other places or seasons, such a list is written before any times are
 
 Time runs in whole seconds from the start of the film, rounded down.
 
-**Which of their codes count** is fixed here from the published lists, so that nobody chooses after seeing a log:
+**Which of their codes count** is fixed here from the published lists, so that nobody chooses after seeing a log. Both lists are open: [thesis](https://matheo.uliege.be/bitstream/2268.2/12623/4/L.%20Berkenbaum%20-%20Me%cc%81moire%20Ulg%202020-2021.pdf#page=27), PDF pages 27 to 31, and [2020 paper](https://www.unoceandevie.com/wp-content/uploads/2025/04/6-Studyofbehavioursandemittedcodasduringsperm.pdf#page=2), page 2.
 
-| Here | Thesis, Table 4 | 2020 paper |
+| Here | Thesis, Tables 4 and 5 | 2020 paper |
 | --- | --- | --- |
 | Approach | *Approche* | Approach |
 | Touch | the 13 codes of the class *Contact* | Haptic |
