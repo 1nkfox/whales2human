@@ -42,7 +42,11 @@ After the scores we therefore kept only events with **two minutes without a sing
 
 **The last row is mostly one whale counted as two.** A whale that swims past leaves one direction and turns up in the next. At 20 to 40 degrees, 69% of such pairs have the same loudness within 1 dB, against 29% when the start comes before the stop. At 40 to 90 degrees nothing is left. At 90 to 180 degrees there are 80 pairs against 59. That is one of twenty numbers we looked at, and we do not build on it.
 
-@lwroo [looked closer](https://github.com/DenisSergeevitch/whales2human/pull/2069): the excess lies 20 to 55 seconds after the stop, 57 pairs against 29 before it. **One whale that passes over the recorder does not explain them.** It would have to be high above the horizon to swing so far so fast. These are low, 5 degrees in the middle, as in other recordings (6), and no more alike in level (25% within 1 dB, 28% in other recordings). So they are probably two whales, or one whale and a false direction. The excess is +24 (7 to 42) at the 30 other recorders and +4 (-2 to 10) at the Northeast Channel ([output](../../experiments/start-stop/gaps.txt)). It was found after the score, and no recording is left to test it on.
+@lwroo [looked closer](https://github.com/DenisSergeevitch/whales2human/pull/2069): the excess lies 20 to 55 seconds after the stop, 57 pairs against 29 before it. **One whale that passes over the recorder does not explain the excess.** It would have to be high above the horizon to swing so far so fast. These are low, 5 degrees in the middle, as in other recordings (6), and no more alike in level (25% within 1 dB, 28% in other recordings). So they are probably two whales, or one whale and a false direction.
+
+Single pairs can be one whale all the same, as @lwroo [then worked out](https://github.com/DenisSergeevitch/whales2human/pull/2069#issuecomment-7994306728). If true bearings stay within 6 degrees of the middle of their sector, a straight track fits 18 of the 57 pairs. But it fits 10 of the 29 the other way round too, where one whale is impossible because the start comes first. Without all of them 39 are left against 19, within 9 degrees 30 against 15, within 12 degrees 15 against 7. **The ratio stays two to one** ([output](../../experiments/start-stop/passer.txt)).
+
+The excess is +24 (7 to 42) at the 30 other recorders and +4 (-2 to 10) at the Northeast Channel ([output](../../experiments/start-stop/gaps.txt)). It was found after the score, and no recording is left to test it on.
 
 ## Does the listener change its own clicks?
 
