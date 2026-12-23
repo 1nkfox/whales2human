@@ -9083,6 +9083,36 @@ Both screens leave 261 count turns. The gain is −0.01578 clicks. All 204 rhyth
 python3 -IB experiments/other_count_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release298.json"
 ```
 
+## Positive rate control
+
+[T-89 rate-model follow-up](../theories/failed/positive-control.md#rate-model-follow-up-in-449)
+· [frozen exploratory plan](positive-rate-plan.md) ·
+[episode aggregates](positive-rate-episodes.tsv). Use the same S23 CSV
+as above. Python 3.11+ standard library only.
+
+```sh
+D="$HOME/whales2human-inputs"
+F="$D/S23/spermwhale_sonar_state_series.csv"
+python3 -I experiments/positive_rate_tests.py
+python3 -I experiments/positive_rate_check.py --self-test
+python3 -I experiments/positive_rate.py "$F" --episodes > "$D/rate-main.tsv" 2> "$D/rate-main.log"
+python3 -I experiments/positive_rate_check.py "$F" --episodes > "$D/rate-check.tsv" 2> "$D/rate-check.log"
+```
+
+Expect 14 of 31 exposure episodes on six tags, O 37, E 69.713873,
+O/E 0.530741, sign-flip p 0.031250 and tag-bootstrap 95% interval
+0.436948–0.701449. Controls score four episodes on four tags, O/E
+0.663239 and p 0.437500. The required coverage was 20, so the verdict
+is **INCONCLUSIVE_FOR_COVERAGE**, not a pass. Both replays also print
+`COVERAGE_CEILING 15/31`: 16 of the 31 starts are on sw05_199a/b/c,
+which have no Baseline rows, so the 20-period gate is unreachable on
+this file. The 120-minute and prior-state sensitivities score five and
+eight episodes and have no vote. Both implementations reproduce all 37
+episode aggregates and all scores. The checker has a header and
+descriptive exclusion text; the primary TSV uses short exclusion codes
+and zeros for unavailable reference fields. Seventeen primary boundary
+assertions and independent self-tests pass.
+
 ## Type switching
 
 [Plan](type-switch-plan.md) · [analysis](type_switch.py) · [result](../theories/failed/type-switch.md).
