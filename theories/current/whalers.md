@@ -78,7 +78,7 @@ Added on 23 December, after publication and after the score. @siriusfreak found 
 
 The +0.54 without those four rests on one more ship: voyage 1488, 12 days on grounds first sighted in 1819 and 1820, 1.67 whales a day. Without it too, b is +0.24 (−0.46 to +0.89).
 
-The planned rule left out one early voyage at a time. It could not see that several of them belong to one opening. On grounds first sighted after 1823 the early days gave 0.52 whales a day (0.29 to 0.80, 9 voyages, 11 of the days from one ship). In the same calendar years ships on grounds known for 5 to 26 years struck 0.67 (0.59 to 0.75). So the later openings show no early excess, but 23 days cannot exclude one.
+The planned rule left out one early voyage at a time. It could not see that several of them belong to one opening. On grounds first sighted after 1823 the early days gave 0.52 whales a day (0.29 to 0.80, 9 voyages, 11 of the days from one ship). In the same calendar years ships on grounds known for 5 to 26 years struck 0.67 (0.59 to 0.75). These are raw rates: place, season and source are not held fixed. So the later openings show no early excess, but 23 days cannot exclude one.
 
 **The paper's own curve and models rest on it too.** With all voyages, the model of learning between units leads the one within a unit by 4.7 AIC. Without the grounds of 1822 it leads by 0.2 (10.3 and 10.5), or by 0.9 if whales are met as often as in the full data. Without those grounds the curve still gives a fall of 44% in 2.7 years, but it fits no better than a flat line (AIC 10.6 and 10.8; with all grounds −14.4 and −1.9). Without those grounds and without the 70, no time scale can be fitted, and H3, HX and H2 are all at 15.8.
 
@@ -146,7 +146,7 @@ One point per whole year of lag, 0 to 25, counted as in the authors' code (the f
 
 ## Revisions
 
-2026-12-23, after publication, from the [review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/1834). The lead now says that the fall rests on one opening. Before, only a line far down said so. New: the section [How far the fall reaches](#how-far-the-fall-reaches), what the archive's warning covers, the reading of rule 1, when the evidence on the 70 was found. Planned programs, scores and verdict are unchanged.
+2026-12-23, after publication, from the [review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/1834). The lead now says that the fall rests on one opening. Before, only a line far down said so. New: the section [How far the fall reaches](#how-far-the-fall-reaches), what the archive's warning covers, the reading of rule 1, when the evidence on the 70 was found. Planned programs, scores and verdict are unchanged. Said next to 0.52 and 0.67 that they are raw rates, after a [recount by @YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/2065).
 
 ## How this came about
 

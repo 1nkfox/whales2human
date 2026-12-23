@@ -65,7 +65,7 @@ With the three added whales the rule holds without JOCASTA's three codas: +0.038
 | 120 s | 68% | +0.056 (+0.003 to +0.109) | 5 | 5 |
 | 300 s | 20% | +0.057 (+0.007 to +0.108) | 5 | 5 |
 
-With the three added whales every one of these intervals includes 0. Depth changes little inside bouts, so these slopes are rough. The planned test counts a whale only with enough depth range. Inside bouts one of the six has it at 10 s, four at 30 s (then +0.087, −0.011 to +0.185) and five from 60 s on. State, company, the fit of the tag or noise may also differ between bouts, and the checks on speed and time below do not remove that.
+At 120 s and 300 s the six planned whales meet the planned rule (lower end above 0, mean at least 0.036, five of six above 0). They also do if only the five with enough depth range count. These limits were tried after the score, so this is no new pass. Only with the three added whales does every one of these intervals include 0. Depth changes little inside bouts, so these slopes are rough. The planned test counts a whale only with enough depth range. Inside bouts one of the six has it at 10 s, three at 20 s (then +0.116, −0.085 to +0.317), four at 30 s (then +0.087, −0.011 to +0.185) and five from 60 s on. With three whales, leaving one out leaves two, and no two weights can both stay under a third. The program then gives each of the two half the weight. With weights by depth range instead it is about −0.08 to +0.31, in line with the −0.081 to +0.313 of a recount by @YevgeniyMovsesov. State, company, the fit of the tag or noise may also differ between bouts, and the checks on speed and time below do not remove that.
 
 **All nine whales together (after the score)** give +0.065 (+0.039 to +0.092), and +0.033 (+0.013 to +0.054) at 30 m and deeper. With TWEAK and SOURSOP it is +0.064 (+0.039 to +0.090) and +0.032 (+0.015 to +0.048). This holds the three whales that gave the idea, so it is no second test.
 
@@ -133,7 +133,7 @@ For jump or slide: clicks of both classes at one steady depth, on new tags, with
 
 2026-12-23, after the [review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/1783). Added the three whales left out of the list, where the shallow end comes from, the surface echo and the weights. The lead is weaker: it said that the sound itself seems to rise with depth. The planned programs, scores and verdicts are unchanged.
 
-2026-12-23, after publication, from a note by @DenisSergeevitch in the [review](https://github.com/DenisSergeevitch/whales2human/pull/1783). The page said that inside bouts no rise shows. That held only for a limit of 10 s and was too strong. It now says undetermined and gives other limits.
+2026-12-23, after publication, from a note by @DenisSergeevitch in the [review](https://github.com/DenisSergeevitch/whales2human/pull/1783). The page said that inside bouts no rise shows. That held only for a limit of 10 s and was too strong. It now says undetermined and gives other limits. After a [recount by @YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/2065) it also says that the six planned whales meet the rule at 120 s and 300 s, and how three whales are weighted at 20 s.
 
 ## How this came about
 
