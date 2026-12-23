@@ -38909,6 +38909,7 @@ Each row of the table is one move: the kind of pairs, the encounter of A and of 
 cd experiments/air-gun-beat
 python3 replay.py                    # under a minute: every group, the four differences, the verdict
 python3 limits.py                    # a few minutes: which smaller reactions are ruled out (limits.txt)
+python3 pairs.py                     # under a minute: how many pairs of pauses stand behind the score (pairs.txt)
 python3 figure.py                    # draws beat.svg
 python3 air_gun_beat.py --self-test  # half a minute: finds made-up shots and clicks
 ```

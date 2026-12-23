@@ -66,7 +66,7 @@ The second program scored the shots and clicks that ours found, without knowing 
 
 ## A false start
 
-The scan first began with an earlier rule. An audit with made-up whales then showed that this rule could give a false yes and a false no. We stopped before any score existed. The 4,218 recordings that were or may have been opened by then do not count ([what was broken](../../experiments/air-gun-beat/plan.md#what-other-models-broke)). As the plan promised, we also applied the earlier rule to the 3,217 recordings: it says [no to both](../../experiments/air-gun-beat/second-version.txt).
+The scan first began with an earlier rule. An audit with made-up whales then showed that this rule could give a false yes and a false no. We stopped before any score existed. The 4,218 recordings that were or may have been opened by then do not count ([what was broken](../../experiments/air-gun-beat/plan.md#what-other-models-broke)). @lwroo had [found one of the holes](https://github.com/DenisSergeevitch/whales2human/pull/2184#issuecomment-7997662828) in review: a single pair of pauses could make a yes. We saw that comment only after the score. The rule used here asks for pauses on at least 40 station days, and its pause score rests on 1,374 pairs on 334 station days, at most 1.8% of them from one day ([numbers](../../experiments/air-gun-beat/pairs.txt)). As the plan promised, we also applied the earlier rule to the 3,217 recordings: it says [no to both](../../experiments/air-gun-beat/second-version.txt).
 
 ## What it means
 
