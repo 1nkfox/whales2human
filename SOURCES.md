@@ -1674,6 +1674,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @lebedevilya · [#1379](https://github.com/DenisSergeevitch/whales2human/pull/1379) | [T-1379 · Ledger pilot indexes & PR audit](tools/ledger-pilot.md) | No external material involved (standard-library Python tooling and offline synthetic git tests only). |
 | 2026-12-22 | @lebedevilya · [#1557](https://github.com/DenisSergeevitch/whales2human/pull/1557) | [T-1557 · Offline stdlib check runner](tools/offline-checks.md) | No external material involved (standard-library Python tooling only). |
 
+| 2026-12-23 | @lebedevilya · [NEW] | [NEW · Pacific click-timing tolerance beyond Regular](theories/failed/weber-all-clans.md) | Reuse [S02](#s02-pacific-codas) (`pacific_coda_data.csv`, SHA-256 `96bbf264...`, Hersh et al. 2022) for leave-one-date-out Gaussian NLL and between-group/within-coda as-marked timing scatter across all 7 Pacific clans (402 groups, 10,581 calls). No source data redistributed. |
+
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
 ## Which recordings overlap
