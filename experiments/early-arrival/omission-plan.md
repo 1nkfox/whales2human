@@ -131,3 +131,17 @@ the same 16-find continuous assignment set. Allow p on E to become exactly y.
 Also report the analogous cap if forecasts on E can only increase. These are
 ceilings on this particular deployment rule, not on a retrained regression which
 may change probabilities on O and G. Do not select a replacement model by May loss.
+
+### Independent four/five verification after 5eb3a66c2
+
+The improved floating-point upper bound 5.153095 is below the May margin 5.185511.
+Five constructed additions reduced the ratio to .499413. Verify the gap independently
+at t=1/2. Take the actual binary probabilities, renormalize exactly by set, and repeat
+with the independently fitted probabilities. Use rational arithmetic and round the
+charges UP on a 10^12 scale before a separate end-anchored window recursion. Round
+the original excess and margin DOWN per set, with signed rounding. Confirm a
+constructive attack with five fixed .15/.15 gap trains beginning .5 s before an E
+winner. Check all starts and ends against the file length. Rebuild membership on
+every affected alternative from the exact clocks. Show the minimum distance from an
+existing mark as a caution, regardless of value. Existence of an artificial attack
+does not mean any of these signals was present. No field times in the delivery.
