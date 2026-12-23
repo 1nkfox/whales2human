@@ -2,6 +2,18 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Even runs on two California tracks
+
+[T-2092 results](../theories/failed/regular-neighbour.md) · [plan and table hashes](regular-neighbour/plan.md).
+Python 3.12, bundled derived tables. Expect 638 training and 796 test windows.
+Mean date errors are .105691 for history, .107561 after an even run adjustment
+and .107280 for the rotation. The second command checks every test case.
+
+```sh
+python3 -I experiments/regular-neighbour/score.py
+python3 -I experiments/regular-neighbour/score.py --cases | python3 -I experiments/regular-neighbour/check.py
+```
+
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
