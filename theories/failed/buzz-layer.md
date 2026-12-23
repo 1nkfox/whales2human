@@ -1,137 +1,143 @@
-# T-163 · Does a feeding buzz predict movement toward that depth?
+# T-442 · Does a feeding buzz help more at similar depths?
 
-**The forecast got worse on three of four whale pairs.** A burst of
-rapid clicks can mark an attempt to catch prey. We asked whether it
-points to a depth the other whale will swim toward in the next minute.
-Adding that cue raised mean squared error from **1,323.69 to 1,328.55
-m²**. The other whale’s own history alone did best at 1,286.46 m².
+**Weighting one whale's buzz by the depth gap gave no reliable gain
+over the second whale's own history.** On held-out pairs, using both
+histories increased average error. The buzz adjustment recovered a
+small share of that loss. Similar depths can reflect a shared dive phase even
+when the whales are far apart.
 
-[Plan and decisions](../../experiments/buzz-layer-plan.md) ·
-[Reproduce both calculations](../../experiments/README.md#movement-toward-a-buzz) ·
-[Wensveen et al., S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) ·
-[@Waland2, #163](https://github.com/DenisSergeevitch/whales2human/pull/163)
+At depth gaps up to 100 m in 2019, the second whale started
+a buzz in 56 of 92 forecast minutes after a start on the other tag,
+against 33 of 154 after no start. Moving the cue to nearby minutes
+still gave about 50 matches on average. On three other dates the
+difference between the two start rates shrank from 39 to 4 percentage points.
 
-## What could we predict?
+@gulldan with OpenAI Codex · [#442](https://github.com/DenisSergeevitch/whales2human/pull/442)
+· [first plan](https://github.com/gulldan/whales2human/commit/0f6b8e32fa5aa41f86f96d223f24a08db984cfbf)
+· [decisions](../../experiments/buzz-layer/plan.md)
+· [replay and checks](../../experiments/buzz-layer/README.md).
+Exploratory follow-up to [T-95](shared-foraging.md) and [T-368](buzz-direction.md).
 
-Call the possible sender A and the other tag wearer B. At the start
-of each eligible minute predict B's change in depth in metres, positive
-down. Look back to a complete minute on A that ended **66.2–113.8 s**
-earlier. Did A start at least one feeding buzz in that minute? Use
-the average of A’s start and end depths as the reference layer.
-Require both that layer and B to be at least 100 m deep and at least
-50 m apart vertically. A shared prey patch or similar dive phases
-might explain an apparent response.
+T-368, #414 and T-442 use the same four 2019 pairs and source records.
+T-368 tested a further A start after recent buzzing (30/258 B starts
+versus 21/153). [#414](https://github.com/DenisSergeevitch/whales2human/pull/414)
+predicted a reversal in B's stroke trend (Brier saving −.000073 against
+its stronger baseline). The eligible minutes differ. Our question is
+whether weighting a buzz by the simultaneous depth gap helps predict
+B's next start.
 
-1. **H** uses B's depth, five minutes of motion and buzz history and
-   recent external sound flags. **C** adds the corresponding history
-   for A, A’s displacement and strokes during the cue minute, and
-   the difference between the layer and B’s depth.
-2. Estimate how likely A was to buzz from those same C inputs.
-   Subtract this estimate from A’s observed 0 or 1. Multiply by +1
-   for a deeper layer or −1 for a shallower one to get *u*.
-3. **F** adds 5 × *u* metres to C. A surprise buzz shifts the forecast
-   toward the layer. An explicit zero when a buzz was expected shifts
-   it away. A zero means no marked start in an assessed minute. It says nothing
-   about ordinary clicks or silence.
+## The bet
 
-Fit all three regressions on the other three experiments each time.
-Keep both roles, overnight recordings and shared minutes in one fold.
-Average squared errors within each recipient, then weight recipients
-equally per pair and pairs equally. Lower is better.
+A buzz is a rapid series of clicks associated with an attempt to catch prey.
+If whale A finds a productive layer, whale B might start a pursuit soon,
+especially at a similar depth. Both whales could also be diving in step
+or following the same prey without using the other's sound.
 
-| 2019 experiment and deployment dates | Recipient tags | Buzz / minutes | H | C | F | Saved vs C |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 · Aug 29 | 241a/b | 338/740 | 1661.66 | 1760.19 | 1762.23 | −2.04 |
-| 3 · Sep 1–2 | 244a/245a | 73/270 | 1099.12 | 1089.39 | 1103.08 | −13.68 |
-| 8 · Sep 12 | 255b/c | 197/442 | 1189.96 | 1278.31 | 1275.23 | +3.08 |
-| 9 · Sep 16 | 259a/b | 170/285 | 1195.12 | 1166.85 | 1173.67 | −6.83 |
-| **Equal pairs** | **8 wearers** | **778/1737** | **1286.46** | **1323.69** | **1328.55** | **−4.87** |
+At the first depth reading of a minute, B is at least 100 m down and had
+no marked start in the previous minute. Predict a marked B start during
+the next 60 seconds. Use A's latest full minute ending at least 30 seconds
+earlier. A must have been at least 100 m down at its start. The actual
+buffer was 32–88 seconds across the seven pairs.
 
-All four cleared the planned floor of 60 forecasts, both directions
-and ten minutes per class. We needed a 1% reduction and consistent
-gains. Overall loss or two losing pairs retires this rule. Repeating
-B’s last displacement scored 1539.76, reversing the correction 1327.27,
-and adding 5 m toward A every time 1351.45.
+First predict from B's depth, vertical motion, strokes and starts in
+the five completed minutes before the forecast. A's five minutes of
+movement **include the cue minute**. The paired model uses A's four
+preceding start flags, the time lag and the depth gap. We estimate
+both depths at the midpoint of A's minute from adjacent readings.
+Finally raise the forecast if A started a buzz in that minute and
+lower it otherwise, with a larger change for an unexpected mark. The adjustment halves at a 100 m gap.
 
-## Could a smaller adjustment work?
+## What happened
 
-For any fixed weight *k* in metres, the saving over C is
-`2k × mean((observed − C) × u) − k² × mean(u²)`. With the same weights
-as above the two means were **−0.063856** and **0.169107**. Every
-positive *k* makes error larger on this sample. Even choosing a
-separate nonnegative weight for each experiment after seeing all its
-outcomes saves at most 0.88 m² on average (0.066%). This bound applies
-only to this correction with C and the estimated buzz probabilities fixed.
+The counts are B minutes with a start / eligible minutes. Each score is
+the mean squared error of a probability (Brier score, lower is better).
+The last column is the saving against both histories. Give each pair one
+vote in the mean. Both directions and overnight records stay together.
 
-F helped 771 times, hurt 745 and tied 221. Large misses mattered.
-At B row 32882 (244a), after A row 33513 (245a), the shallower buzz
-moved the prediction from +0.74 to −3.13 m. B went **87.67 m deeper**.
-At B row 29155 (241b), A row 27815 (241a) improved −10.01 to −6.29 m,
-still the wrong direction for +82.74 m. Neither case had a B buzz
-marked in an overlapping bin. Locators are original `mtab` row names.
+| Pair and first overlapping date | A start | A zero | B alone | Both histories | With cue | Saved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 241a/b · 2019-08-29 | 78/207 | 85/274 | .165176 | .167485 | .166756 | +.000729 |
+| 244a/245a · 2019-09-02 | 12/59 | 35/153 | .126740 | .142214 | .142060 | +.000154 |
+| 255b/c · 2019-09-12 | 20/126 | 23/138 | .093725 | .106193 | .106484 | −.000292 |
+| 259a/b · 2019-09-16 | 41/68 | 20/72 | .146263 | .144173 | .141170 | +.003003 |
+| **2019** | **151/460** | **163/637** | **.132976** | **.140016** | **.139118** | **+.000898** |
+| 199a/b · 2005-07-18 | 9/51 | 37/211 | .118901 | .123125 | .123445 | −.000320 |
+| 182a/b · 2017-07-01 | 4/24 | 18/82 | .183722 | .199898 | .199754 | +.000144 |
+| 186a/b · 2017-07-05 | 5/68 | 26/148 | .122293 | .114450 | .114216 | +.000233 |
+| **Separate dates** | **18/143** | **81/441** | **.141638** | **.145824** | **.145805** | **+.000019** |
 
-## Attempts to disprove it
+For the [2019 deployments from Wensveen et al.](../../SOURCES.md#s160w-norway-2019-paired-tags),
+we trained on the other three pairs each time. Adding A's history, lag
+and depth gap raised error by .007040 on average. The cue then saved
+.000898, improving 625 forecasts and hurting 472. It beat a constant
+weight (.139567) and helped on three pairs including 241. It missed
+the .001 target. **Retire this rule.** Omitting 259 reduces the saving
+to .000197. Omitting any other pair leaves .000955 to .001295.
 
-| Check | Minutes | C | F | Saved |
-| --- | ---: | ---: | ---: | ---: |
-| B's previous displacement did not point in the forecast direction toward A | 890 | 1444.93 | 1448.07 | −3.14 |
-| Both tags in their first control stretch | 1092 | 1271.69 | 1270.94 | +0.75 |
-| No overlapping B buzz mark | 688 | 855.30 | 853.82 | +1.48 |
-| A one minute earlier, reselect and refit | 1765 | 1315.84 | 1319.00 | −3.17 |
-| A one minute later, reselect and refit | 1766 | 1342.69 | 1348.47 | −5.78 |
+After that failure, we [froze the transfer](https://github.com/gulldan/whales2human/commit/74cb5617ac876d0151721e620a18c208a93323a1)
+and trained on all four 2019 pairs. On [Isojunno's earlier records](../../SOURCES.md#s148m-norwegian-minute-records)
+the paired model raised error by .004186. The cue recovered .000019,
+helping 378 forecasts and hurting 206. Omitting one pair leaves −.000088 to
++.000189. Even choosing the depth weights **after seeing all answers**
+cannot beat B alone in either sample for this [family of updates](../../experiments/buzz-layer/README.md#how-much-could-any-depth-weight-save).
 
-Both positive subsets missed 1% and lost to H. They share data with
-the main comparison. Omitting each experiment and refitting left
-savings from −8.69 to −2.87 m². Circularly shifting the buzz residuals
-within 18 recipient and control-run combinations gave equal or larger
-savings in 1,129/1,999 draws (add-one tail .565, central 95% of shifts
-−11.38 to +3.14 m²). Shifts preserve cyclic order among eligible
-minutes but can cross dive phases. Four experiments limit uncertainty
-estimation. The minutes are correlated.
+## What did a marked start contribute?
 
-**Post hoc.** Marked minutes contributed −5.32 m² to the overall
-saving and zeros +0.45. Dropping any single test loss with fits fixed
-left −5.55 to −4.21. Adding the same correction to H raised error to
-1291.90. B moved in the layer’s direction after 415/778 marked and
-485/959 zero minutes. In **291 of those 415** and **285 of those 485**,
-B moved that way also from four to three minutes before prediction,
-entirely before A’s bin, with the layer on the same side of B at −3
-and 0 minutes. These are signs of displacement. They cannot show
-continuous motion, horizontal approach or when a turn began.
+In [post hoc checks prompted by review](../../experiments/buzz-layer/README.md#review-checks),
+minutes with a marked A start contributed +.000334 to the 2019 saving.
+Minutes with an explicit zero contributed +.000565. Without 259 the
+marked contribution was **−.000305**. Earlier these contributions
+were +.000204 and −.000185. A zero can occur during an ongoing buzz.
 
-## Which records count?
+We also let the model learn how to use A's start, depth closeness and
+their interaction directly alongside B's own history. Compared with B
+alone, this saved .000344 in 2019 and cost .000152 on earlier dates.
+The result depends on which pairs are included. Seven pairs leave
+substantial uncertainty about smaller effects.
 
-The [3S-2019-OPS team](../../SOURCES.md#s160w-norway-2019-paired-tags)
-identified animals in the field and used photo identification.
-The team assigned wearer click trains by ear and spectrogram and
-marked buzz starts from amplitude and click spacing. Use Table 1
-pairs, never behavior matching. Exclude unpaired records, same-animal
-deployments and 255d with a failed pressure sensor. See also the
-[duplicate-tag check](https://github.com/DenisSergeevitch/whales2human/pull/164).
-These are the same encounters as [#160](https://github.com/DenisSergeevitch/whales2human/pull/160),
-which forecasts buzz occurrence. They are separate from the 2005
-[depth comparison](https://github.com/DenisSergeevitch/whales2human/pull/100)
-and the 2017 [stroke test](https://github.com/DenisSergeevitch/whales2human/pull/148).
+## Why the raw split is tempting
 
-Of 17,710 rows, 8,774 belong to these eight tags. Sequentially remove
-1,796 without B control history, 25 without an eligible endpoint,
-3,059 without aligned A coverage, zero further missing inputs,
-1,893 shallow and 264 too close in depth. The 778 positive minutes
-can each contain multiple buzzes. The archive gives no click counts.
-Each tag window needs five
-previous bins through the next boundary in the source control mask,
-which includes some post-exposure time. The first bins are 6.2–111.2 s
-after the listed UTC tag-on minutes, with 60 s steps. A post hoc
-clock check found overlapping test-sonar flags for 5/5 on 241a and
-10/10 on 244a against their partners, zero with ±10 minute shifts.
-Pair 8 had four flags on 255b and none on 255c. Pair 9 had none. Flags
-may share a clock and cannot verify propagation or synchronization.
+For depth gaps up to 100 m the 2019 rates were 61% against 21%.
+Beyond 100 m they were 95/368 against 130/483. On the separate dates
+the corresponding close-depth counts were 5/27 against 23/162.
+One earlier pair (186) supplied just one close-depth cue and no B starts
+in any of its 14 close-depth minutes.
 
-This is an exploratory test on minute summaries. We cannot check
-individual pulses, echoes, exact buzz depth, distances between whales
-or whether B heard A. The [independent audit](../../experiments/buzz_layer_check.py)
-reconstructed all matches in the opposite lookup direction and
-recovered the forecasts within 1e−8 m on these same data. A decisive
-next test needs new encounters with synchronized recordings that
-verify arrival at B, movement before arrival and independent prey
-depth measurements.
+For 74 of the 246 close-depth minutes in 2019, the interpolated gap
+exceeded 100 m somewhere in A's minute. Pair 241 supplied 130 of the
+remaining 172. All six close-depth A starts without a B start in 255
+were among the 74. The midpoint comparison cannot locate the two
+animals at the instant of a click.
+
+In a **post hoc** check, we rotated A's flags among close-depth forecasts
+within the same ten minutes and direction. In 2019 we observed 56 pairs
+of starts against **50.47 expected** after shifting. Only 22 of 121
+blocks could change the count. At least 56 matches occurred in 2.27% of
+rotations. Earlier, we saw 5 against **5.38 expected** with only six
+variable blocks out of 68. Here 77.78% of rotations gave at least five
+matches. These timing controls cannot establish hearing.
+
+A miss and a hit in [2019](../../SOURCES.md#s160w-norway-2019-paired-tags)
+are one minute apart. On tag 245a rows 33870 and 33871, a start raised
+the forecast for 244a rows 33239 and 33240. At a gap of only 3.3 m the
+forecast rose from 18.0% to 24.5% and B did not start. At 26.4 m it
+rose from 18.5% to 21.9% and B started. Both passed the stricter screen
+of three preceding B minutes without a marked start.
+
+## What the tags cannot tell us
+
+We rely on the teams' assignment of clicks to tag wearers. The
+[cruise report](../../SOURCES.md#s164f-double-deployments) describes
+241a/b diving synchronously. [Teloni et al.](../../SOURCES.md#s95t-norway-deployment-clocks)
+saw 199a/b within a few hundred metres on one occasion. The
+[2017 pairs](../../SOURCES.md#s101t-paired-tag-times) could be far apart.
+Similar depth leaves horizontal distance unknown. The tables lack
+individual clicks to check competing sources, echoes and arrival times.
+A zero means no **marked start**. In 24 earlier cases the previous B
+minute still contained buzz time. Excluding those cases reverses the
+tiny saving to −.000044.
+
+On new pairs, measure the arrival at B, horizontal distance and prey
+depth. Match minutes within dives on prior movement and prey, and mark
+ongoing pursuits separately before testing the next start. These results
+leave the social coda question open.

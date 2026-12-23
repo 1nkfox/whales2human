@@ -111,4 +111,4 @@ prediction on independent dates relative to #100.
   with incidental test-sonar flags. Both are post hoc. A second
   implementation independently matched the 1,737 forecasts and
   the refit scores. The full account, including the two positive
-  subsets, is in the [failed prediction](../theories/failed/buzz-layer.md).
+  subsets, is in the [failed prediction](../theories/failed/buzz-depth-target.md).
