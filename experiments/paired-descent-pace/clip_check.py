@@ -16,18 +16,18 @@ OFFSETS = {("a15", "b19"): 1.190, ("a16", "b21"): -18.280}
 OFFSETS.update({(b, a): -dt for (a, b), dt in OFFSETS.items()})
 
 
-def read(folder):
+def read(folder, prefix="sw140"):
     names = set()
     for manifest in ("inputs.sha256", "may-audio.sha256", "sensor-shape.sha256"):
         for line in (HERE.parent / manifest).read_text(encoding="utf-8").splitlines():
-            if "sw140" in line:
+            if prefix in line:
                 digest, rel = line.split()
                 path = folder / Path(rel).name
                 s.verify(path, digest)
                 if path.suffix == ".flac":
                     names.add(path)
-    if len(names) != 21:
-        raise ValueError("Expected 21 pinned recordings")
+    if len(names) != {"sw140": 21, "sw143": 9}[prefix]:
+        raise ValueError("Incomplete clip list")
     clips, queries = {}, []
     tally = Counter()
     for path in sorted(names):
@@ -52,7 +52,7 @@ def read(folder):
         sum(len(c["onset"]) for c in clips.values()),
         sum(int(c["clip"].sum()) for c in clips.values()),
     )
-    print("worksheets", dict(tally), "source clips", len({src for src, q in queries}))
+    print(prefix, "worksheets", dict(tally), "source clips", len({src for src, q in queries}))
     return clips, queries
 
 
@@ -132,10 +132,13 @@ def withhold(clips, queries, key, known=True):
             ]
         )
     results = defaultdict(Counter)
+    gain = Counter()
+    errors = defaultdict(list)
     for (src, q), hits in zip(queries, matches):
         previous = [k for k, (s, p) in enumerate(queries) if s == src and p[5] < q[0] - 3]
         settings = {"alone": hits}
         if previous:
+            gain[src] += 0
             k = max(previous, key=lambda k: queries[k][1][0])
             gap = q[0] - queries[k][1][0]
             settings["comparable"] = hits
@@ -151,14 +154,29 @@ def withhold(clips, queries, key, known=True):
             for remove in [False, True] if known else [False]:
                 available = [h for h in found if not remove or h[0] != src]
                 counts = results[label, remove]
+                counts["issued"] += 0
                 counts["queries"] += 1
                 if len(available) == 1 and not available[0][2]:
                     name, t, _ = available[0]
                     counts["issued"] += 1
                     if known:
-                        counts["correct"] += name == src and abs(t - q[0]) <= 0.002
+                        correct = int(name == src and abs(t - q[0]) <= 0.002)
+                        counts["correct"] += correct
+                        counts["wrong file"] += int(name != src)
+                        if name == src and not correct:
+                            errors[label].append(round(float((t - q[0]) * 1000), 3))
+                        if not remove and label != "alone":
+                            gain[src] += correct if label == "context" else -correct
     for label, counts in results.items():
         print("  retrieval", "controls" if known else queries[0][0], label, dict(counts))
+    if known:
+        print("  wrong-time errors ms", dict(errors))
+        print(
+            "  correct gain by clip",
+            dict(gain),
+            "omit-one gains",
+            [sum(gain.values()) - v for v in gain.values()],
+        )
 
 
 def check_audio(folder, may):
@@ -171,3 +189,14 @@ def check_audio(folder, may):
         withhold(clips, queries, key)
         for k, side in enumerate("ab"):
             withhold(clips, sorted((side, x[k]) for x in may), key, known=False)
+
+
+def transfer(folder):
+    clips, queries = read(folder, "sw143")
+    for key in ("onset", "peak"):
+        print("23 May", key)
+        withhold(clips, queries, key)
+
+
+if __name__ == "__main__":
+    transfer(Path(sys.argv[1]))
