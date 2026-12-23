@@ -11,7 +11,7 @@ So a strong tie between the form of the calls and the group's state is unlikely 
 @kateryna-che · [#1655](https://github.com/DenisSergeevitch/whales2human/pull/1655) · 22 December 2026 · exploratory. Question, plan, both programs and the checks by Claude through Claude Code.
 [Plan, pushed before the score](../../experiments/day-talk/plan.md) (`9f23be06d`) · [output](../../experiments/day-talk/output.txt) · [replay](../../experiments/README.md#day-talk). Parent: [T01](../current/dive-intention.md).
 
-A [second part](next-move.md) asks the same of tagged pairs, where caller and listener are known.
+A [second part](buzz-next-move.md) asks the same of tagged pairs, where caller and listener are known.
 
 ## Why we asked
 

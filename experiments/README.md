@@ -39039,17 +39039,17 @@ python3 -I experiments/day-talk/recount.py "$D/codas.csv" "$D/states.csv"
 
 Expect p .6335 on 21 days and .1269 on 15. The recount deals its own chance and gives .637 and .114.
 
-## Next move
+## Buzz next move
 
-[Result](../theories/failed/next-move.md) · [Plan](next-move/plan.md) · [Expected output](next-move/output.txt) · [Hash](next-move/inputs.sha256). Second part of [Day talk](#day-talk).
+[Result](../theories/failed/buzz-next-move.md) · [Plan](buzz-next-move/plan.md) · [Expected output](buzz-next-move/output.txt) · [Hash](buzz-next-move/inputs.sha256). Second part of [Day talk](#day-talk).
 Needs one public file in `$D`, outside the repository, and `pip install numpy pandas rdata`. No manual steps. The scorer checks the hash. Seconds for the score, some minutes each for `--plan`, the checks and the recount.
 
 ```sh
 curl -fsSLo "$D/Supplementary_data.Rdata" https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata
-python3 -I experiments/next-move/next_move.py "$D/Supplementary_data.Rdata" --plan
-python3 -I experiments/next-move/next_move.py "$D/Supplementary_data.Rdata"
-python3 -B experiments/next-move/checks.py "$D/Supplementary_data.Rdata"
-python3 -I experiments/next-move/recount.py "$D/Supplementary_data.Rdata"
+python3 -I experiments/buzz-next-move/next_move.py "$D/Supplementary_data.Rdata" --plan
+python3 -I experiments/buzz-next-move/next_move.py "$D/Supplementary_data.Rdata"
+python3 -B experiments/buzz-next-move/checks.py "$D/Supplementary_data.Rdata"
+python3 -I experiments/buzz-next-move/recount.py "$D/Supplementary_data.Rdata"
 ```
 
 Expect p .2248 over all four moves. The recount deals its own chance and gives .195.

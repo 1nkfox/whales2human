@@ -6,7 +6,7 @@
 - **One lead, found after the score.** In the only pair known to have stayed close, a whale at the surface left it sooner after its companion's buzzes. That is one pair on one day, and it needs a new one.
 
 @kateryna-che · [#1655](https://github.com/DenisSergeevitch/whales2human/pull/1655) · 22 December 2026 · exploratory, all dates reused. Question, plan, programs and checks by Claude through Claude Code.
-[Plan, pushed before the score](../../experiments/next-move/plan.md) (`35218dc00`) · [output](../../experiments/next-move/output.txt) · [replay](../../experiments/README.md#next-move). Second part of [day talk](day-talk.md), where neither caller nor listener was known. Parent: [T01](../current/dive-intention.md).
+[Plan, pushed before the score](../../experiments/buzz-next-move/plan.md) (`35218dc00`) · [output](../../experiments/buzz-next-move/output.txt) · [replay](../../experiments/README.md#buzz-next-move). Second part of [day talk](day-talk.md), where neither caller nor listener was known. Parent: [T01](../current/dive-intention.md).
 
 ## The score
 
@@ -52,7 +52,7 @@ In the close pair the listener left in 27 of 359 minutes (8%) after no buzz, 10 
 - Usual clicks, which carry farther, are not in the table. They enter only through the sender's state.
 - The state of a minute comes from the authors' model, which also sees the minutes after it.
 - With .055 for leaving the surface, odds up to 1.4 stay possible there. "Not shown" is not "absent".
-- [Second program](../../experiments/next-move/recount.py), no shared code: same minutes and moves, p = .195. The same agent wrote both.
+- [Second program](../../experiments/buzz-next-move/recount.py), no shared code: same minutes and moves, p = .195. The same agent wrote both.
 
 ## What would settle it
 
