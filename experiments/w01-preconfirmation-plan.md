@@ -23,3 +23,13 @@ Index a gap by the click it would end on: `g[i]` (zero-based) is the gap ending 
 The first scorer copied T-463's whole-coda `min(all gaps) >= 15 ms` guard, although the plan specified only the first eight gaps. This is an implementation mismatch. The primary recount will follow the plan's prefix-only reading (first eight gaps), and a separate exact-T-463 sensitivity will report calls/warnings changed by the whole-coda guard, including any later short-gap tail. No rule will be selected from these results.
 
 The same-day duplicate-view screen uses future cross-tag annotations and is an analysis-time de-duplication, not information available to a whale at the warning. Report it as such and separately give the no-de-dup count sensitivity. For each prospective warning at `k >= 10`, also report all other-role coda starts in the open interval `(d, arrival(k)]` with no recipient-history, active-role or one-role filter, alongside the planned T-463-style filtered recipient counts. Count every start row and warning with >=1 start. Also report any other-role start strictly after d and within 10 s, without treating no listed start as absence. These are descriptive reclassifications of the already examined S01 dates.
+
+## Replay command clarification (2026-12-23)
+
+The primary emits the private case artifact required by the independent checker. From repository root, with the pinned S01 table staged at `$D/S01/sperm-whale-dialogues.csv`, run exactly:
+
+```sh
+python3 -I experiments/w01_preconfirmation.py "$D/S01/sperm-whale-dialogues.csv" --cases "$D/w01-preconfirmation-cases.json"
+python3 -I experiments/w01_preconfirmation_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/w01-preconfirmation-cases.json"
+```
+
