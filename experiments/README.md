@@ -42358,6 +42358,32 @@ P="$D/env/bin/python"; E=experiments/together-again
 
 Expect 19 against 14.3, p .13, `not repeated`. `after.py` and `review.py` were chosen after the score.
 
+## Hawaii within-group onset joining
+
+[T-493 / T-1090 within-group onset joining](../theories/failed/hawaii-within-group-join.md) tests whether individual sperm whales inside one Hawaiian social group (`S08`, 19 July 2017, Groups A, C and D) join each other's coda onsets within `0.05–1.00 s` (and `0.15–1.00 s`) vs `3–10 s`, and tests pre-onset vs post-onset directional lead-placebo asymmetry. Frozen plan: [hawaii-within-group-join-plan.md](hawaii-within-group-join-plan.md) (commit `452a37e26`). Manifest: [hawaii-within-group-join.sha256](hawaii-within-group-join.sha256) (pins `far-groups-codas.csv`, `far-groups-ship.csv`, and all 64 NOAA 6-channel 500 kHz leg FLACs). Pure Python 3 standard library only (`libsndfile.so.1` via `ctypes` only when regenerating per-coda IPIs from raw FLACs).
+
+```sh
+# 1. Self-tests (pure stdlib, ~0.2 s)
+python3 -I experiments/hawaii_within_group_join.py --selftest
+
+# 2. Optional: regenerate experiments/hawaii-within-group-ipis.csv from the 64 SHA-256-verified NOAA FLACs (~80 s)
+python3 -I experiments/hawaii_within_group_join.py --extract-ipi "$D/S08_FLAC" --out experiments/hawaii-within-group-ipis.csv
+
+# 3. Primary scorer (pure stdlib, ~1 s)
+python3 -I experiments/hawaii_within_group_join.py --ipi-csv experiments/hawaii-within-group-ipis.csv --shifts 2000
+
+# 4. Independent zero-shared-code verifier (add --flac-dir "$D/S08_FLAC" for direct time-domain audio spot-check)
+python3 -I experiments/hawaii_within_group_join_check.py --ipi-csv experiments/hawaii-within-group-ipis.csv --shifts 2000
+```
+
+Expected outputs:
+- `experiments/hawaii-within-group-ipis.csv` SHA-256 `409be613487d068e3df89e9aa156f5d630ae8c0ab3b3c8f34e5eeec9b285d553` (`507` codas: `350 A, 84 C, 73 D`; `233` reliable cross-hydrophone IPIs; direct time-domain spot-check max error `0.0000 ms`).
+- Primary A (`Distinct-Combined`, `0.05–1.00 s`; `31/33` near and `206/241` local are `≥1.5°`, overlapping `#1090`'s pooled side rows): `33` near, `241` local, raw `J = 1.0090 (0.815–1.249)`, corrected `J_corr = 1.0756 (0.864–1.340)`, cyclic shift `p_shift = 0.5232` (verifier `seed=99991`: `0.5072`), Within/Distant `1.0903 (0.799–1.488)`; `#1090` `0.15–1.00 s` window: `28/241`, `J_corr = 1.0200 (0.727–1.430)`; LOLO `0.8318` (dropping Leg 1, sign reversal) to `1.1078` (dropping Leg 2 upper CI `1.456`).
+- Primary B (`Distinct-IPI-Only`; `8/10` near and `29/64` local are `≥1.5°`): `10` near, `64` local, raw `J = 1.1513`, corrected `1.2274 (0.723–2.085)`, `p_shift = 0.2854`. Tight `<1.5°` IPI-separated: `2` near, `35` local, `J_corr = 0.4489 (0.111–1.817)`, `p_shift = 0.8896`.
+- Post-hoc `4.0°` split (`Distinct-Combined`, `0.05–1.00 s`): `<4.0°` `10/117`, raw `J = 0.6298`, `J_corr = 0.6714 (0.393–1.146)`; `≥4.0°` `23/124`, raw `J = 1.3667`, `J_corr = 1.4571 (1.139–1.864)` (`0.15–1.00 s`: `8/117`, `0.6003` vs `20/124`, `1.4161`).
+- Own-cycle Cox lead-placebo (`0.20–1.00 s`, `455` intervals, `375` events): `Lag O = 14, E_own = 17.38, HR = 0.741`; `Lead O = 20, E_own = 22.10, HR = 0.850`; `HR_lag / HR_lead = 0.871 (LOLO CI 0.135–5.621; uninformative)`. IPI-ordered: `5 vs 5` (`p = 1.0000`); loudness-ordered: `14 vs 8` (`p = 0.2863`).
+- Frozen verdict (corrected after review of [#1475](https://github.com/DenisSergeevitch/whales2human/pull/1475) to enforce the plan's LOLO sign-reversal clause): **`INCONCLUSIVE`**. Exact agreement between primary scorer and independent verifier.
+
 ## Surface opening and the wearer's departure
 
 [Result](../theories/current/surface-opening.md) · [Frozen plan](surface-opening-plan.md) · @aklto. Place the [S19A table](../SOURCES.md#s19a-retagged-deployment) at `$D/S01/retag.csv` (SHA-256 `17b37605…9856`, the file T-514 names `dswp-2014-2016-retagged-maor-2025.csv`) and the [S06](../SOURCES.md#s06-depth-and-posture) files of `lead-runs/motion.tsv` in `$D/S06/`. The scorer opens 13 of those 14 files, one per tag in the split (133b is listed but never opened), and checks each SHA-256 before reading; so do the other two scripts (corrected after the second review; earlier: "the 14 S06 files … Both scripts check every SHA-256"). The frozen scorer hard-codes the S19A path `S01/retag.csv`. That folder name is not the S01 source and differs from T-514's `$D/S19A/` layout, but the scorer cannot change after its run. The check and the post hoc script also accept `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`. The scorer imports `surface_chorus.py` (T-514) unchanged for anchors, outcome, baseline, fit and score, and uses the standard library only, as does the post hoc script. The check needs numpy, scipy and pandas. Tested with Python 3.14.
