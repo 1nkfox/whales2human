@@ -47,6 +47,18 @@ The gain is own-history error minus blend error. Units are metres.
 | 31 Mar 2015 · 090a/b | 38 (14) | .403248 | .339271 | 3.709394 | +.041723 | +.063977 |
 | **Equal date** | **53 (15)** | **.322412** | **.332288** | **1.534370** | **−.051270** | **−.009875** |
 
+**23 December 2026 · Comparison added after scoring.** [T-227](vertical-pace.md)
+([#227](https://github.com/DenisSergeevitch/whales2human/pull/227))
+used these same 53 openings, decision time, five-second horizon and
+target. Its quarter-A blend scored .297715 m against **.281186 m**
+for continuing B's own movement through the decision point. Here we
+ask what A adds when the trend of B ends before the opening, two
+seconds earlier. That older baseline scores **.322412 m**. On 31 March,
+the apparent .063977 m gain shrinks to .011163 m against B's trend
+at the decision (.350434 m). The surviving planning notes do not
+establish whether T-227's scores had been seen when the plan was
+written. Treat them as prior evidence and this comparison as exploratory.
+
 The earlier comparison had equal-date errors .387893 m and .439163 m.
 The difference in gains between the two timings was +.041395 m,
 below the planned +.05 m margin. Omitting each date in chronological
@@ -129,8 +141,3 @@ entry on 090b. Relaxing agreement for that case after scoring would
 give 54 forecasts and an equal-date gain of −.012673 m. This
 diagnostic keeps the source uncertainty visible outside the primary
 selection.
-
-
-## Post hoc comparison with T-227 - 2026-12-22
-
-This reuses the same 53 openings, decision time, five-second horizon and target as [T-227](vertical-pace.md). T-227's quarter-A blend scored 0.297715 m versus 0.281186 m continuing B's own trajectory. Here B's history ends two seconds before click one, giving 0.322412 m versus 0.281186 m for the same continuation baseline; the 31 March gain of 0.063977 m shrinks to 0.011163 m against 0.350434 m. The windows and feature timing differ, so these are not contradictory replications. The available notes do not establish whether this analyst had seen T-227's outcomes before choosing this comparison; treat it as seen and exploratory.
