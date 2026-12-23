@@ -49,6 +49,9 @@ under experiments. Input hashes include the namewindow decision file.
 Two peak implementations agree at depth 13 for all 173 components.
 
 ```bash
+set -eo pipefail
+tmp=$(mktemp -d)
+curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv" -o "$tmp/anchors.csv"
 python3 -IB experiments/id_nameoverlap.py ../inputs "$tmp/anchors.csv" experiments
 git diff --exit-code -- experiments/id-nameoverlap-*.csv
 ```
