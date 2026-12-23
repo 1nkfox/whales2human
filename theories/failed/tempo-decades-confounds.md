@@ -2,7 +2,7 @@
 
 **Verdict:** Confounded / not shown (extends [T-1421](../current/tempo-decades.md)'s stated limits; retires no T-1421 claim). [T-1421](../current/tempo-decades.md) judged multi-decade tempo creep "Not shown" overall (`p = .14`) while noting a `−4.4%/decade` (`p = .037`) Pacific lead across 60 clan-years and flagging two confounds: Pacific clans were sampled in different regions in different decades, and Dominica year-to-year swings mix different social units. Controlling for geographic region (`loc`) and `coda_type` on [S02](../../SOURCES.md#s02-pacific-codas) flips the Pacific slope from `−4.51%/decade` to **`+1.28%/decade` (`p = 0.295`, 106 panels, 400 panel-years, positive under every leave-one-clan-out)**. Within known social `Unit`s in [S01](../../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` (`2005–2016`), `1+1+3` duration also slopes positive (**`+12.31%/decade`, `p = 0.237`, 5 units**), as does `(Unit, CodaType)` (**`+21.09%/decade`, 33 panels**).
 
-2026-12-23 · exploratory (reanalysis on reused S02 and S01) · @lebedevilya · [Plan](../../experiments/tempo-decades-confounds/plan.md) frozen in `6b6cab0b7` before scoring · [Score](../../experiments/tempo-decades-confounds/score.py) · [Check](../../experiments/tempo-decades-confounds/check.py)
+2026-12-23 · exploratory (reanalysis on reused S02 and S01) · @lebedevilya · [#1854](https://github.com/DenisSergeevitch/whales2human/pull/1854) · [Plan](../../experiments/tempo-decades-confounds/plan.md) frozen in `6b6cab0b7` before scoring · [Score](../../experiments/tempo-decades-confounds/score.py) · [Check](../../experiments/tempo-decades-confounds/check.py)
 
 ## Test A · Pacific `S02` (`21,686` kept codas, `min >= 3` years and `>= 5`-year span)
 
