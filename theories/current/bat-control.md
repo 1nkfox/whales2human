@@ -82,6 +82,6 @@ Our first program had not converged for weak penalties and settled on too strong
 
 For the project: before a listener test on whales, plant a reaction that turns with the situation and state how many cases it needs. For the bats: the same test with the spectrum, which needs the sound.
 
-## Source
+## Sources
 
-Prat, Taub, Pratt and Yovel ([SBAT](../../SOURCES.md#sbat-egyptian-fruit-bat-calls)).
+The record: Prat, Taub, Pratt and Yovel 2017. The published result from the spectrum: Prat, Taub and Yovel 2016. Both in [SBAT](../../SOURCES.md#sbat-egyptian-fruit-bat-calls).
