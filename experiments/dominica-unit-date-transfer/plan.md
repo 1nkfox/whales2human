@@ -44,3 +44,7 @@ python -I experiments/dominica-unit-date-transfer/check.py ../private/DominicaCo
 ```
 
 The first command must emit support/failure counts, paired per-date and per-unit scores, the effect and bootstrap interval. The second must independently rebuild row eligibility and the decisive paired scores from source columns, without importing the scorer. Python 3.11 standard library only. This plan was committed before scoring; all scored rows are reused exploratory S01 data.
+
+## Clarification · 2026-12-23
+
+For each paired cell, form the prediction label set using only the two training pools: it is the intersection of `CodaType` labels with at least five eligible rows in each pool. This class-set rule includes every supported training label, whether or not that label occurs in the test cell. Fit one centroid per label in that training-defined set and let every test coda compete against the full set; do not remove a class after inspecting the test repertoire. For evaluation only, retain test rows whose true label is in that training-defined class set, then macro-average over the supported labels actually observed among those retained test rows. Report test labels absent from the training-defined set as unsupported evaluation exclusions by type and fold. This clarifies the class construction and denominator in the original paired support rule without changing eligibility, folds, feature, sample-size matching, metric, or thresholds.
