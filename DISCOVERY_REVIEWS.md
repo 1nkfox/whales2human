@@ -2920,6 +2920,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1456](https://github.com/DenisSergeevitch/whales2human/pull/1456). No discovery changed. The [six-case annotation crosswalk](theories/current/paired-descent-sources.md) agrees within the archive-wide agreement on overlapping annotations. Five case credits were already in [#66](https://github.com/DenisSergeevitch/whales2human/pull/66). The T01 physical caller assignment gains no support.*
 
+2026-12-22 · @SeiOkami · [#1714](https://github.com/DenisSergeevitch/whales2human/pull/1714) · No discovery changed. [T-429 turn continuity](theories/current/turn-continuity.md) had three informative dates against four required, and kept 66.1% of detectable same-direction plants (post hoc, equal-date).
+
 *Reviewed 2026-12-22 in [#1457](https://github.com/DenisSergeevitch/whales2human/pull/1457) by @SeiOkami. No discovery changed. [Buzz start versus carryover](theories/current/buzz-start-or-carry.md) yielded one matched comparison per reused deployment, below the requirement of ten. No listener check passed.*
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1460](https://github.com/DenisSergeevitch/whales2human/pull/1460). No discovery changed. For [Pacific form contrasts](theories/current/pacific-form-tempo.md), exact pairs imported from other clans lowered error from .337418 to .249967 against a length-only rule on 184 reused dates. The transfer lost in SI and to the same-clan forecast on common support. The catalogue labels use acoustic information, so independent evidence is still needed.*
@@ -2972,6 +2974,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1672](https://github.com/DenisSergeevitch/whales2human/pull/1672). No discovery changed. [The pause off Hawaii](theories/failed/hawaii-pause.md) asks whether the pause after another whale's coda (T-1402) exists outside the Dominica tags. In five Hawaiian encounters near callers started 70 codas within 2 s where 76.4 were expected, ratio 0.97 (0.74–1.27), as after groups 7 km or more away (0.99). A pause of 0.44 or 0.68 is excluded by the planned rule, one of 0.78 is not. Exploratory, on reused recordings. No progress check moves.*
 *Reviewed 2026-12-22 in [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408). No discovery changed. [Whales start codas together](theories/current/joining-summary.md) puts 18 pages on one: what held, what did not hold up and what is open. It has no new result.*
+
+2026-12-22 · @SeiOkami · [#1717](https://github.com/DenisSergeevitch/whales2human/pull/1717) · No discovery changed. The [paired-tag half-interval audit](theories/current/audio-ipi.md#can-doubling-explain-a-disputed-transition) had one scoring case outside the already reported date. Whole-coda doubling lost to the same-coda additive fit on that case. A per-click half-interval explanation remains open. No progress check passed.
 
 *Reviewed 2026-12-22 in [#1649](https://github.com/DenisSergeevitch/whales2human/pull/1649) by @DenisSergeevitch. No discovery changed. The [question guide](theories/current/shared-rhythm.md#when-to-revisit-a-timing-question) summarizes prior decisions. The [reservation pilot](tools/blinded-pilot.md) uses invented outcomes.*
 
@@ -3086,6 +3090,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1656](https://github.com/DenisSergeevitch/whales2human/pull/1656). No discovery changed. [Shorter rest](theories/failed/shorter-rest.md) tests a lead of T-1326 on four whales it never saw. Rests beside hunting companions were not shorter (+0.2 min, −0.5 to +0.9, p = .58). No progress check moves.*
+
+2026-12-22 · [#1732](https://github.com/DenisSergeevitch/whales2human/pull/1732) · @SeiOkami. No discovery changed. [Next-minute baseline-mask coverage](theories/failed/buzz-target-coverage.md) differed on one matched pair. Seven of the eight primary exclusions had finite depth outside the mask. The depth-only matched difference was under one percentage point.
 
 *Reviewed 2026-12-22 in [#1428](https://github.com/DenisSergeevitch/whales2human/pull/1428). No discovery changed. [Who bends first?](theories/current/who-bends-first.md) times how companions begin a joint dive. In 10 joint departures the second whale bent down a median 4.3 s after the first, in 7 after the first had gone under. This corrects a first count of 7.9 s, which included two departures with a slipped tag. A clock error of one second changes the verdict. No response is shown. No progress check moves.*
 
