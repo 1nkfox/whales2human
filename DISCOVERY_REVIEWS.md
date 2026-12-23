@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the fixed shape of the push holds against a fairer chance level, 24 of 28 rests as before.*
+*Reviewed 2026-12-23 in [#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the fixed shape of the push holds against a fairer chance level, 24 of 28 rests as before.*
 
 *Reviewed 2026-12-23 in [#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838). No discovery changed and the progress bar is unchanged. [Hunting whales roll over by the left side](theories/current/left-roll.md): planned test passed on 18 whales of one island. Movement, no call involved.*
 
