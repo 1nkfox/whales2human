@@ -126,3 +126,10 @@ So the test should end as CONFIRMED or REFUTED unless the slope lies close to K*
 ## Changes before scoring
 
 - 2026-12-23. My first draft set K* at 1000 / 1800 (30 minutes). The random-side run then showed a half-width of 0.044, so the test can bound a much slower correction. I set K* to 1.5 hours and ran `design` again. No real slope existed at either time.
+
+## Found after scoring
+
+- 2026-12-23, **after the score**. This plan says that a window is 30 s in both tables. That is true for 2019-2020 only. In `season-windows.csv` a window is 60 s: [`season.py`](../adeon/season.py) sets it so, because bearings are poorer at 8 kHz.
+  I found it when I checked the sign of `speed` against the change of `bearing` between two windows (`gap_keeping.py after`): the change is 0.885 times speed / range × 30 s in 2019-2020 and 1.715 times in 2017-2018.
+  The program follows the rules above by window number, so **the score is as planned and stands.** What changes is its description: in 2017-2018 the own and neighbour's movement cover the last 60 s and the outcome the next 120 s.
+  Under the other reading, with an outcome of 60 s in both seasons (window `w+1` only in 2017-2018): −0.0118 (−0.0534 to +0.0396) on 3,577 events, and +0.0367 (−0.0024 to +0.1561) for 2017-2018 alone. Both intervals end below K*. No rule, constant or verdict was changed.

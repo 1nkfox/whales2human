@@ -44178,3 +44178,22 @@ The second independently buckets the same input and checks the missing
 outcome bound. Expect 42 and 151 scored ticks, updated MAE 1.177494 and
 2.216121 versus shared 0.982015 and 1.873233 m. Minimum excess including
 all missing ticks is 0.117237 and 0.126001 m. No manual decisions in scoring.
+
+## Gap keeping
+
+[T-TBD result](../theories/failed/gap-keeping.md) · [plan](gap-keeping/plan.md) · [blind design run](gap-keeping/design.txt) · [output](gap-keeping/output.txt)
+· [every number](gap-keeping/results.json) · [every station-day](gap-keeping/days.csv). Does a clicking whale steer towards a far neighbour and away from a near one?
+No download: both programs read four tables of [`experiments/adeon`](adeon/) and check their SHA-256. Standard library only, tested with Python 3.14. No manual decisions.
+
+```sh
+python3 -I experiments/gap-keeping/gap_keeping.py design
+python3 -I experiments/gap-keeping/gap_keeping.py score
+python3 -I experiments/gap-keeping/gap_keeping.py after
+python3 -I experiments/gap-keeping/recount.py .
+```
+
+`design` takes half a minute. It puts each neighbour on a random side, so it shows counts and precision and no real score. Expect 3,162 events on 35 station-days and a half-width of 0.0437.
+`score` takes a minute and rewrites `results.json` and `days.csv`. Expect −0.0243 (−0.0643 to +0.0261) m/s per km against the 0.1852 that place keeping needs, decoy neighbours at −0.0046 with sd 0.0563 and p 0.6567,
+each station-day left out −0.0354 to −0.0045, a forecast gain of −0.111% and `verdict: REFUTED`.
+`after` was added after the score. The plan took every window for 30 s, and in 2017-2018 a window is 60 s. Expect −0.0118 (−0.0534 to +0.0396) with 60 s ahead in both seasons, and bearing changes of 0.885 and 1.715 times speed / range × 30 s in the two tables. It rewrites [`after.json`](gap-keeping/after.json).
+`recount.py` is a second program written from the plan. It splits the tables by hand, keeps every number as an exact integer or fraction and rebuilds every value of `results.json`, `days.csv` and `after.json`. It takes a few minutes and ends with `PASS`.

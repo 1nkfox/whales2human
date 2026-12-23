@@ -3221,3 +3221,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
+
+*Reviewed 2026-12-23 in #TBD. No discovery changed. [Gap keeping](theories/failed/gap-keeping.md) ran the next test named on the [side-by-side](discoveries/side-by-side.md) page and refuted it as planned: per km of gap a whale's approach in the next one to two minutes changed by −0.024 m/s (−0.064 to +0.026) over 3,162 events on 35 station-days, where keeping a place for 1.5 hours needs +0.185, and decoy neighbours do as well (p .66). The side-by-side page now links this result in one sentence. The README table and the progress bar are unchanged. No progress check passed.*

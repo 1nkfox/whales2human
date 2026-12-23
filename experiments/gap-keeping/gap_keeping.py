@@ -3,6 +3,7 @@
 
     python3 -I experiments/gap-keeping/gap_keeping.py design    support and precision; the neighbour's side is randomised, no real score
     python3 -I experiments/gap-keeping/gap_keeping.py score     the frozen test, writes results.json and days.csv
+    python3 -I experiments/gap-keeping/gap_keeping.py after     added after the score: one 60 s horizon in both seasons, writes after.json
 
 Standard library only. Reads four tables that are already in this repository (experiments/adeon). Every rule is in plan.md.
 """
@@ -389,5 +390,36 @@ def score():
     print("verdict:", res["verdict"])
 
 
+def after():
+    """Not in the plan. A window is 30 s in 2019-2020 and 60 s in 2017-2018, which the plan missed. Here both seasons look 60 s ahead."""
+    tracks, day, pairs = load()
+    evs = [e for e in events(tracks, day, pairs) if e[1] == "heading"] + [e for e in events(tracks, day, pairs, ahead=(1,)) if e[1] == "season"]
+    res = dict(both_seasons_60s=describe(evs), season_2017_2018_60s=describe([e for e in evs if e[1] == "season"]),
+               event_ids_sha256=hashlib.sha256("\n".join(sorted(e[0] for e in evs)).encode()).hexdigest())
+    res["window_check"] = {}
+    for table, season in TABLES:                    # bearing change between two windows against speed / range times 30 s
+        n = same = 0
+        num = den = 0.0
+        for track in tracks[table].values():
+            for w in sorted(track):
+                if w + 1 in track:
+                    change = track[w + 1][1] - track[w][1]
+                    expect = (track[w][0] / track[w][2] + track[w + 1][0] / track[w + 1][2]) / 2 * 30
+                    n += 1
+                    same += (change > 0) == (expect > 0)
+                    num += change * expect
+                    den += expect * expect
+        res["window_check"][season] = dict(window_pairs=n, same_sign=same, ratio=num / den)
+    with open(HERE / "after.json", "w") as f:
+        json.dump(res, f, indent=1, sort_keys=True)
+        f.write("\n")
+    for name in ("both_seasons_60s", "season_2017_2018_60s"):
+        v = res[name]
+        print(f"{name}: {v['slope']:+.4f} ({v['low']:+.4f} to {v['high']:+.4f}), {v['events']} events on {v['station_days']} station-days")
+    for season, v in res["window_check"].items():
+        print(f"{season}: bearing change and speed agree in sign in {v['same_sign']} of {v['window_pairs']} window pairs, change is {v['ratio']:.3f} times speed / range x 30 s")
+
+
 if __name__ == "__main__":
-    {"design": design, "score": score}[sys.argv[1] if len(sys.argv) == 2 and sys.argv[1] in ("design", "score") else sys.exit(__doc__)]()
+    modes = {"design": design, "score": score, "after": after}
+    modes[sys.argv[1] if len(sys.argv) == 2 and sys.argv[1] in modes else sys.exit(__doc__)]()
