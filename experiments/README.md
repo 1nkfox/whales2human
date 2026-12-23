@@ -44290,3 +44290,22 @@ The second independently buckets the same input and checks the missing
 outcome bound. Expect 42 and 151 scored ticks, updated MAE 1.177494 and
 2.216121 versus shared 0.982015 and 1.873233 m. Minimum excess including
 all missing ticks is 0.117237 and 0.126001 m. No manual decisions in scoring.
+
+## Shared turn
+
+[Result](../theories/current/shared-turn.md) · [Plan](shared-turn/plan.md) · [Expected output](shared-turn/output.txt).
+Needs `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/shared-turn; G="$D/GOC/gps.csv"
+"$P" $E/shared_turn.py "$G" --plan
+"$P" $E/shared_turn.py "$G" --extra
+"$P" $E/recount_turn.py "$G"
+"$P" $E/place.py "$G" --plan
+"$P" $E/place.py "$G"
+"$P" $E/attack_turn.py "$G"
+"$P" $E/current.py "$G"
+```
+
+Each takes under a minute. Expect agreement +0.699, p .0001, `they change together`, and +0.057 for the same place on another day. `attack_turn.py` was written after the score.
+
