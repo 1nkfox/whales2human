@@ -55,3 +55,10 @@ uses older training labels only and may itself select photo-visible
 animals. No claim of independent membership follows. Compare means
 over all 2010 test dates without roster swaps. Also count unit-link
 disagreements and missing links among the positive rows.
+
+## 2026-12-23 additional diagnostic
+
+The earlier-membership sensitivity gave lower 2010 loss. Apply the
+same within-unit-year roster swaps and examine every test date omission
+in both whole-year fits. Keep the forecast models fixed. No new
+confirmatory test.
