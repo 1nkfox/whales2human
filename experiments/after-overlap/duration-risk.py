@@ -141,7 +141,7 @@ class EndClock:
         return won[1]/sum(won) if sum(won) else .5
 
 
-def main(root, case_path=None):
+def main(root, case_path=None, positive_only=False):
     root = Path(root)
     raw = (root/"retag.csv").read_bytes()
     if hashlib.sha256(raw).hexdigest() != "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856":
@@ -181,9 +181,23 @@ def main(root, case_path=None):
         counts[k.date][0] += 1
         counts[k.date][1] += int(k.y == 1)
         counts[k.date][2] += int(k.cue == .5)
+    # Count each clean interval once before the held-date splits.
+    info = completion_intervals(codas)
+    zero = [c for c in codas if id(c) in info and info[id(c)][2] == 0]
+    rec_last = {}
+    own_last = {}
+    for c in codas:
+        key = (c.date, c.tag, c.rec)
+        rec_last[key] = max(c.t, rec_last.get(key, c.t))
+        own_last[key, c.voice] = max(c.t, own_last.get((key, c.voice), c.t))
+    terminal = [c for c in zero
+                if own_last[(c.date, c.tag, c.rec), c.voice] == c.t
+                and rec_last[c.date, c.tag, c.rec] < c.clicks[-1]]
+    print(f"clean={len(info)} zero_span={len(zero)} terminal={len(terminal)} "
+          f"other_zero={len(zero) - len(terminal)} positive_only={positive_only}")
+
     # LOO duration-clock offset, then fixed-offset logistic coefficient.
     def coefficient(rows, drop=None, details=False):
-        info = completion_intervals(codas)
         fitrows = []
         probs = {}
         clocks = {}
@@ -193,7 +207,8 @@ def main(root, case_path=None):
                 excluded.add(drop)
             key = frozenset(excluded)
             if key not in clocks:
-                train = [c for c in codas if c.date not in excluded]
+                train = [c for c in codas if c.date not in excluded
+                         and id(c) in info and (not positive_only or info[id(c)][2] > 0)]
                 tcases = [q for q in study.all if q.date not in excluded]
                 clocks[key] = EndClock(train, info, tcases)
             clock = clocks[key]
@@ -233,6 +248,19 @@ def main(root, case_path=None):
     for d in sorted(set(c.tag[2:5] for c in codas)):
         vals = counts[d]
         print(f"DATE {d} scored={vals[0]} nonwearer_next={vals[1]} companion_joined={vals[2]}")
+    for d, deleted in zip(dates, loo):
+        train = [c for c in codas if c.date != d and id(c) in info
+                 and (not positive_only or info[id(c)][2] > 0)]
+        support = [sum(c.focal == f for c in train) for f in (0, 1)]
+        print(f"FOLD {d} train_other={support[0]} train_wearer={support[1]} "
+              f"rho_without_date={deleted:+.6f}")
+        for cue in (.5, -.5):
+            arm = [k for k in pairs if k.date == d and k.cue == cue]
+            censored = sum(v for (dt, cls, _), v in exclusions.items()
+                           if dt == d and cls == cue)
+            expected = sum(probs[id(k)] for k in arm)
+            print(f"ARM {d} cue={cue:+.1f} n={len(arm)} censored={censored} "
+                  f"observed={sum(k.y for k in arm)} expected={expected:.6f}")
     for key, n in sorted(exclusions.items()):
         print(f"CENSORED date={key[0]} cue={key[1]:+.1f} reason={key[2]} n={n}")
     if not supported:
@@ -249,5 +277,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("input_dir")
     ap.add_argument("--cases", help="write a local case ledger outside the repository")
+    ap.add_argument("--positive-only", action="store_true",
+                    help="omit zero-exposure training rows in the post-review sensitivity")
     args = ap.parse_args()
-    main(args.input_dir, args.cases)
+    main(args.input_dir, args.cases, args.positive_only)

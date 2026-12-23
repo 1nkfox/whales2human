@@ -112,7 +112,7 @@ def make_cases(recs):
 
 def pace(v,med): return 2 if v is None or v>15 else (0 if v<=med else 1)
 
-def model(train, allcs, anchors):
+def model(train, allcs, anchors, positive_only=False):
     info={}
     byown=defaultdict(list); recmax={}
     for c in allcs:
@@ -130,6 +130,8 @@ def model(train, allcs, anchors):
     med={}; rates={}
     for cls in (0,1):
         mine=[c for c in train if c['f']==1-cls and c['clean'] and not c.get('bad')]
+        if positive_only:
+            mine = [c for c in mine if info[id(c)][2] > 0]
         vals=[info[id(c)][1] for c in mine if info[id(c)][1] is not None and info[id(c)][1]<=15]
         med[cls]=statistics.median(vals) if vals else 0
         grouped=[[],[],[]]
@@ -175,6 +177,12 @@ def prob(case,trained,allcs,anchors):
             lost=alive*-math.expm1(-total*(b-a)); won[0]+=lost*rr[0]/total;won[1]+=lost*rr[1]/total;alive-=lost
     return won[1]/sum(won) if sum(won) else .5
 
+def offset(probability):
+    # T-1806 bounds only the regression offset. Compare raw clocks above.
+    p = max(0.01, min(probability, 0.99))
+    return math.log(p) - math.log1p(-p)
+
+
 def slope(rows):
     a=b=0.0
     for _ in range(100):
@@ -189,7 +197,7 @@ def slope(rows):
         if abs(da)+abs(db)<1e-11:return b
     raise ValueError('independent logistic fit failed')
 
-def main(src, ledger):
+def main(src, ledger, positive_only=False):
     cs=read(Path(src)/'retag.csv'); disputed(cs)
     chosen=[]; seen=set()
     for c in sorted((q for q in cs if q['tag'] in VIEWS),key=lambda q:q['line']):
@@ -219,7 +227,7 @@ def main(src, ledger):
         if ex not in models:
             train=[c for c in chosen if c['date'] not in ex]
             aa=[a for a in anchors if a['xdate'] not in ex]
-            models[ex]=model(train,chosen,aa)
+            models[ex]=model(train,chosen,aa,positive_only)
         return models[ex]
     for k in good:
         pred=prob(k,held((k['date'],)),chosen,anchors)
@@ -241,10 +249,10 @@ def main(src, ledger):
                 if k['date']==d:continue
                 col='p_drop_'+d
                 if abs(float(r[col])-delpreds[sk,d])>1e-7:diffs.append((sk,col,r[col],delpreds[sk,d]))
-    full=slope([(k['yval'],k['cue'],math.log(preds[key(k)]/(1-preds[key(k)]))) for k in good])
+    full=slope([(k['yval'],k['cue'],offset(preds[key(k)])) for k in good])
     jack=[]
     for d in dates:
-        jack.append(slope([(k['yval'],k['cue'],math.log(delpreds[key(k),d]/(1-delpreds[key(k),d]))) for k in good if k['date']!=d]))
+        jack.append(slope([(k['yval'],k['cue'],offset(delpreds[key(k),d])) for k in good if k['date']!=d]))
     avg=sum(jack)/len(jack);se=math.sqrt((len(jack)-1)/len(jack)*sum((x-avg)**2 for x in jack)); t=2.178813
     print(f"independent rho_end={full:+.6f} jack95=[{full-t*se:+.6f},{full+t*se:+.6f}]")
     print(f"source rows={len(cs)} valid canonical={len(chosen)} source_pairs={len(pairs)} scored={len(good)}")
@@ -252,7 +260,14 @@ def main(src, ledger):
     if missing:print('MISSING',missing[:10])
     if extra:print('EXTRA',extra[:10])
     if diffs:print('DIFF',diffs[:10])
+    if missing or extra or diffs:
+        raise SystemExit("source and case ledger disagree")
     if not missing and not extra and not diffs:print('All source case keys, outcomes, full-sample and jackknife held-date probabilities match.')
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('input_dir');ap.add_argument('case_csv');a=ap.parse_args();main(a.input_dir,a.case_csv)
+    ap = argparse.ArgumentParser()
+    ap.add_argument('input_dir')
+    ap.add_argument('case_csv')
+    ap.add_argument('--positive-only', action='store_true')
+    a = ap.parse_args()
+    main(a.input_dir, a.case_csv, a.positive_only)
