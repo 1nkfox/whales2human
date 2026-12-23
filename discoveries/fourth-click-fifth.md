@@ -46,7 +46,7 @@ Within S28V, the oldest dates carry most of the sharp support. How many whale gr
 
 ## Another team's sheets
 
-Added 23 December 2026. The unchanged rule on the 33 Haifa sheets of [S62R](../SOURCES.md#s62r-remote-codas), with a [plan](../experiments/w04-fifth-remote-plan.md) written first. [#1058](../theories/current/fourth-remote.md) had scored the fourth click on the same 168 openings.
+Added 23 December 2026 in [#2174](https://github.com/DenisSergeevitch/whales2human/pull/2174). The unchanged rule on the 33 Haifa sheets of [S62R](../SOURCES.md#s62r-remote-codas), with a [plan](../experiments/w04-fifth-remote-plan.md) written first. [#1058](../theories/current/fourth-remote.md) had scored the fourth click on the same 168 openings.
 
 | Calls reaching seven clicks | Quick fifth | Slow fifth |
 | --- | ---: | ---: |
