@@ -1,6 +1,6 @@
 # T02 · Does a swimming cycle predict the next coda?
 
-23 December 2026 · @unomat20b with OpenAI Codex · exploratory ·
+23 December 2026 · @unomat20b with OpenAI Codex · [#2100](https://github.com/DenisSergeevitch/whales2human/pull/2100) · exploratory ·
 [Shared rhythm](../current/shared-rhythm.md) · [Plan and amendments](../../experiments/body-clocks/plan.md)
 · [Replay](../../experiments/README.md#body-clocks)
 
