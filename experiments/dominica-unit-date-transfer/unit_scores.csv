@@ -1,4 +1,4 @@
-unit,cells,n_scored,date_balanced_macro_accuracy,unit_balanced_macro_accuracy,difference
+unit,cells,n_scored,date_held,unit_held,difference
 A,8,122,1,0.996527777778,0.00347222222222
 D,9,262,1,0.997354497354,0.0026455026455
 F+U,27,718,0.978600220901,0.982800881352,-0.00420066045066

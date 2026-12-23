@@ -1,5 +1,6 @@
 {
   "input_sha256": "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
+  "metric": "date-balanced macro accuracy: type macro within cell, cells equally within date, dates equally overall",
   "eligibility": {
     "raw": 8719,
     "eligible": 3197,
@@ -20,8 +21,8 @@
   "units": 10,
   "scored_codas": 3197,
   "excluded_codas": 0,
-  "date_balanced_macro_accuracy": 0.9878247702891384,
-  "unit_balanced_macro_accuracy": 0.9883717585704713,
+  "date_held": 0.9878247702891384,
+  "unit_held": 0.9883717585704713,
   "difference": -0.0005469882813328961,
   "bootstrap_95": [
     -0.008496311796545438,

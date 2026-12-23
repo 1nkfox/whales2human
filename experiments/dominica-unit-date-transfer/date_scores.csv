@@ -1,4 +1,4 @@
-date,cells,n_scored,n_excluded,types_mean,date_balanced_macro_accuracy,unit_balanced_macro_accuracy,difference
+date,cells,n_scored,n_excluded,types_mean,date_held,unit_held,difference
 2005-01-15,1,8,0,1,1,1,0
 2005-01-23,1,97,0,3,1,1,0
 2005-01-26,1,8,0,1,1,1,0
