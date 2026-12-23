@@ -13,6 +13,7 @@ import numpy as np
 import scipy.io
 
 rng = np.random.default_rng(1)
+OFF = 30625  # s, the tag of sw14_106a came off here and floated up, T-298
 
 
 def load():
@@ -23,7 +24,7 @@ def load():
         n, g = head.index("nClicks"), head.index("ICI1")
         name = head.index("Name") if "Name" in head else None
         for x in r:
-            if x[4] == "1.0":
+            if x[4] == "1.0" and not (x[0][2:] == "106a" and float(x[1]) > OFF):
                 who = x[name] if name else next((v for v in x if re.fullmatch(r"[A-Z][A-Z ]{3,}", v)), "")
                 calls[x[0][2:].lstrip("0")].append((float(x[1]), x[3], who, int(float(x[n])), np.array([float(e or 0) for e in x[g:g + 12]])))
     double = set()

@@ -1,6 +1,6 @@
 # T-1947 · A type of call for the way down
 
-**Sperm whales off Dominica make the call 5R1, five even clicks, almost only while they dive.** Of 201 such calls by nine tagged whales 96% came on the steep way down, none on the way up and none at the surface. The commonest call, 1+1+3, is made mostly near the surface, and on the way up as well. **At one and the same depth, 60 to 250 m, whales going down make 5R1 in 55% of their calls, and whales going up in 0 of 91.** All nine whales that use both types show the same difference (exact p = .004). **That types of call go with the phase of a dive is not new,** neither here ([F04](../failed/dive-state.md), [T-539](companion-regular.md)) nor in print. New are the comparison at one depth, the count whale by whale, and the whales that do otherwise. It is exploratory: every open table with types and depth holds these same tags.
+**Sperm whales off Dominica make the call 5R1, five even clicks, almost only while they dive.** Of 196 such calls by nine tagged whales 98% came on the steep way down, none on the way up and none at the surface. The commonest call, 1+1+3, is made mostly near the surface, and on the way up as well. **At one and the same depth, 60 to 250 m, whales going down make 5R1 in 55% of their calls, and whales going up in 0 of 91.** All eight whales with enough calls of both types show the same difference (exact p = .008). **That types of call go with the phase of a dive is not new,** neither here ([F04](../failed/dive-state.md), [T-539](companion-regular.md)) nor in print. New are the comparison at one depth, the count whale by whale, and the whales that do otherwise. It is exploratory: every open table with types and depth holds these same tags.
 
 ![Depth and vertical speed at each call, 5R1 on the left and 1+1+3 on the right](../../experiments/way-down/results/calls.png)
 
@@ -12,17 +12,17 @@ If a type of call belongs to one thing that a whale does, a listener learns from
 
 ## What we counted
 
-1,321 calls of 15 tag wearers, 2014 to 2016, with type, depth, tilt and vertical speed. A call that two tags credit to their own wearer is left out on both (102). On the way down means nose more than 45 degrees down and sinking faster than 0.5 m/s.
+1,296 calls of 15 tag wearers, 2014 to 2016, with type, depth, tilt and vertical speed. A call that two tags credit to their own wearer is left out on both (102). On the way down means nose more than 45 degrees down and sinking faster than 0.5 m/s. **Corrected on 2026-12-23:** the first count held 25 calls that the table credits to FRUIT after the tag of `sw14_106a` had come off, at 30,625 s ([T-298](https://github.com/DenisSergeevitch/whales2human/pull/298)). The loose tag floated up with its nose down and went on hearing others. Five of these calls were 5R1, and they were most of the exceptions.
 
 | Type | Calls | Tags | Median depth | Tilt of the nose | On the way down | On the way up |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **5R1** | 201 | 11 | 139 m | −80° | **96%** | **0%** |
-| 1+1+3 | 773 | 19 | 15 m | −11° | 7% | 13% |
+| **5R1** | 196 | 11 | 140 m | −80° | **98%** | **0%** |
+| 1+1+3 | 764 | 18 | 14 m | −11° | 7% | 13% |
 | 5R2 | 46 | 5 | 111 m | −68° | 57% | 0% |
 | 5R3 | 35 | 3 | 143 m | −77° | 69% | 26% |
 | 8R | 26 | 11 | 66 m | −76° | 65% | 12% |
 | 9i | 25 | 8 | 65 m | −57° | 72% | 0% |
-| 10i | 54 | 8 | 4 m | −5° | 11% | 2% |
+| 10i | 53 | 8 | 4 m | −5° | 11% | 2% |
 
 **Depth alone does not make the type.** Between 60 and 250 m:
 
@@ -30,31 +30,33 @@ If a type of call belongs to one thing that a whale does, a listener learns from
 | --- | ---: | ---: | ---: |
 | Going down | 333, 18 tags | 55% | 11% |
 | Going up | 91, 7 tags | **0%** | 75% |
-| Neither | 106, 8 tags | 2% | 71% |
+| Neither | 87, 8 tags | 2% | 76% |
 
-**Whale by whale.** The share of calls made on the way down is higher for 5R1 than for 1+1+3 by 58 to 100 points in each of ATWOOD, FRUIT, JOCASTA, PINCHY, SAM, SOPH, SOURSOP, TBB and TWEAK. With the types of five-minute stretches dealt anew within each tag, p = .00005.
+**Whale by whale.** The share of calls made on the way down is higher for 5R1 than for 1+1+3 by 62 to 100 points in each of ATWOOD, JOCASTA, PINCHY, SAM, SOPH, SOURSOP, TBB and TWEAK. With the types of five-minute stretches dealt anew within each tag, p = .00005. FRUIT made 5R1 only on the way down as well (7 calls), but no 1+1+3 while the tag was on.
+
+**It takes a steep dive, and sinking alone is not enough** (`steep.py`). Whales that sink with the nose less than 45 degrees down make 5R1 in 2 of 80 calls. Steeper than 60 degrees it is 190 of 273. Most of the gentle ones are of ATWOOD, who does both: 1+1+3 in 72 of 75 calls while sinking gently, and 5R1 in 42 of 70 on the plunge, in three and in six dives. We looked at this after the count.
 
 **Not every whale does it with the same type.** On the way down FORK makes 5R2, 9i and 8R. One whale without a name makes 5R3. LAIUS makes 1+1+3 there as everywhere, on 20 calls. So even clicks go with the way down in most whales, but not in all, and the way down does not force them.
 
 **When.** In dives deeper than 300 m the first 5R1 comes 65 s after the whale leaves the top 10 m and the last one after 151 s, in the median, 8 calls in a dive. Only 24 of 149 deep dives have any. So most dives begin without it.
 
-**A second program** uses depth alone and cuts each dive at 70% of its greatest depth: 241 of 247 calls of 5R1 fall on the way down, none at the surface or at the bottom. The other six are of FRUIT and SOURSOP near 35 m.
+**A second program** uses depth alone and cuts each dive at 70% of its greatest depth: 241 of 242 calls of 5R1 fall on the way down, none at the surface or at the bottom. The other one is in a shallow dive.
 
 ## It is the fast start, and that is W02
 
-[W02](../../discoveries/dive.md) is the project's rule that a call whose first five clicks take less than 0.5 s comes from a whale that will stay down long. **5R1 always begins that fast, and 1+1+3 never does** (201 of 201 and 0 of 489 calls below 10 m, `fast_opening.py`). So the two findings are one. The fast start is the wider sign of the two, for it takes in other types as well:
+[W02](../../discoveries/dive.md) is the project's rule that a call whose first five clicks take less than 0.5 s comes from a whale that will stay down long. **5R1 always begins that fast, and 1+1+3 never does** (196 of 196 and 0 of 480 calls below 10 m, `fast_opening.py`). So the two findings are one. The fast start is the wider sign of the two, for it takes in other types as well:
 
 | Calls below 10 m | On the way down |
 | --- | ---: |
-| **Fast start, all types** | **96% of 287** |
-| Fast start without 5R1 (6i, 9i, 8R, 5R2, 10i) | 95% of 86 |
-| Slower start | 16% of 585 |
+| **Fast start, all types** | **98% of 281** |
+| Fast start without 5R1 (6i, 9i, 8R, 5R2, 10i) | 96% of 85 |
+| Slower start | 17% of 574 |
 
 Between 60 and 250 m 76% of the calls going down start fast, and 0 of 84 going up. FORK, who does not use 5R1, fits as well: FORK's fast calls all come on the way down (33 of 33), the slower ones in 6%. This also says why W02 forecast long stays, and why the caller's own descent did as well as the call: a fast call is made by a whale that is already going down. It adds nothing beyond that movement, as the page of W02 says.
 
 ## A call of those who dive together
 
-The calls of *other* whales tell the same story from the side of the listener (`company.py`). A wearer hears 5R1 from others almost only while it goes down itself: 242 of 268 times, in 25 stretches of five minutes, against 3 times above 30 m. It hears 1+1+3 above 30 m 800 times of 1,360.
+The calls of *other* whales tell the same story from the side of the listener (`company.py`). A wearer hears 5R1 from others almost only while it goes down itself: 242 of 267 times, in 25 stretches of five minutes, against 3 times above 30 m. It hears 1+1+3 above 30 m 800 times of 1,360.
 
 In 146 dives deeper than 300 m the wearer makes 5R1 in the first five minutes in 21 of the 34 in which another whale is heard, and in 3 of the 112 in which none is. In 11 of its 24 dives with 5R1 another whale makes 5R1 too. **So 5R1 looks like a call between whales that go down in company, and hardly like news for those left above.** Whales near the surface hardly ever have it in their record, so whether they would answer it cannot be tested here.
 
@@ -69,7 +71,7 @@ In 146 dives deeper than 300 m the wearer makes 5R1 in the first five minutes in
 
 - **Not that listeners understand it.** Whether a companion acts on 5R1 is another question, and earlier tests of listeners here found little.
 - **Not that it means "I dive".** It could be a call for those left above, a way to keep in touch while parting, or what a whale says when it dives in company. The posture, the breath held and the pressure change on the way down as well. But they do so for LAIUS too, who keeps to 1+1+3.
-- Neighbouring calls hang together. The 201 calls come from some two dozen dives.
+- Neighbouring calls hang together. The 196 calls come from some two dozen dives.
 
 ## Next decisive test
 
@@ -83,6 +85,7 @@ Frozen now, for any new tags of the same clan with types and depth: **at 60 to 2
 
 ## What to preserve
 
+- Leave out what a tag hears after it came off. Whether the depth ever falls again shows it.
 - Take the way of the caller, down or up, into any model of coda types. Many tests here pool 5R1 and 1+1+3, and what looks like an effect of depth may be this.
 
 ## Credit

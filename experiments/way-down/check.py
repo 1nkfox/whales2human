@@ -12,7 +12,7 @@ import pandas as pd
 import scipy.io
 
 d = pd.read_csv(sys.argv[1], usecols=[0, 1, 2, 3, 4], names=["tag", "t", "len", "k", "own"], header=0, index_col=False)
-d = d[d.own == 1]
+d = d[(d.own == 1) & ~((d.tag == "sw106a") & (d.t > 30625))]  # the tag of 106a came off there
 key = {}
 for p in sys.argv[2:4]:
     for f in os.listdir(p):
