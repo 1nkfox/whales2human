@@ -111,6 +111,10 @@ def build_report(s01_path, s19_path):
 
         a = coda_ipis(a_row)
         b = coda_ipis(b_row)
+        click_count_matches = {
+            "earlier": int(a_src["nClicks"]) == int(a_row["nClicks"]),
+            "later": int(b_src["nClicks"]) == int(b_row["nClicks"]),
+        }
         if not a or not b:
             missing = ",".join(side for side, values in (("earlier", a), ("later", b)) if not values)
             item.update(status="abstain", reason="no valid IPI: " + missing)
@@ -161,6 +165,8 @@ def build_report(s01_path, s19_path):
         sensitivity = "sensitive" if changes else ("untestable" if untestable_sides else "stable_one_deletion")
         item.update(
             status="scored",
+            posthoc_nclick_match=click_count_matches,
+            posthoc_nclick_retained=all(click_count_matches.values()),
             baseline_class=base,
             baseline_echo_like=base_echo,
             sides=sides,
@@ -199,6 +205,17 @@ def main(argv):
     else:
         gate = "PASS_ONE_DELETION"
     print("planned_two_distinct_gate=" + gate)
+    scored_rows = [x for x in report if x["status"] == "scored"]
+    retained = [x for x in scored_rows if x["posthoc_nclick_retained"]]
+    excluded = [x for x in scored_rows if not x["posthoc_nclick_retained"]]
+    classes = {label: sum(x["baseline_class"] == label for x in retained) for label in ("distinct", "same", "ambiguous")}
+    print(f"posthoc_nclick_match all_rows={len(report)} original_abstentions={len(report)-len(scored_rows)} retained={len(retained)} excluded={len(excluded)} classes={classes}")
+    for item in excluded:
+        print(f"posthoc_nclick_excluded rows={item['earlier']}/{item['later']} class={item['baseline_class']} matches={item['posthoc_nclick_match']}")
+    posthoc_transitions = sum(len(x["transitions"]) for x in retained)
+    print(f"posthoc_nclick_retained_transitions={posthoc_transitions}")
+    for item in decisive:
+        print(f"posthoc_decisive rows={item['earlier']}/{item['later']} retained={item.get('posthoc_nclick_retained')} baseline={item.get('baseline_class')} transitions={len(item.get('transitions', []))}")
 
 
 if __name__ == "__main__":

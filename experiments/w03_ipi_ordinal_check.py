@@ -100,6 +100,10 @@ def run(paths):
             continue
 
         data = [valid_ipis(x) for x in tag_rows]
+        click_count_matches = {
+            "earlier": int(source_rows[0]["nClicks"]) == int(tag_rows[0]["nClicks"]),
+            "later": int(source_rows[1]["nClicks"]) == int(tag_rows[1]["nClicks"]),
+        }
         if any(not x for x in data):
             absent = [("earlier", "later")[i] for i, x in enumerate(data) if not x]
             row.update(status="abstain", reason="no valid IPI: " + ",".join(absent))
@@ -155,6 +159,8 @@ def run(paths):
         sensitivity = "sensitive" if flips else ("untestable" if no_room else "stable_one_deletion")
         row.update(
             status="scored",
+            posthoc_nclick_match=click_count_matches,
+            posthoc_nclick_retained=all(click_count_matches.values()),
             baseline_class=center_label,
             baseline_echo_like=base_echo,
             sides=side_summary,
@@ -179,6 +185,18 @@ def run(paths):
     print("independent recount PASS")
     print(f"opportunities={len(expected)} scored={counts['scored']} abstained={counts['abstain']} sensitive={counts['sensitive']} stable={counts['stable_one_deletion']} untestable={counts['untestable']}")
     print(f"eligible_deletions={counts['eligible_deletions']} transitions={counts['transitions']}")
+    scored = [row for row in expected if row["status"] == "scored"]
+    retained = [row for row in scored if row["posthoc_nclick_retained"]]
+    excluded = [row for row in scored if not row["posthoc_nclick_retained"]]
+    classes = {name: sum(row["baseline_class"] == name for row in retained) for name in ("distinct", "same", "ambiguous")}
+    retained_transitions = sum(len(row["transitions"]) for row in retained)
+    print(f"posthoc_nclick_match all_rows={len(expected)} original_abstentions={len(expected)-len(scored)} retained={len(retained)} excluded={len(excluded)} classes={classes}")
+    for row in excluded:
+        print(f"posthoc_nclick_excluded rows={row['earlier']}/{row['later']} class={row['baseline_class']} matches={row['posthoc_nclick_match']}")
+    print(f"posthoc_nclick_retained_transitions={retained_transitions}")
+    for pair in (("1784", "1785"), ("1917", "1918")):
+        row = next(row for row in expected if (row["earlier"], row["later"]) == pair)
+        print(f"posthoc_decisive rows={pair[0]}/{pair[1]} retained={row['posthoc_nclick_retained']} baseline={row['baseline_class']} transitions={len(row['transitions'])}")
 
 
 if __name__ == "__main__":
