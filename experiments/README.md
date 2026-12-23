@@ -26141,6 +26141,8 @@ a fifth-mark distance of 19.921875 vs 0 µs.
 
 ## Stereo caller label
 
+The [late-arrival echo-veto audit](stereo-path-veto/README.md#replay-and-credit) checks the registered waveform linkage against known copies of the recorded clicks.
+
 [Page](../theories/current/stereo-caller-label.md) · [plan](stereo-caller-label-plan.md) ·
 [script](stereo_caller_label.py) · [check](stereo_caller_label_check.py) ·
 [post hoc checks](stereo_caller_label_posthoc.py).

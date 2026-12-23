@@ -74,12 +74,15 @@ def profiles(raw, filtered, floor, peaks, offsets):
     right = [filtered[p - 48:p + 49, 1] for p in peaks]
     count = len(peaks)
     signed = np.full((count, 2, count, len(offsets)), -np.inf)
+    unclipped = maximum_filter1d(np.max(np.abs(raw), axis=1), 121) < .999
+    strong = (maximum_filter1d(np.abs(filtered), 7, axis=0) > 10 * floor).all(axis=1)
+    usable_centers = unclipped & strong
     for target, center in enumerate(peaks):
         start, stop = center + min(offsets), center + max(offsets)
         left_corr = correlations(filtered[start - 48:stop + 49, 0], left)
         right_corr = correlations(filtered[start - 52:stop + 53, 1], right)
         positions = center + offsets
-        usable = np.flatnonzero([shared.has_level(raw, filtered, floor, p) for p in positions])
+        usable = np.flatnonzero(usable_centers[positions])
         for arm, sign in enumerate((1, -1)):
             right_signed = np.where(np.isnan(right_corr), -np.inf, sign * right_corr)
             right_best = maximum_filter1d(right_signed, 9, axis=1)[:, 4:-4]

@@ -78,6 +78,8 @@ to test.
   expected, p 0.21).
 - **#465 (6 key starts) and #516/#738 (S04 is mono) cannot be tested.**
 
+[Follow-up on waveform-linked late arrivals](../../experiments/stereo-path-veto/README.md) could not calibrate the waveform links on this same encounter.
+
 ## Why this question
 
 Several listener-like timing results rest on the tables' caller roles.
