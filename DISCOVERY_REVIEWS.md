@@ -2866,6 +2866,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1383](https://github.com/DenisSergeevitch/whales2human/pull/1383). No discovery changed. The [previous-coda control](theories/failed/shape-risk.md) cleared the risk threshold without the new warning from A. The reused recordings do not establish a listener response.*
 
+*Reviewed 2026-12-22 by @SeiOkami in [#1698](https://github.com/DenisSergeevitch/whales2human/pull/1698). No discovery changed. The [two-form order extension of T-1443](experiments/relative-coda-order/README.md) found zero eligible contrasts among 1,019 marked wearer starts. It gives no estimate of an order effect.*
+
 *Reviewed 2026-12-22 in [#1390](https://github.com/DenisSergeevitch/whales2human/pull/1390). No discovery changed. [Before either voice starts](theories/failed/before-both.md) found no overall gain for the common period on reused dates. A local timing forecast does not identify listeners or change the W03 arrival argument. No progress check changes.*
 
 *Reviewed 2026-12-22 in [#1349](https://github.com/DenisSergeevitch/whales2human/pull/1349). No discovery changed. [In step only when close?](theories/failed/range-and-step.md) turned shared clicks into distances for one Norwegian pair, using the makers named in [#1338](https://github.com/DenisSergeevitch/whales2human/pull/1338). How well the two dived in step did not depend on distance from 0.2 to 2.4 km over an hour. Over 30 minutes, tried after the score, it leans towards a link (p .04 to .09). This is not evidence of contact at a distance. No progress check moves.*

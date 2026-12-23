@@ -42126,6 +42126,8 @@ Up to a minute and a half each. Expect 38 joint starts, the second whale already
 
 ## T-1443
 
+The [two-form order extension](relative-coda-order/README.md) found no eligible contrasts on the reused S19A annotations. It has its own [plan](relative-coda-order/plan.md) and replay.
+
 [Does the coda type a tagged whale just heard predict its own next type?](../theories/failed/wearer-heard-type.md) · [Plan](wearer-heard-type-plan.md). Python 3.11+, standard library. Keep the [S19A retagged table](../SOURCES.md#s19a-retagged-deployment) outside the checkout. The script checks its SHA-256.
 
 ```sh
