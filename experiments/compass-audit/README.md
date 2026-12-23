@@ -2,11 +2,11 @@
 
 @sergey-nechaev with Claude Code (Opus 5.6) · 23 December 2026 · [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) · [Plan](plan.md), pushed in [`47e980ed5`](https://github.com/sergey-nechaev/whales2human/commit/47e980ed5) before any run
 
-**No further verdict changes for certain. Three depend on which sensor is wrong, and nobody knows that yet.** Three tags of April 2014 have [a wrong sign on one sensor axis](../../discoveries/compass-repair.md), found and repaired by @abarsegov. 14 programs were run again there, and one verdict changed. Here are the other published commands that read a compass: 92 programs could be tested, and **65 of them (71%) give another output**.
+**No further verdict changes for certain. Three depend on which sensor is wrong. [Tagged companions](#which-sensor-the-companions-say-the-accelerometer) point to the accelerometer, and then all three stay as they are.** Three tags of April 2014 have [a wrong sign on one sensor axis](../../discoveries/compass-repair.md), found and repaired by @abarsegov. 14 programs were run again there, and one verdict changed. Here are the other published commands that read a compass: 92 programs could be tested, and **65 of them (71%) give another output**.
 
 This checks our records. It says nothing new about whales.
 
-## Open until we know which sensor
+## Three verdicts hang on the sensor
 
 The repair works in two ways. Either the magnetometer has the wrong sign, or the accelerometer has it and the whale must be mirrored. [#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613) could not decide between them.
 
@@ -20,7 +20,40 @@ The first two forecast acceleration. Heading is only part of the history that th
 
 In the third, the value is from the corrected scorer. The planned scorer gives .29, .11 and .21, so none passes there. The same page says that the last minute stood out in seven stays that ended apart, p .002. That becomes .024 or **.44**. The main result, a median of 4.3 s between the bends, does not use the compass.
 
-We do not choose between the columns, and we do not edit these pages. Their owners are told.
+We do not edit these pages. Their owners are told.
+
+## Which sensor? The companions say the accelerometer
+
+Added on 24 December, after the audit. The idea, the first program and its result are by @ponikarovskii, [in this PR](https://github.com/DenisSergeevitch/whales2human/pull/2118#issuecomment-8004345442). Whales tagged on one day swim the same way more often than strangers do ([T-1614](../../theories/current/tagged-course.md)). The two repairs are mirror images of each other, so only the right one should keep this.
+
+Score below 100 m: +1 the same way, 0 no relation, −1 opposite ways.
+
+| Faulty tag and its companion | Minutes | Magnetometer wrong | Accelerometer wrong | Shared dives in which the accelerometer is ahead |
+| --- | ---: | ---: | ---: | ---: |
+| 106b with 106a | 112 | +0.25 | **+0.68** | 5 of 5 |
+| 114b with 114a | 176 | −0.06 | **+0.54** | 9 of 10 |
+| 119b with 119a | 329 | −0.31 | **+0.63** | 10 of 11 |
+
+After the accelerometer repair the companion scores above 98 to 100% of strangers from other dates, after the other repair above 19 to 67% ([output](../compass-repair/companions.txt)). On the six pairs of sound tags, mirroring one whale on purpose never helps. Four of them lose about 0.5 to 0.7, two little or nothing.
+
+I ran that program again with the same output and then tried to break the result [with other code](companions_check.py) ([output](companions-check.txt)):
+
+- **No single dive carries it.** Leave out any one, and the accelerometer still leads by 0.36 or more.
+- **The moment matters.** Shift one of the two records by 20 minutes or more, and at most 3% of the shifts score as high.
+- **The clocks of 106 and 114 are rough**, since these pairs share no call and only the attachment times are known. With either clock wrong by up to an hour the accelerometer still leads. With two hours it no longer does for 106b.
+- **The depth limit hardly matters**, from 20 to 400 m.
+
+**What speaks against it**
+
+- It is exploratory. The table of T-1614 was known before the test was made.
+- At the surface it is weaker, and 114b leans the other way (+0.61 against +0.73). So does 119b between 6 and 100 m, in 24 minutes.
+- The way 119b sits on the whale points to the magnetometer (#1613). With the accelerometer wrong this tag was put on back to front.
+
+**What it means for the three**
+
+- **T-921 and T-936** hang on 106b and 114b only. There the companions and the way the tags sit agree on the accelerometer. Both verdicts stay.
+- **The second score of T-1428** hangs on 119b only, where the two clues disagree. It stays "not shown" if the companion is right.
+- T-1614 cannot use this to claim its own pass (p .0008 after this repair), because its shared course chose the sensor.
 
 ## Same verdict, but a number to know
 
@@ -68,4 +101,4 @@ At least 36 pages print a number that moves. I matched numbers to outputs by pro
 
 ## Repeat it
 
-[`repaired.py`](repaired.py) runs any published program with the repaired compass and changes neither the program nor the files. See the [commands](../README.md#compass-audit).
+[`repaired.py`](repaired.py) runs any published program with the repaired compass and changes neither the program nor the files. `mag` and `acc` name the sensor to blame. `mixed` follows the way each tag sits: accelerometer for 106b and 114b, magnetometer for 119b. See the [commands](../README.md#compass-audit).
