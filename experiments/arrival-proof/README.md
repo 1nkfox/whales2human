@@ -44,7 +44,7 @@ Read the two `span` rows: interpolate the first three margins above zero and the
 
 We asked whether phase helped beyond magnitude and whether a single link could be verified without seeing a rival. Three selector channels nominated events; three others were used only to score them once the file and wiring were set. We exchanged whole two-channel packets. This differs from replacing a single observation in [#1840](https://github.com/DenisSergeevitch/whales2human/pull/1840). A 1 ms cut was recentered within ±1.6 ms per spare channel. We averaged the two far similarities, never choosing the better far channel. The wave score scans circular shifts and either polarity. Magnitude discards phase. Reversal conjugates the far spectrum. The two flanks repeat the wave method 12 ms earlier or later; they need not be silent.
 
-From 8,830 development links we formed 2,076 disjoint pairs. On transfer, 955 links gave 167 pairs and 621 unmatched links. Only 15 of 30 minutes contributed: five field groups had no pairs, five had one each and only **five** had at least three. We required **eight** such groups. Both tests and the centering addendum therefore read **LOW**, not a pass or a powered rejection. The busiest group supplied 99 of 167 pairs. Central cuts: one near-clipped development cut, none on transfer, no zero norms.
+From 8,830 development links we formed 2,076 disjoint pairs. On transfer, 955 links gave 167 pairs and 621 unmatched links. Only 15 of 30 minutes contributed: five field groups had no pairs, five had one each and only **five** had at least three. We required **eight** such groups. Both tests and the centering addendum therefore read **LOW**, not a pass or a powered rejection. The busiest group supplied 99 of 167 pairs. Among paired endpoints, one central spare cut was near-clipped in development and **0 of 1,002** on transfer. No zero norms. See the [post-review recount](#why-167-pairs-and-not-169) for the two flags outside the pairs.
 
 [Full results and misses](audit.txt). Raw wins are pooled; percentages weight groups equally, then supported files, then pairs. A pair contributes two listed and two crossed individual links. Each method uses a separate strict cutoff fitted under a 10% weighted crossed acceptance cap in development.
 
@@ -59,6 +59,22 @@ From 8,830 development links we formed 2,076 disjoint pairs. On transfer, 955 li
 Wave beat magnitude alone in six pairs and lost to it alone in twelve. Its forced rate ranged from 65.15% to 76.26% when dropping one group, always below magnitude on the remaining mean. Earlier windows won all five singletons. As a post-hoc check, averaging only the five groups with ≥3 pairs gives 77.26% wave, 81.34% magnitude and 56.57% earlier (average the corresponding `group` rows). That reversal illustrates why the planned support rule matters. Group 1705-97 had 27 pairs but just 36.11% wave. In 1705-196 rank 1, ticks 1816320 and 1914953, wave chose the crossed pairing and accepted only AB. Even a hindsight common threshold under the test cap accepted just 18.41% of listed wave links, short of the 50% target.
 
 [Centering](center.txt) excluded eight transfer pairs in files with fewer than four. Subtracting separate file means from the two views, estimated without either event, adds only row and column terms to the unrounded matrix. All four versions had 135 forced wins, 24 losses and no ties on these 159 pairs. Yet the fraction with both listed scores strictly above both crossed scores fell from 44.81% to 20.25% by the planned weighting (19 gains and 30 losses pooled). This is ordering within a pair, not a common threshold. With frozen cutoffs the centered score accepted 12 listed and 12 crossed cells; no pair passed both listed and neither crossed. File centering is offline, not past-only.
+
+## Why 167 pairs and not 169?
+
+[@YevgeniyMovsesov’s independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2085#pullrequestreview-6482200600) (Claude Code) used the same 30 transfer files and recovered all nine worked-example cells, but counted 169 pairs. **Moving the selector peak search one tick earlier (10 µs) reproduces all five reported win counts and the discrepancies in all five files.** This is a way to reproduce the difference, not a claim about the reviewer’s code.
+
+Post-review diagnostic: keep each energy peak `t` fixed. In [the selector refinement](../wave-twin/twin.py), replace the search slice and its origin together: use `[t−10+d,t+10+d)` and add `t−10+d` to the local argmax. Require the whole slice, then apply the original tick margins. Repeat on q, r and f, rebuild the graph and pairs and tally the raw forced wins in [audit.py](audit.py) on `transfers()` only. Do not shift the spare-channel rule, refit thresholds or include the development panel. [Exact replay conventions](plan.md#replay-notes-after-review).
+
+| Offset d | Edges | Links | Pairs | Wave | Magnitude | Reversed | Earlier | Later |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 (original) | 967 | 955 | 167 | 135 | 141 | 100 | 97 | 96 |
+| −1 | 965 | 953 | 169 | 137 | 142 | 103 | 100 | 96 |
+| +1 | 965 | 951 | 164 | 132 | 137 | 98 | 94 | 95 |
+
+Comparing `0 → −1`, the edge counts change in 1705-392 rank 1 (149 → 148), 1706-140 rank 1 (29 → 28) and 1706-79 ranks 1 and 2 (43 → 44 and 57 → 56). Both extra pairs come from 1705-392: 51 → 52 and 48 → 49. Rank 2 keeps 124 links but not the same keys: `(x,y,z) = (1176255,1176192,1174392)` drops out and `(5222380,5222388,5222625)` enters. In the greedy scan, q tick 5293533 now pairs with 5222380 instead of 5337679. Three old pairs disappear and four new ones form. Wave trails magnitude in all three pooled comparisons. These checks do not replace the planned weighted analysis.
+
+**Near-clipping depends on which cuts we count.** On the original graph, checking all three spares for every link gives **2/2,865** flagged cuts. Both are on U, in minutes with no pairs. In 1706-140 rank 1, q tick 4512501 gives channel 5, recentered tick 4512626, maximum absolute PCM 32767. In 1706-271 rank 1, q tick 4592431 gives channel 2, tick 4592538, maximum 32765. To repeat, use all `links` before `pair` instead of only paired endpoints for this count. Both counts use all 500 raw frames per central cut. Neither flagged link entered a scored pair.
 
 ## Scope and sources
 

@@ -28,3 +28,22 @@ Weight supported groups equally, supported files equally in a group, pairs equal
 2. **Individual verification.** Each diagonal cell is a proposed match and each off-diagonal cell a wrong one relative to timing. Each gets half its pair's mass within class. For each method use only training negatives to choose the largest accepted set under a 10% weighted cap: descend by score, exclude the first tied score block whose inclusion would exceed the cap and all below. Accept strictly above that threshold. No test recalibration. Require wave to accept ≥50% of intact and ≤10% of crossed cells on the test mean and in every score omission. Else the verifier fails regardless of forced accuracy. Also report the fraction where **both** intact cells pass and **neither** crossed cell passes. Give the post-hoc best single-threshold correct acceptance on test under the same weighted cap as a diagnostic only. Do not confuse detecting an artificial exchange with verifying an animal's identity.
 
 Repeat with `python -I audit.py DATA` and `python -I audit.py DATA --check` in this folder. Save the thresholds before scoring transfer and keep the result even if a prediction fails. Check the graph, dyads, score matrices, decisions and aggregate calculations independently. Keep this local until submission is separately authorized.
+
+---
+
+## Replay notes after review
+
+23 Dec 2026 · Clarification following [@YevgeniyMovsesov’s independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2085#pullrequestreview-6482200600) with Claude Code. The [original plan](https://github.com/ERuban/whales2human/blob/c4109c8149c90a74b76c11ec2863a7c140609034/experiments/arrival-proof/plan.md) is preserved verbatim above the divider. These notes describe the existing implementation, not a new rule or a change to any score.
+
+**From samples to edges.** All indices start at zero. Filter each whole PCM16 channel once with `scipy.signal.sosfilt` (float64 SOS, zero initial state), then take `[::5]`. For the squared filtered ticks, pad **10 left, 9 right** and sum each 20-tick sliding window. This aligns index `t` with `[t−10,t+10)`, as in `np.convolve(x*x, np.ones(20), 'same')`. Run `find_peaks` on that energy vector with the height and distance above. For each energy peak `10 ≤ t ≤ N−10`, use `t−10 + argmax(abs(x[t−10:t+10]))` on the filtered signal; the first maximum wins. Apply the 4,000-tick margins **after** refinement. Use these refined q, r and f ticks throughout, not the energy-peak indices.
+
+For each q tick `x`, count a candidate if `abs(y−x) ≤ 80` for an r tick `y` (unique here), even if no f qualifies. Include **every** f tick `z` satisfying both tests below, without fitting an offset. For the strings in [selection.tsv](selection.tsv), `R = int(Decimal(ratio) * 100)` is signed and exact, and `L = int(Decimal(delay_full_ms) * 100)` drops only a fractional tick of the positive bound.
+
+```text
+abs(z − x) ≤ L
+abs(100*(z − x) − R*(y − x)) ≤ 20000
+```
+
+Count degrees of x and z on **all** these triples. Keep a triple iff both counts are one, in one pass. Scan the surviving links in increasing x within this minute. For each unused A, take the first unused later B with q gap in `[10000,300000]`, difference in signed `(z−x)` delays at most 20 ticks in absolute value and both level tests satisfied. Use the unrounded sum of bins `[3:20]` of the squared absolute real FFT on each selector cut, not a spare-channel peak. On each of q and f, require positive powers and `abs(10*log10(P_B/P_A)) ≤ 1`; the second calculation compares the larger to `10**0.1` times the smaller. Consume both links, never a failed candidate. See [peaks and links](../wave-twin/twin.py), [second join](../wave-twin/verify.py) and [nominate, pair and measure](audit.py).
+
+**What counts as near-clipping.** The denominator is the central spare cuts of the **paired endpoints only**. For each endpoint take nominal ticks `(x,z,z)` on `(U,V,W)` respectively. Independently choose the first maximum of the absolute filtered signal from `nominal−160` through `nominal+160` inclusive. At that recentered tick `j`, check all 500 **original, unfiltered** frames `[5*j−250,5*j+250)` of that channel. Widen the signed PCM16 values before taking absolute values. Count a cut once if any value reaches 32760 in magnitude. No fifth-frame subsampling here. No flanks, selector cuts or unmatched links enter this column. A flag does not remove a pair. A minute with no pairs contributes zero cuts, not evidence of clean audio.
