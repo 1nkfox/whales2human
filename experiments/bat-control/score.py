@@ -1,7 +1,7 @@
 """Does the rhythm of a bat's call tell whether the addressee leaves, and does that depend on the situation? See plan.md.
 
   score.py INPUTS --score      the planned score, held-out days, once
-  score.py INPUTS --planted    made-up reactions of a known size: how many cases does each model need? (a minute on eight cores)
+  score.py INPUTS --planted    made-up reactions of a known size: how many cases does each model need? (several minutes on eight cores)
 INPUTS is a folder outside the repository with Annotations.csv and FileInfo.csv of Prat et al. 2017 (CC0). No sound is used.
 """
 import csv, hashlib, os, sys
@@ -161,28 +161,34 @@ def one_try(job):
     y = (rng.random(len(z)) < 1 / (1 + np.exp(-(D.odds + beta * z * (1 if kind == "same" else D.sign))))).astype(int)
     a, b = (rng.choice(np.flatnonzero(m), min(n, m.sum()), False) for m in (~D.held, D.held))
     if y[a].sum() < 2:
-        return 0, 0
+        return 0, 0, 0
     train, L = np.isin(np.arange(len(y)), a), {}
     for model in "ABC":
         M = D.design(model, ALL, train)
         L[model] = loss(fit(M[a], y[a], 10), M[b], y[b])
-    return [flips(L["A"] - L[m], D.day[b], 499, seed)[0] <= 0.05 for m in "BC"]
+    return [flips(L[p] - L[q], D.day[b], 499, seed)[0] <= 0.05 for p, q in ("AB", "AC", "BC")]
 
 
-def planted(folder, tries=100):
-    print("A planted reaction to the rate of the call: odds of leaving x1.65 for one standard deviation. Found over what was known before the call by")
+PLANTED = [(kind, beta, n) for kind, beta, sizes in (("same", 0.5, (100, 300, 1000, 3000, 9000)), ("mixed", 0.5, (100, 300, 1000, 3000, 9000)), ("mixed", 0.3, (9000,)),
+                                                     ("mixed", 0.0, (100, 1000, 3000, 9000))) for n in sizes]
+
+
+def planted(folder, part=None):
+    """part: every second line from this one on, so that two runs can share the work"""
+    print("A planted reaction to the rate of the call, odds of leaving x1.65 (or as said) for one standard deviation. Share of tries in which it is found, with 95% error")
     with ProcessPoolExecutor(8) as pool:
-        for kind, beta, sizes in (("same", 0.5, (100, 300, 1000, 3000, 9000)), ("mixed", 0.5, (100, 300, 1000, 3000, 9000)), ("mixed", 0.3, (9000,)), ("mixed", 0.0, (3000, 9000))):
-            for n in sizes:
-                r = np.mean(list(pool.map(one_try, [(folder, kind, beta, n, s) for s in range(tries)], chunksize=4)), 0)
-                what = {"same": "alike in all situations", "mixed": "opposite in half of them"}[kind] if beta else "no reaction"
-                print(f"  {what}, odds x{np.exp(beta):.2f}, {n:5d} cases: the average model {r[0]:4.0%}, the model with situations {r[1]:4.0%}", flush=True)
+        for kind, beta, n in PLANTED if part is None else PLANTED[part::2]:
+            tries = 200 if n == 9000 else 500
+            r = np.mean(list(pool.map(one_try, [(folder, kind, beta, n, s) for s in range(tries)], chunksize=4)), 0)
+            what = {"same": "alike in all situations", "mixed": "opposite in half of them"}[kind] if beta else "no reaction"
+            say = lambda q: f"{q:4.0%} ±{1.96 * np.sqrt(max(q * (1 - q), 0.002) / tries):.0%}"
+            print(f"  {what}, odds x{np.exp(beta):.2f}, {n:5d} cases, {tries} tries: average model over base {say(r[0])} | model with situations over base {say(r[1])} | over the average model {say(r[2])}", flush=True)
 
 
 def main():
     folder = sys.argv[1]
     if "--planted" in sys.argv:
-        return planted(folder)
+        return planted(folder, int(sys.argv[-1]) if sys.argv[-1] in ("0", "1") else None)
     assert "--score" in sys.argv
     d = Data(folder)
     for name, m in (("open", ~d.held), ("held out", d.held)):

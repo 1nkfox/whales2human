@@ -1,8 +1,10 @@
-# T-1936 · If a reaction depends on the situation, how many calls does it take to see it?
+# T-1936 · If a reaction depends on the situation, how much harder is it to see?
 
 @AndreyBobrov with Claude Code (Claude Opus 5.6) · [#1936](https://github.com/DenisSergeevitch/whales2human/pull/1936) · 23 December 2026 · control on another species, no whale result · [Plan, not public before the score](../../experiments/bat-control/plan.md) · [Replay](../../experiments/bat-control/README.md)
 
-**About a hundred calls show nothing, even when the reaction is real.** We planted reactions of a known size among 19,274 calls of captive fruit bats, where the addressee is seen. A reaction that is alike everywhere was found in 77% of tries with 3,000 calls and in 1% with 100. **If half of the situations turn it the other way, a model of the average finds it in 13% with 3,000 calls and 55% with 9,000.** A model that knows the situation finds it in 38% and 98%.
+**A hundred calls show nothing, even when the reaction is real.** We planted reactions of a known size among 19,274 calls of captive fruit bats, where the addressee is seen. With 100 calls they were found in 4% of tries, no more than by chance. With 3,000 calls a reaction that is alike everywhere was found in 77%. **If half of the situations turn it the other way, a model of the average finds it in 13% with 3,000 calls and 55% with 9,000.** That it *depends on the situation* is seen in 41% and 93%.
+
+**Take the warning, not the numbers.** They hold for this planted effect and this rare outcome. They do not say that whales need 9,000 calls.
 
 **The bats' own calls showed no such reaction to rhythm.** Whether the addressee then left could not be told from the rhythm of the call, on average or by situation, beyond what was known before the call. A reaction as strong as the planted one is unlikely here. A weaker one is not excluded.
 
@@ -39,22 +41,25 @@ We had predicted that the second line would show something. It does not. With on
 
 The real cases stay, and the departures are drawn anew: as likely as the situation makes them, plus a reaction to the rate of the call. One standard deviation of rate multiplies or divides the odds of leaving by 1.65.
 
-| Calls to train and as many to test | Alike everywhere: average model | Opposite in half of the situations: average model | Opposite: model with situations |
-| ---: | ---: | ---: | ---: |
-| 100 | 1% | 8% | 4% |
-| 1,000 | 36% | 2% | 10% |
-| 3,000 | 77% | 13% | 38% |
-| 9,000 | 100% | 55% | 98% |
+| Calls to train and as many to test | Alike everywhere: average model | Opposite in half of the situations: average model | Opposite: model with situations | Opposite: situations over the average model |
+| ---: | ---: | ---: | ---: | ---: |
+| Compared with | known before the call | known before the call | known before the call | **average model** |
+| 100 | 4% | 4% | 4% | 4% |
+| 1,000 | 28% | 4% | 9% | 15% |
+| 3,000 | 77% | 13% | 38% | 41% |
+| 9,000 | 100% | 55% | 98% | **93%** |
 
-With no reaction planted, neither model finds one in 100 tries. A weaker reaction, odds times 1.35 and opposite in half of the situations, is found in 27% even with 9,000 calls. In the recount one of 1.28 that is alike everywhere is found in 50%, and its opposite kind in 3%. What counts is the number of departures: 9,000 calls hold about 630.
+The last column asks the same as the second line of the result above: does the reaction depend on the situation? 500 tries each, 200 with 9,000 calls, error 1 to 7 points. With no reaction planted 0 to 3% are found. A weaker reaction, odds times 1.35 and opposite in half of the situations, is seen to depend on them in 18% even with 9,000 calls.
 
-**So a hidden, situation-bound reaction costs about three times as many calls as a common one.**
+*Changed on 23 December after [a full recount by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/1936#issuecomment-7982408766), who got every number of the first version exactly: the last column was missing, and with 100 tries chance alone had put 8% above 2%.* In the recount one of 1.28 that is alike everywhere is found in 50%, and its opposite kind in 3%. What counts is the number of departures: 9,000 calls hold about 630.
+
+**So here a situation-bound reaction costs about three times as many calls as a common one.**
 
 ## What it means for the whales
 
 - **"Not shown" on a hundred codas says very little.** It would say little about animals that do answer each other.
 - **Averages can hide opposite reactions.** If the situation is known, let the cue act by situation. But expect to need more cases, not fewer.
-- **Do not copy the numbers.** Leaving is rare here. Whale outcomes such as depth or time carry more per case, and other tests would need fewer.
+- **Do not copy the numbers.** Leaving is rare here, and two males supply most of it. Whale outcomes such as depth or time carry more per case, and other tests may need fewer.
 
 ## A trap we fell into
 
@@ -62,6 +67,9 @@ Our first program had not converged for weak penalties and settled on too strong
 
 ## Limits
 
+- **Nobody can check the order of our work.** The first public commit holds the plan and the results together. The sizes of 9,000, the weaker reactions, the controls without a reaction and the number of tries were added after the plan and after the score.
+- **The planted reaction flatters the model with situations.** It is told the right situation for every call, and the reaction has just the shape the model can fit. The rate of a call was put on one scale over all days, held-out ones too. That touches the planted tries, not the real score.
+- **Some situations hold almost no departures.** On the open days there is none in grooming and in mating protest.
 - **Two males make 70% of the departures**, 1,006 of 1,447. Without them nothing appears either.
 - **A small effect is not excluded, and there is a hint of one.** Over other random splits of the days rhythm gains a little on average, and over all 250 days together it beats 59 of 59 shuffles. It is tiny, was seen afterwards, and points the way a call cut short by the departure would.
 - **Days are not strangers to each other.** 84 of the 125 held-out days touch an open one. Without the shared nights the result is the same. Splitting by calendar instead gives a striking false hit (p .0001), because departures become rarer over the year.
@@ -69,7 +77,6 @@ Our first program had not converged for weak penalties and settled on too strong
 - Rhythm is not the whole call. For these bats the spectrum carries more, by the authors' result.
 - The action after is noted at the end of the whole interaction. A long call may be long because nobody left. The check with the first two sounds is meant for that.
 - The same bats are in both halves. The authors put the labels at about 98% right for the animals and 96% for the situation.
-- The planted reaction follows one sign in a straight line, and the model is told the right situations.
 
 ## Next step
 

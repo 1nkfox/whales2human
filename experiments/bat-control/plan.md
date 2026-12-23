@@ -4,6 +4,8 @@
 
 **Not public before the score.** The note was kept on our own computer and is copied as written, with file names as they were. The program is now [score.py](score.py).
 
+**Not in the plan:** 9,000 calls, weaker reactions, controls without a reaction, and 500 or 200 tries in place of 200. They were added after the score.
+
 2026-12-23T05:46:54Z
 ## A control on animals whose listener is seen: does the rhythm of a call tell what the addressee does next, and only in some situations? Rule written before any call was set against an outcome
 
