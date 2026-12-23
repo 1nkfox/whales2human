@@ -5,11 +5,11 @@
   python3 audit.py table WORK                        sort the runs, write WORK/commands.csv and compare it with the one here
   python3 audit.py read WORK [part of a name] [cut]  for commands that differ: numbers that change sign or cross .01, .05 or .1, and words
 
-Start it in the root of a checkout. WHOLE holds the inputs under the names that the commands use, CUT is the copy that cut.py makes
-of it, WORK is a new folder outside the checkout. The numbers in commands.csv are those of main at 9973cf3e2. On macOS the programs
-have no network, write only to their own folder and cannot read keys. On other systems nothing stops them: use a container. About
-four hours of processor time for everything, and 2 GB of disk for the copies of the repository in WORK. The rules for commands and
-blocks are those of the audit of sensor faults (#2032).
+Start it in the root of a checkout. WHOLE holds the inputs under the names that the commands use, CUT is the copy that cut.py makes of
+it, WORK is a new folder outside the checkout. The numbers in commands.csv are those of main at 9973cf3e2. On macOS the programs have
+no network, write only to their own folder and cannot read keys. On other systems nothing stops them: use a container. About six hours
+of run time for everything, spread over half of the cores, and 2 GB of disk for the copies of the repository in WORK. The rules for
+commands and blocks are those of the audit of sensor faults (#2032).
 """
 import csv
 import json
