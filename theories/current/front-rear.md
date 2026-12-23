@@ -2,6 +2,8 @@
 
 **Undetermined.** Among hunting whales that swim one ahead of the other, the rear one did not clearly repeat the front one's last move up or down: **+0.08 (−0.12 to +0.50), p = .37**, where 0 means no difference between the two and +0.44 a rear whale that copies half. Copying of about 0.6 or more is outside the interval. Half is just inside, so by the rule fixed beforehand this is no verdict.
 
+**Added the same day:** with a third season from @abarsegov ([#2325](https://github.com/DenisSergeevitch/whales2human/pull/2325)) the same program gives **+0.06 (−0.12 to +0.37)** and excludes copying of half. [Details](#addendum-a-third-season).
+
 @Anarh2404 with Claude Code (Claude Opus 5.6) · [#2295](https://github.com/DenisSergeevitch/whales2human/pull/2295) · 23 December 2026 · [plan, public before the score](https://github.com/Anarh2404/whales2human/blob/4785e2ee10384c9b53942c02373918244abe63c7/experiments/front-rear/plan.md) · [output](../../experiments/front-rear/score.txt) · [replay](../../experiments/README.md#front-and-rear). Exploratory: every recording was scored before for other questions.
 
 ## Why ask it this way
@@ -34,7 +36,20 @@ All chosen after the score, none decides anything ([output](../../experiments/fr
 - **Sideways movement** instead of depth: −0.01 (−0.25 to +0.41).
 - **Whales beside each other** gave −0.11 (−0.31 to −0.02), p = .02. There "ahead" means little. It is one of 13 extra looks, and we read nothing into it.
 - **Counterexamples.** On 11 September 2018 the rear whale was already going down at 1.2 m/s while the front one was rising, and the front one went down next. On 10 September 2018 the largest case for following came from two whales that were both going down. The front one turned up and the rear one went on down, which is its own habit as much as a copy.
-- **A second program**, standard library only and written from the plan, gives the same counts and +0.075978. The same agent wrote both.
+- **A second program**, standard library only and written from the plan, gives the same counts and +0.075978. The same agent wrote both. @siriusfreak then [rebuilt the score with separate code](https://github.com/DenisSergeevitch/whales2human/pull/2295) from the same tables and got the same index, p and interval.
+
+## Addendum: a third season
+
+After this score @abarsegov published the missing bearings of 2018-2019, froze [a plan](https://github.com/abarsegov/whales2human/blob/fa5857996ca074e37473f869ae26150bd7099283/experiments/leaders/plan.md) and ran our program unchanged ([output](https://github.com/abarsegov/whales2human/blob/fa5857996ca074e37473f869ae26150bd7099283/experiments/leaders/third.txt), [#2325](https://github.com/DenisSergeevitch/whales2human/pull/2325)).
+
+| | Index (95%) | Pair-minutes | Station-days |
+| --- | ---: | ---: | ---: |
+| 2018-2019 alone | −0.07 (−0.59 to +0.61) | 41 | 7 |
+| **Three seasons** | **+0.06 (−0.12 to +0.37)** | 296 | 20 |
+
+By our rule the three seasons read *not shown, copying of half is excluded*: half would give +0.45. Copying of about 0.4 or less stays possible. We reran the published tables and got the same output. No recording is in both sets. We did not rebuild the new tables from the audio.
+
+This does not replace the planned verdict above. The season was added when our undetermined result was already known, so it extends that result and is no independent confirmation. It is also small: the 20 days weigh about as much as five equal ones.
 
 ## Limits
 
@@ -42,8 +57,8 @@ All chosen after the score, none decides anything ([output](../../experiments/fr
 - **A positive result would not have shown listening.** The front whale may meet the food first.
 - **This one does not show that whales ignore each other.** Two whales that copy each other equally give 0 here, and so does an answer to something other than depth.
 - Whales are tracks told apart by direction. Nobody knows what each one heard.
-- The 2018-2019 season has published depths but no bearings. It could add at most 150 pair-minutes on 13 days before sorting by who is ahead, against 468 here.
+- The planned score lacks the 2018-2019 season, whose bearings were not published then. The addendum has it.
 
 ## What would settle it
 
-About twice as many station-days. If they were like these 13, copying of 0.3 would be found in nearly all tries and 0.2 in about 80%. That is optimistic, since it repeats the same days. Run the program unchanged on new recordings with bearing, range and depth. Below 0.44 at the upper end, copying of half is excluded. If the index is positive, compare it with how the front whale's lead grows with distance: food met first should come later the farther behind the second whale is, an answer to sound should not.
+Copying of half is excluded once the third season is in. Weaker copying needs more days: with all three seasons 0.3 would be found in 85% of tries and 0.2 in 50% ([design run](https://github.com/abarsegov/whales2human/blob/fa5857996ca074e37473f869ae26150bd7099283/experiments/leaders/third-design.txt)). Run the program unchanged on new recordings with bearing, range and depth, best at another site. If the index is positive, compare it with how the front whale's lead grows with distance: food met first should come later the farther behind the second whale is, an answer to sound should not.
