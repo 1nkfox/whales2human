@@ -12,6 +12,7 @@ ORIGINAL = Path(__file__).resolve().parents[1]
 W = runpy.run_path(str(ORIGINAL / "wearer_join.py"))
 FIT = runpy.run_path(str(ORIGINAL / "wearer_join_check.py"))["fit"]
 SECOND = W["U"]
+ISOLATED = "isolated comparisons (post hoc)"
 CATEGORIES = ((1, 0), (0, 1), (1, 1), (0, 0))
 GUARDS = {
     "tie exclusion only": (),
@@ -41,8 +42,15 @@ def paired(t, onsets, inner):
     return int(lag), int(lead)
 
 
+def near_wearer_start(t, starts):
+    at = bisect_left(starts, t - SECOND)
+    return at < len(starts) and starts[at] <= t + SECOND
+
+
 def test_boundaries():
     s = SECOND
+    assert near_wearer_start(0, [-s]) and near_wearer_start(0, [s])
+    assert not near_wearer_start(0, [-s - 1, s + 1])
     assert paired(0, [-s, s], 0) == (1, 1)
     assert paired(0, [-s - 1, 0, s + 1], 0) == (0, 0)
     assert paired(0, [-s // 5, s // 5], s // 5) == (0, 0)
@@ -72,8 +80,9 @@ def tag_data(ctx, flagged):
     return data
 
 
-def designs(intervals, tags, locator_path):
-    output = {mode: [] for mode in (*GUARDS, "same cluster", "source screen", "0.2–1 s")}
+def designs(intervals, tags, locator_path, wearer_starts):
+    modes = (*GUARDS, "same cluster", "source screen", "0.2–1 s", ISOLATED)
+    output = {mode: [] for mode in modes}
     case_reasons = Counter()
     control_reasons = Counter()
     pointers = []
@@ -103,6 +112,8 @@ def designs(intervals, tags, locator_path):
             if "guarded" in x:
                 x["source screen"] = paired(t, filtered, 0) + base
                 x["0.2–1 s"] = paired(t, unfiltered, SECOND // 5) + base
+                if j == event or not near_wearer_start(t, wearer_starts[case["tag"]]):
+                    x[ISOLATED] = raw
                 if bounds == case_bounds:
                     x["same cluster"] = raw
             for mode, row in x.items():
@@ -158,7 +169,9 @@ def main():
     intervals, reasons, ctx, censored = W["build"](rows, dates, flags)
     print(f"Parent intervals {len(intervals)}, starts {sum(v['event'] for v in intervals)}, "
           f"flagged rows {len(flags)}, censored by flags {censored}, origins {dict(reasons)}")
-    by_mode = designs(intervals, tag_data(ctx, flags), args.cases)
+    wearer_starts = {tag: sorted(r["start"] for r in info["group"] if r["focal"] == 1)
+                     for tag, info in ctx.items()}
+    by_mode = designs(intervals, tag_data(ctx, flags), args.cases, wearer_starts)
     primary = by_mode["guarded"]
     by_date = defaultdict(list)
     for row in primary:
@@ -179,7 +192,8 @@ def main():
         n_sets = sum(sum(risk.values()) > 1 for _, risk, _ in design)
         print(mode, observed, [round(e, 9) for e in expected], "nonsingleton", n_sets,
               "lag HR %.8f, lead HR %.8f, ratio %.8f" % tuple(map(math.exp, (*beta[:2], contrast))))
-        if mode == "guarded":
+        if mode in ("guarded", ISOLATED):
+            print("risk uses including cases:", sum(sum(risk.values()) for _, risk, _ in design))
             deletes = {}
             for date in sorted(by_date):
                 reduced = fit([row for row in design if row[0] != date])
@@ -190,9 +204,11 @@ def main():
                                * sum((value - center) ** 2 for value in deletes.values()))
                 lower, upper = contrast - 1.96 * se, contrast + 1.96 * se
                 dominant = min(by_date, key=lambda d: (-len(by_date[d]), d))
-                print("delete-date ratios:", {d: round(math.exp(v), 8) for d, v in deletes.items()})
-                print("95%% jackknife ratio [%.8f, %.8f], dominant %s" % (
-                    math.exp(lower), math.exp(upper), dominant))
+                print(f"{mode} delete-date ratios:", {d: round(math.exp(v), 8) for d, v in deletes.items()})
+                print("%s 95%% jackknife ratio [%.8f, %.8f], dominant %s" % (
+                    mode, math.exp(lower), math.exp(upper), dominant))
+                if mode == ISOLATED:
+                    continue
                 if upper <= 0:
                     verdict = "fails, evidence against lag dominance"
                 elif contrast <= 0 or deletes[dominant] <= 0:

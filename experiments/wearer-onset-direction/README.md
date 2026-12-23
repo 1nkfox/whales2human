@@ -2,11 +2,11 @@
 
 2026-12-22 · T-737 · @SeiOkami with Codex · [#1715](https://github.com/DenisSergeevitch/whales2human/pull/1715)
 
-The wearer's start on these spent tags was associated 1.56 times more strongly with a preceding apparent partner onset than with a subsequent one (date jackknife 1.14–2.12). Requiring symmetric usable windows changes little from the published [#865](../../theories/current/lead-placebo.md) estimate of 1.57. The future onset itself still has a fitted hazard multiplier of 1.95. This checks sensitivity to the chosen annotation boundaries and source screens. It leaves the mechanism open.
+With the primary comparison moments on these spent tags, the lag/lead hazard ratio is 1.56 (date jackknife 1.14–2.12), close to the published [#865](../../theories/current/lead-placebo.md) estimate of 1.57. Restricting the comparison moments to those isolated from wearer starts (post hoc) lowers it to 1.09 (0.58–2.05). It is 0.81 under that restriction when 2015-03-02 is omitted. The estimated directional difference depends on which moments serve as comparisons. Subsequent apparent partner onsets are associated with wearer starts in both fits.
 
 ## Evidence
 
-The [frozen plan](plan.md) uses [T-737](../../theories/current/wearer-join.md)'s intervals and prior histories. The [pre-score scope note](scope.md) names #865 and [#740](../../theories/current/onset-direction.md), freezes the eligibility ablations, and preserves the primary rule. No eligibility rule was changed after scoring. The later [#1705](https://github.com/DenisSergeevitch/whales2human/pull/1705) interval audit reports a widest-of-four range of 1.02–2.39 for the #865 ratio and flags false alarms. Here the delete-date jackknife is descriptive: it does not account for repeated identities across dates or resolve those calibration concerns. Our comparison changes eligibility, with no recalibration of #865.
+The [frozen plan](plan.md) uses [T-737](../../theories/current/wearer-join.md)'s intervals and prior histories. The [pre-score scope note](scope.md) names #865 and [#740](../../theories/current/onset-direction.md), freezes the eligibility ablations, and preserves the primary rule. The primary eligibility rule remains as frozen. The later [#1705](https://github.com/DenisSergeevitch/whales2human/pull/1705) interval audit reports a widest-of-four range of 1.02–2.39 for the #865 ratio and flags false alarms. Here the delete-date jackknife is descriptive: it does not account for repeated identities across dates or resolve those calibration concerns. Our comparison changes eligibility, with no recalibration of #865.
 
 From 1,002 silence intervals, 959 wearer starts entered the parent reconstruction. The paired window excluded 29 starts (23 cluster boundaries, two unknown-end spans, four exact ties, zero flags). Among the remaining 930 event sets, 406 risk-control uses were excluded (359 cluster boundaries, 15 flagged spans, 32 unknown-end spans). Ten sets have only the event itself as a risk member. Screened counting conditions on annotated events, which need not be complete.
 
@@ -20,8 +20,11 @@ From 1,002 silence intervals, 959 wearer starts entered the parent reconstructio
 | Primary, with controls restricted to case's cluster | 930 | 2.74 | 1.74 | 1.58 |
 | Primary, excluding shared clicks and wearer-like IPIs from both cues | 930 | 1.70 | 1.27 | 1.34 |
 | Primary, ignoring onsets within 0.2 s on either side | 930 | 2.42 | 1.39 | 1.74 |
+| Primary, with isolated comparison moments (post hoc) | 930 | 3.64 | 3.35 | 1.09 |
 
 All primary deletion fits give a lag/lead ratio above one (range 1.37–1.70). Omitting 2015-03-02, which contributes 370 starts, gives 1.37. Same-cluster control eligibility leaves 880 sets with more than one risk member, compared with 920 in the primary. The source screen reduces both associations and only three starts retain both cues.
+
+Post hoc, we retain each of the 930 guarded starts and drop only comparison moments with a focal-1 start on the same tag within one second on either side, including the endpoints. The cue windows, past-history covariates, eligibility guards and conditional hazard model are those of the primary fit. This removes 41,199 of 97,707 comparison uses and leaves 918 sets with an alternative. The isolated fit gives 1.09 (delete-date jackknife 0.58–2.05) and 0.81 without 2015-03-02. The restriction looks one second into the future and changes the moments represented by the comparison. The attenuation shows sensitivity to this choice of comparison while leaving a biological response possible. [#740](../../theories/current/onset-direction.md#a-reversal-on-the-same-812-starts) likewise reversed the relative advantage of the preceding onset on the same 812 starts by removing comparison moments near wearer starts. [#1336](../../theories/current/off-beat-join.md) reported 1.28 (0.58–2.85) for off-beat cues against isolated moments, using its own eligibility rule.
 
 | Date | Lag only | Lead only | Both | Neither |
 | --- | ---: | ---: | ---: | ---: |
@@ -55,7 +58,7 @@ From the repository root run with Python 3.11+:
     python -I experiments/wearer-onset-direction/score.py
     python -I experiments/wearer-onset-direction/score.py DATA_ROOT
 
-The first command tests exact cue and guard edges. The second checks the two input digests and prints the counts, date results, ablations and all deletion estimates. Expect 930 starts and HR ratio 1.55602400. A separate direct scan using T-737's independent input reader and interval builder matched all event categories exactly and all date expectations to 1e−8. The independently accumulated model matched the primary coefficients to the printed precision. Neither check adds new observations.
+The first command tests exact cue and guard edges. The second checks the two input digests and prints the counts, date results, ablations and all deletion estimates. Expect 930 starts in both the primary and the post hoc isolated fit, with ratios 1.55602400 and 1.08764662 respectively. A separate direct scan using T-737's independent input reader and interval builder matched all event categories exactly and all date expectations to 1e−8. The independently accumulated model matched the primary coefficients to the printed precision. A direct scan for the isolated comparison also reproduced the support, fit and estimate without 2015-03-02. These checks reuse the same observations.
 
 ## Post hoc review of nine disputed wearer assignments
 
@@ -78,3 +81,7 @@ Replay from the repository root, using the same DATA_ROOT:
     python -I experiments/wearer-onset-direction/review_roles.py DATA_ROOT
 
 The separate direct-scan checker reproduced the guarded event counts, contrast and interval/risk-set changes for all four variants.
+
+## Post hoc diagnostic of the shared-click screen
+
+In review, [@lwroo](https://github.com/DenisSergeevitch/whales2human/pull/1715) observed that the shared-click screen can remove an earlier apparent onset because a later click of the same coda coincides with a wearer click. In S19A sw061b, row 498 begins 833.6 ms before wearer row 499, but its fourth click falls only 35.3 µs before the wearer start. On the 930 guarded starts the IPI screen alone leaves prior and future cues at 154 and 143 starts respectively (counting each side independently). Screening all clicks of each apparent other coda against all annotated wearer clicks within ±1 ms removes 26 prior and 20 future cues. Ignoring the target wearer's coda in that screen restores all 46 lost cue flags. Comparing only the other coda's first click against all wearer clicks removes zero prior and 11 future cues. This reviewer diagnostic identifies an outcome-dependent assignment screen for the next audit. Whether any of the coincident clicks are duplicate annotations, genuine overlaps or different sources remains open.
