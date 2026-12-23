@@ -9,7 +9,7 @@ worse on four dates and better on three. Retire this adjustment.
 This exploratory reanalysis by @dKosarevsky with Codex uses
 [Sharma et al., S01](../../SOURCES.md#s01-dominica-dialogues).
 Unlike [T-11](overlap.md), it includes series ending at the forecast
-click. The [plan](../../experiments/sixth-plan.md) was frozen in
+click. The [plan](../../experiments/sixth-opening-plan.md) was frozen in
 `c99a5b2`. No threshold changes or earlier scores.
 
 ## What was predictable?
@@ -60,7 +60,7 @@ before drawing conclusions about listeners.
 ## Replay
 
 Download the linked S01 sperm-whale-dialogues.csv outside the checkout.
-Run `python3 -I experiments/sixth.py ../sperm-whale-dialogues.csv`.
+Run `python3 -I experiments/sixth_opening.py ../sperm-whale-dialogues.csv`.
 The script verifies the hash. Each case prints recording, B and A
 CSV lines (header is line 1), outcome and all three probabilities,
 first for all pairs and then for the 2 ms check. No manual scoring.
