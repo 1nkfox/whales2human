@@ -3,8 +3,6 @@
 **Not shown, and the test is weaker than we first said.** In 36 cases two sperm whales began a dive during the same recording. Fourteen of these pairs were less than two minutes apart, and chance gives 14.0.
 But we notice four in ten dives more than half a minute late. With that, only a strong habit is ruled out: one dive start in two setting off another whale's. By the rule of our plan the answer is **inconclusive**.
 
-**Settled since:** [a second try](dive-in-step.md) with ten times the pairs finds no habit of one whale in ten or more to leave the surface with another.
-
 Owner @abarsegov, with a Claude Code agent. New encounters from ten seafloor recorders off the US east coast, scored once under a [plan](../../experiments/dive-starts/plan.md) committed before any dive start in them had been extracted.
 
 ## Test
@@ -40,6 +38,8 @@ With the events moved the counts are again what chance gives: 12 pairs against 1
 **How many followers do we notice?** At BLE we see 0.88 starts per hour of clicking where a whale should make about 1.65 ([Watwood et al. 2006](https://doi.org/10.1111/j.1365-2656.2006.01101.x)), so about half. At WIL, which gives 18 of the 36 pairs, whales are tracked for short stretches only and this sum does not work. There we do not know.
 
 **Two corrections on 2026-12-22.** The first version said that a habit of 20% was excluded, from 40 runs. After review by @DenisSergeevitch it said 25%, from 1,000 runs. Both had planted followers who are noticed at once. [All limits](../../experiments/dive-starts/late-limits.txt), [the delays](../../experiments/dive-starts/onsets.csv).
+
+**Settled since:** [a second try](dive-in-step.md) with ten times the pairs finds no habit of one whale in ten or more to leave the surface with another.
 
 ## All recordings together
 
