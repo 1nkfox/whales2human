@@ -87,3 +87,5 @@ set -eo pipefail
 python3 -IB experiments/id_cohortnorm.py ../inputs | cmp - experiments/id-cohortnorm-results.txt
 git diff --exit-code -- 'experiments/id-cohortnorm-*.csv'
 ```
+
+[Post hoc chronological check with past references only](id-cohortnorm-forward.md)
