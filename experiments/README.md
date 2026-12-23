@@ -44544,13 +44544,13 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 
 ## Sonar wait
 
-[Result](../theories/failed/sonar-wait.md) · [Plan](sonar-wait/plan.md) · [Expected output](sonar-wait/output.txt) · [Planned checks](sonar-wait/checks-output.txt) · [Recount](sonar-wait/recount-output.txt) · [Own coda](sonar-wait/own-call-output.txt) · [Start of sonar](sonar-wait/onset-output.txt).
-Needs the 22 files named in [inputs.sha256](sonar-wait/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, with nothing else there, `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv` and `clall.txt` of S429C (417 MB) in `$D`. All but the recount check the hashes. Python 3.13, numpy 2.5.5, scipy 1.18.1. About a minute in all.
+[Result](../theories/failed/sonar-wait.md) · [Plan](sonar-wait/plan.md) · [Expected output](sonar-wait/output.txt) · [Planned checks](sonar-wait/checks-output.txt) · [Recount](sonar-wait/recount-output.txt) · [Own coda](sonar-wait/own-call-output.txt) · [Start of sonar](sonar-wait/onset-output.txt) · [After review](sonar-wait/after-review-output.txt).
+Needs the 22 files named in [inputs.sha256](sonar-wait/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, with nothing else there, `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv` and `clall.txt` of S429C (417 MB) in `$D`. All but the recount check the hashes. Python 3.13, numpy 2.5.5, scipy 1.18.1. About two minutes in all.
 
 ```sh
 P="$D/env/bin/python"; E=experiments/sonar-wait
 "$P" $E/sonar_wait.py "$D" --plan
-for f in sonar_wait checks recount own_call onset; do "$P" $E/$f.py "$D"; done
+for f in sonar_wait checks recount own_call onset after_review; do "$P" $E/$f.py "$D"; done
 ```
 
-Expect −8 s, p .61, and +3 s, p .44, both `not shown`. `own_call.py` and `onset.py` were written after the score. No step is manual.
+Expect −8 s, p .61, and +3 s, p .44, both `not shown`. `own_call.py` and `onset.py` were written after the score, `after_review.py` after the maintainer's review. It finds 12 of 114 starts on two tags and gives +15 s, p .24, without the 11 that begin on both. No step is manual.
