@@ -136,3 +136,8 @@ within 20 ms of each other, real pair minimum strictly above at least 190 of the
 controls run the suffix and held-first-two procedure for the nine already matched
 rows (at least two suffix marks needed). Repeat in 4–18 kHz without tuning. No
 assignment of the actual caller. A failure does not prove the calls missing.
+
+**Edge clarification.** The first run stopped before printing any result. A positive
+control lacked room for every ±5 s shift. Require all 201 placements of each control,
+including ±20 ms search and ±2 ms scoring plus 100 ms of background at both ends.
+Report the dropped controls. Both real pairs must pass the same coverage test.
