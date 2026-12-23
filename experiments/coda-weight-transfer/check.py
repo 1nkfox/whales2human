@@ -205,6 +205,15 @@ def main():
             "S01": recount(own, other, seed=2601),
             "S02": recount(other, own, seed=2602),
         }
+    expected = {
+        ("screened", "S01"): (5672, 92, "78e2eeb8b2e5a58e5065bd3ac5e12073e9d346bf0af2bf5bfb67ec671bfa506b"),
+        ("screened", "S02"): (6459, 218, "f0d1d80b5eaa1d8d3ae4fb78318a80dd87c3b0def17b6abc8936e89d521b54de"),
+        ("duplicates_retained", "S01"): (6105, 92, "0db83da7f7b6c342383638bcb6a79d868417eaf992646cedf6409fcd1b46a57a"),
+        ("duplicates_retained", "S02"): (7004, 218, "b2bcae7b11709b5984c3127de615926325932a4879158f1b7be4f0d802ad28c3"),
+    }
+    for (mode, source), counts in expected.items():
+        actual = results[mode][source]
+        assert tuple(actual[key] for key in ("rows", "dates", "predictions_sha256")) == counts, (mode, source)
     print(json.dumps(results, indent=2))
 
 
