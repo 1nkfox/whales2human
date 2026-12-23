@@ -38027,6 +38027,8 @@ python3 -I experiments/order_arrow.py --dialogues "$D/S01/sperm-whale-dialogues.
 
 Each takes about two minutes or less. Expect 49.5% (p .73) for the Pacific and 54.2% (p .066) for Dominica.
 
+With `--even 100 --share .537 .55 .56` the first script plants an order that every neighbor obeys alike. `--clan PO` plants it in one clan. Expect 17, 58 and 94 of 100 for every clan. About 40 seconds for each share.
+
 ## Agreement scale
 
 [Plan](agreement-scale-plan.md) · [analysis](agreement_scale.py) · [separate check](agreement_scale_check.py) · [result](../theories/current/agreement-scale.md).

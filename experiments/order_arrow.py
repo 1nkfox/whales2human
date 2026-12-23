@@ -160,14 +160,39 @@ def plant(blocks, q, rng):
     return out
 
 
+def plant_even(arrow, q, rng, only=None):
+    """Added after review. Every unlike neighbor obeys the fixed order of its pair with chance q, on its own,
+    in every clan or in one. The other clans get chance 1/2."""
+    parts = []
+    for group, G, D, Md, M in arrow.parts:
+        way = rng.choice((-1., 1.), D.shape[1])
+        n = M.astype(int)
+        parts.append((group, G, way * (2 * rng.binomial(n, q if only in (None, group) else .5) - n), Md, M))
+    new = object.__new__(Arrow)
+    new.parts = parts
+    return new
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--dialogues", required=True)
     a.add_argument("--pacific", required=True)
     a.add_argument("--count", action="store_true")
     a.add_argument("--simulate", type=int, default=0)
+    a.add_argument("--even", type=int, default=0, help="planted worlds in which every neighbor obeys alike, Pacific only")
+    a.add_argument("--clan", help="with --even: plant in this clan only")
+    a.add_argument("--share", type=float, nargs="+", default=[.5, .526, .537, .55, .56, .6])
     a = a.parse_args()
     pac, left = pacific(a.pacific)
+    if a.even:
+        ar = Arrow(pac)
+        for q in a.share:
+            hit = 0
+            for w in range(a.even):
+                rng = np.random.default_rng([w, int(1000 * q)])
+                hit += plant_even(ar, q, rng, a.clan).test(200, rng)[1] < .025
+            print(f"{100 * q:.1f}% in order, {a.clan or 'every clan'}: found {hit}/{a.even}", flush=True)
+        return
     for name, blocks in (("Dominica", dominica(a.dialogues)), ("Pacific", pac)):
         ar = Arrow(blocks)
         print(f"{name}: {len(blocks)} blocks, {len({b[1] for b in blocks})} dates, {ar.blocks} blocks in the test, "
