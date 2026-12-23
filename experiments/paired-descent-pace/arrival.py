@@ -15,7 +15,11 @@ class Timing:
     clock: tuple[float, float]  # add to B at the first queried B mark
     delay: tuple[float, float]  # envelope of corrected B minus A, all marks
     first: str  # A, B, ?, or conflict
-    paths: str  # directions still possible in the relaxation
+    offsets: dict[str, tuple[float, float]]  # conditioned on each putative emitter
+
+    @property
+    def paths(self):
+        return "".join(self.offsets) or "-"
 
 
 def assess(run, earlier=(), *, clock=(-inf, inf), cap=1.0, error=0.020, ppm=50.0):
@@ -51,10 +55,9 @@ def assess(run, earlier=(), *, clock=(-inf, inf), cap=1.0, error=0.020, ppm=50.0
             left, right = bounds[name]
             bounds[name] = (max(left, start - d - r), min(right, end - d + r)) if start <= end else (inf, -inf)
     if lo > hi:
-        return Timing((lo, hi), (inf, -inf), "conflict", "-")
+        return Timing((lo, hi), (inf, -inf), "conflict", {})
     sign = "A" if low > 0 else "B" if high < 0 else "?"
-    paths = "".join(k for k, (x, y) in bounds.items() if x <= y)
-    return Timing((lo, hi), (low, high), sign, paths or "-")
+    return Timing((lo, hi), (low, high), sign, {k: v for k, v in bounds.items() if v[0] <= v[1]})
 
 
 def locate(pattern, times, clipped, tolerance=0.002):

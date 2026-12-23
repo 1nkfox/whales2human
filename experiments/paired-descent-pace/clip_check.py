@@ -119,6 +119,48 @@ def search(clips, may, key, rev):
     print("  May candidate starts", len(may), dict(stat))
 
 
+def withhold(clips, queries, key, known=True):
+    """Compare unique placements with and without the true clip and prior context."""
+    matches = []
+    for src, q in queries:
+        matches.append(
+            [
+                (name, t, flag)
+                for name, c in clips.items()
+                if src[0] == name[0]
+                for t, flag in placements(q, c, key, False)
+            ]
+        )
+    results = defaultdict(Counter)
+    for (src, q), hits in zip(queries, matches):
+        previous = [k for k, (s, p) in enumerate(queries) if s == src and p[5] < q[0] - 3]
+        settings = {"alone": hits}
+        if previous:
+            k = max(previous, key=lambda k: queries[k][1][0])
+            gap = q[0] - queries[k][1][0]
+            settings["comparable"] = hits
+            settings["context"] = [
+                h
+                for h in hits
+                if any(
+                    not flagged and name == h[0] and abs(h[1] - t - gap) <= 0.004
+                    for name, t, flagged in matches[k]
+                )
+            ]
+        for label, found in settings.items():
+            for remove in [False, True] if known else [False]:
+                available = [h for h in found if not remove or h[0] != src]
+                counts = results[label, remove]
+                counts["queries"] += 1
+                if len(available) == 1 and not available[0][2]:
+                    name, t, _ = available[0]
+                    counts["issued"] += 1
+                    if known:
+                        counts["correct"] += name == src and abs(t - q[0]) <= 0.002
+    for label, counts in results.items():
+        print("  retrieval", "controls" if known else queries[0][0], label, dict(counts))
+
+
 def check_audio(folder, may):
     clips, queries = read(folder)
     for key in ("onset", "peak"):
@@ -126,3 +168,6 @@ def check_audio(folder, may):
             print(key, "reversed" if rev else "forward")
             search(clips, may, key, rev)
             controls(clips, queries, key, rev)
+        withhold(clips, queries, key)
+        for k, side in enumerate("ab"):
+            withhold(clips, sorted((side, x[k]) for x in may), key, known=False)

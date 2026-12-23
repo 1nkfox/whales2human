@@ -109,7 +109,8 @@ def relative(dt):
 def inspect(a, b, f, start, starts, history):
     groups = runs(starts, 6)
     pairs = set(chain.from_iterable(groups))
-    clean = all(len({p[k] for p in pairs}) == len(pairs) for k in [0, 1])
+    reused = [sum(n > 1 for n in Counter(p[k] for p in pairs).values()) for k in (0, 1)]
+    clean = not any(reused)
     first = b.t[min(j for i, j in pairs)]
     refs, bouts = references(a, b, start, first)
     onset = b.opens[f.j].start
@@ -128,6 +129,22 @@ def inspect(a, b, f, start, starts, history):
         len(bouts),
     )
     passed = clean and len(bouts) >= 2
+    earlier = list(chain.from_iterable(bouts))
+    if clean:
+        for cap in [1.0, 2.5]:
+            all_marks = data(a, b, sorted(pairs))
+            result = assess(all_marks, earlier, cap=cap, error=0, ppm=0)
+            print(
+                "  joint",
+                cap,
+                "changes to B in ms",
+                {
+                    k: tuple(round((end - offset / U) * 1000, 3) for end in bounds)
+                    for k, bounds in result.offsets.items()
+                },
+            )
+    else:
+        print("  reused marks A, B", *reused)
     for group in groups:
         obs = data(a, b, group)
         times = [b.t[group[k][1]] for k in [0, -1]]
@@ -145,7 +162,6 @@ def inspect(a, b, f, start, starts, history):
         )
         for cap in [1.0, 2.5]:
             point = nominal(obs, offset / U, cap)
-            earlier = list(chain.from_iterable(bouts))
             fit = assess(obs, earlier, cap=cap)
             witness = assess(obs, earlier, cap=cap, error=0, ppm=0)
             fits = [fit] + [
