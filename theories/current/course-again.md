@@ -1,10 +1,10 @@
-# T-NEW · Companions off Dominica again kept to one changing course, on three other dates. That they turn in the same ten minutes was not shown there
+# T-2421 · Companions off Dominica again kept to one changing course, on three other dates. That they turn in the same ten minutes was not shown there
 
 **Repeated, as planned.** What a whale's own past does not foretell about its next ten minutes of course agreed between companions at +.19 (chance +.02, p = .007). The six pairs that suggested it gave +.21. A second program gives +.19, p = .002.
 **But the score is wider than its name.** It also counts a common course that drifts. If only turns are counted, from the last ten minutes to the next ten, nothing is left on the new dates (+.01, p = .55). Over 20 and 30 minutes there is something (+.30, p = .04, and +.45, p = .004).
 **So we say less than before:** companions follow one course as it changes over some half hour. That they turn within the same ten minutes is seen on the old dates (+.19, p = .0002) and not on these.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · 24 December 2026 · [plan, public before the score](../../experiments/course-again/plan.md) · [output](../../experiments/course-again/output.txt) · [replay](../../experiments/README.md#course-again)
+@Danikanik · [#2421](https://github.com/DenisSergeevitch/whales2human/pull/2421). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · 24 December 2026 · [plan, public before the score](../../experiments/course-again/plan.md) · [output](../../experiments/course-again/output.txt) · [replay](../../experiments/README.md#course-again)
 
 ## The test
 
