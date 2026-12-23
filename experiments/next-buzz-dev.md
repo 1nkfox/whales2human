@@ -44,3 +44,7 @@ same CETI rows that a faster median click rate predicts a slightly shorter
 first part of our wait. The cue was chosen by the plan's rule on DSWP
 alone, but its held-out direction is not independent of that published
 pause result.
+
+Note added after the independent review (post hoc): the "dive-start
+elapsed" sensitivity above uses `buzz_end_s` (`next_buzz.py`, line 53).
+The plan says `buzz_start_s`. It did not affect the choice of cue.

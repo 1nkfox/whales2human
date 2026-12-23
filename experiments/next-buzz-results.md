@@ -2,7 +2,9 @@
 
 Plan [next-buzz-plan.md](next-buzz-plan.md) (commit `0a0224738`), development
 output and frozen cue [next-buzz-dev.md](next-buzz-dev.md) (commit
-`3b0956fce`). The test below was run once, after both commits.
+`3b0956fce`). The test below was run once, after both commits. Git records
+only the order of the commits (the scorer came 86 s after the plan, the
+test output 3.5 minutes after that), not when anything was run.
 
 ## Frozen test on CETI 2024
 
@@ -141,6 +143,9 @@ How each point was handled:
 - **Outcome definition (R3).** Using the release's own start-to-start
   column as the target, refitting on CETI leave-one-tag-out with log
   duration in the rival, gives +0.051 (8/9).
+  The column is not defined in the release files we read, and the
+  definition check cannot tell start-to-start from end-to-start (I5
+  below). Both readings keep the gain (I6).
 - **Speed columns (R4).** The earlier check trained on DSWP's
   pitch-adaptive speed. With DSWP's constant-speed column the gain is
   +0.053, 9/9.
@@ -157,10 +162,77 @@ How each point was handled:
   (median 49.6 Hz) and later buzzes in the dive (median order 10). Two of
   the three lose. Why they lack movement data is not in the release.
 - **The "9 of 9" headline.** Twelve tags have a scored next buzz. The text
-  now says 9 of the 9 tags with movement data.
+  now says 9 of the 9 tags with movement data. Replaced after the
+  independent review: ten tags have movement data, and one of them (U006)
+  has a single buzz and no next buzz, so 9 can be scored (I1 below).
 - **Exclusion label.** The step labelled "no next listed buzz" would also
   hold non-positive waits. None exist (the shortest wait is 5.38 s in DSWP,
   4.80 s in CETI), so the counts are right. The frozen code is left as is.
 - **Recount scope.** The recount now also recomputes the development
   selection gain for `rate` and the counterexample tags from its own code.
   It does not redo the other four candidates or the post hoc checks.
+
+## Post hoc after the independent review
+
+An independent reviewer reran the branch with code of its own and raised
+seven points (summary in the PR text). The output above is unchanged.
+`python3 -I experiments/next_buzz_indep.py DIR` reuses the frozen reader
+and models and printed (the first two eligibility blocks repeat the counts
+above and are omitted; the excluded lines of the third, all equal to the
+frozen CETI counts, are left out):
+
+```
+INDEPENDENT REVIEW CHECKS (post hoc)
+  frozen gain recomputed +0.038540
+  I1. CETI tags 13; with movement data 10; of these without a listed next buzz: ['U006'] (1 buzz)
+  I1. rows with a listed next buzz 312 on 12 tags; without movement data 100 on ['U002', 'U003', 'U007']
+  I2. scored wait (end to next start): median 91.0 s, mean 124.7 s, quartiles 58.6 to 167.7 s
+  I3. within-dive cyclic rotation (2000 draws, 18 dives rotated): p = 0.0005
+  I4a. placebo: next buzz's rate instead of own (future): tags 9, n 212, MSLE R 0.600472, gain -0.001109 [-0.018767, +0.014686], positive 5/9
+  I4b. previous buzz's rate added to the rival (known): tags 9, n 194, MSLE R 0.597336, gain +0.005411 [-0.001416, +0.012720], positive 6/9
+  I4c. own rate beyond rival + previous buzz's rate: tags 9, n 194, MSLE R 0.591925, gain +0.034813 [+0.019944, +0.057796], positive 9/9
+  I4. corr(own rate, next buzz's rate) CETI 0.370, DSWP 0.260
+  I5. DSWP pairs 3414: end-to-start below own duration 0.0026; CETI rows with time_to_next 312, lowest 8.17 s
+  I5. random 312 DSWP pairs (10000 draws): no end-to-start wait below its duration 0.422; lowest end-to-start >= 8.17 s 0.683; both 0.315; lowest start-to-start >= 8.17 s 1.000
+CETI read as end-to-start (I6b): listed buzzes 336
+  scored 212 buzz ends, 18 dives, 9 tags/whales
+  I6a. target only read as end-to-start (rival features as frozen): tags 9, n 212, MSLE R 0.524561, gain +0.032809 [+0.015577, +0.055002], positive 9/9
+  I6b. end-to-start throughout (target, previous wait, elapsed): tags 9, n 212, MSLE R 0.522994, gain +0.032262 [+0.015377, +0.054045], positive 9/9
+```
+
+What they show:
+
+- **I1, tag counts.** 13 CETI tags; 10 have movement data. U006 has one
+  buzz and no next buzz. 12 tags have a listed next buzz (312 rows), 100 of
+  those rows on U002, U003 and U007, which have no movement data.
+  [T-1176](../theories/failed/last-buzz.md) had already listed these three
+  tags as lacking movement data ([its replay](README.md#last-buzz-of-the-dive)),
+  and the plan's "Data already examined" does not mention it. With them,
+  under the acoustic-only rival (check 6 above), the gain's interval
+  includes zero, which fails criterion 2.
+- **I2, size.** The scored waits have a median of 91.0 s and a mean of
+  124.7 s, not "about a minute" as the first PR text said.
+- **I3, within-dive cyclic rotation.** Each dive's run of rates is kept in
+  order and rotated against its waits. This is the null
+  [T-1400](https://github.com/DenisSergeevitch/whales2human/pull/1400) used;
+  off Norway its rate–pause links failed it. Here p = 0.0005, the smallest
+  value 2,000 rotations can give.
+- **I4, neighbouring buzzes.** The next buzz's rate (a placebo from the
+  future, correlated 0.37 with the own rate) adds nothing (−0.0011, 5/9).
+  The previous buzz's rate adds little (+0.0054, 6/9), and the own rate
+  still adds +0.0348 (9/9) beyond it. A slow state of the dive would make
+  the neighbours help too.
+- **I5, the definition check.** On DSWP 0.26% of end-to-start waits are
+  shorter than their buzz. In random sets of 312 DSWP pairs no end-to-start
+  wait falls below the duration in 42% of draws, the lowest is at least
+  8.17 s in 68%, and both hold in 32%. So the plan's check cannot tell
+  start-to-start from end-to-start. Random rows ignore clustering by whale,
+  so these shares are rough.
+- **I6, end-to-start reading.** If `time_to_next_buzz_s` were end-to-start,
+  the frozen models give +0.0328 (9/9, +0.0156 to +0.0550) when only the
+  target changes, and +0.0323 (9/9) when the previous wait and elapsed time
+  are rebuilt the same way. The verdict does not depend on the reading.
+- **Plan and code.** The plan (lines 69–70) says the DSWP sensitivity adds
+  `buzz_start_s` as dive-elapsed time; `next_buzz.py` uses `buzz_end_s`
+  (line 53). The sensitivity is development output only and did not choose
+  the cue.

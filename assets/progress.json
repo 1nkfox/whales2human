@@ -28,9 +28,9 @@
     {
       "name": "CALLER",
       "goal": "Tie a call to what the caller itself does next.",
-      "level": 2,
-      "note": "FASTER BUZZ, SOONER NEXT BUZZ: HELD ON 9 LATER TAGS",
-      "status": "[A faster feeding buzz is followed sooner by the same whale's next buzz](discoveries/next-buzz.md): a rule frozen on 2014–18 Dominica tags beat depth, vertical speed, elapsed time, buzzes so far and the previous wait on all 9 later 2024 tags with movement data. Same population, weak on the development tags; a buzz is echolocation, not a coda. [W02](discoveries/dive.md) links a fast opening to a long dive on 19 of 20 trips. It is exploratory, and earlier swimming speed predicted the dive just as well. On [six later dates](discoveries/dive.md#later-dates-sensitivity-check) the unchanged rule was weakened: 9 of 9 fast openings against 4 of 9 slower ones, 14 of 18 right against 16 of 18 for speed. A [planned replication](theories/failed/dive-state.md) of coda type against dive state missed its threshold."
+      "level": 1,
+      "note": "FAST CLICKS, THEN A LONG DIVE: 19 OF 20. EXPLORATORY",
+      "status": "[W02](discoveries/dive.md) links a fast opening to a long dive on 19 of 20 trips. It is exploratory, and earlier swimming speed predicted the dive just as well. On [six later dates](discoveries/dive.md#later-dates-sensitivity-check) the unchanged rule was weakened: 9 of 9 fast openings against 4 of 9 slower ones, 14 of 18 right against 16 of 18 for speed. A [planned replication](theories/failed/dive-state.md) of coda type against dive state missed its threshold."
     },
     {
       "name": "LISTENER",
