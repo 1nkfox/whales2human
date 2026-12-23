@@ -281,3 +281,15 @@ the run starts at 300 s. No alignment adjustment before detection.
    recovery comparison even if no witness aligns. Use the 250th and
    9,750th ordered bootstrap draws. Use seed 1045 independently per
    comparison and count ties in rotation tails.
+
+## After scoring on 2026-12-23 UTC
+
+The [manifest and checks](https://github.com/Waland2/whales2human/commit/72d895a4d9e88c5771f8fa37cd597e1296a5f1f9)
+preceded the full replay and inspection of the new results. All
+ten earlier reports matched byte for byte. No changes to the
+scorer, sample or decision thresholds after seeing the outcomes.
+The [exclusions](missed-click-audit.md) follow the input audit above.
+The [pooled average and comparison of busy and quiet dates](../theories/failed/path-profile-breaks.md#why-the-flag-looked-useful)
+are exploratory. We chose the two additional [replay examples](README.md#missed-clicks-on-the-bottom-array)
+after scoring. The [14-file review](README.md#replay-all-supported-and-paired-restorations)
+selects on observed outcomes too. Neither selection affects the test.

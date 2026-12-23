@@ -5,10 +5,99 @@
 · [plan](../../experiments/missed-click-plan.md)
 · [replay](../../experiments/README.md#missed-clicks-on-the-bottom-array)
 
-**The 86-file test is pending.** The results below are from
-development. Five test files had already been processed, with
-their results recorded as unread, before the [full manifest](../../experiments/missed-click.sha256)
-was pinned. [Run history and planned checks](../../experiments/missed-click-plan.md#input-audit-before-inspecting-the-new-outcomes).
+**A detector can turn a regular interval into a pause.** On
+[86 files](../../experiments/missed-click-sample.txt) from 35 dates
+outside #834, restoring a single peak shortened **101 of 381**
+apparent pauses. An unused microphone corroborated 11 on eight
+dates. All 11 came from cases without an eligible second train for
+our forecast. There is still no estimate of how often a whale
+actually stopped clicking.
+
+**The [forecast failed](../failed/path-profile-breaks.md).** Adding
+the other train's change in shape worsened loss from .147823 to
+.155760 across 164 scored returns. The test had enough observations.
+Correcting missed peaks could not explain this loss.
+
+## How often did the detector skip a return?
+
+The three primary receivers gave 4,816 regular four-click histories.
+Of these, 795 had no extension within two seconds and 35 returned
+too early. Among 3,986 scored returns, 381 on 28 dates lasted at
+least 1.6 times the preceding median. We kept all 381 in the
+denominator. Four dates each supplied at least 30.
+
+| Test on the same 381 apparent pauses | Count | Back within 10% of the median |
+| --- | ---: | ---: |
+| Earlier triple with matching timing and waveforms | 137 | 118 |
+| Restore one suppressed peak and replay the tracker | 101 | 91 |
+| Also find a peak on an independently aligned microphone | 11 | 10 |
+
+The first check found candidates on 137/381 real searches and
+18/1,524 searches shifting the second input by 20 or 40 ms in
+either direction. Of the 137, six had competing triples, 20 failed
+the single-missing-peak rule, eight failed the strength or suppression
+check and two were too early. All 101 remaining insertions preserved
+the histories and recovered the proposed first extension.
+
+**Most could not be verified on a fourth channel.** Of 101
+restorations, 80 had no unique alignment on any extra receiver.
+Ten more aligned but failed the target check. The remaining 11
+each count once even if several sensors agreed. In the same 101
+cases, 13 of 2,020 displaced target times passed. Restricting that
+denominator to the 21 cases with an alignment gives 13/420.
+
+Give each of the 28 dates with pauses equal weight. The mean
+corroborated fraction was 1.55%. Subtracting the displaced-hit
+fraction gave **+1.44 percentage points** (95% date bootstrap
++0.58 to +2.46, omit one date +1.15 to +1.50). This clears the
+planned positive lower bound and three-date requirement in the
+primary view. The [second receiver group and exclusions](../../experiments/missed-click-audit.md#sensitivity-to-files-dates-and-receivers)
+limit that conclusion to a recurring measurement effect in this
+deployment.
+
+## What does the extra microphone tell us?
+
+On 25 December 2023 at 02:00 UTC, tick 12939645, the previous
+median was 466.54 ms. A3 had a peak 4.44 times background, with
+a stronger neighbor 7.22 ms later. Putting that peak back shortened
+930.68 ms to **481.88 ms**. C, B1, B2 and B3 each had a peak
+within 0.12 ms of prediction. Two of the 20 displaced targets also
+passed. This example was chosen after scoring to show agreement
+on all four extra sensors.
+
+Across the 11 cases, ten had a match within 1 ms with waveform
+correlation ≥.70 on that same sensor. Seven passed the common-point
+check at nominal clocks for all six pulses on at least one set
+of four microphones. The other four needed clock shifts of at
+least 2, 6, 7 or 7 ms on the specified grid. Three violated a
+pairwise travel-time bound at nominal clocks. A clock adjustment
+can make an echo or another source look compatible. We keep the
+recorded times. [All eleven cases](../../experiments/missed-click-audit.md#the-eleven-corroborated-returns)
+include the disagreements.
+
+**A negative check is weak evidence.** We hid the fifth click
+on the second microphone in 320 ordinary six-click sequences.
+Tracking jumped to click six in 314. The relaxed search proposed
+the exact hidden click in 168, proposed a unique wrong click in
+zero and made no unique proposal after we also erased the relaxed
+peak. An extra receiver aligned for 73 controls and corroborated
+34. Only 22 passed the tighter timing and waveform check. Displaced
+targets passed 42/6,400 times. The controls begin with clearly
+tracked sequences. These rates cannot calibrate true emission
+frequency in noisy intervals.
+
+## Did the other train cause the miss?
+
+Among 164 paired forecasts, 13 gaps were pauses. Only four
+shortened after a single insertion. The stronger peak came from
+the tracked next triple of A in **two** cases. Neither had
+corroboration. On 25 November at 22:00, tick 9419912, A's peak
+was 8.18 ms later on A3. The extra receiver C had two nearby
+peaks and a veto at +40 ms. On 30 November at 04:10, tick
+25125504, A's peak was 16.98 ms later on A2 and no extra receiver
+aligned. The mechanism below remains a development example.
+The new recordings do not confirm cross-train masking with an
+independent microphone.
 
 ## How can a real peak disappear?
 
@@ -68,6 +157,15 @@ The grid is a sensitivity test. It does not estimate a probability
 or correct the clocks. Fits can include physically implausible
 ranges or depths.
 
+On the original #834 reserve we reprocessed both files with
+paired pauses (31 pairs, 25 scored) and checked the remaining ten
+pairs against the [pinned table](https://github.com/Waland2/whales2human/blob/9492c5426ca5460dea9ee097b3a5c3bbf07339cb/experiments/path-profile.csv).
+None of the four paired pauses passed the single-peak rule. Across
+all 31 reserve scores the saving stayed +.029286 (120/672 rotations).
+Allowing the looser waveform substitution on 1 December lowered
+the saving to +.016786 (240/672). Together with the eight development
+pauses this covers all twelve paired pauses in #834.
+
 ## How the independent test works
 
 The units are **opportunities for a tracked return**. A path is a
@@ -122,3 +220,35 @@ fixed the 86 files and primary test. The [frozen analysis](https://github.com/Wa
 also repeats the measurement using B3/B1/B2 as inputs, withholding
 C and A1–A3. The two views share audio and never count as
 independent encounters.
+
+## What was fixed before scoring?
+
+The [original list](https://github.com/Waland2/whales2human/blob/8054276d8d46becc6d891b9b3fdf8e01f24ecc01/experiments/missed-click-sample.txt)
+and scoring rules preceded the test. **Five files had already been
+processed before the [91 hashes](https://github.com/Waland2/whales2human/blob/72d895a4d9e88c5771f8fa37cd597e1296a5f1f9/experiments/missed-click.sha256)
+were committed.** The paused run recorded the new outcomes as
+unread. I checked which files had reports and left the contents
+unopened before the hash commit. The resumed run had the same
+86 test names and thresholds. All ten earlier reports from those
+five files matched byte for byte. The [audit](../../experiments/missed-click-audit.md)
+shows results without those recordings, without their four dates
+and without overlapping inputs from other studies. This tests
+transfer beyond #834 on one deployment. The animals may recur.
+
+OpenAI Codex ran the frozen analysis, wrote a separate raw recount
+and checked both views on all 91 recordings. The recount starts
+from the original acoustic samples. It rebuilds tracks, opportunities,
+exclusions, controls, first returns and alignment counts, and checks
+the track edits at the proposed ticks. The candidate times for the
+edits come from the first implementation. A separate waveform check
+remeasures the alarms, suppressed peaks and corroborating arrivals.
+These are software checks by the same agent. No human adjudication
+of emissions was available.
+
+**Open test.** On another clock-calibrated deployment, mark the
+emissions independently of the maximum filter. Before looking at
+the marks, flag one-peak restorations and shifted targets. Ask
+whether restored pulses agree with marked emissions more often,
+especially when another identified animal supplies the stronger
+peak. A failure there would weaken the case for using a fourth
+microphone to infer missing emissions.
