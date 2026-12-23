@@ -14,6 +14,36 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+## S09 wideband (`100 kHz`) click attribution and cross-buoy transfer
+
+[T-PENDING](../theories/current/s09-wideband-hear.md) ·
+[frozen pre-download plan](s09-wideband-hear-plan.md) (`304c3147b`) ·
+[slice fetcher](s09_wideband_fetch.py) ·
+[primary scorer](s09_wideband_hear.py) ·
+[independent verifier](s09_wideband_hear_check.py) ·
+[slice checksums](s09-wideband-slices.sha256) ·
+[primary results](s09-wideband-hear.json) ·
+[verifier results](s09-wideband-hear-check.json)
+
+Uses `19` pre-selected `240 s` slices (`100 kHz`) from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) downloaded outside the checkout into `$S09_DIR` (`90` `.npy`/`.npz` files verified against `experiments/s09-wideband-slices.sha256`; development date `2023-12-15` strictly excluded). Requires Python 3.11+ with `numpy` and `scipy` (`h5py` and `curl` for slice acquisition only).
+
+```sh
+python3 -I experiments/s09_wideband_hear.py --selftest
+python3 -I experiments/s09_wideband_hear_check.py --selftest
+python3 -I experiments/s09_wideband_fetch.py \
+  --out-dir "$S09_DIR" --workers 4 \
+  --verify-sha256 experiments/s09-wideband-slices.sha256
+python3 -I experiments/s09_wideband_hear.py \
+  --s09-dir "$S09_DIR" --sha256 experiments/s09-wideband-slices.sha256 \
+  --out-json /tmp/s09-wideband-hear.json
+python3 -I experiments/s09_wideband_hear_check.py \
+  --s09-dir "$S09_DIR" --sha256 experiments/s09-wideband-slices.sha256 \
+  --primary-json /tmp/s09-wideband-hear.json \
+  --out-json /tmp/s09-wideband-hear-check.json
+```
+
+Expect `10` eligible dates in `SHORT` (`dt 0.4998`) and `MEDIUM` (`dt 0.4994`), `8` in `LONG` (`dt 0.5000`), `H1_transfer = PASS_H1_TRANSFER` with `8/8` dates decayed (`p = 0.007812`) across all six models (`M_AMP16 +0.1624`, `M_SPEC16 +0.1479`, `M_SPEC_WB +0.1832`, `M_SLOPE_WB +0.1313`, `M_RESID_WB +0.1684`, `M_IPI_WB +0.0603`), `H2_wideband_gain = FAIL_OR_UNDERPOWERED` (`SPEC_WB − SPEC16 = −0.0051`, `p = 0.968750`), `PARITY: PASS (0 errors)` from the independent verifier, and `59` real vs `2` `+5.0 s` shifted-buoy decoy 4-buoy 3D tracks.
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·

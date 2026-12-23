@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-23 · @rskvazh · T-PENDING · No discovery changed and the progress bar is unchanged (`HEAR 3/4`). [Wideband (`100 kHz`) single-hydrophone click attribution still decays sharply over `20–60 s` on Arctic `S09` sperm whales and gives no net long-lag gain over `16 kHz`](theories/current/s09-wideband-hear.md). Replicates [T-1858](theories/current/adeon-timescale-decay.md) cross-ocean on `8/8` blind dates (`M_AMP16 −0.1624`, `M_SPEC16 −0.1479`, `p = 0.0078`), refutes the `16 kHz` bandwidth-ceiling rescue (`M_SPEC_WB −0.1832`, `8/8`; `SPEC_WB − SPEC16 = −0.0051` at `LONG`, `p = 0.9688`), and collapses cross-buoy (`0.48–0.61`; `M_RESID_WB 0.531–0.553`; cross-depth `M_IPI_WB 0.5081`). Stage 1 foraging-click cue-horizon test; no call-to-recipient link claimed.
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*

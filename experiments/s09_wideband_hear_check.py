@@ -1191,6 +1191,59 @@ def main() -> None:
         per_date={dt: dict(real=len(rec["track_range_m"]), decoy=len(rec["decoy_range_m"])) for dt, rec in sorted(records.items())},
     )
 
+    # Post-hoc diagnostics (explicitly labeled post-hoc; zero effect on frozen primary verdicts)
+    # P1: Univariate -L2(2-42 kHz) and LODO weights on 2023-12-03 (explaining M_SPEC_WB collinearity sign flip)
+    p1_univar_wb_l2_long = {
+        dt: auc_rankdata(dd_l[dt]["y"], -dd_l[dt]["X"][:, COLS["M_SPEC_WB"][0]]) for dt in lg_dates
+    }
+    p1_univar_wb_l2_short = {
+        dt: auc_rankdata(dd_s[dt]["y"], -dd_s[dt]["X"][:, COLS["M_SPEC_WB"][0]]) for dt in both_sl
+    }
+    p1_l2_drops = [p1_univar_wb_l2_short[d] - p1_univar_wb_l2_long[d] for d in both_sl]
+    p1_l2_p, _ = exact_signflip_mitm(p1_l2_drops)
+    p1_l2_vs_spec16 = [p1_univar_wb_l2_long[d] - lodo_res["LONG"]["M_SPEC16"][d]["auc"] for d in lg_dates]
+    p1_l2_vs_spec16_p, _ = exact_signflip_mitm(p1_l2_vs_spec16)
+    p1_1203_weights = {}
+    if "2023-12-03" in lodo_mods["LONG"].get("M_SPEC_WB", {}):
+        ml03 = lodo_mods["LONG"]["M_SPEC_WB"]["2023-12-03"]
+        ms03 = lodo_mods["SHORT"]["M_SPEC_WB"]["2023-12-03"]
+        p1_1203_weights = dict(
+            long_lodo_w=[float(x) for x in ml03["w"]],
+            long_lodo_b=float(ml03["b"]),
+            short_lodo_w=[float(x) for x in ms03["w"]],
+            short_lodo_b=float(ms03["b"]),
+            long_with_short_model_auc=auc_rankdata(
+                dd_l["2023-12-03"]["y"],
+                pred_newton(dd_l["2023-12-03"]["X"][:, COLS["M_SPEC_WB"]], ms03),
+            ),
+            long_univar_aucs=[
+                auc_rankdata(dd_l["2023-12-03"]["y"], -dd_l["2023-12-03"]["X"][:, col])
+                for col in COLS["M_SPEC_WB"]
+            ],
+        )
+
+    # P2: Paired deep-ref (~19 m) vs shallow-partner (~10 m) M_IPI_WB on exact matched clicks (from H3c / S7)
+    p2_deep_vs_shallow_ipi = {}
+    for rname in ("SHORT", "LONG"):
+        ref_d = cb_sb_chk["cross_depth"][rname]["M_IPI_WB"]
+        sh_d = s7_partner_sb["cross_depth"][rname]["M_IPI_WB"]
+        cb_d = cb_cb_chk["cross_depth"][rname]["M_IPI_WB"]
+        ds_p2 = sorted(set(ref_d) & set(sh_d))
+        if len(ds_p2) >= 2:
+            diffs_ds = [ref_d[d] - sh_d[d] for d in ds_p2]
+            p_ds, pm_ds = exact_signflip_mitm(diffs_ds)
+            p2_deep_vs_shallow_ipi[rname] = dict(
+                n_dates=len(ds_p2),
+                deep_ref_mean_auc=float(np.mean([ref_d[d] for d in ds_p2])),
+                shallow_partner_mean_auc=float(np.mean([sh_d[d] for d in ds_p2])),
+                cross_buoy_mean_auc=float(np.mean([cb_d[d] for d in ds_p2])),
+                deep_minus_shallow_mean=float(np.mean(diffs_ds)),
+                ci95=t_ci95(diffs_ds),
+                n_pos=int(sum(x > 0 for x in diffs_ds)),
+                p_date=p_ds,
+                p_method=pm_ds,
+            )
+
     out = dict(
         pinned_slices_verified=n_pinned,
         parity_tol=PARITY_TOL,
@@ -1206,6 +1259,20 @@ def main() -> None:
             S6_non_T1030_subset=s6_non_t1030,
             S7_partner_buoy_single_channel=s7_summary,
             S8_shifted_buoy_5s_decoy=s8_decoy,
+        ),
+        post_hoc_diagnostics=dict(
+            P1_univar_wb_l2=dict(
+                short_mean_auc=float(np.mean([p1_univar_wb_l2_short[d] for d in both_sl])) if both_sl else None,
+                long_mean_auc=float(np.mean([p1_univar_wb_l2_long[d] for d in lg_dates])) if lg_dates else None,
+                mean_drop=float(np.mean(p1_l2_drops)) if p1_l2_drops else None,
+                n_decayed=int(sum(x > 0 for x in p1_l2_drops)),
+                p_drop=p1_l2_p,
+                long_minus_spec16_mean=float(np.mean(p1_l2_vs_spec16)) if p1_l2_vs_spec16 else None,
+                long_minus_spec16_p=p1_l2_vs_spec16_p,
+                per_date_long=p1_univar_wb_l2_long,
+                date_2023_12_03_collinearity=p1_1203_weights,
+            ),
+            P2_deep_vs_shallow_matched_ipi=p2_deep_vs_shallow_ipi,
         ),
         elapsed_s=round(time.time() - t0, 1),
     )
