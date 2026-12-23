@@ -19212,6 +19212,25 @@ three movement-based controls. Expect 11, 15 and 2 correct there
 at 10 m. Group omissions and the pooled and equal-group losses
 are printed separately.
 
+## Named donor buzz timing
+
+[T01 plan](donor-timing/plan.md) · [Report](../theories/current/donor-timing.md) ·
+[Replay](donor-timing/score.py) · [#1736](https://github.com/DenisSergeevitch/whales2human/pull/1736).
+
+Keep the pinned [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) inputs outside Git.
+Use Python 3.11 with numpy 1.26.4, scipy 1.16.2 and rdata 1.0.0.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -IB experiments/donor-timing/score.py "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata"
+```
+
+Expect 349/1,989 and 173/466 target positives, with Brier gains
+−.000759840 and −.001381548. Constrained swaps have 4/29 and 1/13
+positives. Use `--details PATH` for private source-row pointers,
+probabilities and errors. Reading the R tables with rdata can warn
+that POSIX dates remain numeric.
+
 ## Two donors and a third whale
 
 Use fresh output paths and an isolated Python 3.14.6 environment.
