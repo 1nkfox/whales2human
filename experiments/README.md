@@ -41237,6 +41237,33 @@ python3 -IB experiments/pacific_form_tempo_check.py ../inputs/pacific_coda_data.
 
 Run from the repository root. Expect 6,216 supported contrasts out of 12,887 candidates across 184 reused dates. Equal-date absolute log error is **.249967** for exact-pair transfer, **.337418** for length only and **.346838** for zero. SI loses to both baselines. On 2,303 cases with enough same-clan history, that history gives **.187210** against **.240499** for transfer. The [report](../theories/current/pacific-form-tempo.md#replay) gives the optional private rowwise audit flags.
 
+## Order arrow
+
+[Plan](order-arrow-plan.md) · [analysis](order_arrow.py) · [separate check](order_arrow_check.py) · [result](../theories/failed/order-arrow.md).
+
+Uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and the [S02](../SOURCES.md#s02-pacific-codas) Pacific table, whose SHA-256 the analysis and the check each verify on their own. Both refuse any other file. NumPy for the analysis, standard library for the check. Tested on Python 3.11.0 and NumPy 2.4.6.
+
+```sh
+python3 -I experiments/order_arrow.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --pacific "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/order_arrow_check.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/order_arrow.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --pacific "$D/S02/pacific_coda_data.csv" --simulate 40
+```
+
+Each takes about two minutes or less. Expect 49.5% (p .73) for the Pacific and 54.2% (p .066) for Dominica.
+
+Two more tables, S782M `codas.csv` and S28V `rsos211737_si_002.xlsx`, with [their analysis](order_arrow_transfer.py) and [separate check](order_arrow_transfer_check.py). Both refuse any other file. Add `--even 100` to the first for the planted worlds.
+
+```sh
+python3 -I experiments/order_arrow_transfer.py mediterranean "$D/S782M/codas.csv"
+python3 -I experiments/order_arrow_transfer.py caribbean "$D/S28V/rsos211737_si_002.xlsx"
+python3 -I experiments/order_arrow_transfer_check.py mediterranean "$D/S782M/codas.csv"
+python3 -I experiments/order_arrow_transfer_check.py caribbean "$D/S28V/rsos211737_si_002.xlsx"
+```
+
+Under a minute each. Expect 49.9% (p .51) and 52.3% (p .056). `--looks` after the Caribbean file gives the looks taken after the result: 53.4% for 2018 to 2020, 52.3% for 1981 to 1995 and 50.1% by number of clicks only.
+
+With `--even 100 --share .537 .55 .56` the first script plants an order that every neighbor obeys alike. `--clan PO` plants it in one clan. Expect 17, 58 and 94 of 100 for every clan. About 40 seconds for each share.
+
 ## Agreement scale
 
 [Plan](agreement-scale-plan.md) · [analysis](agreement_scale.py) · [separate check](agreement_scale_check.py) · [result](../theories/current/agreement-scale.md).
