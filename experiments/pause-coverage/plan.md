@@ -65,3 +65,12 @@ weighted in every fit. Check the four main losses under both weights
 with another optimiser. A reversal would qualify the direction of
 the small gain. No alternative weighting rescues a failed original
 criterion. These exploratory checks reuse all original dates.
+
+### Follow-up after the pooled scores
+
+The pooled overlap contrast changed sign after removing small dates
+and refitting. To distinguish sensitivity of the fits from the choice
+of test cases, hold the original predictions fixed and score just the
+same seven larger dates. Compare this to the restricted refit. Rebuild
+the 14 date counts from the independent sweep because the main run
+gave 15 rather than 16 cases on the seven small dates. No tuning.

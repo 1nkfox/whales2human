@@ -218,9 +218,12 @@ def run(rows):
     counts = Counter(a["day"] for a in rows)
     print("windows per day", sorted((str(day), n) for day, n in counts.items()))
     large = [a for a in rows if counts[a["day"]] > 3]
+    keep = np.array([counts[r["day"]] > 3 for r in rows])
     without = [a for a in rows if a["day"] != largest]
     for target in ("both", "any"):
-        pooled(rows, target, "all", score(rows, target, "all", n=999))
+        full = score(rows, target, "all", n=999)
+        pooled(rows, target, "all", full)
+        pooled(large, target, "omit small test dates only", full[keep])
         score(rows, target, "later", forward=True)
         score(greedy, target, "disjoint")
         for name, sample in [("omit largest", without), ("omit small dates", large)]:
