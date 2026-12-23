@@ -37,6 +37,8 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [Removing the common pulse](id-markrescue.md) still leaves 61,331 shared waveform samples between clips 227 and 251. Each remaining pulse context appears in the other clip.
 
+[Transitive overlap audit](id-pcmleak.md) extends the graph to all 362 crops. The 131 additional clips leave all 172 original labelled components unchanged at the 1,102-sample threshold.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.
