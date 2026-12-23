@@ -219,6 +219,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-481 · Depth band entries](layer-clocks.md) | The recipient was already in range in 69/130 runs. Of 61 entries, 40 show movement toward that depth before the cue minute. Fix the target independently of the caller's clock. |
 | [T-1819 · Following a change in hunting depth](layer-follow.md) | Only three forecasts could be scored in 2019 and seven on earlier tags. Test completed changes on new pairs with measured range, prey and sound arrivals. |
 | [T-485 · Competing sound paths](echo-assignments.md) | Check two overlapping series against synchronized recorders and independent source positions. |
+| [T02 · Interference at two receivers](receiver-overlap.md) | Compare the original pulse picker with blind marks on independently localized calls. The controlled effect did not carry over to the four Norwegian comparisons. |
 | [T-486 · Contact calls](contact-calls.md) | Independent three-whale encounters to test whether a caller copies one specific listener’s rhythm. |
 | [T-486 · Borrowed rhythm](borrowed-rhythm.md) | Three independently attributed voices with earlier 5R1 profiles and continuous timing across the next turn. |
 | [T-429 · April coda clock](coda-clock.md) | Revised #429 favors unshifted codas with pressure. No four-click coda opening was recovered. Check the 091a search-click correction against independently timed audio. |

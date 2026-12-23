@@ -4040,6 +4040,10 @@ last triple's range from 104 to 45 samples, crossing the 0.30 ms limit.
 A second implementation using direct-form filtering and time-domain
 products reproduced the evaluation counts and all 25 persistent locators.
 
+## Overlap on one receiver
+
+[Replay the matched recordings and controlled signal additions](receiver-overlap/README.md) for [T02](../theories/current/receiver-overlap.md). Includes the six-date Norway check, all primary misses and waveform recounts.
+
 ## First arrivals and pulse spacing
 
 [Results and exact replay](pulse-path.md#replay) · [Plans and failures](pulse-path-plan.md)
