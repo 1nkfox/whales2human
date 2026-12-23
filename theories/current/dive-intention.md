@@ -62,7 +62,7 @@ before the opening and tested slower travel during the ongoing rise or descent.
 Opening speed increased forecast error on both reused date panels. Compare the
 next rule with the recipient's speed and the sender's own motion on synchronized tags.
 
-The [paired-tag depth availability audit](../failed/buzz-target-coverage.md) found eight missing targets among 1,760 eligible windows. The difference by cue class disappeared without the largest pair. Future paired tests should report separately how eligibility before the cue and target availability affect the cases they keep.
+The [paired-tag baseline-mask audit](../failed/buzz-target-coverage.md) excluded eight next-minute targets among 1,760 eligible windows. Seven had finite depth with `fitBool_baseline = 0`, and one had no consecutive next row after a buzz on 241b. The matched difference disappeared without 241a/b and was under one percentage point in the depth-only sensitivity. Future paired tests should track prior eligibility, target-mask exclusions and measured-depth gaps.
 
 ## Proposed test
 
