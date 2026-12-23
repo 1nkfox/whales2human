@@ -48,7 +48,10 @@ def blocks(src,mode):
                 panel='early' if day<'2015-04-01' else 'late'
                 if mode=='two' and k[1:3] in extra:
                     continue
-                if mode in ('min','max'):
+                if mode=='labelled':
+                    if tag!=('sw133a' if 'sw133b' in roster[day] else max(roster[day])):
+                        continue
+                elif mode in ('min','max'):
                     if tag!=dict(min=min,max=max)[mode](roster[day]):
                         continue
                 elif tag not in tags:
@@ -79,7 +82,7 @@ def windows(src,mode='main'):
                 continue
             if segments[-1] and not 0<t-segments[-1][-1][0]<=10:
                 segments.append([])
-            segments[-1].append((t,t+sum(g),role,y,animal,i))
+            segments[-1].append((t,t+sum(g),role,y,animal,i,len(g)+1))
         for part in segments:
             if not part:
                 continue
