@@ -102,3 +102,36 @@ Group dates: 29 files, 05:45:07 summed audio duration, 09:22:02 summed sighting 
 
 [Replay](../../experiments/README.md#blue-panda-audit) · [Script](../../experiments/independent-recording-leads/blue_panda_audit.py) · [Aggregate output](../../experiments/independent-recording-leads/blue-output.txt).
 
+## Follow-up: DECAF Bahamas archive — identifiers are station-like, not motion tracks
+
+23 December 2026 · exploratory availability audit at the unchanged T-1575 eligibility gate. The earlier [S300P](../../SOURCES.md#s300p-paired-recording-search) screen cites the complete DECAF range catalogue; this pass retrieves the separate samples projection [S1575D](../../SOURCES.md#s1575d-decaf-bahamas-samples), not another recording family. Compare T-1575's earlier AUTEC ray-tracing screen and S1346A; possible overlap with other AUTEC recordings is unresolved without raw recording keys. No date is reserved or counted as an independent encounter.
+
+**Question:** does the public 2007 DECAF sample table contain multiple independently tracked whales, or do nominal organism identifiers merely index station detections? The original [provider description and column dictionary](https://seamap.env.duke.edu/dataset/680/html) describe individual hydrophone detections (one whale can appear on several sensors), approximate station positions and an original table with station, series, sampling and group count fields. [Ward et al. (2012)](https://doi.org/10.1111/j.1748-7692.2011.00560.x) report 297 h screened and 50 ten-minute samples for vocalizing-whale density estimation. This is valuable acoustic source separation work, but acoustic localization itself does not establish motion measured independently of the cue.
+
+**Actual acquisition:** GBIF complete occurrence response (version 1.0 metadata, October 2025 publication; live response 23 Dec 2026). The [query](https://api.gbif.org/v1/occurrence/search?datasetKey=366075de-36c8-4ae9-b483-deb6cab266e3&limit=300) returned all 49 rows, with `endOfRecords=true`, offset 0. Exploratory rule: count exact nonempty `organismID` values, exact numeric (latitude, longitude) pairs, exact `eventDate` timestamp strings and date prefixes; obtain one-to-one grouping counts, repeat IDs across timestamps, same-timestamp distinct-ID multiplicities and presence of candidate fields. Clock diagnostic takes seconds-of-day of eventDate minus eventTime modulo 86400, not a clock correction. No location coordinates or original rows are published.
+
+| Check | Result |
+| --- | ---: |
+| Projection rows / distinct date labels / exact timestamp labels | 49 / 5 / 13 |
+| Distinct nominal organism IDs / coordinate pairs | 20 / 20 |
+| IDs each mapping to exactly one coordinate pair | 20 / 20 |
+| Coordinates each mapping to exactly one ID | 20 / 20 |
+| IDs at more than one timestamp | 12 |
+| Same timestamp, distinct IDs | 2–6 across all 13 timestamps |
+| Timestamp groups with 2 / 3 / 4 / 5 / 6 IDs | 3 / 3 / 2 / 4 / 1 |
+| Rows with eventID, individualCount, behavior, media, samplingProtocol, organismRemarks or associatedMedia (each) | 0 / 49 |
+
+All 49 date-field clocks are five hours behind the Z-suffixed eventTime fields, modulo one day; the provider documentation calls the source timezone GMT. This is a conflict between field representations, not a validated offset. The one-to-one coordinate mapping, 12 recurring IDs with no change of station coordinate, and provider definition establish that the published coordinates do not measure animal trajectories. The ID pattern is station-like; the exact original station_id/series-to-organismID transformation cannot be verified without the complete source table. Thirteen groups of timestamp labels do **not** establish thirteen multi-whale encounters or 20 animals. Do not count the unrepresented sampling periods as silence.
+
+**Access limits:** the provider lists the separate complete range dataset [DOI 10.82144/55546033](https://doi.org/10.82144/55546033), already screened by S300P, and a broader original Case Study 2 download link (CREEM). Direct requests to the latter and the IPT sample archive/complete catalogue resource returned HTTP 503, the main station-sample HTML route 404 (indexed provider description remains readable), two indexed provider mirrors 503, OBIS dataset search timed out. The GBIF dataset search returned the sample but not the complete range dataset. None is evidence that underlying waveforms or cross-sensor assignments do not exist. Neither complete original table nor acoustic waveform, individual movement, validated common clock or receiver identity was obtained. The original study's number of simultaneous clicking animals was estimated acoustically, so even an original series label would not itself measure B independently.
+
+**Verification:** the Python audit is [here](../../experiments/independent-recording-leads/decaf_audit.py) with [pinned output](../../experiments/independent-recording-leads/decaf-output.txt). A separate SQLite aggregation on the same response yielded 49 rows, 20 IDs, 13 timestamp labels, 5 dates, 20 ID/coordinate groups, 20 coordinate groups, 12 IDs with multiple timestamps and 2–6 rows per timestamp, no duplicate ID within timestamp. A replay produced identical output; appending one newline to the response correctly failed the SHA guard. These are calculation checks, not biological replication.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS 'https://api.gbif.org/v1/occurrence/search?datasetKey=366075de-36c8-4ae9-b483-deb6cab266e3&limit=300' -o "$D/samples.json"
+python3 -I experiments/independent-recording-leads/decaf_audit.py "$D/samples.json"
+```
+
+The API snapshot hash is pinned; if bytes change, inspect the new response before running with `--allow-new-response` (exploratory only). See source credit and terms. **Verdict: zero additional eligible recipient-motion groups; no forecast, no change to four ranked retrieval routes.** Until original multi-sensor click associations *and* an independent second-animal motion measurement (e.g. synchronized tag or visual track) are obtained, this remains an unranked source limitation, not a new behavioral test. No external outreach.
+
