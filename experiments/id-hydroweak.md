@@ -72,3 +72,10 @@ below-threshold condition to choose a winner. Among the original
 below-threshold queries, 115 of 334 in May and seven of 143 in
 June had an added candidate within 3 ms. The top choice agreed
 with the time reference on 29 May queries and none in June.
+
+[Clock checks](id-weakclock.md) retained all 29 May agreements
+under corrections fitted only on earlier audio. [Reciprocity](id-weakveto.md)
+retained 21 at 73 May offers, yet returned 74 offers after replacing
+the minute. In [earlier windows](id-weakhold.md) blind retrieval
+agreed four times in May and never in June. Reciprocity lost all
+four. We cannot recommend this filter for assigning weak events.
