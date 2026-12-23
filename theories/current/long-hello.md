@@ -60,6 +60,7 @@ An exchange is a run of calls of any whale without a silence of 60 s, 6 calls or
 | Only calls of the side that began, wearer or other | +1.21 | .0002 |
 | The last call in place of the first | +0.31 | .09 |
 
+- **It is not that a whale with long calls begins** (`same_whale.py`, after the scores). The whale that begins makes its own first call longer than its own later calls in the same exchange: +0.98 clicks (+0.40 to +1.59), above zero on 10 of 14 dates, p = .004 by sign flips over dates, 101 exchanges. A whale that joins later does not do so with any sureness: +0.45 (−0.24 to +1.30), p = .18, 122 cases. So the length goes with opening the talk, and not with the whale or with its own first word.
 - **It is clearest on the way down.** Of 34 exchanges that begin while the wearer goes down 9 open with 8R and 7 with 9i. Among the later calls these types make 4% and 3%, and 5R1 takes over ([#1947](https://github.com/DenisSergeevitch/whales2human/pull/1947)). It is +1.6 clicks there, on 10 of 14 dates.
 - **Near the surface** 10 of 52 open with 10i, which makes 5% of the later calls. By dates that is less even, 5 of 10.
 - **On the way up** there is nothing (−0.1, 16 exchanges).

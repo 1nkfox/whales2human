@@ -9,6 +9,7 @@ E=experiments/long-hello
 python3 -I $E/score.py S782M_codas.csv S02_pacific.csv S04 --real      # the vote, also --planted (slow for the Pacific)
 python3 -I $E/check.py S782M_codas.csv S02_pacific.csv                 # second program
 python3 -I $E/look.py S19A.csv S06 S06_NEW                             # the look at Dominica, and attempts to break it
+python3 -I $E/same_whale.py S19A.csv                                   # the first call against later calls of the same whale
 python3 -I $E/may.py S782M_codas.csv S02_pacific.csv S04               # 2018 without doubled worksheets
 ```
 
