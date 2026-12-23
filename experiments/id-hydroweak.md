@@ -79,3 +79,8 @@ retained 21 at 73 May offers, yet returned 74 offers after replacing
 the minute. In [earlier windows](id-weakhold.md) blind retrieval
 agreed four times in May and never in June. Reciprocity lost all
 four. We cannot recommend this filter for assigning weak events.
+
+[Split-band checks](id-weakbands.md) found 32 May timing agreements
+using the upper band and 11 using the lower band. Neither recovered
+any in June. Testing the alignment in the other band did not reliably
+distinguish the correct recording minute from a different one.
