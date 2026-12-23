@@ -7,6 +7,9 @@ from scipy.stats import binom, binomtest
 
 d = pd.read_csv(sys.argv[1], low_memory=False)
 d = d[d.Tag != "sw133b"]
+hebrew = {"מרץ": "3", "אפר": "4", "מאי": "5"}  # the table spells some dates twice
+parts = d.Date.astype(str).str.replace("/", "-").str.split("-", expand=True)
+d["Date"] = pd.to_datetime(dict(year=parts[2].astype(int), month=[int(next((v for k, v in hebrew.items() if m.startswith(k)), m)) for m in parts[1]], day=parts[0].astype(int)))
 n = d.groupby(["Date", "Tag"], sort=False).size().reset_index(name="n")
 d = d.merge(n.loc[n.groupby("Date").n.idxmax(), ["Date", "Tag"]]).sort_values(["Date", "Whale", "TsTo"], kind="stable")
 G = np.nan_to_num(d[[f"ICI{k}" for k in range(1, 41)]].to_numpy(float))

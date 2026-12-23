@@ -13,6 +13,15 @@ random.seed(1)
 LIMIT, WAIT = .10, 10.
 
 
+MONTHS = {"מרץ": "03", "אפר": "04", "מאי": "05"}  # S19A spells some dates twice, 31-03-2015 and 31-מרץ-2015
+
+
+def day_of(text):
+    d, m, y = text.replace("/", "-").split("-")
+    m = next((v for k, v in MONTHS.items() if m.startswith(k)), m)
+    return f"{y}-{int(m):02d}-{int(d):02d}"
+
+
 def calls(path):
     """Calls of each caller on one tag a day (the one with most calls), in time order."""
     out, size = defaultdict(list), defaultdict(int)
@@ -22,6 +31,7 @@ def calls(path):
                 continue
             g = [float(r[f"ICI{k}"] or 0) for k in range(1, 41)]
             g = [x for x in g if x > 0]
+            r["Date"] = day_of(r["Date"])
             size[r["Date"], r["Tag"]] += 1
             if len(g) >= 2:
                 out[r["Date"], r["Tag"], r["Whale"]].append((float(r["TsTo"]), g, r["guy_coda_type"]))
