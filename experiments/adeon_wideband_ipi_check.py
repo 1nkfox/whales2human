@@ -339,13 +339,17 @@ def _load_data(csv_path: Path) -> list[dict]:
     with csv_path.open(newline="") as f:
         for r in csv.DictReader(f):
             d = dict(r)
-            for k in ("n_whales", "day_max_whales", "n_whale_minutes", "rec_minutes", "n_recs_day", "day_n_sel", "pair_both_qual"):
+            for k in (
+                "n_whales", "day_max_whales", "n_whale_minutes", "rec_minutes", "n_recs_day",
+                "bef_bytes_read", "bef_full_size", "aft_bytes_read", "aft_full_size",
+                "bef_n_sel", "aft_n_sel", "day_n_sel", "pair_both_qual",
+            ):
                 d[k] = int(r[k])
             for k in (
                 "med_depth_m", "med_range_m", "single_dz_m", "day_ipi_ms", "day_z_joint_h",
                 "day_med_snr_db", "pair_dipi_ms", "day_cep_ipi_ms",
-                "bef_ipi_ms", "bef_z_joint_h", "bef_cep_ipi_ms", "bef_z_cep_h",
-                "aft_ipi_ms", "aft_z_joint_h", "aft_cep_ipi_ms", "aft_z_cep_h",
+                "bef_ipi_ms", "bef_z_joint_h", "bef_cep_ipi_ms", "bef_z_cep_h", "bef_med_snr_db",
+                "aft_ipi_ms", "aft_z_joint_h", "aft_cep_ipi_ms", "aft_z_cep_h", "aft_med_snr_db",
                 "bef_lg_nonharm_z", "aft_lg_nonharm_z", "bef_quiet_z_joint_h", "aft_quiet_z_joint_h",
             ):
                 d[k] = _parse_float(r.get(k))
@@ -358,15 +362,15 @@ def _verify_csv_and_sha_integrity(all_rows: list[dict], sha_path: Path) -> None:
     """Independently verify split labels, per-file -> day aggregation, and SHA-256 manifest coverage."""
     if len(all_rows) != 249:
         raise AssertionError(f"Expected 249 station-days, got {len(all_rows)}")
-    expected_objs: set[str] = set()
+    expected_objs: dict[str, tuple[int, int]] = {}
     for r in all_rows:
         sd = r["station_day"]
         is_dev = r["season"] == "2018-2019" and r["site"] == "ble" and "2018-11-01" <= r["date"] <= "2019-01-31"
         expected_split = "DEV" if is_dev else ("BLIND_PEEKED" if sd in PRIOR_PEEK_S3_DAYS else "BLIND_UNTOUCHED")
         if r["split"] != expected_split:
             raise AssertionError(f"Split mismatch on {sd}: {r['split']} != {expected_split}")
-        expected_objs.add(r["bef_obj"])
-        expected_objs.add(r["aft_obj"])
+        expected_objs[r["bef_obj"]] = (r["bef_bytes_read"], r["bef_full_size"])
+        expected_objs[r["aft_obj"]] = (r["aft_bytes_read"], r["aft_full_size"])
 
         bq = r["bef_z_joint_h"] is not None and r["bef_z_joint_h"] >= 4.5
         aq = r["aft_z_joint_h"] is not None and r["aft_z_joint_h"] >= 4.5
@@ -380,19 +384,31 @@ def _verify_csv_and_sha_integrity(all_rows: list[dict], sha_path: Path) -> None:
         if bq and aq and abs(r["aft_ipi_ms"] - r["bef_ipi_ms"]) <= 0.50:
             exp_ipi = round(0.5 * (r["bef_ipi_ms"] + r["aft_ipi_ms"]), 4)
             exp_z = max(r["bef_z_joint_h"], r["aft_z_joint_h"])
+            exp_snr = round(0.5 * (r["bef_med_snr_db"] + r["aft_med_snr_db"]), 2)
+            exp_nsel = r["bef_n_sel"] + r["aft_n_sel"]
         elif bq and (not aq or r["bef_z_joint_h"] >= r["aft_z_joint_h"]):
             exp_ipi = r["bef_ipi_ms"]
             exp_z = r["bef_z_joint_h"]
+            exp_snr = r["bef_med_snr_db"]
+            exp_nsel = r["bef_n_sel"]
         elif aq:
             exp_ipi = r["aft_ipi_ms"]
             exp_z = r["aft_z_joint_h"]
+            exp_snr = r["aft_med_snr_db"]
+            exp_nsel = r["aft_n_sel"]
         else:
             exp_ipi = None
             exp_z = None
+            exp_snr = None
+            exp_nsel = 0
         if (exp_ipi is None) != (r["day_ipi_ms"] is None) or (exp_ipi is not None and abs(r["day_ipi_ms"] - exp_ipi) > 2e-4):
             raise AssertionError(f"day_ipi_ms mismatch on {sd}: {r['day_ipi_ms']} vs {exp_ipi}")
         if (exp_z is None) != (r["day_z_joint_h"] is None) or (exp_z is not None and abs(r["day_z_joint_h"] - exp_z) > 2e-3):
             raise AssertionError(f"day_z_joint_h mismatch on {sd}: {r['day_z_joint_h']} vs {exp_z}")
+        if (exp_snr is None) != (r["day_med_snr_db"] is None) or (exp_snr is not None and abs(r["day_med_snr_db"] - exp_snr) > 0.02):
+            raise AssertionError(f"day_med_snr_db mismatch on {sd}: {r['day_med_snr_db']} vs {exp_snr}")
+        if r["day_n_sel"] != exp_nsel:
+            raise AssertionError(f"day_n_sel mismatch on {sd}: {r['day_n_sel']} != {exp_nsel}")
 
         bcq = r["bef_z_cep_h"] is not None and r["bef_z_cep_h"] >= 4.5
         acq = r["aft_z_cep_h"] is not None and r["aft_z_cep_h"] >= 4.5
@@ -407,18 +423,22 @@ def _verify_csv_and_sha_integrity(all_rows: list[dict], sha_path: Path) -> None:
         if (exp_cep is None) != (r["day_cep_ipi_ms"] is None) or (exp_cep is not None and abs(r["day_cep_ipi_ms"] - exp_cep) > 2e-4):
             raise AssertionError(f"day_cep_ipi_ms mismatch on {sd}: {r['day_cep_ipi_ms']} vs {exp_cep}")
 
-    if sha_path.exists():
-        sha_objs: set[str] = set()
-        for lineno, raw in enumerate(sha_path.read_text().splitlines(), 1):
-            ln = raw.strip()
-            if not ln or ln.startswith("#"):
-                continue
-            parts = ln.split()
-            if len(parts) < 2 or len(parts[0]) != 64 or any(c not in "0123456789abcdefABCDEF" for c in parts[0]):
-                raise AssertionError(f"Malformed SHA line {lineno}: {ln}")
-            sha_objs.add(parts[1])
-        if sha_objs != expected_objs:
-            raise AssertionError(f"SHA manifest mismatch: {len(sha_objs)} manifest objs vs {len(expected_objs)} CSV objs")
+    if not sha_path.exists():
+        raise AssertionError(f"Required SHA-256 manifest missing: {sha_path}")
+    sha_objs: dict[str, tuple[int, int]] = {}
+    for lineno, raw in enumerate(sha_path.read_text().splitlines(), 1):
+        ln = raw.strip()
+        if not ln or ln.startswith("#"):
+            continue
+        parts = ln.split()
+        if len(parts) < 3 or len(parts[0]) != 64 or any(c not in "0123456789abcdefABCDEF" for c in parts[0]):
+            raise AssertionError(f"Malformed SHA line {lineno}: {ln}")
+        if not parts[2].startswith("bytes=") or "/" not in parts[2]:
+            raise AssertionError(f"Malformed bytes field on SHA line {lineno}: {ln}")
+        br_s, fs_s = parts[2][6:].split("/", 1)
+        sha_objs[parts[1]] = (int(br_s), int(fs_s))
+    if sha_objs != expected_objs:
+        raise AssertionError(f"SHA manifest mismatch: {len(sha_objs)} manifest entries vs {len(expected_objs)} CSV entries")
 
 
 def _cluster_encounters(rows: list[dict], max_gap: int = 2) -> list[dict]:
@@ -871,7 +891,7 @@ def recursive_parity_check(primary, companion, path: str = "$") -> dict:
 
 
 def run_selftest() -> int:
-    """Negative mutation selftest proving the recursive validator fails closed on 10 distinct corruptions."""
+    """Negative mutation selftest proving the recursive validator fails closed on 14 distinct corruptions."""
     base = {
         "accounting": {"blind_total": 229, "blind_ipi_summary_ms": {"med": 3.125}},
         "H1_primary_blind": {
@@ -901,7 +921,7 @@ def run_selftest() -> int:
     m = copy.deepcopy(base); m["accounting"]["blind_total"] = 228; mutations.append(("int_drift", m))
     # 8. String mismatch
     m = copy.deepcopy(base); m["H1_primary_blind"]["H1a_group_rate"]["large_ge_k"] = "3/20"; mutations.append(("str_drift", m))
-    # 9. MC p-value drift beyond 0.025
+    # 9. MC p-value drift beyond binomial-SE bound
     m = copy.deepcopy(base); m["H1_primary_blind"]["H1b_spearman_ipi_nw"]["p_perm"] = 0.05; mutations.append(("mc_p_drift", m))
     # 10. Bool vs int type confusion
     m = copy.deepcopy(base); m["H1_primary_blind"]["power_gate_met"] = 1; mutations.append(("bool_int_type", m))

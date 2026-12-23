@@ -20,7 +20,7 @@ See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay
 [ADEON wideband IPI report](../theories/current/adeon-wideband-ipi.md) ·
 [plan frozen before blind extraction](adeon-wideband-ipi-plan.md). Replays all
 frozen primary tables, sensitivity checks (`S1–S7`), the independent companion
-parity check, and every post-hoc audit table offline in pure Python 3.12 stdlib
+parity check, and core post-hoc sensitivity tables offline in pure Python 3.12 stdlib
 using committed [adeon-wideband-ipi-days.csv](adeon-wideband-ipi-days.csv),
 [adeon-wideband-ipi.sha256](adeon-wideband-ipi.sha256), and existing
 `experiments/adeon/*.csv` tables (no external packages or network needed).
@@ -38,23 +38,26 @@ excluded [`16/20` qualifying], `130/219` untouched, `103` post-abstention /
 mean recording track IDs `2.4186` vs `3.9125` (`p = 0.0156`), `IPI(nw>=3)` vs
 `IPI(nw<=2)` medians `3.1328` vs `4.0391 ms` (`p = 0.0415`), partial Spearman
 `r = -0.2408` (`p = 0.0047`; plan-text covs `-0.2994`, `p = 0.0007`; same-minute
-`max_sim_1min` raw `r = -0.3061`, `p = 0.0002`, MW `p = 0.0028`; `S2` `103`
-encounters `r = -0.2172`, `p = 0.0365`; `100` pre-abstention encounters
-`r = -0.2144`, `p = 0.0418`; `WIL` alone reversed `r = +0.1705`); `H2a` mixed /
-not confirmed (`SMALL` day-table weight `86.63%`, day binomial `p = 0.211`,
-primary-recording-only `shared-course` `r = -0.3119`, `p = 0.0582`; normalized
-`click-pace` `r = +0.103`, `p = 0.656`); `H2b` `n_whales >= 2` median
-`|ΔIPI| = 0.0937 ms` vs `0.3984 ms` within-stratum shuffle (`0.4790 ms` strict
-derangement, `p = 0.0001`, `r = 0.9234`; `max_sim_1min >= 2` `n = 40`,
-`p = 0.0016`); `H3a` 3-site Kruskal-Wallis excl. `CHB` `H = 17.784`
-(`p = 0.0002`, 4-site `H = 26.3198`; `BLE 3.0781` vs `SAV 3.9922` `p = 0.0041`
-and `WIL 4.3125 ms` `p = 0.0002`; `SAV` vs `WIL` `p = 0.3006`); `H3b` depth
-null (`partial r = -0.0506`, `p = 0.5722`; plan-cov `-0.0491`, `p = 0.5768`);
-`H4` underpowered (`n = 3`); `S7` quiet-window baseline `21/458` at `Z >= 4.5`
-(`5/458` at `Z >= 5.5`), hidden secondary peaks `0/47` at `n_whales >= 3` and
-`2/64` at `n_whales >= 2`. The companion verifier prints
-`SELFTEST PASS: 14/14` and `"passed": true` with `max_diffs.det_float = 0.0`
-across `456` deterministic floats and `241` exact fields.
+`max_sim_1min` raw `r = -0.3061`, `p = 0.0002`, frozen partial `-0.2562`, plan
+partial `-0.2987`, MW `p = 0.0028`; `S2` `103` encounters `r = -0.2172`,
+`p = 0.0365`; `100` pre-abstention encounters sum-`n_sel` `r = -0.2045`,
+`p = 0.0542`, plan covs `-0.2579`, `p = 0.0128`; `WIL` alone non-significant
+reversal `r = +0.1705`, `p = 0.3564`); `H2a` mixed / not confirmed (`SMALL`
+day-table weight `86.63%`, day binomial `p = 0.211`, primary-recording-only
+`shared-course` `r = -0.3119`, `p = 0.0582` and `shared-depth` `r = -0.4031`,
+`p = 0.0121`; normalized `click-pace` `r = +0.103`, `p = 0.656`); `H2b`
+`n_whales >= 2` median `|ΔIPI| = 0.0937 ms` vs `0.3984 ms` within-stratum
+shuffle (`0.4790 ms` strict derangement, `p = 0.0001`, `r = 0.9234`;
+`max_sim_1min >= 2` `n = 40`, `p = 0.0016`); `H3a` 3-site Kruskal-Wallis excl.
+`CHB` `H = 17.784` (`p = 0.0002`, 4-site `H = 26.3198`; `BLE 3.0781` vs
+`SAV 3.9922` `p = 0.0041` and `WIL 4.3125 ms` `p = 0.0002`; `SAV` vs `WIL`
+`p = 0.3006`); `H3b` depth null (`partial r = -0.0506`, `p = 0.5722`; plan-cov
+`-0.0491`, `p = 0.5768`); `H4` underpowered (`n = 3`); `S7` quiet-window
+baseline `21/458` at `Z >= 4.5` (`5/458` at `Z >= 5.5`), hidden secondary peaks
+`0/47` at `n_whales >= 3` and `2/64` at `n_whales >= 2`. The companion verifier
+prints `SELFTEST PASS: 14/14` and `"passed": true` with
+`max_diffs.det_float = 0.0` across `456` deterministic floats and `241` exact
+fields.
 
 To re-extract [adeon-wideband-ipi-days.csv](adeon-wideband-ipi-days.csv) and
 [adeon-wideband-ipi.sha256](adeon-wideband-ipi.sha256) from the public NOAA

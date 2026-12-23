@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Pure Python 3.12 stdlib post-hoc audit & sensitivity replay for the ADEON 375-512 kHz IPI study.
 
-Reproduces every post-hoc and review-audit number reported in theories/current/adeon-wideband-ipi.md
-strictly offline from experiments/adeon-wideband-ipi-days.csv and experiments/adeon/*.csv without
+Reproduces the core post-hoc and review-audit sensitivity tables reported in
+theories/current/adeon-wideband-ipi.md strictly offline from
+experiments/adeon-wideband-ipi-days.csv and experiments/adeon/*.csv without
 modifying the frozen primary scorer (experiments/adeon_wideband_ipi_score.py).
 
 Usage:
@@ -338,9 +339,16 @@ def run_posthoc(csv_path: Path = sc.DEFAULT_CSV) -> dict:
         for vs in ([r["day_ipi_ms"] for r in s3_z55 if r["site"] == s],)
         if vs
     }
+    n_partner_lt_5p5 = sum(
+        1 for r in qual
+        if r["day_z_joint_h"] >= 5.5 and r["pair_both_qual"] == 1
+        and abs(r["pair_dipi_ms"]) <= 0.50
+        and (r["bef_z_joint_h"] < 5.5 or r["aft_z_joint_h"] < 5.5)
+    )
     reagg_s3 = {
         "strict_Z5p5_per_file": {
             "n_qual": len(s3_z55),
+            "n_partner_lt_5p5_in_frozen": n_partner_lt_5p5,
             "n_ipi_changed_vs_frozen": sum(1 for r in s3_z55 if abs(r["day_ipi_ms"] - next(q["day_ipi_ms"] for q in qual if q["station_day"] == r["station_day"])) > 1e-4),
             "raw_spearman": reagg_z55_h1["H1b_spearman_ipi_nw"],
             "partial_frozen_covs": reagg_z55_h1["H1b_partial_spearman_ipi_nw"],
@@ -381,23 +389,23 @@ def run_posthoc(csv_path: Path = sc.DEFAULT_CSV) -> dict:
                     "med_depth_m": statistics.median([x["med_depth_m"] for x in cl]),
                     "med_range_m": statistics.median([x["med_range_m"] for x in cl]),
                     "day_med_snr_db": statistics.median([x["day_med_snr_db"] for x in qcl if x["day_med_snr_db"] is not None]),
-                    "day_n_sel": int(statistics.median([x["day_n_sel"] for x in qcl])),
+                    "day_n_sel": sum(x["day_n_sel"] for x in qcl),
                 })
     r_e100_f, p_e100_f = sc.partial_spearman([x["day_ipi_ms"] for x in enc_100], [float(x["n_whales"]) for x in enc_100], sc.build_confounder_matrix(enc_100, True), rng)
     r_e100_p, p_e100_p = sc.partial_spearman([x["day_ipi_ms"] for x in enc_100], [float(x["n_whales"]) for x in enc_100], _plan_design(enc_100, True, True), rng)
     r_ec, p_ec = sc.partial_spearman([x["day_ipi_ms"] for x in enc_clean_days], [float(x["n_whales"]) for x in enc_clean_days], sc.build_confounder_matrix(enc_clean_days, True), rng)
     enc103_nw5 = sc.score_h1(enc_103, rng, small_lt=4.0, large_ge=4.2, group_ge=5)["H1a_group_rate"]
-    enc103_nw7_sm = sum(1 for x in enc_103 if x["n_whales"] >= 7 and x["day_ipi_ms"] < 4.0)
-    enc103_nw7_tot = sum(1 for x in enc_103 if x["n_whales"] >= 7)
+    enc103_nw7_ipis = sorted(x["day_ipi_ms"] for x in enc_103 if x["n_whales"] >= 7)
 
     encounters_audit = {
         "pre_abstention_n_encounters": len(enc_100),
-        "pre_abstention_partial_frozen_covs": {"r": round(r_e100_f, 4), "p_perm": round(p_e100_f, 6)},
+        "pre_abstention_partial_sum_nsel": {"r": round(r_e100_f, 4), "p_perm": round(p_e100_f, 6)},
         "pre_abstention_partial_plan_covs": {"r": round(r_e100_p, 4), "p_perm": round(p_e100_p, 6)},
         "encounter_clean_s1_n_days": len(enc_clean_days),
         "encounter_clean_s1_partial_frozen_covs": {"r": round(r_ec, 4), "p_perm": round(p_ec, 6)},
         "encounters_103_nw_ge5": enc103_nw5,
-        "encounters_103_nw_ge7_small": f"{enc103_nw7_sm}/{enc103_nw7_tot}",
+        "encounters_103_nw_ge7_small": f"{sum(1 for x in enc103_nw7_ipis if x < 4.0)}/{len(enc103_nw7_ipis)}",
+        "encounters_103_nw_ge7_ipi_range_ms": [round(min(enc103_nw7_ipis), 4), round(max(enc103_nw7_ipis), 4)],
     }
 
     # 7. H2b derangement, per-site / per-season breakdown, and bracket time gaps
@@ -420,10 +428,17 @@ def run_posthoc(csv_path: Path = sc.DEFAULT_CSV) -> dict:
             "med_abs_dipi_ms": round(statistics.median(ad), 4),
             "spearman_r": round(rsp, 4),
         }
+    nw1_pairs = [r for r in pairs_all if r["n_whales"] == 1]
+    nw1_strata = collections.Counter((r["site"], r["season"]) for r in nw1_pairs)
+    nw1_n_perms = 1
+    for c in nw1_strata.values():
+        nw1_n_perms *= math.factorial(c)
     h2b_audit = {
         "pair_dt_s_min": round(min(dts), 1),
         "pair_dt_s_max": round(max(dts), 1),
         "n_pairs_gt_1200s": sum(1 for d in dts if d > 1200.0),
+        "single_whale_n_strata": len(nw1_strata),
+        "single_whale_total_distinct_perms": nw1_n_perms,
         "derangement_blind_nw_ge2": _derange_null([r for r in pairs_all if r["n_whales"] >= 2], rng),
         "derangement_untouched_nw_ge2": _derange_null([r for r in unt if r["pair_both_qual"] == 1 and r["n_whales"] >= 2], rng),
         "derangement_strict_Z5p5_nw_ge2": _derange_null(
