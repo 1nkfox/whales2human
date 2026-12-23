@@ -71,6 +71,13 @@ possible. Dependence across exclusions and common recordings limits
 precision. These systematic shifts do not estimate how often anchors
 are misplaced or verify the source of a click.
 
+## Can the energy at the cut boundary predict the change?
+
+A [nested date check](id-edgeenergy.md) tested whether the energy
+leaving the original cut helped predict changes beyond the original
+scores. It failed the directional controls. The energy measurement
+did not consistently improve prediction in both directions.
+
 ## Replay
 
 Credit Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues),
