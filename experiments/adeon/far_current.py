@@ -12,7 +12,7 @@ import far_first
 
 current.TABLE = current.HERE / "far-current.csv"
 SITES = {"hat": (35.19968, -75.01983, 296), "jax": (30.494, -80.00233, 317), "vac": (37.24621, -74.51316, 212)}
-DRAWS, METRES = 2000, (500, 4000)
+DRAWS, METRES, DEPTHS = 2000, (500, 4000), (50, 150, 250)
 
 
 def rows(files):
@@ -37,8 +37,8 @@ def rows(files):
 
 
 def carried(day, r, sea, speed, depth, scale=1.0, one_year=False, seed=1):
-    """Scores of whales with a course of their own each and the current of the day in common"""
-    rng = np.random.default_rng(seed)
+    """Scores of whales with a course of their own each and the current of the day in common. Second row: the same pairs, one whale taken from another day."""
+    rng, other = np.random.default_rng(seed), np.random.default_rng(seed + 1000)      # two streams: the second row was added later and leaves the first as it was
     dates, water = sea
     v = np.array([[np.interp(depth, current.LEVELS, m[:, k]) for k in (0, 1)] for m in water]) * scale
     days, i = np.unique(day, return_inverse=True)
@@ -46,7 +46,7 @@ def carried(day, r, sea, speed, depth, scale=1.0, one_year=False, seed=1):
     ordinal = np.array([m.toordinal() for m in dates])
     pools = [np.flatnonzero((month - int(d[7:9]) + 1) % 12 <= 2) for d in days]
     calendar = [current.dt.date(2000, int(d[7:9]), min(int(d[9:]), 28)).timetuple().tm_yday for d in days]
-    out = np.zeros(DRAWS)
+    out = np.zeros((2, DRAWS))
     for n in range(DRAWS):
         if one_year:
             start = current.dt.date(int(rng.integers(1994, 2015)), 1, 1).toordinal()
@@ -61,8 +61,14 @@ def carried(day, r, sea, speed, depth, scale=1.0, one_year=False, seed=1):
             u = speed * np.c_[np.cos(course), np.sin(course)] + c[i]
             side = -np.sin(r[:, k]) * u[:, 0] + np.cos(r[:, k]) * u[:, 1]
             z.append(np.clip(np.degrees(60 * side / metres) / r[:, k + 1] + rng.normal(size=len(day)), -far.CUT, far.CUT))
-        x = r[:, 0] * z[0] * z[1]
-        out[n] = x.sum() / abs(x).sum()
+        j = (i + other.integers(1, len(days), len(i))) % len(days)               # a stranger at the bearing of the second whale
+        course, metres = other.uniform(0, 2 * np.pi, len(day)), other.uniform(*METRES, len(day))
+        u = speed * np.c_[np.cos(course), np.sin(course)] + c[j]
+        side = -np.sin(r[:, 4]) * u[:, 0] + np.cos(r[:, 4]) * u[:, 1]
+        z.append(np.clip(np.degrees(60 * side / metres) / r[:, 5] + other.normal(size=len(day)), -far.CUT, far.CUT))
+        for m in (0, 1):
+            x = r[:, 0] * z[0] * z[m + 1]
+            out[m, n] = x.sum() / abs(x).sum()
     return out
 
 
@@ -76,15 +82,20 @@ def score(table, site):
     speed = np.hypot(sea[1][..., 0], sea[1][..., 1])
     print(f"{table}, {site}: {len(day)} pairs on {len(np.unique(day))} station-days, whales {real:+.2f}")
     print("  current in the model, m/s, median and 95%: " + ", ".join(f"{z} m {np.median(speed[:, k]):.2f} {np.percentile(speed[:, k], 95):.2f}" for k, z in enumerate(current.LEVELS) if z in (0, 50, 150, 250)))
-    show = lambda name, x: print(f"  {name:44s} middle {np.median(x):+.2f}, 99% below {np.percentile(x, 99):+.2f}, reach half of the whales' score in {np.mean(x >= real / 2):.1%}, all of it in {np.mean(x >= real):.1%}")
-    for z in (50, 150, 250):
+    half, full = (0.28, 0.56) if "first" in table else (real / 2, real)      # the plan names the score of all sites together
+    strange = far.strangers(files).mean()
+    print(f"  whales of other days in the same directions {strange:+.2f}, so the common course beyond them is {real - strange:+.2f}")
+
+    def show(name, x):
+        d = x[0] - x[1]
+        print(f"  {name:36s} middle {np.median(x[0]):+.2f}, 99% below {np.percentile(x[0], 99):+.2f}, reach {half:+.2f} in {np.mean(x[0] >= half):.1%}, {full:+.2f} in {np.mean(x[0] >= full):.1%}"
+              f" | beyond strangers: middle {np.median(d):+.2f}, 99% below {np.percentile(d, 99):+.2f}, reach the whales' in {np.mean(d >= real - strange):.1%}")
+    for z in DEPTHS:
         show(f"planned: own speed 1.0 m/s, {z} m", carried(day, r, sea, 1.0, z))
     show("no current", carried(day, r, sea, 1.0, 150, 0.0))
-    for z in (50, 150, 250):
-        show(f"own speed 0.7 m/s, {z} m", carried(day, r, sea, 0.7, z))
-        show(f"own speed 1.4 m/s, {z} m", carried(day, r, sea, 1.4, z))
-        show(f"days of one year, 1.0 m/s, {z} m", carried(day, r, sea, 1.0, z, one_year=True))
-        show(f"currents doubled, 1.0 m/s, {z} m", carried(day, r, sea, 1.0, z, 2.0))
+    for name, speed, scale, one in (("own speed 0.7 m/s", 0.7, 1, False), ("own speed 1.4 m/s", 1.4, 1, False), ("days of one year", 1.0, 1, True), ("currents doubled", 1.0, 2, False)):
+        for z in DEPTHS:
+            show(f"{name}, {z} m", carried(day, r, sea, speed, z, scale, one))
 
 
 if __name__ == "__main__":

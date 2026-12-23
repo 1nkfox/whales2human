@@ -1,8 +1,12 @@
 """What the plan for 2017-2018 reports next to the score, without a vote. Written before the directions of that season were scored.
 
-    python3 far_first.py far-first-test.csv          from the tables, a minute"""
+    python3 far_first.py far-first-test.csv          from the tables, a minute
+    python3 far_first.py files far-first-files.csv WORK [WORK ...]     every recording read: bytes and MD5 of its four files, from the archive (written after the score)"""
 import csv
+import json
 import sys
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -64,7 +68,28 @@ def show(name, files, rng):
     print(f"  strangers 95% below {np.percentile(v, 95):+.2f}, p {(1 + (v >= s).sum()) / (len(v) + 1):.4f}")
 
 
+def files(out, works):
+    api = "https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o?"
+    with open(out, "w") as f:
+        f.write("recording,bytes,md5_1,md5_2,md5_3,md5_4\n")
+        for w in map(Path, works):
+            index, md5 = {r[0].split(".flac")[0]: r for r in json.loads((w / "index.json").read_text())["files"]}, {}
+            need = sorted(p.stem for p in (w / "clicks").glob("*.npz"))
+            for folder in sorted({n.rsplit("/", 1)[0] for k in need for n in index[k][2]}):
+                q = dict(prefix=folder + "/", maxResults=1000, fields="nextPageToken,items(name,md5Hash)")
+                while True:
+                    with urllib.request.urlopen(api + urllib.parse.urlencode(q), timeout=60) as r:
+                        page = json.load(r)
+                    md5.update({x["name"]: x["md5Hash"] for x in page.get("items", [])})
+                    if "nextPageToken" not in page:
+                        break
+                    q["pageToken"] = page["nextPageToken"]
+            f.writelines(f"{k},{index[k][1]},{','.join(md5[n] for n in index[k][2])}\n" for k in need)
+
+
 def main():
+    if sys.argv[1:2] == ["files"]:
+        return files(sys.argv[2], sys.argv[3:])
     rng = np.random.default_rng(0)
     spent = {r["station_day"] for r in csv.DictReader(open(HERE / "far-spent.csv"))}
     second = until(far.read(HERE / "far-test.csv")[0], LAST_TEST)

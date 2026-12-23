@@ -48,3 +48,11 @@ Reported without a vote: the mean over station-days when each counts the same, a
 
 As in the [earlier plan](far-plan.md#what-else-could-give-a-positive-score). **A current that carries all whales is not excluded** by a pass. At 8 kHz the pitch of a click no longer separates sperm whales from others, so we also report the rhythm.
 A shared course is a shared situation and no evidence that one whale listens to another.
+
+## Outcome, 23 December 2026, 02:20 UTC
+
+**Held.** +0.56 (0.22 to 0.88) from 77 pairs on 15 station-days, strangers 95% below +0.23, p .0005. 13 of the 15 days are from HAT. [All output](far-first-test.txt), [page](../../discoveries/shared-course-hatteras.md).
+
+- AMAR375 stayed out: 33% of its loud clicks fit one array shape, 80% needed.
+- "Not on all days", as the table above puts it, is more than the data show. Days differ no more than chance gives ([side reports](far-first-side.txt)).
+- [`far_first.py`](far_first.py) was written before the score, [`far_first_after.py`](far_first_after.py) and [`far_current.py`](far_current.py) after it.

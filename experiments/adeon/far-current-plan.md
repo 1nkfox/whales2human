@@ -19,3 +19,9 @@ HYCOM + NCODA GOFS 3.1 reanalysis, as in `current.py`: 1,607 moments from 1994 t
 
 **Current ruled out at HAT** if 99% of the draws at 1.0 m/s stay below +0.28, half of the score, at all three depths. **Current stays the main rival** if 5% or more of the draws reach +0.56 at any of the three depths. Anything between is inconclusive.
 Also shown, without a verdict: the outer speeds, the days of a season taken from one year of the model, currents doubled, and the same for the pairs of VAC in 2018-2019 and 2019-2020.
+
+## Outcome, 23 December 2026
+
+**Inconclusive.** At 1.0 m/s the draws reach +0.56 in 4.2% at 50 m, in 0.1% at 150 m and 250 m. 99% of them stay below +0.67, +0.45 and +0.45, so the current is not ruled out. [All output](far-current.txt).
+
+Added after this result: the same draws with one whale of every pair taken from another day. The current of the model keeps one direction on most days, so it carries strangers alike as well. The whales score +0.65 above strangers, and at most 0.3% of the draws do.
