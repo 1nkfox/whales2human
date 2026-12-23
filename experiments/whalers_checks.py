@@ -1,4 +1,4 @@
-"""Second quantity and planned checks of whalers-plan.md. python experiments/whalers_checks.py INPUTS artefact | models | rest"""
+"""Second quantity and planned checks of whalers-plan.md. python experiments/whalers_checks.py INPUTS artefact | models | models-all | rest | after"""
 import collections
 import datetime
 import itertools
@@ -9,6 +9,7 @@ from scipy.optimize import least_squares
 
 import whalers as W
 
+np.seterr(over="ignore")
 root, part = sys.argv[1], sys.argv[2]
 rng = np.random.default_rng(20261224)
 days = W.lags(W.load(root)[0])
@@ -90,19 +91,19 @@ if part == "artefact":
     print(f"   all {b[1]:+.3f}, without {c[1]:+.3f}, difference {b[1] - c[1]:+.3f} [%+.3f, %+.3f]" % W.interval(np.array(out)))
     print(f"   raw log ratio: all {np.log(y[e].mean() / y[~e].mean()):+.3f}, without {np.log(y[e & keep].mean() / y[~e & keep].mean()):+.3f}")
 
-if part == "models":
-    n, s = yearly(clean)
-    names = sorted({d["v"] for d in clean})
-    table = {v: yearly([d for d in clean if d["v"] == v]) for v in names}
+if part.startswith("models"):
+    use = clean if part == "models" else days
+    names = sorted({d["v"] for d in use})
+    table = {v: yearly([d for d in use if d["v"] == v]) for v in names}
     a, b = np.array([table[v][0] for v in names]), np.array([table[v][1] for v in names])
     keep = []
     for _ in range(2000):
         w = np.bincount(rng.integers(len(names), size=len(names)), minlength=len(names))
         q = curves(w @ a, w @ b, quick=True)
         keep.append((q["exponential"][0][0], q["exponential"][0][2], q["H3 within a unit"][1] - q["HX between units"][1], q["HX between units"][0][0] > q["HX between units"][0][1]))
-    keep = np.array(keep)
-    print("9 without sightings-only voyages, voyages drawn 2,000 times")
-    print("   fall %.0f%% [%.0f, %.0f]" % tuple(100 * np.quantile(keep[:, 0], [.5, .025, .975])), "| scale in years, median and 95%%: %.2f [%.2f, %.2f]" % tuple(np.quantile(keep[:, 1], [.5, .025, .975])))
+    keep = np.minimum(np.array(keep), 999)
+    print("9 without sightings-only voyages, voyages drawn 2,000 times" if use is clean else "added after the score: the same with all voyages, as in the paper")
+    print("   fall %.0f%% [%.0f, %.0f]" % tuple(np.minimum(100 * np.quantile(keep[:, 0], [.5, .025, .975]), 999)), "| scale in years, median and 95%%: %.2f [%.2f, %.2f] (999: no limit)" % tuple(np.quantile(keep[:, 1], [.5, .025, .975])))
     print(f"   HX beats H3 by more than 2 AIC in {100 * (keep[:, 2] > 2).mean():.1f}%, by more than 4 in {100 * (keep[:, 2] > 4).mean():.1f}%, H3 beats HX by more than 2 in {100 * (keep[:, 2] < -2).mean():.1f}%")
 
 if part == "rest":
@@ -135,7 +136,9 @@ if part == "rest":
         we, wl = w[e], near * w[~e]
         n = wl.sum(1)
         m = (n > 0) & (we > 0)
-        return np.log((we[m] @ y[e][m]) / (we[m] @ ((wl[m] @ y[~e]) / n[m]))) if m.any() else np.nan
+        if not m.any() or we[m] @ y[e][m] == 0 or we[m] @ ((wl[m] @ y[~e]) / n[m]) == 0:
+            return np.nan
+        return np.log((we[m] @ y[e][m]) / (we[m] @ ((wl[m] @ y[~e]) / n[m])))
     bs = np.array([matched(np.bincount(rng.integers(len(names), size=len(names)), minlength=len(names))[at].astype(float)) for _ in range(2000)])
     m = near.sum(1) > 0
     print(f"3 matched on place and season: log ratio {matched(np.ones(len(p))):+.3f} [%+.3f, %+.3f]" % W.interval(bs[np.isfinite(bs)]), f"{m.sum()} of {e.sum()} early days of {len(set(unit[e][m]))} voyages, {int((near.sum(0) > 0).sum())} late days")
@@ -170,3 +173,45 @@ if part == "rest":
     b = show("8 calendar year held fixed", q, extra=("yr",))
     lag, yr = np.array([d["lag"] for d in q]), np.array([d["year"] for d in q])
     print(f"   year term {b[-1]:+.3f} per 10 years; correlation of year with lag {np.corrcoef(lag, yr)[0, 1]:.2f}, with the early flag {np.corrcoef(e, yr)[0, 1]:.2f}")
+
+if part == "after":
+    p = W.arms(clean)
+    e, y, unit = np.array([d["early"] for d in p]) > 0, np.array([d["struck"] for d in p]), np.array([d["v"] for d in p])
+    print("added: the same ship early and late (days, struck a day)")
+    a = b = 0
+    for v in sorted(set(unit[e]) & set(unit[~e])):
+        i, j = e & (unit == v), ~e & (unit == v)
+        print(f"   {v}: early {i.sum()}, {y[i].mean():.2f}; late {j.sum()}, {y[j].mean():.2f}")
+        a, b = a + y[i].sum(), b + i.sum() * (y[i].sum() + y[j].sum()) / (i.sum() + j.sum())
+    print(f"   struck early {a:.0f}, expected {b:.1f} if each ship had one rate")
+    print("added: struck a day by lag, sightings-only voyages left out, voyages drawn 5,000 times")
+    for lo, hi in ((0, 1), (1, 2.4), (2.4, 5), (5, 8), (8, 11), (11, 16), (16, 26)):
+        q = [d for d in clean if lo <= d["lag"] < hi]
+        g = collections.defaultdict(lambda: [0, 0])
+        for d in q:
+            g[d["v"]][0] += d["struck"]
+            g[d["v"]][1] += 1
+        g = np.array(list(g.values()))
+        k = rng.integers(len(g), size=(5000, len(g)))
+        print(f"   {lo} to {hi} years: {len(q)} days, {len(g)} voyages, {g[:, 0].sum() / g[:, 1].sum():.2f} [%.2f, %.2f]" % W.interval(g[k, 0].sum(1) / g[k, 1].sum(1)))
+    print("added: early under 2.4 years against 2.4 to 5, and 2.4 to 5 against 5 to 26")
+    show("   0 to 2.4 against 2.4 to 5", [dict(d, early=float(d["lag"] < 2.4)) for d in clean if d["lag"] < 5])
+    show("   2.4 to 5 against 5 to 26", [dict(d, early=float(d["lag"] < 5)) for d in clean if 2.4 <= d["lag"] < 26])
+    print("added: encounters by species and compilation, share with a strike")
+    n = collections.Counter()
+    meets, hits = W.load(root)[2:]
+    for r in W.rows(root):
+        if r["Enc"] != "NoEnc":
+            v = r["VIDYearSSeq"].split(":")[0]
+            kind = "sightings-only" if meets[v] >= 10 and hits[v] == 0 else r["Source"]
+            n[kind, r["Species"], r["Enc"]] += 1
+    for kind in ("sightings-only", "Maury", "CoML"):
+        print("  ", kind, ", ".join(f"{s} {n[kind, s, 'Strike']}/{n[kind, s, 'Strike'] + n[kind, s, 'Sight']}" for s in ("Sperm", "Right", "Bowhead", "Whale")))
+    share = sorted(hits[v] / meets[v] for v in meets if meets[v] >= 10)
+    print("   voyages with 10 or more encounters:", len(share), "| share with a strike 0 in", sum(s == 0 for s in share), "| next smallest", ", ".join(f"{s:.3f}" for s in [s for s in share if s > 0][:5]))
+    print("added: the calendar years of the sightings-only days, share of the paper's days")
+    c, o = collections.Counter(), collections.Counter()
+    for d in days:
+        c[d["year"] // 5 * 5] += 1
+        o[d["year"] // 5 * 5] += d["only"]
+    print("  ", ", ".join(f"{k}: {o[k]}/{c[k]}" for k in sorted(c)))

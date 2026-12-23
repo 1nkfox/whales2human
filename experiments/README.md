@@ -41931,3 +41931,22 @@ done
 
 The first pair of commands needs only the standard library. The screen prints deletion count, fields, disjoint pairs, fields with at least three, all pairs, episodes and seconds. Expect primary 3, 1, 3, 1, 4, 3, .7634. Each audio replay reads the last 23 seconds in six-channel sample order and checks both original and decoded hashes. The no-argument runs test synthetic inputs or arithmetic only. Expect one pair at all widths, opposite hearing orders across the sound-speed interval, two of six target windows and minimum missing counts of six, six and four. The additional [phone 2 check](prefix-checks.md#phone-2-search-center) prints own and unique decisions for both centers. Row 421 loses uniqueness on click two only at the widest lookup when centered on the prediction. An audio or catalogue change requires a new analysis.
 
+## T-NNNN Whalers
+
+[Result](../theories/current/whalers.md) · [Plan](whalers-plan.md) · [Expected output](whalers-output.txt)
+
+Keep the input outside the checkout in `D`: the workbook of [SNNNNW](../SOURCES.md#snnnnw-whaling-logbooks) as `W21/si_002.xlsx`. Every program checks it against [whalers.sha256](whalers.sha256). Python 3.12 with NumPy, SciPy for the checks and pandas for the second program. The checks import `whalers.py` from their own folder, so leave out `-I`. No manual steps.
+
+```sh
+python experiments/whalers.py "$D" counts            # days and voyages, no strikes, 10 s
+python experiments/whalers.py "$D" control none      # also published half place artefact artefact-rule7 lost, 1 min each
+python experiments/whalers.py "$D" score             # the planned test, 40 s
+python experiments/whalers_checks.py "$D" artefact   # the paper's curve, with and without the 70 voyages
+python experiments/whalers_checks.py "$D" models     # models with voyages drawn, 1 min
+python experiments/whalers_checks.py "$D" models-all # the same with all voyages, added after the score
+python experiments/whalers_checks.py "$D" rest       # other planned checks
+python experiments/whalers_checks.py "$D" after      # added after the score
+python experiments/whalers_second.py "$D"            # second program
+```
+
+Expect b = +0.5739 [+0.2772, +0.8026] and `the decline holds`.
