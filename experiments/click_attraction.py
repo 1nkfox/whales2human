@@ -10,8 +10,8 @@ import argparse
 import csv
 import hashlib
 import math
-import random
 import runpy
+from itertools import product
 from collections import Counter, defaultdict
 from decimal import Decimal
 from fractions import Fraction
@@ -19,7 +19,6 @@ from pathlib import Path
 from statistics import median
 
 CA = runpy.run_path(str(Path(__file__).with_name("click_avoid.py")))
-SEED = 20261223
 DATES = {"sw140b": "2018-05-20", "sw143a": "2018-05-23"}
 DISPUTED = {"sw140b_Coda_27", "sw143a_Coda_8"}
 MANIFEST = Path(__file__).with_name("inputs.sha256")
@@ -167,19 +166,20 @@ def sign_contrast(cases):
     return per
 
 
-def alignment_p(cases, fits, flips=10000):
-    rng = random.Random(SEED)
+def alignment_p(cases, fits):
     per = defaultdict(float)
     for c in cases:
-        r = c["y"] - predict(c, fits, "M0")
-        per[(c["tag"], c["line"])] += r * c["x"]
-    vals = [per[k] for k in sorted(per)]
+        if c["x"]:
+            r = c["y"] - predict(c, fits, "M0")
+            per[(c["tag"], c["line"])] += r * c["x"]
+    vals = [v for v in per.values() if v]
     obs = sum(vals)
-    hits = sum(sum(v if rng.random() < .5 else -v for v in vals) <= obs + 1e-9 for _ in range(flips))
-    return obs, (1 + hits) / (1 + flips)
+    hits = sum(sum(s * v for s, v in zip(signs, vals)) <= obs + 1e-9
+               for signs in product((-1, 1), repeat=len(vals)))
+    return obs, hits / 2**len(vals)
 
 
-def report(cases, fits, label, byline=None, streams=None, details=False):
+def report(cases, fits, label, byline=None, common=None, details=False):
     print(f"\n{label}: retained {len(cases)}, near {sum(c['near'] > 0 for c in cases)}")
     for d in sorted({c["date"] for c in cases}):
         sub = [c for c in cases if c["date"] == d]
@@ -200,11 +200,15 @@ def report(cases, fits, label, byline=None, streams=None, details=False):
             print(f"  {c['tag']} {byline[c['line']]['source_line']} {c['k']} "
                   f"{1000 * float(c['delta']):+.6f} {c['x']:+.6f} {c['y']:+.6f} "
                   f"{predict(c, fits, 'M0'):+.6f} {predict(c, fits, 'M1'):+.6f}")
-    if byline is not None and streams is not None:
-        common = [local_shift(c, byline, streams[c["tag"]]) for c in cases]
+    if common is not None:
         adjusted = mse(cases, fits, common)
-        print(f"  local-pace control: shifts applied {sum(s != 0 for s in common)}/{len(cases)}; "
+        print(f"  frozen local-pace control: shifts applied {sum(s != 0 for s in common)}/{len(cases)}; "
               + "; ".join(f"{m} {adjusted[m][0]:.6f}" for m in CA["MODELS"]))
+        clipped = [max(-40.0, min(40.0, s)) for s in common]
+        posthoc = mse(cases, fits, clipped)
+        print(f"  post-hoc clipped local-pace control: {sum(abs(s) > 40 for s in common)}/"
+              f"{sum(s != 0 for s in common)} shifts outside +/-40 ms, min {min(common):.6f} ms; "
+              + "; ".join(f"{m} {posthoc[m][0]:.6f}" for m in CA["MODELS"]))
     return contrast, losses, p
 
 
@@ -241,7 +245,8 @@ def main():
     if args.gate:
         return
     streams = {t: list(group) for t, group in tags.items()}
-    contrast, losses, p = report(cases, fits, "PRIMARY", byline, streams, args.details)
+    common = [local_shift(c, byline, streams[c["tag"]]) for c in cases]
+    contrast, losses, p = report(cases, fits, "PRIMARY", byline, common, args.details)
     gain = losses["M0"][0] - losses["M1"][0]
     per_gain = {d: losses["M0"][1][d] - losses["M1"][1][d] for d in losses["M0"][1]}
     near_by_date = {d: sum(c["near"] > 0 and c["date"] == d for c in cases) for d in DATES.values()}
@@ -253,7 +258,6 @@ def main():
         contrast[d] is not None and contrast[d] > 0 for d in DATES.values())
     g2 = gain > 0 and all(v > 0 for v in per_gain.values())
     g3 = p <= .05
-    common = [local_shift(c, byline, streams[c["tag"]]) for c in cases]
     adjusted = mse(cases, fits, common)
     g4 = adjusted["M0"][0] > adjusted["M1"][0]
     print(f"Gates: coverage {coverage}; G1 {g1}; G2 {g2}; G3 {g3}; G4 {g4}")

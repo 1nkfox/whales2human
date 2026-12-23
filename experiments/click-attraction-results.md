@@ -11,7 +11,9 @@ python3.11 -I experiments/click_attraction.py "$D" --gate
 python3.11 -I experiments/click_attraction.py "$D" --details
 ```
 
-Plan commit: `1ae90cae1`, before any T-451-model May outcome. Scorer commit: `d7c05307f`, after the coverage-only gate and before the full score.
+Plan commit: `1ae90cae1`; scorer commit: `d7c05307f`, after the coverage-only gate and before this implementation's full score.
+
+**Review correction, 2026-12-23:** @vezmenov's [#452](https://github.com/DenisSergeevitch/whales2human/pull/452), published as [T-451 / #452](../theories/current/approach-click.md), had already frozen the same attraction sign and strict S19A fit (4,053 cases, raw slope −6.6118) and published its May outcome: strict M0/M1 squared errors **388.290/388.536** on 819 clicks. The frozen plan's contrary novelty statement is preserved but was wrong. This PR instead adds **equal-date scoring and exact sign-flip enumeration by coda**, and excludes sw140a, leaving **678 opportunities rather than #452's 819**.
 
 ## Frozen training
 
@@ -40,13 +42,19 @@ Sign contrast is mean outcome for `x < 0` minus mean outcome for `x > 0`; attrac
 | M1 squared error | **394.914899** | 497.701946 | 292.127851 |
 | M0 − M1 gain | **−0.494691** | −0.100267 | −0.889115 |
 
-Fixed-M0 alignment `S = +12.983549`; coda-level attraction tail **p = .63654** over 10,000 sign flips. All of G1–G4 fail. With the common local-pace adjustment, M0/M1 squared errors were 4994.634166/4995.021331, so the signed cue still lost. This control increased errors for both forecasts and is reported without using it to explain away the primary result.
+Fixed-M0 alignment `S = +12.983549`; exact coda-level attraction tail **p = 2627/4096 = .64136**. All of G1–G4 fail.
+
+### Post-hoc local-pace scale check (added at review)
+
+The frozen G4 control adds `local_shift` to each forecast without clipping it, although the outcome is clipped to ±40 ms. Of the 383 nonzero shifts, **153 exceed ±40 ms**, with a minimum of **−284.150 ms**. Adding those unbounded shifts to forecasts scored against a clipped outcome produces the very large frozen M0/M1 errors **4994.634166/4995.021331**, so this control mixes scales; the signed cue still loses and frozen G4 fails.
+
+As a **post-hoc check**, clip each `local_shift` to ±40 ms to match the outcome. M0/M1 squared errors become **439.899347/440.418473**, so the signed cue still loses. This correction does not change the primary score, any frozen gate or the inconclusive verdict.
 
 The uncleaned sample is identical (no quality exclusions fired). At W = 15 ms M0/M1 were 394.465768/394.517957; at W = 40 ms, 394.379359/395.385483. The five near steady-rhythm cases gave 338.524531/340.747759. Removing masking-prone outcomes changed nothing. None supports attraction.
 
 ## Independent arithmetic
 
-A second implementation reconstructed the S19A training sample, May worksheets, quality screens, frozen predictions, local-pace control and sign null without importing the transfer scorer. It agreed on every count and all 14 near-case rows (maximum difference from the six-decimal report \(4.98\times10^{-7}\)). Its independent values were training raw `x` −6.611815654288, overall sign −1.643772083 ms, M0/M1 394.420207545/394.914898762, gains −0.100267480 and −0.889114955, and attraction p .63653635. The local-pace implementation matched the frozen rule and all 383 shifted cases. This verifies arithmetic on the same annotations, not biological replication.
+A second implementation reconstructed the S19A training sample, May worksheets, quality screens, frozen predictions and local-pace control without importing the transfer scorer. It agreed on every count and all 14 near-case rows (maximum difference from the six-decimal report \(4.98\times10^{-7}\)). Its independent values were training raw `x` −6.611815654288, overall sign −1.643772083 ms, M0/M1 394.420207545/394.914898762, and gains −0.100267480 and −0.889114955. The local-pace implementation matched the frozen rule and all 383 shifted cases. The review correction replaces the original sampled sign null with exact enumeration of all 4,096 sign assignments for the 12 near wearer codas. This verifies arithmetic on the same annotations, not biological replication.
 
 ## Interpretation
 
