@@ -1,6 +1,6 @@
 # T02 · Does relative tempo converge beyond common time-scale drift?
 
-2026-12-23 · @SeiOkami with OpenAI Codex · [plan and pre-score corrections](../../experiments/tempo-drift-convergence/plan.md) · [Draft #1964](https://github.com/DenisSergeevitch/whales2human/pull/1964)
+2026-12-23 · @SeiOkami with OpenAI Codex · [plan and pre-score corrections](../../experiments/tempo-drift-convergence/plan.md) · [#1964](https://github.com/DenisSergeevitch/whales2human/pull/1964)
 
 **The frozen convergence test failed on the reused S01 dialogue annotations.** Across 10 previously studied dates, the date-weighted excess-contraction score against a date-held-out forecast of expected absolute tempo difference was −0.00844 log units. It was positive on 7/10 dates, short of the required 8/10, and the mean did not remain positive under date deletion. Keeping one preselected tag view per date gave −0.01019 on 6/10 dates. The earlier signed point-forecast contrast was even less favorable (−0.04316), but it is only a conservative diagnostic because of Jensen's inequality.
 
