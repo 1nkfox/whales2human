@@ -43252,3 +43252,8 @@ The coarse check gives +4, −26 and −34 ms.
 
 - Plan (`0484b25b4`): [plan.md](weber-all-clans/plan.md) · Score: [score.py](weber-all-clans/score.py) · Independent check: [check.py](weber-all-clans/check.py) · Report: [weber-all-clans.md](../theories/failed/weber-all-clans.md)
 - Run: `python3 -I experiments/weber-all-clans/score.py "$D/S02/pacific_coda_data.csv"` and `python3 -I experiments/weber-all-clans/check.py "$D/S02/pacific_coda_data.csv"`
+
+### Pacific region & Dominica unit controls for T-1421 (`experiments/tempo-decades-confounds/`)
+
+- Plan (`6b6cab0b7`): [plan.md](tempo-decades-confounds/plan.md) · Score: [score.py](tempo-decades-confounds/score.py) · Independent check: [check.py](tempo-decades-confounds/check.py) · Report: [tempo-decades-confounds.md](../theories/failed/tempo-decades-confounds.md)
+- Run: `python3 -I experiments/tempo-decades-confounds/score.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"` and `python3 -I experiments/tempo-decades-confounds/check.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"`
