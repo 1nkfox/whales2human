@@ -33,7 +33,7 @@ A difference of 4% would have been found by the votes in 90 and 100% of made-up 
 | Belly up against on a side | −0.5% (−2.2 to +0.9) | 13 of 22 | .53 |
 | **Rolled, either way, against back up** | **−2.7% (−3.9 to −1.4)** | 16 of 22 | .0009 |
 
-These groups were made after the score, so this is a lead. Turning goes with faster clicks too ([#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894)), and rolled whales turn more. We have not told the two apart.
+These groups were made after the score, so this is a lead. **It is not the turning.** Turning goes with faster clicks ([T-1894](../current/scan-step.md)), and a whale on its side swings its nose faster sideways ([#1993](https://github.com/DenisSergeevitch/whales2human/pull/1993)). So the one could have made the other. It does not: with the turning sideways taken out the gap is still 2.8% shorter (1.8 to 3.8, 18 of 22 tags), and with the turning up and down out as well 2.7% (`through_turning.py`). Why a rolled whale clicks faster is open.
 
 **The clicks of one tag were those of another whale.** In the click table the name `sw16_134a` stands for a male off Norway. The whale of Dominica is `sw16_134ad` there. With its clicks vote 1 is +6.4% (+3.7 to +9.7) and vote 2 −0.1% (−2.8 to +2.1). The table above has the right clicks, the other tables on this page have the wrong ones for this one tag of 22.
 
