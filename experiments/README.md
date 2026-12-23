@@ -800,6 +800,8 @@ python3 -I experiments/california_rate_coupling_check.py --check-raw experiments
 
 [Report](../theories/current/quorum-descent.md) · [Frozen plan (unchanged)](quorum-descent-plan.md) · [Primary scorer (unchanged)](quorum_descent.py) · [Zero-shared-code checker](quorum_descent_check.py) · [Post-hoc check](quorum_descent_posthoc.py) · [Offline replay](quorum_descent_replay_table.py) · [Derived table](quorum-descent-rows.tsv) · [SHA-256 manifest](quorum-descent-archives.sha256)
 
+See the [T-1416 overlap witness audit](quorum-overlap-witness/README.md) for the source-assignment checks and replay.
+
 Fast offline replay from the committed derived scalar table (no archive download needed):
 
 ```sh
