@@ -44311,6 +44311,8 @@ python3 -I experiments/rareform_effort_check.py "$D/S01/DominicaCodas.csv"
 ```
 
 Expect 8,106 eligible rows, 10 Units and median raw/rarefied correlations `0.833530 / 0.205944`. No source rows are redistributed.
+
+The independent check also reports per-Unit signs, cell-weighted sensitivity and calendar-date coverage. Expected rarefied signs are `7 positive / 1 tied / 2 negative`; cell-weighted raw/rarefied correlations are `0.871205 / 0.451035`. Ten of 97 all-cell dates, and nine of 86 primary-scope dates, have more than one Unit. These are diagnostics, not the frozen primary summary.
 ### T-680 categorical form-profile follow-up
 
 The [frozen comparison](form-profile-area-vs-clan-plan.md) and [result](../theories/current/crossclan.md#follow-up-categorical-form-profiles-2026-12-23) compare same-clan other-area donors with same-area other-clan donors. Put the S02 v2 CSV at `$F`; use Python 3.11+ and an output directory `$D` outside the checkout. The scorer verifies the pinned SHA and writes target-cell and per-form weights, conditional log-loss differences, and weighted contributions. Form weights sum to one and weighted form contributions sum to the fixed overall delta (both are asserted by the two programs).

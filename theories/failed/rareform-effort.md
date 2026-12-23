@@ -14,6 +14,14 @@ The plan's conservative interval-match sensitivity flags 176 pairs (340 rows) wi
 
 The correlations are descriptive; no inferential p-value or biological replication is claimed. Unit is a catalogue grouping, not a verified whale. S01 labels and dates have been reused in earlier analyses. A table without recorder identifiers, onset times or source audio cannot resolve repeated views or coda-label errors. Rarefaction standardizes observed type richness; it cannot estimate unseen labels or explain why labels were assigned. No discovery or progress-bar criterion changes.
 
+## Dated clarification · 2026-12-23
+
+An independent review of the summaries confirms the rarefied correlation is **positive in 7/10 Units**, tied at zero in one (N), and negative in two (P and S)—not 6/10 positive. The middle pair of Unit correlations determines the median: J `+0.111888` and R `+0.300000`, averaging to `+0.205944`. The leverage is uneven: P and S have only three dates each, while F has 29; P and S also have large minimum cell sizes (`k=107` and `42`) compared with F, J and V (`k=3`). The independently computed cell-weighted sensitivity is stronger (+0.871 raw, +0.451 rarefied), but weights dates from frequently represented Units more heavily than the frozen equal-Unit median and is not the primary estimate.
+
+There are 10 multi-Unit dates among 97 dates represented by all valid cells; within the eligible recurrent-Unit scope, 9 of 86 dates have multiple Units. This explains the smaller eligible-scope count without changing the Unit-specific comparison. The broad 1.01 ms match sensitivity yields 176 candidate pairs, 134 in Unit S, but only two candidate pairs have exactly identical gap vectors after the frozen row filters. The earlier pre-score scan found three exact stored-ICI signatures before row filtering; one does not survive the frozen valid-row rules. Near interval agreement is not evidence of a repeated recording view, particularly when no `REC`, onset or audio is available.
+
+The result does not separate more catalogue effort from more recording opportunity per date: a date with more codas may simply have longer or more complete recording coverage. Rarefaction shows that standardizing the number of observed codas does not remove the within-Unit association; it does not control recording duration or establish a biological difference. The independent sign, scope and cell-weighted checks are reproduced by [the second implementation](../../experiments/rareform_effort_check.py).
+
 ## Reproduce
 
 ```sh

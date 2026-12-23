@@ -48,3 +48,24 @@ med=lambda xs: sorted(xs)[len(xs)//2] if len(xs)%2 else sum(sorted(xs)[len(xs)//
 print('rows',len(rows),'excluded',dict(exclusions),'cells',sum(len(ds) for ds in units.values()),'dates',len({d for ds in units.values() for d in ds}),'units',len(units))
 print('median_raw',f'{med([x[1] for x in scores]):.6f}','median_rarefied',f'{med([x[2] for x in scores]):.6f}')
 for u,a,b in sorted(scores): print(u,f'{a:.6f}',f'{b:.6f}')
+print('rare_signs_gt_zero_eq_zero_lt_zero',sum(x[2]>0 for x in scores),sum(x[2]==0 for x in scores),sum(x[2]<0 for x in scores))
+pn=[]; ps=[]; pr=[]
+for u,ds in units.items():
+    k=min(map(len,ds.values()))
+    for cs in ds.values(): pn.append(len(cs)); ps.append(len(set(cs))); pr.append(richness(cs,k))
+print('cell_weighted_rho',f'{cor(pn,ps):.6f}',f'{cor(pn,pr):.6f}')
+for u,ds in sorted(units.items()): print('scope',u,'dates',len(ds),'k',min(map(len,ds.values())))
+date_units=defaultdict(set)
+for u,d in cell: date_units[d].add(u)
+eligible_dates={d for ds in units.values() for d in ds}
+print('date_coverage_all',len(date_units),sum(len(v)>1 for v in date_units.values()),'eligible',len(eligible_dates),sum(sum(d in ds for ds in units.values())>1 for d in eligible_dates))
+match_groups=defaultdict(list)
+for d,u,c,n,g in rows: match_groups[d,u,n].append(g)
+near_pairs=exact_pairs=0; by_unit=Counter()
+for (d,u,n),gs in match_groups.items():
+    for i in range(len(gs)):
+        for j in range(i+1,len(gs)):
+            if all(abs(x-y)<=.00101 for x,y in zip(gs[i],gs[j])):
+                near_pairs+=1; by_unit[u]+=1
+                if all(x==y for x,y in zip(gs[i],gs[j])): exact_pairs+=1
+print('near_pairs_101ms',near_pairs,'by_unit',dict(sorted(by_unit.items())),'exact_gap_pairs',exact_pairs)
