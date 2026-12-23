@@ -44535,7 +44535,7 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
 
-## Mediterranean click-timing tolerance (`S782M`, `[NEW]`)
+## Mediterranean click-timing tolerance (`S782M`, `T-2124` · [#2124](https://github.com/DenisSergeevitch/whales2human/pull/2124))
 
 Cross-ocean follow-up to [T-1427](../theories/current/weber.md) and [T-1843](../theories/failed/weber-all-clans.md) testing fixed-ms vs fixed-% LODO Gaussian NLL on [S782M](../SOURCES.md#s782m-mediterranean-dialects) (`data_MedSpermWhales_AnalysedCodas.csv`, OSF `hvj6k`, CC BY-SA 4.0).
 
