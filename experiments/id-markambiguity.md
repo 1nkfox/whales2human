@@ -1,0 +1,62 @@
+# Equal timing scores permit different feature windows in 64 of 231 clips
+
+[Plan](id-markambiguity-plan.md) · [Clips](id-markambiguity-clips.csv) · [Every tied set](id-markambiguity-sets.csv) · [History](id-markambiguity-folds.csv) · [Recount](id-markambiguity-results.txt)
+
+The [#1399 extractor](id_pulse.py) takes the lexicographic maximum
+of hits, scale and offset. Different grid choices often pick the
+same detections. Of 231 files, three have a unique grid optimum,
+164 have multiple grid optima with the same cut centers, 47 have
+two different center sets and 17 have three. Only 152 misses any
+predicted marks (nine of ten recovered with three different missing
+positions). Its 2,299-sample maximum ordered shift includes a gap
+in alignment.
+
+Every one of 1,275 published centers and every one of the 231 × 40
+[#2221 inputs](id-pooledlag-features.csv) was reproduced to within
+1e-12. [The verifier](id_verifier.py) uses the detected gaps divided
+by their sum, padded to nine, 30 bins of the mean absolute normalized
+autocorrelation, and the strongest lag from 89 to 220 samples. Its
+441-sample cuts begin 88 samples before each detection. The earlier
+[#1395 spectrum](id_waveform.py) used different windows.
+
+241 ordered positions can change. Fourteen files allow a new cut
+disjoint from **every** original cut. This does not distinguish
+a later pulse from another emission. The strongest lag can change
+in 28 clips, most by at most four samples. The largest jumps are
+64 samples in clip 176 and 33 in 110, both labelled 5560.
+
+| IDN | Original | Unique sets retained | Remaining components | Changed strongest lag |
+|---|---:|---:|---:|---:|
+|5130|16|16|16|0|
+|5560|84|44|42|19|
+|5561|52|31|30|7|
+|5703|49|48|42|0|
+|5727|30|28|27|2|
+
+The uniqueness condition changes the population. It retains 167
+clips across 130 of 172 original PCM components. On Jan 23 it
+retains 4/22 for 5560. On Feb 17 it loses all four 5561. All five
+labels retain some history, including clip 161, the sole Jan 26
+5703 example. Its ten grid optima give the same five marks.
+
+With both history and queries restricted, natural chronological
+support falls from 144 to 111 across the same seven evaluation days,
+including all twelve new queries. The five 5560 masks fall from
+105 to 73 queries (74 to 52 absent including collateral component
+removal). The 5703 mask keeps 28, including 27 absent. Mask counts
+reuse queries. No model was fitted. The audit measures availability
+of the original catalogue labels.
+
+## Replay
+
+Use base 4ba6d7d26, S01 and mono S07 in D from [sources](../SOURCES.md),
+[#2144 anchors](../../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv)
+at 5147a3601 and [#2141 edges](../../research-id-pcmfolds/experiments/id-pcmfolds-edges.csv)
+at cfe16459a. Python 3.11, NumPy 2.3.5, SciPy 1.17.1.
+
+```sh
+python -IB experiments/id_markambiguity.py D \
+  ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv \
+  ../research-id-pcmfolds/experiments/id-pcmfolds-edges.csv | cmp - experiments/id-markambiguity-results.txt
+git diff --exit-code -- 'experiments/id-markambiguity-*.csv'
+```
