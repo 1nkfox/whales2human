@@ -4,7 +4,7 @@ Written on 2026-12-23, before the length of any whale outside Blake Escarpment w
 
 ## Why
 
-Whales that hunt at the same time [click at a similar pace](../../discoveries/shared-pace.md). Two rivals explain it without any listening: bodies of similar size, or the same food. Size can be measured from the same recordings. Each click of a sperm whale is a series of pulses, and their spacing grows with the head and so with the body ([Gordon 1991](https://doi.org/10.1111/j.1469-7998.1991.tb04778.x), [Growcott et al. 2011](https://doi.org/10.1111/j.1748-7692.2010.00431.x)).
+Whales that hunt at the same time [click at a similar pace](../../discoveries/shared-pace.md). Two rivals explain it without any listening: bodies of similar size, or the same food. Size can be measured from the same recordings. Each click of a sperm whale is a series of pulses, and their spacing grows with the head and so with the body ([Gordon 1991](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x), [Growcott et al. 2011](https://doi.org/10.1121/1.3578455)).
 
 ## Measure
 
