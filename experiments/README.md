@@ -44536,7 +44536,7 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 
 ## Gap keeping
 
-[T-TBD result](../theories/failed/gap-keeping.md) · [plan](gap-keeping/plan.md) · [blind design run](gap-keeping/design.txt) · [output](gap-keeping/output.txt)
+[T-1999 result](../theories/failed/gap-keeping.md) · [plan](gap-keeping/plan.md) · [blind design run](gap-keeping/design.txt) · [output](gap-keeping/output.txt)
 · [every number](gap-keeping/results.json) · [every station-day](gap-keeping/days.csv). Does a clicking whale steer towards a far neighbour and away from a near one?
 No download: both programs read four tables of [`experiments/adeon`](adeon/) and check their SHA-256. Standard library only, tested with Python 3.14. No manual decisions.
 

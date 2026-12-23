@@ -76,7 +76,7 @@ Random courses have a gap that @yesetsissenov found. They keep where whales are,
 
 A whale in a rank hears its neighbours from the side. The strong beam of a usual click points forward ([Møhl et al. 2003](https://doi.org/10.1121/1.1586258)), so neighbours in a rank hear the weaker sound beside it. A whale can keep its place by ear, but the rank alone does not show that it does. It may be the simplest
 way for a group to search fresh water without crossing each other's path. The next test is what happens when a gap between neighbours grows or shrinks.
-[That test](../theories/failed/gap-keeping.md) found no steering by the size of the gap: per km of gap a whale's approach changed by -0.024 m/s (-0.064 to +0.026), where keeping a place for 1.5 hours needs +0.185 (T-TBD, #TBD).
+[That test](../theories/failed/gap-keeping.md) found no steering by the size of the gap: per km of gap a whale's approach changed by -0.024 m/s (-0.064 to +0.026), where keeping a place for 1.5 hours needs +0.185 (T-1999, [#1999](https://github.com/DenisSergeevitch/whales2human/pull/1999)).
 
 Surface ranks: H. Whitehead (1989), *Canadian Journal of Zoology* 67. We know this paper from later citations and have not read it. In a short search we found no earlier measurement of ranks at depth.
 

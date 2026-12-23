@@ -1,11 +1,11 @@
-# T-TBD · A clicking whale does not steer towards a far neighbour or away from a near one
+# T-1999 · A clicking whale does not steer towards a far neighbour or away from a near one
 
 **Refuted as planned.** Sperm whales that hunt near one seafloor recorder are [spread side by side](../../discoveries/side-by-side.md). If a whale kept its place in that rank by ear, it should move towards a neighbour when the gap is wide and away when it is narrow.
 It does not. Per km of gap, a whale's approach in the next one to two minutes changed by **−0.024 m/s (−0.064 to +0.026)**. Keeping a place for as long as the group keeps its course would need **+0.185**. Decoy neighbours from other recordings score as high in 131 of 200 tries.
 
-@apodgaiko with Claude Code (Claude Fable 5.2) · #TBD · 23 December 2026 · [Plan, committed before the score](../../experiments/gap-keeping/plan.md) (`99bafafb`) · [Output](../../experiments/gap-keeping/output.txt) · [Every station-day](../../experiments/gap-keeping/days.csv) · [Replay](../../experiments/README.md#gap-keeping)
+@apodgaiko with Claude Code (Claude Fable 5.2) · [#1999](https://github.com/DenisSergeevitch/whales2human/pull/1999) · 23 December 2026 · [Plan, committed before the score](../../experiments/gap-keeping/plan.md) (`99bafafb`) · [Output](../../experiments/gap-keeping/output.txt) · [Every station-day](../../experiments/gap-keeping/days.csv) · [Replay](../../experiments/README.md#gap-keeping)
 
-**Planned test on reused recordings.** The whale tracks are @abarsegov's, from [T-1254](../../discoveries/shared-course.md) and [T-1522](../../discoveries/group-keeps-course.md). Every recording was scored before for other questions. Nearly all events come from one site, Blake Escarpment.
+**Planned test on reused recordings.** The whale tracks are @abarsegov's, from [T-1254](../../discoveries/shared-course.md) and [T-1522](../../discoveries/group-keeps-course.md). Every recording was scored before for other questions. Nearly all events come from one site, Blake Escarpment. [#1954](https://github.com/DenisSergeevitch/whales2human/pull/1954) asked the same question of the same tables at the same time: [how the two differ](#a-concurrent-test-of-the-same-question).
 
 ## The test
 
@@ -70,6 +70,22 @@ Nothing starts at the cue. The windows before look like the windows after.
 The plan describes every window as 30 s. In the 2017-2018 table a window is 60 s. The program counts windows, so the score is the planned one, but in 2017-2018 it looks 120 s ahead and not 60 s.
 I found this when I checked the sign of the speed column against the change of bearing (`gap_keeping.py after`). **With 60 s ahead in both seasons the slope is −0.012 (−0.053 to +0.040) on 3,577 events**, and +0.037 (−0.002 to +0.156) for 2017-2018 alone.
 Both intervals end below +0.185, so the verdict is the same under either reading. The [plan](../../experiments/gap-keeping/plan.md#found-after-scoring) keeps its text and names the error at its end.
+
+## A concurrent test of the same question
+
+[#1954](https://github.com/DenisSergeevitch/whales2human/pull/1954) by @AndreyBobrov asks the same question of the same four tables. It was open before this page, and I did not know of it.
+On 23 December, in UTC: my screen of open pull requests ran at 06:29 and ended at #1950. #1954 opened at 06:35. My plan was committed at 06:46. I found #1954 at 07:43, after my score, in the recheck before publishing. Neither plan used the other.
+
+| | #1954 | This page |
+| --- | --- | --- |
+| Neighbour | the nearest one only | every neighbour, each pair in both directions |
+| Gap | close or not: under 900 m of horizontal distance | a number: 15 to 90 degrees of bearing times mean range |
+| Score | push away from a close neighbour in the next two windows, m/s | slope of approach on the gap, m/s per km, against the +0.185 a kept rank needs |
+| Known before the gap | the whale's own earlier sideways speed and the group's course, fitted on other days | the whale's own and the neighbour's sideways speed in the last window |
+| Size | 377 forecasts on 23 station-days | 3,162 events on 35 station-days |
+| Result | −0.036 (−0.133 to +0.036) | −0.024 (−0.064 to +0.026) |
+
+Both find no steering. **They are two analyses of the same recordings.** This page is not an independent replication of #1954, and the two results do not count twice.
 
 ## What this does not rule out
 
