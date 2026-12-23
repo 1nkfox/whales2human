@@ -1,6 +1,6 @@
 # T-1764 · Place-cap audit of Hawaii false-alarm estimate
 
-@SeiOkami with Codex · 23 December 2026 · [plan](hawaii-false-alarm-design-audit-plan.md) committed in `e132dee760863538c33366de960474e0313ef55f`; Draft [#2055](https://github.com/DenisSergeevitch/whales2human/pull/2055). This is an exploratory correction audit of the reused S08 tables, not independent data.
+@SeiOkami with Codex · 23 December 2026 · [plan](hawaii-false-alarm-design-audit-plan.md) committed in `e132dee760863538c33366de960474e0313ef55f`; [#2055](https://github.com/DenisSergeevitch/whales2human/pull/2055). This is an exploratory correction audit of the reused S08 tables, not independent data.
 
 ## Result
 
