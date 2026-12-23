@@ -14287,6 +14287,8 @@ Counting actual bins corrected the inventory without changing scores.
 
 [T-1755 · One sonar for two](one-sonar/README.md)
 
+[T-1760 · A newcomer among hunting whales](newcomer/README.md)
+
 [Neighbour clicks](../theories/failed/neighbour-clicks.md) needs Python 3.11, numpy, scipy, numba and soundfile. Tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take two minutes.
 
 ```sh
