@@ -22040,6 +22040,10 @@ animals. The [source screen](../theories/failed/vowel-move.md) uses full
 annotations offline. We first scored the later motion after the
 [forecast code was frozen](https://github.com/ormeilu/whales2human/commit/3052e8ece4efc271eee2bf3e34953f36d80946d7).
 
+## Gap order and turn change
+
+[#2339](https://github.com/DenisSergeevitch/whales2human/pull/2339) · [Plan](gap-order/plan.md) · [Replay and inputs](gap-order/README.md) · [Report](../theories/failed/gap-order.md)
+
 ## T-689 Last other role
 
 [Plan](last-voice-plan.md) · [Additional checks](last-voice-check.md) · [Report](../theories/failed/last-voice.md)

@@ -1297,6 +1297,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#688](https://github.com/DenisSergeevitch/whales2human/pull/688). No discovery changed. [T-688](theories/failed/incoming-rotation.md) found that the source label worsened rotation forecasts on incoming calls in both panels. The listener stage stays open.*
 
+*Reviewed 2026-12-23 in [#2339](https://github.com/DenisSergeevitch/whales2human/pull/2339). No discovery changed. [Gap order and turn change](theories/failed/gap-order.md) failed both planned sign-flip thresholds on reused calls. Five pairs cannot settle maximum position.*
+
 *Reviewed 2026-12-21 in [#689](https://github.com/DenisSergeevitch/whales2human/pull/689). No discovery changed. [T-689 Last other role](theories/failed/last-voice.md) found no gain from the final gap ratio on six previously examined dates.*
 
 *Reviewed 2026-12-21 in [#96](https://github.com/DenisSergeevitch/whales2human/pull/96). No discovery changed. The [five-click pitch test](theories/failed/pitch-cycles.md) missed its 5% threshold on seven days. The separate recording had no eligible fast opening.*
