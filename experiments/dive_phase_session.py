@@ -177,8 +177,8 @@ def main():
                     ra = int(caller.reference(np.array([when]))[2][0])
                     b_ids = [episodes[b].get(float(tags[b].t[q]), -1) for q in rec.rows[max(0, i-3):i+2]]
                     mconf = int(np.searchsorted(caller.ls, when - 600.0 + dp.EPS, side="right"))
-                    a_ids = [episodes[a].get(float(caller.t[q]), -1) for q in caller.lrow[max(0,mconf-4):mconf]]
-                    a_ids.append(episodes[a].get(float(caller.t[ra]), -1))
+                    a_ids = [episodes[a].get(float(tags[a].t[q]), -1) for q in caller.lrow[max(0,mconf-4):mconf]]
+                    a_ids.append(episodes[a].get(float(tags[a].t[ra]), -1))
                     why = []
                     if not b_ids or b_ids[0] < 0 or len(set(b_ids)) != 1: why.append("B")
                     if not a_ids or a_ids[0] < 0 or len(set(a_ids)) != 1: why.append("A")
