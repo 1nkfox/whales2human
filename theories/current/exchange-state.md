@@ -4,9 +4,9 @@
 
 **Going down can be told from the rest. Codas are short on the way down.** We gave a simple rule whole exchanges of codas and asked whether the tagged whale was going down, coming up or staying shallow. Of two exchanges from one encounter in different situations it ranked **95.6%** right on seven encounters (chance 50%, p = .0002). Unchanged, it ranked **90.5%** right on four encounters we had set aside (chance 51%, p = .004).
 
-**Part of this was known, and it is more than the known part.** Fast five-click codas before a dive are the subject of [W02](../../discoveries/dive.md). With all `5R` codas taken out, the rule is still right in 93% and 95%.
+**That codas tell the current context is not new.** [WhaleLM](https://doi.org/10.1101/2024.10.31.621071) (Sharma et al. 2024, preprint) predicts it from sequences of codas with 72% accuracy, against 33% by chance. We missed this in the first version of the page. What is added here: open tables and programs, whole encounters held out, and one plain sign that does most of the work. Fast five-click codas before a dive are the subject of [W02](../../discoveries/dive.md). With all `5R` codas taken out, the rule is still right in 93% and 95%.
 
-**A lead, found after the score: one call at two speeds.** The commonest coda, `1+1+3`, comes in a fast form of about 0.8 to 1.0 s and a slow form of about 1.1 to 1.6 s. One whale uses both. The fast form goes with sinking and the slow one with rising, also at equal depth.
+**A lead, found after the score: which speed goes with which direction.** That `1+1+3` comes at several tempos is known: Sharma et al. name tempo categories, and [T-474](chorus-dive.md) saw groups near 0.8, 1.0 and 1.25 s in this table. Here a fast form of about 0.8 to 1.0 s and a slow form of about 1.1 to 1.6 s are told apart, and one whale uses both. The fast form goes with sinking and the slow one with rising, also at equal depth.
 
 **The fast form does not mean a dive.** At the birth of 2023 a group at the surface used it for hours. Whales that keep their depth are fast at the surface and slow while they hang 8 to 25 m below it.
 
@@ -60,6 +60,8 @@ Our own simulation had said that a medium link would be found only 72% of the ti
 
 [Sharma et al. 2024](https://doi.org/10.1038/s41467-024-47221-8) describe tempo as one of the features that make up a coda. If the lead holds, tempo goes with what the whales are doing.
 
+**How this fits the published link with dives.** WhaleLM also reports that exchanges made only of the **long** `1+1+3` were followed by a dive in 67% of cases, against 20% of others. On these tags [T-474](chorus-dive.md) could not settle it. It does not contradict the fast codas on the way down: whales that hang below the surface use the slow form here, and a dive may follow within minutes. But it speaks against reading the fast form as the announcement. We read the abstract and this project's [notes](../../discoveries/published.md) on the preprint, not its full text.
+
 ## What the tempo does not mean
 
 *Added on 23 December 2026, before review. [Rules, each written before its score, and outcomes](../../experiments/exchange-state/plan-tempo.md).*
@@ -96,6 +98,7 @@ It holds for the wearer's own codas and for those of the others. Depth alone doe
 
 ## Limits
 
+- **The preprint may use some of the same tags.** Both draw on the Dominica Sperm Whale Project, so this is no independent confirmation of it.
 - **New days, not new whales.** Some whales wore tags in both sets. All 14 dates have been used before, and [F04](../failed/dive-state.md) had seen a link of coda kind with dive state on them.
 - **It is mostly about deep dives.** A coda lasts 0.50 s on average in the 38 exchanges on the way down below 50 m, and 0.90 s in the 6 above.
 - **Group or wearer?** Codas of the others say as much as its own. In 29 exchanges on the way down a second tag could be lined up, and in 25 that whale was going down too. Too few disagree to separate the two.
