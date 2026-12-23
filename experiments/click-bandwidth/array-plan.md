@@ -177,3 +177,14 @@ For both panels, also list the band estimates for every single with a
 Top/A opportunity to see whether the nominal interval can coincide
 with a reflection. That overlap check is descriptive, outside the
 original decision rule.
+
+### Earlier recordings before the score replay · 23 December
+
+The [screen table](previous-array-screens.csv) and
+[locked rows](previous-array-lock.sha256) agree across calculation
+methods. One pair passed. I inspected the first passing single on each
+of these four dates and that pair (11 January, Top sample 196188749).
+Unlike the isolated bursts at 72004859 on 15 December, the January pair
+shows sustained oscillations. Keep the score. As a post hoc check of
+that ambiguity, report the 3–15 kHz reference lag at each of the four
+main centers with the original estimator, without changing eligibility.
