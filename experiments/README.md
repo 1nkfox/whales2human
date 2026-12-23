@@ -319,6 +319,17 @@ and its argument to run the original comparison alone.
 
 [Plan](period-change/plan.md) · [Replay](../theories/failed/period-change.md#replay). Expect 378 matched histories and 65 May histories. [Review checks](period-change/review.py) enumerate the paired date bootstrap.
 
+## T-1899 · Do different coda types rank recordings by speed alike in Dominica?
+
+[Result and input versions](../theories/current/dominica-tempo.md) · [Plan](dominica-tempo/plan.md) · [Analysis](dominica-tempo/run.py) · [Check](dominica-tempo/check.py)
+
+On 29 eligible Dominica dates, ranking agreed for 58.90% of date-balanced comparisons versus 50% and 57.48% across click counts. Both pass the original thresholds, though the date resampling ranges include 50%. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/dominica-tempo/run.py "$D/S82R/Results.xlsx"
+python3 -I experiments/dominica-tempo/check.py "$D/S82R/Results.xlsx"
+```
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
