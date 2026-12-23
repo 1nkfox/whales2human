@@ -3,7 +3,7 @@
 [Plan](id-markdrop-plan.md) · [Deletion strata](id-markdrop-strata.csv) · [Draws](id-markdrop-draws.csv) · [Breakdowns](id-markdrop-summary.csv) · [Recount](id-markdrop-results.txt)
 
 The original 144 chronological queries gave 92 correct forced rerank
-choices. [Markfit](../../research-id-markfit/experiments/id-markfit.md)
+choices. [Markfit](id-markfit.md)
 gave 73 after removing ambiguous historical clips. Random removal
 of the same counts per label and day gives **81.24** on average.
 That places 10.76 of the observed 19-hit difference between the
@@ -63,11 +63,11 @@ included. They cannot establish that ambiguous detections are useful
 biological features. The two arms have independent seeds and share
 the same evaluation cases.
 
-Use base 4ba6d7d26, Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and
-scikit-learn 1.7.2. The [runner](id-markdrop-run.sh) expects siblings
-[runoff](../../research-id-runoff/experiments/id-runoff.md) at
-72e6cb5dc, [markambiguity](../../research-id-markambiguity/experiments/id-markambiguity.md)
-at b5058e110 and markfit at 25348b6b6. In ../inputs place
+Use this checkout with Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and
+scikit-learn 1.7.2. The [runner](id-markdrop-run.sh) expects ../research-id-runoff from
+[runoff](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoff.md) at
+72e6cb5dc, [markambiguity](id-markambiguity.md)
+and [markfit](id-markfit.md) in this checkout. In ../inputs place
 id-shortlist-decisions.csv, id-pcmfolds-edges.csv and
 id-frontier-witnesses.csv as in the original runoff and runoffmask
 replays. The script checks the fitting code and input digests and

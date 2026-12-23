@@ -76,3 +76,14 @@ gave 91 correct when only the shortlist used filtered training and
 70 when only the final classifier did. These forced choices include
 12 newcomers without a correct candidate. The agreement rule kept
 34 calls in each full fit, with three original and four filtered errors.
+
+[Matched random exclusions](id-markdrop.md) removed the same numbers
+from each label and date. The mean was 81.24 correct across 199 draws.
+Ten draws scored 73 or below. Omitting Feb 1 reduced the gap between
+random and actual exclusion from 8.24 to 1.30.
+
+[Averaging tied feature vectors](id-markmean.md) kept all 231 clips
+but reduced forced rerank hits to 81. At 0.80 with agreement, correct
+calls stayed at 31 while errors increased from three to eight. The
+additional errors include four more newcomer assignments. These
+checks do not justify changing the default selection rule.

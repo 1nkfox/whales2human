@@ -30,9 +30,9 @@ Of six natural changes, three lose a correct direct choice and three gain one. J
 
 ## Replay
 
-Python with #2221 dependencies. Use S07 in D/S07, #2141 edges, markambiguity b5058e110 sets and #2221 decisions in R. The extractor and fitting functions follow markstress 4744f3508. Verify original vectors and all original leader, direct, threshold and gate decisions before averaging. A zero deletion index denotes the complete mean. Positive indices follow input order within clip starting at one.
+Use the [markfit](id-markfit.md) environment with D at ../inputs and R at ../research-id-runoff/experiments. Use S07 in D/S07, #2141 edges, markambiguity b5058e110 sets and #2221 decisions in R. The extractor and fitting functions follow [markstress](id-markstress.md). Verify original vectors and all original leader, direct, threshold and gate decisions before averaging. A zero deletion index denotes the complete mean. Positive indices follow input order within clip starting at one.
 
 ```
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markmean.py D ../research-id-markambiguity/experiments/id-markambiguity-sets.csv D/id-pcmfolds-edges.csv R
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markmean.py ../inputs experiments/id-markambiguity-sets.csv ../inputs/id-pcmfolds-edges.csv ../research-id-runoff/experiments
 git diff --exit-code -- 'experiments/id-markmean-*.csv'
 ```
