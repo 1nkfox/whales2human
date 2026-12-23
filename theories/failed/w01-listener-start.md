@@ -133,8 +133,13 @@ folds, so the frozen positive sign is not a stable description of
 
 **The secondary Brier score depends on the average.** The plan asked
 for a Brier score for a start within 2 s and did not say whether to
-pool rows or average dates. Pooling the held-out rows raises Brier
-error from 0.36117 to 0.37562. Averaging the five scored dates equally
+pool rows or average dates, or how to turn the latency model into a
+probability. The committed calculation leaves one scored date out.
+The baseline probability is the training-set share of starts within
+2 s. The full probability is that share among triggers or among peers.
+This uses only the trigger flag, not the history features of the
+primary latency model. Pooling the held-out rows raises Brier error
+from 0.36117 to 0.37562. Averaging the five scored dates equally
 moves it from 0.31900 to 0.31603. Neither figure changes the primary
 equal-date log-latency verdict.
 

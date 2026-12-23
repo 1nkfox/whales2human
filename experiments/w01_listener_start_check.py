@@ -241,6 +241,7 @@ def collect(path):
                 continue
             latency = min(nxt) - t0
             item["y"] = math.log10(latency)
+            item["within_2s"] = latency <= 2 + 1e-12
             scored.append(item)
             stats["trigger_scored" if trig else "peer_scored"] += 1
     return scored, stats
@@ -313,6 +314,35 @@ def main():
     print(f"check equal-date gain {sum(gains)/len(gains):+.5f}")
     n, unmatched, equal = matched_sign(scored)
     print(f"check matched {n} unmatched {unmatched} equal-date {equal:+.5f}")
+    dates = sorted({r["date"] for r in scored})
+    pooled_base = []
+    pooled_full = []
+    date_base = []
+    date_full = []
+    for held in dates:
+        train = [r for r in scored if r["date"] != held]
+        test = [r for r in scored if r["date"] == held]
+        p_all = sum(r["within_2s"] for r in train) / len(train)
+        trig = [r for r in train if r["trig"]]
+        peer = [r for r in train if not r["trig"]]
+        p_t = (sum(r["within_2s"] for r in trig) / len(trig)) if trig else p_all
+        p_p = (sum(r["within_2s"] for r in peer) / len(peer)) if peer else p_all
+        bb = []
+        bf = []
+        for row in test:
+            y = 1.0 if row["within_2s"] else 0.0
+            p = p_t if row["trig"] else p_p
+            bb.append((p_all - y) ** 2)
+            bf.append((p - y) ** 2)
+        pooled_base.extend(bb)
+        pooled_full.extend(bf)
+        date_base.append(sum(bb) / len(bb))
+        date_full.append(sum(bf) / len(bf))
+    print(
+        "check Brier within 2s pooled "
+        f"{sum(pooled_base)/len(pooled_base):.5f} -> {sum(pooled_full)/len(pooled_full):.5f}; "
+        f"equal-date {sum(date_base)/len(date_base):.5f} -> {sum(date_full)/len(date_full):.5f}"
+    )
 
 
 if __name__ == "__main__":

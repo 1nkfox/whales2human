@@ -314,6 +314,47 @@ def build(path):
     return scored, unknown, counts, trigger_dates
 
 
+def brier_within_2s(scored):
+    """Secondary Brier score for a start within 2 s.
+
+    Leave one scored date out. The baseline probability is the training-set
+    share of starts within 2 s. The full probability is that share among
+    triggers or among peers. This uses only the trigger flag, not the history
+    features of the primary latency model. Report both a pooled mean over
+    held-out rows and an equal average of the scored dates.
+    """
+    dates = sorted({r["date"] for r in scored})
+    pooled_base = []
+    pooled_full = []
+    date_base = {}
+    date_full = {}
+    for held in dates:
+        train = [r for r in scored if r["date"] != held]
+        test = [r for r in scored if r["date"] == held]
+        p_all = mean(r["within_2s"] for r in train)
+        trig_train = [r for r in train if r["trigger"]]
+        peer_train = [r for r in train if not r["trigger"]]
+        p_t = mean(r["within_2s"] for r in trig_train) if trig_train else p_all
+        p_p = mean(r["within_2s"] for r in peer_train) if peer_train else p_all
+        base_err = []
+        full_err = []
+        for row in test:
+            y = 1.0 if row["within_2s"] else 0.0
+            p = p_t if row["trigger"] else p_p
+            base_err.append((p_all - y) ** 2)
+            full_err.append((p - y) ** 2)
+        date_base[held] = mean(base_err)
+        date_full[held] = mean(full_err)
+        pooled_base.extend(base_err)
+        pooled_full.extend(full_err)
+    return {
+        "pooled_base": mean(pooled_base),
+        "pooled_full": mean(pooled_full),
+        "equal_base": mean(date_base.values()),
+        "equal_full": mean(date_full.values()),
+    }
+
+
 def matched(scored):
     triggers = [r for r in scored if r["trigger"]]
     peers = [r for r in scored if not r["trigger"]]
@@ -458,6 +499,12 @@ def report(path):
             f"before caller end {sum(r['before_end'] for r in rows)}/{len(rows)}; "
             f"median latency {median(r['latency'] for r in rows):.3f}s"
         )
+    brier = brier_within_2s(scored)
+    print(
+        "secondary Brier within 2s, leave-one-date-out rate model: "
+        f"pooled {brier['pooled_base']:.5f} -> {brier['pooled_full']:.5f}; "
+        f"equal-date {brier['equal_base']:.5f} -> {brier['equal_full']:.5f}"
+    )
     print(
         f"unknown triggers {counts['trigger_unknown']} peers {counts['peer_unknown']}; "
         f"bound uses L=10s only as a bound, not scored"
