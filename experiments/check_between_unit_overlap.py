@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Independent recount of slot 91 with a second permutation stream."""
+"""Independent recount of T-2076 with a second permutation stream."""
+import argparse
 import csv
 import datetime
+from fractions import Fraction
+import hashlib
 import math
 import random
 import statistics
-import sys
-from collections import defaultdict
+from pathlib import Path
+from collections import Counter, defaultdict
 
 
 def parse_day(text):
@@ -19,6 +22,9 @@ def parse_day(text):
 
 
 def read_calls(filename):
+    expected = "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"
+    if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != expected:
+        raise SystemExit("unexpected S01 SHA-256")
     calls, identifiers = [], set()
     with open(filename, newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
@@ -37,7 +43,8 @@ def read_calls(filename):
             if ident in identifiers:
                 continue
             identifiers.add(ident)
-            calls.append([day, u, t, [math.log(x) for x in v]])
+            gaps = tuple(Fraction(row["ICI" + str(i)]) for i in range(1, 5))
+            calls.append([day, u, t, [math.log(x) for x in v], ident, gaps])
     return calls
 
 
@@ -68,7 +75,8 @@ def spearman(x, y):
 def rho_for(calls, units, scales):
     catalog = {u: set() for u in units}
     dimensions = {u: [[] for _ in range(4)] for u in units}
-    for _, unit, label, vec in calls:
+    for row in calls:
+        unit, label, vec = row[1:4]
         catalog[unit].add(label)
         for j, value in enumerate(vec):
             dimensions[unit][j].append(value)
@@ -81,8 +89,7 @@ def rho_for(calls, units, scales):
     return spearman(x, y)
 
 
-def main(filename):
-    calls = read_calls(filename)
+def evaluate(calls):
     units = sorted({r[1] for r in calls})
     by_day = defaultdict(list)
     for i, row in enumerate(calls):
@@ -112,10 +119,63 @@ def main(filename):
                 shuffled_calls[i][1] = unit
         exceed += rho_for(shuffled_calls, units, scales) >= observed
     print(f"independent rows={len(calls)} units={len(units)} dates={len(by_day)} mixed_dates={len(mix)} pairs={len(units)*(len(units)-1)//2}")
+    print(f"independent movable_rows={sum(map(len, mix))}")
     print(f"independent rho={observed:.8f} p_one_sided={(1+exceed)/10000:.6f} null_ge={exceed}/9999")
+    checks = []
+    for unit in units:
+        remaining = [r for r in calls if r[1] != unit]
+        r = rho_for(remaining, [u for u in units if u != unit], scales)
+        checks.append(f"{unit}:{r:.6f}")
+    print("independent leave_one_unit_rho=" + ", ".join(checks))
+
+
+def review(calls):
+    dates = defaultdict(list)
+    for i, row in enumerate(calls):
+        dates[row[0]].append(i)
+    used_later = {"2015-04-01", "2015-04-07", "2015-04-10", "2016-04-24", "2016-05-12", "2016-05-13"}
+    counts = Counter()
+    excluded = set()
+    example = False
+    bound = Fraction(1, 500)
+    for day, members in dates.items():
+        ordered = sorted(members, key=lambda i: calls[i][5][0])
+        for j, left in enumerate(ordered):
+            a = calls[left]
+            for right in ordered[j + 1:]:
+                b = calls[right]
+                if b[5][0] - a[5][0] > bound:
+                    break
+                if a[1] == b[1] or max(abs(x - y) for x, y in zip(a[5][1:], b[5][1:])) > bound:
+                    continue
+                counts[day] += 1
+                excluded.add(left)
+                excluded.add(right)
+                example |= {a[4], b[4]} == {"6969", "7268"}
+    print("independent candidate_pairs", sorted(counts.items()), "removed", len(excluded),
+          "example_6969_7268", example)
+    years = Counter(row[0][:4] for row in calls)
+    print("independent years", min(years), max(years),
+          "rows_2014_to_2016", sum(years[y] for y in ("2014", "2015", "2016")))
+    print("independent later date rows", [(d, len(dates[d])) for d in sorted(used_later)])
+    print("independent original movable on candidate-copy dates", sum(len(dates[d]) for d in counts))
+    print("independent exclude_candidate_copies")
+    evaluate([row for i, row in enumerate(calls) if i not in excluded])
+    print("independent exclude_six_reused_dates")
+    evaluate([row for row in calls if row[0] not in used_later])
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("input")
+    parser.add_argument("--review", action="store_true")
+    args = parser.parse_args()
+    calls = read_calls(args.input)
+    if args.review:
+        review(calls)
+    else:
+        evaluate(calls)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: python -I experiments/check_between_unit_overlap.py DominicaCodas.csv")
-    main(sys.argv[1])
+    main()
