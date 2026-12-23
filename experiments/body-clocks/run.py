@@ -219,6 +219,10 @@ def attach(records,rows,motion,shift,local=False):
 def panels(title,items,full=False,local=False):
     print(title)
     summary('all',items,full)
+    if full:
+        summary('all apart',[z for z in items if z['separation']>.25])
+        if local:
+            summary('first recorder',[z for z in items if z['first']])
     if local:
         print('B outcome / all four / both reliable',
               sum(z['matched'][-1] for z in items),sum(all(z['matched']) for z in items),

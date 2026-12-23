@@ -172,6 +172,18 @@ def main(root,file,out):
     m=src['Motion'](root)
     pos=group(src['read'](src['LAB']/'bouts.csv','bouts'),lambda q:q['tag'][-4:])
     extra(d['single'],m)
+    # Retrospective sensitivity to the archived tag-position flag at t.
+    for march in [False,True]:
+        obs = [z for z in d['single'] if z['y'] and z['m']['m_ok']
+               and (z['day']==R['SEEN'])==march]
+        clean = [z for z in obs if any(q['tag_position']=='ok' and
+                 int(q['start_s'])*S<=z['t']<int(q['end_s'])*S for q in pos[z['tag']])]
+        if clean:
+            print('position ok',march,len(clean),len(dates(clean)),
+                  balance(clean,lambda z:abs(z['y']-z['p'])),
+                  balance(clean,lambda z:abs(z['y']-(z['p']+z['h'])/2)))
+        else:
+            print('position ok',march,0)
     for march in (True,False):
         v=[z for z in d['context'] if (z['day']==R['SEEN'])==march]
         for label,cut in [('speed diff',lambda z:z['speed']),
