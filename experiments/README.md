@@ -43829,9 +43829,10 @@ python experiments/whalers_checks.py "$D" rest       # other planned checks
 python experiments/whalers_checks.py "$D" after      # added after the score
 python experiments/whalers_oil.py "$D"               # oil landed and home ports, added after the score
 python experiments/whalers_second.py "$D"            # second program
+python experiments/whalers_limits.py "$D"            # one opening, part of the 70 left out, added after publication, 30 s
 ```
 
-Expect b = +0.5739 [+0.2772, +0.8026] and `the decline holds`.
+Expect b = +0.5739 [+0.2772, +0.8026] and `the decline holds`. `whalers_limits.py` gives b +0.374 [-0.225, +0.677] without the grounds first sighted in 1822.
 
 ## Voice quorum
 

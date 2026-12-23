@@ -54,7 +54,18 @@ The same rule again says "repeats", with one whale below 0, which it allows. It 
 
 With the three added whales the rule holds without JOCASTA's three codas: +0.038 (+0.008 to +0.067). It does not hold without her whole day of 24 April 2014: +0.036 (−0.0004 to +0.073), or +0.031 (−0.013 to +0.075) in the six planned whales. Of 47 bouts, leaving out one of three changes the verdict. For two of them that is because a second whale then falls below 0. For the third, on that same day, the mean is +0.035 (−0.003 to +0.073).
 
-**Where the shallow end comes from (after the score, found in the same review).** Most codas above 30 m are of a type and tag with no deeper one, so they say nothing about shallow against deep. In the six whales only one group of like codas crosses 30 m: JOCASTA's `1+1+3` of 24 April 2014, two codas from one ascent against 17 deeper ones. This group carries 75% of the summed products of depth and frequency, its two shallow codas alone 56%. With the three whales it is 66%, and a second group appears: one coda of TWEAK at 9 m against two deeper. 93% of the contrast in depth within groups lies between bouts, 94% with the three. **Inside bouts no rise shows:** three of the six slopes are above 0 and three below, with the added whales three and five. Depth changes little there, so these slopes are rough. State, company, the fit of the tag or noise may also differ between bouts, and the checks on speed and time below do not remove that.
+**Where the shallow end comes from (after the score, found in the same review).** Most codas above 30 m are of a type and tag with no deeper one, so they say nothing about shallow against deep. In the six whales only one group of like codas crosses 30 m: JOCASTA's `1+1+3` of 24 April 2014, two codas from one ascent against 17 deeper ones. This group carries 75% of the summed products of depth and frequency, its two shallow codas alone 56%. With the three whales it is 66%, and a second group appears: one coda of TWEAK at 9 m against two deeper. With a bout ended by a pause of 10 s, 93% of the contrast in depth within groups lies between bouts, 94% with the three. **Inside bouts the rise is undetermined, and the picture depends on that limit** (corrected after a note by @DenisSergeevitch):
+
+| Pause that ends a bout | Contrast between bouts | Weighted slope inside bouts, six whales | Whales above 0, of six | Of eight |
+| --- | ---: | ---: | ---: | ---: |
+| 10 s | 93% | +0.073 (−0.093 to +0.239) | 3 | 3 |
+| 20 s | 88% | +0.090 (−0.017 to +0.196) | 4 | 4 |
+| 30 s | 83% | +0.079 (−0.003 to +0.161) | 5 | 5 |
+| 60 s | 74% | +0.046 (−0.044 to +0.135) | 4 | 4 |
+| 120 s | 68% | +0.056 (+0.003 to +0.109) | 5 | 5 |
+| 300 s | 20% | +0.057 (+0.007 to +0.108) | 5 | 5 |
+
+With the three added whales every one of these intervals includes 0. Depth changes little inside bouts, so these slopes are rough. State, company, the fit of the tag or noise may also differ between bouts, and the checks on speed and time below do not remove that.
 
 **All nine whales together (after the score)** give +0.065 (+0.039 to +0.092), and +0.033 (+0.013 to +0.054) at 30 m and deeper. With TWEAK and SOURSOP it is +0.064 (+0.039 to +0.090) and +0.032 (+0.015 to +0.048). This holds the three whales that gave the idea, so it is no second test.
 
@@ -121,6 +132,8 @@ For jump or slide: clicks of both classes at one steady depth, on new tags, with
 2026-12-22, before publication. An independent check by a third agent recomputed the follow-up and found that its verdict rests on few shallow codas, that two pairs of whales share a day, and that the authors had set JOCASTA aside. The first draft said plainly that the sound rises. That was too strong. The planned programs and verdicts are unchanged.
 
 2026-12-23, after the [review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/1783). Added the three whales left out of the list, where the shallow end comes from, the surface echo and the weights. The lead is weaker: it said that the sound itself seems to rise with depth. The planned programs, scores and verdicts are unchanged.
+
+2026-12-23, after publication, from a note by @DenisSergeevitch in the [review](https://github.com/DenisSergeevitch/whales2human/pull/1783). The page said that inside bouts no rise shows. That held only for a limit of 10 s and was too strong. It now says undetermined and gives other limits.
 
 ## How this came about
 
