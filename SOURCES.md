@@ -1056,6 +1056,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @alitsvin · [#1486](https://github.com/DenisSergeevitch/whales2human/pull/1486) | [T-1486](theories/failed/id-window.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings) and Project CETI, DSWP and Haifa [S62R](#s62r-remote-codas). Hold out two recording groups to generate training windows. |
 | 2026-12-22 | @alitsvin · [#1204](https://github.com/DenisSergeevitch/whales2human/pull/1204) | [T-1204](theories/failed/id-selective.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) full Dominica table with the #27 labels from Gero [S27G](#s27g-gero-thesis) and Konrad [S27K](#s27k-konrad-thesis). Match pre-grouped day profiles against only earlier references within unit and type. |
 | 2026-12-21 | @alitsvin · [#1041](https://github.com/DenisSergeevitch/whales2human/pull/1041) | [T-1041](theories/failed/voice-stability.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Beguš et al. [S58B](#s58b-spectral-labels). Rebuild earlier-date same-type histories by wearer and score manual and automatic labels. |
+| 2026-12-23 | @alitsvin · [#2151](https://github.com/DenisSergeevitch/whales2human/pull/2151) | [T-2151](theories/failed/id-hydroblind.md) | Reuse Jankauskaite et al. [S2151H](#s2151h-hydromoth-next-minute-pairs). Compare rankings on the next six WAVs in the #2149 deployments. |
 | 2026-12-22 | @alitsvin · [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622) | [T-1622](theories/failed/id-peakquality.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Fit on SAV and filter raw BLE picks in both directions. |
 | 2026-12-22 | @alitsvin · [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729) | [T-1729](theories/failed/id-coloration.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Perturb held clips while keeping catalogue anchors fixed. |
 | 2026-12-23 | @alitsvin · [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802) | [T-1802](theories/failed/id-tailgate.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Use #1754 profiles to calibrate name rejection against nonmembers. |
@@ -8161,3 +8162,21 @@ Abstracts read, results cited, no data used.
 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
 - [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes of all 25 files, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-side/inputs.sha256) and [inputs.md5](experiments/orca-side/inputs.md5).
+
+## S2151H HydroMoth next-minute pairs
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+Reuse [S2149H](https://github.com/alitsvin/whales2human/blob/dd95d5d45/SOURCES.md#s2149h-hydromoth-paired-deployments)
+for calibration, reference offsets and retrospective checks. From
+Physeter_macrocephalus.zip add the next six 55 s WAVs beginning at
+09:27 and 09:56 UTC on May 12, 2024 (B_D09/10, B_D11/12) and 12:57
+UTC on June 13, 2024 (B_D15/16). Downsample and filter, use timing
+to define reference links, then rank transient features without clock
+inputs. The nonoverlapping WAVs come from different minutes of the same
+sessions with the same devices as calibration. No verified caller identities. Only code and derived
+measurements distributed.

@@ -1202,6 +1202,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 
+[T-2151 · Matching individual pulses across two recorders](id-hydroblind.md)
+
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
