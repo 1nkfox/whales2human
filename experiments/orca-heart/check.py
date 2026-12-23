@@ -18,7 +18,7 @@ def runs(x):
 
 def box(x, n):
     c = np.cumsum(np.concatenate([np.zeros((n, *x.shape[1:])), x]), 0)
-    return (c[n:] - c[:-n]) / n
+    return np.roll((c[n:] - c[:-n]) / n, -(n // 2), 0)  # centered
 
 
 def strength(w, f):
@@ -34,9 +34,10 @@ for tag in sys.argv[2:]:
     m = np.load(f"{sys.argv[1]}/oo{tag}.npz")
     fs, a, p, q = int(m["fs"]), np.nan_to_num(m["Aw"].astype(float)), np.nan_to_num(np.ravel(m["p"])), np.abs(np.degrees(np.ravel(m["pitch"])))
     a /= np.median(np.sqrt((a ** 2).sum(1)))
-    mid = box(box(a, fs // 2), fs // 2)
-    sway = np.sqrt(box((((mid - box(mid, 5 * fs))) ** 2).sum(1), 20 * fs))
-    s, e = runs(np.roll(sway, -10 * fs) * (p > 1.5) + (p <= 1.5) < .025)
+    mid = box(box(a, 2 * fs // 5), 2 * fs // 5)
+    slow = box(box(mid, 4 * fs), 4 * fs)
+    sway = np.sqrt(box(((mid - slow) ** 2).sum(1), 20 * fs))
+    s, e = runs((sway < .025) & (p > 1.5))
     last = np.flatnonzero(p > 5)[-1]
     d = np.diff(box(a, fs // 10), axis=0, prepend=a[:1]) * fs
     d = d - box(d, fs)
