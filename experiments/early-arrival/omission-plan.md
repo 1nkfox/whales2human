@@ -192,3 +192,21 @@ and y/p with both filters. Keep every original label and all originally conflict
 assignments fixed. Do not apply the filters to A. Loudness and timing cannot
 validate roles. Prepare whole-file blind passes for independent annotation,
 separately from the b19 pilot. Do not publish audio, times or keys.
+
+## Triage before blind review
+
+After d8f979421 we know a negative slope is possible on 23 May for three of 27
+assignments of the three accepted candidates, and for one of eight if all three
+must be present. Neither the 6 dB rule nor excluding overlaps removed all failures.
+Test which role information is sufficient. Order findings by the corrected #1647
+detector order within sw143a clip 2. No new assumptions on their identity. For
+each combination of absent, outside, wearer, record the sign of the linear term
+at original times and over the three discrete offsets. Ignore additions rejected
+by #1647 for this exercise. Seek a *smallest fixed subset* whose exact roles
+determine that sign for all other assignments. Test all subsets, not just the
+obvious witnesses. Also examine which one-candidate readings by themselves would
+settle the sign. Repeat with the continuous outer bounds for 2(y−p)(q−p),
+using both ends of the logit interval and the possible symmetric extremum for
+q−p. If any bound straddles zero report that role combination as unresolved.
+This diagnostic addresses shrinkage only. No information from it goes into the
+blinded listener folders. The roles may not be identifiable by listening.
