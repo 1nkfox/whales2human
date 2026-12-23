@@ -22,7 +22,7 @@ def inputs(root, name, offset):
     return t[ids]-offset,v[ids]
 
 
-def links(root):
+def links(root, shifts=SHIFTS):
     seen = set()
     with (HERE/'id-twoarrays.csv').open() as f:
         for r in csv.DictReader(f):
@@ -42,7 +42,7 @@ def links(root):
                     continue
                 q = np.flatnonzero((a>=12.51)&(a<17.49))
                 p = np.flatnonzero((b>=10)&(b<20))
-                for shift in SHIFTS:
+                for shift in shifts:
                     matches = abs(a[q,None]+(lag+shift)/1000-b[p])<=.0050000001
                     h,j = np.where(matches)
                     i,k = q[h],p[j]

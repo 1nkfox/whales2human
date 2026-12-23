@@ -89,3 +89,5 @@ comparison with nearest temporal alternative. Top gives fractional
 credit for first-place ties. A separate recount using sorted squared
 distances reproduced all 793 primary ranks. Block counts agreed with
 the prior timing-only inventory in all 342 locked block and shift rows.
+
+[Post hoc proximity and level controls](id-crosspulse-local.md) found a weaker advantage that failed one date omission.
