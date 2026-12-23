@@ -173,7 +173,7 @@ def main() -> None:
             discordant.append(idx)
 
     print(f"input_sha256={EXPECTED_SHA256}")
-    print(f"scope=2015-04-01 (source Date=01-04-2015);tags={TAGS[0]},{TAGS[1]};source_rows={tag_counts[TAGS[0]]},{tag_counts[TAGS[1]]}")
+    print(f"scope=2015-04-01 (source Date=01-04-2015);tags={TAGS[0]},{TAGS[1]};valid_ici_rows={tag_counts[TAGS[0]]},{tag_counts[TAGS[1]]}")
     print(f"ici_candidate_edges={len(candidates)};offset_cluster_edges={cluster_n};reciprocal_unique_matches={len(matches)}")
     print(f"ambiguous_rows_A={ambiguous_a};ambiguous_rows_B={ambiguous_b};decoys={len(decoys)}")
     print(f"complete_same_call_vectors={actual_complete};complete_decoy_vectors={decoy_complete};paired_complete_comparisons={paired}")

@@ -148,7 +148,7 @@ def main() -> None:
     matches, candidates, cluster_size, ambiguous = pair_views(rows)
     n_decoy, full_same, full_decoy, eligible, same_ties, decoy_ties, discordant = evaluate(matches)
     print(f"input_sha256={SHA}")
-    print(f"scope=2015-04-01 (source Date=01-04-2015);tags={TAGS[0]},{TAGS[1]};source_rows={counts[TAGS[0]]},{counts[TAGS[1]]}")
+    print(f"scope=2015-04-01 (source Date=01-04-2015);tags={TAGS[0]},{TAGS[1]};valid_ici_rows={counts[TAGS[0]]},{counts[TAGS[1]]}")
     print(f"ici_candidate_edges={candidates};offset_cluster_edges={cluster_size};reciprocal_unique_matches={len(matches)}")
     print(f"ambiguous_rows_total={ambiguous};decoys={n_decoy}")
     print(f"complete_same_call_vectors={full_same};complete_decoy_vectors={full_decoy};paired_complete_comparisons={eligible}")
