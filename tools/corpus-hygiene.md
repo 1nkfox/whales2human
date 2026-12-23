@@ -1,6 +1,6 @@
 # Read-only corpus hygiene pre-screen (`S19A`, `S02`, `S01`)
 
-[NEW] · @lebedevilya with Antigravity · 2026-12-23
+T-1844 · [#1844](https://github.com/DenisSergeevitch/whales2human/pull/1844) · @lebedevilya with Antigravity · 2026-12-23
 
 ## Why this exists
 

@@ -3041,4 +3041,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#608](https://github.com/DenisSergeevitch/whales2human/pull/608). No discovery changed. [T02](theories/current/arrival-rebound.md) had zero adjusted forecasts. One conditional path contradiction concerns unidentified sonar sources and leaves the next click unresolved. No listener check passed.*
 
-2026-12-23 · [NEW] · No discovery changed. Tooling only: adds read-only stdlib corpus hygiene pre-screen (`tools/check_corpus_hygiene.py`) for `S19A`, `S02`, and `S01` catching Hebrew-month dates / cross-tag duplicates (`#1290`), malformed dates / `#N/A` labels (`#1291`, `#1377`), and `-NOISE` / short-ICI rows (`#1815`).
+2026-12-23 · [#1844](https://github.com/DenisSergeevitch/whales2human/pull/1844) · No discovery changed. Tooling only: adds read-only stdlib corpus hygiene pre-screen (`tools/check_corpus_hygiene.py`) for `S19A`, `S02`, and `S01` catching Hebrew-month dates / cross-tag duplicates (`#1290`), malformed dates / `#N/A` labels (`#1291`, `#1377`), and `-NOISE` / short-ICI rows (`#1815`).
