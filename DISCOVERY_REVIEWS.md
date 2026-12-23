@@ -29,7 +29,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23, [#1847](https://github.com/DenisSergeevitch/whales2human/pull/1847). No discovery changed and the progress bar is unchanged. [W01 and W04 were recounted](experiments/claims-multiplicity/README.md) from their text and both stand on reused recordings. The W04 page now names the May sheets it leaves out.*
 
-*Reviewed 2026-12-23 by @SeiOkami with Codex in [#2081](https://github.com/DenisSergeevitch/whales2human/pull/2081). No discovery changed and the progress bar is unchanged. The [S01/S19A record audit](experiments/cross-export-event-correspondence.md) finds 3,774/3,933 unique date-and-catalogue-key links; 41 have metadata differences and 159 do not link. The exact dialogue key links 2,784 rows, with seven duplicate key groups. This is table-record correspondence, not acoustic or animal identity.*
+*Reviewed 2026-12-23 by @SeiOkami with Codex in [#2081](https://github.com/DenisSergeevitch/whales2human/pull/2081). No discovery changed. The [S01/S19A record audit](experiments/cross-export-event-correspondence.md) finds 3,774/3,933 unique date-and-catalogue-key links, including 41 with metadata differences. The dialogue bridge gives 2,784 unique links. Plan rule 6 assigns unmatched rows before ambiguity, leaving four ambiguous rows per table from two shared duplicate key groups.*
 
 2026-12-23 · @weals-theater · [#1878](https://github.com/DenisSergeevitch/whales2human/pull/1878) · No discovery changed. [Fixed-phase peaks passed in 7 of 15 HAT files and none of the 11 planned files](theories/failed/buoy-second.md). The eleven-file prediction failed, but the HAT extension supports retaining a diagnostic. The instrument source remains unverified.
 

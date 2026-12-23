@@ -78,36 +78,44 @@ def recount(left, right, left_key, right_key):
         if key is not None:
             ri.setdefault(key, []).append(idx)
 
+    left_only = li.keys() - ri.keys()
+    right_only = ri.keys() - li.keys()
+    shared = li.keys() & ri.keys()
+    links = {key for key in shared if len(li[key]) == len(ri[key]) == 1}
+    ambiguous = shared - links
+    left_repeats = {key for key, ids in li.items() if len(ids) > 1}
+    right_repeats = {key for key, ids in ri.items() if len(ids) > 1}
     result = {
         "left_rows": len(left), "right_rows": len(right),
         "left_invalid_rows": len(left) - sum(map(len, li.values())),
         "right_invalid_rows": len(right) - sum(map(len, ri.values())),
-        "left_ambiguous_rows": sum(len(ids) for ids in li.values() if len(ids) > 1),
-        "right_ambiguous_rows": sum(len(ids) for ids in ri.values() if len(ids) > 1),
+        "left_ambiguous_rows": sum(len(li[key]) for key in ambiguous),
+        "right_ambiguous_rows": sum(len(ri[key]) for key in ambiguous),
         "left_unique_keys": sum(len(ids) == 1 for ids in li.values()),
         "right_unique_keys": sum(len(ids) == 1 for ids in ri.values()),
-        "unique_matches": 0, "unmatched_right_valid_rows": 0,
-        "unmatched_left_valid_rows": 0,
+        "unique_matches": len(links),
+        "unmatched_left_valid_rows": sum(len(li[key]) for key in left_only),
+        "unmatched_right_valid_rows": sum(len(ri[key]) for key in right_only),
+        "duplicate_key_groups": {
+            "left": len(left_repeats), "right": len(right_repeats),
+            "shared": len(left_repeats & right_repeats),
+        },
+        "historical_duplicate_first": {
+            "left_ambiguous_rows": sum(len(li[key]) for key in ambiguous | left_repeats),
+            "right_ambiguous_rows": sum(len(ri[key]) for key in ambiguous | right_repeats),
+            "unmatched_left_valid_rows": len(left_only - left_repeats),
+            "unmatched_right_valid_rows": len(right_only - right_repeats),
+        },
         "metadata_fields_disagreeing": {field: 0 for field in ["nClicks"] + [f"ICI{i}" for i in range(1, 10)]},
         "matched_rows_with_metadata_disagreement": 0,
     }
     compare_fields = ["nClicks"] + [f"ICI{i}" for i in range(1, 10)]
-    for key, right_ids in ri.items():
-        if len(right_ids) != 1:
-            continue
-        left_ids = li.get(key, [])
-        if len(left_ids) != 1:
-            result["unmatched_right_valid_rows"] += len(right_ids) if not left_ids else 0
-            continue
-        a, b = left[left_ids[0]], right[right_ids[0]]
+    for key in links:
+        a, b = left[li[key][0]], right[ri[key][0]]
         field_bad = {f: int(differs(a.get(f, ""), b.get(f, ""), f)) for f in compare_fields}
         bad = sum(field_bad.values())
-        result["unique_matches"] += 1
         result["metadata_fields_disagreeing"] = {f: result["metadata_fields_disagreeing"][f] + field_bad[f] for f in compare_fields}
         result["matched_rows_with_metadata_disagreement"] += int(bad > 0)
-    result["unmatched_left_valid_rows"] = sum(
-        len(ids) == 1 and len(ri.get(key, [])) == 0 for key, ids in li.items()
-    )
     return result
 
 

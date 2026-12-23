@@ -96,36 +96,51 @@ def unique_join(left_rows, right_rows, key_fn, compare):
     right_keys = [key_fn(row) for row in right_rows]
     left_count = Counter(key for key in left_keys if key is not None)
     right_count = Counter(key for key in right_keys if key is not None)
+    left_duplicates = {key for key, count in left_count.items() if count > 1}
+    right_duplicates = {key for key, count in right_count.items() if count > 1}
+    left_unmatched = sum(count for key, count in left_count.items() if key not in right_count)
+    right_unmatched = sum(count for key, count in right_count.items() if key not in left_count)
+    # Rule 6 assigns absent keys to unmatched before testing their multiplicity.
+    left_unshared_duplicates = sum(left_count[key] for key in left_duplicates if key not in right_count)
+    right_unshared_duplicates = sum(right_count[key] for key in right_duplicates if key not in left_count)
+    shared_ambiguous = (left_duplicates | right_duplicates) & left_count.keys() & right_count.keys()
+    left_ambiguous = sum(left_count[key] for key in shared_ambiguous)
+    right_ambiguous = sum(right_count[key] for key in shared_ambiguous)
     left_by_key = {key: row for key, row in zip(left_keys, left_rows) if key is not None and left_count[key] == 1}
     result = {
         "left_rows": len(left_rows),
         "right_rows": len(right_rows),
         "left_invalid_rows": sum(key is None for key in left_keys),
         "right_invalid_rows": sum(key is None for key in right_keys),
-        "left_ambiguous_rows": sum(key is not None and left_count[key] > 1 for key in left_keys),
-        "right_ambiguous_rows": sum(key is not None and right_count[key] > 1 for key in right_keys),
+        "left_ambiguous_rows": left_ambiguous,
+        "right_ambiguous_rows": right_ambiguous,
         "left_unique_keys": sum(count == 1 for count in left_count.values()),
         "right_unique_keys": sum(count == 1 for count in right_count.values()),
         "unique_matches": 0,
-        "unmatched_left_valid_rows": 0,
-        "unmatched_right_valid_rows": 0,
+        "unmatched_left_valid_rows": left_unmatched,
+        "unmatched_right_valid_rows": right_unmatched,
+        "duplicate_key_groups": {
+            "left": len(left_duplicates), "right": len(right_duplicates),
+            "shared": len(left_duplicates & right_duplicates),
+        },
+        "historical_duplicate_first": {
+            "left_ambiguous_rows": left_ambiguous + left_unshared_duplicates,
+            "right_ambiguous_rows": right_ambiguous + right_unshared_duplicates,
+            "unmatched_left_valid_rows": left_unmatched - left_unshared_duplicates,
+            "unmatched_right_valid_rows": right_unmatched - right_unshared_duplicates,
+        },
         "metadata_fields_disagreeing": {field: 0 for field in ["nClicks"] + [f"ICI{i}" for i in range(1, 10)]},
         "matched_rows_with_metadata_disagreement": 0,
     }
     for row, key in zip(right_rows, right_keys):
-        if key is None or right_count[key] > 1:
-            continue
-        if left_count[key] != 1:
-            if left_count[key] == 0:
-                result["unmatched_right_valid_rows"] += 1
+        if key not in left_by_key or right_count[key] != 1:
             continue
         result["unique_matches"] += 1
         mismatches = compare(left_by_key[key], row)
         result["metadata_fields_disagreeing"] = {field: result["metadata_fields_disagreeing"][field] + count for field, count in mismatches.items()}
         result["matched_rows_with_metadata_disagreement"] += any(mismatches.values())
-    result["unmatched_left_valid_rows"] = sum(
-        count == 1 and right_count[key] == 0 for key, count in left_count.items()
-    )
+    assert result["left_invalid_rows"] + left_unmatched + left_ambiguous + result["unique_matches"] == len(left_rows)
+    assert result["right_invalid_rows"] + right_unmatched + right_ambiguous + result["unique_matches"] == len(right_rows)
     return result
 
 
