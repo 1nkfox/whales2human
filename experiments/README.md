@@ -1204,6 +1204,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-2206 · Recentring on a local peak changed 12 catalogue decisions](id-localpeak.md)
+
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
