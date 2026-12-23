@@ -1,4 +1,4 @@
-"""Join candidates that are copies of one moment: same cue (channels), overlapping cues of a tape, or equal gaps within 5 ms. Writes groups.json."""
+"""Join candidates that are copies of one moment: same cue (channels), overlapping cues of a tape, or equal gaps within 5 ms. Writes groups.json. Used only for the first finder, which was dropped. Its factor .75 on tape positions is wrong: positions are true seconds, see recuts.py."""
 import csv,json,re,sys,collections,numpy as np
 def sec(s):
     v=0.

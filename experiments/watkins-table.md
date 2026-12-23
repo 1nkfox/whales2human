@@ -2,30 +2,59 @@
 
 T-1684 · [#1684](https://github.com/DenisSergeevitch/whales2human/pull/1684) · @yesetsissenov, prepared with Claude Code (Claude Opus 5.6) · 2026-12-22 · [codas](watkins-table/codas.csv) · [by tape](watkins-table/by_tape.csv) · [output](watkins-table.txt) · [how to repeat](README.md#watkins-table)
 
-**At least 294 codas stand in 89 of the 1,255 different sperm whale cuts of the public [Watkins archive](../SOURCES.md#s63w-watkins-database), 1961 to 1995.** Pictures were judged without the catalogue notes. The notes, opened afterwards, mention codas for 82 of the 89. The count is a floor. It says nothing about how often whales call, because somebody chose what to cut.
+**We marked 247 different codas in 67 of the 987 different stretches of sound in the public sperm whale cuts of the [Watkins archive](../SOURCES.md#s63w-watkins-database), 1961 to 1995.** Pictures were judged without the catalogue notes. The notes, opened afterwards, mention codas for 60 of the 67. This is a count of marks by one reader. Some are chance groups and some codas were missed, so it is neither a minimum nor a total. It says nothing about how often whales call, because somebody chose what to cut.
+
+## Corrected on 23 December 2026
+
+The first version said "at least 294 codas in 89 of 1,255 moments". [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/1684#pullrequestreview-6468190694) showed that this counted some codas twice: the archive holds long and short cuts of the same tape, and only exact copies had been joined. [@RenatBogdanov](https://github.com/DenisSergeevitch/whales2human/pull/1684#pullrequestreview-6467897472) showed that "unsure" marks of the second reader had been counted as agreement.
+
+| | First version | Now |
+| --- | ---: | ---: |
+| Different codas | 294 | **247** |
+| Different stretches with a coda | 89 | **67** |
+| Different stretches | 1,255 | **987** |
+| Different minutes | 332.4 | **264.5** |
+| Codas on tapes S28V does not list | 99 | **71** |
+| Codas on tapes S28V lists | 195 | **176** |
+| Codas the second reader is sure of too | 64 | **25** (and unsure of 37 more) |
+| Stretches whose note mentions codas, of those with a coda | 82 of 89 | **60 of 67** |
+
+Of the 47 codas that went, 45 were the same coda in another cut: 26 on tape 72009, 12 on 95001 and 7 on 84016. The other two were cut off or had three clicks and were backed only by an unsure second mark, so they are now unsure. No mark was deleted: [codas.csv](watkins-table/codas.csv) keeps all 404, and `same_as` names the one that is counted.
 
 ## Totals
 
-| Decade | Cuts | Different moments | Minutes | Moments with a coda | Codas | Seen by both readers | Unsure |
+| Decade | Cuts | Different stretches | Minutes | Stretches with a coda | Codas | Second reader sure too | Unsure |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1950s | 3 | 3 | 0.2 | 0 | 0 | 0 | 0 |
-| 1960s | 82 | 82 | 1.7 | 5 | 8 | 2 | 13 |
-| 1970s | 233 | 224 | 50.7 | 14 | 54 | 2 | 12 |
-| 1980s | 450 | 426 | 68.3 | 18 | 39 | 4 | 23 |
-| 1990s | 568 | 502 | 153.2 | 47 | 169 | 43 | 47 |
-| no date in the catalogue, Dominica | 86 | 18 | 58.2 | 5 | 24 | 13 | 15 |
+| 1960s | 82 | 81 | 1.6 | 5 | 8 | 1 | 13 |
+| 1970s | 233 | 176 | 39.4 | 6 | 28 | 0 | 6 |
+| 1980s | 450 | 329 | 57.4 | 13 | 30 | 1 | 24 |
+| 1990s | 568 | 385 | 117.9 | 38 | 157 | 13 | 47 |
+| no date in the catalogue, Dominica | 86 | 13 | 48.0 | 5 | 24 | 10 | 15 |
 
-| Place, in our own words | Cuts | Minutes | Moments with a coda | Codas |
+| Place, in our own words | Cuts | Minutes | Stretches with a coda | Codas |
 | --- | ---: | ---: | ---: | ---: |
-| Dominica | 679 | 248.9 | 63 | 225 |
-| Off the US east coast | 38 | 30.3 | 14 | 57 |
-| Mediterranean | 290 | 29.2 | 7 | 7 |
-| Nova Scotia | 202 | 21.3 | 5 | 5 |
+| Dominica | 679 | 195.7 | 51 | 205 |
+| Off the US east coast | 38 | 20.4 | 6 | 31 |
+| Mediterranean | 290 | 26.0 | 5 | 6 |
+| Nova Scotia | 202 | 19.7 | 5 | 5 |
 | Madeira, Canary Islands, Bermuda, St Vincent and Bequia | 213 | 2.7 | 0 | 0 |
 
 **Four of the five undated tapes can be dated.** S28V lists codas of tapes 90033 and 90039 under 14 October 1990, 90043 under 15 October and 90046 under 19 October. That covers 51 of the 86 undated cuts. Tape 90065 stays undated.
 
-A moment is one stretch of sound. The channels of one cut and copies of it count once. "Codas" leaves out the unsure ones. Most have five clicks (144), then seven (45) and eight (40).
+**Three units.** The catalogue lists 1,422 sperm whale *cuts* and 1,421 have a file. Channels of one cut joined give 1,255 *moments*, the unit that was judged. Moments that share sound joined give the *different stretches* of the tables. "Codas" leaves out the unsure ones. Most have five clicks (134), then seven (38) and eight (28).
+
+## Which cuts share sound
+
+[recuts.py](watkins-table/pipeline/recuts.py) compares every pair of moments of a tape in three ways. None of them knows where codas are.
+
+- **Tape times** name the pairs that should overlap and where.
+- **Click times.** Five clicks in a row with the same proportions of gaps give a speed and a start. The straight map is then tested on all clicks of the shared part (10 ms) against 232 shifted maps. Of 1,919 pairs from different tapes, tried the same way, 5 pass.
+- **Sound.** The wave form at equal speed, for cuts under 200 s, and the click level of up to five blocks at speeds 7% apart either way, which must fall on one line. No pair of long cuts from different tapes of one year does.
+
+This links 318 pairs ([recuts.csv](watkins-table/recuts.csv)). Speeds differ by up to 1% on tapes 72009 and 95001 and by 4 to 7% on 84016 and 90046, which is why equal gaps within 5 ms did not find the copies. The tape times alone would mislead: cut `84016008` starts 41 s later inside `8401600B` than they say. Two marks are one coda if they lie within .35 s on the common clock, the rule used before for two windows of one cut. Of the 52 pairs of marks joined this way, 36 lie within .1 s.
+
+All of this was written after the review, and its limits were set after seeing which pairs passed. Some overlaps named by tape times are not confirmed by sound. Most are on tapes 93584 and 93570, where the sound at the named place does not match, so these stay apart. The rest are under one second, except about two seconds between `9500100N` and `9500100Q` that hold no mark. Single-click cuts under half a second may still hide a few copies, which would lower the number of stretches but not of codas.
 
 ## How it was done
 
@@ -33,9 +62,11 @@ A moment is one stretch of sound. The channels of one cut and copies of it count
 
 - **Short cuts** (under 15 s, 688 moments with three clicks or more): every one was judged by eye, whole.
 - **Long cuts** (99 moments, 4.8 hours): a finder chose groups of four or more similar clicks, then the eye judged them. It accepted 397 groups where reshuffled clicks gave 75. The limits (four clicks, likeness .7) were chosen after seeing such counts, not before.
-- **Under three clicks** (468 moments): counted as no coda and not looked at.
+- **Under three clicks** (468 moments): not assessed. 60 were looked at as a check and one held a sure coda. The other 408 are not in the coda count, and nothing is said about them.
 
-Panels had random numbers and were mixed with planted and backward ones. Labels were saved with checksums before the key and the notes were opened. A second reader saw every panel.
+Panels had random numbers and were mixed with planted and backward ones. Labels were saved with checksums before the key and the notes were opened. A second reader saw every panel. [Who the readers were, their instructions and settings](watkins-table/READERS.md): reader 1 is Claude Opus 5.6, reader 2 the smaller Claude Haiku 5.5.
+
+This was done cut by cut, before cuts that share sound were joined, so the numbers of moments, windows and panels in this section and in the first four rows below include repeats.
 
 ## What the controls say
 
@@ -45,33 +76,33 @@ Panels had random numbers and were mixed with planted and backward ones. Labels 
 | Planted codas, long cuts | Reader 1 marked 30 of 40, reader 2 7 of 40. The finder alone finds 15% at 18 dB and 34% at 24 dB |
 | Short cuts whose note is silent | A sure coda in 6 of 593. Five of those six notes speak of a fast series of clicks |
 | Long cuts, windows shown to the eye | Accepted in 221 of 331 where the note mentions codas, in 1 of 32 where it does not |
-| Shape | In long cuts `1+1+3` occurs 34 times and its mirror `3+1+1` twice. Chance groups would give equal numbers |
-| Published timings by tape ([S28V](../SOURCES.md#s28v-caribbean-repertoires)) | 35 of 102 codas with measured gaps have a twin on the same tape with every gap within 10 ms, against 13.4 with equal numbers from other years. Tape 84016 is the clearest: 10 of 13 against .5. 90007, 90008, 90009 and 94004 show no excess, so some gaps or groups there may be wrong |
+| Shape, each coda once | In long cuts `1+1+3` occurs 33 times and its mirror `3+1+1` twice. Chance groups would give equal numbers |
+| The same sound judged twice, in two long cuts | 170 sure marks lie where another long cut has the same sound. In 110 cases the eye was shown that place in the other cut too, under another panel number, and marked a coda in 100. In the rest the finder had not chosen the place |
+| Published timings by tape ([S28V](../SOURCES.md#s28v-caribbean-repertoires)) | Each coda once: 33 of 95 with measured gaps have a twin on the same tape with every gap within 10 ms, against 12.9 with equal numbers from other years (first version 35 of 102 against 13.4). Tape 84016 is the clearest: 8 of 9 against .2. 90007, 90008, 90009 and 94004 show no excess, so some gaps or groups there may be wrong |
 
 **The clock.** For cuts with a file rate of 81,920, 40,960 or 30,000 Hz the catalogue length is 4/3 too long. Mains hum stands at 60, 120 and 180 Hz on the file's own clock, so the file is right. [#1680](https://github.com/DenisSergeevitch/whales2human/pull/1680) audited the Dominica headers independently.
 
 ## Where the public cuts run out
 
-**99 of the 294 codas are on 15 tapes that S28V does not list**: 1961, 1962, 1972, 1975, 1985, one tape of 1987, five of 1993, one each of 1991, 1994 and 1995, and 90065. These would add the most if the owners shared them whole. Nobody was contacted.
+**71 of the 247 codas are on 15 tapes that S28V does not list**: 1961, 1962, 1972, 1975, 1985, one tape of 1987, five of 1993, one each of 1991, 1994 and 1995, and 90065. These would add the most if the owners shared them whole. Nobody was contacted.
 
 | Tape | Why |
 | --- | --- |
-| 72009, August 1972 | 49 codas in 29 public minutes |
+| 72009, August 1972 | 23 codas in 19 different minutes (first version: 49 in 29) |
 | 61027 and 62031, 1961 and 1962 | The oldest codas here: 8 in under a minute |
 | 93582 and 93584, April 1993, Dominica | 16 codas in under two minutes |
-| 85005 and 85003, August 1985, Mediterranean | 5 codas in 12 public seconds of the first. Notes mention more in the second |
+| 85005 and 85003, August 1985, Mediterranean | 4 codas in 12 public seconds of the first. Notes mention more in the second |
 | 75010 and 75011, September 1975 | Notes mention codas on 75010 that no public cut contains |
 | 87009, 1987, Canary Islands | Notes mention codas in nine cuts, none confirmed by us. The cuts are too short to judge |
 | 90065, 1990 by its number, Dominica | Notes mention codas in all seven moments. We are sure of two |
 
-The other 195 come from tapes whose codas are already in S28V, and so mostly in [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) ([#1662](https://github.com/DenisSergeevitch/whales2human/pull/1662)). **Do not count them as new encounters.** [Tape by tape](watkins-table/published-tapes.txt).
+The other 176 come from tapes whose codas are already in S28V, and so mostly in [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) ([#1662](https://github.com/DenisSergeevitch/whales2human/pull/1662)). **Do not count them as new encounters.** [Tape by tape](watkins-table/published-tapes.txt).
 
 ## Limits
 
-- **The two readers differ a lot.** Of 339 sure marks on real panels by reader 1, reader 2 made 70. Reader 2 also missed most planted codas, so that reader's silence says little. Only 64 codas are backed by both. Both readers are AI models.
-- In long cuts up to about one group in five could be chance (75 of 397), though the notes and the shapes suggest fewer.
-- Notes mention codas for 105 moments where we are not sure of any. Some notes describe a whole session, 31 of these cuts have fewer than three clicks we could detect.
-- One of 60 inspected panels with fewer than three detected clicks did hold a sure coda, so a few are lost there.
+- **The two readers differ a lot.** Of 339 sure marks on real panels by reader 1, reader 2 was sure of 28 and unsure of 42. Reader 2 also missed most planted codas, so that reader's silence says little. Only 25 of the 247 codas are sure for both. Both readers are AI models.
+- 187 of the 247 codas are in long cuts, where up to about one accepted group in five could be chance (75 of 397), though the notes and the shapes suggest fewer. Missed codas pull the other way. This is why "at least" and "floor" were taken out.
+- Notes mention codas for 84 stretches where we are not sure of any. Some notes describe a whole session, 29 of these have fewer than three clicks we could detect.
 - Long-cut windows were centred on the finder's group, so the reader knew where to look. Reader 1 had read that tape 75011 was noted for codas, and changed five early labels from unsure to sure after seeing more panels, before the key was opened.
 - Click counts are by eye, right in 61 of the 84 planted codas found. Gaps and rhythm are given only for long cuts, where the finder measured them. Measuring short cuts by program failed on planted codas.
 

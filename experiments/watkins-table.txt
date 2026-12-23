@@ -2,17 +2,19 @@ short panels
   shown {'real': 688, 'few': 60, 'back': 60, 'plant': 60} | real panels with a coda 59 | few-click panels with a coda 1
   planted 18 dB: 30, reader 1 found 26 (sure 24, count right 22), reader 2 found 12
   planted 24 dB: 30, reader 1 found 28 (sure 27, count right 22), reader 2 found 14
-  sure codas of reader 1 71 also marked by reader 2 13
+  sure codas of reader 1 71 also marked by reader 2 13 (sure 4)
   same window backward: sure forward 8 marked again 7 same count 7
 long panels
   shown {'real': 363, 'few': 0, 'back': 40, 'plant': 40} | real panels with a coda 222 | few-click panels with a coda 0
   planted 18 dB: 20, reader 1 found 12 (sure 8, count right 8), reader 2 found 2
   planted 24 dB: 20, reader 1 found 18 (sure 13, count right 9), reader 2 found 5
-  sure codas of reader 1 268 also marked by reader 2 57
+  sure codas of reader 1 268 also marked by reader 2 57 (sure 24)
   same window backward: sure forward 27 marked again 27 same count 21
-decade {'cuts': 1422, 'moments': 1255, 'moments_with_coda': 89, 'codas': 294, 'of_these_high': 64, 'unsure': 110, 'note_mentions': 187, 'both': 82, 'sound_only': 7}
-place {'cuts': 1422, 'moments': 1255, 'moments_with_coda': 89, 'codas': 294, 'of_these_high': 64, 'unsure': 110, 'note_mentions': 187, 'both': 82, 'sound_only': 7}
-tape {'cuts': 1422, 'moments': 1255, 'moments_with_coda': 89, 'codas': 294, 'of_these_high': 64, 'unsure': 110, 'note_mentions': 187, 'both': 82, 'sound_only': 7}
-codas 294 in 89 moments; clicks {3: 1, 4: 13, 5: 144, 6: 29, 7: 45, 8: 40, 9: 17, 10: 4, 11: 1}
-rhythm, long cuts: [('5R', 39), ('1+1+3', 34), ('2+1+1+1', 6), ('1+1+5', 4), ('9R', 3), ('7R', 3)] | 1+1+3 against its mirror 3+1+1: 34 2
+linked pairs of cuts 318 | marks 404 sure 292 | already listed in another cut 52 | links of codas that do not hold 0
+sure marks whose sound is also in another long cut 170 marked there too 101
+decade {'cuts': 1422, 'moments': 987, 'moments_with_coda': 67, 'codas': 247, 'of_these_high': 24, 'unsure': 105, 'note_mentions': 144, 'both': 60, 'sound_only': 7}
+place {'cuts': 1422, 'moments': 987, 'moments_with_coda': 67, 'codas': 247, 'of_these_high': 24, 'unsure': 105, 'note_mentions': 144, 'both': 60, 'sound_only': 7}
+tape {'cuts': 1422, 'moments': 987, 'moments_with_coda': 67, 'codas': 247, 'of_these_high': 24, 'unsure': 105, 'note_mentions': 144, 'both': 60, 'sound_only': 7}
+different codas 247 in 67 different moments; second reader sure 25 unsure 37 ; clicks {4: 12, 5: 134, 6: 20, 7: 38, 8: 28, 9: 10, 10: 4, 11: 1}
+rhythm, long cuts: [('5R', 37), ('1+1+3', 33), ('2+1+1+1', 5), ('1+1+5', 4), ('9R', 3), ('7R', 2)] | 1+1+3 against its mirror 3+1+1: 33 2
 tape totals agree with codas.csv: True

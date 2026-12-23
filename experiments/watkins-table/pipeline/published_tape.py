@@ -7,7 +7,7 @@ for i in(1,2):
         v=[(re.match(r'[A-Z]+',re.search(r'r="([A-Z]+)',a)[1])[0],s[int(v)] if 't="s"' in a else v) for a,v in re.findall(r'<c ([^>]*)>(?:<f>.*?</f>)?<v>([^<]*)</v>',r)]; w=[b for _,b in v]
         if i==1 and w[0][:2]=='19': E[re.sub(r'\D','',w[1])[:5]].append([float(q) for q in w[5:] if re.fullmatch(r'[\d.E-]+',q) and 0<float(q)<5])
 print({k:len(v) for k,v in sorted(E.items())})
-K=[k for k in json.load(open(sys.argv[2])) if k['conf']!='low']; mine=collections.Counter(k['cut'][:5] for k in K); q=collections.Counter(); random.seed(1)
+K=[k for k in json.load(open(sys.argv[2])) if k['conf']!='low' and not k['same_as']]; mine=collections.Counter(k['cut'][:5] for k in K); q=collections.Counter(); random.seed(1)
 def hit(k,L): return any(len(g)==len(k['gaps']) and max(abs(a-b) for a,b in zip(g,k['gaps']))<=.01 for g in L)
 for k in K:
     t=k['cut'][:5]

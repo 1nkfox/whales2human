@@ -2,8 +2,9 @@
 import csv,json,collections,pathlib; from load import rows,sperm; from notes import says
 O=pathlib.Path(__file__).parents[1]/'out'; N={r['record_number']:r for r in rows() if sperm(r)}; T={r['id']:r for r in csv.DictReader(open(O/'tech.csv'))}
 W={'52008':'Bermuda','61027':'Off the US east coast','62031':'Off the US east coast','66026':'Madeira','72007':'Off the US east coast','72009':'Off the US east coast','75005':'Nova Scotia','75006':'Nova Scotia','75007':'Nova Scotia','75008':'Nova Scotia','75009':'Nova Scotia','75010':'Nova Scotia','75011':'Nova Scotia','75012':'Nova Scotia','77028':'Nova Scotia','77035':'Nova Scotia','81024':'St Vincent and Bequia','81038':'St Vincent and Bequia','83019':'St Vincent and Bequia','83034':'St Vincent and Bequia','85002':'Mediterranean','85003':'Mediterranean','85004':'Mediterranean','85005':'Mediterranean','85009':'Mediterranean','85010':'Mediterranean','87009':'Canary Islands','88002':'Mediterranean','94201':'Mediterranean'}
-U=list(csv.DictReader(open(O/'uniq.csv'))); K=collections.defaultdict(list); P={}
-for k in json.load(open(O/'codas.json')): K[k['cut']].append(k)
+U=list(csv.DictReader(open(O/'uniq_joined.csv'))); K=collections.defaultdict(list); P={}
+for k in json.load(open(O/'codas.json')):
+    if not k['same_as']: K[k['stretch']].append(k)
 for u in U:
     for i in [u['id']]+u['cuts'].split(): P[i]=u
 R=[]; short=lambda L:' '.join(L)
@@ -19,7 +20,7 @@ def total(key,name):
     for r in sorted(M,key=key): q.setdefault(key(r),[]).append(r)
     all_=collections.Counter(key(r) for r in R); L=[]
     for k,v in q.items():
-        a=collections.Counter(r['agrees'] for r in v); L.append({name:k,'cuts':all_[k],'moments':len(v),'minutes':round(sum(float(r['seconds']) for r in v)/60,1),'moments_with_coda':sum(bool(r['at_seconds']) for r in v),'codas':sum(r['codas_high']+r['codas_medium'] for r in v),'of_these_high':sum(r['codas_high'] for r in v),'unsure':sum(r['codas_unsure'] for r in v),'note_mentions':a['both']+a['note only'],'both':a['both'],'sound_only':a['sound only']})
+        a=collections.Counter(r['agrees'] for r in v); L.append({name:k,'cuts':all_[k],'moments':len(v),'minutes':round(sum(float(P[r['cut']]['dur']) for r in v)/60,1),'moments_with_coda':sum(bool(r['at_seconds']) for r in v),'codas':sum(r['codas_high']+r['codas_medium'] for r in v),'of_these_high':sum(r['codas_high'] for r in v),'unsure':sum(r['codas_unsure'] for r in v),'note_mentions':a['both']+a['note only'],'both':a['both'],'sound_only':a['sound only']})
     with open(O/f'by_{name}.csv','w',newline='') as f: w=csv.DictWriter(f,list(L[0]),lineterminator='\n'); w.writeheader(); w.writerows(L)
     print(open(O/f'by_{name}.csv').read())
 total(lambda r:r['year'][:3]+'0s' if r['year']!='undated' else r['year'],'decade'); total(lambda r:r['place'],'place'); total(lambda r:r['cut'][:5],'tape')

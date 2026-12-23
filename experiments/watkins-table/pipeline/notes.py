@@ -6,8 +6,9 @@ def says(t): t=t or ''; return bool(re.search(r'\bcodas?\b',NEG.sub('',t),re.I))
 if __name__=='__main__':
     F={k:says(r.get('note')) for k,r in N.items()}; json.dump(F,open(O/'notes_flag.json','w'))
     print('rows',len(F),'say coda',sum(F.values()),'negated',[ (k,m[0]) for k,r in N.items() for m in [NEG.search(r.get('note') or '')] if m][:20])
-    U=list(csv.DictReader(open(O/'uniq.csv'))); K=json.load(open(O/'codas.json')); C=collections.defaultdict(list)
-    for k in K: C[k['cut']].append(k)
+    U=list(csv.DictReader(open(O/'uniq_joined.csv'))); K=json.load(open(O/'codas.json')); C=collections.defaultdict(list)
+    for k in K:
+        if not k['same_as']: C[k['stretch']].append(k)
     t=collections.defaultdict(collections.Counter)
     for u in U:
         note=any(F.get(i,False) for i in [u['id']]+u['cuts'].split()); c=C.get(u['id'],[]); b='high' if any(k['conf']=='high' for k in c) else 'medium' if any(k['conf']=='medium' for k in c) else 'low' if c else 'none'
