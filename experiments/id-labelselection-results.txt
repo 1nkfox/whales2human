@@ -21,3 +21,7 @@ year days base full omit_gain
 2011 1 0.0146096 0.0198694 0.0004028
 all 80 0.1004625 0.1001305 0.000332
 through 2010 79 0.1015492 0.1011465 0.0004028
+positive missing unit 57 different unit 0
+unit members original historical 55 16
+2010-static train 1814 test 2549 test days 36 base full 0.1422128 0.1379206
+2010-earlier train 1814 test 2549 test days 36 base full 0.1422128 0.1279546

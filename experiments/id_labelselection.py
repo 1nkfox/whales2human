@@ -55,14 +55,14 @@ with s01.open(encoding='utf-8-sig') as f:
 print('screen',dict(screen))
 
 
-def run(records, writer, panel):
+def run(records, writer, panel, calendar=False, mapping=unit):
     day,group,kind,count,identity = zip(*records)
     dates = sorted(set(day))
     cells = Counter(zip(day,group))
     sizes = Counter(day)
     y = np.array([int(n.isdigit() and int(n)>0) for n in identity],float)
     w = np.array([1/sizes[d] for d in day])
-    visible = {(d,k):sum(unit.get(n)==k for n in rosters[d]) for d,k in cells}
+    visible = {(d,k):sum(mapping.get(n)==k for n in rosters[d]) for d,k in cells}
     levels = (group,[d.year for d in day],kind,count)
     dummy = [np.array(a)==level for a in levels for level in sorted(set(a))]
     obs = np.log1p([[images[d],len(rosters[d]),sizes[d],cells[d,k]] for d,k in zip(day,group)])
@@ -72,8 +72,10 @@ def run(records, writer, panel):
     matched_scores = []
     matched_units = set()
     for held in dates:
+        if calendar and held.year!=2010:
+            continue
         test = dates_arr==held
-        train = ~test
+        train = np.array([d.year<2010 for d in day]) if calendar else ~test
         total = w[train].sum()
         mu = w[train]@x[train]/total
         center = x-mu
@@ -94,7 +96,7 @@ def run(records, writer, panel):
         a,b = loss(base),loss(full)
         control = np.full(len(a),np.nan)
         movable = 0
-        for k in sorted(set(groups_arr[test])):
+        for k in ([] if calendar else sorted(set(groups_arr[test]))):
             cell = groups_arr[test]==k
             choices = [visible[d,k] for d,g in cells if g==k and d.year==held.year and d!=held]
             if choices:
@@ -110,6 +112,10 @@ def run(records, writer, panel):
             matched_scores.append(matched)
         writer.writerow([panel,held,len(a),int(y[test].sum()),ok.sum(),movable,
                          *[f'{v:.10f}' for v in (a.mean(),b.mean(),*matched)],*['']*(3-len(matched))])
+    if calendar:
+        print(panel,'train',int(train.sum()),'test',int((~train).sum()),'test days',len(scores),
+              'base full',*np.round(np.mean(scores,axis=0)[1:],7))
+        return
     print(panel,'rows',len(y),'days',len(scores),'positive',int(y.sum()),'matched dates',len(matched_scores),
           'units',len(matched_units))
     print('matched base full swap',*np.round(np.mean(matched_scores,axis=0),7))
@@ -127,3 +133,12 @@ with (here/'id-labelselection-days.csv').open('w') as f:
     out.writerow('panel date rows positive matched changeable base full matched_base matched_full swap'.split())
     run(rows,out,'all')
     run([r for r in rows if not r[-1] or r[-1].isdigit()],out,'plain')
+
+    positives = [(n,k) for _,k,_,_,n in rows if n.isdigit() and int(n)]
+    print('positive missing unit',sum(n not in unit for n,k in positives),
+          'different unit',sum(n in unit and unit[n]!=k for n,k in positives))
+    historical = {n:k for d,k,_,_,n in rows if d.year<2010 and unit.get(n)==k}
+    print('unit members original historical',len(unit),len(historical))
+    previous = [r for r in rows if r[0].year<=2010]
+    run(previous,out,'2010-static',True)
+    run(previous,out,'2010-earlier',True,historical)
