@@ -11853,6 +11853,19 @@ python3 -I experiments/ending_2005_2012.py --input "$D/S01/DominicaCodas.csv" --
 ```
 
 Expect 153 eligible, 11 issued, 11/11 hits, matched 8/8 vs 8.00 pooled (3/3 vs 3.00 for the historical window), the year-window split (historical 2005–2012: 110 / 6 / 6; other years: 43 / 5 / 5; pooled: 153 / 11 / 11), and a ceiling table showing only 9–10-click codas (112 nine-click, 41 ten-click). The `--s82r` path needs openpyxl; without it the script parses the dates day-first, which gives the same result because S82R confirms the DD/MM/YYYY convention.
+
+## T-93 · Source integrity audit (S01 vs S82R)
+
+[Page appendix](../discoveries/ending-2005-2012.md#appendix-2026-12-23-the-length-matched-old-sample-test-is-structurally-impossible-prnum) · [Script](t93_source_integrity.py)
+
+Proves the requested length-matched (≥12 clicks) 2005–2012 old-sample test is structurally impossible, and flags source-integrity issues found while auditing: the public DominicaCodas.csv schema (ICI1..ICI9) caps every row at 10 clicks; the independent S82R `allcodas` sheet confirms zero rows ≥11 clicks for 2005–2012 (11–54-click codas exist only in 2014–2016); 48 S82R rows (all 2014–2016) contain sub-millisecond (<1 ms) inter-click intervals that are physically impossible as real clicks, and all 27 DC-vs-S82R nClicks mismatches are explained by exactly these rows; 160 S82R-only keys are all ≥11 clicks, 2014–2016. The script checks all three input SHA-256 digests and reproduces the W01 opening screen unchanged.
+
+```sh
+python3 experiments/t93_source_integrity.py --dc "$D/S01/DominicaCodas.csv" --s82r "$D/S82R/Results.xlsx" --dialogues "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect: dialogues SHA-256 `1856c8bf…215da2`; DC schema cap (ICI1..ICI9, max 10 clicks, zero rows ≥11 in 2005–2012); S82R per-year table (2005–2012 all max 10, zero ≥11; 2014–2016 has 11–54 clicks); 48 sub-ms rows (2014: 4, 2015: 41, 2016: 3; range 1.00e-07..9.07e-04 s, median 2.30e-06 s); 27 DC-vs-S82R nClicks mismatches, all explained by sub-ms rows (S82R always higher: +1×18, +2×7, +3×1, +7×1); 160 S82R-only keys, all ≥11 clicks, all 2014–2016; dialogue table: 11 rows with sub-ms intervals, only 1 passes the W01 opening screen, launch numbers unaffected.
+
 ## T-1158 Updating opening forecasts
 
 [Report](../theories/failed/opening-updates.md) · [Plan](opening-updates-plan.md) · [Date summaries](opening-updates.csv) · [Script](opening-updates.py)
