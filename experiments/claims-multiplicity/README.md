@@ -1,6 +1,6 @@
 # W01 and W04 recounted, and the project's tests counted
 
-2026-12-23 · owner and PR unassigned · by Claude Code · [Plan](plan.md), committed before any outcome
+2026-12-23 · @shinzo13 · [#1847](https://github.com/DenisSergeevitch/whales2human/pull/1847) · by Claude Code · [Plan](plan.md), committed before any outcome
 
 **W01 and W04 both reproduce and are supported by dates, W04 in the Caribbean only. Across the project the number of positive verdicts is about what chance alone could give, while the p-values contain far more small ones than chance would. So a count of positives says little here, and each finding rests on its own dates.**
 
