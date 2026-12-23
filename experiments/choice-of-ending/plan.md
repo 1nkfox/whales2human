@@ -247,3 +247,42 @@ Report strict wins, median and central 95% reference range per panel.
 No inference from shifted labels as forecasts. Fail if the original
 lead does not survive across all panels or shifts. No threshold
 selection among the clocks. This is a stress test on known dates.
+
+2026-12-23 08:48 UTC, reconciliation after scoring. An independent
+reader screened **all** valid marks including extra roles before
+reducing to roles 1 and 2 in the collision audit. The initial port
+used only roles 1 and 2 in that screen. Keep both. The barrier pass
+always restores extra roles as hard breaks regardless of collision.
+For the enumeration report both the absolute hit count tail and
+the hit fraction tail conditional on at least one informative case.
+They differ when shifts change the number of conflicts.
+
+## Original post hoc component check, already run locally
+
+After audit 03:26 UTC. The exploratory L to I improvement on late
+onsets is large and survives deleting any one date. Does it really
+need a combination? Is the change concentrated in starts that have
+no A and thus cannot carry that cue? Fix the exact folds and perform
+a nested ablation. First add only the fraction of agreements of A
+history with P. Then add the *product* with own agreement. At D2
+and D3 additionally add the product with the absolute first log-gap
+difference (the original I). Compare also to the agreement indicator
+of the last A alone. Decompose log score by absence vs presence of A,
+latest only vs multiple, and individual test day, keeping original
+weights. Compare the amount contributed by a missing-case forecast.
+A local refit need not imply an effect of that cue. Check a negative
+control: at training and test replace other agreement by the fraction
+of own earlier endings (including P) equal to P. This still encodes
+own persistence and missing A. Also report a simple recent-history
+copy rule with a smoothed training marginal: give 3/4 to repeating
+the previous *four-class* own label including STOP3, plus 1/4 to
+class frequencies over training days (one pseudocount per class
+after equal-day weighting). Descriptive, no new threshold.
+
+For this component check, P repeats as STOP3 if it has just three
+clicks, otherwise by its class. The fake share is zero without A.
+In the fraction tail, condition on a positive trial count **after**
+rotation. For unrestricted shifts the comparator is 24/30. The
+denominator changes, so the absolute hit count answers a different
+question. A train's 'past' alternatives include any other-role onset
+in the same segment within 30 s whose end is at least .1 s before D.
