@@ -175,7 +175,7 @@ def main():
                 for yy, pp, when in zip(y, ph, u):
                     i = int(np.searchsorted(rec.d[:-1], when))
                     ra = int(caller.reference(np.array([when]))[2][0])
-                    b_ids = [episodes[b].get(float(rec.t[q]), -1) for q in rec.rows[max(0, i-3):i+2]]
+                    b_ids = [episodes[b].get(float(tags[b].t[q]), -1) for q in rec.rows[max(0, i-3):i+2]]
                     mconf = int(np.searchsorted(caller.ls, when - 600.0 + dp.EPS, side="right"))
                     a_ids = [episodes[a].get(float(caller.t[q]), -1) for q in caller.lrow[max(0,mconf-4):mconf]]
                     a_ids.append(episodes[a].get(float(caller.t[ra]), -1))
