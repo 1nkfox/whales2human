@@ -21,3 +21,15 @@ A positive excess beyond this particular selection null requires positive observ
 ## Replay and rights
 
 Exact planned command from the worktree: `python -I experiments/entry_exposure.py --s01 ../private/sperm-whale-dialogues.csv --shifts 9999 --seed 26122304 --details`. Input version and hash above; no external calls, new data or redistributed rows. Publish only permitted aggregates and source locators after clearance. Strongest limitation: S01 roles/marks are retrospective and unlocalized, events are reused, and the circular null cannot represent unrecorded calls or true arrival at B.
+
+## Dated clarifications before scoring (2026-12-23)
+
+The staged S01 table has multiple local tag views on some encounters. To avoid counting a repeated encounter through more than one tag, retain exactly the already-used one-view-per-date S01 set: `sw106a`, `sw114b`, `sw119a`, `sw061b`, `sw078a`, `sw085a`, `sw090a`, `sw091b`, `sw097a`, `sw100b`, `sw115b`, `sw133a`, `sw134a`. Exclude all other S01 tags and all S19A reannotations; group every retained REC excerpt on a date as one date. A structural check found no exact duplicate source rows within the retained tags (same REC, role, TsTo, nClicks and all stored ICIs); do not deduplicate otherwise.
+
+For timestamps, parse source decimal strings with `Decimal`. Convert each TsTo and each ICI separately to integer nanoseconds using round-half-even, then accumulate the rounded ICI nanoseconds from rounded TsTo. A gap is the difference between adjacent integer click times; require it positive. This matches the repository precedent in #231. All event and interval ties are exact integer ties after this conversion. An entry requires strict `L < A < R`; a click at either host-gap endpoint is not an entry.
+
+For each retained exact REC, define `t0` as its earliest reconstructed click over all labeled roles and `T = latest - earliest` in integer nanoseconds. For each REC x focal local role and shift replicate, add one sampled offset `d` in `[1,T-1]` to each pooled non-B click and map it to `t0 + ((t - t0 + d) mod T)`. This defines the circular endpoint seam exactly; source clicks at `t0+T` map to `t0` after wrapping. If T < 2 ns, no nonzero offset exists: omit that REC x role from the null and report it. The shift preserves the complete pooled other-role click train on this defined circle and leaves B fixed.
+
+A row has a valid role only when `Whale` parses as an integer in {1,2,3,4,5}. To prevent an unlabeled click from being silently counted as no-entry, omit an entire REC from scoring if any source row in it has a missing or nonbinary Whale label; report excluded REC and row counts. Do not infer roles from timing. This structural rule was fixed before computing any outcome statistic.
+
+Exact command after implementation: `python -I experiments/entry_exposure.py --s01 ../private/sperm-whale-dialogues.csv --shifts 9999 --seed 26122304 --details`.
