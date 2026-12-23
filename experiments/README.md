@@ -43531,3 +43531,31 @@ crossing at file second 17404.6. 32 of the 37 windows overlap the screened
 openings of [#2](../theories/current/one-minute-departure.md). The check prints
 `OK: independent recount agrees on every decisive count.`
 
+## W01 closing cue and the next start
+
+[T-463](../theories/failed/w01-listener-start.md) uses the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV. Both scripts
+check SHA-256 and use only the Python standard library. From the
+repository root:
+
+```sh
+python3 -I experiments/w01_listener_start.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/w01_listener_start_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The [plan](w01-listener-start-plan.md) was frozen at `e32a1e03` before
+any latency was computed. Expect 266 disputed calls, 69 trigger
+opportunities and 712 peer opportunities, then 34 scored triggers and
+233 scored peers. Equal-date gain **−0.00556** on five scored dates,
+coefficient positive in 5/5 folds, shuffle *p* 0.937, matched
+peer-minus-trigger **−0.24576**, bound −0.00384, verdict `failed`.
+The planned secondary Brier score uses a leave-one-date-out rate
+model: the baseline probability is the training-set share of starts
+within 2 s, and the full probability is that share among triggers or
+among peers. Expect pooled Brier **0.36117 → 0.37562** and equal-date
+Brier **0.31900 → 0.31603**.
+The checker reprints the same counts, date MAEs, matched sign and
+Brier scores.
+A post-score case audit is in the [failed-theory page](../theories/failed/w01-listener-start.md#case-audit-after-the-score).
+It does not change the frozen verdict.
+
