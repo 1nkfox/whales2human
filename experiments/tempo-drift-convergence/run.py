@@ -144,17 +144,25 @@ def analyze(rows, canonical=None):
         return sum(z)/len(z) if z else None
     shift=[]
     # Secondary only: circular shifts join run endpoints and do not preserve trend.
-    for run in runs:
+    for ri,run in enumerate(runs):
         ps=run["pairs"]; n=len(ps)
         for off in range(1,n):
             ds=[ps[(i+off)%n]["x2"]-ps[i]["x1"] for i in range(n)]
-            shift.append({"date":run["date"],"off":off,"n":n,"mean_abs":sum(map(abs,ds))/n,
+            shift.append({"date":run["date"],"rec":run["rec"],"nclicks":run["nclicks"],"run":ri,"off":off,"n":n,"mean_abs":sum(map(abs,ds))/n,
                           "actual_mean_abs":sum(abs(p["d"]) for p in ps)/n})
+    per_run=defaultdict(list)
+    for r in shift:
+        per_run[(r["run"],r["date"],r["rec"],r["nclicks"])].append(r["mean_abs"]-r["actual_mean_abs"])
+    per_date=defaultdict(list)
+    for (_,date,_,_),vals in per_run.items(): per_date[date].append(sum(vals)/len(vals))
+    shift_by_date={d:sum(v)/len(v) for d,v in per_date.items()}
     return {"n_runs":len(runs),"n_pairs":sum(len(r["pairs"]) for r in runs),"n_transitions":len(ts),
             "dates":dates,"date_scores":date_scores,"mean_q":avg("q"),"mean_q_abs":avg("q_abs"),
             "positive_q_abs_dates":sum(v["q_abs"]>0 for v in date_scores.values()),
             "leave_one_date_q_abs":{d:avg("q_abs",d) for d in dates},"transition_ledger":scored,
-            "common_mode_date_scores":common,"circular_shifts":shift}
+            "common_mode_date_scores":common,"circular_shifts":shift,
+            "circular_shift_by_date":shift_by_date,
+            "circular_shift_mean":sum(shift_by_date.values())/len(shift_by_date)}
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("input"); ap.add_argument("--canonical",action="store_true"); args=ap.parse_args()

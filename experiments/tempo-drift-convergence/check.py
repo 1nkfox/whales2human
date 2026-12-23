@@ -85,6 +85,15 @@ def verify(inp,outp,canonical):
                 by[(r["rec"],r["n"])].append((q,qa))
                 ledger[(r["date"],r["rec"],r["n"],r["lines"][0],r["lines"][1],r["lines"][2],r["lines"][3])]=(q,qa)
         vals[date]={k:sum(sum(pair[j] for pair in z)/len(z) for z in by.values())/len(by) for j,k in ((0,"q"),(1,"q_abs"))}
+    shifts=defaultdict(list)
+    for date,rec,n,pairs in runs:
+        actual=sum(abs(p[5]) for p in pairs)/len(pairs)
+        run_offsets=[]
+        for off in range(1,len(pairs)):
+            shifted=sum(abs(pairs[(i+off)%len(pairs)][3]-pairs[i][2]) for i in range(len(pairs)))/len(pairs)
+            run_offsets.append(shifted-actual)
+        shifts[date].append(sum(run_offsets)/len(run_offsets))
+    shift_date={d:sum(z)/len(z) for d,z in shifts.items()}
     out=json.loads(Path(outp).read_text(encoding="utf-8"))
     assert out["canonical_sensitivity"]==canonical
     assert out["n_runs"]==len(runs) and out["n_pairs"]==sum(len(r[3]) for r in runs) and out["n_transitions"]==len(tt)
@@ -99,6 +108,10 @@ def verify(inp,outp,canonical):
         assert abs(r["q"]-float(ledger[k][0]))<1e-10 and abs(r["q_abs"]-float(ledger[k][1]))<1e-10
     mean=sum(v["q_abs"] for v in vals.values())/len(vals)
     assert abs(out["mean_q_abs"]-float(mean))<1e-10
+    assert set(out["circular_shift_by_date"])==set(shift_date)
+    for date,v in shift_date.items():
+        assert abs(out["circular_shift_by_date"][date]-float(v))<1e-10,("shift",date)
+    assert abs(out["circular_shift_mean"]-float(sum(shift_date.values())/len(shift_date)))<1e-10
     print(f"PASS canonical={canonical} dates={len(dates)} runs={len(runs)} pairs={sum(len(r[3]) for r in runs)} transitions={len(tt)} date_Qabs={float(mean):.12f}")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("input");p.add_argument("output");p.add_argument("--canonical",action="store_true");a=p.parse_args();verify(a.input,a.output,a.canonical)

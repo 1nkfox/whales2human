@@ -30,7 +30,11 @@ The no-change comparator's equal-date contraction was −0.01109. The direct mag
 
 With the lexicographically first eligible tag retained per date, the 10-date canonical sensitivity had 29 runs, 216 pairs and 187 transitions. Its direct magnitude score was −0.01019, positive on 6/10 dates; only one leave-one-date mean was positive. Thus, same-day multi-tag weighting does not explain the failure.
 
-The date-weighted mean change in common log pace was +0.01362, while the mean change in the role difference was −0.00582. The product of the two roles' log-pace changes was positive on only 2/10 dates (mean +0.00028). These mixed shifts do not identify a stable common time-scale drift or repeated convergence. The circular-shift diagnostic's mean absolute gap exceeded the observed gap by 0.02996 log units, but the rotation wraps a run's end to its start and fails to preserve a common time trend; it is not evidence for either explanation.
+The date-weighted mean change in common log pace was +0.01362, while the mean change in the role difference was −0.00582. The product of the two roles' log-pace changes was positive on only 2/10 dates (mean +0.00028). These mixed shifts do not identify a stable common time-scale drift or repeated convergence.
+
+The circular-shift diagnostic is averaged within each run over all nonzero offsets, subtracts that run's observed mean `|d|`, then weights runs equally within date and dates equally. It is +0.01717 log units for the primary analysis and +0.01163 for the canonical sensitivity. An earlier offset-pooled summary of +0.02996 over-weighted long runs by their `n−1` possible shifts and is withdrawn. The rotated sequence wraps its end to its start and fails to preserve the common time trend, so neither corrected number adjudicates drift or convergence.
+
+The 2016-05-12 group is one REC × count run with six transitions. Its Q_abs is −0.17934 versus no-change contraction +0.01095. Omitting that date makes the equal-date mean Q_abs +0.01055, positive on 7/9 remaining dates. The six transitions belong to one date-level run, not six independent cases. The full-sample frozen failure remains.
 
 ## Correction and limits
 

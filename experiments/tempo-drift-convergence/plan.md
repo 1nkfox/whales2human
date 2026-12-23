@@ -41,6 +41,12 @@ python -I experiments/tempo-drift-convergence/check.py "$D/sperm-whale-dialogues
 
 Both programs must independently rebuild the 37 metadata-qualified runs, preserve all exclusions and ties above, produce the complete transition ledger with source row locators, and reproduce each held-out prediction, per-date estimand, and decision. If either command fails, fix the implementation before scoring. No source rows or raw inputs will be committed.
 
+## Reporting clarification · 2026-12-23
+
+Review found that the first secondary circular-shift summary pooled every offset, weighting a run in proportion to its number of offsets (`n−1`). Correct the reporting estimand before interpreting it: for each run, average all nonzero circular offsets and subtract that run's observed mean `|d|`; then average runs within date and dates equally. The independently recomputed value is +0.01717 log units for the full set and +0.01163 for the one-tag-per-date sensitivity (the offset-pooled +0.02996 summary is withdrawn). This is still only a diagnostic: wraparound breaks the common time trend, so it cannot distinguish convergence from scale drift. The direct magnitude AR(1) primary result and frozen failure decision do not change.
+
+The 2016-05-12 group has one REC × count run, six transitions, `Q_abs = −0.17934` and no-change contraction `+0.01095`. Removing this date makes the mean Q_abs `+0.01055`, positive on 7/9 remaining dates. It is one date-level run, not six independent cases. The full-sample frozen failure stands (mean Q_abs is nonpositive, only 7/10 dates are positive, and only 1/10 leave-date means is positive).
+
 ## Prescore clarification · 2026-12-23
 
 Before any outcome extraction, a review identified a Jensen issue in the signed AR(1) contrast: `|E[d_next|d]|` can be smaller than `E[|d_next||d]` even under no convergence. Therefore `Q=|dhat_next|−|d_next|` is retained and reported as a conservative point-forecast diagnostic, but cannot by itself reject or pass the convergence hypothesis.
