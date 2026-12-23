@@ -89,3 +89,5 @@ python3 -IB experiments/id_ipilink.py ../inputs | cmp - experiments/id-ipilink-r
 python3 -IB experiments/id_ipilink_check.py ../inputs | cmp - experiments/id-ipilink-check.txt
 git diff --exit-code -- 'experiments/id-ipilink-*.csv'
 ```
+
+[Post hoc nearest and farthest calendar alternatives](id-ipilink-calendar.md)
