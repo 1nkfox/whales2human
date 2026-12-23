@@ -46,6 +46,14 @@ python3 -I experiments/accent/rivals_more.py "$D/S02.csv"
 
 Expect speed r +0.62 (p 0.0010) inside shared types and +0.72 (p 0.0042) between the eras.
 
+The [year-only date sensitivity](date-resolution-result.md) reproduces the across-era all-calls result with the year-only 1992 block included as one indivisible block.
+
+```sh
+python3 -I experiments/accent/date-resolution.py "$D/S02.csv"
+```
+
+Expect r `0.71869622` without 1992 and `0.71741670` with it; three matched single-day omissions shift r by at most `0.00336725`.
+
 In the first test expect r +0.75, +0.64 and +0.59 with p 0.0024, 0.0036 and 0.0060 in the Pacific, 74% of clans guessed right against 14%, and r +0.63 for speed off Galápagos alone. Each takes less than a minute. `--planted` gives the sets that were run first. Their column *100%* is the real data, see the plan.
 
 `python3 -I experiments/accent/single_call.py "$D/S02.csv"` was asked for in review. One single call is given to the right clan in 45% of cases (clans equal), 8% for Short.
