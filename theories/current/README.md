@@ -524,5 +524,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1711 · After a coda, does a whale set off towards another one?](next-approach.md) | A test fixed before the data. It compares the first 10 seconds after a coda with the next 10, on films that show the next move. Bring a log with start times of approaches, touches and codas. |
 | [T-116 · Terminal ornament](terminal-ornament.md) | A passive ornament test on continuously covered exchanges with two independently identified callers, contrasting ornamented codas with matched unornamented controls. Owned by @crimeacs · [#116](https://github.com/DenisSergeevitch/whales2human/pull/116). |
 | [Would our listener tests notice a language?](human-control.md) | T-866 finds people talking in 99 of 100 samples, T-896 in none. A test of what comes next that first works on people. |
+| [T-736 · Changes in spacing](spacing-transfer.md) | Resolve travel time with independent source positions and direct arrivals at the recipient on multiple dates. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

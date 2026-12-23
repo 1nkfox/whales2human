@@ -1705,6 +1705,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @robikgrin · [#354](https://github.com/DenisSergeevitch/whales2human/pull/354) | [T-354](theories/failed/stroke-matching.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) and [S164F](#s164f-double-deployments) via [#164](https://github.com/DenisSergeevitch/whales2human/pull/164). Wensveen et al. and 3S crews, 241a/b, 244a/245a, 255b/c and 259a/b. Align ind and datetime, use fitBool_baseline, depth_first, BUZZ_pres and fluken to test whether changes in detected strokes transfer after a marked buzz. Retain the field exclusions for double deployments. No data redistributed. |
 | 2026-12-22 | @lebedevilya · [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291) | [T-1291 · Opening tempo vs closing slowdown](theories/failed/opening-tempo-closing.md) | Reuse [S01](#s01-dominica-dialogues) (Sharma et al., SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`, 7 DEV dates) and [S02](#s02-pacific-codas) (Hersh et al., Pacific v2, SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`, named clans with valid calendar dates): `nClicks`/`nclicks` >= 6 and `ICI1..ICI_{k-1}` > 0.015 s after 2 ms deduplication for LOYO per-clan regression and cross-ocean transfer. No source rows redistributed. |
 | 2026-12-22 | @lebedevilya · [#1556](https://github.com/DenisSergeevitch/whales2human/pull/1556) | [T-1556 · PR diff hygiene scanner](tools/pr-hygiene.md) | No external material involved (tooling/CI configuration only). |
+| 2026-12-21 | @SergeyRolich · [#736](https://github.com/DenisSergeevitch/whales2human/pull/736) | [T-736](experiments/spread-plan.md) | [S09](#s09-whalesonic) · Selected four files with the overview, read synchronized top pressure and relative buoy tracks at seconds 1800–1919, tested changes in spacing and fourth-buoy support. Replayed Dec 15 at seconds 600–719 as a [separate control](experiments/spread-replay.sha256). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2115,6 +2116,15 @@ For [T02](theories/current/array-pace.md) we used the archive’s recording over
 [T02](theories/current/bottom-pressure.md) uses [ten bottom FLAC files](experiments/bottom-pressure.sha256) from nine dates and the simultaneous 19 December 2023 buoy file `2023-12-19--21-55-13--01-42-19.hdf5` (SHA-256 `7b5d85bd830bd8f319fc897bfac1aa5ef3e458f15f73628a507adff4d34ce254`). [Buoy slices and channel layout hashes](experiments/bottom_buoys.py). We selected the original periods with `Recordings/recording_overview.xlsx` (SHA-256 `813576277097ad2489b29be07b93de081e599902fb86f7b4f4fd67e232e7726d`) and used archive timing documentation. The [plan](experiments/bottom-pressure-plan.md) lists excerpt times. Filtered peaks, path assignments, levels relative to recent history, timing and forecast comparisons are our calculations. No coordinates or recordings included.
 
 [T-202](theories/failed/sensor-shape.md) takes A1–A3 in the same [bottom files](experiments/bottom-pressure.sha256) starting at 22:00 UTC on 19 and 21 December 2023, from seconds 300 and 0 respectively. We reuse the [#70 detector](experiments/bottom_pressure.py) for timing and remeasure spectral shape from raw 200 kHz samples, counting each pair once. No waveform or location data included.
+
+[T-736](experiments/spread-plan.md) reuses the above Rychen et al.
+release, overview and guide (guide SHA-256
+`89091c83de1c879d71f7f0b4526c9e43da6f840508d0c6c620d91b113b8bd526`).
+[Files](experiments/spread_fetch.py) and [decoded checksums](experiments/spread.sha256).
+Credit #87 for the detector and tracking and [#608](https://github.com/DenisSergeevitch/whales2human/pull/608)
+for the range reader adaptation and geometry approach. Peak associations,
+source hypotheses and forecasts are our interpretations. No raw samples
+or positions included.
 
 ## S1129H Hokkaido round trips
 
