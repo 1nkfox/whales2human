@@ -29,7 +29,8 @@ Many tests here read dives from the click table [S429C](../../SOURCES.md#s429c-c
 - **The 480 s rule finds the end of a dive.** 119 of 119 means at least 97.5% of gaps like these (one-sided 95%). Counted by tag, 21 of 21, it is at least 87%.
 - **The 120 s rule breaks four dives in two here.** Three of the four gaps begin at 730 to 790 m. This agrees with #2347 on its Dominica gaps. Four gaps are too few for a rate.
 - **A gap is not the length of a rest.** It holds the last ascent and the first descent, about nine minutes together, and they vary by several minutes.
-- **A gap is not proof of silence.** We cannot tell whether the whale was silent in the three dives or the list lacks its clicks. The pause before a hunt in [dive-memory](../dive-memory/dive_memory.py) and good-hunt counts such a dive as rest.
+- **A gap is not proof of silence.** We cannot tell whether the whale was silent in the three dives or the list lacks its clicks. A test that measures pauses would count such a dive as rest.
+- **Our own merged pause result holds.** [T-1376](../../theories/current/dive-memory.md) says that neighbouring pauses are alike. It does not use the two tags above, but it has pauses of up to 14 hours, where dives may be missing. Without the 32 pauses over an hour it stays, p = .0004 ([long_pauses.py](long_pauses.py)).
 - **The speed limit of #2347 is safe here.** No whale climbed or sank faster than 2.2 m/s over a minute. That page allows 4.
 
 ## How sure
@@ -47,6 +48,7 @@ Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas. `clall.txt` and 24 prh files 
 ```sh
 python experiments/click-gaps/click_gaps.py "$D/clall.txt" "$D/S06"   # 119 of 119, 0 of 4, 122 of 122
 python experiments/click-gaps/recount.py "$D/clall.txt" "$D/S06"
+python experiments/click-gaps/long_pauses.py "$D/clall.txt"           # T-1376 without long pauses
 ```
 
 [Output](output.txt). Credit: Tiago A. Marques and the tag teams (S429C), Jacobs et al. and the Dominica Sperm Whale Project (S06, CC BY 4.0).

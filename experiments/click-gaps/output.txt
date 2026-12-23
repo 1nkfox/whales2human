@@ -16,3 +16,10 @@ fastest climb or descent over a minute: 2.22 m/s
 
 recount.py:
 {'long': 119, 'long_up': 119, 'short': 4, 'short_up': 0, 'rest': 122, 'rest_gap': 122}
+
+long_pauses.py:
+pauses up to inf min (0 left out), 43 tags: neighbours +0.056, random order -0.164, p 0.0002
+pauses up to 180 min (10 left out), 41 tags: neighbours +0.073, random order -0.160, p 0.0002
+pauses up to 120 min (16 left out), 40 tags: neighbours +0.080, random order -0.159, p 0.0002
+pauses up to 90 min (26 left out), 38 tags: neighbours +0.076, random order -0.153, p 0.0004
+pauses up to 60 min (32 left out), 38 tags: neighbours +0.079, random order -0.154, p 0.0002

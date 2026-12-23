@@ -41992,4 +41992,5 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 ```sh
 python experiments/click-gaps/click_gaps.py "$D/clall.txt" "$D/S06"   # 119 of 119, 0 of 4, 122 of 122, 3 of 101
 python experiments/click-gaps/recount.py "$D/clall.txt" "$D/S06"
+python experiments/click-gaps/long_pauses.py "$D/clall.txt"           # T-1376 without long pauses, p .0004 or less
 ```
