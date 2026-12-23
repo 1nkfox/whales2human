@@ -229,6 +229,17 @@ raw contrast. The check starts from issued P/A lines, reconstructs
 returns and brackets, uses the reported probabilities and solves the
 calibrated limits independently. No manual matching.
 
+## T-1902 · Do later recordings show the same bias toward the first of two close clicks?
+
+[Result and input versions](../theories/current/pulse-rivals.md) · [Plan](pulse-rivals/plan.md) · [Analysis](pulse-rivals/run.py) · [Check](pulse-rivals/check.py)
+
+The forward waveform search matched neither end in all six pairs from one day. In 65,536 later systematic records from 34 dates, even the shortest positive gap was 25.083 ms, outside the 2–10 ms test. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/pulse-rivals/run.py "$S04" "$IPI"
+python3 -I experiments/pulse-rivals/check.py "$S04" "$IPI"
+```
+
 ## Where click three falls
 
 [T-1704 result](../theories/failed/coda-midpoint.md) · [Plan and input stops](coda-midpoint/plan.md) · [Post hoc shift check](coda-midpoint/shift-check.md)
