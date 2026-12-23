@@ -1,11 +1,13 @@
 # Galápagos coda length summaries in S02 (1978–2014) and S03 (2023)
 
 **Track T-201** · owner @Serouce · [PR #201](https://github.com/DenisSergeevitch/whales2human/pull/201)
-Context: [W01](closing.md) and the Pacific ceiling qualifications
-[#184](https://github.com/DenisSergeevitch/whales2human/pull/184) /
-[#193](https://github.com/DenisSergeevitch/whales2human/pull/193). Sources:
-[S02](../SOURCES.md#s02-pacific-codas) Galápagos (`GAL`) 1978–2014 (Hersh et al.) and
-[S03](../SOURCES.md#s03-galapagos-codas) Galápagos 2023 (Beguš) — never compared here.
+Context: [W01](closing.md), the open Pacific length split
+[#184](https://github.com/DenisSergeevitch/whales2human/pull/184), the merged
+descriptive clan split [#193](https://github.com/DenisSergeevitch/whales2human/pull/193),
+and the Galápagos clan-mixture comparison
+[T-203](galapagos-clan-mixture.md) ([PR #203](https://github.com/DenisSergeevitch/whales2human/pull/203)).
+Sources: [S02](../SOURCES.md#s02-pacific-codas) Galápagos (`GAL`) 1978–2014
+(Hersh et al.) and [S03](../SOURCES.md#s03-galapagos-codas) Galápagos 2023 (Beguš).
 
 ## One sentence
 
@@ -18,19 +20,22 @@ rule out annotation effects.
 
 ## Why this matters
 
-#184/#193 showed the Pacific W01 advantage is largely a counting ceiling on ≤11-click
-codas, and that PALI's Galápagos gain is ceiling-driven. That rests on Galápagos
-codas being short. This page reports length summaries for S02 GAL (1978–2014) and
-S03 (2023) and applies the unchanged W01 rule to both collections.
+#184 remains open. #193 merged as a descriptive split of the W01 matched rows
+and does not establish a cause. This page reports length summaries for S02 GAL
+(1978–2014) and S03 (2023) and applies the unchanged W01 rule to both
+collections. T-203 already compared S03 lengths with a seven-clan mixture.
 
 ## What was done
 
-Compare all S02 `GAL` rows (10,959 codas, 7 clans, 1978–2014) with all S03 rows (687
-codas, 23 dates, 2023). Length = positive-ICI count + 1 (trailing zeros stripped, as
-in closing.py). Opening pace = median first gap. The W01 rule is **unchanged**.
-Uncertainty resamples recording dates within each collection. Neither table has
-individual identity; **no recipient, hearing or meaning claimed**. Both collections
-are reused elsewhere, so this is an **exploratory reanalysis, not replication**.
+Compare all S02 `GAL` rows (10,959 codas, 1978–2014) with all S03 rows (687
+codas, 23 dates, 2023). The seven clan rows sum to 10,653. The other **306**
+codas have clan label `#N/A`; **126** of them have at most five clicks. Those
+306 count only in the pooled S02 GAL row. Length = positive-ICI count + 1
+(trailing zeros stripped, as in closing.py). Opening pace = median first gap.
+The W01 rule is **unchanged**. Uncertainty resamples recording dates within
+each collection. Neither table has individual identity; **no recipient, hearing
+or meaning claimed**. Both collections are reused elsewhere, so this is an
+**exploratory reanalysis, not replication**.
 
 ## Results
 
@@ -67,21 +72,23 @@ or rule out annotation effects. S03 carries no clan label.
 
 ### Gate 3 — difference from pooled S02 GAL
 
-Date-bootstrap S03 − S02GAL: median clicks −1.0; ≥9 fraction −0.053. These
-intervals describe resampled dates inside each collection. They do not separate
-era, clan mix or annotation.
+Date-bootstrap S03 − S02 GAL: median clicks **−1.0**, 95% interval
+**[−1.00, 0.00]**; ≥9-click fraction **−0.053**, 95% interval
+**[−0.088, −0.018]**. Only the second interval excludes 0. These intervals
+describe resampled dates inside each collection. They do not separate era, clan
+mix or annotation.
 
-### Gate 4 — W01 ceiling cross-era (unchanged rule)
+### Gate 4 — W01 ≤11-click pool (unchanged rule)
 
-| Collection | Eligible | Issued | Within two | ≤11 ceiling pool |
+| Collection | Eligible | Issued | Within two | ≤11-click pool |
 | --- | ---: | ---: | ---: | ---: |
 | S02 GAL | 164 | 121 | 113/121 | 122/164 (**74.4%**) |
 | S03 | 18 | 13 | 10/13 | 13/18 (**72.2%**) |
 
-The ≤11-click ceiling pool is 122/164 (74.4%) on S02 GAL and 13/18 (72.2%) on S03.
-That is a W01 sensitivity on these two samples. It does not show that the ceiling
-is independent of annotation. S03 within-two 10/13 reproduces the launch
-`closing.py --galapagos` exactly.
+The ≤11-click pool is 122/164 (74.4%) on S02 GAL and 13/18 (72.2%) on S03.
+That is a W01 sensitivity on these two samples. It does not show that the
+length mix is independent of annotation. S03 within-two 10/13 reproduces the
+launch `closing.py --galapagos` exactly.
 
 ## What this changes, and what it does not
 
@@ -117,6 +124,7 @@ python3 -I experiments/galapagos_cross_era_check.py --pacific "$D/S02/pacific_co
 
 The first prints the length summaries, `Gate 1 ... True`, the frozen script label
 `consistent with clan mix` for the three marginal ranges, the date-bootstrap
-intervals and the W01 ceiling shares (74.4% / 72.2%). That frozen label is not a
-claim that the full distribution fits a clan mix. The second prints `OK:
-independent recount agrees on every decisive count.`
+intervals `[-1.00, +0.00]` and `[-0.088, -0.018]`, and the W01 ≤11-click shares
+(74.4% / 72.2%). That frozen label is not a claim that the full distribution fits
+a clan mix. The second prints `OK: independent recount agrees on every decisive
+count.`

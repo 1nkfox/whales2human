@@ -24,8 +24,12 @@ from pathlib import Path
 from statistics import mean, median
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import closing  # opening rule + hashes (unchanged)
+import closing  # opening rule (unchanged)
 
+# Pin the same releases as galapagos_cross_era_check.py. closing.py no longer
+# exports HASHES after #54.
+PAC_HASH = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
+GAL_HASH = "7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d"
 CLANS = ["REG", "PO", "PALI", "SH", "SI", "FP", "RI"]
 
 
@@ -37,7 +41,7 @@ def strip_gaps(row):
 
 
 def parse_s02_gal(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != closing.HASHES["pacific"]:
+    if hashlib.sha256(path.read_bytes()).hexdigest() != PAC_HASH:
         raise ValueError("S02 SHA-256 mismatch")
     out = []
     with path.open(encoding="utf-8-sig", newline="") as f:
@@ -52,7 +56,7 @@ def parse_s02_gal(path):
 
 
 def parse_s03(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != closing.HASHES["galapagos"]:
+    if hashlib.sha256(path.read_bytes()).hexdigest() != GAL_HASH:
         raise ValueError("S03 SHA-256 mismatch")
     out = []
     with path.open(encoding="utf-8-sig", newline="") as f:
