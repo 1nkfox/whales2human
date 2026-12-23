@@ -36,6 +36,26 @@ Short deliberately deletes potential answers. In these draws it spent the whole 
 
 **Dependence on 2 March 2015.** This encounter supplies 379/897 original pairs. Omitting it from both pools before simulation left 518 original pairs. On 400 draws Random detected 269, Both 281 (+3.0 points, −1.5 to +7.5), Short 213 and Matched 233. The extra cost of shortest lags over Matched is uncertain here (−5.0 points, −10.6 to +0.6). The [full output](../../experiments/content-loss.txt) gives all masks, changed cues, new and lost targets and control intervals. The smaller pool also changes which sequences can be donors.
 
+## Independent recount and follow-up
+
+On 23 December @YevgeniyMovsesov reported an [independent reconstruction of all 14 date counts](https://github.com/DenisSergeevitch/whales2human/pull/1994#pullrequestreview-6479894255) and [simulations from the text](https://github.com/DenisSergeevitch/whales2human/pull/1994#issuecomment-7994667752). The all-date estimate for Both minus Random was −2.0 pp [−3.8, −0.2], close to our −2.2 [−4.1, −0.3]. The five-point decision stands.
+
+We checked two alternative readings of the [plan](../../experiments/content-loss-plan.md#23-december-clarification-after-independent-review). Keeping the first matching focal sequence in CSV order gives 77 recordings, 2,560 calls and 906 pairs (44 on 1 April 2015). Dropping both gives 75, 2,543 and 897 (41 on 1 April). The tag prefix groups both spellings of 2 March together. Orthogonalizing the habit direction against the copy direction gives 28.186682. Subtracting projections on the two original directions in succession gives 32.548714.
+
+As a separate check we extended the original 1,999 rotations to 40,000 with the same seed and scorer. The p value changed from .222 to 9,320/40,001 = .232994, matching the recount to three decimals. The original 897 pairs and score were unchanged.
+
+**Why 864 pairs before deletion?** The [window audit](../../experiments/content-loss-review.txt) found 12,073 short windows out of 75,000, missing 33,047 pairs across 1,000 draws. That gives 897 − 33.047 = 863.953 pairs per draw (Monte Carlo SE 0.292). Without 2 March, 4,278 of 24,800 windows fell short and the mean was 493.9575. No window exceeded its request in either pool. Truncating our windows to the requested count would change nothing. The recount's mean of about 867 remains unexplained. Comparing donor selection and shortfalls before deletion would help locate the difference.
+
+**Without 2 March.** We [specified the follow-up](https://github.com/DenisSergeevitch/whales2human/commit/86cd8347b0f470cba3cbe1fa9f282e99013db69a) after seeing the recount, then ran ten fresh blocks of 400 on the same 62 recordings. Values are paired differences in detection rates in percentage points, with 95% Monte Carlo intervals where available.
+
+| Contrast | Original 400 | Independent recount | Fresh 4,000 |
+| --- | ---: | ---: | ---: |
+| Other − Random | +5.0 [+0.69, +9.31] | −3.5 | −0.175 [−1.574, +1.224] |
+| Short − Targets | −9.0 [−14.74, −3.26] | −2.5 [−7.6, +2.6] | −6.625 [−8.324, −4.926] |
+| Both − Random | +3.0 [−1.49, +7.49] | +0.3 [−4.4, +4.9] | +0.825 [−0.574, +2.224] |
+
+Other minus Random ranged from −4.25 to +4.75 pp across the ten blocks. The original positive estimate did not persist. Both also has no clear direction here. Short cost about 6.6 points against random eligible targets. That comparison leaves the mix of recordings and sides free to vary. The separate file-and-side matched result above remains uncertain without 2 March. More draws narrow simulation error on these recordings only. They cannot tell us whether a different implementation accounts for part of the disagreement.
+
 ## What to measure next
 
 Blindly reannotate continuous audio, then compare recovery of eligible targets and other codas by lag, level, recording and side. Define eligibility from the adjudicated stream before comparing it with the published sheets. A global completeness figure alone cannot establish how much power was lost.

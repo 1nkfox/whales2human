@@ -1,4 +1,4 @@
-"""Check content_loss.py's optional CSV against the parent scorer on five draws."""
+"""Check content_loss.py's optional CSV against the parent scorer on five draws per pool."""
 import argparse
 import csv
 import math
@@ -83,10 +83,18 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not __debug__:
         parser.error("Run without -O so checks are enabled")
+    rows = {"0": {}, "1": {}}
     with open(args.csv, newline="", encoding="utf-8") as f:
-        rows = {(int(r["draw"]), r["arm"]): r for r in csv.DictReader(f) if r["omit_march2"] == "0"}
+        for row in csv.DictReader(f):
+            pool = rows[row["omit_march2"]]
+            key = int(row["draw"]), row["arm"]
+            assert key not in pool, ("duplicate row", row["omit_march2"], key)
+            pool[key] = row
     source = ct.whales(args.data, "S19A")
-    assert len(rebuild(source, set())[0]) == 897
-    for i in range(10000, 10005):
-        check_draw(source, i, rows)
-    print("Verified 897 original pairs, 35 sets of counts and 70 p values.")
+    _, dates = review.joined(args.data, "S19A")
+    reduced = [r for r in source if dates[r[0]] != "2015-03-02"]
+    for omit, records, expected in (("0", source, 897), ("1", reduced, 518)):
+        assert len(rebuild(records, set())[0]) == expected
+        for i in range(10000, 10005):
+            check_draw(records, i, rows[omit])
+    print("Verified 897 and 518 original pairs, 70 sets of counts and 140 p values.")
