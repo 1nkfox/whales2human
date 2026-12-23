@@ -14990,8 +14990,9 @@ python3 -I experiments/unseen-turns/season.py calibrate 200  # a minute
 python3 -I experiments/unseen-turns/score.py turns           # a second
 python3 -I experiments/unseen-turns/score.py share           # two minutes
 python3 -I experiments/unseen-turns/score.py calibrate 200   # two minutes
-python3 -I experiments/unseen-turns/score.py plant 400       # half an hour
-python3 -B experiments/unseen-turns/later.py                 # three minutes
+python3 -I experiments/unseen-turns/score.py plant 400       # seven minutes, an earlier note here said half an hour
+python3 -I experiments/unseen-turns/later.py                 # three minutes
+python3 -I experiments/unseen-turns/later3.py                # two minutes, looks after the review
 ```
 
 Expect 0.74 (0.62 to 1.04) on 20,935 rows for 2018–2019 and 0.74 (0.51 to 1.00) on 22,194 rows for the first score. `plant` gives the published test of T-1254 again, +0.0007 (−0.0073 to +0.0133) on 18,575 rows, and 80% copied turns noticed in 11% of runs.
