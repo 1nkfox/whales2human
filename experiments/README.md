@@ -41587,6 +41587,19 @@ python3 -I -B experiments/cross_phase_coherent.py "$D" --decoder "$DECODER"
 
 Expect 9 and 13 links. Joint phase gives 2 and 5 exact orders. Grid method 0 compares changes of phase, method 1 individual phases. Metrics are true-order score, advantage over the mean and best rival, and exact order. The edge check gives zero always-correct joint orders in both excerpts. Level checks list phase changes, power, energy rank and 12 ms late power, in order. Match lines give wins, ties, links recovered globally and the score gap to the second assignment. Centered fourth-click late comparisons give 34 and 74 wins and recover four links in each excerpt. Per-frequency phase on the supplied fourth marks recovers all 22. With all eligible marks, 6 and 4 are recovered by direction and one in both directions. Timing recovers all 22 in each direction.
 
+## T-1533 selective coda loss
+
+[Audit](../theories/failed/content-loss.md) · [Plan](content-loss-plan.md) · [Expected output](content-loss.txt) · [#1994](https://github.com/DenisSergeevitch/whales2human/pull/1994)
+
+Python 3.11, NumPy 2.2.6. Save the [S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) unchanged as `$D/S19A/s19a.csv` outside the repository. The parent reader checks its SHA-256. No audio, human corpora or cache required. Run from the repository root. The optional CSV holds per-draw counts and p values times 100.
+
+```sh
+python3 -s -E experiments/content_loss.py --data "$D" --workers 7 --csv "$D/loss.csv"
+python3 -s -E experiments/check_content_loss.py --data "$D" --csv "$D/loss.csv"
+```
+
+Expect 897 pairs, p = .222, then 192/200 in the original random-loss replay. In 1,000 paired simulations expect 932 Random and 910 Both detections. Without 2 March 2015 expect 269 and 281 in 400. The checker reconstructs the pairs by a reverse scan, builds masks with tuple IDs and calls the full parent scorer on draws 10000–10004. It checks 35 sets of counts and 70 p values. Both programs share the parent reader, synthetic sequences and answer generator. Targets and Matched are post hoc controls.
+
 ## T-1533 content test
 
 [Result](../theories/failed/content-test.md) · [Plan](content-test-plan.md) · Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment), [S04](../SOURCES.md#s04-may-recordings), [Map Task](../SOURCES.md#s1533m-map-task-dialogues), [ICSI](../SOURCES.md#s1533i-icsi-meetings), [AMI](../SOURCES.md#s1533a-ami-meetings).
