@@ -24,8 +24,7 @@ def sym(g):
     ratio=(g[-1]*D(len(g)-1)/sum(g[:-1])).quantize(D('.000000001'),rounding=ROUND_HALF_EVEN)
     return 0 if ratio<D('.8') else 2 if ratio>D('1.25') else 1
 
-def input_rows(root):
-    rp=root/'roles.csv'; dp=root/'dialogues.csv'
+def input_rows(rp,dp):
     assert digest(rp)==H_ROLES,(rp,digest(rp))
     assert digest(dp)==H_DIAL,(dp,digest(dp))
     with rp.open(encoding='utf-8-sig',newline='') as f: raw=list(csv.DictReader(f))
@@ -39,10 +38,9 @@ def input_rows(root):
                 if v.startswith('S19A:'):
                     tag='sw'+v.split(':',1)[1]
                     dates[tag]=r['date']
-    rows=[]
+    all_rows=[]
     for i,r in enumerate(raw,2):
         tag=r['Tag']
-        if tag not in TAGS: continue
         panel='early' if dates[tag]<'2015-04-01' else 'late'
         n=int(r['nClicks'])
         gaps=[D(r[f'ICI{j}']) for j in range(1,n)] if n<=41 else []
@@ -51,19 +49,20 @@ def input_rows(root):
             choices={sec for t,sec in source_parts if abs(t-D(r['TsTo']))<=D('.0001')}
             if len(choices)!=1: raise ValueError(f'No unique S01 section at S19A row {i}')
             part=next(iter(choices))
-        rows.append(dict(panel=panel,date=dates[tag],tag=tag,rec=r['REC'],part=part,
+        all_rows.append(dict(panel=panel,date=dates[tag],tag=tag,rec=r['REC'],part=part,
                          t=D(r['TsTo']),row=i,raw=int(r['Whale']),g=gaps,y=sym(gaps)))
-    # The #1853 cross-tag wearer disagreement screen, determined before treatment.
+    # Match disputed wearer marks across the complete date, before choosing the #1853 roster.
     by=defaultdict(list)
-    for r in rows:
+    for r in all_rows:
         if r['raw'] in (1,2) and r['y'] is not None:
             by[(r['date'],len(r['g']))].append(r)
     bad=set()
-    for grp in by.values():
-        for a,b in combinations(grp,2):
+    for group in by.values():
+        for a,b in combinations(group,2):
             if a['tag']!=b['tag'] and all(abs(x-y)<D('.002') for x,y in zip(a['g'],b['g'])) and a['raw']==b['raw']==1:
                 bad.update((a['row'],b['row']))
-    return rows,bad
+    roster_rows=[r for r in all_rows if r['tag'] in TAGS]
+    return roster_rows,bad,len(bad),sum(r['row'] in bad for r in roster_rows)
 
 def treatment_streams(rows,bad,mode):
     grouped=defaultdict(list)
@@ -147,9 +146,9 @@ def phase(streams,records,observed,panel,mode):
             'q025':float(np.quantile(arr,.025)),'median':float(np.quantile(arr,.5)),
             'q975':float(np.quantile(arr,.975))}
 
-def main(root,outdir):
-    rows,bad=input_rows(root)
-    result={'input_hashes':{'roles':H_ROLES,'dialogues':H_DIAL},'plan':PLAN,'bad_wearer_rows':len(bad),'panels':{}}
+def main(rp,dp,outdir):
+    rows,bad,bad_all,bad_roster=input_rows(rp,dp)
+    result={'input_hashes':{'roles':H_ROLES,'dialogues':H_DIAL},'plan':PLAN,'bad_wearer_rows_all_tags':bad_all,'bad_wearer_rows_in_roster':bad_roster,'panels':{}}
     details=[]
     for panel in ('early','late'):
         panelout={}; mode_records={}
@@ -199,5 +198,5 @@ def main(root,outdir):
         print('changed', {k:v['n_changed'] for k,v in po['changed_vs_drop_join'].items()})
 
 if __name__=='__main__':
-    if len(sys.argv)!=3: raise SystemExit('usage: python -I experiments/intervening-call/third-role-replay.py DATA_DIR PRIVATE_OUT_DIR')
-    main(Path(sys.argv[1]),Path(sys.argv[2]))
+    if len(sys.argv)!=4: raise SystemExit('usage: python -I experiments/intervening-call/third-role-replay.py ROLES.csv DIALOGUES.csv PRIVATE_OUT_DIR')
+    main(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]))

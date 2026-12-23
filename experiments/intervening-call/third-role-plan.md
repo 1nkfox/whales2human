@@ -21,7 +21,7 @@ A unit is an eligible consecutive B,C,D triple. For 121 and 211 separately, scre
 
 If the four treatments leave the same decisive triples and phase-null standing, reject the proposed false-adjacency correction for this sample. If adequate barrier/retain cases are absent or the exact-role histories cannot be aligned under the frozen clock, report an evidence gap. A changed result remains exploratory and cannot establish individual identity, a real-time cue, hearing or response.
 
-Future replay command: `python -I experiments/intervening-call/third-role-replay.py "$D/roles.csv" "$D/dialogues.csv"`; independent recount: `python -I experiments/intervening-call/third-role-check.py "$D/roles.csv" "$D/dialogues.csv"`. Both commands must verify the hashes above before reading outcomes and print the denominators, changed triples, date/REC omissions and all four phase-null summaries.
+Future replay command: `python -I experiments/intervening-call/third-role-replay.py "$D/roles.csv" "$D/dialogues.csv" "$OUT"`; independent recount: `python -I experiments/intervening-call/third-role-check.py "$D/roles.csv" "$D/dialogues.csv" "$OUT"`. Both commands must verify the hashes above before reading outcomes and print the denominators, changed triples, date/REC omissions and all four phase-null summaries.
 
 ### 2026-12-23 · Freeze replay mechanics before scoring
 
@@ -39,3 +39,6 @@ The encounter ledger stores S19A view IDs without the `sw` prefix while the CSV 
 ### 2026-12-23 · Replay implementation correction
 
 The first full replay attempt read and transiently scored the data, then failed when building the cross-treatment locator map because conflict rows are stored as `(record, B, C, D)` tuples. No result files were written from that attempt. Corrected locator access before accepting or independently checking any result; subsequent output remains exploratory on these already-known encounters.
+### 2026-12-23 · All-tag disputed-mark screen and CLI correction before corrected replay
+
+Review found the first completed replay computed cross-tag disputed wearer marks after restricting input to the 14 scoring-roster tags, while #1853 computes those matches across all same-date S19A tags before applying the roster. The first output had 0 disputed wearer rows in its restricted screen and is provisional/superseded; all scores will be rerun with all S19A tags in the pairing screen and the original roster applied only afterward. The primary and independent commands now accept separate `roles.csv`, `dialogues.csv`, and output-directory arguments as specified here. The corrected count and score changes will be reported beside the provisional values, not hidden.

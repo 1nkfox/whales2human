@@ -24,8 +24,7 @@ def classify(g):
  q=(g[-1]*(len(g)-1)/sum(g)).quantize(Decimal('0.000000001'),rounding=ROUND_HALF_EVEN)
  return 0 if q<Decimal('.8') else (2 if q>Decimal('1.25') else 1)
 
-def load(d):
- p=d/'roles.csv'; q=d/'dialogues.csv'
+def load(p,q):
  assert sha(p)==R and sha(q)==S
  with p.open(encoding='utf-8-sig',newline='') as f: source=list(csv.DictReader(f))
  with q.open(encoding='utf-8-sig',newline='') as f: dialogue=list(csv.DictReader(f))
@@ -36,7 +35,6 @@ def load(d):
     if view.startswith('S19A:'): encounters['sw'+view[5:]]=a['date']
  records=[]
  for i,a in enumerate(source,2):
-  if a['Tag'] not in TAGS: continue
   n=int(a['nClicks']); gaps=[Decimal(a[f'ICI{k}']) for k in range(1,n)] if n<=41 else []
   rec=a['REC']; subsection=''
   if rec=='sw061b00':
@@ -125,8 +123,8 @@ def null(seg,rows,observed):
  return {'below':int((z<observed).sum()),'equal':int((z==observed).sum()),'above':int((z>observed).sum()),
   'q025':float(np.quantile(z,.025)),'median':float(np.quantile(z,.5)),'q975':float(np.quantile(z,.975))}
 
-def main(data,out):
- rows=load(data);blocked=barriers(rows); result={'input_hashes':{'roles':R,'dialogues':S},'panels':{}}
+def main(rpath,dpath,out):
+ rows=load(rpath,dpath);blocked=barriers(rows); rows=[x for x in rows if x['tag'] in TAGS]; result={'input_hashes':{'roles':R,'dialogues':S},'panels':{}}
  for panel in ('early','late'):
   po={}; saved={}
   for kind in MODES:
@@ -167,5 +165,5 @@ def main(data,out):
  print('Independent stdlib source reconstruction + separate scoring implementation agrees for every panel/treatment denominator, conflict count, score, phase-null summary and changed-triple count.')
 
 if __name__=='__main__':
- if len(sys.argv)!=3:raise SystemExit('usage: python -I experiments/intervening-call/third-role-check.py DATA_DIR PRIVATE_OUT_DIR')
- main(Path(sys.argv[1]),Path(sys.argv[2]))
+ if len(sys.argv)!=4:raise SystemExit('usage: python -I experiments/intervening-call/third-role-check.py ROLES.csv DIALOGUES.csv PRIVATE_OUT_DIR')
+ main(Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3]))
