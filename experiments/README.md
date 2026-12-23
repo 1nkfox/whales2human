@@ -36469,6 +36469,9 @@ Expect for development: 1 exclusion, 29 recordings under 20 s, 107 tag-recording
 
 ## Groups kilometres apart
 
+The [two-candidate travel-time audit](coda-candidate-order/README.md) compares
+recorder order and propagation on the same cue, using two candidate groups.
+
 [Plan](far-groups-plan.md) · [instrument](array_codas.py) · [analysis](far_groups.py) · [independent recount](far_groups_check.py) · [post hoc checks](far_groups_posthoc.py) · [recorded outputs](far-groups-checks.md) · [result](../theories/failed/distant-groups.md).
 
 The two small tables here, [codas with directions](far-groups-codas.csv) and [the ship's minutes](far-groups-ship.csv), are enough for every number except the gate's audio checks. The [S19A](../SOURCES.md#s19a-retagged-deployment) table gives the comparison. From the repository root, with `D` an absolute path outside it:
