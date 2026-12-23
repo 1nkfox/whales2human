@@ -23,6 +23,7 @@ TSVs from raw extracted events.json.
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import json
 import math
@@ -889,6 +890,7 @@ def main() -> None:
     ap.add_argument("--frozen-rows", type=Path, default=Path("experiments/male-slow-clicks-rows.tsv"))
     ap.add_argument("--bouts-tsv", type=Path, default=Path("experiments/male-slow-clicks-bouts.tsv"))
     ap.add_argument("--causal-rows", type=Path, default=Path("experiments/male-slow-clicks-causal-rows.tsv"))
+    ap.add_argument("--alt-az-tsv", type=Path, default=Path("experiments/male-slow-clicks-alt-az.tsv"))
     ap.add_argument("--events", type=Path, default=None, help="Optional raw events.json (overrides committed TSVs)")
     ap.add_argument("--write-tables", action="store_true", help="Write windows/events/bouts/causal TSVs from source")
     ap.add_argument("--skip-shifts", action="store_true", help="Skip 999-shift circular nulls for <1 s check")
@@ -953,6 +955,45 @@ def main() -> None:
     causal_clean_sc = score_rows_table(rebuilt_causal_27_rows, exclude_reused_ctrl=True)
     c22_sc = score_rows_table(rebuilt_causal_22_rows, exclude_reused_ctrl=False)
 
+    # Post-hoc sensitivity excluding 2023-12-29 bout #4 (t0=674.588 s, filed 45.914 deg):
+    # both clicks also fit the listener's azimuth (~133.1-133.2 deg) with rms=0.0 ms and
+    # the listener's own TDOAs and regular train. Control-exclusion zone (+/-30 s) kept fixed.
+    def drop_dec29_bout4(rows_in: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return [
+            r for r in rows_in
+            if not (
+                r["role"] == "holdout"
+                and r["date"] == "2023-12-29"
+                and r["t0"] is not None
+                and abs(float(r["t0"]) - 674.588) < 1e-2
+            )
+        ]
+
+    frozen_nob4_rows = drop_dec29_bout4(rebuilt_frozen_rows)
+    causal_nob4_rows = drop_dec29_bout4(rebuilt_causal_27_rows)
+    c22_nob4_rows = drop_dec29_bout4(rebuilt_causal_22_rows)
+    frozen_nob4_sc = score_rows_table(frozen_nob4_rows, exclude_reused_ctrl=False)
+    frozen_nob4_clean_sc = score_rows_table(frozen_nob4_rows, exclude_reused_ctrl=True)
+    causal_nob4_sc = score_rows_table(causal_nob4_rows, exclude_reused_ctrl=False)
+    causal_nob4_clean_sc = score_rows_table(causal_nob4_rows, exclude_reused_ctrl=True)
+    c22_nob4_sc = score_rows_table(c22_nob4_rows, exclude_reused_ctrl=False)
+
+    alt_az_summary: dict[str, Any] | None = None
+    if args.alt_az_tsv.exists():
+        with args.alt_az_tsv.open("r", encoding="utf-8", newline="") as fh:
+            az_rows = list(csv.DictReader(fh, delimiter="\t"))
+        bout_keys = {(r["date"], int(r["bout_idx"])) for r in az_rows}
+        bouts_pool_alt = sorted({(r["date"], int(r["bout_idx"])) for r in az_rows if int(r["alt_pool_gt5deg_clusters"]) > 0})
+        bouts_listener_hit = sorted({(r["date"], int(r["bout_idx"])) for r in az_rows if int(r["any_alt_within_6deg_listener_pool"]) > 0})
+        bouts_listener_hit_nofL = sorted({(r["date"], int(r["bout_idx"])) for r in az_rows if int(r["any_alt_within_6deg_listener_nofL"]) > 0})
+        alt_az_summary = {
+            "n_union_bouts": len(bout_keys),
+            "n_clicks": len(az_rows),
+            "bouts_with_alt_pool_gt5deg": [f"{d}#{i}" for d, i in bouts_pool_alt],
+            "bouts_with_alt_within_6deg_listener_pool": [f"{d}#{i}" for d, i in bouts_listener_hit],
+            "bouts_with_alt_within_6deg_listener_nofL": [f"{d}#{i}" for d, i in bouts_listener_hit_nofL],
+        }
+
     out: dict[str, Any] = {
         "rebuild_source": source_label,
         "rebuild_crosscheck": {
@@ -981,9 +1022,29 @@ def main() -> None:
             "primary": causal_clean_sc["primary"],
         },
         "posthoc_causal_t1_plus_2p2_primary": c22_sc["primary"],
+        "alt_az_audit_summary": alt_az_summary,
+        "frozen_excl_dec29_bout4": {
+            **strip_internals(frozen_nob4_sc),
+            "excl_reused_ctrl_primary": frozen_nob4_clean_sc["primary"],
+        },
+        "posthoc_causal_t1_plus_2p7_excl_dec29_bout4": {
+            **strip_internals(causal_nob4_sc),
+            "excl_reused_ctrl_primary": causal_nob4_clean_sc["primary"],
+        },
+        "posthoc_causal_t1_plus_2p2_excl_dec29_bout4": {
+            "primary": c22_nob4_sc["primary"],
+            "power_calibration": c22_nob4_sc["power_calibration"],
+        },
     }
 
     if not args.skip_shifts:
+        recs_nob4 = copy.deepcopy(recs)
+        for rec in recs_nob4:
+            if rec["date"] == "2023-12-29":
+                rec["events"] = [
+                    e for e in rec["events"]
+                    if not (abs(e["t"] - 674.588) < 1e-3 or abs(e["t"] - 679.0855) < 1e-3)
+                ]
         out["frozen_p_shift_corrected"] = run_shift_null_like_for_like(
             recs, frozen_sc, lag_after_t1=0.5, use_first2_az=False,
         )
@@ -992,6 +1053,18 @@ def main() -> None:
         )
         out["posthoc_causal_t1_plus_2p2_p_shift"] = run_shift_null_like_for_like(
             recs, c22_sc, lag_after_t1=2.2, use_first2_az=True,
+        )
+        out["frozen_excl_dec29_bout4_p_shift_unchanged_pool"] = run_shift_null_like_for_like(
+            recs, frozen_nob4_sc, lag_after_t1=0.5, use_first2_az=False,
+        )
+        out["frozen_excl_dec29_bout4_p_shift_bout4_removed"] = run_shift_null_like_for_like(
+            recs_nob4, frozen_nob4_sc, lag_after_t1=0.5, use_first2_az=False,
+        )
+        out["posthoc_causal_t1_plus_2p7_excl_dec29_bout4_p_shift_unchanged_pool"] = run_shift_null_like_for_like(
+            recs, causal_nob4_sc, lag_after_t1=2.7, use_first2_az=True,
+        )
+        out["posthoc_causal_t1_plus_2p7_excl_dec29_bout4_p_shift_bout4_removed"] = run_shift_null_like_for_like(
+            recs_nob4, causal_nob4_sc, lag_after_t1=2.7, use_first2_az=True,
         )
 
     print(json.dumps(out, indent=2))
