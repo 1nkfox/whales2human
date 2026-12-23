@@ -7,6 +7,7 @@ import csv
 import hashlib
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
 from statistics import median
@@ -24,28 +25,28 @@ def dec(token: str) -> Decimal | None:
     return value if value.is_finite() else None
 
 
-def mean(values: list[Decimal]) -> Decimal:
-    return sum(values, Decimal(0)) / Decimal(len(values))
+def mean(values: list[Fraction]) -> Fraction:
+    return sum(values, Fraction(0)) / len(values)
 
 
-def cell_differences(blocks: dict[tuple[str, str], list[Decimal]], omitted: str | None = None):
+def cell_differences(blocks: dict[tuple[str, str], list[Fraction]], omitted: str | None = None):
     dates = [ds for block, ds in blocks.items() if block[0] != omitted and ds]
     if len(dates) < 2:
         return None
     between = [abs(a - b) for a, b in combinations(map(mean, dates), 2)]
     within = [abs(a - b) for ds in dates for a, b in combinations(ds, 2)]
-    return mean(between), mean(within) if within else Decimal(0)
+    return mean(between), mean(within) if within else Fraction(0)
 
 
-def ratio(numerator: Decimal, denominator: Decimal) -> Decimal | None:
+def ratio(numerator: Fraction, denominator: Fraction) -> Fraction | None:
     return numerator / denominator if denominator else None
 
 
-def upper_median(values: tuple[Decimal, ...]) -> Decimal:
+def upper_median(values: tuple[Fraction, ...]) -> Fraction:
     return sorted(values)[len(values) // 2]
 
 
-def summarize(pairs: list[tuple[Decimal, Decimal]]) -> dict[str, Decimal | int | None]:
+def summarize(pairs: list[tuple[Fraction, Fraction]]) -> dict[str, Fraction | int | None]:
     between, within = zip(*pairs)
     cell_ratios = [b / w for b, w in pairs if w]
     return {
@@ -60,10 +61,12 @@ def summarize(pairs: list[tuple[Decimal, Decimal]]) -> dict[str, Decimal | int |
     }
 
 
-def format_value(value: Decimal | int | None) -> str:
+def format_value(value: Fraction | int | None) -> str:
     if value is None:
         return "NA"
-    return f"{value:.6f}" if isinstance(value, Decimal) else str(value)
+    if isinstance(value, Fraction):
+        return f"{Decimal(value.numerator) / value.denominator:.6f}"
+    return str(value)
 
 
 def read_rows(path: Path) -> tuple[list[dict[str, str]], str]:
@@ -91,19 +94,19 @@ def audit(path: Path) -> None:
         if duration is None or duration <= 0 or any(x is None for x in gaps):
             invalid_reconstruction += 1
         else:
-            resid = duration - sum((x for x in gaps if x is not None), Decimal(0))
+            resid = Fraction(duration) - sum(Fraction(x) for x in gaps if x is not None)
         valid_gaps = [x for x in gaps if x is not None and x > 0]
         grid_shares = [
-            Decimal(sum(x % grid == 0 for x in valid_gaps)) / Decimal(len(valid_gaps))
+            Fraction(sum(x % grid == 0 for x in valid_gaps), len(valid_gaps))
             if valid_gaps else None
             for grid in GRIDS
         ]
         cell = (row["clan_name"], row["coda_type"], row["nclicks"])
         block = (row["loc"], row["year"])
-        metrics: list[Decimal | None] = [
+        metrics: list[Fraction | None] = [
             resid,
             abs(resid) if resid is not None else None,
-            Decimal(resid == 0) if resid is not None else None,
+            Fraction(resid == 0) if resid is not None else None,
             *grid_shares,
         ]
         candidates.append({"cell": cell, "block": block, "date": row["date"], "metrics": metrics})
@@ -119,7 +122,7 @@ def audit(path: Path) -> None:
             block_dates_by_cell[cell][block] = dates
     matched = {cell for cell, blocks in block_dates_by_cell.items() if len(blocks) >= 2}
 
-    daily: dict[tuple[tuple[str, ...], tuple[str, str], str], list[list[Decimal]]] = defaultdict(lambda: [[] for _ in range(6)])
+    daily: dict[tuple[tuple[str, ...], tuple[str, str], str], list[list[Fraction]]] = defaultdict(lambda: [[] for _ in range(6)])
     for item in candidates:
         if item["cell"] not in matched or item["date"] not in block_dates_by_cell[item["cell"]].get(item["block"], set()):
             continue
@@ -127,7 +130,7 @@ def audit(path: Path) -> None:
             if value is not None:
                 daily[(item["cell"], item["block"], item["date"])][j].append(value)
 
-    by_cell_metric: dict[tuple[str, ...], list[dict[tuple[str, str], list[Decimal]]]] = defaultdict(list)
+    by_cell_metric: dict[tuple[str, ...], list[dict[tuple[str, str], list[Fraction]]]] = defaultdict(list)
     for (cell, block, date), values in daily.items():
         for j, vals in enumerate(values):
             if vals:
@@ -140,19 +143,20 @@ def audit(path: Path) -> None:
     print(f"rows {len(rows)} metadata_excluded {meta_missing} eligible {len(candidates)}")
     print(f"matched_cells {len(matched)} matched_blocks {len({b for c in matched for b in block_dates_by_cell[c]})} cell_blocks {sum(len(block_dates_by_cell[c]) for c in matched)}")
     print(f"invalid_reconstruction_rows {invalid_reconstruction}")
-    block_metrics: dict[tuple[str, str], list[list[Decimal]]] = defaultdict(lambda: [[] for _ in range(4)])
+    block_metrics: dict[tuple[str, str], list[list[Fraction]]] = defaultdict(lambda: [[] for _ in range(4)])
+    block_dates: dict[tuple[str, str], list[str]] = defaultdict(list)
     for item in candidates:
         if item["cell"] not in matched or item["date"] not in block_dates_by_cell[item["cell"]].get(item["block"], set()):
             continue
-        for j, value in enumerate((item["metrics"][2], *item["metrics"][3:])):
+        block_dates[item["block"]].append(item["date"])
+        for j, value in enumerate(item["metrics"][2:]):
             if value is not None:
                 block_metrics[item["block"]][j].append(value)
     print("block loc year rows dates exact_sum grid_1ms grid_0.1ms grid_0.01ms")
     for block in sorted(block_metrics):
-        n_dates = len({x["date"] for x in candidates if x["block"] == block and x["cell"] in matched})
-        vals = [mean(v) if v else Decimal(0) for v in block_metrics[block]]
-        n_rows = sum(x["block"] == block and x["cell"] in matched for x in candidates)
-        print("BLOCK", *block, n_rows, n_dates, *(str(v.quantize(Decimal("0.000001"))) for v in vals))
+        dates = block_dates[block]
+        shares = [mean(values) if values else None for values in block_metrics[block]]
+        print("BLOCK", *block, len(dates), len(set(dates)), *(format_value(share) for share in shares))
     for j, label in enumerate(labels):
         cells = [metrics[j] for metrics in by_cell_metric.values() if len(metrics) > j]
         pairs = [pair for blocks in cells if (pair := cell_differences(blocks)) is not None]
@@ -172,13 +176,13 @@ def audit(path: Path) -> None:
                 "cells", "median_cell_ratio", "ratio_cells", "ratio_of_medians", "historical_ratio_of_upper_medians")))
     print("DATE JACKKNIFE: date-weighted pooled metric min/max after deleting one date, by metric")
     for j, label in enumerate(labels):
-        date_values: dict[str, list[Decimal]] = defaultdict(list)
+        date_values: dict[str, list[Fraction]] = defaultdict(list)
         for (cell, block, date), vals in daily.items():
             if len(vals) > j and vals[j]:
                 date_values[date].append(mean(vals[j]))
         pooled = {d: mean(v) for d, v in date_values.items()}
         leave = [mean([x for d, x in pooled.items() if d != omitted]) for omitted in pooled if len(pooled) > 1]
-        print("JACKKNIFE", label, min(leave), max(leave))
+        print("JACKKNIFE", label, format_value(min(leave)), format_value(max(leave)))
 
 
 def main() -> None:

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Independent Decimal recount of decisive S02 campaign audit quantities."""
+"""Independent rational recount of decisive S02 campaign audit quantities."""
 import csv
 import hashlib
 import sys
 from collections import defaultdict
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from statistics import median
 
@@ -24,7 +25,7 @@ for r in usable:
     n = int(r["nclicks"])
     values = [Decimal(r[f"ICI{i}"]) for i in range(1, n)]
     assert Decimal(r["duration"]).is_finite() and all(x.is_finite() for x in values)
-    exact_sum += Decimal(r["duration"]) == sum(values, Decimal(0))
+    exact_sum += Fraction(Decimal(r["duration"])) == sum(map(Fraction, values))
 assert exact_sum == len(usable)
 
 dates = defaultdict(set)
@@ -49,16 +50,16 @@ for r in usable:
         continue
     n = int(r["nclicks"])
     gaps = [Decimal(r[f"ICI{i}"]) for i in range(1, n)]
-    residual = Decimal(r["duration"]) - sum(gaps, Decimal(0))
+    residual = Fraction(Decimal(r["duration"])) - sum(map(Fraction, gaps))
     daily[(cell, block, r["date"])][0].append(residual)
     daily[(cell, block, r["date"])][1].append(abs(residual))
-    daily[(cell, block, r["date"])][2].append(Decimal(residual == 0))
+    daily[(cell, block, r["date"])][2].append(Fraction(residual == 0))
     for j, step in enumerate(grid, 3):
         daily[(cell, block, r["date"])][j].append(
-            Decimal(sum(x > 0 and x % step == 0 for x in gaps)) / Decimal(sum(x > 0 for x in gaps)))
+            Fraction(sum(x > 0 and x % step == 0 for x in gaps), sum(x > 0 for x in gaps)))
 
 def avg(v):
-    return sum(v, Decimal(0)) / len(v)
+    return sum(v, Fraction(0)) / len(v)
 
 names = ("signed_resid_s", "abs_resid_s", "exact_sum_rate", "grid_1ms", "grid_0.1ms", "grid_0.01ms")
 block_dates = defaultdict(lambda: defaultdict(lambda: [[] for _ in names]))
@@ -66,9 +67,10 @@ for (cell, block, date), series in daily.items():
     for j, vals in enumerate(series):
         block_dates[cell][block][j].append(avg(vals))
 
-def compare(j, omitted=None):
+def compare(j, omitted=None, cell=None):
     between, within, cmp = [], [], [0, 0, 0]
-    for blocks in block_dates.values():
+    selected = block_dates.values() if cell is None else (block_dates[cell],)
+    for blocks in selected:
         bv, wv = [], []
         for block, series in blocks.items():
             ds = series[j]
@@ -78,7 +80,7 @@ def compare(j, omitted=None):
         if len(bv) < 2:
             continue
         b = avg([abs(bv[a] - bv[b]) for a in range(len(bv)) for b in range(a + 1, len(bv))])
-        w = avg(wv) if wv else Decimal(0)
+        w = avg(wv) if wv else Fraction(0)
         between.append(b)
         within.append(w)
         cmp[0 if b > w else 1 if b == w else 2] += 1
@@ -101,9 +103,19 @@ def compare(j, omitted=None):
 def labeled(values, keys):
     for key in keys:
         value = values.get(key)
-        shown = f"{value:.6f}" if isinstance(value, Decimal) else value
+        shown = f"{Decimal(value.numerator) / value.denominator:.6f}" if isinstance(value, Fraction) else value
         yield f"{key}={'NA' if shown is None else shown}"
 
+
+by_block = defaultdict(list)
+for (cell, block, date), series in daily.items():
+    by_block[block].append((date, series[2:]))
+for block, recovered in sorted(by_block.items()):
+    dates = {date for date, _ in recovered}
+    per_metric = tuple([x for chunk in col for x in chunk] for col in zip(*(s for _, s in recovered)))
+    print("BLOCK", *block, len(per_metric[0]), len(dates), *(
+        f"{Decimal(value.numerator) / value.denominator:.6f}" for value in map(avg, per_metric)
+    ))
 
 locations = sorted({block[0] for blocks in block_dates.values() for block in blocks})
 for j, name in enumerate(names):
@@ -116,6 +128,14 @@ for j, name in enumerate(names):
         subset, _ = compare(j, loc)
         print("LOO_LOCATION", name, loc, *labeled(subset, ("cells", "median_cell_ratio", "ratio_cells",
                                                          "ratio_of_medians", "historical_ratio_of_upper_medians")))
+
+# Report the exact means in the three corrected 0.01 ms cells.
+for cell in (("SH", "46", "4"), ("FP", "79", "7"), ("SH", "76", "7")):
+    grid_dates = {block: series[-1] for block, series in block_dates[cell].items()}
+    result, signs = compare(5, cell=cell)
+    assert signs == [0, 1, 0]
+    print("FINE TIE", *cell, f"between={result['median_between']}", f"within={result['median_within']}",
+          *(f"{loc}/{year}={avg(shares)}" for (loc, year), shares in sorted(grid_dates.items())))
 
 print("INDEPENDENT CHECK PASS", len(raw), len(usable), "exact_duration_sums", exact_sum,
       len(cells), len({b for x in cells.values() for b in x}), sum(len(x) for x in cells.values()))
