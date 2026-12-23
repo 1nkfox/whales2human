@@ -132,6 +132,7 @@ def main():
     else:
         v = "inconclusive"
     print(f"\nDESCRIPTIVE verdict: {v}")
+    print("  this label was chosen after the outcomes were seen, so it tests nothing")
 
     if args.csv:
         with args.csv.open("w", newline="", encoding="utf-8") as f:

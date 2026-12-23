@@ -1,4 +1,4 @@
-# W02 agreement · The fast-opening cue and prior descent agree on 40 of 45 events
+# W02 recount · The fast-opening cue and prior descent agree on 40 of 45 events
 
 **Track T-224** · parent [W02](dive.md) · owner @Serouce · [PR #224](https://github.com/DenisSergeevitch/whales2human/pull/224)
 Related: [F04](../theories/failed/dive-state.md) (failed transfer),
@@ -8,19 +8,16 @@ Input: the published derived [dive-events.csv](../experiments/dive-events.csv)
 
 ## One sentence
 
-The fast-opening forecast and the prior-descent forecast agree on **40/45**
-events. They disagree on five events, all from two dates. On 2 March 2015 the
-fast cue is right on 1 disagreement and wrong on 2. On 31 March 2015 it is right
-on 1 and wrong on 1. An event-level McNemar calculation on those five pairs
-assumes independent pairs and cannot establish redundancy or equivalence.
+This page recounts [W02](dive.md). The fast-opening forecast and the
+prior-descent forecast agree on **40/45** events, as W02 already reports.
+The five disagreements all come from two dates. This recount adds the joint
+(fast, descending) table. It does not change the W02 finding.
 
 ## Why this matters
 
-[W02](dive.md) reports that after a fast five-click opening the tagged caller stayed
-below 10 m for ≥20 min on 19/20 trips (vs 2/25 slower), but notes "earlier swimming
-speed predicted the outcome just as well" (sound 42/45, movement 43/45). That rival
-is stated qualitatively. This page reports how often the two forecasts agree and
-where the five disagreements fall.
+[W02](dive.md) already reports sound 42/45, movement 43/45, 40 trips both
+forecasts got right, and the same two-date table with rows 232, 514, 1197,
+2472 and 2552. This page restates those counts and adds the joint table.
 
 ## What was done
 
@@ -28,10 +25,14 @@ Replay dive.py's report from the 45 derived decisions (unchanged: fast = fifth c
 < 0.5 s from first; descending = prior downward speed ≥ 0.9 m/s; away = ≥20 min to next
 sustained top-10 m visit). Build the joint (fast, descending) table with away rates,
 decompose correct predictions into both / fast-only / descending-only / neither,
-compute the agreement rate, and run an exact binomial McNemar test on the discordant
-pairs. Reproduce the within-tag hypergeometric expectation and whole-date sign-flip
-tail. The tagged caller about itself; **no recipient claim**. Reused launch events →
-exploratory reanalysis, not replication.
+compute the agreement rate, and run an exact binomial McNemar calculation on the
+discordant pairs. Reproduce the within-tag hypergeometric expectation and whole-date
+sign-flip tail. The tagged caller about itself; **no recipient claim**. Reused launch
+events → exploratory reanalysis, not replication.
+
+The [plan](../experiments/w02-redundancy-plan.md) records that the joint table,
+the 40/45 agreement and the 2 versus 3 split were already seen before the gates
+were written. The original plan is unchanged.
 
 ## Results
 
@@ -49,19 +50,17 @@ assignments reaching 42: 204/205,752,960; whole-date sign-flip tail 1/32. All ex
 | 1 | 0 | 3 | 2 | 0.667 |
 | 1 | 1 | 17 | 17 | 1.000 |
 
-The agreement cells are perfectly predictive: when both say "dive" (17 events) all
-are long dives; when both say "no" (23 events) none are. All uncertainty lives in the
-5 discordant events.
+When both say "dive" (17 events) all are long dives; when both say "no"
+(23 events) none are. The five remaining events are the disagreements already
+listed on the W02 page.
 
 ### Agreement and disagreements
 
 - **Both correct: 40** (23 + 17).
-- **Fast-only correct: 2** (rows 232, 2472 — fast says dive, descent says no, away).
+- **Fast-only correct: 2** (rows 232, 2472).
 - **Descending-only correct: 3** (rows 514, 1197, 2552).
 - **Neither: 0.**
 - **Agreement (fast == descending): 40/45 = 0.889.**
-- The five disagreements are the date-level counts below: 2 March wins 1 loses 2,
-  31 March wins 1 loses 1.
 
 ### Date-level contrasts
 
@@ -77,26 +76,23 @@ Exact two-sided McNemar/binomial on 5 discordant pairs (fast 2 vs descent 3):
 events come from only two dates, so the p-value cannot establish redundancy or
 equivalence.
 
-## Descriptive verdict: agreement on 40/45, two date contrasts
+## Descriptive recount
 
 The two forecasts agree on 40/45 events. The five disagreements are the two
-date-level contrasts above. The frozen script label `largely redundant` is a
-descriptive rule on agreement, net unique count and the event-level p-value. It
-is not a finding that the cues carry independent information, or that they are
+date-level contrasts above. The script label `largely redundant` was chosen
+after those outcomes were already known, so the label tests nothing. It is not
+a finding that the cues carry independent information, or that they are
 equivalent.
 
 ## What this changes, and what it does not
 
-- **Describes W02's rival.** The two forecasts agree on 40/45 events. The five
-  disagreements come from 2 March and 31 March 2015, with date contrasts 1 vs 2
-  and 1 vs 1. W02's caller association stands. These counts do not show that the
-  acoustic cue adds independent information.
+- **No discovery changed.** W02 already published 43/45, the 40 shared hits and
+  the two-date table. This recount adds the joint table.
 - **Does not establish signaling.** Agreement with prior descent is consistent
   with the caller's own behavior driving both the sound and the dive; it does not
   show the sound announces anything to a recipient
   ([T01](../theories/current/dive-intention.md), F02, F05).
-- **Small sample.** 45 events, 7 development dates, 5 discordant pairs — the McNemar
-  test has little power; "not distinguishable from zero" is not "proven zero".
+- **Small sample.** 45 events, 7 development dates, 5 discordant pairs.
 
 ## Strongest remaining rivals
 
@@ -116,6 +112,6 @@ python3 -I experiments/w02_redundancy_check.py
 
 The first prints `launch guard PASS` (sound 42, movement 43, within-tag 26.24), the
 joint table, agreement 40/45, the five discordant rows, McNemar p = 1.0 and the
-frozen script label `largely redundant`. That label is not a claim of redundancy
-or equivalence. The second (own convolution and binomial) prints `OK: independent
-recount agrees on every decisive count.`
+script label `largely redundant`. That label was chosen after the outcomes were
+seen, so it tests nothing. The second (own convolution and binomial) prints `OK:
+independent recount agrees on every decisive count.`
