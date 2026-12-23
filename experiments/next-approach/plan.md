@@ -145,7 +145,7 @@ After a yes, one step has to happen where the films are: the check of 30 approac
 
 Each log is scored once on its own. When another one arrives, it is scored alone and then once together with all earlier ones, whatever they said. Films and days of different logs are kept apart by their names. The joint run is then the answer, and the single runs stand beside it. A yes from it needs the same check.
 
-This makes small logs useful. Three made-up logs of thesis size arrive one after another ([program](pooled.py), [output](pooled.txt)). The first alone finds a tripling in 38%, all three together in 83%. In the ordinary cases, a yes at any of the three steps is wrong in at most 5%.
+This makes small logs useful. Three made-up logs of thesis size arrive one after another ([program](pooled.py), [output](pooled.txt)). The first alone finds a tripling in 38%, all three together in 83%. In the ordinary cases, a yes at any of the three steps is wrong in at most 5%. The maintainer's own simulator gave up to 6% in 1,000 runs per case ([review](https://github.com/DenisSergeevitch/whales2human/pull/1855#pullrequestreview-6472864932)).
 
 ## Limits and stop rule
 
