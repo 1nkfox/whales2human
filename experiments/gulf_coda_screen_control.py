@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import math
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -54,19 +55,23 @@ def main():
     calls = read_csv("gulf-codas.csv")
     seen = set()
     accepted = defaultdict(int)
-    matched_keys = set()
+    accepted_before = 0
+    accepted_total = 0
     for row in calls:
         hour = row["hour"]
         start = float(row["start"])
-        if hour not in encounters or row["kind"] != "coda" or not (50 <= start < 3600):
+        if hour not in encounters or row["kind"] != "coda" or not (0 <= start < 3600):
             continue
         k = key(hour, start, row["clicks"])
         if k in seen:
             raise SystemExit(f"duplicate coda table key: {k}")
         seen.add(k)
-        matched_keys.add(k)
         if labels.get(k) == 2:
-            accepted[hour] += 1
+            accepted_total += 1
+            if start < 50:
+                accepted_before += 1
+            else:
+                accepted[hour] += 1
 
     grouped = defaultdict(lambda: {"hours": [], "screen_sum": 0, "accepted": 0})
     for hour, encounter in encounters.items():
@@ -110,7 +115,7 @@ def main():
         "Gulf screen-yield diagnostic · exploratory selected-hour reanalysis",
         "40 selected one-hour files; 36 encounter units (4 have two files)",
         "Outcome: two-judge accepted table codas at 50 <= start < 3600 s, per 3,550 s hour",
-        f"Accepted later codas: {sum(r['accepted'] for r in data)}; screen window excluded from outcome",
+        f"Two-judge accepted table codas in full hours: {accepted_total}; excluded in first 50 s: {accepted_before}; scored later: {sum(r['accepted'] for r in data)}",
         "LOO models: OLS held-encounter rate on mean first-50s coda+run count; vs training mean rate; negative predictions clamped to 0",
         f"MSE screen-yield model: {mse_screen:.9f}",
         f"MSE mean-rate baseline:  {mse_mean:.9f}",
@@ -131,4 +136,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     main()
