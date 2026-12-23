@@ -111,3 +111,28 @@ could independently support the **order**, not its proposed caller identities.
    peak, ±40 µs. Recount at the same 4 µs difference, stricter 8 µs and on the
    second microphone only for the timing. Record disagreements and retain the first
    estimate. Separate early timing from validation of individual identity.
+
+## Secondary waveform-only test after the May sheet join failed
+
+The tables did not yield a pair on both tags for either test. The nine other matches
+place b19 1.19045 s later on its local clock. Both a15 pairs (11 then 9, 17 then 16)
+have B1 well before A2 on tag a. Their first tag counts are 7 and 5, then 7 and 9.
+This follow-up is written before scoring the second audio on these pairs.
+The second worksheet will not be used to locate any test peak. Use 1.19045 s
+as a fixed prior offset, not as proof of an audio alignment.
+
+Independently for each row, use only A4 onward or B2 onward to fit one offset
+to b19. In the 2–20 kHz zero-phase band, in each 1 ms frame take maximum absolute
+sample. Rank its amplitude against all frames within 100 ms of the frame in question
+(including the frame, ties count against it). Compute minus natural log upper rank
+fraction. Search integer frame offsets ±20 around the rounded nominal frame for
+maximum summed value over the training marks. Break ties toward zero, then earlier.
+Validate A1, A2 and B1 at the two fitted offsets using maximum rank score within ±2
+frames. Compare the minimum of their three scores to each entire procedure repeated
+with a simultaneous shift of all marks by each of ±.05,±.10,...,±5 s. Count ties
+against. To support the pair, require each real held score at least ln(20), offsets
+within 20 ms of each other, real pair minimum strictly above at least 190 of the
+200 shifted minima, and the resulting B1 at least 20 ms before A2. For positive
+controls run the suffix and held-first-two procedure for the nine already matched
+rows (at least two suffix marks needed). Repeat in 4–18 kHz without tuning. No
+assignment of the actual caller. A failure does not prove the calls missing.

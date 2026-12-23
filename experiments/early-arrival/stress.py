@@ -52,8 +52,10 @@ def stress(cases, p, width):
         return np.add.reduceat(p * flag, f)
 
     E = mass(e)
-    O = mass(forced_o)
-    cap = np.divide(E, E + O, out=np.zeros_like(E), where=E + O > 0).sum()
+    outside_mass = mass(forced_o)
+    cap = np.divide(
+        E, E + outside_mass, out=np.zeros_like(E), where=E + outside_mass > 0
+    ).sum()
     min_early = forced_e[f].sum()
     min_c = (~o[f]).sum() - mass(e | g).sum()
     max_c = (e[f] | g[f]).sum() - mass(~o).sum()
@@ -135,7 +137,10 @@ def audit(cases, root, old):
     )
     if old:
         descend, by = prior_sensor_check(root, cases)
-        fast = lambda marks: len(marks) >= 5 and marks[4] - marks[0] < U // 2
+
+        def fast(marks):
+            return len(marks) >= 5 and marks[4] - marks[0] < U // 2
+
         free = {
             k: [(z, n) for z, n in seq if not fast(z)] for k, seq in cases.other.items()
         }
