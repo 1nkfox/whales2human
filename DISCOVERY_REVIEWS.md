@@ -170,6 +170,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1499](https://github.com/DenisSergeevitch/whales2human/pull/1499). No discovery changed. The [W02 record-end check](discoveries/dive-right-edge.md) added zero eligible wearer forecasts across 12 launch tags. Earlier descent still scores 43/45 against 42/45 for the opening.*
 
+*Reviewed 2026-12-23 by @SeiOkami in [#2019](https://github.com/DenisSergeevitch/whales2human/pull/2019). No discovery changed. The [S06 terminal-censoring audit](theories/current/terminal-censoring.md) found 0 unresolved full-profile dive ends in 189 cuts through 300 s; the closest file edge remained 909.7 s after its reference end. This is a bounded pressure-coverage result, not evidence about acoustic detection or dive behavior.*
+
 *Reviewed 2026-12-22 in [#1339](https://github.com/DenisSergeevitch/whales2human/pull/1339). No discovery changed and the progress bar is unchanged. A [test of call length against the caller's depth](theories/current/pressure-tempo.md) is inconclusive: no effect in the average across dates, with wide differences between single groups. W02 keeps its status.*
 *Reviewed 2026-12-22 in [#1419](https://github.com/DenisSergeevitch/whales2human/pull/1419). No discovery changed and the progress bar is unchanged. Two listener tests were [run on people talking](theories/current/human-control.md) with the words removed. The test of when a listener calls next finds them in 99 of 100 samples, the test of what it calls next in none.*
 
