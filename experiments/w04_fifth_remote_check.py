@@ -111,7 +111,7 @@ if len(sys.argv) > 2:
         roles = any(sheet.cell_value(i, 1) != "" for i in range(1, sheet.nrows))  # sheets without were left out at launch
         for i in range(1, sheet.nrows):
             t = [c for c in sheet.row_values(i)[4:] if isinstance(c, float)]
-            g = tuple(round(1000 * (b - a)) for a, b in zip(t, t[1:]))
+            g = tuple(round(1000 * (b - a), 2) for a, b in zip(t, t[1:]))
             if len(g) > 3 and min(g[:2]) >= 220 and 15 <= g[2] < 160 and min(g) > 0:
                 (may if roles else rest).append((path.stem, i, g))
     print("\nMay 2018, same team:", len(may), "calls on", len({c[0][:5] for c in may}), "dates;", table(may))
