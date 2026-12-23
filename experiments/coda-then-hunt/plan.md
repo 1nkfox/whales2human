@@ -2,6 +2,8 @@
 
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Pushed before any Azores coda was compared with a start of hunting. The question, the rules and the programs are by Claude Code (Opus 5.6).
 
+> **Result, added after scoring.** Not held: 13 starts right after a coda, 8.49 expected, p .074. A second program from this text gives the same. The first corner of every line lies .004 units before hour 0 and is left out by rule 1. With it kept: 14 against 8.83, p .051. See the [result page](../../theories/failed/coda-then-hunt.md). The text below is unchanged.
+
 ## Question
 
 A sperm whale leaves the surface in silence. Somewhere on the way down it switches on its search clicks, and the hunt begins. Some whales also call on the way down.
