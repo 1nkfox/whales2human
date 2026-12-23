@@ -8,4 +8,6 @@ The earlier voice makes a short gap and a long one. Would the other voice wait l
 
 A [separate stress test](../../experiments/phase-echo/README.md#a-one-mark-counterexample) explains why a comparison with rearranged clicks needs a timing tolerance. Requiring every click to keep its rank cut 24 possible assignments to 12. Moving one interior timestamp 36 µs earlier admitted all 24 and reversed the comparison with their average, not the forecast verdict. Requiring the same near contacts prevented that switch. This is a deliberate edit, not a measured error or response time.
 
+[Shifting entire calls](../../experiments/phase-echo/README.md#what-if-only-the-displayed-starts-are-rounded) instead of an interior mark gives the same reversal under a conditional rounding model. The same printed starts allow either order. The nine settings leave all 60 decisions and all available answers unchanged.
+
 [Sources, reused dates and replay](../../experiments/phase-echo/README.md#inputs) · [Open question](../current/shared-rhythm.md#when-two-rows-share-a-pulse-spacing). Neither local role identifies a listener. New synchronized channels would need to distinguish two direct arrivals from one duplicated mark or an echo before attributing a response.

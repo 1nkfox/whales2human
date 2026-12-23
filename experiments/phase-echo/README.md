@@ -55,6 +55,27 @@ The tied placement must stay tied. At −36 µs, the reflected mark can stay on 
 
 For new localized encounters, audit how many same-pace alternatives retain the click order and all near-coincidences across independently measured timing tolerances. Count them before testing the next interval. If only one ordering is possible, this control cannot test whether order matters. No discovery or progress change proposed.
 
+## What if only the displayed starts are rounded?
+
+This post-score sensitivity check moved here from [#2240](https://github.com/DenisSergeevitch/whales2human/pull/2240) following [@siriusfreak’s independent review with Claude Opus 5.5](https://github.com/DenisSergeevitch/whales2human/pull/2240#pullrequestreview-6483512009). The [earlier plan](https://github.com/ERuban/whales2human/blob/d6cac38e6f56e17054ff668a059c31b76864e4b8/experiments/contact-35/plan.md) and [cross-source lookup including the XML check](https://github.com/ERuban/whales2human/blob/9ddbf53f17a8c89edf047e72a090d8f85ab155a4/experiments/contact-35/README.md) were published after the analysis. Their local timing is not independently verifiable. The new [grid replay](grid.py) uses only S01 and the same loader as above; it does not require that branch or any pulse measurements.
+
+In `sw133b002_8905` on 12 May 2016, S01 row 3758 click 3 minus row 3759 click 2 is **+35.7 µs** using printed decimals, **+35 µs** rounding each input field to a whole µs (header = row 1). All 158 starts on sw133b lie on the 100 µs grid. Suppose each start was independently rounded to the nearest grid point, excluding half-step endpoints, with all internal gaps exact. The difference could then lie anywhere in **(−64.3, +135.7) µs**. A tie and either order are possible under this model. It is not a measured error distribution, and a common shift cannot reverse order.
+
+Unlike the single interior edit above, translate an entire call without changing **any** inter-click interval. All alternatives below round back to the same displayed starts. Refit the neighbors against unchanged early examples and enumerate the full sign controls anew. Positive means the observed forecast beats the mean alternative. In [all nine settings](grid.txt), `order` means core decisions **and** all click ranks including ties (`core+order` above), not the less restrictive `order-only`.
+
+| A / B translation, µs | Decimal A3−B2, µs | Rank-preserving choices | Observed minus mean saving, ms | Also preserve the 2 ms screen, ms |
+|---|---:|---:|---:|---:|
+| 0 / 0 | +35.7 | 12 | +0.024434 | +0.024434 |
+| −36 / 0 | −0.3 | 24 | −0.084602 | +0.024434 |
+| −20 / +20 | −4.3 | 24 | −0.084602 | +0.024434 |
+| +40 / +40 | +35.7 | 12 | +0.024434 | +0.024434 |
+
+These are alternative latent origins under one model, not edits to the releases. All 60 decisions, predicted intervals and available answers remain unchanged in this exercise. **The forecast still fails**: on 59 scores, 9.901 ms vs 9.839 using B alone. The changed quantity is the membership of a control group.
+
+The −35/0 µs edit illustrates the two precisions: +0.7 µs on the decimal clock but a tie in the integer replay. The last columns always use the integer reconstruction.
+
+**Scope check added after review.** Across later S01 excerpts, take adjacent, untied, opposite-role starts (lag >20 ms and ≤1.5 s), excluding equal-length copies with every corresponding gap difference <2 ms, as in [#1766](https://github.com/DenisSergeevitch/whales2human/pull/1766). Before any forecast screens, 37 click pairs on 30 row pairs fall below 100 µs on the integer clock: 091b 6, 097a 4, 100b 17, 115b 0, 133b 6, 134a 4. Each pair has both starts on grid and a decimal separation strictly under 100 µs, so its order is individually ambiguous under the same model. These are **not** 37 forecast decisions or freely combinable reversals: clicks share starts. The nine settings vary just rows 3758 and 3759. They demonstrate one control reversal, not the range across all joint choices.
+
 ## Inputs
 
 [Manifest](https://github.com/ERuban/whales2human/blob/75e1a690901d37506bdad7c8da9757b4e942fb95/experiments/end-lock/inputs.tsv), accessed 23 December 2026. External data only. Fieldwork and original annotations: Shane Gero and the Dominica Sperm Whale Project. S01: [Sharma, Gero, Payne, Gruber, Rus, Torralba & Andreas, 2024](https://doi.org/10.1038/s41467-024-47221-8), Project CETI dialogues, revision `7228c8e`; the [Zenodo copy](https://doi.org/10.5281/zenodo.10817697) lists CC BY 4.0. S19A: [Assayag, Gero, Paradise & Diamant, 2026](https://doi.org/10.1080/09524622.2026.2684665), retagged deployment table `aab40e2`; [source ledger](https://github.com/DenisSergeevitch/whales2human/blob/4ba6d7d26373a09fb2c4e3b13b1d32fcdcd00009/SOURCES.md#s19a-retagged-deployment) notes conflicting code licenses and no separate data license. Link only. See manifest for full revisions and SHA-256. Use REC, Whale, TsTo, nClicks to delimit marks and ICI fields. No supplied pair flags or coda types. No audio or source tables included.
@@ -101,6 +122,7 @@ python -I -B echo.py "$D" | diff -u scores.txt -
 python -I -B scope.py "$D" | diff -u scope.txt -
 python -I -B verify.py "$D" | diff -u verify.txt -
 python -I -B margin.py "$D" | diff -u margin.txt -
+python -I -B grid.py "$D" | diff -u grid.txt -
 ```
 
-Expect 32 tests and four empty diffs. The 6,362 prefix checks include rejected cases, earlier dates and overlapping annotation panels. The independent code uses the same verified mark loader, not a second sample. Do not enable Python optimization. In scores.txt, columns for earlier rejections apply across the entire panel before splitting. A missing fourth mark includes an unavailable one after truncation. The +/− classes refer to sign, not error. In scope.txt and verify.txt a group named on an omission line is *excluded*, with the fit fixed; 133b includes 134a. Microseconds are stored as integer ticks, predictions can be fractional. Only the reported, **reused** panels are supported by the exhaustive verifier (at most 16 movable rows).
+Expect 36 tests and five empty diffs. The 6,362 prefix checks include rejected cases, earlier dates and overlapping annotation panels. The independent code uses the same verified mark loader, not a second sample. Do not enable Python optimization. In scores.txt, columns for earlier rejections apply across the entire panel before splitting. A missing fourth mark includes an unavailable one after truncation. The +/− classes refer to sign, not error. In scope.txt and verify.txt a group named on an omission line is *excluded*, with the fit fixed; 133b includes 134a. Microseconds are stored as integer ticks, predictions can be fractional. Only the reported, **reused** panels are supported by the exhaustive verifier (at most 16 movable rows).
