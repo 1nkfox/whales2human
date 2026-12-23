@@ -43,6 +43,17 @@ S19A cases. `--gate` prints eligibility without scoring outcomes. `--details`
 prints every source row and decoy set.
 
 
+## Hawaii planted-coda crowding audit
+
+[T-1539 · Result](../theories/failed/hawaii-crowding.md) · [Plan](hawaii-crowding-plan.md) · Uses the released aggregate control table only; no audio or source rows are needed.
+
+```sh
+python -I experiments/hawaii_crowding.py --self-test
+python -I experiments/hawaii_crowding.py --score
+```
+
+The score prints encounter-level and equal-encounter interactions for any-run, coda-run and exact-whole recovery. It also prints the planned lower-level sensitivity and denominators.
+
 ## Codas in the Gulf of Mexico
 
 [#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765) · [Page](../theories/current/gulf-codas.md) · [Plan](gulf-codas-plan.md) · [Second look](gulf-codas-second.md) · Programs: [detector, tests and scorer](gulf_codas.py), [cards](gulf_codas_cards.py), [W01 rule](gulf_codas_closing.py), [second look](gulf_codas_second.py), [second analyst](gulf_codas_recount.py)
@@ -43665,3 +43676,9 @@ null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
 beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
+
+Independent calculation for the Hawaii crowding audit:
+
+```sh
+python -I experiments/hawaii_crowding_recount.py
+```
