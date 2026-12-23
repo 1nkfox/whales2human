@@ -27,3 +27,12 @@ examining their scores. Report retained pair-days, the unchanged calibration
 metrics there and remaining flips on the third-voice contrasts. A positive
 dot product cannot guarantee agreement for every possible change.
 No replacement of the original result, no further tuning.
+
+Each single deletion gave a zero component bound. The history check kept
+four pair-days including the case with 244 reversals. It fails as a guard.
+A separate post hoc deduction uses the union of flips over all four deletions
+for that case. There are only nine non-flipping edges for 22 adjacencies.
+At least 13 would change under some deletion if all 23 calls formed one list.
+Apply the same component count to the union for a possibly tighter bound.
+This changes the quantifier. Different edges can flip under different deletions.
+Also reconstruct these counts using dot products and disjoint sets.
