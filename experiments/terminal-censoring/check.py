@@ -12,6 +12,11 @@ from scipy.io import loadmat
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "experiments" / "translator" / "sensors.sha256"
 CUTS = (0, 1, 2, 5, 10, 30, 60, 120, 300)
+RELEASE_FLAGS = {
+    "sw15_061b": 26830, "sw15_078a": 35600, "sw15_085a": 34260,
+    "sw15_090b": 32485, "sw14_106a": 30655, "sw14_106b": 32175,
+    "sw14_114b": 23390, "sw14_119a": 33470, "sw14_119b": 31620,
+}
 DATES = {
     "sw14_106a": "2014-04-16", "sw14_106b": "2014-04-16",
     "sw14_114a": "2014-04-24", "sw14_114b": "2014-04-24",
@@ -59,6 +64,7 @@ def get_depth(p):
 
 
 def bouts(z):
+    # No minimum dive depth: any >10 m excursion between confirmed shallow runs qualifies.
     shallow_segments = []
     i = 0
     while i < len(z):
@@ -87,6 +93,22 @@ def quantile(values, prob):
     lo = int(math.floor(at))
     hi = int(math.ceil(at))
     return q[lo] + (q[hi] - q[lo]) * (at - lo)
+
+
+def summary_rows(cases):
+    grouped = {}
+    for date, k in sorted({(r[1], r[2]) for r in cases}):
+        group = [r for r in cases if r[1] == date and r[2] == k]
+        errors = [r[5] for r in group if math.isfinite(r[5])]
+        stats = [statistics.median(errors), quantile(errors, .25), quantile(errors, .75),
+                 min(errors), max(errors)] if errors else [float("nan")] * 5
+        grouped[(date, k)] = (len(group), sum(not r[3] for r in group),
+                              sum(r[4] for r in group), stats)
+    lines = ["date\tcut_s\tprofiles\tunresolved\texact_end\tmedian_bias_s\tq1_bias_s\tq3_bias_s\tmin_bias_s\tmax_bias_s"]
+    for (date, k), (n, unknown, exact, stats) in grouped.items():
+        cells = [f"{v:.3f}" for v in stats] if math.isfinite(stats[0]) else ["NA"] * 5
+        lines.append("\t".join(map(str, (date, k, n, unknown, exact, *cells))))
+    return lines
 
 
 def main():
@@ -135,23 +157,39 @@ def main():
             exact = any(start == a and end == b for start, end in current)
             err = (n - 1) / 10 - b / 10 if use else float("nan")
             cases.append((tag, date, k, confirmed, exact, err))
-    grouped = {}
-    for date, k in sorted({(r[1], r[2]) for r in cases}):
-        group = [r for r in cases if r[1] == date and r[2] == k]
-        errors = [r[5] for r in group if math.isfinite(r[5])]
-        stats = [statistics.median(errors), quantile(errors, .25), quantile(errors, .75),
-                 min(errors), max(errors)] if errors else [float("nan")] * 5
-        grouped[(date, k)] = (len(group), sum(not r[3] for r in group),
-                              sum(r[4] for r in group), stats)
-    expected = ["date\tcut_s\tprofiles\tunresolved\texact_end\tmedian_bias_s\tq1_bias_s\tq3_bias_s\tmin_bias_s\tmax_bias_s"]
-    for (date, k), (n, unknown, exact, stats) in grouped.items():
-        cells = [f"{v:.3f}" for v in stats] if math.isfinite(stats[0]) else ["NA"] * 5
-        expected.append("\t".join(map(str, (date, k, n, unknown, exact, *cells))))
+    expected = summary_rows(cases)
     output = ROOT / "experiments" / "terminal-censoring" / "results.tsv"
     actual = output.read_text(encoding="utf-8").replace("\r\n", "\n").strip().splitlines()
     if actual != expected:
         raise SystemExit("independent aggregate mismatch with results.tsv")
+    release_rows = []
+    for tag, date, z, a, b in refs:
+        if tag in RELEASE_FLAGS:
+            flag = RELEASE_FLAGS[tag]
+            guard = flag - 30
+            if a / 10 < guard < b / 10:
+                release_rows.append((date, tag, flag, guard, a / 10, b / 10,
+                                     b / 10 - guard, max(z[a:b + 1])))
+    overlap_lines = ["date\ttag\tflag_s\tusable_stop_s\treference_start_s\treference_end_s\tend_after_stop_s\treference_peak_m"]
+    for date, tag, flag, guard, start, end, delta, peak in release_rows:
+        overlap_lines.append(f"{date}\t{tag}\t{flag}\t{guard}\t{start:.1f}\t{end:.1f}\t{delta:.1f}\t{peak:.1f}")
+    overlap_path = ROOT / "experiments" / "terminal-censoring" / "release-overlaps.tsv"
+    if overlap_path.read_text(encoding="utf-8").replace("\r\n", "\n").strip().splitlines() != overlap_lines:
+        raise SystemExit("independent release-overlap mismatch")
+    affected = {r[1] for r in release_rows}
+    release_cases = [r for r in cases if r[0] not in affected]
+    release_path = ROOT / "experiments" / "terminal-censoring" / "release-excluded.tsv"
+    if release_path.read_text(encoding="utf-8").replace("\r\n", "\n").strip().splitlines() != summary_rows(release_cases):
+        raise SystemExit("independent release-excluded aggregate mismatch")
     print(f"INDEPENDENT PASS: {len(names)} hashes checked; {len(refs)} eligible profiles; {len(exclusions)} excluded")
+    print(f"Release overlap check: {len(release_rows)} guarded ends; {len(refs)-len(affected)} profiles remain")
+    for date, tag, flag, guard, start, end, delta, peak in release_rows:
+        print(f"RELEASE {date} {tag} flag={flag}s guard={guard}s dive={start:.1f}..{end:.1f}s "
+              f"end_after_guard={delta:.1f}s peak={peak:.1f}m")
+    for tag in ("sw15_078c", "sw15_100a"):
+        row = next(r for r in refs if r[0] == tag)
+        peak = max(row[2][row[3]:row[4] + 1])
+        print(f"SHALLOW pressure-defined excursion {tag}: peak={peak:.1f}m; no minimum depth")
     for tag, date, reason in exclusions:
         print(f"EXCLUDE {date} {tag}: {reason}")
     print("cut_s eligible unresolved exact_end median_bias_s q1_bias_s q3_bias_s min_bias_s max_bias_s")

@@ -1910,9 +1910,11 @@ Both readers keep all 45 published rows as the fully covered cohort.
 
 On 21 previously examined 10 Hz S06 v2 profiles, the last full-profile dive
 end was recovered exactly at all nine suffix-cut margins from 0 through 300 s.
-The nearest file edge was still 909.7 s after the confirmed dive return after
-the 300 s cut. This is a negative result for the fixed margin grid; it does not
-test a file edge within minutes of surfacing.
+The shortest untrimmed tail is 1,209.7 s, so these 189 nested conditions cannot
+test a file edge near the transition. W02's 30 s pre-release guards fall inside
+the final reference dive on nine profiles; excluding them leaves 12 with no
+boundary change. The [report](terminal-censoring/README.md) gives shallow
+pressure-excursion examples and the limits of calling these whale resurfacings.
 
 ### W02 measurement check
 

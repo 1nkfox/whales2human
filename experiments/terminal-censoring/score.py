@@ -13,6 +13,11 @@ from scipy.ndimage import median_filter
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "experiments" / "translator" / "sensors.sha256"
 CUTS = (0, 1, 2, 5, 10, 30, 60, 120, 300)
+RELEASE_FLAGS = {
+    "sw15_061b": 26830, "sw15_078a": 35600, "sw15_085a": 34260,
+    "sw15_090b": 32485, "sw14_106a": 30655, "sw14_106b": 32175,
+    "sw14_114b": 23390, "sw14_119a": 33470, "sw14_119b": 31620,
+}
 DATES = {
     "sw14_106a": "2014-04-16", "sw14_106b": "2014-04-16",
     "sw14_114a": "2014-04-24", "sw14_114b": "2014-04-24",
@@ -58,6 +63,7 @@ def depth_trace(raw):
 
 
 def events(depth):
+    # No minimum dive depth: any >10 m excursion between confirmed shallow runs qualifies.
     shallow = np.asarray(depth <= 10.0, dtype=np.int8)
     if shallow.size < 50:
         return []
@@ -168,6 +174,32 @@ def write_results(cases, path):
                              sum(r["exact"] for r in group), *vals))
 
 
+def release_overlaps(profiles):
+    rows = []
+    for tag, date, depth, start, end in profiles:
+        if tag not in RELEASE_FLAGS:
+            continue
+        flag = RELEASE_FLAGS[tag]
+        guard = flag - 30
+        if start / 10 < guard < end / 10:
+            peak = float(np.max(depth[start:end + 1]))
+            rows.append({"tag": tag, "date": date, "flag": flag, "guard": guard,
+                         "start": start / 10, "end": end / 10,
+                         "end_after_guard": end / 10 - guard, "peak": peak})
+    return rows
+
+
+def write_release_overlaps(rows, path):
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("date", "tag", "flag_s", "usable_stop_s", "reference_start_s",
+                         "reference_end_s", "end_after_stop_s", "reference_peak_m"))
+        for r in rows:
+            writer.writerow((r["date"], r["tag"], r["flag"], r["guard"],
+                             f"{r['start']:.1f}", f"{r['end']:.1f}",
+                             f"{r['end_after_guard']:.1f}", f"{r['peak']:.1f}"))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("data", type=Path, help="external S06 directory")
@@ -176,6 +208,14 @@ def main():
     cases = calculate(profiles)
     output = ROOT / "experiments" / "terminal-censoring" / "results.tsv"
     write_results(cases, output)
+    overlaps = release_overlaps(profiles)
+    overlap_path = ROOT / "experiments" / "terminal-censoring" / "release-overlaps.tsv"
+    write_release_overlaps(overlaps, overlap_path)
+    affected = {row["tag"] for row in overlaps}
+    remaining = [profile for profile in profiles if profile[0] not in affected]
+    release_cases = calculate(remaining)
+    release_output = ROOT / "experiments" / "terminal-censoring" / "release-excluded.tsv"
+    write_results(release_cases, release_output)
     print(f"S06 v2: {pinned} pinned files hash-verified; 21 10-Hz files; 134a/prh13 excluded by plan")
     print(f"Eligible full-profile references: {len(profiles)}; excluded profiles: {len(exclusions)}")
     for tag, date, reason in exclusions:
@@ -189,6 +229,24 @@ def main():
         fmt = " ".join(f"{v:.3f}" for v in vals)
         print(f"{k:>5} {len(group):>8} {sum(1-r['confirmed'] for r in group):>10} {sum(r['exact'] for r in group):>9} {fmt}")
     print(f"Aggregate date-by-cut table: {output.relative_to(ROOT).as_posix()}")
+    print(f"Release flags strictly inside last reference dive: {len(overlaps)}")
+    for r in overlaps:
+        print(f"RELEASE {r['date']} {r['tag']} flag={r['flag']}s guard={r['guard']}s "
+              f"dive={r['start']:.1f}..{r['end']:.1f}s end_after_guard={r['end_after_guard']:.1f}s "
+              f"peak={r['peak']:.1f}m")
+    print(f"Release-excluded profiles: {len(remaining)}; cut conditions: {len(release_cases)}")
+    for k in CUTS:
+        group = [r for r in release_cases if r["k"] == k]
+        biases = np.asarray([r["bias"] for r in group if np.isfinite(r["bias"])], dtype=float)
+        med = f"{np.median(biases):.3f}" if biases.size else "NA"
+        print(f"RELEASE-EXCLUDED cut={k:>3}s profiles={len(group)} unresolved={sum(1-r['confirmed'] for r in group)} "
+              f"exact={sum(r['exact'] for r in group)} median_bias_s={med}")
+    print(f"Release overlap table: {overlap_path.relative_to(ROOT).as_posix()}")
+    print(f"Release-excluded aggregates: {release_output.relative_to(ROOT).as_posix()}")
+    for tag in ("sw15_078c", "sw15_100a"):
+        profile = next(r for r in profiles if r[0] == tag)
+        peak = float(np.max(profile[2][profile[3]:profile[4] + 1]))
+        print(f"SHALLOW pressure-defined excursion {tag}: peak={peak:.1f}m; no minimum depth")
 
 
 if __name__ == "__main__":
