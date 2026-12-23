@@ -2038,6 +2038,35 @@ python3 -I experiments/w02_whale_shared.py "$D/S01/sperm-whale-dialogues.csv" "$
 
 Expected: with the published offsets (119a/b −1870.161, 078a/c −2466.838, 090a/b −1449.715 s), two same-exchange pairs on 31 March: PINCHY row 2100 and FORK row 2398 (+54.0 s), PINCHY row 2266 and FORK row 2552 (−6.7 s); in both pairs both whales go away. Three more pairs have overlapping 20-minute windows (2067~2398 +763.3 s, 2227~2552 +771.1 s, and SALLY 3467 ~ TBB 3517 on 29 April, −936.5 s). PINCHY alone 9/4.56 (p 0.00794); without its disputed rows 2100 and 2152 7/3.57 (p 0.0286); without its same-exchange trips 7/4.14 (p 0.0476); without both 6/3.33 (p 0.0667). FORK without its same-exchange trips 14/7.57 (p 0.0005). Pooled with each shared dive counted once: within tag 41/43 against 25.24 (p 9.91e-07) keeping PINCHY's copies, 40/43 against 25.83 (p 5.07e-06) keeping FORK's. Chance that all six informative whales reach their expected hits, if independent: 0.019 (each 0.333 to 0.643). Pairs without a published offset (078a/b, 078b/c, 106a/b) are not checked.
 
+### W02 previous excursion below 10 m
+
+[W02 previous excursion below 10 m check](../theories/failed/w02-cycle-memory.md) compares the fixed W02
+opening and movement forecasts with a carry-forward forecast from the
+previous excursion below 10 m. It uses the 45-row manifest and the
+same S01 dialogue table and 12 S06 v2 pressure files listed above. The
+plan is [frozen with the first commit](w02-cycle-memory-plan.md); four
+first excursions without prior below-10-m bounds are excluded, leaving 41.
+Inputs are checked by SHA-256. Python 3.11.9, NumPy 1.26.4 and SciPy
+1.16.2 were used.
+
+```sh
+python3 -I experiments/w02_cycle_memory.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+python3 -I experiments/w02_cycle_memory_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+```
+
+Expect excursion duration 25/41, opening 38/41 and descent 39/41; equal-date
+opening-minus-excursion accuracy +0.232710, exact two-sided date sign-flip
+`p = .125`. Without 2015-03-31: 22/29, 27/29 and 28/29 respectively,
+with equal-date difference +0.160384 (`p = .25`). Post-score diagnostics:
+25/41 excursions never passed 50 m, 28/41 never passed 300 m, and all 13
+that passed 300 m lasted at least 20 minutes. Descent-minus-excursion accuracy
+is +0.250567 (`p = .125`), or +0.181217 (`p = .25`) without 31 March. Three
+date differences are zero, so the minimum possible two-sided p is .125 and
+the .05 gate is unattainable. The independent checker uses a direct
+trailing-median and run-length implementation and reproduces all misses.
+These are exploratory recounts of W02's used dates, not a general inference
+about last-excursion length or a new depth variant.
+
 ## T-1036 Can the absolute waits rule out a planned power target?
 
 [Plan](sign-ceiling/plan.md) · [Reproduction](sign-ceiling/) · [Results](../theories/current/sign-ceiling.md)
@@ -14013,6 +14042,17 @@ Omit `--transfer` for the seven development deployments alone. Expect **44 rever
 `--details` prints a reason for each excluded incoming mark and both predictions for each accepted row. The S19A header counts as row one. Ticks are tenths of a second. The first two heading steps are signed in degrees. The future column has been multiplied by the direction of the prior turn, so values ≤−3 are reversals. `continuing` and `distinct` mark the two planned checks. `worse` flags higher squared error with the cue. Truncated marks overlap other counts. Rotations use NumPy's default generator with seed zero and allow zero shifts.
 
 For a direct check on row 3228 use tick 100093 in sw14_106a. Average unit vectors from the five heading samples immediately before ticks 100053, 100073, 100093 and 100133. The three successive angular changes should be −1.41°, −2.28° and +25.73°. Also compare ticks 100083 and 100093 to see why the last second matters.
+
+### T-103 real versus state-matched pseudo-issues · #1918
+
+[Plan](turn-reversal-placebo-plan.md) · [Result](../theories/failed/turn-reversal-placebo.md) · [JSON](turn-reversal-placebo/result.json) · [Scorer](turn-reversal-placebo/score.py) · [Independent source check](turn-reversal-placebo/check.py) · [PR #1918](https://github.com/DenisSergeevitch/whales2human/pull/1918).
+
+Using the exact S19A CSV and seven S06 development tags already used by #103, the audit matched 77 of 322 real events to same-tag, same-date pseudo-windows on five dates. Real events had 7 reversals, below the frozen 10-outcome-per-class gate. Equal-date baseline Brier was 0.15175692 vs 0.15298603 with the cue (relative gain −0.81%); pseudo baseline vs cue Brier was 0.16618584 vs 0.16755020 (relative gain −0.82%), for a descriptive real-minus-pseudo contrast +0.00013525. Post-score checks found 72/77 real windows had a prior annotated coda in the preceding 10 s, compared with 0/77 pseudo windows by construction; surrounding call activity is therefore not controlled. Leave-one-date-out contrasts: +0.000169 without `sw119b`, +0.000440 without `sw061b`, +0.000075 without `sw078a`, +0.000128 without `sw090b`, −0.000136 without `sw085a`; `sw106a` had no pairs, leaving +0.000135. The verdict is inconclusive. No new encounters or source rows are included.
+
+```sh
+python3 -I experiments/turn-reversal-placebo/score.py "$D/retag.csv" "$D/S06"
+python3 -I experiments/turn-reversal-placebo/check.py "$D/retag.csv" "$D/S06"
+```
 
 ## Rapid impulses before contact
 
