@@ -21,7 +21,7 @@ A program finds trains of evenly spaced clicks in the daily detections of the Mo
 
 **Reading by the plan:** p is .05 or more, so "Not confirmed". The plan would also say "it did not repeat" if the whole range stayed above −0.07. It does not, so we do not say that.
 
-**Could we have missed it?** With 54 visits the plan expected to see a drop of 0.14 in 83% of tries and 0.10 in 52%. A small drop would often be missed. The plan warned that the first value was probably too large, because we switched to this reading after seeing it.
+**Could we have missed it?** With 54 visits the plan expected to see a drop of 0.14 in 83% of tries and 0.10 in 52%. These are the chances of p < .025 on the main line alone. Confirmation also needed both guards (noise, very steady trains) to pass, so its chance was no higher than that. A small drop would often be missed. The plan warned that the first value was probably too large, because we switched to this reading after seeing it.
 
 **One family with [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651),** .025 for each plan. That one asks another question of the same visits. Both were scored on the same evening, within minutes of each other. The limit was fixed before either score.
 
