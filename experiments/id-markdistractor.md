@@ -1,0 +1,33 @@
+# Removing a third name changes agreement decisions for 19 of 144 requests
+
+[Plan](id-markdistractor-plan.md) · [Single-name edits](id-markdistractor-edits.csv) · [Schedules and exclusions](id-markdistractor-summary.csv)
+
+Freeze #2221's original two finalists on each natural query solely for defining eligible historical exclusions. Then remove each earlier label outside that pair and replay both fitted models on the remaining data. The original 449 decisions reproduce. Of 403 eligible edits, 124 were included among #2221 mask decisions and 279 remove names absent on the query date. #2320 removed dates with fixed weights. Callerblind restricted both sides to isolated crops. Here every natural query remains in place.
+
+## Other names only
+
+Fifteen edits remove the actual name, which was already outside the original pair. All 15 still receive a wrong forced choice and abstain under .80. The main table excludes them. The 388 remaining edits cover 144 requests including 24 edits for 12 first-time 5130 queries. Each original decision is repeated once per eligible other name. These are sensitivity counts rather than performance on independent trials.
+
+| Decision | Changes | Affected queries | Equal-query change rate | Hits before → after | Errors before → after | Refusals before → after |
+|---|---:|---:|---:|---:|---:|---:|
+| Leader | 63 | 50 | 16.9% | 219 → 227 | 169 → 161 | 0 → 0 |
+| Direct | 15 | 13 | 4.5% | 262 → 263 | 126 → 125 | 0 → 0 |
+| .80 | 45 | 40 | 12.2% | 96 → 102 | 24 → 31 | 268 → 255 |
+| Agreement | 21 | 19 | 5.4% | 93 → 98 | 6 → 10 | 289 → 280 |
+
+Equal-query rates average over eligible edits for each query, then across queries. Agreement loses five hits and gains ten. Four changes on newcomers all involve 5130 on 1 February. One error disappears and three appear. For 5560 five abstentions become three hits and two errors. The two errors arise on 7 and 17 February after removing 5130. Agreement changes occur on five dates with 5, 7, 4, 4 and 1 events on February 1, 3, 7, 17 and 18. No single date or true label eliminates the sensitivity.
+
+## Component and model dependence
+
+All 403 removals also remove clips carrying other labels through the original PCM component purge. In 387, at least one finalist loses clips. Eighteen lose a whole finalist date, only one of which changes the gate. Neither finalist disappears entirely. No other enrolled query label loses its entire history. A clean stratum with zero collateral removal does not exist.
+
+Deleting only the nonfinalist's own clips while refitting and keeping co-recorded material is a diagnostic control. At fixed verifier weights this change would leave both finalists and the direct comparison untouched because surviving scores are independent per label. In the 388 other-name edits, this refit alone changes 50 leaders, nine direct decisions and 34 agreement choices relative to the original. Adding the shared-component purge changes 32 leaders, 15 direct decisions and 23 gate choices relative to that control. Changes overlap and can reverse. This control cannot serve as a clean missing-name test. It demonstrates sensitivity to refitting even with the two surviving histories held intact. The catalogue labels do not establish physical sources.
+
+## Replay
+
+Follow runoff 72e6cb5dc id-runoffmask.md for dependencies, and include its id-runoffmask-decisions.csv under D. The script checks natural and available masked outcomes before reporting.
+
+```
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_markdistractor.py D ../research-id-runoff/experiments
+git diff --exit-code -- 'experiments/id-markdistractor-*.csv'
+```
