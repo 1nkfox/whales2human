@@ -14,7 +14,7 @@ Four close sperm whales in the Gulf of California came back to the surface withi
 
 The last column separates the second from the third. A joint dive can be agreed at the surface. A meeting after dives begun at different times cannot.
 
-**Closest results.** [T-1434](../../theories/failed/end-together.md): 12 pairs of dives begun within a minute off Dominica, not shown. Its wider set, begun within five minutes, ended nearer than chance (3.8 against 6.7 min, p .029, one of ten side checks), and the page asks to "freeze it and test it on new pairs with pressure". This plan does that too. [T-1229](../../theories/current/companion-stop.md) and [T-1328](../../theories/current/silence-or-schedule.md): a hint that a whale which began 3 to 15 min later stops early, unclear. [T-1526](../../theories/failed/who-waits.md) asks about rests, not dives. Shared encounter: the whales of T-1540, T-1565, T-1566, T-1642, T-1656, T-1669 and the open #1931, #2040, #2394. No one of them relates the end of a dive to its start and the companion's.
+**Closest results.** [T-1434](../../theories/failed/end-together.md): 12 pairs of dives begun within a minute off Dominica, not shown. Its wider set, begun within five minutes, ended nearer than chance (3.8 against 6.7 min, p .029, one of ten side checks), and the page asks to "freeze it and test it on new pairs with pressure". This plan does that too. [T-1229](../../theories/current/companion-stop.md) and [T-1328](../../theories/current/silence-or-schedule.md): a hint that a whale which began 3 to 15 min later stops early, unclear. [T-1526](../../theories/failed/who-waits.md) asks about rests, not dives. Shared encounter: the whales of T-1540, T-1565, T-1566, T-1642, T-1656, T-1669 and the open #1931, #2040, #2394. As far as I found, none relates the gap between two ends to the gap between the two starts. The nearest is "rise faster" in #1931: with a companion ahead, a whale's way up was not shown to be quicker (p .11).
 
 ## Data
 
@@ -40,12 +40,17 @@ For each of the six pairs, each coming up of the whale with the lower number is 
 
 ## Counts, seen before the score
 
-March: comings up that count {'4400837': 76, '4405841': 77, '4405843': 22, '4405963': 55}, dive times in min {'4400837': '23 (19 to 26)', '4405841': '29 (22 to 33)', '4405843': '23 (16 to 26)', '4405963': '37 (32 to 41)'}
-  by chance 13.1 within 2 min of a companion's from dives begun within 5 min, 19.4 (sd 3.9) from dives begun further apart; pairs begun within 5 min: 102
+| Whale | Comings up that count | Dive time, median and middle half, min |
+| --- | ---: | ---: |
+| 4400837 | 76 | 23 (19 to 26) |
+| 4405841 | 77 | 29 (22 to 33) |
+| 4405843 | 22 | 23 (16 to 26) |
+| 4405963 | 55 | 37 (32 to 41) |
 
+By the chance above, 13.1 joint cases are expected from dives begun within 5 min and 19.4 (sd 3.9) from dives begun further apart.
 102 pairs of dives begun within five minutes, where T-1434 had 16.
 
-**Already known.** The total of 50 (19 in the first six hours of the window, 31 later) and its 29 by chance with sliding records. With starts kept, chance gives 32.5, so carrying over explains few of the extra cases, and **"carried over" alone has nearly lost before this test**. How the 50 divide by the gap between the starts has not been looked at, nor has any list of joint cases. I read the pages above, one by one.
+**Already known.** The total of 50 (19 in the first six hours of the window, 31 later) and its 29 by chance with sliding records. With starts kept, chance gives 32.5, so carrying over explains few of the extra cases, and **"carried over" alone has nearly lost before this test**. How the 50 divide by the gap between the starts has not been looked at, nor has any list of joint cases. I read T-1434, T-1565, T-1669 and T-1540, and the plans and summary table of #1931.
 
 ## Would the test notice? Made-up whales
 
