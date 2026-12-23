@@ -45680,3 +45680,18 @@ python3 -I experiments/descent-beat/recount.py clall.txt ListOfTagsUsed.txt
 
 Two files of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) are needed and stay outside this repository. Expect a forecast error of 182.0 → 189.6 m on set A and 112.1 → 120.7 m on set B.
 
+## T-2418 Lost and found
+
+[Result](../theories/current/lost-and-found.md) · [plan](lost-and-found/plan.md) · [program](lost-and-found/lost.py), [output](lost-and-found/output.txt), [made-up whales](lost-and-found/test.txt), [counts before the score](lost-and-found/counts.txt) · [after the score](lost-and-found/after.py), [output](lost-and-found/after.txt) · [second count](lost-and-found/recount.py), [output](lost-and-found/recount.txt) · [review](lost-and-found/check.py), [output](lost-and-found/check.txt) · [clock of the archive](lost-and-found/utc.py), [output](lost-and-found/utc.txt). Python 3.11 or newer, standard library only. `GPS.csv` and `ARGOS.csv` are the two data tables of Irvine et al. in [S2418G](../SOURCES.md#s2418g-satellite-tagged-whales-of-the-gulf-of-mexico), which also gives the SHA-256 of all three inputs. The first command downloads the third one from GBIF.
+
+```sh
+python3 -I experiments/lost-and-found/fetch.py swss.csv
+python3 -I experiments/lost-and-found/lost.py test 200
+python3 -I experiments/lost-and-found/lost.py score swss.csv GPS.csv ARGOS.csv
+python3 -I experiments/lost-and-found/after.py swss.csv GPS.csv ARGOS.csv
+python3 -I experiments/lost-and-found/recount.py swss.csv GPS.csv ARGOS.csv
+python3 -I experiments/lost-and-found/check.py swss.csv GPS.csv ARGOS.csv
+python3 -I experiments/lost-and-found/utc.py swss.csv GPS.csv ARGOS.csv
+```
+
+Expect `losses 117  meetings 38  joint days watched 719`, `expected by accident 27.3 (10.6 to 47.3)  ratio 1.39  p more 0.145` and `VERDICT UNDECIDED`. The made-up whales take about three minutes, the rest up to a minute each. Fixed seeds, no manual step. In `after.txt` the 61% of part 3 counts only one of the two planned lines, and the 0 by accident for 2002 rests on too few days. See the corrections on the result page.
