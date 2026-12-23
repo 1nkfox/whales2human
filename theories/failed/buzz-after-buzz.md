@@ -45,9 +45,9 @@ On sw19_255c **640 of 942 listed "buzzes" begin above 10 m**, at the surface. Th
 | All, as planned | 773 | +2.0 | +3.1 | .73 | .77 |
 | **Begin at 100 m or deeper** | **659** | **+2.0** | **+2.4** | **.58** | **.83** |
 
-12 September falls from 284 to 170 events, the other dates stay. The answer is the same, and one in ten would still be found in 92% of tries ([surface.py](../../experiments/buzz-after-buzz/surface.py)). His program gives the same numbers.
+12 September falls from 284 to 170 events, the other dates stay. The answer is the same, and one in ten would still be found in 92% of tries ([surface.py](../../experiments/buzz-after-buzz/surface.py)). The reviewer's own program gives the same numbers.
 
-**A rule the plan states too briefly.** "Usual clicks that both lists hold" means clicks in a run of four gaps that the other list repeats to 2 ms, less than 2.5 s away (`shared` in [next_click.py](../../experiments/next_click.py)). Matching single clicks gives 232 events, he reports. @YevgeniyMovsesov left the rule out and got 787 events and p .71 from the plan's text alone.
+**A rule the plan states too briefly.** "Usual clicks that both lists hold" means clicks in a run of four gaps that the other list repeats to 2 ms, less than 2.5 s away (`shared` in [next_click.py](../../experiments/next_click.py)). Matching single clicks gives 232 events, the same review reports. @YevgeniyMovsesov left the rule out and got 787 events and p .71 from the plan's text alone.
 
 ## What this does not say
 
