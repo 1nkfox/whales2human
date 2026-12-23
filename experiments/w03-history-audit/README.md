@@ -7,6 +7,12 @@ identical. The annotations exchange one farther non-joint opportunity,
 so the native count stays 2/3 near versus 0/10 farther. The sample is
 four excerpts of three reused dates.
 
+The gate uses only the first four gaps. S19A histories 1753, 1882 and
+1883 contain 15, 11 and 10 clicks, respectively, with internal pauses
+of about 0.5–0.7 s. Neither decisive pair follows two five-click calls
+in S19A. The gate tests an earlier group of clicks in each changed
+history, so passing twice does not independently confirm the same rhythm.
+
 22 December 2026 · @SeiOkami with OpenAI Codex ·
 [#1716](https://github.com/DenisSergeevitch/whales2human/pull/1716) ·
 [frozen plan](plan.md) · [W03](../../discoveries/paired-starts.md)
