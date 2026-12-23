@@ -1302,6 +1302,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1561 · Joining six annotated marks](id-stitch.md)
 
+[T-2298 · Pulse lag beat loudness on supplied groups but tied on the recovered subset](id-namebias.md)
+
 [T-1412 · Background sound and delay profiles](id-negative.md)
 
 [T-1183 · Within-day rhythm dispersion](juvenile-support.md)

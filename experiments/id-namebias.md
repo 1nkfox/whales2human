@@ -94,3 +94,13 @@ python -IB experiments/id_namebias.py INPUT "$a" "$q" "$c" | cmp - experiments/i
 python -IB experiments/id_namebias_check.py INPUT "$a" "$q"
 git diff --exit-code -- experiments/id-namebias-*.csv
 ```
+
+## If the center moves
+
+A [post hoc replay](id-namecenter.md) moved each query window to
+the strongest local filtered sample within 88 frames of its supplied
+annotation. Lag retained all 14 strict successes but one tie became
+a reversal. The level rule retained 13 correct orders. On the ten
+previously recovered quartets, the lag score fell to 75% with half
+credit per tie, versus 80% for level. This small, selected subset
+does not establish which rule would work better on new recordings.
