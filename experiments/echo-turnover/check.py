@@ -47,7 +47,7 @@ def events(path):
         absent = np.isscalar(echo.prey)
         marks = defaultdict(dict)
         total.update({'dives': 1, 'dives_without_traces': int(absent)})
-        tracks = [] if absent else [[tuple(map(float, k)) for k in v] for v in echo.prey]
+        tracks = [] if absent else [[tuple(map(float, k[:2])) for k in v] for v in echo.prey]
         for label, track in enumerate(tracks):
             for time, delay in track:
                 assert time in indices and label not in marks[time]
