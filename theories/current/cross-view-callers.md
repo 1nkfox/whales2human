@@ -20,7 +20,8 @@ always names the wrong whale (the two signatures swapped) also gives
 0 of 57. Only its arrival score changes, to 4 of 77. So only the arrival
 gate carries information. It rests on 38 codas in two bouts on
 **1 April 2015**, a spent date. There the timing gaps are under 1 ms in
-three of the four excerpts, and only 1 of the 73 concordant comparisons
+three of the four excerpts; the fourth, with 33 of the 77 comparisons,
+has +4.3 ms. Only 1 of the 73 concordant comparisons
 clears the motion allowance of [#81](two-tag-order.md). *(Replaced
 2026-12-23: "There the timing gaps are under 1 ms". The fourth excerpt
 has +4.3 ms.)* Even a clean pass could not have ruled out the
