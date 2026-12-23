@@ -54,7 +54,7 @@ The table above counts voices with four calls or more, so some of its episodes h
 
 A lead picked after the result is usually weaker than it looks. **Plan for 600 pairs or more**, about 70 episodes like these. A miss on 150 pairs would say little.
 
-**We found no open set that is large enough.** `sw103a` in [S19A](../../SOURCES.md#s19a-retagged-deployment) is one date outside S01, with 134 calls. The rest of S19A repeats the dates of S01. The [S04](../../SOURCES.md#s04-may-recordings) sheets of May 2018 mark only the tagged whale and all others together, so two voices cannot be told from three. We downloaded and scored neither.
+**We found no open set that is large enough.** `sw103a` in [S19A](../../SOURCES.md#s19a-retagged-deployment) is one date outside S01, with 134 calls. The rest of S19A repeats the dates of S01. The [S04](../../SOURCES.md#s04-may-recordings) sheets of May 2018 mark only the tagged whale and all others together, so two voices cannot be told from three. We downloaded and scored neither. The [birth encounter](../../SOURCES.md#s05-birth-encounter) of 8 July 2023 is outside S01 too, but its voice numbers [are not shown to follow one caller](../failed/third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test) from call to call, so we did not score it.
 
 ## Limits
 
