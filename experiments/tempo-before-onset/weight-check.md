@@ -22,3 +22,14 @@ kink, capped at 0.001 (use 0.001 if none). Report the same diagnostic
 on the prespecified P-before-O subset, including its loss contrast with
 and without the largest positive date gain against the midpoint.
 Do not use either subset or the bound as an independent test.
+
+## Order control for the bound, added after the fresh-cue check
+
+The slope is negative and even the best hindsight improvement for the
+fresh cue is 0.00033850. To distinguish this small gain from simply
+shrinking toward a nearby opening, compute the same in-sample maximum
+gain from P for the older and order-hidden cues, on exactly the same
+main and P-before-O rows. Independently verify all three minima using
+the weighted median of (y−p)/d with weight |d| divided by that day's
+row count, clamped to [0,1]. Zero directions contribute constant loss.
+No reclassification of the primary result or claim of generalization.

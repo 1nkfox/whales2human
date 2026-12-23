@@ -229,9 +229,44 @@ def summarize(label, results, verbose=False):
             print("retire")
 
 
+def weights(label, cases):
+    """Post hoc convex bound, keeping one observation per original decision."""
+    by_day = groups(cases, lambda r: r[0])
+
+    def slope(row):
+        _, y, p, d, _ = row
+        return d if p > y else -d if p < y else abs(d)
+
+    def objective(w):
+        return fmean(fmean(abs(p + w*d - y) for _, y, p, d, _ in rs)
+                     for rs in by_day.values())
+
+    slopes, gains = {}, {}
+    for day, rs in sorted(by_day.items()):
+        slopes[day] = fmean(map(slope, rs))
+        gains[day] = fmean(r[-1] for r in rs)
+        print("weight", label, day, len(rs), "slope gain", fmt([slopes[day], gains[day]]))
+    right = fmean(slopes.values())
+    omit = [fmean(v for k, v in slopes.items() if k != day) for day in slopes]
+    knots = [(y-p)/d for _, y, p, d, _ in cases if d and (y-p)/d > 0]
+    h = min(.001, min(knots, default=1.) / 2)
+    diff = (objective(h) - objective(0)) / h
+    assert abs(right - diff) < 1e-7
+    print("weight", label, "ties", sum(p == y for _, y, p, _, _ in cases),
+          "right omit_lo omit_hi h diff", fmt([right, min(omit), max(omit), h, diff]))
+    if right < 0:
+        best = min(objective(w) for w in [0, 1] + [v for v in knots if v < 1])
+        print("oracle reduction", fmt([objective(0)-best]))
+    if label == "before":
+        top = max(gains, key=gains.get)
+        print("gain without", top, fmt([fmean(g for k, g in gains.items() if k != top)]))
+
+
 def forecast(raw, tags, guard, label, details):
     selected = [c for c in raw if c.tag in tags]
     tally, scores, pre = Counter(), [], []
+    checks, first = [], []
+    index = {c.line: c for c in selected}
     for rec, calls in groups(selected, lambda c: c.rec).items():
         block = [Opening(c.line, c.role, c.t, c.gaps[0] if c.gaps else math.nan)
                  for c in sorted(calls, key=lambda c: c.t)]
@@ -251,8 +286,12 @@ def forecast(raw, tags, guard, label, details):
                     reason = "scored"
                     losses = tuple(abs(y - math.log(b.gap)) for y in guesses)
                     scores.append((rec[2:5], losses))
+                    p = guesses[0]
+                    d = math.log(index[lines[1]].gaps[0]) - p
+                    checks.append((rec[2:5], math.log(b.gap), p, d, losses[2] - losses[3]))
                     if earlier:
                         pre.append(scores[-1])
+                        first.append(checks[-1])
                     note += " " + fmt(losses)
                 else:
                     reason = "outcome_missing"
@@ -265,6 +304,8 @@ def forecast(raw, tags, guard, label, details):
     if label == "main":
         summarize("omit 090+091", [r for r in scores if r[0] not in ("090", "091")])
         summarize("P before O", pre)
+        weights("main", checks)
+        weights("before", first)
 
 
 if __name__ == "__main__":
