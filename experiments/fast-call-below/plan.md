@@ -1,6 +1,6 @@
 # Plan: after a fast start the caller is below the boat's hydrophone, in recordings nobody has read this way
 
-> **Result, added after scoring.** Failed. 6 of 11 fast trips went or stayed below and 4 of 8 slower ones, p .61. A second program from this text gives the same trips. See the [result page](../../theories/failed/fast-call-below.md). The text below is unchanged.
+> **Result, added after scoring.** Failed. 6 of 11 fast trips went or stayed below and 4 of 8 slower ones, p .61. A second program from this text gives the same trips. See the [result page](../../theories/failed/fast-call-below.md). The text below is unchanged. Where it says "below the hydrophone", the measure is a steep angle: an echo of 6 ms or more.
 
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Written and pushed before the echoes of any test recording were read. The programs were written by Claude Code (Opus 5.6), which also chose the question and the rules.
 
