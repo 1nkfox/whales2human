@@ -3268,3 +3268,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
+2026-12-23 · [#2112](https://github.com/DenisSergeevitch/whales2human/pull/2112) · No discovery changed. One sentence on the page of [T-1711](theories/current/next-approach.md) is corrected: requests to film teams are listed in [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062), not on the page. The test is unchanged and still has no result about whales.
+
