@@ -14043,6 +14043,17 @@ Omit `--transfer` for the seven development deployments alone. Expect **44 rever
 
 For a direct check on row 3228 use tick 100093 in sw14_106a. Average unit vectors from the five heading samples immediately before ticks 100053, 100073, 100093 and 100133. The three successive angular changes should be −1.41°, −2.28° and +25.73°. Also compare ticks 100083 and 100093 to see why the last second matters.
 
+### T-103 real versus state-matched pseudo-issues · #1918
+
+[Plan](turn-reversal-placebo-plan.md) · [Result](../theories/failed/turn-reversal-placebo.md) · [JSON](turn-reversal-placebo/result.json) · [Scorer](turn-reversal-placebo/score.py) · [Independent source check](turn-reversal-placebo/check.py) · [PR #1918](https://github.com/DenisSergeevitch/whales2human/pull/1918).
+
+Using the exact S19A CSV and seven S06 development tags already used by #103, the audit matched 77 of 322 real events to same-tag, same-date pseudo-windows on five dates. Real events had 7 reversals, below the frozen 10-outcome-per-class gate. Equal-date baseline Brier was 0.15175692 vs 0.15298603 with the cue (relative gain −0.81%); pseudo baseline vs cue Brier was 0.16618584 vs 0.16755020 (relative gain −0.82%), for a descriptive real-minus-pseudo contrast +0.00013525. Post-score checks found 72/77 real windows had a prior annotated coda in the preceding 10 s, compared with 0/77 pseudo windows by construction; surrounding call activity is therefore not controlled. Leave-one-date-out contrasts: +0.000169 without `sw119b`, +0.000440 without `sw061b`, +0.000075 without `sw078a`, +0.000128 without `sw090b`, −0.000136 without `sw085a`; `sw106a` had no pairs, leaving +0.000135. The verdict is inconclusive. No new encounters or source rows are included.
+
+```sh
+python3 -I experiments/turn-reversal-placebo/score.py "$D/retag.csv" "$D/S06"
+python3 -I experiments/turn-reversal-placebo/check.py "$D/retag.csv" "$D/S06"
+```
+
 ## Rapid impulses before contact
 
 [GUDBK tests and reproduction](../theories/failed/gudbk.md) compare first contact with two earlier windows. See the [plan](gudbk-plan.md), [audit replay](gudbk.py) and [remote waveform screen](gudbk_audio.py).
