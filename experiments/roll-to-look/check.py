@@ -1,7 +1,8 @@
 """Second program, no shared code: pitch, roll and heading of the files, steps of 5 s, no smoothing but the mean of a second. Usage: check.py S06_DIR S06_NEW_DIR
 
 The nose turns by dq up and dh cos(q) to the right between two moments 5 s apart. With the roll r (plus: right side up) the part toward the back is
-dq cos(r) + dh cos(q) sin(r) and the part toward the right flank dh cos(q) cos(r) - dq sin(r), by the convention of the DTAG tools.
+dq cos(r) - dh cos(q) sin(r) and the part toward the right flank dh cos(q) cos(r) + dq sin(r): with the right side up the back points to the left.
+The frozen version had both signs of sin(r) the wrong way round. That is corrected after the score.
 """
 import os
 import sys
@@ -32,7 +33,7 @@ for d in sys.argv[1:3]:
         k = ok[:-5] & ok[5:] & (np.abs(q[:-5]) < 1) & (np.abs(q[5:]) < 1) & (np.abs(dr) < np.radians(10))
         if k.sum() < 1200:
             continue
-        back, flank = dq * np.cos(rm) + dh * np.sin(rm), dh * np.cos(rm) - dq * np.sin(rm)
+        back, flank = dq * np.cos(rm) - dh * np.sin(rm), dh * np.cos(rm) + dq * np.sin(rm)
         side, up = k & (np.abs(np.sin(rm)) > np.sin(np.pi / 3)), k & (np.cos(rm) > np.cos(np.pi / 6))
         if min(side.sum(), up.sum()) < 100:
             continue
