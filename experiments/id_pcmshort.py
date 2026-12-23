@@ -44,7 +44,7 @@ def codes(x):
     return k&0xffffff
 
 
-def find():
+def find(pcm):
     keys=defaultdict(list)
     index=np.zeros(1<<24,dtype=bool)
     shifts=set()
@@ -94,7 +94,7 @@ def third(x,i,j):
 
 
 runs=[]
-for rev,i,j,delta in find():
+for rev,i,j,delta in find(pcm):
     a,b=max(0,-delta),max(0,delta)
     x,y=pcm[i],pcm[j][::-1] if rev else pcm[j]
     n=min(len(x)-a,len(y)-b)
@@ -136,3 +136,21 @@ for key,rows,fields in [('all',runs,list(runs[0])),('short',short,list(runs[0])+
         writer=csv.DictWriter(f, fieldnames=fields,lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
+
+# Post hoc short-copy controls. Retain the same finder in all runs.
+rng=np.random.default_rng(6604)
+count=0
+for n in (64,128,441,1101):
+    for kind in ('dense','single_start','single_end','flat'):
+        z=np.zeros(n,dtype='<i2')
+        if kind=='dense':
+            z=rng.integers(-30000,30000,n,dtype='<i2')
+        elif kind!='flat':
+            z[0 if kind=='single_start' else -1]=25000
+        for pad in range(32):
+            a=np.r_[np.full(pad,11,dtype='<i2'),z,np.full(31,19,dtype='<i2')]
+            b=np.r_[np.full(17,12,dtype='<i2'),z,np.full(15,20,dtype='<i2')]
+            detected=(0,1,2,17-pad) in find({1:a,2:b})
+            assert detected==(kind!='flat')
+            count+=1
+print('short synthetic finder tests',count)
