@@ -2971,6 +2971,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
 
+2026-12-22 · @SeiOkami · [#1722](https://github.com/DenisSergeevitch/whales2human/pull/1722) · No discovery changed. [Distant openings](experiments/far-groups-opening.md) found no stable resemblance excess across legs of one spent encounter.
+
 *Reviewed 2026-12-22 in [#1650](https://github.com/DenisSergeevitch/whales2human/pull/1650). No discovery changed. Five-click and six-click codas of one Pacific encounter [share a rhythm beyond their clan](theories/current/count-rhythm.md) (+.62 over 62 encounters). This does not show that click count and rhythm depend on each other. A link beyond place is not shown, nor one among codas with nearly even earlier gaps. The rows were reused and name no whales, so this stays an exploratory result about how codas are built.*
 *Reviewed 2026-12-22 for [#1663](https://github.com/DenisSergeevitch/whales2human/pull/1663). No discovery changed and the progress bar is unchanged. [Days between dates](theories/current/encounter-gap.md): the later Dominica dates behind W01 and W02 hold units that the development dates already had, except 12 April 2016. They remain later recordings, not new whales.*
 
