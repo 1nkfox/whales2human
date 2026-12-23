@@ -184,3 +184,13 @@ bracketing both descents on A with the 30 s padding defined above.
 This sacrifices power to test repeated-block dependence. A reversal
 or collapse weakens even the general listing contrast. No variant
 can pass the five-date criterion or establish an acoustic absence.
+
+08:38 UTC, before running the extra checks. [#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)
+flags startup spikes and a 078b glitch. In a separate pass mask
+the first two seconds of all tags and seconds [3524,3528) of
+078b when computing the >20 m limits. Exclude the affected samples
+and 64 subsequent samples from motion states, on both A and B.
+For the whole-tag deletion check, omit any links to removed tags,
+and omit A if it has no surviving B. Use the original clock links
+except for the separate refit check. A clock refit removes annotations
+on A only. Calculate last D on the grouped second grid with history.
