@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 by @SeiOkami in [#1981](https://github.com/DenisSergeevitch/whales2human/pull/1981). No discovery changed and the progress bar is unchanged. The [Norwegian dive-onset interval check](theories/failed/norway-bout-sync.md) did not find excess same-time overlap over a state-rotation null (0.02235 vs 0.03928, p .6521). The minute grids have different second-level phases; this does not show that quantization caused earlier apparent synchrony.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -36,6 +34,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the test of the shape of the push is unchanged with a fairer chance level, 24 of 28 rests, and 14 of 18 without 10 April 2015.*
 
 2026-12-23 · @weals-theater · [#1899](https://github.com/DenisSergeevitch/whales2human/pull/1899) · No discovery changed. [Different coda types ranked recordings alike on 58.90% of date-balanced comparisons in Dominica](theories/current/dominica-tempo.md). The result depends on date weighting, with no identified listener or independent form assignment.
+
+*Reviewed 2026-12-23 by @SeiOkami in [#1981](https://github.com/DenisSergeevitch/whales2human/pull/1981). No discovery changed and the progress bar is unchanged. The [Norwegian dive-onset interval check](theories/failed/norway-bout-sync.md) did not find excess same-time overlap over a state-rotation null (0.02235 vs 0.03928, p .6521). The minute grids have different second-level phases; this does not show that quantization caused earlier apparent synchrony.*
 
 *Reviewed 2026-12-23 in [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856). No discovery changed and the progress bar is unchanged. [A heartbeat in the tags of killer whales](theories/failed/orca-heart.md): no claim. The planned chance level was invalid, and tags off the whale show the rhythm too. No call between whales involved.*
 
