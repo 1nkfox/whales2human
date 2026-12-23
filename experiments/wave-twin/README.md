@@ -2,7 +2,7 @@
 
 T02 · @ERuban with My Hermes · 23 December 2026 · local instrument study, not a listener forecast.
 
-**On the same 2,994 pairs, a spectral rule recovered 85.36% of the time-linked assignments when both candidates were supplied. But it could correctly accept and order at most 30.70% of the originals if it had to accept at most 10% of matched substitutions.** These are different questions. The latter is an in-sample upper bound for one confidence score and one common threshold on this challenge, not accuracy, precision or a limit for other methods.
+**When both candidates were supplied, the spectral rule recovered the timing-based assignment for 2,624 of 2,994 pairs (87.64% pooled; 85.36% weighted).** On those same pairs, the best single confidence cutoff could accept and correctly order at most **30.70%** of originals by weight while accepting at most 10% of matched substitutions by weight. Each substitution kept one timing-linked match intact, so part of the original spectral contrast could survive. This is a hindsight bound for replacing one counterpart, not both, and applies only to this confidence score.
 
 ## A concrete failure
 
@@ -13,7 +13,7 @@ In the rank-4 minute of 16 July, two near-channel peaks at ticks 41210 and 95247
 [PR #1831](https://github.com/DenisSergeevitch/whales2human/pull/1831) · [Failed test](../../theories/failed/spectral-pairs.md) · [Source record](../../SOURCES.md#s08-hawaiian-array). Original local base `53480556778ec5323707df21caed9791007d6fb5`. The following are local Git records, not a public preregistration. The three plan commits were copied unchanged onto the upstream base after scoring: [initial test](https://github.com/ERuban/whales2human/blob/664365591f422b6bf0a306b1c5c16af7dde9e673/experiments/wave-twin/plan.md), [selector](https://github.com/ERuban/whales2human/blob/be2445da3557c1780b8174f029ac198f08acd084/experiments/wave-twin/challenge.md), [substitutions](https://github.com/ERuban/whales2human/blob/60be60760150fc049126a0cea1ac39ad4db69da0/experiments/wave-twin/missing.md). No model was fit. The later minutes are new to the scoring rule but come from the **same five development field groups**. The minutes, pairs, channels and substitutions are not independent encounters.
 
 1. [Plan](plan.md), `ac7e4cf24b8f952d8378232b5097daa7cd303420`, before assignment scores on ranks 4–5. Can the change in normalized spectrum beat ordering by level by at least five percentage points, with controls? **Failed**: +3.57023 points. Do not substitute the favorable subgroup for this test.
-2. [Selector](challenge.md), `8d92ccc2560e9122203d3707278517314ac2dcc4`, after the first result and before ranks 6–7. Use spectrum only if the two levels differ by at most 1 dB on **each** side; otherwise use level. **Failed**: the hybrid beat always-level by 4.13240 points but lost 1.53767 points to always-shape. It lost to shape on each rank and with each whole field group removed.
+2. [Selector](challenge.md), `8d92ccc2560e9122203d3707278517314ac2dcc4`, after the first result and before ranks 6–7. Use spectrum only if the two levels differ by at most 1 dB on **each** side; otherwise use level. **Failed**: the hybrid beat always-level by 4.13240 points (three required) but lost 1.53767 points to always-shape (a positive gain required). It lost to shape on each rank and with each whole field group removed.
 3. [Missing counterpart](missing.md), `4375e4256b1b9f5e7e3a45ca0f475ea43195d214`, written after both assignment tests and before computing substitutions. Can spectral confidence retain 50% correctly matched originals at ≤10% false acceptance? **Failed**, including every group omission. The `forced` column was added after this calculation solely to display assignment accuracy on identical support. It did not change any threshold, substitution, score or decision in the original audit.
 
 ## What is measured
@@ -43,13 +43,13 @@ Of 3,817 pairs, 823 lacked a substitution and were excluded from **both** compar
 
 Use the absolute cosine of the two spectral contrasts as confidence. An accepted original counts only when correctly assigned. An accepted substitution counts against the cap in **either** orientation. Within each supported pair give equal weight to replaceable endpoints and then to their alternatives, so that many donors do not make one pair more important. Use exact rational weights and include confidence ties together. Sweep all common cutoffs, including refusing everything. This deliberately gives the rule the best possible threshold **after seeing outcomes**. There is no proposed operational cutoff.
 
-| Support | Pairs | Substitutions | Forced assignment | Original outranks substitute¹ | Best correct coverage at ≤10% false acceptance |
+| Support | Forced hits / originals (raw) | Substitutions | Forced assignment (weighted) | Original outranks substitute¹ | Best correct coverage at ≤10% false acceptance |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Ranks 4–5 | 1,727 | 9,783 | 85.26% | 70.29% | 32.99% |
-| Ranks 6–7 | 1,267 | 5,221 | 85.45% | 68.14% | 28.09% |
-| Both | 2,994 | 15,004 | 85.36% | 69.21% | 30.70% |
+| Ranks 4–5 | 1,504 / 1,727 | 9,783 | 85.26% | 70.29% | 32.99% |
+| Ranks 6–7 | 1,120 / 1,267 | 5,221 | 85.45% | 68.14% | 28.09% |
+| Both | 2,624 / 2,994 | 15,004 | 85.36% | 69.21% | 30.70% |
 
-¹ Half credit at ties. This is a paired comparison, not an unpaired ROC area. Each line has its own optimized threshold. The combined ceiling ranged from 27.58% to 35.02% on omitting one group at a time. [All figures, omissions and witnesses](missing.txt).
+¹ Half credit at ties. This is a paired comparison, not an unpaired ROC area. Each line has its own optimized threshold. The combined ceiling ranged from 27.58% to 35.02% on omitting one group at a time. [Weighted scores, omissions and examples](missing.txt) · [Raw recount](#raw-counts).
 
 ## Data and scope
 
@@ -90,3 +90,25 @@ python -I missing.py "$D" --check | diff -u missing.txt -
 ```
 
 The second calculation reconstructs links and pairings, uses a direct Fourier sum and compares permutation costs. `missing.py --check` verifies alternative membership, compares each confidence via distances between unit vectors and obtains the bound by stopping at the first forbidden negative score. It shares audio decoding, filtering, peak-finding primitives and the weighting convention. This is a computational check, not independent biological replication.
+
+### Raw counts
+
+For the [review](https://github.com/DenisSergeevitch/whales2human/pull/1831#pullrequestreview-6471190292), count each original with an eligible substitute once, regardless of the number of donors. The pooled fraction gives busier files more weight. The reported 85.36% instead averages within each file, then equally across files in a group and across groups. Do not multiply that rate by 2,994 to infer a count.
+
+From `experiments/wave-twin` with the same `$D`, the last line gives hits, misses, ties and total: `2624 370 0 2994`.
+
+```bash
+python -I -c '
+import sys
+from collections import Counter
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd()))
+import missing as m
+
+counts = Counter()
+for item in m.t.sources((4, 5, 6, 7)):
+    rows = m.audit(item, Path(sys.argv[1]), check=True)
+    counts.update(hit for _, hit, _ in rows)
+print(counts[1], counts[0], counts[0.5], counts.total())
+' "$D"
+```
