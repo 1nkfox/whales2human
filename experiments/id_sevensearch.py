@@ -58,13 +58,17 @@ def pcm(crops,lo,hi):
     return audio
 
 
-def find(audio):
+def candidates(audio):
     z = abs(sosfiltfilt(sos,audio.astype(float)))
     peaks = find_peaks(z)[0]
     legal = peaks[(peaks>=882)&(peaks<len(z)-882)]
+    return legal[np.argsort(-z[legal],kind='stable')]
+
+
+def find(audio,spacing):
     picked = []
-    for p in legal[np.argsort(-z[legal],kind='stable')]:
-        if all(abs(p-q)>441 for q in picked):
+    for p in candidates(audio):
+        if all(abs(p-q)>spacing for q in picked):
             picked.append(p)
             if len(picked)==7:
                 break
@@ -95,7 +99,7 @@ def classify(audio,positions,labels,order,complete):
     return signals
 
 
-def collect():
+def collect(spacing=441):
     read = base['read']
     anchors = read(Path(sys.argv[3]),'5d5260d9849c10fb7fd247e520aace1c392cdefeb2f82a7e7b26da4d55105d69')
     crops = defaultdict(dict)
@@ -114,7 +118,7 @@ def collect():
         lo = t[0]//2205*2205-1102-882
         hi = -((-t[-1])//2205)*2205+1102+882
         audio = pcm(crops[comp],lo,hi)
-        p = find(audio)+lo
+        p = find(audio,spacing)+lo
         diff = abs(p[:,None]-t)
         hits = diff<=88
         assert np.all(hits.sum(0)<=1) and np.all(hits.sum(1)<=1)
@@ -169,16 +173,17 @@ def report(rows,title):
 base = replay()
 samples = runpy.run_path(str(upstream/'id_riskmono_support.py'))['samples']
 models = base['models']()
-data = list(collect())
-assert len(data)==67
-with (here/'id-sevensearch-decisions.csv').open('w') as f:
-    out = csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n')
-    out.writeheader()
-    out.writerows(data)
-print('Each method shows issued exact singleton_calls precision')
-report(data,'all')
-report([r for r in data if r['common']],'common')
-report([r for r in data if r['rows']==2],'doubles')
-for day in sorted({r['day'] for r in data}):
-    report([r for r in data if r['day']==day],'day '+day)
-    report([r for r in data if r['day']!=day],'omit '+day)
+if __name__=='__main__':
+    data = list(collect())
+    assert len(data)==67
+    with (here/'id-sevensearch-decisions.csv').open('w') as f:
+        out = csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n')
+        out.writeheader()
+        out.writerows(data)
+    print('Each method shows issued exact singleton_calls precision')
+    report(data,'all')
+    report([r for r in data if r['common']],'common')
+    report([r for r in data if r['rows']==2],'doubles')
+    for day in sorted({r['day'] for r in data}):
+        report([r for r in data if r['day']==day],'day '+day)
+        report([r for r in data if r['day']!=day],'omit '+day)
