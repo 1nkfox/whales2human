@@ -194,6 +194,7 @@ def rotations(gain, fired):
 
 def check(streams, fit):
     costs = []
+    distances = []
     within, first, long = [], [], []
     for v in streams:
         x, y, blocks = v[:, :7], v[:, 7], v[:, 8]
@@ -206,6 +207,7 @@ def check(streams, fit):
             estimate = x[:, 2]+delta
             errors.extend([abs(goal-estimate), abs(goal-(estimate-updates))])
         gain = errors[0]-errors[1]
+        distances.extend(((x[:, 4]-y)*x[:, 6])[fired])
         costs.extend(np.array(errors).T[fired])
         long.extend(gain[v[:, 10].astype(bool)])
         print("forecasts, rotated gain", fired.sum(), rotations(gain, fired))
@@ -219,6 +221,9 @@ def check(streams, fit):
     print("context, hold, repeat (each without / with update)", np.mean(costs, 0))
     print("within-block n/actual/decoy", len(within), np.mean(within, 0))
     print("first n/gain", len(first), mean(first), "8-gap n/gain", len(long), mean(long) if long else None)
+    best = max(0, median(distances))
+    saved = mean(abs(d)-abs(d-best) for d in distances)
+    print("repeat forecast, hindsight best distance / maximum saving", best, saved)
 
 
 def main(folder):

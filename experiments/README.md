@@ -44534,3 +44534,27 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## T-2082 · Clicks before a buzz
+
+[Result](../theories/failed/before-buzz.md) · [Plan](before-buzz/plan.md) · [Post hoc checks](before-buzz/check-plan.md) · @Waland2 · [#2082](https://github.com/DenisSergeevitch/whales2human/pull/2082)
+
+Put two original files directly in one folder outside the checkout, called
+`DATA` below. Obtain `clall.txt` from Related Files in [Marques's supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+and `Supplementary_data.Rdata` from [Wensveen et al.](../SOURCES.md#s160w-norway-2019-paired-tags).
+Both programs check the [SHA-256 digests](pressure-time.sha256). No manual selection or R execution.
+Tested on Python 3.12.16 with NumPy 2.2.6, pandas 2.2.3 and rdata 0.11.2.
+The parser warns about POSIXct and POSIXt and returns the underlying numeric UTC seconds.
+
+```sh
+python -I experiments/before-buzz/audit.py DATA --details
+python -I experiments/before-buzz/check.py DATA
+```
+
+Expect 187 included buzzes and 83 with earlier matches (−5.813054 m against
+the original rotations). The forecast is a separate selection. Context and
+away mean absolute errors are 24.676581 and 23.799650 m on 10 forecasts,
+54.368586 and 53.963476 m on 68. The nominal results come first, then b
+clock shifts of −1 and +1 s. In the detail table, ordinal counts eligible
+opportunities by sender from one, error is signed toward the target and
+negative gain marks a miss. Omit `--details` for summaries. The second
+program rebuilds the nominal cases and checks the simple movement forecasts.

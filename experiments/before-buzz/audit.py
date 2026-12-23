@@ -1,6 +1,6 @@
 """T-2082. Rebuild the T-2061 subset, then test a history-only forecast.
 
-Only hashes and derived summaries go to stdout. See plan.md for definitions.
+Only derived summaries go to stdout. See plan.md for definitions.
 """
 import argparse
 import hashlib
@@ -307,11 +307,13 @@ def issues(a, b, matched, shift):
     yp = response(b, pre, xp)
     yp[~prev] = np.nan
     hunts = b.blocks.searchsorted(g[use], "right")
-    return (x[keep], y[keep]), (a.name, x[use], y[use], fired[use], hunts, xp, yp)
+    # Match decisions across clocks by the original burst's final row, never by g.
+    keys = a.t.searchsorted(a.ends[i[fired & keep]])
+    return (x[keep], y[keep]), (a.name, x[use], y[use], fired[use], hunts, xp, yp, keys)
 
 
 def compare(test, beta):
-    sender, x, y, fired, hunts, xp, yp = test
+    sender, x, y, fired, hunts, xp, yp, keys = test
     # Signed residual is positive toward A. A withdrawal moves the prediction by -5.
     error = x[:, -1] * (y - x @ beta)
     cost = np.abs(error)
@@ -321,11 +323,12 @@ def compare(test, beta):
     # Each 1 visits every *other* tick exactly once over all nonzero rotations.
     decoy = (gain.sum() - gain[fired]) / (len(gain)-1) if len(gain) > 1 else np.nan
     return pd.DataFrame(dict(
-        sender=sender, hunt=np.char.add(sender[:3]+("b-" if sender.endswith("a") else "a-"),
+        sender=sender, key=keys, hunt=np.char.add(sender[:3]+("b-" if sender.endswith("a") else "a-"),
                                       hunts[fired].astype(str)),
         ordinal=np.flatnonzero(fired)+1, error=error[fired], base=cost[fired],
         away=abs(error[fired]+5), toward=abs(error[fired]-5), gain=gain[fired],
-        earlier=(abs(back)-abs(back+5))[fired], decoy=decoy))
+        earlier=(abs(back)-abs(back+5))[fired], decoy=decoy,
+        repeat_sign=(x[:, -1]*(y-x[:, 4]) >= 0)[fired]))
 
 
 def forecast(tags, shift, details):
@@ -345,7 +348,7 @@ def forecast(tags, shift, details):
     # A different expression for absolute error improvement, capped at +/-5.
     np.testing.assert_allclose(rows.gain, np.clip(-2*rows.error-5, -5, 5), atol=1e-10)
     if details:
-        print(rows.to_string(index=False))
+        print(rows.drop(columns=["key", "repeat_sign"]).to_string(index=False))
     rows["win"] = rows.gain > 0
     rows["miss"] = rows.gain < 0
     for field in (["pair", "sender", "hunt"] if details else ["pair", "sender"]):
@@ -357,6 +360,9 @@ def forecast(tags, shift, details):
     for key, group in [("all", rows), *rows.groupby("pair")]:
         print("gain/hunts/deletion range", key, group.gain.mean(), *deletions(group, "gain"))
     print("joint MAE", rows[["base", "away", "toward"]].mean().to_dict())
+    if shift == 0:
+        print("repeat residual toward or zero", rows.groupby("pair").repeat_sign.sum())
+    return rows.set_index(["sender", "key"], verify_integrity=True)[["ordinal", "gain"]]
 
 
 def main():
@@ -376,7 +382,16 @@ def main():
                       len(tag.t), len(tag.ordinary), len(tag.ends), len(tag.begin),
                       round(tag.t[-1]-tag.t[0]))
             audit(pairs)
-        forecast(pairs, shift, args.details)
+        outcomes = forecast(pairs, shift, args.details)
+        if not shift:
+            nominal = outcomes
+        else:
+            same = nominal.join(outcomes, how="inner", rsuffix="_stress")
+            changed = same[same.gain * same.gain_stress < 0]
+            print("common / lost / new / reversed wins", len(same), len(nominal)-len(same),
+                  len(outcomes)-len(same), len(changed))
+            if args.details:
+                print(changed.reset_index().drop(columns="key").to_string(index=False))
 
 
 if __name__ == "__main__":
