@@ -155,6 +155,36 @@ python3 -I experiments/bearing-loss/run.py
 python3 -I experiments/bearing-loss/check.py
 ```
 
+## Tilt or travel
+
+[T-1955](../theories/failed/tilt-or-travel.md) · [Plan](tilt-or-travel/plan.md)
+· [Support audit](tilt-or-travel/audit-plan.md). From the repository root,
+use Bash and a Python 3.14 virtual environment. Keep the original
+[S01](../SOURCES.md#s01-dominica-dialogues) and 12 native
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files outside the checkout.
+Both scripts verify the [early](inputs.sha256) and [later](recipient-pace.sha256)
+SHA-256 pins. Download URLs come from [the file list](frame-qc/files.tsv).
+
+```bash
+set -eo pipefail
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S06"
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+tr -d '\r' < experiments/frame-qc/files.tsv | grep -E '^sw(14_(106a|114b|119a)|15_(061b|078a|085a|090a|091a|097a|100b)|16_(115b|134a))prh' |
+while IFS=$'\t' read -r name sha bytes first last url; do
+  curl -fLsS --retry 2 "${url/data.mendeley.com/elsevier.digitalcommonsdata.com}" -o "$D/S06/$name"
+done
+python3 -I experiments/tilt-or-travel/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+python3 -I experiments/tilt-or-travel/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+```
+
+Expect 92 training cases and five later cases, all five nose down.
+Mean squared error rises from .283874 to .302311 m². Both scripts print
+S01 line numbers (header 1), outcome and predictions. The first also prints
+input extents, exclusions, controls and 17 nose-up conflicts missing click
+three at issue. No manual matching.
+
 ## Opening mismatch and count change
 
 [T-1741](../theories/current/count-surprise.md) · [Plan](count-surprise/plan.md)

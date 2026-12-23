@@ -43,7 +43,7 @@ def verify(file, key):
             raise ValueError(f"Unexpected digest for {key}")
 
 
-def inputs(table, sensors):
+def annotations(table):
     verify(table, "S01/sperm-whale-dialogues.csv")
     tags = defaultdict(list)
     with table.open(newline="", encoding="utf-8-sig") as f:
@@ -52,6 +52,10 @@ def inputs(table, sensors):
             t = tuple(accumulate(round(float(row[k])*S) for k in cols))
             assert all(a < b for a, b in zip(t, t[1:]))
             tags[row["REC"][2:6]].append((t, i, row["REC"], int(row["Whale"])))
+    return tags
+
+
+def inputs(tags, sensors):
     for day, bound in DAYS.items():
         step = 800_000 if day.endswith("134a") else S//10
         name = f"sw{day}prh{13 if step == 800_000 else 10}.mat"
@@ -238,8 +242,68 @@ def evaluate(name, rows, primary=False):
     return test
 
 
+def audit(tags, views, events):
+    """Retrospective checks only. Full-train matches use later clicks."""
+    for group in (TRAIN, TEST):
+        print("support", Counter((e.n, int(np.sign(e.q))) for e in events if e.day in group))
+    adjusted = []
+    for day, rows, signals, stop, step in views:
+        if day in TEST:
+            counts = Counter()
+            marks, owners = zip(*sorted((x, i) for t, i, _, _ in rows for x in t))
+            for t, i, rec, role in rows:
+                if role <= 1:
+                    continue
+                onset = t[0]
+                bins = []
+                for end in (onset, onset-2*S):
+                    if end < S//2 or end > stop:
+                        break
+                    a, b = ((x+step-1)//step for x in (end-S//2, end))
+                    bins.append(np.median(signals[a:b], axis=0))
+                if len(bins) != 2 or not np.isfinite(bins).all():
+                    counts["missing"] += 1
+                    continue
+                d, p = bins[0]
+                if (d-bins[1][0])*p <= 0:
+                    counts["other"] += 1
+                elif p < 0:
+                    counts["down"] += 1
+                else:
+                    counts["up"] += 1
+                    print("up", day, i, rec, prefix(t, i, marks, owners),
+                          len(t), (t[2]-onset)/S if len(t) >= 3 else None)
+            print("all starts", day, dict(counts))
+
+        siblings = [r for key, group in tags.items()
+                    if key[:3] == day[3:6] and key != day[3:] for r in group]
+
+        def matches(t):
+            return [(line, k) for u, line, _, k in siblings
+                    if 1 < len(t) == len(u) and max(abs(np.diff(t)-np.diff(u))) <= S//500]
+
+        disputed = {i for t, i, _, k in rows if k == 1 and any(v == 1 for _, v in matches(t))}
+        for e in events:
+            if e.day != day:
+                continue
+            if day in TEST:
+                t = next(t for t, i, _, _ in rows if i == e.line)
+                print("audit", e.line, "siblings", len(siblings), "matches", matches(t),
+                      "pitch deg, m/2s, m/0.8s",
+                      *np.round([np.degrees(e.base[4]), e.base[2], e.base[7]], 5))
+            drop = [i for t, i, rec, _ in rows if i in disputed and rec == e.rec
+                    and e.start-10*S <= t[0] < e.start]
+            if drop:
+                print("prior disputed", e.line, drop)
+            base = list(e.base)
+            base[9] -= len(drop)
+            adjusted.append(e._replace(base=tuple(base)))
+    evaluate("exclude disputed history", adjusted)
+
+
 def main(table, folder):
-    views = list(inputs(table, folder))
+    tags = annotations(table)
+    views = list(inputs(tags, folder))
     print("MSE order: zero, previous, base, interaction")
     primary = []
     for view in views:
@@ -266,6 +330,7 @@ def main(table, folder):
             spaced.append(e)
             last[e.day] = e.start
     evaluate("spaced", spaced)
+    audit(tags, views, primary)
 
 
 if __name__ == "__main__":

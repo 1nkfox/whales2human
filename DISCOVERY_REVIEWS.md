@@ -3227,3 +3227,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
+
+*Reviewed 2026-12-23 in [#1955](https://github.com/DenisSergeevitch/whales2human/pull/1955) by @sotnik000. No discovery changed. The [tilt and travel forecast](theories/failed/tilt-or-travel.md) lost to motion and gap order on five decisions, with no eligible nose-up cases. This cannot establish a listener response.*
