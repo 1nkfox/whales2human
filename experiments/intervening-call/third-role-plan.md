@@ -45,3 +45,6 @@ Review found the first completed replay computed cross-tag disputed wearer marks
 ### 2026-12-23 · Independent checker correction
 
 The independent checker reconstructed all four summaries, wrote its private intermediate, then errored while converting three-field changed-triple tuples to a mapping. Corrected the independent locator-map construction and added direct all-tag/roster disputed-row counts. No check result was accepted; rerun before handoff.
+### 2026-12-23 · Independent ending-class formula correction
+
+The first independent recount disagreed with the primary. Inspection found its ending ratio incorrectly divided by the sum of all ICI gaps instead of the sum of preceding gaps; the primary followed the frozen plan. The independent output is rejected. Corrected the checker to use `last_gap * number_of_preceding_gaps / sum(preceding_gaps)` and will rerun it. Primary results are unchanged.

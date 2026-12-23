@@ -21,7 +21,7 @@ def sha(p):
 
 def classify(g):
  if len(g)<2 or len(g)>40 or not all(x.is_finite() and x>0 for x in g): return None
- q=(g[-1]*(len(g)-1)/sum(g)).quantize(Decimal('0.000000001'),rounding=ROUND_HALF_EVEN)
+ q=(g[-1]*(len(g)-1)/sum(g[:-1])).quantize(Decimal('0.000000001'),rounding=ROUND_HALF_EVEN)
  return 0 if q<Decimal('.8') else (2 if q>Decimal('1.25') else 1)
 
 def load(p,q):
