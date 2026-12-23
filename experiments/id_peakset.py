@@ -143,17 +143,18 @@ def report(label,data):
               len(doubles),sum(r['matches']==7 for r in doubles),*rates,*counts)
 
 
-data,coverage = cases()
-for name,rows in [('decisions',data),('coverage',coverage)]:
-    with (here/f'id-peakset-{name}.csv').open('w') as f:
-        out = csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n')
-        out.writeheader()
-        out.writerows(rows)
-for part in [coverage,[r for r in coverage if r['rows']==2]]:
-    for method in ('greedy','alternatives','raw'):
-        print('ceilings',len(part),method,*[sum(r[method+str(n)] for r in part) for n in budgets])
-print('subset method n feasible marks full doubles full_doubles quiet loud issued correct errors single_calls (S04 then Remote)')
-report('all',data)
-for day in sorted({r['day'] for r in data}):
-    report(day,[r for r in data if r['day']==day])
-    report('omit'+day,[r for r in data if r['day']!=day])
+if __name__=='__main__':
+    data,coverage = cases()
+    for name,rows in [('decisions',data),('coverage',coverage)]:
+        with (here/f'id-peakset-{name}.csv').open('w') as f:
+            out = csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n')
+            out.writeheader()
+            out.writerows(rows)
+    for part in [coverage,[r for r in coverage if r['rows']==2]]:
+        for method in ('greedy','alternatives','raw'):
+            print('ceilings',len(part),method,*[sum(r[method+str(n)] for r in part) for n in budgets])
+    print('subset method n feasible marks full doubles full_doubles quiet loud issued correct errors single_calls (S04 then Remote)')
+    report('all',data)
+    for day in sorted({r['day'] for r in data}):
+        report(day,[r for r in data if r['day']==day])
+        report('omit'+day,[r for r in data if r['day']!=day])
