@@ -42758,6 +42758,7 @@ Main numbers: 98/262 against 138.5 expected, β −0.520, ρ −0.548, joiner/op
 Add `--censor` to any call of `score.py` or `rivals.py` to end the newcomers' waiting
 time with the recording ([Note 6](after-overlap/plan.md)). Those outputs are in
 [with-cut](after-overlap/with-cut/output.txt) under the same names. β becomes −0.521.
+The Note 5 calibration does not use newcomers and has no second version.
 
 The invented whales need no input. On eight cores they take about seven, six and one minutes:
 

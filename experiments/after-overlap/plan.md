@@ -420,3 +420,8 @@ estimates of all three corrections.
    next-caller count changes. Wearer × 1.61 (0.77 to 3.03), still undecided. Within
    dates × 1.29 (was 1.41), in company × 0.91 (unchanged). No early return, in S19A
    (157) or in May (26), is a disputed coda.
+4. Invented whales. The frozen test is unchanged to the byte. With all pairs in test B
+   the joiner/opener medians move by .02 at most and every count of readings stays
+   ([output](rivals-synthetic.txt)). [With the cut](with-cut/synthetic.txt) verdict 2
+   comes out 2 and 1 times in 200 without a turn rule, as before, and 136 and 150 times
+   with a joiner held back (× 0.35; before 137 and 150). At half size 66 (before 68).
