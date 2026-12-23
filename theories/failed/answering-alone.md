@@ -1,6 +1,6 @@
 # T-2357 · On the tags of 2014 to 2016 whales start codas too close together to be only answering. Elsewhere this is not confirmed
 
-**A tagged whale and another whale start codas within 0.15 s of each other 2.4 times as often as chance. Planted whales that only answer the codas they hear do so 1.06 times as often (0.80 to 1.34).** None of 1,000 planted worlds reached the real ratio. Answering alone is rejected, also without the largest date.
+**A tagged whale and another whale start codas within 0.15 s of each other 2.4 times as often as chance. Planted whales that only answer the codas they hear do so 1.06 times as often (0.81 to 1.33).** None of 1,000 planted worlds reached the real ratio. Answering alone is rejected, also without the largest date.
 
 **It did not repeat elsewhere.** A second plan looked for the same excess in three other collections. May 2018 and the remote recordings of 2022–23 are undecided, the birth of 2023 fails the rule ([below](#other-years)). So this may belong to these dates, or to how these tables were made.
 
@@ -30,18 +30,18 @@ One tag for each of 14 dates, 2014 to 2016, 65 stretches of calling, 2,559 codas
 
 | Other whale's start, seen from the wearer's | Observed | Expected | Ratio |
 | --- | ---: | ---: | ---: |
-| 0.15 to 1 s before | 181 | 138.7 | 1.31 |
-| **Within 0.15 s** | **116** | **48.9** | **2.37** |
-| 0.15 to 1 s after | 192 | 138.8 | 1.38 |
+| 0.15 to 1 s before | 181 | 135.4 | 1.34 |
+| **Within 0.15 s** | **116** | **48.4** | **2.40** |
+| 0.15 to 1 s after | 192 | 138.3 | 1.39 |
 
 The planted whales keep their own gaps and coda lengths. They answer a heard coda after 0.15 s or more, just often enough to match the first and last row.
 
 | Planted world | Ratio within 0.15 s, 95% of worlds | Share as high as observed |
 | --- | ---: | ---: |
-| **Only answers** | 1.06 (0.80 to 1.34) | **.001** |
-| Only answers, without 2 March 2015 (observed 2.71) | 1.06 (0.68 to 1.52) | .001 |
-| Only answers, 5% of first clicks missed | 1.10 (0.82 to 1.40) | .001 |
-| Starts drawn together, no shortest time | 2.02 (1.68 to 2.38) | not a test |
+| **Only answers** | 1.06 (0.81 to 1.33) | **.001** |
+| Only answers, without 2 March 2015 (observed 2.76) | 1.08 (0.71 to 1.49) | .001 |
+| Only answers, 5% of first clicks missed | 1.12 (0.85 to 1.40) | .001 |
+| Starts drawn together, no shortest time | 2.05 (1.69 to 2.39) | not a test |
 
 .001 is the smallest value 1,000 worlds can give. All 500 "together" worlds lie above the range of the answering ones, so the test could tell them apart. **The real ratio is high even for the "together" worlds:** it lies at the upper end of their range, so our simple picture of starting together is not a full account either.
 
@@ -51,18 +51,18 @@ The planted whales keep their own gaps and coda lengths. They answer a heard cod
 
 **Planned:**
 
-- **Another shortest time.** 0.05 s: 1.84 against 1.17, p .009. 0.10 s: p .001. 0.20 s: p .001. Even whales that react within 0.05 s would not do this.
+- **Another shortest time.** 0.05 s: 1.86 against 1.19, p .008. 0.10 s: p .001. 0.20 s: p .001. Even whales that react within 0.05 s would not do this.
 - **10% of first clicks missed, or answers spread evenly over the second:** p .001 each.
 - **One coda split between two whales?** 98 of the 116 pairs are also in the older S01 annotation, and there, too, all 98 are two voices. The two tables share an origin, so this is weak. On one tag [#914](https://github.com/DenisSergeevitch/whales2human/pull/914) found two directions for all 13 pairs within 0.2 s that it could measure (not recomputed).
 
 **Chosen after the score:**
 
-- **Many more missed first clicks.** With 80% missed, answering whales reach 1.53 (1.23 to 1.83).
+- **Many more missed first clicks.** With 80% missed, answering whales reach 1.55 (1.22 to 1.85).
 - **Both answer a third whale?** Only 7 of 116 pairs follow the start of a third voice within 1.5 s, and 6 the end of one.
-- **Answers timed from the *end* of a coda** come closest: 1.66 (1.39 to 1.93) when half of all codas are answered. Still short of 2.37. If only wearer starts with no other whale's coda ending in the 3 s before are counted, the real ratio is 2.83.
-- **Redrawing the dates:** 2.04 to 3.34. Leaving out any one date: 2.26 to 2.71.
+- **Answers timed from the *end* of a coda** come closest: 1.66 (1.39 to 1.94) when half of all codas are answered. Still short of 2.40. If only wearer starts with no other whale's coda ending in the 3 s before are counted, the real ratio is 2.89.
+- **Redrawing the dates:** 2.06 to 3.40. Leaving out any one date: 2.29 to 2.76.
 
-**How much cannot be an answer?** 41% of all extra starts within a second lie within 0.15 s (31 to 60%, redrawing the dates; after the score). The rest may be answers or not.
+**How much cannot be an answer?** 41% of all extra starts within a second lie within 0.15 s (31 to 58%, redrawing the dates; after the score). The rest may be answers or not.
 
 ## Other years
 
@@ -79,6 +79,8 @@ One whale cannot start two codas 0.15 s apart, so such pairs are two whales even
 
 **No collection shows the excess.** None clearly looks like answering alone either: every range reaches above 0.74.
 
+**The limits come from a slightly different selection.** The planted ranges were made inside the screened stretches of calling, while the counts use whole recordings (found in the same review). They were fixed before the other collections were counted, so we leave them. On the same stretches 2014 to 2016 gives 1.26 (1.02 to 1.91) instead of 1.32, still above 0.76 ([output](../../experiments/answer-or-together/elsewhere-same-selection.txt)). For the other collections this is not known.
+
 After the score: May and the remote recordings together give 0.91 (0.63 to 1.18). 2014 to 2016 lies above them by a factor of 1.44 (1.00 to 2.46), so a real difference is likely but not certain.
 
 **Why they may differ.** Other whales and situations. Or the closest pairs are missed more often: a program separated the voices at the birth, and on a remote recorder two whales are about equally loud. Or the tables of 2014 to 2016 split some codas between two whales. We cannot tell these apart without the sound.
@@ -90,10 +92,10 @@ We ran T-865's own model on the planted worlds.
 | How much likelier the wearer starts beside a coda | Already heard | Not yet heard | Heard / not yet heard |
 | --- | ---: | ---: | ---: |
 | The real codas used here | 2.05 | 1.43 | 1.44 |
-| Only answers | 1.40 (1.21 to 1.63) | **1.31 (1.15 to 1.56)** | 1.05 (0.86 to 1.26) |
-| Starts drawn together | 1.63 (1.36 to 1.89) | 1.41 (1.22 to 1.62) | 1.13 (0.96 to 1.47) |
+| Only answers | 1.42 (1.22 to 1.67) | **1.33 (1.12 to 1.57)** | 1.07 (0.85 to 1.37) |
+| Starts drawn together | 1.67 (1.37 to 1.93) | 1.46 (1.20 to 1.69) | 1.14 (0.91 to 1.38) |
 
-**By our rule the placebo is not shown to fail:** we asked for 1.5 and got 1.31. Read after the score, two things matter. The not-yet-heard coda rises above 1 although only answers link these whales. And the ratio looks nearly the same in both worlds, so **a ratio near 1 cannot tell answers in both directions from starting together.** The starts within 0.15 s can.
+**By our rule the placebo is not shown to fail:** we asked for 1.5 and got 1.33. Read after the score, two things matter. The not-yet-heard coda rises above 1 although only answers link these whales. And the ratio looks nearly the same in both worlds, so **a ratio near 1 cannot tell answers in both directions from starting together.** The starts within 0.15 s can.
 
 T-865's reading that part of the link needs no hearing is therefore supported here, by another route.
 
@@ -108,7 +110,8 @@ T-865's reading that part of the link needs no hearing is therefore supported he
 
 ## Checks
 
-- **A second program**, written by a separate agent of the same model from the plan alone, without our code or output ([check](../../experiments/answer-or-together/check.txt)). It finds the same tags, stretches and counts (116, 181 and 192). It works out chance by moving the codas step by step and gets 48.3 for the middle row, because it does not wrap a window round the ends of a stretch. Its ratio is 2.40. Its own planted whales give 1.05 (0.80 to 1.34), none of 1,000 as high. Without 2 March 2015: 2.76 against 1.06 (0.71 to 1.48), none as high. It did not repeat the placebo part, the missed first clicks or the other shortest times, so those rest on one program.
+- **A second program**, written by a separate agent of the same model from the plan alone, without our code or output ([check](../../experiments/answer-or-together/check.txt)). It finds the same tags, stretches and counts (116, 181 and 192). It works out chance by moving the codas step by step and gets 48.3 for the middle row and a ratio of 2.40. Our first program gave 48.9 and 2.37, and we explained the gap the wrong way round. The error was ours, see below. Its own planted whales give 1.05 (0.80 to 1.34), none of 1,000 as high. Without 2 March 2015: 2.76 against 1.06 (0.71 to 1.48), none as high. It did not repeat the placebo part, the missed first clicks or the other shortest times, so those rest on one program.
+- **Corrected after review, 23 December 2026.** @siriusfreak [recomputed everything](https://github.com/DenisSergeevitch/whales2human/pull/2357#issuecomment-8008372719) and found that our program did not hold the shifted codas inside a stretch. That counted up to a second too much at each end and made the ratio slightly too *low*. All numbers for 2014 to 2016 here are from the corrected program. No verdict changed. The first outputs are kept: [score](../../experiments/answer-or-together/output-before-review.txt), [later checks](../../experiments/answer-or-together/posthoc-before-review.txt).
 - **Order of work.** Plan and program were pushed in `1f1b7e1da` before the only planned run. The checks marked as chosen after the score came later.
 
 - **Other years, second count.** Another program by the same agent, with its own readers and screen, gives 1.30, 0.75, 1.00 and 0.87 ([output](../../experiments/answer-or-together/elsewhere-check.txt)). Single counts differ by up to 14 pairs, because it tries more echo lags.

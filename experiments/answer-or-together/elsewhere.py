@@ -101,7 +101,7 @@ def develop(root, procs):
               "%.2f)" % ((tol * 1000, drop) + summary(units)))
     data = {t: S.clusters(S.screen(cs)[0]) for t, cs in raw.items()}
     S.CTX["all"] = S.prepare(data)
-    # strengths tuned in output.txt; none = no link at all
+    # strengths tuned in output-before-review.txt, frozen; none = no link at all
     worlds = {"none": ("answer", (1.0, 0.0, 0.0)), "answers only": ("answer", (1.244, .055, .067)),
               "together": ("together", (1.290, .081, .087))}
     with mp.get_context("fork").Pool(procs) as pool:
@@ -109,6 +109,16 @@ def develop(root, procs):
             xs = sorted(pool.map(one, [(f"{name}{k}", kind, par) for k in range(500)], 8))
             print(f"planted, {name}: ratio {st.median(xs):.2f} ({S.pct(xs, .025):.2f} to "
                   f"{S.pct(xs, .975):.2f})")
+
+
+def same_selection(root):
+    """After review: the observed ratio of 2014 to 2016 inside the clusters that the planted worlds imitate"""
+    raw, date = S.load(root)
+    units = collections.defaultdict(lambda: (0, 0))
+    for t, cs in raw.items():
+        for c, _, _ in S.clusters(S.screen(cs)[0]):
+            units[date[t]] = tuple(x + y for x, y in zip(units[date[t]], pairs(sorted(x.start for x in c))))
+    print("2014-2016, only the screened clusters of plan.md: near %d, far %d, ratio %.2f (%.2f to %.2f)" % summary(units))
 
 
 def manifest():
@@ -179,9 +189,12 @@ if __name__ == "__main__":
     ap.add_argument("root")
     ap.add_argument("--develop", action="store_true")
     ap.add_argument("--score", action="store_true")
+    ap.add_argument("--same-selection", action="store_true", help="after review")
     ap.add_argument("--procs", type=int, default=8)
     a = ap.parse_args()
     if a.develop:
         develop(a.root, a.procs)
     if a.score:
         score(a.root)
+    if a.same_selection:
+        same_selection(a.root)

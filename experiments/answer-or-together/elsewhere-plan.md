@@ -40,3 +40,5 @@ On 2014 to 2016 (one tag for each of 14 dates) A = 1.32 (1.04 to 2.02). Planted 
 The main question is answered "yes, elsewhere too" only if at least one of the two collections marked by people (May, remote) repeats and neither fails. The birth alone cannot decide it, because a program separated its voices.
 
 **Limits known now.** The planted 0.76 comes from the rhythms of 2014 to 2016. All three collections were used before for other questions. Dominica whales throughout: this is another set of dates, not another population. On a remote recorder two starts can seem up to some tens of ms closer or further apart than they were, by the path to each whale.
+
+**Note after review, 2026-12-23.** A of 2014 to 2016 is counted over whole recordings, the planted limits inside the screened clusters of plan.md. Found by @siriusfreak. The limits stay as frozen. In the same clusters A is 1.26 (1.02 to 1.91).

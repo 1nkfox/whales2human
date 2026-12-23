@@ -32,8 +32,8 @@ def split(data, third, use_end, back):
                               and c.start - back <= (c2.end if use_end else c2.start)
                               < c.start - L for c2 in cs)
                     if not hit:
-                        w.append(c.start)
-            out.append((w, [c.start for c in cs if c.voice != "w"], b - a))
+                        w.append(c.start - a)
+            out.append((w, [c.start - a for c in cs if c.voice != "w"], b - a))
     return S.score(out, L)
 
 
@@ -113,8 +113,7 @@ def main(root, procs):
                 for y in oth:
                     o += a <= y - x < b
                     for j in (-1, 0, 1):
-                        d = y + j * span - x
-                        n += (S.overlap(a - d, b - d, 2, 10) + S.overlap(a - d, b - d, -10, -2)) / 16
+                        n += S.chance(y, x, j, span, a, b)
         line.append(f"{a * 1000:+.0f}: {o}/{n:.0f}")
     print("  " + ", ".join(line))
 

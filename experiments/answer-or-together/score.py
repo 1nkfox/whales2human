@@ -99,8 +99,18 @@ def overlap(a, b, c, d):
     return max(0.0, min(b, d) - max(a, c))
 
 
+def chance(o, w, k, span, a, b):
+    """Share of shifts u in [-10, -2] and [2, 10] s that wrap o into [0, span) by k turns and put it
+    between a and b after w. Times count from the start of the cluster."""
+    d, lo, hi = o + k * span - w, -k * span - o, (1 - k) * span - o
+    a, b = max(a - d, lo), min(b - d, hi)
+    return (overlap(a, b, LO, HI) + overlap(a, b, -HI, -LO)) / (2 * (HI - LO))
+
+
 def counts(wear, oth, span, L):
-    """Observed and expected pairs in near, before, after. Exact mean over wrapped shifts."""
+    """Observed and expected pairs in near, before, after. Exact mean over wrapped shifts.
+    Times count from the start of the cluster. Corrected after review on 2026-12-23: before, a shift
+    was not held inside the cluster, which counted up to 1 s too much at each end."""
     wins = ((-L, L), (-EDGE, -L), (L, EDGE))
     O, N = [0, 0, 0], [0.0, 0.0, 0.0]
     oth = sorted(oth)
@@ -116,10 +126,8 @@ def counts(wear, oth, span, L):
         for k in (-1, 0, 1):
             lo, hi = w - HI - EDGE - k * span, w + HI + EDGE - k * span
             for o in oth[bisect.bisect_left(oth, lo):bisect.bisect_right(oth, hi)]:
-                d = o + k * span - w
                 for i, (a, b) in enumerate(wins):
-                    N[i] += (overlap(a - d, b - d, LO, HI)
-                             + overlap(a - d, b - d, -HI, -LO)) / (2 * (HI - LO))
+                    N[i] += chance(o, w, k, span, a, b)
     return O, N
 
 
@@ -207,7 +215,7 @@ def plant(rng, job, pools, kind, L, g, pw, po, lost=0.0):
 
 
 def as_sets(worlds, jobs):
-    return [([s for v, s, _ in w if v == "w"], [s for v, s, _ in w if v != "w"], j[2] - j[1])
+    return [([s - j[1] for v, s, _ in w if v == "w"], [s - j[1] for v, s, _ in w if v != "w"], j[2] - j[1])
             for w, j in zip(worlds, jobs)]
 
 
@@ -306,7 +314,7 @@ def hazard_one(args):
 # ------------------------------------------------------------ main
 
 def real_sets(data, near_ok=None):
-    return [([c.start for c in cs if c.voice == "w"], [c.start for c in cs if c.voice != "w"], b - a)
+    return [([c.start - a for c in cs if c.voice == "w"], [c.start - a for c in cs if c.voice != "w"], b - a)
             for cls in data.values() for cs, a, b in cls]
 
 
@@ -408,6 +416,18 @@ def test():
                 hit[0] += abs(d) < .15
                 hit[1] += -1 < d <= -.15
                 hit[2] += .15 <= d < 1
+    assert all(abs(h / tot - n) < 2e-3 for h, n in zip(hit, N)), (hit, tot, N)
+    # the same at the ends of a cluster, where the first version counted too much
+    wear, oth, hit = [0.0, 0.4, 29.7], [0.0, 3.1, 24.5, 29.9], [0, 0, 0]
+    N = counts(wear, oth, 30.0, .15)[1]
+    for i in range(8000):
+        for u in (2 + (i + .5) * step, -2 - (i + .5) * step):
+            for o in oth:
+                for w in wear:
+                    d = (o + u) % 30 - w
+                    hit[0] += abs(d) < .15
+                    hit[1] += -1 < d <= -.15
+                    hit[2] += .15 <= d < 1
     assert all(abs(h / tot - n) < 2e-3 for h, n in zip(hit, N)), (hit, tot, N)
     # planted: no self-overlap, and no answers means R of about 1 everywhere
     rng = random.Random(1)
