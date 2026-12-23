@@ -162,11 +162,20 @@ def run_selftest() -> int:
     raw_ver = [r for r in pb_rows if r["experiment"] == "raw_audio_shortlist_verify"]
     assert len(raw_ver) == 2 and all(int(r["n_matched_or_verified"]) == 0 for r in raw_ver)
 
+    # 8. Verify Stage 4 LISTENER continuous-recording behavioral audit table
+    s4_p = HERE / "derived_stage4_listener_audit.csv"
+    with s4_p.open(encoding="utf-8") as f:
+        s4_rows = list(csv.DictReader(f))
+    assert len(s4_rows) == 6, f"Expected 6 Stage 4 LISTENER rows, got {len(s4_rows)}"
+    for r in s4_rows:
+        assert float(r["q_bh_fdr"]) >= float(r["p_raw"]) - 1e-6
+        assert r["verdict"] in {"STAGE4_NULL_NOT_REJECTED_NO_FORECAST_CLAIM", "UNDERPOWERED_TOO_FEW_RECORDINGS"}
+
     print(
         f"SELFTEST PASS: verified {len(motifs)} multi-ocean rhythm candidates ({sync_rubato} syncopated, exact Poisson tails), "
         f"{len(archetypes)} click clusters (null_status=degenerate_zero_hit_floor), all {len(tests)} exploratory rows (H01-H38, H07 retracted -> #2220), "
         f"K={len(cb)}x7=42 VQ codebook, {len(mps)} minimal pairs, {len(expected_src)} src/ files, foraging-click FPR (0/364 DCLDE2015; 2 3+ / 24 units on S09 Norway clip_B), "
-        f"and Pilot B fastscan rescue falsification ({len(pb_rows)} rows: 147 sonar FPs @ J>=0.94, 0/257 raw-audio shortlist exact-span verified)."
+        f"Pilot B fastscan rescue falsification ({len(pb_rows)} rows), and Stage 4 LISTENER audit ({len(s4_rows)} continuous-recording null/underpowered rows)."
     )
     return 0
 
