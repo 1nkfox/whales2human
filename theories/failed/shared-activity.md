@@ -22,12 +22,26 @@ A hidden state is a statistical summary, with no assigned social meaning.
 Assayag, Gero, Paradise and Diamant [S19A](../../SOURCES.md#s19a-retagged-deployment)
 supply wearer and other starts. Sharma et al. [S01](../../SOURCES.md#s01-dominica-dialogues)
 restore recording sections on overlapping Gero and DSWP encounters.
-All 14 previously examined date groups scored, excluding the test date
+All 14 previously examined date groups screened, 13 scored, excluding the test date
 and calendar neighbors from training. Apply all-date fits unchanged to
 May 20 and 23, 2018 in Gubnitsky, Mevorach, Gero, Gruber and Diamant
 [S04](../../SOURCES.md#s04-may-recordings). These two previously used
 dates were outside fitting. Eight launch sheets had incomplete roles
-(sw140b 7, 8, 28, 30, 31, 33, 36, 38), leaving 19 before bin screens.
+(sw140b 7, 8, 28, 30, 31, 33, 36, 38), leaving 19 before the credit screen.
+
+**Correction after [Denis’s review](https://github.com/DenisSergeevitch/whales2human/pull/1837#pullrequestreview-6471911442).**
+The first version treated sw133b as a low wearer series despite no
+labelled wearer. It also reused exchanges across tags. Use the first
+tag alphabetically with a labelled wearer on each S19A date. On
+April 24 2014 this leaves no scored bin. Across tags, 109 wearer
+marks have conflicting credits by equal counts and every gap within
+2 ms. Drop both sides before segmenting (including rows 3495 and
+3590). View selection removes 1,037 rows across roles and another
+53 disputed starts are omitted from the chosen views. This can lower
+recorded activity. In May keep distinct launch sheets except disputed
+sw140b_Coda_27 and sw143a_Coda_8 (84 and 32 marks), leaving 17.
+The reviewer found no repeated May exchange. No claim about true
+attachment or identity from these labels.
 
 The tag clock measures marks. Non-wearer labels can pool callers.
 No independent localization or arrival reconstruction. Segment selection
@@ -45,129 +59,113 @@ history one bin with wraparound and is a diagnostic only.
 
 | Source | Bins forecast | Shared | Separate | Markov | Shift | Static joint |
 |---|---:|---:|---:|---:|---:|---:|
-| S19A |822|1.24043|1.20064|1.26600|1.23971|1.37090|
-| May |155|1.35742|1.25283|1.27664|1.35761|1.31802|
+| S19A |634|1.30925|1.26772|1.31569|1.30918|1.37397|
+| May |121|1.35196|1.25014|1.25526|1.35290|1.31532|
 
-Shared beat separate on 4/14 and 0/2 dates. Its S19A gain after dropping
-one evaluation date ranged from −.05844 to −.02800, holding fits fixed.
-The two fitted states mostly separated the wearer. In the all-date
-fit the probability of high wearer activity rose from .036 to .701
-while other activity went from .494 to .447. No fold showed both
-increasing. Marginal Brier losses for wearer / other were .18055 /
-.25353 vs separate .18051 / .23556 on S19A and .24700 / .23617 vs
-.24818 / .18576 in May.
+Shared beat separate on 4/13 and 0/2 dates. Its S19A gain after
+dropping one evaluation date ranged from −.06086 to −.01704,
+holding fits fixed. In the full fit the probability of high wearer
+activity rose from .093 to .739 and other activity from .439 to .491.
+Marginal Brier losses for wearer / other were .21422 / .25196 vs
+separate .21206 / .23256 on S19A and .24985 / .23205 vs .25122 /
+.18184 in May.
 
-Moving the grid four seconds kept the loss (1.23960 vs 1.18890 and
-1.31869 vs 1.25513). Excluding blocks with additional S19A labels
-gave 1.35157 vs 1.28147, with corresponding May transfer 1.30769 vs
-1.18847. Post-score, reversing the initialization also lost (1.24080
-and 1.35524). A four-state coupled model initialized from the product
-of separate chains lost on S19A (1.20909, worse on 9/14 dates) and
-slightly improved on both May dates (1.24977). This leaves more
-complex coupling unresolved. Model performance cannot establish
-biological independence.
+Moving the grid four seconds kept the loss (1.29852 vs 1.24760 and
+1.29578 vs 1.24408). Excluding blocks with additional S19A labels
+gave 1.36950 vs 1.31945, with May transfer 1.21360 vs 1.20853.
+Reversing initialization gave 1.31217 and 1.35778. Post-score, four
+coupled states initialized from separate chains scored 1.26418 and
+1.22350. That small development advantage changes sign on the original
+views. Coupling remains unresolved.
 
-### Where does the small May gain come from?
+### Sensitivity of the lag calculation
 
 [@abarsegov’s independent decomposition](https://github.com/DenisSergeevitch/whales2human/pull/1837#issuecomment-7974846405)
-predicted that the May gain would survive hiding earlier partner
-flags. The [external analysis](https://github.com/abarsegov/whales2human/blob/f053f4e1db9a37442b4745099d830f7d3d428411/experiments/activity-geometry.md)
-came first. We reproduced its main comparison and then separated
-the lags. This is post-score, with the same segments and fitted
-parameters. For each target, filter the four states with its own past,
-integrating out the other emissions. Reveal the other history backwards
-from the last bin. These are changes in loss summed across both roles,
-in nats per bin, equal dates, positive for improvement.
+and [analysis](https://github.com/abarsegov/whales2human/blob/f053f4e1db9a37442b4745099d830f7d3d428411/experiments/activity-geometry.md)
+came first on the original sample. We reproduced the comparison and
+separated lags. Filter the four states with own history, integrating
+out the other emissions. Reveal the other history backwards from the
+last bin. Gains sum across both roles in nats per bin, equal dates.
 
 | Panel | Change fit, own only | Reveal last 8 s | Add preceding 8 s | Add older flags | Score jointly | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| S19A |−.004665|−.002814|−.001959|−.002980|+.003962|−.008456|
-| May |+.009249|−.007345|−.001918|+.002684|+.000386|+.003055|
+| S19A |−.007192|+.000970|−.006020|+.001578|+.014196|+.003532|
+| May |+.009599|+.003716|+.005614|−.001060|+.008774|+.026644|
 
-For the wearer alone the entire partner history gave −.000314 on
-S19A and −.006156 in May (+.004400 and −.016712). The largest May
-loss in the summed comparison came from revealing the latest bin.
-Earlier flags added after the last two helped on both May days but
-only 4/14 S19A days. No transferable lag inference. Decomposition
-depends on revelation order. Both histories still inform selection
-of ongoing segments.
+Wearer-only gains for revealing all other flags were +.002529 on
+S19A and +.002758 in May (+.014355 and −.008839). The latest-bin
+May increment summed over roles was −.007345 originally, +.001299
+after the reviewer’s four tag exclusions, +.003716 after the full
+screen and −.000876 choosing last tags. This direction depends on
+view selection and revelation order. Both filters still see segment
+selection. No stable partner-history claim.
 
 ## 2 · Some transitions are predictable
 
-464/822 and 87/155 patterns changed. Entries into both-high numbered
-86 and 13, departures 93 and 16. Brier losses for any transition:
+376/634 and 72/121 patterns changed. Brier losses for any transition:
 
 | Source | Shared | Separate | Markov | Shift | Constant change rate |
 |---|---:|---:|---:|---:|---:|
-| S19A |.25290|.23671|.25155|.25240|.24687|
-| May |.24428|.23261|.23264|.24424|.24408|
+| S19A |.24492|.23170|.24109|.24508|.24342|
+| May |.22865|.22710|.22415|.22854|.24031|
 
-Shared lost to separate on 10/14 and both May dates. Deletion gains
-ranged from −.01986 to −.01295 on S19A. The offset and two-label
-checks also favored separate filters. Their *post-score* advantage
-over constant rate held on 8/14 and both May dates (S19A deletion
-range +.00593 to +.01542). The largest date, March 2, contributed
-331 cases and favored the constant .24452 over .24545. A running
-histogram gave .24094 and .25118. Four coupled states gave .24281
-and .23468. Separate barely tied Markov on average in May, losing
-on May 23 (.23166 vs .22568).
+Shared beat separate on 5/13 and 1/2 dates. The separate filter’s
+post-score gain over constant held on 10/13 dates (deletion range
++.00858 to +.01644) and both May dates. March 2 contributes 331 bins
+and favors the constant. Running histogram .23733 and .23420. Four
+coupled states .23564 and .22432. Markov beat separate on both May
+dates. For separate predictions >=.5, 510 development bins averaged
+.634 predicted and .625 observed, 92 May bins .619 and .674. Below
+.5 the 124 and 29 bins gave .462 vs .460 and .449 vs .345.
 
-| Separate forecast | Cases | Mean probability | Observed changes |
-|---|---:|---:|---:|
-| S19A below .5 |268|.427|117/268|
-| S19A at least .5 |554|.624|347/554|
-| May below .5 |46|.433|17/46|
-| May at least .5 |109|.619|70/109|
-
-This descriptive grouping pools cases. It does not show the cause
-of an upcoming transition or establish useful precision on new animals.
-
-## 3 · A possible signal failed the controls
+## 3 · Five clicks did not pass
 
 Require a completed latest wearer train in the current bin. Both
-flags flipped in 72/407 S19A cases (54 same direction and 18 swaps)
-and 16/97 May cases (10 and 6). There were 65 flips in 344 five-click cases
-compared with
-7/63 for other lengths. In May these were 9/48 vs 7/49.
+flags flipped in 61/328 S19A and 12/82 May cases. Adding a five-click
+indicator worsened Brier loss from .16143 to .16524 (rotated .16525,
+constant .16382), six date wins, deletion gain −.00427 to −.00130.
+May .13782 to .13916 (rotated .13298 and constant .12599), neither
+date improved. Excluding singleton cue segments gave .17990 to
+.18304 and .14024 to .14233. Same-direction opportunities gave
+.17738 to .18326 and .15353 to .15614. Adding 1+1+3 and 5R1 to
+length gave .16871 vs .16524 on S19A, broader labels .16673.
+No equivalent type transfer. Rare signals remain possible.
 
-After recent counts, flags and timing, adding five clicks worsened
-Brier loss from .15130 to .15415 (rotated .15363, constant .15833).
-Six date wins, deletion gain −.00328 to −.00082. May gave .16363
-to .16355 but lost to rotated .15747 and constant .14257. Excluding
-singleton cue segments still lost in S19A (.16870 to .17095).
-Restricting to same-direction opportunities after scoring gave
-.16915 to .17272 on 240 and .18782 to .18949 on 57.
+## What changed
 
-The common S19A labels were 1+1+3 (264), 5R1 (62) and 4R2 (19).
-Adding the first two jointly to the length model cost .15818 vs
-.15415 (rotated .15353). Post-score, the wider type panel cost
-.15702 vs .15415 (rotated .15058). No equivalent type transfer.
-Failure of these models does not exclude signals in rare types.
+The original uncorrected 822 + 155 forecasts gave shared vs separate
+1.24043 vs 1.20064 and 1.35742 vs 1.25283. The original cues had
+72/407 and 16/97 flips. Dropping only sw133b removed 30 bins, changing
+the separate filter’s wins over constant change rate from 8/14 to
+12/14. The reviewer’s check additionally dropping sw119b, sw090b and
+sw091b gives 701 forecasts, 1.28693 vs 1.23586 and 65/372. These
+intermediate checks retain disputed credits. With last eligible tags
+and the full screen we get 619 and 121 forecasts, 1.17849 vs 1.13265
+and 1.43177 vs 1.32037, with 56/282 and 12/82 flips. Five-click
+loss still rises (.14701 to .14843 and .14230 to .14494).
 
 ## Date audit
 
-Gains are separate minus shared loss in the first two columns of
-gains and history minus five-click model in the last. Positive favors
-the planned candidate. Dates are dependent through recurring individuals.
+Positive gains favor shared over separate for joint loss, separate
+over constant for change, and adding the cue for flips.
 
-| Date | Bins | Joint gain | Transition gain | Both flip / cues | Cue gain |
+| Date | Bins | Joint gain | Change gain | Flips/cues | Cue gain |
 |---|---:|---:|---:|---:|---:|
-| 2014-04-16 | 39 | -0.09178 | -0.01984 | 0/27 | -0.00924 |
-| 2014-04-24 | 7 | -0.17867 | -0.05583 | 0/7 | -0.00190 |
-| 2014-04-29 | 32 | -0.19308 | -0.05831 | 0/25 | -0.00146 |
-| 2015-03-02 | 331 | -0.01781 | -0.00534 | 29/144 | +0.00079 |
-| 2015-03-19 | 37 | -0.08741 | -0.03125 | 3/25 | -0.00189 |
-| 2015-03-26 | 83 | -0.03372 | +0.00630 | 12/53 | -0.00214 |
-| 2015-03-31 | 121 | -0.06607 | -0.01276 | 11/56 | +0.00062 |
-| 2015-04-01 | 33 | +0.02215 | +0.01283 | 6/23 | -0.00037 |
-| 2015-04-07 | 8 | -0.09241 | -0.03796 | 1/3 | +0.00162 |
-| 2015-04-10 | 46 | +0.02651 | -0.00289 | 3/23 | -0.00137 |
-| 2016-04-12 | 32 | -0.11162 | -0.05493 | 4/10 | +0.00284 |
-| 2016-04-24 | 11 | +0.09200 | +0.02680 | 1/3 | -0.02918 |
-| 2016-05-12 | 38 | -0.02781 | -0.02495 | 1/4 | +0.00050 |
-| 2016-05-13 | 4 | +0.20261 | +0.03142 | 1/4 | +0.00140 |
-| 2018-05-20 | 104 | -0.10072 | -0.01823 | 8/58 | -0.00101 |
-| 2018-05-23 | 51 | -0.10847 | -0.00511 | 8/39 | +0.00117 |
+| 2014-04-16 | 30 | -0.08170 | +0.01460 | 0/18 | -0.00815 |
+| 2014-04-29 | 9 | -0.33546 | +0.02546 | 0/6 | -0.00113 |
+| 2015-03-02 | 331 | -0.03855 | -0.00083 | 29/144 | +0.00152 |
+| 2015-03-19 | 34 | -0.04009 | +0.00022 | 3/24 | -0.00244 |
+| 2015-03-26 | 83 | -0.04759 | +0.01100 | 12/53 | -0.00253 |
+| 2015-03-31 | 67 | -0.06212 | +0.01286 | 7/45 | -0.00262 |
+| 2015-04-01 | 11 | +0.02315 | -0.00475 | 1/10 | -0.00713 |
+| 2015-04-07 | 8 | -0.12905 | +0.00753 | 1/3 | +0.00173 |
+| 2015-04-10 | 6 | +0.07190 | +0.00104 | 1/4 | +0.00150 |
+| 2016-04-12 | 32 | -0.05348 | +0.04524 | 4/10 | +0.00173 |
+| 2016-04-24 | 11 | +0.10013 | -0.04496 | 1/3 | -0.03390 |
+| 2016-05-12 | 8 | -0.13743 | +0.03560 | 1/4 | +0.00036 |
+| 2016-05-13 | 4 | +0.19032 | +0.04929 | 1/4 | +0.00159 |
+| 2018-05-20 | 80 | -0.07280 | +0.01410 | 8/51 | -0.00224 |
+| 2018-05-23 | 41 | -0.13084 | +0.01231 | 4/31 | -0.00045 |
 
 Next test the frozen separate-filter forecast against a running activity
 baseline and Markov on continuously annotated, localized pairs with
@@ -200,7 +198,10 @@ python3 -I experiments/shared-activity/check.py "$D" "$D/out"
 python3 -I experiments/shared-activity/review.py "$D"
 ```
 
-Expected 977 cases and 504 eligible cues with 88 flips. Case lines
+Expect 755 cases and 410 eligible cues with 73 flips. Default first.
+For other checks append the same final argument to each of the three
+commands, regenerating the output before checking it. Options are last,
+review (four tags removed), labelled (sw133b removed) and original. Case lines
 give date, segment (block and first source row), zero-based bin, current
 and next codes, five distributions in table order, then rate. Cue lines
 give variant, date, segment, bin, wearer row, outcome, code, candidate,

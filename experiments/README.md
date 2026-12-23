@@ -509,7 +509,7 @@ python3 -I experiments/wearer_physics_stereo_diag.py --tsv experiments/wearer-ph
 
 ## T02 · Shared activity
 
-[Plan](shared-activity/plan.md) · [Replay](../theories/failed/shared-activity.md#replay). Expect 977 forecasts and 504 eligible cues. [Review decomposition](shared-activity/review.py) tests hidden histories.
+[Plan](shared-activity/plan.md) · [Replay](../theories/failed/shared-activity.md#replay). Expect 755 screened forecasts and 410 cues. Shared 1.30925 vs separate 1.26772, May 1.35196 vs 1.25014. [Review decomposition](shared-activity/review.py) tests hidden histories.
 
 ## T-1429 · Vertical-stereo click-rate coupling (PASCAL 2016 + CCES 2018)
 

@@ -9,7 +9,7 @@ import sys
 import numpy as np
 import xlrd
 
-root,out = map(Path,sys.argv[1:])
+root,out = map(Path,sys.argv[1:3])
 base = Path(__file__).resolve().parents[1]
 
 
@@ -26,8 +26,36 @@ for r in table(root/'dialogues.csv'):
         parts[D(r['TsTo'])].add(r['REC'][6:9])
 data = defaultdict(list)
 marks = {}
-for i,r in enumerate(table(root/'roles.csv'),2):
+view = sys.argv[3] if len(sys.argv)>3 else 'first'
+if view not in ('first','last','review','labelled','original'):
+    raise ValueError(view)
+raw = table(root/'roles.csv')
+wearers = defaultdict(set)
+credited = defaultdict(list)
+for j,call in enumerate(raw,2):
+    if call['Whale']=='1':
+        name = call['Tag']
+        d = dates[name]
+        wearers[d].add(name)
+        n = int(call['nClicks'])
+        if 3<=n<=41:
+            g = tuple(D(call['ICI'+str(q)]) for q in range(1,n))
+            if min(g)>0:
+                credited[d].append((j,name,g))
+bad = {i for group in credited.values() for i,k,g in group
+       if any(k!=h and len(g)==len(v) and max(map(lambda a,b:abs(a-b),g,v))<D('.002')
+              for _,h,v in group)}
+print('disputed',len(bad))
+for i,r in enumerate(raw,2):
     rec,tag,t = r['REC'],r['Tag'],D(r['TsTo'])
+    if view in ('first','last'):
+        pick = sorted(wearers[dates[tag]])[0 if view=='first' else -1]
+        if tag!=pick or i in bad:
+            continue
+    if view in ('review','labelled') and tag=='sw133b':
+        continue
+    if view=='review' and tag in ('sw119b','sw090b','sw091b'):
+        continue
     part = ''
     if rec=='sw061b00':
         part, = parts[t]
@@ -39,6 +67,8 @@ for i,r in enumerate(table(root/'roles.csv'),2):
             marks[i] = (t+sum(gaps),n)
 for f in (root/'S04').glob('*.xls'):
     if f.stem in ['sw140b_Coda_19','sw140b_Coda_21','sw140b_Coda_26']:
+        continue
+    if view in ('first','last') and f.stem in ('sw140b_Coda_27','sw143a_Coda_8'):
         continue
     sh = xlrd.open_workbook(str(f)).sheet_by_index(0)
     if not set(sh.col_values(1)[1:])<={0,1}:

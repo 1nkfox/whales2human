@@ -3,6 +3,8 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 from runpy import run_path
+from decimal import Decimal
+from itertools import combinations
 import sys
 import numpy as np
 
@@ -14,12 +16,52 @@ original = load['rows'](root/'dialogues.csv','1856c8bf915cc5ae6f928aaa2036cbbc6a
 sections = load['crosswalk'](meta,original)
 blocks = defaultdict(lambda: defaultdict(list))
 ends = {}
+view = sys.argv[2] if len(sys.argv)>2 else 'first'
+if view not in ('first','last','review','labelled','original'):
+    raise ValueError(view)
+def day(r):
+    return datetime.strptime(r['Date'].replace('מרץ','03').replace('מאי','05'),'%d-%m-%Y').date()
+
+
+tags = defaultdict(set)
+bucket = defaultdict(list)
+for i,r in meta.items():
+    if int(r['Whale'])!=1:
+        continue
+    tags[day(r)].add(r['Tag'])
+    n = int(r['nClicks'])
+    if 3<=n<=41:
+        gaps = [Decimal(r[f'ICI{j}']) for j in range(1,n)]
+        if min(gaps)>0:
+            bucket[day(r),n].append((i,r['Tag'],gaps))
+disputed = set()
+for group in bucket.values():
+    for (i,a,x),(j,b,y) in combinations(group,2):
+        if a!=b and all(abs(g-h)<Decimal('.002') for g,h in zip(x,y)):
+            disputed.update((i,j))
+print('disputed',len(disputed))
+removed = Counter()
 for i,r in meta.items():
     tag = r['Tag']
+    if view in ('first','last'):
+        choose = min if view=='first' else max
+        if tag!=choose(tags[day(r)]):
+            removed['view'] += 1
+            continue
+        if i in disputed:
+            removed['credit'] += 1
+            continue
+    if view in ('review','labelled') and tag=='sw133b':
+        continue
+    if view=='review' and tag in ('sw119b','sw090b','sw091b'):
+        continue
     dt = datetime.strptime(r['Date'].replace('מרץ','03').replace('מאי','05'),'%d-%m-%Y').date()
     name = tag+'_'+r['REC']+'_'+str(sections.get(i,''))
     blocks[dt,name][int(r['Whale'])].append((float(r['TsTo']),i))
 for sheet in run_path(str(exp/'may_wearer_join.py'))['load_s04'](root):
+    if view in ('first','last') and sheet['stem'] in ('sw140b_Coda_27','sw143a_Coda_8'):
+        print('disputed-sheet',sheet['stem'],len(sheet['rows']))
+        continue
     if any(r['focal'] not in (0,1) for r in sheet['rows']):
         print('skip',sheet['stem'])
         continue
@@ -267,6 +309,7 @@ def signal(rows,mode):
     report('cue-'+mode,scores)
 
 
+print('removed',removed)
 main = list(segments('main'))
 states(main,'main')
 for mode in ['offset','two']:
