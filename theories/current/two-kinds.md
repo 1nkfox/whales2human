@@ -1,6 +1,6 @@
 # T-1783 · Do coda "vowels" jump or slide with depth?
 
-**A rule fixed beforehand passed narrowly in other whales: within a coda type, `a` codas made deeper had a higher loudest frequency.** We first saw this in three tagged whales, then tested six others. The slope equals about 9% from 10 to 100 m (3 to 16%). The shallow end of the test rests mostly on one ascent of one whale, and shallow and deep codas come almost always from different bouts. So anything that differs between bouts could play a part. At 30 m and deeper the rise is undetermined. Our list of whales left out three by mistake. With them the rule passes too (+0.055, +0.025 to +0.085). **Whether clicks jump or slide between `i` and `a` stays undetermined.**
+**A rule fixed beforehand passed narrowly in other whales: within a coda type, `a` codas made deeper had a higher loudest frequency.** We first saw this in three tagged whales, then tested six others. The slope equals about 9% from 10 to 100 m (3 to 16%). The shallow end of the test rests mostly on one ascent of one whale, and with bouts ended by a pause of 10 s shallow and deep codas come almost always from different bouts. So anything that differs between bouts could play a part. At 30 m and deeper the rise is undetermined. Our list of whales left out three by mistake. With them the rule passes too (+0.055, +0.025 to +0.085). **Whether clicks jump or slide between `i` and `a` stays undetermined.**
 
 2026-12-22 · exploratory, on reused recordings · @solucas1 with Claude Code · [#1783](https://github.com/DenisSergeevitch/whales2human/pull/1783) · [First plan](../../experiments/two-kinds-plan.md) (4e09c530f) and [follow-up plan](../../experiments/two-kinds-follow-plan.md) (480f83fec), each committed before its score · [Output](../../experiments/two-kinds-output.txt) · [Replay](../../experiments/README.md#t-1783-two-kinds)
 
@@ -65,7 +65,7 @@ With the three added whales the rule holds without JOCASTA's three codas: +0.038
 | 120 s | 68% | +0.056 (+0.003 to +0.109) | 5 | 5 |
 | 300 s | 20% | +0.057 (+0.007 to +0.108) | 5 | 5 |
 
-With the three added whales every one of these intervals includes 0. Depth changes little inside bouts, so these slopes are rough. State, company, the fit of the tag or noise may also differ between bouts, and the checks on speed and time below do not remove that.
+With the three added whales every one of these intervals includes 0. Depth changes little inside bouts, so these slopes are rough. The planned test counts a whale only with enough depth range. Inside bouts one of the six has it at 10 s, four at 30 s (then +0.087, −0.011 to +0.185) and five from 60 s on. State, company, the fit of the tag or noise may also differ between bouts, and the checks on speed and time below do not remove that.
 
 **All nine whales together (after the score)** give +0.065 (+0.039 to +0.092), and +0.033 (+0.013 to +0.054) at 30 m and deeper. With TWEAK and SOURSOP it is +0.064 (+0.039 to +0.090) and +0.032 (+0.015 to +0.048). This holds the three whales that gave the idea, so it is no second test.
 

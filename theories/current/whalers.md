@@ -1,6 +1,6 @@
 # T-1834 · Did sperm whales teach each other to escape whalers?
 
-**Whalers' success did fall, but 70 logbooks that list no harpooning at all made the fall look larger and faster.** Without them, whalers still struck about 1.8 times as many whales per sighting day in the first 2.4 years on a ground as 5 to 26 years after its first sighting (95% 1.3 to 2.2). **This is mainly the story of one opening, the grounds first sighted in 1822.** Without those grounds the fall is not shown (1.5 times, 0.8 to 2.0). On grounds first sighted after 1823 the first ships struck no more than other ships of the same years, but they had only 23 days there. The best estimate of the time scale goes from 2.4 to about 9 years, but it is loose: 2.4 is not excluded. **The model of learning between family units no longer fits better than the others:** learning from own experience, or losing the easy victims first, fits as well. Learning is not excluded.
+**Whalers' success did fall, but 70 logbooks that list no harpooning at all made the fall look larger and faster.** Without them, whalers still struck about 1.8 times as many whales per sighting day in the first 2.4 years on a ground as 5 to 26 years after its first sighting (95% 1.3 to 2.2). **This is mainly the story of one opening, the grounds first sighted in 1822.** Without those grounds the fall is not shown (1.5 times, 0.8 to 2.0). On grounds first sighted after 1823 the first ships struck no more than ships of the same years on grounds known for at least five years, but they had only 23 days there. The best estimate of the time scale goes from 2.4 to about 9 years, but it is loose: 2.4 is not excluded. **The model of learning between family units no longer fits better than the others:** learning from own experience, or losing the easy victims first, fits as well. Learning is not excluded.
 
 2026-12-23 · check of a published claim on its own data · @solucas1 with Claude Code · [#1834](https://github.com/DenisSergeevitch/whales2human/pull/1834) · [Plan](../../experiments/whalers-plan.md), programs and controls committed before the score (635033a2a) · [Output](../../experiments/whalers-output.txt) · [Replay](../../experiments/README.md#t-1834-whalers) · corrected 2026-12-23 after a review by @siriusfreak, see [Revisions](#revisions)
 
@@ -16,7 +16,7 @@ Their data join two compilations of logbooks. **In 70 of the 194 voyages from Ma
 
 **The ships came home with cargo.** The list of American voyages gives the oil and bone landed. Of the 70, 69 are in it, and all 69 landed some. 40 of the 70 met sperm whales in the area studied. All 40 are in the list, and 37 of them landed sperm oil, median 825 barrels over the 40. Part of it may come from other seas.
 
-**The archive warns of it.** [whalinghistory.org](https://whalinghistory.org/av/logs/maury/about/) says that one of the original indexers did not separate whales struck from whales only seen, above all for voyages from Sag Harbor. All 6 of Maury's voyages from Sag Harbor are among the 70. So are all 4 from Mystic, all 4 from Cold Spring Harbor and 9 of 10 from New London, but only 28 of 113 from New Bedford. For our result this warning matters little: these four ports give only 34 of the 601 days with sperm whales that the 70 voyages add to the two arms. Most come from New Bedford, Nantucket and Fairhaven. For those the cargo is the evidence.
+**The archive warns of it.** [whalinghistory.org](https://whalinghistory.org/av/logs/maury/about/) says that one of the original indexers did not separate whales struck from whales only seen, above all for voyages from Sag Harbor. All 6 of Maury's voyages from Sag Harbor are among the 70. So are all 4 from Mystic, all 4 from Cold Spring Harbor and 9 of 10 from New London, but only 28 of 113 from New Bedford. For our result this warning matters little. The 70 voyages add 601 days with sperm whales to the two arms. Sag Harbor gives 5 of them, the four ports together 34. Most come from New Bedford, Nantucket and Fairhaven. For those the cargo is the evidence.
 
 **No species is ever recorded as struck:**
 
@@ -76,11 +76,13 @@ Added on 23 December, after publication and after the score. @siriusfreak found 
 | Without the grounds first sighted in 1822 | 40 | +0.37 (−0.22 to +0.68) |
 | Only grounds first sighted after 1823 | 23 | −0.12 (−1.44 to +1.03) |
 
-The planned rule left out one early voyage at a time. It could not see that several of them belong to one opening. On grounds first sighted after 1823 the early days gave 0.52 whales a day (0.29 to 0.80, 9 voyages). Ships on long-known grounds in the same calendar years struck 0.67 (0.59 to 0.75). So the later openings show no early excess, but 23 days cannot exclude one.
+The +0.54 without those four rests on one more ship: voyage 1488, 12 days on grounds first sighted in 1819 and 1820, 1.67 whales a day. Without it too, b is +0.24 (−0.46 to +0.89).
 
-**The paper's own curve and models rest on it too.** With all voyages, the model of learning between units leads the one within a unit by 4.7 AIC. Without the grounds of 1822 it leads by 0.2 (10.3 and 10.5), or by 0.9 if whales are met as often as in the full data. Without those grounds and without the 70, no time scale can be fitted, and H3, HX and H2 are all at 15.8.
+The planned rule left out one early voyage at a time. It could not see that several of them belong to one opening. On grounds first sighted after 1823 the early days gave 0.52 whales a day (0.29 to 0.80, 9 voyages, 11 of the days from one ship). In the same calendar years ships on grounds known for 5 to 26 years struck 0.67 (0.59 to 0.75). So the later openings show no early excess, but 23 days cannot exclude one.
 
-**The size depends on leaving out all 70.** The sign does not.
+**The paper's own curve and models rest on it too.** With all voyages, the model of learning between units leads the one within a unit by 4.7 AIC. Without the grounds of 1822 it leads by 0.2 (10.3 and 10.5), or by 0.9 if whales are met as often as in the full data. Without those grounds the curve still gives a fall of 44% in 2.7 years, but it fits no better than a flat line (AIC 10.6 and 10.8; with all grounds −14.4 and −1.9). Without those grounds and without the 70, no time scale can be fitted, and H3, HX and H2 are all at 15.8.
+
+**The size depends on how many of the 70 are left out.** The sign does not.
 
 | Left out | b |
 | --- | ---: |
@@ -91,7 +93,7 @@ The planned rule left out one early voyage at a time. It could not see that seve
 | Only those from Sag Harbor, Mystic, Cold Spring Harbor and New London | +0.94 (+0.51 to +1.27) |
 | Only those from other ports | +0.62 (+0.32 to +0.84) |
 | All but the three that landed no sperm oil | +0.58 (+0.28 to +0.80) |
-| A random half of those with sperm whales, 500 draws | median +0.79 |
+| A random half of those with sperm whales, 500 draws | median +0.80 |
 | All 70 (planned) | +0.57 (+0.28 to +0.80) |
 
 A voyage with few encounters and no strike could also be real bad luck. The numbers alone cannot tell.
@@ -105,7 +107,7 @@ A voyage with few encounters and no strike could also be real bad luck. The numb
 - **Ships that share a season.** Calendar years drawn in place of voyages: +0.57 (+0.24 to +0.78). Any two early voyages left out: +0.41 to +0.70.
 - **Other limits.** Early under 1 or 5 years, late from 10 years, grounds of 500 or 2,000 km, a smooth decay: +0.43 to +0.62, all intervals above 0.
 - **One opening.** Without the grounds first sighted in 1822: +0.37 (−0.22 to +0.68). See [above](#how-far-the-fall-reaches).
-- **Calendar year held fixed:** +0.38 (+0.03 to +0.68). Year and lag go together (correlation 0.87), so this splits them badly. A change across the whole fleet in the late 1820s cannot be told from learning.
+- **Calendar year held fixed:** +0.38 (+0.03 to +0.68). Year and lag go together (correlation 0.87), so this splits them badly. A change across the whole fleet in the late 1820s cannot be told from learning. Inside the late arm the correlation is 0.90.
 - **The same ship early and late (after the score).** Seven voyages have both, with only 19 early days between them. They struck 11 whales then, and 13.2 would be expected from one rate per ship. **So the fall is seen between ships, not within one.** The data are too few to say more.
 - **Second program.** Written separately with pandas. It returns all counts, b = +0.5739 and +0.269 to +0.800. When whole voyages change places between early and late, the raw ratio is reached in under 1 of 1,000 draws.
 

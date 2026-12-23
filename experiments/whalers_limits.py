@@ -48,6 +48,7 @@ top = collections.Counter(d["v"] for d in early).most_common(4)
 print("   four largest early voyages:", ", ".join(f"{v} {n} days, grounds first sighted in {sorted({opened(d) for d in early if d['v'] == v})}" for v, n in top))
 show("planned table", table)
 show("without those four voyages", [d for d in table if d["v"] not in dict(top)])
+show("without those four and voyage 1488", [d for d in table if d["v"] not in {**dict(top), "1488": 0}])
 show("without grounds first sighted in 1822", [d for d in table if opened(d) != 1822])
 print("   early days by year of the first sighting:", dict(sorted(collections.Counter(opened(d) for d in early).items())))
 for name, f in (("first sighted before 1822", lambda k: k < 1822), ("in 1822 and 1823", lambda k: k in (1822, 1823)), ("after 1823", lambda k: k > 1823)):
@@ -58,6 +59,11 @@ struck("late days of the same calendar years as the early days after 1823", [d f
 struck("late days, grounds first sighted after 1823", [d for d in late if opened(d) > 1823])
 show("grounds first sighted after 1823 only", [d for d in table if opened(d) > 1823])
 
+known = [d for d in late if d["year"] in {e["year"] for e in new}]
+print("   of those late days, on grounds first sighted after 1823:", sum(opened(d) > 1823 for d in known))
+struck("the same without them", [d for d in known if opened(d) <= 1823])
+print("   correlation of calendar year and lag inside the late arm: %.2f" % np.corrcoef([d["year"] for d in late], [d["lag"] for d in late])[0, 1])
+
 print("2 the paper's curve and models without the grounds first sighted in 1822")
 speed = C.rate(C.yearly(days)[0])
 for name, use in (("all voyages", days), ("without the 70", clean)):
@@ -66,8 +72,12 @@ for name, use in (("all voyages", days), ("without the 70", clean)):
         f = C.curves(n, s)
         g = C.curves(n, s, speed)
         print(f"   {name}, {part}: days in years 0 to 3 {n[:4].astype(int).tolist()}, struck a day {[round(float(a / b), 2) if b else None for a, b in zip(s[:4], n[:4])]}")
+        k = np.flatnonzero(n > 0)
+        y, w = s[k] / n[k], np.sqrt(n[k])
+        cost = (w * (y - np.average(y, weights=w)) ** 2).sum()
+        flat = len(k) * (np.log(2 * np.pi) + 1 + np.log(cost / len(k))) - np.log(w).sum() + 2
         fall, _, scale = f["exponential"][0]
-        print("      exponential " + (f"fall {100 * fall:.0f}%, scale {scale:.1f} years" if scale < 1000 else "without a limit to its scale, so no curve is found") + "; AIC " + ", ".join(f"{k} {v[1]:.1f}" for k, v in f.items()), "| meeting rate of the full data: " + ", ".join(f"{k[:2]} {g[k][1]:.1f}" for k in g if k[0] == "H"))
+        print("      exponential " + (f"fall {100 * fall:.0f}%, scale {scale:.1f} years" if scale < 1000 else "without a limit to its scale, so no curve is found") + f"; AIC flat line {flat:.1f}, " + ", ".join(f"{k} {v[1]:.1f}" for k, v in f.items()), "| meeting rate of the full data: " + ", ".join(f"{k[:2]} {g[k][1]:.1f}" for k in g if k[0] == "H"))
 
 print("3 only part of the 70 left out")
 for k in (30, 50, 100):
@@ -85,6 +95,7 @@ for name, out in (("those from Sag Harbor, Mystic, Cold Spring Harbor and New Lo
     p = W.arms(days)
     e = [d["early"] for d in p if d["v"] in out]
     show(f"{name}, {len(out)} voyages with {int(sum(e))} early and {int(len(e) - sum(e))} late days", W.arms([d for d in days if d["v"] not in out]))
+print("   days of the 70 from Sag Harbor in both arms:", sum(d["only"] and port.get(d["v"], "").startswith("Sag Harbor") for d in W.arms(days)), "of", sum(d["only"] for d in W.arms(days)))
 print("   late days of the 70 by port:", collections.Counter(" ".join(port.get(d["v"], "?").split()) for d in W.arms(days) if d["only"] and not d["early"]).most_common(6))
 rng = np.random.default_rng(20261226)
 half = []

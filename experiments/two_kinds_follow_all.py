@@ -155,3 +155,5 @@ for pause in (10, 20, 30, 60, 120, 300):
     left = np.array([sum(dx[i] ** 2 for i, r in enumerate(keep) if r["whale"] == w) for w in names])
     six = np.array([w in F.NEW for w in names])
     print(f"   {pause} s: {1 - left[six].sum() / (x[planned] ** 2).sum():.2f} of the contrast in depth in the six whales lies between bouts; inside bouts T %+.3f [%+.3f, %+.3f], with the three %+.3f [%+.3f, %+.3f];" % (*F.pooled(b[six], left[six]), *F.pooled(b, left)), ", ".join(f"{w} {v:+.3f} (S {q:.2f})" for w, v, q in zip(names, b, left)))
+    enough = six & (left >= F.MIN_SXX)
+    print(f"      of the six, enough depth range inside bouts by the planned limit (S {F.MIN_SXX}): {enough.sum()}" + (", with those only T %+.3f [%+.3f, %+.3f]" % F.pooled(b[enough], left[enough]) if enough.sum() > 2 else ""))
