@@ -43426,6 +43426,26 @@ P="$D/env/bin/python"; E=experiments/last-minute
 About a minute each at most. Expect 0 of 10, 1.5 by luck, `a coda is not the usual last step`. `after.py` was written after the score, `review.py` after @abarsegov's comment.
 
 
+## Labels use
+
+[Result](labels-use/README.md) · [Expected output](labels-use/output.txt).
+The budget needs only numpy and the files here. `bouts.csv` comes from the behaviour labels of [#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632): from the folder beside it if it is the pinned version, else from the pinned commit, checked by hash. Python 3.12, numpy 2.3.5, matplotlib 3.11.2 for the figure.
+
+```sh
+P="$D/env/bin/python"; E=experiments/labels-use
+"$P" $E/budget.py
+"$P" $E/figure.py
+"$P" $E/recount.py experiments/behaviour-labels/bouts.csv
+```
+
+Expect 65.6% in deep dives over all hours, 60.9% over valid hours, and 150 deep dives. `budget.py` takes a few seconds. `python3 $E/state_depth.py` prints [the depth of each state](labels-use/state_depth.txt). To make the four small tables again, use the behaviour-labels folder of #1632 as `$B`, the 27 S06 v2 files in `$D/S06` and the S19A table as `$D/s19a.csv`. This needs scipy too.
+
+```sh
+"$P" $E/depths.py "$D/S06" "$B" "$D/out"        # dives.csv, off_whale.csv
+"$P" $E/clock.py "$D/s19a.csv"                  # clock.csv
+"$P" $E/state_depth.py "$D/S06" "$B"            # state_depth.csv, written beside the program
+```
+
 ## Who bends first
 
 [Shared clock bounds](who-bends-first/clock-bounds.md) replay the ten corrected pairs using the printed summary and independent interval checks. Run `python -I experiments/who-bends-first/clock_bounds.py` and `python -I experiments/who-bends-first/clock_bounds_check.py` from the repository root.
