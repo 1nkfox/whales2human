@@ -6,7 +6,6 @@ The report contains derived classes and row locators, never source IPI values.
 import csv
 import hashlib
 import json
-import statistics
 import sys
 from collections import defaultdict
 from decimal import Decimal
@@ -191,8 +190,15 @@ def main(argv):
         else:
             print(f"{item['opportunity']:02d} rows={item['earlier']}/{item['later']} abstain={item['reason']}")
     decisive = [x for x in report if (x["earlier"], x["later"]) in (("1784", "1785"), ("1917", "1918"))]
-    narrow_fail = any(x.get("baseline_class") != "distinct" or x.get("sensitivity") != "stable_one_deletion" for x in decisive)
-    print("decisive_robustness=" + ("FAIL_OR_UNTESTABLE" if narrow_fail else "PASS_ONE_DELETION"))
+    if any(x.get("status") != "scored" for x in decisive):
+        gate = "NOT_MET_MISSING_OR_UNTESTABLE"
+    elif any(x.get("baseline_class") != "distinct" for x in decisive):
+        gate = "NOT_MET_BASELINE_NOT_BOTH_DISTINCT"
+    elif any(x.get("sensitivity") != "stable_one_deletion" for x in decisive):
+        gate = "NOT_MET_ORDINAL_CHANGE"
+    else:
+        gate = "PASS_ONE_DELETION"
+    print("planned_two_distinct_gate=" + gate)
 
 
 if __name__ == "__main__":

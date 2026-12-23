@@ -12253,6 +12253,15 @@ python3 -I experiments/w03_voices.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.
 
 The [plan](w03-voices-plan.md) was frozen before any W03 IPI was viewed. Expect 12 joined S01 opportunities, 1 not joined, 6 May abstentions. Rows 1784/1785 are **distinct** (0.3500 ms). Rows 1917/1918 are **ambiguous** (0.0917 ms). Verdict *UNRESOLVED*; no pair is echo-like. A separate recount from the raw columns gave the same click IPIs.
 
+The [ordinal sensitivity plan](w03-ipi-ordinal-plan.md), [analysis](w03_ipi_ordinal.py) and [independent checker](w03_ipi_ordinal_check.py) test each valid single-entry deletion on the same W03 roster. Give both source paths and a report path; the report contains no IPI values or source rows:
+
+```sh
+python3 -I experiments/w03_ipi_ordinal.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/w03-ipi-ordinal-report.json"
+python3 -I experiments/w03_ipi_ordinal_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/w03-ipi-ordinal-report.json"
+```
+
+Expect 19 opportunities: 12 scored S01 pairs and 7 abstentions (one partial S01 join, six May source gaps). Of 138 eligible deletions, three change a class, all on row 1918: deleting ordinals 3, 4 or 5 moves the already ambiguous 1917/1918 pair to distinct. The distinct 1784/1785 pair is unchanged by all 10 eligible deletions. The planned requirement that both decisive pairs start distinct was not met at baseline; the criterion was not changed after seeing the data. This resolves the one-entry sensitivity question for these rows only, not source identity.
+
 The May pair addendum ([plan](w03-voices-may-plan.md)) needs `sw140b_Coda_27.flac` from the [S04 audio folder](../SOURCES.md#s04-may-recordings) (SHA-256 `d3edd51e6ef61723d626b478cb50713821feb881e2262722135ead9908221ed0`), the matching worksheet, and NumPy, SciPy, `soundfile` and `xlrd==2.0.2`.
 
 ```sh
