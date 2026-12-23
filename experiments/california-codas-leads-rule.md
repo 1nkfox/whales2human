@@ -44,3 +44,16 @@ The runs the finder had listed near the nine leads were already known, so this r
 - **Copy:** at one constant lag, at least 3 clicks and 60% of the judged row have a click of the other row within 3 ms.
 - An item **meets the voice rule** if at least one row is alike and not a copy. All 54 items are counted, because other whales click in most of these files. Only a clear excess of the leads over the 18 rejected runs and 9 empty places would say anything about the leads.
 - Clip 330 is counted the same way, with its own clicks, against clip 181.
+
+---
+
+*Added on 23 December 2026 after the [review of #1686](https://github.com/DenisSergeevitch/whales2human/pull/1686), which showed that clip 68 is the start of a regular click train. Parts B and E had missed it. They use the finder's clicks, and the finder drops a click whose two hydrophone waveforms correlate below 0.6. That happens often when several whales click at once.*
+
+## A look for trains without that filter, written before running it on any item but clip 68
+It was set up on clip 68, where the answer was known. It is not blind for the other leads either, because their surroundings were already printed.
+- **Pairs:** energy peaks on each hydrophone by itself, at the finder's threshold. A pair is two peaks at the row's delay (within 0.2 ms), both within 6 dB of the row's median level. No waveform is compared. Of several within 25 ms the first counts.
+- **Carried on:** the most pairs that continue the row before and after it, each step within 20% of the row's median gap or of twice that gap (one click missed).
+- **Chance:** the same count at every other delay from −6 to 6 ms in steps of 0.1 ms, more than 0.5 ms from the row's. Other whales' trains are among them, which makes the bar stricter.
+- **A train** is shown by at least 3 more clicks and more than the 95th percentile of the other delays. Then part E fails, and part B fails if the first of these clicks lies within 2 largest gaps of the row. A row that failed before stays failed.
+- All 54 items get the same look, so the leads stay comparable with the hidden codas and the rejected runs.
+- For each lead we also carry the row on with its own clicks (8 more steps, varied by 5%, 40 times) and count how often the old part E and this look notice it. Where they do not, a silence says little.

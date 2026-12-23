@@ -6,7 +6,8 @@ and 9 empty places, shuffled (seed 1507), measured alike and drawn on 18 numbere
 With DATA_DIR (holding held-out/*.npz of california_codas.py) it fetches 51 buoy files and the S07 clips, writes the tables, the
 item sounds and the sheets to DATA_DIR/second-look, and says whether they equal the committed ones. It judges nothing: the marks
 in california-codas-leads-marks.csv are those of the one reading (california-codas-leads-reader.md).
-Choice of items, planting, measures and drawing are those of the first run. New after review: voices(), and the item table.
+Choice of items, planting, measures and drawing are those of the first run. New after review: voices(), the item table, and goes_on(),
+which looks for a train without the finder's correlation cut and can turn parts B and E from 1 to 0.
 Needs numpy, scipy, the flac command, and matplotlib for the sheets.
 """
 
@@ -20,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import butter, resample_poly, sosfiltfilt
+from scipy.signal import butter, find_peaks, resample_poly, sosfiltfilt
 
 import array_codas as ac
 import california_codas as ca
@@ -219,6 +220,58 @@ def alike(y, c, times, delay, level):
     return corr(y, times), float(np.percentile([corr(y, rng.choice(ok[:, 0], len(times), False)) for _ in range(300)], 95))
 
 
+def peaks(y):
+    """Energy peaks of each hydrophone by itself (s, dB over noise): the finder's threshold, no waveform compared."""
+    out = []
+    for ch in (0, 1):
+        snr = ac.energy(y, (ch,))[0]
+        p, _ = find_peaks(snr, height=ac.LEVEL, distance=int(0.001 * FS))
+        out.append((p / FS, 10 * np.log10(snr[p])))
+    return out
+
+
+def pairs(tops, delay, level):
+    """Times of the peaks within 6 dB of a level on both hydrophones at one delay (0.2 ms), one per ac.MERGE."""
+    (t, a), (u, b) = tops
+    i = np.clip(np.searchsorted(u, t + delay / 1000), 1, len(u) - 1)
+    i -= t + delay / 1000 - u[i - 1] < u[i] - t - delay / 1000
+    kept = []
+    for v in t[(np.abs(u[i] - t - delay / 1000) <= 0.0002) & (np.abs(a - level) <= 6) & (np.abs(b[i] - level) <= 6)]:
+        if not kept or v - kept[-1] >= ac.MERGE:
+            kept.append(v)
+    return np.array(kept)
+
+
+def chain(t, row):
+    """The most clicks that carry a row on, before and after it, in steps within 20% of its median gap or of twice that."""
+    usual, out = np.median(np.diff(row)), []
+    for sign, at in ((-1, row[0]), (1, row[-1])):
+        k = np.sort(sign * t)
+        k = np.r_[sign * at, k[k > sign * at + 0.005]]
+        n, last = np.full(len(k), -1), np.zeros(len(k), int)
+        n[0] = 0
+        for i in range(1, len(k)):
+            d = (k[i] - k[:i]) / usual
+            for j in np.flatnonzero(((np.abs(d - 1) <= 0.2) | (np.abs(d - 2) <= 0.2)) & (n[:i] >= 0)):
+                if n[j] >= n[i]:
+                    n[i], last[i] = n[j] + 1, j
+        way = [int(n.argmax())]
+        while way[-1]:
+            way.append(last[way[-1]])
+        out.append(sign * k[way[-2::-1]])
+    return out
+
+
+def goes_on(tops, row, delay, level):
+    """Whether a row is a piece of a train, without the finder's correlation cut: the clicks before and after that carry it on,
+    the 95th percentile of their number at other delays, and whether there are at least 3 and more than that."""
+    before, after = chain(pairs(tops, delay, level), row)
+    others = [d for d in np.arange(-60, 61) / 10 if abs(d - delay) > 0.5]
+    chance = float(np.percentile([sum(map(len, chain(pairs(tops, d, level), row))) for d in others], 95))
+    n = len(before) + len(after)
+    return before, after, chance, n >= 3 and n > chance
+
+
 def measure(y, c, it):
     """Parts A to E of the rule."""
     d = it["delay"]
@@ -242,8 +295,11 @@ def measure(y, c, it):
     for a, b in ((row[0, 0] - 10, row[0, 0] - 0.005), (row[-1, 0] + 0.005, row[-1, 0] + 10)):
         t = c[near & (c[:, 0] > a) & (c[:, 0] < b), 0]
         on += int((np.abs(np.diff(t) / np.median(gaps) - 1) < 0.2).sum())
-    parts = (len(row) >= max(4, expected) and row[:, 2].std() <= 0.05, quiet > 2 * gaps.max(), bool(chance) and same >= chance, row[:, 1].std() <= 3, on < 3)
-    return m | {"level_found": float(level), "going_on": on} | dict(zip("ABCDE", map(int, parts), strict=True))
+    before, after, usual, train = goes_on(peaks(y), row[:, 0], d, level)
+    if train:
+        quiet = min([quiet, *(row[0, 0] - before[:1]), *(after[:1] - row[-1, 0])])
+    parts = (len(row) >= max(4, expected) and row[:, 2].std() <= 0.05, quiet > 2 * gaps.max(), bool(chance) and same >= chance, row[:, 1].std() <= 3, on < 3 and not train)
+    return m | {"level_found": float(level), "going_on": on, "joined": len(before) + len(after), "joined_chance": usual} | dict(zip("ABCDE", map(int, parts), strict=True))
 
 
 def voice(y, c, row, times):
@@ -360,10 +416,11 @@ def build(data, table, procs):
     rows = [
         (it["number"], it["kind"], it["lead"], it["file"], it.get("row", ""), num(it["start"], 3), "" if "tag" in it else num(it["end"], 3), num(it["delay"], 2), num(it["level"], 1),
          num(1000 * it["late"], 1) if it.get("echo") else "", it["m"]["found"], it["m"]["whole"], num(it["m"].get("level_found"), 1), it["m"].get("going_on", ""),
+         it["m"].get("joined", ""), num(it["m"].get("joined_chance"), 1),
          *(it["m"][k] for k in "ABCDE"))
         for it in items
     ]  # fmt: skip
-    head = "number,kind,lead,file,finder_row,start_s,end_s,delay_ms,level_db,copy_after_ms,clicks_found,all_found,level_found_db,going_on,A,B,C,D,E"
+    head = "number,kind,lead,file,finder_row,start_s,end_s,delay_ms,level_db,copy_after_ms,clicks_found,all_found,level_found_db,going_on,joined,joined_chance95,A,B,C,D,E"
     others = [(n, clip, k, num(d, 2), num(lv, 1), num(s, 3), num(ch, 3), num(cp, 2), *flags) for it in items for n, clip, k, d, lv, s, ch, cp, *flags in it["voices"]]
     for name, head_, body in ((ITEMS.name, head, rows), (VOICES.name, "number,clip,clicks,delay_ms,level_db,correlation,chance95,copied,alike,copy", others)):
         with (out / name).open("w", newline="") as f:
