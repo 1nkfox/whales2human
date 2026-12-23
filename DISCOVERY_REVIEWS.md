@@ -1,5 +1,7 @@
 # Discovery review history
 
+2026-12-23 · @SeiOkami · [#2030](https://github.com/DenisSergeevitch/whales2human/pull/2030) · No discovery changed. On reused S19A records, local-density label discordance was +0.635 points (95% interval −0.266 to +1.725); the planned association criterion failed. [T02 label-density audit](theories/failed/label-density.md) does not measure confidence or control received level.
+
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
