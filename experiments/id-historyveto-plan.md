@@ -32,3 +32,8 @@ held out and no ID deleted, including 16 known 5130 with one other
 gallery date. Report those hits and errors by date and name. These
 additional queries test losses to eligibility outside the primary folds.
 No tuning or independent localization claim.
+
+Support clarification before scoring. Double deletion on Jan 23, Jan 26
+and Feb 18 can leave only 5727 eligible for retraining. Mark such fits
+unavailable and separately compare all four methods on identical
+retrainable folds. Never count an unavailable fit as correct rejection.
