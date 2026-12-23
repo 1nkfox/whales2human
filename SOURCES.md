@@ -4,6 +4,8 @@ This is the ledger for the work published here. The original researchers collect
 
 **Every PR updates the [use log](#use-log)**, including replications, negative findings, corrections and documentation changes. Cite the source IDs in the experiment log and link to individual entries in the report. When citing a result elsewhere, cite the original data team and paper alongside the relevant version of this project.
 
+| 2026-12-23 | @SeiOkami · [#1918](https://github.com/DenisSergeevitch/whales2human/pull/1918) | [T-103 real versus pseudo issues](theories/failed/turn-reversal-placebo.md) | Reuse the exact S19A `retag.csv` and seven S06 v2 development sensor files from [T-103/#103](https://github.com/DenisSergeevitch/whales2human/pull/103), with pinned hashes in `experiments/inputs.sha256`. S19A event starts/gaps/roles identify annotated real issues and screen pseudo windows; S06 head, roll, pitch and pressure define matching and heading outcomes. No source data redistributed; S19A reuse terms remain unclear and only linked. |
+
 ## Use log
 
 | Date | Owner and PR | Work | Sources and use |
