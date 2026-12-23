@@ -13957,6 +13957,21 @@ python3 -s -E experiments/lead_placebo_interval_check.py "$D" --tau 0.3 --procs 
 
 The first program uses `lead_placebo.py` to build the silences and stops unless it finds the published 1.57, 1.12 to 2.19 and 1.06 to 2.31. Expect `replacement range: whale jackknife, t, 1.0243 to 2.3937`, `spread used: 0.3` and `VERDICT on directional: FRAGILE (largest calibrated p 0.0555)`. Seeds are fixed. No manual steps.
 
+## Two ranges close to 1
+
+[Result](../theories/current/one-whale-ranges.md) · [plan](one-whale-ranges-plan.md) · [first program](one_whale_ranges.py), [output](one-whale-ranges.txt) · [second program](one_whale_ranges_check.py), [output](one-whale-ranges-check.txt). Inputs in `$D` as for [the own-cycle shortage](#own-cycle-shortage). Python 3.12 and numpy 2.3.5.
+
+```sh
+python3 -s -E experiments/one_whale_ranges.py "$D" T-465 --ranges           # 2 s, the ranges alone
+python3 -s -E experiments/one_whale_ranges.py "$D" T-548 --ranges           # 3 s
+python3 -s -E experiments/one_whale_ranges.py "$D" T-465 --procs 5          # with 2,000 studies per world, minutes
+python3 -s -E experiments/one_whale_ranges.py "$D" T-548 --procs 5
+python3 -s -E experiments/one_whale_ranges.py "$D" T-548 --null --studies 1000 --drop 2015-03-02
+python3 -s -E experiments/one_whale_ranges_check.py "$D" T-548 --days --tau 0.6    # the same with T-465 --tau 0
+```
+
+The first program builds its cases with `own_cycle.py` and `join_cycle.py` and stops unless it finds the published ratios and ranges. Expect `replacement range: wearer jackknife, t, 0.5967 to 1.0220, INCLUDES 1` for T-465 and `date jackknife, t, 0.9651 to 3.8329, INCLUDES 1` for T-548.
+
 ## May wearer joining
 
 [T-737](../theories/current/may-wearer-join.md) · [plan](may-wearer-join-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256); sw140b 19, 21 and 26 are not used). The date check also needs [S01](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv` and [S19A](../SOURCES.md#s19a-retagged-deployment) `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`. Both are hash-checked in the scripts and used only for the day-of-year date check. Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.
@@ -44441,3 +44456,28 @@ Each takes under a minute. Expect agreement +0.699, p .0001, `they change togeth
 
 - Plan (`3cc6d386d`): [plan.md](tempo-agreement-scale/plan.md) · Score: [score.py](tempo-agreement-scale/score.py) · Independent check: [check.py](tempo-agreement-scale/check.py) · Post-hoc falsification: [posthoc_falsify.py](tempo-agreement-scale/posthoc_falsify.py) · Report: [tempo-agreement-scale.md](../theories/current/tempo-agreement-scale.md)
 - Run: `python3 -I experiments/tempo-agreement-scale/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"` and `python3 -I experiments/tempo-agreement-scale/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"`
+
+## Strangers
+
+[Result](../theories/current/strangers.md) · [Plan](strangers/plan.md) · [Expected output](strangers/output.txt).
+Needs `clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)) in `$D`. Uses `experiments/companion-stop/` and `experiments/hunt-together/`. Python 3.12.16, numpy 2.2.6.
+
+```sh
+E=experiments/strangers
+python $E/strangers.py "$D/clall.txt" --plan
+for a in 10 180; do
+  python $E/strangers.py "$D/clall.txt" $a
+  python $E/strangers.py "$D/clall.txt" $a 7
+  python $E/checks.py "$D/clall.txt" six $a
+  python $E/checks.py "$D/clall.txt" warm $a
+done
+python $E/recount.py "$D/clall.txt"
+for k in "nomemory 10" "gap 20" "gap 40" "gap 65" "gap 100" "power 25" "power 50"; do
+  python $E/checks.py "$D/clall.txt" ${=k}   # zsh; in bash write $k
+done
+python $E/replay_1351.py "$D/clall.txt"
+python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 in after-tagging/inputs.sha256
+```
+
+About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
+
