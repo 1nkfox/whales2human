@@ -3010,6 +3010,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @vezmenov in [#1619](https://github.com/DenisSergeevitch/whales2human/pull/1619).* No discovery changed. [T-1619 · Two Gulf buoys](theories/failed/buoy-pulses.md) · Both buoys could sample the same source. The small gain over shuffled intervals did not beat local history.
 
+*Reviewed 2026-12-23 in [#2337](https://github.com/DenisSergeevitch/whales2human/pull/2337). No discovery changed. [AIS minutes and recorded sound](experiments/ais-minute-audit/README.md) checks the Monterey exposure index on two reused days. It makes no claim about a listener.*
+
 *Reviewed 2026-12-22 for [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670). No discovery changed and the progress bar is unchanged. [The public Monterey click table](experiments/monterey-accuracy-card.md) lists real pulses, but its rule favours trains near a quarter-second pace, so it should not carry questions about pace. No share of real whale clicks is stated, because the judging failed its own check.*
 
 *Reviewed 2026-12-21 in [#735](https://github.com/DenisSergeevitch/whales2human/pull/735). No discovery changed. [T-735 Restart wait](theories/current/restart-wait.md) had only one date with usable two-way matches.*

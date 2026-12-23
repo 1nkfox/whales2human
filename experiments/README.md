@@ -7427,6 +7427,10 @@ for the array. Look for 0/9 wins on 1987 cue cases, zero joint
 passes at true alignment, and 11, 69 and 1,984 verified rows
 including controls and shifts.
 
+## AIS minutes and recorded sound
+
+[#2337](https://github.com/DenisSergeevitch/whales2human/pull/2337) · [Inputs, command and results](ais-minute-audit/README.md). Compare the two minute series from #1848 with the day totals and hydrophone power.
+
 ## Accuracy of the Monterey click table
 
 [Results](monterey-accuracy-card.md) · [Plan](monterey-accuracy-plan.md) · [note](monterey-accuracy-note.md)
