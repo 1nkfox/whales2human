@@ -1,7 +1,8 @@
 # Discovery review history
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
-*Reviewed 2026-12-20 in [#42](https://github.com/DenisSergeevitch/whales2human/pull/42). No discovery changed. The [overlap-ending forecast](theories/failed/overlap-ending.md) failed on S01, S05 and the frozen May transfer; unmatched excess disappeared beside matched ordinary endings.*
+
+*Reviewed 2026-12-20 in [#42](https://github.com/DenisSergeevitch/whales2human/pull/42). No discovery changed. The [overlap-ending forecast](theories/failed/overlap-ending.md) failed on S01, S05 and the frozen May transfer; unmatched excess disappeared beside matched ordinary endings. A post-review 1 ms S05 timing-tie sensitivity rebuild gave 553/603 versus 552.33 (+0.11 points), changing the small primary sign but not the failed forecast conclusion.*
 
 *Reviewed 2026-12-20 in [#306](https://github.com/DenisSergeevitch/whales2human/pull/306). No discovery changed. The [order-preserving check](discoveries/closing-gap-order.md) uses existing annotations and does not resolve the boundary explanation.*
 

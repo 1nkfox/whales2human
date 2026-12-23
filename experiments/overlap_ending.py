@@ -189,7 +189,7 @@ def load_may(folder):
     return calls, counts
 
 
-def opportunities(calls, counts):
+def opportunities(calls, counts, tie_resolution=Decimal(0)):
     by_recording = defaultdict(list)
     for call in calls:
         by_recording[call.recording].append(call)
@@ -210,6 +210,11 @@ def opportunities(calls, counts):
                 while index < len(group) and group[index].onset < end:
                     other = group[index]
                     if other.role != call.role and other.clicks >= 3:
+                        if (other.onset - start <= tie_resolution
+                                or end - other.onset <= tie_resolution):
+                            counts["timing_tie_candidates"] += 1
+                            index += 1
+                            continue
                         entry = other
                         break
                     index += 1
@@ -396,11 +401,18 @@ def main():
     inputs.add_argument("--may", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--csv", type=Path, help="Write every matched row and its controls")
+    parser.add_argument("--tie-resolution-ms", type=Decimal, default=Decimal(0),
+                        help="Treat entries this close to either gap edge as timing ties")
     args = parser.parse_args()
+    if args.tie_resolution_ms < 0:
+        parser.error("--tie-resolution-ms must be nonnegative")
     source = "dominica" if args.dominica else ("birth" if args.birth else "may")
     path = args.dominica or args.birth or args.may
     calls, counts = load_may(path) if source == "may" else load_calls(source, path)
-    exposed, controls = opportunities(calls, counts)
+    if args.tie_resolution_ms:
+        print(f"Timing-tie sensitivity: {args.tie_resolution_ms} ms from either gap edge")
+    exposed, controls = opportunities(
+        calls, counts, args.tie_resolution_ms / Decimal(1000))
     matches, abstained = match(exposed, controls, counts)
     print_report(source, counts, exposed, controls, matches, abstained, args.details)
     if args.csv:
