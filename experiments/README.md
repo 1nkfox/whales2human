@@ -268,7 +268,7 @@ and its argument to run the original comparison alone.
 
 ## T02 · Period changes
 
-[Plan](period-change/plan.md) · [Replay](../theories/failed/period-change.md#replay). Expect 378 matched histories and 65 May histories.
+[Plan](period-change/plan.md) · [Replay](../theories/failed/period-change.md#replay). Expect 378 matched histories and 65 May histories. [Review checks](period-change/review.py) enumerate the paired date bootstrap.
 
 ## W04 with one endpoint missing
 

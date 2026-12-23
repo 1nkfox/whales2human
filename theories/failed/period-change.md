@@ -1,9 +1,9 @@
 # T02 · Does one role follow a change in the other's period?
 
-**No reliable attraction, delay or leader emerged.** Across 443 histories,
-the next interval moved in the same direction 227 times. Circular shifts
-within recordings expect 227.03. This agreement count is descriptive.
-Overlapping intervals and labels are dependent.
+**The small first-step gain reversed on deleting one date. Adding the
+change lost on both May dates.** This forecast failed its original
+gates. A gain around 2% of development loss remains compatible with
+the date variation. No reliable attraction, delay or leader emerged.
 
 @Nafarion with OpenAI Codex · 2026-12-22 · [Plan and audit notes](../../experiments/period-change/plan.md).
 Following [#1759](https://github.com/DenisSergeevitch/whales2human/pull/1759),
@@ -53,7 +53,8 @@ date with predictions fixed.
 | May |2|.246710|.248856|.248323|.381301|0/2|−.002756 to −.001537|
 | May |3|.195805|.195148|.196307|.208473|1/2|−.001971 to +.003285|
 
-All twelve step-one slopes were positive, as was the transfer slope
+The twelve positive step-one slopes represent ten distinct fits.
+The transfer slope was also positive
 (.08665). Step one had the largest S19A gain, but failed deletion and
 transfer. May step three improved on only one date. At sw140a_Coda_2
 row 7 the observed first change was −.640. Adding the cue moved −.427
@@ -72,6 +73,40 @@ on 87 in May). Two-label blocks lost (.06867 to .06917 on 170 and
 .23414 to .23592 on 65). Requiring a cue at least one second old lost
 on 234 S19A cases (.09796 to .09865) yet helped 39 May cases
 (.25465 to .25286). No stable positive result across sources.
+
+## What this test could miss
+
+2026-12-23 · Post-score checks following [@siriusfreak’s independent
+recount](https://github.com/DenisSergeevitch/whales2human/pull/1830#pullrequestreview-6471640522).
+The initial commit records the exploratory rules. Git alone cannot
+establish when scores first became known. See also [#1771](https://github.com/DenisSergeevitch/whales2human/pull/1771)
+on within-train opening pace and a second annotation.
+
+- On 12 dates the mean first-step gain is .000260, descriptive date
+  standard error .000935. Enumerating the paired date bootstrap with
+  predictions fixed gives a central 95% range of −2.09% to +2.42% of
+  original baseline loss (−2.20% to +2.98% using each draw's baseline).
+  March 31 and April 1 2015 share training sets, as do May 12 and 13
+  2016. Giving the ten distinct fits equal weight gives −2.58% to
+  +2.29% of their baseline. Shared training, repeated animals and few
+  dates limit these descriptive ranges. They do not bound a biological
+  effect or include estimation uncertainty from refitting.
+- March 2 2015 supplied 176/378 histories. Refitting without it gave
+  8/11 wins with change .075830 vs history .076156, shift .076464
+  and no change .114918. The minimum remaining deletion gain was
+  −.000202. Across all 12 single-date refits the change model lost
+  on May 23 every time and on May 20 in 11. Only omitting April 10
+  2015 gave a positive minimum development deletion gain.
+- Five **scored** dates had two tags, four in S19A and May 20.
+  S19A uses label 2 only even where additional labels exist (208/378
+  histories). May pools all Focal-0. Across all same-label intervals
+  in retained blocks before screens, 0/3,495 in S19A (all labels)
+  and 15/481 in May were under a second. Fourteen of the 15 were
+  Focal-0. No-change loss more than doubled in May. With only
+  46 and 19 histories the two dates give a weak transfer test.
+- The post-score agreement count 227 vs 227.03 expected pools dependent
+  rows across panels. There are only 294 + 51 distinct three-start cues
+  among the 378 + 65 histories. Keep the panels separate for inference.
 
 ## 3 · Reciprocal forecasts
 
@@ -129,6 +164,7 @@ done
 export OPENBLAS_NUM_THREADS=1
 python3 -I experiments/period-change/run.py "$D" > "$D/out"
 python3 -I experiments/period-change/check.py "$D" "$D/out"
+python3 -I experiments/period-change/review.py "$D"
 ```
 
 Row lines give variant, date, block, header-inclusive row, intercept,
@@ -137,3 +173,8 @@ four predictions per step in table order. Codex wrote both paths.
 Decimal clocks, independently reconstructed sections and normal equations
 checked all primary and reciprocal forecasts (443, 414 and 403 including
 May). The three sensitivity screens use the main implementation only.
+
+The review script repeats the original case builder. Percentile lines
+1 and 2 use fixed and resampled denominators respectively. Omit lines
+give the four losses in table order, wins, minimum remaining deletion
+gain and May 20 and 23 gains. These are diagnostics after review.
