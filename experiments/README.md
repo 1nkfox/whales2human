@@ -42132,6 +42132,23 @@ share the type in 41 forecasts (excess +0.0268) and not in 238
 105.17 with the template at 113.17 on the same 129" was listed
 without the caveat.*
 
+## After a coda, an approach
+
+[Page](../theories/current/next-approach.md) · [Plan](next-approach/plan.md) · [What the rule says on made-up logs](next-approach/simulation.txt).
+No data are needed for these commands. They use made-up logs. Python 3.11 or newer and numpy.
+
+```sh
+E=experiments/next-approach
+python3 -I $E/next_approach.py --self-test
+python3 -I $E/next_approach.py --example "$D/example"
+python3 -I $E/next_approach.py --log "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
+python3 -I $E/recount.py "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
+python3 -I $E/next_approach.py --simulate
+python3 -I $E/late_check.py
+```
+
+Expect `self-test passed: 600 films counted twice`. For the example, expect 2,981 seconds with 111 starts after a fresh coda, 2,974 seconds with 63 starts after an older one, the results 1.82 and 3.02, and `verdict: yes`. The example has a tripling built in. The recount gives the same counts, 1.8183 and 3.0192. The last two commands take about 15 and 6 minutes. The second of them compares ways to check a yes against the films ([output](next-approach/late_check.txt)). Add `--runs 50` to either for a quick look, or `--scale 5` to `--simulate` for the [larger logs](next-approach/simulation-5x.txt). With a real log, `--log` is run once.
+
 ## Received dive
 
 [T-1611 report](../theories/failed/received-dive.md) · [plan](received-dive-plan.md) · [Burslem et al. S117A](../SOURCES.md#s117a-azores-audit). Python 3.11+ and FFmpeg for the optional film check. Use a directory outside the checkout. Each input is checked against its v1 SHA-256 before use.
