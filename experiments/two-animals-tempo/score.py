@@ -170,7 +170,9 @@ class Corpus:
         labels = sorted({r["label"] for r in rows})
         lab = np.array([labels.index(r["label"]) for r in rows])
         echo = np.zeros((n, n), bool)
-        cert = np.zeros((len(labels), len(labels)), bool)
+        cert = np.zeros(
+            (len(labels), len(labels)), int
+        )  # overlapping coda pairs of two voices
         order = np.argsort(t, kind="stable")
         for p, a in enumerate(order):
             for b in order[p + 1 :]:
@@ -188,7 +190,9 @@ class Corpus:
                 in_b = np.count_nonzero((clicks[a] >= t[b]) & (clicks[a] <= last[b]))
                 in_a = np.count_nonzero((clicks[b] >= t[a]) & (clicks[b] <= last[a]))
                 if in_a >= 2 and in_b >= 2:
-                    cert[lab[a], lab[b]] = cert[lab[b], lab[a]] = True
+                    cert[lab[a], lab[b]] = cert[lab[b], lab[a]] = (
+                        cert[lab[a], lab[b]] + 1
+                    )
         ipi = np.array([r["ipi"] for r in rows])
         good = np.array([r["good"] for r in rows])
         both_good = good[:, None] & good[None, :]
@@ -199,7 +203,8 @@ class Corpus:
             )
             size = both_good & (apart >= SIZE_MIN_MS) & (ratio >= SIZE_RATIO)
             alike = both_good & (apart < SUSPECT_MS)
-        overlap = cert[lab[:, None], lab[None, :]]
+        overlaps = cert[lab[:, None], lab[None, :]]
+        overlap = overlaps > 0
         other = (lab[:, None] != lab[None, :]) & ~echo
         return {
             "idx": idx,
@@ -208,7 +213,8 @@ class Corpus:
             "dt": t[:, None] - t[None, :],
             "echo": echo,
             "size": size,
-            "certified": int(np.triu(cert).sum()),
+            "certified": int(np.triu(cert > 0).sum()),
+            "overlaps": overlaps,
             "echoes": int(np.triu(echo & (lab[:, None] != lab[None, :])).sum()),
             "ALL": other,
             "OVERLAP": other & overlap,
