@@ -66,3 +66,21 @@ curl -fsSL "$base/18896737a9c2e9066acfad9892dd17a129085af2/experiments/id-namere
 python3 -IB experiments/id_nameblind.py ../inputs "$tmp/anchors.csv" "$tmp/queries.csv"
 git diff --exit-code -- experiments/id-nameblind-*.csv
 ```
+
+## Could a refusal rule screen the errors?
+
+Two follow-ups used these same decisions after seeing their outcomes.
+
+1. [Retrospective bound](id-nameambiguity.md). A common rule
+   monotone in total cost, winning margin and worst residual could
+   keep at most eight of ten intact successes while avoiding every
+   false pair from the deletion tests.
+2. [Earlier dates only](id-namefront.md). Rebuilding the acceptance
+   region on prior dates retained five successes and no false pairs.
+   Four successes shared one lag pair on one date. None survived
+   the strict retrospective exclusion of all repeated lag pairs
+   or confidence triples. The fixed radius kept ten correct and two
+   wrong intact pairs and gave seven false pairs under single deletions.
+
+Run these in order after the main replay. The observed absence of
+errors under heavy refusal does not establish a safe operating point.

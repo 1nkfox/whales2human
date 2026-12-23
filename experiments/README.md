@@ -1212,6 +1212,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1201 · Two known names across days](id-verification.md)
 
+[T-2297 · Hiding the two candidate names broke the assisted ordering result](id-nameblind.md)
+
 [T-1392 · Rival days and false names](id-veto.md)
 
 [T-1638 · Early grouping on one array only](id-oneanchor.md)

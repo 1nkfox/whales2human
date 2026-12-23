@@ -1750,6 +1750,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-22 · @SeiOkami · [#1501](https://github.com/DenisSergeevitch/whales2human/pull/1501). No discovery changed. [Caller variability](theories/failed/caller-variability.md) raised matched accuracy from 61.51% to 64.18%, short of the planned gain. The analysis reuses historical catalogue credits.*
 
+*Reviewed 2026-12-23 in [#2297](https://github.com/DenisSergeevitch/whales2human/pull/2297). No discovery changed. [T-2297](theories/failed/id-nameblind.md) The earlier-date refusal rule kept five successes with no observed errors, four sharing one lag pair on one date. The groups were supplied and the masks reuse the same recordings.*
+
 *Reviewed 2026-12-22 in [#1392](https://github.com/DenisSergeevitch/whales2human/pull/1392). No discovery changed. [T-1392](theories/failed/id-veto.md) No matched improvement under any date omission.*
 
 *Reviewed 2026-12-22 in [#1638](https://github.com/DenisSergeevitch/whales2human/pull/1638). No discovery changed. [T-1638](theories/failed/id-oneanchor.md) Recall missed 30% despite just four calls on 146 outsiders.*
