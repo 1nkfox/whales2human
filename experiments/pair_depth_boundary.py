@@ -96,7 +96,8 @@ def main():
     base, grid = [], []
     summary = defaultdict(list)
     bracketing_by_date = defaultdict(list)
-    grid_signs = defaultdict(lambda: [set(), set(), set()])
+    grid_signs = defaultdict(lambda: [set() for _ in range(6)])
+    floor_grid_flips = defaultdict(lambda: [0, 0, 0])
     offsets = range(-2, 3)
     for a, b, overlap, agreed in kept:
         pair = (a, b)
@@ -115,14 +116,22 @@ def main():
         summary[day].append((unc, flo))
         for da in offsets:
             for db in offsets:
-                val = metrics(score_pair(pair, traces, da, db), True)
+                raw_v = score_pair(pair, traces, da, db)
+                unc_val = metrics(raw_v, False)
+                val = metrics(raw_v, True)
                 grid.append({"date": day, "a_row": a.line, "b_row": b.line,
                              "a_offset_samples": da, "b_offset_samples": db,
-                             "gap_change": val[0], "a_contribution": val[1],
-                             "b_contribution": val[2]})
+                             "unclipped_gap_change": unc_val[0],
+                             "unclipped_a_contribution": unc_val[1],
+                             "unclipped_b_contribution": unc_val[2],
+                             "clipped_gap_change": val[0],
+                             "clipped_a_contribution": val[1],
+                             "clipped_b_contribution": val[2]})
                 bracketing_by_date[day].append(val)
-                for j, x in enumerate(val):
+                for j, x in enumerate((*unc_val, *val)):
                     grid_signs[a.line, b.line][j].add(sign(x))
+                for j, (u, f) in enumerate(zip(unc_val, val)):
+                    floor_grid_flips[a.line, b.line][j] += sign(u) != sign(f)
     if len(base) != 127 or len(grid) != 127 * 25:
         raise ValueError(f"unexpected retained counts: {len(base)} base, {len(grid)} grid")
     write_csv(dest / "pairs.csv", base)
@@ -141,8 +150,10 @@ def main():
               "floor_sign_flips", sum(sign(v[0][0]) != sign(v[1][0]) for v in vals),
               "bracket_gap_minmax", min(v[0] for v in bracketing_by_date[day]),
               max(v[0] for v in bracketing_by_date[day]),
-              "bracket_noninvariant_pairs", sum(len(grid_signs[(r["a_row"], r["b_row"])][0]) > 1
-                                                 for r in base if r["date"] == day))
+              "bracket_unclipped_gap_noninvariant", sum(len(grid_signs[(r["a_row"], r["b_row"])][0]) > 1
+                                                         for r in base if r["date"] == day),
+              "bracket_floored_gap_noninvariant", sum(len(grid_signs[(r["a_row"], r["b_row"])][3]) > 1
+                                                       for r in base if r["date"] == day))
     print("equal_date_mean_unclipped", np.mean([np.mean([v[0][0] for v in summary[d]])
                                                    for d in sorted(summary)]),
           "equal_date_mean_clipped", np.mean([np.mean([v[1][0] for v in summary[d]])
@@ -153,9 +164,23 @@ def main():
               "clipped_mean", np.mean([v[1][0] for v in vals]))
     print("overall", "floor_sign_flips", sum(sign(v["unclipped_gap_change"]) !=
                                               sign(v["clipped_gap_change"]) for v in base),
-          "gap_bracket_noninvariant", sum(len(grid_signs[x][0]) > 1 for x in grid_signs),
-          "a_contribution_noninvariant", sum(len(grid_signs[x][1]) > 1 for x in grid_signs),
-          "b_contribution_noninvariant", sum(len(grid_signs[x][2]) > 1 for x in grid_signs))
+          "unclipped_gap_noninvariant", sum(len(grid_signs[x][0]) > 1 for x in grid_signs),
+          "unclipped_a_share_noninvariant", sum(len(grid_signs[x][1]) > 1 for x in grid_signs),
+          "unclipped_b_share_noninvariant", sum(len(grid_signs[x][2]) > 1 for x in grid_signs),
+          "floored_gap_noninvariant", sum(len(grid_signs[x][3]) > 1 for x in grid_signs),
+          "floored_a_share_noninvariant", sum(len(grid_signs[x][4]) > 1 for x in grid_signs),
+          "floored_b_share_noninvariant", sum(len(grid_signs[x][5]) > 1 for x in grid_signs),
+          "floor_induced_grid_flip_configurations", [sum(v[j] for v in floor_grid_flips.values()) for j in range(3)],
+          "floor_induced_grid_flip_pairs", [sum(v[j] > 0 for v in floor_grid_flips.values()) for j in range(3)])
+    for rows in (("2151", "2436"), ("1350", "1501")):
+        rr = [g for g in grid if (str(g["a_row"]), str(g["b_row"])) == rows]
+        print("example", rows, "n", len(rr),
+              "unclipped gap range", min(g["unclipped_gap_change"] for g in rr),
+              max(g["unclipped_gap_change"] for g in rr),
+              "positive unclipped", sum(sign(g["unclipped_gap_change"]) > 0 for g in rr),
+              "positive floored", sum(sign(g["clipped_gap_change"]) > 0 for g in rr),
+              "unclipped B signs", sorted({sign(g["unclipped_b_contribution"]) for g in rr}),
+              "floored B signs", sorted({sign(g["clipped_b_contribution"]) for g in rr}))
     print("derived outputs", dest)
 
 

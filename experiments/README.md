@@ -44310,7 +44310,7 @@ python3 -I experiments/pair_depth_boundary.py "$D"
 python3 -I experiments/pair_depth_boundary_check.py "$D"
 ```
 
-Expected: 127 pairs, 3,175 bracket configurations, one zero-floor sign reversal, and 25 pairs whose gap-change sign varies across the bracket grid. These are exploratory diagnostics on three spent dates, not sensor-accuracy estimates.
+Expected: 127 pairs, 3,175 bracket configurations. Floor clipping reverses nominal gap sign once. Across configurations, unclipped/floored gap signs vary in 26/25 pairs; A-share signs in 12/12; B-share signs in 9/10. In 2151/2436, raw gap changes span −0.089 to +0.047 m (5/25 positive), while floored gap is positive in all 25; B-share signs vary. In 1350/1501, B-share signs also vary. These are exploratory diagnostics on spent dates, not sensor-accuracy estimates.
 ### T-680 categorical form-profile follow-up
 
 The [frozen comparison](form-profile-area-vs-clan-plan.md) and [result](../theories/current/crossclan.md#follow-up-categorical-form-profiles-2026-12-23) compare same-clan other-area donors with same-area other-clan donors. Put the S02 v2 CSV at `$F`; use Python 3.11+ and an output directory `$D` outside the checkout. The scorer verifies the pinned SHA and writes target-cell and per-form weights, conditional log-loss differences, and weighted contributions. Form weights sum to one and weighted form contributions sum to the fixed overall delta (both are asserted by the two programs).

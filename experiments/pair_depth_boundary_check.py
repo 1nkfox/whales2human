@@ -38,6 +38,8 @@ def main(root):
     bracket = read_csv(out / "bracketing.csv")
     assert len(pairs) == 127 and len(bracket) == 3175
     floor_flips, grid_flips = [], []
+    sign_sets = {}
+    floor_config_flips = [0, 0, 0]
     for pair in pairs:
         a, b = source[int(pair["a_row"])], source[int(pair["b_row"])]
         expected_tags = (a["REC"][2:6], b["REC"][2:6])
@@ -73,29 +75,49 @@ def main(root):
         keys = (pair["a_row"], pair["b_row"])
         values = [r for r in bracket if (r["a_row"], r["b_row"]) == keys]
         assert len(values) == 25
+        signs = [set() for _ in range(6)]
         for r in values:
             da, db = int(r["a_offset_samples"]), int(r["b_offset_samples"])
-            a0 = max(0, float(np.median(tags[expected_tags[0]][idxs[0]+da-9:idxs[0]+da+1])))
-            a1 = max(0, float(np.median(tags[expected_tags[0]][idxs[0]+da+41:idxs[0]+da+51])))
-            b0 = max(0, float(np.median(tags[expected_tags[1]][idxs[1]+db-9:idxs[1]+db+1])))
-            b1 = max(0, float(np.median(tags[expected_tags[1]][idxs[1]+db+41:idxs[1]+db+51])))
-            replay_gap = abs(a0-b0)-abs(a1-b1)
-            assert abs(replay_gap-float(r["gap_change"])) < 1e-12
-        signs = {((float(r["gap_change"]) > 1e-12) - (float(r["gap_change"]) < -1e-12)) for r in values}
-        for r in values:
-            assert abs(float(r["a_contribution"]) + float(r["b_contribution"]) -
-                       float(r["gap_change"])) < 1e-10
-        if len(signs) > 1:
-            grid_flips.append((pair["date"], *keys, min(float(r["gap_change"]) for r in values),
-                               max(float(r["gap_change"]) for r in values)))
+            a0 = float(np.median(tags[expected_tags[0]][idxs[0]+da-9:idxs[0]+da+1]))
+            a1 = float(np.median(tags[expected_tags[0]][idxs[0]+da+41:idxs[0]+da+51]))
+            b0 = float(np.median(tags[expected_tags[1]][idxs[1]+db-9:idxs[1]+db+1]))
+            b1 = float(np.median(tags[expected_tags[1]][idxs[1]+db+41:idxs[1]+db+51]))
+            raw_v = (a0,b0,a1,b1)
+            clipped_v = tuple(max(0.0,v) for v in raw_v)
+            for prefix, v in (("unclipped", raw_v), ("clipped", clipped_v)):
+                x0,y0,x1,y1=v
+                gap=abs(x0-y0)-abs(x1-y1)
+                ca=.5*((abs(x0-y0)-abs(x1-y0))+(abs(x0-y1)-abs(x1-y1)))
+                cb=.5*((abs(x0-y0)-abs(x0-y1))+(abs(x1-y0)-abs(x1-y1)))
+                assert abs(gap-float(r[prefix+"_gap_change"])) < 1e-12
+                assert abs(ca-float(r[prefix+"_a_contribution"])) < 1e-12
+                assert abs(cb-float(r[prefix+"_b_contribution"])) < 1e-12
+                assert abs(ca+cb-gap) < 1e-10
+            raw_vals=[float(r[k]) for k in ("unclipped_gap_change","unclipped_a_contribution","unclipped_b_contribution")]
+            clip_vals=[float(r[k]) for k in ("clipped_gap_change","clipped_a_contribution","clipped_b_contribution")]
+            for j,(u,f) in enumerate(zip(raw_vals,clip_vals)):
+                signs[j].add((u>1e-12)-(u< -1e-12))
+                signs[j+3].add((f>1e-12)-(f< -1e-12))
+                floor_config_flips[j] += ((u>1e-12)-(u< -1e-12)) != ((f>1e-12)-(f< -1e-12))
+        sign_sets[keys]=signs
+        if len(signs[0]) > 1 or len(signs[3]) > 1:
+            grid_flips.append((pair["date"], *keys))
     print("independent primary check: 127/127 gap changes matched to <1e-12 m")
     print("floor sign flips:", floor_flips)
-    print("bracket sign changes:", len(grid_flips), "first five:", grid_flips[:5])
-    pivotal = next(r for r in pairs if (r["a_row"], r["b_row"]) == ("2151", "2436"))
-    print("surface-floor counterexample:", pivotal["date"], pivotal["a_tag"], pivotal["b_tag"],
-          "raw depths", pivotal["unclipped_a0"], pivotal["unclipped_b0"],
-          "to", pivotal["unclipped_a1"], pivotal["unclipped_b1"],
-          "gap change raw/floored", pivotal["unclipped_gap_change"], pivotal["clipped_gap_change"])
+    print("gap sign noninvariant pairs (raw/floored):",
+          sum(len(v[0])>1 for v in sign_sets.values()),sum(len(v[3])>1 for v in sign_sets.values()))
+    print("A-share sign noninvariant pairs (raw/floored):",
+          sum(len(v[1])>1 for v in sign_sets.values()),sum(len(v[4])>1 for v in sign_sets.values()))
+    print("B-share sign noninvariant pairs (raw/floored):",
+          sum(len(v[2])>1 for v in sign_sets.values()),sum(len(v[5])>1 for v in sign_sets.values()))
+    print("floor-induced offset sign flips by gap/A/B:", floor_config_flips)
+    for ids in (("2151","2436"),("1350","1501")):
+        vals=[r for r in bracket if (r["a_row"],r["b_row"])==ids]
+        print("example", ids,
+              "raw gap min/max", min(float(r["unclipped_gap_change"]) for r in vals), max(float(r["unclipped_gap_change"]) for r in vals),
+              "raw positive", sum(float(r["unclipped_gap_change"])>1e-12 for r in vals),
+              "floored positive", sum(float(r["clipped_gap_change"])>1e-12 for r in vals),
+              "B raw/floored signs", sorted(sign_sets[ids][2]), sorted(sign_sets[ids][5]))
 
 
 if __name__ == "__main__":
