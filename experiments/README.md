@@ -1,5 +1,16 @@
 # Reproduce the findings
 
+## T-1479 · G4 missing-type bound
+
+[#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050) · [Result and limits](greeting/g4-label-bound/README.md) · [Frozen plan](greeting/g4-label-bound/plan.md). With the pinned S02 v2 CSV outside the checkout at `$D/S02/pacific_coda_data.csv`, run:
+
+```sh
+python -I experiments/greeting/g4-label-bound/score.py "$D/S02/pacific_coda_data.csv"
+python -I experiments/greeting/g4-label-bound/check.py "$D/S02/pacific_coda_data.csv"
+```
+
+Expect 196 date groups, G4 lower and upper bounds `0.062429829` and `0.079151108`, and an independent tiny-partition check. Input SHA-256 is `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`. Publish no source rows or coordinates.
+
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
 

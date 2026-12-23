@@ -50,6 +50,12 @@ The first version had 164 Pacific days and p = .036 for G2, and said "not shown"
 
 The effect gathers at the end, as a real one would. The plain reasons are also at the end. When a group leaves, fewer whales may be left calling, and one whale repeats its own type. Recordists may stop during a run of one type. In older catalogues late calls may have been typed or numbered in another way. We cannot tell these apart without callers and sound.
 
+## Do omitted types explain the G4 lead?
+
+In [#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050), an adversarial completion of the missing S02 type labels kept each possible new type within one click count. Across the same 196 dates, canonical G4 was +0.07099 with every untyped call unique. Its exact lower and upper bounds were **+0.06243 to +0.07915**. Even the assignment that most reduced G4 left a positive contrast. All-missing-as-one gives +0.06595, close to the original sampled-turn +0.066; that cross-count bucket is a reproduction check, not an admissible completion. An independent recount matched the date count, contrasts and eligible edges; exhaustive tiny partition checks agreed. This rules out these count-preserving missing labels as a full explanation of the catalogue contrast. It does not settle who repeats, why calls cluster near the archive's end, or whether whales greet or say goodbye.
+
+The result page and replay are in [the G4 missing-type bound](../../experiments/greeting/g4-label-bound/README.md). The next decisive test remains a continuous encounter recorded from the arrival of a second group through its departure, with known callers.
+
 ## What this excludes
 
 If a quarter of the first three calls were the clan's commonest type in place of an ordinary one, G1 would find it in every Pacific set and in 66% of Mediterranean ones. A replacement by one in ten is found in 50% of Pacific sets. Greetings made of *any* types drawn as usual cannot be seen by typicality at all.
