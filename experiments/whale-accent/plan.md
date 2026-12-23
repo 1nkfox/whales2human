@@ -101,3 +101,13 @@ whales instead. A test that fails at s = 1.10 is **undecided**, with the smalles
 
 A second program, written from this plan with the standard library only, must match all counts, whole-cell D to 1e−9 and class
 means to .01. Only counts and distances are published.
+
+## Gate result, recorded before the score
+
+Share of made-up worlds detected ([gate.txt](gate.txt)). D1 and D2 pass. **D3 fails** and is undecided whatever it shows.
+
+| Test | s = 1.00 | 1.03 | 1.05 | 1.075 | 1.10 | 1.15 | Spacing, 1.10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| D1, bootstrap | .013 | .233 | .730 | .997 | 1 | 1 | 1 |
+| D2 | .060 | .467 | .973 | 1 | 1 | 1 | 1 |
+| D3 | .047 | .050 | .090 | .117 | .173 | .300 | .323 |
