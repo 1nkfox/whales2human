@@ -33,7 +33,7 @@ python -I experiments/s02_duplicate_collision.py "$D/S02/pacific_coda_data.csv" 
 python -I experiments/s02_duplicate_collision_check.py "$D/S02/pacific_coda_data.csv" --permutations 9999 --seed 5601
 ```
 
-Both programs must verify the pinned SHA before parsing. The checker will independently parse decimals, rebuild panels and pair counts, and verify the observed rate and permutation summary. It must also report exclusions by reason and all supported date-level counts. No scored output has been inspected; any code-time method change will be dated here before the first score.
+Both programs verify the pinned SHA before parsing. The checker independently parses decimals, rebuilds panels and pair counts, and verifies the observed rate and permutation summary. It also reports exclusions by reason and all supported date-level counts. At the original plan freeze no scored output had been inspected; all four implementation notes below were recorded before the first complete scoring run.
 
 ## Dated implementation note — 2026-12-23, before scoring
 
