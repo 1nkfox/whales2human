@@ -31,6 +31,8 @@ Expect 2 beats in 89 windows off the whale (2 of 68 in the second program) and 2
 
 `python3 -I experiments/sleeping-heart/rivals.py "$D/S06" "$D/clall.txt"` was written after an independent check: random phases as chance level (28 of 28 rests, 22 of 27 glides) and the stroke rate of each tag against its beat.
 
+`python3 -I experiments/sleeping-heart/gusts.py "$D/S06"` repeats test 3 against copies that keep the gusts of the real record (24 of 28 rests, about four minutes, or give single tags to run them side by side).
+
 [results/beat_times.csv](results/beat_times.csv) lists the pushes of the clearest two minutes of a rest on five tags, in seconds since tag on, for anyone who has the original sound. They come from the envelope of `score.py` (peaks at least 60% of the period apart). Single times can be off by some tenths of a second.
 
 [Fourth plan](plan-4.md): `new.py` on a folder with 14_106b, 15_085a and 15_090a, output in `results/short.txt`. A beat in 6 of 6 short rests.
