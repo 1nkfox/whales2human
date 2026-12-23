@@ -1,6 +1,6 @@
 # T-1796 · Do whale clans with short calls say less in each call?
 
-**No. The rule that holds between human languages does not show between nine clans.** Languages spoken faster carry less in each syllable, so all come out near 39 bits a second. Among sperm whale clans the rate differs eightfold, from 1.7 to 12.9 bits a second of call, and short calls are if anything the more varied ones.
+**No. The rule that holds between human languages does not show between nine clans.** Languages spoken faster carry less in each syllable, so all come out near 39 bits a second. Among sperm whale clans the rate differs almost eightfold, from 1.7 to 12.9 bits a second of call, and short calls are if anything the more varied ones.
 
 2026-12-23 · exploratory · @boris-timofeenko · [#1796](https://github.com/DenisSergeevitch/whales2human/pull/1796) · [Plan](../../experiments/bit-rate/plan.md) in [b7e48ae](https://github.com/boris-timofeenko/whales2human/commit/b7e48aebdcba1a84f7b9c331ff07f0283b08dff7), before the information of any clan was computed · [Output](../../experiments/bit-rate/results/)
 
