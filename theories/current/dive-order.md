@@ -25,7 +25,7 @@ Konrad and colleagues published 25,001 photographs of named whales with their ti
 | **Without both, 195** | **51.3%** | **.41** |
 | 2015 alone, without Knife, 51 | 74.5% | .020 |
 
-**A second agent recounted it** from [a page of method in words](../../experiments/dive-order/recount/METHOD.md) and got the same 303 and 63.7%. It found what we had missed: we had left out one whale at a time, and it left out Knife and 2015 together. It also found that a tendency of each whale explains the result as well as a habit of each pair, and that of 28 whales only Knife stands out after correction for looking at all of them.
+**A second agent recounted it** from [a page of method in words](../../experiments/dive-order/recount/METHOD.md) and got the same 303 and 63.7%. It found what we had missed: we had left out one whale at a time, and it left out Knife and 2015 together. It also found that a tendency of each whale explains the result as well as a habit of each pair, and that of 28 whales only Knife stands out after correction for looking at all of them. @siriusfreak later rebuilt the order from the raw table without our code and got every number.
 
 **Other weak points.**
 - The order is that of the photographs, from one boat. If the photographer tends to take one whale first when several leave within seconds, we cannot see it.
@@ -36,22 +36,23 @@ Konrad and colleagues published 25,001 photographs of named whales with their ti
 
 The same photographs give what tag data here lacked: a second clock. When the wearer of a tag is photographed as it dives, the camera and the depth record of the tag show the same moment. On ten days the two agree to a few seconds in at least two dives ([all fits](../../experiments/dive-order/clocks.txt)).
 
-| Day | Tags | Dives that fit | `TagOnTime` of S19A less camera |
+| Day | Tags | Dives that fit, tag by tag | `TagOnTime` of S19A less camera |
 | --- | --- | ---: | ---: |
-| 16 April 2014 | 106a, 106b | 5 of 5 | −4 to −2 s |
-| 24 April 2014 | 114a, 114b | 2 of 3 | −8 and −6 s |
-| 29 April 2014 | 119a, 119b | 4 of 4 | +4 to +6 s |
+| 16 April 2014 | 106a, 106b | 3 of 3, 2 of 2 | −4 to −2 s |
+| 24 April 2014 | 114a, 114b | 1 of 2, 1 of 1 | −8 and −6 s |
+| 29 April 2014 | 119a, 119b | 1 of 1, 3 of 3 | +4 to +6 s |
 | 2 March 2015 | 061b | 3 of 4 | +39 to +40 s |
-| 19 March 2015 | 078a, 078b, 078c | 3 of 12 | 078b +251 to +252 s, 078c +195 s |
+| 19 March 2015 | 078a, 078b, 078c | **0 of 3,** 2 of 6, 1 of 3 | 078b +251 to +252 s, 078c +195 s |
 | 26 March 2015 | 085a | 2 of 3 | +196 to +197 s |
-| 31 March 2015 | 090a, 090b | 6 of 6 | +159 to +166 s, 090b an hour less |
-| **1 April 2015** | 091a, 091b | 7 of 7 | **an hour less,** −3,440 to −3,436 s |
+| 31 March 2015 | 090a, 090b | 3 of 3, 3 of 3 | +159 to +166 s, 090b an hour less |
+| **1 April 2015** | 091a, 091b | 6 of 6, 1 of 1 at the edge | **an hour less,** −3,440 to −3,436 s |
 | **7 April 2015** | 097a | 5 of 6 | **an hour less,** −3,436 to −3,434 s |
-| **10 April 2015** | 100a, 100b | 9 of 9 | **an hour less,** −3,436 to −3,431 s |
+| **10 April 2015** | 100a, 100b | 3 of 3, 6 of 6 | **an hour less,** −3,436 to −3,431 s |
 
 - **The hour is an error of the tag log.** On 7 and 10 April the first whales were photographed at 5:51 and 5:52, with the sun 2 degrees below the horizon. If the camera were an hour fast, that would have been in full night, 16 degrees below. So add an hour to `TagOnTime` of 091a, 091b, 097a, 100a and 100b before using the time of day. For 078a and 090b the hour was known ([#345](https://github.com/DenisSergeevitch/whales2human/pull/345), [#979](https://github.com/DenisSergeevitch/whales2human/pull/979)).
 - **Three pairs whose clocks no shared sound could confirm** now have a check: 106a and b agree within 2 s, 100a and b within 5 s, 114a and b within 2 s from one dive each. [T-1363](dive-in-step.md) uses all three, and [#2003](https://github.com/DenisSergeevitch/whales2human/pull/2003) the last.
 - **1 April was corrected** after [a check by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/2023#issuecomment-7986429467). The depth record of 091a leaves out 11.23 s after 6,432 s ([T-429](../failed/next-click.md)). With them added, all seven dives fit and not five. The one of 091b lies about 5 s from the rest, at the edge of the rule.
+- **What rests on what,** as [@siriusfreak asked](https://github.com/DenisSergeevitch/whales2human/pull/2023#issuecomment-7986658032). Tags of 29 April 2014, 19 and 31 March and 1 April 2015 are tied to each other by sounds that both recorded (T-1229), and share one hour and one camera shift. So 078a has no fit of its own and stands on 078b and 078c. 091b has one dive at the edge, and its hour stands mainly on 091a. The sun decides 7 and 10 April only. For 1 April the hour follows from the days around it: the camera is 160 s behind the tags on 31 March, and the same 160 s less an hour on 1 April and nearly so on 7 and 10 April.
 - `TagOnTime` of 078b is about a minute off against its own day, as shared sounds had shown (T-1229).
 
 ## A listener test that we did not run
