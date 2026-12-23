@@ -170,6 +170,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). No discovery changed. The [T03 follow-up check](theories/current/endings.md#first-check-on-existing-annotations) found no early same-label resumption after W01 endings, the [floor comparison](theories/current/endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers) was withdrawn because S05 labels are reproduced by overlap order, and the [W01 rescore](theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) kept the birth result under an end-only sensitivity.*
 
+*Reviewed 2026-12-20 in [#42](https://github.com/DenisSergeevitch/whales2human/pull/42). No discovery changed. The [overlap-ending forecast](theories/failed/overlap-ending.md) failed on S01, S05 and the frozen May transfer; unmatched excess disappeared beside matched ordinary endings. A post-review 1 ms S05 timing-tie sensitivity rebuild gave 553/603 versus 552.33 (+0.11 points), changing the small primary sign but not the failed forecast conclusion.*
+
 *Reviewed 2026-12-20 in [#306](https://github.com/DenisSergeevitch/whales2human/pull/306). No discovery changed. The [order-preserving check](discoveries/closing-gap-order.md) uses existing annotations and does not resolve the boundary explanation.*
 
 *Reviewed 2026-12-20 in [#109](https://github.com/DenisSergeevitch/whales2human/pull/109). No discovery changed. The [source check](experiments/source-audit.md) helps distinguish credits across branches.*

@@ -2014,6 +2014,28 @@ baseline and proposed pace in ms, matched donors and comparison
 groups. Error rows give date, target count, baseline, proposed
 error and gain. Keep the detailed output outside the checkout.
 
+## Overlap entry and early endings
+
+[T-42](../theories/failed/overlap-ending.md) tested whether a different role entering an ongoing coda predicted at most two further focal clicks. The apparent unmatched excess disappeared beside controls matched on recording, role, click number, elapsed time, previous pace and feasible cue offset. Use the S01, S04 and S05 files already identified above; the script checks their hashes. S01 and S05 need no third-party package. S04 needs `xlrd==2.0.2` in an isolated environment.
+
+```sh
+python3.11 -I experiments/overlap_ending.py \
+  --dominica "$D/S01/sperm-whale-dialogues.csv" \
+  --csv experiments/overlap-ending-dominica.csv
+python3.11 -I experiments/overlap_ending.py \
+  --birth "$D/S05/Haifa_annotations.csv" \
+  --csv experiments/overlap-ending-birth.csv
+python3.11 -I experiments/overlap_ending.py \
+  --birth "$D/S05/Haifa_annotations.csv" --tie-resolution-ms 1 \
+  --csv experiments/overlap-ending-birth-ties-1ms.csv
+python3.11 -m venv "$D/t42-env"
+"$D/t42-env/bin/python" -m pip install xlrd==2.0.2
+"$D/t42-env/bin/python" -I experiments/overlap_ending.py \
+  --may "$D/S04" --csv experiments/overlap-ending-may.csv
+```
+
+Expect **114/132 versus 114.8333 expected** in S01, **558/612 versus 558.8333** in S05 and **15/19 versus 15.0000** in S04. The three committed primary manifests reproduce every matched focal row, outcome, expectation and control locator. The separate 1 ms S05 timing-tie rebuild expects **553/603 versus 552.3333**, advantage **+0.001106**; this sensitivity does not change the frozen negative conclusion. Add `--details` for all misses and abstentions. The [original plan](overlap-ending-plan.md) preserves the decision thresholds and checksum correction; the [May plan](overlap-ending-may-plan.md) froze the two-date transfer before scoring.
+
 ## Recipient pace
 
 [T02 · next marked opening](../theories/failed/recipient-pace.md) tests the
