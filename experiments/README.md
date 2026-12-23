@@ -420,6 +420,27 @@ Expect 16,654 primary donor rows, intact 4/6 versus 5 expected, right-deleted
 seven and none matching. The intact result with four-click rows restored is
 5/19 versus 4, and the three newcomers still have no qualifying mild peers.
 
+## Oregon Offshore hydrophones
+
+[Result](oregon-pair/README.md) · [S-OOI](../SOURCES.md#s-ooi-oregon-offshore-hydrophones) · [output](oregon-pair/output.txt).
+Tables and figure need Python 3.11 or newer and nothing else. Reading sound also needs numpy, scipy,
+numba and obspy. `check.py` imports its neighbours, so use `-s -E`, not `-I`.
+
+```sh
+O=experiments/oregon-pair
+python3 -I $O/table.py            # dates.csv and all counts, no download, a second
+python3 -I $O/figure.py           # presence.svg
+"$P" -s -E $O/check.py            # rules on made-up clicks, then six slots read again, 0.35 GB
+"$P" -s -E $O/check.py --files 20 # 20 more slots at random
+"$P" -s -E $O/check.py --all OUT.csv # all 2,540 slots, 142 GB
+```
+
+Expect [output.txt](oregon-pair/output.txt), with `files with a whale 61 of 606 (10%)` for autumn, and `0 differences`.
+With Python 3.12.3, numpy 2.3.5, scipy 1.16.3, numba 0.68.1 and obspy 1.5.2, on 23 December all 2,540 slots (3,653 files, 142 GB) were read again from sound and every value
+except `first_rule` came out equal to `files.csv`. `check.py` stops at a file whose SHA-256 is not in [inputs.csv](oregon-pair/inputs.csv).
+No sound is stored. The planting ([results](oregon-pair/planting.csv)), the shuffled copies under the first rule, the `first_rule` column and the pictures
+for the judges are described in the page and not repeated by these commands.
+
 ## T-1879 · Does the background drop after a strong click?
 
 [Result and input versions](../theories/current/floor-dip.md) · [Plan](floor-dip/plan.md) · [Analysis](floor-dip/run.py) · [Check](floor-dip/check.py)
