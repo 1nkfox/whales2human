@@ -19,6 +19,7 @@ python3 -I $E/dip.py DIR                 # are the axes sound
 python3 -I $E/groups.py DIR              # after review: without the files in m
 python3 -I $E/population.py DIR          # after review: Southern and Northern Residents
 python3 -I $E/headings.py DIR            # after review: is a file mirrored?
+python3 -I $E/shore.py DIR               # after review: does the side hang on the heading?
 python3 -I $E/figure.py DIR side.png
 ```
 

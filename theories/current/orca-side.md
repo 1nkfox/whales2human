@@ -60,8 +60,11 @@ Looked at after the score and after the review (`population.py`). The two popula
 | Beyond 90 degrees | 67%, 4 tags | 37%, 15 tags | .01 |
 | The same without 10_264m | 60%, 3 tags | 37% | .07 |
 | Full turns | 86%, 3 tags | 58%, 8 tags | .13 |
+| Second program, beyond 135 degrees | 70%, 4 tags | 41%, 11 tags | .02 |
 
 By themselves the northern whales go by the right: 38% by the left, exact p = .048, and .02 beyond 90 degrees.
+
+**A shore or a current on one hand** would tie the side to the heading. In the southern whales it is not tied (p = .71). In the northern ones it is a little (p = .04), but the most one-sided of them, 09_237d and 10_256a, go right on every heading (`shore.py`).
 
 **The dull rival: two teams, two ways of making the files.** The heading in the southern files is corrected for the declination of the compass, in the northern ones not. So they passed through different hands. If one team had left and right the other way round in both sensors, the dip of the field would not show it. Two things speak against that. The same instruments, by their numbers in the table, were used on both populations. And two of the southern whales swim along an axis of 138 degrees by the compass, about 155 true. That is the way Haro Strait runs, their home. In a mirrored file it would be the other diagonal. **10_264m does swim along the other diagonal** (45 degrees), has an odd zero, and its field is off on the back. So we do not trust it, and the table gives the numbers without it.
 
