@@ -5,10 +5,11 @@ import hashlib
 import math
 import random
 import sys
+import argparse
 from collections import Counter, defaultdict
 
 
-def read_rows(path):
+def read_rows(path, rank_scope="source"):
     digest = hashlib.sha256()
     with open(path, "rb") as f:
         while True:
@@ -68,6 +69,14 @@ def read_rows(path):
         acoustic.extend(math.log(row["gaps"][j - 1]) if j < row["n"] else 0.0 for j in range(1, 10))
         acoustic.extend(1.0 if j < row["n"] else 0.0 for j in range(1, 10))
         row["acoustic"] = acoustic
+    if rank_scope == "retained":
+        eligible_counts = Counter()
+        eligible_ranks = {}
+        for row in rows:
+            eligible_ranks[id(row)] = eligible_counts[row["date"]]
+            eligible_counts[row["date"]] += 1
+        for row in rows:
+            row["meta"][2] = eligible_ranks[id(row)] / max(1, eligible_counts[row["date"]] - 1)
     return digest.hexdigest(), rows, excluded
 
 
@@ -103,8 +112,8 @@ def score_fold(train, test, key):
     return balanced, majority_bal
 
 
-def main(path):
-    digest, rows, excluded = read_rows(path)
+def main(path, rank_scope="source"):
+    digest, rows, excluded = read_rows(path, rank_scope)
     dates = sorted({r["date"] for r in rows})
     all_units = sorted({r["unit"] for r in rows})
     folds = []
@@ -129,12 +138,19 @@ def main(path):
         boots.append(sum(deltas[rng.randrange(len(deltas))] for _ in deltas) / len(deltas))
     boots.sort()
     lo, hi = boots[int(.025 * len(boots))], boots[min(len(boots) - 1, int(.975 * len(boots)))]
+    def linear_quantile(q):
+        pos = q * (len(boots) - 1)
+        left = int(pos)
+        right = min(len(boots) - 1, left + 1)
+        return boots[left] + (boots[right] - boots[left]) * (pos - left)
     print("input_sha256=" + digest)
+    print("rank_scope=" + rank_scope)
     print("eligible_rows=" + str(len(rows)) + " normalized_dates=" + str(len(dates)) + " units=" + str(len(all_units)))
     print("exclusions=" + ",".join(k + ":" + str(excluded[k]) for k in sorted(excluded)))
     print("scoreable_dates=" + str(len(folds)))
     print("balanced_accuracy_M={:.12f} A={:.12f} MA={:.12f} majority={:.12f}".format(means["M"], means["A"], means["MA"], majority))
     print("A_minus_M={:.12f} percentile95=[{:.12f},{:.12f}]".format(means["A"] - means["M"], lo, hi))
+    print("percentile95_linear=[{:.12f},{:.12f}]".format(linear_quantile(.025), linear_quantile(.975)))
     for date, values in folds:
         print("date={} M={:.12f} A={:.12f} MA={:.12f}".format(date.isoformat(), values["M"][0], values["A"][0], values["MA"][0]))
     if means["A"] - means["M"] <= .05:
@@ -146,6 +162,8 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: python -I experiments/dominica-unit-metadata-acoustic.py INPUT.csv")
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("input")
+    parser.add_argument("--rank-scope", choices=("source", "retained"), default="source")
+    args = parser.parse_args()
+    main(args.input, args.rank_scope)
