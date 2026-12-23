@@ -1,14 +1,18 @@
-# T-2150 · Hunting whales kilometres apart are as alike as close neighbours
+# T-2150 · Hunting whales kilometres apart are alike too
 
-**Two sperm whales that hunt 3 km apart or more go the same way and click at a similar pace, no less than two within 1.5 km.** This held in a frozen test on two seasons at one site. In all three seasons together the likeness in click pace is +0.28 for close whales and +0.30 for far ones, difference -0.02 (-0.17 to +0.14).
+**Two sperm whales that hunt 3 km apart or more tend to go the same way and click at a similar pace.** This held in a frozen test on two seasons at one site: +0.96 (+0.24 to +1.76) for course and +0.41 (+0.15 to +0.92) for pace, where 0 means no relation. So the likeness is not only one between closest neighbours.
 
-**So what they share is not a matter of close company.** It covers at least 3 km around one recorder. That fits one big group spread out over kilometres, or water and prey that all of them meet. It does not fit whales that match only their nearest neighbour.
+**Whether closer whales are more alike is open.** The difference between whales within 1.5 km and those beyond 3 km is -0.05 for pace, but anything from -0.46 to +0.25 fits. For course the test could hardly have seen one.
 
-**It does not reach the next station, 97 km away or more.** In a second frozen test whales of the same half day are alike in pace at one station (+0.31, +0.22 to +0.43) and not between two (+0.02, -0.07 to +0.12). So the season, the moon or the weather of the whole coast is not the main cause. **It is the same inside the Gulf of Maine**, a basin of its own: +0.03 (-0.03 to +0.10) between stations 85 km apart or more, in a third frozen test on recorders that nobody here had tracked. Between 5 and 85 km we know nothing.
+**Most of it is what the place has in common for an hour or two.** Take out what whales in other recordings within two hours foretell, and little is left at either distance: [pace +0.06 near and +0.05 far](../experiments/moves-together/weights.txt). Any value that the whole site shares gives this picture, from one big group or common prey to the sound conditions at the recorder. We cannot tell which.
 
-**A whale's clicks therefore tell about whales some kilometres away too.** Sperm whales can hear each other over such distances, so this does not rule out contact. It shows none either.
+**Inside the Gulf of Maine the likeness in pace does not reach the next station, 85 km away or more**: +0.03 (-0.03 to +0.10), against +0.41 for two whales of one recording, in a third frozen test. Off the coast the same kind of test, our second, passed too, but [its result hangs on how days are weighed](#how-far-at-most-the-next-station). Between 5 and 85 km we know nothing.
 
-Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/moves-together/reach-plan.md) frozen in 46ad075bb before any likeness was sorted by distance in the two test seasons. The seasons had been used before for other questions. No second person has checked it.
+**It shows no contact between whales**, and rules none out.
+
+> **Corrected on 2026-12-23 after review.** The page had said that whales 3 km apart are "as alike as close neighbours" and that this is "not a matter of close company". A test that finds no difference does not show that there is none, as @RenatBogdanov and @siriusfreak pointed out. @GusevV1987 found a fault in our ranges. With [the right range](#the-range-was-slightly-wrong) all verdicts stay.
+
+Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/moves-together/reach-plan.md) frozen in 46ad075bb before any likeness was sorted by distance in the two test seasons. The seasons had been used before for other questions. @siriusfreak [recounted](https://github.com/DenisSergeevitch/whales2human/pull/2150#pullrequestreview-6481278882) both tests off the coast from our tables with their own code and got every number.
 
 ![Likeness of course and of click pace by the distance between two whales of one recording. It does not fall with distance. Whales of other days show none at any distance.](../experiments/moves-together/reach.png)
 
@@ -24,11 +28,38 @@ A seafloor lander tells the direction and the distance of every whale. We took t
 | Prediction | Verdict |
 | --- | --- |
 | Whales 3 km apart are alike in course and in pace | **Held for both** |
-| Closer whales are not more alike | **As predicted: none shown.** For course the test could not have seen a moderate difference |
+| Closer whales are not more alike | **Undecided.** No difference shown, none excluded |
 
 2018-2019, where the plan was made, gave the same: pace +0.18 near and +0.21 far ([output](../experiments/moves-together/reach-development.txt), [test](../experiments/moves-together/reach-test.txt)). Whales of other days at the same distances give -0.04 to +0.01.
 
 **The test can see closeness.** With a likeness [planted in close whales only](../experiments/moves-together/reach-planted.txt), pace gives near less far +0.45 (+0.14 to +0.82).
+
+## The range was slightly wrong
+
+@GusevV1987 [saw](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637) that our programs turned the horizontal range into a horizontal range a second time. It makes near whales nearer, half of them by less than 2%. It is [corrected in all our work](https://github.com/abarsegov/whales2human/blob/claude/range-fix/experiments/adeon/range-fix.md). The table above keeps the numbers as first scored. With the right range:
+
+| 97.5% intervals | Closer than 1.5 km | 3 km apart or more | Near less far |
+| --- | --- | --- | --- |
+| Course | +0.48 (+0.18 to +0.77), 203 pairs | **+0.91 (+0.16 to +1.73)**, 210 pairs | -0.44 (-1.30 to +0.37) |
+| Click pace | +0.35 (+0.15 to +0.62), 315 pairs | **+0.41 (+0.16 to +0.92)**, 425 pairs | -0.06 (-0.45 to +0.21) |
+
+[Output](../experiments/moves-together/range-fix/reach-test.txt), [checks](../experiments/moves-together/range-fix/reach-after.txt).
+
+## Does it hang on the weight of a day?
+
+Both tests give a day with n pairs the weight root n. That stood in the frozen programs, not in the words of the plans, as @siriusfreak found. So we weighed [in other ways](../experiments/moves-together/weights.txt), with the right range, 97.5% intervals.
+
+| 3 km apart or more | Course | Click pace |
+| --- | --- | --- |
+| As planned | +0.91 (+0.16 to +1.73) | +0.41 (+0.16 to +0.95) |
+| Whole weeks drawn | +0.91 (+0.18 to +2.19) | +0.41 (+0.20 to +1.03) |
+| Every pair alike | +0.86 (+0.12 to +1.68) | +0.22 (+0.05 to +0.59) |
+| Every day alike | +0.97 (0.00 to +1.90) | +0.68 (+0.27 to +1.34) |
+| Less the hour of the place | -0.04 (-0.32 to +0.22) | +0.05 (-0.08 to +0.29) |
+
+Far whales are alike under every weight. The last row takes from each whale what whales in other recordings of the station within two hours foretell. For course near whales keep +0.10 (0.00 to +0.21) then, far ones nothing. That may be a sign of closeness, but we looked for it after the score.
+
+**Few days carry the course.** Two days hold 62% of it in @siriusfreak's count, 11 September and 4 October 2018. Without both it is +0.50 (-0.03 to +0.88). Nearly all far pairs are 60 degrees apart or more and nearly all near ones less, so for course distance and angle cannot be told apart.
 
 ## Tried to break it
 
@@ -52,7 +83,9 @@ A seafloor lander tells the direction and the distance of every whale. We took t
 
 One whale can be heard twice at one station but not at two. The planned rows do not exclude it. In the last row the two whales of one station are in the same recording, and those of two stations at most 3 hours apart. It stands.
 
-Only the first row was planned. The difference stands in each season and without any one station ([test](../experiments/moves-together/wide-test.txt), [checks](../experiments/moves-together/wide-after.txt)).
+**The first row hangs on the weight of a block.** If every pair counts alike, one station gives +0.13 (+0.08 to +0.27), another +0.07 (-0.01 to +0.16), and the difference is only **+0.05 (-0.02 to +0.21)**. If every block of two days counts alike it is +0.74 (+0.48 to +1.00). Blocks with few pairs are much more alike, and they are also the ones in which one whale is most easily heard twice. @siriusfreak found this, [our own count](../experiments/moves-together/wide-weights.txt) agrees. **So off the coast it is open whether the likeness reaches the next station.**
+
+Only the first row was planned. With root n the difference stands in each season and without any one station ([test](../experiments/moves-together/wide-test.txt), [checks](../experiments/moves-together/wide-after.txt)).
 
 **A weak common part of the whole coast is not excluded.** We planted one that changes every 12 hours. If it carried 30% of the spread in pace, the interval of another station would lie above 0 in 68% of runs, and at 10% in only 10%.
 
@@ -67,7 +100,9 @@ Only the first row was planned. The difference stands in each season and without
 | **Another station, 85 km away or more, within 12 hours** | **+0.03 (-0.03 to +0.10)**, 17,500 pairs |
 | **One recording less another station** | **+0.38 (+0.18 to +0.58), held** |
 
-This test is sharper than the one before. A rhythm common to the whole Gulf that carried 20% of the spread in pace would have been seen in 98% of [planted runs](../experiments/moves-together/gulf-wide.txt), and 10% in 70%. **So whales of the Gulf do not follow one clock.** Whatever makes them alike sits at the place.
+This test is sharper than the one before. A rhythm common to the whole Gulf that carried 20% of the spread in pace would have been seen in 98% of [planted runs](../experiments/moves-together/gulf-wide.txt), and 10% in 70%. **So whales of the Gulf do not follow one clock.** Whatever makes them alike sits at the place, and that includes the recorder and its water.
+
+**This one does not hang on the weight.** One recording less another station is +0.37 (+0.10 to +0.68) if every pair counts alike and +0.41 (+0.17 to +0.66) if every block does. Another station stays at +0.04 to +0.06.
 
 ## Depth, for the record
 
@@ -86,8 +121,10 @@ The place does not explain the shared depth in two seasons. In 2019-2020 nothing
 - **Other sites.** Nearly all pairs come from Blake Escarpment, 850 to 900 m deep.
 - **Where it ends.** Beyond 5 km there are few pairs and rough distances, and the next stations are 85 to 97 km away. For course only the first test was made.
 - **Very close companions.** Whales less than 15 degrees apart are left out.
-- **Why.** One group and one patch of prey look the same here.
+- **Why.** One group, one patch of prey and one state of the water around the recorder look the same here. Loudness and noise taken out leave most of the shared pace [at the Northeast Channel](https://github.com/DenisSergeevitch/whales2human/pull/2022), which speaks against the last, but does not settle it here.
 
 **What would refute it:** another site with distances where whales 3 km apart are no more alike than whales of other days.
+
+**One more limit.** The common course of far whales shows across the recorder. Whales 2.4 km apart or more and 90 degrees apart or more give +0.90 (+0.51 to +1.38, 231 pairs, all three seasons), those less than 90 degrees apart +0.03 (-0.38 to +0.29, 216 pairs). A course that all share should show in both. We do not know why it does not ([output](../experiments/moves-together/weights.txt)).
 
 [Commands](../experiments/README.md#how-far-apart-whales-are-still-alike) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
