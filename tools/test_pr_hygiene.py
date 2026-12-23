@@ -18,12 +18,17 @@ def run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess[
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=False)
 
 
-def init_repo(repo: Path, seed_hash: str) -> None:
+def init_repo(repo: Path, seed_hash: str, extra_hash: str, project_hash: str, project_bytes: bytes) -> None:
     run(["git", "init", "-b", "main"], cwd=repo)
     run(["git", "config", "user.email", "test@example.com"], cwd=repo)
     run(["git", "config", "user.name", "Test"], cwd=repo)
     (repo / "experiments").mkdir()
     (repo / "experiments" / "inputs.sha256").write_text(f"{seed_hash}  S01/fake_dataset.csv\n", encoding="utf-8")
+    (repo / "experiments" / "extra-archive.sha256").write_text(
+        f"{extra_hash}  S429C/ListOfTagsUsed.txt\n{project_hash}  experiments/beam-trials.csv\n",
+        encoding="utf-8",
+    )
+    (repo / "experiments" / "beam-trials.csv").write_bytes(project_bytes)
     (repo / "README.md").write_text("# Seed\n", encoding="utf-8")
     run(["git", "add", "."], cwd=repo)
     run(["git", "commit", "-m", "Base"], cwd=repo)
@@ -32,14 +37,18 @@ def init_repo(repo: Path, seed_hash: str) -> None:
 def main() -> None:
     dataset_bytes = b"col1,col2\n1,2\n"
     dataset_sha = hashlib.sha256(dataset_bytes).hexdigest()
+    extra_bytes = b"tag1,tag2\n9,8\n"
+    extra_sha = hashlib.sha256(extra_bytes).hexdigest()
     head_only_bytes = b"new_data,123\n"
     head_only_sha = hashlib.sha256(head_only_bytes).hexdigest()
+    project_bytes = b"trial,val\n1,42\n"
+    project_sha = hashlib.sha256(project_bytes).hexdigest()
 
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp)
-        init_repo(repo, dataset_sha)
+        init_repo(repo, dataset_sha, extra_sha, project_sha, project_bytes)
 
-        # 1. Clean branch passes (even when shared LOG.md exceeds --max-bytes)
+        # 1. Clean branch passes (even when shared LOG.md exceeds --max-bytes and a committed project file is kept)
         run(["git", "checkout", "-b", "clean-pr", "main"], cwd=repo)
         (repo / "analysis.py").write_text("print('clean')\n", encoding="utf-8")
         (repo / "LOG.md").write_text("row\n" * 600, encoding="utf-8")
@@ -47,11 +56,15 @@ def main() -> None:
         run(["git", "commit", "-m", "Clean PR"], cwd=repo)
         ok = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "--base", "main", "--head", "clean-pr", "--max-bytes", "1024"])
         assert ok.returncode == 0 and "HYGIENE PASS" in ok.stdout, f"{ok.stdout} {ok.stderr}"
+        assert "2 manifests, 3 hashes" in ok.stdout and "local-path, and secret checks" in ok.stdout, ok.stdout
 
-        # 2. Dirty branch catches extension, size, dataset SHA (from head manifest!), bare home path, and secret
+        # 2. Dirty branch catches extension, size, second manifest, deleted-checksum bypass attempt, bare home path, and secret
         run(["git", "checkout", "-b", "dirty-pr", "main"], cwd=repo)
         (repo / "notebook.ipynb").write_text("{}", encoding="utf-8")
         (repo / "copied_data.csv").write_bytes(dataset_bytes)
+        (repo / "copied_extra.txt").write_bytes(extra_bytes)
+        # Attempt to bypass by removing extra_sha from extra-archive.sha256 while adding copied_extra.txt
+        (repo / "experiments" / "extra-archive.sha256").write_text(f"{project_sha}  experiments/beam-trials.csv\n", encoding="utf-8")
         (repo / "head_only.csv").write_bytes(head_only_bytes)
         with (repo / "experiments" / "inputs.sha256").open("a", encoding="utf-8") as mf:
             mf.write(f"{head_only_sha}  S02/head_only.csv\n")
@@ -65,7 +78,7 @@ def main() -> None:
         run(["git", "add", "."], cwd=repo)
         run(["git", "commit", "-m", "Dirty PR"], cwd=repo)
 
-        # Switch worktree back to main so --head dirty-pr must read experiments/inputs.sha256 from dirty-pr!
+        # Switch back to main so --head dirty-pr must read manifests from both merge-base and dirty-pr
         run(["git", "checkout", "main"], cwd=repo)
         bad = run([
             sys.executable, "-I", str(TOOL), "--root", str(repo),
@@ -75,14 +88,31 @@ def main() -> None:
         err = bad.stderr
         assert "forbidden file extension '.ipynb'" in err, err
         assert "exceeds 1,024-byte limit" in err, err
-        assert "matches external dataset 'S01/fake_dataset.csv'" in err, err
-        assert "matches external dataset 'S02/head_only.csv'" in err, err
+        assert "matches external dataset 'S01/fake_dataset.csv' in experiments/inputs.sha256" in err, err
+        assert "matches external dataset 'S429C/ListOfTagsUsed.txt' in experiments/extra-archive.sha256" in err, err
+        assert "matches external dataset 'S02/head_only.csv' in experiments/inputs.sha256" in err, err
         assert "absolute local path" in err, err
         assert "GitHub classic token" in err, err
 
         # 3. Unresolved base fails closed
         miss = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "--base", "no-such-ref", "--head", "clean-pr"])
         assert miss.returncode == 1 and "could not resolve merge-base" in miss.stderr
+
+    # 4. Missing manifests fail closed (never silently skip source check)
+    with tempfile.TemporaryDirectory() as tmp2:
+        repo2 = Path(tmp2)
+        run(["git", "init", "-b", "main"], cwd=repo2)
+        run(["git", "config", "user.email", "test@example.com"], cwd=repo2)
+        run(["git", "config", "user.name", "Test"], cwd=repo2)
+        (repo2 / "README.md").write_text("# Empty\n", encoding="utf-8")
+        run(["git", "add", "."], cwd=repo2)
+        run(["git", "commit", "-m", "Base"], cwd=repo2)
+        run(["git", "checkout", "-b", "p1", "main"], cwd=repo2)
+        (repo2 / "a.py").write_text("print(1)\n", encoding="utf-8")
+        run(["git", "add", "a.py"], cwd=repo2)
+        run(["git", "commit", "-m", "Add a"], cwd=repo2)
+        nom = run([sys.executable, "-I", str(TOOL), "--root", str(repo2), "--base", "main", "--head", "p1"])
+        assert nom.returncode == 1 and "no experiments/**/*.sha256 manifests found" in nom.stderr, nom.stderr
 
     print("All check_pr_hygiene tests passed.")
 
