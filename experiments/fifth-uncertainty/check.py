@@ -61,6 +61,7 @@ def check(path, detail):
                     outside[i] = int(abs(actual[i]-middle[i]) > radius[i])
 
             scores = []
+            controls = defaultdict(list)
             for name, ids in excerpts.items():
                 if name[:6] != held:
                     continue
@@ -93,6 +94,8 @@ def check(path, detail):
                         return int(not middle[y]-w <= actual[y] <= middle[y]+w)
 
                     scores.append((outside[x], missed(h), missed(h1), score(h), score(h1)))
+                    # After scoring, also audit the two challenge controls.
+                    controls[name, who[x], who[y]].append((h, outside[x], abs(actual[y]-middle[y])))
                     if detail:
                         print("case", held[2:], x, y, *scores[-1][:3],
                               f"{score(h):.10f}", f"{score(h1):.10f}")
@@ -100,10 +103,25 @@ def check(path, detail):
                 w, old, new, first, second = zip(*scores)
                 print(held, len(scores), sum(w), sum(old), sum(new),
                       f"{mean(first):.10f}", f"{mean(second):.10f}")
-                by_day.append((mean(first), mean(second)))
-        left, right = map(mean, zip(*by_day))
+                # Enumerate the rotations instead of using the flag rate.
+                all_cases = [case for group in controls.values() for case in group]
+                total = sum(h for h, _, _ in all_cases)
+                ratio = sum(h*(9+5*w)/10 for h, w, _ in all_cases)/total if total else 1
+
+                def cost(h, e):
+                    return 2*h + 10*max(e-h, 0)
+
+                flat = mean(cost(h*ratio, e) for h, _, e in all_cases)
+                rotated = 0
+                for group in controls.values():
+                    for offset in range(len(group)):
+                        shifted = group[offset:] + group[:offset]
+                        rotated += mean(cost(h*(9+5*z)/10, e)
+                                        for (h, _, e), (_, z, _) in zip(group, shifted))
+                by_day.append((mean(first), mean(second), flat, rotated/len(scores)))
+        left, right, flat, rotated = map(mean, zip(*by_day))
         print("dates", len(by_day), f"baseline {left:.10f} update {right:.10f}",
-              f"gain {left-right:.10f}")
+              f"gain {left-right:.10f} flat {flat:.10f} rotation {rotated:.10f}")
 
 
 if __name__ == "__main__":

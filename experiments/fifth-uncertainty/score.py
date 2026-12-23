@@ -126,7 +126,7 @@ class Pair:
     error: float
     h: float
     warn: bool
-    future: object
+    future: bool | None
 
     def width(self, flag):
         return self.h * (1.4 if flag else .9)
@@ -222,8 +222,15 @@ def report(title, days, cases):
     print("Totals", totals, "dates", len(daily), "equal date", means)
     print("Exclusions", dict(sum((day[50][2] for day in days.values()), Counter())))
     all_rows = [r for rows in main for r in rows]
-    print("wins/ties/losses", *(sum(test(r.update, r.base) for r in all_rows)
-                                 for test in (float.__lt__, float.__eq__, float.__gt__)))
+    wins = sum(r.update < r.base for r in all_rows)
+    losses = sum(r.update > r.base for r in all_rows)
+    print("wins/ties/losses", wins, len(all_rows)-wins-losses, losses)
+    # Post hoc reporting only. The decision uses the equal-date score above.
+    print("distinct rows in pairs", len({c.line for r in all_rows for c in (r.a, r.b)}))
+    print("pair-weighted baseline/update", fmean(r.base for r in all_rows),
+          fmean(r.update for r in all_rows))
+    print("rescued/new misses", sum(r.h < abs(r.error) <= r.width(r.warn) for r in all_rows),
+          sum(r.width(r.warn) < abs(r.error) <= r.h for r in all_rows))
     for flag in (0, 1):
         part = [r for r in all_rows if r.warn == flag]
         print("warning", flag, "n", len(part), "base/update misses",
@@ -246,24 +253,25 @@ def report(title, days, cases):
         print(label, n, len(kept), "comparison/update/gain", alt, obs, alt-obs)
         return n, alt-obs
 
+    sensitivity = {}
     for margin in (-50, 150):
         stress = [day[margin][0] for day in days.values()]
         print("margin", margin, "issued added/lost, A5 after B4 scored",
               sum(len(day[margin][1]-day[50][1]) for day in days.values()),
               sum(len(day[50][1]-day[margin][1]) for day in days.values()),
               sum(r.a.t[4]>r.b.t[3] for g in stress for r in g))
-        _, strict = compare(str(margin), stress)
+        _, sensitivity[margin] = compare(str(margin), stress)
     for label, test in [("A5 before B1", lambda r: r.a.t[4]<r.b.t[0]),
                         ("B underway", lambda r: r.a.t[4]>=r.b.t[0]),
                         ("B5 clear", lambda r: not conflict(r.a.t, r.b.t[4:]))]:
-        _, clear = compare(label, [list(filter(test, g)) for g in main])
+        _, sensitivity[label] = compare(label, [list(filter(test, g)) for g in main])
     nf, future = compare("future", [[r for r in g if r.future is not None] for g in main],
                          lambda r: r.loss(r.width(r.future)))
     if (totals["n"] < 50 or len(daily)<4 or totals["warn"]<10 or totals["mixed"]<20):
         return "inconclusive (support)"
     if means["updated"] >= min(means["flat"], means["rotated"]) or means["gain"] < .01*means["base"]:
         return "retire"
-    if nf >= 20 and min(boot[249], min(leave), strict, clear, future)>0:
+    if nf >= 20 and min(boot[249], min(leave), sensitivity[150], sensitivity["B5 clear"], future) > 0:
         return "pass"
     return "inconclusive (guards)"
 
