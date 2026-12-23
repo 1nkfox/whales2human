@@ -37,7 +37,7 @@ def input_rows(root):
         for r in csv.DictReader(f):
             for v in r['views'].split():
                 if v.startswith('S19A:'):
-                    tag=v.split(':',1)[1]
+                    tag='sw'+v.split(':',1)[1]
                     dates[tag]=r['date']
     rows=[]
     for i,r in enumerate(raw,2):

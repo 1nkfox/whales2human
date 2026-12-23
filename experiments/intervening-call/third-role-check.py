@@ -33,7 +33,7 @@ def load(d):
  with (Path(__file__).resolve().parents[2]/'tools/encounters.csv').open(encoding='utf-8-sig',newline='') as f:
   for a in csv.DictReader(f):
    for view in a['views'].split():
-    if view.startswith('S19A:'): encounters[view[5:]]=a['date']
+    if view.startswith('S19A:'): encounters['sw'+view[5:]]=a['date']
  records=[]
  for i,a in enumerate(source,2):
   if a['Tag'] not in TAGS: continue

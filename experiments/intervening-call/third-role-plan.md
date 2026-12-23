@@ -33,3 +33,6 @@ For each panel and treatment independently initialize `numpy.random.default_rng(
 ### 2026-12-23 · Input hash correction before scoring
 
 The staged S01 file's independently recomputed SHA-256 is `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`; the earlier plan text transposed two adjacent characters. Corrected the pinned hash here and in both replay implementations before opening outcomes. No other decision changed.
+### 2026-12-23 · Encounter-key normalization before scoring
+
+The encounter ledger stores S19A view IDs without the `sw` prefix while the CSV `Tag` field includes it. Both implementations now apply the ledger's established `sw` prefix when joining dates. This fixes a pre-score input-join error; no scores were produced before the correction.
