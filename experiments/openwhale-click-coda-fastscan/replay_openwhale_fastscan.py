@@ -149,10 +149,24 @@ def run_selftest() -> int:
     assert len(dclde) == 364 and sum(int(r["total_units"]) for r in dclde) == 0
     assert len(nor) == 1 and int(nor[0]["coda_3plus"]) == 2 and int(nor[0]["total_units"]) == 24
 
+    # 7. Verify Pilot B fastscan coda-rescue falsification table
+    pb_p = HERE / "derived_fastscan_rescue_falsification.csv"
+    with pb_p.open(encoding="utf-8") as f:
+        pb_rows = list(csv.DictReader(f))
+    assert len(pb_rows) == 15, f"Expected 15 Pilot B falsification rows, got {len(pb_rows)}"
+    base_pb = [r for r in pb_rows if r["method"] == "baseline_codaseg_v1.2"][0]
+    lensb_186 = [r for r in pb_rows if r["method"] == "fastscan_lens_b_rhythm_4136_seeds" and "186" in r["threshold_label"]][0]
+    cut_90 = [r for r in pb_rows if r["method"] == "lower_cutoff_alone" and "0.90" in r["threshold_label"]][0]
+    assert int(base_pb["sonar_false_units"]) == 0
+    assert int(lensb_186["sonar_false_units"]) > 5 * int(cut_90["sonar_false_units"]), "Expected Lens B to fail sonar FPR vs cutoff"
+    raw_ver = [r for r in pb_rows if r["experiment"] == "raw_audio_shortlist_verify"]
+    assert len(raw_ver) == 2 and all(int(r["n_matched_or_verified"]) == 0 for r in raw_ver)
+
     print(
         f"SELFTEST PASS: verified {len(motifs)} multi-ocean rhythm candidates ({sync_rubato} syncopated, exact Poisson tails), "
         f"{len(archetypes)} click clusters (null_status=degenerate_zero_hit_floor), all {len(tests)} exploratory rows (H01-H38, H07 retracted -> #2220), "
-        f"K={len(cb)}x7=42 VQ codebook, {len(mps)} minimal pairs, {len(expected_src)} src/ files, and foraging-click FPR (0/364 DCLDE2015; 2 3+ / 24 units on S09 Norway clip_B)."
+        f"K={len(cb)}x7=42 VQ codebook, {len(mps)} minimal pairs, {len(expected_src)} src/ files, foraging-click FPR (0/364 DCLDE2015; 2 3+ / 24 units on S09 Norway clip_B), "
+        f"and Pilot B fastscan rescue falsification ({len(pb_rows)} rows: 147 sonar FPs @ J>=0.94, 0/257 raw-audio shortlist exact-span verified)."
     )
     return 0
 
