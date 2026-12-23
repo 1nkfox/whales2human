@@ -43338,6 +43338,9 @@ python3 experiments/null-bench/recount.py    # 5 minutes
 
 Expect [this output](null-bench/output.txt). Seeds are fixed. Another NumPy
 version may move a cell by a few tenths of a point. No manual steps.
+`recount.py` carries its own SHA-256 of the S01 file, prints it and stops
+on any other file: with one byte added it ends with `nothing counted`.
+Since #NNNN its output no longer depends on `PYTHONHASHSEED`.
 
 ## Which clicks could have arrived?
 

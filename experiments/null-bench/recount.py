@@ -1,7 +1,9 @@
 """Second program for four cells of measure.py. It shares no code with it:
 own reading of S01, plain loops with np.roll, other seeds, 199 chance sets.
-Set D as for measure.py. No arguments. Same author as the first program."""
+Set D as for measure.py. No arguments. Same author as the first program.
+It reads only the S01 file with the SHA-256 below, prints that sum and stops on any other."""
 import csv
+import hashlib
 import os
 from itertools import groupby
 
@@ -9,10 +11,17 @@ import numpy as np
 
 STUDIES, SETS = 600, 199
 FILE = os.path.join(os.environ.get("D", "."), "S01/sperm-whale-dialogues.csv")
+SHA256 = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"  # written here, not read from inputs.sha256
 
 
 def load():
-    table = [r for r in csv.DictReader(open(FILE, encoding="utf-8-sig"))
+    with open(FILE, "rb") as f:
+        raw = f.read()
+    found = hashlib.sha256(raw).hexdigest()
+    if found != SHA256:
+        raise SystemExit(f"{FILE} has SHA-256 {found}, expected {SHA256}: nothing counted")
+    print(f"S01/sperm-whale-dialogues.csv verified, SHA-256 {found}")
+    table = [r for r in csv.DictReader(raw.decode("utf-8-sig").splitlines())
              if float(r["ICI1"] or 0) > 0]
     table.sort(key=lambda r: (r["REC"], float(r["TsTo"])))
     kept, heard = [], {}
@@ -29,7 +38,7 @@ def load():
             last = t
         for part in chunks + [part]:
             names = sorted({w for _, w, _ in part},
-                           key=lambda w: sum(p[1] == w for p in part))[-2:]
+                           key=lambda w: (sum(p[1] == w for p in part), w))[-2:]  # the name breaks ties: a set has no fixed order
             voices = [[p for p in part if p[1] == w] for w in names]
             if len(voices) < 2 or min(map(len, voices)) < 5:
                 continue
