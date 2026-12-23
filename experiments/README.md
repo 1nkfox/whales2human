@@ -43499,6 +43499,30 @@ python3 -I -B experiments/pulse_swap_field.py "$D" "$DECODER"
 
 The first verifies the 295 panel entries before scoring. Entries repeat material across roles, quality rules and alternate file lists. Panel 23+ includes file 8. Clean 1, role 0, base total gives 7/7 and 13/14 searched waveform wins. The second verifies 128 stored prediction patterns by digest before comparing them with hidden marks, including 12 rows from file 8. The two main panels give 54/76 and 38/40. The programs read input files locally and print summaries. No listening step.
 
+## Slow trains by night off Monterey
+
+[Result](../theories/failed/monterey-night.md) · [Plan](monterey-rhythm/plan.md) · Expected: [held-out](monterey-rhythm/held-out.txt), [development](monterey-rhythm/development-4.txt), [second scorer](monterey-rhythm/second-scorer.txt), [each visit](monterey-rhythm/held-out-visits.csv).
+Put the daily tables (`data/BLED/*/`) of [S470O](../SOURCES.md#s470o-monterey-catalogue) at commit `3b83f194` into `$D/dev/raw` (up to 10 December 2018) and `$D/held/raw` (later), without the year folders. The program checks each file against the git hashes in [tables.txt](monterey-rhythm/tables.txt). `noise` streams about 2 GB of public sound from [S470M](../SOURCES.md#s470m-monterey-recordings) and takes about ten minutes. Python 3.12, numpy 2.3.5, numba 0.68.1.
+
+[This script](monterey_tables.sh) fetches the tables (3.2 and 2.8 GB) and stops unless each has its [listed SHA-256](monterey-tables.sha256):
+
+```sh
+bash experiments/monterey_tables.sh development "$D/dev/raw"
+bash experiments/monterey_tables.sh later "$D/held/raw"
+```
+
+```sh
+P="python3 -s -E"; E=experiments/monterey-rhythm
+$P $E/rhythm.py test "$D/dev"
+for step in trains noise score; do $P $E/rhythm.py $step "$D/dev"; done
+for step in trains noise score; do $P $E/rhythm.py $step "$D/held" --held-out; done
+$P $E/second_scorer.py trains "$D/held/raw" "$D/second.npz" held
+$P $E/second_scorer.py noise "$D/second.npz" "$D/second-noise.json" --held
+$P $E/second_scorer.py score "$D/second.npz" "$D/second-noise.json" --held
+```
+
+Expect −0.141 in 65 visits on the development years and −0.035 in 59 on the reserved ones, p .3492. No step is manual. The last two lines of `second-scorer.txt` compare visits with the program and are not printed by this replay.
+
 ## Size and pace
 
 [Result](../theories/failed/size-pace.md) · [Plan](size-pace/plan.md) · Expected output: [score](size-pace/score.txt), [recount](size-pace/recount.txt), [power](size-pace/power.txt), [rehearsal](size-pace/rehearsal.txt).
