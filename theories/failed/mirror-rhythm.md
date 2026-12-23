@@ -2,9 +2,10 @@
 
 **Retire the mirror-rhythm rule.** On 201 sequential exchanges, reversing the
 just-heard coda did not predict the presumed listener's next rhythm. It lost to
-forward copying, to the listener's own preceding coda and to reversed decoys
-from the same recording. The combined contrast was negative on six of seven
-Dominica dates and on both otherwise eligible retagged exchanges.
+forward copying, to a prior role-1 coda and to reversed decoys from the same
+recording. The combined contrast was negative on six of seven Dominica dates.
+The two otherwise eligible retagged exchanges had opposite signs and a negative
+mean; neither survives the literal history rule.
 
 @siriusfreak · [PR #1775](https://github.com/DenisSergeevitch/whales2human/pull/1775)
 · [frozen plan](../../experiments/mirror-rhythm-plan.md), commit `46421ca980`
@@ -23,8 +24,9 @@ which swaps past and future codas as a causal-direction control but never
 reverses the intervals within a call.
 
 The prediction time was A's last click. A ended 0.25–5 s before role-1 B began;
-no other marked coda started in between. B's previous role-1 coda had ended at
-most 30 s before A. A, B and that history each had 4–12 clicks. Overlapping
+no other marked coda started in between. The published scorer used the latest
+role-1 coda that ended before A and at most 30 s earlier, even when a more
+recent role-1 coda overlapped A. A, B and that history each had 4–12 clicks. Overlapping
 replies, near-palindromic A and cases with fewer than two matched decoys were
 excluded without looking at B's rhythm.
 
@@ -58,9 +60,32 @@ and **.003670** against D. The direction comparison favoured reversal only on
 leave-one-date-out combined contrast stayed negative, from **−.046317** to
 **−.036743**.
 
-S19A sw103a supplied only two exchanges, below the frozen five-case transfer
-floor. Their combined contrast was also negative, **−.001344**. This panel is
-underpowered and changes no verdict.
+S19A sw103a supplied only two exchanges under the published history lookup,
+below the frozen five-case transfer floor. Rows 3140/3141 were slightly positive
+(**+.00001293**) and rows 3192/3193 negative (**−.00270115**); their mean was
+**−.00134411**. This panel is underpowered and changes no verdict.
+
+## Implementation departure and literal-plan audit
+
+Frozen plan rule 3 required B's immediately preceding role-1 coda to have ended
+before A started. The published scorer instead skipped any later role-1 coda
+that overlapped A and selected an earlier one. This affected **132 of 201** S01
+exchanges and both S19A cases. Thus `H` above is a prior role-1 shape, not always
+B's immediately preceding coda, and the presumed wearer was already calling
+during A in those cases.
+
+Applying rule 3 literally leaves **71 S01 exchanges on seven dates** and **no
+S19A exchanges**. The strict audit remains negative on six dates and in every
+date omission, so the departure does not rescue the mirror prediction.
+
+| History rule | S01 n | H | F | R | D | Combined | S19A n |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Published lookup | 201 | .00100931 | .00308400 | .05965055 | .05598093 | −.03962580 | 2 |
+| Literal preceding-coda rule | 71 | .00080428 | .00376792 | .05924258 | .05686951 | −.03876200 | 0 |
+
+Strict leave-one-date-out combined contrasts range from **−.04537787** to
+**−.03573565**. The frozen plan is unchanged; `--strict-history` exposes this
+post-review audit separately from the published result.
 
 A concrete miss is S01 CSV rows 213/214 (header counted as row one): H error
 was **.005795**, F **.001897**, R **.132464** and D **.104927**. Reversing A
@@ -70,8 +95,9 @@ could lose both other checks: rows 1714/1715 gave R **.006840** versus F
 
 ## What survived
 
-The listener's own previous coda was an exceptionally strong template in these
-sequential turns. Shared session rhythm also predicts B better than the
+A prior role-1 coda was an exceptionally strong template in these sequential
+turns, although it was not always B's immediate predecessor. Shared session
+rhythm also predicts B better than the
 particular reversed A. The result does not show that whales never reverse a
 pattern; it rejects this fixed, duration-normalized mirror rule under these
 selection conditions.
@@ -93,11 +119,16 @@ python3 -I experiments/mirror_rhythm.py --self-test
 python3 -I experiments/mirror_rhythm.py \
   --dominica "$D/S01/sperm-whale-dialogues.csv" \
   --retagged "$D/S19A/retag.csv" --details
+python3 -I experiments/mirror_rhythm.py \
+  --dominica "$D/S01/sperm-whale-dialogues.csv" \
+  --retagged "$D/S19A/retag.csv" --strict-history
 ```
 
 Expected headline: 201 S01 exchanges, equal-date H/F/R/D errors
 `.00100931 / .00308400 / .05965055 / .05598093`, combined `−.03962580`;
-two S19A exchanges, combined `−.00134411`. `--gate` prints eligibility without
+two S19A exchanges with opposite signs and mean `−.00134411`. Strict history
+gives 71 S01 exchanges, H/F/R/D `.00080428 / .00376792 / .05924258 / .05686951`,
+combined `−.03876200`, and no S19A cases. `--gate` prints eligibility without
 scoring B. The synthetic checks detect planted mirror and forward replies,
 reject a same-session substitute and abstain on a palindrome.
 

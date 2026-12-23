@@ -15,13 +15,20 @@ python3 -I experiments/mirror_rhythm.py --self-test
 python3 -I experiments/mirror_rhythm.py \
   --dominica "$D/S01/sperm-whale-dialogues.csv" \
   --retagged "$D/S19A/retag.csv" --details
+python3 -I experiments/mirror_rhythm.py \
+  --dominica "$D/S01/sperm-whale-dialogues.csv" \
+  --retagged "$D/S19A/retag.csv" --strict-history
 ```
 
 Expect 201 S01 exchanges and equal-date history/forward/reversed/decoy errors
 `.00100931 / .00308400 / .05965055 / .05598093`, combined mirror contrast
-`−.03962580`. S19A has only two eligible exchanges, combined `−.00134411`,
-below the frozen transfer floor. `--gate` prints eligibility without scoring
-outcomes. `--details` prints every source row and decoy set.
+`−.03962580`. S19A has two eligible exchanges under that lookup, one slightly
+positive and one negative, with mean `−.00134411`, below the frozen transfer
+floor. The published lookup skipped an overlapping immediate predecessor in
+132/201 S01 cases. Literal plan rule 3 leaves 71, with H/F/R/D
+`.00080428 / .00376792 / .05924258 / .05686951`, combined `−.03876200`, and no
+S19A cases. `--gate` prints eligibility without scoring outcomes. `--details`
+prints every source row and decoy set.
 
 
 ## Dive floor

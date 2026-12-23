@@ -125,7 +125,7 @@ def decoys_for(a, valid_codas):
     return sorted(candidates, key=lambda c: (c.end, c.row), reverse=True)[:10]
 
 
-def select_exchanges(all_codas):
+def select_exchanges(all_codas, strict_history=False):
     counts = defaultdict(int)
     counts["rows"] = len(all_codas)
     valid_codas = [c for c in all_codas if valid(c)]
@@ -164,11 +164,25 @@ def select_exchanges(all_codas):
             if b.row in used_b:
                 counts[date + "_duplicate_B"] += 1
                 continue
-            prior = [c for c in panel if c.role == 1 and c.end < a.start]
-            if not prior:
-                counts[date + "_no_history"] += 1
-                continue
-            previous_b = max(prior, key=lambda c: (c.end, c.row))
+            if strict_history:
+                # Literal plan rule 3: B's immediately preceding role-1 coda
+                # must have ended before A started; do not skip an overlap.
+                prior = [c for c in panel if c.role == 1 and c.start < b.start]
+                if not prior:
+                    counts[date + "_no_history"] += 1
+                    continue
+                previous_b = max(prior, key=lambda c: (c.start, c.row))
+                if previous_b.end >= a.start:
+                    counts[date + "_history_overlaps_A"] += 1
+                    continue
+            else:
+                # Published implementation: latest role-1 coda that ended
+                # before A, even when a later role-1 coda overlapped A.
+                prior = [c for c in panel if c.role == 1 and c.end < a.start]
+                if not prior:
+                    counts[date + "_no_history"] += 1
+                    continue
+                previous_b = max(prior, key=lambda c: (c.end, c.row))
             if a.start - previous_b.end > MAX_HISTORY:
                 counts[date + "_old_history"] += 1
                 continue
@@ -256,6 +270,8 @@ def main():
     parser.add_argument("--retagged")
     parser.add_argument("--gate", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--strict-history", action="store_true",
+                        help="Apply plan rule 3 literally instead of the published history lookup")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
@@ -270,15 +286,16 @@ def main():
             raise SystemExit(f"SHA-256 mismatch for {path}")
     s01 = load_s01(args.dominica)
     s19a = parse_csv(args.retagged, "sw103a", "2016-04-12")
-    s01_exchanges, s01_counts = select_exchanges(s01)
-    s19a_exchanges, s19a_counts = select_exchanges(s19a)
+    s01_exchanges, s01_counts = select_exchanges(s01, args.strict_history)
+    s19a_exchanges, s19a_counts = select_exchanges(s19a, args.strict_history)
     print_counts(s01_counts)
     print_counts(s19a_counts)
     if args.gate:
         print("S01 eligible", len(s01_exchanges), "S19A eligible", len(s19a_exchanges))
         return
-    report("S01 development", s01_exchanges)
-    report("S19A transfer", s19a_exchanges)
+    suffix = " strict-history" if args.strict_history else " published-history"
+    report("S01 development" + suffix, s01_exchanges)
+    report("S19A transfer" + suffix, s19a_exchanges)
     if args.details:
         print("\nsource rows: panel A_row B_row previous_B_row decoy_rows E_H E_F E_R E_D")
         for panel, exchanges in (("S01", s01_exchanges), ("S19A", s19a_exchanges)):
