@@ -1214,6 +1214,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1392 · Rival days and false names](id-veto.md)
 
+[T-2271 · Agreement between two time grids lost matches at equal review volume](id-gridconsensus.md)
+
 [T-1638 · Early grouping on one array only](id-oneanchor.md)
 
 [T-1477 · Interleavings without supplied marks](id-detector.md)
