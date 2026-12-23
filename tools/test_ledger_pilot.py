@@ -285,6 +285,24 @@ def test_audit_subcommand() -> None:
         assert cite_ok.returncode == 0, f"Later citation broke audit: {cite_ok.stdout} {cite_ok.stderr}"
         assert "local link scan skipped" in cite_ok.stdout
 
+        # Test additional merged DISCOVERY_REVIEWS wordings: 'by @owner in', 'for', and '([#N])'
+        for num, dr_line in [
+            (502, "*Reviewed 2026-12-22 by @alice in [#502](https://example.com/pull/502). No discovery changed.*"),
+            (503, "Reviewed 2026-12-22 for [#503](https://example.com/pull/503). No discovery changed."),
+            (504, "Reviewed 2026-12-22 ([#504](https://example.com/pull/504)). No discovery changed."),
+        ]:
+            with (repo / "DISCOVERY_REVIEWS.md").open("a", encoding="utf-8") as f:
+                f.write(f"\n{dr_line}\n")
+            with (repo / "LOG.md").open("a", encoding="utf-8") as f:
+                f.write(f"| 2026-12-22 | T-{num} | @a | [#{num}](https://example.com/pull/{num}) | Q | R | V | S01 |\n")
+            st = (repo / "SOURCES.md").read_text(encoding="utf-8").replace(
+                "For a new entry use the date,",
+                f"| 2026-12-22 | @a · [#{num}](https://example.com/pull/{num}) | T-{num} | S01 |\n\nFor a new entry use the date,",
+            )
+            (repo / "SOURCES.md").write_text(st, encoding="utf-8")
+            vr = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "audit", "--pr", str(num)])
+            assert vr.returncode == 0, f"Wording variant #{num} failed: {vr.stdout} {vr.stderr}"
+
     # 2. Verify audit catches broken local links and misplaced SOURCES.md rows in synthetic repo
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp)

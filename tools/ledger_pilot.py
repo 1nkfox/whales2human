@@ -373,9 +373,25 @@ def cmd_preflight(root: Path, base: str, head: str, prior_head: str | None) -> i
     return 1 if conflicts else 0
 
 
-REVIEW_LEAD_PR_RE = re.compile(
-    r"^\s*(?:[-*]\s*)?(?:\*\s*)?(?:Reviewed\s+)?\d{4}-\d{2}-\d{2}\s*(?:·|-|—|in)\s*(?:[^·\[]*?·\s*)?(\[[^\]]*\]\([^)]+\)|#\d+)"
+REVIEW_DATE_LINE_RE = re.compile(
+    r"^\s*(?:[-*]\s*)?(?:\*\s*)?(?:Reviewed\s+)?\d{4}-\d{2}-\d{2}\b"
 )
+ANY_PR_REF_RE = re.compile(
+    r"\[(?:PR\s*)?#(\d+)\]\([^)]+/pull/\1\b[^)]*\)|https?://github\.com/[^\s)]+/pull/(\d+)\b|\[(?:PR\s*)?#(\d+)\]|(?<![\w/])#(\d+)\b"
+)
+
+
+def leading_review_pr(line: str) -> int | None:
+    """Return the first PR number on a dated DISCOVERY_REVIEWS line, or None."""
+    if not REVIEW_DATE_LINE_RE.match(line):
+        return None
+    m = ANY_PR_REF_RE.search(line)
+    if not m:
+        return None
+    for grp in m.groups():
+        if grp is not None:
+            return int(grp)
+    return None
 
 
 def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
@@ -391,8 +407,7 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
     else:
         dr_hits = []
         for ln in dr_path.read_text(encoding="utf-8").splitlines():
-            m = REVIEW_LEAD_PR_RE.match(ln)
-            if m and pr_pat.search(m.group(1)):
+            if leading_review_pr(ln) == pr_num:
                 dr_hits.append(ln)
         if len(dr_hits) != 1:
             errors.append(f"DISCOVERY_REVIEWS.md: expected 1 entry led by PR #{pr_num}, found {len(dr_hits)}")

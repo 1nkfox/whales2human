@@ -15,7 +15,7 @@ Every research PR currently appends to `DISCOVERY_REVIEWS.md`, `LOG.md`, `SOURCE
    - `build` deterministically compiles fragments in ascending PR-number order into self-contained GFM blocks (`<!-- ledger-pilot:<kind>:start --> ... <!-- ledger-pilot:<kind>:end -->`) with their own table headers, placing `sources` inside `## Use log` (before `## Which recordings overlap`), `failed` before `[Live questions](../current/)`, `log` at the end of `## Contributions`, `reviews` at the end of `DISCOVERY_REVIEWS.md`, and `experiments` at the end of `experiments/README.md`. Existing historical entries stay untouched.
    - `build --check` verifies the combined files are in sync without modifying them.
 2. **Read-only merge-conflict preflight (`preflight`):**
-   - Uses `git merge-tree --write-tree --name-only <base> <head>` without mutating the working tree or index.
+   - Uses `git merge-tree --write-tree --name-only <base> <head>` without mutating the working tree or index. Note: a local `.gitattributes` `merge=union` rule can silently auto-merge append-only ledgers and hide conflicts from `preflight`; keep default merge drivers when auditing conflicts.
    - Classifies conflicts into `shared_ledgers` vs `research_files`.
    - With `--prior-head <sha>`, compares only the **branch's own non-ledger files** since each commit's merge-base with `<base>` (`git merge-base <base> <prior_head>` vs `git merge-base <base> <head>`), so unrelated files merged into `main` never trigger false alarms while any edit to the branch's own analysis files is caught as `RECONCILIATION DRIFT`.
 3. **Read-only PR hygiene audit (`audit --pr <N> [--base main]`):**
