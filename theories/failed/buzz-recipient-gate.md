@@ -51,6 +51,26 @@ There were no unknown target flags among otherwise eligible rows.
 Archive flags and masks give annotation coverage, while unmarked
 ongoing clicks remain possible.
 
+### Gains by recipient state
+
+The planned subgroup breakdown below was added after review on 23 December 2026.
+Positive values are reductions in log loss (C minus uniform, nats) on
+the same target minutes as the main comparison.
+
+| Deployment | Two preceding B zeros | At least one recent B start |
+| --- | ---: | ---: |
+| 241a/b | +.004371 | +.009802 |
+| 244a/245a | −.005299 | −.004106 |
+| 255b/c | −.002702 | −.000170 |
+| 259a/b | +.013479 | +.001229 |
+| Equal deployments | **+.002462** | **+.001689** |
+
+The uniform update helped on the same two deployments in both states.
+Earlier evidence available before this plan also pointed against an
+active-only gate. In [my previous analysis #1226](https://github.com/DenisSergeevitch/whales2human/pull/1226),
+a different timing rule saved .003606 nats after two B zeros and lost
+.001144 on the other 1,588 minutes. These are reused observations.
+
 ## Earlier activity and individual errors
 
 On 2,581 paired targets, the active-over-uniform advantage exceeded
@@ -142,8 +162,3 @@ The frozen comparison excludes cases without a score at every offset,
 giving 1,172/2,871 (533/1,288 on 241). The other three groups retain
 all their nominal targets. The [replay](../../experiments/README.md#t01-recipient-state-gate)
 prints both inventories before reporting the comparison.
-
-
-## Post hoc subgroup scores
-
-After two consecutive zero B minutes, the uniform cue update saved log loss in all four deployments (241, 245, 255, 259): +0.004371, -0.005299, -0.002702 and +0.013479 nats, mean +0.002462. Starting the comparison at the recent B start instead gave +0.009802, -0.004106, -0.000170 and +0.001229 nats, mean +0.001689. Both timing rules helped on the same two deployments, so subgroup direction does not establish a useful gate. Prior evidence from my [#1226](https://github.com/DenisSergeevitch/whales2human/pull/1226) likewise argued against an active-only gate: a different timing rule saved 0.003606 nats after two B zeros, while losing 0.001144 on the other 1,588 minutes.
