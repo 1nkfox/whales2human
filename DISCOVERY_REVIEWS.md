@@ -27,7 +27,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @weals-theater · [#1901](https://github.com/DenisSergeevitch/whales2human/pull/1901) · No discovery changed. [Row order lost 4.25 percentage points of label changes in May and none at the birth](theories/failed/export-runs.md). The test concerns export order. The original catalogue key is absent.
 
-*Reviewed 2026-12-23 · @SeiOkami · [#2047](https://github.com/DenisSergeevitch/whales2human/pull/2047). No discovery changed and the progress bar is unchanged. [The planned surface-to-first-listing latency comparison](theories/failed/surface-event-latency.md) could not be estimated: the fixed S06 proxy rule found 173 next-full-dive events and no edge-adjacent events. The result supports a coverage-data gap, not a biological timing claim.*
+*Reviewed 2026-12-23 · @SeiOkami · [#2047](https://github.com/DenisSergeevitch/whales2human/pull/2047). No discovery changed and the progress bar is unchanged. The [first-listed-coda latency comparison](theories/failed/surface-event-latency.md) stopped before scoring. Corrected 2026-12-24. T-2019 already ruled out untrimmed sensor ends within 15 min of a qualifying shallow run on these profiles. The frozen recount found 173 following-full-dive runs and zero edge cases. Post hoc suspected-release cutoffs yielded one edge case, below the support gate.*
 
 *Reviewed 2026-12-23, [#1847](https://github.com/DenisSergeevitch/whales2human/pull/1847). No discovery changed and the progress bar is unchanged. [W01 and W04 were recounted](experiments/claims-multiplicity/README.md) from their text and both stand on reused recordings. The W04 page now names the May sheets it leaves out.*
 

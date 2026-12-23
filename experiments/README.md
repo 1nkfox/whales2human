@@ -10,7 +10,7 @@ python -I experiments/surface_event_latency.py --retag "$D/retag.csv" --tags "$D
 python -I experiments/surface_event_latency_check.py --retag "$D/retag.csv" --tags "$D/S06"
 ```
 
-Expect 173 following-full-dive surfacings, 0 edge-adjacent, 0 with less than 120 s follow-up and 26 long tails, unchanged at −11.23 s and +11.23 s. No edge group exists, so the first-listed-coda latency contrast is not estimable. The independent check recounts 173 / 0 / 0 / 26. S06 is a pressure-coverage proxy, not evidence of acoustic continuity.
+Expect 199 qualifying shallow runs and class counts of 173 / 0 / 0 / 26 for full following dive, edge, short follow-up and long tail. The zero edge count follows from T-2019’s previously published terminal distances on the same profiles. Add `--release-cutoffs` to both commands to reproduce the post hoc `dive.py` cutoff check (164 / 1 / 0 / 25, with the one edge on `sw15_090b`). Both cohorts fall below the frozen support gate.
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 

@@ -1,35 +1,36 @@
 # T-2047 · Sensor edges cannot be compared with following-dive coverage here
 
-**The planned latency comparison is not identifiable in these profiles.** The fixed rule found 173 S06 pressure-defined surfacings on 12 date groups where the next complete dive was observed. It found **zero** edge-adjacent surfacings (profile ends within 15 minutes after surfacing, with at least 120 seconds of sensor follow-up), and 26 cases with more than 15 minutes of sensor tail but no full next dive. Short-follow-up cases numbered zero. With no edge events, the planned comparison of time to the first S19A listed coda has no control class and no effect estimate.
+**The frozen comparison stopped before scoring first-listed-coda latency.** The 21 untrimmed S06 profiles yielded 199 qualifying shallow runs. Of those, 173 preceded a complete following dive, and none met the 15-minute edge rule. These coverage counts are a recount of the profiles already used by T-2019. Applying the nine suspected-release cutoffs from `dive.py` after review produces one edge case, which still falls below the planned support minimum.
 
-2026-12-23 · @SeiOkami with OpenAI Codex · [#2047](https://github.com/DenisSergeevitch/whales2human/pull/2047) · [plan](../../experiments/surface-event-latency-plan.md) · [scorer](../../experiments/surface_event_latency.py) · [independent profile-count check](../../experiments/surface_event_latency_check.py)
+2026-12-23 · corrected 2026-12-24 · @SeiOkami with OpenAI Codex · [#2047](https://github.com/DenisSergeevitch/whales2human/pull/2047) · [plan](../../experiments/surface-event-latency-plan.md) · [scorer](../../experiments/surface_event_latency.py) · [independent profile-count check](../../experiments/surface_event_latency_check.py)
 
-## What was counted
+## Why the frozen edge class was empty
 
-For each of the 21 matching S06 v2 10 Hz pressure profiles, we filtered `p` as in [the W02 reader](../../experiments/dive.py): replace the first sample with the second, apply a five-sample median, shift by two samples and ignore the first four filtered values. A surface visit is the first sample of 50 consecutive values at or below 10 m after a 50-sample run above 100 m. A following complete dive is 50 samples above 100 m followed by 50 samples at or below 10 m before the profile ends. An edge-adjacent event requires at least 120 seconds after the surfacing, no completed following dive, and a profile end within 15 minutes. A no-following-dive tail over 15 minutes is kept separate.
+[T-2019's result](https://github.com/SeiOkami/whales2human/blob/a37fc3c40845c30a4d15926e546b9a780d7b5b1b/theories/current/terminal-censoring.md) was committed at **08:47 UTC** on 23 December, before [the T-2047 plan at 09:10 UTC](https://github.com/SeiOkami/whales2human/commit/a19d00b6834ff57fb512db003a805924fb685af1). On these same files, T-2019 found that even the latest qualifying shallow return in each profile was at least **1,209.7 s** before the final sample. All earlier qualifying shallow runs had more follow-up. That already ruled out both the 900 s edge window and the under-120 s class on the untrimmed files. The four-way count describes the same pressure profiles under the frozen opportunity rule.
 
-| S06 sensor class | Surfacing events | Eligible for the planned latency contrast? |
-| --- | ---: | --- |
-| Following complete dive observed | 173 | Yes, as the reference class |
-| Edge-adjacent profile end | **0** | No events available |
-| Less than 120 s of sensor follow-up | 0 | No |
-| No complete next dive, sensor tail over 15 min | 26 | Excluded by the frozen rule |
+Each qualifying shallow run starts with 50 consecutive samples at or below 10 m after any earlier run of 50 samples deeper than 100 m. The filter replaces the first pressure sample with the second, applies a five-sample median, shifts two samples and masks the first four depths. For a complete following dive, a further five-second run deeper than 100 m must precede another five-second shallow run before the profile ends. The rule counted **58 of 199** shallow runs without another qualifying deep run between them and the previous qualifying shallow run. Multiple qualifying shallow runs can belong to the same dive cycle.
 
-The class counts are unchanged at −11.23 s and +11.23 s shifts. The independent implementation reproduces 173 / 0 / 0 / 26. The 26 long tails are the important counterexample: pressure records often continue well beyond their last completed dive, so “no next dive seen” does not imply a nearby record edge. The first-listed-coda latency contrast was therefore not scored. This is an evidence gap, not a null effect.
+| Pressure coverage class | Untrimmed profiles, frozen | Suspected-release cutoffs, post hoc |
+| --- | ---: | ---: |
+| Following complete dive observed | 173 | 164 |
+| Edge-adjacent with at least 120 s follow-up | 0 | 1 |
+| Less than 120 s follow-up | 0 | 0 |
+| Over 15 min follow-up without a completed next dive | 26 | 25 |
+| Total qualifying shallow runs | 199 | 190 |
 
-## Limits and next test
+## Post hoc suspected-release cutoff check
 
-S06 is a sensor-coverage proxy; its edge does not establish when acoustic recording or annotation starts or stops. S19A lists calls selectively, especially near the surface, so a missing row is not silence. All encounters were used in earlier work; this check is not biological replication. S19A dataset terms remain unclear, so the PR includes only code, checksums, aggregate counts and the limited interpretation.
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/2047#pullrequestreview-6488420868) pointed to [the W02 reader](../../experiments/dive.py), which stops 30 s before each of nine suspected tag releases. Both replays apply those cutoffs to raw pressure before filtering and keep the original depth and time thresholds. Nine shallow runs classified as long tails in the untrimmed files disappear. Of nine runs that lose a previously complete following dive, eight become long tails and one becomes edge-adjacent. The edge case is `sw15_090b`, with **824.6 s** of follow-up after trimming and a complete following dive in the untrimmed profile. The independent check reproduces the counts and the reclassification.
 
-A decisive follow-up needs documented acoustic recording boundaries paired with pressure profiles that include both complete following dives and genuine near-edge surfacings on the same dates. Do not rescue this comparison by changing the 15-minute threshold on these same recordings.
+The untrimmed long tails show how pressure-file length can diverge from the last recorded qualifying return. They cannot establish continued attachment or acoustic coverage after a suspected release. The one post hoc edge is based on an estimated attachment cutoff, with no independently verified acoustic boundary. It supplies neither the five edge cases nor the two dates with both classes required by the frozen plan. The latency verdict remains inconclusive. A sensitivity check on acoustic-to-pressure clock alignment would apply to a latency score after the pressure coverage gate. No latency score was computed.
 
 ## Replay
 
-With the pinned S19A retag table and the 21 profile files in an external `D/S06` directory:
+Use the pinned S19A retag table and the 21 S06 profiles outside the checkout. Both programs verify the source hashes using [the manifest](../../experiments/surface-event-latency-inputs.sha256). Run without `--release-cutoffs` for the frozen coverage counts. The option adds the dated post hoc check.
 
-```sh
-python -I experiments/surface_event_latency.py --retag "$D/retag.csv" --tags "$D/S06" --details
-python -I experiments/surface_event_latency_check.py --retag "$D/retag.csv" --tags "$D/S06"
-```
+~~~sh
+python -I experiments/surface_event_latency.py --retag "$D/retag.csv" --tags "$D/S06" --details --release-cutoffs
+python -I experiments/surface_event_latency_check.py --retag "$D/retag.csv" --tags "$D/S06" --release-cutoffs
+~~~
 
-Both programs verify all 21 S06 hashes against [the manifest](../../experiments/surface-event-latency-inputs.sha256). The first reports date counts under the planned class rule and clock shifts. The second independently counts profile classes. No raw data or row-level coda times are included.
+A later test needs documented acoustic boundaries paired with independently verified tag attachment and pressure profiles covering both complete following dives and genuine near-edge returns. S19A lists calls selectively, so absent listings cannot establish silence. The reused sensor profiles provide no independent biological replication. S19A standalone terms remain unclear. The replay shares only code, checksums and aggregate counts.

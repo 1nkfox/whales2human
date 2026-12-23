@@ -1,6 +1,7 @@
-"""Coverage-proxy audit of first listed coda after pressure-defined surfacing."""
+"""Check sensor coverage for a first-listed-coda latency comparison."""
 import argparse
 import csv
+from collections import Counter, defaultdict
 import hashlib
 from pathlib import Path
 import unicodedata
@@ -27,13 +28,25 @@ def date_key(value):
     return s
 
 
-def depth_series(path):
-    d = loadmat(path, squeeze_me=True, variable_names=["p", "fs"])
-    if float(d["fs"]) != 10:
+# Suspected release times from dive.py. The post hoc cutoff is 30 s earlier.
+RELEASE_FLAGS = {"sw061b": 26830, "sw078a": 35600, "sw085a": 34260, "sw090b": 32485,
+                 "sw106a": 30655, "sw106b": 32175, "sw114b": 23390,
+                 "sw119a": 33470, "sw119b": 31620}
+CLASSES = ("full", "edge", "short", "long_tail")
+
+
+def read_pressure(path):
+    data = loadmat(path, squeeze_me=True, variable_names=["p", "fs"])
+    if float(data["fs"]) != 10:
         raise ValueError(f"{path.name}: fs is not 10 Hz")
-    p = np.asarray(d["p"], dtype=float)
+    p = np.asarray(data["p"], dtype=float)
     if p.ndim != 1 or len(p) < 4 or not np.isfinite(p).all():
         raise ValueError(f"{path.name}: invalid pressure vector")
+    return p
+
+
+def depth_series(p):
+    p = p.copy()
     p[0] = p[1]
     z = np.roll(median_filter(p, 5, mode="nearest"), 2)
     z[:4] = np.nan
@@ -50,23 +63,28 @@ def runs(x, pred, width=50):
     return out
 
 
-def events(z, shift):
-    surf = runs(z, lambda x: x <= 10)
+def shallow_runs(z):
+    shallow = runs(z, lambda x: x <= 10)
     deep = runs(z, lambda x: x > 100)
-    # Only the first index of each distinct surface run is an event.
-    surf = [i for k, i in enumerate(surf) if k == 0 or i > surf[k - 1] + 1]
-    out = []
-    for t in surf:
-        if not any(d + 49 < t for d in deep):
+    result = {}
+    previous = None
+    repeated = 0
+    for t in shallow:
+        earlier_deep = [d for d in deep if d + 49 < t]
+        if not earlier_deep:
             continue
-        t0 = t / 10 + shift
+        if previous is not None and earlier_deep[-1] < previous + 50:
+            repeated += 1
+        previous = t
         next_deep = next((d for d in deep if d >= t + 50), None)
-        next_surface = None if next_deep is None else next((s for s in surf if s >= next_deep + 50), None)
-        complete = next_surface is not None
-        tail = len(z) / 10 - t / 10
-        cls = "full" if complete else ("short" if tail < 120 else ("edge" if tail <= 900 else "long_tail"))
-        out.append((t0, cls, tail))
-    return out
+        complete = next_deep is not None and any(s >= next_deep + 50 for s in shallow)
+        tail = (len(z) - t) / 10
+        result[t] = "full" if complete else ("short" if tail < 120 else "edge" if tail <= 900 else "long_tail")
+    return result, repeated
+
+
+def display(counts):
+    return " ".join(f"{k}={counts[k]}" for k in CLASSES)
 
 
 def main():
@@ -74,6 +92,7 @@ def main():
     ap.add_argument("--retag", required=True, type=Path)
     ap.add_argument("--tags", required=True, type=Path)
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--release-cutoffs", action="store_true", help="also recount with the nine post hoc W02 cutoffs")
     args = ap.parse_args()
     retag_sha = hashlib.sha256(args.retag.read_bytes()).hexdigest()
     if retag_sha != "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856":
@@ -90,44 +109,49 @@ def main():
             grouped[(tag, filename)] = eligible
     print(f"MATCHED_TAG_YEAR_PROFILES {len(grouped)}")
     print(f"S06_SUFFIXES {sorted(by_tag)}")
-    date_rows = {}
+    totals, trimmed, transitions = Counter(), Counter(), Counter()
+    per_date = defaultdict(Counter)
+    repeated = 0
+    cut_profiles = 0
     for (tag, filename), tagrows in grouped.items():
         path = args.tags / filename
-        if not path.exists():
-            raise FileNotFoundError(path)
-        got = hashlib.sha256(path.read_bytes()).hexdigest()
-        if got != expected[path.name]:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected[filename]:
             raise ValueError(f"checksum mismatch: {path.name}")
-        z = depth_series(path)
-        listings = sorted(float(r["TsTo"]) for r in tagrows if r.get("TsTo", "").strip())
-        date_times = [(float(r["TsTo"]), date_key(r["Date"])) for r in tagrows if r.get("TsTo", "").strip()]
-        for delta in (0.0, -11.23, 11.23):
-            for t0, cls, tail in events(z, delta):
-                lag = next((t - t0 for t in listings if 0 <= t - t0 <= 120), None)
-                value = 120.0 if lag is None else lag
-                day = min(date_times, key=lambda x: abs(x[0] - t0))[1] if date_times else "undated"
-                if day != "undated":
-                    date_rows.setdefault((delta, day), []).append((tag, cls, value, lag is not None, tail))
-    for delta in (0.0, -11.23, 11.23):
-        per_date = []
-        totals = {k: 0 for k in ("full", "edge", "short", "long_tail")}
-        print(f"CLOCK_SHIFT {delta:+.2f}s")
-        for (d, day), cases in sorted(date_rows.items()):
-            if d != delta:
-                continue
-            full = [x for x in cases if x[1] == "full"]
-            edge = [x for x in cases if x[1] == "edge"]
-            for k in totals:
-                totals[k] += sum(x[1] == k for x in cases)
-            print(f"DATE_COUNTS {day.encode('unicode_escape').decode()} " + " ".join(f"{k}={sum(x[1]==k for x in cases)}" for k in totals))
-            if full and edge:
-                fmean = sum(x[2] for x in full) / len(full)
-                emean = sum(x[2] for x in edge) / len(edge)
-                per_date.append(emean - fmean)
-                print(f"DATE {day!r} full={len(full)} edge={len(edge)} full_mean={fmean:.3f} edge_mean={emean:.3f} delta={emean-fmean:+.3f}")
-        print("TOTAL " + " ".join(f"{k}={v}" for k, v in totals.items()) + f" BOTH_CLASS_DATES {len(per_date)} EQUAL_DATE_DELTA {sum(per_date)/len(per_date) if per_date else 'NA'}")
-    if args.details:
-        print("No-list rows are capped at 120 s, not interpreted as silence. Results are reused observations.")
+        pressure = read_pressure(path)
+        raw, repeats = shallow_runs(depth_series(pressure))
+        totals.update(raw.values())
+        repeated += repeats
+        if args.details:
+            date_times = [(float(r["TsTo"]), date_key(r["Date"])) for r in tagrows if r.get("TsTo", "").strip()]
+            for start, kind in raw.items():
+                day = min(date_times, key=lambda x: abs(x[0] - start / 10))[1] if date_times else "undated"
+                per_date[day][kind] += 1
+        if args.release_cutoffs:
+            if tag in RELEASE_FLAGS:
+                cut_profiles += 1
+                end = 10 * (RELEASE_FLAGS[tag] - 30)
+                cut, _ = shallow_runs(depth_series(pressure[:end]))
+                for start, kind in raw.items():
+                    other = cut.get(start, "removed")
+                    if other != kind:
+                        transitions[kind, other] += 1
+                if not cut.keys() <= raw.keys():
+                    raise AssertionError("Trimming introduced a new shallow run")
+                for start, kind in cut.items():
+                    if kind == "edge":
+                        print(f"POST_HOC_EDGE {filename} follow_up_s={(end - start) / 10:.1f} raw_class={raw[start]}")
+            else:
+                cut = raw
+            trimmed.update(cut.values())
+    for day, counts in sorted(per_date.items()):
+        print(f"DATE_COUNTS {day.encode('unicode_escape').decode()} {display(counts)}")
+    print(f"TOTAL {display(totals)} SHALLOW_RUNS {sum(totals.values())} REPEATED_WITHOUT_NEW_DEEP_RUN {repeated}")
+    if args.release_cutoffs:
+        print(f"POST_HOC_RELEASE_CUTOFFS {cut_profiles} PROFILES {display(trimmed)}")
+        for (before, after), count in sorted(transitions.items()):
+            print(f"POST_HOC_CHANGE {before} -> {after}: {count}")
+    if not totals["edge"]:
+        print("The frozen coverage gate leaves no edge group for a first-listed-coda latency score.")
 
 
 if __name__ == "__main__":
