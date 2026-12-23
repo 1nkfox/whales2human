@@ -450,6 +450,10 @@ Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 o
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## T02 · Return to earlier timing
+
+[Plan](phase-return/plan.md) · [Pinned inputs, commands and report](../theories/failed/phase-return.md#replay). Expect 3/9 old-offset wins and 242 tempo forecasts.
+
 ## Level-invariant physical wearer-vs-other attribution
 
 [T-1418 retired report](../theories/failed/wearer-physics.md) · [Frozen plan](wearer-physics-plan.md) · [SHA-256 manifest](wearer-physics-archives.sha256)

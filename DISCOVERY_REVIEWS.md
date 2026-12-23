@@ -45,6 +45,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1712](https://github.com/DenisSergeevitch/whales2human/pull/1712). No discovery changed. [T-1712 · Vertical course](theories/current/course-error.md) had fewer than five comparisons per date and no verified arrivals. No progress check changed.*
 
+*2026-12-22 · @Nafarion · [#1707](https://github.com/DenisSergeevitch/whales2human/pull/1707). No discovery changed. [Return to earlier timing](theories/failed/phase-return.md) tested between-series offsets and tempo. No prediction cleared the local timing control.*
+
 *Reviewed 2026-12-22 in [#1616](https://github.com/DenisSergeevitch/whales2human/pull/1616). No discovery changed and the progress bar is unchanged. [Loudness in company](theories/current/louder.md) is not shown on four whales off Dominica and in one encounter off Hawaii. A rise of more than about 3 dB in the measured level is unlikely. Revised after review: nine calls credited to two whales are left out, and the claims are limited to the measured level.*
 
 *Reviewed 2026-12-22 in [#1747](https://github.com/DenisSergeevitch/whales2human/pull/1747). No discovery changed and the progress bar is unchanged. [Coda vowel and call length](theories/current/vowel-length.md): the published 0.13 s difference between `a` and `i` codas is reproduced, but it is about 0.02 s between neighbours, 0.05 s inside bouts ended by 10 s of silence and 0.11 s with 60 s. Depth may explain part of it. The planned rule reads inconclusive.*
