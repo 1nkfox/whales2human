@@ -93,7 +93,7 @@ def need(job):
     kind, n = t["call"][:, 3].astype(int), np.bincount(who).astype(float)
     turn = score.whale.rotations(ex, 500, rng)
     real, null = total(e, kind, who, n), np.array([total(e[turn[:, i]], kind, who, n) for i in range(500)])
-    sd = np.where(null.std(0) > 0, null.std(0), np.inf)       # a measure that never occurs in the share scores 0
+    sd = np.where(null.std(0) > 1e-9, null.std(0), np.inf)    # a measure without pairs in the share scores 0
     z, zn = (real - null.mean(0)) / sd, (null - null.mean(0)) / sd
     top = int(z[:5].argmax())
     return score.whale.tail(z[:5].max(), zn[:, :5].max(1)) <= .01, score.whale.tail(z[:5] - z[5:], zn[:, :5] - zn[:, 5:])[top] <= .05

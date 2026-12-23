@@ -42263,6 +42263,25 @@ inequalities, enumerated eligible control rows directly and used
 rational weights. It reproduced all 107 match lists, outcomes,
 four primary contrasts and both device tables.
 
+## Alike control
+
+[T-PRNUM](../theories/current/alike-control.md) · [plan](alike-control/plan.md) · [expected output](alike-control/output.txt). Input: the zip of
+[SAMI](../SOURCES.md#sami-human-meetings), checked by its SHA-256. Needs NumPy and SciPy. No manual steps. Run from the repository root.
+
+```sh
+export OPENBLAS_NUM_THREADS=1; E=experiments/alike-control
+python -I $E/score.py --self-check
+python -I $E/score.py ami.zip --count
+python -I $E/score.py ami.zip --gate --score
+python -I $E/score.py ami.zip --more
+python -I $E/posthoc.py ami.zip
+python -I $E/posthoc.py ami.zip --need 4
+python -I $E/check.py ami.zip 0
+```
+
+On four cores the gate and score take 5 minutes and `--more` about 15. `score.py` imports [same_call.py](same-call/same_call.py). Expect yes for people in
+**1 of 100** by kind and 1 of 100 by form, and in all 43,377 remarks z **18.54** for nods of agreement after the same kind.
+
 ## T-1419 Human control
 
 [Finding](../theories/current/human-control.md) · [plan](human-control-plan.md) · [scores](human_control_scores.csv). Needs Python 3.10 or later with NumPy (and SciPy for the check), `retag.csv` from [S19A](../SOURCES.md#s19a-retagged-deployment) and the unpacked annotations of [SAMI](../SOURCES.md#sami-human-meetings) in `$D/ami` (folders `words`, `dialogueActs`, `corpusResources`, `ontologies`). Run from the repository root.

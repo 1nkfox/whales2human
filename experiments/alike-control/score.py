@@ -297,8 +297,9 @@ def judge(t, how, rng, scale=.25):
     c = whale.Codas(t["date"], t["who"], t["ex"], marks, call[:, 0], call[:, 3])
     e = [whale.surprise(t[v + "y"], t[v + "x"], c.whale) for v in ("after", "before")]
     rest = t["date"] != whale.LARGEST
-    flat = [min(np.ptp(t[v + "y"][m, i]) for v in ("after", "before") for m in (rest, slice(None))) == 0 for i in range(5)]
-    for v in e:                                      # a measure that never occurs cannot score: four are tried
+    flat = [min(len({w for w in np.unique(t["who"][m]) if np.ptp(t[v + "y"][m & (t["who"] == w), i]) > 0})
+                for v in ("after", "before") for m in (rest, rest | True)) < 2 for i in range(5)]
+    for v in e:                                      # seen in fewer than two listeners, it has no pairs
         v[:, flat] = v[:, [2]]
     r = whale.rule(*e, c, DRAWS, rng)
     assert np.isfinite(np.concatenate([r["z"], r["z before"], r["rest"]["z"], r["rest"]["z before"]])).all(), "a measure never occurs"
