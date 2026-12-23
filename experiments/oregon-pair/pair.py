@@ -1,10 +1,13 @@
 """Sperm whale click trains on the two hydrophones of OOI Oregon Offshore (HYDBBA105 and HYDBBA110, 64 kHz). No command line.
 
-read() streams one five-minute file, hear() finds clicks and drops the package's sonar pings, delays() matches them on the
-other hydrophone, chains() links them into trains, whales() says which trains are whales. README.md gives every rule in words.
+read() streams one five-minute file, hear() finds clicks and drops the package's sonar pings, chains() links them into trains and
+lone() judges those of hydrophone 105 by itself. With the other hydrophone, delays() matches the clicks and whales() says which
+trains are whales. README.md gives every rule in words.
 Needs numpy, scipy, numba and obspy. Sound is kept in memory only.
 """
 
+import hashlib
+import http.client
 import io
 import re
 import time
@@ -22,8 +25,9 @@ MATCH = 0.4  # least match of a click's wave on the other hydrophone
 ONE, TWO, ROUGH = 25.0, 50.0, 120.0  # scores a train needs: on one hydrophone, on both, on both with uneven intervals
 UNEVEN, MACHINE, THIN, TILT, DROP = 0.05, 0.002, 2.5, 3.0, -4.0  # see whale()
 KNOCK, KNOCKS, SURE = 0.31, 200.0, 1000.0  # ms, delay of the package's knocking; score that shows it; score that outweighs it
+DENSE, DULL, CLEAR = 2.5, 5.0, 200.0  # knocking on one hydrophone: clicks a second, dB, score of a train that rules it out. See lone()
 REPEAT, REACH = 2.76, (-0.45, 0.95)  # ms: the ping repeats itself; delays a whale can have
-APART, ECHO = 0.03, 0.5  # ms between two whales; share of repeated clicks that makes a train an echo
+LEAST, APART, ECHO = 10, 0.03, 0.5  # clicks of a train; ms between two whales; share of repeated clicks that makes a train an echo
 SHORT, LONG, REST, FOUND = 0.28, 1.7, 4.0, 0.85  # s: shortest and longest interval, longest gap; chance to hear a click
 
 
@@ -38,29 +42,39 @@ def get(path, tries=6):
         except urllib.error.HTTPError as e:
             if e.code == 404 or k == tries - 1:
                 raise
-        except OSError:
+        except (OSError, http.client.IncompleteRead):
             if k == tries - 1:
                 raise
         time.sleep(2**k)
 
 
-def read(unit, date, minute):
-    """Samples of the file that starts at this minute, and how many seconds after it they begin. None if there is no file.
-    Time stamps inside a file are rounded to 10 ms while the samples run on, so the packets are joined, not placed."""
-    import obspy
-
+def find(unit, date, minute):
+    """Path of the file that starts at this minute, the last one if the archive lists several. None if there is none."""
     day = f"HYDBBA{unit}/{date.replace('-', '/')}/"
     try:
         page = get(day).decode()
-    except urllib.error.HTTPError:
-        return None
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
     names = [x.replace("%3A", ":").removeprefix("./") for x in re.findall(r'href="([^"]*mseed)"', page)]
     names = [x for x in names if f"T{minute}:" in x]
-    if not names:
-        return None
-    parts = obspy.read(io.BytesIO(get(day + names[-1])))
+    return day + names[-1] if names else None
+
+
+def read(path, sha256=None):
+    """Samples of a file, how many seconds after its five-minute mark they begin, its size and SHA-256. Stops if the SHA-256 is not
+    the one given. Time stamps inside a file are rounded to 10 ms while the samples run on, so the packets are joined, not placed."""
+    import obspy
+
+    raw = get(path)
+    digest = hashlib.sha256(raw).hexdigest()
+    if sha256 and digest != sha256:
+        raise ValueError(f"{path} has changed: SHA-256 {digest}, not {sha256}")
+    parts = obspy.read(io.BytesIO(raw))
     x = np.concatenate([p.data for p in parts]).astype("f4")
-    return x - np.median(x), float(parts[0].stats.starttime - obspy.UTCDateTime(f"{date}T{minute}:00"))
+    mark = obspy.UTCDateTime(re.search(r"\d{4}-\d\d-\d\dT\d\d:\d\d", path)[0] + ":00")
+    return x - np.median(x), float(parts[0].stats.starttime - mark), len(raw), digest
 
 
 def line_up(y, late):
@@ -69,6 +83,12 @@ def line_up(y, late):
     if abs(late) <= 0.02:
         return y
     return np.r_[np.zeros(n, "f4"), y] if late > 0 else y[n:]
+
+
+def noise(x):
+    """Median level of the first minute at 1.9 to 7.4 kHz, dB of a count, not calibrated."""
+    sos = signal.butter(3, (1900, 7400), "bandpass", fs=FS, output="sos")
+    return 20 * np.log10(np.median(np.abs(signal.sosfilt(sos, x[: 60 * FS]))) / 0.67449)
 
 
 # ---------------------------------------------------------------- clicks
@@ -274,7 +294,7 @@ def link(t, level, delay, two, rate, usual, low, used):
 
 def chains(t, level, delay=None, price=TWO, most=20):
     """(score, clicks) of the trains, best first, each of ten clicks or more. A train takes its clicks and all within 12 ms."""
-    if len(t) < 10:
+    if len(t) < LEAST:
         return []
     near = np.searchsorted(t, t + 10) - np.searchsorted(t, t - 10)
     low = level.min()
@@ -288,7 +308,7 @@ def chains(t, level, delay=None, price=TWO, most=20):
         two = delay is not None
         s, p = link(t, level, delay if two else t, two, np.maximum(near / 20.0, 0.15), usual, low, used)
         p = np.array(p[::-1], int)
-        if s < price or len(p) < 10:
+        if s < price or len(p) < LEAST:
             break
         out.append((s, p))
         for k in p:
@@ -297,7 +317,8 @@ def chains(t, level, delay=None, price=TWO, most=20):
 
 
 def steady(t):
-    """Median change of the interval from one click to the next, as a share."""
+    """Median change of the interval from one click to the next, as a share. Changes of 0.3 or more in the log (a missed click) are left
+    out; 0 if four or fewer are left, which no whale rule accepts."""
     x = np.diff(t)
     d = np.abs(np.diff(np.log(x)))
     d = d[d < 0.3]
@@ -311,6 +332,18 @@ def whale(t, spec, thin=False):
     s = np.median(s[:, 0], 0) - np.median(s[:, 1], 0)
     even = MACHINE < steady(t) and (steady(t) < UNEVEN or thin)
     return bool(even and s[1:4].mean() - s[8:12].mean() >= TILT and s[2] - s[1] >= DROP)
+
+
+def lone(t, level, spec, seconds):
+    """Hydrophone 105 alone: does one of its five best trains pass as a whale, and does the file sound like the package's knocking:
+    dense clicks, dull ones, and no strong train with even intervals. A file with the knocking is not counted."""
+    trains = chains(t, level, price=8.0, most=8)
+    heard = any(s >= ONE and whale(t[p], spec[p]) for s, p in trains[:5])
+    s = spec.astype(float) / 2
+    s = np.median(s[:, 0] - s[:, 1], 0) if len(s) else np.zeros(spec.shape[2])
+    dull = s[0:2].mean() - s[3:6].mean() >= DULL  # 2 to 6 kHz against 8 to 14 kHz
+    clear = any(s >= CLEAR and steady(t[p]) < UNEVEN for s, p in trains)
+    return heard, bool(len(t) / seconds > DENSE and dull and not clear)
 
 
 def whales(t, level, spec, got, fit):
@@ -355,43 +388,72 @@ def share(a, b, sign):
     return most / len(a)
 
 
+def apart(a, b):
+    """Do two trains sound at the same time from two directions? In the time they share each has ten clicks or more, and there their
+    median delays differ by 0.03 ms or more. One whale heard twice in turn, its delay drifting, does not pass."""
+    low, high = max(a[0][0], b[0][0]), min(a[0][-1], b[0][-1])
+    p, q = (z[(t >= low) & (t <= high)] for t, z in (a, b))
+    return len(p) >= LEAST and len(q) >= LEAST and abs(np.median(p) - np.median(q)) >= APART
+
+
+def together(trains):
+    """Size of the largest group of trains of which every two are apart()."""
+    return max((1 + together([y for y in trains[k + 1 :] if apart(x, y)]) for k, x in enumerate(trains)), default=0)
+
+
 def minutes(trains, seconds):
-    """Whales at different delays in each whole minute. A train counts with ten clicks in it, unless it repeats a better one."""
+    """Whales heard at once in each whole minute. A train counts with ten clicks in it, unless it repeats a better one."""
     out = []
     for m in range(int(seconds // 60)):
         kept = []
         for x in sorted((x for x in trains if x["whale"]), key=lambda x: -x["score"]):
             k = (x["t"] >= 60 * m) & (x["t"] < 60 * m + 60)
             a = x["t"][k]
-            if len(a) >= 10 and not any(max(share(a, b, -1), share(b, a, 1)) >= ECHO for _, b in kept):
-                kept.append((float(np.median(x["delay"][k])), a))
-        n, last = 0, -np.inf
-        for z in sorted(z for z, _ in kept):
-            if z - last >= APART:
-                n, last = n + 1, z
-        out.append(n)
+            if len(a) >= LEAST and not any(max(share(a, b, -1), share(b, a, 1)) >= ECHO for b, _ in kept):
+                kept.append((a, x["delay"][k]))
+        out.append(together(kept))
     return out
 
 
-def slot(date, minute):
-    """One five-minute file of each hydrophone: a row of files.csv."""
-    first, second = read(105, date, minute), read(110, date, minute)
-    if first is None or second is None:
+def shuffled(t, level, spec, got, fit, seed, copies=20):
+    """Copies of a file in which whales() still finds a whale after every click moved at random by up to 1 s. A click keeps its level,
+    spectrum and delay; the clock line is taken off the delay at the old time and put back at the new one."""
+    draw, n = np.random.default_rng(seed), 0
+    for _ in range(copies):
+        u = np.clip(t + draw.uniform(-1, 1, len(t)), 0, 300)
+        k = np.argsort(u)
+        u, g = u[k] + np.arange(len(u)) * 1e-6, got[k].copy()
+        if fit is not None:
+            g[:, 0] += np.polyval(fit, u) - np.polyval(fit, t[k])
+        n += any(x["whale"] for x in whales(u, level[k], spec[k], g, fit)[0])
+    return n
+
+
+def slot(date, minute, pair=True, pins=None):
+    """One five-minute file of hydrophone 105, and with `pair` the one of 110 too: a row of files.csv, and the files read as
+    {hydrophone: (path, bytes, SHA-256)}. `pins` gives {hydrophone: (path, SHA-256)}; without it the archive's present list decides."""
+    pins = pins or {u: (find(u, date, minute), None) for u in ((105, 110) if pair else (105,))}
+    if any(path is None for path, _ in pins.values()):
         return None
-    x, y = first[0], line_up(second[0], second[1] - first[1])
+    x, late, *file = read(*pins[105])
+    files = {105: (pins[105][0], *file)}
     t, level, a, ping = hear(x)
     spec = spectra(x, t)
     t, level = t.astype("f4").astype(float), level.astype("f4").astype(float)
-    alone = [p for s, p in chains(t, level, price=8.0, most=5) if s >= ONE and whale(t[p], spec[p])]
+    alone, knocks = lone(t, level, spec, len(x) / FS)
+    row = dict(train_105=int(alone), knocking_105=int(knocks), noise_db=round(float(noise(x)), 1))
+    if not pair:
+        return row, files
+    y, later, *file = read(*pins[110])
+    files[110] = (pins[110][0], *file)
+    y = line_up(y, later - late)
     got = delays(t, a, analytic(y, *BAND)).astype("f4").astype(float)
-    trains, knocking = whales(t, level, spec, got, clock(ping, x, y))
+    fit = clock(ping, x, y)
+    trains, knocking = whales(t, level, spec, got, fit)
     n = minutes(trains, len(x) / FS)
-    return dict(
-        alone=int(bool(alone)),
-        knocking=int(knocking),
-        whale=int(any(x["whale"] for x in trains)),
-        minutes=len(n),
-        whale_minutes=sum(v >= 1 for v in n),
-        two_plus=sum(v >= 2 for v in n),
-        most=max(n, default=0),
-    )
+    row |= dict(knocking=int(knocking), whale=int(any(x["whale"] for x in trains)), minutes=len(n))
+    row |= dict(whale_minutes=sum(v >= 1 for v in n), two_plus=sum(v >= 2 for v in n), most=max(n, default=0))
+    dense = knocking or any(not x["whale"] and steady(x["t"]) >= UNEVEN and x["score"] >= KNOCKS for x in trains)
+    false = "" if row["whale"] else shuffled(t, level, spec, got, fit, int(date.replace("-", "") + minute.replace(":", "")))
+    row |= dict(seconds=round(len(x) / FS, 1), dense=int(dense), false_trains=false)
+    return row, files

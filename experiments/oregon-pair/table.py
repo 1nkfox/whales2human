@@ -5,6 +5,8 @@ in summer blind judges confirmed 3 of 10 of them. Where only 105 was read, it mu
 A stay is a run of such files with at most 24 hours from one to the next."""
 
 import csv
+import math
+import random
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -46,6 +48,30 @@ def stays(rows):
 
 def share(a, b):
     return f"{a} of {b} ({100 * a / b:.0f}%)" if b else "none"
+
+
+def poisson(n):
+    """Exact 95% interval of a count, if the events are independent."""
+
+    def solve(k, tail):  # the mean at which a count of k or less has this chance
+        low, high = 0.0, 10.0 * k + 20
+        for _ in range(60):
+            mid = (low + high) / 2
+            chance = sum(math.exp(i * math.log(mid) - mid - math.lgamma(i + 1)) for i in range(k + 1))
+            low, high = (mid, high) if chance > tail else (low, mid)
+        return low
+
+    return solve(n - 1, 0.975) if n else 0.0, solve(n, 0.025)
+
+
+def redraw(files, times=10000):
+    """95% interval of false trains per 10 h when whole files are drawn again: copies of one file are not independent."""
+    draw, out = random.Random(1), []
+    for _ in range(times):
+        q = draw.choices(files, k=len(files))
+        out.append(10 * sum(n for n, _ in q) / sum(h for _, h in q))
+    out.sort()
+    return out[int(0.025 * times)], out[int(0.975 * times)]
 
 
 def dates(rows, stay):
@@ -117,8 +143,19 @@ def main():
         print(", ".join(f"{p['loudness']} {p['pair']}/{p['planted']}" for p in q))
     print("== false trains in shuffled copies, pair")
     for s in load("shuffled.csv"):
-        rate = 10 * int(s["false_trains"]) / float(s["hours"])
-        print(f"  {s['sample']}, {s['rule']} rule, {s['noise']}: {s['false_trains']} in {s['hours']} h, {rate:.2f} per 10 h")
+        n, hours = int(s["false_trains"]), float(s["hours"])
+        low, high = (10 * x / hours for x in poisson(n))
+        print(f"  {s['sample']}, {s['rule']} rule, {s['noise']}: {n} in {s['hours']} h, {10 * n / hours:.2f} per 10 h", end="")
+        print(f", 95% interval {low:.2f} to {high:.2f} if independent", end="")
+        if s["rule"] == "corrected":
+            q = [r for r in rows if r["sample"] == s["sample"] and r["whale"] == "0" and (r["dense"] == "1") == s["noise"].startswith("dense")]
+            q = [(int(r["false_trains"]), 20 * float(r["seconds"]) / 3600) for r in q]
+            assert (len(q), sum(k for k, _ in q)) == (int(s["files"]), n)
+            if n:
+                low, high = redraw(q)
+                print(f", {low:.2f} to {high:.2f} with whole files redrawn", end="")
+            print(f"; from {sum(k > 0 for k, _ in q)} of {len(q)} files, most from one {max(k for k, _ in q)}", end="")
+        print()
     print("== blind judges: label by judge A / judge B")
     for (kind, a, b), k in sorted(Counter((r["set"] + ", " + r["drawn_as"], r["judge_a"], r["judge_b"]) for r in load("judges.csv")).items()):
         print(f"  {kind}: {a} / {b}: {k}")

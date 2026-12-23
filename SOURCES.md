@@ -7625,7 +7625,9 @@ accessed 2026-12-22.
 - **Used:** 1,577 five-minute files of HYDBBA105 from April to June
   2024, HYDBBA110 for 150 of them, and 963 slots of both from September to
   December 2023 and July to August 2024, listed in
-  [files.csv](experiments/oregon-pair/files.csv). Streamed, not kept.
+  [files.csv](experiments/oregon-pair/files.csv). Names, sizes and SHA-256
+  values are in [inputs.csv](experiments/oregon-pair/inputs.csv), taken on
+  2026-12-23 from a live folder that OOI may change. Streamed, not kept.
 - **Terms:** "All OOI data are freely available to everyone who has an
   Internet connection. The only requirement for use of OOI data is to
   acknowledge OOI as its source, provide citations where appropriate,

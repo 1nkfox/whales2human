@@ -70,8 +70,9 @@ numba and obspy. `check.py` imports its neighbours, so use `-s -E`, not `-I`.
 O=experiments/oregon-pair
 python3 -I $O/table.py            # dates.csv and all counts, no download, a second
 python3 -I $O/figure.py           # presence.svg
-"$P" -s -E $O/check.py            # three files of each hydrophone read again, 0.2 GB
-"$P" -s -E $O/check.py --files 20 # 20 more at random; --all OUT.csv reads everything
+"$P" -s -E $O/check.py            # rules on made-up clicks, then six slots read again, 0.35 GB
+"$P" -s -E $O/check.py --files 20 # 20 more slots at random
+"$P" -s -E $O/check.py --all OUT.csv # all 2,540 slots, 142 GB
 ```
 
 Expect [output.txt](oregon-pair/output.txt), with `files with a whale 61 of 606 (10%)` for autumn, and `0 differences`.
