@@ -33,7 +33,8 @@ def load(root, archive, min_calls=5):
                 clan, typ, n, date = r["clan_name"], r["coda_type"], int(r["nclicks"]), r["date"]
             else:
                 clan, typ, n, date = r["Clan"], r["CodaType"], int(r["nClicks"]), r["Date"]
-            if clan.strip() in UNKNOWN or typ.strip() in UNKNOWN or n < 2 or n > 31:
+            if (clan.strip() in UNKNOWN or typ.strip() in UNKNOWN
+                    or typ.strip().endswith("-NOISE") or n < 2 or n > 31):
                 continue
             try:
                 gaps = tuple(float(r[f"ICI{i}"]) for i in range(1, n))

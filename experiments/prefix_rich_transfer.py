@@ -25,7 +25,8 @@ def load(root, min_calls=5):
         for r in csv.DictReader(f):
             clan, typ = r["dialectname"].strip(), r["codatype"].strip()
             n = int(r["nclicks"])
-            if r["codacontam"].strip() != "clean" or not clan or not typ or not 2 <= n <= 10:
+            if (r["codacontam"].strip() != "clean" or clan in PC["UNKNOWN"]
+                    or typ in PC["UNKNOWN"] or not 2 <= n <= 10):
                 continue
             gaps = tuple(float(r[f"ICI{i}"]) for i in range(1, n))
             if any(g <= 0 for g in gaps):
