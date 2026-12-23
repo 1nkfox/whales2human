@@ -93,3 +93,30 @@ date (fixed fits), and wins on both May dates. For signals require
 >=20 events across >=5 S19A dates, >=1 per May date. Exact labels
 remain exploratory without transfer. Missing support is inconclusive.
 Report counterexamples and deletion ranges. No independent replication.
+
+## 2026-12-23 post-score challenges
+
+Primary shared model lost 1.24043 vs 1.20064 nats and its all-date
+emissions mostly separated the wearer. The five-click cue lost
+.15415 vs .15130. The first input attempt stopped before fitting on an
+out-of-range click count. Enforce the planned 3–41 gate before ICI lookup.
+
+1. Resolve capacity confounding. Fit a four-state joint HMM initialized
+at the product of both trained chains, lexicographic state order 00,
+01,10,11. Allow arbitrary transitions, keep two Bernoulli probabilities
+per state free, start uniform, 20 further EM steps, same pseudocounts.
+Compare to separate filters on identical forecasts. Refit shared with
+reversed second-role initialization (.8,.2) to probe local solutions.
+2. Quantify usefulness of separate-filter transition forecasts against
+constant change rate, empirical Markov and static joint frequencies.
+Report calibration in [0,.5) vs [.5,1] bands. Test transfer beyond
+long-lived recording differences by a running within-segment joint
+histogram (unit pseudocount each, only bins through decision).
+3. Restrict to codes 0 and 3, so both flipping means a same-direction
+change. Refit five-click comparison. Also fit one extra indicator per
+S19A type present on >=3 training dates (missing or NOISE excluded)
+over baseline with five-click indicator, same ridge and rotation of
+full added vector. No per-label selection by outcomes. Report leading
+label counts. No transfer claims for labels missing in May. These are
+falsification checks only. Stop after these and independent verification
+on this material, without tuning bin widths or targeting rare subgroups.
