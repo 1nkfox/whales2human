@@ -30,7 +30,7 @@ for path in sorted(glob.glob(sys.argv[1] + "/*.npz")):
             if good[j] and abs(lean[j]) <= 45 and 90 < abs(total) < 230:
                 out.append(np.sign(total))
         i += 1
-    side[re.search(r"oo(\d\d_\d+[a-d])", path)[1]] = np.array(out)
+    side[re.search(r"oo(\d\d_\d+[a-z])", path)[1]] = np.array(out)
     up = np.nan_to_num(m["Aw"]).astype(float)
     up /= np.maximum(np.linalg.norm(up, axis=1, keepdims=True), 1e-9)
     fall = np.r_[p[10:] - p[:-10], np.zeros(10)] > 3

@@ -43,7 +43,7 @@ def overs(path, deep=DEEP, high=135):
 
 
 def load(**kw):
-    return {re.match(r"(oo\d\d_\d+[a-d])", f.name)[1]: overs(f, **kw) for f in sorted(pathlib.Path(sys.argv[1]).glob("oo*prh*")) if f.suffix in (".npz", ".mat")}
+    return {re.match(r"(oo\d\d_\d+[a-z])", f.name)[1]: overs(f, **kw) for f in sorted(pathlib.Path(sys.argv[1]).glob("oo*prh*")) if f.suffix in (".npz", ".mat")}
 
 
 def crowd(x, k=20000):

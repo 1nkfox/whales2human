@@ -20,3 +20,5 @@ Hunting sperm whales go onto their back by the left side in 62% of cases ([#1838
 **Power** is reported before the score, when all files are here.
 
 **Check:** a second program that follows the lean from the raw axes.
+
+**Noted before the score, all 25 files here.** 16 tags have 5 rolls or more, 298 rolls in all. The table of the authors gives sex, population and catches, but no names, so the unit is the tag. If 55% of rolls went by one side the vote would find it in 25% of made-up sets, at 62%, the share of sperm whales, in 88%, and in 62% if whales differ by 15 points as well. With no side it cries out in 6%. A change to the program since the plan: names of tags may end in any letter, as in `oo14_263m`. Before, it stopped with an error there.
