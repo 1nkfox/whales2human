@@ -1,6 +1,6 @@
 # Do the two views of one coda name the same caller?
 
-@aklto with Claude Code · 2026-12-22, revised 2026-12-23 after independent review · PR pending · branch `hear-who-cross-view` · reused recordings
+@aklto with Claude Code · 2026-12-22, revised 2026-12-23 after independent review · [#1940](https://github.com/DenisSergeevitch/whales2human/pull/1940) · reused recordings
 
 **The frozen gates were met, but they could not settle the question. The progress bar does not move.**
 *(Replaced: "The frozen gates passed, but on one date.")*
