@@ -27,7 +27,7 @@ An exchange is a run of listed calls of any whale without a silence of 60 s: 129
 
 - **Only a strong signal would have been seen.** 22% more calls for each click is found in 77% of made-up sets, 11% in 24%.
 - A tag may hear an exchange from its middle on. Then its first listed call is not the opening.
-- Two tags of one day may hear the same exchange and count it twice.
+- Two tags of one day may hear the same exchange and count it twice. The shuffles deal the two copies apart, so chance comes out a little too narrow (remark by @crimeacs). That could only have helped a positive result.
 - One clan, dates used many times.
 
 ## What to preserve

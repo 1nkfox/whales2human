@@ -16,7 +16,7 @@ QUIET = 60  # s of silence that ends an exchange
 
 
 def load():
-    """exchanges: (tag, place of the wearer at the first call, clicks of the first call up to 10, log number of calls after it, gap to the call before)"""
+    """exchanges: (tag, place of the wearer at the first call, clicks of the first call up to 10, log number of calls in the exchange, the first one counted, type of the first call)"""
     C, Z = collections.defaultdict(list), {}
     with open(sys.argv[1]) as f:
         r = csv.reader(f)
@@ -46,7 +46,7 @@ def load():
 
 
 def tie(E, x=None):
-    """slope of the log number of calls on the clicks of the first call, within date and place, dates pooled by the root of their exchanges"""
+    """slope of the log number of calls on the clicks of the first call, within date and place, every exchange with the same weight"""
     x = np.array([e[2] for e in E], float) if x is None else x
     y = np.array([e[3] for e in E])
     k = np.array([e[0][:-1] + e[1] for e in E])
