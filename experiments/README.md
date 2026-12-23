@@ -44534,3 +44534,19 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## T-2212 · After a slow click on the way up, a male sperm whale goes straight to the surface
+
+[#2212](https://github.com/DenisSergeevitch/whales2human/pull/2212) · [Page](../theories/failed/slow-click-climb.md) · [Plan](slow-click-climb/plan.md) · Programs: [page reader](slow-click-climb/plots.py), [rule and score](slow-click-climb/rule.py), [2016 and 2017](slow-click-climb/development.py), [look without calls](slow-click-climb/blind.py), [the one score](slow-click-climb/test.py), [second program](slow-click-climb/second.py)
+
+Appendix B of the report in [S300F](../SOURCES.md#s300f-norwegian-depth-plots), with checksums in [inputs.sha256](slow-click-climb/inputs.sha256). Python 3.13 with NumPy, poppler 26.04.0.
+
+```sh
+E=$PWD/experiments/slow-click-climb
+mkdir pages && for n in 2 12 22 28 34 46 58 70 80 92 108 120 130 146 158 172 182 195 208 218 230 240 256 268 275 285 298 311 331; do pdftocairo -svg -f $n -l $n appB.pdf pages/$n.svg; done
+python3 -I $E/development.py $E pages > development.txt
+python3 -I $E/blind.py $E pages > blind.txt
+python3 -I $E/test.py $E pages > test.txt
+python3 -I $E/second.py appB.pdf > second.txt   # needs PyMuPDF
+```
+
+Expect [28 climbs, 1.23 against 1.22 m/s, p .42](slow-click-climb/test.txt) and from the [second program](slow-click-climb/second.txt) 1.23 against 1.21, p .41. The second program starts a record at the first corner of the depth curve and the first one at a whole second of the clock. That is the whole difference.

@@ -2,6 +2,8 @@
 
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Pushed before any call mark of 2019 was printed, counted or looked at. The question, the rules and the programs are by Claude Code (Opus 5.6).
 
+> **Result, added after scoring.** Not held: 1.23 against 1.22 m/s, p .42, 28 climbs of 8 whales. A second program from this text gives 1.23 against 1.21, p .41. See the [result page](../../theories/failed/slow-click-climb.md). The text below is unchanged.
+
 ## Question
 
 Male sperm whales in the north hunt with regular clicks and buzzes. Now and then they make a **slow click**, a loud single click that is thought to be a call to other whales and not a way to find food ([Oliveira et al. 2013](../../SOURCES.md#s378o-male-slow-clicks)).

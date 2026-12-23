@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2212 · After a slow click on the way up, a male sperm whale goes straight to the surface](slow-click-climb.md) | On 13 Norwegian tags of 2019 the climb was 1.23 m/s after a slow click and 1.22 on the other dives, p .42. | On the tags of 2016 and 2017 it was 1.23 against 1.00, picked from many looks. A count found afterwards, if the whale sinks again on the climb, needs other tags. |
 | [T-1896 · Delaware braking](delaware-braking.md) | Reducing vertical travel after more irregular spacing on the other tag raised error on both dates. | Even best-case missing outcomes cannot erase the losses. Verify arrivals and continuous pressure. |
 | [T-1862 · A sperm whale rests longer before a longer hunt](breath-ahead.md) | Not supported as planned: slope −0.07 (−0.28 to +0.17) over 875 rests on 87 tags, p .75. With a shorter silence as the end of a hunt +0.15 to +0.17. | The rest grows with the depth of the last hunt, not with its length at a given depth. Try several limits for the end of a hunt. |
 | [T-1856 · Tags of gliding killer whales show a heartbeat of 11 to 29 a minute](orca-heart.md) | The planned chance level was invalid, noise without a beat passes it. With a better one little is left (by tag p .12), and tags that had come off show more. | Try the test on noise and on a tag without a whale first. Copies with random phases find rhythm in gusty noise. |
