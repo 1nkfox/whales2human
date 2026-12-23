@@ -21,7 +21,7 @@ TAGS = "106a 119a 061b 078a 085a 090a 091a 097a 100a 103a 115b".split()
 PINS = {
     "frame-qc/files.tsv": "6fbcdbfe1206de33110a96be663a8aa88d1ad541a325c8f7a4bfd9b9216c5a42",
     "behaviour-labels/deployments.csv": "a0b497060102af95b64392ffe0b38e2e4267d6804df58b6800853fcb45f6a4ee",
-    "behaviour-labels/bouts.csv": "faf61709c988ef26cd5a901e7b5c36bb6b00c11999d3c6b68fd3c67c4316ae7",
+    "behaviour-labels/bouts.csv": "faf61709c988ef26cd5a9019e7b5c36bb6b00c11999d3c6b68fd3c67c4316ae7",
     "roll_return.py": "601635e47d3da33cbf490808f691f6e5d8627551a4568a815242b7944429160f",
 }
 RETAG = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
