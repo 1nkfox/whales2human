@@ -1,6 +1,6 @@
 """The follow-up test with the three wearers its list left out. Added after the score, prompted by a review by @siriusfreak.
 
-The whales come from the data here, not from a typed list. python experiments/two_kinds_follow_all.py INPUTS
+The list of whales is built from the data here, and the typed one is checked against it. python experiments/two_kinds_follow_all.py INPUTS
 """
 import collections
 import pathlib
@@ -56,6 +56,7 @@ for w in names:
     say(f"without {w}", [r for r in new if r["whale"] != w])
 say("without the JOCASTA codas above 30 m", [r for r in new if not (r["whale"] == "JOCASTA" and r["z"] < 30)])
 say("without 24 April 2014 (sw14_114b)", [r for r in new if r["cell"][0] != "sw14_114b"])
+say("the six planned whales without 24 April 2014", [r for r in new if r["whale"] in F.NEW and r["cell"][0] != "sw14_114b"])
 say("30 m and deeper", [r for r in new if r["z"] >= 30])
 
 press = {}
@@ -103,7 +104,12 @@ for title, keep in (("six whales", [r for r in new if r["whale"] in F.NEW and r[
     print(f"   {title}: {len(keep)} codas, {sum(r['z'] < 30 for r in keep)} above 30 m, share of the sum of squares of x between bouts {1 - (inside ** 2).sum() / (x ** 2).sum():.2f}")
     for c in cross:
         m = np.array([r["cell"] == c for r in keep])
-        print(f"      cell on both sides of 30 m: {c}, {[(r['k'], round(r['z'], 1)) for r in keep if r['cell'] == c and r['z'] < 30]} against {sum(r['cell'] == c and r['z'] >= 30 for r in keep)} deeper, share of the summed x times y {(x[m] @ y[m]) / (x @ y):.2f}")
+        print(f"      cell on both sides of 30 m: {c}, {[(r['k'], round(r['z'], 1)) for r in keep if r['cell'] == c and r['z'] < 30]} against {sum(r['cell'] == c and r['z'] >= 30 for r in keep)} deeper, share of the summed x times y {(x[m] @ y[m]) / (x @ y):.2f}, of the codas above 30 m alone {sum(x[i] * y[i] for i in np.flatnonzero(m) if keep[i]["z"] < 30) / (x @ y):.2f}")
+    level = y.copy()
+    for k in set(key):
+        m = np.array([q == k for q in key])
+        level[m] -= y[m].mean()
+    print("      slopes inside bouts:", ", ".join(f"{w} {(inside[m] @ level[m]) / (inside[m] @ inside[m]):+.3f}" for w in dict.fromkeys(r["whale"] for r in keep) for m in [np.array([r["whale"] == w for r in keep])]))
 
 groups = lambda rr: [np.flatnonzero([r["cell"] == c for r in rr]) for c in dict.fromkeys(r["cell"] for r in rr)]
 rng = np.random.default_rng(K.SEED)
@@ -121,3 +127,10 @@ for title, keep in (("all", [r for r in new if r["whale"] in names]), ("without 
 old = F.loud(root, F.rows(root, F.KNOWN))
 F.report("all eleven whales with enough depth range, known and new", old + new)
 F.report("the same, 30 m and deeper", [r for r in old + new if r["z"] >= 30])
+
+print("surface echo inside a window of 1 / 234.375 Hz, for whales less than", round(1500 / 234.375 / 2, 1), "m down:")
+ends = [c for c in K.load(root)[0] if c["z"] < 5 and c["hand"] == "i"]
+print(f"   first test, i codas at the surface end {len(ends)}, of them less than 3.2 m down {sum(c['z'] < 3.2 for c in ends)}")
+six = [r for r in new if r["whale"] in F.NEW]
+print("   follow-up, six whales, codas above 5 m", sum(r["z"] < 5 for r in six))
+F.report("   without them", [r for r in six if r["z"] >= 5])
