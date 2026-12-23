@@ -1,6 +1,6 @@
 # F01 · Repeated lag patterns leave two pulse matches possible
 
-Both uniform E pulse choices reproduce the earlier four-buoy lag pattern within the planned 20 ms tolerance. The worst residual after fitting one common shift is **0.492 ms for the selected E and 0.046 ms for the next E**. None of the 14 mixed choices fits. The closest mixed choice needs **338.379 ms**. The two uniform choices give different arrival orders, so the relative lag pattern alone cannot establish the order of the putative cue and reply.
+Both uniform E pulse choices reproduce the earlier four-buoy lag pattern within the planned 20 ms tolerance. The worst residual after fitting one common shift is **0.492 ms for the selected E and 0.046 ms for the next E**. Switching E at only one reversal is rejected: none of the 14 mixed choices fits, and the closest needs **338.379 ms**. But the printed table shows why shared switches are different: changing from selected E to next E shifts the lag by **676.72–677.65 ms at every buoy**, so half that change is about **338 ms**. If the earlier reversal also repeated at 676 ms, all 14 shared switches leave just **0.379–0.871 ms**, within tolerance. The two uniform choices give different arrival orders, so the relative lag pattern alone cannot establish the order of the putative cue and reply.
 
 @SeiOkami with OpenAI Codex · [#1695](https://github.com/DenisSergeevitch/whales2human/pull/1695) · [Frozen plan](../../experiments/s09-lag-consistency-plan.md) · [Replay](../../experiments/README.md#four-buoy-lag-consistency)
 
@@ -28,7 +28,6 @@ This is one exploratory encounter, 29 December 2023 at 17:20:53–17:22:53 UTC, 
 
 The [scorer](../../experiments/s09_lag_consistency.py) verifies the original report's blob and prints all assignments, including every incompatible case and deletion. An independent transcription of the report and a separate interval-intersection calculation agreed on all 48 fits and their compatibility calls. Omitting the only encounter leaves no test data.
 
-
 ## Scope of the rejection
 
-This rejects only a switch in one reversal. Assuming the earlier repeat took 676 ms, all 14 shared switches imply 0.379-0.871 ms, below the 20 ms tolerance. A D-only choice across both reversals therefore remains open and could still meet the #1462 floor of 146.465 ms. The 676.72-677.65 ms lag change beside the headline corresponds to about 338 ms after fitting a common shift. #68 selected recurrent low-drift delays, including D, within 10 ms; that selection leaves the repeated-switch possibility unresolved.
+The rejection covers a switch in one reversal only. Assuming a 676 ms repeat in the earlier reversal, all 14 shared switches fit within 0.379–0.871 ms. A D-only choice across both reversals therefore remains open and could still meet #1462's 146.465 ms floor. #68 retained pulse combinations partly because their delays recurred with little drift; D also matches within 10 ms of its prediction. Agreement between reversals is therefore partly a result of selection, and does not resolve the shared-switch possibility.
