@@ -1,0 +1,24 @@
+# counts
+voyages 240 | kept voyage-days 77749 | sperm sighting days 10 to 50 N 2405 of 133 voyages
+sightings-only voyages 70 | their encounters 13 to 183 | other voyages without a strike 4
+  all, early: 182 days, 18 voyages
+  all, between: 96 days, 9 voyages
+  all, late: 2043 days, 102 voyages
+  all, later: 84 days, 29 voyages
+  without sightings-only, early: 178 days, 14 voyages
+  without sightings-only, between: 77 days, 7 voyages
+  without sightings-only, late: 1446 days, 71 voyages
+  without sightings-only, later: 46 days, 19 voyages
+primary table 1624 days, 78 voyages, in both arms 7
+early days per voyage [64, 29, 26, 24, 12, 11, 3, 2, 2, 1, 1, 1, 1, 1] | by year {1819: 11, 1820: 1, 1822: 88, 1823: 55, 1826: 1, 1830: 2, 1831: 2, 1832: 1, 1837: 1, 1840: 1, 1844: 1, 1848: 11, 1849: 3}
+early days in regions first sighted in 1822: 138
+leverage, share of the early flag left after place, season and source, largest voyages: 15481 0.34, 12639 0.14, 9399 0.07, 455 0.05, 1488 0.05, 11755 0.04
+
+# controls
+artefact-rule7 (b = 0): mean b +0.051, sd 0.238, interval covers 0.925; not at the published size 84.0%, undetermined 14.5%, the decline holds 1.5%
+artefact (b = 0): mean b +0.365, sd 0.260, interval covers 0.713; undetermined 62.5%, not at the published size 26.5%, the decline holds 11.0%
+half (b = 0.37): mean b +0.348, sd 0.223, interval covers 0.912; not at the published size 43.5%, undetermined 33.2%, the decline holds 23.2%
+lost (b = 0): mean b +0.005, sd 0.237, interval covers 0.930; not at the published size 90.2%, undetermined 8.8%, the decline holds 1.0%
+none (b = 0): mean b -0.014, sd 0.228, interval covers 0.922; not at the published size 91.8%, undetermined 7.5%, the decline holds 0.8%
+place (b = 0): mean b -0.004, sd 0.221, interval covers 0.930; not at the published size 92.2%, undetermined 6.5%, the decline holds 1.2%
+published (b = 0.75): mean b +0.739, sd 0.209, interval covers 0.930; the decline holds 76.0%, undetermined 22.2%, not at the published size 1.8%

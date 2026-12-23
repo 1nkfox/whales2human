@@ -1,0 +1,172 @@
+"""Second quantity and planned checks of whalers-plan.md. python experiments/whalers_checks.py INPUTS artefact | models | rest"""
+import collections
+import datetime
+import itertools
+import sys
+
+import numpy as np
+from scipy.optimize import least_squares
+
+import whalers as W
+
+root, part = sys.argv[1], sys.argv[2]
+rng = np.random.default_rng(20261224)
+days = W.lags(W.load(root)[0])
+clean = [d for d in days if not d["only"]]
+
+
+def show(name, p, y=None, draws=5000, extra=(), unit="v", col=1):
+    X, y = W.matrix(p, extra), np.array([d["struck"] for d in p]) if y is None else y
+    b = W.fit(X, y)
+    lo, hi = W.interval(W.boot(X, y, np.array([d[unit] for d in p]), draws, rng, b)[0])
+    e = X[:, 1] > 0
+    print(f"{name}: b {b[1]:+.3f} [{lo:+.3f}, {hi:+.3f}], ratio {np.exp(b[1]):.2f}; early {e.sum()} days of {len({d['v'] for d in p if d['early']})} voyages, late {(~e).sum()} of {len({d['v'] for d in p if not d['early']})}")
+    return b
+
+
+def years(gone):
+    """MATLAB datevec of a span of days: year 0 has 366."""
+    n = int(gone) + 0
+    return 0 if n < 367 else datetime.date.fromordinal(n - 366).year
+
+
+def yearly(dd):
+    n, s = np.zeros(26), np.zeros(26)
+    for d in dd:
+        k = years(d["t"] - d["first"])
+        if k < 26:
+            n[k] += 1
+            s[k] += d["struck"]
+    return n, s
+
+
+G, U = 21.75, 10.5
+
+
+def curves(n, s, quick=False):
+    """The paper's models. Returns name -> (parameters, AIC)."""
+    k = np.flatnonzero(n > 0)
+    x, y, w = k.astype(float), s[k] / n[k], np.sqrt(n[k])
+    sr = n[k].mean() * 10 * G / (365 * 170000)
+    f = {
+        "exponential": (lambda b: b[1] * ((1 - b[0]) / b[0] + np.exp(-x / b[2])), [[.6, .6, 3], [.4, .4, .5], [.5, .3, 10]]),
+        "H3 within a unit": (lambda b: G * (b[0] * np.exp(-sr * 365 * x) + b[1] * (1 - np.exp(-sr * 365 * x))), [[.03, .01]]),
+        "HX between units": (lambda b: G * (b[0] * np.exp(-sr * 365 * x * G / U) + b[1] * (1 - np.exp(-sr * 365 * x * G / U))), [[.03, .01]]),
+    }
+    if not quick:
+        def vulnerable(b):
+            a, c = b[1] * (1 - sr) ** (365 * x), (1 - b[1]) * (1 - sr * b[0]) ** (365 * x)
+            return G * (a + b[0] * c) / (a + c)
+        f["H2 vulnerable, f1 = 1"] = vulnerable, [[.02, .02], [.016, .005]]
+    out = {}
+    for name, (g, starts) in f.items():
+        best = min((least_squares(lambda b: np.sqrt(w) * (y - g(b)), st, x_scale=np.abs(st), max_nfev=60 if quick else 1000) for st in (starts[:1] if quick else starts)), key=lambda r: r.cost)
+        m = len(x)
+        out[name] = best.x, m * np.log(2 * np.pi) + m + m * np.log(2 * best.cost / m) - np.log(w).sum() + 2 * len(best.x)
+    return out
+
+
+if part == "artefact":
+    print("1 the paper's rates by yearly lag: days, struck a day | without sightings-only voyages")
+    (n, s), (n2, s2) = yearly(days), yearly(clean)
+    for k in range(26):
+        print(f"   {k:2d}  {n[k]:4.0f} {s[k] / n[k]:5.2f}  | {n2[k]:4.0f} {s2[k] / max(n2[k], 1):5.2f}")
+    for name, (a, b) in dict(all=(n, s), without=(n2, s2)).items():
+        for m, (q, aic) in curves(a, b).items():
+            print(f"   {name}, {m}: AIC {aic:.2f},", f"fall {100 * q[0]:.0f}%, scale {q[2]:.2f} years" if m == "exponential" else "parameters " + " ".join(f"{v:.3f}" for v in q))
+    print("second quantity: b with all voyages minus b without the sightings-only ones")
+    p = W.arms(days)
+    X, y = W.matrix(p), np.array([d["struck"] for d in p])
+    keep, unit = np.array([not d["only"] for d in p]), np.array([d["v"] for d in p])
+    names, at = np.unique(unit, return_inverse=True)
+    b, c = W.fit(X, y), W.fit(X[keep], y[keep])
+    out = []
+    for _ in range(5000):
+        w = np.bincount(rng.integers(len(names), size=len(names)), minlength=len(names))[at].astype(float)
+        if w[keep] @ X[keep, 1] > 0:
+            u, v = w > 0, (w > 0) & keep
+            out.append(W.fit(X[u], y[u], w[u], b)[1] - W.fit(X[v], y[v], w[v], c)[1])
+    e = X[:, 1] > 0
+    print(f"   all {b[1]:+.3f}, without {c[1]:+.3f}, difference {b[1] - c[1]:+.3f} [%+.3f, %+.3f]" % W.interval(np.array(out)))
+    print(f"   raw log ratio: all {np.log(y[e].mean() / y[~e].mean()):+.3f}, without {np.log(y[e & keep].mean() / y[~e & keep].mean()):+.3f}")
+
+if part == "models":
+    n, s = yearly(clean)
+    names = sorted({d["v"] for d in clean})
+    table = {v: yearly([d for d in clean if d["v"] == v]) for v in names}
+    a, b = np.array([table[v][0] for v in names]), np.array([table[v][1] for v in names])
+    keep = []
+    for _ in range(2000):
+        w = np.bincount(rng.integers(len(names), size=len(names)), minlength=len(names))
+        q = curves(w @ a, w @ b, quick=True)
+        keep.append((q["exponential"][0][0], q["exponential"][0][2], q["H3 within a unit"][1] - q["HX between units"][1], q["HX between units"][0][0] > q["HX between units"][0][1]))
+    keep = np.array(keep)
+    print("9 without sightings-only voyages, voyages drawn 2,000 times")
+    print("   fall %.0f%% [%.0f, %.0f]" % tuple(100 * np.quantile(keep[:, 0], [.5, .025, .975])), "| scale in years, median and 95%%: %.2f [%.2f, %.2f]" % tuple(np.quantile(keep[:, 1], [.5, .025, .975])))
+    print(f"   HX beats H3 by more than 2 AIC in {100 * (keep[:, 2] > 2).mean():.1f}%, by more than 4 in {100 * (keep[:, 2] > 4).mean():.1f}%, H3 beats HX by more than 2 in {100 * (keep[:, 2] < -2).mean():.1f}%")
+
+if part == "rest":
+    p = W.arms(clean)
+    any_, tried = np.array([float(d["struck"] > 0) for d in p]), np.array([d["tried"] for d in p])
+    X, unit = W.matrix(p), np.array([d["v"] for d in p])
+    names, at = np.unique(unit, return_inverse=True)
+
+    def logit(w):
+        b = np.zeros(X.shape[1])
+        for _ in range(40):
+            q = 1 / (1 + np.exp(-np.clip(X @ b, -30, 30)))
+            step = np.linalg.solve(X.T @ (X * (w * q * (1 - q))[:, None]) + 1e-6 * np.eye(len(b)), X.T @ (w * (any_ - q)))
+            b += step
+            if np.abs(step).max() < 1e-7:
+                break
+        return b[1]
+    bs = [logit(np.bincount(rng.integers(len(names), size=len(names)), minlength=len(names))[at].astype(float)) for _ in range(2000)]
+    e = X[:, 1] > 0
+    print(f"2 days with a strike: early {any_[e].mean():.3f}, late {any_[~e].mean():.3f}, log odds ratio {logit(np.ones(len(p))):+.3f} [%+.3f, %+.3f]" % W.interval(np.array(bs)))
+    show("2 tried out", p, tried)
+
+    la, lo, doy, y = (np.array([d[k] for d in p]) for k in ("lat", "lon", "doy", "struck"))
+    a, o = np.radians(la), np.radians(lo)
+    h = np.sin((a[e][:, None] - a[~e]) / 2) ** 2 + np.cos(a[e])[:, None] * np.cos(a[~e]) * np.sin((o[e][:, None] - o[~e]) / 2) ** 2
+    gap = np.abs(doy[e][:, None] - doy[~e])
+    near = ((np.degrees(2 * np.arcsin(np.sqrt(h))) * 60 * 1.852 < 500) & (np.minimum(gap, 365.25 - gap) <= 30)).astype(float)
+
+    def matched(w):
+        we, wl = w[e], near * w[~e]
+        n = wl.sum(1)
+        m = (n > 0) & (we > 0)
+        return np.log((we[m] @ y[e][m]) / (we[m] @ ((wl[m] @ y[~e]) / n[m]))) if m.any() else np.nan
+    bs = np.array([matched(np.bincount(rng.integers(len(names), size=len(names)), minlength=len(names))[at].astype(float)) for _ in range(2000)])
+    m = near.sum(1) > 0
+    print(f"3 matched on place and season: log ratio {matched(np.ones(len(p))):+.3f} [%+.3f, %+.3f]" % W.interval(bs[np.isfinite(bs)]), f"{m.sum()} of {e.sum()} early days of {len(set(unit[e][m]))} voyages, {int((near.sum(0) > 0).sum())} late days")
+
+    show("4 Census voyages only", [d for d in p if d["coml"]])
+    show("4 without voyages with strikes on under 10% of days with whales", [d for d in p if d["share"] >= .1])
+    more = [d for d in W.lags(W.load(root, ("Sperm", "Whale"))[0], base=days) if not d["only"]]
+    q = W.arms(more)
+    show("5 days with unnamed whales added", q)
+    k = {(d["v"], d["t"]) for d in p}
+    for arm in (1, 0):
+        r = [d for d in q if d["early"] == arm]
+        print(f"   {'early' if arm else 'late'}: {sum((d['v'], d['t']) not in k for d in r)} of {len(r)} days name no species")
+    show("6 calendar years drawn", p, unit="year")
+    low = []
+    ev = [v for v, _ in collections.Counter(unit[e]).most_common()]
+    for u, v in itertools.combinations(ev, 2):
+        m = (unit != u) & (unit != v)
+        low.append((W.fit(X[m], y[m])[1], u, v))
+    low.sort()
+    print("6 pairs of early voyages left out: b from %+.3f (without %s and %s) to %+.3f (without %s and %s)" % (*low[0], *low[-1]))
+    show("6 without grounds first sighted in 1822", [d for d in p if (datetime.date(1599, 12, 31) + datetime.timedelta(int(d["first"]))).year != 1822])
+    for name, a, b in (("early under 1 year", 1, 5), ("early under 5 years", 5, 5), ("late from 10 years", 2.4, 10)):
+        show("7 " + name, W.arms(clean, a, b))
+    for km in (500, 2000):
+        show(f"7 grounds of {km} km", W.arms([d for d in W.lags(days, km) if not d["only"]]))
+    q = [dict(d, early=float(np.exp(-d["lag"] / 2.4))) for d in clean if d["lag"] < W.END]
+    X7, y7, u7 = W.matrix(q), np.array([d["struck"] for d in q]), np.array([d["v"] for d in q])
+    b = W.fit(X7, y7)
+    print(f"7 exp(-lag/2.4) on {len(q)} days: b {b[1]:+.3f} [%+.3f, %+.3f]" % W.interval(W.boot(X7, y7, u7, 5000, rng, b)[0]))
+    q = [dict(d, yr=(d["year"] - 1840) / 10) for d in p]
+    b = show("8 calendar year held fixed", q, extra=("yr",))
+    lag, yr = np.array([d["lag"] for d in q]), np.array([d["year"] for d in q])
+    print(f"   year term {b[-1]:+.3f} per 10 years; correlation of year with lag {np.corrcoef(lag, yr)[0, 1]:.2f}, with the early flag {np.corrcoef(e, yr)[0, 1]:.2f}")
