@@ -401,6 +401,10 @@ Keep detailed output private. Expect 33 controls out of 104 four-mark
 windows outside the case REC, 4 of 11 non-overlapping paired triplets
 and 30 of 68 single-tag triplets. At 1 ms expect 29 of 98 and 4 of 11.
 
+## T02 · Pace stability
+
+[Plan](pace-stability/plan.md) · [Replay and report](../theories/current/pace-stability.md#replay). Expect 22 triple partitions, 277 matched time comparisons and 1,735 ID predictions.
+
 ## Turns and continuous depth
 
 [Eight-window report](../theories/current/turns-onset.md) ·
