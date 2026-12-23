@@ -124,13 +124,24 @@ def solve3(m,v):
 
 
 def evaluate(rows, phases=None):
-    counts=Counter(r['key'] for r in rows); nd=Counter(r['date'] for r in rows)
-    weights=[1/counts[r['key']]/nd[r['date']]/len(nd) for r in rows]
+    # Allocate a date's mass across cycles, then share each cycle among
+    # its callers. Check the invariant before fitting any folds.
+    cycles = defaultdict(lambda: defaultdict(list))
+    for i, r in enumerate(rows):
+        cycles[r['date']][(r['b'], r['u'])].append(i)
+    weights = [0.0] * len(rows)
+    for by_cycle in cycles.values():
+        mass = 1 / (len(cycles) * len(by_cycle))
+        for indices in by_cycle.values():
+            for i in indices:
+                weights[i] = mass / len(indices)
     p=[r['p'] for r in rows] if phases is None else list(phases)
     out={}
-    for d in sorted(nd):
+    for d in sorted(cycles):
         train=[i for i,r in enumerate(rows) if r['date']!=d]
         test=[i for i,r in enumerate(rows) if r['date']==d]
+        if not math.isclose(sum(weights[i] for i in test), 1 / len(cycles)):
+            raise ValueError("unequal total weight by date")
         fs=[(1,math.sin(p[i]),math.cos(p[i])) for i in train]
         gram=[[sum(weights[i]*f[a]*f[b] for i,f in zip(train,fs)) for b in range(3)] for a in range(3)]
         rhs=[sum(weights[i]*fs[j][a]*rows[i]['y'] for j,i in enumerate(train)) for a in range(3)]
@@ -154,6 +165,10 @@ def main():
     out,obs=evaluate(core)
     print("date cases/cycles/skill/e0/e1")
     for d,v in out.items(): print(DATES[d][0],sum(r['date']==d for r in core),v[3],f"{v[2]:+.9f}",f"{v[0]:.9f}",f"{v[1]:.9f}")
+    for d, v in out.items():
+        if v[3] >= 8:
+            _, deleted = evaluate([r for r in core if r['date'] != d])
+            print("omitting", DATES[d][0], "skill", f"{deleted:+.9f}")
     rng=np.random.default_rng(20261223); groups=defaultdict(list)
     for i,r in enumerate(core): groups[(r['date'],r['a'],r['b'],r['ep'])].append(i)
     null=[]; base=np.array([r['p'] for r in core])
@@ -163,6 +178,8 @@ def main():
             ix=groups[key]
             if len(ix)>1: q[ix]=np.roll([base[i] for i in ix],int(rng.integers(1,len(ix))))
         null.append(evaluate(core,q)[1])
+    for draw, skill in enumerate(null, 1):
+        print("rotation", draw, f"{skill:+.9f}")
     exceed=sum(x>=obs-1e-12 for x in null)
     tail=(1+exceed)/200
     print("independent rotations",len(null),"observed",f"{obs:+.9f}","at least observed",exceed,"add-one",f"{tail:.6f}","p95",f"{np.nanpercentile(null,95):+.9f}")

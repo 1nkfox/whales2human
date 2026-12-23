@@ -104,7 +104,9 @@ def summarize_cases(paths):
 
 def weights(rows):
     count = Counter(r["key"] for r in rows)
-    perdate = Counter(r["date"] for r in rows)
+    # Repeated caller comparisons split one cycle's weight. Each date
+    # then contributes equally, regardless of how many callers it has.
+    perdate = Counter(date for date, _, _ in count)
     ndates = len(perdate)
     return np.array([1.0 / count[r["key"]] / perdate[r["date"]] / ndates for r in rows])
 
@@ -196,7 +198,16 @@ def main():
         for d,(e0,e1,s,n) in sorted(result.items()):
             print(dp.DATES[d][0],len([r for r in sub if r['date']==d]),n,f"{s:+.9f}",f"{e0:.9f}",f"{e1:.9f}")
         print("supported",[dp.DATES[d][0] for d in supported],"equal-date skill",f"{mean:+.9f}")
+        # e0 and e1 already carry equal date weights. Recover a pooled
+        # per-cycle diagnostic by weighting each date by its cycle count.
+        pooled_e0 = sum(v[0] * v[3] for v in result.values())
+        pooled_e1 = sum(v[1] * v[3] for v in result.values())
+        if pooled_e0:
+            print(label, "pooled cycle skill", f"{1 - pooled_e1 / pooled_e0:+.9f}")
         if label == "episode core":
+            for omitted in supported:
+                deleted = score(sub, drop=omitted)[2]
+                print("omitting", dp.DATES[omitted][0], "skill", f"{deleted:+.9f}")
             rng=np.random.default_rng(20261223)
             keys=defaultdict(list)
             for j,r in enumerate(sub): keys[(r['date'],r['a'],r['b'],r['ep'])].append(j)
@@ -209,6 +220,8 @@ def main():
                     if len(idx)>1:
                         q[idx]=np.roll(q[idx],int(rng.integers(1,len(idx))))
                 null.append(score(sub,q)[2])
+            for draw, skill in enumerate(null, 1):
+                print("rotation", draw, f"{skill:+.9f}")
             exceed=sum(x>=mean-1e-12 for x in null)
             tail=(1+exceed)/200
             print("rotation draws",len(null),"at least observed",exceed,"add-one",f"{tail:.6f}","95th",f"{np.nanpercentile(null,95):+.9f}")

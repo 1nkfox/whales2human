@@ -18942,9 +18942,9 @@ with fewer draws and different tails.
 Using the same seven dates and pinned S148M/S160W files, the original
 137 ordered-pair cases (106 recipient cycles) reduce to 106 cases (78
 cycles) wholly inside one baseline episode per tag. Equal-date skill is
-−0.109988; 2/4 dates with at least eight cycles are positive. Of 199
-rotations within A's baseline episodes, 33 match or exceed the observed
-skill (p = .165; p95 = −0.067533). The independent check matches all counts,
+−0.139732; 2/4 dates with at least eight cycles are positive. Of 199
+rotations within A's baseline episodes, 52 match or exceed the observed
+skill (p = .265; p95 = −0.061075). The independent check matches all counts,
 date scores and rotations. This is exploratory and does not update T-373's
 original inconclusive result.
 
