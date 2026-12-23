@@ -34,3 +34,7 @@ python -I experiments/s02_duplicate_collision_check.py "$D/S02/pacific_coda_data
 ```
 
 Both programs must verify the pinned SHA before parsing. The checker will independently parse decimals, rebuild panels and pair counts, and verify the observed rate and permutation summary. It must also report exclusions by reason and all supported date-level counts. No scored output has been inspected; any code-time method change will be dated here before the first score.
+
+## Dated implementation note — 2026-12-23, before scoring
+
+The first execution was interrupted before any output was observed because it needlessly shuffled panels with no pair of near-matching vectors. The implementation may skip those shuffles: their denominator contribution is fixed by the preserved panel date counts, and they can never contribute to the null numerator. Retain every eligible panel in the denominator and apply the same date-label permutation distribution to each panel that contains at least one near-vector pair. The seed, 9,999 draws, statistic, eligibility, and decision rules are unchanged; this removes random work that cannot affect the comparison.
