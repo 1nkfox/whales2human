@@ -1,6 +1,6 @@
 # T-1443 extension · Which of two coda forms comes back?
 
-@SeiOkami with OpenAI Codex · [Draft #1698](https://github.com/DenisSergeevitch/whales2human/pull/1698) · [Frozen plan](plan.md) · [Implementation notes](implementation.md)
+@SeiOkami with OpenAI Codex · [#1698](https://github.com/DenisSergeevitch/whales2human/pull/1698) · [Frozen plan](plan.md) · [Implementation notes](implementation.md)
 
 The annotated recordings supplied **zero eligible contrasts**. Of 1,019 marked wearer starts on 13 spent dates, 11 passed the anchor, boundary, cue count and cue timing gates at the planned 0.5 s margin. Nine of these pairs repeated a type. In the other two, at least one cue was outside the five preselected types from [T-1443](../../theories/failed/wearer-heard-type.md). The 1 s timing sensitivity left five repetitions and the same two out-of-vocabulary pairs. The order and repertoire forecasts therefore have no comparable loss estimates, uncertainty interval, or scored misses. The earlier one-cue result in T-1443 stands separately.
 
@@ -24,6 +24,9 @@ Run from the repository root with Python 3.9+ and the pinned local S19A CSV. The
 
 ```sh
 python3 -I experiments/relative-coda-order/score.py /path/to/pinned-s19a.csv
+python3 -I experiments/relative-coda-order/check.py /path/to/pinned-s19a.csv
 ```
+
+The second command independently recounts both margins through the type screen. No pair reaches the duplicate checks. It then loads the scorer for the two synthetic checks above.
 
 The plan was committed in `879a6af336c451700cdd6fa73e217cf902e3e4eb`. The code and implementation notes were committed before the first archive replay in `32c2bae444514cd37863376370e7433139829ebe`. The five labels, timing rules, and primary decision stayed frozen.
