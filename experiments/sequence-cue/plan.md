@@ -92,3 +92,14 @@ Repeat on disjoint histories, greedily accept earliest eligible windows
 within block sharing none of the six marks with an earlier accepted one,
 fixed original forecasts. Verify primary inputs, cases and fits by a
 second implementation. Do not optimize settings on these dates.
+
+2026-12-23 before scoring. The wrong-order vector for I reverses both
+added groups in the original feature space before train scaling. The
+randomized control uses the same fold masks and re-standardizes within
+each fit. Evaluate the reversed, randomized and disjoint diagnostics
+separately from real forecasts. Use header-inclusive B source row for
+identity (IDN as written, blank, 0000 or 9999 unknown). In deletion
+checks keep equal weight per remaining date. [#1111](../../theories/failed/coda-context.md)
+used type prediction. Repeated contexts and unknown assignments can
+also explain a shape forecast. All clocks are annotation times, no
+raw signal calibration. No biological inference from recorder order.
