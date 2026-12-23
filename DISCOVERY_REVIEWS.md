@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856). No discovery changed and the progress bar is unchanged. [A heartbeat in the tags of killer whales](theories/failed/orca-heart.md): the planned tests passed and the claim is withdrawn, since tags off the whale show the rhythm too. No call between whales involved.*
+*Reviewed 2026-12-23 in [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856). No discovery changed and the progress bar is unchanged. [A heartbeat in the tags of killer whales](theories/failed/orca-heart.md): no claim. The planned chance level was invalid, and tags off the whale show the rhythm too. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838). No discovery changed and the progress bar is unchanged. [Hunting whales roll over by the left side](theories/current/left-roll.md): planned test passed on 18 whales of one island. Movement, no call involved.*
 

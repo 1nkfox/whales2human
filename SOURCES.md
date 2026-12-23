@@ -7939,4 +7939,4 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 
 25 calibrated files `oo*prh50.mat` of tags on fish-eating killer whales of the northeast Pacific, 2009 to 2014, 99 hours, and `foraging_data.csv` with sex, population and catches but no names of whales. Another species, so nothing here overlaps with the sperm whale recordings. No source rows are published. The entry is the same as in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850).
 
-- [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, MD5 in [inputs.md5](experiments/orca-heart/inputs.md5).
+- [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
