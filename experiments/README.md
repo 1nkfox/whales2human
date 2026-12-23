@@ -36392,6 +36392,15 @@ Expect for development: 1 exclusion, 29 recordings under 20 s, 107 tag-recording
 
 [Plan](far-groups-plan.md) · [instrument](array_codas.py) · [analysis](far_groups.py) · [independent recount](far_groups_check.py) · [post hoc checks](far_groups_posthoc.py) · [recorded outputs](far-groups-checks.md) · [result](../theories/failed/distant-groups.md).
 
+**T-1090 one-to-one event audit (#1913).** The [frozen plan](far-groups-one-to-one-plan.md), [scorer](far_groups_one_to_one.py) and [independent check](far_groups_one_to_one_check.py) reuse only the existing derived coda, click and ship tables. From the repository root run:
+
+```sh
+python -I experiments/far_groups_one_to_one.py
+python -I experiments/far_groups_one_to_one_check.py
+```
+
+Both verify the three SHA-256 values, print all 240 all-pairs and one-to-one counts under the frozen 10,000-shift null, and report component counts and unmatched selected edges. Expect C after D at 8–10 s: 12/12 one-to-one pairs, across five matched components on legs 1, 2 and 4; p = 0.0266 against the maximum one-to-one score over all 240 cells. The first all-pairs scan remains p = 0.081.
+
 The two small tables here, [codas with directions](far-groups-codas.csv) and [the ship's minutes](far-groups-ship.csv), are enough for every number except the gate's audio checks. The [S19A](../SOURCES.md#s19a-retagged-deployment) table gives the comparison. From the repository root, with `D` an absolute path outside it:
 
 ```sh
@@ -36430,6 +36439,7 @@ cmp "$D/far-groups-codas.csv" experiments/far-groups-codas.csv
 - **Question 2.** 61 far pairs within a second and 529 at 3–10 s, J 1.0124 (0.7996 to 1.2818), tags 1.4247 (1.2610 to 1.6098). "READING 2: joining needs whales near enough to react". The recount leaves out real dates and gets 1.2364 to 1.6417 for the tags.
 - **Recount.** The same pairs and J, p 0.0699, the same readings.
 - **Post hoc.** 1.089 and 0.067 for groups that call at random, and p 0.6179 against each pair's own average. The control between the three located groups gives J 1.0405 (0.7842 to 1.3808), and without A after D 1.0313 (0.8140 to 1.3066). Without any order that allows an answer within a second, 34 and 294 pairs give 1.0153 (0.7998 to 1.2889).
+- **One-to-one follow-up (#1913).** The selected C-after-D 8–10 s cell keeps all 12 event matches (12 all-pairs versus 12 unique pairs); they span five cross-call components on three legs. The selection-aware one-to-one score is p 0.0266 against the maximum of 240 cells. The separate direct recount and observed-data dynamic-programming matching check agree on all counts.
 
 ## Five-click tempo slope bridge (#1181)
 

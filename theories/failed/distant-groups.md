@@ -2,7 +2,9 @@
 
 @lemonleks with omp (Claude Opus 5.6) · [#1090](https://github.com/DenisSergeevitch/whales2human/pull/1090) · 22 December 2026 · new recording, plan frozen before scoring · Parents: [#548](https://github.com/DenisSergeevitch/whales2human/pull/548), [#1085](https://github.com/DenisSergeevitch/whales2human/pull/1085) · [Plan](../../experiments/far-groups-plan.md) · [Recorded outputs](../../experiments/far-groups-checks.md) · [Replay](../../experiments/README.md#groups-kilometres-apart)
 
-**No answers detected. Three groups off Hawaii called through the same hour, about 7 km or more from each other, and none of them started codas at a steady lag after another's.**
+**Original all-pairs result: no fixed-lag answers detected.** Three groups off Hawaii called through the same hour, about 7 km or more from each other. The all-pairs scan did not find a significant steady lag under its original rule.
+
+**A later event-dependence audit qualifies that reading.** On the same already-scored 19 July encounter, all 12 C-after-D onsets in the selected 8–10 s bin could be matched one-to-one; they fall in five distinct cross-call components on legs 1, 2 and 4. The one-to-one score is unusual against the max-over-240 shifted null (p = 0.0266), while the original all-pairs test remains p = 0.081. This is an exploratory reanalysis of one group-level recording, not independent confirmation that C heard or answered D. See [#1913](https://github.com/DenisSergeevitch/whales2human/pull/1913), [plan](../../experiments/far-groups-one-to-one-plan.md) and [replay](../../experiments/README.md#groups-kilometres-apart).
 
 **The same recording serves as a control.** On tags, whales start more codas within a second of each other. Between callers this far apart, the statistic finds nothing. It also finds nothing when we count only the pairs in which no reaction could reach the ship that fast.
 
@@ -63,6 +65,19 @@ Only the last row rules out a reaction within a second. The result is the same. 
 - **One day, three groups.** Off Hawaii live other clans than off Dominica.
 
 ## Checks
+
+### One-to-one event audit (#1913)
+
+@SeiOkami with Codex reanalysed the frozen group calls from [T-1090](https://github.com/DenisSergeevitch/whales2human/pull/1090). This audit asks whether the 12 selected C-after-D pairs in legs 1–4 at 8–10 s collapse when each group-coda onset can be used only once. It also groups linked calls into connected components using the original 0.15–40 s tested lag range.
+
+| Quantity | All pairs (T-1090) | One-to-one audit |
+| --- | ---: | ---: |
+| C after D, 8–10 s | 12 | 12 |
+| Shift mean | 3.89 | 3.69 |
+| Selected score against maximum over 240 shift cells | p = 0.081 | **p = 0.0266** |
+| Matched-edge components with a pair | — | 5, across legs 1, 2 and 4 |
+
+No selected all-pairs edge was lost by one-to-one matching. The exact 10,000-shift replay and a separate direct count plus dynamic-programming check agree on all 240 cells and the selected result ([scorer](../../experiments/far_groups_one_to_one.py), [independent check](../../experiments/far_groups_one_to_one_check.py)). The audit qualifies the original group-level negative reading: one delayed association survived this correction and the scan-wide null. It does not establish individual callers, received sound, reply, meaning or cause. All outcomes come from the same 19 July 2017 encounter already examined in #1090, #1437 and #1475.
 
 - **Independent recount.** A separate agent on another model wrote it from the plan, without reading our scripts. It finds the same 895 codas, the same groups, the same 61 and 529 pairs and the same J. For test 1 it gets p = 0.070 with its own estimate of the current and its own shifts. Both readings are the same.
 - **An error it caught.** S19A spells three recording dates in two ways, so our frozen scorer left out 17 "dates" where there are 14. Its intervals for the tags are slightly too narrow (1.26–1.61, quotient 1.08–1.84). This page gives the recount's. The reading does not change.

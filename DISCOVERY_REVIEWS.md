@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [#1913](https://github.com/DenisSergeevitch/whales2human/pull/1913) by @SeiOkami. No translation discovery changed. The [T-1090 one-to-one audit](theories/failed/distant-groups.md#one-to-one-event-audit-1913) qualifies the prior all-pairs negative: the selected 12 C-after-D pairs remain distinct and occur in five components; the scan-aware matching p is 0.0266. They are one encounter and do not identify a listener or establish hearing or response. The README discovery table and progress bar are unchanged.*
+
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
 *Reviewed 2026-12-23 in [#1862](https://github.com/DenisSergeevitch/whales2human/pull/1862). No discovery changed and the progress bar is unchanged. [Resting before a longer hunt](theories/failed/breath-ahead.md): not supported under the planned definition, and the answer hangs on the silence that ends a hunt. The rest follows the depth of the last hunt. No call between whales involved.*
 
