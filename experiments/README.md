@@ -42468,6 +42468,10 @@ python3 -I -B experiments/third_contour_trade.py
 
 Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
 
+## Social brake
+
+[T-1804](../theories/failed/social-brake.md) · [Frozen plan](social-brake-plan.md) · [Scores](social-brake-results.md) · [Scorer](social_brake.py). Python 3.13, NumPy and SciPy; pinned S429C stays outside Git. Run `--gate`, then the full command. Expected: 337 abrupt and 1,100 announced pause-tag rows (315 and 1,008 distinct pauses by B), primary gains −0.004673 and −0.020303 per 1,000, all gates failed.
+
 ## Click attraction transfer
 
 [T-1792](../theories/current/click-avoidance.md#may-2018-transfer-of-the-attraction-lead) · [Frozen plan](click-attraction-plan.md) · [Scores and inputs](click-attraction-results.md) · [Scorer](click_attraction.py). Python 3.11+ and xlrd; pinned S01, S19A and S04 sources stay outside Git. Run `--gate`, then `--details`. Expected: 14 May near opportunities, fixed M0/M1 squared error 394.420208/394.914899, exact coda-sign-flip attraction p .64136, and post-hoc clipped local-pace M0/M1 439.899347/440.418473; inconclusive.
