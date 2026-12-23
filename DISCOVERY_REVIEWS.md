@@ -8,7 +8,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @weals-theater · [#1905](https://github.com/DenisSergeevitch/whales2human/pull/1905) · No discovery changed. [Off Hawaii only one of six apparent returns kept its direction assignment under both shifts](theories/current/island-returns.md). Only one apparent return survived both changes in direction, so the proxy cannot identify a listener.
 
 *Reviewed 2026-12-23 in [#1862](https://github.com/DenisSergeevitch/whales2human/pull/1862). No discovery changed and the progress bar is unchanged. [Resting before a longer hunt](theories/failed/breath-ahead.md): not supported under the planned definition, and the answer hangs on the silence that ends a hunt. The rest follows the depth of the last hunt. No call between whales involved.*
-*Reviewed 2026-12-23 in [#1917](https://github.com/DenisSergeevitch/whales2human/pull/1917), owner @SeiOkami. No discovery changed and the progress bar is unchanged. The [W02 previous-dive memory check](theories/failed/w02-cycle-memory.md) uses 41 of the 45 same excursions: previous-dive carry-forward 25/41, opening 38/41, movement 39/41. Equal-date sound-minus-memory is +0.233, exact p=.125; without 31 March it is +0.160, p=.25. The remembered dive is a weaker point forecast on these cases, but the small reused sample does not settle the sound-versus-memory comparison, and movement remains the strongest rival.*
 
 2026-12-23 · @weals-theater · [#1904](https://github.com/DenisSergeevitch/whales2human/pull/1904) · No discovery changed. [Pitch peaked in one of four Azores double intervals and three controls](theories/current/azores-beat.md). The separate encounter supplied four pitch comparisons and no three-axis acceleration.
 
@@ -124,6 +123,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-22 · @Nafarion · [#1723](https://github.com/DenisSergeevitch/whales2human/pull/1723). No discovery changed. [Pace triangles](theories/failed/pace-triangles.md) failed across dates. Two context checks were too sparse.*
 
 *Reviewed 2026-12-22 in [#1784](https://github.com/DenisSergeevitch/whales2human/pull/1784). No discovery changed and the progress bar is unchanged. [Which way sleeping whales face](theories/failed/sleepers-face.md): neither the companion nor the compass is shown.*
+
+*Reviewed 2026-12-23 in [#1917](https://github.com/DenisSergeevitch/whales2human/pull/1917), owner @SeiOkami. No discovery changed and the progress bar is unchanged. The [W02 previous-dive memory check](theories/failed/w02-cycle-memory.md) uses 41 of the 45 same excursions: previous-dive carry-forward 25/41, opening 38/41, movement 39/41. Equal-date sound-minus-memory is +0.233, exact p=.125; without 31 March it is +0.160, p=.25. The remembered dive is a weaker point forecast on these cases, but the small reused sample does not settle the sound-versus-memory comparison, and movement remains the strongest rival.*
 
 2026-12-23 · @weals-theater · [#1886](https://github.com/DenisSergeevitch/whales2human/pull/1886) · No discovery changed. [Sorting by catalogue key reduced 1,215 role changes to 104](theories/current/switch-keys.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
