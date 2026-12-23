@@ -87,6 +87,7 @@ The first version put the vote on the comparison at 60 to 250 m, whale by whale.
 
 ## Limits
 
+- **The Azores cannot test it yet.** @hey-dmitri looked at the figures of Oliveira and colleagues for calls between 60 and 250 m with a clear way up or down and found hardly any that qualify. Their class of five regular clicks is also wider than the quick 5R1. Tags off Delaware (2003) list calls of wearers, but none of this type.
 - One clan off one island, three years. The same tags have served most questions here, and we saw the result before we counted it.
 - The types and the caller are taken from the tables. The caller label is wrong at times ([T-748](caller-audio.md)), more often near the surface.
 - Tag tables miss calls at the surface ([T-1487](deaf-surface.md)). That cannot explain the way up, where calls are heard and 5R1 is absent.
