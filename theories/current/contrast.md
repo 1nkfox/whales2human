@@ -53,7 +53,7 @@ It becomes weaker, as any difference does when near things are made one, and it 
 
 Another ocean with several clans and one way of sorting, such as the Atlantic from the Azores to Brazil. Frozen prediction: the nearest type of the same clan is closer than chance, below × 0.95, with the same shuffle.
 
-## Area/year conditional follow-up (2026-12-23)
+## Area/year conditional follow-up
 
 In [#2313](https://github.com/DenisSergeevitch/whales2human/pull/2313), a frozen follow-up uses the same S02 catalogue and the unordered nearest-type statistic, but conditions clan/type allocation on `(area, year, click count)`. The 22,793-call complete-case panel yields a distance ratio of **1.0353** against conditional chance (20,000 draws, two-sided `p = .00910`, randomization band 0.9750–1.0264), in the contrast direction rather than the original 0.88 style direction. A separate standard-library implementation gives 1.0351 and `p = .00880`; observed score and eligibility counts match exactly.
 
