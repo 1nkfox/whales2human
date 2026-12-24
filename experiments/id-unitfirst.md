@@ -36,7 +36,11 @@ Sourceunitcue used deployment starts, unit-pairs used held samples and contexthe
 
 [Script](id_unitfirst.py) · [First dates](id-unitfirst-first.csv) · [Decisions](id-unitfirst-queries.csv) · [IDs, days and support](id-unitfirst-summary.csv) · [Omission and ambiguity checks](id-unitfirst.txt)
 
+## Replay
+
+From the repository root use Python 3.11 and `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)). The script verifies the input checksum.
+
 ```sh
-../inputs/env/bin/python -IB experiments/id_unitfirst.py ../inputs | diff - experiments/id-unitfirst.txt
+python3 -IB experiments/id_unitfirst.py ../inputs | diff - experiments/id-unitfirst.txt
 git diff --exit-code -- 'experiments/id-unitfirst-*.csv'
 ```
