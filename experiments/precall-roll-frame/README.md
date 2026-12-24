@@ -4,8 +4,10 @@
 dates, adding the later pulse-spacing flag reduced date-weighted loss
 by **0.30%** for earlier Euler returning roll and **12.87%** for earlier
 body-axis returning roll. Euler fell below the planned 3% recurrence
-threshold. The greater axial saving was sensitive to the encounter
-group, the sensor window and steep pitch.
+threshold. A [post hoc refit](#post-hoc-single-pair-omission) shows that
+both the Euler shortfall at 3% and the axial advantage depend on one
+10 April pair. Omitting it moves the savings to **8.01% Euler** and
+**3.24% axial**, reversing the comparison. The result remains unresolved.
 
 2026-12-23 · @SeiOkami with OpenAI Codex ·
 [T-536 follow-up, #2350](https://github.com/DenisSergeevitch/whales2human/pull/2350) ·
@@ -107,6 +109,27 @@ these windows. The annotation has no continuous negative coverage
 or independent source-path verification. Fresh synchronized audio
 and independently verified mount orientation on new encounters would
 separate these explanations.
+
+## Post hoc single-pair omission
+
+After review, we removed only the 10 April pair (S19A rows 2916–2917)
+and refit both geometries with the nominal fold assignments, the same
+features and regularization, and equal weights across retained dates.
+The subset has 242 pairs, 76 flagged, on 10 dates in all seven nominal
+folds. Euler and axial relative savings were +.080144 and +.032362,
+respectively. Euler minus axial changed from −.125660 to +.047783.
+The refit passes the Euler savings threshold on this subset and reverses
+the axial advantage. The nominal Euler recurrence decision still applies.
+We did not rerun the rotation gate on the post hoc subset. [Review](https://github.com/DenisSergeevitch/whales2human/pull/2350#pullrequestreview-6489442918)
+
+Using the same inputs and single-thread settings as [below](#reproduce),
+the [omission replay](check_pair_omission.py) uses the independent checker's
+case construction and least-squares fits. The original scoring functions
+agreed on the subset's six losses within 1e-12.
+
+~~~sh
+python -I experiments/precall-roll-frame/check_pair_omission.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
+~~~
 
 ## Reproduce
 
