@@ -53087,3 +53087,25 @@ python3 -I $E/review_check.py whistles.csv
 
 Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDICT NOT BEYOND THE NAME`. Each takes from seconds to about two minutes. Fixed seeds, no manual step. `output.txt` prints the planned ranges, which are too narrow. The result page uses the wider ones from section 7 of `after.txt`.
 
+
+## Last tactic
+
+[Page](../theories/current/last-tactic.md) · [Plan](last-tactic/plan.md). Python 3.11+ and `numpy` 2. Keep the release outside the repository.
+The programs stop if a file has another SHA-256.
+
+```sh
+D="$(mktemp -d)"
+git clone -q https://github.com/nplresearch/sperm-whale-foraging-tactics "$D/r"
+git -C "$D/r" checkout -q 8ae26d84773c1748a65d23e0a3a6799161f6f79e
+E=experiments/last-tactic
+python3 -I $E/last_tactic.py worlds
+python3 -I $E/last_tactic.py counts "$D/r"
+python3 -I $E/last_tactic.py realworlds "$D/r"
+python3 -I $E/last_tactic.py score "$D/r"
+python3 -I $E/after.py "$D/r"
+python3 -I $E/review.py "$D/r"
+python3 -I $E/reply.py "$D/r"
+```
+
+`worlds` and `realworlds` take a few minutes on four cores, `reply.py` about two minutes, the rest a few seconds. Expected output is in `worlds.txt`, `counts.txt`,
+`realworlds.txt`, `score.txt`, `after.txt`, `review.txt` and `reply.txt`. Expect `PRIMARY ... B  112  expected   87.4  excess +14.3 points ... p 0.001108`.
