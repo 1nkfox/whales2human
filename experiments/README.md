@@ -2477,6 +2477,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1510 · Sensitivity to passband changes](id-response.md)
 
+[T-2529 · Shape distance fails to beat duration for detecting absent templates](id-newcaller.md)
+
 [T-2335 · Four-click crop links depend on file duration](id-fourjoin.md)
 
 [T-1395 · Spectral shape and catalogue ID](id-waveform.md)
