@@ -1,43 +1,42 @@
-# T-1427 · Per-coda ratio truncation manufactures beta ≈ 1 on noisy passive detections; sub-0.1 ms OpenWhale test stays open
+# T-1427 · A filter on uneven calls may explain part of our apparent Weber slope
 
-**Status:** Exploratory methodological audit & correction (no discovery changed; translation progress bar unchanged).  
-**Owner:** `@crimeacs` · Parent: [T-1427 · Does Weber's law hold for the timing of a sperm whale?](weber.md) · Related: [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176)
+**No result on Weber's law. [T-1427](weber.md) stays open.** In [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176) (H07) we wrote that timing scatter grows in step with the gap (slope near 1, Weber's law). That came from click groups found by a program, kept only when their longest gap was at most 1.45 times the shortest. That filter alone makes a slope above 0 out of a scatter that is fixed in milliseconds. So H07 is withdrawn. The filter explains part of the slope at most, not all of it.
 
-## Why we ran this check
+@crimeacs with Claude · 23 December 2026, revised the same day after review · [#2220](https://github.com/DenisSergeevitch/whales2human/pull/2220) · **Exploratory** · [Output](../../experiments/weber-openwhale/output.txt) · [Replay](../../experiments/README.md#t-1427--openwhale-weber-truncation-audit)
 
-[T-1427](weber.md) left Weber's law open because manual catalogue marking jitter (`~2.8 ms`) is comparable to the `7–9 ms` scatter of even codas, and named its next decisive test: **re-marking even 5–10 click calls from sound to `0.1 ms`**. In exploratory audit [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176) (`H07`), automated sub-`0.1 ms` `OpenWhale` waveform detections initially returned `beta = +0.95` under a per-coda filter (`max(ICI)/min(ICI) <= 1.45`).
+## Data
+426 machine-found groups of 5 to 10 clicks from the public [OpenWhale](../../SOURCES.md#s1574o-openwhale-findings) unit table. **Nobody has checked them by ear, [S07](../../SOURCES.md#s07-wham-clips) included**: its clips were chosen because they hold a coda, but the click times are the program's. The table's own coda score is at or near its top for the S07 groups (median .9998) and lower for ADEON (median .82), so many ADEON groups may not be codas.
 
-When we isolated `H07` into a standalone check and tested it against `T-1427`'s exact group-level rule and a fixed-ms motor-noise simulation (`beta_true = 0`), we found that **the `beta ≈ +1.0` result on unannotated passive arrays is a proportional truncation artifact**, not confirmation of Weber's law.
+## Slope of scatter on gap
+1 is Weber's law, .5 a counter, 0 a fixed error. Intervals draw whole files.
 
-## Results (offline reproducible via `experiments/weber-openwhale/score.py`)
+| Groups with longest gap at most 1.45 times the shortest | Groups (files) | Slope | Median scatter | Scatter / gap |
+| --- | ---: | --- | ---: | ---: |
+| All | 426 (218) | +.99 (+.88 to +1.10) | 29.1 ms | |
+| ADEON, Atlantic | 229 (82) | +1.09 (+.94 to +1.25) | 39.2 ms | 9.0% |
+| Hawaii array | 123 (65) | +.71 (+.42 to +1.02) | 30.6 ms | 6.7% |
+| S07, Dominica | 68 (67) | +.60 (+.24 to +1.03) | 11.6 ms | 7.0% |
+| S07, one of each repeated call | 59 | +.55 (+.15 to +.96) | | |
 
-All rows come strictly from license-clean public `OpenWhale` detections (`openwhale_public_eligible == True`, zero `S04` rows; `426` 5–10 click candidates in [openwhale_5_10_even_candidates.csv](../../experiments/weber-openwhale/openwhale_5_10_even_candidates.csv) and `23` groups in [group_level_t1427.csv](../../experiments/weber-openwhale/group_level_t1427.csv)).
+- **S07 is not a clean control.** It passed the same filter. Its scatter is smaller in ms mostly because its gaps are shorter: as a share of the gap it is like Hawaii's.
+- Nine S07 groups repeat the measurements of another clip, for example `s07_1361` and `s07_1381`.
 
-| Subset / test | Calls (files) | Slope `beta` | 95% file-cluster CI | Median detrended SD | Reading |
-| --- | ---: | ---: | --- | ---: | --- |
-| All public candidates (`max/min <= 1.45`) | 426 (218) | **+0.992** | [+0.883, +1.095] | **29.08 ms** | Dominated by noisy unannotated arrays |
-| `NOAA_ADEON_4CH` (unannotated bottom landers) | 229 (82) | +1.090 | [+0.936, +1.251] | 39.15 ms | Mixed rhythms/choruses; 4–5× wider than `T-1427` |
-| `DCLDE2022_6ch_Hawaii` (unannotated array) | 123 (65) | +0.707 | [+0.421, +1.020] | 30.55 ms | Mixed rhythms/choruses |
-| **`WhAM_DSWP_S07` (human-verified CC BY 4.0 clips)** | **68 (67)** | **+0.603** | **[+0.235, +1.032]** | **11.56 ms** | 3× cleaner; spans both `0.5` and `1.0` (**open**) |
-| Exact `T-1427` group-level (`min_n = 5`, no per-coda cap) | 233 (23 grp) | +0.005 | — | 93.9 ms (group RMS) | Unannotated groups mix coda types |
-| Exact `T-1427` group-level (`min_n = 8`, no per-coda cap) | 181 (14 grp) | −0.165 | — | 95.7 ms (group RMS) | Unannotated groups mix coda types |
+## What the filter does to a fixed error
+Five-click calls with the same mean gaps, true slope 0, same filter:
 
-### Smoking gun: fixed-ms motor error (`beta_true = 0`) under `max/min <= 1.45`
-
-Passing synthetic 5-click calls with **pure constant-ms motor error (`beta_true = 0`)** at the observed candidate `mean_ici_ms` distribution through the exact same `max/min <= 1.45` per-coda filter shows how noisy passive arrays manufacture large positive `beta`:
-
-| Simulated `beta_true = 0` noise `sigma` | Apparent `beta` after `max/min <= 1.45` | Median detrended SD |
+| Error put in | Slope found | Median scatter |
 | ---: | ---: | ---: |
-| `10 ms` | +0.061 | 8.81 ms |
-| `30 ms` | +0.239 | 25.80 ms |
-| **`60 ms`** | **+0.612** | **47.29 ms** |
-| **`80 ms`** | **+0.756** | **56.06 ms** |
+| 10 ms | +.06 | 8.8 ms |
+| 30 ms | +.24 | 25.8 ms |
+| 60 ms | +.61 | 47.3 ms |
+| 80 ms | +.76 | 56.1 ms |
 
-When a dataset mixes uneven rhythms or multi-whale clicks (`sigma ≈ 60–80 ms`), a proportional per-coda filter (`max/min <= 1.45`) truncates the upper tail proportionally to `mean_ICI`, forcing the surviving residuals to scale linearly (`beta ≈ 1`) even when the underlying timing error has zero slope.
+**No row matches the data.** At about the observed scatter (29 ms) the filter gives +.24, not +.99. The larger slopes need far more scatter, and none reaches the observed interval. In review, @DenisSergeevitch let the error differ between calls and found about +.5 to +.7 near 29 ms.
 
-## What this changes
+## Between groups
+With T-1427's own rule (same place and click number, calls with a gap over 50% off left out, at least 8 calls) only 3 groups with 31 calls remain, too few to say anything. Without that outlier rule: 24 groups, slope +.08, with a typical error of 121 ms, which suggests mixed rhythms.
 
-1. **Retracts `H07`'s `SCALAR_WEBER_LAW_CONFIRMED` label in [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176):** `T-1427` remains **open**.
-2. **Establishes the exact requirement for the true sub-0.1 ms test:** Sub-`0.1 ms` waveform click picking works (`WhAM_DSWP_S07` drops median SD from `39.15 ms` to `11.56 ms` with `beta = +0.603 [+0.235, +1.032]`), but settling `0` vs `0.5` vs `1` requires **`>= 200` human-verified even codas grouped by `coda_type` (no per-coda ratio cap)**, exactly as [T-1427](weber.md) specified.
+**Corrected here:** an earlier version called this comparison "exact T-1427" and gave −.165 from 14 groups. It had left out the outlier rule, and we could not rebuild its table. `build.py` now makes both tables from the public file.
 
-[Reproduce](../../experiments/README.md#t-1427--openwhale-weber-truncation-audit) · Sources: [S07](../../SOURCES.md#s07-wham-clips), [S08](../../SOURCES.md#s08-hawaiian-array), [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [S1574O](../../SOURCES.md#s1574o-openwhale-detections)
+## What would settle it
+At least 200 even codas, checked by a person, with coda types, timed from sound, and no filter on evenness.

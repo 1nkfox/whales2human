@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
-"""Stdlib-only offline verifier for the T-1427 sub-0.1 ms OpenWhale Weber audit.
+"""Recount for theories/current/weber-openwhale-audit.md, from the two tables that build.py makes. Standard library only.
 
-Recomputes every number in `theories/current/weber-openwhale-audit.md` from the two
-committed public CSVs (zero S04 rows; 100% openwhale_public_eligible):
-  1. Per-coda `max/min <= 1.45` slope (`beta`), median detrended SD, and per-source breakdown
-     (including human-verified CC BY 4.0 `WhAM_DSWP_S07`) with cluster-bootstrap 95% CIs.
-  2. Pure fixed-ms motor-error (`beta_true = 0`) truncation simulation passed through the exact
-     same `max/min <= 1.45` per-coda filter, showing how noisy mixtures (`sigma = 60-80 ms`)
-     mechanically manufacture `beta ≈ +1.0`.
-  3. Exact `T-1427` group-level test (`group_level_t1427.csv`, no per-coda ratio cap).
+1. Slope of log scatter on log gap for machine-found click groups with max/min gap <= 1.45, by source, with intervals over files.
+   S07 is also scored after dropping repeated clips.
+2. The same filter on calls with a fixed error in ms (true slope 0).
+3. T-1427's comparison between groups (groups.csv), with and without its outlier rule.
 
-Usage:
-  python3 -I experiments/weber-openwhale/score.py
+Usage: python3 -I experiments/weber-openwhale/score.py
 """
 from __future__ import annotations
 
@@ -98,6 +93,18 @@ def main() -> None:
         slo, shi = cluster_boot_ci(sx, sy, sc)
         print(f"  {src:24}: n={len(rs):3d}, files={len(set(sc)):3d}, beta={bs:+.3f} [{slo:+.3f}, {shi:+.3f}], med_sd={statistics.median(ss):.2f} ms")
 
+    kept: list[dict[str, str]] = []
+    for r in by_src["WhAM_DSWP_S07"]:
+        same = lambda k: r["n_clicks"] == k["n_clicks"] and all(abs(float(r[c]) - float(k[c])) < 0.05 for c in ("mean_ici_ms", "detrended_sd_ms"))
+        if not any(same(k) for k in kept):
+            kept.append(r)
+    sx = [math.log(float(r["mean_ici_ms"])) for r in kept]
+    sy = [math.log(float(r["detrended_sd_ms"])) for r in kept]
+    slo, shi = cluster_boot_ci(sx, sy, [r["file"] for r in kept])
+    print(f"  S07, one of each repeated call: n={len(kept)}, beta={ols_slope(sx, sy):+.3f} [{slo:+.3f}, {shi:+.3f}]")
+    for src in ("WhAM_DSWP_S07", "DCLDE2022_6ch_Hawaii", "NOAA_ADEON_4CH"):
+        print(f"  {src}: median scatter {statistics.median(100 * float(r['detrended_sd_ms']) / float(r['mean_ici_ms']) for r in by_src[src]):.1f}% of the gap")
+
     # Truncation bias simulation under pure fixed-ms motor error (beta_true = 0)
     rng = random.Random(20261223)
     means_pool = [float(r["mean_ici_ms"]) for r in cands]
@@ -115,21 +122,14 @@ def main() -> None:
         bsim = ols_slope(sim_x, sim_y)
         print(f"SIM beta_true=0 (sigma={sigma:4.1f} ms) + max/min<=1.45: n={len(sim_x):4d}, apparent beta={bsim:+.3f}, med_sd={statistics.median(sim_sd):.2f} ms")
 
-    # Group-level T-1427 exact test (no per-coda ratio cap)
-    with (HERE / "group_level_t1427.csv").open(encoding="utf-8") as f:
+    with (HERE / "groups.csv").open(encoding="utf-8") as f:
         grows = list(csv.DictReader(f))
-    assert len(grows) == 23, f"Expected 23 group rows, got {len(grows)}"
-    for min_n in (5, 8):
-        sub = [r for r in grows if int(r["n_calls"]) >= min_n]
-        gx = [math.log(float(r["mean_gap_ms"])) for r in sub]
-        gy = [math.log(float(r["rms_err_ms"])) for r in sub]
-        gw = [float(r["n_calls"]) for r in sub]
-        bg = ols_slope(gx, gy, gw)
-        med_rms = statistics.median(float(r["rms_err_ms"]) for r in sub)
-        print(f"T-1427 group-level (min_n={min_n}): {len(sub)} groups ({int(sum(gw))} calls), "
-              f"weighted beta={bg:+.3f}, med_group_rms={med_rms:.1f} ms")
-
-    print("WEBER AUDIT PASS")
+    for rule in ("T-1427", "no outlier rule"):
+        for min_n in (5, 8):
+            sub = [r for r in grows if r["rule"] == rule and int(r["n_calls"]) >= min_n]
+            gw = [float(r["n_calls"]) for r in sub]
+            bg = ols_slope([math.log(float(r["mean_gap_ms"])) for r in sub], [math.log(float(r["rms_err_ms"])) for r in sub], gw)
+            print(f"groups, {rule}, at least {min_n} calls: {len(sub)} groups, {int(sum(gw))} calls, beta={bg:+.2f}, median error {statistics.median(float(r['rms_err_ms']) for r in sub):.0f} ms")
 
 
 if __name__ == "__main__":

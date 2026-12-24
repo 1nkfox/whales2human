@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-1427 · OpenWhale Weber truncation audit](weber-openwhale-audit.md) | Per-coda `max/min <= 1.45` truncation on noisy passive arrays (`39.2 ms` SD) manufactures `beta ≈ +1.0` even when `beta_true = 0`; clean CC BY 4.0 `WhAM_DSWP_S07` (`n = 68`) gives `beta = +0.603 [+0.235, +1.032]` (`11.56 ms` SD). Still open; needs `>= 200` human-verified even codas grouped by `coda_type`. |
+| [T-1427 · Weber slope in OpenWhale](weber-openwhale-audit.md) | A filter on uneven calls turns a fixed error into a slope of +.24 at the observed scatter, so it may explain part of the +.99 found. H07 of #2176 is withdrawn. | Still open. Needs at least 200 even codas checked by a person, with coda types and no filter on evenness. |
 | [T-1894 · An even step from click to click](scan-step.md) | Sideways, a searching sperm whale turns by about 0.4 degrees from click to click, however fast it clicks. Fails if the tie goes once the distance of the echoes is taken out, or if whales elsewhere show a slope above −0.5. |
 | [T-1850 · The side of rolling killer whales](orca-side.md) | No common side shown, vote undecided. Tags differ more than chance. Fails as a trait of the whale if two tags of one whale differ as much as tags of two whales. |
 | [T-1905 · Can an intervening direction help predict the rhythm of a returning direction off Hawaii?](island-returns.md) | Only six returns on three dates qualified against 30 required on four. One survived both delay shifts, while leaving echoes in gave seven returns. Seek verified click-by-click directions on independently localized recordings before testing the rhythm forecast. |
