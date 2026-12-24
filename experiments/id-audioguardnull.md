@@ -57,13 +57,13 @@ test transfer.
 
 [Code](id_audioguardnull.py) verifies every prior pair result and
 cross-checks the primary tail by multiplying the masses at the
-individual maxima. Use sibling inputs audioguardpartition 7a9c1593b,
-audioguardassign 07212d9a2, audioguarddual 04f8089ad,
-audioguardduplicate 60f9e245a and audiopeakcut 6153cc080.
+individual maxima. Use the included tables from audioguardpartition b80deac60,
+audioguardassign 92351bd77, audioguarddual fc5950989,
+audioguardduplicate f278ebda7 and audiopeakcut e169736df.
 Credit to the Dominica Sperm Whale Project via Paradise et al.
 [S07](../SOURCES.md#s07-wham-clips) and Sharma et al.
 [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardnull.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardnull.py ../inputs
 ```

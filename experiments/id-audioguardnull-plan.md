@@ -1,6 +1,6 @@
 # Does the association between pulse lag and center matter?
 
-Exploratory @alitsvin check after audioguardpartition 7a9c1593b
+Exploratory @alitsvin check after audioguardpartition b80deac60
 reported 72/130 marks after swaps, 48 assigned, versus uniform
 unordered partitions at 65.5 and 44. That baseline ignores median
 lag tie probabilities. Audioguardties varied annotation choices.
