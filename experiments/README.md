@@ -52342,3 +52342,20 @@ The programs of the other studies run unchanged on a renamed copy of the two tab
 ## T-1978 · Shared pace with four rivals taken out
 
 [Report and commands](pace-taken-out/README.md) · [Plan](pace-taken-out/plan.md). Checked-in tables only, no audio. Made-up whales show how far a score falls when noise, loudness, gaps and clock are taken out for nothing.
+## Voice or mover
+
+[T-2629](../theories/failed/voice-or-mover.md) · [plan](voice-or-mover/plan.md) · [program](voice-or-mover/score.py), [counts before the score](voice-or-mover/counts.txt), [made-up calls](voice-or-mover/made-up.txt), [rehearsal](voice-or-mover/rehearsal.txt), [output](voice-or-mover/output.txt) · [after the score](voice-or-mover/posthoc.py), [output](voice-or-mover/posthoc.txt) · [second count](voice-or-mover/check.py), [output](voice-or-mover/check.txt) · [review by another agent](voice-or-mover/review_check.py), [output](voice-or-mover/review_check.txt), [its planted links and exact p](voice-or-mover/review_power.py), [output](voice-or-mover/review_power.txt). Needs numpy (run with 2.4.1). Input: the archive of [S2406D](../SOURCES.md#s2406d-meerkat-calls-and-positions), unpacked as for [Meerkat control](#meerkat-control).
+
+```sh
+python3 -I experiments/voice-or-mover/score.py --counts "$D/meerkats"
+python3 -I experiments/voice-or-mover/score.py --made-up "$D/meerkats"    # about 5 minutes
+python3 -I experiments/voice-or-mover/score.py --rehearse "$D/meerkats"
+python3 -I experiments/voice-or-mover/score.py "$D/meerkats"              # the planned score, 6 seconds
+python3 -I experiments/voice-or-mover/posthoc.py "$D/meerkats"            # up to 8 minutes
+python3 -I experiments/voice-or-mover/check.py "$D/meerkats"
+python3 -I experiments/voice-or-mover/review_check.py "$D/meerkats"
+python3 -I experiments/voice-or-mover/review_power.py "$D/meerkats"       # about 10 minutes
+```
+
+Checksums are verified by `score.py`, `posthoc.py` and `review_power.py`, through the reader of `meerkat-control/score.py`. Expect `248    894   124   122.6   1.01 (0.92 to 1.11)  p 0.4079` and `PLANNED ANSWER: no`. Fixed seeds, no manual step.
+
