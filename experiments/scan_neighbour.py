@@ -235,6 +235,12 @@ def run(tags, shift, saved):
     q = report("no prior match", still)
     print("changed, better, worse", int((pred[:, 2] != pred[:, 1]).sum()),
           int((loss[:, 2] < loss[:, 1]).sum()), int((loss[:, 2] > loss[:, 1]).sum()))
+    if shift == 0 and active.any():
+        ix = np.flatnonzero(active)
+        gain = loss[ix, 1]-loss[ix, 2]
+        for label, i in [("largest cost", ix[gain.argmin()]), ("largest gain", ix[gain.argmax()])]:
+            print(label, rows[i].b, rows[i].t, "log ratio, context, update, outcome",
+                  *(round(float(z), 5) for z in (cue[i], pred[i, 1], pred[i, 2], rows[i].y)))
     deleted = [report("without "+str(g), active & (group != g)) for g in sorted(set(GROUP.values()))]
     if (active.sum() < 100 or still.sum() < 30 or
             any((active & (group == g)).sum() < 10 for g in set(GROUP.values()))):
