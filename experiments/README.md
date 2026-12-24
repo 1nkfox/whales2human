@@ -36269,8 +36269,6 @@ On 3,151 common events the change was -3.36 ms against continuing traces and -0.
 ## Echo delay and click pace
 
 [T-624](../theories/failed/echo-pace.md) · [Plan and checksums](echo-pace-plan.md)
-
-[Prey-return closure and buzz onset](../theories/current/prey-closure-buzz.md) tests a separate outcome on the same tag. See the [frozen plan](prey-closure-buzz/plan.md) and [replay commands](../theories/current/prey-closure-buzz.md#replay).
 · [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure).
 Save the two original MATLAB data files from
 [Dryad v1](https://doi.org/10.5061/dryad.tqjq2bvwg) outside the repository.
@@ -36293,6 +36291,27 @@ and 7902 out of 10000. Append `--cases` to either command for every
 test case by track class, dive and one-based decision click on the
 sorted cleaned list, then target, copy, history and updated log gap.
 The primary adds weighted gain. No manual decisions. Keep cases local.
+
+## Prey-return closing speed and buzz onset
+
+[T-624 follow-up #2451](../theories/current/prey-closure-buzz.md) · [Frozen plan and SHA-256 pins](prey-closure-buzz/plan.md) · [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-foraging-clicks-and-potential-prey-traces).
+Save `sw17_196a_data.mat`, `sw17_196a_dive.mat` and `sw17_196a_echo.mat`
+from [Dryad v1](https://doi.org/10.5061/dryad.tqjq2bvwg) or
+[Zenodo 3981161](https://zenodo.org/records/3981161) in `INPUT_DIR` outside
+the repository. Run from the repository root using Python 3.11.9, NumPy
+1.26.4 and SciPy 1.16.2.
+
+```sh
+python -I -X utf8 experiments/prey-closure-buzz/run.py INPUT_DIR
+python -I -X utf8 experiments/prey-closure-buzz/check.py INPUT_DIR
+python -I -X utf8 experiments/prey-closure-buzz/coverage.py INPUT_DIR
+```
+
+Expect 1,075 forecasts across 23 of 27 dives, with equal-dive Brier loss
+0.043561 before adding closing speed and 0.043137 after. The interval
+for the gain (−0.001221 to +0.001839) includes zero. The post-review
+coverage recount identifies dive 27 as a clock exclusion and dives 17,
+21 and 23 as clock passes with no eligible forecast.
 
 ## Coda 1151
 

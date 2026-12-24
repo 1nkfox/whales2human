@@ -23,7 +23,9 @@ The 23 contributing dives contain 51 positive forecasts across 18 dives. The mod
 
 At dive 5, track 420, a buzz followed and the update lowered the assigned probability from 0.164 to 0.068, adding 0.1703 to squared error. At track 273 in that dive a buzz also followed and the update raised the probability from 0.078 to 0.194, saving 0.1995. Across all cases 562 improved, 434 worsened and 79 tied within 10⁻¹². The positive direction and local rotation comparison are exploratory and the preceding-window comparison has only seven positives.
 
-One dive failed the motion-clock screen. Among examined cells, three had incompatible shape, three failed native timing, nine failed unique matching and two duplicated endpoints. Among candidate clicks after merging cells, 254 failed the search timing requirements, one lacked coverage and 3,898 overlapped an earlier retained opportunity. No candidate meeting search timing failed the motion lookup. A negative outcome indicates no annotated buzz start in a bounded window. The source cannot resolve unmarked echoes, prey motion relative to the whale, perception or attention. A new encounter with synchronized audio and movement, a blinded echo reading up to issue, and independent prey bearing or position would help distinguish closure from ongoing self-motion.
+**Post-review coverage recount.** Forecasts came from 23 of the 27 archived dives. Dive 27 failed the motion-clock screen. Dives 17, 21 and 23 passed the clock screen and yielded no eligible forecast. The coverage script in the replay below verifies these exclusions using the independent reader and clock check.
+
+Among examined cells, three had incompatible shape, three failed native timing, nine failed unique matching and two duplicated endpoints. Among candidate clicks after merging cells, 254 failed the search timing requirements, one lacked coverage and 3,898 overlapped an earlier retained opportunity. No candidate meeting search timing failed the motion lookup. A negative outcome indicates no annotated buzz start in a bounded window. The source cannot resolve unmarked echoes, prey motion relative to the whale, perception or attention. A new encounter with synchronized audio and movement, a blinded echo reading up to issue, and independent prey bearing or position would help distinguish closure from ongoing self-motion.
 
 ## Replay
 
@@ -32,6 +34,7 @@ Use the three files pinned in the plan in a separate input directory. Python 3.1
 ```sh
 python -I -X utf8 experiments/prey-closure-buzz/run.py INPUT_DIR
 python -I -X utf8 experiments/prey-closure-buzz/check.py INPUT_DIR
+python -I -X utf8 experiments/prey-closure-buzz/coverage.py INPUT_DIR
 ```
 
 The initial scorer invocation computed the comparison but hit a NumPy integer serialization error while exporting case locators, before releasing the score. The fix converted the locator to a Python integer. In the same commit the independent reader switched from unordered set ties to native cell order. Neither change edited the frozen rule. The independent implementation used its own MAT reader, scalar matching and interpolation, and an augmented least-squares solve. Removing every row beyond the second native knot preserved all 1,075 cases and predictors. The independent reader reproduced all dive counts, both Brier losses by dive, the primary gain and each deletion to absolute tolerance 10⁻¹⁰.
