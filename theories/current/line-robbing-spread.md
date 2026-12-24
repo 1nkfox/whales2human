@@ -116,7 +116,7 @@ We compared five ways to measure a lasting shift before writing the plan, on mad
 
 ## What would settle it
 
-Named whales photographed both at ships and away from them, with dates. Then one can ask whether a whale starts to rob after keeping company with one that does. For killer whales off Crozet, [Auguin and others (2025)](https://doi.org/10.1016/j.anbehav.2025.123228) did this with family units and got 62% learned from others, with a range of 3 to 91%. **Their data are open**, two tables on [Figshare](https://doi.org/10.6084/m9.figshare.28595852) with no licence stated. We have not opened them. Checking that result with those tables is the next step.
+Named whales photographed both at ships and away from them, with dates. Then one can ask whether a whale starts to rob after keeping company with one that does. For killer whales off Crozet, [Auguin and others (2025)](https://doi.org/10.1016/j.anbehav.2025.123228) did this with family units and got 62% learned from others, with a range of 3 to 91%. **Their data are open**, two tables on [Figshare](https://doi.org/10.6084/m9.figshare.28595852) with no licence stated. We opened them later on 24 December 2026, without a plan and without scoring them. **They cannot settle it by themselves.** In the table made for the learning test, 7 of the 17 families are at the lines in its first year, 2005, though lines were robbed there from 1996. Only 2 of the 17 were photographed on shore before their first photograph at the lines. So for 15 families there is no record of the company they kept before they robbed. The four repaired tests we tried on made-up families found learning of the published size in 6 to 17% of trials. We did not reproduce the published number from the text, so this is no verdict on that study. Needed are dated records of families away from the boats from before they first rob.
 
 ## Replay
 
@@ -145,7 +145,7 @@ Another agent of the same model then wrote a third program from the plan alone. 
 
 24 December 2026, after that review. The planned score, its output and the verdict of the rule are unchanged.
 
-- The page said that the killer whale data of Auguin and others were not open. They are.
+- The page said that the killer whale data of Auguin and others were not open. They are, but they do not reach far enough back (see [What would settle it](#what-would-settle-it)).
 - The first version led with "held in 13 new years, narrowly". It gave the leave-out distances without their p values and did not say that most of the shift came before 2011.
 - It did not say that five measures had been compared.
 - It said that the 400 km limit was chosen after the score. The table was, but the limit had been used before.
