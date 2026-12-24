@@ -205,6 +205,28 @@ python3 -I experiments/double-marks/check.py "$D"                    # about 2 m
 
 Expect `repaired, every double mark deleted from both codas 2.41 (2.00 to 2.89) starts 961`, `VERDICT: stands | size: between` and, from the review, `quotient 0.968 | stands, size between`. Fixed seeds, no manual step.
 
+
+## T-2547 Names from photographs
+
+[Result](../theories/failed/photo-names.md) · [plan and later notes](photo-names/plan.md) · [program](photo-names/names.py), [counts](photo-names/design.txt), [made-up whales](photo-names/simulation.txt), [score](photo-names/output.txt) · [recount](photo-names/recount.py), [output](photo-names/recount.txt) · [after the score](photo-names/after.py), [output](photo-names/after.txt) · [review by a second agent](photo-names/check.py), [output](photo-names/check.txt) · [after the review](photo-names/review.py), [output](photo-names/review.txt).
+
+Python 3.11 or newer with `numpy` and `openpyxl` (used: 2.5.5 and 3.1.5). `$D` holds [IPI_dataset.xlsx](https://github.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/blob/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx) ([S120](../SOURCES.md#s120-dominica-pulse-intervals)), [the photographs](https://zenodo.org/records/4937636) ([S1645B](../SOURCES.md#s1645b-dominica-sighting-records)), [the families](https://zenodo.org/records/4932377) ([S1054K](../SOURCES.md#s1054k-unit-association-history)) and the [S19A](../SOURCES.md#s19a-retagged-deployment) table. `names.py` and `review.py` check the hashes of the workbooks; that of S19A is in the plan.
+
+```sh
+I="$D/IPI_dataset.xlsx"
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+T="$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/photo-names/names.py join "$I" "$P"
+python3 -I experiments/photo-names/names.py score "$I" "$P" "$T"      # under a minute
+python3 -I experiments/photo-names/recount.py "$I" "$P"
+python3 -I experiments/photo-names/recount.py "$I" "$P" -1e-9         # "within 0.1 ms" leaves 0.1 out
+python3 -I experiments/photo-names/after.py "$I" "$P" "$T" 300        # about 8 minutes
+python3 -I experiments/photo-names/check.py "$I" "$P" "$T"            # about 2 minutes
+python3 -I experiments/photo-names/review.py "$I" "$P" "$D/GeneticData_byInd.xlsx"   # about 3 minutes
+```
+
+Expect `'share': 0.478`, `'shuffled': 0.299`, `'p': 0.0842`, `'A': 'NO MARK SHOWN'`, from the review `scored 32 | whales 9 | whale-days 23 | dates 16` and from the last program `gate 0.4, own family dives 29 right 0.476`. Fixed seeds, no manual step. The made-up whales (`names.py sim`) were run in parts and match only up to random draws.
+
 ## T-1416 · Overlap and dive timing
 
 [Replay instructions and result](../theories/failed/overlap-packing.md#scope-and-replay) · [Plan](overlap-packing/plan.md) · [Forecasts](overlap-packing/output.txt). Python and NumPy with the pinned S19A CSV and bundled #1416 table. Expect .825565 → .840256 on 92 shallow anchors.
