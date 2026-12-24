@@ -40674,6 +40674,17 @@ python -I experiments/table_overlap.py "$D"
 
 Expect **7,455** codas shared by S01 history and S28V and **0** left in S19 at the end, and 1,485 codas of Watkins pace, all in S28V. About 20 seconds.
 
+### T-1662 follow-up · Pacific catalogue order across exports
+
+[Report](pacific-release-order/README.md) · [Frozen plan](pacific-release-order/plan.md). Needs Python 3.11 or later. Put the pinned v2 `pacific_coda_data.csv` from [S02](../SOURCES.md#s02-pacific-codas) and `IDcallR_SpermWhaleCodas.csv` from [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) in `$D` outside the checkout. Both commands verify the hashes.
+
+```sh
+python -I -X utf8 experiments/pacific-release-order/run.py "$D/pacific_coda_data.csv" "$D/IDcallR_SpermWhaleCodas.csv"
+python -I -X utf8 experiments/pacific-release-order/check.py "$D/pacific_coda_data.csv" "$D/IDcallR_SpermWhaleCodas.csv"
+```
+
+Expect 8,359 linked rows and 8,233 comparable predecessor positions on 126 dates, with zero order changes and two omission changes at either tolerance. The report gives the optional replay for the ID-numbering and location-label diagnostics.
+
 <a id="longer-faster-transfer"></a>
 
 ## Do associated units grow alike
