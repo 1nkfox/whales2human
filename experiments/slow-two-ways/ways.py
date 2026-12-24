@@ -1,19 +1,20 @@
-"""Does the average of T-2038 hide a reaction of hunting whales to the first slow click of another whale?
+"""Does the average of T-2038 hide a change of hunting whales at the first slow click of another whale?
 
     python3 -I ways.py count DIR 2022 2023 2024          cases of each season, no click of a listener is decoded
-    python3 -I ways.py score DIR 2023                    the development season: scores, null check, verdicts, checks
+    python3 -I ways.py score DIR 2023                    the development season: null check, scores, verdict, checks
     python3 -I ways.py plant DIR 2023                    what the test can see, effects put into data with no reaction
     python3 -I ways.py score DIR 2022 2024 --frozen      the test, once, after the plan commit and the owner's word
 
 Standard library only, Python 3.9 or later. DIR is experiments/slow-listeners with its
 SEASON-bouts.csv, SEASON-listeners.csv and SEASON-recordings.csv, unchanged. The rules are in plan.md.
-Version 3 of 2026-12-24. Version 1 is commit 506b1caac, version 2 is 4657723e2."""
+Version 4 of 2026-12-24. Version 1 is commit 506b1caac, version 2 is 4657723e2, version 3 is 56a6bc070."""
 import csv
 import hashlib
 import random
 import re
 import sys
 from datetime import datetime, timezone
+from fractions import Fraction as Q
 from pathlib import Path
 
 BIN = 500          # hundredths of a second in a step, as in the tables
@@ -23,17 +24,18 @@ EDGE = 6000        # hundredths of a second from both ends of the recording, fro
 ACTIVE = 2         # clicks in a step, from slow.py
 APART = 30         # degrees between the two listeners of a pair
 LIVE = 3           # active steps before of each whale: a pair that can move apart
-CLEAN = 37         # steps before the onset step without a slow click of another bout: the two minutes scored and the minute before them
-SHORT = 400        # seconds: recordings below are "short" (about 5 minutes), the others "long" (about 9)
-LIMIT = {"A": 0.030, "B": 0.060}   # sizes called small, in the units of each score. Written before the first run of version 3
-LEAST = {"A": (300, 12), "B": (40, 10)}   # A: cases, weeks. B: beginnings with a live pair, weeks
-VOTE = ("A",)      # B has no vote, for the reasons in plan.md. It is printed with its null scores
-CANCEL = 0.04      # the mean change with its sign counts as none inside this, the margin of T-2038
+FIRST = 37         # the earliest onset step: three whole minutes of the recording lie before it
+CLEAN = 37         # steps before the onset step without a slow click of another bout
+ENOUGH = 30        # clicks of a listener, from slow.py
+LIMIT = Q(30, 1000)  # the size of A called small, a share of the minute
+LEAST = (200, 12)  # cases and weeks that a verdict needs
+CANCEL = Q(4, 100)  # the margin of T-2038 for the mean change with its sign
 REPS = 4000        # draws of whole weeks
 NULLS = 500        # rotations
-BIAS = 0.25        # the mean null score may be this share of LIMIT at most
-FALSE = 25         # of 500 rotations: one direction of a rule is called at most this often
-DROP = 0.2         # share of clicks removed in steps with a slow click, a strong version of the trap of T-2038
+BIAS = Q(1, 4)     # the mean null score may be this share of LIMIT at most
+FALSE = 25         # of 500 rotations: one direction is called at most this often
+READ = 475         # of 500 rotations: at least so many must be large enough for a verdict
+DROP = Q(1, 5)     # share of clicks removed in steps with a slow click
 TEST = {"2022", "2024"}
 SHA = {
     "2022-bouts.csv": "878f60ef1afe452a83ef5816ed780e85558904712715928db47b3d4b824498c4",
@@ -46,11 +48,14 @@ SHA = {
     "2024-listeners.csv": "9c61016fb902dd0abf1f399e08a63284492d5b171a97932cc2da00efd3ee6e40",
     "2024-recordings.csv": "62cef8f0a606af10ee9e07f8a38aafa64662bd86eb1b370f0af50131019fa5e9",
 }
-# Every score is a sum of whole numbers over cases, divided by the cases and by this number
-PER = {"A": K, "S": K, "F": K, "B": K, "P": K, "H": 1}
+# Every score is a sum of whole numbers over cases, divided by the cases and by this number. Scores are exact fractions.
+PER = {"A": K, "U": K, "D": K, "S": K, "F": K, "G": K, "B": K, "P": K, "H": 1}
 KEYS = tuple(PER)
 hundredths = lambda text: int(round(float(text) * 100))
-mean = lambda x: sum(x) / len(x) if x else None
+
+
+def mean(x):
+    return sum(x) / len(x) if x else None
 
 
 def middle(x):
@@ -96,9 +101,9 @@ def first_day(w):
     return datetime.fromtimestamp(w * 10080 * 60, timezone.utc).strftime("%Y-%m-%d")
 
 
-def fits(i, seconds):
-    """Two whole minutes before step i and one after it lie inside the recording"""
-    return i >= 2 * K + 1 and (i + K + 1) * 5 <= seconds
+def fits(i, seconds, first=FIRST):
+    """The minutes before step i and the one after it lie inside the recording"""
+    return i >= first and (i + K + 1) * 5 <= seconds
 
 
 def filled(bouts):
@@ -106,7 +111,7 @@ def filled(bouts):
     return {k for b, e, _ in bouts for k in range(b // BIN, e // BIN + 1)}
 
 
-def beginnings(R, B, every=False):
+def beginnings(R, B, first=FIRST, clean=CLEAN, every=False):
     """Recording, onset step, clear bout or not, no other bout in the minute after or not.
     every: also those that only T-2038 counts, with the reason why this plan leaves them out, or None."""
     for name in sorted(B):
@@ -115,8 +120,8 @@ def beginnings(R, B, every=False):
             i = b // BIN
             if (last is None or b - last > QUIET) and EDGE <= b <= R[name] * 100 - EDGE:
                 others = filled(rows[:at] + rows[at + 1:])
-                why = ("too early or too late in the recording" if not fits(i, R[name]) else
-                       "a slow click of another bout in the three minutes before" if any(k in others for k in range(i - CLEAN, i)) else None)
+                why = ("too early or too late in the recording" if not fits(i, R[name], first) else
+                       "a slow click of another bout in the three minutes before" if any(k in others for k in range(i - clean, i)) else None)
                 if every:
                     yield name, i, why
                 elif why is None:
@@ -152,12 +157,14 @@ def moved(x, y):
     return [j in order[:sum(y)] for j in range(K)]
 
 
-def around(ls, i, apart=APART, plant=None, share=0.0, rng=None, full=()):
+def around(ls, i, apart=APART, plant=None, share=0, rng=None, full=()):
     """The cases of one recording at onset step i: for every score the sum over its cases and their number, and the live pairs.
-    plant: "A", "B" or "drop", put into these three minutes only."""
+    plant: "A" or "B", an effect in the minute after. "drop" or "one": clicks lost in steps with a slow click."""
     steps = [s for _, s in ls]
-    if plant == "drop":                                                   # some clicks are lost in steps with a slow click
+    if plant == "drop":                                                   # every click is lost with the same chance
         steps = [[sum(rng.random() >= share for _ in range(c)) if k in full and i - 2 * K - 1 <= k <= i + K else c for k, c in enumerate(s)] for s in steps]
+    if plant == "one":                                                    # one click is lost in every such step
+        steps = [[max(c - 1, 0) if k in full and i - 2 * K - 1 <= k <= i + K else c for k, c in enumerate(s)] for s in steps]
     on = [[c >= ACTIVE for c in s] for s in steps]
     out = {k: [0, 0] for k in KEYS}
     out["live"] = 0
@@ -172,9 +179,13 @@ def around(ls, i, apart=APART, plant=None, share=0.0, rng=None, full=()):
             r = rng.random()
             b = b if r >= share else 0 if r < share / 2 else K
         add("A", abs(b - a) - abs(a - e))
+        add("U", max(b - a, 0) - max(a - e, 0))                           # rises. A is U + D
+        add("D", max(a - b, 0) - max(e - a, 0))                           # falls
         add("S", b - a)
-        if sum(s) - sum(s[i + 1:i + K + 1]) >= 30:                        # enough clicks to be a listener without the minute after
+        if sum(s) - sum(s[i + 1:i + K + 1]) >= ENOUGH:
             add("F", abs(b - a) - abs(a - e))
+        if sum(s[:i]) >= ENOUGH:
+            add("G", abs(b - a) - abs(a - e))
     for u in range(len(ls)):
         for v in range(u + 1, len(ls)):
             if away(ls[u][0], ls[v][0]) < apart * 10:
@@ -191,17 +202,17 @@ def around(ls, i, apart=APART, plant=None, share=0.0, rng=None, full=()):
 
 
 def prepare(R, L):
-    """around() for every recording and every step that fits, so that a rotation only has to look up"""
-    return {name: {i: around(ls, i) for i in range(2 * K + 1, R[name] // 5 + 1) if fits(i, R[name])} for name, ls in L.items()}
+    """around() for every recording and every step with two minutes before it, so that a rotation only has to look up"""
+    return {name: {i: around(ls, i) for i in range(2 * K + 1, R[name] // 5 + 1) if fits(i, R[name], 2 * K + 1)} for name, ls in L.items()}
 
 
 EMPTY = dict({k: [0, 0] for k in KEYS}, live=0)
 
 
-def measure(R, S, B, L, T=None, apart=APART, plant=None, share=0.0, rng=None):
+def measure(R, S, B, L, T=None, apart=APART, plant=None, share=0, rng=None, first=FIRST, clean=CLEAN):
     """One row for each beginning. With T and no plant the rows are looked up."""
     rows = []
-    for name, i, clear, alone in beginnings(R, B):
+    for name, i, clear, alone in beginnings(R, B, first, clean):
         if name not in L:
             got = EMPTY
         elif T is not None and plant is None and apart == APART:
@@ -218,71 +229,71 @@ DRAWS = {}
 
 def point(rows, key):
     n = sum(r[key][1] for r in rows)
-    return sum(r[key][0] for r in rows) / n / PER[key] if n else None
+    return Q(sum(r[key][0] for r in rows), n * PER[key]) if n else None
 
 
 def interval(rows, key):
     """Score: the sum over all cases, divided by their number. 95% interval from whole weeks. Cases, beginnings with a case, weeks,
-    lowest and highest score when one week is left out, share of the largest week, weeks by weight.
-    Sums are whole numbers and every score is one division of them, as in point(), so that equal scores are equal to the last digit."""
+    lowest and highest score when one week is left out, share of the largest week, weeks by weight. All scores are exact."""
     x = [(r["week"], r[key]) for r in rows if r[key][1]]
     if not x:
         return None
     weeks = sorted({w for w, _ in x})
-    tot = [[sum(v[0] for u, v in x if u == w), sum(v[1] for u, v in x if u == w)] for w in weeks]
+    tot = [(sum(v[0] for u, v in x if u == w), sum(v[1] for u, v in x if u == w)) for w in weeks]
     n, per = len(weeks), PER[key]
     if n not in DRAWS:
         rng = random.Random(0)
         DRAWS[n] = [[rng.randrange(n) for _ in range(n)] for _ in range(REPS)]
-    low, high = middle([sum(tot[k][0] for k in pick) / sum(tot[k][1] for k in pick) / per for pick in DRAWS[n]])
+    draws = [(sum(tot[k][0] for k in pick), sum(tot[k][1] for k in pick)) for pick in DRAWS[n]]
+    draws.sort(key=lambda d: d[0] / d[1])                                 # two different draws lie further apart than a float can blur
+    k = int(0.025 * REPS)
+    low, high = (Q(d[0], d[1] * per) for d in (draws[k], draws[REPS - 1 - k]))
     s, m = sum(t[0] for t in tot), sum(t[1] for t in tot)
-    out = [(s - t[0]) / (m - t[1]) / per for t in tot if m > t[1]] or [s / m / per]
-    return dict(score=s / m / per, low=low, high=high, cases=m, beginnings=len(x), weeks=n,
+    out = [Q(s - t[0], (m - t[1]) * per) for t in tot if m > t[1]] or [Q(s, m * per)]
+    return dict(score=Q(s, m * per), low=low, high=high, cases=m, beginnings=len(x), weeks=n,
                 least=min(out), most=max(out), largest=max(t[1] for t in tot) / m, weight=m * m / sum(t[1] ** 2 for t in tot))
 
 
-def verdict(rule, rows, null):
-    """(direction, small), or (None, reason) when no verdict can be given. null: the scores of the rotations of the same tables.
+def verdict(rows, null):
+    """Rule A: (direction, small), or (None, reason) when no verdict can be given. null: the scores of 500 rotations of the same tables.
     A direction needs three things: the week interval leaves out 0, no single week carries the sign, and the score lies outside 95% of the null scores.
-    Small needs the week interval, every score with one week left out and the score minus 95% of the null scores inside the limit, and a null mean near 0."""
-    r = interval(rows, rule)
-    cases = r and (r["cases"] if rule == "A" else sum(x["live"] > 0 for x in rows))
-    if r is None or cases < LEAST[rule][0] or r["weeks"] < LEAST[rule][1]:
+    Small needs the week interval, every score with one week left out and the score minus 95% of the null scores inside the limit, and a null mean near 0.
+    Every comparison is one of exact fractions; a value equal to its limit is not beyond it."""
+    r = interval(rows, "A")
+    if r is None or r["cases"] < LEAST[0] or r["weeks"] < LEAST[1]:
         return None, "too few cases"
-    if len(null) != NULLS:
+    if len(null) != NULLS or None in null:
         return None, "a rotation without a score"
-    lim, (bottom, top) = LIMIT[rule], middle(null)
+    bottom, top = middle(null)
     up = r["low"] > 0 and r["least"] > 0 and r["score"] > top
     down = r["high"] < 0 and r["most"] < 0 and r["score"] < bottom
-    small = (-lim < min(r["low"], r["least"], r["score"] - top) and max(r["high"], r["most"], r["score"] - bottom) < lim
-             and abs(mean(null)) <= BIAS * lim)
+    small = (-LIMIT < min(r["low"], r["least"], r["score"] - top) and max(r["high"], r["most"], r["score"] - bottom) < LIMIT
+             and abs(mean(null)) <= BIAS * LIMIT)
     return (1 if up else -1 if down else 0), small
 
 
-WORDS = {"A": {1: "MORE CHANGE THAN IN THE MINUTE BEFORE", -1: "LESS CHANGE THAN IN THE MINUTE BEFORE", 0: "NO HIDDEN CHANGE OF {} OR MORE"},
-         "B": {1: "MORE AT ONCE THAN BEFORE", -1: "LESS AT ONCE THAN BEFORE", 0: "NOT REARRANGED BY {} STEPS OR MORE"}}
-
-
-def words(rule, v):
+def words(v):
+    """Rule A in words"""
+    lim = float(LIMIT)
     if v[0] is None:
         return f"no verdict, {v[1]}"
     if v[0]:
-        return WORDS[rule][v[0]] + (f", and small: within {LIMIT[rule]}" if v[1] else "")
-    return WORDS[rule][0].format(LIMIT[rule]) if v[1] else "open"
+        return ("MORE" if v[0] > 0 else "LESS") + " CHANGE ACROSS THE ONSET THAN A MINUTE EARLIER" + (f", and small: within {lim}" if v[1] else "")
+    return f"NO HIDDEN CHANGE OF {lim} OR MORE" if v[1] else "open"
 
 
 def show(name, r, unit=""):
     if r is None:
-        print(f"  {name:50s} no cases")
+        print(f"  {name:52s} no cases")
     else:
-        print(f"  {name:50s} {r['score']:+.4f}  95% [{r['low']:+.4f}, {r['high']:+.4f}] {unit}  {r['cases']} cases at {r['beginnings']} beginnings, {r['weeks']} weeks")
+        print(f"  {name:52s} {float(r['score']):+.4f}  95% [{float(r['low']):+.4f}, {float(r['high']):+.4f}] {unit}  {r['cases']} cases at {r['beginnings']} beginnings, {r['weeks']} weeks")
 
 
 # ------------------------------------------------------------------ data with no reaction
 def rotated(R, S, B, seed):
     """Every recording with a bout gets the bouts of another one of the same season and length, a number of places further in the order of the names"""
     rng, out = random.Random(seed), {}
-    group = lambda n: (S[n], R[n] < SHORT)
+    group = lambda n: (S[n], R[n] < 400)
     for g in sorted({group(n) for n in B}):
         names = sorted(n for n in B if group(n) == g)
         if len(names) > 1:
@@ -293,55 +304,64 @@ def rotated(R, S, B, seed):
 
 
 def nulls(R, S, B, L, T, seeds):
-    """Scores of rotations. A rotation without a case of a rule gives no score for it."""
+    """Scores of rotations, one for each seed in turn. None where a rotation has no case of a score."""
     out = {k: [] for k in KEYS}
     for seed in seeds:
         rows = measure(R, S, rotated(R, S, B, seed), L, T)
         for k in out:
-            if point(rows, k) is not None:
-                out[k].append(point(rows, k))
+            out[k].append(point(rows, k))
     return out
 
 
-def trials(R, S, B, L, T, seeds, ref, plant=None, share=0.0):
-    """Scores and verdicts of rotations, read against the null scores ref of other rotations"""
+def trials(R, S, B, L, T, seeds, ref, plant=None, share=0):
+    """Scores of rotations and the verdict of A, read against the null scores ref of other rotations"""
     out = []
     for seed in seeds:
         rows = measure(R, S, rotated(R, S, B, seed), L, T, plant=plant if plant != "AB" else "A", share=share, rng=random.Random(10000 + seed))
-        a = point(rows, "A"), verdict("A", rows, ref["A"])
+        a, s, v = point(rows, "A"), point(rows, "S"), verdict(rows, ref["A"])
         if plant == "AB":
             rows = measure(R, S, rotated(R, S, B, seed), L, T, plant="B", share=share, rng=random.Random(10000 + seed))
-        out.append(dict(A=a[0], vA=a[1], B=point(rows, "B"), vB=verdict("B", rows, ref["B"])))
+        out.append(dict(A=a, S=s, v=v, B=point(rows, "B")))
         print(f"\r  trial {len(out)} of {len(seeds)}     ", end="", file=sys.stderr)
     print("\r" + " " * 40 + "\r", end="", file=sys.stderr)
     return out
 
 
-def tally(t, rule):
+def tally(t):
     """Every pair of direction and size, counted"""
-    v = [x["v" + rule] for x in t]
+    v = [x["v"] for x in t]
     f = lambda d, s: sum(1 for x in v if x[0] == d and bool(x[1]) == s)
     return (f"above {f(1, False)}, above and small {f(1, True)}, below {f(-1, False)}, below and small {f(-1, True)}, "
             f"small {f(0, True)}, open {f(0, False)}, no verdict {sum(1 for x in v if x[0] is None)}")
 
 
 def check(R, S, B, L, T, ref):
-    """The null check: the rotations of seeds 0 to 499, read against those of seeds 500 to 999. May a rule be read?"""
-    t = trials(R, S, B, L, T, range(NULLS), nulls(R, S, B, L, T, range(NULLS, 2 * NULLS)))
-    print(f"Null check: {NULLS} rotations of the bouts among recordings of the same season and length, read against {NULLS} other rotations")
-    ok = {}
-    for rule in "AB":
-        v = [x["v" + rule][0] for x in t]
-        whole = len(ref[rule]) == NULLS
-        bias = whole and abs(mean(ref[rule])) <= BIAS * LIMIT[rule]
-        ok[rule] = bool(bias) and max(v.count(1), v.count(-1)) <= FALSE
-        if whole:
-            print(f"  {rule}. null scores: mean {mean(ref[rule]):+.4f}, 95% of them from {middle(ref[rule])[0]:+.4f} to {middle(ref[rule])[1]:+.4f}. "
-                  f"Bias limit {BIAS * LIMIT[rule]:.4f}: {'holds' if bias else 'FAILS'}")
-        else:
-            print(f"  {rule}. only {len(ref[rule])} of {NULLS} rotations have a score: FAILS")
-        print(f"     verdicts: {tally(t, rule)}. Limit {FALSE} for a direction: {'holds' if max(v.count(1), v.count(-1)) <= FALSE else 'FAILS'}")
-    return ok
+    """The null check of rule A: the rotations of seeds 0 to 499, read against those of seeds 500 to 999. May A be read? With the lines to print."""
+    other = nulls(R, S, B, L, T, range(NULLS, 2 * NULLS))
+    t = trials(R, S, B, L, T, range(NULLS), other)
+    lines = [f"Null check: {NULLS} rotations of the bouts among recordings of the same season and length, read against {NULLS} other rotations"]
+    v = [x["v"][0] for x in t]
+    missing = ref["A"].count(None) + other["A"].count(None)
+    bias = not missing and abs(mean(ref["A"])) <= BIAS * LIMIT
+    read, false = NULLS - v.count(None), max(v.count(1), v.count(-1))
+    if missing:
+        lines.append(f"  {missing} of {2 * NULLS} rotations have no score: FAILS")
+    else:
+        lines.append(f"  null scores of A: mean {float(mean(ref['A'])):+.4f}, 95% of them from {float(middle(ref['A'])[0]):+.4f} to {float(middle(ref['A'])[1]):+.4f}. "
+                     f"Bias limit {float(BIAS * LIMIT):.4f}: {'holds' if bias else 'FAILS'}")
+    lines.append(f"  verdicts: {tally(t)}")
+    lines.append(f"  large enough for a verdict: {read}, at least {READ}: {'holds' if read >= READ else 'FAILS'}. "
+                 f"A direction at most {FALSE} times: {'holds' if false <= FALSE else 'FAILS'}")
+    return bool(bias) and read >= READ and false <= FALSE, lines
+
+
+def decide(R, S, B, L, T):
+    """Rule A, whole: its rows, the null scores, the null check with its lines, the verdict, and the verdict that counts"""
+    rows = measure(R, S, B, L, T)
+    ref = nulls(R, S, B, L, T, range(NULLS))
+    ok, lines = check(R, S, B, L, T, ref)
+    v = verdict(rows, ref["A"])
+    return rows, ref, ok, lines, v, (v if ok else (None, "the null check fails"))
 
 
 def plant(folder, seasons):
@@ -349,68 +369,68 @@ def plant(folder, seasons):
     T = prepare(R, L)
     ref = nulls(R, S, B, L, T, range(NULLS, 2 * NULLS))
     print(f"{'+'.join(seasons)}: an effect put into data with no reaction, 100 rotations each, read against {NULLS} other rotations")
-    for share in (0.05, 0.1, 0.2, 0.25, 0.3, 0.5):
+    for share in (Q(5, 100), Q(10, 100), Q(20, 100), Q(25, 100), Q(30, 100), Q(50, 100)):
         t = trials(R, S, B, L, T, range(100), ref, "AB", share)
-        print(f"  in {share:.0%}: A {mean([x['A'] for x in t]):+.4f}, verdicts: {tally(t, 'A')}")
-        print(f"          B {mean([x['B'] for x in t]):+.4f}, verdicts: {tally(t, 'B')}")
-    print(f"{DROP:.0%} of the clicks removed in steps with a slow click, the same 100 rotations with and without")
-    t, d = trials(R, S, B, L, T, range(100), ref), trials(R, S, B, L, T, range(100), ref, "drop", DROP)
-    for rule in "AB":
-        print(f"  {rule}: {mean([x[rule] for x in t]):+.4f} without, {mean([x[rule] for x in d]):+.4f} with, mean difference {mean([y[rule] - x[rule] for x, y in zip(t, d)]):+.4f}")
-        print(f"     verdicts without: {tally(t, rule)}")
-        print(f"     verdicts with:    {tally(d, rule)}")
+        print(f"  in {float(share):.0%}: A {float(mean([x['A'] for x in t])):+.4f}, with its sign {float(mean([x['S'] for x in t])):+.4f}, verdicts: {tally(t)}")
+        print(f"          B {float(mean([x['B'] for x in t])):+.4f}")
+    t = trials(R, S, B, L, T, range(100), ref)
+    for how, name in (("drop", f"{float(DROP):.0%} of the clicks removed in steps with a slow click"), ("one", "one click removed in every step with a slow click")):
+        d = trials(R, S, B, L, T, range(100), ref, how, DROP)
+        print(f"{name}, the same 100 rotations with and without")
+        for rule in "AB":
+            print(f"  {rule}: {float(mean([x[rule] for x in t])):+.4f} without, {float(mean([x[rule] for x in d])):+.4f} with, mean difference {float(mean([y[rule] - x[rule] for x, y in zip(t, d)])):+.4f}, "
+                  f"largest {float(max(abs(y[rule] - x[rule]) for x, y in zip(t, d))):.4f}")
+        print(f"     verdicts of A without: {tally(t)}")
+        print(f"     verdicts of A with:    {tally(d)}. Changed in {sum(x['v'] != y['v'] for x, y in zip(t, d))} trials")
 
 
 # ------------------------------------------------------------------ the score
 def score(folder, seasons):
     R, S, B, L = read(folder, seasons)
     T = prepare(R, L)
-    rows = measure(R, S, B, L, T)
-    ref = nulls(R, S, B, L, T, range(NULLS))
+    rows, ref, ok, lines, v, final = decide(R, S, B, L, T)
     every = list(beginnings(R, B, every=True))
     print(f"{'+'.join(seasons)}: {len(every)} beginnings of T-2038, {sum(w is not None and w.startswith('too') for _, _, w in every)} too early or too late in the recording, "
           f"{sum(w is not None and w.startswith('a slow') for _, _, w in every)} with a slow click of another bout in the three minutes before")
     print(f"  {len(rows)} beginnings in {len({r['week'] for r in rows})} weeks, {sum(r['A'][1] for r in rows)} listeners at them, "
           f"{sum(r['B'][1] for r in rows)} pairs at {sum(r['B'][1] > 0 for r in rows)}, {sum(r['live'] for r in rows)} live pairs at {sum(r['live'] > 0 for r in rows)}")
-    ok = check(R, S, B, L, T, ref)
-    for rule, name, unit in (("A", "A. change after the onset minus change before it", "of the minute"), ("B", "B, without a vote. Both at once, after minus before", "steps of 12")):
-        r = interval(rows, rule)
-        show(name, r, unit)
-        if r:
-            print(f"     one week left out: from {r['least']:+.4f} to {r['most']:+.4f}. Largest week {r['largest']:.0%} of the cases, {r['weight']:.1f} weeks by weight")
-        v = verdict(rule, rows, ref[rule])
-        if rule not in VOTE:
-            print(f"    -> no vote, as the plan says. Its null check here {'holds' if ok[rule] else 'fails'}, and with a vote it would read: {words(rule, v)}")
-        else:
-            print("    ->", words(rule, v) if ok[rule] else f"NO VERDICT, the null check fails. Without it: {words(rule, v)}")
-        if rule == "A":
-            s = interval(rows, "S")
-            show("   change with its sign, after minus before", s, "of the minute")
-            if s:
-                print(f"     {'inside' if -CANCEL < s['low'] and s['high'] < CANCEL else 'NOT inside'} {CANCEL}: "
-                      f"{'the changes cancel' if -CANCEL < s['low'] and s['high'] < CANCEL else 'the changes do not cancel'}")
+    print("\n".join(lines))
+    r = interval(rows, "A")
+    show("A. change across the onset minus change a minute earlier", r, "of the minute")
+    if r:
+        print(f"     one week left out: from {float(r['least']):+.4f} to {float(r['most']):+.4f}. Largest week {r['largest']:.0%} of the cases, {r['weight']:.1f} weeks by weight")
+    print("    ->", words(final) if ok else f"NO VERDICT, the null check fails. Without it: {words(v)}")
     print("Weeks: first day, cases and score for A, for B")
     for w in sorted({r["week"] for r in rows}):
         a, b = ((sum(r[k][0] for r in rows if r["week"] == w), sum(r[k][1] for r in rows if r["week"] == w)) for k in "AB")
-        print(f"  {first_day(w)}  " + "  ".join(f"{v[1]:3d} {v[0] / v[1] / K:+.3f}" if v[1] else "  0       " for v in (a, b)))
+        print(f"  {first_day(w)}  " + "  ".join(f"{x[1]:3d} {x[0] / x[1] / K:+.3f}" if x[1] else "  0       " for x in (a, b)))
     print("Without a vote")
-    for key, name in (("P", "B one minute earlier: before minus the minute earlier"), ("H", "handovers, after minus before"), ("F", "A, listeners with 30 clicks outside the minute after")):
-        show(name, interval(rows, key))
-        if key != "F":
-            print(f"     null scores: mean {mean(ref[key]):+.4f}, 95% of them from {middle(ref[key])[0]:+.4f} to {middle(ref[key])[1]:+.4f}")
+    for key, name in (("U", "the rises in A"), ("D", "the falls in A"), ("S", "change with its sign, after minus before"),
+                      ("F", f"A, {ENOUGH} clicks or more outside the minute after"), ("G", f"A, {ENOUGH} clicks or more before the onset step"),
+                      ("B", "B. both at once, after minus before"), ("P", "B one minute earlier: before minus the minute earlier"), ("H", "handovers, after minus before")):
+        r = interval(rows, key)
+        show(name, r)
+        if None not in ref[key]:
+            print(f"     null scores: mean {float(mean(ref[key])):+.4f}, 95% of them from {float(middle(ref[key])[0]):+.4f} to {float(middle(ref[key])[1]):+.4f}")
+        if key == "S" and r:
+            print("     " + ("the mean did not move by 0.04" if -CANCEL < r["low"] and r["high"] < CANCEL else "the mean moved" if r["low"] > 0 or r["high"] < 0 else "whether the mean moved by 0.04 is not known"))
     for y in seasons if len(seasons) > 1 else []:
         show(f"{y} alone: A", interval([r for r in rows if r["season"] == y], "A"))
         show(f"{y} alone: B", interval([r for r in rows if r["season"] == y], "B"))
     show("pairs 60 degrees apart or more: B", interval(measure(R, S, B, L, apart=60), "B"))
     for key, name in (("clear", "clear bouts only"), ("alone", "no other bout in the minute after either")):
         show(f"{name}: A", interval([r for r in rows if r[key]], "A"))
-        show(f"{name}: B", interval([r for r in rows if r[key]], "B"))
+    show(f"beginnings from step {2 * K + 1}: A", interval(measure(R, S, B, L, T, first=2 * K + 1), "A"))
+    show("and two minutes without a slow click, not three: A", interval(measure(R, S, B, L, T, first=2 * K + 1, clean=2 * K + 1), "A"))
     print("For a recount, in full")
     for key in KEYS:
         r = interval(rows, key)
-        print(f"  {key} {r['cases']} cases, score {r['score']!r}, interval {r['low']!r} {r['high']!r}, one week left out {r['least']!r} {r['most']!r}" if r else f"  {key} no cases")
-    for rule in "AB":
-        print(f"  {rule} null scores: {len(ref[rule])}, mean {mean(ref[rule])!r}, 13th {middle(ref[rule])[0]!r}, 488th {middle(ref[rule])[1]!r}, seeds 0 to 4 " + " ".join(f"{v:+.6f}" for v in ref[rule][:5]))
+        print(f"  {key} {r['cases']} cases at {r['beginnings']} beginnings in {r['weeks']} weeks, score {float(r['score'])!r}, interval {float(r['low'])!r} {float(r['high'])!r}, "
+              f"one week left out {float(r['least'])!r} {float(r['most'])!r}" if r else f"  {key} no cases")
+    for rule in KEYS:
+        have = [x for x in ref[rule] if x is not None]
+        print(f"  {rule} null scores: {len(have)}" + (f", mean {float(mean(have))!r}, 13th {float(middle(have)[0])!r}, 488th {float(middle(have)[1])!r}" if len(have) == NULLS else ""))
+        print("    " + " ".join(f"seed {k}: {'none' if x is None else repr(float(x))}" for k, x in enumerate(ref[rule][:5])))
 
 
 def count(folder, seasons):

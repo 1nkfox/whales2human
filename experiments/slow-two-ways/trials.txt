@@ -97,3 +97,11 @@ Null check: 500 rotations of the bouts among recordings of the same season and l
 
 6. Made-up tables, first run of toy.py for version 3, before it printed the null scores. Same numbers as in
    development.txt. The world "fading" fails the limit for the mean of A, -0.0082 against 0.0075.
+
+7. Version 3 as committed (56a6bc070), left after a third review. Its whole output is development-v3.txt.
+   A beginning could lie at steps 25 to 36, where part of the three minutes that rule 4 asks to be free of slow clicks
+   was never recorded. 2023: 167 beginnings, 410 cases, A -0.0053 (-0.0332 to +0.0144), "open"; the change with its sign
+   -0.0195 (-0.0373 to +0.0076), read then as "the changes cancel". The review counted 99 of the 410 cases at such steps,
+   with A -0.034 against +0.004 for the other 311. The final rule keeps those 311.
+   The review also built tables with no reaction on which version 3 said "more change" and read it as support for the
+   idea. They are the world "history" of toy.py. The final plan reads "more change" as a lead and nothing more.

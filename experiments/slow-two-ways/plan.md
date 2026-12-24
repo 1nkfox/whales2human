@@ -1,13 +1,14 @@
-# Plan: does the average hide a reaction to the first slow click?
+# Plan: does the average hide a change at the first slow click?
 
-**Version 3**, written on 2026-12-24 after a second review and before anything after a bout beginning of 2022 or 2024 to 2025 was read by us. Owner @lari4, with Claude Code (Fable 5.2). Program: [`ways.py`](ways.py). Output on 2023 and on made-up tables: [development.txt](development.txt).
+**Version 4**, written on 2026-12-24 after a third review and before anything after a bout beginning of 2022 or 2024 to 2025 was read by us. Owner @lari4, with Claude Code (Fable 5.2). Program: [`ways.py`](ways.py). Output on 2023 and on made-up tables: [development.txt](development.txt).
 
-Two earlier versions were never scored on the test seasons, and both were biased.
+Three earlier versions were never scored on the test seasons. Each was reviewed and found wanting.
 
-- Version 1 is commit `506b1caac` of this branch, with [its output](development-v1.txt). It compared a case with other moments of the same recording.
-- Version 2 is commit `4657723e2`, with [its output](development-v2.txt). It compared a case with moments of other recordings. A second review built tables with no reaction on which it called both predicted directions and passed its own null check. We repeated that ([trials.txt](trials.txt), reading 4).
+- Version 1 is commit `506b1caac` of this branch, with [its output](development-v1.txt). It compared a case with other moments of the same recording, and was biased.
+- Version 2 is commit `4657723e2`, with [its output](development-v2.txt). It compared a case with moments of other recordings. A review built tables with no reaction on which it called both predicted directions and passed its own null check.
+- Version 3 is commit `56a6bc070`, with [its output](development-v3.txt). It compares a listener with itself one minute earlier, as this version does. A review showed that its verdict claimed more than the score can carry, that a rule leaned on time before the recording began, and two faults at exact limits.
 
-Version 3 compares a listener with nothing but itself, one minute earlier. [What changed](#what-changed-since-version-2) and the answers to [the second review](#answers-to-the-second-review) and [the first](#answers-to-the-review-of-version-1) are below.
+**What this version claims is less.** Rule A can say that listeners did not change more across the first slow click than a minute earlier, down to a stated size. That would answer the caveat of T-2038 at that size. If rule A says they did change more, that is a lead: these tables cannot tell a reaction from a moment that is special for everyone. [What changed](#what-changed-since-version-3) and the answers to [the third review](#answers-to-the-third-review) are below.
 
 ## Why
 
@@ -19,7 +20,7 @@ An average of zero is what three different worlds give:
 2. Some listeners click less and others more, and the two cancel.
 3. Every listener clicks as much as before, but two listeners click at the same time less often than before.
 
-This plan tests world 2 on the same tables, with rule A. World 3 gets a number without a vote, rule B, because these tables cannot test it ([why](#rule-b-without-a-vote)). The idea of looking at two listeners at once comes from a research note written for @lari4 on 24 December 2026.
+World 2 needs listeners that change more across the onset than they usually do. Rule A measures that. If it finds no such change, world 2 fails at the size the test can see. If it finds one, world 2 is one of several explanations. World 3 gets a number without a vote, rule B, because these tables cannot test it ([why](#rule-b-without-a-vote)). The idea of looking at two listeners at once comes from a research note written for @lari4 on 24 December 2026.
 
 **Closest results.** T-2038 itself. [#2105](https://github.com/DenisSergeevitch/whales2human/pull/2105) by @karasunokami asks whether clicks from a second direction continue in the next 15 s, against earlier windows with the same recent activity. [#2570](https://github.com/DenisSergeevitch/whales2human/pull/2570) asks about the drift of direction. On tagged pairs elsewhere, [T-1755](../../theories/failed/one-sonar.md) and [T-1255](../../theories/failed/neighbour-clicks.md) saw no turn-taking in hunting clicks. None of them scores the size of a listener's change whatever its sign. We share every recording with T-2038. They are not in the [encounter register](../../tools/encounter-register.md), which holds the Dominica dates only.
 
@@ -34,8 +35,8 @@ This plan tests world 2 on the same tables, with rule A. World 3 gets a number w
 | Behaviour | Steps of 5 s with two clicks or more |
 | Horizon | The minute after the onset step against the minute before it, and that against the minute earlier still |
 | Unit | A listener at a beginning. Uncertainty from whole weeks and from rotations of the bouts among recordings |
-| Expected direction | The idea: A above 0. We expect "no hidden change" or "open" |
-| Strongest other explanation | A bout begins at a moment that is special for everyone: depth, prey, noise. Nothing here takes that out |
+| Expected direction | World 2 needs A above 0. We expect "no hidden change" or "open" |
+| Strongest other explanation | A bout begins at a moment that is special for everyone: depth, prey, noise, the end of an earlier bout. Nothing here takes that out |
 | Split | 2023 to make the plan. 2022 and April 2024 to April 2025 together for the test, once |
 
 ## Data
@@ -68,11 +69,11 @@ No date is in two seasons. The same whales may return in another year, and nobod
 
 **Seen before.**
 
-- 2023: everything, with versions 1 and 2, with [the readings we left](trials.txt) and with the rules below.
+- 2023: everything, with versions 1 to 3, with [the readings we left](trials.txt) and with the rules below.
 - 2022 and 2024: the published results of T-2038 and the pages of #2105 and #2570, which report averages after a beginning.
 - 2022 and 2024, by version 1 on 24 December: 507 beginnings, 1,035 listeners at them, 144 pairs at 98 beginnings ([output](development-v1.txt)). This count used the bearings and the minute before each beginning. Where a recording has two beginnings, the minute before the second lies after the first. A script that came with the note counted the same way.
-- 2022 and 2024, for versions 2 and 3: the lengths and names of the recordings, to set the two length classes and the dates above. The `count` of the program decodes no click of a listener, but it reads when bouts end. We have not run it on 2022 or 2024, so the number of cases there is not known to us.
-- Both reviewers state that they opened no listener table of 2022 or 2024.
+- 2022 and 2024, for versions 2 to 4: the lengths and names of the recordings, to set the two length classes and the dates above. The `count` of the program decodes no click of a listener, but it reads when bouts end. We have not run it on 2022 or 2024, so the number of cases there is not known to us.
+- All three reviews state that they opened no listener table of 2022 or 2024.
 - By our statement, no value after a bout beginning of 2022 or 2024 was read with any rule of this page. The commits cannot prove this.
 
 ## Definitions
@@ -80,7 +81,7 @@ No date is in two seasons. The same whales may return in another year, and nobod
 Copied from [`slow.py`](../slow-listeners/slow.py) unless marked *new*.
 
 - **Tables.** `seconds` is the whole length of a recording. `begin` and `end` of a bout are seconds from its start, with two decimals. `clicks_in_5s` holds one character for each step, the first for step 0. A character is a number in base 36: `0` to `9`, then the letters `A` to `Z` for 10 to 35, and 35 stands for 35 or more.
-- **Step:** 5 s. Step `k` covers seconds `5k` to `5k + 5` of the recording. A range of steps "from `x` to `y`" holds both ends. Steps before step 0 do not exist and hold nothing.
+- **Step:** 5 s. Step `k` covers seconds `5k` to `5k + 5` of the recording. A range of steps "from `x` to `y`" holds both ends.
 - **Times** are compared in whole hundredths of a second, the value times 100, rounded (*new*). The tables give two decimals, and one for a bearing, so nothing is rounded away.
 - **Active:** a step with two clicks or more.
 - **Listener:** a row of `SEASON-listeners.csv` with `who = listener`. `slow.py` gives this label to a direction that has, in the whole recording, 30 clicks or more within 6 degrees and 20 or more gaps of 0.25 to 1.6 s between them, after it removed every click within 15 degrees of a bout of the recording. Two rows with the same bearing are two listeners.
@@ -89,24 +90,25 @@ Copied from [`slow.py`](../slow-listeners/slow.py) unless marked *new*.
 - **Beginning.** The bouts of a recording are put in the order of `begin`, then `end`. A bout is a beginning if all four hold:
   1. its `begin` is more than 90.00 s after the `begin` of the bout before it in that order, or it is the first. The bout before counts whether it qualifies or not;
   2. `begin` is at least 60.00 s and at most `seconds - 60.00`;
-  3. `i` is at least 25 and `(i + 13) * 5` is at most `seconds` (*new*): two whole minutes before and one after lie inside the recording;
-  4. no other bout of the recording fills a step from `i - 37` to `i - 1` (*new*): no slow click in the two minutes that are scored before the onset, nor in the minute before those.
+  3. `i` is at least 37 and `(i + 13) * 5` is at most `seconds` (*new*): three whole minutes before the onset and one after lie inside the recording;
+  4. no other bout of the recording fills a step from `i - 37` to `i - 1` (*new*): no slow click in the two minutes that are scored before the onset, nor in the minute before those. Rule 3 makes sure that all of these steps were recorded.
 
-  T-2038 used 1 and 2. In 2023 they give 229 beginnings; 42 fail rule 3 and 20 more fail rule 4, which leaves 167.
+  T-2038 used 1 and 2. In 2023 they give 229 beginnings; 90 fail rule 3 and 16 more fail rule 4, which leaves 123.
 - **Three minutes of a beginning** (*new*). **Earlier:** steps `i - 25` to `i - 14`. **Before:** steps `i - 12` to `i - 1`. **After:** steps `i + 1` to `i + 12`. Steps `i - 13` and `i` are left out, so that after lies 13 steps from before, and before 13 steps from earlier.
-- **Length** (*new*): a recording is short if `seconds` is below 400, else long. The recordings last 292 or 293 s, 532 or 533 s, and one of 2024 lasts 324 s. Only a long recording can hold a beginning after its step 45.
+- **Length** (*new*): a recording is short if `seconds` is below 400, else long. The recordings last 292 or 293 s, 532 or 533 s, and one of 2024 lasts 324 s. A recording of 292 or 293 s can hold a beginning at steps 37 to 45 only.
 - **Week:** minutes from 1970-01-01 00:00 UTC to the start in the recording's name, `YYYYMMDDTHHMM` without the seconds, divided by 10,080, rounded down. A week begins on a Thursday.
+- **Numbers** (*new*). Every score is a sum of whole numbers divided by a whole number. The program keeps them as exact fractions and compares them so. A value equal to its limit is not beyond it, here and in every rule of this page.
 
 ## A listener is compared with itself only
 
 Versions 1 and 2 asked what a listener would have done at a moment without a slow click, and took that moment from elsewhere. Both ways failed.
 
 - **The same recording** (version 1). A recording lasts 5 or 9 minutes. A moment without slow clicks lies close to the scored minutes or inside them, and a listener has a handful of them. On rotated 2023, where nothing can react, version 1 gives +0.007 for A and -0.12 for B ([`v1_null.py`](v1_null.py)).
-- **Other recordings** (version 2). If long bouts go with one kind of listener, the moments without slow clicks come from the other kind. The review's made-up tables have no reaction, and version 2 gives A +0.14 and B -0.92 on them. Rotating the bouts does not show it, because a rotation carries the same fault.
+- **Other recordings** (version 2). If long bouts go with one kind of listener, the moments without slow clicks come from the other kind. A review's made-up tables have no reaction, and version 2 gives A +0.14 and B -0.92 on them. Rotating the bouts does not show it, because a rotation carries the same fault.
 
-Version 3 uses no moment from elsewhere. The change across the onset is compared with the change of the same listener across a point one minute earlier, in the same recording, with no slow click of another bout in the three minutes before the onset. Nothing is matched and nothing is estimated from other cases, so one case cannot decide whether another is counted.
+Since version 3 no moment from elsewhere is used. The change across the onset is compared with the change of the same listener across a point one minute earlier, in the same recording. Nothing is matched and nothing is estimated from other cases, so one case cannot decide whether another is counted.
 
-**The price.** 62 of 229 beginnings of 2023 are lost. A score is noisier than in version 2. And the minute earlier is not a clean copy of "no slow click": the whale that will make the bout may already behave differently.
+**The price.** 106 of the 229 beginnings of 2023 are lost. A score is noisier than in version 2. And the minute earlier is not a clean copy of "no slow click": the whale that will make the bout may already behave differently.
 
 ## Rule A: do listeners change more, either way, than a minute earlier?
 
@@ -120,7 +122,10 @@ the size of its change across the onset, minus the size of its change across the
 
 **Score A:** the values summed over all cases, divided by the number of cases and by 12. A share of the minute.
 
-**The change with its sign:** `b - a`, summed over the same cases and divided the same way. This is the quantity of T-2038 on our cases. The changes **cancel** if its [week interval](#score-and-its-ranges) lies strictly between -0.04 and +0.04, the margin of T-2038. Rule A above 0 with changes that do not cancel is not world 2: listeners then move one way, and the average was not zero on these cases.
+Three more scores are printed beside it and decide nothing. Each is summed and divided as A is.
+
+- **The rises:** `max(b - a, 0) - max(a - e, 0)`. **The falls:** `max(a - b, 0) - max(e - a, 0)`. A is their sum. World 2 would show in both. One of them alone is listeners moving one way.
+- **The change with its sign:** `b - a`. T-2038 scored the like, with the onset rounded to the nearest step and no step left out, so the two numbers differ a little on the same cases. Its [week interval](#score-and-its-ranges) is read as T-2038 read its own: strictly inside -0.04 to +0.04, "the mean did not move by 0.04"; if not that, wholly above or below 0, "the mean moved"; otherwise "not known".
 
 ## Rule B, without a vote
 
@@ -128,12 +133,12 @@ A **pair** is two listeners of the recording, each pair once and in no order, wh
 
 For twelve steps, let `n` be the steps in which both are active and `p`, `q` the active steps of each. *Together* is `n - p * q / 12`: steps with both active beyond what their own activity gives. A pair's value is together after minus together before. **Score B:** the values summed over all pairs at all beginnings, divided by their number. In steps of twelve.
 
-**B has no vote.** It is printed with its null scores and gives no verdict. Reasons, from 2023:
+**B has no vote** and gets no verdict of any kind. It is printed with its week interval and its null scores. Reasons, from 2023:
 
-- Its null scores are not centred: their mean is -0.015 on rotated 2023, where no reaction can be. The limit we had set was 0.0150. The first run of version 3 failed it with -0.0151; the other 500 rotations give -0.0114; the final beginnings give -0.0147. A rule that passes or fails by the fourth decimal is not one to give a vote.
-- It cannot fail the idea. "Small" was called in none of 500 rotations with no reaction, because the null scores alone are wider than the size limit.
-- It is weak. When half of the pairs that can move apart do so, B sees it in 57 of 100 trials.
-- Its sign does not say that two listeners click at once less often. Together falls when `p * q` rises with `n` unchanged. The review showed this on version 2, and it holds here.
+- Its null scores are not centred: their mean is -0.017 on rotated 2023, where no reaction can be, and it was -0.015 with the beginnings of version 3.
+- It could not fail the idea. Read as A is, with a size limit of 0.060, version 3 called "small" in none of 500 rotations with no reaction, because the null scores alone are wider than that.
+- It is weak. In version 3, when half of the pairs that could move apart did so, the score left its null scores and its week interval left zero in 57 of 100 trials.
+- Its sign does not say that two listeners click at once less often. Together falls when `p * q` rises with `n` unchanged. The second review showed this.
 
 So world 3 stays untested on these tables. Version 2 gave B a vote; the owner had agreed to keep it as a weak second rule before the second review.
 
@@ -151,123 +156,127 @@ So world 3 stays untested on these tables. Version 2 gave B a vote; the owner ha
 
 Rule A is read twice, for direction and for size.
 
-**Direction.** *Above* if all three hold: the week interval lies above 0, every score with one week left out lies above 0, and the score lies above the 488th of the 500 sorted null scores. *Below* is the mirror: interval below 0, every such score below 0, and the score below the 13th null score. A value equal to its limit is neither above nor below, here and in every rule of this page.
+**Direction.** *Above* if all three hold: the week interval lies above 0, every score with one week left out lies above 0, and the score lies above the 488th of the 500 sorted null scores. *Below* is the mirror: interval below 0, every such score below 0, and the score below the 13th null score.
 
-**Size.** *Small* if all hold: the week interval, every score with one week left out, and the score minus the 13th and minus the 488th null score all lie strictly between -0.030 and +0.030, and the mean null score lies within 0.0075 of zero. **The limit 0.030** is 0.36 active steps of twelve. It was written into the program before version 3 first ran. On 2023 a tenth of the listeners going silent or fully active after the onset gives +0.032 ([below](#what-the-test-can-see)). A share of listeners cannot be read from a score.
+**Size.** *Small* if all hold: the week interval, every score with one week left out, and the score minus the 13th and minus the 488th null score all lie strictly between -0.030 and +0.030, and the mean null score lies within 0.0075 of zero. **The limit 0.030** is 0.36 active steps of twelve. It was written into the program before version 3 first ran. On 2023 a tenth of the listeners going silent or fully active after the onset gives +0.029 ([below](#what-the-test-can-see)). A share of listeners cannot be read from a score.
 
-| Direction | Small | Rule A says | For the idea of world 2 |
+| Direction | Small | Rule A says | What follows |
 | --- | --- | --- | --- |
-| above | no | **more change than in the minute before** | holds if the changes cancel. If they do not, listeners moved one way: not world 2, and against the average of T-2038 on these cases |
-| above | yes | more change than in the minute before, and small: below 0.030 | the same, and small |
-| below | either | **less change than in the minute before** | not the idea. Another finding: listeners steadier after a slow click |
-| none | yes | **no hidden change of 0.030 or more** | fails at that size, in both directions. A hidden change below 0.030 stays possible, and its sign is not known |
-| none | no | open | untested |
+| none | yes | **no hidden change of 0.030 or more** | World 2 fails at that size, whichever way the changes would go. A hidden change below 0.030 stays possible. This is the outcome that answers the caveat of T-2038 |
+| above | no | **more change across the onset than a minute earlier** | A lead, not a finding about reactions. World 2 gives this. So does a moment that is special for everyone, and so do listeners that all move one way. The rises, the falls and the change with its sign are shown beside it and decide nothing |
+| above | yes | more change across the onset than a minute earlier, and small: within 0.030 | the same, and small |
+| below | either | **less change across the onset than a minute earlier** | Not world 2. Listeners steadier after a slow click, or less well heard |
+| none | no | open | Nothing is learned |
 
-**No verdict** with fewer than 300 cases or fewer than 12 weeks that hold a case, with fewer than 500 rotations that give a score, or if the [null check](#the-null-check) of the test seasons fails a limit. The program then prints "NO VERDICT" and what the rule would have read.
+**No verdict** with fewer than 200 cases or fewer than 12 weeks that hold a case, with a rotation that gives no score, or if the [null check](#the-null-check) of the same tables fails a limit. The program then prints "NO VERDICT" and what the rule would have read.
 
-**We expect** "no hidden change of 0.030 or more" or "open". On rotated 2023 "open" came in two of three trials with no reaction; the test seasons should hold about twice the cases.
-
-One direction is predicted. With no reaction it should be called in 2.5% of seasons.
+**We expect** "no hidden change of 0.030 or more" or "open". On rotated 2023 "open" came in four of five trials with no reaction; the test seasons should hold about twice the cases.
 
 ## The null check
 
-It repeats the whole of the above on tables where no listener can have reacted to the bouts it is scored with: the rotations. `ways.py score` runs it first: the rotations of seeds 0 to 499 are scored, and each gets its verdict against the null scores of seeds 500 to 999.
+It repeats the whole of the above on tables where no listener can have reacted to the bouts it is scored with: the rotations. `ways.py score` runs it first: the rotations of seeds 0 to 499 are scored, and each gets its verdict against the null scores of seeds 500 to 999. Some seeds of the two sets draw the same shifts. Such a rotation meets its own score among the null scores, and a tie is no direction.
 
-Some seeds of the two sets draw the same shifts. Such a rotation meets its own score among the null scores, and a tie is no direction.
+**Limits.** The first three were written into the program before version 3 first ran, the fourth after the third review.
 
-**Limits, written into the program before version 3 first ran.**
+- **Whole.** All 1,000 rotations give a score.
+- **Bias.** The mean null score of A, over seeds 0 to 499, lies within 0.0075 of zero, a quarter of its size limit.
+- **False verdicts.** Each direction of A is called in at most 25 of the 500 trials, whether "small" is called with it or not.
+- **Readable.** At least 475 of the 500 trials have 200 cases and 12 weeks, so that a count of false verdicts means something.
 
-- **Whole.** All 500 rotations give a score.
-- **Bias.** The mean null score of A lies within 0.0075 of zero, a quarter of its size limit.
-- **False verdicts.** Each direction of A is called in at most 25 of 500 rotations, whether "small" is called with it or not.
-
-If a limit fails on the test seasons, A gets no verdict there.
+If a limit fails on the tables that are scored, A gets no verdict on them.
 
 **On 2023 ([output](development.txt)).**
 
 | | Mean null score | 95% of them | Above | Below | Small | Open | No verdict |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| A | +0.0020 | -0.024 to +0.022 | 7 | 11 | 152 | 330 | 0 |
-| B, no vote | -0.0147 | -0.081 to +0.054 | 6 | 7 | 0 | 421 | 66 |
+| A | -0.0016 | -0.027 to +0.021 | 8 | 8 | 74 | 410 | 0 |
 
-No trial had a direction and "small" at once. All limits of A hold.
+No trial had a direction and "small" at once. All four limits hold.
 
-**A rotation cannot vouch for itself.** The trials are read against null scores of the same kind, so the check shows that the verdict behaves within rotations, not that rotations stand for tables with no reaction. For that, [`toy.py`](toy.py) makes tables anew, 100 seasons for each of five worlds with no reaction, and gives every season the whole program with its own 500 rotations. Limits written before its first run: the mean of A within 0.0075 of zero, and each direction called in at most 7 of 100 seasons.
+**A rotation cannot vouch for itself.** The trials are read against null scores of the same kind, so the check shows that the verdict behaves within rotations, not that rotations stand for tables with no reaction. For that, [`toy.py`](toy.py) makes tables anew, 100 seasons for each world, and gives every season the whole program: both sets of rotations, the null check, and the verdict that counts. Limits for the first five worlds, written before the first run: the mean of A within 0.0075 of zero, and each direction called in at most 7 of 100 seasons.
 
-| World | A, mean (standard error) | Above | Below | Small | Open | Mean null score | Limits |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| independent steps | +0.0003 (0.0005) | 3 | 2 | 95 | 0 | -0.0000 | hold |
-| two listeners active in the same steps | +0.0004 (0.0009) | 3 | 1 | 82 | 14 | +0.0001 | hold |
-| activity in runs, with a state the listeners share | -0.0011 (0.0015) | 1 | 2 | 2 | 95 | -0.0002 | hold |
-| long bouts go with one kind of listener, the world of the second review | +0.0001 (0.0004) | 0 | 1 | 99 | 0 | +0.0001 | hold |
-| activity fades through every recording, from half of the steps to a tenth | **-0.0082** (0.0006) | 0 | 3 | 26 | 71 | -0.0083 | **the mean fails** |
+| World with no reaction | A, mean (standard error) | Mean null score | Seasons where the null check fails | Above | Below | Small | Open | Limits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| independent steps | +0.0012 (0.0006) | -0.0000 | 0 | 4 | 1 | 95 | 0 | hold |
+| two listeners active in the same steps | +0.0005 (0.0010) | +0.0002 | 0 | 3 | 1 | 54 | 42 | hold |
+| activity in runs, with a state the listeners share | +0.0009 (0.0016) | -0.0007 | 8 | 1 | 0 | 0 | 91 | hold |
+| long bouts go with one kind of listener, the world of the second review | +0.0001 (0.0004) | +0.0001 | 0 | 0 | 1 | 99 | 0 | hold |
+| activity fades through every recording, from half of the steps to a tenth | **-0.0078** (0.0007) | -0.0089 | 84 | 0 | 1 | 13 | 2 | **the mean fails** |
+| listeners change at a fixed step, and rule 4 keeps one kind of recording, the world of the third review | **+0.3332** (0.0005) | -0.0005 | 64 | **36** | 0 | 0 | 0 | none set |
 
-**Where A is biased.** When activity fades through a recording, the counts of later minutes vary less, and `|b - a|` is smaller than `|a - e|` with no reaction. A rotation keeps the place of everything in a recording, so the null scores carry the same bias: -0.0083. The null check of the tables themselves then fails its bias limit, in 72 of the 100 fading seasons, and no verdict is given. On 2023 the mean null score is +0.0020. So this fault is one the null check can see, unlike the fault of version 2. A rise through the recording would push A up the same way.
+"Above" to "Open" count the verdicts that count, after the null check.
 
-**What the null check does not cover.** The recordings still hold whatever their own bouts did to their listeners, at moments now unrelated to the bouts they are scored with. A real reaction would widen the null scores a little. And a rotation makes bouts and listeners strangers; a moment that is special for both, with no reaction, is not in it and not in the made-up worlds.
+**Where A is biased.** When activity fades through a recording, the counts of later minutes vary less, and `|b - a|` is smaller than `|a - e|` with no reaction. A rotation keeps the place of everything in a recording, so the null scores carry the same bias, and the null check of the tables themselves fails in 84 of the 100 fading seasons. In the other 16 the bias stays, inside the limit; one of them was called "below". On 2023 the mean null score is -0.0016. A rise through the recording would push A up the same way.
+
+**What "more change" cannot mean.** The last world is one a review built against version 3. Listeners change their ways at a fixed step of the recording. Bouts begin shortly before that step in all recordings, but rule 4 keeps only the recordings of one kind, because an earlier bout is long in the other kind. Nothing reacts to the bout that is scored, and A is far above zero. Before the null check "above" is called in all 100 seasons. The null check stops 64 of them, where the two kinds are unequal in number and the null scores lose their centre. The review made the kinds equal in number, and its season passed every check. This is the strongest other explanation in a pure form: the listeners change when the bout begins, and not because of it. No rule on these tables can tell the two apart. That is why "above" is a lead.
+
+**What the null check does not cover.** The recordings still hold whatever their own bouts did to their listeners, at moments now unrelated to the bouts they are scored with. A real reaction would widen the null scores a little. And a rotation makes bouts and listeners strangers: whatever ties a recording's bouts to its own listeners without being a reaction is gone from it.
 
 ## What 2023 shows ([output](development.txt))
 
 Exploratory. 2023 made the rules.
 
-- 167 beginnings in 26 weeks. 410 cases for A at 155 beginnings in 24 weeks. 381 pairs at 103 beginnings in 14 weeks.
-- **Rule A: -0.005 (-0.033 to +0.014)** of the minute. Null scores -0.024 to +0.022. One week left out: -0.017 to -0.0004. *Open:* the interval reaches below -0.030. One week holds 21% of the cases, and the 24 weeks weigh as 8.8.
-- **The change with its sign: -0.020 (-0.037 to +0.008).** Inside 0.04: the changes cancel, as in T-2038.
-- **B, no vote: +0.001 (-0.079 to +0.070)** steps of twelve. Null scores -0.081 to +0.054.
-- **B one minute earlier**, together before minus together earlier: **-0.071 (-0.119 to +0.006)**, with null scores from -0.064 to +0.085. It lies just below them: pairs were less at once in the minute before the slow click than a minute earlier. This is one of eight checks on the season that made the rules. If the test seasons show it, it speaks for a moment that is special for everyone before any slow click, the strongest other explanation.
-- Handovers +0.018 (-0.012 to +0.051), null scores -0.052 to +0.078. Version 2 had +0.15 here and called it a lead; nothing is left of it.
-- Version 2 gave -0.003 for A and "no hidden change", and -0.04 for B. Version 1 gave +0.002 and -0.14.
+- 123 beginnings in 24 weeks. 311 cases for A at 117 beginnings in 21 weeks. 289 pairs at 80 beginnings in 13 weeks.
+- **Rule A: +0.004 (-0.023 to +0.027)** of the minute. Null scores -0.027 to +0.021. One week left out: -0.010 to +0.009. *Open.* One week holds 24% of the cases, and the 21 weeks weigh as 8.1.
+- The rises -0.009 (-0.025 to +0.009), the falls +0.012 (-0.023 to +0.040). Both inside their null scores.
+- The change with its sign: -0.023 (-0.042 to +0.003). *Not known* whether the mean moved by 0.04. With the beginnings of version 3 it was -0.020 (-0.037 to +0.008), and with those of its first run -0.022 (-0.040 to +0.005). The reading turns on a few thousandths, which is why it decides nothing.
+- B, no vote: -0.014 (-0.097 to +0.099) steps of twelve. Null scores -0.097 to +0.059.
+- B one minute earlier, together before minus together earlier: -0.058 (-0.128 to +0.023), null scores -0.082 to +0.090. Version 3 had it just below its null scores; it is inside now.
+- Handovers +0.014 (-0.029 to +0.078), null scores -0.066 to +0.084.
+- With the wider beginnings of version 3, from step 25: A -0.005 (-0.033 to +0.014) over 410 cases. With those of its first run: -0.007 (-0.036 to +0.014) over 417. Version 2 gave -0.003 and "no hidden change"; version 1 gave +0.002.
 
 ## What the test can see
 
-On 2023 alone: an effect put by hand into rotated tables, which hold no reaction. Rotations of seeds 0 to 99, read against the null scores of seeds 500 to 999, with the full verdict. The plant draws from `random.Random(10000 + seed)`, started anew for each rule.
+On 2023 alone: an effect put by hand into rotated tables, which hold no reaction. Rotations of seeds 0 to 99, read against the null scores of seeds 500 to 999, with the verdict of A but without a null check of their own. The plant draws from `random.Random(10000 + seed)`.
 
-| Share with the effect | A: score | A: more change | A: small | B: score | B: below, if it had a vote |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| none, of 500 | +0.002 | 7 | 152 | -0.015 | 7 |
-| 5%, of 100 | +0.018 | 29 | 6 | -0.031 | 5 |
-| 10% | +0.032 | 60 | 1 | -0.039 | 6 |
-| 20% | +0.061 | 96 | 0 | -0.054 | 14 |
-| 25% | +0.076 | 100 | 0 | -0.063 | 19 |
-| 30% | +0.091 | 100 | 0 | -0.070 | 24 |
-| 50% | +0.150 | 100 | 0 | -0.103 | 57 |
+| Share with the effect | A: score | The change with its sign | A: more change | A: small |
+| ---: | ---: | ---: | ---: | ---: |
+| none, of 500 | -0.002 | -0.001 | 8 | 74 |
+| 5%, of 100 | +0.014 | +0.012 | 19 | 6 |
+| 10% | +0.029 | +0.023 | 48 | 1 |
+| 20% | +0.056 | +0.044 | 96 | 0 |
+| 25% | +0.072 | +0.057 | 100 | 0 |
+| 30% | +0.089 | +0.071 | 100 | 0 |
+| 50% | +0.151 | +0.119 | 100 | 0 |
 
-- **A plant.** For every case in turn, beginnings by recording name and `begin`, listeners in the order of the table, draw `r = random()`. Below half the share: no active step after. From half the share to the share: twelve. The minutes earlier and before stay as recorded.
-- **B plant.** For every pair in turn whose two listeners each have 3 active steps or more before, pairs by the first listener and then the second, draw `random()`. Below the share: the second whale keeps its number of active steps after and moves them to the steps where the first is silent, earliest first; if these are too few, to the earliest steps where the first is active.
-- A plant changes the minute after of its case and nothing else.
+- **The plant.** For every case in turn, beginnings by recording name and `begin`, listeners in the order of the table, draw `r = random()`. Below half the share: no active step after. From half the share to the share: twelve. The minutes earlier and before stay as recorded. Nothing else changes.
+- **It is not world 2.** Listeners are active in about a quarter of the steps, so "twelve" adds more than "none" takes, and the mean moves up with A. The table shows how well A sees a change of this size. It does not show how well anything sees changes that cancel.
 
-These numbers hold for the cases of 2023 and for these made-up effects. A reaction of another shape gives another score. A listener that goes from five active steps to seven instead of five to three changes as much as before, and A is blind to it. So is a reaction that lasts less than a few steps, or one that every listener shows in the minute earlier as well.
+These numbers hold for the cases of 2023 and for this made-up effect. A reaction of another shape gives another score. A listener that goes from five active steps to seven instead of five to three changes as much as before, and A is blind to it. So is a reaction that lasts less than a few steps, or one that every listener shows in the minute earlier as well.
 
-**A sees a tenth of the listeners in six trials of ten, and a fifth nearly always.** With no reaction it says "small" in three trials of ten on a season the size of 2023. The test seasons had about twice the beginnings by the count of version 1.
+**On a season the size of 2023, A sees a tenth of the listeners in half of the trials and a fifth nearly always. With no reaction it says "small" in one trial of seven.** The test seasons had about twice the beginnings by the count of version 1, so "open" is a likely outcome there too.
 
 ## What it cannot show
 
 - **That a listener heard the slow click.** The recorder heard both whales. Their distance from each other is unknown.
 - **Who the listeners are.** A listener is a direction, not a known whale. One whale may be two directions, and two whales one.
-- **That a change is a reaction.** A bout may begin at a moment that is special for everyone: a change of depth, of prey, of noise. Rule A compares with the minute earlier of the same listener, which takes out its level and its usual unrest, and nothing else. This is the strongest other explanation of "more change".
-- **A forecast.** A first click counts as a beginning because four more follow, each within 20 s of the one before, so up to 80 s later, and their gaps and scatter over the whole bout decide whether it is kept. A direction becomes a listener through its clicks in the whole recording, also after the beginning. Nobody could have chosen these cases at the moment of the first slow click. In 2023, 15 of the 410 cases have fewer than 30 clicks outside the minute after; the score without them is printed.
-- **Masking.** A loud slow click hides faint clicks in its second ([the trap of T-2038](../slow-listeners/plan.md#a-trap-we-met)), and after a beginning slow clicks go on every 5 to 8 s. We removed clicks in the steps with a slow click on the same 100 rotations of 2023, with and without. For every beginning anew, every click of every listener in a filled step from `i - 25` to `i + 12` is dropped with chance 0.2; a character of 35 counts as 35 clicks. A moved by -0.002 on average and B by -0.001, and no count of verdicts moved by more than one. This is more than the trap takes.
-- **Steps of 5 s** are all the tables have. Turn-taking click by click, or in steps of 2 or 10 s, cannot be looked at without the click times.
+- **That a change is a reaction.** See [what "more change" cannot mean](#the-null-check).
+- **That changes cancel.** The rises and the falls are printed, and nothing is concluded from them.
+- **A forecast.** A first click counts as a beginning because four more follow, each within 20 s of the one before, so up to 80 s later, and their gaps and scatter over the whole bout decide whether it is kept. A direction becomes a listener through its clicks in the whole recording, also after the beginning: their number, their gaps, and which neighbouring directions were found first. Nobody could have chosen these cases at the moment of the first slow click, and these tables do not allow choosing them again without the later clicks. Two crude checks are printed: A on the cases with 30 clicks or more outside the minute after, 298 of 311 in 2023, and with 30 or more before the onset step, 257. The second picks listeners by what they did before, so its null scores are not centred: -0.015.
+- **Masking.** A loud slow click hides faint clicks in its second ([the trap of T-2038](../slow-listeners/plan.md#a-trap-we-met)), and after a beginning slow clicks go on every 5 to 8 s. We took clicks away in the steps with a slow click on the same 100 rotations of 2023, with and without, in two ways. For every beginning, in every filled step from `i - 25` to `i + 12`, for every listener: each click is dropped with chance 0.2, drawn anew for each beginning, a character of 35 counting as 35 clicks; or one click is dropped, so that a step with exactly two clicks is no longer active. A moved by -0.002 and -0.004 on average, and by up to 0.007 and 0.014 in one trial. The verdict changed in 9 and 18 of 100 trials, mostly between "small" and "open". So masking pushes A down a little here, and a verdict near its limit is not safe from it. How much real masking there is we do not know.
+- **Steps of 5 s** are all the tables have.
 - **World 3.** Rule B has no vote.
 - **Confirmation.** The recordings were used for T-2038 and more. A verdict here is exploratory and moves no check of the progress bar.
 
 ## After the score
 
-Checks without a vote, named now. `ways.py score` prints all but the last two.
+Checks without a vote, named now. `ways.py score` prints all but the last two, each with its week interval, and with its null scores where marked.
 
-- **B** and **B one minute earlier:** together before minus together earlier, for the same pairs. With their null scores.
-- **Handovers.** In a minute, a step counts for the first whale if only it is active, for the second if only it is, and for nobody otherwise. A handover is two steps of that minute with numbers `k` and `k + 1` that count for different whales, in either order. A pair's value is handovers after minus before. Score: summed over all pairs, divided by their number. With its null scores.
-- **Listeners that are listeners without the minute after:** rule A on the cases whose clicks in the whole recording, minus those in the minute after, are 30 or more. A character of 35 counts as 35.
-- **Each season alone**, both rules.
-- **Pairs 60 degrees apart or more**, rule B.
-- **Clear bouts only:** beginnings of bouts with 7 clicks or more and `scatter` below 0.050 as written in the table. All bouts still decide the four rules of a beginning.
-- **No other bout in the minute after either:** beginnings with no filled step of another bout from `i` to `i + 12`. 163 of the 167 beginnings of 2023.
+- **The rises, the falls, the change with its sign** of rule A. With null scores.
+- **A on the cases with 30 clicks or more outside the minute after:** the clicks of the whole recording minus those of steps `i + 1` to `i + 12`. **And with 30 or more before the onset step:** steps 0 to `i - 1`. A character of 35 counts as 35. With null scores.
+- **B** and **B one minute earlier:** together before minus together earlier, for the same pairs. With null scores.
+- **Handovers.** In a minute, a step counts for the first whale if only it is active, for the second if only it is, and for nobody otherwise. A handover is two steps of that minute with numbers `k` and `k + 1` that count for different whales, in either order. A pair's value is handovers after minus before. Score: summed over all pairs, divided by their number. With null scores.
+- **Each season alone,** A and B.
+- **Pairs 60 degrees apart or more,** B.
+- **Clear bouts only,** A: beginnings of bouts with 7 clicks or more and `scatter` below 0.050 as written in the table. All bouts still decide the four rules of a beginning.
+- **No other bout in the minute after either,** A: beginnings with no filled step of another bout from `i` to `i + 12`.
+- **Beginnings from step 25,** A: rule 3 with 25 in place of 37, as in version 3. For onsets before step 37 part of the range of rule 4 was not recorded. **And two minutes without a slow click, not three:** also rule 4 with `i - 25` in place of `i - 37`, the first run of version 3.
 - **What the test seasons could see:** `ways.py plant` on them, with the masking lines.
-- **A recount** by the second program that was written from this page alone, without the sections that hold results. `ways.py score` prints every score, interval end and null score it needs in full. Counts of beginnings, cases and weeks must be equal. Scores, the ends of the week intervals, the lowest and highest score with one week left out, the mean, the 13th and the 488th null score and the null scores of seeds 0 to 4 must agree within 0.000000001. The verdict of A and the three results of its null check must be the same words. If anything differs, no verdict is given until the cause is found. This page decides which program is right. If the page can be read both ways, both readings are reported, and a verdict is given only if they agree. Both counts stay on the result page. For 2023: [done](#the-recount-of-2023).
+- **A recount** by a second program written from this page alone, without the sections that hold results. `ways.py score` prints every score, interval end and null score it needs in full. Counts of beginnings, cases and weeks must be equal. Scores, the ends of the week intervals, the lowest and highest score with one week left out, the mean, the 13th and the 488th null score and the null scores of seeds 0 to 4 must agree within 0.000000001. The verdict of A, the reading of the change with its sign and the four results of the null check must be the same words. If anything differs, no verdict is given until the cause is found. This page decides which program is right. If the page can be read both ways, both readings are reported, and a verdict is given only if they agree. Both counts stay on the result page. For 2023: [done](#the-recounts-of-2023).
 
 ## Commands
 
-Python 3.9 or later, standard library. We used 3.13.18. `score` and `plant` take about a minute each, `toy.py` a few minutes. No step needs a decision by hand.
+Python 3.9 or later, standard library. We used 3.13.18. `score` and `plant` take under a minute each. `toy.py` takes about ten minutes for each world. No step needs a decision by hand.
 
 ```sh
 cd experiments/slow-two-ways
@@ -286,26 +295,64 @@ The test, once, after this commit and the owner's word. Without `--frozen` the p
 python3 -I ways.py score ../slow-listeners 2022 2024 --frozen
 ```
 
-## The recount of 2023
+## The recounts of 2023
 
-A second program was written by Codex on 24 December from this page without its results: the definitions, the two rules, the scores, the verdicts, the null check and the three checks on pairs and listeners, with the three tables of 2023 in a folder that held nothing else. It did not see `ways.py`. It was written once and run once, in six seconds.
+Twice on 24 December a second program was written by Codex from this page without its results: the definitions, the rules, the scores, the verdicts, the null check and the checks on pairs and listeners, with the three tables of 2023 in a folder that held nothing else. It did not see `ways.py`. Each was written once and run once. They are by a model, not by a person. For the test seasons the second of them is run after the score.
 
-- **Equal:** 229 bouts under rules 1 and 2, 42 and 20 that fail rules 3 and 4, 167 beginnings, 26 weeks; cases, beginnings and weeks of all six scores.
-- **Within 0.000000001:** all six scores, their week intervals, the scores with one week left out, the mean, 13th and 488th null score of A and B, and the null scores of seeds 0 to 4.
-- **The same words:** A open, the changes cancel, the three limits of the null check hold.
-- **One difference, ours to repair.** The null check called "below" in 12 rotations by our program and in 11 by the recount. The rotation of seed 284 draws the same shifts as one of seeds 500 to 999, so its score equals the 13th null score. Our program added fractions week by week and landed one last digit below its equal. Equal is not below, so the recount was right. `ways.py` now adds whole numbers and divides once, as the recount does. Both give 11. One trial of the 10% plant was such a tie as well: 60 trials now, 61 before. No score changed in its first twelve digits.
-- **What the text had left open,** by the recount's list, is now written: both ends of a range of steps, steps before step 0, a tie at a limit. It also asked which seeds give the mean for the bias limit: the null scores, seeds 0 to 499.
+**Of version 3.** All counts were equal, and all six scores, their week intervals, the scores with one week left out and the null scores agreed within 0.000000001. One verdict of the null check differed: "below" in 12 rotations by our program, in 11 by the recount. The rotation of seed 284 draws the same shifts as one of seeds 500 to 999, so its score equals the 13th null score. Our program added fractions week by week and landed one last digit below its equal. Equal is not below, so the recount was right, and our program was repaired. The recount's list of what the text had left open is now written: both ends of a range of steps, a tie at a limit, which seeds give the mean for the bias limit.
 
-This recount was blind to the results. It is by a model, not by a person. For the test seasons the same second program is run after the score.
+**Of version 4.** The program took six seconds. We ran it ourselves and compared what it printed with [what ours printed](development.txt).
 
-## What changed since version 2
+- **Equal:** 229 bouts under rules 1 and 2, 90 and 16 that fail rules 3 and 4, 123 beginnings, 24 weeks; cases, beginnings and weeks of all ten scores.
+- **Equal to the last digit printed:** the ten scores, their week intervals, their scores with one week left out, the mean, 13th and 488th null score of A and B, and the null scores of seeds 0 to 4. Both programs use exact fractions.
+- **The same words:** A open; the change with its sign "not known"; the null check 8 above, 8 below, 74 small, 410 open, 500 readable; all four limits hold.
+- **One slip, in the report and not in the program:** the model's written report gave the lowest score of the falls with one week left out without its minus sign. Its program prints the sign.
+- **What the text had left open,** by the recount's list, is now written: which recordings are meant by "short" where a step is named, which reading of the change with its sign comes first, and that a failed null check takes the verdict away on any tables that are scored.
 
-All on 24 December 2026, on 2023 and on made-up tables only. Outputs of the readings we left: [trials.txt](trials.txt).
+## What changed since version 3
+
+All on 24 December 2026, on 2023 and on made-up tables only, after the third review. Outputs of version 3: [development-v3.txt](development-v3.txt).
+
+1. **The verdict claims less.** "Above" was read as support for world 2 if the mean had not moved. The review showed tables with no reaction where that reading comes out, and tables where one-way changes pass for changes that cancel. Now "above" is a lead, and the only outcome that answers the question is "no hidden change of 0.030 or more".
+2. **A beginning needs three whole minutes of the recording before it,** step 37 and not 25. Version 3 asked for three minutes without a slow click and took the time before the recording began as free of them. 123 beginnings and 311 cases are left of 167 and 410. We chose this over keeping the cases because silence cannot be read from time that was not recorded. The wider sets are printed without a vote.
+3. **Why rule 4 asks for three minutes,** said rightly. Version 3 said that the minute earlier would otherwise fall into the minute after another bout began. The review counted: that holds for one of the eight beginnings it removed in 2023. In the other seven an earlier bout was still going on less than a minute before the minute earlier. The rule keeps slow clicks of other bouts out of the minute before the scored minutes, whichever of the two it is.
+4. **The least number of cases is 200,** not 300. With 311 cases in 2023, a third of the rotations would fall below 300 and the null check could not be read. 12 weeks stay.
+5. **The null check asks more:** both sets of rotations whole, and 475 of 500 trials large enough for a verdict. Before, a check in which no trial could be read passed.
+6. **Exact fractions** in every score and every comparison. Before, a difference of exactly 0.030 could pass for less.
+7. **B has no verdict of any kind,** not even a printed one.
+8. **The rises and the falls** of A are printed, and the change with its sign has three readings and decides nothing.
+9. **Masking** is also tried with one click lost in every step with a slow click, and the changes of single verdicts are counted.
+10. **The made-up tables** get the null check as well as the verdict, and the world of the third review.
+11. **The plant** no longer reports B, and it reports the change with its sign.
+
+## Answers to the third review
+
+An adversarial review of version 3 by Codex, asked for by the owner on 24 December 2026, before any test score. Its text is not in the repository. It opened no table of 2022 or 2024. "Confirmed" means we checked the claim ourselves.
+
+| | Finding | Answer |
+| --- | --- | --- |
+| 1 | The null check passes when no trial gets a verdict, for instance when a rotation of the second set has no score | Confirmed by reading. Both sets must be whole, and 475 of 500 trials must be large enough |
+| 2 | A difference of exactly 0.030 passes as smaller, through floating point | Confirmed. Exact fractions. On the review's numbers, 30/4800 against -114/4800, the program now says "not small" |
+| 3 | The null scores of seeds 0 to 4 are printed with six decimals, and a missing one shifts the rest | Printed in full with their seed, "none" where missing, for every score |
+| 4 | The plant shows how well a direction is seen, not changes that cancel; its two halves do not balance | Confirmed: the mean moves up with A. The table shows the change with its sign and says what it is not. No claim about cancelling is left to test |
+| 5 | The printed verdicts of B kept limits of version 2 that the page did not give | B has no verdict now |
+| 6 | Tables with no reaction, where rule 4 keeps one kind of recording and listeners change at a fixed step, give A +0.33 and pass every check | Confirmed in our own copy of that world, "history" in `toy.py`. We know no control on these tables that would remove it. The verdict "above" is a lead now, and this world is its example |
+| 7 | `toy.py` did not run the null check, and its listeners had too few clicks to be listeners | It runs the whole decision now and prints the verdicts before and after the null check. An active step holds 6 clicks |
+| 8 | A single click masked at a step with exactly two clicks gives "above and small" with unchanged behaviour | The second way of taking clicks away does this in every step with a slow click. On 2023 it moves A down, by -0.004. The claim that our masking is more than the real one is withdrawn |
+| 9 | Rule 4 took unrecorded time as free of slow clicks, for 99 of 410 cases | Confirmed. Rule 3 asks for step 37 |
+| 10 | The check on listeners with 30 clicks outside the minute after still chooses with later clicks | Renamed to what it is. A second check with clicks before the onset is printed, with its bias. The page says that the choice cannot be redone from these tables |
+| 11 | The reason given for three minutes held for one of eight beginnings | Confirmed. Said rightly [above](#what-changed-since-version-3), and both earlier sets are printed |
+| 12 | "The changes cancel" is wrong both ways: one-way changes pass, and balanced changes fail | Confirmed. Nothing is concluded about cancelling. The rises and the falls are shown |
+| 13 | The change with its sign uses other minutes than T-2038 | Said so. It is our number and is not held against the average of T-2038 |
+
+## What changed from version 2 to version 3
+
+As written for version 3; its numbers are those of [version 3](development-v3.txt). All on 24 December 2026, on 2023 and on made-up tables only. Outputs of the readings we left: [trials.txt](trials.txt).
 
 1. **No reference from elsewhere.** A case is compared with itself one minute earlier. Reason: [above](#a-listener-is-compared-with-itself-only). Matching, chance windows and length classes for a reference are gone. Length still groups the rotations.
 2. **A beginning needs two whole minutes before it**, and three minutes without a slow click of another bout. 167 of the 229 beginnings of T-2038 in 2023, against 228 in version 2.
 3. **First run of version 3, left.** It asked for two minutes without a slow click, not three. 175 beginnings, A -0.007 (-0.036 to +0.014), "open". The second review had found that a scored minute could lie in the minute after another bout began. In 8 of the 175 beginnings a bout that had ended lay in steps `i - 37` to `i - 26`; they hold 7 listeners. We did not look at their values. The change with its sign was -0.022 (-0.040 to +0.005) on that run, outside the margin by 0.0004, and is inside now.
-4. **B lost its vote,** and with it the joint limit for the two predicted directions. On the first run its null check failed the bias limit by 0.0001. With rule 4 of a beginning it holds by 0.0003. We did not take the vote back: [the reasons](#rule-b-without-a-vote) do not hang on that digit.
+4. **B lost its vote,** and with it the joint limit for the two predicted directions. On the first run its null check failed the bias limit by 0.0001. With rule 4 of a beginning it holds by 0.0003. We did not take the vote back: the reasons, given under rule B, did not hang on that digit.
 5. **B is not matched** and needs no 3 active steps. Every pair 30 degrees apart counts.
 6. **Limits.** 0.030 for A replaces 0.029. 0.060 for B is printed and decides nothing.
 7. **The made-up tables get the whole program,** with their own rotations and verdicts, and two more worlds. One of them fails a limit, [as shown](#the-null-check).
@@ -313,7 +360,7 @@ All on 24 December 2026, on 2023 and on made-up tables only. Outputs of the read
 
 ## Answers to the second review
 
-An adversarial review of version 2 by Codex, asked for by the owner on 24 December 2026, before any test score. Its text is not in the repository. It opened no table of 2022 or 2024. "Confirmed" means we checked the claim ourselves.
+An adversarial review of version 2 by Codex, asked for by the owner on 24 December 2026, before any test score. Its text is not in the repository. It opened no table of 2022 or 2024. "Confirmed" means we checked the claim ourselves. The answers are those given with version 3. The third review found the answers to 3, 5, 6, 7, 8, 9, 10 and 12 wanting; what became of them is [above](#answers-to-the-third-review).
 
 | | Finding | Answer |
 | --- | --- | --- |
@@ -332,7 +379,7 @@ An adversarial review of version 2 by Codex, asked for by the owner on 24 Decemb
 
 ## Answers to the review of version 1
 
-An adversarial review by Codex, asked for by the owner on 24 December 2026. Its text is not in the repository. Numbers are its own. "Confirmed" means we checked the claim against the program of version 1. Answers are those of version 3.
+An adversarial review by Codex, asked for by the owner on 24 December 2026. Its text is not in the repository. Numbers are its own. "Confirmed" means we checked the claim against the program of version 1. The answers are those given with version 3; where version 4 changed a rule, the sections above hold.
 
 | | Finding | Answer |
 | --- | --- | --- |
