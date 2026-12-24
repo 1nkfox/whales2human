@@ -82,7 +82,7 @@ Changes within a minute hardly suffer. The drift is usually about 0.4 degrees a 
 
 ## Limits
 
-- All 27 files have been used here before. The first run was planned before we looked at 23 of them. Each later step was decided after the one before it and made public before its own run. [The plan](../experiments/nose-axis/plan.md) has them all, with the repair that failed.
+- All 27 files have been used here before. The first run was planned before we looked at 23 of them. Each later step was decided after the one before it and made public before its own run. Only the second program came after all results. [The plan](../experiments/nose-axis/plan.md) has them all, with the repair that failed.
 - The first run met its three predictions, one of them only just. 144 of 150 dives could be read, and 694 of 810 planted turns were found. Pressure and tail beats agree on the side (r = 0.42 where 0.4 was asked).
 - An error of the roll alone does not show in the pressure.
 - Of 19.4 marked hours in T-1632 our nose is within 10 degrees in 5.8. So a mark there does not prove that the tag moved.
