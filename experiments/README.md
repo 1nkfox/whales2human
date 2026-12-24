@@ -2589,6 +2589,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1543 · Repeatable short lags on a glider](id-cabrera.md)
 
+[T-2483 · Short Cabrera click selections on two clocks](cabrera-click-selection-duration/README.md)
+
 [T-2129 · Photographic rosters and acoustic assignments](id-independentset.md)
 
 [T-1423 · Counting calls and matching types](id-presence.md)
@@ -5651,6 +5653,17 @@ python3 -I experiments/search_halves.py "$D/clall.txt" "$D"
 ```
 
 Expect `main 308 0.16779231 0.17388288 0.17463169`, two expired 241b rows, then `fresh-main 306 0.16750311 0.17442001 0.17525006`. These first three losses are B alone, context and context with A’s shortening. The separate 186 comparison has 42 cases, 16 under the strict screen with no positive outcome.
+
+## A pause at depth or a climb with clicks?
+
+[T-2482](../theories/current/pause-or-rise.md) · [Plan](pause-or-rise-plan.md). Python 3.12.10, NumPy 2.5.1, SciPy 1.18.1, pandas 3.1.2 and rdata 1.1.0. Put [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and [T-179's files](#repeated-buzzes-and-vertical-reversals) `Manuscript_mtab_etab.Rd` and `Supplementary_data.Rdata` in an external directory `$D`. Save eleven [S06 v2](../SOURCES.md#s06-depth-and-posture) files under `$D/S06` (first command if needed). Uses the checked-in [wear table](../SOURCES.md#s1821w-wear-estimates). Hash checks precede scoring. The rdata time warnings leave numeric UTC seconds. The reader checks day and step.
+
+```sh
+python3 -I experiments/s06_host_check.py --out "$D/S06" --download sw14_119aprh10.mat sw14_119bprh10.mat sw15_061bprh10.mat sw15_061cprh10.mat sw15_090aprh10.mat sw15_090bprh10.mat sw15_091aprh10.mat sw15_091bprh10.mat sw15_078aprh10.mat sw15_078bprh10.mat sw15_078cprh10.mat
+python3 -I experiments/pause_or_rise.py "$D/clall.txt" "$D"
+```
+
+Expect three excluded gap comparisons on the first six dates, two missing outcomes on 241 and `main loss 0.065930 0.070842 0.070842 0.073574 0.070842`. The 71 scored first events are all climbs. Expect 71, 71 and 64 in the three checks and `passes all False`. Case lines give date, B tag suffix, B bout number, A suffix, kind, 3–15 minute indicator, outcome and forecasts in header order. Range checks stay separate.
 
 ## Predicting another spectrum
 
