@@ -46,7 +46,7 @@ def main(scan, left_out, beats, out):
                 kept += 1
                 calls.append(dict(recorder=dep, file=name, at_s=c["at"], utc=c["utc"], clicks=len(g) + 1, opening_ms=round(sum(g[:4]), 1),
                                   gap_ms=sorted(g)[len(g) // 2], snr_db=c["snr"], near=near, own_z=c["echo"].get("z0", ""),
-                                  **{k: check.get((name, f"{c['at']:.2f}"), {}).get(k, "") for k in ("beat", "clean", "low_db", "mid_db", "high_db")}, **w))
+                                  **{k: check.get((name, f"{c['at']:.2f}"), {}).get(k, "") for k in ("beat", "clean", "low_db", "mid_db", "high_db", "song")}, **w))
         effort.append(dict(recorder=dep, files=files, left_out=left, hours=round(hours, 1), hours_read=round(read, 1), recorder_m=" ".join(str(d) for d in sorted({d for d in depth if d})),
                            calls=len(A), in_bouts=bouts, listed=kept, minutes=ordinary))
     write(os.path.join(out, "calls.csv"), calls); write(os.path.join(out, "effort.csv"), effort); write(os.path.join(out, "minutes.csv"), minutes)

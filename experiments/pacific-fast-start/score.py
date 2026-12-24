@@ -4,13 +4,14 @@
     python3 -I score.py DIRECTORY            the whole result
     python3 -I score.py DIRECTORY --count    only how many encounters can be scored
 """
-import csv, math, os, random, sys
+import csv, math, os, random, sys, time
 
 FAST, DEEPER = 500.0, 0.3             # ms for the first five clicks; ms of echo delay per s
 Z, CLICKS, REACH, BOUT = 6.0, 20, 20.0, 1
 BEAT = .15                            # share of clicks that come back after one fixed time: a machine
 CLEAN, KNOCK = .60, 12.0              # share of the sound inside the call that lies in its clicks; dB of low sound over click sound
 HIGH, FALL = 4.0, 7.0                 # dB over the noise above 3 kHz, and how much less than at 1.3 to 2.8 kHz that may be
+SONG = 4.0                            # tones a minute around the call: a humpback sings
 APART = 6 * 3600.0                    # s between encounters
 BAR_FAST, BAR_SLOW, P = 2 / 3, 1 / 3, .05
 MISSED = 1.4                          # level callers are read this much more often than sinking ones (planted.py)
@@ -24,9 +25,9 @@ def site(rec):
 def num(x): return float(x) if x != "" else 0.0
 
 
-def whale(r, high=True):
-    """Not a machine, not a blur, not a knock, and heard above 3 kHz (beat.py)."""
-    return (num(r["beat"]) < BEAT and num(r["clean"]) >= CLEAN and num(r["low_db"]) < KNOCK
+def whale(r, high=True, song=True):
+    """Not a machine, not a blur, not a knock, heard above 3 kHz, and not amid a humpback's song (beat.py)."""
+    return (num(r["beat"]) < BEAT and num(r["clean"]) >= CLEAN and num(r["low_db"]) < KNOCK and (not song or num(r["song"]) < SONG)
             and (not high or num(r["high_db"]) >= HIGH and num(r["mid_db"]) - num(r["high_db"]) <= FALL))
 
 
@@ -113,8 +114,10 @@ def main(d, count):
     print("\nWhere callers go (sinking, level, rising), first calls:")
     for k, lab in ((True, "fast start"), (False, "slower start")):
         q = [sum(way(r) == i for r in F[k]) for i in range(3)]; print(f"  {lab:13s}", *q, f" level {share(q[1], sum(q))}")
-    O = [r for r in M if num(r["z"]) >= 7]; q = [sum((0 if float(r["v"]) >= DEEPER else 2 if float(r["v"]) <= -DEEPER else 1) == i for r in O) for i in range(3)]
-    print("  ordinary clicking, strongest line of a minute", *q, f" sinking {100 * q[0] / max(1, len(O)):.0f}%")
+    O = [r for r in M if num(r["z"]) >= 7]
+    for lab, x in (("", O), (", April to November, when no humpback sings", [r for r in O if 4 <= time.gmtime(float(r["utc"])).tm_mon <= 11])):
+        q = [sum((0 if float(r["v"]) >= DEEPER else 2 if float(r["v"]) <= -DEEPER else 1) == i for r in x) for i in range(3)]
+        print(f"  ordinary clicking, strongest line of a minute{lab}:", *q, f" sinking {100 * q[0] / max(1, len(x)):.0f}%")
 
     print("\nAll scored calls, each encounter one vote:")
     def mean(E, kind, f):
@@ -150,8 +153,11 @@ def main(d, count):
     line("stronger lines, z from 8", [r for r in S if readable(r, z=8)])
     line("single calls too", [r for r in C if readable(r)])
     line("fast calls of five clicks only", [r for r in S if float(r["opening_ms"]) >= FAST or int(r["clicks"]) == 5])
-    line("without the check above 3 kHz", [r for r in C if readable(r, whales=False) and whale(r, False) and int(r["near"]) >= BOUT])
-    line("without the checks of beat.py", [r for r in C if readable(r, whales=False) and int(r["near"]) >= BOUT])
+    loose = [r for r in C if readable(r, whales=False) and int(r["near"]) >= BOUT]
+    line("without the check above 3 kHz", [r for r in loose if whale(r, high=False)])
+    line("calls amid song too", [r for r in loose if whale(r, song=False)])
+    line("amid song if low sound under -2 dB", [r for r in loose if whale(r, song=False) and (whale(r) or num(r["low_db"]) < -2)])
+    line("without the checks of beat.py", loose)
     line("echo later than 60 ms", [r for r in S if float(r["after_delay_ms"]) >= 60])
     for s in sorted({site(r["recorder"]) for r in S}): line("only " + s, [r for r in S if site(r["recorder"]) == s])
     if os.path.exists(os.path.join(d, "looks.csv")):

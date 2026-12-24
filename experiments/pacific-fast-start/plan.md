@@ -20,7 +20,7 @@ W02, T-1947 and T-2054 use tags, or a tag's sound, from Dominica. [T-2084](https
 
 ## Data
 
-NOAA Pacific Islands Fisheries Science Center, *Pacific Islands Passive Acoustic Network (PIPAN) 10kHz Data*, [doi:10.25921/Z787-9Y54](https://doi.org/10.25921/Z787-9Y54): the 75 other deployments, 2005 to 2019, from Saipan to Hawaii and Palmyra, 4.3 TB. [deployments.txt](deployments.txt) lists them, smallest first. They are read in that order. **Reading stops** when 40 encounters with a fast start and 40 with a slower one can be scored, or at 04:30 UTC on 24 December 2026 (07:00 since the note below), or at the end of the list. A deployment that is not finished by then is dropped. While reading we look only at `score.py --count`, which prints how many encounters can be scored and not which way callers went.
+NOAA Pacific Islands Fisheries Science Center, *Pacific Islands Passive Acoustic Network (PIPAN) 10kHz Data*, [doi:10.25921/Z787-9Y54](https://doi.org/10.25921/Z787-9Y54): the 75 other deployments, 2005 to 2019, from Saipan to Hawaii and Palmyra, 4.3 TB. [deployments.txt](deployments.txt) lists them, smallest first. They are read in that order. **Reading stops** when 40 encounters with a fast start and 40 with a slower one can be scored, or at 04:30 UTC on 24 December 2026 (later 07:00, then 13:00, see the notes below), or at the end of the list. A deployment that is not finished by then is dropped. While reading we look only at `score.py --count`, which prints how many encounters can be scored and not which way callers went.
 
 ## Method in full
 
@@ -89,6 +89,12 @@ Since rules like these can only catch the noises we have met, the verdict now ha
 
 We also repeated the test with planted lines in the noise of Pearl and Hermes, Wake and Cross Seamount: 2,520 calls, 363 read, every one within 0.2 ms/s of the truth. After a fast start 12% of level callers were read and 11% of sinking ones, after a slower start 18% and 19%. So the factor 1.4 above is on the safe side there.
 
+*Note of 06:04 UTC, 24 December, after 59 deployments, before any direction was counted:* **no call counts while a humpback sings.** One recorder off Kona, Hawaii, running from December 2018 to March 2019, brought the encounters from 35 to 45. So we drew the minute around each of the 54 calls that would then have voted, in random order, without name, date, kind of start or direction. In 26 of them the call stands in the middle of a humpback's song: cries that rise from 0.5 to 4 kHz every few seconds, rough grunts, and between them trains of pulses. The key, opened afterwards, puts all 26 between 25 December and 16 March, at Hawaii and at Pearl and Hermes. Humpback song is known from both, with the same season ([Lammers et al. 2011](https://doi.org/10.3354/meps08959)). Of the other 28, eight are from December to March. When the singer is close its pulses reach 5 kHz, and a picture of the call alone does not give them away: of the 31 calls that we had judged clear in such pictures, 15 stand amid song. Every earlier limit that leans on those pictures let them through.
+
+So a fifth check in both programs, by the name of *song*. Take the sound from 60 s before the call starts to 60 s after. Cut it into windows of 102.4 ms (Hann, half overlapping) and take the power from 200 to 1,500 Hz. Divide each frequency by its median over the two minutes, which removes steady hums. In each window take the strongest frequency. A tone is a run of four windows or more in which it stands 13 dB or more above the median of the window and moves by at most 39 Hz from one window to the next. **With four tones a minute or more the call is not scored.** Of the calls that pass the other checks, 93 of 97 from April to November have three tones a minute or fewer, and 79 of 117 from December to March have four or more. All 26 calls judged to be amid song have 5.5 or more. The practice calls at Ladd have one at most. The check also drops four calls that we took for a sperm whale with a humpback farther off.
+
+It leaves 24 encounters of 45, seven with a fast start and 18 with a slower one (22 to 25 encounters for limits from 3 to 5). Both programs give the same number of tones for 257 calls. Three things follow. (a) Reading now goes on to the end of the list, or to 40 and 40, and stops at 13:00 UTC at the latest. At 07:00 about a dozen deployments would have stayed unread, the largest ones. (b) The pictures for the blind look show the minute around the call as well, and "call" now means the call of a sperm whale and not a part of a song. (c) More side counts without a vote: calls amid song too, calls amid song only if their own low sound is below −2 dB (among the readable calls amid song it is −4 dB or less in the three recordings where we took the caller for a sperm whale, and −0.8 or more in all others), and the base rate of ordinary clicking from April to November alone.
+
 ## What could fool it
 
 | Rival | Guard |
@@ -100,7 +106,7 @@ We also repeated the test with planted lines in the noise of Pearl and Hermes, W
 | The caller was already going down | The same line read 3 to 60 s before the call. Which forecasts better, the start or the movement before? |
 | Another whale at the caller's depth is followed | Cannot be excluded. It blurs both groups |
 | One place or one long encounter decides | One vote per encounter, results by place, intervals from resampled encounters |
-| Not a sperm whale | More than one pulse, a surface echo, a bout and the four checks of beat.py are all required |
+| Not a sperm whale | More than one pulse, a surface echo, a bout and the five checks of beat.py are all required |
 | Cutoffs | Going down from 0.2 and 0.5 ms/s, fast below 400 and 600 ms, score 8, calls outside bouts |
 
 The result stands whatever it is. Callers in the top 20 m or so cannot be read, which leaves out the calls least likely to come from a dive. If the clue carries over, whether *transferred* is passed for CALLER is a question for the maintainer, since *held* is still open. A call that goes with a dive does not announce it, and nothing here is about a listener.

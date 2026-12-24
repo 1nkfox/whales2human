@@ -79,6 +79,18 @@ def like_a_whale(x, y, c, fs):
     return (over * mine)[inside].sum() / over[inside].sum(), 10 * math.log10(held[0] / held[1] + .001), *above
 
 
+def tones(x, start, fs):
+    """Tones a minute, 200 to 1,500 Hz, from 60 s before the call starts to 60 s after."""
+    part = np.asarray(x[max(0, int((start - 60) * fs)):int((start + 60) * fs)], float); hann = .5 - .5 * np.cos(2 * np.pi * np.arange(1024) / 1024)
+    power = np.array([abs(np.fft.rfft(hann * (w - w.mean()))[21:154]) ** 2 for w in (part[i:i + 1024] for i in range(0, len(part) - 1023, 512))])
+    power /= np.maximum(np.median(power, axis=0), 1e-30); found = length = 0; before = None
+    for row in power:
+        top = int(row.argmax()); stands_out = row[top] >= 10 ** 1.3 * np.median(row)
+        length = 0 if not stands_out else length + 1 if before is not None and abs(top - before) <= 4 else 1
+        found += length == 4; before = top if stands_out else None
+    return 60 * found * fs / len(part)
+
+
 def call_at(t, s, when):
     """The call of the plan that begins at this second, or None."""
     loud = s >= 16; T, S = t[loud], s[loud]; start = int(np.argmin(abs(T - when)))
@@ -149,7 +161,7 @@ def read(job):
     typical = [np.median(power[k * 1000:(k + 1) * 1000 if k < mids[-1] else n]) for k in mids]
     level = 10 * np.log10(power / np.interp(np.arange(n), mids * 1000 + 500, typical) + 1e-3)
     near = np.array([v >= 14 and v >= s[abs(t - u) < .03].max() for u, v in zip(t, s)]); ft, fs_ = t[near], s[near]
-    wall = clock(ft) - clock(mid); share, low, mid_, high = like_a_whale(x, y, c, fs); out.update(found="yes", clean=round(share, 3), low_db=round(low, 1), mid_db=round(mid_, 1), high_db=round(high, 1), beat=round(on_a_beat(t[s >= 14]), 3), opening_ms=round(1e3 * (c[4] - c[0]), 1), utc=round(float(clock(c[0])), 3))
+    wall = clock(ft) - clock(mid); share, low, mid_, high = like_a_whale(x, y, c, fs); out.update(found="yes", clean=round(share, 3), low_db=round(low, 1), mid_db=round(mid_, 1), high_db=round(high, 1), song=round(tones(x, at - first, fs), 2), beat=round(on_a_beat(t[s >= 14]), 3), opening_ms=round(1e3 * (c[4] - c[0]), 1), utc=round(float(clock(c[0])), 3))
     for label, back in (("line", False), ("backwards", True)):
         own = scores(echo_table(level, c, cs, t, s, back), c - mid, [0.0], .4)[0]
         beside = np.fmax(own, np.fmax(np.r_[np.nan, own[:-1]], np.r_[own[1:], np.nan]))
@@ -167,7 +179,7 @@ def count(R):
     """Encounters, the first readable call of each kind in them, and how many of those callers went down."""
     group = {"saipan": "marianas", "tinian": "marianas", "pagan": "marianas", "laddsm": "ladd"}
     for r in R: r["place"] = r["recorder"].split("_")[0]; r["place"] = group.get(r["place"], r["place"])
-    good = sorted((r for r in R if r["found"] == "yes" and r.get("line_z", 0) >= 6 > r.get("backwards_z", 0) and r["clicks"] >= 20 and r["until_s"] >= 20 and r["beat"] < .15 and r["clean"] >= .6 and r["low_db"] < 12 and r["high_db"] >= 4 and r["mid_db"] - r["high_db"] <= 7), key=lambda r: (r["place"], r["utc"]))
+    good = sorted((r for r in R if r["found"] == "yes" and r.get("line_z", 0) >= 6 > r.get("backwards_z", 0) and r["clicks"] >= 20 and r["until_s"] >= 20 and r["beat"] < .15 and r["clean"] >= .6 and r["low_db"] < 12 and r["high_db"] >= 4 and r["mid_db"] - r["high_db"] <= 7 and r["song"] < 4), key=lambda r: (r["place"], r["utc"]))
     tally = {"fast": [0, 0], "slower": [0, 0]}; number = 0; before = None
     for r in good:
         if before is None or before["place"] != r["place"] or r["utc"] - before["utc"] >= 6 * 3600: number += 1; had = set()
@@ -180,7 +192,7 @@ if __name__ == "__main__":
     rows = [r for r in csv.DictReader(open(sys.argv[1])) if int(r["near"]) >= 1]; sound = sys.argv[3] if len(sys.argv) > 3 else None
     with ProcessPoolExecutor(int(os.environ.get("PROCESSES", 2))) as pool: R = list(pool.map(read, [(r, sound) for r in rows]))
     good, number, tally = count(R)
-    names = ["recorder", "file", "at_s", "found", "utc", "opening_ms", "clicks", "until_s", "line_z", "line_v", "line_delay_ms", "backwards_z", "beat", "clean", "low_db", "mid_db", "high_db", "encounter", "votes"]
+    names = ["recorder", "file", "at_s", "found", "utc", "opening_ms", "clicks", "until_s", "line_z", "line_v", "line_delay_ms", "backwards_z", "beat", "clean", "low_db", "mid_db", "high_db", "song", "encounter", "votes"]
     with open(sys.argv[2], "w", newline="") as f:
         w = csv.DictWriter(f, names, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(R)
     print(f"{len(rows)} calls in company, {sum(r['found'] == 'yes' for r in R)} found again, {good} readable, {number} encounters")

@@ -3,7 +3,8 @@
 
 echo   the echo delay against time around the call, near the caller's own echo. It does not show the kind of
        start, the place or the line the program found.
-sound  a spectrogram from 1.5 s before to 3 s after the start of the call. It does not show the way the caller goes.
+sound  a spectrogram from 1.5 s before to 3 s after the start of the call, and below it the minute around. It does not
+       show the way the caller goes.
 
 The key stays in a separate file.
 
@@ -38,20 +39,25 @@ def echo(row, sound, q):
     q.set_ylim(max(30, d - HALF) + 2 * HALF, max(30, d - HALF)); q.axvline(0, color="#257de0", lw=1); q.plot([-1.5], [d], ">", color="#257de0", ms=7); q.grid(axis="y", color="#dddddd", lw=.5)
 
 
-def sound_(row, sound, q):
-    x, c0 = load(row, sound); a, b = int(max(0, c0 - 1.5) * m.FS), int((c0 + 3) * m.FS); f, t, S = spectrogram(x[a:b], m.FS, nperseg=64, noverlap=44, nfft=128); D = 10 * np.log10(S + 1e-20)
-    q.imshow(D - np.median(D, 1)[:, None], origin="lower", aspect="auto", extent=[a / m.FS - c0, b / m.FS - c0, 0, 5], cmap="magma", vmin=0, vmax=28, interpolation="nearest"); q.axvline(0, color="#58c4ff", lw=.8, ls=":")
+def sound_(row, sound, q, before=1.5, after=3.0, window=64, step=20, low=0, top=28):
+    x, c0 = load(row, sound); a, b = int(max(0, c0 - before) * m.FS), int(min(len(x) / m.FS, c0 + after) * m.FS); f, t, S = spectrogram(x[a:b], m.FS, nperseg=window, noverlap=window - step, nfft=2 * window); D = 10 * np.log10(S + 1e-20)
+    D -= np.median(D, 1)[:, None]; k = max(1, D.shape[1] // 1200); D = D[:, :D.shape[1] // k * k].reshape(len(D), -1, k).max(2)
+    q.imshow(D, origin="lower", aspect="auto", extent=[a / m.FS - c0, b / m.FS - c0, 0, 5], cmap="magma", vmin=low, vmax=top, interpolation="nearest"); q.axvline(0, color="#58c4ff", lw=.8, ls=":")
+
+
+def minute(row, sound, q): sound_(row, sound, q, 25.0, 35.0, 128, 64, 5, 26)
 
 
 def main(table, sound, out):
     S = [r for r in csv.DictReader(open(table)) if count.readable(r) and int(r["near"]) >= count.BOUT]; F = count.firsts(count.encounters(S)); os.makedirs(out, exist_ok=True)
     votes = sorted({(r["file"], r["at_s"]): r for k in F for r in F[k]}.values(), key=lambda r: (r["file"], float(r["at_s"]))); g = np.random.default_rng(len(votes)); number = {}
-    for name, draw, y, size in (("echo", echo, "echo delay (ms), deeper is lower", (15, 12)), ("sound", sound_, "kHz", (18, 9))):
+    for name, draws, y, size in (("echo", (echo,), "echo delay (ms), deeper is lower", (15, 12)), ("sound", (sound_, minute), "kHz", (22, 15))):
         order = g.permutation(len(votes)); number[name] = {int(i): k + 1 for k, i in enumerate(order)}
         for a in range(0, len(votes), PER_SHEET):
-            fig, ax = plt.subplots(3, 3, figsize=size); ax = ax.ravel()
-            for q in ax[len(order[a:a + PER_SHEET]):]: q.set_visible(False)
-            for q, k in zip(ax, range(a, len(votes))): draw(votes[order[k]], sound, q); q.set_title(f"{name} {k + 1}", loc="left")
+            n = len(draws); fig, ax = plt.subplots(3 * n, 3, figsize=size)
+            for q in ax.ravel(): q.set_visible(False)
+            for k in range(a, min(a + PER_SHEET, len(votes))):
+                for j, draw in enumerate(draws): q = ax[(k - a) // 3 * n + j, (k - a) % 3]; q.set_visible(True); draw(votes[order[k]], sound, q); q.set_title("" if j else f"{name} {k + 1}", loc="left")
             fig.supxlabel("seconds from the call"); fig.supylabel(y); fig.tight_layout(); fig.savefig(os.path.join(out, f"{name}{a // PER_SHEET + 1:02d}.png"), dpi=75); plt.close(fig)
     with open(os.path.join(out, "key.csv"), "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(["echo", "sound", "file", "at_s"]); w.writerows([number["echo"][i], number["sound"][i], r["file"], r["at_s"]] for i, r in enumerate(votes))
