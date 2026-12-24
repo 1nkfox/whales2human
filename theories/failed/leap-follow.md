@@ -59,7 +59,7 @@ Chosen after the score ([program](../../experiments/leap-follow/after.py), [outp
 
 ## Limits
 
-- **Close groups and close companions stay open.** The same team [estimates](https://doi.org/10.1121/1.5047744) that humpback social sounds reach about 4 km here in usual wind, and that slaps and leaps carry better than calls. Only 38 chances lie within 4 km.
+- **Close groups and close companions stay open.** The same team [estimates](https://doi.org/10.1121/1.5047744) that humpback social sounds reach about 4 km here in usual wind, and that slaps and leaps carry better than calls. Only 38 chances lie within 4 km. There 5.3% started and 10.2% were expected (−5.0 points, −11.2 to +1.3).
 - Other groups leapt that nobody followed for this table. A neighbour may have answered them, which blurs a real effect.
 - Most chances (150 of 191) have a group in a ship trial, with air guns firing or silent. The 41 others show nothing either, but are few.
 - A shared cause that comes and goes within the hour could in principle hide or fake an answer. A strong one gives a false yes in 7 to 12% of made-up worlds.
@@ -68,11 +68,11 @@ Chosen after the score ([program](../../experiments/leap-follow/after.py), [outp
 
 ## What follows for sperm whales
 
-This project asks whether a sound of one whale tells what another does next. Here the sender's act is certain, the listener is another group, and time and place are noted. Even so, the loud act of one group told us almost nothing about the next act of the other beyond that group's own habit. **What does not follow:** that leaps carry no message, since a group may answer by turning, calling or joining, which we did not test. And nothing here speaks about codas, about sperm whales, or about whales within a body length or two of each other, where most codas are exchanged. What can be carried over is the method: compare a listener with its own quiet minutes nearby, and check it on a case where the link is known.
+This project asks whether a sound of one whale tells what another does next. Here the sender's act is certain, the listener is another group, and time and place are noted. Even so, the loud act of one group told us almost nothing about the next act of the other beyond that group's own habit. **What does not follow:** that leaps carry no message, since a group may answer by turning, calling or joining, which we did not test. And nothing here speaks about codas, about sperm whales, or about whales side by side. What can be carried over is the method: compare a listener with its own quiet minutes nearby, and check it on a case where the link is known.
 
 ## Next test
 
-The same table names the acting animal in about half of the records. With a table that names it always, one could ask whether a mother's leap is followed by her calf's. For groups within 4 km some 150 chances are needed. The same team's longer series (2003 to 2024) could hold them, but it is shared only under a signed agreement with the University of Queensland.
+The same table names the acting animal in about half of the records. With a table that names it always, one could ask whether a mother's leap is followed by her calf's. For groups within 4 km some 200 chances would be needed, by the table of made-up worlds above, against 38 here. The same team's longer series (2003 to 2024) could hold them, but it is shared only under a signed agreement with the University of Queensland.
 
 ## Replay
 
