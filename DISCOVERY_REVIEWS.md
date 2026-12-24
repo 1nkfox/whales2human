@@ -1938,6 +1938,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2186](https://github.com/DenisSergeevitch/whales2human/pull/2186). No discovery changed. [T-2186](theories/failed/id-setconsistency.md) Maximizing confidence introduced false splits.*
 
+*Reviewed 2026-12-23 in [#2197](https://github.com/DenisSergeevitch/whales2human/pull/2197). No discovery changed. [T-2197](theories/failed/id-robustcurve.md) Fewer false names for absent queries under substitution came with more errors for enrolled queries.*
+
 *Reviewed 2026-12-22 in [#1446](https://github.com/DenisSergeevitch/whales2human/pull/1446). No discovery changed. [T-1446](theories/failed/id-margin.md) The measurement screen did not improve label selection.*
 
 *Reviewed 2026-12-23 in [#2172](https://github.com/DenisSergeevitch/whales2human/pull/2172). No discovery changed. [T-2172](theories/failed/id-riskmono.md) Both exceeded 10% proposal error.*

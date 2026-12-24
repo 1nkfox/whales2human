@@ -1515,6 +1515,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
+[T-2197 · Median pulse curves under one misplaced click](id-robustcurve.md)
+
 [T-2186 · Selecting peaks by partition confidence](id-setconsistency.md)
 
 [T-1968 · Stereo-guided pooling of coda openings](id-bearingpool.md)
