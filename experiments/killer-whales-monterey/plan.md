@@ -173,6 +173,8 @@ So a yes and a no will mean something, but an "undecided" is likely, and it leav
 4. The first commit said that the authors had checked every alarm of April 2018 by ear. That was an earlier version of their detector.
 5. The minutes and alarms of the development months are in the repository, and the sample that will be made again from the sound is fixed.
 
+**24 December 2026, 23:50 UTC.** The output now also says how many encounters do not count and why, as @DenisSergeevitch asked. In the development months all seven drop out of question 1: five had no sperm whales before, and two fall into classes with fewer than 200 yardsticks. No number of the score changes.
+
 The scan itself, the questions, the limits and all other parts of the rule are as they were.
 
 ## Checked before the test

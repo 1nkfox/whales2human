@@ -33,6 +33,13 @@ LEFT = 0.7  # they carry on if they keep more than this share of their clicking
 ENOUGH = 12  # encounters without which there is no answer
 HEARD = 0.8  # laid whales must be found equally often before and after, up to this factor. So must calls over clicks and elsewhere
 DRAWS, SEED = 2000, 20261224
+REASONS = (  # why an encounter does not count, the first that holds
+    "a gap in the recording",
+    "no sperm whales in the three hours before",
+    "humpback song in the hour before",
+    "another background than before",
+    "fewer than 200 yardsticks in the class",
+)
 
 
 # ---------------------------------------------------------------- the scan
@@ -145,14 +152,18 @@ class Minutes:
         """Were humpback whales rare in the hour before the minute t - 1? In this minute lies the alarm that makes a call certain at t."""
         return self.sum(self.song, t - HOUR - 1, t - 1) < self.rare
 
+    def why(self, t, long, noise=True, shift=0):
+        """The number of the reason why a moment t does not count, 0 if it may."""
+        gap = (t < FRESH) | (t + long > self.n) | (self.sum(self.there, t - FRESH, t + long) < FRESH + long)
+        before, after = self.sum(self.noise, t - PAST, t), self.sum(self.noise, t, t + long)  # tenths of a dB in every minute
+        other = noise & (np.abs(after * PAST - before * long) > LOUDER * 10 * PAST * long)
+        return np.select([gap, self.sum(self.whale, t - PAST, t) == 0, ~self.calm(t - shift), other], [1, 2, 3, 4])
+
     def look(self, t, long, noise=True, shift=0):
         """Of moments t: may it count, its class, what its forecast is made from, whale minutes from t to t + long. A call was certain at t - shift."""
         pasts = [self.sum(self.whale, t - b, t) for b in BACK]
-        ok = (pasts[-1] > 0) & (t >= FRESH) & (t + long <= self.n) & (self.sum(self.there, t - FRESH, t + long) == FRESH + long)
-        ok &= self.calm(t - shift)
-        before, after = self.sum(self.noise, t - PAST, t), self.sum(self.noise, t, t + long)  # tenths of a dB in every minute
-        if noise:
-            ok &= np.abs(after * PAST - before * long) <= LOUDER * 10 * PAST * long
+        ok = self.why(t, long, noise, shift) == 0
+        before, after = self.sum(self.noise, t - PAST, t), self.sum(self.noise, t, t + long)
         kind = np.digitize(t - 1 - self.last[np.clip(t - 1, 0, self.n - 1)], SINCE)
         x = np.stack([np.ones(len(t)), *pasts, noise * before / (10 * PAST), noise * after / (10 * long)], 1)
         return ok, kind, x, self.sum(self.whale, t, t + long)
@@ -288,7 +299,7 @@ def hides(over, rest, count):
 
 def line(r):
     if r is None:
-        return "no encounter with sperm whales"
+        return "no encounter counts"
     return (
         f"{r['encounters']} encounters, whales in {r['got']:.1%} of the minutes, {r['want']:.1%} expected, ratio {r['ratio']:.2f} ({r['low']:.2f} to {r['high']:.2f}), "
         f"chance {r['p']:.5f}, as low in {r['moved']:.2%} of {r['moves']} moves, which spread {r['spread']:.2f} times as much as expected, "
@@ -296,15 +307,25 @@ def line(r):
     )
 
 
+def dropped(m, starts, sticks):
+    """How many encounters do not count, for each reason."""
+    t = starts + sticks.how[2]
+    why = m.why(t, *sticks.how)
+    why[(why == 0) & ~sticks(t)[0]] = len(REASONS)
+    return ", ".join(f"{n} for {r}" for n, r in zip(np.bincount(why, minlength=len(REASONS) + 1)[1:], REASONS))
+
+
 def verdict(m, say=print):
     starts, out = begins(m.orca), {}
     say(f"{len(starts)} encounters with killer whales in {m.days} days")
     for q, (shift, long) in QUESTIONS.items():
-        out[q] = compare(m, starts, shift, long, Yardsticks(m, long, shift=shift))
+        sticks = Yardsticks(m, long, shift=shift)
+        out[q] = compare(m, starts, shift, long, sticks)
         say(
             f"{q}: {line(out[q])}: {answer(out[q])}"
             + (", if hidden.py finds that clicks do not hide the calls" if shift < 0 and answer(out[q]) == "yes" else "")
         )
+        say(f"  encounters that do not count: {dropped(m, starts, sticks)}")
     return out
 
 
