@@ -3436,3 +3436,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 2026-12-23 · [#1983](https://github.com/DenisSergeevitch/whales2human/pull/1983) · No discovery changed. Follow-up to [#1872](https://github.com/DenisSergeevitch/whales2human/pull/1872): repairs the 9 two-cell rows in `theories/failed/README.md` and upgrades `tools/ledger_pilot.py audit --base` to validate every pipe block and data row in any modified index table (catching blank lines inserted above unchanged rows).
 *2026-12-23 · @apodgaiko · [#1995](https://github.com/DenisSergeevitch/whales2human/pull/1995). No discovery changed. [Early buzz dispersion](theories/failed/buzz-depth-band.md) worsened the caller's depth forecast on reused tracks. No Stage 3 check passed or was withdrawn.*
 
+2026-12-24 · [#2497](https://github.com/DenisSergeevitch/whales2human/pull/2497) · @Shalimov04 · No discovery changed. [Changing the assumed echo delay](theories/failed/wilkinson-pairs.md) rejected eleven extra independent planted pairs to catch two more copies. A check of one synthetic comparison cannot update field results.
+

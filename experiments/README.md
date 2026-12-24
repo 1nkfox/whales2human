@@ -4260,6 +4260,17 @@ No manual labels or downloaded code required.
 
 [Plan](ordered-motion/plan.md) · [Replay and results](../theories/failed/ordered-motion.md#replay). Expect 579 and 189 windows. O vs U .07709 vs .07707 then .07635 vs .07629 m/s. Rebuild forecasts independently and check alternative tag views. [Design sensitivity](ordered-motion/resolution.py) is post-score.
 
+## Two paths with changing delays
+
+[T-2497](../theories/failed/wilkinson-pairs.md) · [Plan and later diagnostic](wilkinson-pairs-plan.md). Python 3.12.10 with NumPy 2.5.1, SciPy 1.18.1, soundfile 0.14.0 and libsndfile 1.2.2. Run from the repository root. The first command needs no audio. The second fetches and verifies 43 prefixes of [S-AEON](../SOURCES.md#s-aeon-aeon-recordings) in an external folder `$D`, 387 MB in total. [File list](wilkinson-pairs.csv) · [Prefix pins](wilkinson-pairs.sha256). Reuse that folder for offline replay.
+
+```sh
+python3 -I experiments/wilkinson_pairs.py --times
+python3 -I experiments/wilkinson_pairs.py "$D"
+```
+
+Expect `timing two 0 36 24` and `timing two-full 0 2 0`. The audio run also gives `two eligible 40 constant 34 new 23`, `drift eligible 41 constant 2 new 0`, 21 common dates and `verdict fail`. The file rows show ineligibility (−, printed as an ASCII hyphen), veto by the constant rule (C), veto only after trying slopes (D) or acceptance by both (P). The shape check stops with only 41 strong peaks.
+
 ## Two-buoy pace test
 
 [Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).
