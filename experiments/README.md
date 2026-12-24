@@ -1515,6 +1515,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2201 · Disjoint alert review on the March tag recording](id-runtransfer.md)
 
+[T-2217 · Training-day agreement matched a simpler margin screen](id-refitconsensus.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-2197 · Median pulse curves under one misplaced click](id-robustcurve.md)
@@ -1536,6 +1538,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2172 · Seven-click grouping on 2005 mono recordings](id-riskmono.md)
 
 [T-1201 · Two known names across days](id-verification.md)
+
+[T-2218 · Second choices recovered 44 misses but lost their advantage without February 1](id-shortlist.md)
 
 [T-2211 · Separate models gave 87 false names on 190 absent trials](id-targetblind.md)
 
