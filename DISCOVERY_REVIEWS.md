@@ -4432,3 +4432,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2574](https://github.com/DenisSergeevitch/whales2human/pull/2574) · No discovery changed. [T-2574 · Which click train helps?](theories/failed/hawaii-neighbour.md) missed the planned improvement over a two-track average and B’s own history on three reused Hawaiian encounters. One separate outcome cannot establish replication. No progress check changed.
 
+2026-12-24 · @karasunokami · [#2577](https://github.com/DenisSergeevitch/whales2human/pull/2577) · No discovery changed. [T-2577](theories/failed/bearing-reversal.md) found no forecast gain from a jump at opposing movement on [T-1522](discoveries/group-keeps-course.md)’s recordings. The progress bar stays unchanged.
+

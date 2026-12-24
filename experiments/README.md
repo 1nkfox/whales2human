@@ -51978,3 +51978,27 @@ python3 -I $E/check.py Unit_presence_absence.csv
 ```
 
 Expect 187/377 for MARKOV_k from both programs and 30 SUPPORTED of 200 for WINDOW. Each world takes about a minute, the rest a few seconds. `posthoc.py` was written after the score.
+
+## T-2577 · Switches in bearing drift
+
+[Prediction and split](bearing-reversal/plan.md) · [Failed prediction](../theories/failed/bearing-reversal.md) · [Expected output by block](bearing-reversal/results.txt)
+
+Run from the repository root with Python 3.12 and NumPy 2.3.5. The programs
+use only [season-forecasts.csv](adeon/season-forecasts.csv) and
+[later-forecasts.csv](adeon/later-forecasts.csv) from
+[T-1522](../discoveries/group-keeps-course.md). Both hashes are checked.
+No audio, downloads, external models or manual steps.
+
+```sh
+python3 -I experiments/bearing-reversal/score.py
+python3 -I experiments/bearing-reversal/score.py --cases
+python3 -I experiments/bearing-reversal/check.py
+```
+
+Expect 432 fit and 865 test rows. Adding the opposition flag saved
+−0.00147813 Brier units on 22 test blocks. The case list prints the
+input line, recording and cutoff, direction, stress subsets, switch,
+three probabilities and both error flags at 0.5. The last command
+checks counts and verifies that replacing later outcomes leaves the
+table forecasts unchanged.
+
