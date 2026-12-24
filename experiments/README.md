@@ -41972,7 +41972,7 @@ python $E/stop_other_sea.py $T          # -1.4, p .0039, repeated
 python $E/recount.py $T                 # -1.424, p .0040
 python $E/attack.py $T
 python $E/shape.py $T
-python $E/ends.py $T                  # only the companion's hunts dealt: -0.4 against the real -1.4, p .001
+python $E/ends.py $T                  # only the companion's hunts dealt: -0.5 against the real -1.4, p .004, half a minute on six cores
 python $E/feasible.py $T              # dealt hunts must fit before the next dive, three minutes
 python -W ignore $E/fits.py "$D/clall.txt" "$D/S06"   # the same rule in T-1229, T-1434 and T-1642, needs scipy
 python $E/far.py "$D/GOC"               # whales kilometres apart, and a second group
