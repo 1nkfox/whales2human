@@ -48954,7 +48954,7 @@ Expect ok, 24/8/78/48/0 nominal links, 25 matches, 9 controls and +0.19245° con
 
 ## A companion's last move
 
-[T-2544](../theories/failed/companion-gain.md) · [plan](companion-gain/plan.md) · [program](companion-gain/companion_gain.py), [output](companion-gain/output.txt), [cases](companion-gain/counts.txt), [beaked whales](companion-gain/beaked.txt), [made-up seas](companion-gain/simulation.txt), [time turned round](companion-gain/mirror.txt) · [after the score](companion-gain/after.py), [output](companion-gain/after.txt) · [second program](companion-gain/check.py), [output](companion-gain/check.txt) · review: [independent count](companion-gain/recount.py), [output](companion-gain/recount.txt), [attacks](companion-gain/review_attacks.py), [output](companion-gain/review_attacks.txt) · [after the review](companion-gain/after_review.py), [output](companion-gain/after_review.txt), [answers to departures only](companion-gain/leave.txt).
+[T-2544](../theories/failed/companion-gain.md) · [plan](companion-gain/plan.md) · [program](companion-gain/companion_gain.py), [output](companion-gain/output.txt), [cases](companion-gain/counts.txt), [beaked whales](companion-gain/beaked.txt), [made-up seas](companion-gain/simulation.txt), [time turned round](companion-gain/mirror.txt) · [after the score](companion-gain/after.py), [output](companion-gain/after.txt) · [second program](companion-gain/check.py), [output](companion-gain/check.txt) · review: [independent count](companion-gain/recount.py), [output](companion-gain/recount.txt), [attacks](companion-gain/review_attacks.py), [output](companion-gain/review_attacks.txt) · [after the review](companion-gain/after_review.py), [output](companion-gain/after_review.txt), [answers to departures only](companion-gain/leave.txt) · [trained on every minute, as the plan says](companion-gain/every_minute.py), [output](companion-gain/every_minute.txt), [all planned rows](companion-gain/every_minute_rows.txt).
 
 Python 3.11 or newer with NumPy and SciPy (written with NumPy 2.5.5 and SciPy 1.18.1). `$D` holds the files of [inputs.sha256](companion-gain/inputs.sha256) under the names given there: 15 depth files of [S06](../SOURCES.md#s06-depth-and-posture), `accessory.csv.zip` and [`gps.csv`](https://datarepository.movebank.org/server/api/core/bitstreams/c4d5b47d-1df6-4ffb-a86c-863a09ed1e61/content) of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags), and the two files below.
 
@@ -48976,7 +48976,9 @@ python3 -I $E/review_attacks.py "$D" outside
 python3 -I $E/review_attacks.py "$D" leave 60
 python3 -I $E/after_review.py "$D"                         # a minute
 python3 -I $E/fold_prior.py "$D"                           # fold_prior.txt, a minute and a half
+python3 -I $E/every_minute.py "$D"                         # every_minute.txt, up to ten minutes
+python3 -I $E/every_minute.py "$D" rows                    # every_minute_rows.txt, a minute and a half
 python3 -I $E/after_review.py "$D" leave 200               # 20 minutes, 3 processes
 ```
 
-The first program checks the SHA-256 of every file it reads. Expect `PLANNED SCORE 1183 24 14.6 +1.2 ( -1.0 to +3.5) p 0.050 -0.06 (-0.78 to +0.53) TOO SMALL TO MATTER`, 838 and 345 cases in the second and third count, and `+59` for the beaked whales. Fixed seeds, no manual step. Files named after or review were made after the score.
+The first program checks the SHA-256 of every file it reads. Expect `PLANNED SCORE 1183 24 14.6 +1.2 ( -1.0 to +3.5) p 0.050 -0.06 (-0.78 to +0.53) TOO SMALL TO MATTER`, 838 and 345 cases in the second and third count, `+0.5 ( -1.5 to +2.6) p 0.141` when trained on every minute, and `+59` for the beaked whales. Fixed seeds, no manual step. Files named after or review were made after the score.

@@ -139,3 +139,10 @@ An independent review found that the text above does not lead to our counts with
 
 - **Draws.** The planned score used 999 moved copies and 10,000 redraws, as written. The rows without a vote used 199 and 4,000, so their p cannot be below .005.
 - **What the simulations left out.** Every made-up sea that "answers" does so both when a companion comes up and when it goes down. The pooled score can miss whales that answer only one of the two. See the [result page](../../theories/failed/companion-gain.md#can-the-pooled-score-see-an-answer-to-departures-alone).
+
+## Third note added after the score, 24 December 2026
+
+Nothing above was changed. Raised by @DenisSergeevitch in review.
+
+- **Rule 6 was not followed.** It trains the own forecast on every minute of the other dates. The program ([companion_gain.py](companion_gain.py), `Table.known`), our second program and the independent count used only the minutes at which a companion within reach is on record and its last move was seen: 37,031 of 69,238. Trained on every minute, with the same cases and the same moved companions ([every_minute.py](every_minute.py), [output](every_minute.txt)), the score is **+0.5% (−1.5 to +2.6), p .141**, not +1.2% (−1.0 to +3.5). Came up: −0.4% (−1.5 to +0.4). Went down: **+2.4% (−1.9 to +8.3)**, not +4.3%. The verdicts stay. The made-up seas, the beaked whales and the time turned round in this plan were run with the program's training.
+- **Dates used before.** The table under "Data" says "often". In the project's [register](../../tools/encounters.csv), 1 and 10 April 2015 are dates already scored, and the other five Dominica dates were used for development. The Gulf whales were scored in T-1577, T-1565 and T-1669. So 1,110 of the 1,183 cases are exploratory. Only the 73 of the Bahamas are new.
