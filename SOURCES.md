@@ -9979,8 +9979,16 @@ One row for each of 15,945 heartbeats of five blue whales and four humpbacks by 
 
 ## S2732L Daily lightning counts
 
-**Vaisala National Lightning Detection Network**, daily counts of cloud-to-ground strikes per 0.1 degree in the [Severe Weather Data Inventory](https://www.ncei.noaa.gov/products/severe-weather-data-inventory) of NOAA National Centers for Environmental Information, files `nldn-tiles-2010.csv.gz` to `nldn-tiles-2017.csv.gz` from the [public folder](https://www.ncei.noaa.gov/pub/data/swdi/database-csv/v2/), 24 December 2026. The single strikes are not public, the counts are. Link only. The days are UTC.
+**Vaisala National Lightning Detection Network**, daily counts of cloud-to-ground strikes per 0.1 degree in the [Severe Weather Data Inventory](https://www.ncei.noaa.gov/products/severe-weather-data-inventory) of NOAA National Centers for Environmental Information, files `nldn-tiles-2010.csv.gz` to `nldn-tiles-2017.csv.gz` from the [public folder](https://www.ncei.noaa.gov/pub/data/swdi/database-csv/v2/), 24 December 2026. The single strikes are not public, the counts are. Link only. The days are UTC. SHA-256 of the files as downloaded:
 
+- `nldn-tiles-2010.csv.gz`: `2eeb883b4a30166501b494c4923fa39c2c569f53c5abe5a3ef1979ee6a6e4ada`
+- `nldn-tiles-2011.csv.gz`: `79f6c240c8d3eac22546daaef58267255cc2d2179a18a774396bd288930d1002`
+- `nldn-tiles-2012.csv.gz`: `036be9c7b9bddd444b185bde05679b73f8cb8f6aa7f0353051b214e61691d8fa`
+- `nldn-tiles-2013.csv.gz`: `2c3bc7f418c939a2886c6704200f527488d6e818e18c1d066d71bbc02ad280d9`
+- `nldn-tiles-2014.csv.gz`: `20660237637d2287f737c3c169daa1195f2ba5c7e00ba5308488ee34ef0224f2`
+- `nldn-tiles-2015.csv.gz`: `1e770a888575fda1c4dc08391a5d251f20568ae0c76c561d3f2dfe7f43382c16`
+- `nldn-tiles-2016.csv.gz`: `be50ec161328171323a912614dcc73f3b902fd21ea1f3272ac39a289d486c7e7`
+- `nldn-tiles-2017.csv.gz`: `4396d73d9d40d1ccdfbb224ef06d5cd00f5ddeb4aed5dee2b32c662a345c8f5b`
 - [T-2732](theories/failed/gulf-calendar.md) counts strikes within 15 km and at 60 to 120 km from the recorders of [S397G](#s397g-gulf-click-classes).
 
 ## S1850K Killer whale tags

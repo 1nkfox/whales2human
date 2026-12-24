@@ -22,4 +22,6 @@ python3 -I ../thunder/score.py hours.csv near.csv --control --real
 python3 -I check.py hours.csv kp.txt near.csv
 ```
 
+`check.py` was corrected on 25 December 2026. Its first version laid whale days from 06:00 UTC over Kp and lightning days from 00:00 UTC. It now uses UTC days for both and local days (UTC-6) for the weekend only. The lines marked WITHDRAWN in its output repeat the first version. `score.py`, `storms16.py` and `thunder/score.py` are unchanged. The first and the last use UTC days on both sides. The Cornell table behind `storms16.py` does not state its time zone.
+
 Expected: [control](results/control.txt), [week and storms](results/real.txt), [weekends at 16 recorders](results/cornell.txt), [storms at 16 recorders](results/storms16.txt), [second program](results/check.txt), [thunder](../thunder/results/score.txt).
