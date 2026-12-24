@@ -211,6 +211,21 @@ Expect 199 qualifying shallow runs and class counts of 173 / 0 / 0 / 26 for full
 python -B -I experiments/surface_event_detachment_coverage.py --retag "$D/retag.csv" --tags "$D/S06"
 ```
 
+## Push from outside
+
+[T-2507](../theories/current/push-from-outside.md) · [plan](push-from-outside/plan.md) · [program](push-from-outside/push.py), [output](push-from-outside/output.txt), [checks on made-up cases](push-from-outside/check-output.txt) · [chosen after the score](push-from-outside/after.py), [output](push-from-outside/after-output.txt) · [independent recount](push-from-outside/check.py), [output](push-from-outside/check.txt) · [after the review](push-from-outside/followup.py), [output](push-from-outside/followup.txt). Input: `data.zip` of [S2507D](../SOURCES.md#s2507d-dolphins-and-sonar-pings), unpacked into `CSV_DIR` outside this repository. `push.py` and `after.py` need numpy 2.x, the other two only Python 3.11 or newer.
+
+```sh
+shasum -a 256 data.zip   # 3da91aa602561a4b85ed4de795cbc702af929f24c61309c5e792332e32f75abc
+python3 -I experiments/push-from-outside/push.py CSV_DIR check      # about 30 s, does not use the sonar minutes
+python3 -I experiments/push-from-outside/push.py CSV_DIR score      # about 2 s
+python3 -I experiments/push-from-outside/after.py CSV_DIR
+python3 -I experiments/push-from-outside/check.py CSV_DIR
+python3 -I experiments/push-from-outside/followup.py CSV_DIR
+```
+
+Expect `slope of the later level on the burst 0.420` and `share +0.50 (-3.34 to +1.94): undecided`. Fixed seeds, no manual step.
+
 ## Common scale drift and relative tempo convergence
 
 [T02 · S01 exploratory test](../theories/failed/tempo-drift-convergence.md) ·
@@ -43303,7 +43318,7 @@ python3 -I experiments/shared_pause_check.py "$D"
 python3 -I experiments/shared_pause_posthoc.py "$D"
 ```
 
-Expect 3,933 rows, 157 without a role or `Focal`, 59 after release, 36 in ties and **1,049** arrivals with 415 role changes. On all pauses the gain is +0.045329 on 11 of 12 dates. In the shared range (10th–90th percentiles of both outcomes) it is **+0.006827** on 8 of 11 dates, permutation **2/1000** (seed 20261222), and the verdict is **SUPPORTED (exploratory)**. The main script runs in about 30 s with 1,000 permutations. The recount finds the same counts, +0.006788 in the shared range and 1/1000, about 25 s. `--details` lists every arrival with its S19A line (the header is line 1). The post hoc script takes about 100 s. It gives the role-change table by pause and the fixed lower limits (2.5–10 s: +0.000633, 49/200). The [results page](../theories/current/shared-pause.md) explains them.
+Expect 3,933 rows, 157 without a role or `Focal`, 59 after release, 36 in ties and **1,049** arrivals with 415 role changes. On all pauses the gain is +0.045329 on 11 of 12 dates. In the shared range (10th–90th percentiles of both outcomes) it is **+0.006827** on 8 of 11 dates, permutation **1/1000** (seed 20261222), and the verdict is **SUPPORTED (exploratory)**. Until 24 December 2026 the count was 0 to 3 from start to start, 2 on the page, and some starts ended in an error ([why](run-twice/README.md)). The main script runs in about 30 s with 1,000 permutations. The recount finds the same counts, +0.006788 in the shared range and 1/1000, about 25 s. `--details` lists every arrival with its S19A line (the header is line 1). The post hoc script takes about 100 s. It gives the role-change table by pause and the fixed lower limits (2.5–10 s: +0.000633, 44/200, on the page 49). The [results page](../theories/current/shared-pause.md) explains them.
 
 ## Peak placement
 
@@ -43613,7 +43628,7 @@ python -I experiments/turn_speed_check.py sperm-whale-dialogues.csv
 ```
 
 The first line also takes `chorus` or `quick`. Expect **ratio 2.080, without replies 2.047, rhythm is enough** from the second line
-and **2.080 against 2.049** from the third. Each takes under a minute.
+and **2.080 against 2.047** from the third. Each takes under a minute. *(2026-12-24, [#2508](https://github.com/DenisSergeevitch/whales2human/pull/2508): 2.049 before, since the third program shuffled in another order at every start. Mended.)*
 
 ## T-1278 Planted following in four listener tests
 
@@ -48237,6 +48252,17 @@ python $E/ends.py "$D/clall.txt" "$D/S06"                      # the companion's
 python $E/apart.py "$D/clall.txt" "$D/S06"                     # 17 tags: 103 silences of 8 min, none without a climb
 ```
 
+## Run twice
+
+[Do merged programs print the same numbers twice?](run-twice/README.md) · [Plan](run-twice/plan.md) · [All commands](run-twice/runs.csv) · [The error in T-1268](run-twice/shared-pause.txt)
+
+```sh
+python3 experiments/run-twice/scan.py                 # loops over sets in programs with random numbers, DRAWS where the draw is inside
+for h in 0 1 2; do PYTHONHASHSEED=$h python3 experiments/shared_pause.py "$D" | grep PERMUTATION; done   # 1/1000 each time
+```
+
+Leave out `-I` when you set `PYTHONHASHSEED`, since `-I` ignores it. S19A only for the second command, about 10 s a run on eight cores.
+
 ## Two overlapping openings
 
 [T02 · Which sounds could arrive in time?](../theories/current/prefix-tracks.md) · [Screen](prefix-tracks-plan.md) · [Three other phones](prefix-phones-plan.md) · [Missing partners](prefix-partners-plan.md) · [Counts and controls](prefix-checks.md) · [Geometry](prefix-geometry.md) · @ZabelinK with OpenAI Codex
@@ -49925,6 +49951,29 @@ python3 -I experiments/quiet-sectors/summary.py --steered
 Expect 1/52 vs 0.14286 from rotated directions. The original rule
 recovered 0/171 quiet implants. A post hoc search with joint steering
 found 5/52 vs 0.95202 and recovered 10/171.
+
+## T-2506 Called over
+
+[Result](../theories/failed/called-over.md) · [plan](called-over/plan.md) · [program](called-over/score.py), [output](called-over/output.txt), [made-up copies](called-over/worlds.txt) · [after the score](called-over/posthoc.py), [output](called-over/posthoc.txt) · [second count](called-over/recount.py), [output](called-over/recount.txt) · [review](called-over/check.py), [output](called-over/check.txt) · [bunched reactions](called-over/check_clustered.py), [output](called-over/check_clustered.txt) · before a rounding fix: [output](called-over/output-before-fix.txt), [copies](called-over/worlds-before-fix.txt).
+
+Python 3.11 or newer with `xlrd==2.0.2`, and `numpy` for the second count. Nothing is fetched. `$D` holds, under these names:
+
+- `S19A/dswp-2014-2016-retagged-maor-2025.csv`, [S19A](../SOURCES.md#s19a-retagged-deployment)
+- `S04/`, the 27 May sheets of [S04](../SOURCES.md#s04-may-recordings) in [inputs.sha256](inputs.sha256)
+- `Remote/`, the 33 `.xls` sheets of [S62R](../SOURCES.md#s62r-remote-codas) in [paired-opening.sha256](paired-opening.sha256)
+- `S05/Haifa_annotations.csv`, [S05](../SOURCES.md#s05-birth-encounter)
+
+```sh
+python3 -I experiments/called-over/score.py "$D" --counts
+python3 -I experiments/called-over/score.py "$D" --score           # seconds
+python3 -I experiments/called-over/score.py "$D" --worlds 100      # some 10 minutes, 3 processes
+python3 -I experiments/called-over/posthoc.py "$D" --worlds 100
+python3 -I experiments/called-over/recount.py "$D"
+python3 -I experiments/called-over/check.py "$D"
+python3 -I experiments/called-over/check_clustered.py experiments/called-over "$D"
+```
+
+Expect `three together 485 87` with `-0.6 (-1.7 to +0.3)` and `-0.7 (-2.1 to +0.2)`, then `verdict, three together: no | birth: no`. `score.py`, `posthoc.py` and `check_clustered.py` stop on an input with another SHA-256. The two recounts do not check it. Fixed seeds, no manual step.
 
 ## Fault audit
 
