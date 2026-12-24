@@ -56,6 +56,8 @@ calls from one date cannot establish biological change.
 
 [Annotation check](id-offerlabels.md) finds no disputed dual credit under either screen in the relevant templates. All 333 test calls come from a single tag. This does not independently confirm the source.
 
+[Deleting each training date](id-offerstable.md) leaves 55 correct names among 73 offers on 2,676 queries. Only two offers survive after 2010 and both are wrong. All 138 March 2 errors are removed by insufficient reference coverage alone.
+
 ## Replay
 
 Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.

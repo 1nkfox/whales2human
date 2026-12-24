@@ -1,6 +1,6 @@
 # Stable offers beat daily thinning but lose every late hit
 
-[Plan 21f9bb9ac](id-offerstable-plan.md) · [Code](id_offerstable.py) · [Queries](id-offerstable-queries.csv) · [1,573 refits](id-offerstable-trace.csv) · [Coverage and losses](id-offerstable-summary.csv) · [Exact allocation comparisons](id-offerstable-comparisons.csv)
+[Plan 5a4eb18d8](id-offerstable-plan.md) · [Code](id_offerstable.py) · [Queries](id-offerstable-queries.csv) · [1,573 refits](id-offerstable-trace.csv) · [Coverage and losses](id-offerstable-summary.csv) · [Exact allocation comparisons](id-offerstable-comparisons.csv)
 
 On 2,676 named S01 calls, deleting each gallery date in turn and
 requiring the same #2333 offer after every refit retains **55 hits
@@ -39,7 +39,7 @@ for 55 hits, unchanged without March 2. This clears the planned
 comparison, with little improvement on missing names. It measures
 random allocation on fixed calls. Repeated calls are dependent.
 
-[Post hoc concentration check 55803f502](id-offerstable-concentration-plan.md)
+[Post hoc concentration check 02770f362](id-offerstable-concentration-plan.md)
 finds 34 hits on 5562 and 15 on 5722. Without 5562 the gain falls
 to 21 vs 19.31 expected (tail 0.226). Without February 11, 2010
 it falls to 35 vs 33.44 (0.251). These exclusions retain fitted
@@ -50,4 +50,4 @@ and rival radii on the supplied unit/type/count catalogue. No missing
 name is artificially deleted. Reused [S01](../SOURCES.md#s01-dominica-dialogues)
 labels from Gero and colleagues cannot establish physical identity.
 
-Run `../inputs/env/bin/python -IB experiments/id_offerstable.py ../inputs`.
+Run `python3 -IB experiments/id_offerstable.py ../inputs`.

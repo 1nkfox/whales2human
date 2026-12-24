@@ -33,4 +33,4 @@ ID, missing templates, 5586, era and excluding March 2, 2015 from
 evaluation. A useful geometric gain requires more hits than random
 among support survivors both overall and after that date exclusion.
 Conditional allocation diagnostics cannot establish independent
-caller identity. Run `../inputs/env/bin/python -IB experiments/id_offerstable.py ../inputs`.
+caller identity. Run `python3 -IB experiments/id_offerstable.py ../inputs`.
