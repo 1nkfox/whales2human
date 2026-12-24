@@ -1302,6 +1302,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-2082 · Withdrawal after a feeding buzz](before-buzz.md) | A 5 m adjustment saved 0.41 m off Norway vs 0.93 m at rotated times. On both dates it made repeating the last minute of travel worse. | Separate matches known before the buzz (83/187) from those found later. Measure actual reception. |
 | [T-2004 · Depth retracing](next-dives.md) | Buzz adjustment gained 0.017 of the required 1 m². | Check stroke agreement and direct arrivals on new paired dives. |
 | [T-2480 · Turn back toward a coda](contact-direction.md) | On eight starts, adding 5° toward the apparent caller after a turn away raised error from 74.94 to 115.67 deg². No reversal of whole chunks beat history. | Verify both tracks and the sound source independently. Compare geometry alone. |
+| [Partner silence · When one whale stops clicking, the other soon stops](partner-silence.md) | 42/110 endings within ten minutes vs 40.42 at the same point of the listener's other bouts, *p* = .143 over ten dates. Bouts begun together ended together in 24/31, as elapsed time alone predicts (25.19). | Whole clicking bouts have continuous coverage, so silence can be scored. Test quick joint endings with measured distance. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
 
