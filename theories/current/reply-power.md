@@ -100,7 +100,7 @@ With 10,000 worlds the error is about .2 points, so T-264 cannot be told from 5%
 
 - **The recount finds a planted .3 much more often in some tests:** 44 / 47 of 60 worlds against our 12 / 18 for T-253, 43 / 48 against 23 / 27 for T-251, 40 / 43 against 29 / 29 for T-264. **The controls are a likely reason.** The tests shuffle a cue only among calls of one date *and* one class of click count, and rotate it only within one recording and voice. This page did not say so, and the recount was built from its text. With looser controls, a shuffle anywhere in the date and a rotation of the whole date, our own worlds come close to the recount (post hoc, shared / own):
 
-| Found at .3, of 60 | The tests' own controls | Looser controls | Recount |
+| Found at .3, of 60 | The tests' own controls | Looser controls | Recount, order as in the note |
 | --- | ---: | ---: | ---: |
 | T-253 | 12 / 18 | 42 / 38 | 44 / 47 |
 | T-251 | 23 / 27 | 49 / 47 | 43 / 48 |
@@ -108,6 +108,7 @@ With 10,000 worlds the error is about .2 points, so T-264 cannot be told from 5%
 | T-262, for comparison | 59 / 58 | 59 / 59 | not listed in the note |
 
 We have not seen the code of the recount, so this is not confirmed. The *found* column above stands, because it uses the controls of the real tests. It also shows a price: strict controls keep part of a real effect, for T-253 most of it in the shuffle and for T-251 in the rotation.
+
 - With no effect it gave SUPPORT in 2 of 2,160 worlds, we had 0 of 2,400. It rules out doubled odds by the gain in 9 of 13 tests, where our gain count had 8.
 
 ## Limits
