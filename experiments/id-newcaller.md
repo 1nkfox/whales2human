@@ -48,6 +48,8 @@ or behavior from Gero and colleagues' catalogue labels.
 
 [Removing the unit restriction](id-newglobal.md) extends coverage to 109 missing-template calls on 13 dates. Among calls from IDs on their first recorded date only 84 of 793 qualify, and the normalized shape score gives an AUC of 0.491 by date.
 
+[A chronological rejection test](id-newreject.md) compares raw and relative distance against their medians on previously observed returns. On 2,131 queries with comparable support, adding the raw cutoff to #2333 removes two wrong names and two correct names. Neither cutoff improves the late decisions on common support.
+
 ## Replay
 
 From the repository root use Python 3.11 and `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)). The script verifies the input checksum.

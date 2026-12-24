@@ -1,6 +1,6 @@
 # The raw median removes two errors and two hits on calibrated calls
 
-The higher raw AUC in newglobal f03c0c9b4 came from ranking
+The higher raw AUC in newglobal 4306542f5 came from ranking
 mixed comparisons within dates. A rolling cutoff must also transfer
 across dates and changing candidate pools. The [fixed median](id-newreject-plan.md)
 fails to maintain hits while reducing errors.
@@ -41,7 +41,7 @@ removes any #2333 offer on 1,108 calibrated late calls.
 
 ## Reproduction and limits
 
-Run `../inputs/env/bin/python -IB experiments/id_newreject.py ../inputs`.
+Run `python3 -IB experiments/id_newreject.py ../inputs`.
 The [script](id_newreject.py) uses the Dominica Sperm Whale Project
 [S01](../SOURCES.md#s01-dominica-dialogues) catalogue. It fixes a
 supplied type and count and scores all units together before updating

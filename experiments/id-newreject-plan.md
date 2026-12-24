@@ -1,6 +1,6 @@
 # Does raw shape distance support rejection without a unit?
 
-Post hoc follow-up for @alitsvin after newglobal f03c0c9b4 (raw
+Post hoc follow-up for @alitsvin after newglobal 4306542f5 (raw
 .672, relative .572 by date on mixed pairs). Offerglobal tested
 fixed radii and deletion stability. Offermargin calibrated a quota
 on local survivors. Calfshadow used a newcomer extreme in S24G,
@@ -30,4 +30,4 @@ precision on issuing dates only. Separate before 2011 and after
 hits would dominate. Otherwise quantify the tradeoff. Archive
 labels are assumed available after each date.
 
-Run `../inputs/env/bin/python -IB experiments/id_newreject.py ../inputs`.
+Run `python3 -IB experiments/id_newreject.py ../inputs`.
