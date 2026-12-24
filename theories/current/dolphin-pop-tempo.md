@@ -128,7 +128,7 @@ All of this was chosen after the score, among many looks ([output](../../experim
 
 - **The average tempo of the two males differs by 5%.** Going one for one alone would leave about 10% (p below .01). Partners taken from other trains of the same two males differ by 12% (p .0002).
 - **The slow trend of a train agrees**, r = 0.75 against about 0.1 (p .003 to .01). Our planned test is nearly blind to this: when made-up males share the whole trend and nothing else, it says "follow" in only 25% of tables. So it speaks only about quick changes from pop to pop.
-- **They go one for one more often than two trains laid over each other at random**, 95% of steps against 83%. Going one for one may itself be the coordination. Two lone trains do it to the end in 14% of random pairs at six intervals and 3% at thirteen.
+- **They go one for one more often than two trains laid over each other at random**, 95% of steps against 83%. Going one for one may itself be the coordination. Two lone trains do it to the end in 15% of random pairs at six intervals and 4% at thirteen (14% and 3% with the extra line of our program).
 
 The first two points stay without the odd train ([follow-up](../../experiments/dolphin-pop-tempo/followup.txt)).
 
