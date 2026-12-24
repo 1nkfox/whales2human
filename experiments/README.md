@@ -51588,6 +51588,26 @@ python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
 
+## The next collection
+
+[T-2551](../theories/current/next-collection.md) · [plan](next-collection/plan.md) · [program](next-collection/nextsea.py), [counts](next-collection/counts.txt), [made-up worlds](next-collection/test.txt), [score](next-collection/output.txt) · [after the score](next-collection/attack.py), [output](next-collection/attack.txt) · [second count](next-collection/check.py), [output](next-collection/check.txt) · [two open details](next-collection/open_choices.py), [output](next-collection/open_choices.txt) · [all open rules](next-collection/method_choices.py), [output](next-collection/method_choices.txt) · by the reviewing agent: [recount](next-collection/review_check.py), [output](next-collection/review_check.txt), [further checks](next-collection/review_attack.py), [output](next-collection/review_attack.txt). Python 3.11 or newer, standard library only.
+
+`$D` holds the files at the paths listed at the top of `nextsea.py`, and `joyce-bahamas-4989990/TAGS.csv`. Where to get them: [S2551G](../SOURCES.md#s2551g-gulf-of-mexico-positions), [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) (`gps.csv`), [S2551B](../SOURCES.md#s2551b-bahamas-positions), [S2551A](../SOURCES.md#s2551a-azores-modelled-tracks).
+
+```sh
+python3 -I experiments/next-collection/nextsea.py counts "$D"
+python3 -I experiments/next-collection/nextsea.py test "$D"      # about a minute
+python3 -I experiments/next-collection/nextsea.py score "$D"
+python3 -I experiments/next-collection/attack.py "$D"
+python3 -I experiments/next-collection/check.py "$D"
+python3 -I experiments/next-collection/open_choices.py "$D"
+python3 -I experiments/next-collection/method_choices.py "$D"
+python3 -I experiments/next-collection/review_check.py "$D"
+python3 -I experiments/next-collection/review_attack.py "$D"
+```
+
+Expect `steps of all pairs that report together: 3469, of them within 20 km: 911`, `VERDICT UNDECIDED` and `outside the Gulf of Mexico, 6 seasons: average +0.90 (+0.71 to +0.97)`. Each output matches the committed file byte for byte. `nextsea.py` stops if an input has another hash. Fixed seeds, no manual step.
+
 ## Position in a sparring video
 
 [T02 · #2548](../theories/failed/sparring-view.md) · [Rules](sparring-view-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring) · [Checked files](sparring-view.sha256). Tested with Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external data directory and run
