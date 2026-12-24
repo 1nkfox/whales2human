@@ -32,6 +32,8 @@ By the rule fixed before the score, the published result **rests on the failed d
 - They are as loud as the others, median 160.6 dB for both.
 - They come like tosses of a coin: the next click is also at ±90° in 45% of cases after such a click, and in 43% after any other. A second whale at that place would click in runs of its own.
 
+- The detector itself treats them differently. @hey-dmitri, with OpenAI Codex, [looked up](https://github.com/DenisSergeevitch/whales2human/pull/2381#issuecomment-8021750421) the error it gives for each direction, and [our count](../../experiments/kogia-alternation/bearing_error.txt) agrees. An error of exactly 0 occurs only at ±90°: 183 of 9,221 clicks there, in 10 of 23 recordings, and none of 11,718 elsewhere. The usual error there is about 1.5 times as large as elsewhere, in every recording. **This does not prove a failure.** What the column means is not documented to us, and a real direction near the end of the scale may also have a larger error. The commenter's own stricter rule, fixed before the look, was not met.
+
 This is our reading of the numbers. We have not heard the sound or asked the authors.
 
 ## Does the test still see real turns?

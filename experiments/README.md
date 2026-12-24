@@ -24,6 +24,7 @@ git -C "$D/kogia" checkout 2cfb8ddf1ad918893fdce27f6d3c4c0144a30a85
 python3 -I experiments/kogia-alternation/score.py "$D/kogia" --procs 8      # under a CPU minute
 python3 -I experiments/kogia-alternation/posthoc.py "$D/kogia" --procs 8
 python3 -I experiments/kogia-alternation/check.py "$D/kogia"
+python3 -I experiments/kogia-alternation/bearing_error.py "$D/kogia"      # bearing_error.txt
 ```
 
 The commit fixes the click databases; the first two programs also verify the table of recordings. Expect `gate: PASSED`, `all whole: p <= .05 in 21 of 23`, `clean whole: p <= .05 in 2 of 23`. Fixed seeds, no manual step.
