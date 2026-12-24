@@ -32,7 +32,7 @@ Published program, unchanged. Records end where the tag came off ([T-2428](https
 
 ## Trying to break it
 
-All of these were in the plan.
+All but one of these were in the plan.
 
 | | Score | Needed | p |
 | --- | ---: | ---: | ---: |
@@ -42,12 +42,14 @@ All of these were in the plan.
 | Against strangers at the same time of day | +.479 | +.364 | .003 |
 | The common direction of all whales taken away first | +.420 | +.194 | .0004 |
 | [Second program](check.py), course from the raw axes | +.478 | +.342 | .003 |
+| **Without the published posture,** course of the nose from raw gravity, field and pressure (added, [plan](plan.md#added-on-24-december-after-the-score)) | +.478 | +.338 | .0017 |
 | **Seven dates,** the accelerometer wrong on all three broken tags | +.540 | +.270 | < .001 |
 | 106b by the magnetometer | +.478 | +.272 | < .001 |
 | 119b by the magnetometer | +.405 | +.237 | .0005 |
 | Both by the magnetometer | +.343 | +.240 | .003 |
 | The magnetometer wrong on all three | +.257 | +.251 | .045 |
 
+- **The drift of the published angles does not make it.** [#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647) by @sergey-nechaev, still open, finds that pitch, roll and heading drift during dives in ten files, three of them in this vote (090a, 091a, 100a). Both our programs read these angles. [nose.py](nose.py) does not: in each dive it finds the direction on the tag along which gravity explains the vertical speed best, as that work proposes, and follows it with the raw compass. It explains 61 to 99% of the vertical speed in every dive, and the published heading is off by 8 degrees or less on average over a dive ([noses](results/nose-fit.txt), [score](results/nose.txt)). The rule was pushed in [`b2cdf3b4b`](https://github.com/Danikanik/whales2human/commit/b2cdf3b4b) before this run. The second score passes too (+.15, p .003), the third does not.
 - **With seven dates the answer no longer hangs on a tag.** It passes with every repair we tried, the last one only just. Which sensor is wrong is the question of [#2654](https://github.com/DenisSergeevitch/whales2human/pull/2654).
 - **All whales here lean to the west-northwest** (295 degrees from magnetic north, a mean length of .28). So strangers agree a little too. Taking that direction away lowers the companions to +.42 and the strangers to below zero.
 - The second score passes in the four dates and with four of the five repairs of the seven dates. With the magnetometer wrong on all three it does not (+.07, p .08).
@@ -65,6 +67,7 @@ All of these were in the plan.
 ```sh
 python3 -B experiments/course-sound/course_sound.py "$MAIN/tools/s06.py" "$D" sound      # 2 minutes. Then blind, seven (10), breaks (7), rivals (1)
 python3 -B experiments/course-sound/check.py "$D/S06"
+python3 -B experiments/course-sound/nose.py "$MAIN/tools/s06.py" "$D" vote      # 2 minutes. fit: the noses alone, no companions
 ```
 
 `$MAIN` is a checkout of today's main, `$D` as [for T-1614](../README.md#do-tagged-whales-share-a-course): the prh files of [S06](../../SOURCES.md#s06-depth-and-posture) and the [S19A](../../SOURCES.md#s19a-retagged-deployment) table as `s19a.csv`. Output: [vote](results/sound.txt), [blind run](results/blind.txt), [seven dates](results/seven.txt), [breaks](results/breaks.txt), [rivals](results/rivals.txt), [second program](results/check.txt). Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
