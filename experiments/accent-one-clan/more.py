@@ -103,7 +103,7 @@ for title, names in (("four sets: EC1, 12, fast, slow", [["EC1"], ["12"], FAST, 
 
 print("3. Gaps longer (+) or shorter (-) than the mean of the seven, in %, by number of clicks")
 m = q.groupby(["group", "n"]).speed.mean().unstack().loc[FAST + SLOW]
-print((100 * (np.exp(m - m.mean()) - 1)).round(0).to_string())
+print("\n".join(k.rstrip() for k in (100 * (np.exp(m - m.mean()) - 1)).round(0).to_string().split("\n")))
 print("   by date, mean over the numbers of clicks, own family left out of the mean it is compared with")
 day = []
 for (g, k), p in q.groupby(["group", "day"]):
@@ -114,7 +114,8 @@ for v, g, k in sorted(day):
 print("4. Islands")
 d = pd.read_excel(sys.argv[1], sheet_name="FULL")
 d = d[d.FVUnit.astype(str).isin(f.EC2)]
-print(d.assign(day=d.Year * 10000 + d.Month * 100 + d.Day, LocName=d.LocName.fillna("not given")).groupby([d.FVUnit.astype(str), "LocName"]).day.nunique().to_string())
+islands = d.assign(day=d.Year * 10000 + d.Month * 100 + d.Day, LocName=d.LocName.fillna("not given")).groupby([d.FVUnit.astype(str), "LocName"]).day.nunique().to_string()
+print("\n".join(k.rstrip() for k in islands.split("\n")))
 print("5. The same rhythm made faster, or other rhythms? Gaps of the fast families against the slow ones, in %")
 d = d[d.NumClicks.between(4, 10)].copy()
 d["fam"], d["key"] = d.FVUnit.astype(str), d.Year * 10000 + d.Month * 100 + d.Day
