@@ -24,6 +24,10 @@ Every rival error was a prediction of availability for an unavailable summary. T
 
 The audit establishes the released availability pattern. Automatic i marks are a nominated proxy for candidate second peaks and cannot establish whether a peak was independently recoverable in the audio. The CSV cannot distinguish an export rule from detection or upstream missingness. No summary magnitudes, caller identities or recipient behavior were tested. [#2359](https://github.com/DenisSergeevitch/whales2human/pull/2359) asks about timing order. [#639](https://github.com/DenisSergeevitch/whales2human/pull/639), [#679](https://github.com/DenisSergeevitch/whales2human/pull/679) and [#560](https://github.com/DenisSergeevitch/whales2human/pull/560) used different eligibility rules. The parent length-mixture comparisons stand. A stability comparison across uniform and mixed codas requires per-click peak measurements that also cover mixed strings.
 
+## Downstream scope
+
+24 December 2026. In a [review with Claude Code](https://github.com/DenisSergeevitch/whales2human/pull/2380#issuecomment-8017686113), @sergey-nechaev reported no other uses of `meandist_pk2` or `meandiff_pk2` in their snapshot of `main` and the open PR list at 02:15 UTC. A separate literal search of analysis code at [`5e148211f`](https://github.com/DenisSergeevitch/whales2human/commit/5e148211f9ac6ea885f0f796567c1d0738f62c07) also found no matches. These checks identified no specific published analysis affected by the missingness. Future comparisons using these fields should check which mark strings remain after selection.
+
 ## Replay
 
 Obtain Gašper Beguš's codasp.galapagos.20260423.csv via [S03](../SOURCES.md#s03-galapagos-codas). The programs require the original SHA-256 and Python 3.11 or newer with the standard library. Set S03.csv to the original file path. No source rows are redistributed.
