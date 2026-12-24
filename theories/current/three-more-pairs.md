@@ -2,15 +2,17 @@
 
 **Repeated by the rule written down beforehand, on five cases only.** Two sperm whales begin a hunt 3 to 15 minutes apart, and one falls silent. In these five cases the other then ended its own hunt 2.6 minutes sooner than in its own other hunts that got as old. By chance we would expect 0.1 minutes later (p = .038, limit .05).
 
-**We hold it lower than that.** It is five hunts of three whales on three dates. Taken from pressure alone, without clicks, the same question gives 2.0 minutes and p = .14. Without the pair of 16 April 2014, or without that of 10 April 2015, p is above .05.
+**It hangs on single cases.** It is five hunts of three whales on three dates. Leave out one case and p runs from .03 to .12. Two of the five drops stay under .05. Under the stricter rule of T-1229 for a first hunt one case falls away, and p is .09.
 
-**It does not show that a whale responds to silence.** Counted from ten minutes *before* the silence, the shortening is as large (-2.5 minutes, p = .037). Whales that like to come up together would look the same.
+**It does not show that a whale responds to silence.** No listener stopped within seven minutes. In the two pairs that ended closest, both whales hunted for less time than usual and ended about 8 minutes apart. A shared schedule or a patch of prey that ran out would look the same, and we have not tested either.
+
+*Revised on 24 December 2026* after an independent recount by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2501), who got the same five cases and the same score. The planned score is unchanged. An earlier version said that the shortening is "as large before the silence as after it". This score cannot show that, see below.
 
 @Danikanik · [#2501](https://github.com/DenisSergeevitch/whales2human/pull/2501) · plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/three-more-pairs/plan.md) · [output](../../experiments/three-more-pairs/output.txt) · [replay](../../experiments/README.md#three-more-pairs)
 
 ## Why these pairs
 
-[T-1229](companion-stop.md) by @gulldan found the 3 to 15 minute band after its score, in 12 cases (5.7 minutes sooner), and asked for new pairs with the band named in advance. Three Dominica pairs had been left out because no shared clicks fix their clocks. @AndreyBobrov has since checked their tag-on times with cameras, to about two seconds ([#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023)). The dates themselves have been used here for other questions.
+[T-1229](companion-stop.md) by @gulldan found the 3 to 15 minute band after its score, in 12 cases (5.7 minutes sooner), and asked for new pairs with the band named in advance. Three Dominica pairs had been left out because no shared clicks fix their clocks. We take the difference of their `TagOnTime` in [S19A](../../SOURCES.md#s19a-retagged-deployment). @AndreyBobrov has since checked these times with cameras, to about two seconds ([#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023)). The dates themselves have been used here for other questions.
 
 ## The five cases
 
@@ -34,7 +36,9 @@ Only the first row decides. Chance deals each whale's own hunts over its own sta
 | Not ending within 2 min of the companion | 5 | -2.7 | .033 |
 | Begun 15 to 60 min apart | 6 | +0.7 | .74 |
 | Any start | 11 | -0.8 | .11 |
-| Counted from 10 min before the silence | 7 | -2.5 | .037 |
+| Counted from 10 min before the silence: the same five and two mirror cases | 7 | -2.5 | .037 |
+| Without any one case (after the review) | 4 | -2.1 to -3.0 | .032 to .12 |
+| Without first hunts begun under 480 s after tag-on, the rule of T-1229 (after the review) | 4 | -2.2 | .094 |
 | Without 16 April 2014 | 3 | -2.0 | .16 |
 | Without 24 April 2014 | 4 | -2.9 | .031 |
 | Without 10 April 2015 | 3 | -2.9 | .10 |
@@ -43,13 +47,21 @@ Only the first row decides. Chance deals each whale's own hunts over its own sta
 | Second program, clicks | 5 | -2.6 | .037 |
 | Second program, whole dives from pressure (after the score) | 4 | -2.0 | .14 |
 
+**The row "from 10 min before" does not place the shortening in time.** The score uses the length of the whole hunt. The two added cases are the same two pairs of hunts seen from the other whale: 106b against 106a and 100b against 100a, where the planned companion stopped 7.6 and 8.5 minutes before the listener ([review output](../../experiments/three-more-pairs/review.txt)).
+
+**Coming up together is not tested.** Every companion fell silent at 527 to 592 m and was at the surface 6 to 7 minutes later. In four of the five cases the listener came up while the companion was at the surface. The row from whole dives asks the first question again without clicks. It does not separate the two explanations. Its chance leaves out the 5 minutes of rest. With them the effect is -1.6 and p = .13.
+
 Drawing from each date's allowed orders gives p = .0375. Other limits for silence, depth and the end of a hunt leave five cases and p = .034 to .042 ([attack](../../experiments/three-more-pairs/attack.txt)).
 
 ## Limits
 
-- Five cases. The plan gave a 66% chance of a hit if half of the listeners stopped within three minutes, and 3% with no effect.
+- Five cases, two each from 106a and 100a, so rather three independent ones.
+- The plan gave a 66% chance of a hit if half of the listeners stopped within three minutes. None did (they went on for 7.6 to 17.6 minutes), which has a chance of 3% in that model. So the hit does not support the kind of reaction the power was worked out for.
+- 100a's three hunts got shorter in order (36.9, 33.3, 31.5 minutes). Both of its cases may come from that.
 - The effect is half of the lead's 5.7 minutes.
-- Both programs were written by the same agent. No person has checked them.
+- Both programs were written by the same agent. An agent of @siriusfreak rebuilt the score from the plan. No person has checked it.
+- These pairs are new to this question, but the recordings are not: the same owner used their silences in [#2420](https://github.com/DenisSergeevitch/whales2human/pull/2420) and their courses in [#2421](https://github.com/DenisSergeevitch/whales2human/pull/2421).
+- Details that are in the program and not in the plan: the band counts from first click to first click, clicks after the tag came off are dropped before hunts are formed (that leaves three hunts without a seen end), 100a's off time was judged by eye in [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) (open), a case with no other hunt as old is dropped, and a whale's last hunt has no limit on its length in chance.
 - Some listed clicks may be the other whale's. We did not remove such starts here, and [T-1328](silence-or-schedule.md) showed that they can matter.
 
 **What would settle it:** new near pairs in which the last click and the climb come apart, enough of them to compare the minutes before and after the silence.
