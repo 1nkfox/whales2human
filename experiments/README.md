@@ -19122,6 +19122,38 @@ python3 "$N-experiments/stillness.py" "$N" --only fresh
 
 Use `acc` instead of `mag` to blame the accelerometer. Expect .4548, *p* .0158, and .0301 without 15_061. The other programs and what they should give are in [replays.csv](compass-repair/replays.csv). Their inputs are described in their own sections.
 
+## Posture that drifts
+
+[Ten tags whose posture drifts](../discoveries/drifting-posture.md) needs Python 3.12, NumPy and SciPy. `D/S06` holds the 27 `prh` files of [S06](../SOURCES.md#s06-depth-and-posture) v2 ([checksums](nose-axis/inputs.sha256)), for example from the [archive](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2). `CODAS.csv` is the [S19A](../SOURCES.md#s19a-retagged-deployment) table. Each takes less than a minute.
+
+```sh
+N=experiments/nose-axis
+python3 -I "$N/axis.py" "$D/S06"               # output.txt: the first run
+python3 -I "$N/corners.py" "$D/S06"            # corners.txt: the published turn as a broken line
+python3 -I "$N/slide.py" "$D/S06" --planted    # planted.txt: slides planted in the files with one fixed turn
+python3 -I "$N/slide.py" "$D/S06"              # slide.txt: did the tags slide, and how far off is each file
+python3 -I "$N/second.py" "$D/S06"             # second.txt: did they slide, asked by other code
+python3 -I "$N/frame.py" "$D/S06"              # frame.txt: the repair and its checks
+python3 -I "$N/heading.py" "$D/S06" CODAS.csv  # heading.txt: the new heading against companions
+python3 -I "$N/mix.py" "$D/S06"                # mix.txt: the new angles beside the published roll
+```
+
+The programs also write [dives.csv](nose-axis/dives.csv), [corners.csv](nose-axis/corners.csv), [slides.csv](nose-axis/slides.csv), [nose.csv](nose-axis/nose.csv) and [stays.csv](nose-axis/stays.csv) next to themselves. `nose.csv` has one row for each dive: where the nose is in the tag's own frame, and the least, middle and largest angle between it and the published one. The [plan](nose-axis/plan.md) has all rules.
+
+**In your own program.** This gives a new `pitch` and `head`. Everything else stays as published, so do not combine them with `roll`, `Aw` or `Mw`:
+
+```sh
+python3 - "$D/S06/sw16_133aprh10.mat" <<'EOF'
+import sys
+sys.path.insert(0, "experiments/nose-axis")
+from scipy.io import loadmat
+from frame import put_right
+
+d = put_right(loadmat(sys.argv[1]), "sw16_133a")
+print(d["pitch"].shape, d["head"].shape)
+EOF
+```
+
 ## Overdue return
 
 [T02, #394](../theories/failed/overdue-return.md) · [plan](overdue-return-plan.md).
