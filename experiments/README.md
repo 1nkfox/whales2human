@@ -18806,6 +18806,9 @@ python3 experiments/unseen-turns/season.py write "$D"        # writes course-*.c
 
 ## Neighbours and the course of the group
 
+[**T-1916 input audit and LISTEN check**](turn-audit/README.md) reproduces A, B and the three-season comparison independently. The 396 channel files below cover the first-season focal recordings. The older course also draws on 34 starts outside that list. The 90-minute lookback compares file starts.
+
+
 **Without the audio**, half a minute. [`season_tables.py`](adeon/season_tables.py) reads [every whale and minute](adeon/season-windows.csv), the [pairs](adeon/season-pairs.csv), the [depths](adeon/season-minutes.csv) and the forecasts ([course](adeon/season-forecasts.csv), [depth](adeon/season-dives.csv), [course in 2018-2020](adeon/later-forecasts.csv)).
 
 ```sh
@@ -19774,6 +19777,15 @@ Brier gains round to −.010191, +.000537 and −.020595. Each row gives
 deployment, B and A locators, age in seconds, A age flag, cue, end,
 history numerator over 22 and updated probability. Omitted rows give
 B, A, age, cue and end. Remove `--rows` for summary output.
+
+## T-1170 · Repetition after an interruption
+
+[Full report, inputs and commands](return-identity-results.md) ·
+[Count forecast replay](return-identity-results.md#reproduce-the-count-test) ·
+[Plan](return-identity-plan.md) · [Verdict](../theories/failed/return-identity.md).
+Reconstruct 1,201 EC1 returns and check all 1,433 forecasts across
+S19A and S04. On 207 long gaps the update raised date-mean Brier
+error in both EC1 panels and lowered it on two May days and one EC2 day.
 
 ## Reply sensitivity
 
