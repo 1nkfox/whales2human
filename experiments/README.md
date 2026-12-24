@@ -191,6 +191,21 @@ Expect 199 qualifying shallow runs and class counts of 173 / 0 / 0 / 26 for full
 python -B -I experiments/surface_event_detachment_coverage.py --retag "$D/retag.csv" --tags "$D/S06"
 ```
 
+## Push from outside
+
+[T-2507](../theories/current/push-from-outside.md) · [plan](push-from-outside/plan.md) · [program](push-from-outside/push.py), [output](push-from-outside/output.txt), [checks on made-up cases](push-from-outside/check-output.txt) · [chosen after the score](push-from-outside/after.py), [output](push-from-outside/after-output.txt) · [independent recount](push-from-outside/check.py), [output](push-from-outside/check.txt) · [after the review](push-from-outside/followup.py), [output](push-from-outside/followup.txt). Input: `data.zip` of [S2507D](../SOURCES.md#s2507d-dolphins-and-sonar-pings), unpacked into `CSV_DIR` outside this repository. `push.py` and `after.py` need numpy 2.x, the other two only Python 3.11 or newer.
+
+```sh
+shasum -a 256 data.zip   # 3da91aa602561a4b85ed4de795cbc702af929f24c61309c5e792332e32f75abc
+python3 -I experiments/push-from-outside/push.py CSV_DIR check      # about 30 s, does not use the sonar minutes
+python3 -I experiments/push-from-outside/push.py CSV_DIR score      # about 2 s
+python3 -I experiments/push-from-outside/after.py CSV_DIR
+python3 -I experiments/push-from-outside/check.py CSV_DIR
+python3 -I experiments/push-from-outside/followup.py CSV_DIR
+```
+
+Expect `slope of the later level on the burst 0.420` and `share +0.50 (-3.34 to +1.94): undecided`. Fixed seeds, no manual step.
+
 ## Common scale drift and relative tempo convergence
 
 [T02 · S01 exploratory test](../theories/failed/tempo-drift-convergence.md) ·

@@ -4204,3 +4204,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @NikitaZhidkov · [#2506](https://github.com/DenisSergeevitch/whales2human/pull/2506) · No discovery changed and the progress bar is unchanged. [Called over](theories/failed/called-over.md): a whale that clicks on after another starts to call over it ends its coda early in 4 of 485 (6.8 expected) and adds a click in 6 (9.2 expected). A stop at once and a change of rhythm are not tested. Reused Dominica recordings, no independent encounters, so no listener check passes or falls.
 
+2026-12-24 · [#2507](https://github.com/DenisSergeevitch/whales2human/pull/2507) · No discovery changed and the progress bar is unchanged. [Push from outside](theories/current/push-from-outside.md): dolphins whistle more after a sonar ping, but the data cannot tell whether that burst carries on like a natural one (share 0.50, −3.34 to 1.94). Undecided, and about another species.
+
