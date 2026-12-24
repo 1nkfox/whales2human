@@ -266,7 +266,7 @@ def score(folder):
     t = typed(rows)
     a_end, b_end = (sum(r["last"] for r in t if r["type"] == k) for k in "AB")
     a_all, b_all = (sum(r["type"] == k for r in t) for k in "AB")
-    print(f"as published: A {a_end}/{a_all} = {a_end / a_all:.4f}, B {b_end}/{b_all} = {b_end / b_all:.4f}")
+    print(f"last of the dive among typed buzzes: A {a_end}/{a_all} = {a_end / a_all:.4f}, B {b_end}/{b_all} = {b_end / b_all:.4f}")
     line("whale only", analyse(*arrays(t, none=True)))
     main = analyse(*arrays(t))
     line("PRIMARY: state before the buzz", main)

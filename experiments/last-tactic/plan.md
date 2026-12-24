@@ -87,3 +87,11 @@ Dives without a gap in the buzz numbers. All 3,488 complete buzzes sorted by the
 ## 9. What may be concluded
 
 At most that the published two to one does, or does not, exceed what the state before the buzz predicts in the authors' own data. Not that B causes or announces the end, not that it is a signal, nothing about other whales, and not that the authors erred. If "more" passes and the excess goes away with the motion after the buzz, the reading is that the ascent began during the buzz.
+
+## 10. Result of the checks on invented data (added before the score)
+
+Every required line held ([worlds](worlds.txt), [real buzzes with invented types](realworlds.txt)). With nothing planted "more" came up in at most 0.55% of worlds, and p ≤ .01 in at most 1.05%, or 4.25% in the step setting. With B pushed to the end "more" came up in 97.6%.
+
+Two cautions. The pushes came out a little larger than planned, 11.9 and 16.3 points for about 10 and 15. And on the real buzzes the score is weaker: a push of 13.5 points gives "more" in 75% of worlds, a push of 9.1 points in 33%, "restates" in 13.5%. So a true excess of 5 to 10 points will mostly end as inconclusive.
+
+One label in the printout of the score was reworded, no rule changed.
