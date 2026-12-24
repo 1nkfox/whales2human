@@ -6,6 +6,8 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.request import urlopen
 
+import numpy as np
+
 HERE = Path(__file__).resolve().parent / "adeon-onsets"
 sys.path.insert(0, str(HERE))
 import acoustic
@@ -25,6 +27,55 @@ def load(folder, files):
         for item in fetch.inputs("test"):
             if Path(item["path"]).name in files:
                 fetch.fetch((folder, item))
+
+
+def matches(a, b, width):
+    delay = a[:, None] - b
+    v = np.sort(delay[abs(delay) < 19200])
+    if not len(v):
+        return 0, None, 0, 0
+    count = v.searchsorted(v + width) - np.arange(len(v))
+    start = v[count.argmax()]
+    support = (delay >= start) & (delay < start + width) & (delay < 19200)
+    return (
+        int(max(count)),
+        int(start),
+        int(support.any(1).sum()),
+        int(support.any(0).sum()),
+    )
+
+
+def inspect_lags(key, tracks):
+    i, j, t = key
+
+    def ticks(k):
+        times = tracks[k][:, 0]
+        return np.rint(16000 * times[forecast.ready(times) <= t][-32:]).astype(int)
+
+    a, b = ticks(i), ticks(j)
+    best = matches(a, b, 400)
+    gaps = np.diff(b[:-6])
+    controls = []
+    for shift in range(1, len(gaps)):
+        altered = b.copy()
+        altered[1:-6] = b[0] + np.cumsum(np.roll(gaps, shift))
+        assert np.array_equal(altered[-7:], b[-7:])
+        controls.append(matches(a, altered, 400)[0])
+    print(
+        "lags",
+        key,
+        len(a),
+        len(b),
+        best,
+        "tight",
+        matches(a, b, 64)[0],
+        "rotations",
+        len(controls),
+        "veto",
+        sum(c >= 5 for c in controls),
+        "as large",
+        sum(c >= best[0] for c in controls),
+    )
 
 
 def exposed(rows):
@@ -83,6 +134,10 @@ def analyze_one(path, ref, log):
     assert az >= 0
     with patch.object(forecast, "copy_lock", lambda a, b: False):
         new = exposed(forecast.analyze(b, duration)[0])
+    if ref["calibrated"] == "1":
+        for k in sorted(new.keys() - first.keys()):
+            if new[k] != "?":
+                inspect_lags(k, tracks)
     assert all(first[k] == new[k] for k in first.keys() & new.keys())
     print(
         path.stem,
@@ -100,7 +155,7 @@ def analyze_one(path, ref, log):
         new,
         flush=True,
     )
-    return first, new
+    return first, new, az, lag["rejected"]
 
 
 def main(folder):
@@ -111,14 +166,46 @@ def main(folder):
     assert len(files) == 7 and len(clips) == 72
     load(folder, files)
     change = Counter()
+    summary = Counter()
+    changes = Counter()
+    original = Counter(r["y"] for r in log if int(r["cue"]))
     for r in clips:
         name = r["file"]
+        if r["calibrated"] == "1":
+            summary.update(
+                {
+                    k: int(r[k])
+                    for k in (
+                        "active_pairs",
+                        "unstable_B",
+                        "old_or_locked",
+                        "close",
+                        "leading_copy",
+                        "echo_risk",
+                        "exposed",
+                    )
+                }
+            )
         if name not in files:
             assert r["calibrated"] == "1" or int(r["exposed"]) == 0
             continue
-        old, new = analyze_one(folder / name, r, log)
+        old, new, angle, rejected = analyze_one(folder / name, r, log)
         if r["calibrated"] == "1":
+            assert not old.keys() - new.keys()
+            summary["azimuth"] += angle
+            summary["repeated"] += rejected
+            changes.update(new[k] for k in new.keys() - old.keys())
             change[r["date"]] += sum(new[k] != "?" for k in new.keys() - old.keys())
+    assert summary["echo_risk"] == summary["azimuth"] + summary["repeated"]
+    assert summary["exposed"] == sum(original.values())
+    print(
+        "calibrated",
+        dict(summary),
+        "upper bound",
+        sum(summary[k] for k in ("exposed", "old_or_locked", "echo_risk")),
+    )
+    for label, y in [("before", original), ("after", original + changes)]:
+        print(label, "hits other unknown", y["1"], y["0"], y["?"])
     print(
         "calibrated known additions",
         sum(change.values()),
