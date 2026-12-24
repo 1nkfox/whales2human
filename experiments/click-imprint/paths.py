@@ -1,8 +1,8 @@
 """Two producer histories for the same S429C arrival pairs. See paths-plan.md."""
 
 import hashlib
-from collections import Counter
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +17,7 @@ import click_maker as maker  # noqa: E402
 
 
 def limits(x, y):
+    print(f"elapsed seconds A {x:.6f} B {y:.6f}")
     for error, rate in [(0.005, 1e-4), (0.010, 2e-4)]:
         lo = (y - 2 * error) / (1 + rate) - (x + 2 * error) / (1 - rate)
         total = (x + y + 4 * error) / (1 - rate)
@@ -264,6 +265,7 @@ def main(path):
             results = Counter()
             for o, q in grid:
                 aligned = mid + (b - mid - o) / (1 + q)
+                detail = []
                 bad = model(
                     [(a, za), (aligned, zb)],
                     (i, j),
@@ -271,12 +273,16 @@ def main(path):
                     True,
                     c,
                     30,
-                    lambda *args: None,
+                    lambda *args: detail.append(" ".join(args)),
                     split,
                 )
                 status = ",".join(bad) if bad else "PASS"
                 if not bad:
                     print(f"c {c} exact p 30 PASS o {o:.2f} q {q * 1e6:.0f} ppm")
+                    print(
+                        *(s for s in detail if s.startswith(("all ", "continuous"))),
+                        sep="\n",
+                    )
                 results[status] += 1
             print(f"c {c} exact p 30 clocks {len(grid)}", dict(results))
 
