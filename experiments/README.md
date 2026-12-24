@@ -1519,6 +1519,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1201 · Two known names across days](id-verification.md)
 
+[T-2173 · Assigning two catalogue names after seven-click grouping](id-sevennames.md)
+
 [T-1392 · Rival days and false names](id-veto.md)
 
 [T-1638 · Early grouping on one array only](id-oneanchor.md)
