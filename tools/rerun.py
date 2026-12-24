@@ -5,7 +5,8 @@
   python3 tools/rerun.py table WORK NAME [OUT.csv]    the result of every command for one correction
   python3 tools/rerun.py show WORK NAME PART          the lines that differ, for programs whose path holds PART
 
-  --reads REGEX   only programs whose text, or that of a module they import, holds REGEX, for example 'prh|S06'
+  --reads REGEX   only programs that hold REGEX, for example 'prh|S06': in their text, in a list of files that they name, in a program that they
+                  import, name or are given
   --only PART     only programs whose path holds PART        --limit 120   seconds for one command
   --jobs 4        commands at a time                         --unfenced    run although nothing fences the programs in
 
@@ -32,6 +33,8 @@ from pathlib import Path
 
 HERE, KINDS = Path(__file__).resolve(), ("md5", "sha1", "sha256", "sha512")
 HOME = str(Path.home())
+LISTS = (".sha256", ".json", ".txt", ".csv", ".tsv", ".toml")
+OWN = re.compile(r"(?<![\w$/.-])(?:\$(?![DO]\b)\w+|(?:\$[DO]/)?[A-Z][A-Z0-9]*_[A-Z0-9_]+)(?![\w.])")   # a name in a page that the reader must fill in
 FENCE = ('(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath "%s")(subpath "/dev"))(deny file-read* '
          + "".join(f'(subpath "{HOME}/{x}")' for x in (".ssh", ".aws", ".config", ".claude", "Library/Keychains", "Documents")) + ")")
 
@@ -84,20 +87,37 @@ def tracked(kind):
 
 
 def chosen(reads, only):
-    """All programs, and those to run: text or an imported module holds `reads`, path holds `only`."""
-    text = {f: Path(f).read_text(errors="replace") for f in tracked("*.py")}
-    found = {f for f, s in text.items() if re.search(reads, s)}
-    named, uses = defaultdict(list), defaultdict(set)
+    """All programs, those to run, and those that belong to them but have no command in a page. A program is chosen if its path holds `only`
+    and `reads` is found in its text, in a list of files beside it that it names, in a program that it imports or names (as for `run_path`),
+    or in what a published command hands to it."""
+    read = lambda f: Path(f).read_text(errors="replace")
+    text = {f: read(f) for f in tracked("*.py")}
+    named, lists, uses = defaultdict(list), {}, {}
     for f in text:
-        named[Path(f).stem].append(f)
+        named[Path(f).name].append(f)
+    for f in tracked("*"):
+        if f.endswith(LISTS) and Path(f).is_file() and Path(f).stat().st_size < 1e6:
+            lists[f] = None
+    found = set()
     for f, s in text.items():
-        for m in re.finditer(r"^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w., ]+))", s, re.M):
-            for n in re.split(r"[, ]+", m[1] or m[2]):
-                same = named.get(n.split(".")[-1], [])
-                uses[f].update(g for g in same if len(same) == 1 or Path(g).parent == Path(f).parent)
+        beside = {str(Path(f).with_name(n)) for n in re.findall(r"[\"'/]([\w.-]+\.\w+)[\"']", s)}
+        if re.search(reads, s) or any(re.search(reads, read(g)) for g in beside if g in lists):
+            found.add(f)
+        names = [n.split(".")[-1] + ".py" for m in re.finditer(r"^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w., ]+))", s, re.M) for n in re.split(r"[, ]+", m[1] or m[2])]
+        names += [Path(n).name for n in re.findall(r"[\"']([\w./-]+\.py)[\"']", s)]
+        near = lambda g, same: len(same) == 1 or Path(g).parent == Path(f).parent or Path(g).parent.name in s
+        uses[f] = {g for n in names for g in named.get(n, []) if near(g, named[n])}
+    given = defaultdict(set)
+    for k in blocks(set(text), set(text))[1]:
+        given[k[0]].update(k[1:])
+    for f, words in given.items():
+        if any(re.search(reads, a) for a in words):
+            found.add(f)
+        uses[f].update(g for a in words if a.endswith(".py") for g in named.get(Path(a).name, []) if g.endswith(a.removeprefix("./")))
     while more := {f for f in text if f not in found and uses[f] & found}:
         found |= more
-    return set(text), {f for f in found if only in f and Path(f).resolve() != HERE}
+    found = {f for f in found if only in f and Path(f).resolve() != HERE}
+    return set(text), found, sorted(f for f in found if f not in given and re.search("__main__|sys.argv", text[f]))
 
 
 def fenced(text):
@@ -247,7 +267,7 @@ def put(given, root, out, names):
         elif re.match(r"(/private)?/tmp/", a):
             n = Path(a).name
             a = str(root / names[n]) if n in names else str(out / n)
-        a = re.sub(r"\$\{D:.*", "$D", a)
+        a = "$D" if a == "DATA" else re.sub(r"\$\{D:.*", "$D", a)
         a = re.sub(r"^\$\{?(\w+)\}?$", lambda m: str(root / ALIAS[m[1]]) if m[1] in ALIAS else m[0], a)
         b = re.sub(FOLDER, lambda m: str(root), a)
         n = Path(b).name
@@ -365,7 +385,7 @@ def run_block(home, work, names, all_steps, changed, limit, passes):
 
 
 def run(work, inputs, fixes, reads, only, limit, jobs):
-    programs, wanted = chosen(reads, only)
+    programs, wanted, alone = chosen(reads, only)
     all_blocks, number = blocks(wanted, programs)
     work.mkdir(parents=True, exist_ok=True)
     place, changed = trees(inputs, fixes, work)
@@ -389,6 +409,7 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
         if set(corrected) - set(before["done"]):                   # a correction can be added later
             todo.put((n, all_steps, before))
     print(f"{len(number)} commands in {len(all_blocks)} blocks, {todo.qsize()} blocks to run", flush=True)
+    print(f"not run, no command in a page: {len(alone)} programs", *alone, sep="\n  ", flush=True)
 
     def worker(i):
         home = work / f"w{i}"
@@ -505,6 +526,8 @@ def results(work, name):
                 continue
             a = block["passes"]["plain"][k]
             result, note = verdict(block, k, name, changed)
+            if result in (*rank, "not read") and (own := OWN.findall(a["args"])):
+                note = f"partly tested: {' '.join(own)} not filled in" + (f"; {note}" if note else "")
             row = dict(program=s["program"], arguments=a["args"], result=result, note=note, opened=" ".join(Path(x).name for x in a["opened"] if x in real),
                        page=block["page"], seconds=a["sec"], file=f.name, step=k)
             key = row["program"], row["arguments"]
@@ -548,8 +571,10 @@ def main():
             option[k], words = words[i + 1], words[:i] + words[i + 2:]
     what, rest = (words[:1] or [""])[0], words[1:]
     if what == "list" and not rest:
-        for n, k in enumerate(blocks(*reversed(chosen(option["reads"], option["only"])))[1]):
+        programs, wanted, alone = chosen(option["reads"], option["only"])
+        for n, k in enumerate(blocks(wanted, programs)[1]):
             print(n, *k)
+        print(f"no command in a page: {len(alone)} programs", *alone, sep="\n  ")
     elif what == "run" and len(rest) > 2 and all(re.match(r"[\w-]+=.", x) for x in rest[2:]):
         fixes = {k: Path(v).resolve() for k, v in (x.split("=", 1) for x in rest[2:])}
         if {"plain", "again"} & set(fixes) or not all(p.is_dir() for p in fixes.values()):

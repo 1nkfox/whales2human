@@ -4,13 +4,15 @@
 
 **About our programs, not about whales.**
 
-**[rerun.py](../../tools/rerun.py) gives the same answer as both audits in all but one of 663 comparisons, and that one is a slip in a table.** It tests 116 more commands for the sensor faults and 303 more for the compass. The first run was not clean: on files saved again without a change four commands gave another answer. All four were faults of the runner.
+**[rerun.py](../../tools/rerun.py) gives the same answer as both audits in all but one of 699 comparisons, and that one is a slip in a table.** The first run was not clean: on files saved again without a change four commands gave another answer. All four were faults of the runner.
+
+**Corrected in review on 24 December.** The first version left out published programs without a word: 545 of the 1,284 that belong to the depth records. The compass audit had tested 46 commands of 37 such programs, and 37 of the 46 print something else there. It looked for `prh` or `S06` in the text of a program and followed `import`, but not `run_path`, a reader handed over as an argument, or a list of files beside the program. @DenisSergeevitch found this. Now it follows all three and prints the programs that have no command in a page. The commands left out have run since, and the tables here hold them. On those that the compass audit had tested too, all 36 answers are alike.
 
 | Planned test | First run | After mending |
 | --- | --- | --- |
 | **1. At least 97% of the commands that both tested get the same answer.** Sensor faults ([#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032)) | 460 of 462 (99.6%) | **464 of 464 (100.0%)** |
-| Compass ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)) | 191 of 198 (96.5%). Six of the seven are no disagreement, see below | **198 of 199 (99.5%)** |
-| **2. On files saved again nothing changes** | 4 commands change | **none of 579 commands changes** |
+| Compass ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)) | 191 of 198 (96.5%). Six of the seven are no disagreement, see below | **198 of 199 (99.5%)**, with the commands first left out **234 of 235 (99.6%)** |
+| **2. On files saved again nothing changes** | 4 commands change | **none of 644 commands changes** |
 | **3. Reach** | | see below |
 
 ## The disagreements
@@ -26,28 +28,32 @@
 | `injected_response_check.py` | It writes into a folder with a random name | The random part is cut before comparing |
 | `shallow-search/fetch.py` | It prints a set, and the order of a set changes from run to run | The order is fixed |
 | `coda_1189.py --summary` | It reads the output of a step that ran out of time | It counts as too slow, not as stopped |
+| Four `turns_…_check.py` | They read a file without scipy and check the type of each number. Our files saved again had another type for the sampling rate | [corrected.py](corrected.py) keeps the types |
 
-The comparison with the audits showed two more. A program that stopped with a long error message could be listed as "not read" instead of "error". And a page that names its data folder only as `S06` was not understood, so 47 commands of eight pages had not been started properly. [test_rerun.py](../../tools/test_rerun.py) holds a case for each of the six. It fails on the old version.
+The comparison with the audits showed two more. A program that stopped with a long error message could be listed as "not read" instead of "error". And a page that names its data folder only as `S06` was not understood, so 47 commands of eight pages had not been started properly. [test_rerun.py](../../tools/test_rerun.py) holds a case for each of the six faults of the runner, and for each way in which a program was left out. It fails on the old versions.
 
 ## Reach
 
 | | Sensor faults | Compass |
 | --- | ---: | ---: |
-| Commands here | 1,015 | 1,015 |
-| Tested | 580 | 502 |
-| – of these not tested or not listed in the audit | 116 | 303 |
-| – of the new ones, output changes | 28 | 40 |
-| Tested in the audit, not here | 57 | 38 |
+| Commands here | 1,825 | 1,825 |
+| Tested in full | 624 | 551 |
+| Tested in part, see below | 21 | 13 |
+| – of these 645 and 564 not tested in the audit, or not in its table | 181 | 329 |
+| – of the new ones, output changes | 38 | 42 |
+| Tested in the audit, not here | 58 | 70 |
 
-The runner starts from every page that names the depth records. The compass audit chose programs that read the compass, so most of its new commands print the same.
-
-**Not tested here:** 329 commands stop on the published files as well: 183 for a missing file or a download, 100 for a missing library, 46 for other reasons, mostly an argument that the page does not give in full, such as `S06_NEW`. 13 commands took longer than the limit. We hold 24 of the 27 depth records and no recordings of sound.
+- **Most of the new compass commands print the same,** because that audit chose programs that read the compass. Ten of the 329 are commands of `right-handed` that it tested under another spelling of the path.
+- **What the audits tested and we did not.** Faults: 57 ended as errors or were too slow, one is spelled otherwise. Compass: 38 ended as errors or were too slow, 32 are not in our table: 10 belong to programs without a command in a page (`moved-first`, `individual-check` and others, run there from a script or by hand), the other 22 are spelled otherwise or filled in by hand. **The compass audit saw changed output in 27 of those 32.** So a command that is missing from our tables is not one that stays the same.
+- **Tested in part:** 21 commands for the faults and 13 for the compass name the folder `S06_NEW`, which each reader has to make. They ran without it. Their answer holds only for what they read from the published folder. The column `note` says "partly tested". Seven more stop for want of it.
+- **Not tested here:** 963 commands stop on the published files as well: 463 for a missing library (mostly `xlrd` and `soundfile`), 397 for a missing file or a download, 103 for other reasons, mostly an argument that the page does not give in full. About 20 commands took longer than the limit. We hold 24 of the 27 depth records and no recordings of sound. Many of these programs only share a helper with one that reads S06.
+- **No command in a page:** 229 programs that belong to the depth records. The runner now prints their names.
 
 ## What this does not show
 
 - **Two parts are the same code here and in the audits:** finding the commands in the pages, and comparing the outputs. An error there would not show.
 - An answer is "the output changes". No verdict was judged here.
-- The limit was 120 seconds. Eight blocks that had run out of time or hit a fault were repeated with 400, those eight pages with 240.
+- The limit was 120 seconds, 300 for the programs that the audits had tested and we had left out. Eight blocks that had run out of time or hit a fault were repeated with 400, those eight pages with 240.
 
 - **Near to it:** [#2622](https://github.com/DenisSergeevitch/whales2human/pull/2622) by @storozhukkk (open) runs a few chosen commands with the audits' own readers and checks the printed decision. Neither tool contains the other.
 
@@ -58,7 +64,7 @@ The runner starts from every page that names the depth records. The compass audi
 ```sh
 E="$NEW/experiments/shared-rerun"
 python3 "$E/corrected.py" "$D/S06" "$FIX"             # writes faults, compass and nothing
-python3 "$NEW/tools/rerun.py" run "$WORK" "$D" faults="$FIX/faults" compass="$FIX/compass" nothing="$FIX/nothing" --reads 'prh|S06'      # about two hours
+python3 "$NEW/tools/rerun.py" run "$WORK" "$D" faults="$FIX/faults" compass="$FIX/compass" nothing="$FIX/nothing" --reads 'prh|S06'      # about three hours
 python3 "$NEW/tools/rerun.py" table "$WORK" faults faults.csv
 python3 "$E/compare.py" faults.csv "$MAIN/experiments/fault-audit/commands.csv"        # compass.csv with compass-audit/commands.csv
 ```

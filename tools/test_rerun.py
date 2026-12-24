@@ -37,14 +37,24 @@ PROGRAMS = {
     # the message of an error is long, and a folder is named without its path
     "deep.py": "import sys\nopen(sys.argv[1]).read()\ndef f(n):\n    if not n: raise ValueError('always')\n    " + ";".join(["n+=0"] * 60) + ";f(n-1)\n    n+=1;f(0)\nf(30)\n",
     "folder.py": "import sys\nprint(open(sys.argv[1]+'/c.txt').read())\n",
+    # the inputs are named elsewhere: in a list beside the program, in a program run by path, or in one handed over
+    "pins.py": "import sys\nfrom pathlib import Path\nassert Path(__file__).with_name('pins.sha256').exists()\nprint(open(sys.argv[1]).read())\n",
+    "load9.py": "import sys\n# reads the S09 files\ndef load(f): return open(f).read()\nif __name__=='__main__': print(load(sys.argv[1]))\n",
+    "bypath.py": "import sys\nfrom pathlib import Path\nfrom runpy import run_path\nprint(run_path(str(Path(__file__).with_name('load9.py')))['load'](sys.argv[1]))\n",
+    "handed.py": "import sys\nfrom runpy import run_path\nprint(run_path(sys.argv[1])['load'](sys.argv[2]))\n",
+    "alone.py": "import sys\nprint(open(sys.argv[1]+'/S09/c.txt').read())\n",
+    # one folder is the author's own and cannot be filled in
+    "own.py": "import os,sys\nprint(open(sys.argv[1]).read(),os.path.exists(sys.argv[2]))\n",
     "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
 }
 PAGE = """# Page
 ```sh
 D=/path/to/inputs
-""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py")) + """
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py")) + """
 python3 experiments/other.py "$D/b.txt"
 python3 experiments/folder.py S09
+python3 experiments/handed.py experiments/load9.py "$D/a.txt"
+python3 experiments/own.py "$D/a.txt" S09_NEW
 python3 experiments/make.py "$D/a.txt" /tmp/made.txt
 python3 experiments/use.py /tmp/made.txt
 python3 experiments/slow.py "$D/a.txt" | python3 experiments/after.py
@@ -52,6 +62,7 @@ python3 experiments/slow.py "$D/a.txt" | python3 experiments/after.py
 """
 EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
           "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same", "sets.py": "same", "temp.py": "same", "deep.py": "error", "folder.py": "differs",
+          "pins.py": "differs", "load9.py": "differs", "bypath.py": "differs", "handed.py": "differs", "own.py": "differs",
           "slow.py": "too slow", "after.py": "too slow"}
 
 with tempfile.TemporaryDirectory() as t:
@@ -61,6 +72,7 @@ with tempfile.TemporaryDirectory() as t:
         p.mkdir(parents=True)
     for n, s in PROGRAMS.items():
         (repo / "experiments" / n).write_text(s)
+    (repo / "experiments/pins.sha256").write_text(f"{HASH}  S09/a.txt\n")
     (repo / "page.md").write_text(PAGE)
     (inputs / "a.txt").write_text(GOOD)
     (inputs / "b.txt").write_text(OTHER)
@@ -86,6 +98,10 @@ with tempfile.TemporaryDirectory() as t:
     assert null == {"same", "not read", "error"}, null
     assert (inputs / "a.txt").read_text() == GOOD and (fixed / "a.txt").read_text() == FIXED
     assert "+mean 2.3" in run("show", str(t / "work"), "fixed", "mean").stdout
+    assert now["own.py"]["note"].startswith("partly tested: S09_NEW"), now["own.py"]
+    found, _, alone = run("list", "--reads", "S09").stdout.partition("no command in a page")
+    names = {w for w in PROGRAMS if f"experiments/{w} " in found}
+    assert names == {"pins.py", "load9.py", "bypath.py", "handed.py", "folder.py", "own.py"} and "experiments/alone.py" in alone, (names, alone)
     bad = t / "bad"
     bad.mkdir()
     (bad / "typo.txt").write_text("")

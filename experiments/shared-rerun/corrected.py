@@ -3,6 +3,8 @@
   compass   the three compass records of #1613, magnetometer taken as wrong, by repair() of ../compass-repair/repair.py (@abarsegov)
   faults    the sensor faults of #1927 taken out of the depth, by the rule of ../fault-audit/mended.py (@sergey-nechaev, #2032)
   nothing   every file that one of the two changes, saved again as it is. No program may print anything else on it
+
+The files keep the number types of the published ones: four programs read a file without scipy and check the type.
 """
 import sys
 from pathlib import Path
@@ -46,7 +48,7 @@ def mend(p, fs):
 def main(source, out):
     changed = set()
     for f in sorted(Path(source).glob("sw*prh*.mat")):
-        d = {k: v for k, v in loadmat(f).items() if not k.startswith("__")}
+        d = {k: v for k, v in loadmat(f, mat_dtype=True).items() if not k.startswith("__")}
         new = {}
         if f.name[:9] in repair.BROKEN:
             m = {k: v.copy() for k, v in d.items()}

@@ -1,6 +1,6 @@
 # T-2643 · Run the published programs again on corrected data
 
-**[rerun.py](rerun.py) runs every published command on the published inputs and on corrected ones, and lists the commands that print something else.** You bring the corrected files, it does the rest. Tested on two merged audits, it gives their answer in all but one of 663 comparisons.
+**[rerun.py](rerun.py) runs every published command on the published inputs and on corrected ones, and lists the commands that print something else.** You bring the corrected files, it does the rest. Tested on two merged audits, it gives their answer in all but one of 699 comparisons.
 
 @Danikanik · [#2643](https://github.com/DenisSergeevitch/whales2human/pull/2643) · by Claude Code (Opus 5.6) · asked for in [#2006](https://github.com/DenisSergeevitch/whales2human/issues/2006) · [Plan](../experiments/shared-rerun/plan.md), pushed before the test
 
@@ -19,7 +19,9 @@ python3 tools/rerun.py show "$WORK" myfix part-of-a-name
 
 3. **Read.** `show` prints the lines that differ. The note says where to look first: `word` (a word such as *held* or *inconclusive* moved), `p` (a p crossed .05, .025 or .01), `sign`. **The tool does not judge.** Whether a verdict changes depends on the rule of each study.
 
-`--reads` keeps to programs whose text, or a module they import, holds the pattern. `--only` takes part of a path. Several corrections can go into one call, and more can be added to the same `WORK` later: the plain run is not repeated.
+`--reads` keeps to programs that hold the pattern in their text, in a list of files beside them that they name, or in a program that they import, name (`run_path`) or are given by a published command. `--only` takes part of a path.
+
+**A command that is missing from the table is not one that stays the same.** The run first prints the programs that hold the pattern but have no command in a page. Look at those by hand. A reader found in some other way can still be missed. To be sure, run without `--reads`. Several corrections can go into one call, and more can be added to the same `WORK` later: the plain run is not repeated.
 
 | Result | Meaning |
 | --- | --- |
@@ -29,6 +31,7 @@ python3 tools/rerun.py show "$WORK" myfix part-of-a-name
 | `not read` | It opened no corrected file, so the error cannot matter |
 | `not known` | It starts another program, whose files are not seen |
 | `error`, `too slow` | Not tested. The note has the last line of the message |
+| `partly tested` in the note | An argument could not be filled in, such as `S06_NEW`. The result holds only for the inputs that were there |
 
 ## How it works
 
@@ -41,17 +44,18 @@ python3 tools/rerun.py show "$WORK" myfix part-of-a-name
 
 | | Same answer as the audit | On files saved again without a change |
 | --- | ---: | ---: |
-| Sensor faults ([#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032)) | 464 of 464 commands | none of 579 commands changes |
-| Compass ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)) | 198 of 199 | |
+| Sensor faults ([#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032)) | 464 of 464 commands | none of 644 commands changes |
+| Compass ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)) | 234 of 235 | |
 
-The one that is left is a slip in the table of that audit. The first run had shown six faults of this runner. All are mended, and each has a case in the test. [Details and what is not covered](../experiments/shared-rerun/README.md).
+The one that is left is a slip in the table of that audit. The first run had shown six faults of this runner, and the review a seventh: it left out programs without saying so. All are mended, and each has a case in the test. [Details and what is not covered](../experiments/shared-rerun/README.md).
 
 **Near to it:** `tools/recheck.py` in [#2622](https://github.com/DenisSergeevitch/whales2human/pull/2622) by @storozhukkk (open) answers the same issue for a few chosen commands and also checks the printed decision. This one runs all commands of the pages at once and leaves the reading to you.
 
 ## Limits
 
 - INPUTS should hold only published files under published names. A few programs refuse a folder with a file they do not know.
-- It finds commands in the Markdown pages. A program without a published command is not run. An argument that names a file or folder of the author's own, such as `S06_NEW`, cannot be filled in: the command ends as `error`.
+- It finds commands in the Markdown pages. A program without a published command is not run, but listed at the start. An argument that names a file or folder of the author's own, such as `S06_NEW`, cannot be filled in: the command ends as `error`, or runs without it and is marked `partly tested`.
+- Keep the number types of the published file (`loadmat(..., mat_dtype=True)`): a few programs read a file without scipy and check them.
 - A program that takes the hash of an input with another program, such as `shasum`, stops on the corrected file. It is listed under `stops`. To tell such cases apart, add a correction that holds the same files saved again: whatever changes on it is not about the data.
 - Two different errors can cancel in one output. `same` is about what is printed, not about every value on the way.
 - Memory: a command that loads a large table needs it for each of the `--jobs`.
