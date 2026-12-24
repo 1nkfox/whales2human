@@ -1,0 +1,32 @@
+# The median rhythm misses every complete five-mark set
+
+The [planned](id-audiorhythmsearch-plan.md) search recovered **61 of 215 marks**, compared with 85 for the five tallest separated peaks. All five targets were available among the 15 candidates on 16 of 43 clips. Selecting by best agreement with earlier 1+1+3 interval shares recovered none of those complete sets. Height recovered four. The candidate pool itself contained only 132 of 215 marks.
+
+| Selection | Marks | Complete | Native lag credit | Profile credit |
+|---|---:|---:|---:|---:|
+| Height |85|4|85.17%|85.54%|
+| Prior rhythm |61|0|77.58%|81.94%|
+| Permutation mean |50.96|0|74.46%|76.23%|
+| Unmixed height |28|2|100%|98.57%|
+| Unmixed prior rhythm |19|0|98%|97.86%|
+| Unmixed permutation mean |14.74|0|84.75%|90.12%|
+
+The 23 other orders of the four template coordinates use identical acoustic candidates. Two recover at least 61 marks. No height or true-template search refuses. Six permuted clip selections lack a usable feature set across all permutations, scored zero in recognition. This comparison checks structure without a statistical null. Recognition on the 109 unmixed triples reuses only 12 query clips, with 33 of 60 marks available and four complete sets possible.
+
+| February 2005 | Clips | Available marks | Height recovered | Rhythm recovered | Rhythm lag / profile |
+|---|---:|---:|---:|---:|---:|
+| 1 |9|30|22|14|75.18 / 91.85%|
+| 2 |9|35|19|20|97.12 / 68.28%|
+| 3 |19|37|26|11|55.19 / 78.89%|
+| 7 |5|25|14|12|60.42 / 72.78%|
+| 18 |1|5|4|4|100 / 97.88%|
+
+February 3 alone accounts for 15 of the 24 lost marks. Every clip supplied 15 separated candidates and hence 3,003 five-subsets. Minimizing shape distance among so many subsets can favor accidental matches. Template construction used two to seven strictly earlier S01 dates without identity fields. Selection used normalized sample gaps alone, with no crop length or margin term. The supplied crop, count, class and forced earlier choices still carry information. The #2144 targets themselves are acoustically selected. Neither mark recovery nor high recognition on incomplete sets identifies a physical caller. A useful next test would compare how often correct subsets remain competitive in both height and rhythm before combining scores.
+
+## Local verification
+
+[Code](id_audiorhythmsearch.py) · [Earlier templates](id-audiorhythmsearch-templates.csv) · [Clip selections](id-audiorhythmsearch-clips.csv) · [All permutations](id-audiorhythmsearch-methods.csv) · [Summary](id-audiorhythmsearch-summary.csv). Method 1234 denotes the supplied interval order. The script verifies source digests and every height selection and recognition score against audioblindpulse 9248d3f8d using frozen audiolink 10b8baa60 triples. Recognition gives equal weight to earlier date and rival cells per query, then queries per label, labels per day, and days.
+
+```sh
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmsearch.py ../inputs ../research-id-audioblindpulse/experiments ../research-id-audiolink/experiments/id-audiolink-triples.csv
+```
