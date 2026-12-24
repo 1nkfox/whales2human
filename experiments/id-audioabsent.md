@@ -79,7 +79,7 @@ The unmixed panel covers 15 reference pairs, nine represented and ten outsider c
 
 [Permuting pulse lags](id-audioguardnull.md) yields 66.16 expected matches versus 72 after swapping series, with only six informative pairs. With assignments fixed, 48 matches fall below the 48.96 expectation. Omitting February 1 raises the swap tail to 0.122.
 
-[Unanimity across anchor choices](id-audioguardunanimous.md) retains 368 broad hits across eight clips, with at most one independent set once calibration reuse is excluded. Four unmixed errors survive.
+[Unanimity across anchor choices](id-audioguardunanimous.md) retains 368 broad hits across eight clips, with at most one issue when no PCM component may be reused across evaluation or calibration. Four unmixed errors survive.
 
 [Preserving the cyclic order of pulse lags](id-audioguardcycle.md) makes 72 matches common. Exactly 4,800 of 10,000 shared-date shifts reach that score. The apparent separation gain depends on the control.
 
