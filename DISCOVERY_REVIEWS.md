@@ -680,6 +680,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1244](https://github.com/DenisSergeevitch/whales2human/pull/1244). No discovery changed. [Onset and form](theories/failed/onset-and-form.md) uses spent observations. Joint prediction failed. No new check on the progress bar.*
 
+2026-12-24 · @SeiOkami · [#2391](https://github.com/DenisSergeevitch/whales2human/pull/2391) · No discovery changed. The [T-1421 clock contrast](experiments/t1421-clock-contrast/README.md) leaves the differential historical shift unresolved under year resampling and the rounding allowance.
+
 *Reviewed 2026-12-20 in [PR #8](https://github.com/DenisSergeevitch/whales2human/pull/8). No discovery changed. The [fixed adjustment to another voice](theories/failed/quarter-step.md) worsened the next opening forecast: on 282 recorded returns, equal-date mean absolute error was 34.47 ms versus 28.58 ms for the baseline and 24.57 ms for repeating the wearer’s previous opening gap.*
 
 *Reviewed 2026-12-21 in [#203](https://github.com/DenisSergeevitch/whales2human/pull/203). No discovery changed. The [clan-mixture check](discoveries/galapagos-clan-mixture.md) reports TV 0.141 at the seven-clan likelihood fit and 0.113 when TV is minimized directly. The date interval keeps S02 fixed, and the multinomial p-value treats calls as independent. The comparison concerns these seven empirical distributions.*
