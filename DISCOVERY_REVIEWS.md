@@ -4105,6 +4105,9 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#1972](https://github.com/DenisSergeevitch/whales2human/pull/1972). No discovery changed. [Updating B’s history](theories/failed/buzz-feedback.md) left 46.8% of the small gain in placement on reused records. No verified arrivals or new progress check.*
 
 2026-12-23 · [#1983](https://github.com/DenisSergeevitch/whales2human/pull/1983) · No discovery changed. Follow-up to [#1872](https://github.com/DenisSergeevitch/whales2human/pull/1872): repairs the 9 two-cell rows in `theories/failed/README.md` and upgrades `tools/ledger_pilot.py audit --base` to validate every pipe block and data row in any modified index table (catching blank lines inserted above unchanged rows).
+
+2026-12-24 · [#2478](https://github.com/DenisSergeevitch/whales2human/pull/2478) · @Shalimov04 · No discovery changed. [Faster search on one tag](theories/failed/search-halves.md) gave no improvement for a buzz on another over B’s history and shared context, including after excluding two expired records.
+
 *2026-12-23 · @apodgaiko · [#1995](https://github.com/DenisSergeevitch/whales2human/pull/1995). No discovery changed. [Early buzz dispersion](theories/failed/buzz-depth-band.md) worsened the caller's depth forecast on reused tracks. No Stage 3 check passed or was withdrawn.*
 
 *2026-12-23 · @Nafarion · [#2021](https://github.com/DenisSergeevitch/whales2human/pull/2021). No discovery changed. [Can these labels resolve calling on separate descents?](theories/failed/who-is-missing.md) finds no pairs inside file label spans on both sides. Our wearer prediction fails, and calling rates remain untestable. [T-539](theories/current/companion-regular.md) still describes regularity among listed calls.*
