@@ -2,7 +2,7 @@
 
 **Yes to a playback, kind open.** While pilot whale sounds were played, eight tagged killer whales covered on average about 400 m more in 15 minutes, in a straight line, than expected from their own ordinary swimming (+0.45 m/s, 95% range +0.16 to +0.71, p = 0.002; p is the chance of a gap this large from ordinary swimming alone). We measured distance in any direction, not flight. Noise from the same loudspeaker may also have moved them, but that rests mainly on one whale. The difference between the two sounds is not settled (+0.41 m/s, −0.05 to +0.88, five whales).
 
-The gain was carried by four of the eight whales. Three swam as usual and one slowed down strongly. So how other whales would react remains open too: judged by the spread between whales, the range is −0.26 to +1.16 m/s, and a test that treats each whale as one yes or no gives p = 0.20.
+The gain was carried by four of the eight whales. Three swam as usual and one slowed down strongly. So how other whales would react remains open too: judged by the spread between whales, the range is −0.26 to +1.16 m/s, and a test that counts each whale as one observation gives p = 0.20.
 
 Owner: @NikitaZhidkov, with Claude Code. [Pull request #2592](https://github.com/DenisSergeevitch/whales2human/pull/2592). [Plan and program](../../experiments/killer-whale-flight/plan.md), pushed as commit 315025c before the score. Claude reviewed it in a second, separate run, and the page was [corrected](#corrected-after-the-review) after that. No person has checked it.
 
@@ -77,7 +77,7 @@ Two checks chosen after the score suggest that the gain grew during the sound. T
 
 The table has no place of the loudspeaker, so we could only recount the paper's own direction score (below zero means further from the loudspeaker than foreseen). Its numbers come out as printed: means −82.2 with pilot whale sound and −25.5 with noise, difference −82.1 ± 35.5 with order in the model, published p = 0.02.
 
-**Order matters more than the kind of sound in this score.** The paper reports this itself: the second sound a whale heard got the lower score (−112.8 ± 39.5, p = 0.004), perhaps because the first one had made the whales more sensitive.
+**Order counts at least as much as the kind of sound in this score.** The paper reports the effect itself: the second sound a whale heard got the lower score (−112.8 ± 39.5, p = 0.004), perhaps because the first one had made the whales more sensitive.
 
 | Whale | First, then second sound | Change of score |
 | --- | --- | ---: |
@@ -97,7 +97,7 @@ These checks were chosen after the score, except the 18% and a swap test that ig
 
 ## What it means here, and what it does not
 
-- **A yardstick.** These killer whales covered a few hundred metres more than usual during a 15-minute broadcast, and the change built up over minutes. Reaction times of trained dolphins (0.175 to 0.213 s, the mean times of the [fastest of three](../../SOURCES.md#s81d-dolphin-response-time) answering a tone) say nothing about a change of this kind. A listener test that looks only at the first seconds would miss it; one that looks at 15 minutes needs to know the whale's ordinary swimming well (its spread is about 0.4 m/s).
+- **A yardstick.** These killer whales covered a few hundred metres more than usual during a 15-minute broadcast, and the change seems to have built up over minutes. Reaction times of trained dolphins (0.175 to 0.213 s, the mean times of the [fastest of three](../../SOURCES.md#s81d-dolphin-response-time) answering a tone) say nothing about a change of this kind. A listener test that looks only at the first seconds would miss it; one that looks at 15 minutes needs to know the whale's ordinary swimming well (its spread is about 0.4 m/s).
 - **May carry over to sperm whales:** the method, and the warning that one's own habits and any sound from a boat can pass for an answer.
 - **Does not carry over:** the size, the delay and the reason. This is another species hearing a rival species for 15 minutes, not a sperm whale hearing a coda of a second or two.
 - **Not shown:** that the whales knew the sound for pilot whales, were afraid, or that the sound and not the boat ahead of them was the cause. The paper says too that it cannot rule out the boat. We did not run the paper's movement model again.
@@ -125,5 +125,5 @@ Expected output: [calibrate](../../experiments/killer-whale-flight/calibrate.txt
 - gave p = 0.81 as the exact test of the direction score, without a test that allows for order;
 - presented the effect of order as our own observation. The paper had reported it. We also left out the one whale that goes the other way;
 - wrote as if noise clearly moved the whales, without saying that this rests on one whale;
-- gave 0.15 s as a dolphin's reaction time. That number has no source;
+- gave 0.15 s as a dolphin's reaction time. We found no source for that number;
 - did not name the two weak records.
