@@ -48625,6 +48625,18 @@ python3 -I experiments/fault-audit/audit.py table WORK
 
 Expect a gain of −74.220200 against +44.236636, and p 0.1562 against 0.4844. `audit.py` is the audit itself: it runs the published commands block by block in a copy of the repository in `WORK` and compares them with the table.
 
+## OpenWhale click groups, a recount
+
+[Page](openwhale-click-coda-fastscan/README.md) · [S1574O](../SOURCES.md#s1574o-openwhale-findings).
+
+With pandas and pyarrow, and the released table named on the page:
+
+```sh
+python3 experiments/openwhale-click-coda-fastscan/recount.py openwhale_sperm_social_units_v1.parquet
+```
+
+Expect 604 of 50,572 groups from other sources than S07 and S09 under the strict rule, 574 of them in recordings already searched in #1539 and #1524.
+
 ## S09 multi-hour 3-of-4 pace coupling
 
 [T-1469](../theories/current/s09-3of4-pace.md) · [Frozen plan](s09-3of4-pace-plan.md) · [Primary derived table](s09-3of4-pace-rows.tsv) (SHA-256 `134529f1f1df9711bf2cd8fa8b871118284511fdcd9ce45138f6bdfcdf9bd399`) · [Independent checker derived table](s09-3of4-pace-check-rows.tsv) (SHA-256 `d5e8e2e295c794967990f5fa7f8c53ced41a28ab02146e28932a9ae2311b4859`) · [Tracked clicks behind 202 windows](s09-3of4-pace-clicks.tsv) (SHA-256 `3e87f2f5e5309a4ba319fc3d878bd9c79dab26c3e2634011b8ef4179eba60119`) · [Window-time buoy coordinates](s09-3of4-pace-buoys.tsv) (SHA-256 `e2c1b58334afd401fc720371ef51886ce9b990c8e4654dc770160618f015d457`) · Zero-window decisive tables: [tracks](s09-3of4-pace-zero-tracks.tsv) (`5b909962c675c43381526cebe7a33f9f348e401ba869d56b83348aeabd1e1c9c`), [qualifying clicks](s09-3of4-pace-zero-clicks.tsv) (`3a1b2df43c5f2f114fba742eca14a5a0e1799d1d61278271ad363f2974c4567b`), [window checks](s09-3of4-pace-zero-windows.tsv) (`2b3c19b1bf98eabfcd0ec81ed56b11c319da6cdc68b3cdfda4e39cba4b57d837`), [neighbor checks](s09-3of4-pace-zero-neighbors.tsv) (`109a82f0f97cefba48ace80921df2e32ab31b2f124306a0730a0db80c4d821ce`), [buoys](s09-3of4-pace-zero-buoys.tsv) (`e3bd0020a869ead181b955e63267806770b7065d613dc63f7ef9c7f1af516711`) · [Decoded `<f4` slice digests](s09-3of4-pace-slices.tsv) (`76` rows, SHA-256 `733eaf1a5f35f6b22de93931fb670d6f4b15de6c67800b079ba1478f461fa235`) · [Archive checksums](s09-3of4-pace-archives.sha256)
