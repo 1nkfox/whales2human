@@ -236,6 +236,31 @@ S01, header 1), run start, issue, signed contrast, end class, observed
 time and four estimates in seconds (projection, median, base, added).
 The independent check prints tag, line, observed, base and added.
 
+### Earlier end of a rise
+
+[Result](../theories/failed/earlier-end.md) · [Plan and checks](tilt-or-travel/earlier-plan.md).
+Keep the [environment](#tilt-or-travel), S01, S19A and S06 files from
+[click three](#at-click-three). Add seven S06 v2 recordings from the
+[same manifest](frame-qc/files.tsv). Both runs verify the input hashes.
+
+```bash
+tr -d '\r' < experiments/frame-qc/files.tsv | grep -E '^sw(14_(106b|119b)|15_(078b|078c|090b|091b|100a))prh' |
+while IFS=$'\t' read -r name sha bytes first last url; do
+  curl -fLsS --retry 2 "${url/data.mendeley.com/elsevier.digitalcommonsdata.com}" -o "$D/S06/$name"
+done
+python3 -I experiments/tilt-or-travel/earlier.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+python3 -I experiments/tilt-or-travel/earlier_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+```
+
+Expect 4, 14 and 5 predictions in A, B and C respectively. Equal-date
+MAE changes from 27.576 to 27.744 s, 30.603 to 29.852 s and 69.795
+to 69.962 s. A has no cases on 106b or 133a. The first run prints
+exclusions, every case (panel, tag, CSV line with header 1, start,
+issue, contrast, stop type, observed, unordered, signed and swapped
+seconds), challenges and retrospective sibling matches. Compare the
+last four columns except swapped with the second program by tag and
+line. No manual joins. Keep panels separate.
+
 ## Opening mismatch and count change
 
 [T-1741](../theories/current/count-surprise.md) · [Plan](count-surprise/plan.md)

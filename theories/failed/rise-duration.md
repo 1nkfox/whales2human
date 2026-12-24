@@ -153,3 +153,7 @@ and both models at both horizons. The next useful test needs several
 new encounters with both gap orders during comparable stages of ascent,
 continuous pressure and verified callers. In particular, look for both
 orders in short rises as well as long climbs before scoring.
+
+[Reverse prediction on additional recordings](earlier-end.md) tests the
+negative slope learned here, including an order reversal and a check for
+brief interruptions.

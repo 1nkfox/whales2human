@@ -37,9 +37,14 @@ def grid(view):
     return d
 
 
-def select(view, depth, flow, shift=0, drop=.2, cap=60, spaced=False):
+def select(view, depth, flow, shift=0, drop=.2, cap=60, spaced=False, local_only=False):
     day, rows, signals, stop, step = view
     marks, owners = zip(*sorted((x, i) for t, i, _, _ in rows for x in t))
+    if local_only:
+        by_rec = defaultdict(list)
+        for click, line, rec, _ in rows:
+            by_rec[rec].extend((x, line) for x in click)
+        local = {rec: tuple(zip(*sorted(events))) for rec, events in by_rec.items()}
     active = np.zeros(len(depth), dtype=bool)
     active[3:] = (depth[3:] > 1) & (depth[1:-2]-depth[3:] >= drop)
     last_off = np.maximum.accumulate(np.where(active, 0, np.arange(len(active))))
@@ -53,6 +58,8 @@ def select(view, depth, flow, shift=0, drop=.2, cap=60, spaced=False):
     for t, i, rec, role in sorted(rows, key=lambda r: (r[0][2] if len(r[0]) >= 3 else 0, r[1])):
         if role <= 1:
             continue
+        if local_only:
+            marks, owners = local[rec]
         cue = fixed.prefix(t, i, marks, owners, third=True)
         if isinstance(cue, str):
             flow[cue] += 1

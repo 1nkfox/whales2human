@@ -177,6 +177,21 @@ def main(s01, folder, s19):
     compare(data, "", detail=True)
     timing_audit(data, views, (original, extra))
     sustained(data, views, (original, extra))
+    # Post-score screens. Deep movement is evidence about attachment only.
+    retained = []
+    for day, ((_, _, signals, stop, step), _) in views.items():
+        deep = np.flatnonzero(signals[:(stop+step-1)//step, 0] > 20)
+        last = int(deep[-1])*step if len(deep) else -1
+        on_day = [e for e in data if e.day == day]
+        kept = [e for e in on_day if e.issue+round(e.y*S) < last]
+        print("attachment", day, "last deep", last/S, "kept", len(kept),
+              "removed", [e.line for e in on_day if e not in kept])
+        retained.extend(kept)
+    compare(retained, "attachment ")
+    local = collect(cap=np.inf, local_only=True)
+    print("different REC selections",
+          sorted({(e.day, e.line) for e in local} ^ {(e.day, e.line) for e in data}))
+    compare(local, "same REC ")
     compare(collect(), "60s ", cap=60)
     compare(collect(cap=np.inf, drop=.4), "strong ")
     for seconds in (-10, -.5, .5):
