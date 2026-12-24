@@ -2303,6 +2303,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2266](https://github.com/DenisSergeevitch/whales2human/pull/2266). No discovery changed. [T-2266](theories/current/id-gapempty.md) Adding peak contrast failed to transfer. Unmarked seconds are not verified silence.*
 
+*Reviewed 2026-12-23 in [#2283](https://github.com/DenisSergeevitch/whales2human/pull/2283). No discovery changed. [T-2283](theories/current/id-gridbalance.md) The same audio defines level and detection. Worksheet rows are not verified individuals.*
+
 *Reviewed 2026-12-22 in [#1438](https://github.com/DenisSergeevitch/whales2human/pull/1438). No discovery changed. [T-1438](theories/current/id-grid.md) This is a numerical improvement on the same sound.*
 
 *Reviewed 2026-12-22 in [#1074](https://github.com/DenisSergeevitch/whales2human/pull/1074). No discovery changed. [T-1074](theories/current/silent-repeat.md) had insufficient matched windows to resolve repeat frequency.*
