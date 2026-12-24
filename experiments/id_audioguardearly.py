@@ -43,11 +43,10 @@ def detect(x):
     return picks
 
 
-work = Path(sys.argv[2])
 
 
 def study(key,name,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read((Path(sys.argv[1]) if key in ('audioscreen','audiolink','audiorhythmguard','audiorhythmtransfer','markambiguity','pcmshort','audioindependence') else here)/f'id-{key}-{name}.csv',digest)
 
 
 pairs = [r for r in study('audioguardceiling','classes',

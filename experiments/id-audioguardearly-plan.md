@@ -1,10 +1,10 @@
 # Does the lag partition rule work without historical timing bounds?
 
-Retrospective @alitsvin check. Audioguardpartition 7a9c1593b
+Retrospective @alitsvin check. Audioguardpartition b80deac60
 improved whole-series swap credit from 68 to 72 on 13 guarded
-pairs. Audioguardassign 07212d9a2 reported chronological choices
+pairs. Audioguardassign 92351bd77 reported chronological choices
 without that guard. The new evaluation concerns five January 23
-height collisions from audioguardceiling 467bf4be4. That date
+height collisions from audioguardceiling 9250c4b78. That date
 lacks earlier observations. Selection below uses no learned
 parameters, later dates or timing limits. Report the other 13
 separately as a familiar comparison. No source attribution.

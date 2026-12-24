@@ -50,9 +50,9 @@ sufficient marked centers among the blind peaks.
 ## Replay
 
 [Code](id_audioguardearly.py) verifies the archived early pair
-screen from audioguardceiling 467bf4be4, later free counts from
-audioguarddual 04f8089ad and chronological choices from
-audioguardassign 07212d9a2. Pair membership is supplied. The
+screen from audioguardceiling 9250c4b78, later free counts from
+audioguarddual fc5950989 and chronological choices from
+audioguardassign 92351bd77. Pair membership is supplied. The
 code checks direct PCM overlaps, independently enumerates rank
 optima and verifies individual lags by dot products. Credit to the
 Dominica Sperm Whale Project via Paradise et al.
@@ -60,5 +60,5 @@ Dominica Sperm Whale Project via Paradise et al.
 [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardearly.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardearly.py ../inputs
 ```
