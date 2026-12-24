@@ -49421,3 +49421,25 @@ python $E/after_review.py "$D/S06" "$D/clall.txt"             # checks after the
 
 Under a minute each.
 
+## Course again
+
+[Result](../theories/current/course-again.md) · [Plan](course-again/plan.md) · [Expected output](course-again/output.txt) · [Checksums](course-again/inputs.sha256).
+Needs the S06 files in `$D/S06`. Uses `silence-course/silence_course.py` for the repaired compasses and `heading_turn.py`, an unchanged copy of the one in #1931. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+E=experiments/course-again
+python $E/course_again.py "$D/S06" --old     # +.207 on six old pairs
+python $E/course_again.py "$D/S06" --plan    # power
+python $E/course_again.py "$D/S06"           # +.191, p .0067, repeated
+python $E/recount.py "$D/S06"                # +.191, p .0020
+python $E/attack.py "$D/S06"
+python $E/turns.py "$D/S06"                  # signed turns over ten minutes: +.009, p .5478
+python $E/turns_check.py "$D/S06"            # half an hour by repair and pair: +.45 or -.02, 100a/b alone +.63, p .013
+python $E/pairs_exact.py "$D/S06"            # p by pair .011, .450, .042
+python $E/forecast.py "$D/S06" --old         # writes weights.json
+python $E/forecast.py "$D/S06"               # +6.8%, p .0001; --mag -0.6%; --all +3.8%
+PYTHONPATH=experiments/shared-turn python $E/hourly.py "$D/GOC/gps.csv"   # needs the programs of #1929
+```
+
+Under a minute each.
+
