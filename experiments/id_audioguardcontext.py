@@ -9,7 +9,7 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0,str(here/'s07-join-audit'))
 from common import read_pcm
 
-inputs,work = map(Path,sys.argv[1:])
+inputs = Path(sys.argv[1])
 
 
 def read(path,digest):
@@ -19,7 +19,7 @@ def read(path,digest):
 
 
 def study(key,name,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read((Path(sys.argv[1]) if key in ('audioscreen','audiolink','audiorhythmguard','audiorhythmtransfer','pcmshort','audioindependence') else here)/f'id-{key}-{name}.csv',digest)
 
 
 def write(key,rows):

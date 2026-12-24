@@ -24,10 +24,10 @@ The first unavailable sample is one beyond the table value. A single common radi
 
 ## Interpretation and replay
 
-The contradictory label pairs in audioguardceiling 467bf4be4 persist when augmenting their available inputs with relative timing and common waveform. This audit checks those pairs only. It cannot establish full context availability on the other 54 clips or distinguish callers. Matching coordinates describe the relationship between crops and are excluded from the input.
+The contradictory label pairs in audioguardceiling 9250c4b78 persist when augmenting their available inputs with relative timing and common waveform. This audit checks those pairs only. It cannot establish full context availability on the other 54 clips or distinguish callers. Matching coordinates describe the relationship between crops and are excluded from the input.
 
-[Plan](id-audioguardcontext-plan.md) · [Code](id_audioguardcontext.py) · [Per-window first limits](id-audioguardcontext-windows.csv) · [Pair gaps and added samples](id-audioguardcontext-pairs.csv) · [Date summaries](id-audioguardcontext-summary.csv). Compare raw S07 samples at 44,100 Hz after aligning the earliest selected center from audioguardduplicate 60f9e245a. Check the implied translation against #2144. Joint input concatenates height then guard for window order. Its gap list describes the sorted union. Blank mismatch fields mean no difference observed before censoring.
+[Plan](id-audioguardcontext-plan.md) · [Code](id_audioguardcontext.py) · [Per-window first limits](id-audioguardcontext-windows.csv) · [Pair gaps and added samples](id-audioguardcontext-pairs.csv) · [Date summaries](id-audioguardcontext-summary.csv). Compare raw S07 samples at 44,100 Hz after aligning the earliest selected center from audioguardduplicate f278ebda7. Check the implied translation against #2144. Joint input concatenates height then guard for window order. Its gap list describes the sorted union. Blank mismatch fields mean no difference observed before censoring.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardcontext.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardcontext.py ../inputs
 ```

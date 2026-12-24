@@ -65,7 +65,9 @@ The unmixed panel covers 15 reference pairs, nine represented and ten outsider c
 
 [Aligning marked centers to nearby peaks](id-audioguardalign.md) retains five exact and two partial intersections. Across six queries and 20 references, all 348 marked decisions stay unchanged at both alignment widths.
 
-[Joint ranking of two series](id-audioguardassign.md) raises matched marks from 36 to 48 of 130 under historical limits. It recovers neither pair in full on any date with fixed assignment. Allowing the two series to swap gives one complete pair out of 13.
+[Joint ranking of two series](id-audioguardassign.md) raises matched marks from 36 to 48 of 130 under historical limits. With the assignments fixed, none of the 13 pairs has both series fully recovered. Allowing the two series to swap gives one complete pair out of 13.
+
+[Expanding the acoustic context](id-audioguardcontext.md) leaves all 13 conflicting pairs identical throughout the shared recording, including the timing between peaks. The first difference is a file boundary.
 
 ## Local verification
 
