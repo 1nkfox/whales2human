@@ -71,10 +71,17 @@ ten minutes. `--details` lists every case.
   outcomes and matches in both programs. We kept the frozen version.
 - **Slid cues.** Sliding A's cues round the shared record reached the real
   score in 14.9% of 161 shifts.
-- **No shared-click screen.** 66/153 vs 61.11, +.063 on 11 dates, *p* = .0625. This is the
-  most favourable version and still fails.
+- **No shared-click screen.** 66/153 vs 61.11, +.063 on 11 dates, *p* = .0625. It still fails.
 - **Sonar.** Some whales off Norway met experimental sonar, which could silence
-  both. Without those three dates the recount gives 23/58 vs 20.78, +.055, *p* = .141.
+  both. Without 182, 186 and 241 the second program gives 23/58 vs 20.78, +.055, *p* = .141.
+  *Corrected 24 December 2026:* that list was too short. Whales tagged on day 199 of 2005 were exposed too
+  ([list](../../experiments/sonar-recheck/exposed.txt), from [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by
+  @boris-timofeenko, after a review by @siriusfreak). Without every date with an exposed whale the frozen count is
+  **25/56 vs 22.10, +.082 on six dates (95% −.014 to +.179), *p* = .031**. This is now the most favourable version. It still misses both limits,
+  and we chose it after the score, so it is no support. Four of the six dates are among T-1229's.
+  ([Program](../../experiments/partner_silence_exposed.py))
+- **Whales far apart.** *Added 24 December 2026.* [T-401](norway-pair-separation.md) puts the pairs of days 182 and 186 about
+  5 to 23 and 40 to 54 km apart, from modelled tracks. Without these two dates: 28/70 vs 25.14, +.055, *p* = .102.
 - **Leaving out any date.** The mean stays between +.020 and +.052.
 
 ## T-1229's lead on other dates
@@ -93,12 +100,14 @@ its lead but is not a frozen test. All 114 scored cues are included.
 and the four other dates lean for it (6/7 vs 4.02). With dates weighted equally the excess is +.122
 (*p* = .188). This does not refute the lead. Our cue comes three minutes after the last click and our outcome stops at
 ten minutes. T-1229 also notes that whales on the Norwegian pairs of 2019 click almost to the surface.
+[T-1328](../current/silence-or-schedule.md) scored the lead on day 241 with its own rules: 3 vs 4.04. It also found that some dives in this table begin with
+clicks that both tags list, so a start may belong to the other whale. Our screen covers only the ten minutes before a cue, not the starts.
 
 ## What this rules out, and what it does not
 
 The first condition would have passed in 90% of trials if a further 30% of listeners that
 would have gone on had stopped instead, but in only 63% at 20% and 15% at 10%. A 95% *t*
-interval over dates, added afterwards, runs from −.031 to +.103. **A small effect remains possible.**
+interval over dates, added afterwards, runs from −.029 to +.105 (second program: −.031 to +.103). **A small effect remains possible.**
 
 - Of 453 directed cues we scored 114, four of them on dates that do not count. The
   second program's reasons for the rest: in 155 a record could not cover the
@@ -106,7 +115,7 @@ interval over dates, added afterwards, runs from −.031 to +.103. **A small eff
   clicks (four of these we did score), in 15 there were too few matches and in 8 the
   listener's bout was too young. **A whale that stopped within three
   minutes of the other is among the 116**, so quick joint endings remain untested.
-- We do not know the distance between the whales or whether B could hear A.
+- For most pairs we do not know the distance between the whales, and for none whether B could hear A.
 - All recordings have been used before. The 2003 clock rests on few shared
   runs that agree with each other to .4 s. The 2005 clock is a published one.
 

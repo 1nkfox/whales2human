@@ -49795,6 +49795,13 @@ the first tag's clock, `age` how long the listener had been clicking, `lag`
 how much later its bout began and `matched` the share and number of matched
 moments. No manual steps.
 
+Added on 24 December: the same count without the dates with sonar-exposed whales. Expect **25/56 vs 22.10**, +0.0823, *p* 0.0312,
+and without 182 and 186 alone 28/70 vs 25.14.
+
+```sh
+"$D/silence-env/bin/python" -I experiments/partner_silence_exposed.py "$D/S429C/clall.txt"
+```
+
 To repeat the check of [T-1229](../theories/current/companion-stop.md)'s lead, expect
 **13/24 vs 14.41** in the row for 3 to 15 min on dates it did not score.
 
