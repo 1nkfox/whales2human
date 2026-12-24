@@ -1,6 +1,6 @@
-# T-2494 · Being close is not enough to lunge in step
+# T-2494 · One pair of blue whales lunges in step, one set of neighbours does not
 
-**Two blue whales that travelled as companions made 91% of their lunges within five seconds of each other. Two others, feeding within 500 m of each other for ten hours, made 10%, and chance gives 12%.** So feeding in one place at one hour does not put whales in step. Something passes between companions, or they attend to each other, in a way that neighbours do not. What it is, sound, sight or the push of the water, these tags cannot say.
+**Two blue whales that travelled as companions made 91% of their lunges within five seconds of each other. Two others, in the 10.4 hours in which they were within 500 m of each other, made 10%, and chance gives 12%.** So this pair was closely in step and this set of neighbours was not above chance. One case of each cannot tell company from a shared swarm of krill or from other differences between the two. If the step has to do with company, these tags do not say how it is kept.
 
 2026-12-24 · planned contrast, decided as foretold · one pair, one set of neighbours · @boris-timofeenko · [#2494](https://github.com/DenisSergeevitch/whales2human/pull/2494) · [Plan](../../experiments/lunge-together/plan.md) in [0f4bd53](https://github.com/boris-timofeenko/whales2human/commit/0f4bd5371835b2c9f58f797b1288ce926efea268), before the lunges of the neighbours were set against each other · [Output](../../experiments/lunge-together/results/)
 
@@ -11,13 +11,15 @@
 | Blue whales off California | Near each other | Lunges | In step | By chance | p |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Companions, Sept 2019 (seen first) | 57 h within .5 km | 289 and 289 | **91%** | 8% | .0005 |
-| **Neighbours, July 2016 (the vote)** | 10 h within .5 km | 177 and 286 | **10%** | 12% | .98 |
+| **Neighbours, July 2016 (the vote)** | 10.4 h within .5 km, in 23 pieces | 177 and 286 | **10%** | 12% | .98 |
 | Neighbours, Sept 2020 | 3 h within 2 km | 35 and 39 | 14% | 11% | .15 |
 
 In step: a lunge of the other whale at one common lag, give or take 5 s, the lag searched over a minute either way. Chance: the other whale's lunges moved by 3 to 30 minutes, with the same search.
 
 - **Power:** if 15% of the neighbours' lunges had been made in step, the test finds it in 95% of made-up sets, 10% in 78%. A step in fewer than that cannot be excluded.
 - **Second program,** no shared code and no marks of the authors, in windows of two hours. Turning on the side: companions r .78, above other times in 15 of 17 windows, neighbours .04, in 0 of 6. Depth: companions .98, in 35 of 35, neighbours .07, in 1 of 6. So the neighbours do not even dive together.
+
+- **Distance** (looked at after a remark of @DenisSergeevitch, `distance.py`). The companions were a median 93 m apart and the neighbours 319 m, so the two cases are not alike. At recorded distances of 200 to 500 m the companions made 59 of 63 lunges in step (94%), the neighbours 15 of 145 (10%). Below 100 m it is 133 of 147 against 1 of 12. So the recorded distance does not explain the contrast. A fix can be off by much, though, and the companions may often have been closer than their fixes say.
 
 ## Within the pair (exploratory)
 
@@ -32,7 +34,9 @@ An agent searched for one evening, some papers as abstracts only. Tagged Antarct
 ## Limits
 
 - **One pair and one set of neighbours.** This is a contrast of two cases and not a rule of blue whales.
-- The companions were 100 m apart and the neighbours up to 500 m. Whether neighbours at 100 m would fall in step is open.
+- Distances are joined by straight lines between satellite fixes up to two hours apart. The 10.4 hours of the neighbours come from 23 pieces over 17 to 19 July 2016, the longest 1.3 hours. Only 12 lunges of the neighbours fall within 100 m, so whether neighbours that close would fall in step is open.
+- **Shared prey is not excluded.** The companions may have fed on one small swarm and the neighbours on two.
+- The 289 lunges are those made while the pair was within .5 km by its fixes. The plan speaks of 419, all lunges of one whale while both tags were on.
 - Other years, places and swarms of krill. The neighbours fed at different rates, which alone makes a common step impossible for a part of the lunges.
 - No sound was recorded in the pair. This is no evidence for a call.
 

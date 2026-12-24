@@ -9,6 +9,7 @@ E=experiments/lunge-together
 python3 -I $E/score.py DIR --planted      # power
 python3 -I $E/score.py DIR --neighbours   # the vote, also --pair
 python3 -I $E/look.py DIR                 # after the vote: inside the pair
+python3 -I $E/distance.py DIR             # after the review: the same by distance
 python3 -I $E/score.py DIR --windows > windows.txt
 python3 -I $E/check.py DIR windows.txt    # second program
 ```
