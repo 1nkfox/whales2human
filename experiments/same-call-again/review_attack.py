@@ -105,3 +105,10 @@ for miss in (0, .2, .4):
             c[r] = c.get(r, 0) + 1
         print("missed %2.0f%%, true %+.0f points: " % (100 * miss, 100 * d) + ", ".join("%s %.0f%%" % (k, v / 4) for k, v in sorted(c.items())))
 st.s = full
+
+print("D. Codas credited to a wearer after her tag had come off (sw106a at 30,625 s, T-298 and PR #1953)")
+cut = {"sw106a": 30625.0}
+gone = np.array([st.tag[n] in cut and st.s[k][0][i + 1]["t"] > cut[st.tag[n]] for n, (k, i) in enumerate(st.pairs)])
+print("pairs after the tag came off: %d (repeats %d); unanswered %d" % (gone.sum(), st.y[gone].sum(), (X[gone, 0] == 1).sum()))
+if gone.any():
+    show("without them", st, X, ~gone)
