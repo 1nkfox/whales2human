@@ -98,3 +98,13 @@ python3 -I experiments/jackdaw-clock/score.py score DIR 0.9
 ## Note after the score, 24 December 2026
 
 One change to the program, in printing only: the list of departures no longer repeats the authors' departure times, because their archive states no licence. All numbers are the same.
+
+## Corrections after the review, 24 December 2026
+
+The text above is left as it was. The rule, the score and the verdict do not change.
+
+- **The −.50 is a mixed pair.** It joins the slope over the hour before the *largest* departure with the time of the *first*. The authors pair like with like: −.57 for largest with largest, −.59 for first with first (`slope.first` in `deptime2first.txt`, which was loaded and not used). Matched to −.59, planted sound gives an effect of about 1.2 and a yes in about 75% of tries, not 0.94 and 58% ([matched.txt](matched.txt)). The limit of 0.9 stays as fixed. With 1.2 the answer is undecided too.
+- **"Rise" can be negative.** Calling grew over the last hour on 22 of 30 mornings. In the scored 30-minute windows it fell for 15 of the 24 leavers.
+- **Weather is not read by the same clock.** Rain is noted within 30 minutes of each morning's own departure, so for the stayers it is partly later than the moment of the forecast. This plan did not say so.
+- **"Lack sound"** means fewer than 24 of 30 minutes recorded (rule 3).
+- **"Each recording ends at the departure"** is true of the released table. The recorders ran on.

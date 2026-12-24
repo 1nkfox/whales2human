@@ -81,6 +81,7 @@ Chosen after the score unless marked, 15 m.
 - **Adding up all kinds of coda may hide one that matters.** Nobody knows which coda, if any, would be a move call. The any-kind row is only a stand-in for that.
 - **Look after the call as well as before.** A link that is as strong backwards in time is no sign of listening. [T-1416](quorum-descent.md) did look, 15 to 20 minutes later. There the check was spoiled: once a whale has dived, few codas of others are on its record.
 - **Compare with strangers, not with 1.** With no link at all, this count gives 0.72.
+- **Mind where the window ends** *(added 24 December 2026, [T-2682](jackdaw-clock.md))*. On jackdaws, where playbacks show that calls work, a window that ends at the departure can make part of the link by itself. Read by the same clock, 30 mornings were undecided.
 
 ## Limits
 
