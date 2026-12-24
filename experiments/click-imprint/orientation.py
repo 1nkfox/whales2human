@@ -39,6 +39,7 @@ def orient(t, s, path, models):
 def run(tags, off, records, marks, bad):
     halves, labels, originals = prepare(tags, off, records, marks, bad)
     out = []
+    ties = np.zeros(3, dtype=int)
     for h, test in enumerate(halves):
         train = halves[1 - h]
         if len(train) < 20:
@@ -68,7 +69,21 @@ def run(tags, off, records, marks, bad):
             hits = n / 2 + (p - n / 2) * np.r_[signs, timing]
             if hits[170] < n:
                 failed.append(start)
-            same = np.array_equal(path, joint) or np.array_equal(path, 1 - joint)
+
+            def identical(x, y):
+                return np.array_equal(x, y) or np.array_equal(x, 1 - y)
+
+            same = identical(path, joint)
+            k = np.flatnonzero(np.diff(t) == 0)
+            left, right = path.copy(), joint.copy()
+            mask = np.ones(len(t), dtype=bool)
+            for z in (left, right):
+                assert (z[k] != z[k + 1]).all()
+                z[k] = 0
+                z[k + 1] = 1
+            mask[k] = False
+            mask[k + 1] = False
+            ties += [same, identical(left, right), identical(left[mask], right[mask])]
             out.append(np.r_[hits, q, pp, qq, n, same, invalid or single, copy, h])
         print(
             "half",
@@ -78,6 +93,7 @@ def run(tags, off, records, marks, bad):
             "first imperfect",
             next(iter(failed), None),
         )
+    print(tags[0], "same paths original, canonical, ignoring tied labels", ties)
     return np.stack(out)
 
 

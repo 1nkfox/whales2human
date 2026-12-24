@@ -1,18 +1,23 @@
 sw14_119a screen {'full': 1112, 'wear': 66, 'sparse': 294, 'fault': 5, 'middle': 5} calibration [293, 449]
 half 0 training pace sign 1.0 first imperfect 4530
 half 1 training pace sign 1.0 first imperfect 19860
+sw14_119a same paths original, canonical, ignoring tied labels [140 140 145]
 sw15_061b screen {'full': 852, 'wear': 132, 'sparse': 248, 'middle': 5} calibration [245, 222]
 half 0 training pace sign 1.0 first imperfect 4560
 half 1 training pace sign 1.0 first imperfect 19110
+sw15_061b same paths original, canonical, ignoring tied labels [188 188 193]
 sw15_090a screen {'full': 1129, 'wear': 52, 'sparse': 509, 'middle': 5} calibration [268, 295]
 half 0 training pace sign -1.0 first imperfect 2460
 half 1 training pace sign 1.0 first imperfect 21600
+sw15_090a same paths original, canonical, ignoring tied labels [226 225 240]
 sw15_091a screen {'full': 1050, 'wear': 247, 'skip': 3, 'sparse': 175, 'middle': 5} calibration [275, 345]
 half 0 training pace sign -1.0 first imperfect 8040
 half 1 training pace sign -1.0 first imperfect 19530
+sw15_091a same paths original, canonical, ignoring tied labels [189 189 194]
 sw15_078a screen {'full': 671, 'wear': 65, 'sparse': 262, 'fault': 5, 'middle': 5} calibration [36, 298]
 half 0 training pace sign -1.0 first imperfect None
 half 1 training pace sign 0 first imperfect 11130
+sw15_078a same paths original, canonical, ignoring tied labels [74 73 75]
 0 -17 +17 -0.1 +0.1 -0.2 +0.2 first second trained-pace joint
 all
 252 28662 hits [17042. 15128. 14028.] unchanged 140 rank 1 rates [0.5945852 0.5278069 0.4894285 0.5165725 0.539425  0.4365711 0.4123578 0.5206545 0.5845719 0.5974984 0.6278348]
