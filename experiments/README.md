@@ -220,6 +220,8 @@ Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks
 
 See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continuation forecasts.
 
+See the [profile direction replay](profile-direction/README.md) for paired voice assignment and sensitivity to missing reference days.
+
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
 
