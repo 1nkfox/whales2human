@@ -1531,6 +1531,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1538 · Verification against a missing caller](id-verifier.md)
 
+[T-2119 · Spectral movement between opening and ending clicks](id-spectralpath.md)
+
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
