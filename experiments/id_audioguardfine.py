@@ -26,11 +26,11 @@ def write(key,rows):
 
 
 
-inputs,work = map(Path,sys.argv[1:])
+inputs = Path(sys.argv[1])
 
 
 def study(key,name,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read((Path(sys.argv[1]) if key in ('audioscreen','audiolink','audiorhythmguard','audiorhythmtransfer','markambiguity','pcmshort','audioindependence') else here)/f'id-{key}-{name}.csv',digest)
 
 
 slots = study('audiopeakcut','slots','2db73a304050460a87541c3831e0a58067de09961b409705ac3b7e946ece22f3')

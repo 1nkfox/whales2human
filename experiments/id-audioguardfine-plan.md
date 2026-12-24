@@ -1,6 +1,6 @@
 # Does refining the native lag improve historical rejection?
 
-Local exploratory #2540 check for @alitsvin. [Id-grid](id-grid.md) evaluated parabolic and reverse offsets against dense lag readings at other sample rates. Gridphase and gridconsensus tested detection bins. Here retain original #2144 marked S07 centers and evaluate catalogue rejection at audiopeakcut 6153cc080 slots after recalibrating each method separately.
+Local exploratory #2540 check for @alitsvin. [Id-grid](id-grid.md) evaluated parabolic and reverse offsets against dense lag readings at other sample rates. Gridphase and gridconsensus tested detection bins. Here retain original #2144 marked S07 centers and evaluate catalogue rejection at audiopeakcut e169736df slots after recalibrating each method separately.
 
 For each clip average absolute normalized raw demeaned 441-sample autocorrelations across marked cuts. Use the original first maximum at native lags 89–220. For left, center and right values L,C,R add 0.5(L−R)/(L−2C+R) samples clipped to ±0.5. Use zero at endpoints and nonconcave peaks. Reverse subtracts that same offset. Verify all integer lags. Use the prior historical exclusion rules and median of daily medians of closest lag distance for each method separately. Require at least two strictly earlier dates, exclude all calibration triples sharing either test reference component, refuse equal distances and accept at or inside cutoff. Use double precision without rounding.
 

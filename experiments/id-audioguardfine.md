@@ -23,10 +23,10 @@ Matching volume within each date and reference pair leaves 14 broad queries and 
 
 ## Method and replay
 
-[Code](id_audioguardfine.py) · [Lags](id-audioguardfine-lags.csv) · [Slot decisions](id-audioguardfine-slots.csv) · [Counts and dates](id-audioguardfine-summary.csv). Compute native peaks from #2144 marked windows, averaging absolute normalized autocorrelations first. Apply the three-point parabolic correction or its negative at the same integer peak. Recompute the nearest-distance cutoff separately as the median of strictly earlier daily medians after excluding both reference components. At least two dates are required. Verify every native lag, available history, cutoff and decision against audiopeakcut 6153cc080. The duration panel is broad. Slot outcome describes the candidate before rejection. Accept and offline give the two selection weights.
+[Code](id_audioguardfine.py) · [Lags](id-audioguardfine-lags.csv) · [Slot decisions](id-audioguardfine-slots.csv) · [Counts and dates](id-audioguardfine-summary.csv). Compute native peaks from #2144 marked windows, averaging absolute normalized autocorrelations first. Apply the three-point parabolic correction or its negative at the same integer peak. Recompute the nearest-distance cutoff separately as the median of strictly earlier daily medians after excluding both reference components. At least two dates are required. Verify every native lag, available history, cutoff and decision against audiopeakcut e169736df. The duration panel is broad. Slot outcome describes the candidate before rejection. Accept and offline give the two selection weights.
 
-Replay uses local S07, audiolink 10b8baa60, audioscreen ed615e7cd and audioindependence metadata. This comparison fixes the original marked centers. Reused clips, detector-based timing and dependence on four extra queries limit transfer. No inference about physical source or calibration under alternate marks follows.
+Replay uses local S07, audiolink 10b8baa60, audioscreen d85428cce and audioindependence metadata. This comparison fixes the original marked centers. Reused clips, detector-based timing and dependence on four extra queries limit transfer. No inference about physical source or calibration under alternate marks follows.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardfine.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardfine.py ../inputs
 ```
