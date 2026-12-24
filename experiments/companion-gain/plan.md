@@ -118,3 +118,24 @@ Each kind of move alone. Moved by 10 to 30 minutes. Gulf: companion of another d
 ## Note added after the score, 24 December 2026
 
 Nothing above was changed. The program cut each depth record into minutes from its own first second, not from a whole minute of the common clock. So a "first whole minute after the move" could be up to 59 s early or late for this whale. [after.py](after.py) puts all whales on one clock. The verdict stays ([result](../../theories/failed/companion-gain.md#a-fault-in-our-program)).
+
+## Second note added after the score, 24 December 2026
+
+An independent review found that the text above does not lead to our counts without the program. What was missing, none of it changed:
+
+- **The minute.** As scored, minute 0 of a depth record is its own first second. On the common clock ([after.py](after.py)) every record begins at its first second that is a multiple of 60 on the shared clock: UTC in the Gulf, seconds of the first tag of the date off Dominica. Dive lists of the Bahamas and of the beaked whales keep their times from a whole UTC minute, and the made-up seas are built on whole common minutes, so the fault does not touch them. As scored there are 840 cases after a companion came up and 343 after one went down, on the common clock 838 and 345.
+- **Dominica clocks**, in seconds to add to the time of each tag, and the seconds of its own record that count as on the whale. For 119, 078, 090 and 091 the clocks come from sounds that both tags recorded ([T-1229](../../theories/current/companion-stop.md), [T-2023](../../theories/current/dive-order.md)). **For 106, 114 and 100 they are only the logged times at which the tags were put on** ([list](../calling-together/calling_together.py)), and no sound has checked them:
+
+| Tag | Add | From | To | | Tag | Add | From | To |
+| --- | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
+| 106a | 0 | 9925 | 30598 | | 078c | 2466.84 | 0 | 16346 |
+| 106b | 12898 | 0 | 32117 | | 090a | 0 | 0 | 36851 |
+| 114a | 0 | 3050 | 27988 | | 090b | 1449.72 | 0 | 32423 |
+| 114b | 4286 | 0 | 23339 | | 091a | 0, and 11.23 after second 6432 | 0 | 31504 |
+| 119a | 0 | 697 | 33363 | | 091b | 2011.47 | 5373 | 29500 |
+| 119b | 1870.17 | 0 | 31572 | | 100a | 0 | 0 | 20510 |
+| 078a | 0 | 0 | 35538 | | 100b | 2751 | 0 | 33917 |
+| 078b | 1224.22 | 642 | 18930 | | | | | |
+
+- **Draws.** The planned score used 999 moved copies and 10,000 redraws, as written. The rows without a vote used 199 and 4,000, so their p cannot be below .005.
+- **What the simulations left out.** Every made-up sea that "answers" does so both when a companion comes up and when it goes down. The pooled score can miss whales that answer only one of the two. See the [result page](../../theories/failed/companion-gain.md#can-the-pooled-score-see-an-answer-to-departures-alone).

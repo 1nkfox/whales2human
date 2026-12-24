@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2544 · A companion's last move helps to forecast a sperm whale's next one](companion-gain.md) | That it has just come up adds nothing: −0.4% of the squared error (−1.2 to +0.4), 840 cases. Both moves together +1.2% (−1.0 to +3.5), below the planned 5%. | **That it has just gone down stays open:** +4.3% (−1.2 to +11.7), 343 cases. A score that pools both moves cannot see it. Score departures alone, in the first minutes, on new groups. |
 | [T-1967 · Gulf bend](gulf-bend.md) | +0.388 m at the tag-on difference, −0.363 m two seconds earlier. | Check file origins and continuous depth. |
 | [T-1975 · Shrinking delay](dive-coupling.md) | Averaging signed motion when delay shrank added 10.85 m error. | Check caller identity and arrivals independently on new pairs. |
 | [T-1682 · Rare coda types as marking errors](rare-types.md) | Wrong click counts in 5% of codas could make at most 33% of 3,674 rare rows, wherever they fall. If any click is equally likely to go wrong, about 9 to 10%. | That rate is from Dominica. Rare types resemble trimmed common ones, but common types do so more. Mark Pacific codas again blind. |

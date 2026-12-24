@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @NikitaZhidkov · [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544) | [T-2544 A companion's last move](theories/failed/companion-gain.md) | Reuse depth and GPS of the eight whales of 2007 in [S-GOC](#s-goc-gulf-of-california-depth-tags), Irvine et al. 2019, CC0, the same two groups as in [#1540](https://github.com/DenisSergeevitch/whales2human/pull/1540), [#1565](https://github.com/DenisSergeevitch/whales2human/pull/1565) and [#1669](https://github.com/DenisSergeevitch/whales2human/pull/1669), and depth of 15 tags on seven dates of 2014 and 2015 in [S06](#s06-depth-and-posture), Jacobs et al., CC BY 4.0. New: dive lists of four sperm whales in [S2544J](#s2544j-bahamas-dive-records), Joyce et al. 2018, CC0, and as a control of five beaked whales in [S2544C](#s2544c-beaked-whales-diving-in-step), Cioffi et al. 2021, link only. [Checksums](experiments/companion-gain/inputs.sha256). No sound, no source rows published. |
 | 2026-12-23 | @makifag · [#2174](https://github.com/DenisSergeevitch/whales2human/pull/2174) | [W04 fifth click, another team's sheets](discoveries/fourth-click-fifth.md#another-teams-sheets) | Reuse the 33 Haifa sheets of [S62R](#s62r-remote-codas) (Gubnitsky, Mevorach, Gero, Gruber and Diamant, with Project CETI and DSWP), checked against [paired-opening.sha256](experiments/paired-opening.sha256). Post hoc also the launch sheets of [S04](#s04-may-recordings) (same team), and as comparison both [S01](#s01-dominica-dialogues) tables (Sharma et al.) and [S28V](#s28v-caribbean-repertoires) (Vachon et al., CC BY 4.0). Click times only. No source file added. |
 | 2026-12-23 | @crimeacs · [#2220](https://github.com/DenisSergeevitch/whales2human/pull/2220) | [T-1427 · Weber slope in OpenWhale](theories/current/weber-openwhale-audit.md) | Reuse the unit table of [S1574O](#s1574o-openwhale-findings), 426 machine-found groups of 5 to 10 clicks and 53 rows of groups. Sound behind them: ADEON 229 ([SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)), Hawaii array 123 ([S08](#s08-hawaiian-array)), WhAM clips 68 ([S07](#s07-wham-clips), CC BY 4.0), NOAA PIFSC Pacific Islands recorders (PIPAN, 200 kHz, Hawaii Island) 5, and the DCLDE 2018 Gulf of Mexico set (Dry Tortugas) 1; NOAA NCEI passive acoustic archive, US public domain. No sound redistributed. |
 | 2026-12-23 | @loglapa · [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875) | [T-1875](theories/current/level-switch.md) | Reuse [Marques S429C](#s429c-click-times-of-tagged-sperm-whales) pm13_061a/b times and marked depths for reversal forecasts and [Guerra et al. S-PAIR-RECORDS](#s-pair-records-deployment-inventories) via [#1018](theories/current/paired-records.md) for male identification and nominal offset. Local analysis only. [Archive screen and commands](experiments/level-switch-archives.md) use [S1230D](#s1230d-dataset-search) public metadata, the William A. Watkins collection at MBLWHOI Library (RN 91818–91823, 1991) and NOAA Fisheries’ 4 August 2025 field report for coverage only. No media or sensor records redistributed. |
@@ -8765,6 +8766,7 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 - Used by the project so far: both dates of 2007 in [T-1540](theories/failed/dive-in-turns.md).
 - Depth file: [`accessory.csv.zip`](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content) (46,329,250 bytes, SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`). Derived and kept here: the 252 deep dives of four whales in [dives.csv](experiments/dive-in-turns/dives.csv).
 - Also used in [T-1565](theories/failed/together-again.md): the same two dates.
+- Also used in [T-2544](theories/failed/companion-gain.md): the eight whales of 2007, 11 days, depth and GPS.
 
 ## SRHGOM Gulf Rockhopper recordings
 
@@ -8969,3 +8971,18 @@ Downsample, filter and rank all detected transient queries before
 comparison with temporal links. No verified caller identities.
 Only code, derived measurements and file metadata distributed.
 
+## S2544J Bahamas dive records
+
+**Trevor W. Joyce, John W. Durban, Diane E. Claridge, Charlotte A. Dunn, Holly Fearnbach, Kim M. Parsons, Russel D. Andrews and Lisa T. Ballance** (2018), [Data from: Physiological, morphological, and ecological tradeoffs influence vertical habitat use of deep-diving toothed-whales in the Bahamas](https://doi.org/10.5061/dryad.14v89), Dryad, CC0. Read from the [Zenodo copy](https://zenodo.org/records/4989990) on 24 December 2026.
+Paper: the same authors (2017), [PLOS ONE 12, e0185113](https://doi.org/10.1371/journal.pone.0185113).
+
+- Satellite tags on five kinds of toothed whales, 27 of them sperm whales. `BEHAV.csv` lists dives and surface times as the tag sent them, with gaps. No sound.
+- Used in [T-2544](theories/failed/companion-gain.md): the only two pairs of sperm whales on record at the same time. Tags 111665 and 111666, 28 April to 2 May 2012, and 111671 and 111673, 3 to 5 June 2013. A few good satellite positions put them 0.1 to 7 km apart.
+- `BEHAV.csv`: SHA-256 `f91db731fad20c6118d8bfb57067253fad2b2dc7a5182c54ecbc4c087cfc0ef5`. The file `README_for_BEHAV.csv` of the archive is a copy of it. The R programs of the archive were not run.
+
+## S2544C Beaked whales diving in step
+
+**William R. Cioffi, Nicola J. Quick, Heather J. Foley, Danielle M. Waples, Zachary T. Swaim, Jeanne M. Shearer, Daniel L. Webster, Ari S. Friedlaender, Brandon L. Southall, Robin W. Baird, Douglas P. Nowacek and Andrew J. Read** (2021), [Adult male Cuvier's beaked whales (*Ziphius cavirostris*) engage in prolonged bouts of synchronous diving](https://doi.org/10.1111/mms.12799), *Marine Mammal Science* 37, 1085–1100. Data and code: [zc_sync](https://github.com/williamcioffi/zc_sync), commit `82a410c`, repository under GPL-3.
+
+- Another family of whales, not *Physeter*. Used in [T-2544](theories/failed/companion-gain.md) only as a control: tags 54, 55, 56 and 67, 68, which the authors found diving in step for days.
+- `00_data/zcsync_behavior.csv`: SHA-256 `bf0b2f63b214e64b7c0d5073c2f11fcdcc03194f4293b7f22362529794b63f43`. Link only, nothing redistributed. The authors' programs were not run.

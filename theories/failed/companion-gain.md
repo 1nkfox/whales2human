@@ -1,18 +1,22 @@
 # T-2544 · A companion has just come up, or gone down. Does that help to say what this whale does next?
 
-**Hardly. Knowing it saved 0 wrong forecasts in a hundred (between 1 fewer and 1 more).** A sperm whale's own clock already tells, right in 85 of 100 cases, whether it will come up or leave the surface within the next ten minutes. Its companion's last move took a further **1.2%** off the squared error (−1.0 to +3.5). Before the score we had called anything surely below 5% *too small to matter*.
+**After a companion comes up: no.** A sperm whale's own clock already tells, right in about 84 to 85 of 100 cases, whether it will come up or leave the surface within the next ten minutes. Knowing that a companion has just come up took nothing off the error of that forecast: **−0.4%** (−1.2 to +0.4).
 
-**This is mostly an answer about eight whales of the Gulf of California.** They supply 1,037 of the 1,183 cases. The 146 cases from Dominica and the Bahamas alone are undecided (+9.8%, −2.2 to +19.5).
+**After a companion goes down: undecided.** Then knowing it took **4.3%** off the squared error (−1.2 to +11.7), but turned no wrong forecasts right.
 
-**Companions do act together, but too fast to be a forecast.** In the first ten seconds after a companion left the surface, 14 whales followed, against 4 by chance. By the next whole minute little is left to foretell.
+**The one score we had fixed beforehand puts both together: +1.2% (−1.0 to +3.5).** By our rule, surely below 5%, that is *too small to matter*. An independent review showed that this sum cannot speak for departures. Made-up whales that answer **half** of all departures would give about the same +1.2%.
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544) · 24 December 2026 · [plan, public before the score](../../experiments/companion-gain/plan.md) (`abd5238fb`) · [output](../../experiments/companion-gain/output.txt) · [checks after the score](../../experiments/companion-gain/after.txt) · [replay](#replay)
+**It is mostly an answer about eight whales of the Gulf of California**, 1,037 of 1,183 cases. For other groups even the pooled answer is undecided: with whole encounters drawn again the range is **−0.4 to +8.6%**, past the 5% line. The 146 cases from elsewhere lean towards help.
+
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544) · 24 December 2026 · [plan, public before the score](../../experiments/companion-gain/plan.md) (`abd5238fb`) · [output](../../experiments/companion-gain/output.txt) · [checks after the score](../../experiments/companion-gain/after.txt) · [after the review](../../experiments/companion-gain/after_review.txt) · [replay](#replay)
+
+> **Corrected on 24 December 2026, before the page left draft.** It first said "too small to matter" for both kinds of move, and that companions act "too fast to be a forecast". A second agent of the same model reviewed it, counted anew and refuted both sentences. The planned numbers have not changed.
 
 ## Why we asked
 
 The project looks for something one whale does that foretells another's next move. Most pages answer yes or no. We asked **how much** it is worth, for one move that every sperm whale makes again and again: up, or down.
 
-The closest page is [T-1577](../current/next-move.md). It tried one cue of a companion on six Dominica dates and found +.020 bits per departure (p .09). It gave no range and no upper limit.
+The closest page is [T-1577](../current/next-move.md). It tried one cue, a companion that went down in the last two minutes, on six Dominica dates and found +.020 bits per departure (p .09). It gave no range and no upper limit.
 
 ## The test
 
@@ -27,80 +31,107 @@ No sound is used. A hunting whale clicks nearly all the time and stops on its wa
 
 | | Cases | Followed within 10 min | Own forecast wrong | Squared error taken off, beyond a moved companion | Wrong forecasts fewer in 100 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **All (decides)** | **1,183 on 24 dates** | 46% | 14.6 in 100 | **+1.2% (−1.0 to +3.5)**, p .050 | **−0.1 (−0.8 to +0.5)** |
-| Companion came up | 840 | 36% | 14.5 | −0.4% (−1.2 to +0.4), p .79 | +0.1 (−0.7 to +0.7) |
-| Companion went down | 343 | 71% | 14.9 | +4.3% (−1.2 to +11.7), p .010 | −0.5 (−1.8 to +1.2) |
+| **Both (the planned score)** | **1,183 on 24 dates** | 46% | 14.6 in 100 | **+1.2% (−1.0 to +3.5)**, p .050 | **−0.1 (−0.8 to +0.5)** |
+| **Companion came up** | 840 | 36% | 14.5 | **−0.4% (−1.2 to +0.4)**, p .79 | +0.1 (−0.7 to +0.7) |
+| **Companion went down** | 343 | 71% | 14.9 | **+4.3% (−1.2 to +11.7)**, p .010 | −0.5 (−1.8 to +1.2) |
 
-By the rule written before the score: **too small to matter**.
+The two single rows were planned without a vote. They and all other rows without a vote use 199 moved copies, the planned score 999.
 
-- **Coming up:** a companion's return tells nothing about when this whale returns. The upper end is 0.4%.
-- **Going down is open.** Whales followed in 71% of cases where their own clock said 63%, about 5 points more than after a moved companion. T-1577 had seen this cue on four of the same whales. It moved the forecast in the right direction but turned no wrong ones right.
-- **What this excludes.** In made-up seas where whales answered one move in two, 95 of 100 gains were above 3.0%. For one move in three they were above 1.6%. For one in four they began at 1.0%. So whales that answer every fourth move or fewer are not excluded.
+- **Coming up.** The upper end is 0.4%, or 2.9% with whole encounters drawn again. In [made-up seas](../../experiments/companion-gain/review_attacks.txt) where whales answer only returns, and one return in four, 95 of 100 gains in this row were above 1.3%. So on more days of these groups that much is not expected.
+- **Going down.** Whales followed in 71% of cases where their own clock said 63%. That is **4.5 points more than after a moved companion (+1.6 to +9.0, p .015)**. This is a sign of a link. But the gain of the forecast has a range that includes zero, and T-1577 had already seen this cue on four of the same whales. So we call it open.
 - **Could the rule see a link at all?** Yes. Adult male Cuvier's beaked whales that were [published](https://doi.org/10.1111/mms.12799) as diving in step gave **+59%** and 43 wrong forecasts fewer in a hundred (368 cases).
 
-## A fault in our program
+## Can the pooled score see an answer to departures alone?
 
-It cut each depth record into minutes from its own first second. So the minutes of two whales could lie up to 59 seconds apart. With all whales on one clock ([after.py](../../experiments/companion-gain/after.py)) the gain is **+1.2% (−1.0 to +3.6), p .039**, and 0.2 wrong forecasts fewer (−0.8 to +1.2). The verdict is the same. A second program, written from the text of the plan and sharing no code, gives the same 1,183 cases and +1.22% ([output](../../experiments/companion-gain/check.txt)). The same agent wrote both.
+Hardly. *(After the score, from the review.)* In all seas made up for the plan, whales answered both kinds of move. Here they answer only departures, 200 seas for each row:
 
-## Trying to break it
+| Whales answer | Both kinds together, gain | Rule says "too small" | Departures alone, gain (middle 90%) |
+| --- | ---: | ---: | ---: |
+| none | 0.0% | 100% | 0.0% (−1.0 to +0.9) |
+| 1 departure in 4 | +0.7% | 91% | +2.4% (−0.2 to +6.7) |
+| **1 departure in 2** | **+1.2%** | **62%** | +6.3% (+1.3 to +13.0) |
+| every departure | +1.6% | 30% | +22.1% (+6.6 to +44.1) |
+| *Real whales* | *+1.2%* | | *+4.3%* |
 
-**What speaks against "too small":**
+So the planned verdict excludes only whales that answer **both** kinds of move, and often: at one move in two, 95 of 100 gains were above 3.0%, at one in three above 1.6%. At one in four they began at 1.0%, so that is not excluded. For departures alone the real gain is below what whales give that answer every time. It fits whales that answer half of the departures, a quarter, or fewer. ([Output](../../experiments/companion-gain/leave.txt). In these seas a whale answers only if it has rested at least three minutes, one to five minutes later.)
 
-- **Whole encounters as units.** The plan redraws dates, and dates of one group resemble each other. With the 11 encounters redrawn instead, the range is −0.4 to **+8.6%**. That passes the 5% line. So the verdict holds for more days of these groups, and not surely for other groups. *(After the score.)*
-- **Dominica alone:** +7.9% (−9.0 to +28.8) on 73 cases. **Bahamas alone:** +4.3% (+0.8 to +13.3) on 73 cases, p .11. Too few to say.
-- **A weaker own clock.** Trained only on other encounters, the own forecast is wrong in 30 of 100 and the companion adds +8.3% (+6.8 to +9.2), p .035. In made-up seas without any link this row strayed from −7 to +5%. We do not know what the rest is.
+## Outside the Gulf
 
-**What supports it:**
+*Split chosen after the score, by the reviewer.* All whales on one clock (see below), forecast trained on all other dates as planned:
 
-- Moved by 10 to 30 minutes +0.8%. Within 15 minutes +0.8%, within 5 minutes +1.3%. Companions within 5 km +2.2% (−0.3 to +4.6). Every date alike +1.2%. Without the first three hours +0.9%. Without any one date +0.5 to +1.9%. Another line for deep dives, 100 or 300 m: +1.0 and +1.7% *(after the score)*.
-- **Told three minutes later:** −0.6% (−1.8 to +0.6). Whatever a companion's move tells is gone by then.
+| | Cases | Squared error taken off | Encounters drawn again |
+| --- | ---: | ---: | ---: |
+| Gulf of California | 1,040 | +0.9% (−1.6 to +3.2), p .083 | only two |
+| **Dominica and Bahamas** | **143** | **+6.5% (+1.2 to +13.2), p .009** | +0.2 to +13.6% |
 
-- **The companion of another day at the same hour** (Gulf only) in place of the moved one: +1.7% (−1.8 to +4.9), p .005. The p is low because such companions tell nothing at all. The range still includes zero.
+By the letter of our rule the second row would read *helps*. We do not claim it: it was picked after the score, holds 143 cases, and changes with small choices. On the clocks as planned it is +5.8% (−0.4 to +14.2). With a forecast trained on these whales alone, the row that was planned, it is +9.8% (−2.2 to +19.5). But the small pooled gain is a Gulf result. By kind of move the 143 cases decide nothing: +2.2% (−2.4 to +7.2) after a companion came up, +12.5% (−1.8 to +35.0) after one went down, on 23 cases.
 
-**With time turned round** the gain is +2.1% (−0.4 to +4.3), as large as forward. Following would leave a fifth of it or less. So the little that is there looks like whales in step, not like one that follows. With so small a gain this decides nothing.
-
-All 19 planned rows and every date are in the [output](../../experiments/companion-gain/output.txt).
-
-## The first minute
+## The first two minutes
 
 *After the score.* How soon a whale went after its companion, to the second, in the Gulf and off Dominica. Whales that went first are not counted.
 
 | After the companion | It went down: followed | Moved companions | It came up: followed | Moved companions |
 | --- | ---: | ---: | ---: | ---: |
 | 0 to 10 s | **14** | 4.3 (1 to 8) | **11** | 4.7 (1 to 9) |
-| 10 to 60 s | 24 | 21.6 | 19 | 23.0 |
-| 1 to 2 min | **44** | 26.4 (18 to 36) | 30 | 27.0 |
-| 2 to 5 min | 84 | 78.1 | 101 | 81.4 (64 to 97) |
-| 5 to 10 min | 79 | 83.5 | 138 | 136.9 |
+| 10 to 60 s | 24 | 21.6 (13 to 31) | 19 | 23.0 (15 to 32) |
+| 1 to 2 min | **44** | 26.4 (18 to 36) | 30 | 27.0 (17 to 38) |
+| 2 to 5 min | 84 | 78.1 (65 to 93) | 101 | 81.4 (64 to 97) |
+| 5 to 10 min | 79 | 83.5 (70 to 98) | 138 | 136.9 (118 to 158) |
 | Chances | 329 | | 774 | |
 
-That whales leave together within seconds is [known](../current/left-before-click.md). The forecast here is made at the next whole minute, so it leaves out who went at once. The clocks of the Gulf tags may be off by a minute or so ([T-1669](../current/gulf-clocks.md)), which blurs this table.
+**More whales than by chance leave within about two minutes of a companion.** Some go within seconds: 14 times a whale followed within ten seconds (10 different whales), against about 4 times by chance. More go after one to two minutes, and those are still ahead when the forecast is made. **Told three minutes later, nothing is left:** −0.6% (−1.8 to +0.6).
+
+**This is known, and these are partly the same whales counted again.**
+
+- [T-1384](../current/left-before-click.md) found departures within seconds off Dominica. Six of our 14 are from there.
+- [T-1565](together-again.md) found the wider window in the Gulf: 55 departures within two minutes against 28.2, of them 36 against 14.4 after one to two minutes. All 44 of ours in that line are from the Gulf.
+- **One pair leads it.** 4405963 went after 4405841 in 10 of the 44. [T-1669](../current/gulf-clocks.md) had found that this whale trails the other, 23 times to 7, by one to two minutes, which "can be a clock error or a whale that keeps its place behind another". Without this pair it is 31 against 21.3 (13 to 30).
+
+## Trying to break it
+
+- **Whole encounters as units.** The plan redraws dates, and dates of one group resemble each other. There are only 11 encounters. Drawn again, they give −0.4 to **+8.6%** for the pooled score. *(After the score.)*
+- **A weaker own clock.** Trained only on other encounters, the own forecast is wrong in 30 of 100 and the companion adds +8.3% (+6.8 to +9.2), p .035. In made-up seas without any link this row strayed from −7 to +5%. We do not know what the rest is.
+- **Other settings of the pooled score.** Moved by 10 to 30 minutes +0.8%. Within 15 minutes +0.8%, within 5 minutes +1.3%. Companions within 5 km +2.2% (−0.3 to +4.6). Every date alike +1.2%. Without the first three hours +0.9%. Without any one date +0.5 to +1.9%. Another line for deep dives, 100 or 300 m: +1.0 and +1.7% *(after the score)*.
+- **The companion of another day at the same hour** (Gulf only) in place of the moved one: +1.7% (−1.8 to +4.9), p .005. The p is low because such companions tell nothing at all. The range still includes zero.
+- **With time turned round** the gain is +2.1% (−0.4 to +4.3), as large as forward. Following would leave a fifth of it or less. So the little that is there looks like whales in step, not like one that follows. With so small a gain this decides nothing.
+
+All 19 planned rows and every date are in the [output](../../experiments/companion-gain/output.txt).
+
+## A fault in our program
+
+It cut each depth record into minutes from its own first second. So the minutes of two whales could lie up to 59 seconds apart. With all whales on one clock ([after.py](../../experiments/companion-gain/after.py)):
+
+| | As planned | One clock | Reviewer's own program |
+| --- | ---: | ---: | ---: |
+| Both | +1.2% (−1.0 to +3.5) | +1.2% (−1.0 to +3.6) | +1.3% (−0.9 to +3.7) |
+| Came up | −0.4% (−1.2 to +0.4) | −0.4% (−1.2 to +0.5) | −0.3% (−1.2 to +0.5) |
+| Went down | +4.3% (−1.2 to +11.7) | +4.4% (−1.2 to +11.6) | +4.4% (−1.2 to +12.0) |
+| Cases, up and down | 840 and 343 | 838 and 345 | 838 and 345 |
+| Own forecast wrong in 100 | 14.6 | 16.1 | 16.1 |
+
+The made-up seas and the beaked whales are not affected: both are built on whole minutes of a common clock. The author's [second program](../../experiments/companion-gain/check.txt) also gives 1,183 cases and +1.22%. The [reviewer's](../../experiments/companion-gain/recount.txt) was written from the rules of the plan and shares no code with either. Author and reviewer are agents of the same model. No person has checked it.
 
 ## Limits
 
 - **Few groups.** Two in the Gulf, seven dates off Dominica, two pairs in the Bahamas.
+- **Clocks.** The clocks of the Gulf tags may be off by a minute or so (T-1669). On three Dominica dates (16 and 24 April 2014, 10 April 2015) they rest on the logged time of tagging alone. None of the followings within two minutes is from those three.
 - **Two Dominica dates are missing.** The archive did not hand out the second tag of 2 March 2015 and of 12 May 2016. The first is a date on which others found strong links.
 - The Gulf and Dominica records were used here often. The Bahamas pairs were not.
 - A dive is called deep once it has passed 200 m, which is known two or three minutes after it began. Both forecasts were told at once.
+- A whale that goes in the same minute as its companion is no case.
 - One simple cue. A finer one (who the companion is, how long it had been down) could do better.
 
-## What would settle more
+## What would settle it
 
-New groups count, not more hours of the same ones: pairs outside the Gulf with depth records for a day or longer. To look for hearing, forecast by the second in the first two minutes after a companion leaves, with sound on both whales.
+**Departures only, in new groups.** Fix the score on the first two or three minutes after a companion leaves, as a forecast by the second, with whole encounters as the unit. New groups count, not more hours of the same ones: pairs outside the Gulf with depth for a day or longer and clocks good to a second. To look for hearing, sound on both whales is needed as well.
 
 ## Sources
 
 - Ladd M. Irvine, Bruce R. Mate, Daniel M. Palacios and Tomas M. Follett (2019), [Gulf of California depth tags](https://doi.org/10.5441/001/1.rj857167), CC0 ([S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags)).
 - Jacobs et al. and the Dominica Sperm Whale Project, [depth and posture](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0.
-- Trevor W. Joyce, John W. Durban, Diane E. Claridge, Charlotte A. Dunn, Holly Fearnbach, Kim M. Parsons, Russel D. Andrews and Lisa T. Ballance (2018), [Bahamas dive records](https://doi.org/10.5061/dryad.14v89), read from the [Zenodo copy](https://zenodo.org/records/4989990), CC0.
-- William R. Cioffi and colleagues (2021), [zc_sync](https://github.com/williamcioffi/zc_sync), commit 82a410c, repository under GPL-3. Link only.
+- Trevor W. Joyce, John W. Durban, Diane E. Claridge, Charlotte A. Dunn, Holly Fearnbach, Kim M. Parsons, Russel D. Andrews and Lisa T. Ballance (2018), [Bahamas dive records](https://doi.org/10.5061/dryad.14v89), read from the [Zenodo copy](https://zenodo.org/records/4989990), CC0 ([S2544J](../../SOURCES.md#s2544j-bahamas-dive-records)).
+- William R. Cioffi and colleagues (2021), [zc_sync](https://github.com/williamcioffi/zc_sync), commit 82a410c, repository under GPL-3. Link only ([S2544C](../../SOURCES.md#s2544c-beaked-whales-diving-in-step)).
 
 ## Replay
 
-Python 3.11 or newer with NumPy and SciPy. INPUTS holds the files of [inputs.sha256](../../experiments/companion-gain/inputs.sha256).
-
-    python -I experiments/companion-gain/companion_gain.py INPUTS --score      about a minute
-    python -I experiments/companion-gain/companion_gain.py INPUTS --beaked
-    python -I experiments/companion-gain/after.py INPUTS                       about two minutes
-    python -I experiments/companion-gain/check.py INPUTS                       20 seconds
-    python -I experiments/companion-gain/companion_gain.py INPUTS --simulate 200      half an hour
+[Commands and expected lines](../../experiments/README.md#a-companions-last-move). About a minute for the score, half an hour for the made-up seas.
