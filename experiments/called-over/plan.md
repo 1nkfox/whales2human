@@ -106,3 +106,8 @@ Printed with it, without a vote: the same test **backwards in time**, codas that
 - Rhythms seen fewer than three times on a day.
 - Whether the first whale heard the other. "No" would not say so either.
 - Other places than Dominica.
+
+## Notes after the score, 24 December 2026
+
+- **A slip in the program.** Rule 7 says "at most 20%". Because of rounding the program did not count exactly one of five as 20%. The second count, written from this text, found it. Corrected in `score.py`. The first score is [output-before-fix.txt](output-before-fix.txt) and the table above comes from [worlds-before-fix.txt](worlds-before-fix.txt). The corrected ones are [output.txt](output.txt) and [worlds.txt](worlds.txt). No verdict changes, and every row of the table for the three together stays within one try of a hundred.
+- **What rule 6 hides.** Matched codas share the whole rhythm so far, also the gaps after the entry. A whale that changes to another rhythm of its own after the entry is then judged by the new rhythm. `posthoc.py` shows that the test does not notice this. The result is about breaking off and running on, not about a change of rhythm.

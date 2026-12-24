@@ -184,7 +184,7 @@ class Group:
             oe += stop - p
             if p >= SURE:
                 return (0 if stop else -1), oe
-            if p <= 1 - SURE:
+            if p <= 1 - SURE + 1e-9:          # 1 - 0.8 is a hair below 0.2: found by recount.py after the score
                 judged = True
                 if stop:
                     return 1, oe
