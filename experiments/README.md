@@ -18067,6 +18067,7 @@ python3 -I "$N/axis.py" "$D/S06"               # output.txt: the first run
 python3 -I "$N/corners.py" "$D/S06"            # corners.txt: the published turn as a broken line
 python3 -I "$N/slide.py" "$D/S06" --planted    # planted.txt: slides planted in the files with one fixed turn
 python3 -I "$N/slide.py" "$D/S06"              # slide.txt: did the tags slide, and how far off is each file
+python3 -I "$N/second.py" "$D/S06"             # second.txt: did they slide, asked by other code
 python3 -I "$N/frame.py" "$D/S06"              # frame.txt: the repair and its checks
 python3 -I "$N/heading.py" "$D/S06" CODAS.csv  # heading.txt: the new heading against companions
 ```

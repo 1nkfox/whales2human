@@ -1,6 +1,6 @@
-# On eleven Dominica tags the posture drifts during dives, and the tags did not move
+# On eleven Dominica tags the published posture drifts during dives, and not because the tags moved
 
-Many pages here read how a whale tilts, rolls or turns from the public movement records of [S06](../SOURCES.md#s06-depth-and-posture). **On 11 of its 27 tags the published pitch, roll and heading drift slowly all through a dive: by 20 degrees or more in 16 of 67 dives, and by about 180 in two.** By the files, the tag slid over the skin. We tested that, and it did not. About 450 programs in this repository read one of these fields.
+Many pages here read how a whale tilts, rolls or turns from the public movement records of [S06](../SOURCES.md#s06-depth-and-posture). **On 11 of its 27 tags the published pitch, roll and heading drift slowly all through a dive: by 20 degrees or more in 16 of 67 dives, and by about 180 in two.** By the files, the tag slid over the skin. We tested that in two ways, and it did not. About 450 programs in this repository read one of these fields.
 
 @sergey-nechaev with Claude Code (Opus 5.6) · 24 December 2026 · [#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647) · A check of data, with no new whales. The authors of the data have not confirmed it.
 
@@ -34,11 +34,22 @@ A whale swims roughly along its own length. So its speed of ascent follows the s
 | Nose, up or down. The same dives | 0.01 (−0.64 to 0.24) | 0.80 | −0.04 |
 | Side axis of the body, from the tail beats in the compass. 41 dives, 8 tags | −0.24 (−0.77 to 0.28) | 1.03 | 0.03 |
 
-The last two columns come from slides that we planted in the 16 other files. The ranges are 95% and draw whole tags. [The rule](../experiments/nose-axis/plan.md#added-on-24-december-2026-after-the-first-result-and-before-the-second-run) was public before this run: the first row decides, and all of its range had to lie below 0.34.
+The last two columns come from slides that we planted in the 16 other files. The ranges are 95% and draw whole tags. [The rule](../experiments/nose-axis/plan.md#added-on-24-december-2026-after-the-first-result-and-before-the-second-run) was public before this run: the first row decides, and all of its range had to lie below 0.34. Tags 106b and 114b are not in the table, because one of their sensors has [a wrong sign](compass-repair.md). They agree with it: in one dive of 106b the file claims 20 degrees and the nose moves by 1, in one of 114b it is 28 against 2.
+
+**A second program agrees.** It was written after the result and shares no code with the first. In each dive it explains the speed of ascent twice, with a nose that stays in one place on the tag and with a nose that moves as the file says:
+
+| The published frame moves in the dive by | Dives | The nose that stays fits better |
+| --- | ---: | ---: |
+| 20° or more | 15 on 9 tags | **15** |
+| 10° to 20° | 13 on 7 tags | 12 |
+| 5° to 10° | 14 on 8 tags | 11 |
+| under 5° | 22 on 9 tags | 11 |
+
+When we plant a slide of 20 degrees in the 16 other files, the frame that knows of the slide wins in 92 of 101 dives. So the method can say yes. 106b and 114b are in this table. The nose that stays also wins in the 16th dive of the first count, on 103a, which comes out at 19 degrees here.
 
 On 133a the nose stays within 3 degrees of one place on the tag, in six dives over six hours.
 
-**Tags do slip, but between dives.** From one dive to the next the nose jumps by 10 degrees or more 21 times, on 14 tags. Between the halves of a dive it does so in 3 of 161, and never by 15. (Seven more dives cannot be read. In five of these the tag may have slipped.) The drifting files follow some of these jumps well: on 061c the file has 154 degrees and the nose 153. A file with one fixed turn cannot follow any. Eight jumps are lost that way, on six tags. @yesetsissenov had marked all six in [T-1632](../experiments/behaviour-labels/README.md#where-the-tag-moved-on-the-whale), from the posture at the surface.
+**Tags do slip, but between dives.** From one dive to the next the nose jumps by 10 degrees or more 21 times, on 14 tags. Between the halves of a dive it does so in 3 of 161, and never by 15. Seven more dives cannot be read, and in five of these the tag may have slipped. One of them is the dive in which 106b turns by 180 degrees in the file. The drifting files follow some of these jumps well: on 061c the file has 154 degrees and the nose 153. A file with one fixed turn cannot follow any. Eight jumps are lost that way, on six tags. @yesetsissenov had marked all six in [T-1632](../experiments/behaviour-labels/README.md#where-the-tag-moved-on-the-whale), from the posture at the surface.
 
 ## How wrong
 
@@ -75,4 +86,4 @@ Changes within a minute hardly suffer. The drift is usually about 0.4 degrees a 
 - Of 19.4 marked hours in T-1632 our nose is within 10 degrees in 5.8. So a mark there does not prove that the tag moved.
 - **Which published results change is not tested here.**
 
-[Commands](../experiments/README.md#posture-that-drifts) · [Plan](../experiments/nose-axis/plan.md) · Outputs: [first run](../experiments/nose-axis/output.txt), [slides](../experiments/nose-axis/slide.txt), [repair](../experiments/nose-axis/frame.txt), [heading](../experiments/nose-axis/heading.txt) · Source: [S06](../SOURCES.md#s06-depth-and-posture)
+[Commands](../experiments/README.md#posture-that-drifts) · [Plan](../experiments/nose-axis/plan.md) · Outputs: [first run](../experiments/nose-axis/output.txt), [slides](../experiments/nose-axis/slide.txt), [second program](../experiments/nose-axis/second.txt), [repair](../experiments/nose-axis/frame.txt), [heading](../experiments/nose-axis/heading.txt) · Source: [S06](../SOURCES.md#s06-depth-and-posture)

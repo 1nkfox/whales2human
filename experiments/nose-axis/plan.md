@@ -125,3 +125,11 @@ The pitch passed: the new nose was better in 56 of 56 dives ([frame.txt](frame.t
 17. **Heading.** The nine pairs, the clocks and the score of that program: +1 the same way, 0 no relation, −1 opposite ways, over whole minutes with both whales below 100 m. The three tags with a wrong sign get the accelerometer repair, both in the published and in the new heading. Only minutes count in which the new heading of at least one of the two differs from the published one by 15 degrees or more. A shared dive is a run of minutes with no gap over 15 minutes and at least 5 that count. **The heading passes** if the score over all minutes rises and it rises in at least 60% of the shared dives. If not, I offer no new heading.
 
 [Program](heading.py), not yet run.
+
+The heading passed, only just: +0.48 as published, +0.53 with the new one, higher in 18 of 29 shared dives, 62% ([heading.txt](heading.txt)).
+
+## Sixth part, 24 December 2026: a second program for the main claim, written after all results
+
+18. [second.py](second.py) shares no code with the other programs and asks only whether the nose is fixed on the tag or moves over it as the files say. Blocks of 5 s. A depth more than 15 m from the median of the seven blocks around it is left out. Speed of ascent is half the difference between the blocks before and after, per block. A dive is a run of that median below 20 m that passes 200 m and has at least 10 minutes of usable blocks before `off_whale_s` of T-1632. In each dive the speed is explained by the three parts of gravity and a constant, by least absolute deviations, once with gravity in the frame of the tag (`A`) and once in the published frame (`Aw`). The smaller mean miss wins. How far the published frame moves is the angle between the best turns from `A` to `Aw` in the first and in the last two minutes of the dive. As a control, slides of 5, 10, 20 and 40 degrees about a random axis, growing evenly through the dive, are planted in the files where the frame moves by less than one degree in every dive.
+
+There was no pass mark. [Output](second.txt).
