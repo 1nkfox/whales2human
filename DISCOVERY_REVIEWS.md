@@ -4,7 +4,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-24 in [#2553](https://github.com/DenisSergeevitch/whales2human/pull/2553). No discovery changed. The [Focal-listener test](theories/failed/w01-focal-listener.md) found only 17 scored wearer windows after a non-wearer W01 trigger, below the planned floor of 24. On those rows the date-averaged next-start error rose by 0.02164. Later S19A dates had no scored triggers. W01 remains an ending forecast, and the listener stage stays at 0 of 4.*
+*Reviewed 2026-12-24 in [#2553](https://github.com/DenisSergeevitch/whales2human/pull/2553). No discovery changed. The [Focal-listener test](theories/failed/w01-focal-listener.md) found only 17 scored wearer windows after a non-wearer W01 trigger, below the planned floor of 24. On those rows the descriptive equal-date gain was −0.02164. Later S19A dates had no scored triggers. After review the page names the narrower disputed-credit screen, reports 16/103 and −0.02254 when the screen is applied to both roles, and corrects the median trigger click to 19. W01 remains an ending forecast, and the listener stage stays at 0 of 4.*
 
 *Reviewed 2026-12-23 in [#1993](https://github.com/DenisSergeevitch/whales2human/pull/1993). No discovery changed and the progress bar is unchanged. [Lying on a side to look sideways](theories/current/roll-to-look.md): a planned test passed at a modest size. Movement and echolocation, no call between whales.*
 

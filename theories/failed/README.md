@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-2553 · Non-wearer W01 cue and the wearer's next start](w01-focal-listener.md) | Only 17 scored triggers remained, below the floor of 24. On those rows the date-averaged log error rose by 0.02164, and every shuffle did at least as well. Later dates had 0 scored triggers. | Keep W01 as an ending forecast. A listener test still needs continuous coverage and more eligible wearer windows than these reused Dominica tags supply. |
+| [T-2553 · Non-wearer W01 cue and the wearer's next start](w01-focal-listener.md) | Only 17 scored triggers remained, below the floor of 24. On those rows the descriptive equal-date gain was −0.02164. Later dates had 0 scored triggers. Applying the disputed screen to both roles leaves 16/103. | Keep W01 as an ending forecast. Return only with continuous coverage and at least 24 scored wearer windows after disputed views of both roles are removed. |
 | [T-1967 · Gulf bend](gulf-bend.md) | +0.388 m at the tag-on difference, −0.363 m two seconds earlier. | Check file origins and continuous depth. |
 | [T-1975 · Shrinking delay](dive-coupling.md) | Averaging signed motion when delay shrank added 10.85 m error. | Check caller identity and arrivals independently on new pairs. |
 | [T-1568 · Monterey samples hold codas](monterey-codas.md) | No excess in `4–49` click minutes (rhythm `20` vs `27.0 [16–40]` across 50 shuffles); busy (`50–399`) minutes are untested by the share rule and remain open. | Plant known codas and shuffle the planted controls before reporting none; check the `64` flagged busy minutes in `sample_windows.csv` by ear. |

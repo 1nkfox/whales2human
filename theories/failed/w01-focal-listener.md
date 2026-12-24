@@ -1,13 +1,13 @@
 # T-2553 · After a non-wearer W01 cue, does the tagged whale start sooner?
 
-**Evidence gap, and the scored rows do not show a sooner start.** The
-[plan](../../experiments/w01-focal-listener-plan.md) asked whether a
-[W01](../../discoveries/closing.md) closing cue on a non-wearer coda
-(`Focal` = 0) forecasts that the tag wearer starts its next coda sooner.
-The frozen floor required 24 scored triggers. Only **17** remained on
-five development dates. That is an evidence gap. On those 17 rows the
-date-averaged error still **rose** by **0.02164** log10 units. The later
-S19A dates had **0** scored triggers.
+**Evidence gap.** The [plan](../../experiments/w01-focal-listener-plan.md)
+asked whether a [W01](../../discoveries/closing.md) closing cue on a
+non-wearer coda (`Focal` = 0) forecasts that the tag wearer starts its
+next coda sooner. The frozen floor required 24 scored triggers. Only
+**17** remained on five development dates. That is an evidence gap. On
+those 17 rows the descriptive equal-date gain was **−0.02164** log10
+units. That descriptive gain is not a verdict. The later S19A dates had
+**0** scored triggers.
 
 This is the identified-listener follow-up named by
 [T-463](w01-listener-start.md). It does not reopen T-463 and does not
@@ -43,8 +43,11 @@ pace.
 
 [S19A](../../SOURCES.md#s19a-retagged-deployment), every tag on the
 seven development dates except `sw133b`, whose `Focal` field is empty.
-A coda was dropped if another same-day tag had the same click count and
-every gap within 2 ms. That screen removed 329 non-wearer calls.
+The implemented screen dropped a `Focal` = 0 coda if another same-day
+tag had the same click count and every gap within 2 ms. That screen
+removed 329 non-wearer calls. Only 12 of those 329 were W01-eligible.
+The same screen was not applied to `Focal` = 1 wearer codas. That
+departure is named below.
 
 | Stage | Trigger | Peer |
 | --- | ---: | ---: |
@@ -61,6 +64,11 @@ A missing annotated start is unknown, not silence. Two dates,
 2014-04-24 and 2014-04-29, contributed no scored rows. The equal-date
 average therefore uses the five dates that did. The 112 peer rows come
 from **16** calls.
+
+The plan lists "already calling" before "still active". Both scripts
+check "still active" first. Under the plan's order the same windows
+become already calling 7 / 44 and still active 0 / 77. Totals and
+scores do not change. Added 2026-12-24 after review.
 
 ## Result by date
 
@@ -82,12 +90,19 @@ would mean a sooner start.
 
 The planned verdict is **evidence gap**, because 17 scored triggers sit
 below the floor of 24 and only two dates have at least three scored
-triggers. The descriptive scores would also have failed a larger
-sample: the date-averaged gain is ≤ 0, and the shuffle *p*-value is
-1.000.
+triggers. The evidence-gap check comes first, so the fail rule is not
+evaluated. On these 17 rows the descriptive gain is −0.02164 and the
+shuffle *p*-value is 1.000. Those figures describe the scored rows.
+They are not a second verdict.
 
 The shuffle median gain was −0.00144 and the 95th percentile was
 +0.01133. The observed gain sat below both.
+
+After the wearer-history filters, and before any next start is read,
+19 trigger opportunities remain (6, 1, 2, 8 and 2 by date). Even if
+every one of those 19 had an annotated start, 19 is still below 24 and
+only two dates have at least three. The floor could not be reached.
+Added 2026-12-24 after review by @siriusfreak.
 
 ## Matched peers and other checks
 
@@ -114,7 +129,9 @@ rule does not treat that subset as a pass.
 The secondary Brier score for a start within 2 s uses a
 leave-one-date-out rate model. Pooled error fell from 0.26432 to
 0.25412. Equal-date error fell from 0.26049 to 0.25234. The plan kept
-this score out of the verdict.
+this score out of the verdict. The drop is not support for a sooner
+start: triggers had fewer starts within 2 s (5/17) than peers (70/112).
+Added 2026-12-24 after review by @crimeacs.
 
 ## Later dates
 
@@ -129,13 +146,42 @@ later triggers are scored.
 These checks were not part of the frozen verdict.
 
 The 17 scored triggers sit on five tags. Their median trigger click is
-**18**. Only **1 of 17** fired at click nine, line 3327 on `sw106a`.
-The other sixteen fired at clicks 17 to 23. Eight of the 17 are on
-`sw085a` on 2015-03-26. Four are on `sw106a` on 2014-04-16, and three
-of those four have latencies of 6.8 to 7.8 s.
+**19**, not 18. The scored clicks are 9, 17, 17, 18, 18, 18, 18, 18,
+19, 19, 19, 20, 20, 20, 21, 22 and 23. Only **1 of 17** fired at click
+nine, line 3327 on `sw106a`. Sixteen of the 17 scored triggers are
+`10i` codas. Of the 36 trigger opportunities, 35 are `10i` and 34 fire
+at clicks 16 to 23. The cue on these tags is mostly a late gap in a
+long `10i` coda, as T-463 already found. Eight of the 17 scored
+triggers are on `sw085a` on 2015-03-26. Four are on `sw106a` on
+2014-04-16, and three of those four have latencies of 6.8 to 7.8 s.
 
 Line 1349 on `sw078a` is the shortest scored trigger latency, 0.104 s
-at click 18. Line 2305 on `sw090b` is the longest, 7.845 s at click 20.
+at click 18. That is the same 0.104 s `sw078a` start that T-463
+reported from S01 line 1365. Line 2305 on `sw090b` is the longest,
+7.845 s at click 20.
+
+Eighty-six of the 112 scored peer rows are earlier clicks of the 12
+calls that also supply scored triggers. Those peer windows share the
+wearer's next start with the later trigger, so a peer latency is the
+trigger latency plus the elapsed time. The matched comparison is
+therefore not a comparison of independent starts.
+
+## Corrections after review, 2026-12-24
+
+The plan says a coda is dropped when another same-day tag holds the
+same clicks. The scorer applied that screen only to `Focal` = 0 calls.
+`wearer_state` still used `Focal` = 1 codas that fail the same screen,
+201 of 1,116 wearer rows on the primary dates, for history and the next
+start. The published reading keeps that narrower screen. Applying the
+screen to both roles leaves **16** scored triggers and **103** scored
+peers, with equal-date gain **−0.02254**. The evidence-gap verdict
+stands under either reading. @DenisSergeevitch asked for this
+sensitivity check.
+
+The checker follows the scorer's abstention order, so a shared order
+error would appear in both. The independent recounts by
+@DenisSergeevitch, @siriusfreak and @lwroo rebuilt the counts from the
+plan text.
 
 ## Limits
 
@@ -143,8 +189,9 @@ at click 18. Line 2305 on `sw090b` is the longest, 7.845 s at click 20.
 Partial annotation can hide a start. S19A and S01 describe the same
 deployments, so this is not independent of T-463. The 17 triggers are
 not 17 independent encounters. A later recording with identified
-callers and continuous coverage could still test a different listener
-endpoint. It would not rescue this rule on these dates.
+callers, continuous coverage, and at least 24 scored wearer windows
+after disputed views of both roles are removed could still test this
+clock. It would not rescue this rule on these dates.
 
 W01 remains a forecast of how soon an annotated rapid sequence ends.
 

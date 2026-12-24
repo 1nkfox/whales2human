@@ -47080,11 +47080,13 @@ python3 -I experiments/w01_focal_listener_check.py "$D/S19A/retagged.csv"
 The [plan](w01-focal-listener-plan.md) was frozen at `f5e17af37` before
 any wearer latency was computed. Expect 329 disputed non-wearer calls,
 36 trigger opportunities and 421 peer opportunities, then 17 scored
-triggers and 112 scored peers. Equal-date gain **−0.02164** on five
-scored dates, shuffle *p* 1.000, matched peer-minus-trigger **+0.22861**,
-bound −0.01095, verdict `evidence gap`. Later dates have 0 scored
-triggers. The checker reprints the same counts, date MAEs and matched
-sign.
+triggers and 112 scored peers. Descriptive equal-date gain **−0.02164**
+on five scored dates, shuffle *p* 1.000, matched peer-minus-trigger
+**+0.22861**, bound −0.01095, verdict `evidence gap`. Later dates have
+0 scored triggers. The checker reprints the same counts, date MAEs and
+matched sign. After review, applying the disputed-credit screen to
+wearer codas as well leaves 16 scored triggers, 103 scored peers and
+gain −0.02254; the evidence-gap verdict is unchanged.
 
 ### W01 pre-confirmation selection audit (#1915)
 
