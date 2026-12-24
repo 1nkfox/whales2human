@@ -1479,13 +1479,13 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1648 · A second receiver at equal workload](id-delayfusion.md)
 
+[T-2539 · Cross-day profile matching can reverse across disjoint sets of 19 trials](id-audiolink.md)
+
 [T-1486 · Training on detected windows](id-window.md)
 
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
-
-[T-2539 · Cross-day profile matching can reverse across disjoint sets of 19 trials](id-audiolink.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 
