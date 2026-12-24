@@ -49,7 +49,7 @@ def read(root):
         s, ali, _, _ = SCENES[scene]
         who = "Ali" if ali == track else "Daren"
         marks = all_marks[s]
-        times, linked, clear = [], [], []
+        times, linked, strict = [], [], []
         for t, _ in sorted(entries):
             rows = optical[s, t]
             r = rows[0] if len(rows) == 1 else None
@@ -58,10 +58,11 @@ def read(root):
                     and r["optical_subset"] == "1" and abs(F(r["T_H0_loc"])*1000-t) <= 1)
             times.append(t)
             linked.append(bool(good))
-            clear.append(bisect_right(marks, t+3)-bisect_left(marks, t-3) == 1)
+            clear = bisect_right(marks, t+3)-bisect_left(marks, t-3) == 1
+            strict.append(F(r["T_H0_loc"])*1000 if good and clear else None)
         print(scene, who, "marks linked clean-linked", len(times), sum(linked),
-              sum(x and y for x, y in zip(linked, clear)))
-        data[scene, who] = times, linked, clear
+              sum(x is not None for x in strict))
+        data[scene, who] = times, linked, strict
     return data
 
 
@@ -111,7 +112,7 @@ def score(data, scene, who, w):
         else:
             y = change(b, j+3)
             link = la[i] and lb[j]
-            safe = link and ca[i] and cb[j]
+            safe = ca[i] is not None and cb[j] is not None
             rows.append((j, i, cue, own, y, link, safe))
     assert sum(lost.values())+len(rows) == len(b)
     print(scene, who, "losses", dict(lost), "A endpoints", len({r[1] for r in rows}))
@@ -136,6 +137,30 @@ def rotated(rows):
     return F(npos*ypos+(n-npos)*(n-ypos)-counts(rows)[1], n-1)
 
 
+def redetect(data, scene, who, rows):
+    a = data[scene, "Daren" if who == "Ali" else "Ali"][2]
+    b = data[scene, who][2]
+    kept, changed = [], []
+    na = nb = both = seven = 0
+    for row in rows:
+        j, i = row[:2]
+        x = None not in a[i-6:i+1:3]
+        y = None not in b[j-6:j+1:3]
+        na += x
+        nb += y
+        both += x and y
+        if not x or not y or b[j+3] is None:
+            continue
+        seven += 1
+        values = change(a, i), change(b, j), change(b, j+3)
+        if 0 not in values:
+            kept.append(row)
+            changed.append((j, i, *values))
+    flips = [sum(p[k]*q[k] < 0 for p, q in zip(kept, changed)) for k in range(2, 5)]
+    print(scene, who, "A B both seven ties", na, nb, both, seven, seven-len(kept),
+          "flips", flips, "original", counts(kept), "strict", counts(changed))
+
+
 def run(data, screen):
     print("plot screen" if screen else "table", "counts N copy reverse continue disagree")
     outcomes = []
@@ -147,6 +172,8 @@ def run(data, screen):
             group = score(data, scene, who, w)
             shifts.append(rotated(group))
             print(scene, who, counts(group))
+            if not screen:
+                redetect(data, scene, who, group)
             rows.extend(group)
             last = -3
             for row in group:
