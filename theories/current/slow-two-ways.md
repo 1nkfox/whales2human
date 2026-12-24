@@ -35,7 +35,28 @@ A reaction put by hand into the test tables with the bouts moved, 100 trials eac
 | 10% | 54 |
 | 20% | 99 |
 
-With no reaction the verdict was "no hidden change" in 307 of 500 trials and "open" in 174. So these two seasons end open one time in three when nothing is there. A reaction of one listener in ten is seen half of the time.
+With no reaction the verdict was "no hidden change" in 307 of 500 trials and "open" in 174. So these two seasons end open one time in three when nothing is there. A reaction of one listener in ten is seen half of the time, if it is as strong as can be. An exchange of roles is seen far less, [see below](#after-the-test-two-listeners-that-exchange-roles).
+
+## After the test: two listeners that exchange roles
+
+Looked at after the score, following a note that ChatGPT wrote for the owner. No rule of the plan and no verdict. [Program](../../experiments/slow-two-ways/after.py), [output](../../experiments/slow-two-ways/after.txt). The note's own program gives the same numbers for the split and the exchange.
+
+The reactions put in above are the strongest there can be. The caveat of T-2038 names another one: one whale stops while another begins. So in the tables with moved bouts one pair of listeners, 30 degrees apart or more, exchanged their minute after the onset. Their sum stays the same in every step, and the mean of T-2038 cannot move.
+
+| Exchange at this share of the beginnings with a pair | Cases with another count | "More change" called, of 500 | Score as low as in the test, of 500 |
+| ---: | ---: | ---: | ---: |
+| none | 0 | 6 | 67 |
+| 10% | 4.4% | 31 | 30 |
+| 20% | 8.7% | 76 | 11 |
+| 30% | 13.0% | 140 | 5 |
+| 50% | 21.5% | 305 | 0 |
+| 100% | 43.7% | 495 | 0 |
+
+- **The test sees an exchange badly.** An exchange at every fifth beginning changes 8.7% of the cases and is called in 15 of the first 100 trials. A tenth of the listeners going silent or fully active changes 8.0% of the cases and is called in 54. "One listener in ten" above holds for the strongest reaction only.
+- **The score still speaks against many exchanges.** With an exchange at 30% of the beginnings with a pair, 5 of 500 trials give a score as low as -0.012. With 20% it is 11, with none 67. This is read after the fact and holds for one kind of exchange: whole minutes, one pair at a beginning.
+- **Where the change sits.** A is the sum of two parts. N is the change that stays in the sum of the listeners of one beginning. C is the change that cancels inside it, one listener up while another is down, which is what the caveat means. In the test N is -0.006 (-0.023 to +0.010) and C is -0.006 (-0.023 to +0.011); with moved bouts C lies between -0.018 and +0.015. Listeners changed opposite ways at 98 of 188 beginnings a minute earlier and at 100 across the onset. In 2023 C was +0.017 (-0.003 to +0.035), inside its range with moved bouts (-0.030 to +0.031).
+- **For a next test C is the better score.** An exchange moves C and leaves N alone. At 30% the rule read on C calls 194 of 500 trials, on A 140; with nothing put in 8 and 6.
+- **What these tables cannot tell.** If the program that follows directions mixes up two whales at the onset, the tables look exactly like an exchange. That needs the sound: a bout of slow clicks mixed into a recording without one, and the detector run again.
 
 ## A warning for work on these tables
 
@@ -77,10 +98,11 @@ python3 -I ways.py score ../slow-listeners 2022 2024 --frozen   # 7 s
 python3 -I recount.py ../slow-listeners 2022 2024               # 8 s
 python3 -I ways.py plant ../slow-listeners 2022 2024 --frozen
 python3 -I toy.py                                               # an hour, the made-up tables
+python3 -I after.py ../slow-listeners                           # 20 s, after the test
 ```
 
 Standard library only, tested with Python 3.13. Expect **-0.0124 (-0.0321 to +0.0051)** and "open" ([test](../../experiments/slow-two-ways/test.txt), [2023](../../experiments/slow-two-ways/development.txt)).
 
 ## Next
 
-A verdict needs more listeners at clean beginnings: more seasons of the same recorders, or the times of single clicks, which allow steps shorter than 5 s.
+A verdict needs more listeners at clean beginnings: more seasons of the same recorders, or the times of single clicks, which allow steps shorter than 5 s. Score the part that cancels inside a beginning, and first check with sound whether the detector exchanges two whales when a bout begins.
