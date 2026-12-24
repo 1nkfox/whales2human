@@ -1513,6 +1513,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1638 · Early grouping on one array only](id-oneanchor.md)
 
+[T-2159 · Matching two grouped continuations by spectrum](id-trackcontrast.md)
+
 [T-1477 · Interleavings without supplied marks](id-detector.md)
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
