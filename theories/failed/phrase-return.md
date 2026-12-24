@@ -1,6 +1,6 @@
 # T-2358 · Do phrases of three different codas come back on other days?
 
-**Not supported in the Pacific.** If sperm whales had set phrases, the same three different codas would return in the same order weeks later. They return 4,934 times, against 4,899 when the third codas are shuffled and every pair is kept (p = .35). No single phrase stands out. Phrases planted in about one run of 200 would have shown.
+**Not supported in the Pacific.** If sperm whales had set phrases, the same three different codas would return in the same order weeks later. They return 4,934 times, against 4,899 when the third codas are shuffled and every pair is kept (p = .35). No single phrase stands out. **How calls are counted matters:** another fair reading of the plan gives p from .03 to .20, which our rule would call unclear. A fixed phrase would have shown if each clan used one about once on every recorded date, not if it was rarer.
 
 @crimeacs with Claude (Opus 5.6) · 23 December 2026 · [#2358](https://github.com/DenisSergeevitch/whales2human/pull/2358) · **Exploratory**, both tables were used here before · [Plan, public before the score](../../experiments/phrase-return/plan.md) · [Output](../../experiments/phrase-return/real.txt) · [Second program](../../experiments/phrase-return/check.txt) · [Replay](../../experiments/README.md#phrase-return)
 
@@ -13,9 +13,32 @@ Take every run of three different coda types, A B C, equal neighbours counted on
 | Types two clicks or more apart, against missed clicks | 826 | 81 | 76 (71 to 81) | .12 |
 | Without the largest clan date | | 3,175 | 3,165 | .40 |
 
-The planned rule: p above .05 in the first row means not supported. The second program reads the table and shuffles in its own way: 4,934 against 4,893, p = .29.
+The planned rule: p above .05 in the first row means not supported. "A stretch of 20 calls" means 20 rows of the table here, repeats included. The second program reads the table and shuffles in its own way: 4,934 against 4,893, p = .29.
 
-**One caller at a time, Dominica** ([S19A](../../SOURCES.md#s19a-retagged-deployment)): 19 returns against 16.9 (p = .15) from 184 runs. Too few to decide, as the plan said.
+**One caller at a time, Dominica** ([S19A](../../SOURCES.md#s19a-retagged-deployment)): 8 returns against 8.1 (p = .78) from 184 runs. Too few to decide, as the plan said.
+
+## Corrected after review
+@DenisSergeevitch checked the numbers and found these. [Output](../../experiments/phrase-return/after_review.txt). All of it was done after the score was known.
+
+**1. The stretch of 20 calls can be read in two ways.** We scored 20 table rows. The plan's first step merges equal neighbours, so 20 *merged* calls is as fair a reading. Where the first stretch starts also matters. Five starting places each, 4,934 returns in all:
+
+| Stretch | Shuffled | p |
+| --- | ---: | --- |
+| 20 rows, as scored | 4,851 to 4,969 | .17 to .65 |
+| 20 merged calls | 4,727 to 4,849 | .03 to .20 |
+| 20 merged calls, numbered anew after a call without a type | 4,637 to 4,811 | .01 to .15 |
+
+The excess is at most 6%. The plan asked for 10% before calling phrases supported, so no reading supports them. But the merged readings are not a clean "no". A merged stretch covers more time, so slow drift in the mix of codas could also make this excess. We cannot tell the two apart here.
+
+**2. Dominica did not follow the plan.** The program counted any two dates, not dates over 30 days apart, and gave 19 against 16.9. With 30 days it is 8 against 8.1. The shuffle also let two callers trade codas. Inside one caller: 8 against 7.7 (p = .60), or 19 against 17.8 on any other date (p = .32).
+
+**3. The planted test was too easy.** It traded codas inside the same cells that the shuffle uses. Writing one fixed phrase a clan over three neighbouring calls is harder to find:
+
+| How often | Places | Found |
+| --- | ---: | ---: |
+| one per 200 runs | 53 | 0 of 20 |
+| one per 110 runs | 97 | 12 of 20 |
+| once every clan date | 195 | 20 of 20 |
 
 ## After the score
 88% of the returns come from the Regular clan, so we looked at it alone and at the six others. Planted phrases, 10 runs each:
@@ -26,7 +49,7 @@ The planned rule: p above .05 in the first row means not supported. The second p
 | Six other clans | 578 v 592 | .84 | 11: 2 of 10 · 20: 8 of 10 · 29: 10 of 10 |
 
 ## What this does not show
-- **Rare phrases** can be missed, and so can phrases where the third coda had no other to trade with (4,780 of 10,617 runs).
+- **Phrases rarer than about one a clan date** can be missed, and so can phrases where the third coda had no other to trade with (4,780 of 10,617 runs).
 - **Longer phrases**, or phrases with a repeat inside, were not tested.
 - **Who called is unknown** in S02. A phrase that one whale makes while others call would be broken up.
 - **Order inside a day is another question.** [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805) and [#1852](https://github.com/DenisSergeevitch/whales2human/pull/1852) found some. This says only that it is not the same three codas from one month to another.

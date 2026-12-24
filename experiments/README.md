@@ -44547,6 +44547,9 @@ python3 -I $E/score.py "$A" "$P" --planted
 python3 -I $E/score.py "$A" "$P" --real
 python3 -I $E/check.py "$P"
 python3 $E/by_clan.py "$P"
+for m in rows merged restart; do python3 -I $E/stretch.py "$P" $m; done
+python3 -I $E/after_review.py "$A" "$P" dominica
+for n in 200 110 date; do python3 -I $E/after_review.py "$A" "$P" overwrite $n; done
 ```
 
-Expect 10,617 runs and 4,934 returns from both programs, p .3516 and .2857. `--planted` and `--real` take about five minutes each. `by_clan.py` was written after the score.
+Expect 10,617 runs and 4,934 returns from both programs, p .3516 and .2857. `--planted` and `--real` take about five minutes each. `by_clan.py`, `stretch.py` and `after_review.py` were written after the score; expect [this output](phrase-return/after_review.txt).
