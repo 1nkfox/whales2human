@@ -56,6 +56,53 @@ excerpt before the target while supplying only its role and start left
 all decisions unchanged. A separate last-start scan found the same 630
 and date counts.
 
+## How much does B's longer history explain?
+
+**With a longer history the other duration helped on only three dates.**
+The last call was the original baseline to keep the comparison close
+to [#34](rubato-following.md). There is no reason to assume it captures
+B's usual pace. [@solucas1 independently reproduced the principal results](https://github.com/DenisSergeevitch/whales2human/pull/2431#issuecomment-8013866660)
+and suggested this stronger rival. We saw those results before our
+[follow-up plan](../../experiments/rubato-consistency/plan.md#2026-12-24-utc--response-to-the-independent-recount)
+at `21cbaa198`. All dates are reused.
+
+For 570 of 630 starts we could add the mean log duration of up to three
+older calls by B with P's count in the preceding five minutes. We used
+log P for the other 60. Older history alone improved on the original
+baseline by .002169 on average (5/6 dates). Adding H to this longer
+history saved **.002450** (exact date interval −.000626 to +.005444),
+down from .003601. It hurt on 302 starts, helped on average by .004463
+when weighting each start equally and beat the rotated gain of .000653.
+The date criterion still failed. Better estimates of B's pace may
+account for part of H's contribution.
+
+The first calculation differed from the reviewer's .0020. In a
+[post hoc check](../../experiments/rubato-consistency/history_check.txt)
+planned at `929f53380`, adding a flag for whether older history existed
+gave .002004 (−.001558 to +.005261), agreeing to the reported precision.
+A constant fallback with the flag gave .008346 and a positive interval,
+but only four dates improved. April 16 alone contributed +.033029 on
+just four starts. None of these variants met the five-date requirement.
+
+**What could this comparison detect?** On fixed predictors, shuffle
+held-date residuals within each date and pull simulated log durations
+toward log H. Under the original history model, both the five-date and
+positive lower-limit criteria passed in 2, 22, 149 and 195 of 200 worlds
+for pulls of 0, 10%, 20% and 30%. With a circular shift retaining
+local runs the counts were 5, 13, 151 and 198. With longer history and
+shuffling they were 4, 18, 141 and 186. Our 10% pass rate differs from
+the reviewer's 41%. Our [implementation and complete scores](../../experiments/rubato-consistency/history.txt)
+specify the held-date residuals, seed and exact interval. The two
+simulations need not be identical. They omit rotation, date removal
+and lead gates. A response that reappears as history keeps its recorded
+predictor value in this fixed design. These checks cannot bound following
+in a real conversation. Small effects could readily go undetected.
+
+Two least-squares methods agreed. A separate reverse scan checked the
+older calls. At all 630 starts, inserting the target at the cutoff or
+1 ms later left the inputs unchanged, while inserting it 1 ms earlier
+changed the decision. The onset and role themselves remain given.
+
 ## Does the forecast need the latest call?
 
 **The latest duration beats an earlier one on all six dates, yet the
@@ -125,6 +172,12 @@ ended after T started and no F began by T's updated end.
 | .25, one value per call | +.056652 | −.078861 to +.289318 | 6/6 | 6/6 | no |
 | .30, one value per call | +.105214 | −.018125 to +.341207 | 6/6 | 6/6 | no |
 | .35, one value per call | +.157250 | +.046970 to +.398709 | 6/6 | 6/6 | yes |
+
+**Exact resampling check, 24 December.** The intervals above are the
+planned 2,000 draws. Enumerating all 46,656 date resamples gives
+[+.022416, +.260783], [−.078861, +.266783], [−.018125, +.323066]
+and [+.046970, +.379375] in table order. No fit was singular. All four
+decisions agree with the sampled calculation and the independent review.
 
 Removing March 2 (253 targets) left D +.086199 versus +.031948 at .25.
 An [independent calculation](../../experiments/rubato-consistency/recount.py)

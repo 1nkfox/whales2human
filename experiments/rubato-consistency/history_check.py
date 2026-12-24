@@ -7,7 +7,7 @@ import math
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from history import panel, parent, limits  # noqa: E402
+from history import panel, parent, limits, issue, folds, project  # noqa: E402
 
 recs = parent.load(Path(sys.argv[1]))
 calls = {c['line']:c for seq in recs.values() for c in seq}
@@ -42,3 +42,28 @@ for lead in (.3, 0., 1.):
     assert all(abs(x-y)<1e-12 for x,y in zip(ci,limits(gains)))
     print(lead,len(rows),sum(bool(r['old']) for r in rows),
           'gain %.7f interval %.7f %.7f' % (fmean(gains),*ci))
+
+# Can the handling of 60 missing histories account for different gains?
+
+rows = panel(recs, .3)
+for r in rows:
+    t = calls[r['lines'][0]]
+    seq = [c for c in recs[t['rec']] if c['t0'] < t['t0']]
+    args = t['role'], t['t0'], .3
+    original = issue(seq, *args)
+    assert not isinstance(original, str)
+    for dt in (0, .001, -.001):
+        shifted = sorted(seq+[dict(t, t0=t['t0']+dt)], key=lambda c: (c['t0'], c['line']))
+        assert (issue(shifted, *args) == original) == (dt >= 0)
+print('cutoff (at, after unchanged, before changed)',len(rows))
+splits = folds(rows)
+targets = [r['y'] for r in rows]
+for label in ['P+flag','constant+flag']:
+    x = [r['x']+(r['avg'] if r['old'] or label=='P+flag' else 0.,float(bool(r['old']))) for r in rows]
+    base = project(x,splits)(targets)
+    with_h = project([v+(r['z'],) for v,r in zip(x,rows)],splits)(targets)
+    saving = [(t-u)**2-(t-v)**2 for u,v,t in zip(base,with_h,targets)]
+    gains = [fmean(saving[i] for i in ix) for ix in splits]
+    print(label,'date gains',*(f'{v:+.7f}' for v in gains))
+    print(label,'gain %.7f [%.7f,%.7f]' % (fmean(gains),*limits(gains)),
+          'wins',sum(u>0 for u in gains),'start %.7f' % fmean(saving))

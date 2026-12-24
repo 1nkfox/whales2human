@@ -16,13 +16,20 @@ python3 -I experiments/rubato-consistency/run.py "$F"
 python3 -I experiments/rubato-consistency/recount.py "$F"
 python3 -I experiments/rubato-consistency/order.py "$F"
 python3 -I experiments/rubato-consistency/order_check.py "$F"
+python3 -I experiments/rubato-consistency/history.py "$F"
+python3 -I experiments/rubato-consistency/history_check.py "$F"
 ```
 
 Expect 546 targets, D −.124495, then +.156628 vs +.056652 at .25.
 First passes .25 and .35. At .3 s, 630 forecasts, four winning dates of six.
 On the [273 ordered starts](rubato-consistency/order.txt), expect history .034725448,
 latest .036802987 and earlier .042475875. Add `--details` after the input
-argument of `run.py` or `order.py` for individual squared errors.
+argument of `run.py`, `order.py` or `history.py` for individual squared errors.
+The [older-history sensitivity](rubato-consistency/history.txt) gives a gain of
+.0024495 with H on 3/6 dates. Per-date loss columns are history, H and
+rotation first with P alone as duration history, then with older calls.
+[Independent checks and missingness variants](rubato-consistency/history_check.txt)
+include all 630 cutoff controls.
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
