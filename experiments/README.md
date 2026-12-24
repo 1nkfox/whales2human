@@ -46154,6 +46154,23 @@ python3 -I experiments/raw-final-gap-within-type/check.py "$D/S02/pacific_coda_d
 
 Expect 15,413 deduplicated codas (121 dropped), 59 supported panels (12,098 codas), equal-panel MAE M0=0.196515, M0.5=0.187252, M1=0.217461, Mfit=0.164284 (499-shuffle p95 +0.013958, tail 0.0020). `check.py` must print `Independent check passed`.
 
+## T-2051 · Pre-arrival ambient context
+
+The [plan](s07-ambient-context-plan.md) tests whether a fixed pre-coda ambient window predicts S07 `Focal` labels beyond training-fold prevalence. This is a one-encounter negative control. Inputs: S07 `1204.wav`–`1422.wav` except unmatched `1390.wav`, and S19A lines 2–219. Keep these source files outside the checkout under `$D/S07` and `$D/S19A`.
+
+```sh
+python3 -I experiments/s07_ambient_context.py "$D"
+python3 -I experiments/s07_ambient_context_check.py "$D"
+```
+
+Both programs verify input hashes, the S19A join, 149 exact-PCM groups, eligibility after excluding annotated clicks from fixed ambient windows and the component-wise Brier comparison. The primary result is 164 eligible rows, 149 eligible components, equal-component Brier gain `−0.005844493495`, and 89/149 components with lower ambient-model loss. The independent calculation agrees to at most `4.74e−7` per component. The frozen rule failed. See the [result and limits](../theories/failed/ambient-context.md).
+
+### Post-review replay details
+
+For each channel, calculate raw RMS with 32,768 PCM counts per full scale. Filter the 48,000-sample window itself with the order-4 Butterworth design in second-order sections and `sosfiltfilt` defaults. Multiply by symmetric `numpy.hanning(48000)` and use squared `rfft` magnitudes with `n=65536`. Each of the eight log-spaced bands sums bins from its lower edge inclusive to its upper edge exclusive, then divides by that channel's total for the inclusive 2–45 kHz range. The scorer standardizes with the training-fold mean and population SD. It fits scikit-learn `liblinear` in primal mode with L2 penalty, `C=1`, no class weights, a penalized intercept with `intercept_scaling=1`, `tol=1e-8`, `max_iter=10000` and `random_state=137`. This replay used Python 3.11.9, NumPy 1.26.4, SciPy 1.16.2 and scikit-learn 1.7.2. The separate SciPy L-BFGS-B check fits the same penalized objective and gives `−0.005844501547`. The [external replay](https://github.com/DenisSergeevitch/whales2human/pull/2051#pullrequestreview-6478991823) gives approximately `−0.0058397` and the same 89/149. The source of that small numerical difference is undetermined.
+
+The primary replay also prints the post-review counts and row-weighted scores. Across all 218 mapped rows, the component-size histogram is 82 singletons, 65 doubles and two triples. The annotated-click screen excludes 19 `Focal=0` and 35 `Focal=1` rows. The remaining 164 rows occupy 134 singletons and 15 doubles, with every original component represented. Averaging squared errors over the 164 held-out rows gives baseline Brier `0.249758481412` and ambient Brier `0.255352756911`, a row-weighted gain of `−0.005594275500`. Equivalently, weight each held-component gain by its eligible row count and divide the sum by 164. The frozen decision uses equal component weights.
+
 ## Within-coda profile transfer
 
 [T-2018](../theories/current/coda-profile-transfer.md) · Frozen plan:
