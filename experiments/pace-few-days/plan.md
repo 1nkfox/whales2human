@@ -44,3 +44,7 @@ The score of T-1978 is 1 if whales of one day always share a pace and 0 if they 
 
 - Noise, loudness and gaps are not taken out. Without them only test 3 stayed above zero on the page.
 - The same whale may be in several recordings of a day. The worlds draw it anew each time.
+
+## Note after the score, 24 December 2026
+
+One cell of the table above was read wrongly from the check: for the tests together, long tails count too, beside uneven and very uneven. The program applied the rule as written, and the range is the same with or without it.
