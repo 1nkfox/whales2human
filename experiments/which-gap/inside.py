@@ -78,3 +78,15 @@ print("without any one year: %.2f to %.2f" % (min(lo), max(lo)))
 for name, keep in (("flag of the authors not set", lambda c, p: c.strip().lower() in ("good", "false", "0")), ("probability .8 or more", lambda c, p: p >= .8)):
     s = [w for w in ([x for x in v if keep(x[2], x[3])] for v in d.values()) if len(w) >= 5]
     print("%s: %s" % (name, "slope %.2f, %d calls" % (fit([lg(w) for w in s])[0], sum(map(len, s))) if s else "none (flags are %s)" % sorted({x[2] for v in d.values() for x in v})))
+
+print("\nthe same inside eastern recording groups, last gap longest")
+rows = [r for r in csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")) if r["loc"] == "HEL" and r["nclicks"] == "4"]
+opening = lambda g: 1000 * (g[0] + g[1])
+for name, sel in (("opening over 200 ms", lambda r, g: opening(g) > 200 and g[2] > max(g[:2])),
+                  ("over 200 ms and last gap at least 1.3 times the others", lambda r, g: opening(g) > 200 and g[2] >= 1.3 * max(g[:2])),
+                  ("opening under 100 ms", lambda r, g: opening(g) < 100 and g[2] > max(g[:2]))):
+    gs = groups(sel); a, b, r = fit(gs); rnd = random.Random(2681)
+    bs = sorted(fit([rnd.choice(gs) for _ in gs])[0] for _ in range(1000))
+    own = lambda i: math.exp(math.sqrt(sum((p[i] - st.mean(q[i] for q in v)) ** 2 for v in gs for p in v) / sum(len(v) - 1 for v in gs)))
+    print("%s: %d groups, %d calls; slope %.2f (%.2f to %.2f), r %.2f; spread inside a group: opening times or divided by %.2f, pause %.2f; pause carried on to %d ms: %.0f ms (%.0f to %.0f)" % (
+        name, len(gs), sum(map(len, gs)), a, bs[25], bs[974], r, own(0), own(1), EAST_OPENING, pause(gs, a), pause(gs, bs[974]), pause(gs, bs[25])))

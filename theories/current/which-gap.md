@@ -114,6 +114,16 @@ In type 43 opening and pause go closely together (r .84, for the others .37 to .
 
 **So a western whale that hurries its most common call may well end near the eastern one.** Against taking this as shown: we chose among several cuts after seeing the east. The types were sorted by the same gaps, so the shape of a type can bend its slope. The openings of type 43 end at 111 ms, twice the eastern 58. And the quickest western type goes the other way.
 
+**In the east itself the close call does not look like a hurried slow one.** *Added on 24 December, also unplanned.* Inside eastern recording groups, calls with the last gap longest:
+
+| Eastern calls | Groups, calls | Slope | Pause at an opening of 58 ms |
+| --- | ---: | ---: | ---: |
+| Slow, opening over 200 ms | 18, 230 | .76 (.54 to 1.05) | 63 ms (35 to 99) |
+| The same, last gap at least 1.3 times the others | 8, 120 | .75 (.61 to 1.19) | 78 ms (33 to 102) |
+| Close, opening under 100 ms | 34, 925 | −.09 (−.35 to .18) | 201 ms, seen |
+
+When a slow eastern call gets shorter, all of it shrinks nearly alike. Carried on to the close opening, that leaves a third of the pause that is there. So the two eastern forms do not lie on one line, which fits the jump below. This does not decide about western whales, whose type 43 does point to the close call. The slow calls are carried far beyond their range here. That the pause of the close call does not follow its opening says little: these openings differ by only 16% inside a group, and a few milliseconds of marking error would hide a link.
+
 **Other sperm whales differ in this too.** [T-1377](../failed/raw-final-gap-within-type.md) by @lebedevilya fitted the last gap to the opening in Pacific calls of five clicks and more. The mean slope is .71 in the clan *PO* and .78 in *REG*, close to the .75 between western groups. In *FP* and *PALI* it is about zero (−.06): these whales keep the last gap when the opening gets shorter. So a kept pause is known elsewhere.
 
 [T-2459](../failed/tempo-rhythm-invariance.md) by @kviz781 asked whether the pattern of a call stays the same at another speed, across three oceans, and ended inconclusive. In the Mediterranean the pattern did shift with speed. That page already printed the gaps of the eastern type 47, 29, 34 and 156 ms. It did not compare the two dialects.
