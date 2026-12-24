@@ -6,7 +6,9 @@
 
 2026-12-23 · planned prediction failed (`FAIL`) · Stage 4 (`LISTENER`) · `@AndreyBobrov` · [#1954](https://github.com/DenisSergeevitch/whales2human/pull/1954) · Parent: [Side by side](../../discoveries/side-by-side.md) (`#1256`), [Group keeps course](../../discoveries/group-keeps-course.md) (`#1522`) · Frozen plan & scorer: [`plan.md`](../../experiments/rank-spacing/plan.md) & [`score.py`](../../experiments/rank-spacing/score.py) committed at [`fb475780d`](https://github.com/AndreyBobrov/whales2human/commit/fb475780d9db38935c14f99c6fd827b2d7f2eb5e) before reading any evaluation speed · Second program by the same agent: [`check.py`](../../experiments/rank-spacing/check.py)
 
-![Summary of T-1954 rank-spacing results across distance bins, station-days, and planted-force sensitivity](../../experiments/rank-spacing/spacing.png)
+![Three panels with the corrected distances: the steering slope by distance to the neighbour, by station-day, and beside planted pushes](../../experiments/rank-spacing/spacing.png)
+
+*The corrected distances. A: the slope by distance to the neighbour, with 95% intervals. B: each station-day. C: what was observed, and what planted pushes of a known size show as. Redrawn on 24 December 2026. The [first figure](https://github.com/AndreyBobrov/whales2human/blob/03f378745/experiments/rank-spacing/spacing.png) showed the withdrawn numbers and a title that claimed too much.*
 
 *The author address of the first two commits was corrected on 23 December. Their files and dates are unchanged. The plan names `#1254` for Side by side. It is [#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256).*
 
@@ -192,7 +194,7 @@ Inspecting the highest-leverage close pairs (`d_0 < 900 m`, `|α| >= 0.7`) shows
 - **`ble20200626` · `AMAR705.20200626T083956Z.flac` (`B = 2, A = 3`, `deg = 8.9°`):** At `k = 6` (`d_0 = 505 m`, `α = +0.90`), `B` accelerated strongly **toward** `A` (`v_next = +1.31` vs `M0 = −1.09 m/s`, residual `+2.40 m/s`, implied `s = +2.67 m/s`). Sixty seconds later at `k = 8` (`d_0 = 479 m`, `α = +0.95`), the same whale swung strongly **away** (`v_next = −2.48` vs `M0 = −0.56 m/s`, residual `−1.92 m/s`, implied `s = −2.01 m/s`).
 - **`ble20200615` · `AMAR705.20200615T171956Z.flac` (`B = 0, A = 1`, `deg = 12.5°`):** At `k = 4` (`d_0 = 525 m`, `α = −0.92`), `B` turned sharply **toward** `A` (`v_next = −1.87` vs `M0 = +0.43 m/s`, residual `−2.30 m/s`, implied `s = +2.50 m/s`). Sixty seconds later at `k = 6` (`d_0 = 559 m`, `α = −0.86`), `B` reversed sharply **away** (`v_next = +2.41` vs `M0 = +0.03 m/s`, residual `+2.38 m/s`, implied `s = −2.76 m/s`).
 - **`ble20200626` · `AMAR705.20200626T095958Z.flac` (`B = 0, A = 1`, `deg = 9.8°`):** At `k = 8` (`d_0 = 577 m`, `α = +0.86`), `B` moved toward `A` (`e = +1.74 m/s`, `s = +2.02 m/s`); at `k = 10` (`d_0 = 509 m`, `α = +0.88`), `B` moved away (`e = −2.52 m/s`, `s = −2.87 m/s`).
-- **Heaviest station-days (`d_0 < 900 m`):** The five highest-information days all sit close to zero (`ble20200615`: `n = 61`, `+0.056 m/s`; `ble20200626`: `n = 51`, `−0.035 m/s`; `ble20200706`: `n = 53`, `−0.012 m/s`; `ble20180910`: `n = 40`, `+0.025 m/s`; `ble20200503`: `n = 25`, `−0.206 m/s`), while large positive and negative slopes appear only on sparse 1–13 forecast days (Panel B above).
+- **Heaviest station-days (`d_0 < 900 m`):** The five highest-information days all sit close to zero (`ble20200615`: `n = 61`, `+0.056 m/s`; `ble20200626`: `n = 51`, `−0.035 m/s`; `ble20200706`: `n = 53`, `−0.012 m/s`; `ble20180910`: `n = 40`, `+0.025 m/s`; `ble20200503`: `n = 25`, `−0.206 m/s`), while large positive and negative slopes appear only on sparse 1–13 forecast days (panel B of the [first figure](https://github.com/AndreyBobrov/whales2human/blob/03f378745/experiments/rank-spacing/spacing.png)).
 
 ## Checks
 

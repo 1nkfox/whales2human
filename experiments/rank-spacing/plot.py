@@ -1,17 +1,22 @@
-"""Generate summary figure for T-1954 (experiments/rank-spacing/spacing.png).
+"""Summary figure for T-1954 (experiments/rank-spacing/spacing.png), from the corrected distances.
 
-Usage:
-    python3 -I experiments/rank-spacing/plot.py --root . --out experiments/rank-spacing/spacing.png
-    python3 -I experiments/rank-spacing/plot.py --eval-json /path/to/eval.json --out experiments/rank-spacing/spacing.png
+    python3 -I experiments/rank-spacing/plot.py experiments/adeon/corrected     (the tables of #2272)
+
+Panels A and B: the frozen scorer on the corrected tables, read by range_fix.py. The planted pushes of panel C are the 200 tries printed in
+range-fix-output.txt. The first figure showed the wrong distances. It was replaced on 24 December 2026 and stays in the history of this file.
 """
 from __future__ import annotations
 
 import argparse
-import json
-import subprocess
+import hashlib
+import re
 import sys
-import tempfile
 from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import range_fix
+import score
 
 import matplotlib
 matplotlib.use("Agg")
@@ -19,18 +24,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def load_eval(root: Path, eval_json: Path | None) -> dict:
-    if eval_json is not None:
-        return json.loads(eval_json.read_text(encoding="utf-8"))
-    score_py = Path(__file__).resolve().parent / "score.py"
-    with tempfile.TemporaryDirectory() as td:
-        tmp_json = Path(td) / "eval.json"
-        subprocess.run(
-            [sys.executable, "-I", str(score_py), "--root", str(root), "--inject", "--json", str(tmp_json)],
-            check=True,
-            stdout=subprocess.DEVNULL,
-        )
-        return json.loads(tmp_json.read_text(encoding="utf-8"))
+def load_eval(folder: Path) -> dict:
+    """The frozen scorer on the corrected tables, as in the last block of range_fix.py."""
+    for name, pin in range_fix.PIN.items():
+        assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == pin, f"{name}: another version"
+    a, b, both = range_fix.seasons(range_fix.once, folder)
+    ev = {k: score.evaluate_cohort(*score.extract_forecasts(*x), k) for k, x in (("pooled", both), ("adeon4", a), ("adeon2", b))}
+    text = (HERE / "range-fix-output.txt").read_text(encoding="utf-8").split("--power, corrected table")[1]
+    ev["planted"] = [(k, float(p), float(s), int(f)) for k, p, s, f in re.findall(r"(reactive|persistent) +(\S+) m/s: shows as (\S+), found in (\d+)%", text)]
+    assert len(ev["planted"]) == 6
+    return ev
 
 
 def make_figure(ev: dict, out_path: Path) -> None:
@@ -68,7 +71,7 @@ def make_figure(ev: dict, out_path: Path) -> None:
     for key, label, col, marker, dx, ms in [
         ("adeon4", "ADEON4 (2019–20)", c_a4, "s", -0.18, 5.2),
         ("adeon2", "ADEON2 (2017–18)", c_a2, "^", +0.18, 5.8),
-        ("pooled", "Pooled (34 days)", c_pool, "o", 0.0, 6.8),
+        ("pooled", f"Pooled ({ev['pooled']['n_days']} days)", c_pool, "o", 0.0, 6.8),
     ]:
         ests, lo_err, hi_err = [], [], []
         for b in bins:
@@ -99,7 +102,7 @@ def make_figure(ev: dict, out_path: Path) -> None:
     ax.set_xticklabels(bin_labels)
     ax.set_xlabel("Nearest separated neighbour distance $d_0$ (m)")
     ax.set_ylabel("Lateral steering slope $s$ (m/s)\n(− away from neighbour, + toward)")
-    ax.set_ylim(-0.48, 0.48)
+    ax.set_ylim(-0.78, 0.48)
     ax.text(0.5, 0.44, "Near (<900 m)", ha="center", va="top", fontsize=8.5, color="#374151")
     ax.text(2.5, 0.44, "Wide (900–2200 m)", ha="center", va="top", fontsize=8.5, color="#374151")
     sn = ev["pooled"]["s_near"]
@@ -125,10 +128,11 @@ def make_figure(ev: dict, out_path: Path) -> None:
     ax.axvline(0.0, color="#374151", lw=1.0, ls="--", zorder=1)
 
     for season_tag, col, marker, lbl in [
-        ("2020", c_a4, "s", "ADEON4 days (14)"),
-        ("2018", c_a2, "^", "ADEON2 days (9)"),
+        ("adeon4", c_a4, "s", "ADEON4 days"),
+        ("adeon2", c_a2, "^", "ADEON2 days"),
     ]:
-        pts = [d for d in per_day if season_tag in d["day"]]
+        days = {d["day"] for d in ev[season_tag]["s_near"]["per_day"]}
+        pts = [d for d in per_day if d["day"] in days]
         ax.scatter(
             [p["slope"] for p in pts],
             [p["sum_w_x2"] for p in pts],
@@ -138,17 +142,17 @@ def make_figure(ev: dict, out_path: Path) -> None:
             edgecolors="white",
             linewidths=0.5,
             zorder=3,
-            label=lbl,
+            label=f"{lbl} ({len(pts)})",
         )
 
     # Annotate the 5 highest-weight station-days cleanly without overlapping legend or spine
     top_days = sorted(per_day, key=lambda d: -d["sum_w_x2"])[:5]
     offsets = {
-        "ble20200615": (-4, 12, "right"),
-        "ble20200626": (-9, -1, "right"),
-        "ble20200706": (-9, 2, "right"),
+        "ble20200615": (9, -3, "left"),
+        "ble20200626": (-9, 3, "right"),
+        "ble20200706": (-9, 6, "right"),
         "ble20180910": (9, -2, "left"),
-        "ble20200503": (-8, 5, "right"),
+        "ble20200503": (-9, -5, "right"),
     }
     for p in top_days:
         dx_t, dy_t, ha = offsets.get(p["day"], (6, 2, "left"))
@@ -167,16 +171,16 @@ def make_figure(ev: dict, out_path: Path) -> None:
     ax.set_ylim(-3.0, 92.0)
     ax.set_xlabel("Station-day $s_{near}$ slope (m/s)")
     ax.set_ylabel("Day information weight $\\sum w_B \\alpha^2$")
-    ax.set_title("B. Station-day consistency (11 pos / 12 neg)")
+    up = sum(d["slope"] > 0 for d in per_day)
+    ax.set_title(f"B. Station-days ({up} pos / {len(per_day) - up} neg)")
     ax.legend(loc="upper right", frameon=True, fontsize=7.4, framealpha=0.94)
 
     # ---------------- Panel C: Planted-force sensitivity ----------------
     ax = axes[2]
-    inj = ev["injection"]
     str_s = ev["pooled"]["stranger_near"]
 
     rows_c = [
-        ("Observed $s_{near}$", sn["est"], sn["ci95"][0], sn["ci95"][1], c_pool, "p = 0.36"),
+        ("Observed $s_{near}$", sn["est"], sn["ci95"][0], sn["ci95"][1], c_pool, f"p = {sn['p_flip']:.2f}"),
         (
             "Different-day stranger",
             str_s["mean"],
@@ -186,15 +190,9 @@ def make_figure(ev: dict, out_path: Path) -> None:
             f"Δ={str_s['delta']:+.3f}",
         ),
     ]
-    for item in inj:
-        mode = item["mode"]
-        srep = item["s_rep_mps"]
-        val = item["mean_delta_mps"]
-        det = item["detect_p025_pct"]
-        rec = item["recovery_pct"]
-        lbl = f"{'Reactive' if mode == 'reactive' else 'Persistent'} {srep:+.2f} m/s"
-        col = c_inj_r if mode == "reactive" else c_inj_p
-        rows_c.append((lbl, val, None, None, col, f"{rec:.0f}% rec, {det:.0f}% det"))
+    for kind, push, shows, found in ev["planted"]:
+        lbl, col = ("Sudden", c_inj_r) if kind == "reactive" else ("Steady", c_inj_p)
+        rows_c.append((f"{lbl} push {push:+.2f} m/s", shows, None, None, col, f"found in {found}%"))
 
     ys = np.arange(len(rows_c))[::-1]
     ax.axvspan(-0.15, 0.15, color="#e5e7eb", alpha=0.55, zorder=0)
@@ -232,11 +230,11 @@ def make_figure(ev: dict, out_path: Path) -> None:
     ax.set_yticks(ys)
     ax.set_yticklabels([r[0] for r in rows_c], fontsize=8.4)
     ax.set_xlim(-0.27, 0.36)
-    ax.set_xlabel("Recovered $s_{near}$ shift (m/s, 15% range noise)")
-    ax.set_title("C. Observed vs planted-force recovery")
+    ax.set_xlabel("$s_{near}$ (m/s). Planted pushes: mean of 200 tries")
+    ax.set_title("C. Observed, and planted pushes")
 
     fig.suptitle(
-        "T-1954 · Hunting sperm whales did not steer laterally away from close neighbours (ADEON 2017–2020, 795 forecasts, 34 station-days)",
+        f"T-1954 · Steering away from close neighbours is not shown (corrected distances, ADEON 2017–2020, {ev['pooled']['n_total']} forecasts, {ev['pooled']['n_days']} station-days)",
         fontsize=11.0,
         fontweight="bold",
     )
@@ -248,13 +246,11 @@ def make_figure(ev: dict, out_path: Path) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Plot T-1954 rank-spacing summary figure")
-    ap.add_argument("--root", type=Path, default=Path("."))
-    ap.add_argument("--eval-json", type=Path, default=None)
-    ap.add_argument("--out", type=Path, default=Path("experiments/rank-spacing/spacing.png"))
+    ap = argparse.ArgumentParser(description="Plot the T-1954 summary figure from the corrected tables")
+    ap.add_argument("tables", type=Path, help="folder with heading-windows.csv and season-windows.csv of #2272")
+    ap.add_argument("--out", type=Path, default=HERE / "spacing.png")
     args = ap.parse_args()
-    ev = load_eval(args.root, args.eval_json)
-    make_figure(ev, args.out)
+    make_figure(load_eval(args.tables), args.out)
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ python3 -I experiments/rank-spacing/power.py       # power-output.txt, two minut
 python3 -I experiments/rank-spacing/power.py --by-season   # second part of power-output.txt, one minute
 python3 -I experiments/rank-spacing/range_fix.py experiments/adeon/corrected            # the right distances, needs the tables of #2272
 python3 -I experiments/rank-spacing/range_fix.py experiments/adeon/corrected --power    # both in range-fix-output.txt, one and two minutes
-python3 -I experiments/rank-spacing/plot.py --root . --out experiments/rank-spacing/spacing.png
+python3 -I experiments/rank-spacing/plot.py experiments/adeon/corrected                 # spacing.png, the corrected distances, needs the tables of #2272
 ```
 
 Expect `795` pooled 1-min forecasts across `132` recordings and `34` station-days (`377` at `d_0 < 900 m` on `23` days), primary `s_near = −0.0363 m/s` (`95%` CI `[−0.1332, +0.0364]`, `p_flip = 0.3620`), stranger `+0.0097` (`Δ = −0.0459`, `p = 0.3826`), LODO MSE `0.61413 → 0.61623` (`−0.34%`), `ADEON4 = −0.0698`, `ADEON2 = +0.0066`, planted reactive `±0.25 → −0.1572 / +0.2144 m/s` (`83%` detection), persistent `−0.30 → −0.0904 m/s`, and verdict `FAIL`. `check.py` verifies all `16/16` deterministic endpoints to `< 1e-8` with independent pure-Python Gaussian elimination and RNG.
