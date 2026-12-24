@@ -76,9 +76,10 @@ In the transformer as it stands in the notebook, the number to be predicted is a
 
 | Mean squared error, middle of the seeds | One pause, 381 pairs | Four pauses, 170 pairs |
 | --- | ---: | ---: |
-| Displayed network, 301 epochs | .025 | .037 |
-| The same without A's pauses, only the answer | .025 | .039 |
-| The same, trained, then handed another pair's answer | 1.56 | 1.08 |
+| **Displayed network**, 1,001 epochs as in the notebook, *added after the score* | **.011** | **.015** |
+| The same, 301 epochs as planned | .025 | .037 |
+| The same without A's pauses, only the answer, 301 epochs | .025 | .039 |
+| Trained for 301 epochs, then handed another pair's answer | 1.56 | 1.08 |
 | Displayed network trained with the answer hidden, 1,001 epochs | .105 | .237 |
 | Older network, 1,001 epochs | .090 | .115 |
 | A's pause minus a constant, on the same small test sets | .082 | .116 |
@@ -89,7 +90,8 @@ file's own time stamps put those runs a week before the displayed code was last 
 file, only the older one gives. That older network, left in the comments, never sees the answer.
 
 Our planned rule for telling the two apart came out **undetermined**, because we had trained the displayed network for 301 epochs and not the
-notebook's 1,001: .128 fits only the older one, and .058 is a little below the older one's range. *Added after the score:* at 1,001 epochs the displayed network has about .013 with one pause (one run). The stored log of
+notebook's 1,001: .128 fits only the older one, and .058 is a little below the older one's range. *Added after the score:* at 1,001 epochs the displayed network has .011 to .013 with one pause and .012 to .020 with four, far
+below both printed numbers. The stored log of
 that run shows a training error near .09 and a validation error of .11 to .13 beside the test error of .058. A network that copies would be low on
 all three. So the printed numbers fit the older network with a lucky test split.
 

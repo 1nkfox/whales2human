@@ -3549,3 +3549,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#2139](https://github.com/DenisSergeevitch/whales2human/pull/2139). No discovery changed. [A whale that has just called at the surface stays up](theories/failed/coda-then-stays.md) was planned as a test for the caller stage, check "held", on a published drawing of seven Azores tags. It missed: 1 departure after a coda against 4 expected, p .08. No progress check moves.*
 
 2026-12-23 · [#2121](https://github.com/DenisSergeevitch/whales2human/pull/2121) · No discovery changed. The [quiet-direction audit](theories/failed/quiet-sectors.md) reused selected pairs and missed faint planted trains. It cannot establish a response by an identified whale. The progress bar stays unchanged.
+
+*Reviewed 2026-12-24 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). No discovery changed and the progress bar is unchanged. [The link between two whales' pauses](theories/failed/coda-delay.md) at r = .938 comes from the choice of pairs. The joint starts behind it are real, already on record in T-737, and rest on reused dates.*
