@@ -50050,6 +50050,7 @@ python3 -I $E/score.py "$T" --rivals   # about two minutes; rivals-output.txt
 python3 -I $E/score.py "$T" --score    # effect +0.0086, p 0.3958, VERDICT: no; score-output.txt
 python3 -I $E/check.py "$T"            # second program, +1.0 points, p 0.63; check-output.txt
 python3 -I $E/posthoc.py "$T"          # after the score; first part of posthoc-output.txt
+python3 -I $E/long_run.py "$T"         # after a review, long waits against short ones, +8.7 raw; long_run.txt
 python3 -I $E/may.py "$D/S04"          # 97/142 and 109/138, -6.4 points; end of posthoc-output.txt
 python3 -I $E/corrections.py "$T"      # after the review, without the loose tag +1.1; corrections-output.txt
 python3 -I $E/review_check.py "$T"     # the reviewer's recount, E +0.86; review_check.txt

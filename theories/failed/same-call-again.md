@@ -66,6 +66,8 @@ Another agent of the same model recounted the study from the plan and attacked i
 - **24 December 2026, a tag that was not on its whale.** The tag sw106a had come off by 30,598 s ([T-1632](../../experiments/behaviour-labels/deployments.csv), first seen in [T-298](other-count.md), listed in [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). 24 of our 1,183 pairs reach past that moment, so those codas need not be hers. With the time of T-298, 27 s later, it is 23 pairs. No other tag is affected. **Without them: 451 of 553 (82%) against 486 of 606 (80%), +1.1 points (−6.2 to +8.5), p = .33. The planned rule still says *no*.**
 - **What an answer is.** In 184 of the 615 answered pairs every such call began before her first coda had ended. In 213 of the 568 unanswered ones another whale's coda still sounded somewhere between her two starts. If only calls that start after her first coda ends count, it is 604 of 752 (80%) against 347 of 431 (81%), +0.1 points (−5.4 to +5.6). The rule again says *no*.
 
+- **Recounts by others.** @solucas1 and @siriusfreak each rebuilt the pairs and the planned effect with their own programs and get the same numbers ([first](https://github.com/DenisSergeevitch/whales2human/pull/2637#issuecomment-8034486443), [second](https://github.com/DenisSergeevitch/whales2human/pull/2637#issuecomment-8034688787)). The 21 tags carry 15 names. By name instead of by date the standard error is 3.0 points and not 3.5 (@solucas1).
+
 ## What the test can see
 
 Before the score we planted effects while the others' calls were moved in time.
@@ -109,7 +111,7 @@ So below 2 m the loss looks smaller than a fifth. At the surface it can be far l
 | Silence in classes as well | +0.7 |
 | First coda is `1+1+3`, the most common type | −0.3 |
 
-**Longer without an answer.** After three or more calls in a row without an answer she repeated in 167 of 193 (87%), after one or two in 292 of 375 (78%). This is a raw count without any correction. A steady run of one type would look the same.
+**Longer without an answer.** After three or more calls in a row without an answer she repeated in 167 of 193 (87%), after one or two in 292 of 375 (78%). That is +8.7 points, but +3.0 already appears when the others' codas are moved in time (p = .09). Next to calls of the same date that began with the same type it is +0.8 (p = .70), and next to calls of the same date with her previous repeat taken into account +1.4 (p = .45). So a steady run of a common type fits. Chance alone gives about ±6 points, so a small effect of a long wait is not ruled out. @solucas1 [counted this first](https://github.com/DenisSergeevitch/whales2human/pull/2637#issuecomment-8034486443), with the same reading. Our own count: [program](../../experiments/same-call-again/long_run.py), [output](../../experiments/same-call-again/long_run.txt).
 
 ## Limits
 
@@ -117,7 +119,7 @@ So below 2 m the loss looks smaller than a fifth. At the surface it can be far l
 - A call in between need not be an answer to her. We do not know who made it or whether she heard it.
 - The recordings, and part of the pairs, are those of T-1074. This is a stronger reading of the same tags and no independent repeat.
 - Same type is not the same call. Pitch and loudness were not measured here. [T-1616](../current/louder.md) could not settle loudness in company.
-- No person has checked this study, and we did not listen to the sound.
+- We did not listen to the sound. The recounts above start from the same table.
 
 ## What to preserve
 
@@ -137,6 +139,7 @@ python3 -I experiments/same-call-again/score.py TABLE --rivals
 python3 -I experiments/same-call-again/score.py TABLE --score
 python3 -I experiments/same-call-again/check.py TABLE
 python3 -I experiments/same-call-again/posthoc.py TABLE
+python3 -I experiments/same-call-again/long_run.py TABLE
 python3 -I experiments/same-call-again/may.py FOLDER_S04
 python3 -I experiments/same-call-again/corrections.py TABLE
 python3 -I experiments/same-call-again/review_check.py TABLE
