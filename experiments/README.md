@@ -42014,6 +42014,7 @@ python $E/course_again.py "$D/S06"           # +.191, p .0067, repeated
 python $E/recount.py "$D/S06"                # +.191, p .0020
 python $E/attack.py "$D/S06"
 python $E/turns.py "$D/S06"                  # signed turns over ten minutes: +.009, p .5478
+python $E/turns_check.py "$D/S06"            # half an hour by repair and pair: +.45 or -.01, 100a/b alone +.63
 python $E/forecast.py "$D/S06" --old         # writes weights.json
 python $E/forecast.py "$D/S06"               # +6.8%, p .0001; --mag -0.6%; --all +3.8%
 PYTHONPATH=experiments/shared-turn python $E/hourly.py "$D/GOC/gps.csv"   # needs the programs of #1929

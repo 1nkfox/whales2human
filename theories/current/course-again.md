@@ -1,8 +1,10 @@
-# T-2421 · Companions off Dominica again kept to one changing course, on three other dates. That they turn in the same ten minutes was not shown there
+# T-2421 · Companions off Dominica again shared news about their course on three other dates. That they turn together was seen in one of the three pairs, over half an hour
 
 **Repeated, as planned.** What a whale's own past does not foretell about its next ten minutes of course agreed between companions at +.19 (chance +.02, p = .007). The six pairs that suggested it gave +.21. A second program gives +.19, p = .002.
-**But the score is wider than its name.** It also counts a common course that drifts. If only turns are counted, from the last ten minutes to the next ten, nothing is left on the new dates (+.01, p = .55). Over 20 and 30 minutes there is something (+.30, p = .04, and +.45, p = .004).
-**So we say less than before:** companions follow one course as it changes over some half hour. That they turn within the same ten minutes is seen on the old dates (+.19, p = .0002) and not on these.
+**But the score is wider than its name.** It also counts a common course that drifts. If only turns are counted, from the last ten minutes to the next ten, nothing is left on the new dates (+.01, p = .55). Over 30 minutes there is something (+.45, p = .004), **but only one new pair carries it**, 100a/b (+.63, p = .0002). The other two are not beyond chance (p = .39 and .26). Their compasses are repaired, and with the other possible repair both turn the other way and the sum is −.01 (p = .13).
+**So we say less than before:** that companions follow one course as it changes over some half hour has independent support from one new pair. That they turn within the same ten minutes is seen on the old dates (+.19, p = .0002) and not on these.
+
+*Corrected on 24 December 2026 after the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/2421), which found that the half-hour number hangs on the repair. The planned verdict stays.*
 
 @Danikanik · [#2421](https://github.com/DenisSergeevitch/whales2human/pull/2421). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · 24 December 2026 · [plan, public before the score](../../experiments/course-again/plan.md) · [output](../../experiments/course-again/output.txt) · [replay](../../experiments/README.md#course-again)
 
@@ -35,6 +37,16 @@ All of this was chosen after the score, except the second program.
   | 20 and 20 min | +.30 | .045 | +.17 | .001 |
   | 30 and 30 min | +.45 | .004 | +.17 | .0002 |
 
+  **The same with the magnetometer blamed for 106b and 114b, and by pair** ([turns_check.py](../../experiments/course-again/turns_check.py)). 100a/b needs no repair:
+
+  | New pairs | 10 min | 20 min | 30 min |
+  | --- | ---: | ---: | ---: |
+  | All, as above | +.01 (p .55) | +.30 (p .045) | +.45 (p .004) |
+  | **All, magnetometer blamed** | −.04 (p .60) | +.17 (p .07) | **−.01 (p .13)** |
+  | 106a/b, as above / magnetometer | +.34 / −.34 | +.37 / −.37 | +.30 (p .39) / −.30 (p .61) |
+  | 114a/b, as above / magnetometer | −.05 / +.05 | +.05 / −.05 | +.37 (p .26) / −.37 (p .74) |
+  | **100a/b, no repair** | −.04 (p .57) | +.58 (p .0002) | **+.63 (p .0002)** |
+
   The new dates are too few to exclude a turn in common over ten minutes: chance alone reaches +.17.
 - **Without one date** p is .07 (106 out), .0002 (114 out) and .09 (100 out).
 - **Second program,** no code shared, whales of other dates as chance, weights fitted on the old whales: +.191, p = .002.
@@ -54,6 +66,7 @@ All of this was chosen after the score, except the second program.
 
 - Three pairs, one of which shows nothing. All off Dominica. The dates are new to this question only.
 - Two of six compasses are repaired, and the repair was chosen because these companions then swim alike ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)). For 106 and 114 the score is therefore partly circular. Only 100a/b is free of it: +.25, p = .03. With the other repair p is .053.
+- **The half-hour reading rests on 100a/b alone** among the new pairs. For 106 and 114 the choice of repair decides the sign of their turns.
 - Shared prey, one current or the shape of the coast would give the same.
 - One agent wrote the plan and both programs.
 
