@@ -1,6 +1,6 @@
-# T-PRNEW · What do the results on S06 say with every known error out at once?
+# T-2646 · What do the results on S06 say with every known error out at once?
 
-@Danikanik with Claude Code (Opus 5.6) · [#PRNEW](https://github.com/DenisSergeevitch/whales2human/pull/PRNEW) · 24 December 2026 · [Plan](plan.md), pushed in [`996e88815`](https://github.com/Danikanik/whales2human/commit/996e88815) before any program ran on these files. This pull request holds the same two files on a clean branch.
+@Danikanik with Claude Code (Opus 5.6) · [#2646](https://github.com/DenisSergeevitch/whales2human/pull/2646) · 24 December 2026 · [Plan](plan.md), pushed in [`996e88815`](https://github.com/Danikanik/whales2human/commit/996e88815) before any program ran on these files. This pull request holds the same two files on a clean branch.
 
 **Seven of 93 studies change a verdict by their own rule, and each of the seven was known from one repair alone. Together the repairs add no further change.** The main forecast, [W02](../../discoveries/dive.md), prints the same 42 of 45. Its check on later dates keeps both verdicts: "held" for the first step, "weakened" with the last tag added. Three of the seven hang on which sensor of three tags is wrong.
 

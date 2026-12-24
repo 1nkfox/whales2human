@@ -609,7 +609,7 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1365 · Calls and the moon](moon/README.md)
 
-[T-PRNEW · The results on S06 with every known error out at once](all-repairs/README.md)
+[T-2646 · The results on S06 with every known error out at once](all-repairs/README.md)
 
 [T-1459 · Calls through a day](session-trend/README.md)
 
