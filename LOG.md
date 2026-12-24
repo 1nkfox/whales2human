@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-2674 | [Post-buzz recovery in regular search-click pace (`S299R` baseline)](theories/failed/s299r-post-buzz-recovery.md) · `NOT_SUPPORTED` (`−0.489%` LODCO MSE on `ln ICI_first`, `p_shift = .9860`, 4,571 trains / 12 clusters) | Retired at train-summary scale on `S299R`; any finer click-by-click post-buzz range-gate reset needs raw click-time archives with verified buzz endpoints and prey-echo range. | @kviz781 · [#2674](https://github.com/DenisSergeevitch/whales2human/pull/2674) |
 | T-2492 | [Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) · Not shown | Repeat on the authors' second trained network and require generated codas clearly more regular than random clicks. | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) |
 | T-2525 | [Changing the end on one tag](theories/current/hunt-slots.md) · Timing sensitivity | Choose the other hunts from B's prior motion before consulting A. | @Shalimov04 · [#2525](https://github.com/DenisSergeevitch/whales2human/pull/2525) |
 | T-2532 | [Sideways speed on the other tag](theories/current/scan-neighbour.md) · Inconclusive | Separate a shared course from a change in scanning with verified clicks and continuous motion. | @Shalimov04 · [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532) |

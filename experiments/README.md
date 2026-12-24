@@ -8,6 +8,19 @@ The [T01 turn-pause calibration](turn-pause-resolution/README.md#replay-and-scop
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-2674 · Post-buzz recovery in regular search-click pace (S299R)
+
+[Results](../theories/failed/s299r-post-buzz-recovery.md) · [Plan](s299r-post-buzz-recovery/plan.md) · [Scorer](s299r-post-buzz-recovery/score.py) · [Independent stdlib check](s299r-post-buzz-recovery/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `s299r_supplement.csv` (`S299R`) in `$D`:
+
+```sh
+python3 -I experiments/s299r-post-buzz-recovery/score.py --self-test
+python3 -I experiments/s299r-post-buzz-recovery/score.py --data-dir "$D" --json-out "$D/t2674.json"
+python3 -I experiments/s299r-post-buzz-recovery/check.py --data-dir "$D" --score-json "$D/t2674.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `4,571` trains (`12` day-clusters), `P1: ln(ICI_first)` `rel=-0.489%` (`p_cl=0.0430`, `p_sh=0.9860`), and `check.py PASSED` (`6` evaluations, max abs diff `3.225e-14 < 1e-9`).
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
