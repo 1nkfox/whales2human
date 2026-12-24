@@ -122,7 +122,7 @@ def run_pair(tags, offset, records, marks, bad):
         ]
         excluded = Counter()
         losses = []
-        checked = False
+        tested = 0
         for a, t, s, ix in test:
             if len(t) < 40:
                 excluded["short"] += 1
@@ -130,20 +130,20 @@ def run_pair(tags, offset, records, marks, bad):
                 excluded["span"] += 1
             elif (np.diff(t) < 249).sum() < 6:
                 excluded["few close"] += 1
-            elif (choices := predict(t, s, models, not checked)) is None:
+            elif (choices := predict(t, s, models, tested == 0)) is None:
                 excluded["infeasible"] += 1
             else:
-                checked = True
+                tested += 1
                 metrics = evaluate(t, choices, labels[ix], originals[ix])
                 if metrics[1] < len(t):
-                    losses.append(a)
+                    losses.append((a, tested, int(metrics[1]), len(t)))
                 rows.append(np.r_[metrics, h])
         print(
             "half",
             h,
             "exclude",
             dict(excluded),
-            "first imperfect start",
+            "first imperfect start, index, hits, marks",
             next(iter(losses), None),
         )
     if not rows:

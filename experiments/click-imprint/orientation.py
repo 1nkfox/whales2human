@@ -15,13 +15,15 @@ SHOW = np.array([170, 0, 340, 169, 171, 168, 172, 341, 342, 343, 344])
 
 
 def pace(training, labels):
-    medians = []
+    samples = []
     for i in range(2):
         g = np.concatenate([np.diff(t[labels[ix] == i]) for _, t, _, ix in training])
         g = g[(g >= 249) & (g <= 1501)]
-        if len(g) < 20:
-            return 0
-        medians.append(np.median(g))
+        samples.append(g)
+    print("pace training gaps", *map(len, samples))
+    if min(map(len, samples)) < 20:
+        return 0
+    medians = list(map(np.median, samples))
     return np.sign(medians[0] - medians[1])
 
 
