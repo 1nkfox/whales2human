@@ -32,6 +32,8 @@ We scored 85,739 marks correctly and 52,528 incorrectly, with 256 coincident mar
 
 After seeing the joint result we [fixed the groups](orientation-plan.md) using only the timing and asked acceleration to choose their names once per window. **This failed both targets.** Its 59.901% fell short of 60% and beat supervised pace by 2.30 points, short of five. The apparent gain becomes only 0.31 points on late windows, 61.44% vs 61.13%. Removing possible copies gives 60.07%, which does not change the decision. With the true list paths inside the gap limits the fixed-group result is 61.79%, outside them 57.64%.
 
+**One important limit emerged in review.** Date 078 contributes half credit to trained pace by default. Looking back at only the four dates with a usable early pace estimate, the joint model leads that baseline by just **0.33 percentage points** on late windows. The fixed groups trail it by 0.73 points. The comparison against shifted sensors supports a timing association. Practical benefit over a labelled pace history remains uncertain.
+
 The ordinary clock ranked first against 322 common displacements of one to 17 seconds. Ranks by date were 1, 1, 19, 1 and 23. These shifts are correlated. Moving both sensors by −0.2 or +0.2 seconds gave 43.47% or 42.22%. Timing and the applied clock matter. This is no estimate of sound travel or response delay.
 
 ## Review and replay
