@@ -4616,3 +4616,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2677](https://github.com/DenisSergeevitch/whales2human/pull/2677) · No discovery changed and the progress bar is unchanged. [Bottom-phase depth–click-pace coupling](theories/failed/s429c-bottom-depth-click-pace.md): `NULL_OR_NO_COUPLING` globally on `118` listed `S429C` tags (`+0.1546 ln ICI/km`, `p_tag = 0.0881`, `4/7` regions, reusing `T-2463` tags); within-whale Stage 3 negative result with no listener claim.
 
+2026-12-24 · [#2679](https://github.com/DenisSergeevitch/whales2human/pull/2679) · No discovery changed and the progress bar is unchanged. [Companion's 30 s foraging pause](theories/failed/s429c-paired-pause-synchrony.md): `NOT_SUPPORTED` exploratory reuse of [T-429 next-click](theories/failed/next-click.md) on `8` paired `S429C` dates (`+0.309%`, 95% CI `[−0.304%, +0.971%]`, `p_date = 0.2578`; `−0.019%` without sonar-exposed `sw19_241`).
+
