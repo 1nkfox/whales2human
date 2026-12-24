@@ -2129,6 +2129,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-2320 · Deleting gallery dates did not beat the score gap](id-galleryjack.md)
+
 [T-2303 · Shorter peak exclusion did not reliably improve assignment](id-namespacing.md)
 
 [T-2286 · Local contrast did not consistently recover more quiet marks](id-slotreview.md)
@@ -2162,6 +2164,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2269 · File centering improved peak contrast transfer but lost to gap alone on Remote](id-filecontrast.md)
 
 [T-2287 · Relative height lost to absolute height at the same peak budget](id-quietbudget.md)
+
+[T-2319 · Alternating peaks depend on the assumed crop boundaries](id-nameclock.md)
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
