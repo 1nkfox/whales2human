@@ -282,6 +282,41 @@ The post hoc script counts 5836, 34194, 37796 and 5836 shifts
 respectively matching or beating the observed gain out of 144144.
 
 
+## T-2076: between-unit catalogue and acoustic overlap
+
+[Plan](between-unit-overlap-plan.md) · [Result](../theories/failed/unit-overlap.md) ·
+[#2076](https://github.com/DenisSergeevitch/whales2human/pull/2076). Python 3.11+, standard library only.
+Keep the pinned [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` outside the checkout.
+No source rows are included. The null preserves unit-by-date counts; only nine dates can move.
+
+```sh
+python3 -I experiments/between_unit_overlap.py --input "$D/S01/DominicaCodas.csv"
+python3 -I experiments/check_between_unit_overlap.py "$D/S01/DominicaCodas.csv"
+```
+
+The default scorer prints its summary without changing files. The small,
+derived [pair table](between-unit-overlap-pairs.csv) is committed. To save the
+full frozen permutation output, create a private directory `$OUT` outside the
+checkout and run:
+
+```sh
+python3 -I experiments/between_unit_overlap.py \
+  --input "$D/S01/DominicaCodas.csv" --details-dir "$OUT"
+```
+
+Expect 5,467 rows, 10 units, 86 dates, 45 pairs and 9 mixable dates. The primary
+estimate is `rho = −0.07041059`, one-sided reassignment `p = 1.0000` (`9,999/9,999`
+null values at least as large). The independent implementation, using another
+permutation seed, reproduces the rho and verdict. The optional private output
+contains derived pair and null summaries only.
+
+Both programs verify the pinned hash. To rerun the two [post-score omissions](../theories/failed/unit-overlap.md#review-sensitivities) and the sample audit, use:
+
+```sh
+python -I -X utf8 experiments/between_unit_overlap.py --input "$D/S01/DominicaCodas.csv" --review
+python -I -X utf8 experiments/check_between_unit_overlap.py "$D/S01/DominicaCodas.csv" --review
+```
+
 ## T-2004 Depth retracing
 
 [Plan](next-dives-plan.md) · [Report](../theories/failed/next-dives.md) · [Archive search](next-dives-archive.md)

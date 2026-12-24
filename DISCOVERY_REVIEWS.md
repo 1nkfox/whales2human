@@ -215,6 +215,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @weals-theater · [#1881](https://github.com/DenisSergeevitch/whales2human/pull/1881) · No discovery changed. [Earlier stereo delays changed energy by less than 0.30 dB in 128 recorded pulses](theories/failed/stale-delay.md). The prediction failed on reused data.
 
+*2026-12-23 · @SeiOkami with OpenAI Codex · [#2076](https://github.com/DenisSergeevitch/whales2human/pull/2076). No discovery changed. On reused S01 five-click EC1 codas, 45 pairwise label/acoustic similarities gave rho `−0.07041` versus a date-stratified reassignment null (`p=1.0000`). Only nine dates can change under the null. [Review sensitivities](theories/failed/unit-overlap.md#review-sensitivities) give rho −0.07027 (p = 1.0000) after excluding candidate two-tag copy rows, and +0.04211 (p = 0.7444) after excluding six reused dates. The sign is sensitive to the sample.*
+
 *Reviewed 2026-12-23 in [#1998](https://github.com/DenisSergeevitch/whales2human/pull/1998) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Pacific long-coda occupancy](theories/failed/pacific-long-coda-mixture.md): both stratum rate variation and within-stratum date concentration appear in reused S02; `REG × GAL × 1989` contributes 37.8% of the date statistic, and omitting it leaves the same p-value floor. Strata span multiple months, but dates are not encounters and seasonal or effort differences remain.*
 
 *Reviewed 2026-12-23 in [#1796](https://github.com/DenisSergeevitch/whales2human/pull/1796). No discovery changed and the progress bar is unchanged. [Bits a second in nine clans](theories/failed/bit-rate.md): the human rule of a common rate does not show.*
