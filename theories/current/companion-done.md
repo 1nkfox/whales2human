@@ -2,7 +2,7 @@
 
 **Perhaps, by half a minute to a minute.** Four sperm whales of the Gulf of California kept near each other for up to two days. When one had finished a hunt, another that was still hunting stopped 1.4 minutes sooner than in its own other hunts that got as old (83 cases, p = .004). The two hunts had begun 3 to 15 minutes apart, as in the lead of [T-1229](companion-stop.md) from other seas. By the rule fixed before the score this is **repeated, as timing**.
 
-**We hold it lower than the rule does.** The planned chance deals out hunts that would sometimes run past the whale's own next dive, 10 to 19% of them. @NikitaZhidkov found this fault in the same kind of test on the same whales ([#2405](https://github.com/DenisSergeevitch/whales2human/pull/2405)). If every dealt hunt must fit, 1.1 minutes are left (p = .011). If it must also leave 5 minutes of rest, 0.5 (p = .12). That last chance is too strict, since the next dive depends on when the hunt ended. The truth lies between.
+**We hold it lower than the rule does.** The planned chance deals out hunts that would sometimes run past the whale's own next dive, 10 to 19% of them. @NikitaZhidkov found this fault in the same kind of test on the same whales ([#2405](https://github.com/DenisSergeevitch/whales2human/pull/2405)). If every dealt hunt must fit, 1.1 minutes are left (p = .011). If it must also leave 5 minutes of rest, 0.5 (p = .12). That last chance is too strict, since the next dive depends on when the hunt ended. We expect the answer between the two.
 
 **A second group does not show it.** Other tagged whales of that sea were under 3 km apart for 37 cases at any start. They stopped 1.0 minute *later* (p = .87 for sooner). The test is weak, its chance spreads by 0.9 minutes.
 
@@ -53,6 +53,20 @@ All of this was chosen after the score ([feasible.py](../../experiments/stop-oth
 - **Who follows.** At any start, listeners that began later stop sooner (−1.3 minutes, p .001), those that began earlier hardly do (−0.2, p .32). We did not test the difference.
 - **Old hunts show little.** With hunts at least 10 minutes old the planned score is −0.5 minutes (p .26, 52 cases).
 - Whole records slid against each other by up to 40 minutes, 2 hours or 6 hours: p .0015 to .0065. A [second program](../../experiments/stop-other-sea/recount.py) gives the same 83 cases and −1.42 minutes, p .004. Claude wrote both.
+
+## Does the fault reach merged results?
+
+Three of them deal dives out over a whale's own starts. We ran their programs again with dealt dives that must fit ([fits.py](../../experiments/stop-other-sea/fits.py)).
+
+| Result | As merged | Must fit | Must fit and rest |
+| --- | ---: | ---: | ---: |
+| [T-1642](../failed/company-below.md), a companion starts and the hunt lasts longer | p .006 | .005 | .07 |
+| [T-1229](companion-stop.md), all hunts against dealt ones | p .11 | .10 | .21 |
+| T-1229, the lead, 3 to 15 min apart | p .015 | .016 | .021 |
+| [T-1434](../failed/end-together.md), dives begun within 1 min end together | p .22 | .23 | .22 |
+| T-1434, side check, begun within 5 min | p .028 | **.097** | .17 |
+
+No verdict changes. T-1229 and T-1642 read hunts from clicks, which leaves the climb and the rest as room, so under 1% of dealt hunts did not fit. **The side check of T-1434, our own, loses its p of .03**, and with it the reason to test it first on new pairs. "Rest" is here the shortest pause the whale made that day.
 
 ## What would settle it
 

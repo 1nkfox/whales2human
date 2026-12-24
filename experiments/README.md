@@ -41962,7 +41962,7 @@ A second implementation written only from the [plan](voice-quorum-plan.md) repro
 
 ## Stop other sea
 
-[Result](../theories/current/companion-done.md) · [Plan](stop-other-sea/plan.md) · Expected output: [score](stop-other-sea/output.txt), [attack](stop-other-sea/attack.txt), [shape](stop-other-sea/shape.txt), [far](stop-other-sea/far.txt), [feasible](stop-other-sea/feasible.txt), [recount](stop-other-sea/recount.txt) · [Checksums](stop-other-sea/inputs.sha256).
+[Result](../theories/current/companion-done.md) · [Plan](stop-other-sea/plan.md) · Expected output: [score](stop-other-sea/output.txt), [attack](stop-other-sea/attack.txt), [shape](stop-other-sea/shape.txt), [far](stop-other-sea/far.txt), [feasible](stop-other-sea/feasible.txt), [fits](stop-other-sea/fits.txt), [recount](stop-other-sea/recount.txt) · [Checksums](stop-other-sea/inputs.sha256).
 The planned score needs only the table of dives in this repository. `far.py` needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D/GOC`. Python 3.12.16, numpy 2.2.6, and pandas 3.1.2 for `far.py`.
 
 ```sh
@@ -41973,6 +41973,7 @@ python $E/recount.py $T                 # -1.424, p .0040
 python $E/attack.py $T
 python $E/shape.py $T
 python $E/feasible.py $T              # dealt hunts must fit before the next dive, three minutes
+python -W ignore $E/fits.py "$D/clall.txt" "$D/S06"   # the same rule in T-1229, T-1434 and T-1642, needs scipy
 python $E/far.py "$D/GOC"               # whales kilometres apart, and a second group
 ```
 
