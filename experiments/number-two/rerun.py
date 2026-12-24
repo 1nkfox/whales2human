@@ -482,7 +482,7 @@ def sort(D):
     """Programs that we left out of the list. If the sorting is right, their output hardly depends on the numbers."""
     tables = conversations(D)
     jobs = {"w03-part5-date-split.py": (S01, "S01/DominicaCodas.csv"), "reply_direction.py": (S19,), "moved_boundary.py": (S01, "S05/Haifa_annotations.csv"),
-            "uneven-return/run.py": (S01,), "opening_memory.py": (S01,), "copy_verdict.py": (S01,), "coda_1095.py": (S01,)}
+            "uneven-return/run.py": (S01,), "opening_memory.py": (S01,), "copy_verdict.py": (S19,), "coda_1095.py": (S19,)}
     for p, args in jobs.items():
         text = []
         for how in ("published", "talk"):
