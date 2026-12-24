@@ -144,3 +144,9 @@ There was no pass mark. [Output](second.txt).
 
 19. **Stays cut without the scored dive.** The rule of the reviewer, whose result I know: the new nose wins in 29 of 29 dives inside a stay and in 44 of 57 with the others. For each readable dive the stays of rule 12 are cut from the other dives of the tag. The nose is the mean of the last stay that begins before the dive. The dive lies *inside* that stay if the stay also goes on after it. Otherwise the tag may have slipped next to it. The first dive of a tag has no stay before it and is left out. The score is that of rule 16.
 20. **Dives where the tag may have slipped next to them,** and the first dive of each tag. There the repair rests on the dive itself, or on dives from one side only. The nose from one half of the dive (its blocks before or after the middle one) has to explain the ascent of the other half better than the published frame does, both ways round. The pitch passes there if it does so in at least 80% of the halves in which the two noses lie 10 degrees or more apart, as in rule 16. If not, `put_right` will leave stays of a single dive as published. Not yet run.
+
+## Eighth part, 24 December 2026: a warning, written after its result
+
+Found in the audit of published results ([#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669)), not planned here. Programs that read `pitch`, `head` and `roll` together were given a new pitch and heading beside the published roll. Some of their results changed for no better reason than this.
+
+21. **Do the three angles still describe one body?** Deeper than 20 m, once a second, where `put_right` moves the pitch by more than 5 degrees: how far the body turns in 2 seconds, from the three angles and from `A` and `M` of the tag, which need no frame. The miss is the difference of the two, and each tag gives its median. No pass mark. It is there to show the size of the mistake.
