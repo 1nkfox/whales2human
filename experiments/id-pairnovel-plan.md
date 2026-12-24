@@ -1,9 +1,9 @@
 # Does a 5R1 roster reject names without earlier templates?
 
 Local diagnostic by Codex for @alitsvin. #2333 screened early S01
-newcomers across types. #2500 and calfunit (865d32b49) compared
-routing on S24G. Pairthird (9ddaca9bc) used single-date rosters.
-Paircross (ec5e3be24) established limited shared-date coverage.
+newcomers across types. #2500 and calfunit (1ecbcd7b3) compared
+routing on S24G. Pairthird (107966b45) used single-date rosters.
+Paircross (828938fc9) established limited shared-date coverage.
 Here examine unrestricted later S01 5R1 queries including 2011
 onward with and without supplied unit. Keep S24G as overlapping
 descriptive context. No tuning. Local prior-work search only.
@@ -30,4 +30,4 @@ on common competitive support. Any gated absent-name offer refutes
 complete rejection. No inferred truth for unassigned calls, no
 physical identity, age or independent replication claims.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairnovel.py ../inputs`.
+Run `python3 -IB experiments/id_pairnovel.py ../inputs`.

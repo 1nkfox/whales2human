@@ -36,6 +36,10 @@ All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the tw
 
 [Using identical four-clip sets](id-pairmodal.md) in F × 1+1+3 gives 81.83% for acoustic autocorrelation versus 64.30% for interval shape. Removing 5727 reverses this comparison to 62.27% versus 79.90%.
 
+## What if the correct name is missing?
+
+[Opening the 5R1 roster](id-pairnovel.md) reveals 114 of 200 eligible 2014–16 S01 calls without a matching earlier template. The supplied-unit gate gives 3 hits, 5 errors and 192 abstentions. Without unit it gives 1 hit, 16 errors and 183 abstentions. These counts compare catalogue labels only.
+
 ## Replay
 
 Credit Gero, Whitehead and Rendell (Dominica Sperm Whale Project) for [S24G](../SOURCES.md#s24g-identity-cues), and Sharma et al. for [S01](../SOURCES.md#s01-dominica-dialogues). Use Python 3.11 with openpyxl and NumPy. Supply the verified workbook at `../inputs/S24G/gero2016_identity_cues_ici.xlsx` and `../inputs/S01/DominicaCodas.csv`.

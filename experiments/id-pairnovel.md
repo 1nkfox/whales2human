@@ -1,6 +1,6 @@
 # The late 5R1 gate issues no correct names in two newly represented units
 
-[Plan 0967ebbc0](id-pairnovel-plan.md) · [Code](id_pairnovel.py) · [By day and name](id-pairnovel-days.csv) · [Support, errors and abstentions](id-pairnovel-summary.csv)
+[Plan 1db6f2ab3](id-pairnovel-plan.md) · [Code](id_pairnovel.py) · [By day and name](id-pairnovel-days.csv) · [Support, errors and abstentions](id-pairnovel-summary.csv)
 
 Among 200 eligible [S01](../SOURCES.md#s01-dominica-dialogues) calls
 after 2010 (2014–16, ten dates, 11 IDs), **114 lack the correct
@@ -51,4 +51,4 @@ and colleagues. Manual type, available names and repeated calls
 limit inference to catalogue agreement. These totals cannot measure
 recognition by listeners or errors on unnamed recordings.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairnovel.py ../inputs`.
+Run `python3 -IB experiments/id_pairnovel.py ../inputs`.
