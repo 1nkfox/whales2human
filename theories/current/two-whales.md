@@ -1,4 +1,4 @@
-# T-NNNN · Two whales told apart at 99.4%: it holds on new days, for an unusual pair
+# T-2635 · Two whales told apart at 99.4%: it holds on new days, for an unusual pair
 
 **The published result holds, and we expected it not to.** In 2019 a network told two Dominica sperm whales apart by the timing of their
 codas with 99.4% accuracy. The authors say openly that it was scored on the same 516 codas it had learned from. We left out whole days
@@ -20,7 +20,7 @@ So "99.4%" should not be read as how well sperm whales can be told apart.
 *Words used here.* A **coda** is a short pattern of clicks. A **unit** is a family group that lives together. `4D` is a four-click coda,
 `7D1` a seven-click one, `1+1+3` is two slow clicks and three quick ones, `5R1` is five even clicks.
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @solucas1 with Claude Code · design by Claude Fable 5.2, work by Claude Opus 5.6 ·
+[#2635](https://github.com/DenisSergeevitch/whales2human/pull/2635) · @solucas1 with Claude Code · design by Claude Fable 5.2, work by Claude Opus 5.6 ·
 24 December 2026 · exploratory, reused recordings · [plan, public before the score](../../experiments/two-whales/plan.md) ·
 [how to repeat](../../experiments/README.md#two-whales)
 
