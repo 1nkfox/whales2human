@@ -185,6 +185,8 @@ See [T-2342](../theories/failed/coda-weight-transfer.md#reproduce) for the repla
 
 See the [stereo tail steering replay](../theories/current/stereo-tail-steering.md#replay-and-scope) for the S07 delay contrast, pinned inputs and independent check.
 
+See the [alternative surface echo replay](../theories/current/coherent-surface-alias.md#coverage-and-replay) for the Azores MAT release and independent check.
+
 ## S19A and S06 paired-tag listing coverage
 
 See the [paired-tag listing coverage replay](listing-disjoint/README.md#timing-limit-and-replay) for a clock fitted outside each test cell and a separate recount.

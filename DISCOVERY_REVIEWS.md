@@ -435,6 +435,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481). No discovery changed and the progress bar is unchanged. [Magnetic storms](theories/failed/magnetic.md) showed no link with call length or number of clicks on 383 dates.*
 
+2026-12-23 · @SeiOkami · [#2349](https://github.com/DenisSergeevitch/whales2human/pull/2349) · No discovery changed. [Surface-echo alternatives](theories/current/coherent-surface-alias.md) fit 29 of 1,736 potential prey tracks at every mark with one alternative sequence, compared with 280 tracks with separate assignments. The one previously studied whale leaves physical echo origin unresolved.
+
 *Reviewed 2026-12-22 in [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507). No discovery changed and the progress bar is unchanged. [Codas on drifting buoys off California](theories/current/california-codas.md) are not shown: nine blind-marked leads, at most two in one encounter against four needed. A second reader was more generous, so the question stays open.*
 
 *Reviewed 2026-12-22 in [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651). No discovery changed and the progress bar is unchanged. [Click pace off Monterey](theories/current/monterey-pace.md): on reserved years the pace of click trains stayed alike for 2 to 6 hours within a visit (101 of 114 visits, p .00005) and less so a day later. One hydrophone cannot say whether one whale keeps its pace, and no person has checked the clicks, so this is not entered as a finding about whales.*
