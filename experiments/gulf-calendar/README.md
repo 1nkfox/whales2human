@@ -1,0 +1,25 @@
+# T-NNNN · Weekends, magnetic storms and thunder in the Gulf
+
+Page: [Weekends, magnetic storms and thunder](../../theories/failed/gulf-calendar.md) · Plans: [week and storms](plan.md), [storms at 16 recorders](plan-storms.md), [thunder](../thunder/plan.md)
+
+Inputs, none republished:
+
+- The archive of [S397G](../../SOURCES.md#s397g-gulf-click-classes), 679,593,297 bytes. `hours.py` reads all 218 XML files and finds 1,639,263 bins, 311,217 of them with clicks and recording time.
+- `kp.txt`, the Kp file of GFZ in the version named in [SOURCES.md](../../SOURCES.md) for T-1481, SHA-256 `57cb12b589b7c1d2755a122e341dae583cf5731932d12c0258a5020eb834ae46`.
+- `GoMexSpermWhalePresence-2010-2012_wNA.csv` of [SNNNNC](../../SOURCES.md#snnnnc-sixteen-recorders-of-cornell-in-the-gulf).
+- `nldn-tiles-2010.csv.gz` to `2017` of [SNNNNL](../../SOURCES.md#snnnnl-daily-lightning-counts).
+
+Python 3 with NumPy. Each command takes under a minute.
+
+```sh
+python3 -I hours.py R4.x267.180.0012.zip hours.csv
+python3 -I score.py hours.csv kp.txt --control
+python3 -I score.py hours.csv kp.txt --real
+python3 -I cornell.py GoMexSpermWhalePresence-2010-2012_wNA.csv
+python3 -I storms16.py GoMexSpermWhalePresence-2010-2012_wNA.csv kp.txt --real
+python3 -I ../thunder/near.py near.csv nldn-tiles-201[0-7].csv.gz
+python3 -I ../thunder/score.py hours.csv near.csv --control --real
+python3 -I check.py hours.csv kp.txt near.csv
+```
+
+Expected: [control](results/control.txt), [week and storms](results/real.txt), [weekends at 16 recorders](results/cornell.txt), [storms at 16 recorders](results/storms16.txt), [second program](results/check.txt), [thunder](../thunder/results/score.txt).
