@@ -51,6 +51,7 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [T01 60 s crossing](t01-deeper-endpoint.md) | Whether a shallow listener crosses 30 m within 60 s of a non-focal coda | Evidence gap (T-239), reanalysis | 37 windows, 0 crossings within 60 s, overlap with #2 |
 | [Galápagos length summaries](galapagos-cross-era.md) | How S02 GAL and S03 coda lengths compare | Exploratory (T-201), reanalysis | Length summaries, unlabeled-clan count, W01 ≤11-click pools |
 | [W02 agreement](dive-redundancy.md) | Recount of the published W02 agreement | Recount (T-224), reanalysis | Joint table added to the published 40/45 agreement and two date contrasts |
+| [T-2648](click-imprint.md) | Which of two orders of the same search gaps fits the tag record? | Planned comparison on nine other dates, exploratory | [Both plans and sensor checks](../experiments/click-imprint/README.md), paired forecast inconclusive |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. A within-tag test of the [recipient question](../theories/current/dive-intention.md) was inconclusive — two dives on one date cannot separate the tempos — and now sits in [unsuccessful tests](../theories/failed/within-tag-listener.md); the two-tag test remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
 
