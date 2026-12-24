@@ -790,6 +790,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#152](https://github.com/DenisSergeevitch/whales2human/pull/152). No discovery changed. [Three previous calls](theories/failed/dialogue-history.md) did worse than the latest opening on the planned transfer. The result depends on one sheet.*
 
+2026-12-24 · @SeiOkami · [#2435](https://github.com/DenisSergeevitch/whales2human/pull/2435) · No discovery changed. The [within-session five-click rhythm test](experiments/session-rhythm-trough/README.md) found −25.17 points in EC1 and +13.05 in historic Watkins, where the clan is unknown. Both archives were previously examined.
+
 *Reviewed 2026-12-20 in [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5). No discovery changed. The last gap assigned to the wearer beat the [updated forecast](theories/failed/latest-gap.md) on each date. The [earlier listener test](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) remains unchanged. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
 *Reviewed 2026-12-20 in [#24](https://github.com/DenisSergeevitch/whales2human/pull/24). No discovery changed. The [corrected forecast](experiments/partner-gap-results.md) scored 144 returns instead of 138. Repeating B's last gap still won on all six dates. The 2026-12-22 [source correction](SOURCES.md#s24m-heard-coda-manifest) pins the 21 shared pairs without changing scores.*
