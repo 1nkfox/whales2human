@@ -46878,6 +46878,14 @@ python3 -I experiments/ais-noise-control/score.py
 
 Expect 76.1% quiet minutes of 620,640, correlations +0.743 and +0.527 (40–100 Hz), +0.036 and +0.639 (100–500 Hz), and labels that a loudness cut separates: quiet up to 21.69 dB, ship from 22.20 dB.
 
+From the source files named in [SOURCES.md](../SOURCES.md#s-openwhale-ais-ship-tracks-and-noise-tables), with numpy, pandas and scipy:
+
+```sh
+python3 experiments/ais-noise-control/build.py AIS_2021_06_07.zip MARS-20210607T000000Z-2kHz.wav
+```
+
+Expect 58 ships, +0.527 and +0.638. For 18 November 2017: 28 ships, +0.743 and +0.036.
+
 [T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
 
 [T-1943 episode weighting audit](unanswered-turn/balance.md) · Recompute from the published nine episode summaries.

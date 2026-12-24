@@ -8737,11 +8737,10 @@ Abstracts read, results cited, no data used.
 - **Sound:** Monterey Bay Aquarium Research Institute, [Pacific Ocean Sound Recordings](https://registry.opendata.aws/pacific-sound/), 2 kHz, CC BY 4.0. Same recorder as [S470M](#s470m-monterey-recordings): keep shared dates together. Bucket `pacific-sound-2khz`, two objects of 518,400,332 bytes:
   - `2017/11/MARS-20171118T000000Z-2kHz.wav`, SHA-256 `f108ae6be5b42aa2279387f0b65334baa96a4e5b9daae566234b1ef9aaf15cbe`
   - `2021/06/MARS-20210607T000000Z-2kHz.wav`, SHA-256 `0041feac2c2cdea084a643acb99269861badd04c7ad1a98cd9efa3040c0ed402`
-- **Our tables**, computed again from the files on 23 December 2026 (an earlier list had a wrong hash for the daily table):
-  - `ais_ship_noise_minute.parquet` `52981bb653611b784ab66ddafd1ec9d25b17aa9c279c036119c4fbdebfe6d96a`
-  - `ais_ship_noise_daily.parquet` `eb074c2c375a081a5d087e4faf74c5c6ca8e1053f62263ad6cdfe4dd6879fe2f`
-  - `ais_ship_spans.parquet` `a5bc7c53247cd2174d2dd68ed34971a6ca885f058333f3ee4a9e8b62bc7092ae`
-  - `ais_428d_quiet_filter.csv` (429 days) `5c495bf2d69e5a4e9fdf41f774a76469b71a64ccb9d1be34a667c4e9cfbd292e`
+- **NOAA input files for these two days**, from `https://coast.noaa.gov/htdata/CMSP/AISDataHandler/`, fetched on 23 December 2026:
+  - `2017/AIS_2017_11_18.zip`, 320,487,178 bytes, SHA-256 `49fad9e50a27af15f552cd331f399e59067ac58f02979714a7c999baed440cc6`
+  - `2021/AIS_2021_06_07.zip`, 367,519,571 bytes, SHA-256 `0200cb6602ca55361a7e246052a6849b9fa643872528dbe675fdcb188cba6931`
+- **Our tables:** `experiments/ais-noise-control/minute_validation_2d.csv` and `daily_431d_summary.csv` in this repository. Earlier versions listed hashes of four larger tables and pointed to [OpenWhale](https://huggingface.co/datasets/crimeacs/OpenWhale) at `930d8b153628e6721f477f06c0682a3c11a540eb`. Those four tables are not there, at that revision or at the current one (`276bb6579236723aa4728255bc3a24eea10074e5`). They were never public, so their hashes are removed.
 
 ## S1645E Galapagos group behaviour
 
