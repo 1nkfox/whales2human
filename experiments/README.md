@@ -205,6 +205,28 @@ python3 -I experiments/double-marks/check.py "$D"                    # about 2 m
 
 Expect `repaired, every double mark deleted from both codas 2.41 (2.00 to 2.89) starts 961`, `VERDICT: stands | size: between` and, from the review, `quotient 0.968 | stands, size between`. Fixed seeds, no manual step.
 
+
+## T-2547 Names from photographs
+
+[Result](../theories/failed/photo-names.md) · [plan and later notes](photo-names/plan.md) · [program](photo-names/names.py), [counts](photo-names/design.txt), [made-up whales](photo-names/simulation.txt), [score](photo-names/output.txt) · [recount](photo-names/recount.py), [output](photo-names/recount.txt) · [after the score](photo-names/after.py), [output](photo-names/after.txt) · [review by a second agent](photo-names/check.py), [output](photo-names/check.txt) · [after the review](photo-names/review.py), [output](photo-names/review.txt).
+
+Python 3.11 or newer with `numpy` and `openpyxl` (used: 2.5.5 and 3.1.5). `$D` holds [IPI_dataset.xlsx](https://github.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/blob/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx) ([S120](../SOURCES.md#s120-dominica-pulse-intervals)), [the photographs](https://zenodo.org/records/4937636) ([S1645B](../SOURCES.md#s1645b-dominica-sighting-records)), [the families](https://zenodo.org/records/4932377) ([S1054K](../SOURCES.md#s1054k-unit-association-history)) and the [S19A](../SOURCES.md#s19a-retagged-deployment) table. `names.py` and `review.py` check the hashes of the workbooks; that of S19A is in the plan.
+
+```sh
+I="$D/IPI_dataset.xlsx"
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+T="$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/photo-names/names.py join "$I" "$P"
+python3 -I experiments/photo-names/names.py score "$I" "$P" "$T"      # under a minute
+python3 -I experiments/photo-names/recount.py "$I" "$P"
+python3 -I experiments/photo-names/recount.py "$I" "$P" -1e-9         # "within 0.1 ms" leaves 0.1 out
+python3 -I experiments/photo-names/after.py "$I" "$P" "$T" 300        # about 8 minutes
+python3 -I experiments/photo-names/check.py "$I" "$P" "$T"            # about 2 minutes
+python3 -I experiments/photo-names/review.py "$I" "$P" "$D/GeneticData_byInd.xlsx"   # about 3 minutes
+```
+
+Expect `'share': 0.478`, `'shuffled': 0.299`, `'p': 0.0842`, `'A': 'NO MARK SHOWN'`, from the review `scored 32 | whales 9 | whale-days 23 | dates 16` and from the last program `gate 0.4, own family dives 29 right 0.476`. Fixed seeds, no manual step. The made-up whales (`names.py sim`) were run in parts and match only up to random draws.
+
 ## T-1416 · Overlap and dive timing
 
 [Replay instructions and result](../theories/failed/overlap-packing.md#scope-and-replay) · [Plan](overlap-packing/plan.md) · [Forecasts](overlap-packing/output.txt). Python and NumPy with the pinned S19A CSV and bundled #1416 table. Expect .825565 → .840256 on 92 shallow anchors.
@@ -2632,6 +2654,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 [T-2244 · Can a reader get every number of our discovery pages?](discovery-numbers/README.md)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it) · [The fourth text, #1452](plan-gaps/readers-1452.md#repeat-it) · [The same sensor fault in other studies](plan-gaps/pressure-fault.md#repeat-it)
+
+[T-2460 · Do our result pages report what their plans promised?](plan-kept/README.md)
 
 [T-1541 · Do our pages say what the cited papers say? 64 statements read against their papers](source-quotes/README.md)
 
@@ -51557,6 +51581,35 @@ python3 -I experiments/overlap-suite/core.py --selftest
 python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
+
+## Position in a sparring video
+
+[T02 · #2548](../theories/failed/sparring-view.md) · [Rules](sparring-view-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring) · [Checked files](sparring-view.sha256). Tested with Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external data directory and run
+
+```sh
+base=https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/
+tr -d '\r' < experiments/sparring-view.sha256 | while read -r digest file; do
+  mkdir -p "$D/$(dirname "$file")" || exit 1
+  curl --fail --location --proto '=https' "$base$file" -o "$D/$file" || exit 1
+done || exit 1
+python3 -I experiments/sparring_view.py "$D"
+```
+
+No manual scoring. The script verifies all three hashes. In the primary scenes expect 82 and 14 scored decisions. With equal scene weights, holding position gives 1.974024°, context 2.070457° and the update 2.046618°. The deletion check uses 60 cue endpoints and 84 target marks. Expect `primary failed`.
+
+## Who comes next
+
+[T-2467](../theories/failed/who-comes-next.md) · [Plan](who-comes-next/plan.md) · NumPy, with pandas and SciPy for the second program. Input: `Unit_presence_absence.csv` of [S120](../SOURCES.md#s120-dominica-pulse-intervals), SHA-256 checked by the program.
+
+```sh
+E=experiments/who-comes-next
+for w in IND IND-BOAT WINDOW PAIR3 PAIR5 PAIR10; do python3 -I $E/gate.py Unit_presence_absence.csv $w 200 2312; done
+python3 -I $E/score.py Unit_presence_absence.csv
+python3 -I $E/posthoc.py Unit_presence_absence.csv
+python3 -I $E/check.py Unit_presence_absence.csv
+```
+
+Expect 187/377 for MARKOV_k from both programs and 30 SUPPORTED of 200 for WINDOW. Each world takes about a minute, the rest a few seconds. `posthoc.py` was written after the score.
 
 ## Ship followers
 
