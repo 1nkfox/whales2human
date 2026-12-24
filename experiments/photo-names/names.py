@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T-NEW photo-names: does the pulse interval name the whale that a photograph shows?
+"""T-2547 photo-names: does the pulse interval name the whale that a photograph shows?
 
 Needs numpy and openpyxl. Usage (run with -I):
   names.py join  IPI_dataset.xlsx PHOTOS.xlsx           counts and clock check, no interval printed
