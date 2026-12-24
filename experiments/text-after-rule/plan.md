@@ -65,3 +65,7 @@ Everything published: I read all 16 result pages to write the targets. The reade
 ## Afterwards
 
 Each gap is listed with the line of the plan and the line of the program, so that the owner can add a dated note. No published number changes through this. If a program contradicts its text, the page says which number belongs to which.
+
+## Notes added before the reader of the plan in question reported
+
+- **Plan 2, 24 December, 08:55 UTC.** The published program counts 739 windows on 18 tags. We hold 24 of the sensor files and not `sw15_090c`. On ours the same program gives 711 windows, 17 tags, 13 dates and a slope of −0.20 with the same verdict. These are the targets for the reader, who gets the same files. The reader had not reported when this was written.

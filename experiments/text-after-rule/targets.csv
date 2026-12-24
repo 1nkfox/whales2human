@@ -6,8 +6,8 @@ rank,name,kind,value,step,printed_in_plan
 1,error with the cue (equal dates),score,0.07948,0.00001,no
 1,error of B alone (equal dates),score,0.08499,0.00001,no
 1,verdict,verdict,retire: the cue makes the forecast worse,,
-2,windows / tags / dates,count,739 / 18 / 13,0,yes
-2,slope of the turning on the speed,score,-0.23,0.01,no
+2,windows / tags / dates (without sw15_090c),count,711 / 17 / 13,0,no
+2,slope of the turning on the speed (without sw15_090c),score,-0.20,0.01,no
 2,verdict,verdict,the speed does not set the turning,,
 3,complete primary pairs in S01 / groups,count,56 / 8,0,no
 3,error after entry: natural / with half correction (ms),score,8.816 / 10.837,0.001,no
