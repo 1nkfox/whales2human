@@ -2121,6 +2121,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2241](https://github.com/DenisSergeevitch/whales2human/pull/2241). No discovery changed. [T-2241](theories/failed/id-angularcollision.md) Across 67 matched comparisons the nearby advantage reversed under equal encounter weights.*
 
+*Reviewed 2026-12-23 in [#2200](https://github.com/DenisSergeevitch/whales2human/pull/2200). No discovery changed. [T-2200](theories/failed/id-typehold.md) Only eight clips contributed successful trials and 17 of 18 hits involved one label on one date.*
+
 *Reviewed 2026-12-22 in [#1638](https://github.com/DenisSergeevitch/whales2human/pull/1638). No discovery changed. [T-1638](theories/failed/id-oneanchor.md) Recall missed 30% despite just four calls on 146 outsiders.*
 
 *Reviewed 2026-12-23 in [#2159](https://github.com/DenisSergeevitch/whales2human/pull/2159). No discovery changed. [T-2159](theories/failed/id-trackcontrast.md) The data contain no order reversals and cannot show an advantage over order.*

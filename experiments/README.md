@@ -2145,6 +2145,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1392 · Rival days and false names](id-veto.md)
 
+[T-2200 · Removing the query rhythm from the catalogue](id-typehold.md)
+
 [T-2241 · Close pulse spacings were common across distant median bearings](id-angularcollision.md)
 
 [T-2221 · Restricting two-name reranking to shared dates fell behind all earlier dates](id-runoff.md)
