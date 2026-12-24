@@ -9116,9 +9116,8 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 - Also used in [T-1565](theories/failed/together-again.md): the same two dates.
 - Also used in the [second test of T-1401](theories/current/far-drift.md): depth and GPS of both dates of 2007.
 - Also used in [T-2405](theories/current/up-together.md): the same two dates. Derived and kept there: 2,106 dives below 200 m of all ten whales in [dives.csv](experiments/up-together/dives.csv).
-
-
 - Also used in [T-2544](theories/failed/companion-gain.md): the eight whales of 2007, 11 days, depth and GPS.
+
 ## S1373P OpenWhale (formerly Ear of Poseidon)
 
 **Artemii Novoselov (`@crimeacs`)**, compiler and label steward of [OpenWhale](https://huggingface.co/datasets/crimeacs/OpenWhale) on Hugging Face (renamed from `crimeacs/ear-of-poseidon` on 2026-12-22; pinned revision `600c3396f55544c37ed9d1f9698fcba6b881f411`, verified directly from the pinned Parquet files on 2026-12-22; companion browser at [phasehunter-coda-live](https://crimeacs.github.io/phasehunter-coda-live/library/)). The shorter [S1574O](#s1574o-openwhale-findings) entry covers the same dataset.
