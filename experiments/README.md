@@ -51359,6 +51359,28 @@ They take 4, 15, 5 and 35 seconds, 3 and about 10 minutes, and 15 seconds, and p
 
 Expect 21 trains, 96 pairs of intervals, r = +0.913, following +0.415 against +0.221 by chance (p 0.1137) and `VERDICT: NOT SHOWN`. `followup.py` and `review_check.py` give UNDECIDED once the odd interval of train 14 is repaired, and 16 of 18 trains of two animals where `score.py` prints 15 of 17.
 
+## Minke whales and a distant neighbour's call
+
+[T-2687](../theories/current/boing-answer.md) · [plan](boing-answer/plan.md) · [program](boing-answer/boing.py), [output](boing-answer/output.txt), [made-up tracks](boing-answer/made-up.txt) · after the score: [where and when](boing-answer/after.py), [output](boing-answer/after-output.txt); [lost or late](boing-answer/lost_or_late.py), [output](boing-answer/lost-or-late.txt); [5 seconds at a time](boing-answer/profile.py), [output](boing-answer/profile.txt) · [second count](boing-answer/check.py), [output](boing-answer/check.txt) · after the review: [random draws and wider usual](boing-answer/after_review.py), [output](boing-answer/after-review.txt) · [reviewer's count](boing-answer/review_check.py), [output](boing-answer/review_check.txt). Used: Python 3.12 with numpy 2.4.1; `check.py` needs only the standard library. Input: [S2687M](../SOURCES.md#s2687m-minke-whale-calls-off-kauai), kept outside this repository, [SHA-256](boing-answer/inputs.sha256). No manual decisions.
+
+`fetch` makes the table `$B` through the OBIS interface in about 5 minutes. If its hash differs from `inputs.sha256`, OBIS has changed its copy.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/boing-answer/boing.py fetch "$B"
+python3 -I experiments/boing-answer/boing.py counts "$B"
+python3 -I experiments/boing-answer/boing.py score "$B"
+python3 -I experiments/boing-answer/boing.py made-up "$B" 100 20261224
+python3 -I experiments/boing-answer/after.py "$B"
+python3 -I experiments/boing-answer/lost_or_late.py "$B"
+python3 -I experiments/boing-answer/profile.py "$B"
+python3 -I experiments/boing-answer/check.py "$B"
+python3 -I experiments/boing-answer/after_review.py "$B"
+python3 -I experiments/boing-answer/review_check.py "$B"
+```
+
+`score` takes seconds. Expect `VERDICT: undecided`, 4,366 calls against 4,526.8 due, 0.964 (0.899 to 1.004). `after.py` takes 3 minutes and gives 11,643 against 17,884 for two slow callers at 10 to 45 km. `after_review.py` gives 105 times "undecided" and 95 times "no reaction of a tenth" over 200 random seeds. `made-up` takes about 20 minutes.
+
 ## T-2496 Passing strangers
 
 [Result](../theories/current/passing-strangers.md) · [plan](passing-strangers/plan.md) · [program](passing-strangers/passing.py), [output](passing-strangers/output.txt), [made-up worlds](passing-strangers/test.txt), [counts before the score](passing-strangers/counts.txt) · [after the score](passing-strangers/attack.py), [output](passing-strangers/attack.txt) · [second count](passing-strangers/recount.py), [output](passing-strangers/recount.txt) · [review](passing-strangers/check.py), [output](passing-strangers/check.txt) · [after the review](passing-strangers/followup.py), [output](passing-strangers/followup.txt) · [after the second review](passing-strangers/second_review.py), [output](passing-strangers/second_review.txt). Python 3.11 or newer, standard library only.

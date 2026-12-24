@@ -65,4 +65,3 @@ fast listener, fast neighbour
    call due elsewhere         94606  0.033  0.110  0.248  0.246  0.174  0.078  0.027  0.045  0.039 median 0.991
 5. the same number on tracks moved in time (no link), 10 to 45 km, slow with slow, 40 runs
    mean 0.996, lowest 0.977, highest 1.017
-timeout 580 /usr/local/bin/python3 -I experiments/boing-answer/after.py   174.94s user 1.82s system 97% cpu 3:02.22 total
