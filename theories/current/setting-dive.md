@@ -1,6 +1,6 @@
 # T-2742 · Whales in one conversation sound alike mostly because of the stage of the dive
 
-**Whales of one episode off Dominica choose the same kinds of coda, and not because one answers the other. We now know most of the reason: it goes with the dive.** A call agrees in kind with another whale's call of the same episode in 52.0% of pairs. With calls of *other* episodes it agrees in 51.9% if the tagged whale was at the same stage of its dive, and in 31.7% if it was at another stage. So an episode adds nothing that the stage does not already give.
+**Whales of one episode off Dominica choose the same kinds of coda, and not because one answers the other. We now know most of the reason: it goes with the dive.** A call agrees in kind with another whale's call of the same episode in 52.0% of pairs. With calls of *other* episodes it agrees in 51.9% if the tagged whale was at the same stage of its dive, and in 31.7% if it was at another stage. So on these nine days we see nothing that an episode adds beyond the stage. The band is wide, though: up to nearly half of the likeness could have another reason.
 
 **This rests on one contrast, the way down against the surface.** For other stages the data are too few.
 
@@ -49,7 +49,7 @@ The gap between same and other stage is about .22 in each of the first three row
 ## Limits
 
 - The same tags as in T-539, T-1895, T-1947 and most of T-1560. This measures a size and is no replication.
-- Nine days. A band of +.55 to +1.79 leaves room for a second reason that makes up to half of the likeness.
+- Nine days. A band of +.55 to +1.79 leaves room for a second reason that makes up to nearly half of the likeness.
 - Callers inside an episode are labels given afterwards. Excerpts were chosen by people.
 - The [made-up worlds](../../experiments/setting-dive/results/planted.txt) had no runs of like calls, as real whales have, so the error rates in the plan are too kind.
 - Both programs were written by the same agent. [The second](../../experiments/setting-dive/results/check.txt) shares no code and gives the same three figures.
