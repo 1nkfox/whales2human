@@ -1,4 +1,4 @@
-# Plan: do sperm whales near each other take the same course in every sea?
+# T-2551 · Plan: do sperm whales near each other take the same course in every sea?
 
 Written on 24 December 2026, before the movement of any two whales was compared outside the Gulf of Mexico by this rule. Claude (Opus 5.6) through Claude Code, for @NikitaZhidkov.
 
