@@ -184,7 +184,7 @@ original locked outputs. To verify the locks from the repository root:
 In the bands table, sum `hit11` and `hit7` by date and take the mean of
 the four within-date differences. Expect 1,016 and 914 hits and a
 5.64-point mean gain. Join to the arrival screens by date and sample.
-Stages `echo` and `path` passed the direction checks. Only `path` also
+Stages `reflection` and `path` passed the direction checks. Only `path` also
 passed the separate reflection check.
 
 Use the same environment. This step needs another 3.84 GB if no
