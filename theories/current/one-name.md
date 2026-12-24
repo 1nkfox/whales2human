@@ -87,7 +87,7 @@ It follows each number from one coda to the next and asks if two numbers change 
   | Only the wearer's | 2,768 | −.016 | .70 | −.060, p .95 |
   | Everybody's, our planned reading | 1,590 | +.049 | .04 | −.005, p .51 |
 
-  So the restarted numbers alone do not turn T-1752: it stays "not shown". This is no proof of absence, and we did not test how well this reading finds a planted link. Our planned verdict for 2 March stays as scored, "undecided".
+  So the restarted numbers alone do not turn T-1752: it stays "not shown". This is no proof of absence, but the reading is not blind either. On made-up whales T-2618 finds a planted link of 13% of shared changes in 91% of tables, of 10% in 76%, and none in 5.5%. Our planned verdict for 2 March stays as scored, "undecided".
 - **Wrong cuts do nearly as well.** The planned control cuts the same files at as many other moments. On 2 March it gives −.017 on average, and 69 of 200 draws reach our −.005 or more. Over all dates (checked after the score) the average is +.038, and p is below .05 in 25 of 100 draws. Much of the change comes from cutting long files, not from cutting them at the right places.
 - **It is not independent.** The other dates were known to be positive, and they supply about half of the pairs.
 - **It is borderline.** With 20,000 rotations p is .044. Pauses in place of the annotators' conversations give .057 (cut at 10 s), .11 (20 s) and .39 (30 s).
