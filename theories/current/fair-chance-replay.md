@@ -118,7 +118,8 @@ We kept the cases, the rival and the fitting of each page and replaced only the 
 
 **"No room" depends on the size asked for.** We checked this after the values were known.
 
-- All three pages set themselves a lower bar, and a perfect cue passes each one: .001 for buzz-clustering and gulf-ascent, 1% (.37 m/min) for gap-shrink.
+- All three pages set themselves a lower bar for the gain, and a perfect cue reaches it on each: .001 for buzz-clustering and gulf-ascent, 1% (.37 m/min) for gap-shrink. This is only the gain condition.
+- [The plan of buzz-clustering](../../experiments/buzz-clustering-plan.md#falsification) also asks the forecast to beat B alone, which scores .506381. With a cue that is right in all 2,166 windows the forecast scores .514817, which is worse. So even a perfect cue could not have passed that page's own rule. *Corrected on 2026-12-24 after review.*
 - At the smaller size of T-1467, 4% of the error, gulf-ascent does have room (.0042 against .0037), and its own result then rules that size out. Buzz-clustering narrowly has none (.0204 against .0214).
 - So *no fair chance* means here that an effect of 9% could not have shown itself. It does not mean that the test could show nothing.
 
