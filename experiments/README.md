@@ -6653,6 +6653,10 @@ is 103a. No manual choice of individual calls or movement outcomes.
 
 [T02 · #1840](https://github.com/DenisSergeevitch/whales2human/pull/1840) · @ERuban · [Failed prediction](../theories/failed/third-hydrophone.md) · [Setup and replay](wave-witness/README.md#reproduce). Reuse the 20 [S08](../SOURCES.md#s08-hawaiian-array) minutes from [#1831](https://github.com/DenisSergeevitch/whales2human/pull/1831). The combined score correctly kept at most 32.23% by weight at ≤10% false acceptance. In a separate [matched comparison](wave-witness/scores.txt), one replacement passed more often than two (18.96% vs 10.43%); [balancing both sides](wave-witness/balance.txt) kept the difference.
 
+## When a three-way match beats every single swap
+
+[T02 · #2085](https://github.com/DenisSergeevitch/whales2human/pull/2085) · @ERuban · [Open question](../theories/current/arrival-proof.md) · [Setup and replay](arrival-proof/README.md#reproduce). On [S08](../SOURCES.md#s08-hawaiian-array), the planned verification test lacked support. In a later search, all three swaps lost but a rotation won on 10/2,639 development and 1/452 transfer magnitude triples with strictly losing swaps. [Matrices and margins](arrival-proof/cycles.txt) · [Recount without audio](arrival-proof/transfer.md). This challenges a score, not the physical timing.
+
 ## Changing only the query recorder
 
 [T02 result](../theories/failed/voice-recorder.md) · [plan](voice-id/plan.md) · [inputs, scores and replay](voice-id/README.md). Two examples stay on the first recorder. Switching the third S19A reading changed 23 of 174 choices, 19 on ten [short-reading links](voice-id/README.md#replaying-the-review-23-december-post-hoc). The [independent calculation](voice-id/check.txt) checks a post-score calibration limit, not animal identity.
