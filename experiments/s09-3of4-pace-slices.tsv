@@ -3,6 +3,10 @@ file	channel	first_sample	last_sample	dtype	sha256	scope
 2023-12-07--08-22-00--01-15-10.hdf5	recorders/Rec-B/channels/Tetra-Top	18000000	150000000	<f4	60d60ee34145cfdfbbcfa38220f235e182ae64438f76252a805c1649797bbaab	wave1_full_segment
 2023-12-07--08-22-00--01-15-10.hdf5	recorders/Rec-C/channels/Tetra-Top	18000000	150000000	<f4	ca656b7a5e417af69c790fada0e39f63c759a66d8102f3f1a81efac8e40c80aa	wave1_full_segment
 2023-12-07--08-22-00--01-15-10.hdf5	recorders/Rec-D/channels/Tetra-Top	18000000	150000000	<f4	f4b001f2ebb2081e5bb89d9998a35d3c7fc8606e6c693802b807e34a30895326	wave1_full_segment
+2023-12-11--09-49-30--01-02-50.hdf5	recorders/Rec-A/channels/Tetra-Top	84000000	234000000	<f4	4c8847256d1dd60498d27c5d607cbbd8c5cbefd95b2331886639edc0f6679f5c	wave1_full_segment
+2023-12-11--09-49-30--01-02-50.hdf5	recorders/Rec-B/channels/Tetra-Top	84000000	234000000	<f4	5801b1d015f430e3b5079d53a2e044352eee5dd331658955ea16a6d752f72518	wave1_full_segment
+2023-12-11--09-49-30--01-02-50.hdf5	recorders/Rec-C/channels/Tetra-Top	84000000	234000000	<f4	3e63a9fadf9506d18181a740a1cb17f16e4ad2e7c948d7297672f9f781c44a80	wave1_full_segment
+2023-12-11--09-49-30--01-02-50.hdf5	recorders/Rec-D/channels/Tetra-Top	84000000	234000000	<f4	5822e66d64f2e7ca99dfc0086974ac4b5ce8648809c7c25761af9a726f943a67	wave1_full_segment
 2023-12-24--23-05-40--01-02-52.hdf5	recorders/Rec-A/channels/Tetra-Top	48000000	228000000	<f4	cfe6008a4439ae8ccba7c8ca588f0b01ddccc61572dbcd86904ab41fc3044d7e	wave1_full_segment
 2023-12-24--23-05-40--01-02-52.hdf5	recorders/Rec-B/channels/Tetra-Top	48000000	228000000	<f4	c113ea3201206f3e0070012cbccfa49bd33f7f819216234fd9e412590a7f6178	wave1_full_segment
 2023-12-24--23-05-40--01-02-52.hdf5	recorders/Rec-C/channels/Tetra-Top	48000000	228000000	<f4	0b631efd306aabfcf65dce328771eea23bb7d1eacf6771da1f25da6916370495	wave1_full_segment

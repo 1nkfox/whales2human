@@ -548,6 +548,254 @@ def verify_clicks_and_closure(rows, clicks_tsv, buoys_tsv=None):
     }
 
 
+def _has_multibuoy_shared_clicks(pa, pb, t_lo, t_hi, tol_bins=6):
+    sa = pa[(pa[:, 0] >= t_lo) & (pa[:, 0] < t_hi)]
+    sb = pb[(pb[:, 0] >= t_lo) & (pb[:, 0] < t_hi)]
+    for ra in sa:
+        ba0 = round(ra[0] * 2000.0)
+        ba = [ba0] + [round(ra[0] * 2000.0 + ra[c] * 2.0) if math.isfinite(ra[c]) else -1 for c in (1, 2, 3)]
+        for rb in sb:
+            bb0 = round(rb[0] * 2000.0)
+            if abs(ba0 - bb0) > 1000:
+                continue
+            bb = [bb0] + [round(rb[0] * 2000.0 + rb[c] * 2.0) if math.isfinite(rb[c]) else -1 for c in (1, 2, 3)]
+            if sum((ba[k] >= 0 and bb[k] >= 0 and abs(ba[k] - bb[k]) <= tol_bins) for k in range(4)) >= 2:
+                return True
+    return False
+
+
+def verify_zero_dates(base_dir):
+    """Independently verify that all 5 segments on the 4 zero-window dates yield 0 eligible windows."""
+    p_tr = base_dir / "s09-3of4-pace-zero-tracks.tsv"
+    p_cl = base_dir / "s09-3of4-pace-zero-clicks.tsv"
+    p_wn = base_dir / "s09-3of4-pace-zero-windows.tsv"
+    p_nb = base_dir / "s09-3of4-pace-zero-neighbors.tsv"
+    p_by = base_dir / "s09-3of4-pace-zero-buoys.tsv"
+    if not all(p.exists() for p in (p_tr, p_cl, p_wn, p_nb, p_by)):
+        return None
+
+    seg_durs = {
+        ("wave1", "2023-12-07", "2023-12-07--08-22-00--01-15-10.hdf5", 180): 1320,
+        ("wave1", "2023-12-11", "2023-12-11--09-49-30--01-02-50.hdf5", 840): 1500,
+        ("wave1", "2024-01-02", "2024-01-02--18-17-17--01-06-01.hdf5", 1740): 1800,
+        ("wave2", "2023-12-07", "2023-12-07--08-22-00--01-15-10.hdf5", 3240): 600,
+        ("wave2", "2024-01-08", "2024-01-08--16-57-00--00-51-16.hdf5", 840): 1200,
+    }
+
+    tracks_by_seg = {k: [] for k in seg_durs}
+    raw_tracks = 0
+    nonqual_tracks = 0
+    qual_track_meta = {}
+    with p_tr.open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            raw_tracks += 1
+            skey = (r["wave"], r["date"], r["file"], int(r["seg_start"]))
+            n_cl = int(r["n_clicks"])
+            n4 = int(r["n4_clicks"])
+            n3 = int(r["n3_clicks"])
+            is_q = int(r["is_qual"])
+            if n4 + n3 != n_cl or is_q != int(n_cl >= 10 and n4 >= 6):
+                raise ValueError(f"Zero track consistency mismatch: {skey} tid={r['tid']}")
+            if not is_q:
+                nonqual_tracks += 1
+                exp_rule = ("track_lt10_clicks_and_n4_lt6" if (n_cl < 10 and n4 < 6)
+                            else "track_lt10_clicks" if n_cl < 10 else "track_n4_lt6")
+                if r["stop_rule"] != exp_rule:
+                    raise ValueError(f"Non-qual stop_rule mismatch: {skey} tid={r['tid']}")
+            else:
+                tid = int(r["tid"])
+                tracks_by_seg[skey].append(tid)
+                qual_track_meta[(skey, tid)] = (n_cl, n4, n3, float(r["t_first_s"]), float(r["t_last_s"]), r["ref"])
+
+    clicks_by_tr = {}
+    n_clicks = 0
+    with p_cl.open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            n_clicks += 1
+            skey = (r["wave"], r["date"], r["file"], int(r["seg_start"]))
+            tid = int(r["tid"])
+            ref = r["ref"]
+            others = [b for b in BUOYS if b != ref]
+            taus = [float(r[f"tau_{b}_ms"]) if r[f"tau_{b}_ms"] != "" else math.nan for b in others]
+            clicks_by_tr.setdefault((skey, tid), []).append(
+                (float(r["t_rel_s"]), taus[0], taus[1], taus[2], int(r["is_3of4"]))
+            )
+    if set(clicks_by_tr) != set(qual_track_meta):
+        raise ValueError("Zero clicks track set does not match qualifying tracks")
+    tr_arrs = {}
+    for k, lst in clicks_by_tr.items():
+        lst.sort(key=lambda z: z[0])
+        arr = np.array(lst, dtype=np.float64)
+        n_cl, n4, n3, t0s, t1s, _ = qual_track_meta[k]
+        if (len(arr) != n_cl or int(np.sum(arr[:, 4] == 0)) != n4
+                or int(np.sum(arr[:, 4] == 1)) != n3
+                or abs(arr[0, 0] - t0s) > 1e-4 or abs(arr[-1, 0] - t1s) > 1e-4):
+            raise ValueError(f"Zero clicks mismatch vs track table for {k}")
+        tr_arrs[k] = arr
+
+    buoys_map = {}
+    with p_by.open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            skey = (r["wave"], r["date"], r["file"], int(r["seg_start"]))
+            ref = r["ref"]
+            order = [ref] + [b for b in BUOYS if b != ref]
+            buoys_map[(skey, int(r["t0_rel"]))] = np.array(
+                [[float(r[f"{b}_x"]), float(r[f"{b}_y"]), float(r[f"{b}_z"])] for b in order],
+                dtype=np.float64,
+            )
+
+    exp_wins = {}
+    with p_wn.open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            skey = (r["wave"], r["date"], r["file"], int(r["seg_start"]))
+            exp_wins[(skey, int(r["t0_rel"]), int(r["tid_b"]))] = (r["stop_rule"], r["res_b_ms"])
+
+    exp_nbs = {}
+    with p_nb.open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            skey = (r["wave"], r["date"], r["file"], int(r["seg_start"]))
+            exp_nbs[(skey, int(r["t0_rel"]), int(r["tid_b"]), int(r["tid_a"]))] = (
+                r["stop_rule"], r["sep_ms"], r["res_a_ms"]
+            )
+
+    got_wins = {}
+    got_nbs = {}
+    max_res_err = 0.0
+    max_sep_err = 0.0
+    n_elig = 0
+    for skey, du in sorted(seg_durs.items()):
+        tids = sorted(tracks_by_seg[skey])
+        for t0 in range(20, du - G_SEC - W_SEC + 1, 10):
+            for tid_b in tids:
+                rb = tr_arrs[(skey, tid_b)]
+                pb = rb[rb[:, 0] < t0]
+                if len(pb) < 10:
+                    continue
+                p4b = pb[pb[:, 4] == 0]
+                if len(p4b) < 6:
+                    got_wins[(skey, t0, tid_b)] = "past_n4_lt_6"
+                    continue
+                if t0 - p4b[-1, 0] > 15.0:
+                    got_wins[(skey, t0, tid_b)] = "last4_gt_15s"
+                    continue
+                b1 = _win_stats_clicks(pb[:, 0], t0 - 2 * W_SEC, t0 - W_SEC)
+                b2 = _win_stats_clicks(pb[:, 0], t0 - W_SEC, t0)
+                if b1 is None or b2 is None:
+                    got_wins[(skey, t0, tid_b)] = (
+                        "b1_and_b2_lt3_ici" if (b1 is None and b2 is None)
+                        else "b1_lt3_ici" if b1 is None else "b2_lt3_ici"
+                    )
+                    continue
+                f4_b1, _, _ = _win_frac4_clicks(pb[:, 0], pb[:, 4], t0 - 2 * W_SEC, t0 - W_SEC)
+                f4_b2, _, _ = _win_frac4_clicks(pb[:, 0], pb[:, 4], t0 - W_SEC, t0)
+                if f4_b1 < 0.40 or f4_b2 < 0.40:
+                    got_wins[(skey, t0, tid_b)] = (
+                        "frac4_b1_and_b2_lt_040" if (f4_b1 < 0.40 and f4_b2 < 0.40)
+                        else "frac4_b1_lt_040" if f4_b1 < 0.40 else "frac4_b2_lt_040"
+                    )
+                    continue
+                ici_b = np.diff(pb[:, 0])
+                ici_b = ici_b[(ici_b >= 0.25) & (ici_b <= 2.0)]
+                if len(ici_b) < 5 or not (0.30 <= float(np.median(ici_b)) <= 1.80):
+                    got_wins[(skey, t0, tid_b)] = "ici_b_lt5" if len(ici_b) < 5 else "ici_b_out_of_range"
+                    continue
+                med_tb = np.median(p4b[-7:, 1:4], axis=0)
+                _, res_b, _, _ = _loc3d_both(med_tb, buoys_map[(skey, t0)])
+                if res_b > 2.5:
+                    got_wins[(skey, t0, tid_b)] = "res3d_b_gt_2.5ms"
+                    er = exp_wins[(skey, t0, tid_b)][1]
+                    if er != "":
+                        max_res_err = max(max_res_err, abs(res_b - float(er)))
+                    continue
+                cands_a = []
+                for tid_a in tids:
+                    if tid_a == tid_b:
+                        continue
+                    ra = tr_arrs[(skey, tid_a)]
+                    pa = ra[ra[:, 0] < t0]
+                    if len(pa) < 10:
+                        continue
+                    p4a = pa[pa[:, 4] == 0]
+                    if len(p4a) < 6:
+                        got_nbs[(skey, t0, tid_b, tid_a)] = "a_past_n4_lt_6"
+                        continue
+                    if t0 - p4a[-1, 0] > 15.0:
+                        got_nbs[(skey, t0, tid_b, tid_a)] = "a_last4_gt_15s"
+                        continue
+                    a1 = _win_stats_clicks(pa[:, 0], t0 - 2 * W_SEC, t0 - W_SEC)
+                    a2 = _win_stats_clicks(pa[:, 0], t0 - W_SEC, t0)
+                    if a1 is None or a2 is None:
+                        got_nbs[(skey, t0, tid_b, tid_a)] = (
+                            "a1_and_a2_lt3_ici" if (a1 is None and a2 is None)
+                            else "a1_lt3_ici" if a1 is None else "a2_lt3_ici"
+                        )
+                        continue
+                    f4_a1, _, _ = _win_frac4_clicks(pa[:, 0], pa[:, 4], t0 - 2 * W_SEC, t0 - W_SEC)
+                    f4_a2, _, _ = _win_frac4_clicks(pa[:, 0], pa[:, 4], t0 - W_SEC, t0)
+                    if f4_a1 < 0.40 or f4_a2 < 0.40:
+                        got_nbs[(skey, t0, tid_b, tid_a)] = (
+                            "a_frac4_both_lt_040" if (f4_a1 < 0.40 and f4_a2 < 0.40)
+                            else "a_frac4_1_lt_040" if f4_a1 < 0.40 else "a_frac4_2_lt_040"
+                        )
+                        continue
+                    med_ta = np.median(p4a[-7:, 1:4], axis=0)
+                    sep = float(np.linalg.norm(med_ta - med_tb))
+                    if sep < 35.0:
+                        got_nbs[(skey, t0, tid_b, tid_a)] = "a_sep_lt_35ms"
+                        es = exp_nbs[(skey, t0, tid_b, tid_a)][1]
+                        if es != "":
+                            max_sep_err = max(max_sep_err, abs(sep - float(es)))
+                        continue
+                    ici_a = np.diff(pa[:, 0])
+                    ici_a = ici_a[(ici_a >= 0.25) & (ici_a <= 2.0)]
+                    if len(ici_a) < 5 or not (0.30 <= float(np.median(ici_a)) <= 1.80):
+                        got_nbs[(skey, t0, tid_b, tid_a)] = "a_ici_lt5" if len(ici_a) < 5 else "a_ici_out_of_range"
+                        continue
+                    _, res_a, _, _ = _loc3d_both(med_ta, buoys_map[(skey, t0)])
+                    if res_a > 2.5:
+                        got_nbs[(skey, t0, tid_b, tid_a)] = "a_res3d_gt_2.5ms"
+                        er = exp_nbs[(skey, t0, tid_b, tid_a)][2]
+                        if er != "":
+                            max_res_err = max(max_res_err, abs(res_a - float(er)))
+                        continue
+                    if _has_multibuoy_shared_clicks(pa, pb, t0 - 2 * W_SEC, t0):
+                        got_nbs[(skey, t0, tid_b, tid_a)] = "a_shared_click"
+                        continue
+                    cands_a.append(tid_a)
+                if not cands_a:
+                    got_wins[(skey, t0, tid_b)] = "no_qual_neighbor"
+                    er = exp_wins[(skey, t0, tid_b)][1]
+                    if er != "":
+                        max_res_err = max(max_res_err, abs(res_b - float(er)))
+                    continue
+                n_elig += 1
+
+    if got_wins != {k: v[0] for k, v in exp_wins.items()}:
+        diff_keys = sorted(set(got_wins) ^ set(exp_wins))[:5]
+        raise ValueError(f"Zero window stop-rule mismatch! sample={diff_keys}")
+    if got_nbs != {k: v[0] for k, v in exp_nbs.items()}:
+        diff_keys = sorted(set(got_nbs) ^ set(exp_nbs))[:5]
+        raise ValueError(f"Zero neighbor stop-rule mismatch! sample={diff_keys}")
+    if n_elig != 0:
+        raise ValueError(f"Expected 0 eligible windows on zero dates, got {n_elig}")
+    if max_res_err > 1e-5 or max_sep_err > 1e-3:
+        raise ValueError(f"Zero closure/sep error too large: res={max_res_err} sep={max_sep_err}")
+
+    return {
+        "raw_tracks": raw_tracks,
+        "nonqual_tracks": nonqual_tracks,
+        "qual_tracks": len(qual_track_meta),
+        "qual_clicks": n_clicks,
+        "window_checks": len(got_wins),
+        "no_neighbor": sum(1 for v in got_wins.values() if v == "no_qual_neighbor"),
+        "neighbor_checks": len(got_nbs),
+        "sep_lt_35ms": sum(1 for v in got_nbs.values() if v == "a_sep_lt_35ms"),
+        "eligible": n_elig,
+        "max_res_err_ms": max_res_err,
+        "max_sep_err_ms": max_sep_err,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("table", nargs="?", type=Path,
@@ -578,6 +826,14 @@ def main():
         print(f"Clicks SHA-256: {ck['clicks_sha256']}")
         if ck["buoys_sha256"]:
             print(f"Buoys  SHA-256: {ck['buoys_sha256']}")
+        zd = verify_zero_dates(opts.table.parent)
+        if zd is not None:
+            print(f"Zero dates replay: {zd['raw_tracks']} raw tracks ({zd['nonqual_tracks']} <10 clicks, "
+                  f"{zd['qual_tracks']} qualifying / {zd['qual_clicks']} clicks) -> "
+                  f"{zd['window_checks']} window checks ({zd['no_neighbor']} no_qual_neighbor), "
+                  f"{zd['neighbor_checks']} neighbor checks ({zd['sep_lt_35ms']} sep<35 ms), "
+                  f"eligible={zd['eligible']} | max_res_err={zd['max_res_err_ms']:.2e} ms "
+                  f"max_sep_err={zd['max_sep_err_ms']:.2e} ms")
     res_c = score_subset(causal, run_power=opts.power)
     print("\n=== CAUSALLY VERIFIED (PRIMARY) ===")
     print(json.dumps(res_c, indent=2))
