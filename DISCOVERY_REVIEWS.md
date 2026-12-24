@@ -79,6 +79,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @loglapa · [#2088](https://github.com/DenisSergeevitch/whales2human/pull/2088) · No discovery changed. T-2088 · [Quick repeats and persistent axes](theories/failed/axis-memory.md) lost to both controls. No progress check changed.
 
+
+2026-12-23 · @loglapa · [#2091](https://github.com/DenisSergeevitch/whales2human/pull/2091) · No discovery changed. T-2091 · [Shorter repeats and alternating movement](theories/failed/paired-reversal.md) lost to history on all three dates. No progress check changed.
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1954](https://github.com/DenisSergeevitch/whales2human/pull/1954). No discovery changed and the progress bar is unchanged. [T-1954 · Rank spacing in hunting sperm whales](theories/failed/rank-spacing.md) tested the open listener question of [Side by side](discoveries/side-by-side.md) on `795` non-overlapping 1-minute forecasts (`34` station-days, reused `ADEON4` 2019–2020 and `ADEON2` 2017–2018 Blake Escarpment tracks): close separated neighbours (`d_0 < 900 m`, `n = 377`, `23` days) were not shown to trigger lateral avoidance (`s_near = −0.036 m/s`, `95%` CI `[−0.133, +0.036]`, `p_flip = 0.362`, stranger `+0.010`, `p = 0.383`, LODO MSE `−0.34%`, pre-cue `−0.049` vs future `−0.045`). **Corrected the same day: with the right distances `−0.002 m/s` (`−0.103` to `+0.078`, p `.97`).** Frozen verdict both times: `FAIL` (now excludes a sudden push of `0.15 m/s` and a steady one of `0.30 m/s`; weaker steady nudges and other sites stay open).*
