@@ -182,3 +182,56 @@ Run from root with the original S01 path.
 ```sh
 python3 -I experiments/rubato-consistency/order.py "$F"
 ```
+
+## 2026-12-24 UTC · response to the independent recount
+
+Exploratory sensitivity after [@solucas1's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2431#issuecomment-8013866660)
+at 1b0160688. We saw the comment's counts, scores, intervals and simulated
+pass rates. It is not a blind replication. Use only the same S01 file,
+dates, roles, tie breaks, excluded views, onset selections and scores
+above. No extra dates, changed primary rules or live identity assumptions.
+Keep the parent sensitivity and onset sensitivity distinct.
+
+1. For the original 546 fixed tuples enumerate all 6^6 ordered whole-date
+   resamples for D at .25 target-only and .25, .30, .35 consistent.
+   Use the original percentile indices, count nonpositive and singular
+   fits. A change of lower-limit sign would challenge the sampled grid.
+2. At each of the 630 scored starts add the mean log duration of up to
+   three older calls by B in that REC with P's click count, positive
+   duration, starting in [T−300,P start), ending strictly before T.
+   Take the latest three by start then CSV line. Fall back to log P if
+   none. This operationalizes the reviewer's suggestion. Keep the original
+   covariates. Fit history, history plus H, history plus older mean, and
+   history plus both, holding out each date. Report paired gains, means
+   by date and by start, exact date intervals, individual losses, rotations
+   and leads 0 and 1 s. Use the same support and decision gates as above
+   with the exact interval as a sensitivity. Adding older calls tests
+   whether H substitutes for B's established pace. No causal attribution.
+   Recompute decisions without the target, with it exactly at cutoff and
+   with its continuation and all later records changed. The onset and
+   role are given, the target's count and duration must never enter.
+3. To gauge detectable size, check only the two gates in the review
+   (>=5 positive date gains and strictly positive lower date limit).
+   On the fixed .3 s design take baseline held-date predictions m and
+   residuals e=y−m, in sorted REC and start order. Within each sorted
+   date independently shuffle residuals with Python Random(20261224).
+   For 200 worlds, reuse a permutation for k=0,.1,.2,.3, set outcomes
+   to (1−k)(m+shuffled e)+k log H and refit both held-date models.
+   Repeat resetting the seed with one uniform circular shift per date
+   (including zero) to retain serial runs except at the wrap. Do both
+   for original history and longer history, resetting the seed each
+   time. Report average gain, two-gate pass counts and binomial Monte
+   Carlo standard errors. Exact date percentiles, no simulation tuning.
+   The review did not specify all implementation choices. These are
+   conditional response simulations, not synthetic conversations.
+   The measured design stays fixed even when a response recurs as a
+   predictor. No full-gate power, effect-size estimate or biological bound.
+
+Check older-call selection separately by reverse scan, date gains by
+a second least-squares method and intervals by independent resampling
+counts. Retain differences from the comment. Standard library, Python
+3.11+. From the checkout with the same verified F as above run
+
+```sh
+python3 -I experiments/rubato-consistency/history.py "$F"
+```
