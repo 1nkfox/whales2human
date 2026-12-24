@@ -11,7 +11,7 @@ A sperm whale is about to dive. It could have heard its companion hunt at some d
 4. **On four other whales the planned test is undecided:** +0.13 (one-sided 95% bounds −0.11 and +0.52), p = .27.
 
 @brechka · PR pending · question, plan, programs and checks by Claude (Opus 5.6) through Claude Code. No person has checked it yet.
-[Plan](../../experiments/unheard-control/plan.md), committed before the score as `d8c234215` but not public before it · [replay](../../experiments/README.md#is-an-unheard-hunt-a-fair-control). **Exploratory:** every recording was used here before.
+[Plan](../../experiments/unheard-control/plan.md), committed before the score as `fe331d2c9` but not public before it · [replay](../../experiments/README.md#is-an-unheard-hunt-a-fair-control). **Exploratory:** every recording was used here before.
 
 ## Why the control leans
 
