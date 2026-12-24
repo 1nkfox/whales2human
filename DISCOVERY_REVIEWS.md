@@ -2163,6 +2163,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2148](https://github.com/DenisSergeevitch/whales2human/pull/2148). No discovery changed. [T-2148](theories/failed/id-partialpair.md) Absent tracks still received 37 false names in 144 repeated trials.*
 
+*Reviewed 2026-12-24 in [#2540](https://github.com/DenisSergeevitch/whales2human/pull/2540). No discovery changed. [T-2540](theories/failed/id-audioabsent.md) The advantage fails the strict screen. A higher score does not establish a correct name.*
+
 *Reviewed 2026-12-22 in [#1519](https://github.com/DenisSergeevitch/whales2human/pull/1519). No discovery changed. [T-1519](theories/failed/id-joint.md) Joint recall missed the 20% target.*
 
 *Reviewed 2026-12-23 in [#2147](https://github.com/DenisSergeevitch/whales2human/pull/2147). No discovery changed. [T-2147](theories/failed/id-markmask.md) The single-mask gain did not generalize to two missing names or past-only testing.*

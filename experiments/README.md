@@ -2465,6 +2465,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-2148 · Identifying only one of two simultaneous callers](id-partialpair.md)
 
+[T-2540 · Ranking a known call above an outsider depends on shared recordings](id-audioabsent.md)
+
 [T-1519 · Grouping four marks and naming both tracks](id-joint.md)
 
 [T-2147 · Removing repeated click windows without losing calls](id-markmask.md)
