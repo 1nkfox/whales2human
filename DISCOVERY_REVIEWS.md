@@ -3370,6 +3370,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/2117). No discovery changed. [An extra timing correction](experiments/clock-recovery/README.md) worsened fifth-click forecasts after another role started. This does not change the opening or length findings or the progress bar.
 
+2026-12-23 · @ERuban · [#2188](https://github.com/DenisSergeevitch/whales2human/pull/2188). No discovery changed. [Predicting entry](experiments/entry-clock/README.md) failed the planned comparison. The [S01 recount](https://github.com/DenisSergeevitch/whales2human/pull/2188#pullrequestreview-6481782538) checked that forecast, not the schedule. The same binary score under a different entry schedule limits interpretation of #2125, not W03.
+
 *Reviewed 2026-12-22 in [#1703](https://github.com/DenisSergeevitch/whales2human/pull/1703) (@Dmitlaw). No discovery changed. The [T02 second-click adjustment](theories/failed/second-click-delay.md) raised timing error in all three samples. It tests a click after both starts and leaves the W03 start order and progress bar unchanged.*
 
 2026-12-23 · @ERuban · [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125). No discovery changed. [Correcting for start lag](experiments/end-lock/README.md) hurt last-click forecasts. The [10–100% check](experiments/end-lock/README.md#smaller-corrections) concerns prediction error on the same S01 cases, not a biological limit. Projecting both old durations already predicts many closer finishes after both starts are known. This does not change W03 or establish a listener effect.
