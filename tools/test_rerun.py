@@ -1,0 +1,75 @@
+"""Checks rerun.py on a small made-up repository. Run from anywhere: python3 tools/test_rerun.py [--unfenced]"""
+import csv
+import hashlib
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+TOOL = Path(__file__).resolve().with_name("rerun.py")
+GOOD, OTHER, FIXED = "1\n2\n3\n", "7\n8\n", "1\n2\n4\n"
+HASH = hashlib.sha256(GOOD.encode()).hexdigest()
+PROGRAMS = {
+    "mean.py": "import sys\nx=[float(l) for l in open(sys.argv[1])]\nprint('mean',sum(x)/len(x))\n",
+    # refuses a file with another hash, and a symbolic link
+    "pinned.py": "import sys\nfrom hashlib import sha256\nfrom pathlib import Path\nf=Path(sys.argv[1])\n"
+                 f"assert not f.is_symlink() and sha256(f.read_bytes()).hexdigest()=='{HASH}','sha256'\nprint(max(f.read_text().split()))\n",
+    "pinned2.py": "import sys,hashlib\nwith open(sys.argv[1],'rb') as f: h=hashlib.new('sha256');h.update(f.read())\n"
+                  f"assert h.digest()==bytes.fromhex('{HASH}')\nprint('p =',.04 if '4' in open(sys.argv[1]).read() else .06)\n",
+    "count.py": "import sys\nprint(len(open(sys.argv[1]).readlines()),'lines')\n",
+    "other.py": "import sys\nprint(open(sys.argv[1]).read())\n",
+    "chance.py": "import sys,random\nopen(sys.argv[1]).read()\nprint(random.random())\nprint('the same')\n",
+    "make.py": "import sys\nopen(sys.argv[2],'w').write(open(sys.argv[1]).read().replace('\\n',' '))\n",
+    "use.py": "import sys\nprint('from',open(sys.argv[1]).read())\n",
+    "stops.py": "import sys\nprint({'3':'three'}[open(sys.argv[1]).read().split()[-1]])\n",
+    "pool.py": "import sys\nfrom multiprocessing import Pool\ndef last(f): return open(f).read().split()[-1]\n"
+               "if __name__=='__main__':\n    with Pool(1) as p: print(p.map(last,[sys.argv[1]]))\n",
+    "broken.py": "import sys\nprint(open(sys.argv[1]).read())\nraise ValueError('always')\n",
+    "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
+}
+PAGE = """# Page
+```sh
+D=/path/to/inputs
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py")) + """
+python3 experiments/other.py "$D/b.txt"
+python3 experiments/make.py "$D/a.txt" /tmp/made.txt
+python3 experiments/use.py /tmp/made.txt
+```
+"""
+EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
+          "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same"}
+
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t).resolve()
+    repo, inputs, fixed, nothing = (t / n for n in ("repo", "inputs", "fixed", "nothing"))
+    for p in (repo / "experiments", inputs, fixed, nothing):
+        p.mkdir(parents=True)
+    for n, s in PROGRAMS.items():
+        (repo / "experiments" / n).write_text(s)
+    (repo / "page.md").write_text(PAGE)
+    (inputs / "a.txt").write_text(GOOD)
+    (inputs / "b.txt").write_text(OTHER)
+    (fixed / "a.txt").write_text(FIXED)
+    (nothing / "a.txt").write_text(GOOD)
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
+    for c in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
+        subprocess.run(git + c, cwd=repo, check=True)
+    run = lambda *a: subprocess.run([sys.executable, str(TOOL), *a], cwd=repo, capture_output=True, text=True)
+    r = run("run", str(t / "work"), str(inputs), f"fixed={fixed}", f"nothing={nothing}", "--jobs", "2", "--limit", "60", *sys.argv[1:])
+    assert r.returncode == 0, r.stdout + r.stderr
+    run("table", str(t / "work"), "fixed", str(t / "f.csv"))
+    run("table", str(t / "work"), "nothing", str(t / "n.csv"))
+    now = {Path(x["program"]).name: x for x in csv.DictReader(open(t / "f.csv"))}
+    wrong = {n: (now.get(n, {}).get("result"), e) for n, e in EXPECT.items() if now.get(n, {}).get("result") != e}
+    assert not wrong, wrong
+    assert now["pinned2.py"]["note"] == "p", now["pinned2.py"]
+    assert now["mean.py"]["opened"] == "a.txt" and now["use.py"]["opened"] == ""
+    null = {x["result"] for x in csv.DictReader(open(t / "n.csv"))}
+    assert null == {"same", "not read", "error"}, null
+    assert (inputs / "a.txt").read_text() == GOOD and (fixed / "a.txt").read_text() == FIXED
+    assert "+mean 2.3" in run("show", str(t / "work"), "fixed", "mean").stdout
+    bad = t / "bad"
+    bad.mkdir()
+    (bad / "typo.txt").write_text("")
+    assert "not in INPUTS" in run("run", str(t / "work2"), str(inputs), f"bad={bad}", *sys.argv[1:]).stderr
+print("ok")
