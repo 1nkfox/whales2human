@@ -1,7 +1,7 @@
 # Can the earlier references be placed on a common recording clock?
 
 Exploratory support audit for @alitsvin after #2539, audiolink
-10b8baa60, audioscreen ed615e7cd and audioassignment. The latter
+10b8baa60, audioscreen d85428cce and audioassignment. The latter
 already tested matched levels, #2025 tried index gaps, pcmshort
 99ebd0950 found shared audio, and audiopauses joined 2015 stereo
 events. No clip number, row number, local file timestamp, duration

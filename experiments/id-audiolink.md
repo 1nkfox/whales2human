@@ -40,6 +40,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Overlapping pulse windows](id-audiotagbias.md) can be removed in 378 quartets without changing a retained decision. Replacing a profile with an alternative from the same recording component can change 25 of 210 decisions in a separate sensitivity check. No quartet avoids all mixed-label components.
 
+[Reference timing audit](id-audiotimebias.md) finds no shared clock for any of the 279 earlier reference pairs, including the 87 within 3 dB. Recording-time proximity cannot be controlled on these trials.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466

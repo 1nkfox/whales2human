@@ -51,10 +51,10 @@ which animal emitted the sound.
 
 [Code](id_audiotimebias.py) verifies the inputs from the Dominica
 Sperm Whale Project, Sharma et al., Gero et al., Paradise et al. and
-Assayag et al. Local derived inputs include #2141 components, #2144
+Assayag et al. Local derived inputs include #2534 components, #2144
 anchors, pcmshort, audioscreen, audiolink and audioassignment.
-Only aggregate counts are saved.
+Only aggregate counts are saved. Use NumPy and openpyxl. In addition to [the main inputs](id-audiolink.md#scope-and-replay), put [PCM runs](https://github.com/alitsvin/whales2human/blob/99ebd0950dad7553d05e803e666a3c005c41f58c/experiments/id-pcmshort-all.csv) in `../inputs/`. Under that directory supply `S01/sperm-whale-dialogues.csv`, [S19A](../SOURCES.md#s19a-retagged-deployment) at `S19A/dswp-2014-2016-retagged-maor-2025.csv` and [S24G](../SOURCES.md#s24g-identity-cues) at `S24G/gero2016_identity_cues_ici.xlsx`.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_audiotimebias.py ../inputs ..
+python3 -IB experiments/id_audiotimebias.py ../inputs
 ```

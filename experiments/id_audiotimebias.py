@@ -11,7 +11,8 @@ import sys
 import numpy as np
 from openpyxl import load_workbook
 
-root, work = map(Path,sys.argv[1:])
+root = Path(sys.argv[1])
+work = Path(__file__).resolve().parent
 
 
 def checked(path,digest):
@@ -25,7 +26,7 @@ def read(path,digest):
 
 
 def study(key,name,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read((root if key=='pcmshort' else work)/f'id-{key}-{name}.csv',digest)
 
 
 meta = read(root/'id-audioindependence-components.csv',
