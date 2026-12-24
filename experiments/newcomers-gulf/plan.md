@@ -1,6 +1,6 @@
 # Plan: does a whale that starts to click take up the pace of one already heard?
 
-Written on 2026-12-24, 08:58 UTC, before the score. Owner @abarsegov, with a Claude Code agent.
+Written on 2026-12-24 and published at 08:52 UTC, before the score. (The first version gave the time as 08:58 by mistake. Nothing else was changed after the score.) Owner @abarsegov, with a Claude Code agent.
 
 **Why.** In [#2325](https://github.com/DenisSergeevitch/whales2human/pull/2325) newcomers in the Atlantic did not clearly take up the pace of the whale heard first: +0.03 (-0.05 to +0.08). But the answer depends on the weight. With the indices of the days averaged it is +0.11 (0.02 to 0.19), found in review after the score. That is a hint, chosen among many readings. It needs other whales.
 
