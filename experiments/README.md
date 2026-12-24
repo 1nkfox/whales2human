@@ -16438,6 +16438,30 @@ for part in neighbours cases trend planted rest; do "$P" -I experiments/companio
 Expect 137 cases, a slope of +0.274 with p1 = 0.0021 and the verdict SUPPORTED. The checks then undo it: on 90 cases the
 companion's latest hunt gives −0.009 and its next one, not yet begun, +0.471. Up to a minute each.
 
+## Is an unheard hunt a fair control?
+
+[Result](../theories/current/unheard-control.md) · [plan and definitions](unheard-control/plan.md). Python 3.11 or newer with NumPy 2.5.5 and SciPy (`P`). No manual steps, fixed seeds.
+Inputs: [hunts.csv](unheard-control/hunts.csv) is included, made from [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) (CC0) by the first line. `ten.csv` is made from `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and stays outside the checkout.
+
+```sh
+cd experiments/unheard-control
+"$P" hunts.py "$D/accessory.csv.zip" > hunts.csv
+"$P" model.py "$D/S429C/clall.txt" "$D/ten.csv"
+"$P" control.py "$D/ten.csv"      # control.txt
+"$P" plan.py hunts.csv 40         # plan.txt
+"$P" traps.py hunts.csv 48        # traps.txt
+"$P" score.py main hunts.csv      # main.txt, the planned test
+"$P" score.py checks hunts.csv    # checks.txt
+"$P" score.py april hunts.csv     # april.txt
+"$P" score.py ten "$D/ten.csv"    # ten.txt
+"$P" recount.py hunts.csv; "$P" recount.py "$D/ten.csv"   # recount.txt
+"$P" profile.py hunts.csv; "$P" after.py hunts.csv 120    # profile.txt, after.txt
+"$P" after_ten.py "$D/ten.csv" 300; "$P" after_date.py "$D/ten.csv" 100
+```
+
+Expect 228 hunts, 224 with a cue, pull +0.133, p 0.2650 for the planned test, +0.348 with the wider search and +0.335 from the second program. On the ten dates −0.074.
+Each takes seconds to a few minutes on eight cores.
+
 ## A shared hunting depth
 
 [T-1401](../theories/current/shared-layer.md) · [plan and definitions](shared-layer/plan.md) · expected output:

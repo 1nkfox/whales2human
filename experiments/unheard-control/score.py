@@ -7,6 +7,7 @@
 import sys
 
 import numpy as np
+from scipy.stats import norm
 
 import model as m
 
@@ -24,16 +25,17 @@ def bound(g, y, free, side):
 
 
 def report(todo, worlds):
-    """todo: [(name, group, depths)]. Chance: worlds with the drifts and noise fitted to these depths and no listening."""
+    """todo: [(name, group, depths)]. Chance: worlds with the drifts and noise fitted to these depths and no listening.
+    With worlds = 0 the normal law instead: checks without a vote. plan.txt has the false alarms at its 5% line."""
     real, jobs = [], []
     for k, (name, g, y) in enumerate(todo):
         m.G[name] = g
         real.append(g.test(y))
         jobs += [(name, tuple(real[-1][3].x[:5]), 0, (3, k, s)) for s in range(worlds)]
-    r = m.run(jobs).reshape(len(todo), worlds, 2)
+    r = m.run(jobs).reshape(len(todo), worlds, 2) if worlds else np.empty((len(todo), 0, 2))
     for (name, g, y), (est, root, free, none), x in zip(todo, real, r):
         q = np.exp(none.x[:5])
-        p = (1 + (x[:, 1] >= root).sum()) / (1 + worlds)
+        p = (1 + (x[:, 1] >= root).sum()) / (1 + worlds) if worlds else norm.sf(root)
         print(f"{name:34s} hunts {len(y):3d}, with a cue {g.cases:3d} | pull {est:+.3f}, one-sided 95% bounds {bound(g, y, free, -1):+.2f} and "
               f"{bound(g, y, free, 1):+.2f} | p {p:.4f} | no listening: shared drift {q[0]:.3g} over {q[1]:.1f} h, own {q[2]:.3g} over "
               f"{q[3]:.1f} h, noise {q[4]:.3g}", flush=True)
@@ -54,11 +56,12 @@ if __name__ == "__main__":
         for name, win in (("first half", (m.START, mid)), ("second half", (mid, m.END))):
             h = m.gulf(path, m.MARCH, win)
             todo.append((name, h, h.y))
-        report(todo, 199)
+        part = int(sys.argv[3]) if len(sys.argv) > 3 else None  # halves of the list, to run side by side
+        report(todo if part is None else todo[part::2], 0)
     elif part == "april":
         # From the last tagging of 2 April to the end of the third longest record, 10 April 04:50 UTC.
         g = m.gulf(path, m.APRIL, (1175558400, 1176180625))
-        report([("April 2007, mostly far apart", g, g.y)], 99)
+        report([("April 2007, mostly far apart", g, g.y)], 0)
     elif part == "ten":
         g = m.ten(path)
         todo = [("ten dates of T-1369", g, g.y)]

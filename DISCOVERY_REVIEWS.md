@@ -4242,3 +4242,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2524](https://github.com/DenisSergeevitch/whales2human/pull/2524) · No discovery changed and the progress bar is unchanged. [Second voice](theories/current/second-voice.md): the planned test of false second whales in overlapping codas is undecided. Direction, chosen after the score, speaks for two whales in two recordings of 2 March 2015. Reused recordings, nothing confirmed or withdrawn.
 
+2026-12-24 · @brechka · PR pending · No discovery changed and the progress bar is unchanged. [Is an unheard hunt a fair control?](theories/current/unheard-control.md): the control that retired [T-1369](theories/failed/companion-depth.md) also turns away many made-up whales that listen, so its argument is corrected and its verdict kept. The planned test on four other whales is undecided (p = .27).
