@@ -18063,7 +18063,7 @@ Use `acc` instead of `mag` to blame the accelerometer. Expect .4548, *p* .0158, 
 
 ## Posture that drifts
 
-[Eleven tags whose posture drifts](../discoveries/drifting-posture.md) needs Python 3.12, NumPy and SciPy. `D/S06` holds the 27 `prh` files of [S06](../SOURCES.md#s06-depth-and-posture) v2 ([checksums](nose-axis/inputs.sha256)), for example from the [archive](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2). `CODAS.csv` is the [S19A](../SOURCES.md#s19a-retagged-deployment) table. Each takes less than a minute.
+[Ten tags whose posture drifts](../discoveries/drifting-posture.md) needs Python 3.12, NumPy and SciPy. `D/S06` holds the 27 `prh` files of [S06](../SOURCES.md#s06-depth-and-posture) v2 ([checksums](nose-axis/inputs.sha256)), for example from the [archive](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2). `CODAS.csv` is the [S19A](../SOURCES.md#s19a-retagged-deployment) table. Each takes less than a minute.
 
 ```sh
 N=experiments/nose-axis
