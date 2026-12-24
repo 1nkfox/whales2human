@@ -50,13 +50,13 @@ screening, clock, query partitions and target annotations. They
 cannot resolve the recording source or validate biological identity.
 An independent date with known roster omissions remains necessary.
 
-Use local markambiguity b5058e110 and sibling audioguardrejectpair
-59951a5af, audioguardpartition 7a9c1593b, audioguardassign 07212d9a2,
-audioguarddual 04f8089ad, audioguardduplicate 60f9e245a and
-audiopeakcut 6153cc080. Credit to the Dominica Sperm Whale Project
+Use local [markambiguity b5058e110](https://github.com/alitsvin/whales2human/blob/b5058e110ffde82155a208275bdce4dc98db8bb9/experiments/id-markambiguity-sets.csv) (save in `../inputs/`) and the included tables from audioguardrejectpair
+c4e481c8b, audioguardpartition b80deac60, audioguardassign 92351bd77,
+audioguarddual fc5950989, audioguardduplicate f278ebda7 and
+audiopeakcut e169736df. Credit to the Dominica Sperm Whale Project
 via Paradise et al. [S07](../SOURCES.md#s07-wham-clips) and Sharma
 et al. [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardpairties.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardpairties.py ../inputs
 ```

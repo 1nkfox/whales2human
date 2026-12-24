@@ -1,6 +1,6 @@
 # Does ambiguity of historical marks change pair rejection?
 
-Exploratory @alitsvin check after audioguardrejectpair 59951a5af
+Exploratory @alitsvin check after audioguardrejectpair c4e481c8b
 issued six correct rosters under the range rule on full history
 and seven on unmixed. Audioguardties varied marked triples at
 fixed thresholds. Markambiguity b5058e110 enumerated optimal sets.
