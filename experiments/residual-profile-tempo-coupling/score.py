@@ -56,17 +56,19 @@ def norm_date(raw: str, fmt: str) -> str | None:
                 return f"{y:04d}-{m:02d}-{d:02d}"
         return None
     if fmt == "dmy":
-        if "-" in s:
-            return norm_date(s, "ymd")
-        parts = s.split("/")
+        sep = "-" if "-" in s else "/"
+        parts = s.split(sep)
         if len(parts) == 3 and all(p.isdigit() for p in parts):
-            a, b, y = int(parts[0]), int(parts[1]), int(parts[2])
-            if y < 100:
-                y += 2000 if y < 70 else 1900
-            if b > 12 and a <= 12:
-                m, d = a, b
+            if len(parts[0]) == 4:
+                y, m, d = int(parts[0]), int(parts[1]), int(parts[2])
             else:
-                d, m = a, b
+                a, b, y = int(parts[0]), int(parts[1]), int(parts[2])
+                if y < 100:
+                    y += 2000 if y < 70 else 1900
+                if b > 12 and a <= 12:
+                    m, d = a, b
+                else:
+                    d, m = a, b
             if 1900 <= y <= 2100 and 1 <= m <= 12 and 1 <= d <= 31:
                 return f"{y:04d}-{m:02d}-{d:02d}"
         return None
@@ -147,7 +149,8 @@ def load_catalogues(data_dir: Path) -> dict[str, list[dict]]:
             icis = parse_ici_list(row, nc - 1, "ICI")
             if icis is None:
                 continue
-            out["S782M"].append({"date": dt, "group": dt, "ctype": ct, "icis": icis})
+            contam = (row.get("codacontam", "") or "").strip().lower()
+            out["S782M"].append({"date": dt, "group": dt, "ctype": ct, "icis": icis, "clean": contam == "clean"})
 
     # S01: DominicaCodas.csv (also build codaNUM2018 -> date map for S19A)
     coda_num_to_date: dict[str, str] = {}
@@ -607,9 +610,24 @@ def main() -> int:
         cats["S01"], ctypes["S01"], "uneven", metric="sd_ddof1", min_ici_guard=0.050, exclude_ctypes={"1+1+3"}
     )
 
+    # Post hoc sensitivity: S782M restricted to codacontam == 'clean' (matching T-2459)
+    s782m_clean = [r for r in cats["S782M"] if r.get("clean")]
+    s782m_clean_ctypes = classify_ctypes(s782m_clean)
+    results["s782m_clean_uneven"] = evaluate_cohort(s782m_clean, s782m_clean_ctypes, "uneven", metric="sd_ddof1")
+    results["s782m_clean_uneven_minici"] = evaluate_cohort(
+        s782m_clean, s782m_clean_ctypes, "uneven", metric="sd_ddof1", min_ici_guard=0.050
+    )
+
     verdict, pass_map = decide_verdict(results["uneven_primary"], results["uneven_guard_minici"])
     results["verdict"] = verdict
     results["ocean_full_pass"] = pass_map
+
+    # Post hoc verdict with S782M codacontam == 'clean'
+    posthoc_prim = dict(results["uneven_primary"], S782M=results["s782m_clean_uneven"])
+    posthoc_guard = dict(results["uneven_guard_minici"], S782M=results["s782m_clean_uneven_minici"])
+    verdict_clean, pass_map_clean = decide_verdict(posthoc_prim, posthoc_guard)
+    results["verdict_posthoc_s782m_clean"] = verdict_clean
+    results["ocean_full_pass_posthoc_clean"] = pass_map_clean
 
     print("=== PRIMARY: UNEVEN CODAS (SD ddof=1) ===")
     for k in ("S02", "S782M", "S01", "S19A"):
@@ -633,7 +651,12 @@ def main() -> int:
     for k in ("S02", "S782M", "S01", "S19A"):
         print(fmt_row(f"{k} uneven IQR", results["uneven_iqr"][k]))
 
-    print(f"\nVERDICT: {verdict} (full_pass={pass_map})")
+    print("\n=== POST HOC: S782M codacontam == 'clean' (matching T-2459) ===")
+    print(fmt_row("S782M clean uneven", results["s782m_clean_uneven"]))
+    print(fmt_row("S782M clean uneven >50ms", results["s782m_clean_uneven_minici"]))
+
+    print(f"\nVERDICT (frozen, all S782M rows): {verdict} (full_pass={pass_map})")
+    print(f"VERDICT (post hoc S782M clean):   {verdict_clean} (full_pass={pass_map_clean})")
 
     if args.json_out:
         Path(args.json_out).write_text(json.dumps(results, indent=2), encoding="utf-8")

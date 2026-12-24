@@ -19,7 +19,7 @@ python3 -I experiments/residual-profile-tempo-coupling/score.py --data-dir "$D" 
 python3 -I experiments/residual-profile-tempo-coupling/check.py --data-dir "$D" --score-json "$D/t2673.json"
 ```
 
-Expect `VERDICT: PARTIAL_OR_MIXED`, `S02` uneven `obs=-0.3213` (`p_perm=0.0010`, `p_date=0.0001`), `S782M` uneven `obs=-0.1496` (`>50 ms`: `-0.3619`, `p_date=0.0002`), `S01` uneven `obs=+0.1206` (`excl. 1+1+3`: `-0.4360`, `p_date=0.0003`), and `check.py PASSED` (`26` cohorts, max abs diff `1.110e-16 < 1e-9`).
+Expect `VERDICT (frozen, all S782M rows): PARTIAL_OR_MIXED` and `VERDICT (post hoc S782M clean): COUPLED_CROSS_OCEAN`, `S02` uneven `obs=-0.3213` (`p_perm=0.0010`, `p_date=0.0001`), `S782M` uneven `obs=-0.1496` (post hoc clean `-0.1946`, `p_date=0.0029`; `>50 ms`: `-0.3746`), `S01` uneven `obs=+0.1630` (`55` dates; `excl. 1+1+3`: `-0.4450`, `p_date=0.0003`), `S19A` uneven `obs=+0.1815` (`10` dates), and `check.py PASSED` (`28` cohorts, max abs diff `1.110e-16 < 1e-9`).
 
 ## T-34 · One duration per call
 

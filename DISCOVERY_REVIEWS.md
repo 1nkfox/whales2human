@@ -4287,3 +4287,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544) · No discovery changed and the progress bar is unchanged. [A companion's last move](theories/failed/companion-gain.md): that a companion has just come up adds nothing to a sperm whale's own clock, that it has just gone down is undecided (+2.4% of the squared error, −1.9 to +8.3, trained as planned; +4.3% before review). Mostly two groups of one gulf, partly counted before in T-1565, and no sound is used.
 
+
+2026-12-24 · [#2673](https://github.com/DenisSergeevitch/whales2human/pull/2673) · No discovery changed and the progress bar is unchanged. [Residual-profile tempo-rhythm coupling](theories/failed/residual-profile-tempo-coupling.md): exploratory reuse of [T-2459](theories/failed/tempo-rhythm-invariance.md) against a residual-profile permutation null; frozen verdict `PARTIAL_OR_MIXED` (`1/3` oceans, sensitive to post hoc `S782M` `codacontam == clean` filter), Stage 2 coda structure only (no listener claim).

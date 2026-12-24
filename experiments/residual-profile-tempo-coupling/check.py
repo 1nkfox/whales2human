@@ -59,14 +59,16 @@ def parse_date(s: str, mode: str) -> str | None:
                 return f"{y:04d}-{m:02d}-{d:02d}"
         return None
     if mode == "dmy":
-        if "-" in s:
-            return parse_date(s, "ymd")
-        p = s.split("/")
+        sep = "-" if "-" in s else "/"
+        p = s.split(sep)
         if len(p) == 3 and all(x.isdigit() for x in p):
-            a, b, y = map(int, p)
-            if y < 100:
-                y += 2000 if y < 70 else 1900
-            m, d = (a, b) if (b > 12 and a <= 12) else (b, a)
+            if len(p[0]) == 4:
+                y, m, d = map(int, p)
+            else:
+                a, b, y = map(int, p)
+                if y < 100:
+                    y += 2000 if y < 70 else 1900
+                m, d = (a, b) if (b > 12 and a <= 12) else (b, a)
             if 1900 <= y <= 2100 and 1 <= m <= 12 and 1 <= d <= 31:
                 return f"{y:04d}-{m:02d}-{d:02d}"
         return None
@@ -140,6 +142,7 @@ def load_all(data_dir: Path) -> dict[str, list[tuple[str, str, str, list[float]]
         check_sha(data_dir / fn, sha)
 
     cats: dict[str, list[tuple[str, str, str, list[float]]]] = {k: [] for k in DIGESTS}
+    s782m_clean: list[tuple[str, str, str, list[float]]] = []
 
     with (data_dir / "pacific_coda_data.csv").open("r", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
@@ -197,6 +200,8 @@ def load_all(data_dir: Path) -> dict[str, list[tuple[str, str, str, list[float]]
                 icis.append(v)
             if ok:
                 cats["S782M"].append((dt, dt, ct, icis))
+                if (r.get("codacontam", "") or "").strip().lower() == "clean":
+                    s782m_clean.append((dt, dt, ct, icis))
 
     cnum_date: dict[str, str] = {}
     with (data_dir / "DominicaCodas.csv").open("r", encoding="utf-8-sig", newline="") as f:
@@ -276,7 +281,7 @@ def load_all(data_dir: Path) -> dict[str, list[tuple[str, str, str, list[float]]
         if not dup:
             kept[(dt, m)].append((tag, icis))
             cats["S19A"].append((dt, tag, ct, icis))
-    return cats
+    return cats, s782m_clean
 
 
 def eval_py(
@@ -328,7 +333,7 @@ def main() -> int:
     args = ap.parse_args()
 
     ref = json.loads(Path(args.score_json).read_text(encoding="utf-8"))
-    cats = load_all(Path(args.data_dir))
+    cats, s782m_clean = load_all(Path(args.data_dir))
     classes = {}
     for k, recs in cats.items():
         by_ct: dict[str, list[float]] = defaultdict(list)
@@ -336,6 +341,10 @@ def main() -> int:
             logs = [math.log(v) for v in icis]
             by_ct[ct].append(spread_py(logs, "sd_ddof1"))
         classes[k] = {ct: ("even" if statistics.median(v) < 0.25 else "uneven") for ct, v in by_ct.items()}
+    by_ct_cl: dict[str, list[float]] = defaultdict(list)
+    for _, _, ct, icis in s782m_clean:
+        by_ct_cl[ct].append(spread_py([math.log(v) for v in icis], "sd_ddof1"))
+    cls_clean = {ct: ("even" if statistics.median(v) < 0.25 else "uneven") for ct, v in by_ct_cl.items()}
 
     checks = []
     for k in ("S02", "S782M", "S01", "S19A"):
@@ -347,6 +356,8 @@ def main() -> int:
         checks.append(("uneven_iqr", k, eval_py(cats[k], classes[k], "uneven", "iqr"), ref["uneven_iqr"][k]))
     checks.append(("s01_uneven_excl_113", "S01", eval_py(cats["S01"], classes["S01"], "uneven", "sd_ddof1", None, {"1+1+3"}), ref["s01_uneven_excl_113"]))
     checks.append(("s01_uneven_excl_113_minici", "S01", eval_py(cats["S01"], classes["S01"], "uneven", "sd_ddof1", 0.050, {"1+1+3"}), ref["s01_uneven_excl_113_minici"]))
+    checks.append(("s782m_clean_uneven", "S782M", eval_py(s782m_clean, cls_clean, "uneven", "sd_ddof1"), ref["s782m_clean_uneven"]))
+    checks.append(("s782m_clean_uneven_minici", "S782M", eval_py(s782m_clean, cls_clean, "uneven", "sd_ddof1", 0.050), ref["s782m_clean_uneven_minici"]))
 
     max_diff = 0.0
     for grp, k, got, exp in checks:
