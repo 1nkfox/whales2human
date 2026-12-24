@@ -2682,6 +2682,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2138 · Withholding two similar names from the verifier](id-missingfamily.md)
 
+[T-2542 · A prior rhythm template recovers no complete five-click sets in 43 clips](id-audiorhythmsearch.md)
+
 [T-1535 · Absent names on a different recorder](id-outsiders.md)
 
 [T-2131 · Visual rosters within a known social unit](id-daycontext.md)
