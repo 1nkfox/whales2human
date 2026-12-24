@@ -126,7 +126,7 @@ New here are the comparison inside one day, phase and delay, the split into near
 
 ## What would settle it
 
-**Who whistled**, and the start, whistle and press times of every trial. The authors located the caller of each whistle and timed the whistles, but the released table has neither. Without a caller and a listener the question of this project cannot even be asked here. The question is then what a whistle at a given moment does to the partner's next seconds, compared with moments just as far into other trials. A list of whistles for each of the 200 later trials would give an independent check. Best of all would be a trial in which the partner cannot hear the whistle.
+**Who whistled**, and the start, whistle and press times of every trial. The authors located the caller of each whistle and timed the whistles, but the released table has neither. Without a caller and a listener the question of this project cannot even be asked here. With them the question is what a whistle at a given moment does to the partner's next seconds, compared with moments just as far into other trials. A list of whistles for each of the 200 later trials would give an independent check. Best of all would be a trial in which the partner cannot hear the whistle.
 
 ## Corrected after review, 24 December 2026
 
