@@ -48,3 +48,14 @@ We also planned to ask whether A's presence forecasts the arrival of F and U, th
 ## What to use, and the next test
 
 Do not cite 68% against 30% as the value of knowing the other families. The fair baseline is near 50%. The question closes if the authors share which 72 pairs were in the test: score the two simple rules on exactly those. If they get about 65%, the test set was easy. If they stay near 50%, the network found something that we did not.
+
+## Already asked · please do not write again
+
+**On 23 December 2026 @solucas1 wrote to the corresponding author, Yaly Mevorach. No reply yet (24 December).** The email asks for:
+
+- the 72 test cases of Model 3, as a list of target dates or the script that made the split;
+- whether k was the actual number of units on the target day or an independent estimate;
+- whether "unknown" means only the `UNK` column or also the units seen on fewer than 1% of days;
+- which sequences the two baselines were scored on.
+
+One request is enough. If you need something else about this forecast, say so in [#2467](https://github.com/DenisSergeevitch/whales2human/pull/2467) first. Any answer will be reported here, with the author's permission.

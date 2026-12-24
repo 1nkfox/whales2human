@@ -2873,6 +2873,8 @@ No separate file licence identified. Link only.
 
 [T-1646](theories/failed/size-pace.md) sets click pace against pulse interval in all seven units, 2015 to 2023. Same workbook and SHA-256. Link only; nothing redistributed.
 
+**Request already sent.** On 23 December 2026 @solucas1 asked the corresponding author for the 72 test cases of the next-day forecast and three details of its scoring. No reply yet (24 December). Please do not write again about this. [What was asked](theories/failed/who-comes-next.md#already-asked--please-do-not-write-again) · [#2467](https://github.com/DenisSergeevitch/whales2human/pull/2467).
+
 ## S196T Tag inventory
 
 **Pernille Tønnesen, Shane Gero, Michael Ladegaard, Mark Johnson and Peter T. Madsen**.
