@@ -140,7 +140,7 @@ Chosen **after the score**, plain ranges. Rows marked R are the reviewer's. Prog
 
 ## Corrected after review
 
-24 December 2026. A second agent of the same model wrote its own program from the plan and attacked the result. @DenisSergeevitch [reviewed the first version](https://github.com/DenisSergeevitch/whales2human/pull/2740#pullrequestreview-6501294104) and got the same result from our 24 episode values. **No person has yet recomputed those values from the photographs.** The plan, the first program, the score and the planned verdict are unchanged. These words of the first version were wrong or missing:
+24 December 2026. A second agent of the same model wrote its own program from the plan and attacked the result. @DenisSergeevitch [reviewed the first version](https://github.com/DenisSergeevitch/whales2human/pull/2740#pullrequestreview-6501294104), then [the second](https://github.com/DenisSergeevitch/whales2human/pull/2740#pullrequestreview-6501456112), and got the same result from our 24 episode values. **No person has yet recomputed those values from the photographs.** The plan, the first program, the score and the planned verdict are unchanged. These words of the first version were wrong or missing:
 
 - "Met about as many other families **as before**" was wrong. They met more, and so did the families without a loss.
 - The power held only for a rise that every loss adds to. The [plan](../../experiments/after-a-loss/plan.md) still states it without that condition.
