@@ -2111,6 +2111,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
+[T-2253 · Weakest peak screening retained more inexact worksheet groups](id-controlgate.md)
+
 [T-2213 · Candidate margins improved ranking but fell short of the shared fit](id-cohortnorm.md)
 
 [T-2205 · Tapering raised false assignments for absent names](id-taper.md)
