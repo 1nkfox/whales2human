@@ -2589,6 +2589,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1543 · Repeatable short lags on a glider](id-cabrera.md)
 
+[T-2483 · Short Cabrera click selections on two clocks](cabrera-click-selection-duration/README.md)
+
 [T-2129 · Photographic rosters and acoustic assignments](id-independentset.md)
 
 [T-1423 · Counting calls and matching types](id-presence.md)
@@ -17879,6 +17881,8 @@ python3 late.py plant events.csv onsets.csv
 
 Expect [late-score.txt](dive-starts/late-score.txt) in seconds and [late-limits.txt](dive-starts/late-limits.txt) in about an hour. The [delays](dive-starts/onsets.csv) come from `late.py measure`, which needs the click files of `scan.py`.
 
+The [pair-order audit](../theories/failed/dive-follow-order.md#replay) uses the same two tables to trace which original pairs stayed within the window. It runs with the Python standard library.
+
 **From the audio.** [recordings.csv](dive-starts/recordings.csv) lists all 12,478 recordings searched, also those without a whale, with length, size and SHA-256: 25,894 files, 282 GB, 1,752 hours. 6,386 of them (836 hours) are the planned test, 443 with a dive start or end.
 
 ```sh
@@ -22705,6 +22709,7 @@ are printed separately.
 
 [T01 plan](donor-timing/plan.md) · [Report](../theories/current/donor-timing.md) ·
 [Replay](donor-timing/score.py) · [#1736](https://github.com/DenisSergeevitch/whales2human/pull/1736).
+[Active sonar audit and replay](donor-timing-sonar/README.md) · [#2491](https://github.com/DenisSergeevitch/whales2human/pull/2491).
 
 Keep the pinned [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) inputs outside Git.
@@ -24918,6 +24923,8 @@ Date-average Brier losses for pooled, pair and run predictions are
 .168175, .168601 and .164838. The fraction-based check also scores
 149 repeated pairs separately. The shuffle gives a .122 upper tail
 for improvement including the observed assignment.
+
+[T-2489](galapagos-edge-labels/README.md) uses the same catalogue to compare the mixed-label sensitivity of endpoint and interior code deletions.
 
 ## Opening shapes across areas and clans
 
@@ -37642,6 +37649,8 @@ donor pools.
 
 [Opening rhythm and masked donor dates](clan-openings/README.md) follows T-1125 on the same S02 archive. The replay compares count plus relative opening rhythm against count alone and reports coverage separately after masking whole dates.
 
+[Same-length panel substitutions](clan-opening-swap/README.md) checks exact area and pooled sensitivity on the same 77 cases, with reproducible bounds and an independent date-combination check.
+
 ```sh
 python3 -IB experiments/coda_1125.py "$PACIFIC" > "$D/primary.log"
 python3 -IB experiments/coda_1125_check.py "$PACIFIC" > "$D/check.log"
@@ -47090,6 +47099,10 @@ python3 -s $E/size_pace.py "$D/IPI_dataset.xlsx"              # counts and power
 
 Expect 439 trains, slope −0.012, p .5938 (slower) and .0156 (below +0.10), row 4. The first three commands take seconds, the last a few minutes.
 
+## Deep-phase compensation
+
+[T-2488 result and replay](../theories/failed/deep-phase-compensation.md#coverage-and-replay) · [frozen plan](deep-phase-compensation/plan.md). Use the pinned S1514G pressure and GPS files to reconstruct 47 qualifying opportunities from four dyads. Expect a deep-span slope of +0.129118 min/min.
+
 ## Dive in turns
 
 [Result](../theories/failed/dive-in-turns.md) · [Plan](dive-in-turns/plan.md) · [Expected output](dive-in-turns/output.txt).
@@ -49721,6 +49734,7 @@ predicts exit. For example, to list all primary misses:
 python3 -I -c 'import json,sys; print(*(k for k,v in json.load(open(sys.argv[1]))["events"].items() if (v[-1][1]>=35)!=v[4]))' "$DATA/forecast.json"
 ```
 
+T-2492 · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) · [Plan](generator-rhythm/plan.md) · [Program](generator-rhythm/check.py) · [Later checks](generator-rhythm/context.py) · [Output](generator-rhythm/output.txt) · Tables: [every cell](generator-rhythm/cells.csv), [gaps of unit 1](generator-rhythm/gaps_unit1.csv), [notebook beside ours](generator-rhythm/notebook.csv) · [Commands](../theories/failed/generator-rhythm.md#repeat-it)
 ## Multi-window tempo agreement (`0–5 s`, `5–10 s`, `10–15 s`, `> 15 s`, `T-2068` · [#2068](https://github.com/DenisSergeevitch/whales2human/pull/2068))
 
 Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag windows side by side under keep-one-copy cross-tag deduplication on [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment), with explicit within-`(episode, caller)` permutation null means and matched `0–5 s` vs `5–15 s` contrasts.
