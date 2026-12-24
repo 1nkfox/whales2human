@@ -51,13 +51,12 @@ blind windows. There is no physical caller attribution here.
 ## Replay
 
 [Code](id_audioguardpartition.py) reproduces audioguardassign
-07212d9a2 with two searches for optimal partitions and verifies
-single-pulse lags independently by direct dot products. Use sibling
-inputs audioguarddual 04f8089ad, audioguardduplicate 60f9e245a
-and audiopeakcut 6153cc080. Credit to the Dominica Sperm Whale
+92351bd77 with two searches for optimal partitions and verifies
+single-pulse lags independently by direct dot products. Use the included tables from audioguarddual fc5950989, audioguardduplicate f278ebda7
+and audiopeakcut e169736df. Credit to the Dominica Sperm Whale
 Project via Paradise et al. [S07](../SOURCES.md#s07-wham-clips)
 and Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardpartition.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardpartition.py ../inputs
 ```
