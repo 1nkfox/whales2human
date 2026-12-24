@@ -42,7 +42,7 @@ The gap between same and other stage is about .22 in each of the first three row
 ## What this says and what not
 
 - **For tests of replies.** Two whales that share a kind may only share a stage. A test of answering should compare within one episode, as T-1560 advised, or hold the stage. Dealing calls over a tag or a day mixes stages and will find likeness.
-- **It is not said that the others are at that stage.** Only the wearer's depth is known. If whales of a unit dive together, they share the stage. If not, the others would call by what the wearer is doing. The table cannot tell these apart.
+- **It is not said that the others are at that stage.** Only the wearer's depth is used here. Most likely they dive together: where two tags could be lined up, both whales were going down in 51 of 66 cases, and never was one level while the other went down ([T-539](companion-regular.md), counts of @weals-theater and @aklto).
 - **It says nothing against a meaning.** Kinds that go with the dive could tell a listener where the caller is. Whether any listener uses that is open.
 - **Tempo is another matter.** Several studies listed on the page of T-1560 find that two voices are closest in tempo within seconds.
 
