@@ -44,6 +44,16 @@ Types come from the [S01](../../SOURCES.md#s01-dominica-dialogues) table and rec
 
 **Holds by the rule.** The middle K is +.42, so most kinds keep apart to some degree. Without any one type the link is +.35 to +.61. But the long types 6i to 10i are alike in pace and also alike in kind, and they mix freely. Without those pairs the link is half as large and may be chance. So pace and likeness of kind are not parted here.
 
+## Diving is the first suspect
+
+**Added on 24 December, after the pull request was opened. The first version did not mention this work, and proposed as a next test what it had already answered.** Off Dominica the quick and the slow kinds go with the dive:
+
+- [T-1947](way-down.md): 98% of the 196 calls 5R1 of tagged whales came on the steep way down, and none near the surface. The slow 1+1+3 is made mostly near the surface.
+- [W02](../../discoveries/dive.md): a call with a quick opening mostly comes from a whale that will stay down long.
+- [F04](../failed/dive-state.md): kinds of call go with the stage of the dive.
+
+So a recording made while whales leave for the deep would be quick, and one made at the surface slow. That would give our Caribbean result without anything else, and it may be behind the two forms off Greece, where no depth is known.
+
 ## Is it only that other whales were recorded?
 
 Partly this can be asked where callers are numbered. In the dialogue table of S01, 8 days have at least two files and two callers in one of them, 87 callers with five calls or more. **Two callers of one file choose kinds of more similar pace than two callers of different files of that day** (p .006, on 6 of 8 days). So the callers of one file are alike in pace. This was unplanned, and it does not settle the question: they may be answering each other, or be one family while another family fills the next file. A call given to the wrong caller would make them look alike too.
@@ -56,12 +66,12 @@ Partly this can be asked where callers are numbered. In the dialogue table of S0
 
 ## Limits
 
-- Nobody wrote down what the whales were doing, or why a new file began. Resting, diving, distance or company could all set the pace.
+- These tables do not say what the whales were doing, or why a new file began. Besides diving, resting, distance or company could set the pace.
 - Off Greece all files of a day have the same coordinates in the table and no caller.
 - The recordings have been used by many pages. New ones are needed for a firm answer.
 - Types are sorted by their gaps. A type that is hard to tell from another would mix with it. Pairs with different numbers of clicks cannot be mistaken for each other in this way, and in the second test the number of clicks held fixed changes nothing.
 - Nothing here shows that a whale hears or uses the pace.
 
-**Next test.** On tags with depth: are the quick kinds commoner at one stage, such as the start of a dive, and the slow ones at another? **Prediction:** the mean pace of the kinds used differs between calls made within five minutes before a dive and calls made later at the surface, in the same direction in at least three quarters of tagged whales. It fails if the direction is split evenly.
+**Next test.** Off Greece, on recordings with notes on diving: does the close form come from whales that are leaving for a dive, as 5R1 does off Dominica? **Prediction:** the share of the close form among calls in the last five minutes before the whales leave is higher than among calls earlier at the surface, on at least three quarters of the days. It fails if the days are split evenly.
 
 A second program without shared code gives the same K, link and numbers of pairs in both tests ([first](../../experiments/two-forms-apart/results/check.txt), [second](../../experiments/two-forms-apart/results/caribbean-check.txt)). The same agent wrote both.
