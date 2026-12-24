@@ -49847,6 +49847,17 @@ The first program should report 1,196 earlier, 307 later and 177 May nominations
 ## PhaseHunter-Coda exploratory benchmark
 [Plan](phasehunter-coda-plan.md) · [standalone zero-pickle eval](phasehunter_eval.py) · [verdict verifier](phasehunter_verdict.py) · [3-seed v3 summary](phasehunter_coda_results.json) · [3-seed v4 multi-archive summary](phasehunter_coda_v4_results.json) · [SHA-256 split manifest](phasehunter-coda/split_manifest_sha256.json) · [v3 per-window disjoint predictions](phasehunter-coda/seed137_per_window_disjoint_sw143a.json) · [v4 per-window predictions (`sw143a` / `sw140a`)](phasehunter-coda/v4_seed137_per_window_disjoint_sw143a.json) · [method and limits](../theories/current/phasehunter-coda-benchmark.md).
 
+Published external artifacts (Apache-2.0, linked — not bundled in Git): [crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda) (`model_seed137.safetensors` SHA-256 `3613f3089eecbc678723a201add4bb26af315ddc4d266d4af8c486e3ecdd6208`; `phasehunter_coda_v3.onnx` `9b751540172896ffc1b15b4e9173e63deb805a975dd043937311aa0f80e41d34`; multi-archive `v4` trained on `S04`+`S07`+`MBARI` and scored at coda threshold `0.20` vs `0.50` for `v3`, see `phasehunter_coda_v4_results.json`).
+
+```sh
+python3 -I experiments/phasehunter_eval.py --self-test
+python3 -I experiments/phasehunter_eval.py
+python3 -I experiments/phasehunter_verdict.py --self-test
+python3 -I experiments/phasehunter_verdict.py
+```
+
+Expect `phasehunter_eval.py --self-test` to pass (re-scoring all `172` encounter/date-disjoint `sw143a` windows from `23 May 2018` with bit-exact agreement against `phasehunter_coda_results.json`) and all four exploratory threshold gates in `phasehunter_verdict.py` to pass (`all_gates_passed: true`, `strict_wins: 3`, `all_seeds_ahead_count: 3`): encounter/date-disjoint `S04` (`sw143a`) Coda-Start F1 `0.7823` (`0.771–0.788` vs `Bermant-CNN` `0.4205` / MAE `8.39 ms`, `PAMGuard` `0.1815`, `TKEO-DSP` `0.1584`), Click F1 `0.9641` (`0.959–0.969` vs `0.9427`), Coda-Start MAE `0.60 ms` (`0.55–0.69 ms` vs `TKEO-DSP` `1.84 ms`); same-encounter `sw140a` diagnostic lower (`0.7429`); real `S07` WhAM zero-shot (`n=46`) fails for both neural models (`0.00–0.105` vs `PAMGuard` `0.612`); `100.0%` rejection on unseen real MBARI `256 kHz` `yn_audit=0` noise (`80/80`) and OOI `64 kHz` `1.2235 s` instrument pings (`60/60`); and `0.086–0.124 ms` zero-analyst `S09` tetrahedral `Top↔A` consistency (`n=237/84/20` matched clicks, vs `TKEO-DSP` `0.052 ms` on `n=429`).
+
 ### T-296 unique-start recall audit · PR #2071
 [Frozen plan](phasehunter-unique-recall-plan.md) · [scorer](phasehunter_unique_recall.py) · [independent recount](phasehunter_unique_recall_check.py) · [result](../theories/current/phasehunter-coda-benchmark.md#t-296-sampling-unit-check-pr-2071). Reuses only the linked S890M per-window derived exports for 23 May 2018 `sw143a`; no raw audio or worksheets. Mapping label starts from absolute crop times and chronological focal anchors; four starts within 90 ms of another are excluded. No global false-positive IDs, so this reports recall only.
 
@@ -49859,13 +49870,6 @@ python -I experiments/phasehunter_unique_recall_check.py
 Expect v3 recall `141/168 = 0.839286` per distinct start vs `173/231 = 0.748918` per crop occurrence (`+9.0368 pp`); v4 `164/168 = 0.976190` vs `211/231 = 0.913420` (`+6.2771 pp`). Four starts were excluded from both denominators for proximity; both files' hashes are checked by each program. Distinct-start recall takes any hit across crops, giving repeated starts multiple opportunities; the observed gap combines that rule with changed weighting and does not isolate weighting alone. This reanalysis does not establish a model ranking.
 
 Post-hoc decomposition added 2026-12-23: equal-start mean fraction of crops hit is `81.25%` for v3 and `94.25%` for v4. Occurrence-to-equal-start components are `+6.3582 pp` and `+2.9040 pp`; equal-start-to-any-hit components are `+2.6786 pp` and `+3.3730 pp`. The 168 starts split into all-hit / mixed / all-miss counts `132/9/27` for v3 and `153/11/4` for v4. The latter component reflects multiple opportunities under the any-hit rule, so the total difference is not a pure weighting effect.
-
-Published external artifacts (Apache-2.0, linked — not bundled in Git): [crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda) (`model_seed137.safetensors` SHA-256 `3613f3089eecbc678723a201add4bb26af315ddc4d266d4af8c486e3ecdd6208`; `phasehunter_coda_v3.onnx` `9b751540172896ffc1b15b4e9173e63deb805a975dd043937311aa0f80e41d34`; multi-archive `v4` trained on `S04`+`S07`+`MBARI` and scored at coda threshold `0.20` vs `0.50` for `v3`, see `phasehunter_coda_v4_results.json`).
-python3 -I experiments/phasehunter_eval.py --self-test
-python3 -I experiments/phasehunter_eval.py
-python3 -I experiments/phasehunter_verdict.py --self-test
-python3 -I experiments/phasehunter_verdict.py
-Expect `phasehunter_eval.py --self-test` to pass (re-scoring all `172` encounter/date-disjoint `sw143a` windows from `23 May 2018` with bit-exact agreement against `phasehunter_coda_results.json`) and all four exploratory threshold gates in `phasehunter_verdict.py` to pass (`all_gates_passed: true`, `strict_wins: 3`, `all_seeds_ahead_count: 3`): encounter/date-disjoint `S04` (`sw143a`) Coda-Start F1 `0.7823` (`0.771–0.788` vs `Bermant-CNN` `0.4205` / MAE `8.39 ms`, `PAMGuard` `0.1815`, `TKEO-DSP` `0.1584`), Click F1 `0.9641` (`0.959–0.969` vs `0.9427`), Coda-Start MAE `0.60 ms` (`0.55–0.69 ms` vs `TKEO-DSP` `1.84 ms`); same-encounter `sw140a` diagnostic lower (`0.7429`); real `S07` WhAM zero-shot (`n=46`) fails for both neural models (`0.00–0.105` vs `PAMGuard` `0.612`); `100.0%` rejection on unseen real MBARI `256 kHz` `yn_audit=0` noise (`80/80`) and OOI `64 kHz` `1.2235 s` instrument pings (`60/60`); and `0.086–0.124 ms` zero-analyst `S09` tetrahedral `Top↔A` consistency (`n=237/84/20` matched clicks, vs `TKEO-DSP` `0.052 ms` on `n=429`).
 
 ## External clock and click allocation
 
@@ -50061,6 +50065,26 @@ review, about 30 seconds in all.
 Reproduces the unified 65-test Stage 4 (Listener) overlap suite in [`theories/failed/overlap-turn.md`](../theories/failed/overlap-turn.md) and [`experiments/overlap-suite/SUMMARY.md`](overlap-suite/SUMMARY.md) (pure Python 3.12 standard library, no third-party packages). Place the verified external inputs outside the checkout (`retagged/dswp-2014-2016-retagged-maor-2025.csv`, `S01/sperm-whale-dialogues.csv`, and the 21 `S06` v2 `.mat` files under `S06/` matching [`overlap-turn.sha256`](overlap-turn.sha256)).
 
 ```sh
+# 1. Verify hashes and run Iteration 1 self-tests, primary scorer, and zero-shared-code checker
+(cd /path/to/inputs && sha256sum -c /path/to/whales2human/experiments/overlap-turn.sha256)
+python3 -I experiments/overlap_turn.py --selftest
+python3 -I experiments/overlap_turn.py /path/to/inputs
+python3 -I experiments/overlap_turn_check.py /path/to/inputs
+
+# 2. Replay Iterations 02–11 (each folder contains plan.md, score.py, independent check.py, report.md)
+for d in experiments/overlap-suite/iter02 experiments/overlap-suite/iter03 experiments/overlap-suite/iter04 \
+         experiments/overlap-suite/iter05 experiments/overlap-suite/iter06 experiments/overlap-suite/iter07 \
+         experiments/overlap-suite/iter08 experiments/overlap-suite/iter09 experiments/overlap-suite/iter10 \
+         experiments/overlap-suite/iter11; do
+  python3 -I "$d/score.py" --selftest
+  python3 -I "$d/check.py" /path/to/inputs
+done
+
+# 3. Replay all 50 expansion tasks (T01–T50) and run the zero-shared-code cross-pillar verifier
+python3 -I experiments/overlap-suite/core.py --selftest
+python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
+python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
+```
 
 [T01 · Earlier feeding clicks](../theories/failed/buzz-advance.md) · The five-point adjustment raised error on three of four pairs. See the [replay](../theories/failed/buzz-advance.md#replay).
 
@@ -52747,27 +52771,6 @@ each station-day left out −0.0354 to −0.0045, a forecast gain of −0.111% a
 `after` was added after the score. The plan took every window for 30 s, and in 2017-2018 a window is 60 s. Expect −0.0118 (−0.0534 to +0.0396) with 60 s ahead in both seasons, and bearing changes of 0.885 and 1.715 times speed / range × 30 s in the two tables. It rewrites [`after.json`](gap-keeping/after.json).
 `recount.py` is a second program written from the plan. It splits the tables by hand, keeps every number as an exact integer or fraction and rebuilds every value of `results.json`, `days.csv` and `after.json`. It takes a few minutes.
 Without the corrected tables it says `corrected score: NOT RUN` and ends with `PASS (first score only)`.
-
-# 1. Verify hashes and run Iteration 1 self-tests, primary scorer, and zero-shared-code checker
-(cd /path/to/inputs && sha256sum -c /path/to/whales2human/experiments/overlap-turn.sha256)
-python3 -I experiments/overlap_turn.py --selftest
-python3 -I experiments/overlap_turn.py /path/to/inputs
-python3 -I experiments/overlap_turn_check.py /path/to/inputs
-
-# 2. Replay Iterations 02–11 (each folder contains plan.md, score.py, independent check.py, report.md)
-for d in experiments/overlap-suite/iter02 experiments/overlap-suite/iter03 experiments/overlap-suite/iter04 \
-         experiments/overlap-suite/iter05 experiments/overlap-suite/iter06 experiments/overlap-suite/iter07 \
-         experiments/overlap-suite/iter08 experiments/overlap-suite/iter09 experiments/overlap-suite/iter10 \
-         experiments/overlap-suite/iter11; do
-  python3 -I "$d/score.py" --selftest
-  python3 -I "$d/check.py" /path/to/inputs
-done
-
-# 3. Replay all 50 expansion tasks (T01–T50) and run the zero-shared-code cross-pillar verifier
-python3 -I experiments/overlap-suite/core.py --selftest
-python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
-python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
-```
 
 ## Company of a new mother
 
