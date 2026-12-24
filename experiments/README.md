@@ -1577,6 +1577,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2234 · Two drops in recovered share came from one planting](id-levelpath.md)
 
+[T-2245 · A half-millisecond shift suppressed some correct groupings](id-boundarysplit.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-2243 · Agreement between frequency bands admitted more false splits](id-bandagreement.md)
