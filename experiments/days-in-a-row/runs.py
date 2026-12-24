@@ -106,7 +106,7 @@ def interval(top, w, unit):
 class Neighbours:
     """Are days at most GAP apart at one site more alike than other days of that site and season? 1 = the same value."""
     def __init__(self, names):
-        season = [(d[:3], (date(d) - dt.timedelta(days=305)).year) for d in names]      # a year from 1 November
+        season = [(d[:3], date(d).year + (date(d).month >= 11)) for d in names]          # a year from 1 November. The first score had 1 November in the year before
         self.g = np.unique([f"{a}{b}" for a, b in season], return_inverse=True)[1]
         self.pairs = np.array([(i, j) for i in range(len(names)) for j in range(i) if names[i][:3] == names[j][:3] and abs((date(names[i]) - date(names[j])).days) <= GAP]).T
 

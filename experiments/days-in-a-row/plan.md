@@ -43,3 +43,7 @@ No published verdict is reversed. The tests were planned with days.
 
 - A run is made of dates, not of known whales. One group can come back after a week, and two groups can follow each other within a day.
 - For pooled values of 2017-2018 the runs are worth fewer than two equal ones. An interval from so few says little, however widened.
+
+## Note after the score, 24 December 2026
+
+The program put 1 November in the season before, against "from 1 November" above. A recount found it. Likeness values moved by 0.02 to 0.04, no interval and no verdict changed. The table above keeps the first check: its 45 to 58% stays 45 to 57%, its 82% becomes 83%. Details are on the [page](README.md).
