@@ -22,7 +22,8 @@ for r in table("incoming.csv"):                                             # so
         drawn.append(r["id"])
 assert drawn == [r["id"] for r in marks if r["part"] == "2"], "not the planned draw"
 print("part 2 is the planned draw of", len(drawn), "from", len({r["from"] for r in marks if r["part"] == "2"}), "pages about", len({r["to"] for r in marks if r["part"] == "2"}))
-for part in "123":
+assert [r["id"] for r in table("never.csv")] == [r["id"] for r in marks if r["part"] == "4"], "part 4 is not complete"
+for part in "1234":
     rows = [r for r in marks if r["part"] == part]
     print("part", part, len(rows), dict(collections.Counter(r["mark"] for r in rows)))
 
@@ -37,4 +38,4 @@ two = [r["mark"] for r in marks if r["part"] == "2"]
 print("stale, all:", wilson(two.count("stale"), 300))
 print("stale, among those that state a result:", wilson(two.count("stale"), 300 - two.count("no result")))
 places = {(r["from"], r["line"], r["to"]) for r in marks if r["mark"] == "stale"}
-print("different stale places in the three parts:", len(places))
+print("different stale places in the four parts:", len(places))

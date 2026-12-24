@@ -19,10 +19,12 @@ These are pages of others, so we did not edit them. Their authors can take the v
 | 1. Numbers that the quoted page had once and has no more | 1,216 numbers in 569 quotes on 2,018 pages and README.md | 10 numbers | 2, in one quote |
 | 2. Sentences that point to a page with a correction note | 1,122 sentences about 178 pages | 300, drawn | 2 |
 | 3. Numbers that stand on the quoted page only in lines about a correction | 832 numbers | 21 | 0 |
+| 4. Sentences with numbers that never stood on the quoted page | the same 1,216 numbers | 161, all | 0 |
 
 - **Part 2 is the one to go by.** 203 of the 300 sentences name the other page only for its method, data or question. 97 state a result: 88 are right, 7 say themselves that something was corrected and 2 are out of date. That is 2 of 97, or 2% (95% interval 0.6 to 7%).
 - **One quote is in parts 1 and 2,** the .27 and .56.
 - **The 7.9 s was found by accident,** while we checked another line of the same page. Part 1 passed it, because the old number still stands on the quoted page beside the new one. Part 3 was added for such cases and missed it too: there the old number is in a table column without a word about a correction. So the searches by number give a lower limit.
+- **Part 4 found no misquote.** It was added after this report was first published, because a wrong quote would hide there. By our reading the number belongs to the quoting page itself in 139 of the 161 sentences. We did not count those again. In 10 it follows from the quoted page or its files. In 12 it comes from a third page or a paper that the sentence names or that we could trace.
 - All marks are in [marks.csv](marks.csv), with the lines.
 
 ## Predictions
@@ -34,6 +36,7 @@ These are pages of others, so we did not edit them. Their authors can take the v
 | 3. No row of the README table | Held |
 | 4. 3 to 15 of the 300 sentences | **Failed.** 2 |
 | 5. At most three conclusions fall | Held. None falls, one is weaker |
+| 6. At most five misquotes in part 4 | Held. None |
 
 Why so few? A guess, not tested: most links between our pages name a method or a source and repeat no result.
 
@@ -45,7 +48,7 @@ This was not planned. 90 times a page calls a pull request open, and 78 of these
 
 - One reader, a language model that expected more errors than there were. No second reader.
 - Part 2 sees only pages whose note begins a line with a word such as *corrected* or *withdrawn*. Corrections told in the middle of a text are missed.
-- 282 numbers in quotes never stood on the quoted page. We looked at a drawn 30 of the 161 sentences that hold them. They looked like results of the quoting page, version numbers or other digits. They were not marked one by one, so this is an impression and not a count.
+- Part 4 cannot see a wrong number that happens to stand elsewhere on the quoted page.
 - A pull request counts as a page only if [LOG.md](../../LOG.md) ties it to exactly one result page.
 
 ## Replay
@@ -54,6 +57,7 @@ This was not planned. 90 times a page calls a pull request open, and 78 of these
 python3 -I experiments/stale-quotes/search.py BASE > suspects.csv
 python3 -I experiments/stale-quotes/incoming.py BASE > incoming.csv
 python3 -I experiments/stale-quotes/beside.py BASE > beside.csv
+python3 -I experiments/stale-quotes/never.py BASE > never.csv
 python3 -I experiments/stale-quotes/open.py BASE > open.txt
 python3 -I experiments/stale-quotes/count.py
 ```
