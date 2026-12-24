@@ -163,6 +163,45 @@ def transition_steps(df: pd.DataFrame) -> dict:
     return {"solo_to_company": agg(onsets), "company_to_solo": agg(offsets), "solo_to_solo": agg(solos)}
 
 
+def leave_one_day_out_range(tc: pd.DataFrame) -> dict:
+    if len(tc) == 0:
+        return {"min": math.nan, "max": math.nan, "n_days": 0}
+    by_day = tc.groupby(["season", "station_day"])["diff"].mean()
+    dvals = by_day.to_numpy(dtype=np.float64)
+    if len(dvals) <= 1:
+        return {"min": math.nan, "max": math.nan, "n_days": int(len(dvals))}
+    total = float(dvals.sum())
+    n = len(dvals)
+    lodo = (total - dvals) / (n - 1)
+    return {"min": float(np.min(lodo)), "max": float(np.max(lodo)), "n_days": int(n)}
+
+
+def flag_solo_in_other_gap(df: pd.DataFrame) -> pd.Series:
+    """True for solo windows (n_active == 1) that fall strictly inside another whale's
+    [min_window, max_window] span within the same recording."""
+    spans_by_rec: dict[str, list[tuple[object, int, int]]] = {}
+    for (rec, wh), g in df.groupby(["recording", "whale"]):
+        w_min = int(g["window"].min())
+        w_max = int(g["window"].max())
+        spans_by_rec.setdefault(rec, []).append((wh, w_min, w_max))
+
+    in_gap = np.zeros(len(df), dtype=bool)
+    recs = df["recording"].to_numpy()
+    whs = df["whale"].to_numpy()
+    ws = df["window"].to_numpy(dtype=np.int64)
+    na = df["n_active"].to_numpy(dtype=np.int64)
+    for i in range(len(df)):
+        if na[i] != 1:
+            continue
+        w = int(ws[i])
+        wh = whs[i]
+        for other_wh, w_min, w_max in spans_by_rec.get(recs[i], ()):
+            if other_wh != wh and w_min < w < w_max:
+                in_gap[i] = True
+                break
+    return pd.Series(in_gap, index=df.index)
+
+
 def run_analysis(repo_root: Path) -> dict:
     adeon = repo_root / "experiments" / "adeon"
     df17 = load_season(adeon / "season-windows.csv", "2017-2018")
@@ -185,9 +224,13 @@ def run_analysis(repo_root: Path) -> dict:
     r19 = eval_block(df19)
     rall = eval_block(df_all)
 
-    # Dominant station-day deletion (largest track count per season)
+    # Dominant station-day deletion (largest track count per season) & leave-one-station-day-out range
     tc_all_p1 = track_contrasts(df_all, "v_sq")
     tc_all_p2 = track_contrasts(df_all, "abs_speed", max_err=0.15)
+    lodo = {
+        "P1_v_sq": leave_one_day_out_range(tc_all_p1),
+        "P2_abs_speed_low_err": leave_one_day_out_range(tc_all_p2),
+    }
     dom_days = []
     for s in ("2017-2018", "2019-2020"):
         cnts = tc_all_p1[tc_all_p1["season"] == s]["station_day"].value_counts()
@@ -197,6 +240,29 @@ def run_analysis(repo_root: Path) -> dict:
         "dropped_days": dom_days,
         "P1_v_sq": summarize_contrasts(tc_all_p1[~tc_all_p1["station_day"].isin(dom_days)]),
         "P2_abs_speed_low_err": summarize_contrasts(tc_all_p2[~tc_all_p2["station_day"].isin(dom_days)]),
+    }
+
+    # Post hoc check: solo windows inside a gap of another whale's track
+    df_all["solo_in_other_gap"] = flag_solo_in_other_gap(df_all)
+    elig_keys = set(zip(tc_all_p1["season"], tc_all_p1["station_day"], tc_all_p1["recording"], tc_all_p1["whale"]))
+    elig_mask = [
+        (s, sd, r, w) in elig_keys
+        for s, sd, r, w in zip(df_all["season"], df_all["station_day"], df_all["recording"], df_all["whale"])
+    ]
+    elig_solo = df_all[pd.Series(elig_mask, index=df_all.index) & (df_all["n_active"] == 1)]
+    df_true_absence = df_all[~df_all["solo_in_other_gap"]]
+    df_gap_only = df_all[(df_all["n_active"] >= 2) | df_all["solo_in_other_gap"]]
+    posthoc_true_absence = {
+        "eligible_solo_windows_total": int(len(elig_solo)),
+        "eligible_solo_windows_in_other_gap": int(elig_solo["solo_in_other_gap"].sum()),
+        "true_absence_only": {
+            "P1_v_sq": summarize_contrasts(track_contrasts(df_true_absence, "v_sq")),
+            "P2_abs_speed_low_err": summarize_contrasts(track_contrasts(df_true_absence, "abs_speed", max_err=0.15)),
+        },
+        "gap_solo_only": {
+            "P1_v_sq": summarize_contrasts(track_contrasts(df_gap_only, "v_sq")),
+            "P2_abs_speed_low_err": summarize_contrasts(track_contrasts(df_gap_only, "abs_speed", max_err=0.15)),
+        },
     }
 
     # Evaluate frozen verdict criteria
@@ -220,7 +286,9 @@ def run_analysis(repo_root: Path) -> dict:
         "pooled": rall,
         "season_2017_2018": r17,
         "season_2019_2020": r19,
+        "leave_one_day_out_range": lodo,
         "without_dominant_days": no_dom,
+        "posthoc_true_absence_solo": posthoc_true_absence,
     }
 
 
@@ -265,8 +333,27 @@ def main() -> None:
             f"comp->solo={tr['company_to_solo']['mean']:+.4f} (n={tr['company_to_solo']['n']}, p={tr['company_to_solo']['p_two']:.4f}) | "
             f"solo->solo={tr['solo_to_solo']['mean']:+.4f} (n={tr['solo_to_solo']['n']})"
         )
+    lodo = res["leave_one_day_out_range"]
+    print(
+        f"\nLeave-one-station-day-out range (sorted (season, station_day)): "
+        f"P1=[{lodo['P1_v_sq']['min']:+.4f}, {lodo['P1_v_sq']['max']:+.4f}] ({lodo['P1_v_sq']['n_days']}d) | "
+        f"P2=[{lodo['P2_abs_speed_low_err']['min']:+.4f}, {lodo['P2_abs_speed_low_err']['max']:+.4f}] ({lodo['P2_abs_speed_low_err']['n_days']}d)"
+    )
     nd = res["without_dominant_days"]
-    print(f"\nWithout dominant days {nd['dropped_days']}: P1={nd['P1_v_sq']['mean']:+.4f} (p={nd['P1_v_sq']['p_two']:.4f}) | P2={nd['P2_abs_speed_low_err']['mean']:+.4f} (p={nd['P2_abs_speed_low_err']['p_two']:.4f})")
+    print(f"Without dominant days {nd['dropped_days']}: P1={nd['P1_v_sq']['mean']:+.4f} (p={nd['P1_v_sq']['p_two']:.4f}) | P2={nd['P2_abs_speed_low_err']['mean']:+.4f} (p={nd['P2_abs_speed_low_err']['p_two']:.4f})")
+    ta = res["posthoc_true_absence_solo"]
+    print(
+        f"\n[POST HOC] Solo windows in another whale's track gap: "
+        f"{ta['eligible_solo_windows_in_other_gap']}/{ta['eligible_solo_windows_total']} "
+        f"({100.0 * ta['eligible_solo_windows_in_other_gap'] / ta['eligible_solo_windows_total']:.1f}%)"
+    )
+    for label in ("true_absence_only", "gap_solo_only"):
+        blk = ta[label]
+        p1, p2 = blk["P1_v_sq"], blk["P2_abs_speed_low_err"]
+        print(
+            f"  {label:18s}: P1={p1['mean']:+.4f} (n={p1['n_tracks']}/{p1['n_days']}d, p={p1['p_two']:.4f}) | "
+            f"P2={p2['mean']:+.4f} [{p2['ci_lo']:+.4f}, {p2['ci_hi']:+.4f}] (n={p2['n_tracks']}/{p2['n_days']}d, p={p2['p_two']:.4f})"
+        )
 
 
 if __name__ == "__main__":

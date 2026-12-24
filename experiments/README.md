@@ -12,7 +12,7 @@ python3 -I experiments/adeon-company-speed/score.py --json-out "$D/t2443.json"
 python3 -I experiments/adeon-company-speed/check.py --compare-json "$D/t2443.json"
 ```
 
-Expect `VERDICT: INCONCLUSIVE`, 323 within-whale tracks across 52 station-days, P1 `v_sq = −0.1859` m²/s² (*p* = .2145), P2 high-precision `|speed| = −0.0395` m/s (237 tracks / 45 days, 95% CI −0.1490 to +0.0630, *p* = .4847), D1 `error = −0.0008` m/s (*p* = .9653), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+Expect `VERDICT: INCONCLUSIVE`, 323 within-whale tracks across 52 station-days (60 s windows in 2017–2018, 30 s in 2019–2020), P1 `v_sq = −0.1859` m²/s² (*p* = .2145; leave-one-day-out −0.2232 to −0.0890), P2 high-precision `|speed| = −0.0395` m/s (237 tracks / 45 days, 95% CI −0.1490 to +0.0630, *p* = .4847; leave-one-day-out −0.0554 to −0.0104), D1 formal `error = −0.0008` m/s (*p* = .9653), post hoc true-absence solo P2 `−0.0182` m/s (95% CI −0.1359 to +0.0936, 181 tracks / 44 days), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
 
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.

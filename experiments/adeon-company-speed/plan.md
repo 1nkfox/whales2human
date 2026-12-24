@@ -53,3 +53,9 @@ For each eligible track `(station_day, recording, whale)`:
 ## Verification
 
 Write a primary scorer (`experiments/adeon-company-speed/score.py`, NumPy/pandas) with `--self-test` and a completely independent pure-Python stdlib checker (`experiments/adeon-company-speed/check.py`, zero shared code, no NumPy/pandas) verifying file SHA-256 digests, track counts, station-day counts, and P1/P2/D1 station-day means to `< 1e-9`.
+
+## Dated post-review note (2026-12-24)
+
+- **Window length correction:** `experiments/adeon/season-windows.csv` (`2017–2018`) uses **60 s** windows (`experiments/adeon/season.py` line 14), whereas only `experiments/adeon/heading-windows.csv` (`2019–2020`) uses **30 s** windows. Pooled P1/P2/P4 therefore combine two window resolutions (60 s and 30 s).
+- **Resampling order and guard implementation:** Seeded permutation and bootstrap calls draw station-days in sorted `(season, station_day)` order (`groupby(["season", "station_day"])`). The `>= 15°` guard is coded as same sign plus two-sided `p <= .05`, and dominant days are dropped together (one per season).
+- **Post hoc addition:** Added a post hoc true-absence solo sensitivity check to `score.py` excluding solo windows that fall strictly inside a gap of another whale's track span in the same recording.
