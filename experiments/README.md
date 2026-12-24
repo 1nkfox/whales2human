@@ -18182,11 +18182,12 @@ The depth at which they hunt, against the same tide ([page](../theories/current/
 cd experiments/adeon
 python3 tide_depth.py development tide-depth-development.csv
 python3 tide_depth.py score tide-depth-test.csv
+python3 tide_depth_dates.py tide-depth-development.csv tide-depth-test.csv
 python3 tide_depth_after.py tide-depth-development.csv tide-depth-test.csv tide-depth-checked.csv
 python3 rays.py
 ```
 
-The second command is the planned test. Expect **+30 m (+3 to +57)** ([output](adeon/tide-depth-test.txt), [checks](adeon/tide-depth-after.txt), [bent sound](adeon/rays.txt)). `tide-depth-checked.csv` holds only whales whose [echo fits](https://github.com/DenisSergeevitch/whales2human/pull/2272). The tables come from the tracks of [`scan.py`](adeon/scan.py).
+The second command is the planned test. Expect **+30 m (+3 to +57)** ([output](adeon/tide-depth-test.txt), [checks](adeon/tide-depth-after.txt), [bent sound](adeon/rays.txt)). The third leaves out eight dates that the plan had seen through a second recorder: **+22 m (-6 to +50)** ([output](adeon/tide-depth-dates.txt)). `tide-depth-checked.csv` holds only whales whose [echo fits](https://github.com/DenisSergeevitch/whales2human/pull/2272). The tables come from the tracks of [`scan.py`](adeon/scan.py).
 
 ## Overlap and the wearer's tempo
 
