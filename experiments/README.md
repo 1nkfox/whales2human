@@ -46050,6 +46050,19 @@ The baseline stop gate must pass (≥80% speaking finds, ≤10% strangers finds)
 
 The post-review stranger command reruns the pinned baselines before scoring the label shuffle and writes to a new CSV path. It gave 1,222/19,800 (6.172%) with Python 3.11.9 and NumPy 1.26.4. See the [dated replay specification](content-test-prevalence-plan.md#replay-specification-after-review-23-december-2026) for the 75-recording count and the order of sampling and turns.
 
+## T-1533 longer self-history rival · #2064
+
+[Frozen plan](task-self-history-plan.md) · [review recount](task-self-history-plan.md#recount-clarification-in-review) · [group-fold scores](task-self-history-fold-scores.csv) · [analysis](task_self_history.py) · [independent recount](task_self_history_check.py).
+
+With `$MAPTASK_ZIP` set to the pinned private HCRC archive, run:
+
+```sh
+python -I experiments/task_self_history.py --archive "$MAPTASK_ZIP" --folds 16 --bootstrap 100000 --seed 1533084
+python -I experiments/task_self_history_check.py --scores experiments/task-self-history-fold-scores.csv --archive "$MAPTASK_ZIP" --bootstrap 100000 --seed 1533084
+```
+
+Expect 16 participant-group folds and 14,003 directed opportunities. Equal-group squared prediction loss is 0.076132 with B's last two labels, 0.075842 with B's last eight, and 0.075397 with B's last eight plus A's latest heard label. Cue gain is 0.000445 (14/16 groups positive; exact sign-flip *p* = 0.000519; group-bootstrap 95% interval 0.000262 to 0.000628). The checker independently recounts group/event eligibility and refits the three ridge models by augmented least squares; its largest fold-loss difference from the direct-solve program is 2.78 × 10⁻¹⁷. It then recalculates aggregate uncertainty. All Map Task groups are spent, so this remains an exploratory qualification of the human positive control only.
+
 ## End together
 
 [Result](../theories/failed/end-together.md) · [Plan](end-together/plan.md) · [Expected output](end-together/output.txt).
