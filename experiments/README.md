@@ -28651,6 +28651,31 @@ Expect (28, 4, 11) for three peers and (35, 6, 23) without the cap.
 Details print source line numbers, candidate differences and one solution
 at each extreme. Different optimal examples can have the same score.
 
+## Pacific pairs without reuse
+
+[W01 result](../discoveries/closing-disjoint.md) · [Plan](pacific-disjoint-plan.md).
+Use [S02 version 2](../SOURCES.md#s02-pacific-codas) and the same SciPy
+solver as [#843](#disjoint-ending-comparisons). Tested with Python 3.12.3,
+SciPy 1.15.3 and NumPy 2.2.6.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S02"
+curl -fLsS 'https://osf.io/download/9hwmj/?version=2' -o "$D/S02/pacific_coda_data.csv"
+python3 -IB experiments/test_pacific_disjoint.py
+python3 -IB experiments/closing.py --pacific "$D/S02/pacific_coda_data.csv"
+python3 -IB experiments/pacific_disjoint.py "$D/S02/pacific_coda_data.csv" --details
+```
+
+Expect three tests, W01 matched 123/129 vs 105.17, then 249 candidates,
+`pairs/min/max 71 6 10`, `largest set allowing a tie 65` and
+`primary passed`. Without the three-peer cap expect 79, 6, 13.
+The two omissions are Galápagos 2013 and Ogasawara 2007–08.
+Details show the candidate scores by CSV row pair (header = 1)
+and a solution at each extreme. Optimal pairs need not be unique.
+The [decimal check](../discoveries/closing-disjoint.md#two-checks-after-scoring)
+gives a hand calculation for the one changed match.
+
 ## Shape spread by individual code
 
 [T-846](../theories/failed/code-spread.md) uses the original [S01](../SOURCES.md#s01-dominica-dialogues) historical table and Python 3.11+.
