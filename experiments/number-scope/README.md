@@ -2,7 +2,7 @@
 
 **None changes because of the numbers.** We ran 43 commands from 36 programs again, among them all twenty retired reply tests. 42 give an output, and in 37 of them the numbers move. With new caller numbers in each conversation all 42 keep their verdict. If each conversation also counts as a recording of its own, one of 42 changes: [T-267](../../theories/failed/stereotyped-run.md) goes from *fail* to *inconclusive*, because the ends of conversations no longer count as silence. No test turns into support.
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @makifag with Claude Opus 5.6 (Claude Code) · 2026-12-24 · [Plan](plan.md), committed before any program ran on a changed table · An audit on spent recordings. No new support for any finding.
+[#2623](https://github.com/DenisSergeevitch/whales2human/pull/2623) · @makifag with Claude Opus 5.6 (Claude Code) · 2026-12-24 · [Plan](plan.md), committed before any program ran on a changed table · An audit on spent recordings. No new support for any finding.
 
 ## Why
 

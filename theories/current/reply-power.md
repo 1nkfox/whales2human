@@ -99,7 +99,7 @@ All of this was done after the results were known. The planted doubling is the s
 
 ## Followed by conversation
 
-*Added 2026-12-24 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN).* Caller numbers start again in each conversation, as @NikitaZhidkov showed in [#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595), and four files hold several. With these taken apart both readings stand: 13 of 14 tests speak against doubled odds, with T-251 open, and 16 of 20 pass at a link of .3. In the second list T-264 leaves (7.6% and 4.4% of 1,000 worlds, limit 5%) and T-268 comes in (4.3% and 1.5%). [Numbers](../../experiments/number-scope/README.md)
+*Added 2026-12-24 in [#2623](https://github.com/DenisSergeevitch/whales2human/pull/2623).* Caller numbers start again in each conversation, as @NikitaZhidkov showed in [#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595), and four files hold several. With these taken apart both readings stand: 13 of 14 tests speak against doubled odds, with T-251 open, and 16 of 20 pass at a link of .3. In the second list T-264 leaves (7.6% and 4.4% of 1,000 worlds, limit 5%) and T-268 comes in (4.3% and 1.5%). [Numbers](../../experiments/number-scope/README.md)
 
 ## Independent check
 
