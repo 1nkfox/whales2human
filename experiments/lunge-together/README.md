@@ -12,6 +12,7 @@ python3 -I $E/look.py DIR                 # after the vote: inside the pair
 python3 -I $E/distance.py DIR             # after the review: the same by distance
 python3 -I $E/score.py DIR --windows > windows.txt
 python3 -I $E/check.py DIR windows.txt    # second program
+python3 -I $E/marks.py DIR                # after the review: counts the marks of calls, no analysis
 ```
 
 Expect 91% (chance 8%) for the companions, 10% (chance 12%, p .98) for the neighbours. The option `--windows` was added after the vote for the second program.

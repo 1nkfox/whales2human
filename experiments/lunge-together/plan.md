@@ -24,3 +24,5 @@ Of these only the numbers of lunges and the distances were counted.
 ---
 
 **Note of 2026-12-24, after the score.** The step of the pair is not our find. Ryan and colleagues (2026) published it for the same two whales. We learned this after the vote. The question about neighbours stands as planned.
+
+**Note of 24 December 2026, after the vote.** "No sound was recorded in the pair" above is wrong. The archive has no audio file, but the lunge file of Bm190916-TDR14 holds 1,973 marks of calls, 43 of them while both companions were tagged. They were not analysed. The vote does not use them.

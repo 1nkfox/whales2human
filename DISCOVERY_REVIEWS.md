@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-24 in [#2494](https://github.com/DenisSergeevitch/whales2human/pull/2494). No discovery changed and the progress bar is unchanged. [Lunges in step](theories/current/lunge-together.md): blue whales, a planned contrast of one pair and one set of neighbours. No call was recorded.*
+*Reviewed 2026-12-24 in [#2494](https://github.com/DenisSergeevitch/whales2human/pull/2494). No discovery changed and the progress bar is unchanged. [Lunges in step](theories/current/lunge-together.md): blue whales, a planned contrast of one pair and one set of neighbours. The archive has marks of calls for one companion, which were not analysed.*
 
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 

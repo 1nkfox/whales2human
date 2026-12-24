@@ -1,6 +1,6 @@
 # T-2494 · One pair of blue whales lunges in step, one set of neighbours does not
 
-**Two blue whales that travelled as companions made 91% of their lunges within five seconds of each other. Two others, in the 10.4 hours in which they were within 500 m of each other, made 10%, and chance gives 12%.** So this pair was closely in step and this set of neighbours was not above chance. One case of each cannot tell company from a shared swarm of krill or from other differences between the two. If the step has to do with company, these tags do not say how it is kept.
+**Two blue whales that travelled as companions made 91% of their lunges within five seconds of each other. Two others, in the 10.4 hours in which they were within 500 m of each other, made 10%, and chance gives 12%.** So this pair was closely in step and this set of neighbours was not above chance. One case of each cannot tell company from a shared swarm of krill or from other differences between the two. How the step is kept was not studied: the archive has marks of calls for one of the two companions, and we did not analyse them.
 
 2026-12-24 · planned contrast, decided as foretold · one pair, one set of neighbours · @boris-timofeenko · [#2494](https://github.com/DenisSergeevitch/whales2human/pull/2494) · [Plan](../../experiments/lunge-together/plan.md) in [0f4bd53](https://github.com/boris-timofeenko/whales2human/commit/0f4bd5371835b2c9f58f797b1288ce926efea268), before the lunges of the neighbours were set against each other · [Output](../../experiments/lunge-together/results/)
 
@@ -38,9 +38,9 @@ An agent searched for one evening, some papers as abstracts only. Tagged Antarct
 - **Shared prey is not excluded.** The companions may have fed on one small swarm and the neighbours on two.
 - The 289 lunges are those made while the pair was within .5 km by its fixes. The plan speaks of 419, all lunges of one whale while both tags were on.
 - Other years, places and swarms of krill. The neighbours fed at different rates, which alone makes a common step impossible for a part of the lunges.
-- No sound was recorded in the pair. This is no evidence for a call.
+- **Calls are marked for one companion, and we did not analyse them.** An earlier version said that no sound was recorded in the pair. That was wrong. The archive has no audio file, but the lunge file of Bm190916-TDR14 holds 1,973 marks with the code "Call", 43 of them while both companions were tagged, the first on 17 September 2019 at 00:12:14 by the clock of the tag ([count](../../experiments/lunge-together/results/marks.txt)). The same file of Bm190916-TDR15 holds none, and whether its sound was searched is not stated. A mark does not say which whale called. So this page is no evidence for a call that keeps the step, and none against it. @DenisSergeevitch found the marks.
 
-**Next decisive test.** More tagged whales in company, with sound: Antarctic minkes and humpbacks. Frozen: at the same distance, companions are in step and chance neighbours are not. If neighbours within 100 m reach half of the share of companions, the claim falls.
+**Next decisive test.** For the part of calls: the 43 marks in the common time of this pair, with a plan written first, and the sound of both tags, if the authors share it. For the part of company: more tagged whales in company, Antarctic minkes and humpbacks, with calls marked on both tags. Frozen: at the same distance, companions are in step and chance neighbours are not. If neighbours within 100 m reach half of the share of companions, the claim falls.
 
 ## Credit
 
