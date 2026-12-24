@@ -1499,6 +1499,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 
+[T-2167 · Predicting which seven-mark partitions to trust](id-partitionrisk.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-1968 · Stereo-guided pooling of coda openings](id-bearingpool.md)
