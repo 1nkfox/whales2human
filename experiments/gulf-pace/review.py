@@ -68,3 +68,8 @@ for name, col in (("those heard now", 0), ("those silent", 1)):
     f = [now, earlier][col]
     r = G.beyond(rows(G, lambda i, T: f(i, T) if np.isfinite([now(i, T), earlier(i, T)]).all() else np.nan))
     print(f"   {name} alone:", text(r).replace("pairs", "moments") + share(r))
+print("6. C by whether the day has a scored pair in the first files, asked for by @DenisSergeevitch")
+paired = np.isin(G.names[d], F.names[np.unique(F.day[F.I])])
+for name, m in (("with", paired), ("without", ~paired)):
+    r = G.beyond(o[m])
+    print(f"   {name}:", text(r).replace("pairs", "moments") + share(r))

@@ -19,3 +19,6 @@
 5. Whales that had fallen silent, for the same moments as whales heard now
    those heard now alone: +0.27 (+0.04 to +0.47), 372 moments, 107 whales, 16 days, 6.4% of the squared error
    those silent alone: +0.40 (+0.19 to +0.60), 372 moments, 107 whales, 16 days, 11.8% of the squared error
+6. C by whether the day has a scored pair in the first files, asked for by @DenisSergeevitch
+   with: +0.47 (+0.26 to +0.60), 312 moments, 87 whales, 11 days, 20.0% of the squared error
+   without: +0.07 (-0.23 to +0.25), 215 moments, 62 whales, 8 days, -2.7% of the squared error
