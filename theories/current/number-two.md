@@ -108,7 +108,7 @@ So "stands" means "does not rest on the numbers". It does not mean "is right".
 
 ```sh
 P=experiments/number-two
-python3 -I $P/list.py . OUT               # the machine list, reads text only
+python3 -I $P/list.py REPO OUT            # the machine list, reads text only; REPO is a checkout of 5dfbd1e6f
 python3 -I $P/rerun.py check  "$D"        # what the renamed tables change
 python3 -I $P/rerun.py worlds "$D" 20     # made-up whales, about 35 minutes
 python3 -I $P/rerun.py score  "$D"        # about 20 minutes
