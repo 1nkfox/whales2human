@@ -799,6 +799,19 @@ python3 -I experiments/tempo-rhythm-invariance/check.py --data-dir "$DATA" --pri
 
 Expect equal-date uneven `mean_rho`: `S02` `−0.3195` (`p = .0001`, 90 dates), `S782M` `−0.1946` (`p = .0037`, 52 dates), `S01` `+0.1630` (`p = .0228`, 55 dates; excl. `1+1+3`: `−0.4737`, 18 dates), deduplicated `S19A` `+0.1928` (`p = .2965`, 10 dates), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
 
+
+## T-2462 · Out-of-decade transfer of Pacific tempo-rhythm coupling to S03 (2023 Galápagos)
+
+[Result](../theories/current/s03-tempo-rhythm-transfer.md) · [Plan](s03-tempo-rhythm-transfer/plan.md) · [Primary scorer](s03-tempo-rhythm-transfer/score.py) · [Independent stdlib checker](s03-tempo-rhythm-transfer/check.py). Place the pinned [S03](../SOURCES.md#s03-galapagos-codas) (`s03_galapagos_2023.csv` or `codasp.galapagos.20260423.csv`) and [S02](../SOURCES.md#s02-pacific-codas) (`pacific_coda_data.csv`) files in `$DATA` outside the checkout. Both scripts verify SHA-256 digests before scoring.
+
+```sh
+python3 -I experiments/s03-tempo-rhythm-transfer/score.py --self-test
+python3 -I experiments/s03-tempo-rhythm-transfer/score.py --data-dir "$DATA" --out results.json
+python3 -I experiments/s03-tempo-rhythm-transfer/check.py --data-dir "$DATA" --primary-json results.json
+```
+
+Expect `S03` primary `(date, nClicks) >= 8` `mean_rho = −0.4088` (`p = .0002` vs 0, but post hoc gap-shuffle null `−0.3975 ± 0.0390`, `p_shuf = .402`), `IQR = −0.3408` (vs `−0.3557` shuffled, `p_shuf = .646`), planned `>= 8` `S02`-GAL template `−0.2564` (`p = .160`, CI includes 0; vs `−0.2541` shuffled), exploratory `min_ICI > 0.05 s` `−0.3876` vs `−0.2603` shuffled (`p_shuf = .0010`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
