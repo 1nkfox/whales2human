@@ -50267,4 +50267,6 @@ python3 -I $E/review-planted.py "$D"
 python3 -I $E/after-review.py "$D"        # about 20 minutes
 ```
 
+**How the AMI meetings are read** (in [readers.py](known-callers/readers.py), not all of it in the plan). A person is the `global_name` of `meetings.xml`, not the letter of the microphone. Words with letters or digits count, punctuation does not. Pieces of one person less than 0.5 s apart are joined inside each meeting. The meetings of a group are set 10,000 s apart on one time axis, in the order of their names, so no silence and no answer runs from one into the next. The person with most calls in the whole group plays the wearer, for talk and for laughs separately. The group is cut at that person's 200th call. Other readings move the numbers a little: @siriusfreak got 0.89 and 1.48 for talking where we have 0.85 and 1.56.
+
 The readers stop if a new file does not have its [SHA-256](known-callers/input.sha256). Expect `people laughing, main: starts 1289 | join 2.53 (2.06 to 3.07)` and `marmosets apart, main: starts 1427 | join 0.20 (0.13 to 0.35)`. Two processes, fixed seeds, no manual step.

@@ -4,7 +4,7 @@
 
 **Two things keep this from being an answer about whales.** If about 1 coda in 25 had been written down for two whales, whales that answer *quickly* would get the same name ([below](#could-wrong-labels-do-it)). And the tags of May 2018 do not show the pattern in full.
 
-**The pause is no sign of good manners.** After another whale's call ends, a tagged whale starts *fewer* calls for two seconds (0.78 of the usual). That can be read as letting the other finish. No set of turn takers shows such a pause. In two of the three, people talking and caged marmosets, starts are *more* common just then.
+**The pause is no sign of good manners.** After another whale's call ends, a tagged whale seems to start *fewer* calls for two seconds (0.78 of the usual). This shortage is not established: the widened range is 0.60 to 1.02 and includes 1 ([audit](one-whale-ranges.md)). It could be read as letting the other finish. No set of turn takers shows a clear pause. In two of the three, people talking and caged marmosets, starts are *more* common just then.
 
 This compares timing only. It does not say why whales start close together.
 
@@ -29,10 +29,11 @@ Each number compares starts with what is usual. Below 1 is fewer, above 1 is mor
 | **Known to call together** | | | | | | |
 | The same people laughing | 35 groups | **2.53** (2.06–3.07) | **2.47** (1.85–2.98) | 1.28 (1.07–1.55) | **together** | **0.49 / 0.62** |
 | Bushcrickets | 13 choruses | **3.33** (2.58–4.20) | **8.85** (6.87–10.50) | 7.53 (1.00–11.02) | **together** | 1.00 / 0.98 |
-| **Sperm whales 2014–2016**, published | 14 dates | **2.54** (2.06–3.13, see below) | **2.40** (2.04–3.52) | **0.78** (0.63–0.96) | **together**, on published ranges | not run |
+| **Sperm whales 2014–2016**, published | 14 dates | **2.54** (2.06–3.13, see below) | **2.40** (2.04–3.52) | 0.78 (0.60–1.02, see below) | **together**, on published ranges | not run |
 
 - **Strangers who call rarely do not give 1.** In the caged marmosets and the laughter, animals with no link give well below 1, also after an end. So a "pause" of 0.78 can come from the measure alone when calls are rare. Whales call often (every 4.5 s), so this is unlikely to be the reason for theirs, but it was not tested on whales.
 - **The whale range 2.06–3.13 is of another kind.** It comes from leaving out one whale at a time and is [not a calibrated 95% range](wearer-join-interval.md). A range built for the worst case is 1.85–3.49. The names use 98% ranges, and none was published for this number. So the whales' name rests on the published ranges, all above 1, and not on the full rule.
+- **The whales' pause is not established.** T-465 first gave 0.78 with a range of 0.63 to 0.96. An [audit](one-whale-ranges.md) by whale widened it to 0.60 to 1.02, which includes 1. That wider range is used here.
 - The whale range for starts within 0.15 s comes from redrawing T-2357's published counts by date. No whale was scored again.
 
 **Planned verdict: yes, the measures tell the kinds apart.** Both choruses were named *together*, two of three sets of turn takers *in turn*, none the wrong way round, and 8 of 200 runs with strangers (4%, limit 5%) got a name. **This yes is narrow:** it needs the caged marmosets, whose name strangers also get in 9 of 100 runs ([below](#trying-to-break-it)).
@@ -47,7 +48,7 @@ Each number compares starts with what is usual. Below 1 is fewer, above 1 is mor
 
 - **Only the side means something, not the digits.** At our time scale laughter gives 2.53 and 2.47 beside the whales' 2.54 and 2.40. With other scales laughter runs from 1.7 to 4.6 and from 1.6 to 4.4. No set of turn takers comes near the whales on either measure at any scale.
 - **A third number is weaker.** Another's start 0.15 to 1 s before one's own: whales 1.34 (1.12–1.54), laughter 1.93 (1.60–2.23), people talking 1.12 (1.05–1.18).
-- **The pause is unlike laughter too.** None of the five voting sets has a pause at our time scale.
+- **If the whales' pause is real, it is unlike laughter too.** None of the five voting sets has a pause at our time scale.
 - **Laughing "together" includes setting each other off.** In conversations of two, in two other collections, people join a laugh [about half a second](https://isca-archive.org/interspeech_2012/truong12b_interspeech.pdf) after it starts. It was not measured in these meetings. So the name does not rule out that whales react to each other's codas. It rules against waiting for one's turn.
 
 ## Other whale recordings
@@ -56,7 +57,7 @@ Published numbers, not scored here and not named:
 
 | | Second after a start | Starts within 0.15 s, by another count | 2 s after an end |
 | --- | ---: | ---: | ---: |
-| Tags of 2014–2016 | 2.54 | 1.32 (1.04–2.02) | 0.78 (0.63–0.96) |
+| Tags of 2014–2016 | 2.54 | 1.32 (1.04–2.02) | 0.78 (0.60–1.02, [audit](one-whale-ranges.md)) |
 | Tags of May 2018, two dates | [2.10](may-wearer-join.md) (1.51–2.89) | 0.74 (0.34–1.07) | [0.68](pause-summary.md) (0.43–1.06) |
 | Remote recordings 2022–23 | [1.11](remote-join.md) (0.69–1.76) | 1.03 (0.62–1.42) | [0.44](remote-shortage.md) (0.23–0.83), fragile |
 
@@ -98,7 +99,7 @@ Against this rival stands weak evidence from [T-2357](../failed/answering-alone.
 | all times doubled | in turn | in turn | no sign | quick answers | too few |
 | matched by the gap between calls | in turn | no sign | no sign | together | no sign |
 
-The names come and go with the scale, but no set ever changes sides. In every version starts after another's start stay above 1 for both choruses, and never go clearly above 1 for turn takers. **The pause is less stable:** with times doubled the starts after an end fall to 0.85 (0.60–1.28) for marmosets apart and 0.83 (0.47–1.12) for one cage. Neither is clearly below 1.
+The names come and go with the scale. **None of the five voting sets changes sides:** in every version starts after another's start stay above 1 for both choruses, and never go clearly above 1 for the turn takers. **The tree frogs, which have no vote, do:** 0.71 (0.35–0.95) at our scale, 1.46 (1.07–1.65) with times doubled, 0.37 with times halved. At the doubled scale they get no name. **The pause is less stable:** with times doubled the starts after an end fall to 0.85 (0.60–1.28) for marmosets apart and 0.83 (0.47–1.12) for one cage. Neither is clearly below 1.
 
 **Chosen after the score:**
 
@@ -109,6 +110,8 @@ The names come and go with the scale, but no set ever changes sides. In every ve
 - **As few calls as the whales had.** Marmosets apart and bushcrickets keep their names in 20 of 20 runs. Laughter is too rare and keeps it in 3 of 20, though its numbers stay (2.50 and 2.01).
 - **A second program** with its own readers counts near starts of 2.42, 1.31 and 0.78 for laughing, talking and marmosets apart (above: 2.47, 1.30, 0.78) ([output](../../experiments/known-callers/check.txt)). The same agent wrote both.
 - **A separate recount** by another agent of the same model, with its own readers and models, written from the plan: the same five names and the same numbers, except 7.37 instead of 7.53 for bushcrickets after an end ([output](../../experiments/known-callers/review-check.txt)). It did not cover the frogs.
+
+- **Recounts by others.** @DenisSergeevitch rebuilt both sets of people from the annotations and gets the same numbers (2.53 and 1.28 laughing, 0.85 and 1.56 talking). @siriusfreak [rebuilt](https://github.com/DenisSergeevitch/whales2human/pull/2627#issuecomment-8035517567) the marmosets apart, the near starts of people and all five names. There, from the text of the plan, people came out slightly different: talking 0.89 and 1.48, laughing 2.50 and 1.30. The plan leaves some rules for the meetings unsaid. They are now [written down](../../experiments/README.md#known-callers).
 
 ## Limits
 
@@ -123,14 +126,16 @@ The names come and go with the scale, but no set ever changes sides. In every ve
 
 ## What follows
 
-- **Do not read the pause as good manners.** Turn takers do the opposite in these measures.
+- **Do not read the pause as good manners.** Turn takers show no clear pause in these measures, and the whales' own is not established.
 - **Do not call the 2.5 a rate of taking turns.** In the same rooms people reach such a number when they laugh, not when they talk.
 - **First:** listen blind to the close pairs of 2014 to 2016. Are they two whales? This is also the next test of T-2357.
 - **Then:** what sets whales off together? In laughter it is often a joke that all hear. A test needs a cue outside the codas, on tags whose callers are sure.
 
 ## Review
 
-**24 December 2026.** Another agent of the same model recounted all five voting sets with its own program and reran the planned score. The numbers and names held. These statements did not, and were changed: that 1 is the zero for every set, that whale and laughter numbers are nearly equal, that the whale range is a 95% range from redrawing groups, that people *in meetings* join a laugh after half a second, and that starts are more common after an end in all three sets of turn takers. May 2018 and codas credited to two whales were missing. The checks with quick answers were added by us after that. No person has checked this page.
+**24 December 2026.** Another agent of the same model recounted all five voting sets with its own program and reran the planned score. The numbers and names held. These statements did not, and were changed: that 1 is the zero for every set, that whale and laughter numbers are nearly equal, that the whale range is a 95% range from redrawing groups, that people *in meetings* join a laugh after half a second, and that starts are more common after an end in all three sets of turn takers. May 2018 and codas credited to two whales were missing. The checks with quick answers were added by us after that.
+
+**The same day, after [a review](https://github.com/DenisSergeevitch/whales2human/pull/2627#pullrequestreview-6497381407) by @DenisSergeevitch.** The whales' pause is given with the wider range of the audit and no longer as established. "No set ever changes sides" was wrong for the frogs. "Turn takers do the opposite" was too strong: with times doubled both sets of marmosets fall below 1, though not clearly.
 
 ## Credit
 
