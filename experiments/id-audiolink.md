@@ -49,8 +49,7 @@ source identification follows.
 [Code](id_audiolink.py) · [Support](id-audiolink-support.csv)
 · [Triples](id-audiolink-triples.csv) · [Omissions](id-audiolink-summary.csv)
 
-Run `OPENBLAS_NUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiolink.py ../inputs`
-with S01/S07 (Sharma et al., Paradise et al. and DSWP, CC BY 4.0),
-local #2141 edges, #2144 anchors and sibling research-id-audioindependence.
+Run `OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_audiolink.py ../inputs`
+with S01/S07 (Sharma et al., Paradise et al. and DSWP, CC BY 4.0). Provide S01 DominicaCodas.csv under `../inputs/S01/` and S07 WAVs 1–362 under `../inputs/S07/`. Use Python 3.11, NumPy 2.4.6 and SciPy 1.17.1. Save [#2141 edges](https://github.com/DenisSergeevitch/whales2human/blob/8bd0d92fd00838201f765672404c3e37e4e1ff49/experiments/id-pcmfolds-edges.csv), [#2144 anchors](https://github.com/DenisSergeevitch/whales2human/blob/8bd0d92fd00838201f765672404c3e37e4e1ff49/experiments/id-sharedmarks-anchors.csv) and [#2534 components](https://github.com/alitsvin/whales2human/blob/9b268fb332c15303455960873776184ffd7c496f/experiments/id-audioindependence-components.csv) by original name under `../inputs/`.
 The component partition matches #2141 and the profiles match
 the stored #1754 features within 1e−12.

@@ -33,5 +33,5 @@ all three roles. Require profile >.5 and better than level and
 shape after every omission, with support, for consistent added
 discrimination. No independent caller inference.
 
-Run `OPENBLAS_NUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiolink.py ../inputs`
+Run `OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_audiolink.py ../inputs`
 with local audioindependence components and #2144 anchors.

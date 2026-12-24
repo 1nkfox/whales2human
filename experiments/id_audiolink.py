@@ -27,7 +27,7 @@ def write(key,rows):
         out.writerows(rows)
 
 
-meta = read(here.parent.parent/'research-id-audioindependence/experiments/id-audioindependence-components.csv',
+meta = read(root/'id-audioindependence-components.csv',
             '9b1fe8fbe91bc0fe04da1af61c01daa7a352df21de6d068fe8e22306028ffe7c')
 features = read(here/'id-pooledlag-features.csv','3948bbc6301399eaf31054cfd7277c903ef10c659bd0030dc7207a2a254b24e8')
 dc = dict(enumerate(read(root/'S01/DominicaCodas.csv',
