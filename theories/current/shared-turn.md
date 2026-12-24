@@ -42,7 +42,7 @@ The checks on tagging, turning, single pairs, size and currents were chosen afte
 - Whales more than a few hundred metres apart cannot see each other. Something they hear, or something in the water they share for a few hours, such as moving prey, may keep them together. So may a habit or untagged whales between them. **These data cannot tell the two apart.**
 - A forecast that uses only what the companion did an hour ago comes too late. That is why [its course](https://github.com/Danikanik/whales2human/blob/research/companion-course/theories/failed/companion-course.md) and [the way to it](https://github.com/Danikanik/whales2human/blob/research/towards-companion/theories/failed/towards-companion.md) did not help.
 - [Shared course](../../discoveries/shared-course.md) found a common course at depth, and no common changes within minutes. Here the changes are common within an hour.
-- *Later:* [T-2496](passing-strangers.md) compared strangers with companions in the Gulf of Mexico, by the day and not by the hour. Whales mostly apart before agree too (+0.59, companions +0.86). Company or place stays undecided there.
+- *Later:* [T-2496](passing-strangers.md) compared strangers with companions in the Gulf of Mexico, by the day and not by the hour. Whales mostly apart before agree too (+0.59, companions +0.86), though the longest of those meetings joined groups that had been near before. Company or place stays undecided there.
 - **A target for sound:** on tags with sound and position, look at the hour in which both whales turn, not at the next one.
 
 ## Limits

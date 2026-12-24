@@ -104,3 +104,14 @@ Without each season. Start within 16 or 25 km, or 20 to 40 km apart. Steps of 0.
 - Companions may be alike in sex and age, and so answer the same prey alike where a stranger does not. That rival stays.
 - "Place" would not say what it is: prey, current or shore.
 - Tagged whales are a few of each group. A stranger may travel with untagged companions of the other whale.
+
+## Added after the score, 24 December 2026
+
+Nothing above was changed. Review by @siriusfreak found these gaps. What each gives is on the [result page](../../theories/current/passing-strangers.md#how-near-the-verdict-is-to-the-others).
+
+- **Rule 8 makes the intervals too narrow.** Days of one meeting are not separate. Whole meetings should have been drawn. Strangers then have +0.59 (+0.15 to +0.80).
+- **"Strangers" of 2011.** The two groups had been 9 to 23 km apart on 21 July, before the meeting of August.
+- **Exploratory.** With the 2011 distances seen, a rule changed after that, and the files used before in #2418, this is a planned second look and not a held-out test. When this plan was pushed the program had already run on counts and made-up data, as the counts above show.
+- **Rule 3.** A joint day is a UTC day of the first whale's position. The first whale is the one whose name sorts first. "1 day before" goes by the clock.
+- **Rule 7.** Each day of a meeting of companions counts one inside each distance band, before the bands are weighted.
+- **Decision.** The longest meeting is the one with most days. There was no tie.
