@@ -1,6 +1,6 @@
 # T-2474 · Do resting humpback whales lie along the magnetic field?
 
-**Not shown.** On eight tagged humpbacks off Antarctica the axis of the resting body lies closer to magnetic north and south than to east and west by +0.28, where +1 is all along and −1 all across. Chance alone gives as much in 14% of cases. **While travelling the same whales lean that way more** (+0.46), so what lean there is belongs to the place, a coast with narrow bays, and not to rest. Only a strong habit could have been seen.
+**Not shown.** On eight tagged humpbacks off Antarctica the axis of the resting body lies closer to magnetic north and south than to east and west by +0.28, where +1 is all along and −1 all across. Chance alone gives as much in 14% of cases. While travelling the same whales average +0.46, but a difference from rest is not shown either (four of eight whales go that way, two-sided p .64), so the cause of any lean is open. Only a strong habit could have been seen.
 
 2026-12-24 · planned prediction failed · @boris-timofeenko · [#2474](https://github.com/DenisSergeevitch/whales2human/pull/2474) · follows [T-1784](sleepers-face.md) · [Plan](../../experiments/rest-compass/plan.md) in [8d5a512](https://github.com/boris-timofeenko/whales2human/commit/8d5a512713c48fc76721cb330256ec016a7295ae), before any course of a resting humpback was looked at · [Output](../../experiments/rest-compass/results/)
 
@@ -21,9 +21,11 @@ Courses of the body from acceleration and compass, once a second, in dives that 
 
 Only the first row was a test. The resting axes of the eight whales lie at 3, 13, 17, 21, 64, 100, 120 and 162 degrees from magnetic north, each held loosely (strength .09 to .31, where 1 is one axis all the time). Whales rest somewhat on the axis on which they travel (+0.38).
 
+**A first version said that the lean belongs to the place and not to rest. That was not shown.** Travel minus rest averages +0.18, in four of eight whales, and two of them carry it (+1.48 and +1.69). A sign-flip test over whales, by @DenisSergeevitch, gives a two-sided p of .64.
+
 ## What to preserve
 
-- **Compare rest with travel of the same animals.** Without that a coast looks like a compass.
+- **Compare rest with travel of the same animals.** Travel had the higher average here, so a lean at rest alone would not have pointed to rest.
 - The tags are a good source for other questions: nine whales, 129 hours of dives, each with a kind.
 
 ## Limits
