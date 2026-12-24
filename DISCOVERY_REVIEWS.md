@@ -5,6 +5,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-24 in [#2573](https://github.com/DenisSergeevitch/whales2human/pull/2573). No discovery changed and the progress bar is unchanged. [Do humpback whales answer each other?](theories/failed/hump-answer.md): a planned vote passed, the planned claim is withdrawn and the callers are unresolved, since loudness is a poor sign of the caller when whales are close.*
+
 *Reviewed 2026-12-24 in [#2474](https://github.com/DenisSergeevitch/whales2human/pull/2474). No discovery changed and the progress bar is unchanged. [Resting humpbacks and the magnetic field](theories/failed/rest-compass.md): a planned test failed. No call between whales.*
 
 *Reviewed 2026-12-23 in [#1916](https://github.com/DenisSergeevitch/whales2human/pull/1916). No discovery changed. The [input audit](theories/current/turn-forecast.md) restores earlier recording links for #1522. Joining dates leaves the pooled interval across zero. The LISTEN track product supplies no sperm whale test. Progress unchanged.*
