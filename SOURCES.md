@@ -378,6 +378,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @SeiOkami · [#2362](https://github.com/DenisSergeevitch/whales2human/pull/2362) | T-1662 follow-up · [Unit labels and unseen-unit splits](experiments/unit-split-annotations/README.md) | Reuse Sharma et al., Project CETI and Dominica Sperm Whale Project [S01](#s01-dominica-dialogues), pinned `DominicaCodas.csv`, and Vachon et al. [S28V](#s28v-caribbean-repertoires), v1 `FULL`, both SHA-256 verified. Join 2005–2016 calls by date, count and gaps and compare S01 `Unit` and FULL `SGUnit` and `FVUnit` using `REC` to block recording groups. See [earlier overlap audit](experiments/table-overlap.md). S01 table terms unclear, S28V CC BY 4.0. No source rows published. |
 | 2026-12-23 | @ormeilu · [#1823](https://github.com/DenisSergeevitch/whales2human/pull/1823) | [T02 · Which pulse confirmed the alarm?](theories/failed/pulse-origin.md) | Reuse [S04](#s04-may-recordings), Gubnitsky et al. with DSWP and CETI. Replay [#1808](https://github.com/DenisSergeevitch/whales2human/pull/1808) on 17 FLACs and first worksheets, add b19 and b21 for paired delay controls from [#749](theories/current/two-tag-labels.md). [File list and hashes](experiments/pulse-origin/plan.md). Measure frame prefixes, recurring waveforms and alternate peaks. Separate file terms unclear. No inputs redistributed. |
 | 2026-12-22 | @solucas1 · [#1747](https://github.com/DenisSergeevitch/whales2human/pull/1747) | [T-1747 Coda vowel and call length](theories/current/vowel-length.md) | Reuse Beguš et al. [S58B](#s58b-spectral-labels) `codamd.csv` (coda number, type, length, whale, manual class) and `codasp.csv` (automatic class), Assayag et al. [S19A](#s19a-retagged-deployment) `Tag`, `Date`, `TsTo`, `Duration`, `nClicks`, click intervals and `Focal`, and [S06](#s06-depth-and-posture) `p` and `fs` on eight tags (119b, 061b, 078a, 085a, 090a, 090b, 091a, 097a). [Checksums](experiments/vowel-length.sha256). The authors' R script was read for its model, not run. All dates are spent. No source rows published. |
+| 2026-12-24 | @makifag · [#2657](https://github.com/DenisSergeevitch/whales2human/pull/2657) | [T-2657 · Accent inside one clan](theories/current/accent-one-clan.md) | Dates, `FVUnit`, islands, click counts and gaps of [S28V](#s28v-caribbean-repertoires) FULL, checked by SHA-256, and the clan colors of figure S3 and tables S2 (units and groups) and S3 (encounters of EC2) in its supplement. Vachon, Hersh, Rendell, Gero and Whitehead, CC BY 4.0. No source rows or figures included. |
 | 2026-12-23 | @SeiOkami · [#2363](https://github.com/DenisSergeevitch/whales2human/pull/2363) | [T-841 follow-up](experiments/unit-count-balance/results.md) | Reuse [S28V](#s28v-caribbean-repertoires) FULL, the pinned Figshare v1 workbook from Vachon, Hersh, Rendell, Gero and Whitehead (2022), CC BY 4.0. Use calendar dates, FVUnit, LocName, REC and annotated click count for finished codas from ten 2010 Dominica dates. Credit the Dominica Sperm Whale Project field and annotation teams. Check the workbook SHA-256. No source rows or audio republished. |
 | 2026-12-22 | @boris-timofeenko · [#1756](https://github.com/DenisSergeevitch/whales2human/pull/1756) | [T-1756 Occasions of calls](theories/current/topic-words.md) | Reuse clans, places, dates, types and gaps of [S02](#s02-pacific-codas), units, dates and types of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`. In [S782M](#s782m-mediterranean-dialects) days and types were counted, and planted sets were run on dealt-out values. Its agreement was not scored. No new source and no source rows published. |
 | 2026-12-23 | @SeiOkami · [#2364](https://github.com/DenisSergeevitch/whales2human/pull/2364) | [T-354 follow-up · Mid-dive stroke agreement](theories/failed/concurrent-stroke-change.md) | Reuse Saana Isojunno and the 2005 and 3S field teams’ [S148M](#s148m-norwegian-minute-records) (`Manuscript_mtab_etab.Rd`, CC BY 4.0), Wensveen and colleagues and 3S-2019-OPS crews’ [S160W](#s160w-norway-2019-paired-tags) (`Supplementary_data.Rdata`, rev. `0a36e4c7`, separate supplement license unclear), and Kvadsheim, Lam and the cruise team’s [S164F](#s164f-double-deployments) via T-95 for duplicate-device exclusions. Verify the two SHA-256 digests in the [plan](experiments/concurrent-stroke-change/plan.md). Compare native minute stroke changes using tag, clock, baseline mask and pressure across concurrent and separate dives. No source rows published. |
@@ -4950,6 +4951,21 @@ uses FULL date, REC, FVUnit, NumClicks and ICI1–3. As in
 S2 and S3 to extend the EC2 audit to H and X, 2018–19. The reference
 openings are from S01. We derived unit and date means. No call
 sequence or attribution to individual animals from this catalogue.
+
+**Clans of the families.** The workbook has no clan column. Figure S3 of the supplement
+([rsos211737_si_001.docx](https://ndownloader.figshare.com/files/35110074),
+SHA-256 `a88ea7e59f682472efe14892d858a30d293a53fcc6bdb17561eafcccaed83408`,
+picture `word/media/image3.png`,
+SHA-256 `ebd96a25bf5803cd6f2c2c39901816ccf191ffd4dc3b2e52bd126bb83cf0f058`)
+gives the clan of every day by color: EC2 for days of 3, 4, 5, 6, 15, 16, 21, 22, EE, H,
+K, P and X, for the mixed days `12-Y` and `20-Y` and for one day of A, EC3 for all
+other days of 12, EC1 for the other named families. The labels under the red
+bar, left to right: A, 21, 16, 16, 5, 16, 5, 15, 15, UNK, UNK, 22, 4, 6, UNK, 12-Y, 4, P,
+K, K, EE, K, P, K, UNK, K, X, X, P, 20-Y, H, 4, 3, K. Under the yellow one: five days of
+12. Read by eye, twice, for
+[T-2657](theories/current/accent-one-clan.md) ([#2657](https://github.com/DenisSergeevitch/whales2human/pull/2657)). The paper names the
+volunteers who audited audio files: Sarah Kromberg, Zac MacMillan Kenny, Kristen Cyr,
+Natalie Colbourne and Abbey Lewis.
 
 ### S28V Caribbean codas
 

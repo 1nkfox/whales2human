@@ -52080,6 +52080,28 @@ Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag 
 - Independent verifier: [experiments/tempo-agreement-windows/check.py](tempo-agreement-windows/check.py)
 - Report: [theories/current/tempo-agreement-windows.md](../theories/current/tempo-agreement-windows.md)
 
+## Accent inside one clan
+
+[Page](../theories/current/accent-one-clan.md) · [Plan](accent-one-clan/plan.md) · [Second plan](accent-one-clan/plan-2.md) · [Saved output](accent-one-clan/results/)
+
+Python 3.11 or newer with NumPy, pandas and openpyxl. `check.py` needs only the standard library. Input: `rsos211737_si_002.xlsx` of [S28V](../SOURCES.md#s28v-caribbean-repertoires), SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`, checked by the programs.
+
+```sh
+curl -fLsS https://ndownloader.figshare.com/files/35056751 -o "$D/S28V.xlsx"
+E=experiments/accent-one-clan
+python3 -I $E/families.py "$D/S28V.xlsx" --counts
+python3 -I $E/families.py "$D/S28V.xlsx" --planted
+python3 -I $E/families.py "$D/S28V.xlsx" --real
+python3 -I $E/more.py "$D/S28V.xlsx"
+python3 -I $E/unseen.py "$D/S28V.xlsx" --known
+python3 -I $E/unseen.py "$D/S28V.xlsx" --score
+python3 -I $E/unseen.py "$D/S28V.xlsx" --clicks
+python3 -I $E/encounters.py "$D/S28V.xlsx"
+python3 -I $E/check.py "$D/S28V.xlsx"
+```
+
+Expect speed r +0.51 with p 0.0286 for the seven families, +0.59 with p 0.0250 when the days of one encounter are joined, 144 orders that keep 5, 15 and 16 together, and three new families between the sets. Each takes a minute or less. NumPy warns of a mean of an empty slice where no family has a call length.
+
 ## Names of clans and their accent
 
 [T-2419](../theories/current/clan-name-leak.md) · [plan](clan-name-leak/plan.md) · [program](clan-name-leak/run.py), [output](clan-name-leak/output.txt), [made-up whales](clan-name-leak/planted.txt) · [second program](clan-name-leak/check.py), [output](clan-name-leak/check-output.txt), [made-up whales](clan-name-leak/check-planted.txt) · [after the score](clan-name-leak/after.py), [output](clan-name-leak/after-output.txt) · [random starts](clan-name-leak/starts.py), [output](clan-name-leak/starts.txt) · [reviewer's program](clan-name-leak/review.py), [output](clan-name-leak/check.txt). Python 3.12 with NumPy 2.5. Input: the Pacific table of [S02](../SOURCES.md#s02-pacific-codas).
