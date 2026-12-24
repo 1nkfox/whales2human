@@ -175,3 +175,20 @@ also do this on the original 5,000. A positive gain overall and under
 every omission in the broader set would support a stable improvement in
 this archive. Otherwise report the instability or loss. This cannot undo
 the grid's selection on the last surviving marks or establish who clicked.
+
+### 24 December 2026, after both scores — possible shared encounter
+
+The intact refit gave −0.103% on 6,126 rows. A refresh found concurrent
+[#2569](https://github.com/DenisSergeevitch/whales2human/pull/2569),
+opened seconds after this draft. It shares all eight dates but tests transfer
+to omitted cases using intact histories. Our primary contrast uses joined
+histories, fixed predictions and alternate targets on identical rows.
+Our supplementary check refits across the broader sample within the old grid.
+Do not count either as independent support for the other.
+
+Following the link in that plan to [T-1804](../social-brake-plan.md),
+treat 31 March and 1 April 2015 as potentially one encounter. Keep the
+published eight-way replay. As a conservative check at nominal offsets,
+pool the two dates into one of seven groups for all training, weighting,
+scale matching and exclusions. Rerun the same comparisons, leaving one
+whole group out at a time. Report any change in the conclusions.

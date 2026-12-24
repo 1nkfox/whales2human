@@ -92,6 +92,7 @@ def bins(track, other, good, edges):
 
 def dataset(tags, stress):
     records, groups, labels = [], [], []
+    intact_rows, intact_groups = [], []
     print("offset change", stress, "s")
     # Directed counts. The history and the future belong to consecutive bins.
     total = np.zeros(5, dtype=int)
@@ -120,6 +121,14 @@ def dataset(tags, stress):
                 if h1[k] is None or h2[k] is None:
                     continue
                 counts[1] += 1
+                if not stress:
+                    # Supplementary follow-up. Future B alone supplies the outcome.
+                    t, z = (right if receiver == y else left).T
+                    lo, end = t.searchsorted([edges[k+1] + .15, edges[k+2]])
+                    intact = measure(t, z, np.arange(lo, end))
+                    if intact is not None:
+                        intact_rows.append((*h2[k], h1[k][0], intact[0]))
+                        intact_groups.append(x[:-1])
                 if f2[k+1] is None:
                     continue
                 counts[2] += 1
@@ -133,11 +142,12 @@ def dataset(tags, stress):
         total += counts
         print(x, y, "grid/history/B/both/rotation", *counts)
     print("total", *total)
-    return np.asarray(records), np.asarray(groups), labels
+    return (np.asarray(records), np.asarray(groups), labels,
+            np.asarray(intact_rows), np.asarray(intact_groups))
 
 
 def forecasts(data, dates):
-    """Return p and q, each trained only against J on other dates."""
+    """Train on other dates. Column 5 holds J (I in the supplementary refit)."""
     y = data[:, 5]
     predictions = np.empty((len(y), 2))
     for date in np.unique(dates):
@@ -213,8 +223,30 @@ def fmt(row, digits=6):
     return " ".join(f"{v:+.{digits}f}" for v in row)
 
 
+def refit(data, dates, name):
+    """Post-score check. Train directly for intact B and use its own baseline."""
+    print("refit", name, len(data))
+    for omit in [None, *np.unique(dates)]:
+        active = dates != omit
+        rows, days = data[active], dates[active]
+        prediction = forecasts(rows, days)
+        losses = (rows[:, 5, None] - prediction)**2
+        by_date = []
+        for day in np.unique(days):
+            here = days == day
+            first, second = losses[here].mean(axis=0)
+            by_date.append([first, second])
+            if omit is None:
+                print(day, here.sum(), "gain %", fmt([100 * (1 - second / first)]))
+        b, both = np.mean(by_date, axis=0)
+        print("omit", omit, "MSE", fmt([b, both], 9), "gain %", fmt([100 * (1 - both / b)]))
+        if omit is None:
+            diff = losses[:, 0] - losses[:, 1]
+            print("win loss tie", (diff > 0).sum(), (diff < 0).sum(), (diff == 0).sum())
+
+
 def audit(tags, stress):
-    data, dates, labels = dataset(tags, stress)
+    data, dates, labels, extra, extra_days = dataset(tags, stress)
     units = np.unique(dates)
     if len(units) != 8:
         raise ValueError("Missing date")
@@ -239,6 +271,10 @@ def audit(tags, stress):
         passes = (margin > 0) & (np.asarray(results)[:, 0] > 0)
         print(name, "full and eight refits", "".join("Y" if p else "N" for p in passes),
               "minimum half-gain minus I", fmt([margin.min()]))
+
+    if not stress:
+        refit(data[:, [0, 1, 2, 3, 4, 7]], dates, "matched")
+        refit(extra, extra_days, "B-only follow-up")
 
 
 if __name__ == "__main__":
