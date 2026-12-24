@@ -267,6 +267,8 @@ python3 -I experiments/pacific_campaign_measurement_check.py "$D/S02/pacific_cod
 
 Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks and 574 cell-blocks. Duration sums match exactly. At 1, 0.1 and 0.01 ms, the planned median cell ratios are `5.40`, `4.20` and `2.30` over `103`, `125` and `126` nonzero denominators. The original ratios of aggregate medians were `28.53`, `6.32` and `3.95`. The independent rational recount reproduces the block counts and shares, both ratio summaries and all location omissions. The 0.01 ms grid has 103 larger, 43 tied and 31 smaller cells. The checker also prints the three corrected exact ties. See the [result](../theories/current/pacific-campaign-measurement.md) for omission ranges and the arithmetic correction.
 
+[Galápagos rhythm at fixed click count](../theories/failed/galapagos-archive-rhythm.md#replay) gives the pinned S02/S19 replay and independent check for the T-201 follow-up.
+
 
 See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continuation forecasts.
 
@@ -2466,6 +2468,10 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
+
+[T-2523 · Day-end photo lists remove 42 wrong names at the cost of 47 correct answers](id-sightfilter.md)
+
+[T-2522 · Only one S01 rhythm and unit supports two repeat names on four later dates](id-paircoverage.md)
 
 [T-2510 · The paired rhythm advantage reverses without 5562](id-contextpairs.md)
 
