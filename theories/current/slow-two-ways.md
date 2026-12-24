@@ -39,7 +39,7 @@ With no reaction the verdict was "no hidden change" in 307 of 500 trials and "op
 
 ## After the test: two listeners that exchange roles
 
-Looked at after the score, following a note that ChatGPT wrote for the owner. No rule of the plan and no verdict. [Program](../../experiments/slow-two-ways/after.py), [output](../../experiments/slow-two-ways/after.txt). The note's own program gives the same numbers for the split and the exchange.
+Looked at after the score, following a note that ChatGPT wrote for the owner. No rule of the plan and no verdict. [Program](../../experiments/slow-two-ways/after.py), [output](../../experiments/slow-two-ways/after.txt). The note's own program, [`audit_2748.py`](../../experiments/slow-two-ways/audit_2748.py), is kept unchanged. It gives the same numbers for A, the split and the exchange ([output](../../experiments/slow-two-ways/audit.txt)).
 
 The reactions put in above are the strongest there can be. The caveat of T-2038 names another one: one whale stops while another begins. So in the tables with moved bouts one pair of listeners, 30 degrees apart or more, exchanged their minute after the onset. Their sum stays the same in every step, and the mean of T-2038 cannot move.
 
@@ -99,6 +99,7 @@ python3 -I recount.py ../slow-listeners 2022 2024               # 8 s
 python3 -I ways.py plant ../slow-listeners 2022 2024 --frozen
 python3 -I toy.py                                               # an hour, the made-up tables
 python3 -I after.py ../slow-listeners                           # 20 s, after the test
+python3 -I audit_2748.py ../slow-listeners                      # 5 s, the program of the note
 ```
 
 Standard library only, tested with Python 3.13. Expect **-0.0124 (-0.0321 to +0.0051)** and "open" ([test](../../experiments/slow-two-ways/test.txt), [2023](../../experiments/slow-two-ways/development.txt)).
