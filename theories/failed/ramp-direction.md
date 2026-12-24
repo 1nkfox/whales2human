@@ -78,6 +78,20 @@ direction, uncertainty, omission and motion criteria. Rotations can
 disrupt cue–predictor associations, and group bootstrap intervals do
 not capture dependence between deployments or training folds.
 
+The plan fixes the seed and uniform offset distribution but leaves the
+order of random draws open. To reproduce the published counts, start
+a fresh NumPy `rng = Generator(PCG64(5327))` for each collection. Visit
+dives in lexical order by `(deployment_id, dive_id)` for DSWP and
+`(unit_id, dive_id)` for CETI. For each dive, sort its n eligible rows
+by buzz order and call `rng.integers(0, n, size=1999)` once. Position
+*k* in each dive's vector gives its offset for rotation *k*.
+
+An [independent recount from the plan](https://github.com/DenisSergeevitch/whales2human/pull/2395#pullrequestreview-6493137756)
+found 10/1,999 DSWP and 1,901/1,999 CETI rotations as good or better.
+Applying the planned add-one rule to those counts gives .0055 and .951.
+Both stay on the same side of the .05 threshold as the published
+values, so neither verdict changes.
+
 The largest weighted DSWP help was row 2379 (baseline .171 → .299 for
 a change). Its largest harm was row 1053 (.274 → .345 for persistence).
 CETI row 132 was the largest help (.772 → .746 for persistence), and
