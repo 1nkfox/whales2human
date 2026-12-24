@@ -1,0 +1,147 @@
+"""T-2648. Can the same tag distinguish the original and reversed gaps?"""
+
+import csv
+import hashlib
+import sys
+from itertools import product
+from pathlib import Path
+
+import numpy as np
+from scipy.io import loadmat
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from score import source, template, vector  # noqa: E402
+
+DAYS = (
+    ("sw14_106a", "sw14_106b"),
+    ("sw14_114a", "sw14_114b"),
+    ("sw15_085a",),
+    ("sw15_097a",),
+    ("sw15_100a", "sw15_100b"),
+    ("sw16_103a",),
+    ("sw16_115b",),
+    ("sw16_133a",),
+    ("sw16_134a",),
+)
+
+
+def blocks(t, on, off):
+    early, late = [], []
+    mid = (on + off) / 2
+    remainder = wear = buffer = 0
+    g = np.diff(t)
+    for run in np.split(t, np.flatnonzero((g < 0.25) | (g > 1.5)) + 1):
+        n, r = divmod(len(run), 48)
+        remainder += r
+        for x in run[: 48 * n].reshape(n, 48):
+            if x[0] < on + 48 or x[-1] > off - 48:
+                wear += 1
+            elif x[-1] < mid - 60:
+                early.append(x)
+            elif x[0] > mid + 60:
+                late.append(x)
+            else:
+                buffer += 1
+    assert len(t) == remainder + 48 * (wear + buffer + len(early) + len(late))
+    print(
+        "marks/remainder/wear/buffer/train/test",
+        len(t),
+        remainder,
+        wear,
+        buffer,
+        len(early),
+        len(late),
+    )
+    return early, late
+
+
+def compare(data, rate, early, late):
+    d = np.diff(data.astype(float), 2, axis=0)
+    w = template(np.stack([vector(d, t, rate) for t in early]))
+    votes = []
+    for t in late:
+        decoy = t.copy()
+        decoy[1:-1] = t[0] + t[-1] - t[-2:0:-1]
+        diff = vector(d, t, rate)[:3] @ w - vector(d, decoy, rate)[:3] @ w
+        votes.append(0.5 + 0.5 * np.sign(diff))
+    return np.array(votes)
+
+
+def check(path, digest):
+    with path.open("rb") as f:
+        if hashlib.file_digest(f, "sha256").hexdigest() != digest:
+            raise ValueError(path.name)
+
+
+def main(table, folder):
+    if not __debug__:
+        raise RuntimeError("Enable assertions for the sample checks")
+    check(Path(table), source.edge.SHA256)
+    wear = source.LABELS / "deployments.csv"
+    assert (
+        hashlib.sha256(wear.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        == source.WEAR
+    )
+    with wear.open() as f:
+        bounds = {
+            r["tag"]: (int(r["on_whale_s"]), int(r["off_whale_s"]))
+            for r in csv.DictReader(f)
+        }
+    pins = {
+        name: h
+        for h, name in map(
+            str.split, (source.LABELS / "inputs.sha256").read_text().splitlines()
+        )
+    }
+    aliases = {
+        tag: tag + "d" if tag == "sw16_134a" else tag for day in DAYS for tag in day
+    }
+    clicks = source.next_click.read(table, aliases.values())
+    scores, all_rows = {}, []
+    print("Hits: original order against reversal, -17, +17, magnetometer")
+    for day in DAYS:
+        rates = []
+        for tag in day:
+            rate, ext = (12.5, 13) if tag == "sw16_134a" else (10, 10)
+            path = Path(folder) / f"{tag}prh{ext}.mat"
+            check(path, pins[path.name])
+            raw = loadmat(path, variable_names=["A", "M", "fs"], squeeze_me=True)
+            assert raw["fs"] == rate and raw["A"].shape == raw["M"].shape
+            print(tag, end=" ")
+            early, late = blocks(clicks[aliases[tag]], *bounds[tag])
+            if min(len(early), len(late)) < 20:
+                print("  abstain")
+                continue
+            a, m = [compare(raw[key], rate, early, late) for key in ("A", "M")]
+            rows = np.column_stack([a, m[:, 0]])
+            misses = np.flatnonzero(rows[:, 0] == 0) + 1
+            print(
+                "  hits",
+                rows.sum(0),
+                "ties",
+                (rows == 0.5).sum(0),
+                "first miss",
+                next(iter(misses), None),
+            )
+            all_rows.append(rows)
+            rates.append(rows.mean(0))
+        if rates:
+            scores[day[0][:-1]] = np.mean(rates, 0)
+    print("dates", scores)
+    rows = np.vstack(all_rows)
+    print("pooled hits", rows.sum(0), "of", len(rows))
+    x = np.array(list(scores.values()))
+    print("equal date", x.mean(0))
+    diff = x[:, 0] - x[:, 1:3].mean(1)
+    print("above shifts", (diff > 0).sum(), "of", len(x))
+    print("without each", (x.sum(0) - x) / (len(x) - 1))
+    null = [np.mean(diff * signs) for signs in product((-1, 1), repeat=len(x))]
+    print("date flips", np.sum(null >= diff.mean()), "of", len(null))
+    both = [v for k, v in scores.items() if k in ("sw16_133", "sw16_134")]
+    if len(both) == 2:
+        print("May together", (x.sum(0) - np.mean(both, 0)) / (len(x) - 1))
+
+
+if __name__ == "__main__":
+    np.set_printoptions(precision=8, linewidth=120)
+    main(*sys.argv[1:])

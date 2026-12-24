@@ -180,14 +180,14 @@ def native(tag, t):
     return t
 
 
-def vector(d, t):
-    at = 10 * (t[None, :] + np.array(SHIFTS)[:, None])
+def vector(d, t, rate=10):
+    at = rate * (t[None, :] + np.array(SHIFTS)[:, None])
     i = np.floor(at).astype(int)
     # d[i-1] is centered on i.
     ix = i[:, :, None] + np.arange(-3, 2)
     f = (at - i)[:, :, None, None]
     x = d[ix] * (1 - f) + d[ix + 1] * f
-    assert np.isfinite(x).all()
+    assert ix.min() >= 0 and ix.max() + 1 < len(d) and np.isfinite(x).all()
     return unit(x.reshape(len(SHIFTS), len(t), 15)).mean(1)
 
 
@@ -196,17 +196,18 @@ def template(v):
     cov = np.cov(x.T, bias=True)
     cov += np.eye(15) * (0.1 * cov.trace() / 15)
     w = np.linalg.solve(cov, x.mean(0))
+    assert w @ cov @ w > 0
     return w / np.sqrt(w @ cov @ w)
 
 
-def votes(v, w):
+def votes(v, w, mirrored):
     # rows × tag × sensor × shift × coordinate
     own = np.einsum("ntskc,tsc->ntsk", v, w)
 
     def swapped(sign):
         return np.einsum("ntc,tc->nt", v[:, :, 0, 0] * sign, w[::-1, 0])
 
-    flip = np.tile([-1, 1, 1], 5)
+    flip = np.tile([-1, 1, 1], 5) if mirrored else 1
     scores = np.dstack([own[:, :, 0], own[:, :, 1, 0], swapped(1), swapped(flip)])
     return 0.5 + 0.5 * np.sign(scores[:, 0] - scores[:, 1])
 
@@ -255,10 +256,11 @@ def listing(tags, streams, sensors, offset, mid, records):
         [np.bincount([j for j, _ in side], minlength=2) for side in blocks]
     )
     print("  early/late by list", sizes)
-    if sizes.min() < 20:
-        print("  insufficient two-way calibration")
-        return np.full(8, np.nan)
-    for side in blocks:
+    mirrored = tags[1] == "sw14_119b"
+    for side, size in zip(blocks, sizes, strict=True):
+        if size.min() < 20:
+            weights.append(None)
+            continue
         vv = np.stack([v for _, v in side])
         tag = np.array([j for j, _ in side])
         weights.append(
@@ -267,16 +269,17 @@ def listing(tags, streams, sensors, offset, mid, records):
             )
         )
     for side, w in zip(blocks, weights[::-1], strict=True):
-        result = votes(np.stack([v for _, v in side]), w)
+        if w is None:
+            print("  no opposite calibration for", len(side), "blocks")
+            continue
+        result = votes(np.stack([v for _, v in side]), w, mirrored)
         for (j, _), x in zip(side, result, strict=True):
             hits[j].append(x if j == 0 else 1 - x)
     rates = []
     for tag, rows in zip(tags, hits, strict=True):
         print(tag, "hits of", len(rows), np.sum(rows, 0))
-        rates.append(np.mean(rows, 0))
-    if tags[1] != "sw14_119b":
-        for r in rates:
-            r[-1] = r[-2]
+        if rows:
+            rates.append(np.mean(rows, 0))
     for k, c in enumerate(chains, 1):
         name = edge.maker(*streams, c)
         v = features((c[:, 0], c.sum(1) - offset))
@@ -284,7 +287,10 @@ def listing(tags, streams, sensors, offset, mid, records):
             print("lost chain", k, v)
             continue
         w = weights[int((c[0, 0] + c[-1, 0]) / 2 < mid)]
-        row = votes(v[None], w)[0]
+        if w is None:
+            print("lost chain", k, "no calibration")
+            continue
+        row = votes(v[None], w, mirrored)[0]
         print(
             "chain",
             k,
@@ -293,6 +299,9 @@ def listing(tags, streams, sensors, offset, mid, records):
             "votes",
             *("1" if x == 1 else "2" if x == 0 else "=" for x in row[:-1]),
         )
+    if sizes.min() < 20:
+        print("  insufficient two-way calibration")
+        return np.full(8, np.nan)
     return np.mean(rates, 0)
 
 
