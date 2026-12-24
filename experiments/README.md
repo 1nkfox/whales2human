@@ -3434,7 +3434,7 @@ The default preserves the original **127 unique recipient starts**, 24 fast and 
 
 ## Galápagos short-coda date weighting
 
-[T-201 follow-up](https://github.com/DenisSergeevitch/whales2human/pull/2516) · [Plan](galapagos-date-weight-plan.md) · [Result and replay](galapagos-date-weight.md). On previously used S03 and historical S02 dates the equal-date share of codas with at most five clicks differed by 22.08 percentage points. Under twofold bounds on each date's weight, the worst-case gap was +1.84 points and could cross zero at a 2.1363 multiplier. Dropping 1987 reversed the twofold result.
+[T-201 follow-up](https://github.com/DenisSergeevitch/whales2human/pull/2516) · [Plan](galapagos-date-weight-plan.md) · [Result and replay](galapagos-date-weight.md). On previously used S03 and historical S02 dates the equal-date share of codas with at most five clicks differed by 22.08 percentage points. Under twofold bounds the worst-case gap was +1.84 points on the frozen 103-date historical subset. Dropping 1987 reversed the result. The [post-review recheck](galapagos-date-weight.md#post-review-historical-coverage) gave −0.05 points on the full 123-date #201 archive and a tipping multiplier of 1.9964.
 
 ## Galapagos clan mixture
 

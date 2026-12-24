@@ -2,7 +2,7 @@
 
 2026-12-24 · T-201 follow-up · @SeiOkami with OpenAI Codex · [PR #2516](https://github.com/DenisSergeevitch/whales2human/pull/2516) · [Frozen plan](galapagos-date-weight-plan.md)
 
-The share of annotated codas with at most five clicks was **69.92% in 2023 and 47.84% in the historical subset** when each recording date counted equally. Allowing each date weight to range from half to twice its equal-date weight left a worst-case difference of **+1.84 percentage points**. The difference could reach zero at a multiplier of **2.1363**. This describes the observed dates. The twofold conclusion reversed when 1987 was omitted and its resampling interval crossed zero.
+The share of annotated codas with at most five clicks was **69.92% in 2023 and 47.84% in the frozen 103-date historical subset** when each recording date counted equally. Within half to twice the equal-date weight, the worst-case difference was **+1.84 percentage points** on that subset, with a tipping multiplier of **2.1363**. The twofold conclusion reversed when 1987 was omitted, and its resampling interval crossed zero. A [post-review check on the full historical archive](#post-review-historical-coverage) gave **−0.05 points** at twofold weights and a tipping multiplier of **1.9964**.
 
 ## Comparison
 
@@ -24,7 +24,27 @@ At multiplier \(R\), each of an archive's \(D\) date weights can range from \(1/
 
 The weights are a sensitivity scenario. Observation times, detection of entirely missed codas and differences in annotation within a date remain unmeasured. The dates need not represent independent whales or social groups. A direct test requires documented recording effort and independent coda marking on comparable Galápagos recordings.
 
-## Reproduce
+## Post-review historical coverage
+
+24 December 2026. [Review](https://github.com/DenisSergeevitch/whales2human/pull/2516#pullrequestreview-6490285577) found that the twofold conclusion changes when the 361 historical annotations outside the GAL-SST subset are restored. We independently rebuilt the historical date counts from the pinned S02 v2 CSV. For the full roster, take all `loc=GAL` annotations with a nonempty interval vector, use the CSV calendar date and count one plus the number of intervals after stripping trailing zeros as in #201. The intermediate roster restores the 306 annotations lacking a clan label and retains the GAL-SST year consistency and 1982-or-later screens. Restoring the remaining 55 rows adds 54 from the 1978 date and the single conflicting-year row, grouped by its reported date. The rebuilt frozen counts agree on every date with the tracked histograms.
+
+| Historical roster | Short / total | Dates | Equal-date gap (points) | Worst-case twofold gap (points) | Tipping multiplier |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen GAL-SST subset | 4,862/10,598 | 103 | +22.08 | +1.84 | 2.1363 |
+| Restore the rows without clan labels | 4,988/10,904 | 121 | +21.02 | −0.44 | 1.9711 |
+| Full #201 Galápagos archive | 5,008/10,959 | 123 | +21.51 | −0.05 | 1.9964 |
+| Restored missing-clan rows, excluding one-annotation dates | 4,987/10,903 | 120 | +21.44 | +0.23 | 2.0153 |
+| Full #201 archive, excluding one-annotation dates | 5,007/10,957 | 121 | +21.54 | +0.34 | 2.0230 |
+
+Adding the dates with no clan assignments lifts the maximum historical share under the same weight bounds from 59.75% to 62.02%, above the unchanged modern minimum of 61.59%. The maximum is 61.64% with the full historical roster. The rule weights a date's observed share independently of how many annotations it contains, so a date represented by only one coda can take the same maximum weight as a well-sampled date. Removing the singleton date 2000-05-04 from the intermediate roster, and both singleton dates from the full roster, moves the bounds back across zero. These post hoc comparisons show how the twofold verdict depends on historical coverage and very sparse dates. Equal-date gaps remain above 21 points in every comparison. The original positive bound applies to its 103-date subset only.
+
+Reproduce the added comparison with the original S03 CSV and pinned S02 v2 `pacific_coda_data.csv` (SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`). The script verifies the frozen date counts, applies the same weight bounds with a closed-form rank calculation, and prints each gap and a tipping bracket. No date was reserved for this diagnostic.
+
+```sh
+python -I -X utf8 experiments/galapagos_date_weight_full.py --galapagos /path/to/codasp.galapagos.20260423.csv --pacific /path/to/pacific_coda_data.csv
+```
+
+## Reproduce the frozen subset
 
 Use Python 3.11 or later and retrieve the pinned S03 CSV from the source ledger. Supply it explicitly and run from the repository root. The historical histograms are already tracked. The scorer prints exact fractions for the reported estimates. The checker reads both files independently and verifies the bounds using the number of fully weighted dates and at most one partially weighted date. It also reproduces the deletion ranges and both resampling intervals.
 
