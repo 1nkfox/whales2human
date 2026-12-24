@@ -55,11 +55,11 @@ with fixed greedy selections and checks each interval's endpoints
 by direct search. Counts average uniformly within file. Drop_day
 omits the query date and drop_any omits the date in any trial role,
 keeping the original historical widths. Inputs include #2141,
-#2144, audioscreen ed615e7cd and audioblindpulse 9248d3f8d, reusing
+#2144, audioscreen d85428cce and audioblindpulse 55cb16dfe, reusing
 Dominica Sperm Whale Project materials via Sharma et al.
 [S01](../SOURCES.md#s01-dominica-dialogues) and Paradise et al.
 [S07](../SOURCES.md#s07-wham-clips).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiopriorspan.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiopriorspan.py ../inputs
 ```

@@ -1,6 +1,6 @@
 # Does an earlier duration median replace the privileged search width?
 
-Exploratory @alitsvin check after audioblindspan 33595dd4c. Its
+Exploratory @alitsvin check after audioblindspan 46693554c. Its
 endpoint oracle and a centered window with true span width selected
 the same peaks. Blindpadding tested catalogue margins, audioblindpulse
 used full pre-cut files. Here use no target-specific width and test
@@ -9,7 +9,7 @@ dependence on centering with every equal-width position.
 Freeze the [same search, guard, 43 queries, 12 unmixed queries,
 references, coverage and weights](id-audiopriorspan-parent.md).
 Use the median S01 Duration in seconds over strictly earlier dates
-among the 231 linked 2005 clips passing audioscreen ed615e7cd,
+among the 231 linked 2005 clips passing audioscreen d85428cce,
 with CodaType 1+1+3 and five annotated clicks. Count each eligible
 clip once, include all historical names and use no test-day labels
 or marks. Convert the median to samples by multiplying by 44,100

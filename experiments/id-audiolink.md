@@ -64,6 +64,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Supplying the series duration](id-audioblindspan.md) yields 97 of 215 marks versus 85 across whole clips. Centering the window with the same known width reproduces every endpoint-informed choice. Of 130 unmatched peaks, 95 were inside the series.
 
+[Historical median width](id-audiopriorspan.md) recovers 81 of 215 marks. Centering beats uniformly random placement on these pre-cut files. All 43 durations equal the annotated series plus one second within one sample.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466
