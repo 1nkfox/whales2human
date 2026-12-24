@@ -24,7 +24,7 @@ A click joins an "animal" if it comes within 5 s and 30° of that animal's last 
 | **Without directions of exactly ±90°, planned** | 3,199 | 2,985 | **2 of 23** |
 | As many clicks removed at random, after the score | | | 17.4 of 23, mean of 10 draws |
 
-By the rule fixed before the score, the published result **rests on the failed directions**. Fewer clicks alone do not explain it. A click at ±90° stands on one side of 81% of all turns.
+By the rule fixed before the score, the published result **rests on the failed directions**, as the plan calls them. What we can show is narrower: it rests on directions at the edge of the scale. Fewer clicks alone do not explain it. A click at ±90° stands on one side of 81% of all turns.
 
 ## Why we call them failed
 
@@ -71,10 +71,12 @@ The labels themselves carry no sign of turns. Dealing the directions anew gives 
 - A click at ±90° may be a real second whale. Then removing it removes true turns.
 - Two recordings, T70 and T104, still pass. They have the most tracks, 49 and 43.
 - The three empty files could add at most three recordings.
-- The other results of the paper are not tested. It reports itself that the clicks show no coda-like types and no matching.
+- Only the rate of click turns is tested. The other results of the paper, such as the matches between whole bursts of clicks, are not. It reports itself that the clicks show no coda-like types and no matching.
 
 ## Checks
 
-A second program by the same agent, with its own reader and the recorder's sample clock instead of clock time, gives the same 10,957 and 3,199 turns and the same 21 and 2 recordings ([output](../../experiments/kogia-alternation/check.txt)). It did not repeat the short shifts or the simulations. No person has checked this.
+A second program by the same agent, with its own reader and the recorder's sample clock instead of clock time, gives the same 10,957 and 3,199 turns and the same 21 and 2 recordings ([output](../../experiments/kogia-alternation/check.txt)). It did not repeat the short shifts or the simulations.
+
+The maintainer, @DenisSergeevitch, [counted again independently](https://github.com/DenisSergeevitch/whales2human/pull/2381) on 24 December 2026 and got the same 10,957 and 3,199 turns and the same 21 and 2 recordings. In that count one simulated whale with failing directions passed the published test in 49% of trials (44% here) and in none after the removal. The review also asked us to keep the paper's burst matches out of this result, and to say in the log that a failure of the directions is not confirmed.
 
 Data: Austin, Kiszka, Coero Borga, Caputo, Paredes-Torres and May-Collado, [S1313K](../../SOURCES.md#s1313k-kogia-burst-timing-calibration). Earlier use here, for calibration only: @hey-dmitri, [#1313](burst-end-calibration.md) and [#1346](prefix-opportunity-calibration.md).
