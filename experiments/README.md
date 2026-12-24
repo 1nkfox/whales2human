@@ -51204,6 +51204,7 @@ python3 -I $E/after.py $T $W $G                    # after.txt
 python3 -I $E/check.py $T $W/bars.csv              # check.txt
 python3 -I $E/review_check.py $T $W $G             # review_check.txt, 2 minutes
 python3 -I $E/recheck.py $T $W $G 280              # recheck.txt, 2 minutes
+python3 -I $E/drawn_only.py $T $W                  # drawn_only.txt, 41 visits from the coarse drawing, 3 with exact times
 ```
 
 Expect `no. visits 85 (mirror 77), weeks 63` and `+0.067 (-0.113 to +0.234)` from the score, `+0.074 (-0.105 to +0.249)` for the comparison days as the plan words them, and `answers {'yes': 0, 'no': 10, 'undecided': 30}` once doubtful days are moved. `after.py` prints a harmless warning to the error stream. Fixed seeds, no manual step. The axes of the drawings were set by hand once and are in the program.

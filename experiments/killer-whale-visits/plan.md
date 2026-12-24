@@ -148,7 +148,7 @@ python3 -I visits.py AllSites_HourlyBinaryData.csv WORK score
 
 - The drawn sperm whale clicks correlate with the hourly table at .68 to .89 on the day given, and at .40 or less one day off.
 - Bars that run into midnight go on the next day in 14 of the 14 cases where a bar starts at 0 h within two days. In 7 more there is none.
-- **Of the 44 exact times that hit a bar, 27 are from Quinault, which gives no scored visit.** In the Gulf it is 17 of 24, at CB 12 of 15, and in the drawing of 2017 to 2019 at CB 1 of 2. That drawing carries 44 of the 85 scored visits.
+- **Of the 44 exact times that hit a bar, 27 are from Quinault, which gives no scored visit.** In the Gulf it is 17 of 24, at CB 12 of 15, and in the drawing of 2017 to 2019 at CB 1 of 2. That drawing carries 41 of the 85 scored visits. (Corrected on 24 December 2026 after a review by @DenisSergeevitch: we first wrote 44, but three visits after 2016 have exact times, see [drawn_only.txt](results/drawn_only.txt).)
 - There a day is 1.4 pixels high. 37% of the bars lie more than 0.3 days from the middle of their day. If the place within the day were pure chance, it would be 40%. ([review_check.txt](results/review_check.txt), part 4)
 
 **5. Trials.** Moved visits could land on each other, about 36 pairs per set. With visits kept apart, 280 sets per row ([recheck.txt](results/recheck.txt), part 4):

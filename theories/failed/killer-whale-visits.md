@@ -2,7 +2,7 @@
 
 **No clear silence, but no safe "no" either.** Killer whales sometimes attack sperm whales. When researchers off Norway played killer whale sounds to sperm whales, those that were hunting clicked less or fell silent. We asked if the same is seen when real killer whales pass a recorder on the sea floor off Alaska. In the hours after their calls began, sperm whales clicked in 36% of the 5-minute pieces of time. On nearby days that began the same way it was 39%. So about **7% of the clicking was missing, with a range from 11% more to 24% missing**.
 
-**The rule fixed before the score printed "no, not by a quarter". We do not stand behind that "no".** The range ends a hair below the limit of 25%. And half of the visits were dated from a drawing too coarse to be sure of the day. When its doubtful days are shifted at random, the answer turns to "undecided" in 30 of 40 tries.
+**The rule fixed before the score printed "no, not by a quarter". We do not stand behind that "no".** The range ends a hair below the limit of 25%. And nearly half of the visits were dated from a drawing too coarse to be sure of the day. When its doubtful days are shifted at random, the answer turns to "undecided" in 30 of 40 tries.
 
 **What we can say:** at this place, a visit of killer whales is no example of how a strong reaction to a known sound looks on one microphone. That was our hope. This does not show that sperm whales ignore killer whales. Most callers there probably eat fish.
 
@@ -33,7 +33,7 @@ A minus means more clicking than expected. "Mirrored" starts from the last call 
 
 All of this was found after the score.
 
-**The day of many visits is uncertain.** 44 of the 85 visits come from one drawing of two years (2017 to 2019), where a day is only 1.4 pixels high. A visit put on the wrong day hides a reaction and so pushes the test towards "no".
+**The day of many visits is uncertain.** 41 of the 85 visits come from one drawing of two years (2017 to 2019), where a day is only 1.4 pixels high. Three more visits after 2016 have exact times printed on example pictures. A visit put on the wrong day hides a reaction and so pushes the test towards "no".
 
 - 37% of the bars in that drawing lie more than 0.3 days from the middle of their day. If the place within the day were pure chance, it would be 40%.
 - The sperm whale drawing of the same report can be checked against the hourly table. Long bars near the middle of a day fit best on the day we gave them in 67% of 36 cases, bars near the edge in 36% of 25.
@@ -50,7 +50,8 @@ This does not show a larger loss. It shows that the data do not fix the answer.
 | Kenai recorder alone | 79 | 9% | −10 to +27% | undecided |
 | Clicks marked by eye in the same reports | 82 | 13% | −4 to +27% | undecided |
 | **Finer drawings only, before 2016** | 41 | 7% | −25 to +40% | undecided |
-| Coarse drawing only, 2017 to 2019 | 44 | 7% | −13 to +26% | undecided |
+| All visits after 2016 | 44 | 7% | −13 to +26% | undecided |
+| Of these, read from the coarse drawing | 41 | 5% | −15 to +24.8% | no |
 | May to August | 66 | 15% | −4 to +33% | undecided |
 | September to April | 19 | −24% | −74 to +22% | no |
 
@@ -102,6 +103,8 @@ We found this after the score. Three readings fit, and these data cannot tell th
 ## Corrections of 24 December 2026
 
 - **After [a review](https://github.com/DenisSergeevitch/whales2human/pull/2672#pullrequestreview-6497997638) by @DenisSergeevitch.** 31 start times from the names of Quinault sound files stood in our program, though we had called that source link only. They are now read from the reader's own copy of the public list. Every output is the same. The hourly rows of the five scored recorders are added for his recount, and the made-up sets are said to be slightly larger than the real one.
+- **After [his third review](https://github.com/DenisSergeevitch/whales2human/pull/2672#pullrequestreview-6498572349).** We had written that all 44 visits after 2016 are dated from the coarse drawing. It is 41. Three have exact times: 15 June 2017 and 4 September 2019 at two Gulf recorders and 1 July 2017 at a third ([list and score](../../experiments/killer-whale-visits/results/drawn_only.txt)). The 41 alone give "no", again by a hair.
+- **Report 646 has another checksum now.** The file at the same address is 10.3 MB, ours was 13.1 MB. The text and the two drawings we read are the same, pixel by pixel. Reading and score from the new file give the same output. The new checksum is in the list, and [the times read from it](../../experiments/killer-whale-visits/results/bars-646.csv) are in the folder.
 A second agent of the same model reviewed the first version. No person has checked either.
 
 - **The first version led with "no, not by a quarter".** It now says that we cannot tell. The rule and its answer are kept above as they were.
