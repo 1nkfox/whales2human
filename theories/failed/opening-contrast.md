@@ -2,7 +2,7 @@
 
 Exploratory · @lwroo · [#2409](https://github.com/DenisSergeevitch/whales2human/pull/2409) · [Replay plan](../../experiments/opening-contrast/plan.md)
 
-For five-click codas, we estimated the log of the last gap. Splitting the table by which of the first two gaps was longer **reduced squared error on recording means but increased it on deviations from those means**. Overall error fell in both years. A recording can contain a distinctive mix of calls. This comparison scores the size of the errors, not how often the table ranks two calls correctly.
+For five-click codas, we estimated the log of the last gap. Splitting the table by which of the first two gaps was longer **reduced squared error on recording means but did not reduce it on deviations from those means**. Overall error fell in both years. A recording can contain a distinctive mix of calls. This comparison scores the size of the errors, not how often the table ranks two calls correctly.
 
 ## Same calls, two scores
 
@@ -34,6 +34,14 @@ Only the shorter-first versus longer-first label moves, within recording and cel
 The [exact calculation](../../experiments/opening-contrast/plan.md#follow-up-after-seeing-the-gains) asks how badly the table can do under those constraints. It does not measure chance. Holding training fixed, even the worst assignment preserves over half the observed improvement after any single test-date omission. **That assurance fails with refitting.** Omit 12 March 2020: the observed gain is 6.59%, the fixed minimum 3.41%, the refitted minimum −1.21%.
 
 A large guaranteed gain does not rule out a real difference between calls. For example, a model can predict the right direction but exaggerate a small difference enough to increase squared error. Nor does a high floor prevent a shuffle test from detecting a small effect above it. The shuffles here are descriptive: calls within a cell can differ in type and exact timing.
+
+## Was the change in prediction too large?
+
+Following [the recount by @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/2409#issuecomment-8025294882), we checked how far the split table moved each prediction. Within recordings, the change pointed in the right direction on average but overshot in both test years.
+
+In `direction`, take the baseline error `e` and the split error `f`. Set `d = e - f`, the change in prediction. Subtract the group mean from each of `d` and `e`, then compute `sum(w*d*e) / sum(w*d*d)` with the original test weights. The full change reduces squared error only when this slope exceeds .5.
+
+Grouping by recording gives .414 and .453 (2019 and 2020). Grouping by recording and cell gives −.049 and −.075. Using the observed log gap instead of the baseline error gives .232 and .098 within recordings: the baseline itself varies across cells. These slopes describe the same test calls. We did not test a rescaled predictor on new data.
 
 ## Reproduce the table comparison
 
