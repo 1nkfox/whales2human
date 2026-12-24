@@ -41921,6 +41921,25 @@ python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
 ```
 
 Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes. The checks after the score give −0.0699 s with log depth and 29 codas credited twice.
+## Stop other sea
+
+[Result](../theories/current/companion-done.md) · [Plan](stop-other-sea/plan.md) · Expected output: [score](stop-other-sea/output.txt), [attack](stop-other-sea/attack.txt), [shape](stop-other-sea/shape.txt), [far](stop-other-sea/far.txt), [feasible](stop-other-sea/feasible.txt), [fits](stop-other-sea/fits.txt), [recount](stop-other-sea/recount.txt), [ends](stop-other-sea/ends.txt) · [Checksums](stop-other-sea/inputs.sha256).
+The planned score needs only the table of dives in this repository. `far.py` needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D/GOC`. Python 3.12.16, numpy 2.2.6, and pandas 3.1.2 for `far.py`.
+
+```sh
+E=experiments/stop-other-sea; T=experiments/company-below/dives.csv
+python $E/stop_other_sea.py $T --plan   # power
+python $E/stop_other_sea.py $T          # -1.4, p .0039, repeated
+python $E/recount.py $T                 # -1.424, p .0040
+python $E/attack.py $T
+python $E/shape.py $T
+python $E/ends.py $T                  # only the companion's hunts dealt: -0.5 against the real -1.4, p .004, half a minute on six cores
+python $E/feasible.py $T              # dealt hunts must fit before the next dive, three minutes
+python -W ignore $E/fits.py "$D/clall.txt" "$D/S06"   # the same rule in T-1229, T-1434 and T-1642, needs scipy
+python $E/far.py "$D/GOC"               # whales kilometres apart, and a second group
+```
+
+Under three minutes each.
 
 ## Two overlapping openings
 
@@ -41960,22 +41979,3 @@ Expected output:
 
 A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
 
-## Stop other sea
-
-[Result](../theories/current/companion-done.md) · [Plan](stop-other-sea/plan.md) · Expected output: [score](stop-other-sea/output.txt), [attack](stop-other-sea/attack.txt), [shape](stop-other-sea/shape.txt), [far](stop-other-sea/far.txt), [feasible](stop-other-sea/feasible.txt), [fits](stop-other-sea/fits.txt), [recount](stop-other-sea/recount.txt), [ends](stop-other-sea/ends.txt) · [Checksums](stop-other-sea/inputs.sha256).
-The planned score needs only the table of dives in this repository. `far.py` needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D/GOC`. Python 3.12.16, numpy 2.2.6, and pandas 3.1.2 for `far.py`.
-
-```sh
-E=experiments/stop-other-sea; T=experiments/company-below/dives.csv
-python $E/stop_other_sea.py $T --plan   # power
-python $E/stop_other_sea.py $T          # -1.4, p .0039, repeated
-python $E/recount.py $T                 # -1.424, p .0040
-python $E/attack.py $T
-python $E/shape.py $T
-python $E/ends.py $T                  # only the companion's hunts dealt: -0.5 against the real -1.4, p .004, half a minute on six cores
-python $E/feasible.py $T              # dealt hunts must fit before the next dive, three minutes
-python -W ignore $E/fits.py "$D/clall.txt" "$D/S06"   # the same rule in T-1229, T-1434 and T-1642, needs scipy
-python $E/far.py "$D/GOC"               # whales kilometres apart, and a second group
-```
-
-Under three minutes each.
