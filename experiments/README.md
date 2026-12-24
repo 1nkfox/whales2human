@@ -2995,6 +2995,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2464 · The length of a whale's heartbeat](fixed-beat/README.md)
 
+[T-2439 · The shape of the push of a resting whale](lub-dub/README.md)
+
 [T-1897 · Posture and the type of a call](gesture/README.md)
 
 [T-1920 · Searching clicks and the next move](look-ahead/README.md)
