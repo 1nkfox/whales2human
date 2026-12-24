@@ -35,7 +35,7 @@ Before scoring, we planted known habits on the real timetable. If two calls by o
 
 ## Followed by conversation
 
-*Added on 24 December 2026 in [#2605](https://github.com/DenisSergeevitch/whales2human/pull/2605).* @NikitaZhidkov [found](https://github.com/DenisSergeevitch/whales2human/pull/2595) that on the tag of 2 March 2015 the caller numbers start again in each conversation. This page followed them through whole files, so an old call of "number 2" could belong to another whale. [Run again by conversation](../../experiments/by-conversation/README.md), **every outcome above stays**: P1 +.118 (p .0005), P2 +.102 (p .011), wear and pull not shown. The count in the next section gets weaker, from +3.9 to +1.5 points, and its interval now contains zero.
+*Added on 24 December 2026 in [#2605](https://github.com/DenisSergeevitch/whales2human/pull/2605).* @NikitaZhidkov [found](https://github.com/DenisSergeevitch/whales2human/pull/2595) that on the tag of 2 March 2015 the caller numbers start again in each conversation. This page followed them through whole files, so an old call of "number 2" could belong to another whale. [Run again by conversation](../../experiments/by-conversation/README.md), **every outcome above stays**: P1 +.118 (p .0005), P2 +.102 (p .011), wear and pull not shown. The count in the next section gets weaker, from +3.9 to +1.5 points, and its interval now contains zero. The cut also shortens the history of the tag wearer, whose number does not change. With the files left whole and only the other numbers renewed, P1 is +.119 (p .0005) and P2 +.101 (p .011).
 
 ## Do other voices make a caller repeat *more*?
 

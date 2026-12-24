@@ -24,9 +24,22 @@ We took the conversations from the column `Bout` of [S19A](../../SOURCES.md#s19a
 
 Both predictions held: no verdict changes, and the gain of P1 falls by 5%, less than a third. Cuts at other places do about the same, so even that small change need not come from the numbers.
 
+## Only the numbers renewed, the files left whole
+
+The cut also takes away older calls of the wearer, caller 1, whose number does not change. @NikitaZhidkov showed in [#2618](https://github.com/DenisSergeevitch/whales2human/pull/2618) that this matters for T-1752. So we ran both programs again with whole files and new numbers in each conversation for everyone but her ([plan, committed first](plan.md#added-on-24-december-after-the-first-results-and-before-this-run) · [output](callers.txt)).
+
+| | By file, published | By conversation | **Only the numbers** |
+| --- | ---: | ---: | ---: |
+| T-1530, P1 | +.124, p .0007 | +.118, p .0005 | **+.119, p .0005** |
+| T-1530, P2 | +.097, p .012 | +.102, p .011 | **+.101, p .011** |
+| T-1530, P3 and P4 | not shown | not shown | **not shown** |
+| T-1751, Dominica | 54.2%, p .066 | 53.5%, p .12 | **53.3%, p .12** |
+
+The prediction held: no verdict changes, and P1 lies between +.110 and +.130.
+
 ## Why so little changes
 
-Dates count equally in T-1530, and only two of its 13 dates have files with more than one conversation. T-1752 counted pairs, and one of these dates supplied three quarters of them. That is why it was hit and these two are not.
+Dates count equally in T-1530, and only two of its 13 dates have files with more than one conversation. T-1752 counted pairs, and one of these dates supplied three quarters of them. That is why it was hit and these two are not. (By [#2618](https://github.com/DenisSergeevitch/whales2human/pull/2618) T-1752 reaches its borderline p only if the calls of the wearer are cut too.)
 
 ## My other programs
 
@@ -48,7 +61,6 @@ Two choices had to be guessed and are named here:
 
 - The conversations are the annotators' own. A number can still hold two whales inside one conversation.
 - 41 of 3,840 calls have no row in S19A within 2 ms, not counting `sw133a`. They join the conversation nearest in time. The 52 calls of `sw133a` are matched with their clock shifted by 7,446.3 s, as #2595 describes, and within 100 ms, since they lie about 35 ms off after the shift. With 2 ms for all, 93 calls have no row. The conversations come out the same. *(Added after [review](https://github.com/DenisSergeevitch/whales2human/pull/2605).)*
-- The cut also shortens the history of the tagged whale, whose number does not change.
 - Nothing about hearing or intent.
 
 ## Run it again
@@ -57,6 +69,7 @@ Two choices had to be guessed and are named here:
 D="$HOME/whales2human-inputs"
 python3 -I experiments/by-conversation/run.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 python3 -I experiments/by-conversation/run.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --check
+python3 -I experiments/by-conversation/run.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --callers
 ```
 
-Two minutes and one minute, with NumPy. [Output](output.txt) · [separate count](check.txt). Both files are checked by SHA-256.
+Two minutes, one minute and one minute, with NumPy. [Output](output.txt) · [separate count](check.txt) · [only the numbers](callers.txt). Both files are checked by SHA-256.
