@@ -4103,3 +4103,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
+*Reviewed 2026-12-24 in [#2622](https://github.com/DenisSergeevitch/whales2human/pull/2622). No discovery changed. The [three-file pilot](tools/recheck.md) checks repeatability and how a diagnostic responds to known corrections. It does not resolve the compass ambiguity or move a progress check.*
+
