@@ -50002,3 +50002,23 @@ measurable wearer calls. The [replay](contact-direction/REPLAY.md#run)
 includes 17 fixture tests, two calculations from source and ten expected
 files. The track and bearing controls have no paired social call.
 
+## T-2496 Passing strangers
+
+[Result](../theories/current/passing-strangers.md) · [plan](passing-strangers/plan.md) · [program](passing-strangers/passing.py), [output](passing-strangers/output.txt), [made-up worlds](passing-strangers/test.txt), [counts before the score](passing-strangers/counts.txt) · [after the score](passing-strangers/attack.py), [output](passing-strangers/attack.txt) · [second count](passing-strangers/recount.py), [output](passing-strangers/recount.txt) · [review](passing-strangers/check.py), [output](passing-strangers/check.txt) · [after the review](passing-strangers/followup.py), [output](passing-strangers/followup.txt) · [after the second review](passing-strangers/second_review.py), [output](passing-strangers/second_review.txt). Python 3.11 or newer, standard library only.
+
+The inputs are in [S2496G](../SOURCES.md#s2496g-satellite-tagged-whales-of-the-gulf-of-mexico). The first command downloads `swss.csv` from GBIF. From the two Movebank packages take "Sperm whales Gulf of Mexico 2011-2013 - FastLoc GPS data.csv" as `GPS.csv` and "Sperm whales Gulf of Mexico 2011-2013 - Argos data.csv" as `ARGOS.csv`. Keep all three outside the repository. `passing.py`, `attack.py` and `followup.py` stop if a file has another SHA-256.
+
+```sh
+E=experiments/passing-strangers
+python3 -I $E/fetch.py swss.csv sex.csv
+python3 -I $E/passing.py counts swss.csv GPS.csv ARGOS.csv
+python3 -I $E/passing.py test swss.csv GPS.csv ARGOS.csv
+python3 -I $E/passing.py score swss.csv GPS.csv ARGOS.csv
+python3 -I $E/attack.py swss.csv GPS.csv ARGOS.csv
+python3 -I $E/recount.py swss.csv GPS.csv ARGOS.csv
+python3 -I $E/check.py swss.csv GPS.csv ARGOS.csv
+python3 -I $E/followup.py swss.csv GPS.csv ARGOS.csv
+python3 -I $E/second_review.py swss.csv GPS.csv ARGOS.csv sex.csv
+```
+
+Expect `strangers +0.59 (+0.32 to +0.80) 21 days  companions +0.86 (+0.81 to +0.90) 130 days  difference +0.27 (+0.05 to +0.54)  UNDECIDED`. `test` takes about eight minutes, the rest up to a minute each. Fixed seeds, no manual step. Sections 4 and 9 of `attack.txt` mix strangers with in-between pairs. Section 4 of `followup.txt` parts them. See the corrections on the result page.
