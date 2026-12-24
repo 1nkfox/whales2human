@@ -7,12 +7,14 @@
 INPUTS holds the files of S06 (`*prh*.mat`) and any tables, in any folders. In CUT every array of a record that is as long as `p`
 ends at the off time, and the rows of that tag from that time on are missing in the tables of S01 and S19A and in the click list of
 S429C. All other files are links. The times are `off_whale_s` of ../behaviour-labels/deployments.csv (T-1632) with two changes, see
-plan.md. A program that checks an input by its SHA-256, SHA-1 or MD5 gets the sum of the original file. Needs numpy and scipy.
+plan.md. A program that checks an input by its SHA-256, SHA-1 or MD5 gets the sum of the original file. Worker processes start as
+forks, so they get it too, except on Windows, which has no fork. Needs numpy and scipy.
 """
 import csv
 import hashlib
 import io
 import json
+import multiprocessing
 import os
 import re
 import runpy
@@ -151,6 +153,8 @@ if __name__ == "__main__":
     if mode == "make" and len(rest) == 2:
         make(*rest)
     elif mode == "run" and len(rest) > 1 or mode == "whole" and rest:
+        if "fork" in multiprocessing.get_all_start_methods():
+            multiprocessing.set_start_method("fork")               # or the workers of a process pool do without patch()
         patch(rest.pop(0) if mode == "run" else None)
         sys.argv = rest
         sys.path.insert(0, str(Path(rest[0]).resolve().parent))

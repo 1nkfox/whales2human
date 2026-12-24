@@ -380,7 +380,7 @@ experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --first 40,diffe
 experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --quiet,differs,differs,experiments/listener-days/README.md:102,
 experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --quiet --pick 10,differs,differs,experiments/listener-days/README.md:102,
 experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --quiet --pick 5,differs,differs,experiments/listener-days/README.md:102,
-experiments/listener-map/checks.py,$D/S06 $D/clall.txt $D/retag.csv,differs,stops on the cut records,experiments/README.md:43289,concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the 
+experiments/listener-map/checks.py,$D/S06 $D/clall.txt $D/retag.csv,differs,differs,experiments/README.md:43289,
 experiments/listener-map/listener_map.py,$D/S06 $D/clall.txt $D/retag.csv,differs,differs,experiments/README.md:43289,
 experiments/listener-map/listener_map.py,$D/S06 $D/clall.txt $D/retag.csv --plan,differs,differs,experiments/README.md:43289,
 experiments/listener-map/own_forecasts.py,$D/S06 $D/clall.txt $D/retag.csv,differs,differs,experiments/README.md:43289,

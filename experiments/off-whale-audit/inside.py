@@ -6,6 +6,7 @@ The program runs on the inputs as they are. When it loads a record of S06, every
 time. All tables stay whole, so calls and clicks after that time are still listed. A record is known by its number of samples, not by
 the name of its file. The times are those of cut.py, written here again in samples, 10 a second and on 133b and 134a 12.5 a second.
 """
+import multiprocessing
 import runpy
 import sys
 from pathlib import Path
@@ -36,6 +37,8 @@ def loadmat(*a, **k):
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         sys.exit(__doc__)
+    if "fork" in multiprocessing.get_all_start_methods():
+        multiprocessing.set_start_method("fork")                   # or the workers of a process pool load the whole records
     scipy.io.loadmat = scipy.io.matlab.loadmat = loadmat
     sys.argv = sys.argv[1:]
     sys.path.insert(0, str(Path(sys.argv[0]).resolve().parent))

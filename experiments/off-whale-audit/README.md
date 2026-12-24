@@ -45,9 +45,9 @@ The seven lost forecasts have 061c as the companion, 22,560 to 22,920 s into its
 | [Tagged course](../../theories/current/tagged-course.md) T-1614 | The companion's course helps beyond the whale's own older course, +0.05 (p .04) | +0.05, p .060 |
 | [Companion below](../../theories/failed/companion-wait.md) T-1326 | With three minutes instead of five, the link between company and longer stays "just passes filled in (.050 and .034)" | .069 and .034, so it fails there too. On whole records we get .038 and .032 |
 | [Chorus](../../theories/current/chorus-dive.md) T-474 | A dive after 6 of 15 all-`1+1+3` bouts and 19 of 70 others | 6 of 14 and 19 of 69 |
-| [Listener map](../../theories/current/listener-map.md) T-1667 | "A second program gives p = .38 for these 27 cells" | p = .002, all in one cell: a deep whale changes its depth less in the minute after another whale's coda (−4 → −12 m). The second program had learned from 191 moments when the caller's tag was adrift. The planned program gives this cell a \|z\| of 2.3, and its map needs 3.4 |
+| [Listener map](../../theories/current/listener-map.md) T-1667 | "A second program gives p = .38 for these 27 cells" | p = .002, all in one cell: a deep whale changes its depth less in the minute after another whale's coda (−4 → −12 m). The second program had learned from 191 moments when the caller's tag was adrift. The planned program gives this cell a \|z\| of 2.0, and its map needs 3.45 |
 
-**Corrected by their owners in open PRs.** @Danikanik has T-1434, T-1528, T-1577, T-1593 and T-1667 in [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407), with 16 records cut. Where we ran the same command we get the same numbers. @boris-timofeenko ran 26 programs of their own with all 25 records cut in [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953), and no main verdict changes. The second plan of T-1894 was not among them.
+**Corrected by their owners in open PRs.** @Danikanik has T-1434, T-1528, T-1577, T-1593 and T-1667 in [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407), first with 16 records cut and since [`3c8ee16c3`](https://github.com/DenisSergeevitch/whales2human/commit/3c8ee16c363f3dd94508cfff9e656146fb1d7ec4) with all 25. Where we ran the same command we get the same numbers. @boris-timofeenko ran 26 programs of their own with all 25 records cut in [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) at [`9d685c7a4`](https://github.com/DenisSergeevitch/whales2human/commit/9d685c7a4ee6e1589fb5bb7270d2daa0862ebd0f), and no main verdict changes. The second plan of T-1894 was not among them.
 
 ## What was run
 
@@ -65,14 +65,16 @@ The seven lost forecasts have 061c as the companion, 22,560 to 22,920 s into its
 | Of the 462 | Records end with the tag | Calls and clicks of those hours left out too |
 | --- | ---: | ---: |
 | Same output | 253 | 92 |
-| Another output | 195 | 344 |
-| Stops | 14 | 26 |
+| Another output | 195 | 345 |
+| Stops | 14 | 25 |
 
 The second column was planned first. But a row that is missing in a table moves the row numbers that many programs print, and the 61 calls after the tag of 106a had come off are real calls. So we read the first column, and the second only where it alone changes a sign, a limit or a word. No other verdict changes there.
 
 In 88 programs a number changes its sign, a p value crosses .01, .05 or .1, or a printed word changes. We read these outputs beside their pages and the rules written there. Every command, its page and both results are in [commands.csv](commands.csv).
 
 **Fourteen programs stop**, most of them because they check their counts against published ones: `behaviour-labels/build`, `calf_path_check`, `chorus_views`, `joint_quiet_posthoc3`, `long_return`, `paired-turn-cue/turn`, `prefix-overlap/coverage_check`, `same-call/check`, `shallow-search/influence`, `two_kinds_follow`, `two_kinds_follow_all`, `two_kinds_follow_checks`, `two_kinds_second` and `woken/score`. We did not force them, so their results on these records are open. `behaviour-labels/build` makes the table of times and needs the hours.
+
+**Worker processes.** On macOS `cut.py` and `inside.py` did not reach the worker processes that some programs start. Only T-1667 loads S06 in them. We corrected both programs and ran its six commands again. `checks.py` no longer stops, the \|z\| of the planned program in the row above was 2.3 before, and no verdict changes.
 
 **Our guess** was that at least half of the programs give another output and that two to six studies change their verdict. The second part holds, just. The first holds for the pass we planned (80%) and fails for the records alone (45%).
 
