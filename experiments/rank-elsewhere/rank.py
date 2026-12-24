@@ -72,8 +72,9 @@ def nearest(a, t):
     return np.minimum(abs(a[i, 0] - t), abs(a[i - 1, 0] - t))
 
 
-def moments(whales, fix=FIX, near=NEAR, far=FAR):
+def moments(whales, fix=None, near=NEAR, far=FAR):
     """Rows (whale, whale, time) for one sea. Uses times, distance and speed, never an angle."""
+    fix = FIX if fix is None else fix
     out, names = [], sorted(whales)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
@@ -95,8 +96,10 @@ def moments(whales, fix=FIX, near=NEAR, far=FAR):
     return out
 
 
-def geometry(A, B, t, before=SIDE, after=SIDE):
-    """Line between the whales, km, and the mean velocity of the two, m/s"""
+def geometry(A, B, t, before=None, after=None):
+    """Line between the whales, km, and the mean velocity of the two, m/s. The course runs over SIDE to each side as SIDE stands now:
+    a default of before=SIDE would keep the hour of the import when after.py changes SIDE."""
+    before, after = SIDE if before is None else before, SIDE if after is None else after
     line = at(A, t) - at(B, t)
     u = sum(at(w, t + after) - at(w, t - before) for w in (A, B)) / 2 * 1000 / (before + after)
     return line, u
@@ -178,7 +181,7 @@ def collect(sea, **k):
     return rows, grp, day
 
 
-def angles(sea, rows, before=SIDE, after=SIDE, shift=0.0):
+def angles(sea, rows, before=None, after=None, shift=0.0):
     """z of every row; shift moves the course, not the line, by so many seconds"""
     z, v, d = np.full(len(rows), np.nan, complex), np.full(len(rows), np.nan), np.full(len(rows), np.nan)
     by = collections.defaultdict(list)

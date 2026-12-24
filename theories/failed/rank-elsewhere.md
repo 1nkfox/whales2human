@@ -1,8 +1,10 @@
 # T-2593 · Do sperm whales swim side by side anywhere but at the one lander?
 
-**We saw no clear sign of it in two other seas.** Sperm whales with GPS tags, 0.5 to 5 km apart and on the move, scored **-0.02 (-0.13 to +0.15)**, where -1 is side by side, 0 is no relation and +1 is one behind the other. By our planned rule this is "not as at the lander".
+**We saw no clear sign of it in two other seas.** Sperm whales with GPS tags, 0.5 to 5 km apart and on the move, scored **-0.02 (-0.13 to +0.15)**, where -1 is side by side, 0 is no relation and +1 is one behind the other. By our planned rule this is "not as at the lander". That rule takes the course of the whales over two hours.
 
-**It does not show that the two places differ, and it does not overturn the finding at the lander.** A weak lean to the side is still possible, and so is a rank that turns quickly. The lander's own number is smaller and less certain when each day counts once.
+**With the course over one hour, nearer to how the lander did it, the whales do lean to the side: -0.20 (-0.41 to -0.01).** That is about what a rank close to the lander's would give, and it misses our rule for "side by side" only by a chance of .032 where .03 was the limit. We computed it after the score, and it leans on few days. So the answer depends on how long a course one takes. (Our first version gave -0.13 here, from a program error that @DenisSergeevitch found.)
+
+**So this does not show that the two places differ, and it does not overturn the finding at the lander.** The lander's own number is smaller and less certain when each day counts once.
 
 @NikitaZhidkov with Claude Code (Opus 5.6) · [#2593](https://github.com/DenisSergeevitch/whales2human/pull/2593) · [plan, public before the score](../../experiments/rank-elsewhere/plan.md) · [output](../../experiments/rank-elsewhere/output.txt) · [replay](../../experiments/README.md#side-by-side-elsewhere). One agent did the study and another of the same model reviewed it. **No person has checked it.**
 
@@ -45,6 +47,30 @@ An eighth group had no day with three moments (7 moments, -0.46). It is not scor
 
 Two more programs, both written from the plan's text, give the same 592 moments, the same seven groups and -0.0237. The [second one](../../experiments/rank-elsewhere/check.py) is by the reviewing agent.
 
+## A shorter course points to the side
+
+**Computed after the score, and corrected on 24 December 2026 after the review by @DenisSergeevitch.** The lander took the course over five minutes, we took it over two hours. A shorter course needs fixes closer together, so other moments and fewer days qualify.
+
+| Course over | Score | Chance | Groups | Days | Moments | Planned rule would say |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| half an hour | -0.277 (-0.760 to -0.065) | .058 | 3 | 8 | 93 | undecided |
+| **one hour** | **-0.196 (-0.407 to -0.006)** | **.032** | 6 | 22 | 330 | undecided |
+| two hours, as planned | -0.024 (-0.131 to +0.152) | .38 | 7 | 38 | 559 | not as at the lander |
+| four hours | -0.057 (-0.145 to +0.100) | .22 | 5 | 33 | 456 | not as at the lander |
+| eight hours | -0.126 (-0.202 to +0.014) | .096 | 6 | 29 | 344 | not as at the lander |
+
+**For a rank.** The one-hour row meets two of the three conditions of "side by side": the interval is below 0, and the score stays below 0 without the largest group (-0.202). The third is a chance of .03 or less, and it is .032 (.034 in the reviewer's program). Made-up whales with a rank close to the lander's score -0.19 with this course. Made-up whales without a rank score so low in 1 to 2 of 100 sets, or in 11 of 100 if every group keeps some shape at a random angle. With gaps up to two hours between fixes, as planned, the one-hour course gives -0.153 (-0.276 to -0.019), chance .031, on 8 groups and 41 days.
+
+**Against it.**
+
+- One group of 2008 with a single day and three moments scores -0.80. Without it the score is -0.135 (-0.297 to +0.043).
+- An interval made for so few groups (Student's t) runs from -0.47 to +0.08.
+- Most of the change comes from which moments qualify, not from the course itself. On the 251 moments that have both courses the scores are -0.072 for one hour and -0.030 for two. That step is small, but it is there: -0.042 (-0.077 to -0.014).
+- Whales that keep no place and only drift apart also score this low ([below](#can-drift-look-like-a-rank)).
+- It is one of ten changes we tried after we knew the planned score.
+
+So the one-hour row is no confirmation, but it is the strongest evidence here against our own headline. A test on new tags should fix a course of one hour or less beforehand.
+
 ## Would we have seen it?
 
 We gave made-up whales a rank of known strength at the real times of the real tags. The test weakens any rank by about a third, because whales stray and lines lag behind turns.
@@ -85,17 +111,8 @@ All lander numbers here are our rebuild from the ranges corrected in open [#2272
 The first four were chosen after the score ([program](../../experiments/rank-elsewhere/after.py), [output](../../experiments/rank-elsewhere/after.txt)).
 
 - **Other weights.** Each day alike gives -0.089 (-0.169 to +0.094), each moment alike -0.094 (-0.173 to +0.053), each group alike +0.062 (-0.088 to +0.222). With an interval made for so few groups (Student's t) the planned score reaches down to -0.205, which only just clears our limit. With each day or each moment alike it reaches -0.252 and -0.231, and does not.
-- **Other limits.** Of ten changes, none turns the answer into a yes. Five leave it at "not as at the lander" and five make it undecided. Four of those five have far fewer days. The fifth also counts days with one or two moments and gives -0.146 (-0.253 to +0.018).
-- **Shorter courses look more like a rank.** The lander took the course over five minutes, we over two hours. The rows nearest to the lander's way lean most to the side:
-
-  | Course over | Score | Groups | Days |
-  | --- | ---: | ---: | ---: |
-  | half an hour | -0.359 (-0.430 to -0.258), p .087 | 2 | 3 |
-  | one hour | -0.128 (-0.288 to +0.070), p .131 | 5 | 19 |
-  | two hours, as planned | -0.024 (-0.131 to +0.152) | 7 | 38 |
-  | four hours | -0.051 (-0.132 to +0.098) | 5 | 34 |
-
-  Two groups and three days cannot decide anything. On the same 223 moments the step is small: -0.10, -0.09, -0.03 and +0.04. A rank that turns quickly could be partly lost over two hours, though we still found one in made-up whales whose course changed every two hours (94% for a rank of -0.45).
+- **Other limits.** Of ten changes, none turns the answer into a yes. Five leave it at "not as at the lander" and five make it undecided. Four of those five have fewer days, among them [the one-hour course](#a-shorter-course-points-to-the-side), which comes closest to a yes. The fifth also counts days with one or two moments and gives -0.146 (-0.253 to +0.018).
+- **Shorter courses look more like a rank,** see [above](#a-shorter-course-points-to-the-side). Where the same 285 moments allow all four courses, the plain means are -0.10, -0.10, -0.03 and +0.01 for half an hour, one, two and four hours. A rank that turns quickly could be partly lost over two hours, though we still found one in made-up whales whose course changed every two hours (94% for a rank of -0.45).
 - **The pair of 2013** leans to the side in both halves of its 17 days (-0.21 and -0.20). Random signs of its days do that in 2%. We looked at it because it was the lowest large group, so it is a lead, not a finding.
 - **Planned rows.** None of the splits by distance, speed, sea, satellites, depth or time after tagging shows a clear rank. Whales faster than 0.8 m/s come nearest: -0.134 (-0.230 to +0.007). Hunting whales, by their depth tags, score -0.008 (-0.121 to +0.215), but this row holds California only, and in three moments of ten only one whale of the pair had a depth record. One of six rows that take the pair's course from another hour stands out (6 hours later, -0.143, p .014). Among so many rows we make nothing of it.
 
@@ -114,7 +131,7 @@ The first four were chosen after the score ([program](../../experiments/rank-els
 
 The first and last rows have 300 trials, the others 100. The real tagged whales differ in speed as much as in course (0.24 m/s along the course and 0.24 across), so the first row does not describe them. We do not know the lander's whales well enough to say which row does.
 
-The plan had a row for this: how one whale moves as seen from the other. It gave -0.091 (-0.239 to +0.058), and we had said that above -0.2 drift alone does not make a rank. As there is no clear rank, this matters little.
+The plan had a row for this: how one whale moves as seen from the other. It gave -0.091 (-0.239 to +0.058), and we had said that above -0.2 drift alone does not make a rank. With no clear rank at two hours this matters little. It does matter for the one-hour course: there the drifting whales of the first row score -0.25 on average.
 
 ## What this cannot show
 
@@ -124,7 +141,20 @@ The plan had a row for this: how one whale moves as seen from the other. It gave
 - Tag clocks could be a few minutes off. In made-up whales 10 minutes cost a rank of -0.45 a little (found in 85%).
 - The same tags were used for other questions in #1929, #1931, #2496 and #2551. Where a whale is relative to the course was not scored before.
 
-## Corrected after the review, 24 December 2026
+## Corrected after the maintainer's review, 24 December 2026
+
+@DenisSergeevitch wrote his own program from the plan and got the same 592 moments, seven group scores and -0.0237. He also found that **our rows with other course lengths were not what their labels said.** The program chose the moments with the two-hour course and used the new course only for the angle. The cause was a default value in `rank.py` that Python fixes once, when the file is loaded.
+
+| Course over | First version, wrong | Corrected |
+| --- | ---: | ---: |
+| half an hour | -0.359 (-0.430 to -0.258), 2 groups, 3 days | -0.277 (-0.760 to -0.065), 3 groups, 8 days |
+| one hour | -0.128 (-0.288 to +0.070), 5 groups, 19 days | **-0.196 (-0.407 to -0.006), 6 groups, 22 days** |
+| four hours | -0.051 (-0.132 to +0.098) | -0.057 (-0.145 to +0.100) |
+| eight hours | -0.054 (-0.146 to +0.104) | -0.126 (-0.202 to +0.014) |
+
+The comparison on the same moments had the fault too (223 moments, now 285). The first version so understated the evidence against its headline. We looked for the fault in the other programs of this folder. `check_attack.py`, `clock.py` and `lander.py` never change the course length, and `check.py` and `recount.py` do not use this code. Their outputs came out unchanged, and so did the planned score. `check.py`, the reviewing agent's own program, gives the corrected numbers when told to use the other lengths.
+
+## Corrected after the first review, 24 December 2026
 
 The score and the planned verdict did not change. The first version of this page
 
@@ -136,6 +166,6 @@ The score and the planned verdict did not change. The first version of this page
 
 ## Next
 
-The lander is the place to ask whether anybody keeps a place: does the motion of one whale as seen from the other lie across the course (drift may be enough), or not? And count each day once. In other seas it needs more groups with several tags, a position every 10 to 20 minutes, and sound.
+The lander is the place to ask whether anybody keeps a place: does the motion of one whale as seen from the other lie across the course (drift may be enough), or not? And count each day once. In other seas it needs more groups with several tags, a position every 10 to 20 minutes, sound, and a course of one hour or less fixed before the score.
 
 Data: Ladd M. Irvine, Bruce R. Mate, Daniel M. Palacios, Tomas M. Follett and Martha H. Winsor, [Gulf of California](https://doi.org/10.5441/001/1.rj857167) (without M. H. Winsor) and [Gulf of Mexico](https://doi.org/10.5441/001/1.44cb3946), Movebank, CC0. [Sources](../../SOURCES.md#s2593g-gulf-of-mexico-satellite-tags).
