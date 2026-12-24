@@ -47089,3 +47089,24 @@ Expect 4,008 active windows, 1,895 recipient times and mean squared
 error 0.63796732 to 0.64667970. Prior track support leaves 2,006
 windows at 1,012 recipient times.
 
+## A companion's head start
+
+[T-2528](../theories/failed/head-start.md) · [plan and definitions](head-start/plan.md) · expected output:
+[planted effects](head-start/results/plan.txt), [wrong clock](head-start/results/rehearsal.txt), [score](head-start/results/score.txt),
+[second program](head-start/results/recount.txt), [after the score](head-start/results/after.txt).
+
+Input: `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), in `$D/S429C`. The first program stops if its SHA-256 differs.
+Python 3.12 and NumPy 2.2.6. The second program needs no NumPy. No manual steps. Seeds are fixed, so the outputs match to the last digit.
+
+```sh
+P=(uv run -q --no-project --python 3.12 --with numpy==2.2.6 python -I)
+"${P[@]}" experiments/head-start/head_start.py "$D/S429C/clall.txt" --plan        # counts and planted effects, 1 min
+"${P[@]}" experiments/head-start/head_start.py "$D/S429C/clall.txt" --shift 5000  # both programs on a wrong clock
+"${P[@]}" experiments/head-start/recount.py "$D/S429C/clall.txt" --shift 5000
+"${P[@]}" experiments/head-start/head_start.py "$D/S429C/clall.txt"               # the score
+"${P[@]}" experiments/head-start/recount.py "$D/S429C/clall.txt"                  # the second program
+"${P[@]}" experiments/head-start/after.py "$D/S429C/clall.txt"                    # added after the score
+```
+
+Expect 94 rows, 89 of them from 25 whales with at least two, on 12 dates. Slope +0.012, p .6918 and .6840, 95% range −0.033 to +0.087.
+
