@@ -9,7 +9,7 @@ import importlib.util
 from pathlib import Path
 spec = importlib.util.spec_from_file_location("day_pace", Path(__file__).with_name("day_pace.py")); d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
 
-# seconds to add to the time of each tag, from companion-stop of T-1229 (@Danikanik)
+# seconds to add to the time of each tag, from companion-stop of T-1229 (@gulldan)
 CLOCK = [{"sw14_119a": 0, "sw14_119b": 1870.17}, {"sw15_061b": 0, "sw15_061c": 3833.84}, {"sw15_078a": 0, "sw15_078b": 1224.22, "sw15_078c": 2466.84}, {"sw15_078c": 2466.84, "sw15_078d": 3053.39},
          {"sw15_090a": 0, "sw15_090b": 1449.72}, {"sw15_091a": 0, "sw15_091b": 2011.47}, {"sw18_140a": 0, "sw18_140b": 2093.46}, {"sw21_215a": 0, "sw21_215b": 13570.05},
          {"sw02_254a": 40164, "sw02_254b": 37731, "sw02_254c": 38055}]
