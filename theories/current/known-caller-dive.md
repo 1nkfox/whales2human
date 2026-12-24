@@ -4,9 +4,11 @@
 
 ## Hypothesis
 
-Among sperm whales near the surface, a coda with a verified direct arrival from an independently identified caller is predicted to lower the recipient's chance of a sustained dive in the next 120 seconds, beyond recent movement and shared recording conditions. The outcome is a crossing of 30 m with a sustained depth increase. This is a forecast hypothesis; a positive result would not establish that the recipient heard the call or that it caused the dive. The smallest effect treated as meaningful is a one-third reduction in matched dive risk; the power target is a halving.
+At matched times near the surface, does a verified coda arrival from a known caller predict a lower chance of sustained dive onset within 120 s? Adding the cue must improve held-out forecasts beyond recent movement, time since ascent and earlier coda counts. The minimum meaningful matched risk reduction is one third. The power target is a halving. Even a successful forecast cannot establish hearing or a response.
 
 ## Why this test follows the existing work
+
+The prior studies by @Danikanik (#1577, #1593, #1667) and @kateryna-che (#1606) draw on the Dominica Sperm Whale Project records, with depth from Jacobs et al. [S06](../../SOURCES.md#s06-depth-and-posture) and coda annotations from Assayag et al. [S19A](../../SOURCES.md#s19a-retagged-deployment). We cite their published comparisons only.
 
 - [T-2642 / #2642](https://github.com/DenisSergeevitch/whales2human/pull/2642) tested movement after another whale's coda on S19A/S06, but the caller was not independently known and the Dominica encounters are spent.
 - [T-1667 / #1667](https://github.com/DenisSergeevitch/whales2human/pull/1667) is the closest prior cue test: another whale's coda in the previous minute and departure within 10 seconds, on six reused Dominica dates. Its own sensitivity estimate needed 48 comparable dates for a doubled departure rate. [#2693](https://github.com/DenisSergeevitch/whales2human/pull/2693) stresses estimating detectability for the exact endpoint before scoring. T-2691 is a new-encounter transfer and attribution follow-up, not a first test of any coda cue.
@@ -17,11 +19,13 @@ Among sperm whales near the surface, a coda with a verified direct arrival from 
 
 ## Planned test
 
-A quiet stretch can begin well before departure. In the [review of #2691](https://github.com/DenisSergeevitch/whales2human/pull/2691), thinning codas before dives gave apparent risk ratios near 0.65 and 0.47 even when calls had no effect. The earlier plan selected controls that stayed quiet for two minutes after the forecast and removed some cues based on later calls. The [revised plan](../../experiments/known-caller-dive/plan.md) uses only information available by the end of the verified coda or the matched control time. Later calls stay in both arms.
+[@DenisSergeevitch's review](https://github.com/DenisSergeevitch/whales2human/pull/2691#pullrequestreview-6499985887) gives a counterexample. Calls gradually fading over five minutes before departure predicted fewer dives even though calls never changed movement. The reported two-minute risk ratio was 0.49–0.56 and forecasts beat shifted calls. A one-minute hold looked similar. The review simulations have not been independently replayed here. **Gradual fade remains an unresolved explanation even if every gate passes.**
 
-Compare the first sustained crossing in the first minute with crossings one to five minutes later, using all matched windows in both denominators. The immediate relative deficit must exceed the later one, and the later risk ratio must exclude a deficit as large as one third. Also require the original two-minute risk reduction and better held-out forecasts than both prior movement and displaced cue times.
+The [revised plan](../../experiments/known-caller-dive/plan.md) freezes probabilities at the first tick when completion, direct arrival and identity are verified or at a quiet control tick. Both use only information available then. Pairing later selects from saved controls on earlier ascents. Later calls stay in both arms. Score whether the recipient crosses 30 m within 120 s, stays at least that deep for 30 s and deepens by at least 10 m over those 30 s. Accuracy applies to the matched roster.
 
-Keep shared encounters, dates and identified animals together. Fit only on development components. Before opening held-out outcomes, require simulated false support at most 5% under each quiet-phase rival and at least 80% power at a halving of risk, including the uncertainty bounds specified in the plan. Thirty pairs cannot establish feasibility.
+Require better forecasts than the baseline and an advantage over shifted cues. The relative deficit must be greater in seconds 1–60 than 61–300, with the later risk-ratio lower bound above 0.67. These gates define the timing of the prediction. They cannot distinguish why it works.
+
+Keep shared encounters, dates and identified animals together. Fit only on development components. Before opening held-out outcomes, require the upper bound on false support to be ≤5% when cues add no predictive information before matching and the lower bound on power to be ≥80% for the planted RR 0.50 forecast. Report fade and illustrative hold scenarios separately with no pass-rate requirement. The previous rule counting passes under thinning as errors is withdrawn.
 
 ## Evidence and next step
 
