@@ -53018,6 +53018,7 @@ python3 -I $A/turned.py raw experiments/april_training.py "$D"      # as publish
 python3 -I $A/turned.py both experiments/april_training.py "$D"     # pitch and heading put right: 1.270
 python3 -I $A/turned.py raw experiments/motion_context.py "$D"      # alternate tags: +0.000266 over the whale's own history
 python3 -I $A/turned.py whole experiments/motion_context.py "$D"    # pitch, roll, heading, Aw and Mw together: -0.002402
+python3 -I $A/turned.py whole+cut experiments/motion_context.py "$D"    # without the windows that cross a jump of the repair: -0.002927
 python3 -I $A/check.py --studies                                    # every count of the result page
 ```
 
