@@ -64,6 +64,15 @@ For each score. Every error comes from leaving out each calendar week in turn, a
 
 **Also reported, decides nothing:** the same comparison for the louder half of the shots and for the recordings in which the shots are heard in the click band.
 
+### Which recordings count
+
+*Added on 24 December, 12:30 UTC, before the verdict, after [a review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6496172105). The first three points have been in the program since the plan was public. This page said the first one only in passing.*
+
+- **Only recordings in which the shots are not heard in the click band count**, that is up to 0.1 dB ([how it is measured](#every-step)). This holds for whales that heard shots and for the recordings into which deaf whales are laid.
+- **The louder half** is taken from these recordings. Its limit is the median of the whales that heard shots.
+- **This can hide a reaction.** The check fires more often with loud whales, so a loud whale that clicks in step with the shots could drop out. The planted reactions do not test this: they move peaks and leave the sound as it is.
+- **New, decides nothing:** after the score we report how often peaks outside the whale's chain come in each tenth of a second up to 1.5 s after a shot, against 3 to 6 s after it. Every tenth that is off by more than 5% is named. The check above looks at loudness, and a shift of clicks by a few ms would pass it.
+
 ### If the answer is yes
 
 *Made exact on 24 December, 08:14 UTC, after [a review by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493014587). Corrected at 09:49 UTC, after [his second one](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493628480): step 1 is new. By then the scan was done and the scores were being computed. None was finished, and nobody had seen one. Corrected again at 11:53 UTC, after [his third](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6495599324): steps 1 and 2 now allow for the real error of the listed shot times. By then 16 of the 20 score jobs were done. There was no verdict, and we had not looked at a score. Question, rule and program of the test are as they were.*
