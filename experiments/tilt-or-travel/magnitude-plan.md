@@ -146,3 +146,26 @@ From the repo root, same environment and files as [earlier end](../README.md#ear
 python3 -I experiments/tilt-or-travel/magnitude.py S01.csv S06_FOLDER S19A.csv
 python3 -I experiments/tilt-or-travel/magnitude_check.py S01.csv S06_FOLDER S19A.csv
 ```
+
+### Post-score check on earlier examples · 24 December 2026
+
+The primary result was 40.154 to 40.242 s. The quality screen removed
+119b line 3508 and 133b line 3827 for pressure flags and 133b line 3886
+for crossing the estimated release. The first is the only slowing series
+in the old A comparison. Check whether the pressure flags actually change
+the earlier interpretation. Keep the primary exclusions and scores fixed.
+
+For each of those two pressure cases only, keep the original issue.
+Map start_s and end_s of each intersecting flagged interval to the
+nearest native samples (ties to even). Interpolate linearly between
+the nearest good samples, first covering just that closed interval and
+then also round(fs) samples on each side as in the [repair](../pressure-faults/README.md).
+Rebuild the original one-per-rise decisions on each modified trace,
+report whether the line still qualifies, and if so the ordinary and
+three-inactive-check stops. Show the two-second drop at the original
+end. The wider repair can use future data at issue. Use neither repair
+for forecasting. A pressure interpolation cannot restore attachment.
+
+Finally print training mean magnitude and test range per panel. All
+eight primary forecasts shifted down despite the positive coefficient.
+Check whether the primary test magnitudes all lie below that mean.
