@@ -31,10 +31,10 @@ Two more stable hits change with query inclusion itself. On March 4, 2010 row 16
 
 [Plan](id-offerexternal-plan.md) · [Code](id_offerexternal.py) · [Overlap](id-offerexternal.txt) · [Matched row locators and change flags](id-offerexternal-links.csv) · [Changed histories](id-offerexternal-changes.csv) · [S01](id-offerexternal-S01.csv) · [S24G](id-offerexternal-S24G.csv) · [1,140 deletion refits](id-offerexternal-trace.csv) · [Counts](id-offerexternal-summary.csv) · [Exact allocation](id-offerexternal-comparisons.csv)
 
-Run with existing inputs. The last check compares every original query field to offerstable 235d13d77.
+Use the S01 input in [the main report](id-offerage.md), openpyxl and the [S24G](../SOURCES.md#s24g-identity-cues) workbook at `../inputs/S24G/gero2016_identity_cues_ici.xlsx`. The last check compares every original query field to offerstable 97fd94db4.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_offerexternal.py ../inputs | diff - experiments/id-offerexternal.txt
+python3 -IB experiments/id_offerexternal.py ../inputs | diff - experiments/id-offerexternal.txt
 git diff --exit-code -- 'experiments/id-offerexternal-*.csv'
-cut -d, -f2- experiments/id-offerexternal-S01.csv | diff - ../research-id-offerstable/experiments/id-offerstable-queries.csv
+cut -d, -f2- experiments/id-offerexternal-S01.csv | diff - experiments/id-offerstable-queries.csv
 ```

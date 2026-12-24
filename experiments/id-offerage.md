@@ -60,6 +60,8 @@ calls from one date cannot establish biological change.
 
 [Post hoc margin controls](id-offermargin.md) show one extra hit for deletion stability over distance divided by radius (55 versus 54) at the same retrospective daily type quotas. Removing 11 February 2010 eliminates that advantage.
 
+[Catalogue comparison](id-offerexternal.md) finds all 78 S24G dates and all 4,116 timing records already represented in S01. Of 1,406 common queries, 69 have the same stable offer in both. These recordings cannot provide independent validation.
+
 ## Replay
 
 Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.
