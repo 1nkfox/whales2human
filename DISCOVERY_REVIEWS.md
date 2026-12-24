@@ -4122,3 +4122,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
+*Reviewed 2026-12-24 in [#2617](https://github.com/DenisSergeevitch/whales2human/pull/2617). No discovery changed. [A style of the day](theories/failed/day-style.md): calls whose lengths differ by two clicks or more did not clearly end late or early together on the same day (link +.03, 95% range −.09 to +.23, planned). Calls one click apart did (+.36), and wrong click counts are not excluded as the cause. No row of the discovery table speaks of days, and no progress check moves, since a failed prediction on known recordings passes none.*

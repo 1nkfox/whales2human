@@ -1,18 +1,20 @@
-# T-2617 · Do sperm whales have a way of calling that belongs to the day?
+# T-2617 · Do sperm whales have a way of ending their calls that belongs to the day?
 
-**Not a strong one, by our planned test.** Sperm whales call in short groups of clicks. If a day had its own style, a group that ends its five-click calls on a longer gap than on its other days would do the same with calls of seven, eight or nine clicks. Over 167 days of the Pacific, the Caribbean and Greece the link between such lengths is **+.03** (p .56). A link of 0 means they have nothing to do with each other, 1 means they always go together.
+**Not found by our planned test. A strong style looks unlikely, a weaker one is open.** Sperm whales call in short groups of clicks. We looked at one feature, how late the last click comes. If it had a style of the day, a group that ends its five-click calls on a longer gap than on its other days would do the same with calls of seven, eight or nine clicks. Over 167 days of the Pacific, the Caribbean and Greece the link between such lengths is **+.03** (p .56, 95% range −.09 to +.23). A link of 0 means they have nothing to do with each other, 1 means they always go together.
 
-**Only calls one click apart shift together from day to day** (+.36, p .0001). Two clicks apart it is +.14, three −.01, four or more −.05. So a day does not put one manner on all calls. What moves the neighbours together is open: whales, or clicks that were missed or counted twice.
+**Calls one click apart do shift together from day to day** (+.36, p .0001). The link fades with distance: +.14 at two clicks (+.20, p .003, by a weighing we find fairer), and nothing clear from three on. What moves the neighbours together is open: whales, or clicks that were missed or counted twice.
 
-**A weak style is not ruled out.** After the score we saw that our number leaned on a few loud days and that our plan had promised too much. A fairer way of weighing gives +.13. Much of that comes from one day.
+**The no is not firm.** After the score we saw that our number leans on a few loud days and that our plan had promised too much. Without one of the 167 days the rule would say UNDECIDED. The fairer weighing gives +.13, and much of that comes from one day.
 
 This is about how calls are built. It says nothing about meaning or listeners.
 
-2026-12-24 · @NikitaZhidkov, prepared with Claude Code (Claude Opus 5.6) · [#2617](https://github.com/DenisSergeevitch/whales2human/pull/2617) · [Plan](../../experiments/day-style/plan.md), committed as [7e235bbf0](https://github.com/NikitaZhidkov/whales2human/commit/7e235bbf0208498865d6d367e48f1996c6e5fcc4) and pushed before the score · [output](../../experiments/day-style/result.txt) · [later checks](../../experiments/day-style/checks.txt) · [replay](../../experiments/day-style/README.md)
+2026-12-24 · @NikitaZhidkov, prepared with Claude Code (Claude Opus 5.6) · [#2617](https://github.com/DenisSergeevitch/whales2human/pull/2617) · [Plan](../../experiments/day-style/plan.md), committed as [7e235bbf0](https://github.com/NikitaZhidkov/whales2human/commit/7e235bbf0208498865d6d367e48f1996c6e5fcc4) and pushed before the score · [output](../../experiments/day-style/result.txt) · [later checks](../../experiments/day-style/checks.txt) · [reviewer's recount](../../experiments/day-style/check.txt) · [replay](../../experiments/day-style/README.md)
 
 ## Why ask
 
 [T-2603](https://github.com/DenisSergeevitch/whales2human/pull/2603) and [T-1650](../current/count-rhythm.md) found that groups that end fives late end sixes late too. Nobody could say whether this belongs to the group or to the day. A style shared for some hours would be something new. It would also matter for pages that take days of one group as repeats of one thing.
+
+[T-2106](shared-occasion.md) asked a sister question with known callers: do two whales of one family change their **kinds** of calls on the same days? It found no shared part (−.014, p .56). It did not look at rhythm. Our plan missed it.
 
 ## What was compared
 
@@ -38,7 +40,11 @@ The Pacific table names clans (families with one dialect), not groups. There a r
 | Pacific | p ≤ .20 | −.005, p .93 | failed |
 | Caribbean and Greece | p ≤ .20 | +.171, p .064 | passed |
 
-**Verdict by the plan: NO**, because the first rule fails and the link is below +.09. A second program, written from the plan's text, gives the same numbers.
+**Verdict by the plan: NO**, because the first rule fails and the link is below +.09. A second program, written from the plan's text, gives the same numbers. So does a third, written by the reviewer before opening ours.
+
+**How sure is the +.03?** When whole runs of days are drawn again, 95% of the results lie between −.09 and +.23. A true link of .4 would show about +.20, so this range does not exclude it. In made-up worlds with a true link of .4 our rule says NO in only 5%. The two views differ because a few days weigh so much: the 167 count like about 22 equal ones.
+
+**The NO hangs on single days.** The plan asked only for the leave-outs that push the link down. The reviewer, after the score, left out every day in turn. Without one Palindrome-clan day (18 February 2013) the link is +.094, just above the limit of +.09, and the rule would say UNDECIDED. No other single day does this. The Pacific without Galápagos, planned without a vote, gives +.15 (p .08, 31 days). All seas without Galápagos, the reviewer's own cut, give +.17 (p .02, 92 days).
 
 The planned checks of the cause find nothing sure either:
 
@@ -62,7 +68,7 @@ The last row would find a style that lasts for days in only 20% of cases, so it 
 | .4 | 42% | 53% | 5% |
 | .5 | 64% | 35% | 1% |
 
-The plan promised 79% YES at .4. A no is still informative about links of .4 and more. It is weak evidence against .3.
+The plan promised 79% YES at .4. So a NO speaks against links of .4 and more if the link is equally strong in every group. The wide range above asks for more care. Against .3 the NO is weak evidence.
 
 **A fairer weighing gives a small link.** Here each clan is measured by its own spread. We chose this after seeing the result.
 
@@ -94,16 +100,31 @@ The link of neighbours is there in all three seas: Pacific +.35, Caribbean +.28,
 - With errors in 20% of calls it is up to +.26 on average, and the highest world reaches +.41.
 - We left out every call that could be a shorter call of that day plus one click, 14,823 of 39,188. The link stays at +.29 (p .001).
 
+**How firm is the fading?** One click apart minus two apart is +.22 (95% range +.03 to +.37) as planned and +.18 (+.09 to +.27) by each clan's own spread. The neighbour link itself stays at +.28 (p .001) without its three strongest days.
+
 If it is not counting, the likeliest reading is that a call and its version with one click more are close kin, and a day favors one form of both. We did not test this.
 
 ## Speed
 
-The same comparison for the speed of clicking does find a day: +.14 (p .0008), without the strongest day +.09 (p .024), positive in all three seas. The plan listed it without a vote. A recorder or a playback that ran a little fast would do the same, so this is no proof of a mood.
+Speed is another feature, and here the same comparison leans to a yes: +.14 (p .0008) for lengths two clicks apart or more. The plan listed it without a vote.
+
+| | Link | p |
+| --- | ---: | ---: |
+| All seas | +.14 | .0008 |
+| Without the day that adds most | +.09 | .024 |
+| **Without the run that adds most** | +.07 | **.11** |
+| Pacific | +.11 | .016 |
+| Caribbean | +.25 | .011 |
+| Greece, 19 days | +.26 | .18 |
+
+Under our main rule this would be UNDECIDED, because it fails without one run of days. A recorder or a playback that ran a little fast would do the same, so this is no proof of a mood.
+
+[T-1882](../current/file-tempo.md) by @weals-theater had asked nearly this on the same Greek and Spanish table: if one recording has the faster calls of one type, are its calls of another type faster too? With different numbers of clicks they agreed in 59% of cases (95% range 49 to 69%, chance 50%). That is also a lean and not a proof. Our plan missed this page.
 
 ## What a reader should believe
 
-- There is no sign of a strong style of the day that covers calls of all lengths. A weak one is open.
-- Calls one click apart are not independent within a day. The link of fives and sixes in T-1650 and T-2603 is between neighbours. It should not be read as one manner for all calls.
+- In how late the last click comes, we did not find a style of the day that covers calls of all lengths. A strong one looks unlikely, a weaker one is open. Speed may have one.
+- Calls one click apart are not independent within a day. The main link of T-1650 and T-2603 is between fives and sixes, which are neighbours. T-1650 also saw fives go with sevens (+.64), between encounters of a clan. Our result is about days inside one group and does not contradict that.
 - In T-1709 the last gap did go together over many lengths **between clans**. This page says nothing against that. It compares days inside a group.
 
 ## Limits
@@ -114,7 +135,18 @@ The same comparison for the speed of clicking does find a day: +.14 (p .0008), w
 - 167 days are used. The other days have too few calls of two lengths, or no second day close by.
 - The three tables were used by many pages here. No recording is new.
 - We saw the numbers of T-2603 and T-1650 before the plan. A rehearsal on dealt-out days printed values of single lengths before the plan was public.
-- Both programs were written by agents of the same model. No person has checked this.
+- Two features were looked at, the last gap by plan and speed on the side. Other parts of a call were not.
+- All three programs were written by agents of the same model. No person has checked this.
+
+## Corrections after the review (24 December 2026)
+
+A second agent recounted the result and attacked it. The verdict and the planned numbers stayed. Changed on this page:
+
+- The range of the main number (−.09 to +.23) was in our output and missing here. So were the day whose loss turns NO into UNDECIDED and the Pacific without Galápagos.
+- We had written that **only** calls one click apart shift together. Our own table showed +.20 (p .003) at two clicks.
+- The headline spoke of the whole way of calling. It now speaks of the last gap, since speed does lean to a yes.
+- T-1882 and T-2106 were not credited.
+- **Second copies.** Pacific gaps are whole milliseconds. Whether two gaps that differ by exactly 2 ms count as "within 2 ms" is left to rounding inside the computer. If all such pairs count as copies, 17,717 calls are left instead of 18,045, with the same days and the same link (+.030). The program also asks that a call's gaps stand in the first columns of the table, which the plan does not say. This leaves out 8 Caribbean calls instead of 3.
 
 ## Next decisive test
 
@@ -122,4 +154,4 @@ The neighbours: mark again, by a second person who does not see the first marks,
 
 ## Credit
 
-Pacific codas: Hersh, Gero, Rendell, Cantor, Weilgart and others 2022, [S02](../../SOURCES.md#s02-pacific-codas). Caribbean: Vachon, Hersh, Rendell, Gero and Whitehead 2022, the Dominica Sperm Whale Project and the Watkins database, [S28V](../../SOURCES.md#s28v-caribbean-repertoires), CC BY 4.0. Greece: Hersh, Alexiadou, Brotons, Cerdà, Pirotta, Frantzis and Rendell 2026, [S782M](../../SOURCES.md#s782m-mediterranean-dialects), CC BY-SA 4.0. The measure is @yesetsissenov's, [T-1650](../current/count-rhythm.md).
+Pacific codas: Hersh, Gero, Rendell, Cantor, Weilgart and others 2022, [S02](../../SOURCES.md#s02-pacific-codas). Caribbean: Vachon, Hersh, Rendell, Gero and Whitehead 2022, the Dominica Sperm Whale Project and the Watkins database, [S28V](../../SOURCES.md#s28v-caribbean-repertoires), CC BY 4.0. Greece: Hersh, Alexiadou, Brotons, Cerdà, Pirotta, Frantzis and Rendell 2026, [S782M](../../SOURCES.md#s782m-mediterranean-dialects), CC BY-SA 4.0. The measure is @yesetsissenov's, [T-1650](../current/count-rhythm.md). Earlier questions close to this one: @weals-theater, [T-1882](../current/file-tempo.md), and @makifag, [T-2106](shared-occasion.md).
