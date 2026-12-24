@@ -293,7 +293,7 @@ def run_analysis(data_dir: Path) -> dict:
     for d in sorted(df["date"].unique()):
         sub = df[df["date"] != d].reset_index(drop=True)
         r = eval_lodo(sub, "dz_A")
-        lodo_drop[d] = {"dmse": r["dmse"], "rel_gain": r["rel_gain"], "p_exact": r["p_exact"]}
+        lodo_drop[d] = {"mse0": r["mse0"], "dmse": r["dmse"], "rel_gain": r["rel_gain"], "p_exact": r["p_exact"]}
 
     dom_drop = lodo_drop.get("2019-08-29", {})
     supported = (
@@ -363,8 +363,8 @@ def main() -> None:
         f"pos_beta={p['pos_beta_folds']}/{p['total_folds']}, mean_beta_A={p['mean_beta_A']:+.5f}"
     )
     print(f"Circular shift null (500 shifts): median={sn['median_null_dmse']:+.6f}, p95={sn['p95_null_dmse']:+.6f}, p_shift={sn['p_shift']:.4f}")
-    print(f"Matched strictly-future subset (n={fp['n']}): past dz_A(k) dMSE={fp['dmse']:+.6f} ({fp['rel_gain']*100:+.2f}%, p={fp['p_exact']:.4f}) vs future dz_A(k+2) dMSE={ff['dmse']:+.6f} ({ff['rel_gain']*100:+.2f}%, p={ff['p_exact']:.4f})")
-    print(f"Concurrent dz_A(k+1) (n={cc['n']}): dMSE={cc['dmse']:+.6f} ({cc['rel_gain']*100:+.2f}%, p={cc['p_exact']:.4f})")
+    print(f"Matched strictly-future subset (n={fp['n']}, MSE0={fp['mse0']:.6f}): past dz_A(k) dMSE={fp['dmse']:+.6f} ({fp['rel_gain']*100:+.2f}%, p={fp['p_exact']:.4f}) vs future dz_A(k+2) (MSE0={ff['mse0']:.6f}) dMSE={ff['dmse']:+.6f} ({ff['rel_gain']*100:+.2f}%, p={ff['p_exact']:.4f})")
+    print(f"Concurrent dz_A(k+1) (n={cc['n']}, MSE0={cc['mse0']:.6f}): dMSE={cc['dmse']:+.6f} ({cc['rel_gain']*100:+.2f}%, p={cc['p_exact']:.4f})")
     print("By date:")
     for d, v in sorted(p["by_date"].items()):
         print(f"  {d} (n={v['n']:4d}): MSE0={v['mse0']:.6f}, MSE1={v['mse1']:.6f}, dMSE={v['dmse']:+.6f} ({v['rel']*100:+.2f}%), beta_A={v['beta_A']:+.5f}")
