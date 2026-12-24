@@ -3,6 +3,8 @@
 **Not shown, and the test is weaker than we first said.** In 36 cases two sperm whales began a dive during the same recording. Fourteen of these pairs were less than two minutes apart, and chance gives 14.0.
 But we notice four in ten dives more than half a minute late. With that, only a strong habit is ruled out: one dive start in two setting off another whale's. By the rule of our plan the answer is **inconclusive**.
 
+**A larger test came after it.** With 3,500 likely hunt starts from 33 deployments, common starts within a minute lie [within about 1 in 100 of chance](start-stop.md).
+
 Owner @abarsegov, with a Claude Code agent. New encounters from ten seafloor recorders off the US east coast, scored once under a [plan](../../experiments/dive-starts/plan.md) committed before any dive start in them had been extracted.
 
 ## Test
@@ -38,6 +40,8 @@ With the events moved the counts are again what chance gives: 12 pairs against 1
 **How many followers do we notice?** At BLE we see 0.88 starts per hour of clicking where a whale should make about 1.65 ([Watwood et al. 2006](https://doi.org/10.1111/j.1365-2656.2006.01101.x)), so about half. At WIL, which gives 18 of the 36 pairs, whales are tracked for short stretches only and this sum does not work. There we do not know.
 
 **Two corrections on 2026-12-22.** The first version said that a habit of 20% was excluded, from 40 runs. After review by @DenisSergeevitch it said 25%, from 1,000 runs. Both had planted followers who are noticed at once. [All limits](../../experiments/dive-starts/late-limits.txt), [the delays](../../experiments/dive-starts/onsets.csv).
+
+**Since then:** [a second try](dive-in-step.md) with ten times the pairs excludes a habit of 15 whales in 100 to leave the surface with another. 10 in 100 lies at the limit, 5 is open. It also turned out that a recorder of the plan and one of the test stood at Blake Escarpment together from 28 October to 12 November 2019, which our plan did not say. Without the second one's starts and ends of those days nothing changes here: 11 pairs of starts within two minutes, 11.2 by chance, instead of 14 and 14.0.
 
 ## All recordings together
 
