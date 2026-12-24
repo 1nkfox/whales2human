@@ -8,6 +8,8 @@
 
 **The published naming rule gave one right name in 32 dives.** It was wrong three times and refused to answer 28 times. A sharp tag would also be refused about 26 times, but would be right about five times.
 
+**The figure also depends on how photographs and recordings are matched in time.** Other reasonable matches give 30 to 58% ([table](#how-far-to-trust-it-checks-chosen-after-the-score)).
+
 So this page is no evidence *against* the tag. A weak tag remains quite possible.
 
 ## Why ask
@@ -84,6 +86,20 @@ All rows that the plan promised:
 | As planned | 29 | 48% | 43% | .35 |
 | Looser (0.3) | 41 | 62% | 38% | .006 |
 
+**The match between photograph and recording is not certain.** @siriusfreak pointed this out in [#2547](https://github.com/DenisSergeevitch/whales2human/pull/2547#issuecomment-8020983014), and we get the same numbers.
+
+| Another way to match | Dives | Named right | Shuffled | p |
+| --- | ---: | ---: | ---: | ---: |
+| 2015 recorder 178, 179 or 181 minutes ahead (planned: 180) | 31 or 32 | 48% | 30% | .07 to .08 |
+| 182 minutes | 27 | 40% | 30% | .24 |
+| 183 minutes, the best fit in time | 22 | 39% | 25% | .15 |
+| Photographs of February and March 2015 taken 150 s earlier | 27 | 58% | 32% | .04 |
+| The same, 150 s later | 26 | 30% | 23% | .29 |
+| Only photographs marked exactly `F`, not `NNF` and the like | 30 | 58% | 31% | .019, would just pass |
+| Only photographs taken before the recording starts | 29 | 51% | 34% | .13 |
+
+Two cameras were in use in early 2015, with clocks about 150 s apart, and the file does not say which one took a photograph. So this cannot be repaired from the open files. No match gives a recording a *different* whale. What changes is which recordings get a name at all.
+
 **The click readings of these whales lie close together.**
 
 - Only 3 of 15 whales read at least 0.1 ms from every other whale of their sheet, and 6 of 14 from every other whale of their family. So the rule must refuse most of the time.
@@ -96,7 +112,7 @@ All rows that the plan promised:
 
 **One whale is hard to read.** After dives of Jocasta (5987), the three recordings that pass the gate give 3.25, 3.26 and 3.54 ms. Four that fail it range from 3.01 to 3.51 ms. Her codas on two tags lie at 3.46 and 3.49 ms.
 
-Other ways to choose or read:
+Other ways to choose or read the recordings:
 
 - The median of each recording instead of the peak: 63% right, p = .007.
 - Ten dives with no other tail photographed within 15 minutes: 11% right, shuffled 36%.
@@ -136,7 +152,9 @@ Other ways to choose or read:
 | The looser gate has p = .001 | That is the least 999 shuffles can give. With 20,000 it is .0025 |
 | Seven recordings of Jocasta jump | Four of them fail our own gate |
 
-Our own [recount](../../experiments/photo-names/recount.txt) from before the review gives p = .097 with fewer shuffles. The outputs from before the review are kept as they were. They say "family" where they mean a sheet. **No person has checked this work.**
+Our own [recount](../../experiments/photo-names/recount.txt) from before the review gives p = .097 with fewer shuffles. The outputs from before the review are kept as they were. They say "family" where they mean a sheet. 
+
+@siriusfreak also reported an independent count of the first version, with a separate program: the same 32 dives, 47.8%, p = .084. The part on the match in time above came from there. **No person has gone through the page as it stands now.**
 
 ## Replay
 

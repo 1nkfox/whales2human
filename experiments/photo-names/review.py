@@ -50,3 +50,43 @@ for c in (.4, .3):
     rows = N.cases(clicks, named, conc=c)
     for s in ("A", "F&U", "J", "R"):
         test(f"gate {c}, without sheet {s}", rows, lambda b: b[0] == s, 20000 if s == "J" and c == .4 else 5000)
+
+print("4. How the name is joined to the recording (asked for by @siriusfreak in #2547)")
+wb = openpyxl.load_workbook(sys.argv[2], read_only=True, data_only=True).active.iter_rows(values_only=True)
+h = list(next(wb))
+kinds = collections.Counter()
+raw = [dict(zip(h, r)) for r in wb]
+for r in raw:
+    kinds[str(r["Part"])] += "F" in str(r["Part"]).upper()
+print("values of Part that hold an F:", dict(kinds.most_common(12)))
+base = {k: v[0] for k, v in named.items()}
+
+
+def variant(lab, ph, shift=-180):
+    keep = N.SHIFT_MIN[2015]; N.SHIFT_MIN[2015] = shift
+    nm, _ = N.join(clicks, ph); N.SHIFT_MIN[2015] = keep
+    rows = N.cases(clicks, nm); d = N.Design(rows)
+    e = [abs(o[2]) for o in d.outcome(np.array([r[3] for r in rows])) if not np.isnan(o[0])]
+    print(f"named {len(nm)}, other whale than planned {sum(k in base and base[k] != v[0] for k, v in nm.items())}, middle error {np.median(e):.3f} |", end=" ")
+    test(lab, rows, n=20000 if "exactly" in lab else 5000)
+
+
+def moved(sec):
+    out = collections.defaultdict(list)
+    for d, x in photos.items():
+        for t, w, a in x:
+            t2 = t + N.dt.timedelta(seconds=sec if t.year == 2015 and t.month in (2, 3) else 0)
+            out[t2.date()].append((t2, w, a))
+    return out
+
+
+variant("as planned", photos)
+for m in (-178, -179, -181, -182, -183):
+    variant(f"2015 recorder {m} min", photos, m)
+for s in (-150, 150):
+    variant(f"photographs of Feb and March 2015 {s:+d} s", moved(s))
+only = collections.defaultdict(list)
+for r in raw:
+    if str(r["Part"]).strip().upper() == "F":
+        only[r["DateTime"].date()].append((r["DateTime"], str(r["IDN"]), str(r["Adults"])))
+variant("only photographs marked exactly F", only)
