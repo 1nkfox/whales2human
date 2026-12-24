@@ -361,10 +361,10 @@ id,program,arguments,first,result,note,page,number
 0359,experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --drop 2015-03-02,,differs,,experiments/listener-days/README.md,
 0360,experiments/listener-map/checks.py,$D/S06 $D/clall.txt $D/retag.csv,,differs,,theories/current/listener-map.md,
 0361,experiments/listener-map/listener_map.py,$D/S06 $D/clall.txt $D/retag.csv --plan,,differs,longer than 2 min,theories/current/listener-map.md,
-0362,experiments/listener-map/listener_map.py,$D/S06 $D/clall.txt $D/retag.csv,,differs,,theories/current/listener-map.md,0.039 → 0.038
+0362,experiments/listener-map/listener_map.py,$D/S06 $D/clall.txt $D/retag.csv,,differs,,theories/current/listener-map.md,
 0363,experiments/listener-map/own_forecasts.py,$D/S06 $D/clall.txt $D/retag.csv,,differs,,theories/current/listener-map.md,
 0364,experiments/listener-map/recount.py,$D/S06 $D/clall.txt $D/retag.csv,,differs,,theories/current/listener-map.md,
-0365,experiments/listener-map/trimmed.py,$D/S06 $D/clall.txt $D/retag.csv,,differs,longer than 2 min,theories/current/listener-map.md,0.039 → 0.038
+0365,experiments/listener-map/trimmed.py,$D/S06 $D/clall.txt $D/retag.csv,,differs,longer than 2 min,theories/current/listener-map.md,
 0366,experiments/listener.py,$D --details,,same,,,
 0367,experiments/listener_clock.py,$D --details,,same,,,
 0368,experiments/listener_dive.py,$D --details,,same,,,

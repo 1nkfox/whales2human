@@ -29,7 +29,7 @@ Two others got the same numbers here and for T-1528 below. [@egbred](https://git
 
 | Study | On the page | Mended |
 | --- | --- | --- |
-| [One depth in one dive?](../../theories/failed/same-depth.md) T-1528 | Nearer by 2.9%, p .16. "Every version leans the same way" | Nearer by 0.1%, p .48. Three of the versions lean the other way. Half the distance would be found in 62% of tries, not 89% |
+| [One depth in one dive?](../../theories/failed/same-depth.md) T-1528 | Nearer by 2.9%, p .16. "Every version leans the same way" | Nearer by 0.1%, p .48. Five of the twelve versions lean the other way, by 0.1 to 1.2% and in metres by 1.1 m. Half the distance would be found in 62% of tries, not 89% |
 | [Depthreach](../../theories/failed/depthreach.md) T-732 | The cue raised the development error by 0.51% | It lowers it by 0.44%. The rule needs 2% |
 | [Hydrotime](../../theories/failed/hydrotime.md) T-760 | H1 loses on later dates, −0.0032 | It gains, +0.0080, but still loses on development dates, −0.0122 |
 | [Last minute, new pair](../../theories/failed/last-minute-new-pair.md) T-1452 | Four shared stays, left apart each time | Two. Still no verdict |
@@ -37,7 +37,7 @@ Two others got the same numbers here and for T-1528 below. [@egbred](https://git
 
 T-1528 has a larger test on other tags, [T-1566](../../theories/current/same-depth-again.md), which does not read S06 depth.
 
-By a program that matched the numbers, 51 of the 87 pages behind these commands print one that moves. Some are missed, and a short number can match by chance. In [commands.csv](commands.csv) each command has its result, its page and up to three of these numbers, published → mended.
+By a program that matched the numbers, 50 of the 87 pages behind these commands print one that moves. Some are missed, and a short number can match by chance. In [commands.csv](commands.csv) each command has its result, its page and up to three of these numbers, published → mended.
 
 ## What was run
 
@@ -57,6 +57,8 @@ The 564 programs have 818 commands: 363 same, 173 differ, 282 not tested.
 **Two rounds.** At first every command ran alone, so a check that reads the output of its scorer found no file. @egbred [noticed this](https://github.com/DenisSergeevitch/whales2human/pull/2032#issuecomment-8005301941). On 24 December [`audit.py`](audit.py) ran the blocks of our pages, all but one, each in its own order, with one output folder and with its redirections. That tested 54 commands more, of 43 programs. 12 of them give another output, and no verdict changes. It repeats 477 of the 482 results of the first round and contradicts none. The other five keep their first result: four need longer than two minutes, and one is in the block that we left out, because its scorer `injected_response.py` starts many processes. The column `first` names the commands that must run before.
 
 Another program, [`mended.py`](mended.py), had repeated the 482 tested commands of the first round with the same fault rule and agreed on each.
+
+**Worker processes.** Three programs of [T-1667](../../theories/current/listener-map.md) start worker processes that load the depth again. The first round reached them. On macOS `mended.py`, and with it the second round, did not until 24 December. We ran their six commands again: they differ as before, and the four that the first round finished in two minutes print the same numbers as then. Two cells of `commands.csv` were wrong and are empty now. No other tested program loads S06 in a worker.
 
 One program refuses the mended data. `prefix-overlap/coverage_check.py` expects sw134a to be attached from second 0. That start came from a fault. Mended, the tag is attached from second 310, and 6 of 133 calls fall before it. The other results of that program stay the same.
 
@@ -80,17 +82,51 @@ One program refuses the mended data. `prefix-overlap/coverage_check.py` expects 
 
 ## Open pull requests
 
-In the night of 24 December we ran the programs of the open PRs that read S06 depth, as recorded and mended. We could test 88 of 107. **No verdict changes.**
+On 24 December a word search gave 107 open PRs with a program that seems to read S06 depth. Seven of them open no S06 file. We ran the programs of the other 100 as recorded and mended, each at the head its branch had at 01:12 UTC. **[open-prs.csv](open-prs.csv) has the PR, the commit, the command and the result.** By that time 20 of the 107 were merged.
 
 | | PRs |
-| --- | --- |
-| Same output (67) | 3, 32, 40, 41, 60, 75, 172, 353, 356, 480, 529, 567, 776, 1537, 1562, 1634, 1714, 1895, 1900, 1908, 1917, 1963, 1973, 1974, 1985, 1990, 1993, 2009, 2013, 2014, 2017, 2019, 2027, 2033, 2043, 2044, 2047, 2052, 2054, 2062, 2067, 2072, 2079, 2088, 2091, 2096, 2100, 2123, 2126, 2152, 2177, 2265 (two of its commands), 2282, 2304, 2305, 2306, 2350, 2368, 2371, 2372, 2375, 2376, 2377, 2396, 2399, 2402, 2404 |
-| Other numbers, same verdict (21) | 79, 1461, 1606, 1623, 1635, 1640, 1724, 1800, 1869, 1918, 1928, 1947, 1953, 1955, 1992, 2021, 2034, 2042, 2074, 2139, 2348 |
-| Input missing here (10) | 94, 112, 837, 1474, 1534, 1949, 2015, 2023, 2066, 2216 |
-| Stopped with an error (5) | 1078, 1584, 1679, 2065, 2274 |
-| Not run (4) | 1545, 1857, 1931, 2109 |
+| --- | ---: |
+| Same output | 67 |
+| Other numbers, listed below | 29 |
+| Not run, they need the sound of S04 or S07: [#837](https://github.com/DenisSergeevitch/whales2human/pull/837), [#1474](https://github.com/DenisSergeevitch/whales2human/pull/1474), [#1534](https://github.com/DenisSergeevitch/whales2human/pull/1534), [#2015](https://github.com/DenisSergeevitch/whales2human/pull/2015) | 4 |
 
-In the second row the counts move by a few cases. Examples are 142 → 136 rests in #2139, 24 of 150 → 24 of 144 dives in #1947 and 117 → 113 pairs in #2021. #1474 reads the depth of sw15_061b alone, and the one fault there is its first second. @egbred [checked](https://github.com/DenisSergeevitch/whales2human/pull/2032#issuecomment-8005936481) #1576 with their own repair and found no change. A PR that has moved on since then needs a new run.
+**One printed verdict changes, in [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931), and its page already says so.** In the other 28 the deciding number stays on its side of the limit, or the page sets none.
+
+| PR | What moves, as recorded → mended | What decides, and its limit |
+| --- | --- | --- |
+| [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931) | Nine sounds before a turn: p .045 → .009, limit .03 | The program prints "something is heard" instead of "nothing shown". @Danikanik found this with cut and mended records (p .014). It fails both checks of the plan, so the page claims nothing |
+| [#79](https://github.com/DenisSergeevitch/whales2human/pull/79) | Gains of two dates, in the fifth digit | Gain −0.76 mbit/s, must be above 0. Same |
+| [#94](https://github.com/DenisSergeevitch/whales2human/pull/94) | Departures left out, 78 → 77 | A fast call before 1 of 87 departures, half are needed. Same |
+| [#1461](https://github.com/DenisSergeevitch/whales2human/pull/1461) | Complete dives of one tag, 5 → 4 | 7 pairs on one date, 20 on four are needed. Same |
+| [#1606](https://github.com/DenisSergeevitch/whales2human/pull/1606) | 19 → 18 rests | No call in the last minute, p .0012 → .0028. In the four minutes before, 3 rests with a call, p .0056 → 2 rests, p .0053. Limit .05 |
+| [#1623](https://github.com/DenisSergeevitch/whales2human/pull/1623) | Dives in the recount, 139 → 138 | p .61 and .44. Same |
+| [#1634](https://github.com/DenisSergeevitch/whales2human/pull/1634) | Descents left out | 1 of 3 and 5 of 9 come back, four starts on each side are needed. Same |
+| [#1635](https://github.com/DenisSergeevitch/whales2human/pull/1635) | Moments left out | Error .10838 with the cue and .10844 without, it must save .001. Same |
+| [#1640](https://github.com/DenisSergeevitch/whales2human/pull/1640) | 1,807 → 1,809 decisions | Error with the cue .01409, without it .01406 → .01409 and .01405. It must save .001 |
+| [#1724](https://github.com/DenisSergeevitch/whales2human/pull/1724) | Departures counted on the earlier dates, 21 → 20 | 2 hits in 86 alerts, gain below 0. Same |
+| [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800) | One count of two unstable cases, and values in its table of windows | Both losses in 4 of 8 cases, most are needed. Same |
+| [#1869](https://github.com/DenisSergeevitch/whales2human/pull/1869) | Sperm whales on their right side, p .272 → .275 | The prediction is about killer whales. Same |
+| [#1895](https://github.com/DenisSergeevitch/whales2human/pull/1895) | Held-out score of 12 versions of its model: 86 to 95%, one 58% → 86 to 94%, one 62% | Its main score reads a table made earlier, which stays as it was |
+| [#1918](https://github.com/DenisSergeevitch/whales2human/pull/1918) | Contrast +.000135 → +.000141 | 7 reversals, 10 are needed. Same |
+| [#1928](https://github.com/DenisSergeevitch/whales2human/pull/1928) | 468 → 464 of 2,133 calls get another phase | Any such call decides |
+| [#1947](https://github.com/DenisSergeevitch/whales2human/pull/1947) | 24 of 150 → 24 of 144 dives, 3 of 112 → 3 of 110 | `5R1` makes 55% of 333 calls on the way down and 0 of 91 on the way up. Same. No limit set |
+| [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) | Deepest point after the tag came off: 8 → 6 m and 291 → 6 m | 25 end times. Same |
+| [#1955](https://github.com/DenisSergeevitch/whales2human/pull/1955) | First and last deep second of three records | All errors. Same |
+| [#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992) | 23 of 305 → 23 of 263 in the row with dives of any length | This is what the PR corrects. Its rows for longer dives have 23 of 263 both ways |
+| [#2021](https://github.com/DenisSergeevitch/whales2human/pull/2021) | 117 → 113 pairs | No pair qualifies on both sides. Same |
+| [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023) | One count of the clock table, 6 → 4 | Who goes first is read from photographs, 63.7%. Same |
+| [#2034](https://github.com/DenisSergeevitch/whales2human/pull/2034) | 169 → 171 moments in one comparison | 0 of 41 against 37 of 311. Same |
+| [#2042](https://github.com/DenisSergeevitch/whales2human/pull/2042) | Contrast +.0107 → +.0098 | Above 0 on 7 dates, 8 are needed. Same. On its page |
+| [#2044](https://github.com/DenisSergeevitch/whales2human/pull/2044) | One check: 163 → 162 cases, gain .0006 → .0021 | Gain .0004 over all cases. Same |
+| [#2065](https://github.com/DenisSergeevitch/whales2human/pull/2065) | T +.0528 (.0165 to .0892) → +.0530 (.0169 to .0890) | No limit set |
+| [#2074](https://github.com/DenisSergeevitch/whales2human/pull/2074) | Product of neighbouring ranks +.056, p .0044 → +.051, p .0054 | Limit .05. On its page |
+| [#2100](https://github.com/DenisSergeevitch/whales2human/pull/2100) | Six values in two output files | Error 1.42 s with the cue and 1.31 s without, it must fall. Same |
+| [#2139](https://github.com/DenisSergeevitch/whales2human/pull/2139) | Off Dominica 142 → 136 rests, p .0003 to .0025 → .0003 to .0023 | Tags of the Azores, p .081, limit .05. Same |
+| [#2348](https://github.com/DenisSergeevitch/whales2human/pull/2348) | The cue raises the error by 4.30% → 4.09% | It must lower it |
+
+"Same" means the same printed line in both runs. A PR that has moved on since then needs a new run.
+
+**This replaces our first list, which was wrong in places.** For some PRs we had run one command of several, or had not looked into workers and output files. [#1634](https://github.com/DenisSergeevitch/whales2human/pull/1634), [#1895](https://github.com/DenisSergeevitch/whales2human/pull/1895), [#2044](https://github.com/DenisSergeevitch/whales2human/pull/2044) and [#2100](https://github.com/DenisSergeevitch/whales2human/pull/2100) stood there as "same output" and do change. [#94](https://github.com/DenisSergeevitch/whales2human/pull/94), [#112](https://github.com/DenisSergeevitch/whales2human/pull/112), [#1078](https://github.com/DenisSergeevitch/whales2human/pull/1078), [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931), [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023), [#2065](https://github.com/DenisSergeevitch/whales2human/pull/2065), [#2109](https://github.com/DenisSergeevitch/whales2human/pull/2109) and [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) stood as untested and could be run. The first list had no commits and no commands, as [@DenisSergeevitch noted](https://github.com/DenisSergeevitch/whales2human/pull/2032#pullrequestreview-6489064144).
 
 ## Repeat it
 
@@ -111,5 +147,15 @@ python3 -I experiments/fault-audit/audit.py list                              # 
 python3 -I experiments/fault-audit/audit.py run "$D" WORK experiments/incoming  # one study, half a minute
 python3 -I experiments/fault-audit/audit.py table WORK                        # its results beside commands.csv
 ```
+
+A row of `open-prs.csv`, here one of #1606:
+
+```sh
+A=$PWD/experiments/fault-audit
+git fetch origin refs/pull/1606/head && git worktree add ../pr1606 a4c3353ff390f1860129d29a90b5bdad52d3c105 && cd ../pr1606
+python3 -I "$A/mended.py" compare experiments/deaf-minute/deaf_minute.py "$D/S06" "$D/retag.csv"
+```
+
+`$O` in a row is an empty folder for output. `source` is `page` for a command as the PR prints it and `ours` for one that we put together from its usage text. `note` names special folders. This runs the code of a PR, so read it first or use a container.
 
 `WORK` is a new folder outside the checkout. Without a name, `run` takes every block, about three hours of processor time. On macOS it closes the network and your keys to the programs. On other systems use a container.

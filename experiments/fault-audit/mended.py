@@ -5,8 +5,10 @@ The rule for a fault is that of its commit e8e3a6c6, experiments/pressure-faults
   python3 mended.py compare PROGRAM [arguments]   run it raw and mended, print the lines that differ
   python3 mended.py table INPUTS [part of a name] compare the tested commands of commands.csv again, each on its own
 
-Start it in the root of the repository. Only scipy.io.loadmat is changed, and only `p` of the `prh` files."""
-import csv, difflib, os, re, runpy, subprocess, sys, tempfile
+Start it in the root of the repository. Only scipy.io.loadmat is changed, and only `p` of the `prh` files. Worker processes start as forks,
+so they get it too. Not reached: workers on Windows, which has no fork, another Python that a program starts, and a program with its own
+reader of MAT files."""
+import csv, difflib, multiprocessing, os, re, runpy, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -52,12 +54,15 @@ def patch(change=True):
 
     def loadmat(file, *args, **options):
         found = real(file, *args, **options)
-        if "p" in found and "prh" in Path(str(getattr(file, "name", file))).name:
+        name = Path(str(getattr(file, "name", file))).name
+        if "p" in found and ("prh" in name or hasattr(file, "getbuffer")):               # some programs read the file into memory first
+            if hasattr(file, "seek"):
+                file.seek(0)
             fs = found["fs"] if "fs" in found else real(file, variable_names=["fs"])["fs"]
             new = mend(np.ravel(found["p"]), float(np.ravel(fs)[0])).reshape(np.shape(found["p"]))
             if os.environ.get("MENDED_LOG"):
                 with open(os.environ["MENDED_LOG"], "a") as log:
-                    print(Path(str(getattr(file, "name", file))).name, int(not np.array_equal(new, found["p"])), file=log)
+                    print("in-memory" if hasattr(file, "getbuffer") else name, int(not np.array_equal(new, found["p"])), file=log)
             if change:
                 found["p"] = new
         return found
@@ -103,6 +108,8 @@ def table(inputs, part=""):
 if __name__ == "__main__":
     mode, rest = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if mode in ("raw", "run") and rest:
+        if "fork" in multiprocessing.get_all_start_methods():
+            multiprocessing.set_start_method("fork")                                     # or the workers of a process pool read the raw file
         if mode == "run" or os.environ.get("MENDED_LOG"):
             patch(mode == "run")
         sys.argv = rest
