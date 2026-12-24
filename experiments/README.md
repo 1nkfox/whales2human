@@ -51820,6 +51820,33 @@ python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
 
+## Forecasting across excluded clicks
+
+[T-2568 report](../theories/failed/forecast-mask.md) · [Rules and clocks](forecast-mask/plan.md)
+· [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+
+Get `clall.txt` from Related Files in Tiago A. Marques's
+[supplement at f35af43](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
+Set `D` to its directory outside the repository. Python 3.11+ with NumPy
+(tested on 3.12.14 and 2.3.5). Both programs check the SHA-256 in the plan.
+There are no manual choices after download.
+
+```sh
+python3 -I experiments/forecast-mask/audit.py "$D/clall.txt"
+python3 -I experiments/forecast-mask/check.py "$D/clall.txt"
+```
+
+Expect `total 18218 6218 5583 5000 4968`. The first three gains on
+`all dates` are +1.882922, −1.289793 and −1.208213 points. Each Y marks
+a pass, first overall then in omission order. The wider intact refit
+gives −0.103230% on 6,126 rows. With 090 and 091 pooled it gives
+−0.101110%. The last two sections move the clocks by −2 and +2 seconds.
+Add `--cases` to the first command for every signed squared-error saving
+by directed pair and zero-based history bin. A negative value is a miss.
+The second program reconstructs the main gains independently with binary
+search, hand-interpolated quartiles and augmented least squares. Both start
+from the released table. Neither reconstructs the sounds.
+
 ## The next collection
 
 [T-2551](../theories/current/next-collection.md) · [plan](next-collection/plan.md) · [program](next-collection/nextsea.py), [counts](next-collection/counts.txt), [made-up worlds](next-collection/test.txt), [score](next-collection/output.txt) · [after the score](next-collection/attack.py), [output](next-collection/attack.txt) · [second count](next-collection/check.py), [output](next-collection/check.txt) · [two open details](next-collection/open_choices.py), [output](next-collection/open_choices.txt) · [all open rules](next-collection/method_choices.py), [output](next-collection/method_choices.txt) · by the reviewing agent: [recount](next-collection/review_check.py), [output](next-collection/review_check.txt), [further checks](next-collection/review_attack.py), [output](next-collection/review_attack.txt). Python 3.11 or newer, standard library only.
