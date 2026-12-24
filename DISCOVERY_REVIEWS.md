@@ -2406,6 +2406,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1044](https://github.com/DenisSergeevitch/whales2human/pull/1044). No discovery changed. [T-1044](theories/failed/fifth-rank.md) found that a fifth-click timing rank raised three-second roll forecast error by 4.08% on later dates. The failed prediction leaves the listener stage unchanged.*
 
+2026-12-23 · @crimeacs · [#2358](https://github.com/DenisSergeevitch/whales2human/pull/2358) · No discovery changed. [Phrases of three different codas do not come back on other days more than their pairs explain](theories/failed/phrase-return.md) in the Pacific table.
+
 2026-12-23 · @Waland2 · [#1045](https://github.com/DenisSergeevitch/whales2human/pull/1045) · No discovery changed. [Restoring a peak](theories/current/missed-click.md) shortened 101 of 381 apparent pauses. An extra receiver supported 11, all outside the paired forecasts. The [forecast failed](theories/failed/path-profile-breaks.md). These recordings establish neither an identified listener nor a behavioral response. No progress change.
 
 *Reviewed 2026-12-21 in [#1047](https://github.com/DenisSergeevitch/whales2human/pull/1047). No discovery changed. [T-1047 · unit-order](theories/failed/unit-order.md) — Ordered and sorted gaps both scored 12/12 held-out units. Gain 0 points, exact tail 37/66. The new test classifies whole catalogues and does not change W04's fourth-click forecast.*

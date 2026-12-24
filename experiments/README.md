@@ -50231,6 +50231,25 @@ python -I experiments/dominica-unit-date-transfer/check.py ../private/DominicaCo
 
 `date_scores.csv`, `unit_scores.csv`, and `summary.json` contain aggregate results only. S01's separate table license is unclear; no source rows are redistributed.
 
+## Phrase return
+
+[Result](../theories/failed/phrase-return.md) · [Plan](phrase-return/plan.md) · [Expected output](phrase-return/real.txt).
+Needs the S19A and S02 tables, checked by hash. Python 3.11, numpy and pandas; `check.py` needs only the standard library.
+
+```sh
+A="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"; P="$D/S02/pacific_coda_data.csv"; E=experiments/phrase-return
+python3 -I $E/score.py "$A" "$P" --count
+python3 -I $E/score.py "$A" "$P" --planted
+python3 -I $E/score.py "$A" "$P" --real
+python3 -I $E/check.py "$P"
+python3 $E/by_clan.py "$P"
+for m in rows merged restart; do python3 -I $E/stretch.py "$P" $m; done
+python3 -I $E/after_review.py "$A" "$P" dominica
+python3 -I $E/after_review.py "$A" "$P" conversation
+for n in 200 110 date; do python3 -I $E/after_review.py "$A" "$P" overwrite $n; done
+```
+
+Expect 10,617 runs and 4,934 returns from both programs, p .3516 and .2857. `--planted` and `--real` take about five minutes each. `by_clan.py`, `stretch.py` and `after_review.py` were written after the score; expect [this output](phrase-return/after_review.txt).
 ## T-1420 · Click gaps and dive boundaries
 
 The [boundary audit](dive-boundary-feasibility/README.md) compares 120 s and 480 s gaps on the same [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) opportunities. Read the [frozen plan](dive-boundary-feasibility/plan.md) for the conditional speed bound. With both pinned inputs available, run `python -I -X utf8 experiments/dive-boundary-feasibility/score.py /path/to/clall.txt /path/to/ListOfTagsUsed.txt`. The independent `check.py` accepts the same arguments. Expect 21 of 670 original boundaries contradicted under the stated envelope versus zero at 480 s on the same denominator.
