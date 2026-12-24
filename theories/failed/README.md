@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2536 · Pitch swing on the other tag](pitch-neighbour.md) | Across 745 decisions adding A's timed gaps lost to B alone, 42.55 vs 41.64 degrees squared. The small gain over context reversed at +1 s. | Preserve the controls for motion on both tags and check whether later sound does as well. |
 | [T-1967 · Gulf bend](gulf-bend.md) | +0.388 m at the tag-on difference, −0.363 m two seconds earlier. | Check file origins and continuous depth. |
 | [T-1975 · Shrinking delay](dive-coupling.md) | Averaging signed motion when delay shrank added 10.85 m error. | Check caller identity and arrivals independently on new pairs. |
 | [T-1682 · Rare coda types as marking errors](rare-types.md) | Wrong click counts in 5% of codas could make at most 33% of 3,674 rare rows, wherever they fall. If any click is equally likely to go wrong, about 9 to 10%. | That rate is from Dominica. Rare types resemble trimmed common ones, but common types do so more. Mark Pacific codas again blind. |
