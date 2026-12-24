@@ -18099,6 +18099,18 @@ python3 neighbours_checks.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D
 
 Expect 199 such gaps against 192.0, and with 5% of pauses copied a ratio of 1.08 (0.98 to 1.14).
 
+## Listener summary
+
+[T-NNNN](../theories/current/listener-summary.md) · [Table of the 318 pages](listener-summary/pages.csv) · [Counts](listener-summary/count.py). Python 3.12, no packages, no input outside this repository
+
+```sh
+python3 -I experiments/listener-summary/count.py
+```
+
+Expect 318 pages read, 303 that ask the question at least in part, 131 after buzzes, 108 after codas, 274 of 303 (90%) on the Dominica tags of 2014 to 2016 or the Norwegian tags, at least in part, 56 that name S160W, and no number without its page. The program also looks up the numbers of the summary on the pages linked in their line, but not its own counts or numbers written as words. It cannot tell whether the words around the number are right.
+
+In the table `in_scope`, `cue` and `recordings` are the judgement of four agents, who read the pages in full at `a6a07c941` or a little earlier. Fourteen entries of `recordings` were set by hand afterwards. `Norway` stands for the tags of 2005, 2017 and 2019. A page on several cues has one entry, the first of buzz, coda, slow clicks, start or stop, hunting clicks that its reader named.
+
 ## Surface codas and the next dive's depth
 
 [T-428](../theories/current/dive-depth.md) · @Takexito · [#428](https://github.com/DenisSergeevitch/whales2human/pull/428) · [Plan](dive-depth-plan.md)
