@@ -4,7 +4,7 @@ The zero-error result depends on the frozen calibration. Moving the native lag o
 
 ## Separate substitutions and joint bounds
 
-The [planned comparison](id-audioguardrecal-plan.md) tests all 81 nonchosen center sets in markambiguity b5058e110 one at a time, including unchanged lags and irrelevant clips. The largest single loss comes from query 235 or 236, each costing 82 correct issues. The largest single gain in issues is 42 from clip 170. The table gives separate extrema per column.
+The [planned comparison](id-audioguardrecal-plan.md) tests all 81 nonchosen center sets in [markambiguity b5058e110](https://github.com/alitsvin/whales2human/blob/b5058e110ffde82155a208275bdce4dc98db8bb9/experiments/id-markambiguity-sets.csv) (save in `../inputs/`) one at a time, including unchanged lags and irrelevant clips. The largest single loss comes from query 235 or 236, each costing 82 correct issues. The largest single gain in issues is 42 from clip 170. The table gives separate extrema per column.
 
 | Broad perturbation | Issues | Hits | Member errors | Outsider errors | Total errors | Most changed decisions |
 |---|---:|---:|---:|---:|---:|---:|
@@ -23,8 +23,8 @@ All 348 overlapping roster comparisons retain their original 245 hits and 103 re
 
 [Code](id_audioguardrecal.py) · [Single substitutions](id-audioguardrecal-single.csv) · [Changed calibration groups](id-audioguardrecal-cuts.csv) · [All joint assignments](id-audioguardrecal-joint.csv) · [Maximum-error examples](id-audioguardrecal-errors.csv). The duration panel is broad. Moved counts slots with changed permitted distances. Set rows are one-based excluding the header. Each scenario reuses the same dates, screened history and reference component exclusions. Compute within-day medians of nearest absolute distances, then the median across at least two strictly earlier dates. Retain the inclusive threshold and refuse equal winner distances. Verify all original cuts, dates, history counts and offers, and replay the maximum-error examples independently with scalar medians.
 
-Use local audiopeakcut 6153cc080, audiolink 10b8baa60, audioscreen ed615e7cd, audioindependence and markambiguity inputs. Audioguardties 1b66f9046 verified the alternative lags against raw PCM.
+Use the [main replay inputs](id-audioabsent.md#local-verification) with audiopeakcut e169736df, audiolink 10b8baa60, audioscreen d85428cce, audioindependence and markambiguity inputs. Audioguardties bb42491ca verified the alternative lags against raw PCM.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardrecal.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardrecal.py ../inputs
 ```
