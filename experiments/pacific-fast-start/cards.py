@@ -5,6 +5,8 @@ echo   the echo delay against time around the call, near the caller's own echo. 
        start, the place or the line the program found.
 sound  a spectrogram from 1.5 s before to 3 s after the start of the call, and below it the minute around. It does not
        show the way the caller goes.
+closer the same sound under the same numbers, from 1 s before to 2 s after: a finer spectrogram and the level in the
+       band of the clicks. Added during the look, because the sound pictures were too coarse to count clicks on.
 
 The key stays in a separate file.
 
@@ -48,6 +50,12 @@ def sound_(row, sound, q, before=1.5, after=3.0, window=64, step=20, low=0, top=
 def minute(row, sound, q): sound_(row, sound, q, 25.0, 35.0, 128, 64, 5, 26)
 
 
+def closer(row, sound, q, r):
+    sound_(row, sound, q, 1.0, 2.0, 64, 10); x, c0 = load(row, sound); e = m.smooth_energy(m.sosfilt(m.BAND, x).astype("f4"), 6); a, b = int(max(0, c0 - 1) * m.FS), int((c0 + 2) * m.FS)
+    L = 10 * np.log10(e[a:b] / np.median(e[max(0, a - 5000):b + 5000]) + 1e-3); t = np.arange(a, a + len(L)) / m.FS - c0; k = len(L) // 20 * 20
+    r.plot(t[:k].reshape(-1, 20).mean(1), L[:k].reshape(-1, 20).max(1), lw=.7, color="#191919"); r.axvline(0, color="#257de0", lw=.7, ls=":"); r.set_xlim(-1, 2); r.set_ylim(0, 45); r.set_xticks(np.arange(-1, 2.01, .25)); r.grid(alpha=.3)
+
+
 def main(table, sound, out):
     S = [r for r in csv.DictReader(open(table)) if count.readable(r) and int(r["near"]) >= count.BOUT]; F = count.firsts(count.encounters(S)); os.makedirs(out, exist_ok=True)
     votes = sorted({(r["file"], r["at_s"]): r for k in F for r in F[k]}.values(), key=lambda r: (r["file"], float(r["at_s"]))); g = np.random.default_rng(len(votes)); number = {}
@@ -59,6 +67,10 @@ def main(table, sound, out):
             for k in range(a, min(a + PER_SHEET, len(votes))):
                 for j, draw in enumerate(draws): q = ax[(k - a) // 3 * n + j, (k - a) % 3]; q.set_visible(True); draw(votes[order[k]], sound, q); q.set_title("" if j else f"{name} {k + 1}", loc="left")
             fig.supxlabel("seconds from the call"); fig.supylabel(y); fig.tight_layout(); fig.savefig(os.path.join(out, f"{name}{a // PER_SHEET + 1:02d}.png"), dpi=75); plt.close(fig)
+    for a in range(0, len(votes), 8):                               # the numbers and the order of the sound pictures
+        part = order[a:a + 8]; fig, ax = plt.subplots(len(part), 2, figsize=(20, 2.1 * len(part)), gridspec_kw=dict(width_ratios=[1, 1.25]), squeeze=False)
+        for k, i in enumerate(part): closer(votes[i], sound, *ax[k]); ax[k][0].set_title(f"sound {a + k + 1}", loc="left")
+        fig.tight_layout(pad=.4); fig.savefig(os.path.join(out, f"closer{a // 8 + 1:02d}.png"), dpi=75); plt.close(fig)
     with open(os.path.join(out, "key.csv"), "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow(["echo", "sound", "file", "at_s"]); w.writerows([number["echo"][i], number["sound"][i], r["file"], r["at_s"]] for i, r in enumerate(votes))
     print(len(votes), "calls that vote")
