@@ -2589,6 +2589,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1543 · Repeatable short lags on a glider](id-cabrera.md)
 
+[T-2483 · Short Cabrera click selections on two clocks](cabrera-click-selection-duration/README.md)
+
 [T-2129 · Photographic rosters and acoustic assignments](id-independentset.md)
 
 [T-1423 · Counting calls and matching types](id-presence.md)
