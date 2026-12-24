@@ -51903,6 +51903,18 @@ python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
 
+## T-2580 · Smoothed seafloor-distance trace, click pace, and exploratory pitch mediation (`S744A`)
+
+[Plan](echo-range-click-pace/plan.md) · [Result](../theories/failed/echo-range-click-pace.md) · [#2580](https://github.com/DenisSergeevitch/whales2human/pull/2580). Keep the pinned [S744A](../SOURCES.md#s744a-azores-click-trains) `sw17_196a_data.mat` (SHA-256 `8cd541c121e667bb77ff988c332929bd520c47cedf5d3e270acf3921d006e004`) in an external directory `$D`.
+
+```sh
+python3 -I experiments/echo-range-click-pace/score.py --self-test
+python3 -I experiments/echo-range-click-pace/score.py --data-dir "$D" --out "$OUT/t2580.json"
+python3 -I experiments/echo-range-click-pace/check.py --data-dir "$D" --primary-json "$OUT/t2580.json"
+```
+
+Expect `SELF-TEST PASS`, `VERDICT: CONFOUNDED_DIVE_PHASE` (`76,558` clicks across 24 dives, `4,160` = `5.43%` marked knots at `i-1`; full-dive `+5.10%`, `p = 0.00010`, `p_shift = 0.0020`; `+50`-click future placebo `+4.79%` vs `+5.62%` matched past; near-bottom guard `<= 0.30 s` `+0.30%`, `p = 0.1721`; half-dive LODO lower `+4.14%` (`p = 0.1088`), upper `+6.14%` (`p = 0.00010`); post hoc causal last-return `<= 30 s`: `+4.78%` overall, `+0.19%` (`p = 0.2279`) near bottom; prey echo `+0.02%`, `p = 0.3587`; exploratory P2 pitch slope raw `+0.00231` -> controlled `+0.01653`, controlled lower `+0.02512` (`22/24` pos) vs controlled upper `+0.01416` (`20/24` pos)), and `INDEPENDENT_CHECK PASS (n=76558, dives=24, max_abs_diff=1.457e-16 < 1e-9 across P1a, near-bottom guard, and P2)`.
+
 ## T-2579 · Companion foraging pauses and paired listener vertical maneuver
 
 [Plan](companion-pause-vertical-response/plan.md) · [Result](../theories/failed/companion-pause-vertical-response.md) · [#2579](https://github.com/DenisSergeevitch/whales2human/pull/2579). Keep the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` in an external directory `$D`.
