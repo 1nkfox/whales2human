@@ -63,6 +63,17 @@ for name, x in (("1", np.array(one)), ("2", np.array(two))):
     print(f"  question {name}: {say(x[:, 1])}; two whales {say(x[x[:, 0] == 2, 1])}, three {say(x[x[:, 0] == 3, 1])}, four or more {say(x[x[:, 0] >= 4, 1])}; "
           f"with the whales too near to him in direction to be told apart by it, which {np.sum(x[:, 3])} of these have: {say(x[:, 2])}")
 
+print("QUESTION 2 READ FROM FEWER HYDROPHONES, the trains and directions as before")
+asked = [(site(i), i, j, m) for s, t, i, j in q.two if q.turn(i, j) >= 5 for late in (60, 120, 180) for m in q.heard.get((s, t + late), []) if q.turn(m, i) <= 2 and q.turn(m, j) >= 3]
+found = {}
+for name, end in (("all", None), ("the three of the group", ""), ("the first of the group", "1")):
+    way = lambda s: "" if end is None else s + end
+    found[name] = {(i, j, m): q.gap(R["voice" + way(s)][m], R["voice" + way(s)][i]) < q.gap(R["voice" + way(s)][m], R["voice" + way(s)][j])
+                   for s, i, j, m in asked if all(clear[way(s)][k] for k in (i, j, m)) and q.gap(R["voice" + way(s)][i], R["voice" + way(s)][j]) >= q.DIFFER}
+    print(f"  {name}: right {say(list(found[name].values()))}, read in {len(found[name]) / len(asked):.1%} of {len(asked)}, {len({q.NIGHT[k[0]] for k in found[name]})} nights")
+same = found["all"].keys() & found["the first of the group"].keys()
+print(f"  in the {len(same)} cases that both all and the first can read: {sum(found['all'][k] for k in same)} and {sum(found['the first of the group'][k] for k in same)}")
+
 print("ONE EASY MALE? Without every pair that has a voice of 6.35 to 6.7 ms")
 print("  question 1:", right([r for r in far if not any(6.35 < x < 6.7 for x in r[6:])]), "| question 2:", right([r for r in again if not any(6.35 < x < 6.7 for x in r[6:])]))
 

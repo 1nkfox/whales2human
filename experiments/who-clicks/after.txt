@@ -9,6 +9,11 @@ ONE MALE WHOSE DIRECTION MOVES? Then the clicks of the two trains would not over
 NAMED AMONG ALL WHALES THAT CAN BE READ IN THAT MINUTE, however close their voices
   question 1: 684 of 840 (81%); two whales 486 of 567 (86%), three 165 of 218 (76%), four or more 33 of 55 (60%); with the whales too near to him in direction to be told apart by it, which 111 of these have: 657 of 840 (78%)
   question 2: 1334 of 1781 (75%); two whales 850 of 1080 (79%), three 369 of 513 (72%), four or more 115 of 188 (61%); with the whales too near to him in direction to be told apart by it, which 270 of these have: 1286 of 1781 (72%)
+QUESTION 2 READ FROM FEWER HYDROPHONES, the trains and directions as before
+  all: right 2078 of 2473 (84%), read in 17.2% of 14353, 17 nights
+  the three of the group: right 1209 of 1434 (84%), read in 10.0% of 14353, 17 nights
+  the first of the group: right 276 of 333 (83%), read in 2.3% of 14353, 8 nights
+  in the 258 cases that both all and the first can read: 227 and 222
 ONE EASY MALE? Without every pair that has a voice of 6.35 to 6.7 ms
   question 1: 371 of 420 (88%) | question 2: 1152 of 1382 (83%)
 RULES WITHOUT THE VOICE

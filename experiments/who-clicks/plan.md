@@ -273,6 +273,11 @@ No rule and no score is changed. These trains stay in the table.
 - **Few clicks.** [fewer.py](fewer.py) takes later trains that are clear in the whole minute, and draws the clicks from all of it at the hydrophone with most of them. So it does not say how soon a whale can be told. [soon.py](soon.py) does. Its cases are those of question 2 without the condition that the later train is clear: 3,651. It takes the first 5, 10 or 20 clicks with a stored cut at A1 or B1, in order of time, and reads the spacing as in fewer.py. This was fixed before it was run.
 - **Codas in minutes in which the ship turns:** see [the other plan](codas-plan.md#after-the-score).
 
+In [a comment](https://github.com/DenisSergeevitch/whales2human/pull/2686#issuecomment-8048617742) @storozhukkk added two counts of their own. We made both again from their words and got the same numbers. They have no vote.
+
+- **Fewer hydrophones** ([after.py](after.py)). Rule 16 without the conditions on the voice gives 14,353 comparisons. For each way of reading, `voice`, `voiceA` or `voiceB`, `voiceA1` or `voiceB1`, all three trains must be clear in it and *i* and *j* .1 ms or more apart.
+- **Labelled codas off Dominica** ([dominica.py](dominica.py)). Table S19A without tag sw133b, and of each date only the first tag in the order of the alphabet. Rows with a value in `Focal`, and recordings (`REC`) in which the labels in `Whale` are 1 and 2 and no other: 58 recordings, 1,047 codas. The spacing of a coda is the median of its `IPI1` to `IPI40` between 2 and 6.5 ms. It needs four clicks and three such values. Each label gives its last readable coda that began at most 60 s before the coda in question and ended before it. The two must differ by .1 ms or more, rounded to .001. Left out are 3 cases in which both began together and 1 in which both are equally near.
+
 ## Already seen
 
 - **Development nights,** many times, by several agents. Every number in the rules above was chosen there. Earlier versions scored question 2 without the .1 ms rule (84% of 150), and question 5 without asking that both males are heard at once (11 of 50 against 13 of 204).
