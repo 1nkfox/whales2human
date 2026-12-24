@@ -262,6 +262,18 @@ See the [brief reply replay](../theories/current/backchannel.md#coverage-and-rep
 
 See the [replay and review checks for T-2230](../theories/failed/restart-pace.md#replay). At the planned 10% weight, the cue improved on shared history on one of six dates and on B alone on two.
 
+## T-2443 · Hunting whale swimming speed alone vs in company
+
+[Result](../theories/current/adeon-company-speed.md) · [Frozen plan](adeon-company-speed/plan.md) · [Scorer](adeon-company-speed/score.py) · [Independent checker](adeon-company-speed/check.py). Runs offline directly on the committed derived tables `experiments/adeon/season-windows.csv` and `experiments/adeon/heading-windows.csv` (no external downloads required). Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
+
+```sh
+python3 -I experiments/adeon-company-speed/score.py --self-test
+python3 -I experiments/adeon-company-speed/score.py --json-out "$D/t2443.json"
+python3 -I experiments/adeon-company-speed/check.py --compare-json "$D/t2443.json"
+```
+
+Expect `VERDICT: INCONCLUSIVE`, 323 within-whale tracks across 52 station-days (60 s windows in 2017–2018, 30 s in 2019–2020), P1 `v_sq = −0.1859` m²/s² (*p* = .2145; leave-one-day-out −0.2232 to −0.0890), P2 high-precision `|speed| = −0.0395` m/s (237 tracks / 45 days, 95% CI −0.1490 to +0.0630, *p* = .4847; leave-one-day-out −0.0554 to −0.0104), D1 formal `error = −0.0008` m/s (*p* = .9653), post hoc true-absence solo P2 `−0.0182` m/s (95% CI −0.1359 to +0.0936, 181 tracks / 44 days), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
 ## T-2441 · May 2018 transfer of within-coda tempo slope contagion
 
 [Result](../theories/failed/coda-contour-may-transfer.md) · [Frozen plan](coda-contour-may-transfer/plan.md) · [Scorer](coda-contour-may-transfer/score.py) · [Independent checker](coda-contour-may-transfer/check.py). Place `S19A.csv`, `DominicaCodas.csv`, and the 27 launch May 2018 [S04](../SOURCES.md#s04-may-recordings) `.xls` workbooks under `$D/S04`. Both programs verify all 29 SHA-256 digests before scoring. Requires `xlrd==2.0.2` (scorer also uses `numpy` and `pandas`; checker uses stdlib + `xlrd` only).
