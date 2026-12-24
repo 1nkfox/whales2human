@@ -52076,6 +52076,26 @@ three probabilities and both error flags at 0.5. The last command
 checks counts and verifies that replacing later outcomes leaves the
 table forecasts unchanged.
 
+## Side by side elsewhere
+
+[T-2593 result](../theories/failed/rank-elsewhere.md) · [Plan](rank-elsewhere/plan.md) · [Hashes](rank-elsewhere/inputs.sha256). Put `gps.csv` of the [Gulf of California](https://doi.org/10.5441/001/1.rj857167) in `$D/irvine-goc-gps`, its `accessory.csv.zip` in `$D/irvine-goc`, and the FastLoc GPS and Argos tables of the [Gulf of Mexico](https://doi.org/10.5441/001/1.44cb3946) ([Argos](https://doi.org/10.5441/001/1.tj291471)) in `$D/irvine-gom-2011-2013`. `$W` is `experiments/adeon/corrected/heading-windows.csv` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Python 3.14, numpy 2.5.
+
+```sh
+cd experiments/rank-elsewhere
+python3 -I depth.py "$D/irvine-goc/accessory.csv.zip" minutes.csv
+python3 -I rank.py counts "$D"
+python3 -I rank.py score "$D" minutes.csv
+python3 -I recount.py "$D"/irvine-goc-gps/gps.csv "$D"/irvine-gom-2011-2013/*GPS_data.csv
+python3 -I lander.py "$W"
+python3 -I clock.py "$D" minutes.csv
+python3 -I after.py "$D" "$W"
+for part in 0 1 2; do python3 -I rank.py test "$D" 300 $part; done
+python3 -I check.py "$D"/irvine-goc-gps/gps.csv "$D"/irvine-gom-2011-2013/*GPS_data.csv
+python3 -I check_attack.py "$D" "$W" minutes.csv
+```
+
+Expect -0.024 (-0.131 to +0.152), "NOT AS AT THE LANDER", and the saved outputs beside the programs. With the course over one hour `after.py` gives -0.196 (-0.407 to -0.006). The score takes a second, the made-up whales about two minutes for each part, `lander.py` two to three minutes, `after.py` about five. `check.py` is by a second agent, from the plan's text and the standard library only, and gives -0.0237. Two rows of `test.txt` are named "as at the lander"; the page explains why the row "first season" is the fairer one. Do not commit `minutes.csv`.
+
 
 ## Coda delay
 
