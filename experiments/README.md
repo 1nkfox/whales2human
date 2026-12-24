@@ -5514,6 +5514,17 @@ python3 -I experiments/paired_deletions.py "$D/clall.txt"
 
 The first two fits reproduce [#2446](https://github.com/DenisSergeevitch/whales2human/pull/2446), 6,958 earlier and 6,670 simultaneous rows. Under `Different days`, look for `simultaneous 2492`. Gains for `bridge`, `adjacent` and `A-adjacent` are +29.01053%, +1.23289% and +0.75126%. The last two runs change all second-tag clocks by −2 and +2 seconds. Within each block unit scores and omissions follow the order of the printed counts.
 
+## Five minutes before rest
+
+[T-2461](../theories/current/return-to-rest.md) · [Plan](return-to-rest-plan.md). Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and SciPy 1.18.1. Use an external directory `$D`. Save [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/S19A.csv`. Put the eight [S06 v2](../SOURCES.md#s06-depth-and-posture) prh10.mat files below in `$D/S06` with their original names. If needed the first command downloads them to a new directory. The second checks the pins, including the [wear table](../SOURCES.md#s1821w-wear-estimates) in this checkout.
+
+```sh
+python3 -I experiments/s06_host_check.py --out "$D/S06" --download sw14_114aprh10.mat sw15_078aprh10.mat sw15_078bprh10.mat sw15_085aprh10.mat sw15_090aprh10.mat sw15_090bprh10.mat sw15_100aprh10.mat sw15_100bprh10.mat
+python3 -I experiments/return_to_rest.py "$D/S19A.csv" "$D/S06"
+```
+
+Expect 10 first rests and 21 returns, 31,028 seconds, 901 forecasts, no exceptions. The 11 `match` lines give tag, S19A line and control second. Only the 100b control at 10556 precedes a rest within five minutes. The `pose` and `dive` lines give tag, time, then nearest earlier (line, seconds since last click) for all valid trains and for eligible non-wearer forecasts respectively.
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
