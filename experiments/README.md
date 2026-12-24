@@ -53440,7 +53440,7 @@ Checksums are verified by `score.py`, `posthoc.py` and `review_power.py`, throug
 
 ## Goat calls
 
-[T-2741](../theories/failed/goat-calls.md) · [plan](goat-calls/plan.md) · [program](goat-calls/score.py), [counts before the score](goat-calls/counts.txt), [made-up calls](goat-calls/made-up.txt), [output](goat-calls/output.txt) · [after the score](goat-calls/posthoc.py), [output](goat-calls/posthoc.txt) · [second count](goat-calls/check.py), [output](goat-calls/check.txt) · [review by another agent](goat-calls/check2.py), [output](goat-calls/check2.txt), [its attack on the made-up calls](goat-calls/check2_madeup.py), [output](goat-calls/check2_madeup.txt) · [trials asked for in review](goat-calls/review_trials.py), [output](goat-calls/review_trials.txt). Not whales. `score.py` imports the program of [Voice or mover](#voice-or-mover). Needs Python 3.10 or later and numpy.
+[T-2741](../theories/failed/goat-calls.md) · [plan](goat-calls/plan.md) · [program](goat-calls/score.py), [counts before the score](goat-calls/counts.txt), [made-up calls](goat-calls/made-up.txt), [output](goat-calls/output.txt) · [after the score](goat-calls/posthoc.py), [output](goat-calls/posthoc.txt) · [second count](goat-calls/check.py), [output](goat-calls/check.txt) · [review by another agent](goat-calls/check2.py), [output](goat-calls/check2.txt), [its attack on the made-up calls](goat-calls/check2_madeup.py), [output](goat-calls/check2_madeup.txt) · [trials asked for in review](goat-calls/review_trials.py), [output](goat-calls/review_trials.txt), [single calls left out](goat-calls/slope.py), [output](goat-calls/slope.txt). Not whales. `score.py` imports the program of [Voice or mover](#voice-or-mover). Needs Python 3.10 or later and numpy.
 
 Download [Data Sheet 1](https://doi.org/10.3389/fevo.2019.00073.s001) of [S2741G](../SOURCES.md#s2741g-goat-calls-and-positions), unpack it in an empty folder outside the repository and set `FILE` to `submitted_final_data.txt`.
 
@@ -53454,9 +53454,10 @@ python3 -I experiments/goat-calls/posthoc.py "$FILE"               # about 8 min
 python3 -I experiments/goat-calls/check2.py "$FILE"                # about a minute
 python3 -I experiments/goat-calls/check2_madeup.py "$FILE"         # about 10 minutes
 python3 -I experiments/goat-calls/review_trials.py "$FILE" 300     # about 15 minutes
+python3 -I experiments/goat-calls/slope.py "$FILE"
 ```
 
-`score.py` checks the SHA-256, also for `posthoc.py`, `check2_madeup.py` and `review_trials.py`. Expect `HERD after the call, m in 120 s   45   0.04` and `PLANNED ANSWER: no`. Fixed seeds, no manual step.
+`score.py` checks the SHA-256, also for `posthoc.py`, `check2_madeup.py`, `review_trials.py` and `slope.py`. Expect `HERD after the call, m in 120 s   45   0.04` and `PLANNED ANSWER: no`. Fixed seeds, no manual step.
 
 ## T-2630 · Global intra-train search acceleration and ensuing pause duration (`S429C`)
 
