@@ -684,6 +684,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #8](https://github.com/DenisSergeevitch/whales2human/pull/8). No discovery changed. The [fixed adjustment to another voice](theories/failed/quarter-step.md) worsened the next opening forecast: on 282 recorded returns, equal-date mean absolute error was 34.47 ms versus 28.58 ms for the baseline and 24.57 ms for repeating the wearer’s previous opening gap.*
 
+2026-12-24 · @SeiOkami · [#2392](https://github.com/DenisSergeevitch/whales2human/pull/2392) · No discovery changed. [Buzz minutes and start counts around sonar](theories/current/buzz-minute-count.md) compared binary and exact annotated counts in reused minutes. Both measures had wide intervals.
+
 *Reviewed 2026-12-21 in [#203](https://github.com/DenisSergeevitch/whales2human/pull/203). No discovery changed. The [clan-mixture check](discoveries/galapagos-clan-mixture.md) reports TV 0.141 at the seven-clan likelihood fit and 0.113 when TV is minimized directly. The date interval keeps S02 fixed, and the multinomial p-value treats calls as independent. The comparison concerns these seven empirical distributions.*
 
 *Reviewed 2026-12-21 in [#229](https://github.com/DenisSergeevitch/whales2human/pull/229). No discovery changed. The [S03 subset fits](discoveries/s03-misfit-diagnosis.md) give TV 0.179 on 374 classified codas and TV 0.110 on 313 unclassified codas, with overlapping bootstrap intervals. Separate fits do not partition the pooled error or establish its cause.*
