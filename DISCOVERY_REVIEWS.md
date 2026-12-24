@@ -47,6 +47,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @Anarh2404 · [#2289](https://github.com/DenisSergeevitch/whales2human/pull/2289) · **One finding qualified, its reading stands.** [Planted attention](experiments/pooled-course-power.md) shows that the pooled-course comparison of [T-1522](discoveries/group-keeps-course.md) is not zero by construction: it would have seen attention carrying half of the neighbours' link in 94% of draws. It cannot exclude about 0.3 of the link, or nearly half if half of the measured movement is noise. The README row now says so. Same recordings, exploratory. The progress bar does not move.
 
+*Reviewed 2026-12-24 in [#2601](https://github.com/DenisSergeevitch/whales2human/pull/2601). No discovery changed. Two independent recounts of the [reply tests](theories/current/reply-power.md#an-independent-recount) are added. The first had 15 of 20 above the bar for a strong link and not 16, because T-264 had 4.7% / 5.2%. Its author withdraws the 5.2%: with 10,000 worlds it is 4.7% / 3.7%, so T-264 passes and 16 stands. The planned reading stays.*
+
 2026-12-23 · @AlexandrYZ · [#2099](https://github.com/DenisSergeevitch/whales2human/pull/2099) · No discovery changed. [T-2099](theories/failed/echo-spectrum.md) raised forecast error on echo-verified sources. The result does not revise shared course or depth and supplies no verified listener response. No progress check changed.
 
 2026-12-23 · @alexalexalex333000-ctrl · [#2094](https://github.com/DenisSergeevitch/whales2human/pull/2094) · No discovery changed. [Two stereo click trains](theories/current/stereo-spacing.md) had eight later returns without confirmed caller identities. No progress check changed.
