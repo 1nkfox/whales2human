@@ -43,7 +43,27 @@ One value for each of the four dates with 20 calls or more, the weaker tag of a 
 
 **Next decisive test.** New tags with sound, all of it listened to, rests found from movement alone and hidden from the person who marks calls. Frozen: on at least four of five dates with 20 calls or more in shallow time, calls in rests are fewer than a tenth of what moving round gives. To tell quiet for a sleeper from a sleeping unit, usual clicks of others must be marked too: a whale that hunts within earshot is awake.
 
-*Settled on 2026-12-24, before any new tag, at the request of @AndreyBobrov, who puts this test into one program for holders of tags.* A date counts only if moving round gives **10 calls or more** in its rests. In made-up data without any link the first rule passed in 16 of 100 sets, with this floor in none. The four dates here have 59 or more. Four of five means **80% of the dates that count**, rounded up, and with fewer than four such dates there is no verdict. For the test of [T-1947](https://github.com/DenisSergeevitch/whales2human/pull/1947) the clause on whales going up at 60 to 250 m needs **20 calls or more** made there. With fewer it gives no verdict, and the vote on the dates stands by itself.
+*Settled on 2026-12-24, before any new tag, at the request of @AndreyBobrov, who puts this test into one program for holders of tags. Corrected and made stricter the same day, still before any new tag.*
+
+- **A tag counts** only if moving round gives **10 calls or more** in its rests. A date counts if it has such a tag. The four dates here have 59 or more.
+- **Of two such tags on one date the weaker one counts:** the one with more calls in its rests for what is expected, and at a tie the one with the higher odds by chance.
+- **Four of five** means 80% of the dates that count, rounded up. With fewer than four such dates there is no verdict.
+- **HOLDS also needs joint odds of .05 or less** over the dates that count, by Fisher's method as above. The odds of a date are the share of moves that leave as few calls in the rests as seen, or fewer. If the first rule passes and the joint odds do not, the verdict is **NOT SHOWN**, not a failure.
+
+**What was wrong here.** This paragraph said that with the floor of 10 the rule passed by luck in none of the made-up sets. That came from sets in which nothing could pass: with 11 minutes of rest and two talks of 12 calls, a date with more than 26 minutes of shallow time expects fewer than 10 calls and does not count. **The floor alone does not keep luck out.** One long talk lies in a rest or outside it as a whole. @AndreyBobrov found this gap and proposed the joint odds, and @DenisSergeevitch asked for the correction. Our own count ([program](../../experiments/silent-sleep/luck.py), [all 30 settings](../../experiments/silent-sleep/results/luck.txt)), for five dates with one block of 30 minutes of rest each, 2,000 made-up sets a line:
+
+| Shallow time a date | Talks a date | First rule passes by luck | With joint odds, by luck | With joint odds, a real quiet is found |
+| ---: | --- | ---: | ---: | ---: |
+| 67 min | 1 of 40 calls | 17% | 0% | 0% |
+| 83 min | 1 of 40 calls | 32% | 0% | 0% |
+| 117 min | 1 of 40 calls | 55% | 0% | 0% |
+| 83 min | 2 of 24 | 6.5% | 0% | 0% |
+| 83 min | 6 of 12 | 0.1% | 0% | 58% |
+| 83 min | 10 of 12 | 0% | 0% | 97% |
+
+@DenisSergeevitch has 18, 33 and 56% for the first three lines, @AndreyBobrov 19, 34 and 58%. In all 30 settings, with five and eight dates, at most 0.05% of sets pass by luck once the joint odds are asked for. The price is power. With one talk a date the test can never hold, however quiet the rests are. What helps is many separate talks, not many calls. The four dates above would pass, p = .0002, but the rule was made after they were seen.
+
+For the test of [T-1947](way-down.md#next-decisive-test) the clause on whales going up at 60 to 250 m needs **20 calls or more** made there. With fewer it gives no verdict, and the vote on the dates stands by itself. The same note now stands on its own page.
 
 ## Limits
 
