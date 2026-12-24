@@ -48,7 +48,7 @@ S=(uv run --no-project --python '>=3.12' --with numpy==2.5.5 --with scipy==1.18.
 "${S[@]}" $E/codas_figure.py experiments $E $E/codas.png
 ```
 
-The first gives `codas-result.txt`. The next two together are `codas-july19.txt`, the day that chose the rule. `codas_after.py` gives `codas-after.txt`, counted after the score.
+The first gives `codas-result.txt`. The next two together are `codas-july19.txt`, the day that chose the rule. `codas_after.py` gives `codas-after.txt`, counted after the score: also the 15 doubtful cases and the 31 without them.
 
 **From the sound,** one encounter is a check of a minute or two: five minutes of recording, 1 GB.
 

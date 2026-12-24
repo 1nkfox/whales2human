@@ -52,6 +52,9 @@ def main():
     for k, move in enumerate(MOVES):
         print(f"moved by {move:+.2f} s:", end=" ")
         codas.score(use, {row - STEP * k: v for row, v in read.items() if row // STEP == k})
+    double = np.array([v[5] for v in read.values() if v[1] >= codas.CLEAR and round(abs(v[2] - v[3]), 3) <= codas.AGREE])
+    double = double[~np.isnan(double)]
+    print(f"rule 12, third pulse: above .5 in {(double > .5).sum()} of {len(double)} clear readings")
 
 
 if __name__ == "__main__":

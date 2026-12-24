@@ -99,7 +99,8 @@ def main():
     procs = int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 1
     tables, folder, *wanted = [a for a in sys.argv[1:] if not a.startswith("--") and not a.isdigit()]
     tables, folder, wanted = Path(tables), Path(folder), codas.TEST if wanted == ["test"] else wanted
-    use, ours = codas.needed(codas.runs(tables, wanted)), cases_of(clear_runs(tables, Path(__file__).parent, wanted))
+    use, mine = codas.needed(codas.runs(tables, wanted)), clear_runs(tables, Path(__file__).parent, wanted)
+    ours = cases_of(mine)
     with multiprocessing.get_context("fork").Pool(procs) as pool:
         got = {k: v for x in pool.imap_unordered(read, [folder / "cuts" / f"{f}.npz" for f in sorted({c["file"] for c in use})]) for k, v in x.items()}
     print(f"{' '.join(wanted)}: each way with its own clear runs and cases, then our {len(ours)} cases read this way")
@@ -109,8 +110,17 @@ def main():
         same = [sign(*(c | {"v": got[c["row"]][n][0]} for c in three)) for three in ours]
         turned = [sign(*c) for c in cases if c[0]["t"] < c[1]["t"]]
         ripple = np.mean([abs((3 * c["v"] - .75 + .5) % 1 - .5) < .25 for c in ok])
-        print(f"  {n:24s} clear {len(ok)}, on the ripple {ripple:.0%}, right {codas.say([sign(*c) for c in cases])}, last readable caller {sum(c[0]['t'] > c[1]['t'] for c in cases)}, "
+        near = np.mean([round(abs(got[c["row"]][n][0] - c["v"]), 3) <= .1 for c in mine])
+        print(f"  {n:24s} clear {len(ok)}, on the ripple {ripple:.0%}, our clear runs within .1 ms {near:.0%}, right {codas.say([sign(*c) for c in cases])}, last readable caller {sum(c[0]['t'] > c[1]['t'] for c in cases)}, "
               f"where the other called last {codas.say(turned)}; our cases {codas.say(same)}")
+    if wanted != codas.TEST:
+        return
+    print("  our cases in which the two earlier calls lie less than .1 ms apart in all seven other bands, and our wrong ones: own / other / coda in each band")
+    for three in ours:
+        each = [[got[c["row"]][n][0] for c in three] for n in BANDS]
+        alike = all(round(abs(own - other), 3) < codas.LEAST for own, other, _ in each[1:])
+        if alike or sign(*three) <= 0:
+            print(f"    coda {three[2]['row']}, {'right' if sign(*three) > 0 else 'wrong'}{', alike' if alike else ''}: " + ", ".join(" / ".join(f"{v:.2f}" for v in e) for e in each))
 
 
 if __name__ == "__main__":

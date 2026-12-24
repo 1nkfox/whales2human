@@ -1,4 +1,4 @@
-"""Counted after the score of codas-plan.md, no vote. The last caller, chance, all directions at once, and how far six encounters carry.
+"""Counted after the score of codas-plan.md, no vote. The last caller, an echo, the path of a direction, chance, all directions at once, and how far six encounters carry.
 
 python3 -I codas_after.py TABLES FOLDER        TABLES as for codas.py, FOLDER holds codas-voices.csv
 """
@@ -14,14 +14,15 @@ import codas  # noqa: E402
 from codas import say  # noqa: E402
 
 ECHO = 1006          # row of hawaii-codas.csv: the rhythm of row 1004, from where row 1005 came, which the table marks as a second arrival of 1004
+PATH = .75           # ms
 RIVALS = {"loudness": lambda a, m: abs(a["db"] - m["db"]), "tempo": lambda a, m: abs(a["tempo"] - m["tempo"]),
-          "last caller": lambda a, m: m["t"] - a["t"], "spectrum": lambda a, m: float(np.linalg.norm(a["bands"] - m["bands"]))}
+          "last readable caller": lambda a, m: m["t"] - a["t"], "spectrum": lambda a, m: float(np.linalg.norm(a["bands"] - m["bands"]))}
 
 
 def clear_runs(tables, folder, wanted):
-    """The runs with a clear spacing (rule 7), in order of time, with spacing and spectrum."""
+    """The runs with a clear spacing (rule 7), in order of time, with their reading."""
     voices = {int(r[0]): np.array(r[2:], float) for r in list(csv.reader((folder / "codas-voices.csv").open()))[1:]}
-    return [c | {"v": voices[c["row"]][0], "bands": voices[c["row"]][6:]} for c in codas.needed(codas.runs(tables, wanted))
+    return [c | {"v": voices[c["row"]][0], "upright": voices[c["row"]][4], "third": voices[c["row"]][5], "bands": voices[c["row"]][6:]} for c in codas.needed(codas.runs(tables, wanted))
             if c["row"] in voices and voices[c["row"]][1] >= codas.CLEAR and round(abs(voices[c["row"]][2] - voices[c["row"]][3]), 3) <= codas.AGREE]
 
 
@@ -39,6 +40,16 @@ def last_caller(some, m):
     """1 if the last of these runs before the coda came from its own direction, -1 if from another one."""
     own, other = codas.before(some, m)
     return 1 if own[-1]["t"] > other[-1]["t"] else -1
+
+
+def on_path(some, other, m, way=1):
+    """The ship passes, so the direction of one place moves. Follow the coda's own direction back in time: does it meet the other run?
+
+    Its speed is the middle slope between any two runs of the table, 5 s or more apart, within 90 s and 1.5 ms of the coda, without the other run.
+    way = -1 turns the slope round and shows what chance gives."""
+    near = [c for c in some if c["enc"] == m["enc"] and abs(c["t"] - m["t"]) <= 90 and abs(c["d"] - m["d"]) <= 1.5 and c["row"] != other["row"]]
+    slopes = [(b["d"] - a["d"]) / (b["t"] - a["t"]) for a, b in itertools.combinations(near, 2) if b["t"] - a["t"] >= 5]
+    return len(near) >= 3 and len(slopes) > 0 and abs(other["d"] - m["d"] - way * np.median(slopes) * (other["t"] - m["t"])) <= PATH
 
 
 def by_chance(cases, pool):
@@ -93,11 +104,17 @@ def whole(tables, use, ok, every, cases):
     print(f"  in the middle case the own run ended {np.median(age[:, 0]):.1f} s before the coda and the other {np.median(age[:, 1]):.1f} s; the own one less than 10 s before in {(age[:, 0] < 10).sum()}, more than 30 s in {(age[:, 0] > 30).sum()}")
 
 
-def report(name, x, block, where):
-    x, rng = np.array(x), np.random.default_rng(2)
+def report(name, group, use):
+    x, block, where = np.array([sign(*c) for c in group]), np.array([m["block"] for *_, m in group]), np.array([m["field"] for *_, m in group])
     print(f"  {name}: {say(x)}", end="")
     if len(x):
-        print(f", {len(set(block))} blocks, p = {codas.chance(x, np.array(block), rng)[0]:.4f}; " + ", ".join(f"{e} {say(x[np.array(where) == e])}" for e in dict.fromkeys(where)))
+        others = {n: [np.sign(round(f(j, m) - f(i, m), 6)) for i, j, m in group] for n, f in RIVALS.items()}
+        others["last caller, every call"] = [last_caller(use, m) for *_, m in group]
+        print(f", {len(set(block))} blocks, p = {codas.chance(x, block, np.random.default_rng(2))[0]:.4f}; " + ", ".join(f"{e} {say(x[where == e])}" for e in dict.fromkeys(where)))
+        print("    " + ", ".join(f"{n} {v.count(1)} of {len(v) - v.count(0)}" for n, v in others.items()))
+        every = lambda good: say(x[[all(good(c) for c in t) for t in group]])  # noqa: E731
+        low, high = codas.limits(x > 0, x != 0, where if len(set(where)) > 1 else block, np.random.default_rng(1))
+        print(f"    95% limits {low:.0%} to {high:.0%}; the spacing where loudness is wrong {say(x[np.array(others['loudness']) < 0])}, all three upright {every(lambda c: c['upright'])}, all three with the third pulse {every(lambda c: c['third'] >= .9)}")
     else:
         print()
 
@@ -106,8 +123,8 @@ def main():
     tables, folder = Path(sys.argv[1]), Path(sys.argv[2])
     every = clear_runs(tables, folder, (*codas.TEST, "1706-58"))
     for title, wanted in (("TEST", codas.TEST), ("19 JULY", ("1706-58",))):
-        ok = clear_runs(tables, folder, wanted)
-        cases, turned = cases_of(ok), []
+        ok, some = clear_runs(tables, folder, wanted), codas.runs(tables, wanted)
+        use, cases, turned = codas.needed(some), cases_of(ok), []
         for m in (m for m in ok if m["coda"]):
             own, other = codas.before(ok, m)
             older = [c for c in own if other and c["t"] < other[-1]["t"]]
@@ -115,11 +132,18 @@ def main():
                 turned.append((older[-1], other[-1], m))
         print(title)
         rest = lambda c: c[2]["t"] - c[0]["end"]  # noqa: E731
-        groups = {"as scored": cases, **({f"without row {ECHO}, probably an echo": cases_of([c for c in ok if c["row"] != ECHO])} if title == "TEST" else {}), "the other whale always called last (own: the last clear run that began before the other's)": turned,
+        met = [c for c in cases if on_path(some, *c[1:])]
+        doubt = [c for c in cases if c[1]["row"] == ECHO or c in met]
+        groups = {"as scored": cases, **({f"without row {ECHO}, an echo": cases_of([c for c in ok if c["row"] != ECHO])} if title == "TEST" else {}),
+                  "the other run lies on the path of the coda's own direction": met, "that or the echo": doubt, "neither": [c for c in cases if c not in doubt],
+                  "the other run began more than 60 s before the coda, so it is always the older one": [c for c in cases if c[2]["t"] - c[1]["t"] > codas.OWN],
+                  "it began at most 60 s before": [c for c in cases if c[2]["t"] - c[1]["t"] <= codas.OWN], "the other whale always called last (own: the last clear run that began before the other's)": turned,
                   "own whale called last": [c for c in cases if c[0]["t"] > c[1]["t"]], "other whale called last": [c for c in cases if c[0]["t"] < c[1]["t"]],
                   **{f"own run ended {s} s or more before the coda": [c for c in cases if rest(c) >= s] for s in (1, 2, 5, 10)}}
         for n, g in groups.items():
-            report(f"{n} (last readable caller {sum(c[0]['t'] > c[1]['t'] for c in g)})", [sign(*c) for c in g], [c[2]["block"] for c in g], [c[2]["field"] for c in g])
+            report(n, g, use)
+        speed = [abs(j["d"] - m["d"]) / (m["t"] - j["t"]) * 60 for _, j, m in met]
+        print(f"  on the path: codas {[m['row'] for *_, m in met]}, the direction moves by {min(speed):.1f} to {max(speed):.1f} ms a minute; with the slope turned round {sum(on_path(some, *c[1:], -1) for c in cases)} of {len(cases)}")
         agree = [c for c in cases if (sign(*c) > 0) == (c[0]["t"] > c[1]["t"])]
         print(f"  spacing and the last caller name the same whale in {len(agree)} of {len(cases)} cases: right in {say([sign(*c) for c in agree])}")
         if title == "TEST":
@@ -127,7 +151,7 @@ def main():
             for i, j, m in (c for c in cases if sign(*c) <= 0):
                 clock = f"{int(m['t'] // 3600) % 24:02d}:{int(m['t'] // 60) % 60:02d}:{int(m['t'] % 60):02d}"
                 print(f"    {m['field']} {m['enc']} {clock}  {m['v']:.2f}  {i['v']:.2f} ({m['t'] - i['end']:.0f})  {j['v']:.2f} ({m['t'] - j['end']:.0f})")
-        whole(tables, codas.needed(codas.runs(tables, wanted)), ok, every, cases)
+        whole(tables, use, ok, every, cases)
         print("  pairs of clear runs, both spacings within .1 ms, by the time between them")
         for a, b in ((0, 5), (5, 10), (10, 20), (20, 40), (40, 60), (60, 120), (120, 300)):
             got = {"one": [], "two": []}
