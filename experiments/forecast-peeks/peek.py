@@ -11,6 +11,8 @@ An adapter imports one merged program unchanged and defines
     cut(T, f)          T without everything that is not yet known at f["t"] by the page's words
     jolt(T, f)         optional: T with that future changed but still there, for rows that vanish
     back(T, f)         T without the last thing that was known (the control: an input must move)
+    plant(T, f)        a number that does look past f["t"], read from T the way the program reads
+                       it, for example the time to its next event (second control: it must move)
 
 Up to n forecasts, in the order of SHA-256 of their ids, are rebuilt from the full and from the
 cut tables. An input moves if it differs by more than one part in 10^9."""
@@ -32,22 +34,23 @@ def moved(a, b):
 def run(A, repo, data, n=200, budget=240):
     T = A.load(repo, data); F = A.forecasts(T); start = time.time()
     F = sorted(F, key=lambda f: hashlib.sha256(str(f["id"]).encode()).hexdigest())
-    r = dict(scored=len(F), tested=0, vanished=0, moved_rows=0, moved={}, control_rows=0, control_moved=0, example=None)
+    r = dict(scored=len(F), tested=0, vanished=0, moved_rows=0, moved={}, control_rows=0, control_moved=0, planted_moved=0, example=None)
     names = collections.Counter()
     for f in F[:n]:
         full = A.inputs(T, f)
         if full is None: raise SystemExit(f"forecast {f['id']} is not rebuilt from the full tables")
-        now = A.inputs(A.cut(T, f), f)
+        U = A.cut(T, f); now = A.inputs(U, f)
         if now is None:
             r["vanished"] += 1
             if not hasattr(A, "jolt"): continue
-            now = A.inputs(A.jolt(T, f), f)
+            U = A.jolt(T, f); now = A.inputs(U, f)
             if now is None: continue
         r["tested"] += 1
         m = moved(full, now)
         if m:
             r["moved_rows"] += 1; names.update(m)
             r["example"] = r["example"] or dict(id=str(f["id"]), t=str(f["t"]), **{k: [str(full.get(k)), str(now.get(k))] for k in m[:4]})
+        r["planted_moved"] += hasattr(A, "plant") and differs(A.plant(T, f), A.plant(U, f))
         c = A.inputs(A.back(T, f), f)
         r["control_rows"] += 1; r["control_moved"] += c is None or bool(moved(full, c))
         if time.time() - start > budget: break

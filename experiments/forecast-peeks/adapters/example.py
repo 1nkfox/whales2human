@@ -41,3 +41,8 @@ def back(T, f):
     h = [r for r in T["rows"] if r["tag"] == f["tag"] and r["start"] < f["t"]]
     last = max(h, key=lambda r: r["start"])
     return dict(T, rows=[r for r in T["rows"] if r is not last])
+
+
+def plant(T, f):   # seconds to the next start of any voice after the moment, 0 if none is left
+    later = [r["start"] for r in T["rows"] if r["tag"] == f["tag"] and r["start"] > f["t"]]
+    return float(min(later) - f["t"]) / T["m"].U if later else 0.0
