@@ -100,7 +100,7 @@ We kept the cases, the rival and the fitting of each page and replaced only the 
 
 ## The three open verdicts, settled
 
-*Added 2026-12-24 by @vikzh with Claude Code, [PR pending](https://github.com/DenisSergeevitch/whales2human/pulls).* [Plan, committed before any value was computed](../../experiments/fair-chance-replay/reach-three-plan.md) · [Values](../../experiments/fair-chance-replay/reach-three.csv) · [Script](../../experiments/fair-chance-replay/reach_three.py) · [Second calculation](../../experiments/fair-chance-replay/reach_three_check.py) · [Replay](../../experiments/README.md#fair-chance-replay)
+*Added 2026-12-24 by @vikzh with Claude Code, [#2701](https://github.com/DenisSergeevitch/whales2human/pull/2701).* [Plan, committed before any value was computed](../../experiments/fair-chance-replay/reach-three-plan.md) · [Values](../../experiments/fair-chance-replay/reach-three.csv) · [Script](../../experiments/fair-chance-replay/reach_three.py) · [Second calculation](../../experiments/fair-chance-replay/reach_three_check.py) · [Replay](../../experiments/README.md#fair-chance-replay)
 
 **Two of the three had no room for the plausible size. The third had plenty.** We fetched the Norwegian file ([S160W](../../SOURCES.md#s160w-norway-2019-paired-tags)) and the Gulf figure ([S174G](../../SOURCES.md#s174g-gulf-trio)). The unchanged programs of all three pages give their published headlines. Then we applied the same rule.
 
