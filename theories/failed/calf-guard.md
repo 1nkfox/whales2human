@@ -37,7 +37,7 @@ Researchers off Dominica photographed named whales from 2005 to 2016. A sperm wh
 
 ## What went wrong with the planned rule
 
-The archive explains `F` (flukes, the tail), the two codes for back fins and `NOPIC`. It does not explain `NNF`, `ESCF` or the rest. Next to calves the photographers used those two a lot: 2,357 and 475 rows of adults. We had seen such rows before the plan and did not check what they were. We noticed the harm only when we tried to break our yes. It hit one side only: the planned rule saw 77 moments with a calf, and there are at least 295.
+The archive explains `F` (flukes, the tail), the two codes for back fins and `NOPIC`. It does not explain `NNF`, `ESCF` or the rest. Those two were used almost only next to calves: 2,347 of 2,357 and all 475 rows of adults, beside 1,590 rows with `F` there. We had seen such rows before the plan and did not check what they were. We noticed the harm only when we tried to break our yes. It hit one side only: the planned rule saw 77 moments with a calf, and there are at least 295.
 
 **How we know that these codes are dives.** A whale that has left for depth cannot be photographed again a few minutes later. This check does not use calves or companions.
 

@@ -89,5 +89,6 @@ PART 2i. The drop in larger clusters, a second adult within 60 s (nine codes)
 
 PART 2j. Counts named on the page
   rows of adults: NNF 2357, ESCF 475, ESF 69
+  of these with a calf counted in the cluster: F 1590, NNF 2347, ESCF 475, ESF 69
   code of the first diver, 295 calf cases: {'NNF': 143, 'F': 71, 'ESCF': 68, 'ESF': 9, 'FF': 4}
   a lone adult beside a calf dives: 664 times on 230 days; the calf's flukes in 94, with mixed codes in 109

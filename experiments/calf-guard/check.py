@@ -301,6 +301,8 @@ def main():
     print("\nPART 2j. Counts named on the page")
     adult = [p for p in photos if p["k"] in ("A", "AA")]
     print("  rows of adults: " + ", ".join("%s %d" % (q, sum(p["part"] == q for p in adult)) for q in ("NNF", "ESCF", "ESF")))
+    print("  of these with a calf counted in the cluster: " + ", ".join("%s %d" % (
+        q, sum(p["part"] == q and p["c"] not in ("0", "") for p in adult)) for q in ("F", "NNF", "ESCF", "ESF")))
     first = {}
     for p in sorted(photos, key=lambda p: (p["t"], p["who"])):
         if p["who"] and codes(AUTHOR)(p):
