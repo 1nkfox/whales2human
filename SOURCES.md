@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-23 | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) | [T-2492 Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) | New [S2492G](#s2492g-coda-generator): click positions of 2,500 generated sounds per setting, recounted; notebooks read, not run. Reuse click numbers and gaps of [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for comparison. |
 | 2026-12-24 | @Shalimov04 · [#2413](https://github.com/DenisSergeevitch/whales2human/pull/2413) | [T-429 · Tilt after a break in search clicks](theories/failed/restart-tilt.md) | Reuse the Dominica Sperm Whale Project and tag teams' ten deployments on 119ab, 061bc, 078ab, 090ab and 091ab. Marques [S429C](#s429c-click-times-of-tagged-sperm-whales) times and labels define restarts, matched continuous trains and copy screens. Jacobs et al. [S06 v2](#s06-depth-and-posture) pressure and accelerometer vectors supply movement history and four seconds of apparent tilt. Post hoc, use @yesetsissenov's [S1821W](#s1821w-wear-estimates) on/off estimates for both tags with a 30 s inward buffer before rematching. [Checked inputs and replay](experiments/README.md#tilt-after-a-break-in-search-clicks). No source records redistributed. |
 | 2026-12-23 | @loglapa · [#2088](https://github.com/DenisSergeevitch/whales2human/pull/2088) | T-2088 · [Quick repeats and persistent axes](theories/failed/axis-memory.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2088A](#s2088a-datacite-and-dryad-tag-screen) checks availability. |
 | 2026-12-23 | @loglapa · [#2091](https://github.com/DenisSergeevitch/whales2human/pull/2091) | T-2091 · [Shorter repeats and alternating movement](theories/failed/paired-reversal.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and spans and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth direction on six 2015 tags at ledger hashes and terms. [S2091A](#s2091a-project-ceti-and-clip-inventory) checks availability and duplicate audio hashes. |
@@ -9348,6 +9349,11 @@ Checked 22 December 2026 for the [caller ground-truth screen](experiments/caller
 
 No data requested or obtained. Leads only, not proof that no public copy exists.
 
+## S2492G Coda generator
+
+**Gašper Beguš, Andrej Leban and Shane Gero**, [Approaching an unknown communication system by latent space exploration and causal inference](https://doi.org/10.1098/rsos.250829), *Royal Society Open Science* 13:250829 (2026), CC BY 4.0. Training sound: Dominica Sperm Whale Project tags, not public. [Code and generated data](https://github.com/andleb/Approaching-an-unknown-communication-system) at commit `1560b630d8c95d839ecbb718d1d74629e83e4557`, BSD-3-Clause; [archive](https://zenodo.org/records/15015012), CC BY 4.0.
+
+Used for [T-2492](theories/failed/generator-rhythm.md): `data/singlefiwepoch14600_step496400.hdf5`, SHA-256 `ab47d3e5173cbe11ec06ef788050940329ec3104ff0b0278bfc5da2f9d90c100`, click positions in generated sounds, and the printed tables of `ICI.ipynb`, SHA-256 `c0c53f1bcc75f034a1c51e871660f5c672d6ba6fc6eaab25aca8ad4540007524`. These are sounds made by a network, not recordings of whales. No source file is copied here; the gaps between clicks of unit 1, derived from it, are in `experiments/generator-rhythm/gaps_unit1.csv` with the BSD-3 notice.
 ## S2101H California HARP clocks
 
 Scripps Institution of Oceanography, Simone Baumann-Pickering, Kait
