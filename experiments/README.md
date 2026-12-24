@@ -30602,6 +30602,49 @@ excluding all surface pairs. The independent script reports a 14.000004
 to 14 sample change, minimum surface margins 40.768 and 13.615 m and
 a fifth-mark distance of 19.921875 vs 0 µs.
 
+## Which first click fits the tag wearer
+
+[T-2633 report](../theories/current/opening-pulse-pair.md) ·
+[First plan](opening-pulse-pair/plan.md) ·
+[Two post hoc checks](opening-pulse-pair/checks.md) ·
+[Independent count](opening-pulse-pair/check.py)
+
+Use CPython 3.12 (tested 3.12.10). Only the waveform check needs NumPy
+(2.5.3) and SciPy (1.18.1). Set `D` to a directory outside the checkout.
+Use the original bytes. The scripts verify the [tables](wearer-join.sha256)
+and [stereo files](stereo-caller-label.sha256) against the parent pins.
+
+- [Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues) at
+  [7228c8e](https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv)
+  in `$D/S01/DominicaCodas.csv`.
+- [Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment) at
+  [aab40e2](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+  in `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`.
+- [Paradise et al., S07](../SOURCES.md#s07-wham-clips) at
+  [a2e5d6d](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be)
+  in `$D/S07/`. Use 1204.wav through 1422.wav. File 1390 is verified
+  but has no joined row. For the table analysis alone, omit these files
+  and add `--table-only` to both `run.py` commands.
+- [S06](../SOURCES.md#s06-depth-and-posture) enters only through the
+  checked-in [attachment bounds](behaviour-labels/deployments.csv).
+
+```sh
+python3 -I experiments/opening-pulse-pair/run.py --test
+python3 -I experiments/opening-pulse-pair/run.py "$D" --details
+python3 -I experiments/opening-pulse-pair/check.py "$D"
+```
+
+Expect 262 starts, 219 scored, credits 190 / 130.5 / 126.5 for earlier
+calls / other dates / larger reading. Date means 0.918919 / 0.548711 /
+0.587368. The post hoc fixed ceiling is 0.640146. The one-click overlap
+is 110 of 120. Stereo support is 19/36 overall and 18/35 scored.
+`--details` lists every cue and target by S19A line, exclusion or credits
+(2 win, 1 tie, 0 loss), isolation, band membership and stereo decisions.
+The table programs should agree on all 14 date deletions and the digest
+`91bc83711c399710d3b707a097866f72094492458d85e3ade99a820c180ad9ae`
+over the ordered case lines joined with LF and no trailing newline.
+No manual scoring or downloads by the programs.
+
 ## Stereo caller label
 
 The [late-arrival echo-veto audit](stereo-path-veto/README.md#replay-and-credit) checks the registered waveform linkage against known copies of the recorded clicks. Its [post hoc margin replay](stereo-path-veto/README.md#wrong-donor-margin-sensitivity) admits 29 late trains on the same data, with zero past the 4 µs threshold and without own-click attribution.
@@ -52122,6 +52165,25 @@ python3 -I experiments/overlap-suite/core.py --selftest
 python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
+
+## Company of a new mother
+
+[T-2632](../theories/failed/newborn-company.md) · [plan](newborn-company/plan.md) · [program](newborn-company/company.py), [output](newborn-company/output.txt) · [after the score](newborn-company/after.py), [output](newborn-company/after.txt) · [second count](newborn-company/recount.py), [output](newborn-company/recount.txt) · [reviewer's count](newborn-company/check.py), [output](newborn-company/check.txt) · [how each mother is known](newborn-company/mothers.py), [output](newborn-company/mothers.txt). Python 3.11 or newer, standard library only. Input, kept outside the repository: the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and the family list of [S2632G](../SOURCES.md#s2632g-dominica-family-list), both CC0. Checksums in [inputs.sha256](newborn-company/inputs.sha256).
+
+```sh
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+G="$D/GeneticData_byInd.xlsx"
+python3 -I experiments/newborn-company/company.py "$P" "$G" counts      # counts.txt
+python3 -I experiments/newborn-company/company.py "$P" "$G" blind       # blind.txt
+python3 -I experiments/newborn-company/company.py "$P" "$G" synthetic   # about 100 s
+python3 -I experiments/newborn-company/company.py "$P" "$G" score       # output.txt
+python3 -I experiments/newborn-company/after.py "$P" "$G"
+python3 -I experiments/newborn-company/recount.py "$P"
+python3 -I experiments/newborn-company/check.py "$P" "$G"
+python3 -I experiments/newborn-company/mothers.py "$P" "$G"
+```
+
+Expect from `score` `mean +0.047, 90% range -0.058 to +0.151: NOT AS IN F`. All outputs replay to the letter except `synthetic.txt`, which moves by up to 3 points between runs. By hand: the points of Figure 2a were read off the paper with [figure.py](newborn-company/figure.py) and typed into `after.py`, and the births and mothers were typed into `company.py` from the sources named in the plan.
 
 ## Falling silent together
 
