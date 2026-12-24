@@ -1,4 +1,4 @@
-# T02 · Four-call alternation depends on one date of unambiguous credits
+# T02 · Four-call alternation depends on one date of single-wearer credits
 
 The lower bound on the equal-date excess of ABAB/BABA over AABB/BBAA was **+0.0914 per window** over 67 windows. It fell to **−0.3629** on omitting 1 April 2015 and to **−0.2557** when 31 March and 1 April were combined as one encounter. The registered robustness criterion failed.
 
@@ -6,7 +6,7 @@ The lower bound on the equal-date excess of ABAB/BABA over AABB/BBAA was **+0.09
 
 ## The same caller choice across windows
 
-Keep four codas annotated consecutively on both tags, with a role-blind timing match for each coda. The hypothesis requires more alternating orders (ABAB or BABA) than the two orders obtained by swapping their middle calls (AABB or BBAA). The swap preserves both endpoints and the two-to-two caller count. The signed score is +1 or −1 for these respective orders and zero for any other one. Each common mark gets one allowable caller in all its windows. The bounds vary ambiguous caller assignments while provisionally fixing single-wearer credits.
+Keep four codas annotated consecutively on both tags, with a role-blind timing match for each coda. The hypothesis requires more alternating orders (ABAB or BABA) than the two orders obtained by swapping their middle calls (AABB or BBAA). The swap preserves both endpoints and the two-to-two caller count. The signed score is +1 or −1 for these respective orders and zero for any other one. Each common mark gets one allowable caller in all its windows. When both tags credit their own wearer for the same coda, either wearer is admissible. This audit varies those assignments and other ambiguous credits while provisionally fixing single-wearer credits.
 
 | Date | Windows | Windows with variable scores | Minimum signed sum | Maximum signed sum | Alternating vs middle-swapped in the minimizing assignment |
 | --- | ---: | ---: | ---: | ---: | ---: |
