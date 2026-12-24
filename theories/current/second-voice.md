@@ -66,7 +66,7 @@ The wearer has 3.09 ms. So these pairs should have counted as "two whales with a
 - `sw061b00` (2 March 2015) holds 70 of the 113, and 60 of these are the wearer with label 2. That label has 237 lone codas. Most form two groups, near 2.4 to 3.0 ms and near 3.0 to 3.2 ms. Only 39% lie within 0.10 ms of its middle value, 2.66 ms.
 - Between 20 and 60 minutes after second 14,400, label 2 sounds like the wearer (3.09 ms) in 16 of 192 lone codas, but in 42 of 83 that overlap with hers. It is not her click read by mistake: of the clicks of label 2 more than 100 ms from any click of hers, 99 of 206 still read like her, against 79 of 1,204 in lone codas.
 
-So label 2 there probably holds two voices, and the one of the wearer's size is the one that overlaps with her. That may be a second whale of her size, or codas of her own filed under label 2. The table cannot tell. **Do not take label 2 of `sw061b00` for one whale.**
+So label 2 there probably holds two voices, and the one of the wearer's size is the one that overlaps with her. That may be a second whale of her size, or codas of her own filed under label 2. The table cannot tell. A part of the reason was found later in [T-2595](https://github.com/DenisSergeevitch/whales2human/pull/2595): this file pools 37 conversations, and the numbers of the other whales start again at 2 in each. Our planned test took each number for one whale through the whole file, so the own intervals it used here can mix whales. **Do not take label 2 of `sw061b00` for one whale.**
 
 ## What is wrong in the table
 
