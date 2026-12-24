@@ -22,7 +22,7 @@ One pull request for each contributor, drawn by a hash from the 1,720 merged bef
 | [#1330](https://github.com/DenisSergeevitch/whales2human/pull/1330) | [three-click-acceleration.md](../../theories/failed/three-click-acceleration.md) | Five of the 298 cues touch calls credited to the wearers of two tags. | no |
 | [#1330](https://github.com/DenisSergeevitch/whales2human/pull/1330) | the same | A link to #364, which used the same two gaps and failed too. | no |
 | [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479) | [greeting.md](../../theories/failed/greeting.md) | Of the 808 calls without a type, 766 are on scored days. | no |
-| [#1244](https://github.com/DenisSergeevitch/whales2human/pull/1244) | [onset-and-form.md](../../theories/failed/onset-and-form.md) | The 110 "disputed focal credits" are 109, and one call of 54 clicks whose flag is empty. | no |
+| [#1244](https://github.com/DenisSergeevitch/whales2human/pull/1244) | [onset-and-form.md](../../theories/failed/onset-and-form.md) | The 110 "disputed focal credits" are 109, and one call of 54 clicks whose flag is empty. The page names that call, but not as one of the 110. | no |
 | [#1244](https://github.com/DenisSergeevitch/whales2human/pull/1244) | the same | A five-click call in row 3608 has a stray 6.95 s in `ICI40`. The program ignores it. | no |
 | [#1244](https://github.com/DenisSergeevitch/whales2human/pull/1244) | the same | Without sw061b the indicator helps on 1 of 13 dates. | no |
 

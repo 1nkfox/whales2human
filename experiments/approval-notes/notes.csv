@@ -8,7 +8,7 @@ pr,kind,asked,state,file,note,review_words,file_has,file_lacks
 1596,gap,yes,open,theories/failed/buzz-band-exit.md,T-906 asked nearly the same on the same four pairs and is not linked.,One optional follow-up: link,pull/1596,pull/906|T-906
 1479,gap,no,done,theories/failed/greeting.md,"One day sits exactly on the sorting limit, so one table has 196 days and another 197.",sits exactly on the sorting limit,exactly at the half threshold,
 1479,gap,no,open,theories/failed/greeting.md,"Of the 808 calls without a type, 766 fall on scored days.",766 fall on scored days,808 Pacific calls,766
-1244,error,no,open,theories/failed/onset-and-form.md,"The 110 ""disputed focal credits"" are 109 flagged marks and one call of 54 clicks whose flag is blank.",whose flag is blank,110 disputed focal credits,109|54-click|54 clicks
+1244,error,no,open,theories/failed/onset-and-form.md,"The 110 ""disputed focal credits"" are 109 flagged marks and one call of 54 clicks whose flag is blank.",whose flag is blank,110 disputed focal credits,109|blank|empty|whose flag
 1244,gap,no,open,theories/failed/onset-and-form.md,A five-click call in row 3608 has a stray value of 6.95 s in ICI40. The program ignores it.,a stray 6.95 s value in ICI40,"3,581 remain in 308 segments",3608|6.95
 1244,gap,no,open,theories/failed/onset-and-form.md,Without sw061b the indicator improves only 1 of 13 dates.,improves only 1 of 13 dates,Without sw061b the main gain was,1/13|1 of 13
 1613,gap,yes,open,discoveries/compass-repair.md,"The page offers two remedies, repair the files or leave them out. Prediction 1 of T-429 fails after the first and passes after the second.",the two give different verdicts for prediction 1,or leave them out,.4512
