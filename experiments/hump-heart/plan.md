@@ -19,3 +19,7 @@ Written on 2026-12-24 before any rate or beat was computed on a humpback.
 **Rival: the swell.** Waves of 4 to 6 s give 10 to 15 a minute as well. A stretch in which the bursts go with the depth at the rate of the beat (coherence .5 or more) counts as a miss in both votes.
 
 **Power is low** (`results/planted.txt`). The humpbacks are quiet, .9 mg, but a push of 1 mg gives the right rate in 27% of pieces only, 1.5 mg in 61%, 2 mg in 85%. The push of the blue whale has peaks of 2.5 mg in this band. So if the votes fail, a heart weaker than 1.5 mg remains possible, and nothing is shown against T-1773.
+
+---
+
+**Note of 2026-12-24, after the score.** Both votes passed. The first version of the second program had a fault (it halves rates above 10 a minute) and was replaced after its result was seen. Both outputs are kept. The replacement was chosen on sperm whales.
