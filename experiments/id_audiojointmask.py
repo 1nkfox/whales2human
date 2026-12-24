@@ -21,7 +21,7 @@ def write(key,rows):
 
 
 features,x = br.inputs(Path(sys.argv[1]))
-meta = br.read(here.parent.parent/'research-id-audioindependence/experiments/id-audioindependence-components.csv',
+meta = br.read(here/'id-audioindependence-components.csv',
                '9b1fe8fbe91bc0fe04da1af61c01daa7a352df21de6d068fe8e22306028ffe7c')
 assert all(r['clip']==v['clip'] for r,v in zip(meta,features,strict=True))
 day = np.array([r['day'] for r in meta])

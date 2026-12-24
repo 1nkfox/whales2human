@@ -1,8 +1,8 @@
 # Does nearest-example ranking survive two simultaneous omissions?
 
-Exploratory for @alitsvin. [#2140](id-datecells.md) changed training
+Exploratory for @alitsvin. [#2140](https://github.com/DenisSergeevitch/whales2human/blob/3c95d32a1cd19770620b0fa71f4299122e16a9b0/experiments/id-datecells.md) changed training
 weights in a verifier for the fixed 5560/5561 deletion using other
-dates including later data. Audiosupport 50811ec71 ranked fixed
+dates including later data. Audiosupport 373c99240 ranked fixed
 chronological #2130 winners after single omissions. Here use
 two-name masks without any future training. The catalogue shows
 only February 3 has three test labels after training starts.
@@ -28,5 +28,5 @@ training and masks and refit as a sensitivity. Also drop only its
 test calls with fits fixed. Empty contrasts stay empty. No transfer
 claim on a single date.
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiojointmask.py ../inputs`
-with local sibling audioindependence components.
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiojointmask.py ../inputs`
+with the included audioindependence components.

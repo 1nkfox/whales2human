@@ -21,7 +21,7 @@ The three masks receive equal weight.
 | Purged profile |.491|.687|.533|.725|
 
 The 1,192 comparisons reuse 47 clips. In the original full model
-the [#2140](id-datecells.md) mask 5560/5561 gives 1.000 nearest
+the [#2140](https://github.com/DenisSergeevitch/whales2human/blob/3c95d32a1cd19770620b0fa71f4299122e16a9b0/experiments/id-datecells.md) mask 5560/5561 gives 1.000 nearest
 versus .978 probability, but every comparison uses one of just
 two known 5727 clips against 45 hidden. Removing 5560/5727 yields
 .485 versus .536 on 22 × 25 comparisons. Removing 5561/5727 gives
@@ -40,7 +40,7 @@ Their date-balanced full original AUC is .616 nearest versus
 
 ## Method and replay
 
-[Plan bbf811875](id-audiojointmask-plan.md) · [Code](id_audiojointmask.py)
+[Plan 765ca385d](id-audiojointmask-plan.md) · [Code](id_audiojointmask.py)
 · [Predictions](id-audiojointmask-predictions.csv) · [Folds](id-audiojointmask-folds.csv)
 · [Dates and omissions](id-audiojointmask-summary.csv)
 
@@ -53,9 +53,9 @@ distance to the closest training example of the predicted label.
 Profile uses 30 autocorrelation bins. Full adds count and nine
 padded intervals. Each date weights supported masks equally.
 Empty results have blank scores. A single-mask replay matched
-all 1,084 audiosupport 50811ec71 winners and both scores within
+all 1,084 audiosupport 373c99240 winners and both scores within
 1e−10. These repeated S01/S07 clips (Sharma et al., Paradise et
 al. and DSWP, CC BY 4.0) cannot independently confirm source IDs.
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiojointmask.py ../inputs`
-with S01 and sibling research-id-audioindependence 8c63337c3.
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiojointmask.py ../inputs`
+with S01 and the included [component table](id-audioindependence-components.csv).
