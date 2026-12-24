@@ -47499,6 +47499,26 @@ the terminal timestamp), and 42 positive versus 51 negative near tag-on.
 The original clipped run gives 11,785 supported offsets. The post hoc
 subsecond check gives 36,187 intervals and 33.434 s with both signs positive.
 
+## Slow clicks after the last hunting click
+
+[Result](../theories/failed/slow-click-surfacing.md) · [Plan](slow-click-surfacing/plan.md) · [Expected output](slow-click-surfacing/test.txt) · [Checks](slow-click-surfacing/test-checks.txt) · [#1870](https://github.com/DenisSergeevitch/whales2human/pull/1870)
+
+The programs read the public 16 kHz files of [S470M](../SOURCES.md#s470m-monterey-recordings) in pieces, about 4 GB per date, and keep only tables of pulses. The files used, with size and ETag, are in [files.csv](slow-click-surfacing/files.csv). Needs Python 3 with NumPy and SciPy, and curl.
+
+```sh
+cd experiments/slow-click-surfacing
+python3 -I screen.py dates-test.txt screen.csv 24
+awk -F, '$2 + 0 > 0 {print $1}' screen.csv > active.txt
+python3 -I detect.py active.txt tables 14
+python3 -I score.py tables test
+python3 -I echo.py tables test.csv test-echo.csv
+python3 -I checks.py tables test.csv test-echo.csv test-same-date.csv
+python3 -I second/recount.py tables active.txt      # the second program, same tables
+python3 -I second/rechecks.py tables active.txt second.csv
+```
+
+Expect 174 dates, 2010 eligible stops, 17 cases on 12 dates, 4 without hunting for ten minutes, matched difference 0.095 with p .242. The second program finds 2005 eligible stops and the same cases. Its comments call our plan `plan-v2.md` and `plan-v3.md`: these are the plan with its first and its second dated section. Both programs start from the tables of `detect.py`, so an error in that step would be shared. [test-read.csv](slow-click-surfacing/test-read.csv) holds the answers of the blind reader, given before the outcomes were shown. That step was done by eye and is not repeated by a program.
+
 ## Silence before leaving
 
 [Result](../theories/failed/silence-before-leaving.md) · [Plan](deaf-minute/plan.md) · **[Output without the sensor fault](deaf-minute/mended-output.txt)**, `mended.py` · as first scored: [output](deaf-minute/output.txt) · [Checks](deaf-minute/checks-output.txt) · [Recount](deaf-minute/recount-output.txt) · [After review](deaf-minute/after-review-output.txt), `after_review.py`, and [quiet edges](deaf-minute/quiet-edges-output.txt), `quiet_edges.py`, with the same two arguments.
