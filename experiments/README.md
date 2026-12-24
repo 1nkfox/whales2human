@@ -53154,3 +53154,23 @@ python3 -I $E/reply.py "$D/r"
 
 `worlds` and `realworlds` take a few minutes on four cores, `reply.py` about two minutes, the rest a few seconds. Expected output is in `worlds.txt`, `counts.txt`,
 `realworlds.txt`, `score.txt`, `after.txt`, `review.txt` and `reply.txt`. Expect `PRIMARY ... B  112  expected   87.4  excess +14.3 points ... p 0.001108`.
+
+## T-2663 Size of a playback test
+
+[Result](../theories/current/playback-size.md) · [plan](playback-size/plan.md) · [program](playback-size/plays.py), [output](playback-size/output.txt), [made-up whales](playback-size/made-up.txt), [hours and plays a day](playback-size/structure.txt), [families in a year](playback-size/families.txt) · [after the tables](playback-size/after.py), [output](playback-size/after.txt) · [second program](playback-size/check.py), [output](playback-size/check.txt) · [reviewer's program](playback-size/review_check.py), [output](playback-size/review_check.txt). Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+`S19A.csv` is the [S19A](../SOURCES.md#s19a-retagged-deployment) table, `S120.csv` is `Unit_presence_absence.csv` of [S120](../SOURCES.md#s120-dominica-pulse-intervals), `S06` a folder with the [S06](../SOURCES.md#s06-depth-and-posture) prh files, 133a among them. More folders can follow. Keep all outside the repository. Hashes are in the plan and in [inputs.sha256](inputs.sha256).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/playback-size
+python3 -I $E/plays.py families S120.csv
+python3 -I $E/plays.py structure S19A.csv S06
+python3 -I $E/plays.py test
+python3 -I $E/plays.py score S19A.csv S06
+python3 -I $E/after.py S19A.csv S06
+python3 -I $E/check.py S19A.csv S06
+python3 -I $E/review_check.py S19A.csv S120.csv S06
+```
+
+Each prints its text file exactly, in two minutes or less. Fixed seeds, no manual step. Expect 14 dates, 22 tags and 5 families, and at one coda in three with 8 plays a day 10, 12 and 18 days (`plays.py`), 11, 12 and 18 (`check.py`), 11, 13 and 18 (`review_check.py`).
