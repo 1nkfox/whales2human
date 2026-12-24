@@ -40,6 +40,8 @@ All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the tw
 
 [Opening the 5R1 roster](id-pairnovel.md) reveals 114 of 200 eligible 2014–16 S01 calls without a matching earlier template. The supplied-unit gate gives 3 hits, 5 errors and 192 abstentions. Without unit it gives 1 hit, 16 errors and 183 abstentions. These counts compare catalogue labels only.
 
+[Tracking lost comparisons](id-pairmix.md) shows that removing comparisons involving 5727 accounts for 35.15 points of the 36.30-point change in the acoustic advantage. No unmixed later example of 5727 supports the same comparison.
+
 ## Replay
 
 Credit Gero, Whitehead and Rendell (Dominica Sperm Whale Project) for [S24G](../SOURCES.md#s24g-identity-cues), and Sharma et al. for [S01](../SOURCES.md#s01-dominica-dialogues). Use Python 3.11 with openpyxl and NumPy. Supply the verified workbook at `../inputs/S24G/gero2016_identity_cues_ici.xlsx` and `../inputs/S01/DominicaCodas.csv`.
