@@ -35,6 +35,16 @@ def split(t, together):
     return recent & (near if together else ~near)
 
 
+def apart(t, lo, hi):
+    last, _ = last_two(t)
+    return (t["on"] - last > lo) & (t["on"] - last <= hi)
+
+
+def beat_known(t):
+    last, beat = last_two(t)
+    return (t["on"] + t["dur"] - last <= sc.LIMIT) & ~np.isnan(beat)
+
+
 def main():
     path = sys.argv[1]
     d, t, names, dates, of_tag = sc.load(path)
@@ -45,6 +55,15 @@ def main():
     for word, flag in (("yes", True), ("no", False)):
         s2, s3, _, _ = sc.run(t, of_tag, nd, big, keep=lambda x, f=flag: split(x, f))
         sc.line(f"   {word}: S2", s2)
+        sc.line(f"   {word}: S3", s3)
+
+    print("\n1b. B's previous start before A's current one, asked for by the reviewer")
+    for lo, hi in ((1, 2), (2, 3), (3, 7)):
+        s2, _, _, _ = sc.run(t, of_tag, nd, big, keep=lambda x, a=lo, b=hi: apart(x, a, b))
+        sc.line(f"   {lo} to {hi} s: S2", s2)
+    print("\n1c. S3 where B's own beat is known, and where it is not")
+    for word, flag in (("known", True), ("not known", False)):
+        _, s3, _, _ = sc.run(t, of_tag, nd, big, keep=lambda x, f=flag: beat_known(x) == f)
         sc.line(f"   {word}: S3", s3)
 
     ci, cb, a1, _ = sc.gaps(t)

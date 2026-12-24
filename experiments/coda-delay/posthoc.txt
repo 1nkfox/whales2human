@@ -4,6 +4,15 @@
    no: S2                          n  255  share 0.337  decoupled 0.148  excess +0.189  p 0.001  without 2 March 0.001  dates up 7/7  mean +0.203 [+0.115, +0.297]  excess
    no: S3                          n  249  share 0.329  decoupled 0.284  excess +0.046  p 0.025  without 2 March 0.018  dates up 5/6  mean +0.099 [+0.033, +0.166]  unclear
 
+1b. B's previous start before A's current one, asked for by the reviewer
+   1 to 2 s: S2                    n   76  share 0.474  decoupled 0.215  excess +0.259  p 0.001  without 2 March 0.001  dates up 1/1  mean +0.086 [+0.086, +0.086]  excess
+   2 to 3 s: S2                    n   47  share 0.128  decoupled 0.071  excess +0.056  p 0.008  without 2 March 0.122  dates up 1/1  mean +0.075 [+0.075, +0.075]  unclear
+   3 to 7 s: S2                    n  132  share 0.333  decoupled 0.152  excess +0.181  p 0.001  without 2 March 0.001  dates up 5/5  mean +0.223 [+0.176, +0.279]  excess
+
+1c. S3 where B's own beat is known, and where it is not
+   known: S3                       n  454  share 0.665  decoupled 0.399  excess +0.266  p 0.001  without 2 March 0.001  dates up 9/9  mean +0.266 [+0.188, +0.345]  excess
+   not known: S3                   n  178  share 0.416  decoupled 0.376  excess +0.039  p 0.110  without 2 March 0.175  dates up 4/6  mean +0.056 [-0.018, +0.128]  unclear
+
 2. Does A's previous gap help once B's own beat is known? 454 rows, each date predicted from the others
    constant             error 1.040 s, dates equal 1.107
    A's gap              error 0.980 s, dates equal 1.034

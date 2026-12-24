@@ -88,12 +88,12 @@ def train(job):
     loss = nn.SmoothL1Loss()
     see = {"blind": lambda s, t: (s, t * 0), "no source": lambda s, t: (s * 0, t)}.get(arm, lambda s, t: (s, t))
 
-    def error(change=lambda t: t):
+    def error(change=lambda t: t, on=te):
         model.eval()
         with torch.no_grad():
-            false = change(y[te])
-            return sum(((model(*see(x[te[i:i + 16]], false[i:i + 16])) - y[te[i:i + 16]]) ** 2).sum().item()
-                       for i in range(0, len(te), 16)) / len(te)
+            false = change(y[on])
+            return sum(((model(*see(x[on[i:i + 16]], false[i:i + 16])) - y[on[i:i + 16]]) ** 2).sum().item()
+                       for i in range(0, len(on), 16)) / len(on)
     curve = []
     for _ in range(epochs):
         model.train()
@@ -106,7 +106,7 @@ def train(job):
                 nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
         curve.append(error())
-    out = {arm: float(np.mean(curve[-tail:]))}
+    out = {arm: float(np.mean(curve[-tail:])), arm + ", training": error(on=tr), arm + ", validation": error(on=order[a:a + b])}
     if arm == "shown":
         out["wrong"] = error(lambda t: t.roll(1, 0))
         out["mean"] = error(lambda t: torch.full_like(t, y[tr].mean()))
@@ -132,7 +132,7 @@ def together(jobs):
 
 def show(got):
     for k, e in got.items():
-        print(f"   {k:17s} median {np.median(e):.3f}   " + " ".join(f"{q:.3f}" for q in e))
+        print(f"   {k:21s} median {np.median(e):.3f}   " + " ".join(f"{q:.3f}" for q in e))
 
 
 def gate():
@@ -193,5 +193,8 @@ if __name__ == "__main__":
         gate()
     elif sys.argv[1] == "real":
         real(sys.argv[2])
-    else:
-        print("displayed model, 1,001 epochs, length 2, seed 0:", train((sequences(sys.argv[2])[2], "shown", 0, 1001, 200))[1])
+    else:                                   # added after the score: the displayed model trained as long as in the notebook
+        seq = sequences(sys.argv[2])
+        for k in (2, 5):
+            print(f"\nlength {k}, 1,001 epochs, printed {PRINTED[k]:.3f}")
+            show(together([(seq[k], a, s, 1001, 200) for a in ("shown", "old") for s in range(3)]))

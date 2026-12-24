@@ -197,3 +197,7 @@ not copy: Shown at least .8 times Blind and Wrong at most 1.25 times Blind. Othe
 the printed value is more than 3 times outside at both. One of each names the source. Anything else is undetermined.
 
 **No outcome says anything about the article's figure.** We have not read it, and the code it came from is not marked.
+
+**Dated note, 24 December, after review.** The architect had already tried both networks on the `default_rng(7)` rows before the limits of gate 3
+were written. The repeat on `default_rng(8)` rows had not been tried. After the score the displayed network was also trained for 1,001 epochs
+(`network.py long`). The first, failed gate used seed 7, network seed 0 and 301 epochs for Blind; the program at commit b3e37f701 has the repair.
