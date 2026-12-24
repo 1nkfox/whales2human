@@ -47913,3 +47913,15 @@ Full audio streaming from ETH WebDAV (or `--local-dir`) uses frozen `experiments
 python3 -I experiments/s09_3of4_pace.py "$WORKDIR" --wave calib --no-score
 python3 -I experiments/s09_3of4_pace_check.py "$WORKDIR" --wave calib --no-score
 ```
+
+## Paired response
+
+[T-2014 result](../theories/failed/paired-response.md) · [Plan](paired-response-plan.md) · [Archive screen](paired-response-archive.md). Put the [S19A CSV](../SOURCES.md#s19a-retagged-deployment) and eight [S06 v2](../SOURCES.md#s06-depth-and-posture) files named in the first four plan rows together in ROOT, flat, using names like `sw14_119aprh10.mat`. The script checks SHA-256 via [paired swing](paired_swing.py). Tested with Python 3.12.15, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -I experiments/paired_response.py --test
+python3 -I experiments/paired_response.py ROOT
+```
+
+Expect ok, 24/8/78/48/0 nominal links, 25 matches, 9 controls and +0.19245° contrast. Each nominal line gives B CSV lines (header 1), current and future means, contrast and signed differences in A then B depth, pitch and their rates, gap and decision time. Shift reports list changed matches and reversals. No manual scoring.
+
