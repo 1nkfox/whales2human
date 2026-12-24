@@ -14,12 +14,12 @@ target impulses overlap or identifying their source.
 
 [Plan](id-audioguardvotes-plan.md) · [Decisions](id-audioguardvotes-decisions.csv) · [Date and clip counts](id-audioguardvotes-summary.csv)
 
-Following audioguardconsensus df7b9af87, take one decision per query
+Following audioguardconsensus f77b94f26, take one decision per query
 clip, earlier date and unordered name pair. Agreement requires both
 searches to issue the same name on the same pair of recordings.
 Conflicting issued names anywhere within a method's group force refusal.
 Empty issues cast no vote. Unlike cross-date dayvotes, the last column
-counts distinct winning #2141 components within a single reference day.
+counts distinct winning #2534 components within a single reference day.
 
 Entries are hits / wrong member names / outsider errors. Remaining groups
 abstain. All includes every calibrated slot, common requires both searches
@@ -61,7 +61,7 @@ criterion for consistent improvement.
 Audioabsent d9db9feeb required a member and an outsider on the same
 test date sharing the exact reference pair, with four different
 components and joint maximum/minimum duration ≤1.10. The reconstructed
-slot union matches audiopeakcut 6153cc080. On these same query clips,
+slot union matches audiopeakcut e169736df. On these same query clips,
 enumerating historical alternatives using only three recordings under
 the [planned filters](id-audioguardvotes-plan.md) yields 2,240 member
 and 2,889 outsider slots before calibration. The companion requirement
@@ -72,11 +72,11 @@ catalogue already depends on them. Neither the catalogue nor the
 query sample supports an open-search accuracy estimate.
 
 Run with sibling study directories audioabsent, audiopeakcut, audioscreen
-(ed615e7cd) and audioguardreject (1f580e614) under research-id-*.
+(d85428cce) and audioguardreject (0d75c01c7) under research-id-*.
 The script checks input hashes. Data credit to the Dominica Sperm Whale
 Project via Paradise et al. [S07](../SOURCES.md#s07-wham-clips) and
 Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_audioguardvotes.py ../inputs ..
+python3 -IB experiments/id_audioguardvotes.py ../inputs
 ```
