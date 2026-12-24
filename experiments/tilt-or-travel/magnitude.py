@@ -126,6 +126,8 @@ def compare(label, data, split, detail=False):
     gain = summary(f"{label} fit {len(train)} slope {beta:.6f}", np.ones(len(test), bool))
     if not detail:
         return
+    print("magnitude", label, "training mean", np.mean([e.x[-2] for e in train]),
+          "test range", m.min(), m.max())
     for e, v, est in zip(test, m, p):
         print("case", label, e.day, e.line, *(f"{a:.8f}" for a in (e.y, *est[2:4])),
               round(v, 6), e.end, round(est[4], 6), round(e.x[-1], 6))
@@ -176,6 +178,30 @@ def siblings(data, s01, s19):
         print("copies", e.day, e.line, matches)
 
 
+def repair_check(views, quality, selected):
+    """Post-score reconstruction only. Never pass these traces to a fit."""
+    for e in selected:
+        if (e.day, e.line) not in {("14_119b", 3508), ("16_133b", 3827)}:
+            continue
+        view, _ = views[e.day]
+        fs = S/view[4]
+        h = round(e.issue/S+e.y)
+        for width in (None, 0, round(fs)):
+            signals = view[2].copy()
+            if width is not None:
+                for a, b in quality[1][e.day]:
+                    if a <= h and b >= e.start-3:
+                        i, j = round(a*fs)-width, round(b*fs)+width
+                        signals[i:j+1, 0] = np.interp(np.arange(i, j+1), [i-1, j+1],
+                                                     signals[[i-1, j+1], 0])
+            updated = (*view[:2], signals, *view[3:])
+            depth = grid(updated)
+            hits = [r for r in select(updated, depth, Counter(), cap=np.inf) if r.line == e.line]
+            times = [(r.y, sustained(depth, round(r.issue/S+r.y))[0]-r.issue/S) for r in hits]
+            print("audit", e.day, e.line, "padding", width, "drop", depth[h-2]-depth[h],
+                  "ordinary and sustained", times)
+
+
 def main(s01, folder, s19):
     original = fixed.annotations(s01)
     extra = fixed.annotations(s19, extra=True)
@@ -187,6 +213,7 @@ def main(s01, folder, s19):
         compare(name+" unscreened", all_rows, split)
         compare(name, data, split, detail=True)
     siblings(data, original, extra)
+    repair_check(views, quality, all_rows)
     learn, test = PANELS["P"]
     counts = Counter(e.day for e in data if e.day in learn)
     largest = max(sorted(learn), key=lambda d: counts[d])

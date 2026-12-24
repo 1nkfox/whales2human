@@ -169,3 +169,12 @@ for forecasting. A pressure interpolation cannot restore attachment.
 Finally print training mean magnitude and test range per panel. All
 eight primary forecasts shifted down despite the positive coefficient.
 Check whether the primary test magnitudes all lie below that mean.
+
+### Rounded fault time · 24 December 2026
+
+The planned check leaves the 133b stop at 152.74 s but the 8405.0 s
+label sits halfway between two native ticks. Rounding ties to even
+chose 8404.96 s (sample 105062). The listed 88.4 m depth agrees with
+8405.04 s (105063). Keep the original result and repeat both widths
+at that second tick before interpreting the repair. No change to the
+conservative exclusions.
