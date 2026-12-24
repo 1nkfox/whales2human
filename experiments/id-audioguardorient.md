@@ -51,13 +51,13 @@ Neither correct source assignment nor open identification follows.
 [Code](id_audioguardorient.py) verifies historical x39 against
 stored features and the absolute-cost difference against twice
 the signed overlap of the two lag intervals. It checks every
-partition against audioguardpartition 7a9c1593b. Additional sibling
-inputs are audioguardassign 07212d9a2, audioguarddual 04f8089ad,
-audioguardduplicate 60f9e245a and audiopeakcut 6153cc080.
+partition against audioguardpartition b80deac60. Additional local
+inputs are audioguardassign 92351bd77, audioguarddual fc5950989,
+audioguardduplicate f278ebda7 and audiopeakcut e169736df.
 Credit to the Dominica Sperm Whale Project via Paradise et al.
 [S07](../SOURCES.md#s07-wham-clips) and Sharma et al.
 [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardorient.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardorient.py ../inputs
 ```

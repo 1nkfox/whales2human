@@ -3,7 +3,7 @@
 Exploratory @alitsvin check. #1511 and partialpair used supplied
 tracks, #1519 used four marks, sevenambiguity perturbed seven and
 audioassignment required separate query components. Here freeze
-all 13 guarded outputs of audioguardpartition 7a9c1593b, known
+all 13 guarded outputs of audioguardpartition b80deac60, known
 to match 48 marks in original order versus 72 after whole-series
 swaps. Only the two actual catalogue names are supplied. Score
 after both crops end with no listener, behavior or source claim.
