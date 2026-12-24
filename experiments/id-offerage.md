@@ -70,6 +70,8 @@ calls from one date cannot establish biological change.
 
 [Without unit or type](id-offerglobal.md) the historical shape gate produces 62 correct and 179 incorrect names. Of those errors 125 cross social units. Date stability retains 22 correct and 23 wrong names.
 
+[Keeping repeated labels together](id-offerblocks.md) limits the selection contrast to five IDs. Allowing independent relabeling by date gives 144 arrangements. Keeping each label consistent across dates leaves only four, including the observed one.
+
 ## Replay
 
 Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.

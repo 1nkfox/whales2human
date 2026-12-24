@@ -1,6 +1,6 @@
 # How much evidence remains after keeping repeated calls together?
 
-Exploratory local study for @alitsvin. Offerslots (5d00c3258)
+Exploratory local study for @alitsvin. Offerslots (d9226c8d3)
 identified four variable cells, three dominated by 5562. Outcomes
 and support are already known. [#1275](../theories/current/caller-by-type.md)
 permuted whole name blocks for held-date classifiers. Here freeze
@@ -9,7 +9,7 @@ against its own mobile-slot expectation and constrain repeated
 participants across dates.
 
 Use exactly those four date/unit/type/count cells from offerslots
-and the pinned offerstable (235d13d77) queries. Keep sound events
+and the pinned offerstable (97fd94db4) queries. Keep sound events
 and predictions fixed. As in #1275 permute entire true-ID blocks
 among names present and enrolled on that date in that cell. Never
 invent a block for an absent historical name. No within-day order.
@@ -27,4 +27,4 @@ each date omission. Count distinct labels, date blocks, possible
 mappings and unique score values. Repeats and receiver conditions
 limit independence. No biological claim.
 
-Run `../inputs/env/bin/python -IB experiments/id_offerblocks.py ../research-id-offerstable/experiments/id-offerstable-queries.csv ../research-id-offerslots/experiments/id-offerslots-cells.csv`.
+Run `python3 -IB experiments/id_offerblocks.py experiments/id-offerstable-queries.csv experiments/id-offerslots-cells.csv`.

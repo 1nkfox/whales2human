@@ -1,6 +1,6 @@
 # Repeated participants leave just four consistent assignments
 
-[Plan a136611b7](id-offerblocks-plan.md) · [Code](id_offerblocks.py) · [Ten ID-day blocks](id-offerblocks-blocks.csv) · [Permutations](id-offerblocks-assignments.csv) · [Tails and omissions](id-offerblocks-summary.csv)
+[Plan 151791d3e](id-offerblocks-plan.md) · [Code](id_offerblocks.py) · [Ten ID-day blocks](id-offerblocks-blocks.csv) · [Permutations](id-offerblocks-assignments.csv) · [Tails and omissions](id-offerblocks-summary.csv)
 
 The four informative offerslots cells contain 143 calls, ten ID-day
 blocks and **five distinct recorded IDs**. There are two disjoint
@@ -47,8 +47,8 @@ selected after observing offerslots, with fixed historical forecasts
 and [S01](../SOURCES.md#s01-dominica-dialogues) catalogue labels
 from Gero and colleagues. It cannot verify the acoustic source.
 
-Run with offerstable 235d13d77 and offerslots 5d00c3258.
+Run with offerstable 97fd94db4 and offerslots d9226c8d3.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_offerblocks.py ../research-id-offerstable/experiments/id-offerstable-queries.csv ../research-id-offerslots/experiments/id-offerslots-cells.csv
+python3 -IB experiments/id_offerblocks.py experiments/id-offerstable-queries.csv experiments/id-offerslots-cells.csv
 ```
