@@ -599,7 +599,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-244 · Locating the receiver sample](receiver-sample.md) | Two different sample predictions in 104 cases. Seek independently timed and localized switches. |
 | [T-639 Opening order and spectral change](spectral-step.md) | Test new dates with independently assigned click spectra and blinded timing labels. |
 | [T-1135 · Template choice after a missing season](coda-1135.md) | Find repeated same-tempo recordings in two areas with verified effort during absences and at least three matched gap years. |
-| [T-678 · Sparring clock resolution](sparring-clock.md) | Both plots are too coarse for a robust switch within 50 ms. Test the next track and delayed long gaps on validated times. |
+| [T-678 · Sparring clock resolution](sparring-clock.md) | The lists give zero and two switches. Test the next track on new dates. [The long-gap forecast missed.](../failed/sparring-list.md) |
 | [T02 · Two return clocks](phase-clock.md) | Check power on new, independently assigned pairs with divergent periods before scoring starts. |
 | [T-840 · Two model flags](type-flags.md) | Confidence tracked type agreement within files. Removing flagged training calls lost to a count-matched control. Test with independent labels. |
 | [T-1130 · Gap length and within-day spread](coda-1130.md) | Use independently identified whales, separate stereo click times and repeated dates to separate timing error from within-form variation. |

@@ -4649,3 +4649,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2701](https://github.com/DenisSergeevitch/whales2human/pull/2701). No discovery changed, because this works out what three set-aside tests could have shown and scores no theory again. [The three open verdicts of the fair chance audit](theories/current/fair-chance-replay.md#the-three-open-verdicts-settled) are settled: with a perfect cue, buzz-clustering and gulf-ascent could not have reached the plausible size, and gap-shrink could. The audit's reading stays not settled. The progress bar is unchanged.*
 
+2026-12-24 · @GusevV1987 · [#2705](https://github.com/DenisSergeevitch/whales2human/pull/2705) · No discovery changed. On the same [Mauritius pair](theories/failed/sparring-list.md), the long-gap forecast missed and the [next-track rule](theories/current/sparring-clock.md#what-the-lists-add) still had too few switches. No new encounter or listener evidence. The progress bar stays put.
+

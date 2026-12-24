@@ -35101,6 +35101,8 @@ same stems. Expect no changed choices, 4/7 and 2/2 correct after
 rounding checks. Near/far counts 23/6 and 0/2. Brier loss rises
 .044537 → .063575 in scene 3. Neither scene settles the two rules.
 
+[Follow-up on the validated lists](sparring-list/README.md). With the [five inputs](sparring-list/sources.sha256) outside the checkout under `$INPUT`, run `python3 -IB experiments/sparring-list/check.py` and `python3 -IB experiments/sparring-list/score.py "$INPUT"`. Expect zero and two switches, and mean squared error increases of .019282 and .002754 for the long-gap rule.
+
 ## Depth steps after a ramp
 
 [Plan](layer-gap-plan.md) · [Report](../theories/failed/layer-gap.md) ·
