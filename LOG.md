@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-2532 | [Sideways speed on the other tag](theories/current/scan-neighbour.md) · Inconclusive | Separate a shared course from a change in scanning with verified clicks and continuous motion. | @Shalimov04 · [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532) |
 | T-1875 | [T-1875](theories/current/level-switch.md) · Depth reversals | Paired raw arrivals and continuous depth across dives | @loglapa · [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875) |
 | T-1951 | [Gulf layer](theories/current/gulf-layer.md) · Open | Test depth approach after verified arrivals over multiple dives. | @loglapa · [#1951](https://github.com/DenisSergeevitch/whales2human/pull/1951) |
 | T-1967 | [Gulf bend](theories/failed/gulf-bend.md) · Retired | Verify direct arrivals against continuous paired pressure over multiple dives. | @loglapa · [#1967](https://github.com/DenisSergeevitch/whales2human/pull/1967) |
@@ -1692,6 +1693,7 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | [T-2532](theories/current/scan-neighbour.md) | @Shalimov04 | [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532) | Does A's search pace predict B's next sideways speed? | 245 updates. Squared error .44598 for B, .46386 with motion context, .45834 with A's pace. Only nine on the one date with a gain. | Inconclusive. Seek multiple new paired dates with independent source checks. | S429C, S06, S1821W, T-775, T-2023 |
 | 2026-12-23 | [T-1875](theories/current/level-switch.md) | @loglapa | [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875) | Does interval tightening predict a reversal on the other tag? | Loss 0.08771 vs 0.09179 on 35 ticks, gain flips one second earlier | Inconclusive, verify arrivals across dives | S429C, S-PAIR-RECORDS |
 | 2026-12-23 | [T-1951](theories/current/gulf-layer.md) | @loglapa | [#1951](https://github.com/DenisSergeevitch/whales2human/pull/1951) | Does faster clicking predict approach to the other depth? | Zero strict matches. Sparse −1.24 m vs zero across 53 matches, prior +1.23 m. | Inconclusive. Retire sparse forecast and seek verified arrivals with continuous pressure. | S429C, S400M, S174G, S180C |
 | 2026-12-23 | [T-1967](theories/failed/gulf-bend.md) | @loglapa | [#1967](https://github.com/DenisSergeevitch/whales2human/pull/1967) | Does rising A count predict a larger B bend across clocks? | Future minus prior contrast +0.388 m at tag-on difference, −0.363 m two seconds earlier. | Retire robustness. Verify recording origins and arrivals. | S429C, S174G, S180C, S344J |

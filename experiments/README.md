@@ -14833,6 +14833,16 @@ python3 -I experiments/check_phase_witness.py "$D/witness.tsv" "$D/other.tsv"
 
 Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log lists every failure by row, counts by recording, clock perturbations, controls and mean absolute errors in ms. Both headerless tables give left and right B rows, k, left A row and j, left sign, right local A row and j, right sign, matched A flag, full match flag and left and right next B gaps in ns. Rows count the header and click indices start at one. Positive means late. NA means the right local gate failed or the following mark was unavailable. Optionally pass the [#242 pairs.txt file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_phase_witness.py to check all B keys and continuation flags.
 
+## Sideways speed on the other tag
+
+[T-2532](../theories/current/scan-neighbour.md) · [Plan, clocks and versions](scan-neighbour-plan.md). Use Python 3.12.10 with NumPy 2.5.1 and SciPy 1.18.1. Keep the [S429C click file](#depth-at-click-times) in an external directory D as clall.txt. Put the ten [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files in D/S06, named `sw15_<code>prh10.mat` for 061b, 061c, 078a, 078b, 090a, 090b, 091a, 091b, 100a and 100b. Hashes of all inputs and the wear table are checked. No manual steps in scoring.
+
+```sh
+python3 -I experiments/scan_neighbour.py "$D/clall.txt" "$D/S06"
+```
+
+Expect `usable 245 0.44598155 0.46385592 0.45834072 0.45977771 0.47071047` at the first setting. The script prints each date, exclusions, fixed-score deletions and clock checks. Expect `verdict inconclusive`, then the common minutes and the later concentration check.
+
 ## A companion falls silent
 
 [T-1229](../theories/current/companion-stop.md) · [plan and definitions](companion-stop/plan.md) ·

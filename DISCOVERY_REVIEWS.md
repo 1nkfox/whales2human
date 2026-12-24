@@ -3536,3 +3536,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 
 2026-12-23 · [#2121](https://github.com/DenisSergeevitch/whales2human/pull/2121) · No discovery changed. The [quiet-direction audit](theories/failed/quiet-sectors.md) reused selected pairs and missed faint planted trains. It cannot establish a response by an identified whale. The progress bar stays unchanged.
+
+2026-12-24 · @Shalimov04 · [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532). No discovery changed. [Sideways speed on the other tag](theories/current/scan-neighbour.md) had too few cases on 10 April and B alone beat the update overall.
