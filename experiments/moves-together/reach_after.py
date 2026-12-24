@@ -1,4 +1,5 @@
-"""Checks made after the score of reach.py.    python3 reach_after.py"""
+"""Checks made after the score of reach.py.    python3 reach_after.py [range-fix/]    the folder with the tables of the right range"""
+import sys
 import warnings
 
 import numpy as np
@@ -25,7 +26,7 @@ def show(name, D, near, far, q):
     print(f"  {name:44s} near {x[0]:+.2f} ({x[1]:+.2f} to {x[2]:+.2f}) {a[2].sum()}/{(a[2] > 0).sum()}   far {y[0]:+.2f} ({y[1]:+.2f} to {y[2]:+.2f}) {b[2].sum()}/{(b[2] > 0).sum()}   near less far {z[0]:+.2f} ({z[1]:+.2f} to {z[2]:+.2f})")
 
 
-FILES = ("development-whales.csv", "test-whales.csv")
+FILES = [(sys.argv[1:] or [""])[0] + f for f in ("development-whales.csv", "test-whales.csv")]
 test, both = join(FILES[1:]), join(FILES)
 for q in (0, 3) if __name__ == "__main__" else ():
     print(M[q].upper(), "same recording, 95% intervals, pairs/station-days")

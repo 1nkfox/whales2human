@@ -1,4 +1,4 @@
-"""python3 reach_figure.py   draws reach.png from development-whales.csv and test-whales.csv"""
+"""python3 reach_figure.py range-fix/   draws reach.png from development-whales.csv and test-whales.csv of that folder"""
 import numpy as np
 
 import figure as F

@@ -1,8 +1,10 @@
-# T-2150 · Hunting whales kilometres apart are alike too
+# T-2150 · Hunting whales 3 km apart click at a similar pace too
 
-**Two sperm whales that hunt 3 km apart or more tend to go the same way and click at a similar pace.** This held in a frozen test on two seasons at one site: +0.96 (+0.24 to +1.76) for course and +0.41 (+0.15 to +0.92) for pace, where 0 means no relation. So the likeness is not only one between closest neighbours.
+**Two sperm whales that hunt 3 km apart or more click at a similar pace.** This held in a frozen test on two seasons at one site: +0.41 (+0.16 to +0.92), where 0 means no relation. So the likeness is not only one between closest neighbours.
 
-**Whether closer whales are more alike is open.** The difference between whales within 1.5 km and those beyond 3 km is -0.05 for pace, but anything from -0.46 to +0.25 fits. For course the test could hardly have seen one.
+**Their course passed the same test, +0.91 (+0.16 to +1.73), but on narrow ground.** Only whales on different sides of the recorder show it: 90 degrees apart or more +1.14 (+0.38 to +2.32), less than 90 degrees -0.86 (-2.86 to +0.16). Without its two heaviest days it is +0.42 (-0.11 to +0.73), and if every day counts alike the interval starts at zero ([output](../experiments/moves-together/limits.txt)). We do not claim that far whales in general share a course.
+
+**Whether closer whales are more alike is open.** The difference between whales within 1.5 km and those beyond 3 km is -0.06 for pace, but anything from -0.45 to +0.21 fits. For course the test could hardly have seen one.
 
 **Most of it is what the place has in common for an hour or two.** Take out what whales in other recordings within two hours foretell, and little is left at either distance: [pace +0.06 near and +0.05 far](../experiments/moves-together/weights.txt). Any value that the whole site shares gives this picture, from one big group or common prey to the sound conditions at the recorder. We cannot tell which.
 
@@ -10,7 +12,7 @@
 
 **It shows no contact between whales**, and rules none out.
 
-> **Corrected on 2026-12-23 after review.** The page had said that whales 3 km apart are "as alike as close neighbours" and that this is "not a matter of close company". A test that finds no difference does not show that there is none, as @RenatBogdanov and @siriusfreak pointed out. @GusevV1987 found a fault in our ranges. With [the right range](#the-range-was-slightly-wrong) all verdicts stay.
+> **Corrected on 2026-12-23 after review.** The page had said that whales 3 km apart are "as alike as close neighbours" and that this is "not a matter of close company". A test that finds no difference does not show that there is none, as @RenatBogdanov and @siriusfreak pointed out. @GusevV1987 found a fault in our ranges. With [the right range](#the-range-was-slightly-wrong) all verdicts stay. After the review of @DenisSergeevitch on 24 December the page leads with the pace and with the corrected numbers, and the title no longer names the course.
 
 Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/moves-together/reach-plan.md) frozen in 46ad075bb before any likeness was sorted by distance in the two test seasons. The seasons had been used before for other questions. @siriusfreak [recounted](https://github.com/DenisSergeevitch/whales2human/pull/2150#pullrequestreview-6481278882) both tests off the coast from our tables with their own code and got every number.
 
@@ -22,12 +24,14 @@ A seafloor lander tells the direction and the distance of every whale. We took t
 
 | 97.5% intervals, 2017-2018 and 2019-2020 | Closer than 1.5 km | 3 km apart or more | Near less far |
 | --- | --- | --- | --- |
-| Course | +0.47 (+0.18 to +0.74), 199 pairs | **+0.96 (+0.24 to +1.76)**, 214 pairs | -0.50 (-1.32 to +0.26) |
-| Click pace | +0.36 (+0.15 to +0.67), 323 pairs | **+0.41 (+0.15 to +0.92)**, 419 pairs | -0.05 (-0.46 to +0.25) |
+| Course | +0.48 (+0.18 to +0.77), 203 pairs | **+0.91 (+0.16 to +1.73)**, 210 pairs | -0.44 (-1.30 to +0.37) |
+| Click pace | +0.35 (+0.15 to +0.62), 315 pairs | **+0.41 (+0.16 to +0.92)**, 425 pairs | -0.06 (-0.45 to +0.21) |
+
+With the [right range](#the-range-was-slightly-wrong) ([output](../experiments/moves-together/range-fix/reach-test.txt), [checks](../experiments/moves-together/range-fix/reach-after.txt)).
 
 | Prediction | Verdict |
 | --- | --- |
-| Whales 3 km apart are alike in course and in pace | **Held for both** |
+| Whales 3 km apart are alike in course and in pace | **Held for both as planned**, for course on narrow ground |
 | Closer whales are not more alike | **Undecided.** No difference shown, none excluded |
 
 2018-2019, where the plan was made, gave the same: pace +0.18 near and +0.21 far ([output](../experiments/moves-together/reach-development.txt), [test](../experiments/moves-together/reach-test.txt)). Whales of other days at the same distances give -0.04 to +0.01.
@@ -36,14 +40,14 @@ A seafloor lander tells the direction and the distance of every whale. We took t
 
 ## The range was slightly wrong
 
-@GusevV1987 [saw](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637) that our programs turned the horizontal range into a horizontal range a second time. It makes near whales nearer, half of them by less than 2%. It is [corrected in all our work](https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/adeon/range-fix.md). The table above keeps the numbers as first scored. With the right range:
+@GusevV1987 [saw](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637) that our programs turned the horizontal range into a horizontal range a second time. It makes near whales nearer, half of them by less than 2%. The [correction](https://github.com/abarsegov/whales2human/blob/5b403ccf4090797011a107de02b28685d68a4d74/experiments/adeon/range-fix.md) of the programs is [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272), not on `main` yet. The tables in `range-fix/` can be made again only with it. The table above and the figure have the right range. **As first scored:**
 
 | 97.5% intervals | Closer than 1.5 km | 3 km apart or more | Near less far |
 | --- | --- | --- | --- |
-| Course | +0.48 (+0.18 to +0.77), 203 pairs | **+0.91 (+0.16 to +1.73)**, 210 pairs | -0.44 (-1.30 to +0.37) |
-| Click pace | +0.35 (+0.15 to +0.62), 315 pairs | **+0.41 (+0.16 to +0.92)**, 425 pairs | -0.06 (-0.45 to +0.21) |
+| Course | +0.47 (+0.18 to +0.74), 199 pairs | **+0.96 (+0.24 to +1.76)**, 214 pairs | -0.50 (-1.32 to +0.26) |
+| Click pace | +0.36 (+0.15 to +0.67), 323 pairs | **+0.41 (+0.15 to +0.92)**, 419 pairs | -0.05 (-0.46 to +0.25) |
 
-[Output](../experiments/moves-together/range-fix/reach-test.txt), [checks](../experiments/moves-together/range-fix/reach-after.txt).
+[Output](../experiments/moves-together/reach-test.txt), [checks](../experiments/moves-together/reach-after.txt).
 
 ## Does it hang on the weight of a day?
 
@@ -57,13 +61,13 @@ Both tests give a day with n pairs the weight root n. That stood in the frozen p
 | Every day alike | +0.97 (0.00 to +1.90) | +0.68 (+0.27 to +1.34) |
 | Less the hour of the place | -0.04 (-0.32 to +0.22) | +0.05 (-0.08 to +0.29) |
 
-Far whales are alike under every weight. The last row takes from each whale what whales in other recordings of the station within two hours foretell. For course near whales keep +0.10 (0.00 to +0.21) then, far ones nothing. That may be a sign of closeness, but we looked for it after the score.
+In pace far whales are alike under every weight. In course the interval starts at zero if every day counts alike. The last row takes from each whale what whales in other recordings of the station within two hours foretell. For course near whales keep +0.10 (0.00 to +0.21) then, far ones nothing. That may be a sign of closeness, but we looked for it after the score.
 
-**Few days carry the course.** Two days hold 62% of it in @siriusfreak's count, 11 September and 4 October 2018. Without both it is +0.50 (-0.03 to +0.88). Nearly all far pairs are 60 degrees apart or more and nearly all near ones less, so for course distance and angle cannot be told apart.
+**Few days carry the course.** Two days hold 62% of it in @siriusfreak's count, 11 September and 4 October 2018. Without both it is +0.42 (-0.11 to +0.73), and no longer certain. Nearly all far pairs are 60 degrees apart or more and nearly all near ones less, so for course distance and angle cannot be told apart.
 
 ## Tried to break it
 
-[Output](../experiments/moves-together/reach-after.txt), made after the score, 95% intervals.
+[Output](../experiments/moves-together/reach-after.txt), made after the score, 95% intervals, ranges as first scored.
 
 - **Wrong distances?** If both ranges were a third too long, pairs that are still 3 km apart give +0.48 (+0.09 to +1.18) for pace. For course only 49 pairs are left, +0.81 (-0.33 to +2.20), too few.
 - **One day?** Without any single station-day the far whales stay at +0.75 to +1.15 for course and +0.30 to +0.48 for pace.
