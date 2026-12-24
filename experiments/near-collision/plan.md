@@ -14,7 +14,7 @@ A hunting sperm whale clicks about twice a second and listens for echoes. A neig
 
 ## Why this is still open
 
-[T-429](../../theories/failed/next-click.md) used the same tags. [T-1171](../../theories/current/side-by-side.md) and its repeat in Norway ([#1624](https://github.com/DenisSergeevitch/whales2human/pull/1624), open) used arrays, [T-1255](../../theories/failed/neighbour-clicks.md) sea-floor recorders. They exclude a steady push of about 3 to 4 ms. T-429, T-1171 and #1624 fit **one smooth wave** around the neighbour's rhythm. A near-collision is only about 3% of clicks, so a dodge at those clicks alone is thinned out in the wave. In a trial with 72 wrong clocks, T-429's score found a planted dodge of 30 ms in 0 of 5 data sets and the score below in 5 of 5. T-1255 used steps of 50 ms, blurred by errors of distance. [T-451](../../theories/current/click-avoidance.md) asked about collisions in codas, not in hunting. [#1863](https://github.com/DenisSergeevitch/whales2human/pull/1863) (open, not scored) asks about the smooth push elsewhere. We use none of its data.
+[T-429](../../theories/failed/next-click.md) used the same tags. [T-1171](../../theories/current/side-by-side.md) and its repeat in Norway ([#1624](https://github.com/DenisSergeevitch/whales2human/pull/1624), open) used arrays, [T-1255](../../theories/failed/neighbour-clicks.md) sea-floor recorders. They exclude a steady push of about 3 to 4 ms. T-429, T-1171 and #1624 fit **one smooth wave** around the neighbour's rhythm. A near-collision is only about 5% of the clicks, so a dodge at those clicks alone is thinned out in the wave. In a trial with 72 wrong clocks, T-429's score found a planted dodge of 30 ms in 0 of 5 data sets and the score below in 5 of 5. T-1255 used steps of 50 ms, blurred by errors of distance. [T-451](../../theories/current/click-avoidance.md) asked about collisions in codas, not in hunting. [#1863](https://github.com/DenisSergeevitch/whales2human/pull/1863) (open, not scored) asks about the smooth push elsewhere. We use none of its data.
 
 **What separates the explanations here:** a narrow score, which can see a dodge that the wave cannot, and a second outcome that does not use the listed time of the click that collided.
 
@@ -35,7 +35,7 @@ The eight dates, 11 pairs and clocks are T-429's "measured clocks only". **All e
 | 29 August 2019, Norway | 2 | 58,291 | 1,098 | 2,778 |
 | 3 August 2021, Azores | 2 | 18,387 | 275 | 991 |
 
-These counts are at an assumed delay of 0.5 s with the clock 200 s wrong. About one scored click in 20 to 25 lies within 15 ms of some arrival, and 2.7% of all gaps by the planting count. The Norway pair was in a sonar experiment.
+These counts are at an assumed delay of 0.5 s with the clock 200 s wrong. So about one scored click in 16 to 21 (5 to 6%) lies within 15 ms of some arrival. Of all gaps in the lists, pauses and uneven clicking included, it is 2.7%. (Corrected before the score, first given as one in 20 to 25.) The Norway pair was in a sonar experiment.
 
 **10 September 2003** (sw03_253a, b, c, Mediterranean) was never scored click by click. Its clocks rest on single runs of 9 to 15 shared clicks, and chance alone gives up to 59. It is reported apart (`--extra`) and never enters the verdict.
 
