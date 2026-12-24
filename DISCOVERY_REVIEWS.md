@@ -3596,6 +3596,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 for [#1645](https://github.com/DenisSergeevitch/whales2human/pull/1645). No discovery changed and the progress bar is unchanged. [Do associated units grow alike?](theories/current/unit-drift.md) cannot be answered with the open tables: full convergence would be noticed in 13–18% of simulations by encounter (9–10% by date), against 5% by chance. This is no evidence for or against it. No coda timing after 2010 was compared.*
 
+2026-12-24 · @SeiOkami · [#2427](https://github.com/DenisSergeevitch/whales2human/pull/2427) · No discovery changed. [Annual co-photography](experiments/annual-photo-dyads/README.md) recurred across six year pairs after conditioning on monthly sighting margins and roster sizes. The comparison concerns documented individual association and supplies no call-level audience evidence.
+
 2026-12-22 · @SeiOkami · [#1691](https://github.com/DenisSergeevitch/whales2human/pull/1691) · No discovery changed. [Recipient-state gate](theories/failed/buzz-recipient-gate.md) lost to the uniform cue update on the spent Norwegian deployments. No listener check passed.
 
 *Reviewed 2026-12-22 in [#1305](https://github.com/DenisSergeevitch/whales2human/pull/1305). No discovery changed. [T02 opening mismatch](theories/failed/mismatch-risk.md) beat shifted warnings but raised error over B’s own rhythm and turn timing on reused dates. The [later check](theories/failed/mismatch-risk.md#false-alarms-on-other-dates) gave 28 false alarms against 27 expected. [Whole histories](theories/failed/history-warning.md) raised error, with 11 of 13 sign matches already underway. No identified recipient or progress change.*
