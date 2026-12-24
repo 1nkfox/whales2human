@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass
 from hashlib import sha256
+from itertools import count
 from pathlib import Path
 from statistics import fmean
 import sys
@@ -68,7 +69,31 @@ def peer(b):
     return b[:-1] + ("a" if b.endswith("b") else "b")
 
 
-def retrospective(marks, pressure):
+def phase(b, s, l, end, pressure, bounds):
+    a = peer(b)
+    tick = s+60*int(np.ceil((l+490-s)/60))
+    print("scheduled", b, "minute", round((tick-s)/60), "s to last", round(end-tick, 2))
+    for d in (-5, 0, 5):
+        observed = ahead = quiet = shallow = 0
+        for q in range(60):
+            u = l+480+q-ON[a]
+            t = l+490+q+d-ON[b]
+            if not (bounds[a][0]+1 <= u <= bounds[a][1] and bounds[b][0]+121 <= t <= bounds[b][1]):
+                continue
+            z = depth(pressure[a], u)
+            now, past, earlier = (depth(pressure[b], t-i) for i in (0, 60, 120))
+            if not np.isfinite([z, now, past, earlier]).all():
+                continue
+            observed += 1
+            shallow += int(z < 100)
+            if end > t+ON[b]:
+                ahead += 1
+                quiet += int(max(past, earlier)-now <= 5)
+        print("phase", b, d, "measured ahead ahead_without_rise A_shallow",
+              observed, ahead, quiet, shallow)
+
+
+def retrospective(marks, pressure, bounds):
     runs = defaultdict(list)
     for tag, c in marks.items():
         p = pressure[tag]
@@ -76,7 +101,7 @@ def retrospective(marks, pressure):
             s, l = seq[0], seq[-1]
             if deep(p, s, l) and l+480 <= OFF[tag] and p[int(10*l)] >= 100:
                 runs[tag].append((s+ON[tag], l+ON[tag]))
-    differences, remain = [], []
+    differences, remain, cases = [], [], []
     for b in ON:
         for r, l in runs[peer(b)]:
             for i, (s, end) in enumerate(runs[b]):
@@ -86,12 +111,15 @@ def retrospective(marks, pressure):
                     if others:
                         differences.append((end-s-fmean(others))/60)
                         remain.append(end-l)
+                        cases.append((b, s, l, end))
                         print("original", b, i+1, "difference min", round(differences[-1], 2),
                               "seconds left after 480", round(end-l-480, 1))
     print("recount", len(remain), round(fmean(differences), 4),
           "ahead", [sum(int(v > lag) for v in remain) for lag in (480, 490)])
     if len(remain) != 5 or round(fmean(differences), 1) != -2.6:
         raise ValueError("Original cases differ")
+    for case in cases:
+        phase(*case, pressure, bounds)
 
 
 def shared(x, y, left):
@@ -138,9 +166,10 @@ def prepare(marks, pressure, bounds, shift, counts):
         sa = x[starts(x)]
         sb = y[starts(y)]
         for run, s in enumerate(sb, 1):
-            for minute in range(5, int((bounds[b][1]-s)//60)+1):
+            for minute in count(5):
                 t = s+60*minute
-                if run < len(sb) and t >= sb[run]:
+                # Subtracting the two endpoints can round a complete minute down.
+                if t > bounds[b][1] or (run < len(sb) and t >= sb[run]):
                     break
                 counts['grid'] += 1
                 u = t-10-delta
@@ -240,9 +269,27 @@ def report(label, sample):
     return avg, deleted
 
 
+def prefix_check(row, shift, marks, pressure, bounds):
+    """Reissue an update with both records physically cut at their decision times."""
+    b, t = row.b, row.t
+    a = peer(b)
+    ends = {b: t, a: t-10-(ON[a]+shift-ON[b])}
+    past = {k: marks[k][marks[k] <= end] for k, end in ends.items()}
+    p = {k: pressure[k][:int(np.ceil(10*end))] for k, end in ends.items()}
+    limits = {k: (bounds[k][0], end) for k, end in ends.items()}
+    if row not in prepare(past, p, limits, shift, Counter()):
+        raise ValueError("Update changed when future was hidden")
+    v = row.features
+    print("prefix", b, row.run, row.minute, "B rises 60 120 and A depth",
+          *(round(q, 2) for q in (30*v[1], 60*v[2], v[6]*200)))
+
+
 def run(inputs, shift):
     counts = Counter()
     rows = list(prepare(*inputs, shift, counts))
+    for row in rows:
+        if row.stop:
+            prefix_check(row, shift, *inputs)
     scored = forecast(rows, *inputs[1:], counts)
     stops = [it for it in scored if it[0].stop]
     no_rise = [it for it in stops if not it[0].rising]
@@ -272,7 +319,7 @@ def run(inputs, shift):
 
 if __name__ == '__main__':
     data = inputs(*map(Path, sys.argv[1:]))
-    retrospective(*data[:2])
+    retrospective(*data)
     checks = [run(data, shift) for shift in (0, -5, 5)]
     print('primary -5 +5', checks, 'verdict',
           'inconclusive' if checks[0] == 'inconclusive' else
