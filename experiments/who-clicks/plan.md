@@ -185,6 +185,8 @@ If question 1, 2 or 3 passes one way and fails the other in either of the last t
 
 ## Changed before the score, 25 December 2026
 
+The dates in this plan are those of Japan. In UTC it is all 24 December: the first version 15:17, the last change of a rule 16:35, the scores 17:16.
+
 One agent wrote a second program for the trains and voices from the words of the first version alone, another one for the scores, a third tried to break the test. All of them worked on development nights. No train, voice or direction of a test night had been computed. Their click times were being cut out of the sound meanwhile: 556 of 1,824 files at the first version of this plan, 1,414 at the last change of a rule.
 
 | Rule | First version | Now | Why |
@@ -215,7 +217,7 @@ The words "leaving together" became "falling silent together". Limits for a pass
 
 ## A look in another ocean, written after the score of the 38 nights
 
-25 December 2026 in Japan, 17:24 UTC. The scores of the 38 nights were known. This one was not: **we had compared no spacing of these trains, only counted the cases** (72 in 8 encounters, 29 of them in one).
+25 December 2026 in Japan, 24 December 17:24 UTC. The scores of the 38 nights were known. This one was not: **we had compared no spacing of these trains, only counted the cases** (72 in 8 encounters, 29 of them in one).
 
 [T-1857](../adeon-spacing/README.md) has pulse spacings of click trains from sea-floor recorders off the south-eastern United States. Another person measured them, with other programs, from sound of 16,000 samples a second (ours has 100,000). Whales there live in groups, many of them smaller than males.
 Two whales heard at once are often alike there: [T-2241](../../theories/failed/id-angularcollision.md) found 123 of 256 pairs within .15 ms. So does our question 2 hold there too?

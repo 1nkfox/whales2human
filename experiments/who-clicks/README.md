@@ -25,13 +25,13 @@ python3 -I $E/atlantic.py
 | Program | Its output | What it is |
 | --- | --- | --- |
 | `score.py` | `result.txt`, for the development nights `development.txt` | The scores |
-| `recount.py` | `recount.txt` | The same by a second program, written by another agent from the words of the plan |
+| `recount.py` | `recount.txt` | The same without the count in order, by a second program. Another agent wrote it from the words of the plan. Three places where it differed on the development nights were settled before the score |
 | `curves.py` | `curves.txt` | Question 1 from whole curves |
 | `parts.py` | `parts.txt` | Questions 1 and 2 in parts. The lines "by chance" were added after the score |
 | `checks.py` | `checks.txt` | How long a voice holds, noise around shared silences |
 | `power.py` | `power.txt` | What questions 4 and 5 could find, worked out before the score, ten minutes |
 | `power.py` on `voices.csv` | `power-season.txt` | The same with the visits of the test nights, after the score |
-| `after.py` | `after.txt` | Counted after the score: naming among all whales, simpler signs, whether the clicks of both males overlap in time, whales that cross, the words of the plan read the other way |
+| `after.py` | `after.txt` | Counted after the score: naming among all whales, simpler signs, whether the clicks of both males overlap in time, whales that cross, silences within a visit, the words of the plan read the other way |
 | `atlantic.py` | `atlantic.txt` | Question 2 with the click trains and spacings of T-1857 |
 
 ## The second test: codas off Hawaii

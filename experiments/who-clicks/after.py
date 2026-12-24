@@ -90,6 +90,8 @@ gone = [x for x in q.A if x[3] < 240 - q.GAP]
 last = [(x[1] + 1) * 86400 + 60 * x[3] for x in gone]
 print("FELL SILENT, OR MOVED? A like voice is read twice or more at the other group in the 45 minutes after the end of",
       say([np.sum(clear[""] & q.own & (R["site"] != x[0]) & (R["time"] > t) & (R["time"] <= t + 60 * q.GAP) & (q.gap(v, x[4]) <= q.SAME)) >= 2 for x, t in zip(gone, last)]), "visits")
+silent = [np.sum(np.diff(sorted(x[5])) > q.CLOSE) for x in q.A]
+print(f"STOPPED, OR ONLY SILENT? In {len(q.A)} visits a male was silent for more than {q.CLOSE} minutes and then read again {sum(silent)} times, in {np.count_nonzero(silent)} of the visits")
 
 
 def delays(i):
@@ -106,23 +108,25 @@ print("  voice, where they lie within 15 ms of his:", right([r for r, x in zip(a
 print("WHERE THE WORDS OF THE PLAN LEAVE A CHOICE, the other way")
 
 
-def once(rows, nearest=False):
-    """Mean over pairs of males of the share right, the pairs formed from these rows alone"""
+def once(rows, nearest=False, part=lambda r: True):
+    """Mean over pairs of males of the share right in this part of the rows, the pairs formed from all of these rows"""
     pairs, by = [], {}
-    for i, _, _, ok, _, _, a, b in rows:
+    for r in rows:
+        i, _, _, ok, _, _, a, b = r
         here, a, b = (q.NIGHT[i], site(i)), min(a, b), max(a, b)
         fit = [(max(q.gap(x, a), q.gap(y, b)), k) for k, (z, x, y) in enumerate(pairs) if z == here and max(q.gap(x, a), q.gap(y, b)) <= .12]
         k = (min(fit) if nearest else fit[0])[1] if fit else len(pairs)
         if not fit:
             pairs.append((here, a, b))
-        by.setdefault(k, []).append(ok)
+        if part(r):
+            by.setdefault(k, []).append(ok)
     return f"{np.mean([np.mean(x) for x in by.values()]):.1%} of {len(by)}"
 
 
-alone = [r for r in again if not any(q.turn(k, r[0]) <= 2 for x in (r[0], r[2]) for k in q.heard[R["site"][x], at(x)] if k not in (r[0], r[2]))]
-print("  rule 17, a case that fits several pairs of males joins the nearest, not the first: question 1", once(far, True), "| question 2", once(again, True))
-print("  rule 17, pairs of males formed anew in each part: both readable at the far place", once([r for r in far if clear[r[5]][r[1]]]), "| deep hydrophone", once([r for r in far if r[5] == "C"]),
-      "| other group", once([r for r in far if r[5] != "C"]), "| question 2, nobody else within 2 degrees", once(alone))
+alone = lambda r: not any(q.turn(k, r[0]) <= 2 for x in (r[0], r[2]) for k in q.heard[R["site"][x], at(x)] if k not in (r[0], r[2]))
+print("  rule 17, a case that fits several pairs of males joins the nearest, in brackets the first:", " | ".join(f"question {n} {once(rows, True)} ({once(rows)})" for n, rows in ((1, far), (2, again))))
+print("  rule 17, pairs of males formed anew in each part, in brackets those of the whole question:", " | ".join(f"{name} {once([r for r in rows if part(r)])} ({once(rows, part=part)})" for name, rows, part in (
+    ("both readable at the far place", far, lambda r: clear[r[5]][r[1]]), ("deep hydrophone", far, lambda r: r[5] == "C"), ("other group", far, lambda r: r[5] != "C"), ("question 2, nobody else within 2 degrees", again, alone))))
 print("  rule 15, chance from trains that are clear at their own group too:", parts.luck(far, lambda i: (q.NIGHT != q.NIGHT[i]) & clear[site(i)]))
 both = [q.gap(R["voice" + f][i], v[i]) < q.gap(R["voice" + f][i], v[j]) for s, _, i, j in q.two if q.turn(i, j) >= 3 and q.gap(v[i], v[j]) >= q.DIFFER and all(clear[x][k] for x in ("", s) for k in (i, j))
         for f in ("C", "AB".replace(s, "")) if clear[f][i]]

@@ -123,7 +123,7 @@ We remade 19 July from its own clicks. Of each click only the strongest pulse wa
 ## Weak points
 
 - **Direction is not a whale.** Two whales can share an angle, and an array in a line cannot tell left from right. Whales nearer than on 19 July (17 km and more) drift by 0.3 ms within a minute or so. Both lower the score and cannot raise it.
-  *Corrected 25 December 2026, after the score:* a drift can raise it too, see [the path](#after-the-score).
+  *Corrected 24 December 2026 (UTC), after the score:* a drift can raise it too, see [the path](#after-the-score).
 - **Whales of one size look alike.** Two earlier runs with spacings less than 0.1 ms apart give no case.
 - **Six encounters carry the test**, and 18 September has two cases in five. With six, whole encounters alone cannot give less than 1 in 64. The limit of 1 in 100 rests on taking blocks of five minutes as independent.
 - The earlier runs may be pieces of steady click trains. The coda itself passed T-1539's score, which looks up to 3 s ahead. Up to 3 of 10 such rows are not codas where many whales click.
@@ -154,7 +154,7 @@ python3 -I $E/who-clicks/codas_recount.py $E $W/cuts 1706-41 1706-77 1706-121 17
 | Chance | at most .01 | 0 of 20,000 draws |
 | Clear runs above 0.5 for the third pulse | 70% | 93% of 211 |
 | Loudness points to the other whale | more than half | 17 of 20 |
-| The other whale called last | more than half | 5 of 5 |
+| The other whale called last (readable calls, rule 10) | more than half | 5 of 5 |
 | All three upright | more than half | 28 of 29 |
 | All three with the third pulse | more than half | 22 of 23 |
 
@@ -171,14 +171,14 @@ python3 -I $E/who-clicks/codas_recount.py $E $W/cuts 1706-41 1706-77 1706-121 17
   So an earlier call of the same whale, or of a neighbour in line, can pass for the other whale. That can raise the score as well as lower it. Under "Weak points" we wrote that a drift "cannot raise it". That was wrong.
 - **Time cannot always be wrong.** *Own* began at most 60 s before the coda, *other* at most 120 s. In 20 cases *other* began more than 60 s before, so time is right by the rule itself. There the spacing is right in 17. In the other 26 time is right in 21 and the spacing in 24.
 - **Rule 10 compares readable calls only.** "Time" is right if the last *clear* own run began later than the last *clear* other run. If every call counts, readable or not, the last caller is right in 38 of the 46 (the spacing −5 to +17 points better), and in 112 of all 142 codas that may give a case.
-- **Older own calls.** If *own* is the last clear run that began before *other*, the last caller is always wrong. The spacing is then right in 10 of 10 (three encounters, five blocks, p = .03), and in 64 of 86 on 19 July (p = .09).
+- **Older own calls.** If *own* is the last clear run that began before *other*, then *other* is always the later of the two. The spacing is then right in 10 of 10 (three encounters, five blocks, p = .03), and in 64 of 86 on 19 July (p = .09). If every call counts, readable or not, the last caller is right in 5 of the 10 and in 24 of the 86.
 - **The limits are too narrow.** Drawn from only six encounters, they are tighter than 46 independent codas would give. Those would give 76 to 96% for the spacing. Against loudness it would be +17 to +50 points, against tempo +13 to +43, against time −13 to +13. With whole encounters swapped, chance gives as much in 1 of 64.
 - **Chance is about half:** 48% with the spacing of a coda from another encounter, 49% with that of a run of the same encounter five minutes away or more.
 - **The echo.** Five cases of 31 July share one *other*, row 1006 of the table. It has the rhythm of row 1004 (310, 244 and 232 ms, with one click more inside the second gap) and comes from where row 1005 came, which the table marks as a second arrival of row 1004. In the sound the same five clicks come .334 s earlier from a delay of −21.7 ms, the side of the own whale. Rules 11 and 12 cannot see this, because the echo of a whole call keeps all its pulses. Without row 1006 the spacing is right in 37 of 41, time in 36 of 41, loudness in 22 of 40 and tempo in 24 of 41, and the rule holds.
-- **Not one whale a pulse off.** @mussolene [warned](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8038061055) that receivers can catch different pulses of one click. Then the coda and *other* would lie a whole number of spacings apart. Within .2 ms of one to four spacings of any of the three calls they do in 3 of 46 cases. With the distances shuffled among the cases it is 3.4 in the mean of 2,000 times. In the other 43 the spacing is right in 38.
+- **Not one whale a pulse off.** @mussolene [warned](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8038061055) that receivers can catch different pulses of one click. Then the delays of the coda and of *other* would differ by a whole number of pulse spacings. Within .2 ms of one to four spacings of any of the three calls they do in 3 of 46 cases. With the distances shuffled among the cases it is 3.4 in the mean of 2,000 times. In the other 43 the spacing is right in 38.
 - **Close directions.** The middle distance from the coda to *other* is 1.7 ms here and 6.5 ms on 19 July. In the 21 cases with 2 ms or more the spacing is right in 20 and time in 17.
 - **Not the noise.** Read .05 or .09 s before or after each click ([codas_between.py](codas_between.py), [output](codas-between.txt)), 14 to 25 of some 405 runs are clear and no case comes out. In these 35 of 53 stand above .5 for the third pulse, so the 70% of rule 12 was a low bar.
-- **Other ways to read the spacing** ([codas_other.py](codas_other.py), [output](codas-other.txt)). The band of rule 6 begins sharply at 3 kHz. That leaves a ripple in the curve and pulls the readings to steps of a third of a millisecond. 71% of the clear ones lie in the nearer half of a step (65% on 19 July), 50% would by chance.
+- **Other ways to read the spacing** ([codas_other.py](codas_other.py), [output](codas-other.txt)). The band of rule 6 begins sharply at 3 kHz. That leaves a ripple in the curve and pulls the readings to steps of a third of a millisecond. 71% of the clear ones lie within a quarter of a step of its peak (65% on 19 July), 50% would by chance.
   With seven other bands, each with its own 28 to 51 cases, the spacing is right in 81 to 90%, on 19 July in 73 to 86%. Three ways written from scratch by another agent give 28 of 31, 26 of 29 and, from the log spectrum, 13 of 23. Our 46 cases read in these ten ways: 34 to 42 right. Coda 2311 is right only through the hard edge: in the seven other bands its two earlier calls lie less than .1 ms apart.
   With a soft edge from 2 to 5 kHz it is 46 of 51 and time 39 of 51. That is the best of ten looks at the same codas, and on 19 July it is 99 of 130, not better than ours. So a soft edge is something to try on other recordings. Of our clear readings 9% move by more than .1 ms with it.
 - **For a next rule.** The other direction should lie 1 ms or more from the whole path of the coda's direction, or clicks should come from both directions in turn.

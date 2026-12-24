@@ -20,11 +20,12 @@ WHALES THAT CROSS. Question 2 where every minute from the first to the last has 
   3 minutes later: 69 of 84 (82%), all 411 of 558 (74%)
 ONE WHALE READ NEAR AND FAR: 1766 times, within .05 ms in 50%, within .1 in 78%, more than .2 in 5%
 FELL SILENT, OR MOVED? A like voice is read twice or more at the other group in the 45 minutes after the end of 35 of 153 (23%) visits
+STOPPED, OR ONLY SILENT? In 223 visits a male was silent for more than 10 minutes and then read again 715 times, in 202 of the visits
 RAW ARRIVAL TIMES, no direction worked out. Question 2: the later clicks are nearer to the right whale's in 2463 of 2473 (100%)
   voice, where they lie within 15 ms of his: 2050 of 2425 (85%) | farther off: 28 of 48 (58%)
 WHERE THE WORDS OF THE PLAN LEAVE A CHOICE, the other way
-  rule 17, a case that fits several pairs of males joins the nearest, not the first: question 1 89.9% of 154 | question 2 80.1% of 229
-  rule 17, pairs of males formed anew in each part: both readable at the far place 92.9% of 56 | deep hydrophone 91.1% of 126 | other group 88.7% of 114 | question 2, nobody else within 2 degrees 83.2% of 196
+  rule 17, a case that fits several pairs of males joins the nearest, in brackets the first: question 1 89.9% of 154 (90.1% of 154) | question 2 80.1% of 229 (80.6% of 229)
+  rule 17, pairs of males formed anew in each part, in brackets those of the whole question: both readable at the far place 92.9% of 56 (93.0% of 64) | deep hydrophone 91.1% of 126 (91.1% of 132) | other group 88.7% of 114 (88.5% of 115) | question 2, nobody else within 2 degrees 83.2% of 196 (83.4% of 198)
   rule 15, chance from trains that are clear at their own group too: 50.3%, 97.5% of draws at most 53.0%, for 922 of 922 cases
   rule 15, the voices of the two males read from all hydrophones that heard them, the far place included: 746 of 772 (97%)
   rule 16, equally near to both whales counts as wrong: 2 cases for the voice, 5 for the pace
