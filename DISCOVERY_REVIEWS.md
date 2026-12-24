@@ -2762,6 +2762,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#928](https://github.com/DenisSergeevitch/whales2human/pull/928). No discovery changed. [Two clocks](theories/failed/clock-choice.md) share a fifth-mark forecast and the cue loses to a simpler control in Dominica. No identified listener.*
 
+*Reviewed 2026-12-23 on [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978). **One finding added**: [at some sites whales heard within hours click at a similar pace](discoveries/shared-pace.md). The main planned test, at Blake Escarpment, did not confirm it (+0.24, -0.17 to 0.60), and the README row leads with that. Two others on unread recordings held, +0.63 (0.21 to 0.88) and +0.59 (0.36 to 0.76). With noise, loudness, gaps and clock taken out together only the last stays above zero (+0.07, +0.25, +0.41). After review the claim is narrower: being heard together adds nothing beyond the same day (-0.04, -0.13 to 0.06). Body length, roughly measured, does not explain all of it ([planned test](experiments/adeon/length-plan.md), +0.37, 0.11 to 0.60 remains). It is a shared situation and no evidence of a listener, so the progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#938](https://github.com/DenisSergeevitch/whales2human/pull/938). No discovery changed. [Choosing two marks](theories/failed/choice-pairs.md) fails to transfer consistently across archives. No inference about recipients.
 
 *Reviewed 2026-12-21 in [#942](https://github.com/DenisSergeevitch/whales2human/pull/942). No discovery changed. [Another record gap](theories/failed/escape-window.md) fails three of four external transfers after controlling for order. This is a within-call comparison.*
