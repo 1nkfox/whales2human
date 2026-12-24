@@ -2,6 +2,8 @@
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
 
+[Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
+
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
 ## Strokes after double detection
@@ -43155,6 +43157,28 @@ Needs NumPy and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV. Add 
 ```sh
 python3 -I experiments/partner-loss.py "$D/S01/sperm-whale-dialogues.csv"
 ```
+
+## Up together
+
+[T-2405](../theories/current/up-together.md) · [plan](up-together/plan.md), [its output](up-together/plan-output.txt) · [score](up-together/up_together.py), [output](up-together/output.txt) · [second count](up-together/recount.py), [output](up-together/recount.txt) · after the score: [attempts to break it](up-together/after.py), [output](up-together/after.txt), [two kinds of chance](up-together/after_chance.py), [output](up-together/after-chance.txt), [clocks](up-together/after_clocks.py), [output](up-together/after-clocks.txt) · [reviewer's program](up-together/check.py), [output](up-together/check.txt) · [checks after the review](up-together/after_review.py), [output](up-together/after-review.txt).
+
+Python 3.11 or newer with numpy. Input: `accessory.csv.zip` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) (CC0, 46 MB, [direct link](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content)), SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`. Only `dives.py` and `check.py` read it. The others use [dives.csv](up-together/dives.csv), which is included.
+
+```sh
+E=experiments/up-together
+python3 -I $E/dives.py "$D/accessory.csv.zip" > "$D/dives.csv"    # SHA-256 9a72544b91ca200d9db8b70e3905960f76bc344816eed11281f455d4b26eadc6
+python3 -I $E/up_together.py plan
+python3 -I $E/up_together.py power         # plan-output.txt holds the output of this line and the one before
+python3 -I $E/up_together.py score          # begun apart: 30, by chance 19.4, p 0.0098
+python3 -I $E/recount.py
+python3 -I $E/after.py                      # no dive past the next start: 23.5, p 0.0695
+python3 -I $E/after_chance.py
+python3 -I $E/after_clocks.py
+python3 -I $E/check.py "$D/accessory.csv.zip"    # about 2.5 minutes
+python3 -I $E/after_review.py               # about a minute
+```
+
+Fixed seeds, no manual step.
 
 ## Gulf clocks
 
