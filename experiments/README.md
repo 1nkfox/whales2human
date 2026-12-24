@@ -6412,6 +6412,10 @@ From `experiments/click-bend/`, run `bend.py`, `fingerprint.py`, `views.py`, `po
 
 T02 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/2117) · [Plan](clock-recovery/plan.md) · [Replay](clock-recovery/README.md#reproduce). On 56 matched pairs, error after entry rose from 8.816 to 10.837 ms. [Post-score bounds](clock-recovery/ceiling.txt) separate relative gain from absolute improvement.
 
+## Does the order of two gaps predict the next full interval?
+
+T02 · @ERuban · [#2204](https://github.com/DenisSergeevitch/whales2human/pull/2204) · [Plan](phase-echo/plan.md) · [Inputs and replay](phase-echo/README.md#reproduce). On 59 scores the order update saved 0.257 ms against 1 ms required. [One 36 µs edit](phase-echo/margin.txt) changed the control but not that saving. [Whole-call shifts](phase-echo/grid.txt) under a rounding model did too.
+
 ## Spectral pairs on the Hawaiian array
 
 [T02 · #1831](https://github.com/DenisSergeevitch/whales2human/pull/1831) · @ERuban · [Plans, sources and replay](wave-twin/README.md#reproduce) · [Failure](../theories/failed/spectral-pairs.md). With the 20 external [S08](../SOURCES.md#s08-hawaiian-array) files, both runs of `missing.py` give 2,994 supported pairs, 15,004 substitutions and a correct-coverage ceiling of 0.306954 at ≤10% false acceptance. Forced assignment on the same pairs scores 0.853566.
