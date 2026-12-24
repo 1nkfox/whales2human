@@ -4,7 +4,7 @@
 
 **It hangs on single cases.** It is five hunts of three whales on three dates. Leave out one case and p runs from .03 to .12. Two of the five drops stay under .05. Under the stricter rule of T-1229 for a first hunt one case falls away, and p is .09.
 
-**It does not show that a whale responds to silence.** No listener stopped within seven minutes. In the two pairs that ended closest, both whales hunted for less time than usual and ended about 8 minutes apart. A shared schedule or a patch of prey that ran out would look the same, and we have not tested either.
+**It does not show that a whale responds to silence.** No listener stopped within seven minutes. In the two pairs that ended closest, the whales ended about 8 minutes apart. 106a and 106b both hunted for less time than usual there (4.6 and 3.8 minutes less). 100a did too (3.6 less), but 100b hunted 3.1 minutes longer. So only 106a/b fits a shared schedule or a patch of prey that ran out. We have not tested either.
 
 *Revised on 24 December 2026* after an independent recount by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2501), who got the same five cases and the same score. The planned score is unchanged. An earlier version said that the shortening is "as large before the silence as after it". This score cannot show that, see below.
 
@@ -12,7 +12,7 @@
 
 ## Why these pairs
 
-[T-1229](companion-stop.md) by @gulldan found the 3 to 15 minute band after its score, in 12 cases (5.7 minutes sooner), and asked for new pairs with the band named in advance. Three Dominica pairs had been left out because no shared clicks fix their clocks. We take the difference of their `TagOnTime` in [S19A](../../SOURCES.md#s19a-retagged-deployment). @AndreyBobrov has since checked these times with cameras, to about two seconds ([#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023)). The dates themselves have been used here for other questions.
+[T-1229](companion-stop.md) by @gulldan found the 3 to 15 minute band after its score, in 12 cases (5.7 minutes sooner), and asked for new pairs with the band named in advance. Three Dominica pairs had been left out because no shared clicks fix their clocks. We take the difference of their `TagOnTime` in [S19A](../../SOURCES.md#s19a-retagged-deployment). @AndreyBobrov has since checked these times with cameras: within 2 seconds for 106a/b, 5 for 100a/b, and 2 for 114a/b from one dive of each tag ([#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023)). Five seconds either way on 100b leave the same five cases. The dates themselves have been used here for other questions.
 
 ## The five cases
 
