@@ -35579,6 +35579,25 @@ grep '^transfer ' "$D/counts.log"
 
 Expect identical pair rows. Fields give unit, IDs, first and last dates, length, two types, four sample sizes by day then ID, twice the ordering score, survival of every deletion and strict opposition. Expect 11 pairs, 9 robust orders, 7 strict oppositions and one later J pair appearing in both views. Only the main calculation does the exploratory permutations. The permuted rows give ordering, calculation, draw count, mean and count at least as high as observed. Use the fraction rows (22 and 17 of 999). The float rows reproduce the first submission (21 and 16).
 
+## The depth of a later whale
+
+[Page](../discoveries/depth-ahead.md). [Plan](depth-ahead/plan.md). Without the audio, three minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/depth-ahead
+python3 ahead.py score test
+python3 ahead.py score development
+python3 ahead.py power
+python3 after.py
+python3 recount.py
+python3 own_past.py score own_past.csv
+python3 figure.py depth-ahead.png
+```
+
+The first command is the planned test. Expect **+0.29 (+0.23 to +0.42)**, **+0.32 (+0.17 to +0.46)** and **+0.29 (+0.22 to +0.43), HELD** ([output](depth-ahead/test.txt), [first seasons](depth-ahead/development.txt), [power](depth-ahead/power.txt), [checks after the score](depth-ahead/after.txt), [own past](depth-ahead/own_past.txt)). `recount.py` shares no code with it and gives +0.288 and +0.322.
+
+**From the audio.** Make the clicks and tracks of each recorder with [`adeon/scan.py`](adeon/scan.py) and pass them through `echo_check.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Then `python3 whales.py whales.csv ble384=ble384.pkl` and so on in the order of the table, and `python3 own_past.py table own_past.csv ble384=ble384.pkl ble705=ble705.pkl ble508=ble508.pkl`. No step needs a manual decision.
+
 ## May deadline
 
 [T-558](../theories/failed/may-deadline.md) searches the waveform for

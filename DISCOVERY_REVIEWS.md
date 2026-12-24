@@ -2021,6 +2021,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#324](https://github.com/DenisSergeevitch/whales2human/pull/324). No discovery changed. The [age comparison](theories/current/age-direction.md) used W03's timing limits across days. One date reversed the gain and the test cannot establish turn order.*
 
+*Reviewed 2026-12-24 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/depth-ahead). A discovery added: the depth of hunting whales [foretells how deep another whale hunts](discoveries/depth-ahead.md) that is first heard 1 to 45 minutes later and is too far away to be one of them. Planned test on seasons that did not raise the question: +0.29 (0.23 to 0.42), +0.32 (0.17 to 0.46) without the two heaviest days, +0.29 (0.22 to 0.43) less the usual course of the day and other whales at the same spot. It has a README row of its own. Whales of the hour tell as much as whales of the moment, so it shows a shared situation and no listening. The progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350). No discovery changed. [T-350](theories/current/search-stop.md) cannot separate new sounds from prior activity on the other tag.*
 
 *Reviewed 2026-12-20 in [PR #351](https://github.com/DenisSergeevitch/whales2human/pull/351). No discovery changed. [Horizontal closing](theories/failed/closing-range.md) raised depth forecast error in both parts of one trio recording.*
