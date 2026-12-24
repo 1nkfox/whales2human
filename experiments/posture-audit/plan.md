@@ -50,3 +50,11 @@ More than half of the tested programs give another output. At most four studies 
 ## Not covered
 
 Programs that read the files without `loadmat`. Programs that need inputs I lack, such as sound. Tables made earlier from a posture. Results that rest on roll. Same output does not show that a study is right.
+
+## Changed on 24 December 2026, 14:31 UTC, while the runs go on
+
+The review of [#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647#pullrequestreview-6497383338) showed that ten files drift, not eleven. In `sw16_133b` the published angles change only between dives, and nothing shows that this tag sat still. `put_right` therefore now repairs only its first dive, 2,343 to 2,962 s. I had taken the version that held its turn fixed to the end.
+
+From 14:27:39 UTC the turned runs use the corrected version. 44 commands had been handed the older angles of this tag, out of 653 finished by then. I set their results aside and run them again, raw and turned. The other 13 tags are repaired as before.
+
+I had already looked at many of the results. None of them had changed a verdict so far.
