@@ -16,6 +16,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-2017 · Following a turn](paired-bearing.md) | All 30 usable calls ended quickly. Seek both endings on multiple dives with verified arrivals and synchronized heading. |
 | [T-2033 · Evenness of movement](paired-evenness.md) | A .0328 gain missed the .05 threshold. Verify timing and cut the comparison by dive phase on new pairs. |
 | [T-2079 · Quick repeats and smooth motion](paired-smooth.md) | Compare both gaps within dive phase on new paired tags. The .00703 saving missed .01. |
+| [T-2405 · Do companions get into step during a dive?](up-together.md) | Unclear. Four whales came up together 30 times after going down minutes apart, 19 to 24 by chance. Bring another close group with depth on every whale. Fails if returns are at chance when the later whale was still below as the first one left. |
 | [T-1425 · DCLDE 2015 click-pace coupling](dclde15-pace-coupling.md) · @meowfield [#1425](https://github.com/DenisSergeevitch/whales2human/pull/1425) | Inconclusive on a new 2009–2013 Pacific HARP archive (`SDCLDE15`): 3 qualifying dates at 1 site (`DCPP-C`, 184 rows), `ΔMSE = −0.004131` (`−8.58%`), `p_shift = 0.7381`, future placebo `+0.003251` beat forward `−0.014127`, `conc >= 0.40` `−0.005386` (`−7.54%`), true refit without `2012-12-12` `+0.000355` (`+4.21%`, `β_A < 0`), post-hoc line-32 corrected intervals `178` rows `−0.005000` (`−9.74%`). Scan all `Pm`-overlapping files on `SDCLDE15` with caller/encounter controls, or bring multi-whale datasets with both caller localization and listener movement. |
 | [T-1045 · A missed click or a pause?](missed-click.md) | An extra microphone supported 11 of 101 shortened pauses. Check independently marked emissions on a clock-calibrated array. The [paired forecast failed](../failed/path-profile-breaks.md). |
 | [T-1990 · A scan or a gaze](scan-or-gaze.md) | At a given gap a searching sperm whale does not turn its nose faster when it swims faster. So with the nose tilted the turning is not made by swimming past one thing at rest. Fails if a measured speed gives a slope near +1. |
@@ -221,6 +222,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Interleaved pairs](interleaved.md) | Distinguish shared order from two conversations after a skipped turn. |
 | [T02 · Skipped turns](skipped-turn.md) | Test all returns on four localized tracks regardless of order. |
 | [T02 · Joint acceleration](conductor.md) | Test a prespecified leader on independent localized trios. |
+| [T02 · Feasible trio orders](feasible-trio.md) | Check common pace changes with several possible orders on independent localized trios. |
 | [T02 · Full turns](tempo-loop.md) | Test intervals beginning after the cue on localized trios. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
