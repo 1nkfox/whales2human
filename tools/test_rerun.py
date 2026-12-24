@@ -28,19 +28,27 @@ PROGRAMS = {
     "pool.py": "import sys\nfrom multiprocessing import Pool\ndef last(f): return open(f).read().split()[-1]\n"
                "if __name__=='__main__':\n    with Pool(1) as p: print(p.map(last,[sys.argv[1]]))\n",
     "broken.py": "import sys\nprint(open(sys.argv[1]).read())\nraise ValueError('always')\n",
+    # the same in every run, but in another order or under another name
+    "sets.py": "import sys\nopen(sys.argv[1]).read()\nfor w in set('one two three four five six seven eight nine ten'.split()): print(w)\n",
+    "temp.py": "import sys,tempfile\nopen(sys.argv[1]).read()\nd=tempfile.mkdtemp()\nopen(d+'/a.txt','w').write('the same')\n",
+    # too slow on the corrected file only, and a program that reads what the slow one prints
+    "slow.py": "import sys,time\nt=open(sys.argv[1]).read()\nprint('begin',flush=True)\nif '4.0' in t: time.sleep(99)\nprint('end')\n",
+    "after.py": "import sys\nassert sys.stdin.read().split()[-1]=='end'\nprint('complete')\n",
     "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
 }
 PAGE = """# Page
 ```sh
 D=/path/to/inputs
-""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py")) + """
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py")) + """
 python3 experiments/other.py "$D/b.txt"
 python3 experiments/make.py "$D/a.txt" /tmp/made.txt
 python3 experiments/use.py /tmp/made.txt
+python3 experiments/slow.py "$D/a.txt" | python3 experiments/after.py
 ```
 """
 EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
-          "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same"}
+          "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same", "sets.py": "same", "temp.py": "same",
+          "slow.py": "too slow", "after.py": "too slow"}
 
 with tempfile.TemporaryDirectory() as t:
     t = Path(t).resolve()
@@ -59,7 +67,7 @@ with tempfile.TemporaryDirectory() as t:
         subprocess.run(git + c, cwd=repo, check=True)
     run = lambda *a: subprocess.run([sys.executable, str(TOOL), *a], cwd=repo, capture_output=True, text=True)
     for fix in (f"fixed={fixed}", f"nothing={nothing}"):           # the second is added to the runs of the first
-        r = run("run", str(t / "work"), str(inputs), fix, "--jobs", "2", "--limit", "60", *sys.argv[1:])
+        r = run("run", str(t / "work"), str(inputs), fix, "--jobs", "2", "--limit", "12", *sys.argv[1:])
     assert r.returncode == 0, r.stdout + r.stderr
     run("table", str(t / "work"), "fixed", str(t / "f.csv"))
     run("table", str(t / "work"), "nothing", str(t / "n.csv"))

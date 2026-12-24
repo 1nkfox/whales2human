@@ -271,11 +271,12 @@ def once(s, name, home, work, names, printed, limit):
     if s["stdin"]:
         (home / "in").write_text(printed if s["stdin"] == "|" else Path(put([s["stdin"]], root, out, names)[0]).read_text(errors="replace"))
         stdin = open(home / "in")
-    command = [sys.executable, "-I", "-B", str(HERE), "--child", str(log), str(work / f"{name}.hashes"), s["program"], *args]
+    command = [sys.executable, "-P", "-s", "-B", str(HERE), "--child", str(log), str(work / f"{name}.hashes"), s["program"], *args]
     if sys.platform == "darwin":
         command = ["/usr/bin/sandbox-exec", "-p", FENCE % home.resolve(), *command]
     env = dict(PATH="/usr/bin:/bin", HOME=str(home / "home"), TMPDIR=str(out), PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1",
-               OPENBLAS_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1", LANG="en_US.UTF-8", MPLBACKEND="Agg")
+               OPENBLAS_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1", LANG="en_US.UTF-8", MPLBACKEND="Agg",
+               PYTHONHASHSEED="0")                                      # a set prints in the same order in every run
     with open(home / "o", "wb") as o, open(home / "e", "wb") as e:
         p = subprocess.Popen(command, cwd=repo, env=env, stdin=stdin, stdout=o, stderr=e, start_new_session=True)
         try:
@@ -320,6 +321,11 @@ def tail(s):
 def reached(plain, k, changed):
     """Did step k open a corrected file, itself or through a step whose output it reads?"""
     return bool(changed & set(plain[k]["opened"])) or any(reached(plain, j, changed) for j in plain[k]["first"])
+
+
+def late(steps, k):
+    """Did a step whose output step k reads run out of time?"""
+    return any(steps[j]["code"] == "time" or late(steps, j) for j in steps[k]["first"])
 
 
 def run_block(home, work, names, all_steps, changed, limit, passes):
@@ -409,6 +415,7 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
 
 # ---- sorting them
 
+TEMP = re.compile(r"\btmp[a-z0-9_]{8}\b")
 LONG = re.compile(r"-?\d+\.\d{8,}(?:[eE][-+]?\d+)?|-?\d(?:\.\d+)?[eE]-\d+")
 NUMBER = re.compile(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?")
 P = re.compile(r"(?i)\bp(?:[ _=:<≤]|\s(?:shift|value)\s?)+\s*(0?\.\d+|1\.0+|[\d.]+e-\d+)")
@@ -421,11 +428,19 @@ def lines(text):
     return LONG.sub(lambda m: f"{float(m[0]):.9g}", text).splitlines()
 
 
+def texts(r):
+    """What a run printed and wrote, by file. The random part of the name of a temporary file is cut."""
+    found = {"": [r["out"]]}
+    for name, text in r["files"].items():
+        found.setdefault(TEMP.sub("tmp", name), []).append(text)
+    return {name: "\n".join(sorted(t)) for name, t in found.items()}
+
+
 def moved(a, b, c):
     """Does the corrected run b change a line that the two plain runs a and c share?"""
-    texts = [{"": r["out"], **r["files"]} for r in (a, b, c or a)]
-    for name in set(texts[0]) | set(texts[1]):
-        x, y, z = (lines(t.get(name, "")) for t in texts)
+    a, b, c = texts(a), texts(b), texts(c or a)
+    for name in set(a) | set(b):
+        x, y, z = (lines(t.get(name, "")) for t in (a, b, c))
         if len(x) == len(y) == len(z):
             if any(p != q for p, q, r in zip(x, y, z) if p == r):
                 return True
@@ -436,9 +451,9 @@ def moved(a, b, c):
 
 def difference(a, b):
     """The lines that differ, and what to look at first: a word of verdict, a p across .05, .025 or .01, a sign."""
-    found, kind = [], set()
-    for name in sorted({"", *a["files"], *b["files"]}):
-        x, y = (lines(r["out"] if not name else r["files"].get(name, "")) for r in (a, b))
+    found, kind, a, b = [], set(), texts(a), texts(b)
+    for name in sorted({*a, *b}):
+        x, y = (lines(t.get(name, "")) for t in (a, b))
         d = [l for l in difflib.unified_diff(x, y, n=0, lineterm="") if not l.startswith(("---", "+++", "@@"))]
         found += ([f"[{name}]"] if name and d else []) + d
         for p, q in zip([l[1:] for l in d if l[0] == "-"], [l[1:] for l in d if l[0] == "+"]):
@@ -462,8 +477,8 @@ def verdict(block, k, name, changed):
         return "error", last(a)
     if not reached(plain, k, changed):
         return ("not known", "it starts another program") if a["other"] else ("not read", "")
-    if b["code"] == "time":
-        return "too slow", "on the corrected inputs only"
+    if b["code"] == "time" or late(block["passes"].get(name, plain), k):
+        return "too slow", "on the corrected inputs only" if b["code"] == "time" else "an earlier step, on the corrected inputs only"
     if b["code"] != a["code"] and "Traceback" in b["err"]:
         return "stops", last(b)
     if not moved(a, b, block["passes"].get("again", [None] * len(plain))[k]):
@@ -515,6 +530,8 @@ def show(work, name, part):
 def main():
     if sys.argv[1:2] == ["--child"]:
         return child(*sys.argv[2:])
+    if sys.version_info < (3, 11):
+        sys.exit("Python 3.11 or later is needed")
     words, option = sys.argv[1:], dict(reads="", only="", limit="120", jobs="4")
     unfenced = "--unfenced" in words
     words = [w for w in words if w != "--unfenced"]
