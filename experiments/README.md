@@ -17235,6 +17235,8 @@ The checker prints the same values. No manual steps.
 
 ## Sudden movement after a coda
 
+The [cross-sensor follow-up](coda-jerk-corroboration/README.md#replay) compares acceleration excursions with persistent magnetic changes and includes implanted-signal controls.
+
 [T-286](../theories/failed/sudden-move.md) · [Plan](sudden-move-plan.md) ·
 [S01](../SOURCES.md#s01-dominica-dialogues) · [S19A](../SOURCES.md#s19a-retagged-deployment) ·
 [S06](../SOURCES.md#s06-depth-and-posture) · [S18](../SOURCES.md#s18-tag-fields).

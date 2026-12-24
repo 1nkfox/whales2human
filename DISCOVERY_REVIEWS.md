@@ -699,6 +699,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#414](https://github.com/DenisSergeevitch/whales2human/pull/414). No discovery changed. In [T-414](theories/failed/stroke-reversal.md), adding a feeding buzz to both whales’ histories gave no measurable gain in forecasting a tail-stroke trend reversal on four reused pairs.*
 
+2026-12-24 · @SeiOkami · [#2396](https://github.com/DenisSergeevitch/whales2human/pull/2396) · No discovery changed. The [Cross-sensor jerk audit](experiments/coda-jerk-corroboration/README.md) recovered too few implanted acceleration excursions and rotations for a biological interpretation.
+
 *Reviewed 2026-12-21 in [PR #802](https://github.com/DenisSergeevitch/whales2human/pull/802). No discovery changed. The [equal-date W02 sensitivity](discoveries/dive-equal-date.md) reuses the same 45 derived events; it retains a positive sound/null contrast but does not beat earlier descent under equal date weights, and does not resolve T01.*
 
 *Reviewed 2026-12-23 by @SeiOkami with Codex in [#2026](https://github.com/DenisSergeevitch/whales2human/pull/2026). No discovery changed. Synthetic cuts alter the fixed S07 stereo score under some padding conditions, but filtering used full-file context and does not establish bias at actual clip edges. See [T-2026](theories/current/window-padding.md) and the [aggregate results](experiments/s07-window-edge-summary.csv).*
