@@ -43,6 +43,8 @@ Only something that differs between left and right can tell mirror images apart.
 - **Drawing the stretches of hunting anew** leaves 114b below half in 99.9% and 119b in 93%.
 - **A second program** ([check.py](check.py)) from the raw axes, without a filter and with another count of full turns: 26% for 114b, 41% for 119b, 48% for 106b. No sound tag is below 51%.
 
+- **A clue against, found after the score and not planned** ([drift.py](drift.py), [output](results/drift.txt)): where would each repair have taken the whale? No repair puts one on land. But 16 of 19 sound tags end west of where they began. The accelerometer repair takes 106b and 114b a few kilometres east, the magnetometer repair west. That favours the magnetometer by 3 to 1 for 106b and 5 to 1 for 114b, and the accelerometer by 11 to 1 for 119b. The whale tagged with 114b also went east that day (+4.7 km, 114b +3.6 by the accelerometer). Multiplied in, 114b and 119b keep well over 100 to 1, and 106b stands at 0.4 to 1. **It stays open.**
+
 ## What it settles
 
 The deciding number of each of the five, from the published programs run again ([all values](results/dependent.csv), [runner](https://github.com/DenisSergeevitch/whales2human/pull/2643)). "106b by the magnetometer" repairs 114b and 119b by the accelerometer and only 106b the other way.
@@ -73,6 +75,7 @@ By the planned rule the accelerometer column holds. **We edit no verdict here.**
 python3 -B experiments/which-sensor/which_sensor.py "$MAIN/tools/s06.py" "$D/S06" --score      # --sound never opens the three. A few seconds
 python3 -B experiments/which-sensor/attack.py "$MAIN/tools/s06.py" "$D/S06" --score
 python3 -B experiments/which-sensor/check.py "$D/S06" "$MAIN/tools/s06.py"
+python3 -B experiments/which-sensor/drift.py "$MAIN/tools/s06.py" "$D/S06"
 ```
 
 `$MAIN` is a checkout of today's main. [sound.txt](results/sound.txt) from before the plan, [score.txt](results/score.txt), [attack.txt](results/attack.txt), [check.txt](results/check.txt). We hold 24 of the 27 records of [S06](../../SOURCES.md#s06-depth-and-posture), without 061a, 090c and 115a. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
