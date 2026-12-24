@@ -31,7 +31,7 @@ python3 -I $E/atlantic.py
 | `checks.py` | `checks.txt` | How long a voice holds, noise around shared silences |
 | `power.py` | `power.txt` | What questions 4 and 5 could find, worked out before the score, ten minutes |
 | `power.py` on `voices.csv` | `power-season.txt` | The same with the visits of the test nights, after the score |
-| `after.py` | `after.txt` | Counted after the score: naming among all whales, simpler signs, whales that cross, the words of the plan read the other way |
+| `after.py` | `after.txt` | Counted after the score: naming among all whales, simpler signs, whether the clicks of both males overlap in time, whales that cross, the words of the plan read the other way |
 | `atlantic.py` | `atlantic.txt` | Question 2 with the click trains and spacings of T-1857 |
 
 ## The second test: codas off Hawaii

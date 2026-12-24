@@ -59,6 +59,7 @@ In brackets: 95% of draws with whole nights drawn again. p: how often chance alo
 | only against one other? Picked out of all whales read in that minute, however alike | 684 of 840 | 1,334 of 1,781 |
 | a few males? Each pair of voices of one night counted once | 90% of 154 pairs | 81% of 229 pairs |
 | one easy male? Without every pair that has a voice near 6.5 ms | 371 of 420 | 1,152 of 1,382 |
+| one male whose direction moves? Only where at least five clicks of each come between those of the other | 819 of 884 | 2,003 of 2,385 |
 | a direction that only seems the same? Arrival times of the later clicks within 15 ms of the right whale's, and farther off | | 2,050 of 2,425, 28 of 48 |
 | our way to read the spacing? Read [another way](../experiments/who-clicks/result-other-spacing.txt) | 1,091 of 1,144 | 2,821 of 3,334 |
 | the reading at all? [Whole curves compared](../experiments/who-clicks/curves.txt) | 860 of 922 | |
@@ -71,7 +72,7 @@ In brackets: 95% of draws with whole nights drawn again. p: how often chance alo
 - **A count from the words alone.** Before we asked for a review, one more agent counted everything again from the plan and the tables. It got every count and every verdict. By raw arrival times, with no direction worked out, the later clicks are nearer to the right whale's in 2,463 of 2,473 cases.
 - **How long.** Right in 89% after one minute, 83% after two and 74% after three. Where nobody else came within 10° of his direction in between, it is 92% of 304, 88% of 149 and 82% of 84. So whales that cross in front of each other cause part of the loss.
   Along one direction, in minutes in which nobody else is heard, the voice stays within .12 ms in 83% of 369 after one to three minutes, 77% of 105 after four to six and 83% of 100 after 7 to 15. Later we have only 11 pairs, 5 of them that close. Any two minutes of a night: 28%.
-- **Counted after the score,** with no vote: naming among all, the simpler signs, the male near 6.5 ms, crossing whales and what stands behind the counts ([output](../experiments/who-clicks/after.txt)).
+- **Counted after the score,** with no vote: naming among all, the simpler signs, the male near 6.5 ms, clicks that overlap, crossing whales and what stands behind the counts ([output](../experiments/who-clicks/after.txt)).
 
 **Where the words of the plan leave a choice.** That agent also found places that can be read in two ways. The other way changes no verdict.
 
@@ -106,7 +107,7 @@ We settled the [rule](../experiments/who-clicks/codas-plan.md) on the recording 
 - **An echo, five cases.** They share one other call, on 31 July. The sound holds the same clicks .33 seconds earlier, from the side of the own whale. Seven seconds before, [T-1539's table](../experiments/hawaii-codas.csv) marks such a second arrival from the same place.
 - **One path, ten cases.** The ship passes, so the direction of one place moves, here by .8 to 2.6 ms a minute. We followed the coda's own direction back in time, and there it meets the other call. That may be the same whale or a neighbour in line. With the movement turned round only 1 of the 46 meets, and on 19 July 2 of 122.
 
-In these 15 the spacing is right in 12 and the last caller in all 15. The other 31 meet every condition of the rule too. They are too few to show that the spacing is better than the last caller. Off Norway both males are heard in the same minute, so there a moving direction cannot make two of one.
+In these 15 the spacing is right in 12 and the last caller in all 15. The other 31 meet every condition of the rule too. They are too few to show that the spacing is better than the last caller. Off Norway the hydrophones lay still, and the clicks of the two males overlap in time in 914 of the 922 cases and 2,466 of the 2,473. So there a moving direction has not made two males of one.
 
 Drawn from only six encounters, the limits in the table are too narrow. If every coda stood alone, they would be 76 to 96% for the spacing, +17 to +50 against loudness, +13 to +43 against tempo and −13 to +13 against the last caller. The verdicts stay the same. Of the 13 cases that the spacing has more than tempo, 8 are from 22 July.
 

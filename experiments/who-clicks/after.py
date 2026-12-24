@@ -32,6 +32,19 @@ for name, rows in (("1", far), ("2", again)):
     print(f"  question {name}: the three fullest nights ({', '.join(map(q.day, top[:3]))}) hold {np.isin(n, top[:3]).mean():.0%} of the cases, right without them {say(ok[~np.isin(n, top[:3])])}, "
           f"without 06 Dec {say(ok[[q.day(x) != '06 Dec' for x in n]])}, each night once {np.mean([ok[n == x].mean() for x in top]):.0%}")
 
+print("ONE MALE WHOSE DIRECTION MOVES? Then the clicks of the two trains would not overlap in time")
+
+
+def between(i, j):
+    """The smaller number of clicks that either train has between the first and the last of the other, at the hydrophone of the group where it is largest"""
+    x, y = of(i), of(j)
+    return max(min(np.sum((p > min(q)) & (p < max(q))) for p, q in ((x[h], y[h]), (y[h], x[h]))) for h in OWN[site(i)] if h in x and h in y)
+
+
+for name, rows in (("1", far), ("2", again)):
+    n, ok = np.array([between(*r[:2]) for r in rows]), np.array([r[3] for r in rows])
+    print(f"  question {name}: a click or more of each between the other's in {np.sum(n >= 1)} of {len(n)}; five or more in {np.sum(n >= 5)}, right {say(ok[n >= 5])}")
+
 print("NAMED AMONG ALL WHALES THAT CAN BE READ IN THAT MINUTE, however close their voices")
 one, two = [], []
 for (s, t), k in q.heard.items():
