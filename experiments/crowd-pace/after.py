@@ -32,7 +32,7 @@ def show(name, r):
 G, k, y, n, once, apart, unit, day = gulf(NEW)
 x = np.log2(1 + n)
 print("Gulf of Mexico, new hours")
-show("as scored", slope(y, n, unit, day))
+show("as scored, here with 95% bounds", slope(y, n, unit, day))
 # within a day: only days with two whales or more differ from their own mean
 show("against other whales of the same day only", slope(y, n, day, day))
 sound = np.array([[float(v) for v in list(r.values())[1:]] for s in NEW for r in csv.DictReader(open(GULF / f"sound-{s}.csv"))])[k]
@@ -75,7 +75,7 @@ print("Off Virginia to Florida")
 A = read_atlantic()["Off Virginia to Florida"]
 y, n, unit, day = A[0].astype(float), A[1].astype(float), A[2], A[3]
 site = np.array([u.split("A")[0] for u in unit])
-show("as scored", slope(y, n, unit, day))
+show("as scored, here with 95% bounds", slope(y, n, unit, day))
 show("against other whales of the same day only", slope(y, n, day, day))
 show("intervals below 0.8 s", slope(*(v[y < np.log(0.8)] for v in (y, n, unit, day))))
 for s in np.unique(site):
