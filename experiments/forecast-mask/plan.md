@@ -155,3 +155,23 @@ if any required SD is zero. Use the same p and q and repeat all date omissions.
 If this reverses the result, report that the original dependence did not
 survive matching scale. Either way, draw no conclusion about the fraction
 of predictive information or the identity of a listener.
+
+### 24 December 2026, after scoring — does B alone supply follow-up?
+
+The fixed-forecast score was +1.883 points on J and −1.208 on I. The
+preplanned scale check preserved the majority result. This does not tell
+us whether training directly for I might help when we stop conditioning
+on future A. T-2458 already reported the refit on the 5,000 selected cases.
+
+Additional exploratory check, no new dates or confirmatory claim. Keep
+the nominal retrospective grid and all 6,218 histories satisfying the
+original past rules. Require only the intact measurement of B in the
+shortened future bin (eight marks, all depths finite, six qualifying gaps
+as above). No future A requirement inside the grid. Refit both models
+for intact B with unchanged joined histories, folds and training rules.
+Report the relative gain on this target's own B-only MSE, dates, wins,
+losses, missing B and whole-date omission range. As a calibration check,
+also do this on the original 5,000. A positive gain overall and under
+every omission in the broader set would support a stable improvement in
+this archive. Otherwise report the instability or loss. This cannot undo
+the grid's selection on the last surviving marks or establish who clicked.
