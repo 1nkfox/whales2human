@@ -27834,6 +27834,7 @@ Python 3.11 or newer. `check.py` needs NumPy. Inputs: the analysed codas of [S78
 curl -fLsS https://osf.io/download/hvj6k/ -o "$D/S782M.csv"
 E=experiments/which-gap
 python3 -I $E/score.py "$D/S782M.csv"
+python3 -I $E/two-forms.py "$D/S782M.csv"
 python3 -I $E/after.py "$D/S782M.csv" "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv" "$D/IDcallR_SpermWhaleCodas.csv"
 python3 -I $E/longer.py "$D/S782M.csv"
 python3 -I $E/last-year.py "$D/S782M.csv"
@@ -27842,7 +27843,7 @@ python3 -I $E/by-chance.py "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv"
 python3 -I $E/check.py "$D/S782M.csv" "$D/pacific_coda_data.csv"
 ```
 
-Expect R 0.339 (0.280 to 0.423) and a pause of 94 ms by the western rule against 201 ms seen, p close to .05 for the longer calls, and 62 calls of the clan RI with median gaps 29, 33 and 194 ms. Each takes less than half a minute.
+Expect R 0.339 (0.280 to 0.423), 0.303 (0.263 to 0.348) for the close calls of the east alone, and a pause of 94 ms by the western rule against 201 ms seen, p close to .05 for the longer calls, and 62 calls of the clan RI with median gaps 29, 33 and 194 ms. Each takes less than half a minute.
 
 ## Locating a missing click
 

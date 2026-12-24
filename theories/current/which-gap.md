@@ -1,6 +1,8 @@
-# T-2681 · What did the eastern whales change in the common call?
+# T-2681 · How does the eastern call differ from the western one?
 
-**The opening, far more than the pause.** Sperm whales of the Mediterranean share a call of four clicks: three, a pause, one more. In the west it is slow, off Greece mostly fast. The fast one is not the slow one played at a higher speed. Its three opening clicks take **4.5 times** less time, its pause only **1.7 times** less.
+**In the opening, far more than in the pause.** Sperm whales of the Mediterranean share a call of four clicks: three, a pause, one more. In the west it is slow, off Greece mostly fast. The fast one is not the slow one played at a higher speed. Its three opening clicks come almost as one and take **6 times** less time than in the west, its pause only **1.7 times** less.
+
+**Two forms stand side by side off Greece.** The close call makes up four fifths of what we compared, and 29 of 38 eastern recording groups also hold slow calls. Our planned figure, an opening 4.5 times shorter, is an average over both. @crimeacs [found this in review](https://github.com/DenisSergeevitch/whales2human/pull/2681). So we cannot say that one call turned into the other. The close call may as well have been added.
 
 **Nor is it what a western whale does when it hurries.** Where western whales call faster, the pause shrinks nearly as much as the opening. (Some Pacific clans do otherwise.) Carried on to the eastern opening, that rule gives a pause of about 95 ms. The eastern whales leave 201 ms. This second part was counted afterwards.
 
@@ -23,17 +25,36 @@ Calls of four clicks whose last gap is the longest, in recording groups with at 
 | Typical call | Gap 1 | Gap 2 | Pause |
 | --- | ---: | ---: | ---: |
 | West | 187 ms | 184 ms | 335 ms |
-| East | 37 ms | 43 ms | 201 ms |
+| East, both forms together | 37 ms | 43 ms | 201 ms |
+
+*The eastern row is an average that few whales make. See the two forms below.*
 
 R is the change of the pause divided by the change of the opening, both in logarithms. One means that the whole call was sped up alike, zero that the pause was kept.
 
-**R = .34 (.28 to .42).** By the plan: *the opening was sped up more than the pause*. We had expected about .6, so the call changed its shape more than we thought. The pause was not kept either, for that the band had to lie below .2.
+**R = .34 (.28 to .42).** By the plan: *the opening was sped up more than the pause*. We had expected about .6, so the two differ in shape more than we thought. The pause was not kept either, for that the band had to lie below .2.
 
 It does not hang on the sorting into dialects, which the authors made from the gaps: by place alone R is .37 (.32 to .45). With calls marked *clean* it is .35 (.29 to .44), and without any one family or year .32 to .35.
 
+## Two forms in the east
+
+Counted after a review by @crimeacs, who recounted the planned test with a program of their own and got the same figures. The limits of 100 and 200 ms for the opening are ours.
+
+| Four-click calls, last gap longest | Calls | Median gaps | Last gap at least 1.3 times the others |
+| --- | ---: | ---: | ---: |
+| West | 1,868 | 186, 183, 328 ms | 90% |
+| East, opening under 100 ms | 920 | 28, 30, 199 ms | 100% |
+| East, 100 to 200 ms | 76 | 53, 78, 158 ms | 93% |
+| East, over 200 ms | 164 | 212, 207, 264 ms | 31% |
+
+**The close calls alone give the clearer answer.** Against the west their opening is 6.2 times shorter and their pause 1.7 times, R = .30 (.26 to .35).
+
+**The same holds inside families.** Eight of 17 have at least three calls of each form. From their own slow to their own close calls the opening gets 7.0 times shorter and the pause 1.55 times (R .23). A recording can hold several whales, so this does not show that one whale uses both.
+
+**The slow eastern calls are mostly not the western call.** Only 31% of them have a clear pause, in the west 90%. Most are nearly even. If only slow calls with a clear pause count, five families are left, and R is again .23.
+
 ## The second planned question does not settle anything
 
-We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter let such calls in. A mean over both says little. The rule of the west, further down, asks the question better, but it was not planned.
+We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter let such calls in. A mean over both says little. The two forms explain the turn, as @crimeacs supposed: without the close calls the eastern share is smaller than the western (−.039, p .0027). The rule of the west, further down, asks the question better, but it was not planned.
 
 ## Longer calls: no common habit, a weak trace is open
 
@@ -62,7 +83,7 @@ All 62 calls of RI come from one place off Japan (`JPN_Ku`, by its name the Kuma
 
 **Part of this likeness is no surprise.** [T-1762](rhythm-universals.md) by @boris-timofeenko compared calls of five to eight clicks in three oceans with speed taken out. In most groups the last gap is the longest far more often than chance gives, 4.5 times in RI and 4.2 times in the fast Mediterranean dialect. So a late last click is common. What is rare is the close triple before it, and here the gaps agree in milliseconds and not only in outline. Chance is not ruled out, though. We found this match by looking through nine groups. As a rough measure we took the three-and-one calls of 21 other groups by clan, place and type. Their pauses run from 103 to 815 ms. One of the 21 lies as near to 201 ms as the Japanese, two lie within 10%. So given a close opening, an equal pause would turn up by luck in something like one case in ten or twenty.
 
-What this changes: the eastern whales need not have invented a new movement. A close triple, a fifth of a second and one more click may be something any sperm whale can do. Why these two groups use it, the tables do not say.
+What this adds: the eastern whales need not have invented a new movement. A close triple, a fifth of a second and one more click may be something any sperm whale can do. Why these two groups use it, the tables do not say.
 
 ## Looked at afterwards
 
@@ -92,10 +113,10 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 ## Limits
 
 - One table for the change itself, and dialects were sorted by the same gaps. That the east is faster is given, not found.
-- Who changed, when and in how many steps is not seen here. The direction from west to east is the authors' reading. Nothing between the two forms was recorded often, but the table begins in 2003.
+- Whether anyone changed a call, or added one, and when, is not seen here. The direction from west to east is the authors' reading. Nothing between the two forms was recorded often, but the table begins in 2003.
 - We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: off Greece it stands in 40 groups, with the two short gaps within a quarter of each other in 76% of calls. That the same form was marked off Japan is weak support. Both tables come from work led by the same first author, and we do not know who marked the calls.
 - Nothing shows that whales hear the difference in shape or use it.
 
-**Next test.** The oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction for the old and the middle recordings:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change.
+**Next test.** The oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction for the old and the middle recordings:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change. Both forms could have been there all along, so the share of close calls counts too: **we expect at least half in the old recordings off Greece**, as in 2005 to 2014. Less than a fifth would speak for a form that spread later.
 
 A second program without shared code gives the same R, band, slope and signs, p .0515 for the longer calls, and the same count for RI. The same agent wrote both.
