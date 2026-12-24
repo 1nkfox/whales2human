@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#1848](https://github.com/DenisSergeevitch/whales2human/pull/1848). No discovery changed and the progress bar is unchanged. [AIS shipping-noise control, quiet-window curation, and 10-class broadband detection](theories/current/ais-quiet-windows-and-openwhale.md) is an exploratory environmental-covariate and detector methodology record (`431` days / `620,640` min; `429`-day CSV subset `617,760` min; `2017-11-18` `ρ = +0.743`, `p = 1/68`; `34`-day MARS clip split `74.8%` positive base rate, `5/32` unseen days `< 0.65` AUC; offline verifier `experiments/ais-noise-control/score.py`).*
+2026-12-23 · @crimeacs · [#1848](https://github.com/DenisSergeevitch/whales2human/pull/1848) · No discovery changed. [A noise index from ship tracks](theories/current/ais-quiet-windows-and-openwhale.md) follows 40–100 Hz sound on two days in Monterey Bay. The detector scores of the first version are withdrawn: their labels were chosen by loudness.
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 

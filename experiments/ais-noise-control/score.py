@@ -1,16 +1,11 @@
 #!/usr/bin/env python3
-"""Stdlib-only offline verification for T-1848 (AIS shipping-noise control & 34-day MARS eval).
+"""Recount for theories/current/ais-quiet-windows-and-openwhale.md. Standard library only.
 
-Recomputes every summary count and correlation reported in
-`theories/current/ais-quiet-windows-and-openwhale.md` from the committed derived CSVs:
-  1. `daily_431d_summary.csv`: 431-day (`620,640` min) and 429-day (`617,760` min) quiet-window totals.
-  2. `minute_validation_2d.csv`: minute-by-minute Spearman rho vs 40-100 Hz and 100-500 Hz Welch PSD
-     on `20171118` and `20210607`, plus exact `(k + 1) / (N + 1)` circular-shift p-value over 66 shifts.
-  3. `per_unseen_day_v22.csv`: 34-day held-out clip counts, positive base rate (`74.8%`), per-fold
-     day counts, and counterexample days (`AUC < 0.65`).
+1. daily_431d_summary.csv: share of quiet, middle and noisy minutes.
+2. minute_validation_2d.csv: rank correlation of the ship index with measured sound over every minute, with time shifts.
+3. The same table: how the withdrawn labels relate to loudness.
 
-Usage:
-  python3 -I experiments/ais-noise-control/score.py
+Usage: python3 -I experiments/ais-noise-control/score.py
 """
 from __future__ import annotations
 
@@ -100,17 +95,10 @@ def main() -> None:
         print(f"Day {day} ({len(rows)} min): Spearman(ais_db, 40-100 Hz) = {obs40:+.3f} "
               f"({ge40}/{nsh} shifts >= obs, p = {p40:.4f}); 100-500 Hz = {obs100:+.3f}")
 
-    # 3. 34-day held-out per-day evaluation summary
-    with (HERE / "per_unseen_day_v22.csv").open(encoding="utf-8") as f:
-        p_rows = list(csv.DictReader(f))
-    n_tot = sum(int(r["n"]) for r in p_rows)
-    pos_tot = sum(int(r["pos"]) for r in p_rows)
-    neg_tot = sum(int(r["neg"]) for r in p_rows)
-    assert len(p_rows) == 34 and n_tot == 2869 and pos_tot == 2146 and neg_tot == 723
-    low_auc = [(r["fold"], r["day"], float(r["auc"])) for r in p_rows if r["auc"] and float(r["auc"]) < 0.65]
-    print(f"34-day clip eval: {len(p_rows)} unseen days, {n_tot} clips ({pos_tot} pos = {100*pos_tot/n_tot:.1f}%, {neg_tot} neg)")
-    print(f"Low-AUC unseen days (<0.65): {low_auc}")
-    print("SCORE PASS")
+    # 3. The withdrawn labels were chosen by sound
+    for day in sorted(by_day):
+        loud = {k: [float(r["b_40_100_db"]) for r in by_day[day] if r["label"] == k] for k in ("0.0", "1.0")}
+        print(f"Day {day} labels, 40-100 Hz: {len(loud['0.0'])} quiet up to {max(loud['0.0']):.2f} dB, {len(loud['1.0'])} ship from {min(loud['1.0']):.2f} dB")
 
 
 if __name__ == "__main__":
