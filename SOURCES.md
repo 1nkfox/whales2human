@@ -8780,6 +8780,7 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 - Used by the project so far: both dates of 2007 in [T-1540](theories/failed/dive-in-turns.md).
 - Depth file: [`accessory.csv.zip`](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content) (46,329,250 bytes, SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`). Derived and kept here: the 252 deep dives of four whales in [dives.csv](experiments/dive-in-turns/dives.csv).
 - Also used in [T-1565](theories/failed/together-again.md): the same two dates.
+- Also used in [T-2544](theories/failed/companion-gain.md): the eight whales of 2007, 11 days, depth and GPS.
 ## S1373P OpenWhale (formerly Ear of Poseidon)
 
 **Artemii Novoselov (`@crimeacs`)**, compiler and label steward of [OpenWhale](https://huggingface.co/datasets/crimeacs/OpenWhale) on Hugging Face (renamed from `crimeacs/ear-of-poseidon` on 2026-12-22; pinned revision `600c3396f55544c37ed9d1f9698fcba6b881f411`, verified directly from the pinned Parquet files on 2026-12-22; companion browser at [phasehunter-coda-live](https://crimeacs.github.io/phasehunter-coda-live/library/)). The shorter [S1574O](#s1574o-openwhale-findings) entry covers the same dataset.
@@ -8818,8 +8819,6 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 **The `live` table is mostly broadband.** At `600c3396`, 278 of its 303 rows hold sound stored at 48 kHz (213 Orcasound, 65 OOI). The other 25 come from the Axial Seamount seismometer (200 samples a second) and are stored at 4 kHz. Software counted clicks (`click_count`, `click_times_s`): the count is above zero in 215 rows. Two clips from Bush Point, captured on 22 December 2026, carry `software_flag = sperm`. These fields are software output that nobody has confirmed, **not** sperm whale detections.
 
 **Scope and limits:** `whales`, `calls`, and `coverage` are predominantly low-frequency (`<= 1,000 Hz`) baleen/background tables, **not** multi-whale synchronized sperm whale tags; `sperm_clicks` is automated click-pitch metadata derived strictly from existing [S07](#s07-wham-clips) clips (no dates, no caller IDs, unverified by hand). AI-screened baleen labels have no human marine-biologist audit yet; `calls` counts single-hydrophone detections rather than individual animals. Link and verified metadata record only; no raw audio or Parquet files redistributed here.
-
-- Also used in [T-2544](theories/failed/companion-gain.md): the eight whales of 2007, 11 days, depth and GPS.
 
 ## SRHGOM Gulf Rockhopper recordings
 
