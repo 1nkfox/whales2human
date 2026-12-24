@@ -53393,6 +53393,9 @@ python3 -I experiments/day-style/halves.py "$P" "$C" "$M"                       
 
 The first program verifies the checksums. Expect `all  +0.030  p 0.5644  days 167  blocks 64` and `VERDICT NO`. The p-values of the lines on halves of a day vary by a few thousandths between runs ([why](day-style/README.md)). Everything else has fixed seeds. No manual step.
 
+## T-1978 · Shared click pace with few days
+
+[Report and commands](pace-few-days/README.md) · [Plan](pace-few-days/plan.md). Checked-in tables only, no audio. Made-up whales on the real days give the likeness that a published score allows.
 
 ## Whale number 2
 
