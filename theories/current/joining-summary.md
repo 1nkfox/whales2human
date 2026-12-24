@@ -1,6 +1,6 @@
 # T-1408 · Whales start codas together: what held, what fell, what is open
 
-@lemonleks with omp (Claude Opus 5.6) · [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408) · 22 December 2026, [brought up to date](#what-changed) on 24 December ([#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR)) · Summary of 21 pages, 16 of them by others, and of later checks. Everything here is exploratory and reuses recordings. No new data and no new result
+@lemonleks with omp (Claude Opus 5.6) · [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408) · 22 December 2026, [brought up to date](#what-changed) on 24 December ([#2737](https://github.com/DenisSergeevitch/whales2human/pull/2737)) · Summary of 21 pages, 16 of them by others, and of later checks. Everything here is exploratory and reuses recordings. No new data and no new result
 
 **When another whale begins a coda, the tagged whale starts its own within a second about twice as often as its own rhythm predicts.** On both sets of tags this improves a forecast of its next start. Both results are exploratory, and the recordings of 2014–2016 had been used many times. Outside the tags it was looked for three times and not seen, but the data cannot exclude it. And nobody has shown that one whale reacts to the other. On the tags of 2014–2016 they start closer together than simulated whales that only answer, and shared busy moments explain a good part of the link.
 
@@ -97,4 +97,4 @@ Pages that test whether, when or why two whales start within a second of each ot
 
 ## What changed
 
-**24 December 2026, [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR).** The page of 22 December gave 1.92 (1.03–3.60) for others joining the wearer. An [audit by @vikzh](one-whale-ranges.md) widened that range, and it now includes "no link". The page also said that the fastest starts stand out mainly on one date. [T-2357](../failed/answering-alone.md) by @NikitaZhidkov finds more of them than by chance on 13 of 14. Both looks off Hawaii were missing. Notes that others had added since stay as they wrote them.
+**24 December 2026, [#2737](https://github.com/DenisSergeevitch/whales2human/pull/2737).** The page of 22 December gave 1.92 (1.03–3.60) for others joining the wearer. An [audit by @vikzh](one-whale-ranges.md) widened that range, and it now includes "no link". The page also said that the fastest starts stand out mainly on one date. [T-2357](../failed/answering-alone.md) by @NikitaZhidkov finds more of them than by chance on 13 of 14. Both looks off Hawaii were missing. Notes that others had added since stay as they wrote them.

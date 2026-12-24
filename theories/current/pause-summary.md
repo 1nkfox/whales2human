@@ -1,6 +1,6 @@
 # T-1402 · The pause after another whale's coda: what held, what fell, what is open
 
-@lemonleks with omp (Claude Opus 5.6) · [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402) · 22 December 2026, [brought up to date](#what-changed) on 24 December ([#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR)) · Summary of 23 pages. No new data and no new result
+@lemonleks with omp (Claude Opus 5.6) · [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402) · 22 December 2026, [brought up to date](#what-changed) on 24 December ([#2737](https://github.com/DenisSergeevitch/whales2human/pull/2737)) · Summary of 23 pages. No new data and no new result
 
 **After another whale's coda ends, a tagged whale starts fewer codas for about two seconds.** In the recordings of 2014–2016 most of that is its own pause after its own last coda. In 2018 that share is undetermined. **The rest is small and unsure:** in both sets its range includes "no pause". It helps a forecast little, it was not seen off Hawaii, and nobody knows which whale makes it.
 
@@ -91,4 +91,4 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
 
 ## What changed
 
-**24 December 2026, [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR).** The page of 22 December gave the main number for 2014–2016 as 0.78 (0.63–0.96), which excludes "no pause". An [audit by @vikzh](one-whale-ranges.md) widened that range to 0.60–1.02. Five pages were added: T-138, T-1512, T-1647, T-1672 and T-1935. No other number changed. The nearby questions are new.
+**24 December 2026, [#2737](https://github.com/DenisSergeevitch/whales2human/pull/2737).** The page of 22 December gave the main number for 2014–2016 as 0.78 (0.63–0.96), which excludes "no pause". An [audit by @vikzh](one-whale-ranges.md) widened that range to 0.60–1.02. Five pages were added: T-138, T-1512, T-1647, T-1672 and T-1935. No other number changed. The nearby questions are new.
