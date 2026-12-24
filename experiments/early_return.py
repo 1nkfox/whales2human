@@ -31,6 +31,17 @@ def outcome(v, elapsed):
     return "target" if remaining < DURATION else "other"
 
 
+def breaks(marks, t):
+    """Distinct pooled times. Never inspect a later click to recognize the first."""
+    i, j = bisect_left(marks, t-U), bisect_left(marks, t)
+    if i == j:
+        return (0,)*6
+    a, b = marks[i], marks[j-1]
+    k = bisect_left(marks, a-HALF)
+    recent, displaced = i == k, k == bisect_left(marks, a-U)
+    return np.log1p(j-i), (t-a)/U, (t-b)/U, recent, displaced, recent and j-i >= 3
+
+
 def issues(root):
     rows, dates, flags = edge.sc.load(root)
     edge.sc.add_roles(root, rows)
@@ -59,7 +70,7 @@ def issues(root):
                     due[last["line"]] = (last["start"]+d)/U
         history = edge.history(group)
         a = sorted(q for r in group if r["focal"] == 0 for q in r["clicks"])
-        any_mark = sorted(q for r in group for q in r["clicks"])
+        any_mark = sorted({q for r in group for q in r["clicks"]})
         lo, hi = wear[tag]
         times = []
         for w in ws:
@@ -98,6 +109,7 @@ def issues(root):
             for features, t in zip(x[-len(times):], times):
                 i, j = (-(-q*rate//(2*U)) for q in (t-U, t+13*U//10))
                 features.append(0 <= i < j <= len(p) and np.all((p[i:j] >= 2) & (p[i:j] <= 200)))
+                features.extend(breaks(any_mark, t))
     motion = np.vstack(motion)
     keep = np.isfinite(motion).all(axis=(1, 2))
     lost["missing"] = int(sum(~keep))
@@ -126,16 +138,23 @@ def predict(x, y, train):
     return fit.x[0]+z[~train]@fit.x[1:], fit.x[-1]
 
 
-def folds(keys, labels, x, motion, fast=False):
+def folds(keys, labels, x, motion, fast=False, proxy=False):
     y = (labels == ("early" if fast else "target")).astype(float)
     groups = np.array([GROUP.get(d, d) for d, *_ in keys])
     age = np.array([t for *_, t in keys])
     own = np.column_stack((age[:, None] == np.arange(3, 21)/2, x[:, [0, 1, 2, 5, 6, 7]], motion))
     context = np.column_stack((own, x[:, [3, 4]]))
-    models = [own, context]+[np.column_stack((context, col))
-                              for col in (x[:, 9], x[:, 10], x[:, 11], x[:, 8] > 0)]
-    if fast:
-        models.append(np.column_stack((context, x[:, 12])))
+    if proxy:
+        assert fast
+        pool = np.column_stack((context, x[:, 11], x[:, 16:19]))
+        models = [own, context, np.column_stack((pool, x[:, 19])),
+                  np.column_stack((context, x[:, 11])), pool]
+        models += [np.column_stack((pool, z)) for z in (x[:, 20], x[:, 21], x[:, 8] > 0)]
+    else:
+        models = [own, context]+[np.column_stack((context, col))
+                                  for col in (x[:, 9], x[:, 10], x[:, 11], x[:, 8] > 0)]
+        if fast:
+            models.append(np.column_stack((context, x[:, 12])))
     out = np.empty((len(y), len(models)))
     signs = {}
     for d in np.unique(groups):
@@ -233,8 +252,54 @@ def compare(keys, labels, x, motion, fast=False):
     coverage(x, groups, loss, early, target, cue, fast)
 
 
+def opening_check(keys, labels, x, motion):
+    early, any_mark, opening = labels == "early", x[:, 11] > 0, x[:, 8] > 0
+    recent, displaced, corroborated = (x[:, 19:22] > 0).T
+    assert np.array_equal(any_mark, x[:, 9] > 0) and np.all(~opening | any_mark)
+    groups, loss, brier, signs = folds(keys, labels, x, motion[:, 0], fast=True, proxy=True)
+    print("early proxy, B context P+R any P P+D P+V P+O")
+    for name, flag in (("R", recent), ("D", displaced), ("V", corroborated)):
+        print(name, "hits misses false alarms true negatives",
+              *(np.sum(any_mark & (opening == y) & (flag == z))
+                for y, z in ((1, 1), (1, 0), (0, 1), (0, 0))))
+    for r in (0, 1):
+        for d in (0, 1):
+            use = any_mark & (recent == r) & (displaced == d)
+            print("R D", r, d, "early", early[use].sum(), "of", use.sum())
+    diff = recent != displaced
+    active = len(set(groups[diff]))
+    print("disagreements", diff.sum(), "groups", active, "early", early[diff].sum())
+    enough = diff.sum() >= 100 and active >= 5 and early[diff].sum() >= 20
+    main, bs = average(groups, loss), average(groups, brier)
+    print("log", main, "Brier", bs)
+    delta = loss[:, 4]-loss[:, 2]
+    worst = min(range(len(keys)), key=lambda j: (delta[j], keys[j][1:]))
+    print("worst P P+R", keys[worst], labels[worst], loss[worst, [4, 2]])
+    gains = []
+    for g, slope in signs.items():
+        k = groups == g
+        gains.append(delta[k].mean())
+        print(g, k.sum(), "R D differ", diff[k].sum(), "slope", round(slope, 6), "log", loss[k].mean(0))
+    deletion = (sum(gains)-np.array(gains))/(len(gains)-1)
+    print("fixed deletions", deletion)
+    robust = True
+    for name, k, lag in (("no March 2", groups != "2015-03-02", 0),
+                         ("earlier sensors", np.ones(len(keys), bool), 1)):
+        g, l, _, _ = folds([t for t, ok in zip(keys, k) if ok], labels[k], x[k],
+                            motion[k, lag], fast=True, proxy=True)
+        v = average(g, l)
+        print(name, k.sum(), "log", v)
+        robust &= v[2] < v[4]
+    passed = (min(main[:2])-main[2] >= .001 and main[2] < min(main[3:6]) and bs[2] < bs[4]
+              and 2*sum(s > 0 for s in signs.values()) > len(signs)
+              and 2*sum(z > 0 for z in gains) > len(gains) and min(deletion) > 0
+              and robust and main[4]-main[6] >= (main[4]-main[2])/2)
+    print("proxy", "inconclusive" if not enough else "held here" if passed else "failed")
+
+
 if __name__ == "__main__":
     np.set_printoptions(precision=8, linewidth=150)
     data = issues(Path(sys.argv[1]))
     compare(*data)
     compare(*data, fast=True)
+    opening_check(*data)
