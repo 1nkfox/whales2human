@@ -2084,6 +2084,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#940](https://github.com/DenisSergeevitch/whales2human/pull/940). No discovery changed. [Timing and tilt-pressure agreement](theories/failed/tilt-side.md) raised error on alternate tags. The initial improvement did not transfer.*
 
+*Reviewed 2026-12-22 on [#1782](https://github.com/DenisSergeevitch/whales2human/pull/1782). **One finding qualified**: [hunting whales share a course at one site](discoveries/shared-course.md). A [planned test at four other sites](theories/failed/shared-course-elsewhere.md) did not confirm it: +0.06 (-0.12 to 0.32) on 29 station-days, with a measure that finds it at BLE. With one of six verticals wrong by 10 degrees it would have passed, +0.25 (0.06 to 0.54). Days that the plan had left out give +0.54, seen after the score, so its absence there is not shown either. The progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#941](https://github.com/DenisSergeevitch/whales2human/pull/941). No discovery changed. [Sound at the tag](theories/failed/sound-at-the-tag.md) missed the depth threshold and lost to persistence. The emitter was an experimental sonar.*
 
 *Reviewed 2026-12-21 in [#945](https://github.com/DenisSergeevitch/whales2human/pull/945). No discovery changed. [Holding out wearers](theories/failed/wearer-transfer.md) gave a small unstable loss to an order control on alternate tags. No new encounter identified.*

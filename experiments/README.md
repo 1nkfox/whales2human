@@ -18338,6 +18338,37 @@ Tested with Python 3.13.3. Each run takes about 10 s (`--injection` about 45 s) 
 
 `--trains` (the plan's long-train report, added after review) lists 8 long trains, none starting 0–2 s after a non-wearer coda, and places each of the 9 uncovered wearer codas inside one.
 
+## Shared course at other sites
+
+[Page](../theories/failed/shared-course-elsewhere.md), [plan](adeon/far-plan.md). **Without the audio**, in one minute with Python 3.11, numpy, scipy and numba:
+
+```sh
+cd experiments/adeon
+python3 far.py score far-development.csv.gz
+python3 far.py score far-test.csv.gz --spent far-spent.csv --until hat=20191019 chb=20191031 jax=20200112
+python3 far.py score far-test.csv.gz --spent far-codas.csv --until hat=20191019 chb=20191031 jax=20200112
+python3 far_after.py compare
+python3 far_tilts.py far-test.csv.gz --spent far-spent.csv --until hat=20191019 chb=20191031 jax=20200112
+```
+
+Expect +0.61 (0.46 to 0.74) for 2019-2020 and **+0.06 (-0.12 to 0.32), p .31** for the test. The third command leaves out the days of #1524 too and gives 0.00 (-0.24 to 0.28). The fourth prints the checks made after the score ([output](adeon/far-after.txt)). The fifth scores the six wrong verticals under both planned conditions: the fifth of them passes, +0.25 (0.06 to 0.54) against +0.24 ([output](adeon/far-tilts.txt)).
+
+Tables: every direction in [2019-2020](adeon/far-development.csv.gz) and in the [test](adeon/far-test.csv.gz), [pairs at BLE](adeon/far-control.csv), [rhythm, pitch and level of every whale](adeon/far-whales.csv), [days used before](adeon/far-codas.csv), [files read](adeon/far-files.csv), [SHA-256 of the 130 recordings with a pair in the table](adeon/far-sha256.csv), 71 of the test days and 59 of the days left out.
+
+**From the audio**, for each of the four recorders. This streams about 560 GB in five hours on four cores, 300 GB of it WAV copies of the FLAC files at HAT and CHB:
+
+```sh
+D="$HOME/whales2human-inputs/adeon"
+python3 scan.py index vac/amar510.1-2-3-4.16 "$D/vac510b"      # then hat/adeon_hat_amar501, jax/adeon_jax_amar511, chb/adeon_chb_amar507
+python3 scan.py screen "$D/vac510b"
+python3 far.py pick "$D/vac510b"
+python3 scan.py detect "$D/vac510b"
+python3 far.py track "$D/vac510b"
+python3 far.py write far-test.csv.gz "$D/vac510b" "$D/hat501" "$D/jax511" "$D/chb507"
+```
+
+No step needs a manual decision.
+
 ## Warning expiry
 
 [T02, #405](../theories/current/warning-expiry.md) · [Plan](warning-expiry-plan.md).
