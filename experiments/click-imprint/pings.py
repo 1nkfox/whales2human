@@ -1,16 +1,17 @@
 """An external clock estimate with its failed controls. See pings-plan.md."""
 
 import gzip
-from pathlib import Path
 import struct
 import sys
+from pathlib import Path
+
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from intervals import intervals, maker, coverage, rivals  # noqa: E402
+from intervals import coverage, intervals, maker, rivals
 
 
-def transmissions(path, son):
+def schedule(path):
     # Read the primitive RLdata columns from the same hash-checked file.
     with gzip.open(path) as stream:
         data = stream.read(6600000)
@@ -37,9 +38,9 @@ def transmissions(path, son):
     utc = numbers(2666809 + stride + 8)
     wav, end = strings(2957781 + 3 * stride)
     signal, _ = strings(end)
-    distance = numbers(4636757 + 7 * stride + 8) * 1000
+    distance = numbers(4636757 + 7 * stride + 8)
     sides = []
-    for tag, starts, offset in zip(maker.TEST[:2], son, [0, 4230]):
+    for tag in maker.TEST[:2]:
         ids = sorted(
             [i for i, w in enumerate(wav) if w.startswith(tag.encode())],
             key=utc.__getitem__,
@@ -50,8 +51,16 @@ def transmissions(path, son):
         if not sides:
             common = keys
         assert keys == common
-        t = utc[ids] - 1567067566.040627
-        r = distance[ids]
+        sides.append(distance[ids] * 1000)
+    t = np.array([u for u, _ in common]) - 1567067566.040627
+    return [s.decode("ascii") for u, s in common], t, sides
+
+
+def pair(t, distances, son):
+    sides = []
+    for tag, starts, offset, r in zip(
+        maker.TEST[:2], son, [0, 4230], distances, strict=True
+    ):
         near = abs(starts[None, :] + offset - (t + r / 1500)[:, None]) <= 7
         i, j = np.where(near & (near.sum(0) == 1) & (near.sum(1)[:, None] == 1))
         times = np.full(363, np.nan)
@@ -91,8 +100,12 @@ def minimum_error(x, lo, hi):
 
 def main(clicks, archive):
     full, _, son = intervals(archive)
-    obs = transmissions(archive, son)
-    table = maker.read(clicks)
+    _, t, distances = schedule(archive)
+    obs = pair(t, distances, son)
+    score_clocks(maker.read(clicks), full, obs)
+
+
+def score_clocks(table, full, obs):
     a, b = [table[k][0] for k in maker.TEST[:2]]
     chains = maker.bouts(a, b + 4230)
     groups = [np.column_stack((t, t + d - 4230)) for t, d in (g.T for g in chains)]
@@ -201,9 +214,9 @@ def main(clicks, archive):
     for mask in (interior, ~interior):
         bound = np.where(known & mask, abs(corr) / (abs(1 - w) + abs(w)), np.inf)
         print("margin stretch", round(float(bound.min()), 6), bound.argmin() + 1)
-    for args in [dict(shift=s) for s in (-30, -1, 1, 30)] + [
-        dict(late=True),
-        dict(ignore=True),
+    for args in [{"shift": s} for s in (-30, -1, 1, 30)] + [
+        {"late": True},
+        {"ignore": True},
     ]:
         x, y, z = [center(rank(v, **args)) for v in obs]
         ed, au, d, _ = score(x, z, y)

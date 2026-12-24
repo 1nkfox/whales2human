@@ -6,6 +6,8 @@ The [Norwegian counterexample](paths.md) uses the click file and a separate appe
 
 ## Inputs and commands
 
+To check the Norwegian first-mark sides and ship-signal medians with just clall.txt and [two small tables](review.md), stop after the clall.txt download below. The [compact replay](review.py) writes the click times and interval brackets side by side outside the checkout.
+
 Run from the repository root. The programs read original observations and the checked-in [estimates of attachment](../../SOURCES.md#s1821w-wear-estimates). No retraining decisions or hand annotation. Set D to a directory outside the checkout. For a fresh copy use the download instructions below. For an existing copy skip to the analysis commands.
 
 ```sh

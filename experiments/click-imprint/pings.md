@@ -31,6 +31,8 @@ This gives a way to obtain the same order without fitting whale labels. It **fai
 
 ## Replay
 
+Without access to OSF use [the two extracts and clall.txt](review.md) to rebuild all first-mark sides and ship-signal medians.
+
 Use exactly the two [interval inputs](intervals.md#replay) and compare with [pings.txt](pings.txt). No manual inputs. Separate implementations rebuilt the pairing, checked the 18 settings and minimized the timing error by linear programming. A further calculation checked rotations and deletions with rational arithmetic on the decoded numbers.
 
 ```sh

@@ -1,20 +1,20 @@
 """Replay the RC comparison in intervals-plan.md using only primitive XDR vectors."""
 
 import gzip
-from hashlib import file_digest
-from pathlib import Path
 import struct
 import sys
+from hashlib import file_digest
+from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import maker  # noqa: E402
+from paths import maker
 
 OSF = "22da2fa0fb7addd25370766265a278a475922f5265cd5bf8181d16ace4602bd9"
 
 
-def intervals(path):
+def audit_columns(path):
     with open(path, "rb") as stream:
         if file_digest(stream, "sha256").hexdigest() != OSF:
             raise ValueError("Need OSF g698z experiment_clean.RData v1")
@@ -47,8 +47,13 @@ def intervals(path):
     ids = vector(527381907, ">i4")
     t, utc, dur = [vector(start, ">f8") for start in (527596981, 528025525, 528454145)]
     labels = np.array(list(strings(528882689 - base + 8, n)))
-    rc = labels == b"RC"
     raw = np.array(list(strings(531172005 - base + 8, n)))
+    return ids, t, utc, dur, labels, raw
+
+
+def intervals(path):
+    ids, t, utc, dur, labels, raw = audit_columns(path)
+    rc = labels == b"RC"
     full, narrow = [], []
     for num, origin in enumerate([1567067566.040627, 1567071796.0406263], 29):
         tag = ids == num

@@ -33,6 +33,8 @@ A [separate clock check](pings.md) uses the ship transmissions in this same work
 
 ## Replay
 
+Without access to OSF use [the two extracts and clall.txt](review.md) to rebuild all first-mark sides and ship-signal medians.
+
 Use [the input setup](README.md#inputs-and-commands) through the clall.txt download. Save the following file outside the checkout. Only selected primitive vectors are read from the pinned compressed XDR stream. No R objects are loaded and no archive code runs. The program checks both input hashes and the [matching code](../click-maker/click_maker.py).
 
 ```sh
