@@ -48207,6 +48207,18 @@ The scorer checks both SHA-256 values. Python 3 with numpy and scipy. No manual 
 
 It takes a few seconds. Expect 126/152, 33/34 and balanced accuracy 0.900.
 
+## Floating audit
+
+[Result](floating-audit/README.md) · [Plan](floating-audit/plan.md) · [Every command](floating-audit/commands.csv). Runs any program here with sixteen S06 records cut where the tag came off the whale. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas 3.1.2. No manual step for one program:
+
+```sh
+python3 experiments/floating-audit/floating.py raw experiments/dive_depth_check.py "$D"   # gain -74.220200
+python3 experiments/floating-audit/floating.py run experiments/dive_depth_check.py "$D"   # gain -338.441278
+python3 experiments/floating-audit/one_dive.py "$D"   # which dive turns it, expected output in one-dive.txt
+```
+
+The whole audit needs the runner of [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032), see [Repeat it](floating-audit/README.md#repeat-it).
+
 ## Buzz spacing and motion
 
 [T-1582 result](../theories/failed/buzz-spacing-motion.md) · [plan](buzz-spacing-motion-plan.md).
