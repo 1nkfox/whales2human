@@ -1,6 +1,6 @@
-# T-NEW · After another whale's coda a clicking whale off Hawaii does not sound louder or fainter
+# T-2561 · After another whale's coda a clicking whale off Hawaii does not sound louder or fainter
 
-@kateryna-che with Claude Code · PRLINK · 24 December 2026 · [Plan, pushed before the score](../../experiments/coda-loudness/plan.md) ([`954545ea1`](https://github.com/kateryna-che/whales2human/commit/954545ea1ab1ee43949cdaa67fec9cd5412bff34)) · [Output](../../experiments/coda-loudness/output.txt) · [Replay](../../experiments/coda-loudness/README.md) · Parents: [T-1415](../current/hawaii-coda-effect.md), [T-1672](hawaii-pause.md)
+@kateryna-che with Claude Code · [#2561](https://github.com/DenisSergeevitch/whales2human/pull/2561) · 24 December 2026 · [Plan, pushed before the score](../../experiments/coda-loudness/plan.md) ([`954545ea1`](https://github.com/kateryna-che/whales2human/commit/954545ea1ab1ee43949cdaa67fec9cd5412bff34)) · [Output](../../experiments/coda-loudness/output.txt) · [Replay](../../experiments/coda-loudness/README.md) · Parents: [T-1415](../current/hawaii-coda-effect.md), [T-1672](hawaii-pause.md)
 
 **No common reaction was seen.** In the 15 seconds after another whale's coda, a whale that was clicking steadily sounded **0.26 dB louder than its own loudness before foretold (−0.40 to +0.91), p .37**. The size of the change, louder or fainter, was usual too: +0.15 dB (−0.25 to +0.55), p .37. **Three listeners in ten turning away by 10 dB would have been found in about 95% of trials. One in five would be missed in about four of ten.**
 

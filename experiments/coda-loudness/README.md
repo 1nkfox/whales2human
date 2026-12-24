@@ -1,4 +1,4 @@
-# T-NEW · Loudness of a clicking whale after another whale's coda
+# T-2561 · Loudness of a clicking whale after another whale's coda
 
 [Result](../../theories/failed/coda-loudness.md) · [Plan](plan.md) · [Power](power.txt) · [Output](output.txt) · [Cases](cases.csv) · [Recount](recount.txt) · [Checks](checks.txt) · [Foreign clicks](foreign.txt)
 
