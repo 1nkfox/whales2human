@@ -104,6 +104,60 @@ python3 -I experiments/regular-neighbour/score.py
 python3 -I experiments/regular-neighbour/score.py --cases | python3 -I experiments/regular-neighbour/check.py
 ```
 
+
+## ADEON 375–512 kHz dominant IPI, track counts, and site differences
+
+[T-2222 ADEON wideband IPI report](../theories/current/adeon-wideband-ipi.md) ·
+[plan frozen before blind extraction](adeon-wideband-ipi-plan.md). Replays all
+frozen primary tables, sensitivity checks (`S1–S7`), the independent companion
+parity check, and core post-hoc sensitivity tables offline in pure Python 3.12 stdlib
+using committed [adeon-wideband-ipi-days.csv](adeon-wideband-ipi-days.csv),
+[adeon-wideband-ipi.sha256](adeon-wideband-ipi.sha256), and existing
+`experiments/adeon/*.csv` tables (no external packages or network needed).
+
+```sh
+python3 -I experiments/adeon_wideband_ipi_score.py --out-json /tmp/adeon_ipi_primary.json
+python3 -I experiments/adeon_wideband_ipi_check.py --selftest
+python3 -I experiments/adeon_wideband_ipi_check.py --primary-json /tmp/adeon_ipi_primary.json
+python3 -I experiments/adeon_wideband_ipi_posthoc.py --out-json /tmp/adeon_ipi_posthoc.json
+```
+
+Expect `138/229` qualifying blind station-days (`91` abstained, `20` `DEV`
+excluded [`16/20` qualifying], `130/219` untouched, `103` post-abstention /
+`100` pre-abstention `>= 3`-day encounters): frozen `H1` `LARGE` vs `SMALL`
+mean recording track IDs `2.4186` vs `3.9125` (`p = 0.0156`), `IPI(nw>=3)` vs
+`IPI(nw<=2)` medians `3.1328` vs `4.0391 ms` (`p = 0.0415`), partial Spearman
+`r = -0.2408` (`p = 0.0047`; plan-text covs `-0.2994`, `p = 0.0007`; same-minute
+`max_sim_1min` raw `r = -0.3061`, `p = 0.0002`, frozen partial `-0.2562`, plan
+partial `-0.2987`, MW `p = 0.0028`; `S2` `103` encounters `r = -0.2172`,
+`p = 0.0365`; `100` pre-abstention encounters sum-`n_sel` `r = -0.2045`,
+`p = 0.0542`, plan covs `-0.2579`, `p = 0.0128`; `WIL` alone non-significant
+reversal `r = +0.1705`, `p = 0.3564`); `H2a` mixed / not confirmed (`SMALL`
+day-table weight `86.63%`, day binomial `p = 0.211`, primary-recording-only
+`shared-course` `r = -0.3119`, `p = 0.0582` and `shared-depth` `r = -0.4031`,
+`p = 0.0121`; normalized `click-pace` `r = +0.103`, `p = 0.656`); `H2b`
+`n_whales >= 2` median `|ΔIPI| = 0.0937 ms` vs `0.3984 ms` within-stratum
+shuffle (`0.4790 ms` strict derangement, `p = 0.0001`, `r = 0.9234`;
+`max_sim_1min >= 2` `n = 40`, `p = 0.0016`); `H3a` 3-site Kruskal-Wallis excl.
+`CHB` `H = 17.784` (`p = 0.0002`, 4-site `H = 26.3198`; `BLE 3.0781` vs
+`SAV 3.9922` `p = 0.0041` and `WIL 4.3125 ms` `p = 0.0002`; `SAV` vs `WIL`
+`p = 0.3006`); `H3b` depth null (`partial r = -0.0506`, `p = 0.5722`; plan-cov
+`-0.0491`, `p = 0.5768`); `H4` underpowered (`n = 3`); `S7` quiet-window
+baseline `21/458` at `Z >= 4.5` (`5/458` at `Z >= 5.5`), hidden secondary peaks
+`0/47` at `n_whales >= 3` and `2/64` at `n_whales >= 2`. The companion verifier
+prints `SELFTEST PASS: 14/14` and `"passed": true` with
+`max_diffs.det_float = 0.0` across `456` deterministic floats and `241` exact
+fields.
+
+To re-extract [adeon-wideband-ipi-days.csv](adeon-wideband-ipi-days.csv) and
+[adeon-wideband-ipi.sha256](adeon-wideband-ipi.sha256) from the public NOAA
+NCEI GCS mirror (`498` `375/512 kHz` FLAC prefixes, `<= 20 MiB` each; requires
+`numpy`, `scipy`, `ffmpeg`, and network access):
+
+```sh
+python3 -I experiments/adeon_wideband_ipi_extract.py --workers 6
+```
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
@@ -1546,6 +1600,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2201 · Disjoint alert review on the March tag recording](id-runtransfer.md)
 
+[T-2217 · Training-day agreement matched a simpler margin screen](id-refitconsensus.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-2197 · Median pulse curves under one misplaced click](id-robustcurve.md)
@@ -1566,7 +1622,11 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2172 · Seven-click grouping on 2005 mono recordings](id-riskmono.md)
 
+[T-2219 · Early spectral matching did not resolve ambiguous inter-array timing](id-lagrescue.md)
+
 [T-1201 · Two known names across days](id-verification.md)
+
+[T-2218 · Second choices recovered 44 misses but lost their advantage without February 1](id-shortlist.md)
 
 [T-2211 · Separate models gave 87 false names on 190 absent trials](id-targetblind.md)
 
@@ -1575,6 +1635,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2173 · Assigning two catalogue names after seven-click grouping](id-sevennames.md)
 
 [T-1392 · Rival days and false names](id-veto.md)
+
+[T-2221 · Restricting two-name reranking to shared dates fell behind all earlier dates](id-runoff.md)
 
 [T-2175 · Replacing seven supplied times with waveform peaks](id-sevensearch.md)
 
@@ -1686,9 +1748,13 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1042 · Partner switches and spectrum](voice-context.md)
 
+[T-2216 · Spectra ranked timing partners above nearby peaks](id-crosspulse.md)
+
 [T-1612 · Recovering an earlier timing link from later clicks](id-relink.md)
 
 [T-1195 · Personal rhythms across years](individual-repeat.md)
+
+[T-2223 · Spectral pairing peaked in the central eight milliseconds](id-pulsebackground.md)
 
 [T-1570 · Two recent tracks across ADEON sites](id-adeonline.md)
 
@@ -46986,6 +47052,17 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 ```
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
+
+## T-1427 · OpenWhale Weber truncation audit
+
+[Page](../theories/current/weber-openwhale-audit.md) · [426 calls](weber-openwhale/openwhale_5_10_even_candidates.csv) · [Groups](weber-openwhale/groups.csv) · [Builder](weber-openwhale/build.py) · [Scorer](weber-openwhale/score.py)
+
+```sh
+python3 -I experiments/weber-openwhale/score.py      # standard library, committed tables
+python3 -I experiments/weber-openwhale/build.py openwhale_sperm_social_units_v1.parquet      # numpy, pandas, pyarrow
+```
+
+Expect [this output](weber-openwhale/output.txt): slope +0.992 for 426 calls, +0.603 for 68 S07 calls, +0.549 for 59 without repeats. `build.py` checks the hash of the public table (link in the file), rebuilds all 426 rows and writes `groups.csv`.
 
 [T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
 
