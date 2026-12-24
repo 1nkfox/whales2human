@@ -20,3 +20,7 @@ Of these only the numbers of lunges and the distances were counted.
 **Limits known now.** One pair. Positions are from satellites and some are off by 100 m or more. Neighbours can be 400 m apart where the pair is 100 m apart. No sound was recorded in the pair.
 
 **Power** (`results/planted.txt`): between the first neighbours 10% of lunges in step are found in 78% of made-up sets, 15% in 95%. With none the test at p < .02 fires in 4 of 40 sets, more often than it should, so a p just under .01 would be weak.
+
+---
+
+**Note of 2026-12-24, after the score.** The step of the pair is not our find. Ryan and colleagues (2026) published it for the same two whales. We learned this after the vote. The question about neighbours stands as planned.

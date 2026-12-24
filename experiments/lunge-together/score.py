@@ -1,6 +1,6 @@
 """Two blue whales, one lunge: companions against neighbours. See plan.md.
 
-Usage: python3 -I experiments/lunge-together/score.py DIR --planted | --pair | --neighbours      (NumPy, SciPy, pandas)
+Usage: python3 -I experiments/lunge-together/score.py DIR --planted | --pair | --neighbours | --windows      (NumPy, SciPy, pandas)
 DIR holds "<tag> lunges.mat" and "<tag>-GPS.csv" of the archive.
 """
 import pathlib
@@ -77,6 +77,9 @@ if __name__ == "__main__":
                     z[m] = y[np.clip(np.searchsorted(y, z[m]), 0, len(y) - 1)] + 3 + rng.normal(0, 2, m.sum())
                     hit += test(np.sort(z), y, 150)[3] < .02
                 print(f"{a} and {b}, {len(x)} lunges: {100 * share:.0f}% made in step are found in {100 * hit / 40:.0f}% of sets", flush=True)
+    if "--windows" in sys.argv:  # starts of windows of 2 h in which the first neighbours are within .5 km for more than half of the time
+        lo, mask = near(load(NEIGHBOURS[0][0]), load(NEIGHBOURS[0][1]), .5)
+        print(*[lo - 7 * 3600 + 60 * i for i in range(0, len(mask) - 120, 120) if mask[i:i + 120].mean() > .5], sep="\n")
     for word, w in (("--pair", [PAIR]), ("--neighbours", NEIGHBOURS)):
         if word in sys.argv:
             for a, b, km in w:
