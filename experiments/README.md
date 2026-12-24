@@ -1383,6 +1383,7 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 [T-1607 · The last call of an exchange](last-word/README.md)
 
 [T-1832 · Type-change turn point](coda-boundary/README.md)
+[T03 · Anticipated ending](anticipated-ending/README.md)
 [T02 · Second-gap surprise](second-gap-surprise/README.md)
 
 [T-1605 · Wear in common calls](worn-words/README.md)
@@ -33660,6 +33661,21 @@ grep -E '^(tag|envelope)' "$D/cells"
 ```
 
 Tag gives deployment, raw, unique, compatible, upward step above 1 ms, nominal end count, positions switching in the model and in the control. Case would give position and two masks over its six times, earliest at bit zero. Expect no case rows. Envelope gives guaranteed, possible and counts straddling or touching 0.2, 1.5 and 2 s. Expect identical limits 449, 15, 332, 306, 341, and 0 vs 1 on the planted boundary. Spacing_us tabulates upward steps.
+## W02 held test on unreleased tags
+
+[Package and holder instructions](w02-steward/README.md) · [plan](w02-steward/plan.md) · @egbred · [#1576](https://github.com/DenisSergeevitch/whales2human/pull/1576)
+
+A data holder runs the frozen [later-date W02 rule](#w02-on-the-later-dates) on unreleased tags with `w02-steward/w02_steward.py`, which prints only counts per date and the verdict. The verdict is #876's frozen rule on all trips; the count with shared descents counted once is printed beside it. The self-test converts that check's public inputs into the holder's input schema and must reproduce its counts. Set `D` as for the later-date check (a folder with the files of `w02-later.sha256`) and `W` to an empty folder outside the checkout. We used Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3.
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/w02-later.sha256
+python3 -I experiments/w02-steward/power.py
+python3 -I experiments/w02-steward/self_test.py --dialogues "$D/S01/sperm-whale-dialogues.csv" \
+    --retag "$D/S01/retag.csv" --tags "$D/S06" --work "$W"
+python3 -I experiments/w02-steward/power_dates.py "$W"
+~~~
+
+`self_test.py` ends with `ALL PASS (154 checks)`. It reproduces the development count (45 trips, fast 19/20 away, slower 2/25, sound 42/45, movement 43/45, within-tag expectation 26.24, 44 of 45 manifest rows with 1550 for 1553), the later dates (14 trips, 9/9 and 2/5, p 0.02747, HELD; 30-minute sensitivity 14 trips, HELD) and the later dates with sw103a (18 trips, 9/9 and 4/9, sound 14/18, movement 16/18, p 0.01471, WEAKENED, plus #876's printed readouts and review 2's 16 trips with one per shared descent, p 0.0288). The trips are identical, one by one, to those of `w02_later.py`. Regression pins (new, on spent dates): with shared descents counted once, 43 development trips (17/18 against 2/25, HELD) and 12 step-1 trips (7/7 against 2/5, p 0.0455, HELD). The rest checks row-order and release-time invariance, wrong clock offsets, a depth gap over a surfacing, same-day tags without a common clock or with one only through a third tag, and refusals. After the maintainer's review (plan amendment 3) it also checks that the request counts scored trips only, the printed proposal conditions (HELD with undetermined trips set to away and to back), and the warning for isolated deep readings: sw134a's pressure spike in the later sets (188 minutes added, no trip affected) and a synthetic tag that comes off during a dive and spikes later. After the review posted in #1576 from sergey-nechaev's account (an autonomous Claude Code review; plan amendment 4) it also checks the salted `tags.csv` hash, the warnings for a shifted depth zero (+5, +8 and +10 m flag every tag and reproduce the review's counts on both sets; +1 and +2 m flag 0 and 11 of 12 development tags) and for a depth change faster than 10 m/s inside a trip window (5 s at 0 m planted in each of the 34 long dives), missing intervals in other-whale codas (appended as the last interval, the excluded rows stay 192 and 56; as the first interval they fall to 108 and 24), the proposal condition without trips with a depth jump, and tags recording across midnight. After the second review from that account (plan amendment 5) it also checks that a proposal needs HELD with every flagged trip (a depth jump or a missing sample in the window, or added time) counted against the rule: the review's planted faults on the later dates with sw103a give 9/9 against 0/9, HELD, on the frozen rule, with and without 1 s of missing samples beside them, and 9/9 against 4/9, WEAKENED, with the flagged trips counted against the rule; a fresh synthetic run that meets every other proposal condition is blocked by this one alone. `power.py` (design calculation 1) gives, at 20 trips, held 0.99 with the development effect, 0.93 pooled, 0.40–0.50 with the later-date effect and 0.005 with none. `power_dates.py` (design calculation 2, version 2, whole dates resampled, scored as a holder run) gives, once a run meets the request, held 0.99–1.00 on development-like dates, 0.92–0.93 on all 14 dates and 0.45–0.51 on later-like dates. The self-test takes about 380 s. No manual steps.
 
 ## Turn displacement
 
@@ -47442,6 +47458,22 @@ Expect 11,787 supported offsets, 5,937 adjusted positives (also when keeping
 the terminal timestamp), and 42 positive versus 51 negative near tag-on.
 The original clipped run gives 11,785 supported offsets. The post hoc
 subsecond check gives 36,187 intervals and 33.434 s with both signs positive.
+
+## Silence before leaving
+
+[Result](../theories/failed/silence-before-leaving.md) · [Plan](deaf-minute/plan.md) · **[Output without the sensor fault](deaf-minute/mended-output.txt)**, `mended.py` · as first scored: [output](deaf-minute/output.txt) · [Checks](deaf-minute/checks-output.txt) · [Recount](deaf-minute/recount-output.txt) · [After review](deaf-minute/after-review-output.txt), `after_review.py`, and [quiet edges](deaf-minute/quiet-edges-output.txt), `quiet_edges.py`, with the same two arguments.
+Needs the 22 files named in [inputs.sha256](deaf-minute/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, with nothing else there, and `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv`. The first two programs check the hashes. Python 3.13, numpy 2.5.5, scipy 1.18.1. About a minute for each program at most.
+
+```sh
+P="$D/env/bin/python"; E=experiments/deaf-minute
+"$P" $E/deaf_minute.py "$D/S06" "$D/retag.csv" --plan
+"$P" $E/deaf_minute.py "$D/S06" "$D/retag.csv"
+"$P" $E/checks.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
+"$P" $E/mended.py "$D/S06" "$D/retag.csv"
+```
+
+`mended.py` runs all five programs, unchanged, on records without the faults of the depth sensor. Expect 18 rests of 116, 0 against 4.43 and 2 against 6.97, and `silence starts long before leaving`: this is the result. The original score gives 19 rests of 120, 0 against 4.97 and 3 against 7.95, and the same verdict. `checks.py` was written after the score. No step is manual.
 
 ## Buzz dispersion and depth
 
