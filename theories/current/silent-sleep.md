@@ -43,6 +43,8 @@ One value for each of the four dates with 20 calls or more, the weaker tag of a 
 
 **Next decisive test.** New tags with sound, all of it listened to, rests found from movement alone and hidden from the person who marks calls. Frozen: on at least four of five dates with 20 calls or more in shallow time, calls in rests are fewer than a tenth of what moving round gives. To tell quiet for a sleeper from a sleeping unit, usual clicks of others must be marked too: a whale that hunts within earshot is awake.
 
+*Settled on 2026-12-24, before any new tag, at the request of @AndreyBobrov, who puts this test into one program for holders of tags.* A date counts only if moving round gives **10 calls or more** in its rests. In made-up data without any link the first rule passed in 16 of 100 sets, with this floor in none. The four dates here have 59 or more. Four of five means **80% of the dates that count**, rounded up, and with fewer than four such dates there is no verdict. For the test of [T-1947](https://github.com/DenisSergeevitch/whales2human/pull/1947) the clause on whales going up at 60 to 250 m needs **20 calls or more** made there. With fewer it gives no verdict, and the vote on the dates stands by itself.
+
 ## Limits
 
 - Five whales, three of the eight tags on one of them (FORK).
