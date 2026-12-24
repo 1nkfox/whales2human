@@ -30,6 +30,14 @@ We wrote the [order test](../experiments/click-imprint/order-plan.md) **after** 
 - **After scoring**, we kept only the direction of the measured magnetic field. It gave 61.60% against 50.44% shifted. Field strength alone gave 50.67% against 50.44%. A rotation in a constant field would preserve strength. A movement of the tag relative to the animal could also rotate the sensor. Neither this check nor [the axis repair](compass-repair.md) can tell what moved.
 - **A much harder choice, also after scoring.** Reverse just two neighbouring gaps at a time, keeping every second click fixed. The typical displacement of the intervening marks was only 7–14 ms across tags. Acceleration gave **52.54% against 50.05%** shifted, 6/9 dates ahead, 47/512 sign flips as good. A gradual change of pace tied to swimming or aiming could help in the full reversal. We have little evidence here for resolving such small local changes at 10–12.5 samples per second.
 
+## Does the trace tell us when a train occurred?
+
+We gave the sensor the gap sequence and [341 possible placements](../experiments/click-imprint/README.md#finding-the-time-of-a-train), moving the entire train in steps of 0.1 s over ±17 s. We reused all 2,445 late blocks above. The two-choice score does not imply that we can locate most trains.
+
+* **One train at a time**, the accelerometer selected the archive time for only **49 of 2,445** trains, against 8 for reversed gaps. This fell far short of our 25% target.
+* **One displacement for a whole tag**, averaging each placement’s score over the late blocks before choosing, recovered the archive alignment on **9 of 12 tags**, against zero with reversed gaps. All tags succeeded on six of the nine dates. Early training already had the correct alignment.
+* **Without giving the early alignment**, we refitted at every possible displacement. Only **2 of 12** tags recovered the exact time, both on 24 April 2014. We can sometimes check whether a known alignment persists. We cannot reliably synchronize unknown clocks this way.
+
 ## Could the next movement of the other whale be predicted?
 
 The [first plan](../experiments/click-imprint/plan.md) used the five paired dates of [#2470](../theories/failed/click-motion.md). At each tenth of a second during a regular train on A, predict the direction in which B's next acceleration sample departs from a straight continuation of its last two. The baseline knows B's preceding movement, B's own recent click times and counts from **both** lists. The extra information is where A's marks fall in the last second, in tenths. A mark at the decision instant is already too late to use.

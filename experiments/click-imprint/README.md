@@ -6,7 +6,7 @@ The [mixed-stream replay](mixed.md) uses these same inputs to test which recorde
 
 ## Inputs and commands
 
-Run from the repository root. The two programs read original observations and the checked-in [estimates of attachment](../../SOURCES.md#s1821w-wear-estimates). No retraining decisions or hand annotation. Set D to a directory outside the checkout. For a fresh copy use the download instructions below. For an existing copy skip to the two runs.
+Run from the repository root. The programs read original observations and the checked-in [estimates of attachment](../../SOURCES.md#s1821w-wear-estimates). No retraining decisions or hand annotation. Set D to a directory outside the checkout. For a fresh copy use the download instructions below. For an existing copy skip to the analysis commands.
 
 ```sh
 D="$(mktemp -d)"
@@ -32,6 +32,8 @@ uv run --no-project --python 3.12 --with numpy==2.2.6 --with scipy==1.15.3 \
   python -I experiments/click-imprint/score.py "$D/S429C/clall.txt" "$D/S06"
 uv run --no-project --python 3.12 --with numpy==2.2.6 --with scipy==1.15.3 \
   python -I experiments/click-imprint/order.py "$D/S429C/clall.txt" "$D/S06"
+uv run --no-project --python 3.12 --with numpy==2.2.6 --with scipy==1.15.3 \
+  python -I experiments/click-imprint/locate.py "$D/S429C/clall.txt" "$D/S06"
 ```
 
 ## What to expect
@@ -47,6 +49,30 @@ uv run --no-project --python 3.12 --with numpy==2.2.6 --with scipy==1.15.3 \
 
 - 268,425 marks, 53,145 run leftovers, 4,485 blocks, 18 outside padded wear, 17 at the time split, 2,005 calibration and 2,445 test blocks on 12 tags. No tag abstained. Expect 1,610 correct, 835 incorrect, zero ties on acceleration, 1,193 and 1,232 correct after shifting. The equally weighted rates are 0.65258311, 0.49369676, 0.50335085. The full magnetic sensor gave 1,431 hits. For example on 085a the first test block lost and the whole tag gave 141/274 against 131 and 153 shifted.
 - Exchanging neighbouring gaps gave 1,334 acceleration hits against 1,219 and 1,253 shifted. The magnetic sensor gave 1,233 against 1,208 and 1,227. The equal-date advantage was 2.49 and 4.07 points respectively, with 47 and 69 of 512 date sign flips as large.
+
+## Finding the time of a train
+
+[First search plan](https://github.com/gulldan/whales2human/commit/367d6a471d93f084da7dc110085c8354d060f6a2) · [calibration challenge](https://github.com/gulldan/whales2human/commit/47e67fd71cbce30dfa977276bed5537e4c4eb6ef) · [method](locate-plan.md) · [full output](locate.txt). Same 2,005 early and 2,445 late blocks and input pins as the order test. No additional losses. Each pair of columns below gives original then reversed gaps. A hit means the archive alignment alone scored highest out of 341 shifts by tenths of a second over ±17 s. Counts pool observations. Percentages weight tags within date, then dates equally.
+
+| Test | Acceleration | Magnetic field |
+| --- | ---: | ---: |
+| Single train, exact | 49 vs 8 | 57 vs 7 |
+| Exact, equal dates | 1.81% vs 0.34% | 4.08% vs 0.32% |
+| Within 100 ms | 76 vs 21 | 72 vs 18 |
+| One shift for all late trains per tag | 9 vs 0 of 12 | 5 vs 0 of 12 |
+| All tags on a date aligned exactly | 6 vs 0 of 9 | 4 vs 0 of 9 |
+| Refit at each shift, exact | 2 vs 0 of 12 | 0 vs 0 of 12 |
+| Refit at each shift, within 100 ms | 4 vs 0 of 12 | 4 vs 0 of 12 |
+
+**One train.** No top ties. The acceleration difference was positive on 7/9 dates, 1.25–1.80 points on omissions, 8/512 sign flips at least as large under exchangeability. Combining May 12 and 13 gave 1.87% vs 0.38%. This passed the narrow advantage test but missed both 25% and a five-point lead. On 085a reversed gaps actually won more often, 5 vs 2. The magnetic difference was positive on only 4/9 dates (32/512). Two May dates supplied 47/57 original magnetic hits. The 12.5 Hz tag 134a alone gave 30/111 vs one on acceleration. No evidence that acceleration was the better single-train sensor.
+
+**One shift per tag.** With known early times the acceleration test met both alignment requirements and led the magnetic sensor by four tags. On 106a none of 147 individual trains won, yet the average score peaked at zero. The failures were 106b, 085a and 115b with ranks 168, 33 and 6. Omitting one date leaves 7–9 exact successes across 10–11 tags. On removing 10 April, which includes the possible shift on 100b, the count is 7/10. All tags aligned on 6/9 dates, falling to 5/8 when the two adjacent May dates count as one.
+
+**Remove the aligned calibration.** In the follow-up, only 114a/b on the same date recovered the exact shift on acceleration. Removing that date leaves zero, and even accepting ±100 ms recovers only four tags. This test does not estimate a correction for clock drift.
+
+**Why refitting can hide a clock error.** Consider a noiseless 10 Hz record with 40 trains of 48 unit impulses exactly on samples, 1.5 s apart within each train. Start the first at 50 s and the others every 120 s, alternating the first and second sensor axes between trains. All other samples are zero. Use 20 early and 20 late trains. The nonzero second differences around each impulse are (1, −2, 1). A one-sample shift either way keeps all three in the five-sample window. Both 17 s controls still see zeros. The shift just permutes coordinates in both halves. Means and fitted weights undergo the same permutation, leaving the score unchanged in exact arithmetic. We checked all three placements numerically (12.247448714 to nine decimals). This example explains one ambiguity of the method. It does not identify the cause of any particular miss.
+
+In the output, `pooled k` maximizes the mean late score with early alignment given. `refit k` fits a different early template at each displacement. The first miss gives the block number and the maximizing k. Ranks include ties against the archive time. A second implementation using a separate early fit and interpolation checked the counts from the pinned inputs.
 
 ## Shared trains
 
