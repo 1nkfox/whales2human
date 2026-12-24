@@ -3558,6 +3558,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#78](https://github.com/DenisSergeevitch/whales2human/pull/78). No launch finding changed. The [retagged W01 reproduction](discoveries/closing-retagged.md) scored 49/51 matched forecasts versus 31.17 expected on the same seven development encounters; this cross-annotation reproduction is not independent replication.*
 
+*Reviewed 2026-12-20 in [#235](https://github.com/DenisSergeevitch/whales2human/pull/235). No discovery changed. The [sixth-click forecast](theories/failed/sixth.md) still lost after the 2026-12-23 dual-credit correction.*
+
 *Reviewed 2026-12-20 in [#275](https://github.com/DenisSergeevitch/whales2human/pull/275). No discovery changed. The [brief reply test](theories/current/backchannel.md) could not separate short calls from slow openings at 600 ms.*
 *Reviewed 2026-12-23 in [#1835](https://github.com/DenisSergeevitch/whales2human/pull/1835). No discovery changed. [T02 · Second-gap surprise](theories/failed/second-gap-surprise.md) finds that the surprise of another voice's second gap does not help forecast the tag wearer's next start (−1.16%, −0.10%) or a switch of its rhythm (−0.24%). A failed prediction on reused dates leaves the progress bar unchanged.*
 

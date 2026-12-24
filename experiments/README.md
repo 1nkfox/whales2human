@@ -47,6 +47,8 @@ python3 -I experiments/pacific_campaign_measurement_check.py "$D/S02/pacific_cod
 Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks and 574 cell-blocks. Duration sums match exactly. At 1, 0.1 and 0.01 ms, the planned median cell ratios are `5.40`, `4.20` and `2.30` over `103`, `125` and `126` nonzero denominators. The original ratios of aggregate medians were `28.53`, `6.32` and `3.95`. The independent rational recount reproduces the block counts and shares, both ratio summaries and all location omissions. The 0.01 ms grid has 103 larger, 43 tied and 31 smaller cells. The checker also prints the three corrected exact ties. See the [result](../theories/current/pacific-campaign-measurement.md) for omission ranges and the arithmetic correction.
 
 
+See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continuation forecasts.
+
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
 See the [opening memory replay](../theories/failed/address-memory.md#coverage-and-replay) for S01 two-candidate forecasts.

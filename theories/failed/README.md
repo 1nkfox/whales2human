@@ -362,6 +362,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Shifting toward a third role predicts its return](third-role-shift.md) | C started next on 49/203 issues. History beat the fixed update; an effect remains possible. | Compare within turn order in new localized trios. |
 | [T02 · Duration and shape](duration-shape.md) | The 5R1 duration gain failed one date deletion. Centered closing windows lost on three types. | Match both reference and test dates for peers. |
 | [T02 · Caller variability](caller-variability.md) | Individual spread raised matched accuracy from 61.51% to 64.18%, below the five-point target. | Test independently localized age-matched peers on new dates. |
+| [T02 · Fast openings predict continuation](sixth.md) | Refit Brier loss rose from .07886 to .08516. | Keep endings in the risk set. |
 | [T02 · Use the latest non-focal opening](latest-gap.md) | The update lost on both May dates, including after the [audio audit](may-opening.md). | Repeating the last role-1 gap was more accurate on every date. |
 | [T-375 · Buzzes at depths ahead predict slower travel](path-buzz.md) | The next minute’s error rose from 30.31 to 30.35 m across four pairs. | Test depth placement at fixed activity and compare with the recipient’s own history. |
 | [T-584 · Reusing a held-out answer](reused-gap.md) | Keeping examples containing the answer gained 0.123 ms against matched controls. Replacing the field slightly improved the forecast. | Hold out dates. Compare against repeating the previous gap. |
