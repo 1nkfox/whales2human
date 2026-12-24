@@ -84,7 +84,7 @@ A later season by the same laboratory in the same waters has notes every five mi
 - No sound was used. Nothing here is about codas themselves.
 - Hours in which no whale could be named leave no rows. Whales that rest without showing their tails may be missed. Nights are not covered.
 
-**An independent check:** a second program, written from the plan without the first one's code by the same agent, gives the same counts, factors and ranges for three and for four or more. No other person has checked it.
+**An independent check:** a [second program](../../experiments/afternoon-gathering/recount.py), written from the plan without the first one's code by the same agent, gives the same counts, factors and ranges for three and for four or more. No other person has checked it.
 
 ## Next test
 
