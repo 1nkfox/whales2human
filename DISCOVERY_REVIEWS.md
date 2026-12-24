@@ -1877,8 +1877,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622). No discovery changed. [T-1622](theories/failed/id-peakquality.md) Both directions missed 90% mark precision. Matched counts tied on recovered series.*
 
-*Reviewed 2026-12-24 in [#2529](https://github.com/DenisSergeevitch/whales2human/pull/2529). No discovery changed. [T-2529](theories/failed/id-newcaller.md) Post-score correction excludes both sides of 2 ms matches, including disputed names. Only 36 of 952 missing-template calls have enrolled peers in the same competitive cell on seven dates.*
-
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
@@ -2236,6 +2234,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#720](https://github.com/DenisSergeevitch/whales2human/pull/720). No discovery changed. [Code the next tempo change](theories/failed/change-code.md) failed its own T02 test. The archive split tests transfer, without identifying memory mechanisms or responses to another animal.*
 *Reviewed 2026-12-21 in [#726](https://github.com/DenisSergeevitch/whales2human/pull/726). No discovery changed. [T-726](theories/current/third-path.md) had no opportunity to exclude both endpoint sources at 1 ms. The references permit zero travel time in every case. No stage check changes.*
 *Reviewed 2026-12-21 in [#782](https://github.com/DenisSergeevitch/whales2human/pull/782). No discovery changed. The [repeat registration by range](theories/current/typeexpiry.md) test uses type counts across survey years. It has no call sequence, identified listener or response. The Mediterranean sensitivity test failed on its primary grid.*
+*Reviewed 2026-12-24 in [#2529](https://github.com/DenisSergeevitch/whales2human/pull/2529). No discovery changed. [T-2529](theories/failed/id-newcaller.md) Post-score correction excludes both sides of 2 ms matches, including disputed names. Only 36 of 952 missing-template calls have enrolled peers in the same competitive cell on seven dates.*
+
 *Reviewed 2026-12-21 in [#844](https://github.com/DenisSergeevitch/whales2human/pull/844). No discovery changed. [T-844](theories/current/coverage-risk.md) checks sampling risk under #828 on reused catalogue labels, without a listener outcome.*
 *Reviewed 2026-12-21 in [#869](https://github.com/DenisSergeevitch/whales2human/pull/869). No discovery changed. [T-869](theories/failed/edge-tolerance.md) tests hypothetical annotation shifts on the same recordings, not a new forecast.*
 *Reviewed 2026-12-21 in [#870](https://github.com/DenisSergeevitch/whales2human/pull/870). No discovery changed. [T-870](theories/current/edge-budget.md) changes reference sampling for #859 on the same observations. No listener or progress result.*

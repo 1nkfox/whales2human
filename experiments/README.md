@@ -1451,6 +1451,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1510 · Sensitivity to passband changes](id-response.md)
 
+[T-2529 · Shape distance fails to beat duration for detecting absent templates](id-newcaller.md)
+
 [T-1395 · Spectral shape and catalogue ID](id-waveform.md)
 
 [T-1648 · A second receiver at equal workload](id-delayfusion.md)
@@ -1460,8 +1462,6 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
-
-[T-2529 · Shape distance fails to beat duration for detecting absent templates](id-newcaller.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 
