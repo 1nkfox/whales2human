@@ -5,9 +5,10 @@
 """
 import csv, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import score as one, surface_score as two
+import score as one
 
 SOUND, STEEP = 1500.0, 1.0            # m/s; ms of echo delay per s, about 0.75 m/s for a whale straight above
+FAST = 0.5                            # ms/s: the second bounce of a whale at the surface changes that fast only if it swims 1.9 m/s or more
 
 
 def main(d):
@@ -30,12 +31,14 @@ def main(d):
     for lo, hi in ((30, 1200), (36, 1200), (60, 1200), (36, 300), (60, 300), (300, 1200)):
         F = one.firsts(one.encounters([r for r in S if lo <= float(r["after_delay_ms"]) <= hi])); a, n, c, m = one.table(F); print(f"  {lo:4d} to {hi:4d} ms: {a} of {n}, {c} of {m}. {one.verdict(a, n, c, m)[0]}")
 
-    if not os.path.exists(os.path.join(d, "surface_looks.csv")): return
-    T = two.planned(two.votes(two.encounters(d)[0]), two.looked(d)); (a, n, au, _), (c, m, cu, _) = T[True], T[False]
-    print("\n4. False lines pull the ratio of the second test towards 1. If the tie were as on the tags (98% and 17% going down), the reader found every dive alike, and false lines were as many as:")
-    for name, f in (("none", 0.0), ("the callers seen coming up, all of them false", (au + cu) / (n + m))):
-        D = max(0.0, (c / m - f) / .17); want = .98 * D + f; p = sum(one.math.comb(n, k) * want ** k * (1 - want) ** (n - k) for k in range(a + 1)) if want < 1 else 0.0
-        print(f"  {name} ({f:.1%}): the {c} of {m} slower callers mean that the reader finds {D:.0%} of the dives, so {want * n:.0f} of the {n} fast callers should be seen going down. Seen: {a}. Chance of that few or fewer {p:.2g}")
+    A = {(r["file"], r["at_s"]): r for r in read("angle.csv")}
+    if not A: return
+    def deep(r):                                              # angle.py: the second bounce would come later, or no whale at the surface swims that fast
+        q = A.get((r["file"], r["at_s"]), {}); return abs(float(r["after_v"])) >= FAST or one.num(q.get("second_bounce_ms", "")) >= 1.15 * float(r["after_delay_ms"])
+    late = lambda r: float(r["after_delay_ms"]) > 300; F = one.firsts(one.encounters(S)); print("\n4. Could a late echo have touched the seabed first (angle.py)? Calls that vote and have an echo later than 300 ms:")
+    for k, name in ((True, "fast start"), (False, "slower start")): q = [r for r in F[k] if late(r)]; print(f"  {name}: {len(q)}, surely deep {sum(deep(r) for r in q)}, with a sinking echo at 8 to 200 ms {sum(one.num(A[r['file'], r['at_s']]['sinking_z']) >= 5.5 for r in q)}")
+    F = one.firsts(one.encounters([r for r in S if not late(r) or deep(r)])); a, n, c, m = one.table(F); print(f"  the first test without the others: {a} of {n}, {c} of {m}. {one.verdict(a, n, c, m)[0]}")
+    F = one.firsts(one.encounters([r for r in S if (not late(r) or deep(r)) and float(r["after_delay_ms"]) >= 60])); a, n, c, m = one.table(F); print(f"  and without echoes earlier than 60 ms: {a} of {n}, {c} of {m}. {one.verdict(a, n, c, m)[0]}")
 
 
 if __name__ == "__main__":

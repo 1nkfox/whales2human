@@ -143,6 +143,14 @@ The verdicts and their limits stay as they are.
 
 Checks that we thought of after the count have a program of their own, [afterwards.py](afterwards.py). None has a vote.
 
+*Note of 11:52 UTC, 24 December, after both counts:* **the second test is undecided, and so is the whole.** It was counted once, at 11:38, after the pictures had been judged. 1 of 63 fast callers and 2 of 76 slower ones are seen going down. The upper limit of the ratio is 4.5, times 1.3 it is 5.9, and the rule asks for less than 5.8 ([surface_score.txt](surface_score.txt)). The second reader saw only 15 of 555 callers move at all, so the lot drew only 15 more pictures.
+
+Then we looked for a way to tell a second bounce from a deep whale, and found one. It has no vote, because we knew the counts.
+
+1. *What a second bounce does.* The note of 11:04 says that it hardly moves when the whale dives. More exactly, it comes a little sooner. A whale near the surface that sinks at 1 m/s would seem to rise, by up to 0.26 ms/s. A whale that swims there at 1 m/s changes it by up to 0.26 ms/s either way.
+2. *The angle.* The microphone hangs about 10 m above the seabed. A click comes back from below after 13.3 ms times the sine of the angle at which the whale stands over the horizon. Pulses up to 9.5 ms after the click can also be the whale's own head, so only 9.5 to 13.4 ms counts, for a peak 8 dB or more over the median level from 7 to 30 ms. With the angle and the depth of the recorder we know when the second bounce of a whale at the surface would come. If the late echo comes at least 15% sooner, the whale is deep ([angle.py](angle.py)).
+3. *What it gives.* Of 39 readable calls with an echo later than 300 ms, ten show the angle, and nine of these whales are 340 to 820 m deep. (For the tenth the depth in the recorder's header is wrong.) A caller also counts as deep if its echo changes by 0.5 ms/s or more. With these and all callers with an echo up to 300 ms, the first test reads 1 of 12 against 5 of 34, and its rule still says "does not carry over" ([afterwards.txt](afterwards.txt)).
+
 ## What could fool it
 
 | Rival | Guard |

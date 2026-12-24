@@ -1,0 +1,24 @@
+1. Does the reader see real dives? Ordinary clicking, the strongest line of a minute, by echo delay:
+    30 to  100 ms: 1895 minutes, sinking 109, rising  65; steeply (1 ms/s or more) sinking  2, rising  5
+   100 to  200 ms: 1033 minutes, sinking 132, rising  64; steeply (1 ms/s or more) sinking 10, rising  4
+   200 to  400 ms:  924 minutes, sinking 141, rising 108; steeply (1 ms/s or more) sinking 22, rising  2
+   400 to  600 ms:  513 minutes, sinking  73, rising  66; steeply (1 ms/s or more) sinking 16, rising  1
+   600 to 1200 ms:  430 minutes, sinking  44, rising  47; steeply (1 ms/s or more) sinking  2, rising  7
+
+2. Are they echoes off the surface? None can come later than the way up from the seabed and back takes (5% allowed):
+  47 recorders where that limit lies in the range we search: 195 of 3800 strong lines come later (5%), and 27% of the delays searched do
+  most of them at saipan_08 (78 of 372, 329 m by its header), saipan_09 (48 of 381, 700 m by its header), wake_01 (18 of 32, 200 m by its header), hawaii_27 (8 of 110, 330 m by its header)
+
+3. The first test with echoes from part of the range only (fast, slower going down):
+    30 to 1200 ms: 1 of 18, 5 of 42. DOES NOT CARRY OVER
+    36 to 1200 ms: 1 of 16, 5 of 37. DOES NOT CARRY OVER
+    60 to 1200 ms: 1 of 14, 4 of 33. DOES NOT CARRY OVER
+    36 to  300 ms: 1 of 7, 4 of 23. DOES NOT CARRY OVER
+    60 to  300 ms: 1 of 5, 3 of 19. UNDECIDED
+   300 to 1200 ms: 0 of 9, 1 of 16. DOES NOT CARRY OVER
+
+4. Could a late echo have touched the seabed first (angle.py)? Calls that vote and have an echo later than 300 ms:
+  fast start: 9, surely deep 3, with a sinking echo at 8 to 200 ms 0
+  slower start: 14, surely deep 4, with a sinking echo at 8 to 200 ms 0
+  the first test without the others: 1 of 12, 5 of 34. DOES NOT CARRY OVER
+  and without echoes earlier than 60 ms: 1 of 8, 4 of 24. DOES NOT CARRY OVER

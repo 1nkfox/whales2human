@@ -53,7 +53,7 @@ def both(tables, sound, out):
     V = second.votes(second.encounters(tables)[0]); looks = second.looked(tables); G = [(k, sorted((r for r in V[k] if second.way(r) and looks.get((r["file"], r["at_s"])) == "call"), key=lambda r: (-second.way(r), -float(r["down_z"] if second.way(r) > 0 else r["up_z"])))) for k in (True, False)]
     plt.rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"], "font.size": 8, "text.color": INK, "axes.edgecolor": HAIR}); rows = [-(-len(v) // ACROSS) for _, v in G]; high = [1.28 * n + .42 for n in rows]; top = sum(high) + .35; fig = plt.figure(figsize=(11, top)); full = top
     for (kind, V), h in zip(G, high):
-        fig.text(.012, (top - .2) / full, f"{'Fast' if kind else 'Slower'} start: {sum(second.way(r) > 0 for r in V)} callers seen going down, then {sum(second.way(r) < 0 for r in V)} seen coming up. Clearest line first", fontsize=10, weight="bold", va="center")
+        fig.text(.012, (top - .2) / full, f"{'Fast' if kind else 'Slower'} start: seen going down {sum(second.way(r) > 0 for r in V)}, then coming up {sum(second.way(r) < 0 for r in V)}. Clearest line first", fontsize=10, weight="bold", va="center")
         for i, r in enumerate(V):
             q = fig.add_axes([.012 + i % ACROSS * .1235, (top - .42 - 1.28 * (i // ACROSS + 1) + .2) / full, .115, .98 / full]); d = moving(r, sound, q, ORANGE if kind else BLUE); place = r["recorder"].split("_")[0]
             q.set_title(f"{PLACE.get(place, place)} {datetime.datetime.fromtimestamp(float(r['utc']), datetime.timezone.utc).strftime('%d %b %y')}  {d:.0f} ms", fontsize=6.5, color=GREY, pad=2, loc="left")
