@@ -79,7 +79,14 @@ Before the score we planted effects while the others' calls were moved in time.
 
 Whales change type in 20% of pairs, so 10 points would be a large part of that.
 
-**This assumes that the table lists every call of the others.** If a fifth of them were missing at random, 10 points would be found in 67 to 70% of trials and wrongly called *no* in 4 to 10%. With two fifths missing it is 34 to 42% and 19 to 30%. Nobody knows the real share.
+**This assumes that the table lists every call of the others.** If a fifth of them were missing at random, 10 points would be found in 67 to 70% of trials and wrongly called *no* in 4 to 10%. With two fifths missing it is 34 to 42% and 19 to 30%.
+
+**What is known about the real share** (added on 24 December 2026; our first version said that nobody knows it). It has been measured on days with two tags or against the sound, but on few encounters:
+
+- [T-1653](../../experiments/listing-share/README.md) and [T-1487](../current/deaf-surface.md): of the calls that a second tag lists, a tag 2 to 200 m deep lists most (777 of 840 calls; .91 per exchange, .53 to 1). At the surface it lists few (23 of 263).
+- [T-1647](../current/missing-codas.md): the sheets of May 2018 lack about 11% of the codas found in the sound.
+
+So below 2 m the loss looks smaller than a fifth. At the surface it can be far larger, and whole exchanges are missing there. We did not split our pairs by depth, and calls missing from both tables cannot be seen.
 
 ## Where the *no* does not hold (checked after the score)
 
