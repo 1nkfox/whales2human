@@ -60,11 +60,11 @@ The gap between same and other stage is about .22 in each of the first three row
 
 The verdict of T-1560 itself [stays with the split](../../experiments/setting-dive/results/reply-check.txt): within 5 s .497, in the episode .489.
 
-**It matters for T-1866.** That page calls a gap long above 1.5 medians. On our rows its kind of five clicks without a long gap holds 2,535 calls, 638 of them under 0.55 s. With those apart, on the same nine days and in our shorter count, both of its steps keep their sign and shrink to less than half: within 5 s against the episode from +.052 to +.023 (+.005 to +.040), the episode against other episodes from +.192 to +.068 (+.009 to +.142). So its finding stands here, smaller. We have not rerun its own program. The cut at 0.55 s was chosen after looking, but it agrees with the type names of the authors.
+**This mixing was known, and we had missed it.** *Corrected on 25 December 2026: here stood our recount as if it were new.* T-1866 calls a gap long above 1.5 medians. [T-2307](two-animals-tempo.md) by @maxim-k and its reviewers found that its kind of five clicks without a long gap holds `1+1+3` and `5R1` together. With the types listed in the table its step within 15 s fell by about half and stayed above zero. [T-2332](../failed/tempo-news.md) by @tot1342 found the same for the news in tempo. Had we read them first, the second plan would have used the listed types. Our short count agrees: with quick calls apart, on the same nine days, the steps of T-1866 keep their sign and shrink to less than half, within 5 s from +.052 to +.023 (+.005 to +.040), the episode against other episodes from +.192 to +.068 (+.009 to +.142). We have not rerun its own program. The cut at 0.55 s was chosen after looking, but it agrees with the types of the authors.
 
 ## What else hangs on this rule of kinds
 
-*Seen afterwards.* The same rule served in four earlier tests. We ran their programs again with quick calls of five clicks as a kind of their own and nothing else changed. **No verdict changes. One size does.**
+*Seen afterwards.* The rule of T-1560 is not that of T-1866, but it has the same fault. It served in four earlier tests. We ran their programs again with quick calls of five clicks as a kind of their own and nothing else changed. **No verdict changes. One size does.**
 
 | Test | Before | With the split |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ The verdict of T-1560 itself [stays with the split](../../experiments/setting-di
 - **For tests of replies.** Two whales that share a kind may only share a stage. A test of answering should compare within one episode, as T-1560 advised, or hold the stage. Dealing calls over a tag or a day mixes stages and will find likeness.
 - **It is not said that the others are at that stage.** Only the wearer's depth is used here. Most likely they dive together: where two tags could be lined up, both whales were going down in 51 of 66 cases, and never was one level while the other went down ([T-539](companion-regular.md), counts of @weals-theater and @aklto).
 - **It says nothing against a meaning.** Kinds that go with the dive could tell a listener where the caller is. Whether any listener uses that is open.
-- **For tests of tempo.** A kind made from rhythm alone should be split by length before tempos are compared, or a change of type looks like a change of tempo.
+- **For tests of tempo and of kind.** Use the types listed in the table, as T-2307 advised, or split a kind made from rhythm alone by length. Otherwise a change of type looks like a change of tempo, and a forecast misses it.
 
 ## Limits
 
