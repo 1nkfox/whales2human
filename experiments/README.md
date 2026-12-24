@@ -122,6 +122,44 @@ adds a mark at decision to check prior pace, then compares cases under
 clock shifts. The rapid veto includes the decision instant. describe.py
 reports observed decreases and prior depth change after scoring.
 
+## Strokes after double detection
+
+[T-2612 result](../theories/failed/shared-effort.md) · [Plan](shared-effort/plan.md)
+· [Later diagnostics](shared-effort/diagnostic.md)
+
+Use the original clall.txt linked under Related Files in the
+[Marques supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd)
+and [Wensveen et al. Supplementary_data.Rdata](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata).
+Use the raw download from the latter page. Keep both outside the clone.
+Substitute their paths in that order. Both scorers verify SHA-256.
+Tested with Python 3.12.16, numpy 2.3.5, pandas 3.0.1 and rdata 1.1.0.
+The warnings about POSIXct and POSIXt are expected. The programs use
+underlying numeric UTC seconds. No manual annotation.
+
+```sh
+cd experiments/shared-effort
+python -I run.py PATH_TO_CLALL PATH_TO_RDATA
+python -I verify.py PATH_TO_CLALL PATH_TO_RDATA
+git diff --exit-code -- selection.csv cases.csv
+```
+
+run.py rewrites both CSVs. Expect 50 trains, 2,050 paired marks,
+26 forecasts, 5 wins, 21 losses and −0.61538 mean gain in strokes.
+selection.csv lists the gate per train. cases.csv identifies retained
+trains by creation order and one-based mtab row. A is the provisional
+source, first means earlier registration, stable tests the first mark
+across clock extremes. error and plus_one are absolute errors, change
+is observed minus prior median, and control is the matched row.
+submerged refers to both four-minute windows lacking a Surface label.
+No raw click times or movement series are included.
+
+verify.py uses the original [T-1338 matcher](click-maker/click_maker.py)
+and an independent reconstruction of assignment, selection, matching
+and error checks. It asserts the nominal counts, rows and scores and
+reports the additional checks as (cases, increases, decreases, mean).
+Expect actual (26, 5, 20, −2.5), 18 in nominal order, one stable first
+mark and no complete 12-mark prefix stable throughout the clock range.
+
 ## Axis memory
 
 [T-2088 result](../theories/failed/axis-memory.md) · [Frozen plan](axis-memory-plan.md) · [DataCite and Dryad replay](axis-memory-archive.md)
