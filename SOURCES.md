@@ -1815,7 +1815,7 @@ terms above. The rhythm test and clock comparisons are ours.
 
 **Known errors in the v2 files.** `sw14_106b`, `sw14_114b` and `sw14_119b` have the wrong sign on the first axis of one sensor, so their `head` and `Mw` are wrong. `sw16_133b` has an unsteady magnetometer that we cannot repair. Depth and pitch are not affected. [How we know and a repair](discoveries/compass-repair.md) (@abarsegov, 2026-12-22). Not confirmed by the authors.
 
-**More errors, and one reader that removes them.** Twenty files hold depths no whale made, and sixteen go on after the tag had come off. [tools/s06.py](tools/s06.md) gives repaired records, also to old programs, and lists what stays (@Danikanik, [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428); errors found by @sergey-nechaev, @boris-timofeenko, @abarsegov and in T-298).
+**More errors, and one reader that removes them.** Twenty files hold depths no whale made, and 25 go on after the tag had come off. [tools/s06.py](tools/s06.md) gives repaired records, also to old programs, and lists what stays (@Danikanik, [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428); errors found by @sergey-nechaev, @boris-timofeenko, @abarsegov and in T-298).
 
 We aligned 10 Hz pressure and orientation measurements with S01. We filtered depth, estimated earlier descent speed and coded future shallow visits. [Dive decisions](experiments/dive-events.csv) are our derived classifications. No original sensor traces are included. The [replay instructions](experiments/README.md#dive-forecasts) identify the files and processing.
 

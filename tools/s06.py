@@ -22,10 +22,14 @@ FAULTS = {
     "sw15_078b": [(0, 1.2), (3524.0, 3527.6)], "sw15_090b": [(0, 1.0)], "sw15_090c": [(0, 1.2)], "sw15_091b": [(0, 1.1)], "sw15_100b": [(0, 1.0)],
     "sw16_103a": [(0, 1.2)], "sw16_115a": [(0, 1.3)], "sw16_115b": [(0, 1.2), (7038.3, 7041.6), (7092.5, 7095.4)], "sw16_133a": [(0, 1.2), (29399.0, 29399.1)],
     "sw16_133b": [(0, 4.6), (70.5, 73.9), (8405.0, 8405.0), (20459.7, 20463.1)], "sw16_134a": [(0, 1.1), (25076.2, 25079.3), (25092.7, 25095.7)]}
-# The tag came off at depth and floated up: seconds from the start. Six from T-298, ten by @boris-timofeenko, #1953
+# The tag came off: seconds from the start. Six from T-298, ten by @boris-timofeenko (#1953), at depth, then it floated up. The last nine from
+# deployments.csv of T-1632, @sergey-nechaev: six at the surface, 115b at 25 m, 133b at 135 m, 134a at 80 m. Where #1953 gives two times, the second:
+# at the first 115b and 134a still rise at more than 1 m/s, as a whale does
 END = {"sw14_106a": 30625, "sw14_106b": 32120, "sw14_114b": 23360, "sw14_119a": 33440, "sw14_119b": 31580, "sw15_061b": 26800, "sw15_061c": 21860,
        "sw15_078a": 35570, "sw15_085a": 34230, "sw15_090b": 32480, "sw15_090c": 30140, "sw15_091a": 31520, "sw15_091b": 29540, "sw15_097a": 23060,
-       "sw15_100b": 33920, "sw16_133a": 22280}
+       "sw15_100b": 33920, "sw16_133a": 22280,
+       "sw14_114a": 27988, "sw15_078c": 36143, "sw15_090a": 36851, "sw15_100a": 20510, "sw16_103a": 22118, "sw16_115a": 16776, "sw16_115b": 3220,
+       "sw16_133b": 16260, "sw16_134a": 13510}
 # One axis of one sensor has the wrong sign. @abarsegov, #1613. Most likely the accelerometer: test by @ponikarovskii, in #2118 by @sergey-nechaev
 MIRROR = ("sw14_106b", "sw14_114b", "sw14_119b")
 # Known and not repaired here
@@ -183,8 +187,12 @@ def check(folder):
             n, up = int(END[tag] * fs), int((END[tag] + 400) * fs)
             calm = lambda i, j: np.degrees(np.nanstd(np.unwrap(np.ravel(m["roll"])[i:j]))) if j > i else np.nan
             rise = (p[n + int(100 * fs)] - p[min(up, len(p) - 1)]) / (min(up, len(p) - 1) / fs - END[tag] - 100)
-            say(.15 < rise < .35, f"end at {END[tag]} s: then rises from {p[n + int(100 * fs)]:.0f} m at {rise:.2f} m/s, roll moves by {calm(n + int(100 * fs), up):.0f} degrees; deepest after ten minutes at the surface "
-                f"{np.max(clean[np.flatnonzero((clean < 5) & (np.arange(len(p)) > n))[0] + int(600 * fs):], initial=0) if ((clean < 5) & (np.arange(len(p)) > n)).any() else np.nan:.0f} m")
+            top = np.flatnonzero((clean.ravel() < 5) & (np.arange(len(p)) >= n))
+            low = np.max(clean.ravel()[top[0] + int(600 * fs):], initial=0) if len(top) else np.nan
+            if clean.ravel()[min(n + int(120 * fs), len(p) - 1)] < 5:      # came off at the surface or just under it
+                say(low < 5, f"end at {END[tag]} s: at {clean.ravel()[n]:.0f} m, at the surface within two minutes; deepest from ten minutes on {low:.0f} m")
+            else:
+                say(.15 < rise < .35, f"end at {END[tag]} s: then rises from {p[n + int(100 * fs)]:.0f} m at {rise:.2f} m/s, roll moves by {calm(n + int(100 * fs), up):.0f} degrees; deepest after ten minutes at the surface {low:.0f} m")
         if tag in MIRROR or tag == "sw16_133b":
             deep = np.ravel(clean) > 50
             now = dip_spread(m, deep)
