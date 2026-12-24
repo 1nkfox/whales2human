@@ -448,6 +448,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Takexito · [#493](https://github.com/DenisSergeevitch/whales2human/pull/493) | [T-493 May onset join](theories/current/may-join.md) | Reuse [S04](#s04-may-recordings) first sheets of the 27 launch worksheets ([inputs.sha256](experiments/inputs.sha256)): `Coda size`, `Focal`, `IPI [ms]` and click arrival times, to count non-wearer coda onsets within 1 s after wearer onsets against an exact within-clip rotation. Revised after review: the omitted same-day views sw140b 19, 21 and 26 (first sheets, [sensor-shape.sha256](experiments/sensor-shape.sha256) checksums as in [T-202](theories/failed/sensor-shape.md)) are read for the cross-view wearer-credit screen only (`Coda size`, `Focal`, click times of wearer rows) and are never scored. Reuse [S19A](#s19a-retagged-deployment) `Tag` and `Date` only, to check the day-of-year date convention for sw140 and sw143. Gubnitsky et al. (2025) provide the worksheets; use their archive terms. No separate license identified. No rows or worksheets included; aggregate counts only. No other external material. After the maintainer review, the page cites repository results only, not new sources: [#124](https://github.com/DenisSergeevitch/whales2human/pull/124) (@siriusfreak; its S04 2018 overlap O/E 1.05 and 1.54, as reported in [reply gap](theories/current/reply-gap.md#replication-on-2018-tags-new-encounters)) and [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) (@Takexito; S19A 1.78× and HR 1.38 (0.82–2.30) without wearer-IPI codas, as reported at review). No new data. |
 | 2026-12-22 | @noesskeetit · [#504](https://github.com/DenisSergeevitch/whales2human/pull/504) | [T02 · Preceding opening order](theories/failed/dominica-order-gap.md) | Reused [S01](#s01-dominica-dialogues), Sharma et al. (2024), Project CETI and DSWP. Verified the [Zenodo](https://doi.org/10.5281/zenodo.10817697) CC BY 4.0 dialogue CSV against the [manifest](experiments/dominica_order_gap.sha256). REC, roles, onsets, opening gaps and counts for B4→B7, history and donors. Last marks only for retrospective release checks. |
 | 2026-12-21 | @siriusfreak · [#449](https://github.com/DenisSergeevitch/whales2human/pull/449) | [T-89 rate-model follow-up](theories/failed/positive-control.md#rate-model-follow-up-in-449) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89). Hash-checked `tagid`, `sfromtot`, `buzz`, `state` and `experiment`; stratify whole exposure/control episodes by five prior minutes and use only earlier Baseline minutes. Publish period aggregates only, no source minute rows. |
+| 2026-12-24 | @Shalimov04 · [#2432](https://github.com/DenisSergeevitch/whales2human/pull/2432) | [T02 · Return assignment](theories/failed/madeira-return.md) | [S2432M](#s2432m-madeira-recordings) · Paired pulse histories across two dates for a known recording label. Compared timing errors with original and guessed labels. No original recordings redistributed. |
 | 2026-12-24 | @Shalimov04 · [#2412](https://github.com/DenisSergeevitch/whales2human/pull/2412) | [T02 Spectrum and time direction](theories/failed/prefix-spectrum.md) | All 33 [S62R](#s62r-remote-codas) XLS/WAV pairs, pinned by paired-opening.sha256. First four marks, two pulse assignments, 24-band prediction and time controls. Credit Project CETI, DSWP and Haifa, with methods after #1056 and #2387. No recordings or worksheets redistributed. |
 | 2026-12-20 | @YuryFilipovich · [PR #306](https://github.com/DenisSergeevitch/whales2human/pull/306) | [W01 order-preserving sensitivity](discoveries/closing-gap-order.md) | Reuse [S01](#s01-dominica-dialogues), [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) as pinned by W01. Preserve first eight gaps and rotate the annotated suffix for comparison; no new audio, annotations or source files redistributed. |
 | 2026-12-21 | @weals-theater · [#998](https://github.com/DenisSergeevitch/whales2human/pull/998) | [T-998](theories/current/closing-support.md) | Reuse [S01](#s01-dominica-dialogues) for alarm, peer, ongoing-call and next-start clocks, [S19A](#s19a-retagged-deployment) for agreement and unit checks, [S06](#s06-depth-and-posture) only through W02 suspected release flags. No new recordings. Synthetic effort scenarios. |
@@ -5952,6 +5953,26 @@ include unrelated publications. They are not counts of whales.
   datasets for `"sperm whale"` (32 and 3). GitHub repository and
   Hugging Face dataset searches added no eligible pair. This
   search cannot exclude other archives or unindexed files.
+
+## S2432M Madeira recordings
+
+**Laura Redaelli, Francesco Caruso, Manuel E. dos Santos, Filipe Alves
+and Ana Dinis**. [Dataset of odontocete acoustic signals from the Madeira archipelago (Eastern North Atlantic)](https://doi.org/10.5281/zenodo.17952229),
+Zenodo record 17952229, 1 April 2026. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[An open-access dataset of odontocete acoustic signals from the Madeira archipelago](https://doi.org/10.1038/s41597-026-07675-5),
+*Scientific Data* (2026). Credit the authors and Madeira field team
+for survey recordings, visual species identification and file metadata.
+Lead from [issue #1062](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8011212523).
+
+[T02 · #2432](theories/failed/madeira-return.md) used Metadata.xlsx
+(SHA-256 `4bfc8ab00652112a15c84049cd4d85a0cdb469565e55cc72dba2d01493b3f844`,
+Metadata rows 33–36) for coverage and exclusions. Retrieved the three
+members for rows 34–36 from Dataset.zip by byte ranges. Verified
+ZIP member checks and pinned the [WAV hashes](experiments/madeira-return-plan.md).
+Mono SoundTrap, 288 kHz. Extracted candidate peaks and delayed
+envelope similarities in ten-second blocks. We supplied the peak
+selection and cross-date pairings. No individual labels supplied.
+No recording, position or metadata sheet copied here.
 
 ## S1543C Cabrera glider
 

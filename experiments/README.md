@@ -5373,6 +5373,28 @@ No manual labels or downloaded code required.
 
 [Plan](ordered-motion/plan.md) · [Replay and results](../theories/failed/ordered-motion.md#replay). Expect 579 and 189 windows. O vs U .07709 vs .07707 then .07635 vs .07629 m/s. Rebuild forecasts independently and check alternative tag views. [Design sensitivity](ordered-motion/resolution.py) is post-score.
 
+## Return assignment off Madeira
+
+[T02 · #2432](../theories/failed/madeira-return.md) · [Both plans and SHA-256](madeira-return-plan.md).
+Get Dataset.zip from [Redaelli et al. S2432M](../SOURCES.md#s2432m-madeira-recordings).
+Outside this repository extract just `Dataset/Pm/20231102_1_Pm.wav`,
+`Dataset/Pm/20231102_2_Pm.wav` and `Dataset/Pm/20240226_1_Pm.wav`.
+Set `D` to the directory containing these three unmodified files.
+Tested with Python 3.12.10, NumPy 2.5.1 and SciPy 1.18.1.
+From the repository root run with assertions enabled.
+
+```sh
+python3 -I experiments/madeira_return.py "$D"
+```
+
+Expect 0, 3 and 0 returns for consecutive peaks. Allowing weaker
+intervening peaks gives 39, 43 and 20. Profile assignment gets
+494/780 and 580/860 file pairings right. Own minus blended mean
+absolute error in ms is −8.395 and −7.005 by origin, +2.450 and
++1.705 by assignment. Each example prints two zero-based block
+indices, lag separation in bins, the three assignment scores, then
+own and blended error by origin followed by both errors by assignment.
+No manual choices or saved waveforms.
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·

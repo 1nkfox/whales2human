@@ -4039,6 +4039,7 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800) · No discovery changed. [T-426 · Stroke replay](theories/failed/stroke-replay.md) found both losses in 4/8 stable cases (4/7 post hoc without overdue line 741). The rejection is fragile and neither sensor independently records the fluke.
 
+*Reviewed 2026-12-24 in [#2432](https://github.com/DenisSergeevitch/whales2human/pull/2432). No discovery changed. [Wrong file assignments](theories/failed/madeira-return.md) reversed a tempo comparison across different dates. This tests a new measurement rule without assigning a listener.*
 *Reviewed 2026-12-24 in [#2412](https://github.com/DenisSergeevitch/whales2human/pull/2412). No discovery changed. The [spectrum forecast](theories/failed/prefix-spectrum.md) improved on 105 and 57 returns from reused S62R recordings. The time-direction test failed on reversing the order, with no verified listener.*
 
 
