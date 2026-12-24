@@ -93,6 +93,7 @@ def calibration(a, b, left, right, parity, wear):
 
 def classification(a, b, left, right, wear):
     result = []
+    dual_focal = 0
     for fold in (0, 1):
         anchors = calibration(a, b, left, right, fold, wear)
         estimated = {}
@@ -116,13 +117,18 @@ def classification(a, b, left, right, wear):
         for i, js in neighbors.items():
             if not clean_clicks(a, i):
                 continue
+            if js:
+                first = min(js, key=lambda j: (b[j][0], j))
+                if clean_clicks(b, first) and any(
+                        b[j][1] == "1.0" and comparable(a[i], b[j]) for j in js):
+                    dual_focal += 1
             if not js:
                 result.append((i, 0, estimated[i], None))
             elif len(js) == 1:
                 j = js[0]
                 if b[j][1] == "0.0" and reverse[j] == 1 and clean_clicks(b, j):
                     result.append((i, 1, estimated[i], j))
-    return result
+    return result, dual_focal
 
 
 def sensor_context(data, tag, t, span, wear, position):
@@ -156,12 +162,23 @@ def tally(args, left, right, wear, moved):
         a, b = (catalogue(args.retag, tag) for tag in (a_tag, b_tag))
         da, db = (loadmat(args.s06 / (tag+"prh10.mat"), variable_names=["A", "p"],
                           squeeze_me=True) for tag in (a_tag, b_tag))
-        acoustic = classification(a, b, a_tag, b_tag, wear)
+        acoustic, dual_focal = classification(a, b, a_tag, b_tag, wear)
+        totals["dual-focal"] += dual_focal
         totals.update(("acoustic", label) for _, label, _, _ in acoustic)
         if left == "sw15_078a":
             expected_direction = (0, 9) if a_tag == left else (1, 0)
             direction = Counter(label for _, label, _, _ in acoustic)
             assert (direction[1], direction[0]) == expected_direction
+            if a_tag == left:
+                unlisted = [(i, q) for i, label, q, _ in acoustic if label == 0]
+                ids, times = zip(*unlisted)
+                sample_index = [ceil(10*q-1e-8) for q in times]
+                pressure = db["p"][sample_index]
+                span = max(times) - min(times)
+                assert (min(ids), max(ids)) == (1338, 1382)
+                assert 75.6 < span < 75.7 and np.isfinite(pressure).all() and pressure.max() <= 1.1
+                print(f"078 unlisted A rows {min(ids)}–{max(ids)}; B onset span {span:.3f} s; "
+                      f"maximum onset depth {pressure.max():.3f} m; below 1 m {(pressure < 1).sum()}/{len(ids)}")
         for variant in ("kept", "no-moved"):
             eligible = {0: [], 1: []}
             for i, label, q, _ in acoustic:
@@ -182,7 +199,7 @@ def tally(args, left, right, wear, moved):
             )
     return tuple(totals[key] for key in (("acoustic", 1), ("acoustic", 0), ("kept", 1),
                  ("kept", 0), ("kept", "edge"), ("no-moved", 1), ("no-moved", 0),
-                 ("no-moved", "edge")))
+                 ("no-moved", "edge"), "dual-focal"))
 
 
 def main():
@@ -196,14 +213,17 @@ def main():
     for row in rows(META / "bouts.csv"):
         if row["tag_position"] == "moved":
             moved.setdefault(row["tag"], []).append((int(row["start_s"]), int(row["end_s"])))
-    expected = ((14, 0, 11, 0, 0, 11, 0, 0), (1, 9, 0, 0, 0, 1, 9, 0),
-                (47, 0, 0, 0, 0, 47, 0, 0), (36, 0, 0, 0, 0, 36, 0, 0))
+    expected = ((14, 0, 11, 0, 0, 11, 0, 0, 64), (1, 9, 0, 0, 0, 1, 9, 0, 0),
+                (47, 0, 0, 0, 0, 47, 0, 0, 8), (36, 0, 0, 0, 0, 36, 0, 0, 12))
     print("panel acoustic-list acoustic-unlist kept-list kept-unlist kept-edges",
-          "no-moved-list no-moved-unlist no-moved-edges")
+          "no-moved-list no-moved-unlist no-moved-edges dual-focal")
+    conflicts = []
     for (a, b), target in zip(PANELS, expected):
         actual = tally(args, a, b, wear, moved)
         print(a[5:8], *actual)
         assert actual == target, (a, b, actual, target)
+        conflicts.append(actual[-1])
+    print("Dual-focal ambiguity exclusions:", sum(conflicts))
     print("Verified zero comparator edges in all three encounter groups.")
 
 
