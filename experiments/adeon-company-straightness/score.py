@@ -92,6 +92,7 @@ def load_season_pairs(path: Path, season_label: str) -> pd.DataFrame:
                 "dv_sq": dv_sq,
                 "rev": rev,
                 "low_err": low_err,
+                "high_err": 1 - low_err,
                 "sep15": sep15,
             })
     return pd.DataFrame(pairs)
@@ -206,12 +207,21 @@ def run_analysis(repo_root: Path) -> dict:
     else:
         verdict = "INCONCLUSIVE"
 
+    # Post hoc within-track checks on high-error share and high-error-only dv_sq
+    tc_high_share = track_contrasts(pall, "high_err")
+    tc_high_only = track_contrasts(pall[pall["high_err"] == 1], "dv_sq")
+    posthoc_error_checks = {
+        "within_track_high_err_share": summarize(tc_high_share),
+        "within_track_high_err_dv_sq": summarize(tc_high_only),
+    }
+
     return {
         "verdict": verdict,
         "pooled": rall,
         "season_2017_2018": r17,
         "season_2019_2020": r19,
         "without_dominant_days": no_dom,
+        "posthoc_error_checks": posthoc_error_checks,
     }
 
 
@@ -249,6 +259,15 @@ def main() -> None:
             )
     nd = res["without_dominant_days"]
     print(f"\nWithout dominant days {nd['dropped_days']}: P1={nd['P1_dv_sq']['mean']:+.4f} (p={nd['P1_dv_sq']['p_two']:.4f}) | P2={nd['P2_rev']['mean']:+.4f} (p={nd['P2_rev']['p_two']:.4f})")
+    pe = res["posthoc_error_checks"]
+    print("\n=== posthoc_error_checks ===")
+    for key in ("within_track_high_err_share", "within_track_high_err_dv_sq"):
+        v = pe[key]
+        print(
+            f"  {key:28s}: n={v['n_tracks']:3d} ({v['n_days']:2d}d) "
+            f"solo={v['solo_mean']:+.4f} comp={v['comp_mean']:+.4f} diff={v['mean']:+.4f} "
+            f"(95% CI [{v['ci_lo']:+.4f}, {v['ci_hi']:+.4f}], p={v['p_two']:.4f})"
+        )
 
 
 if __name__ == "__main__":

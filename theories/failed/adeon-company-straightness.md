@@ -1,14 +1,14 @@
 # T-2445 · Does a hunting sperm whale swim straighter when another whale clicks beside it?
 
-**Failed (no straighter swimming in company; an unfiltered variance jump is a noise-stratum artifact).** Across **98 within-whale tracks on 31 station-days** in two ADEON seasons (`2017–2018` and `2019–2020`), hunting sperm whales did **not** reverse direction less often when another whale clicked beside them (`P2_rev = +0.0609`, 95% CI −0.1159 to +0.2380, two-sided *p* = .519; on `error <= 0.15` m/s pairs: **−0.0112**, *p* = .915). On unfiltered noise-debiased speed-change variance (`P1_dv_sq`), company pairs initially looked *higher* (less straight) by `+1.1016` m²/s² (95% CI +0.2974 to +1.9347, *p* = .0129), triggering the scorer's sign-only low-error gate (`SUPPORTED_EXPLORATORY` in the *opposite* direction). **However, our pre-registered low-error guard (`error <= 0.15` m/s) collapsed the effect by 94% to `+0.0657` m²/s² (*p* = .798)**, and a post hoc stratum check confirmed that company and solo pairs have virtually identical `dv_sq` inside *both* the low-error stratum and the high-error stratum (`> 0.15` m/s: `3.8965` vs `3.8869` m²/s²). We therefore reject the unfiltered jump as a noise-stratum composition artifact and retire the straight-rank hypothesis.
+**Inconclusive (no evidence of straighter swimming in company; unfiltered `dv_sq` rise is not robust to the `error <= 0.15` m/s cut and its cause is unknown).** Across **98 within-whale tracks on 31 station-days** in two ADEON seasons (`2017–2018` in **60 s** windows and `2019–2020` in **30 s** windows), hunting sperm whales did not reverse direction less often when another whale clicked beside them (`P2_rev = +0.0609`, 95% CI **−0.1159 to +0.2380**, two-sided *p* = .519; on `error <= 0.15` m/s pairs: **−0.0112**, *p* = .915). Under the frozen verdict criteria, "Not supported (bounded null)" requires the pooled 95% CI on P2 to lie within `±0.15`; because the upper bound reaches `+0.2380`, an increase in reversals of 15 percentage points or more is not excluded (though a decrease of 15+ points is excluded), making the frozen verdict **inconclusive**. On unfiltered `P1_dv_sq` (which mixes 60 s steps in 2017–2018 and 30 s steps in 2019–2020), company pairs were higher by `+1.1016` m²/s² (95% CI +0.2974 to +1.9347, *p* = .0129), which causes `score.py` line 197—checking only the *sign* of `P1_low_err` (`+0.0657 > 0`), not its magnitude or significance—to print `SUPPORTED_EXPLORATORY`. **However, restricting to `error <= 0.15` m/s (`44` tracks / `25` days) drops `P1_dv_sq` to `+0.0657` m²/s² (*p* = .798)**, so the unfiltered rise is not robust to the error cut and its cause remains unknown.
 
-2026-12-24 · failed prediction (exploratory reuse on ADEON) · @kviz781 with Antigravity (Gemini) · [#2445](https://github.com/DenisSergeevitch/whales2human/pull/2445) · [frozen plan](../../experiments/adeon-company-straightness/plan.md) committed before scoring in [`23e2c26e9`](https://github.com/kviz781/whales2human/commit/23e2c26e914562e3eb71d94080f3bce3e12e43e0) · [scorer](../../experiments/adeon-company-straightness/score.py) · [independent stdlib checker](../../experiments/adeon-company-straightness/check.py) · [replay](../../experiments/README.md#t-2445--hunting-whale-course-straightness-alone-vs-in-company).
+2026-12-24 · inconclusive (exploratory reuse on ADEON) · @kviz781 with Antigravity (Gemini) · [#2445](https://github.com/DenisSergeevitch/whales2human/pull/2445) · [frozen plan](../../experiments/adeon-company-straightness/plan.md) committed before scoring in [`23e2c26e9`](https://github.com/kviz781/whales2human/commit/23e2c26e914562e3eb71d94080f3bce3e12e43e0) (with dated deviation note on 60 s vs 30 s windows) · [scorer](../../experiments/adeon-company-straightness/score.py) · [independent stdlib checker](../../experiments/adeon-company-straightness/check.py) · [replay](../../experiments/README.md#t-2445--hunting-whale-course-straightness-alone-vs-in-company).
 
 ## Primary result (within-track, equal station-day weight)
 
-Both committed ADEON tables (`experiments/adeon/season-windows.csv` and `experiments/adeon/heading-windows.csv`, excluding `chb*` a priori) were LF-SHA-256 verified before scoring.
+Both committed ADEON tables (`experiments/adeon/season-windows.csv`, **60 s** windows, and `experiments/adeon/heading-windows.csv`, **30 s** windows; excluding `chb*` a priori) were LF-SHA-256 verified before scoring. Because `2017–2018` uses 60 s windows (`experiments/adeon/season.py` lines 6 and 14) while `2019–2020` uses 30 s windows, the pooled P1 and P2 estimates mix two time scales (a deviation from the plan's "30-second" wording).
 
-| Metric (company-company minus solo-solo) | Pooled | 2017–2018 | 2019–2020 |
+| Metric (company-company minus solo-solo) | Pooled (60 s + 30 s) | 2017–2018 (60 s) | 2019–2020 (30 s) |
 | --- | --- | --- | --- |
 | **P1 · `dv_sq` (all errors, m²/s²)** | +1.1016 (+0.2974 to +1.9347, *p* = .0129, 98 trk / 31 d) | +1.5656 (*p* = .078, 27 trk / 12 d) | +0.8085 (*p* = .110, 71 trk / 19 d) |
 | **P1 · `dv_sq`, `error <= 0.15` m/s (guard)** | **+0.0657** (−0.4082 to +0.5379, ***p* = .798**, 44 trk / 25 d) | +0.0931 (*p* = .790, 15 trk / 9 d) | +0.0502 (*p* = .883, 29 trk / 16 d) |
@@ -17,22 +17,25 @@ Both committed ADEON tables (`experiments/adeon/season-windows.csv` and `experim
 | P1 · Bearing separation `>= 15°` | +1.0760 (*p* = .072, 65 trk / 23 d) | +1.8032 (*p* = .685) | +0.8740 (*p* = .073) |
 | P2 · Bearing separation `>= 15°` | +0.0422 (*p* = .626, 51 trk / 21 d) | +0.2407 (*p* = .507) | +0.0091 (*p* = .922) |
 
-## Why the unfiltered `P1_dv_sq` jump (+1.10 m²/s²) is a measurement-noise artifact
+## Post hoc error checks: rise is not robust to the error cut, cause unknown
 
-The scorer's automated flag printed `SUPPORTED_EXPLORATORY` solely because its `low_ok` guard checked only the *sign* of `P1_low_err` (`+0.0657 > 0`), not its magnitude or significance. Post hoc stratification by `error` exposes the exact cause:
-- **High-error pairs (`error > 0.15` m/s, `n = 2,454`):** mean `dv_sq` is `3.8965` m²/s² in company versus `3.8869` m²/s² solo (median `1.5304` vs `1.5232`) — virtually identical.
-- **Low-error pairs (`error <= 0.15` m/s, `n = 2,653`):** within-track `P1_low_err = +0.0657` m²/s² (*p* = .798; median `0.3677` vs `0.2887`).
-- Because high-error pairs have ~4× larger `dv_sq` than low-error pairs (`3.89` vs `0.95` m²/s²) even after subtracting `error^2`, a modest imbalance in the share of high-error windows between company and solo inside mixed tracks produces a spurious `+1.10` m²/s² average difference that vanishes within each precision stratum.
+In `score.py` line 197, `low_ok = (rall[low_k]["mean"] * pa["mean"]) > 0` checks only the *sign* of `P1_low_err` (`+0.0657 > 0`), so the script prints `VERDICT: SUPPORTED_EXPLORATORY` even though `P1_low_err` is indistinguishable from zero (*p* = .798). Post hoc within-track checks show that an error-stratum composition imbalance does **not** explain the unfiltered `+1.1016` m²/s² rise:
+- **Within-track high-error pair share (`error > 0.15` m/s, same 98 tracks / 31 days):** company minus solo is **−0.0382** (95% CI −0.1772 to +0.0857, *p* = .581), slightly *lower* in company, which predicts roughly −0.10 rather than +1.10.
+- **Within-track high-error-only `dv_sq` (`48` tracks / `17` days):** company minus solo is **+1.2944** m²/s² (95% CI −0.2382 to +3.0225, *p* = .161).
+- **Low-error-only `dv_sq` (`44` tracks / `25` days):** **+0.0657** m²/s² (*p* = .798).
+
+Thus, the unfiltered `+1.10` m²/s² rise is **not robust to the `error <= 0.15` m/s cut**, and its cause is unknown (e.g. unmeasured errors in high-error windows or track-subset differences). Under the frozen rules, with P2's 95% CI (`−0.1159 to +0.2380`) exceeding `±0.15`, the verdict is **inconclusive**.
 
 ## Independent verification
 
 An independent pure-Python stdlib checker ([`check.py`](../../experiments/adeon-company-straightness/check.py), zero shared code, no NumPy/pandas) verified both LF-SHA-256 digests and reproduced the exact track counts (98 / 74), station-day counts (31 / 28), and P1/P2 means (`+1.10156544`, `+0.06090316`) to `< 1e-9`.
 
-## What to preserve
+## Limits and next decisive test
 
-- Subtracting `error^2` alone is **not** sufficient to remove high-error variance inflation on ADEON 30 s speed differences; future ADEON kinematic tests must stratify or restrict to `error <= 0.15` m/s.
-- Together with [T-2443](https://github.com/DenisSergeevitch/whales2human/pull/2443) (no speed change) and [PR #2389](https://github.com/DenisSergeevitch/whales2human/pull/2389) (no click pace/level change), hunting sperm whales at depth show no detectable change in short-term horizontal course stability when a neighbour clicks beside them.
+- **Mixed time scales:** `2017–2018` uses 60 s windows and `2019–2020` uses 30 s windows; pooled P1 mixes both scales.
+- **Unresolved upper bound on reversals:** A drop of 15+ percentage points in reversals in company is excluded, but an increase of 15+ points is not.
+- **Next decisive test:** Multi-site 3D-localized arrays or paired biologging tags with calibrated heading/turn-rate sensors across 60+ encounters, plus raw-click checks on high-error tracks to test whether mixed clicks drive high-error `dv_sq`.
 
 ## Sources
 
-- [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): reused via committed derived tables `experiments/adeon/season-windows.csv` (LF SHA-256 `824d28ca...`) and `experiments/adeon/heading-windows.csv` (LF SHA-256 `e9d147c5...`).
+- [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): reused via committed derived tables `experiments/adeon/season-windows.csv` (60 s windows, LF SHA-256 `824d28ca...`) and `experiments/adeon/heading-windows.csv` (30 s windows, LF SHA-256 `e9d147c5...`), originally built by `@abarsegov` in [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522).

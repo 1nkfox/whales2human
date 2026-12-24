@@ -12,7 +12,7 @@ python3 -I experiments/adeon-company-straightness/score.py --json-out "$D/t2445.
 python3 -I experiments/adeon-company-straightness/check.py --compare-json "$D/t2445.json"
 ```
 
-Expect 98 tracks / 31 station-days, unfiltered `P1_dv_sq = +1.1016` m²/s² (*p* = .0129) collapsing to `+0.0657` (*p* = .7976) on `error <= 0.15` m/s (44 tracks / 25 days), `P2_rev = +0.0609` (*p* = .5186; low-error `−0.0112`, *p* = .9148), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+Expect 98 tracks / 31 station-days (60 s in 2017–2018, 30 s in 2019–2020), unfiltered `P1_dv_sq = +1.1016` m²/s² (*p* = .0129; `score.py` line 197 checks only the sign of `P1_low_err`, printing `SUPPORTED_EXPLORATORY`) dropping to `+0.0657` (*p* = .7976) on `error <= 0.15` m/s (44 tracks / 25 days), `P2_rev = +0.0609` (95% CI −0.1159 to +0.2380, *p* = .5186, verdict inconclusive under ±0.15; low-error `−0.0112`, *p* = .9148), post hoc within-track high-error share `−0.0382` (*p* = .5805), high-error-only `dv_sq = +1.2944` (*p* = .1613, 48 tracks), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
 
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.

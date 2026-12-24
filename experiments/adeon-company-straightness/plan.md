@@ -52,3 +52,8 @@ For each eligible track (having `>= 1` solo-solo pair and `>= 1` company-company
 ## Verification
 
 Write a primary scorer (`experiments/adeon-company-straightness/score.py`, NumPy/pandas) with `--self-test` and a completely independent pure-Python stdlib checker (`experiments/adeon-company-straightness/check.py`, zero shared code, no NumPy/pandas) verifying LF-SHA-256 digests, track counts, station-day counts, and P1/P2 means to `< 1e-9`.
+
+## Dated post-review note (2026-12-24)
+
+- **Window length deviation:** `experiments/adeon/season-windows.csv` (`2017–2018`) uses **60 s** windows (`experiments/adeon/season.py` lines 6 and 14), whereas only `experiments/adeon/heading-windows.csv` (`2019–2020`) uses **30 s** windows. Pooled P1 and P2 therefore mix two time scales (60 s and 30 s), deviating from the plan's description of "30-second" pairs across both seasons.
+- **Post hoc error checks:** Added within-track high-error share and high-error-only `dv_sq` checks to `score.py` after review.
