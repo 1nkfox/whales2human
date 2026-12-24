@@ -71,7 +71,7 @@ This fits with why [T-1709](accent.md) found almost nothing for the last gap in 
 
 | Attack | Result | Reading |
 | --- | --- | --- |
-| A second program written from the plan's text | +.530, p .003; by days +.614 | Reproduced |
+| A second program written from the plan's text | +.530, p .002; by days +.614 | Reproduced |
 | Ranks, medians | +.56, +.63 | Holds |
 | Bar of 5, 15 or 20 calls | +.61, +.60, +.52 | Holds |
 | Extra clicks in 5%, 10% or 20% of calls | reach +.53 in 2 to 3% of worlds | Unlikely to be all of it |
