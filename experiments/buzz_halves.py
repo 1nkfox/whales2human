@@ -109,7 +109,7 @@ def decisions(tags, data, shift=0, strict=False):
             print(a, dict(c))
 
 
-def score(rows):
+def score(rows, explain=False):
     # One direction per caller. Rotate only within that ordered stream.
     a, _, own, ctx, late, y = map(np.array, zip(*rows))
     rotated = late.copy()
@@ -119,6 +119,7 @@ def score(rows):
         print(name, "starts/decisions early, late", [
             (int(y[s].sum()), int(s.sum())) for s in (mask & (late == 0), mask & (late == 1))])
     losses = []
+    null = []
     for pair in PAIRS:
         test = np.isin(a, pair)
         if not test.any():
@@ -130,7 +131,19 @@ def score(rows):
                          base + .04*(2*rotated[test]-1)]).clip(.01, .99)
         losses.append(np.mean((pred-y[test])**2, axis=1))
         print(pair[0][:3], test.sum(), "B, context, half, rotated", losses[-1])
+        if explain:
+            # Each position sees every label once over all circular shifts.
+            rate = {k: late[a == k].mean() for k in pair if np.any(a == k)}
+            q = np.array([rate[k] for k in a[test]])
+            early = (np.clip(base-.04, .01, .99)-y[test])**2
+            last = (np.clip(base+.04, .01, .99)-y[test])**2
+            null.append(np.mean((1-q)*early + q*last))
+            print("all rotations", round(null[-1], 8), "context and observed by half",
+                  np.array([[base[m].mean(), y[test][m].mean()]
+                            for m in (late[test] == 0, late[test] == 1)]))
     print("mean", np.mean(losses, axis=0))
+    if explain:
+        print("all rotations mean", round(np.mean(null), 8))
     print("context gain omitting 241, 255, 259", [
         round(float(np.mean([v[1]-v[2] for v in losses if v is not omitted])), 8)
         for omitted in losses])
@@ -153,4 +166,4 @@ if __name__ == "__main__":
     audit(tags, data)
     for shift, strict in [(0, False), (-2, False), (2, False), (0, True)]:
         print("shift", shift, "strict", strict)
-        score(list(decisions(tags, data, shift, strict)))
+        score(list(decisions(tags, data, shift, strict)), shift == 0 and not strict)
