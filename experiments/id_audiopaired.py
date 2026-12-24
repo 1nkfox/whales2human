@@ -53,7 +53,7 @@ from math import dist
 from statistics import median
 
 
-ledger = read(here.parent.parent/'research-id-audiotiming/experiments/id-audiotiming-votes.csv',
+ledger = read(here/'id-audiotiming-votes.csv',
               'da3f2bcda6b1dbeb75f41e2aba694833520d3cf518dc0f28d02d7b5b0d9cacad')
 groups = defaultdict(list)
 for r in ledger:

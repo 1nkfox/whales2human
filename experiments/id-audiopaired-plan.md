@@ -1,7 +1,7 @@
 # Does corroboration keep the right offer and block its masked replacement?
 
 Exploratory for @alitsvin after audiotiming 488e5c9cb and audionoise
-3f466257c. Those compared marginal retention and annotation controls.
+191d87c9b. Those compared marginal retention and annotation controls.
 [#1802](id-tailgate.md) and [#2128](id-rejectpair.md) reported
 marginal masked errors. Pair the two decisions on each clip here.
 
@@ -29,4 +29,4 @@ agreed. Repeat after mixed test exclusion before quotas. A useful
 increment requires more right-only and fewer masked acceptances
 than matched acoustic in both panels. No independent truth claim.
 
-Run `../inputs/env/bin/python -IB experiments/id_audiopaired.py ../inputs`.
+Run `python3 -IB experiments/id_audiopaired.py ../inputs`.

@@ -66,12 +66,12 @@ selection.
 
 ## Replay and scope
 
-[Plan 36c95bca4](id-audiopaired-plan.md) · [Code](id_audiopaired.py)
+[Plan 96e0c41a3](id-audiopaired-plan.md) · [Code](id_audiopaired.py)
 · [Acoustic decomposition](id-audiopaired-audit.csv)
 · [Paired decisions](id-audiopaired-pairs.csv) · [Summaries](id-audiopaired-summary.csv)
 
-Run `../inputs/env/bin/python -IB experiments/id_audiopaired.py ../inputs`
-with S01, local #2141 edges and sibling research-id-audiotiming
+Run `python3 -IB experiments/id_audiopaired.py ../inputs`
+with S01, local #2141 edges and the included vote ledger from
 488e5c9cb. The script rechecks its timing decisions for paired
 clips and all daily acoustic quotas against the pinned ledger.
 Each control keeps the cheapest acoustic offers within date,

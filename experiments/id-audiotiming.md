@@ -58,6 +58,8 @@ zero quotas give the same result under either control.
 
 [Conditioning on annotations](id-audionoise.md) leaves no contrast for 5703. Each of the two dates has only that label among the 5-NOISE offers. All ten confirmations persist under every within-category timing permutation. Excluding noise categories leaves no complete count-matched roster.
 
+[Paired masking](id-audiopaired.md) compares 31 clips with a correct offer and a false replacement under masking. Shape agreement retains the correct name alone on zero clips, both on five and the replacement alone on five.
+
 ## Reproduction and limits
 
 [Coverage plan 4afafa131](id-audiotiming-plan.md) · [Vote plan c441181ae](id-audiotiming-vote-plan.md)
