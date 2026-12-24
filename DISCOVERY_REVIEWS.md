@@ -2101,6 +2101,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#843](https://github.com/DenisSergeevitch/whales2human/pull/843). No discovery changed. [T-843](theories/current/disjoint-peers.md) finds a positive W01 ending contrast without reusing calls on the same Dominica development dates.*
 
+*Reviewed 2026-12-24 in [#2656](https://github.com/DenisSergeevitch/whales2human/pull/2656) by @d0kukin. Qualified W01 in the discovery table. [Disjoint Pacific comparisons](discoveries/closing-disjoint.md) retain 6 to 10 extra hits in 71 pairs, with 18 of 28 dates forced to tie. A reanalysis of these dates adds no progress check.*
+
 *Reviewed 2026-12-21 in [#846](https://github.com/DenisSergeevitch/whales2human/pull/846). No discovery changed. [T-846](theories/failed/code-spread.md) lost to pooled history on known type and code combinations, without identifying a listener.*
 
 *Reviewed 2026-12-21 in [#847](https://github.com/DenisSergeevitch/whales2human/pull/847). No discovery changed. [T-847](theories/failed/copied-mark.md) tested synthetic timing changes only and could not assign real shared marks.*
