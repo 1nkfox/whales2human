@@ -390,6 +390,9 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+## Mid-dive stroke changes
+
+[T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.
 
 ## Paired coincidence
 
