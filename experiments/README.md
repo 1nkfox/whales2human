@@ -1446,6 +1446,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2510 · The paired rhythm advantage reverses without 5562](id-contextpairs.md)
+
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
