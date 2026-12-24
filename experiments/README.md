@@ -4,6 +4,8 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 
 [T-1975 · Shrinking delay](../theories/failed/dive-coupling.md#replay-and-overlap) · [Plan](dive-coupling-plan.md) · [Scorer](dive_coupling.py) · [Input hashes](pressure-time.sha256)
+
+[T-1984 · Broken click matches](../theories/current/paired-dive.md) · [Plan](paired-dive-plan.md) · [Scorer](paired_dive.py) · [Independent replay](paired_dive_check.py) · [Archive search](paired-dive-archive.md). Run `python3 -I experiments/paired_dive.py ROOT --rows` on the [pinned files](pressure-time.sha256). Expect 26/71 disruptions on 241 and 0/252 on 248.
 ## Common scale drift and relative tempo convergence
 
 [T02 · S01 exploratory test](../theories/failed/tempo-drift-convergence.md) ·
