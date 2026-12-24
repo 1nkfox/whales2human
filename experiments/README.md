@@ -8,6 +8,19 @@ The [T01 turn-pause calibration](turn-pause-resolution/README.md#replay-and-scop
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-2679 · Companion's 30 s foraging pause forecasting paired whale's next pause (S429C)
+
+[Results](../theories/failed/s429c-paired-pause-synchrony.md) · [Plan](s429c-paired-pause-synchrony/plan.md) · [Scorer](s429c-paired-pause-synchrony/score.py) · [Independent stdlib check](s429c-paired-pause-synchrony/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `clall.txt` (`S429C`) in `$D`:
+
+```sh
+python3 -I experiments/s429c-paired-pause-synchrony/score.py --self-test
+python3 -I experiments/s429c-paired-pause-synchrony/score.py --data-dir "$D" --json-out "$D/t2679.json"
+python3 -I experiments/s429c-paired-pause-synchrony/check.py --data-dir "$D" --score-json "$D/t2679.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `8,235` bins (`8` dates), primary `pause_A(k)` `+0.309%` (`p_date=0.2578`, `p_shift=0.1756`), concurrent `k+1` `+1.000%` (`p_shift=0.0020`), strictly-future `k+2` `+0.954%` (`p_shift=0.0020`), and `check.py PASSED` (`4` evaluations, max abs diff `2.154e-14 < 1e-9`).
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).

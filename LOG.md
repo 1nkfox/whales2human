@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-2679 | [Companion's 30 s foraging pause forecasting paired whale's next pause (`S429C`)](theories/failed/s429c-paired-pause-synchrony.md) · `NOT_SUPPORTED` (`+0.309%`, `p_date = .2578`, `p_shift = .1756`; `3.1×` weaker than `k+1`/`k+2` placebos) | Retired at 30 s bin scale on `S429C` paired tags; any shorter-latency pause reaction needs synchronized continuous audio with verified direct-path arrivals and sub-second buzz/pause endpoints. | @kviz781 · [#2679](https://github.com/DenisSergeevitch/whales2human/pull/2679) |
 | T-2492 | [Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) · Not shown | Repeat on the authors' second trained network and require generated codas clearly more regular than random clicks. | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) |
 | T-2525 | [Changing the end on one tag](theories/current/hunt-slots.md) · Timing sensitivity | Choose the other hunts from B's prior motion before consulting A. | @Shalimov04 · [#2525](https://github.com/DenisSergeevitch/whales2human/pull/2525) |
 | T-2532 | [Sideways speed on the other tag](theories/current/scan-neighbour.md) · Inconclusive | Separate a shared course from a change in scanning with verified clicks and continuous motion. | @Shalimov04 · [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532) |
