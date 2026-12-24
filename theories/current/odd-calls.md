@@ -51,7 +51,7 @@ Under the last two every planned condition holds. We do not change the verdict a
 
 - **The split matters.** Over 20 other splits the Pacific excess is 9.9 points on average (7.5 to 12.1), and Dominica 4.1 (−0.6 to 9.8). So the Dominica result does not stand alone. Over 60 splits (`--deals 60`) the Pacific gives 9.8 (6.8 to 12.1): the limit of 10 is reached in 27 of 60, and every split is above all of its 20 slip worlds. **There is an excess, but whether it passes 10 depends on the split.**
 - **A few days matter.** Without the five days with most twins, in the real calls and in the slips, the Pacific excess is 7.9 points (5.7 to 9.9).
-- **Other limits.** At 10% likeness 16.8% against 7.8%, at 20% likeness 19.6% against 12.5%. In each of these one clan falls below its slips (RI, then SH).
+- **Other limits.** At 10% likeness 16.8% against 7.9%, at 20% likeness 19.6% against 12.3%, with 200 slip worlds. (Corrected in [#2602](https://github.com/DenisSergeevitch/whales2human/pull/2602) from 7.8% and 12.5%, which the program does not repeat.) In each of these one clan falls below its slips (RI, then SH).
 
 ## Two other tables
 
