@@ -166,6 +166,26 @@ awk '/^overall/ {exit} $1=="case" && $2!="B" && $8!="None" {
 
 
 See the [projected collision replay](../theories/current/projected-clash.md#replay) for S01 onset delays.
+
+## T-2524 Second voice
+
+[Result](../theories/current/second-voice.md) · [plan](second-voice/plan.md) · [program](second-voice/second_voice.py), [score](second-voice/output.txt), [made-up worlds](second-voice/synth.txt) · [our second count](second-voice/check.py), [output](second-voice/check.txt) · after the score: [direction and marks](second-voice/after.py), [output](second-voice/after.txt), [pulse interval from the sound](second-voice/after2.py), [output](second-voice/after2.txt) · [review by a second agent](second-voice/review_check.py), [output](second-voice/review_check.txt).
+
+Python 3.11 or newer. The first four commands need only the standard library, the last three also `numpy`, `scipy` and `soundfile`. `$T` is the pinned table of [S19A](../SOURCES.md#s19a-retagged-deployment), SHA-256 `17b37605…`. `$S07` holds `1204.wav` to `1422.wav` of [S07](../SOURCES.md#s07-wham-clips), revision `a2e5d6d`, listed in [stereo-caller-label.sha256](stereo-caller-label.sha256). Check both first.
+
+```sh
+python3 -I experiments/second-voice/second_voice.py counts "$T"
+python3 -I experiments/second-voice/second_voice.py score "$T"
+python3 -I experiments/second-voice/second_voice.py synth "$T"        # about 2 minutes
+python3 -I experiments/second-voice/check.py "$T"
+python3 -I experiments/second-voice/after.py "$T" "$S07"
+python3 -I experiments/second-voice/after2.py "$T" "$S07"
+python3 -I experiments/second-voice/review_check.py "$T" "$S07"
+python3 -I experiments/second-voice/one_recording.py "$T"      # one_recording.txt, the recording sw061b00
+```
+
+Expect `355 pairs, 10 dates, sound like one whale 113`, `VERDICT undecided` twice, `tested, sound one: {'two': 19, 'unresolved': 1, 'same': 2}` and, from the review, `1 to 20 ms 130 of 147.3 = 0.88`. Fixed seeds, no manual step. In `after.txt` and `after2.txt` the counts of marks within 20 ms are superseded by part B of the review.
+
 ## T-1416 · Overlap and dive timing
 
 [Replay instructions and result](../theories/failed/overlap-packing.md#scope-and-replay) · [Plan](overlap-packing/plan.md) · [Forecasts](overlap-packing/output.txt). Python and NumPy with the pinned S19A CSV and bundled #1416 table. Expect .825565 → .840256 on 92 shallow anchors.
@@ -266,6 +286,8 @@ python3 -I experiments/pacific_campaign_measurement_check.py "$D/S02/pacific_cod
 ```
 
 Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks and 574 cell-blocks. Duration sums match exactly. At 1, 0.1 and 0.01 ms, the planned median cell ratios are `5.40`, `4.20` and `2.30` over `103`, `125` and `126` nonzero denominators. The original ratios of aggregate medians were `28.53`, `6.32` and `3.95`. The independent rational recount reproduces the block counts and shares, both ratio summaries and all location omissions. The 0.01 ms grid has 103 larger, 43 tied and 31 smaller cells. The checker also prints the three corrected exact ties. See the [result](../theories/current/pacific-campaign-measurement.md) for omission ranges and the arithmetic correction.
+
+[Galápagos rhythm at fixed click count](../theories/failed/galapagos-archive-rhythm.md#replay) gives the pinned S02/S19 replay and independent check for the T-201 follow-up.
 
 
 See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continuation forecasts.
@@ -2466,6 +2488,10 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
+
+[T-2523 · Day-end photo lists remove 42 wrong names at the cost of 47 correct answers](id-sightfilter.md)
+
+[T-2522 · Only one S01 rhythm and unit supports two repeat names on four later dates](id-paircoverage.md)
 
 [T-2510 · The paired rhythm advantage reverses without 5562](id-contextpairs.md)
 

@@ -449,6 +449,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1771](https://github.com/DenisSergeevitch/whales2human/pull/1771) by @maxtre16. No discovery changed. The [fixed opening update](theories/failed/role-delta.md) lost to repetition even with cue intervals from another annotation of the same encounters. The progress bar is unchanged.*
 
+2026-12-24 · @SeiOkami · [#2521](https://github.com/DenisSergeevitch/whales2human/pull/2521) · No discovery changed. [Longest-gap position scored below baseline in both late Galápagos seasons](theories/failed/galapagos-archive-rhythm.md). A [post hoc check](theories/failed/galapagos-archive-rhythm.md#post-hoc-sensitivity-to-clan-and-year-composition) describes clan and year composition. The length-conditioned comparison on reused records leaves the earlier sample summaries and the progress bar unchanged.
+
 *Reviewed 2026-12-22 in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487). No discovery changed and the progress bar is unchanged. [At the surface, whole exchanges are missing from the tag tables](theories/current/deaf-surface.md), most likely because they were not annotated. A silence there is not evidence of silence, and comparisons of calls with random moments need to leave the surface out.*
 
 *Reviewed 2026-12-23 by @SeiOkami with OpenAI Codex in [#1946](https://github.com/DenisSergeevitch/whales2human/pull/1946). No discovery changed. [The pre-pair recurrence-grid audit](theories/current/pre-pair-onset-grid.md) under the literal all-view reading found 32.05% observed near starts versus 25.34% pseudoalignments (+6.70 points); 2014-04-16 reverses. The strict-between adjacency comparison included 484 all-view pairs (31.84% versus 25.71%). The corrected one-tag-per-date replay gives 32.03% versus 21.63%, and its adjacency comparison 31.82% versus 22.00%. All views include repeated exchanges, and 1,204 of 1,253 pool entries are prior neighbors from the same exchange. The observed timing contrast leaves shared rhythm and coordination compatible. The next test needs continuous synchronized audio and independent source assignments.
@@ -2218,6 +2220,10 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#2329](https://github.com/DenisSergeevitch/whales2human/pull/2329). No discovery changed. [T-2329](theories/failed/id-weaksingle.md) Both original panels missed 30% recall. Changing the calibration pool cost an extra outsider on each shared calendar.*
 
 *Reviewed 2026-12-24 in [#2510](https://github.com/DenisSergeevitch/whales2human/pull/2510). No discovery changed. [T-2510](theories/failed/id-contextpairs.md) The advantage depends on one label and a known two-name roster.*
+
+*Reviewed 2026-12-24 in [#2522](https://github.com/DenisSergeevitch/whales2human/pull/2522). No discovery changed. [T-2522](theories/failed/id-paircoverage.md) The two labels never share a test date and duration hits only one name.*
+
+*Reviewed 2026-12-24 in [#2523](https://github.com/DenisSergeevitch/whales2human/pull/2523). No discovery changed. [T-2523](theories/failed/id-sightfilter.md) All 47 lost hits occur with one remaining candidate. Day-end photographs may inform the original annotations.*
 
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
@@ -4228,5 +4234,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 
 2026-12-24 · @NikitaZhidkov · [#2511](https://github.com/DenisSergeevitch/whales2human/pull/2511) · No discovery changed and the progress bar is unchanged. [Calves and the second dive](theories/failed/calf-guard.md): a planned test of babysitting on dives of named whales said yes, and we withdraw it, because the rule missed photo codes used next to calves. The corrected reading shows no sign of holding back (65% against 69% of pairs leave together) but was chosen after the score. No sound was used.
+
+
+2026-12-24 · [#2524](https://github.com/DenisSergeevitch/whales2human/pull/2524) · No discovery changed and the progress bar is unchanged. [Second voice](theories/current/second-voice.md): the planned test of false second whales in overlapping codas is undecided. Direction, chosen after the score, speaks for two whales in two recordings of 2 March 2015. Reused recordings, nothing confirmed or withdrawn.
 
 2026-12-24 · [#2627](https://github.com/DenisSergeevitch/whales2human/pull/2627) · @NikitaZhidkov · No discovery changed. [Known callers](theories/current/known-callers.md): our timing measures put laughing people and bushcrickets apart from three sets of turn takers, and the published numbers of the 2014 to 2016 tags on the side of the first. Quick answers with some codas credited to two whales would look the same, and May 2018 differs. A check of measures on other species, so no progress check moves.
