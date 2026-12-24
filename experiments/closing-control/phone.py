@@ -16,7 +16,8 @@ import sys
 from multiprocessing import Pool
 from pathlib import Path
 
-import numpy as np
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")            # one thread a process, several times faster
+import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import control as C  # noqa: E402
