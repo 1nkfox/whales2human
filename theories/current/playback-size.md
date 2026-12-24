@@ -136,7 +136,6 @@ Chosen after the tables.
 
 - **A reviewer's program,** a second agent working from the plan with only the file reader shared: 11, 13 and 18 days with 8 plays. Five fresh sets of random runs give 10 to 11, 12 to 13 and 17 to 19. With 6 plays: 12, 14 to 15 and 20 to 22. The planned verdict is the same each time. All our outputs came out identical.
 - **A slip in "quiet".** The plan says no coda on *any* tag of that day for 3 minutes. Both of our programs look only at the tag of the whale played to. By the plan's words the reviewer gets 11, 13 and 17 days with 8 plays (11, 13 and 18 our way) and 11, 15 and 21 with 6 (12, 14 and 22).
-
 - **A second program,** written from the plan without the first one's code: 11, 12 and 18 days for call, turn and dive with 8 plays, 11, 16 and 22 with 6. The first gave 10, 12, 18 and 12, 14, 21.
 - **Luck:** five other sets of random runs give 12 days for calls every time. **For turns with 6 plays they give 18 four times and 14 once, so read "14" as 14 to 18.** Dives: 18 to 25.
 - **One day or one family left out:** calls 10 to 12, turns 14 to 18, dives 18 to 25.
