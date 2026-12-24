@@ -229,11 +229,46 @@ def run(k, records, counts, strict=False):
     return d | {'later_'+key: v for key,v in later.items()}
 
 
+def check_split(records, counts):
+    """Post hoc verification of the T-2623 deletion with a separate fit and random stream."""
+    d = inventory(267, records, counts, DEV)
+    z = replay(267, d, counts)
+    keep = d['tag'] != 'sw061b'
+    obs = estimate(z[keep], d['y'][keep])[0, -1]
+    eta = d['eta'] + .693*z[:, -1]
+    offset = brentq(lambda b: expit(eta+b).mean() - d['y'].mean(), -30., 30.)
+    q = 1-expit(eta+offset)
+    print(len(q), keep.sum(), obs, offset)
+    for block in (0, 1):
+        low = 0
+        for batch in range(10):
+            rng = np.random.default_rng([267, 429, 2720, block, 60267, batch])
+            yes = np.zeros((10000, len(q)), bool)
+            for ix in by_group(d, ['rec', 'role']):
+                order = np.array(ix)[np.argsort(d['end'][ix])]
+                cuts = np.flatnonzero(np.diff(d['end'][order]) > 10)+1 if block else []
+                for ids in np.split(order, cuts):
+                    left = np.r_[0., np.maximum(0, -np.diff(q[ids])).cumsum()]
+                    right = left + q[ids]
+                    u = 1-rng.random((len(yes), 1))
+                    yes[:, ids] = np.floor(right-u) > np.floor(left-u)
+            assert not covered(d, 10, yes).any()
+            for chunk in np.array_split(yes, 100):
+                low += (estimate(z[keep], ~chunk[:, keep])[:, -1] <= obs).sum()
+        print('chain' if block else 'role', low, 'of 100000', flush=True)
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser()
     cli.add_argument('source', type=Path)
-    cli.add_argument('--strict', action='store_true')
+    options = cli.add_mutually_exclusive_group()
+    options.add_argument('--strict', action='store_true')
+    options.add_argument('--split', action='store_true', help='T-267 deletion on the pinned split table only')
     args = cli.parse_args()
+    if args.split:
+        SHA = 'b7013c22dbb8baaf3d834ede29ca33bfa72933671dab76d5a277df52e5b1a1d2'
+        check_split(*read(args.source))
+        raise SystemExit
     records, counts = read(args.source)
     for k in TESTS:
         run(k, records, counts, args.strict)

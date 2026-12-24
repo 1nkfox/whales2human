@@ -11,7 +11,8 @@ the observed cases. It explicitly describes two dependence scenarios.
 A simulation of separate regression responses can answer that question.
 A claim about detecting a change to the underlying stream of calls needs
 another check. We leave its 16/20 and 13/14 conditional readings and all
-original whale verdicts in place.
+original whale verdicts in place. One [sensitivity check](#can-the-dependence-alone-change-the-comparison)
+crosses the 5% line when only the dependence between replies changes.
 
 24 December 2026 · @weals-theater with OpenAI Codex · [#2720](https://github.com/DenisSergeevitch/whales2human/pull/2720) · [first plan](https://github.com/weals-theater/whales2human/blob/068e80ca828f295af74de0af067c50c643ebc06e/experiments/reply-witness/plan.md) · [overlap clarification](https://github.com/weals-theater/whales2human/commit/3f9457feab4ca249938d1a40395cb0d4699aee91) · [replay, proof and limits](../../experiments/reply-witness/README.md)
 
@@ -27,9 +28,11 @@ We checked @yesetsissenov's cases on [S01](../../SOURCES.md#s01-dominica-dialogu
 (Sharma et al., Project CETI and the Dominica Sperm Whale Project),
 with the [#2103 generator](../../experiments/reply_power.py) and
 [#2601](https://github.com/DenisSergeevitch/whales2human/pull/2601) as context.
-A second way to fail is to retain a cue for one question while marking
-its known start absent from the answer to another. Both checks are on
-annotations within a recording. They require no assumption about who
+[@aumkara’s #1300](../../experiments/floor-windows.md) already showed
+that a retained start could force a return in the #255 transfer.
+Here we extend that check to the development simulations, then let
+all starts vary and test whether even that freedom suffices.
+Both checks are on annotations within a recording. They require no assumption about who
 heard a call.
 
 ## Nine timing tests, same seven development dates
@@ -106,6 +109,42 @@ role. The particular draws still fail. The split reuses [S19A](../../SOURCES.md#
 by Assayag et al. and DSWP. Eight nearest matches in four files are
 more than 2 ms apart. Treat this alternate boundary choice as sensitivity.
 
+## Can the dependence alone change the comparison?
+
+**Post hoc.** Keep each fitted probability unchanged. On the 950-window
+sample above, use the [circle construction](../../experiments/reply-witness/README.md#keeping-the-probabilities-fixed-post-hoc)
+to share one draw along a chain of overlapping windows of one role.
+Begin a fresh chain after a gap greater than ten seconds. The #255 null
+slope SD increases from .082 with separate draws to .151. A threshold
+from separate draws gives 1,001 positives in 5,000 null draws. Calibrate
+it on the chains and that falls to 259, with 4,994 of 5,000 planted
+signals retained. Both #255 and #267 still have at most 15/10,000
+doubled slopes as low as observed across four ways to share draws.
+
+Now take the near-limit case in [#2623](../../experiments/number-scope/after.txt).
+Use its conversation split alone, #267 and its .693 slope. On all
+1,394 cases at most 2/10,000 draws have a slope as low as the observed
++.2065. Omit 2 March **from slope fitting only**, keeping 664 cases.
+The comparison is now with +.3839. The first 400 draws reproduce 5 and
+19 for the first two methods. After seeing results near the 5% line,
+we ran 100,000 fresh draws for each.
+
+| Share a draw by | First 10,000 as low | Fresh 100,000 as low | Simultaneous 95% simulation interval |
+|---|---:|---:|---:|
+| Individual question | 174 | 1,860 | 1.75–1.97% |
+| Next marked start | 283 | 3,215 | 3.08–3.36% |
+| Circle per chain | 502 | 4,732 | 4.57–4.90% |
+| Circle per local role | 547 | 5,482 | 5.30–5.66% |
+
+[Independent code and fresh random draws](../../experiments/reply-witness/check.py)
+gave 4,666 per 100,000 for chains and 5,398 per 100,000 for roles.
+The two constructions that permit a common set of free starts within
+each role fall on opposite sides of 5%. Sharing a draw over a whole
+role can tie even distant windows. Neither construction enforces all
+roles and retained cues together. The difference shows that dependence
+matters for **this deletion**. It does not establish which generator
+fits a whale. The intervals describe random simulation error only.
+
 ## Ten tests that reuse the same reply
 
 Hold the original target assignments fixed. If two questions point to
@@ -162,6 +201,11 @@ affected windows on both sides reduces positives to 397/10,000 and
 keeps 9,998/10,000 with a planted log(2) slope. The mask is known by
 design. Selecting actual whale cases by future replies would leak the
 outcome.
+
+The [earlier whole-sequence check in #1761](../failed/floor-holding.md#how-often-the-rule-passes-when-no-whale-answers-another)
+addresses a different cause of false positives, the time at which
+annotation began. The [same-target problem in #965](linked-answers.md)
+concerns attainable gains at fixed predictions.
 
 **Next test.** For [new records](https://github.com/DenisSergeevitch/whales2human/issues/1062),
 draw one marked stream per encounter including prior pace, shared

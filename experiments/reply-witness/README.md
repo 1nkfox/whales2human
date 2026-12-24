@@ -82,6 +82,9 @@ choice of check and the limits of generalization.
 | #507 → #1338 and #1349 | Distance bounds depend on which makers qualify and which time block is lost. Drop entire groups of questions and state exactly which events still serve as witnesses. |
 | #1654 and #1663 | A new date and a new individual are different splits. We check the six later dates for contradictions only. |
 | #2595 → #2618 and #2623 | Following a role through a file can cross a conversation boundary. Rebuild the long windows on the alternate split. |
+| [#1300](../floor-windows.md) → [#1385](../../theories/failed/floor-holding.md#transfer-to-three-new-dates) | @aumkara already found 143/281 forced returns on the #255 transfer. Its p-values were withdrawn. The fixed-start check here extends that diagnostic to the #2103 design. |
+| [#343](../../theories/failed/identified-floor.md#audit-after-scoring) → [#1761](../../theories/failed/floor-holding.md#how-often-the-rule-passes-when-no-whale-answers-another) | Recording time can drive the #255 cue. Rebuilding the whole sequence and controlling the start of marking addressed this. Here the fitted baseline stays fixed to isolate dependence. |
+| [#965](../../theories/current/linked-answers.md) | One target can also be used as a later predictor, bounding the possible gains. Here even a shared quantile can assign two values to one target. |
 | #2103 → #2601 | More Monte Carlo draws refine a conditional rate. They cannot enforce common starts or unique target attributes. |
 | #2712 and the [pause guide](../../theories/current/pause-summary.md) | Shared pace or prior history could mimic a response even on a feasible timeline. A future simulator must rebuild histories. |
 
@@ -110,6 +113,8 @@ python3 -I experiments/reply-witness/intervals.py "$D/dialogues.csv"
 python3 -I experiments/number-scope/make.py "$D/dialogues.csv" "$D/roles.csv" "$D/split.csv"
 python3 -I experiments/reply-witness/intervals.py --split "$D/split.csv"
 python3 -I experiments/reply-witness/plant.py
+python3 -I experiments/reply-witness/couplings.py "$D/split.csv"
+python3 -I experiments/reply-witness/check.py "$D/split.csv" --split
 ```
 
 The split output path must be unused. [#2623](../number-scope/README.md)
@@ -193,3 +198,50 @@ The scripts use the repository's own scorer modules as of the PR.
   masking. Equal marginal probabilities drawn independently instead
   yielded 239,559 impossible 010s among 1,920,000 null records versus
   none on timelines. The mask is exogenous only here.
+
+## Keeping the probabilities fixed (post hoc)
+
+[couplings.py](couplings.py) tests a narrower alternative to editing
+draws. Use the same fitted probability for each of 950 questions from
+the combined split and strict overlap screen. Compare one independent
+uniform per question, one per historical next-start cluster, and the
+circle construction with independent uniforms either per chain of windows
+or per recording and query role. A chain breaks when the gap in successive
+origins exceeds 10 seconds. The last construction can tie far-apart rows.
+Neither construction models decisions by a whale.
+
+For each null and doubled fit, take 10,000 draws, seed 2720 restarted
+per mode and effect. Check all circular cells with exact fractions of
+the fitted floating probabilities, reconstruct allowed start points and
+recover each marginal. There are 1,327 cells for the 377 chains and
+1,160 for the 210 local roles per fit. All 9,948 checks pass. Free
+conflicts vanish for the two circle constructions. Fixed conflicts
+remain in every draw. A separate replay with 4,096 draws per fit
+confirmed these patterns for independent and role draws.
+
+- **low** counts doubled slopes at or below the observed one. At most
+  15/10,000 for either test. **sd0** and **sd1** report null and
+  planted spread. Calibrate a one-sided diagnostic at the 4,751st
+  ordered null slope in the first 5,000. In the second half count
+  null exceedances using the independent cutoff (own_cut), then null
+  and doubled exceedances using each scenario's cutoff (null, planted).
+- **T-2623** repeats [the closest deletion](../number-scope/after.txt)
+  with conversation boundaries alone. Choose #267 because its shared
+  figure was 19/400 and its margins allow the free construction.
+  Keep the .693 effect, offset and standardization on all 1,394 cases.
+  Exclude 2 March **only** when fitting the 664-case slope.
+  Seed [draw,30,mode] with modes 0–3 in the order above. Columns
+  give the all-date count for 10,000 draws, deletion counts for the
+  first 400 and first 10,000, then a fresh count on draws 10,000–109,999.
+  The larger run followed near-threshold results. Its four simultaneous
+  exact 95% intervals (Bonferroni) quantify Monte Carlo error only.
+  This is a selected sensitivity, with no adjustment for choosing the
+  question and no new biological test.
+
+A separate worker repeated the deletion without seeing the large-run
+counts. [check.py](check.py) reads the split CSV directly, solves the
+intercept by root finding and uses differences of integer parts to count
+hits. For each model take ten batches of 10,000, seeds
+[267,429,2720,block,60267,batch], block 0 for roles and 1 for chains.
+Check freedom to place point starts by reconstructing the windows at all
+eligible endpoints. Expect 5,398 and 4,666 lower-tail draws respectively.
