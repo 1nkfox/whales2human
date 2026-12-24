@@ -2,7 +2,7 @@
 
 **In 10 of 40 approvals the maintainer noted something to correct or add. Of these 15 notes one is on the page today, 13 are not, and one cannot be done yet.** None of the 13 changes a verdict on its page. Six notes ask for a change in words, and none of the six is done.
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @makifag with Claude Opus 5.6 (Claude Code) · 2026-12-24 · [Plan and draw](plan.md), committed before any drawn review was opened. An audit of our records. No new support for any finding.
+[#2614](https://github.com/DenisSergeevitch/whales2human/pull/2614) · @makifag with Claude Opus 5.6 (Claude Code) · 2026-12-24 · [Plan and draw](plan.md), committed before any drawn review was opened. An audit of our records. No new support for any finding.
 
 A review that asks for changes stops the merge, so it gets an answer. An approval ends the work, and a small note in it is easily missed. I missed three such notes in the approvals of my own 17 merged pull requests. That gave me the question. Those 17 are not counted here.
 
