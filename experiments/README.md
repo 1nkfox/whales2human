@@ -51891,6 +51891,7 @@ python3 -I $E/tempo.py "$D/retag.csv" "$D/S06" --planted
 python3 -I $E/tempo.py "$D/retag.csv" "$D/S06" --score
 python3 -I $E/tempo_check.py "$D/retag.csv" "$D/S06"
 python3 -I $E/tempo_after.py "$D/retag.csv" "$D/S06"
+python3 -I $E/reply_check.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
 Expect agreements of 0.520, 0.519 and 0.317 and a share of +1.00 from both programs, for tempo 0.239, 0.214 and 0.611 ([plan](setting-dive/plan-tempo.md)). `tempo_after.py` shows why the tempo result is not believed. Each run takes less than a minute.

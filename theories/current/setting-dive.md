@@ -56,6 +56,8 @@ The gap between same and other stage is about .22 in each of the first three row
 
 **The first result does not hang on this.** With the quick calls apart, agreement is .456 in the episode, .492 at the same stage and .235 at another.
 
+The verdict of T-1560 itself [stays with the split](../../experiments/setting-dive/results/reply-check.txt): within 5 s .497, in the episode .489.
+
 **It matters for T-1866.** That page calls a gap long above 1.5 medians. On our rows its kind of five clicks without a long gap holds 2,535 calls, 638 of them under 0.55 s. With those apart, on the same nine days and in our shorter count, both of its steps keep their sign and shrink to less than half: within 5 s against the episode from +.052 to +.023 (+.005 to +.040), the episode against other episodes from +.192 to +.068 (+.009 to +.142). So its finding stands here, smaller. We have not rerun its own program. The cut at 0.55 s was chosen after looking: calls of five are fewest between 0.5 and 0.7 s, but not absent.
 
 ## What this says and what not
