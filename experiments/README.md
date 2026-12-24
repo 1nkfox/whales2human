@@ -2795,6 +2795,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2244 · Can a reader get every number of our discovery pages?](discovery-numbers/README.md)
 
+[T-2602 · Can a reader tell from the page what the shuffle kept fixed?](shuffle-text/README.md)
+
 [T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it) · [The fourth text, #1452](plan-gaps/readers-1452.md#repeat-it) · [The same sensor fault in other studies](plan-gaps/pressure-fault.md#repeat-it)
@@ -23053,6 +23055,8 @@ The first uses controls only. Expect `S = 0.0854` on all dates, `S = 0.0971` wit
 ## W04 fifth click
 
 [Plan](w04-fifth-click-plan.md) · [analysis](w04_fifth_click.py) · [separate check](w04_fifth_click_check.py) · [result](../discoveries/fourth-click-fifth.md).
+
+With `--starts 20` the first command below gives the primary interval for twenty random starts in under a minute: lower end 2.7 to 3.2, and 1.1 to 1.3 for the dates from 2005 on. It also prints the shortest fourth gaps, 29.79 ms in one Pacific call and at least 46 ms in all others.
 
 Uses both [S01](../SOURCES.md#s01-dominica-dialogues) CSVs, the [S28V](../SOURCES.md#s28v-caribbean-repertoires) workbook, the [S05](../SOURCES.md#s05-birth-encounter) CSV and the [S02](../SOURCES.md#s02-pacific-codas) Pacific table. The analysis checks their SHA-256. Standard library only, tested on Python 3.11.0, under a minute for each command.
 
@@ -47244,7 +47248,7 @@ python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv" --reading dat
 python3 -I experiments/odd_calls_review.py caribbean "$D/S28V/rsos211737_si_002.xlsx"
 ```
 
-Expect 2,524 calls with 0.205 against 0.098, 2,444 with 0.198 against 0.096, and for the cuts excesses of 0.260, 0.168, 0.303 and 0.079.
+Expect 2,524 calls with 0.205 against 0.098, 2,444 with 0.198 against 0.096, and for the cuts excesses of 0.260, 0.168, 0.303 and 0.079. `odd_calls_review.py` takes `pacific`, `dominica` and `mediterranean` with their tables too, for the other rows of that table on the page: 0.099, 0.098, 0.096 and 0.089 for the Pacific in about three minutes. `--days 20` gives the rows by unfamiliar days for each table (0.134, 0.143 and 0.070 for the Pacific), `--limit .1` and `--limit .2` the other limits of likeness (0.168 against 0.079 and 0.196 against 0.123), and `--deals 60` the sixty splits.
 
 Expect excess means of 0.260 and −0.002. The check uses the first way of splitting the dates and gives 711 calls with 0.368 and 521 calls with 0.056.
 

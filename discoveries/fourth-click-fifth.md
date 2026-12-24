@@ -25,7 +25,7 @@ Calls reaching seven clicks:
 
 Calls without a fifth click are left out, because the forecast is issued there.
 
-**Frozen verdict, other Caribbean dates: HOLDS.** With sharpness and the third gap held similar (20 ms bins), a quick fifth click multiplies the odds of reaching seven by 11.9. The 95% interval from resampled dates starts near 3 (2.9 to 3.1 over six random seeds). Its upper end is not usable, infinite with four seeds and 165 and 210 with two, because misses are so few. Without the most helpful date the ratio is 9.3. The birth gives 4.0 and is descriptive. The Pacific gives 2.9 with an interval from 0.6: UNRESOLVED.
+**Frozen verdict, other Caribbean dates: HOLDS.** With sharpness and the third gap held similar (20 ms bins), a quick fifth click multiplies the odds of reaching seven by 11.9. The 95% interval from resampled dates starts near 3 (2.7 to 3.2 over twenty random starts). Its upper end is not usable, infinite with 13 starts and 114 to 328 with the others, because misses are so few. (Corrected in [#2602](https://github.com/DenisSergeevitch/whales2human/pull/2602): 2.9 to 3.1 came from six starts that no committed command repeats.) Without the most helpful date the ratio is 9.3. The birth gives 4.0 and is descriptive. The Pacific gives 2.9 with an interval from 0.6: UNRESOLVED.
 
 | Other Caribbean dates by source | Sharp, quick fifth | Sharp, slow fifth | Mild, quick fifth | Mild, slow fifth | Odds ratio |
 | --- | ---: | ---: | ---: | ---: | ---: |
