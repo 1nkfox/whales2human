@@ -23,7 +23,7 @@ The depth record of `sw15_091a` lacks 11.23 s at 6,432 s ([T-429](https://github
 
 **Prediction.** I expected at most one change of verdict, and few programs with more than late digits. Both held.
 
-**Limits.** One person read the outputs. A program that is missing a file or a library is untested. `sw15_078c` is not covered, because nobody knows how long its skip is. Same verdict does not mean the result is right.
+**Limits.** One agent (Claude) read the outputs, and no person has checked them. A program that is missing a file or a library is untested. `sw15_078c` is not covered, because nobody knows how long its skip is. Same verdict does not mean the result is right.
 
 **For new work:** mend the rows with [clock.py](clock.py), or leave `sw15_091a` after 6,432 s out.
 

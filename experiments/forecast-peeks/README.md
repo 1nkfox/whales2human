@@ -4,15 +4,15 @@
 
 **About our programs, not about whales.**
 
-**Rarely, and never the predicted event itself.** We drew 48 forecast programs and could test 41. In 39 no input depends on anything after the moment that its page names. Two read a value of the whole recording, later part included. With that taken out, neither verdict changes.
+**Rarely, and never the predicted event itself.** We drew 48 forecast programs and could test 41. In 37 no input depends on anything after the moment that its page names. Two read a value of the whole recording, later part included. Two more read some ten seconds ahead, because a clock in their tables is wrong. With that taken out, none of the four verdicts changes.
 
-**A warning for readers of any forecast here:** in 29 of the 41 some rows are left out because of what happens later, in 8 of them at least a fifth. Most of the pages say so. Such a score answers "who calls next, given that someone calls soon". It is not what a forecast issued live would score.
+**A warning for readers of any forecast here:** in 29 of the 41 some rows are left out because of what happens later, in 9 of them at least a fifth. Most of the pages say so. Such a score answers "who calls next, given that someone calls soon". It is not what a forecast issued live would score.
 
 | Planned prediction | Result (95% interval) | |
 | --- | --- | --- |
-| P1. Between 2 and 8 programs see the future | 2 of 41 (1 to 16%) | **Holds**, at its lower end |
+| P1. Between 2 and 8 programs see the future | 4 of 41 (4 to 23%): two by their own rule, two by a clock | **Holds** |
 | P2. At most one verdict changes | 0 of 41 (0 to 9%) | **Holds** |
-| P3. At least a quarter score rows chosen by the future | 29 of 41 (56 to 82%) | **Holds**. Counting only programs that lose 5% of their rows or more, it is 16 of 41 (26 to 54%) |
+| P3. At least a quarter score rows chosen by the future | 29 of 41 (56 to 82%) | **Holds**. Counting only programs that lose 5% of their rows or more, it is 17 of 41 (28 to 57%) |
 
 ## How it was tested
 
@@ -33,7 +33,7 @@ Nothing is edited on your pages. All lines at `bc7f460bc`.
 
 Both values describe the animal or how the tag sat, not its next move. A reader may accept them as known. Then a line on the page is enough. For T-1416 the choice of rows matters more than the values: on the 84 anchors that stay possible the gain is +.0001 as published and +.0146 repaired, still inconclusive.
 
-**Two more read some ten seconds ahead through a clock, not by their own rule**, and are not counted. Two depth records [skip a few seconds](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/next-click.md#a-clock-that-is-11-seconds-off). On `sw15_091a` it is 11.23 s, and after it the depths listed in the click file belong to a later moment. On `sw15_078c` clicks and depths skip together, by 9 to 17 s, so after it the usual offset to the other two tags of 19 March is wrong.
+**Two more read some ten seconds ahead through a clock, not by their own rule.** They count as well: the plan draws the line at 1% of the rows and makes no exception for clocks. The first version of this page left them out, which @DenisSergeevitch [found in review](https://github.com/DenisSergeevitch/whales2human/pull/2611). `peek.py` does not see them, since it cuts by the listed times. Two depth records [skip a few seconds](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/next-click.md#a-clock-that-is-11-seconds-off). On `sw15_091a` it is 11.23 s, and after it the depths listed in the click file belong to a later moment. On `sw15_078c` clicks and depths skip together, by 9 to 17 s, so after it the usual offset to the other two tags of 19 March is wrong.
 
 | | Rows | Score, before → after | Verdict |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ If only calls with three clicks count as heard, the planned verdict goes from "t
 | 95 | [join-order](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/join-order.md) | @khakhulin | 0 of 200 | by design: only moments with a return | inconclusive; scheduled forecast loses |
 | 103 | [size-reply](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/size-reply.md) | @Takexito | 0 of 267 | some non-replies | failed |
 | 104 | [deep-rise](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/deep-rise.md) | @Takexito | 0 of 384 |  | evidence gap |
-| 111 | [shallow-search](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/shallow-search.md) | @Waland2 | 0 of 68 |  | inconclusive |
+| 111 | [shallow-search](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/shallow-search.md) | @Waland2 | **5** of 68, by a clock |  | inconclusive |
 | 114 | [sonar-restart](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/sonar-restart.md) | @ildarshidullin-png | – | | not runnable: needs S148M |
 | 115 | [voice-stability](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/experiments/voice-stability.md) | @alitsvin | – | | not runnable: needs S58B |
 | 116 | [w02-before-crossing](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/w02-before-crossing.md) | @SeiOkami | 0 of 15 |  | inconclusive |
@@ -92,7 +92,7 @@ If only calls with three clicks count as heard, the planned verdict goes from "t
 | 119 | [opening-instability](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/opening-instability.md) | @pereponkin | 0 of 89 | 43 of 132 | failed |
 | 121 | [quorum-descent](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/quorum-descent.md) | @meowfield | **15** of 77 | 17 of 92 | inconclusive · 15 more forecasts are no longer built |
 | 123 | [subdivision](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/subdivision.md) | @ERuban | 0 of 927 | 34 of 961 | retire · S01 part only |
-| 124 | [social-brake](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/social-brake.md) | @siriusfreak | 0 of 200 |  | failed |
+| 124 | [social-brake](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/social-brake.md) | @siriusfreak | **10,484** of 255,554, by a clock |  | failed |
 | 129 | [wearer-heard-type](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/wearer-heard-type.md) | @cheack | 0 of 155 |  | failed |
 | 134 | [phrase](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/experiments/onset-order/phrase.md) | @Nafarion | 0 of 47 | 26 of 73 | no reliable gain |
 | 135 | [after-overlap](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/after-overlap.md) | @venglov | 0 of 200 | 55 of 1,344 | turn rule supported (exploratory) |
@@ -104,7 +104,7 @@ If only calls with three clicks count as heard, the planned verdict goes from "t
 | 173 | [complementary](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/complementary.md) | @Nafarion | 0 of 200 | 286 of 1,460 | failed · S01 panel |
 | 177 | [w01-listener-start](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/w01-listener-start.md) | @Serouce | 0 of 267 | 51 of 318 | failed |
 | 178 | [unfamiliar](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/unfamiliar.md) | @Waland2 | 0 of 60 | 16 of 76 | retire · stand-in for one table |
-| 181 | [split-switch](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/split-switch.md) | @storozhukkk | 0 of 7 | 0 of 7 (29 of 134 in the wider panel) | inconclusive |
+| 181 | [split-switch](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/split-switch.md) | @storozhukkk | 0 of 7 | 2 of 9 (48 of 153 in the wider panel) | inconclusive |
 
 ## What to take along
 
@@ -118,6 +118,7 @@ If only calls with three clicks count as heard, the planned verdict goes from "t
 - **More than planned.** The plan says up to 200 forecasts a program. Where the table shows more, all or most were tested.
 - **The tool did not find the late clocks.** By its page's clock T-1804 is clean. A reader who knew of the skip looked for it.
 - **The first version of this page**, public for half an hour on 24 December, said that the listed depths of `sw15_078c` are late too. They are not.
+- **Two counts were wrong until the review of @DenisSergeevitch.** The two programs with a wrong clock were named but not counted. And in number 181 I had missed two returns within a quarter of a second after the moment, which that program drops: 2 of 9, not 0 of 7. The other four programs with such a margin (37, 68, 119, 178) are counted right.
 - Seven of the 48 could not be judged: two are no forecasts, five need tables that we do not hold.
 
 ## Limits
