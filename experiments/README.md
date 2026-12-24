@@ -1487,6 +1487,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2194 · Timing did not improve seven-mark selection](id-partitiontempo.md)
+
 [T-2191 · Matching late waveforms to an earlier impulse](id-delaytail.md)
 
 [T-2183 · Joint selection of seven peaks](id-peakset.md)
