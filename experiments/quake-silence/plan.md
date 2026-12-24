@@ -114,3 +114,17 @@ About 3.3 GB was streamed for this plan, screening of other places included. The
 ## Added after the score, 24 December 2026
 
 Scored once, at the commit that follows this plan. Result: [T-2694](../../theories/failed/quake-silence.md). Nothing above was changed. `score.py` and `quake.py` are as they were in the plan's commit. `check.py` and `recount.py` were written afterwards.
+
+**Constants that the rules above leave out.** Added after the review, copied from `quake.py` and `reader.py`, which are unchanged since the plan's commit.
+
+- **Places** for distances: Hawaii 19.58 N, 156.02 W. Saipan 15.32 N, 145.46 E. Tinian 15.04 N, 145.75 E.
+- **Deployments** (`pipan_<place>_<number>`): Hawaii 02 07 09 10 11 17 18 19 20 22 23 26 27 28 29 30, Saipan 03 to 09, Tinian 03 04 05 06 07 09. An earthquake must fall between one hour after the first file begins and the start of the last file.
+- **Enough sound** (rule 4): at least 30 one-second levels before the origin time, and levels for at least half of the seconds after it. The first second of each recorded block is left out.
+- **Low bands:** Butterworth filters of order 4, one way, the mean taken off. Level = 10 · log10 of the mean square of the raw samples in a second.
+- **Click band:** Butterworth, order 4, both ways. Energy in steps of 1 ms, smoothed over 3 ms. The usual noise is the middle value of each 2 s, joined by straight lines.
+- **A short sound** is the highest point within 30 ms on each side, over 9 dB, with at most 25 ms of the 61 ms around it within 6 dB of the top.
+- **A steady row** may skip one click (a gap twice as long), never two in a row. Each gap is within 15% of the one before. The spread (SD) of the logs of the gaps is at most 0.15.
+- **First look:** the piece must hold at least 8 s. **Pieces** of 10 s are cut from the start of each recorded block inside the five minutes, and a shorter rest is dropped.
+- **Moment 0 of a made-up time** is the distance / 6 km/s after its clock time. Days for made-up times are drawn with seed 20261224.
+
+**Correction.** The hearing abstract at doi 10.1121/1.417650 is by Nachtigall, Au and Pawloski (1996). The planted halving above halves every counted sound, whales or not, so the 98% and 81% are too high. `verify.py` is the second agent's check, `later.py` our check of its points.
