@@ -94,3 +94,7 @@ An earlier version asked p < .05 and gave 7.5% false yeses in 200 tables. We low
 - The conversations are those of the annotators. If one whale keeps its number over a short pause, our cut throws good steps away.
 - A number can still hold two whales inside a conversation. We do not test that here.
 - Nothing about hearing or intent.
+
+## Note added before the score
+
+Two of the 37 conversations of `sw061b00` (57 and 58) list only the wearer. So the numbers of the other whales run without a gap in all **35** conversations that have any, and number 2 is in all 35. The count above says 37 because an empty list has no gap. The program is unchanged.
