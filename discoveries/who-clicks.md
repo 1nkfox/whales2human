@@ -1,6 +1,6 @@
 # T-2686 · Two male sperm whales can be told apart by the pulses in their clicks, checked by where the clicks came from
 
-**Two males click at once off northern Norway. The spacing of the pulses in the clicks tells which of them we hear: at hydrophones kilometres away in 851 of 922 cases (92%, chance 50%), and one to three minutes later in 2,078 of 2,473 (84%). His pace gets 59%, his loudness 58%.** All rules were public before any of the 38 test nights was opened.
+**Two males click at once off northern Norway. The spacing of the pulses in the clicks tells which of them we hear: at hydrophones kilometres away in 851 of 922 cases (92%, chance 50%), and one to three minutes later in 2,078 of 2,473 (84%). His pace gets 59%, his loudness 58%.** All rules were public before any voice or direction of the 38 test nights was measured.
 
 **It holds for two males that can be read and differ by .1 ms or more, for up to three minutes.** 38% of the trains of clicks can be read. These are hunting clicks, not codas, and three nights give most of the cases.
 In the Atlantic, where another person had measured the spacing, a first look finds the right whale again in 40 of 48 (83%), on 8 encounters.
@@ -76,9 +76,9 @@ We see that too. Read from one click of the later whale, the voice is right in 6
 ## Does the other male stop too? Not decided
 
 - **The count.** 14 of 84 pairs, 11% expected. Without 7 December, where 4 of 5 did, 13% and p = .64.
-- **A lead, not a result.** The two other ways to measure give 16 of 77 and 21 of 81. The last would have passed, but the verdict was tied to the first.
+- **A lead, not a result.** The two other ways to measure give 16 of 77 (p = .005, but .28 without 8 December) and 21 of 81 (p = .012, and .049 without 7 December). The last would have passed, but the verdict was tied to the first way.
 - **Nothing in order.** 8 of 70, and 6 of 61 and 4 of 60 the other ways, each below what is usual. If there is something, they stop at one moment. Food that moves away would do that too. Noise rose by .8 dB in the middle when they stopped together and by .2 dB when not ([checks](../experiments/who-clicks/checks.txt)).
-- **Its planned neighbours** show nothing either. Both begin within ten minutes of each other: 16 of 128, 10% expected. Males heard at the two groups, 4 km apart, end together in 3 of 72 (12% expected, p = .07) and begin together in 8 of 119 (10% expected).
+- **The planned side counts** show nothing either. Both begin within ten minutes of each other: 16 of 128, 10% expected. Males heard at the two groups, 4 km apart, end together in 3 of 72 (12% expected, p = .07) and begin together in 8 of 119 (10% expected).
 - **Little reach.** We had 84 pairs, not the 135 we planned with. In [made-up seasons of this size](../experiments/who-clicks/power-season.txt) a habit of 10% passes in 45 of 200, one of 25% in 134. So this does not say that they do not react.
 - **Whether the same males stay for some nights** is open too: p = .10, and .04 when the spacing is read the other way. The difference stays between .11 and .16 if voices count as one at up to .04, .05 or .06 ms.
 - **Looked for before the score,** on the nights that chose the rules: whether a neighbour's pace, arrival or silence changes the other's pace, course or clicking. [Nothing stood out](../experiments/who-clicks/plan.md#already-seen).
