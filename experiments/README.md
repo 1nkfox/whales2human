@@ -2300,6 +2300,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2252 · Spectral fractions lost four Remote answers and gained none on S04](id-poolrank.md)
 
+[T-2300 · The full autocorrelation profile resolved five of six lag ties incorrectly](id-namecurve.md)
+
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
