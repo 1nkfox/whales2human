@@ -169,6 +169,7 @@ Question 5 is the only one about a listener, so its reach was worked out before 
 - Agreement by nights apart, and question 4 with .04, .05 and .06 ms in place of .03.
 - [checks.py](checks.py): how many trains and pairs can be read, how long the voice holds along one direction while nobody else is heard, question 2 for each of the three minutes, and noise before and after males fall silent together. A ship could hide both.
 - [curves.py](curves.py), added on 25 December before the score: question 1 without reading any voice. The whole curve of rule 10 from 5.75 ms on is compared, as log(1 + h), by plain correlation. On development nights that too gives 160 of 166.
+- [parts.py](parts.py), added on 25 December before the score: questions 1 and 2 by group, before and after hydrophone B3 was placed again, by how far apart the voices are, by the number of whales, with a stricter rule for echoes, and among males that are equally loud and equally fast.
 - [fewer.py](fewer.py): question 2 when the later whale gives only 1 to 40 clicks and one hydrophone hears them.
 - [recount.py](recount.py): the scores by a second program, written by another agent from the words of the first version.
 - **The first version's limit of 4 ms in rule 5** in place of 40.
@@ -211,7 +212,7 @@ P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pyyaml==6
 "${P[@]}" -I $E/voices.py "$D/clicks" "$D/bottom_hydrophones.yaml" voices.csv 8 $E/files.txt
 "${P[@]}" -I $E/score.py voices.csv && "${P[@]}" -I $E/recount.py voices.csv
 "${P[@]}" -I $E/other_voice.py "$D/clicks" "$D/bottom_hydrophones.yaml" other.csv 8 $E/files.txt && "${P[@]}" -I $E/score.py other.csv
-"${P[@]}" $E/checks.py voices.csv "$D/clicks"
+"${P[@]}" $E/checks.py voices.csv "$D/clicks" && "${P[@]}" $E/parts.py voices.csv
 "${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$D/bottom_hydrophones.yaml" $E/files.txt 8
 "${P[@]}" $E/planted.py "$D/bottom_hydrophones.yaml"
 "${P[@]}" $E/power.py development.csv
