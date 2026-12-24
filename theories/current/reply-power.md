@@ -2,7 +2,7 @@
 
 **These recordings speak against a strong link in most of the tests, and against doubled odds of a reply in 13 of 14.** Twenty questions about replies were asked of the same seven dates off Dominica. Nineteen were set aside, and all twenty withdrew the claim about how much they could see. We planted effects of known size and applied each test's own corrected rule.
 
-- **A link of .3** (partial correlation of cue and reply beyond the baseline): 16 of 20 tests would have found it or rule it out. **Fourteen pass clearly. T-257 and T-264 are close to the limit**, and an independent recount puts T-264 just over it. That would leave 15, the fewest the plan calls *mostly fair*.
+- **A link of .3** (partial correlation of cue and reply beyond the baseline): 16 of 20 tests would have found it or rule it out. **Fourteen pass clearly. T-257 and T-264 are close to the limit.** A second [independent recount](#an-independent-recount) with 10,000 worlds passes both. Without either one 15 would remain, the fewest the plan calls *mostly fair*.
 - **A doubling of the odds of yes** for each standard deviation of the cue, checked after the planned result: the recordings speak against it in 13 of 14 yes/no tests. T-251 stays open. In three of the 13 this rests on one date.
 
 No verdict of a page changes here. The size .3 can be a very strong effect, see [below](#how-strong-is-3).
@@ -86,17 +86,21 @@ All of this was done after the results were known. The planted doubling is the s
 
 After this page was merged, @YevgeniyMovsesov's agent [rebuilt 19 of the 20 tests](https://github.com/DenisSergeevitch/whales2human/pull/2103) from the plan and the page, without reading our programs. 17 match the published scores exactly. It planted effects in 18 of them.
 
-- **It counts one test fewer:** 15 of 20 with our readings of the two it left out, exactly the limit for *mostly fair*. T-264 fails there with 4.7% / 5.2% (shared / own), against 3.6% / 3.5% in our 1,000 worlds.
+- **It first counted one test fewer:** 15 of 20 with our readings of the two it left out, because T-264 had 4.7% / 5.2% (shared / own) in 1,000 worlds, against 3.6% / 3.5% in ours. *Its author has withdrawn the 5.2%, see below.*
 - **We then drew 10,000 worlds for the four tests nearest to the limit of 5%.** The rule and program are the same.
 
 | Worlds as poor as the real gain, at .3 | Shared | Own | Reading |
 | --- | ---: | ---: | --- |
-| [T-264](../failed/regularity-following.md) | 4.9% | 3.9% | On the limit |
+| [T-264](../failed/regularity-following.md) | 4.9% | 3.9% | Passes, close to the limit |
 | [T-250](../failed/change-following.md) | 3.4% | 4.1% | Passes |
 | [T-257](../failed/matched-repeats.md) | 3.2% | 4.0% | Passes |
 | [T-268](../failed/switch-contagion.md) | 5.3% | 2.8% | Stays borderline |
 
-With 10,000 worlds the error is about .2 points, so T-264 cannot be told from 5%. (Six shared worlds of T-257 gave no fit and are not counted as poor.) **So *mostly fair* holds, with nothing to spare.** If T-264 and one more test failed, the planned reading would be *mixed*.
+(Six shared worlds of T-257 gave no fit and are not counted as poor.)
+
+- **A second recount agrees.** @YevgeniyMovsesov's agent [rebuilt these four tests again](https://github.com/DenisSergeevitch/whales2human/pull/2601) from the plan and drew 10,000 worlds. T-264 has 4.7% / 3.7%, T-250 3.5% / 3.9%, T-257 3.9% / 2.2% and T-268 5.8% / 3.5%. All four readings are ours: the first three pass and T-268 stays borderline. The earlier 5.2% for T-264 came from 1,000 worlds and is withdrawn there.
+- **The size of the planted effect is itself a draw.** The plan sets it from the median of 21 draws. The second recount found that other starts of these 21 move a share by up to 2 points, far more than the .2 points of 10,000 worlds that this page gave as the error. T-264 passed there in 39 of 40 such starts. We ran our program with ten starts, 3,000 worlds each: 3.1 to 5.0% shared, median 4.4%, and 2.9 to 4.2% own, median 3.3%. Two of the ten are over the limit by one world (151 of 3,000). The published start is one of the ten and plants one of the weakest effects (.30, the others up to .34), so it is on the strict side.
+- **So *mostly fair* holds with 16 of 20, and T-264 is the least sure of them.** If it and one more test failed, the planned reading would be *mixed*. T-268 is not among the 16.
 
 - **The recount finds a planted .3 much more often in some tests:** 44 / 47 of 60 worlds against our 12 / 18 for T-253, 43 / 48 against 23 / 27 for T-251, 40 / 43 against 29 / 29 for T-264. **The controls are a likely reason.** The tests shuffle a cue only among calls of one date *and* one class of click count, and rotate it only within one recording and voice. This page did not say so, and the recount was built from its text. With looser controls, a shuffle anywhere in the date and a rotation of the whole date, our own worlds come close to the recount (post hoc, shared / own):
 
@@ -104,10 +108,10 @@ With 10,000 worlds the error is about .2 points, so T-264 cannot be told from 5%
 | --- | ---: | ---: | ---: |
 | T-253 | 12 / 18 | 42 / 38 | 44 / 47 |
 | T-251 | 23 / 27 | 49 / 47 | 43 / 48 |
-| T-264 | 29 / 29 | 46 / 47 | 40 / 43 |
+| T-264 | 29 / 29 | 46 / 47 | 40 / 43, second recount 42 / 41 |
 | T-262, for comparison | 59 / 58 | 59 / 59 | not listed in the note |
 
-We have not seen the code of the recount, so this is not confirmed. The *found* column above stands, because it uses the controls of the real tests. It also shows a price: strict controls keep part of a real effect, for T-253 most of it in the shuffle and for T-251 in the rotation.
+The second recount tried both for T-264 and found 24 / 28 with the tests' own controls and 42 / 41 with looser ones. That supports the explanation for this test. T-251 and T-253 were not rebuilt. The *found* column above stands, because it uses the controls of the real tests. It also shows a price: strict controls keep part of a real effect, for T-253 most of it in the shuffle and for T-251 in the rotation.
 
 - With no effect it gave SUPPORT in 2 of 2,160 worlds, we had 0 of 2,400. It rules out doubled odds by the gain in 9 of 13 tests, where our gain count had 8.
 
