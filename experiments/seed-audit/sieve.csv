@@ -2,7 +2,7 @@ program,arguments,page,result,reading,reason
 experiments/after-tagging/checks.py,$D/S06,experiments/README.md,p,side result,"a row beside the score, no vote in the plan"
 experiments/beat_never_met.py,,experiments/README.md,p,second round,see votes.csv
 experiments/before-speaking/score.py,$D/retagged/codas.csv $D/S06 --planted,experiments/before-speaking/README.md,number,tests the program,"planted or made-up data, or a count of false alarms"
-experiments/before-speaking/score.py,$D/retagged/codas.csv $D/S06 --real,experiments/before-speaking/README.md,p,tests the program,"planted or made-up data, or a count of false alarms"
+experiments/before-speaking/score.py,$D/retagged/codas.csv $D/S06 --real,experiments/before-speaking/README.md,p,another part of the rule decides,real calls. The main p of the wearer's own calls stays at .192 to .200 (limit .025). What crossed .01 is a guard on the calls of others without one tag
 experiments/blind_audio_w01_check.py,--rows experiments/blind-audio-w01-rows.tsv --sha experiments/blind-audio-w01-archives.sha256 --r2-rows experiments/blind-audio-w01-r2-rows.tsv --r2-sha experiments/blind-audio-w01-r2-archives.sha256,experiments/README.md,p,side result,"a row beside the score, no vote in the plan"
 experiments/blind_audio_w01_r2_replay.py,--r1-rows experiments/blind-audio-w01-rows.tsv --r2-rows experiments/blind-audio-w01-r2-rows.tsv,experiments/README.md,p,side result,"a row beside the score, no vote in the plan"
 experiments/breath-ahead/more.py,$D/clall.txt ListOfTagsUsed.txt,experiments/breath-ahead/README.md,p,side result,"a row beside the score, no vote in the plan"
@@ -101,9 +101,9 @@ experiments/sleeping-heart/check.py,$D/S06,experiments/sleeping-heart/README.md,
 experiments/small_caller_rise_power.py,--retag $D/S19A/dswp-2014-2016-retagged-maor-2025.csv --tags $D/S06,experiments/README.md,near,tests the program,"planted or made-up data, or a count of false alarms"
 experiments/stillness.py,$D,experiments/README.md,p,far from its limit,"p .004 and .005, limit .025"
 experiments/stroke_range.py,$D,experiments/README.md,number,not a p,"an error bar, a share or a mean that happens to cross .05"
-experiments/swim-rhythm/bouts.py,$D/retagged/codas.csv $D/S06,experiments/swim-rhythm/README.md,number,tests the program,"planted or made-up data, or a count of false alarms"
+experiments/swim-rhythm/bouts.py,$D/retagged/codas.csv $D/S06,experiments/swim-rhythm/README.md,number,side result,a second look at real calls after the score. Its twelve p stay at .088 or above. The crossing is a trial on planted calls
 experiments/swim-rhythm/check.py,$D/retagged/codas.csv $D/S06,experiments/swim-rhythm/README.md,near,side result,"a row beside the score, no vote in the plan"
-experiments/swim-rhythm/score.py,$D/retagged/codas.csv $D/S06 --planted,experiments/swim-rhythm/README.md,number,another part of the rule decides,"the calls of other whales pass too, so it is not shown"
+experiments/swim-rhythm/score.py,$D/retagged/codas.csv $D/S06 --planted,experiments/swim-rhythm/README.md,number,tests the program,"planted or made-up data, or a count of false alarms"
 experiments/swim-rhythm/score.py,$D/retagged/codas.csv $D/S06 --real,experiments/swim-rhythm/README.md,near,another part of the rule decides,"the calls of other whales pass too, so it is not shown"
 experiments/sync_buildup.py,--dialogues $D/S01/sperm-whale-dialogues.csv,experiments/README.md,p,another part of the rule decides,the page gives the range over seeds and calls it unresolved
 experiments/tempo-roles/diagnostics.py,$D/S19A/roles.csv,theories/current/tempo-roles.md,number,not a p,"an error bar, a share or a mean that happens to cross .05"
@@ -120,14 +120,14 @@ experiments/two-animals-tempo/posthoc.py,$D/S19A/dswp-2014-2016-retagged-maor-20
 experiments/two-animals-tempo/scale.py,posthoc $D/S19A/dswp-2014-2016-retagged-maor-2025.csv,experiments/README.md,number,side result,a second look after the score
 experiments/w01_listener_start.py,$D/S01/sperm-whale-dialogues.csv,experiments/README.md,p,side result,"a row beside the score, no vote in the plan"
 experiments/w02_companions.py,--dialogues $D/S01/sperm-whale-dialogues.csv --tags $D/S06,experiments/README.md,near,side result,"a row beside the score, no vote in the plan"
-experiments/w04_tail_repeat.py,$D/S01/sperm-whale-dialogues.csv,experiments/README.md,number,tests the program,"planted or made-up data, or a count of false alarms"
+experiments/w04_tail_repeat.py,$D/S01/sperm-whale-dialogues.csv,experiments/README.md,number,side result,"the score of the real calls is in the same command and does not move: S .0854 and .0971, REPEATS and HOLDS with three other seeds. The moving lines are its trial on planted merges"
 experiments/w04_tail_repeat.py,$D/S01/sperm-whale-dialogues.csv --calibrate,experiments/README.md,number,tests the program,"planted or made-up data, or a count of false alarms"
 experiments/w04_tail_transfer.py,--dialogues $D/S01/sperm-whale-dialogues.csv --calibrate,experiments/README.md,number,tests the program,"planted or made-up data, or a count of false alarms"
-experiments/weber-openwhale/score.py,,experiments/README.md,number,tests the program,"planted or made-up data, or a count of false alarms"
+experiments/weber-openwhale/score.py,,experiments/README.md,number,side result,"the slopes of the real calls do not move, their intervals by .04 at most. The crossing is the slope of a made-up set"
 experiments/which-ear/moment.py,$D/retagged/codas.csv $D/S06,experiments/which-ear/README.md,p,side result,"a row beside the score, no vote in the plan"
 experiments/which-ear/score.py,$D/retagged/codas.csv $D/S06 --real,experiments/which-ear/README.md,p,second round,see votes.csv
 experiments/who-bends-first/checks.py,$D/S06,experiments/README.md,near,side result,"a row beside the score, no vote in the plan"
 experiments/who-waits/checks.py,$D/S06,experiments/README.md,near,side result,"a row beside the score, no vote in the plan"
 experiments/without_091.py,$D,experiments/README.md,near,side result,a second look after the score
 experiments/woken/score.py,$D/retagged/codas.csv $D/S06 --planted,experiments/woken/README.md,number,tests the program,"planted or made-up data, or a count of false alarms"
-experiments/woken/score.py,$D/retagged/codas.csv $D/S06 --real,experiments/woken/README.md,near,tests the program,"planted or made-up data, or a count of false alarms"
+experiments/woken/score.py,$D/retagged/codas.csv $D/S06 --real,experiments/woken/README.md,near,another part of the rule decides,real starts. The main p stays at .203 to .211 (limit .05). What lies near .04 is a look without one tag
