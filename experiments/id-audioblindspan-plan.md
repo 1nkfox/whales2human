@@ -1,7 +1,7 @@
 # Does knowing the marked span repair a whole-clip search?
 
-Exploratory @alitsvin follow-up to audioblindpulse 9248d3f8d and
-audioblindorigin 9041dd777 on the same recordings. Blindpadding
+Exploratory @alitsvin follow-up to audioblindpulse 55cb16dfe and
+audioblindorigin 3ddf22633 on the same recordings. Blindpadding
 predicted labels from margins, markcompetition tested worksheet
 competition on Remote and S04, and #2175 searched seven peaks using
 approximate boundaries. Here compare the same five-pick selector

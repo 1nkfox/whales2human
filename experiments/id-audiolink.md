@@ -62,6 +62,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Tracking unmatched picks](id-audioblindorigin.md) links 23 of 130 extra query peaks to a different catalogue label within 88 samples across all tied alignments. Only one matches exactly. These links cannot identify the emitter.
 
+[Supplying the series duration](id-audioblindspan.md) yields 97 of 215 marks versus 85 across whole clips. Centering the window with the same known width reproduces every endpoint-informed choice. Of 130 unmatched peaks, 95 were inside the series.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466

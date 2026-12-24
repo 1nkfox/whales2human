@@ -45,8 +45,8 @@ boundaries and a duration estimate available before the search.
 
 [Code](id_audioblindspan.py) · [Coverage by day](id-audioblindspan-coverage.csv) · [Scores and changes](id-audioblindspan-scores.csv)
 
-The replay checks the audioblindpulse 9248d3f8d selections and scores,
-#2141 components, #2144 marks and 362 [S07](../SOURCES.md#s07-wham-clips)
+The replay checks the audioblindpulse 55cb16dfe selections and scores,
+#2534 components, #2144 marks and 362 [S07](../SOURCES.md#s07-wham-clips)
 waveform digests. A second implementation verifies greedy selection by
 repeated suppression. Earlier references never move. Credit to the
 Dominica Sperm Whale Project via Paradise et al. and Sharma et al.
@@ -54,5 +54,5 @@ Dominica Sperm Whale Project via Paradise et al. and Sharma et al.
 and shift_samples compare the two restricted starts summed over clips.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioblindspan.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioblindspan.py ../inputs
 ```

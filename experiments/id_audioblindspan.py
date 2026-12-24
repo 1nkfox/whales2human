@@ -25,9 +25,9 @@ def write(key,rows):
         out.writerows(rows)
 
 
-root,work = Path(sys.argv[1]),Path(sys.argv[2])
+root = Path(sys.argv[1])
 def study(key,name,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read(here/f'id-{key}-{name}.csv',digest)
 
 
 inventory = {int(r['clip']):r for r in study('audioblindpulse','clips','e5af30e8fdb84941e73f77712502a23655f516d2632396ed901377cf9cad79d5')}
