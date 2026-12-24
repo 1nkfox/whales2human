@@ -1599,6 +1599,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2219 · Early spectral matching did not resolve ambiguous inter-array timing](id-lagrescue.md)
 
+[T-2238 · Train descriptors failed to predict fragmentation consistently on unseen dates](id-newdonor.md)
+
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-2227 · Independent recording eligibility left 14 false links in 36 missing cases](id-ipiprospect.md)

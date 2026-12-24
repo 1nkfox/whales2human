@@ -1962,6 +1962,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2219](https://github.com/DenisSergeevitch/whales2human/pull/2219). No discovery changed. [T-2219](theories/failed/id-lagrescue.md) The second panel lost under every date omission.*
 
+*Reviewed 2026-12-23 in [#2238](https://github.com/DenisSergeevitch/whales2human/pull/2238). No discovery changed. [T-2238](theories/failed/id-newdonor.md) Under background-date weighting the score worsened from 0.1841 to 0.1886.*
+
 *Reviewed 2026-12-22 in [#1201](https://github.com/DenisSergeevitch/whales2human/pull/1201). No discovery changed. [T-1201](theories/failed/id-verification.md) The robustness test failed.*
 
 *2026-12-22 · @Nafarion · [#1275](https://github.com/DenisSergeevitch/whales2human/pull/1275). No discovery changed. [Caller by type](theories/current/caller-by-type.md) favored 5R1 over 1+1+3, but matching historical age and unit erased the gain over guessing. Reused catalogue IDs cannot establish listener recognition.*
