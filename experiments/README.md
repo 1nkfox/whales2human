@@ -2115,6 +2115,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2254 · Reviewing the weakest peak found more mismatches than recurring waveform shape](id-detectionreview.md)
 
+[T-2269 · File centering improved peak contrast transfer but lost to gap alone on Remote](id-filecontrast.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-2253 · Weakest peak screening retained more inexact worksheet groups](id-controlgate.md)
@@ -2290,6 +2292,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2231 · Close agreement screened three of eight large simulated spacing errors](id-plantedrisk.md)
 
 [T-2210 · Verification depended on same-name training pairs](id-positivehold.md)
+
+[T-2266 · The largest height gap beat source prevalence but missed most marked Remote seconds](id-gapempty.md)
 
 [T-1438 · Pulse delay after resampling](id-grid.md)
 
@@ -48600,6 +48604,21 @@ for f in sonar_wait checks recount own_call onset after_review second_review; do
 ```
 
 Expect −8 s, p .61, and +3 s, p .44, both `not shown`. `own_call.py` and `onset.py` were written after the score, `after_review.py` after the maintainer's review. It finds 12 of 114 starts on two tags and gives +15 s, p .24, without the 11 that begin on both. `second_review.py` answers a later review: without the shift on 091a or without 106b the answers stay. No step is manual.
+
+## Memory or dive
+
+[T-2265](../theories/failed/memory-or-dive.md) · [Plan](memory-or-dive/plan.md) · NumPy and SciPy, pandas for the second program. Inputs: the [S19A](../SOURCES.md#s19a-retagged-deployment) table and 22 files of [S06](../SOURCES.md#s06-depth-and-posture), [hashes](memory-or-dive/S06.sha256).
+
+```sh
+E=experiments/memory-or-dive
+python3 -I $E/score.py S19A.csv S06 --count
+for w in phase phase_placebo mem0 mem0.1 mem0.15 mem0.3 whale bout; do python3 -I $E/gate.py S19A.csv S06 $w 200; done
+python3 -I $E/score.py S19A.csv S06 --score
+python3 -I $E/score.py S19A.csv S06 --score --fine
+python3 -I $E/check.py S19A.csv S06
+```
+
+Expect a gain of +0.0749 without phase and +0.0749 with it from both programs, +0.0658 with finer phases, and PASS for all eight worlds. Each world takes about a minute, the scores less than two.
 
 ## Neighbour style
 [Finding](../theories/current/neighbour-style.md) · [plan](neighbour-style-plan.md). Needs Python 3.10 or later with NumPy and SciPy, `pacific_coda_data.csv` from

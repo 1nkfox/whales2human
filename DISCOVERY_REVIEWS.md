@@ -2079,6 +2079,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2254](https://github.com/DenisSergeevitch/whales2human/pull/2254). No discovery changed. [T-2254](theories/failed/id-detectionreview.md) Unmatched peaks can represent real clicks. Edge audio is reused across windows.*
 
+*Reviewed 2026-12-23 in [#2269](https://github.com/DenisSergeevitch/whales2human/pull/2269). No discovery changed. [T-2269](theories/failed/id-filecontrast.md) This offline procedure uses the whole recording. Centering performed worse on files with a majority of marked seconds.*
+
 *Reviewed 2026-12-23 in [#1814](https://github.com/DenisSergeevitch/whales2human/pull/1814). No discovery changed. [T-1814](theories/failed/id-sequence.md) Nearest acoustic triples also left total known hits unchanged at 105/132.*
 
 *Reviewed 2026-12-23 in [#1968](https://github.com/DenisSergeevitch/whales2human/pull/1968). No discovery changed. [T-1968](theories/failed/id-bearingpool.md) Delay missed the 5% goal and lost to level on both channels.*
@@ -2292,6 +2294,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#2231](https://github.com/DenisSergeevitch/whales2human/pull/2231). No discovery changed. [T-2231](theories/current/id-plantedrisk.md) All three avoided errors came from quiet hosts. Matching retention by recorder and background weakened the advantage.*
 
 *Reviewed 2026-12-23 in [#2210](https://github.com/DenisSergeevitch/whales2human/pull/2210). No discovery changed. [T-2210](theories/current/id-positivehold.md) Removing both positive and negative pairs instead produced 66 hits and 83 errors. This diagnostic uses known query labels.*
+
+*Reviewed 2026-12-23 in [#2266](https://github.com/DenisSergeevitch/whales2human/pull/2266). No discovery changed. [T-2266](theories/current/id-gapempty.md) Adding peak contrast failed to transfer. Unmarked seconds are not verified silence.*
 
 *Reviewed 2026-12-22 in [#1438](https://github.com/DenisSergeevitch/whales2human/pull/1438). No discovery changed. [T-1438](theories/current/id-grid.md) This is a numerical improvement on the same sound.*
 
@@ -3822,6 +3826,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 *Reviewed 2026-12-23 by @IvanMihienko in [#1776](https://github.com/DenisSergeevitch/whales2human/pull/1776). No discovery changed. [T02 · Middle share on return](theories/failed/elastic-return.md) asked whether the latest other voice's four-click opening improves the forecast of the middle-gap share of the next marked opening. On 215 scored returns from seven reused S01 dates, the 20% update beat repeating the role's last opening (1.542 vs 1.624 percentage points) but lost to duration-matched local context (1.508) and missed the frozen 0.25-point saving, so the rule is retired. The S19A reannotation and both clock shifts gave the same verdict. No progress check moves.*
+
+*Reviewed 2026-12-23 in [#2265](https://github.com/DenisSergeevitch/whales2human/pull/2265). No discovery changed and the progress bar is unchanged. [Older codas and dive phase](theories/failed/memory-or-dive.md): a caller's older codas help forecast its next kind as much with its dive phase known as without. This rules out one explanation and does not show memory. It concerns the caller only, on days used before.*
 
 *Reviewed 2026-12-22 for the identity near PR [#1334](https://github.com/DenisSergeevitch/whales2human/pull/1334). No discovery changed and the progress bar is unchanged. Whether clans [avoid a neighbour's identity codas where they meet](theories/current/identity-near.md) is unresolved.*
 2026-12-22 · [#1589](https://github.com/DenisSergeevitch/whales2human/pull/1589) · No discovery changed. [T02 · Cross-call pace change](theories/failed/third-pull.md) failed the date omission check on reused recordings.
