@@ -52,7 +52,7 @@ Inside each qualifying `(date, group_key, coda_type)` cell (`n >= 10`, `*NOISE*`
 ## What this audit shows and what it does not show
 
 1. **Gap-independence null vs. tempo-rhythm coupling:** Observed `rho(tempo, SD(ln ICI))` departs strongly from a gap-position independence null in `S782M` uneven (`−0.137`), `S01` uneven (`+0.095`), `S19A` uneven (`+0.145`), and `S02` even (`−0.133`), while `S01` uneven excluding `1+1+3` does not hold up under `min_ICI > 0.050 s` (`p = .0919`). However, because column-shuffling destroys shared tempo variance and tempo-independent shape covariance, a no-coupling residual-profile surrogate reproduces similar departures and fires the frozen gate. This audit therefore provides **no evidence about tempo-rhythm coupling either way**.
-2. **Next step:** Testing tempo-rhythm coupling directly requires a null that preserves realistic shape covariance while breaking only the tempo-to-shape link (such as pairing each coda's tempo with an independently permuted residual log-profile), or testing leave-one-gap-out elasticity on single localized callers outside Dominica (`>= 10` dates).
+2. **Next step:** Testing tempo-rhythm coupling directly requires a null that preserves realistic shape covariance while breaking only the tempo-to-shape link (such as pairing each coda's tempo with an independently permuted residual log-profile, whose expected correlation is zero and thus resembles the zero-null test of `T-2459`), or testing leave-one-gap-out elasticity on single localized callers outside Dominica (`>= 10` dates). New single-caller deployments outside Dominica would separate within-whale tempo-shape coupling from multi-caller mixture variance on unseen encounters and avoid the `S01`/`S19A` overlap.
 
 ## Verification
 
