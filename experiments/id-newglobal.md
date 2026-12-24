@@ -50,7 +50,7 @@ with no independent source confirmation.
 
 ## Reproduction
 
-Run `../inputs/env/bin/python -IB experiments/id_newglobal.py ../inputs`.
+Run `python3 -IB experiments/id_newglobal.py ../inputs`.
 Uses the Dominica Sperm Whale Project [S01](../SOURCES.md#s01-dominica-dialogues)
 catalogue. Reproduces offerglobal's supplied-type #2333 check
 (65 correct, 173 incorrect) and newcaller 7e3fa5001's 1,946 local

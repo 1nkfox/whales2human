@@ -32,4 +32,4 @@ dates from new comparisons on old dates. Omit each test date
 without refitting. Lack of mixed first-day support prevents claims
 about truly unseen names. No independent identity claim.
 
-Run `../inputs/env/bin/python -IB experiments/id_newglobal.py ../inputs`.
+Run `python3 -IB experiments/id_newglobal.py ../inputs`.

@@ -46,6 +46,8 @@ or behavior from Gero and colleagues' catalogue labels.
 
 [Historical variability](id-newscatter.md) requires at least three reference days for the nearest candidate. Only 43 of 1,066 missing-template calls have that support and just one has an eligible comparison in its cell. No first appearance remains comparable.
 
+[Removing the unit restriction](id-newglobal.md) extends coverage to 109 missing-template calls on 13 dates. Among calls from IDs on their first recorded date only 84 of 793 qualify, and the normalized shape score gives an AUC of 0.491 by date.
+
 ## Replay
 
 From the repository root use Python 3.11 and `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)). The script verifies the input checksum.
