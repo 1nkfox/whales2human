@@ -3039,6 +3039,10 @@ python3 -I experiments/recipient_latency.py --self-check
 
 The default preserves the original **127 unique recipient starts**, 24 fast and 103 slow cues, 63 starts within two seconds, gain 0.046205 log² and pooled coefficient -0.669878. The `--exclude-disputed` sensitivity excludes 41 cross-tag disputed wearer cues before pairing (only one reaches the candidate set), giving **126 unique starts**, 23/103 fast/slow, 62/126 short starts, gain 0.039539 log² and coefficient -0.601574. Both results are inconclusive; see the result page for exclusions, uncertainty and counterexamples.
 
+## Galápagos short-coda date weighting
+
+[T-201 follow-up](https://github.com/DenisSergeevitch/whales2human/pull/2516) · [Plan](galapagos-date-weight-plan.md) · [Result and replay](galapagos-date-weight.md). On previously used S03 and historical S02 dates the equal-date share of codas with at most five clicks differed by 22.08 percentage points. Under twofold bounds on each date's weight, the worst-case gap was +1.84 points and could cross zero at a 2.1363 multiplier. Dropping 1987 reversed the twofold result.
+
 ## Galapagos clan mixture
 
 [Plan](galapagos-clan-mixture-plan.md) · [analysis](galapagos_clan_mixture.py) · [independent check](galapagos_clan_mixture_check.py) · [result](../discoveries/galapagos-clan-mixture.md).
