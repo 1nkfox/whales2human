@@ -116,7 +116,12 @@ python3 -I sound.py list files.json
 python3 -I sound.py take files.json out && python3 -I tables.py out     # 2.2 GB read, 50 minutes
 python3 -I plant.py files.json                                          # 25 MB, 6 minutes
 python3 -I second.py read files.json                                    # 0.5 GB, 12 minutes
+# six files to compare with, see below
+python3 -I sha_sample.py                                                # 3 GB read, SHA-256 of six files
+python3 -I sample_positions.py                                          # their 43 pieces measured again
 ```
+
+**Compare the intervals with the sound.** [sha256-sample.csv](../../experiments/pacific-pace-hour/sha256-sample.csv) pins six files by SHA-256: for Wake, Saipan and Pearl and Hermes Reef the two with the most measured intervals. They are chosen for that and are not a random sample. Each was read whole once and has the MD5 the archive gives. [sample-positions.csv](../../experiments/pacific-pace-hour/sample-positions.csv) says where their 43 measured pieces begin, in samples of the decoded file. **Use that column and not `second` of pieces.csv:** `second` is time by the recorder's clock, and the recorder pauses. Read again from the archive with the same program, all 43 give the same interval and number of clicks ([output](../../experiments/pacific-pace-hour/sample_positions.txt)). That repeats the reading, not the method.
 
 **Credit.** NOAA Pacific Islands Fisheries Science Center (2021), *Pacific Islands Passive Acoustic Network (PIPAN) 10kHz Data*, NOAA National Centers for Environmental Information, [doi:10.25921/Z787-9Y54](https://doi.org/10.25921/Z787-9Y54), accessed 24 December 2026. Public domain (CC0 1.0) by the [data.gov record](https://catalog.data.gov/dataset/pacific-islands-passive-acoustic-network-pipan-10khz-data). Names, sizes and MD5 of the files behind the 3,155 pieces, as the archive lists them: [files.csv](../../experiments/pacific-pace-hour/files.csv). No sound is passed on. That sperm whales are heard at these places, and more by night over the whole network, was known from [Merkens, Simonis and Oleson 2019](https://doi.org/10.3354/esr00960). Slow clicking as a sign of large males: Solsona-Berga and colleagues 2022. Full entry: [S2636P](../../SOURCES.md#s2636p-pacific-islands-recordings-of-noaa). The question and its first answer are @abarsegov's.
 
@@ -127,4 +132,5 @@ python3 -I second.py read files.json                                    # 0.5 GB
 - **Title and opening.** They said that whales of the western and central Pacific "do not click faster by day". The limits (0.8 s, four places, 4% or more) are now in both. That a daily pace is no rule for the species was presented as new. T-2273 had already said so.
 - **Pacific row.** Only the +14% for all whales was shown. T-2273's number with our limit, +1%, was missing here and in the plan.
 - **Shuffles.** The first version said 374 of 1,000 ([kept](../../experiments/pacific-pace-hour/recount-first.txt)). That program gave another number on every run (374 to 411), because the order of a set changes. It is fixed and now gives 406.
+- **Place in the file.** Nothing said that `second` in pieces.csv is clock time and not a place in the sound. Found while preparing the checksums that @DenisSergeevitch [asked for](https://github.com/DenisSergeevitch/whales2human/pull/2636#pullrequestreview-6496716530).
 - **Added:** the 3 in 10 studies with a crowd, the weak spots of the two tests of our measures, the hours at which Merkens and colleagues heard whales, and the terms of the sound.
