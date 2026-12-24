@@ -19314,6 +19314,39 @@ cmp scorer.tsv check.tsv
 
 The self-tests run first. They cover the selection path: a click after t0 or a row starting at t0 cannot become a cue, an exact window edge counts, the placebo uses only rows started before t0 − 3 s, an unknown-end row leaves the cue unknown, a wearer coda still running at t0 excludes the case, a flagged row anywhere in the history or in the target excludes it, and both sides of a duplicate are flagged. They also check that a planted reverse effect cannot pass and that zero shuffles leave p unknown. Then expect 457 flagged rows and 1,423 candidates (2 + 0 + 281 + 17 + 219 + 48 + 30 + 826 = 1,423), with 271 cases removed by the duplicate rule. There are 826 retained cases, 253 of them cue cases, and 124 of those come from sw061b. A clustering report follows the by-tag table. The cue cases span 18 tags, 13 dates, 56 files and 69 tag bouts; all retained cases span 106 files and 126 bouts. sw061b's 124 cue cases fall in 11 files and 24 bouts, with 85 in `sw061b00`. Every percentage is 100 (e^x − 1) of a log quantity x (the scorer prints this convention; the by-date-and-tag table now ends with a Δ column). Δ should be **+0.008986** (+0.90%, date bootstrap −0.87% to +3.83%). Held-out MSE should be **0.01654027** for M0 and **0.01657887** for M1, with permutation p **0.1306**. G1 passes and G2–G5 fail. Power should be 90% with the reverse effect supported 0 of 20 times, and the frozen part ends `Verdict: refuted`. A post hoc seed-stability block follows. Over 200 bootstrap seeds × 2,000 resamples the 95% bounds have medians −0.88% and **+4.13%** (upper range +3.79% to +4.53%). One run of 200,000 resamples gives −0.89% to +4.15% (bootstrap SD 0.012104), and 100,000 within-tag shuffles give p **0.1309**. The frozen values above are unchanged. A post hoc detectable-effect block follows. The per-date Δ over 13 dates has SD 0.057731 and SE 0.016012, so 80% power needs +4.06% one-sided or +4.59% two-sided (+3.06% / +3.45% with the bootstrap SE). Planted +1/+2/+3/+5% slowdowns (100 replicates) pass G1–G3 and G5 in 0.11 / 0.36 / 0.70 / 0.99 and the permutation alone in 0.34 / 0.69 / 0.91 / 1.00. A post hoc diagnostics block follows. Cue/no-cue × other-voice click inside the target gives 220 / 33 / 212 / 361 cases with mean y +0.019853 / −0.008306 / −0.000120 / +0.011489. There are 190 cue cases with a click in (t0, t0 + 0.3 s], mean +0.025648. Baselines are cue-overlapped in 128 of 253 cue cases and 118 of 573 others. Δ is +0.015147 with a clean baseline (575), −0.007638 with an overlapped one (246) and +0.011974 counting unknown baselines as clean (580). Cochran Q is 17.27 on 13 df (P 0.253, 5 negative of 14, 7.2 expected) and 17.49 on 16 df (P 0.473). These post hoc blocks (seed stability, detectable effect, diagnostics, plan clarifications, clustering) come from @siriusfreak's review. The checker does not reproduce them, and the scorer now takes about 3 minutes. Next comes a post hoc plan-clarification block (literal readings of eligibility steps 4 and 6, scored with the frozen gates and seeds; added after @siriusfreak's review). Literal step 4 gives 314 "wearer already calling" exclusions, all on sw061b, and 598 retained (154 cue), Δ **+0.012987** (+1.31%, −1.29% to +4.49%), M0/M1 0.01657999 / 0.01663284, p 0.1000. Literal step 6 gives 58 "cue unknown" and 816 retained (243 cue), Δ **+0.010828**, M0/M1 0.01664302 / 0.01666571, p 0.1036. Both together give 596 (152 cue), Δ **+0.013890**, p 0.0896. Each ends `verdict refuted`. A labelled post hoc missed-click section follows (added after review, not in the plan). Same-count matching does not protect against a lost interior click. The median screen (a target gap ≥ 1.5× the baseline median) flags 60 of 253 cue cases and 73 of 573 others. Without them, 693 cases remain (193 cue), with Δ **−0.009094** (−0.91%, bootstrap −2.96% to +0.19%), M0/M1 0.00622523 / 0.00623291 and p 0.8782. The pairwise screen (a positional gap ratio ≥ 1.5 either way) flags 21 and 34. Without them, 771 cases remain (232 cue), with Δ **−0.007076** (−0.71%, −1.81% to −0.10%), M0/M1 0.00302000 / 0.00302637 and p 0.9355. Two more post hoc sections follow, both from @vezmenov's review. Recognition (the cue also needs the qualifying series' second click by t0, on the same 826 targets) gives groups of 168 / 85 / 573 with mean y +0.006722 / +0.034874 / +0.007194. Against all other targets Δ is **−0.004048** and M0/M1 0.01654027 / 0.01657547 (p 0.6464). Gap recovery (the [#388](https://github.com/DenisSergeevitch/whales2human/pull/388) rule) recovers 11 rows and keeps the 457 flags. It gives reasons 1 / 0 / 281 / 9 / 221 / 9 / 30 / 872, with 0 original cases lost or changed and 46 added (11 cue, 33 on sw061b). There are 264 cue cases, Δ **+0.009154** and M0/M1 0.01642181 / 0.01645384 (p 0.1094). The baseline is chosen by the target's eventual click count, so every comparison is conditional on that count. The checker prints the same screen counts, Δ and MSE. The checker uses its own Decimal parser and closed-form group means for the same least-squares models. It prints the same reason counts, Δ, coefficients and gains, and writes an identical case table.
 
+## Shared course off Hatteras
+
+[Page](../discoveries/shared-course-hatteras.md), [plan](adeon/far-first-plan.md), [plan for the current](adeon/far-current-plan.md). **Without the audio**, five minutes with Python 3.11, numpy, scipy, numba and matplotlib:
+
+```sh
+cd experiments/adeon
+python3 far.py score far-first-test.csv.gz --until vac=20181112 hat=20181111 jax=20181107 chb=20181030
+python3 far_first.py far-first-test.csv.gz
+python3 far_first_after.py tables
+python3 far_current.py score far-first-test.csv.gz hat
+python3 far_first_review.py
+python3 far_tilts.py far-first-test.csv.gz --until vac=20181112 hat=20181111 jax=20181107 chb=20181030
+```
+
+Expect **+0.56 (0.22 to 0.88), p .0005** from 77 pairs on 15 station-days ([output](adeon/far-first-test.txt)). The second command prints what the plan reports without a vote ([output](adeon/far-first-side.txt)), the third the checks made after the score ([output](adeon/far-first-after.txt)). The fourth compares with currents: 4.2% of draws reach +0.56 at 50 m ([output](adeon/far-current.txt)). The last two were added after review. All six wrong verticals pass both planned conditions ([output](adeon/far-first-tilts.txt)), and the other one shows sides of the recorder, and whales by hours apart ([output](adeon/far-first-review.txt)).
+
+Tables: [every direction](adeon/far-first-test.csv.gz), [rhythm of every whale](adeon/far-first-whales.csv), [click lags of every pair](adeon/far-first-ghosts.csv), [pairs at BLE in the same season](adeon/far-first-control.csv), [currents](adeon/far-current.csv) in cm/s, [files read](adeon/far-first-files.csv), [SHA-256 of the 36 recordings with a pair](adeon/far-first-sha256.csv).
+
+**From the audio**, for each of the eight recorders. This streams about 225 GB in five hours on four cores:
+
+```sh
+D="$HOME/whales2human-inputs/adeon"
+python3 scan.py index hat/adeon_hat_amar381 "$D/hat381"        # then hat509, vac506, vac375, jax494, jax504, chb493, chb507 the same way
+python3 scan.py screen "$D/hat381"
+python3 far.py pick "$D/hat381"
+python3 scan.py detect "$D/hat381"
+python3 far.py track "$D/hat381"                               # prints the share of loud clicks on the ellipsoid. vac375 has 33% and stays out
+python3 far.py write far-first-test.csv.gz "$D/vac506" "$D/hat381" "$D/hat509" "$D/jax494" "$D/jax504" "$D/chb493" "$D/chb507"
+python3 far_first_after.py ghosts far-first-test.csv.gz far-first-ghosts.csv "$D/hat381" "$D/hat509" "$D/jax494" "$D/jax504"
+```
+
+`python3 far_current.py fetch` makes the table of currents again in about 25 minutes. No step needs a manual decision.
+
 ## T-440 Click rate recovery
 
 [Finding](../theories/failed/buzz-rebound.md) · [Plan](buzz-rebound-plan.md)
