@@ -40,3 +40,9 @@ What I know already: the published numbers of both pages, by date for T-1530, an
 The cut also takes the older calls of the wearer away, whose number does not change. @NikitaZhidkov showed in [#2618](https://github.com/DenisSergeevitch/whales2human/pull/2618) that this matters for T-1752. So both programs run once more with the files whole: **in each conversation every number but 1, the wearer, becomes a new caller** (`--callers`). Settings and verdict rules are the same.
 
 **Prediction:** no verdict changes, and P1 lies between +.110 and +.130. Known already: all numbers on the page of this audit.
+
+## Added later on 24 December, before the direct count is run with only the numbers renewed
+
+Going through my own saved output I found a change that the page did not tell. T-1530 has a section on a trap: a caller repeats itself more often when the call in between was of its own last kind. By file this was +14.6 points, and 11% of the moved calls reached it. By conversation ([check.txt](check.txt)) it is +14.0, and 4.5% reach it, 18 of 400. That is below .05, one-sided, in a check made after the result.
+
+So the direct count also runs with whole files and new numbers for everyone but the wearer (`--check --callers`). **Prediction:** between 3% and 15% of the moved calls reach the difference, and they give at least half of it on average. Whatever comes out, the section keeps its warning and claims no matching: it was not planned, and moved calls already give more than half.

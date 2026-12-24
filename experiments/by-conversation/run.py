@@ -1,8 +1,8 @@
 """T-1530 and the Dominica row of T-1751 with a conversation in place of a file. Plan: plan.md
 
-python3 -I experiments/by-conversation/run.py S01_dialogues.csv S19A_retagged.csv [--check | --callers] > experiments/by-conversation/output.txt
+python3 -I experiments/by-conversation/run.py S01_dialogues.csv S19A_retagged.csv [--check] [--callers] > experiments/by-conversation/output.txt
 --check runs the separate count of T-1530 instead. --callers leaves the files whole and gives every number but 1, the wearer,
-a new caller in each conversation (output in callers.txt). Needs NumPy.
+a new caller in each conversation (output in callers.txt). Both together: that count with these numbers (check-callers.txt). Needs NumPy.
 """
 import collections
 import contextlib
@@ -103,7 +103,7 @@ def file(rows):
 
 many = {r: len({calls[i]["talk"] for i in idx}) for r, idx in files.items()}
 if "--check" in sys.argv:
-    with file(cut()) as path:
+    with file(renamed() if "--callers" in sys.argv else cut()) as path:
         sys.argv = ["call_memory_check", path]
         load("call_memory_check")
     raise SystemExit
