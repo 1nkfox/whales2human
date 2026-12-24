@@ -1487,6 +1487,12 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2194 · Timing did not improve seven-mark selection](id-partitiontempo.md)
+
+[T-2191 · Matching late waveforms to an earlier impulse](id-delaytail.md)
+
+[T-2183 · Joint selection of seven peaks](id-peakset.md)
+
 [T-2166 · Counting worksheet tracks from seven marks](id-trackcount.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
@@ -1494,6 +1500,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2151 · Matching individual pulses across two recorders](id-hydroblind.md)
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
+
+[T-2195 · Dropping each pulse versus confidence alone](id-pulseguard.md)
 
 [T-2180 · Ranking acoustic peaks before suppression](id-clickrank.md)
 
@@ -1503,7 +1511,11 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2167 · Predicting which seven-mark partitions to trust](id-partitionrisk.md)
 
+[T-2196 · Waiting for an eighth mark to check a partition](id-trackrepeat.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
+
+[T-2186 · Selecting peaks by partition confidence](id-setconsistency.md)
 
 [T-1968 · Stereo-guided pooling of coda openings](id-bearingpool.md)
 
@@ -1591,6 +1603,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2169 · Shared errors on a stereo tag](id-partitiontag.md)
 
+[T-2193 · One substituted pulse and the donor label](id-crossedmark.md)
+
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
@@ -1610,6 +1624,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
+
+[T-2189 · Hydrophone delay groups at and beside a peak](id-arraycontrol.md)
 
 [T-1430 · Interpolating exact pulse ties](id-refine.md)
 
