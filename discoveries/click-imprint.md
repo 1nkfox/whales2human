@@ -91,6 +91,12 @@ Allow other emitters and the names become ambiguous. The [expedition speed estim
 
 **Could a ship supply the missing clock?** On that day [the earliest tenth of matched sonar signals](../experiments/click-imprint/pings.md) gives a correction that recovers 45/45 edge names by arrival order. Using all matched signals gives 36/45 and the opposite drift. The early subset was explored knowing the fitted result. Its individual measurements fail the timing check.
 
+## When the published plot names the caller
+
+For slow clicks on a different day we could recover some times with an existing caller assignment. [Oliveira and colleagues](../SOURCES.md#s378o-male-slow-clicks) compared arrival angles on two hydrophones. On 18 July 2005 off Norway, the order of the gaps in three of four illustrated rows [locates 39 of 84 marks](../experiments/click-imprint/attribution.md) on sw05_199c. The fourth pattern fails as a whole. The caller assignment depends on the original analysis.
+
+On the nominal clocks the one eligible depth forecast for those two patches in [#378](../theories/failed/slow-ascent.md) preceded the first matched click by **25.4 s**. Moving the edge by a fraction of a pixel changes the order. Starting from the matched clicks instead, the forecast based on movement alone missed by 196.20 m on average. Predicting 30 m shallower made both cases worse, raising the error to 223.58 m. Both came from the same possible recipient. Range and audibility are unknown.
+
 ## What moved?
 
 A measured turn of a sensor combines a turn of the body with any change in how the device sits. Rotating the body and applying the inverse change at the attachment can leave the sensor orientation unchanged. An accelerometer and magnetometer fixed to the same tag do not supply a second observation of the body.

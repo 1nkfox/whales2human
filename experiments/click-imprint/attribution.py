@@ -1,9 +1,10 @@
 """Locate the illustrated slow trains and replay the two 199c triggers from #378."""
 
 import argparse
+import csv
 import sys
 from hashlib import file_digest
-from itertools import accumulate, pairwise
+from itertools import accumulate, combinations, pairwise
 from pathlib import Path
 
 import numpy as np
@@ -94,8 +95,32 @@ def scan(t, x, e):
     return fit, decoys
 
 
-def full(path, rows):
+def check_minutes(folder, ids, s, label):
+    with (folder / "spermwhale_sonar_state_series.csv").open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    for num, suffix in enumerate("abc", 2):
+        tag = "sw05_199" + suffix
+        marks = {
+            round(float(r["sfromtot"]) * 1000): int(r["buzz"])
+            for r in rows
+            if r["tagid"] == tag
+        }
+        starts = np.sort(np.rint(1000 * s[(ids == num) & (label == b"BUZZ")]))
+        t = np.array(list(marks))
+        actual = np.array(list(marks.values()))
+        inner = np.isin(t - 60000, t) & np.isin(t + 60000, t)
+        for shift in [-6000, 0, 6000]:
+            left = np.searchsorted(starts, t + shift)
+            right = np.searchsorted(starts, t + shift + 60000)
+            wrong = actual != (right > left)
+            if shift == 0:
+                print("buzz", tag, len(t), wrong.sum())
+            print("interior", shift, inner.sum(), wrong[inner].sum())
+
+
+def full(path, rows, folder):
     ids, s, _, duration, label, _ = audit_columns(path)
+    check_minutes(folder, ids, s, label)
     times = [sorted(s[(ids == i) & (label == b"SC")].tolist()) for i in range(1, 45)]
     assert list(map(len, times[:4])) == [340, 36, 38, 84]
     for t, minimum in zip(times[1:3], (6.1, 6.6)):
@@ -117,6 +142,10 @@ def full(path, rows):
                     for x in [*rows[4:], sorted(rows[4] + rows[5])]
                 ],
             )
+    for drop in combinations(range(9), 2):
+        part = [u for j, u in enumerate(rows[5]) if j not in drop]
+        for ix in matches(times[0], part, 0.10):
+            print("196a omit", drop[0] + 1, drop[1] + 1, "ranks", *[j + 1 for j in ix])
     for e in [0.1, 0.25, 0.5]:
         for i, x in enumerate(rows[:4], 1):
             pairs = [
@@ -169,6 +198,8 @@ def evaluate(title, times, truth, data, train, flat=False):
                 continue
             near = controls(choices, m, minutes)
             assert len(near) == 5
+            if title in {"pixel0", "first0"}:
+                print("recipient/caller phase and controls", *choices[m][1], *near)
             v, _ = prediction(data[k], m, train)
             z = np.mean([prediction(data[k], p, train)[0][2] for p in near])
             print(
@@ -185,9 +216,10 @@ def main():
     cli.add_argument("--archive", type=Path)
     cli.add_argument("--write", type=Path)
     args = cli.parse_args()
+    rgb, data = read(args.folder)
     rows = plots(args.folder / "thesis.pdf")
     if args.archive:
-        t = full(args.archive, rows)
+        t = full(args.archive, rows, args.folder)
         text = "rank,sfromtot_s\n" + "".join(f"{i},{v}\n" for i, v in enumerate(t, 1))
         if args.write:
             with args.write.open("x") as f:
@@ -206,7 +238,6 @@ def main():
         assert np.array_equal(ranks, np.arange(1, 85)) and np.all(np.diff(t) > 0)
         t = t.tolist()
     identified = anchors(t, rows)
-    rgb, data = read(args.folder)
     marks = locate(rgb, data)["c"]
     train = training(data)
     left = np.array([s for _, s, _ in marks])

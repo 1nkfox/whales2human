@@ -4,6 +4,8 @@
 
 The [Norwegian counterexample](paths.md) uses the click file and a separate appendix of speed plots. The [mixed-stream replay](mixed.md) uses these same inputs to test which recorder listed each mark. The [rising-tag replay](phase-free.md) adds one checked coda table for 106a on 16 April 2014. All references to raw A or M here mean the tag-frame fields of the released MAT files. The original high-rate measurements and exact filter history are unavailable here.
 
+The [slow-click comparison](attribution.md) uses the same OSF release on different dates. [Replay it without OSF](attribution.md#replay) with two PDFs, the S23 minute series and [84 SC starts](slow_clicks.csv). Expect three complete rows on 199c, 39 marks in all, and two losses on 199a. The caller labels come from published hydrophone angles.
+
 ## Inputs and commands
 
 To check the Norwegian first-mark sides and ship-signal medians with just clall.txt and [two small tables](review.md), stop after the clall.txt download below. The [compact replay](review.py) writes the click times and interval brackets side by side outside the checkout.
