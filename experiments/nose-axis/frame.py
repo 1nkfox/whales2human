@@ -6,7 +6,7 @@ In another program:      from frame import put_right;  d = put_right(loadmat(fil
                          drifts and in stays off by 20 degrees or more. every=True takes all stays.
                          Between two stays the published values remain. Roll, Aw and Mw stay as published: the repair of
                          the whole turn failed its checks. head of 106b, 114b and 119b is left alone, it needs the
-                         compass repair of T-1613 first.
+                         compass repair of T-1613 first. There is no repair for 115b, leave it out: it says so on stderr.
 Needs NumPy and SciPy. About half a minute.
 """
 import csv
@@ -70,6 +70,8 @@ def put_right(d, tag, table_=None, whole=False, every=False):
     d, t = dict(d), np.arange(len(d["A"])) / float(np.asarray(d["fs"]).item())
     for k in ("Aw", "Mw", "pitch", "roll", "head"):
         d[k] = np.array(d[k], float)
+    if table_ is None and not read(tag):
+        print(f"{tag} has no repair, its angles stay as published: leave it out", file=sys.stderr)
     for a, b, C in read(tag, every) if table_ is None else table_:
         k = (t >= a) & (t < b)
         Aw, Mw = d["A"][k] @ C.T, d["M"][k] @ C.T

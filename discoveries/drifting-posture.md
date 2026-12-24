@@ -76,6 +76,8 @@ The worst: **133a** from 17,084 to 20,186 s, **106b** from 17,192 s to the end, 
 | `roll`, `Aw`, `Mw` | **No repair.** Ours failed both of its tests: nearer in 46% and in 55% of the dives, where we had asked for 60% |
 | `p`, `A`, `M` | Not affected |
 
+**Leave out 115b.** It made one dive and never lay calm at the surface, so it has no repair, and it is off by 74°. When a tag slipped between two dives, the published values stay as they are until the next dive.
+
 Changes within a minute hardly suffer. The drift is usually about 0.4 degrees a minute, at most 7 (106b) and 4 (133a) within a dive. Averages over a dive, headings of two whales side by side, and "nose up or down at the time of a call" do suffer.
 
 ## Limits
