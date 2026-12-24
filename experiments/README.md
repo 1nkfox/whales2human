@@ -2134,6 +2134,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2269 · File centering improved peak contrast transfer but lost to gap alone on Remote](id-filecontrast.md)
 
+[T-2287 · Relative height lost to absolute height at the same peak budget](id-quietbudget.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-2253 · Weakest peak screening retained more inexact worksheet groups](id-controlgate.md)
@@ -2170,7 +2172,11 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2257 · The completeness gain reversed without January 23 on mono S07](id-eighthmono.md)
 
+[T-2296 · The component quota blocked every two-name test with past references](id-namefour.md)
+
 [T-1201 · Two known names across days](id-verification.md)
+
+[T-2297 · Hiding the two candidate names broke the assisted ordering result](id-nameblind.md)
 
 [T-2249 · Normalizing peak height by preceding energy lost 25 correct Remote groupings](id-peakcontrast.md)
 
@@ -2346,6 +2352,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1195 · Personal rhythms across years](individual-repeat.md)
 
+[T-2290 · Absolute height allocated extra reviews better across full recordings](id-filepool.md)
+
 [T-2223 · Spectral pairing peaked in the central eight milliseconds](id-pulsebackground.md)
 
 [T-1570 · Two recent tracks across ADEON sites](id-adeonline.md)
@@ -2375,6 +2383,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2236 · Fragmentation recurred for the same inserted train across backgrounds](id-donortransfer.md)
 
 [T-2209 · Reviewing reference pairs by gallery weight](id-pairaudit.md)
+
+[T-2298 · Pulse lag beat loudness on supplied groups but tied on the recovered subset](id-namebias.md)
 
 [T-1412 · Background sound and delay profiles](id-negative.md)
 
@@ -5902,6 +5912,8 @@ calibration triples. The weighted scores are 1.000000, 0.960621,
 verification and date-plus-name verification. No manual selection.
 
 ## First arrivals and pulse spacing
+
+[One speaker, four hydrophones](mirror-angle/README.md) · [pressure-only votes](mirror-angle/echo.py) · [voltage check](mirror-angle/truth.py). The omitted receiver test missed 24 of 40 measurable gaps on the last playback.
 
 [Results and exact replay](pulse-path.md#replay) · [Plans and failures](pulse-path-plan.md)
 · [T-85 measurement question](../discoveries/pulse-views.md#could-a-reflection-change-the-measured-gap)
@@ -17243,6 +17255,7 @@ python3 season_tables.py replay
 
 Expect +0.1135 (0.0446 to 0.2853) with p 0.0325 for A, +0.0228 given the pooled course, +0.0448 (-0.0322 to 0.2649) for B, a common velocity of +0.4217 and a shared depth of +0.2372.
 For all three seasons together, 1,297 forecasts: +0.2251 (0.1404 to 0.3165) given own movement, +0.0999 (0.0490 to 0.1560) given the older course and +0.0129 (-0.0299 to 0.0555) given the pooled course.
+What that last number could have seen: [T-2289, planted attention](pooled-course-power.md#replay).
 
 Shared depth against strangers at the same range: `python3 same_range.py season`. Expect +0.2390 for real pairs, +0.0123 for strangers and +0.2267 (0.1630 to 0.5703) for the difference.
 
@@ -48390,6 +48403,19 @@ python3 -I experiments/hear_who_r1_arrival.py "$D/retag.csv" "$OUT/matches.csv" 
 ```
 
 Expect 176, 75, 60, 9, 4, 9 and 1 one-to-one matches (090a/b, 119a/b, 091a/b, 078a/c, 078b/c, 133a/b, 100a/b). The scorer prints R1 dev 86 decided and 8 contradictions (excerpt bootstrap 0–.253), held-out 127 and 43 (Wilson .262–.425, excerpt bootstrap .105–.638; 119a/b 61 and 37, bootstrap .189–.976). The δ grid on 090a/b ends `FROZEN delta = 0.025 ms`. R2 held-out gives 57 decided and 0 contradictions (Wilson upper .063), arrival 73 concordant and 4 discordant over 4 excerpts, and `verdict: PASS`. It rewrites the 50-row clock table byte for byte. The first post hoc script (not a gate) prints the signature gaps, the δ sensitivity, the leave-one-date-out counts (without 01-04-2015: 7 decided on 1 date), per-excerpt offset gaps, shuffle p .0005 (held-out) and .2054 (dev), and R2 against R1 48 of 49. The review script (post hoc, after independent review, not a gate) must match [hear-who-review-output.txt](hear-who-review-output.txt) line for line: the swap test gives held-out 57 decided, 0 contradictions and arrival 4 concordant to 73 discordant (`FAIL`), random signatures on 091a/b 4 contradictions in 21,021 decisions, the arrival gate 38 codas in 4 excerpts and 2 bouts with 1 of 73 concordant comparisons beyond the motion allowance of #81 (71 to 6 after a per-excerpt trend), and 10 of 39 excerpt pairs spanning more than 2 ms. The check recomputes the δ grid (`chosen delta 0.025`) and prints the same matches, the same R1 and R2 counts, and `recount verdict: PASS`. The R1 arrival script (post hoc, after the maintainer's review, not a gate) must match [hear-who-r1-arrival-output.txt](hear-who-r1-arrival-output.txt) line for line: single `Focal` credits give 149 concordant, 4 discordant and 2 tied relative-order comparisons from 62 matched codas (46 on 091a/b, 16 on 119a/b), and 1 of the 149 clears the motion allowance of #81 (rows 2684/2754 against 2685/2755). No manual steps.
+
+## Front and rear
+
+[T-2295](../theories/current/front-rear.md) asks whether the whale behind copies the dive of the whale ahead. Everything it reads is in `experiments/adeon`. The main program needs NumPy (2.5.5 tested), the recount only the standard library.
+
+```sh
+python3 -I experiments/front-rear/check.py                # two seconds: +0.075978 (-0.12 to +0.50), p 0.3704
+python3 -I experiments/front-rear/front_rear.py score     # compare with score.txt
+python3 -I experiments/front-rear/front_rear.py after     # compare with after.txt
+python3 -I experiments/front-rear/front_rear.py design    # compare with design.txt
+```
+
+For the corrected ranges put the four tables of `experiments/adeon/corrected` from [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272) (commit `2dc77c6e4`) and the two pair tables in a copy of the folder, and set `real = listed` in `check.py`. Expect +0.033652 (-0.11 to +0.49).
 
 ## Tempo before onset
 
