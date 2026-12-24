@@ -1444,6 +1444,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1519 · Grouping four marks and naming both tracks](id-joint.md)
 
+[T-2147 · Removing repeated click windows without losing calls](id-markmask.md)
+
 [T-1660 · Cross-date waveform agreement](id-pulseshape.md)
 
 [T-1683 · When the two adults reverse order](id-rolecontrol.md)
