@@ -2,21 +2,23 @@
 
 **It depends on what whales do when they hear one.** A coda is a short group of clicks that sperm whales use as a call. Suppose a team plays single codas and single noises of equal loudness to tagged whales at the surface, and whales answer one coda in three and no noise.
 
-| If the answer is | Days with a tagged whale, for an 80% chance to see it | Planned words |
-| --- | ---: | --- |
-| a call of its own within 30 s | **10** | within three seasons |
-| a turn of the body by 60° | **12** | within three seasons |
-| a dive within 2 min | **18** | out of reach |
+| If the answer is | Days needed, at most 8 plays a day | At most 6 a day, as we recommend | Planned words, for 8 a day |
+| --- | ---: | ---: | --- |
+| a call of its own within 30 s | **10** | 12 | within three seasons |
+| a turn of the body by 60° | **12** | 14 to 18 | within three seasons |
+| a dive within 2 min | **18** | 18 to 25 | out of reach |
 
-These numbers are for the best of four ways to choose the moment, one tagged whale and at most 8 plays a day. One good season here had 7 such days, three seasons had 14. The planned verdict is therefore **"depends on the answer"**.
+A day here means a day with one tagged whale, **each day from a different family**. "Needed" means an 80% chance to see the answer. The planned verdict is **"depends on the answer"**.
 
-**Two things make it harder than the table looks** (numbers for at most 6 plays a day, the limit we recommend).
-- If whales also answer noises, half as often as codas, calls need about **50 days**, turns 80 and dives 150. A test this small can find a clear preference for codas, not a mild one.
-- Old reports on sperm whales hint at an answer to about one coda in five, not one in three. That needs 18 days for calls, 30 for turns and 40 for dives.
+**These are best cases. Four things make a real test larger.**
+- **Families.** "Within three seasons" counts days: 2014 to 2016 gave 14 days with tags. They came from only 5 families, and the [field log](../../SOURCES.md#s120-dominica-pulse-intervals) of those years names 11. Fourteen different families in three seasons is therefore not shown to be possible.
+- **Whales that differ, tire or call by themselves more often** than our tables list. Then calls need 15 to 22 days, not 12.
+- **Whales that also answer noise,** half as often as codas. Then calls need about 50 days, turns 80 and dives 150. There is a hint of this for turns: in an experiment off Norway both whales that were played noise [changed direction](https://doi.org/10.1038/srep01579), and neither made codas.
+- **A smaller answer.** One coda in five needs 18 days for calls, 30 for turns and 40 for dives.
 
 **This is a design calculation. It shows nothing about whales: not that they answer, and not that they do not.** Nothing was played and nobody was contacted. [This project does not authorize](../../AGENTS.md) playing sounds to animals.
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2663](https://github.com/DenisSergeevitch/whales2human/pull/2663) · 24 December 2026 · [plan, public before the tables](../../experiments/playback-size/plan.md) · [output](../../experiments/playback-size/output.txt) · [later checks](../../experiments/playback-size/after.txt) · [second program](../../experiments/playback-size/check.txt) · follows [T-1331](../../experiments/listener-days/README.md), [T-116](terminal-ornament.md), [T-475](../../discoveries/published.md#the-coda-playbacks) and [#2652](https://github.com/DenisSergeevitch/whales2human/pull/2652)
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code, reviewed by a second agent of the same model, not by a person · [#2663](https://github.com/DenisSergeevitch/whales2human/pull/2663) · 24 December 2026 · [plan, public before the tables](../../experiments/playback-size/plan.md) · [output](../../experiments/playback-size/output.txt) · [later checks](../../experiments/playback-size/after.txt) · [second program](../../experiments/playback-size/check.txt) · [reviewer's program](../../experiments/playback-size/review_check.txt) · [changed after review](#changed-after-review) · follows [T-1331](../../experiments/listener-days/README.md), [T-116](terminal-ornament.md), [T-475](../../discoveries/published.md#the-coda-playbacks) and [#2652](https://github.com/DenisSergeevitch/whales2human/pull/2652)
 
 ## How we worked it out
 
@@ -30,17 +32,40 @@ We took 22 tag records from Dominica, 14 days from 2014 to 2016, with depth, dir
 
 | | |
 | --- | --- |
-| **Sounds** | One coda or one noise of equal loudness. Lots decide the order, one of each in every two plays |
+| **Sounds** | One coda or one noise of equal loudness. Lots decide the order, one of each in every two plays. **Many different codas and many different noises, a new pair of recordings each day** |
+| **Who knows** | The people who steer the boat and who score the whale do not know which sound was played. In a pair, whoever knows the first sound knows the second |
 | **When** | A tagged whale has been up for 2 minutes and no coda was heard for 3 minutes. At least 10 minutes between plays, **at most 6 a day** |
 | **Measure, named beforehand** | Does the tagged whale begin a coda of its own within 30 s? |
 | **What counts as one case** | One family on one day, however many plays and whales. Score: share of codas answered minus share of noises answered |
-| **Size** | **14 days, 14 whales, about 73 plays**, half of them codas |
-| **False yes** | 0 to 3 in 100 at 14 days, whether nobody answers, the boat is answered, or any sound is |
-| **What a no would rule out** | Whales that call back to **one coda in three** or more, and to no noise. Such whales would be found 96 times in 100. One coda in five would be missed in 35 of 100 |
+| **Size** | **At least 14 days from 14 different families**, 14 whales, about 73 plays, half of them codas. This is the best case. **22 days, about 115 plays,** if families may differ, or whales tire, or call by themselves up to 20% more. No three years of the field log met 22 families, so such a test must come back to the same ones |
+| **False yes** | 0 to 3 in 100 at 14 days, whether nobody answers, the boat is answered, or any sound is. This does not cover a single recording played again and again |
+| **What a no would rule out** | That whales call back to **one coda in three** or more and to no noise, but **only if all families answer alike, do not tire, and call by themselves as rarely as the tables list**. One coda in five would be missed in 35 of 100 studies even then |
 
-**The smallest honest version** is 9 days and about 47 plays. It has an 80% chance if every second coda is answered. Its no would rule out only calls to about six codas in ten. **Fewer than 6 families can show nothing about families in general**, however strongly they answer: with 5 cases all on one side, chance alone still gives p = .06. The one systematic playback of codas so far had [four groups](../../discoveries/published.md#the-coda-playbacks).
+**How safe is a no after 14 days?** One coda in three is answered on average, and no noise unless the row says so.
 
-**Fewer plays a day hardly cost more plays in all, only more days.**
+| What is true | Found in 100 studies | Days for an 80% chance |
+| --- | ---: | ---: |
+| All families answer alike, every answer is noticed | 96 | 11 |
+| Half of the families answer two in three, half never | **62** | 17 |
+| Each sound heard makes the next answer 30% rarer | 78 | 15 |
+| Whales call by themselves after 10% more plays than listed | 73 | 17 |
+| The same, 20% more | **55** | 22 |
+| Only 35% of the answers are noticed | **15** | 28 |
+| Noise is answered too, one in six | **21** | 51 |
+
+These counts are the reviewer's, made after the tables, with every whole number of days tried. Our program goes in steps and gives 12 for the first row. If two troubles come together the need is larger. We did not count that.
+
+**Every answer must be noticed.** Tables made from such tags list few calls of a whale at the surface: 23 of 263, or [35% in the mean stretch](../../experiments/listing-share/README.md#correction-of-23-december). Scored that way, the measure would miss most answers. So first show, on the tag's own sound, that a call of its wearer at the surface can be heard and told from a neighbour's.
+
+**With fewer families than days.** The 14 days shared among fewer families, days of a family averaged first, all families alike:
+
+| Families | 5 | 7 | 8 | 10 | 14 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Found in 100 studies | 0 | 74 | 80 | 91 | 96 |
+
+**The smallest honest version** is 9 days and about 47 plays. It has an 80% chance if every second coda is answered and the same best case holds. Its no would rule out only calls to about six codas in ten. **Fewer than 6 families can show nothing about families in general**, however strongly they answer: with 5 cases all on one side, chance alone still gives p = .06. The one systematic playback of codas so far had [four groups](../../discoveries/published.md#the-coda-playbacks).
+
+**Fewer plays a day mean more days but fewer plays in all:** 46 instead of 85.
 
 | At most so many plays a day | Days: call | turn | dive | Plays in all, call |
 | ---: | ---: | ---: | ---: | ---: |
@@ -51,6 +76,8 @@ We took 22 tag records from Dominica, 14 days from 2014 to 2016, with depth, dir
 | 16 | 10 | 10 | 18 | 85 |
 
 ## Which ways of doing it say yes when they should not
+
+This list holds what our records can show, not every known fault. **Two more are not in the table, because our model gives every coda the same chance of an answer.** If one coda and one noise are played again and again, the test compares two recordings, not codas with noises ([Kroodsma 1989](https://doi.org/10.1016/0003-3472(89)90039-0) on bird song). And people who know which sound was played may see what they expect. [T-116](terminal-ornament.md) asks for both safeguards too.
 
 In every row codas are no more than any other sound. Yes in 100 studies of 14 days, plan "soon", for calls / turns / dives:
 
@@ -88,7 +115,7 @@ Calls, plan "soon", up to 8 plays. The base is 12 days at one in three and 9 at 
 
 ## Days or families?
 
-The table counts days, each with another family. That is hard to get. In 20 years of [field notes](../../SOURCES.md#s120-dominica-pulse-intervals) from Dominica a year met 2 to 15 families, 8 in the middle year. The 14 tag days here come from five.
+The table counts days, each with another family. That is hard to get. In 20 years of [field notes](../../SOURCES.md#s120-dominica-pulse-intervals) from Dominica a year met 2 to 15 families, 8 in the middle year. Any three neighbouring years met 7 to 18, 13 in the middle. The 14 tag days here come from five.
 
 - **Coming back works if families are alike:** 8 families on 2 days each, or 7 on 3 days, instead of 12 families once (calls, one in three).
 - **It misleads if they differ.** Let half of the families answer only codas and half only noises. Then 15 days with 5 families say yes in 16 of 100 studies about families in general, if each day counts as a case. Average the days of a family first.
@@ -99,13 +126,16 @@ The table counts days, each with another family. That is hard to get. In 20 year
 | Prediction in the plan | Result |
 | --- | --- |
 | P1. The lottery against noise says yes in at most 7.5% of studies in every planned case | Held, 5.5% at most |
-| P2. The other three comparisons are wrong in more than half | Held, 55 to 100%. Against silent plays only when any sound is answered: there a yes that comes from the boat alone stays rare |
+| P2. The other three comparisons are wrong in more than half, when any sound or the boat is answered | **Failed in one planned case.** Against silent plays with only the boat answered it was 3 to 5%. We worded the plan wrongly: a silent play brings the boat too, so it controls for it. In all other cases 55 to 100% |
 | P3. A second whale saves less than a quarter of the days | Held, 0 to 20%, but on coarse steps |
 | P4. Five families counted by days mislead | Held, 16% |
 
 ## We tried to break it
 
 Chosen after the tables.
+
+- **A reviewer's program,** a second agent working from the plan with only the file reader shared: 11, 13 and 18 days with 8 plays. Five fresh sets of random runs give 10 to 11, 12 to 13 and 17 to 19. With 6 plays: 12, 14 to 15 and 20 to 22. The planned verdict is the same each time. All our outputs came out identical.
+- **A slip in "quiet".** The plan says no coda on *any* tag of that day for 3 minutes. Both of our programs look only at the tag of the whale played to. By the plan's words the reviewer gets 11, 13 and 17 days with 8 plays (11, 13 and 18 our way) and 11, 15 and 21 with 6 (12, 14 and 22).
 
 - **A second program,** written from the plan without the first one's code: 11, 12 and 18 days for call, turn and dive with 8 plays, 11, 16 and 22 with 6. The first gave 10, 12, 18 and 12, 14, 21.
 - **Luck:** five other sets of random runs give 12 days for calls every time. **For turns with 6 plays they give 18 four times and 14 once, so read "14" as 14 to 18.** Dives: 18 to 25.
@@ -114,10 +144,12 @@ Chosen after the tables.
 
 ## Limits
 
-- **All sizes of answers are guesses.** Dolphins called back to a copy of their own name whistle in [8 of 12](https://doi.org/10.1073/pnas.1304459110) plays, within some 4 s, and to other whistles in 2 of 22. Killer whales called after [8 of 8](https://doi.org/10.1111/j.1748-7692.2010.00433.x) plays of their own pod. For sperm whales and codas there are only old reports without a control sound: [18 and 26%](../../discoveries/published.md#the-coda-playbacks). We found no playback of codas to tagged sperm whales.
+- **All sizes of answers are guesses.** Dolphins called back to a copy of their own name whistle in [8 of 12](https://doi.org/10.1073/pnas.1304459110) plays, within some 4 s, and to other whistles in 2 of 22. Killer whales called after [8 of 8](https://doi.org/10.1111/j.1748-7692.2010.00433.x) plays of their own pod. For sperm whales and codas we found only [old reports](../../discoveries/published.md#the-coda-playbacks) without a control sound, and none with tagged whales. **They say little about our answers:** 10 of the 17 reactions noted in one report, and all 7 in another, were whales falling *silent*. We could not size that answer, and calling within 30 s would not show it.
+- **Noise may not be ignored.** [Curé et al. 2013](https://doi.org/10.1038/srep01579) played noise to two tagged males off Norway. Both changed direction, as if to avoid it, and made no codas. Two males are a hint, not a rate. It speaks against turning as the measure and for calling.
+- **Single recordings may differ.** Some codas may be answered and others not. The model leaves this out, so the numbers of days are too low if it is so.
 - **Real whales had no boat with a speaker beside them all day.** They may leave, or call less.
 - **Above 14 days the same 14 days come again.** Those numbers are extrapolations.
-- **The calls whales make by themselves are undercounted at the surface.** The rows with 10 and 20% more show what that can cost.
+- **Calls at the surface are undercounted,** those the whales make anyway and those that would be answers. The table on a safe no shows what each can cost.
 - **We leave open** which coda to play, whose, how loud, and whether a loudspeaker passes for a whale. A no could mean any of these.
 - **Whales at depth** may hear a play too. They are not scored.
 
@@ -125,7 +157,7 @@ Chosen after the tables.
 
 These are questions for a team, its ethics committee and the authorities, not advice.
 
-- **Is it allowed?** Off Dominica research in the Sperm Whale Reserve needs a permit under section 23 of the Fisheries Act. The [Sperm Whale Reserve Act 2025](https://dominica.gov.dm/laws/2025/sperm_whale_reserve_act_9_of_2025.pdf) (section 29) also asks for the view of the Chief Whale Officer and an inspection by a ranger, and allows two research vessels at a time. We read excerpts, not the whole law. Tagging, and the home country of the team, need approvals of their own.
+- **Is it allowed?** Off Dominica research in the Sperm Whale Reserve needs a permit under section 23 of the Fisheries Act. The [Sperm Whale Reserve Act 2025](https://dominica.gov.dm/laws/2025/sperm_whale_reserve_act_9_of_2025.pdf) (section 29) also asks for the view of the Chief Whale Officer and an inspection by a ranger, and allows two research vessels at a time. Its section 23 forbids playing sounds to pursue a whale, except for research under a permit. We read excerpts, not the whole law. Tagging, and the home country of the team, need approvals of their own.
 - **Is it worth the disturbance?** The [guidelines of the Society for Marine Mammalogy](https://marinemammalscience.org/about-us/ethics/marine-mammal-treatment-guidelines/) ask for the smallest number of animals that can answer the question, a pilot study where much is unknown, care for mothers and young, and a rule set beforehand for reducing or ending exposure. A test too small to answer disturbs whales for nothing. By our numbers a test with fewer than 6 families cannot speak for families in general.
 - **Who stops it, and at what sign?** A whale that leaves, falls silent, or bunches around a calf.
 - **Could the recorded evidence settle it first?** [T-116](terminal-ornament.md) asks for a signal with a clear expected answer before any play, and finds none so far.
@@ -134,12 +166,25 @@ These are questions for a team, its ethics committee and the authorities, not ad
 
 Nothing for the open recordings. Whoever plans such a test can put their own plan, plays a day and expected answers into [plays.py](../../experiments/playback-size/plays.py). What would sharpen it most is a day of tagged whales with a silent speaker boat nearby: how often do they call, turn and leave?
 
+## Changed after review
+
+24 December 2026. A second agent of the same model reviewed the page. No planned number or verdict changed. All first outputs stay as they were.
+
+- "A no rules out one coda in three" had no condition. It is a best case: 96 in 100 falls to between 55 and 78 under troubles this page itself names, and lower still if answers go unnoticed.
+- "Within three seasons" now says that it counts days, not families.
+- One coda in five was tied to old reports on sperm whales, here and in the plan. Those reports are mostly of whales falling silent. The number stays as a guess.
+- The noise result off Norway was missing.
+- Prediction P2 was called "held". It failed in one planned case.
+- Many recordings, and people who do not know the sound, were missing from the design.
+- The slip in "quiet" is named, and the first table shows the recommended design too.
+
 ## Replay
 
 ```sh
 python3 -I experiments/playback-size/plays.py score S19A.csv S06_FOLDER   # 20 s
 python3 -I experiments/playback-size/after.py S19A.csv S06_FOLDER         # 20 s
 python3 -I experiments/playback-size/check.py S19A.csv S06_FOLDER         # 2 min
+python3 -I experiments/playback-size/review_check.py S19A.csv S120.csv S06_FOLDER   # 20 s
 ```
 
-Sources: [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs et al., CC BY 4.0), [S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag et al., link only), [S120](../../SOURCES.md#s120-dominica-pulse-intervals) (Mevorach et al., link only).
+More in the [replay guide](../../experiments/README.md#t-2663-size-of-a-playback-test). Sources: [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs et al., CC BY 4.0), [S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag et al., link only), [S120](../../SOURCES.md#s120-dominica-pulse-intervals) (Mevorach et al., link only). Papers and rules: [S2663P](../../SOURCES.md#s2663p-playback-experiments-and-rules), [S-PUB](../../SOURCES.md#s-pub-published-findings).
