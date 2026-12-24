@@ -4249,3 +4249,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2524](https://github.com/DenisSergeevitch/whales2human/pull/2524) · No discovery changed and the progress bar is unchanged. [Second voice](theories/current/second-voice.md): the planned test of false second whales in overlapping codas is undecided. Direction, chosen after the score, speaks for two whales in two recordings of 2 March 2015. Reused recordings, nothing confirmed or withdrawn.
 
+2026-12-24 · [#2531](https://github.com/DenisSergeevitch/whales2human/pull/2531) · No discovery changed and the progress bar is unchanged. [Who goes first the next time](theories/current/dive-lead.md): whether the last joint dive foretells the next is undecided, and strict turns are ruled out. A weak lasting order beyond one known leader adds to [T-2023](theories/current/dive-order.md), which is an open question and not in the discovery table. A habit of diving first is no signal, so no listener check is passed.
+
