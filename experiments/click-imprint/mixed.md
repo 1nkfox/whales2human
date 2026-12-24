@@ -54,3 +54,24 @@ done
 The [joint plan](windows-plan.md) followed exploratory work on pairs preselected for 48 regular marks per list. That earlier screen used the labels to build balanced examples. It also exposed a potential shortcut through the decimal precision of clocks. Here both list times are rounded before integer offsets, with no original strings or floats available to the decoder. All results above use the new window screen. The joint, fixed-group and [rising-tag plans](phase-free-plan.md) were each committed locally before their respective scores and carried into this PR in separate commits. Other exploratory checks were not reserved evidence.
 
 A second implementation reconstructed windows from the pinned files, checked short prefixes by exhaustive enumeration, and reproduced the five dates' joint, single-mark, shifted, trained-pace and fixed-group scores. It also exposed a disagreement in **counting identical partitions** between joint and fixed sorting. We found 817 and 814, respectively, if one compares the raw paths up to a whole exchange. Assignments of two marks at precisely the same millisecond can swap because of floating-point addition order. Fixing each such pair to 0 then 1 before comparing gives **815** in both implementations. Allowing any swap within identical times gives **847**. All these marks always get half credit. None of the reported hits changed. These are independent calculations on the same observations.
+
+## Does each sensor contribute?
+
+A final [clock check](lag-scan-plan.md) re-solved the whole two-stream problem on the same 1,327 windows for every displacement. Unlike the fixed groups above, marks could move between streams. The ordinary clock gave **61.86%**. Each row below uses 322 shifts from 1 to 17 seconds either way, ten per second, averaged with equal weight per date. The two last columns use separate 100 ms challenges.
+
+| Sensor times moved | Mean over 322 shifts | Best shifted score | −0.1 s | +0.1 s |
+| --- | ---: | ---: | ---: | ---: |
+| Both | 50.03% | 53.44% | 54.78% | 51.08% |
+| First only | 56.58% | 59.28% | 59.35% | 57.62% |
+| Second only | 55.41% | 57.72% | 57.38% | 56.22% |
+
+The ordinary clock ranked first in all three pooled comparisons and after omitting each date. Moving either instrument alone cost more than five points on average. **This pattern varied by encounter.** The ordinary clock ranked 24th, 25th and 194th on 090, and 9th, 25th and 45th on 078. On 090, shifting just the second sensor even gave a slightly higher mean than leaving it in place. A rank among related displacements is not a significance level.
+
+A separate implementation checked the five dates at −17, −0.1, 0, +0.1 and +17 s in all three modes. Of 65 distinct date and shift combinations, 64 counts agreed. At −17 s on the second instrument of 091, one 102-mark window starting at 8,280 seconds had two assignments with the same objective to working precision. Reversing which calculation supplied the interpolated sensor inputs while keeping the solver fixed reproduced the two scores, 75 and 73. We kept 17,956 for that date, versus 17,954 in the check. This changed the five-date rate at that offset by under 0.002 percentage points and left the unshifted result intact.
+
+Optional longer replay, [script](lag_scan.py) and [summary](lag_scan.txt). The program also prints progress and all 341 counts per sensor condition per date. The saved summary omits those lines. Profile columns are −17 s, then −0.5 through +0.5 s by tenths, then +17 s.
+
+```sh
+OPENBLAS_NUM_THREADS=1 uv run --no-project --python 3.12 --with numpy==2.2.6 --with scipy==1.15.3 \
+  python -I experiments/click-imprint/lag_scan.py "$D/S429C/clall.txt" "$D/S06"
+```
