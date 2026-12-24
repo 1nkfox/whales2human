@@ -23,8 +23,12 @@ Mean absolute error in horizontal degrees. Pool recipients per scene, then weigh
 | 3 | 82 | 2.173 | 2.327 | 2.380 | 2.431 | 2.379 | 2.403 | 2.390 |
 | 8 | 14 | 1.775 | 2.074 | 1.761 | 1.662 | 1.975 | 1.987 | 1.843 |
 | Primary | 96 | 1.974 | 2.201 | 2.070 | 2.047 | 2.177 | 2.195 | 2.116 |
-| 4, weaker | 19 | 3.583 | 4.082 | 3.870 | 3.840 | 3.970 | 4.287 | 3.752 |
+| 4, weaker | 19 | 3.583 | 4.082 | 3.870 | 3.840 | 3.970 | 3.911 | 3.752 |
 | 9, weaker | 20 | 2.376 | 1.934 | 2.676 | 2.452 | 2.951 | 2.544 | 2.809 |
+
+**Correction, 24 December 2026.** The original scene 4 entry for Add B used only Daren's 12 decisions. Pooling them with Ali's seven gives 3.911313° in the replay. The primary scores stay the same.
+
+**Limit of this test, checked after review.** Following @siriusfreak's check, keep the size of each adjustment and choose whichever sign gives less error after seeing the target. Take the smaller of Add A and Opposite on each row before averaging. This gives 2.115° in scene 3 and 1.472° in scene 8. Even with hindsight the mean of 1.794° beats holding by only 0.180°, short of the required 0.25°. The failed rule says little about other ways to use pace.
 
 Both primary scenes met the support rule. We needed 0.25° over each baseline and improvement over context on both scenes. The update lost 0.051° to context in scene 3 and gained 0.099° in scene 8. Only two forecasts in scene 8 were for Daren. On his 46th mark, using Ali's 21st, the error at Daren's 48th rose from 0.509° to 1.830°. For Ali's 12 forecasts there the mean error fell from 1.641° to 1.493°. Weaker scenes averaged 3.146° with A versus 2.979° holding position.
 
