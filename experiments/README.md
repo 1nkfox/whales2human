@@ -1691,6 +1691,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2179 · Stability of ordered names under single deletions](id-sevenambiguity.md)
 
+[T-2224 · Winning every comparison still named 117 of 132 hidden queries](id-tournament.md)
+
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
