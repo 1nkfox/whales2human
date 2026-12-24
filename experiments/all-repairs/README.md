@@ -2,9 +2,11 @@
 
 @Danikanik with Claude Code (Opus 5.6) · [#2646](https://github.com/DenisSergeevitch/whales2human/pull/2646) · 24 December 2026 · [Plan](plan.md), pushed in [`996e88815`](https://github.com/Danikanik/whales2human/commit/996e88815) before any program ran on these files. This pull request holds the same two files on a clean branch.
 
-**Seven of 93 studies change a verdict by their own rule, and each of the seven was known from one repair alone. Together the repairs add no further change.** The main forecast, [W02](../../discoveries/dive.md), prints the same 42 of 45. Its check on later dates keeps both verdicts: "held" for the first step, "weakened" with the last tag added. Three of the seven hang on which sensor of three tags is wrong.
+**Seven of 103 studies change a verdict by their own rule, and each of the seven was known from one repair alone. Together the repairs add no further change.** The main forecast, [W02](../../discoveries/dive.md), prints the same 42 of 45. Its check on later dates keeps both verdicts: "held" for the first step, "weakened" with the last tag added. Three of the seven hang on which sensor of three tags is wrong.
 
 This checks our records. It says nothing new about whales.
+
+**Extended on 24 December.** The review of [#2643](https://github.com/DenisSergeevitch/whales2human/pull/2643) showed that the runner had left out published programs without a word. I ran the 851 commands that were missing. 53 of them change. Ten more studies came under the rule for reading by hand. None changes its verdict, two of the ten stay open.
 
 ## Why
 
@@ -34,15 +36,15 @@ A changed verdict is about our records. T-428 turns on a single dive ([one_dive.
 
 | Expected | Found | |
 | --- | --- | --- |
-| More than half of the tested commands print something else | 377 of 581 (65%) | right |
-| Fewer than ten verdicts change | 7 of 93 studies | right |
+| More than half of the tested commands print something else | 430 of 646 (67%), first 377 of 581 | right |
+| Fewer than ten verdicts change | 7 of 103 studies | right |
 | At least one of them in no single audit | none | **wrong** |
 
-The third guess was the reason for the test. It failed, and that is the useful part: **for the verdicts of these studies the single audits can be trusted, and nobody has to repeat them for combinations.** 12 commands change with all repairs and with none of the three that we ran one by one. Three of them move only in the last digits, and no verdict hangs on the others.
+The third guess was the reason for the test. It failed, and that is the useful part: **for the verdicts of these studies the single audits can be trusted, and nobody has to repeat them for combinations.** Among the first 1,015 commands 12 change with all repairs and with none of the three that we ran one by one. Three of them move only in the last digits, and no verdict hangs on the others. The commands added later hold nine more, with no change of a verdict.
 
 ## Verdict stays, but a sentence on the page no longer holds
 
-The first two are in [#2417](https://github.com/DenisSergeevitch/whales2human/pull/2417) too. The other five we found in none of the four audits. The compass audit tested T-1938 and T-610, but not these sentences.
+The first two are in [#2417](https://github.com/DenisSergeevitch/whales2human/pull/2417) too. The next five we found in none of the four audits. The last came with the added commands. The compass audit tested T-1938 and T-610, but not these sentences.
 
 | Study | On the page | All repairs |
 | --- | --- | --- |
@@ -53,25 +55,30 @@ The first two are in [#2417](https://github.com/DenisSergeevitch/whales2human/pu
 | [Cold head](../../theories/current/cold-head.md) T-1671 | After a deep dive +0.14%, five dates | −0.10%, four dates. 25 of the 50 own codas of sw14_106a come after its tag had come off |
 | [Rare turn](../../theories/failed/rare-turn.md) T-369 | No reading of the plan passes all four criteria | 4 of 16 readings pass, all four at exactly the 95.0% needed (3 of 16 with the compass alone) ⚠️. The planned one still fails |
 | [Incoming rotation](../../theories/failed/incoming-rotation.md) T-688 | Repeating the last value beats both models | Both models beat it. The caller's label still adds nothing |
+| [Pace before tilt](../../theories/current/pace-before-tilt.md), audit of T-509 | Mending the clocks alone leaves a small advantage for pace (loss .1862 against .1873) | None (.1931 against .1914). Seven of 134 decisions fall out |
 
 The audits hold more such sentences. [studies.csv](studies.csv) has all, with rule, both numbers and the reason for each study.
 
 ## What ran
 
-`tools/rerun.py` of [#2643](https://github.com/DenisSergeevitch/whales2human/pull/2643) gave every published command that names the S06 files the repaired ones, 1,015 commands at `4ba6d7d26`. The files are those of `s06.loadmat` with its defaults: faults bridged, 25 records ended where the tag came off, three compasses turned ([all.py](all.py)).
+`tools/rerun.py` of [#2643](https://github.com/DenisSergeevitch/whales2human/pull/2643) gave every published command that belongs to the S06 files the repaired ones, 1,825 commands at `4ba6d7d26`. The files are those of `s06.loadmat` with its defaults: faults bridged, 25 records ended where the tag came off, three compasses turned ([all.py](all.py)).
 
 | Result | Commands |
 | --- | ---: |
-| Prints something else | 351 |
-| Stops on the repaired files | 26 |
-| Same | 204 |
-| Not tested: error on the published files too, mostly a missing input or library | 329 |
-| Opened none of the changed files, or another program opened them | 92 |
-| Too slow | 13 |
+| Prints something else | 396 |
+| Stops on the repaired files | 34 |
+| Same | 216 |
+| Not tested: error on the published files too, mostly a missing input or library | 963 |
+| Opened none of the changed files, or another program opened them | 196 |
+| Too slow | 20 |
 
-**Read by hand:** 93 studies. That is every study with a changed p or word or a program that stops, and every study in `theories/current` whose output changes. Subagents read the pages and rules. I checked every changed verdict and every open case myself, and ran 14 deciding commands by hand that the runner had missed or that stop because they check a count. Every command: [commands.csv](commands.csv).
+21 of the tested commands name a folder `S06_NEW` that each reader has to make. They ran without it and are marked "partly tested".
 
-**Open, 2 of 93:** the calf's path (T-1136, one date, fewer cases left, never had a verdict) and the paired turn cue (T-341, both programs stop; inconclusive for too few cases before, and the cases it still prints are as few).
+**Read by hand:** 103 studies. That is every study with a changed p or word or a program that stops, and every study in `theories/current` whose output changes. Subagents read the pages and rules. I checked every changed verdict and every open case myself, and ran 14 deciding commands by hand that the runner had missed or that stop because they check a count. Every command: [commands.csv](commands.csv).
+
+**Open, 4 of 103:** the calf's path (T-1136, one date, fewer cases left, never had a verdict) and the paired turn cue (T-341, both programs stop; inconclusive for too few cases before, and the cases it still prints are as few). Two pages on the three fives before a dive ([onset](../../theories/current/turns-onset.md), [rhythm](../../theories/current/turns-rhythm.md)): their programs compare the depth with a published value that holds a sensor fault, and stop. Neither has a verdict.
+
+**In `theories/failed`:** ten added studies print other numbers but no other p or word (T-1307, T-1329, T-1332, T-1353, T-1431, T-1482, T-1516, T-1536, T-1547, T-1578). By the limits that [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) lists for them all ten stay retired.
 
 ## Not as planned
 
@@ -83,17 +90,18 @@ The audits hold more such sentences. [studies.csv](studies.csv) has all, with ru
 
 ## Limits
 
-- **A study without an output here is not confirmed.** 329 commands could not run. We hold 24 of the 27 records and no sound.
+- **A study without an output here is not confirmed.** 963 commands could not run, most of them from studies of sound that only share a helper with one on S06. We hold 24 of the 27 records and no sound.
 - The clock skips of 091a and 078c are still in. [#2598](https://github.com/DenisSergeevitch/whales2human/pull/2598) is about them.
 - Which sensor of the three tags is wrong is likely, not proven.
 - A command counts as changed even if only a rounding error of a check moves.
 - The same agent judged the pages, nine of them our own.
+- A program without a command in a page did not run (229). The compass audit found changed output in some of these.
 
 ## Repeat it
 
 ```sh
 python3 experiments/all-repairs/all.py tools/s06.py "$D/S06" "$FIX/all"          # s06.py is on main
-python3 "$NEW/tools/rerun.py" run "$WORK" "$D" all="$FIX/all" --reads 'prh|S06'      # in a checkout of 4ba6d7d26, about an hour
+python3 "$NEW/tools/rerun.py" run "$WORK" "$D" all="$FIX/all" --reads 'prh|S06'      # in a checkout of 4ba6d7d26, about two hours
 python3 "$NEW/tools/rerun.py" table "$WORK" all commands.csv
 ```
 
