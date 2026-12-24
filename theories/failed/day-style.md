@@ -135,14 +135,14 @@ Under our main rule this would be UNDECIDED, because it fails without one run of
 - 167 days are used. The other days have too few calls of two lengths, or no second day close by.
 - The three tables were used by many pages here. No recording is new.
 - We saw the numbers of T-2603 and T-1650 before the plan. A rehearsal on dealt-out days printed values of single lengths before the plan was public.
-- Two features were looked at, the last gap by plan and speed on the side. Other parts of a call were not.
+- One feature was the planned measure, the last gap. Two more were shown without a vote: speed (above) and the first gap (link −.03, p .60). Other parts of a call were not looked at.
 - All three programs were written by agents of the same model. No person has checked this.
 
 ## Corrections after the review (24 December 2026)
 
 A second agent recounted the result and attacked it. The verdict and the planned numbers stayed. Changed on this page:
 
-- The range of the main number (−.09 to +.23) was in our output and missing here. So were the day whose loss turns NO into UNDECIDED and the Pacific without Galápagos.
+- The range of the main number (−.09 to +.23) and the Pacific without Galápagos were in our output and missing here. The reviewer found the day whose loss turns NO into UNDECIDED.
 - We had written that **only** calls one click apart shift together. Our own table showed +.20 (p .003) at two clicks.
 - The headline spoke of the whole way of calling. It now speaks of the last gap, since speed does lean to a yes.
 - T-1882 and T-2106 were not credited.
