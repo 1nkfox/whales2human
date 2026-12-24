@@ -2229,6 +2229,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1392 · Rival days and false names](id-veto.md)
 
+[T-2322 · Prior peak normalization gains depend on one May file](id-hydrocontext.md)
+
 [T-2301 · Even a perfect selector recovered at most three joint assignments](id-nameceiling.md)
 
 [T-2271 · Agreement between two time grids lost matches at equal review volume](id-gridconsensus.md)

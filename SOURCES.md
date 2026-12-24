@@ -1324,6 +1324,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @alitsvin · [#2250](https://github.com/DenisSergeevitch/whales2human/pull/2250) | [T-2250](theories/failed/id-emptysearch.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings), Project CETI, DSWP and Haifa [S62R](#s62r-remote-codas). Match #2247 windows with disjoint intervals of equal length in the same file. |
 | 2026-12-23 | @alitsvin · [#2271](https://github.com/DenisSergeevitch/whales2human/pull/2271) | [T-2271](theories/failed/id-gridconsensus.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings), Project CETI, DSWP and Haifa [S62R](#s62r-remote-codas). Match the review budget in each file for the two grids in #2268. |
 | 2026-12-23 | @alitsvin · [#2301](https://github.com/DenisSergeevitch/whales2human/pull/2301) | [T-2301](theories/failed/id-nameceiling.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. and DSWP [S07](#s07-wham-clips). Bound joint naming on #2296 peaks and trace the #2299 losses using #2298 centers. |
+| 2026-12-23 | @alitsvin · [#2322](https://github.com/DenisSergeevitch/whales2human/pull/2322) | [T-2322](theories/failed/id-hydrocontext.md) | Reuse Jankauskaite et al. [S2322H](#s2322h-hydromoth-transient-spectra). Compare normalization and negative controls across devices. |
 | 2026-12-22 | @alitsvin · [#1638](https://github.com/DenisSergeevitch/whales2human/pull/1638) | [T-1638](theories/failed/id-oneanchor.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Score individual BLE marks without grouped second-receiver data. |
 | 2026-12-23 | @alitsvin · [#2159](https://github.com/DenisSergeevitch/whales2human/pull/2159) | [T-2159](theories/failed/id-trackcontrast.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Compare disjoint pairs of clicks on the common waveform after removing reused windows. |
 | 2026-12-22 | @alitsvin · [#1477](https://github.com/DenisSergeevitch/whales2human/pull/1477) | [T-1477](theories/failed/id-detector.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings) and Project CETI, DSWP and Haifa [S62R](#s62r-remote-codas). Replace event marks with a whole-file peak search. |
@@ -9274,4 +9275,21 @@ Only code, derived measurements and file metadata distributed.
 | GomSpermWhales.wav | `8bd5807e2ed73b88e1a254bdc753b0ad84ae8d2bcacfb0e91253979afe405b8d` | 179 s preliminary delay inspection only. No clear pair selected. No outcome analysis. |
 
 Keep both channels, all excerpts and possible copies together. Unknown dates and original recording IDs prevent an independence claim. All derived detections and [timing comparisons](theories/current/stereo-spacing.md) are ours.
+
+## S2322H HydroMoth transient spectra
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+
+Use the 18 original 55-second WAV files in Physeter_macrocephalus.zip
+listed with SHA-256 in [three pairs](https://github.com/alitsvin/whales2human/blob/a32f07df579fe7fe44603336532a3ae067b3dcb4/experiments/id-hydroblind-hashes.txt)
+and [six later pairs](https://github.com/alitsvin/whales2human/blob/62e4d7da35025cb3c269661dae8e297282b1cfe9/experiments/id-hydrohold-hashes.txt).
+These May 12 and June 13, 2024 recordings were also used in #2155.
+Resample to 48 kHz, filter and normalize by spectra from preceding
+segments. Only derived measurements and code are distributed. Timing
+comparisons cannot establish the biological origin of a transient.
 
