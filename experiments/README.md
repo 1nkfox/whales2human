@@ -1571,6 +1571,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2217 · Training-day agreement matched a simpler margin screen](id-refitconsensus.md)
 
+[T-2234 · Two drops in recovered share came from one planting](id-levelpath.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-2232 · Exclusion costs did not consistently screen missing pulse partners](id-edgecost.md)
