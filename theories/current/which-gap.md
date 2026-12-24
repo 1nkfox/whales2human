@@ -19,6 +19,7 @@
 **What the paper says about it.** *Added later on 24 December.* The first version of this page said that the paper could not be opened. That was wrong. There is an [open copy](https://pure.mpg.de/rest/items/item_3717299_1/component/file_3717300/content), and [T-2168](med-asymmetry.md) by @solucas1 links it. We read it only after all the counts below.
 
 - That the eastern call has a proportionally longer pause is known. The paper takes the name 3++1 from Drouot and others (2004) with that meaning, and its figure 3 draws the typical calls of both dialects. So the direction of our result is theirs.
+- That eastern whales also make slow calls is known as well. The paper counts about a third of all eastern repertoires with both, by its own identity types. Our 29 of 38 below uses only the length of the opening, so it is higher.
 - Yet its discussion calls the two *tempo forms* of one pattern, and proposes that dialects may begin with a shift between calls of similar rhythm and different tempo. **That is the point our measure bears on:** pace alone does not turn one into the other.
 
 Before the test we knew the abstract and the [press release](https://www.eurekalert.org/news-releases/1132978). The names "slow 3+1" and "fast 3++1" already hint at a long pause, so our prediction was not blind.
