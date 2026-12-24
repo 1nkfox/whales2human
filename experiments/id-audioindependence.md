@@ -57,6 +57,8 @@ Earlier work removed all overlaps (#1802, #2128, #2130), reweighted #2141 compon
 
 [Frozen January enrollment](id-audioprovenance.md) costs the distance gate 9–25 hits versus median probability across the four variants. All 116 shared audio edges are within dates, so constructing components solely on earlier days leaves every prior fit unchanged.
 
+[Equal selection volume](id-audiocapacity.md) explains most of the apparent reduction in hidden errors. Distance gives 40 versus 41 for the highest probabilities in the rolling full model, and 36 versus 35 after purging.
+
 ## Local verification
 
 [Plan](id-audioindependence-plan.md) · [Code](id_audioindependence.py) · [PCM components](id-audioindependence-components.csv) · [Fingerprints](id-audioindependence-fingerprints.csv) · [Two-name splits](id-audioindependence-pairs.csv) · [January roles](id-audioindependence-roles.csv) · [Logistic folds](id-audioindependence-training.csv) · [Trials](id-audioindependence-decisions.csv) · [Counts by day and mask](id-audioindependence-summary.csv) · [Checks](id-audioindependence.txt)

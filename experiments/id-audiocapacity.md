@@ -21,8 +21,8 @@ The quota uses the realized batch, so it cannot set a prospective threshold. Reu
 
 ## Local replay
 
-[Code](id_audiocapacity.py) · [Slot weights](id-audiocapacity-slots.csv) · [Totals, batches and omissions](id-audiocapacity-summary.csv). Inputs from audioprior e03b14985 and audioprovenance 6d4d6d415 are digest checked. Deltas subtract the comparator from distance. Fractions use exact arithmetic before export.
+[Code](id_audiocapacity.py) · [Slot weights](id-audiocapacity-slots.csv) · [Totals, batches and omissions](id-audiocapacity-summary.csv). Inputs from audioprior a9edfdd74 and audioprovenance 7266cc7b9 are digest checked. Deltas subtract the comparator from distance. Fractions use exact arithmetic before export.
 
 ```sh
-../inputs/adapt-env/bin/python -IB experiments/id_audiocapacity.py ../research-id-audioprior/experiments/id-audioprior-slots.csv ../research-id-audioprovenance/experiments/id-audioprovenance-slots.csv
+python3 -IB experiments/id_audiocapacity.py experiments/id-audioprior-slots.csv experiments/id-audioprovenance-slots.csv
 ```
