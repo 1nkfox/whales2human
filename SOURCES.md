@@ -132,6 +132,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @boris-timofeenko · [#1813](https://github.com/DenisSergeevitch/whales2human/pull/1813) | [T-1813 Same company in different clans](theories/failed/same-company.md) | Click gaps, call types, `coda_number`, dates, groups and clan names of [S02](#s02-pacific-codas). Conneau and colleagues (2018) as background. No source rows published. |
 | 2026-12-23 | @SeiOkami · [#2055](https://github.com/DenisSergeevitch/whales2human/pull/2055) | [T-1764 · Hawaii false-alarm place-cap audit](experiments/hawaii-false-alarm-design-audit.md) | Reuse S08 committed false-alarm minute counts and two-model judged rows, checksum-verified. Recounted the 616-row frame and 80-row judged sample; no audio, new source material or new S08 encounters. |
 | 2026-12-23 | @boris-timofeenko · [#1817](https://github.com/DenisSergeevitch/whales2human/pull/1817) | [T-1817 Jolts of sleeping whales](theories/failed/dreams.md) | Acceleration and pitch of eight tags of Jacobs et al. [S06](#s06-depth-and-posture) in rests found by T-1621. Names from [S19A](#s19a-retagged-deployment). Lyamin and colleagues (2008) and Miller and colleagues (2008) as background, the first by extract. No source rows published. |
+| 2026-12-23 | @SeiOkami · [#1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) | [T01 matched lead-lag test of partner buzz starts](theories/current/buzz-lead-lag.md) | Reuse S160W 2019 paired-tag minute tables for `ind`, `datetime`, `depth_first`, `BUZZ_pres` and `fitBool_baseline` on deployments 241, 244, 255 and 259. Nine matched lead/lag anchor pairs; no deployment met the 10-pair support floor. Derived counts only; no raw source rows redistributed. |
 | 2026-12-23 | @siriusfreak · [#1815](https://github.com/DenisSergeevitch/whales2human/pull/1815) | [T-1815 · Prefix-free and prefix-rich coda types](theories/failed/prefix-code.md) | Reuse Hersh et al. [S02](#s02-pacific-codas) clan/type labels, dates and intervals for primary templates; Sharma et al. [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for structural transfer, excluding all `-NOISE` types after review; Hersh et al. and Mediterranean survey teams [S782M](#s782m-mediterranean-dialects) clean assigned-dialect/type labels, dates and intervals for the frozen prefix-rich transfer, excluding `NA`. All SHA-256s verified. Derived templates and a 598-row collision list only; no source rows published. |
 | 2026-12-23 | @SeiOkami · [#1964](https://github.com/DenisSergeevitch/whales2human/pull/1964) | [T02 · Common scale drift or relative tempo convergence](theories/failed/tempo-drift-convergence.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) `sperm-whale-dialogues.csv`, SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`, for local-role onsets and within-coda intervals; group by date and REC, no raw rows or source file redistributed. No new source or encounters. Terms for the table are unspecified at the pinned revision; linked source only. |
 | 2026-12-23 | @weals-theater · [#1884](https://github.com/DenisSergeevitch/whales2human/pull/1884) | [T-1884](theories/current/pulse-direction.md) | Reuse [S19A](#s19a-retagged-deployment) for [this comparison](experiments/pulse-direction/plan.md). If the second arrival is read as another pulse of the first click, the earlier mark should match their separation more often than the later one. |
@@ -3878,6 +3879,14 @@ Link only. No raw tracks, code or tables redistributed.
   depth_first, fluken and BUZZ_pres with fitBool_baseline for
   241a/b, 244a with 245a, 255b/c and 259a/b. Use the published
   S164F assignment to exclude double deployments.
+
+  T01 matched lead-lag uses `mtab` `ind`, `datetime`, `depth_first`, `BUZZ_pres` and
+  `fitBool_baseline` on 241a/b, 244a/245a, 255b/c and 259a/b. A
+  minute-grid lead-placebo association reanalysis on previously used
+  recordings; no raw source rows are redistributed. Credit Wensveen et
+  al. and the 3S-2019-OPS field and annotation teams above. The source
+  article is CC BY 4.0; the ledger identifies no separate license for
+  the study repository.
 
   [T-194](theories/failed/buzz-combinations.md) reuses experiments 1, 3,
   8 and 9 from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
