@@ -1545,6 +1545,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1631 · A frozen delay for one later mark](id-lagtag.md)
 
+[T-2153 · Background correction across hydrophones](id-hydroclock.md)
+
 [T-2116 · Stereo lag and pulse shape under receiver motion](id-axisview.md)
 
 [T-1453 · Assigning two overlapping endings](id-stereo.md)
