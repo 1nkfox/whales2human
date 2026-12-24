@@ -77,6 +77,30 @@ class Geometry(unittest.TestCase):
                 self.assertEqual(peaks, tuple(map(tuple, other)))
                 self.assertEqual(list(found.values()), scores)
 
+    def test_pruning_keeps_the_swap_available(self):
+        diag = runpy.run_path(str(Path(__file__).with_name("diagnose.py")))
+        for ms in (60, 96):
+            x, a, b = scene(ms)
+            t = (a[1:], b[1:])
+            # Both of the supplied openings are possible for either track.
+            positions = [b[0], a[0]]
+            peaks = ((a[0], b[0], 400*ms), (b[0], a[0]))
+            pairs, guessed = diag["prune"](x, t, positions, peaks, ms)
+            self.assertEqual(set(pairs), {(a[0], b[0]), (b[0], a[0])})
+            self.assertEqual(guessed["H"][:2], (a[0], b[0]))
+            forced = diag["prune"](x, t, positions, ((a[0],), peaks[1]), ms)
+            self.assertEqual(forced, ([(a[0], b[0])], {}))
+            absent = diag["prune"](x, t, positions, ((a[0],), (a[0],)), ms)
+            self.assertEqual(absent, ([], {}))
+
+    def test_control_ties_at_the_budget(self):
+        diag = runpy.run_path(str(Path(__file__).with_name("diagnose.py")))
+        rows = [dict(control={"H": (0, 1, v)}, hidden={"H": (0, 1, j)},
+                     status={"H": "one" if j == 9 else "both"})
+                for j, v in enumerate([8, 6, 6, 4, 3, 2, 1, 0, 0, -1])]
+        # Strictly over six leaves one control and correct hidden scores seven and eight.
+        self.assertEqual(diag["ceiling"](rows, "H"), (6, 1, 2))
+
 
 if __name__ == "__main__":
     unittest.main()
