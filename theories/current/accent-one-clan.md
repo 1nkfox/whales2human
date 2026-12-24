@@ -1,10 +1,10 @@
-# T-2656 · Is the Caribbean accent one of clans or of families?
+# T-2657 · Is the Caribbean accent one of clans or of families?
 
 **It cannot be read as an accent of clans.** [T-1709](accent.md) found that nine Caribbean groups keep their clicking speed from calls of one length to calls of another (r +.75, p .002). That holds. But seven of the nine groups are families of **one** clan, EC2, and they show the link among themselves (r +.51, p .029). With only three clans in the table, the clans alone could not have shown it.
 
 **Nor is it shown that each family has a speed of its own.** The link in EC2 rests on one contrast, families 5, 15 and 16 against the other four. It looked like two tempos inside a clan. We then placed six families that had not been scored, by a rule fixed before. **Three of the six fell in between, so two tempos are not supported.**
 
-2026-12-24 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#2656](https://github.com/DenisSergeevitch/whales2human/pull/2656) · [Plan](../../experiments/accent-one-clan/plan.md) and [second plan](../../experiments/accent-one-clan/plan-2.md), each before its score · [Replay](../../experiments/README.md#accent-inside-one-clan) · [S28V](../../SOURCES.md#s28v-caribbean-repertoires)
+2026-12-24 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#2657](https://github.com/DenisSergeevitch/whales2human/pull/2657) · [Plan](../../experiments/accent-one-clan/plan.md) and [second plan](../../experiments/accent-one-clan/plan-2.md), each before its score · [Replay](../../experiments/README.md#accent-inside-one-clan) · [S28V](../../SOURCES.md#s28v-caribbean-repertoires)
 
 ## Which clan is which family?
 

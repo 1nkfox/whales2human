@@ -6,7 +6,7 @@
 
 *Later, 24 December 2026:* the Pacific part is questioned by [T-2419](clan-name-leak.md). Most Pacific days got their clan name from their own calls, and speed counted there. With days named by rhythm alone the link is weaker and undecided. The eight Caribbean families (+.48) are not touched.
 
-*Also later, 24 December 2026:* the clans of families 4, 5, 12, 15, 16 and X are given in the supplement of the paper. Seven of the nine Caribbean groups are families of one clan, EC2, and speed carries over among them too (+.51, p .029). So the second test holds for groups of whales and does not speak for clans. See [T-2656](accent-one-clan.md).
+*Also later, 24 December 2026:* the clans of families 4, 5, 12, 15, 16 and X are given in the supplement of the paper. Seven of the nine Caribbean groups are families of one clan, EC2, and speed carries over among them too (+.51, p .029). So the second test holds for groups of whales and does not speak for clans. See [T-2657](accent-one-clan.md).
 
 ## Why ask
 
