@@ -81,6 +81,10 @@ report 52, 54, 27, 30 and 48 usable windows and 12 complete cases.
 
 [Replay instructions and result](../theories/failed/echo-ridges.md#replay) · [Plan](echo-ridges/plan.md) · [Code](echo-ridges/replay.py)
 
+## T-2546 · Late energy across tags
+
+[Plan](late-tail/plan.md) · [Replay](late-tail/replay.py) · [Inputs and results](../theories/failed/late-tail.md#reproduce). Four S04 FLACs yield 97 and 82 candidate pairs.
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
