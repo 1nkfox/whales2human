@@ -106,6 +106,8 @@ The reviewer also tried to [break the result](../../experiments/humpback-reply/r
 
 **What the plan leaves out.** Its loudness rule is complete only in [calls.py](../../experiments/humpback-reply/calls.py): frames of 64 ms every 16 ms, background = the 20th percentile of each band, copies slid by up to 0.32 s, at least 20 cells above the background. It also does not say that we chose the move of 8 to 16 s after trying six on strangers and planted groups: 6 to 12, 8 to 16, 10 to 20, 15 to 45, 20 to 60 and 30 to 90 s. The rule that a call on no other tag counts as clear was also settled there. No real pair was scored in that search.
 
+**A later look at another species.** In [T-2687](../current/boing-answer.md) callers, listeners and distances of minke whales are known. The planned test for a reaction was undecided. A wait of slow callers after a distant call arrives was seen only afterwards.
+
 ## Corrected after review
 
 23 December 2026. An independent review found the counts right and the first version of this page too strong. No planned number changed. What did:
