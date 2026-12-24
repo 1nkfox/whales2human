@@ -87,7 +87,11 @@ if __name__ == "__main__":
     print("tag        corners  broken line misses the file by at most   corners to the nearest end of a dive, seconds")
     for tag, rows, most, worst, near, _ in done:
         print(f"{tag} {max(0, len(rows) - 2):8d}  {worst:.4f} degrees{'':26s}" + (f"middle {np.median(near):.0f}, within 30 s {sum(x <= 30 for x in near)} of {len(near)}" if near else "one turn for the whole record"))
-    out = [x for d in done if len(d[1]) > 2 for x in d[5]]
-    print(f"\n{sum(len(d[1]) > 2 for d in done)} files whose turn changes, {len(out)} dives. The turn moves within the dive by " +
+    change = [d for d in done if len(d[1]) > 2]
+    drift = [d for d in change if max(x[3] for x in d[5]) >= 5]        # moves within a dive, not only between dives
+    out = [x for d in drift for x in d[5]]
+    print(f"\n{len(change)} files whose turn changes. Only between dives: " + ", ".join(f"{d[0]}, at most {max(x[3] for x in d[5]):.1f} degrees in its {len(d[5])} dives" for d in change if d not in drift))
+    near = [x for d in drift for x in d[4]]
+    print(f"{len(drift)} files in which it moves within dives, {len(out)} dives, {sum(x <= 30 for x in near)} of {len(near)} corners within 30 s of the start or the end of a dive. The turn moves within the dive by " +
           ", ".join(f"{q} degrees or more in {sum(x[3] >= q for x in out)}" for q in (5, 10, 20, 30, 90)))
     print("by 20 or more:", "; ".join(f"{x[0]} {x[1]}-{x[2]} s {x[3]:.0f}" for x in out if x[3] >= 20))

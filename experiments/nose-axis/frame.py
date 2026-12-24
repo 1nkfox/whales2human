@@ -1,9 +1,9 @@
-"""One turn from tag to whale for as long as the tag stays where it is, in place of the published one. Rules 12 to 16 of plan.md.
+"""One turn from tag to whale for as long as the tag stays where it is, in place of the published one. Rules 12 to 16, 19 and 20 of plan.md.
 
 frame.py S06             works the turns out again: writes stays.csv and prints the checks
 In another program:      from frame import put_right;  d = put_right(loadmat(file), "sw16_133a")
-                         d then holds a new pitch and head where the published ones are bad: in the 11 files whose turn
-                         drifts and in stays off by 20 degrees or more. every=True takes all stays.
+                         d then holds a new pitch and head where the published ones are bad: in the 10 files whose turn
+                         drifts during dives and in stays off by 20 degrees or more. every=True takes all stays.
                          Between two stays the published values remain. Roll, Aw and Mw stay as published: the repair of
                          the whole turn failed its checks. head of 106b, 114b and 119b is left alone, it needs the
                          compass repair of T-1613 first. There is no repair for 115b, leave it out: it says so on stderr.
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "compass-repair")]
 from axis import SIGN, beats, between, parts, table  # noqa: E402
 from repair import angles  # noqa: E402  the formulas behind the published angles, T-1613
-from slide import TYPICAL, UNSTEADY, dive, fixed, record, unit  # noqa: E402
+from slide import TYPICAL, UNSTEADY, dive, record, unit  # noqa: E402
 
 COLUMNS = "tag from_s to_s dives drifts off forward_x forward_y forward_z right_x right_y right_z up_x up_y up_z".split()
 
@@ -35,6 +35,16 @@ def stays(good):
         else:
             out.append([d])
     return out
+
+
+def drifts(r, good):
+    """Does the published turn move by 5 degrees or more within a dive?"""
+    for x in good:
+        C = r["C"][(r["t"] >= x["start"]) & (r["t"] < x["end"])]
+        C = C[np.isfinite(C).all(axis=(1, 2))]
+        if np.degrees(np.arccos(np.clip((np.einsum("nij,ij->n", C, C[0]) - 1) / 2, -1, 1))).max() >= 5:
+            return True
+    return False
 
 
 def whale(nose, up):
@@ -100,16 +110,28 @@ def study(path):
         lean = lambda D: float(np.degrees(np.arctan2(np.nanmedian(np.sin(D["roll"].ravel()[deep])), np.nanmedian(np.cos(D["roll"].ravel()[deep])))))
         apart = float(np.degrees(np.arccos(np.clip((np.trace(C @ x["C"].T) - 1) / 2, -1, 1))))
         out.append(dict(tag=r["tag"], start=round(x["start"]), apart=apart, nose=between(x["C"] @ x["nose"], TYPICAL), clear=clear, beats_old=miss(x["C"]), beats_new=miss(C), roll_old=lean(d), roll_new=lean(new)))
-    # rule 16: the nose of the other dives of a stay against the published frame, by the speed of ascent
-    pitch, seen = [], np.einsum("nij,nj->ni", r["C"], r["G"]) @ TYPICAL
-    for g in stays(good):
-        for x in g if len(g) > 1 else []:
-            nose = unit(sum(y["nose"] for y in g if y is not x))
-            k = np.arange(np.ceil(x["start"] / r["dt"]), x["end"] // r["dt"]).astype(int)
-            k = k[np.isfinite(seen[k]) & np.isfinite(r["G"][k]).all(axis=1)]
-            rest = [1 - np.corrcoef(s, r["u"][k])[0, 1] ** 2 for s in (seen[k], r["G"][k] @ nose)]
-            far = np.degrees(np.arccos(np.clip(np.einsum("nij,j->ni", r["C"][k], nose) @ TYPICAL, -1, 1)))
-            pitch.append(dict(tag=r["tag"], start=round(x["start"]), apart=float(np.median(far)), most=float(far.max()), old=rest[0], new=rest[1]))
+    # how much of the ascent stays unexplained by the slope of a given nose, and of the published one
+    seen = np.einsum("nij,nj->ni", r["C"], r["G"]) @ TYPICAL
+
+    def score(x, nose, late=None):
+        k = np.arange(np.ceil(x["start"] / r["dt"]), x["end"] // r["dt"]).astype(int)
+        k = k[np.isfinite(seen[k]) & np.isfinite(r["G"][k]).all(axis=1)]
+        k = k if late is None else k[(np.arange(len(k)) >= len(k) / 2) == late]
+        rest = [1 - np.corrcoef(s, r["u"][k])[0, 1] ** 2 for s in (seen[k], r["G"][k] @ nose)]
+        far = np.degrees(np.arccos(np.clip(np.einsum("nij,j->ni", r["C"][k], nose) @ TYPICAL, -1, 1)))
+        return dict(tag=r["tag"], start=round(x["start"]), apart=float(np.median(far)), old=rest[0], new=rest[1])
+
+    mean = lambda g: unit(sum(y["nose"] for y in g))
+    # rule 16: the nose of the other dives of a stay
+    pitch = [dict(score(x, mean([y for y in g if y is not x])), rule=16) for g in stays(good) if len(g) > 1 for x in g]
+    # rules 19 and 20, after review: the stays cut without the scored dive
+    for i, x in enumerate(good):
+        before = [g for g in stays(good[:i] + good[i + 1:]) if g[0]["start"] < x["start"]]
+        inside = bool(before) and before[-1][-1]["start"] > x["start"]
+        if before:
+            pitch.append(dict(score(x, mean(before[-1])), rule=19, inside=inside))
+        if not inside:
+            pitch += [dict(score(x, x[one]["nose"], late), rule=20) for one, late in (("first", True), ("second", False))]
     # what changes in the angles where the published nose is off by 15 degrees or more
     t = np.arange(len(d["A"])) / r["fs"]
     inside = np.zeros(len(t), bool)
@@ -123,7 +145,7 @@ def study(path):
     which = np.searchsorted([b for _, b, *_ in mine], t[k], side="right").clip(0, max(0, len(mine) - 1))
     off = np.degrees(np.arccos(np.clip(old[block, which, 0], -1, 1)))[::10] if mine else np.zeros(0)
     off_ = [np.median([between(x["C"][0], C[0]) for x in good if a <= x["start"] and x["end"] <= b]) for a, b, _, C in mine]
-    return [(r["tag"], round(a), round(b), n, int(not fixed(r)), round(float(o)), *C.ravel()) for (a, b, n, C), o in zip(mine, off_)], out, away, off, pitch
+    return [(r["tag"], round(a), round(b), n, int(drifts(r, good)), round(float(o)), *C.ravel()) for (a, b, n, C), o in zip(mine, off_)], out, away, off, pitch
 
 
 if __name__ == "__main__":
@@ -147,11 +169,18 @@ if __name__ == "__main__":
         old, new = (np.array([abs(x[c]) for x in some]) for c in (a, b))
         print(f"  {name}: {len(some)} dives of {len({x['tag'] for x in some})} tags, misses by {np.median(old):.0f} degrees as published and {np.median(new):.0f} with the new turn, new nearer in {(new < old).sum()} ({np.mean(new < old):.0%})")
     held = [x for part in done for x in part[4]]
-    print("the speed of ascent left unexplained by the slope of the nose, the nose taken from the other dives of the stay")
-    for name, some in (("noses 10 degrees or more apart", [x for x in held if x["apart"] >= 10]), ("nearer", [x for x in held if x["apart"] < 10])):
-        old, new = (np.array([x[c] for x in some]) for c in ("old", "new"))
-        print(f"  {name}: {len(some)} dives of {len({x['tag'] for x in some})} tags, {np.median(old):.1%} as published and {np.median(new):.1%} with the new nose, new better in {(new < old).sum()} ({np.mean(new < old):.0%})")
-    print("  worst as published: " + ", ".join(f"{x['tag']} {x['start']} {x['old']:.0%} against {x['new']:.0%}" for x in sorted(held, key=lambda x: -x["old"])[:6]))
+    of = lambda rule, **k: [x for x in held if x["rule"] == rule and all(x[q] == v for q, v in k.items())]
+    print("the speed of ascent left unexplained by the slope of the nose")
+    for title, sets, what in (("rule 16, the nose taken from the other dives of the stay", [("", of(16))], "dives"),
+                              ("rule 19, the stays cut without the scored dive, the nose of the stay before it",
+                               [("inside the stay, ", of(19, inside=True)), ("at its end, ", of(19, inside=False)), ("both, ", of(19))], "dives"),
+                              ("rule 20, dives at the end of a stay or first of a tag, the nose of one half in the other half", [("", of(20))], "halves")):
+        print("  " + title)
+        for name, mine in sets:
+            for far, some in (("noses 10 degrees or more apart", [x for x in mine if x["apart"] >= 10]), ("nearer", [x for x in mine if x["apart"] < 10])):
+                old, new = (np.array([x[c] for x in some]) for c in ("old", "new"))
+                print(f"    {name}{far}: {len(some)} {what} of {len({x['tag'] for x in some})} tags, {np.median(old):.1%} as published and {np.median(new):.1%} with the new nose, new better in {(new < old).sum()} ({np.mean(new < old):.0%})")
+    print("  rule 16, worst as published: " + ", ".join(f"{x['tag']} {x['start']} {x['old']:.0%} against {x['new']:.0%}" for x in sorted(of(16), key=lambda x: -x["old"])[:6]))
     off = np.concatenate([part[3] for part in done])
     for q in (0, 15, 30):
         far = off >= q
