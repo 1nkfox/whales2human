@@ -37648,6 +37648,8 @@ donor pools.
 
 [Opening rhythm and masked donor dates](clan-openings/README.md) follows T-1125 on the same S02 archive. The replay compares count plus relative opening rhythm against count alone and reports coverage separately after masking whole dates.
 
+[Same-length panel substitutions](clan-opening-swap/README.md) checks exact area and pooled sensitivity on the same 77 cases, with reproducible bounds and an independent date-combination check.
+
 ```sh
 python3 -IB experiments/coda_1125.py "$PACIFIC" > "$D/primary.log"
 python3 -IB experiments/coda_1125_check.py "$PACIFIC" > "$D/check.log"

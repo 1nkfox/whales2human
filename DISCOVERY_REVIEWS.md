@@ -359,6 +359,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @SeiOkami · [#2489](https://github.com/DenisSergeevitch/whales2human/pull/2489) · No discovery changed. [T-2489 · Galápagos spectral codes at coda endpoints](experiments/galapagos-edge-labels/README.md) finds exploratory sensitivity of an archived spectral class to deletion of endpoint codes, with no new recordings.
 
+2026-12-24 · @SeiOkami · [#2490](https://github.com/DenisSergeevitch/whales2human/pull/2490) · No discovery changed. [Two same-length coda swaps](experiments/clan-opening-swap/README.md) tie or reverse three Pacific area comparisons while the overall catalogue label gain stays positive. This is sensitivity on reused S02 surveys.
+
 *Reviewed 2026-12-22 in [#1709](https://github.com/DenisSergeevitch/whales2human/pull/1709). No discovery changed and the progress bar is unchanged. [The accent of a clan](theories/current/accent.md) carries over between numbers of clicks in seven Pacific clans. That test was not blind. A frozen prediction for speed held on eight new Caribbean groups plus EC1, which had been used before (+.75, without EC1 +.48). It was not found in families of one clan off Greece. In the Pacific the accent holds inside shared types and from up to 1995 to 1999 and later. Leitão and colleagues (2025) had shown the accent before by another method. Whether whales use it is not tested.*
 
 *2026-12-22 · @Nafarion · [#1727](https://github.com/DenisSergeevitch/whales2human/pull/1727). No discovery changed. [Pace stability](theories/current/pace-stability.md) distinguishes short-term prediction from enduring ID.*
