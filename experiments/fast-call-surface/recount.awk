@@ -12,4 +12,4 @@ NR == 1 { for (i = 1; i <= NF; i++) { gsub(/[\r"]/, "", $i); if ($i ~ /^ICI/) { 
     part = (name <= 286) ? "before" : (name >= 290) ? "after" : "between"
     calls[part]++; if (four < .5) quick[part]++; if (n == 4 && sum < .5 && hi <= 2.5 * lo) five[part]++
 }
-END { print broken " broken rows"; for (p in calls) print p ": " calls[p] " calls, " quick[p] " quick starts, " five[p] " quick even fives" }
+END { print broken " broken rows"; k = split("before between after", order, " "); for (j = 1; j <= k; j++) { p = order[j]; print p ": " calls[p] " calls, " quick[p] " quick starts, " five[p] " quick even fives" } }
