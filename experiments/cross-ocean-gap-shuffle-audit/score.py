@@ -331,7 +331,7 @@ def main() -> int:
         ap.error("--data-dir required")
 
     files = verify_inputs(args.data_dir)
-    results: dict = {"cohorts": {}, "min_ici_gt_005": {}, "iqr": {}, "s01_uneven_without_113": None}
+    results: dict = {"cohorts": {}, "min_ici_gt_005": {}, "iqr": {}, "s01_uneven_without_113": None, "s01_uneven_without_113_min_ici_gt_005": None}
 
     for key in ["S02", "S782M", "S01", "S19A"]:
         df = load_cohort(key, files[key])
@@ -356,6 +356,8 @@ def main() -> int:
         if key == "S01":
             sub_no113 = df[(df["rhythm_class"] == "uneven") & (df["coda_type"] != "1+1+3")]
             results["s01_uneven_without_113"] = score_with_gap_shuffle(sub_no113, y_col="spread")
+            sub_no113_05 = df05[(df05["rhythm_class"] == "uneven") & (df05["coda_type"] != "1+1+3")]
+            results["s01_uneven_without_113_min_ici_gt_005"] = score_with_gap_shuffle(sub_no113_05, y_col="spread")
 
     # Evaluate frozen verdict criteria on uneven codas across the 3 ocean catalogues
     oceans = ["S02", "S782M", "S01"]
