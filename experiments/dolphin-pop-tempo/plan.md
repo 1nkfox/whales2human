@@ -103,3 +103,13 @@ The program was run only on made-up tables. Half of the lone trains played the a
 - Five pairs of males are too few to speak for the population, and dolphins are not sperm whales.
 
 After the score nothing in this plan or in `score.py` changes. Later checks are labelled as such.
+
+
+## Notes added after the score, 24 December 2026
+
+The text above is as committed before the score, in `25c9e63f1`. The program `score.py` has not changed. Two rules were left open, found by the second agent and by @siriusfreak in [#2526](https://github.com/DenisSergeevitch/whales2human/pull/2526):
+
+- **How a *strict* or *mates* pair ends.** The plan asks for A, B, A, B to the end. `score.py` also asks that the last pop of male 2 come less than the last interval of male 1 after his last pop. The plan does not name this.
+- **"Less than one interval apart" in *loose*.** `score.py` takes the last interval of the male who ends first. The plan does not say which interval.
+
+Both readings of each are in [after_reviews.txt](after_reviews.txt). The verdict is NOT SHOWN with all of them. The published r is a different matter: 0.91 is reached by 4% of *strict* tables as worded here, and by 10% with the extra line. So the statement "it cannot if at least 5% of *strict* tables reach it" is not made.
