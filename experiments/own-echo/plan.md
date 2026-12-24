@@ -11,3 +11,7 @@
 **Seen on the 33 tags of 2014 to 2016 with enough deep clicks:** -2.1% (-5.1 to +1.1). When we leave out 10% of the meetings by hand the score gives -11.5% ([output](results/dominica.txt)).
 
 **Vote.** All other tags of the table (2001 to 2013 and 2017 to 2021). **Avoidance is seen if the whole 95% range over tags lies below zero.** If the range stays above -10%, whales that dodge a tenth of the meetings are excluded.
+
+---
+
+**Note of 25 December 2026, after the vote. The text above is unchanged.** @DenisSergeevitch found two mistakes at review. The plan calls a meeting "a next click within 15 ms", but `score.py`, frozen with it, takes the later click nearest to the echo, whichever it is. In the vote 29% of the meetings are with the next click, 59% with the second and 12% with a later one. And the delay of the echo is not "just the usual gap": in the vote the median gap is 0.52 s and the median delay 0.88 s. The next click alone gives +0.06% (-1.6 to +1.9), computed after the vote by `which_click.py`. The verdict stays: avoidance is not seen.
