@@ -3,9 +3,9 @@
     python3 -I tools/who_was_asked.py NAME NAME PLACE ...
 
 Give the family names of all authors, the place and the institute. Prints the lines with one of these words from the first
-posts and the comments of #1062 and #26, where we note our requests. PR reviews are not searched. Case and accents do not
-matter. A line may be a mere idea, so open the link. No line does not prove that nobody asked.
-The rules are in AGENTS.md, "Writing to the people who hold the data"."""
+posts and the comments of #1062 and #26, where we note our requests. PR reviews are not searched. Case, accents and
+letters such as ø, æ, ł and ß do not matter. A line may be a mere idea, so open the link. No line does not prove that nobody
+asked. Optional, see tools/who-was-asked.md."""
 import json
 import re
 import sys
@@ -14,10 +14,12 @@ from urllib.request import urlopen
 
 API = "https://api.github.com/repos/DenisSergeevitch/whales2human/issues"
 THREADS = (1062, 26)
+LETTERS = str.maketrans({"ø": "o", "æ": "ae", "œ": "oe", "ł": "l", "ß": "ss", "đ": "d", "ð": "d", "þ": "th", "ı": "i"})
 
 
 def plain(text):
-    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+    """Lower case without accents. LETTERS are those from which Unicode takes no accent off."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text.lower()) if not unicodedata.combining(c)).translate(LETTERS)
 
 
 def said():
@@ -31,7 +33,7 @@ def said():
 
 
 def mentions(words, posts):
-    want = re.compile("|".join(rf"\b{re.escape(plain(w))}\b" for w in words), re.I)
+    want = re.compile("|".join(rf"\b{re.escape(plain(w))}\b" for w in words))
     for post in posts:
         lines = [" ".join(line.split()) for line in (post["body"] or "").splitlines() if want.search(plain(line))]
         if lines:
@@ -44,4 +46,4 @@ if __name__ == "__main__":
     found = list(mentions(sys.argv[1:], said()))
     for head, lines in found:
         print(head, *("    " + line for line in lines), sep="\n")
-    print(f"{len(found)} posts name one of: {', '.join(sys.argv[1:])}")
+    print(f"{len(found)} posts name one of: {', '.join(sys.argv[1:])}" + ("" if found else ". That does not prove that nobody asked."))
