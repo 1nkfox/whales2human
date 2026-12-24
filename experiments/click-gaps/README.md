@@ -4,7 +4,7 @@
 
 **But off Norway eight minutes is too long.** The gap around a rest is often shorter there. The rule misses 40 of 222 rests and joins the two dives around them. **Six minutes works in both places:** 263 of 267 gaps off Norway and 119 of 119 off Dominica are surface visits, and 10 of 222 and 0 of 122 rests are missed. We chose six minutes after seeing the score. Gaps of two to four minutes are mostly no visits.
 
-**And the list can lose a whole dive.** Three Dominica dives to 843, 871 and 937 m, 41 to 61 minutes long, have no listed click. The length of the gap does not show it.
+**The list lacks some whole dives, and that was known.** @gulldan [found it and filled them in](../../theories/failed/companion-wait.md) in T-1326: 105 of 105 silences of 5 to 60 minutes held a surfacing, 2 of 11 of an hour or more a dive. @yesetsissenov counted six of 161 deep dives with [almost no clicks](../behaviour-labels/README.md). We found the same dives again without knowing it. **New here:** Norway, the limit of six minutes, and [what the missing dives do to eight merged results](#what-the-missing-dives-do-to-merged-results). All keep their conclusions.
 
 T-2438 · [#2438](https://github.com/DenisSergeevitch/whales2human/pull/2438) · @Danikanik with Claude · 24 December 2026 · Check of a rule, no result about communication
 
@@ -50,18 +50,29 @@ One depth a minute can miss a short visit. In 10 of the 48 short gaps without on
 - **A gap is not proof of silence.** In the three dives the whales rose, sank and tilted near the bottom as in their other dives of the day ([silent_dives.py](silent_dives.py)). That looks like hunting, and a hunting sperm whale clicks. So the list probably lacks their clicks. We have no sound to prove it.
 - **The speed limit of #2347 is safe here.** No whale climbed or sank faster than 2.2 m/s over a minute. That page allows 4.
 
-## What it does to our merged results
+## What the missing dives do to merged results
 
-The dives are missing for `sw14_119b` (9,653 to 17,300 s on its tag) and `sw15_078c` (27,720 to 30,156 s). A test that takes silence for rest has an error there.
+Three dives are missing: `sw14_119b` at 9,653 to 13,086 s and 13,650 to 17,300 s, `sw15_078c` at 27,720 to 30,156 s. We put them back as even, made-up clicks. Their times come from the pressure and from how far the first and last click lie from the surface in the whale's other dives ([fill.py](fill.py)). The programs run unchanged on the filled list ([with_dives.py](with_dives.py)). No plan. Six of these studies are by others.
 
-| Result | As merged | Without these tags or pauses |
+| Result | As merged | Dives filled in |
 | --- | --- | --- |
-| [T-1351](../../theories/current/hunt-together.md), companions hunt in the same minutes | +.386, p .0002 | +.371, p .0002 |
-| [T-1362](../../theories/current/first-click-cue.md), second whale already gone before the first one clicks | 14 of 38 | 12 of 33 |
-| [T-1667](../../theories/current/listener-map.md), nine sounds against five moves | p .036, .55 after trimming | p .072, .15 after trimming |
-| [T-1376](../../theories/current/dive-memory.md), neighbouring pauses alike | p .0002 | p ≤ .0004 without pauses over 1, 1.5, 2 or 3 hours |
+| [T-1229](../../theories/current/companion-stop.md), a companion falls silent and the hunt ends sooner | −1.27 min, p .038 | −1.20 min, p .028 |
+| the same, whale's own dives dealt again | p .101 | p .087 |
+| [T-1326](../../theories/failed/companion-wait.md), stays beside a clicking companion are shorter | −1.2 min, p .009 and .018 | −0.8 min, p .037 and .085 |
+| [T-1642](../../theories/failed/company-below.md), a companion starts and the hunt lasts longer | +1.25 min, p .006 | +1.08 min, p .012 |
+| the same from ten minutes before the start | p .048 | p .096 |
+| [T-1351](../../theories/current/hunt-together.md), companions hunt in the same minutes | +.386, away from shared clicks +.291 | +.386, +.272, p ≤ .0006 |
+| [T-1362](../../theories/current/first-click-cue.md), second whale already gone before the first one clicks | 14 of 38 | 15 of 40 |
+| [T-1369](../../theories/failed/companion-depth.md), a companion's last depth tells the next one | slope +.274, p .002 | +.301, p .0007 |
+| [T-1401](../../theories/current/shared-layer.md), whales together share a hunting depth | +.36, p .015 | +.37, p .013 |
+| [T-1930](../../theories/current/strangers.md), strangers against T-1351 | +.015 | +.015 |
 
-T-1376 and T-1387 do not use the two tags. T-1376 has pauses of up to 14 hours, though, where dives may be missing too. T-1577 uses no clicks of this table. For T-1667 the planned map no longer passes .05. Its page already took that pass back after trimming, so its conclusion stands. **Not rerun:** [T-1328](../../theories/current/silence-or-schedule.md), whose second file we do not hold.
+- **T-1326 had this already.** Its page gives −0.8 min, p .038 and .187 for lists filled from ten tags.
+- **T-1642 crosses a line of its plan.** With p .096 its table reads "a lead on company" and no longer "no lead on the clicks". Its later test on four other whales failed, so its conclusion stands.
+- **Do not simply leave the two tags out.** That also drops their real dives, and T-1229 then shows p .010. This is a loss of cases, no gain.
+- **Not judged:** studies of rhythm, since made-up clicks have none, and programs that need other files. T-1328 stops on a check of its own.
+
+**[T-1667](../../theories/current/listener-map.md)** with 119b cut before the missing dives: p .036 becomes .072, and .55 after trimming .15. Its page had already taken that pass back. **[T-1376](../../theories/current/dive-memory.md)** has pauses of up to 14 hours, where dives may be missing too. Without pauses over 1, 1.5, 2 or 3 hours p stays ≤ .0004.
 
 **With six minutes in place of eight** four merged results that read hunts from this table keep their verdicts. T-1376: silence and depth p .0002, length p .022, where its rule asks for .017. T-1387: still not shown. [T-1229](../../theories/current/companion-stop.md): 1.27 minutes both times, p .035 after .038. T-1930: strangers in step pass for companions in 55% (scatter), 32% (slide) and 4% (shuffle) of studies, before 52, 30 and 5%. T-1362 waits for five silent minutes, not eight. With six it is 14 of 37. T-1351 uses no such limit. [six_minutes.py](six_minutes.py) runs them.
 
@@ -85,8 +96,10 @@ python experiments/click-gaps/click_gaps.py "$D/clall.txt" "$D/S06"   # 119 of 1
 python experiments/click-gaps/recount.py "$D/clall.txt" "$D/S06"
 python experiments/click-gaps/long_pauses.py "$D/clall.txt"           # T-1376 without long pauses
 python experiments/click-gaps/silent_dives.py "$D/clall.txt" "$D/S06"
-python experiments/click-gaps/without.py experiments/hunt-together/hunt_together.py "$D/clall.txt"      # T-1351
-python experiments/click-gaps/without.py experiments/first-click-cue/first_click_cue.py "$D/clall.txt"  # T-1362
+python experiments/click-gaps/fill.py "$D/clall.txt" "$D/S06" "$D/dives"                                # writes the made-up clicks
+python experiments/click-gaps/with_dives.py "$D/dives" experiments/companion-stop/companion_stop.py "$D/clall.txt"   # T-1229
+# the same with companion-stop/checks.py, companion-wait/recount.py (--score at the end), company-below/company_below.py,
+# hunt-together/hunt_together.py, first-click-cue/recount.py, companion-depth/companion_depth.py, shared-layer/shared_layer.py, strangers/replay_1351.py
 python experiments/click-gaps/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"          # 206 of 209, 80 of 128
 python experiments/click-gaps/norway_recount.py "$D/clall.txt" "$D/Supplementary_data.Rdata"
 python experiments/click-gaps/six_minutes.py 360 experiments/dive-memory/dive_memory.py "$D/clall.txt"   # also good-hunt, companion-stop, first-click-cue, strangers

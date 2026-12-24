@@ -41994,8 +41994,8 @@ python experiments/click-gaps/click_gaps.py "$D/clall.txt" "$D/S06"   # 119 of 1
 python experiments/click-gaps/recount.py "$D/clall.txt" "$D/S06"
 python experiments/click-gaps/long_pauses.py "$D/clall.txt"           # T-1376 without long pauses, p .0004 or less
 python experiments/click-gaps/silent_dives.py "$D/clall.txt" "$D/S06"
-python experiments/click-gaps/without.py experiments/hunt-together/hunt_together.py "$D/clall.txt"      # +.371, p .0002
-python experiments/click-gaps/without.py experiments/first-click-cue/first_click_cue.py "$D/clall.txt"  # 12 of 33
+python experiments/click-gaps/fill.py "$D/clall.txt" "$D/S06" "$D/dives"
+python experiments/click-gaps/with_dives.py "$D/dives" experiments/companion-stop/companion_stop.py "$D/clall.txt"  # p .028, .038 as merged
 python experiments/click-gaps/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"          # 206 of 209, 80 of 128, 40 of 222
 python experiments/click-gaps/norway_recount.py "$D/clall.txt" "$D/Supplementary_data.Rdata"  # needs rdata 1.1.0
 python experiments/click-gaps/six_minutes.py 360 experiments/dive-memory/dive_memory.py "$D/clall.txt"
