@@ -27,7 +27,7 @@ A buzz is a series of clicks less than 0.2785 s apart, so it ends at the first l
 | Dominica, pieces of 12 clicks or more * | 88% / 61%, 0.69 (0.60 to 0.77) | 41% / 39%, 0.03 (−0.04 to 0.13) |
 | Dominica, 783 buzzes with more clicks within 1 s * | 91% / 51%, 0.81 (0.74 to 0.88) | 53% / 33%, 0.30 (0.25 to 0.36) |
 
-In the rows of buzzes whales count equally. The release has no clicks after the cut. If none of the 783 whales that click on stopped within two clicks, the limit would be right about a pause of 1 s in 71%, against 40% by counting. * The lower end of its skill, 0.435, would then just miss the 0.446 it needs.
+In the rows of buzzes whales count equally. The release has no clicks after the cut. If the whale stopped within two clicks in none of the 783 buzzes that go on, the limit would be right about a pause of 1 s in 71%, against 40% by counting. * The lower end of its skill, 0.435, would then just miss the 0.446 it needs.
 
 - **Short pieces flatter it.** * In a piece of 9 to 11 clicks no forecast can be wrong. One row leaves them out. The calls then have 96% against 64%. Norway's verdict depends on them: without them the upper end of its main form is 0.19, or 0.21 if counting uses the longer calls only. Below 0.223 the plan says "belongs to calls".
 - **The end, or any edge of a buzz?** * Read backwards, the starts of the Dominica buzzes give 32%, no better than counting. Off Norway and the Azores the starts do about as well as the ends, see the [notes](../../experiments/ending-without-listener/README.md#counts-and-readings).
