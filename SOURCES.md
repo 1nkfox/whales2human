@@ -14,6 +14,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @Shalimov04 · [#2536](https://github.com/DenisSergeevitch/whales2human/pull/2536) | [T-2536](theories/failed/pitch-neighbour.md) | Reuse [Marques and field teams S429C](#s429c-click-times-of-tagged-sperm-whales) click times, [Jacobs et al. S06 v2](#s06-depth-and-posture) pressure and Aw and [S1821W](#s1821w-wear-estimates) wear bounds on [ten 2015 tags](experiments/pitch-neighbour-plan.md) to forecast pitch and compare a later cue. Same encounters. Also use S429C times on sw19_248a/b and [3S field report S164F](#s164f-double-deployments), tables 3.1, 3.4, 3.8 and figure 3.8, to check the copy screen during the CEE04 baseline on two devices on one animal. |
 | 2026-12-24 | @Shalimov04 · [#2413](https://github.com/DenisSergeevitch/whales2human/pull/2413) | [T-429 · Tilt after a break in search clicks](theories/failed/restart-tilt.md) | Reuse the Dominica Sperm Whale Project and tag teams' ten deployments on 119ab, 061bc, 078ab, 090ab and 091ab. Marques [S429C](#s429c-click-times-of-tagged-sperm-whales) times and labels define restarts, matched continuous trains and copy screens. Jacobs et al. [S06 v2](#s06-depth-and-posture) pressure and accelerometer vectors supply movement history and four seconds of apparent tilt. Post hoc, use @yesetsissenov's [S1821W](#s1821w-wear-estimates) on/off estimates for both tags with a 30 s inward buffer before rematching. [Checked inputs and replay](experiments/README.md#tilt-after-a-break-in-search-clicks). No source records redistributed. |
 | 2026-12-24 | @sotnik000 · [#1955](https://github.com/DenisSergeevitch/whales2human/pull/1955) | [T-1955 · Tilt or travel](theories/failed/tilt-or-travel.md) | Reuse Sharma et al. with Gero and DSWP [S01](#s01-dominica-dialogues) on 12 dates for outside labels, three-click openings, prior starts and sibling credit checks. Join Jacobs et al. [S06 v2](#s06-depth-and-posture) native pitch and pressure on one tag per date for prior conflict and five-second displacement. Same recordings as [#1741](theories/current/count-repeat-transfer.md). [Files and replay](experiments/README.md#tilt-or-travel). [Click-three check](theories/failed/tilt-or-travel.md#what-if-we-decide-exactly-on-click-three) adds Assayag et al. [S19A](#s19a-retagged-deployment) starts, gaps and Focal checks on 103a, 133a and 133b with native S06 v2 motion. Use 133b for anonymous timing, paired openings and [movement before mark three](theories/failed/tilt-or-travel.md#did-the-nine-paired-series-fail-because-of-competing-marks). [Rise duration](theories/failed/rise-duration.md) uses S01 and 103a openings with S06 pressure and pitch, S19A wearer and unit overlap checks and no 133 motion. [Earlier end](theories/failed/earlier-end.md) reuses the same releases for 14 S06 tags on ten dates, S01 openings and sibling comparisons plus S19A on both 133 tags. Test remaining time, gap reversal, sustained stops and depth after each stop. Keep 133b anonymous. [Replay](experiments/README.md#earlier-end-of-a-rise). [Magnitude](theories/failed/tempo-magnitude.md) reuses S01, S19A and 21 S06 v2 tags across 14 dates for third-click contrasts and pressure stops. Check [T-1632 wear intervals](experiments/behaviour-labels/deployments.csv) and [T-1927 faults](experiments/pressure-faults/README.md), interpolate two flagged examples only in the audit. |
+| 2026-12-23 | @AlexandrYZ · [#2107](https://github.com/DenisSergeevitch/whales2human/pull/2107) | [T-2107 · Click bandwidth](theories/current/click-bandwidth.md), [two receivers](theories/failed/click-bandwidth-pair.md) and [four receivers](theories/current/click-bandwidth-array.md) | [S2107C](#s2107c-california-click-bandwidth) Scripps DCLDE eight FLACs and HF labels. [S2107A](#s2107a-svalbard-click-examples) Pöyhönen et al. five WAVs. [S09](#s09-whalesonic) Rychen et al. eight Rec-C windows on all four hydrophones and one speaker calibration. Compare filtered lags and reflection timing. |
 | 2026-12-23 | @loglapa · [#2088](https://github.com/DenisSergeevitch/whales2human/pull/2088) | T-2088 · [Quick repeats and persistent axes](theories/failed/axis-memory.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2088A](#s2088a-datacite-and-dryad-tag-screen) checks availability. |
 | 2026-12-23 | @loglapa · [#2091](https://github.com/DenisSergeevitch/whales2human/pull/2091) | T-2091 · [Shorter repeats and alternating movement](theories/failed/paired-reversal.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and spans and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth direction on six 2015 tags at ledger hashes and terms. [S2091A](#s2091a-project-ceti-and-clip-inventory) checks availability and duplicate audio hashes. |
 | 2026-12-23 | @loglapa · [#2096](https://github.com/DenisSergeevitch/whales2human/pull/2096) | T-2096 · [Following a speed change](theories/failed/paired-speed-change.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and spans and Jacobs et al. [S06](#s06-depth-and-posture) v2 for vertical speeds and depth groups on six 2015 tags at ledger hashes and terms. [S2096A](#s2096a-paired-sound-and-pressure-screen) checks coverage. |
@@ -2825,6 +2826,28 @@ same workbook for 1706 array spacings and detection 60 and
 [#311](https://github.com/DenisSergeevitch/whales2human/pull/311)
 and checked front waveforms, timing and native lags. Two minutes
 overlap #241 and #311 respectively. No source audio included.
+
+[T-2107](theories/failed/click-bandwidth-pair.md) reuses four T-85
+recordings with [later intervals](experiments/click-bandwidth/pair-plan.md#four-date-groups).
+We used the [guide](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/WhaleSonic_Data_README.md)
+for timing, the recording overview below for selection and the 180
+emission keys for a date check. The sorted keys joined by LF without
+a final newline have SHA-256
+`ef8579d600f74fa234f0504b9b9d067567afca6634959907f2fd9df9398ab422`.
+We compared the nine [HDF5 file digests](experiments/pace-coupling-archives.sha256)
+to the [archive list](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/SHA256SUMS.txt).
+We retrieved byte ranges and hashed [eight decoded pressure extracts](experiments/click-bandwidth/pair.sha256)
+locally. The [array follow-up](experiments/click-bandwidth/array-plan.md)
+added B and C to these windows and four hydrophones on each of four
+other dates. On 12 January 2024 we used the 10:04:12 UTC emission's
+21 s speaker voltage, simultaneous pressure on the same array, depth and
+horizontal separation computed from the two 1 Hz tracks. [Decoded
+hashes](experiments/click-bandwidth/array.sha256) cover pressure and
+voltage in little-endian float32 and a little-endian float64 array
+of range, receiver depth and source depth in metres, 21 values per row.
+We matched arrivals, checked later copies and measured lag recovery.
+Derived tables credit Rychen et al. under CC BY 4.0. No recordings,
+tracks or coordinates included.
 
 [T-1090](theories/failed/distant-groups.md) reads 399 consecutive minutes of cruise 1706 (18 July 2017 22:05 to 19 July 04:44 UTC, detections 58 to 63) and 15 minutes of detections 53, 121 and 291 ([hashes](experiments/far-groups.sha256)), at 50 kHz. Hydrophone positions and detection distances come from the workbook, the setup from the [dataset description](https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2022/dclde_2022_1706/docs/Dataset_DCLDE_Oahu.pdf). Six of the minutes (00:40 to 00:45) were used by [#241](https://github.com/DenisSergeevitch/whales2human/pull/241), [#311](https://github.com/DenisSergeevitch/whales2human/pull/311) and the receiver check above, for regular click trains. The [table of click runs with directions](experiments/far-groups-codas.csv) is ours. No audio included.
 
@@ -9880,3 +9903,43 @@ For [T-2526](theories/current/dolphin-pop-tempo.md), accessed 24 December 2026.
 - Files used, with [SHA-256](experiments/dolphin-pop-tempo/inputs.sha256): `Multi_male_pop_analysis.csv` (96 pairs of intervals), `full_dataset_for_linear_regression.csv` (trains of lone males) and sheets 1, 3 and 5 of `Moore_et_al_localised_pop_data_for_Proc_B.xlsx`. `2._R_code_individual_and_multi_male_pop_analysis.R` (SHA-256 `e7b7cc4bbbde140a16f9b802d349bfa462a6fbad136c3f4044842b785cabbbd2`) was read and not run.
 - **Things to know before reuse.** Interval 2 of male 2 in train 14 is twice its neighbours: a missed pop or a pause. In that train and in the third of the pair SB the table has one interval more than the sheet of directions. In sheet 3 a missing row 155 is the only mark between a train of pair KS and one of pair RR.
 - No source rows are redistributed here.
+
+## S2107C California click bandwidth
+
+**Scripps Institution of Oceanography**, DCLDE workshop and field teams,
+[DCLDE 2015 Datasets](https://doi.org/10.25921/shcg-1p67), NOAA NCEI
+archive (2024 release). Credit Ana Širović and Simone Baumann-Pickering
+for providing the workshop data and the trained analysts for the HF
+encounter annotations. Same collection as [#1425](https://github.com/DenisSergeevitch/whales2human/pull/1425).
+NCEI attribution and liability terms apply. No separate audio
+redistribution license identified. Audio and annotation data stay
+with the original archive.
+
+[T-2107](https://github.com/DenisSergeevitch/whales2human/pull/2107)
+filters windows from eight mono FLACs, individually versioned by
+[initial](experiments/click-bandwidth/inputs.tsv) and
+[extension](experiments/click-bandwidth/extension.tsv) length and MD5.
+Uses HF development annotations at SOCAL-E/R and DCPP-C and the HF
+evaluation table at DCPP-C to select intervals. See
+[annotation digests](experiments/click-bandwidth/implementation.md#versioned-inputs)
+and the [extension audit](experiments/click-bandwidth/extension.md).
+The [phase lead](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7985744739)
+from @antonakulov and the [prior phase audit](https://github.com/DenisSergeevitch/whales2human/pull/2037)
+supply the DCPP-C exclusion interval.
+
+## S2107A Svalbard click examples
+
+**Viivi Pöyhönen, Karolin Thomisch, Kit M. Kovacs, Christian Lydersen
+and Heidi Ahonen**, [High Arctic “hotspots” for sperm whales](https://doi.org/10.1038/s41598-024-56287-9),
+*Scientific Reports* 14, 5825 (2024). Credit Norwegian Polar Institute
+and Alfred Wegener Institute mooring teams for the field recordings,
+and the study team for detector and manual verification. The article is
+CC BY 4.0. We link the supplementary audio in its original archive.
+
+[T-2107](https://github.com/DenisSergeevitch/whales2human/pull/2107)
+uses all five mono WAVs from the hashed
+[audio supplement](experiments/click-bandwidth/implementation.md#versioned-inputs)
+and the figure captions for clip categories. Date and animal IDs are
+unavailable in the audio package. Treat all excerpts as one conservative
+group. Only project-derived measurement counts and locators appear here.
+
