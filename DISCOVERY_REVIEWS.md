@@ -66,7 +66,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845). No discovery changed and the progress bar is unchanged. [The corkscrew of diving sperm whales](theories/failed/corkscrew.md): the planned prediction failed.*
 
-2026-12-24 · @SeiOkami · [#2452](https://github.com/DenisSergeevitch/whales2human/pull/2452) · No discovery changed. The [ADEON worksheet pairing](experiments/adeon-paired-alerts/README.md) found 10 joint alerts versus 9.33 expected, with 15 of the 20 required informative cells.
+2026-12-24 · @SeiOkami · [#2452](https://github.com/DenisSergeevitch/whales2human/pull/2452) · No discovery changed. The [ADEON worksheet pairing](experiments/adeon-paired-alerts/README.md) found 10 joint alerts versus 9.33 expected, with 15 of the 20 required informative cells. The post hoc margin ceiling was +1.29 per 100 alerts, below the target of +2.
 
 *Reviewed 2026-12-23 in [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833). No discovery changed and the progress bar is unchanged. [The beat of hunting clicks through a silence](theories/failed/silent-beat.md): no kept beat found, and only one kept nearly always is excluded.*
 
