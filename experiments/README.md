@@ -39115,6 +39115,38 @@ they exist, and `--posthoc-split`. All frozen and earlier post hoc lines are
 unchanged, including `VERDICT: supported`. The two case tables still agree on
 all 1,774 intervals, apart from the 47 `target_line` blanks.
 
+## T-548 one-cue-per-event cap
+
+The exploratory [opportunity-cap audit](../theories/current/join-cycle-opportunity-cap.md)
+reuses the exact T-548 S01 and S19A inputs. The scorer and independent
+Hopcroft–Karp checker use only the standard library. Keep the private edge graph
+outside the checkout because it contains source row locators.
+
+```sh
+python3 -I experiments/join_cycle_opportunity_cap.py "$D" --details --private-edges "$D/cap-edges.json"
+python3 -I experiments/join_cycle_opportunity_cap_check.py "$D/cap-edges.json"
+```
+
+Expect 275 cue-positive events: 265 cue rows link once and 5 link twice, so
+the one-to-one cap is exactly `275 − 5 = 270` and barely binds. The rotation
+mean is 147.905812. The nominal add-one `p = 0.002000` is descriptive only:
+25.9% of rotation-positive endpoints also fall in actual cue windows on
+average, crossing the frozen 10% contamination trigger. The corrected cue
+union overlap is computed per rotation as pooled intersection duration divided
+by pooled shifted-union duration across clusters; cue windows are unflagged
+and clipped to each cluster's support. Mean across rotations is 14.0243%,
+maximum 18.3357%. The checker uses a separate Hopcroft–Karp implementation
+and reproduces the observed cap and every one of the 499 rotation counts.
+The 2026-12-24 review correction restores the frozen plan's requested
+[date and tag aggregates](../theories/current/join-cycle-opportunity-cap.md#counts-by-date-and-tag).
+With `--details` the scorer prints eligible endpoints, observed matches and the
+mean across 499 rotations for each of 14 dates and 23 archive tags. Expect
+107 observed matches vs 73.3 on 2 March 2015, 6 vs 6.7 on 19 March, and 4 vs
+4.4 on 1 April. The independent checker prints the same rows and verifies that
+both sets of strata sum to the full count for each draw. The earlier omission
+was in reporting. The public output contains aggregate counts. Source rows and
+event locators stay in the private graph.
+
 ## Joining when others are calling
 
 [Result](../theories/current/joining-when-busy.md) · [plan](joining-when-busy-plan.md) · [first program](joining_when_busy.py), [output](joining-when-busy.txt) · [second program](joining_when_busy_check.py), [output](joining-when-busy-check.txt). Inputs in `$D` as for [joining beyond the own cycle](#joining-beyond-the-own-cycle). Python 3.12 and numpy 2.3.5.
