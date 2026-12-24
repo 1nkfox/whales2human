@@ -100,7 +100,8 @@ def extract_codas(
             continue
         ct = ctypes[i]
         dt = dates[i]
-        if ct.upper() in INVALID_TYPES or dt.upper() in INVALID_TYPES:
+        ct_up = ct.upper()
+        if ct_up in INVALID_TYPES or "NOISE" in ct_up or dt.upper() in INVALID_TYPES:
             continue
         vals = ici_mat[i, :m]
         if not np.all(np.isfinite(vals)) or np.any(vals <= MIN_ICI):
@@ -110,12 +111,36 @@ def extract_codas(
         spread = round(float(np.std(logs, ddof=1)), 12)
         q75, q25 = np.percentile(logs, [75.0, 25.0])
         iqr = round(float(q75 - q25), 12)
-        records.append((dt, groups[i], ct, nc_int, tempo, spread, iqr, clans[i]))
+        records.append((dt, groups[i], ct, nc_int, tempo, spread, iqr, clans[i], vals.tolist()))
 
     return pd.DataFrame(
         records,
-        columns=["date", "group_key", "coda_type", "nclicks", "tempo", "spread", "iqr", "clan"],
+        columns=["date", "group_key", "coda_type", "nclicks", "tempo", "spread", "iqr", "clan", "icis"],
     )
+
+
+def dedup_s19a_shared_codas(df: pd.DataFrame, tol: float = 0.002) -> tuple[pd.DataFrame, int]:
+    """Within each date, keep a shared Focal==1 coda only once (first tag alphabetically)
+    when another tag on the same date has identical nClicks and all ICIs within <= tol s."""
+    keep = np.ones(len(df), dtype=bool)
+    df = df.reset_index(drop=True)
+    for (dt, nc), g in df.groupby(["date", "nclicks"], sort=True):
+        tags = sorted(g["group_key"].unique())
+        if len(tags) < 2:
+            continue
+        seen_vecs: list[np.ndarray] = []
+        for tag in tags:
+            sub = g[g["group_key"] == tag]
+            vecs = np.asarray(sub["icis"].tolist(), dtype=float)
+            idxs = sub.index.to_numpy()
+            if seen_vecs:
+                prev = np.vstack(seen_vecs)
+                for pos, v in enumerate(vecs):
+                    if np.any(np.all(np.abs(prev - v) <= tol, axis=1)):
+                        keep[idxs[pos]] = False
+            seen_vecs.append(vecs)
+    n_dropped = int((~keep).sum())
+    return df[keep].reset_index(drop=True), n_dropped
 
 
 def load_cohort(key: str, path: Path) -> pd.DataFrame:
@@ -129,9 +154,11 @@ def load_cohort(key: str, path: Path) -> pd.DataFrame:
             clan_col="clan_name",
         )
     if key == "S01":
+        df = df.copy()
+        df["Date_norm"] = df["Date"].fillna("").astype(str).str.strip().str.replace("/", "-", regex=False)
         return extract_codas(
             df,
-            date_col="Date",
+            date_col="Date_norm",
             type_col="CodaType",
             nclicks_col="nClicks",
         )
@@ -148,13 +175,15 @@ def load_cohort(key: str, path: Path) -> pd.DataFrame:
         focal = pd.to_numeric(df["Focal"], errors="coerce")
         df = df[(focal == 1.0) & (df["Tag"].astype(str).str.strip() != "sw133b")].copy()
         df["date_key"] = df["Tag"].astype(str).str.strip().str[:-1]
-        return extract_codas(
+        out = extract_codas(
             df,
             date_col="date_key",
             type_col="guy_coda_type",
             nclicks_col="nClicks",
             group_col="Tag",
         )
+        deduped, _ = dedup_s19a_shared_codas(out, tol=0.002)
+        return deduped
     raise ValueError(f"Unknown cohort {key}")
 
 
@@ -308,6 +337,46 @@ def run_self_test() -> None:
     )
 
 
+def compute_type_gap_elasticity(df: pd.DataFrame, coda_type: str) -> dict | None:
+    """Post hoc pooled within-cell OLS slope d(ln ICI_k) / d(tempo) for a single coda type."""
+    sub = df[df["coda_type"] == coda_type]
+    if sub.empty:
+        return None
+    tc_all, lc_all, rhos = [], [], []
+    n_cells, n_codas = 0, 0
+    raw_icis = []
+    for (_, _), g in sub.groupby(["date", "group_key"], sort=True):
+        if len(g) < MIN_CELL_N:
+            continue
+        t = g["tempo"].to_numpy(dtype=float)
+        s = g["spread"].to_numpy(dtype=float)
+        if np.std(t) == 0.0 or np.std(s) == 0.0:
+            continue
+        mat = np.asarray(g["icis"].tolist(), dtype=float)
+        logs = np.log(mat)
+        tc_all.append(t - t.mean())
+        lc_all.append(logs - logs.mean(axis=0, keepdims=True))
+        raw_icis.append(mat)
+        rhos.append(float(stats.spearmanr(t, s).statistic))
+        n_cells += 1
+        n_codas += len(g)
+    if n_cells == 0:
+        return None
+    tc = np.concatenate(tc_all)
+    lc = np.vstack(lc_all)
+    denom = float(np.dot(tc, tc))
+    slopes = [float(np.dot(tc, lc[:, k]) / denom) for k in range(lc.shape[1])]
+    med_icis = [float(x) for x in np.median(np.vstack(raw_icis), axis=0)]
+    return {
+        "coda_type": coda_type,
+        "n_cells": n_cells,
+        "n_codas": n_codas,
+        "mean_cell_rho": float(np.mean(rhos)),
+        "median_icis": med_icis,
+        "pooled_within_cell_elasticities": slopes,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=Path, help="Directory with pinned CSV files")
@@ -323,10 +392,17 @@ def main() -> int:
         ap.error("--data-dir is required unless --self-test is set")
 
     files = verify_inputs(args.data_dir)
-    results = {"cohorts": {}, "s02_by_clan": {}}
+    results = {
+        "cohorts": {},
+        "s02_by_clan": {},
+        "posthoc_s01_uneven_without_113": None,
+        "posthoc_gap_elasticities": {},
+    }
 
+    loaded_dfs = {}
     for key in ["S02", "S01", "S782M", "S19A"]:
         df = load_cohort(key, files[key])
+        loaded_dfs[key] = df
         res, cells = score_cohort(df)
         results["cohorts"][key] = res
 
@@ -337,6 +413,14 @@ def main() -> int:
                 cres, _ = score_cohort(cdf)
                 if cres["sd"]["all"]["n_dates"] >= 5:
                     results["s02_by_clan"][clan] = cres["sd"]
+        if key == "S01":
+            uneven_no_113 = cells[(cells["rhythm_class"] == "uneven") & (cells["coda_type"] != "1+1+3")]
+            results["posthoc_s01_uneven_without_113"] = summarize_cells(uneven_no_113, "rho_sd")
+
+    for cohort_key, ct in [("S782M", "47"), ("S01", "1+1+3"), ("S19A", "1+1+3"), ("S782M", "43"), ("S01", "4D"), ("S02", "81")]:
+        el = compute_type_gap_elasticity(loaded_dfs[cohort_key], ct)
+        if el is not None:
+            results["posthoc_gap_elasticities"][f"{cohort_key}:{ct}"] = el
 
     print(json.dumps(results, indent=2))
     if args.out:

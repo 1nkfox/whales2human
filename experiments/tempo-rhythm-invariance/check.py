@@ -84,6 +84,7 @@ def parse_float(s: str) -> float | None:
 
 def read_cohort_rows(key: str, path: Path) -> list[tuple[str, str, str, float, float]]:
     out = []
+    raw_with_icis = []
     with path.open("r", encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
         assert reader.fieldnames is not None
@@ -100,7 +101,7 @@ def read_cohort_rows(key: str, path: Path) -> list[tuple[str, str, str, float, f
                 ct = (row.get("coda_type") or "").strip()
                 nc_f = parse_float(row.get("nclicks") or "")
             elif key == "S01":
-                dt = (row.get("Date") or "").strip()
+                dt = (row.get("Date") or "").strip().replace("/", "-")
                 gk = dt
                 ct = (row.get("CodaType") or "").strip()
                 nc_f = parse_float(row.get("nClicks") or "")
@@ -131,9 +132,11 @@ def read_cohort_rows(key: str, path: Path) -> list[tuple[str, str, str, float, f
             m = nc - 1
             if m > max_m:
                 continue
-            if ct.upper() in BAD_STRINGS or dt.upper() in BAD_STRINGS:
+            ct_up = ct.upper()
+            if ct_up in BAD_STRINGS or "NOISE" in ct_up or dt.upper() in BAD_STRINGS:
                 continue
 
+            vals = []
             logs = []
             ok = True
             for col in ici_cols[:m]:
@@ -141,13 +144,41 @@ def read_cohort_rows(key: str, path: Path) -> list[tuple[str, str, str, float, f
                 if v is None or v <= 0.005:
                     ok = False
                     break
+                vals.append(v)
                 logs.append(math.log(v))
             if not ok:
                 continue
 
             tempo = round(sum(logs) / m, 12)
             spread = round(math.sqrt(sum((x - (sum(logs) / m)) ** 2 for x in logs) / (m - 1)), 12)
-            out.append((dt, gk, ct, tempo, spread))
+            if key == "S19A":
+                raw_with_icis.append((dt, gk, ct, nc, tempo, spread, vals))
+            else:
+                out.append((dt, gk, ct, tempo, spread))
+
+    if key == "S19A":
+        # Deduplicate shared Focal==1 codas across tags on the same date (<= 2 ms on all ICIs)
+        by_dn: dict[tuple[str, int], list[int]] = defaultdict(list)
+        for idx, rec in enumerate(raw_with_icis):
+            by_dn[(rec[0], rec[3])].append(idx)
+        keep = [True] * len(raw_with_icis)
+        for (_, _), idxs in by_dn.items():
+            tags = sorted({raw_with_icis[i][1] for i in idxs})
+            if len(tags) < 2:
+                continue
+            seen: list[list[float]] = []
+            for tag in tags:
+                tag_idxs = [i for i in idxs if raw_with_icis[i][1] == tag]
+                if seen:
+                    for i in tag_idxs:
+                        v = raw_with_icis[i][6]
+                        if any(all(abs(a - b) <= 0.002 for a, b in zip(v, sv)) for sv in seen):
+                            keep[i] = False
+                for i in tag_idxs:
+                    seen.append(raw_with_icis[i][6])
+        for i, rec in enumerate(raw_with_icis):
+            if keep[i]:
+                out.append((rec[0], rec[1], rec[2], rec[4], rec[5]))
     return out
 
 
