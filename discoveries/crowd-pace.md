@@ -1,4 +1,4 @@
-# NEW · Where more sperm whales hunt they click faster, in the Gulf of Mexico and off Virginia to Florida
+# T-2564 · Where more sperm whales hunt they click faster, in the Gulf of Mexico and off Virginia to Florida
 
 A hunting sperm whale clicks about twice a second. **In the Gulf of Mexico it leaves 3.2% less time between clicks for each doubling of the whales around it** (2.1 to 4.5%). A whale with no other in earshot clicks every 0.54 s, one among eleven or more every 0.46 s. Off Virginia to Florida it is 2.3% (1.2 to 3.6%). Both held in tests planned beforehand. At the entrance of the Gulf of Maine, where mostly large males are heard, there is nothing of the kind.
 
