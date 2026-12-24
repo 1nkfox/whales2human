@@ -31555,7 +31555,6 @@ file hashes. Obtain inputs under source terms.
 ```sh
 python3 -IB experiments/peak_returns.py "$D/S19A/retag.csv" "$D"
 python3 -IB experiments/peak_returns_check.py "$D/S19A/retag.csv" "$D"
-python3 -IB experiments/peak_repairs_exact.py "$D/S19A/retag.csv" "$D"
 ```
 
 Expect 55 returns and 330 peak searches. Among 16 end-gate cases
