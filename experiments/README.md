@@ -803,6 +803,26 @@ Expect 123 depth disagreements among 123 total disagreements on 250.
 No manual scoring.
 
 
+## T-2576 Depth choice
+
+[Result](../theories/failed/depth-choice.md) · [Plan](depth-choice/plan.md) · [Six SHA-256 checks](depth-choice/inputs.sha256) · [Expected output](depth-choice/results.txt) · [S2576](../SOURCES.md#s2576-adeon-minute-tables)
+
+From the repository root with Python 3.12 and NumPy (tested with 3.12.14 and 2.3.5). Download only the three public minute tables from the pinned revision of [#2331](https://github.com/DenisSergeevitch/whales2human/pull/2331). The other three files are already in `experiments/adeon`. The program checks all six before scoring.
+
+```sh
+D=$(mktemp -d)
+url=https://raw.githubusercontent.com/DenisSergeevitch/whales2human/86cef5605ad8c6e630f469d9fe4bfed315eadfaa/experiments/forecast
+for season in 2017-2018 2018-2019 2019-2020
+do
+    curl -fsSL "$url/$season.csv.gz" -o "$D/$season.csv.gz"
+done
+python3 -I experiments/depth-choice/score.py "$D" > "$D/result.txt"
+diff -u experiments/depth-choice/results.txt "$D/result.txt"
+python3 -I experiments/depth-choice/score.py "$D" --cases
+```
+
+Expect 428 forecasts in 80 files and 21 date groups. Depth choice saves 0.136% against equal pooling (−6.358 to +5.616%). The last command lists every case in descending order of error saved. F, D and H mean equal weights, depth choice and horizontal choice, and y is the later speed. The replay starts at derived measurements. It requires no manual scoring and does not reconstruct the acoustic tracks.
+
 ## T-1954 · Rank spacing in hunting sperm whales
 
 [T-1954 failed prediction](../theories/failed/rank-spacing.md) · [Frozen plan](rank-spacing/plan.md) (`fb475780d`) · [Scorer](rank-spacing/score.py) · [Second program by the same agent](rank-spacing/check.py) · [Recount by another agent](rank-spacing/recount.py) · [What the interval excludes](rank-spacing/power.py) · [Plot script](rank-spacing/plot.py) · [Figure](rank-spacing/spacing.png) · [ADEON3 dev file hashes](rank-spacing/dev-files.csv).
