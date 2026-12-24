@@ -864,6 +864,19 @@ python3 -I experiments/interior-coda-deceleration/check.py --data-dir "$DATA" --
 
 Expect even-coda `s_int` (`*NOISE*` excluded, `S01` dates parsed): `S02` `+0.0378` (`p = .042`), `S03` `+0.2180` (`p = .0017`), `S782M` `+0.1447` (`p = .0001`), `S01` `−0.0370` (`p = .230`, 87 dates; without `5R1`: `+0.0293`), `S19A` `−0.1849` (`p = .0053`, overlapping `S01`; without `5R1`: `−0.1314`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
 
+
+## T-2472 · Search-train acoustics vs. 3D kinematics forecasting feeding buzzes (`S299R`)
+
+[Result](../theories/current/s299r-search-to-buzz.md) · [Plan](s299r-search-to-buzz/plan.md) · [Primary scorer](s299r-search-to-buzz/score.py) · [Independent L-BFGS-B checker](s299r-search-to-buzz/check.py). Place the pinned [S299R](../SOURCES.md#s299r-regular-search-trains) (`Supplement_data.csv` or `s299r_supplement.csv`) file in `$DATA` outside the checkout. Both scripts verify its SHA-256 digest before scoring.
+
+```sh
+python3 -I experiments/s299r-search-to-buzz/score.py --self-test
+python3 -I experiments/s299r-search-to-buzz/score.py --data-dir "$DATA" --out results.json
+python3 -I experiments/s299r-search-to-buzz/check.py --data-dir "$DATA" --primary-json results.json
+```
+
+Expect strictly pre-exposure baseline (`2,934` trains, `863` buzzes, 12 day-clusters): LODO `ΔLL = +0.03362` (`p = .0259` MC / `.023` exact, 10/12 positive — Inconclusive under `p <= .01`), timing-only `+0.01750` (`p = .0103`), `ln_accel` alone `+0.01819` (`p = .0102`, 10/12), raw pace `+0.00002` (`p = .990`), all-`BP` sensitivity `4,791` trains `+0.02768` (`p = .0081`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-6`).
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
