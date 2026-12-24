@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2661 · Symmetry predicts movement toward an earlier depth](paired-anchor.md) | Error rose in both depth directions. | Keep the target depth fixed and compare with B alone. |
 | [T-429 · Tilt after a break in search clicks](restart-tilt.md) | Predicting less tilt motion on the other tag raised error on all five dates, 0.11492 to 0.12548 overall. | Compare with nearby continuous trains and earlier movement. Clock shifts changed individual wins. |
 | [T-2088 · Quick repeats predict persistent movement axes](axis-memory.md) | Always raising persistence and shifting labels both beat the cue. | Test the pressure subset on independent pairs within dive phase. |
 | [T-2091 · Shorter repeats predict more alternation](paired-reversal.md) | Error rose on all three dates and within depth overlap. | Check sensor delays and direct arrivals independently. |
