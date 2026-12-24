@@ -6112,7 +6112,7 @@ Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with b
 
 ## T02 · Which second identifies the transmission?
 
-[Voltage choice and replay](drive-contrast/README.md) · [Paired results](drive-contrast/result.txt). At the same 12 starts, second 7 uniquely identified all 12 scheduled signals. Second 12 identified none.
+[Voltage choice and replay](drive-contrast/README.md) · [Paired results](drive-contrast/result.txt) · [All scores and offline examples](drive-contrast/evidence/README.md). At the same 12 starts, second 7 uniquely identified all 12 scheduled signals. Second 12 identified none.
 
 ## T02 · One broadcast or two?
 

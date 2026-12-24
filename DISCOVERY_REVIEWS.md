@@ -2961,7 +2961,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1127](https://github.com/DenisSergeevitch/whales2human/pull/1127). No discovery changed. [T-1127](theories/failed/coda-1127.md) These deterministic plane waves isolate geometric symmetry and rounding. They provide no evidence of a miswired recorder, actual directions or animal responses.
 
-*Reviewed 2026-12-24 in [#2684](https://github.com/DenisSergeevitch/whales2human/pull/2684) by @ERuban. No discovery changed. The [interval comparison](experiments/drive-contrast/README.md) identified controlled transmissions, not whales or behavior. No progress check changed.*
+*Reviewed 2026-12-24 in [#2684](https://github.com/DenisSergeevitch/whales2human/pull/2684) by @ERuban. No discovery changed. The [interval comparison](experiments/drive-contrast/README.md) identified controlled transmissions, not whales or behavior. The [review examples](experiments/drive-contrast/evidence/README.md) reuse those recordings. No progress check changed.*
 
 *Reviewed 2026-12-23 in [#2351](https://github.com/DenisSergeevitch/whales2human/pull/2351) by @ERuban. No discovery changed. The [second-source check](theories/failed/second-drive.md) failed on digital mixtures. It establishes neither a caller nor a response and passes no progress check.*
 
