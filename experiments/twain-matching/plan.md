@@ -35,7 +35,7 @@ Two silences that are both near ten seconds "match" under all three.
 - `TimelineOfInteraction.pdf`, [Zenodo 8247515](https://doi.org/10.5281/zenodo.8247515), CC BY 4.0, SHA-256 `5b7462f2e146e5164b1ab44c4814609e1fdaa6a9ede9d3b806b1f9798fab6559`: start of each call to the second.
 - Not read: `DataFiles.xlsx` on [Dryad](https://doi.org/10.5061/dryad.ht76hdrn0). The site asks for a login to download it.
 
-**Counts.** One whale, one day, one session. 38 played calls, 36 of Twain. 27 published pairs: 14 in phase 1, 13 in phase 2. In three pairs (1, 15, 21) x runs from the played call before, because Twain had not called in between. Seven played calls after the first had no call of Twain before the next one (E2, E16, E19, E26, E35) or a call in the same second (E8, E17). They are not in the paper's 27. Every broadcast is listed in [rebuild.txt](rebuild.txt).
+**Counts.** One whale, one day, one session. 38 played calls, 36 of Twain. 27 published pairs: 14 in phase 1, 13 in phase 2. In three pairs (1, 15, 21) x runs from the played call before, because Twain had not called in between. Eleven of the 38 played calls are not in the paper's 27: the first (E1); four with no call of Twain before the next one (E2, E19, E26, E35); two that began in the same second as a call of hers (E8, E17); two with a breath at the surface before her call (E31, E36); and two in phase 3 (E37, E38). Pair 13 is E16 with T14, although E17 began in the same second as T14. Every broadcast is listed in [rebuild.txt](rebuild.txt).
 
 ## Already seen
 
@@ -59,7 +59,7 @@ Rebuilding the paper meant reading Fig. 4C, so **we saw all 27 pairs before writ
 
 If r is also below **+0.49**, "she followed throughout with the published closeness" is excluded: 95% of made-up whales that do so score higher.
 
-The verdict is for the 27 pairs together. Planned extra rows, which cannot change it: each phase alone; without pairs 1, 15 and 21; the timeline with every answered broadcast of phases 1 and 2 (a delay of 0 s set to 1 s); and the number of matches by the authors' own rule when her delays are shuffled inside each phase.
+The verdict is for the 27 pairs together. Planned extra rows, which cannot change it: each phase alone; without pairs 1, 15 and 21; the timeline with every answered broadcast of phases 1 and 2 (a delay of 0 s set to 1 s; 30 pairs, because E16 has no answer there and E8, E17, E31 and E36 come in); and the number of matches by the authors' own rule when her delays are shuffled inside each phase.
 
 ## What the test can do (made-up sessions only)
 
@@ -98,3 +98,5 @@ So:
 ## What it cannot show
 
 Anything about other humpbacks or sperm whales. Whether Twain answered at all: that is another question. Whether she knew she was in an exchange. The marks are the authors'; we did not check them by ear.
+
+**Correction, 24 December 2026, before the score:** the first version of "Counts" listed the left-out calls wrongly (it named E16 and missed E31 and E36). The data, program and rule are unchanged.
