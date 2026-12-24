@@ -1,6 +1,6 @@
 # Does one omitted pulse change the strongest lag advantage?
 
-Exploratory @alitsvin follow-up to #2539 audiospecific 627e151ae.
+Exploratory @alitsvin follow-up to #2539 audiospecific 8ea594ec7.
 Its strongest native lag x39 beats profile on screened triples
 but loses on unmixed triples. #1399 tested click-level consistency,
 markmask removed shared windows, audiopulse perturbed the query of

@@ -61,5 +61,5 @@ Credit to the Dominica Sperm Whale Project and the teams of Paradise
 et al. and Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_audiopeakstable.py ../inputs ../research-id-audiolink/experiments/id-audiospecific-triples.csv
+python3 -IB experiments/id_audiopeakstable.py ../inputs experiments/id-audiospecific-triples.csv
 ```

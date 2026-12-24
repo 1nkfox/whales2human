@@ -56,6 +56,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Strongest lag alone](id-audiospecific.md) scores 92.84% versus 90.67% for the full profile. The ordering reverses on the 109 unmixed triples. After aligning and deleting the maximum, the remaining shape does not beat the matched shift control.
 
+[Leaving out one pulse per clip](id-audiopeakstable.md) changes the strongest lag on 35 of 405 deletions. The lag lead over profile narrows to 0.37 percentage points. On the unmixed panel profile leads after every supported single-date and label omission.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466
