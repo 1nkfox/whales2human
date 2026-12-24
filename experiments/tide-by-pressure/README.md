@@ -12,3 +12,12 @@ python3 -I experiments/tide-by-pressure/tide.py "$D/accessory.csv.zip" "$D/BEHAV
 ```
 
 The trial takes about two minutes, the others less than one. The published number of the old site: `cd experiments/adeon && python3 tide_depth.py score tide-depth-test.csv`.
+
+After the score: attacks (about four minutes, `gps.csv` from the same deposit as the depth file is optional) and a second program written from the plan's text (standard library, about two minutes).
+
+```sh
+python3 -I experiments/tide-by-pressure/checks.py "$D/accessory.csv.zip" "$D/BEHAV.csv" "$D/gps.csv"
+python3 -I experiments/tide-by-pressure/check.py "$D/accessory.csv.zip" "$D/BEHAV.csv"
+```
+
+Expected: [result.txt](result.txt) with `VERDICT HELD` and a swing of 25 m, [checks.txt](checks.txt), [check.txt](check.txt). Result page: [T-2620](../../theories/current/tide-by-pressure.md).
