@@ -1,7 +1,0 @@
-id,hypothesis,metric,estimate,null_value,ci95_low,ci95_high,n_obs,n_clusters,p_raw,q_bh_fdr,verdict
-S4_L1,Foraging-train state shift (post_60s - pre_60s) around social coda exchanges,recording_mean_delta_foraging_share,0.08,0.0,0.0,0.2,26,25,0.511244,1.0,STAGE4_NULL_NOT_REJECTED_NO_FORECAST_CLAIM
-S4_L2,Feeding buzz rate shift (post_60s - pre_60s) around social coda exchanges,recording_mean_delta_buzz_count,0.0,0.0,0.0,0.0,26,25,1.0,1.0,STAGE4_NULL_NOT_REJECTED_NO_FORECAST_CLAIM
-S4_L3,Coda spectral vowel (a/i dB) forecasts post-60s foraging state (within-recording),within_recording_pearson_r,0.0,0.0,0.0,0.0,0,0,1.0,1.0,UNDERPOWERED_TOO_FEW_RECORDINGS
-S4_L4,Coda click count (n_clicks) forecasts post-vs-pre feeding buzz shift (within-recording),within_recording_pearson_r,0.0,0.0,0.0,0.0,0,0,1.0,1.0,UNDERPOWERED_TOO_FEW_RECORDINGS
-S4_L5,Coda spectral vowel (a/i dB) forecasts caller bearing velocity |dTDOA/dt| (within-recording),within_recording_pearson_r,0.00271,0.0,-0.09205,0.26362,613,6,0.964018,1.0,STAGE4_NULL_NOT_REJECTED_NO_FORECAST_CLAIM
-S4_L6,Coda click count (n_clicks) forecasts caller bearing velocity |dTDOA/dt| (within-recording),within_recording_pearson_r,-0.03568,0.0,-0.11154,0.00073,613,6,0.094953,0.569718,STAGE4_NULL_NOT_REJECTED_NO_FORECAST_CLAIM

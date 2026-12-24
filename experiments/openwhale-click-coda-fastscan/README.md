@@ -1,95 +1,59 @@
-# Multi-Ocean Click-Combination `fastscan`, 38-Hypothesis Waveform Audit, and Two-Axis Sub-Coda Codebook Study (`OpenWhale`)
+# T-2176 How many OpenWhale click groups could be codas?
 
-**Status:** Exploratory multi-ocean structural, statistical & sub-coda articulatory study + open public dataset release ([`crimeacs/OpenWhale`](https://huggingface.co/datasets/crimeacs/OpenWhale), 7 new public Parquet tables including browser-playable `sperm_codas_audio`). No listener behavioral forecast check (`Stage 4 LISTENER`) is claimed from timing or spectral structure alone.
+**Few. Of 50,572 click groups our program made in new recordings, 604 pass a strict coda rule (1.2%). Nobody has checked those 604 by ear.** By @crimeacs, [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176). Exploratory: the strict rule was chosen after the table was made.
 
----
+## Recount of the released table
 
-## Executive Summary of Three Studies
+The table holds groups of clicks made by software (CodaSeg v1.2 with grouping rules), not calls marked by people. "New" leaves out the sources `WhAM_DSWP_S07` and `Norway_Arctic_S09`, where sperm whale clicks were already marked.
 
-1. **Part I — Multi-Ocean Click-Combination & Single-Click `fastscan` Null Audit (`derived_multiocean_motifs.csv`, `derived_click_archetypes.csv`):**
-   - Tests `51,283` deduplicated codas (`4` ocean regions, `639` dates after [T-1662](../table-overlap.md) `<= 5 ms` duplicate collapse) and `125,110` waveform-segmented clicks against 4 competing nulls: within-coda shuffle + `15%` dropout, [T-1762](../../theories/current/rhythm-universals.md) per-`(ocean, n_clicks)` Gaussian phrase-final-lengthening heaps, time reversal ([T-1805](../../theories/current/call-entropy.md)), and `40,000` [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) deep (`> 200 m`) foraging click trains.
-   - **Key result:** `T-1762` kills `154 / 170` (`90.6%`) shuffle-significant rubato candidates, leaving **`16` `FP_RUBATO` survivors** (`8` syncopated non-lost-click step-jump sub-phrases with `0 / 40,000` foraging matches, led by `[127, 134, 404, 611] ms` at `O/E = 5.63, q = 2.85e-10` and 4-ocean `[41, 123.5, 158.9, 199.8] ms` at `O/E = 3.57, q = 1.97e-4`), **`55` `FP_ABS` tempo/burst survivors** (`38-53 ms` social burst register `O/E = 8.08`), and **`11` single-click direct-pulse `p0` / Haar archetypes** (`BH-FDR q < 0.01`).
-2. **Part II — Multi-Ocean Waveform Statistical Audit of `38` `whales2human` Hypothesis Families (`derived_38_hypothesis_audit.csv`):**
-   - Accounts for all `1,583` `whales2human` repository pages (`1,320` passive-acoustic testable vs `263` tag/logbook-gated) across `55,897` waveform-segmented clean social units (`135,348` clicks, `1,598` recordings across NW Atlantic `SADEON`, Central Pacific `S08` Hawaii, and Caribbean `S07`/`S04`), executing **4 previously untested `whales2human` "next decisive tests"** (`T-1427` sub-`0.1 ms` waveform Weber scaling, `T-1794` raw `1-2` click slip symmetry, `T-1805` non-Dominica single-caller `A-B-A` order & time-reversal symmetry, and `T-1409`/`T-1365` autonomous 24/7 bottom-lander weekend/lunar nulls) plus `T-1762` on unseen NW Atlantic codas (`16 / 38` pass BH-FDR `q < 0.05`; `12 / 38` pass Holm-Bonferroni `p < 0.05`).
-3. **Part III — Two-Axis Sub-Coda Click Codebook (`6 x 7 = 42` VQ Tokens) & Physical Discreteness / Beam Falsification (`derived_coda_codebook_summary.csv`, `derived_minimal_pairs.csv`):**
-   - Across `132,694` segmented clicks in the sample-rate-invariant `0.45 - 7.11 kHz` direct-pulse `p0` (`[-1.0, +2.0 ms]`, strictly prior to `>= 2.0 ms` `p1` spermaceti `IPI`) band, ocean-balanced recording-held-out model selection selects `K = 8` spectral centroids `[A, O, U, E, I, Y]` (`0.069%` within-recording `IPI` body-size variance leak, `eta^2 = 0.00111`) paired with `7` timing moras `{b, s, m, l, ., +, !}` (`42` realized tokens, joint entropy `5.3539` bits/click).
-   - **What is genuinely new & replicates across all 3 oceans:** (i) within-coda sequential diphthong ordering exceeds the within-coda multiset permutation null by `+0.04087` bits/click (`p = 0.00332`), resolving Sinha & Chavan (Nov 2026)'s open question on automated multi-ocean detections; (ii) positional allophony (`chi^2 = 3158.8`, `2.3x` `[A]` enrichment on isolated `1-click` `!` turns); (iii) cross-ocean single-symbol JSD is small (`0.049 - 0.145` bits) while whole-coda word JSD jumps `3.4 - 9.4x` (`0.460 - 0.562` bits); (iv) timing-matched (`<= 12 ms`) within-recording same-caller minimal pairs exist; and (v) partner `Whale A -> Whale B` vowel convergence vanishes once recording session is controlled (`excess = -0.0110`, Wilcoxon `p = 0.03085`, independently replicating [T-345](../../theories/current/ship-noise-vowel-audit.md)).
-   - **Physical falsification (`42` VQ codebook vs `42` discrete biological phonemes):** Pairwise centroid-axis density-dip testing (after Rendell & Whitehead 2003) finds genuine density dips `< 0.85` in only `10 / 28` spectral pairs (`vowel_ai_db` Sarle `BC = 0.3892 < 0.555` unimodal/graded), while held-out next-click predictability rises smoothly from `K = 2..10` with `K = 6` retaining `77.2%` of continuous 23-band linear ridge `R^2` (`0.1636` vs `0.2233`). Conversely, `log10(ICI)` IS bimodal (`Sarle BC = 0.5778 > 0.555`) between `< 75 ms` rapid bursts (`b`) and regular social beats (`s/m/l`). Furthermore, within-coda click amplitude correlates with spectral rank (`r = -0.383`), confirming real off-axis piston-beam high-frequency roll-off (`Zimmer et al. 2005`; `Schulz et al. 2009`), alongside `27.0%` of `>= 3`-click codas exhibiting rapid `<= 350 ms` V-shape spectral reversals faster than whole-body yaw (`Huggenberger et al. 2013`). Thus `6 x 7 = 42` must be used as a **variance-preserving symbolic VQ analysis codebook**, not claimed as 42 discrete phonemes.
-4. **Part IV — Pilot B Negative Control: Falsification of Raw-Audio `fastscan` Coda Rescue (`derived_fastscan_rescue_falsification.csv`):**
-   - Tests whether taking `4,136` confirmed multi-ocean seed codas and running Native Rust `fastscan` over raw impulsive candidates (Lens B `2,048`-bit rhythm SimHash, Lens A `32x32` 2D spectrogram Haar waveprints) or over `409,019` non-held-out pre-extracted multi-ocean clicks can rescue missed codas without spiking false alarms.
-   - **Held-out `S04` (`2018-05-23` `sw143a`, `172` GT codas) + `300` real Navy sonar windows:** Baseline `CodaSeg-v1.2` achieves `86.63%` recall (`149/172`) at `0 / 300` (`0.0000`) Navy sonar FPs. Lowering `CodaSeg`'s cutoff alone rescues `+1..+3` codas at `19..61` sonar FPs (`0.063..0.203`). By contrast, `fastscan` Lens B at its strictest threshold (`bits >= 186/192`, `J >= 0.939`) rescues only `+1` coda while triggering **`147` Navy sonar FPs (`0.4900` — `7.7x` worse than lowering cutoff alone)**; Lens A triggers `0` rescues (`0` matches at `bits >= 72/128`).
-   - **Raw-audio verification of full-corpus `fastscan` shortlist (`409,019` non-held-out clicks -> `8,575` strict `J >= 0.939` hits in `3.50 s`):** Streaming real raw audio and running `CodaSeg-v1.2` verified **`0 / 153` (`0.0%`)** exact-span codas in Pass 1 (dominated by `~610-635 ms` deep-foraging echolocation trains sliced at `0.65 s` colliding with slow `5R` seed codas) and **`0 / 104` (`0.0%`)** exact-span codas even after an anti-foraging filter (`med_ici <= 350 ms, max_ici <= 500 ms, CV >= 0.08 or <= 260 ms`), while finding `14` real `CodaSeg` codas in surrounding `+/- 20 s` encounter windows (`4 / 78` files). **Conclusion:** Because `4,136+` seed codas densely cover the `3-5`-click rhythm simplex, raw timing-similarity `fastscan` fails as a standalone detector/rescuer and must be restricted to **comparing and clustering already-verified social codas**.
-5. **Part V — Preliminary Stage 4 `LISTENER` Behavioral Forecast Audit (`derived_stage4_listener_audit.csv`):**
-   - Evaluates `6` pre-specified Stage 4 `LISTENER` behavioral tests (`S4_L1..S4_L6`: `post_60s - pre_60s` foraging-train and feeding-buzz shifts, plus within-recording `2,000`-permutation correlations of `vowel_ai_db` and `n_clicks` with bearing velocity `|dTDOA/dt|`) on **`907` units across `26` true continuous multi-minute conversation windows (`25` recordings, `5` oceans; `706` units with `dTDOA/dt`)**, strictly excluding pre-trimmed `2-5 s` `WhAM_DSWP_S07` clips (whose clip-end truncation otherwise manufactures a spurious `p = 0.005` buzz drop).
-   - **Result:** All `6` tests are null or underpowered (`S4_L1` foraging shift `+0.080, q = 1.00`; `S4_L2` buzz shift `0.000, q = 1.00`; `S4_L5` `vowel_ai_db` vs `|dTDOA/dt|` `r = +0.0027, p = 0.964, q = 1.00`; `S4_L6` `n_clicks` vs `|dTDOA/dt|` `r = -0.0357, p = 0.095, q = 0.570`; `S4_L3/L4` underpowered). No Stage 4 listener behavioral forecast is claimed; continuous multi-ocean harvesting is ongoing to reach `>= 500` continuous `[-60 s, +120 s]` encounter windows.
+| Rows | All | New recordings | Files with new rows |
+| --- | ---: | ---: | ---: |
+| All click groups | 53,238 | 50,572 | 759 |
+| Single clicks | 33,074 | 32,140 | 750 |
+| Pairs | 8,893 | 8,451 | 674 |
+| Three clicks or more | 11,271 | 9,981 | 759 |
+| Three or more, `p_coda_max` at least 0.94 | 2,450 | 1,197 | 213 |
+| Strict: also `p_coda_mean` at least 0.6, at most 12 clicks and 3 s, every gap at least 30 ms | 1,539 | **604** | 170 |
 
----
+A score from the same network is part of the rule, so the 604 are possible codas and not a measured share of real ones.
 
-## Complete Method & Constants (Reproducible Without Code)
+## Does it call hunting clicks codas?
 
-- **Segmentator (`CodaSeg-v1.2-multiocean-conv`):** `48 kHz` 10-class `Deep-1600` backbone (`2.67 ms` stride, `5.12 s` window, interior `[0.64 s, 4.48 s]`), cleanest high-frequency impulse-crest hydrophone selection (rear phones `4-6` on 6-ch `S08` HICEAS), `2.0-20.0 ms` surface click-echo suppression, `18 ms - 1.60 s` seafloor whole-coda echo veto (`RMS ICI diff <= 4.5 ms`), and anchor-gated `<= 90 s` conversations (mono neural anchor `p_coda >= 0.94`; multi-hydrophone bearing-coherent `TDOA` anchor `SD <= 0.070 ms`).
-  - **Validation & measured sperm-whale foraging-click FPR (`derived_foraging_click_fpr.csv`):** Real Navy sonar / shallow-reef + `HMCS Ottawa` industrial FPR `= 0.0` (`0` false units / `762` windows); held-out `S07` (`>= 2005-02-01`) recall `0.8462`, median ICI MAE `0.021 ms`, quiet-edge specificity `0.9091`; held-out `S04` (`2018-05-23`) recall `0.8314`. **Measured foraging-click FPR benchmark (`365` files in [`derived_foraging_click_fpr.csv`](derived_foraging_click_fpr.csv)):** on **`364` DCLDE 2015 CINMSB/SOCAL sperm-whale foraging clips (`2,912 s` @ `48 kHz`)**, `CodaSeg-v1.2` fired **`0 / 364` false units** (`0` `coda_3plus`, `0` `pair_2click`, `0` `single_1click`; 95% upper bound `< 0.82%`). On **`S09` Norway Arctic solitary foraging (`clip_B.flac`, `270.9 s` @ `48 kHz`)**, `CodaSeg-v1.2` fired **`2` `coda_3plus`, `7` `pair_2click`, and `15` `single_1click` (`24` total false units — `0.44` false `3+` codas/min)** where dense high-SNR Arctic clicks triggered two neural anchors and admitted surrounding `1–2` click units inside the `90 s` window. All 7 sanitized upstream scripts are committed in [`src/`](src/).
-- **2,048-bit cyclic-block SimHash (`fastscan_coda`):** `64` disjoint `32`-bit blocks (`3` cyclic-adjacent bits/block = `192 / 2,048` active bits; random overlap `18.0 +/- 3.58` bits; `least_bits = 144` for coda combinations, `128` for `p0` clicks). Syncopated non-lost-click filter requires `>= 0.22` RMS log-distance from isochrony AND `>= 0.18` from all single-missed-click `(1, ..., 2, ..., 1)` templates.
-- **Nyquist-deconfounded `0.45 - 7.11 kHz` direct-pulse `p0` (`[-1.0, +2.0 ms]`):** Uses the first `23` of `32` log-spaced bands (`450 Hz - 7,112 Hz`, strictly below the `8.0 kHz` Nyquist limit of `16 kHz` `SADEON` bottom landers and prior to `>= 2.0 ms` `p1` head-size `IPI`), locally pre-click background-subtracted (`[-17, -4.5 ms]`) and ocean-balanced across NW Atlantic, Central Pacific, and Caribbean (`80/20` recording-grouped held-out split).
+[`detector_check.csv`](detector_check.csv) holds 364 clips of 8 s from DCLDE 2015 ([SDCLDE15](../../SOURCES.md#sdclde15-dclde-2015-california-harps)). An earlier version called all of them sperm whale clips. Only 152 file names end in `_Pm`, the sperm whale label.
 
----
+| Label in the file name | Clips | Minutes | Groups reported |
+| --- | ---: | ---: | ---: |
+| `Pm`, sperm whale | 152 | 20.3 | 0 |
+| `none` | 68 | 9.1 | 0 |
+| Other species or unknown (`otherBb`, `Gg`, `Lo`, `UO`, `UPP`, `Zc`) | 144 | 19.2 | 0 |
 
-## Key Results from the 38-Hypothesis Multi-Ocean Audit (`derived_38_hypothesis_audit.csv`)
+- 0 of 152 sperm whale clips: the share could still be up to 2.0% (95%), if the clips were independent. They come from 23 dates, so the true limit is higher.
+- Silence is not skill here. The same program found only 5% of 527 marked clicks in one Norway recording ([S09](../../SOURCES.md#s09-whalesonic)), so it may miss these clicks altogether.
+- In that Norway recording it made 24 groups (2 of three or more clicks). An earlier version counted them as false. The sound does hold sperm whale clicks, so they are neither proven false nor codas. **The same 24 rows are in the released table; leave them out of any count of codas.**
 
-Full 38-row table with exact `p_raw`, `q_bh_fdr`, and `p_holm` is in [`derived_38_hypothesis_audit.csv`](derived_38_hypothesis_audit.csv). Highlights on the newly executed `whales2human` decisive tests and multi-ocean replications:
+## Withdrawn
 
-1. **`H07` ([T-1427](../../theories/current/weber.md) — RETRACTED as truncation artifact; split into standalone [#2220](https://github.com/DenisSergeevitch/whales2human/pull/2220)):** Applying `max/min <= 1.45` per coda on noisy unannotated passive arrays (`med_sd = 29–39 ms`) manufactures `beta ≈ +1.0` even when `beta_true = 0` (`sigma = 60–80 ms` gives `beta = +0.612..+0.756`; exact `T-1427` group-level gives `beta = -0.165`). Human-verified CC BY 4.0 `WhAM_DSWP_S07` (`n = 68`) gives `beta = +0.603 [+0.235, +1.032]` (`11.56 ms` SD) -> **TRUNCATION_ARTIFACT_RETRACTED_OPEN_SEE_PR2220**.
-   - *Statistical caveats across all derived tables:* (a) `derived_multiocean_motifs.csv` now includes exact `poisson_p_uncorrected` and `empirical_10run_p_floor = 0.0909` — none of the 7 syncopated rubato rows passes `0.01 / 170` under Poisson tails; (b) `derived_click_archetypes.csv` tags all 10 rows `null_status = degenerate_zero_hit_floor` (`O/E = 4 × n_recordings` from `0` null hits); (c) `derived_38_hypothesis_audit.csv` separates `interval_type` (`ci95` vs `null_or_aux_band` vs `none`) and relabels non-significant rows `UNDECIDED` / `NULL_NOT_REJECTED_UNDECIDED`.
-2. **`H11` ([T-1794](../../theories/failed/slips.md) decisive raw-audio `1-2` click slip test):** Isolated `1-click` / `2-click` turns flanking `3+` codas (`0.4 - 5.0 s`) split nearly symmetrically before vs after the coda (est `=0.4734` `pre_only_share_among_asymmetric_3s_edges` (95% CI `[0.4633, 0.4856]`) vs null `0.5`, `n=5,788` (`122` clusters), `p=0.00049975`, `q_BH=0.0017264` -> **REFUTATION_CONFIRMED_NO_SELF_REPAIR_ASYMMETRY**), rejecting asymmetric post-coda self-repair slips.
-3. **`H25` ([T-1805](../../theories/current/call-entropy.md) decisive single-caller multi-ocean bout order test):** Single-caller consecutive coda sequences carry undirected bout order above shuffled permutations across Atlantic & Pacific (est `=0.0509` `single_caller_ABA_return_excess_strict_>=2click_diff` (95% CI `[0.0405, 0.0636]`) vs null `0.0`, `n=447` (`57` clusters), `p=0.00049975`, `q_BH=0.0017264` -> **T1805_UNDIRECTED_BOUT_ORDER_CONFIRMED**) without directional forward/backward entropy asymmetry.
-4. **`H05` ([T-1762](../../theories/current/rhythm-universals.md) unseen NW Atlantic & boundary check):** Phrase-final click lengthening is boundary-rule and clan sensitive (est `=1.0489` `observed_over_chance_ratio (final_gap_longest_<=0.95s_horizon)` (95% CI `[0.9484, 1.1341]`) vs null `1.0`, `n=4,945` (`558` clusters), `p=0.3805`, `q_BH=0.53552` -> **BOUNDARY_SENSITIVE_AND_CLAN_SPECIFIC_CONFIRMING_T1762_LIMIT3**), confirming `T-1762` Limit 3 (`1.21x` at `<= 0.95 s` vs `< 1.0x` under strict `<= 0.48 s` ceilings).
-5. **`H37` & `H38` ([T-1409](../../theories/failed/weekend.md) & [T-1365](../../theories/failed/moon.md) autonomous 24/7 bottom-lander human-schedule & lunar checks):** Duty-cycled 24/7 `SADEON` bottom landers with zero boat crew show flat weekend vs weekday calling (est `=10.62` `pct_click_count_diff_weekend_minus_weekday` (95% CI `[-14.29, 21.26]`) vs null `0.0`, `n=61` (`3` clusters), `p=0.27715`, `q_BH=0.41069` -> **REFUTATION_CONFIRMED_NO_WEEKEND_EFFECT**) and flat lunar illumination (est `=-2.09` `pct_click_count_change_new_to_full_moon` (95% CI `[-19.45, 19.89]`) vs null `0.0`, `n=61` (`3` clusters), `p=0.84943`, `q_BH=0.94511` -> **REFUTATION_CONFIRMED_NO_LUNAR_EFFECT**), confirming boat-observer sampling artifacts.
-6. **Multi-ocean replications of active & failed `whales2human` findings:** Closing deceleration (`H01` [closing.md](../../discoveries/closing.md): est `=0.1726` `share_with_<=2_clicks_after_gap` (95% CI `[0.1301, 0.2258]`) vs null `0.0392`, `n=336` (`175` clusters), `p=0.00049975`, `q_BH=0.0017264` -> **SUPPORTED_WITH_CEILING_CONTRIBUTION**), pace carry across turns (`H12` [balearic-pace.md](../../discoveries/balearic-pace.md): est `=124.38` `MAE_ms (carry_ICI2 vs linear_extrapolation)` (95% CI `[51.75, 65.5]`) vs null `190.68`, `n=9,631` (`841` clusters), `p=0.00049975`, `q_BH=0.0017264` -> **SUPPORTED_PACE_CARRY_BEATS_EXTRAPOLATION**), continuous within-recording `a`/`i` slide (`H13` [T-1783](../../theories/current/two-kinds.md): est `=0.4483` `within_recording_Sarle_bimodality_coeff (>0.556 bimodal, ~0.333 Gaussian slide)` (95% CI `[0.4358, 0.4624]`) vs null `0.5556`, `n=135,348` (`796` clusters), `p=0.00049975`, `q_BH=0.0017264` -> **CONTINUOUS_WITHIN_RECORDING_SLIDE_CONFIRMED_T1783**) alongside strong within-coda vowel coherence (`H14`: est `=0.1305` `within_recording_mono_vowel_purity_excess` (95% CI `[0.1107, 0.1466]`) vs null `0.0`, `n=12,815` (`940` clusters), `p=0.00049975`, `q_BH=0.0017264` -> **STRONGLY_SUPPORTED_ACROSS_ALL_OCEANS**), bout-controlled vowel-length shrinkage (`H15` [T-1747](../../theories/current/vowel-length.md): est `=0.0446` `seconds_i_minus_a_at_adjacent_<10s_switch` (95% CI `[-0.0597, 0.1272]`) vs null `0.0`, `n=196` (`46` clusters), `p=0.4565`, `q_BH=0.61954` -> **INTRINSIC_VOWEL_LENGTH_SUPPORTED**), recording-deconfounded partner vowel-echo collapse (`H16` [T-345](../../theories/current/ship-noise-vowel-audit.md): est `=0.0152` `within_recording_delta_a_share (high_vs_low_p_vessel)` (95% CI `[-0.1439, 0.1769]`) vs null `0.0`, `n=14` (`13` clusters), `p=0.8205`, `q_BH=0.94511` -> **T345_SESSION_CONFOUNDING_CONFIRMED**), array bearing joining (`H31` [T-1437](../../theories/current/near-join.md): est `=1.4439` `onset_rate_density_ratio_0.15_1s_over_1_3s` vs null `1.0`, `n=2,832` (`1597` clusters), `p=1.0612e-20`, `q_BH=2.0163e-19` -> **MODEST_BEARING_JOINING_1.28X_ON_ARRAYS**), own-history dominance over WhaleLM context (`H33` [T-1111](../../theories/failed/coda-context.md): est `=-0.0008` `bits_saved_per_coda_by_partner_beyond_own_last` (95% CI `[-0.0093, 0.0065]`) vs null `0.05`, `n=7,369` (`92` clusters), `p=0.8345`, `q_BH=0.94511` -> **REFUTATION_CONFIRMED_OWN_HISTORY_DOMINATES**), and non-mirroring turn rhythm (`H34` [T-1775](../../theories/failed/mirror-rhythm.md): est `=-0.00859` `combined_MSE_advantage_of_Reverse_over_History_and_Forward (>0 favors mirror)` (95% CI `[-0.01251, -0.00515]`) vs null `0.0`, `n=668` (`68` clusters), `p=0.00049975`, `q_BH=0.0017264` -> **REFUTATION_CONFIRMED_STRONG_NEGATIVE**).
+The first version of this page tested ideas about whale calls on all the click groups. Most groups are single clicks or fail the strict rule, and the analysis could not be repeated from the files. These claims are withdrawn, not shown to be false:
 
----
+- pace carry, closing, vowel coherence and the other "supported" or "confirmed" rows of the 38-hypothesis table;
+- the click codebook (it had 8 spectral symbols, not 6, so "6 x 7 = 42" was wrong) and its order effect;
+- the "syncopated" motifs (7, not 8; none passes .01/170 with a Poisson tail);
+- the 11 click archetypes (their comparison set never matched, so it could not fail);
+- the partner effect (reported as p = .997 in one place and .03085 in another);
+- Weber slope +0.95, corrected in [#2220](https://github.com/DenisSergeevitch/whales2human/pull/2220).
 
-## Two-Axis Sub-Coda Click Codebook (`derived_coda_codebook_summary.csv`)
+The old page, tables and programs stay readable at [e1bf90fc1](https://github.com/DenisSergeevitch/whales2human/tree/e1bf90fc1/experiments/openwhale-click-coda-fastscan).
 
-| Symbol | Spectral Profile (`0.45-7.11 kHz` `p0`) | Clicks (`Share`) | Med `F1` (kHz) | Med Centroid (kHz) | Med `a/i` (dB) | Med Whale `IPI` (ms) | Ocean Shares (`Atl` / `Pac` / `Car`) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `[A]` | Low-Formant Grave Pulse (a-Vowel Core) | `14,140` (`10.66%`) | `1.228` | `2.232` | `-7.47` | `3.11` | `4.21%` / `26.1%` / `9.68%` |
-| `[O]` | Low-Mid Resonant Pulse | `17,033` (`12.84%`) | `2.299` | `2.019` | `-6.10` | `2.5` | `15.64%` / `11.47%` / `5.56%` |
-| `[U]` | Broadband Dual-Formant Pulse | `6,123` (`4.61%`) | `6.274` | `2.964` | `+6.69` | `2.79` | `3.0%` / `2.66%` / `13.01%` |
-| `[W]` | Mid-High Formant Pulse | `7,301` (`5.5%`) | `3.35` | `2.297` | `+1.31` | `2.83` | `5.14%` / `4.62%` / `8.1%` |
-| `[M]` | High-Formant Acute Pulse (i-Vowel Core) | `32,757` (`24.69%`) | `2.955` | `2.456` | `-0.23` | `2.55` | `28.26%` / `26.46%` / `9.88%` |
-| `[E]` | Ultra-Crisp High-Centroid Impulse | `18,534` (`13.97%`) | `5.534` | `2.507` | `+5.75` | `2.49` | `18.4%` / `9.23%` / `6.09%` |
-| `[I]` | Upper-Formant Sharp Pulse | `22,280` (`16.79%`) | `4.881` | `3.35` | `+10.05` | `2.89` | `15.1%` / `13.62%` / `26.73%` |
-| `[Y]` | Ultra-Crisp High-Formant Impulse (Upper i/t) | `14,526` (`10.95%`) | `6.274` | `3.481` | `+15.39` | `2.78` | `10.25%` / `5.83%` / `20.94%` |
+## Repeat the count
 
-- **Prosodic Moraic Axis (`7` symbols):** `b` (`< 75 ms` rapid burst), `s` (`75-160 ms` short beat), `m` (`160-290 ms` medium beat), `l` (`>= 290 ms` long/syncopated pause), `.` (regular coda-final stop), `+` (lengthened terminal ornament `>= 1.6x` preceding coda pace & `>= 165 ms`), `!` (isolated `1-click` social turn).
-- **Cross-ocean JSD jump (`L5`):** `{"ATLANTIC_GOM_vs_PACIFIC": {"spectral_letter_JSD_bits": 0.082, "timing_mora_JSD_bits": 0.0262, "whole_coda_word_JSD_bits": 0.3294}, "ATLANTIC_GOM_vs_CARIBBEAN": {"spectral_letter_JSD_bits": 0.1347, "timing_mora_JSD_bits": 0.1111, "whole_coda_word_JSD_bits": 0.4925}, "PACIFIC_vs_CARIBBEAN": {"spectral_letter_JSD_bits": 0.1451, "timing_mora_JSD_bits": 0.1795, "whole_coda_word_JSD_bits": 0.4877}}` — shared single-click articulatory/moraic building blocks recombine into strongly ocean-divergent coda word distributions.
-
----
-
-## Open Public Dataset Access (`crimeacs/OpenWhale` / `SOPENWHALE`)
-
-All 7 strictly license-clean (`openwhale_public_eligible == True`, 0 restricted rows) Parquet tables are browsable and playable in the Hugging Face Dataset Viewer at [`https://huggingface.co/datasets/crimeacs/OpenWhale`](https://huggingface.co/datasets/crimeacs/OpenWhale):
-
-- [`sperm_codas_audio`](https://huggingface.co/datasets/crimeacs/OpenWhale/viewer/sperm_codas_audio) (`180` playable `1x` & `0.25x` audio clips + `seasound` 6-wavelet spectrograms)
-- [`sperm_social_units`](https://huggingface.co/datasets/crimeacs/OpenWhale/viewer/sperm_social_units) (`53,238` units across `{"ATLANTIC_GOM": 31607, "PACIFIC": 18774, "CARIBBEAN": 2642, "NE_PACIFIC_CA": 191, "NORWAY_ARCTIC": 24}`)
-- [`sperm_conversations`](https://huggingface.co/datasets/crimeacs/OpenWhale/viewer/sperm_conversations) (`1,757` conversations across `{"multiwhale_chorus": 940, "dyadic_dialogue": 528, "solo_monologue": 289}`)
-- [`sperm_clicks_fastscan`](https://huggingface.co/datasets/crimeacs/OpenWhale/viewer/sperm_clicks_fastscan) (`123,932` clicks across `{"ATLANTIC_GOM": 76844, "PACIFIC": 35433, "CARIBBEAN": 11345, "NE_PACIFIC_CA": 275, "NORWAY_ARCTIC": 35}`)
-- [`sperm_coda_codebook`](https://huggingface.co/datasets/crimeacs/OpenWhale/viewer/sperm_coda_codebook) (`121,376` 42-symbol VQ click transcriptions)
-- [`sperm_universal_motifs`](https://huggingface.co/datasets/crimeacs/OpenWhale/viewer/sperm_universal_motifs) (`41` null-tested motifs & click archetypes)
-- [`sperm_theory_audit`](https://huggingface.co/datasets/crimeacs/OpenWhale/viewer/sperm_theory_audit) (`38` multi-ocean hypothesis tests)
-
----
-
-## Literature Context Checked
-
-- Rendell & Whitehead (2003), *Proc. R. Soc. B* 270:225-231 (`10.1098/rspb.2002.2239`) — continuous vs discrete rhythmic coda clustering (`k`-means gap/dip discipline).
-- Zimmer et al. (2005), *J. Acoust. Soc. Am.* 117:3585-3597 (`10.1121/1.1828501`) & Schulz et al. (2009), *J. Acoust. Soc. Am.* 126:1549 (`10.1121/1.3158943`) — 3D piston-beam off-axis spectral notch and low-frequency off-axis energy in codas.
-- Antunes et al. (2011), *Mar. Mamm. Sci.* 27:548 (`10.1111/j.1748-7692.2010.00381.x`); Oliveira et al. (2013), *J. Acoust. Soc. Am.* 134:2514 (`10.1121/1.4817834`); Huggenberger et al. (2013), *J. Zool.* (`10.1111/jzo.12131`) — individual coda click variation, dyadic exchanges, and muscular nasal-complex modulation.
-- Gero et al. (2016), *R. Soc. Open Sci.* 3:150372 (`10.1098/rsos.150372`); Sharma et al. (2024), *Nature Communications* 15:3617 (`10.1038/s41467-024-47221-8`) — timing-only `Rhythm x Tempo x Rubato x Ornamentation` combinatorial alphabet.
-- Beguš et al. (2025), *Open Mind* (`10.1162/opmi.a.252`); Quintanilha et al. (2026), *bioRxiv* (`10.64898/2026.02.23.707339`); Sinha & Chavan (Nov 2026), *arXiv:2611.09724*; Paradise et al. (2025), *WhAM* (`arXiv:2512.02206`) — `a`/`i` coda spectral vowels, DCCE channel confound, and open sub-click sequential dependency problem.
-
-## Offline Verification
+Table: [openwhale_sperm_social_units_v1.parquet](https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/276bb6579236723aa4728255bc3a24eea10074e5/data/openwhale_sperm_social_units_v1.parquet), 6.4 MB, SHA-256 `4132598101363351af10e1da84b018145c2268eb9920a034453008a7deb3d610`. Needs pandas and pyarrow.
 
 ```sh
-python3 -I experiments/openwhale-click-coda-fastscan/replay_openwhale_fastscan.py --selftest
+python3 experiments/openwhale-click-coda-fastscan/recount.py openwhale_sperm_social_units_v1.parquet
 ```
+
+It checks the hash, writes [`recount.csv`](recount.csv) and prints both tables. The clips were scored with a network and weights that are not in this repository, so `detector_check.csv` can be recounted but not made again from the sound.
+
+## Next
+
+People, or at least a blind check with decoys, on a random sample of the 604. Any question about whale behavior gets its own plan and pull request.
