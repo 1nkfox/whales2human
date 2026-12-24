@@ -100,3 +100,5 @@ So:
 Anything about other humpbacks or sperm whales. Whether Twain answered at all: that is another question. Whether she knew she was in an exchange. The marks are the authors'; we did not check them by ear.
 
 **Correction, 24 December 2026, before the score:** the first version of "Counts" listed the left-out calls wrongly (it named E16 and missed E31 and E36). The data, program and rule are unchanged.
+
+**Added after the score and the review, 24 December 2026. Nothing above is changed.** (1) The second table under "What the test can do" leaves out two rows of [made-up.txt](made-up.txt): own beat with people who copy (published p below .05 in 4%, "matched" 0%, "opposite" 16%) and own delay with people who copy (10%, 0%, 3%). (2) Before this plan was committed, on made-up sessions only, the cutoff went from .03 to .02, and the made-up follower was rebuilt because the first one gave too many matches.
