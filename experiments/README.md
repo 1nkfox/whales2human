@@ -43452,7 +43452,7 @@ P="$D/env/bin/python"; E=experiments/calls-after-leaving
 "$P" -I $E/recount.py
 ```
 
-Expect 60 dives on dates already scored and 0 on the others, 6 of 20 windows shown at the surface, and 80% for equal calling at .25 with 32 dives. An ear at 2 to 5 m before and 50 to 200 m after passes by mistake in 20% of worlds at 13 dates, and in 1% with the correction. Under a minute.
+Expect 60 dives on dates already scored and 0 on the others, 6 of 15 windows shown at the surface, and 80% for equal calling at .25 with 32 dives. An ear at 2 to 5 m before and 50 to 200 m after passes by mistake in 20% of worlds at 13 dates, and in 1% with the correction. Under a minute.
 
 ## Blue whale pitch by year
 
@@ -44468,7 +44468,7 @@ P="$D/env/bin/python"; E=experiments/listing-share
 git diff --exit-code $E/shares.csv
 ```
 
-Expect 23 of 305 calls listed above 2 m and 777 of 840 at 2 to 200 m, then 45 dives. Each program takes seconds. Both compare every input with [inputs.sha256](listing-share/inputs.sha256) first and stop, writing nothing, if a file is missing or differs.
+Expect 23 of 263 calls listed above 2 m and 777 of 840 at 2 to 200 m, then 44 dives. Each program takes seconds. Both compare every input with [inputs.sha256](listing-share/inputs.sha256) first and stop, writing nothing, if a file is missing or differs.
 
 ## Last minute
 

@@ -260,6 +260,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1653](https://github.com/DenisSergeevitch/whales2human/pull/1653). No discovery changed. The [share of calls that a tag table lists](experiments/listing-share/README.md) is a correction for later comparisons across depths. It uses spent dates, and no progress check moves.*
 
+*Reviewed 2026-12-23 in [#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992). No discovery changed and the progress bar is unchanged. The [share of calls listed](experiments/listing-share/README.md#correction-of-23-december) at 0 to 2 m is .35, not .28, because a sensor fault found by @sergey-nechaev had passed for a dive. No verdict of [T-1630](theories/failed/calls-after-leaving.md) or [T-1442](theories/current/hush-then-call.md) moves.*
+
 *Reviewed 2026-12-22 by @SeiOkami in [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458).* No discovery changed. The [historical Dominica screen](theories/current/slow-ending-caller.md) found zero qualifying slow-ending cells among 51 evaluable cells with caller IDs, so there was no caller comparison. Removing only the IDN screen post hoc yielded three qualifying cells among 130 evaluable cells. Every retained call in those three cells had `IDN=0`.
 
 *Reviewed 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654). No discovery changed and the progress bar is unchanged. On 21 of our set-aside or unestablished S01 tests, the score on the six later dates now has post hoc sensitivity checks: by calendar gap, by recorded unit and by identified whale. All three recorded units of those dates also occur on development dates. No verdict changes.*
