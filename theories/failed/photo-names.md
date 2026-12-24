@@ -119,7 +119,20 @@ Other ways to choose or read the recordings:
 - Only the whales photographed that day as candidates: the rule is never right, wrong 3 times, and refuses 26 times.
 - Intervals rounded to 0.01 ms first: still 48%, but the rule gives 3 right, 6 wrong, 23 refused. Its counts are fragile.
 
-**Codas against clicks (planned, describes only).** For 14 tags the wearer has a named dive on another day. The wearer's codas lie nearest to its own clicks on 9 of 14, where blind choice gives about 4. But these are only 8 whales, and TBB alone gives 4 of the 9. In 13 of 14 the codas read *higher* than the clicks, by 0.01 to 0.24 ms. The published rule compares exactly these two, so an offset matters. The labels of the tags rest partly on the same interval, so this is no independent proof.
+**Codas against clicks (planned, describes only).** For 14 tags the wearer has a named dive on another day. The wearer's codas lie nearest to its own clicks on 9 of 14 tags, where blind choice gives about 4. But these are only 8 whales, and TBB (5759) alone gives 3 of the 9. By whale:
+
+| Whale | Tags that match its own clicks |
+| --- | ---: |
+| 5759 (TBB) | 3 of 3 |
+| 5979 | 2 of 2, one of them with a single coda |
+| 5987 (Jocasta) | 2 of 2 |
+| 5712 | 1 of 1 |
+| 5981 | 1 of 2 |
+| 5151 | 0 of 2 |
+| 5560 | 0 of 1 |
+| 5586 | 0 of 1 |
+
+So every tag matches for four whales, one of two for a fifth, and none for three. In 13 of 14 tags the codas read *higher* than the clicks, by 0.01 to 0.24 ms. The published rule compares exactly these two, so an offset matters. The labels of the tags rest partly on the same interval, so this is no independent proof.
 
 ## What this does not say
 
@@ -130,7 +143,7 @@ Other ways to choose or read the recordings:
 
 ## What to use
 
-- Do not name single whales inside a family from the click intervals of this table alone.
+- **This test does not support naming single whales inside a family from the click intervals of this table.** It does not show that it cannot be done either: with these readings the test would miss even a sharp tag in more than one try of three.
 - The 62 names are worth keeping; the function `join` in [names.py](../../experiments/photo-names/names.py) rebuilds them from the open files. With the sound files, which the authors give on request, the intervals could be measured again with one tool and checked for a second whale. **That is the next test.**
 
 ## Corrections to the plan
@@ -156,12 +169,21 @@ Our own [recount](../../experiments/photo-names/recount.txt) from before the rev
 
 @siriusfreak also reported an independent count of the first version, with a separate program: the same 32 dives, 47.8%, p = .084. The part on the match in time above came from there. **No person has gone through the page as it stands now.**
 
+The maintainer, @DenisSergeevitch, counted again from the two workbooks (32 dives, 47.8% against 30%, p = .087) and asked for four changes. All are made:
+
+| Before | Now |
+| --- | --- |
+| TBB alone gives 4 of the 9 matching tags | 3 of 9. The count by whale is added |
+| "Do not name single whales inside a family" | This test does not support doing so. A miss at 63% power cannot carry a ban |
+| The check program printed how long after the photograph the first click came, for seven recordings | Taken out of [after.py](../../experiments/photo-names/after.py) and [after.txt](../../experiments/photo-names/after.txt). Together with the time of the photograph it gave back a click time of S120, which states no terms of reuse. All other lines are the same |
+| Rhinelander and Dawson 2004 cited without a credit | [Credited](../../SOURCES.md#s2547r-steady-pulse-intervals) |
+
 ## Replay
 
 Commands, versions and expected lines are in the [replay guide](../../experiments/README.md#t-2547-names-from-photographs).
 
-No source rows are copied. The outputs do name single recordings: for the 39 that pass the gate the file name, date, photographed whale and our peak interval, and for the seven of Jocasta (four of them outside the 39) also the number of clicks and the delay after the photograph.
+No source rows are copied. The outputs do name single recordings: for the 39 that pass the gate the file name, date, photographed whale and our peak interval, and for the seven of Jocasta (four of them outside the 39) also the number of clicks. No click times are given.
 
 ## Credit
 
-Recordings and intervals: **Yaly Mevorach, Shane Gero and colleagues**, Project CETI. Photographs, names and families: **Christine Konrad, Timothy Frasier, Hal Whitehead, Shane Gero** and the Dominica Sperm Whale Project ([families](../../SOURCES.md#s1054k-unit-association-history)). Tags: [S19A](../../SOURCES.md#s19a-retagged-deployment). Earlier work on the interval as a tag here: [T-71](../current/voice-marker.md) and [T-1671](../current/cold-head.md).
+Recordings and intervals: **Yaly Mevorach, Shane Gero and colleagues**, Project CETI. Photographs, names and families: **Christine Konrad, Timothy Frasier, Hal Whitehead, Shane Gero** and the Dominica Sperm Whale Project ([families](../../SOURCES.md#s1054k-unit-association-history)). Tags: [S19A](../../SOURCES.md#s19a-retagged-deployment). Earlier work on the interval as a tag here: [T-71](../current/voice-marker.md) and [T-1671](../current/cold-head.md). The view of a steady interval in the plan: [Rhinelander and Dawson 2004](../../SOURCES.md#s2547r-steady-pulse-intervals).

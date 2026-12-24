@@ -41,10 +41,10 @@ two days, two whales of a family     n 104 middle 0.115 within .05 0.27 within .
 7. Right by family and year (dives)
 {('A', 2016): '4 of 7', ('F&U', 2015): '4.5 of 8', ('F&U', 2016): '1 of 2', ('J', 2015): '0 of 7', ('J', 2016): '2 of 3', ('R', 2015): '5 of 5'}
 8. Jocasta (5987): every named file, gate or not. Her codas on two tags: 3.46 ms (2014), 3.49 ms (2016)
-2015-03-21 D15_20150321_161709 mode 3.255 clicks 32 share near the mode 0.44 first click 270 s after the tail
-2015-04-10 D15_20150410_145653 mode 3.250 clicks 30 share near the mode 0.77 first click 213 s after the tail
-2016-05-12 67379224_160512133552 mode 3.280 clicks 109 share near the mode 0.32 first click 177 s after the tail
-2016-05-13 67379224_160513142156 mode 3.540 clicks 22 share near the mode 0.45 first click 192 s after the tail
-2016-05-14 67379224_160514131214 mode 3.010 clicks 26 share near the mode 0.19 first click 301 s after the tail
-2016-05-15 67379224_160515134239 mode 3.315 clicks 96 share near the mode 0.33 first click 258 s after the tail
-2016-05-15 67379224_160515154824 mode 3.510 clicks 98 share near the mode 0.28 first click 257 s after the tail
+2015-03-21 D15_20150321_161709 mode 3.255 clicks 32 share near the mode 0.44
+2015-04-10 D15_20150410_145653 mode 3.250 clicks 30 share near the mode 0.77
+2016-05-12 67379224_160512133552 mode 3.280 clicks 109 share near the mode 0.32
+2016-05-13 67379224_160513142156 mode 3.540 clicks 22 share near the mode 0.45
+2016-05-14 67379224_160514131214 mode 3.010 clicks 26 share near the mode 0.19
+2016-05-15 67379224_160515134239 mode 3.315 clicks 96 share near the mode 0.33
+2016-05-15 67379224_160515154824 mode 3.510 clicks 98 share near the mode 0.28

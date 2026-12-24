@@ -103,6 +103,7 @@ for r, o in zip(rows, des.outcome(val)):
         c[(r[0], r[2].year)].append(o[0])
 print({k: f"{sum(v):g} of {len(v)}" for k, v in sorted(c.items())})
 print("8. Jocasta (5987): every named file, gate or not. Her codas on two tags: 3.46 ms (2014), 3.49 ms (2016)")
-for k, (w, d, lag) in sorted(named.items(), key=lambda a: a[1][1]):
+# The delay after the photograph is not printed: with the photograph's time it would give back a click time of S120, which states no terms.
+for k, (w, d, _) in sorted(named.items(), key=lambda a: a[1][1]):
     if w == "5987":
-        m, n_, conc = N.mode(clicks[k][:, 1]); print(d, k[1], "mode %.3f clicks %d share near the mode %.2f first click %d s after the tail" % (m, n_, conc, lag))
+        m, n_, conc = N.mode(clicks[k][:, 1]); print(d, k[1], "mode %.3f clicks %d share near the mode %.2f" % (m, n_, conc))
