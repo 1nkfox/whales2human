@@ -1401,6 +1401,8 @@ python -I experiments/typed-long-tempo-transfer/check.py ../inputs/pacific_coda_
 
 Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, including 58 long calls without clan labels; 65 supported target cells / 356 long codas; date-averaged MAE gain +0.120125284 against the frequency-weighted pooled rate line, 95% date-bootstrap interval [+0.059688518, +0.179901920]. The most-frequent earlier typed clan in the same area (lexical tie break) is correct on 25/65 cells.
 
+[T-1709 · Year-only date sensitivity for clan speed](accent/date-resolution-result.md)
+
 [T-1671 · The pulse interval of one whale, depth and the last dive](cold-head/README.md)
 
 [T-1616 · Loudness in company](louder/README.md)

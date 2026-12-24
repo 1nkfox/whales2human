@@ -175,6 +175,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1796](https://github.com/DenisSergeevitch/whales2human/pull/1796). No discovery changed and the progress bar is unchanged. [Bits a second in nine clans](theories/failed/bit-rate.md): the human rule of a common rate does not show.*
 
+*Reviewed 2026-12-23 · @SeiOkami · [#1959](https://github.com/DenisSergeevitch/whales2human/pull/1959). No discovery changed and the progress bar is unchanged. [The year-only 1992 S02 block](theories/failed/s02-date-resolution.md) changes the exploratory Pacific clan-speed pooled cosine from `0.71870` to `0.71742`; a dated clarification also reports the plan-literal mean of 42 pairwise Pearson r values, `0.68406` to `0.68296`. Neither change exceeds matched exact-day omission controls (`0.00337` pooled; `0.00322` plan-literal). Only SH has rows in the year-only block. The [full replay](experiments/accent/date-resolution-result.md) supplies the planned secondary measures. Testing whether whales use a clan accent remains open.*
+
 *Reviewed 2026-12-23 in [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805). No discovery changed and the progress bar is unchanged. [Order of calls beyond repeats](theories/current/call-entropy.md): exploratory, on spent tables. Entropy of order is no meaning.*
 
 *2026-12-22 · @Nafarion · [#1828](https://github.com/DenisSergeevitch/whales2human/pull/1828). No discovery changed. [Personal cycle](theories/failed/personal-cycle.md) found no consistent individual advantage. The review audit found no robust gain for updating the period.*
