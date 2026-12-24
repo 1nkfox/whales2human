@@ -20100,6 +20100,19 @@ P="$D/venv/bin/python"
 
 Tested with Python 3.12.16; both scripts verify the [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`. The two rdata warnings about POSIXct/POSIXt returning underlying numeric seconds are expected. Forecasts: 443; holdout Brier .129757920 vs .131573238; 663/999 rotations at least match actual saving. Scorer `--details` prints each decision's 1-based mtab row IDs and outcome. The separate checker recomputes all rows, exposure, labels and models before calling the public scoring CLI to compare. Expected: no row or label discrepancies, maximum probability difference <2×10⁻⁶. No manual annotation, redistribution of source tables, or new field observations.
 
+## Norwegian dive-onset interval synchrony · T-1981
+
+[Report](../theories/failed/norway-bout-sync.md) · [Plan](norway-bout-sync-plan.md) · [Scorer](norway_bout_sync.py) · [Independent recount](norway_bout_sync_check.py) · [Aggregate results](norway-bout-sync-results.json) · [#1981](https://github.com/DenisSergeevitch/whales2human/pull/1981).
+
+With the S148M and S160W source files outside the checkout, run using Python 3.11+, `rdata==1.0.0`, NumPy and pandas. Source hashes are checked before parsing.
+
+```sh
+python3 -I experiments/norway_bout_sync.py --s148m S148M/Manuscript_mtab_etab.Rd --s160w S160W/Supplementary_data.Rdata
+python3 -I experiments/norway_bout_sync_check.py --s148m S148M/Manuscript_mtab_etab.Rd --s160w S160W/Supplementary_data.Rdata --result experiments/norway-bout-sync-results.json
+```
+
+Expect seven equally weighted date groups, mean observed overlap `0.02234994`, rotation null mean `0.03927613`, difference `−0.01692619`, and one-sided `p = 0.65206348`. The independent recount matches the overall statistic, null mean, p-value and each group score to `1e-12`. The 2005 trio is one date group with three dependent pairs. No source rows are redistributed.
+
 ## Dive rhythm
 
 [T-373](../theories/current/dive-phase.md) · [Plan and decision log](dive-phase-plan.md)
