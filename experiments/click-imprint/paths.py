@@ -15,8 +15,6 @@ if not __debug__ or hashlib.sha256(
 sys.path.insert(0, str(maker_dir))
 import click_maker as maker  # noqa: E402
 
-CAP = 5.0
-
 
 def limits(x, y):
     for error, rate in [(0.005, 1e-4), (0.010, 2e-4)]:
@@ -30,6 +28,17 @@ def limits(x, y):
         )
 
 
+def outsider(x, y):
+    for e, rate in [(0.005, 1e-4), (0.010, 2e-4)]:
+        a, b = (x + 2 * e) / (1 - rate), (y - 2 * e) / (1 + rate)
+        for v in (2, 2.5, 3, 5):
+            lo, hi = (1400 - v) * b, (1400 + v) * a
+            w = max(0, 1400 * (lo - hi) / (lo + hi))
+            print(
+                f"ms {1000 * e:g} ppm {rate * 1e6:g} tag cap {v} one source needs >= {w:.9f} m/s"
+            )
+
+
 def norm(v):
     return np.linalg.norm(v, axis=-1)
 
@@ -38,7 +47,7 @@ def speed(t, pos):
     return max(norm(np.diff(pos, axis=0)) / np.diff(t))
 
 
-def fill(t, z, idx, paired, points):
+def fill(t, z, idx, paired, points, cap):
     """Insert all intermediate depths without changing the paired positions."""
     sl = slice(idx[0], idx[-1] + 1)
     clock = t[sl].copy()
@@ -49,7 +58,7 @@ def fill(t, z, idx, paired, points):
     if np.any(dt <= 0):
         raise ValueError("nonincreasing clock")
     vertical = abs(dz) / dt
-    room = np.sqrt(np.maximum(0, (CAP * dt) ** 2 - dz**2))
+    room = np.sqrt(np.maximum(0, (cap * dt) ** 2 - dz**2))
     x = np.empty(len(clock))
     x[k] = points[:, 0]
     short = 0
@@ -63,7 +72,7 @@ def fill(t, z, idx, paired, points):
                 x[i + 1 : j] += dx * np.cumsum(room[i : j - 1]) / total
     return (
         (clock, np.column_stack([x, np.zeros_like(x), depth])),
-        int(sum(vertical > CAP + 1e-8)),
+        int(sum(vertical > cap + 1e-8)),
         int(short),
         max(vertical),
     )
@@ -90,7 +99,7 @@ def continuous(tracks, times, own, local, third, c, report):
     return max(peak) <= 15 < floor
 
 
-def check(mode, tracks, times, rec, own, sources, c, p, fails, report):
+def check(mode, tracks, times, rec, own, sources, c, p, fails, report, cap, split):
     row = np.arange(len(own))
     maxima = [speed(t, w) for t, w in tracks]
     errors = []
@@ -112,13 +121,18 @@ def check(mode, tracks, times, rec, own, sources, c, p, fails, report):
                 maxima.append(speed(emit[mask], source[mask]))
             home = dist[row, own].max()
         else:
-            maxima.append(speed(emit, source))
+            if split:
+                maxima.append(
+                    max(speed(emit[own == k], source[own == k]) for k in (0, 1))
+                )
+            else:
+                maxima.append(speed(emit, source))
             other = dist.min()
     zmin = min(pos[..., 2].min() for pos in [*sources, *(w for t, w in tracks)])
     bad = fails + [
         name
         for name, v in zip(["tagA", "tagB", "sourceB", "sourceA", "third"], maxima)
-        if v > CAP + 1e-8
+        if v > cap + 1e-8
     ]
     if home > 15 or other <= 15 or max(errors) > 1e-6 or zmin < 0:
         bad.append("geometry")
@@ -132,7 +146,8 @@ def check(mode, tracks, times, rec, own, sources, c, p, fails, report):
     return bad
 
 
-def model(raw, idx, n, exact, c, p, report=print):
+def model(raw, idx, n, exact, c, p, report=print, split=False):
+    cap = 2.0 if split else 5.0
     times = np.column_stack([t[k] for (t, z), k in zip(raw, idx)])
     lag = times[:, 1] - times[:, 0]
     own = (np.arange(len(lag)) < n).astype(int)
@@ -160,17 +175,19 @@ def model(raw, idx, n, exact, c, p, report=print):
     h = (R**2 + p**2 - (p + D) ** 2) / (2 * R)
     local = near + 5 * f
     third = near + h[:, None] * f + np.column_stack([zero, np.sqrt(p**2 - h**2), zero])
-    translation = (third[n - 1, 0] - third[n, 0]) / 2
+    translation = 0.0 if split else (third[n - 1, 0] - third[n, 0]) / 2
     for w in rec, local, third:
         w[n:, ..., 0] += translation
     report(
         f"c {c} p {p} max shift ms {1000 * abs(adjust).max():.6f} translation {translation:.6f}"
     )
     tracks = [(times[:, k], rec[:, k]) for k in range(2)]
-    check("paired", tracks, times, rec, own, (local, third), c, p, [], report)
+    check(
+        "paired", tracks, times, rec, own, (local, third), c, p, [], report, cap, split
+    )
     fails = []
     for k in range(2):
-        tracks[k], vertical, short, peak = fill(*raw[k], idx[k], *tracks[k])
+        tracks[k], vertical, short, peak = fill(*raw[k], idx[k], *tracks[k], cap)
         if vertical:
             fails.append(f"vertical-{k}={vertical}")
         if short:
@@ -179,7 +196,20 @@ def model(raw, idx, n, exact, c, p, report=print):
             report(
                 f"receiver {k} extra depths {len(tracks[k][0]) - len(lag)} peak vertical {peak:.6f} m/s"
             )
-    bad = check("all   ", tracks, times, rec, own, (local, third), c, p, fails, report)
+    bad = check(
+        "all   ",
+        tracks,
+        times,
+        rec,
+        own,
+        (local, third),
+        c,
+        p,
+        fails,
+        report,
+        cap,
+        split,
+    )
     if not continuous(tracks, times, own, local, third, c, report):
         bad.append("distance")
     return bad
@@ -222,18 +252,33 @@ def main(path):
                 bad = model([(a, za), (b + 0.543427083, zb)], (i, j), n, exact, c, p)
                 assert "lag" not in bad and "depth" not in bad
     mid, grid = clocks(a, b, chains)
-    for c in (1400, 1500):
-        results = Counter()
-        for o, q in grid:
-            aligned = mid + (b - mid - o) / (1 + q)
-            bad = model(
-                [(a, za), (aligned, zb)], (i, j), n, True, c, 30, lambda *args: None
-            )
-            status = ",".join(bad) if bad else "PASS"
-            if not bad:
-                print(f"c {c} exact p 30 PASS o {o:.2f} q {q * 1e6:.0f} ppm")
-            results[status] += 1
-        print(f"c {c} exact p 30 clocks {len(grid)}", dict(results))
+    for split in (False, True):
+        if split:
+            outsider(a[i[n]] - a[i[n - 1]], b[j[n]] - b[j[n - 1]])
+            print("Two outside sources, max speed 2, last column uses faster of two")
+            for c in (1400, 1500):
+                model(
+                    [(a, za), (b + 0.543427083, zb)], (i, j), n, True, c, 30, split=True
+                )
+        for c in (1400, 1500):
+            results = Counter()
+            for o, q in grid:
+                aligned = mid + (b - mid - o) / (1 + q)
+                bad = model(
+                    [(a, za), (aligned, zb)],
+                    (i, j),
+                    n,
+                    True,
+                    c,
+                    30,
+                    lambda *args: None,
+                    split,
+                )
+                status = ",".join(bad) if bad else "PASS"
+                if not bad:
+                    print(f"c {c} exact p 30 PASS o {o:.2f} q {q * 1e6:.0f} ppm")
+                results[status] += 1
+            print(f"c {c} exact p 30 clocks {len(grid)}", dict(results))
 
 
 if __name__ == "__main__":
