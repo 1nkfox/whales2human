@@ -1,6 +1,6 @@
 # The latest unit photos trail photo frequency with equal day weights
 
-[Plan f8a00f85f](id-sightcalendar-plan.md) · [Code](id_sightcalendar.py) · [Candidate lists](id-sightcalendar-lists.csv) · [Calls by cell](id-sightcalendar-cells.csv) · [Counts and day rates](id-sightcalendar-summary.csv) · [Date omissions](id-sightcalendar-omissions.csv)
+[Plan 834d85827](id-sightcalendar-plan.md) · [Code](id_sightcalendar.py) · [Candidate lists](id-sightcalendar-lists.csv) · [Calls by cell](id-sightcalendar-cells.csv) · [Counts and day rates](id-sightcalendar-summary.csv) · [Date omissions](id-sightcalendar-omissions.csv)
 
 **The planned advantage fails.** On 2,676 named S01 queries over
 56 dates, the latest prior unit photo list trails ranking by earlier
@@ -46,4 +46,4 @@ informed by photos. Earlier labels are assumed available promptly.
 These reused Gero and Konrad catalogue data cannot certify a
 prospective identification method.
 
-Run `../inputs/env/bin/python -IB experiments/id_sightcalendar.py ../inputs`.
+Run `python3 -IB experiments/id_sightcalendar.py ../inputs`.

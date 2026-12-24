@@ -1,6 +1,6 @@
 # Does recent photo composition beat equally short historical lists?
 
-Local exploratory study for @alitsvin after sightprior (bb6f1f7f4).
+Local exploratory study for @alitsvin after sightprior (4c432dcbf).
 #2131 filtered a frequency winner, #2133 predicted name availability,
 #1423 matched call bundles and sourcechoice used session-level IPI
 rosters. None of these local comparisons equated earlier roster size
@@ -34,4 +34,4 @@ original full-roster half nearest-rival radius, unique winner and
 two survivors. Split nearest ties within 1e-12 squared cost for
 forced answers. No calibration or physical identification claim.
 All dates assume prompt availability of earlier retrospective labels.
-Run `../inputs/env/bin/python -IB experiments/id_sightcalendar.py ../inputs`.
+Run `python3 -IB experiments/id_sightcalendar.py ../inputs`.

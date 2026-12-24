@@ -58,6 +58,8 @@ supplied unit, type and availability of a name.
 
 [Day-end veto](id-sightveto.md) cancels an already selected name if absent from the photographs. It retains 164 hits and 219 errors, including 171 errors on queries without a template. A size-matched random veto retains 130.62 hits and 219.10 errors in expectation.
 
+[Equal-size historical rosters](id-sightcalendar.md) separate photo frequency from recency. Selecting by prior photo frequency scores 41.01% by date versus 39.37% with the latest prior list. Pooled hits instead favor the latest list, 856 to 843.
+
 ## Replay
 
 From the repository root use Python 3.11 with openpyxl. Provide Sharma et al. and DSWP's [S01](../SOURCES.md#s01-dominica-dialogues) at `../inputs/S01/DominicaCodas.csv` and the [S1663B](../SOURCES.md#s1663b-dominica-photographs) workbook from Konrad et al. at `../inputs/independentset/photo.xlsx`. The script checks both hashes. It regenerates the two CSV tables. Check with `git diff --exit-code -- 'experiments/id-sightfilter-*.csv'` after running.
