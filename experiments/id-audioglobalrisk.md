@@ -33,8 +33,8 @@ These are frozen decision comparisons. Omissions leave historical calibration in
 
 ## Replay
 
-[Code](id_audioglobalrisk.py) · [Counts, clip and label breakdown and omissions](id-audioglobalrisk-counts.csv) · [Weighted rates and quota expectations](id-audioglobalrisk-rates.csv) · [Common-slot changes](id-audioglobalrisk-switches.csv). Inputs are digest checked against audioglobalcut c8c146e8b and audioindependence 6f8401570. No new threshold was calculated.
+[Code](id_audioglobalrisk.py) · [Counts, clip and label breakdown and omissions](id-audioglobalrisk-counts.csv) · [Weighted rates and quota expectations](id-audioglobalrisk-rates.csv) · [Common-slot changes](id-audioglobalrisk-switches.csv). Inputs are digest checked against audioglobalcut 8f42b7cce and audioindependence 6f8401570. No new threshold was calculated.
 
 ```sh
-../inputs/adapt-env/bin/python -IB experiments/id_audioglobalrisk.py ../research-id-audioglobalcut/experiments/id-audioglobalcut-slots.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+python3 -IB experiments/id_audioglobalrisk.py experiments/id-audioglobalcut-slots.csv ../inputs/id-audioindependence-components.csv
 ```
