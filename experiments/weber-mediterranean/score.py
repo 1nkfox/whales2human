@@ -342,6 +342,11 @@ def main() -> int:
         "HEL_CLEAN": eval_subset([g for g in g_clean if g["loc"] == "HEL"]),
         "EVEN_CLEAN": eval_subset([g for g in g_clean if g["is_even"]]),
         "UNEVEN_CLEAN": eval_subset([g for g in g_clean if not g["is_even"]]),
+        # Added after scoring (#2124 review); not in the frozen plan and not used by the verdict.
+        "NC_4_CLEAN": eval_subset([g for g in g_clean if g["nc"] == 4]),
+        "NC_4_CLEAN_NO_2006_08_09": eval_subset(
+            [g for g in g_clean if g["nc"] == 4 and g["date"] != "2006-08-09"]
+        ),
     }
     verdict = decide_verdict(subsets)
     out = {

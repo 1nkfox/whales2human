@@ -4,7 +4,8 @@
 Zero imports from score.py. Independently verifies SHA-256 digest, row/group
 counts, leave-one-call-out residuals, LODO Gaussian NLLs, delta_nll, 95%
 date-bootstrap CIs, median LODO beta_fit, median RMS/MAD scatter, and uneven
-pos_beta across all pre-registered subsets against results.json.
+pos_beta across all pre-registered subsets, plus the 4-click subsets added after
+scoring, against results.json.
 """
 
 from __future__ import annotations
@@ -258,6 +259,14 @@ def main() -> int:
     verify_subset("HEL_CLEAN", [g for g in gc if g["loc"] == "HEL"], ref["subsets"]["HEL_CLEAN"])
     verify_subset("EVEN_CLEAN", [g for g in gc if g["even"]], ref["subsets"]["EVEN_CLEAN"])
     verify_subset("UNEVEN_CLEAN", [g for g in gc if not g["even"]], ref["subsets"]["UNEVEN_CLEAN"])
+    # Added after scoring (#2124 review); a 4-click coda has exactly 3 gaps.
+    g4 = [g for g in gc if len(g["means"]) == 3]
+    verify_subset("NC_4_CLEAN", g4, ref["subsets"]["NC_4_CLEAN"])
+    verify_subset(
+        "NC_4_CLEAN_NO_2006_08_09",
+        [g for g in g4 if g["date"] != "2006-08-09"],
+        ref["subsets"]["NC_4_CLEAN_NO_2006_08_09"],
+    )
     print("CHECK PASS: independent verifier matched all S782M Mediterranean Weber subsets, LODO NLLs, CIs, betas, and pos_beta.")
     return 0
 
