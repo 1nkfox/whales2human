@@ -39,7 +39,7 @@ Among strangers whose calls start together there is no such link (−0.2 points,
 | Goodbye hidden in four broad kinds, by first word and length | **71** | 99 | 4 | partly |
 | The same, by length alone | 49 | 96 | 6 | partly |
 
-**What is matched.** The samples of 460 match the whale table in decisions but hold a median of 10 to 11 silences against 28. Those of 1,380 match it in silences. They use 60 of the 138 speakers, so two of them share many voices. They show a spread and are not 100 trials.
+**What is matched.** The samples of 460 match the whale table in decisions but hold a median of 10 to 11 silences against 28. Those of 1,380 match it in silences. Each of those takes speakers from 60 of the 67 circles, so any two share many voices. The samples show a spread and are not 100 trials.
 **The two limits were not even:** "sees" was judged at 460 decisions and "blind" at 1,380, which made "blind" hard to reach. At 460 for both, the first two rows stay between the limits and the third, by length alone, would be blind.
 
 We had expected 95 or more for the first row and 20 to 50 for the second. Both guesses were wrong.
