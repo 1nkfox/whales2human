@@ -32,6 +32,7 @@ Do they keep their speed from calls of one number of clicks to calls of another,
 
 - There are 5,040 ways to deal seven names. The 144 with the highest links are exactly those that keep 5, 15 and 16 together. 144 of 5,040 is 1 in 35 or .0286, the lowest p that a split of seven into three and four can reach.
 - With each of the two sets held against its own mean the link is −.13. The planted worlds found an accent inside the sets in 96% of cases, but there it was copied without noise.
+- Without any one of the seven families the link stays at +.48 to +.56, and p rises to .050 to .067.
 - Four families were met in two years or more, all of them slow. From their first year to later years the link is +.09, p .33.
 
 **The nine groups of T-1709 rest on the same contrast and on EC1.** Dealing the names inside the two sets never lowers the link of +.75. Taken as three clans the link is +.82, but with six orders p cannot go below .17, and it is .33.
@@ -56,6 +57,8 @@ The fast families make calls with shorter gaps on all seven of their dates than 
 | 5 and 6 | −.04 | −.08 | +1.00 | +.76 | 2 |
 
 3 and EE are slow in every row. The rule asks for two between, so the verdict is the same in all four.
+
+**Two things weaken it.** *Added on 24 December, from output that was saved but not told here.* Taken alone, four, six, seven and eight clicks each put only one family between, and only five clicks put two. So the verdict needs several lengths together. And a single day can land between by itself: of the 21 days of the seven known families two do, one of K (+.14) and one of 4 (+.44). The six new families have one day each. **So "not supported" is what the rule gives, and two tempos are not ruled out.**
 
 We had also predicted from the figure that 21 is fast. It is not. Speeds of families in EC2 are spread out, and the clear gap between our first seven was luck of a few families.
 
