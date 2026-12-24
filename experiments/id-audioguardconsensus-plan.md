@@ -1,6 +1,6 @@
 # Does agreement reject more false issues than equal-volume selection?
 
-Exploratory @alitsvin check after audioguardreject 1f580e614.
+Exploratory @alitsvin check after audioguardreject 0d75c01c7.
 On 1,021 common slots height gives 36 outsider issues and the guard
 44. Audiopeakcut used equal quotas for peak versus cosine.
 Calfconsensus tested timing classifiers. Here require explicit

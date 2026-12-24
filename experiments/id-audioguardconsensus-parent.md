@@ -1,13 +1,13 @@
 # Does an interval guard reduce false offers at fixed historical lag cuts?
 
-Exploratory @alitsvin check after audioblindcut 16ea8daa1 reported
+Exploratory @alitsvin check after audioblindcut 57dbfd5a9 reported
 77 false outsider issues searching queries by height and 78 searching
-both sides. Audiorhythmguard c4ed1130c and audiorhythmtransfer
-27d2bc37d tested mark recovery. Audiopeakfragile perturbed annotated
+both sides. Audiorhythmguard 120984b4a and audiorhythmtransfer
+5a6339e82 tested mark recovery. Audiopeakfragile perturbed annotated
 windows. Here preserve every peak cutoff and compare the two searches
 for each query and exact earlier pair without a quota change.
 
-Use all primary calibrated audiopeakcut 6153cc080 slots and both
+Use all primary calibrated audiopeakcut e169736df slots and both
 panels. Count missing calibration separately. Implement the [frozen
 selection](id-audioguardreject-original.md) for all participating
 clips using height and the full four-gap plus duration guard. For

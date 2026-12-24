@@ -59,7 +59,7 @@ Clip rows report each contribution to a daily policy. The quota
 column there counts agreements for that clip only. Daily controls
 may allocate different numbers to that clip.
 
-The replay checks audioguardreject 1f580e614 offers against recomputed
+The replay checks audioguardreject 0d75c01c7 offers against recomputed
 lag decisions and verifies agreement packing by independent enumeration.
 It uses the same [S07](../SOURCES.md#s07-wham-clips) and
 [S01](../SOURCES.md#s01-dominica-dialogues) materials from the Dominica
@@ -67,5 +67,5 @@ Sperm Whale Project via Paradise et al. and Sharma et al. Catalogue
 agreement cannot certify the emitting individual.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardconsensus.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardconsensus.py ../inputs
 ```
