@@ -22,6 +22,25 @@ With 2,000 valid windows each, smooth drift with timestamp jitter, one omitted t
 
 On 1,117 phase-matched windows from 18 days where the paired period changed by at least 15%, the shorter parity followed the changing pair period more closely than a constant delay. Equal-day absolute log error was 0.05919 for proportional timing and 0.25166 for fixed delay. Every eligible day favored the proportional model. The year-bootstrap interval for proportional minus fixed-delay error was −0.21994 to −0.17070. The periods include the short gaps, and this subset was selected for matching phase and changing period. This comparison describes how detected gaps move together. Changing echo delays could produce it too. Resolving emission phase needs stereo waveform audits that independently label clicks and echoes.
 
+## Post hoc calibration precision
+
+The [owner review](https://github.com/DenisSergeevitch/whales2human/pull/2513#pullrequestreview-6490284314) noted that the original ±0.10 artifact tolerance was wider than the +0.05 registered effect threshold and that the omitted-timestamp mean (+0.02450) was close to the archived estimate (+0.03068). To improve Monte Carlo precision we repeated the four registered plants with 100,000 sequences per case and seed 20261224. We kept the same pace trend, jitter, mark edits, gate and phase score. Every sequence passed the gap gate.
+
+| Artifact plant | Original mean (2,000) | Expanded mean (100,000) | Approximate 95% Monte Carlo interval |
+| --- | ---: | ---: | ---: |
+| Smooth drift and timestamp jitter | −0.00850 | −0.00357 | −0.00809 to +0.00095 |
+| One omitted timestamp after jitter | +0.02450 | +0.00174 | −0.00349 to +0.00697 |
+| One extra timestamp after jitter | −0.01800 | +0.00246 | −0.00282 to +0.00774 |
+
+The planted alternation scored +1.00000 in all 100,000 accepted sequences. For these specific artifact plants the larger runs put the mean close to zero, well below the archived estimate. The intervals quantify simulation precision under the chosen models. They leave systematic timestamp errors, correlated omissions and persistent echo handling as alternatives in the archive. The primary score and unresolved verdict are unchanged.
+
+```sh
+python -I -X utf8 experiments/buzz-phase-continuity/calibration-precision.py
+python -I -X utf8 experiments/buzz-phase-continuity/calibration-precision.py --registered-size
+```
+
+The second command reproduces the four original trial means using a separately implemented parity calculation. Neither command reads an archive.
+
 ## Reproduce
 
 The analysis uses [S243C Data Sheets 2 and 3](../../SOURCES.md#s243c-individual-buzz-clicks) from [Isojunno and Miller (2018)](https://doi.org/10.3389/fevo.2018.00200). Credit the authors for acoustic audits, detections and levels, and Mark Johnson, Peter Madsen, the 3S crews and research teams for fieldwork and access. The article is CC BY. The supplement terms are unspecified and the original archives are linked in the source ledger. All deployments are exploratory on previously studied material. [#243](https://github.com/DenisSergeevitch/whales2human/pull/243) used the paired dates for gap and level ordering. [#2457](https://github.com/DenisSergeevitch/whales2human/pull/2457) used the same archives for omission-compatible intervals at buzz endings. No new encounter was reserved.
