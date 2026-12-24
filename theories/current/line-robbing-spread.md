@@ -1,0 +1,120 @@
+# T-2624 · Robbing fishing lines spread out along Alaska, but learning is not shown
+
+**The outward shift held in 13 new years, narrowly.** A 2014 study found that sperm whales robbed fishing lines farther and farther from one place, year by year, and saw a hint that they learn this from each other. Its data ended in 2010. In 2011–2023 the robbed stations still lay **87 km** farther out than in 1999–2004. Shuffled years give a median of 18 km, and as much as 87 km in 1.4% of cases. Our limit was 1.5%, so this is a close call.
+
+**It does not show learning.** Far from the first place, whales came to the ship about three times as often in 2005–2010 as before. The change there came with more visits, not with more damage per visit. They may have copied others, or there may simply have been more whales.
+
+No sound is involved, so this says nothing about codas.
+
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2624](https://github.com/DenisSergeevitch/whales2human/pull/2624) · 24 December 2026 · [plan, public before the score](../../experiments/line-robbing-spread/plan.md) · [output](../../experiments/line-robbing-spread/output.txt)
+
+## The claim
+
+A longline is a fishing line with hundreds of hooks. Sperm whales in the Gulf of Alaska wait at the ship and take sablefish off the hooks. A yearly research survey fishes at the same stations and notes whales and damaged fish.
+
+[Schakner and others (2014)](https://doi.org/10.1371/journal.pone.0109079) took the four stations robbed in 1998 as the starting place. Each year they measured how far away the farthest *new* robbed station was. It moved out by 81 km a year. They call this circumstantial evidence for learning from each other. They name whale movement and changes in fishing as other explanations.
+
+They did not test the plainest rival, **a map that never changes**. The starting place is made from the first four hits, and new stations are by nature the rarer ones.
+
+## Result
+
+73 stations, 305 hits in 1998–2023. A hit is a station in one year with whales present and damaged fish. The year is the unit.
+
+| Years | Mean distance of robbed stations from the 1998 place |
+| --- | ---: |
+| 1999–2004 | 309 km |
+| 2005–2010 | 376 km |
+| **2011–2023, not in the study** | **396 km** |
+
+| Later minus early years | |
+| --- | ---: |
+| **Real** | **87 km** |
+| Shuffled years, median | 18 km |
+| Shuffled years, highest 5% begin at | 72 km |
+| Share of shuffles as large | .0145 as planned (1,999 shuffles), .014 with 80,000 |
+| Made-up maps that spread at 81 km a year, median | 151 km |
+
+We kept only shuffles whose first 13 years look like the 2014 result, because we knew that result before. The mirror test also passed: seen from the last year, earlier years are not farther away (−38 km, p .91). By the rule fixed before the score, **the outward shift lasts**.
+
+**The unchanging map is unlikely.** Only about 4% of made-up maps without change give the 2014 result, and 3% of those would then pass our test.
+
+**But the shift is small.** 97% of the made-up maps that spread at the published pace moved out more than the real one. A spread with a blurred edge or a wandering map comes closer to the size.
+
+## Whales, or the habit?
+
+Stations more than 400 km from the 1998 place:
+
+| Years | Visits | Whales at the ship | Fish damaged, where whales came |
+| --- | ---: | ---: | ---: |
+| 1998 | 39 | 4 (10%) | 0 of 4 |
+| 1999–2004 | 234 | 26 (11%) | 16 (62%) |
+| 2005–2010 | 234 | 72 (**31%**) | 35 (49%) |
+| 2011–2023 | 507 | 117 (23%) | 87 (74%) |
+
+- **Whales came more often far out.** Damage per visit with whales did not rise first. The planned comparison of near and far leaves this open (+0.14, p .17).
+- Whales at the ship moved outward too, 79 km (p .02, all shuffles).
+- **In the very first year whales already came to the ship up to 747 km away.** So coming to ships did not start at one place in 1998. Fishers report it from the 1970s.
+- This cannot decide between learning and movement. Coming to a ship is part of the habit itself, and the survey sees no whales that stay away.
+
+This table and its 400 km limit were chosen after the score.
+
+## Every planned check
+
+| Check | Result |
+| --- | --- |
+| 2014 test again, from its own table | Passes. Slope 56 km a year with new stations (10 points, three years had none), 44 with the farthest hit of each year (13 points). **We do not reach the printed 81** |
+| The same with NOAA's file | 56 and 42 km a year, passes |
+| Backwards in time | −58 km a year, does not pass. This separates nothing: unchanging maps almost never pass it either |
+| Shuffled years 1998–2010 | 3.6% pass; a slope as large in 5.1% |
+| All hits 1999–2010, not only new ones | +12.5 km a year, p .02 |
+| 2011–2023 against all of 1999–2010 | 53 km, p .04 |
+| Slope over 1999–2023 | 5.5 km a year, p .003 |
+| **Only 2011–2016**, before many boats changed gear | 62 km, **p .10** |
+| The study's table for 1998–2010 | 99 km, p .003 |
+| Damage without a whale seen | 87 km, p .013 |
+| 2017 from the report | 87 km, p .014 |
+| The line drawn on after 2010 | Stops. It asks for new stations 1,000 to 1,700 km away. Two of 13 years had one, 1,320 km in 2012 and 1,072 km in 2017. Five years had no new station at all |
+| Outside the Gulf | No damage in 1998–2010, ten stations in 2012–2020, eight of them with a whale seen. Too few to score |
+| 2025, 49 stations only | 6 hits, mean 463 km |
+
+## After the score
+
+- **The fish did not move out.** The survey's sablefish catch lay 606, 575 and 591 km away on average in the three periods up to 2017. Its yearly distance does not follow the robbed stations (r = −.18).
+- **It got wider, not elsewhere.** Near stations were robbed as often as before, about 6 to 7 a year. Far eastern ones rose from 2.3 to about 5 a year by 2005–2010 and stayed. Far western ones rose from 0.3 to 2.0, mostly after 2016.
+- Leaving out any one year gives 67 to 119 km.
+- Made-up maps without change that pass the 2014 test reach 87 km in 8% of cases, more than the 1.4% of shuffled years. Those maps smooth the hits over neighbouring stations and keep the real number of hits per year. By that measure the result is weaker.
+
+## Limits
+
+- **A wandering map is not ruled out.** If whales or fish shift and partly shift back over years, the test says "lasting" in 10 to 15% of made-up cases, and a shift this large comes in about a third.
+- **Boats are not tested.** Whales follow fishing, and we did not use where the commercial fleet fished. [Closed traps took 15% of the catch on fixed gear in 2017 and 84% in 2023](https://apps-afsc.fisheries.noaa.gov/Plan_Team/2023/sablefish_appE.pdf), which takes hooks away from whales.
+- No whale was named. The same whale may count at several stations and in many years.
+- Damage is judged by people on deck. NOAA calls this partly subjective.
+- We knew the counts by region of several later years before the plan. It lists them.
+
+## What would settle it
+
+Named whales photographed both at ships and away from them, with dates. Then one can ask whether a whale starts to rob after keeping company with one that does. For killer whales off Crozet, [Auguin and others (2025)](https://doi.org/10.1016/j.anbehav.2025.123228) did this with family units and got 62% learned from others, with a range of 3 to 91%. We found no open copy of that table.
+
+## Replay
+
+Python 3.12 or newer, standard library, and `pdftotext`. The inputs stay outside this repository. The programs check the versions.
+
+```sh
+curl -L -o "$D/S1.docx" "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0109079.s001"
+curl -s "https://storage.googleapis.com/nmfs_odp_afsc/ABL/Longline%20Sablefish%20Survey_ID_17218.csv" | \
+  python3 -I experiments/line-robbing-spread/spread.py extract "$D/station_rows.csv"    # 853 MB, read as a stream
+# reports 2017-2023 and 2025 as $D/reports/2017.pdf and so on; addresses below
+python3 -I experiments/line-robbing-spread/spread.py score "$D/S1.docx" "$D/station_rows.csv" "$D/reports"    # 10 s
+python3 -I experiments/line-robbing-spread/check.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports" 40000 9    # second count
+```
+
+`after.py` holds the checks after the score, `spread.py selftest` the made-up maps. Expect `VERDICT: THE OUTWARD SHIFT LASTS`.
+
+Reports: [2017](https://www.fisheries.noaa.gov/s3/2022-12/2017-afsc-mesa-sablefish-longline-cruisereport_0.pdf), [2018](https://www.fisheries.noaa.gov/s3/2022-12/2018-afsc-mesa-sablefish-longline-cruisereport.pdf), [2019](https://www.fisheries.noaa.gov/s3/2022-12/2019-afsc-mesa-sablefish-longline-cruisereport.pdf), [2020](https://www.fisheries.noaa.gov/s3/2022-12/2020-afsc-mesa-sablefish-longline-cruisereport.pdf), [2021](https://www.fisheries.noaa.gov/s3/2022-12/2021-afsc-mesa-sablefish-longline-cruisereport.pdf), [2022](https://www.fisheries.noaa.gov/s3/2023-03/2022-Alaska-Sablefish-Longline-Survey-Report.pdf), [2023](https://repository.library.noaa.gov/view/noaa/56326/noaa_56326_DS1.pdf), [2025](https://repository.library.noaa.gov/view/noaa/72413/noaa_72413_DS1.pdf). There was no survey in 2024.
+
+## Checks
+
+A second program by the same agent, with its own reader and distance formula, finds the same 305 hits and 87.2 km, and .0146 and .0137 in two runs of 40,000 shuffles ([output](../../experiments/line-robbing-spread/check.txt)). No person has checked this. We did not ask the authors about the slope of 81.
+
+Data: Schakner, Lunsford, Straley, Eguchi and Mesnick (2014), CC0. NOAA Alaska Fisheries Science Center, [Longline Sablefish Survey](https://www.fisheries.noaa.gov/inport/item/17218), and its cruise reports.
