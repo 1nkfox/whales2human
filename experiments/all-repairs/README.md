@@ -6,7 +6,7 @@
 
 This checks our records. It says nothing new about whales.
 
-**Extended on 24 December.** The review of [#2643](https://github.com/DenisSergeevitch/whales2human/pull/2643) showed that the runner had left out published programs without a word. I ran the 851 commands that were missing. 53 of them change. Ten more studies came under the rule for reading by hand. None changes its verdict, two of the ten stay open.
+**Extended on 24 December.** The review of [#2643](https://github.com/DenisSergeevitch/whales2human/pull/2643) showed that the runner had left out published programs without a word. The table has 815 new commands (first given as 851), and five older rows are replaced. 53 of the new ones change. Ten more studies came under the rule for reading by hand. None changes its verdict, two of the ten stay open.
 
 ## Why
 
@@ -44,7 +44,7 @@ The third guess was the reason for the test. It failed, and that is the useful p
 
 ## Verdict stays, but a sentence on the page no longer holds
 
-The first two are in [#2417](https://github.com/DenisSergeevitch/whales2human/pull/2417) too. The next five we found in none of the four audits. The last came with the added commands. The compass audit tested T-1938 and T-610, but not these sentences.
+The first two are in [#2417](https://github.com/DenisSergeevitch/whales2human/pull/2417) too. The next five we found in none of the four audits. (Corrected on 24 December after review: an eighth row, on [Pace before tilt](../../theories/current/pace-before-tilt.md), is gone. I had compared its 9 s scenario with the sentence about the nominal 11.23 s. At 11.23 s all repairs give .191241 and .192575, and the page prints just these for likely wear.) The compass audit tested T-1938 and T-610, but not these sentences.
 
 | Study | On the page | All repairs |
 | --- | --- | --- |
@@ -55,7 +55,6 @@ The first two are in [#2417](https://github.com/DenisSergeevitch/whales2human/pu
 | [Cold head](../../theories/current/cold-head.md) T-1671 | After a deep dive +0.14%, five dates | −0.10%, four dates. 25 of the 50 own codas of sw14_106a come after its tag had come off |
 | [Rare turn](../../theories/failed/rare-turn.md) T-369 | No reading of the plan passes all four criteria | 4 of 16 readings pass, all four at exactly the 95.0% needed (3 of 16 with the compass alone) ⚠️. The planned one still fails |
 | [Incoming rotation](../../theories/failed/incoming-rotation.md) T-688 | Repeating the last value beats both models | Both models beat it. The caller's label still adds nothing |
-| [Pace before tilt](../../theories/current/pace-before-tilt.md), audit of T-509 | Mending the clocks alone leaves a small advantage for pace (loss .1862 against .1873) | None (.1931 against .1914). Seven of 134 decisions fall out |
 
 The audits hold more such sentences. [studies.csv](studies.csv) has all, with rule, both numbers and the reason for each study.
 
