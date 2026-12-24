@@ -1,4 +1,4 @@
-Promised numbers that a program prints and no document of the project states. Rerun on 24 December 2026, lines copied from the output.
+Promised numbers that a program prints and no document of the project states. Rerun on 24 December 2026, lines copied from the output, except the two lists of cases at the end, which keep only row numbers, classes and distances.
 
 == T-477, python3 -I experiments/ship_noise.py, "mean start-to-start interval by condition"
 coverage quiet: non-focal share 0.560, labels per bout 2.86, codas per bout 25.0, mean duration 0.991 s, mean own start-to-start interval 5.93 s
