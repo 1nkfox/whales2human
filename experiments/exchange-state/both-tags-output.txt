@@ -33,3 +33,12 @@ day 4: +19% (38 codas at the surface, 52 hanging)
 day 5: +54% (30 codas at the surface, 55 hanging)
 mean over 5 days +24%, longer on 5, p = 0.031
 VERDICT: HOLDS
+THE SAME, sw16_133b 50 s longer, until shortly before it floats evenly
+rising against sinking
+day 1: +28% (143 codas sinking, 180 rising)
+day 2: +47% (5 codas sinking, 9 rising)
+day 3: +67% (13 codas sinking, 19 rising)
+day 4: +44% (5 codas sinking, 35 rising)
+day 5: +29% (18 codas sinking, 50 rising)
+mean over 5 days +42%, longer on 5, p = 0.031
+VERDICT: HOLDS

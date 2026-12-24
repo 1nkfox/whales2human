@@ -26,3 +26,10 @@ for text, use in (("AS PUBLISHED, without sw16_133b", [c for c in C if c[1] != "
     print(text)
     show(days(use, D))
     show(days(use, D, STILL), ("at the surface", "hanging"))
+# after review: deployments.csv ends sw16_133b at 16,260 s, but it floats evenly only from 55 s later.
+m = loadmat(next((folder / "S06").glob("sw16_133bprh*.mat")), variable_names=["p", "fs"])
+p, fs, (a, b) = m["p"].ravel(), float(m["fs"].ravel()[0]), on["sw133b"]
+s = np.arange(a, b + 50)
+D["sw133b"] = s, p[(s * fs).astype(int)]
+print("THE SAME, sw16_133b 50 s longer, until shortly before it floats evenly")
+show(days(C, D))
