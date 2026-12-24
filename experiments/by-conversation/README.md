@@ -37,6 +37,25 @@ The cut also takes away older calls of the wearer, caller 1, whose number does n
 
 The prediction held: no verdict changes, and P1 lies between +.110 and +.130.
 
+## What did change below the verdicts
+
+*Added later on 24 December. These numbers were in the saved outputs, and the first version of this page did not tell them. The last column was [planned](plan.md#added-later-on-24-december-before-the-direct-count-is-run-with-only-the-numbers-renewed) and then run ([output](check-callers.txt)).*
+
+| T-1530 | By file | By conversation | Only the numbers |
+| --- | ---: | ---: | ---: |
+| P4, gain on held-out dates | +.009, p .017 | +.002, p .93 | +.002, p .93 |
+| P3, the same | +.005, p .09 | −.001, p .73 | +.000, p .93 |
+| More repeats after another voice, points | +3.9 (+0.3 to +6.1) | +1.5 (−0.2 to +5.4) | +1.7 (−0.1 to +5.2) |
+| Moved calls that reach it | 4.8% | 24.7% | 28.7% |
+| **The trap:** more repeats after a call of the caller's own last kind than after another | +14.6 | +14.0 | +14.0 |
+| Moved calls give, on average | +10.1 | +8.8 | +8.4 |
+| **Moved calls that reach it** | 11% | **4.5%** | **3.3%** |
+
+- **P4 loses its one good number.** The old page says that its held-out gain looks real across dates while moved calls do as well. With numbers that hold inside one conversation there is no such gain.
+- **The trap gets closer to an effect.** Now 18 and 13 of 400 moved draws reach the difference, before it was 44. This is one-sided, one of several checks made after the result, and moved calls alone still give 60% of the difference. So we claim no answer to being matched. But the old sentence, that timing adds nothing clear, rests on numbers that mixed whales. A planned test on other dates could ask this.
+- The prediction for the last column held: 3% to 15% of the draws, and at least half of the difference on average.
+- For P3 in the last column the separate count gives −.0014 and not +.0004. On `sw097` the two best settings differ by .0001 bits over the other twelve dates, and the two programs take different ones. Neither shows wear.
+
 ## Why so little changes
 
 Dates count equally in T-1530, and only two of its 13 dates have files with more than one conversation. T-1752 counted pairs, and one of these dates supplied three quarters of them. That is why it was hit and these two are not. (By [#2618](https://github.com/DenisSergeevitch/whales2human/pull/2618) T-1752 reaches its borderline p only if the calls of the wearer are cut too.)
@@ -70,6 +89,7 @@ D="$HOME/whales2human-inputs"
 python3 -I experiments/by-conversation/run.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 python3 -I experiments/by-conversation/run.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --check
 python3 -I experiments/by-conversation/run.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --callers
+python3 -I experiments/by-conversation/run.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --check --callers
 ```
 
-Two minutes, one minute and one minute, with NumPy. [Output](output.txt) · [separate count](check.txt) · [only the numbers](callers.txt). Both files are checked by SHA-256.
+Two minutes, then about one minute each, with NumPy. [Output](output.txt) · [separate count](check.txt) · [only the numbers](callers.txt) and [their separate count](check-callers.txt). Both files are checked by SHA-256.
