@@ -128,19 +128,34 @@ def score(rows):
           sum(y), "ends")
     for sign in (-1, 0, 1):
         print("sign", sign, "ends", y[new == sign].sum(), "of", sum(new == sign))
+    # Post-score diagnostic. Use each B track's own mix of current signs.
+    groups = defaultdict(list)
+    for i, key in enumerate(map(tuple, b)):
+        groups[key].append(i)
+    mix = np.empty((len(y), 3))
+    for g in groups.values():
+        mix[g] = np.bincount(new[g].astype(int)+1, minlength=3)/len(g)
+    print("B tracks with both signs", sum(np.ptp(new[g]) == 2 for g in groups.values()))
     losses = []
+    extra = []
     for d in days:
         train, test = abs(day-d) > 1, day == d
         if not train.any():
             print("no training")
             return
-        ix = np.flatnonzero(~train)
-        k = test[ix]
+        k = test[~train]
         base, joint = [ridge(x, y, train)[k].clip(.01, .99) for x in (own, np.c_[own, other])]
         pred = np.array([base, joint, joint+.03*new[test], joint+.03*old[test]]).clip(.01, .99)
         losses.append(((pred-y[test])**2).mean(axis=1))
+        alt = np.array([np.full(len(base), y[train].mean()), base+.03*new[test],
+                        base+.03*old[test]]).clip(.01, .99)
+        rotated = np.clip(base[:, None]+[-.03, 0, .03], .01, .99)
+        err = (mix[test]*(rotated-y[test, None])**2).sum()/sum(test)
+        extra.append([*((alt-y[test])**2).mean(axis=1), err])
     losses = np.array(losses)
     print("mean B, joint, current, older", losses.mean(axis=0))
+    print("post-score rate, B+current, B+older, B+rotations", np.mean(extra, axis=0))
+    print("days better than B", (np.array(extra) < losses[:, :1]).sum(axis=0))
     for year in sorted(set(season)):
         which = np.isin(days, day[season == year])
         print(year, which.sum(), "days", sum(season == year), "decisions", losses[which].mean(axis=0))
