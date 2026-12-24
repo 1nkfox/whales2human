@@ -105,6 +105,26 @@ It leaves 24 encounters of 45, seven with a fast start and 18 with a slower one 
 6. Three recordings at Palmyra were skipped at first, because their table of seek points runs past the end of the sound. The reader now ignores such points. The three hold no call. One recording at Kauai (`Kauai_A_05_170808_142000`) is sound at 200 kHz and is left out.
 7. A correction: the calls amid song lie between 26 December and 17 March. The dates in the note of 06:04 were taken from the names of the files, which give the day on which a recording begins.
 
+*Note of 11:04 UTC, 24 December, after the count:* **the count is made, and it has a hole.** The caller went down after 1 of 18 fast starts and 5 of 42 slower ones ([score.txt](score.txt)). By the rules above that is "does not carry over", for all calls and for the clear ones alone. Then we tried to break it.
+
+*The hole.* We took a late echo for a deep whale. But a click can also go down first, off the seabed, up to the surface and back to the microphone. This second bounce of a whale near the surface comes 200 ms to more than a second late, and it hardly moves when the whale dives. At one Saipan recorder the first echo comes 26 ms and the second bounce 750 ms after the click, both in the same minute. So a caller that dives from close to the surface could pass for one that keeps its level. Half of the fast callers have an echo later than 300 ms. With lines from 36 to 300 ms alone the count is 1 of 7 against 4 of 23, and by our own rule that is undecided.
+
+*The second test.* It reads what the first could not: the calls in bouts that the first reader did not list, 28,512 with 20 loud clicks or more in the next minute. Nobody has heard, drawn or read them. Program [surface.py](surface.py), counts [surface_score.py](surface_score.py).
+
+1. The five checks of beat.py, unchanged.
+2. The reader takes the level after every loud click of the next minute in bins of 1 ms, from 8 to 200 ms, and subtracts what stands still (the median of the minute): the echo off the seabed and the tail of the click. What is left moves. It adds this up along lines of 0.3 to 2.5 ms/s, up and down, that begin at an echo of the call's own clicks. A caller **goes down** if the best sinking line scores 5.5 or more and at least as much as the best rising one, and **comes up** in the opposite case. Otherwise no movement is seen, which can mean a level caller or an echo too faint to see. With the clicks in shuffled order a line of 5.5 comes up in 3 calls of 1,000.
+3. How many dives it finds, we measured on the calls of the first test, with one more echo added to their sound: about 95% if the echo is 10 dB below the click, 77% at 14 dB, half at 16 dB, a sixth at 20 dB ([surface_planted.txt](surface_planted.txt) has the final numbers). Most real echoes are 12 to 24 dB down. So it misses many dives, and only the **ratio** counts: the share of fast callers seen going down over the share of slower ones. A dive that is missed is missed after both. After fast calls the reader is a little worse, up to 1.3 times at 16 dB.
+4. On the tags off Dominica fast calls are made on the way down 5.8 times as often as slower ones (98% against 17%, T-1947), and by the table of [#2597](https://github.com/DenisSergeevitch/whales2human/pull/2597), which is open, about 7 times.
+5. One vote per encounter and kind, as in the first test, in the encounters that the first test did not touch. The vote is the first call that the agent judges clear in a blind look, as before: a picture of the call and of the minute around, without direction, place or kind. At most three calls per kind and encounter are looked at.
+
+| Verdict of the second test | Condition |
+| --- | --- |
+| **Carries over** | fast callers are seen going down more often than slower ones, p ≤ .05, and of the fast callers that move at least 2/3 go down |
+| **Does not carry over** | p > .05, and the upper 95% limit of the ratio (score interval of Koopman) times 1.3 is below 5.8 |
+| **Undecided** | anything else |
+
+The page says "does not carry over" only if both tests do. If the second says anything else, the result is undecided. What we knew when we wrote this: the count of the first test, and what the new reader gives on 213 calls of the first test (6 of 70 fast callers seen going down and 4 coming up, 9 and 8 of 143 slower ones). The encounters of those calls have no vote in the second test.
+
 ## What could fool it
 
 | Rival | Guard |
