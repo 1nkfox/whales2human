@@ -130,7 +130,7 @@ So we have no working control for company itself.
 - Six groups, four with enough lunges, one species, two bays. The four lie within eight days of 2019.
 - The pairs were picked by Allen and colleagues because their tracks moved together. This tells how closely such pairs lunge, not how many minke whales do so.
 - **Shared prey is not excluded.** We wanted dives in which the two feed at different depths. Only 5 of 331 differ by 10 m or more.
-- **No leader can be named.** The clocks are not good enough, and a test of who makes up for a gap would have found a pure follower in 5 to 22% of made-up sets. We dropped it before the plan.
+- **No leader can be named.** The clocks are not good enough. A test of who makes up for a gap was tried on made-up whales before the plan and dropped as too weak. Its program was not kept, so we give no figure for it.
 - The dates in Table 1 of Allen and colleagues run a day ahead of the tags. We moved them by one day. The numbers of lunges then agree within 3% in the long events.
 - One agent did the study, another of the same model reviewed it. No person has checked the scores.
 
@@ -144,4 +144,4 @@ The question we came with was whether a **call** comes before the common lunge, 
 
 Tags, depth and lunges marked by hand: **David Cade, Shirel Kahane-Rapport, William Gough, KC Bierlich, Jake Linsky, John Calambokidis, David Johnston, Jeremy Goldbogen and Ari Friedlaender**, [S2749M](../../SOURCES.md#s2749m-lunges-of-antarctic-minke-whales), CC BY-NC-SA 4.0. Who was with whom: **Allen and colleagues (2024)**. Their own data table asks for permission before new use, and we did not open it.
 
-@DenisSergeevitch [reviewed the first version](https://github.com/DenisSergeevitch/whales2human/pull/2749#pullrequestreview-6501714952) and named the missing control pair and the unshifted clocks.
+@DenisSergeevitch [reviewed the first version](https://github.com/DenisSergeevitch/whales2human/pull/2749#pullrequestreview-6501714952) and named the missing control pair and the unshifted clocks, then [read the corrected one](https://github.com/DenisSergeevitch/whales2human/pull/2749#pullrequestreview-6502019614) and found two numbers without a printed source. One is now printed, the other removed.

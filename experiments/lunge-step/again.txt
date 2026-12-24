@@ -25,11 +25,11 @@
     6 234 0.112 0.317 0.575 0.532 0.880
     all 5620 0.266 0.416 0.615 0.596 0.741
 2. common dives with 3 or more lunges of both whales, more than 10 minutes outside their listed company, pairs with 30 or more inner lunges
-   180304-45 180305-42b | dives 8 inner lunges 117 | over 1.2 h | minutes from listed company: 13 to 83 | median distance in mean depth of the lunges 1.2 m
-   190226-48 190226-53 | dives 29 inner lunges 181 | over 4.1 h | minutes from listed company: 56 to 301 | median distance in mean depth of the lunges 1.8 m
-   190226-51 190226-53 | dives 33 inner lunges 215 | over 4.1 h | minutes from listed company: 53 to 301 | median distance in mean depth of the lunges 1.7 m
-   190304-45 190304-57 | dives 10 inner lunges 84 | over 1.8 h | never listed together | median distance in mean depth of the lunges 2.7 m
-   190304-51 190304-57 | dives 17 inner lunges 125 | over 6.6 h | minutes from listed company: 18 to 99 | median distance in mean depth of the lunges 2.1 m
+   180304-45 180305-42b | dives 8 inner lunges 117 | over 1.2 h | minutes from listed company: 13 to 83 | median distance in mean depth of the lunges 1.2 m | starts of the two dives apart: median 17.3 s, at most 20.8 s
+   190226-48 190226-53 | dives 29 inner lunges 181 | over 4.1 h | minutes from listed company: 56 to 301 | median distance in mean depth of the lunges 1.8 m | starts of the two dives apart: median 13.1 s, at most 28.5 s
+   190226-51 190226-53 | dives 33 inner lunges 215 | over 4.1 h | minutes from listed company: 53 to 301 | median distance in mean depth of the lunges 1.7 m | starts of the two dives apart: median 10.8 s, at most 27.4 s
+   190304-45 190304-57 | dives 10 inner lunges 84 | over 1.8 h | never listed together | median distance in mean depth of the lunges 2.7 m | starts of the two dives apart: median 2.5 s, at most 17.7 s
+   190304-51 190304-57 | dives 17 inner lunges 125 | over 6.6 h | minutes from listed company: 18 to 99 | median distance in mean depth of the lunges 2.1 m | starts of the two dives apart: median 13.2 s, at most 29.9 s
 3. the planned count, a gap of exactly 2.0 s counts; 4999 worlds
   best shift up to 5 s
     group 3   dives  53 inner  189 real 0.884 | order 0.389 tied +0.8096 (+0.717 to +0.899) p 0.0002 | shape 0.287 tied +0.8368 (+0.751 to +0.916) p 0.0002

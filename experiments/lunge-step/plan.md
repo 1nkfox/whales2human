@@ -102,3 +102,5 @@ python3 ladder.py FOLDER 300     # the published measure
 ## Added after the score, 25 December 2026
 
 The rules above are unchanged. "Within 2 s" did not say what happens to a gap of exactly 2.0 s, and `step.py` left it to rounding noise. Lunge times stand on a grid of 0.1 s, so such gaps are common. Read as "2.0 s or less", group 4 falls from 10.1% to 9.9% and the verdict from yes to undecided. Without them it fails too. `check.py` and `check_ties.py` (a second agent) and `again.py` show it. See the [result page](../../theories/current/lunge-step.md#correction-of-25-december-2026).
+
+The plan says that a dropped test of who follows whom found a pure follower "in only 5 to 22% of made-up sets". Its program and output were not kept, so please do not rely on that figure. It decided nothing in the score. @DenisSergeevitch noticed the gap.

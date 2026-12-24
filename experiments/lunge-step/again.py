@@ -88,14 +88,14 @@ for i, p in enumerate(names):
                 continue
             (ta, za), (tb, zb) = R.inside(cache[p], u), R.inside(cache[q], v)
             if min(len(ta), len(tb)) >= 3:
-                r.append((u[0], len(ta) + len(tb) - 4, abs(za.mean() - zb.mean())))
+                r.append((u[0], len(ta) + len(tb) - 4, abs(za.mean() - zb.mean()), abs(v[0] - u[0])))
         if sum(k[1] for k in r) < 30:
             continue
         r = np.array(r)
         gap = np.array([min([max(lo - t, t - hi) for lo, hi in own] or [np.nan]) for t in r[:, 0]]) / 60
         print("  ", p[2:], q[2:], "| dives", len(r), "inner lunges", int(r[:, 1].sum()), "| over %.1f h |" % (np.ptp(r[:, 0]) / 3600),
               "minutes from listed company: %.0f to %.0f" % (gap.min(), gap.max()) if own else "never listed together",
-              "| median distance in mean depth of the lunges %.1f m" % np.median(r[:, 2]))
+              "| median distance in mean depth of the lunges %.1f m | starts of the two dives apart: median %.1f s, at most %.1f s" % (np.median(r[:, 2]), np.median(r[:, 3]), r[:, 3].max()))
 
 print("3. the planned count, a gap of exactly 2.0 s counts;", m, "worlds")
 part = [("group " + g, p) for g, p in sorted(groups(data).items()) if g in "3456"]
