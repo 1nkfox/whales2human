@@ -2145,6 +2145,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2238 · Train descriptors failed to predict fragmentation consistently on unseen dates](id-newdonor.md)
 
+[T-2257 · The completeness gain reversed without January 23 on mono S07](id-eighthmono.md)
+
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-2249 · Normalizing peak height by preceding energy lost 25 correct Remote groupings](id-peakcontrast.md)
