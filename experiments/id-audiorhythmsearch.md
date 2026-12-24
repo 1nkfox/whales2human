@@ -31,6 +31,8 @@ February 3 alone accounts for 15 of the 24 lost marks. Every clip supplied 15 se
 
 [Five offers per clip](id-audiorhythmlist.md) cover 12 of 43 complete sets versus six without the guard, but 202 of 214 offers miss at least one mark. Human choice was untested.
 
+[Skipping nearly identical options](id-audiorhythmunique.md) reduces guarded coverage from 12 to ten of 43. All four losses block a correction of a single position. Coverage stays at five of 15 on the additional dates.
+
 ## Local verification
 
 Use Python 3.11, NumPy 2.4.6 and SciPy 1.17.1. Supply `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)) and [S07](../SOURCES.md#s07-wham-clips) WAV files 1–362 from Paradise et al. and DSWP under `../inputs/S07/`. Save these three pinned #2539 tables under `../inputs/` with their original filenames — [audioblindpulse-clips](https://github.com/alitsvin/whales2human/blob/b643d426f4484acc355232a1f7e81ed199819e9a/experiments/id-audioblindpulse-clips.csv), [audioblindpulse-trials](https://github.com/alitsvin/whales2human/blob/b643d426f4484acc355232a1f7e81ed199819e9a/experiments/id-audioblindpulse-trials.csv), [audiolink-triples](https://github.com/alitsvin/whales2human/blob/b643d426f4484acc355232a1f7e81ed199819e9a/experiments/id-audiolink-triples.csv).

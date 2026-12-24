@@ -24,8 +24,8 @@ The guarded list gained clips 183 and 282 on February 1 and 7. All four losses o
 
 [Plan](id-audiorhythmunique-plan.md) · [Code](id_audiorhythmunique.py) · [Clips](id-audiorhythmunique-clips.csv) · [Daily totals](id-audiorhythmunique-summary.csv). Each rule scans the same height-rank order of five-subsets from fifteen separated peaks, with or without historical duration and four interval limits. The diverse rule skips any tuple sharing four exact positions with any earlier retained tuple. Both stop at five offers or exhaustion. Only evaluation uses annotations within 88 samples. A repeat matches exactly the same annotation subset as an earlier offer in the clip. Review counts assume perfect retrospective recognition. Human performance and caller identity remain unknown.
 
-Use local S01 and S07 with audiorhythmtransfer 27d2bc37d, audiorhythmguard c4ed1130c and audiorhythmlist 30543356e. Replay verifies historical pool sizes, ceilings and first match counts, original first positions and baseline list counts.
+Use local S01 and S07 with audiorhythmtransfer 5a6339e82, audiorhythmguard 120984b4a and audiorhythmlist 2ba22660a. Replay verifies historical pool sizes, ceilings and first match counts, original first positions and baseline list counts.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmunique.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorhythmunique.py ../inputs
 ```
