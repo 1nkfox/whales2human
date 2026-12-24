@@ -1434,6 +1434,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1660 · Cross-date waveform agreement](id-pulseshape.md)
 
+[T-2527 · A one-year expiry misses all 138 false names on one late recording date](id-offerage.md)
+
 [T-1683 · When the two adults reverse order](id-rolecontrol.md)
 
 [T-1754 · One-day enrollment for unseen labels](id-pooledlag.md)
@@ -1460,8 +1462,6 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
-
-[T-2527 · A one-year expiry misses all 138 false names on one late recording date](id-offerage.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 

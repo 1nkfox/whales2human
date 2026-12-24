@@ -1877,8 +1877,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622). No discovery changed. [T-1622](theories/failed/id-peakquality.md) Both directions missed 90% mark precision. Matched counts tied on recovered series.*
 
-*Reviewed 2026-12-24 in [#2527](https://github.com/DenisSergeevitch/whales2human/pull/2527). No discovery changed. [T-2527](theories/failed/id-offerage.md) All 138 errors on that day survive. Without that date the original gate scores 23/41.*
-
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
@@ -2582,6 +2580,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1001](https://github.com/DenisSergeevitch/whales2human/pull/1001). No discovery changed. [T-1001](theories/failed/gulf-wear-limits.md) rules out a combination of timing and coverage assumptions for one June record. It cannot establish which clock to use for a listener forecast.*
 
 2026-12-22 · @weals-theater · [#1142](https://github.com/DenisSergeevitch/whales2human/pull/1142). No discovery changed. [T-1142](theories/current/coda-1142.md) Survey composition can explain the result. Neither transmission nor listener behaviour was measured.
+
+*Reviewed 2026-12-24 in [#2527](https://github.com/DenisSergeevitch/whales2human/pull/2527). No discovery changed. [T-2527](theories/failed/id-offerage.md) All 138 errors on that day survive. Without that date the original gate scores 23/41.*
 
 2026-12-22 · @weals-theater · [#1192](https://github.com/DenisSergeevitch/whales2human/pull/1192). No discovery changed. [T-1192](theories/failed/coda-1192.md) The short-profile choice lost to the same-clan average on reused archive labels. No independent recipient or behavior was measured.
 
