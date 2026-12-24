@@ -234,6 +234,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845). No discovery changed and the progress bar is unchanged. [The corkscrew of diving sperm whales](theories/failed/corkscrew.md): the planned prediction failed.*
 
+*Reviewed 2026-12-23 by @SeiOkami in [#1973](https://github.com/DenisSergeevitch/whales2human/pull/1973). No discovery changed. The conditional W02 survival reanalysis improves date-equal Brier score by 0.01818 after time underwater and prior speed, below its frozen 0.020 practical floor. A post hoc adjustment for depth at click five in both models reduces the gain to +0.005786. The analysis uses the same 45 already-scored trips and does not establish a listener response or replication.*
+
 *Reviewed 2026-12-23 by @SeiOkami in [#2057](https://github.com/DenisSergeevitch/whales2human/pull/2057). No discovery changed and no progress check moves. The one-to-one cap barely binds (270 vs 275 cue-positive events), while the rotation control is compromised: 25.9% of its positive event endpoints overlap actual cue windows on average, above the frozen 10% trigger. The nominal p = .002 is descriptive only. [Audit](theories/current/join-cycle-opportunity-cap.md).*
 
 *Reviewed 2026-12-23 in [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833). No discovery changed and the progress bar is unchanged. [The beat of hunting clicks through a silence](theories/failed/silent-beat.md): no kept beat found, and only one kept nearly always is excluded.*

@@ -3637,6 +3637,19 @@ python3 -I experiments/dive.py
 
 The [45 derived events](dive-events.csv) have source row locators and three binary decisions. `fast` means the fifth click arrived under half a second from the first. `descending` means prior downward speed reached 0.9 m/s. `away` means at least 20 minutes to the next sustained visit to the top 10 m. This script recomputes **42 sound hits, 43 movement hits and 26.24 expected**. It counts every possible reassignment of fast labels within a tag and compares whole dates separately.
 
+### T-1973 · W02 conditional return survival
+
+This exploratory reanalysis keeps the same 45 W02 events and models time to a five-second return to 10 m or shallower, administratively right-censored at 20 minutes. The baseline uses elapsed time underwater and pre-call vertical speed; the second model adds the fast-opening flag. Seven leave-one-date-out folds compare equal-date integrated Brier scores at 5, 10, 15 and 20 minutes. The gain is **+0.018176** (0.0479998 to 0.0298238), below the plan's +0.020 practical-support floor. It is positive on 7/7 date folds and remains positive after every date deletion; the reanalysis does not establish independent prediction.
+
+With pinned S01 and S06 inputs in `$D`:
+
+```sh
+python3 -I experiments/w02_conditional_return.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
+python3 -IB experiments/w02_conditional_return_check.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
+```
+
+The first command verifies all input hashes and the 45 published decisions. The independent checker reconstructs all event/censor labels and the primary/date-level Brier scores. See the [plan](w02-conditional-return-plan.md) and [result](../theories/failed/w02-conditional-survival.md).
+
 ### Equal-date W02 sensitivity
 
 The [frozen plan](dive-equal-date-plan.md) and [exploratory result](../discoveries/dive-equal-date.md) test whether the sound forecast keeps its advantage when each of the seven dates has equal weight. This uses only the tracked manifest and the standard library:
