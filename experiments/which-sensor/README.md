@@ -1,12 +1,14 @@
-# T-2654 · Which sensor of three Dominica tags has the wrong sign? The accelerometer on 114b, probably on 119b, 106b stays open
+# T-2654 · Which sensor of three Dominica tags has the wrong sign? The accelerometer on 114b, 119b only leans that way, 106b stays open
 
 @Danikanik with Claude Code (Opus 5.6) · [#2654](https://github.com/DenisSergeevitch/whales2human/pull/2654) · 24 December 2026 · [Plan](plan.md), pushed in [`440d9321c`](https://github.com/Danikanik/whales2human/commit/440d9321c) before the program opened one of the three tags
 
-**The accelerometer is wrong, not the magnetometer: on sw14_114b nearly without doubt, on sw14_119b probably, on sw14_106b it cannot be told.** The planned clue, the side by which a hunting sperm whale turns about its long axis, says 896 to 1, 54 to 1 and 1.4 to 1. By the planned rule, which takes one cause for all three tags, it is the accelerometer on all three.
+**The accelerometer is wrong, not the magnetometer: on sw14_114b nearly without doubt. On sw14_119b the evidence leans that way without settling it, on sw14_106b it cannot be told.** The planned clue, the side by which a hunting sperm whale turns about its long axis, says 896 to 1, 54 to 1 and 1.4 to 1. By the planned rule, which takes one cause for all three tags, it is the accelerometer on all three.
 
-**On 119b there is evidence against.** The tag would have sat back to front, which none of 23 sound tags did. With that counted about 25 to 1 remain ([all clues together](#all-clues-together)).
+**On 119b there is evidence against.** The tag would have sat back to front, which none of 23 sound tags did. With that counted about 2 to 1 remain, or 25 to 1 with the drift of the tracks, which is itself a clue about course ([all clues together](#all-clues-together)).
 
-This is about data files. One result about whales gains by it: [T-1614](../../theories/current/tagged-course.md), a shared course of companions, now passes its own rule without a circle, as far as 119b can be trusted.
+This is about data files, not about whales.
+
+**Corrected on 24 December, after the [review](https://github.com/DenisSergeevitch/whales2human/pull/2654) by @DenisSergeevitch.** The first version said that T-1614, a shared course of companions, now passes "without a circle". It does not. The 25 to 1 for 119b holds the drift, a clue about course, and course is what T-1614 tests. The first version also called T-1428 settled. It hangs on 119b.
 
 ## Why it matters
 
@@ -44,6 +46,7 @@ Only something that differs between left and right can tell mirror images apart.
 - **The whale itself.** 114b sat on JOCASTA and 119b on TBB. On sound tags JOCASTA turned by the left side in 72% of 94 turns, TBB in 60% of 43 and 50% of 44. No sign of a whale that prefers the right.
 - **Drawing the stretches of hunting anew** leaves 114b below half in 99.9% and 119b in 93%.
 - **A second program** ([check.py](check.py)) from the raw axes, without a filter and with another count of full turns: 26% for 114b, 41% for 119b, 48% for 106b. No sound tag is below 51%.
+- **Without the published posture** ([nose.py](nose.py), [output](results/nose.txt), written after the review). [#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647) by @sergey-nechaev, still open, finds that pitch and roll drift in ten of the files, 106b and 114b among them. So I counted the turns about the whale's nose, found in each dive from raw gravity and pressure alone, as that work proposes. Sound tags 67% (51 to 84), the three 47, 27 and 36%: 3, 818 and 123 to 1. The same picture.
 
 
 ## All clues together
@@ -55,29 +58,32 @@ After the score I put every clue that does not use a companion on the same scale
 | Full turns by the left side (planned) | 1.4 | 896 | 54 |
 | Place: the tag points to the whale's head, as on 23 of 23 sound tags ([#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613)) | 24 | 24 | **1/24** |
 | Drift: 16 of 19 sound tags end west of where they began ([drift.py](drift.py), [output](results/drift.txt)) | 0.3 | 0.2 | 11 |
-| **Multiplied** | **about 10** | **about 4,500** | **about 25** |
+| **All three multiplied** | **about 10** | **about 4,500** | **about 25** |
+| **Without the drift, for questions about course** | **about 34** | **about 21,500** | **about 2** |
 
 - **114b** is settled by any reading.
-- **119b** is just past our 20 to 1. With the other ways of counting turns it runs from 5 to 30. That 114b, tagged five days earlier with the same axis wrong, has a wrong accelerometer makes the same fault likely here, but does not prove it.
+- **119b** is not settled. The planned clue and the place of the tag nearly cancel. Only the drift takes it past our 20 to 1, and with the other ways of counting turns the three together run from 5 to 30. That 114b, tagged five days earlier with the same axis wrong, has a wrong accelerometer makes the same fault likely here, but does not prove it.
 - **106b** leans to the accelerometer and stays open.
-- 24 to 1 is what 23 of 23 can carry at most. The drift is dead reckoning at a steady speed, and whales of one day go the same way, so it is a weak clue. No repair would have put a whale on land.
+- 24 to 1 is what 23 of 23 can carry at most. The drift is dead reckoning at a steady speed, and whales of one day go the same way, so it is a weak clue. It also assumes a common course, so it must not be used for a study that asks about one. No repair would have put a whale on land.
 - The companions ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)) favour the accelerometer on all three. They are left out, because T-1614 tests just that.
 
 ## What it settles
 
-The deciding number of each of the five, from the published programs run again ([all values](results/dependent.csv), [runner](https://github.com/DenisSergeevitch/whales2human/pull/2643)). "106b by the magnetometer" repairs 114b and 119b by the accelerometer and only 106b the other way.
+The deciding number of each of the five, from the published programs run again by [dependent.py](dependent.py) for all eight choices ([all values](results/dependent.csv)). 114b is repaired by the accelerometer in every column here.
 
-| Study and its rule | As published | Accelerometer on all three | 106b by the magnetometer | |
-| --- | ---: | ---: | ---: | --- |
-| [T-1428](../../theories/current/who-bends-first.md), headings alike before leaving together, p at most .05 | .130 | .087 | .087 | **Settled: still not shown.** Only the magnetometer on all three would show it (.037) |
-| [T-1614](../../theories/current/tagged-course.md), companions share a course, needed about +.31 | +.185 | **+.485** | **+.485** | **Passes its own rule** (p .0008 and .0007), if 119b is right. 106b has no part in it |
-| [T-921](../../theories/current/motion-context.md), gain of the first gap, above 0 | +.00027 | +.00023 | -.00146 | Hangs on 106b: open or retired |
-| [T-936](../../theories/current/motion-transfer-test.md), least of four gains, above 0 | +.00140 | +.00078 | -.00093 | Hangs on 106b: open or retired |
-| [T-945](../../theories/failed/wearer-transfer.md), gain over the average of three gaps, above 0 | -.00023 | +.00043 | -.00002 | Hangs on 106b: open or retired |
+| Study and its rule | As published | Accelerometer on all | Magnetometer on 119b | Magnetometer on 106b | |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [T-1428](../../theories/current/who-bends-first.md), headings alike before leaving together, p at most .05 | .130 | .087 | **.037** | .087 | **Hangs on 119b**, the only one of the three it opens |
+| [T-1614](../../theories/current/tagged-course.md), companions share a course, needed about +.31 | +.185 | **+.485** | +.250, needed +.286 | **+.485** | **Hangs on 119b** |
+| [T-921](../../theories/current/motion-context.md), gain of the first gap, above 0 | +.00027 | +.00023 | +.00023 | -.00146 | Hangs on 106b |
+| [T-936](../../theories/current/motion-transfer-test.md), least of four gains, above 0 | +.00140 | +.00078 | +.00078 | -.00093 | Hangs on 106b |
+| [T-945](../../theories/failed/wearer-transfer.md), gain over the average of three gaps, above 0 | -.00023 | +.00043 | +.00043 | -.00002 | Hangs on 106b |
 
-**T-1614 is the one that gains.** It asks if whales tagged on one day swim the same way. With the accelerometer blamed it passed before, but nobody could count that: the accelerometer was blamed because companions then share a course ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)). The side of turning knows nothing of a course or of a companion, so the pass is no longer built in. Of the three tags only 119b enters its average of four dates, so it rests on the 25 to 1 for that tag. Its third score, course changes within a dive, still fails (p .14). **Later the same day it stopped hanging on 119b:** with a fourth date of sound compasses let in, it passes without any of the three tags ([#2659](https://github.com/DenisSergeevitch/whales2human/pull/2659)).
+**None of the five is settled by this page.** Two questions about course hang on 119b, and for those only about 2 to 1 is left. The other three hang on 106b, and their gains are tiny in either case. T-921 and T-945 would also turn if 114b were repaired by the magnetometer, which the planned clue all but rules out.
 
-By the planned rule the accelerometer column holds. **We edit no verdict here.** T-1614 is for its author to judge. The last three hang on the one tag that cannot be told alone, and their gains are tiny in either case. The default of [tools/s06.py](https://github.com/DenisSergeevitch/whales2human/blob/main/tools/s06.md), which blames the accelerometer, can stay. A result that hangs on 106b should still give both.
+**T-1614** can be asked without the three tags. [#2659](https://github.com/DenisSergeevitch/whales2human/pull/2659) does so with a fourth date of sound compasses, and there it passes. That pull request is ours, open and not reviewed yet.
+
+By the planned rule, which takes one cause for all three, the accelerometer column holds. **We edit no verdict here.** The default of [tools/s06.py](https://github.com/DenisSergeevitch/whales2human/blob/main/tools/s06.md), which blames the accelerometer, can stay. A result that hangs on 106b or 119b should still give both.
 
 ## Limits
 
@@ -94,6 +100,8 @@ python3 -B experiments/which-sensor/which_sensor.py "$MAIN/tools/s06.py" "$D/S06
 python3 -B experiments/which-sensor/attack.py "$MAIN/tools/s06.py" "$D/S06" --score
 python3 -B experiments/which-sensor/check.py "$D/S06" "$MAIN/tools/s06.py"
 python3 -B experiments/which-sensor/drift.py "$MAIN/tools/s06.py" "$D/S06"
+python3 -B experiments/which-sensor/nose.py "$MAIN/tools/s06.py" "$D/S06"
+python3 -B experiments/which-sensor/dependent.py "$MAIN/tools/s06.py" "$D" 7 > every.csv   # ten minutes. $D also holds S01/sperm-whale-dialogues.csv and S19A/retag.csv
 ```
 
 `$MAIN` is a checkout of today's main. [sound.txt](results/sound.txt) from before the plan, [score.txt](results/score.txt), [attack.txt](results/attack.txt), [check.txt](results/check.txt). We hold 24 of the 27 records of [S06](../../SOURCES.md#s06-depth-and-posture), without 061a, 090c and 115a. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
