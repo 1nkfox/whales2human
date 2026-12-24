@@ -153,6 +153,8 @@ Then we looked for a way to tell a second bounce from a deep whale, and found on
 
 *Note of 14:00 UTC, 24 December, after the review:* **the totals of the second test are estimates, and its limits left that out.** The 63 and 76 come from 1 clear call in 5 pictures and 3 in 10, scaled up to the 293 and 247 callers that do not move. The planned formula takes them as known. We now draw the shares of clear calls and both rates from beta distributions (Jeffreys). The totals could then be 11 to 186 and 27 to 149, and the limits of the ratio are 0.03 to 9.9, where the formula gives 0.08 to 4.51. So 5.9 against 5.8 in the note above claimed more precision than the test has. The rule and its verdict stay as they were: undecided. Both sets of limits are in [surface_score.txt](surface_score.txt).
 
+*Note of 16:07 UTC, 24 December, after the second look of the reviewer:* **checksums for the recordings behind the votes.** The reviewer counted both tests again from the tables, with the same result, and wants to read the votes in the sound. For that we added [votes.csv](votes.csv) and [recordings.sha256](recordings.sha256), made by [votes.py](votes.py). No number changes. One remark on reading the tables: the delay we give is the one at the moment of the call. At Pearl and Hermes (26,515.6 s of PHR_A_01_100418_050115) it is 158 ms and falls by 0.1 ms/s, so half a minute later it is 155 ms. The reviewer read a level echo at 154 ms there.
+
 ## What could fool it
 
 | Rival | Guard |
