@@ -23,17 +23,32 @@ def profiles(data, fs, early, late):
     # Each row starts at d[i-3], the first of five differences centered around i.
     windows = np.lib.stride_tricks.sliding_window_view(d, (5, 3)).reshape(-1, 15)
 
-    def scan(marks):
-        at = (marks + GRID[:, None] / 10) * fs
+    def scan(marks, grid):
+        at = (marks + grid[:, None] / 10) * fs
         i = np.floor(at).astype(int)
         assert i.min() >= 3 and i.max() - 2 < len(windows)
         f = (at - i)[..., None]
         x = windows[i - 3] * (1 - f) + windows[i - 2] * f
-        return unit(x).mean(axis=1) @ w
+        return unit(x).mean(axis=1)
 
-    rows = np.array([[scan(t), scan(reversed_gaps(t))] for t in late])
-    assert np.isfinite(rows).all()
-    return rows
+    def features(blocks, grid):
+        return np.array([[scan(t, grid), scan(reversed_gaps(t), grid)] for t in blocks])
+
+    test = features(late, GRID)
+    rows = test @ w
+    # Each hypothesis uses its own comparison with placements 17 s to either side.
+    train = features(early, np.arange(-340, 341))
+    mean = test.mean(axis=0)
+    blind = np.empty((2, len(GRID)))
+    for j in range(2):
+        for i in range(len(GRID)):
+            control = train[:, j][:, i + np.array([170, 0, 340])]
+            blind[j, i] = mean[j, i] @ template(control)
+    assert np.isfinite(rows).all() and np.isfinite(blind).all()
+    np.testing.assert_allclose(
+        blind[0, ZERO], rows[:, 0, ZERO].mean(), rtol=1e-9, atol=1e-10
+    )
+    return rows, blind
 
 
 def rank(values):
@@ -107,6 +122,7 @@ def main(table, folder):
     }
     clicks = source.next_click.read(table, aliases.values())
     totals, shared, parent, dates, complete = [], [], [], [], []
+    refit, refit_dates = [], []
     n = 0
     print("Columns within each sensor: original, reversed. k in tenths of a second.")
     for day in order.DAYS:
@@ -120,11 +136,25 @@ def main(table, folder):
             early, late = order.blocks(clicks[aliases[tag]], *bounds[tag])
             if min(len(early), len(late)) < 20:
                 raise ValueError("Insufficient blocks for " + tag)
-            summary = []
+            summary, models = [], []
             for sensor in ("A", "M"):
-                rows = profiles(raw[sensor], fs, early, late)
+                rows, blind = profiles(raw[sensor], fs, early, late)
                 print(tag, sensor, end=" ")
                 summary.append(describe(rows))
+                close = abs(GRID) <= 1
+                near = blind[:, close].max(1) > blind[:, ~close].max(1)
+                print(
+                    tag,
+                    sensor,
+                    "refit k",
+                    GRID[blind.argmax(-1)],
+                    "rank",
+                    rank(blind),
+                    "near",
+                    near,
+                )
+                models.append(np.r_[rank(blind) == 1, near])
+            refit.append(models)
             counts, success, votes = map(np.array, zip(*summary))
             totals.append(counts)
             shared.append(success)
@@ -132,6 +162,7 @@ def main(table, folder):
             n += len(late)
             rates.append(counts / len(late))
         complete.append(np.all(shared[-len(day) :], axis=0))
+        refit_dates.append(np.all(refit[-len(day) :], axis=0))
         dates.append(np.mean(rates, axis=0))
         print(day[0][:-1], dates[-1].ravel())
     assert n == 2445 and len(shared) == 12
@@ -143,6 +174,7 @@ def main(table, folder):
     print(
         "shared offset tags", np.sum(shared, 0), "complete dates", np.sum(complete, 0)
     )
+    print("refit tags", np.sum(refit, 0), "complete dates", np.sum(refit_dates, 0))
     diff = x[:, :, 0] - x[:, :, 1]
     flips = np.array(
         [
