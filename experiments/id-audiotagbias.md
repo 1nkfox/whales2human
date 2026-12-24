@@ -21,8 +21,8 @@ The evidence disfavors a mechanical explanation based solely on shared measured 
 
 ## Replay
 
-[Code](id_audiotagbias.py) · [Clips and alternatives](id-audiotagbias-clips.csv) · [Matched decisions](id-audiotagbias-decisions.csv) · [Sensitivity](id-audiotagbias-swaps.csv) · [Omissions](id-audiotagbias-summary.csv). Lines refer to the audioassignment 6c55ad8ec quartet CSV, including header line 1. The script checks PCM digests, independently rebuilds cross-label intersection pairs against #2144, and verifies all original profile and level decisions using the audioindependence components. Scores average within component quartet, name pair and date pair. The fixed disjoint subset weights quartets equally.
+[Code](id_audiotagbias.py) · [Clips and alternatives](id-audiotagbias-clips.csv) · [Matched decisions](id-audiotagbias-decisions.csv) · [Sensitivity](id-audiotagbias-swaps.csv) · [Omissions](id-audiotagbias-summary.csv). Lines refer to the audioassignment 3aefaff64 quartet CSV, including header line 1. The script checks PCM digests, independently rebuilds cross-label intersection pairs against #2144, and verifies all original profile and level decisions using the audioindependence components. Scores average within component quartet, name pair and date pair. The fixed disjoint subset weights quartets equally.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiotagbias.py ../inputs ../research-id-audioassignment/experiments/id-audioassignment-quartets.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiotagbias.py ../inputs experiments/id-audioassignment-quartets.csv
 ```

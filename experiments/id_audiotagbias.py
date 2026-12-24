@@ -27,7 +27,7 @@ def write(key,rows):
 
 
 root = Path(sys.argv[1])
-meta = {int(r['clip']):r for r in read(here.parent.parent/'research-id-audioindependence/experiments/id-audioindependence-components.csv',
+meta = {int(r['clip']):r for r in read(root/'id-audioindependence-components.csv',
             '9b1fe8fbe91bc0fe04da1af61c01daa7a352df21de6d068fe8e22306028ffe7c')}
 anchors = read(here/'id-sharedmarks-anchors.csv','5d5260d9849c10fb7fd247e520aace1c392cdefeb2f82a7e7b26da4d55105d69')
 events = read(here/'id-sharedmarks-pairs.csv','0a68a7b31dab402235d0b0d24d20f67f9a173a99c669cc308476427b3e85eeb4')

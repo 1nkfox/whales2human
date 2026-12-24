@@ -38,6 +38,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Date-block permutations](id-audioholdpair.md) provide no informative null on the fixed comparisons. Only four of 9,216 assignments preserve the comparison graph, and none changes which example matches the query.
 
+[Overlapping pulse windows](id-audiotagbias.md) can be removed in 378 quartets without changing a retained decision. Replacing a profile with an alternative from the same recording component can change 25 of 210 decisions in a separate sensitivity check. No quartet avoids all mixed-label components.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466
