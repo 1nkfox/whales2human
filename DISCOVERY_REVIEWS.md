@@ -2887,3 +2887,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
 *Reviewed 2026-12-20 in [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), author @siriusfreak. No discovery changed. A [voice-quorum test](theories/failed/voice-quorum.md) found no dives after several voices, with low sensitivity.*
 
+*Reviewed 2026-12-24 in [#PR](PRURL). No discovery changed. [A companion has finished](theories/current/companion-done.md): on four whales of the Gulf of California a hunt ended 1.4 minutes sooner once a near companion had finished its own (p .004, planned). No sound, so no progress check moves.*
