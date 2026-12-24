@@ -120,7 +120,8 @@ def verdict(study, base, true):
     for kind, (v, mu, sd) in base.items():
         null, z = (v - mu) / sd, (true[kind][:, None] - mu) / sd
         out[kind] = tail(study.pool(null), study.pool(z)[0])
-        out[kind + " without one"] = max(tail(study.pool(null, x), study.pool(z, x)[0]) for x in study.days)
+        out[kind + " without one"] = max((tail(study.pool(null, x), study.pool(z, x)[0]) for x in study.days if len(study.days) > 1),
+                                         default=1.)
     found = out["step"] <= .025 and out["step without one"] <= .05 and out["skip"] <= .05
     return found, out
 
@@ -231,8 +232,8 @@ def score(study):
               f"99th {np.quantile(study.pool(null), .99):.2f}; p against clocks wrong by 10 to 110 s {tail(near, study.pool(z)[0]):.3f}")
         for x in study.days:
             on = study.day == x
-            print(f"  {x}: {np.nanmean(z[on]):+.2f}, p alone {tail(np.nanmean(null[on], 0), np.nanmean(z[on])):.3f}; "
-                  f"without it p {tail(study.pool(null, x), study.pool(z, x)[0]):.3f}")
+            print(f"  {x}: {np.nanmean(z[on]):+.2f}, p alone {tail(np.nanmean(null[on], 0), np.nanmean(z[on])):.3f}"
+                  + (f"; without it p {tail(study.pool(null, x), study.pool(z, x)[0]):.3f}" if len(study.days) > 1 else ""))
 
 
 def limit(study, seen, tries):
