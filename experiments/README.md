@@ -48084,7 +48084,9 @@ matched sign. After review, applying the disputed-credit screen to
 wearer codas as well leaves 16 scored triggers, 103 scored peers and
 gain −0.02254. The `--review` command also checks the 15 distinct
 peer starts behind 112 windows. One of 11 matched-start omissions
-reverses the descriptive contrast to −0.13171. The evidence-gap
+reverses the descriptive contrast to −0.13171. Requiring likely tag
+attachment with the [T-1632 table](behaviour-labels/deployments.csv)
+leaves 13/85 or 12/76 with both roles screened. The evidence-gap
 verdict is unchanged.
 
 ### W01 pre-confirmation selection audit (#1915)

@@ -265,7 +265,7 @@ def lodo(rows, dates):
     }
 
 
-def collect(path, dates, *, screen_wearers=False):
+def collect(path, dates, *, screen_wearers=False, bounds=None):
     rows = load_rows(path)
     wanted = set(dates)
     panel = [r for r in rows if r["date"] in wanted]
@@ -275,6 +275,10 @@ def collect(path, dates, *, screen_wearers=False):
         by_date[row["date"]].append(row)
     counts = defaultdict(int)
     for row in panel:
+        if bounds is not None:
+            on, off = bounds[row["tag"]]
+            if not on <= row["start"] < off:
+                continue
         # Post-review sensitivity only. Always compare against the complete day.
         if (screen_wearers and row["focal"] in ("1", "1.0")
                 and disputed(row, by_date[row["date"]])):
@@ -296,8 +300,12 @@ def collect(path, dates, *, screen_wearers=False):
             continue
         for click, is_trigger, pace in ops:
             kind = "trigger" if is_trigger else "peer"
-            counts[f"{kind}_opp"] += 1
             t0 = call["times"][click - 1]
+            if bounds is not None:
+                on, off = bounds[call["tag"]]
+                if call["start"] < on or t0 + 10 >= off:
+                    continue
+            counts[f"{kind}_opp"] += 1
             elapsed = t0 - call["start"]
             recip, reason = wearer_state(by_tag[call["tag"]], t0, call["start"])
             if reason:
@@ -605,13 +613,43 @@ def report(path):
     )
 
 
+def attachment_check(path):
+    """Keep the complete day for the duplicate screen, then restrict usable times."""
+    table = Path(__file__).with_name("behaviour-labels") / "deployments.csv"
+    with table.open(encoding="utf-8-sig", newline="") as stream:
+        bounds = {"sw" + r["tag"].split("_")[1]: (int(r["on_whale_s"]), int(r["off_whale_s"]))
+                  for r in csv.DictReader(stream)}
+    on, original = bounds["sw106a"]
+    for end in (original, 30625, 30720):
+        bounds["sw106a"] = (on, end)
+        for both in (False, True):
+            rows, _, counts, _ = collect(path, PRIMARY, screen_wearers=both, bounds=bounds)
+            fit = lodo(rows, PRIMARY)
+            match = matched(rows)
+            print(f"106a end {end}, both roles {both}: "
+                  f"opportunities {counts['trigger_opp']}/{counts['peer_opp']}, "
+                  f"scored {counts['trigger_scored']}/{counts['peer_scored']}, "
+                  f"gain {fit['mean_gain']:+.5f}, "
+                  f"matched triggers {match['matched_triggers']}, dates {len(match['date_means'])}, "
+                  f"contrast {match['equal_date']:+.5f}")
+            if end == original:
+                for day in sorted(fit["gains"]):
+                    nt = sum(r["trigger"] for r in rows if r["date"] == day)
+                    nm = sum(t["date"] == day and bool(ps) for t, ps in match_sets(rows))
+                    print(f"  {day}: triggers {nt}, matched {nm}, gain {fit['gains'][day]:+.5f}")
+
+
 def review(path):
-    """Reproduce two reviewer checks on the primary dates only."""
+    """Reproduce post-score checks on the primary dates only."""
     scored, _, _, _ = collect(path, PRIMARY)
     triggers = {r["target"] for r in scored if r["trigger"]}
     peers = {r["target"] for r in scored if not r["trigger"]}
     print(f"distinct starts: triggers {len(triggers)}, peers {len(peers)}, "
           f"shared {len(triggers & peers)}")
+    for row in scored:
+        if row["trigger"] and row["tag"] == "sw106a":
+            print(f"sw106a line {row['line']}: trigger {row['t0']:.4f}, "
+                  f"next start {row['target'][1]:.4f} s")
     pairs = [(t["target"], p["target"]) for t, group in match_sets(scored) for p in group]
     starts = {s for pair in pairs for s in pair}
     print(f"matched pairs {len(pairs)}, distinct starts {len(starts)}, "
@@ -625,6 +663,7 @@ def review(path):
     print(f"both roles: disputed wearer calls {counts['disputed_wearer']}, "
           f"scored {counts['trigger_scored']}/{counts['peer_scored']}, "
           f"equal-date gain {fit['mean_gain']:+.5f}")
+    attachment_check(path)
 
 
 def main():

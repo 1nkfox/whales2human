@@ -9,6 +9,12 @@ those 17 rows the descriptive equal-date gain was **−0.02164** log10
 units. That descriptive gain is not a verdict. The later S19A dates had
 **0** scored triggers.
 
+**Attachment caveat added after review.** Four of the 17 scored
+triggers fall during a likely detached tag's ascent. Restricting the
+test to estimated attachment intervals leaves **13**, or **12** when
+both roles are screened for disputed calls. See the
+[recount](#attachment-recount). These are annotation counts.
+
 This is the identified-listener follow-up named by
 [T-463](w01-listener-start.md). It does not reopen T-463 and does not
 change W01.
@@ -221,6 +227,31 @@ Report counts, equal-date gain, matched support by date and contrasts.
 This is a check on interpreting the annotations as wearer events. It
 cannot change the frozen verdict or establish which animal called.
 
+### Attachment recount
+
+We recorded the [check before recounting](https://github.com/Serouce/whales2human/commit/e24d2497494c5be3164647b6772c81cff6653564).
+All four scored triggers on 16 April 2014 (S19A lines 3307, 3309,
+3316 and 3327, header 1) fall between 30914 and 31391 s. The
+[S06](../../SOURCES.md#s06-depth-and-posture) record of `sw14_106a`
+shows the steady rise from 217 to 20 m at nearly fixed posture
+between 30720 and 31440 s described in T-1953. All four windows
+therefore lack support for an attached receiver. The release times
+are estimates. A recorder can still pick up calls after coming off.
+
+| Attachment interval enforced | Opportunities, trigger / peer | Scored, trigger / peer | Equal-date gain | Matched triggers / dates |
+| --- | ---: | ---: | ---: | ---: |
+| Original credit screen | 29 / 343 | 13 / 85 | −0.00207 | 3 / 1 |
+| Screen both roles | 29 / 343 | 12 / 76 | −0.00418 | 3 / 1 |
+
+All three release cutoffs give this table. The four dates with scored
+triggers now contribute 1, 2, 8 and 2 in March 2015 (1, 1, 8 and 2
+under both-role screening). The date average above still uses all
+five dates with scored rows, including peers alone on 16 April.
+The only remaining matches are on 26 March, with contrast +0.56879
+under either screen. This differs from removing just one target
+because the entire April comparison loses support. Even with the
+receiver attached, a tag alone cannot verify who heard what.
+
 ## Limits
 
 `Focal` can mis-assign a coda. One tag cannot measure travel time.
@@ -244,4 +275,5 @@ python3 -I experiments/w01_focal_listener.py "$D/S19A/retagged.csv" --review
 The second script does not import the first. It reproduced the disputed
 and opportunity counts, 17/112 scored rows, the five date MAEs and the
 matched-comparison sign. The last command prints the distinct starts,
-all 11 omissions and the both-roles sensitivity on the primary dates.
+all 11 omissions, both credit screens and the attachment checks on
+the primary dates. It reads T-1632's deployment table from the repo.
