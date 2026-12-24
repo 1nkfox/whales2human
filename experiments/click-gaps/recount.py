@@ -11,7 +11,7 @@ total = dict(long=0, long_up=0, short=0, short_up=0, rest=0, rest_gap=0)
 for f in sorted(glob.glob(sys.argv[2] + "/*prh*.mat")):
     tag = f.rsplit("/", 1)[1][:9]
     c = d[(d.tag == tag) & d.z.notna()].sort_values("s")
-    if tag in ("sw16_115b", "sw16_134a") or c.empty:                               # other clocks, see README.md
+    if tag in ("sw16_115b", "sw16_134a") or c.empty:                               # another scale of depth, and another whale's clicks, see README.md
         continue
     m = loadmat(f)
     fs, p = m["fs"].item(), m["p"].ravel()
