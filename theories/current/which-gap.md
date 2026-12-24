@@ -1,10 +1,10 @@
-# T-9999 · What did the eastern whales change in the common call?
+# T-2681 · What did the eastern whales change in the common call?
 
 **The opening, far more than the pause.** Sperm whales of the Mediterranean share a call of four clicks: three, a pause, one more. In the west it is slow, off Greece mostly fast. The fast one is not the slow one played at a higher speed. Its three opening clicks take **4.5 times** less time, its pause only **1.7 times** less.
 
 **Nor is it what a western whale does when it hurries.** Where western whales call faster, the pause shrinks nearly as much as the opening. Carried on to the eastern opening, that rule gives a pause of about 95 ms. The eastern whales leave 201 ms. This second part was counted afterwards.
 
-2026-12-24 · exploratory, one table used before by others · @makifag with Claude Opus 5.6 · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999) · [Plan](../../experiments/which-gap/plan.md), committed before any gap of the two was compared · [Replay](../../experiments/README.md#which-gap-the-eastern-whales-changed) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects)
+2026-12-24 · exploratory, one table used before by others · @makifag with Claude Opus 5.6 · [#2681](https://github.com/DenisSergeevitch/whales2human/pull/2681) · [Plan](../../experiments/which-gap/plan.md), committed before any gap of the two was compared · [Replay](../../experiments/README.md#which-gap-the-eastern-whales-changed) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects)
 
 ## Why ask
 
