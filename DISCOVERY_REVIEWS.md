@@ -381,6 +381,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md) seems to be visible in tag records, by a plan tested on held-out tags, and is not found when the tag has come off the whale. The planned form of that control was blind and is corrected. Physiology, no call involved.*
 
+2026-12-24 · @SeiOkami · [#2493](https://github.com/DenisSergeevitch/whales2human/pull/2493) · No discovery changed. [Photo-ID spacing](theories/current/photo-schedule.md) had five evaluable dates and leaves the schedule comparison inconclusive. Both early photo lists missed later witnesses.
+
 *Reviewed 2026-12-22 in [#1783](https://github.com/DenisSergeevitch/whales2human/pull/1783). No discovery changed and the progress bar is unchanged. [Coda vowels and depth](theories/current/two-kinds.md): whether clicks jump or slide between `i` and `a` as depth changes is undetermined. A rule fixed beforehand, that `a` codas have a higher loudest frequency at depth, passed narrowly in six other whales. Three more had been left out of the list by mistake; with them it passes too. The shallow end rests mostly on one ascent and on contrasts between bouts, and at 30 m and deeper the rise is undetermined. No cause, control or meaning is shown.*
 
 *2026-12-22 · @Nafarion · [#1723](https://github.com/DenisSergeevitch/whales2human/pull/1723). No discovery changed. [Pace triangles](theories/failed/pace-triangles.md) failed across dates. Two context checks were too sparse.*

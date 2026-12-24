@@ -516,6 +516,24 @@ See the [joint acceleration replay](../theories/current/conductor.md#coverage-an
 See the [trio order replay](../theories/current/feasible-trio.md#coverage-and-replay) for changes of pace.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+## Photo-ID spacing and later companions
+
+[T-2493 report](../theories/current/photo-schedule.md) · [Plan](photo-schedule/plan.md).
+Download the pinned [S1645B workbook](../SOURCES.md#s1645b-dominica-sighting-records) to an external directory `$D`. The first script requires openpyxl (replayed with 3.1.5); the other two use the standard library.
+
+```sh
+python -I -X utf8 experiments/photo-schedule/run.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+python -I -X utf8 experiments/photo-schedule/check.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+python -I -X utf8 experiments/photo-schedule/review_check.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+```
+
+Expect 202 early windows, 52 with later clock support and five scored windows.
+Of six later companion opportunities, three were covered by neither schedule,
+one by the burst schedule only and two by the spaced schedule only. Equal-date rates
+are 20% and 40%. The review check prints the five early-window summaries and the
+post hoc same-ID timestamp sensitivity. Its category-ordered representative yields
+433 early windows and nine scored dates, with 2/10 spaced versus 1/10 burst.
+
 ## Mid-dive stroke changes
 
 [T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.
