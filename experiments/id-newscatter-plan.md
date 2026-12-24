@@ -32,4 +32,4 @@ mixed support, all 1,066 missing calls and 5586. Fewer than three
 mixed dates or missing IDs is insufficient. Report descriptive
 results even then, with no transfer claim.
 
-Run `../inputs/env/bin/python -IB experiments/id_newscatter.py ../inputs`.
+Run `python3 -IB experiments/id_newscatter.py ../inputs`.

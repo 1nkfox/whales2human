@@ -1,6 +1,6 @@
 # Historical scatter leaves one comparable missing call
 
-[Plan ec0e10ed8](id-newscatter-plan.md) · [Code](id_newscatter.py) · [Coverage](id-newscatter-coverage.csv) · [Query scales](id-newscatter-queries.csv) · [Comparisons](id-newscatter-pairs.csv) · [AUC](id-newscatter-summary.csv)
+[Plan 910a1f3e2](id-newscatter-plan.md) · [Code](id_newscatter.py) · [Coverage](id-newscatter-coverage.csv) · [Query scales](id-newscatter-queries.csv) · [Comparisons](id-newscatter-pairs.csv) · [AUC](id-newscatter-summary.csv)
 
 **Insufficient support.** The previous newcaller comparison covered
 75 missing-template calls on seven dates. After requiring a historical
@@ -45,4 +45,4 @@ and colleagues supplies labels, unit and type. Coverage depends
 on which candidate is closest. These counts cannot measure
 recognition of physically unfamiliar animals.
 
-Run `../inputs/env/bin/python -IB experiments/id_newscatter.py ../inputs`.
+Run `python3 -IB experiments/id_newscatter.py ../inputs`.

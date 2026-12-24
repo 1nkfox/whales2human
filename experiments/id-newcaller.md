@@ -44,6 +44,8 @@ An ID absent in the supplied unit/type/count gallery can be known
 elsewhere. This exercise cannot infer a new animal, physical caller
 or behavior from Gero and colleagues' catalogue labels.
 
+[Historical variability](id-newscatter.md) requires at least three reference days for the nearest candidate. Only 43 of 1,066 missing-template calls have that support and just one has an eligible comparison in its cell. No first appearance remains comparable.
+
 ## Replay
 
 From the repository root use Python 3.11 and `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)). The script verifies the input checksum.
