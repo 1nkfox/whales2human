@@ -1952,6 +1952,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2173](https://github.com/DenisSergeevitch/whales2human/pull/2173). No discovery changed. [T-2173](theories/failed/id-sevennames.md) Both rules failed the missing-name check.*
 
+*Reviewed 2026-12-23 in [#2198](https://github.com/DenisSergeevitch/whales2human/pull/2198). No discovery changed. [T-2198](theories/failed/id-priorcut.md) All prevented errors involved one hidden name. The 2007 check retained all three false issues in 13 clips.*
+
 *Reviewed 2026-12-22 in [#1392](https://github.com/DenisSergeevitch/whales2human/pull/1392). No discovery changed. [T-1392](theories/failed/id-veto.md) No matched improvement under any date omission.*
 
 *Reviewed 2026-12-23 in [#2175](https://github.com/DenisSergeevitch/whales2human/pull/2175). No discovery changed. [T-2175](theories/failed/id-sevensearch.md) Changed peak membership accounted for every lost correct proposal.*
