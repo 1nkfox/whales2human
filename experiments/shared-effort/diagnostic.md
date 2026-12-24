@@ -26,3 +26,17 @@ drop be a phase change or a return from unusually high counts?
    Report first-mark to issue delay, without disclosing raw timestamps.
 
 No additional hypothesis decision or independent encounter.
+
+## After the phase check
+
+The target minute averaged 1.65 fewer strokes than the preceding
+minute, which was already down by 1.38 strokes. This may include a
+change after first registration but before the planned decision.
+As a final diagnostic take the previous-state controls above, require
+the same sign of the preceding change (last count minus penultimate),
+and add its absolute difference / 2 and last-count difference / 2
+to original cost. Compare changes from the last count and from
+the median, report match quality. No new verdict. To distinguish
+the first-mark clock test from #1372 also ask if all 12 individual
+delays favor the credited source at all four corners, keeping this
+plan's same midpoint. Report both counts.
