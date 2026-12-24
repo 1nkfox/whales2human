@@ -157,12 +157,15 @@ def main() -> int:
     check_sha(d / "clall.txt", SHA_C)
 
     meta = {}
+    sex_meta = {}
     with (d / "ListOfTagsUsed.txt").open("r", encoding="utf-8-sig") as f:
         next(f)
         for line in f:
             p = line.strip().split()
             if len(p) >= 5:
-                meta[p[1].strip('"')] = p[2].strip('"')
+                tg = p[1].strip('"')
+                meta[tg] = p[2].strip('"')
+                sex_meta[tg] = p[4].strip('"')
 
     raw: dict[str, list[tuple[float, float]]] = defaultdict(list)
     with (d / "clall.txt").open("r", encoding="utf-8-sig") as f:
@@ -208,6 +211,13 @@ def main() -> int:
             rdiff = abs(br - exp["b_region"])
             max_diff = max(max_diff, rdiff)
             assert rdiff < 1e-9, f"b_region diff {rdiff}"
+            # Verify post hoc M+PM vs F diff
+            mpm = [val for tag, val in tm.items() if sex_meta.get(tag) in ("M", "PM")]
+            fem = [val for tag, val in tm.items() if sex_meta.get(tag) == "F"]
+            dmpm = (sum(mpm) / len(mpm)) - (sum(fem) / len(fem))
+            sdiff = abs(dmpm - exp["sex_contrast_posthoc_mpm"]["diff_MPM_minus_F"])
+            max_diff = max(max_diff, sdiff)
+            assert sdiff < 1e-9, f"M+PM diff {sdiff}"
 
     print(f"check.py PASSED (4 cohorts + equal-region verified, max abs diff = {max_diff:.3e} < 1e-9)")
     return 0

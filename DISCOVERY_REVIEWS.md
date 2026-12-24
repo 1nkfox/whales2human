@@ -4287,3 +4287,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544) · No discovery changed and the progress bar is unchanged. [A companion's last move](theories/failed/companion-gain.md): that a companion has just come up adds nothing to a sperm whale's own clock, that it has just gone down is undecided (+2.4% of the squared error, −1.9 to +8.3, trained as planned; +4.3% before review). Mostly two groups of one gulf, partly counted before in T-1565, and no sound is used.
 
+
+2026-12-24 · [#2677](https://github.com/DenisSergeevitch/whales2human/pull/2677) · No discovery changed and the progress bar is unchanged. [Bottom-phase depth–click-pace coupling](theories/failed/s429c-bottom-depth-click-pace.md): `NULL_OR_NO_COUPLING` globally on `118` listed `S429C` tags (`+0.1546 ln ICI/km`, `p_tag = 0.0881`, `4/7` regions, reusing `T-2463` tags); within-whale Stage 3 negative result with no listener claim.

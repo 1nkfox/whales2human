@@ -321,6 +321,27 @@ def evaluate_cohort(
                 "mean_F": float(f_arr.mean()),
                 "diff_M_minus_F": diff_mf,
                 "p_sex": p_sex,
+                "excluded_counts": {k: len(sex_vals.get(k, [])) for k in sorted(sex_vals) if k not in ("M", "F")},
+            }
+            # Post hoc: pool M + PM (Kaikoura coded PM in ListOfTagsUsed.txt) vs F (confounded with region)
+            mpm_arr = np.concatenate([m_arr, np.asarray(sex_vals.get("PM", []), dtype=np.float64)])
+            diff_mpm = float(mpm_arr.mean() - f_arr.mean())
+            pooled_mpm = np.concatenate([mpm_arr, f_arr])
+            nmpm = len(mpm_arr)
+            rng_s2 = np.random.default_rng(seed + 8)
+            cnt2 = 0
+            for _ in range(5000):
+                perm = rng_s2.permutation(pooled_mpm)
+                d = float(perm[:nmpm].mean() - perm[nmpm:].mean())
+                if abs(d) >= abs(diff_mpm) - 1e-15:
+                    cnt2 += 1
+            res["sex_contrast_posthoc_mpm"] = {
+                "n_MPM": len(mpm_arr),
+                "mean_MPM": float(mpm_arr.mean()),
+                "n_F": len(f_arr),
+                "mean_F": float(f_arr.mean()),
+                "diff_MPM_minus_F": diff_mpm,
+                "p_sex": (1 + cnt2) / 5001,
             }
     return res
 
@@ -416,7 +437,9 @@ def main() -> int:
         print(f"    {reg:15s}: n={rv['n_tags']:2d}, mean={rv['mean']:+.4f} (pos={rv['pos']}, neg={rv['neg']})")
     if "sex_contrast" in primary:
         sc = primary["sex_contrast"]
-        print(f"  Sex contrast (S1): M(n={sc['n_M']})={sc['mean_M']:+.4f} vs F(n={sc['n_F']})={sc['mean_F']:+.4f}, diff={sc['diff_M_minus_F']:+.4f}, p_sex={sc['p_sex']:.4f}")
+        print(f"  Sex contrast (S1, planned M vs F): M(n={sc['n_M']})={sc['mean_M']:+.4f} vs F(n={sc['n_F']})={sc['mean_F']:+.4f}, diff={sc['diff_M_minus_F']:+.4f}, p_sex={sc['p_sex']:.4f} (excluded={sc['excluded_counts']})")
+        sp = primary["sex_contrast_posthoc_mpm"]
+        print(f"  Sex contrast (post hoc M+PM vs F): M+PM(n={sp['n_MPM']})={sp['mean_MPM']:+.4f} vs F(n={sp['n_F']})={sp['mean_F']:+.4f}, diff={sp['diff_MPM_minus_F']:+.4f}, p_sex={sp['p_sex']:.4f}")
     print(fmt("Guard G1 (core >=0.85)", g1))
     print(fmt("Guard G2 (all tags)", g2))
     print(fmt("Guard G3 (Spearman rho)", g3))
