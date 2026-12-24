@@ -2,13 +2,13 @@
 
 **Sperm whales that hunt near one seafloor recorder resemble each other in four ways: course, depth, click pace, and whether they are going down or up.** The likeness fades over some six hours and is gone after three days.
 
-**So whales heard earlier foretell a little how the next one will hunt.** We foretold a whale from those heard 12 to 90 minutes before it. The squared error fell by 13% for its course, 18% for its depth and 15% for its pace. With only those that are too far away to be the same animal at 2 m/s it fell by 10%, 4% and 6% ([forecast](#a-forecast-that-looks-only-back)). **The forecast tells the hour and not the whale:** one common value for all whales of a recording does as well.
+**So whales heard earlier foretell a little how the next one will hunt.** We foretold a whale from those heard 12 to 90 minutes before it. The squared error fell by 13% for its course, 18% for its depth and 15% for its pace. With only those that are too far away to be the same animal at 2 m/s it fell by 8%, 3% and 6% ([forecast](#a-forecast-that-looks-only-back)). **The forecast tells the hour and not the whale:** one common value for all whales of a recording does as well.
 
 **This is no sign that they listen.** It fits a cause that all whales of a place and an hour share, and we do not know which. Whales heard in the same minutes are a little more alike than whales half an hour apart in one set of seasons and not in the other.
 
 Owner @abarsegov, with a Claude Code agent. The sharing of "down or up" is new and was a [planned test](../experiments/moves-together/plan.md). The comparison of the four and the forecast were made after it and are **exploratory**. All these recordings had been used before for other questions. Blake Escarpment gives 86 to 88% of the weight, and 92 to 96% among whales too far apart to be one. @siriusfreak and @sergey-nechaev recomputed the test and the tables from our published values on 23 December 2026, each with a program of their own, and got the same numbers. The wording was narrowed after that.
 
-> **Range corrected on 2026-12-23, no verdict changes.** Our programs made whales slightly too near, as @GusevV1987 [found](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637). The numbers on this page are as first scored. With the [right range](https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/adeon/range-fix.md) the planned test gives **+0.15 (0.06 to 0.30)**, the likeness an hour apart +0.30 for course, +0.25 for depth, +0.16 for down or up and +0.36 for pace, and the forecast takes off 13%, 18%, 5% and 15%, or with far whales only 8%, 3%, 2% and 6% ([tables and outputs](../experiments/moves-together/range-fix/)). For down or up the far whales alone no longer help for certain, -1.5% (-6.2 to +0.5).
+> **Range corrected on 2026-12-23, no verdict changes.** Our programs made whales slightly too near, as @GusevV1987 [found](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637). The numbers above and the forecast table have the right range. The other tables are as first scored. With the [right range](https://github.com/abarsegov/whales2human/blob/5b403ccf4090797011a107de02b28685d68a4d74/experiments/adeon/range-fix.md) the planned test gives **+0.15 (0.06 to 0.30)**, the likeness an hour apart +0.30 for course, +0.25 for depth, +0.16 for down or up and +0.36 for pace, and the forecast takes off 13%, 18%, 5% and 15%, or with far whales only 8%, 3%, 2% and 6% ([tables and outputs](../experiments/moves-together/range-fix/)). For down or up the far whales alone no longer help for certain, -1.5% (-6.2 to +0.5).
 
 ![Likeness of two whales in course, depth, going down or up, and click pace. High in the same recording, somewhat lower up to 1.5 hours, near 0.1 to 0.2 up to 6 hours, zero after three days. Whales too far apart to be one animal show the same.](../experiments/moves-together/hour.png)
 
@@ -80,12 +80,12 @@ The tables above treat earlier and later whales alike, as @siriusfreak pointed o
 
 | Squared error, 2017-2018 and 2019-2020 | All earlier whales | Only those too far away to be the same one |
 | --- | --- | --- |
-| Course | **-13%** (-16 to -9) | **-10%** (-13 to -7) |
-| Depth | **-18%** (-24 to -10) | **-4%** (-6 to -1) |
-| Down or up | -5% (-8 to -3) | -2% (-5 to 0) |
-| Pace | **-15%** (-21 to -11) | **-6%** (-12 to -2) |
+| Course | **-13%** (-17 to -9) | **-8%** (-11 to -5) |
+| Depth | **-18%** (-24 to -10) | **-3%** (-4 to -1) |
+| Down or up | -5% (-7 to -3) | -2% (-6 to 0) |
+| Pace | **-15%** (-21 to -11) | **-6%** (-11 to -2) |
 
-Made after the likeness was known, so a gain was expected. The left column includes whales that came back. The right one leaves out near companions too, and its weights come from few days. No sound enters beyond where, how deep and how fast a whale clicks.
+With the right range ([output](../experiments/moves-together/range-fix/review.txt)). As first scored the far whales gave -10%, -4%, -2% and -6%. Made after the likeness was known, so a gain was expected. The left column includes whales that came back. The right one leaves out near companions too, and its weights come from few days. No sound enters beyond where, how deep and how fast a whale clicks.
 
 **It does not tell the whales of one recording apart.** @lwroo [gave all whales of a recording the same forecast](https://github.com/DenisSergeevitch/whales2human/pull/2097#issuecomment-7992184979), the mean of theirs, and it did better. We get the same with a [program of our own](../experiments/moves-together/scene.txt).
 
@@ -99,7 +99,7 @@ So the whole gain lies between recordings. Course is left out here, because its 
 
 ## The depth forecast again, by a stricter rule
 
-**This is a repeat on the same recordings and no independent confirmation.** Whales too far away to be the same one gave only 4% for depth above. On 2026-12-24 we asked again with better depths: whole tracks without the way down, every echo [checked](https://github.com/DenisSergeevitch/whales2human/pull/2272), and waits of 1 to 45 minutes. A pair counts only if the later whale is farther away than 2.5 m/s for the wait and 300 m.
+**This is a repeat on the same recordings and no independent confirmation.** Whales too far away to be the same one gave only 3% for depth above. On 2026-12-24 we asked again with better depths: whole tracks without the way down, every echo [checked](https://github.com/abarsegov/whales2human/blob/5b403ccf4090797011a107de02b28685d68a4d74/experiments/adeon/echo-check.md), **and shorter waits, 1 to 45 minutes instead of 12 to 90**. A pair counts only if the later whale is farther away than 2.5 m/s for the wait and 300 m.
 
 | Earlier and later whale, surely two | Correlation of depths (95%) | Later whales, days |
 | --- | --- | --- |
@@ -112,6 +112,15 @@ So the whole gain lies between recordings. Course is left out here, because its 
 - **As a forecast** it takes 12% (7 to 18%) off the squared error, with the coefficient of the first row. In the middle the later whale still lies 121 m from an earlier one.
 - **Attempts to break it** ([output](../experiments/depth-ahead/after.txt)): a limit of 5 m/s leaves +0.32 (0.24 to 0.46), bearings 45 degrees apart or more +0.23 (0.17 to 0.45), without the three heaviest days +0.33 (0.15 to 0.49). A [second program](../experiments/depth-ahead/recount.txt) without shared code gives the same pairs.
 - **Our plan was wrong in one sentence.** It says that no earlier whale of these seasons had been compared with a later one. The table above had done so, by another measure. The plan stands as frozen, with a note.
+- **Much of the gain over the 3% is the shorter wait**, as @DenisSergeevitch found in review. Half of the 3,081 pairs wait 6 minutes or less, and 858 come from one recording. Asked separately ([output](../experiments/depth-ahead/waits.txt)):
+
+  | Pairs | Squared error taken off | Later whales, days |
+  | --- | --- | --- |
+  | Waits under 12 minutes | 14% (7 to 19%) | 544 on 47 |
+  | **Waits of 12 minutes or more** | **2% (-4 to 17%)** | 280 on 20 |
+  | Different recordings | 9% (4 to 18%) | 432 on 30 |
+
+  So the depth of a surely different whale is foretold for some ten minutes. Beyond that we cannot say.
 - **Still one site.** Savannah Deep alone gives +0.16 (-0.18 to 0.55) on 39 later whales.
 
 **Does it add to the whale's own past?** Exploratory, Blake Escarpment, 545 whales on 52 days ([output](../experiments/depth-ahead/own_past.txt)). From a whale's own depth and vertical speed over 150 s we foretell its depth five minutes later. The depth of the others takes another 7% (3 to 12%) off the error left. Two minutes ahead it was [0.1%](https://github.com/DenisSergeevitch/whales2human/pull/2331). Again it is the hour: whales of recordings 15 to 45 minutes away tell as much, and beside them the others of the moment add nothing (0%, -1 to 1%).
