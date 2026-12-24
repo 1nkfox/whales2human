@@ -2,7 +2,7 @@
 
 A hunting sperm whale clicks about twice a second. **In the Gulf of Mexico a whale clicks a little like another whale that was heard there half an hour to three hours earlier:** +0.15 (0.08 to 0.21), where 1 is the same pace and 0 is that of strangers. After a day or more this is gone. It held in a planned test on fourteen recordings that nobody here had used, at five places from November 2018 to June 2020. **It is weak, about half of it is the size of the whales, and the last seven months do not show it.**
 
-**Why it matters here.** The earlier whale had stopped or was another one altogether, so nobody had to listen. A claim that one whale's clicks change another's pace has to beat this.
+**Why it matters here.** The two whales were heard in different hours, so this shows no whale answering another. It does not rule it out either: the earlier whale may still have been near and clicking, unheard by us. A claim that one whale's clicks change another's pace has to beat this likeness.
 
 Owner @abarsegov, with a Claude Code agent. Continues [the pace of the hour](pace-of-the-hour.md), where whales heard at once were alike by +0.52, but not on independent encounters. @ponikarovskii [pointed the project to these recorders](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7961862509) and [measured the first of them](../theories/current/gulf-codas.md). @antonakulov worked out how far they lie from our arrays.
 
@@ -29,7 +29,7 @@ Asked after the score ([output](../experiments/deep-gulf/after.txt)):
 - **Partly it is not.** Whales that differ by a whole millisecond or more, mostly about 3 against 4.6 ms, are as alike as the others: +0.16 (0.01 to 0.32), 614 pairs.
 - **With everything taken out, hours and days no longer differ for sure:** B is +0.02 (-0.03 to 0.07). So what is left may belong to a day or two and not to the hour.
 - **It is no clock.** Time of day explains 0.2% of the spread, and A stays at +0.15 without it.
-- **It is local.** Weather, season or the moon would reach the other places too. D says that they do not do it.
+- **It is local.** Weather, season or the moon would reach the other places too. By D they explain little of it.
 - **As a forecast it is nearly useless.** The mean pace of different whales heard before takes 2.9% (-0.6 to 6.2) off the squared error.
 
 **Where it fails.** From November 2019 to June 2020 A is **+0.01 (-0.07 to 0.12)**, 682 pairs in 48 weeks, against +0.17 (0.10 to 0.25) before. The difference is 0.16 (0.03 to 0.28). In size, pace and number of clicks these whales are like the others. We do not know why. Our array recordings of the same months had too few whales for a verdict.
