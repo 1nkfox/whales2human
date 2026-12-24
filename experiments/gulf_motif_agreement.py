@@ -61,6 +61,15 @@ def main():
     print(f"pairs={len(pairs)} paired_hours={len({p[0][1] for p in pairs})} paired_dates={len({p[1]['date'] for p in pairs})}")
     for key, x, y in pairs:
         print(f"PAIR {key} motif={x['card']}:{x['agree']}:{x['yes']} control={y['card']}:{y['agree']}:{y['yes']} dlevel={x['level']-y['level']:.3f}")
+    matched_ids = {x["card"] for _, a, b in pairs for x in (a, b)}
+    unmatched = {
+        name: sorted(x["card"] for x in eligible if x["motif"] == motif and x["card"] not in matched_ids)
+        for name, motif in (("motif", True), ("nonmotif", False))
+    }
+    print(f"UNMATCHED motif={len(unmatched['motif'])} nonmotif={len(unmatched['nonmotif'])}")
+    for name, cards in unmatched.items():
+        print("UNMATCHED_IDS", name, *cards)
+
     def diff(ps):
         return sum(x["agree"] - y["agree"] for _, x, y in ps) / len(ps) if ps else float("nan")
     if pairs:

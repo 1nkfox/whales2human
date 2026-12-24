@@ -6,6 +6,7 @@ Run from the repository root with:
 import csv
 import hashlib
 import math
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -83,6 +84,20 @@ def main():
     print("independent recount: linked=660/660; eligible=142; motif=9; nonmotif=133")
     print(f"pairs={len(matched)} hours={len({a['hour'] for _, a, _ in matched})} dates={len({a['day'] for _, a, _ in matched})}")
     print(f"agreement motif={ma}/{len(matched)} control={ca}/{len(matched)} difference={(ma-ca)/len(matched):.3f}")
+    remaining_motif = {r["id"] for r in m}.difference(a["id"] for _, a, _ in matched)
+    remaining_control = {r["id"] for r in c}.difference(b["id"] for _, _, b in matched)
+    assert (len(remaining_motif), len(remaining_control)) == (2, 126)
+    print(f"UNMATCHED motif={len(remaining_motif)} nonmotif={len(remaining_control)}")
+    print("UNMATCHED_IDS motif", *sorted(remaining_motif))
+    print("UNMATCHED_IDS nonmotif", *sorted(remaining_control))
+
+    hours = Counter(key[1] for key, _, _ in matched)
+    largest_hour = min(hours, key=lambda hour: (-hours[hour], hour))
+    remaining = [(a, b) for key, a, b in matched if key[1] != largest_hour]
+    left = sum(a["agree"] for a, _ in remaining)
+    right = sum(b["agree"] for _, b in remaining)
+    assert (largest_hour, len(remaining), left, right) == ("2018-07-09T10:55:00", 3, 2, 2)
+    print(f"largest-hour omission {largest_hour}: agreement {left}/{len(remaining)} vs {right}/{len(remaining)}")
     print("votes yes=0/1/2 motif=" + "/".join(str(sum(r["votes"] == x for r in m)) for x in (0, 1, 2)))
     print("votes yes=0/1/2 nonmotif=" + "/".join(str(sum(r["votes"] == x for r in c)) for x in (0, 1, 2)))
     print("verdict: inconclusive; below frozen minimum of 10 pairs across 5 hours and 3 dates")

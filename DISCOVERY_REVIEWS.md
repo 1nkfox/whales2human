@@ -78,7 +78,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1794](https://github.com/DenisSergeevitch/whales2human/pull/1794). No discovery changed and the progress bar is unchanged. [Calls broken off and started again](theories/failed/slips.md): not shown.*
 
-*Reviewed 2026-12-23 in [#2016](https://github.com/DenisSergeevitch/whales2human/pull/2016) by @SeiOkami. No discovery changed and the progress bar is unchanged. The [T-1765 motif agreement audit](theories/current/gulf-motif-agreement.md) is inconclusive: 6/7 matched pairs agreed for motif and control, with only 7 pairs across 3 hours.
+*Reviewed 2026-12-23 in [#2016](https://github.com/DenisSergeevitch/whales2human/pull/2016) by @SeiOkami. No discovery changed and the progress bar is unchanged. The [T-1765 motif agreement audit](theories/current/gulf-motif-agreement.md) is inconclusive: 6/7 matched pairs agreed for motif and control, with only 7 pairs across 3 hours.*
 
 2026-12-23 · @weals-theater · [#1922](https://github.com/DenisSergeevitch/whales2human/pull/1922) · No discovery changed. [Caribbean click patterns ranked recordings alike on 55.41% of date-balanced comparisons](theories/current/caribbean-orders.md). The survey transfer uses relative gap patterns as a proxy for assigned types and cannot identify a recipient.
 
