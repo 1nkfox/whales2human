@@ -7,7 +7,7 @@
 | Where | It says | The quoted page says today | Does the conclusion there survive? |
 | --- | --- | --- | --- |
 | [w01-rhythm-template.md](../../theories/current/w01-rhythm-template.md), line 100 | Pacific .27 against .56 | [last-gap.md](../../theories/current/last-gap.md): .29 and .57, after 3,077 lost calls came back | Yes |
-| [surface-opening.md](../../theories/current/surface-opening.md), line 159 | A second companion bends down a median 7.9 s after the first | [who-bends-first.md](../../theories/current/who-bends-first.md): 4.3 s, without a tag that had slipped | Yes. It names a rival, and the rival stays |
+| [surface-opening.md](../../theories/current/surface-opening.md), line 159 | A second companion bends down a median 7.9 s after the first | [who-bends-first.md](../../theories/current/who-bends-first.md): 4.3 s on the same ten pairs. A tag had slipped, and the bend is now measured from the level of each tag | Yes. It names a rival, and the rival stays |
 | [shared-turn.md](../../theories/current/shared-turn.md), line 44 | "no common changes within minutes" | [shared-course.md](../../discoveries/shared-course.md): that test could hardly have seen them. A later test found no sign of strong copying, and weaker copying is not excluded | In part. The contrast with the hour is less sure |
 
 These are pages of others, so we did not edit them. Their authors can take the values from the table.
