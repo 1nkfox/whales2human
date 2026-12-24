@@ -214,7 +214,7 @@ eligibility and targets at t. Each entry is **Brier gain / log gain** per tick.
 | Older | −.000007 / +.000059 | +.000299 / +.001643 | −.000008 / −.000018 | −.000060 / −.000365 |
 | May pooled | +.000024 / +.000180 | +.000398 / +.002694 | −.000014 / −.000003 | +.000010 / +.000029 |
 | 20 May | +.000064 / +.000306 | +.000921 / +.004813 | −.000023 / −.000027 | −.000001 / −.000057 |
-| 23 May | −.000026 / +.000022 | −.000259 / +.000032 | −.000002 / +.000003 | **+.000023 / +.000137** |
+| 23 May | −.000026 / +.000022 | −.000259 / +.000032 | −.000002 / +.000028 | **+.000023 / +.000137** |
 
 The real early indicator beats displacement on both pooled cohorts.
 **On 23 May the displaced indicator does better on both losses.** The
