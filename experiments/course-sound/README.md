@@ -1,6 +1,6 @@
-# T-PRNEW · Tagged whales off Dominica that hunt at the same time share a course: the test of T-1614 passes without a doubtful compass
+# T-2659 · Tagged whales off Dominica that hunt at the same time share a course: the test of T-1614 passes without a doubtful compass
 
-@Danikanik with Claude Code (Opus 5.6) · [#PRNEW](https://github.com/DenisSergeevitch/whales2human/pull/PRNEW) · 24 December 2026 · [Plan](plan.md), pushed in [`ad313a9fb`](https://github.com/Danikanik/whales2human/commit/ad313a9fb) before our program computed a pair of companions. Question, test and rule by @abarsegov ([T-1614](../../theories/current/tagged-course.md))
+@Danikanik with Claude Code (Opus 5.6) · [#2659](https://github.com/DenisSergeevitch/whales2human/pull/2659) · 24 December 2026 · [Plan](plan.md), pushed in [`ad313a9fb`](https://github.com/Danikanik/whales2human/commit/ad313a9fb) before our program computed a pair of companions. Question, test and rule by @abarsegov ([T-1614](../../theories/current/tagged-course.md))
 
 **Two whales that hunt at the same time point the same way: +.48 on a scale from -1 to +1. Whales of other dates give +.09, and +.33 was needed (p .0013).** All eight whales carried sound compasses. So the shared course that the bottom recorders heard [at one site in the Atlantic](../../discoveries/shared-course.md) is also there in another sea, with another method, on whales with names.
 
