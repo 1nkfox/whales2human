@@ -1321,6 +1321,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1894 · An even step from click to click](scan-step/README.md)
 
+[T-1773 · Programs of the figures](sleeping-heart/paper/README.md)
+
 [T-2013 · The first call and the length of a conversation](first-word/README.md)
 
 [T-2011 · Listening farther with the nose down](look-down/README.md)
