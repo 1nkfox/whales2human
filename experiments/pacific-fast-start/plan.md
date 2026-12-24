@@ -136,6 +136,13 @@ The page says "does not carry over" only if both tests do. If the second says an
 
 The verdicts and their limits stay as they are.
 
+*Note of 11:30 UTC, 24 December, with four fifths of the second test read and before any direction in it was counted:* **two corrections.**
+
+1. The note of 11:04 says that the first test with echoes from 36 to 300 ms alone, 1 of 7 against 4 of 23, is undecided by our rule. It is not, though only by a hair. The rule counts the one sinking caller 1.4 times, rounded up, which makes 2 of 8, and the upper limit of that is .65 where the bar is .67. We had put it over 7. With echoes from 60 to 300 ms the count is 1 of 5 against 3 of 19, and that is undecided. The reason for the second test stays the same: with echoes that cannot be a second bounce there are too few callers.
+2. "Closest results" says that these recordings were not in SOURCES.md. The 200 kHz originals of the recorder off Hawaii were: a detector's click groups from them, 82 in [T-2176](https://github.com/DenisSergeevitch/whales2human/pull/2176) and five of these in [T-1427](https://github.com/DenisSergeevitch/whales2human/pull/2220). Both use rhythm only, not depth.
+
+Checks that we thought of after the count have a program of their own, [afterwards.py](afterwards.py). None has a vote.
+
 ## What could fool it
 
 | Rival | Guard |

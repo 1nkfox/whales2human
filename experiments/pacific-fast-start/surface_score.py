@@ -62,17 +62,25 @@ def sample(E):
     return out
 
 
+def planned(V, looks):
+    """The planned count by kind: callers judged clear, those going down and coming up among them, and what the look gave."""
+    out = {}
+    for k, _ in KINDS:
+        see = lambda r: looks.get((r["file"], r["at_s"])); go = [r for r in V[k] if way(r)]; stay = [r for r in V[k] if not way(r)]; q = [see(r) == "call" for r in stay if see(r)]; good = [r for r in go if see(r) == "call"]
+        rest = round(sum(q) / len(q) * len(stay)) if q else 0; out[k] = sum(way(r) > 0 for r in good), len(good) + rest, sum(way(r) < 0 for r in good), f"moving {len(go)}, clear {len(good)}; not moving {len(stay)}, looked at {len(q)}, clear {sum(q)}, so about {rest} of all"
+    return out
+
+
+def looked(d): return {(r["file"], r["at_s"]): r["call"] for r in csv.DictReader(open(os.path.join(d, "surface_looks.csv")))}
+
+
 def main(d, count=False):
-    read = lambda f: list(csv.DictReader(open(os.path.join(d, f)))); fresh, mixed, new, R = encounters(d); V = votes(fresh)
+    fresh, mixed, new, R = encounters(d); V = votes(fresh)
     print(f"{len(new)} calls pass the checks, {len(R)} with enough clicks after them. {len(fresh)} encounters that the first test did not touch: {len(V[True])} with a fast start, {len(V[False])} with a slower one. {len(mixed)} more that it did.")
     if count: return
-    looks = {(r["file"], r["at_s"]): r["call"] for r in read("surface_looks.csv")}; T = {}
-    print("\nThe blind look, at every vote that moves and at as many that do not:")
-    for k, name in KINDS:
-        see = lambda r: looks.get((r["file"], r["at_s"])); go = [r for r in V[k] if way(r)]; stay = [r for r in V[k] if not way(r)]; q = [see(r) == "call" for r in stay if see(r)]; good = [r for r in go if see(r) == "call"]
-        rest = round(sum(q) / len(q) * len(stay)) if q else 0; T[k] = (sum(way(r) > 0 for r in good), len(good) + rest, sum(way(r) < 0 for r in good))
-        print(f"  {name:12s} moving {len(go)}, clear {len(good)}; not moving {len(stay)}, looked at {len(q)}, clear {sum(q)}, so about {rest} of all")
-    (a, n, au), (c, m, cu) = T[True], T[False]; lo, hi = ratio(a, n, c, m); p = one.fisher(a, n - a, c, m - c)
+    T = planned(V, looked(d)); print("\nThe blind look, at every vote that moves and at as many that do not:")
+    for k, name in KINDS: print(f"  {name:12s} {T[k][3]}")
+    (a, n, au, _), (c, m, cu, _) = T[True], T[False]; lo, hi = ratio(a, n, c, m); p = one.fisher(a, n - a, c, m - c)
     verdict = "CARRIES OVER" if p <= .05 and a >= 2 / 3 * (a + au) else "DOES NOT CARRY OVER" if p > .05 and hi * WORSE < TAGS else "UNDECIDED"
     print("\nSECOND TEST. First call of each kind in an encounter, clear calls only. Is the caller seen going down in the next minute?")
     print(f"  fast start   {a} of {n} ({a / n:.1%}), coming up {au}\n  slower start {c} of {m} ({c / m:.1%}), coming up {cu}\n  ratio {a / n / (c / m) if c else math.inf:.2f}, 95% limits {lo:.2f} to {hi:.2f}, one-sided p {p:.2f}")
