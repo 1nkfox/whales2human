@@ -82,7 +82,7 @@ So **six new seasons in three seas** decide.
 ## What was already seen
 
 - The results of T-2496 (Gulf of Mexico) and T-1929 (Gulf of California, by the hour).
-- For the new seasons: numbers of whales, positions and steps, how fast single whales go (median 34 to 71 km a day), and **on how many days each pair was within 20 km**. One thing leaks: some pairs stayed near for a week or more (Bahamas 2009, 10 days. Bahamas 2012, up to 7. Azores 2024, one pair 21). Whales that go 40 km a day and stay that near must have moved much alike. **So a "yes" for some of these seasons was likely before the score.** Not seen: the size in any season, the comparison, and how much seasons differ.
+- For the new seasons: numbers of whales, positions and steps, how fast single whales go (median 32 to 63 km a day in the six seasons that count), and **on how many days each pair was within 20 km**. One thing leaks: some pairs stayed near for a week or more (Bahamas 2009, 10 days. Bahamas 2012, up to 7. Azores 2024, one pair 21). Whales that go 40 km a day and stay that near must have moved much alike. **So a "yes" for some of these seasons was likely before the score.** Not seen: the size in any season, the comparison, and how much seasons differ.
 - The paper on Mauritius says that eight whales left the island on one date. Not used.
 
 ## Would it notice?
