@@ -143,6 +143,7 @@ We compared five ways to measure a lasting shift before writing the plan, on mad
 
 ## Limits
 
+- **One year decides the verdict.** @DenisSergeevitch [rebuilt](https://github.com/DenisSergeevitch/whales2human/pull/2624#pullrequestreview-6498332952) all years to 2022 from the sources and gets our numbers. Without 2023 the shift is 84 km, and p is .027 in his count and .021 in [ours](../../experiments/line-robbing-spread/without_2023.txt) ([program](../../experiments/line-robbing-spread/without_2023.py)), both over the limit of .015. With 2023 it is 87 km and .0145. [The stations of 2023](../../experiments/line-robbing-spread/stations-2023.csv) are in the folder so that this year can be checked too.
 - **A wandering map is not ruled out.** If whales or fish shift and partly shift back over years, the test says "lasting" in 10 to 15% of made-up cases, and a shift this large comes in about a third.
 - **Boats are not tested.** Whales follow fishing, and we did not use where the commercial fleet fished. [Closed traps took 15% of the catch on fixed gear in 2017 and 84% in 2023](https://apps-afsc.fisheries.noaa.gov/Plan_Team/2023/sablefish_appE.pdf), which takes hooks away from whales.
 - No whale was named. The same whale may count at several stations and in many years.
