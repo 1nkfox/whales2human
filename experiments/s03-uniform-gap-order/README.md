@@ -7,8 +7,11 @@
 **Inconclusive.** Ordered gaps yielded **0.5122 AUC** versus **0.5304**
 for sorted gaps on 243 codas and 360 opposite-label pairs across 19 dates.
 The equal-date gain was −0.0182 (95% date bootstrap interval −0.1232 to
-+0.0805). The upper endpoint includes the planned gain of +0.05, and
++0.0805). The interval includes the planned gain of +0.05, and
 omitting 10 April changes the point estimate to +0.0105.
+The interval extends about 0.10 AUC in either direction from the estimate,
+so these dates offer limited power to detect a +0.05 gain under the rule
+that the lower endpoint must exceed zero.
 
 ## Comparison
 
