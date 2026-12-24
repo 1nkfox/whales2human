@@ -1,4 +1,4 @@
-# T-NEW · Three more pairs for the lead of T-1229
+# T-2501 · Three more pairs for the lead of T-1229
 
 **Repeated by the rule written down beforehand, on five cases only.** Two sperm whales begin a hunt 3 to 15 minutes apart, and one falls silent. In these five cases the other then ended its own hunt 2.6 minutes sooner than in its own other hunts that got as old. By chance we would expect 0.1 minutes later (p = .038, limit .05).
 
@@ -6,7 +6,7 @@
 
 **It does not show that a whale responds to silence.** Counted from ten minutes *before* the silence, the shortening is as large (-2.5 minutes, p = .037). Whales that like to come up together would look the same.
 
-@Danikanik · [#PR](PRURL) · plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/three-more-pairs/plan.md) · [output](../../experiments/three-more-pairs/output.txt) · [replay](../../experiments/README.md#three-more-pairs)
+@Danikanik · [#2501](https://github.com/DenisSergeevitch/whales2human/pull/2501) · plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/three-more-pairs/plan.md) · [output](../../experiments/three-more-pairs/output.txt) · [replay](../../experiments/README.md#three-more-pairs)
 
 ## Why these pairs
 
