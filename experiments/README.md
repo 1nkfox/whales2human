@@ -32563,6 +32563,17 @@ python -B experiments/coda_806_check.py /path/to/Results.xlsx
 
 Expect 1,282, 774, 485 and 38 targets respectively, with H4 product .02886 vs −.00751 delayed. Every one-date omission keeps positive gains. The first script also prints primary date scores and 95% paired date intervals. Expect H2 gains of .0858 to .5111 over pooled peers and −.0129 to .2766 over combined history. Removing 7 February 2005 leaves H4 gains of .00157 over zero and .00418 over delayed, both below .01. A separate script refilters each earlier history directly, uses a count identity for multiclass Brier and reconstructs per-row weights. It caught an initial H4 coding error that restricted the calculation to 1+1+3 (10 pairs, both means zero). Applying the planned all-length rule gives matching means to eight decimals on all four tests. No thresholds changed.
 
+## Keeping the early starts
+
+[T02 · #2541](../theories/failed/early-return.md) · [Plan and later checks](early-return-plan.md). Tested with Python 3.12.10, NumPy 2.5.1 and SciPy 1.18.1. Use the [same external inputs as #1820](#acceleration-at-the-first-click). Keep [S01 and S19A](wearer-join.sha256) at the two manifest paths under D. Put [S06 v2](../SOURCES.md#s06-depth-and-posture) under D/S06 with the [sensor filenames](translator/sensors.sha256) for 106a/b, 114b, 119a, 061b, 078a/b, 085a, 090a/b, 091b, 097a, 100a/b, 103a, 115b and 134a. Extract the LF version of [the wear table](behaviour-labels/deployments.csv) into D. The script checks input hashes. From the repository root in a POSIX shell with D set to a fresh external input directory containing the data, run
+
+```sh
+git show HEAD:experiments/behaviour-labels/deployments.csv > "$D/deployments.csv"
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/early_return.py "$D"
+```
+
+Expect 1,002 pauses, 959 returns before screening and 5,642 decisions. Date columns give date, decisions, early starts, on-time starts, exposed decisions, log and Brier losses in the order printed. For B, context and recent clicks the first three mean log losses round to .354960, .355602 and .355623. Expect `failed` twice, 471 returns in both bands and `depth 10 pass True` for the separate coverage check. No manual scoring.
+
 ## Acceleration at the first click
 
 [T02 · #1820](../theories/failed/click-edge.md) · [Plan and subsequent checks](click-edge/plan.md).
