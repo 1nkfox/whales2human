@@ -1,9 +1,11 @@
 """Independent arithmetic check of pair_depth_boundary.py output."""
 import csv
 import hashlib
-import math
+from collections import defaultdict
 from decimal import Decimal
+from itertools import product
 from pathlib import Path
+from statistics import mean
 
 import numpy as np
 from scipy.io import loadmat
@@ -12,6 +14,49 @@ from scipy.io import loadmat
 def read_csv(path):
     with path.open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+MEASURES = ("gap_change", "a_contribution", "b_contribution")
+FIELDS = tuple(f"{prefix}_{metric}" for prefix in ("unclipped", "clipped") for metric in MEASURES)
+
+
+def describe(rows):
+    columns = list(zip(*rows))
+    signs = [(sum(x > 1e-12 for x in column),
+              sum(abs(x) <= 1e-12 for x in column),
+              sum(x < -1e-12 for x in column)) for column in columns]
+    return signs, tuple(mean(column) for column in columns)
+
+
+def column_means(rows):
+    return tuple(mean(column) for column in zip(*rows))
+
+
+def rounded(values):
+    return " ".join(f"{x:+.6f}" for x in values)
+
+
+def summarize(dates, grid):
+    print("review summary order: raw gap/A/B, floored gap/A/B")
+    for day, rows in sorted(dates.items()):
+        signs, means = describe(rows)
+        print(day, "n", len(rows), "signs (+,0,−)", signs, "means m", rounded(means))
+        value_ranges = [tuple(means[k] for k in (0, 3))
+                        for means in (column_means(values) for values in grid[day].values())]
+        print(day, "shared-offset gap-mean range m",
+              rounded([x for column in zip(*value_ranges) for x in (min(column), max(column))]))
+        columns = tuple(zip(*(row for values in grid[day].values() for row in values)))
+        print(day, "individual gap range m",
+              rounded([x for k in (0, 3) for x in (min(columns[k]), max(columns[k]))]))
+    nominal = {day: column_means(rows) for day, rows in dates.items()}
+    all_rows = [row for rows in dates.values() for row in rows]
+    print("pooled nominal signs", describe(all_rows)[0])
+    print("equal-date means m", rounded(column_means(nominal.values())))
+    for day in sorted(nominal):
+        print("omit", day, "equal-date means m",
+              rounded(column_means([means for date, means in nominal.items() if date != day])),
+              "pair-pooled means m",
+              rounded(column_means([row for date, rows in dates.items() if date != day for row in rows])))
 
 
 def main(root):
@@ -40,6 +85,10 @@ def main(root):
     floor_flips, grid_flips = [], []
     sign_sets = {}
     floor_config_flips = [0, 0, 0]
+    nominal_by_date = defaultdict(list)
+    grid_by_date = defaultdict(lambda: defaultdict(list))
+    pivotal_b_shares = []
+    expected_offsets = set(product(range(-2, 3), repeat=2))
     for pair in pairs:
         a, b = source[int(pair["a_row"])], source[int(pair["b_row"])]
         expected_tags = (a["REC"][2:6], b["REC"][2:6])
@@ -75,6 +124,7 @@ def main(root):
         keys = (pair["a_row"], pair["b_row"])
         values = [r for r in bracket if (r["a_row"], r["b_row"]) == keys]
         assert len(values) == 25
+        assert {(int(r["a_offset_samples"]), int(r["b_offset_samples"])) for r in values} == expected_offsets
         signs = [set() for _ in range(6)]
         for r in values:
             da, db = int(r["a_offset_samples"]), int(r["b_offset_samples"])
@@ -84,6 +134,7 @@ def main(root):
             b1 = float(np.median(tags[expected_tags[1]][idxs[1]+db+41:idxs[1]+db+51]))
             raw_v = (a0,b0,a1,b1)
             clipped_v = tuple(max(0.0,v) for v in raw_v)
+            recomputed = []
             for prefix, v in (("unclipped", raw_v), ("clipped", clipped_v)):
                 x0,y0,x1,y1=v
                 gap=abs(x0-y0)-abs(x1-y1)
@@ -93,6 +144,13 @@ def main(root):
                 assert abs(ca-float(r[prefix+"_a_contribution"])) < 1e-12
                 assert abs(cb-float(r[prefix+"_b_contribution"])) < 1e-12
                 assert abs(ca+cb-gap) < 1e-10
+                recomputed.extend((gap, ca, cb))
+            grid_by_date[pair["date"]][da, db].append(tuple(recomputed))
+            if keys == ("2151", "2436"):
+                pivotal_b_shares.append((recomputed[2], recomputed[5]))
+            if (da, db) == (0, 0):
+                assert all(abs(value - float(pair[field])) < 1e-12 for value, field in zip(recomputed, FIELDS))
+                nominal_by_date[pair["date"]].append(tuple(recomputed))
             raw_vals=[float(r[k]) for k in ("unclipped_gap_change","unclipped_a_contribution","unclipped_b_contribution")]
             clip_vals=[float(r[k]) for k in ("clipped_gap_change","clipped_a_contribution","clipped_b_contribution")]
             for j,(u,f) in enumerate(zip(raw_vals,clip_vals)):
@@ -118,6 +176,12 @@ def main(root):
               "raw positive", sum(float(r["unclipped_gap_change"])>1e-12 for r in vals),
               "floored positive", sum(float(r["clipped_gap_change"])>1e-12 for r in vals),
               "B raw/floored signs", sorted(sign_sets[ids][2]), sorted(sign_sets[ids][5]))
+
+    summarize(nominal_by_date, grid_by_date)
+    raw, floored = zip(*pivotal_b_shares)
+    assert len(raw) == 25 and all(x < -1e-12 for x in raw)
+    assert sum(abs(x) <= 1e-12 for x in floored) == 5 and all(x <= 1e-12 for x in floored)
+    print("2151/2436 B-share raw/floored min/max m", rounded((min(raw), max(raw), min(floored), max(floored))))
 
 
 if __name__ == "__main__":

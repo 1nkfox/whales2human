@@ -46313,7 +46313,7 @@ python3 -I experiments/pair_depth_boundary.py "$D"
 python3 -I experiments/pair_depth_boundary_check.py "$D"
 ```
 
-Expected: 127 pairs, 3,175 bracket configurations. Floor clipping reverses nominal gap sign once. Across configurations, unclipped/floored gap signs vary in 26/25 pairs; A-share signs in 12/12; B-share signs in 9/10. In 2151/2436, raw gap changes span −0.089 to +0.047 m (5/25 positive), while floored gap is positive in all 25; B-share signs vary. In 1350/1501, B-share signs also vary. These are exploratory diagnostics on spent dates, not sensor-accuracy estimates.
+Expected: 127 pairs, 3,175 bracket configurations. Floor clipping reverses nominal gap sign once. Across configurations, unclipped/floored gap signs vary in 26/25 pairs; A-share signs in 12/12; B-share signs in 9/10. In 2151/2436, raw gap changes span −0.089 to +0.047 m (5/25 positive), while floored gap is positive in all 25. Its raw B share is always negative (−1.465 to −0.698 m), and the floored B share is negative or zero. In 1350/1501 both versions of the B share change sign. The checker also prints the nominal and bracketing date summaries in the [report](../theories/current/convergence.md#review-recount-of-the-nominal-and-bracketing-results). These are exploratory diagnostics on spent dates, not sensor-accuracy estimates.
 
 ## Hawaii false-alarm place-cap audit
 
