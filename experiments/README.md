@@ -41922,6 +41922,17 @@ python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
 
 Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes. The checks after the score give −0.0699 s with log depth and 29 codas credited twice.
 
+## Run twice
+
+[Do merged programs print the same numbers twice?](run-twice/README.md) · [Plan](run-twice/plan.md) · [All commands](run-twice/runs.csv) · [The error in T-1268](run-twice/shared-pause.txt)
+
+```sh
+python3 experiments/run-twice/scan.py                 # loops over sets in programs with random numbers, DRAWS where the draw is inside
+for h in 0 1 2; do PYTHONHASHSEED=$h python3 experiments/shared_pause.py "$D" | grep PERMUTATION; done   # 1/1000 each time
+```
+
+Leave out `-I` when you set `PYTHONHASHSEED`, since `-I` ignores it. S19A only for the second command, about 10 s a run on eight cores.
+
 ## Two overlapping openings
 
 [T02 · Which sounds could arrive in time?](../theories/current/prefix-tracks.md) · [Screen](prefix-tracks-plan.md) · [Three other phones](prefix-phones-plan.md) · [Missing partners](prefix-partners-plan.md) · [Counts and controls](prefix-checks.md) · [Geometry](prefix-geometry.md) · @ZabelinK with OpenAI Codex
@@ -41960,14 +41971,3 @@ Expected output:
 
 A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
 
-
-## Run twice
-
-[Do merged programs print the same numbers twice?](run-twice/README.md) · [Plan](run-twice/plan.md) · [All commands](run-twice/runs.csv) · [The error in T-1268](run-twice/shared-pause.txt)
-
-```sh
-python3 experiments/run-twice/scan.py                 # loops over sets in programs with random numbers, DRAWS where the draw is inside
-for h in 0 1 2; do PYTHONHASHSEED=$h python3 experiments/shared_pause.py "$D" | grep PERMUTATION; done   # 1/1000 each time
-```
-
-Leave out `-I` when you set `PYTHONHASHSEED`, since `-I` ignores it. S19A only for the second command, about 10 s a run on eight cores.
