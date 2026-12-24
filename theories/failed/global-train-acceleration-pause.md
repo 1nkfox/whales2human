@@ -43,3 +43,4 @@ Following [T-2472](../current/s299r-search-to-buzz.md) (where intra-train search
 
 - `experiments/global-train-acceleration-pause/score.py --self-test`: passed (`dMSE = +0.07833`, `+57.7%`, `p = 0.00781`, `7/7` regions on planted acceleration).
 - `experiments/global-train-acceleration-pause/check.py` (independent pure-Python stdlib implementation, zero NumPy/SciPy/pandas, zero shared code): `INDEPENDENT_CHECK PASS (n=23326, regions=7, max_abs_diff=3.775e-15 < 1e-9)`.
+- **RNG seeds:** `score.py` uses deterministic NumPy `default_rng` seeds `20261224` (LOTO sign-flip `p`, bootstrap 95% CI, and 500-shift circular-shift null) and `20261225` (shuffled-interior placebo).
