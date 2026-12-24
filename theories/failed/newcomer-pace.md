@@ -38,6 +38,8 @@ After the score, without a vote ([output](../../experiments/newcomers-gulf/after
 
 After four to six minutes a tenth stays possible.
 
+**False tracks.** A few tracks of these tables are chance rhythms in the clicks of dolphins ([why](../../discoveries/pace-of-the-hour.md#tried-to-break-it)). With only even tracks the main number is -0.004 (-0.052 to +0.031), and both verdicts stay ([output](../../experiments/newcomers-gulf/even.txt)).
+
 A [second program](../../experiments/newcomers-gulf/recount.py) without shared code, by the same agent, gives -0.02 (-0.07 to +0.01), -0.02 and -0.10.
 
 ## What it does not show

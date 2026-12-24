@@ -8,6 +8,7 @@ python3 join.py count
 python3 join.py power
 python3 join.py score
 python3 after.py
+python3 even.py
 python3 recount.py
 ```
 
