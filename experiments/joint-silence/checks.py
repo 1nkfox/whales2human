@@ -44,6 +44,19 @@ def twins(F, M):
     return out, n
 
 
+def closest(F, M):
+    """middle difference of the paces of each scored pair with 8 shared steps or more, and whether it ends together"""
+    o = []
+    for _, x, y, z in F:
+        for i, j in zip(*np.triu_indices(len(x), 1)):
+            if abs(z[i] - z[j]) >= js.APART and min(y[i], y[j]) - max(x[i], x[j]) >= js.SHARED:
+                a, b = M[x[i], y[i], z[i]], M[x[j], y[j], z[j]]
+                t = set(a) & set(b)
+                if len(t) >= 8:
+                    o.append((np.median([abs(a[q] - b[q]) for q in t]), abs(y[i] - y[j]) <= js.NEAR))
+    return np.array(o)
+
+
 def ratio(F):
     e = [f[2] for f in F]
     v = [js.tables(F, e, near=w)[1:] for w in (300.0, 600.0)]
@@ -60,6 +73,8 @@ def main(data, sites):
     go = lambda name, F: print(name + ":", js.text(js.result(*js.tables(F, [f[2] for f in F])[1:])))
     G, n = twins(F, M)
     go(f"1. without {n} pairs of the same intervals", G)
+    c = closest(F, M)
+    print(f"   {len(c)} pairs can be compared. Paces within 1%, 3%, 5%: " + ", ".join(f"{(c[:, 0] < v).sum()} pairs, {c[c[:, 0] < v, 1].sum():.0f} with near ends" for v in (.01, .03, .05)))
     level = [[L.get(k, np.nan) for k in zip(*f[1:])] for f in F]
     mid = np.nanmedian(np.concatenate(level))
     for name, sign in (("loud", 1), ("faint", -1)):
