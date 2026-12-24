@@ -5433,6 +5433,28 @@ absolute error in ms is −8.395 and −7.005 by origin, +2.450 and
 indices, lag separation in bins, the three assignment scores, then
 own and blended error by origin followed by both errors by assignment.
 No manual choices or saved waveforms.
+
+## Which side after faster clicks
+
+[T-2444](../theories/failed/faster-side.md) · [plan](faster-side-plan.md) · [S-AEON](../SOURCES.md#s-aeon-aeon-recordings). From the project root, use a POSIX shell, Git and Python 3.12 with its standard library. The [pinned tables](https://github.com/abarsegov/whales2human/blob/31643d89919a9adccfbd853b5e5a9df9f125f517/experiments/who) come from @abarsegov's fork. Read raw Git blobs to avoid newline conversion. The program verifies [all 22 SHA-256 values](faster-side.sha256) before reading any rows.
+
+```sh
+set -eu
+d=$(mktemp -d)
+git init -q --bare "$d/source"
+git --git-dir="$d/source" fetch -q --depth=1 --no-tags https://github.com/abarsegov/whales2human.git 31643d89919a9adccfbd853b5e5a9df9f125f517
+mkdir "$d/aeon" "$d/who"
+tr -d '\r' < experiments/faster-side.sha256 | while read -r hash path; do
+  git --git-dir="$d/source" cat-file blob "FETCH_HEAD:experiments/$path" > "$d/$path"
+done
+python3 -I experiments/faster_side.py "$d"
+python3 -I experiments/faster_history.py "$d"
+```
+
+The output gives the file, A and B numbers, cue, side, forecasts, then match and losses or reason to abstain, followed by date and deployment results. Expect 239 forecasts, 122 measured on 39 dates and 32 weeks. The line beginning `all` gives `base=0.2140767 cue=0.2187942`. This starts from published measurements. No raw tracking or manual picks are needed.
+
+The second command only counts earlier matches. Expect 50 repeats in 15 weeks, 27 separate in 12 weeks, 17 unresolved, 145 missing, 2 decoy repeats and `support False`. The later comparison by history stops there.
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
