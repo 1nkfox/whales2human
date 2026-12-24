@@ -24,6 +24,8 @@ All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the tw
 
 [Interval contributions](id-pairaxis.md) show that the second interval contributes most in seven of eight U × 5R1 comparisons. Both transfer checks share one animal with the original pair and use the same test dates.
 
+[Expanding the candidate list](id-pairthird.md) yields one three-name U × 5R1 test. Balanced accuracy falls from 78.82% to 61.81%. After abstentions 20 of the 22 correct suggestions belong to 5562.
+
 ## Replay
 
 Credit Gero, Whitehead and Rendell (Dominica Sperm Whale Project) for [S24G](../SOURCES.md#s24g-identity-cues), and Sharma et al. for [S01](../SOURCES.md#s01-dominica-dialogues). Use Python 3.11 with openpyxl and NumPy. Supply the verified workbook at `../inputs/S24G/gero2016_identity_cues_ici.xlsx` and `../inputs/S01/DominicaCodas.csv`.

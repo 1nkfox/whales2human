@@ -1,9 +1,9 @@
 # What changes when the earlier date supplies the entire roster?
 
-Exploratory extension of pairblind (92965233a) and contextpairs
+Exploratory extension of pairblind (0640ea666) and contextpairs
 (a697c1e91). [#1275](../theories/current/caller-by-type.md) and
 [#1360](../theories/failed/duration-shape.md) used other-day histories.
-Calfarrival (bc718e44c) pooled all earlier dates and markdistractor
+[Calfarrival](https://github.com/alitsvin/whales2human/blob/41191c2d05038c394c0735a714fb071007c2b64d/experiments/id-calfarrival.md) pooled all earlier dates and markdistractor
 removed audio finalists' competitors. Here expand each binary S24G
 comparison in place and then remove return-based selection. Local
 novelty search only.
@@ -30,4 +30,4 @@ both queries and templates and recheck two-candidate eligibility,
 dropping binary cells involving that ID. Mark empty results. No tuning
 or biological inference.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairthird.py ../inputs`.
+Run `python3 -IB experiments/id_pairthird.py ../inputs`.

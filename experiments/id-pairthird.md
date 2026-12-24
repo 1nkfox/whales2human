@@ -1,6 +1,6 @@
 # Only one U 5R1 date pair tests three candidates
 
-[Plan d890d4ff4](id-pairthird-plan.md) · [Code](id_pairthird.py) ·
+[Plan 2fbf54259](id-pairthird-plan.md) · [Code](id_pairthird.py) ·
 [Counts by name and cell](id-pairthird-cells.csv) · [Scores and omissions](id-pairthird-summary.csv)
 
 On 2010-02-01 → 2010-02-11, keeping all three earlier U 5R1 names
@@ -56,4 +56,4 @@ Gero and colleagues supply unit, type and click count. Reused calls
 and dates do not validate physical attribution. Blank scores mean
 no eligible comparisons or no binary baseline.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairthird.py ../inputs`.
+Run `python3 -IB experiments/id_pairthird.py ../inputs`.
