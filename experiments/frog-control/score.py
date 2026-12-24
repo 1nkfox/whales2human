@@ -3,9 +3,8 @@
   score.py FROGS gate                 is the known answer there (own code)
   score.py FROGS frozen [stitch]      next_click.py unchanged, as it was run on whales
   score.py FROGS fair SET [WHALES]    both kinds of chance. SET is stitched, asis, whales or whales13
-  score.py FROGS dose                 coupling in some pairs, or some of the time
+                                      stitched adds the dose and the plants, whales the plants
   score.py FROGS more                 other time scales, delays, clock errors
-  score.py FROGS plants MS [WHALES]   a shift of MS thousandths of a second planted in every gap
 FROGS is the folder with the four zips of inputs.sha256, WHALES the file clall.txt of S429C.
 """
 import multiprocessing
@@ -293,11 +292,11 @@ def fair(s, name):
     show("TRUE CLOCK, wrong clocks as in T-429,", old, s.values(s.full()))
     real = {n: two.zero[n][2] for n in MEASURES}
     show("TRUE CLOCK, two levels,", two.chance, two.unit(real))
-    print("  the whole rule:", rate(two.yes(real)))
+    print("  the whole rule:", rate(two.yes(real)), flush=True)
+    return old, two
 
 
-def dose(s):
-    two = TwoLevels(s)
+def dose(s, two):
     half, real = len(s.pairs) // 2, two.unit({n: two.zero[n][2] for n in MEASURES})
     limit = two.chance["position"].judge(two.near["position"])[0].max()
     for m in range(half + 1):
@@ -337,8 +336,8 @@ def more(raw):
             f"{n} {np.mean([old[n].judge(x[n])[0] for x in v]):.2f}" for n in MEASURES))
 
 
-def plants(s, ms, name, runs=200):
-    two, old = TwoLevels(s), clocks(s)
+def plants(s, old, two, ms, name, runs=200):
+    """A shift of `ms` thousandths of a second planted in every gap of the listener."""
 
     def one(i):
         rng = np.random.default_rng([429, 3, int(10 * ms), i])
@@ -372,13 +371,13 @@ def main(folder, what, *rest):
     elif what == "fair":
         s = whales(rest[1], rest[0] == "whales") if rest[0].startswith("whales") else Set(
             PAIRS, stitch(clicks) if rest[0] == "stitched" else clicks, 2.5, 20)
-        fair(s, rest[0])
-    elif what == "dose":
-        dose(Set(PAIRS, stitch(clicks), 2.5, 20))
+        old, two = fair(s, rest[0])
+        if rest[0] == "stitched":
+            dose(s, two)
+        for ms in {"stitched": (3, 10, 20, 40), "whales": (1, 2, 3, 5)}.get(rest[0], ()):
+            plants(s, old, two, ms, rest[0])
     elif what == "more":
         more(raw)
-    elif what == "plants":
-        plants(whales(rest[1]) if len(rest) > 1 else Set(PAIRS, stitch(clicks), 2.5, 20), float(rest[0]), "whales" if len(rest) > 1 else "frogs")
     else:
         raise SystemExit(__doc__)
 
