@@ -8,11 +8,13 @@
 
 **Most of it is what the place has in common for an hour or two.** Take out what whales in other recordings within two hours foretell, and little is left at either distance: [pace +0.06 near and +0.05 far](../experiments/moves-together/weights.txt). Any value that the whole site shares gives this picture, from one big group or common prey to the sound conditions at the recorder. We cannot tell which.
 
-**Inside the Gulf of Maine the likeness in pace does not reach the next station, 85 km away or more**: +0.03 (-0.03 to +0.10), against +0.41 for two whales of one recording, in a third frozen test. Off the coast the same kind of test, our second, passed too, but [its result hangs on how days are weighed](#how-far-at-most-the-next-station). Between 5 and 85 km we know nothing.
+**How far it reaches is open.** Inside the Gulf of Maine whales at two stations 85 km apart or more show no common pace, +0.03 (-0.03 to +0.10). But two whales heard together there are not shown to share one either, [+0.22 (-0.15 to +0.58)](#the-same-question-inside-one-sea-basin), so no drop is shown. Off the coast they do, +0.33 against +0.05, but [that difference hangs on how days are weighed](#how-far-at-most-the-next-station). Between 5 and 85 km we know nothing.
 
 **It shows no contact between whales**, and rules none out.
 
 > **Corrected on 2026-12-23 after review.** The page had said that whales 3 km apart are "as alike as close neighbours" and that this is "not a matter of close company". A test that finds no difference does not show that there is none, as @RenatBogdanov and @siriusfreak pointed out. @GusevV1987 found a fault in our ranges. With [the right range](#the-range-was-slightly-wrong) all verdicts stay. After the review of @DenisSergeevitch on 24 December the page leads with the pace and with the corrected numbers, and the title no longer names the course.
+>
+> **Corrected again on 2026-12-24.** The second and third test called every two rows of one recording "two whales for certain". A whale that falls silent and starts again gives two rows. @DenisSergeevitch found this. With pairs that were heard at the same time the third test is **not confirmed**, and the second gets a little weaker. The first test had left such pairs out from the start.
 
 Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/moves-together/reach-plan.md) frozen in 46ad075bb before any likeness was sorted by distance in the two test seasons. The seasons had been used before for other questions. @siriusfreak [recounted](https://github.com/DenisSergeevitch/whales2human/pull/2150#pullrequestreview-6481278882) both tests off the coast from our tables with their own code and got every number.
 
@@ -20,7 +22,7 @@ Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/moves-together
 
 ## The test
 
-A seafloor lander tells the direction and the distance of every whale. We took two whales of one recording, at least 15 degrees apart, so they are certainly two. Likeness is 0 for none and about 1 for the same.
+A seafloor lander tells the direction and the distance of every whale. We took two whales of one recording, heard at the same time and at least 15 degrees apart, so they are certainly two. Likeness is 0 for none and about 1 for the same.
 
 | 97.5% intervals, 2017-2018 and 2019-2020 | Closer than 1.5 km | 3 km apart or more | Near less far |
 | --- | --- | --- | --- |
@@ -83,9 +85,9 @@ In pace far whales are alike under every weight. In course the interval starts a
 | **As planned** | +0.31 (+0.22 to +0.43) | +0.02 (-0.07 to +0.12) | **+0.28 (+0.18 to +0.42), held** |
 | Only whales that have both kinds of partner | +0.25 (+0.15 to +0.44) | +0.05 (-0.06 to +0.16) | +0.20 (+0.09 to +0.38) |
 | Without Blake Escarpment | +0.46 (+0.35 to +0.60) | +0.03 (-0.14 to +0.20) | +0.43 (+0.24 to +0.64) |
-| Two whales for certain | +0.41 (+0.30 to +0.54) | +0.05 (-0.12 to +0.18) | +0.36 (+0.20 to +0.56) |
+| Two whales for certain (corrected) | +0.33 (+0.23 to +0.45) | +0.05 (-0.12 to +0.18) | +0.28 (+0.12 to +0.48) |
 
-One whale can be heard twice at one station but not at two. The planned rows do not exclude it. In the last row the two whales of one station are in the same recording, and those of two stations at most 3 hours apart. It stands.
+One whale can be heard twice at one station but not at two. The planned rows do not exclude it. In the last row the two whales of one station are heard at the same time for two minutes or more, 12 degrees apart, and those of two stations at most 3 hours apart ([output](../experiments/moves-together/certain.txt)). It stands with root n. If every pair counts alike nothing is left of it, 0.00 (-0.15 to +0.30). **We had published +0.41 and +0.36 here,** with 6,557 pairs of one recording. 1,752 of them were never heard at the same time and may be one whale. 3,527 are left.
 
 **The first row hangs on the weight of a block.** If every pair counts alike, one station gives +0.13 (+0.08 to +0.27), another +0.07 (-0.01 to +0.16), and the difference is only **+0.05 (-0.02 to +0.21)**. If every block of two days counts alike it is +0.74 (+0.48 to +1.00). Blocks with few pairs are much more alike, and they are also the ones in which one whale is most easily heard twice. @siriusfreak found this, [our own count](../experiments/moves-together/wide-weights.txt) agrees. **So off the coast it is open whether the likeness reaches the next station.**
 
@@ -97,16 +99,16 @@ Only the first row was planned. With root n the difference stands in each season
 
 [Third plan](../experiments/moves-together/gulf-wide-plan.md), frozen in da8ddd548 before any whale in five recorders inside the Gulf of Maine was tracked. A basin with one deep entrance and strong tides is a better place for a common rhythm than an open coast. 1,505 new whales, January 2022 to April 2025, compared with each other and with 5,247 older ones.
 
-| Likeness of click pace, 95% intervals | |
-| --- | --- |
-| One recording, two whales for certain | +0.41 (+0.21 to +0.63) |
-| Same station, within 12 hours | +0.26 (+0.16 to +0.40) |
-| **Another station, 85 km away or more, within 12 hours** | **+0.03 (-0.03 to +0.10)**, 17,500 pairs |
-| **One recording less another station** | **+0.38 (+0.18 to +0.58), held** |
+| Likeness of click pace, 95% intervals | As scored | Heard together, so two for certain |
+| --- | --- | --- |
+| One recording | +0.41 (+0.21 to +0.63), 452 pairs | **+0.22 (-0.15 to +0.58)**, 208 pairs |
+| Same station, within 12 hours, may be one whale | +0.26 (+0.16 to +0.40) | |
+| **Another station, 85 km away or more, within 12 hours** | **+0.03 (-0.03 to +0.10)**, 17,500 pairs | the same |
+| One recording less another station | +0.38 (+0.18 to +0.58) | **+0.18 (-0.17 to +0.53), not confirmed** |
 
-This test is sharper than the one before. A rhythm common to the whole Gulf that carried 20% of the spread in pace would have been seen in 98% of [planted runs](../experiments/moves-together/gulf-wide.txt), and 10% in 70%. **So whales of the Gulf do not follow one clock.** Whatever makes them alike sits at the place, and that includes the recorder and its water.
+**The plan asked about two whales of one recording, and the program did not make sure of two.** It passed, but 127 of its 452 pairs were never heard at the same time. 84 of these lie less than 12 degrees apart, and their likeness is +0.80 (+0.57 to +1.07): most likely one whale that paused. With the rule of [`pace.py`](../experiments/adeon/pace.py), two minutes together and 12 degrees apart, 208 pairs are left and the difference is **not confirmed**, however days are weighed ([program](../experiments/moves-together/certain.py), [output](../experiments/moves-together/certain.txt)). @DenisSergeevitch found this in review. It agrees with [#2022](https://github.com/DenisSergeevitch/whales2human/pull/2022), which had scored the same 1,505 whales with that rule: at four places inside the Gulf the common pace was [not confirmed](shared-pace-north.md#inside-the-gulf), +0.24 (-0.08 to +0.46). This page should have said so.
 
-**This one does not hang on the weight.** One recording less another station is +0.37 (+0.10 to +0.68) if every pair counts alike and +0.41 (+0.17 to +0.66) if every block does. Another station stays at +0.04 to +0.06.
+**What stays is the other half.** Two stations never hold the same whale at once, so the +0.03 does not change. A rhythm common to the whole Gulf that carried 20% of the spread in pace would have been seen in 98% of [planted runs](../experiments/moves-together/gulf-wide.txt), and 10% in 70%. **So whales of the Gulf do not follow one clock.** Whether they share a pace at one place inside the Gulf this test cannot say.
 
 ## Depth, for the record
 

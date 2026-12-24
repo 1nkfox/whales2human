@@ -3,7 +3,10 @@
     python3 gulf_wide.py known.csv [known.csv ...]                      two stations known before, 2023 to 2024
     python3 gulf_wide.py known.csv [...] --new new.csv [new.csv ...]    only pairs with a whale of the new recorders
 
-Inputs are tables of ../adeon/pace.py. Everything else as in wide.py: pairs of different recordings, 6 minutes to 12 hours apart, blocks of two days."""
+Inputs are tables of ../adeon/pace.py. Everything else as in wide.py: pairs of different recordings, 6 minutes to 12 hours apart, blocks of two days.
+
+Corrected on 2026-12-24: the line "one recording, two whales for certain" is not that. It holds every two rows of one recording, and one whale that
+pauses gives two. The program is left as frozen, certain.py has the right pairs."""
 import csv
 import sys
 

@@ -1,4 +1,6 @@
-"""Checks made after the test of wide-plan.md was scored.    python3 wide_after.py pace-stations.csv"""
+"""Checks made after the test of wide-plan.md was scored.    python3 wide_after.py pace-stations.csv
+
+Corrected on 2026-12-24: "one recording, so two whales for certain" holds every two rows of one recording, which may be one whale. See certain.py."""
 import csv
 import sys
 

@@ -1,6 +1,6 @@
 """How far apart may two whales be and still be alike?    python3 reach.py whales.csv [--plant]
 
-From the tables of hour.py. Two whales of one recording, 15 degrees apart or more, so surely two. Likeness of course and click pace by the distance
+From the tables of hour.py. Two whales of one recording, heard at the same time (not_with holds the others), 15 degrees apart or more, so surely two. Likeness of course and click pace by the distance
 between them: 0 no relation, 1 the same. Station-days are drawn with replacement, a day with n pairs has the weight root n.
 --plant: the values are shuffled among the whales of the season and a shared part is given back only to whales within 1.5 km of each other."""
 import sys

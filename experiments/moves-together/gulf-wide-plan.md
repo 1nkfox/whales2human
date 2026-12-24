@@ -28,3 +28,5 @@ Scored once, [output](gulf-wide.txt). **Both predictions held.** 1,505 new whale
 | **One recording less another station** | **+0.38 (+0.18 to +0.58), local** |
 
 A part common to the whole Gulf that makes up 20% of the spread of pace would have been found in 98% of planted runs, 10% in 70%. So a common rhythm of the Gulf is small or absent.
+
+**Correction, 24 December 2026.** "Two whales for certain" was wrong. The program took every two rows of one recording, and one whale that pauses gives two. @DenisSergeevitch found it in review. With whales heard at the same time for two minutes, 12 degrees apart, one recording gives +0.22 (-0.15 to +0.58) from 208 pairs, and the difference +0.18 (-0.17 to +0.53) ([output](certain.txt)). **The first prediction is not confirmed.** The second stays.
