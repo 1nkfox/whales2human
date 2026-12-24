@@ -51380,6 +51380,8 @@ python3 $P/recount.py "$D"               # recount.txt, the second program: +7.5
 python3 $P/noise.py score $P/noise.csv   # noise.txt
 python3 $P/quiet.py "$D" $P/noise.csv $(echo $S)    # quiet.txt
 python3 $P/atrandom.py "$D" $P/noise.csv $(echo $S) # atrandom.txt, as many ends left out at random: +6.3 (+4.9 to +7.8)
+mkdir -p "$D/steps" && (cd "$D/steps" && awk '{print $2}' "$P/steps.sha256" | while read f; do curl -fsSLO "${B/eed6ecf1f14bfc1aa59ae4d3f09a69bfe5494892/7dd4861ca}/$f"; done && shasum -a 256 -c "$P/steps.sha256")
+python3 $P/even.py "$D" "$D/steps" $(echo $S)       # even.txt, without likely dolphins: +8.1 (-1.2 to +17.1), 86 of 251
 python3 $P/noise.py read "$D" new.csv $(echo $S)    # optional, fetches the pieces of sound again, about five minutes
 ```
 

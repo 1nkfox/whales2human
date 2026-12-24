@@ -8,7 +8,7 @@
 
 ## Why
 
-[T-1229](companion-stop.md) left a lead from tagged pairs: once a companion falls silent, a whale ends its own hunt sooner, if the two began 3 to 15 minutes apart. [#2477](https://github.com/DenisSergeevitch/whales2human/pull/2477) saw it in another sea. New tagged pairs are rare. A [test on groups](../failed/stop-or-turn-back.md) found 3 clear stops where it needed 30, and [#2069](https://github.com/DenisSergeevitch/whales2human/pull/2069) looked at one minute only, in short files.
+[T-1229](companion-stop.md) left a lead from tagged pairs: once a companion falls silent, a whale ends its own hunt sooner, if the two began 3 to 15 minutes apart. [#2477](https://github.com/DenisSergeevitch/whales2human/pull/2477) saw it in another sea. [Partner silence](../failed/partner-silence.md) (#1274) asked nearly the same of tagged pairs on ten dates and found no more than the listener's own clock predicts, 42 of 110 against 40.4. New tagged pairs are rare. A [test on groups](../failed/stop-or-turn-back.md) found 3 clear stops where it needed 30, and [T-2069](../failed/start-stop.md) found no sign of joint stops, but looked at one minute only, in short files.
 
 Two arrays in the Gulf of Mexico recorded almost without a pause. @abarsegov followed whales there for [#2560](https://github.com/DenisSergeevitch/whales2human/pull/2560) and compared their pace. Nobody had compared the ends of their hunts.
 
@@ -34,12 +34,13 @@ A pair is two tracks from clearly different angles, heard at once for five minut
 
 ## Trying to explain it away
 
-All of this was asked after the score. Each check was [written down](../../experiments/joint-silence/plan.md#added-after-the-score-before-these-checks-were-run) before it was run, except the random removal, which was asked for in review.
+All of this was asked after the score. Each check was [written down](../../experiments/joint-silence/plan.md#added-after-the-score-before-these-checks-were-run) before it was run, except the random removal and the check for dolphins, which came from reviewers.
 
 - **One whale heard twice?** 132 of the 254 pairs share enough minutes to compare their click pace. None is the same to within 1%, and none of the 3 pairs within 3% ends together.
 - **Faint whales lost first?** Pairs of two loud whales have +6.6 (-4.0 to +17.0), much the same with less certainty.
 - **Noise that hides both whales? It may explain part.** We read the sound around all 253 ends. The noise rose by 3 dB or more at 10 of 136 ends with a near end and at 2 of 117 others, 5.6 in 100 more (1.0 to 9.5). Such a rise can hide two whales at once, or a passing ship can make them stop. Without these 12 tracks the excess falls from +8.0 to **+6.1 (-2.2 to +14.7)**, p = .020, 74 of 230 pairs against 60.0. For ends within 2 minutes +6.2 (+0.2 to +12.1) is left. **This fall does not show that noise is the cause.** Ten of the 12 have a near end, so leaving them out lowers the excess whatever the cause: with 10 random ends that have a near end and 2 random others left out, 1,000 times, it falls to +6.3 in the middle (+4.9 to +7.8). The 12 ends are also only 7 separate moments on 4 days, and the link was found after the score. @DenisSergeevitch pointed this out in review ([output](../../experiments/joint-silence/atrandom.txt)).
 - **Hunts that would not fit the file?** Dealt hunts can end after the recording does, which real ones cannot. That happens to 1.7% of them. With deals that fit, +8.2 (-0.6 to +17.2).
+- **Dolphins taken for whales?** @abarsegov later found that some tracks of #2560 are as uneven as clicks at random, as chance rhythms of dolphin clicks would be. That is 99 of 1,365, but 38 of 90 at Canyon and 17 of 47 at Slope in 2019. Without them it is 86 of 251 pairs against 65.5, +8.1 (-1.2 to +17.1), p = .003: still undecided. @solucas1 [counted this](https://github.com/DenisSergeevitch/whales2human/pull/2599#issuecomment-8036723472) after the score, and [our program](../../experiments/joint-silence/even.txt) gets the same.
 - **Another way to draw chance:** 87 pairs end 0 to 5 minutes apart and 46 end 5 to 10 minutes apart, ratio 1.89 against 1.30 dealt (p = .027).
 - **One day?** Without any one day the excess is +5.5 to +10.0. 7 July 2018 gives the most, 20 near ends where 11 are expected.
 - **Second program**, written by another agent from the plan alone: it took one open rule differently (a track that begins in the same second as another ends) and gets 82 of 243, +7.6 (-2.3 to +16.9), p = .004. Undecided too. With our reading it gets our 87 of 254.
@@ -50,7 +51,7 @@ All of this was asked after the score. Each check was [written down](../../exper
 - The arrays give an angle up or down, no direction and no distance. Companions cannot be told from whales far apart, and a habit of close companions would be thinned out.
 - No whale was seen. The same groups stayed for days, and 22 of the 26 days are from one season at one array.
 - The echo rule removes 366 of 1,365 tracks, some of them surely real whales.
-- The tracks were made by @abarsegov's programs in #2560, which is still open. We did not rebuild them from the sound.
+- The tracks were made by @abarsegov's programs in #2560, which is still open. We did not rebuild them from the sound. Many of those of 2019 may be dolphins.
 - The noise was read two minutes before and one minute after each end only. A slower or shorter rise would be missed.
 
 ## What would settle it
