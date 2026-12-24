@@ -29,8 +29,8 @@ A useful next check would exclude selected peaks linked to other annotated train
 
 ## Replay
 
-[Code](id_audioblindpulse.py) · [Clip audit](id-audioblindpulse-clips.csv) · [Coverage](id-audioblindpulse-coverage.csv) · [Trials](id-audioblindpulse-trials.csv) · [Scores, losses and gains](id-audioblindpulse-summary.csv). Inputs from audiolink 10b8baa60, audioscreen ed615e7cd and audioindependence 6f8401570. The replay verifies PCM digests, original peak samples, all original profile bins to 1e−12 and baseline profile credits. Complete and incomplete rows have separate denominators. An empty subset has no score row.
+[Code](id_audioblindpulse.py) · [Clip audit](id-audioblindpulse-clips.csv) · [Coverage](id-audioblindpulse-coverage.csv) · [Trials](id-audioblindpulse-trials.csv) · [Scores, losses and gains](id-audioblindpulse-summary.csv). Inputs from audiolink 10b8baa60, audioscreen d85428cce and audioindependence 6f8401570. The replay verifies PCM digests, original peak samples, all original profile bins to 1e−12 and baseline profile credits. Complete and incomplete rows have separate denominators. An empty subset has no score row.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioblindpulse.py ../inputs ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audioscreen/experiments/id-audioscreen-clips.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioblindpulse.py ../inputs experiments/id-audiolink-triples.csv experiments/id-audioscreen-clips.csv ../inputs/id-audioindependence-components.csv
 ```

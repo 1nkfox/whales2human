@@ -58,6 +58,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Leaving out one pulse per clip](id-audiopeakstable.md) changes the strongest lag on 35 of 405 deletions. The lag lead over profile narrows to 0.37 percentage points. On the unmixed panel profile leads after every supported single-date and label omission.
 
+[Whole-clip peak search](id-audioblindpulse.md) recovers all five marks in four of 43 query clips. When applied to both queries and references it leaves 73.36% for peak lag and 76.53% for profile.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466
