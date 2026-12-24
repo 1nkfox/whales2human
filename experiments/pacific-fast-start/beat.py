@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Machines keep a beat, whales do not. For the sound saved around each call: the share of clicks that
-have another click one fixed time later, for the best time between 1.2 and 12 s.
+"""Is it a whale's call? Three checks on the sound saved around each listed call.
 
-    python3 beat.py DIRECTORY_WITH_SAVED_SOUND beat.csv
+beat   share of the loud clicks that have another click one fixed time later, for the best time between 1.2
+       and 12 s. Machines keep a beat, whales do not.
+clean  share of the sound inside the call that lies in its clicks.
+low    energy of the clicks at 0.3 to 1.5 kHz over that at 1.8 to 4.8 kHz, dB. High when the mooring knocks.
+
+    python3 beat.py SCAN_DIRECTORY DIRECTORY_WITH_SAVED_SOUND beat.csv
 """
-import csv, os, sys
+import csv, glob, json, os, sys
 from multiprocessing import Pool
 import numpy as np, soundfile as sf
 import scan as m
 
 LOUD, FIRST, LAST, WITHIN = 14.0, 1.2, 12.0, .0025     # dB, s, s, s
+DEEP = m.butter(4, [300, 1500], btype="band", fs=m.FS, output="sos")
+FIELDS = ["file", "at_s", "loud", "beat", "beat_s", "clean", "low_db"]
 
 
 def beat(T):
@@ -21,16 +27,37 @@ def beat(T):
     j = np.searchsorted(T, U + lag - WITHIN); return float((T[j] <= U + lag + WITHIN).mean()), float(lag)
 
 
-def one(path):
-    x, _ = sf.read(path, dtype="float32"); t, s = m.clicks(m.sosfilt(m.BAND, x).astype("f4")); T = t[s >= LOUD]
-    share, lag = beat(T); file, at = os.path.basename(path)[:-5].rsplit("_", 1); return dict(file=file, at_s=at, loud=len(T), beat=round(share, 3), beat_s=round(lag, 3))
+def clean(y, T):
+    """Share of the energy above 1.5 times the median that lies 4 ms before to 16 ms after the clicks T."""
+    s = lambda u: max(0, int(round(u * m.FS))); e = m.smooth_energy(y, 6).astype("f8"); e = np.maximum(e - 1.5 * np.median(e[s(T[0] - 1):s(T[-1] + 1)]), 0)
+    own = np.zeros(len(e), bool)
+    for u in T: own[s(u - .004):s(u + .016)] = True
+    a, b = s(T[0] - .03), s(T[-1] + .03); return float(e[a:b][own[a:b]].sum() / max(e[a:b].sum(), 1e-20))
+
+
+def low(x, y, T):
+    """Energy from 10 ms before to 20 ms after the clicks, less the noise, low band over click band, dB."""
+    s = lambda u: max(0, int(round(u * m.FS))); out = []
+    for p in (m.sosfilt(DEEP, x) ** 2, y.astype("f8") ** 2):
+        noise = np.median(p[s(T[0] - 1):s(T[-1] + 1)]) / .455; out.append(sum(max(p[s(u - .01):s(u + .02)].sum() - 300 * noise, 0) for u in T))
+    return float(10 * np.log10(out[0] / max(out[1], 1e-20) + 1e-3))
+
+
+def one(job):
+    path, gaps = job; x, _ = sf.read(path, dtype="float32"); y = m.sosfilt(m.BAND, x).astype("f4"); t, s = m.clicks(y); share, lag = beat(t[s >= LOUD])
+    file, at = os.path.basename(path)[:-5].rsplit("_", 1); a = float(at); T = min(m.REACH, a % (m.BLOCK / m.FS)) + np.r_[0, np.cumsum(gaps)] / 1e3; T += t[np.argmin(abs(t - T[0]))] - T[0]
+    return dict(file=file, at_s=at, loud=int((s >= LOUD).sum()), beat=round(share, 3), beat_s=round(lag, 3), clean=round(clean(y, T), 3), low_db=round(low(x, y, T), 1))
+
+
+def main(scan, sound, table):
+    G = {(os.path.basename(J["file"]).split(".")[0], f"{c['at']:.2f}"): c["gaps"] for f in glob.glob(os.path.join(scan, "*", "*.json")) for J in [json.load(open(f))] for c in J["calls"]}
+    done = {(r["file"], r["at_s"]): r for r in csv.DictReader(open(table))} if os.path.exists(table) else {}
+    F = [(os.path.join(sound, f), G[k]) for f in sorted(os.listdir(sound)) if f.endswith(".flac") for k in [tuple(f[:-5].rsplit("_", 1))] if k in G and k not in done]
+    with Pool(int(os.environ.get("PROCESSES", 3))) as p: R = list(done.values()) + p.map(one, F)
+    with open(table, "w", newline="") as f:
+        w = csv.DictWriter(f, FIELDS, lineterminator="\n"); w.writeheader(); w.writerows(sorted(R, key=lambda r: (r["file"], float(r["at_s"]))))
+    print(len(R), "calls,", sum(float(r["beat"]) >= .15 for r in R), "on a beat,", sum(float(r["clean"]) < .6 for r in R), "not clean,", sum(float(r["low_db"]) >= 20 for r in R), "knocks")
 
 
 if __name__ == "__main__":
-    m.warm(); F = sorted(os.path.join(sys.argv[1], f) for f in os.listdir(sys.argv[1]) if f.endswith(".flac"))
-    done = {(r["file"], r["at_s"]): r for r in csv.DictReader(open(sys.argv[2]))} if os.path.exists(sys.argv[2]) else {}
-    new = [f for f in F if tuple(os.path.basename(f)[:-5].rsplit("_", 1)) not in done]
-    with Pool(int(os.environ.get("PROCESSES", 3))) as p: R = list(done.values()) + p.map(one, new)
-    with open(sys.argv[2], "w", newline="") as f:
-        w = csv.DictWriter(f, ["file", "at_s", "loud", "beat", "beat_s"], lineterminator="\n"); w.writeheader(); w.writerows(sorted(R, key=lambda r: (r["file"], float(r["at_s"]))))
-    print(len(R), "calls,", sum(float(r["beat"]) >= .15 for r in R), "on a beat")
+    m.warm(); main(*sys.argv[1:4])
