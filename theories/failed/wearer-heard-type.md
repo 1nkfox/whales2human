@@ -71,7 +71,7 @@ Two things were wrong or weak on this page. Faults of the table became known aft
 - **The limit is for these eight groups.** Cases of one tag are treated as independent, and they are not quite. The limit speaks about copying of the *type* of the last heard coda within 20 s, and not about other ways to use a call.
 - In 16 cases the heard caller is itself a tagged whale, so its identity is known. They come from two dates, 13 of them from one. That is too few to score.
 
-A second program that shares no code gives the same 145 cases, 79 matches and excess (+4.31 against +4.29, by random shuffles instead of the exact mean).
+A second program that shares no code gives the same 145 cases, 79 matches and excess (+4.30 against +4.29, by random shuffles instead of the exact mean).
 
 ## What this does not show
 

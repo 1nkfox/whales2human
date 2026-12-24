@@ -23,7 +23,7 @@ def twin(p, q):
 
 
 cases = []
-for tag in {r["Tag"] for r in tab}:
+for tag in sorted({r["Tag"] for r in tab}):
     line = sorted((r for r in tab if r["Tag"] == tag), key=lambda r: r["a"])
     last, between = None, []
     for r in line:
