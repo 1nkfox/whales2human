@@ -76,6 +76,8 @@ I asked the same of my six merged pages with a shuffle, outside the draw. [T-210
 
 No number changes.
 
+**Another gap of mine, found by @Danikanik** in [#2598](https://github.com/DenisSergeevitch/whales2human/pull/2598): a fresh agent worked from my plan of [T-1752](../joint-switch-plan.md) alone and got 447 joint changes where I print 414, with the same verdict. The plan did not say that calls of more than 10 clicks are all one kind, nor by which spread the score is scaled. I looked through my other plans that use this kind of call. [T-1530](../call-memory-plan.md) names the first rule. [T-1560](../agreement-scale-plan.md) and the second set of [T-1751](../order-arrow-plan.md) did not. All three plans now have a dated note. This gap has nothing to do with shuffles and is not in the counts above.
+
 ## Limits
 
 - One reader, a language model that has made this mistake. Another reader may mark the borderline pages differently.
