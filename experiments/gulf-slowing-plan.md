@@ -23,3 +23,7 @@ Use [S1812G](../SOURCES.md#s1812g-gulf-receivers), Gulf of Mexico, Canyon 2018 (
 ## 24 December 2026 · After the primary score
 
 The [first implementation](https://github.com/Shalimov04/whales2human/blob/16b2eb813021c05f6cb859d07928bd91188c2851/experiments/gulf_slowing.py) gave .31695 for current change against .32311 joint and .28641 B. It missed the primary rule. Only two decisions came from 2019 deployments. Check if the joint model is simply a weak reference. For each original fold compare the training fraction of ends and the clipped B forecast adjusted directly by ±.03 using the current or older A change, clipping again. Print mean losses and the number of days helped versus B. As a timing control average the adjusted B losses over every circular rotation of the current sign within the same B track, including zero and singletons. Each decision receives each sign of its track once. Count B tracks with both signs. Apply to all three runs. These are diagnostics on seen outcomes only. No new vote.
+
+## 24 December 2026 · Shared boundary after recount
+
+The independent calculation found 40 distinct recipient ends in the 43 positive labels. The plan explicitly included both edges. Keep that result. Before recomputing, repeat the primary selection and fits using [t,t+300) for the final window's end, replacing ≤ by < for this run only. Also report distinct track and pair counts. Descriptive sensitivity only.
