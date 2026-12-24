@@ -10,3 +10,12 @@ python3 -I experiments/five-six-elsewhere/five_six.py "$D/rsos211737_si_002.xlsx
 ```
 
 About one minute each.
+
+Checks chosen after the score, and a second program written from the plan's text:
+
+```sh
+python3 -I experiments/five-six-elsewhere/checks.py "$D/rsos211737_si_002.xlsx" "$D/hvj6k.csv"
+python3 -I experiments/five-six-elsewhere/check.py "$D/rsos211737_si_002.xlsx" "$D/hvj6k.csv"
+```
+
+Expected: [result.txt](result.txt) with `VERDICT HELD` and link +0.530, [checks.txt](checks.txt), [check.txt](check.txt). Outputs repeat exactly with Python 3.14. Result page: [T-2603](../../theories/current/five-six-elsewhere.md). The group means derive from CC BY 4.0 (Vachon and others 2022) and CC BY-SA 4.0 (Hersh and others 2026) tables.
