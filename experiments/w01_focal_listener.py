@@ -265,7 +265,7 @@ def lodo(rows, dates):
     }
 
 
-def collect(path, dates):
+def collect(path, dates, *, screen_wearers=False):
     rows = load_rows(path)
     wanted = set(dates)
     panel = [r for r in rows if r["date"] in wanted]
@@ -273,8 +273,14 @@ def collect(path, dates):
     by_tag = defaultdict(list)
     for row in panel:
         by_date[row["date"]].append(row)
-        by_tag[row["tag"]].append(row)
     counts = defaultdict(int)
+    for row in panel:
+        # Post-review sensitivity only. Always compare against the complete day.
+        if (screen_wearers and row["focal"] in ("1", "1.0")
+                and disputed(row, by_date[row["date"]])):
+            counts["disputed_wearer"] += 1
+            continue
+        by_tag[row["tag"]].append(row)
     scored = []
     unknown = []
     trigger_dates = defaultdict(int)
@@ -319,6 +325,7 @@ def collect(path, dates):
                 unknown.append(item)
                 continue
             latency = recip["next"] - t0
+            item["target"] = (call["tag"], recip["next"])
             item["latency"] = latency
             item["y"] = math.log10(latency)
             item["within_2s"] = latency <= 2 + 1e-12
@@ -365,11 +372,9 @@ def brier_within_2s(scored):
     }
 
 
-def matched(scored):
+def match_sets(scored):
     triggers = [r for r in scored if r["trigger"]]
     peers = [r for r in scored if not r["trigger"]]
-    diffs = defaultdict(list)
-    unmatched = 0
     for trig in triggers:
         cand = []
         for peer in peers:
@@ -378,12 +383,23 @@ def matched(scored):
             dt = abs(peer["elapsed"] - trig["elapsed"])
             dp = abs(peer["pace"] - trig["pace"])
             if dt <= 0.100 and dp <= 0.010:
-                cand.append((dt + 4 * dp, peer["y"]))
-        if not cand:
+                cand.append((dt + 4 * dp, peer))
+        near = sorted(cand, key=lambda x: x[0])[:3]
+        yield trig, [peer for _, peer in near]
+
+
+def matched(scored, *, omit=None):
+    diffs = defaultdict(list)
+    unmatched = 0
+    for trig, near in match_sets(scored):
+        # Omit a start only AFTER selecting the original peers. No rematching.
+        if trig["target"] == omit:
+            continue
+        ys = [p["y"] for p in near if p["target"] != omit]
+        if not ys:
             unmatched += 1
             continue
-        near = sorted(cand, key=lambda x: x[0])[:3]
-        diffs[trig["date"]].append(mean(y for _, y in near) - trig["y"])
+        diffs[trig["date"]].append(mean(ys) - trig["y"])
     date_means = {d: mean(v) for d, v in diffs.items()}
     return {
         "matched_triggers": sum(len(v) for v in diffs.values()),
@@ -589,11 +605,37 @@ def report(path):
     )
 
 
+def review(path):
+    """Reproduce two reviewer checks on the primary dates only."""
+    scored, _, _, _ = collect(path, PRIMARY)
+    triggers = {r["target"] for r in scored if r["trigger"]}
+    peers = {r["target"] for r in scored if not r["trigger"]}
+    print(f"distinct starts: triggers {len(triggers)}, peers {len(peers)}, "
+          f"shared {len(triggers & peers)}")
+    pairs = [(t["target"], p["target"]) for t, group in match_sets(scored) for p in group]
+    starts = {s for pair in pairs for s in pair}
+    print(f"matched pairs {len(pairs)}, distinct starts {len(starts)}, "
+          f"same-start pairs {sum(t == p for t, p in pairs)}")
+    for start in sorted(starts):
+        result = matched(scored, omit=start)
+        print(f"omit {start[0]} {start[1]:.4f}: triggers {result['matched_triggers']}, "
+              f"dates {len(result['date_means'])}, contrast {result['equal_date']:+.5f}")
+    strict, _, counts, _ = collect(path, PRIMARY, screen_wearers=True)
+    fit = lodo(strict, PRIMARY)
+    print(f"both roles: disputed wearer calls {counts['disputed_wearer']}, "
+          f"scored {counts['trigger_scored']}/{counts['peer_scored']}, "
+          f"equal-date gain {fit['mean_gain']:+.5f}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
+    parser.add_argument("--review", action="store_true", help="post-score checks on primary dates")
     args = parser.parse_args()
-    report(args.csv)
+    if args.review:
+        review(args.csv)
+    else:
+        report(args.csv)
 
 
 if __name__ == "__main__":

@@ -48058,6 +48058,7 @@ repository root:
 ```sh
 python3 -I experiments/w01_focal_listener.py "$D/S19A/retagged.csv"
 python3 -I experiments/w01_focal_listener_check.py "$D/S19A/retagged.csv"
+python3 -I experiments/w01_focal_listener.py "$D/S19A/retagged.csv" --review
 ```
 
 The [plan](w01-focal-listener-plan.md) was frozen at `f5e17af37` before
@@ -48069,7 +48070,10 @@ on five scored dates, shuffle *p* 1.000, matched peer-minus-trigger
 0 scored triggers. The checker reprints the same counts, date MAEs and
 matched sign. After review, applying the disputed-credit screen to
 wearer codas as well leaves 16 scored triggers, 103 scored peers and
-gain −0.02254; the evidence-gap verdict is unchanged.
+gain −0.02254. The `--review` command also checks the 15 distinct
+peer starts behind 112 windows. One of 11 matched-start omissions
+reverses the descriptive contrast to −0.13171. The evidence-gap
+verdict is unchanged.
 
 ### W01 pre-confirmation selection audit (#1915)
 

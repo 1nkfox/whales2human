@@ -183,6 +183,24 @@ error would appear in both. The independent recounts by
 @DenisSergeevitch, @siriusfreak and @lwroo rebuilt the counts from the
 plan text.
 
+### How many starts are in the comparison?
+
+We reproduced [@lwroo's check](https://github.com/DenisSergeevitch/whales2human/pull/2553#issuecomment-8022231460)
+after scoring. Keying the next annotated start by tag and `TsTo`,
+the 17 trigger windows point to 17 starts and the 112 peer windows to
+just 15. Twelve starts occur on both lists. The 12 matched pairs use
+11 distinct starts. No individual pair compares a start with itself.
+
+We removed each of those 11 starts in turn from **both** sides of the
+original matches, without finding replacement peers. We dropped triggers
+left without a peer and averaged over remaining peers per trigger, then
+triggers per date, then dates equally. One omission reversed the sign.
+The 16 April 2014 start on `sw106a` at 30965.3889 s served as the peer
+in three pairs. Without it, four matched triggers on two dates give
+**−0.13171** instead of **+0.22861** log10 units. This checks the
+descriptive matched comparison only. The primary score and the sample
+floor are unchanged.
+
 ## Limits
 
 `Focal` can mis-assign a coda. One tag cannot measure travel time.
@@ -200,8 +218,10 @@ W01 remains a forecast of how soon an annotated rapid sequence ends.
 ```sh
 python3 -I experiments/w01_focal_listener.py "$D/S19A/retagged.csv"
 python3 -I experiments/w01_focal_listener_check.py "$D/S19A/retagged.csv"
+python3 -I experiments/w01_focal_listener.py "$D/S19A/retagged.csv" --review
 ```
 
 The second script does not import the first. It reproduced the disputed
 and opportunity counts, 17/112 scored rows, the five date MAEs and the
-matched-comparison sign.
+matched-comparison sign. The last command prints the distinct starts,
+all 11 omissions and the both-roles sensitivity on the primary dates.
