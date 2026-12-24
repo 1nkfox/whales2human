@@ -25,6 +25,6 @@ P="$D/env/bin/python"; X=experiments/coda-loudness
 "$P" -I $X/foreign.py "$D/lev"                           # foreign.txt, after the score
 ```
 
-Expect 132 codas, 375 listeners, +0.26 dB (−0.40 to +0.91), p 0.368, and `not shown` twice. If a table differs from [tables.sha256](tables.sha256) the program says so and goes on.
+Expect 132 codas, 375 listeners, +0.26 dB (−0.40 to +0.91), p 0.368, and `not shown` twice. The minutes in `power.txt` run from the first to the last click and include holes: 31 July spans 284 minutes with 235 recorded, because 49 are missing after minute 141. The four encounters hold 899 recorded minutes. If a table differs from [tables.sha256](tables.sha256) the program says so and goes on.
 
 [cases.csv](cases.csv) has one row per listener: encounter, start of the coda in seconds from the first minute, and the loudness index before and after. The forecast line and chance need the tables.

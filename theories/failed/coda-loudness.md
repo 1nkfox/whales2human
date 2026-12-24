@@ -10,7 +10,7 @@ Exploratory: four encounters, all used before for other questions.
 
 A sperm whale's click is a narrow beam. When the whale turns its head, the same click reaches us much louder or fainter. So loudness is a rough sign of a turn, and it can be read from a towed array without a tag. The array also gives each sound a direction, and direction alone says who made the coda and who was listening.
 
-Others asked whether the listener changes its pace ([T-1415](../current/hawaii-coda-effect.md), undecided) or pauses ([#2256](https://github.com/DenisSergeevitch/whales2human/pull/2256), not seen). Nobody had asked about its loudness.
+Others asked whether the listener changes its pace ([T-1415](../current/hawaii-coda-effect.md), undecided) or pauses ([#2256](https://github.com/DenisSergeevitch/whales2human/pull/2256), not seen). We found no test of its loudness. The nearest open one is [#2387](https://github.com/DenisSergeevitch/whales2human/pull/2387) by @tot1342: does a whale's *next coda* sound more like the coda it has just heard? That was not confirmed, off Hawaii either, and it carries the same warning from the other side: a whale that turns toward the caller would look the same as one that changes its voice.
 
 ## Result
 
