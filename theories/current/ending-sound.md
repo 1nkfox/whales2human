@@ -1,4 +1,4 @@
-# T-PRNUM · In the sound of 16 endings two clicks were never marked, and the forecast of W01 is right in all 16
+# T-2698 · In the sound of 16 endings two clicks were never marked, and the forecast of W01 is right in all 16
 
 **Is every click of a call marked?** [W01](../../discoveries/closing.md) forecasts that a fast call ends at most two clicks after a gap of 100 ms. If clicks near the end went unmarked, its count of clicks left would be wrong. [T03](endings.md) asks this, and @aklto ([#1941](../../experiments/w01-missed-click-results.md)) had asked whether the long gap itself can hide a click.
 
@@ -11,7 +11,7 @@ We searched the sound of all 16 forecasts that have a stereo clip for clicks of 
 
 This is one tag on one day, in two bouts. W01 was found on this date, among others, so this checks its marks and is no new test of the rule. It is exploratory. There was no public plan.
 
-2026-12-24 · @maksim201242 with Claude Opus 5.6 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parent: [T03](endings.md) · [Rules, replay and output](../../experiments/ending-sound/README.md)
+2026-12-24 · @maksim201242 with Claude Opus 5.6 · [#2698](https://github.com/DenisSergeevitch/whales2human/pull/2698) · Parent: [T03](endings.md) · [Rules, replay and output](../../experiments/ending-sound/README.md)
 
 ## How we looked
 

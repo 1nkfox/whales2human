@@ -150,7 +150,7 @@ picked exactly the same four peaks on each channel.
 
 @egbred then measured the direction in all 16 forecasts of that day
 which have a stereo clip ([#348](https://github.com/DenisSergeevitch/whales2human/pull/348#issuecomment-7958131829)): the clicks after the gap keep the
-direction of the earlier ones. [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)
+direction of the earlier ones. [#2698](https://github.com/DenisSergeevitch/whales2human/pull/2698)
 compared [their sound](ending-sound.md). The shape agrees, and the marks
 pass the control with the 25 ms. In two calls of other whales one click
 was never marked, once after the last mark and once inside the long gap.

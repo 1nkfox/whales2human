@@ -1,4 +1,4 @@
-# T-PRNUM · The sound of 16 endings that W01 forecasts
+# T-2698 · The sound of 16 endings that W01 forecasts
 
 [Result](../../theories/current/ending-sound.md) · [Program](ending_sound.py) · [Output](results/endings.txt)
 
