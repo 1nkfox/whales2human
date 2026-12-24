@@ -1,6 +1,6 @@
 # Plan: do different whales heard an hour or two apart click at a similar pace, at five deep places and two years?
 
-Written on 2026-12-24, 08:40 UTC, before any pace of the test recorders was compared or shown. Owner @abarsegov, with a Claude Code agent.
+Written on 2026-12-24, 08:29 UTC, before any pace of the test recorders was compared or shown. Owner @abarsegov, with a Claude Code agent.
 
 **Why.** [T-2560](../../discoveries/pace-of-the-hour.md) found that hunting whales of the Gulf of Mexico share a click pace for some hours. It held on new hours of one season and not on independent encounters, as @siriusfreak [stressed](https://github.com/DenisSergeevitch/whales2human/pull/2560#pullrequestreview-6492783771). The arrays used there cannot tell the size of a whale, so size stayed open as the reason: groups of small whales and single large males may simply click differently. The deep recorders of the same programme can answer both. They sample at 197 kHz, so the time between the pulses inside a click, which grows with the size of the head, can be read.
 
