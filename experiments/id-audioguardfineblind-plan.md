@@ -1,6 +1,6 @@
 # Does fractional lag transfer from marked history to blind test windows?
 
-Local exploratory #2540 check for @alitsvin. [Id-grid](id-grid.md) tested delay estimates. Audioguardfine 15c7ddea0 used marked inputs throughout. Audioguardreject 1f580e614 transferred native calibration to blind crops. Here transfer both marked thresholds without refitting and evaluate each on the identical blind selections in all three test roles.
+Local exploratory #2540 check for @alitsvin. [Id-grid](id-grid.md) tested delay estimates. Audioguardfine e3b75bcae used marked inputs throughout. Audioguardreject 0d75c01c7 transferred native calibration to blind crops. Here transfer both marked thresholds without refitting and evaluate each on the identical blind selections in all three test roles.
 
 Freeze all 1,753 broad and 34 unmixed slots. Rebuild whole-crop height and historical interval searches. Calculate the original native maximum and audioguardfine three-point correction on each mean absolute normalized autocorrelation. Retain the native and fractional limits from marked history in their own units. Refuse unavailable inputs, tied winners and distances above the limit. Reproduce native decisions and common support (both searches available in every role). Compare hits, wrong member labels, false outsiders and refusals by clip and day on common and all.
 

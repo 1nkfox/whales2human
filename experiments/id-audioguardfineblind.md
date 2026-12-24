@@ -24,10 +24,10 @@ On all 1,753 broad slots, guard lacks 732 inputs and makes the same issues as ab
 
 ## Replay
 
-[Code](id_audioguardfineblind.py) · [Blind positions and lags](id-audioguardfineblind-inventory.csv) · [Slots](id-audioguardfineblind-slots.csv) · [Identical inputs](id-audioguardfineblind-duplicates.csv) · [Clip and daily counts](id-audioguardfineblind-summary.csv). Rebuild both blind methods and verify all native decisions against audioguardreject 1f580e614. Apply the fixed three-point correction and the corresponding historical limits of audioguardfine 15c7ddea0. Offline quotas rank unique winners within date and pair by nearest lag distance. Candidate status precedes acceptance. Ordered query windows are compared by direct PCM bytes. This conditioned comparison uses supplied rhythm, clipped recordings and selected candidate pairs. It cannot verify the caller or predict live performance.
+[Code](id_audioguardfineblind.py) · [Blind positions and lags](id-audioguardfineblind-inventory.csv) · [Slots](id-audioguardfineblind-slots.csv) · [Identical inputs](id-audioguardfineblind-duplicates.csv) · [Clip and daily counts](id-audioguardfineblind-summary.csv). Rebuild both blind methods and verify all native decisions against audioguardreject 0d75c01c7. Apply the fixed three-point correction and the corresponding historical limits of audioguardfine e3b75bcae. Offline quotas rank unique winners within date and pair by nearest lag distance. Candidate status precedes acceptance. Ordered query windows are compared by direct PCM bytes. This conditioned comparison uses supplied rhythm, clipped recordings and selected candidate pairs. It cannot verify the caller or predict live performance.
 
-Other inputs are audiopeakcut 6153cc080, audiorhythmguard c4ed1130c and local S01/S07 with audioindependence metadata.
+Save [guard clips](https://github.com/alitsvin/whales2human/blob/5a833b671ca2eef5c6fc4c523a1ed34c20884b20/experiments/id-audiorhythmguard-clips.csv) in `../inputs/`. Other inputs are audiopeakcut e169736df, audiorhythmguard 120984b4a and local S01/S07 with audioindependence metadata.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardfineblind.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardfineblind.py ../inputs
 ```
