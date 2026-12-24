@@ -21,6 +21,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-2618 · Which results take "whale number 2" for one whale?](number-two.md) | Of eleven results that follow a caller number through a whole file, nine keep their answer when it is read inside one conversation. The "no direction" of T-1852 and the "not a signature" of T-1388 cannot be told any more. The overlap ratio of T-129 falls from 1.77 to 1.34 if chance is taken there too. Bring direction or a second tag, to count how often a number is wrong inside a conversation. |
 | [T-2461 · Five minutes before rest](return-to-rest.md) | No onset after 901 other-call marks, but 0/11 versus 1/11 matched. Bring complete records of breaths and confirmed arrivals before departure. |
 | [T-2525 · Changing the end on one tag](hunt-slots.md) | Choose B's comparison hunts before consulting A on independent paired records. |
 | [T-2532 · Sideways speed on the other tag](scan-neighbour.md) | Check the other whale's next 20 seconds on new paired dates with verified clicks and movement. |
