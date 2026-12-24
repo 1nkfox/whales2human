@@ -19503,6 +19503,7 @@ Earlier version (before review correction 1; omitted views not read): 2 flagged 
 ```sh
 cd experiments/crowd-pace
 python3 crowd.py score
+python3 even.py
 python3 shared_days.py
 python3 recount.py
 python3 after.py
@@ -19510,6 +19511,8 @@ python3 figure.py
 ```
 
 The first is the planned test. Expect **Gulf of Mexico -3.2% (-4.5 to -2.1)**, **nobody else at the same time -5.1% (-8.2 to -2.1)**, **off Virginia to Florida -2.3% (-3.6 to -1.2)**, Northeast Channel +0.2% and inside the Gulf of Maine -0.9%. Outputs: [test](crowd-pace/test.txt), [second program](crowd-pace/recount.txt), [checks](crowd-pace/after.txt), [first files](crowd-pace/development.txt), [supply](crowd-pace/supply.txt), [power](crowd-pace/power.txt), [slowed clicks](crowd-pace/thin.txt).
+
+`even.py` leaves out tracks whose clicks are not even. Expect -2.3% (-3.6 to -1.2), nobody else at the same time -2.8% (-5.9 to +0.2), off Virginia to Florida -2.6% (-4.0 to -1.3) ([output](crowd-pace/even.txt)). The figure shows these. `atlantic-even.csv.gz` has the evenness of each whale of `atlantic.csv.gz`, row by row, measured from click times that are not published.
 
 The whales of the Gulf of Mexico are those of [the pace of the hour](#the-pace-of-the-hour). `atlantic.csv.gz` was made with `python3 crowd.py atlantic FOLDER`, where the folder is `experiments/daylight` of [#2273](https://github.com/DenisSergeevitch/whales2human/pull/2273). With that folder as an argument `after.py` also prints the three lines on noise, hour and month off the coast. `thin.py` needs the click tables of the Gulf of Mexico, which are not published but can be made again from the audio. No step needs a manual decision.
 
