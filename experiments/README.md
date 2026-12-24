@@ -27374,6 +27374,33 @@ python3 -I experiments/hydroaxis.py "$D/S19A/roles.csv" "$D" --details
 
 Expect 499 and 189 starts. H3 savings −0.1049% and +0.5309%. Cases show tag, CSV line and cue followed by H1–H3 triples for actual, prior, history, augmented and rotated values. Date rows show count, mean cue, slopes, losses and individual wins. Summary rows give counts, four losses, percent saving and its omission range. No manual scoring. Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). The first sample corresponds to time zero. Intervals include their left edge and exclude the right, at 10 Hz except 12.5 Hz for 134a. Avoid the first sample, the last minute and time from 30 s before possible release on development. Annotation precision does not establish clock accuracy.
 
+## An hour, not a moment
+
+[Page](../discoveries/shared-hour.md), [plan and outcome](moves-together/plan.md). **Without the audio**, about a minute with Python 3.11, numpy, scipy, numba and matplotlib:
+
+```sh
+cd experiments/moves-together
+python3 replay.py
+python3 hour.py score test-whales.csv
+python3 hour.py score test-whales.csv --other
+python3 hour.py score development-whales.csv
+python3 hour.py score development-whales.csv --other
+python3 cause.py test-whales.csv
+python3 cause.py development-whales.csv
+python3 review.py
+python3 figure.py
+```
+
+`review.py` holds the forecast from earlier whales and the mean of the four measures ([output](moves-together/review.txt)). `scene.py` gives one forecast to all whales of a recording ([output](moves-together/scene.txt)).
+
+`cause.py` is the [second planned test](moves-together/cause-plan.md): [test seasons](moves-together/cause-test.txt), [development](moves-together/cause-development.txt).
+
+**The depth forecast by a stricter rule**, two minutes with numpy: `cd experiments/depth-ahead`, then `python3 ahead.py score test`. Expect **+0.29 (+0.23 to +0.42)**, **+0.32 (+0.17 to +0.46)** and **+0.29 (+0.22 to +0.43)** ([output](depth-ahead/test.txt)). `python3 waits.py` splits it by the wait, expect **2% (-4% to 17%)** at 12 minutes or more ([output](depth-ahead/waits.txt)). `python3 after.py`, `python3 recount.py` and `python3 own_past.py score own_past.csv` give the checks. To make `whales.csv` again from the tracks, `echo_check.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272) is needed, which is [not on `main` yet](https://github.com/abarsegov/whales2human/blob/5b403ccf4090797011a107de02b28685d68a4d74/experiments/adeon/echo_check.py). The tables `whales.csv` and `own_past.csv` come from the tracks by `whales.py` and `own_past.py table`.
+
+The first is the planned test. Expect **+0.165 (+0.067 to +0.323)**, 946 pairs on 45 station-days. The rest was made after the score. Outputs: [test](moves-together/test.txt), [whales three days apart](moves-together/test-strangers.txt), [an hour apart](moves-together/test-away.txt), [development](moves-together/development.txt), [planted ties](moves-together/plant.txt), [checks](moves-together/after-test.txt), and the four measures in the [test seasons](moves-together/hour-test.txt), with [certainly different whales](moves-together/hour-test-other.txt), and in [2018-2019](moves-together/hour-development.txt), [the same](moves-together/hour-development-other.txt).
+
+**From the audio:** [`scan.py`](adeon/scan.py) makes the tracks of each deployment, then `moves.py`, `after.py` and `hour.py make`. No step needs a manual decision.
+
 ## Braided paths
 
 [T-759](../theories/current/braided-paths.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
