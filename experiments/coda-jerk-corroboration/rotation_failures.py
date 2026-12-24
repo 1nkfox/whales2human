@@ -99,6 +99,12 @@ def endpoint_failures(a, m, edge):
     return groups, failures
 
 
+def later_angle(m, edge):
+    """Angle between the later means, using atan2 for the invariance check."""
+    first, second = (center(m, edge, span) for span in SPANS[1:])
+    return math.degrees(math.atan2(magnitude(np.cross(first, second)), np.dot(first, second)))
+
+
 def audit(recordings):
     live = Counter()
     still = Counter()
@@ -106,6 +112,9 @@ def audit(recordings):
     by_endpoint = Counter()
     overlap = Counter()
     off_center = 0
+    before_agreement_failures = 0
+    changed_agreement = 0
+    max_angle_delta = 0.0
     for recording in recordings.values():
         for a, m, a0, m0, q in parents(recording):
             aa, mm = rotated(a, m, a0, m0)
@@ -117,6 +126,10 @@ def audit(recordings):
                 continue
             off_center += edge != CENTER
             groups, endpoints = endpoint_failures(aa, mm, edge)
+            before, after = later_angle(m, edge), later_angle(mm, edge)
+            before_agreement_failures += before > 1
+            changed_agreement += (before > 1) != (after > 1)
+            max_angle_delta = max(max_angle_delta, abs(before - after))
             if not groups:
                 raise AssertionError("Unclassified rotation passed all persistent endpoint rules")
             by_rule.update(groups)
@@ -133,6 +146,9 @@ def audit(recordings):
             for label in sorted(live)
         },
         "unclassified_peak_not_at_implant": off_center,
+        "unclassified_later_agreement_failures_before_rotation": before_agreement_failures,
+        "unclassified_later_agreement_classification_changes": changed_agreement,
+        "unclassified_max_later_angle_delta_deg": max_angle_delta,
         "unclassified_rules": {rule: by_rule[rule] for rule in (*RULES,
                                 "later M means within 1 deg of each other", "zero endpoint mean")},
         "unclassified_endpoint_sides": {rule: [by_endpoint[rule, 1], by_endpoint[rule, 2]] for rule in RULES},
