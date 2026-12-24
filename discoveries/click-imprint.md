@@ -87,6 +87,8 @@ We mixed the two lists **before** choosing 30-second windows. Both accelerometer
 
 Allow other emitters and the names become ambiguous. The [expedition speed estimates](../SOURCES.md#s300f-norwegian-depth-plots) challenge our first explanation with a single fast passing point. With all paths limited to 2 m/s, a separate outside source could replace either near source while preserving both tag paths, all **73 paired arrivals** and **152 intervening depths**. This worked on 4 of the 27 fitted clocks at 1500 m/s. These paths illustrate a limit of the timing data. They do not establish who was there or how the animals actually moved.
 
+**Which tag was marked as clicking?** A [second listing](../experiments/click-imprint/intervals.md) in [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals) gives B then A on these two stretches. Among all 50 stretches on this Norwegian deployment the edge rule gave 45 names. On the 44 with one tag marked for regular clicks at the first paired mark, **44 matched**, against **35** for choosing the busier side. Only three of the nine resolved disagreements survive a three-second margin, all favouring A. The two listings may share annotation decisions.
+
 ## What moved?
 
 A measured turn of a sensor combines a turn of the body with any change in how the device sits. Rotating the body and applying the inverse change at the attachment can leave the sensor orientation unchanged. An accelerometer and magnetometer fixed to the same tag do not supply a second observation of the body.
