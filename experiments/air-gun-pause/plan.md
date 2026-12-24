@@ -66,30 +66,18 @@ For each score. Every error comes from leaving out each calendar week in turn, a
 
 ### If the answer is yes
 
-*Made exact on 24 December, 08:14 UTC, after [a review by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493014587). Corrected at 09:49 UTC, after [his second one](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493628480): step 1 is new. By then the scan was done and the scores were being computed. None was finished, and nobody had seen one. Question, rule and program of the test are as they were.*
+*Made exact on 24 December, 08:14 UTC, after [a review by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493014587). Corrected at 09:49 UTC, after [his second one](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493628480): step 1 is new. By then the scan was done and the scores were being computed. None was finished, and nobody had seen one. Corrected again at 11:53 UTC, after [his third](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6495599324): steps 1 and 2 now allow for the real error of the listed shot times. By then 16 of the 20 score jobs were done. There was no verdict, and we had not looked at a score. Question, rule and program of the test are as they were.*
 
 A yes could also mean that the shots hide or add clicks at one moment of the cycle in a way that the deaf whales do not show, because those are laid into other recordings. So a yes has to pass one more comparison, in the very recordings it comes from ([check_yes.py](check_yes.py)).
 
-1. **What the shots add.** No whale clicks at the same lag after shot upon shot. Peaks that do were made by the shots, and we take them out. The lag is counted from the last shot or from the one before it. It may change evenly, by up to 2.5 ms per second, and the peaks must lie within 12 ms of each other. There must be more of them than chance would give, by a fifth of the number of shots. This is repeated up to 20 times. Then the whale is searched again.
-2. **What the shots hide.** Every recording that counts, up to 10,000 drawn at random, also gets one whale that heard no shots, with all its clicks, usually several hundred. No whale comes twice before all were used. First the clicks of the recording's own whale, their echoes and the peaks from step 1 are taken out: from 5 ms before to 30 ms after each the background stands in its place. The new clicks are as loud as the old ones, by the median. Everything else in the recording stays. Then peaks are searched again, and the deaf whale goes through step 1 too.
+1. **What the shots add.** No whale clicks at the same lag after shot upon shot. Peaks that do were made by the shots, and we take them out. We look at the peaks of all pieces, also those without a whale. The lag is counted from the last shot or from the one before it, and it may change evenly, by up to 2.5 ms per second. The listed times of the shots are off by up to about 20 ms, so the peaks may lie within 45 ms of each other. There must be more of them than chance would give, by a fifth of the number of shots and by five times the root of the chance number. This is repeated up to 20 times. Then the whale is searched again in the pieces that had one.
+2. **What the shots hide.** Every recording that counts, up to 10,000 drawn at random, also gets one whale that heard no shots, with all its clicks, usually several hundred. No whale comes twice before all were used. First the clicks of the recording's own whale and their echoes are taken out: from 5 ms before to 30 ms after each the background stands in its place. The new clicks are as loud as the old ones, by the median. Everything else in the recording stays, also what the shots made. Then peaks are searched again, and the deaf whale goes through step 1 too.
 3. **Measure.** The delay score and the pause score, as in the test.
 4. **Limit.** The whales that heard shots must exceed the deaf whales in the same recordings by more than 2.24 errors, in the score that said yes. Otherwise that yes does not count. If no yes is left, the verdict is undecided.
 
 **The first version** ([commit 7f406ea92](https://github.com/lemonleks/whales2human/blob/7f406ea9217c95288c604b4f8e68d742a8677b97/experiments/air-gun-pause/check_yes.py)) had no step 1. It took out what the shots had added together with the whale's clicks, so the deaf whale could not show it. If the answer is yes, we run this version as well and report what it says. A yes counts only if it passes both. Then another model writes the check once more from this text, before we call it a yes.
 
-*Added at 11:37 UTC, while the last scores were being computed and before the verdict:* the trial below laid the pulses at exactly the listed shot times. Real listed times come in steps of 20.9 ms, and then step 1 misses part of the pulses ([found by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6495599324)). **Until step 1 is corrected and tried with that error, a yes that passes this check stays open.**
-
-In a [trial](check_yes_trial.txt) ([program](check_yes_trial.py)) we changed the sound of some 90 recordings of stations 14 and 16, with the shots of other days:
-
-| What we did | The test said | The check |
-|---|---|---|
-| Noise hid clicks after one shot in six. No whale reacted. | pause: yes, 4.0 errors | does not count, 0.3 errors |
-| Every shot added eight pulses that were taken for clicks. No whale reacted. | delay: yes, 6.2 errors; pause: yes, 6.4 errors | neither counts, 0.6 and 1.6 errors. The first version let both stand, by 6.0 and 6.5 errors. |
-| The whales' clicks came 20 ms later after every shot. | delay: yes, 3.4 errors | stays, 2.35 errors |
-| The whales fell silent after one shot in six. | pause: yes, 2.6 errors | does not count, 2.0 errors |
-| Nothing | no yes | nothing to check |
-
-So the check catches false answers of both kinds and kept a true delay. The price is in the fourth row: it compares two groups of whales, so its error is larger than that of the test, and a true yes close to the limit can be lost. With 90 recordings only strong reactions show. A true delay of 8 ms was not tried.
+The [trial](check_yes_trial.txt) ([program](check_yes_trial.py)) is being run again with real timing errors, its table follows here.
 
 ## Development
 

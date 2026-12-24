@@ -4,9 +4,9 @@
   python3 check_yes.py verdict SCORES LAID       does the yes stay? SCORES are the lines of the test
 
 1. What the shots add. A peak that comes after many shots at the same lag was made by them. All of these are taken out, and the whale is
-   searched again.
-2. What the shots hide. In the same recording the clicks of this whale and their echoes are taken out too. In their place we lay the clicks
-   of a whale that heard no shots, as loud as the ones taken out. Then step 1 and the search are done again for this deaf whale.
+   searched again. The listed times of the shots are some 10 ms off, up to 20, so the lags may lie apart by 45 ms.
+2. What the shots hide. In the same recording the clicks of this whale and their echoes are taken out, and only these. In their place we lay
+   the clicks of a whale that heard no shots, as loud as the ones taken out. Then step 1 and the search are done again for this deaf whale.
 
 A yes counts only if the whales that heard shots exceed the deaf whales in the same recordings by more than 2.24 errors, in the score that
 said yes.
@@ -19,7 +19,8 @@ import numpy as np
 import air_gun_pause as g
 
 BEFORE, AFTER = 0.005, 0.030  # s taken out around a click
-SAME, PART = 0.012, 0.2  # s: how far the lags of peaks made by shots may lie apart, and after which share of the shots they must come
+SAME = 0.045  # s: how far the lags of peaks made by shots may lie apart
+PART, SURE = 0.2, 5  # they must be more than chance by this share of the shots, and by this many times the root of the chance number
 
 
 def counts(r):
@@ -35,10 +36,14 @@ def pairs(rows):
     return [(r, donors[k]) for r, k in zip(heard, order)]
 
 
-def by_shots(r):
+def peaks_of(t, env):
+    """The peaks of every piece, rounded as in the scan."""
+    return [(np.round(a, 4), np.round(b, 1)) for a, b in (g.a.clicks(t[w], env[w]) for w in g.pieces(t))]
+
+
+def by_shots(shots, peaks):
     """Times of peaks that the shots made. They come after many shots at the same lag, which changes evenly. No whale clicks like that."""
-    shots = np.array(r["shots"])
-    times = np.concatenate([[], *(np.array(k[0]) for k in r["peaks"] if k)])
+    shots, times = np.array(shots), np.concatenate([k[0] for k in peaks])
     last = np.searchsorted(shots, times, "right") - 1
     k, x = np.r_[last, last - 1], np.tile(np.arange(len(times)), 2)  # after the last shot, or the one before it
     k, x = k[k >= 0], x[k >= 0]
@@ -52,25 +57,24 @@ def by_shots(r):
             if len(n) and n.max() > best[0]:
                 low = order[int(np.argmax(n))]
                 best = int(n.max()), (even >= low) & (even <= low + SAME)
-        if best[0] < ((~made).sum() / 678 * SAME + PART) * len(shots):  # more than chance by this share of the shots
+        chance = (~made).sum() / (g.PIECE * len(peaks)) * SAME * len(shots)
+        if best[0] < chance + max(PART * len(shots), SURE * np.sqrt(chance)):
             break
         made[x[best[1]]] = True
         lag, x = lag[~made[x]], x[~made[x]]
     return times[made]
 
 
-def cleaned(r, peaks):
-    """The recording with a new search in these peaks, after all that the shots made are taken out. And the times of those."""
-    made = by_shots(r | {"peaks": peaks})
-    new = r | {"pieces": [], "peaks": []}
-    for i, k in enumerate(peaks):
-        if k:
-            stay = ~np.isin(k[0], made)
-            k = np.array(k[0])[stay], np.array(k[1])[stay]
-            found = g.whale(*k, g.number(r["file"]) + i) if stay.any() else None
-        new["pieces"].append(found and {"tc": found[0], "q": found[1]} if k else None)
-        new["peaks"].append(k)
-    return new, made
+def cleaned(r, peaks, where):
+    """The recording with a new search in these peaks, after all that the shots made are taken out. Searched are the pieces that had a whale."""
+    made, new = by_shots(r["shots"], peaks), []
+    for i, ((times, q), p) in enumerate(zip(peaks, where)):
+        if p:
+            stay = ~np.isin(times, made)
+            found = g.whale(times[stay], q[stay], g.number(r["file"]) + i) if stay.any() else None
+            p = found and {"tc": found[0], "q": found[1]}
+        new.append(p)
+    return r | {"pieces": new}, made
 
 
 def blank(t, env, clicks):
@@ -93,17 +97,19 @@ def lay(job, sound=None):
     """The scores of the whale that heard the shots, and of a deaf one in the same recording."""
     r, donor = job
     _, (t, env) = sound or g.levels(*g.read(r["file"]))
-    r, made = cleaned(r, r["peaks"])
+    peaks = peaks_of(t, env)
+    r, made = cleaned(r, peaks, r["pieces"])
     own, his = (np.concatenate([[], *(p["q"] for p in x["pieces"] if p)]) for x in (r, donor))
     louder = np.median(own) - np.median(his) if len(own) else 0.0
-    peaks = []
-    for w, mine, k, p in zip(g.pieces(t), r["pieces"], r["peaks"], donor["pieces"]):
+    env = env.copy()
+    for w, mine, k, p in zip(g.pieces(t), r["pieces"], peaks, donor["pieces"]):
+        if mine:  # what the shots made stays, so that this whale has to find its way through it too
+            stay = ~np.isin(k[0], made)
+            env[w] = blank(t[w], env[w], of_whale(mine, (k[0][stay], k[1][stay])))
         if p:
-            gone = np.r_[made[(made >= t[w][0]) & (made <= t[w][-1])], of_whale(mine, k) if mine else []]
-            q = np.maximum(np.array(p["q"]) + louder, 0.0)
-            p = g.a.clicks(t[w], g.a.lay(blank(t[w], env[w], gone), t[w], np.array(p["tc"]), q))
-        peaks.append(p)
-    return {"weeks": [g.week(r), g.week(donor)], "heard": [[g.score(r)]], "deaf": [[g.score(cleaned(r, peaks)[0])]]}
+            env[w] = g.a.lay(env[w], t[w], np.array(p["tc"]), np.maximum(np.array(p["q"]) + louder, 0.0))
+    deaf, _ = cleaned(r, peaks_of(t, env), donor["pieces"])
+    return {"weeks": [g.week(r), g.week(donor)], "heard": [[g.score(r)]], "deaf": [[g.score(deaf)]]}
 
 
 def verdict(lines, said, say=print):
@@ -130,7 +136,7 @@ if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
     if step == "lay" and len(rest) == 5:
         k, n = int(rest[3]), int(rest[4])
-        rows = g.table(*rest[:2], lambda r: g.takes_part(r) and g.number(r["file"]) % n == k)
+        rows = g.table(*rest[:2])
         g.each(lay, [(r["file"], (r, d)) for r, d in pairs(rows) if g.number(r["file"]) % n == k], rest[2])
     elif step == "verdict" and len(rest) == 2:
         done, laid = ([r for r in g.lines(folder)] for folder in rest)

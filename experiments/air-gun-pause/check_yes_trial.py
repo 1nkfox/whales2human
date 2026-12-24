@@ -1,6 +1,7 @@
 """Does check_yes.py catch a yes that the recordings make alone, and leave a true one alone? python3 check_yes_trial.py TABLES, 4 GB, a quarter of an hour.
 
-90 recordings of stations 14 and 16 with a whale, all with the shots of other days, in five worlds:
+90 recordings of stations 14 and 16 with a whale, all with the shots of other days, in five worlds. What the shots do comes at the listed
+times with an error as large as the real one: steps of 20.9 ms, rounded to 10 ms, and 4 ms more (timing.py).
 hidden   no whale reacts, but after one shot in 6 the background rises by 15 dB for 1.5 to 5 s and hides whatever clicks there
 pauses   nothing is hidden, but the whale itself falls silent after one shot in 6: its clicks and echoes are taken out of the sound
 pulses   no whale reacts, but every shot puts eight pulses of 1 ms and 25 dB among the clicks within 3.5 s, and the search takes them for clicks
@@ -20,6 +21,11 @@ import rule
 
 SEED, SHARE = 5, 1 / 6
 PULSES = np.array([0, 0.45, 0.95, 1.4, 1.95, 2.4, 2.95, 3.5])  # s after a shot
+
+
+def listed_wrong(n, rng):
+    """By how much the listed times of n shots are off, in s."""
+    return rng.uniform(-0.01043, 0.01043, n) + rng.uniform(-0.005, 0.005, n) + rng.normal(0, 0.004, n)
 
 
 def search(r, t, env):
@@ -74,6 +80,7 @@ def one(job):
     _, (t, env) = g.levels(*g.read(r["file"]))
     env = env.astype(float)
     arrive = g.arrivals(np.array(r["shots"]), np.array(r["numbers"]), rng)
+    arrive += listed_wrong(len(arrive), np.random.default_rng([SEED, g.number(r["file"]), 1]))
     start = arrive[rng.random(len(arrive)) < SHARE]
     end = start + rng.uniform(1.5, 5, len(start))
     if world == "hidden":
