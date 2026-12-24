@@ -20,11 +20,15 @@ print(f"Dominica 2014-2016 or Norway: {reused} of {len(asked)} ({100 * reused / 
 pairs = sum("S160W" in (ROOT / r["page"]).read_text() for r in asked)
 print(f"name the table of the four Norwegian pairs of 2019 (S160W): {pairs}")
 
+first = PAGE.read_text().split("## What was tried")[1].split("\n## ")[0]
+linked = {(PAGE.parent / x).resolve().relative_to(ROOT).as_posix() for x in re.findall(r"\]\(([^)#:]+\.md)", first)}
+print(f"linked in the first table: {len(linked)}, not among the pages read: {len(linked - {r['page'] for r in rows})}")
+
 plain = lambda s: s.replace("\u2212", "-").replace(",", "").replace("\u2013", " to ")
 missing = 0
 for line in PAGE.read_text().split("\n"):
     links = [x for x in re.findall(r"\]\(([^)#]+\.md)[^)]*\)", line) if not x.startswith("http")]
-    if not links or line.startswith("Of 318 pages"):
+    if not links or line.startswith(("Of 318 pages", "The 318 pages")):
         continue
     source = plain(" ".join((PAGE.parent / x).resolve().read_text() for x in links))
     text = plain(re.sub(r"\[[^\]]*\]\([^)]*\)", "", line))
