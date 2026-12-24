@@ -1,6 +1,6 @@
 # T-2718 · The hunting findings mostly hold when a stay of several days has one vote
 
-**Our intervals treat each day as a new sample, but one group of whales may stay for days.** So we gave each run of neighbouring days one vote. Ten of twelve findings left out zero in the wider intervals of [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716), which take days as units. **Eight still do.** Two end at the edge: the shared depth of 2018-2019, +0.42 (−0.01 to 0.69), and the forecast beside the older course with every day alike, +0.31 (−0.00 to 0.66).
+**Our intervals treat each day as a new sample, but one group of whales may stay for days.** So we gave each run of neighbouring days one vote. Ten of twelve findings left out zero in the wider intervals of [#2716](https://github.com/DenisSergeevitch/whales2human/pull/2716), which take days as units. **Eight still do, whatever chance numbers we draw.** Two end on the line, and [the seed decides](#on-the-line-means-that-the-seed-decides): the shared depth of 2018-2019, +0.42 (−0.01 to 0.69), and the forecast beside the older course with every day alike, +0.31 (−0.00 to 0.66).
 
 **Neighbouring days are not more alike than other days** in depth, course or forecast. For the depth a strong likeness is unlikely. For the other two the test is weak.
 
@@ -16,18 +16,22 @@ A run is a chain of station-days at one site, each at most two dates after the l
 | Shared course, 2019-2020 | 31 | 24, 4.4 | +0.17 | (−0.01 to 0.32) | (−0.09 to 0.35) | no, as in #2716 |
 | [Side by side](../../discoveries/side-by-side.md), 2019-2020 | 25 | 21, 5.3 | −0.50 | (−0.67 to −0.13) | (−0.66 to −0.12) | yes |
 | [Shared depth](../../discoveries/shared-depth.md) less strangers, 2017-2018 | 24 | 18, 1.6 | +0.23 | (0.12 to 0.80) | (0.12 to 0.83) | yes |
-| **The same, 2018-2019** | 37 | 26, 5.7 | +0.42 | (0.10 to 0.75) | **(−0.01 to 0.69)** | **no longer** |
+| **The same, 2018-2019** | 37 | 26, 5.7 | +0.42 | (0.10 to 0.75) | **(−0.01 to 0.69)** | **on the line** |
 | The same, 2019-2020 | 26 | 20, 4.0 | +0.14 | (−0.29 to 0.84) | (−0.41 to 1.07) | no, as before |
 | [Neighbours and the next two minutes](../../discoveries/group-keeps-course.md), beside own movement | 54 | 35, 9.5 | +0.23 | (0.11 to 0.35) | (0.09 to 0.35) | yes |
 | And beside the older course | 54 | 35, 9.5 | +0.10 | (0.03 to 0.18) | (0.03 to 0.18) | yes |
 | Every day alike: course 2017-2018, [#2711](https://github.com/DenisSergeevitch/whales2human/pull/2711) | 26 | 18, 13.0 | +0.47 | (0.10 to 0.87) | (0.06 to 1.02) | yes |
 | Every day alike: depth, three seasons, [#2713](https://github.com/DenisSergeevitch/whales2human/pull/2713) | 87 | 64, 47.0 | +0.29 | (0.12 to 0.46) | (0.12 to 0.47) | yes |
 | Every day alike: forecast beside own movement, [#2714](https://github.com/DenisSergeevitch/whales2human/pull/2714) | 37 | 25, 17.1 | +0.56 | (0.29 to 0.83) | (0.28 to 0.86) | yes |
-| **Every day alike: forecast beside the older course**, #2714 | 37 | 25, 16.7 | +0.31 | (0.02 to 0.62) | **(−0.00 to 0.66)** | **no longer** |
+| **Every day alike: forecast beside the older course**, #2714 | 37 | 25, 16.7 | +0.31 | (0.02 to 0.62) | **(−0.00 to 0.66)** | **on the line** |
 
 Runs of one or three dates in place of two change the verdict of one line only: the depth of 2018-2019 is (0.01 to 0.68) at one date ([output](score.txt)).
 
-**Why the two fell.** Not because neighbouring days repeat each other. Before widening, both intervals from runs leave out zero, (0.17 to 0.57) and (0.08 to 0.57). Fewer units need a wider allowance, and that costs the last bit. Both sit at the edge and are not refuted.
+**Why the two moved to the line.** Not because neighbouring days repeat each other. Before widening, both intervals from runs leave out zero, (0.17 to 0.57) and (0.08 to 0.57). Fewer units need a wider allowance, and that costs the last bit. Both sit at the edge and are not refuted.
+
+## On the line means that the seed decides
+
+Chosen after the score. The factor and the drawn runs come from chance numbers, so each end moves by up to 0.03. We tried 40 other seeds ([output](seeds.txt)). Eight findings leave out zero in all 40. The depth of 2018-2019 does in **29 of 40**, with a middle lower end of +0.006. The forecast beside the older course, every day alike, does in **5 of 40**, middle −0.006. The planned score reads both as "not settled", and that is all it says. With days as units the forecast was on the line already.
 
 ## Are neighbouring days alike?
 
@@ -66,6 +70,7 @@ python3 -I experiments/days-in-a-row/runs.py --check
 python3 -I experiments/days-in-a-row/runs.py --score
 python3 -I experiments/days-in-a-row/recount.py
 python3 -I experiments/days-in-a-row/after.py
+python3 -I experiments/days-in-a-row/seeds.py
 ```
 
-The check takes about a minute on eight cores, the others a few seconds. Expected output: [check](check.txt), [score](score.txt), [recount](recount.txt), [after](after.txt). `cover.py`, `depth.py` and `forecast.py` are the programs of #2716, #2713 and #2714, copied without a change.
+The check takes about a minute on eight cores, `seeds.py` about three, the others a few seconds. Expected output: [check](check.txt), [score](score.txt), [recount](recount.txt), [after](after.txt), [seeds](seeds.txt). `cover.py`, `depth.py` and `forecast.py` are the programs of #2716, #2713 and #2714, copied without a change.
