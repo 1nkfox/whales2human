@@ -1,7 +1,8 @@
 """What the grouping test finds in made-up series. No sound. Pace, pauses, clicks per voice and the share of lone clicks are
 those of the Norway development week (16 to 22 December 2023), typed in below. Usage: slow_groups_power.py [SETS] [PROCESSES]
 Prints, over made-up studies, D (and its 5% to 95% range), sure D and its dates, the share that pass the main rule, the share read as one
-preferred size, and the same share with one pace for the whole file, as the sure test was before 23 December 2026 (pace per file).
+preferred size, and the same share as the sure test was before: with one usual deviation for the whole voice (before 24 December 2026) and
+with one pace for the whole file (before 23 December 2026). Rows whose name ends in "(x5)" have five times SETS studies.
 drift: SD of the slow change of pace inside a file. jitter: SD of single gaps. Both in beats. Last rows: one date as rich as 14 July 2023."""
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -22,6 +23,7 @@ NORWAY = [(1.6, 0.7), (4.5, 0.8), (1.9, 1.0), (2.1, 1.1), (0.0, 1.6), (3.4, 1.6)
 NORTHEAST = [(8.4, 1.4), (2.3, 1.4), (1.4, 1.7), (2.8, 2.1), (2.9, 2.1), (6.6, 2.6), (0.4, 2.6), (9.7, 2.8), (6.0, 3.0), (0.9, 3.7), (0.0,
              5.2), (5.0, 5.5), (0.0, 6.0), (0.0, 6.8), (0.0, 7.9), (0.0, 8.1), (1.0, 8.3), (0.0, 8.4), (0.0, 8.9), (0.0, 9.1), (0.0, 9.3)]
 VOICES = {"Norway": NORWAY, "14 July": NORTHEAST}
+FORMS = (False, True, "voice", "file")          # all pauses, the sure test, and its two earlier forms
 END, SPREAD, LONE = 600., .05, .45          # file length (s), spread of gaps (share of a beat), share of lone clicks
 
 
@@ -57,11 +59,16 @@ def pace(rng, shape, first, length):
     return (lambda t: side * 12 ** .5 * ((t - first) / length - .5)) if shape == "ramp" else lambda t: 2 ** .5 * np.sin(2 * np.pi * (t - first) / wave + start)
 
 
-def fading(rng, every, drift, jitter, shape, gone=1, loose=None, span=(120, 420)):
+def fading(rng, every, drift, jitter, shape, gone=1, loose=None, span=(120, 420), part=3):
     """An even series of 2 to 7 minutes (span, in s), one click every 4 to 6 s, the last `gone` of every `every` clicks lost.
-    loose: the jitter in one unbroken third of the series, at a random place."""
+    loose: the jitter in one unbroken third of the series (one part in `part`), at a random place. Other forms of part: "blocks", blocks of
+    ten clicks that are each loose with a chance of 30%; "scattered", single gaps with a chance of 1 in 3; "gradual", from jitter to loose."""
     m, length = rng.uniform(4, 6), rng.uniform(*span); t = [rng.uniform(5, 590 - length)]; u = pace(rng, shape, t[0], length)
-    a = t[0] + length * rng.uniform(0, 2 / 3) if loose else 0; spread = lambda x: loose if loose and a <= x < a + length / 3 else jitter
+    if isinstance(part, int):
+        a = t[0] + length * rng.uniform(0, (part - 1) / part) if loose else 0; spread = lambda x: loose if loose and a <= x < a + length / part else jitter
+    elif part == "gradual": spread = lambda x: jitter + (loose - jitter) * (x - t[0]) / length
+    else:
+        far = rng.random(400) < 1 / 3 if part == "scattered" else np.repeat(rng.random(40) < .3, 10); spread = lambda x: loose if far[len(t) - 1] else jitter
     while t[-1] < t[0] + length: t.append(t[-1] + m * max(.3, (1 + drift * u(t[-1])) * (1 + spread(t[-1]) * rng.normal())))
     return np.array([x for i, x in enumerate(t[:-1]) if i % every < every - gone])
 
@@ -74,10 +81,10 @@ def drifting(rng, drift, jitter, shape, **how):
     return t[t < END]
 
 
-def made(rng, like=None, shape=None, drift=0., jitter=.03, every=0, gone=1, loose=None, span=(120, 420), **how):
+def made(rng, like=None, shape=None, drift=0., jitter=.03, every=0, gone=1, loose=None, span=(120, 420), part=3, **how):
     """One voice. like: take drift and jitter of one development voice of that place."""
     if like: drift, jitter = (x / 100 for x in VOICES[like][rng.integers(len(VOICES[like]))])
-    if every: return fading(rng, every, drift, jitter, shape, gone, loose, span)
+    if every: return fading(rng, every, drift, jitter, shape, gone, loose, span, part)
     return drifting(rng, drift, jitter, shape, **how) if shape else series(rng, rng.choice(CLICKS), **how)
 
 
@@ -86,8 +93,8 @@ def study(rng, dates, voices, draws=299, strong=0, rich=0, random=0, **how):
     E = []
     for i in range(dates):
         kinds = [dict(share=.8)] * rich if i < strong else [dict()] * random + [how] * (voices - random)
-        v = [made(rng, **k) for k in kinds]; E.append([[G.voice(t, END, sure=s) for t in v] for s in (False, True, "file")])
-    seed = int(rng.integers(1 << 31)); return [G.test([e[i] for e in E], seed, draws) for i in range(3)]
+        v = [made(rng, **k) for k in kinds]; E.append([[G.voice(t, END, sure=s) for t in v] for s in FORMS])
+    seed = int(rng.integers(1 << 31)); return [G.test([e[i] for e in E], seed, draws) for i in range(len(FORMS))]
 
 
 def passes(a, b): return G.verdict(a, b) == "one preferred size"
@@ -130,12 +137,26 @@ ROWS += [(f"{p:.0%}; 8 voices; missed {m:.0%}, false {f:.0%}", 8, dict(share=p, 
 ROWS += [(f"1 click in {n} lost evenly; drift 5%, {s}; jitter {j:.0%}, {k:.0%} in a third", 8, dict(every=n, drift=.05, jitter=j, loose=k, shape=s))
          for n in (4, 5) for j, k in ((.02, .1), (.03, .14), (.03, .18)) for s in SHAPES]                                                  # uneven jitter, asked for in review
 ROWS += [(f"1 click in 4 lost evenly; same, {s}; 3%, {k:.0%} in a third; 2-3.5 min", 8, dict(every=4, drift=.05, loose=k, shape=s, span=(120, 210))) for k in (.14, .18) for s in SHAPES]
+# added on 24 December 2026 with the amended sure test: loose jitter in other forms than a third of the voice, and 1,000 studies where SETS is 200
+def uneven(n, k, where, voices=8, gone=1, drift=.05, shape="ramp", **q):
+    return f"{gone} in {n} lost evenly; drift {drift:.0%}, {shape}; 3%, {k:.0%} in {where}", voices, dict(every=n, gone=gone, drift=drift, loose=k, shape=shape, **q)
+
+
+ROWS += [uneven(n, k, "blocks of ten", part="blocks", shape=s) for n in (4, 5) for k in (.14, .18) for s in SHAPES]
+ROWS += [uneven(n, k, "single gaps", part="scattered") for n in (4, 5) for k in (.14, .18)]
+ROWS += [uneven(n, .18, w, part=p) for n in (4, 5) for w, p in (("a half", 2), ("a sixth", 6), ("the end, growing", "gradual"))]
+ROWS += [uneven(n, .25, "a third") for n in (4, 5)] + [uneven(n, .18, "a third", drift=.1) for n in (4, 5)] + [uneven(6, .18, "a third")]
+ROWS += [uneven(n, .18, "a third", gone=2) for n in (5, 6)]
+ROWS += [uneven(n, k, f"{w}; 24 a date", 24, part=p) for n in (4, 5) for k in (.14, .18) for w, p in (("a third", 3), ("blocks", "blocks"))]
+ROWS += [uneven(n, .18, "a third (x5)") for n in (4, 5)]
+ROWS += [(f"{p:.0%} in one size, missed {m:.0%}; {h} (x5)", 8, dict(share=p, missed=m, **q)) for h, q in (("steady pace", {}), ("voices of Norway, ramp", dict(like="Norway", shape="ramp")))
+         for p, m in ((.3, 0), (.4, 0), (.4, .1), (.5, .1))]
 
 
 def row(i, sets):
-    name, voices, how = ROWS[i]; rng = np.random.default_rng([20261222 if i < FIRST else 20261224, i]); r = [study(rng, 29, voices, **how) for _ in range(sets)]
-    v = np.array([(a["n"], a.get("mean", 0), b.get("mean", 0), G.main(a), passes(a, b), b["n"], passes(a, c)) for a, b, c in r], float); m = v.mean(0)
-    return f"{name:62s} dates {m[0]:4.1f}  D {m[1]:+.2f} ({np.quantile(v[:, 1], .05):+.2f} to {np.quantile(v[:, 1], .95):+.2f})  sure {m[2]:+.2f} on {m[5]:4.1f}  main {m[3]:.3f}  one size {m[4]:.3f}  (pace per file {m[6]:.3f})"
+    name, voices, how = ROWS[i]; sets *= 5 if name.endswith("(x5)") else 1; rng = np.random.default_rng([20261222 if i < FIRST else 20261224, i]); r = [study(rng, 29, voices, **how) for _ in range(sets)]
+    v = np.array([(a["n"], a.get("mean", 0), b.get("mean", 0), G.main(a), passes(a, b), b["n"], passes(a, c), passes(a, e)) for a, b, c, e in r], float); m = v.mean(0)
+    return f"{name:62s} dates {m[0]:4.1f}  D {m[1]:+.2f} ({np.quantile(v[:, 1], .05):+.2f} to {np.quantile(v[:, 1], .95):+.2f})  sure {m[2]:+.2f} on {m[5]:4.1f}  main {m[3]:.3f}  one size {m[4]:.3f}  (one deviation per voice {m[6]:.3f}, pace per file {m[7]:.3f})"
 
 
 if __name__ == "__main__":

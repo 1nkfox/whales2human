@@ -29,7 +29,7 @@ Code: [rule and score](slow_groups.py), [sound to clicks](slow_groups_sound.py),
 
 ## Reading, fixed now
 
-The *sure* test repeats the score using only pauses that a lost click of an even series cannot make. The pace is taken from the six ordinary gaps nearest to the pause. A pause is not sure if it lasts a whole number k of these local beats, give or take 0.2 beats, or 2.5 × k times the voice's own usual deviation if that is more ([step 21](#steps-the-text-left-open-now-stated)).
+The *sure* test repeats the score using only pauses that a lost click of an even series cannot make. The pace is taken from the six ordinary gaps nearest to the pause. A pause is not sure if it lasts a whole number k of these local beats, give or take 0.2 beats, or 2.5 × k times the voice's own usual deviation if that is more ([step 21](#steps-the-text-left-open-now-stated)). **Amended 24 December 2026, before scoring:** if the six gaps nearest to the pause deviate more than the voice usually does, their median deviation is used instead ([why](#amendment-of-24-december-2026-before-scoring)).
 
 **The rule over dates**, the same for both tests: at least 12 dates with a voice that can vary, p at most .05, D above 0 on at least 60% of them, and a mean above 0 without the best date.
 
@@ -38,58 +38,71 @@ The *sure* test repeats the score using only pauses that a lost click of an even
 | Too few cases | the main test has under 12 dates | no verdict |
 | Not shown | the main test fails the rule | no common size shown. The 90% range of D says how large a share is still possible. This is not proof of random grouping |
 | Equal sizes, but fading or a few dates may make them | the main test meets the rule, the sure test does not | inconclusive: regular loss of clicks, or a few dates, may make the pattern |
-| One preferred size | both tests meet the rule | grouping by size across dates in this collection, whales not identified. **Limit:** regular fading can also earn this reading if about a third of each voice is much looser than the rest ([what still leaks](#regular-fading-with-an-uneven-pace)) |
+| One preferred size | both tests meet the rule | grouping by size across dates in this collection, whales not identified. **Limit** (narrower since 24 December): regular fading can also earn this reading if single loose gaps are scattered over each voice, or if dates hold about 24 voices with loose stretches ([what still leaks](#amendment-of-24-december-2026-before-scoring)) |
 
 Only this verdict counts. Also reported, without a verdict: groups of three alone, voices of 12 dB or more, recorders A and B apart, breaks at 1.1, 1.3 and 1.5 beats, runs of dates.
 
 ## Rival explanations
 
 - **Lost clicks at random.** Made-up even series with 35% lost pass in 2% of studies.
-- **Regular fading**, such as a head turning every three or four clicks. This always passes the main rule. It is read as one size in at most 1 of 200 studies, also when the pace drifts by 4 to 10% or varies as in the development voices ([table](#regular-fading-with-an-uneven-pace)). This does not hold when the jitter differs much between parts of one voice: see "What still leaks" there.
+- **Regular fading**, such as a head turning every three or four clicks. This always passes the main rule. It is read as one size in at most 1 of 200 studies, also when the pace drifts by 4 to 10% or varies as in the development voices ([table](#regular-fading-with-an-uneven-pace)). Until 24 December this did not hold when the jitter differs much between parts of one voice. With the [amended rule](#amendment-of-24-december-2026-before-scoring) it holds for loose stretches at the 8 voices a date we expect, not for loose gaps scattered over the voice.
 - **An unsteady clock** gives alternating long and short gaps, hence fewer single clicks. Chance keeps their number. It passes in 1%.
 - **Two whales in one direction** would mix trains and hide a pattern, or break the steady beat.
 
 ## Can the test see it?
 
-[Made-up series](slow-groups-power.txt), 200 studies per row, with the pace, pauses and clicks per voice of the development week. The development week gave 28 usable voices in 84 files (29 after the repair), so about 8 per date are expected. A preferred size is each voice's own: 3 in most, 2 or 4 in some. "Before" is the same studies with the sure test as it was, one pace for the whole file.
+[Made-up series](slow-groups-power.txt), 200 studies per row, with the pace, pauses and clicks per voice of the development week. The development week gave 28 usable voices in 84 files (29 after the repair), so about 8 per date are expected. A preferred size is each voice's own: 3 in most, 2 or 4 in some. "Before" is the same studies with the sure test as it was: until 24 December with one usual deviation for the whole voice, until 23 December with one pace for the whole file.
 
 **Steady pace**, single gaps spread by 5%:
 
-| Share of groups in one size | Clicks missed | Main test passes | Read as one size | Before |
-| --- | --- | --- | --- | --- |
-| none | 0 | 3% | 0% | 0% |
-| 10% | 0 | 51% | 3% | 6% |
-| 20% | 0 | 100% | 31% | 67% |
-| 30% | 0 | 100% | 74% | 99% |
-| 40% | 0 | 100% | 95% | 100% |
-| 30% | 10% | 99% | 47% | 74% |
-| 40% | 10% | 100% | 81% | 94% |
-| 50% | 10% | 100% | 96% | 100% |
-| 40% | 20% | 93% | 20% | 69% |
-| 50% | 20% | 100% | 35% | 93% |
-| 70% | 20% | 100% | 78% | 99% |
-| 40% | 10%, and 10% false | 97% | 40% | 65% |
-| 50% | 10%, and 10% false | 99% | 66% | 87% |
-| 60% | 10%, and 10% false | 100% | 85% | 98% |
-| 30%, half the voices | 0 | 100% | 51% | 74% |
-| 40%, half the voices | 0 | 100% | 80% | 97% |
+| Share of groups in one size | Clicks missed | Main test passes | Read as one size | Until 24 Dec | Until 23 Dec |
+| --- | --- | --- | --- | --- | --- |
+| none | 0 | 3% | 0% | 0% | 0% |
+| 10% | 0 | 51% | 3% | 3% | 6% |
+| 20% | 0 | 100% | 30% | 31% | 67% |
+| 30% | 0 | 100% | 68% | 74% | 99% |
+| 40% | 0 | 100% | 95% | 95% | 100% |
+| 30% | 10% | 99% | 39% | 47% | 74% |
+| 40% | 10% | 100% | 71% | 81% | 94% |
+| 50% | 10% | 100% | 93% | 96% | 100% |
+| 40% | 20% | 93% | 7% | 20% | 69% |
+| 50% | 20% | 100% | 21% | 35% | 93% |
+| 70% | 20% | 100% | 55% | 78% | 99% |
+| 40% | 10%, and 10% false | 97% | 35% | 40% | 65% |
+| 50% | 10%, and 10% false | 99% | 61% | 66% | 87% |
+| 60% | 10%, and 10% false | 100% | 83% | 85% | 98% |
+| 30%, half the voices | 0 | 100% | 38% | 51% | 74% |
+| 40%, half the voices | 0 | 100% | 66% | 80% | 97% |
 
-**Uneven pace.** Read as one size, with drift 8% and jitter 3%, or with each voice taking the drift and jitter of one development voice, from Norway or from 14 July:
+**Uneven pace.** Read as one size, with drift 8% and jitter 3%, or with each voice taking the drift and jitter of one development voice, from Norway or from 14 July. In brackets the figure until 24 December, where it differs:
 
 | Share | Clicks missed | Drift 8% | Norway | 14 July |
 | --- | --- | --- | --- | --- |
 | none | 0 | 0% | 0% | 0% |
-| 20% | 0 | 19% | 24% | 21% |
-| 30% | 0 | 50% | 69% | 66% |
-| 40% | 0 | 94% | 89% | 96% |
-| 30% | 10% | 22% | 32% | 46% |
-| 40% | 10% | 53% | 59% | 71% |
-| 50% | 10% | 76% | 88% | 92% |
-| 60% | 10% | 91% | 93% | 99% |
+| 20% | 0 | 17% (19%) | 24% | 19% (21%) |
+| 30% | 0 | 45% (50%) | 64% (69%) | 67% (66%) |
+| 40% | 0 | 89% (94%) | 88% (89%) | 93% (96%) |
+| 30% | 10% | 11% (22%) | 24% (32%) | 40% (46%) |
+| 40% | 10% | 41% (53%) | 53% (59%) | 63% (71%) |
+| 50% | 10% | 69% (76%) | 81% (88%) | 90% (92%) |
+| 60% | 10% | 82% (91%) | 90% (93%) | 96% (99%) |
 
-**The smallest share found in at least 80% of studies**, of the shares tried, is 40% with every click heard, at a steady or an uneven pace. With one in ten missed it is about 40 to 50% at a steady pace (40% sits on the 80% line: 81% in the table, 79% in 1,000 further studies), 50% at the pace of the development voices and 60% with drift 8%. With false clicks as well it is 60%. With one in five missed no share up to 70% reaches it. A 30% share, found before in 99%, is now found in 50 to 74%, and is otherwise mostly read as inconclusive.
+**The smallest share found in at least 80% of studies**, of the shares tried, is 40% with every click heard, at a steady or an uneven pace. With half the voices it is above 40%. With one click in ten missed it is 50% at a steady pace, 50 to 60% at the pace of the development voices and 60% with drift 8%. With false clicks as well it is 60%. With one in five missed no share up to 70% reaches it.
 
-**Is that enough?** For a pattern as strong as on 14 July 2023, probably. A made-up date with as many voices reaches that day's D of +9.1 at a share of about 30% with every click heard, or 50% with one in ten missed. It reaches that day's sure D of +6.2 at about 60%, or above 70%. If the true share is only 30%, the test finds it in 50 to 74% of studies. For a weaker habit it is not enough.
+A row of 200 studies is uncertain by up to 7 points (95%). For the shares near the line we ran 1,000 each, uncertain by 1 to 3 points:
+
+| Share | Clicks missed | Pace | Read as one size | Until 24 Dec |
+| --- | --- | --- | --- | --- |
+| 30% | 0 | steady | 70% | 76% |
+| 40% | 0 | steady | 96% | 98% |
+| 40% | 10% | steady | 74% | 82% |
+| 50% | 10% | steady | 91% | 95% |
+| 30% | 0 | Norway | 58% | 60% |
+| 40% | 0 | Norway | 91% | 92% |
+| 40% | 10% | Norway | 52% | 58% |
+| 50% | 10% | Norway | 77% | 83% |
+
+**Is that enough?** For a pattern as strong as on 14 July 2023, probably. A made-up date with as many voices reaches that day's D of +9.1 at a share of about 30% with every click heard, or 50% with one in ten missed. It reaches that day's sure D of +6.2 at almost 70%, or above 70%. If the true share is only 30%, the test finds it in 45 to 70% of studies and mostly says inconclusive otherwise. For a weaker habit it is not enough.
 
 ### Regular fading with an uneven pace
 
@@ -104,12 +117,12 @@ Even series of 2 to 7 minutes with clicks lost in a regular way and no preferred
 | Drift 10%, jitter 3% | 0% | 0% | 100% | 100% |
 | Voices of the Norway week | 0% | 0% | 48 to 63% | 78 to 93% |
 | Voices of 14 July | 0% | 0% | 37 to 81% | 13 to 86% |
-| Voices of the Norway week, 24 a date | 0% | 0.5% | 100% | 100% |
+| Voices of the Norway week, 24 a date | 0% | 0% (0.5% until 24 December) | 100% | 100% |
 
 - With one click in 3 lost all groups are pairs, no train can vary, and every study is "too few cases".
 - Shapes and losses that were not used to choose the first form of the rule: a sudden jump or a random walk of the pace with drift 10%, and two clicks in 5, 6 or 7 lost together. All 0% now, 100% before.
 - **What still leaks.** In voices with much jitter a few pauses pass as sure. With the pace of the development voices 1 to 2 of the 29 dates then have a sure case, and sure D is about +1. So the minimum of 12 dates still does part of the work. With 24 voices a date about 5 dates have one.
-- **What still leaks: uneven jitter** (added 23 December, before scoring). If about a third of a voice is much looser than the rest, regular fading can be read as one preferred size, because the window uses one usual deviation for the whole voice and pauses in the loose part pass as sure. With one click in 4 lost and drift 5%:
+- **What leaked until 24 December: uneven jitter** (added 23 December, before scoring; [amended](#amendment-of-24-december-2026-before-scoring) since). If about a third of a voice is much looser than the rest, regular fading could be read as one preferred size, because the window used one usual deviation for the whole voice and pauses in the loose part passed as sure. With one click in 4 lost and drift 5%:
 
 | Jitter, and in the loose third | Review, 100 studies (first row 40) | Ours, voices of 2 to 3.5 minutes | Ours, 2 to 7 minutes | Ours, 2 to 7 minutes, 1 click in 5 lost |
 | --- | --- | --- | --- | --- |
@@ -117,7 +130,9 @@ Even series of 2 to 7 minutes with clicks lost in a regular way and no preferred
 | 3%, 14% | 5% | 1.5 to 3% | 73 to 74% | 86 to 87% |
 | 3%, 18% | 18% | 17 to 27% | 96 to 98% | 92 to 94% |
 
-Every voice of a study has such a loose third, one unbroken stretch at a random place. Longer voices give more sure pauses, so more dates reach the test (13 to 17 of 29, against 7 to 10 with short voices). We do not know how common such voices are.
+Every voice of a study has such a loose third, one unbroken stretch at a random place. Longer voices give more sure pauses, so more dates reach the test (13 to 17 of 29, against 7 to 10 with short voices). We do not know how common such voices are. The review's series are as long as our usual ones but were built otherwise, see the correction in the [amendment](#amendment-of-24-december-2026-before-scoring).
+
+With the amended rule every cell of this table is 0 of 200, in both shapes of pace. What is left is in the table of the amendment.
 
 ### How much the pace changes in the development data
 
@@ -134,14 +149,14 @@ The measure is noisy: one voice has few gaps, and without any drift half of the 
 
 **One rich date.** The other 28 or fewer dates hold voices with regular fading and voices with random groups, so the main test always passes.
 
-| Dates with a real preferred size | Voices on each | Read as one size | By the first rule over dates |
-| --- | --- | --- | --- |
-| 0 | | 0 to 2% | 1 to 8% |
-| 1 | 8 | 0 to 1% | 35 to 40% |
-| 1 | 24 | 0 to 2% | 60 to 80% |
-| 1 | 48 | 0 to 3% | 69 to 95% |
-| 2 | 24 | 0 to 5% | 86 to 100% |
-| 3 | 24 | 0 to 7% | 94 to 100% |
+| Dates with a real preferred size | Voices on each | Read as one size | Until 24 Dec | By the first rule over dates |
+| --- | --- | --- | --- | --- |
+| 0 | | 0 to 1% | 0 to 2% | 1 to 8% |
+| 1 | 8 | 0 to 1% | 0 to 1% | 35 to 40% |
+| 1 | 24 | 0% | 0 to 2% | 60 to 80% |
+| 1 | 48 | 0 to 2% | 0 to 3% | 69 to 95% |
+| 2 | 24 | 0 to 2% | 0 to 5% | 86 to 100% |
+| 3 | 24 | 0 to 3% | 0 to 7% | 94 to 100% |
 
 The ranges run over one to four random voices in eight, 200 studies each. Every study has its own background. The last column is the rule before 23 December, with the sure test of that time.
 
@@ -155,7 +170,7 @@ The ranges run over one to four random voices in eight, 200 studies each. Every 
 ## Known limits
 
 - In even stretches some pauses of two beats still hide an audible click: 16 of 56 empty places hold a pulse from the right direction, against 5 of 56 at a moment where none is due. Faint clicks are not counted at all.
-- A voice whose jitter is large throughout gives few or no sure pauses. The sure test then says nothing about it. If only a part of it is loose, pauses there can pass as sure ([what still leaks](#regular-fading-with-an-uneven-pace)).
+- A voice whose jitter is large throughout gives few or no sure pauses. The sure test then says nothing about it. If single loose gaps are scattered over it, pauses can still pass as sure ([what still leaks](#amendment-of-24-december-2026-before-scoring)).
 - A direction is not a whale. One whale may be counted on several dates.
 - "Slow click" rests on pace, low pitch and direction. No tag confirms the caller.
 
@@ -164,7 +179,7 @@ The ranges run over one to four random voices in eight, 200 studies each. Every 
 ```sh
 python3 experiments/slow_groups.py && python3 experiments/slow_groups_sound.py     # self-tests
 python3 experiments/slow_groups_aeon.py                                            # 14 July 2023
-python3 experiments/slow_groups_power.py 200 6 | diff - experiments/slow-groups-power.txt    # over half an hour
+python3 experiments/slow_groups_power.py 200 6 | diff - experiments/slow-groups-power.txt    # over an hour
 python3 experiments/slow_groups_drift.py                                           # pace on 14 July; add DEV and the list for Norway
 E=experiments; L=$E/slow-groups-files.csv
 python3 $E/slow_groups_sound.py $L dev DEV 3 && python3 $E/slow_groups_score.py DEV $L --dev
@@ -228,10 +243,62 @@ One error was repaired. Values exactly on a limit were decided by floating-point
 **23 December 2026, after the [review](https://github.com/DenisSergeevitch/whales2human/pull/1681) of 06:00 UTC, before any held-out sound was opened. A limit is stated.** The rule, the readings, the files and the seeds are unchanged, and nothing was scored.
 
 - **The limit.** The plan said without exception that regular fading is read as one size in at most 1 of 200 studies, and that a voice with large jitter gives few sure pauses. Neither holds when about a third of each voice is much looser than the rest. This now stands beside "One preferred size", under the rival explanations, under "What still leaks" and in the known limits.
-- **Our figures are higher than the review's.** We added 16 rows to [the program](slow_groups_power.py) and [its table](slow-groups-power.txt). The 150 earlier lines are the same to the last digit. With our usual voices of 2 to 7 minutes the false reading comes in 73 to 74% (3% rising to 14%) and 96 to 98% (3% rising to 18%) of studies, where the review has 5% and 18%. With voices of 2 to 3.5 minutes we get 1.5 to 3% and 17 to 27%. So length alone could explain the gap. We do not know the lengths used in the review.
+- **Our figures are higher than the review's.** We added 16 rows to [the program](slow_groups_power.py) and [its table](slow-groups-power.txt). The 150 earlier lines are the same to the last digit. With our usual voices of 2 to 7 minutes the false reading comes in 73 to 74% (3% rising to 14%) and 96 to 98% (3% rising to 18%) of studies, where the review has 5% and 18%. With voices of 2 to 3.5 minutes we get 1.5 to 3% and 17 to 27%. So length alone could explain the gap. We do not know the lengths used in the review. (**Wrong, corrected 24 December:** the review used the same lengths, see [below](#amendment-of-24-december-2026-before-scoring).)
 - **Other forms**, 200 studies each, not in the table. Loose gaps scattered over the voice: 0% and 42%. Jitter growing evenly from start to end: 2% and 5.5%. A loose third in voices with the number of clicks of the Norway week: 0.5% and 4.5%.
 - **Real gaps.** Even series built from the one-beat gaps of the development voices in their real order, with one click in 4 lost, gave the false reading in 0 of 200 studies for Norway and 0 of 200 for 14 July. The review had 0 of 40 for 14 July. So the development data do not show the problem, but they are few voices.
 - **Power.** With one click in ten missed and a 40% share, 1,000 further studies give 79% (the table has 81%, the review 79% over three runs). The text now says "about 40 to 50%".
+
+### Amendment of 24 December 2026, before scoring
+
+Made at the request of @DenisSergeevitch in the [review](https://github.com/DenisSergeevitch/whales2human/pull/1681) of 23 December, 23:19 UTC. No held-out sound has been opened and nothing has been scored. The steps frozen earlier stay in the text, with the amendment beside them.
+
+- **The change.** In steps 21c and 21e the usual deviation of the voice is replaced by the larger of two: that deviation, and the median deviation of the six one-beat gaps nearest to the pause. Nothing else changes: the main test, the rule over dates, the readings, the files and the seeds stay.
+- **The reason.** With one deviation for the whole voice, regular fading in voices with a loose part was read as "one preferred size" in up to 98% of made-up studies. That should not earn the strongest reading when the fix is cheap.
+- **How it was chosen.** The review proposed this form. We tried no other and changed no number.
+- **A correction.** On 23 December we wrote that the length of the voices could explain why the review had 5 and 18 of 100 false readings and we had 73 to 74% and 96 to 98%. It does not. The review's voices were as long as ours, but built from blocks of ten clicks, each block loose with a 30% chance. We have now run that form with the rule of 23 December: 16 to 26% and 47 to 67%. So the form explains much of the gap, not all of it. We do not know what makes the rest.
+
+**False readings**, 200 studies a row, one click in 4 or in 5 lost, drift 5%, jitter 3% with loose gaps of 14% or 18%. 0 of 200 leaves room for up to 1.8% (95%). A range covers the rows of that kind.
+
+| Where the loose gaps are | 8 voices a date | Until 24 Dec | 24 voices a date | Until 24 Dec |
+| --- | --- | --- | --- | --- |
+| One third of the voice, 14% | 0% | 73 to 87% | 2 to 4% | 100% |
+| One third, 18% | 0%; 1 of 2,000 further studies | 92 to 98% | 10 to 17% | 100% |
+| Blocks of ten clicks, 14% | 0% | 16 to 35% | 3 to 4% | 100% |
+| Blocks of ten clicks, 18% | 0% | 47 to 73% | 24 to 31% | 100% |
+| Half, a sixth, or growing to the end, 18% | 0 to 1% | 5 to 99% | | |
+| One third, 25% | 0 to 0.5% | 80 to 100% | | |
+| Single gaps, one in three at random, 14% | 0% | 1 to 2% | | |
+| **Single gaps, one in three at random, 18%** | **12 to 29%** | 50 to 78% | | |
+
+Drift 10%, one click in 6 lost and two clicks lost together, each with a third at 18%, give 0 of 200.
+
+**What still leaks.** We looked for cases that the amendment does not cure and found two. Both are better than before.
+
+1. **Loose gaps scattered over the voice.** If one gap in three, at random, has a jitter of 18%, the six nearest gaps are mostly tight and the window stays narrow. 12% of studies are misread with one click in 4 lost and 29% with one in 5.
+2. **Many voices on each date.** The amendment leaves a false sure case on 1 to 7 of 29 dates at 8 voices a date, and the minimum of 12 dates stops these. With 24 voices a date there are 7 to 12 such dates, and 2 to 31% of studies are misread. The development week suggests about 8 voices a date.
+
+*Real gaps*, not in the table. Even series built from the one-beat gaps of the development voices in their real order, 200 studies each. At 8 voices a date: 0 for Norway and for 14 July, with one click in 4 or in 5 lost. At 24 voices a date: 0 and 1% for 14 July. For Norway 0 with one in 4 lost, but 23 of 200 with one in 5 lost (59 with the rule before).
+
+If the held-out part has far more than 8 voices a date, "one preferred size" must be read with this limit. The scorer prints the number of voices and dates.
+
+**Does it break another row?** No.
+
+- The 154 earlier rows give the same dates, main D and share passing the main test, and the columns for the two older rules repeat their old figures to the last digit. The 12 rows for one rich date have new random draws, because there the deals and the series share one generator.
+- Even series with drift, with the pace of the development voices, or with two clicks lost together: 0 of 200 in all 52 rows (at most 1 of 200 before). Series without a preferred size: 0 in every row.
+- One to three rich dates among 29: at most 3% are misread (at most 7% before).
+
+**The cost** is power, somewhat more than in the review's trials. In 1,000 studies a 30% share is found in 70% (76% before; the review 71%, 82% before) and 40% in 96% (98%; the review 94%, 99% before). With one click in ten missed 40% is found in 74% (82% before; the review has 75% both times). The largest loss at a share of 40% is with one click in five missed, 7% for 20%, and with half the voices, 66% for 80%. The outcome is then mostly "inconclusive", not a wrong reading.
+
+**Development data**, which test nothing:
+
+| | Main D | Sure D until 24 December | Sure D, amended | Verdict |
+| --- | --- | --- | --- | --- |
+| 14 July 2023 | +9.07 (p .0001) | +6.19 (p .0001) | +6.19 (p .0001), the same groups | one date, none |
+| Norway week | +0.33 (p .1907), 7 dates | −0.01 (p .7169), 3 dates | **−0.01 (p .7188), 3 dates** | too few cases, as before |
+
+In the Norway week one voice leaves the sure test (16 December, 12:00, groups of 3 and 2). The other four are unchanged. These figures come from the 84 pulse tables made from the recordings with the listed SHA-256. The audio is public (S09) and `slow_groups_sound.py` fetches it, about 27 GB for the development part.
+
+**Checks.** The self-test of `slow_groups.py` puts pauses on the limits of the amended window, and takes one pause of 1.7 beats in three places: sure among even gaps, not sure in the loose part of an even voice (sure before), not sure among even gaps of a loose voice. A second program, written from the words of step 21 with exact fractions by an agent that knows the code, gives the same sure groups in 4,000 of 4,000 made-up voices. In 802 of them they differ from the rule before. The power program prints the same under two values of `PYTHONHASHSEED`. Its seeds are 20261222 and 20261224 with the row number.
 
 ### Steps the text left open, now stated
 
@@ -276,8 +343,10 @@ One error was repaired. Values exactly on a limit were decided by floating-point
     - a. *One-beat gaps* are the gaps from 0.7 to 1.2 beats (the beat of step 12), limits included. These limits stay when another break is tried. With fewer than seven of them the voice takes no part in the sure test.
     - b. The *local beat* at a gap, whether a pause or a one-beat gap, is the median of the six one-beat gaps nearest to it in time, wherever in the file they are. A gap never counts for its own local beat. The time of a gap is the middle between its two clicks. If two are equally near, the earlier one is taken. The median of six is the mean of the third and the fourth in size.
     - c. The *usual deviation* of a voice, in seconds: the distance of every one-beat gap, without sign, from its own local beat, then the median over all one-beat gaps (the mean of the two middle ones if their number is even).
+        **Amended 24 December 2026, before scoring:** each pause has its own *deviation*. Take the six one-beat gaps that gave its local beat in b, the distance of each from its own local beat, and the median of the six (the mean of the third and the fourth in size). The deviation of the pause is this median or the usual deviation of the voice, whichever is larger.
     - d. A pause is any gap over 1.2 beats of the whole voice, as in step 14. Divide the pause by its local beat. *k* is the nearest whole number, the larger one if two are equally near.
     - e. A pause of at most 25 s is **not sure** if it differs from k local beats by at most 0.2 local beats, or by at most 2.5 × k usual deviations. It is enough that one of the two holds, limits included.
+        **Amended 24 December 2026, before scoring:** read "2.5 × k deviations of this pause", as defined in c, for "2.5 × k usual deviations".
     - f. A pause that is not sure ends the train, and the groups on both sides of it are left out. Every other pause of at most 25 s stays a pause inside its train. A pause over 25 s is sure and ends the train as in the main test.
     - g. Steps 15 to 20 then run anew, so dates and voices can differ from the main test. All these comparisons are exact, in whole ticks of 1/80,000 s or fractions of them. The held-out score runs the sure test at 1.2 beats only.
 

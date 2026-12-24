@@ -35,19 +35,20 @@ def steady(t, m):
     return len(g) > 0 and 5 * (10 * abs(2 * g - twice) <= twice).sum() >= 2 * len(g)
 
 
-def local(t, m):
-    """For the sure test: twice the local beat at every gap, in ticks, and four times the usual deviation, in ticks.
+def local(t, m, nearby=True):
+    """For the sure test, at every gap: twice the local beat, in ticks, and four times the usual deviation there, in ticks.
     None if the voice has under seven one-beat gaps.
     one-beat gap   0.7 to 1.2 beats of the file, limits included
     local beat     median of the six one-beat gaps nearest in time, never the gap itself; on a tie the earlier one
-    deviation      of a one-beat gap from its local beat; the usual one is their median"""
+    deviation      of a one-beat gap from its local beat; the usual one is their median over the voice, or the median over the
+                   same six nearest gaps if that is larger. nearby=False: always over the voice, the rule before 24 December 2026"""
     t, twice = ticks(t), int(ticks(2 * m)); d, mid = np.diff(t), t[1:] + t[:-1]
     one = np.flatnonzero((20 * d >= 7 * twice) & (200 * d <= percent(BREAK) * twice))
     if len(one) <= AROUND: return None
-    pace = []
-    for i in range(len(d)):
-        o = one[one != i]; six = np.sort(d[o[np.argsort(abs(mid[o] - mid[i]), kind="stable")[:AROUND]]]); pace.append(six[AROUND // 2 - 1] + six[AROUND // 2])
-    pace = np.array(pace); off = np.sort(abs(2 * d[one] - pace[one])); return pace, off[(len(off) - 1) // 2] + off[len(off) // 2]
+    middle = lambda x: (x := np.sort(x, axis=-1))[..., (x.shape[-1] - 1) // 2] + x[..., x.shape[-1] // 2]          # twice the median
+    six = np.array([(o := one[one != i])[np.argsort(abs(mid[o] - mid[i]), kind="stable")[:AROUND]] for i in range(len(d))])
+    pace = middle(d[six]); off = abs(2 * d - pace); usual = middle(off[one])
+    return pace, np.maximum(usual, middle(off[six])) if nearby else np.full(len(d), usual)
 
 
 def groups(t, m, end, cut=BREAK, sure=False):
@@ -55,15 +56,16 @@ def groups(t, m, end, cut=BREAK, sure=False):
     sure: a pause of up to 25 s that is k = 1, 2, 3, ... local beats long, give or take 0.2 local beats or 2.5 k usual deviations
     if that is more, may be a slow gap or hide missed clicks of an even series. It then ends the train and the groups on both
     sides are left out. k is the nearest whole number.
-    sure="file": the sure test before 23 December 2026, a fifth of a beat around 2, 3, ... beats of the whole file. Only for comparison."""
-    if sure and sure != "file" and (near := local(t, m)) is None: return []
+    Only for comparison: sure="voice", one usual deviation for the whole voice, the sure test before 24 December 2026, and
+    sure="file", before 23 December 2026, a fifth of a beat around 2, 3, ... beats of the whole file."""
+    if sure and sure != "file" and (near := local(t, m, sure != "voice")) is None: return []
     t, twice = ticks(t), int(ticks(2 * m)); limit = percent(cut) * twice          # limit: 200 times the longest gap inside a group
-    pace, usual = near if sure and sure != "file" else (np.full(len(t), twice), 0)
+    pace, usual = near if sure and sure != "file" else (np.full(len(t), twice), np.zeros(len(t), int))
     out, n, torn = [[]], 1, 200 * t[0] < limit
-    for d, q in zip(np.diff(t), pace):
+    for d, q, w in zip(np.diff(t), pace, usual):
         if 200 * d <= limit: n += 1; continue
         k = (4 * d + q) // (2 * q)                          # the nearest whole number of beats
-        hides = sure and d <= LONGEST * TICK and (k > 1 or sure != "file") and 200 * abs(2 * d - k * q) <= max(2 * percent(NEAR) * q, percent(WIDE) * k * usual)
+        hides = sure and d <= LONGEST * TICK and (k > 1 or sure != "file") and 200 * abs(2 * d - k * q) <= max(2 * percent(NEAR) * q, percent(WIDE) * k * w)
         if not torn and not hides: out[-1].append(n)
         n, torn = 1, hides
         if hides or d > LONGEST * TICK: out.append([])
@@ -137,11 +139,19 @@ if __name__ == "__main__":
         for gap, whole in ((9, 0), (11, 0), (14, 0), (16, 0), (8.9999375, 1), (11.0000625, 1)):      # 1.8, 2.2, 2.8 and 3.2 beats are not sure
             assert groups(at(5, 5, 5, 5, gap, 5, 5, 5), 5., 600, sure=True) == ([[5, 4]] if whole else [])
             assert groups(at(5, gap, 5), 5., 600, sure="file") == ([[2, 2]] if whole else []) and groups(at(5, gap, 5), 5., 600, sure=True) == []       # under seven one-beat gaps
-        # seven uneven one-beat gaps: around the pause 5.1 s is the median of the nearest six; deviations .5 .3 .1 .1 .2 .4 .5 s, usual .3
-        # width at 1, 2, 3 beats: 1.02 s (0.2 beats), 1.5 s, 2.25 s
-        uneven = lambda gap: groups(at(5, 4.6, 5.2, gap, 5.4, 4.8, 5.5, 5), 5., 600, sure=True)
-        for gap in (6.12, 8.7, 11.7, 13.05, 17.55): assert uneven(gap) == []
-        for gap in (6.1200625, 8.6999375, 11.7000625, 13.0499375, 17.5500625): assert uneven(gap) == [[4, 5]]
+        # seven uneven one-beat gaps: around the pause 5.1 s is the median of the nearest six; deviations .1 .5 .2 .4 .3 .5 .1 s, usual .3,
+        # of the nearest six .35. Width at 1, 2, 3 beats: 1.02 s (0.2 beats), 1.75 s, 2.625 s. At 12.75 s, 2.5 beats, k is 3
+        # with one usual deviation for the voice, as before 24 December 2026: 1.02 s, 1.5 s, 2.25 s
+        uneven = lambda gap, sure=True: groups(at(5, 4.6, 5.2, gap, 5.4, 4.8, 5.5, 5), 5., 600, sure=sure)
+        for gap in (6.12, 8.45, 11.95, 12.75): assert uneven(gap) == []
+        for gap in (6.1200625, 8.4499375, 11.9500625, 12.7499375): assert uneven(gap) == [[4, 5]]
+        for gap in (6.12, 8.7, 11.7, 13.05, 17.55): assert uneven(gap, "voice") == []
+        for gap in (6.1200625, 8.6999375, 11.7000625, 13.0499375, 17.5500625): assert uneven(gap, "voice") == [[4, 5]]
+        # the larger of the two deviations counts: a pause of 8.5 s is sure among even gaps of an even voice, not in its loose part, though
+        # the whole voice has a usual deviation of 0; and not among even gaps of a voice that is loose elsewhere
+        even, loose = [5] * 6, [4.6, 5.4, 4.6, 5.4]
+        parts = lambda n, sure: groups(at(*even, 8.5, *even, 26, *loose * n, 8.5, *loose * n), 5., 600, sure=sure)
+        assert parts(1, True) == [[7, 7]] and parts(1, "voice") == [[7, 7], [5, 5]] and parts(3, True) == parts(3, "voice") == []
         assert steady(at(5.5, 4.5, 7, 7, 7), 5.) and not steady(at(5.5, 4.4999375, 7, 7, 7), 5.)      # a tenth, 40%
         assert beat(at(2.5, 8, 5, 5, 5, 5, 5)) == 5 and beat(at(2.5, 8, 5, 5, 5, 5)) is None           # 2.5 and 8 s are out
     # every fourth click lost while the pace slows by a third: every pause is two beats of its surroundings, but not of the whole file
