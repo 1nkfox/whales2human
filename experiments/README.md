@@ -1931,6 +1931,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1709 · Year-only date sensitivity for clan speed](accent/date-resolution-result.md)
 
+[T-2371 · Four gaps and four movements](motion-replay/README.md)
+
 [T-1671 · The pulse interval of one whale, depth and the last dive](cold-head/README.md)
 
 [T-1616 · Loudness in company](louder/README.md)
