@@ -210,6 +210,8 @@ See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continu
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
+
+See the [replay and review checks for T-2230](../theories/failed/restart-pace.md#replay). At the planned 10% weight, the cue improved on shared history on one of six dates and on B alone on two.
 ## Frequency shifts on echo-verified tracks
 
 [T-2099 results](../theories/failed/echo-spectrum.md) · [plan](echo-spectrum/plan.md).
@@ -2067,6 +2069,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2214 · Peak timing had no stable winner across receivers](id-dualanchor.md)
+
 [T-2207 · Deleting whole recording components from the verifier](id-blockinfluence.md)
 
 [T-2235 · Closer program agreement left false train links after transfer](id-spacingtransfer.md)
@@ -2154,6 +2158,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2173 · Assigning two catalogue names after seven-click grouping](id-sevennames.md)
 
 [T-1392 · Rival days and false names](id-veto.md)
+
+[T-2250 · A forced search proposed splits in 162 of 388 unmarked Remote intervals](id-emptysearch.md)
 
 [T-2200 · Removing the query rhythm from the catalogue](id-typehold.md)
 
@@ -2252,6 +2258,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2224 · Winning every comparison still named 117 of 132 hidden queries](id-tournament.md)
 
 [T-2203 · Sensitivity to half a millisecond of query alignment](id-markoffset.md)
+
+[T-2252 · Spectral fractions lost four Remote answers and gained none on S04](id-poolrank.md)
 
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
@@ -15787,6 +15795,30 @@ Expect +11.7 m (p = 0.6013) on 149 dives, 0 unmatched rows, −3.4 m (p = 0.7438
 shared onsets, 7 of 8 starts within 1 s sharing most of their first minute, and offsets of 582.55, 2363.91 and
 1780.98 s. `rows.txt` and `shared.txt` hold single onsets from an unlicensed table, so keep them
 local. The committed `check.txt` withholds them, and `--drop` refuses it.
+
+## Date weights
+
+[T-2251](../theories/current/date-weights.md) · [plan](date-weights/plan.md) · [expected output](date-weights/output.txt) ·
+[made-up data](date-weights/calibration.txt). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment)
+and 23 [S06](../SOURCES.md#s06-depth-and-posture) v2 movement files, laid out as for
+[alike codas](#alike-codas-alike-moves). No manual steps.
+
+```sh
+D="$HOME/whales2human-inputs"; T="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"; E=experiments/date-weights
+(cd "$D" && shasum -a 256 -c -) < experiments/same-call/inputs.sha256
+P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3.1.2 python -I)
+"${P[@]}" $E/pool.py --self-check
+"${P[@]}" $E/replies.py "$T" --score once       # also page, 'one tag' and all
+"${P[@]}" $E/moves.py "$D" --score labelled     # also all and compass
+"${P[@]}" $E/check.py "$D"
+"${P[@]}" $E/after.py "$D"
+"${P[@]}" $E/sensitivity.py "$D" lead           # also time, once, page and all
+```
+
+Expect +0.0561 bits for everything on 915 gaps with weighted dates and p = 0.0020 for the largest of five on 1,936 codas.
+`sensitivity.py`, added after the [reviews](date-weights/plan.md#notes-after-the-reviews-2026-12-24), prints [this](date-weights/sensitivity-output.txt).
+`replies.py` takes 3 to 5 minutes for each set, `moves.py` about one, `sensitivity.py` up to two, the other two a few seconds. [pool.py](date-weights/pool.py)
+can weight any other table: give it a CSV with the columns date, estimate and se. Only `check.py` needs pandas.
 
 ## Alike codas, alike moves
 
