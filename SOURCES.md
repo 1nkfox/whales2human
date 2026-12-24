@@ -2586,6 +2586,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @GusevV1987 · [#2705](https://github.com/DenisSergeevitch/whales2human/pull/2705) | [T-678 · Validated times](theories/failed/sparring-list.md) | Reuse [S130](#s130-mauritius-sparring), Berkenbaum et al. (2026), 4 May 2023. Read two v1 panels, validated H0 tracks for scenes 3 and 8 and optical links as in [#2545](https://github.com/DenisSergeevitch/whales2human/pull/2545). Check the dictionary. [Five hashes](experiments/sparring-list/sources.sha256). Recompute two forecasts. No archive data redistributed. |
 | 2026-12-24 | @nekutsy · [#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712) | [T-2712 · Shared pace without copying](experiments/shared-tempo-audit/README.md) and [Field test](experiments/shared-tempo-audit/field-result.md) | [S01](#s01-dominica-dialogues), Sharma et al., Project CETI and DSWP. Simulate gaps on 2,491 starts using REC, Whale, TsTo and order on seven dates. Compare S01 starts, REC and intervals to [S19A](#s19a-retagged-deployment), Assayag et al., DSWP. Rebuild openings by Tag, REC, Bout, time, count, gaps and focal role on 13 reused dates. Check other tags and wearer IDs. [S06](#s06-depth-and-posture), Jacobs et al. v2, CC BY 4.0, p, A and fs on the same tags with [T-1632](experiments/behaviour-labels/README.md) bounds and movement flags. Link only for both tables |
 | 2026-12-24 | @NikitaZhidkov · [#2592](https://github.com/DenisSergeevitch/whales2human/pull/2592) | [T-2592 · Killer whales during a playback](theories/current/killer-whale-flight.md) | New [S2592K](#s2592k-killer-whales-hearing-pilot-whales): positions every 5 minutes of eight killer whales (supplement file 6) and the published direction score (file 3), SHA-256 checked. Speeds, forecasts and tests are ours. No source rows published. [S81D](#s81d-dolphin-response-time) cited for the dolphin times, no data used. |
+| 2026-12-24 | @NikitaZhidkov · [#2603](https://github.com/DenisSergeevitch/whales2human/pull/2603) | [T-2603 · Fives and sixes elsewhere](theories/current/five-six-elsewhere.md) | Reuse Vachon et al. [S28V](#s28v-caribbean-repertoires) v1 (`0fbb7f49…`, sheet `FULL`: date, `FVUnit`, click count, intervals; `LocName` in the review only; clans read from the colours of figure 1) and Hersh et al. [S782M](#s782m-mediterranean-dialects) analyzed codas (`67148f6e…`: date, `socunit`, `dialectname`, `loc`, click count, intervals). Hashes checked. The parent [T-1650](theories/current/count-rhythm.md) used [S02](#s02-pacific-codas), which shares no codas with either. Only group means and counts are published, under the terms of the tables (CC BY 4.0 and CC BY-SA 4.0). No new source. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5055,6 +5056,9 @@ K, K, EE, K, P, K, UNK, K, X, X, P, 20-Y, H, 4, 3, K. Under the yellow one: five
 volunteers who audited audio files: Sarah Kromberg, Zac MacMillan Kenny, Kristen Cyr,
 Natalie Colbourne and Abbey Lewis.
 
+[T-2603](theories/current/five-six-elsewhere.md) compares the last gap of five- and
+six-click codas in 23 groups of clans EC1 and EC2. Group means only.
+
 ### S28V Caribbean codas
 
 **Order warning.** Rows of 2005 to 2010 in sheet `FULL` are sorted by number of clicks inside recordings (49 of 52 days with 20 calls) and are not in time order. See [T-1459](theories/failed/session-trend.md).
@@ -7500,6 +7504,9 @@ source ID in [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
 No raw rows or coordinates are distributed. Found after the score: of the
 16 eastern codas labelled type 43, 11 are flagged as contaminated. Count the
 presence of an identity type with and without flagged codas.
+
+[T-2603](theories/current/five-six-elsewhere.md) compares the last gap of five- and
+six-click codas in seven Greek families. Group means only.
 
 [T-840](theories/current/type-flags.md) compares catalogue type
 agreement within recording files. Reuses the source ID in

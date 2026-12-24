@@ -3033,6 +3033,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1388 · The last gap of a call](last-gap/README.md)
 
+[T-2603 · Fives and sixes elsewhere](five-six-elsewhere/README.md)
+
 [T-1374 · Neighboring gaps in a call](inner-clock/README.md)
 
 [T-1365 · Calls and the moon](moon/README.md)
