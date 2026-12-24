@@ -1551,6 +1551,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1392 · Rival days and false names](id-veto.md)
 
+[T-2221 · Restricting two-name reranking to shared dates fell behind all earlier dates](id-runoff.md)
+
 [T-2175 · Replacing seven supplied times with waveform peaks](id-sevensearch.md)
 
 [T-1638 · Early grouping on one array only](id-oneanchor.md)
