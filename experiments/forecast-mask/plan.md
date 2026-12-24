@@ -192,3 +192,20 @@ published eight-way replay. As a conservative check at nominal offsets,
 pool the two dates into one of seven groups for all training, weighting,
 scale matching and exclusions. Rerun the same comparisons, leaving one
 whole group out at a time. Report any change in the conclusions.
+
+## Decision record
+
+- [1c59b9c](https://github.com/karasunokami/whales2human/commit/1c59b9c533a30ff45ecc7e5ccb05e63676bf6f52)
+  and [1648c59](https://github.com/karasunokami/whales2human/commit/1648c594c9628ff82abc425d930ac6ceca0cd118)
+  preceded scoring. [First scorer](https://github.com/karasunokami/whales2human/commit/6bef64b37)
+  reproduced +1.883 points. Restoring clicks gave −1.208, scale matching −0.075.
+- [Wider refit](https://github.com/karasunokami/whales2human/commit/ddd0bb4ece1ff8b2a6688a9cdfb68d35ce30b35a)
+  lost 0.103%. The [possible shared encounter](https://github.com/karasunokami/whales2human/commit/5299347ae)
+  check gave +2.004 joined, −1.398 intact, wider refit −0.101%. While
+  separating the reporting routine, its first run stopped on an undefined
+  group list. Restoring that local list reproduced the earlier scores.
+- Codex implemented the test. A separate Codex agent reconstructed the
+  counts, fits and challenges independently from this plan and the same
+  source file. The [compact checker](check.py) retains the main contrasts.
+  Astra 6.3 Max checked the design and interpretation. No human verification
+  or replication on new dates claimed. [Result and limitations](../../theories/failed/forecast-mask.md).

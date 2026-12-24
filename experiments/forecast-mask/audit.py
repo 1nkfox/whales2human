@@ -92,7 +92,7 @@ def bins(track, other, good, edges):
 
 def dataset(tags, stress):
     records, groups, labels = [], [], []
-    intact_rows, intact_groups = [], []
+    intact_rows, intact_groups, intact_labels = [], [], []
     print("offset change", stress, "s")
     # Directed counts. The history and the future belong to consecutive bins.
     total = np.zeros(5, dtype=int)
@@ -129,6 +129,7 @@ def dataset(tags, stress):
                     if intact is not None:
                         intact_rows.append((*h2[k], h1[k][0], intact[0]))
                         intact_groups.append(x[:-1])
+                        intact_labels.append(f"{sender}>{receiver} bin {k}")
                 if f2[k+1] is None:
                     continue
                 counts[2] += 1
@@ -143,7 +144,7 @@ def dataset(tags, stress):
         print(x, y, "grid/history/B/both/rotation", *counts)
     print("total", *total)
     return (np.asarray(records), np.asarray(groups), labels,
-            np.asarray(intact_rows), np.asarray(intact_groups))
+            np.asarray(intact_rows), np.asarray(intact_groups), intact_labels)
 
 
 def forecasts(data, dates):
@@ -223,7 +224,7 @@ def fmt(row, digits=6):
     return " ".join(f"{v:+.{digits}f}" for v in row)
 
 
-def refit(data, dates, name):
+def refit(data, dates, name, labels=None):
     """Post-score check. Train directly for intact B and use its own baseline."""
     print("refit", name, len(data))
     for omit in [None, *np.unique(dates)]:
@@ -243,20 +244,13 @@ def refit(data, dates, name):
         if omit is None:
             diff = losses[:, 0] - losses[:, 1]
             print("win loss tie", (diff > 0).sum(), (diff < 0).sum(), (diff == 0).sum())
+            if labels is not None:
+                for label, gain in zip(labels, diff):
+                    print("case refit", name, label, fmt([gain], 12))
 
 
-def audit(tags, stress):
-    data, dates, labels, extra, extra_days = dataset(tags, stress)
+def score(data, dates, labels, extra, extra_days, extra_labels, dump=False):
     units = np.unique(dates)
-    if len(units) != 8:
-        raise ValueError("Missing date")
-    if not stress:
-        # Check coverage and the reference score before testing the contrast.
-        pred = forecasts(data, dates)
-        mse = np.mean([((data[dates == d, 5, None] - pred[dates == d])**2).mean(0)
-                       for d in units], axis=0)
-        if len(data) != 5000 or abs(100 * (1 - mse[1] / mse[0]) - 1.883) > .005:
-            raise ValueError(f"Check T-2458 replay: {len(data)} {mse}")
     full = summary(data, dates, labels)
     print("common points: J C I drop join centered-C centered-I scaled-C scaled-I")
     print("all dates", fmt(full))
@@ -269,18 +263,45 @@ def audit(tags, stress):
     for name, k in [("primary", 2), ("centered", 6), ("scaled", 8)]:
         margin = np.array([row[0] / 2 - row[k] for row in results])
         passes = (margin > 0) & (np.asarray(results)[:, 0] > 0)
-        print(name, "full and eight refits", "".join("Y" if p else "N" for p in passes),
+        print(name, "full then refits", "".join("Y" if p else "N" for p in passes),
               "minimum half-gain minus I", fmt([margin.min()]))
 
+    if dump:
+        for label, row in zip(labels, gains(data[:, 5:8], forecasts(data, dates))):
+            print("case fixed", label, fmt(row, 12))
+    if len(extra):
+        refit(data[:, [0, 1, 2, 3, 4, 7]], dates, "matched", labels if dump else None)
+        refit(extra, extra_days, "B-only follow-up", extra_labels if dump else None)
+
+
+def pool(dates):
+    return np.where(dates == "sw15_091", "sw15_090", dates)
+
+
+def audit(tags, stress, dump):
+    data, dates, labels, extra, extra_days, extra_labels = dataset(tags, stress)
+    units = np.unique(dates)
+    if len(units) != 8:
+        raise ValueError("Missing date")
     if not stress:
-        refit(data[:, [0, 1, 2, 3, 4, 7]], dates, "matched")
-        refit(extra, extra_days, "B-only follow-up")
+        # Check coverage and the reference score before testing the contrast.
+        pred = forecasts(data, dates)
+        mse = np.mean([((data[dates == d, 5, None] - pred[dates == d])**2).mean(0)
+                       for d in units], axis=0)
+        if len(data) != 5000 or abs(100 * (1 - mse[1] / mse[0]) - 1.883) > .005:
+            raise ValueError(f"Check T-2458 replay: {len(data)} {mse}")
+    score(data, dates, labels, extra, extra_days, extra_labels, dump)
+    if not stress:
+        print("seven groups: sw15_090 includes sw15_091")
+        score(data, pool(dates), labels, extra, pool(extra_days), extra_labels, dump)
+
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table", type=Path)
+    parser.add_argument("--cases", action="store_true", help="Print individual signed gains")
     args = parser.parse_args()
     tracks = load(args.table)
     for shift in (0, -2, 2):
-        audit(tracks, shift)
+        audit(tracks, shift, args.cases)

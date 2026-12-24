@@ -1189,6 +1189,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [W02 · Fast opening at every deep coda (exploratory)](w02-every-coda.md) | Fit on 7 development dates, scored on 200 codas in 20 excursions on 6 reused later dates whose outcomes #876 had largely fixed: adding the fast opening to a movement model gave no gain (−0.026 nats, 95% interval −0.077 to +0.014; −0.025 after correcting the double-credit clock). All 106 fast openings were followed by a long stay, but so were 62 of 94 slower ones, all made while sinking; movement put no held-out coda on the wrong side. | Test on unreleased tags with movement as the baseline (#1576). @aklto |
 | [T-2082 · Withdrawal after a feeding buzz](before-buzz.md) | A 5 m adjustment saved 0.41 m off Norway vs 0.93 m at rotated times. On both dates it made repeating the last minute of travel worse. | Separate matches known before the buzz (83/187) from those found later. Measure actual reception. |
 | [T-2004 · Depth retracing](next-dives.md) | Buzz adjustment gained 0.017 of the required 1 m². | Check stroke agreement and direct arrivals on new paired dives. |
+| [T-2568 · A stable gain from the other tag’s earlier click gaps](forecast-mask.md) | On 5,000 fixed forecasts the gain went from +1.883 points joined to −1.208 intact. A wider intact refit lost 0.103%. | Score independently attributed clicks without using the companion’s later marks. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
 
