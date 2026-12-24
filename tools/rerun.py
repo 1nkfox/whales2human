@@ -313,17 +313,18 @@ def reached(plain, k, changed):
     return bool(changed & set(plain[k]["opened"])) or any(reached(plain, j, changed) for j in plain[k]["first"])
 
 
-def run_block(home, work, names, all_steps, changed, limit):
-    """The wanted steps of a block, and before them the steps that write a file they name. Plain, corrected and, if needed, plain again."""
+def run_block(home, work, names, all_steps, changed, limit, passes):
+    """The wanted steps of a block, and before them the steps that write a file they name. Plain, corrected and, if needed, plain again.
+    `passes` holds what an earlier call has done."""
     todo = []
     for k in range(len(all_steps) - 1, -1, -1):
         s = all_steps[k]
         if s["id"] is not None or any(tail(s) & tail(t) for t in todo if t["id"] is not None) or any(t["stdin"] == "|" for t in todo[-1:]):
             todo.append(s)
-    todo, passes, same = todo[::-1], {}, lambda a, b: all((x["out"], x["files"]) == (y["out"], y["files"]) for x, y in zip(a, b))
+    todo, same = todo[::-1], lambda a, b: all((x["out"], x["files"]) == (y["out"], y["files"]) for x, y in zip(a, b))
     for name in ("plain", *changed, "again"):
-        if name == "again" and all(same(passes["plain"], p) for p in passes.values()):
-            break
+        if name in passes or name == "again" and all(same(passes["plain"], p) for p in passes.values()):
+            continue
         if name in changed and not any(reached(passes["plain"], k, set(changed[name])) for k in range(len(todo))):
             continue
         shutil.rmtree(home / "OUT", ignore_errors=True)
@@ -351,7 +352,8 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
     all_blocks, number = blocks(wanted, programs)
     work.mkdir(parents=True, exist_ok=True)
     place, changed = trees(inputs, fixes, work)
-    (work / "changed.json").write_text(json.dumps(changed))
+    old = work / "changed.json"
+    old.write_text(json.dumps({**(json.loads(old.read_text()) if old.exists() else {}), **changed}))
     names = {}
     for f in sorted(place["plain"].rglob("*"), key=lambda p: (len(p.parts), p)):
         names.setdefault(f.name, str(f.relative_to(place["plain"])))
@@ -360,10 +362,15 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
         (work / "repo").mkdir()
         tar = subprocess.run(["git", "archive", "HEAD"], capture_output=True, check=True).stdout
         subprocess.run(["tar", "-x", "-C", str(work / "repo")], input=tar, check=True)
-    todo = queue.Queue()
+    (work / "inputs.json").write_text(json.dumps(sorted(str(f.relative_to(place["plain"])) for f in place["plain"].rglob("*") if f.is_file())))
+    corrected, todo = {k: v for k, v in changed.items() if k != "plain"}, queue.Queue()
     for n, (page, line, all_steps) in enumerate(all_blocks):
-        if not (work / "runs" / f"{n:04d}.json").exists():
-            todo.put((n, page, line, all_steps))
+        f = work / "runs" / f"{n:04d}.json"
+        before = json.loads(f.read_text()) if f.exists() else dict(page=page, line=line, done=[], passes={})
+        if (before["page"], before["line"]) != (page, line):
+            sys.exit("WORK holds runs of another revision or another --reads or --only. Take a new folder.")
+        if set(corrected) - set(before["done"]):                   # a correction can be added later
+            todo.put((n, all_steps, before))
     print(f"{len(number)} commands in {len(all_blocks)} blocks, {todo.qsize()} blocks to run", flush=True)
 
     def worker(i):
@@ -374,17 +381,16 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
         (home / "home").mkdir(exist_ok=True)
         while True:
             try:
-                n, page, line, all_steps = todo.get_nowait()
+                n, all_steps, before = todo.get_nowait()
             except queue.Empty:
                 return
             try:
-                done = run_block(home, work, names, all_steps, changed_only, limit)
+                now = run_block(home, work, names, all_steps, corrected, limit, before["passes"])
             except Exception as e:                                 # one odd block must not stop the others
-                print("block", n, page, line, repr(e), flush=True)
+                print("block", n, before["page"], before["line"], repr(e), flush=True)
                 continue
-            (work / "runs" / f"{n:04d}.json").write_text(json.dumps(dict(page=page, line=line, **done)))
+            (work / "runs" / f"{n:04d}.json").write_text(json.dumps({**before, **now, "done": sorted({*before["done"], *corrected})}))
 
-    changed_only = {k: v for k, v in changed.items() if k != "plain"}
     threads = [threading.Thread(target=worker, args=(i,)) for i in range(jobs)]
     for t in threads:
         t.start()
@@ -459,15 +465,16 @@ def verdict(block, k, name, changed):
 def results(work, name):
     """One row for each command. In two blocks it counts as stops or differs, else as same, else as untested."""
     changed, rows = set(json.loads((work / "changed.json").read_text())[name]), {}
+    real = set(json.loads((work / "inputs.json").read_text()))     # programs also try names that are not there
     rank = ("same", "differs", "stops")
     for f in sorted((work / "runs").glob("*.json")):
         block = json.loads(f.read_text())
         for k, s in enumerate(block["steps"]):
-            if s["id"] is None:
+            if s["id"] is None or name not in block["done"]:
                 continue
             a = block["passes"]["plain"][k]
             result, note = verdict(block, k, name, changed)
-            row = dict(program=s["program"], arguments=a["args"], result=result, note=note, opened=" ".join(Path(x).name for x in a["opened"]),
+            row = dict(program=s["program"], arguments=a["args"], result=result, note=note, opened=" ".join(Path(x).name for x in a["opened"] if x in real),
                        page=block["page"], seconds=a["sec"], file=f.name, step=k)
             key = row["program"], row["arguments"]
             if key not in rows or (rank.index(result) if result in rank else -1) > (rank.index(rows[key]["result"]) if rows[key]["result"] in rank else -1):

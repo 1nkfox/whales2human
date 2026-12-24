@@ -55,7 +55,8 @@ with tempfile.TemporaryDirectory() as t:
     for c in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
         subprocess.run(git + c, cwd=repo, check=True)
     run = lambda *a: subprocess.run([sys.executable, str(TOOL), *a], cwd=repo, capture_output=True, text=True)
-    r = run("run", str(t / "work"), str(inputs), f"fixed={fixed}", f"nothing={nothing}", "--jobs", "2", "--limit", "60", *sys.argv[1:])
+    for fix in (f"fixed={fixed}", f"nothing={nothing}"):           # the second is added to the runs of the first
+        r = run("run", str(t / "work"), str(inputs), fix, "--jobs", "2", "--limit", "60", *sys.argv[1:])
     assert r.returncode == 0, r.stdout + r.stderr
     run("table", str(t / "work"), "fixed", str(t / "f.csv"))
     run("table", str(t / "work"), "nothing", str(t / "n.csv"))
