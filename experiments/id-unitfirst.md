@@ -40,7 +40,7 @@ Sourceunitcue used deployment starts, unit-pairs used held samples and contexthe
 
 [Separating new candidates from changed averages](id-unitcost.md) shows that adding only previously missing groups recovers 32 correct answers and loses 20 elsewhere. In total this exchanges 70 abstentions for 12 additional hits and 58 additional errors.
 
-[Grouping an anonymous caller’s first-day codas](id-unitbag.md) supplies extra information. The joint count and duration rule identifies 2 of 11 supported units for those IDs, tying the rhythm vote and historical frequency. Seventeen IDs have no represented unit and two have no competing unit.
+[Grouping an anonymous caller’s first-day codas](id-unitbag.md) supplies extra information. The joint count and duration rule identifies the unit correctly for 2 of 11 supported IDs, tying the rhythm vote and historical frequency. Seventeen IDs have no represented unit and two have no competing unit.
 
 ## Replay
 
