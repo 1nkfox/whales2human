@@ -127,3 +127,10 @@ Without each group; each sea; weights of squared speed as at the lander; 0.5 to 
 ## Note added after the score, 24 December 2026
 
 The rules above are unchanged. One comparison in this plan was not fair, and we noticed it only after scoring. The table calls -0.416 "the measure used here". It lets every pair-minute count alike, while our rule first averages each day. Counted our way, the lander scores **-0.297** (-0.542 to -0.029) on 17 days. See the [result page](../../theories/failed/rank-elsewhere.md#the-lander-counted-our-way).
+
+A second agent then checked the study. Four more things in this plan need a note. No rule and no result changes.
+
+- **Expected value and limit.** -0.30 and the limit of -0.21 rest on the same unfair number. For a lander counted by days, all sites, we should expect about -0.20 here, and two thirds of that is -0.13. The share found is then 69%, not 95% (the row "rank as in the lander's first season").
+- **"Half as strong".** The row "half of the lander's rank" is half of the unfair number. Half of the fair one is about -0.15, which is found in 24%.
+- **The world where nobody keeps a place.** The program also draws each whale back to its group within 6 hours. We should have said so, because the 86% depends on it. See the [result page](../../theories/failed/rank-elsewhere.md#can-drift-look-like-a-rank).
+- **Rule 1, the worst spike.** Worst means the highest value of the slower of the two speeds, to and from the fix. On a tie the earlier fix goes first. That gives 35 spikes in Mexico. The second agent's program, written from this text, drops 33. The 592 moments and the score are the same.

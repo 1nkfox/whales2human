@@ -49022,6 +49022,8 @@ python3 -I lander.py "$W"
 python3 -I clock.py "$D" minutes.csv
 python3 -I after.py "$D" "$W"
 for part in 0 1 2; do python3 -I rank.py test "$D" 300 $part; done
+python3 -I check.py "$D"/irvine-goc-gps/gps.csv "$D"/irvine-gom-2011-2013/*GPS_data.csv
+python3 -I check_attack.py "$D" "$W" minutes.csv
 ```
 
-Expect -0.024 (-0.131 to +0.152), "NOT AS AT THE LANDER", and the saved outputs beside the programs. The score takes a second, the made-up whales about two minutes for each part, `lander.py` two to three minutes. Do not commit `minutes.csv`.
+Expect -0.024 (-0.131 to +0.152), "NOT AS AT THE LANDER", and the saved outputs beside the programs. The score takes a second, the made-up whales about two minutes for each part, `lander.py` two to three minutes. `check.py` is by a second agent, from the plan's text and the standard library only, and gives -0.0237. Two rows of `test.txt` are named "as at the lander"; the page explains why the row "first season" is the fairer one. Do not commit `minutes.csv`.
