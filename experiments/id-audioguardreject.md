@@ -50,13 +50,13 @@ history for every reference.
 
 The 1,874 broad and 35 unmixed uncalibrated slots stay outside
 refusal counts. The script reproduces original marked and height
-actions in audioblindcut 16ea8daa1, verifies limits before and after
+actions in audioblindcut 57dbfd5a9, verifies limits before and after
 screening 8,719 rows and checks overlapping interval selections
-against audiorhythmguard c4ed1130c. Cutoffs come from audiopeakcut
-6153cc080. Credit to the Dominica Sperm Whale Project via Paradise
+against [audiorhythmguard clips](https://github.com/alitsvin/whales2human/blob/5a833b671ca2eef5c6fc4c523a1ed34c20884b20/experiments/id-audiorhythmguard-clips.csv) (save in `../inputs/` as supplied by #2542) 120984b4a. Cutoffs come from audiopeakcut
+e169736df. Credit to the Dominica Sperm Whale Project via Paradise
 et al. [S07](../SOURCES.md#s07-wham-clips) and Sharma et al.
 [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardreject.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardreject.py ../inputs
 ```
