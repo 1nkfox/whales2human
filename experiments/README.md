@@ -46977,6 +46977,23 @@ python3 -I experiments/hear_who_r1_arrival.py "$D/retag.csv" "$OUT/matches.csv" 
 
 Expect 176, 75, 60, 9, 4, 9 and 1 one-to-one matches (090a/b, 119a/b, 091a/b, 078a/c, 078b/c, 133a/b, 100a/b). The scorer prints R1 dev 86 decided and 8 contradictions (excerpt bootstrap 0–.253), held-out 127 and 43 (Wilson .262–.425, excerpt bootstrap .105–.638; 119a/b 61 and 37, bootstrap .189–.976). The δ grid on 090a/b ends `FROZEN delta = 0.025 ms`. R2 held-out gives 57 decided and 0 contradictions (Wilson upper .063), arrival 73 concordant and 4 discordant over 4 excerpts, and `verdict: PASS`. It rewrites the 50-row clock table byte for byte. The first post hoc script (not a gate) prints the signature gaps, the δ sensitivity, the leave-one-date-out counts (without 01-04-2015: 7 decided on 1 date), per-excerpt offset gaps, shuffle p .0005 (held-out) and .2054 (dev), and R2 against R1 48 of 49. The review script (post hoc, after independent review, not a gate) must match [hear-who-review-output.txt](hear-who-review-output.txt) line for line: the swap test gives held-out 57 decided, 0 contradictions and arrival 4 concordant to 73 discordant (`FAIL`), random signatures on 091a/b 4 contradictions in 21,021 decisions, the arrival gate 38 codas in 4 excerpts and 2 bouts with 1 of 73 concordant comparisons beyond the motion allowance of #81 (71 to 6 after a per-excerpt trend), and 10 of 39 excerpt pairs spanning more than 2 ms. The check recomputes the δ grid (`chosen delta 0.025`) and prints the same matches, the same R1 and R2 counts, and `recount verdict: PASS`. The R1 arrival script (post hoc, after the maintainer's review, not a gate) must match [hear-who-r1-arrival-output.txt](hear-who-r1-arrival-output.txt) line for line: single `Focal` credits give 149 concordant, 4 discordant and 2 tied relative-order comparisons from 62 matched codas (46 on 091a/b, 16 on 119a/b), and 1 of the 149 clears the motion allowance of #81 (rows 2684/2754 against 2685/2755). No manual steps.
 
+## T-2212 · After a slow click on the way up, a male sperm whale goes straight to the surface
+
+[#2212](https://github.com/DenisSergeevitch/whales2human/pull/2212) · [Page](../theories/failed/slow-click-climb.md) · [Plan](slow-click-climb/plan.md) · Programs: [page reader](slow-click-climb/plots.py), [rule and score](slow-click-climb/rule.py), [2016 and 2017](slow-click-climb/development.py), [look without calls](slow-click-climb/blind.py), [the one score](slow-click-climb/test.py), [second program](slow-click-climb/second.py)
+
+Appendix B of the report in [S300F](../SOURCES.md#s300f-norwegian-depth-plots), with checksums in [inputs.sha256](slow-click-climb/inputs.sha256). Python 3.13 with NumPy, poppler 26.04.0.
+
+```sh
+E=$PWD/experiments/slow-click-climb
+mkdir pages && for n in 2 12 22 28 34 46 58 70 80 92 108 120 130 146 158 172 182 195 208 218 230 240 256 268 275 285 298 311 331; do pdftocairo -svg -f $n -l $n appB.pdf pages/$n.svg; done
+python3 -I $E/development.py $E pages > development.txt
+python3 -I $E/blind.py $E pages > blind.txt
+python3 -I $E/test.py $E pages > test.txt
+python3 -I $E/second.py appB.pdf > second.txt   # needs PyMuPDF
+```
+
+Expect [28 climbs, 1.23 against 1.22 m/s, p .42](slow-click-climb/test.txt) and from the [second program](slow-click-climb/second.txt) 1.23 against 1.21, p .41. The second program starts a record at the first corner of the depth curve and the first one at a whole second of the clock. That is the whole difference.
+
 ## T-2177 · A whale that calls on the way down goes down more slowly afterwards
 
 [#2177](https://github.com/DenisSergeevitch/whales2human/pull/2177) · [Page](../theories/failed/coda-then-slower.md) · [Plan](coda-then-slower/plan.md) · Programs: [descents, speed and score](coda-then-slower/rule.py), [drawing](coda-then-slower/drawing.py), [the one score](coda-then-slower/score.py), [second program](coda-then-slower/second.py), [counts and power before the score](coda-then-slower/blind.py), [Dominica](coda-then-slower/dominica.py)
