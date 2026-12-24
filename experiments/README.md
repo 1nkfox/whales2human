@@ -160,6 +160,26 @@ reports the additional checks as (cases, increases, decreases, mean).
 Expect actual (26, 5, 20, −2.5), 18 in nominal order, one stable first
 mark and no complete 12-mark prefix stable throughout the clock range.
 
+## Two whales
+
+[Page](../theories/current/two-whales.md) · [Plan](two-whales/plan.md). Python 3.11+, `numpy` 2, `openpyxl` 3.1 for the comparison
+with the paper's table, `tensorflow` 2.22.1 for the network only. Keep the inputs outside the repository.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+curl -fLsS https://pmc-oa-opendata.s3.amazonaws.com/PMC6715799.1/41598_2019_48909_MOESM2_ESM.xlsx -o "$D/paper.xlsx"
+python3 experiments/two-whales/gates.py 2000
+python3 experiments/two-whales/score.py "$D/DominicaCodas.csv" "$D/paper.xlsx"
+python3 experiments/two-whales/pairs.py "$D/DominicaCodas.csv"
+python3 experiments/two-whales/years.py "$D/DominicaCodas.csv"
+python3 -I experiments/two-whales/recount.py "$D/DominicaCodas.csv"
+for m in same shuffled days; do python3 experiments/two-whales/net.py "$D/DominicaCodas.csv" $m; done
+```
+
+The gates take two minutes on four cores, the network about 15, the rest under a minute. Expected output is in the `.txt` file named after
+each program. `recount.py` uses the standard library and shares no code with the others. Expect `S 0.9798`, `p 1/41184`, `p_year 1/4032`.
+
 ## Axis memory
 
 [T-2088 result](../theories/failed/axis-memory.md) · [Frozen plan](axis-memory-plan.md) · [DataCite and Dryad replay](axis-memory-archive.md)
@@ -2684,6 +2704,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1303 · Do these calculations replay? A random sample of 40 sections](replay-sample/README.md)
 
 [T-1339 · Call length and depth](pressure-tempo/README.md)
+
+[T-2643 · One runner for the published commands on corrected data, tested on two audits](shared-rerun/README.md)
 
 [T-1335 · Calls and the caller's own strokes](swim-rhythm/README.md)
 
@@ -23982,6 +24004,67 @@ requires both visible prefixes to continue, and `unique` removes
 same-date repeats after scoring. The two smallest maximum differences
 across the three visible gaps are both 1 ms. No manual choices.
 
+## Finding two hidden first clicks
+
+[T-2640 result](../theories/failed/hidden-opening-pairs.md) ·
+[First plan](hidden-opening-pairs/plan.md) ·
+[Diagnostic questions](hidden-opening-pairs/checks.md) ·
+[Second implementation](hidden-opening-pairs/check.py)
+
+Tested with CPython 3.12.10 and NumPy 2.5.3. Set `D` to a folder
+outside the checkout. Use original bytes and case-sensitive names.
+The programs verify all 120 originals before scoring their panel.
+The pinned [BIFF reader](s04_biff.py) reads the first sheet directly.
+
+1. [Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings).
+   Save all 54 entries in [the May URL list](voice-id/may.tsv)
+   under `$D/S04/`, dropping the `may/` prefix. These are the 27
+   S04 sheets in [inputs.sha256](inputs.sha256) and the matching
+   [27 FLACs](may-audio.sha256).
+2. Decode the FLACs losslessly to sibling `.wav` files with the same
+   stem, mono signed 16-bit PCM at 60 kHz. Retain the FLACs. The
+   local run used Windows Media Foundation. Any decoder giving the
+   original samples works. For example, with `flac` already available
+   one can run `flac -d "$D"/S04/*.flac` in a shell that expands the
+   glob. The reader checks each WAV used against the FLAC sample
+   count and PCM MD5. All 27 decodes together have 223,549,408 samples.
+3. [CETI, DSWP and Haifa, S62R](../SOURCES.md#s62r-remote-codas).
+   Take the 66 `Remote/` entries in [the file list](remote-shortage-files.tsv)
+   with Drive IDs in column two, preserving the relative paths under
+   `$D`. The release folders are linked in S62R. Check the 33 uppercase
+   `.WAV` and 33 lowercase `.xls` files against the `Remote/` lines in
+   [paired-opening.sha256](paired-opening.sha256). The
+   [S120 date crosswalk](remote-shortage-checks.md) is transcribed
+   in the plan. No S120 workbook is needed.
+
+From the repository root, run the first command without data. The
+remaining commands use both panels. There is no manual scoring.
+
+```sh
+python3 -I experiments/hidden-opening-pairs/test.py
+python3 -I experiments/hidden-opening-pairs/run.py "$D" --details
+python3 -I experiments/hidden-opening-pairs/check.py "$D"
+python3 -I experiments/hidden-opening-pairs/diagnose.py "$D"
+```
+
+Expect eight tests. `case` lines give stem, two physical worksheet
+rows, channel, availability (1 if both targets can be recovered),
+grades for T/L/B/S/H/W and hidden/control confidence in billionths
+for H then B. Channel 2 is a paired check only. Expect exact counts
+`0 61 55 61 65 40` on 99 May pairs and `0 67 60 78 77 51` on 124
+Remote pairs. H issues 38 extra Remote answers. Verdict `joint retire`.
+Both calculations should print the same decision digest over 247
+records including the 24 second-channel repeats, both candidate lists
+for both tasks and every method's choices and confidence.
+
+`9278e3fa760788aeac77fec66eb923a158fbbf894d21792af96049e0ae09f7ab`
+
+The post hoc diagnostic reproduces T-587's 87/77 exact groups, lists
+the 12 shape misses and both Remote swaps, and recovers another 10
+and 25 pairs when other candidates are removed. At most 12 extra
+Remote answers permit 75 complete H recoveries and 35 for B when
+choosing thresholds on Remote itself.
+
 ## Pulse partition
 
 [T-587](../theories/current/pulse-partition.md) uses the first
@@ -31798,6 +31881,46 @@ with joint variation. The separate check compares 352 losses to 1e−9.
 ## T-965 When an answer enters another forecast
 
 [Plan](reused-outcomes-plan.md), [pinned parent code and replay](linked-answers/), [limits and counterexamples](../theories/current/linked-answers.md). Repeated inputs constrain achievable scores on S01 and S19A even without fixing outcome totals.
+
+## Fast calls and diving in the Pacific
+
+[Page](../theories/current/pacific-fast-start.md) · [Plan and its notes](pacific-fast-start/plan.md) · Output: [first test](pacific-fast-start/score.txt), [second test](pacific-fast-start/surface_score.txt), [second program against the first](pacific-fast-start/compare.txt), [other starts of the bins](pacific-fast-start/grid.txt), [checks after the counts](pacific-fast-start/afterwards.txt) · Programs: [first count](pacific-fast-start/score.py), [the same again, written apart](pacific-fast-start/recount.py), [reader](pacific-fast-start/scan.py), [whale or not](pacific-fast-start/beat.py), [tables](pacific-fast-start/collect.py), [second reader](pacific-fast-start/surface.py), [second count](pacific-fast-start/surface_score.py), [angle and depth](pacific-fast-start/angle.py), [earlier echoes and beats](pacific-fast-start/earlier.py) ([output](pacific-fast-start/earlier.txt)), [pictures for the blind looks](pacific-fast-start/cards.py), [votes and checksums](pacific-fast-start/votes.py), [planted calls](pacific-fast-start/planted.py), [figure](pacific-fast-start/figure.py), [callers](pacific-fast-start/lines.py), [false whales](pacific-fast-start/false_whales.py)
+
+**The counts need no sound and no packages**, only the tables here and Python 3.10 or later.
+
+```sh
+python3 -I experiments/pacific-fast-start/score.py experiments/pacific-fast-start
+python3 -I experiments/pacific-fast-start/surface_score.py experiments/pacific-fast-start
+python3 -I experiments/pacific-fast-start/compare.py experiments/pacific-fast-start
+python3 -I experiments/pacific-fast-start/afterwards.py experiments/pacific-fast-start
+```
+
+Expect [score.txt](pacific-fast-start/score.txt): 1 of 18 after fast starts, 5 of 42 after slower ones, DOES NOT CARRY OVER. And [surface_score.txt](pacific-fast-start/surface_score.txt): 1 of about 63 and 2 of about 76, ratio 0.60, limits 0.03 to 9.9 (0.08 to 4.51 if the totals were known), UNDECIDED. The planned counts stay as they were made. The correction found by the review, 4 of 42, is in part 5 of [afterwards.txt](pacific-fast-start/afterwards.txt).
+
+**One call at a time.** [votes.csv](pacific-fast-start/votes.csv) lists all 60 votes of the first test and the 30 calls behind the second: which recording, at which second of sound, the echo delay at the call and its change. [recordings.sha256](pacific-fast-start/recordings.sha256) pins the 85 recordings, 35 GB, by their path in the bucket. `python3 -I votes.py .` writes both again.
+
+**From the sound.** Needs NumPy 2.5.5, SciPy 1.18.1, Numba 0.68.1, SoundFile 0.14.0 (libsndfile 1.2.2) and, for pictures, Matplotlib 3.11.2. The programs fetch the recordings from [NOAA's public bucket](../SOURCES.md#spipan-pacific-islands-seabed-recordings). `recount.py` reads only the seconds around the listed calls, about 3 MB each. `scan.py` goes through the whole archive, about 11 hours on four cores, and `surface.py` takes about half an hour more. We read the first six deployments whole, before the first look was added (set `ALIVE = 0` in the reader for them).
+
+```sh
+cd experiments/pacific-fast-start && mkdir scan sound sound2 tables pictures
+python3 recount.py calls.csv,calls_weak.csv again.csv
+KEEP=sound python3 scan.py scan 14 86400 $(grep -v "^#" deployments.txt | cut -d" " -f1)
+python3 beat.py scan sound beat.csv
+python3 -I collect.py scan left_out.txt beat.csv tables
+python3 cards.py calls.csv sound pictures
+python3 grid.py calls.csv,calls_weak.csv sound
+KEEP=sound2 python3 surface.py scan left_out.txt tables/surface.csv
+python3 surface.py planted scan sound calls.csv,calls_weak.csv
+python3 cards.py second . sound2 pictures
+python3 angle.py . sound angle.csv
+python3 earlier.py . sound earlier.csv > earlier.txt
+python3 earlier.py picture . sound rising-caller.png
+python3 planted.py 200 Ladd_D_03_recordings.flac
+python3 figure.py figure.png calls.csv
+python3 lines.py . sound callers.png
+python3 lines.py second . sound2 second-callers.png
+python3 false_whales.py false-whales.png
+```
 
 ## Motion links
 
@@ -50994,6 +51117,10 @@ Expect [this output](weber-openwhale/output.txt): slope +0.992 for 426 calls, +0
 
 [T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
 
+## T-2638 · Returning spectral profiles
+
+[Plan](profile-return/plan.md) · [Code](profile-return/replay.py) · [Inputs and results](../theories/failed/profile-return.md#replay)
+
 ## Spectral mirror
 
 [Result](../theories/failed/spectral-mirror.md) · [Plan](spectral-mirror/plan.md) · [Hawaii plan](spectral-mirror/plan-hawaii.md) · [Expected output](spectral-mirror/output.txt). Save the 33 worksheets and WAVs of [S62R](../SOURCES.md#s62r-remote-codas) in `$D/Remote` and the 27 worksheets and FLACs of [S04](../SOURCES.md#s04-may-recordings) in `$D/S04`, outside the checkout. The first program checks them against the published SHA-256. Python 3.10, numpy 1.26.4, scipy 1.10.1, soundfile 0.14.0, xlrd 2.0.2. `$O` is an empty directory outside the checkout.
@@ -51912,6 +52039,30 @@ python tools/s06.py check "$D/S06"  # under a minute; ends with "0 listed errors
 S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_depth.py "$D/S06"   # an old program; 13 lines on stderr name the repairs
 ```
 
+## Same call again
+
+[T-2637](../theories/failed/same-call-again.md) · [plan](same-call-again/plan.md) · Python 3.11+ and NumPy (run with NumPy 2.4.1). The two `may` programs need xlrd. The table is the one of [S19A](../SOURCES.md#s19a-retagged-deployment), `score.py` checks its SHA-256. `$D/S04` holds the sheets of [S04](../SOURCES.md#s04-may-recordings).
+
+```sh
+E=experiments/same-call-again
+T="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I $E/score.py --test          # invented whales; test-output.txt
+python3 -I $E/score.py "$T" --census   # 1,183 pairs, 568 + 615; census-output.txt
+python3 -I $E/score.py "$T" --power    # 10 points found in 88 to 89%; power-output.txt
+python3 -I $E/score.py "$T" --rivals   # about two minutes; rivals-output.txt
+python3 -I $E/score.py "$T" --score    # effect +0.0086, p 0.3958, VERDICT: no; score-output.txt
+python3 -I $E/check.py "$T"            # second program, +1.0 points, p 0.63; check-output.txt
+python3 -I $E/posthoc.py "$T"          # after the score; first part of posthoc-output.txt
+python3 -I $E/long_run.py "$T"         # after a review, long waits against short ones, +8.7 raw; long_run.txt
+python3 -I $E/may.py "$D/S04"          # 97/142 and 109/138, -6.4 points; end of posthoc-output.txt
+python3 -I $E/corrections.py "$T"      # after the review, without the loose tag +1.1; corrections-output.txt
+python3 -I $E/review_check.py "$T"     # the reviewer's recount, E +0.86; review_check.txt
+python3 -I $E/review_attack.py "$T"    # review_attack.txt
+python3 -I $E/review_may.py "$D/S04"   # -15.1 to +2.5; review_may.txt
+```
+
+Random draws have fixed seeds, so the output should be the same. Each takes about a minute unless noted.
+
 ## T-2480 · Turning back toward a coda
 
 @khakhulin · [#2480](https://github.com/DenisSergeevitch/whales2human/pull/2480) · [Report](contact-direction/README.md) · [Direction check](contact-direction/DIRECTION.md) · [Replay, input versions and terms](contact-direction/REPLAY.md)
@@ -52429,6 +52580,26 @@ python3 -I experiments/global-train-acceleration-pause/check.py --data-dir "$D" 
 ```
 
 Expect `SELF-TEST PASS`, `VERDICT: NOT_SUPPORTED` (`23,326` trains across `7` regions; `P1 LORO MSE0 = 0.404913 -> MSE1 = 0.406140`, `−0.30%`, `p = 0.9453`, `1/7` regions; `LOTO −0.02%`, 95% CI `[−0.08%, +0.04%]`, `p = 0.7502`; `P2 −0.000409` nats, `p = 0.7266`; `p_shift = 0.9820`; `0/6` non-Norway regions), and `INDEPENDENT_CHECK PASS (n=23326, regions=7, max_abs_diff=3.775e-15 < 1e-9)`.
+
+## T-2636 Pace by day in the Pacific
+
+[Result](../theories/failed/pacific-pace-hour.md) · [plan](pacific-pace-hour/plan.md) · [sound reader](pacific-pace-hour/sound.py), [tables](pacific-pace-hour/tables.py) · [scorer](pacific-pace-hour/score.py), [output](pacific-pace-hour/score.txt), [made-up whales](pacific-pace-hour/worlds.txt), [counts before the score](pacific-pace-hour/supply.txt) · [planted clicks](pacific-pace-hour/plant.py), [output](pacific-pace-hour/plant.txt) · [after the score](pacific-pace-hour/after.py), [output](pacific-pace-hour/after.txt) · [second measure](pacific-pace-hour/second.py), [output](pacific-pace-hour/second.txt) · [second count](pacific-pace-hour/recount.py), [output](pacific-pace-hour/recount.txt) · [review](pacific-pace-hour/check.py), [output](pacific-pace-hour/check.txt), [on random sounds](pacific-pace-hour/check_noise.py), [output](pacific-pace-hour/check_noise.txt).
+
+The tables are in the folder, so no download is needed. Python 3.12 with numpy 1.26.4 and scipy 1.15.3. `recount.py` and `check.py` need the standard library only.
+
+```sh
+E=experiments/pacific-pace-hour
+python3 -I $E/score.py supply
+python3 -I $E/score.py worlds
+python3 -I $E/score.py score
+python3 -I $E/recount.py $E/pieces.csv
+python3 -I $E/after.py
+python3 -I $E/second.py count
+python3 -I $E/check.py
+python3 -I $E/check_noise.py
+```
+
+Expect `PLANNED: interval by day against evening     +1.0% (-1.4% to +3.5%)  by day 228, evening 199, weeks 264` and `VERDICT: 4% or more faster by day is excluded`. About two minutes in all, fixed seeds, no manual step. The steps from the sound of [S2636P](../SOURCES.md#s2636p-pacific-islands-recordings-of-noaa) need ffmpeg and read about 2.7 GB. They are listed [on the page](../theories/failed/pacific-pace-hour.md#repeat-it). To compare intervals with the sound, take the [six files pinned by SHA-256](pacific-pace-hour/sha256-sample.csv) ([program](pacific-pace-hour/sha_sample.py)) and the [places of their 43 pieces](pacific-pace-hour/sample-positions.csv) ([program](pacific-pace-hour/sample_positions.py), [output](pacific-pace-hour/sample_positions.txt)).
 
 
 ## Last tactic
