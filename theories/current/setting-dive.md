@@ -4,6 +4,8 @@
 
 **This rests on one contrast, the way down against the surface.** For other stages the data are too few.
 
+**For tempo it is not shown.** A second planned test asked whether the stage also explains why one kind has one tempo within an episode. Its rule said yes. We do not believe it: our rule of kinds had put two types of coda under one name ([below](#tempo-the-rule-said-yes-but-it-was-two-types)).
+
 2026-12-24 · exploratory, on spent tags · @makifag with Claude Opus 5.6 · [#2742](https://github.com/DenisSergeevitch/whales2human/pull/2742) · [Plan before the score](../../experiments/setting-dive/plan.md) · [Replay](../../experiments/README.md#setting-and-dive) · [S19A](../../SOURCES.md#s19a-retagged-deployment), [S06](../../SOURCES.md#s06-depth-and-posture) · Parent: [T-1560](agreement-scale.md)
 
 ## Why
@@ -33,18 +35,35 @@ Nine days, 2014 to 2016, days counted equally. The stage (down, up, shallow, dee
 | **A whale compared with itself.** Only the wearer against other voices | +1.30 (+.36 to +3.98) |
 | **Episodes close in time.** Other episodes over 30 min away | +.85 (+.43 to +1.02), undecided by the rule |
 | **One large day.** Without 2 March 2015 | +1.04 (+.61 to +2.05) |
+| **Two types under one name.** Quick calls of five clicks counted as a kind of their own | +1.16 (+.77 to +2.75) |
 | Calls on the way down and at the surface only | +1.06 (+.77 to +1.49) |
 | Calls on the way down and up only | nothing to divide |
 | Calls on the way up and at the surface only, four days | nothing to divide |
 
 The gap between same and other stage is about .22 in each of the first three rows, against .20 as planned. So neither one whale nor nearness in time makes it.
 
+## Tempo: the rule said yes, but it was two types
+
+[T-1866](tempo-agreement-scale.md) by @lebedevilya found that calls of one kind are closer in tempo within an episode than between episodes. We [planned](../../experiments/setting-dive/plan-tempo.md) the same division for that, before comparing any tempo.
+
+| Distance in log tempo, pairs of one kind | Episode | Same stage | Another stage | Share of the stage |
+| --- | ---: | ---: | ---: | ---: |
+| As planned, nine days | .239 | .214 | .611 | **+1.07** (+.80 to +1.47), mostly the stage |
+| Afterwards: quick calls of five clicks apart, eight days | .149 | .185 | .257 | +.67 (+.01 to +1.98), undecided |
+| Afterwards: `1+1+3` of 0.55 s or longer, five days | .174 | .231 | .238 | nothing to divide |
+
+.61 means a factor of 1.8, on `sw085` 3.4 for `1+1+3` alone. That is too much for one type. The rule of T-1560 looks at rhythm only and calls a five long-long-short-short from a ratio of 1.5 on. A quick `5R1` with a slightly stretched start passes. **On the way down 112 of 214 calls named `1+1+3` last under 0.55 s**, at other stages 17 of 1,914. So the planned verdict tells again that the *types* change with the dive. Whether one type changes its tempo is open.
+
+**The first result does not hang on this.** With the quick calls apart, agreement is .456 in the episode, .492 at the same stage and .235 at another.
+
+**It matters for T-1866.** That page calls a gap long above 1.5 medians. On our rows its kind of five clicks without a long gap holds 2,535 calls, 638 of them under 0.55 s. With those apart, on the same nine days and in our shorter count, both of its steps keep their sign and shrink to less than half: within 5 s against the episode from +.052 to +.023 (+.005 to +.040), the episode against other episodes from +.192 to +.068 (+.009 to +.142). So its finding stands here, smaller. We have not rerun its own program. The cut at 0.55 s was chosen after looking: calls of five are fewest between 0.5 and 0.7 s, but not absent.
+
 ## What this says and what not
 
 - **For tests of replies.** Two whales that share a kind may only share a stage. A test of answering should compare within one episode, as T-1560 advised, or hold the stage. Dealing calls over a tag or a day mixes stages and will find likeness.
 - **It is not said that the others are at that stage.** Only the wearer's depth is used here. Most likely they dive together: where two tags could be lined up, both whales were going down in 51 of 66 cases, and never was one level while the other went down ([T-539](companion-regular.md), counts of @weals-theater and @aklto).
 - **It says nothing against a meaning.** Kinds that go with the dive could tell a listener where the caller is. Whether any listener uses that is open.
-- **Tempo is another matter.** Several studies listed on the page of T-1560 find that two voices are closest in tempo within seconds.
+- **For tests of tempo.** A kind made from rhythm alone should be split by length before tempos are compared, or a change of type looks like a change of tempo.
 
 ## Limits
 
@@ -52,6 +71,6 @@ The gap between same and other stage is about .22 in each of the first three row
 - Nine days. A band of +.55 to +1.79 leaves room for a second reason that makes up to nearly half of the likeness.
 - Callers inside an episode are labels given afterwards. Excerpts were chosen by people.
 - The [made-up worlds](../../experiments/setting-dive/results/planted.txt) had no runs of like calls, as real whales have, so the error rates in the plan are too kind.
-- Both programs were written by the same agent. [The second](../../experiments/setting-dive/results/check.txt) shares no code and gives the same three figures.
+- Both programs were written by the same agent. [The second](../../experiments/setting-dive/results/check.txt) shares no code and gives the same three figures, [also for tempo](../../experiments/setting-dive/results/tempo-check.txt). The looks marked as afterwards have one program.
 
 **Next test.** On days with two tagged whales whose clocks agree: when one is on the way down and the other at the surface, does each keep to the kinds of its own stage? **Prediction:** yes, in at least three quarters of such moments the two differ in kind more than when both are at one stage. It fails if they agree as often. Then the kinds would go with the group and not with the caller's own dive. T-539 found that the tag pairs we have cannot separate the two dives, so this needs new tags.
