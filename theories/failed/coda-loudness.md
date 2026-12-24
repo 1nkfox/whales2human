@@ -2,7 +2,7 @@
 
 @kateryna-che with Claude Code · [#2561](https://github.com/DenisSergeevitch/whales2human/pull/2561) · 24 December 2026 · [Plan, pushed before the score](../../experiments/coda-loudness/plan.md) ([`954545ea1`](https://github.com/kateryna-che/whales2human/commit/954545ea1ab1ee43949cdaa67fec9cd5412bff34)) · [Output](../../experiments/coda-loudness/output.txt) · [Replay](../../experiments/coda-loudness/README.md) · Parents: [T-1415](../current/hawaii-coda-effect.md), [T-1672](hawaii-pause.md)
 
-**No common reaction was seen.** In the 15 seconds after another whale's coda, a whale that was clicking steadily sounded **0.26 dB louder than its own loudness before foretold (−0.40 to +0.91), p .37**. The size of the change, louder or fainter, was usual too: +0.15 dB (−0.25 to +0.55), p .37. **Three listeners in ten turning away by 10 dB would have been found in about 95% of trials. One in five would be missed in about four of ten.**
+**No common reaction was seen.** In the 15 seconds after another whale's coda, a whale that was clicking steadily sounded **0.26 dB louder than its own loudness before foretold (−0.40 to +0.91), p .37**. The size of the change, louder or fainter, was usual too: +0.15 dB (−0.25 to +0.55), p .37. **Three listeners in ten turning away by 10 dB would have been found in about 80 to 100% of trials, one in five in about 40 to 80%.** The range is there because we do not know how many of the clicks credited to a listener are its own.
 
 Exploratory: four encounters, all used before for other questions.
 
@@ -21,7 +21,7 @@ Others asked whether the listener changes its pace ([T-1415](../current/hawaii-c
 | **Louder (+) or fainter (−)** | **+0.26 dB (−0.40 to +0.91), p .37** | +0.07 (−0.60 to +0.73), p .83 |
 | Size of the change, either way | +0.15 dB (−0.25 to +0.55), p .37 | +0.04 (−0.34 to +0.41), p .83 |
 
-Chance comes from moving the codas by 1 to 10 minutes within the same recording. Intervals are the 97.5% limits of those moved worlds. They speak of these recordings and not of all whales.
+Chance comes from moving the codas by 1 to 10 minutes within the same recording. The ranges are what was seen, plus and minus the distance that 97.5% of the moved worlds stay within. They show the size of chance here. They are not confidence intervals for an effect in all whales.
 
 | Encounter | Codas | Listeners | Louder or fainter, dB | Size, dB |
 | --- | ---: | ---: | ---: | ---: |
@@ -45,22 +45,34 @@ All chosen after the score ([checks](../../experiments/coda-loudness/checks.txt)
 
 The size of the change is not unusual in any of them. The smallest p is .10, at 30 s.
 
-**The test is weaker than the plan said.** Following a direction 0.6 ms beside the listener, where it is not, still collects 29% of the clicks that are due. They come from other whales. So some clicks credited to a listener after the coda are not its own and would not change with it. [With 30% such clicks](../../experiments/coda-loudness/foreign.txt):
+**The test is weaker than the plan said, and weaker than this page first said.** Following a direction 0.6 ms beside the listener, where it is not, still finds clicks of other whales. So some clicks credited to a listener after the coda are not its own and would not change with it. This page first took that share for 30%. That was wrong: 29% was a share of the clicks *due*, and only 64% of those due are credited. The second review found it. Of the credited clicks, up to 41% may be foreign, or 47% if the listener's own clicks picked up from the side are counted too. The reviewer puts the lower end near 7%. [Power again](../../experiments/coda-loudness/after_review.txt), with the scored rule in full, 999 moves and 400 trials:
 
-| Planted | Plan | With 30% foreign clicks |
-| --- | ---: | ---: |
-| one in ten 10 dB fainter | 37% | 16% |
-| one in five 10 dB fainter | 91% | 60% |
-| three in ten 10 dB fainter | 99% | 95% |
-| one in five silent | not tried | 94% |
+| Planted | Plan, none foreign | First version, 30% | 7% | 30% | 41% | 47% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| one in ten 10 dB fainter | 37% | 16% | 27% | 14% | 10% | 9% |
+| **one in five 10 dB fainter** | 91% | 60% | **82%** | 55% | **41%** | 31% |
+| three in ten 10 dB fainter | 99% | 95% | 100% | 90% | 79% | 66% |
+| one in five silent | not tried | 94% | 99% | 89% | 76% | 63% |
+
+The first version also left out the look before the coda, which the planned rule has.
 
 **A second program agrees.** It was [written from the plan](../../experiments/coda-loudness/recount.py) by the same agent and shares only the coda finder that the plan names. It gets the same 132 codas and 375 listeners, +0.27 dB (p .36) and +0.14 dB (p .37). That checks the arithmetic and not the design. After a request at review the [four click tables](../../experiments/coda-loudness/clicks/) were added on 24 December, so every number here can be recomputed without the audio. No number changed.
+
+## Where the plan and the program differ
+
+Found at the second review. None changes the reading.
+
+- **Start of the following.** Rule 3 says the expected delay starts from the last one. The program, and the recount after it, start from the median of the last three. Read as written: +0.27 dB (−0.39 to +0.92), p .36, and +0.17 dB (−0.22 to +0.56), p .31.
+- **Level of a click not heard.** The plan says the detector misses clicks under 6 dB. It asks for six times the noise, which is 7.78 dB, and no click in the tables is fainter. With unheard clicks at 7.78 dB: +0.24 dB (−0.34 to +0.82), p .36, and +0.13 dB (−0.23 to +0.48), p .43.
+- **Power.** The plan's table used 299 moves for chance and the score used 999. With 999 the first outcome hardly changes (91% becomes 90% for one in five). The second is stronger: 34, 72, 71, 94 and 42% where the plan has 22, 59, 59, 91 and 34%.
+- **Constants by link only.** The coda rule's numbers stand in [array_codas.py](../../experiments/array_codas.py) and were not copied into the plan. They are now in its [dated note](../../experiments/coda-loudness/plan.md#note-of-24-december-2026-after-the-second-review).
 
 ## What this does not show
 
 - **Not that whales ignore codas.** A reaction by one listener in ten, one of a few dB, or one that is louder by up to 0.9 dB on average is not excluded.
-- **Turns either way are poorly covered.** If one in five turned by 10 dB, some towards us and some away, the plan's own power was 59%, and foreign clicks lower it.
+- **Turns either way are poorly covered.** If one in five turned by 10 dB, some towards us and some away, the power was 71% before foreign clicks (the plan said 59%, see below), and they lower it.
 - **Close companions are not tested.** Whales less than about 2° apart are one direction here.
+- **One delay is a cone and not a direction.** A third whale anywhere on the listener's cone, also on the other side of the ship, cannot be told from the listener.
 - **Hearing is unknown,** and so are the distances. Some listed codas are chance runs of clicks ([T-1539](../../experiments/hawaii-codas-card.md)), which hides part of any effect.
 - Loudness is only a sign of a turn. Two of the four encounters hold 73% of the listeners.
 

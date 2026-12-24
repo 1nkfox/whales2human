@@ -72,3 +72,14 @@ Counts and moved worlds only. No program has printed anything about the real mom
 ## Order of work
 
 This plan, the programs and the power output are pushed first. Then one score. Then a second program written from this plan. Every result is published.
+
+## Note of 24 December 2026, after the second review
+
+Written after the score. Nothing above is changed and no number was chosen again. It names what the text above left to the programs or got wrong.
+
+- **Rule 1, numbers of `table()`.** Clicks of a run are within 0.12 ms and at most 0.45 s apart. A run is a coda, and not a burst or steady clicking, by these: median gap from 0.06 s (FAST) to 0.33 s (SLOW). At most 12 clicks and 2.5 s (SHORT), or up to 25 clicks and 4 s (LONG) if at least 70% of the ratios of neighbouring gaps are between 0.75 and 1.33 (STEADY). No other click within 0.15 ms of its direction for at least 1.5 times its largest gap before and after it (ALONE). Stray clicks are those within 0.5 ms of its direction from 10 s before it until it ends, outside codas and bursts (STRAY). Level and high-band share are passed to `table()` as zero. Level plays no part in choosing codas. The high-band rule (0.3) was already applied to each click when the tables were made.
+- **Rule 3.** The program starts from the median of the last three delays before t0, not from the last one.
+- **Data and rule 4.** The detector's threshold is six times the noise, 7.78 dB, and not 6 dB. The index still subtracts 6.
+- **Power.** The table used 299 moves for chance, the score 999. So "same rule in full" is not exact.
+
+Counts under the other readings are on the [result page](../../theories/failed/coda-loudness.md#where-the-plan-and-the-program-differ).
