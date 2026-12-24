@@ -34,6 +34,6 @@ Verified the original #2130 scores and matched control on all 583 slots and both
 [Plan](id-audiopast-plan.md) · [Code](id_audiopast.py) · [Folds](id-audiopast-folds.csv) · [Decisions](id-audiopast-queries.csv) · [Dates, masks and availability](id-audiopast-summary.csv) · [Checks](id-audiopast.txt)
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiopast.py ../inputs ../research-id-audioindependence/experiments | diff - experiments/id-audiopast.txt
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiopast.py ../inputs experiments | diff - experiments/id-audiopast.txt
 git diff --exit-code -- 'experiments/id-audiopast-*.csv'
 ```

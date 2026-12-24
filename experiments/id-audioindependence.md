@@ -43,6 +43,8 @@ Earlier work removed all overlaps (#1802, #2128, #2130), reweighted #2141 compon
 
 [Matching calibration sizes](id-audiorank.md) explains every withdrawal in the negative-only split. There are 32 false names and 155 correct names versus 32.244 and 154.843 expected after random removal of the same number of negatives. Composition matters only for newly issued names.
 
+[Strictly earlier training](id-audiopast.md) leaves four test dates with every deletion supported in #2130. The stable rule gives one false name on 103 hidden trials and three hits on 150 known controls. At equal workload the original score matches both counts.
+
 ## Local verification
 
 [Plan](id-audioindependence-plan.md) · [Code](id_audioindependence.py) · [PCM components](id-audioindependence-components.csv) · [Fingerprints](id-audioindependence-fingerprints.csv) · [Two-name splits](id-audioindependence-pairs.csv) · [January roles](id-audioindependence-roles.csv) · [Logistic folds](id-audioindependence-training.csv) · [Trials](id-audioindependence-decisions.csv) · [Counts by day and mask](id-audioindependence-summary.csv) · [Checks](id-audioindependence.txt)
