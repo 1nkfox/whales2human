@@ -208,6 +208,8 @@ See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continu
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
+
+See the [replay and review checks for T-2230](../theories/failed/restart-pace.md#replay). At the planned 10% weight, the cue improved on shared history on one of six dates and on B alone on two.
 ## Frequency shifts on echo-verified tracks
 
 [T-2099 results](../theories/failed/echo-spectrum.md) · [plan](echo-spectrum/plan.md).
