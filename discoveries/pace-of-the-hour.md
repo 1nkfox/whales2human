@@ -1,6 +1,6 @@
 # NEW · In the Gulf of Mexico another whale's clicks foretell a whale's pace as well as its own do
 
-Hunting sperm whales click about twice a second. **In the Gulf of Mexico one whale's pace says as much about another whale ten minutes later as that whale's own pace does:** +0.48 (0.18 to 0.68) against +0.44 (0.13 to 0.67), where 1 is the same pace and 0 is that of strangers. Five minutes ahead its own pace is still somewhat better, +0.53 against +0.42. **It is no sign that they listen.** Whales that had already fallen silent foretell the pace just as well, so the pace seems to belong to the hour.
+Hunting sperm whales click about twice a second. **In the Gulf of Mexico one whale's pace says as much about another whale ten minutes later as that whale's own pace does:** +0.48 (0.18 to 0.68) against +0.44 (0.13 to 0.67), where 1 is the same pace and 0 is that of strangers. Up to some eight minutes ahead its own pace is still somewhat better, for example +0.53 against +0.42 after five. **It is no sign that they listen.** Whales that had already fallen silent foretell the pace just as well, so the pace seems to belong to the hour.
 
 Owner @abarsegov, with a Claude Code agent. Two vertical arrays of the Woods Hole Oceanographic Institution recorded there without a pause, so whales can be followed for a good part of a hunt. @ponikarovskii [pointed us to them](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7960844985). **The comparison above was found after the planned score.** What was planned is in the table.
 
@@ -29,7 +29,7 @@ With the others known, the forecast in C has 7.5% less squared error, each day f
 - **A change of one whale does not foretell a change of the other:** -0.05 (-0.15 to 0.03) in steps of two minutes, -0.01 (-0.08 to 0.13) in steps of five.
 - **Drawn paces do the same.** Give every hour a pace and let each whale wander around it for some ten minutes, with no lasting pace of its own and none minding another. The forecast C then gives +0.29 (0.11 to 0.44), as seen. If every whale has a lasting pace of its own, it gives +0.06 (-0.03 to 0.13). This is a sketch with shares we set by hand, not a fit.
 
-**Large males elsewhere are different.** At the entrance of the Gulf of Maine a male's own earlier pace foretells it [far better than another whale's](https://github.com/DenisSergeevitch/whales2human/pull/2310), +0.67 against +0.25. That was measured from recording to recording, 12 to 90 minutes apart. Off Blake Escarpment the forecast C, 5 and 10 minutes ahead, [gave nothing](../experiments/gulf-pace/plan-more.md) from the others. In the Gulf of Mexico live mostly females with young. Whether company, sex, food or depth makes the difference, we cannot tell.
+**Large males elsewhere are different.** At the entrance of the Gulf of Maine a male's own earlier pace foretells it [far better than another whale's](https://github.com/DenisSergeevitch/whales2human/pull/2310), +0.67 against +0.25. That was measured from recording to recording, 12 to 90 minutes apart. **Off Blake Escarpment it may be so too.** One recorder there has files of 19 minutes. Ten minutes ahead a whale is like itself, +0.62 (0.18 to 0.74), and hardly like a companion, +0.16 (-0.35 to 0.38). Measured the same way, the Gulf of Mexico has +0.46 and +0.44. The gap differs by 0.43 (0.03 to 0.90) between the two seas, but only 45 whales on 7 days carry it, and two to eight minutes ahead no difference between the seas is sure ([output](../experiments/gulf-pace/atlantic.txt)). In the Gulf of Mexico live mostly females with young. Whether company, sex, food or depth makes the difference, we cannot tell.
 
 ## Tried to break it
 
@@ -44,6 +44,7 @@ With the others known, the forecast in C has 7.5% less squared error, each day f
 ## Weak points
 
 - **No independent confirmation.** The comparison of a whale with itself was found on these data. In the first files it is the same, +0.34 (itself) and +0.25 (companion), with wide bounds.
+- **Ten minutes is our choice of words, not a sharp limit.** With windows of three minutes in place of four the whale's own pace is better by 0.13 (0.03 to 0.25) after eight minutes and by 0.02 (-0.07 to 0.16) after ten.
 - 25 of the 30 days are from one season at one place, the Canyon array in 2018.
 - The arrays give an angle up or down, no direction and no distance. We do not know how far apart the whales were.
 - Whales that hunt one after the other can be one whale on two dives. For whales heard at once that is excluded.

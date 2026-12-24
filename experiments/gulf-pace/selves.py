@@ -17,17 +17,17 @@ from pace import BACK, Gulf
 LAGS = 300, 600, 900, 1200
 
 
-def moments(G, lag, other=0.0):
-    """other: how many seconds the companion's 4 minutes lie after T"""
+def moments(G, lag, back=BACK, step=120.0):
+    """back: length of the three windows in seconds"""
     mates, o = defaultdict(list), []
     for i, j in zip(G.I, G.J):
         mates[i].append(j), mates[j].append(i)
     for i in mates:
         z = lambda v: (v - G.mean[i]) / G.sd
-        for T in np.arange(G.first[i] + BACK, G.last[i] - lag - BACK + 1, 120.0):
-            own, later = G.level(i, T - BACK, T, 5), G.level(i, T + lag, T + lag + BACK, 5)
+        for T in np.arange(G.first[i] + back, G.last[i] - lag - back + 1, step):
+            own, later = G.level(i, T - back, T, back // 60 + 1), G.level(i, T + lag, T + lag + back, back // 60 + 1)
             if np.isfinite([own, later]).all():
-                v = [z(x) for x in (G.level(j, T + other - BACK, T + other, 5) for j in mates[i]) if np.isfinite(x)]
+                v = [z(x) for x in (G.level(j, T - back, T, back // 60 + 1) for j in mates[i]) if np.isfinite(x)]
                 o += [(i, z(own), x, z(later), 1 / len(v)) for x in v]        # one row for each companion
     return np.array(o)
 

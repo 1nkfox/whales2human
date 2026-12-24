@@ -36025,6 +36025,7 @@ cd experiments/gulf-pace
 python3 pace.py score . canyon2019 slope2019
 python3 more.py score .
 python3 selves.py . rest2018 canyon2019 slope2019
+python3 atlantic.py score ble508
 python3 hours.py . rest2018 canyon2019 slope2019
 python3 breaks.py . rest2018 canyon2019 slope2019
 python3 heard.py score . rest2018 canyon2019 slope2019
@@ -36033,7 +36034,7 @@ python3 recount.py . rest2018 canyon2019 slope2019
 python3 figure.py . gulf-pace.png rest2018 canyon2019 slope2019
 ```
 
-The first two are the planned tests. Expect **TOO FEW DAYS** from the first. From the second, under "new hours", expect **A +0.52 (+0.30 to +0.69)**, **B +0.09 (-0.02 to +0.19), not confirmed**, and **C +0.30 (+0.06 to +0.44)**. `selves.py` gives after 10 minutes **itself +0.44, companion +0.48**. Outputs: [first plan](gulf-pace/test.txt), [second plan](gulf-pace/test-more.txt), [itself and companion](gulf-pace/selves.txt), [the hour](gulf-pace/hours.txt), [crossing angles and gone whales](gulf-pace/breaks.txt), [lost clicks](gulf-pace/heard.txt), [other checks](gulf-pace/after.txt). Files ending in `-development.txt` are the same for the first files of 2018 (`canyon2018`). Power: [first plan](gulf-pace/power-development.txt), [second plan](gulf-pace/power-more.txt). Counts before the scores: [first](gulf-pace/count.txt), [second](gulf-pace/count-more.txt).
+The first two are the planned tests. Expect **TOO FEW DAYS** from the first. From the second, under "new hours", expect **A +0.52 (+0.30 to +0.69)**, **B +0.09 (-0.02 to +0.19), not confirmed**, and **C +0.30 (+0.06 to +0.44)**. `selves.py` gives after 10 minutes **itself +0.44, companion +0.48**. Outputs: [first plan](gulf-pace/test.txt), [second plan](gulf-pace/test-more.txt), [itself and companion](gulf-pace/selves.txt), [beside Blake Escarpment](gulf-pace/atlantic.txt), [the hour](gulf-pace/hours.txt), [crossing angles and gone whales](gulf-pace/breaks.txt), [lost clicks](gulf-pace/heard.txt), [other checks](gulf-pace/after.txt). Files ending in `-development.txt` are the same for the first files of 2018 (`canyon2018`). Power: [first plan](gulf-pace/power-development.txt), [second plan](gulf-pace/power-more.txt). Counts before the scores: [first](gulf-pace/count.txt), [second](gulf-pace/count-more.txt).
 
 **From the audio**, about 1.5 TB streamed and not kept, some nine hours on four cores:
 
@@ -36041,7 +36042,7 @@ The first two are the planned tests. Expect **TOO FEW DAYS** from the first. Fro
 python3 scan.py 2018 canyon C18 && python3 scan.py 2019 canyon C19 && python3 scan.py 2019 slope S19
 ```
 
-Move the files of [the first draw](gulf-pace/first-files.txt) out of `C18` into a folder `first`. Then run `python3 tracks.py FOLDER SITE .` for `first canyon2018`, `C18 rest2018`, `C19 canyon2019` and `S19 slope2019`, and `python3 heard.py table FOLDER . SITE` for each. [Size and MD5 of all files](gulf-pace/inputs.csv). No step needs a manual decision.
+Move the files of [the first draw](gulf-pace/first-files.txt) out of `C18` into a folder `first`. Then run `python3 tracks.py FOLDER SITE .` for `first canyon2018`, `C18 rest2018`, `C19 canyon2019` and `S19 slope2019`, and `python3 heard.py table FOLDER . SITE` for each. The tables of `ble508` come from the tracks of [`adeon/scan.py`](adeon/scan.py) with `python3 atlantic.py tables`. [Size and MD5 of all files](gulf-pace/inputs.csv). No step needs a manual decision.
 
 ## May deadline
 
