@@ -20,7 +20,8 @@ Design: Claude Fable 5.2, code and checks: Claude Opus 5.6 · [plan, committed b
 T-1079 asks about all rhythms at once: if codas tell listeners anything they act on, alike codas should be followed by
 alike moves. Its power was measured with planted pushes, the same for every listener. Real answers are looser.
 [#2374](https://github.com/DenisSergeevitch/whales2human/pull/2374) by @NikitaZhidkov showed that another movement test, T-286, misses people who nod, and
-left the others open.
+left the others open. T-286 still counts against a frequent movement right after a coda: in the [owner's review](https://github.com/DenisSergeevitch/whales2human/pull/2374#pullrequestreview-6488880151)
+its main parts caught movements added after 20% of calls in 92.5% of samples.
 
 A run of words is a "coda", its sender one of the other three people, the listener's nods, notes and moves the "movement".
 We tried two meanings of "alike": the **kind** of remark (a question, a suggestion, a backchannel and so on) and its **form** (length in seconds and words).
