@@ -18358,6 +18358,8 @@ Counting actual bins corrected the inventory without changing scores.
 
 ## Neighbour clicks
 
+[T-2623 · Which results on S01 change if caller numbers are followed by conversation?](number-scope/README.md)
+
 [T-1755 · One sonar for two](one-sonar/README.md)
 
 [T-2003 · Hunting pace of two tagged whales](day-pace/README.md)
