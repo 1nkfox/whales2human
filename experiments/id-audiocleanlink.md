@@ -31,8 +31,8 @@ Without 5560 only six candidate triples survive, all using query 216 and tying p
 
 ## Verification
 
-[Code](id_audiocleanlink.py) · [Screens](id-audiocleanlink-support.csv) · [Capacity](id-audiocleanlink-capacity.csv) · [Role counts](id-audiocleanlink-roles.csv) · [Coverage](id-audiocleanlink-coverage.csv) · [Exact fractions and extremal witnesses](id-audiocleanlink-extremes.csv). Lines include the header of audiolink 10b8baa60. The script reuses fixed scores, checks audioscreen ed615e7cd flags and audioindependence components, enumerates by query, and independently verifies sizes and solution counts by deleting or taking each vertex of the conflict graph. Integer weights average queries equally within date and name, names within date, then dates equally.
+[Code](id_audiocleanlink.py) · [Screens](id-audiocleanlink-support.csv) · [Capacity](id-audiocleanlink-capacity.csv) · [Role counts](id-audiocleanlink-roles.csv) · [Coverage](id-audiocleanlink-coverage.csv) · [Exact fractions and extremal witnesses](id-audiocleanlink-extremes.csv). Lines include the header of audiolink 10b8baa60. The script reuses fixed scores, checks audioscreen d85428cce flags and audioindependence components, enumerates by query, and independently verifies sizes and solution counts by deleting or taking each vertex of the conflict graph. Integer weights average queries equally within date and name, names within date, then dates equally.
 
 ```sh
-../inputs/adapt-env/bin/python -IB experiments/id_audiocleanlink.py ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audioscreen/experiments/id-audioscreen-clips.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+python3 -IB experiments/id_audiocleanlink.py experiments/id-audiolink-triples.csv experiments/id-audioscreen-clips.csv ../inputs/id-audioindependence-components.csv
 ```

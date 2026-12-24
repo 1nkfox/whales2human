@@ -48,6 +48,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Reference timing audit](id-audiotimebias.md) finds no shared clock for any of the 279 earlier reference pairs, including the 87 within 3 dB. Recording-time proximity cannot be controlled on these trials.
 
+[Excluding mixed-label components and shared pulses](id-audiocleanlink.md) leaves 109 triples and at most six disjoint decisions. The exact date- and label-balanced profile advantage over level spans −18.75 to +50 percentage points. All maximum sets require label 5560.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466
