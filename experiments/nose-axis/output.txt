@@ -173,7 +173,7 @@ The four tags seen before the plan: 18 dives of 4 tags
   angle to the published nose: 10%: 3 25%: 5 50%: 8 75%: 17 90%: 26 100%: 69
   off by 15 degrees or more: 6 dives of 3 tags, 4.7 h; not marked in T-1632: 6 dives of 3 tags, 4.7 h; 30 degrees or more: 1
   planted turns of 20 degrees found: 89 of 100
-  pressure against tail beats, left or right: 15 dives of 3 tags, r = 0.48, p = 0.0405 over all dives, p = 0.0461 inside tags, without any one tag -0.02 to 0.59; turned 15 degrees or more to a side: 3, beats on the same side 3
+  pressure against tail beats, left or right: 15 dives of 3 tags, r = 0.48, p = 0.0405 over all dives, p = 0.0469 inside tags, without any one tag -0.02 to 0.59; turned 15 degrees or more to a side: 3, beats on the same side 3
   the beats should be square to the nose. In 4 dives turned to a side or by 30 degrees they miss that by 31 degrees with the published nose and by 7 with ours; ours is nearer in 4
 
 The 23 other tags: 150 dives of 23 tags

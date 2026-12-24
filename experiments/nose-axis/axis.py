@@ -136,7 +136,7 @@ def agree(rows, label):
     own = []
     for _ in range(10000):
         z = y.copy()
-        for t in set(g):
+        for t in sorted(set(g)):
             z[g == t] = rng.permutation(z[g == t])
         own.append(np.corrcoef(x, z)[0, 1])
     drop = [np.corrcoef(x[g != t], y[g != t])[0, 1] for t in sorted(set(g))]

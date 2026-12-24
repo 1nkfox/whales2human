@@ -1,12 +1,12 @@
 # On eleven Dominica tags the posture drifts during dives, and the tags did not move
 
-Many pages here read how a whale tilts, rolls or turns from the public movement records of [S06](../SOURCES.md#s06-depth-and-posture). **On 11 of its 27 tags the published pitch, roll and heading drift slowly all through a dive: by 20 degrees or more in 16 of 67 dives, and by about 180 in two.** By the files, the tag slid over the skin. We tested that, and it did not. 446 programs in this repository name one of these fields.
+Many pages here read how a whale tilts, rolls or turns from the public movement records of [S06](../SOURCES.md#s06-depth-and-posture). **On 11 of its 27 tags the published pitch, roll and heading drift slowly all through a dive: by 20 degrees or more in 16 of 67 dives, and by about 180 in two.** By the files, the tag slid over the skin. We tested that, and it did not. About 450 programs in this repository read one of these fields.
 
 @sergey-nechaev with Claude Code (Opus 5.6) · 24 December 2026 · [#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647) · A check of data, with no new whales. The authors of the data have not confirmed it.
 
 ## What the files say
 
-A tag sticks to the whale at some angle. The authors turned its readings (`A`, `M`) into the frame of the whale (`Aw`, `Mw`) and took `pitch`, `roll` and `head` from there. @weals-theater showed in [T-904](../theories/current/frame-qc.md) that this turn can be worked out from the files, and that it changes slowly in some of them. Why was left open.
+A tag sticks to the whale at some angle. The authors turned its readings (`A`, `M`) into the frame of the whale (`Aw`, `Mw`) and took `pitch`, `roll` and `head` from there. @weals-theater showed in [T-904](../theories/current/frame-qc.md) that this turn can be worked out from the files, and that it changes slowly in some of them. Whether the tag moved or the correction is wrong was left open.
 
 Written as three angles, the turn follows [a simple table](../experiments/nose-axis/corners.csv), which gives the files back to the last digit:
 
@@ -22,7 +22,7 @@ This is the heading of the tag on the whale in `sw16_133a`:
 
 By the file the tag slides a few degrees in every dive and slides back at the surface. At the end of dive 6 head and tail are swapped. So in the file the whale swings round to face backwards during that dive, and back again at the surface.
 
-We think this is how it came about. By the [guide of the tag's maker](../SOURCES.md#sframe-methods) (steps 8 and 9) a program estimates how the tag sits at the edges of each deep dive, and a move of the tag is entered with a start and an end. If every estimate is entered, its small error becomes a slow slide.
+We think this is how it came about. By the [guide of the tag's maker](../SOURCES.md#sframe-methods) (steps 8 and 9) a program estimates how the tag sits at the edges of each deep dive. A person then enters the moves of the tag in a table, each with a start and an end. If every estimate is entered as a move, its small error becomes a slow slide.
 
 ## The tag sat still
 
@@ -38,7 +38,7 @@ The last two columns come from slides that we planted in the 16 other files. The
 
 On 133a the nose stays within 3 degrees of one place on the tag, in six dives over six hours.
 
-**Tags do slip, but between dives.** From one dive to the next the nose jumps by 10 degrees or more 21 times, on 14 tags. Between the halves of a dive it does so in 3 of 161, and never by 15. (Seven more dives cannot be read. In five of these the tag may have slipped.) The files follow some jumps well: on 061c the file has 154 degrees and the nose 153. The files with one fixed turn miss theirs. @yesetsissenov found most of those in [T-1632](../experiments/behaviour-labels/README.md#where-the-tag-moved-on-the-whale), from the posture at the surface. A turn to the side does not show there.
+**Tags do slip, but between dives.** From one dive to the next the nose jumps by 10 degrees or more 21 times, on 14 tags. Between the halves of a dive it does so in 3 of 161, and never by 15. (Seven more dives cannot be read. In five of these the tag may have slipped.) The drifting files follow some of these jumps well: on 061c the file has 154 degrees and the nose 153. A file with one fixed turn cannot follow any. Eight jumps are lost that way, on six tags. @yesetsissenov had marked all six in [T-1632](../experiments/behaviour-labels/README.md#where-the-tag-moved-on-the-whale), from the posture at the surface.
 
 ## How wrong
 
@@ -50,7 +50,9 @@ In the 157 hours for which the nose is known:
 | 30° or more | 11.4 | 6.8 |
 | 90° or more | 0.4 | 0.4 |
 
-We count from 5.6 degrees above the published nose, which is the middle of all dives. **Do not read less than 15 degrees as an error.** 114a, 119a and 119b are off by 14 to 17 degrees nearly all the time and make up 9.7 of the 30.8 hours. Part of that may be how these whales swim.
+T-1632 marks none of the hours that are off in the 11 drifting files. It looks at the pull of gravity on a level whale, and a turn to the side does not change that.
+
+We count from 5.6 degrees above the published nose, which is the middle of all dives. **Do not read less than 15 degrees as an error.** 114a, 119a and 119b are off by 10 to 17 degrees in nearly every dive and make up 9.7 of the 30.8 hours. Part of that may be how these whales swim.
 
 The worst: **133a** from 17,084 to 20,186 s, **106b** from 17,192 s to the end, **115b** all of it (74°), **115a** in every dive that can be read (30° to 55°), **114b** from 18,840 s, **090b** from 28,329 s and **090c** from 21,433 to 28,283 s. [Every dive](../experiments/nose-axis/nose.csv).
 
@@ -59,7 +61,7 @@ The worst: **133a** from 17,084 to 20,186 s, **106b** from 17,192 s to the end, 
 | Field | |
 | --- | --- |
 | `pitch` | **Repaired** by [`put_right`](../experiments/nose-axis/frame.py), where it drifts or is off by 20° or more. Tested on dives that the repair was not made from: where the two noses lie 10° or more apart, the new one explains the ascent better in 56 of 56. In the worst dive the unexplained part falls from 52% to 4% |
-| `head` | Repaired the same way, **with weak support.** Whales tagged on one day tend to swim the same way. With the new heading they do so a little more: +0.53 against +0.48, closer in 18 of 29 shared dives. We had asked for 60%, and this is 62% |
+| `head` | Repaired the same way, **with weak support.** Whales tagged on one day tend to swim the same way. With the new heading they do so a little more: +0.53 against +0.48, closer in 18 of 29 shared dives. We had asked for 60%, and this is 62%. Not for 106b, 114b and 119b, which need [the sign repair](compass-repair.md) first |
 | `roll`, `Aw`, `Mw` | **No repair.** Ours failed both of its tests: nearer in 46% and in 55% of the dives, where we had asked for 60% |
 | `p`, `A`, `M` | Not affected |
 
