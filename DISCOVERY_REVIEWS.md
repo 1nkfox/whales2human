@@ -4528,6 +4528,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2547](https://github.com/DenisSergeevitch/whales2human/pull/2547) · No discovery changed and the progress bar is unchanged. [Names from photographs](theories/failed/photo-names.md): the pulse interval of hunting clicks named the photographed whale in 48% of cases against 30% with shuffled names, p .084 where .02 was asked. The test was too weak to settle it. It does not show that any caller label of a coda is wrong.
 
+*Reviewed 2026-12-24 in [#2589](https://github.com/DenisSergeevitch/whales2human/pull/2589) (@eugeneasib), revised after review. No discovery changed. [T-2589](theories/current/one-pulse-photo.md) The planned one-click gain met the 10-point threshold on 12 files (58.33% vs 36.11% guessing) but missed it on 32 scored files with valid phase (34.90% vs 29.48%). The gain falls to 5.42 points when the unused feature filters are removed.*
+
 *Reviewed 2026-12-24 in [#2556](https://github.com/DenisSergeevitch/whales2human/pull/2556). No discovery changed and the progress bar is unchanged. The [fault audit](experiments/fault-audit/README.md) merged with [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032) had an incomplete list of open PRs, and it did not say that one dive decides the "refuted" of [dive-depth](theories/current/dive-depth.md). Both are corrected. Dive-depth is an open question that is not in the discovery table, and its status stays.*
 
 
