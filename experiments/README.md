@@ -49658,7 +49658,7 @@ S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_dep
 
 ## A style of the day
 
-[T-2617](../theories/failed/day-style.md) · [plan](day-style/plan.md) · [program](day-style/day_style.py), [counts](day-style/counts.txt), [made-up worlds](day-style/control.txt), [output](day-style/result.txt) · [second program](day-style/recount.py), [output](day-style/recount.txt) · [after the score](day-style/checks.py), [output](day-style/checks.txt) · [reviewer's program](day-style/check.py), [output](day-style/check.txt). Python 3.11 or later, standard library only. Inputs: [S02](../SOURCES.md#s02-pacific-codas), [S28V](../SOURCES.md#s28v-caribbean-repertoires), [S782M](../SOURCES.md#s782m-mediterranean-dialects).
+[T-2617](../theories/failed/day-style.md) · [plan](day-style/plan.md) · [program](day-style/day_style.py), [counts](day-style/counts.txt), [made-up worlds](day-style/control.txt), [output](day-style/result.txt) · [second program](day-style/recount.py), [output](day-style/recount.txt) · [after the score](day-style/checks.py), [output](day-style/checks.txt) · [reviewer's program](day-style/check.py), [output](day-style/check.txt) · [halves of a day for neighbouring lengths](day-style/halves.py), [output](day-style/halves.txt). Python 3.11 or later, standard library only. Inputs: [S02](../SOURCES.md#s02-pacific-codas), [S28V](../SOURCES.md#s28v-caribbean-repertoires), [S782M](../SOURCES.md#s782m-mediterranean-dialects).
 
 ```sh
 P="$D/S02/pacific_coda_data.csv"; C="$D/S28V/rsos211737_si_002.xlsx"; M="$D/S782M/hvj6k.csv"
@@ -49668,6 +49668,7 @@ python3 -I experiments/day-style/day_style.py "$P" "$C" "$M" --score            
 python3 -I experiments/day-style/recount.py "$P" "$C" "$M"
 python3 -I experiments/day-style/checks.py "$P" "$C" "$M" 1 3                          # then with 2, with 4 5 6, with 7 and with 8, about 15 minutes in all
 python3 -I experiments/day-style/check.py "$P" "$C" "$M" 4999 attacks
+python3 -I experiments/day-style/halves.py "$P" "$C" "$M"                              # about 5 minutes; first line: all seas +0.116, p 0.0437
 ```
 
 The first program verifies the checksums. Expect `all  +0.030  p 0.5644  days 167  blocks 64` and `VERDICT NO`. The p-values of the lines on halves of a day vary by a few thousandths between runs ([why](day-style/README.md)). Everything else has fixed seeds. No manual step.
