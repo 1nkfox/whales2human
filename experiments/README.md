@@ -2998,6 +2998,21 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## T-1987 · Exact IPI-vector ties
+
+[Result](../theories/failed/ipi-vector-ties.md) · [Plan](w03-ipi-vector-plan.md) · [#1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) · [runner](w03-ipi-vector.py) · [independent checker](w03-ipi-vector-check.py).
+
+This is a table-dependence audit of reused S19A views, not a new W03 listener test. With the pinned S19A `retag.csv` staged outside the checkout as `$D/retag.csv`, run from the repository root:
+
+```sh
+python3 -I experiments/w03-ipi-vector.py --retag "$D/retag.csv"
+python3 -I experiments/w03-ipi-vector-check.py --retag "$D/retag.csv"
+```
+
+The source `Date` field is `dd-mm-yyyy`; 1 April 2015 is stored as `01-04-2015`. An initial ISO-date filter returned zero candidate edges and no score. After correcting the date parser, the frozen run found 26 reciprocal-unique same-coda matches and 25 same-count cyclic decoys. The all-match same-coda tie count is **0/26**, and all decoys have **0/25** ties. The paired subset is **0/25 vs 0/25** because the sole 7-click match is in a singleton click-count stratum and has no decoy. The independent checker agrees. The fixed offset retained only the first bout in this one paired deployment.
+
+Append `--review` to each command for the [post-score checks](../theories/failed/ipi-vector-ties.md#review-sensitivities). Excluding missing code 65535 leaves 0/25 same-coda ties and a paired comparison of 0/24 vs 0/24. A separate clock fit for the later bout yields 19 matches at ±2 ms and 34 at ±4 ms, with zero paired ties under either width.
+
 ### Pre-pair recurrence grid ([#1946](https://github.com/DenisSergeevitch/whales2human/pull/1946))
 
 The [plan](w03-onset-grid-plan.md) and replay use the pinned S01 dialogue CSV outside the checkout (SHA-256 1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2). Set S01 to the path of that CSV.
