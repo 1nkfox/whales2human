@@ -28,10 +28,13 @@ The forecast was fewer than one in ten, and no changed verdict. Both held: 7 of 
 | `after-tagging/checks.py`, T-1546, ours | p .695 to .717 | .71 | **mended**, .719 |
 | `next-move/whose.py`, T-1577, ours | p in the third digit | side rows | **mended** |
 | `next-move/posture.py`, T-1577, ours | the same function | side rows | **mended** |
+| *not found by the scan:* `next-move/checks.py`, `false_alarms.py`, `review.py`, and `gap.py` with `whose`, `posture`, `checks` or `false_alarms`, T-1577, ours | they call the same function in `whose.py` | side rows, p for a silent whale .17 to .31 | **mended** with it, .15 to .27 |
 | `next-move-again/again.py`, T-1593, ours | p .202 or .205 | .21, not repeated | left, it is the frozen scorer and its page says so |
 | `next-move-again/checks.py`, T-1593, ours | the same function | side rows | left |
 
 Five of the seven are our own. In `posture.py`, on the first version of its data, two side rows fall on either side of .05 (p .042 as printed in the PR and .056 now, .074 and .048). The page of T-1577 does not use them. It rests on the corrected version, where these rows have p .008 or less.
+
+**After the maintainer's review of 24 December** we ran `after-tagging/checks.py` and all nine affected runs of T-1577 again, each with two values of `PYTHONHASHSEED`, which now agree to the digit. Their recorded outputs and the numbers on both pages are replaced. The largest change on a page is p .17 to .31 becoming .15 to .27 for another whale's coda while the wearer is silent, still not shown. The planned scores do not use this function.
 
 ## The error in `shared_pause.py`
 
@@ -45,6 +48,6 @@ Write `for x in sorted(set(...))` wherever random numbers are drawn inside. @mak
 
 ## Limits
 
-- The scan sees sets that are named in the same file. A set handed over from another file escapes it.
+- The scan sees sets that are named in the same file. A set handed over from another file escapes it, and so does a program that only calls such a loop in another file. The last row of the table is an example.
 - A changed library or processor can move numbers too. We did not test that.
 - The mended programs were run three times each by one agent. No person has checked this.
