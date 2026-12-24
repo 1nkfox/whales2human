@@ -48,6 +48,7 @@ def read():
                 scores = [[[float(v) for v in s.split()] or None for s in r[c].split("|")] for c in CASES]
                 out.append(
                     {
+                        "file": r["file"],
                         "station": r["station"],
                         "weeks": [int(v) for v in r["weeks"].split()],
                         "leak": float(r["leak"]),
