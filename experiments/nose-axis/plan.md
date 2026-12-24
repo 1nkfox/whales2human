@@ -117,3 +117,11 @@ Pitch and heading do not need the roll. They follow from the nose alone. For pit
 16. **Pitch.** Every readable dive in a stay of two or more. The nose is the mean of the *other* dives of the stay. The speed of ascent of this dive is set against the part of gravity along that nose, and against the part along the typical nose in the published frame. Each is free to choose a speed and a constant. Which one leaves less of the ascent unexplained? The pitch passes if the new nose is better in at least 80% of the dives in which the two noses lie 10 degrees or more apart (median of the blocks).
 
 For heading I have no check of this kind. The slope of rule 10 speaks for it: a turn that stands still gives a heading that does not drift, up to a constant that may be 10 degrees wrong.
+
+## Fifth part, 24 December 2026: a check for the heading, written before its run
+
+The pitch passed: the new nose was better in 56 of 56 dives ([frame.txt](frame.txt)). For heading there is a check after all. Whales tagged on one day tend to swim the same way below 100 m ([T-1614](../../theories/current/tagged-course.md)). @ponikarovskii used this to [tell which sensor is wrong](../compass-repair/companions.py) on 106b, 114b and 119b. The new nose was made without looking at any companion, so a better heading should bring companions closer.
+
+17. **Heading.** The nine pairs, the clocks and the score of that program: +1 the same way, 0 no relation, −1 opposite ways, over whole minutes with both whales below 100 m. The three tags with a wrong sign get the accelerometer repair, both in the published and in the new heading. Only minutes count in which the new heading of at least one of the two differs from the published one by 15 degrees or more. A shared dive is a run of minutes with no gap over 15 minutes and at least 5 that count. **The heading passes** if the score over all minutes rises and it rises in at least 60% of the shared dives. If not, I offer no new heading.
+
+[Program](heading.py), not yet run.

@@ -157,7 +157,7 @@ def study(path):
             moved |= (t >= float(x["start_s"])) & (t < float(x["end_s"]))
     hours = lambda m: float(m.sum() * r["dt"] / 3600)
     line = dict(tag=r["tag"], fixed=fixed(r), dives=len(found), readable=len(good), wear=hours(wear), known=hours(wear & np.isfinite(off)),
-                **{f"off{q}": hours(wear & (off >= q)) for q in (15, 30, 90)}, new15=hours(wear & (off >= 15) & ~moved), worst=float(np.nanmax(off)) if good else np.nan)
+                **{f"off{q}": hours(wear & (off >= q)) for q in (15, 30, 90)}, new15=hours(wear & (off >= 15) & ~moved), new30=hours(wear & (off >= 30) & ~moved), worst=float(np.nanmax(off)) if good else np.nan)
     return out, line, [(r["tag"], round(d["start"]), round(d["end"]), *np.round(d["nose"], 4)) for d in good]
 
 
@@ -211,12 +211,12 @@ if __name__ == "__main__":
     for r in rows:
         if r not in use and max(abs(r["says"]), abs(r["seen"])) >= 10:
             print(f"  {r['tag']} {r['where']:7s} {r['start_s']}-{r['end_s']}: says {r['says']:+.0f}, seen {r['seen']:+.0f}, tail beats {r['beats']:+.0f}")
-    print("\nhours the published nose is off, against the typical one\ntag        turn     dives readable  worn known  >=15  >=30  >=90  worst  >=15 and not marked in T-1632")
+    print("\nhours the published nose is off, against the typical one\ntag        turn     dives readable  worn known  >=15  >=30  >=90  worst  not marked in T-1632: >=15  >=30")
     lines = [part[1] for part in done]
     for x in lines:
-        print(f"{x['tag']}  {'fixed  ' if x['fixed'] else 'changes'} {x['dives']:5d} {x['readable']:8d} {x['wear']:5.1f} {x['known']:5.1f} {x['off15']:5.1f} {x['off30']:5.1f} {x['off90']:5.1f} {x['worst']:6.0f} {x['new15']:6.1f}")
+        print(f"{x['tag']}  {'fixed  ' if x['fixed'] else 'changes'} {x['dives']:5d} {x['readable']:8d} {x['wear']:5.1f} {x['known']:5.1f} {x['off15']:5.1f} {x['off30']:5.1f} {x['off90']:5.1f} {x['worst']:6.0f} {x['new15']:29.1f} {x['new30']:5.1f}")
     for name, m in (("fixed", [x for x in lines if x["fixed"]]), ("changes", [x for x in lines if not x["fixed"]]), ("all", lines)):
-        print(f"{name}: {len(m)} files, " + ", ".join(f"{k} {sum(x[k] for x in m):.1f} h" for k in ("wear", "known", "off15", "off30", "off90", "new15")))
+        print(f"{name}: {len(m)} files, " + ", ".join(f"{k} {sum(x[k] for x in m):.1f} h" for k in ("wear", "known", "off15", "off30", "off90", "new15", "new30")))
     with open(HERE / "slides.csv", "w", newline="") as f:
         w = csv.DictWriter(f, rows[0], lineterminator="\n")
         w.writeheader()

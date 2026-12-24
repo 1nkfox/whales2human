@@ -3,6 +3,10 @@ where the published nose is within 5 degrees of the typical one (54 dives) the w
 dives where the two turns differ by 10 degrees or more: 80 of 19 tags
   side axis by the tail beats: 61 dives of 15 tags, misses by 17 degrees as published and 17 with the new turn, new nearer in 28 (46%)
   middle roll of the dive: 80 dives of 19 tags, misses by 15 degrees as published and 11 with the new turn, new nearer in 44 (55%)
+the speed of ascent left unexplained by the slope of the nose, the nose taken from the other dives of the stay
+  noses 10 degrees or more apart: 56 dives of 17 tags, 7.4% as published and 3.2% with the new nose, new better in 56 (100%)
+  nearer: 89 dives of 21 tags, 3.1% as published and 2.7% with the new nose, new better in 75 (84%)
+  worst as published: sw15_090c 21433 52% against 4%, sw14_106b 27561 45% against 4%, sw15_090c 25397 40% against 5%, sw14_106b 19904 39% against 8%, sw14_106b 30549 36% against 8%, sw14_106b 24320 33% against 5%
 published first axis 0 degrees or more from the new one, 100% of the time: pitch differs by 4 (10% by 13 or more), roll differs by 4 (10% by 27 or more), head differs by 6 (10% by 31 or more)
 published first axis 15 degrees or more from the new one, 16% of the time: pitch differs by 14 (10% by 35 or more), roll differs by 11 (10% by 70 or more), head differs by 21 (10% by 67 or more)
 published first axis 30 degrees or more from the new one, 7% of the time: pitch differs by 24 (10% by 45 or more), roll differs by 20 (10% by 76 or more), head differs by 31 (10% by 78 or more)
