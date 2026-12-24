@@ -2955,6 +2955,19 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+### Pre-pair recurrence grid ([#1946](https://github.com/DenisSergeevitch/whales2human/pull/1946))
+
+The [plan](w03-onset-grid-plan.md) and replay use the pinned S01 dialogue CSV outside the checkout (SHA-256 1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2). Set S01 to the path of that CSV.
+
+```sh
+python3 -I experiments/w03_onset_grid.py --s01 "$S01"
+python3 -I experiments/w03_onset_grid_check.py "$S01"
+python3 -I experiments/w03_onset_grid.py --s01 "$S01" --canonical
+python3 -I experiments/w03_onset_grid_check.py "$S01" --canonical
+```
+
+Default (all mapped tag views): 492/888 eligible, 32.0464% observed vs 25.3446% pseudo, equal-date difference +6.7018 points (null 95th 27.5032%). Strict-between adjacency sensitivity: 484, 31.8378% vs 25.7082%. `--canonical` selects one tag per date: 436/768, 32.0260% vs 21.6341%, and strict-between adjacency 428, 31.8175% vs 21.9978%. The checker also reports 1,204/1,253 all-view pool entries with no intervening start and cross-view first-coda matches for 090a/b and 119a/b. See the [report](../theories/current/pre-pair-onset-grid.md) for the repeated views and interpretation.
+
 The [lag check](w03-lag-plan.md) reads the same table without a cutoff:
 
 ```sh
