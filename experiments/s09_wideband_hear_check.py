@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+import csv
+import gzip
 import hashlib
 import itertools
 import json
@@ -636,6 +638,227 @@ def process_date_indep(d_dir: pathlib.Path, sos_det, sos_16, sos_wb) -> dict:
     )
 
 
+def check_multipath_link_ts(
+    ta: np.ndarray,
+    tb: np.ndarray,
+    dt_min: float = 0.025,
+    dt_max: float = 1.15,
+    n_bins: int = 115,
+) -> tuple[bool, float, int, float]:
+    """Constant-delay multipath screen matching T-1435/T-1858 (`adeon_listener.check_multipath_link`)."""
+    dts = []
+    for t in tb:
+        lo = int(np.searchsorted(ta, t - dt_max))
+        hi = int(np.searchsorted(ta, t + dt_max))
+        for p in range(lo, hi):
+            dt = float(t - ta[p])
+            if dt_min <= abs(dt) <= dt_max:
+                dts.append(dt)
+    if len(dts) < 10:
+        return False, 0.0, 0, 0.0
+    arr = np.asarray(dts, dtype=np.float64)
+    hist, edges = np.histogram(arr, bins=np.linspace(-dt_max, dt_max, n_bins + 1))
+    k = int(np.argmax(hist))
+    enrich = float(hist[k]) / (float(np.median(hist)) + 0.5)
+    w_lo, w_hi = float(edges[max(0, k - 1)]), float(edges[min(len(edges) - 1, k + 2)])
+    in_w = int(np.sum((arr >= w_lo) & (arr <= w_hi)))
+    peak_dt = 0.5 * (float(edges[k]) + float(edges[k + 1]))
+    return bool(in_w >= 10 and enrich >= 5.0), enrich, in_w, peak_dt
+
+
+def find_multipath_pairs_by_date(
+    records: dict[str, dict],
+    dt_min: float = 0.025,
+    dt_max: float = 1.15,
+    n_bins: int = 115,
+) -> tuple[dict[str, set[tuple[int, int]]], list[dict], int]:
+    mp_by_date: dict[str, set[tuple[int, int]]] = {}
+    flagged_list: list[dict] = []
+    total_track_pairs = 0
+    for dt, rec in sorted(records.items()):
+        by_w: dict[int, list[float]] = defaultdict(list)
+        for cl in rec["sw_clicks"]:
+            by_w[cl["whale"]].append(cl["t"])
+        wids = sorted(by_w.keys())
+        mp_set: set[tuple[int, int]] = set()
+        for ia in range(len(wids)):
+            for ib in range(ia + 1, len(wids)):
+                wa, wb = wids[ia], wids[ib]
+                ta = np.sort(np.asarray(by_w[wa], dtype=np.float64))
+                tb = np.sort(np.asarray(by_w[wb], dtype=np.float64))
+                total_track_pairs += 1
+                f_ab, e_ab, n_ab, d_ab = check_multipath_link_ts(ta, tb, dt_min, dt_max, n_bins)
+                f_ba, e_ba, n_ba, d_ba = check_multipath_link_ts(tb, ta, dt_min, dt_max, n_bins)
+                if f_ab or f_ba:
+                    mp_set.add((wa, wb))
+                    mp_set.add((wb, wa))
+                    flagged_list.append(
+                        dict(
+                            date=dt,
+                            whale_a=wa,
+                            whale_b=wb,
+                            flagged_ab=f_ab,
+                            flagged_ba=f_ba,
+                            max_enrich=round(max(e_ab, e_ba), 3),
+                            max_in_window=max(n_ab, n_ba),
+                            peak_dt_s=round(d_ab if f_ab else -d_ba, 4),
+                        )
+                    )
+        mp_by_date[dt] = mp_set
+    return mp_by_date, flagged_list, total_track_pairs
+
+
+def load_records_from_rows_indep(rows_dir: pathlib.Path) -> tuple[int, dict[str, dict]]:
+    """Load committed decisive click/track/buoy tables and run independent QR/matching/3D solvers."""
+    meta_all = json.loads((rows_dir / "dates_meta.json").read_text())
+    if "2023-12-15" in meta_all:
+        raise RuntimeError("Development date 2023-12-15 found in dates_meta.json")
+    sp16_cols = [f"sp16_{k}" for k in range(10)]
+    spwb_cols = [f"spwb_{k}" for k in range(16)]
+
+    def unpack_indep(row: dict[str, str]) -> dict:
+        sp16 = np.array([float(row[k]) for k in sp16_cols], dtype=np.float64)
+        spwb = np.array([float(row[k]) for k in spwb_cols], dtype=np.float64)
+        sp_smooth = Q_ABS @ (Q_ABS.T @ spwb)
+        return dict(
+            pk16=float(row["pk16"]),
+            rms16=float(row["rms16"]),
+            sp16=sp16,
+            cent16=float(row["cent16"]),
+            spwb=spwb,
+            centwb=float(row["centwb"]),
+            sp_smooth=sp_smooth,
+            sp_resid=spwb - sp_smooth,
+            hf_tilt=float(row["hf_tilt"]),
+            sw_lf_hf=float(row["sw_lf_hf"]),
+            ipi_2_9=round(float(row["ipi_2_9"]) * 100) / FS * 1000.0,
+            ipi_bull=round(float(row["ipi_bull"]) * 100) / FS * 1000.0,
+        )
+
+    sw_by_date: dict[str, list[dict]] = {dt: [] for dt in meta_all}
+    for p_sw in sorted(rows_dir.glob("sw_clicks_*.csv.gz")):
+        with gzip.open(p_sw, "rt", newline="") as fh:
+            for row in csv.DictReader(fh):
+                cl = unpack_indep(row)
+                cl["whale"] = int(row["whale"])
+                cl["c"] = int(row["c"])
+                cl["t"] = cl["c"] / FS
+                cl["tau"] = np.array([float(row["tau_1"]), float(row["tau_2"]), float(row["tau_3"])], dtype=np.float64)
+                sw_by_date[row["date"]].append(cl)
+
+    pf_map: dict[tuple[str, str, int], dict] = {}
+    for p_pf in sorted(rows_dir.glob("partner_features_*.csv.gz")):
+        with gzip.open(p_pf, "rt", newline="") as fh:
+            for row in csv.DictReader(fh):
+                key = (row["date"], row["buoy"], int(row["c"]))
+                cl = unpack_indep(row)
+                cl["c"] = key[2]
+                cl["t"] = key[2] / FS
+                pf_map[key] = cl
+
+    other_by_date: dict[str, dict[str, list[dict]]] = {
+        dt: {ob: [] for ob in m["other_buoys"]} for dt, m in meta_all.items()
+    }
+    with gzip.open(rows_dir / "partner_timestamps.csv.gz", "rt", newline="") as fh:
+        for row in csv.DictReader(fh):
+            dt, ob, c_val = row["date"], row["buoy"], int(row["c"])
+            cl = pf_map.get((dt, ob, c_val))
+            if cl is None:
+                cl = dict(c=c_val, t=c_val / FS)
+            other_by_date[dt][ob].append(cl)
+
+    bt_raw: dict[str, dict[str, list[tuple[int, float, float, float]]]] = defaultdict(lambda: defaultdict(list))
+    with gzip.open(rows_dir / "buoy_tracks.csv.gz", "rt", newline="") as fh:
+        for row in csv.DictReader(fh):
+            bt_raw[row["date"]][row["buoy"]].append(
+                (int(row["sec"]), float(row["x"]), float(row["y"]), float(row["z"]))
+            )
+    bt_map: dict[str, dict[str, dict[str, np.ndarray]]] = {}
+    for dt, bmap in bt_raw.items():
+        bt_map[dt] = {}
+        for b_name, pts in bmap.items():
+            pts.sort(key=lambda z: z[0])
+            bt_map[dt][b_name] = dict(
+                x=np.array([p[1] for p in pts], dtype=np.float64),
+                y=np.array([p[2] for p in pts], dtype=np.float64),
+                z=np.array([p[3] for p in pts], dtype=np.float64),
+            )
+
+    records: dict[str, dict] = {}
+    for dt in sorted(meta_all.keys()):
+        m = meta_all[dt]
+        ref_b = m["ref_buoy"]
+        others = m["other_buoys"]
+        sw_clicks = sorted(sw_by_date[dt], key=lambda z: z["t"])
+        by_w: dict[int, list[dict]] = defaultdict(list)
+        for cl in sw_clicks:
+            by_w[cl["whale"]].append(cl)
+        spans: dict[int, tuple[float, float]] = {}
+        track_meta: dict[int, dict] = {}
+        for wid in sorted(by_w.keys()):
+            cw = by_w[wid]
+            tw = np.array([c["t"] for c in cw], dtype=np.float64)
+            spans[wid] = (float(tw[0]), float(tw[-1]))
+            track_meta[wid] = dict(
+                n_clicks=len(cw),
+                med_hf_tilt=float(np.median([c["hf_tilt"] for c in cw])),
+                med_pk16=float(np.median([c["pk16"] for c in cw])),
+                t_mid=float(np.median(tw)),
+            )
+
+        btracks = bt_map.get(dt, {})
+
+        def bpos(b: str, t_s: float, _bt=btracks) -> np.ndarray | None:
+            if b not in _bt:
+                return None
+            ax = _bt[b]["x"]
+            ix = int(np.clip(round(t_s), 0, len(ax) - 1))
+            p = np.array([ax[ix], _bt[b]["y"][ix], _bt[b]["z"][ix]], dtype=np.float64)
+            return p if np.isfinite(p).all() else None
+
+        other_clicks = other_by_date[dt]
+        partner_matches, track_range, z_bound_hits, conflict_stats = match_partners_and_3d(
+            sw_clicks, track_meta, ref_b, others, other_clicks, bpos, shift_s=0.0
+        )
+        strict_matches, strict_range, strict_z_hits, _ = match_partners_and_3d(
+            sw_clicks, track_meta, ref_b, others, other_clicks, bpos,
+            shift_s=0.0, use_mode_strict=True, unique_partner_clicks=True
+        )
+        _, decoy_range, _, _ = match_partners_and_3d(
+            sw_clicks, track_meta, ref_b, others, other_clicks, bpos, shift_s=5.0
+        )
+        baselines_m: dict[str, float] = {}
+        if ref_b in btracks:
+            p0 = np.array([float(np.nanmedian(btracks[ref_b][ax])) for ax in ("x", "y", "z")])
+            for ob in others:
+                if ob in btracks:
+                    po = np.array([float(np.nanmedian(btracks[ob][ax])) for ax in ("x", "y", "z")])
+                    if np.isfinite(p0).all() and np.isfinite(po).all():
+                        baselines_m[ob] = float(np.linalg.norm(po - p0))
+        records[dt] = dict(
+            date=dt,
+            ref_buoy=ref_b,
+            other_buoys=others,
+            buoys=m["buoys"],
+            n_coh=m["n_coh"],
+            n_sw_tracks=len(spans),
+            n_sw_clicks=len(sw_clicks),
+            sw_clicks=sw_clicks,
+            spans=spans,
+            track_meta=track_meta,
+            track_range_m=track_range,
+            z_bound_hits=z_bound_hits,
+            conflict_stats=conflict_stats,
+            strict_matches=strict_matches,
+            strict_range_m=strict_range,
+            strict_z_hits=strict_z_hits,
+            decoy_range_m=decoy_range,
+            partner_matches=partner_matches,
+            baselines_m=baselines_m,
+        )
+    return len(records), records
+
+
 def build_regime_indep(
     records: dict[str, dict],
     dmin: float,
@@ -644,6 +867,7 @@ def build_regime_indep(
     match_dt: bool = True,
     strict_both_endpoints: bool = False,
     per_date_seed: bool = False,
+    mp_by_date: dict[str, set[tuple[int, int]]] | None = None,
 ) -> dict[str, dict]:
     shared_rng = np.random.default_rng(SEED)
     dd = {}
@@ -655,6 +879,7 @@ def build_regime_indep(
         )
         cs = rec["sw_clicks"]
         spans = rec["spans"]
+        mp_pairs = mp_by_date.get(dt, set()) if mp_by_date is not None else set()
         if rec["n_sw_tracks"] < 2 or len(cs) < 30:
             continue
         n = len(cs)
@@ -666,7 +891,7 @@ def build_regime_indep(
             lo = int(np.searchsorted(ts, ts[i] - 10.0, "left"))
             hi = int(np.searchsorted(ts, ts[i] + 10.0, "right"))
             for j in range(lo, hi):
-                if ws[j] != ws[i] and float(np.linalg.norm(taus[i] - taus[j])) >= 0.080:
+                if ws[j] != ws[i] and (int(ws[i]), int(ws[j])) not in mp_pairs and float(np.linalg.norm(taus[i] - taus[j])) >= 0.080:
                     ov[i] = True
                     break
         # Precompute per-whale sorted click timestamps for strict_both_endpoints check
@@ -689,7 +914,7 @@ def build_regime_indep(
                     continue
                 if ws[j] == ws[i]:
                     pi.append((i, j))
-                elif float(np.linalg.norm(taus[i] - taus[j])) >= 0.080:
+                elif (int(ws[i]), int(ws[j])) not in mp_pairs and float(np.linalg.norm(taus[i] - taus[j])) >= 0.080:
                     sa, sb = spans[int(ws[i])], spans[int(ws[j])]
                     if min(sa[1], sb[1]) >= max(sa[0], sb[0]):
                         if strict_both_endpoints:
@@ -763,7 +988,7 @@ def run_selftest() -> None:
     a = auc_rankdata(y, pred_newton(X, mod))
     if a < 0.85:
         raise RuntimeError(f"Newton-IRLS AUC unexpectedly low: {a}")
-    print(f"  [PASS 1/5] Damped Newton-IRLS converged cleanly (AUC={a:.4f})")
+    print(f"  [PASS 1/6] Damped Newton-IRLS converged cleanly (AUC={a:.4f})")
 
     # 2) Meet-in-the-middle exact sign-flip vs brute-force itertools.product
     v10 = [0.14, 0.21, -0.03, 0.09, 0.18, 0.05, 0.11, -0.02, 0.16, 0.08]
@@ -772,7 +997,7 @@ def run_selftest() -> None:
     p_brute = sum(1 for sg in itertools.product((-1.0, 1.0), repeat=10) if abs(sum(a * b for a, b in zip(sg, v10))) >= obs - 1e-11) / 1024.0
     if abs(p_mitm - p_brute) > 1e-12 or m_mitm != "exact_2^10":
         raise RuntimeError(f"MITM mismatch: {p_mitm} vs {p_brute}")
-    print(f"  [PASS 2/5] Meet-in-the-middle exact sign-flip matches brute force ({p_mitm:.6f})")
+    print(f"  [PASS 2/6] Meet-in-the-middle exact sign-flip matches brute force ({p_mitm:.6f})")
 
     # 3) QR absorption projection annihilates quadratic absorption exactly
     quad = 1.5 - 0.35 * FC_KHZ - 0.012 * (FC_KHZ ** 2)
@@ -780,7 +1005,7 @@ def run_selftest() -> None:
     resid = quad - Q_ABS @ (Q_ABS.T @ quad)
     if float(np.linalg.norm(resid)) > 1e-12:
         raise RuntimeError(f"QR failed to annihilate quadratic absorption: {np.linalg.norm(resid)}")
-    print("  [PASS 3/5] QR orthogonal [1, f, f^2] projection verified")
+    print("  [PASS 3/6] QR orthogonal [1, f, f^2] projection verified")
 
     # 4) Analytic-gradient 3D hyperbolic solver recovers exact synthetic source
     p_ref = np.array([0.0, 0.0, -19.0])
@@ -792,7 +1017,7 @@ def run_selftest() -> None:
     err_m = float(np.linalg.norm(sol_x - true_x))
     if err_m > 1e-2 or rms_ms > 1e-3:
         raise RuntimeError(f"3D hyperbolic solver error too large: {err_m} m, rms={rms_ms} ms")
-    print(f"  [PASS 4/5] Analytic-gradient 3D hyperbolic solver exact (err={err_m:.2e} m, rms={rms_ms:.2e} ms)")
+    print(f"  [PASS 4/6] Analytic-gradient 3D hyperbolic solver exact (err={err_m:.2e} m, rms={rms_ms:.2e} ms)")
 
     # 5) Negative mutation tests against strict recursive full-field parity validator (11 mutations)
     import copy
@@ -834,8 +1059,18 @@ def run_selftest() -> None:
         em, _ = validate_primary_json(mut, base_indep)
         if not em:
             raise RuntimeError(f"Negative mutation test failed to catch {mname}")
-    print("  [PASS 5/5] Strict full-field recursive parity validator caught 11/11 negative mutations")
-    print("ALL 5 VERIFIER SELFTESTS PASSED.")
+    print("  [PASS 5/6] Strict full-field recursive parity validator caught 11/11 negative mutations")
+
+    # 6) Multipath screen catches constant-delay reflection and passes independent trains
+    ta_syn = np.cumsum(rng.uniform(0.55, 0.85, 60))
+    tb_echo = ta_syn + 0.16 + rng.normal(0.0, 0.002, len(ta_syn))
+    tb_indep = np.cumsum(rng.uniform(0.45, 0.95, 60)) + 0.37
+    f_echo, e_echo, n_echo, _ = check_multipath_link_ts(ta_syn, tb_echo)
+    f_ind, _, _, _ = check_multipath_link_ts(ta_syn, tb_indep)
+    if not f_echo or f_ind:
+        raise RuntimeError(f"Multipath selftest failed: echo={f_echo} (enrich={e_echo}, n={n_echo}), indep={f_ind}")
+    print(f"  [PASS 6/6] Constant-delay multipath screen caught synthetic reflection (enrich={e_echo:.1f}, n={n_echo}) and passed independent trains")
+    print("ALL 6 VERIFIER SELFTESTS PASSED.")
 
 
 def validate_primary_json(primary: dict, indep: dict) -> tuple[list[str], dict]:
@@ -1156,6 +1391,7 @@ def main() -> None:
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--s09-dir", type=pathlib.Path)
     ap.add_argument("--sha256", type=pathlib.Path)
+    ap.add_argument("--from-rows", type=pathlib.Path)
     ap.add_argument("--primary-json", type=pathlib.Path)
     ap.add_argument("--out-json", type=pathlib.Path)
     args = ap.parse_args()
@@ -1163,41 +1399,59 @@ def main() -> None:
     if args.selftest:
         run_selftest()
         return
-    if not (args.s09_dir and args.sha256 and args.primary_json and args.out_json):
-        raise SystemExit("Provide --s09-dir, --sha256, --primary-json, --out-json (or --selftest).")
+    if args.from_rows:
+        if not (args.primary_json and args.out_json):
+            raise SystemExit("Provide --from-rows, --primary-json, --out-json (or --selftest).")
+    elif not (args.s09_dir and args.sha256 and args.primary_json and args.out_json):
+        raise SystemExit("Provide (--s09-dir and --sha256) or --from-rows, plus --primary-json and --out-json (or --selftest).")
 
     t0 = time.time()
-    n_pinned, pinned_dates = verify_manifest(args.s09_dir, args.sha256)
     primary = json.loads(args.primary_json.read_text())
-
-    sos_det = iirfilter(4, [2000.0 / (0.5 * FS), 20000.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
-    sos_16 = iirfilter(4, [2000.0 / (0.5 * FS), 7500.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
-    sos_wb = iirfilter(4, [2000.0 / (0.5 * FS), 45000.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
-
-    # Strict manifest-date pinning and dev-date exclusion
-    date_dirs = [args.s09_dir / dt for dt in pinned_dates if dt != "2023-12-15"]
     records = {}
     date_summary_indep = {}
-    for d_dir in date_dirs:
-        if not (d_dir / "meta.json").exists():
-            raise FileNotFoundError(f"Missing meta.json for pinned date: {d_dir}")
-        rec = process_date_indep(d_dir, sos_det, sos_16, sos_wb)
-        dt = rec["date"]
-        if dt == "2023-12-15":
-            raise RuntimeError(f"Development date 2023-12-15 found in {d_dir}/meta.json")
-        if dt != d_dir.name or dt in records:
-            raise RuntimeError(f"Invalid or duplicate date {dt!r} in {d_dir.name!r}")
-        records[dt] = rec
-        date_summary_indep[dt] = dict(
-            ref_buoy=rec["ref_buoy"],
-            other_buoys=rec["other_buoys"],
-            ref_depth_m=rec["buoys"][rec["ref_buoy"]]["array_depth_m"],
-            other_depths_m={b: rec["buoys"][b]["array_depth_m"] for b in rec["other_buoys"]},
-            n_coh=rec["n_coh"],
-            n_sw_tracks=rec["n_sw_tracks"],
-            n_sw_clicks=rec["n_sw_clicks"],
-            n_4buoy_localized_tracks=len(rec["track_range_m"]),
-        )
+    if args.from_rows:
+        input_mode = "committed_decisive_rows"
+        n_pinned, records = load_records_from_rows_indep(args.from_rows)
+        for dt, rec in sorted(records.items()):
+            date_summary_indep[dt] = dict(
+                ref_buoy=rec["ref_buoy"],
+                other_buoys=rec["other_buoys"],
+                ref_depth_m=rec["buoys"][rec["ref_buoy"]]["array_depth_m"],
+                other_depths_m={b: rec["buoys"][b]["array_depth_m"] for b in rec["other_buoys"]},
+                n_coh=rec["n_coh"],
+                n_sw_tracks=rec["n_sw_tracks"],
+                n_sw_clicks=rec["n_sw_clicks"],
+                n_4buoy_localized_tracks=len(rec["track_range_m"]),
+            )
+    else:
+        input_mode = "raw_100khz_slices"
+        n_pinned, pinned_dates = verify_manifest(args.s09_dir, args.sha256)
+        sos_det = iirfilter(4, [2000.0 / (0.5 * FS), 20000.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
+        sos_16 = iirfilter(4, [2000.0 / (0.5 * FS), 7500.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
+        sos_wb = iirfilter(4, [2000.0 / (0.5 * FS), 45000.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
+
+        # Strict manifest-date pinning and dev-date exclusion
+        date_dirs = [args.s09_dir / dt for dt in pinned_dates if dt != "2023-12-15"]
+        for d_dir in date_dirs:
+            if not (d_dir / "meta.json").exists():
+                raise FileNotFoundError(f"Missing meta.json for pinned date: {d_dir}")
+            rec = process_date_indep(d_dir, sos_det, sos_16, sos_wb)
+            dt = rec["date"]
+            if dt == "2023-12-15":
+                raise RuntimeError(f"Development date 2023-12-15 found in {d_dir}/meta.json")
+            if dt != d_dir.name or dt in records:
+                raise RuntimeError(f"Invalid or duplicate date {dt!r} in {d_dir.name!r}")
+            records[dt] = rec
+            date_summary_indep[dt] = dict(
+                ref_buoy=rec["ref_buoy"],
+                other_buoys=rec["other_buoys"],
+                ref_depth_m=rec["buoys"][rec["ref_buoy"]]["array_depth_m"],
+                other_depths_m={b: rec["buoys"][b]["array_depth_m"] for b in rec["other_buoys"]},
+                n_coh=rec["n_coh"],
+                n_sw_tracks=rec["n_sw_tracks"],
+                n_sw_clicks=rec["n_sw_clicks"],
+                n_4buoy_localized_tracks=len(rec["track_range_m"]),
+            )
 
     dd_s = build_regime_indep(records, 0.05, 2.50, 0.25)
     dd_m = build_regime_indep(records, 5.0, 20.0, 2.0)
@@ -1496,6 +1750,24 @@ def main() -> None:
         },
     )
 
+    # S10: Post-review labelled constant-delay multipath screen (`check_multipath_link`, T-1435/T-1858 parity)
+    mp_adeon, fl_adeon, n_tot_pairs = find_multipath_pairs_by_date(records, dt_min=0.025, dt_max=1.15, n_bins=115)
+    mp_ext, fl_ext, _ = find_multipath_pairs_by_date(records, dt_min=0.015, dt_max=1.50, n_bins=150)
+    mp_union = {dt: (mp_adeon.get(dt, set()) | mp_ext.get(dt, set())) for dt in records}
+    s10_multipath = dict(total_track_pairs_screened=n_tot_pairs)
+    for mp_label, mp_map, fl_list in (
+        ("adeon_exact_0p025_1p15s", mp_adeon, fl_adeon),
+        ("s09_extended_0p015_1p50s", mp_ext, fl_ext),
+        ("union_screen", mp_union, None),
+    ):
+        dd_s_mp = build_regime_indep(records, 0.05, 2.50, 0.25, mp_by_date=mp_map)
+        dd_l_mp = build_regime_indep(records, 20.0, 60.0, 2.0, mp_by_date=mp_map)
+        entry = summarize_sensitivity_lodo(dd_s_mp, dd_l_mp)
+        entry["n_flagged_track_pairs"] = sum(len(v) // 2 for v in mp_map.values())
+        if fl_list is not None:
+            entry["flagged_pairs"] = fl_list
+        s10_multipath[mp_label] = entry
+
     # Post-hoc diagnostics (explicitly labeled post-hoc; zero effect on frozen primary verdicts)
     # P1: Univariate -L2(2-42 kHz) and LODO weights on 2023-12-03
     p1_univar_wb_l2_long = {dt: auc_rankdata(dd_l[dt]["y"], -dd_l[dt]["X"][:, COLS["M_SPEC_WB"][0]]) for dt in lg_dates}
@@ -1673,6 +1945,7 @@ def main() -> None:
         post_hoc_status = "FAIL"
 
     out = dict(
+        input_mode=input_mode,
         pinned_slices_verified=n_pinned,
         parity_tol=PARITY_TOL,
         strict_1e4_parity_status=strict_status,
@@ -1691,6 +1964,7 @@ def main() -> None:
             S7_partner_buoy_single_channel=s7_summary,
             S8_shifted_buoy_5s_decoy=s8_decoy,
             S9_strict_mode_1to1_matching=s9_strict_mode,
+            S10_multipath_screen=s10_multipath,
         ),
         post_hoc_diagnostics=dict(
             P1_univar_wb_l2=dict(

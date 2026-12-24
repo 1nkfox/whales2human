@@ -11,12 +11,18 @@ Usage:
   python3 -I experiments/s09_wideband_hear.py \
     --s09-dir "$S09_DIR" --sha256 experiments/s09-wideband-slices.sha256 \
     --out-json experiments/s09-wideband-hear.json
+  python3 -I experiments/s09_wideband_hear.py \
+    --from-rows experiments/s09-wideband-rows \
+    --out-json /tmp/s09-wideband-hear.json
 """
 from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+import csv
+import gzip
 import hashlib
+import io
 import json
 import math
 import pathlib
@@ -377,26 +383,59 @@ def process_date(d_dir: pathlib.Path, sos_det, sos_16, sos_wb) -> dict:
 
     # Partner buoy detection, cross-buoy click matching, and 4-buoy 3D range multilateration
     trk_npz = np.load(d_dir / "tracks.npz")
-
-    def bpos(b: str, t_s: float) -> np.ndarray | None:
-        if f"Rec-{b}_x" not in trk_npz:
-            return None
-        arr_x = trk_npz[f"Rec-{b}_x"]
-        idx = int(np.clip(round(t_s), 0, len(arr_x) - 1))
-        p = np.array([arr_x[idx], trk_npz[f"Rec-{b}_y"][idx], trk_npz[f"Rec-{b}_z"][idx]], dtype=np.float64)
-        return p if np.isfinite(p).all() else None
+    buoy_tracks: dict[str, dict[str, np.ndarray]] = {}
+    for b_name in [ref_b] + list(others):
+        if f"Rec-{b_name}_x" in trk_npz:
+            buoy_tracks[b_name] = {
+                ax: np.array(trk_npz[f"Rec-{b_name}_{ax}"], dtype=np.float64)
+                for ax in ("x", "y", "z")
+            }
 
     other_clicks: dict[str, list[dict]] = {}
-    other_ts: dict[str, np.ndarray] = {}
     for ob in others:
         xo = np.load(d_dir / f"Rec-{ob}_top.npy", mmap_mode="r")
-        co = detect_single_channel_clicks(np.array(xo, dtype=np.float32), sos_det, sos_16, sos_wb)
-        other_clicks[ob] = co
-        other_ts[ob] = np.array([x["t"] for x in co], dtype=np.float64)
+        other_clicks[ob] = detect_single_channel_clicks(np.array(xo, dtype=np.float32), sos_det, sos_16, sos_wb)
+
+    return finalize_date_record(
+        dt=dt,
+        ref_b=ref_b,
+        others=others,
+        buoys=meta["buoys"],
+        n_coh=len(coh_clicks),
+        sw_clicks=sw_clicks,
+        spans=spans,
+        track_meta=track_meta,
+        buoy_tracks=buoy_tracks,
+        other_clicks=other_clicks,
+    )
+
+
+def finalize_date_record(
+    dt: str,
+    ref_b: str,
+    others: list[str],
+    buoys: dict,
+    n_coh: int,
+    sw_clicks: list[dict],
+    spans: dict[int, tuple[float, float]],
+    track_meta: dict[int, dict],
+    buoy_tracks: dict[str, dict[str, np.ndarray]],
+    other_clicks: dict[str, list[dict]],
+) -> dict:
+    def bpos(b: str, t_s: float) -> np.ndarray | None:
+        if b not in buoy_tracks:
+            return None
+        arr_x = buoy_tracks[b]["x"]
+        idx = int(np.clip(round(t_s), 0, len(arr_x) - 1))
+        p = np.array([arr_x[idx], buoy_tracks[b]["y"][idx], buoy_tracks[b]["z"][idx]], dtype=np.float64)
+        return p if np.isfinite(p).all() else None
+
+    other_ts = {ob: np.array([x["t"] for x in other_clicks[ob]], dtype=np.float64) for ob in others}
 
     # Match each SW track to each other buoy
     # partner_matches[ob]: list of (sw_click_idx_in_sw_clicks, partner_click_dict)
     partner_matches: dict[str, list[tuple[int, dict]]] = {ob: [] for ob in others}
+    matched_partner_cs: dict[str, set[int]] = {ob: set() for ob in others}
     track_tdoas: dict[int, dict[str, float]] = defaultdict(dict)
     sw_by_w: dict[int, list[int]] = defaultdict(list)
     for idx_s, cl in enumerate(sw_clicks):
@@ -438,6 +477,12 @@ def process_date(d_dir: pathlib.Path, sos_det, sos_16, sos_wb) -> dict:
                 if hi > lo:
                     best_j = min(range(lo, hi), key=lambda j: abs((float(t_o[j]) - tr) - med_dt))
                     partner_matches[ob].append((idx_s, other_clicks[ob][best_j]))
+                    matched_partner_cs[ob].add(int(other_clicks[ob][best_j]["c"]))
+                # Also record any click inside strict mode +/-8 ms window (for S9 export completeness)
+                lo_m = int(np.searchsorted(t_o, max(tr - max_d, tr + mode_dt - 0.008)))
+                hi_m = int(np.searchsorted(t_o, min(tr + max_d, tr + mode_dt + 0.008)))
+                for j_m in range(lo_m, hi_m):
+                    matched_partner_cs[ob].add(int(other_clicks[ob][j_m]["c"]))
 
     # 4-buoy 3D range multilateration (only when 3 other buoys matched)
     track_range_m: dict[int, float] = {}
@@ -481,16 +526,254 @@ def process_date(d_dir: pathlib.Path, sos_det, sos_16, sos_wb) -> dict:
         date=dt,
         ref_buoy=ref_b,
         other_buoys=others,
-        buoys=meta["buoys"],
-        n_coh=len(coh_clicks),
-        n_sw_tracks=wid,
+        buoys=buoys,
+        n_coh=n_coh,
+        n_sw_tracks=len(spans),
         n_sw_clicks=len(sw_clicks),
         sw_clicks=sw_clicks,
         spans=spans,
         track_meta=track_meta,
         track_range_m=track_range_m,
         partner_matches=partner_matches,
+        other_clicks=other_clicks,
+        matched_partner_cs=matched_partner_cs,
+        buoy_tracks=buoy_tracks,
     )
+
+
+FEAT_SCALARS = ("pk16", "rms16", "cent16", "centwb", "hf_tilt", "sw_lf_hf", "ipi_2_9", "ipi_bull")
+SP16_COLS = [f"sp16_{k}" for k in range(10)]
+SPWB_COLS = [f"spwb_{k}" for k in range(16)]
+
+
+def _fmt_f(v: float, nd: int = 8) -> str:
+    return f"{float(v):.{nd}f}"
+
+
+def _row_shard(dt: str) -> str:
+    if dt <= "2023-12-14":
+        return "2023a"
+    if dt <= "2023-12-19":
+        return "2023b"
+    if dt <= "2023-12-31":
+        return "2023c"
+    return "2024"
+
+
+def _unpack_feat_row(row: dict[str, str]) -> dict:
+    sp16 = np.array([float(row[k]) for k in SP16_COLS], dtype=np.float64)
+    spwb = np.array([float(row[k]) for k in SPWB_COLS], dtype=np.float64)
+    sp_smooth = P_ABS @ spwb
+    return dict(
+        pk16=float(row["pk16"]),
+        rms16=float(row["rms16"]),
+        sp16=sp16,
+        cent16=float(row["cent16"]),
+        spwb=spwb,
+        centwb=float(row["centwb"]),
+        sp_smooth=sp_smooth,
+        sp_resid=spwb - sp_smooth,
+        hf_tilt=float(row["hf_tilt"]),
+        sw_lf_hf=float(row["sw_lf_hf"]),
+        ipi_2_9=round(float(row["ipi_2_9"]) * 100) / FS * 1000.0,
+        ipi_bull=round(float(row["ipi_bull"]) * 100) / FS * 1000.0,
+    )
+
+
+def _open_det_gzip_text(path: pathlib.Path):
+    """Open a deterministic gzip text writer (mtime=0, empty header filename)."""
+    raw = path.open("wb")
+    gz = gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=9, mtime=0)
+
+    class _Ctx:
+        def __enter__(self):
+            self.tw = io.TextIOWrapper(gz, encoding="utf-8", newline="")
+            return self.tw
+
+        def __exit__(self, exc_type, exc, tb):
+            self.tw.close()
+            gz.close()
+            raw.close()
+
+    return _Ctx()
+
+
+def export_decisive_rows(records: dict[str, dict], out_dir: pathlib.Path) -> None:
+    """Export compact, audio-free decisive click/track/buoy tables for offline replay."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    meta_out = {}
+    for dt, rec in sorted(records.items()):
+        meta_out[dt] = dict(
+            date=dt,
+            ref_buoy=rec["ref_buoy"],
+            other_buoys=rec["other_buoys"],
+            buoys={b: dict(array_depth_m=rec["buoys"][b]["array_depth_m"]) for b in rec["buoys"]},
+            n_coh=rec["n_coh"],
+            n_sw_tracks=rec["n_sw_tracks"],
+            n_sw_clicks=rec["n_sw_clicks"],
+        )
+    (out_dir / "dates_meta.json").write_text(json.dumps(meta_out, indent=2) + "\n")
+
+    # Split SW clicks and matched partner features into compact <= 1 MiB shards
+    sw_hdr = ["date", "whale", "c", "t", "tau_1", "tau_2", "tau_3", *FEAT_SCALARS, *SP16_COLS, *SPWB_COLS]
+    pf_hdr = ["date", "buoy", "c", "t", *FEAT_SCALARS, *SP16_COLS, *SPWB_COLS]
+    shards = ("2023a", "2023b", "2023c", "2024")
+    for sh in shards:
+        with _open_det_gzip_text(out_dir / f"sw_clicks_{sh}.csv.gz") as fh:
+            w = csv.writer(fh)
+            w.writerow(sw_hdr)
+            for dt, rec in sorted(records.items()):
+                if _row_shard(dt) != sh:
+                    continue
+                for cl in rec["sw_clicks"]:
+                    w.writerow(
+                        [
+                            dt,
+                            cl["whale"],
+                            cl["c"],
+                            f"{cl['t']:.5f}",
+                            f"{float(cl['tau'][0]):.17g}",
+                            f"{float(cl['tau'][1]):.17g}",
+                            f"{float(cl['tau'][2]):.17g}",
+                            *[_fmt_f(cl[k], 2 if k.startswith("ipi_") else 8) for k in FEAT_SCALARS],
+                            *[_fmt_f(v, 8) for v in cl["sp16"]],
+                            *[_fmt_f(v, 8) for v in cl["spwb"]],
+                        ]
+                    )
+        with _open_det_gzip_text(out_dir / f"partner_features_{sh}.csv.gz") as fh:
+            w = csv.writer(fh)
+            w.writerow(pf_hdr)
+            for dt, rec in sorted(records.items()):
+                if _row_shard(dt) != sh:
+                    continue
+                for ob in rec["other_buoys"]:
+                    keep_cs = rec["matched_partner_cs"][ob]
+                    for cl in rec["other_clicks"][ob]:
+                        if int(cl["c"]) in keep_cs:
+                            w.writerow(
+                                [
+                                    dt,
+                                    ob,
+                                    cl["c"],
+                                    f"{cl['t']:.5f}",
+                                    *[_fmt_f(cl[k], 2 if k.startswith("ipi_") else 8) for k in FEAT_SCALARS],
+                                    *[_fmt_f(v, 8) for v in cl["sp16"]],
+                                    *[_fmt_f(v, 8) for v in cl["spwb"]],
+                                ]
+                            )
+
+    # All partner-buoy single-channel click sample indices (for from-scratch TDOA matching, 3D, S8 decoy, S9)
+    with _open_det_gzip_text(out_dir / "partner_timestamps.csv.gz") as fh:
+        w = csv.writer(fh)
+        w.writerow(["date", "buoy", "c"])
+        for dt, rec in sorted(records.items()):
+            for ob in rec["other_buoys"]:
+                for cl in rec["other_clicks"][ob]:
+                    w.writerow([dt, ob, cl["c"]])
+
+    # 1 Hz buoy Cartesian tracks (x, y, z)
+    with _open_det_gzip_text(out_dir / "buoy_tracks.csv.gz") as fh:
+        w = csv.writer(fh)
+        w.writerow(["date", "buoy", "sec", "x", "y", "z"])
+        for dt, rec in sorted(records.items()):
+            for b_name, trk in sorted(rec["buoy_tracks"].items()):
+                xs, ys, zs = trk["x"], trk["y"], trk["z"]
+                for sec in range(len(xs)):
+                    w.writerow([dt, b_name, sec, _fmt_f(xs[sec], 4), _fmt_f(ys[sec], 4), _fmt_f(zs[sec], 4)])
+
+
+def load_records_from_rows(rows_dir: pathlib.Path) -> dict[str, dict]:
+    """Rebuild all 19 date records from committed decisive rows without raw audio."""
+    meta_all = json.loads((rows_dir / "dates_meta.json").read_text())
+    if "2023-12-15" in meta_all:
+        raise RuntimeError("Development date 2023-12-15 found in dates_meta.json")
+
+    sw_by_date: dict[str, list[dict]] = {dt: [] for dt in meta_all}
+    for p_sw in sorted(rows_dir.glob("sw_clicks_*.csv.gz")):
+        with gzip.open(p_sw, "rt", newline="") as fh:
+            for row in csv.DictReader(fh):
+                dt = row["date"]
+                cl = _unpack_feat_row(row)
+                cl["whale"] = int(row["whale"])
+                cl["c"] = int(row["c"])
+                cl["t"] = cl["c"] / FS
+                cl["tau"] = np.array([float(row["tau_1"]), float(row["tau_2"]), float(row["tau_3"])], dtype=np.float64)
+                sw_by_date[dt].append(cl)
+
+    pf_map: dict[tuple[str, str, int], dict] = {}
+    for p_pf in sorted(rows_dir.glob("partner_features_*.csv.gz")):
+        with gzip.open(p_pf, "rt", newline="") as fh:
+            for row in csv.DictReader(fh):
+                key = (row["date"], row["buoy"], int(row["c"]))
+                cl = _unpack_feat_row(row)
+                cl["c"] = key[2]
+                cl["t"] = key[2] / FS
+                pf_map[key] = cl
+
+    other_by_date: dict[str, dict[str, list[dict]]] = {
+        dt: {ob: [] for ob in m["other_buoys"]} for dt, m in meta_all.items()
+    }
+    with gzip.open(rows_dir / "partner_timestamps.csv.gz", "rt", newline="") as fh:
+        for row in csv.DictReader(fh):
+            dt, ob, c_val = row["date"], row["buoy"], int(row["c"])
+            cl = pf_map.get((dt, ob, c_val))
+            if cl is None:
+                cl = dict(c=c_val, t=c_val / FS)
+            other_by_date[dt][ob].append(cl)
+
+    bt_raw: dict[str, dict[str, list[tuple[int, float, float, float]]]] = defaultdict(lambda: defaultdict(list))
+    with gzip.open(rows_dir / "buoy_tracks.csv.gz", "rt", newline="") as fh:
+        for row in csv.DictReader(fh):
+            bt_raw[row["date"]][row["buoy"]].append(
+                (int(row["sec"]), float(row["x"]), float(row["y"]), float(row["z"]))
+            )
+    buoy_tracks_by_date: dict[str, dict[str, dict[str, np.ndarray]]] = {}
+    for dt, bmap in bt_raw.items():
+        buoy_tracks_by_date[dt] = {}
+        for b_name, pts in bmap.items():
+            pts.sort(key=lambda z: z[0])
+            buoy_tracks_by_date[dt][b_name] = dict(
+                x=np.array([p[1] for p in pts], dtype=np.float64),
+                y=np.array([p[2] for p in pts], dtype=np.float64),
+                z=np.array([p[3] for p in pts], dtype=np.float64),
+            )
+
+    records: dict[str, dict] = {}
+    for dt in sorted(meta_all.keys()):
+        m = meta_all[dt]
+        sw_clicks = sorted(sw_by_date[dt], key=lambda z: z["t"])
+        by_w: dict[int, list[dict]] = defaultdict(list)
+        for cl in sw_clicks:
+            by_w[cl["whale"]].append(cl)
+        spans: dict[int, tuple[float, float]] = {}
+        track_meta: dict[int, dict] = {}
+        for wid in sorted(by_w.keys()):
+            cs_w = by_w[wid]
+            ts_w = np.array([c["t"] for c in cs_w], dtype=np.float64)
+            icis = np.diff(ts_w)
+            spans[wid] = (float(ts_w[0]), float(ts_w[-1]))
+            track_meta[wid] = dict(
+                n_clicks=len(cs_w),
+                med_ici=float(np.median(icis)),
+                reg_frac=float(np.mean((icis >= 0.20) & (icis <= 2.50))),
+                med_lf_hf=float(np.median([c["sw_lf_hf"] for c in cs_w])),
+                med_hf_tilt=float(np.median([c["hf_tilt"] for c in cs_w])),
+                med_pk16=float(np.median([c["pk16"] for c in cs_w])),
+                t_mid=float(np.median(ts_w)),
+            )
+        records[dt] = finalize_date_record(
+            dt=dt,
+            ref_b=m["ref_buoy"],
+            others=m["other_buoys"],
+            buoys=m["buoys"],
+            n_coh=m["n_coh"],
+            sw_clicks=sw_clicks,
+            spans=spans,
+            track_meta=track_meta,
+            buoy_tracks=buoy_tracks_by_date.get(dt, {}),
+            other_clicks=other_by_date[dt],
+        )
+    return records
 
 
 def build_regime(records: dict[str, dict], dmin: float, dmax: float, bw: float) -> dict[str, dict]:
@@ -639,6 +922,8 @@ def main() -> None:
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--s09-dir", type=pathlib.Path)
     ap.add_argument("--sha256", type=pathlib.Path)
+    ap.add_argument("--from-rows", type=pathlib.Path)
+    ap.add_argument("--export-rows", type=pathlib.Path)
     ap.add_argument("--out-json", type=pathlib.Path)
     args = ap.parse_args()
 
@@ -646,49 +931,70 @@ def main() -> None:
         run_selftest()
         return
 
-    if not (args.s09_dir and args.sha256 and args.out_json):
-        raise SystemExit("Provide --s09-dir, --sha256, and --out-json (or --selftest).")
+    if args.from_rows:
+        if not args.out_json:
+            raise SystemExit("Provide --from-rows and --out-json (or --selftest).")
+    elif not (args.s09_dir and args.sha256 and args.out_json):
+        raise SystemExit("Provide (--s09-dir and --sha256) or --from-rows, plus --out-json (or --selftest).")
 
     t0 = time.time()
-    expected_hashes = verify_sha256_manifest(args.s09_dir, args.sha256)
-    pinned_dates = sorted({pathlib.Path(rel).parts[0] for rel in expected_hashes})
-    sos_det = butter(4, [2000.0, 20000.0], btype="bandpass", fs=FS, output="sos")
-    sos_16 = butter(4, [2000.0, 7500.0], btype="bandpass", fs=FS, output="sos")
-    sos_wb = butter(4, [2000.0, 45000.0], btype="bandpass", fs=FS, output="sos")
-
-    # Restrict strictly to directories pinned in the verified SHA-256 manifest and exclude 2023-12-15
-    date_dirs = [args.s09_dir / dt for dt in pinned_dates if dt != "2023-12-15"]
-    for d_dir in date_dirs:
-        if not (d_dir / "meta.json").exists():
-            raise FileNotFoundError(f"Missing meta.json for pinned date directory: {d_dir}")
-    print(f"Processing {len(date_dirs)} blind S09 dates (2023-12-15 strictly excluded)...", flush=True)
-
     records: dict[str, dict] = {}
     date_summary = {}
-    for d_dir in date_dirs:
-        rec = process_date(d_dir, sos_det, sos_16, sos_wb)
-        dt = rec["date"]
-        if dt == "2023-12-15":
-            raise RuntimeError(f"Development date 2023-12-15 found inside {d_dir}/meta.json")
-        if dt != d_dir.name or dt in records:
-            raise RuntimeError(f"Invalid or duplicate date {dt!r} in directory {d_dir.name!r}")
-        records[dt] = rec
-        date_summary[dt] = dict(
-            ref_buoy=rec["ref_buoy"],
-            other_buoys=rec["other_buoys"],
-            ref_depth_m=rec["buoys"][rec["ref_buoy"]]["array_depth_m"],
-            other_depths_m={b: rec["buoys"][b]["array_depth_m"] for b in rec["other_buoys"]},
-            n_coh=rec["n_coh"],
-            n_sw_tracks=rec["n_sw_tracks"],
-            n_sw_clicks=rec["n_sw_clicks"],
-            n_4buoy_localized_tracks=len(rec["track_range_m"]),
-        )
-        print(
-            f"  {dt}: ref=Rec-{rec['ref_buoy']} ({date_summary[dt]['ref_depth_m']}m), "
-            f"coh={rec['n_coh']}, SW_tracks={rec['n_sw_tracks']}, SW_clicks={rec['n_sw_clicks']}, "
-            f"4buoy_3D={len(rec['track_range_m'])}",
-            flush=True,
-        )
+    if args.from_rows:
+        print(f"Loading 19 blind S09 dates from committed decisive rows in {args.from_rows}...", flush=True)
+        records = load_records_from_rows(args.from_rows)
+        for dt, rec in sorted(records.items()):
+            date_summary[dt] = dict(
+                ref_buoy=rec["ref_buoy"],
+                other_buoys=rec["other_buoys"],
+                ref_depth_m=rec["buoys"][rec["ref_buoy"]]["array_depth_m"],
+                other_depths_m={b: rec["buoys"][b]["array_depth_m"] for b in rec["other_buoys"]},
+                n_coh=rec["n_coh"],
+                n_sw_tracks=rec["n_sw_tracks"],
+                n_sw_clicks=rec["n_sw_clicks"],
+                n_4buoy_localized_tracks=len(rec["track_range_m"]),
+            )
+    else:
+        expected_hashes = verify_sha256_manifest(args.s09_dir, args.sha256)
+        pinned_dates = sorted({pathlib.Path(rel).parts[0] for rel in expected_hashes})
+        sos_det = butter(4, [2000.0, 20000.0], btype="bandpass", fs=FS, output="sos")
+        sos_16 = butter(4, [2000.0, 7500.0], btype="bandpass", fs=FS, output="sos")
+        sos_wb = butter(4, [2000.0, 45000.0], btype="bandpass", fs=FS, output="sos")
+
+        # Restrict strictly to directories pinned in the verified SHA-256 manifest and exclude 2023-12-15
+        date_dirs = [args.s09_dir / dt for dt in pinned_dates if dt != "2023-12-15"]
+        for d_dir in date_dirs:
+            if not (d_dir / "meta.json").exists():
+                raise FileNotFoundError(f"Missing meta.json for pinned date directory: {d_dir}")
+        print(f"Processing {len(date_dirs)} blind S09 dates (2023-12-15 strictly excluded)...", flush=True)
+
+        for d_dir in date_dirs:
+            rec = process_date(d_dir, sos_det, sos_16, sos_wb)
+            dt = rec["date"]
+            if dt == "2023-12-15":
+                raise RuntimeError(f"Development date 2023-12-15 found inside {d_dir}/meta.json")
+            if dt != d_dir.name or dt in records:
+                raise RuntimeError(f"Invalid or duplicate date {dt!r} in directory {d_dir.name!r}")
+            records[dt] = rec
+            date_summary[dt] = dict(
+                ref_buoy=rec["ref_buoy"],
+                other_buoys=rec["other_buoys"],
+                ref_depth_m=rec["buoys"][rec["ref_buoy"]]["array_depth_m"],
+                other_depths_m={b: rec["buoys"][b]["array_depth_m"] for b in rec["other_buoys"]},
+                n_coh=rec["n_coh"],
+                n_sw_tracks=rec["n_sw_tracks"],
+                n_sw_clicks=rec["n_sw_clicks"],
+                n_4buoy_localized_tracks=len(rec["track_range_m"]),
+            )
+            print(
+                f"  {dt}: ref=Rec-{rec['ref_buoy']} ({date_summary[dt]['ref_depth_m']}m), "
+                f"coh={rec['n_coh']}, SW_tracks={rec['n_sw_tracks']}, SW_clicks={rec['n_sw_clicks']}, "
+                f"4buoy_3D={len(rec['track_range_m'])}",
+                flush=True,
+            )
+        if args.export_rows:
+            export_decisive_rows(records, args.export_rows)
+            print(f"Exported decisive rows to {args.export_rows}", flush=True)
 
     # Build SHORT, MEDIUM, LONG regimes (all 1:1 dt-matched)
     dd_s = build_regime(records, 0.05, 2.50, 0.25)

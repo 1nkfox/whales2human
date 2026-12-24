@@ -1,4 +1,5 @@
 {
+  "input_mode": "raw_100khz_slices",
   "pinned_slices_verified": 90,
   "parity_tol": 0.0001,
   "strict_1e4_parity_status": "FAIL_1_DISCRETE_IPI_TIE",
@@ -1285,6 +1286,296 @@
           "M_IPI_WB": 0.5074702774407701
         }
       }
+    },
+    "S10_multipath_screen": {
+      "total_track_pairs_screened": 587,
+      "adeon_exact_0p025_1p15s": {
+        "n_short": 10,
+        "n_long": 8,
+        "n_both": 8,
+        "dates_both": [
+          "2023-11-30",
+          "2023-12-01",
+          "2023-12-03",
+          "2023-12-18",
+          "2023-12-19",
+          "2023-12-29",
+          "2024-01-01",
+          "2024-01-11"
+        ],
+        "dt_sanity_short": 0.5003536264814744,
+        "dt_sanity_long": 0.49976487628019345,
+        "models": {
+          "M_AMP16": {
+            "auc_short": 0.7116657265338104,
+            "auc_long": 0.5439833056714933,
+            "mean_drop": 0.167682420862317,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_SPEC16": {
+            "auc_short": 0.7375951471462968,
+            "auc_long": 0.5845703248241891,
+            "mean_drop": 0.15302482232210762,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_SPEC_WB": {
+            "auc_short": 0.7668995565890754,
+            "auc_long": 0.5844825747404401,
+            "mean_drop": 0.18241698184863536,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_SLOPE_WB": {
+            "auc_short": 0.739079208752393,
+            "auc_long": 0.6034674950730156,
+            "mean_drop": 0.13561171367937727,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_RESID_WB": {
+            "auc_short": 0.7330940719433776,
+            "auc_long": 0.5617005284127954,
+            "mean_drop": 0.17139354353058217,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_IPI_WB": {
+            "auc_short": 0.6336751285706279,
+            "auc_long": 0.5695062187683597,
+            "mean_drop": 0.06416890980226825,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          }
+        },
+        "wb_minus_spec16_LONG": {
+          "mean": -8.775008374913712e-05,
+          "p_date": 1.0,
+          "p_method": "exact_2^8",
+          "n_pos": 5,
+          "n_dates": 8
+        },
+        "n_flagged_track_pairs": 2,
+        "flagged_pairs": [
+          {
+            "date": "2023-12-01",
+            "whale_a": 5,
+            "whale_b": 9,
+            "flagged_ab": true,
+            "flagged_ba": true,
+            "max_enrich": 38.0,
+            "max_in_window": 20,
+            "peak_dt_s": 0.16
+          },
+          {
+            "date": "2023-12-29",
+            "whale_a": 0,
+            "whale_b": 3,
+            "flagged_ab": true,
+            "flagged_ba": true,
+            "max_enrich": 5.333,
+            "max_in_window": 10,
+            "peak_dt_s": 0.24
+          }
+        ]
+      },
+      "s09_extended_0p015_1p50s": {
+        "n_short": 10,
+        "n_long": 8,
+        "n_both": 8,
+        "dates_both": [
+          "2023-11-30",
+          "2023-12-01",
+          "2023-12-03",
+          "2023-12-18",
+          "2023-12-19",
+          "2023-12-29",
+          "2024-01-01",
+          "2024-01-11"
+        ],
+        "dt_sanity_short": 0.5002803937508821,
+        "dt_sanity_long": 0.4998403879989434,
+        "models": {
+          "M_AMP16": {
+            "auc_short": 0.7112670116059503,
+            "auc_long": 0.5494920208300365,
+            "mean_drop": 0.16177499077591395,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_SPEC16": {
+            "auc_short": 0.7363675196908764,
+            "auc_long": 0.586247263547546,
+            "mean_drop": 0.15012025614333047,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_SPEC_WB": {
+            "auc_short": 0.7670505718406236,
+            "auc_long": 0.5857932973244075,
+            "mean_drop": 0.18125727451621615,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_SLOPE_WB": {
+            "auc_short": 0.7391312182554685,
+            "auc_long": 0.6061234438500982,
+            "mean_drop": 0.13300777440537026,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_RESID_WB": {
+            "auc_short": 0.7326209849276264,
+            "auc_long": 0.5627734503691063,
+            "mean_drop": 0.16984753455851997,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_IPI_WB": {
+            "auc_short": 0.631060970216216,
+            "auc_long": 0.5720421815805068,
+            "mean_drop": 0.05901878863570917,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          }
+        },
+        "wb_minus_spec16_LONG": {
+          "mean": -0.0004539662231384453,
+          "p_date": 0.9921875,
+          "p_method": "exact_2^8",
+          "n_pos": 5,
+          "n_dates": 8
+        },
+        "n_flagged_track_pairs": 2,
+        "flagged_pairs": [
+          {
+            "date": "2023-12-01",
+            "whale_a": 5,
+            "whale_b": 9,
+            "flagged_ab": true,
+            "flagged_ba": true,
+            "max_enrich": 34.0,
+            "max_in_window": 20,
+            "peak_dt_s": 0.17
+          },
+          {
+            "date": "2024-01-11",
+            "whale_a": 13,
+            "whale_b": 14,
+            "flagged_ab": true,
+            "flagged_ba": true,
+            "max_enrich": 24.0,
+            "max_in_window": 13,
+            "peak_dt_s": 0.01
+          }
+        ]
+      },
+      "union_screen": {
+        "n_short": 10,
+        "n_long": 8,
+        "n_both": 8,
+        "dates_both": [
+          "2023-11-30",
+          "2023-12-01",
+          "2023-12-03",
+          "2023-12-18",
+          "2023-12-19",
+          "2023-12-29",
+          "2024-01-01",
+          "2024-01-11"
+        ],
+        "dt_sanity_short": 0.5003823631726686,
+        "dt_sanity_long": 0.4997571926864434,
+        "models": {
+          "M_AMP16": {
+            "auc_short": 0.7114175722733471,
+            "auc_long": 0.5462029669361956,
+            "mean_drop": 0.1652146053371516,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_SPEC16": {
+            "auc_short": 0.738190950246175,
+            "auc_long": 0.5865990830438856,
+            "mean_drop": 0.15159186720228923,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_SPEC_WB": {
+            "auc_short": 0.7675407948791017,
+            "auc_long": 0.5838564556988199,
+            "mean_drop": 0.1836843391802817,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_SLOPE_WB": {
+            "auc_short": 0.7397517597506056,
+            "auc_long": 0.6045014688187713,
+            "mean_drop": 0.13525029093183422,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_RESID_WB": {
+            "auc_short": 0.7333652834815197,
+            "auc_long": 0.5608359790357809,
+            "mean_drop": 0.17252930444573897,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          },
+          "M_IPI_WB": {
+            "auc_short": 0.6338197875395172,
+            "auc_long": 0.5701358154801237,
+            "mean_drop": 0.06368397205939354,
+            "p_drop": 0.0078125,
+            "p_method": "exact_2^8",
+            "n_decayed": 8,
+            "n_dates": 8
+          }
+        },
+        "wb_minus_spec16_LONG": {
+          "mean": -0.0027426273450657096,
+          "p_date": 0.9765625,
+          "p_method": "exact_2^8",
+          "n_pos": 5,
+          "n_dates": 8
+        },
+        "n_flagged_track_pairs": 3
+      }
     }
   },
   "post_hoc_diagnostics": {
@@ -1457,5 +1748,5 @@
       "snapped_0p01ms_abs_diff": 0.0
     }
   },
-  "elapsed_s": 103.1
+  "elapsed_s": 105.8
 }
