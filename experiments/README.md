@@ -516,6 +516,24 @@ See the [joint acceleration replay](../theories/current/conductor.md#coverage-an
 See the [trio order replay](../theories/current/feasible-trio.md#coverage-and-replay) for changes of pace.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+## Photo-ID spacing and later companions
+
+[T-2493 report](../theories/current/photo-schedule.md) · [Plan](photo-schedule/plan.md).
+Download the pinned [S1645B workbook](../SOURCES.md#s1645b-dominica-sighting-records) to an external directory `$D`. The first script requires openpyxl (replayed with 3.1.5); the other two use the standard library.
+
+```sh
+python -I -X utf8 experiments/photo-schedule/run.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+python -I -X utf8 experiments/photo-schedule/check.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+python -I -X utf8 experiments/photo-schedule/review_check.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+```
+
+Expect 202 early windows, 52 with later clock support and five scored windows.
+Of six later companion opportunities, three were covered by neither schedule,
+one by the burst schedule only and two by the spaced schedule only. Equal-date rates
+are 20% and 40%. The review check prints the five early-window summaries and the
+post hoc same-ID timestamp sensitivity. Its category-ordered representative yields
+433 early windows and nine scored dates, with 2/10 spaced versus 1/10 burst.
+
 ## Mid-dive stroke changes
 
 [T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.
@@ -40581,6 +40599,36 @@ with tail 0.1463 (0.1202), verdict inconclusive. A rerun prints the same
 numbers.
 Details list each scored bout with tag, REC, start, label and counts. The
 five sensitivity blocks follow. No manual steps.
+
+## T-2495 Can a coda tell that it was marked with ship noise?
+
+[Result](../theories/current/ship-noise-classifier.md) · [plan](ship-noise-classifier/plan.md) · [program](ship-noise-classifier/noise_codas.py), [counts](ship-noise-classifier/structure.txt), [invented whales](ship-noise-classifier/simulate.txt), [score](ship-noise-classifier/output.txt) · [after the score](ship-noise-classifier/posthoc.py), [output](ship-noise-classifier/posthoc.txt) · [second program](ship-noise-classifier/check.py), [output](ship-noise-classifier/check.txt) · [reviewer's program](ship-noise-classifier/review_check.py), [output](ship-noise-classifier/review_check.txt). Python 3.11 or newer with numpy, scipy, scikit-learn and openpyxl. Inputs: two tables of [S82R](../SOURCES.md#s82r-recording-identifiers) and, for the lines with `S06`, the 21 files of [S06](../SOURCES.md#s06-depth-and-posture) v2 listed in [s06.sha256](ship-noise-classifier/s06.sha256).
+
+```sh
+u=https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82
+mkdir -p "$D/S82R"
+curl -fsSL "$u/Results.xlsx" -o "$D/S82R/Results.xlsx"
+curl -fsSL "$u/codasp_w_urn.csv" -o "$D/S82R/codasp_w_urn.csv"
+(cd "$D/S06" && shasum -a 256 -c -) < experiments/ship-noise-classifier/s06.sha256
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3 -I experiments/ship-noise-classifier/noise_codas.py structure "$D/S82R/Results.xlsx"
+python3 -I experiments/ship-noise-classifier/noise_codas.py simulate "$D/S82R/Results.xlsx" --worlds 400
+python3 -I experiments/ship-noise-classifier/noise_codas.py score "$D/S82R/Results.xlsx" "$D/S82R/codasp_w_urn.csv"
+python3 -I experiments/ship-noise-classifier/check.py "$D/S82R/Results.xlsx" 99
+python3 -I experiments/ship-noise-classifier/posthoc.py depth "$D/S82R/Results.xlsx" "$D/S06" 999
+python3 -I experiments/ship-noise-classifier/posthoc.py robust "$D/S82R/Results.xlsx" 499
+python3 -I experiments/ship-noise-classifier/posthoc.py records "$D/S82R/Results.xlsx"
+python3 -I experiments/ship-noise-classifier/posthoc.py recipes "$D/S82R/Results.xlsx"
+python3 -I experiments/ship-noise-classifier/posthoc.py power "$D/S82R/Results.xlsx" "$D/S06" 100
+python3 -I experiments/ship-noise-classifier/posthoc.py published "$D/S82R/Results.xlsx" 30
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" counts
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" main 999 5
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" dates 999 5
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" depth 999 5 "$D/S06"
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" false 200
+```
+
+`simulate` takes about 15 minutes and `score` about 7, on three cores. The others take from seconds to a few minutes. `noise_codas.py` and `posthoc.py` stop if a table has another checksum. Expect 1,398 codas, 67 runs, `MAIN: sound mark, six features` with 71.5 against 63.0 (p 0.003) and 60.2 against 51.8 (p 0.011), and verdict `YES`. Seeds are fixed. No manual step.
 
 ## Companions and the wearer's descent
 
