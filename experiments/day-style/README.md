@@ -12,7 +12,7 @@ for p in "1 3" "2" "4 5 6" "7" "8"; do python3 -I checks.py $A $p; done    # che
 python3 -I check.py $A 4999 attacks                    # check.txt, the reviewer's own program, about half a minute
 ```
 
-**Not exactly repeatable:** the p-values of the halves test (first half of a day against the second) change from run to run by a few thousandths, for example .1470, .1436 and .1426, because the program orders days by memory address. This touches four lines of `result.txt` and one of `checks.txt`. All links and all other lines come out the same. The program was left as it was scored.
+**Not exactly repeatable:** the p-values of the halves test (first half of a day against the second) change from run to run by a few thousandths, for example .1470, .1436 and .1426, because the program orders days by memory address. This touches four lines of `result.txt`, one of `checks.txt` and the column "halves move together" of `control.txt` (1.7% instead of 1.3% for `nolink`). All links and all other lines of `counts.txt`, `result.txt`, `recount.txt`, `checks.txt` and `check.txt` came out the same. Of the 41 worlds in `control.txt` only `nolink` was run again. The program was left as it was scored.
 
 **Copies:** "within 2 ms" depends on rounding when gaps differ by exactly 2 ms. `check.py` counts all such pairs as copies and keeps 17,717 calls, `day_style.py` keeps 18,045. Days, runs, pairs and the link agree. `day_style.py` also asks that the gaps of a call stand in the first columns.
 
