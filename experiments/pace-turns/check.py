@@ -64,11 +64,12 @@ for i, r in enumerate(csvrows, 2):
         push(key, (r["Unit"], r["REC"]), i, who, r["TsTo"],
              [r["ICI%d" % j] or "0" for j in range(1, n)], r["guy_coda_type"])
 
-manifest = checked(Path("experiments/inputs.sha256"),
-                   "1ecde7c4472add1346e79068863b1a4c961bf191d8286b2cd1065d9872b94404")
-files = {s.split()[1]: s.split()[0] for s in manifest.decode().splitlines()
-         if s.endswith(".xls") and "S04/" in s}
-assert len(files) == 27
+lines = Path("experiments/inputs.sha256").read_text(encoding="utf-8").splitlines()
+rows = [s for s in lines if s.endswith(".xls") and "  S04/" in s]
+files = {s.split()[1]: s.split()[0] for s in rows}
+digest = hashlib.sha256(b"".join((s+"\n").encode() for s in sorted(rows))).hexdigest()
+if len(files) != 27 or digest != "31d2cf60bea1a9126b5db85d24fadb79bc371c70f48be9350a849ca5fc216f8a":
+    raise ValueError("Check the S04 workbook list")
 for path, digest in sorted(files.items()):
     data = checked(root/path, digest)
     rec = Path(path).stem
