@@ -30,6 +30,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 | 7 |5|96.61%|60.21%|46.60%|
 | 18 |1|99.58%|61.11%|46.20%|
 
+[Maximum disjoint sets](id-audiobalance.md) contain 19 triples. After the 2 ms screen all 64 outcome-blind selections favor profile over level by date and name. These selections overlap. Exact bounds on the raw advantage range from −3 to +17 correct decisions, so the direction can reverse.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466

@@ -26,6 +26,6 @@ The extremes deliberately use outcomes and only bound sensitivity. The raw level
 [Solver](id_audiobalance.py) and [certificate and summary check](id_audiobalance_bound.py) use NumPy 2.4.6 and SciPy 1.17.1. Pack lines are CSV file lines including header line 1 in the pinned triples. The second command also works on the committed solver tables alone with the two source CSVs.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiobalance.py ../inputs ../research-id-audioindependence/experiments/id-audioindependence-components.csv ../research-id-audiolink/experiments/id-audiolink-triples.csv
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiobalance_bound.py ../research-id-audioindependence/experiments/id-audioindependence-components.csv ../research-id-audiolink/experiments/id-audiolink-triples.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiobalance.py ../inputs ../inputs/id-audioindependence-components.csv experiments/id-audiolink-triples.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiobalance_bound.py ../inputs/id-audioindependence-components.csv experiments/id-audiolink-triples.csv
 ```
