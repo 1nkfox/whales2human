@@ -6,16 +6,17 @@ import sys
 import numpy as np
 
 with open('cases.csv') as f:
-    cases = {(r['tag'], int(r['run'])): r for r in csv.DictReader(f)}
+    cases = {(r['pair'], r['tag'], int(r['run'])): r for r in csv.DictReader(f)}
 source = {}
+stems = {b'pm13_061', b'sw18_140', b'sw19_241', b'sw03_253', b'sw19_255', b'sw19_259'}
 with open(sys.argv[1], 'rb') as f:
     assert hashlib.file_digest(f, 'sha256').hexdigest() == (
         '266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2')
     f.seek(0)
     for line in f:
-        if any(tag in line for tag in (b'pm13_061', b'sw18_140', b'sw19_241')):
+        if line.split()[2][1:-2] in stems:
             _, s, k, z = line.decode().replace('"', '').split()
-            source.setdefault(k, []).append((round(Decimal(s)*1000000), float(z)))
+            source.setdefault(k, []).append((round(Decimal(s)*1000000), float('nan' if z == 'NA' else z)))
 
 
 def clock(tag, delay):
@@ -52,17 +53,19 @@ def evaluate(a, b, t, earlier):
     return base, speed, base-speed, int(old is not None and p >= old), int(not bf.size)
 
 
-for date, delay in [('pm13_061', 2700000000), ('sw18_140', 2093460000),
-                    ('sw19_241', 4230110000)]:
-    streams = {'a': clock(date+'a', 0), 'b': clock(date+'b', delay)}
+delays = dict(pm13_061={'a': 0, 'b': 2700}, sw18_140={'a': 0, 'b': 2093.46},
+              sw19_241={'a': 0, 'b': 4230.11}, sw03_253={'a': 0, 'b': 582.55, 'c': 2363.91},
+              sw19_255={'b': 0, 'c': 3092}, sw19_259={'a': 0, 'b': 3804})
+for date, delay in delays.items():
+    streams = {k: clock(date+k, round(v*1000000)) for k, v in delay.items()}
     gains = []
-    for c, d in ['ab', 'ba']:
+    for c, d in [(i, j) for i in streams for j in streams if i != j]:
         a, b = streams[c], streams[d]
         intervals = np.diff(a[0])
         cuts = np.r_[0, np.flatnonzero((intervals <= 0) | (intervals >= 50000))+1, len(a[0])]
         next_time = -np.inf
         for seq, t in enumerate(a[0][cuts[:-1][np.diff(cuts) >= 11]], 1):
-            row = cases.pop((date+c, seq))
+            row = cases.pop((''.join(sorted(c+d)), date+c, seq))
             if t < next_time:
                 assert row['real'] == 'thin'
                 continue

@@ -18,13 +18,17 @@ def local(rec, start, end):
 
 
 def pairs(date, off):
-    return {(r['tag'], r['run']): r['gain'] for r in m['trials'](data, date, off)
+    return {(r['pair'], r['tag'], r['run']): r['gain']
+            for pair, base in m['CLOCKS'][date].items()
+            for r in m['trials'](data, date, pair, base+off)
             if r['sham'] == 'ok'}
 
 
-for date, off in m['CLOCKS'].items():
+for date, clocks in m['CLOCKS'].items():
     checked = 0
-    for src, dst, delta in [('a', 'b', -off), ('b', 'a', off)]:
+    directions = [item for (i, j), off in clocks.items()
+                  for item in [(i, j, -off), (j, i, off)]]
+    for src, dst, delta in directions:
         a, b = data[date+src], data[date+dst]
         for x in a.starts:
             u = x+delta
@@ -43,9 +47,9 @@ for date, off in m['CLOCKS'].items():
             assert injected.pace(u) == bb.pace(u)
             checked += 1
     print(date, 'prefixes with B marks or predecessor', checked)
-    ref = pairs(date, off)
+    ref = pairs(date, 0)
     for shift in (-5, -1, 1, 5):
-        alt = pairs(date, off+shift*S)
+        alt = pairs(date, shift*S)
         shared = ref.keys() & alt.keys()
         flipped = sorted(k for k in shared if ref[k]*alt[k] < 0)
         print(shift, 'lost/added/reversed', len(ref)-len(shared), len(alt)-len(shared),

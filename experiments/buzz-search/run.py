@@ -8,7 +8,14 @@ from statistics import median, mean
 import sys
 
 SEC = 1_000_000
-CLOCKS = dict(sw18_140=2093460000, sw19_241=4230110000, pm13_061=2700000000)
+CLOCKS = {
+    'sw18_140': {'ab': 2093460000},
+    'sw19_241': {'ab': 4230110000},
+    'pm13_061': {'ab': 2700000000},
+    'sw03_253': {'ab': 582550000, 'ac': 2363910000, 'bc': 1781360000},
+    'sw19_255': {'bc': 3092000000},
+    'sw19_259': {'ab': 3804000000},
+}
 SHA = "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2"
 
 
@@ -42,17 +49,18 @@ class Stream:
 
 
 def load(path):
-    tags = {k+c: [] for k in CLOCKS for c in 'ab'}
+    tags = {k+c: [] for k in CLOCKS for pair in CLOCKS[k] for c in pair}
     with open(path, 'rb') as f:
         if hashlib.file_digest(f, 'sha256').hexdigest() != SHA:
             raise ValueError('Wrong S429C version')
         f.seek(0)
         for line in f:
-            if b'sw18_140' in line or b'sw19_241' in line or b'pm13_061' in line:
+            if (b'sw18_140' in line or b'sw19_241' in line or b'pm13_061' in line
+                    or b'sw03_253' in line or b'sw19_255' in line or b'sw19_259' in line):
                 _, s, k, z = line.split()
                 tag = k.strip(b'"').decode()
                 if tag in tags:
-                    tags[tag].append((round(float(s)*SEC), float(z)))
+                    tags[tag].append((round(float(s)*SEC), float(z) if z != b'NA' else float('nan')))
     return {k: Stream(v) for k, v in tags.items()}
 
 
@@ -81,12 +89,13 @@ def score(a, b, x, u, sham=False):
     cue = int(abs(100*y - 98*p))
     return 'ok', (base, cue, base-cue)
 
-def trials(data, date, offset):
-    for source, target, delta in [('a', 'b', -offset), ('b', 'a', offset)]:
+def trials(data, date, pair, offset):
+    i, j = pair
+    for source, target, delta in [(i, j, -offset), (j, i, offset)]:
         a, b = data[date+source], data[date+target]
         last = None
         for seq, x in enumerate(a.starts, 1):
-            row = dict(tag=date+source, run=seq, real='thin', sham='')
+            row = dict(pair=pair, tag=date+source, run=seq, real='thin', sham='')
             if last is None or x-last >= 30*SEC:
                 last = x
                 u = x+delta
@@ -126,10 +135,11 @@ def write(name, rows):
 def main(path):
     data = load(path)
     ledger, results = [], []
-    for date, offset in CLOCKS.items():
+    for date, offsets in CLOCKS.items():
         shifts = range(-60, 61) if date.startswith('pm') else [-5, -2, -1, 0, 1, 2, 5]
         for shift in shifts:
-            rows = list(trials(data, date, offset+shift*SEC))
+            rows = [r for pair, offset in offsets.items()
+                    for r in trials(data, date, pair, offset+shift*SEC)]
             matched = [r for r in rows if r['sham'] == 'ok']
             results.append(summary(date, shift, 'paired', matched))
             if shift == 0:
