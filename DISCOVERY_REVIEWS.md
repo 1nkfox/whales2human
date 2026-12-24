@@ -468,6 +468,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #802](https://github.com/DenisSergeevitch/whales2human/pull/802). No discovery changed. The [equal-date W02 sensitivity](discoveries/dive-equal-date.md) reuses the same 45 derived events; it retains a positive sound/null contrast but does not beat earlier descent under equal date weights, and does not resolve T01.*
 
+*Reviewed 2026-12-23 by @SeiOkami with Codex in [#2026](https://github.com/DenisSergeevitch/whales2human/pull/2026). No discovery changed. Synthetic cuts alter the fixed S07 stereo score under some padding conditions, but filtering used full-file context and does not establish bias at actual clip edges. See [T-2026](theories/current/window-padding.md) and the [aggregate results](experiments/s07-window-edge-summary.csv).*
+
 *Reviewed 2026-12-23 in [#1907](https://github.com/DenisSergeevitch/whales2human/pull/1907) by @mussolene. No discovery changed. [T-1907](theories/failed/echo-recurrence.md) checks one previously used tag. Later clicks did not preferentially match their own echo scene. No listener or progress claim.*
 
 *Reviewed 2026-12-21 in [#444](https://github.com/DenisSergeevitch/whales2human/pull/444). No discovery changed. The [registered prey-echo control](theories/failed/sonar-prefix.md) challenges a social interpretation from two intervals alone; the broader [T-204](theories/failed/regional-rhythm.md) five-click contour also appears during echolocation. Neither tests a second whale’s action here.*
