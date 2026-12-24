@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-2665 | [Gap position and delayed following](theories/failed/paired-delay.md) · Retired | Test opposing predictions on independent verified tags. | @loglapa · [#2665](https://github.com/DenisSergeevitch/whales2human/pull/2665) |
 | T-2658 | [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) · Retired | Compare within dive phase on independent verified tags. | @loglapa · [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) |
 | T-2661 | [Rhythm symmetry and earlier depth](theories/failed/paired-anchor.md) · Retired | Compare against trend copying on independent verified tags. | @loglapa · [#2661](https://github.com/DenisSergeevitch/whales2human/pull/2661) |
 | T-2645 | [Gap position and vertical paths](theories/failed/paired-bend.md) · Retired | Compare within dive phase on independent verified tags. | @loglapa · [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) |
@@ -2138,6 +2139,7 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 
 | Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | T-2665 · [Gap position and delayed following](theories/failed/paired-delay.md) | @loglapa with Codex | [#2665](https://github.com/DenisSergeevitch/whales2human/pull/2665) | Does a repeat predict delayed following? | 102 calls, 49 bursts. Error .42925 m versus .42675 always delaying. | Retire. Compare with B alone on verified new dives. | S19A, S06, S2665A |
 | 2026-12-24 | T-2658 · [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) | @loglapa with Codex | [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) | Does stretching the middle predict a brief slowdown? | 102 calls, 49 bursts. Error rose from .10038 to .10988 m/s. | Retire. Compare with B alone on verified new dives. | S19A, S06, S2658A |
 | 2026-12-24 | T-2661 · [Rhythm symmetry and earlier depth](theories/failed/paired-anchor.md) | @loglapa with Codex | [#2661](https://github.com/DenisSergeevitch/whales2human/pull/2661) | Does symmetry predict movement toward an earlier depth? | 102 calls, 49 bursts. Error rose from .43511 to .44103 m. | Retire. Compare with B alone on verified new dives. | S19A, S06, S2661A |
 | 2026-12-24 | T-2645 · [Gap position and vertical paths](theories/failed/paired-bend.md) | @loglapa with Codex | [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) | Does moving the longest gap predict less steady travel? | 102 calls, 49 bursts. Error rose from 38.89 to 40.25 mm. | Retire. Compare with B alone on verified new dives. | S19A, S06, S2645A |

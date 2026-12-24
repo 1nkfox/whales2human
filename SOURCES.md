@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @loglapa · [#2665](https://github.com/DenisSergeevitch/whales2human/pull/2665) | T-2665 · [Gap position and delayed following](theories/failed/paired-delay.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap position and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2665A](#s2665a-japan-release-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) | T-2658 · [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2658A](#s2658a-gulf-deployment-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2661](https://github.com/DenisSergeevitch/whales2human/pull/2661) | T-2661 · [Rhythm symmetry and earlier depth](theories/failed/paired-anchor.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap symmetry and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2661A](#s2661a-norway-release-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) | T-2645 · [Gap position and vertical paths](theories/failed/paired-bend.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap position and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2645A](#s2645a-dataverseno-inventory) checks availability. |
@@ -2597,6 +2598,10 @@ Zenodo public dataset metadata, 23 December 2026. [Researchers, deposit links, q
 ## S2079F Figshare tag inventory
 
 Figshare public dataset metadata, 23 December 2026. [Researchers, deposit links, queries and inventory replay](experiments/paired-smooth-archive.md). Availability only. No recordings copied.
+
+## S2665A Japan release search
+
+DataCite and NOAA NCEI metadata, 24 December 2026. [Credits and replay](experiments/paired-delay-archive.md). Availability only. No recordings copied.
 
 ## S2658A Gulf deployment search
 
