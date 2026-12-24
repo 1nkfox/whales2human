@@ -8,6 +8,8 @@ Within a visit, take two files that share at least two forms of coda. If one fil
 
 A [follow-up in relative gaps](../failed/file-shape-transfer.md) tested whether the change in rhythmic shape transfers across types within the same file pair. Predicting zero shape change gave lower error.
 
+The [within-recording follow-up](../failed/local-file-span.md) compared nearby and crossed catalogue positions at fixed file and form. It found 46.53% date-weighted agreement versus 50%.
+
 ## A comparison within types
 
 Compute span by adding the intervals of each completed coda. Compare the medians in two files for each type, keeping its click count fixed. Matching ranks get one point, opposite ranks zero and either tie half. Independent random directions by type give an expectation of 50%. Average over type pairs per file pair, file pairs per date, then dates equally. No catalogue order or inferred time between files enters.
