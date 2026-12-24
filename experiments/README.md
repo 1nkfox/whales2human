@@ -46571,3 +46571,13 @@ predicts exit. For example, to list all primary misses:
 python3 -I -c 'import json,sys; print(*(k for k,v in json.load(open(sys.argv[1]))["events"].items() if (v[-1][1]>=35)!=v[4]))' "$DATA/forecast.json"
 ```
 
+
+## T-2480 · Turning back toward a coda
+
+@khakhulin · [#2480](https://github.com/DenisSergeevitch/whales2human/pull/2480) · [Report](contact-direction/README.md) · [Direction check](contact-direction/DIRECTION.md) · [Replay, input versions and terms](contact-direction/REPLAY.md)
+
+On eight starts from one date the wearer’s movement history beat a
+correction toward the apparent source. The side screen also passed 9/62
+measurable wearer calls. The [replay](contact-direction/REPLAY.md#run)
+includes 17 fixture tests, two calculations from source and ten expected
+files. The track and bearing controls have no paired social call.

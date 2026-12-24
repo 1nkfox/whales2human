@@ -3420,3 +3420,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 2026-12-23 · [#1983](https://github.com/DenisSergeevitch/whales2human/pull/1983) · No discovery changed. Follow-up to [#1872](https://github.com/DenisSergeevitch/whales2human/pull/1872): repairs the 9 two-cell rows in `theories/failed/README.md` and upgrades `tools/ledger_pilot.py audit --base` to validate every pipe block and data row in any modified index table (catching blank lines inserted above unchanged rows).
 *2026-12-23 · @apodgaiko · [#1995](https://github.com/DenisSergeevitch/whales2human/pull/1995). No discovery changed. [Early buzz dispersion](theories/failed/buzz-depth-band.md) worsened the caller's depth forecast on reused tracks. No Stage 3 check passed or was withdrawn.*
 
+
+2026-12-24 · [#2480](https://github.com/DenisSergeevitch/whales2human/pull/2480) · @khakhulin · No discovery changed. The [T-2480 turn prediction](theories/failed/contact-direction.md) lost to movement history on eight starts from one reused date. [Direction checks](experiments/contact-direction/DIRECTION.md) leave the source uncertain. No paired distance and call test.
