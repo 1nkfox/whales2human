@@ -2163,6 +2163,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2287 · Relative height lost to absolute height at the same peak budget](id-quietbudget.md)
 
+[T-2319 · Alternating peaks depend on the assumed crop boundaries](id-nameclock.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-2312 · Whole-component selection lost balanced support](id-namewindow.md)
