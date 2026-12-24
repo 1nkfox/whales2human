@@ -1977,6 +1977,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1756 · Occasions of calls](topic-words/README.md)
 
+[T-2376 · A coda as a heading bookmark](course-bookmark/README.md)
+
 [T-1767 · A late click before a pause](late-click/README.md)
 
 [T-1829 · The beat of resting whales after they turn head up](heart-turn/README.md)

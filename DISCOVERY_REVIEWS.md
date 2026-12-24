@@ -2939,6 +2939,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1235](https://github.com/DenisSergeevitch/whales2human/pull/1235). No discovery changed. [T-1235](theories/failed/coda-1235.md) The recent-heading and pre-gap forecasts both lost to geometry on two of three dates. Spacing met the count requirements but did not remove the 119 loss.
 
+*Reviewed 2026-12-23 in [#2376](https://github.com/DenisSergeevitch/whales2human/pull/2376). No discovery changed. [A coda as a heading bookmark](theories/failed/course-bookmark.md) uses earlier Dominica dates. There were just two dates and the differences had opposite signs.*
+
 *Reviewed 2026-12-21 in [#981](https://github.com/DenisSergeevitch/whales2human/pull/981). No discovery changed. [Fourth click on May peaks](theories/current/peak-returns.md) tests marked returns after they begin. Only two median crossings and no maximum events among 51 shared answers.*
 *Reviewed 2026-12-21 in [#982](https://github.com/DenisSergeevitch/whales2human/pull/982). No discovery changed. [Peak selection](theories/failed/peak-choice.md) predicts annotation choice among nearby trains on reused recordings. It cannot identify a direct arrival or settle a source.*
 *Reviewed 2026-12-21 in [#983](https://github.com/DenisSergeevitch/whales2human/pull/983). No discovery changed. [Remote endings](theories/current/remote-endings.md) challenges a measurement threshold in #975. Neither annotation source supplies the independent coverage for a listener test.*
