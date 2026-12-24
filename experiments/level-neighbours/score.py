@@ -140,6 +140,21 @@ def score(rows):
     keep = interval[0] > 0 and err[2] < err[0] and min(omitted + checks) > 0 and paired > 0
     print("Keep as exploratory lead" if keep else "Retire this step")
 
+    # Post-score challenges. Keep original predictions and eligibility fixed.
+    for label, use in (("Level", main), ("Moving", moving)):
+        print(f"{label} row weighting {delta[use].mean():+.7f}, improved {(delta[use] > 0).sum()}/{use.sum()}")
+    late = moving & (days != min(control))
+    print(f"Moving without March 17, fixed fits {average(days, delta, late):+.7f}")
+    older = {key(r): full[i, 9] for i, r in enumerate(rows)}
+    lag = np.array([older.get((f, str(int(t)-60), b), np.nan) for f, t, b in map(key, rows)])
+    stale = np.sign(lag - x[:, 3]) * 0.1
+    for label, mask in (("Level", main), ("Moving", moving)):
+        use = mask & np.isfinite(lag)
+        old = gains(y, f1, stale)
+        print(f"{label}, prior minute available {use.sum()} rows, {len(set(days[use]))} dates, "
+              f"step differs {(stale[use] != step[use]).sum()}, "
+              f"current {average(days, delta, use):+.7f}, stale {average(days, old, use):+.7f}")
+
 
 if __name__ == "__main__":
     score(data())
