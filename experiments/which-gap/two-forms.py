@@ -1,5 +1,5 @@
 """After the review by @crimeacs in #2681: the eastern average mixes two forms. No plan, counted after the results.
-Run: python two-forms.py codas.csv   (uses score.py beside it for loading and grouping)"""
+Run: python two-forms.py codas.csv   (uses score.py beside it; score.load compares the SHA-256 and stops at any other file)"""
 import math, os, statistics as st, sys
 from collections import Counter, defaultdict
 
