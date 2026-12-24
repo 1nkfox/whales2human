@@ -120,3 +120,35 @@ $ forecast.py S06 --all   (after the score)
   15_091: error less by +7.5%; with the companion's course of another time -0.8% (to +5.7%), p 0.0275; by date {'15_091': '+7.5%'}, 182 forecasts
   15_100: error less by +4.2%; with the companion's course of another time -2.6% (to +7.2%), p 0.1715; by date {'15_100': '+4.2%'}, 106 forecasts
   mean of the seven dates +3.8% (-3.6 to +11.1)
+
+# added 24 December, after the score: 114a cut at 27988 s and 100a at 20510 s
+
+$ course_again.py S06
+three new pairs, 10 min: agreement +0.186, by chance +0.021 (to +0.132), p 0.0082, 173 moments {'106a-b': 52, '114a-b': 70, '100a-b': 51}
+-> repeated
+  14_106a and b: agreement +0.525, by chance +0.036 (to +0.216), p 0.0005, 52 moments {'106a-b': 52}
+  14_114a and b: agreement +0.025, by chance +0.016 (to +0.213), p 0.4315, 70 moments {'114a-b': 70}
+  15_100a and b: agreement +0.236, by chance +0.023 (to +0.184), p 0.0290, 51 moments {'100a-b': 51}
+  5 min: agreement +0.162, by chance +0.019 (to +0.104), p 0.0080, 185 moments {'106a-b': 56, '114a-b': 74, '100a-b': 55}
+  20 min: agreement +0.518, by chance +0.015 (to +0.149), p 0.0005, 149 moments {'106a-b': 44, '114a-b': 62, '100a-b': 43}
+  30 min: agreement +0.704, by chance +0.021 (to +0.170), p 0.0005, 125 moments {'106a-b': 36, '114a-b': 54, '100a-b': 35}
+  own weights: agreement +0.188, by chance +0.013 (to +0.125), p 0.0060, 173 moments {'106a-b': 52, '114a-b': 70, '100a-b': 51}
+  the magnetometer blamed for 106b and 114b: agreement +0.090, by chance -0.005 (to +0.093), p 0.0575, 173 moments {'106a-b': 52, '114a-b': 70, '100a-b': 51}
+
+$ recount.py S06
+weights from the old whales [0.47 0.32]; 173 moments
+agreement +0.188, whales of other dates in place of the second -0.006 (to +0.102), p 0.0020
+  without 106: +0.132
+  without 114: +0.310
+  without 100: +0.152
+taken apart in time, minutes: -60 -0.11, -50 -0.03, -40 +0.10, -30 +0.14, -20 +0.12, -10 +0.06, +0 +0.19, +10 +0.04, +20 +0.08, +30 +0.15, +40 +0.14, +50 +0.04, +60 +0.03
+
+$ forecast.py S06
+three new dates: error less by +6.8%; with the companion's course of another time -10.6% (to -2.6%), p 0.0001; by date {'14_106': '+9.8%', '14_114': '+6.8%', '15_100': '+3.8%'}, 346 forecasts
+-> it helps
+  106b for 106a: error less by +3.0%; with the companion's course of another time -17.4% (to +10.1%), p 0.1380; by date {'14_106': '+3.0%'}, 52 forecasts
+  106a for 106b: error less by +16.4%; with the companion's course of another time -23.4% (to +8.7%), p 0.0005; by date {'14_106': '+16.4%'}, 52 forecasts
+  114b for 114a: error less by +2.5%; with the companion's course of another time -12.8% (to +7.4%), p 0.0845; by date {'14_114': '+2.5%'}, 70 forecasts
+  114a for 114b: error less by +10.1%; with the companion's course of another time -7.3% (to +8.8%), p 0.0005; by date {'14_114': '+10.1%'}, 70 forecasts
+  100b for 100a: error less by +7.3%; with the companion's course of another time +1.5% (to +7.2%), p 0.0485; by date {'15_100': '+7.3%'}, 51 forecasts
+  100a for 100b: error less by +0.5%; with the companion's course of another time -4.4% (to +10.0%), p 0.2295; by date {'15_100': '+0.5%'}, 51 forecasts

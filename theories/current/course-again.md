@@ -39,6 +39,7 @@ All of this was chosen after the score, except the second program.
 - **Without one date** p is .07 (106 out), .0002 (114 out) and .09 (100 out).
 - **Second program,** no code shared, whales of other dates as chance, weights fitted on the old whales: +.191, p = .002.
 - **Clocks** wrong by up to two minutes change nothing (+.18 to +.20).
+- **Two more tags had come off earlier than we knew** (114a at 27,988 s, 100a at 20,510 s; T-1632, taken over by #1953 after our score). Cut there, the result is +.186 (chance up to +.132), p = .008, on 173 moments, +.09 and p = .058 with the magnetometer blamed. The second program gives +.188, p = .002. The forecast keeps its 6.8%.
 - **Depth:** both below 100 m +.13 (p = .21, 70 moments), one of them shallower +.22 (p = .006).
 - **Large turns are rare.** Both whales turned by over 45 degrees in 4 of 88 stretches of ten minutes, to the same side in one.
 
@@ -52,7 +53,7 @@ All of this was chosen after the score, except the second program.
 ## Limits
 
 - Three pairs, one of which shows nothing. All off Dominica. The dates are new to this question only.
-- Two of six compasses are repaired. With the other repair p is .053.
+- Two of six compasses are repaired, and the repair was chosen because these companions then swim alike ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)). For 106 and 114 the score is therefore partly circular. Only 100a/b is free of it: +.25, p = .03. With the other repair p is .053.
 - Shared prey, one current or the shape of the coast would give the same.
 - One agent wrote the plan and both programs.
 
