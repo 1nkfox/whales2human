@@ -107,8 +107,8 @@ def every(names, inside_year=False, first=A):
     return np.array(out)
 
 
-def some(names, n, rng, inside_year=False):
-    real, pairs, single, year = design(names)
+def some(names, n, rng, inside_year=False, first=A):
+    real, pairs, single, year = design(names, first)
     out = np.tile(real, (n, 1))
     for a, b in pairs:
         f = rng.random(n) < .5

@@ -43,7 +43,7 @@ One date dropped altogether
   without 2005-02-27: S 0.9788  p 0.00004  p_year 0.00056
   without 2005-03-06: S 0.9775  p 0.00005  p_year 0.00050
   without 2005-03-09: S 0.9788  p 0.00004  p_year 0.00056
-  without 2008-02-23: S 0.9794  p 0.00000  p_year 0.00000
+  without 2008-02-23: S 0.9794  p 0.00005  p_year 0.00050
   without 2008-03-23: S 0.9810  p 0.00005  p_year 0.00050
   without 2009-02-18: S 0.9788  p 0.00004  p_year 0.00025
   without 2010-01-23: S 0.9788  p 0.00004  p_year 0.00025
@@ -51,7 +51,7 @@ One date dropped altogether
   without 2010-02-11: S 0.9788  p 0.00004  p_year 0.00025
   without 2010-02-12: S 0.9842  p 0.00005  p_year 0.00050
   without 2010-03-04: S 0.9721  p 0.00005  p_year 0.00050
-  lowest (np.float32(0.97209346), '2010-03-04') highest (np.float32(0.9841934), '2010-02-12')
+  lowest (np.float64(0.9720934704647798), '2010-03-04') highest (np.float64(0.9841933497536945), '2010-02-12')
 
 CHECK 1, number of clicks alone: S_count 0.9296, share of codas right 0.8944
 
