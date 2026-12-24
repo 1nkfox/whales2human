@@ -1,4 +1,4 @@
-# T-NEW · Different sperm whales heard hours apart at one place of the Gulf of Mexico click at a similar pace
+# T-2666 · Different sperm whales heard hours apart at one place of the Gulf of Mexico click at a similar pace
 
 A hunting sperm whale clicks about twice a second. **In the Gulf of Mexico a whale clicks a little like another whale that was heard there half an hour to three hours earlier:** +0.15 (0.08 to 0.21), where 1 is the same pace and 0 is that of strangers. After a day or more this is gone. It held in a planned test on fourteen recordings that nobody here had used, at five places from November 2018 to June 2020. **It is weak, about half of it is the size of the whales, and the last seven months do not show it.**
 
