@@ -1434,6 +1434,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-2134 · Matching different parts of a file across pulse estimators](id-protocolshift.md)
 
+[T-2535 · Switching stereo channels changes 17 of 172 profile-based name predictions](id-audiochannel.md)
+
 [T-1484 · Matched mixtures and delayed copies](id-mixture.md)
 
 [T-1200 · Agreement and absent caller names](name-or-abstain.md)
@@ -1480,8 +1482,6 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
-
-[T-2535 · Switching stereo channels changes 17 of 172 profile-based name predictions](id-audiochannel.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 
