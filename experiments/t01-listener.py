@@ -298,7 +298,7 @@ def main():
     # Write the event table for review (per-call, per AGENTS.md unit rule).
     out = HERE / "t01-listener-events.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["date", "tag", "dialogue_row", "rec", "whale", "fast",
                          "overlap", "cross_tag_dup", "departed", "descending",
                          "away", "speed"])
