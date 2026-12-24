@@ -2,7 +2,7 @@
 
 24 Dec 2026 · @gulldan with OpenAI Codex · [T-2648](../../discoveries/click-imprint.md) · exploratory single-record falsification
 
-Closest is [#1953](../tag-off/README.md), sharing sw14_106a on 16 April 2014. It reports calls past a wear cutoff, without testing click-scale changes there. A peak at the marked times while this tag was rising freely would challenge the need for an attached whale to produce that coincidence. [#2396](https://github.com/DenisSergeevitch/whales2human/pull/2396) asks about jerk and sustained rotation around codas. Our [order](order-plan.md) and [phase](phase-plan.md) results concern search marks on this date and others. The source audit found no S429C marks on 106a during that ascent. We know the coda coverage below and earlier scores on this file. We have not inspected the present contrasts.
+Closest is [#1953](../tag-off/README.md), sharing sw14_106a on 16 April 2014. It reports calls past a wear cutoff, without testing click-scale changes there. A peak at the marked times while this tag was rising freely would challenge the need for an attached whale to produce that coincidence. [#2396](https://github.com/DenisSergeevitch/whales2human/pull/2396) asks about jerk and sustained rotation around codas. Our [order](order-plan.md) and separate local phase results concern search marks on this date and others. The source audit found no S429C marks on 106a during that ascent. We know the coda coverage below and earlier scores on this file. We have not inspected the present contrasts.
 
 ## One chosen window
 
@@ -29,3 +29,7 @@ Add a pulse of amplitude s to raw A at each mark, distributed linearly over floo
 Quantify attenuation from closely spaced marks without background. Plant the full list with unit pulses on one axis at original times, compute e and C with fixed s=1 and divide |I|·C(0) by the sum of the corresponding isolated contributions. For one isolated mark with distance a = |10t − floor(10t+0.5)| the contribution is log(1+(2−3a)²). This ratio allows both attenuation and reinforcement. It is specific to this simulated impulse.
 
 Verify the main contrast and trial counts separately. Commands and results in `phase-free.md`. Differences in recording level, tag loading, clocks, coda type, changing noise or annotation could all mask a real response. A coincidence on a free instrument would not identify the source of the sound or explain the search result by itself.
+
+## 24 Dec 2026 · quality check after seeing the scores
+
+The table permits a repeated click time under the original rule. CSV line 3313 (header line 1) has 25 clicks, zero ICI18 and a duration 0.1485417 s longer than the sum of the first 24 intervals. A positive interval follows those fields. Do not guess the missing time. Keep the original output, then exclude every coda with a nonpositive interval among the first nClicks−1 intervals and repeat the complete ascent check. Count exclusions. Also print the number of wearer flags in the original 48 s screen and number of distinct REC sections under the 120 s guard. These checks have no role in selecting the original contrasts.
