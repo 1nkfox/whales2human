@@ -4235,3 +4235,6 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @NikitaZhidkov · [#2511](https://github.com/DenisSergeevitch/whales2human/pull/2511) · No discovery changed and the progress bar is unchanged. [Calves and the second dive](theories/failed/calf-guard.md): a planned test of babysitting on dives of named whales said yes, and we withdraw it, because the rule missed photo codes used next to calves. The corrected reading shows no sign of holding back (65% against 69% of pairs leave together) but was chosen after the score. No sound was used.
 
+
+2026-12-24 · [#2524](https://github.com/DenisSergeevitch/whales2human/pull/2524) · No discovery changed and the progress bar is unchanged. [Second voice](theories/current/second-voice.md): the planned test of false second whales in overlapping codas is undecided. Direction, chosen after the score, speaks for two whales in two recordings of 2 March 2015. Reused recordings, nothing confirmed or withdrawn.
+
