@@ -1,4 +1,4 @@
-# Whales that hunt at the same time tend to share a course, at two sites
+# Whales that hunt at the same time tend to share a course, at one site and in one season at a second
 
 Sperm whales search for food hundreds of metres down, often a kilometre apart, each making its own clicks. **We found that they keep a common course while they do it.**
 We also tried to forecast a whale's next two minutes from the movement of the others. **That was not confirmed.** The error fell by 4.8%, with an interval from -0.3 to 8.2.

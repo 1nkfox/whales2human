@@ -25,3 +25,5 @@ Also shown, without a verdict: the outer speeds, the days of a season taken from
 **Inconclusive.** At 1.0 m/s the draws reach +0.56 in 4.2% at 50 m, in 0.1% at 150 m and 250 m. 99% of them stay below +0.67, +0.45 and +0.45, so the current is not ruled out. [All output](far-current.txt).
 
 Added after this result: the same draws with one whale of every pair taken from another day. The current of the model keeps one direction on most days, so it carries strangers alike as well. The whales score +0.65 above strangers, and at most 0.3% of the draws do.
+
+**Withdrawn, noted on 24 December 2026.** The paragraph above argues that a current would carry strangers alike as well, and gives the 0.3%. The model has one value a day, no tides and ends in 2015, so it knows nothing of a current that lasts some hours. The argument does not hold. The verdict stays: inconclusive, the current is not ruled out. The [page](../../discoveries/shared-course-hatteras.md#tried-to-break-it) withdrew it already.
