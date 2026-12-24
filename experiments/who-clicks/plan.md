@@ -94,19 +94,19 @@ The same males may click on development and on test nights. That does no harm to
 Question 5 is the only one about a listener, so its reach was worked out before the score.
 
 - **Smallest useful change:** if one male falls silent for good, the other does so within ten minutes in 20 of 100 pairs in place of 10. That is a habit of about 10%.
-- **Groups:** 38 nights. On 9 of 13 development evenings there was at least one pair to count, 54 pairs in all. The made-up seasons have about 135.
+- **Groups:** 38 nights. On 9 of 13 development evenings there was at least one pair to count, 54 pairs in all. The made-up seasons have about 135, and about 115 for the ordered count.
 - **Decision:** rule 21 as a whole, p ≤ .05 with all nights and without the night that adds most. A season that cannot be scored counts as a miss.
 - **Made-up seasons** ([power.py](power.py), seed 1, 200 for each line, [output](power.txt)). Each of the 38 nights gets as many visits as some development night, every visit drawn from all visits to its group with its own minutes and directions. Then a share of the pairs heard together leaves at one moment, or one 10 to 20 minutes after the other for the ordered count.
 
-| Pairs that leave at one moment | Passes, all development nights | Passes, built without the fullest one |
-| ---: | ---: | ---: |
-| none | 1 of 200 | 2 of 200 |
-| 5% | 32 of 200 | 29 of 200 |
-| **10%** | **113 of 200** | **88 of 200** |
-| 15% | 170 of 200 | 131 of 200 |
-| 25% | 197 of 200 | 188 of 200 |
+| Pairs with the habit | Together, all development nights | Together, without the fullest | In order, all | In order, without the fullest |
+| ---: | ---: | ---: | ---: | ---: |
+| none | 1 of 200 | 2 of 200 | 4 of 200 | 2 of 200 |
+| 5% | 32 of 200 | 26 of 200 | 24 of 200 | 17 of 200 |
+| **10%** | 110 of 200 | 92 of 200 | 76 of 200 | 51 of 200 |
+| 15% | 169 of 200 | 133 of 200 | 126 of 200 | 87 of 200 |
+| 25% | 197 of 200 | 188 of 200 | 184 of 200 | 160 of 200 |
 
-**So a habit of 25% would hardly be missed, and one of 10% is found only every second time.** We go on, because the count costs nothing once questions 1 to 3 are answered. A miss will be written as undecided, not as "they do not react". It would speak only about ends of long clicking within ten minutes, among males in winter off northern Norway.
+**So a habit of 25% would hardly be missed in question 5. One of 10% is found every second time, and in the ordered count every third.** We go on, because the count costs nothing once questions 1 to 3 are answered. A miss will be written as undecided, not as "they do not react". It would speak only about ends of long clicking within ten minutes, among males in winter off northern Norway.
 
 ## Exact rules
 
