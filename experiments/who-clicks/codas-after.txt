@@ -14,6 +14,12 @@ TEST
   neither: 29 of 31 (94%), 16 blocks, p = 0.0002; 1706-41 5 of 5 (100%), 1706-77 9 of 9 (100%), 1705-97 6 of 6 (100%), 1706-285 6 of 8 (75%), 1705-264 3 of 3 (100%)
     loudness 19 of 31, tempo 15 of 31, last readable caller 26 of 31, spectrum 24 of 31, last caller, every call 23 of 31
     95% limits 83% to 100%, minus last readable caller +0.03 to +0.18, last caller, every call +0.07 to +0.41; the spacing where loudness is wrong 11 of 12 (92%), all three upright 21 of 22 (95%), all three with the third pulse 14 of 14 (100%)
+  without runs in minutes in which the line of hydrophones turns, 6 of the scored codas are: 36 of 40 (90%), 19 blocks, p = 0.0003; 1706-41 5 of 6 (83%), 1706-77 9 of 9 (100%), 1706-121 5 of 6 (83%), 1705-97 2 of 2 (100%), 1706-285 12 of 14 (86%), 1705-264 3 of 3 (100%)
+    loudness 21 of 40, tempo 25 of 40, last readable caller 35 of 40, spectrum 29 of 40, last caller, every call 32 of 40
+    95% limits 85% to 97%, minus last readable caller -0.10 to +0.12, last caller, every call -0.02 to +0.24; the spacing where loudness is wrong 17 of 19 (89%), all three upright 25 of 26 (96%), all three with the third pulse 18 of 18 (100%)
+  neither, and without those minutes: 25 of 27 (93%), 14 blocks, p = 0.0014; 1706-41 5 of 5 (100%), 1706-77 9 of 9 (100%), 1705-97 2 of 2 (100%), 1706-285 6 of 8 (75%), 1705-264 3 of 3 (100%)
+    loudness 15 of 27, tempo 13 of 27, last readable caller 22 of 27, spectrum 20 of 27, last caller, every call 19 of 27
+    95% limits 81% to 100%, minus last readable caller +0.04 to +0.20, last caller, every call +0.10 to +0.44; the spacing where loudness is wrong 11 of 12 (92%), all three upright 18 of 19 (95%), all three with the third pulse 10 of 10 (100%)
   the other run began more than 60 s before the coda, so it is always the older one: 17 of 20 (85%), 10 blocks, p = 0.0221; 1706-41 3 of 3 (100%), 1706-121 5 of 6 (83%), 1705-97 4 of 4 (100%), 1706-285 4 of 6 (67%), 1705-264 1 of 1 (100%)
     loudness 12 of 20, tempo 13 of 20, last readable caller 20 of 20, spectrum 15 of 20, last caller, every call 18 of 20
     95% limits 73% to 100%, minus last readable caller -0.27 to +0.00, last caller, every call -0.26 to +0.33; the spacing where loudness is wrong 7 of 8 (88%), all three upright 13 of 14 (93%), all three with the third pulse 11 of 11 (100%)
@@ -84,6 +90,12 @@ TEST
   neither: 99 of 120 (82%), 15 blocks, p = 0.0002; 1706-58 99 of 120 (82%)
     loudness 71 of 118, tempo 70 of 120, last readable caller 67 of 120, spectrum 96 of 120, last caller, every call 47 of 120
     95% limits 75% to 91%, minus last readable caller +0.08 to +0.40, last caller, every call +0.26 to +0.55; the spacing where loudness is wrong 38 of 47 (81%), all three upright 50 of 60 (83%), all three with the third pulse 58 of 65 (89%)
+  without runs in minutes in which the line of hydrophones turns, 11 of the scored codas are: 86 of 105 (82%), 10 blocks, p = 0.0011; 1706-58 86 of 105 (82%)
+    loudness 60 of 103, tempo 61 of 105, last readable caller 54 of 105, spectrum 81 of 105, last caller, every call 37 of 105
+    95% limits 74% to 92%, minus last readable caller +0.13 to +0.45, last caller, every call +0.31 to +0.59; the spacing where loudness is wrong 34 of 43 (79%), all three upright 43 of 52 (83%), all three with the third pulse 49 of 56 (88%)
+  neither, and without those minutes: 86 of 105 (82%), 10 blocks, p = 0.0011; 1706-58 86 of 105 (82%)
+    loudness 60 of 103, tempo 61 of 105, last readable caller 54 of 105, spectrum 81 of 105, last caller, every call 37 of 105
+    95% limits 74% to 92%, minus last readable caller +0.13 to +0.45, last caller, every call +0.31 to +0.59; the spacing where loudness is wrong 34 of 43 (79%), all three upright 43 of 52 (83%), all three with the third pulse 49 of 56 (88%)
   the other run began more than 60 s before the coda, so it is always the older one: 9 of 10 (90%), 5 blocks, p = 0.1586; 1706-58 9 of 10 (90%)
     loudness 5 of 9, tempo 4 of 10, last readable caller 10 of 10, spectrum 10 of 10, last caller, every call 5 of 10
     95% limits 40% to 100%, minus last readable caller -0.60 to +0.00, last caller, every call -0.40 to +0.68; the spacing where loudness is wrong 4 of 4 (100%), all three upright 7 of 8 (88%), all three with the third pulse 4 of 4 (100%)

@@ -51,14 +51,17 @@ one, two = [], []
 for (s, t), k in q.heard.items():
     for i in k:
         rest = [j for j in k if clear[s][i] and clear[s][j] and q.turn(i, j) >= 3]
-        one += [(len(rest) + 1, q.gap(R["voice" + f][i], R["voice" + s][i]) < min(q.gap(R["voice" + f][i], R["voice" + s][j]) for j in rest)) for f in ("C", "AB".replace(s, "")) if rest and clear[f][i]]
+        near = [j for j in k if j != i and clear[s][i] and clear[s][j]]
+        one += [(len(rest) + 1, *(q.gap(R["voice" + f][i], R["voice" + s][i]) < min(q.gap(R["voice" + f][i], R["voice" + s][j]) for j in x) for x in (rest, near)), len(near) > len(rest))
+                for f in ("C", "AB".replace(s, "")) if rest and clear[f][i]]
     k = [i for i in k if clear[""][i]]
     for m in (m for late in (60, 120, 180) for m in q.heard.get((s, t + late), []) if clear[""][m]):
         him = [i for i in k if q.turn(m, i) <= 2]
         rest = [j for j in k if len(him) == 1 and q.turn(m, j) >= 3 and q.turn(him[0], j) >= 5]
-        two += [(len(rest) + 1, q.gap(v[m], v[him[0]]) < min(q.gap(v[m], v[j]) for j in rest))] if rest else []
+        two += [(len(rest) + 1, *(q.gap(v[m], v[him[0]]) < min(q.gap(v[m], v[j]) for j in x) for x in (rest, [j for j in k if j != him[0]])), len(k) > len(rest) + 1)] if rest else []
 for name, x in (("1", np.array(one)), ("2", np.array(two))):
-    print(f"  question {name}: {say(x[:, 1])}; two whales {say(x[x[:, 0] == 2, 1])}, three {say(x[x[:, 0] == 3, 1])}, four or more {say(x[x[:, 0] >= 4, 1])}")
+    print(f"  question {name}: {say(x[:, 1])}; two whales {say(x[x[:, 0] == 2, 1])}, three {say(x[x[:, 0] == 3, 1])}, four or more {say(x[x[:, 0] >= 4, 1])}; "
+          f"with the whales too near to him in direction to be told apart by it, which {np.sum(x[:, 3])} of these have: {say(x[:, 2])}")
 
 print("ONE EASY MALE? Without every pair that has a voice of 6.35 to 6.7 ms")
 print("  question 1:", right([r for r in far if not any(6.35 < x < 6.7 for x in r[6:])]), "| question 2:", right([r for r in again if not any(6.35 < x < 6.7 for x in r[6:])]))
@@ -81,6 +84,13 @@ for late in (60, 120, 180):
     x = [r for r in again if at(r[2]) - at(r[0]) == late]
     alone = [r for r in x if all(sum(q.turn(k, r[0]) <= 10 for k in q.heard.get((R["site"][r[0]], t), [])) <= 1 for t in range(at(r[0]), at(r[2]) + 1, 60))]
     print(f"  {late // 60} minutes later: {right(alone)}, all {right(x)}")
+
+print("TIME BETWEEN THE CLICKS. The minutes are counted from middle to middle, so the next one can follow at once. At the first hydrophone of the group")
+click = lambda i: at(i) + of(i)[OWN[site(i)][0]] / 1000
+wait = np.array([[click(m).min() - click(k).max() for k in (i, j)] for i, j, m, *_ in again])
+next_, full = np.array([at(m) - at(i) == 60 for i, _, m, *_ in again]), wait.min(1) >= 60
+print(f"  one minute later: his first click comes less than 5 s after the last one of the minute before in {np.sum(wait[next_, 0] < 5)} of {next_.sum()}")
+print("  60 s or more after the last click of both males:", ", ".join(f"{name} {say([q.gap(R[f][m], R[f][i]) < q.gap(R[f][m], R[f][j]) for (i, j, m, *_), k in zip(again, full) if k])}" for name, f in (("voice", "voice"), ("pace", "gap"), ("loudness", "level"))))
 
 d = np.concatenate([q.gap(R["voice" + s], R["voice" + f])[(R["site"] == s) & q.own & clear[s] & clear[f]] for s in "AB" for f in ("C", "AB".replace(s, ""))])
 print(f"ONE WHALE READ NEAR AND FAR: {len(d)} times, within .05 ms in {np.mean(d <= .05):.0%}, within .1 in {np.mean(d <= .1):.0%}, more than .2 in {np.mean(d > .2):.0%}")

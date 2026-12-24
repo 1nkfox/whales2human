@@ -32,7 +32,7 @@ python3 -I $E/atlantic.py
 | `checks.py` | `checks.txt` | How long a voice holds, noise around shared silences |
 | `power.py` | `power.txt` | What questions 4 and 5 could find, worked out before the score, ten minutes |
 | `power.py` on `voices.csv` | `power-season.txt` | The same with the visits of the test nights, after the score |
-| `after.py` | `after.txt` | Counted after the score: naming among all whales, simpler signs, whether the clicks of both males overlap in time, whales that cross, silences within a visit, the words of the plan read the other way |
+| `after.py` | `after.txt` | Counted after the score: naming among all whales, the time between the clicks, simpler signs, whether the clicks of both males overlap in time, whales that cross, silences within a visit, the words of the plan read the other way |
 | `split.py` | `split.txt` | Is one male in the table twice in a minute, and does that help the score? Added after the score |
 | `atlantic.py` | `atlantic.txt` | Question 2 with the click trains and spacings of T-1857 |
 
@@ -50,7 +50,7 @@ S=(uv run --no-project --python '>=3.12' --with numpy==2.5.5 --with scipy==1.18.
 "${S[@]}" $E/codas_figure.py experiments $E $E/codas.png
 ```
 
-The first gives `codas-result.txt`. The next two together are `codas-july19.txt`, the day that chose the rule. `codas_after.py` gives `codas-after.txt`, counted after the score: also the 15 doubtful cases and the 31 without them.
+The first gives `codas-result.txt`. The next two together are `codas-july19.txt`, the day that chose the rule. `codas_after.py` gives `codas-after.txt`, counted after the score: also the 15 doubtful cases, the 31 without them, and the cases without minutes in which the ship turns.
 
 **From the sound,** one encounter is a check of a minute or two: five minutes of recording, 1 GB.
 
@@ -117,12 +117,13 @@ mkdir -p "$D" && curl -fsSL $U/SHA256SUMS.txt -o "$D/SHA256SUMS.txt" && curl -fs
 "${P[@]}" -I $E/voices.py "$D/clicks" "$Y" voices.csv 8 $E/files.txt
 "${P[@]}" $E/planted.py "$Y"
 "${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$Y" $E/files.txt 8
+"${P[@]}" $E/soon.py voices.csv "$D/clicks" "$Y" $E/files.txt 8
 "${P[@]}" $E/split.py "$D/clicks" "$Y" $E/files.txt 8 delays.csv
 "${P[@]}" -I $E/other_voice.py "$D/clicks" "$Y" other.csv 8 $E/files.txt && "${P[@]}" -I $E/score.py other.csv
 "${P[@]}" $E/decisive.py voices.csv "$D/clicks" "$Y" $E/files.txt 8 .
 "${P[@]}" -I $E/figure.py voices.csv example.csv voices.png
 ```
 
-`planted.py` makes up males with known voices and directions. `fewer.py` gives `fewer.txt`, `split.py` here gives `delays.csv`, `other_voice.py` and the score after it `result-other-spacing.txt`. `decisive.py` writes `decisive.csv` (here cut in two by group), `curves.csv` and `example.csv`.
+`planted.py` makes up males with known voices and directions. `fewer.py` gives `fewer.txt`, `soon.py` gives `soon.txt` (the first clicks of the minute only, after the score), `split.py` here gives `delays.csv`, `other_voice.py` and the score after it `result-other-spacing.txt`. `decisive.py` writes `decisive.csv` (here cut in two by group), `curves.csv` and `example.csv`.
 
 `result-4ms.txt` is the score with `CLOCK = .004` in voices.py in place of `.040`, the limit of the first version of the plan.

@@ -264,6 +264,15 @@ For question 5 we first wrote that in none of its pairs may the two be one male.
 
 No rule and no score is changed. These trains stay in the table.
 
+### A review by another person, after the score
+
+25 December 2026 in Japan, 24 December 22:46 UTC. [@storozhukkk](https://github.com/DenisSergeevitch/whales2human/pull/2686#pullrequestreview-6501749667) counted the scores again from the tables, got the same, and made four points. We checked each and got their numbers. No rule and no score is changed.
+
+- **Minutes are counted from middle to middle.** The later minute of rule 16 can follow at once. At A1 or B1 the first click of the later train comes less than 5 s after the last one of *i* in 716 of the 1,182 cases of the next minute. Where it comes 60 s or more after the last click of both *i* and *j* there, the voice is right in 1,022 of 1,291, pace in 753, loudness in 704 ([after.py](after.py)). The page now says "in one of the next three minutes" in place of "one to three minutes later".
+- **Naming among all whales** left out clear trains within 3° of *i* in question 1, and in question 2 within 5° of *i* or 3° of the later train. With all clear trains of the minute put back, for the same cases: 657 of 840 and 1,286 of 1,781 in place of 684 and 1,334. One was missing in 111 and 270 of them.
+- **Few clicks.** [fewer.py](fewer.py) takes later trains that are clear in the whole minute, and draws the clicks from all of it at the hydrophone with most of them. So it does not say how soon a whale can be told. [soon.py](soon.py) does. Its cases are those of question 2 without the condition that the later train is clear: 3,651. It takes the first 5, 10 or 20 clicks with a stored cut at A1 or B1, in order of time, and reads the spacing as in fewer.py. This was fixed before it was run.
+- **Codas in minutes in which the ship turns:** see [the other plan](codas-plan.md#after-the-score).
+
 ## Already seen
 
 - **Development nights,** many times, by several agents. Every number in the rules above was chosen there. Earlier versions scored question 2 without the .1 ms rule (84% of 150), and question 5 without asking that both males are heard at once (11 of 50 against 13 of 204).

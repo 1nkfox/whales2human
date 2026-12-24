@@ -2,7 +2,7 @@
 
 **Two whales click at once. The spacing of the pulses inside a click tells which of them we hear.**
 
-- **Hunting males off northern Norway.** At hydrophones kilometres away it is right in 851 of 922 cases (92%, chance 50%). One to three minutes later it is right in 2,078 of 2,473 (84%), where his pace gets 59% and his loudness 58%.
+- **Hunting males off northern Norway.** At hydrophones kilometres away it is right in 851 of 922 cases (92%, chance 50%). In one of the next three minutes it is right again in 2,078 of 2,473 (84%), where his pace gets 59% and his loudness 58%. Where at least 60 seconds lie between the clicks it is 79%.
 - **[Codas off Hawaii](#codas-off-hawaii),** the short calls whales make to each other. The spacing is right for 41 of 46 codas (89%), loudness for 25 of 45, the spectrum of the click for 35. **But guessing that the whale whose call we read last calls again is right for 41 of 46 too.** After the score we saw that in 15 of the 46 the "other whale" may be the same whale. In the other 31 the spacing is right in 29, that guess in 26.
 
 Both rules were public before we read any spacing in the recordings of the test.
@@ -26,7 +26,7 @@ Here two different properties of the same clicks check each other.
 | Question | 38 test nights | Chance, or the rival | A pass needed | |
 | --- | --- | --- | --- | --- |
 | **1. Far ears.** The same clicks at hydrophones kilometres away: whose voice is it? | **851 of 922, 92.3%** (89.5 to 94.0), 12 nights | 50%, and at most 53% in 97.5 of 100 draws of random voices | 80%, lower end above 65% and above those draws | **passes** |
-| **2. Found again.** One to three minutes later a whale clicks from the direction of one of them. Whose voice is it? | **2,078 of 2,473, 84.0%** (82.2 to 84.7), 17 nights | Pace 59%, loudness 58% | 75%, lower end 60%, better than both | **passes** |
+| **2. Found again.** In one of the next three minutes a whale clicks from the direction of one of them. Whose voice is it? | **2,078 of 2,473, 84.0%** (82.2 to 84.7), 17 nights | Pace 59%, loudness 58% | 75%, lower end 60%, better than both | **passes** |
 | **3. Not an echo.** The spacing at a deeper hydrophone over that at a shallow one | .999 to 1.000 for eight pairs, 84 to 93% of trains within .15 ms | An echo from the surface: 1.2 to 1.5 | .98 to 1.02, and 60% | **passes** |
 | 4. The same males stay for some nights | Like voices 1 to 7 nights apart are 1.20 times as common as if voices were spread evenly, 14 or more nights apart 1.07 times | p = .10 | p ≤ .05 | undecided |
 | 5. Two males fall silent within ten minutes of each other | 14 of 84 pairs, 17% | 11%, p = .13 | p ≤ .05, also without the night that adds most | undecided |
@@ -57,7 +57,9 @@ In brackets: 95% of draws with whole nights drawn again. p: how often chance alo
 | one group of hydrophones? Group A, group B | 434 of 469, 417 of 453 | 1,142 of 1,346, 936 of 1,127 |
 | the hydrophone of group B that a net had moved? Before its place was measured again, after | 408 of 443, 9 of 10 | 921 of 1,111, 15 of 16 |
 | only for two whales? Minutes with four or more, each time against one of them | 409 of 442 | 1,170 of 1,411 |
-| only against one other? Picked out of all whales read in that minute, however alike | 684 of 840 | 1,334 of 1,781 |
+| clicks that follow at once? The minutes touch: in 716 of the 1,182 cases of the next minute his first click comes less than 5 s after his last one before. Only with 60 s or more after the last click of both males, as [@storozhukkk](https://github.com/DenisSergeevitch/whales2human/pull/2686#pullrequestreview-6501749667) counted. There his pace is right in 753, his loudness in 704 | | 1,022 of 1,291 |
+| only against one other? Picked out of all whales read in that minute, however alike, without those near him in direction | 684 of 840 | 1,334 of 1,781 |
+| the same with those near him put back, as [@storozhukkk](https://github.com/DenisSergeevitch/whales2human/pull/2686#pullrequestreview-6501749667) advised? The direction that is our check cannot tell them from him | 657 of 840 | 1,286 of 1,781 |
 | a few males? Each pair of voices of one night counted once | 90% of 154 pairs | 81% of 229 pairs |
 | one easy male? Without every pair that has a voice near 6.5 ms | 371 of 420 | 1,152 of 1,382 |
 | one male whose direction moves? Only where at least five clicks of each come between those of the other | 819 of 884 | 2,003 of 2,385 |
@@ -71,11 +73,12 @@ In brackets: 95% of draws with whole nights drawn again. p: how often chance alo
 - **One male, two trains.** The other hydrophones then still put both trains at one place. Of the 1,679 pairs of one minute that four hydrophones or more heard, four or more agree so in 54 and three in 84 ([output](../experiments/who-clicks/split.txt)). The voices are less than .1 ms apart in 51 and 74 of these, as they should be for one male, and in 354 of the other 1,541. So about one pair in twelve may be one male. Most of them stand too close or sound too alike to be scored: 5 of the 922 cases are left and 4 of the 2,473. Where only three hydrophones heard both trains, two of them agree in 21 and 120 more cases. There we cannot tell. Without all of these it is 826 of 896 and 1,976 of 2,349.
   The question on falling silent stays undecided either way. In 61 of its 84 pairs, and in 52 of the 70 in order, four hydrophones or more heard both males in some minute, and in none of these minutes may the two be one. In 24 and 19 pairs only three heard both in some minute and two of them agree, so it cannot be told, though the voices differ there by .22 ms or more. Without these pairs it is 9 of 60 and 5 of 51 in place of 14 of 84 and 8 of 70.
   The second arrival is not the next pulse of the click: where one hydrophone alone is off, in 36 of the 54, no delay lies within .3 ms of the spacing. It comes later at the four deeper hydrophones, 5.5 to 6.0 ms in the middle, than at the two shallow ones, 2.9 and 3.8 ms, as it would by the surface. But from 66 to 101 m it does not grow, so its way stays open.
-- **Picked out of all.** With two whales to choose from it is 86% and 79%, with three 76% and 72%, with four or more 60% and 61%. So it separates two whales well and a crowd badly.
+- **Picked out of all.** With two whales to choose from it is 86% and 79%, with three 76% and 72%, with four or more 60% and 61%. So it separates two whales well and a crowd badly. Here whales within 3° of him are left out, for question 2 within 5°.
 - **Simpler signs.** The whale with more clicks nearby is the right one in 574 of the 922 (62%, 16 equal). Pace and loudness added together find him again in 1,521 of 2,473 (62%).
 - **Second programs.** Another agent wrote one for the scores from the words of the plan. On the development nights it first differed in three places, which were settled before the score. It gives the same counts, without the count in order. Another one for trains and voices gives 14,630 trains. All but one of them are among our 14,632, with voices at most .018 ms off. That program is not in the repository, so this line cannot be checked from here.
 - **A count from the words alone.** After the score one more agent counted everything again from the plan and the tables. It got every count and every verdict. By raw arrival times, with no direction worked out, the later clicks are nearer to the right whale's in 2,463 of 2,473 cases.
-- **How long.** Right in 89% after one minute, 83% after two and 74% after three. Where nobody else came within 10° of his direction in between, it is 92% of 304, 88% of 149 and 82% of 84. So whales that cross in front of each other cause part of the loss.
+- **Counted by others.** [@storozhukkk](https://github.com/DenisSergeevitch/whales2human/pull/2686#pullrequestreview-6501749667), with Codex, rebuilt the scores from our tables and got the same: 851, 2,078, 40 and 41. So did [the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2686#pullrequestreview-6501713290), with separate code. For the codas of 22 July @storozhukkk also took the sound from NOAA and read the spacings again. All 22 runs agree, and it is 9 of 9.
+- **How long.** Right in 89% in the next minute, 83% in the second and 74% in the third. Where nobody else came within 10° of his direction in between, it is 92% of 304, 88% of 149 and 82% of 84. So whales that cross in front of each other cause part of the loss.
   Along one direction, in minutes in which nobody else is heard, the voice stays within .12 ms in 83% of 369 after one to three minutes, 77% of 105 after four to six and 83% of 100 after 7 to 15. Later we have only 11 pairs, 5 of them that close. Any two minutes of a night: 28%.
 - **Counted after the score,** with no vote: everything in [this output](../experiments/who-clicks/after.txt). That is naming among all, the simpler signs, the nights without the three fullest, the male near 6.5 ms, clicks that overlap, males 20° or more apart, raw arrival times, crossing whales, what stands behind the counts and the table below.
 
@@ -116,6 +119,8 @@ We settled the [rule](../experiments/who-clicks/codas-plan.md) on the recording 
 In these 15 the spacing is right in 12 and the last caller in all 15. The other 31 meet every condition of the rule too. In them the spacing is 3 to 18 points ahead of the last readable caller, measured as in the table. **We do not take that as shown.** It was counted after the score, from five encounters, and the two signs differ in only seven of these codas, five for the spacing.
 The line between the 15 and the 31 is not sharp either. With the speed from calls up to the coda only, 8 lie on the path and 4 with the movement turned round. Without these 8 and the echo it is 31 of 33 against 28. For two of the 31 there are too few calls to tell.
 
+**Six more codas lie in minutes in which the ship turns.** [T-1539's guide](../experiments/hawaii-codas-card.md) marks minutes in which the line of hydrophones turns by 6° or more and says not to use the angle there. We had missed that, [@storozhukkk](https://github.com/DenisSergeevitch/whales2human/pull/2686#pullrequestreview-6501749667) saw it. Without these minutes the spacing is right in 36 of 40, the last readable caller in 35. Without the doubtful cases as well it is 25 of 27 against 22, fewer than the 30 cases our rule asks for. The planned result stays as it is.
+
 Off Norway the hydrophones lay still. In 914 of the 922 cases and 2,466 of the 2,473 at least one click of each male comes between clicks of the other. So a moving direction cannot explain the score there.
 
 Drawn from only six encounters, the limits in the table are too narrow. If every coda stood alone, they would be 76 to 96% for the spacing, +17 to +50 against loudness, +13 to +43 against tempo and −13 to +13 against the last readable caller. The verdicts stay the same. Of the 13 cases that the spacing has more than tempo, 8 are from 22 July.
@@ -132,6 +137,7 @@ All conditions of the rule are met, so it holds. It asked for more than half rig
 | the last caller? Only where the other whale's readable call came later | 5 of 5 |
 | an echo inside the click? All three calls upright, all three with a clear third pulse. An echo of a whole call passes both | 28 of 29, 22 of 23 |
 | one encounter? Without 18 September, the largest | 29 of 32 |
+| a line of hydrophones that turns? Without the minutes in which it does (after the score) | 36 of 40 |
 | one common size of whale? Without calls near the commonest spacing, 3.64 ms | 24 of 27 |
 | a few whales counted often? Each pair of spacings once in five minutes | 28 of 32 |
 | the hydrophones? The coda read at the rear three, the earlier calls at the front three | 41 of 46 |
@@ -178,7 +184,9 @@ It will also help less often. Of two whales heard at once there, [about half](..
 ## One click is not enough
 
 [T-2110](../theories/current/s09-wideband-hear.md) took single clicks from drifting buoys of the same expedition. After 20 to 60 seconds they hardly named the male, and the spacing of the pulses did no better than the other signs. In the Atlantic single clicks fade too ([T-1435](../theories/current/adeon-click-attribution.md), [T-1858](../theories/current/adeon-timescale-decay.md), also checked by direction).
-We see that too. Read from one click of the later whale, the voice is right in 62%. From five 74%, from ten 78%, from twenty 82% ([output](../experiments/who-clicks/fewer.txt)). The sign was there. It takes about ten clicks to read it.
+We see that too. We took later whales whose whole minute can be read, and kept only a few clicks, drawn from the minute at the hydrophone that has most of them. From one click the voice is right in 62% of 2,473 cases, from five in 74%, from ten in 78% of 2,248, from twenty in 82% of 1,344 ([output](../experiments/who-clicks/fewer.txt)). The sign was there. It takes about ten clicks to read it.
+
+**How soon can we tell?** That count knows beforehand that the minute can be read, which [@storozhukkk](https://github.com/DenisSergeevitch/whales2human/pull/2686#pullrequestreview-6501749667) pointed out. So we asked again, after the score. We read only his first usable clicks of the minute, at the first hydrophone of the group, whatever the rest is like ([output](../experiments/who-clicks/soon.txt)). In 2,051 of 3,651 cases (56%) he gives ten there, in the middle case within 20 seconds. The voice is right in 1,501 of these (73%, 71 to 76). Where the ten clicks are clear by our usual limit it is 710 of 877 (81%).
 
 ## Does the other male stop too? Not decided
 
@@ -209,7 +217,7 @@ We see that too. Read from one click of the later whale, the voice is right in 6
 ## What it is good for
 
 - **A yardstick.** [One table](../experiments/who-clicks/README.md#the-table-one-row-for-each-whale-in-each-minute) has direction, voice, pace and loudness of 14,632 trains. Any rule that names callers by sound can be checked against the directions, without the 582 GB of recordings.
-- **Tests of listeners.** If two voices lie .2 ms or more apart, the right male is named in 738 of 763 cases in the same minute and in 1,759 of 2,049 one to three minutes later. Every train here has 15 clicks or more. With ten clicks of the later whale it is 78%. Where the voice cannot be read, leave the minute out.
+- **Tests of listeners.** If two voices lie .2 ms or more apart, the right male is named in 738 of 763 cases in the same minute and in 1,759 of 2,049 in one of the next three. Every train here has 15 clicks or more. From the first ten usable clicks of the later whale at one hydrophone it is [73%](#one-click-is-not-enough), if he gives ten there. Where the voice cannot be read, leave the minute out.
 - **Checking labels of codas.** In [codas-voices.csv](../experiments/who-clicks/codas-voices.csv) 561 of 944 runs of clicks off Hawaii have a clear spacing. A rule that names callers by loudness or by turns should be checked against the directions in T-1539's table. The spacing is a second sign: right in 17 of 20 where loudness is wrong, but no better than the last caller.
   Off Dominica [T-2633](../theories/current/opening-pulse-pair.md), merged while this page was under review, asked much the same of the labels from tags. Of two calls that begin within a second of each other, the one whose spacing is nearer to the wearer's earlier calls has the wearer's label in 187 of 219 pairs, with 6 ties. What counts as right there is the annotators' label, here it is the direction.
 

@@ -130,9 +130,11 @@ def report(name, group, use):
 def main():
     tables, folder = Path(sys.argv[1]), Path(sys.argv[2])
     every = clear_runs(tables, folder, (*codas.TEST, "1706-58"))
+    turning = {n for n, r in enumerate(csv.DictReader((tables / "hawaii-codas.csv").open())) if "turning" in r["flags"].split()}
     for title, wanted in (("TEST", codas.TEST), ("19 JULY", ("1706-58",))):
         ok, some = clear_runs(tables, folder, wanted), codas.runs(tables, wanted)
         use, cases, turned = codas.needed(some), cases_of(ok), []
+        still = cases_of([c for c in ok if c["row"] not in turning])
         for m in (m for m in ok if m["coda"]):
             own, other = codas.before(ok, m)
             older = [c for c in own if other and c["t"] < other[-1]["t"]]
@@ -144,6 +146,8 @@ def main():
         doubt = [c for c in cases if c[1]["row"] == ECHO or c in met]
         groups = {"as scored": cases, **({f"without row {ECHO}, an echo": cases_of([c for c in ok if c["row"] != ECHO])} if title == "TEST" else {}),
                   "the other run lies on the path of the coda's own direction": met, "that or the echo": doubt, "neither": [c for c in cases if c not in doubt],
+                  f"without runs in minutes in which the line of hydrophones turns, {sum(c[2]['row'] in turning for c in cases)} of the scored codas are": still,
+                  "neither, and without those minutes": [c for c in still if c[1]["row"] != ECHO and not on_path(some, *c[1:])],
                   "the other run began more than 60 s before the coda, so it is always the older one": [c for c in cases if c[2]["t"] - c[1]["t"] > codas.OWN],
                   "the two directions lie 2 ms or more apart": [c for c in cases if abs(c[1]["d"] - c[2]["d"]) >= 2],
                   "it began at most 60 s before": [c for c in cases if c[2]["t"] - c[1]["t"] <= codas.OWN], "the other whale always called last (own: the last clear run that began before the other's)": turned,

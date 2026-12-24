@@ -7,8 +7,8 @@ ONE MALE WHOSE DIRECTION MOVES? Then the clicks of the two trains would not over
   question 1: a click or more of each between the other's in 914 of 922; five or more in 884, right 819 of 884 (93%); males 20 degrees or more apart, too far for a slip of one pulse between two hydrophones: right 440 of 471 (93%)
   question 2: a click or more of each between the other's in 2466 of 2473; five or more in 2385, right 2003 of 2385 (84%); males 20 degrees or more apart, too far for a slip of one pulse between two hydrophones: right 1031 of 1206 (85%)
 NAMED AMONG ALL WHALES THAT CAN BE READ IN THAT MINUTE, however close their voices
-  question 1: 684 of 840 (81%); two whales 486 of 567 (86%), three 165 of 218 (76%), four or more 33 of 55 (60%)
-  question 2: 1334 of 1781 (75%); two whales 850 of 1080 (79%), three 369 of 513 (72%), four or more 115 of 188 (61%)
+  question 1: 684 of 840 (81%); two whales 486 of 567 (86%), three 165 of 218 (76%), four or more 33 of 55 (60%); with the whales too near to him in direction to be told apart by it, which 111 of these have: 657 of 840 (78%)
+  question 2: 1334 of 1781 (75%); two whales 850 of 1080 (79%), three 369 of 513 (72%), four or more 115 of 188 (61%); with the whales too near to him in direction to be told apart by it, which 270 of these have: 1286 of 1781 (72%)
 ONE EASY MALE? Without every pair that has a voice of 6.35 to 6.7 ms
   question 1: 371 of 420 (88%) | question 2: 1152 of 1382 (83%)
 RULES WITHOUT THE VOICE
@@ -18,6 +18,9 @@ WHALES THAT CROSS. Question 2 where every minute from the first to the last has 
   1 minutes later: 281 of 304 (92%), all 1056 of 1182 (89%)
   2 minutes later: 131 of 149 (88%), all 611 of 733 (83%)
   3 minutes later: 69 of 84 (82%), all 411 of 558 (74%)
+TIME BETWEEN THE CLICKS. The minutes are counted from middle to middle, so the next one can follow at once. At the first hydrophone of the group
+  one minute later: his first click comes less than 5 s after the last one of the minute before in 716 of 1182
+  60 s or more after the last click of both males: voice 1022 of 1291 (79%), pace 753 of 1291 (58%), loudness 704 of 1291 (55%)
 ONE WHALE READ NEAR AND FAR: 1766 times, within .05 ms in 50%, within .1 in 78%, more than .2 in 5%
 FELL SILENT, OR MOVED? A like voice is read twice or more at the other group in the 45 minutes after the end of 35 of 153 (23%) visits
 STOPPED, OR ONLY SILENT? In 223 visits a male was silent for more than 10 minutes and then read again 715 times, in 202 of the visits
