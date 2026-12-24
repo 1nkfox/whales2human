@@ -22,6 +22,14 @@ gunzip -kf $E/*.csv.gz
 python3 -I $E/atlantic.py                       # atlantic.txt, question 2 with the click trains and spacings of T-1857
 ```
 
+## The second test: codas off Hawaii
+
+[Plan before the score](codas-plan.md), with the commands. [codas.py](codas.py) reads and scores, [codas_recount.py](codas_recount.py) is the second program, [codas_echo.py](codas_echo.py) puts made echoes in place of the pulses. `codas-voices.csv` holds one row for each run of clicks, `row` is its place in [T-1539's table](../hawaii-codas.csv), counted from 0. It can be scored without the sound:
+
+```sh
+"${P[@]}" -I $E/codas.py experiments $E score 1706-58      # the tuning day, codas-july19.txt
+```
+
 ## The table: one row for each whale in each minute
 
 **It can serve as a yardstick.** `way` says where the clicks came from and uses arrival times only. A rule that names the caller from the sound of the clicks can be checked against it.
