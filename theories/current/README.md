@@ -321,7 +321,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-763 · Do two voices correct their schedules after a close start?](paired-clocks.md) | Test the shorter shared period and the advance on new localized pairs. |
 | [T-764 · Do individually coded marks represent the anonymous repertoire?](anonymous-rhythm.md) | Compare independent assignment logs in original recording order. |
 | [T-765 · Do overlap constraints explain local roles?](idle-roles.md) | Check disjoint exchanges with source labels blind to both timing and pulse intervals. |
-| [T-767 · Does a unit repertoire persist between dates or concentrate inside excerpts?](unit-memory.md) | [Disjoint named-roster follow-up](../../experiments/disjoint-roster-repertoire/README.md) passed on reused five-click marks. Test independently verified rosters in new recordings. |
+| [T-767 · Does a unit repertoire persist between dates or concentrate inside excerpts?](unit-memory.md) | Test new units with independent membership and equal recording windows. |
+| [T-767 follow-up · Unit repertoire with different named callers](../../experiments/disjoint-roster-repertoire/README.md) | @SeiOkami · [#2518](https://github.com/DenisSergeevitch/whales2human/pull/2518). Test independently verified rosters in new recordings. |
 | [T-768 · Can the relative pulse cue travel between tags?](pulse-portability.md) | Only three cells can change their hit total. Seek independent pulse picks and mixed decisions. |
 | [T-771 · Which competing voice matters as the wearer starts?](competing-voices.md) | Collect three localized tracks with competing projected clicks and restarts on more dates. |
 | [T-606 · Missing caller credits](one-sided-range.md) | Seek independent positions at both arrivals. Another 49 linked sounds did not tighten the distance limits. |
