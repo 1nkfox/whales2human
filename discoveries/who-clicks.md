@@ -187,12 +187,12 @@ We see that too. Read from one click of the later whale, the voice is right in 6
 
 - **No names.** Males closer than .1 ms cannot be told apart: 159 of 261 and 440 of 706. From .1 to .2 ms it is 71% and 75%, above that 92% or more and 83% or more. A like voice on another night may be another male of his size.
 - **Not that the spacing is his for good.** It could go with what he does in these minutes, his depth for example. Off Norway two readings along one direction lie .04 ms apart in the middle, after one minute as after fifteen. That speaks for the whale. For longer times we have too few pairs, and question 4 is open. Off Hawaii we cannot see it: after more than a minute readings from one direction are hardly more alike than from two, perhaps because ship and whales move.
-- **Not a better way than turn order to name the caller of a coda.** Off Hawaii both are right for 41 of 46. What the spacing adds is that it does not use the order of the calls. It still needs one earlier readable call of each whale, from the last minute or two, whose caller is known.
+- **Not a better way than turn order to name the caller of a coda.** Off Hawaii both are right for 41 of 46. Without the doubtful cases it is 29 against 26 of 31, too few to tell. What the spacing adds is that it does not use the order of the calls. It still needs one earlier readable call of each whale, from the last minute or two, whose caller is known.
 - **Off Hawaii "right" means the same angle,** within .3 ms of delay, not a whale we followed. Two whales can share an angle, and one whale can be heard at two.
 - **Not everybody.** Off Norway, in 28% of the pairs heard together both can be read, and a fifth of these are too close.
 - **No whale was seen.** Direction and voice come from the same clicks, one from when they arrive, the other from how they sound.
 - **Norway is one place, one winter and males only.** The same males may click on many nights.
-- **The progress bar stays.** Its first stage asks who made each call. For codas echo and loudness are ruled out as the reason, and tempo is unlikely. The last caller and the spectrum of the click are not beaten, two in three codas could not be scored, and there are only 46. In none of them were loudness, tempo and the last caller all wrong, so the hardest cases are untested.
+- **The progress bar stays.** Its first stage asks who made each call. For codas loudness and an echo inside the click are ruled out as the reason, and tempo is unlikely. The last caller and the spectrum of the click are not beaten, two in three codas could not be scored, and there are only 46. In none of them were loudness, tempo and the last caller all wrong, so the hardest cases are untested.
 
 ## What it is good for
 
@@ -202,6 +202,6 @@ We see that too. Read from one click of the later whale, the voice is right in 6
 
 ## Next
 
-1. **Codas that follow the other whale's call.** Only they can tell the spacing from turn order, and the test had five. All codas of T-1539's table that follow calls from two directions are used up now, so this needs another array.
+1. **Codas that follow the other whale's call.** Only they can tell the spacing from turn order, and the test had five. All codas of T-1539's table that follow calls from two directions are used up now, so this needs another array. There the other call should lie well off the path along which the coda's own direction moves, or clicks should come from both directions in turn.
 2. **Another array, same rules.** Two groups of hydrophones kilometres apart and two whales at once. ETH's [second winter](http://hdl.handle.net/20.500.11850/795682), 2025/26, has the same recorders, but its description names killer, humpback and fin whales and no sperm whales.
 3. **Falling silent together,** once, by the same rule, on the hours of the same winter that we did not open: 04:00 to 20:00 UTC, 4,992 files. With ends in rising noise left out beforehand, as T-2599 advises, and with near and far pairs apart. These hours share their males and weather with this test. So that is a repeat within one winter, not an independent sample.
