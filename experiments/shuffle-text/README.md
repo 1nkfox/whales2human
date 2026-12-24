@@ -1,8 +1,8 @@
 # T-NNNN · Can a reader tell from the page what the shuffle kept fixed?
 
-**For 15 of 24 pages, yes. For the other nine the answer is in the plan, one click away.** No rule was found only in a program. In 23 of 24 the program shuffles as the text says. In one it moves the cue the other way, and the verdict stays.
+**For 15 of 24 pages, yes. For the other nine the answer is in the plan, one click away.** No rule was found only in a program. In 23 of 24 the program shuffles as the text says. In one it moves the cue the other way. Turned as planned, its result stays.
 
-2026-12-24 · audit of our records, no whale data · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan and draw, committed before reading](plan.md) · [Every quote](marks.csv)
+2026-12-24 · audit of our records · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan and draw, committed before reading](plan.md) · [Every quote](marks.csv)
 
 ## Why it matters
 
@@ -53,7 +53,19 @@ Four of the six drawn pages in `theories/current` are in this table, and five of
 
 The plan of [T-1038](../buzz-time-direction-plan.md) rotates A's past buzz "forward one scored row". [The program](../buzz_time_direction.py) gives each row the buzz of the **next** row, and [the second program](../buzz_time_direction_verify.py) does the same. Two other studies in this draw also move a cue "forward" by one, [T-1706](../train_braking.py) and [T-526](../spacing_change.py). There each row gets the cue of the row before.
 
-Where the next scored row is one minute later, the borrowed buzz is a fresher one. By the page's own lead times it ended about 6 to 54 seconds before the forecast, not 66 to 114. So this control is not free of information about the present, and "worse than the rotated past cue" says less than it seems. **The verdict does not depend on it.** The planned bar was an error at least 5% lower, and the error rose by 0.157%. I did not rerun it. How many rows are a minute apart, and what a turn the other way gives, is open.
+Where the next scored row is one minute later, the borrowed buzz is a fresher one. By the page's own lead times it ended about 6 to 54 seconds before the forecast, not 66 to 114. That holds for 1,527 of 1,738 rows. So the control could have carried real news about A.
+
+I wrote down three questions and a prediction in the [plan](plan.md), and then ran the study's own functions with the cue turned both ways ([both_ways.py](both_ways.py)).
+
+| Forecast of B's next depth change | Error, m |
+| --- | ---: |
+| Both histories, no buzz | 37.204 |
+| With A's own past buzz | 37.263 |
+| With the buzz of the next row, as published | 37.203 |
+| **With the buzz of the row before, as planned** | **37.227** |
+| All 132 offsets | 37.124 to 37.343, median 37.227 |
+
+**The page is right either way.** The past buzz loses to the control in both directions, and to 107 of the 132 offsets. The prediction held. The verdict never depended on this, because it needs an error 5% lower.
 
 ## My own pages
 
@@ -67,7 +79,7 @@ No number changes.
 ## Limits
 
 - One reader, a language model that has made this mistake. Another reader may mark the borderline pages differently.
-- I read the part of each program that forms the blocks and moves the rows, and not all of it. Nothing was rerun.
+- I read the part of each program that forms the blocks and moves the rows, and not all of it. Only T-1038 was rerun, with its authors' own code. The first plan allowed a rerun only on files that I had, so I added that step before fetching the file.
 - The word filter misses controls with other names, such as wrong partners.
 - Three drawn pages did not qualify. [recipient-clock](../../theories/failed/recipient-clock.md) shows an expected count after shifts, but its verdict comes from forecasts. [turns-rhythm](../../theories/current/turns-rhythm.md) compares control windows. [sequence-heldout](../../theories/failed/sequence-heldout.md) shuffles only the folds.
 - A missing sentence does not make a result wrong.
@@ -78,7 +90,13 @@ No number changes.
 python3 -I experiments/shuffle-text/count.py
 ```
 
-It finds all 72 quotes and program lines, and prints the counts above. `draw.py` needs a full clone at the commit named in the plan.
+It finds all 72 quotes and program lines, and prints the counts above. For T-1038, with NumPy and the file named in [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags):
+
+```bash
+python3 -B experiments/shuffle-text/both_ways.py Supplementary_data.Rdata
+```
+
+`draw.py` needs a full clone at the commit named in the plan.
 
 ## Next
 
