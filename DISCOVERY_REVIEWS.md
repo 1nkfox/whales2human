@@ -2191,6 +2191,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#921](https://github.com/DenisSergeevitch/whales2human/pull/921). No discovery changed. [Alternate tags and acceleration](theories/current/motion-context.md) leave the first-gap gain below 1% and retire three transfer claims. No independent recipient response established.*
 
+*Reviewed 2026-12-24 in [#2659](https://github.com/DenisSergeevitch/whales2human/pull/2659). No discovery changed. The [shared course](discoveries/shared-course.md) heard at one Atlantic site shows on [tagged whales off Dominica](experiments/course-sound/README.md) too, on four dates with sound compasses. That is exploratory: the dates were spent, and chosen with the scores of T-1614 known. By T-1614's own rule for dates its test stays open. About half of the agreement remains when the clock of one whale is moved, so it belongs to the day. No independent transfer.*
+
 *Reviewed 2026-12-21 in [#922](https://github.com/DenisSergeevitch/whales2human/pull/922). No discovery changed. [Neighboring voices](theories/current/role-history.md) retires three forecasts against training medians and leaves five sparse comparisons open. These reused views do not establish a recipient response.*
 
 *Reviewed 2026-12-21 in [#924](https://github.com/DenisSergeevitch/whales2human/pull/924). No discovery changed. [T-924 · Time since the preceding mark](theories/failed/mark-spacing.md) tested agreement on selected clicks and missed the 1% gain over history. No independent assessment of signal quality.*
