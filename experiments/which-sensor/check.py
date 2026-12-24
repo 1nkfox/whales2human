@@ -1,4 +1,4 @@
-"""Second program for which_sensor.py, from the raw axes and without its code. Usage: python3 -B experiments/which-sensor/check.py S06_DIR S06_PY
+"""Second program for which_sensor.py, from the published axes of the whale (Aw), without its code. The posture is the same, the count is not. Usage: python3 -B experiments/which-sensor/check.py S06_DIR S06_PY
 
 A full turn is counted at the back: the whale passes upside down between two upright moments, and has come up by the other side.
 No filter: means of half a second of the axes Aw. Ends of the records are read from the table in S06_PY."""
