@@ -2745,6 +2745,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1365 · Calls and the moon](moon/README.md)
 
+[T-2646 · The results on S06 with every known error out at once](all-repairs/README.md)
+
 [T-1459 · Calls through a day](session-trend/README.md)
 
 [T-1982 · Catalogue metadata vs coda-acoustic unit labels](../theories/failed/catalogue-unit-fingerprint.md) · [plan](dominica-unit-metadata-acoustic-plan.md) · [scorer](dominica-unit-metadata-acoustic.py) · [independent check](dominica-unit-metadata-acoustic-check.py) · [catalogue-order diagnostics](dominica-unit-metadata-diagnostics.py)
