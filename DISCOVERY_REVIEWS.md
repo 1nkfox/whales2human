@@ -5,6 +5,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-24 · @loglapa · [#2667](https://github.com/DenisSergeevitch/whales2human/pull/2667) · No discovery changed. T-2667 · [Rhythm and changes in vertical pace](theories/failed/paired-surprise.md) lost to always raising the forecast. No progress check changed.
+
 *Reviewed 2026-12-24 in [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498). No discovery changed and the progress bar is unchanged. [The beat of resting humpbacks](theories/current/hump-heart.md): a planned prediction about the heartbeat of [T-1773](theories/current/sleeping-heart.md) held in another kind of whale. No call between whales.*
 
 *Reviewed 2026-12-24 in [#2479](https://github.com/DenisSergeevitch/whales2human/pull/2479). No discovery changed and the progress bar is unchanged. [One rule for the sides of whales?](theories/failed/side-rule.md): a planned prediction failed on humpbacks. No call between whales.*
