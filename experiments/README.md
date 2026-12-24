@@ -2103,6 +2103,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
+[T-2205 · Tapering raised false assignments for absent names](id-taper.md)
+
 [T-2243 · Agreement between frequency bands admitted more false splits](id-bandagreement.md)
 
 [T-2232 · Exclusion costs did not consistently screen missing pulse partners](id-edgecost.md)
