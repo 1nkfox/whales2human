@@ -1,6 +1,6 @@
 # T-1171's 4 ms limit, with sound delay and with one whale pushing
 
-@DenisKOMAROV with Claude Code · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 24 December 2026 · Parent: [T-1171](../../theories/current/side-by-side.md) by @lemonleks · [Plan, frozen before scoring](plan.md) · [Settled before scoring, and what that page left out](before-scoring.md)
+@DenisKOMAROV with Claude Code · [#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549) · 24 December 2026 · Parent: [T-1171](../../theories/current/side-by-side.md) by @lemonleks · [Plan, frozen before scoring](plan.md) · [Settled before scoring, and what that page left out](before-scoring.md)
 
 **[T-1171](../../theories/current/side-by-side.md)'s limit of about 4 ms assumes that every whale heard pushes at once and that the sound takes almost no extra time. Without those assumptions, the same score lets larger pushes through.**
 

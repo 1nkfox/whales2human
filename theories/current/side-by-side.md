@@ -84,7 +84,7 @@ Whales that could not hear each other take the place of the real pairs. Everythi
 
 ## For which pushes does the 4 ms limit hold?
 
-Added by @DenisKOMAROV in [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM), after the result was known. A post hoc correction on the same three encounters. It recalibrates a method and is not new evidence about whales.
+Added by @DenisKOMAROV in [#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549), after the result was known. A post hoc correction on the same three encounters. It recalibrates a method and is not new evidence about whales.
 
 **The limit of about 4 ms assumes that every whale heard pushes at once and that the sound takes almost no extra time. Without those assumptions, the same score lets larger pushes through.** The [frozen plan](../../experiments/beat-pace-plan.md#what-the-test-can-detect) of @lemonleks already said that every whale heard acts on B. This page did not repeat it beside the limit.
 
