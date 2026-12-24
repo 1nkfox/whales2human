@@ -1,6 +1,7 @@
 """Two producer histories for the same S429C arrival pairs. See paths-plan.md."""
 
 import hashlib
+from collections import Counter
 import sys
 from pathlib import Path
 
@@ -72,7 +73,7 @@ def interpolate(points, t, pos):
     return np.column_stack([np.interp(points, t, v) for v in pos.T])
 
 
-def continuous(tracks, times, own, local, third, c):
+def continuous(tracks, times, own, local, third, c, report):
     emit = times[np.arange(len(own)), own] - 5 / c
     peak = []
     for k, (clock, rec) in enumerate(tracks):
@@ -82,13 +83,14 @@ def continuous(tracks, times, own, local, third, c):
             max(norm(interpolate(knots, t, pos) - interpolate(knots, clock, rec)))
         )
     floor = min(third[:, 1])
-    print(
+    report(
         f"continuous near max {max(peak):.6f} third lower bound {floor:.6f} m",
         "PASS distance" if max(peak) <= 15 < floor else "FAIL distance",
     )
+    return max(peak) <= 15 < floor
 
 
-def check(mode, tracks, times, rec, own, sources, c, p, fails):
+def check(mode, tracks, times, rec, own, sources, c, p, fails, report):
     row = np.arange(len(own))
     maxima = [speed(t, w) for t, w in tracks]
     errors = []
@@ -120,20 +122,22 @@ def check(mode, tracks, times, rec, own, sources, c, p, fails):
     ]
     if home > 15 or other <= 15 or max(errors) > 1e-6 or zmin < 0:
         bad.append("geometry")
-    print(
+    report(
         mode,
         "max m/s",
         " ".join(f"{v:.6f}" for v in maxima),
         f"home max {home:.4f} third min {other:.4f} err ns {1e9 * max(errors):.4f}",
         "FAIL " + ",".join(bad) if bad else "PASS",
     )
+    return bad
 
 
-def model(raw, idx, n, exact, c, p):
+def model(raw, idx, n, exact, c, p, report=print):
     times = np.column_stack([t[k] for (t, z), k in zip(raw, idx)])
     lag = times[:, 1] - times[:, 0]
     own = (np.arange(len(lag)) < n).astype(int)
-    assert np.all(np.sign(lag) == 1 - 2 * own)
+    if np.any(np.sign(lag) != 1 - 2 * own):
+        return ["lag"]
     gap = abs(lag)
     if not exact:
         gap[:] = (gap.min() + gap.max()) / 2
@@ -143,6 +147,8 @@ def model(raw, idx, n, exact, c, p):
     D = c * gap
     R = D + 10
     za, zb = [z[k] for (t, z), k in zip(raw, idx)]
+    if np.any(R < abs(za - zb)):
+        return ["depth"]
     half = np.sqrt(R**2 - (za - zb) ** 2) / 2
     zero = np.zeros_like(half)
     rec = np.stack(
@@ -157,11 +163,11 @@ def model(raw, idx, n, exact, c, p):
     translation = (third[n - 1, 0] - third[n, 0]) / 2
     for w in rec, local, third:
         w[n:, ..., 0] += translation
-    print(
+    report(
         f"c {c} p {p} max shift ms {1000 * abs(adjust).max():.6f} translation {translation:.6f}"
     )
     tracks = [(times[:, k], rec[:, k]) for k in range(2)]
-    check("paired", tracks, times, rec, own, (local, third), c, p, [])
+    check("paired", tracks, times, rec, own, (local, third), c, p, [], report)
     fails = []
     for k in range(2):
         tracks[k], vertical, short, peak = fill(*raw[k], idx[k], *tracks[k])
@@ -170,11 +176,27 @@ def model(raw, idx, n, exact, c, p):
         if short:
             fails.append(f"capacity-{k}={short}")
         if p == 30 and c == 1400:
-            print(
+            report(
                 f"receiver {k} extra depths {len(tracks[k][0]) - len(lag)} peak vertical {peak:.6f} m/s"
             )
-    check("all   ", tracks, times, rec, own, (local, third), c, p, fails)
-    continuous(tracks, times, own, local, third, c)
+    bad = check("all   ", tracks, times, rec, own, (local, third), c, p, fails, report)
+    if not continuous(tracks, times, own, local, third, c, report):
+        bad.append("distance")
+    return bad
+
+
+def clocks(a, b, chains):
+    labels = [maker.maker(a, b, s) for s in chains]
+    told = np.array([name is not None for name in labels])
+    sign = np.array([1 if name == "a" else -1 for name in labels])[told]
+    t, lag = np.array([np.median(s, 0) for s in chains])[told].T
+    mid = (t.min() + t.max()) / 2
+    grid = [
+        (o, q) for o in np.arange(-1, 1.001, 0.02) for q in np.arange(-50, 51, 5) * 1e-6
+    ]
+    winners = np.all(maker.signs(t, lag) == sign, axis=1)
+    assert len(t) == 45 and sum(winners) == 27
+    return mid, np.array(grid)[winners]
 
 
 def main(path):
@@ -197,7 +219,21 @@ def main(path):
     for exact in (False, True):
         for c in (1400, 1500):
             for p in (30, 20, 50):
-                model([(a, za), (b + 0.543427083, zb)], (i, j), n, exact, c, p)
+                bad = model([(a, za), (b + 0.543427083, zb)], (i, j), n, exact, c, p)
+                assert "lag" not in bad and "depth" not in bad
+    mid, grid = clocks(a, b, chains)
+    for c in (1400, 1500):
+        results = Counter()
+        for o, q in grid:
+            aligned = mid + (b - mid - o) / (1 + q)
+            bad = model(
+                [(a, za), (aligned, zb)], (i, j), n, True, c, 30, lambda *args: None
+            )
+            status = ",".join(bad) if bad else "PASS"
+            if not bad:
+                print(f"c {c} exact p 30 PASS o {o:.2f} q {q * 1e6:.0f} ppm")
+            results[status] += 1
+        print(f"c {c} exact p 30 clocks {len(grid)}", dict(results))
 
 
 if __name__ == "__main__":
