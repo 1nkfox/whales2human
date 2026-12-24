@@ -53283,3 +53283,19 @@ python3 -I $E/review_check.py S19A.csv S120.csv S06
 ```
 
 Each prints its text file exactly, in two minutes or less. Fixed seeds, no manual step. Expect 14 dates, 22 tags and 5 families, and at one coda in three with 8 plays a day 10, 12 and 18 days (`plays.py`), 11, 12 and 18 (`check.py`), 11, 13 and 18 (`review_check.py`).
+
+## Surely another whale
+
+[T-2671](../theories/current/surely-other.md) asks whether one whale read with two pulse spacings makes the link between "different" whales of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310). It needs numpy and 1 MB of tables, which `fetch.sh` takes from #2389 at `36414cc2` and checks. No audio.
+
+```sh
+sh experiments/surely-other/fetch.sh DATA
+python3 experiments/surely-other/other.py check DATA    # a second, the counts known before
+python3 experiments/surely-other/other.py gates DATA    # 90 s, made-up worlds
+python3 experiments/surely-other/other.py score DATA    # 30 s
+python3 experiments/surely-other/after.py DATA          # 30 s, looked at after the score
+python3 experiments/surely-other/bands.py DATA          # 15 s, after the review
+python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cut tracks of @abarsegov from judged.csv
+```
+
+Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
