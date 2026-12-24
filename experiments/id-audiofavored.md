@@ -58,12 +58,12 @@ Raw orientation indicators are averaged over two galleries per set.
 
 ## Replay
 
-The script checks the #2141 components, #1754 profiles, audioabsent
+The script checks the #2534 components, #1754 profiles, audioabsent
 d9db9feeb comparisons and [S01](../SOURCES.md#s01-dominica-dialogues)
 catalogue. It verifies both cosine margins and checks classifications
 with unit-vector Euclidean distances. Credit to the Dominica Sperm
 Whale Project, Sharma et al. and Paradise et al. [S07](../SOURCES.md#s07-wham-clips).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiofavored.py ../inputs ../research-id-audioabsent/experiments/id-audioabsent-comparisons.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiofavored.py ../inputs experiments/id-audioabsent-comparisons.csv
 ```
