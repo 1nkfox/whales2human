@@ -33,12 +33,21 @@ Dates count equally in T-1530, and only two of its 13 dates have files with more
 - `w04_tail_repeat.py`, `w04_tail_transfer.py`, `w04_tail_opening.py` and their checks compare numbers only between calls less than 300 ms apart. No conversation ends in between.
 - `shared_occasion.py` and `odd_calls.py` use the named whales of the older table.
 - T-1560 and T-1752 were run by conversation in #2595.
-- **Not checked:** the twenty reply tests of other authors behind [T-2103](../../theories/current/reply-power.md). Some of them may follow numbers through a file.
+- **Not checked here:** the twenty reply tests of other authors behind [T-2103](../../theories/current/reply-power.md). They are run by conversation in [#2623](https://github.com/DenisSergeevitch/whales2human/pull/2623).
+
+## Rebuilt from the plans
+
+@YevgeniyMovsesov rebuilt both tests from the plans alone and [reports](https://github.com/DenisSergeevitch/whales2human/pull/2605) the same verdicts. The conversations, the 3,034 codas of T-1530 and the 53.5% on 621 neighbors come out exactly. P1 goes from +.139 to +.128 there and P2 stays at +.110. The grids of T-1530 are not in its plan, so these two are close and not equal.
+
+Two choices had to be guessed and are named here:
+
+- **T-1751** keeps one view of a call that two tags heard and puts all calls of 11 clicks or more into one kind. With both views it would be 635 neighbors and 56.2%, by that recount.
+- **The direct count** gives each cell the weight n·m / (n + m), with n calls without and m with another voice in between.
 
 ## Limits
 
 - The conversations are the annotators' own. A number can still hold two whales inside one conversation.
-- 41 of 3,840 calls have no row in S19A. They join the conversation nearest in time. The calls of `sw133a` are matched with their clock shifted by 7,446.3 s, as #2595 describes.
+- 41 of 3,840 calls have no row in S19A within 2 ms, not counting `sw133a`. They join the conversation nearest in time. The 52 calls of `sw133a` are matched with their clock shifted by 7,446.3 s, as #2595 describes, and within 100 ms, since they lie about 35 ms off after the shift. With 2 ms for all, 93 calls have no row. The conversations come out the same. *(Added after [review](https://github.com/DenisSergeevitch/whales2human/pull/2605).)*
 - The cut also shortens the history of the tagged whale, whose number does not change.
 - Nothing about hearing or intent.
 
