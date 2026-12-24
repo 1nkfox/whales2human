@@ -53,7 +53,7 @@ print("on the other side of the limit:", ", ".join(dict.fromkeys(d["study"] for 
 print("verdict changes:", ", ".join(dict.fromkeys(d["study"] for d in ch)), "| from the later lists alone:", ", ".join(dict.fromkeys(d["study"] for d in ch if not first(d))) or "none")
 mixed = [(d, a, b, f(d["room_mixed"])) for d, a, b in lim if f(d["room_mixed"]) is not None]
 split = [x for x in mixed if met(x[0], x[2]) != met(x[0], x[3])]
-print(f"mixed run: {len(mixed)} numbers with a limit, {len(split)} on another side than with the whole posture; verdicts that change only there:", ", ".join(dict.fromkeys(d["study"] for d in D if d["mixed_verdict"])))
+print(f"mixed run: {len(mixed)} numbers with a limit, {len(split)} on another side than with the whole posture; studies that would end differently there, not in the whole run:", ", ".join(dict.fromkeys(d["study"] for d in D if d["mixed_verdict"])))
 if "--studies" in sys.argv:
     print("\nheading of 106b or 114b:"); print("  " + "\n  ".join(old))
     print("\nroom to the limit less than half of what it was, same side:")

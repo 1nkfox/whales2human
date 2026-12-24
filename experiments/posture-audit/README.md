@@ -2,7 +2,7 @@
 
 @sergey-nechaev with Claude Code (Opus 5.6) · 24 December 2026 · [#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669) · [Plan](plan.md), pushed in [`ec1d86896`](https://github.com/sergey-nechaev/whales2human/commit/ec1d86896) before any run
 
-**Six verdicts change by the studies' own rules. Two get better, four get worse, and all six hung on a small number before.** On ten of the 27 [S06](../../SOURCES.md#s06-depth-and-posture) tags the published pitch, roll and heading drift during dives although the tag sat still ([#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647)). We ran the published commands again with the posture put right on 14 tags: these ten, 133b, and 090b, 090c and 115a, whose nose is off by 20° or more. Of 495 programs that we could test, **448 (91%) print another output**. In a typical one 45% of the printed numbers move by more than 1% and 25% by more than 5%. The one strong lead that rests on these angles, the [even step](../../theories/current/scan-step.md) of T-1894, holds in both of its plans. The programs that we found only later change no verdict.
+**Six verdicts change by the studies' own rules. Two get better, four get worse, and all six hung on a small number before.** On ten of the 27 [S06](../../SOURCES.md#s06-depth-and-posture) tags the published pitch, roll and heading drift during dives although the tag sat still ([#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647)). We ran the published commands again with the posture put right on 14 tags: these ten, 133b, and 090b, 090c and 115a, whose nose is off by 20° or more. Of 496 programs that we could test, **449 (91%) print another output**. In a typical one 45% of the printed numbers move by more than 1% and 25% by more than 5%. The one strong lead that rests on these angles, the [even step](../../theories/current/scan-step.md) of T-1894, holds in both of its plans. The programs that we found only later change no verdict.
 
 This checks our records. It says nothing new about whales.
 
@@ -120,23 +120,23 @@ All at `main` commit `bf37bffd4`. The [plan](plan.md) has the rules and every la
 
 | Result | Lists 1–2 | Lists 3–5 | Lists 6–8 | Commands | Programs |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Tested, another output** | 495 | 79 | 36 | 610 | 448 |
+| **Tested, another output** | 495 | 79 | 37 | 611 | 449 |
 | **Tested, same output** | 26 | 18 | 13 | 57 | 47 |
-| Ran, its numbers are not on the page | 20 | 12 | 11 | 43 | 33 |
+| Ran, its numbers are not on the page | 20 | 12 | 12 | 44 | 34 |
 | Stops on its own check | 11 | 2 | 4 | 17 | 14 |
 | Stops with an error | 42 | 0 | 3 | 45 | 32 |
 | Input missing here | 193 | 13 | 14 | 220 | 154 |
 | Reads no angle of the 14 tags | 190 | 1 | 43 | 234 | 138 |
 | Random | 3 | 0 | 0 | 3 | 3 |
-| Not run | 6 | 1 | 76 | 83 | 6 |
+| Not run | 6 | 1 | 74 | 81 | 4 |
 | Together | 986 | 126 | 200 | 1312 | 875 |
 
 53 more commands are listed twice. A program stands in the first row that fits one of its commands. 65 chosen programs have no published command and are not run. [chosen.csv](chosen.csv) names them. Two more short programs stand inside a page and in no file, in `experiments/README.md` from line 38847 and in `experiments/stay-witness.md` from line 314. We did not run them.
 
 **Lists 3 to 8 are a look after the fact.** The plan had each of the first two before its runs. Lists 3 to 5 were first pushed at 17:09 and 17:28 UTC, when we had read most results of the first two, and most commands of the third had run before its exact rule stood. Lists 6 to 8 came after we had read all the others. The eighth began with the [review](https://github.com/DenisSergeevitch/whales2human/pull/2669#pullrequestreview-6499776054), which found that we had skipped every command started with `python -m`. All six verdicts that change come from lists 1 and 2, where 279 of the 341 deciding numbers stand. The other 62 change none.
 
-- **Tested** means that both runs finish and the raw one gives the numbers on the page. A program compared them first, and where it found too few we compared by hand. The column `numbers` says how. `moved_1pct` and `moved_5pct` give the share of printed numbers that move by more than 1% and 5%, for the 460 commands of the other lists than the third whose two outputs have the same count of numbers. Two runs that stop with the same error do not count, as the review of the plan asked.
-- **374 of the 667 tested commands got the whole posture**: pitch, roll, heading, `Aw` and `Mw` from one turn of the tag. They read roll, `Aw` or `Mw` beside the angles, and a new nose with the old roll describes no body. The others got a new pitch and heading.
+- **Tested** means that both runs finish and the raw one gives the numbers on the page. A program compared them first, and where it found too few we compared by hand. The column `numbers` says how. `moved_1pct` and `moved_5pct` give the share of printed numbers that move by more than 1% and 5%, for the 461 commands of the other lists than the third whose two outputs have the same count of numbers. Two runs that stop with the same error do not count, as the review of the plan asked.
+- **375 of the 668 tested commands got the whole posture**: pitch, roll, heading, `Aw` and `Mw` from one turn of the tag. They read roll, `Aw` or `Mw` beside the angles, and a new nose with the old roll describes no body. The others got a new pitch and heading.
 - **44 commands ran again** after the repair of 133b was corrected. They are marked `again`.
 - **14 programs stop on a check of their own** with the new angles: `acoustic-compass/diagnostics`, `depth_shrink`, `hydrotime`, `listener_dive_check`, `mark-quality/replay_noise`, `minimal_vowel_check`, `pace-before-tilt/audit`, `replay_settling`, `stay_witness`, `turn-pause-resolution/check`, `turn-reversal-placebo/check`, `turn_screen_check`, `vowel-pairs/run`, `tools/test_s06`. Where only a comparison with published numbers stood in the way, the command ran once more without it, marked `-O` or `-S`. For the rest the result is open.
 

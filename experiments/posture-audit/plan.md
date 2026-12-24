@@ -148,3 +148,9 @@ I had read all results when I wrote this. The lists and the rule for a changed v
 - `shape_off.py` and `shape_rests.py` of `sleeping-heart`, commands 7043 and 7044, had not finished when I wrote this and count as not run.
 
 **Numbers corrected by hand.** I compared every value in `decisions.csv` with the stored output of the command it names. About twenty that I had typed were wrong, and the main numbers of T-931 were missing. None of them changes a verdict.
+
+## Changed on 24 December 2026, 19:41 to 20:00 UTC, after the first push of the results
+
+- **Two commands more.** `shape_off.py` and `shape_rests.py` of `sleeping-heart` (7043, 7044) have finished. The second gives all 41 lines that its author committed. With the posture put right 25 of the 28 long rests and 4 stretches off the whale still stand above their copies. The first draws its random copies in another order when all tags run together. It gives 79 of 100 windows at rest where the page has 80, before and after the repair, so it counts as run and not as tested.
+- **Two faults of `run.py`.** It called two outputs different when only a printed loading time differed, in four of the `thirty`. For 0397 it did not compare the tables that the program writes, so it said "same output" where three lines in each of three tables differ. `commands.csv` had both right. We then compared what `run.py` would say with the table for the 654 tested commands whose two outputs we keep, and they agree.
+- **Names.** Six studies on the page, and 21 in `decisions.csv`, stood under T numbers that the log does not know. They go by their pull request now.

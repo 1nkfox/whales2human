@@ -104,6 +104,6 @@ Between two slips of the tag all dives share one nose. We call this a stay. Does
 - The first run met its three predictions, one of them only just. 144 of 150 dives could be read, and 694 of 810 planted turns were found. Pressure and tail beats agree on the side (r = 0.42 where 0.4 was asked).
 - An error of the roll alone does not show in the pressure.
 - Of 19.4 marked hours in T-1632 our nose is within 10 degrees in 5.8. So a mark there does not prove that the tag moved.
-- **Which published results change** is a study of its own. [T-2669](../experiments/posture-audit/README.md) ran 495 programs again, and six verdicts change ([#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669)).
+- **Which published results change** is a study of its own. [T-2669](../experiments/posture-audit/README.md) ran 496 programs again, and six verdicts change ([#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669)).
 
 [Commands](../experiments/README.md#posture-that-drifts) · [Plan](../experiments/nose-axis/plan.md) · Outputs: [first run](../experiments/nose-axis/output.txt), [slides](../experiments/nose-axis/slide.txt), [second program](../experiments/nose-axis/second.txt), [repair](../experiments/nose-axis/frame.txt), [heading](../experiments/nose-axis/heading.txt), [mixed angles](../experiments/nose-axis/mix.txt) · Source: [S06](../SOURCES.md#s06-depth-and-posture)

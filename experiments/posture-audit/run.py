@@ -138,6 +138,7 @@ def run(line, mode, data, where, flat=False):
             for x in (folder, data, where):
                 s = s.replace(os.path.realpath(x), "").replace(str(x), "")
             s = re.sub(r"\b\d+(\.\d+)?\s*(s|sec|secs|seconds|min|minutes)\b(?=[^a-z]|$)(?=.*(elapsed|took|time))", "", s)
+            s = re.sub(r"(?mi)^(\s*(?:loaded \d+ tags in|runtime)) \d+ s\b", r"\1", s)
             return re.sub(r"(elapsed|took|runtime|wall)[^\n]*", "", s)
 
         return p.returncode, clean(p.stdout), {k: clean(v) for k, v in tables.items()}, fields
