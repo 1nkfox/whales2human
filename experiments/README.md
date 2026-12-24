@@ -52936,3 +52936,16 @@ depend on the version of `torch` (2.16, CPU, here). Expected output: [gate.txt](
 [attack.txt](coda-delay/attack.txt), [describe.txt](coda-delay/describe.txt) (starts with gate 1), [posthoc.txt](coda-delay/posthoc.txt),
 [check.txt](coda-delay/check.txt), [network-gate.txt](coda-delay/network-gate.txt), [network.txt](coda-delay/network.txt) and
 [network-long.txt](coda-delay/network-long.txt). `check.py` uses other random shifts, so its shares for unlinked whales differ by about .001.
+
+## T-2631 · Cross-ocean leave-one-gap-out coda tempo elasticity
+
+[Plan](cross-ocean-gap-elasticity/plan.md) · [Result](../theories/current/cross-ocean-gap-elasticity.md) · [#2631](https://github.com/DenisSergeevitch/whales2human/pull/2631). Keep the five pinned CSVs (`pacific_coda_data.csv`, `med.csv`, `DominicaCodas.csv`, `s03_galapagos_2023.csv`, `S19A.csv`) in an external directory `$D`.
+
+```sh
+python3 -I experiments/cross-ocean-gap-elasticity/score.py --self-test
+python3 -I experiments/cross-ocean-gap-elasticity/score.py --data-dir "$D" --out "$OUT/t2631.json"
+python3 -I experiments/cross-ocean-gap-elasticity/check.py --data-dir "$D" --primary-json "$OUT/t2631.json"
+```
+
+Expect `SELF-TEST PASS`, `VERDICT: UNIFORM_OR_NULL (stiff_pass=['S02', 'S01'], single_universal_sign=True, even_vs_uneven_sig=['S782M'])` (`S02` all `diff_last = −0.206`, `p = .0003`, `>0.05 s`: `−0.266`, guarded `even_vs_uneven` unpaired `−0.448, p = .0001` / paired `−0.580, p = .0361`; `S01` all `−0.178`, `p = .0040`, `>0.05 s`: `−0.180`, `1+1+3` per-gap `[1.153, 1.066, 0.531, 0.709]`, `g2-g3 = +0.535, p = .0001`; `S782M` all `−0.463`, `p = .0054`, `>0.05 s`: `−0.125`, guarded `even_vs_uneven` unpaired `−0.807, p = .0552`; `S03` all `−0.032`; `S19A` all `−0.373`, `p = .0146`, `1+1+3` `[1.117, 1.131, 0.590, 0.520]`), and `INDEPENDENT_CHECK PASS (5 catalogues, max_abs_diff=9.437e-16 < 1e-9)`.
+
