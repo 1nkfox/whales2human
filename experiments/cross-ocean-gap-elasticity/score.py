@@ -395,6 +395,96 @@ def self_test() -> None:
     print(f"SELF-TEST PASS: indep beta_int={r_ind['beta_interior']:+.3f}; planted stiff-ending beta_int={r_stiff['beta_interior']:+.3f}, beta_last={r_stiff['beta_last']:+.3f}, diff_last={r_stiff['diff_last']:+.3f} (p={r_stiff['p_diff_last']:.5f})")
 
 
+def per_gap_113(rows: list[dict], seed: int = 20261224) -> dict:
+    """Per-gap leave-one-gap-out elasticity for 4-gap (5-click) 1+1+3 cells."""
+    cells: dict[tuple[str, str, str], list[list[float]]] = defaultdict(list)
+    for r in rows:
+        if r["ctype"] == "1+1+3" and len(r["logs"]) == 4:
+            cells[(r["date"], r["group"], r["ctype"])].append(r["logs"])
+    by_d: dict[str, list[np.ndarray]] = defaultdict(list)
+    n_cells = 0
+    for (dt, grp, ct), sub in sorted(cells.items()):
+        if len(sub) < MIN_CELL_N:
+            continue
+        L = np.asarray(sub, dtype=np.float64)
+        rs = L.sum(axis=1)
+        bs = np.empty(4, dtype=np.float64)
+        ok = True
+        for j in range(4):
+            y = L[:, j]
+            tm = (rs - y) / 3.0
+            tc = tm - tm.mean()
+            vt = float(np.dot(tc, tc))
+            if vt <= 1e-12:
+                ok = False
+                break
+            bs[j] = float(np.dot(tc, y - y.mean()) / vt)
+        if ok:
+            by_d[dt].append(bs)
+            n_cells += 1
+    dates = sorted(by_d.keys())
+    if not dates:
+        return {"n_cells": 0, "n_dates": 0}
+    mat = np.array([np.mean(by_d[d], axis=0) for d in dates])
+    d12 = mat[:, 0] - mat[:, 1]
+    d23 = mat[:, 1] - mat[:, 2]
+    return {
+        "n_cells": n_cells,
+        "n_dates": len(dates),
+        "betas": [float(v) for v in mat.mean(axis=0)],
+        "diff_1_2": float(d12.mean()),
+        "p_1_2": two_sided_sign_flip_p(d12, seed=seed),
+        "diff_2_3": float(d23.mean()),
+        "p_2_3": two_sided_sign_flip_p(d23, seed=seed + 1),
+    }
+
+
+def even_vs_uneven_diff_last(rows: list[dict], seed: int = 20261224) -> dict:
+    """Compare even vs uneven diff_last across dates (unpaired date permutation + paired shared-date sign-flip)."""
+    def date_dl(sub_rows: list[dict]) -> dict[str, float]:
+        cells: dict[tuple[str, str, str, int], list[list[float]]] = defaultdict(list)
+        for r in sub_rows:
+            cells[(r["date"], r["group"], r["ctype"], len(r["logs"]))].append(r["logs"])
+        by_d: dict[str, list[float]] = defaultdict(list)
+        for (dt, grp, ct, m), sub in sorted(cells.items()):
+            if len(sub) < MIN_CELL_N:
+                continue
+            el = cell_elasticities(np.asarray(sub, dtype=np.float64))
+            if el is not None:
+                by_d[dt].append(el[2] - el[1])
+        return {d: float(np.mean(v)) for d, v in by_d.items()}
+
+    ev = date_dl([r for r in rows if r["rhythm"] == "even"])
+    un = date_dl([r for r in rows if r["rhythm"] == "uneven"])
+    if not ev or not un:
+        return {"n_even_dates": len(ev), "n_uneven_dates": len(un), "n_shared_dates": 0}
+    ev_v = np.array(list(ev.values()))
+    un_v = np.array(list(un.values()))
+    unpaired_diff = float(un_v.mean() - ev_v.mean())
+    # Permutation test on unpaired date means
+    rng = np.random.default_rng(seed)
+    pool = np.concatenate([un_v, ev_v])
+    nu = len(un_v)
+    cnt = 0
+    for _ in range(N_FLIPS_LARGE):
+        perm = rng.permutation(pool)
+        if abs(float(perm[:nu].mean() - perm[nu:].mean())) >= abs(unpaired_diff) - 1e-15:
+            cnt += 1
+    p_unpaired = float((1 + cnt) / (N_FLIPS_LARGE + 1))
+
+    shared = sorted(set(ev.keys()) & set(un.keys()))
+    paired_diffs = np.array([un[d] - ev[d] for d in shared])
+    return {
+        "n_even_dates": len(ev),
+        "n_uneven_dates": len(un),
+        "unpaired_diff_uneven_minus_even": unpaired_diff,
+        "p_unpaired": p_unpaired,
+        "n_shared_dates": len(shared),
+        "paired_diff_uneven_minus_even": float(paired_diffs.mean()) if len(shared) else math.nan,
+        "p_paired": two_sided_sign_flip_p(paired_diffs, seed=seed + 2) if len(shared) else 1.0,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true")
@@ -407,7 +497,14 @@ def main() -> int:
     if not args.data_dir:
         ap.error("--data-dir required")
 
-    out: dict = {"cohorts": {}, "min_ici_gt_005": {}, "s01_uneven_excl_113": {}, "verdict": ""}
+    out: dict = {
+        "cohorts": {},
+        "min_ici_gt_005": {},
+        "even_vs_uneven": {},
+        "per_gap_113": {},
+        "s01_uneven_excl_113": {},
+        "verdict": "",
+    }
     for key in ["S02", "S782M", "S01", "S03", "S19A"]:
         rows = load_cohort(key, args.data_dir)
         rows05 = [r for r in rows if r["min_ici"] > 0.050]
@@ -421,6 +518,9 @@ def main() -> int:
             "even": score_subset([r for r in rows05 if r["rhythm"] == "even"], run_shuf=False),
             "uneven": score_subset([r for r in rows05 if r["rhythm"] == "uneven"], run_shuf=False),
         }
+        out["even_vs_uneven"][key] = even_vs_uneven_diff_last(rows)
+        if key in ("S01", "S19A"):
+            out["per_gap_113"][key] = per_gap_113(rows)
         if key == "S01":
             u_no113 = [r for r in rows if r["rhythm"] == "uneven" and r["ctype"] != "1+1+3"]
             u_no113_05 = [r for r in rows05 if r["rhythm"] == "uneven" and r["ctype"] != "1+1+3"]
@@ -433,30 +533,41 @@ def main() -> int:
     oceans = ["S02", "S782M", "S01", "S03"]
     stiff_pass = []
     any_sig_pass = []
+    all_signs = []
+    ev_un_sig = []
     for k in oceans:
         a = out["cohorts"][k]["all"]
         a05 = out["min_ici_gt_005"][k]["all"]
+        if a["n_dates"] > 0:
+            all_signs.append(1 if a["diff_last"] > 0 else -1)
         if a["n_dates"] > 0 and a["p_diff_last"] <= 0.0125 and abs(a["diff_last"]) >= 0.15:
             if a05["n_dates"] > 0 and a05["p_diff_last"] <= 0.025 and (a05["diff_last"] * a["diff_last"] > 0):
                 any_sig_pass.append(k)
                 if a["diff_last"] < 0:
                     stiff_pass.append(k)
+        eu = out["even_vs_uneven"][k]
+        if eu.get("n_even_dates", 0) > 0 and eu.get("n_uneven_dates", 0) > 0:
+            if abs(eu["unpaired_diff_uneven_minus_even"]) >= 0.15 and eu["p_unpaired"] <= 0.0125:
+                ev_un_sig.append(k)
 
+    single_universal_sign = len(set(all_signs)) == 1
     if len(stiff_pass) >= 3:
         verdict = "UNIVERSAL_STIFF_ENDING"
-    elif len(any_sig_pass) >= 2:
+    elif (len(any_sig_pass) >= 2 and not single_universal_sign) or len(ev_un_sig) >= 1:
         verdict = "ARCHITECTURE_DEPENDENT"
     else:
         verdict = "UNIFORM_OR_NULL"
     out["verdict"] = verdict
+    out["single_universal_sign_all4"] = single_universal_sign
     out["oceans_stiff_pass"] = stiff_pass
     out["oceans_any_sig_pass"] = any_sig_pass
+    out["oceans_even_vs_uneven_sig"] = ev_un_sig
 
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(out, indent=2), encoding="utf-8")
 
-    print(f"VERDICT: {verdict} (stiff_pass={stiff_pass}, any_sig_pass={any_sig_pass})")
+    print(f"VERDICT: {verdict} (stiff_pass={stiff_pass}, single_universal_sign={single_universal_sign}, even_vs_uneven_sig={ev_un_sig})")
     for k in ["S02", "S782M", "S01", "S03", "S19A"]:
         for sub in ["all", "even", "uneven"]:
             r = out["cohorts"][k][sub]
@@ -467,6 +578,12 @@ def main() -> int:
         r05 = out["min_ici_gt_005"][k]["all"]
         if r05["n_dates"] > 0:
             print(f"  {k:5s} min_ICI>0.05 all ({r05['n_cells']:3d}c/{r05['n_dates']:3d}d): diff_last={r05['diff_last']:+.3f} p={r05['p_diff_last']:.4f} | diff_first={r05['diff_first']:+.3f} p={r05['p_diff_first']:.4f}")
+        eu = out["even_vs_uneven"][k]
+        if eu.get("n_even_dates", 0) > 0 and eu.get("n_uneven_dates", 0) > 0:
+            print(f"  {k:5s} even_vs_uneven: unpaired={eu['unpaired_diff_uneven_minus_even']:+.3f} (p={eu['p_unpaired']:.4f}, {eu['n_uneven_dates']}u vs {eu['n_even_dates']}e) | paired ({eu['n_shared_dates']}d)={eu['paired_diff_uneven_minus_even']:+.3f} (p={eu['p_paired']:.4f})")
+    for k in ("S01", "S19A"):
+        pg = out["per_gap_113"][k]
+        print(f"  {k:5s} 1+1+3 per-gap ({pg['n_cells']}c/{pg['n_dates']}d): betas={[round(x, 3) for x in pg['betas']]} | g1-g2={pg['diff_1_2']:+.3f} (p={pg['p_1_2']:.4f}) | g2-g3={pg['diff_2_3']:+.3f} (p={pg['p_2_3']:.4f})")
     s_no = out["s01_uneven_excl_113"]["all"]
     s_no05 = out["s01_uneven_excl_113"]["min_ici_gt_005"]
     print(f"S01 uneven excl 1+1+3: all ({s_no['n_cells']}c/{s_no['n_dates']}d) diff_last={s_no['diff_last']:+.3f} p={s_no['p_diff_last']:.4f} | >0.05 ({s_no05['n_cells']}c/{s_no05['n_dates']}d) diff_last={s_no05['diff_last']:+.3f} p={s_no05['p_diff_last']:.4f}")
