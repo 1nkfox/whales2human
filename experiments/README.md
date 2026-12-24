@@ -2659,6 +2659,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1152 · ADEON acceleration forecast](adeon-onsets/) · [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) · [All test dates and losses of the second track](adeon-onsets/results/days.csv)
 
+[T-1152 follow-up · ADEON cross-station worksheet alerts](adeon-paired-alerts/) · 10 joint hours versus 9.33 expected. Fifteen cells were informative, and the fixed margins capped the excess at +1.29 per 100 alerts. Verify a reachable target before scoring a new paired panel.
+
 [T-1152 follow-up · Consecutive ADEON flags without manual confirmation](adeon-alert-runs/README.md) · [#2361](https://github.com/DenisSergeevitch/whales2human/pull/2361)
 
 See [the acoustic time-order check](watkins-reunion/README.md) and [behavioral limits](../theories/current/watkins-reunion.md) for the historic reunion and matched counts.
