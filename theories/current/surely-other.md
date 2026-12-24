@@ -60,7 +60,7 @@ For comparison, 15.8% of whales one to three days apart are that close, and abou
 
 **In 2023 the closeness is what misreading would give.** The pairs without an anchor are much closer in direction, also from 6 to 12 degrees, where the tracker interferes less (+7.5 points over whales of other days, 3.5 to 11.7). By the upper estimate misreading makes +0.17 (0.11 to 0.23) of the +0.23 (-0.04 to +0.56) of this season, **so in 2023 it may be all of the link.** Whales that keep close company would look the same. The share of true returns comes out at 114% in this season, so these values are too low if anything. The slopes point the same way, but their difference, +0.26 (-0.72 to +0.69), is far from sure.
 
-With the stricter anchor the lower end of "at least" is +0.13 in 2023, below the mark of the plan for "refuted", +0.15. In the count of @siriusfreak it passes on all dates and fails without the largest. We get that too if the mark is half of 2023's own link. But this is the version with the largest fault, and one of several looks after the score. In 2022 the pairs without an anchor have almost no excess under 12 degrees, in 2024 none.
+With the stricter anchor the lower end of "at least" is +0.13 in 2023, below the mark of the plan for "refuted", +0.15. In the count of @siriusfreak it passes on all dates and fails without the largest. We get that too if the mark is half of 2023's own link. But this is the version with the largest fault, and one of several looks after the score. In 2022 the pairs without an anchor are under 12 degrees hardly more often than the anchored ones (16.7% against 15.6%), but more often than whales of other days (12.6%). In 2024 they are so less often than either (19.2% against 22.8% and 19.6%).
 
 ## Tried to break it
 
