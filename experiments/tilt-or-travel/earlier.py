@@ -62,6 +62,14 @@ def test_panel(label, train, test, cap, detail):
     rise.summary("score", test, loss)
     if not detail:
         return
+    # Post-score check. Give the model no test order, just the more frequent
+    # training sign and the absolute contrast already known to the baseline.
+    n_quick = sum(e.x[-1] > 0 for e in train)
+    majority = 1 if n_quick > len(train)/2 else -1
+    blind = (raw(test)+(majority*abs(q)-q)*slope).clip(0, cap)
+    print("order hidden", label, n_quick, "of", len(train), "quicker in training",
+          "changed lines", [e.line for e, v in zip(test, q) if v != majority*abs(v)])
+    rise.summary("training sign", test, abs(np.column_stack([pred[:, :3], blind])-y[:, None]))
 
     for e, p, rev in zip(test, pred, swapped):
         print("case", label, e.day, e.line, e.start, e.issue/S, round(e.x[-1], 6), e.end,
@@ -88,6 +96,49 @@ def test_panel(label, train, test, cap, detail):
     if len(days) > 1:
         boot = np.mean(list(product(gain, repeat=len(days))), axis=1)
         print("date interval", np.percentile(boot, [2.5, 97.5]))
+
+
+def sustained(events, views, tables):
+    """Diagnose the short primary outcomes with forecasts and decisions held fixed."""
+    train = [e for e in events if e.day in TRAIN]
+    _, raw, _, slope = rise.fit(train, np.inf)
+    for e in events:
+        if e.day not in A:
+            continue
+        _, d = views[e.day]
+        tag = e.day[-4:]
+        tags = tables[1] if tag == "133a" else tables[0]
+        t = next(t for t, i, _, _ in tags[tag] if i == e.line)
+        # Find the first inactive stamp followed by two more, or the surface.
+        def inactive(j):
+            return d[j] <= 1 or d[j-2]-d[j] < .20
+
+        sustained_at = None
+        for j in range(e.issue//S+1, len(d)):
+            if not np.isfinite(d[j]):
+                break
+            if d[j] <= 1 or (j+2 < len(d) and all(inactive(h) for h in range(j, j+3))):
+                sustained_at = (j*S-e.issue)/S
+                break
+        delta = 2*t[1]-t[0]-t[2]
+        q = e.x[-1]
+        intercept = raw([e])[0]-slope*q
+        print("audit", e.line, "gap ms", delta/10000, "stable", abs(delta)>40000,
+              "depth, rise", *np.round([np.exp(e.x[0]), 2*e.x[1]], 5),
+              "sustained", sustained_at, "quicker, slower",
+              *np.round(np.maximum(0, intercept+slope*np.array([abs(q), -abs(q)])), 5))
+
+        def match(x, y):
+            return len(x) == len(y) and max(abs(np.diff(x)-np.diff(y))) <= S//500
+
+        for sibling in tags:
+            if sibling[:3] != tag[:3] or sibling == tag:
+                continue
+            hits = [(u, j, r) for u, j, _, r in tags[sibling] if match(t, u)]
+            for u, j, r in hits:
+                unique = len(hits) == 1 and sum(match(x, u) for x, *_ in tags[tag]) == 1
+                print("sibling", e.line, j, "role", r, "unique", unique,
+                      "gap ms", (2*u[1]-u[0]-u[2])/10000, "offset s", (u[0]-t[0])/S)
 
 
 def main(s01, folder, s19):
@@ -125,6 +176,7 @@ def main(s01, folder, s19):
     data = collect(detail=True, cap=np.inf)
     compare(data, "", detail=True)
     timing_audit(data, views, (original, extra))
+    sustained(data, views, (original, extra))
     compare(collect(), "60s ", cap=60)
     compare(collect(cap=np.inf, drop=.4), "strong ")
     for seconds in (-10, -.5, .5):

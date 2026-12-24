@@ -105,3 +105,110 @@ offsets. The matching check uses later clicks only after scoring.
 For each primary row, hold the signed model fixed and compare its
 prediction under each possible order to separate the learned direction
 from changes to other coefficients when refitting.
+
+### Replay detail and attachment check · 24 December 2026
+
+**Completed, exploratory.** [Outcomes](../../theories/failed/earlier-end.md)
+and [commands](../README.md#earlier-end-of-a-rise). The statement about
+unseen times above describes the [frozen revision](https://github.com/sotnik000/whales2human/blob/0d9b2f692acff8321ce1d14bacc70cc365812879/experiments/tilt-or-travel/earlier-plan.md).
+This dated note expands the inherited method after the main scores. Below
+we add an attachment check and count a narrower reading of competition.
+
+#### Views and chronology
+
+Use [S01](../../SOURCES.md#s01-dominica-dialogues) except S19A for
+both 133 tags. Treat every alternative annotation, omitted sibling
+and recording excerpt on the same deployment date as part of that date.
+S06 supplies p and pitch, with sample zero at file time zero.
+The [overlap ledger](../../SOURCES.md#which-recordings-overlap)
+and [date rules](../README.md#which-recordings-count) apply.
+
+| Deployment date | Used tag and split | Other views or uses | Stop before, file s |
+|---|---|---|---:|
+| 2014-04-16 | 106b A | 106a screened previously | 32145 |
+| 2014-04-24 | 114b fit all | 114a unused | 23360 |
+| 2014-04-29 | 119b A | 119a screened previously | 31590 |
+| 2015-03-02 | 061b fit all | 061a/c unused | 26800 |
+| 2015-03-19 | 078a fit A/C, 078c B | 078b replaces 078c in one check | 35570 for a, end for b/c |
+| 2015-03-26 | 085a fit all | none | 34230 |
+| 2015-03-31 | 090a fit A/C, 090b B | 090c unused | end for a, 32455 for b |
+| 2015-04-01 | 091b B | 091a in prior work | end |
+| 2015-04-10 | 100a B | 100b in prior work | end |
+| 2016-05-12 | 133a A, 133b C | same encounter | end |
+
+Use all rows for the tag from REC characters 3–6. Start the recording
+at file second zero. Use no other dates or uncertain partial-day joins.
+Use first mark TsTo then cumulative ICIs, rounding each input to nearest
+0.1 microsecond before adding. No offset or drift correction, including
+133a on S19A time. Native 10 Hz or 12.5 Hz for 133b. Stop at the earlier
+of file length divided by sample rate and the table limit (30 seconds
+before a [known release flag](../dive.py)). Do not infer attachment from
+the absence of a flag.
+
+#### How to reconstruct a decision
+
+Copied here from [the rise plan](rise-plan.md) and [the third-mark
+plan](third-plan.md). Take every Whale > 1 series as provisional outside
+on the wearer's tag. Verify 133a Focal 1 iff Whale 1. All 133b Focal
+entries are blank. Use all 133b marks as anonymous. Sort by third
+mark then CSV line (header 1). Require three marks with both gaps at
+least 0.010 s. Any **other series on this tag**, across all REC, with
+any click in [first − 0.002, third] excludes the cue. For the two prior
+counts only, restrict to exact REC.
+
+For any t, D(t) and P(t) are medians of depth in metres (positive down)
+and pitch in radians over native samples in [t−1,t). An active time
+has D(t) > 1 and D(t−2) − D(t) ≥ 0.20. Starting at integer 3, find
+runs of consecutive active integer seconds. Require an active run from
+floor(first) through floor(third) inclusive and active readings at the
+exact first and third times. D checks begin at first ≥3 s and third
+≥6 s, before the stop. Require complete finite movement history including
+the terms below. Use the first eligible third mark in each run on a
+tag, across REC, even if later censored. Wait until the first subsequent
+inactive integer. Score its time minus the exact third mark. Classify
+D ≤ 1 as surface and other stops as slowdown. Missing follow-up before
+this check is unscored. For the capped check require coverage until the
+stop or 60 s, whichever comes first.
+
+Let t be issue, k the first integer in the active run, v =
+(D(t−2) − D(t))/2. Use natural logs. Baseline terms are log D(t), v,
+(D(t−5) − D(t))/5, P(t), P(t) − P(t−2), log(1+t−k), (D(t)−1)/v,
+sum of absolute differences in D over five consecutive one-second
+steps ending at t, counts of role 1 and outside starts in the same REC
+from 10 s before the first mark through just before it, log of the sum
+of the first two gaps in seconds, and |q| with q = (gap 1 − gap 2) /
+(gap 1 + gap 2). Add only q. Fit the two models separately to seconds,
+minimizing summed squared error plus 10 times the sum of squared slopes,
+free intercept, equal rows. Standardize by training mean and population
+SD and set constant columns to zero. Clip predictions below zero. In
+the 60 s check cap the projection, outcome and predictions at 60. The
+simple rivals are the projection and training median.
+
+Average absolute errors by date, then equally across dates with cases.
+Gain = baseline error minus signed error. Omit test dates one at a time
+without refitting. For n dates use all n to the power n ordered date
+resamples and linearly interpolated 2.5/97.5 percentiles. Flip q jointly
+for every case on each selected date, all 2 to the power n choices with
+fixed fits. Swapping every pair flips all dates. In a post-score check
+after seeing 13 of 14 quickening in B, replace each q by |q| times the
+training majority sign (negative on a tie).
+
+For each shift add the indicated offset to first and third times for
+all movement, including run selection and follow-up. Leave sound times
+unchanged. Rebuild both training and evaluation. Likewise for the stronger
+drop and cap. Omit the largest training date by cases (earliest on ties)
+or the named repeated wearer from training alone. For sibling copies
+require equal count, each corresponding gap within 2 ms inclusive,
+searching all full series on another tag of that date. Mutual uniqueness
+requires one candidate in each direction for the two files. No such
+information enters the forecast.
+
+#### Additional diagnostics fixed after the scores
+
+For a conservative attachment check, retain only runs with at least
+one native depth reading >20 m **after** the final check and before
+the stop above, refit on retained training cases and report what drops
+out. This retrospective screen can discard real final ascents. It cannot
+establish who called. Separately, repeat with competition restricted to
+the same REC to quantify the alternative reading. Neither supersedes the
+primary rule.

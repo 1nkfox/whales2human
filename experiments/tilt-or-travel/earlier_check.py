@@ -49,14 +49,8 @@ if __name__ == "__main__":
     calls.extend(read_calls(s19, True, {"133a", "133b"}))
     samples = {}
     for day in roster:
-        try:
-            samples[day] = list(episodes(day, calls, folder, np.inf, details=False,
-                                         stop_seconds=STOPS.get(day, np.inf)))
-        except FileNotFoundError:
-            if day in TRAIN:
-                raise
-            print("missing sensor", day)
-            samples[day] = []
+        samples[day] = list(episodes(day, calls, folder, np.inf, details=False,
+                                     stop_seconds=STOPS.get(day, np.inf)))
         print("date", day, len(samples[day]))
     for label in PANELS:
         report(label, samples)
