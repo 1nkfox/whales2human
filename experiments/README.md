@@ -49496,7 +49496,7 @@ Expect zero strict matches, then 53 sparse matches in ten run pairs averaging �
 
 ## Line robbing spread
 
-[T-2624](../theories/current/line-robbing-spread.md) · [plan](line-robbing-spread/plan.md) · [program](line-robbing-spread/spread.py), [output](line-robbing-spread/output.txt), [made-up maps](line-robbing-spread/selftest.txt), [two made-up tables](line-robbing-spread/demo.txt) · [second count](line-robbing-spread/check.py), [output](line-robbing-spread/check.txt) · [after the score](line-robbing-spread/after.py), [output](line-robbing-spread/after.txt) · [review by another agent](line-robbing-spread/review.py), [output](line-robbing-spread/review.txt) · [the five measures](line-robbing-spread/candidates.py), [output](line-robbing-spread/candidates.txt). Python 3.12 or newer, standard library, and `pdftotext`. Inputs: [S2624L](../SOURCES.md#s2624l-longline-survey-off-alaska), kept outside this repository in `$D`. The addresses of the reports are on the result page.
+[T-2624](../theories/current/line-robbing-spread.md) · [plan](line-robbing-spread/plan.md) · [program](line-robbing-spread/spread.py), [output](line-robbing-spread/output.txt), [made-up maps](line-robbing-spread/selftest.txt), [two made-up tables](line-robbing-spread/demo.txt) · [second count](line-robbing-spread/check.py), [output](line-robbing-spread/check.txt) · [after the score](line-robbing-spread/after.py), [output](line-robbing-spread/after.txt) · [review by another agent](line-robbing-spread/review.py), [output](line-robbing-spread/review.txt) · [the five measures](line-robbing-spread/candidates.py), [output](line-robbing-spread/candidates.txt) · [hits by year and years without a new station](line-robbing-spread/recount.py), [output](line-robbing-spread/recount.txt). Python 3.12 or newer, standard library, and `pdftotext`. Inputs: [S2624L](../SOURCES.md#s2624l-longline-survey-off-alaska), kept outside this repository in `$D`. The addresses of the reports are on the result page.
 
 ```sh
 E=experiments/line-robbing-spread; U="https://storage.googleapis.com/nmfs_odp_afsc/ABL/Longline%20Sablefish%20Survey_ID_17218.csv"
@@ -49509,6 +49509,7 @@ python3 -I $E/after.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports" "$D/sable
 python3 -I $E/spread.py selftest "$D/S1.docx" "$D/station_rows.csv" "$D/reports" 200 1      # selftest.txt, then 130 2
 python3 -I $E/review.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports"                     # two to three minutes, review.txt
 python3 -I $E/candidates.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports"                 # a few minutes, candidates.txt
+python3 -I $E/recount.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports"                    # under a minute, recount.txt
 ```
 
 Fixed seeds, no manual step. Expect `VERDICT: THE OUTWARD SHIFT LASTS`, `later minus early 87 km` and `p = 0.0145`.

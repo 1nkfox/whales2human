@@ -126,3 +126,8 @@ The text above is as it was before the score.
 - **Wrong above:** "We found no open data for it", about Auguin and others (2025). Their tables are on [Figshare](https://doi.org/10.6084/m9.figshare.28595852), posted on 14 March 2025, no licence stated. We have not opened them.
 - **Missing above:** the main measure, the window 1999–2004 and the limit of .015 were chosen after comparing five measures on made-up maps, built from the real table without its order. The [result page](../../theories/current/line-robbing-spread.md#five-measures-were-compared-before-the-plan) lists all five.
 - "Damage without the need for a whale seen" could only differ up to 2017, since the later reports list only stations with sperm whales.
+
+**From the review by @siriusfreak, added later on 24 December 2026.** We recounted from the sources ([program](recount.py), [output](recount.txt)). No score changes.
+
+- **Wrong above: the hits by year for 2011–2023.** They are 14, 10, 10, 14, 15, **14, 17, 20**, 18, **15**, 8, 9, 12, together 176. The table under "Counts" has 15, 19, 21 and 17 for 2016, 2017, 2018 and 2020, together 182. It also counted two experimental stations, 523 and 535, which are not among the 73. The total of 305 and all numbers in `output.txt` are right.
+- **Missing above: years with no newly hit station.** In the 2014 test the program leaves such a year out. In the real order these are 2006, 2007 and 2010, so the line has 10 points, not the 13 that the plan says the printed p needs. The same rule holds for every shuffled order. An order with fewer than 5 points does not pass. The [result page](../../theories/current/line-robbing-spread.md#years-without-a-new-station) gives the main p under other readings.
