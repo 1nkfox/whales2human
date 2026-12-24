@@ -5659,6 +5659,10 @@ python3 -I experiments/return_to_rest.py "$D/S19A.csv" "$D/S06"
 
 Expect 10 first rests and 21 returns, 31,028 seconds, 901 forecasts, no exceptions. The 11 `match` lines give tag, S19A line and control second. Only the 100b control at 10556 precedes a rest within five minutes. The `pose` and `dive` lines give tag, time, then nearest earlier (line, seconds since last click) for all valid trains and for eligible non-wearer forecasts respectively.
 
+## Order of search clicks on a tag
+
+[T-2648 findings](../discoveries/click-imprint.md) · [Inputs, commands and checks](click-imprint/README.md) · [Paired forecast](click-imprint/plan.md) · [Reversing gaps](click-imprint/order-plan.md). Expect four complete paired dates, then 1,610 of 2,445 choices right on nine other dates.
+
 ## Motion at search clicks
 
 [T-2470](../theories/failed/click-motion.md) · [Both plans](click-motion-plan.md). Python 3.12.10, NumPy 2.5.1, SciPy 1.18.1. Save the original [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) file as `$D/clall.txt` outside this checkout. Obtain these ten [S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` (first command if needed). Use the checked-in [wear table](../SOURCES.md#s1821w-wear-estimates).

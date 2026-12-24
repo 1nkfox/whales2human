@@ -55,12 +55,18 @@ def blocks(t, on, off):
     return early, late
 
 
-def compare(data, rate, early, late):
+def adjacent(t):
+    decoy = t.copy()
+    decoy[1:46:2] = t[:46:2] + t[2:48:2] - t[1:46:2]
+    return decoy
+
+
+def compare(data, rate, early, late, alternative=reversed_gaps):
     d = np.diff(data.astype(float), 2, axis=0)
     w = template(np.stack([vector(d, t, rate) for t in early]))
     votes = []
     for t in late:
-        decoy = reversed_gaps(t)
+        decoy = alternative(t)
         diff = vector(d, t, rate)[:3] @ w - vector(d, decoy, rate)[:3] @ w
         votes.append(0.5 + 0.5 * np.sign(diff))
     return np.array(votes)
@@ -97,7 +103,9 @@ def main(table, folder):
     }
     clicks = source.next_click.read(table, aliases.values())
     scores, all_rows = {}, []
-    print("Each triple: true, -17, +17. Sensors: A, M, length of M, direction of M")
+    print(
+        "Each triple: true, -17, +17. Reversal: A, M, length of M, direction of M. Adjacent: A, M."
+    )
     for day in DAYS:
         rates = []
         for tag in day:
@@ -119,6 +127,12 @@ def main(table, folder):
                     compare(x, rate, early, late)
                     for x in (raw["A"], m, strength, m / strength)
                 ]
+                + [compare(x, rate, early, late, adjacent) for x in (raw["A"], m)]
+            )
+            offsets = [np.median(np.abs((t - adjacent(t))[1:46:2])) for t in late]
+            print(
+                "  median within-block displacement (ms)",
+                round(1000 * np.median(offsets), 3),
             )
             misses = np.flatnonzero(rows[:, 0] == 0) + 1
             print(
@@ -138,7 +152,7 @@ def main(table, folder):
     print("pooled hits", rows.sum(0), "of", len(rows))
     x = np.array(list(scores.values()))
     print("equal date", x.mean(0))
-    by_sensor = x.reshape(len(x), 4, 3)
+    by_sensor = x.reshape(len(x), -1, 3)
     diff = by_sensor[:, :, 0] - by_sensor[:, :, 1:].mean(2)
     print("above shifts", (diff > 0).sum(0), "of", len(x))
     print("without each", (x.sum(0) - x) / (len(x) - 1))

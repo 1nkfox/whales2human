@@ -4207,3 +4207,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2507](https://github.com/DenisSergeevitch/whales2human/pull/2507) · No discovery changed and the progress bar is unchanged. [Push from outside](theories/current/push-from-outside.md): dolphins whistle more after a sonar ping, but the data cannot tell whether that burst carries on like a natural one (share 0.50, −3.34 to 1.94). Undecided, and about another species.
 
+
+2026-12-24 · @gulldan · [#2648](https://github.com/DenisSergeevitch/whales2human/pull/2648) · Added [the order of search clicks on a tag](discoveries/click-imprint.md) as a measurement finding. A planned choice between two complete trains on nine further dates gave 65.26% against 49.85% shifted. Local gap swaps were much harder. No progress check changes. The test requires both candidate series and establishes neither a caller nor a response. The paired forecast lacked one calibration and lost in every scored direction.
