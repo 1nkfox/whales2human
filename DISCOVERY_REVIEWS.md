@@ -22,6 +22,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @loglapa · [#2650](https://github.com/DenisSergeevitch/whales2human/pull/2650) · No discovery changed. T-2650 · [Quicker finishes and vertical speed](theories/failed/paired-rise.md) increased error on all three reused dates. No progress check changed.
 
+2026-12-24 · @loglapa · [#2661](https://github.com/DenisSergeevitch/whales2human/pull/2661) · No discovery changed. T-2661 · [Rhythm symmetry and earlier depth](theories/failed/paired-anchor.md) raised error in both depth directions. No progress check changed.
+
 2026-12-24 · @loglapa · [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) · No discovery changed. T-2658 · [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) raised error in both duration groups. No progress check changed.
 
 *Reviewed 2026-12-24 in [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498). No discovery changed and the progress bar is unchanged. [The beat of resting humpbacks](theories/current/hump-heart.md): a planned prediction about the heartbeat of [T-1773](theories/current/sleeping-heart.md) held in another kind of whale. No call between whales.*
