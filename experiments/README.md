@@ -25777,6 +25777,53 @@ python3 -IB experiments/width_library_repair_check.py "$D" "$W"
 
 Expect 933 shared identifiers with matching four gaps before the calendar split, zero after, 4,374 training rows and coverage by date of 73.53%, 50.02% and 26.28%. Add `--details` to the first command for all day scores and misses. The checker rebuilds all point scores independently.
 
+## Fifth click uncertainty
+
+[T-2367 result and misses](../theories/failed/fifth-uncertainty.md) ·
+[frozen plan](fifth-uncertainty/plan.md) ·
+[S01 credit and terms](../SOURCES.md#s01-dominica-dialogues)
+
+From the repository root with Python 3.11+ and an external data directory,
+download only the pinned dialogue CSV. Or set D to an existing input
+folder and skip the download.
+
+```sh
+D=$(mktemp -d "${TMPDIR:-/tmp}/fifth-uncertainty.XXXXXXXX")
+mkdir -p "$D/S01"
+CSV="$D/S01/sperm-whale-dialogues.csv"
+curl -fsSL 'https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv' -o "$CSV"
+python3 -I experiments/check_inputs.py "$D" S01/sperm-whale-dialogues.csv
+python3 -I experiments/fifth-uncertainty/score.py "$CSV"
+python3 -I experiments/fifth-uncertainty/check.py "$CSV"
+```
+
+Expect 1/1 input, 856 development pairs (.423495 → .421002), 223 pairs
+on previously scored dates (.340803 → .348509) and `Verdict retire`
+from the scorer. To compare every scored pair, run the following in the
+same shell. Expect 1,079 rows per file and no difference. Columns after
+`case` are tag, A and B CSV line numbers (header 1), A warning, baseline
+and updated misses (1 for yes), then both losses. No manual selection.
+
+```sh
+python3 -I experiments/fifth-uncertainty/score.py "$CSV" --cases | grep '^case [0-9]' | LC_ALL=C sort > "$D/fifth-main.txt"
+python3 -I experiments/fifth-uncertainty/check.py "$CSV" --cases | grep '^case [0-9]' | LC_ALL=C sort > "$D/fifth-check.txt"
+wc -l "$D/fifth-main.txt" "$D/fifth-check.txt"
+diff -u "$D/fifth-main.txt" "$D/fifth-check.txt"
+```
+
+The [post hoc checks after review](../theories/failed/fifth-uncertainty.md#post-hoc-checks-after-review)
+reuse the frozen forecast code and the same CSV. The two uniform factors
+from the review and the fitted daily scales use knowledge of outcomes.
+They do not enter the decision.
+
+```sh
+python3 -I experiments/fifth-uncertainty/review.py "$CSV"
+```
+
+Expect pooled and date-stratified miss odds ratios of 1.42 and 1.18 on
+development, 0.80 and 0.66 later. Mean daily width ratios are 1.027 and
+0.982. Requiring only B's start to be unique gives 858 and 225 scored pairs.
+
 ## Pair voice
 
 The [voice check](../theories/current/pair-voice.md) for T-297 follows its
