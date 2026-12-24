@@ -1497,6 +1497,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
 
+[T-2138 · Withholding two similar names from the verifier](id-missingfamily.md)
+
 [T-1535 · Absent names on a different recorder](id-outsiders.md)
 
 [T-2131 · Visual rosters within a known social unit](id-daycontext.md)
