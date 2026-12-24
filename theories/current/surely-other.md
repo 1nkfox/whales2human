@@ -62,6 +62,21 @@ For comparison, 15.8% of whales one to three days apart are that close, and abou
 
 With the stricter anchor the lower end of "at least" is +0.13 in 2023, below the mark of the plan for "refuted", +0.15. In the count of @siriusfreak it passes on all dates and fails without the largest. We get that too if the mark is half of 2023's own link. But this is the version with the largest fault, and one of several looks after the score. In 2022 the pairs without an anchor are under 12 degrees hardly more often than the anchored ones (16.7% against 15.6%), but more often than whales of other days (12.6%). In 2024 they are so less often than either (19.2% against 22.8% and 19.6%).
 
+## A test by the author of #2310: one track cut in two
+
+After this page @abarsegov [tested](https://github.com/DenisSergeevitch/whales2human/pull/2671#issuecomment-8042761453) the turn itself. The track of one whale is cut in two, and the parts are judged as if they were two tracks. The [plan](https://github.com/abarsegov/whales2human/blob/475cec12403/experiments/turned/plan.md) is theirs. We counted again from their table with our own program ([output](../../experiments/surely-other/parts.txt)) and get the same numbers.
+
+| | Read as one | Read as two | Two for each one |
+| --- | ---: | ---: | ---: |
+| First and last third of a track | 231 | 9 | 3.9% (1.6 to 6.6) |
+| the same, entrance only | 127 | 7 | 5.5% (1.7 to 10.3) |
+| Quietest and loudest third | 242 | 2 | 0.8% (0.0 to 2.2) |
+| the same, entrance only | 136 | 1 | 0.7% (0.0 to 2.5) |
+
+By their count a quarter of the link needs 9.9%, half of it 19.6%. **So a spacing that changes within minutes does not make half of the link.** At the entrance alone a quarter is only just not excluded.
+
+**It does not clear the link, and they say so too.** The parts lie 3.3 minutes apart, 6.2 at most. The pairs of the link lie 12 to 90 minutes apart, and in that time a whale can turn much further. Their own output has the nearest thing to it: lone whales on nearly the same bearing in the next recording, 20 minutes later. Under 6 degrees 125 pairs are read as one and 21 as two, 17%. Some of the 21 are second whales. From 12 to 25 degrees, where most are, there are 24 in a band twice as wide. How many are left cannot be said, so at 20 minutes the question stays open.
+
 ## Tried to break it
 
 After the score, no vote ([output](../../experiments/surely-other/after.txt)):
