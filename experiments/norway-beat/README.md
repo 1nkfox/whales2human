@@ -14,6 +14,15 @@ Derived from [S09 WhaleSonic](../../SOURCES.md#s09-whalesonic): **Jörg Rychen, 
   - `expected`: lag-0..6 autocorrelation expectation `E[|X'e|^2] / u^2` (ms^-2)
   - `information`: Fisher weight `||XX'||^2 / u^4` (ms^-4)
   - Pooled or subset beat amplitude squared is `2 * sum(score - expected) / sum(information)` (ms^2).
+- `pace-rows.csv` — All `4,774` scored 10-second pace steps across the six held-out encounters (62 echo-copy pairs excluded), stored raw prior to encounter-level mean centring (`col - nanmean(col)` within each encounter):
+  - `encounter`, `bin` (10 s bin index of `B`), `track_a`, `track_b`
+  - `db_next`: `B.pace[b + 1] - B.pace[b]` (outcome)
+  - `db_prev`: `B.pace[b] - B.pace[b - 1]` (`B`'s own last change)
+  - `b_pace`: `B.pace[b]` (`B`'s own log-median interval)
+  - `da_prev`: `A.pace[b] - A.pace[b - 1]` (`A`'s last change; predictor for **follow**)
+  - `a_pace`: `A.pace[b]` (`A`'s log-median interval; predictor for **converge**)
+  - `da_next`: `A.pace[b + 1] - A.pace[b]` (empty if missing or `|da_next| > 0.3`; predictor for secondary **together**)
+  - After encounter-level mean centring, OLS of `db_next` on `(db_prev, b_pace, predictor)` reproduces all pooled, per-encounter, and subset observed `follow`, `converge`, `together`, and leave-one-encounter-out `forecast gain` values.
 - `shifts.csv` — All `999` shifted-time null draws (`seed = 20261222 + 0..998`, encounter moves of ±12..60 ten-second bins = 2–10 min):
   - `shift_idx`, `seed`, `move_<date>`
   - `beat_pooled`, `follow_pooled`, `converge_pooled`, `nearest_pooled`, `together_pooled`, `gain_pooled`
@@ -26,4 +35,4 @@ Derived from [S09 WhaleSonic](../../SOURCES.md#s09-whalesonic): **Jörg Rychen, 
 python3 -I experiments/norway_beat_check.py --from-tables
 ```
 
-This recomputes every pooled and per-encounter beat estimate, information share (`2024-01-11`: 76.74%), 999-shift null mean/SD, p-value, 95% analytic upper bound (`1.75 ms` pooled; `3.58 ms` without `2024-01-11`), and concentration check directly from these two CSV files.
+This recomputes every pooled and per-encounter observed **beat**, **follow**, **converge**, **together**, and **forecast gain** estimate, beat information shares (`2024-01-11`: 76.74%), 999-shift null means/SDs, p-values, 95% analytic upper bounds (`1.75 ms` beat, `0.0322` follow, `0.0138` converge pooled; `3.58 ms` beat without `2024-01-11`), and concentration checks directly from these three CSV files.

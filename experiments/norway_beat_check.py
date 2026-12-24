@@ -11,8 +11,9 @@ first-harmonic beat scoring & expectation, 10 s pace OLS regressions & leave-one
 echo-copy rejection, and 2-10 minute shifted-time null calibration.
 
 With --from-tables (default experiments/norway-beat), independently verifies every pooled, per-encounter,
-information-share, concentration, and leave-one-encounter-out beat statistic directly from the published
-pair-minutes.csv and shifts.csv derived tables (zero raw audio or click tables required).
+information-share, concentration, and leave-one-encounter-out beat, follow and converge statistic directly
+from the published pair-minutes.csv, pace-rows.csv and shifts.csv derived tables (zero raw audio or click
+tables required).
 """
 
 import argparse
@@ -436,11 +437,14 @@ def selftest():
 
 
 def verify_from_tables(table_dir):
-    """Independently recompute pooled, per-encounter, info-share, concentration, and LOEO stats from CSV tables."""
+    """Independently recompute beat, follow, converge, info shares, concentration, and LOEO stats from CSV tables."""
     pm_path = table_dir / "pair-minutes.csv"
+    pr_path = table_dir / "pace-rows.csv"
     sh_path = table_dir / "shifts.csv"
     with pm_path.open(newline="") as f:
         pm_rows = list(csv.DictReader(f))
+    with pr_path.open(newline="") as f:
+        pr_rows = list(csv.DictReader(f))
     with sh_path.open(newline="") as f:
         sh_rows = list(csv.DictReader(f))
     dates = list(HELD_OUT)
@@ -456,19 +460,56 @@ def verify_from_tables(table_dir):
             float(r["expected"]),
             float(r["information"]),
         ))
-    # 1. Per-encounter counts, beat information share, observed beat, and 999-shift null
+    # Pace rows grouped & encounter-centred (matching beat_pace.measure exactly)
+    pace_by_enc = {d: [] for d in dates}
+    for r in pr_rows:
+        da_next = math.nan if r["da_next"] == "" else float(r["da_next"])
+        pace_by_enc[r["encounter"]].append((
+            float(r["db_next"]),
+            float(r["db_prev"]),
+            float(r["b_pace"]),
+            float(r["da_prev"]),
+            float(r["a_pace"]),
+            da_next,
+        ))
+    paces = []
+    for d in dates:
+        arr = np.asarray(pace_by_enc[d], dtype=np.float64).reshape(-1, 6)
+        if len(arr):
+            arr = arr - np.nanmean(arr, axis=0)
+        paces.append(arr)
+    pooled_pace = np.concatenate(paces, axis=0)
+
+    # 1. Pooled beat, follow, converge, together, forecast gain vs 999 shifts
     tot_num = sum(2.0 * (x[5] - x[6]) for d in dates for x in by_enc[d])
     tot_inf = sum(x[7] for d in dates for x in by_enc[d])
-    pooled_obs = tot_num / tot_inf
-    pooled_sh = np.array([float(r["beat_pooled"]) for r in sh_rows], dtype=np.float64)
-    p_mean, p_sd = float(pooled_sh.mean()), float(pooled_sh.std())
-    p_off = pooled_obs - p_mean
-    p_z = p_off / p_sd
-    p_val = (1 + int((pooled_sh >= pooled_obs).sum())) / (1 + len(pooled_sh))
-    p_lim = math.sqrt(max(p_off + 1.96 * p_sd, 0.0))
+    pooled_beat = tot_num / tot_inf
+    pooled_follow = ols_slope(pooled_pace, 3)
+    pooled_converge = ols_slope(pooled_pace, 4)
+    pooled_together = ols_slope(pooled_pace, 5)
+    gains = [ols_gain(np.concatenate([paces[j] for j in range(len(dates)) if j != i], axis=0), paces[i]) for i in range(len(dates))]
+    pooled_gain = sum(g * len(p) for g, p in zip(gains, paces, strict=True)) / max(sum(len(p) for p in paces), 1)
 
-    print(f"== Table verification from {table_dir} ({len(pm_rows)} pair-minutes, {len(sh_rows)} shifts)")
-    print(f"  beat, pooled: obs {pooled_obs:+.4f}; null {p_mean:+.4f} ({p_sd:.4f}); excess {p_off:+.4f}; z {p_z:+.2f}, p {p_val:.4f}; 95% limit {p_lim:.2f} ms")
+    print(f"== Table verification from {table_dir} ({len(pm_rows)} pair-minutes, {len(pr_rows)} pace rows, {len(sh_rows)} shifts)")
+    for nm, obs, col, two_sided, is_beat in (
+        ("beat", pooled_beat, "beat_pooled", False, True),
+        ("follow", pooled_follow, "follow_pooled", True, False),
+        ("converge", pooled_converge, "converge_pooled", True, False),
+        ("together", pooled_together, "together_pooled", True, False),
+        ("forecast gain", pooled_gain, "gain_pooled", False, False),
+    ):
+        sh = np.array([float(r[col]) for r in sh_rows], dtype=np.float64)
+        mu, sd = float(sh.mean()), float(sh.std())
+        off = obs - mu
+        worse = np.abs(sh - mu) >= abs(off) if two_sided else sh >= obs
+        pv = (1 + int(worse.sum())) / (1 + len(sh))
+        lim_str = ""
+        if is_beat:
+            lim_str = f"; 95% limit {math.sqrt(max(off + 1.96 * sd, 0.0)):.2f} ms"
+        elif nm in ("follow", "converge"):
+            lim_str = f"; 95% limit {abs(off) + 1.96 * sd:.4f}"
+        print(f"  {nm}, pooled: obs {obs:+.4f}; null {mu:+.4f} ({sd:.4f}); excess {off:+.4f}; z {off / sd:+.2f}, p {pv:.4f}{lim_str}")
+
     print("== Per-encounter beat breakdown and information share")
     for d in dates:
         lst = by_enc[d]
@@ -481,8 +522,20 @@ def verify_from_tables(table_dir):
         pv = (1 + int((sh >= obs).sum())) / (1 + len(sh))
         print(f"  {d}: {len(lst):4d} pair-min ({chg:5d} chg), info {inf:.6f} ({100.0 * inf / tot_inf:5.2f}%), obs {obs:+.4f}; null {mu:+.4f} ({sd:.4f}); z {(obs - mu) / sd:+.2f}, p {pv:.4f}")
 
+    print("== Per-encounter follow and converge from pace-rows.csv vs 999 shifts")
+    for d, p_arr in zip(dates, paces, strict=True):
+        f_obs, c_obs = ols_slope(p_arr, 3), ols_slope(p_arr, 4)
+        f_sh = np.array([float(r[f"follow_{d}"]) for r in sh_rows], dtype=np.float64)
+        c_sh = np.array([float(r[f"converge_{d}"]) for r in sh_rows], dtype=np.float64)
+        f_p = (1 + int((np.abs(f_sh - f_sh.mean()) >= abs(f_obs - f_sh.mean())).sum())) / (1 + len(f_sh))
+        c_p = (1 + int((np.abs(c_sh - c_sh.mean()) >= abs(c_obs - c_sh.mean())).sum())) / (1 + len(c_sh))
+        print(
+            f"  {d} ({len(p_arr):4d} rows): follow {f_obs:+.4f} vs {f_sh.mean():+.4f} ({f_sh.std():.4f}) p {f_p:.4f}; "
+            f"converge {c_obs:+.4f} vs {c_sh.mean():+.4f} ({c_sh.std():.4f}) p {c_p:.4f}"
+        )
+
     # 2. Leave-one-encounter-out beat exact recomputation from per-encounter shift numerators and denominators
-    print("== Leave-one-encounter-out beat (exact 999 shifts from shifts.csv)")
+    print("== Leave-one-encounter-out beat (exact 999 shifts from shifts.csv) and observed pace without 2024-01-11")
     sh_nums = {d: np.array([float(r[f"beat_num_{d}"]) for r in sh_rows], dtype=np.float64) for d in dates}
     sh_infs = {d: np.array([float(r[f"beat_info_{d}"]) for r in sh_rows], dtype=np.float64) for d in dates}
     for drop_d in dates:
@@ -496,6 +549,11 @@ def verify_from_tables(table_dir):
         pv = (1 + int((k_sh >= k_obs).sum())) / (1 + len(k_sh))
         lim = math.sqrt(max(off + 1.96 * sd, 0.0))
         print(f"  without {drop_d}: obs {k_obs:+.4f}; null {mu:+.4f} ({sd:.4f}); excess {off:+.4f}; z {off / sd:+.2f}, p {pv:.4f}; 95% limit {lim:.2f} ms")
+    no_jan11_pace = np.concatenate([p for d, p in zip(dates, paces, strict=True) if d != "2024-01-11"], axis=0)
+    print(
+        f"  without 2024-01-11 pace ({len(no_jan11_pace)} rows): observed follow {ols_slope(no_jan11_pace, 3):+.4f}, "
+        f"converge {ols_slope(no_jan11_pace, 4):+.4f}"
+    )
 
     # 3. Concentration checks from pair-minutes.csv
     contrib = sorted((2.0 * (x[5] - x[6]) / tot_inf for d in dates for x in by_enc[d]), reverse=True)

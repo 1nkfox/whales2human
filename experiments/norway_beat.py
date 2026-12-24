@@ -42,19 +42,20 @@ EACH = (0.001, 1.0)  # 1 ms in time and 1.0 sample in 3D delay norm
 MATCH, ALIEN = 0.7, (0.1, 0.3)
 PACES = np.array((0, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12, 0.2, 0.35))
 
-# Minutes touched by any earlier PR on these HDF5 dates (updated 2026-12-22 after review of PR #1624; none tested #1171 beat):
+# Minutes touched by any earlier PR on these HDF5 dates (updated 2026-12-24 after follow-up review of PR #1624; none tested #1171 beat):
 # #29 array-pace: 0-180 s of 2023-12-01, 2023-12-24, 2024-01-11
 # #85 pulse-path: 0-180 s of 2023-12-01, 2023-12-19, 2023-12-24, 2023-12-29, 2024-01-11
 # #70 bottom-pressure: 22:00-22:20 UTC on 2023-12-19 (287-1487 s); 17:20-17:30 UTC bottom FLAC on 2023-12-29 (427-1027 s)
 # #68 arrival-order: 17:20:53-17:22:53 UTC on 2023-12-29 (480-600 s, inside #70 bottom window)
 # #87 close-lead: 1310-1900 s on 2023-12-19; 0-180 s on 2024-01-01 (Rec-B); 7200-7380 s on 2024-01-11 (Rec-B)
+# #1030 (open PR, 10 s pace coupling): 2400-2880 s on 2023-12-19 & 2023-12-24; 1200-1680 s on 2023-12-29; 3600-4080 s on 2024-01-11
 PRIOR_WINDOWS_S = {
     "2023-12-01": [(0.0, 180.0)],
-    "2023-12-19": [(0.0, 180.0), (287.0, 1900.0)],
-    "2023-12-24": [(0.0, 180.0)],
-    "2023-12-29": [(0.0, 180.0), (427.0, 1027.0)],
+    "2023-12-19": [(0.0, 180.0), (287.0, 1900.0), (2400.0, 2880.0)],
+    "2023-12-24": [(0.0, 180.0), (2400.0, 2880.0)],
+    "2023-12-29": [(0.0, 180.0), (427.0, 1027.0), (1200.0, 1680.0)],
     "2024-01-01": [(0.0, 180.0)],
-    "2024-01-11": [(0.0, 180.0), (7200.0, 7380.0)],
+    "2024-01-11": [(0.0, 180.0), (3600.0, 4080.0), (7200.0, 7380.0)],
 }
 
 
@@ -385,7 +386,7 @@ def run_posthoc(data, dates, procs):
         ("v_Top >= 0.0 (strictly below buoy, drop upward arrivals)", {"vtop_min": 0.0}, APART3, 0.015),
         ("30 ms coincidence exclusion instead of 15 ms", {}, APART3, 0.030),
         ("8.0-sample (~24 deg) 3D direction separation instead of 5.0", {}, 8.0, 0.015),
-        ("excluding all minutes ever touched by prior PRs (#29/#68/#70/#85/#87)", {"drop_prior": True}, APART3, 0.015),
+        ("excluding all minutes ever touched by prior PRs (#29/#68/#70/#85/#87/#1030)", {"drop_prior": True}, APART3, 0.015),
     ]:
         print(f"\n== Sensitivity: {title}", flush=True)
         bp.COINCIDE = coinc_v
@@ -461,6 +462,36 @@ def export_tables(data, dates, out_dir, procs):
                     ])
                     n_pm += 1
 
+    # 1b. Pace rows table (all 4,774 scored 10-second pace steps, raw before encounter centring)
+    pr_path = out_dir / "pace-rows.csv"
+    n_pr = 0
+    with pr_path.open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["encounter", "bin", "track_a", "track_b", "db_next", "db_prev", "b_pace", "da_prev", "a_pace", "da_next"])
+        for date, (trains, _), sk in zip(dates, encounters, skip, strict=True):
+            for A, B in bp.pairs(trains, 0):
+                if (A.name, B.name) in sk:
+                    continue
+                for b, now in B.pace.items():
+                    if b - 1 in B.pace and b + 1 in B.pace and b in A.pace and b - 1 in A.pace:
+                        turns = (B.pace[b + 1] - now, now - B.pace[b - 1], A.pace[b] - A.pace[b - 1])
+                        if max(map(abs, turns)) <= bp.JUMP and bp.gap(A, B, b - 1, 2, 0) >= bp.APART:
+                            then = A.pace.get(b + 1, np.nan) - A.pace[b]
+                            da_next = "" if (np.isnan(then) or abs(then) > bp.JUMP) else f"{then:.10g}"
+                            w.writerow([
+                                date,
+                                int(b),
+                                int(A.name),
+                                int(B.name),
+                                f"{turns[0]:.10g}",
+                                f"{turns[1]:.10g}",
+                                f"{now:.10g}",
+                                f"{turns[2]:.10g}",
+                                f"{A.pace[b]:.10g}",
+                                da_next,
+                            ])
+                            n_pr += 1
+
     # 2. 999 shifted-time null draws (exact SEED = 20261222 + 0..998)
     bp._JOB["encounters"] = encounters
     import multiprocessing
@@ -494,6 +525,7 @@ def export_tables(data, dates, out_dir, procs):
             )
             w.writerow(row)
     print(f"Exported {n_pm} pair-minutes to {pm_path} ({pm_path.stat().st_size} bytes)", flush=True)
+    print(f"Exported {n_pr} pace rows to {pr_path} ({pr_path.stat().st_size} bytes)", flush=True)
     print(f"Exported {len(res)} shifts to {sh_path} ({sh_path.stat().st_size} bytes)", flush=True)
 
 
