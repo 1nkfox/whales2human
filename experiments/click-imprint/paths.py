@@ -1,0 +1,186 @@
+"""Two producer histories for the same S429C arrival pairs. See paths-plan.md."""
+
+import hashlib
+import sys
+from pathlib import Path
+
+import numpy as np
+
+maker_dir = Path(__file__).resolve().parents[1] / "click-maker"
+if not __debug__ or hashlib.sha256(
+    (maker_dir / "click_maker.py").read_bytes()
+).hexdigest() != ("1ff333b88ec549818d28f7851844977b204e38efd28d469a57858a02b2a2760c"):
+    raise RuntimeError("Need the pinned #1338 code and assertions enabled")
+sys.path.insert(0, str(maker_dir))
+import click_maker as maker  # noqa: E402
+
+CAP = 5.0
+
+
+def limits(x, y):
+    for error, rate in [(0.005, 1e-4), (0.010, 2e-4)]:
+        lo = (y - 2 * error) / (1 + rate) - (x + 2 * error) / (1 - rate)
+        total = (x + y + 4 * error) / (1 - rate)
+        speed = (1400 * lo - 30) / total
+        print(
+            f"ms {error * 1000:g} ppm {rate * 1e6:g} min increase {lo:.9f} s same wearer needs >= {speed:.9f} m/s",
+            "forces b-a at 5,15:",
+            *[bool(lo > 30 / 1400 and speed > v) for v in (5, 15)],
+        )
+
+
+def norm(v):
+    return np.linalg.norm(v, axis=-1)
+
+
+def speed(t, pos):
+    return max(norm(np.diff(pos, axis=0)) / np.diff(t))
+
+
+def fill(t, z, idx, paired, points):
+    """Insert all intermediate depths without changing the paired positions."""
+    sl = slice(idx[0], idx[-1] + 1)
+    clock = t[sl].copy()
+    depth = z[sl]
+    k = idx - idx[0]
+    clock[k] = paired
+    dt, dz = np.diff(clock), np.diff(depth)
+    if np.any(dt <= 0):
+        raise ValueError("nonincreasing clock")
+    vertical = abs(dz) / dt
+    room = np.sqrt(np.maximum(0, (CAP * dt) ** 2 - dz**2))
+    x = np.empty(len(clock))
+    x[k] = points[:, 0]
+    short = 0
+    for i, j in zip(k[:-1], k[1:]):
+        total = room[i:j].sum()
+        dx = x[j] - x[i]
+        short += abs(dx) > total + 1e-8 * (clock[j] - clock[i])
+        if j - i > 1:
+            x[i + 1 : j] = x[i]
+            if total:
+                x[i + 1 : j] += dx * np.cumsum(room[i : j - 1]) / total
+    return (
+        (clock, np.column_stack([x, np.zeros_like(x), depth])),
+        int(sum(vertical > CAP + 1e-8)),
+        int(short),
+        max(vertical),
+    )
+
+
+def check(mode, tracks, times, rec, own, sources, c, p, fails):
+    row = np.arange(len(own))
+    maxima = [speed(t, w) for t, w in tracks]
+    errors = []
+    for source, d in zip(sources, (5, p)):
+        emit = times[row, own] - d / c
+        if np.any(np.diff(emit) <= 0):
+            raise ValueError("emissions out of order")
+        errors.append(
+            abs(emit[:, None] + norm(rec - source[:, None]) / c - times).max()
+        )
+        at_emit = np.stack(
+            [
+                np.column_stack([np.interp(emit, t, v) for v in pos.T])
+                for t, pos in tracks
+            ],
+            axis=1,
+        )
+        dist = norm(at_emit - source[:, None])
+        if d == 5:
+            for who in [1, 0]:
+                mask = own == who
+                maxima.append(speed(emit[mask], source[mask]))
+            home = dist[row, own].max()
+        else:
+            maxima.append(speed(emit, source))
+            other = dist.min()
+    zmin = min(pos[..., 2].min() for pos in [*sources, *(w for t, w in tracks)])
+    bad = fails + [
+        name
+        for name, v in zip(["tagA", "tagB", "sourceB", "sourceA", "third"], maxima)
+        if v > CAP + 1e-8
+    ]
+    if home > 15 or other <= 15 or max(errors) > 1e-6 or zmin < 0:
+        bad.append("geometry")
+    print(
+        mode,
+        "max m/s",
+        " ".join(f"{v:.6f}" for v in maxima),
+        f"home max {home:.4f} third min {other:.4f} err ns {1e9 * max(errors):.4f}",
+        "FAIL " + ",".join(bad) if bad else "PASS",
+    )
+
+
+def model(raw, idx, n, exact, c, p):
+    times = np.column_stack([t[k] for (t, z), k in zip(raw, idx)])
+    lag = times[:, 1] - times[:, 0]
+    own = (np.arange(len(lag)) < n).astype(int)
+    assert np.all(np.sign(lag) == 1 - 2 * own)
+    gap = abs(lag)
+    if not exact:
+        gap[:] = (gap.min() + gap.max()) / 2
+    adjust = (lag - (1 - 2 * own) * gap) / 2
+    times += adjust[:, None] * np.array([1, -1])
+    assert abs(adjust).max() <= 0.005 and np.all(np.diff(times, axis=0) > 0)
+    D = c * gap
+    R = D + 10
+    za, zb = [z[k] for (t, z), k in zip(raw, idx)]
+    half = np.sqrt(R**2 - (za - zb) ** 2) / 2
+    zero = np.zeros_like(half)
+    rec = np.stack(
+        [np.column_stack([-half, zero, za]), np.column_stack([half, zero, zb])], axis=1
+    )
+    row = np.arange(len(lag))
+    near = rec[row, own]
+    f = (rec[row, 1 - own] - near) / R[:, None]
+    h = (R**2 + p**2 - (p + D) ** 2) / (2 * R)
+    local = near + 5 * f
+    third = near + h[:, None] * f + np.column_stack([zero, np.sqrt(p**2 - h**2), zero])
+    translation = (third[n - 1, 0] - third[n, 0]) / 2
+    for w in rec, local, third:
+        w[n:, ..., 0] += translation
+    print(
+        f"c {c} p {p} max shift ms {1000 * abs(adjust).max():.6f} translation {translation:.6f}"
+    )
+    tracks = [(times[:, k], rec[:, k]) for k in range(2)]
+    check("paired", tracks, times, rec, own, (local, third), c, p, [])
+    fails = []
+    for k in range(2):
+        tracks[k], vertical, short, peak = fill(*raw[k], idx[k], *tracks[k])
+        if vertical:
+            fails.append(f"vertical-{k}={vertical}")
+        if short:
+            fails.append(f"capacity-{k}={short}")
+        if p == 30 and c == 1400:
+            print(
+                f"receiver {k} extra depths {len(tracks[k][0]) - len(lag)} peak vertical {peak:.6f} m/s"
+            )
+    check("all   ", tracks, times, rec, own, (local, third), c, p, fails)
+
+
+def main(path):
+    np.seterr(invalid="raise", divide="raise")
+    data = maker.read(path)
+    (a, za), (b, zb) = (data[tag] for tag in maker.TEST[:2])
+    b = b + 4230
+    chains = maker.bouts(a, b)
+    first, second = chains[29:31]
+    names = [maker.maker(a, b, s) for s in (first, second)]
+    n = len(first)
+    print("chains", len(chains), "lengths", n, len(second), "edge names", *names)
+    assert (len(chains), n, len(second), names) == (50, 12, 61, ["b", "a"])
+    t, lag = np.vstack([first, second]).T
+    i = np.searchsorted(a, t)
+    j = np.array([np.argmin(abs(b - u - d)) for u, d in zip(t, lag)])
+    assert np.array_equal(b[j] - a[i], lag) and np.all(np.diff([i, j]) > 0)
+    limits(a[i[n]] - a[i[n - 1]], b[j[n]] - b[j[n - 1]])
+    print("max speed order: tag A, tag B, source B, source A, third")
+    for exact in (False, True):
+        for c in (1400, 1500):
+            for p in (30, 20, 50):
+                model([(a, za), (b + 0.543427083, zb)], (i, j), n, exact, c, p)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

@@ -1,0 +1,44 @@
+chains 50 lengths 12 61 edge names b a
+ms 5 ppm 100 min increase 0.553182611 s same wearer needs >= 7.325821807 m/s forces b-a at 5,15: True False
+ms 10 ppm 200 min increase 0.523023566 s same wearer needs >= 6.908278493 m/s forces b-a at 5,15: True False
+max speed order: tag A, tag B, source B, source A, third
+c 1400 p 30 max shift ms 4.385417 translation 230.153702
+paired max m/s 4.681755 4.510012 1.092712 1.040849 4.672268 home max 5.0159 third min 29.9384 err ns 0.0073 PASS
+receiver 0 extra depths 92 peak vertical 0.914251 m/s
+receiver 1 extra depths 60 peak vertical 1.985537 m/s
+all    max m/s 4.685693 4.525174 1.092712 1.040849 4.672268 home max 5.0159 third min 29.9384 err ns 0.0073 PASS
+c 1400 p 20 max shift ms 4.385417 translation 220.547094
+paired max m/s 4.492023 4.327041 1.092712 1.040849 4.473766 home max 5.0152 third min 19.9707 err ns 0.0073 PASS
+all    max m/s 4.497467 4.346636 1.092712 1.040849 4.473766 home max 5.0152 third min 19.9707 err ns 0.0073 PASS
+c 1400 p 50 max shift ms 4.385417 translation 249.366917
+paired max m/s 5.061335 4.877106 1.092712 1.040849 5.069392 home max 5.0172 third min 49.8661 err ns 0.0073 FAIL tagA,third
+all    max m/s 5.063183 4.883942 1.092712 1.040849 5.069392 home max 5.0172 third min 49.8661 err ns 0.0073 FAIL capacity-0=1,tagA,third
+c 1500 p 30 max shift ms 4.385417 translation 245.437288
+paired max m/s 4.976195 4.809169 1.093629 1.021405 4.962813 home max 5.0159 third min 29.9384 err ns 0.0073 PASS
+all    max m/s 4.977922 4.817493 1.093629 1.021405 4.962813 home max 5.0159 third min 29.9384 err ns 0.0073 PASS
+c 1500 p 20 max shift ms 4.385417 translation 235.795222
+paired max m/s 4.785702 4.624894 1.093629 1.021405 4.764783 home max 5.0153 third min 19.9706 err ns 0.0073 PASS
+all    max m/s 4.788843 4.637373 1.093629 1.021405 4.764783 home max 5.0152 third min 19.9706 err ns 0.0073 PASS
+c 1500 p 50 max shift ms 4.385417 translation 264.721421
+paired max m/s 5.357278 5.178677 1.093629 1.021405 5.358974 home max 5.0171 third min 49.8666 err ns 0.0073 FAIL tagA,tagB,third
+all    max m/s 5.360412 5.188007 1.093629 1.021405 5.358974 home max 5.0171 third min 49.8667 err ns 0.0073 FAIL capacity-0=1,capacity-1=1,tagA,tagB,third
+c 1400 p 30 max shift ms 0.000000 translation 224.606813
+paired max m/s 4.603853 4.373779 1.094797 0.922280 4.567179 home max 5.0156 third min 29.9396 err ns 0.0000 PASS
+receiver 0 extra depths 92 peak vertical 0.914422 m/s
+receiver 1 extra depths 60 peak vertical 1.984580 m/s
+all    max m/s 4.608401 4.392211 1.094797 0.922280 4.567179 home max 5.0156 third min 29.9397 err ns 0.0000 PASS
+c 1400 p 20 max shift ms 0.000000 translation 215.015611
+paired max m/s 4.414471 4.191405 1.094797 0.922280 4.368471 home max 5.0149 third min 19.9713 err ns 0.0000 PASS
+all    max m/s 4.420553 4.214414 1.094797 0.922280 4.368471 home max 5.0149 third min 19.9713 err ns 0.0000 PASS
+c 1400 p 50 max shift ms 0.000000 translation 243.789218
+paired max m/s 4.982737 4.739785 1.094797 0.922280 4.964724 home max 5.0169 third min 49.8686 err ns 0.0000 PASS
+all    max m/s 4.984416 4.749648 1.094797 0.922280 4.964724 home max 5.0169 third min 49.8687 err ns 0.0000 PASS
+c 1500 p 30 max shift ms 0.000000 translation 239.514524
+paired max m/s 4.892617 4.663580 1.095829 0.910271 4.849987 home max 5.0156 third min 29.9396 err ns 0.0000 PASS
+all    max m/s 4.894957 4.675166 1.095829 0.910271 4.849987 home max 5.0156 third min 29.9396 err ns 0.0000 PASS
+c 1500 p 20 max shift ms 0.000000 translation 229.886298
+paired max m/s 4.702442 4.479833 1.095829 0.910271 4.651783 home max 5.0149 third min 19.9712 err ns 0.0000 PASS
+all    max m/s 4.706220 4.495703 1.095829 0.910271 4.651783 home max 5.0149 third min 19.9712 err ns 0.0000 PASS
+c 1500 p 50 max shift ms 0.000000 translation 258.770977
+paired max m/s 5.273068 5.032121 1.095829 0.910271 5.246505 home max 5.0168 third min 49.8691 err ns 0.0000 FAIL tagA,tagB,third
+all    max m/s 5.275842 5.037423 1.095829 0.910271 5.246505 home max 5.0168 third min 49.8692 err ns 0.0000 FAIL capacity-0=1,capacity-1=1,tagA,tagB,third
