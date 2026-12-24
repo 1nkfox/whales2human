@@ -8,7 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
-| T-2506 | [A second whale starts to call over a coda](theories/failed/called-over.md) · No early end and no extra click once the first whale has clicked on | Does it stop at once, or change its rhythm? Lists that keep broken codas and codas of two clicks, or the sound | @NikitaZhidkov · [#2506](https://github.com/DenisSergeevitch/whales2human/pull/2506) |
+| T-2506 | [A second whale starts to call over a coda](theories/failed/called-over.md) · Once the first whale has clicked on, it stops early or adds a click no more often than usual | Does it stop at once, or change its rhythm? Lists that keep broken codas and codas of two clicks, or the sound | @NikitaZhidkov · [#2506](https://github.com/DenisSergeevitch/whales2human/pull/2506) |
 | T-1875 | [T-1875](theories/current/level-switch.md) · Depth reversals | Paired raw arrivals and continuous depth across dives | @loglapa · [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875) |
 | T-1951 | [Gulf layer](theories/current/gulf-layer.md) · Open | Test depth approach after verified arrivals over multiple dives. | @loglapa · [#1951](https://github.com/DenisSergeevitch/whales2human/pull/1951) |
 | T-1967 | [Gulf bend](theories/failed/gulf-bend.md) · Retired | Verify direct arrivals against continuous paired pressure over multiple dives. | @loglapa · [#1967](https://github.com/DenisSergeevitch/whales2human/pull/1967) |
