@@ -79,7 +79,7 @@ def run_block(work, root, names, all_steps, seeds, old):
                 r = dict(code="stdin", sec=0, out="", err=f"input missing: {Path(str(e.filename)).name}", files={}, opened={}, args="")
             done.append(r)
         passes[str(k)] = done
-    return dict(steps=[dict(id=s["id"], program=s["program"]) for s in todo], passes=passes)
+    return dict(steps=[dict(id=s["id"], program=s["program"], stdin=s["stdin"]) for s in todo], passes=passes)
 
 
 def run(root, work, seeds, parts):
@@ -150,14 +150,28 @@ def crossings(a, b):
     return found
 
 
+def reach(block):
+    """For each step of a block: does it draw random numbers itself ("own"), read a file or the print of a step that did ("reads"), or neither ("")?"""
+    out, drawn, bare = [], set(), lambda w: re.sub(r"^\$O(UT)?[./]?", "", w)
+    for s, a in zip(block["steps"], block["passes"]["0"]):
+        used = {k.split("/OUT/")[-1] for k in a["opened"] if "/OUT/" in k} | {bare(w) for w in re.findall(r"\$O\S*", a["args"])}
+        if s["stdin"] and s["stdin"] != "|":
+            used.add(bare(s["stdin"]))
+        reads = s["stdin"] == "|" and out and out[-1] or used & drawn or any(d.startswith(u + "/") for u in used if u for d in drawn)
+        out.append("own" if seeded(a) else "reads" if reads else "")
+        if out[-1]:
+            drawn |= {bare(f) for f in a["files"]}
+    return out
+
+
 def results(work):
     rows = {}
     for f in sorted((Path(work) / "runs").glob("*.json")):
         block = json.loads(f.read_text())
-        for n, s in enumerate(block["steps"]):
+        for n, (s, touched) in enumerate(zip(block["steps"], reach(block))):
             runs = [block["passes"][k][n] for k in sorted(block["passes"], key=int)]
             a = runs[0]
-            if s["id"] is None or (s["program"], a["args"]) in rows and rows[s["program"], a["args"]]["result"] not in ("error", "input missing"):
+            if s["id"] is None or (s["program"], a["args"]) in rows and rows[s["program"], a["args"]]["result"] not in ("error", "input missing", "no seed set"):
                 continue
             last = (a["err"].strip().splitlines() or a["out"].strip().splitlines() or [""])[-1][:110]
             changed, found = 0, []
@@ -165,8 +179,10 @@ def results(work):
                 result = "too slow"
             elif a["code"] not in (0, 1, 2) or "Traceback" in a["err"] or a["code"] and not [k for k in a["opened"] if k[0] != "["]:
                 result = "input missing" if re.search("No such file|usage|missing|not found|SHA|sha|checksum|hash|required|stdin", last) else "error"
-            elif not seeded(a) and not any(seeded(r) for r in block["passes"]["0"][:n]):
+            elif not touched:
                 result = "no seed set"
+            elif len(runs) == 1:
+                result = "too slow"                                    # the step that draws ran out of time, so there was no second run
             else:
                 found = [c for r in runs[1:] for c in [crossings(a, r)]]
                 changed = sum((r["out"], r["files"]) != (a["out"], a["files"]) for r in runs[1:])

@@ -24,7 +24,8 @@ def other(seed, limit=None):
     """The seed that stands in for the published one."""
     if seed is None or not isinstance(seed, (int, float, str, bytes, tuple, list)) and not hasattr(seed, "__index__") and not hasattr(seed, "tolist"):
         return seed                                                # no seed, or a generator that has had its own
-    note("[seeded]")
+    if not sys._getframe(2).f_code.co_filename.endswith("scipy/stats/_distribution_infrastructure.py"):
+        note("[seeded]")                                           # scipy sets eight seeds of its own whenever it is loaded
     if K == 0:
         return seed
     if hasattr(seed, "tolist"):
