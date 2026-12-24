@@ -1,0 +1,6 @@
+repertoires 26 38 groups 12 17
+opening 1.513, pause 0.513, R 0.339 (0.280 to 0.424, other draws)
+smallest dO among draws 0.798
+western rule, three types: 46 repertoires, slope 0.75, both sides 0.81
+pause the rule gives at 58 ms: 94 ms, seen in the east 201 ms
+same length: east minus west 0.052; larger in the east at [218, 263, 290, 319, 350, 386, 424, 467, 513] ms and up, smaller at [564, 621, 683, 751, 826, 909, 1000, 1100] ms and up

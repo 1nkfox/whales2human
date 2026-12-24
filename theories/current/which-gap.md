@@ -1,0 +1,62 @@
+# T-9999 · What did the eastern whales change in the common call?
+
+**The opening, far more than the pause.** Sperm whales of the Mediterranean share a call of four clicks: three, a pause, one more. In the west it is slow, off Greece mostly fast. The fast one is not the slow one played at a higher speed. Its three opening clicks take **4.5 times** less time, its pause only **1.7 times** less.
+
+**Nor is it what a western whale does when it hurries.** Where western whales call faster, the pause shrinks nearly as much as the opening. Carried on to the eastern opening, that rule gives a pause of about 95 ms. The eastern whales leave 201 ms. This second part was counted afterwards.
+
+2026-12-24 · exploratory, one table used before by others · @makifag with Claude Opus 5.6 · [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999) · [Plan](../../experiments/which-gap/plan.md), committed before any gap of the two was compared · [Replay](../../experiments/README.md#which-gap-the-eastern-whales-changed) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects)
+
+## Why ask
+
+[Hersh and others (2026)](https://doi.org/10.1098/rspb.2026.0165) found the two dialects. They take the eastern one for a changed form of the older western one. How a call changes says something about what whales copy. If only the pace had moved, the rhythm would have been passed on whole. It was not.
+
+We could not open the paper. We read its abstract in search results and the [press release](https://www.eurekalert.org/news-releases/1132978). They call the eastern type faster, and name the two "slow 3+1" and "fast 3++1". The second name already hints at a long pause, so the direction of our prediction was not blind. If the paper gives the gaps, the first table below is theirs before it is ours.
+
+## The planned test
+
+Calls of four clicks whose last gap is the longest, in recording groups with at least five. West: dialect *slow* off the Balearic Islands, 26 groups, 1,868 calls. East: dialect *fast* off Greece, 38 groups, 1,160 calls. Whale families count equally in the east, years in the west, where families are not known.
+
+| Typical call | Gap 1 | Gap 2 | Pause |
+| --- | ---: | ---: | ---: |
+| West | 187 ms | 184 ms | 335 ms |
+| East | 37 ms | 43 ms | 201 ms |
+
+R is the change of the pause divided by the change of the opening, both in logarithms. One means that the whole call was sped up alike, zero that the pause was kept.
+
+**R = .34 (.28 to .42).** By the plan: *the opening was sped up more than the pause*. We had expected about .6, so the call changed its shape more than we thought. The pause was not kept either, for that the band had to lie below .2.
+
+It does not hang on the sorting into dialects, which the authors made from the gaps: by place alone R is .37 (.32 to .45). With calls marked *clean* it is .35 (.29 to .44), and without any one family or year .32 to .35.
+
+## The second planned question does not settle anything
+
+We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter let such calls in. A mean over both says little. The next section asks the question better, but it was not planned.
+
+## Looked at afterwards
+
+**The rule of the west.** The authors' types 41, 43 and 46 are the western three-and-one calls, from slow to quick. Over 46 groups with openings of 159 to 545 ms, when the opening shrinks by 10% the pause shrinks by about 7.5% (slope .75, .69 to .85). With error allowed on both sides the slope is .81 (.76 to .91). At the eastern opening of 58 ms this gives a pause of 94 ms, or 70 to 103 ms at the ends of these bands. The east has 201 ms. All western calls with the last gap longest give 98 ms (63 to 116). The eastern opening lies outside the western range, so the rule is stretched here.
+
+**A jump, with little in between.** Calls by the time from the first to the third click:
+
+| | under 100 ms | 100 to 200 ms | over 200 ms |
+| --- | ---: | ---: | ---: |
+| West, 2,221 calls | 0.7% | 8.8% | 90.5% |
+| East, 1,315 calls | 71.5% | 5.9% | 22.6% |
+
+The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come almost as one, then a pause, then the last.
+
+**Nearly all eastern families do it.** The table has 17 unit labels in the east, and 16 of them have calls of these types. In 15 they are more than half of the four-click calls. *Casper* has 3 of 34 and *Lakon* 0 of 47.
+
+**The close triple is not unique.** Calls of four to ten clicks that begin with two gaps under 50 ms are 1,156 of 2,427 off Greece and 29 of 2,434 in the west. In the Pacific they are 441 of 1,494 in the clan *RI* and 153 of 1,960 in *PALI*, and 0 of 1,977 in *PO*. So whales elsewhere can do it too.
+
+**The slow dialect in the east.** Four groups off Greece were sorted as slow. Their gaps are 219 to 240, 207 to 227 and 305 to 445 ms. These lie near the western calls. Four are too few for more.
+
+## Limits
+
+- One table, and dialects were sorted by the same gaps. That the east is faster is given, not found.
+- Who changed, when and in how many steps is not seen here. The direction from west to east is the authors' reading. Nothing between the two forms was recorded often, but the table begins in 2003.
+- We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: the same form in 40 groups, with the two short gaps within a quarter of each other in 76% of calls.
+- Nothing shows that whales hear the difference in shape or use it.
+
+**Next test.** The oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change.
+
+A second program without shared code gives the same R, band, slope and signs. The same agent wrote both.

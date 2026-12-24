@@ -4314,3 +4314,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 by @apodgaiko, [#1996](https://github.com/DenisSergeevitch/whales2human/pull/1996). No discovery changed. [T-1996 · Four-click archive attribution](theories/current/four-gap-order.md) separated catalogue regions. The 2026-12-24 comparison added after scoring found that the last gap’s share beat all three raw gaps, so the full order is not shown necessary. No Stage 1 check changed.*
 
+*Reviewed 2026-12-24 in [#9999](https://github.com/DenisSergeevitch/whales2human/pull/9999). No discovery changed and the progress bar is unchanged. [What the eastern Mediterranean whales changed](theories/current/which-gap.md): in the fast dialect the opening of the common call is 4.5 times shorter and the pause 1.7 times, so the rhythm changed and not only the pace. One table, exploratory.*

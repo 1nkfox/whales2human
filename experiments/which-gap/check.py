@@ -1,0 +1,52 @@
+"""Second program for score.py and after.py. Written from plan.md, shares no code with them.
+Run: python check.py codas.csv"""
+import hashlib
+import sys
+import numpy as np
+
+if hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() != "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71":
+    sys.exit("Another file than the plan names")
+
+with open(sys.argv[1], encoding="utf-8-sig") as f:
+    head = f.readline().rstrip("\n").split(",")
+    rows = [dict(zip(head, line.rstrip("\n").split(","))) for line in f]
+four = [r for r in rows if r["nclicks"] == "4"]
+G = np.array([[float(r["ICI1"]), float(r["ICI2"]), float(r["ICI3"])] for r in four])
+rep = np.array([int(r["grpvar"]) for r in four]); loc = np.array([r["loc"] for r in four])
+dial = np.array([r["dialectname"] for r in four]); typ = np.array([r["codatype"] for r in four])
+grp = np.array([("y" + r["year"]) if r["loc"] == "BAL" else (r["socunit"] if r["socunit"] not in ("", "NA") else "r" + r["grpvar"]) for r in four])
+F = np.column_stack([np.log(G[:, 0] + G[:, 1]), np.log(G[:, 2])])
+last = (G[:, 2] > G[:, 0]) & (G[:, 2] > G[:, 1])
+
+
+def side(mask):
+    ids = [i for i in np.unique(rep[mask]) if (mask & (rep == i)).sum() >= 5]
+    med = np.array([np.median(F[mask & (rep == i)], axis=0) for i in ids])
+    g = np.array([grp[mask & (rep == i)][0] for i in ids])
+    return np.array([med[g == u].mean(axis=0) for u in np.unique(g)]), len(ids), med
+
+
+W, nw, _ = side(last & (loc == "BAL") & (dial == "slow")); E, ne, _ = side(last & (loc == "HEL") & (dial == "fast"))
+d = W.mean(0) - E.mean(0)
+rng = np.random.default_rng(7)
+a = W[rng.integers(0, len(W), (20000, len(W)))].mean(1) - E[rng.integers(0, len(E), (20000, len(E)))].mean(1)
+print("repertoires", nw, ne, "groups", len(W), len(E))
+print("opening %.3f, pause %.3f, R %.3f (%.3f to %.3f, other draws)" % (d[0], d[1], d[1] / d[0], *np.quantile(a[:, 1] / a[:, 0], [.025, .975])))
+print("smallest dO among draws %.3f" % a[:, 0].min())
+_, n, m = side((loc == "BAL") & np.isin(typ, ["41", "43", "46"]))
+c = np.cov(m.T); s = c[0, 1] / c[0, 0]
+e = (loc == "HEL") & np.isin(typ, ["47", "49"]); o = np.log(np.median(G[e, 0] + G[e, 1]))
+print("western rule, three types: %d repertoires, slope %.2f, both sides %.2f" % (n, s, np.sqrt(c[1, 1] / c[0, 0])))
+print("pause the rule gives at %.0f ms: %.0f ms, seen in the east %.0f ms" % (1000 * np.exp(o), 1000 * np.exp(m[:, 1].mean() + s * (o - m[:, 0].mean())), 1000 * np.median(G[e, 2])))
+
+# second question: the share of the pause at the same whole length
+total, share = G.sum(1), G[:, 2] / G.sum(1)
+step = np.floor(np.log(total) / np.log(1.1)).astype(int)
+enough = np.array([(last & (rep == r)).sum() >= 5 for r in rep]) & last
+w = enough & (loc == "BAL") & (dial == "slow"); e = enough & (loc == "HEL") & (dial == "fast")
+num = den = 0; signs = []
+for b in np.unique(step[w | e]):
+    x, y = ([np.median(share[m & (step == b) & (rep == r)]) for r in np.unique(rep[m & (step == b)])] for m in (w, e))
+    if min(len(x), len(y)) >= 3:
+        k = min(len(x), len(y)); diff = np.mean(y) - np.mean(x); num += k * diff; den += k; signs.append((round(1000 * 1.1 ** b), diff > 0))
+print("same length: east minus west %.3f; larger in the east at %s ms and up, smaller at %s ms and up" % (num / den, [b for b, z in signs if z], [b for b, z in signs if not z]))
