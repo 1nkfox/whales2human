@@ -25,6 +25,8 @@ February 3 alone accounts for 15 of the 24 lost marks. Every clip supplied 15 se
 
 [Earlier interval bounds](id-audiorhythmguard.md) recover 94 marks and seven complete sets versus 85 and four by height. One refused clip leaves 92 usable marks. Peak-lag accuracy rises but profile accuracy falls.
 
+[Profile agreement within a set](id-audiorhythmcoherence.md) finds seven complete sets too, but only 79 marks. Five complete sets overlap.
+
 ## Local verification
 
 Use Python 3.11, NumPy 2.4.6 and SciPy 1.17.1. Supply `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)) and [S07](../SOURCES.md#s07-wham-clips) WAV files 1–362 from Paradise et al. and DSWP under `../inputs/S07/`. Save these three pinned #2539 tables under `../inputs/` with their original filenames — [audioblindpulse-clips](https://github.com/alitsvin/whales2human/blob/b643d426f4484acc355232a1f7e81ed199819e9a/experiments/id-audioblindpulse-clips.csv), [audioblindpulse-trials](https://github.com/alitsvin/whales2human/blob/b643d426f4484acc355232a1f7e81ed199819e9a/experiments/id-audioblindpulse-trials.csv), [audiolink-triples](https://github.com/alitsvin/whales2human/blob/b643d426f4484acc355232a1f7e81ed199819e9a/experiments/id-audiolink-triples.csv).

@@ -27,8 +27,8 @@ This diagnostic conditions on the crop, five clicks, supplied rhythm and two ear
 
 ## Replay
 
-[Code](id_audiorhythmcoherence.py) · [Selections](id-audiorhythmcoherence-clips.csv) · [Results and omissions](id-audiorhythmcoherence-summary.csv). Use local S01-derived bounds and S07 audio with sibling outputs at 9248d3f8d, 10b8baa60 and c4ed1130c respectively. The script checks input hashes, original selections, daily and pooled scores. Each trial compares the selected mean autocorrelation's native peak and binned profile to marked references. Averaging follows the plan.
+[Code](id_audiorhythmcoherence.py) · [Selections](id-audiorhythmcoherence-clips.csv) · [Results and omissions](id-audiorhythmcoherence-summary.csv). Use local S01-derived bounds and S07 audio with sibling outputs at 55cb16dfe, 10b8baa60 and 120984b4a respectively. The script checks input hashes, original selections, daily and pooled scores. Each trial compares the selected mean autocorrelation's native peak and binned profile to marked references. Averaging follows the plan.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmcoherence.py ../inputs ../research-id-audioblindpulse/experiments ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audiorhythmguard/experiments
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorhythmcoherence.py ../inputs ../inputs ../inputs/id-audiolink-triples.csv experiments
 ```
