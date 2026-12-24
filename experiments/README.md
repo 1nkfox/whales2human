@@ -23839,6 +23839,8 @@ Shape, energy and delayed windows each recovered 10/22 exact orders on two recei
 
 [T-767](../theories/current/unit-memory.md) · [Plan](unit-memory-plan.md)
 
+[Disjoint named-roster follow-up](disjoint-roster-repertoire/README.md) uses the S01 CSV only and provides its own replay and independent check.
+
 Python 3.11+, openpyxl 3.1.5. Set `D` to a directory outside the repository.
 Save the linked inputs ([S82R](../SOURCES.md#s82r-recording-identifiers)) unchanged at
 the paths below. The script checks SHA-256. No manual decisions.
