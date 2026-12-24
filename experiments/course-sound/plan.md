@@ -26,3 +26,11 @@ A common course of .41 is found in 81% of made-up cases, one of .34 in 57%.
 6. A second program that shares no code.
 
 **Limits known now.** Eight whales, two of them (TBB and Fork) on two dates, one island, one spring. Whales tagged on one day were near each other when tagged. A common course is a shared situation. It says nothing about listening.
+
+## Added on 24 December, after the score
+
+[#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647) (@sergey-nechaev, open) finds that the published pitch, roll and heading drift during dives in ten files. Three of them are in the vote: 090a, 091a and 100a. Both our programs read that frame.
+
+**Test.** [nose.py](nose.py): in each dive the nose is the direction on the tag along which gravity explains the vertical speed best, and its course comes from the raw axes `A` and `M`. No published angle is used. The same frozen test with these courses. **Known before this run:** the noses explain 61% or more of the vertical speed in every dive, and the published heading is off by 8 degrees or less on average over a dive ([nose-fit.txt](results/nose-fit.txt), no companions compared). So I expect about the same score.
+
+**Rule.** The finding stands if the average is again above 95% of strangers. If not, the page says that it hangs on the published posture.
