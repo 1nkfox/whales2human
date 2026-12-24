@@ -3838,3 +3838,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2562](https://github.com/DenisSergeevitch/whales2human/pull/2562) · @levdikpavel · No discovery changed. [T-2562](theories/failed/descent-asymmetry.md) tested a difference between the two depth roles suggested in [T-2035](theories/current/depth-yield.md). The deeper track's forecast lost to continuing its own descent on the 2018 date average. No new progress check passed.
 
+2026-12-23 · @hey-dmitri · [#2090](https://github.com/DenisSergeevitch/whales2human/pull/2090) · No discovery changed; progress bar unchanged. [Survey-day social context](theories/failed/pacific-day-social-context.md) found no improvement from adding coda-type diversity to context predictors (48 date matches, five years; MSE 3.71% worse). Exact site/date does not establish a common group or a recipient outcome; exploratory negative only.
+

@@ -48563,3 +48563,7 @@ python3 -I experiments/paired_response.py ROOT
 
 Expect ok, 24/8/78/48/0 nominal links, 25 matches, 9 controls and +0.19245° contrast. Each nominal line gives B CSV lines (header 1), current and future means, contrast and signed differences in A then B depth, pitch and their rates, gap and decision time. Shift reports list changed matches and reversals. No manual scoring.
 
+## T-2090 · Survey-day social context
+
+[Plan, two implementations, input hashes and exact replay commands](pacific-day-social-context/README.md). Reuse S02 and the CC BY 4.0 socializing workbook (file 66519251) only by exact date and region. Expect 48 eligible dates, equal-year MSE .05855542 → .06072538, 0/5 years improved, 130/199 shuffled gains at least observed. No movement or independent caller assignment.
+
