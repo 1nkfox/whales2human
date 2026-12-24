@@ -377,6 +377,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1180 · Order of feeding buzzes](buzz-order.md) | The gain over count reversed with a 15 s shift. Test on synchronized tags with measured arrivals and independent prey observations. |
 | [T-1208 · Which minutes contain buzz starts?](buzz-placement.md) | Test the small within-dive timing gain on new pairs with measured arrivals and clock drift. |
 | [T-1230 · Running feeding history](buzz-history.md) | Can the [Gulf trio](../../experiments/buzz-history/availability.md#the-strongest-leads) supply synchronized histories to test whether an earlier feeding buzz improves the forecast? |
+| [T-2566 · Feeding buzz starts and zeros](buzz-start-credit.md) | On close pairs with measured arrivals, check whether starts still contribute more than zeros once B’s earlier activity and prey are known. |
 | [T-1233 · A buzz from an earlier dive](buzz-dive-swap.md) | Compare actual and substituted starts on new nearby pairs with measured arrivals. Check B's activity before the cue and test all supported clock alignments. |
 | [T-549 · Search time and pitch](search-pitch.md) | Test sustained level posture on new paired tags with measured arrivals. B’s history beat the click adjustment on all three deployments. |
 | [T-550 · Contact by sex](contact-split.md) | Localize callers and follow several age-matched males and females. Two frame choices reversed the small gain at one birth. |

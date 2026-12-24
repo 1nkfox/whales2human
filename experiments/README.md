@@ -2387,6 +2387,38 @@ The optional command checks 42 parent comparisons at tolerance 1e-9.
 The post hoc past-only subset has 166 changes in 344 starts. Both
 scripts give .133596 to .133521 for V to V+I on that subset.
 
+## T-2566 Feeding buzz starts and zeros
+
+[Result](../theories/current/buzz-start-credit.md) · [Plan](buzz-start-credit/plan.md) · [Decisions](buzz-start-credit/decisions.md) · [Source inventory](buzz-interval-plan.md#freeze-the-recordings)
+
+Use Python 3.12 from the repository root. Keep both verified tables and
+the row export outside the checkout. No R session or manual scoring.
+The two readers check the [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) hashes before parsing.
+
+```sh
+set -eu
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==2.3.3 rdata==1.1.0 xarray==2026.9.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/buzz-agreement/score.py "$D" --rows "$D/rows.csv"
+"$P" -I experiments/buzz-agreement/check.py "$D" --compare "$D/rows.csv"
+"$P" -I experiments/buzz-start-credit/score.py "$D/rows.csv"
+"$P" -I experiments/buzz-start-credit/check.py "$D"
+```
+
+The first two commands after export reproduce #1295. Its main verdict
+covers the agreement rule. Use its **ungated** column for this audit.
+Filter rows.csv to shift 0 for the 2,871 common targets, 1,172 B starts
+and 955 A starts. The miss_C and miss_ungated columns locate 626 and 630
+errors. The last two programs should both give +.001252914 for raising
+the forecast, +.000545793 for lowering it and 72/81 settings passing
+all four checks, falling to 0/27 without 241. No new encounters.
+
 ## T01 · Clock agreement and feeding buzzes
 
 [Retired forecast](../theories/failed/buzz-agreement.md) ·
