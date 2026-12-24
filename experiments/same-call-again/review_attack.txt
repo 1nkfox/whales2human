@@ -16,11 +16,3 @@ missed 40%, true -10 points: found 42%, no 19%, not told 37%, undecided 2%
 D. Codas credited to a wearer after her tag had come off (sw106a at 30,625 s, T-298 and PR #1953)
 pairs after the tag came off: 23 (repeats 13); unanswered 14
 without them                                          +1.2 points, 95% -5.5 to +7.8; raw 452/554 and 486/606
-C. May 2018 (review_may.py)
-all unanswered 97/142, answered 109/138
-sw140a unanswered 2/4, answered 17/20
-sw140b unanswered 54/75, answered 59/76
-sw143a unanswered 41/63, answered 33/42
-like with like: -6.4 points, p 0.202, 238 pairs in 16 boxes
-raw table, Fisher p 0.057
-like with like, 95% by redrawing pairs inside boxes: -15.1 to +2.5 points

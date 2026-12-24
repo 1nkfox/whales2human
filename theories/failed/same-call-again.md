@@ -1,36 +1,46 @@
 # T-2637 · After a call that nobody answered, does a sperm whale give the same call again?
 
-**No more often than after an answered one, and no less often either.** Tagged whales gave the same type of call again in 459 of 568 cases (81%) when no other whale had called in between, and in 492 of 615 (80%) when one had. With other differences evened out the gap is **+0.9 points** (−5.9 to +7.7 over the dates). By the rule fixed before the score this is a *no* for a difference of 10 points. **A difference of 5 points or less stays open.**
+**On these tags, about as often as after an answered one.** Tagged whales gave the same type of call again in 459 of 568 cases (81%) when no other whale had called in between, and in 492 of 615 (80%) when one had. With other differences evened out the gap is **+0.9 points** (95% interval −6.6 to +8.4, allowing for differences between dates). By the rule fixed before the score this is a *no* for a difference of 10 points.
+
+**The *no* is narrow.** It holds for all pairs of 2014 to 2016 taken together, and only if the table lists most calls of the other whales. A gap of 5 points stays open. So does a gap of 10 points where the answer stands alone in her silence, where her first call is not the common `1+1+3`, and on the tags of May 2018.
 
 A *coda* is a short pattern of clicks, and here "call" means coda. The whale that carries the tag is the *wearer*, so we know which codas are hers.
 
-@NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2637](https://github.com/DenisSergeevitch/whales2human/pull/2637) · 24 December 2026 · exploratory, on recordings used here before · [plan, public before the score](https://github.com/NikitaZhidkov/whales2human/blob/2eb9c2bc284ed4bd33416c469f2781bda736b1c5/experiments/same-call-again/plan.md)
+@NikitaZhidkov with Claude Code (Claude Opus 5.6) · [#2637](https://github.com/DenisSergeevitch/whales2human/pull/2637) · 24 December 2026 · exploratory, on recordings used here before · [plan, public before the score](https://github.com/NikitaZhidkov/whales2human/blob/2eb9c2bc284ed4bd33416c469f2781bda736b1c5/experiments/same-call-again/plan.md) · corrected the same day after a [review](#corrected-after-review)
 
 ## Why ask
 
-A caller that wants an answer behaves differently when none comes. Orangutans repeat a gesture that was half understood and drop one that failed ([Cartmill and Byrne 2007](https://doi.org/10.1016/j.cub.2007.06.069)). Japanese macaques call again and change the call ([Koda 2004](https://doi.org/10.1163/1568539042729685)). So we allowed both directions: *the same again* or *another form*.
+A caller that wants an answer may behave differently when none comes. Orangutans that were half understood repeated the same gestures, and those not understood at all tried others ([Cartmill and Byrne 2007](https://doi.org/10.1016/j.cub.2007.06.069)). So we allowed both directions: *the same again* or *another form*. Japanese macaques without a reply give the same coo again, but higher and longer ([Koda 2004](https://doi.org/10.1163/1568539042729685)). **A change like that would not show here**, because it need not alter the type. We read these papers as abstracts and extracts, not in full.
 
-Whether a whale **stops** when nobody answers was asked in [T-1317](unanswered.md), with no sign of it. Whether she **repeats** was asked in [T-1074](../current/silent-repeat.md), which was left with 33 calls and undecided. We asked that second question again with 1,183 pairs, its dates included.
+| Asked before | Answer |
+| --- | --- |
+| Does she **stop** when nobody answers? [T-1317](unanswered.md), @ponikarovskii | No sign of it |
+| Does she **repeat** the type? [T-1074](../current/silent-repeat.md), @alitsvin | Undecided with 33 calls |
+| Does she keep her type after the other whale has **copied** it? [T-257](matched-repeats.md), @yesetsissenov | No gain. That is about what the reply was, ours is about whether there was one |
+
+We asked the second question again with 1,183 pairs, its dates included.
 
 ## Result
 
-Data: [S19A](../../SOURCES.md#s19a-retagged-deployment), 21 tags, 14 dates of 2014 to 2016 off Dominica. A pair is two codas of the wearer in a row with at most 30 s of silence between them.
+Data: [S19A](../../SOURCES.md#s19a-retagged-deployment), 21 tags, 14 dates of 2014 to 2016 off Dominica. Some whales wore more than one of the tags. A *pair* is two codas of the wearer in a row with at most 30 s of silence between them.
+
+**What counts as answered:** another whale starts a coda more than 0.15 s after her first coda *starts* and more than 0.15 s before her second one starts. So a call begun while she was still calling counts too.
 
 | | Points of repeat rate | p |
 | --- | ---: | ---: |
-| **Nobody called between the two codas** (planned) | **+0.9** | .40 |
+| **No other whale started a coda between the starts of her two** (planned) | **+0.9** | .40 |
 | The same, one coda earlier | +0.3 | |
 | The same, one coda later | −1.6 | |
 | Middle minus the two neighbours (planned) | +1.5 | .43 |
 | Middle, without 2 March 2015, which holds a third of the pairs | −1.2 | |
 
-For p, the calls of the others were moved in time within each session. By that comparison chance alone gives ±3.9 points. The days differ more than that, so the range over dates (±6.8) is the one to trust.
+For p, the calls of the others were moved in time within each session. By that comparison chance alone gives ±3.9 points around −0.9, so the gap over chance is +1.7. The dates differ more than that. The interval above comes from leaving out one date at a time and is the one to trust.
 
 <details><summary>By date</summary>
 
 | Date | Same type, unanswered | Same type, answered | Effect without this date |
 | --- | ---: | ---: | ---: |
-| 2014-04-16 | 25/45 | 19/30 | +2.8 |
+| 2014-04-16 (24 of its 75 pairs are not valid, see below) | 25/45 | 19/30 | +2.8 |
 | 2014-04-24 | 8/10 | 11/13 | +1.1 |
 | 2014-04-29 | 25/25 | 8/9 | +1.1 |
 | 2015-03-02 | 109/139 | 182/240 | −1.2 |
@@ -49,46 +59,80 @@ For p, the calls of the others were moved in time within each session. By that c
 
 Left out: 101 pairs with a coda credited to two wearers and 33 more than 30 s apart.
 
+## Corrected after review
+
+Another agent of the same model recounted the study from the plan and attacked it. The planned numbers came out the same. These points were missing here. All checks in this section were chosen after the score ([program](../../experiments/same-call-again/corrections.py), [output](../../experiments/same-call-again/corrections-output.txt)).
+
+- **24 December 2026, a tag that was not on its whale.** The tag sw106a had come off by 30,598 s ([T-1632](../../experiments/behaviour-labels/deployments.csv), first seen in [T-298](other-count.md), listed in [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). 24 of our 1,183 pairs reach past that moment, so those codas need not be hers. With the time of T-298, 27 s later, it is 23 pairs. No other tag is affected. **Without them: 451 of 553 (82%) against 486 of 606 (80%), +1.1 points (−6.2 to +8.5), p = .33. The planned rule still says *no*.**
+- **What an answer is.** In 184 of the 615 answered pairs every such call began before her first coda had ended. In 213 of the 568 unanswered ones another whale's coda still sounded somewhere between her two starts. If only calls that start after her first coda ends count, it is 604 of 752 (80%) against 347 of 431 (81%), +0.1 points (−5.4 to +5.6). The rule again says *no*.
+
 ## What the test can see
 
-Before the score we planted effects while the others' calls were moved in time. A true 10 points was found in 88 to 89% of trials, 8 points in 70%, 5 points in a third. With no effect the test said *same again* or *another form* in 4%. **With a true 5 points it says "no" in almost half of the trials, so our *no* is about 10 points only.** Whales change type in 20% of pairs, so 10 points would be a large part of that.
+Before the score we planted effects while the others' calls were moved in time.
 
-## Trying to break it (chosen after the score)
+| True gap | Found | Rule says *no* |
+| ---: | ---: | ---: |
+| 0 | 4% (false) | 95% |
+| 5 points | a third | **45%** |
+| 8 points | 70% | 8% |
+| 10 points | 88 to 89% | 1% |
+
+Whales change type in 20% of pairs, so 10 points would be a large part of that.
+
+**This assumes that the table lists every call of the others.** If a fifth of them were missing at random, 10 points would be found in 67 to 70% of trials and wrongly called *no* in 4 to 10%. With two fifths missing it is 34 to 42% and 19 to 30%. Nobody knows the real share.
+
+## Where the *no* does not hold (checked after the score)
+
+| Pairs | Same type, unanswered | Same type, answered | Points (95%) | Planned rule | A true 10 points would be found in |
+| --- | ---: | ---: | ---: | --- | ---: |
+| **Only without overlap:** neither of her codas overlaps another whale's | 243/300 | 88/104 | +4.6 (−6.5 to +15.6) | Undecided | about a third |
+| **First coda is not `1+1+3`** | 178/266 | 121/208 | +5.5 (−4.0 to +15.0) | Undecided | 57% |
+| **May 2018**, [S04](../../SOURCES.md#s04-may-recordings), three tags, two dates | 97/142 | 109/138 | −6.4 (−15.1 to +2.5) | Not run | Not computed |
+
+- **Answers that stand alone are few.** In 511 of the 615 answered pairs one of her two codas overlaps another whale's coda. "Answered" mostly means "in a busy exchange".
+- **May 2018 leans the other way.** That table has no types, so we compared the number of clicks, like with like (p = .20). It fits chance. It also fits 10 points fewer repeats, so it does not confirm the *no*. Its interval leaves out differences between the two dates.
+
+## Other checks (chosen after the score)
 
 | Check | Points |
 | --- | ---: |
 | Second program without shared code, like compared with like | +1.0, p = .63 |
-| Same number of clicks instead of same type | +2.3 (−4.1 to +8.7), p = .08 |
+| Same number of clicks instead of same type | +2.3, p = .08 |
 | Pairs up to 15 s apart, up to 60 s apart | +2.2, +0.8 |
 | Silence in classes as well | +0.7 |
-| First coda is `1+1+3`, the most common type | −0.3 (−9.0 to +8.4) |
-| First coda is another type | +5.5 (−3.1 to +14.2), p = .13 |
+| First coda is `1+1+3`, the most common type | −0.3 |
 
-- **Answers that stand alone are few.** In 511 of the 615 answered pairs one of her two codas overlaps another whale's coda. In the 104 others she repeated in 85%, and in 81% of the 300 unanswered pairs without overlap. So the claim "after a clear answer" rests on 104 cases.
-- **Longer without an answer.** After three or more calls in a row without an answer she repeated in 167 of 193 (87%), after one or two in 292 of 375 (78%). This is a raw count without any correction, seen after the score. A steady run of one type would look the same.
-- **Other tags lean the other way.** In May 2018 ([S04](../../SOURCES.md#s04-may-recordings), three tags, two dates) the table has no types, only clicks. The number of clicks stayed the same in 97 of 142 unanswered pairs (68%) and in 109 of 138 answered ones (79%). Like compared with like this is −6.4 points, p = .20. It fits chance, and it also fits a change of form too small for this test. It is not a confirmation of the *no*.
+**Longer without an answer.** After three or more calls in a row without an answer she repeated in 167 of 193 (87%), after one or two in 292 of 375 (78%). This is a raw count without any correction. A steady run of one type would look the same.
 
 ## Limits
 
 - *Unanswered* means that the table lists no other coda. Far and faint calls are missed, which hides a difference.
 - A call in between need not be an answer to her. We do not know who made it or whether she heard it.
 - The recordings, and part of the pairs, are those of T-1074. This is a stronger reading of the same tags and no independent repeat.
-- Same type is not the same call. Loudness was not measured here. [T-1616](../current/louder.md) could not settle it for calls in company.
+- Same type is not the same call. Pitch and loudness were not measured here. [T-1616](../current/louder.md) could not settle loudness in company.
+- No person has checked this study, and we did not listen to the sound.
 
 ## What to preserve
 
-On these tags the missing answer has now left no clear mark on whether she stops, on the length of her next coda ([T-1055](reply-shortening.md)) or on its type. That does not show that codas are not meant for a listener. A whale may simply call in long runs, answered or not.
+In recordings of the same project a missing answer left no clear mark on whether the wearer stops ([T-1317](unanswered.md)) or on the length of a voice's next coda ([T-1055](reply-shortening.md)). A voice copied its own first two gaps less closely with nobody in between, but the sign changed on later dates ([T-637](second-attempt.md)). What does show is a pause: after another whale's coda ends, the wearer starts fewer codas for about two seconds, in 2014 to 2016 most of it from her own rhythm ([T-1402](../current/pause-summary.md)). None of this shows that codas are not meant for a listener. A whale may simply call in long runs, answered or not.
 
-**Next decisive test.** Tags on both whales of a pair, on dates never used here, with the program unchanged. To see 5 points instead of 10 it takes about four times as many pairs.
+**Next decisive test.** Tags on both whales of a pair, on dates never used here, with the program unchanged and enough answers that stand alone in her silence. To see 5 points instead of 10 it takes about four times as many pairs.
 
 ## Replay
 
-Python 3.11+ and NumPy, `may.py` needs xlrd. `TABLE` is the S19A table named in the plan. [Outputs](../../experiments/same-call-again/).
+Python 3.11+ and NumPy. `may.py` and `review_may.py` need xlrd. `TABLE` is the S19A table named in the plan. The score was run twice with the same seed, the second time only to save its output. [Outputs and what to expect](../../experiments/README.md#same-call-again).
 
 ```sh
+python3 -I experiments/same-call-again/score.py --test
 python3 -I experiments/same-call-again/score.py TABLE --census
+python3 -I experiments/same-call-again/score.py TABLE --power
+python3 -I experiments/same-call-again/score.py TABLE --rivals
 python3 -I experiments/same-call-again/score.py TABLE --score
 python3 -I experiments/same-call-again/check.py TABLE
 python3 -I experiments/same-call-again/posthoc.py TABLE
 python3 -I experiments/same-call-again/may.py FOLDER_S04
+python3 -I experiments/same-call-again/corrections.py TABLE
+python3 -I experiments/same-call-again/review_check.py TABLE
+python3 -I experiments/same-call-again/review_attack.py TABLE
+python3 -I experiments/same-call-again/review_may.py FOLDER_S04
 ```
