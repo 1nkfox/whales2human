@@ -43617,12 +43617,13 @@ python3 merge_slices.py . part-* && python3 second.py score
 cd experiments/air-gun-pause
 python3 replay.py                      # a minute: every group, every difference, the verdict (score.txt)
 python3 figure.py                      # draws result.svg
+python3 limits.py tell                 # a minute: which smaller reactions are ruled out (limits.txt)
 python3 second/from_text/compare.py    # shots and clicks found from the text of the plan alone, against ours
 ```
 
 Expect `delay: no`, `pause: no`, `verdict: no`, and 688 of 688 shots and 7,753 of 7,753 clicks the same.
 
-**From the sound, a sample.** `python3 from_sound.py` fetches the 14 recordings of [sound.csv](air-gun-pause/sound.csv) (130 MB), checks their SHA-256 and makes eleven rows of the tables again. Chosen by the rule in the plan. Expect `as in the table` eleven times. Two minutes.
+**From the sound, a sample.** `python3 from_sound.py` fetches the 14 recordings of [sound.csv](air-gun-pause/sound.csv) (130 MB), checks their SHA-256 and makes eleven rows of the tables again, three of them also with the smaller reactions on top. Chosen by the rule in the plan. Expect `as in the table` fourteen times. Three minutes.
 
 **From the shots and clicks.** `gh release download air-gun-pause-tables -R lemonleks/whales2human -D TABLES` fetches them (420 MB, no sound). Check with `shasum -a 256 -c SHA256SUMS`.
 
@@ -43632,7 +43633,7 @@ python3 after_shot.py TABLES           # peaks outside the whale's chain after a
 mkdir CROSS && for f in TABLES/test-part-*.gz; do gunzip -c $f | grep -v '"short": true' > CROSS/$(basename $f .gz); done
 python3 second/second.py cross CROSS cross.txt
 mkdir LIMITS && gunzip -c TABLES/planted-scores.gz > LIMITS/planted.jsonl
-python3 limits.py tell LIMITS          # seconds: which smaller reactions are ruled out (limits.txt)
+python3 limits.py write LIMITS         # seconds: makes scores/planted again
 ```
 
 The two lines with `CROSS` leave out the nine recordings that could not be read and let the second program score our shots and clicks ([its answer](air-gun-pause/second/cross.txt)), hours with four processes.
