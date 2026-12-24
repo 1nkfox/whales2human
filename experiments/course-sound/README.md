@@ -64,14 +64,14 @@ Rows marked † were added after the score, the others were planned. Chance is s
 | Against strangers at the same time of day (drawn) | +.479 | +.364 | .003 |
 | The common direction of all whales taken away first (drawn) | +.420 | +.194 | .0004 |
 | [Second program](check.py) (drawn) | +.478 | +.342 | .003 |
-| **Seven dates,** the accelerometer wrong on all three broken tags | @A |
-| 106b by the magnetometer | @B |
-| 119b by the magnetometer | @C |
-| Both by the magnetometer | @D |
-| The magnetometer wrong on all three | @E |
+| **Seven dates,** the accelerometer wrong on all three broken tags | +.540 | +.270 | < .0001 |
+| 106b by the magnetometer | +.478 | +.272 | .0001 |
+| 119b by the magnetometer | +.405 | +.239 | .0007 |
+| Both by the magnetometer | +.343 | +.241 | .005 |
+| The magnetometer wrong on all three | +.257 | +.252 | .046 |
 | † Against the same pairs with one clock moved (drawn) | +.479 | +.415 | .0014 |
 | † Without the published posture, course of the nose from raw gravity, field and pressure | +.478 | +.342 | .0025 |
-| † **Seven dates, broken compasses as released** | **+.165** | **@F** |
+| † **Seven dates, broken compasses as released: does not pass** | **+.165** | +.232 | .16 |
 
 - **The drift of the published angles does not make it.** [#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647) by @sergey-nechaev, still open, finds that pitch, roll and heading drift during dives in ten files, three of them in this vote (090a, 091a, 100a). All our other programs hang on these angles, [check.py](check.py) too: it starts from the turned axes `Aw` and `Mw`, which are made with them. (An earlier version of this page called them raw.) [nose.py](nose.py) does not: in each dive it finds the direction on the tag along which gravity explains the vertical speed best, as that work proposes, and follows it with the raw compass. It explains 61 to 99% of the vertical speed in every dive, and the published heading is off by 8 degrees or less on average over a dive ([noses](results/nose-fit.txt), [score](results/nose.txt)). The rule was pushed in [`b2cdf3b4b`](https://github.com/Danikanik/whales2human/commit/b2cdf3b4b) before this run. The second score passes too (+.15, p .003), the third does not.
 - **With seven dates it passes with every repair, but not without one.** The repairs are not equally likely. T-1614's page leans to the magnetometer on 119b and the accelerometer on the other two, and that row passes. Our own [#2654](https://github.com/DenisSergeevitch/whales2human/pull/2654), still open, finds the accelerometer nearly sure on 114b, 119b about even once clues about course are left out, and 106b open. That speaks against the last repair, which passes only just.
