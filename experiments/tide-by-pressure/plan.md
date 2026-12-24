@@ -74,3 +74,12 @@ Each sea and each whale.
 - Eight whales from about seven groups. Two of them give two thirds of the sight of this test (`4405910` 37%, `4810843` 30%). The Bahamas give a tenth.
 - Nothing about sound or listeners.
 - A test turned round in time has no meaning for a wave. The other periods take its place.
+
+## Notes added after the score, 24 December 2026
+
+Everything above is as it was pushed before the score. A review found two things the plan should have said.
+
+- **Five days is too short a limit.** Telling 12.42 from 12.0 hours cleanly takes about 15 days. Only `4810843` was followed that long. This is why the half-day habit that slips stays a rival.
+- **Earlier work.** [Wild and others 2024](https://doi.org/10.3389/fmars.2024.1394687) found deeper dives of sperm whales in the Gulf of Alaska at quarter moons, when the currents of the tide are weakest. That is the week of the moon. This plan asks about the moment within one tide.
+
+The way to make chance (rule 6) and the 12.0-hour rule were settled on made-up whales before this plan was pushed. The score prints p for each sea and whale from a formula that makes small values too small. [dealt.txt](dealt.txt) gives them by rule 6.

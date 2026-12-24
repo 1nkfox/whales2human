@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @NikitaZhidkov · [#2620](https://github.com/DenisSergeevitch/whales2human/pull/2620) | [T-2620 Hunting depth and the 12.42-hour tide](theories/current/tide-by-pressure.md) | Reuse [S-GOC](#s-goc-gulf-of-california-depth-tags), Irvine et al. 2019, CC0: `accessory.csv.zip` at the pinned hash, depth of all ten whales of 2007 and 2008, five of them scored, and `gps.csv` (SHA-256 `93ee6299297c776ac23ef01387987d533bf3ec8a4d11cb5d6f213a1d0dd57599`) for places after the score. New source [S2620B](#s2620b-bahamas-dive-records), Joyce et al. 2018, CC0: times and greatest depths of sperm whale dives, three whales scored. Papers on tides cited in [S2620T](#s2620t-tides-and-dive-depth). The published depths of [T-1977](theories/current/tide-depth.md) rerun for comparison. No source rows published. |
 | 2026-12-24 | @Shalimov04 · [#2413](https://github.com/DenisSergeevitch/whales2human/pull/2413) | [T-429 · Tilt after a break in search clicks](theories/failed/restart-tilt.md) | Reuse the Dominica Sperm Whale Project and tag teams' ten deployments on 119ab, 061bc, 078ab, 090ab and 091ab. Marques [S429C](#s429c-click-times-of-tagged-sperm-whales) times and labels define restarts, matched continuous trains and copy screens. Jacobs et al. [S06 v2](#s06-depth-and-posture) pressure and accelerometer vectors supply movement history and four seconds of apparent tilt. Post hoc, use @yesetsissenov's [S1821W](#s1821w-wear-estimates) on/off estimates for both tags with a 30 s inward buffer before rematching. [Checked inputs and replay](experiments/README.md#tilt-after-a-break-in-search-clicks). No source records redistributed. |
 | 2026-12-23 | @loglapa · [#2088](https://github.com/DenisSergeevitch/whales2human/pull/2088) | T-2088 · [Quick repeats and persistent axes](theories/failed/axis-memory.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2088A](#s2088a-datacite-and-dryad-tag-screen) checks availability. |
 | 2026-12-23 | @loglapa · [#2091](https://github.com/DenisSergeevitch/whales2human/pull/2091) | T-2091 · [Shorter repeats and alternating movement](theories/failed/paired-reversal.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and spans and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth direction on six 2015 tags at ledger hashes and terms. [S2091A](#s2091a-project-ceti-and-clip-inventory) checks availability and duplicate audio hashes. |
@@ -9117,6 +9118,7 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 - Also used in [T-1565](theories/failed/together-again.md): the same two dates.
 - Also used in the [second test of T-1401](theories/current/far-drift.md): depth and GPS of both dates of 2007.
 - Also used in [T-2405](theories/current/up-together.md): the same two dates. Derived and kept there: 2,106 dives below 200 m of all ten whales in [dives.csv](experiments/up-together/dives.csv).
+- Also used in [T-2620](theories/current/tide-by-pressure.md): depth of both dates of 2007 and of the two whales of 2008 (20 April and 28 June), against the 12.42-hour tide.
 ## S1373P OpenWhale (formerly Ear of Poseidon)
 
 **Artemii Novoselov (`@crimeacs`)**, compiler and label steward of [OpenWhale](https://huggingface.co/datasets/crimeacs/OpenWhale) on Hugging Face (renamed from `crimeacs/ear-of-poseidon` on 2026-12-22; pinned revision `600c3396f55544c37ed9d1f9698fcba6b881f411`, verified directly from the pinned Parquet files on 2026-12-22; companion browser at [phasehunter-coda-live](https://crimeacs.github.io/phasehunter-coda-live/library/)). The shorter [S1574O](#s1574o-openwhale-findings) entry covers the same dataset.
@@ -9459,3 +9461,20 @@ Resample to 48 kHz, filter and compare short waveform
 segments. Only derived measurements and code are distributed. Timing
 comparisons cannot establish the biological origin of a transient.
 
+## S2620B Bahamas dive records
+
+**Trevor W. Joyce, John W. Durban, Diane E. Claridge, Charlotte A. Dunn, Holly Fearnbach, Kim M. Parsons, Russel D. Andrews and Lisa T. Ballance** (2018), [Data from: Physiological, morphological, and ecological tradeoffs influence vertical habitat use of deep-diving toothed-whales in the Bahamas](https://doi.org/10.5061/dryad.14v89), Dryad, CC0. Read from the [Zenodo copy](https://zenodo.org/records/4989990) on 24 December 2026.
+Paper: the same authors (2017), [PLOS ONE 12, e0185113](https://doi.org/10.1371/journal.pone.0185113).
+
+- Satellite tags on several kinds of toothed whales. `BEHAV.csv` lists dives and surface times as the tag sent them, with gaps: start, end and greatest depth. No sound.
+- Used in [T-2620](theories/current/tide-by-pressure.md): dives of sperm whales over 250 m. Tags 111666 (from 28 April 2012), 111674 (from 20 June 2013) and 133068 (from 27 April 2014) were scored. Tags 111665, 111671 and 111673 were too short.
+- The same file serves the open pull request [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544), which asks about companions.
+- `BEHAV.csv`: SHA-256 `f91db731fad20c6118d8bfb57067253fad2b2dc7a5182c54ecbc4c087cfc0ef5`. The R programs of the archive were not run.
+
+## S2620T Tides and dive depth
+
+Papers cited in [T-2620](theories/current/tide-by-pressure.md), read on 24 December 2026. No data of theirs was used.
+
+- Lauren A. Wild, Franz J. Mueter, Jan M. Straley and Russ D. Andrews (2024), [Movement and diving behavior of satellite-tagged male sperm whales in the Gulf of Alaska](https://doi.org/10.3389/fmars.2024.1394687), *Frontiers in Marine Science* 11. Abstract and extracts. Dives were deeper at quarter moons, when the currents of the tide are weakest. 14 males with depth, 7,573 dives.
+- M. L. Argote, A. Amador, M. F. Lavín and J. R. Hunter (1995), [Tidal dissipation and stratification in the Gulf of California](https://doi.org/10.1029/95JC01500), *Journal of Geophysical Research* 100(C8), 16103–16118. Extracts. The 12.42-hour rise of the sea is 0.10 m at Santa Rosalía and 0.66 m at Bahía de los Ángeles.
+- S. G. Marinone and M. F. Lavín (2005), [Tidal current ellipses in a three-dimensional baroclinic numerical model of the Gulf of California](https://doi.org/10.1016/j.ecss.2005.03.009), *Estuarine, Coastal and Shelf Science* 64, 519–530. Extracts. In the model the currents at 12.42 hours are about five times those of the main daily tide.

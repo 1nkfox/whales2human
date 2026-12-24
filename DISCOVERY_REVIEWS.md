@@ -4109,3 +4109,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
+2026-12-24 · [#2620](https://github.com/DenisSergeevitch/whales2human/pull/2620) · No discovery changed and the progress bar is unchanged. [Hunting depth and the 12.42-hour tide](theories/current/tide-by-pressure.md): a planned test with pressure sensors held narrowly, 25 m (13 to 37), carried by two whales of the Gulf of California, and a slipping half-day habit is not excluded. A steady tide goes with at most 5.7% of the depth of a whale there, so the [shared depth](discoveries/shared-depth.md) keeps its reading. No sound was recorded, so no stage of the bar is touched.
