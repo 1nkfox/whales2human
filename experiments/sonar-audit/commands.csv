@@ -3,32 +3,32 @@ coda_1579_check.py,,changed,"the rows of exposed tags go, no verdict printed"
 companion-stop/companion_stop.py,,changed,"only counts of tags and dates, no score"
 sonar-on/clock.py,,changed,"decoys only: no decoy trio closes within 0.4 s, now 1 of 3,640"
 stay-for-food/pauses.py,,changed,"20 to 10 whales, correlations .38 to .50 become .41 to .51"
-buzz_arrival.py,,not run,needs pymupdf
+buzz_arrival.py,,reads none,"not run, by reading the program: sw16_115a/b and sw16_133a/b, not the click table"
 buzz_retreat_gap.py,,not run,needs pymupdf
 buzz_retreat_gap_check.py,,not run,needs pypdf
-come-closer/checks.py,,not run,needs pymupdf
-come-closer/checks_2.py,,not run,needs pymupdf
-come-closer/checks_3.py,,not run,needs pymupdf
-come-closer/come_closer.py,,not run,needs pymupdf
-come-closer/feed_near.py,,not run,needs pymupdf
-come-closer/later.py,,not run,needs pymupdf
-come-closer/recount.py,,not run,needs pymupdf
-come-closer/recount_2.py,,not run,needs pymupdf
-come-closer/recount_3.py,,not run,needs pymupdf
-early_count.py,,not run,needs Supplement_data.csv
-early_count_repeats.py,,not run,needs Supplement_data.csv
-feed-and-stay/checks.py,,not run,needs Manuscript_mtab_etab.Rd
-feed-and-stay/feed_and_stay.py,,not run,needs Manuscript_mtab_etab.Rd
-feed-and-stay/recount.py,,not run,needs Manuscript_mtab_etab.Rd
-overdue_clock.py,,not run,needs Supplement_data.csv
-overdue_minutes.py,,not run,needs Supplement_data.csv
-overdue_profile.py,,not run,needs TNO-2018-R10958.pdf
-overdue_travel.py,--details,not run,needs Supplement_data.csv
-stay-for-food/checks.py,,not run,needs Manuscript_mtab_etab.Rd
-stay-for-food/stay_for_food.py,,not run,needs Manuscript_mtab_etab.Rd
-thirty/c4_bottom.py,,not run,needs another file
-thirty/e6.py,--score OUT/e2.txt OUT/e4.txt,not run,needs a run of its own
-thirty/e6.py,--selftest,not run,needs a run of its own
+come-closer/checks.py,,reads none,"not run, by reading the program: its only whales are sw02_254a, b and c"
+come-closer/checks_2.py,,reads none,"not run, by reading the program: its only whales are sw02_254a, b and c"
+come-closer/checks_3.py,,reads none,"not run, by reading the program: its only whales are sw02_254a, b and c"
+come-closer/come_closer.py,,reads none,"not run, by reading the program: its only whales are sw02_254a, b and c"
+come-closer/feed_near.py,,reads none,"not run, by reading the program: its only whales are sw02_254a, b and c"
+come-closer/later.py,,reads none,"not run, by reading the program: its only whales are sw02_254a, b and c"
+come-closer/recount.py,,reads none,"not run, by reading the program: its only whales are sw02_254a, b and c"
+come-closer/recount_2.py,,reads none,"not run, by reading the program: its only whales are sw02_254a, b and c"
+come-closer/recount_3.py,,reads none,"not run, by reading the program: its only whales are sw02_254a, b and c"
+early_count.py,,only exposed,"not run, by reading the program: its only whales are sw17_182a/b and sw17_186a/b"
+early_count_repeats.py,,only exposed,"not run, by reading the program: its only whales are sw17_182a/b and sw17_186a/b"
+feed-and-stay/checks.py,,by its page,not run; see the pages below
+feed-and-stay/feed_and_stay.py,,by its page,not run; see the pages below
+feed-and-stay/recount.py,,by its page,not run; see the pages below
+overdue_clock.py,,only exposed,"not run, by reading the program: its only whales are sw17_182a/b and sw17_186a/b"
+overdue_minutes.py,,only exposed,"not run, by reading the program: its only whales are sw17_182a/b and sw17_186a/b"
+overdue_profile.py,,only exposed,"not run, by reading the program: its only whales are sw17_182a/b and sw17_186a/b"
+overdue_travel.py,--details,only exposed,"not run, by reading the program: its only whales are sw17_182a/b and sw17_186a/b"
+stay-for-food/checks.py,,by its page,not run; see the pages below
+stay-for-food/stay_for_food.py,,by its page,not run; see the pages below
+thirty/c4_bottom.py,,same,run on 24 December with the files of S06 and S19A
+thirty/e6.py,--score OUT/e2.txt OUT/e4.txt,same,run on 24 December with the files of S06 and S19A; no pair qualifies either way
+thirty/e6.py,--selftest,same,run on 24 December with the files of S06 and S19A; made-up data
 click_clock.py,--missing,reads none,no exposed tag among the lines it reads
 companion-stop/recount.py,,same,"reads the table with pandas, past without.py; run with pandas_without.py. It drops Norwegian tags itself"
 without_091.py,,reads none,no exposed tag among the lines it reads
