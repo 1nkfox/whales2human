@@ -1379,6 +1379,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @alitsvin · [#2193](https://github.com/DenisSergeevitch/whales2human/pull/2193) | [T-2193](theories/current/id-crossedmark.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. and DSWP [S07](#s07-wham-clips). Swap or delete one query measurement from the same recording clock while preserving timing and training. |
 | 2026-12-23 | @alitsvin · [#2228](https://github.com/DenisSergeevitch/whales2human/pull/2228) | [T-2228](theories/current/id-pulseassign.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Compare spectral assignments on #2216 matched blocks and single removals. |
 | 2026-12-23 | @alitsvin · [#2260](https://github.com/DenisSergeevitch/whales2human/pull/2260) | [T-2260](theories/current/id-gapplacebo.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings), Project CETI, DSWP and Haifa [S62R](#s62r-remote-codas). Compare adjacent peak gaps on #2255 searches with identical training sets. |
+| 2026-12-23 | @alitsvin · [#2323](https://github.com/DenisSergeevitch/whales2human/pull/2323) | [T-2323](theories/current/id-hydroweak.md) | Reuse Jankauskaite et al. [S2323H](#s2323h-hydromoth-waveform-controls). Test timing and blind matching below the standard peak cutoff. |
 | 2026-12-22 | @alitsvin · [#1411](https://github.com/DenisSergeevitch/whales2human/pull/1411) | [T-1411](theories/current/id-block.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Does the delay profile help with training restricted to earlier dates? |
 | 2026-12-22 | @alitsvin · [#1072](https://github.com/DenisSergeevitch/whales2human/pull/1072) | [T-1072](theories/current/head-hold.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment), with Jacobs et al. [S06](#s06-depth-and-posture). Compare two one-second pitch windows ending at the last wearer click and screen other-role entries within 0.1–5 s. |
 | 2026-12-23 | @alitsvin · [#2156](https://github.com/DenisSergeevitch/whales2human/pull/2156) | [T-2156](theories/failed/id-hydroseries.md) | Reuse Jankauskaite et al. [S2149H](https://github.com/alitsvin/whales2human/blob/dd95d5d45/SOURCES.md#s2149h-hydromoth-paired-deployments), [S2151H](https://github.com/alitsvin/whales2human/blob/a32f07df5/SOURCES.md#s2151h-hydromoth-next-minute-pairs) and [S2154H](https://github.com/alitsvin/whales2human/blob/62e4d7da3/SOURCES.md#s2154h-hydromoth-later-windows), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Compare 163 overlapping triples within 40 time-defined runs and shuffle paired marks within each run. |
@@ -9290,6 +9291,23 @@ listed with SHA-256 in [three pairs](https://github.com/alitsvin/whales2human/bl
 and [six later pairs](https://github.com/alitsvin/whales2human/blob/62e4d7da35025cb3c269661dae8e297282b1cfe9/experiments/id-hydrohold-hashes.txt).
 These May 12 and June 13, 2024 recordings were also used in #2155.
 Resample to 48 kHz, filter and normalize by spectra from preceding
+segments. Only derived measurements and code are distributed. Timing
+comparisons cannot establish the biological origin of a transient.
+
+## S2323H HydroMoth waveform controls
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+
+Use the 18 original 55-second WAV files in Physeter_macrocephalus.zip
+listed with SHA-256 in [three pairs](https://github.com/alitsvin/whales2human/blob/a32f07df579fe7fe44603336532a3ae067b3dcb4/experiments/id-hydroblind-hashes.txt)
+and [six later pairs](https://github.com/alitsvin/whales2human/blob/62e4d7da35025cb3c269661dae8e297282b1cfe9/experiments/id-hydrohold-hashes.txt).
+These May 12 and June 13, 2024 recordings were also used in #2155.
+Resample to 48 kHz, filter and compare short waveform
 segments. Only derived measurements and code are distributed. Timing
 comparisons cannot establish the biological origin of a transient.
 
