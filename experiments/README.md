@@ -1595,6 +1595,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1201 · Two known names across days](id-verification.md)
 
+[T-2227 · Independent recording eligibility left 14 false links in 36 missing cases](id-ipiprospect.md)
+
 [T-2218 · Second choices recovered 44 misses but lost their advantage without February 1](id-shortlist.md)
 
 [T-2211 · Separate models gave 87 false names on 190 absent trials](id-targetblind.md)
@@ -1675,6 +1677,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2193 · One substituted pulse and the donor label](id-crossedmark.md)
 
+[T-2228 · Joint spectral assignment improved complete sets but often linked missing peaks](id-pulseassign.md)
+
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
@@ -1698,6 +1702,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1073 · Spectrum before a longer gap](click-accent.md)
 
 [T-2189 · Hydrophone delay groups at and beside a peak](id-arraycontrol.md)
+
+[T-2226 · Pulse spacing ranked paired trains but accepted missing partners](id-echoretrieve.md)
 
 [T-1430 · Interpolating exact pulse ties](id-refine.md)
 
@@ -16415,6 +16421,51 @@ A separate local pass used bin endpoints, decimal depths, direct
 control enumeration and rational scores. It recovered all 28 nominal
 matches and control lists, both rates at each of 401 alignments
 per date for all and fixed pairs and the joint shift count.
+
+## Unseen turns
+
+[T-2229](../theories/current/unseen-turns.md) · Three plans: [first](unseen-turns/plan.md), [second](unseen-turns/plan-2.md), [third](unseen-turns/plan-3.md) · [Outputs](unseen-turns/results/). Without the audio it reads small tables in [unseen-turns](unseen-turns/) and [adeon](adeon/). We used Python 3.13 with NumPy 2.5.3. The second programs, `check.py` and `check2.py`, need no packages.
+
+**Does a whale turn with its neighbour?** [again.py](unseen-turns/again.py), [check2.py](unseen-turns/check2.py), [later2.py](unseen-turns/later2.py)
+
+```sh
+python3 -I experiments/unseen-turns/check2.py                # a second
+python3 -I experiments/unseen-turns/again.py score           # half a minute
+python3 -I experiments/unseen-turns/again.py plant 400       # four minutes on two cores
+python3 -I experiments/unseen-turns/again.py hide 400        # four minutes
+python3 -I experiments/unseen-turns/later2.py                # six minutes
+python3 -I experiments/unseen-turns/again.py fit             # seconds, needs scipy
+```
+
+Expect +0.026 (−0.093 to +0.182) on 358 recordings and 50 encounters, and +0.290 on average with 50% copying hidden in the scrambled tracks. `check2.py` draws other random samples, so its ranges differ in the second digit.
+
+**Is the lasting course shared?** [score.py](unseen-turns/score.py) for the first score, [season.py](unseen-turns/season.py) for 2018–2019, [check.py](unseen-turns/check.py), [later.py](unseen-turns/later.py)
+
+```sh
+python3 -I experiments/unseen-turns/check.py                 # a second
+python3 -I experiments/unseen-turns/season.py share          # a minute
+python3 -I experiments/unseen-turns/season.py calibrate 200  # a minute
+python3 -I experiments/unseen-turns/score.py turns           # a second
+python3 -I experiments/unseen-turns/score.py share           # two minutes
+python3 -I experiments/unseen-turns/score.py calibrate 200   # two minutes
+python3 -I experiments/unseen-turns/score.py plant 400       # seven minutes, an earlier note here said half an hour
+python3 -I experiments/unseen-turns/later.py                 # three minutes
+python3 -I experiments/unseen-turns/later3.py                # two minutes, looks after the review
+```
+
+Expect 0.74 (0.62 to 1.04) on 20,935 rows for 2018–2019 and 0.74 (0.51 to 1.00) on 22,194 rows for the first score. `plant` gives the published test of T-1254 again, +0.0007 (−0.0073 to +0.0133) on 18,575 rows, and 80% copied turns noticed in 11% of runs.
+
+**From the audio.** [rebuild.py](unseen-turns/rebuild.py) streams 1,298 recordings and keeps click times only. It needs numpy, scipy, numba and soundfile and about 45 minutes on two cores.
+
+```sh
+D="$HOME/whales2human-inputs/adeon-turns"
+mkdir -p "$D"
+python3 experiments/unseen-turns/rebuild.py read "$D"
+python3 experiments/unseen-turns/rebuild.py track "$D"
+python3 experiments/unseen-turns/rebuild.py scatter "$D"     # smoothing the bearings or not
+python3 experiments/unseen-turns/rebuild.py tables "$D"      # writes fine-*.csv into $D
+python3 experiments/unseen-turns/season.py write "$D"        # writes course-*.csv beside the program
+```
 
 ## Neighbours and the course of the group
 
