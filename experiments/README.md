@@ -25,7 +25,7 @@ python3 -I experiments/transit-click-pace-replication/score.py --data-dir "$DATA
 python3 -I experiments/transit-click-pace-replication/check.py --data-dir "$DATA" --primary-json results.json
 ```
 
-Expect `S299R` strict transit `+0.0337` (`p = .763`, 12 tags; all-band `+0.1835`, `p = .015`), `S744A` strict transit `+0.0878` (`p = .109`, 20 dives; all-band `+0.1535`, `p = .0001`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
+Expect `S299R` (`label == 'RC'`, excl. 21 `BUZZ` rows) strict transit `+0.0330` (`[−0.1228, +0.2203]`, `p = .766`, 12 tags; secondary all-band `+0.1833`, `p = .014`), `S744A` (1 whale) strict transit `+0.0878` (`[−0.0046, +0.1913]`, `p = .109`, 20 dives; secondary all-band `+0.1535`, `p = .0001`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
 
 ## Mirror-rhythm reply
 

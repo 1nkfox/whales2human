@@ -43,7 +43,7 @@ def check_s299r(path: Path) -> dict:
     with path.open("r", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             ind = (r.get("ind") or "").strip()
-            if ind in EXCL or (r.get("ExposureType") or "").strip() != "BP":
+            if ind in EXCL or (r.get("ExposureType") or "").strip() != "BP" or (r.get("label") or "").strip() != "RC":
                 continue
             try:
                 s = float(r["sfromtot"])

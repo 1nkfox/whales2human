@@ -95,16 +95,7 @@ def summarize_units(unit_vals: list[float], n_dives: int, n_bands: int) -> dict:
     }
 
 
-def score_s299r(path: Path) -> dict:
-    df = pd.read_csv(path, low_memory=False)
-    df = df[(~df["ind"].isin(OVERLAP_S429C)) & (df["ExposureType"] == "BP")].copy()
-    for col in ["sfromtot", "depth_first", "depth_last", "vspeed_mean", "ClickN", "ICI_med"]:
-        df[col] = pd.to_numeric(df[col], errors="coerce")
-    df = df.dropna(subset=["sfromtot", "depth_first", "depth_last", "vspeed_mean", "ClickN", "ICI_med"])
-    df = df[(df["ClickN"] >= 5) & (df["ICI_med"] >= 0.20) & (df["ICI_med"] <= 2.50)].copy()
-    df["zm"] = 0.5 * (df["depth_first"] + df["depth_last"])
-    df["ln_ici"] = np.log(df["ICI_med"])
-
+def score_s299r_tags(df: pd.DataFrame) -> dict:
     by_tag_dives: dict[str, list[list[dict]]] = {}
     for ind, g in df.groupby("ind", sort=True):
         g = g.sort_values("sfromtot", kind="mergesort")
@@ -167,7 +158,7 @@ def score_s299r(path: Path) -> dict:
 
     tr_map, tr_res = agg(lambda b: b["transit"])
     _, tr_spd_res = agg(lambda b: b["transit"] and b["speed_ok"])
-    _, all_res = agg(lambda b: True)
+    all_map, all_res = agg(lambda b: True)
     _, bot_res = agg(lambda b: not b["transit"])
 
     # Same-day cluster guard (strip trailing letter a/b)
@@ -184,7 +175,48 @@ def score_s299r(path: Path) -> dict:
         "all_bands": all_res,
         "bottom_layer": bot_res,
         "per_tag_strict_transit": {k: round(v, 6) for k, v in sorted(tr_map.items())},
+        "per_tag_all_bands": {k: round(v, 6) for k, v in sorted(all_map.items())},
     }
+
+
+def score_s299r(path: Path) -> dict:
+    raw = pd.read_csv(path, low_memory=False)
+    for col in ["sfromtot", "depth_first", "depth_last", "vspeed_mean", "ClickN", "ICI_med"]:
+        raw[col] = pd.to_numeric(raw[col], errors="coerce")
+    raw = raw.dropna(subset=["sfromtot", "depth_first", "depth_last", "vspeed_mean", "ClickN", "ICI_med"])
+    raw = raw[(raw["ExposureType"] == "BP") & (raw["ClickN"] >= 5) & (raw["ICI_med"] >= 0.20) & (raw["ICI_med"] <= 2.50)].copy()
+    raw["zm"] = 0.5 * (raw["depth_first"] + raw["depth_last"])
+    raw["ln_ici"] = np.log(raw["ICI_med"])
+
+    # Filter label == 'RC' per plan ("regular search trains")
+    df_unseen_all_labels = raw[~raw["ind"].isin(OVERLAP_S429C)].copy()
+    df_unseen_rc = df_unseen_all_labels[df_unseen_all_labels["label"].astype(str).str.strip() == "RC"].copy()
+    df_overlap_rc = raw[(raw["ind"].isin(OVERLAP_S429C)) & (raw["label"].astype(str).str.strip() == "RC")].copy()
+
+    # Sign-convention audit on eligible unseen RC rows (and all-label rows)
+    def sign_audit(sub: pd.DataFrame) -> dict:
+        dz = sub["depth_last"].to_numpy(dtype=float) - sub["depth_first"].to_numpy(dtype=float)
+        vz = sub["vspeed_mean"].to_numpy(dtype=float)
+        same = (np.sign(dz) == np.sign(vz))
+        fast = np.abs(vz) > 0.30
+        return {
+            "n_rows": int(len(sub)),
+            "n_sign_match": int(np.sum(same)),
+            "n_fast_gt_030": int(np.sum(fast)),
+            "n_fast_disagree": int(np.sum(fast & (~same))),
+        }
+
+    res = score_s299r_tags(df_unseen_rc)
+    res["n_buzz_rows_excluded"] = int(len(df_unseen_all_labels) - len(df_unseen_rc))
+    res["sign_convention_check_rc"] = sign_audit(df_unseen_rc)
+    res["sign_convention_check_all_labels"] = sign_audit(df_unseen_all_labels)
+    res["sensitivity_unfiltered_labels_strict_transit"] = score_s299r_tags(df_unseen_all_labels)["strict_transit"]
+    ov = score_s299r_tags(df_overlap_rc)
+    res["posthoc_overlapping_s429c_tags"] = {
+        "per_tag_all_bands": ov["per_tag_all_bands"],
+        "per_tag_strict_transit": ov["per_tag_strict_transit"],
+    }
+    return res
 
 
 def score_s744a(path: Path) -> dict:
