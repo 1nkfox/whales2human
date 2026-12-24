@@ -1,0 +1,57 @@
+# T-NNNN · Whales in one conversation sound alike mostly because of the stage of the dive
+
+**Whales of one episode off Dominica choose the same kinds of coda, and not because one answers the other. We now know most of the reason: it goes with the dive.** A call agrees in kind with another whale's call of the same episode in 52.0% of pairs. With calls of *other* episodes it agrees in 51.9% if the tagged whale was at the same stage of its dive, and in 31.7% if it was at another stage. So an episode adds nothing that the stage does not already give.
+
+**This rests on one contrast, the way down against the surface.** For other stages the data are too few.
+
+2026-12-24 · exploratory, on spent tags · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan before the score](../../experiments/setting-dive/plan.md) · [Replay](../../experiments/README.md#setting-and-dive) · [S19A](../../SOURCES.md#s19a-retagged-deployment), [S06](../../SOURCES.md#s06-depth-and-posture) · Parent: [T-1560](agreement-scale.md)
+
+## Why
+
+[T-1560](agreement-scale.md) found that whales in one episode share their kinds, whether or not they had just heard one. It called the reason a *setting* and left open what that is.
+
+**Known before:** a whale's own kinds go with its dive ([F04](../failed/dive-state.md), [T-1947](way-down.md)), companions call evenly more often while the tagged whale goes down ([T-539](companion-regular.md)), and a whole exchange tells the stage ([T-1895](exchange-state.md)). That the dive plays a part was expected. New is how much of the likeness it accounts for.
+
+## Result
+
+Nine days, 2014 to 2016, days counted equally. The stage (down, up, shallow, deep) is that of the whale with the tag in the ten seconds before each call.
+
+| How often does the kind agree with | Agreement |
+| --- | ---: |
+| another caller of the same episode, over 15 s away | .520 |
+| calls of other episodes **at the same stage**, over 5 min away | **.519** |
+| calls of other episodes **at another stage**, over 5 min away | **.317** |
+
+**The stage accounts for a share of 1.00, 95% band +.55 to +1.79. By the rule of the plan: mostly the stage.** We had expected +.4 to +.9. The rule asked whether the share is above one half without dividing by a small number, and its band is +.010 to +.195, so it was met with little to spare. Without any one day the share is +.85 to +1.07. On seven of nine days calls agree more at the same stage than at another. On `sw103` and `sw133` they do not ([each day](../../experiments/setting-dive/results/score.txt)).
+
+## Could something else make it?
+
+*Seen after the score.*
+
+| Rival | Share of the stage |
+| --- | ---: |
+| **A whale compared with itself.** Only the wearer against other voices | +1.30 (+.36 to +3.98) |
+| **Episodes close in time.** Other episodes over 30 min away | +.85 (+.43 to +1.02), undecided by the rule |
+| **One large day.** Without 2 March 2015 | +1.04 (+.61 to +2.05) |
+| Calls on the way down and at the surface only | +1.06 (+.77 to +1.49) |
+| Calls on the way down and up only | nothing to divide |
+| Calls on the way up and at the surface only, four days | nothing to divide |
+
+The gap between same and other stage is about .22 in each of the first three rows, against .20 as planned. So neither one whale nor nearness in time makes it.
+
+## What this says and what not
+
+- **For tests of replies.** Two whales that share a kind may only share a stage. A test of answering should compare within one episode, as T-1560 advised, or hold the stage. Dealing calls over a tag or a day mixes stages and will find likeness.
+- **It is not said that the others are at that stage.** Only the wearer's depth is known. If whales of a unit dive together, they share the stage. If not, the others would call by what the wearer is doing. The table cannot tell these apart.
+- **It says nothing against a meaning.** Kinds that go with the dive could tell a listener where the caller is. Whether any listener uses that is open.
+- **Tempo is another matter.** Several studies listed on the page of T-1560 find that two voices are closest in tempo within seconds.
+
+## Limits
+
+- The same tags as in T-539, T-1895, T-1947 and most of T-1560. This measures a size and is no replication.
+- Nine days. A band of +.55 to +1.79 leaves room for a second reason that makes up to half of the likeness.
+- Callers inside an episode are labels given afterwards. Excerpts were chosen by people.
+- The [made-up worlds](../../experiments/setting-dive/results/planted.txt) had no runs of like calls, as real whales have, so the error rates in the plan are too kind.
+- Both programs were written by the same agent. [The second](../../experiments/setting-dive/results/check.txt) shares no code and gives the same three figures.
+
+**Next test.** On days with two tagged whales whose clocks agree: when one is on the way down and the other at the surface, does each keep to the kinds of its own stage? **Prediction:** yes, in at least three quarters of such moments the two differ in kind more than when both are at one stage. It fails if they agree as often. Then the kinds would go with the group and not with the caller's own dive. T-539 found that the tag pairs we have cannot separate the two dives, so this needs new tags.

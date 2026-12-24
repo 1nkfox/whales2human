@@ -38,7 +38,7 @@ The moment holds .05 of the whole excess, **95% interval −1.08 to .27**. The p
 
 This fits #1530 (open on 22 December), where about two thirds of an apparent effect of matching stayed after the other voices were moved in time. It does not contradict [Schulz et al. 2008](https://doi.org/10.1016/j.anbehav.2008.07.032), who reported matching in other recordings and with a different test.
 
-**What the setting is, we do not know.** The same whales may be present, their activity may favor a kind, or they may have settled on it together before the excerpt began. The last would still be communication, on a slower scale than a reply.
+**What the setting is, we did not know.** *Added on 24 December 2026: it is mostly the stage of the dive. Calls of other episodes agree as often, .519 against .520, if the tagged whale was at the same stage, and .317 at another ([T-NNNN](setting-dive.md)).* We had written: the same whales may be present, their activity may favor a kind, or they may have settled on it together before the excerpt began. The last would still be communication, on a slower scale than a reply.
 
 **Next test.** At the start of an episode, does the first voice's kind forecast the kind the others settle on, beyond what these whales used in the episode before? It needs callers tracked across episodes.
 
