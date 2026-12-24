@@ -40,3 +40,7 @@ Open notes are listed with file and line for their authors. I do not edit the pa
 ## Limits set in advance
 
 One reader, a language model, who expects open notes after finding his own. A note can be open because the author disagrees and said so elsewhere. I look in the file and in the comments of the pull request where I can, and otherwise say that I did not.
+
+## Correction
+
+2026-12-24, after review: I had 16 merged pull requests, not 17. The sentence above stays as it was committed. The 16 are not in the sample, so nothing else changes.
