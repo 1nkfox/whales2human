@@ -7430,6 +7430,10 @@ row and probability within .00000015, and the recalibration losses.
 
 [Plan, scores and replay](array-shadow/README.md) · [Failed detector](../theories/failed/array-shadow.md). Use five pinned S08 files to test known additions on one receiver and change only the subtraction reference. The replay also checks every within-group, same-order replacement.
 
+## A second waveform or an echo?
+
+[T02 · #2264](https://github.com/DenisSergeevitch/whales2human/pull/2264) · @ERuban · [Method and replay](echo-or-pair/README.md) · [Failed test](../theories/failed/echo-or-pair.md). Reuse the 36 sw061b stereo files and retag.csv. Compare a matched ranking with held-excerpt decisions and a hindsight common threshold.
+
 ## Hawaii witness
 
 [Plan](hawaii-witness-plan.md) · [Results and pulse times](../theories/failed/hawaii-witness.md)
