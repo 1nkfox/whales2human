@@ -27383,6 +27383,18 @@ excesses in ms would reject an endpoint. Negative infinity means no
 comparison. The deletion lines hold membership fixed. A skipped refit
 there means the original maximum remains attainable by restriction.
 
+## Pitch swing on the other tag
+
+[T-2536](../theories/failed/pitch-neighbour.md) · [Plan and clocks](pitch-neighbour-plan.md). Tested with Python 3.12.10, NumPy 2.5.1 and SciPy 1.18.1. In an external directory D put [S429C clall.txt](#depth-at-click-times) and, in D/S06, the ten [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture) files named `sw15_<code>prh10.mat` for 061b, 061c, 078a, 078b, 090a, 090b, 091a, 091b, 100a and 100b. The program checks their digests and the pinned wear table. From the repository root run
+
+```sh
+python3 -I experiments/pitch_neighbour.py "$D/clall.txt" "$D/S06"
+```
+
+Expect 745 nominal cases and losses `41.642357 42.779387 42.547097 43.437659 42.99031` for B, context, rhythm, reversed and rotated timing. The program prints dates, group deletions, clock checks, `failed` and the later control on 414 cases with `early advantage False`. A missing exclusion count is zero. No manual scoring.
+
+The same command also checks the copy filter with the 248a/b lists already in clall.txt. Matched counts are 11, 10, 10, 10, all below 20. Each `survivors` row gives original six-mark hits, hits in B's shorter history, common cases, and hits at actual, previous and next timings. Expect `local matches 745 [ 14   8 743  14   5   6]` apart from spacing.
+
 ## Signed pitch lead
 
 [Plan](sweep-lag-plan.md) · [Report](../theories/failed/sweep-lag.md) ·
