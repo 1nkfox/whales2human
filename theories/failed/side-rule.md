@@ -30,7 +30,7 @@ Humpbacks off the Antarctic Peninsula, 19 tags with a sound frame of the whale. 
 
 Searched by an agent before and during the score, some papers as abstracts only.
 
-- **Humpbacks feed on the right side.** 60 of 75 whales off New England had the scars of the sea floor on the right jaw, 15 on the left, none on both ([Clapham and colleagues 1995](https://doi.org/10.1139/z95-008), second-hand). In a study of eleven tagged whales ten leaned right ([Canning and colleagues 2011](https://doi.org/10.1016/j.anbehav.2011.07.031), abstract). So vote 2 is no news, and that single whales keep a side of their own is known as well.
+- **Humpbacks feed on the right side.** 60 of 75 whales off New England had the scars of the sea floor on the right jaw, 15 on the left, none on both ([Clapham and colleagues 1995](https://doi.org/10.1006/anbe.1995.0222), abstract). In a study of eleven tagged whales ten leaned right ([Canning and colleagues 2011](https://doi.org/10.1016/j.anbehav.2011.07.031), abstract). So vote 2 is no news, and that single whales keep a side of their own is known as well.
 - **Which way humpbacks go over onto the back** we found nowhere. [Ware and colleagues (2014)](https://doi.org/10.1111/mms.12053) count 3,505 rolls at the sea floor and may give it. We could read the abstract only.
 - **The rule was weaker than we thought.** In blue whales the left side belongs to full rolls of 360 degrees. An [earlier abstract](https://cascadiaresearch.org/publications/turning-left-stay-right-unique-test-lateralization-across-full-range-three-dimensional/) of the same group gives no side for rolls of 180 degrees, which is what we count here. We read this after the plan was frozen.
 - Narwhals swim belly up and show no side ([Dietz and colleagues 2007](https://doi.org/10.1186/1472-6785-7-14)).
@@ -46,6 +46,7 @@ Searched by an agent before and during the score, some papers as abstracts only.
 - Rolls below 10 m, since these whales feed there. In sperm whales the limit was 100 m.
 - `mn10_132a` was left out before the score, since it is upside down for a third of the time below 10 m, and `mn09_122b` has no frame of the whale.
 - Whether a roll belongs to feeding was not asked.
+- The sign of the roll fits what is known: these humpbacks lie on the right more often, as humpbacks do elsewhere.
 
 ## Credit
 
