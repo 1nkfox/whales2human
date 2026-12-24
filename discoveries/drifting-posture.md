@@ -72,7 +72,7 @@ The worst: **133a** from 17,084 to 20,186 s, **106b** from 17,192 s to the end, 
 | Field | |
 | --- | --- |
 | `pitch` | **Repaired** by [`put_right`](../experiments/nose-axis/frame.py), where it drifts or is off by 20° or more. Tested on dives that the repair was not made from: where the two noses lie 10° or more apart, the new one explains the ascent better in 56 of 56. In the worst dive the unexplained part falls from 52% to 4% |
-| `head` | Repaired the same way, **with weak support.** Whales tagged on one day tend to swim the same way. With the new heading they do so a little more: +0.53 against +0.48, closer in 18 of 29 shared dives. We had asked for 60%, and this is 62%. Not for 106b, 114b and 119b, which need [the sign repair](compass-repair.md) first |
+| `head` | Repaired the same way, **with weak support.** Whales that hunt together tend to [share a course](shared-course.md). With the new heading, whales tagged on one day do so a little more: +0.53 against +0.48, closer in 18 of 29 shared dives. We had asked for 60%, and this is 62%. Not for 106b, 114b and 119b, which need [the sign repair](compass-repair.md) first |
 | `roll`, `Aw`, `Mw` | **No repair.** Ours failed both of its tests: nearer in 46% and in 55% of the dives, where we had asked for 60% |
 | `p`, `A`, `M` | Not affected |
 
