@@ -41871,6 +41871,10 @@ they exist, and `--posthoc-split`. All frozen and earlier post hoc lines are
 unchanged, including `VERDICT: supported`. The two case tables still agree on
 all 1,774 intervals, apart from the 47 `target_line` blanks.
 
+## Cutoff controls and missing inputs
+
+[#2338](https://github.com/DenisSergeevitch/whales2human/pull/2338) · [Software audit of the earlier helper and the corrected S19A cutoff](cutoff-audit/README.md). Both changes merged via #2098 and #1986. The patch targets 33b8d39 only.
+
 ## T-548 one-cue-per-event cap
 
 The exploratory [opportunity-cap audit](../theories/current/join-cycle-opportunity-cap.md)
