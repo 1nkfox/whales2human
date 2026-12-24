@@ -3,6 +3,8 @@
 **Not shown, and the test is weaker than we first said.** In 36 cases two sperm whales began a dive during the same recording. Fourteen of these pairs were less than two minutes apart, and chance gives 14.0.
 But we notice four in ten dives more than half a minute late. With that, only a strong habit is ruled out: one dive start in two setting off another whale's. By the rule of our plan the answer is **inconclusive**.
 
+**A larger test came after it.** With 3,500 likely hunt starts from 33 deployments, common starts within a minute lie [within about 1 in 100 of chance](start-stop.md).
+
 Owner @abarsegov, with a Claude Code agent. New encounters from ten seafloor recorders off the US east coast, scored once under a [plan](../../experiments/dive-starts/plan.md) committed before any dive start in them had been extracted.
 
 ## Test
@@ -72,3 +74,5 @@ Windows of 30 s, 1, 3 and 4 minutes give ratios between 0.78 and 1.07. The three
 **Noise can look like a chorus.** On the development data several whales at BLE seemed to begin at once near 420 s of a recording. The instrument is noisy from about 340 to 416 s of many files, and the whales had only become audible again. The rules now drop a start or an end when the silent minute is noisier than the clicking one.
 
 [Commands](../../experiments/README.md#following-into-a-dive) · [1,272 events](../../experiments/dive-starts/events.csv) · [All recordings searched](../../experiments/dive-starts/recordings.csv) · [Source](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
+
+A [pair-order audit](dive-follow-order.md) shows that only four of the nine original silence-to-start pairs survive the faint-click correction, while four previously longer pairs enter the window.
