@@ -39,6 +39,6 @@ Unlike #1016's paired unit-day folds and calfcomposition's mixed peers, the orac
 [Plan](id-unitbag-plan.md) · [Code](id_unitbag.py) · [Per-ID forecasts](id-unitbag-ids.csv) · [Dates and controls](id-unitbag-summary.csv) · [Omission ranges](id-unitbag.txt)
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_unitbag.py ../inputs ../research-id-unitfirst/experiments/id-unitfirst-queries.csv | diff - experiments/id-unitbag.txt
+python3 -IB experiments/id_unitbag.py ../inputs experiments/id-unitfirst-queries.csv | diff - experiments/id-unitbag.txt
 git diff --exit-code -- 'experiments/id-unitbag-*.csv'
 ```
