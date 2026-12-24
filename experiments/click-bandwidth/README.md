@@ -172,6 +172,21 @@ no such opportunity. The audit has no effect on eligibility.
 
 ### Audit the earlier Norway recordings
 
+The [full reduced-band decisions](previous-array/array-bands.csv) cover
+all 1,707 Top/A matches. The [arrival screens](previous-array/arrivals.csv)
+and [verified single arrivals](previous-array/singles.csv) are the
+original locked outputs. To verify the locks from the repository root:
+
+```sh
+(cd experiments/click-bandwidth/previous-array && shasum -a 256 -c ../previous-array-lock.sha256)
+```
+
+In the bands table, sum `hit11` and `hit7` by date and take the mean of
+the four within-date differences. Expect 1,016 and 914 hits and a
+5.64-point mean gain. Join to the arrival screens by date and sample.
+Stages `echo` and `path` passed the direction checks. Only `path` also
+passed the separate reflection check.
+
 Use the same environment. This step needs another 3.84 GB if no
 Top/A files are cached. Set `old` to a directory with the earlier
 eight pressure files to reuse them. The additional channels are
