@@ -96,7 +96,7 @@ def gain(k, res):
 
 
 def shuffle_p(u, res, n):
-    groups = [np.flatnonzero(u == d) for d in set(u)]
+    groups = [np.flatnonzero(u == d) for d in sorted(set(u))]  # sorted: a bare set of text labels changes order from run to run
     groups = [g for g in groups if len(set(t.kind[r][g])) > 1]
     real, hit = gain(t.kind[r], res), 0
     for _ in range(n):
@@ -131,7 +131,7 @@ M0 = np.column_stack([ex, t.context[r]])
 M1 = np.column_stack([M0, X])
 rng = np.random.default_rng(11)
 for label, on in (("gaps planted", 1), ("nothing planted", 0)):
-    c, gains, few = collections.Counter(), [], min(N, 200)
+    c, gains = collections.Counter(), []
 
     def plant(base, add):
         add = add * on
@@ -149,13 +149,12 @@ for label, on in (("gaps planted", 1), ("nothing planted", 0)):
         c["before, peep-yelp"] += B["p"][1] < 0.05
         for (m, g), n in zip(fh, ("first", "last")):
             c[n + " half, all kinds"] += g(ya[m])["omnibus"] < 0.05
-        if i < few:
-            c["shuffle within bout"] += shuffle_p(bout[r], ya - H @ (Hp @ ya), 99) <= 0.05
-            c["shuffle within day"] += shuffle_p(day, ya - H @ (Hp @ ya), 99) <= 0.05
-            gains.append((ape.forecast(M0, ya, day)[0] - ape.forecast(M1, ya, day)[0]).mean())
-    print("  " + label)
+        c["shuffle within bout"] += shuffle_p(bout[r], ya - H @ (Hp @ ya), 99) <= 0.05
+        c["shuffle within day"] += shuffle_p(day, ya - H @ (Hp @ ya), 99) <= 0.05
+        gains.append((ape.forecast(M0, ya, day)[0] - ape.forecast(M1, ya, day)[0]).mean())
+    print("  %s, %d tries a row" % (label, N))
     for k, v in c.items():
-        print("    %-22s p<.05 in %5.1f%%" % (k, 100 * v / (few if "shuffle" in k else N)))
+        print("    %-22s p<.05 in %5.1f%%" % (k, 100 * v / N))
     print("    forecast gain: middle %+.4f bits, 5%% to 95%% of tries %+.4f to %+.4f" % (np.median(gains), *np.quantile(gains, [0.05, 0.95])))
 m = fitb(t.out["change"][pb])
 for i, k in enumerate(ape.KINDS):
