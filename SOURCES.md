@@ -2184,8 +2184,25 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @ormeilu · [#2185](https://github.com/DenisSergeevitch/whales2human/pull/2185) | [T02 · One anchor before a return](theories/current/single-mark.md) | Reuse [#794](theories/failed/marked-grid.md), Gubnitsky et al., DSWP and CETI [S04](#s04-may-recordings). 17 first sheets for marks and Focal, matched FLACs for waveform prefixes and bounds. [Selection and hashes](experiments/single-mark-plan.md). Separate terms unclear. No inputs redistributed. |
 | 2026-12-23 | @karasunokami · [#2263](https://github.com/DenisSergeevitch/whales2human/pull/2263) | [T-2263 · Tempo before onset](theories/failed/tempo-before-onset.md) | Reuse [S01](#s01-dominica-dialogues), Sharma et al. 2024, Project CETI and DSWP, pinned dialogue CSV (7228c8e, SHA-256 checked). On the same 13 dates as [T-1866](theories/current/tempo-agreement-scale.md), use REC, Whale, TsTo, nClicks and gaps to partition the near versus far contrast by arrival and role, then test first-gap forecasts from earlier openings. No new encounters or redistribution. |
 | 2026-12-23 | @Anarh2404 · [#2295](https://github.com/DenisSergeevitch/whales2human/pull/2295) | [T-2295 · Front and rear](theories/current/front-rear.md) | Reuse six tables that @abarsegov derived from [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) in [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254), [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522): sideways windows, pairs and minute depths of 2019-2020 and 2017-2018, SHA-256 checked by the program. Range corrected as in [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272), whose corrected tables were read for one check. Coverage of the 2018-2019 depth tables counted. For the addendum, the 2018-2019 tables of @abarsegov in [#2325](https://github.com/DenisSergeevitch/whales2human/pull/2325) were rerun, not copied here. No audio read, no new data. |
+| 2026-12-24 | @alexalexalex333000-ctrl · [#2582](https://github.com/DenisSergeevitch/whales2human/pull/2582) | [T-2582 · Search intervals after a rapid train](theories/failed/buzz-search.md) | Marques and original field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales), revision f35af43. Recompute rapid runs, depths and ordinary gaps in sw18_140a/b, sw19_241a/b, sw03_253a/b/c, sw19_255b/c, sw19_259a/b and pm13_061a/b. Reuse #429 and #2066 clocks. Guerra et al. [S-PAIR-RECORDS](#s-pair-records-deployment-inventories) PDF SHA-256 b33bac39d921ff505d6700abf64c9bcda16c1089da7492afa462c7f2b8259a69 for Table 1, buzz definition and §3.2. Jankauskaite et al. [S2149H](#s2149h-hydromoth-paired-deployments) deployment metadata and [S2582D](#s2582d-buzz-availability-screen) for availability only. No raw records redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+
+## S2582D Buzz availability screen
+
+[DataCite](https://api.datacite.org/dois), public DOI title metadata
+(CC0, see [S2088A](#s2088a-datacite-and-dryad-tag-screen)), 23–24 December
+2026. [Queries and leads](experiments/buzz-search/archives.md).
+Only a title screen. SHA-256 of the two first responses in query order
+and three follow-up pages, for comparison if the catalogue changes.
+
+```
+6a0df30c9ef4b4e0a73c4647b6a6e13998c9fa201af9f2ef2aad634ade65d65a
+0b65676d52b2b221e2c3d408a1a468087d0b3fb397c6b702e46c75ee59fbce08
+a98b3c0adb77fb7f0ef477832f45fffc8d1fcd3d4081dbd5b5fc02479c847add
+9e9c7bbc47970a5b4bff6ec11c69a31ddbed69870222483ba13c973226bc7b0e
+e081e3a52d584bfcf50a219b6419fdd4faee5375a4ea9af7a6cd03ccc61ce1e8
+```
 
 ## S2088A DataCite and Dryad tag screen
 

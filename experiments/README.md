@@ -2,6 +2,44 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Search intervals after a rapid train
+
+[T-2582](../theories/failed/buzz-search.md) · [Plan](buzz-search/plan.md)
+· [Transfer](buzz-search/transfer.md) · [Archive checks](buzz-search/archives.md)
+
+Use the authors' **clall.txt** link under Related Files in the
+[Marques supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
+Keep the file outside the clone. The scorer checks [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+before extracting any scores. From the repository root, substitute the
+path below. Python 3.11+ standard library except for NumPy in verify.py
+(tested with 2.3.5). No manual scoring.
+
+```sh
+cd experiments/buzz-search
+python -I run.py PATH_TO_CLALL
+python -I verify.py PATH_TO_CLALL
+python -I checks.py PATH_TO_CLALL
+python -I describe.py PATH_TO_CLALL
+git diff --exit-code -- cases.csv scores.csv
+```
+
+The scorer rewrites both CSVs in the working directory. cases.csv
+has 3,670 nominal pair/run rows in chronological ordinal order per source.
+Real and sham columns give the first failed gate, ok or missing outcome.
+Blank means not reached. Divide error and gain columns by 100000 for ms.
+stable requires the older median and no prior shortening. clean excludes
+subsequent rapid gaps. scores.csv summarizes in ms by date, shift in
+seconds and subset. all includes unmatched scorable real cases.
+
+The separate Decimal and NumPy recount reconstructs the runs from
+boundaries and checks eligibility, errors and matches against cases.csv.
+Expect 126, 112 and 3 matched on 140, 241 and 061, then 56, 19 and 35 on
+253, 255 and 259. It prints gain and difference from sham, starting at
+−0.92171 and −1.70287 ms on 140. checks.py removes future marks and
+adds a mark at decision to check prior pace, then compares cases under
+clock shifts. The rapid veto includes the decision instant. describe.py
+reports observed decreases and prior depth change after scoring.
+
 ## Axis memory
 
 [T-2088 result](../theories/failed/axis-memory.md) · [Frozen plan](axis-memory-plan.md) · [DataCite and Dryad replay](axis-memory-archive.md)
