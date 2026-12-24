@@ -140,14 +140,15 @@ def solve(domains, factors, direction):
     return sum(table[()] for _, table in factors)
 
 
-def extrema(windows, x, y, flags):
+def extrema(windows, x, y, flags, released=None):
     allowed = {"10": "A", "01": "B", "11": "AB"}
     domains = {}
     factors = []
     for i, j in windows.items():
         scope = tuple(range(i, i+4))
         for k, key in enumerate(scope):
-            domains[key] = allowed.get(flags[x[key][1]]+flags[y[j+k][1]], "ABU")
+            pair = flags[x[key][1]] + flags[y[j+k][1]]
+            domains[key] = "ABU" if key == released else allowed.get(pair, "ABU")
         factors.append((scope, {a: code(a) for a in product(*(domains[k] for k in scope))}))
     return (len(windows), solve(domains, factors, min), solve(domains, factors, max),
             sum(len(set(table.values())) > 1 for _, table in factors))
@@ -184,18 +185,35 @@ def main():
         return
     retag, flags = read(opt.retag, "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856", True)
     original, _ = read(opt.dialogues, "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2", False)
-    primary, sensitivity = [], []
+    primary, sensitivity, cases = [], [], []
     for day, (a, b, windows) in sorted(select(retag).items()):
         x,y = retag[day,a], retag[day,b]
         main = extrema(windows, x, y, flags)
         sub = extrema(restrict(windows, x, y, original["",a], original["",b]), x, y, flags)
         print(day, "primary", *main, "S01", *sub)
         primary.append(main)
+        cases.append((windows, x, y, main))
         if sub[0]:
             sensitivity.append(sub)
     for label, runs in [("primary", primary), ("S01", sensitivity)]:
         print(label, "equal-date exact fractions", *(sum(Fraction(r[k], r[0]) for r in runs)/len(runs)
                                                       for k in (1, 2)))
+
+    lower = sum(Fraction(r[1], r[0]) for r in primary)
+    if lower > 0:
+        # With zero edits ruled out, any one-event witness proves minimality.
+        one_change = False
+        for windows, x, y, main in cases:
+            fixed = {i+k for i,j in windows.items() for k in range(4)
+                     if flags[x[i+k][1]] + flags[y[j+k][1]] in ("01", "10")}
+            for key in sorted(fixed):
+                relaxed = extrema(windows, x, y, flags, released=key)
+                if lower + Fraction(relaxed[1]-main[1], main[0]) <= 0:
+                    one_change = True
+                    break
+            if one_change:
+                break
+        print("one single-credit change can reverse bound", one_change)
 
 
 if __name__ == "__main__":
