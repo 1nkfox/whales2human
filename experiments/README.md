@@ -1438,6 +1438,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1683 · When the two adults reverse order](id-rolecontrol.md)
 
+[T-2140 · Balance date pairs during training](id-datecells.md)
+
 [T-1754 · One-day enrollment for unseen labels](id-pooledlag.md)
 
 [T-2128 · Stability under single-reference deletion](id-rejectpair.md)
