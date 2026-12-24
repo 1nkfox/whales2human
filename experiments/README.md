@@ -50462,3 +50462,15 @@ python3 -I $E/second_review.py swss.csv GPS.csv ARGOS.csv sex.csv
 ```
 
 Expect `strangers +0.59 (+0.32 to +0.80) 21 days  companions +0.86 (+0.81 to +0.90) 130 days  difference +0.27 (+0.05 to +0.54)  UNDECIDED`. `test` takes about eight minutes, the rest up to a minute each. Fixed seeds, no manual step. Sections 4 and 9 of `attack.txt` mix strangers with in-between pairs. Section 4 of `followup.txt` parts them. See the corrections on the result page.
+
+## Near-collisions of hunting clicks
+
+[T-2655](../theories/failed/near-collision.md) · [plan](near-collision/plan.md) · [replay, all commands](near-collision/README.md) · [program](near-collision/score.py), [output](near-collision/score.txt) · [review recount](near-collision/review_check.py), [output](near-collision/review_check.txt). Input is `clall.txt` (417 MB) of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) in `$D`, link only. Python 3.12, NumPy 2.4.1.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/near-collision/score.py --selftest
+python3 -I experiments/near-collision/score.py "$D/clall.txt" --score   # about a minute
+```
+
+Expect `NOT FOUND`, step score −0.18, p .8065. The program checks the SHA-256 of the file. Fixed seeds, no manual step.

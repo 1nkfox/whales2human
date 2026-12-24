@@ -1,9 +1,10 @@
-"""Checks chosen AFTER the score. python3 -I after.py clall.txt [tries] [--more]
+"""Checks chosen AFTER the score. python3 -I after.py clall.txt [tries] [--more | --wrong]
 
 1. The neighbour is in earshot, and answered, for only part of the time.
 2. A dodge away from the arrival on either side, and a dodge in half of the cases, read from the step score alone.
 3. The closest minutes let back in: 5 s instead of 30 s left out beside clicks that both lists hold.
 4. (--more) A dodge ahead of time, and a dodge by only some of the listeners.
+5. (--wrong) Added after review: a dodge of 30 ms when T-429's clocks are wrong, or when the neighbour is seldom heard.
 """
 import sys
 from pathlib import Path
@@ -84,6 +85,36 @@ def more(path, tries=60):
         print(f"{name}: as low as the real pairs in {sum(g <= seen for g in got)} of {tries}, mean {np.mean(got):+.2f}", flush=True)
 
 
+def wrong(path, tries=60):
+    source, trains = S.load(path)
+    trains = {k: trains[k] for p in source for k in p}
+    study = S.Study(source, trains, S.doubtful(source, trains))
+    base = study.fit("step")
+    v, mu, sd = base
+    top = np.quantile(study.pool((v - mu) / sd), .975)
+    seen = study.pool((np.array([[study.value(d, 0., "step")] for d in range(len(study.pairs))]) - mu) / sd)[0]
+    half = len(study.pairs) // 2        # the second half are the same pairs with listener and partner exchanged
+    once = np.array([p[0][:8] in ("sw18_140", "sw21_215") or "sw15_078d" in p[:2] for p in study.pairs])
+    north = np.array([p[0][:8] == "sw19_241" for p in study.pairs])
+    every = np.ones(len(study.pairs), bool)
+    for name, slip, who, part in [("every clock off by 1 s", 1, every, 1.), ("every clock off by 2 s", 2, every, 1.),
+                                  ("every clock off by 3 s", 3, every, 1.),
+                                  ("only the three pairs checked at one time of day off by 11 s", 11, once, 1.),
+                                  ("those three and Norway off by 11 s", 11, once | north, 1.),
+                                  ("heard a quarter of the time", 0, every, .25), ("heard a tenth of the time", 0, every, .1)]:
+        got = []
+        for r in range(tries):
+            rng, true = np.random.default_rng([31, r]), []
+            for d, (b, a, off) in enumerate(study.pairs):
+                s = rng.choice([-1, 1]) * rng.uniform(130, 1100)
+                t = mixed(study.clicks[b], study.sent[a], off + s, rng, part, size=.03)
+                true.append(study.value(d, s + who[d] * (slip if d < half else -slip), "step", t))
+            got.append(study.pool((np.array(true)[:, None] - mu) / sd)[0])
+        got = np.array(got)
+        print(f"30 ms later, {name}: as low as the real pairs in {(got <= seen).sum()} of {tries}, above the 97.5% limit in "
+              f"{(got > top).sum()}, mean {got.mean():+.2f}", flush=True)
+
+
 def main(path, tries=60):
     source, trains = S.load(path)
     trains = {k: trains[k] for p in source for k in p}
@@ -110,4 +141,5 @@ def main(path, tries=60):
 
 
 if __name__ == "__main__":
-    (more if "--more" in sys.argv else main)(sys.argv[1], *(int(x) for x in sys.argv[2:] if x != "--more"))
+    run = more if "--more" in sys.argv else wrong if "--wrong" in sys.argv else main
+    run(sys.argv[1], *(int(x) for x in sys.argv[2:] if not x.startswith("--")))
