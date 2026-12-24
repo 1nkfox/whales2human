@@ -2,6 +2,19 @@
 
 These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
 
+## Start with a question
+
+| What do you want to predict? | Read first |
+| --- | --- |
+| Does a whale pause after another whale finishes a coda? | [The pause after a call](pause-summary.md) |
+| Do whales start codas together? | [Joint starts](joining-summary.md) |
+| Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
+| Does another whale’s sound predict a change in movement? | [Listener forecasts and their limits](listener-map.md) |
+
+These pages cover selected studies. Follow the links to the original comparisons and check [later work](../../LOG.md). For other questions, try the [map of failed predictions](../failure-map.md). Coordinate new guides in [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704).
+
+## Open tracks
+
 [T-1984 · Broken click matches](paired-dive.md) needs comparable movement histories and verified arrivals on new dives.
 
 For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records. The [six paired-descent cases](paired-descent-sources.md) agree within the broader agreement between overlapping annotation exports.
