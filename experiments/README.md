@@ -613,8 +613,6 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1493 · A silent listener after a silence is broken](woken/README.md)
 
-[T-2654 · Which sensor of three Dominica tags has the wrong sign](which-sensor/README.md)
-
 [T-1487 · Whole exchanges missing from the tag tables at the surface](moved-first/README.md)
 
 [T-1479 · First and last calls of a day](greeting/README.md)
@@ -15370,6 +15368,8 @@ B's own history won on all four pairs. The same commands replay the
 ## Two-minute stroke and depth changes
 
 [T-1266 · Compare the two future minutes](stroke-depth-order/) · [Failed forecast and same-whale instrument check](../theories/failed/stroke-depth-order.md)
+
+[T-2654 · Which sensor of three Dominica tags has the wrong sign](which-sensor/README.md)
 
 [T-515](../theories/failed/effort-shift.md) · [plan](effort-shift-plan.md) ·
 [forecast](effort_shift.py) · [recount](effort_shift_check.py). Run from the root
