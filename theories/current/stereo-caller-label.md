@@ -12,6 +12,9 @@ rule in 198 of 199 shuffles, so the verdict rests on the class counts,
 not on p). #548, #465 and #516/#738 do not have enough stereo coverage
 to test.
 
+*Later (2026-12-24):* [T-2524](second-voice.md) ([#2524](https://github.com/DenisSergeevitch/whales2human/pull/2524)) uses this label, unchanged,
+on overlapping pairs that *sound* like one whale: 19 of 22 have two directions.
+
 - **The label.** A sound reaches the two tag hydrophones with a delay
   set by its direction. Within about a second, two codas whose delays
   differ clearly cannot be one whale. Over seconds, one whale's delay
