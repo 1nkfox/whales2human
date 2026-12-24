@@ -36,6 +36,8 @@ Sourceunitcue used deployment starts, unit-pairs used held samples and contexthe
 
 [Script](id_unitfirst.py) · [First dates](id-unitfirst-first.csv) · [Decisions](id-unitfirst-queries.csv) · [IDs, days and support](id-unitfirst-summary.csv) · [Omission and ambiguity checks](id-unitfirst.txt)
 
+[Earlier calls with no individual ID](id-unitunlabeled.md) expand competitive coverage from 503 to 602 calls. Shape hits on the original 503 drop from 67 to 27. The added records lack independent per-call localization.
+
 ## Replay
 
 From the repository root use Python 3.11 and `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)). The script verifies the input checksum.

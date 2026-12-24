@@ -1,4 +1,4 @@
-# Unnamed calls restore 86 missing units at a cost on shared queries
+# Unnamed calls restore the missing unit for 86 queries at a cost on shared queries
 
 Adding earlier S01 calls with IDN 0 and a single recorded unit gives the correct unit and at least one rival on **602 of 859 first-day queries**, up from 503. Supported IDs rise from 10 to 19 across 15 dates. The planned accuracy check fails. On the original 503 supported calls shape hits fall from 67 to 27 and equal-ID accuracy falls from 38.21% to 7.78%. Duration hits also fall, from 92 to 50.
 
@@ -31,7 +31,9 @@ Unlike contextheld's S24G peer routing and contextunit's annotation audit, the u
 
 [Plan](id-unitunlabeled-plan.md) · [Code](id_unitunlabeled.py) · [Queries](id-unitunlabeled-queries.csv) · [Day and ID summaries](id-unitunlabeled-summary.csv) · [Daily counts of distinct additions](id-unitunlabeled-audit.csv) · [Prior dates for recovered units](id-unitunlabeled-donors.csv) · [Checks](id-unitunlabeled.txt)
 
+Use openpyxl with [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and [S1054K](../SOURCES.md#s1054k-unit-association-history) from Konrad et al. as `../inputs/independentset/photo.xlsx` and `../inputs/independentset/units.xlsx`, plus Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment) as `../inputs/S19A/retagged.csv`.
+
 ```sh
-../inputs/env/bin/python -IB experiments/id_unitunlabeled.py ../inputs ../research-id-unitfirst/experiments/id-unitfirst-queries.csv | diff - experiments/id-unitunlabeled.txt
+python3 -IB experiments/id_unitunlabeled.py ../inputs experiments/id-unitfirst-queries.csv | diff - experiments/id-unitunlabeled.txt
 git diff --exit-code -- 'experiments/id-unitunlabeled-*.csv'
 ```
