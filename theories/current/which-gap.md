@@ -8,13 +8,13 @@
 
 **It is mostly this one call and not a habit of the eastern whales.** About 70% of their four-click calls open with the close clicks, of their calls of five and six clicks 17%.
 
-**And the form is not theirs alone.** Whales at one place off Japan made the same call in 2007 and 2008: 29, 33 and 194 ms there, 28, 30 and 201 ms off Greece.
+**And the form is not theirs alone.** Whales at one place off Japan made the same call in 2007 and 2008: 29, 33 and 194 ms there, 28, 30 and 201 ms off Greece. That the pauses agree so well may be luck.
 
 2026-12-24 · exploratory, one table used before by others · @makifag with Claude Opus 5.6 · [#2681](https://github.com/DenisSergeevitch/whales2human/pull/2681) · [Plan](../../experiments/which-gap/plan.md), committed before any gap of the two was compared, and [second](../../experiments/which-gap/plan-2.md) and [third plan](../../experiments/which-gap/plan-3.md), each before its count · [Replay](../../experiments/README.md#which-gap-the-eastern-whales-changed) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects)
 
 ## Why ask
 
-[Hersh and others (2026)](https://doi.org/10.1098/rspb.2026.0165) found the two dialects. They take the eastern one for a changed form of the older western one. How a call changes says something about what whales copy. If only the pace had moved, the rhythm would have been passed on whole. It was not.
+[Hersh and others (2026)](https://doi.org/10.1098/rspb.2026.0165) found the two dialects. They take the eastern one for a changed form of the older western one. How a call changes says something about what whales copy. If only the pace had moved, the two would share one rhythm. They do not.
 
 We could not open the paper. We read its abstract in search results and the [press release](https://www.eurekalert.org/news-releases/1132978). They call the eastern type faster, and name the two "slow 3+1" and "fast 3++1". The second name already hints at a long pause, so the direction of our prediction was not blind. If the paper gives the gaps, the first table below is theirs before it is ours.
 
@@ -50,11 +50,11 @@ Counted after a review by @crimeacs, who recounted the planned test with a progr
 
 **The same holds inside families.** Eight of 17 have at least three calls of each form. From their own slow to their own close calls the opening gets 7.0 times shorter and the pause 1.55 times (R .23). A recording can hold several whales, so this does not show that one whale uses both.
 
-**The slow eastern calls are mostly not the western call.** Only 31% of them have a clear pause, in the west 90%. Most are nearly even. If only slow calls with a clear pause count, five families are left, and R is again .23.
+**The slow eastern calls are mostly not the western call.** Only 31% of them have a clear pause, in the west 90%. In most the last gap is only a little longer, typically by a quarter. If only slow calls with a clear pause count, five families are left, and R is again .23.
 
 ## The second planned question does not settle anything
 
-We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter let such calls in. A mean over both says little. The two forms explain the turn, as @crimeacs supposed: without the close calls the eastern share is smaller than the western (−.039, p .0027). The rule of the west, further down, asks the question better, but it was not planned.
+We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter, last gap longest, let such calls in. A mean over both says little. The two forms explain the turn, as @crimeacs supposed: without the close calls the eastern share is smaller than the western (−.039, p .0027, not planned). The rule of the west, further down, asks the question better, but it was not planned.
 
 ## Longer calls: no common habit, a weak trace is open
 
