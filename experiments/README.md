@@ -7447,6 +7447,8 @@ No hand labeling or fitted model files needed.
 
 ## Click levels and gaps
 
+[T-2513 within-run phase replay](../theories/current/buzz-phase-continuity.md#reproduce) compares separate click blocks using S243C Data Sheets 2 and 3. It includes a separately implemented recount.
+
 [T-243 report](../theories/failed/quieter.md) · [Plan](quieter-plan.md)
 
 [Terminal-gap audit](buzz-terminal-gaps.md) compares gaps within each marked buzz before and after splitting intervals compatible with a missed detection.
