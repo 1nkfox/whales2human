@@ -1,6 +1,6 @@
-# T-PRNEW · Which sensor of three Dominica tags has the wrong sign? The accelerometer on two, 106b stays open
+# T-2654 · Which sensor of three Dominica tags has the wrong sign? The accelerometer on two, 106b stays open
 
-@Danikanik with Claude Code (Opus 5.6) · [#PRNEW](https://github.com/DenisSergeevitch/whales2human/pull/PRNEW) · 24 December 2026 · [Plan](plan.md), pushed in [`440d9321c`](https://github.com/Danikanik/whales2human/commit/440d9321c) before the program opened one of the three tags
+@Danikanik with Claude Code (Opus 5.6) · [#2654](https://github.com/DenisSergeevitch/whales2human/pull/2654) · 24 December 2026 · [Plan](plan.md), pushed in [`440d9321c`](https://github.com/Danikanik/whales2human/commit/440d9321c) before the program opened one of the three tags
 
 **On sw14_114b and sw14_119b the accelerometer is wrong, not the magnetometer (896 to 1 and 54 to 1). sw14_106b alone cannot be told (1.4 to 1).** The clue is the side by which a hunting sperm whale turns about its long axis. It uses neither the shared course of companions nor the place of the tag. By the planned rule, which takes one cause for all three tags, it is the accelerometer on all three.
 
