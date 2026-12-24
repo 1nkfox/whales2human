@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-2677 | [Within-dive bottom-phase depth–click-pace coupling across 7 regions (`S429C`)](theories/failed/s429c-bottom-depth-click-pace.md) · `NULL_OR_NO_COUPLING` globally (`+0.1546`, `p_tag = .0881`, `4/7` regions), but strong pelagic (`+0.26` to `+0.34`) vs canyon (`Kaikoura −1.23`, `Norway −0.22`) split | Pair `S429C` click depth with bathymetry / altitude-above-seafloor to test whether pelagic vs. canyon sign reversal is explained by seafloor distance. | @kviz781 · [#2677](https://github.com/DenisSergeevitch/whales2human/pull/2677) |
 | T-2492 | [Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) · Not shown | Repeat on the authors' second trained network and require generated codas clearly more regular than random clicks. | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) |
 | T-2525 | [Changing the end on one tag](theories/current/hunt-slots.md) · Timing sensitivity | Choose the other hunts from B's prior motion before consulting A. | @Shalimov04 · [#2525](https://github.com/DenisSergeevitch/whales2human/pull/2525) |
 | T-2532 | [Sideways speed on the other tag](theories/current/scan-neighbour.md) · Inconclusive | Separate a shared course from a change in scanning with verified clicks and continuous motion. | @Shalimov04 · [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532) |
