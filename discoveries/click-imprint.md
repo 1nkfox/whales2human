@@ -83,7 +83,9 @@ We mixed the two lists **before** choosing 30-second windows. Both accelerometer
 
 [Letting each sensor choose for itself](../experiments/click-imprint/mixed.md#do-the-two-tags-choose-different-groups) exposed a limit. In 627 of 1,327 windows **both preferred the same group**. Keeping only the other 700 windows gave 62.60% list accuracy at 52.79% coverage, short of the planned two-thirds accuracy. A model that assigns one group to each tag can conceal this disagreement.
 
-**A recording label can be wrong about the whale.** Two receivers alone cannot in general name an emitter. For example, place the receivers 100 m apart. A source 5 m along the line from the first has paths of 5 and 95 m. Another source off the line can have paths of 30 and 120 m. Both paths are 25 m longer. At 1,500 m/s an emission 16⅔ ms earlier produces the very same two arrival times. This is a geometric example, with no claim about the positions here.
+**Can the arrival times settle a disputed name?** In [one Norwegian case](../experiments/click-imprint/paths.md), a gap between two shared stretches lasted 50.50 s on A and 51.09 s on B. If these are corresponding direct paths at a common sound speed, only the two wearers can emit within 15 m of their respective tags and the tags move at most 5 m/s, the change requires **B then A** under both timing allowances. This agrees with the rhythm at the edges.
+
+Allow other emitters and the names become ambiguous. The [expedition speed estimates](../SOURCES.md#s300f-norwegian-depth-plots) challenge our first explanation with a single fast passing point. With all paths limited to 2 m/s, a separate outside source could replace either near source while preserving both tag paths, all **73 paired arrivals** and **152 intervening depths**. This worked on 4 of the 27 fitted clocks at 1500 m/s. These paths illustrate a limit of the timing data. They do not establish who was there or how the animals actually moved.
 
 ## What moved?
 
