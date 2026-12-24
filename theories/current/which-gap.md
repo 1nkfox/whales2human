@@ -112,7 +112,9 @@ What this adds: the eastern whales need not have invented a new movement. A clos
 
 In type 43 opening and pause go closely together (r .84, for the others .37 to .72). All 19 of its groups with 15 calls or more have slopes of .20 to .48, and without any one year it stays at .30 to .33. A slope of .30 would lead from the middle of the west straight to the east.
 
-**So a western whale that hurries its most common call may well end near the eastern one.** Against taking this as shown: we chose among several cuts after seeing the east. The types were sorted by the same gaps, so the shape of a type can bend its slope. The openings of type 43 end at 111 ms, twice the eastern 58. And the quickest western type goes the other way.
+**Only type 43 gives a firm slope.** The slopes above put all scatter on the pause. With error allowed on both sides type 43 stays where it is (.32, 180 ms). Type 41 goes from .45 to 1.65 and its pause from 192 to 15 ms, type 46 from .80 to 4.44 and from 76 to 1 ms. In these two opening and pause hardly go together (r .37 and .38), so neither speaks for or against the east. The three together go to 1.08 and 51 ms, the calls with a clear pause to .58 and 125 ms.
+
+**So a western whale that hurries its most common call may well end near the eastern one.** Against taking this as shown: we chose among several cuts after seeing the east. The types were sorted by the same gaps, so the shape of a type can bend its slope. The openings of type 43 end at 111 ms, twice the eastern 58. And with all types together the pause comes out shorter than the eastern one.
 
 **In the east itself the close call does not look like a hurried slow one.** *Added on 24 December, also unplanned.* Inside eastern recording groups, calls with the last gap longest:
 
