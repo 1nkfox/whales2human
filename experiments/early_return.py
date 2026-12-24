@@ -90,8 +90,14 @@ def issues(root):
                 labels.append(label)
                 keys.append((w["date"], tag, w["line"], k/2))
         if times:
-            m = edge.motion(times, *edge.sensor(root, tag))
+            sensor = edge.sensor(root, tag)
+            rate, p = sensor[:2]
+            m = edge.motion(times, *sensor)
             motion.append(np.stack([m[:, j*9:j*9+9] for j in (0, edge.LAGS.index(100))], axis=1))
+            # Pressure after issue is used only to audit coverage on fixed predictions.
+            for features, t in zip(x[-len(times):], times):
+                i, j = (-(-q*rate//(2*U)) for q in (t-U, t+13*U//10))
+                features.append(0 <= i < j <= len(p) and np.all((p[i:j] >= 2) & (p[i:j] <= 200)))
     motion = np.vstack(motion)
     keep = np.isfinite(motion).all(axis=(1, 2))
     lost["missing"] = int(sum(~keep))
@@ -145,6 +151,34 @@ def average(groups, values):
     return np.mean([values[groups == g].mean(0) for g in np.unique(groups)], 0)
 
 
+def coverage(x, groups, loss, early, target, cue, fast):
+    wet = x[:, 15] > 0
+    for label, mask in (("2-200m", wet), ("remainder", ~wet)):
+        if mask.any():
+            print(label, mask.sum(), early[mask].sum(), target[mask].sum(),
+                  "log", average(groups[mask], loss[mask]))
+    if not fast:
+        return
+    before = {r[14]: int(r[9]) for r in x[target]}
+    changes = Counter((before[r[14]], int(r[9])) for r in x[early] if r[14] in before)
+    print("same starts", dict(changes))
+    gains = []
+    active = 0
+    for g in np.unique(groups[wet]):
+        use = wet & (groups == g)
+        active += int(early[use].any() and cue[use].any())
+        gains.append((loss[use, 1]-loss[use, 2]).mean())
+        print("depth", g, use.sum(), "early", early[use].sum(), "gain", round(gains[-1], 8))
+    if len(gains) > 1:
+        d = (sum(gains)-np.array(gains))/(len(gains)-1)
+        print("depth deletion range", min(d), max(d))
+    if active < 8:
+        print("depth inconclusive", active)
+    else:
+        v = average(groups[wet], loss[wet])
+        print("depth", active, "pass", v[1]-v[2] >= .002298/2 and v[2] < min(v[0], v[-1]))
+
+
 def compare(keys, labels, x, motion, fast=False):
     dates = np.array([k[0] for k in keys])
     early, target, cue = labels == "early", labels == "target", x[:, 9] > 0
@@ -196,6 +230,7 @@ def compare(keys, labels, x, motion, fast=False):
     if fast:
         passed &= main[2] < main[-1] and restricted[2] < restricted[-1]
     print("inconclusive" if not enough else "held here" if passed else "failed")
+    coverage(x, groups, loss, early, target, cue, fast)
 
 
 if __name__ == "__main__":
