@@ -29,8 +29,8 @@ Without timing limits, the first five energy survivors improved both panels by t
 
 [Code](id_audiorhythmenergy.py) · [Per-clip candidates and choices](id-audiorhythmenergy-clips.csv) · [Daily and common support](id-audiorhythmenergy-summary.csv). The CSV field **side** gives the initial order. **Method** uses the legacy value height for unrestricted first five and intervals for timing limits. Choose absolute 3–20 kHz filtered local maxima in descending height or summed squared filtered amplitude within ±88 samples. Suppress within 441 inclusive and rank five-subsets by summed survivor ranks. No tuning. The diagnostic exhaustive pass extends the same order beyond 15. Match within 88 samples. Scores give half credit to ties and equal weight through dates, names, queries and earlier-date/rival cells.
 
-Replay verifies S01/S07 inputs, baseline daily scores and sibling outputs from audiorhythmtransfer 27d2bc37d, audiorhythmguard c4ed1130c, audiorhythmlist 30543356e, audioblindpulse 9248d3f8d and audiolink 10b8baa60. Detector-derived marks, known rhythm, count, crop and repeated references limit interpretation. These results cannot establish physical source identity.
+Replay verifies S01/S07 inputs, baseline daily scores and pinned tables from audiorhythmtransfer 5a6339e82, audiorhythmguard 120984b4a, audiorhythmlist 2ba22660a, audioblindpulse 55cb16dfe and audiolink 10b8baa60. Detector-derived marks, known rhythm, count, crop and repeated references limit interpretation. These results cannot establish physical source identity.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmenergy.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorhythmenergy.py ../inputs
 ```
