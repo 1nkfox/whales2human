@@ -72,6 +72,29 @@ current and prior CSV lines, ticks, flags, burst, run, depth direction,
 histories, outcome and errors in the printed header order.
 
 
+## Paired quiet
+
+[T-2123 result](../theories/failed/paired-quiet.md) · [Frozen plan](paired-quiet-plan.md) · [DataONE and Atlantic inventory](paired-quiet-archive.md)
+
+Follow the [paired swing download](#paired-swing). Keep the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external D. The scorer checks hashes and prints exclusive tick
+limits. Tested with Python 3.12.15, NumPy 2.5.5 and SciPy 1.18.1.
+No manual matching.
+
+```sh
+python3 -I experiments/test_paired_quiet.py
+python3 -I experiments/paired_quiet.py "$D" > "$D/quiet.txt"
+grep -E '^(overall|phase union|verdict)' "$D/quiet.txt"
+```
+
+Expect 10 tests, first summary beginning
+`overall 102 49 55 33 47 22 0.00307309`, first phase
+union of 59 calls, five checks and `verdict retire`. Each case lists
+current and prior CSV lines, ticks, flags, burst, run, depth direction,
+histories, outcome and errors in the printed header order.
+
+
 ## Paired posture
 
 [T-2027 result](../theories/failed/paired-posture.md) · [Plan](paired-posture-plan.md) · [Independent recording search](paired-posture-archive.md)

@@ -9,6 +9,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-2088 · Quick repeats predict persistent movement axes](axis-memory.md) | Always raising persistence and shifting labels both beat the cue. | Test the pressure subset on independent pairs within dive phase. |
 | [T-2091 · Shorter repeats predict more alternation](paired-reversal.md) | Error rose on all three dates and within depth overlap. | Check sensor delays and direct arrivals independently. |
 | [T-2096 · Follow a speed change after a shorter call](paired-speed-change.md) | B alone beat the cue and the history mixture. | Compare opposing predictions with verified arrivals. |
+| [T-2123 · More even gaps predict quieter motion](paired-quiet.md) | Always lowering beat the rhythm rule. | Compare against unconditional quieting within dive phase on new tags. |
 | [T-1967 · Gulf bend](gulf-bend.md) | +0.388 m at the tag-on difference, −0.363 m two seconds earlier. | Check file origins and continuous depth. |
 | [T-1975 · Shrinking delay](dive-coupling.md) | Averaging signed motion when delay shrank added 10.85 m error. | Check caller identity and arrivals independently on new pairs. |
 | [T-1568 · Monterey samples hold codas](monterey-codas.md) | No excess in `4–49` click minutes (rhythm `20` vs `27.0 [16–40]` across 50 shuffles); busy (`50–399`) minutes are untested by the share rule and remain open. | Plant known codas and shuffle the planted controls before reporting none; check the `64` flagged busy minutes in `sample_windows.csv` by ear. |
