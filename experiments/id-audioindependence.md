@@ -45,9 +45,9 @@ Earlier work removed all overlaps (#1802, #2128, #2130), reweighted #2141 compon
 
 [Plan](id-audioindependence-plan.md) · [Code](id_audioindependence.py) · [PCM components](id-audioindependence-components.csv) · [Fingerprints](id-audioindependence-fingerprints.csv) · [Two-name splits](id-audioindependence-pairs.csv) · [January roles](id-audioindependence-roles.csv) · [Logistic folds](id-audioindependence-training.csv) · [Trials](id-audioindependence-decisions.csv) · [Counts by day and mask](id-audioindependence-summary.csv) · [Checks](id-audioindependence.txt)
 
-Baseline decisions checked against repository tables. Reuse pinned pcmshort b7f7f4290 and sharedmarks 5147a3601 evidence. Use local inputs and the existing Python environment.
+Baseline decisions checked against repository tables. From the repository root use Python 3.11, NumPy 2.4.6 and scikit-learn 1.7.2. Provide `../inputs/S01/DominicaCodas.csv` from Sharma et al. and DSWP [S01](../SOURCES.md#s01-dominica-dialogues) and numbered mono WAV files 1–362 from Paradise et al. and DSWP [S07](../SOURCES.md#s07-wham-clips) in `../inputs/S07/`. Save the pinned [PCM runs](https://github.com/alitsvin/whales2human/blob/99ebd0950dad7553d05e803e666a3c005c41f58c/experiments/id-pcmshort-all.csv) and [shared marks](https://github.com/alitsvin/whales2human/blob/2d8a79419b34b7d70a5e73af81bf245856e270d6/experiments/id-sharedmarks-pairs.csv) under `../inputs/` with their original filenames.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioindependence.py ../inputs ../research-id-pcmshort/experiments/id-pcmshort-all.csv ../research-id-sharedmarks/experiments/id-sharedmarks-pairs.csv | diff - experiments/id-audioindependence.txt
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioindependence.py ../inputs ../inputs/id-pcmshort-all.csv ../inputs/id-sharedmarks-pairs.csv | diff - experiments/id-audioindependence.txt
 git diff --exit-code -- 'experiments/id-audioindependence-*.csv'
 ```
