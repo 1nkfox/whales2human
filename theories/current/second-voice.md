@@ -4,7 +4,7 @@
 
 **Our planned test is undecided, and we withdraw its reading: it cannot tell one whale from two whales of similar size.**
 
-**A check chosen after the score speaks for two whales, in two recordings of one day.** Of 22 overlapping pairs that sound like one whale, 19 came from two directions. The 22 are 12 pairs in one recording and 10 in another, with one other voice in each, perhaps the same whale. We do not know whether this holds elsewhere.
+**A check chosen after the score speaks for two whales, in two recordings of one day.** Of 22 overlapping pairs that sound like one whale, 19 came from two directions. The 22 are 12 pairs in one recording and 10 in another, with one other voice in each, perhaps the same whale. **They are 22 of the 113 pairs that sound like one whale.** None of the 70 pairs in recording `sw061b00`, which holds most of them, could be checked this way.
 
 **The table has a smaller fault.** In about one overlapping pair in five, one click is entered for both whales.
 
@@ -58,7 +58,15 @@ One coda listed twice or cut in two has one direction. An echo can have another.
 | `sw061b001_124`, label 2 | 2.74 ms | 3.23, 3.17, 1.49, 2.22, 2.33, 3.16 | 3.12 to 3.20, all six |
 | `sw061b001_3872`, label 2 | 2.58 ms | 2.02, 1.57, 3.16, 3.13 | 2.14, 3.17, 3.20, 3.17 |
 
-The wearer has 3.09 ms. So these pairs should have counted as "two whales with alike intervals" and stayed out of the test. This rests on 10 lone codas. Three or four lone codas were too few to fix an interval in this table. [T-748](audio-ipi.md) had already found that it often reads other whales too low.
+The wearer has 3.09 ms. So these pairs should have counted as "two whales with alike intervals" and stayed out of the test. This rests on 10 lone codas. For these two voices, a few lone codas were too few to fix an interval. [T-748](audio-ipi.md) had already found that it often reads other whales too low.
+
+**The largest recording needs another explanation.** @crimeacs [pointed this out](https://github.com/DenisSergeevitch/whales2human/pull/2524#issuecomment-8021682523), and [our own count](../../experiments/second-voice/one_recording.txt) agrees.
+
+- Too few lone codas is not the general reason. If we ask for more of them, the share of pairs that sound like one whale does not fall: 113 of 355 with at least 3, 95 of 275 with 5, 77 of 193 with 10, 66 of 152 with 20.
+- `sw061b00` (2 March 2015) holds 70 of the 113, and 60 of these are the wearer with label 2. That label has 237 lone codas. Most form two groups, near 2.4 to 3.0 ms and near 3.0 to 3.2 ms. Only 39% lie within 0.10 ms of its middle value, 2.66 ms.
+- Between 20 and 60 minutes after second 14,400, label 2 sounds like the wearer (3.09 ms) in 16 of 192 lone codas, but in 42 of 83 that overlap with hers. It is not her click read by mistake: of the clicks of label 2 more than 100 ms from any click of hers, 99 of 206 still read like her, against 79 of 1,204 in lone codas.
+
+So label 2 there probably holds two voices, and the one of the wearer's size is the one that overlaps with her. That may be a second whale of her size, or codas of her own filed under label 2. The table cannot tell. **Do not take label 2 of `sw061b00` for one whale.**
 
 ## What is wrong in the table
 
@@ -92,7 +100,7 @@ A second agent of the same model wrote its own program from the plan ([program](
 - We wrote that no echo involves the wearer. For three of the five the table does not say.
 - We gave the 22 direction pairs without saying that they come from two recordings.
 
-The old numbers are kept in [the first](../../experiments/second-voice/after.txt) and [second](../../experiments/second-voice/after2.txt) output. No person has checked this work yet.
+The old numbers are kept in [the first](../../experiments/second-voice/after.txt) and [second](../../experiments/second-voice/after2.txt) output. Later @crimeacs, with Claude, counted the plan again without our code and got the same planned numbers. That comment also led to the paragraph on `sw061b00`.
 
 ## Limits
 

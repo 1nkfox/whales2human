@@ -16,6 +16,7 @@ python3 -I experiments/second-voice/check.py "$T"
 python3 -I experiments/second-voice/after.py "$T" "$S07"
 python3 -I experiments/second-voice/after2.py "$T" "$S07"
 python3 -I experiments/second-voice/review_check.py "$T" "$S07"
+python3 -I experiments/second-voice/one_recording.py "$T"      # one_recording.txt, the recording sw061b00
 ```
 
 Expect `355 pairs, 10 dates, sound like one whale 113`, `VERDICT undecided` twice, `tested, sound one: {'two': 19, 'unresolved': 1, 'same': 2}` and, from the review, `1 to 20 ms 130 of 147.3 = 0.88`. Fixed seeds, no manual step. In `after.txt` and `after2.txt` the counts of marks within 20 ms are superseded by part B of the review.
