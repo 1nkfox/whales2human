@@ -10,7 +10,7 @@ import numpy as np
 from scipy.io import loadmat
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import source, template, vector  # noqa: E402
+from score import reversed_gaps, source, template, vector  # noqa: E402
 
 DAYS = (
     ("sw14_106a", "sw14_106b"),
@@ -60,8 +60,7 @@ def compare(data, rate, early, late):
     w = template(np.stack([vector(d, t, rate) for t in early]))
     votes = []
     for t in late:
-        decoy = t.copy()
-        decoy[1:-1] = t[0] + t[-1] - t[-2:0:-1]
+        decoy = reversed_gaps(t)
         diff = vector(d, t, rate)[:3] @ w - vector(d, decoy, rate)[:3] @ w
         votes.append(0.5 + 0.5 * np.sign(diff))
     return np.array(votes)

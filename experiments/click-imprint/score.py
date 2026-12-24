@@ -201,6 +201,12 @@ def template(v):
     return w / np.sqrt(w @ cov @ w)
 
 
+def reversed_gaps(t):
+    decoy = t.copy()
+    decoy[1:-1] = t[0] + t[-1] - t[-2:0:-1]
+    return decoy
+
+
 def votes(v, w, mirrored):
     # rows × tag × sensor × shift × coordinate
     own = np.einsum("ntskc,tsc->ntsk", v, w)
@@ -245,16 +251,16 @@ def listing(tags, streams, sensors, offset, mid, records):
                 if isinstance(v, str):
                     lost[v] += 1
                 elif t[-1] < mid - 60:
-                    blocks[0].append((j, v))
+                    blocks[0].append((j, v, t))
                 elif t[0] > mid + 60:
-                    blocks[1].append((j, v))
+                    blocks[1].append((j, v, t))
                 else:
                     lost["buffer"] += 1
         print(tags[j], "marks", len(clicks), lost)
 
-    weights, hits = [], [[], []]
+    weights, hits, order = [], [[], []], [[], []]
     sizes = np.array(
-        [np.bincount([j for j, _ in side], minlength=2) for side in blocks]
+        [np.bincount([j for j, _, _ in side], minlength=2) for side in blocks]
     )
     print("  early/late by list", sizes)
     mirrored = tags[1] == "sw14_119b"
@@ -262,8 +268,8 @@ def listing(tags, streams, sensors, offset, mid, records):
         if size.min() < 20:
             weights.append(None)
             continue
-        vv = np.stack([v for _, v in side])
-        tag = np.array([j for j, _ in side])
+        vv = np.stack([v for _, v, _ in side])
+        tag = np.array([j for j, _, _ in side])
         weights.append(
             np.array(
                 [[template(vv[tag == k, k, s]) for s in range(2)] for k in range(2)]
@@ -273,14 +279,22 @@ def listing(tags, streams, sensors, offset, mid, records):
         if w is None:
             print("  no opposite calibration for", len(side), "blocks")
             continue
-        result = votes(np.stack([v for _, v in side]), w, mirrored)
-        for (j, _), x in zip(side, result, strict=True):
+        result = votes(np.stack([v for _, v, _ in side]), w, mirrored)
+        for (j, v, t), x in zip(side, result, strict=True):
             hits[j].append(x if j == 0 else 1 - x)
+            decoy = reversed_gaps(t)
+            fake = features((decoy, decoy - offset))
+            margin = np.einsum("tkc,tc->tk", (v - fake)[:, 0, :3], w[:, 0])
+            order[j].append(0.5 + 0.5 * np.sign(margin[[j, 1 - j]].ravel()))
     rates = []
-    for tag, rows in zip(tags, hits, strict=True):
+    for tag, rows, comparisons in zip(tags, hits, order, strict=True):
         print(tag, "hits of", len(rows), np.sum(rows, 0))
         if rows:
-            rates.append(np.mean(rows, 0))
+            print(
+                "  order on listing, other (each real, -17, +17)",
+                np.sum(comparisons, 0),
+            )
+            rates.append(np.r_[np.mean(rows, 0), np.mean(comparisons, 0)])
     for k, c in enumerate(chains, 1):
         name = edge.maker(*streams, c)
         v = features((c[:, 0], c.sum(1) - offset))
@@ -302,7 +316,7 @@ def listing(tags, streams, sensors, offset, mid, records):
         )
     if sizes.min() < 20:
         print("  insufficient two-way calibration")
-        return np.full(8, np.nan)
+        return np.full(14, np.nan)
     return np.mean(rates, 0)
 
 
@@ -359,8 +373,10 @@ def main(path, folder):
         "gain %: A, own, delay17, delay.25, delay.1, advance.1, M, no veto", forecasts
     )
     summarize(
-        "accuracy: real, -17, +17, -.25, +.25, M, swap, swap 119b reversed", lists
+        "accuracy: real, -17, +17, -.25, +.25, M, swap, swap 119b reversed",
+        [x[:8] for x in lists],
     )
+    summarize("order: listing, other (each real, -17, +17)", [x[8:] for x in lists])
 
 
 if __name__ == "__main__":
