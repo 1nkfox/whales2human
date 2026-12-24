@@ -264,6 +264,16 @@ Expect [the season counts](gulf-codas-minutes.csv), [the hours](gulf-codas-hours
 | [gulf-codas-second.csv](gulf-codas-second.csv) | the 740 cards of the second look | what it shows, call, and how many of its two judges said yes |
 | [gulf-codas-7july.csv](gulf-codas-7july.csv) | the development day | as the table |
 
+### Screen-yield check on Gulf coda candidates
+
+Exploratory follow-up in [#1988](https://github.com/DenisSergeevitch/whales2human/pull/1988), owned by @SeiOkami. The [plan](gulf-coda-screen-control-plan.md) was committed before this reanalysis. It compares leave-one-encounter-out predictions of later accepted-coda rate from first-50-second screen yield with the mean accepted-coda rate of the other 35 encounters in each fold. The analysis uses all 40 selected hours, grouped into 36 encounters. It does not cover unselected hours or biological replication.
+
+```sh
+python -I experiments/gulf_coda_screen_control.py
+```
+
+The script verifies the four input SHA-256 hashes, then writes the encounter-level [result table](gulf-coda-screen-control-result.txt). Expect 78 two-judge accepted codas after second 50 (four more precede it), MSE 39.118 for the screen-yield model versus 38.314 for the mean rate of the other 35 encounters, a difference of +0.804. Strictly lower screen-model MSE was required; this criterion fails. A separate calculation using the normal equations recovers both values. This is exploratory on outcomes already reported by [T-1765](../theories/current/gulf-codas.md).
+
 ## T-1905 · Can an intervening direction help predict the rhythm of a returning direction off Hawaii?
 
 [Result and input versions](../theories/current/island-returns.md) · [Plan](island-returns/plan.md) · [Analysis](island-returns/run.py) · [Check](island-returns/check.py)
@@ -1502,6 +1512,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 [T-1963 · The tempo of a call and the depth of the caller](depth-gauge/README.md)
 
 [T-1971 · Clicks in a hunt and the size of the whale](equal-clicks/README.md)
+
+[T-1985 · A long call to begin with](long-hello/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
@@ -2995,6 +3007,21 @@ python3 -I experiments/paired_starts.py
 [W03](../discoveries/paired-starts.md) uses [19 derived opportunities](paired-starts.csv). The `earlier` and `later` columns refer to source row numbers or local reconstructed May tracks. `lag_ms` is the delay from the earlier to the later start. `margin_ms` subtracts the earlier voice's first gap from that delay. `both_split` records whether both new calls met the split-five definition.
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
+
+## T-1987 · Exact IPI-vector ties
+
+[Result](../theories/failed/ipi-vector-ties.md) · [Plan](w03-ipi-vector-plan.md) · [#1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) · [runner](w03-ipi-vector.py) · [independent checker](w03-ipi-vector-check.py).
+
+This is a table-dependence audit of reused S19A views, not a new W03 listener test. With the pinned S19A `retag.csv` staged outside the checkout as `$D/retag.csv`, run from the repository root:
+
+```sh
+python3 -I experiments/w03-ipi-vector.py --retag "$D/retag.csv"
+python3 -I experiments/w03-ipi-vector-check.py --retag "$D/retag.csv"
+```
+
+The source `Date` field is `dd-mm-yyyy`; 1 April 2015 is stored as `01-04-2015`. An initial ISO-date filter returned zero candidate edges and no score. After correcting the date parser, the frozen run found 26 reciprocal-unique same-coda matches and 25 same-count cyclic decoys. The all-match same-coda tie count is **0/26**, and all decoys have **0/25** ties. The paired subset is **0/25 vs 0/25** because the sole 7-click match is in a singleton click-count stratum and has no decoy. The independent checker agrees. The fixed offset retained only the first bout in this one paired deployment.
+
+Append `--review` to each command for the [post-score checks](../theories/failed/ipi-vector-ties.md#review-sensitivities). Excluding missing code 65535 leaves 0/25 same-coda ties and a paired comparison of 0/24 vs 0/24. A separate clock fit for the later bout yields 19 matches at ±2 ms and 34 at ±4 ms, with zero paired ties under either width.
 
 ### Pre-pair recurrence grid ([#1946](https://github.com/DenisSergeevitch/whales2human/pull/1946))
 
