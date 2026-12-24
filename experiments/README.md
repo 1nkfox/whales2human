@@ -5798,6 +5798,28 @@ check rebuilt the pairs forward from A, used datetime clocks and solved
 ridge by augmented least squares. The 315 training and 196 transfer
 rows agreed within 1e−12. All checks use the same source observations.
 
+## Buzz copy continuation
+
+[T-243 follow-up, #2382 report](buzz-copy-continuation/README.md) ·
+[Frozen plan](buzz-copy-continuation/plan.md) ·
+[Scorer](buzz-copy-continuation/score.py) ·
+[Independent checker](buzz-copy-continuation/check.py).
+
+From the repository root, use Python 3 with NumPy and SciPy. Place the
+four pinned archives (`buzz.zip`, `data_sheet_2.zip`, `data_sheet_3.zip`,
+and `mtab.Rd`) in an external input directory. Both programs verify SHA-256.
+Write the optional per-pair comparison file to a private directory.
+
+```sh
+python -I -X utf8 experiments/buzz-copy-continuation/score.py INPUT_DIR --details PRIVATE_DIR/matches.json
+python -I -X utf8 experiments/buzz-copy-continuation/check.py INPUT_DIR --against PRIVATE_DIR/matches.json
+```
+
+Expect zero qualifying openings among 253 real pairs and 586 controls
+at the nominal clock, and recovery of 60/70 exact and 58/70 perturbed
+copies. Across all three clock settings the checker compares 736 real
+and 1,710 control decisions.
+
 ## Buzz time after a clear minute
 
 [T-1259](../theories/failed/buzz-seconds.md) · [Plan](buzz-seconds/plan.md)

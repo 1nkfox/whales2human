@@ -31,6 +31,17 @@ different property and the forecast was left in place. [Frozen plan](plan.md) ·
 | 2017-07-05 | 54 | 47 | 121 | 13 | 8/13 | 6/13 |
 | Total | 253 | 225 | 586 | 70 | 60/70 | 58/70 |
 
+**Post hoc range context.** [T-401](../../theories/failed/norway-pair-separation.md)
+reports model-estimated Baseline separations of 5.32–22.79 km for 182a/b
+(July 1) and 40.36–54.13 km for 186a/b (July 5) from S299R positions at
+matched vocal onsets. The 2005 trio has no verified range estimates.
+The two 2017 deployments account for 81 of 253 candidate buzz pairs.
+At those modeled separations, dual detection of a feeding buzz is
+unlikely for these pairs. A buzz detected by only one instrument
+yields zero cross-tag copies under any matching method. The ranges
+describe the deployments and do not establish audibility for individual
+candidate pairs. [Review](https://github.com/DenisSergeevitch/whales2human/pull/2382#pullrequestreview-6489444880).
+
 No real pair or control yielded a confirmed continuation. All real pairs
 stopped at the opening comparison, so there were no event components to
 consolidate or level changes to compare. The 28 real pairs lacking an
@@ -80,8 +91,8 @@ continuation and artificial-copy recovery. With the details file it
 compares every real and control decision for all three clock settings.
 All 736 real comparisons and 1,710 control comparisons agreed. Expected
 primary footer is `perturbed recovery 58 / 70 candidate False`.
-The rule and implementation were committed before scoring. Only the
-opening-availability inventory was added afterwards. [Pre-score implementation
+The rule and implementation were committed before scoring. The
+opening-availability inventory and range context were added afterwards. [Pre-score implementation
 notes](implementation.md)
 
 Saana Isojunno and Patrick J. O. Miller released the buzz marks, detector
