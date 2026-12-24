@@ -1986,6 +1986,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2227](https://github.com/DenisSergeevitch/whales2human/pull/2227). No discovery changed. [T-2227](theories/failed/id-ipiprospect.md) Fourteen of 36 queries without the designated partner received a link.*
 
+*Reviewed 2026-12-23 in [#2249](https://github.com/DenisSergeevitch/whales2human/pull/2249). No discovery changed. [T-2249](theories/failed/id-peakcontrast.md) The two additional S04 successes came from a single date. The count and approximate endpoints are supplied.*
+
 *Reviewed 2026-12-22 in [#1392](https://github.com/DenisSergeevitch/whales2human/pull/1392). No discovery changed. [T-1392](theories/failed/id-veto.md) No matched improvement under any date omission.*
 
 *Reviewed 2026-12-23 in [#2175](https://github.com/DenisSergeevitch/whales2human/pull/2175). No discovery changed. [T-2175](theories/failed/id-sevensearch.md) Changed peak membership accounted for every lost correct proposal.*
