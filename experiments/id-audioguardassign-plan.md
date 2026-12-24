@@ -1,12 +1,12 @@
 # Does joint height ranking recover two complete five-click series?
 
-Exploratory @alitsvin follow-up to audioguarddual 04f8089ad,
+Exploratory @alitsvin follow-up to audioguarddual fc5950989,
 whose oracle recovered both series on 3/13 pairs. #2183 chose
 seven peaks without this two-crop five-plus-five constraint.
 Here evaluate a fixed blind rank choice before matching marks.
 The pair list and common clock are supplied. No caller inference.
 
-Take the same 13 pairs in audioguardduplicate 60f9e245a wide
+Take the same 13 pairs in audioguardduplicate f278ebda7 wide
 with both five-window matches. Use dual's raw PCM alignment
 and check every pair's number of feasible assignments. In each
 44100 Hz crop take 15 absolute local peaks from a fourth-order

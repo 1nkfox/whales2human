@@ -53,13 +53,13 @@ These counts cannot establish physical sources or catalogue accuracy.
 ## Replay
 
 [Code](id_audioguardassign.py) checks raw alignment, candidate counts
-and each feasible pair count against audioguarddual 04f8089ad.
+and each feasible pair count against audioguarddual fc5950989.
 Independent rank enumeration verifies the complete set of optima
-from bit-mask search. Use sibling inputs audioguardduplicate 60f9e245a
-and audiopeakcut 6153cc080. Credit to the Dominica Sperm Whale Project
+from bit-mask search. Use the included tables from audioguardduplicate f278ebda7
+and audiopeakcut e169736df. Credit to the Dominica Sperm Whale Project
 via Paradise et al. [S07](../SOURCES.md#s07-wham-clips) and Sharma
 et al. [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardassign.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardassign.py ../inputs
 ```
