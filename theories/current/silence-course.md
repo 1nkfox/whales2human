@@ -51,7 +51,27 @@ Three pairs that our map had left out, because no shared clicks fix their clocks
 
 - **The rival.** The silent whale rises by 256 m in the middle case. The listener itself rises 100 m or more after one of the 24. So the listener does not end its dive with it, but the cue is the caller's ascent as much as its silence.
 - **Two more tags had come off earlier than we knew:** 114a at 27,988 s and 100a at 20,510 s (T-1632, taken over by #1953 after our score). Cut there, the result is −3.5 degrees (−14.0 to +7.0), p = .25, on 11,166 moments and the same 24 silences. The second program prints the same.
-- **Rules that the plan left to #1931** and should have named: steady clicking means at least 100 clicks in the 300 s before the last one. Clicks count as listed on both tags after four equal gaps in a row (within 2 ms, delay under 3 s). A moment needs 400 s of record before it and 181 s after it. The caller's movement enters as depth, speed, at the surface or not, just under way down or not, below 200 m or not, and its turn. The near-zero ridge is 1e-6. Records slide by 600 to 2,400 s. The first six seconds of depth and one fault of 114a are bridged. Clock offsets are the differences of `TagOnTime` in [S19A](../../SOURCES.md#s19a-retagged-deployment).
+- **Rules that the plan left to #1931** and should have named: steady clicking means at least 100 clicks in the 300 s before the last one. Clicks count as listed on both tags after four equal gaps in a row (within 2 ms, delay under 3 s). A moment needs 400 s of record before it and 181 s after it. The caller's movement enters as depth, speed, at the surface or not, just under way down or not, below 200 m or not, and its turn. The near-zero ridge is 1e-6. Records slide by 600 to 2,400 s. "Clicking now" means a listed click within the last 10 s. The first six seconds of depth are bridged. The clocks and ends that decide the counts are in the next table.
+- **Clocks and ends of the records**, in seconds. A clock is what is added to the tag's own seconds to get those of the first tag of its pair. New dates: differences of `TagOnTime` in [S19A](../../SOURCES.md#s19a-retagged-deployment), checked by cameras. Old dates: from clicks that both tags heard, as in #1931. Ends: the tag came off ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)), except 078c, whose clock is lost after 16,346.
+
+| Tag | Clock | End | Bridged or moved |
+| --- | ---: | ---: | --- |
+| **106a** | 0 | 30,625 | |
+| **106b** | +12,898 | 32,120 | |
+| **114a** | 0 | whole record (27,988 in the check above) | depth 11,973.3 to 11,975.4 bridged |
+| **114b** | +4,286 | 23,360 | |
+| **100a** | 0 | whole record (20,510 in the check above) | |
+| **100b** | +2,751 | 33,920 | |
+| 061b | 0 | 26,800 | |
+| 061c | +3,833.84 | 21,860 | |
+| 078a | 0 | 35,570 | depth at 3,999.1 bridged |
+| 078b | +1,224.22 | whole record | depth 3,524.0 to 3,527.6 bridged |
+| 078c | +2,466.84 | 16,346 | |
+| 090a | 0 | whole record | |
+| 090b | +1,449.72 | 32,480 | |
+| 091a | 0 | 31,520 | 11.23 s missing from the record at 6,432 |
+| 091b | +2,011.47 | 29,540 | |
+
 - **What this rests on:** [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931) (open, at 9eda3577a), [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) (open, at 93d48e646), [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) (open, at 9d685c7a4), [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023) (merged).
 
 ## What would settle it
