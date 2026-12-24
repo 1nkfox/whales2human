@@ -409,6 +409,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699). No discovery changed and the progress bar is unchanged. [A map of dialects inside clans](theories/failed/dialect-map.md) shows no clear change with distance.*
 
+2026-12-24 · @SeiOkami · [#2512](https://github.com/DenisSergeevitch/whales2human/pull/2512) · No discovery changed. The [registered cross-type comparison](theories/failed/file-shape-transfer.md) raised error against zero relative-gap shift on reused S782M recordings. The duration-rank result addresses a separate comparison.
+
 2026-12-23 · @weals-theater · [#1887](https://github.com/DenisSergeevitch/whales2human/pull/1887) · No discovery changed. [An intervening opening cut error in the returning role’s unevenness by 6% on seven reused dates](theories/current/uneven-return.md). A post hoc earlier-role control weakens the case for a specific current opening. No listener response is established.
 
 *Reviewed 2026-12-23 and corrected 2026-12-24 by @SeiOkami in [#1928](https://github.com/DenisSergeevitch/whales2human/pull/1928). No discovery changed and the progress bar is unchanged. The original 17-file audit found 468/2,133 mismatches (21.94%; 12 dates, 11 encounters). [Review](https://github.com/DenisSergeevitch/whales2human/pull/1928#pullrequestreview-6488394663) identified four matching S06 files omitted in staging. Restoring 180 rows adds 114 mismatches. The corrected audit finds 582/2,313 (25.16%; 14 dates, 11 encounters), 49.78% by date, 44.29% pooling within encounters, and 46.94% averaging dates within encounters. The original moved, OK and unknown strata were 108/478, 292/1,579 and 68/76. The corrected strata are 135/510, 342/1678 and 105/125, respectively. [Both programs and the transition table](experiments/README.md#recipient-phase-at-a-coda-onset) preserve the earlier panel. Full-record excursion depth and the last downward pitch already use future samples. This audit measures the size of that look-ahead on reused deployments. A mismatch meets the original decision rule without establishing signal receipt or movement response.
@@ -2202,6 +2204,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#2321](https://github.com/DenisSergeevitch/whales2human/pull/2321). No discovery changed. [T-2321](theories/failed/id-blindpadding.md) Acoustics ranked 82 of 117 correctly. Only three dates supported rhythm matching. The ten absent queries represent one name on one day.*
 
 *Reviewed 2026-12-23 in [#2329](https://github.com/DenisSergeevitch/whales2human/pull/2329). No discovery changed. [T-2329](theories/failed/id-weaksingle.md) Both original panels missed 30% recall. Changing the calibration pool cost an extra outsider on each shared calendar.*
+
+*Reviewed 2026-12-24 in [#2510](https://github.com/DenisSergeevitch/whales2human/pull/2510). No discovery changed. [T-2510](theories/failed/id-contextpairs.md) The advantage depends on one label and a known two-name roster.*
 
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
@@ -4151,6 +4155,9 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 2026-12-23 · @Waland2 · [#2082](https://github.com/DenisSergeevitch/whales2human/pull/2082) · No discovery changed. [T-2082](theories/failed/before-buzz.md) reused two encounters. Predicting withdrawal after a buzz lost to shifted warnings in Norway and worsened a simple movement forecast on both dates. No listener check passed.
 
 2026-12-23 · [#2068](https://github.com/DenisSergeevitch/whales2human/pull/2068) · **No discovery changed.** Follow-up to [T-1866](theories/current/tempo-agreement-scale.md) on reused [S01](SOURCES.md#s01-dominica-dialogues) (`3,428` kept calls, keep-one-copy cross-tag dedup) and [S19A](SOURCES.md#s19a-retagged-deployment) (`3,485` kept calls): tempo closeness against `> 15 s` spans the full `0–15 s` band (`S01` `0–5 s +0.05228`, `5–10 s +0.04693`, `10–15 s +0.03661`; `S19A` `+0.04506`, `+0.03906`, `+0.02753`), while matched `0–5 s` vs `5–15 s` is not 5 s-specific (`S01 +0.00998 [-0.00462, +0.02474]`, `p_c=0.452`; `S19A +0.01302 [-0.00026, +0.02418]`, `p_c=0.315`; excluding `< 1 s`: `-0.00316` and `-0.00131`). See [tempo-agreement-windows.md](theories/current/tempo-agreement-windows.md).
+
+Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/pull/2509) by @Shalimov04. No discovery changed. At all four [known gaps](theories/current/known-ascent.md) the other tag had already risen. Reordering A's durations leaves all five retrospective differences unchanged. These cases cannot separate sound from prior motion.
+
 2026-12-23 · [#2101](https://github.com/DenisSergeevitch/whales2human/pull/2101) · No discovery changed. [T-2101 · Recorder clock](theories/failed/harp-clock.md) failed to transfer consistently across two faster recorders.
 
 2026-12-23 · [#2104](https://github.com/DenisSergeevitch/whales2human/pull/2104) · No discovery changed and the progress bar is unchanged. Tool only: [the affected-studies lookup](tools/affected.md) lists studies that a dataset error may have touched. Its pilot repeats known reruns of the [compass repair](discoveries/compass-repair.md). No study was run.
@@ -4209,3 +4216,6 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 
 2026-12-24 · @gulldan · [#2648](https://github.com/DenisSergeevitch/whales2human/pull/2648) · Added [the order of search clicks on a tag](discoveries/click-imprint.md) as a measurement finding. A planned choice between two complete trains on nine further dates gave 65.26% against 49.85% shifted. Local gap swaps were much harder. No progress check changes. The test requires both candidate series and establishes neither a caller nor a response. The paired forecast lacked one calibration and lost in every scored direction.
+
+2026-12-24 · @NikitaZhidkov · [#2511](https://github.com/DenisSergeevitch/whales2human/pull/2511) · No discovery changed and the progress bar is unchanged. [Calves and the second dive](theories/failed/calf-guard.md): a planned test of babysitting on dives of named whales said yes, and we withdraw it, because the rule missed photo codes used next to calves. The corrected reading shows no sign of holding back (65% against 69% of pairs leave together) but was chosen after the score. No sound was used.
+
