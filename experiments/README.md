@@ -36799,6 +36799,7 @@ python3 hours.py . rest2018 canyon2019 slope2019
 python3 breaks.py . rest2018 canyon2019 slope2019
 python3 heard.py score . rest2018 canyon2019 slope2019
 python3 after.py . rest2018 canyon2019 slope2019
+python3 review.py
 python3 recount.py . rest2018 canyon2019 slope2019
 python3 figure.py . gulf-pace.png rest2018 canyon2019 slope2019
 ```
