@@ -18,10 +18,10 @@ FILES = ["sw061b002", "sw061b003", "sw061b004", "sw100b003"]
 def table(path, digest):
     raw = pathlib.Path(path).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == digest, "unexpected input file"
-    return raw.decode("utf-8-sig")
+    return raw.decode("utf8")
 
 
-text, marks = table(sys.argv[1], SHA[0]), list(csv.DictReader(table(sys.argv[2], SHA[1]).splitlines()))
+text, marks = table(sys.argv[1], SHA[0]), list(csv.DictReader(table(sys.argv[2], SHA[1]).lstrip("\ufeff").splitlines()))
 rows = list(csv.reader(text.splitlines()))
 head = rows[0]
 rec, start = head.index("REC"), head.index("TsTo")
@@ -49,4 +49,4 @@ for name in FILES:
     print(name, len(mine), "calls,", len(set(talk)), "conversations")
 print("calls without a row in S19A:", lost)
 with open(sys.argv[3], "w", encoding="utf8", newline="") as f:
-    csv.writer(f, lineterminator="\n").writerows(rows)
+    csv.writer(f, lineterminator="\r\n" if "\r\n" in text else "\n").writerows(rows)
