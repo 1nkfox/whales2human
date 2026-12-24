@@ -95,7 +95,7 @@ Allow other emitters and the names become ambiguous. The [expedition speed estim
 
 For slow clicks on a different day we could recover some times with an existing caller assignment. [Oliveira and colleagues](../SOURCES.md#s378o-male-slow-clicks) compared arrival angles on two hydrophones. On 18 July 2005 off Norway, the order of the gaps in three of four illustrated rows [locates 39 of 84 marks](../experiments/click-imprint/attribution.md) on sw05_199c. The fourth pattern fails as a whole. The caller assignment depends on the original analysis.
 
-On the nominal clocks the one eligible depth forecast for those two patches in [#378](../theories/failed/slow-ascent.md) preceded the first matched click by **25.4 s**. Moving the edge by a fraction of a pixel changes the order. Starting from the matched clicks instead, the forecast based on movement alone missed by 196.20 m on average. Predicting 30 m shallower made both cases worse, raising the error to 223.58 m. Both came from the same possible recipient. Range and audibility are unknown.
+On the nominal clocks the one eligible depth forecast at the left edges of those two patches in [#378](../theories/failed/slow-ascent.md) preceded the first matched click by **25.4 s**. Moving the edge by a fraction of a pixel changes the order. Starting from the matched clicks instead, the forecast based on movement alone missed by 196.20 m on average. Predicting 30 m shallower made both cases worse, raising the error to 223.58 m. Both came from the same possible recipient. Range and audibility are unknown.
 
 ## What moved?
 

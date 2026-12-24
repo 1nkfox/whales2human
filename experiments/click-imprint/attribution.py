@@ -188,6 +188,7 @@ def anchors(t, rows):
 
 def evaluate(title, times, truth, data, train, flat=False):
     groups = [[], []]
+    assert all(min(data["c"]) * 60 <= t <= max(data["c"]) * 60 for t in times)
     for k in "ab":
         choices, reasons = opportunities("c", k, data, flat)
         minutes = [int(np.ceil((s + 120 + ON["c"] - ON[k]) / 60)) for s in times]
