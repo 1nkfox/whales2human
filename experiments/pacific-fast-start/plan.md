@@ -77,6 +77,8 @@ The limits come from 70 such pictures of calls with a line, from the first ten d
 
 *Note of 00:12 UTC, 24 December, after thirteen deployments, before any direction was counted:* three side counts without a vote. (a) Fast calls of exactly five clicks alone, since off Dominica the fast calls that go with the way down are mostly calls of five even clicks (5R1, T-1947). (b) Encounters that have both kinds of call, side by side. (c) The count without the checks of beat.py. The second program now adds up its table faster. Its numbers are the same.
 
+*Note of 00:43 UTC, 24 December, after 21 deployments, before any direction was counted:* one more side count without a vote. If the caller leaves while others stay at its depth, the line of the others can be the stronger one. So we also count a caller as going down if **any** line of 0.3 ms/s or more from its own echo scores within 2 of the best one. This is the count most in favour of diving. [score.py](score.py) also adds up the blind look, and [lines.py](lines.py) draws every caller that votes, with its line, for the page.
+
 ## What could fool it
 
 | Rival | Guard |

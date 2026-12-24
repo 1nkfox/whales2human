@@ -144,12 +144,21 @@ def main(d, count):
         a, n, c, m = table(firsts(encounters(S), fast), cut); print(f"  {lab:34s} {a} of {n}, {c} of {m}, p {fisher(a, n - a, c, m - c):.3g}")
     for cut in (.2, .5): line(f"sinking from {cut} ms/s", S, cut=cut)
     for f in (400., 600.): line(f"fast below {f:.0f} ms", S, fast=f)
+    may = {k: sum(num(r["after_high"]) >= DEEPER for r in F[k]) for k in F}; print(f"  {'sinking if any line within 2 of z':34s} {may[True]} of {n}, {may[False]} of {m}, p {fisher(may[True], n - may[True], may[False], m - may[False]):.3g}")
     line("stronger lines, z from 8", [r for r in S if readable(r, z=8)])
     line("single calls too", [r for r in C if readable(r)])
     line("fast calls of five clicks only", [r for r in S if float(r["opening_ms"]) >= FAST or int(r["clicks"]) == 5])
     line("without the checks of beat.py", [r for r in C if readable(r, whales=False) and int(r["near"]) >= BOUT])
     line("echo later than 60 ms", [r for r in S if float(r["after_delay_ms"]) >= 60])
     for s in sorted({site(r["recorder"]) for r in S}): line("only " + s, [r for r in S if site(r["recorder"]) == s])
+    if os.path.exists(os.path.join(d, "looks.csv")):
+        L = {(r["file"], r["at_s"]): r for r in load("looks.csv")}; eye = lambda r: L[r["file"], r["at_s"]]; V = list({(r["file"], r["at_s"]): r for k in F for r in F[k]}.values()); names = ("down", "level", "up")
+        print("\nThe blind look at every call that votes (looks.csv), program against eye:")
+        for i, lab in enumerate(names): x = [eye(r)["way"] for r in V if way(r) == i]; print(f"  program {lab:5s} " + ", ".join(f"eye {w} {x.count(w)}" for w in names + ("cannot tell",)))
+        for k, lab in ((True, "fast"), (False, "slower")): x = [eye(r)["call"] for r in F[k]]; print(f"  {lab:6s} starts: clear call {x.count('call')}, not clear {x.count('not clear')}")
+        def split(f, sink): return [n for k in (True, False) for x in [[r for r in F[k] if f(eye(r))]] for n in (sum(sink(r) for r in x), len(x))]
+        for lab, f, sink in (("clear calls only", lambda q: q["call"] == "call", down), ("the eye's reading", lambda q: q["way"] in names, lambda r: eye(r)["way"] == "down"), ("both", lambda q: q["call"] == "call" and q["way"] in names, lambda r: eye(r)["way"] == "down")):
+            a, n, c, m = split(f, sink); v, p = verdict(a, n, c, m); print(f"  {lab:18s} {a} of {n}, {c} of {m}, p {p:.3g}. {v}")
     enough = [r for r in C if num(r["after_n"]) >= CLICKS and num(r["after_to_s"]) >= REACH and int(r["near"]) >= BOUT and whale(r)]
     n0, n1 = (sum(num(r[k]) >= Z for r in enough) for k in ("after_null_z", "after_z"))
     print(f"\nFalse lines: looking before the clicks, where no echo can be, gives {n0} lines against {n1} real ones.")
