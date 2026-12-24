@@ -13,6 +13,12 @@ whales respond to acceleration.
 · [Full rules, dates and later checks](../../experiments/tilt-or-travel/earlier-plan.md)
 · [Replay](../../experiments/README.md#earlier-end-of-a-rise)
 
+**Correction, 24 December 2026.** [The pressure and attachment audit](tempo-magnitude.md#correction-to-the-earlier-examples)
+excludes 119b line 3508 and 133b lines 3827 and 3886. The reversal on
+3508 depends on two flagged pressure samples. The last 51 s on 3886
+extend beyond estimated release. The signed forecast still loses in
+both panels. The original results below remain for comparison.
+
 ## What was held out
 
 The previous fit already allowed either direction. It learned that
@@ -203,8 +209,9 @@ removed, with a stricter rise definition or under the minute cap.
 Two extra checks were specified after the primary readout. Restricting
 competing marks to the same REC changed zero selections. Requiring a
 subsequent depth above 20 m before the recording cutoff removed zero
-training or test rises. This supports continued recording at depth beyond
-each stop. It cannot prove attachment throughout. Raw arrival times,
+training or test rises. A later audit found a false deep
+reading on 133b after estimated release. We withdraw this screen as
+attachment evidence there. Raw arrival times,
 masking, clock drift and caller identity remain unresolved.
 
 **Decision.** No panel met the joint conditions. The plan required

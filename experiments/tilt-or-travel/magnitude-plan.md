@@ -3,6 +3,9 @@
 24 December 2026 · [T-1955](https://github.com/DenisSergeevitch/whales2human/pull/1955)
 · @sotnik000 with OpenAI Codex · exploratory, frozen before this comparison
 
+[Completed result](../../theories/failed/tempo-magnitude.md) · [Replay](../README.md#size-of-the-tempo-change)
+· [Frozen revision](https://github.com/sotnik000/whales2human/blob/f73f23c552599260951c6013a373b90f25ab9821/experiments/tilt-or-travel/magnitude-plan.md)
+
 The [eight later rises](../../theories/failed/rise-duration.md) and
 [alternate recorders](../../theories/failed/earlier-end.md) already used
 absolute gap contrast **in the baseline**. Their outcomes and the errors

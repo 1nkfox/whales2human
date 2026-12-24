@@ -938,6 +938,28 @@ seconds), challenges and retrospective sibling matches. Compare the
 last four columns except swapped with the second program by tag and
 line. No manual joins. Keep panels separate.
 
+### Size of the tempo change
+
+[Result and correction](../theories/failed/tempo-magnitude.md) ·
+[Plan](tilt-or-travel/magnitude-plan.md). Use the same Python environment
+and verified S01, S19A and S06 v2 downloads as [above](#earlier-end-of-a-rise).
+The union uses 21 motion files from those commands. The first run also
+checks the LF-normalized hashes of the repository's [wear times](behaviour-labels/deployments.csv)
+and [faults](pressure-faults/faults.csv). No manual scoring.
+
+```bash
+python3 -I experiments/tilt-or-travel/magnitude.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+python3 -I experiments/tilt-or-travel/magnitude_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+```
+
+Compare the first seven fields of every `case` row (label, panel,
+tag, CSV line counting the header, observed seconds, forecast without
+magnitude and with it). Expect 8/3/14/3 cases in P/A/B/C and equal-date
+absolute errors of 40.154 → 40.242, 18.285 → 18.256, 30.680 → 30.603
+and 93.844 → 93.886 s. The first script includes the unscreened counts,
+decoys, date omissions, individual lines, repair checks and alternate
+stops. Expect exclusions on 119b line 3508 and 133b lines 3827 and 3886.
+
 ## Opening mismatch and count change
 
 [T-1741](../theories/current/count-surprise.md) · [Plan](count-surprise/plan.md)

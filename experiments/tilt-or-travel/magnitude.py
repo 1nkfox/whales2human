@@ -186,19 +186,23 @@ def repair_check(views, quality, selected):
         view, _ = views[e.day]
         fs = S/view[4]
         h = round(e.issue/S+e.y)
-        for width in (None, 0, round(fs)):
+        choices = [(None, 0), (0, 0), (round(fs), 0)]
+        if e.day == "16_133b":  # 8405.0 s is halfway between two native samples.
+            choices += [(0, 1), (round(fs), 1)]
+        for width, tick in choices:
             signals = view[2].copy()
             if width is not None:
                 for a, b in quality[1][e.day]:
                     if a <= h and b >= e.start-3:
-                        i, j = round(a*fs)-width, round(b*fs)+width
+                        i, j = round(a*fs)+tick-width, round(b*fs)+tick+width
                         signals[i:j+1, 0] = np.interp(np.arange(i, j+1), [i-1, j+1],
                                                      signals[[i-1, j+1], 0])
             updated = (*view[:2], signals, *view[3:])
             depth = grid(updated)
             hits = [r for r in select(updated, depth, Counter(), cap=np.inf) if r.line == e.line]
             times = [(r.y, sustained(depth, round(r.issue/S+r.y))[0]-r.issue/S) for r in hits]
-            print("audit", e.day, e.line, "padding", width, "drop", depth[h-2]-depth[h],
+            print("audit", e.day, e.line, "padding", width, "tick", tick,
+                  "drop", depth[h-2]-depth[h],
                   "ordinary and sustained", times)
 
 
