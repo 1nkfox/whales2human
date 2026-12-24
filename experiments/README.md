@@ -5093,6 +5093,14 @@ date-bootstrap intervals are [0.108, 0.269] and [0.060, 0.206]. Each subset
 has its own fitted mixture and a fixed bootstrap seed. The check prints `OK: independent recount agrees on
 every decisive count.` No source rows republished.
 
+## S03 uniform spectral codes and gap order
+
+[T-229 follow-up](s03-uniform-gap-order/) · [Plan](s03-uniform-gap-order/plan.md)
+· [Analysis](s03-uniform-gap-order/score.py) · [Independent check](s03-uniform-gap-order/check.py).
+Use [S03](../SOURCES.md#s03-galapagos-codas) with the pinned hash. Python and
+NumPy. Expected equal-date AUC is 0.5122 ordered versus 0.5304 sorted on
+360 pairs, an inconclusive gain. The report gives both replay commands.
+
 ## Fourth click and turns
 
 [T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
@@ -17127,6 +17135,21 @@ python3 -I experiments/answer-or-together/elsewhere.py "$D" --same-selection   #
 ```
 
 Expect ratios of 1.32, then 0.74, 1.03 and 0.87 at an echo tolerance of 3 ms.
+
+## Nod control
+
+[T-2374](../theories/current/nod-control.md) · [plan](nod-control/plan.md) · [program](nod-control/score.py), [output](nod-control/output.txt) · [after the score](nod-control/posthoc.py), [output](nod-control/posthoc.txt) · [second count](nod-control/check.py), [output](nod-control/check.txt) · [how quiet the whale windows were](nod-control/whale_gaps.py), [output](nod-control/whale-gaps.txt) · [counts after the reviews](nod-control/review.py), [output](nod-control/review.txt). Python 3.11 or newer, standard library only. Inputs: the annotations of [SAMI](../SOURCES.md#sami-human-meetings) and, for the last command, the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues).
+
+```sh
+curl -fLsS https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip -o "$D/ami.zip"
+python3 -I experiments/nod-control/score.py "$D/ami.zip" --procs 8      # about 2 CPU minutes
+python3 -I experiments/nod-control/posthoc.py "$D/ami.zip" --procs 8
+python3 -I experiments/nod-control/check.py "$D/ami.zip"
+python3 -I experiments/nod-control/review.py "$D/ami.zip" --procs 8     # about 8 CPU minutes
+python3 -I experiments/nod-control/whale_gaps.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Checksums are verified by every program except `check.py`. Expect `172 listeners, 46 meetings, 15 groups, 17782 movements`, `whale-like noise, people who listen: yes in 1.0%` and `VERDICT: blind`. Fixed seeds, no manual step.
 
 ## Range of the lead placebo
 
@@ -39299,6 +39322,16 @@ cue, observed log measure, three forecasts and per-pair gain. Negative
 values in the gain column indicate larger squared error after adding
 the flag. No raw data or per-case outcomes are distributed.
 
+### T-536 · Earlier roll geometry
+
+[Plan](precall-roll-frame/plan.md) · [Report](precall-roll-frame/README.md) · [Scorer](precall-roll-frame/score.py) · [Independent checker](precall-roll-frame/check.py). Use the pinned S19A table and 11 listed S06 v2 files, with NumPy and SciPy and one numerical thread. Both programs verify the input hashes and should recover 243 pairs, relative savings +.003032 Euler and +.128692 axial. The [single-pair refit](precall-roll-frame/README.md#post-hoc-single-pair-omission) is post hoc.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I experiments/precall-roll-frame/score.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
+python -I experiments/precall-roll-frame/check.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
+~~~
+
 ## T-1148 False peaks and processing
 
 [Report](../theories/failed/coda-1148.md) · [Plan](processing-line-plan.md). [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Use the 27 launch FLAC and XLS pairs from May 20 and 23, 2018 checked against inputs.sha256 and may-audio.sha256, first worksheets. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.
@@ -44346,6 +44379,20 @@ python -I experiments/turn_speed_check.py sperm-whale-dialogues.csv
 
 The first line also takes `chorus` or `quick`. Expect **ratio 2.080, without replies 2.047, rhythm is enough** from the second line
 and **2.080 against 2.047** from the third. Each takes under a minute. *(2026-12-24, [#2508](https://github.com/DenisSergeevitch/whales2human/pull/2508): 2.049 before, since the third program shuffled in another order at every start. Mended.)*
+
+## T-1288 Turn clock race
+
+[Report](turn-clock-race/README.md) · [Frozen plan](turn-clock-race/plan.md) · [Post hoc review checks](turn-clock-race/README.md#post-hoc-review-checks)
+
+Use Python with NumPy and SciPy. Set `DIALOGUES` and `RETAG` to the local paths of the pinned [S01 dialogue](../SOURCES.md#s01-dominica-dialogues) and [S19A retag](../SOURCES.md#s19a-retagged-deployment) CSVs.
+
+```sh
+python -I -X utf8 experiments/turn-clock-race/score.py --dialogues "$DIALOGUES" --retag "$RETAG"
+python -I -X utf8 experiments/turn-clock-race/check.py --dialogues "$DIALOGUES" --retag "$RETAG"
+python -I -X utf8 experiments/turn-clock-race/review_check.py --dialogues "$DIALOGUES" --retag "$RETAG"
+```
+
+Expect 851 eligible marks, 83 primary marks and an inconclusive comparison. The post hoc screen leaves 837 eligible marks and unchanged primary outcome counts, with personal and end losses tied at 0.566385.
 
 ## T-1278 Planted following in four listener tests
 
@@ -50175,7 +50222,71 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## Heading dwell during an ongoing turn
 
+[T01 · Results](../theories/current/heading-dwell.md) · [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) · [Frozen plan](heading-dwell/plan.md).
+
+Place the pinned S19A retag.csv and 12 S06 v2 MAT files in INPUTS. The scorer checks the input hashes in the plan and reads the tracked S1639B wear windows. Use Python 3.11+, NumPy and SciPy. These commands were checked with Python 3.11.9, NumPy 1.26.4 and SciPy 1.16.2. Choose a private output path.
+
+    python -I experiments/heading-dwell/score.py --inputs INPUTS --rows PRIVATE-ROWS.csv
+    python -I experiments/heading-dwell/check.py --inputs INPUTS --rows PRIVATE-ROWS.csv
+
+Expect ten scheduled cases and one dwell, an earlier date-mean history and sound Brier of .070100 in both models and a later .00708469 versus .00674761. The independent recount verifies primary eligibility, endpoints and losses. The dated panels are exploratory reuse.
+
+## Signed buzz pace
+
+[T01 / #2275](../theories/current/signed-buzz-pace.md) tests whether a
+within-wearer pace change improves a 90-second prediction on a second
+whale. Put the pinned S101B Data Sheet 1 ZIP and S148M minute archive
+in an external input directory named INPUT, with files named buzz.zip
+and mtab.Rd. The [plan](signed-buzz-pace/plan.md) links the sources and
+lists the hashes. The recorded run used Python 3.11, NumPy 1.26.4 and
+rdata 1.0.0. Replace the frozen local input path with your directory.
+The independent checker is included here for replay.
+
+```sh
+python -I experiments/signed-buzz-pace/score.py INPUT --out OUTSIDE_REPO
+python -I experiments/signed-buzz-pace/check.py INPUT OUTSIDE_REPO
+```
+
+Expect 24 nominal cases with 9 starts, zero reassignable cues and
+equal-group losses .415654329 and .415784627. The checker reconstructs
+the cases and losses at each clock shift and validates the 15 common
+keys. Keep the case lists and fitted model outputs private.
+
+
+## T-1663 follow-up · Unit-held versus date-held type recovery
+
+[Result](../theories/failed/unit-date-transfer.md) · [Plan](dominica-unit-date-transfer/plan.md) · [Scorer](dominica-unit-date-transfer/score.py) · [Independent check](dominica-unit-date-transfer/check.py)
+
+Across 3,197 eligible five-click S01 codas in 82 unit/date cells, date-balanced macro type-recovery accuracy was 98.7825% for `date_held` and 98.8372% for `unit_held` training (paired difference −0.0547 percentage points; 95% date bootstrap −0.8496 to +0.5137 points). The result is inconclusive: no same-unit advantage was demonstrated, which is not evidence of equivalence. The high accuracy ceiling and 26 changed predictions leave little power. All five classes were supported in all folds. This is exploratory catalogue-label recovery, not independent validation or population transfer. The output field names were corrected to identify the two held-out arms; numeric results and the metric definition are unchanged. Post-score sensitivities are documented separately and were not used to alter the frozen comparison.
+
+```text
+python -I experiments/dominica-unit-date-transfer/score.py ../private/DominicaCodas.csv
+python -I experiments/dominica-unit-date-transfer/check.py ../private/DominicaCodas.csv
+```
+
+`date_scores.csv`, `unit_scores.csv`, and `summary.json` contain aggregate results only. S01's separate table license is unclear; no source rows are redistributed.
+
+## Phrase return
+
+[Result](../theories/failed/phrase-return.md) · [Plan](phrase-return/plan.md) · [Expected output](phrase-return/real.txt).
+Needs the S19A and S02 tables, checked by hash. Python 3.11, numpy and pandas; `check.py` needs only the standard library.
+
+```sh
+A="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"; P="$D/S02/pacific_coda_data.csv"; E=experiments/phrase-return
+python3 -I $E/score.py "$A" "$P" --count
+python3 -I $E/score.py "$A" "$P" --planted
+python3 -I $E/score.py "$A" "$P" --real
+python3 -I $E/check.py "$P"
+python3 $E/by_clan.py "$P"
+for m in rows merged restart; do python3 -I $E/stretch.py "$P" $m; done
+python3 -I $E/after_review.py "$A" "$P" dominica
+python3 -I $E/after_review.py "$A" "$P" conversation
+for n in 200 110 date; do python3 -I $E/after_review.py "$A" "$P" overwrite $n; done
+```
+
+Expect 10,617 runs and 4,934 returns from both programs, p .3516 and .2857. `--planted` and `--real` take about five minutes each. `by_clan.py`, `stretch.py` and `after_review.py` were written after the score; expect [this output](phrase-return/after_review.txt).
 ## T-1420 · Click gaps and dive boundaries
 
 The [boundary audit](dive-boundary-feasibility/README.md) compares 120 s and 480 s gaps on the same [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) opportunities. Read the [frozen plan](dive-boundary-feasibility/plan.md) for the conditional speed bound. With both pinned inputs available, run `python -I -X utf8 experiments/dive-boundary-feasibility/score.py /path/to/clall.txt /path/to/ListOfTagsUsed.txt`. The independent `check.py` accepts the same arguments. Expect 21 of 670 original boundaries contradicted under the stated envelope versus zero at 480 s on the same denominator.
