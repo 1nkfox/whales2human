@@ -8,10 +8,26 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import fmean, median
+from typing import NamedTuple
 
 import numpy as np
 
 SITES = ("rest2018", "canyon2019", "slope2019")
+
+
+class Moment(NamedTuple):
+    track: tuple
+    time: int
+    date: str
+    block: str
+    companions: tuple
+    recent: float
+    past: float
+    age: float
+    cue: float
+    target: float
+    earlier: float
+    later: float
 
 
 def utc(t):
@@ -98,10 +114,10 @@ def sample(tables, strict=False):
     counts["paired_tracks"] = len(mates)
     data = []
     for b, peers in sorted(mates.items()):
-        first, last, file = tracks[b]
+        first, last, _ = tracks[b]
         day = utc(first)[:10]
         counts["too_brief"] += first + 240 > last - 900
-        for t in range(first + 240, last - 899, 120):
+        for t in range(first + 240, last - 900 + 1, 120):
             counts["grid"] += 1
             now = history(minutes, b, peers, t)
             if not now:
@@ -129,8 +145,12 @@ def sample(tables, strict=False):
                 later = roster(minutes, peers, t + 360)
                 if later.keys() == cue.keys():
                     late = fmean(later.values())
-            data.append((b, t, day, blocks[day], tuple(cue), own, past,
-                         (t - first) / 1800, fmean(cue.values()), fmean(future), early, late))
+            data.append(Moment(
+                b, t, day, blocks[day], tuple(cue), own, past, (t - first) / 1800,
+                fmean(cue.values()), fmean(future), early, late,
+            ))
+    if not strict:
+        coverage(tracks, minutes, mates)
     print("flow", dict(counts))
     return data
 
@@ -143,13 +163,13 @@ def matrix(rows, tables, replay):
         mu = {s: fmean(m for k, m in v.items() if k[0] == s) for s in SITES}
         sd = np.std([m - mu[k[0]] for k, m in v.items()])
         j = [1, 2, 4, 5, 6, 7]
-        x[:, j] = (x[:, j] - np.array([mu[r[0][0]] for r in rows])[:, None]) / sd
+        x[:, j] = (x[:, j] - np.array([mu[r.track[0]] for r in rows])[:, None]) / sd
     return x
 
 
 def weights(rows):
-    n = Counter(r[0] for r in rows)
-    return np.array([1 / n[r[0]] for r in rows])
+    n = Counter(r.track for r in rows)
+    return np.array([1 / n[r.track] for r in rows])
 
 
 def fit(x, w, cols):
@@ -176,7 +196,7 @@ def shifted(rows, x, pred, slopes, same=False, nonzero=False):
     # Every possible clock offset occurs once per moment. Square before averaging.
     index = defaultdict(list)
     for i, r in enumerate(rows):
-        index[(r[0], r[4] if same else None)].append(i)
+        index[(r.track, r.companions if same else None)].append(i)
     result = np.full(len(rows), np.nan)
     for ix in index.values():
         if len(ix) == 1 and (same or nonzero):
@@ -202,14 +222,15 @@ def show(label, rows, loss):
         print(label, "empty")
         return
     w = weights(subset)
-    print(label, len(ids), len({r[0] for r in subset}), len({r[3] for r in subset}),
+    print(label, len(ids), len({r.track for r in subset}),
+          len({r.date if label == "replay" else r.block for r in subset}),
           "gains", gains(w @ loss[ids]), "MSE", w @ loss[ids] / w.sum())
 
 
 def bracket(rows, x, g):
     keep = np.isfinite(x[:, 7])
     groups = np.unique(g[keep])
-    print("bracket moments/tracks/blocks", keep.sum(), len({rows[i][0] for i in np.where(keep)[0]}), len(groups))
+    print("bracket moments/tracks/blocks", keep.sum(), len({rows[i].track for i in np.where(keep)[0]}), len(groups))
     if len(groups) < 3:
         return
     def compare(mask):
@@ -223,20 +244,74 @@ def bracket(rows, x, g):
     print("bracket deletion min/max", deleted.min(0), deleted.max(0))
 
 
+def accounting(rows, x, pred, slopes, loss, w, minutes):
+    """Post hoc. Split D without changing any denominator or model."""
+    index = defaultdict(list)
+    for i, r in enumerate(rows):
+        index[r.track].append(i)
+    bins = defaultdict(lambda: np.zeros(3))
+    future = overlap = observed = 0
+    h = w @ loss[:, 0]
+    for ix in index.values():
+        for i in ix:
+            for j in ix:
+                dt = rows[j].time - rows[i].time
+                future += int(dt > 0)
+                # Support of the shifted and target minute centers, including 30 s edges.
+                if dt > 750 and dt - 270 < 1020:
+                    overlap += 1
+                    focal, donor = rows[i], rows[j]
+                    target = [u for u in minutes[focal.track]
+                              if focal.time + 780 <= u < focal.time + 1020]
+                    observed += any(abs(u - v) < 60 for a in donor.companions
+                                    for u in minutes[a] if donor.time - 240 <= u < donor.time
+                                    for v in target)
+                error = pred[i, 1] + slopes[i] * (x[j, 4] - x[i, 4]) - x[i, 5]
+                change = 100 * (error**2 - loss[i, 1]) / (len(ix)**2 * h)
+                key = (min(abs(dt), 360), "same" if rows[i].companions == rows[j].companions else "changed")
+                bins[key] += (1, change, change if rows[i].block == "2018-07-11" else 0.)
+    for key, val in sorted(bins.items()):
+        print("assignment", ">=360" if key[0] == 360 else key[0], key[1], int(val[0]), "D, July 11 part", val[1:])
+    assert np.isclose(sum(v[1] for v in bins.values()), gains(w @ loss)[2])
+    print("later, potential overlap, retained overlap", future, overlap, observed)
+
+
+def coverage(tracks, minutes, mates):
+    """Post hoc selection funnel on the longer grid, including span exclusions."""
+    obs = []
+    for b, peers in mates.items():
+        first, last, _ = tracks[b]
+        for t in range(first + 240, last + 1, 120):
+            now = history(minutes, b, peers, t)
+            if now and now[2]:
+                span = t <= last - 900
+                available = sum(t + 780 <= u < t + 1020 for u in minutes[b]) >= 4
+                obs.append((fmean(now[2].values()), span, available))
+    for name in ("span", "full"):
+        v = np.array([r for r in obs if name == "full" or r[1]])
+        cuts = np.quantile(v[:, 0], [1/3, 2/3])
+        groups = np.searchsorted(cuts, v[:, 0])
+        for k in range(3):
+            _, span, available = v[groups == k].T
+            print(name, "third", k + 1, "eligible, outside span, missing in span, scored",
+                  len(span), int(sum(1 - span)), int(span @ (1 - available)), int(span @ available),
+                  "outside with target", int((1 - span) @ available))
+
+
 def run(rows, tables, replay=False, cases=False, strict=False):
     x = matrix(rows, tables, replay)
-    g = np.array([r[2 if replay else 3] for r in rows])
+    g = np.array([r.date if replay else r.block for r in rows])
     groups = np.unique(g)
     w = weights(rows)
     pred, slopes = predict(x, w, g)
     base = (pred - x[:, 5, None]) ** 2
     loss = np.column_stack([base, shifted(rows, x, pred, slopes)])
     beta = fit(x, w, [0, 1, 2, 3, 4])[-1]
-    print("rows/tracks/folds", len(rows), len(set(r[0] for r in rows)), len(groups),
+    print("rows/tracks/folds", len(rows), len(set(r.track for r in rows)), len(groups),
           "A slope", round(beta, 6), "persistence MSE", round(w @ (x[:, 1]-x[:, 5])**2 / w.sum(), 8))
     show("replay" if replay else "strict" if strict else "main", rows, loss)
     if replay:
-        assert (len(rows), len(set(r[0] for r in rows)), len(groups)) == (527, 149, 19)
+        assert (len(rows), len(set(r.track for r in rows)), len(groups)) == (527, 149, 19)
         assert round(beta, 2) == .30 and round(gains(w @ loss)[0], 1) == 7.5
         return
 
@@ -253,12 +328,14 @@ def run(rows, tables, replay=False, cases=False, strict=False):
         rot = shifted(sub, x[mask], p, s)
         deleted.append(gains(w[mask] @ np.column_stack([(p - x[mask, 5, None])**2, rot])))
         if not strict:
-            print("block", k, ",".join(sorted({r[2] for r in rows if r[3] == k})),
+            print("block", k, ",".join(sorted({r.date for r in rows if r.block == k})),
                   (~mask).sum(), round(w[~mask].sum()), gains(sums), "omit", deleted[-1])
     print("refit range", np.min(deleted, 0), np.max(deleted, 0))
     if strict:
         return
-    print("block wins vs H, offsets", (totals[:, 1, None] < totals[:, [0, 2]] - 1e-14).sum(0))
+    delta = totals[:, [0, 2]] - totals[:, 1, None]
+    print("block wins/ties vs H, offsets", (delta > 1e-14).sum(0), (abs(delta) <= 1e-14).sum(0))
+    print("moments by deployment", dict(Counter(r.track[0] for r in rows)))
     for label, ctrl in [
         ("all offsets movable", np.where(w < 1, loss[:, 2], np.nan)),
         ("nonzero movable", shifted(rows, x, pred, slopes, nonzero=True)),
@@ -267,6 +344,7 @@ def run(rows, tables, replay=False, cases=False, strict=False):
     ]:
         show(label, rows, np.column_stack([base, ctrl]))
     bracket(rows, x, g)
+    accounting(rows, x, pred, slopes, loss, w, tables[1])
     rev = []
     for (b, t, day, block, peers, *_), (h, l, r), weight in zip(rows, loss, w):
         if (h - l) * (h - r) < 0:
@@ -274,7 +352,9 @@ def run(rows, tables, replay=False, cases=False, strict=False):
         if cases:
             print("case", *b, utc(t), block, ",".join(str(a[1]) for a in peers),
                   f"{h:.9f} {l:.9f} {r:.9f}", "miss" if l >= h else "win")
-    print("reversals", len(rev), "largest", sorted(rev)[:2])
+    print("reversals", len(rev))
+    for _, b, t, h, l, r in sorted(rev)[:2]:
+        print("reversal", *b, utc(t), f"{h:.9f} {l:.9f} {r:.9f}")
     print("moment wins/losses/ties vs history", (base[:, 1] < base[:, 0]).sum(),
           (base[:, 1] > base[:, 0]).sum(), (base[:, 1] == base[:, 0]).sum())
 
