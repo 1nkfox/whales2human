@@ -2348,6 +2348,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1195 · Personal rhythms across years](individual-repeat.md)
 
+[T-2290 · Absolute height allocated extra reviews better across full recordings](id-filepool.md)
+
 [T-2223 · Spectral pairing peaked in the central eight milliseconds](id-pulsebackground.md)
 
 [T-1570 · Two recent tracks across ADEON sites](id-adeonline.md)
