@@ -1,0 +1,135 @@
+"""One turn from tag to whale for as long as the tag stays where it is, in place of the published one. Rules 12 to 15 of plan.md.
+
+frame.py S06             works the turns out again: writes stays.csv and prints the checks
+In another program:      from frame import put_right;  d = put_right(loadmat(file), "sw16_133a")
+                         d then holds new Aw, Mw, pitch, roll and head. Between two stays the published values remain.
+Needs NumPy and SciPy. About half a minute.
+"""
+import csv
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from scipy.io import loadmat
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "compass-repair")]
+from axis import SIGN, beats, between, parts, table  # noqa: E402
+from repair import angles  # noqa: E402  the formulas behind the published angles, T-1613
+from slide import TYPICAL, UNSTEADY, dive, record, unit  # noqa: E402
+
+COLUMNS = "tag from_s to_s dives forward_x forward_y forward_z right_x right_y right_z up_x up_y up_z".split()
+
+
+def stays(good):
+    """Readable dives in order, cut where the nose has moved on the tag by 10 degrees or more."""
+    out = []
+    for d in good:
+        if out and between(unit(sum(x["nose"] for x in out[-1])), d["nose"]) < 10:
+            out[-1].append(d)
+        else:
+            out.append([d])
+    return out
+
+
+def whale(nose, up):
+    """The three axes of the whale in the tag's own frame: the rows of the turn. Axes are forward, right, up."""
+    z = unit(up - (up @ nose) * nose)
+    x = TYPICAL[0] * nose - TYPICAL[2] * z
+    z = unit(z - (z @ x) * x)
+    return np.stack([x, np.cross(z, x), z])
+
+
+def turns(r, good):
+    on = next(x for x in table("deployments.csv") if x["tag"] == r["tag"])
+    first, last = float(on["on_whale_s"]), float(on["off_whale_s"])
+    depth = np.array([r["p"][i * r["s"]:(i + 1) * r["s"]].mean() for i in range(len(r["t"]))])
+    calm = (depth < 3) & (np.abs(r["u"]) < 0.15) & np.isfinite(r["G"]).all(axis=1) & (r["t"] >= first) & (r["t"] <= last)
+    groups, out = stays(good), []
+    for i, g in enumerate(groups):
+        a, b = first if i == 0 else g[0]["start"], last if i == len(groups) - 1 else g[-1]["end"]
+        k = calm & (r["t"] >= a - 180) & (r["t"] <= b + 180)
+        if k.sum() >= 12:
+            out.append((a, b, len(g), whale(unit(sum(x["nose"] for x in g)), unit(np.median(r["G"][k], axis=0)))))
+    return out
+
+
+def read(tag):
+    with open(HERE / "stays.csv", newline="") as f:
+        return [(float(r["from_s"]), float(r["to_s"]), np.array([float(r[c]) for c in COLUMNS[4:]]).reshape(3, 3)) for r in csv.DictReader(f) if r["tag"] == tag]
+
+
+def put_right(d, tag, table_=None):
+    """A copy of a loaded S06 record with Aw, Mw, pitch, roll and head from the turns of stays.csv."""
+    d, t = dict(d), np.arange(len(d["A"])) / float(np.asarray(d["fs"]).item())
+    for k in ("Aw", "Mw", "pitch", "roll", "head"):
+        d[k] = np.array(d[k], float)
+    for a, b, C in table_ or read(tag):
+        k = (t >= a) & (t < b)
+        d["Aw"][k], d["Mw"][k] = d["A"][k] @ C.T, d["M"][k] @ C.T
+        for name, x in zip(("pitch", "roll", "head"), angles(d["Aw"][k], d["Mw"][k])):
+            d[name][k] = x.reshape(d[name][k].shape)
+    return d
+
+
+def study(path):
+    r = record(path)
+    good = [x for a, b in parts(r["p"], r["fs"], r["tag"]) if (x := dive(r, a, b, r["G"], r["C"])) and x["readable"]]
+    mine, out = turns(r, good), []
+    d = loadmat(path, variable_names=["A", "M", "Aw", "Mw", "pitch", "roll", "head", "fs"])
+    new = put_right(d, r["tag"], [(a, b, C) for a, b, _, C in mine])
+    for x in good:
+        C = next((C for a, b, _, C in mine if a <= x["start"] and x["end"] <= b), None)
+        if C is None:
+            continue
+        a, b = round(x["start"] * r["fs"]), round(x["end"] * r["fs"])
+        deep = np.arange(a, b)[r["p"][a:b] > 20]
+        y, _, _, clear = beats(r["swing"][deep])
+        miss = lambda T: abs(np.degrees(np.arccos(np.clip(abs(y @ T[1]), 0, 1))))
+        lean = lambda D: float(np.degrees(np.arctan2(np.nanmedian(np.sin(D["roll"].ravel()[deep])), np.nanmedian(np.cos(D["roll"].ravel()[deep])))))
+        apart = float(np.degrees(np.arccos(np.clip((np.trace(C @ x["C"].T) - 1) / 2, -1, 1))))
+        out.append(dict(tag=r["tag"], start=round(x["start"]), apart=apart, nose=between(x["C"] @ x["nose"], TYPICAL), clear=clear, beats_old=miss(x["C"]), beats_new=miss(C), roll_old=lean(d), roll_new=lean(new)))
+    # what changes in the angles where the published nose is off by 15 degrees or more
+    t = np.arange(len(d["A"])) / r["fs"]
+    inside = np.zeros(len(t), bool)
+    for a, b, *_ in mine:
+        inside |= (t >= a) & (t < b)
+    nose = unit(d["Aw"].astype(float))[:, 0]
+    k = inside & np.isfinite(nose) & np.isfinite(new["pitch"].ravel())
+    away = {n: np.abs((np.degrees(new[n].ravel()[k] - np.asarray(d[n], float).ravel()[k]) + 180) % 360 - 180)[::10] for n in ("pitch", "roll", "head")}
+    old = np.einsum("nij,kj->nki", r["C"], np.stack([C[0] for *_, C in mine])) if mine else np.zeros((len(r["t"]), 0, 3))
+    block = np.minimum((t[k] * r["fs"] // r["s"]).astype(int), len(r["t"]) - 1)
+    which = np.searchsorted([b for _, b, *_ in mine], t[k], side="right").clip(0, max(0, len(mine) - 1))
+    off = np.degrees(np.arccos(np.clip(old[block, which, 0], -1, 1)))[::10] if mine else np.zeros(0)
+    return [(r["tag"], round(a), round(b), n, *C.ravel()) for a, b, n, C in mine], out, away, off
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    with ProcessPoolExecutor(3) as pool:
+        done = list(pool.map(study, sorted(Path(sys.argv[1]).glob("sw*prh*.mat"))))
+    lines = [x for part in done for x in part[0]]
+    with open(HERE / "stays.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(COLUMNS)
+        w.writerows([*x[:4], *(f"{v:.5f}" for v in x[4:])] for x in lines)
+    rows = [x for part in done for x in part[1]]
+    print(f"{len(lines)} stays of {len({x[0] for x in lines})} tags, {len(rows)} readable dives in them")
+    calm = [x["apart"] for x in rows if x["nose"] < 5]
+    print(f"where the published nose is within 5 degrees of the typical one ({len(calm)} dives) the whole turn differs by {np.median(calm):.0f} degrees in the middle, 90% below {np.percentile(calm, 90):.0f}")
+    wide = [x for x in rows if x["apart"] >= 10]
+    use = [x for x in wide if x["clear"] >= 1.3 and x["tag"] not in SIGN + UNSTEADY]
+    print(f"dives where the two turns differ by 10 degrees or more: {len(wide)} of {len({x['tag'] for x in wide})} tags")
+    for name, some, a, b in (("side axis by the tail beats", use, "beats_old", "beats_new"), ("middle roll of the dive", wide, "roll_old", "roll_new")):
+        old, new = (np.array([abs(x[c]) for x in some]) for c in (a, b))
+        print(f"  {name}: {len(some)} dives of {len({x['tag'] for x in some})} tags, misses by {np.median(old):.0f} degrees as published and {np.median(new):.0f} with the new turn, new nearer in {(new < old).sum()} ({np.mean(new < old):.0%})")
+    off = np.concatenate([part[3] for part in done])
+    for q in (0, 15, 30):
+        far = off >= q
+        print(f"published first axis {q} degrees or more from the new one, {far.mean():.0%} of the time: " + ", ".join(
+            f"{n} differs by {np.median(x[far]):.0f} (10% by {np.percentile(x[far], 90):.0f} or more)" for n in ("pitch", "roll", "head") for x in [np.concatenate([part[2][n] for part in done])]))
+    print("\ntag        start_s  turns apart  nose off | beats old new (clear) | middle roll old new")
+    for x in wide:
+        print(f"{x['tag']} {x['start']:8d} {x['apart']:8.0f} {x['nose']:10.0f}  | {x['beats_old']:5.0f} {x['beats_new']:4.0f} ({x['clear']:.1f})     | {x['roll_old']:+5.0f} {x['roll_new']:+5.0f}")

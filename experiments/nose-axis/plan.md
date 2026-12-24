@@ -92,3 +92,18 @@ So in these 11 files the published posture rests on a claim: **the tag slid even
 If the tag did slide as published, the turn in these 11 files is right and the first run needs another explanation.
 
 11. **Hours.** For every block on the whale between the first and the last readable dive: the angle between the typical nose and the true one, which is the nose of this dive in the tag's own frame turned by C. Outside a readable dive I take the nearest one. If the readable dives before and after differ by 10 degrees or more, the block counts as unknown. I give the hours at 15, 30 and 90 degrees, and how many of them #1632 does not mark.
+
+## Third part, 24 December 2026: the repair, written before its first run
+
+The second run ([slide.txt](slide.txt)) says that the tag sat still: the slope for the nose to the side is −0.00 (−0.06 to 0.04). The tail beats and the nose up or down lie below their lines too. Between dives it is undecided. So one turn can serve for as long as the tag stays where it is.
+
+[Program](frame.py). So far it ran on made-up vectors only.
+
+12. **Stays.** The readable dives of a tag in order. A new stay begins when the nose in the tag's own frame lies 10 degrees or more from the mean nose of the stay so far. The first stay begins when the tag goes on, the last ends when it comes off. When the tag slipped between two stays is unknown: from the end of the last dive of one to the start of the first dive of the next the published values remain.
+13. **Up** is the median direction of gravity in the tag's own frame over the blocks of the stay that are shallower than 3 m and rise or sink by less than 0.15 m/s, from 180 s before the stay to 180 s after it. At least 12 blocks.
+14. **The turn.** The mean nose of the stay lies 5.6 degrees above the first axis, up lies in the plane of the first and the third axis, the second points to the right. So a whale at rest reads about level, as in the published files. Pitch, roll and heading follow by the formulas of [T-1613](../compass-repair/repair.py), which give the published ones.
+15. **Checks against two things that the turn is not made from.** In readable dives where the new and the published turn (at mid-dive) differ by 10 degrees or more:
+    - the side axis from the tail beats of the compass (rule 6, clear dives, without 106b, 114b, 119b and 133b) should be the second axis;
+    - the middle roll below 20 m should be near zero, because a whale swims upright on average.
+
+    **The repair passes** if the new turn is nearer in at least 60% of these dives in both checks. If it fails one, I publish the noses and the list, and no repaired roll.
