@@ -85,10 +85,12 @@ def load(path):
         n = files.get((folder, m, w))
         return None if n is None else ET.fromstring(z.read(n))
     heads = {m for f, m, w in files if f == "headGesture"}
+    name = {(m.get("observation"), e.get("nxt_agent")): e.get("global_name")          # seats change hands between meetings
+            for m in ET.fromstring(z.read("corpusResources/meetings.xml")) for e in m if e.tag.endswith("speaker")}
     for f, m, w in sorted(files):
         if f != "words" or m not in heads:
             continue
-        q = {"calls": runs(read("words", m, w), read("dialogueActs", m, w)), "acts": (("dialogueActs", m, w) in files)}
+        q = {"calls": runs(read("words", m, w), read("dialogueActs", m, w)), "acts": (("dialogueActs", m, w) in files), "person": name[m, w]}
         head, move = (read(k, m, w) for k in ("headGesture", "movement"))
         h = list(timed(head)) if head is not None else []
         q["complete"] = bool(h) and move is not None
@@ -103,7 +105,7 @@ def load(path):
                            pick(lambda k: k == "take_notes", body),
                            pick(lambda k: k not in ("take_notes", "sit", "off_camera"), body)]
             q["blind"] = pick(lambda k: k == "off_camera") + pick(lambda k: k == "off_camera", body)
-            q["lo"], q["hi"] = min(a for a, _, _ in h), max(b for _, b, _ in h)
+            q["lo"], q["hi"] = (g(f(v[i] for v in e) for e in (h, body)) for g, f, i in ((max, min, 0), (min, max, 1)))
             q["types"] = [collections.Counter(k for _, _, k in v) for v in (h, body)]
         P[m, w] = q
 
@@ -164,7 +166,7 @@ def draw(rng, strangers=False):
     groups = collections.defaultdict(lambda: collections.defaultdict(list))
     for (m, w), q in sorted(P.items()):
         if q["complete"]:
-            groups[m[:-1]][w].append(m)
+            groups[m[:-1]][q["person"]].append((m, w))
     free = sorted(groups)
 
     def person(need):
@@ -175,21 +177,21 @@ def draw(rng, strangers=False):
         free.remove(g)
         w = [w for w, v in groups[g].items() if len(v) >= need]
         w = w[rng.integers(len(w))]
-        return g, w, list(rng.permutation(groups[g][w]))
+        return w, [groups[g][w][i] for i in rng.permutation(len(groups[g][w]))]
     jobs = []
     for need, dates in ((3, THREE), (2, TWO)):
-        g, w, ms = person(need)
-        jobs += [(g + w, w, [m], *d, "") for m, d in zip(ms, dates)]
-    g, w, ms = person(1)
-    jobs.append((g + w, w, sorted(ms), *BIG, whale.LARGEST))
+        w, ms = person(need)
+        jobs += [(w, [m], *d, "") for m, d in zip(ms, dates)]
+    w, ms = person(1)
+    jobs.append((w, sorted(ms), *BIG, whale.LARGEST))
     for d in REST:
-        g, w, ms = person(1)
-        jobs.append((g + w, w, ms[:1], *d, ""))
+        w, ms = person(1)
+        jobs.append((w, ms[:1], *d, ""))
     donors = [k for k in sorted({m for m, _ in P}) if k[:-1] in free]
     out = []
-    for j, (who, w, ms, total, parts, date) in enumerate(jobs):
+    for j, (who, ms, total, parts, date) in enumerate(jobs):
         views = []
-        for m in ms:
+        for m, w in ms:
             q = P[m, w]
             if strangers:
                 d = donors[rng.integers(len(donors))]
@@ -226,7 +228,7 @@ def view(d, rows, at, first):
     q, end = d["q"], [np.sort(v[:, 1]) for v in (d["q"]["calls"], d["heard"])]
     layers = [cover(e) for e in q["layers"]]
     now, near, far = shares(layers, at - JUST, at), shares(layers, at - SPAN, at), shares(layers, at - 2 * SPAN, at - SPAN)
-    count = [np.log1p(np.searchsorted(e, at, "right") - np.searchsorted(e, at - 60)) for e in end]
+    count = [np.log1p(np.searchsorted(e, at) - np.searchsorted(e, at - 60)) for e in end]
     return (shares(layers, at, at + SPAN) - now,
             np.column_stack([now, near, far, *count, np.log1p(np.maximum(at - first, 0)), np.log1p(np.maximum(at, 0))]))
 
@@ -288,6 +290,17 @@ SLOW = whale.pairs, whale.align
 whale.pairs, whale.align = roots, products
 
 
+def left_over(y, x, who):
+    """same_call.surprise without the numbers that never vary among the listeners the forecast is fitted on.
+    Their spread is zero, and dividing by it would turn rounding noise into a forecast."""
+    out, names = np.zeros_like(y), np.unique(who)
+    use = np.array([x[who != q].std(0) > 1e-9 for q in names])
+    for kept in np.unique(use, axis=0):                  # listeners who keep the same numbers are fitted in one call
+        me = np.isin(who, names[(use == kept).all(1)])
+        out[me] = whale.surprise(y, x[:, kept], who)[me]
+    return out
+
+
 def judge(t, how, rng, scale=.25):
     call = t["call"]
     if how == "kind":
@@ -295,7 +308,7 @@ def judge(t, how, rng, scale=.25):
     else:
         marks, whale.SCALE = np.log(np.column_stack([np.maximum(call[:, 1] - call[:, 0], .05), call[:, 2]])), scale
     c = whale.Codas(t["date"], t["who"], t["ex"], marks, call[:, 0], call[:, 3])
-    e = [whale.surprise(t[v + "y"], t[v + "x"], c.whale) for v in ("after", "before")]
+    e = [left_over(t[v + "y"], t[v + "x"], c.whale) for v in ("after", "before")]
     rest = t["date"] != whale.LARGEST
     flat = [min(len({w for w in np.unique(t["who"][m]) if np.ptp(t[v + "y"][m & (t["who"] == w), i]) > 0})
                 for v in ("after", "before") for m in (rest, rest | True)) < 2 for i in range(5)]
@@ -361,7 +374,7 @@ def self_check():
                 a = np.cumsum(rng.exponential(9, 260)) + 20
                 v = np.column_stack([a, a + rng.uniform(.3, 3, 260), rng.integers(1, 9, 260), rng.integers(0, 6, 260)])
                 layers = [[(x, x + 1) for x in np.sort(rng.uniform(0, 2500, 120))] for _ in range(5)]
-                P[f"G{g:02}{m}", w] = {"calls": v, "acts": True, "complete": True, "layers": layers, "blind": [(300, 310)], "lo": 0, "hi": 2500}
+                P[f"G{g:02}{m}", w] = {"calls": v, "acts": True, "complete": True, "layers": layers, "blind": [(300, 310)], "lo": 0, "hi": 2500, "person": f"G{g:02}{w}"}
     t = table(draw(np.random.default_rng(1)))
     for how in ("kind", "form"):
         new = judge(t, how, np.random.default_rng(2))

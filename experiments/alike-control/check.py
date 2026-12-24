@@ -77,7 +77,7 @@ for d in sample:
                 def part(a, b):
                     i, j = round((u + a) / STEP), round((u + b) / STEP)
                     return (g[:, j] - g[:, i]) / (j - i)
-                n = [np.log1p(((v[:, 1] >= u - 60) & (v[:, 1] <= u)).sum()) for v in (own, rest)]
+                n = [np.log1p(((v[:, 1] >= u - 60) & (v[:, 1] < u)).sum()) for v in (own, rest)]
                 pair.append((part(0, 5) - part(-3, 0), np.r_[part(-3, 0), part(-5, 0), part(-10, -5), n, np.log1p(max(u - t0, 0)), np.log1p(max(u, 0))]))
             rows.append((d["who"], f"{m}{w}{t0}", *call, pair))
 who, ex = (np.array([r[i] for r in rows]) for i in (0, 1))
@@ -90,7 +90,8 @@ for v in (0, 1):
         tr = who != q
         w = 1 / np.array([(who == p).sum() for p in who[tr]])
         c = np.average(x[tr], axis=0, weights=w)
-        sd = np.sqrt(np.average((x[tr] - c) ** 2, axis=0, weights=w)) + 1e-9
+        sd = np.sqrt(np.average((x[tr] - c) ** 2, axis=0, weights=w))
+        sd[sd < 1e-9] = np.inf                                                     # never varies: no part in the forecast
         X = np.column_stack([np.ones(tr.sum()), (x[tr] - c) / sd]) * np.sqrt(w)[:, None]
         X = np.vstack([X, np.eye(20)[1:]])                                         # ridge penalty of one as extra rows
         b = np.linalg.lstsq(X, np.vstack([y[tr] * np.sqrt(w)[:, None], np.zeros((19, 5))]), rcond=None)[0]
@@ -101,6 +102,7 @@ for v in (0, 1):
         A = np.column_stack([np.ones(len(k)), call[k, 0] - call[k, 0].mean()])
         e[k] -= A @ np.linalg.lstsq(A, e[k], rcond=None)[0]
     left.append(e)
+worst = 0
 form = np.column_stack([np.log(np.maximum(call[:, 1] - call[:, 0], .05)), np.log(call[:, 2])])
 for how in ("kind", "form"):
     L = (call[:, 3][:, None] == call[:, 3]).astype(float) if how == "kind" else np.exp(-((form[:, None] - form) ** 2).sum(2) / .125)
@@ -117,8 +119,10 @@ for how in ("kind", "form"):
     else:
         marks, score.whale.SCALE = np.log(np.column_stack([np.maximum(t["call"][:, 1] - t["call"][:, 0], .05), t["call"][:, 2]])), .25
     c = score.whale.Codas(t["date"], t["who"], t["ex"], marks, t["call"][:, 0], None)
-    e = [score.whale.steady(score.whale.surprise(t[v + "y"], t[v + "x"], c.whale), c) for v in ("after", "before")]
+    e = [score.whale.steady(score.left_over(t[v + "y"], t[v + "x"], c.whale), c) for v in ("after", "before")]
     theirs = [score.SLOW[1](score.SLOW[0](c), v, np.arange(len(v))[:, None])[0] for v in e]
     print(f"sample {s}, {how}, {len(rows)} calls: sum over pairs for the five measures")
     for name, a, b in zip(("after", "before"), mine, theirs):
+        worst = max(worst, abs(a - b).max())
         print(f"  {name:7} check", *(f"{v:8.3f}" for v in a), "  score", *(f"{v:8.3f}" for v in b))
+print(f"sample {s}: largest difference {worst:.4f}")

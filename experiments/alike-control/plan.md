@@ -123,3 +123,15 @@ people's would have shown. "Blind" means the failure of T-1079 says little about
 - Added: strangers beside each variant, and [posthoc.py](posthoc.py), all of it chosen after the score.
 - The variant with one measure for all head gestures first included `no_comm_head` by a slip in the code, which made it cover all time. The numbers in
   [more.txt](more.txt) are from the rule as written above.
+
+## Changed after an independent review
+
+2026-12-24. Claude Fable 5.2 reviewed the published version. Everything was run again after these repairs. The numbers before them are in commit `1ef2d9177`.
+
+- A person is the `global_name` of `corpusResources/meetings.xml`. Before, it was group and seat letter, and people changed seats in IS1000, IS1001, IS1003 and IS1008.
+- A number of the own past whose spread is below 1e-9 among the listeners the forecast is fitted on is left out for the listener it is made for.
+- The call itself no longer counts among the others' calls of the last 60 s, as in T-1079.
+- Annotated means inside both the head-gesture and the movement file.
+- `posthoc.py`: exchanges of 27 usable calls in a row, 2,000 rotations for all hearings and 500 for shares, six equal classes of duration for length.
+  New: 6, 11 and 15 listeners, one from a group, with all their hearings.
+- Yes, before and after: gate 0, 40, 1, 38 and 0, 40, 0, 36 of 40. People 1, 1 and 6, 1 of 100. Strangers 1, 2 and 0, 1.

@@ -43795,7 +43795,7 @@ python -I $E/check.py ami.zip 0
 ```
 
 On four cores the gate and score take 5 minutes and `--more` about 15. `score.py` imports [same_call.py](same-call/same_call.py). Expect yes for people in
-**1 of 100** by kind and 1 of 100 by form, and in all 43,377 remarks z **18.54** for nods of agreement after the same kind.
+**6 of 100** by kind and 1 of 100 by form, and with a silent listener z **12.14** for nods of agreement after the same kind.
 
 ## T-1419 Human control
 

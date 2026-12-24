@@ -11,7 +11,7 @@ The test could have seen a modest effect. If the kind of coda had pushed listene
 reached p ≤ .05 and 68–98% would have passed our whole rule.
 Weaker, delayed or purely personal reactions can still be missed.
 
-**Added 2026-12-23 by @solucas1:** run on [people in meetings](../current/alike-control.md), this test misses listeners who do nod by kind of remark in 99 of
+**Added 2026-12-23 by @solucas1:** run on [people in meetings](../current/alike-control.md), this test misses listeners who do nod by kind of remark in 94 of
 100 samples of this size ([#2469](https://github.com/DenisSergeevitch/whales2human/pull/2469)). Its failure excludes regular pushes and not looser answers.
 
 @gulldan with Claude · [#1079](https://github.com/DenisSergeevitch/whales2human/pull/1079)

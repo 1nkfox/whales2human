@@ -29,7 +29,7 @@ def everyone(strangers, start, rng, quiet=False):
         k = np.flatnonzero(score.usable(q, v))
         rows = [k[i:i + SIZE] for i in range(0, len(k) - score.whale.LEAST, SIZE)]
         rows = [r for r in rows if len(r) >= score.whale.LEAST]
-        out.append({"who": m[:-1] + w, "date": m, "q": q, "heard": v, "rows": rows})
+        out.append({"who": q["person"], "date": m, "q": q, "heard": v, "rows": rows})
     return score.table(out, start=start, quiet=quiet), out
 
 
@@ -43,7 +43,7 @@ def total(e, kind, who, n):
 def whole(name, t, length=False):
     who = np.unique(t["who"], return_inverse=True)[1]
     c = score.whale.Codas(t["date"], t["who"], t["ex"], None, t["call"][:, 0], None)
-    e = np.hstack([score.whale.steady(score.whale.surprise(t[v + "y"], t[v + "x"], c.whale), c) for v in ("after", "before")])
+    e = np.hstack([score.whale.steady(score.left_over(t[v + "y"], t[v + "x"], c.whale), c) for v in ("after", "before")])
     kind, n = t["call"][:, 3].astype(int), np.bincount(who).astype(float)
     if length:                                                # six equal classes of length in place of the kinds
         took = t["call"][:, 1] - t["call"][:, 0]
@@ -53,7 +53,7 @@ def whole(name, t, length=False):
     null = np.array([total(e[turn[:, i]], kind, who, n) for i in range(DRAWS)])
     z = (real - null.mean(0)) / null.std(0)
     p = (1 + (null >= real).sum(0)) / (1 + DRAWS)
-    print(f"{name}: {len(e)} calls, {len(n)} listeners")
+    print(f"{name}: {len(e)} hearings of {len(np.unique(np.column_stack([np.unique(t['date'], return_inverse=True)[1], t['call'][:, :2]]), axis=0))} remarks, {len(n)} listeners")
     print("  z after ", *(f"{v:6.2f}" for v in z[:5]), "  p", *(f"{v:.4f}" for v in p[:5]))
     print("  z before", *(f"{v:6.2f}" for v in z[5:]), "  p", *(f"{v:.4f}" for v in p[5:]), flush=True)
     return e, kind, who
@@ -79,23 +79,35 @@ def by_kind(name, sample):
 
 def need(job):
     """Steps 1 and 2 on a random share of the exchanges of all listeners. There is no largest date to leave out."""
-    calls, strangers, start, s = job
-    rng = np.random.default_rng([2, calls, strangers, start, s])
+    calls, strangers, start, s, few = job
+    rng = np.random.default_rng([2, calls, strangers, start, s, few])
     t = FULL[strangers, start]
     size = np.bincount(t["ex"])
+    if few:                                                   # one listener from each of so many groups, all their exchanges
+        who = t["who"][np.unique(t["ex"], return_index=True)[1]]
+        group = {w: g[:-1] for w, g in zip(t["who"], t["date"])} if not strangers else {}
+        names = sorted(group)
+        chosen = []
+        for g in rng.permutation(sorted(set(group.values())))[:few]:
+            of = [w for w in names if group[w] == g]
+            chosen.append(of[rng.integers(len(of))])
+        chosen = np.flatnonzero(np.isin(who, chosen))
     order = rng.permutation(len(size))
-    chosen = order[:np.searchsorted(np.cumsum(size[order]), calls) + 1]
+    if not few:
+        chosen = order[:np.searchsorted(np.cumsum(size[order]), calls) + 1]
     m = np.isin(t["ex"], chosen)
     t = {k: v[m] for k, v in t.items()}
     who, ex = (np.unique(t[k], return_inverse=True)[1] for k in ("who", "ex"))
     c = score.whale.Codas(t["date"], t["who"], ex, None, t["call"][:, 0], None)
-    e = np.hstack([score.whale.steady(score.whale.surprise(t[v + "y"], t[v + "x"], c.whale), c) for v in ("after", "before")])
+    e = np.hstack([score.whale.steady(score.left_over(t[v + "y"], t[v + "x"], c.whale), c) for v in ("after", "before")])
     kind, n = t["call"][:, 3].astype(int), np.bincount(who).astype(float)
     turn = score.whale.rotations(ex, 500, rng)
     real, null = total(e, kind, who, n), np.array([total(e[turn[:, i]], kind, who, n) for i in range(500)])
     sd = np.where(null.std(0) > 1e-9, null.std(0), np.inf)    # a measure without pairs in the share scores 0
     z, zn = (real - null.mean(0)) / sd, (null - null.mean(0)) / sd
     top = int(z[:5].argmax())
+    if few:
+        return len(e), score.whale.tail(z[:5].max(), zn[:, :5].max(1)) <= .01, score.whale.tail(z[:5] - z[5:], zn[:, :5] - zn[:, 5:])[top] <= .05
     return score.whale.tail(z[:5].max(), zn[:, :5].max(1)) <= .01, score.whale.tail(z[:5] - z[5:], zn[:, :5] - zn[:, 5:])[top] <= .05
 
 
@@ -111,8 +123,11 @@ if __name__ == "__main__":
         with mp.get_context("fork").Pool(int(sys.argv[sys.argv.index("--need") + 1])) as pool:
             for start in (False, True):
                 for calls in (2071, 4000, 8000, 16000, 24000):
-                    v = [np.array(pool.map(need, [(calls, q, start, s) for s in range(40)], chunksize=1)) for q in (False, True)]
+                    v = [np.array(pool.map(need, [(calls, q, start, s, 0) for s in range(40)], chunksize=1)) for q in (False, True)]
                     print(f"{calls:7}  {'first word' if start else 'last word':12}", *(f"{a[:, 0].sum():12} {a.all(1).sum():12}" for a in v), flush=True)
+            for few in (6, 11, 15):
+                a = np.array(pool.map(need, [(0, False, False, s, few) for s in range(40)], chunksize=1))
+                print(f"{few} listeners, one from a group, all their hearings ({a[:, 0].mean():.0f}): {a[:, 1].sum()} and {a[:, 1:].all(1).sum()} of 40", flush=True)
         sys.exit()
     for strangers in (False, True):
         label = "strangers" if strangers else "people"
