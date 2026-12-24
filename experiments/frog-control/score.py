@@ -253,8 +253,9 @@ def gate(raw):
                   f"mean position {np.angle(np.exp(2j * np.pi * phase).mean()) / 2 / np.pi % 1:.2f}, "
                   f"in the middle half {np.mean((phase > .25) & (phase < .75)):.2f}")
         w = np.nanmean(false, 0)
-        held += np.mean(true) > w.max()
-        print(f"{n}: mean R {np.mean(true):.3f}, wrong clocks {w.mean():.3f}, highest {w.max():.3f}")
+        held += np.mean(true) > np.nanmax(w)
+        print(f"{n}: mean R {np.mean(true):.3f}, wrong clocks {np.nanmean(w):.3f}, highest {np.nanmax(w):.3f}, "
+              f"clocks with no direction of 200 calls {np.isnan(w).sum()}")
     print(f"gate: above every wrong clock on {held} of 4 nights,", "PASSED" if held >= 3 else "FAILED, the try is void")
 
 

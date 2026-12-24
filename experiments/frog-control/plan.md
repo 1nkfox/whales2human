@@ -88,3 +88,8 @@ Judged for timing and position and for each chance on its own. A chance is **usa
 
 Frogs half a metre apart in a laboratory answer nearly every call, on nights chosen for much calling. This shows what the test can do in a good case. The number of calls that can be scored is a fifth of the whale number, with four nights against eight dates.
 A pass means coordination and does not say who adjusts. Frogs are not whales.
+
+## Notes added after the plan
+
+- **24 December, after the gate had been run once.** The first run printed "failed", because at some wrong clocks no direction of a night has 200 calls, and the highest value of that night came out as "not a number".
+  Such clocks have no R and are now left out and counted. The rule is the same. In that first run each of the 24 directions already lay above all its own wrong clocks.
