@@ -52,7 +52,7 @@ MSE fell on **10 of 12 dates** (`2015-03-26` and `2015-03-31` worsened). Leave-o
 | **Literal per-row `S01` date** (dropping 155 undated rows) | 371 (12) | **+4.97%** | **.0425** |
 | **Literal per-row `S01` date, IPI-distinct** | 136 (10) | **−1.08%** | **.6377** |
 | Paired `ΔMSE(A_past) − ΔMSE(A_future)` across dates | 368 (12) | +0.006260 (9/12 dates pos) | .0154 |
-| Type-switch triples (`same_type == 0`) | 83 (12) | +15.20% | .0654 |
+| Type-switch triples (`same_type == 0`) | 83 (10) | +15.20% | .0654 |
 | IPI-distinct callers (`med(IPI1..40 > 0)`, `>= 0.30` ms; modal date) | 147 (10) | +17.20% | .0068 |
 | IPI-distinct matched past vs. future (all positive IPIs) | 134 (10) | +0.02106 vs +0.01750 | — |
 | IPI-distinct matched past vs. future (excl. `65535` sentinel) | 132 (10) | +0.02259 vs +0.02172 | — |

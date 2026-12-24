@@ -1,7 +1,8 @@
 """Primary scorer for T-2434: Does another whale's within-coda tempo slope
 predict the tag wearer's next coda slope?
 
-Implements experiments/coda-contour-contagion/plan.md verbatim.
+Implements experiments/coda-contour-contagion/plan.md using per-tag modal S01 date imputation,
+and also reports the literal row-by-row S01 date rule and post hoc coda-type controls.
 Run from repo root:
   python3 -I experiments/coda-contour-contagion/score.py --self-test
   python3 -I experiments/coda-contour-contagion/score.py --data-dir "$D"
@@ -545,7 +546,15 @@ def main() -> None:
 
     p = res["primary"]
     sn = res["shift_null"]
-    print(f"VERDICT: {res['verdict']}")
+    pr = res["posthoc_per_row_date_primary"]
+    if pr["rel_gain"] >= 0.05 and pr["p_exact"] < 0.025 and pr["pos_beta_folds"] >= 10:
+        verdict_literal = "SUPPORTED_EXPLORATORY"
+    elif pr["rel_ci_hi"] < 0.05:
+        verdict_literal = "NOT_SUPPORTED"
+    else:
+        verdict_literal = "INCONCLUSIVE"
+    print(f"VERDICT (per-tag modal-date rule): {res['verdict']}")
+    print(f"VERDICT (literal row-by-row S01 date rule): {verdict_literal} (n={pr['n']}/{pr['n_dates']}d, rel={pr['rel_gain']*100:+.2f}%, exact_p={pr['p_exact']:.5f})")
     print(f"Rows flagged as cross-tag duplicates: {res['dup_rows_flagged']}; triples unscreened={res['total_triples_unscreened']}, clean={res['total_triples_clean']} ({p['n_dates']} dates)")
     print(
         f"Primary LODO: MSE0={p['mse0']:.6f} -> MSE1={p['mse1']:.6f}, dMSE={p['dmse']:+.6f} "
