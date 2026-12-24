@@ -46,12 +46,11 @@ def align(name, tag, rows, c):
 
 def inputs(path, folder):
     tags = load(folder, False) | load(folder, True)
-    names = {
-        f'"sw{year}_{k}"'.encode(): k
-        for pair in PAIRS
-        for k, _ in pair
-        for year in [17 if k[0] == "1" else 19]
-    }
+    names = {}
+    for pair in PAIRS:
+        for k, _ in pair:
+            year = 17 if k.startswith("1") else 19
+            names[f'"sw{year}_{k}"'.encode()] = k
     rows = defaultdict(list)
     with path.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != SHA:
@@ -206,7 +205,7 @@ def score(name, rows):
         "gains",
         *np.round(primary.mean(0)[[0, 1, 3]] - primary.mean(0)[2], 8),
     )
-    if name == "main":
+    if name in ("main", "fresh-main"):
         for i in range(4):
             print(
                 "omit",
@@ -226,4 +225,11 @@ if __name__ == "__main__":
         ("late", 2, False),
         ("strict", 0, True),
     ):
-        score(label, cases(*data, shift, veto))
+        rows = cases(*data, shift, veto)
+        score(label, rows)
+        day, side, x, _, _ = rows
+        age = x[:, -1]
+        assert np.all(age >= 10)
+        for i in np.flatnonzero(age >= 70):
+            print("expired", label, PAIRS[day[i]][1 - side[i]][0], age[i])
+        score("fresh-" + label, tuple(v[age < 70] for v in rows))
