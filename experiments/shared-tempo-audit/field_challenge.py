@@ -1,0 +1,137 @@
+"""Post-score influence and source checks, recorded after 5a0290056. See field-plan.md."""
+from collections import Counter, defaultdict
+from decimal import Decimal
+from hashlib import sha256
+from pathlib import Path
+import csv
+import math
+import runpy
+import sys
+import numpy as np
+
+F = runpy.run_path(str(Path(__file__).with_name('field.py')))
+MIN = Decimal('.001')
+S01_SHA = '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2'
+
+
+def vectors(path):
+    view = defaultdict(list)
+    with path.open(encoding='utf-8-sig', newline='') as h:
+        for i, r in enumerate(csv.DictReader(h), 2):
+            gaps = tuple(Decimal(r.get(f'ICI{j}') or '0') for j in range(1,int(r['nClicks'])))
+            valid = all(x.is_finite() and 0 < x <= 1 for x in gaps)
+            view[r['REC'][:6],Decimal(r['TsTo'])].append((i,gaps,valid,r['REC']))
+    return view
+
+
+def audit(source, retag):
+    if sha256(source.read_bytes()).hexdigest() != S01_SHA:
+        raise ValueError('Check S01 revision')
+    early = vectors(source)
+    later = vectors(retag)
+    counts = Counter()
+    replacement = None
+    for key, entries in later.items():
+        for i, gaps, full, rec in entries:
+            if not full:
+                counts['incomplete'] += 1
+                continue
+            counts['complete'] += 1
+            keep = tuple(x for x in gaps if x >= MIN)
+            if keep == gaps:
+                continue
+            counts['flagged'] += 1
+            counts['short_marks'] += len(gaps)-len(keep)
+            counts['in_opening'] += any(x < MIN for x in gaps[:2])
+            if len(entries) == len(early[key]) == 1:
+                counts['unique_on_both'] += 1
+                j, old, complete, old_rec = early[key][0]
+                counts['full_on_both'] += complete
+                counts['identical_after'] += (complete and keep == old)
+                if i == 3462:
+                    assert j == 3368 and complete and keep == old and rec == old_rec
+                    replacement = math.log(float(sum(old[:2])/2))
+                    print('A',i,'S01',j,'mean opening ms',float(sum(gaps[:2])*500),
+                          float(sum(old[:2])*500),'identical remaining intervals',len(old))
+    print('S19A rows (short_marks counts intervals)',dict(counts))
+    assert replacement is not None
+    return replacement
+
+
+def leverage(cs, groups, replacement):
+    g = np.array([groups[c.x.tag] for c in cs])
+    m = np.array([c.x.history + c.x.motion[0] for c in cs])
+    a = np.array([c.x.cue.pace() for c in cs])
+    y = np.array([c.target.pace() for c in cs])
+    i, = [j for j,c in enumerate(cs) if c.x.cue.line == 3462]
+    base = F['predict'](m,y-m[:,0],g)[0] + m[:,0]
+    rmse = lambda v: np.sqrt(F['mean_by_group'](g,(v-y)**2))
+    print(f'Observed target opening {1000*np.exp(y[i]):.5f} ms, M {1000*np.exp(base[i]):.5f} ms,',
+          f'training cue range {1000*np.exp(min(a[g!=g[i]])):.5f} to {1000*np.exp(max(a[g!=g[i]])):.5f} ms')
+    for scenario in ('original','test_only','train_only','both','bound_test'):
+        original = a.copy()
+        changed = a.copy()
+        changed[i] = replacement
+        if scenario == 'bound_test':
+            pred = np.empty(len(y))
+            for k in np.unique(g):
+                te = g == k
+                aa = a.clip(a[~te].min(),a[~te].max())
+                pred[te] = F['predict'](np.column_stack((m,aa)),y-m[:,0],g)[0][te]
+        else:
+            first, second = original, changed
+            if scenario == 'original':
+                second = first
+            if scenario == 'both':
+                first = second
+            if scenario == 'test_only':
+                first, second = second, first
+            # First on the fold holding 115b out, second where 115b is training data.
+            u, v = [F['predict'](np.column_stack((m,x)),y-m[:,0],g)[0] for x in (first,second)]
+            pred = np.where(g==g[i],u,v)
+        pred += m[:,0]
+        print(f'{scenario} MA {1000*np.exp(pred[i]):.5f} ms, RMSE {rmse(pred):.7f},',
+              f'gain {F["gain"](rmse(base),rmse(pred)):+.4f}%')
+
+
+def short(x):
+    return min(x.gaps[:2]) < MIN
+
+
+def challenge(source, path, folder):
+    tags = F['read'](path)
+    replacement = audit(source,path)
+    groups = F['grouping'](tags)
+    bad = F['disputed'](tags)
+    bounds, moved = F['intervals']()
+    cs, keep = [], []
+    counts = Counter()
+    for tag in F['TAGS']:
+        calls = tags[tag]
+        on,off = bounds[tag]
+        issued = F['issue'](calls,F['sensor'](folder,tag),on,off,Counter())
+        for c in F['outcomes'](issued,calls,bad,moved[tag],Counter()):
+            if not c.clean:
+                continue
+            cs.append(c)
+            x, s = c.x, c.x.cue.start
+            flags = [name for name, row in [('A',x.cue), ('P',x.prior), ('target',c.target)] if short(row)]
+            if any(row.block == x.cue.block and row.focal and max(s-30,on) <= row.start < s
+                   and row.opened(s) and short(row) for row in calls):
+                flags.append('recent')
+            counts.update(flags)
+            if not flags:
+                keep.append(c)
+    leverage(cs,groups,replacement)
+    print('Clean rows touching short openings (flags may overlap)',dict(counts),'excluded',len(cs)-len(keep))
+    main = F['score']('screen',keep,groups)
+    stale = [c for c in keep if c.x.stale and not short(c.x.stale)]
+    F['score']('screen_older',stale,groups)
+    F['rotate'](keep,groups,main)
+    omit = {k:F['score']('',[c for c in keep if groups[c.x.tag]!=k],groups,quiet=True)['pct']
+            for k in dict.fromkeys(groups[c.x.tag] for c in keep)}
+    print('omit and refit, %', ' '.join(f'{k}={v:+.3f}' for k,v in omit.items()))
+
+
+if __name__ == '__main__':
+    challenge(*map(Path,sys.argv[1:]))
