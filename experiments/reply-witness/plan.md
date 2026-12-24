@@ -124,3 +124,16 @@ No claim about fitted effect size from a changed generator. To interpret
 power for actual exchanges, regenerate calls, eligibility and subsequent
 histories jointly on new identified encounters. Keep failed attempts
 and any unplanned analyses distinct.
+
+### 24 December clarification before primary scoring
+
+During independent implementation we caught two different overlap rules
+in the first plan. To reproduce #2103 use the nine original builders:
+reject another role starting in [start,end] or active strictly across
+end. The prose rule in the first commit additionally rejects an earlier
+start ending inside the cue. Run that stricter version separately,
+rebuilding and refitting the nine shared doubled-odds panels with the
+same seeds. Keep the historical version primary. For the synthetic
+records the separate retained start at 1 has its own independent
+(0,2] query. Force its response to zero as the planted contradiction.
+For the three other windows use 010 in place of the generated labels.
