@@ -3563,6 +3563,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#275](https://github.com/DenisSergeevitch/whales2human/pull/275). No discovery changed. The [brief reply test](theories/current/backchannel.md) could not separate short calls from slow openings at 600 ms.*
 *Reviewed 2026-12-23 in [#1835](https://github.com/DenisSergeevitch/whales2human/pull/1835). No discovery changed. [T02 · Second-gap surprise](theories/failed/second-gap-surprise.md) finds that the surprise of another voice's second gap does not help forecast the tag wearer's next start (−1.16%, −0.10%) or a switch of its rhythm (−0.24%). A failed prediction on reused dates leaves the progress bar unchanged.*
 
+*Reviewed 2026-12-20 in [#247](https://github.com/DenisSergeevitch/whales2human/pull/247). No discovery changed. [Repeated rhythms](theories/failed/repeat-direction.md) often matched the previous series too.*
+
 *Reviewed 2026-12-20 in [#278](https://github.com/DenisSergeevitch/whales2human/pull/278). No discovery changed. The [opening memory test](theories/failed/address-memory.md) lost to the latest follower on four dates.*
 
 *Reviewed 2026-12-23 by @ERuban in [#2102](https://github.com/DenisSergeevitch/whales2human/pull/2102). No discovery changed. [Matching the order of two gaps](experiments/who-next/README.md) lost to history. Keeping only consecutive clear choices guarantees the first hit. This is a selection effect, not a listener finding.*
