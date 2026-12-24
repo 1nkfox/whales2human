@@ -1655,6 +1655,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1042 · Partner switches and spectrum](voice-context.md)
 
+[T-2216 · Spectra ranked timing partners above nearby peaks](id-crosspulse.md)
+
 [T-1612 · Recovering an earlier timing link from later clicks](id-relink.md)
 
 [T-1195 · Personal rhythms across years](individual-repeat.md)
