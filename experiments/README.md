@@ -2902,6 +2902,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2142 · Withholding names with short histories](id-historyveto.md)
 
+[T-2625 · Do our pages still quote what the quoted page has corrected?](stale-quotes/README.md)
+
 [T-1641 · Single-receiver verification after a gap](id-longgap.md)
 
 [T-2141 · Shared audio in the multi-date verifier](id-pcmfolds.md)
