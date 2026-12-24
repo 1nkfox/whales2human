@@ -2814,6 +2814,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2460 · Do our result pages report what their plans promised?](plan-kept/README.md)
 
+[T-2598 · Plans written after the rule on methods: 16 recalculated from the text](text-after-rule/README.md)
+
 [T-1541 · Do our pages say what the cited papers say? 64 statements read against their papers](source-quotes/README.md)
 
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
@@ -42251,11 +42253,13 @@ python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.
 python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test rare_invites --link .3 --shared 1
 python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test rare_invites --effect .693 --shared 1
 python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test matched_repeats --shared 1 --worlds 1000 --gain-only
+python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test regularity_following --shared 1 --worlds 10000 --gain-only
+python3 -I experiments/reply_power_controls.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test ending_following --shared 1
 python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test matched_repeats --effect .693 --shared 1 --worlds 1000 --slopes
 python3 -I experiments/reply_power_check.py "$D/S01/sperm-whale-dialogues.csv" rare
 ```
 
-The list of tests is at the top of the script. The first line takes seconds. The others take about a minute for small tests and up to several minutes for large ones, so run tests side by side with `OPENBLAS_NUM_THREADS=1`. Expect gain −0.00069 for `rare_invites`, SUPPORT in 59 of 60 worlds at .3 and 59 of 60 with doubled odds, and 29 and 28 of 30 from the check. The `--gain-only` line (no shuffles, seconds) gives 47 of 1000 and 3 of the first 60. The `--slopes` line (yes/no tests only, seconds) gives a real coefficient of +0.180 and 2 of 1000 worlds as low, and +0.695 and 506 without 2015-03-02. The first, withdrawn design is the version of the script at `22b363513`.
+The list of tests is at the top of the script. The first line takes seconds. The others take about a minute for small tests and up to several minutes for large ones, so run tests side by side with `OPENBLAS_NUM_THREADS=1`. Expect gain −0.00069 for `rare_invites`, SUPPORT in 59 of 60 worlds at .3 and 59 of 60 with doubled odds, and 29 and 28 of 30 from the check. The `--gain-only` line (no shuffles, seconds) gives 47 of 1000 and 3 of the first 60. With 10,000 worlds (up to two minutes) `regularity_following` gives 489. With `--worlds 3000 --calibration 3` it gives 151. The controls line gives 12 with the own controls and 42 with looser ones, in one to two minutes. The `--slopes` line (yes/no tests only, seconds) gives a real coefficient of +0.180 and 2 of 1000 worlds as low, and +0.695 and 506 without 2015-03-02. The first, withdrawn design is the version of the script at `22b363513`.
 
 ## Fair chance
 
@@ -51954,6 +51958,28 @@ python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
 
+## Falling silent together
+
+[T-2599](../theories/current/joint-silence.md) asks whether hunting whales of the Gulf of Mexico stop clicking together. [Plan](joint-silence/plan.md). Python 3.11+ and NumPy (2.5.5 tested), for the noise also SciPy and soundfile. The inputs are tables of [#2560](https://github.com/DenisSergeevitch/whales2human/pull/2560), kept outside the checkout in a folder `$D`.
+
+```sh
+B=https://raw.githubusercontent.com/DenisSergeevitch/whales2human/eed6ecf1f14bfc1aa59ae4d3f09a69bfe5494892/experiments/gulf-pace
+P=$PWD/experiments/joint-silence; S="canyon2018 rest2018 canyon2019 slope2019"
+mkdir -p "$D" && (cd "$D" && awk '{print $2}' "$P/inputs.sha256" | while read f; do curl -fsSLO "$B/$f"; done && shasum -a 256 -c "$P/inputs.sha256")
+for s in count score; do python3 $P/joint_silence.py $s "$D" $(echo $S); done    # count.txt, output.txt: +8.0 (-0.7 to +16.9), p 0.002, 87 of 254, 66.7 expected
+python3 $P/checks.py "$D" $(echo $S)     # checks.txt
+python3 $P/fits.py "$D" $(echo $S)       # fits.txt
+python3 $P/recount.py "$D"               # recount.txt, the second program: +7.59 (-2.26 to +16.93), 82 of 243
+python3 $P/noise.py score $P/noise.csv   # noise.txt
+python3 $P/quiet.py "$D" $P/noise.csv $(echo $S)    # quiet.txt
+python3 $P/atrandom.py "$D" $P/noise.csv $(echo $S) # atrandom.txt, as many ends left out at random: +6.3 (+4.9 to +7.8)
+mkdir -p "$D/steps" && (cd "$D/steps" && awk '{print $2}' "$P/steps.sha256" | while read f; do curl -fsSLO "${B/eed6ecf1f14bfc1aa59ae4d3f09a69bfe5494892/7dd4861ca}/$f"; done && shasum -a 256 -c "$P/steps.sha256")
+python3 $P/even.py "$D" "$D/steps" $(echo $S)       # even.txt, without likely dolphins: +8.1 (-1.2 to +17.1), 86 of 251
+python3 $P/noise.py read "$D" new.csv $(echo $S)    # optional, fetches the pieces of sound again, about five minutes
+```
+
+Every program but the last takes a few seconds. No manual step.
+
 ## T-2580 · Smoothed seafloor-distance trace, click pace, and exploratory pitch mediation (`S744A`)
 
 [Plan](echo-range-click-pace/plan.md) · [Result](../theories/failed/echo-range-click-pace.md) · [#2580](https://github.com/DenisSergeevitch/whales2human/pull/2580). Keep the pinned [S744A](../SOURCES.md#s744a-azores-click-trains) `sw17_196a_data.mat` (SHA-256 `8cd541c121e667bb77ff988c332929bd520c47cedf5d3e270acf3921d006e004`) in an external directory `$D`.
@@ -52088,4 +52114,24 @@ input line, recording and cutoff, direction, stress subsets, switch,
 three probabilities and both error flags at 0.5. The last command
 checks counts and verifies that replacing later outcomes leaves the
 table forecasts unchanged.
+
+## Side by side elsewhere
+
+[T-2593 result](../theories/failed/rank-elsewhere.md) · [Plan](rank-elsewhere/plan.md) · [Hashes](rank-elsewhere/inputs.sha256). Put `gps.csv` of the [Gulf of California](https://doi.org/10.5441/001/1.rj857167) in `$D/irvine-goc-gps`, its `accessory.csv.zip` in `$D/irvine-goc`, and the FastLoc GPS and Argos tables of the [Gulf of Mexico](https://doi.org/10.5441/001/1.44cb3946) ([Argos](https://doi.org/10.5441/001/1.tj291471)) in `$D/irvine-gom-2011-2013`. `$W` is `experiments/adeon/corrected/heading-windows.csv` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Python 3.14, numpy 2.5.
+
+```sh
+cd experiments/rank-elsewhere
+python3 -I depth.py "$D/irvine-goc/accessory.csv.zip" minutes.csv
+python3 -I rank.py counts "$D"
+python3 -I rank.py score "$D" minutes.csv
+python3 -I recount.py "$D"/irvine-goc-gps/gps.csv "$D"/irvine-gom-2011-2013/*GPS_data.csv
+python3 -I lander.py "$W"
+python3 -I clock.py "$D" minutes.csv
+python3 -I after.py "$D" "$W"
+for part in 0 1 2; do python3 -I rank.py test "$D" 300 $part; done
+python3 -I check.py "$D"/irvine-goc-gps/gps.csv "$D"/irvine-gom-2011-2013/*GPS_data.csv
+python3 -I check_attack.py "$D" "$W" minutes.csv
+```
+
+Expect -0.024 (-0.131 to +0.152), "NOT AS AT THE LANDER", and the saved outputs beside the programs. With the course over one hour `after.py` gives -0.196 (-0.407 to -0.006). The score takes a second, the made-up whales about two minutes for each part, `lander.py` two to three minutes, `after.py` about five. `check.py` is by a second agent, from the plan's text and the standard library only, and gives -0.0237. Two rows of `test.txt` are named "as at the lander"; the page explains why the row "first season" is the fairer one. Do not commit `minutes.csv`.
 
