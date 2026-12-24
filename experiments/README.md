@@ -51903,6 +51903,18 @@ python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
 
+## T-2579 · Companion foraging pauses and paired listener vertical maneuver
+
+[Plan](companion-pause-vertical-response/plan.md) · [Result](../theories/failed/companion-pause-vertical-response.md) · [#2579](https://github.com/DenisSergeevitch/whales2human/pull/2579). Keep the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` in an external directory `$D`.
+
+```sh
+python3 -I experiments/companion-pause-vertical-response/score.py --self-test
+python3 -I experiments/companion-pause-vertical-response/score.py --data-dir "$D" --out "$OUT/t2579.json"
+python3 -I experiments/companion-pause-vertical-response/check.py --data-dir "$D" --primary-json "$OUT/t2579.json"
+```
+
+Expect `SELF-TEST PASS`, `VERDICT: NOT_SUPPORTED` (`7,670` opportunities across 8 dates; `P1 dMSE = −0.000040`, `−0.03%`, `p = 0.9258`, `p_shift = 0.6747`; `P2 dMSE = +0.000011`, `+0.00%`, `p = 0.4180`; post hoc `usual()` buzz-dropped rerun: `7,614` opportunities, `P1 −0.04%`, `p = 0.9141`, `P2 −0.00%`, `p = 0.5781`), and `INDEPENDENT_CHECK PASS (n=7670, max_abs_diff=3.504e-16 < 1e-9 across P1 and P2)`.
+
 ## T-2578 · Cross-ocean coda tempo-rhythm coupling vs. within-cell gap-shuffle null
 
 [Result](../theories/current/cross-ocean-gap-shuffle-audit.md) · [Frozen plan](cross-ocean-gap-shuffle-audit/plan.md) · [Primary scorer](cross-ocean-gap-shuffle-audit/score.py) · [Independent stdlib checker](cross-ocean-gap-shuffle-audit/check.py). Place the pinned [S02](../SOURCES.md#s02-pacific-codas) (`pacific_coda_data.csv`), [S782M](../SOURCES.md#s782m-mediterranean-dialects) (`med.csv`), [S01](../SOURCES.md#s01-dominica-dialogues) (`DominicaCodas.csv`), and [S19A](../SOURCES.md#s19a-retagged-deployment) (`S19A.csv`) files in `$DATA` outside the checkout.
