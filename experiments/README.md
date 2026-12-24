@@ -43249,6 +43249,27 @@ gains of the two readings, `share` is the plausible size divided by `any_cue`.
 The four pages without inputs are echo-pace, buzz-clustering, gap-shrink and
 gulf-ascent. Their bounds use only numbers printed on the page.
 
+**The three pages run later.** [Plan](fair-chance-replay/reach-three-plan.md) ·
+[Script](fair-chance-replay/reach_three.py) ·
+[Second calculation](fair-chance-replay/reach_three_check.py) ·
+[Values](fair-chance-replay/reach-three.csv). Fetch the two files as in
+[Gulf ascent test](#gulf-ascent-test) and keep the name
+`Supplementary_data.Rdata`. Tested on Python 3.12.16 with numpy 2.3.5, pandas
+2.3.3, scipy 1.17.1, rdata 1.1.0, xarray 2026.12.0, pypdf 7.4.2 and pillow 13.0.0.
+
+```sh
+python3 -I -B experiments/fair-chance-replay/reach_three.py "$D/Supplementary_data.Rdata" "$D/swss.pdf" --out "$D/reach-three.csv"
+python3 -I -B experiments/fair-chance-replay/reach_three_check.py "$D/Supplementary_data.Rdata" "$D/swss.pdf"
+```
+
+Under 10 seconds each, with warnings about POSIXct. The programs of the three
+pages check SHA-256, and the first command stops if a published headline differs.
+Expect a table identical to `reach-three.csv`: any cue .0203993, 15.9527 and
+.00423364, the page's own cue .01887, 15.0529 and .00407591. The shares are
+printed twice, first with the published rows (24.8% and 19.2% had a chance), then
+with these three (26.9% and 21.3%), `not settled` each time. The second command
+prints the same values.
+
 ## One-second coda warning
 
 [T02 report](../theories/failed/own-start.md) · [Plan](own-start-plan.md)
@@ -53554,6 +53575,32 @@ python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cu
 
 Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
 
+## A yardstick for companions
+
+[T-2750](../theories/current/diver-yardstick.md) · [plan](diver-yardstick/plan.md) · [program](diver-yardstick/yardstick.py) · output: [cases](diver-yardstick/counts.txt), [made-up seas](diver-yardstick/simulation.txt), [score](diver-yardstick/output.txt) · [after the score](diver-yardstick/after.py), [output](diver-yardstick/after.txt) · [second program](diver-yardstick/check.py), [output](diver-yardstick/check.txt) · [count on seconds](diver-yardstick/check_joint.py), [output](diver-yardstick/check_joint.txt) · reviewer's [own program](diver-yardstick/review_check.py), [output](diver-yardstick/review_check.txt), [attacks](diver-yardstick/review_attacks.py), [output](diver-yardstick/review_attacks.txt), [moves in the same minute](diver-yardstick/review_lag.py), [output](diver-yardstick/review_lag.txt) · without the three whales of 2011: [all rows](diver-yardstick/after_groups.py), [output](diver-yardstick/after_groups.txt), [by the reviewer's program](diver-yardstick/check_groups.py), [output](diver-yardstick/check_groups.txt), [made-up seas](diver-yardstick/power_groups.py), [output](diver-yardstick/power_groups.txt)
+
+`$D` is the folder of [A companion's last move](#a-companions-last-move) with all its files, plus the tables of [S2750F](../SOURCES.md#s2750f-goose-beaked-whales-off-california). Python 3.11 or newer, NumPy and SciPy. The first program checks the SHA-256 of every file it reads.
+
+```sh
+E=experiments/diver-yardstick
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p "$D/falcone-2017-ziphius-socal"
+curl -fLsS https://zenodo.org/records/4952811/files/Falcone_ZcPaperMetaData.zip -o "$D/falcone.zip"
+unzip -q "$D/falcone.zip" -d "$D/falcone-2017-ziphius-socal"
+python3 -I $E/yardstick.py "$D" --counts
+python3 -I $E/yardstick.py "$D" --score          # two minutes
+python3 -I $E/after.py "$D"                      # three minutes
+python3 -I $E/after_groups.py "$D"               # three minutes
+python3 -I $E/check_joint.py "$D"
+python3 -I $E/check.py "$D"
+python3 -I $E/check_groups.py "$D"
+python3 -I $E/review_check.py "$D"
+python3 -I $E/power_groups.py "$D"               # five minutes
+python3 -I $E/yardstick.py "$D" --simulate 200   # 45 minutes, 2 processes
+```
+
+Expect `+25.7 ( -23.2 to  +46.9)  p 0.019` and `VERDICT: SEEN, DIFFERENCE OPEN` from the planned score, which counts three whales as a group that were none, and `51 cases, 5 encounters:  +24.4% (-47.8 to +60.0), p 0.183` without them. Joint moves: 149 of 265 and 147 of 189. Fixed seeds, no manual step. Files named after, review, check_groups or power_groups were made after the score.
+
 ## Ship followers
 
 [T-2692](../theories/failed/ship-followers.md) · [plan](ship-followers/plan.md) · [program](ship-followers/follow.py) · output: [schedule](ship-followers/schedule.txt), [made-up whales](ship-followers/selftest.txt), [demo](ship-followers/demo.txt), [score](ship-followers/output.txt) · [after the score](ship-followers/after.py), [output](ship-followers/after.txt) · [runs of stations](ship-followers/runs.py), [output](ship-followers/runs.txt) · [plain percentages](ship-followers/plain.py), [output](ship-followers/plain.txt) · [second count](ship-followers/check.py), [output](ship-followers/check.txt) · reviewer's [count](ship-followers/review_check.py), [output](ship-followers/review_check.txt) and [made-up whales](ship-followers/review_worlds.py), [output](ship-followers/review_worlds.txt) · [without the last years](ship-followers/years.py), [output](ship-followers/years.txt), [rows of 2023 and 2025](ship-followers/stations-2023-2025.csv)
@@ -53591,29 +53638,3 @@ T-1606 scored again, a few seconds. Expect `0.035` and `0.007` against earlier m
 ```sh
 python3 -I experiments/photo-departures/rests.py "$C" experiments/labels-use/dives.csv
 ```
-
-## A yardstick for companions
-
-[T-2750](../theories/current/diver-yardstick.md) · [plan](diver-yardstick/plan.md) · [program](diver-yardstick/yardstick.py) · output: [cases](diver-yardstick/counts.txt), [made-up seas](diver-yardstick/simulation.txt), [score](diver-yardstick/output.txt) · [after the score](diver-yardstick/after.py), [output](diver-yardstick/after.txt) · [second program](diver-yardstick/check.py), [output](diver-yardstick/check.txt) · [count on seconds](diver-yardstick/check_joint.py), [output](diver-yardstick/check_joint.txt) · reviewer's [own program](diver-yardstick/review_check.py), [output](diver-yardstick/review_check.txt), [attacks](diver-yardstick/review_attacks.py), [output](diver-yardstick/review_attacks.txt), [moves in the same minute](diver-yardstick/review_lag.py), [output](diver-yardstick/review_lag.txt) · without the three whales of 2011: [all rows](diver-yardstick/after_groups.py), [output](diver-yardstick/after_groups.txt), [by the reviewer's program](diver-yardstick/check_groups.py), [output](diver-yardstick/check_groups.txt), [made-up seas](diver-yardstick/power_groups.py), [output](diver-yardstick/power_groups.txt)
-
-`$D` is the folder of [A companion's last move](#a-companions-last-move) with all its files, plus the tables of [S2750F](../SOURCES.md#s2750f-goose-beaked-whales-off-california). Python 3.11 or newer, NumPy and SciPy. The first program checks the SHA-256 of every file it reads.
-
-```sh
-E=experiments/diver-yardstick
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-mkdir -p "$D/falcone-2017-ziphius-socal"
-curl -fLsS https://zenodo.org/records/4952811/files/Falcone_ZcPaperMetaData.zip -o "$D/falcone.zip"
-unzip -q "$D/falcone.zip" -d "$D/falcone-2017-ziphius-socal"
-python3 -I $E/yardstick.py "$D" --counts
-python3 -I $E/yardstick.py "$D" --score          # two minutes
-python3 -I $E/after.py "$D"                      # three minutes
-python3 -I $E/after_groups.py "$D"               # three minutes
-python3 -I $E/check_joint.py "$D"
-python3 -I $E/check.py "$D"
-python3 -I $E/check_groups.py "$D"
-python3 -I $E/review_check.py "$D"
-python3 -I $E/power_groups.py "$D"               # five minutes
-python3 -I $E/yardstick.py "$D" --simulate 200   # 45 minutes, 2 processes
-```
-
-Expect `+25.7 ( -23.2 to  +46.9)  p 0.019` and `VERDICT: SEEN, DIFFERENCE OPEN` from the planned score, which counts three whales as a group that were none, and `51 cases, 5 encounters:  +24.4% (-47.8 to +60.0), p 0.183` without them. Joint moves: 149 of 265 and 147 of 189. Fixed seeds, no manual step. Files named after, review, check_groups or power_groups were made after the score.
