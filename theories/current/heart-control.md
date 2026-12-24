@@ -8,7 +8,7 @@
 
 T-1773 has been tried on tags without a whale, where it should find nothing. It had never been tried where it should find something. So a reader could not tell whether ten samples a second are enough, or whether the program finds a beat of its own in any still whale.
 
-[Czapanskiy and colleagues (2022)](https://doi.org/10.1242/jeb.243872) checked on a killer whale with an electrocardiogram that the heart can be read from the acceleration of the body. Then they read it in a blue whale at 400 samples a second. They gave the record away, thinned to 10 samples a second as well.
+[Czapanskiy and colleagues (2022)](https://doi.org/10.1242/jeb.243872) checked on a killer whale with an electrocardiogram that the heart can be read from the acceleration of the body. Then they read it in a blue whale at 400 samples a second, while it rested in ten dives to 20 to 30 m. They thought that 10 to 15 samples a second might be enough, and advised 50. The record is public, thinned to 10 samples a second as well.
 
 ## Result
 
