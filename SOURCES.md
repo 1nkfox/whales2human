@@ -10344,8 +10344,6 @@ Positions of sperm whales from satellite tags in the northern Gulf of Mexico. No
 
 ## S2544J Bahamas dive records
 
-## S2620B Bahamas dive records
-
 **Trevor W. Joyce, John W. Durban, Diane E. Claridge, Charlotte A. Dunn, Holly Fearnbach, Kim M. Parsons, Russel D. Andrews and Lisa T. Ballance** (2018), [Data from: Physiological, morphological, and ecological tradeoffs influence vertical habitat use of deep-diving toothed-whales in the Bahamas](https://doi.org/10.5061/dryad.14v89), Dryad, CC0. Read from the [Zenodo copy](https://zenodo.org/records/4989990) on 24 December 2026.
 Paper: the same authors (2017), [PLOS ONE 12, e0185113](https://doi.org/10.1371/journal.pone.0185113).
 
@@ -10460,9 +10458,14 @@ One hydrophone near the sea floor at each place, reduced to 10,000 samples a sec
 - **What it reports:** 224 hours on 115 days, 8,566 whistles, 86 forms. The release above has 72 days and 8,354 whistles. The reason for the difference is not known.
 - **Data link in the preprint:** a server of the Ecole normale supérieure in Paris. It did not answer on 24 December 2026, so the original table was not used. We did not record the licence of the text.
 
+## S2620B Bahamas dive records
+
+**Trevor W. Joyce, John W. Durban, Diane E. Claridge, Charlotte A. Dunn, Holly Fearnbach, Kim M. Parsons, Russel D. Andrews and Lisa T. Ballance** (2018), [Data from: Physiological, morphological, and ecological tradeoffs influence vertical habitat use of deep-diving toothed-whales in the Bahamas](https://doi.org/10.5061/dryad.14v89), Dryad, CC0. Read from the [Zenodo copy](https://zenodo.org/records/4989990) on 24 December 2026.
+Paper: the same authors (2017), [PLOS ONE 12, e0185113](https://doi.org/10.1371/journal.pone.0185113).
+
 - Satellite tags on several kinds of toothed whales. `BEHAV.csv` lists dives and surface times as the tag sent them, with gaps: start, end and greatest depth. No sound.
 - Used in [T-2620](theories/current/tide-by-pressure.md): dives of sperm whales over 250 m. Tags 111666 (from 28 April 2012), 111674 (from 20 June 2013) and 133068 (from 27 April 2014) were scored. Tags 111665, 111671 and 111673 were too short.
-- The same file serves the open pull request [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544), which asks about companions.
+- The same file serves [T-2544](theories/failed/companion-gain.md), which asks about companions ([S2544J](#s2544j-bahamas-dive-records)).
 - `BEHAV.csv`: SHA-256 `f91db731fad20c6118d8bfb57067253fad2b2dc7a5182c54ecbc4c087cfc0ef5`. The R programs of the archive were not run.
 
 ## S2620T Tides and dive depth
