@@ -1,0 +1,30 @@
+# A fixed reference pair admits outsiders, but the ranking advantage fails
+
+The [planned](id-audioabsent-plan.md) test asks which of two later queries scores higher against the **same two earlier clips**. Exactly one query carries a represented catalogue label. At most 13 comparisons can avoid reusing every PCM component across the archive-screened panel. Removing mixed components and cross-label window intersections leaves at most **two**. The stricter panel just reaches the two-day scoring floor and loses the advantage over the cosine gap.
+
+| Query dates in 2005 | Comparisons | Maximum profile | Closest level | Cosine gap |
+|---|---:|---:|---:|---:|
+| Feb 1 |1789|99.68%|64.37%|60.60%|
+| Feb 2 |1516|54.13%|57.35%|60.82%|
+| Feb 3 |4000|71.88%|44.62%|54.59%|
+| Feb 7 |35|82.86%|34.29%|51.43%|
+| Equal dates |7340|77.13%|50.16%|56.86%|
+| Unmixed, Feb 1–3 |48|62.89%|46.67%|66.67%|
+
+Each entry measures how often the represented query outranks the outsider. It does not require the winning clip to have the right label. Average comparisons within each exact reference pair and query date, then reference pairs equally per date, then dates equally. There is no acceptance threshold.
+
+## Limits of support
+
+The 2,656 archive-screened triples admit 36,240 same-day third-label combinations. Applying the outsider screen and detection spacing leaves 35,767. Matching rhythm leaves 22,613 with no further count loss, excluding shared components leaves 21,331 and matching the joint duration ratio leaves 7,340. These involve 212 reference pairs, 39 represented and 40 outsider clips, 76 distinct clips from 59 components. February 18 loses all alternatives at rhythm matching. February 7 has only two represented and two outsider clips.
+
+On the broader panel, the maximum profile wins 88.32% when both queries select the same reference. It wins 81.50% on the subset where both comparison rules fail. These conditional results reuse the same queries. Removing January 23 from every role puts the profile below the gap (74.13% versus 76.44%). Across single-label omissions the profile ranges from 69.26% to 99.95%.
+
+The unmixed panel covers 15 reference pairs, nine represented and ten outsider clips. Without January 23, or without 5727, it scores 32.08% versus 87.50% for level and 64.58% for the gap. Removing 5560 empties it. The two disjoint comparisons can span two query dates, with no assurance of independent recording conditions. More reference dates and different label combinations are needed to distinguish label-specific signal from the day and recording setup. No source attribution or operational rejection rule follows.
+
+## Local verification
+
+[Code](id_audioabsent.py) · [Filtering](id-audioabsent-support.csv) · [Maximum disjoint counts](id-audioabsent-capacity.csv) · [Comparisons](id-audioabsent-comparisons.csv) · [Rates and omissions](id-audioabsent-summary.csv). The duration panel includes mixed components. Unmixed additionally excludes any mixed component and #2144 cross-label window endpoint. The script pins audiolink 10b8baa60, audioscreen ed615e7cd and audioindependence 6f8401570 inputs. The packing solver uses a zero relative gap target with numerical residual below 1e−10.
+
+```sh
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioabsent.py ../inputs ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audioscreen/experiments/id-audioscreen-clips.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+```
