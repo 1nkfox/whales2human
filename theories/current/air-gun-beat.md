@@ -79,4 +79,4 @@ The scan first began with an earlier rule. An audit with made-up whales then sho
 
 ## Next test
 
-**Pauses, in longer recordings.** The same recorders also took 11 minutes every 20 minutes, up to 4 kHz, with about 60 shots instead of 6. We have not opened them at the four test stations. On stations 14 and 16 a sperm whale can be followed in them: in 39 of 60, and 34 of these click as fast as the whale in the short recording right after. First fix a check that a loud whale does not trip. The no fails if pauses begin in step with the shots.
+**Pauses, in longer recordings.** The same recorders also took 11 minutes every 20 minutes, up to 4 kHz, with about 60 shots instead of 6. We have not opened them at the four test stations. On stations 14 and 16 our program follows a sperm whale in the last minute of 39 of 60 of them. In 20 it clicks at the same pace, within 5%, as the whale in the short recording right after. By chance it would be 6 ([table](../../experiments/air-gun-beat/long_recordings.csv), [program](../../experiments/air-gun-beat/long_recordings.py)). First fix a check that a loud whale does not trip. The no fails if pauses begin in step with the shots.
