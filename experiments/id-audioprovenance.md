@@ -21,8 +21,8 @@ The mask is stipulated in advance for each hypothetical run. Test labels define 
 
 ## Local replay
 
-[Code](id_audioprovenance.py) · [Graph by mask](id-audioprovenance-graph.csv) · [Forecasts](id-audioprovenance-forecasts.csv) · [Slot decisions](id-audioprovenance-slots.csv) · [Common support](id-audioprovenance-common.csv) · [Day and omission results](id-audioprovenance-summary.csv). Inputs are pinned by digest from pcmshort 99ebd0950, audioprior e03b14985 and audioindependence 6f8401570.
+[Code](id_audioprovenance.py) · [Graph by mask](id-audioprovenance-graph.csv) · [Forecasts](id-audioprovenance-forecasts.csv) · [Slot decisions](id-audioprovenance-slots.csv) · [Common support](id-audioprovenance-common.csv) · [Day and omission results](id-audioprovenance-summary.csv). Inputs are pinned by digest from [pcmshort 99ebd0950](https://github.com/alitsvin/whales2human/blob/99ebd0950dad7553d05e803e666a3c005c41f58c/experiments/id-pcmshort-all.csv), audioprior a9edfdd74 and audioindependence 6f8401570.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioprovenance.py ../inputs ../research-id-pcmshort/experiments/id-pcmshort-all.csv ../research-id-audioprior/experiments/id-audioprior-slots.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioprovenance.py ../inputs ../inputs/id-pcmshort-all.csv experiments/id-audioprior-slots.csv experiments/id-audioindependence-components.csv
 ```

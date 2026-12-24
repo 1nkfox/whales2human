@@ -1,6 +1,6 @@
 # Does a fixed enrollment bank stabilize prior rejection?
 
-Exploratory local study for @alitsvin. Audioprior e03b14985 updated enrollment after each day. Pcmpast centered anonymous #2221 logits, pcmreject used intervening maxima. Here hold enrollment, standardization and model fixed for the #2130 prior-median comparison. Earlier results are known. Shared recordings, shifting acoustics and different enrollment support may all alter rejection.
+Exploratory local study for @alitsvin. Audioprior a9edfdd74 updated enrollment after each day. Pcmpast centered anonymous #2221 logits, pcmreject used intervening maxima. Here hold enrollment, standardization and model fixed for the #2130 prior-median comparison. Earlier results are known. Shared recordings, shifting acoustics and different enrollment support may all alter rejection.
 
 First map all 362 mono clips through the S07 audit to S01 dates. Check every frozen pcmshort edge (exact nonconstant forward run of at least 64 samples) for date crossing, including non-bank bridges. Compare connected sets on strictly earlier dates with full components on every audioprior fold. Count direct and transitive removals of other bank names touching the simulated hidden name. Stop for reconciliation if different. Past labels are available after each date. No current labels may enter calibration or fit. The hidden-name scenario itself conditions on identity and is an oracle stress test.
 
