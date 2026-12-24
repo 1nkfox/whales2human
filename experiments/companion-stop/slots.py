@@ -1,5 +1,5 @@
 """T-2525. Run with the same clall.txt as T-1229. See hunt-slots-plan.md."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import partial
 from itertools import permutations
 from math import floor
@@ -41,8 +41,25 @@ def comparison(start, allowed, mask, minutes, d, at):
     if 0 <= c < len(cs.AGE) and allowed[c]:
         others = tuple(np.flatnonzero(mask[:, c]))
         if others:
-            return others, float(minutes[d])-fmean(minutes[j] for j in others)
+            return others, float(minutes[d])-fmean(minutes[j] for j in others), c+300
     return None
+
+
+def removed(g, tag, real, moved):
+    """First failed check at the age where a comparison is missing."""
+    b = g.tags.index(tag)
+    w = g.whale[b]
+    for absent, present in ((real, moved), (moved, real)):
+        u = absent[2]
+        for i in sorted(set(present[0])-set(absent[0])):
+            if w.end[i]-w.start[i] <= u+10:
+                yield "duration"
+            elif not w.at_depth[i, u-300]:
+                yield "depth windows"
+            elif w.start[i]+u+g.offset[b] < cs.QUIET.get(tag[:-1], 0):
+                yield "quiet"
+            else:
+                yield "flags"
 
 
 def originals(date, groups, tables):
@@ -86,7 +103,7 @@ def main(path):
     _, _, groups, tables = old.build(cs.read(path))
     rows = [r for date in sorted(old.MEASURED) for r in originals(date, groups[date], tables[date])]
     actual = defaultdict(list)
-    for date, _, (_, score), _ in rows:
+    for date, _, (_, score, _), _ in rows:
         actual[date].append(score)
     mean = fmean(map(fmean, actual.values()))
     print("recount", len(actual), len(rows), round(mean, 4))
@@ -96,13 +113,24 @@ def main(path):
     differences, affected = defaultdict(list), set()
     available = kept = changed = 0
     guards = {-60: [0, 0], 60: [0, 0]}
+    checks = defaultdict(list)
     print("A run B run | actual | available lost same different | min max | changes >=1 | -60 +60")
-    for date, key, (others, score), refs in rows:
+    for date, key, real, refs in rows:
+        others, score, _ = real
         number, g, a, k, delta, when, evaluate = refs
         moved = [evaluate(end+delta) for _, end in swap_times(date, number, g, a, k)]
         values = [r[1] for r in moved if r]
         same = sum(1 for r in moved if r and r[0] == others)
         large = sum(abs(x-score) >= 1 for x in values)
+        for r in moved:
+            if r is None:
+                continue
+            causes = Counter(removed(g, key[2], real, r))
+            checks["retained"].append(causes)
+            if abs(r[1]-score) >= 1:
+                checks["minute"].append(causes)
+            if key[2:] == ("sw15_091b", 4):
+                checks["091b 4"].append(causes)
         available += bool(moved)
         kept += bool(values)
         if large:
@@ -129,6 +157,9 @@ def main(path):
     print("guards lost, changed by >=1", guards)
     print("available, retained, changed, dates changed", available, kept, changed, len(affected))
     print("insufficient" if available < 6 else "sensitive" if changed >= 6 else "failed")
+    for name, cases in checks.items():
+        print(name, len(cases), "no duration failure", sum("duration" not in c for c in cases),
+              "members", dict(sum(cases, Counter())))
 
 
 if __name__ == "__main__":
