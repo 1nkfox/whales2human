@@ -41,6 +41,8 @@ Gero and colleagues, without new recordings or caller verification.
 
 [Masking intervals](id-pairoverlap.md) next to possible shared clicks leaves one correct pairing, one error and four abstentions among six affected cases. All eight scored pairs share a name.
 
+[Re-pairing](id-pairshuffle.md) within each date and pair of supplied names leaves all 12 shape matches unchanged under all 20,160 assignments. There is no contrast for actual pairing.
+
 ## Replay
 
 Run the scripts from the repository root. Both the inventory and frozen test use `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project. The source checks also use S19A and S58B as listed in the script and the S1663B photo workbook at `../inputs/independentset/photo.xlsx`.

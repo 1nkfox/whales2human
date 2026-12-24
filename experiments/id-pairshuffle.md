@@ -1,6 +1,6 @@
 # All 20,160 re-pairings preserve the 12 shape hits
 
-[Plan e4bdd48c2](id-pairshuffle-plan.md) · [Code](id_pairshuffle.py) ·
+[Plan 32c89e67d](id-pairshuffle-plan.md) · [Code](id_pairshuffle.py) ·
 [Linked calls](id-pairshuffle-linked.csv) · [Per-event sensitivity](id-pairshuffle-events.csv) ·
 [Summary](id-pairshuffle-summary.csv) · [Exact distribution](id-pairshuffle-distribution.csv) ·
 [Other S01 calls](id-pairshuffle-other.csv)
@@ -41,10 +41,10 @@ the pairday channel evidence. Neither replacement pairs nor other
 share a receiver. These reused Dominica Sperm Whale Project records
 from Gero and colleagues do not verify physical caller labels.
 
-The local pairday (4bede7f0f) tables supply component membership
+The local pairday (f628fbd32) tables supply component membership
 and the S07 line map. The replay verifies all original paired and
 individual decisions and both conditional expectations.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_pairshuffle.py ../inputs ../research-id-pairday/experiments
+python3 -IB experiments/id_pairshuffle.py ../inputs experiments
 ```

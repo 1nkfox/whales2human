@@ -1,6 +1,6 @@
 # Does actual pairing add information after fixing day and names?
 
-Local exploratory check after pairday (4bede7f0f) reported 12/12
+Local exploratory check after pairday (f628fbd32) reported 12/12
 shape matches. Contextpairs enumerated all paired singles and
 pairreplicate permuted whole name blocks. Here keep labels fixed
 and re-pair only the linked calls. No new recordings or searches
@@ -31,4 +31,4 @@ on that day. Retain the same earlier templates, including any earlier
 linked references. Report empty strata explicitly. No assumption of
 a shared channel for rematched or other calls.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairshuffle.py ../inputs ../research-id-pairday/experiments`.
+Run `python3 -IB experiments/id_pairshuffle.py ../inputs experiments`.
