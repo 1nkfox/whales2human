@@ -1,0 +1,239 @@
+"""Independent S01 verifier for the nine window forecasts. Does not import the primary audit or historical scorers.
+
+OPENBLAS_NUM_THREADS=1 python3 -I check.py DIALOGUES [--strict]
+This uses the original programs' eligibility
+and also marks the subset meeting the stricter overlap rule in the audit plan.
+"""
+from collections import Counter, defaultdict, namedtuple
+from hashlib import sha256
+from math import log, log1p
+from pathlib import Path
+from statistics import median
+import argparse
+import csv
+import numpy as np
+from scipy.special import expit
+from scipy.optimize import brentq
+
+SHA = '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2'
+DEV = 'sw106a sw114b sw119a sw061b sw078a sw085a sw090a'.split()
+LATER = 'sw091b sw097a sw100b sw115b sw133b sw134a'.split()
+TESTS = [254, 255, 258, 259, 260, 262, 263, 265, 267]
+Call = namedtuple('Call', 'row rec tag role n start end dur gaps')
+
+
+def read(source):
+    if sha256(source.read_bytes()).hexdigest() != SHA:
+        raise ValueError('Wrong S01 dialogue digest')
+    by_rec, counts = defaultdict(list), defaultdict(Counter)
+    with source.open(encoding='utf-8-sig', newline='') as f:
+        for i, d in enumerate(csv.DictReader(f), 2):
+            rec = d['REC']
+            tag = rec[:6]
+            if tag not in DEV + LATER:
+                continue
+            n, t = int(d['nClicks']), float(d['TsTo'])
+            g = tuple(float(d['ICI%d' % j]) for j in range(1, n))
+            by_rec[rec].append(Call(i, rec, tag, d['Whale'], n, t, t + sum(g), sum(g), g))
+            counts[tag][n] += 1
+    records = [sorted(by_rec[r], key=lambda c: (c.start, c.row)) for r in sorted(by_rec)]
+    return records, counts
+
+
+def rarity(counts, tag, n, held=None):
+    pool = [counts[d] for d in DEV if d != tag and d != held]
+    return -log((1 + sum(c[n] for c in pool)) / (1 + sum(c.total() for c in pool)))
+
+
+def feature(k, c, past, own, other, origin, counts):
+    if k == 254:
+        return -log(c.dur / (c.n - 1))
+    if k == 255:
+        return sum(x.start >= c.start - 30 for x in own)
+    if k == 258:
+        if c.start - origin >= 10:
+            return not any(x.end > c.start or x.start >= c.start - 10 for x in past)
+    if k == 259:
+        return log(c.gaps[0] / median(c.gaps[1:]))
+    if k == 260 and other:
+        gap = c.start - max(x.end for x in other)
+        if 0 < gap <= 10:
+            return -log(gap)
+    if k == 262:
+        return rarity(counts, c.tag, c.n)
+    if k == 263:
+        return -np.std(c.gaps) / np.mean(c.gaps)
+    if k == 265:
+        last = next((x for x in reversed(own) if x.n == c.n and x.start >= c.start - 60), None)
+        if last and last.dur > 0:
+            return -log(c.dur / last.dur)
+    if k == 267:
+        return len(own) >= 2 and own[-2].start >= c.start - 30 and own[-2].n == own[-1].n == c.n
+
+
+def inventory(k, records, counts, tags, strict=False):
+    h = 10 if k in (255, 267) else 2
+    table = defaultdict(list)
+    for a in records:
+        if a[0].tag not in tags:
+            continue
+        for c in a:
+            if c.n < (4 if k in (259, 263) else 3) or not all(0 < x <= 1 for x in c.gaps):
+                continue
+            if c.end + h > a[-1].start:
+                continue
+            oth = [x for x in a if x.role != c.role]
+            # Historical programs allow another call starting earlier and ending inside the cue.
+            if any(c.start <= x.start <= c.end or x.start < c.end < x.end for x in oth):
+                continue
+            clean = not any(x.start <= c.end and x.end > c.start for x in oth)
+            if strict and not clean:
+                continue
+            past = [x for x in a if x.start < c.start]
+            own = [x for x in past if x.role == c.role]
+            other = [x for x in past if x.role != c.role]
+            cue = feature(k, c, past, own, other, a[0].start, counts)
+            if cue is None:
+                continue
+            since = min(60, c.end - other[-1].start) if other else 60
+            X = [log1p(since), sum(x.start >= c.end-30 for x in other)]
+            if k != 255:
+                X.append(sum(x.start >= c.end-30 for x in own))
+            if k != 254:
+                X.append(log(c.dur))
+            if k != 262:
+                X += [c.n <= 3, c.n == 4, c.n == 5, 6 <= c.n <= 9, c.n >= 10]
+            target = next((x for x in oth if x.start > c.end), None)
+            response = target is not None and target.start <= c.end + h
+            record = dict(row=c.row, rec=c.rec, tag=c.tag, role=c.role, n=c.n, start=c.start, end=c.end,
+                          y=float(response != (h == 10)), target=target.row if target else -c.row,
+                          clean=clean, cue=float(cue), X=np.array(X, float))
+            for key, value in record.items():
+                table[key].append(value)
+    return {key: np.array(values) for key, values in table.items()}
+
+
+def by_group(data, keys):
+    groups = defaultdict(list)
+    for i, group in enumerate(zip(*(data[key] for key in keys))):
+        groups[group].append(i)
+    return groups.values()
+
+
+def forced(d, h):
+    """Search retained cues, independently of the target crosswalk."""
+    mask = np.zeros(len(d['row']), bool)
+    for ix in by_group(d, ['rec']):
+        s, t, r = (d[key][ix] for key in ['start', 'end', 'role'])
+        mask[ix] = ((s > t[:, None]) & (s <= (t+h)[:, None]) & (r != r[:, None])).any(axis=1)
+    return mask
+
+
+def covered(d, h, positives):
+    """All (left, right] atoms can be represented by their right endpoint.
+    A claimed response is impossible iff no atom survives within its interval.
+    """
+    bad = np.zeros_like(positives)
+    for ix in by_group(d, ['rec', 'role']):
+        lo = d['end'][ix, None]
+        points = np.unique(np.r_[lo[:, 0], lo[:, 0]+h])
+        member = ((lo < points) & (points <= lo+h)).astype(float)
+        yes = positives[:, ix]
+        available = (~yes @ member) == 0
+        bad[:, ix] = yes & ((available @ member.T) == 0)
+    return bad
+
+
+def design(x, training=slice(None)):
+    scale = x[training].std(axis=0)
+    return np.column_stack([np.ones(len(x)), (x - x[training].mean(axis=0)) / np.where(scale == 0, 1., scale)])
+
+
+def estimate(z, y):
+    """Unit ridge except intercept. Batched Newton with full pair products."""
+    y = np.atleast_2d(y).astype(float)
+    p = z.shape[1]
+    beta = np.zeros((len(y), p))
+    reg = np.eye(p)
+    reg[0, 0] = 0
+    products = (z[:, :, None] * z[:, None, :]).reshape(len(z), -1)
+    for _ in range(60):
+        prob = expit(beta @ z.T)
+        grad = (prob - y) @ z + beta @ reg
+        curvature = ((prob * (1 - prob)) @ products).reshape(-1, p, p) + reg
+        move = np.linalg.solve(curvature, grad[:, :, None])[:, :, 0]
+        beta -= move
+        if np.max(np.abs(move)) < 1.e-9:
+            return beta
+    raise ArithmeticError('Fit failed to converge')
+
+
+def replay(k, d, counts):
+    X, y, cue = d['X'], d['y'], d['cue']
+    d['pred'] = np.empty((len(y), 2))
+    gains = []
+    for tag in DEV:
+        test = d['tag'] == tag
+        if not test.any():
+            continue
+        f = cue if k != 262 else np.array([rarity(counts, t, n, tag) for t, n in zip(d['tag'], d['n'])])
+        for j, raw in enumerate([X, np.column_stack([X, f])]):
+            z = design(raw, ~test)
+            coef = estimate(z[~test], y[~test])[0]
+            d['pred'][test, j] = expit(z[test] @ coef)
+        mse = np.mean((d['pred'][test] - y[test, None]) ** 2, axis=0)
+        gains.append(mse[0] - mse[1])
+    d['gains'] = np.array(gains)
+    z = design(X)
+    d['eta'] = z @ estimate(z, y)[0]
+    return np.column_stack([z, (cue - cue.mean()) / cue.std()])
+
+
+def run(k, records, counts, strict=False):
+    d = inventory(k, records, counts, DEV, strict)
+    later = inventory(k, records, counts, LATER, strict)
+    h = 10 if k in (255, 267) else 2
+    for t in (d, later):
+        t['forced'] = forced(t, h)
+        obs = t['y'].astype(bool) ^ (h == 10)
+        if np.any(~obs & t['forced']) or covered(t, h, obs[None]).any():
+            raise ValueError('Observed answers are inconsistent')
+    z = replay(k, d, counts)
+    d['beta'] = estimate(z, d['y'])[0, -1]
+    tilted = d['eta'] + log(2) * z[:, -1]
+    shift = brentq(lambda a: expit(tilted+a).mean() - d['y'].mean(), -30., 30.)
+    d['p'] = expit(tilted + shift)
+    labels = sorted(set(d['target']))
+    lookup = {t:i for i, t in enumerate(labels)}
+    d['cluster'] = np.array([lookup[t] for t in d['target']])
+    u = np.array([np.random.default_rng([k0, 30, 1]).random(len(labels)) for k0 in range(1000)])
+    d['draw'] = u[:, d['cluster']] < d['p']
+    yes = d['draw'] ^ (h == 10)
+    d['fixed_bad'] = ~yes & d['forced']
+    d['covered'] = covered(d, h, yes)
+    bad = d['fixed_bad'] | d['covered']
+    after = yes | d['forced']
+    after &= ~covered(d, h, after)
+    if covered(d, h, after).any() or (~after & d['forced']).any():
+        raise ValueError('Failed repair')
+    d['after'] = after ^ (h == 10)
+    d['free'] = (yes & ~d['covered']) ^ (h == 10)
+    for name in ['draw','free','after']:
+        d[name+'_slope'] = np.concatenate([estimate(z, y)[:, -1] for y in np.array_split(d[name], 10)])
+    print(k, len(d['row']), len(later['row']), sum(~d['clean']), sum(~later['clean']),
+          'gain %.7f beta %.7f' % (d['gains'].mean(), d['beta']), 'forced', sum(d['forced']),
+          'worlds fixed/covered/either/no061b', *(a.any(1).sum() for a in
+          [d['fixed_bad'], d['covered'], bad, bad[:, d['tag']!='sw061b']]),
+          'median and <=obs', [(round(float(np.median(s)), 5), int(sum(s<=d['beta']))) for s in
+          (d['draw_slope'],d['free_slope'],d['after_slope'])], flush=True)
+    return d | {'later_'+key: v for key,v in later.items()}
+
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser()
+    cli.add_argument('source', type=Path)
+    cli.add_argument('--strict', action='store_true')
+    args = cli.parse_args()
+    records, counts = read(args.source)
+    for k in TESTS:
+        run(k, records, counts, args.strict)
