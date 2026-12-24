@@ -39,6 +39,8 @@ Gero and colleagues, without new recordings or caller verification.
 
 [Outside J](id-pairreplicate.md) only F and U supply simultaneous returns for 1+1+3. Shape scores 29.91% by date versus 26.15% under label permutation. Removing F leaves one U date below expectation.
 
+[Masking intervals](id-pairoverlap.md) next to possible shared clicks leaves one correct pairing, one error and four abstentions among six affected cases. All eight scored pairs share a name.
+
 ## Replay
 
 Run the scripts from the repository root. Both the inventory and frozen test use `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project. The source checks also use S19A and S58B as listed in the script and the S1663B photo workbook at `../inputs/independentset/photo.xlsx`.

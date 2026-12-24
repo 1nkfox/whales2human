@@ -1,6 +1,6 @@
 # Only two affected pairs remain scoreable after masking
 
-[Plan ac44a1972](id-pairoverlap-plan.md) · [Code](id_pairoverlap.py) · [Decisions](id-pairoverlap-decisions.csv) · [History omissions](id-pairoverlap-summary.csv)
+[Plan 61fb5b083](id-pairoverlap-plan.md) · [Code](id_pairoverlap.py) · [Decisions](id-pairoverlap-decisions.csv) · [History omissions](id-pairoverlap-summary.csv)
 
 The original 12/12 paired assignments reproduce. Six comparisons have overlapping click windows. **Four of those six lose all but one gap and must abstain.** The two remaining cases concern the same 5560/5561 comparison on February 3, 2005. Component 237 keeps gaps 1 and 2 and reverses. Component 239 keeps gaps 1–3 and stays correct.
 
@@ -21,9 +21,9 @@ Remove each of six earlier dates in turn, retaining all test occurrences. The ma
 
 Rebuild the direct shared-channel [S07](../SOURCES.md) comparisons from pairday. Across all tied mark sets, flag each pair of clicks closer than 441 samples at 44.1 kHz. Remove the union of gap positions touching either mark from both queries and all earlier [S01](../SOURCES.md#s01-dominica-dialogues) template calls. No joined gaps are introduced. Divide each remaining vector by its sum before averaging within and then equally across earlier days. Require two positions. Choose the mapping with smaller summed squared distance and verify by dot product. Half ties within 1e−12. Average within date and unordered name pair, then over pairs within date and dates equally. All calls still overlap in time. Conditioning on supplied names and mark sets cannot verify sources.
 
-Run from repository root with the paircoverage inventory, markambiguity sets and pairday 4bede7f0f.
+Run from repository root with the paircoverage inventory, [mark sets as above](id-pairday.md) and pairday f628fbd32.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_pairoverlap.py ../inputs ../research-id-paircoverage/experiments/id_paircoverage.py ../research-id-markambiguity/experiments/id-markambiguity-sets.csv ../research-id-pairday/experiments/id-pairday-historical.csv
+python3 -IB experiments/id_pairoverlap.py ../inputs experiments/id_paircoverage.py ../inputs/id-markambiguity-sets.csv experiments/id-pairday-historical.csv
 git diff --exit-code -- 'experiments/id-pairoverlap-*.csv'
 ```
