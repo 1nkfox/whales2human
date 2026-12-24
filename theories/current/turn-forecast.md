@@ -76,12 +76,15 @@ minute ended within the last four minutes. This is a distinction about
 the age of the history. It does not establish that the entire track
 selection was available online.
 
-**Midnight matters.** On 11 September 2018, 82 forecasts use the preceding
-date. Removing that history leaves 11 without support and changes the
-other 71 by over 0.001 m/s. Together 10–11 September supply 310 of 432
-forecasts. Across three seasons 20 decisions occur on the date after
-their file label. The 1,297 rows have 584 distinct file/time anchors in
-263 recordings. Four recordings also occur in #1060 and three in #1152.
+**Midnight matters.** On 10 September 2018, 28 forecasts use recordings
+from 9 September; removing that preceding-date history changes all 28
+by over 0.001 m/s. On 11 September, 54 forecasts use recordings from
+10 September; removing that history leaves 11 without support and
+changes the other 43 by over 0.001 m/s. Together 10–11 September supply
+310 of 432 forecasts. Across three seasons 20 decisions occur on the
+date after their file label. The 1,297 rows have 584 distinct file/time
+anchors in 263 recordings. Four recordings also occur in #1060 and
+three in #1152.
 
 Joining days that can share scored files through the historical lookup
 leaves 47 blocks. This conservative check of seven links cannot identify
