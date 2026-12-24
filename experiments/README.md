@@ -550,6 +550,10 @@ python3 -I experiments/rank-spacing/check.py --root . --raw-audio
 
 Expect `6/6` exact byte-size and SHA-256 matches against `experiments/adeon/test-files.csv`, `29,776` coherent 4-channel clicks vs `135` under `+1.037 s` decoy (`99.55%` collapse), and multi-direction TDOA spread in `83/83` multi-whale 30-s windows. No manual steps.
 
+## T-2409 · Opening order and errors within recordings
+
+@lwroo · [#2409](https://github.com/DenisSergeevitch/whales2human/pull/2409) · [Plan](opening-contrast/plan.md) · [Replay](opening-contrast/opening_replay.py) · [Result and commands](../theories/failed/opening-contrast.md)
+
 ## Even runs on two California tracks
 
 [T-2092 results](../theories/failed/regular-neighbour.md) · [plan and table hashes](regular-neighbour/plan.md).
