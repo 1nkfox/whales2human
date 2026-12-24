@@ -213,6 +213,7 @@ if __name__ == "__main__":
         slope(mine, "says", "seen", "nose, to the side")
         slope(mine, "says_up", "seen_up", "nose, up or down")
         slope([r for r in mine if r["clear"] >= 1.3 and r["tag"] not in UNSTEADY], "says_beats", "beats", "tail beats, to the side")
+        slope([r for r in mine if r["tag"] not in UNSTEADY], "says", "seen", "nose, to the side, without sw16_133b")
     print("\nleft out: the turn says more than 45 degrees, or one sensor axis has the wrong sign")
     for r in rows:
         if r not in use and max(abs(r["says"]), abs(r["seen"])) >= 10:

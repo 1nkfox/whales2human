@@ -3,10 +3,21 @@ where the published nose is within 5 degrees of the typical one (54 dives) the w
 dives where the two turns differ by 10 degrees or more: 80 of 19 tags
   side axis by the tail beats: 61 dives of 15 tags, misses by 17 degrees as published and 17 with the new turn, new nearer in 28 (46%)
   middle roll of the dive: 80 dives of 19 tags, misses by 15 degrees as published and 11 with the new turn, new nearer in 44 (55%)
-the speed of ascent left unexplained by the slope of the nose, the nose taken from the other dives of the stay
-  noses 10 degrees or more apart: 56 dives of 17 tags, 7.4% as published and 3.2% with the new nose, new better in 56 (100%)
-  nearer: 89 dives of 21 tags, 3.1% as published and 2.7% with the new nose, new better in 75 (84%)
-  worst as published: sw15_090c 21433 52% against 4%, sw14_106b 27561 45% against 4%, sw15_090c 25397 40% against 5%, sw14_106b 19904 39% against 8%, sw14_106b 30549 36% against 8%, sw14_106b 24320 33% against 5%
+the speed of ascent left unexplained by the slope of the nose
+  rule 16, the nose taken from the other dives of the stay
+    noses 10 degrees or more apart: 56 dives of 17 tags, 7.4% as published and 3.2% with the new nose, new better in 56 (100%)
+    nearer: 89 dives of 21 tags, 3.1% as published and 2.7% with the new nose, new better in 75 (84%)
+  rule 19, the stays cut without the scored dive, the nose of the stay before it
+    inside the stay, noses 10 degrees or more apart: 29 dives of 12 tags, 6.8% as published and 2.7% with the new nose, new better in 29 (100%)
+    inside the stay, nearer: 54 dives of 17 tags, 2.7% as published and 2.4% with the new nose, new better in 43 (80%)
+    at its end, noses 10 degrees or more apart: 28 dives of 15 tags, 11.7% as published and 8.5% with the new nose, new better in 15 (54%)
+    at its end, nearer: 23 dives of 17 tags, 4.6% as published and 4.4% with the new nose, new better in 16 (70%)
+    both, noses 10 degrees or more apart: 57 dives of 18 tags, 7.6% as published and 3.6% with the new nose, new better in 44 (77%)
+    both, nearer: 77 dives of 20 tags, 2.9% as published and 2.6% with the new nose, new better in 59 (77%)
+  rule 20, dives at the end of a stay or first of a tag, the nose of one half in the other half
+    noses 10 degrees or more apart: 76 halves of 23 tags, 13.2% as published and 4.4% with the new nose, new better in 72 (95%)
+    nearer: 80 halves of 23 tags, 4.9% as published and 4.0% with the new nose, new better in 66 (82%)
+  rule 16, worst as published: sw15_090c 21433 52% against 4%, sw14_106b 27561 45% against 4%, sw15_090c 25397 40% against 5%, sw14_106b 19904 39% against 8%, sw14_106b 30549 36% against 8%, sw14_106b 24320 33% against 5%
 published first axis 0 degrees or more from the new one, 100% of the time: pitch differs by 4 (10% by 13 or more), roll differs by 4 (10% by 27 or more), head differs by 6 (10% by 31 or more)
 published first axis 15 degrees or more from the new one, 16% of the time: pitch differs by 14 (10% by 35 or more), roll differs by 11 (10% by 70 or more), head differs by 21 (10% by 67 or more)
 published first axis 30 degrees or more from the new one, 7% of the time: pitch differs by 24 (10% by 45 or more), roll differs by 20 (10% by 76 or more), head differs by 31 (10% by 78 or more)

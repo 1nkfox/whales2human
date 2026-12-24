@@ -2,11 +2,13 @@ inside dives, first half to second half
   nose, to the side: 49 cases, 9 tags, slope -0.00 (95% -0.06 to 0.04), without any one tag -0.02 to 0.02; says 10 degrees or more: 7, nearer to a still tag 7
   nose, up or down: 49 cases, 9 tags, slope 0.01 (95% -0.64 to 0.24), without any one tag -0.21 to 0.05; says 10 degrees or more: 2, nearer to a still tag 2
   tail beats, to the side: 41 cases, 8 tags, slope -0.24 (95% -0.77 to 0.28), without any one tag -0.41 to 0.03; says 10 degrees or more: 6, nearer to a still tag 6
+  nose, to the side, without sw16_133b: 47 cases, 8 tags, slope -0.00 (95% -0.06 to 0.04), without any one tag -0.02 to 0.02; says 10 degrees or more: 7, nearer to a still tag 7
 
 across the surface, second half to first half of the next dive
   nose, to the side: 39 cases, 9 tags, slope 0.12 (95% -0.01 to 0.54), without any one tag 0.03 to 0.16; says 10 degrees or more: 15, nearer to a still tag 12
   nose, up or down: 39 cases, 9 tags, slope 0.53 (95% -0.03 to 1.49), without any one tag 0.44 to 0.58; says 10 degrees or more: 1, nearer to a still tag 1
   tail beats, to the side: 33 cases, 8 tags, slope 0.22 (95% -0.13 to 0.75), without any one tag 0.02 to 0.40; says 10 degrees or more: 13, nearer to a still tag 9
+  nose, to the side, without sw16_133b: 38 cases, 8 tags, slope 0.11 (95% -0.01 to 0.54), without any one tag 0.02 to 0.13; says 10 degrees or more: 15, nearer to a still tag 12
 
 left out: the turn says more than 45 degrees, or one sensor axis has the wrong sign
   sw14_106b between 6775-14239: says +16, seen +4, tail beats -3
