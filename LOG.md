@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-2673 | [Residual-profile surrogate test of coda tempo-rhythm coupling](theories/failed/residual-profile-tempo-coupling.md) · `PARTIAL_OR_MIXED` (`1/3` oceans passed primary+guard; `S02` `−0.3213`, `S782M >50 ms` `−0.3619`, `S01 excl. 1+1+3` `−0.4360`) | Pre-register per-architecture (`1+1+3` vs non-`1+1+3` uneven) residual-profile tests on single localized callers with `min_ICI > 0.050 s` fixed in advance. | @kviz781 · [#2673](https://github.com/DenisSergeevitch/whales2human/pull/2673) |
 | T-2492 | [Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) · Not shown | Repeat on the authors' second trained network and require generated codas clearly more regular than random clicks. | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) |
 | T-2525 | [Changing the end on one tag](theories/current/hunt-slots.md) · Timing sensitivity | Choose the other hunts from B's prior motion before consulting A. | @Shalimov04 · [#2525](https://github.com/DenisSergeevitch/whales2human/pull/2525) |
 | T-2532 | [Sideways speed on the other tag](theories/current/scan-neighbour.md) · Inconclusive | Separate a shared course from a change in scanning with verified clicks and continuous motion. | @Shalimov04 · [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532) |
