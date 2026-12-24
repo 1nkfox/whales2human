@@ -5,7 +5,7 @@ range 0.79 to 1.16). By the rule fixed beforehand the answer is "no".
 
 **We read this "no" more narrowly than the plan did.** It speaks against much copying: had one call in five been copied, the ratio would be about 1.45 or
 more. It does not safely exclude one in ten. One of our two tables also hides some same-type pairs. And it says nothing about a whale that waits for
-the other to finish, which is how killer whales were reported to answer.
+the other to finish.
 
 @NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2747](https://github.com/DenisSergeevitch/whales2human/pull/2747) · 24 December 2026 ·
 [plan, public before the score](../../experiments/orca-overlap/plan.md) · [score](../../experiments/orca-overlap/score.txt) ·
@@ -14,7 +14,8 @@ the other to finish, which is how killer whales were reported to answer.
 ## Why overlapping calls
 
 Resident killer whales have a fixed list of call types. [Miller and others (2004)](https://doi.org/10.1016/j.anbehav.2003.06.017) followed one family of three
-with a towed line of hydrophones that told the callers apart. The whales answered each other with the same type 50 times, 41.6 by chance (p = .018).
+with a towed line of hydrophones that told the callers apart. Neighbouring calls of two whales, up to 19.6 s apart, were of the same type 50 times, 41.6 by chance (p = .018).
+The paper does not say how many of these overlapped.
 
 In nearly all other tables nobody knows who called. A row of equal calls may then be two whales answering, or one whale repeating itself. But one
 whale cannot begin a call while its last one still sounds. So two calls that overlap come from two whales. If whales copy each other at once, such
@@ -64,7 +65,7 @@ made share a type more than those around them.
 
 ## What it cannot show
 
-- Answers after the other whale has finished. The finding of Miller and others stands as it was.
+- Answers after the other whale has finished. The finding of Miller and others covers these too and stands as it was.
 - Who copies whom. A pair looks the same with time reversed.
 - What a "yes" would have meant: in our trials a mood of 15 s shared by the group passes for copying.
 - Anything about whales too far away or calls too faint to be typed. We listened to no sound.

@@ -113,3 +113,8 @@ python3 -I overlap.py score MOESM1.csv DCLDE_FOLDER
 
 `MOESM1.csv` is the first supplement of the paper. `DCLDE_FOLDER` holds `smru/annotations`, `vfpa/annotations` and `simres/annotations`
 from `dclde/2027/dclde_2027_killer_whales/` in the public NOAA bucket `noaa-passive-bioacoustic`. numpy is needed.
+
+## Note added after the score, 24 December 2026
+
+The plan says that Miller and others "mostly saw" matching after the other whale had finished. The paper does not say that. It counts neighbouring calls of two whales
+within bouts, with gaps up to 19.6 s, and gives no number for overlapping ones. No rule or count depends on it. The text above is left as it was scored.
