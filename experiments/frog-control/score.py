@@ -5,6 +5,7 @@
   score.py FROGS fair SET [WHALES]    both kinds of chance. SET is stitched, asis, whales or whales13
                                       stitched adds the dose and the plants, whales the plants
   score.py FROGS more                 other time scales, delays, clock errors
+  score.py FROGS part WHALES          after the score: an answer in some dives only, wrong clocks as chance
 FROGS is the folder with the four zips of inputs.sha256, WHALES the file clall.txt of S429C.
 """
 import multiprocessing
@@ -20,6 +21,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import next_click as nc  # noqa: E402
 
 warnings.filterwarnings("ignore", message="Mean of empty slice")
+warnings.filterwarnings("ignore", message="Degrees of freedom")
 FILES = {"fg080526": "rsos191693supp2.zip", "fg080616": "rsos191693supp3.zip",
          "fg080617": "rsos191693supp4.zip", "fg090529": "rsos191693supp5.zip"}
 PAIRS = {(n + x, n + y): 0. for n in FILES for x, y in ("ab", "ac", "bc")}
@@ -140,7 +142,8 @@ class Set:
         out = {}
         for n in MEASURES:
             v = np.stack([g[n] for g in got], 1)
-            out[n] = np.nanmean(v, 1), np.nanstd(v, 1), real[n]
+            spread_, enough = np.nanstd(v, 1), np.isfinite(v).sum(1) >= .9 * DRAWS
+            out[n] = np.nanmean(v, 1), np.where(enough & (spread_ > 1e-6), spread_, np.nan), real[n]
         return out
 
     def levels(self, errors):
@@ -315,9 +318,7 @@ def more(raw):
     clicks = {n: t * scale(raw) for n, t in raw.items()}
 
     def one(label, s):
-        two = TwoLevels(s)
-        show(label, two.chance, two.unit({n: two.zero[n][2] for n in MEASURES}))
-        return two
+        show(label, clocks(s), s.values(s.full()))
     for factor in 1.4, 2.:
         one(f"times x {factor},", Set(PAIRS, stitch({n: t * factor for n, t in raw.items()}), 2.5, 20))
     clicks = stitch(clicks)
@@ -354,6 +355,27 @@ def plants(s, old, two, ms, name, runs=200):
           f"mean timing score {two.chance['timing'].judge(two.unit(got)['timing'])[0].mean():.2f}", flush=True)
 
 
+def part(s, runs=200):
+    """The planted shift only in some of the partner's stretches, each chosen with chance `share`."""
+    old = clocks(s)
+
+    def one(job):
+        i, ms, share = job
+        rng = np.random.default_rng([429, 4, int(10 * ms), int(1000 * share), i])
+        trains, heard = [s.sent(a, rng) for _, a, _ in s.pairs], []
+        for (b, a, off), (t, gap, ok) in zip(s.pairs, trains):
+            first = s.clicks[a][[p[0] for p in s.parts[a]]]
+            on = (rng.random(len(first)) < share)[np.maximum(np.searchsorted(first, t, "right") - 1, 0)]
+            at, change = nc.listener(nc.plant(s.clicks[b], (t, gap, ok & on), off, ms / 1000, rng.uniform(0, 6.28), rng))
+            keep = ~nc.beside(at, s.ear[b][4])
+            heard.append((at[keep], change[keep]))
+        return s.values(trains, 0., heard)
+    for ms, share in (5, .25), (5, .5), (10, .1), (10, .25), (20, .05), (20, .1), (40, .05), (40, .1):
+        got = spread(one, [(i, ms, share) for i in range(runs)])
+        got = {n: np.stack([g[n] for g in got], 1) for n in MEASURES}
+        print(f"{ms} ms in {share:.0%} of the partner's stretches: wrong clocks yes in {rate({n: old[n].judge(got[n])[3] for n in MEASURES})}", flush=True)
+
+
 def whales(path, known=True):
     clicks = {k: nc.usual(t) for k, t in nc.read(path, {x for p in nc.EXACT for x in p}).items()}
     source, clicks = nc.known(clicks) if known else (nc.EXACT, clicks)
@@ -376,6 +398,8 @@ def main(folder, what, *rest):
             dose(s, two)
         for ms in {"stitched": (3, 10, 20, 40), "whales": (1, 2, 3, 5)}.get(rest[0], ()):
             plants(s, old, two, ms, rest[0])
+    elif what == "part":
+        part(whales(rest[0]))
     elif what == "more":
         more(raw)
     else:
