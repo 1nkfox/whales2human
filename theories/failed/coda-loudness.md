@@ -1,4 +1,4 @@
-# T-2561 · After another whale's coda a clicking whale off Hawaii does not sound louder or fainter
+# T-2561 · A change in a clicking whale's loudness after another whale's coda is not shown off Hawaii
 
 @kateryna-che with Claude Code · [#2561](https://github.com/DenisSergeevitch/whales2human/pull/2561) · 24 December 2026 · [Plan, pushed before the score](../../experiments/coda-loudness/plan.md) ([`954545ea1`](https://github.com/kateryna-che/whales2human/commit/954545ea1ab1ee43949cdaa67fec9cd5412bff34)) · [Output](../../experiments/coda-loudness/output.txt) · [Replay](../../experiments/coda-loudness/README.md) · Parents: [T-1415](../current/hawaii-coda-effect.md), [T-1672](hawaii-pause.md)
 
@@ -54,7 +54,7 @@ The size of the change is not unusual in any of them. The smallest p is .10, at 
 | three in ten 10 dB fainter | 99% | 95% |
 | one in five silent | not tried | 94% |
 
-**A second program agrees.** It was [written from the plan](../../experiments/coda-loudness/recount.py) by the same agent and shares only the coda finder that the plan names. It gets the same 132 codas and 375 listeners, +0.27 dB (p .36) and +0.14 dB (p .37). That checks the arithmetic and not the design.
+**A second program agrees.** It was [written from the plan](../../experiments/coda-loudness/recount.py) by the same agent and shares only the coda finder that the plan names. It gets the same 132 codas and 375 listeners, +0.27 dB (p .36) and +0.14 dB (p .37). That checks the arithmetic and not the design. After a request at review the [four click tables](../../experiments/coda-loudness/clicks/) were added on 24 December, so every number here can be recomputed without the audio. No number changed.
 
 ## What this does not show
 
