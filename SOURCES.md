@@ -32,6 +32,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @alexalexalex333000-ctrl · [#2089](https://github.com/DenisSergeevitch/whales2human/pull/2089) | T-1416 · [Overlap and dive timing](theories/failed/overlap-packing.md) | Reuse [S19A](#s19a-retagged-deployment) Assayag et al. / DSWP aab40e2 to rotate coda durations and pulse spacings at fixed ends. Reuse [S06](#s06-depth-and-posture) Jacobs et al. v2 movement and dive labels through [#1416](experiments/quorum-descent-rows.tsv) by @meowfield only. [Input hashes and scope](experiments/overlap-packing/plan.md). |
 | 2026-12-23 | @AlexandrYZ · [#2092](https://github.com/DenisSergeevitch/whales2human/pull/2092) | [T-2092 Even runs](theories/failed/regular-neighbour.md) | Reused @meowfield’s [#1429](theories/failed/california-rate-coupling.md) stereo track times, noise bins and file metadata from NOAA SWFSC / NCEI [S285P](#s285p-pascal-recordings) for fitting and [S279A](#s279a-california-current-audio) for testing six-second regularity. [Table versions](experiments/regular-neighbour/plan.md). No audio copied. |
 | 2026-12-23 | @sergey-nechaev · [#2098](https://github.com/DenisSergeevitch/whales2human/pull/2098) | [T-2098 Cutoff check](tools/cutoff-check.md) | No external material and no recordings. Made-up calls only. Runs the input functions of `experiments/join_cycle.py` ([#548](https://github.com/DenisSergeevitch/whales2human/pull/548), @Takexito). |
+| 2026-12-23 | @AlexandrYZ · [#2101](https://github.com/DenisSergeevitch/whales2human/pull/2101) | [T-2101 · Recorder clock](theories/failed/harp-clock.md) | [S2101H](#s2101h-california-harp-clocks) · Eight CINMS waveform excerpts, two annotation tables for selection, compare two fixed clocks with shifted windows. |
 | 2026-12-23 | @loglapa · [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896) | T-1896 · [Delaware braking](theories/failed/delaware-braking.md) | Reuse Tiago A. Marques and R/V Delaware DTAG field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales) f35af43 clall.txt, hash checked, local analysis only. Compare gap spreads and depth changes on sw03_197a/b and sw03_206a/c. Rechecked Palka and Johnson (eds.) [S300C](#s300c-which-tags-overlapped) report hash, Table 2 and §4.1 for clocks, attachment and sensor specifications. Stress Ward start discrepancy and consult [S300D](#s300d-atlantic-archives-and-azores-tags) for coverage. [Archive checks](experiments/delaware-braking/archives.md) include the NEFSC index, [DataCite](#s1230d-dataset-search) and Engelhaupt et al. [S300E](#s300e-virginia-pair) via the [VACAPES catalogue](https://doi.org/10.82144/a2e917eb). Public metadata only. |
 | 2026-12-23 | @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) | [T-1894 An even step from click to click](theories/current/scan-step.md) | Click times of [S429C](#s429c-click-times-of-tagged-sperm-whales) and posture of the same 23 tags in [S06](#s06-depth-and-posture). No new source and no source rows published. |
 | 2026-12-23 | @boris-timofeenko · [#1869](https://github.com/DenisSergeevitch/whales2human/pull/1869) | [T-1869 The right side of killer whales at depth](theories/current/orca-right.md) | Depth, roll and acceleration of 25 killer whale tags [S1850K](#s1850k-killer-whale-tags), depth and roll of eleven killer whales of 2020 [S1869P](#s1869p-killer-whales-of-2020), new, and posture of [S06](#s06-depth-and-posture) for comparison. No source rows published. Read for earlier work: B. M. Wright, MSc thesis, University of British Columbia, 2014. |
@@ -8713,4 +8714,26 @@ Checked 22 December 2026 for the [caller ground-truth screen](experiments/caller
 - Dryad API search "sperm whale coda" (3 hits), Zenodo search (42 hits), Hugging Face `orrp/DSWP` (S07 material) and the Project CETI GitHub organization (26 repositories) were listed by [caller_truth_screen.py](experiments/caller_truth_screen.py). The Harvard Dataverse search returned HTTP 504 on the first run and 403 on two later runs, and was not completed (corrected after the second review; it first said "504 twice").
 
 No data requested or obtained. Leads only, not proof that no public copy exists.
+
+## S2101H California HARP clocks
+
+Scripps Institution of Oceanography, Simone Baumann-Pickering, Kait
+Frasier, John A. Hildebrand and Sean M. Wiggins, collection and
+DCLDE workshop annotation teams (2015). [DCLDE 2015 Datasets](https://doi.org/10.25921/shcg-1p67),
+NOAA NCEI passive acoustic archive. Same archive as SDCLDE15 in
+[#1425](https://github.com/DenisSergeevitch/whales2human/pull/1425).
+Credit [the DCPP-C audit](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7985744739)
+for the proposed phase and period. NCEI attribution and liability
+terms apply. No separate CC grant identified. No audio or annotations
+redistributed.
+
+- [Eight HF FLAC keys, lengths and object MD5s](experiments/harp-clock/files.tsv)
+  relative to the [NOAA bucket](https://storage.googleapis.com/noaa-passive-bioacoustic/).
+  T-2101 scores the first 450 seconds of each for periodic transients.
+- Selection only, HF development annotations, SHA-256 for
+  [CINMS-B](https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2015/products/detections/dclde_2015_cinms-b_annotations_hf_dev/data/CINMS-B.csv)
+  `c19d2992fe1331e316367cfaa874c6dd8012f9f1a83c38f533e463f3ed8ed482`
+  and [CINMS-C](https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2015/products/detections/dclde_2015_cinms-c_annotations_hf_dev/data/CINMS-C.csv)
+  `61d7bb8372eaa8e7782635bfb37503452fd4252c794650e002e407ccc7d4ed49`.
+  [Five dates overlap #1425, zero shared audio files](experiments/harp-clock/README.md#selection-audit).
 

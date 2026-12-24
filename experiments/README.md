@@ -46709,6 +46709,8 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 
 [T-1943 episode weighting audit](unanswered-turn/balance.md) · Recompute from the published nine episode summaries.
 
+[T-2101 · HARP sample clock](harp-clock/) · Eight recordings, two rates, no consistent advantage over elapsed time.
+
 ### Cross-view callers
 
 [T-1940 page](../theories/current/cross-view-callers.md) · [plan](hear-who-cross-view-plan.md). Uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` (SHA-256 `17b37605…069856`, printed by the matcher). `$D` is a local copy of the source files listed in SOURCES.md. pandas and NumPy for the matcher, scorer and the first two post hoc scripts, standard library for the check and the R1 arrival script. Keep `OUT` outside the checkout.
