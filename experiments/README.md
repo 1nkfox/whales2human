@@ -49042,3 +49042,21 @@ Expect ok, 24/8/78/48/0 nominal links, 25 matches, 9 controls and +0.19245° con
 
 [Plan, two implementations, input hashes and exact replay commands](pacific-day-social-context/README.md). Reuse S02 and the CC BY 4.0 socializing workbook (file 66519251) only by exact date and region. Expect 48 eligible dates, equal-year MSE .05855542 → .06072538, 0/5 years improved, 130/199 shuffled gains at least observed. No movement or independent caller assignment.
 
+## Falling silent together
+
+[T-2599](../theories/current/joint-silence.md) asks whether hunting whales of the Gulf of Mexico stop clicking together. [Plan](joint-silence/plan.md). Python 3.11+ and NumPy (2.5.5 tested), for the noise also SciPy and soundfile. The inputs are tables of [#2560](https://github.com/DenisSergeevitch/whales2human/pull/2560), kept outside the checkout in a folder `$D`.
+
+```sh
+B=https://raw.githubusercontent.com/DenisSergeevitch/whales2human/eed6ecf1f14bfc1aa59ae4d3f09a69bfe5494892/experiments/gulf-pace
+P=$PWD/experiments/joint-silence; S="canyon2018 rest2018 canyon2019 slope2019"
+mkdir -p "$D" && (cd "$D" && awk '{print $2}' "$P/inputs.sha256" | while read f; do curl -fsSLO "$B/$f"; done && shasum -a 256 -c "$P/inputs.sha256")
+for s in count score; do python3 $P/joint_silence.py $s "$D" $(echo $S); done    # count.txt, output.txt: +8.0 (-0.7 to +16.9), p 0.002, 87 of 254, 66.7 expected
+python3 $P/checks.py "$D" $(echo $S)     # checks.txt
+python3 $P/fits.py "$D" $(echo $S)       # fits.txt
+python3 $P/recount.py "$D"               # recount.txt, the second program: +7.59 (-2.26 to +16.93), 82 of 243
+python3 $P/noise.py score $P/noise.csv   # noise.txt
+python3 $P/quiet.py "$D" $P/noise.csv $(echo $S)    # quiet.txt
+python3 $P/noise.py read "$D" new.csv $(echo $S)    # optional, fetches the pieces of sound again, about five minutes
+```
+
+Every program but the last takes a few seconds. No manual step.
