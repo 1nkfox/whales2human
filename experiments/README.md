@@ -165,6 +165,9 @@ mark and no complete 12-mark prefix stable throughout the clock range.
 [Page](../theories/current/two-whales.md) · [Plan](two-whales/plan.md). Python 3.11+, `numpy` 2, `openpyxl` 3.1 for the comparison
 with the paper's table, `tensorflow` 2.22.1 for the network only. Keep the inputs outside the repository.
 
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
 curl -fLsS https://pmc-oa-opendata.s3.amazonaws.com/PMC6715799.1/41598_2019_48909_MOESM2_ESM.xlsx -o "$D/paper.xlsx"
 python3 experiments/two-whales/gates.py 2000
 python3 experiments/two-whales/score.py "$D/DominicaCodas.csv" "$D/paper.xlsx"
@@ -172,6 +175,7 @@ python3 experiments/two-whales/pairs.py "$D/DominicaCodas.csv"
 python3 experiments/two-whales/years.py "$D/DominicaCodas.csv"
 python3 -I experiments/two-whales/recount.py "$D/DominicaCodas.csv"
 for m in same shuffled days; do python3 experiments/two-whales/net.py "$D/DominicaCodas.csv" $m; done
+```
 
 The gates take two minutes on four cores, the network about 15, the rest under a minute. Expected output is in the `.txt` file named after
 each program. `recount.py` uses the standard library and shares no code with the others. Expect `S 0.9798`, `p 1/41184`, `p_year 1/4032`.
