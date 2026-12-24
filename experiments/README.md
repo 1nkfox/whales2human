@@ -1709,6 +1709,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1194 · Change toward the home unit](unit-convergence.md)
 
+[T-2231 · Close agreement screened three of eight large simulated spacing errors](id-plantedrisk.md)
+
 [T-1438 · Pulse delay after resampling](id-grid.md)
 
 [T-1074 · Repeating after three seconds](silent-repeat.md)
