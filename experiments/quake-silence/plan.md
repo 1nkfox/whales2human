@@ -110,3 +110,7 @@ python3 -I score.py score WORK
 ```
 
 About 3.3 GB was streamed for this plan, screening of other places included. The score reads about 40 MB more.
+
+## Added after the score, 24 December 2026
+
+Scored once, at the commit that follows this plan. Result: [T-2694](../../theories/failed/quake-silence.md). Nothing above was changed. `score.py` and `quake.py` are as they were in the plan's commit. `check.py` and `recount.py` were written afterwards.
