@@ -74,6 +74,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1920](https://github.com/DenisSergeevitch/whales2human/pull/1920). No discovery changed and the progress bar is unchanged. [Searching clicks and the next move](theories/failed/look-ahead.md): a pattern from Dominica failed in other seas. No call between whales involved.*
 
+*Reviewed 2026-12-24 in [#2614](https://github.com/DenisSergeevitch/whales2human/pull/2614). No discovery changed and the progress bar is unchanged. [10 of 40 approvals](experiments/approval-notes/README.md) name something small to correct or add, and 13 of these 15 notes are still open. One concerns the discovery page on [three compasses](discoveries/compass-repair.md): its two remedies give different verdicts for one prediction of T-429. This checks our records and not the findings.*
+
 *Reviewed 2026-12-23 in [#1897](https://github.com/DenisSergeevitch/whales2human/pull/1897). No discovery changed and the progress bar is unchanged. [Posture and the type of a call](theories/failed/gesture.md): within a bout, posture changes no more when the type changes. Over all calls 5R1 is made nose down and 1+1+3 near level. No effect on listeners tested.*
 
 2026-12-23 · @crimeacs · [#1848](https://github.com/DenisSergeevitch/whales2human/pull/1848) · No discovery changed. [A noise index from ship tracks](theories/current/ais-quiet-windows-and-openwhale.md) follows 40–100 Hz sound on two days in Monterey Bay. The detector scores of the first version are withdrawn: their rows were never public.

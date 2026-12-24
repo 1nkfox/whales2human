@@ -2806,6 +2806,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1842 · Weber's law in hunting clicks](hunt-weber/README.md)
 
+[T-2614 · What happens to a correction that comes with an approval?](approval-notes/README.md)
+
 [T-1869 · The right side of killer whales at depth](orca-right/README.md)
 
 [T-1862 · Resting before a longer hunt](breath-ahead/README.md)
