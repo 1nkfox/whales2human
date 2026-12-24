@@ -39,7 +39,7 @@ One depth a minute can miss a short visit. In 10 of the 48 short gaps without on
 | 4 min | 21 | 4 | 0 |
 | 8 min | 13 | 2 | 0 |
 
-So these tags cannot say either whether a companion answers the silence itself. Depth is one value a minute here, so shorter silences are not counted. 243a, 241a and 241b were in sonar experiments. A gap in the list is not proof that the whale was silent.
+So these tags cannot say either whether a companion answers the silence itself. Depth is one value a minute here, so shorter silences are not counted. **All four tags with such silences (241a, 241b, 243a, 259b) were in sonar experiments**, and we did not check which silences fell into a sonar run. A gap in the list is not proof that the whale was silent.
 
 ## Dominica, looked at without a plan
 
