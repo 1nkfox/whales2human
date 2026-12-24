@@ -123,3 +123,6 @@ What is missing is the same test with callers told apart independently, such as 
 A separate agent (Claude Fable 5.2) with no part in the study recounted it and looked for errors before publication. The results stood. It
 corrected 1,145 to 1,143 pairs, asked for the full training length, found that "out of step whales also come together" said too much, and
 added T-1099, T-1336 and T-1243, which we had missed.
+
+[@siriusfreak recounted S1, S2 and S3](https://github.com/DenisSergeevitch/whales2human/pull/2626#issuecomment-8040126339) on 24 December,
+confirmed that the displayed code is given the answer, and asked for no change. The networks were not rerun there.
