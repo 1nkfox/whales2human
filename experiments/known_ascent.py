@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass
 from hashlib import sha256
-from itertools import count
+from itertools import count, permutations
 from pathlib import Path
 from statistics import fmean
 import sys
@@ -93,6 +93,54 @@ def phase(b, s, l, end, pressure, bounds):
               observed, ahead, quiet, shallow)
 
 
+def comparisons(a, b):
+    """Index both starts and every B comparison that outlasts B's age."""
+    for j, (r, last) in enumerate(a):
+        for i, (s, end) in enumerate(b):
+            age = last-s
+            if 180 <= abs(s-r) < 900 and age >= 300 and last < end:
+                other = tuple(k for k, (x, y) in enumerate(b) if k != i and y-x > age)
+                if other:
+                    yield j, i, other
+
+
+def move_ends(runs, marks):
+    """Hold B fixed. Count orders of A preserving the historical comparisons."""
+    tol = 6e-8
+    for strict in (False, True):
+        total = [1]*5
+        for b in ("sw14_106a", "sw14_114b", "sw15_100a"):
+            tag = peer(b)
+            a, fixed = runs[tag], runs[b]
+            original = set(comparisons(a, fixed))
+            assert original and not list(comparisons(fixed, a))
+            slots = sorted({j for j, _, _ in original})
+            first = marks[tag][starts(marks[tag])] + ON[tag]
+            if strict:
+                limits = [next((r for r in first if r > s), OFF[tag]+ON[tag])-480 for s, _ in a]
+            else:
+                limits = [max(y, r-300) for (_, y), (r, _) in zip(a, a[1:])] + [float('inf')]
+            shifts = {j: set() for j in slots}
+            counts = [0]*5
+            for order in permutations(range(len(a))):
+                moved = [(s, s+(a[k][1]-a[k][0])) for (s, _), k in zip(a, order)]
+                if any(end > cap+tol for (_, end), cap in zip(moved, limits)):
+                    continue
+                now = set(comparisons(moved, fixed))
+                same = now == original and not any(comparisons(fixed, moved))
+                for j in slots:
+                    shifts[j].add(moved[j][1]-a[j][1])
+                changed = all(abs(moved[j][1]-a[j][1]) > tol for j in slots)
+                flags = [1, original <= now, same, changed, changed and same]
+                counts = [n+v for n, v in zip(counts, flags)]
+            assert counts[2] > 0  # the identity order fits
+            total = [n*v for n, v in zip(total, counts)]
+            print("orders", 480 if strict else 300, tag, counts,
+                  "slot, min/max s", [(j+1, round(min(v), 2), round(max(v), 2))
+                                      for j, v in shifts.items()])
+        print("orders all, retained, exact, moved, moved exact", total)
+
+
 def retrospective(marks, pressure, bounds):
     runs = defaultdict(list)
     for tag, c in marks.items():
@@ -103,23 +151,23 @@ def retrospective(marks, pressure, bounds):
                 runs[tag].append((s+ON[tag], l+ON[tag]))
     differences, remain, cases = [], [], []
     for b in ON:
-        for r, l in runs[peer(b)]:
-            for i, (s, end) in enumerate(runs[b]):
-                age = l-s
-                if 180 <= abs(s-r) < 900 and age >= 300 and l < end:
-                    others = [y-x for j, (x, y) in enumerate(runs[b]) if i != j and y-x > age]
-                    if others:
-                        differences.append((end-s-fmean(others))/60)
-                        remain.append(end-l)
-                        cases.append((b, s, l, end))
-                        print("original", b, i+1, "difference min", round(differences[-1], 2),
-                              "seconds left after 480", round(end-l-480, 1))
+        a = runs[peer(b)]
+        for j, i, other in comparisons(a, runs[b]):
+            s, end = runs[b][i]
+            last = a[j][1]
+            others = [runs[b][k][1]-runs[b][k][0] for k in other]
+            differences.append((end-s-fmean(others))/60)
+            remain.append(end-last)
+            cases.append((b, s, last, end))
+            print("original", b, i+1, "difference min", round(differences[-1], 2),
+                  "seconds left after 480", round(end-last-480, 1))
     print("recount", len(remain), round(fmean(differences), 4),
           "ahead", [sum(int(v > lag) for v in remain) for lag in (480, 490)])
     if len(remain) != 5 or round(fmean(differences), 1) != -2.6:
         raise ValueError("Original cases differ")
     for case in cases:
         phase(*case, pressure, bounds)
+    move_ends(runs, marks)
 
 
 def shared(x, y, left):
