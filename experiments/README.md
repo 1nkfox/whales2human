@@ -52030,9 +52030,9 @@ The first program verifies the checksum. Expect `T-1709 as it was, halves by day
 
 ## Quick and slow recordings
 
-[Page](../theories/current/quick-slow-recordings.md) · [Plan](two-forms-apart/plan.md) · [Second plan](two-forms-apart/plan-2.md) · [Saved output](two-forms-apart/results/)
+[Page](../theories/current/quick-slow-recordings.md) · [Plan](two-forms-apart/plan.md) · [Second plan](two-forms-apart/plan-2.md) · [Third plan](two-forms-apart/plan-3.md) · [Saved output](two-forms-apart/results/)
 
-Python 3.11 or newer. `apart.py`, `after.py` and `voices.py` need only the standard library, `check.py` and `caribbean.py` NumPy and pandas, those that read the workbook openpyxl. Inputs: the analysed codas of [S782M](../SOURCES.md#s782m-mediterranean-dialects), the workbook of [S28V](../SOURCES.md#s28v-caribbean-repertoires) and both tables of [S01](../SOURCES.md#s01-dominica-dialogues). The scoring programs refuse other files.
+Python 3.11 or newer. `apart.py`, `after.py` and `voices.py` need only the standard library, `check.py` and `caribbean.py` NumPy and pandas, those that read the workbook openpyxl, `one_whale.py` and its check NumPy, SciPy and pandas. Inputs: the analysed codas of [S782M](../SOURCES.md#s782m-mediterranean-dialects), the workbook of [S28V](../SOURCES.md#s28v-caribbean-repertoires) and both tables of [S01](../SOURCES.md#s01-dominica-dialogues). For the third plan `retag.csv` of [S19A](../SOURCES.md#s19a-retagged-deployment) and 22 files of [S06](../SOURCES.md#s06-depth-and-posture), [hashes](memory-or-dive/S06.sha256). The scoring programs refuse other files.
 
 ```sh
 curl -fLsS https://osf.io/download/hvj6k/ -o "$D/S782M.csv"
@@ -52048,9 +52048,13 @@ python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --planted
 python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --score
 python3 -I $E/caribbean_check.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
 python3 -I $E/voices.py "$D/sperm-whale-dialogues.csv" "$D/DominicaCodas.csv"
+python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --counts
+python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --planted
+python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --score
+python3 -I $E/one_whale_check.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06"
 ```
 
-Expect K +0.74 with p 0.0002, then 31 pairs with a link of +0.49, p 0.0092, and +0.53 with the number of clicks held fixed. The two `--planted` runs take about a minute each, the others seconds.
+Expect K +0.74 with p 0.0002, then 31 pairs with a link of +0.49, p 0.0092, and +0.53 with the number of clicks held fixed. One whale at a time gives +0.607 and, at one stage of the dive, +0.244. The three `--planted` runs take about a minute each, the others seconds.
 
 ## Two animals tempo
 

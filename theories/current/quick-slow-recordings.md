@@ -4,7 +4,9 @@
 
 **The Caribbean result is not firm.** It leans on one family of long calls. Without the pairs inside that family it is +.26, p .12.
 
-2026-12-24 · exploratory, on spent recordings · @makifag with Claude Opus 5.6 · [#2733](https://github.com/DenisSergeevitch/whales2human/pull/2733) · [Plan](../../experiments/two-forms-apart/plan.md) and [second plan](../../experiments/two-forms-apart/plan-2.md), each before its score · [Replay](../../experiments/README.md#quick-and-slow-recordings) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S28V](../../SOURCES.md#s28v-caribbean-repertoires), [S01](../../SOURCES.md#s01-dominica-dialogues)
+**Off Dominica the dive gives a good part of the reason.** On tags, one whale at a time, quick and slow kinds come in separate bouts of calling. More than half of that goes with the stage of the dive: quick kinds on the way down, slow ones elsewhere. Something else keeps part of it.
+
+2026-12-24 · exploratory, on spent recordings · @makifag with Claude Opus 5.6 · [#2733](https://github.com/DenisSergeevitch/whales2human/pull/2733) · [Plan](../../experiments/two-forms-apart/plan.md), [second](../../experiments/two-forms-apart/plan-2.md) and [third plan](../../experiments/two-forms-apart/plan-3.md), each before its score · [Replay](../../experiments/README.md#quick-and-slow-recordings) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S28V](../../SOURCES.md#s28v-caribbean-repertoires), [S01](../../SOURCES.md#s01-dominica-dialogues), [S19A](../../SOURCES.md#s19a-retagged-deployment), [S06](../../SOURCES.md#s06-depth-and-posture)
 
 ## First test: two forms of one call off Greece
 
@@ -52,7 +54,23 @@ Types come from the [S01](../../SOURCES.md#s01-dominica-dialogues) table and rec
 - [W02](../../discoveries/dive.md): a call with a quick opening mostly comes from a whale that will stay down long.
 - [F04](../failed/dive-state.md): kinds of call go with the stage of the dive.
 
-So a recording made while whales leave for the deep would be quick, and one made at the surface slow. That would give our Caribbean result without anything else, and it may be behind the two forms off Greece, where no depth is known.
+So a recording made while whales leave for the deep would be quick, and one made at the surface slow. That could give our Caribbean result, and it may be behind the two forms off Greece, where no depth is known.
+
+## Third test: one whale at a time
+
+On a tag the caller and its depth are known. We took the wearers' own calls: 1,214 calls in 78 bouts on 17 tags. A bout is a run of calls at one stage of the dive without a silence of more than five minutes. C compares the difference in pace of the kinds inside bouts with that between bouts of the same tag, 0 means that bouts do not matter. These tags have been used by many pages, so this measures a size and confirms nothing new.
+
+| | C | p | Tags |
+| --- | ---: | ---: | ---: |
+| **All bouts of one whale** | **+.61** | **.0001** | 17 |
+| **Only bouts at the same stage of the dive** | **+.24** | **.001** | 11 |
+
+- **Other whales are not needed.** A single whale already keeps its quick and slow kinds apart.
+- **The stage of the dive carries more than half of it, but not all.** On the same 11 tags C falls from +.61 to +.24. Both parts came out as we had written down before.
+- The kinds have a middle pace of 94 ms between clicks on the way down, 241 near the surface, 256 on the way up. They are quicker on the way down than near the surface on 8 of 10 tags. On 134a and 91a they are not.
+- Without any one tag the second C is +.15 to +.29. The lowest is without 91a.
+
+What keeps the rest apart is open. A bout may answer another whale, or go on as it began, as [T-2265](../failed/memory-or-dive.md) found for the next kind of call. A stage told from ten seconds of depth is also rough.
 
 ## Is it only that other whales were recorded?
 
@@ -74,4 +92,4 @@ Partly this can be asked where callers are numbered. In the dialogue table of S0
 
 **Next test.** Off Greece, on recordings with notes on diving: does the close form come from whales that are leaving for a dive, as 5R1 does off Dominica? **Prediction:** the share of the close form among calls in the last five minutes before the whales leave is higher than among calls earlier at the surface, on at least three quarters of the days. It fails if the days are split evenly.
 
-A second program without shared code gives the same K, link and numbers of pairs in both tests ([first](../../experiments/two-forms-apart/results/check.txt), [second](../../experiments/two-forms-apart/results/caribbean-check.txt)). The same agent wrote both.
+A second program without shared code gives the same numbers in each test ([first](../../experiments/two-forms-apart/results/check.txt), [second](../../experiments/two-forms-apart/results/caribbean-check.txt), [third](../../experiments/two-forms-apart/results/one-whale-check.txt)). The same agent wrote both.

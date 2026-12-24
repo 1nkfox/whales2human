@@ -2313,7 +2313,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2148](https://github.com/DenisSergeevitch/whales2human/pull/2148). No discovery changed. [T-2148](theories/failed/id-partialpair.md) Absent tracks still received 37 false names in 144 repeated trials.*
 
-*Reviewed 2026-12-24 in [#2733](https://github.com/DenisSergeevitch/whales2human/pull/2733). No discovery changed and the progress bar is unchanged. [Quick and slow kinds of call tend to different recordings](theories/current/quick-slow-recordings.md): a planned test held off Greece for two forms of one call and a second one off Dominica for 31 pairs of types. The second leans on one family of types, the recordings are spent and the reason is open, so it stays a theory.*
+*Reviewed 2026-12-24 in [#2733](https://github.com/DenisSergeevitch/whales2human/pull/2733). No discovery changed and the progress bar is unchanged. [Quick and slow kinds of call tend to different recordings](theories/current/quick-slow-recordings.md): a planned test held off Greece for two forms of one call and a second one off Dominica for 31 pairs of types. The second leans on one family of types and the recordings are spent. On tags the stage of the dive carries more than half of it, which [W02](discoveries/dive.md) and T-1947 led one to expect. It stays a theory.*
 
 *Reviewed 2026-12-24 in [#2540](https://github.com/DenisSergeevitch/whales2human/pull/2540). No discovery changed. [T-2540](theories/failed/id-audioabsent.md) The advantage fails the strict screen. A higher score does not establish a correct name.*
 
