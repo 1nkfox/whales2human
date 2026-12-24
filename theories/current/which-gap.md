@@ -97,7 +97,7 @@ What this adds: the eastern whales need not have invented a new movement. A clos
 
 ## Looked at afterwards
 
-**A rule between western groups.** The authors' types 41, 43 and 46 are the western three-and-one calls, from slow to quick. Over 46 groups with openings of 159 to 545 ms, when the opening shrinks by 10% the pause shrinks by about 7.5% (slope .75, .69 to .85). With error allowed on both sides the slope is .81 (.76 to .91). At the eastern opening of 58 ms this gives a pause of 94 ms, or 70 to 103 ms at the ends of these bands. The east has 201 ms. All western calls with the last gap longest give 98 ms (63 to 116). The eastern opening lies outside the western range, so the rule is stretched here.
+**A rule between western groups.** The authors' types 41, 43 and 46 are the western three-and-one calls, from slow to quick. Over 46 groups with openings of 159 to 545 ms, when the opening shrinks by 10% the pause shrinks by about 7.5% (slope .75, .69 to .85). With error allowed on both sides the slope is .81 (.76 to .91). At the eastern opening of 58 ms this gives a pause of 94 ms, or 70 to 103 ms at the ends of these bands. The east has 201 ms. All western calls with the last gap longest give 98 ms (63 to 116). The eastern opening lies outside the western range, so the rule is stretched here. It also depends on how a group is summed up: these are medians, and with means the slope is .87 (.78 to 1.03) and the pause 74 ms (54 to 87).
 
 **Inside the groups the most common call breaks it.** *Added on 24 December.* The three types together still follow it roughly (.68), type 43 alone does not. The first version gave the slope between groups alone, although the program also printed lower ones inside them. [T-2459](../failed/tempo-rhythm-invariance.md) had already shown a weak pause for type 43, and that sent us back. Each call is taken about the middle of its own recording group:
 
@@ -111,6 +111,8 @@ What this adds: the eastern whales need not have invented a new movement. A clos
 | East, seen | | | 201 ms |
 
 In type 43 opening and pause go closely together (r .84, for the others .37 to .72). All 19 of its groups with 15 calls or more have slopes of .20 to .48, and without any one year it stays at .30 to .33. A slope of .30 would lead from the middle of the west straight to the east.
+
+**The bands hold with larger units.** The bands in the table draw single recording groups. The plan counts years in the west and whale families in the east. Drawn that way the bands stay nearly the same: type 43 .29 to .34 and 173 to 190 ms, the three together .54 to .80 and 83 to 132 ms. This is also true of the eastern table below.
 
 **Only type 43 gives a firm slope.** The slopes above put all scatter on the pause. With error allowed on both sides type 43 stays where it is (.32, 180 ms). Type 41 goes from .45 to 1.65 and its pause from 192 to 15 ms, type 46 from .80 to 4.44 and from 76 to 1 ms. In these two opening and pause hardly go together (r .37 and .38), so neither speaks for or against the east. The three together go to 1.08 and 51 ms, the calls with a clear pause to .58 and 125 ms.
 
