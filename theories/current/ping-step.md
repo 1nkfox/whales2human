@@ -1,6 +1,6 @@
 # T-2652 · Do sperm whales begin to click in step with the pings of a sonar?
 
-**Undecided. We saw no sign of it, but the test missed its own mark for "no" by a hair.** People played sonar to 11 tagged sperm whales, one ping every 20 seconds. The whales began to click in the seconds around a ping's arrival 162 times, where chance gives 150 (p = .26; p is the chance of a gap this large with no link at all). That would mean that pings set off 5% of the starts, with a range from none to 14%. On the same clock run over the 40 minutes *before* the sonar, when no ping sounded, the excess was as large (8%).
+**Undecided. We saw no clear sign of it, but could not exclude a link as strong as the one found with codas.** People played sonar to 11 tagged sperm whales, one ping every 20 seconds. The whales began to click in the seconds around a ping's arrival 162 times, where chance gives 150 (p = .26; p is the chance of a gap this large with no link at all). That would mean that pings set off 5% of the starts, with a range from none to 14%. On the same clock run over the 40 minutes *before* the sonar, when no ping sounded, the excess was as large (8%).
 
 **Why it matters.** A tagged whale off Dominica often begins a coda (a short pattern of clicks used as a call) in the second after another whale begins one ([T-737](wearer-join.md)). About 11% of its starts are tied to the other's in this way. One simple reason would be that any sudden sound makes a whale start. Here a machine made the sound, so no shared mood can fake a link. **A pull much stronger than the one seen with codas is excluded (more than about one start in seven). One of the same size is not.**
 
@@ -40,7 +40,7 @@ The whales did notice the sonar. In the same trials the field team scored at lea
 - **A second count,** written from the text of the plan without the first program, gives the same 162 of 500.
 - **Could wrong tag clocks hide a step?** We let every session have its own unknown delay. The starts bunch no more than in sonar-free pieces of the same whales (p = .22), and 20 s is an ordinary period (rank 16 of 37 between 12 and 30 s). This looser test would find a share of 20% in 89% of made-up sets, but one of 11% in only 28%.
 - **Is the way of the sound wrong?** With no travel time, always 5 s, or twice ours, 151 to 160 starts fall in the window, 150 by chance.
-- **Is it hidden in one kind of silence?** After silences of 10 to 20 s 85 of 223 starts are in the window, 66.9 by chance. After shorter ones 45 of 168, 50.4 by chance. This was the largest of four groups we looked at, so it is at most a hint.
+- **Is it hidden in one kind of silence?** After silences of 10 to 20 s 85 of 223 starts are in the window, 66.9 by chance. After shorter ones 45 of 168, 50.4 by chance. This is the most striking of four groups we looked at after the score, so it is at most a hint.
 
 ## What it does and does not tell
 
@@ -53,7 +53,7 @@ The whales did notice the sonar. In the same trials the field team scored at lea
 
 ## What would settle it
 
-The same table of click runs for the 2019 trials. Their [open files](../../SOURCES.md#s160w-norway-2019-paired-tags) hold 27 more sonar sessions on 15 whales, but only minute by minute. With about 700 starts more and the same rule, a link as strong as with codas would be found or excluded far more often. Better still: single codas and single noises of the same loudness, played by the clock to families at the surface. We found no open recording of that kind.
+The same table of click runs for the 2019 trials. Their [open files](../../SOURCES.md#s160w-norway-2019-paired-tags) hold 27 more sonar sessions on 15 whales, but only minute by minute. At 16 starts a session that would be roughly 430 more starts, almost twice as many as here. Better still: single codas and single noises of the same loudness, played by the clock to families at the surface. We found no open recording of that kind.
 
 **"Undecided" would turn into "no"** if new sessions bring the limit below 11%. It would turn into "yes" if the excess holds on new whales and is absent before the first ping.
 
