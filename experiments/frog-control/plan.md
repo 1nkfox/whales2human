@@ -96,4 +96,5 @@ A pass means coordination and does not say who adjusts. Frogs are not whales.
 - **24 December, after the frog score and the whale score.** Added `part`: the planted shift in whales only in some of the partner's dives (5 ms in 25 and 50%, 10 ms in 10 and 25%, 20 and 40 ms in 5 and 10%), 200 worlds each, with the original rule. It answers how rare an answer could be and still be seen. No vote.
 - **24 December, after all main scores.** With the silences as they are, some wrong clocks leave a direction with too few calls, so that its worlds had no spread and gave endless scores. Two levels then said "no" (timing score 11.30, *p* .0500; position 34.74, *p* .0721).
   A cell now counts as empty if fewer than 90 of its 100 worlds have a value or their spread is zero. That set does not decide. In the two sets that decide no cell was empty.
+- **After the owner's review.** Added `near`, which repeats the 12 small errors with one error for both directions of a pair, as in T-429, and a second order of taking out close calls in `more`. No vote.
 - Step 8 did not say which chance it uses. It uses the wrong clocks of T-429, which take seconds.

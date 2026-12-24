@@ -5,6 +5,7 @@
   score.py FROGS fair SET [WHALES]    both kinds of chance. SET is stitched, asis, whales or whales13
                                       stitched adds the dose and the plants, whales the plants
   score.py FROGS more                 other time scales, delays, clock errors
+  score.py FROGS near [WHALES]        the small clock errors alone, one error for both directions
   score.py FROGS part WHALES          after the score: an answer in some dives only, wrong clocks as chance
 FROGS is the folder with the four zips of inputs.sha256, WHALES the file clall.txt of S429C.
 """
@@ -270,6 +271,17 @@ def frozen(clicks):
         nc.main(str(path), "--score", "exact", *MEASURES)
 
 
+def same_error(s, old):
+    """The small errors again, with one error for both directions of a pair as in T-429."""
+    keep, s.sign = s.sign, np.ones(len(s.pairs))
+    v = [s.values(s.full(), e) for e in NEAR]
+    s.sign = keep
+    for n in MEASURES:
+        q = old[n].judge(np.stack([x[n] for x in v], 1))
+        print(f"  the same error for both directions, wrong clocks, {n}: yes {q[3].sum()} of {len(NEAR)}, scores "
+              + " ".join(f"{e:+d}:{x:+.2f}" for e, x in zip(NEAR, q[0])) + f"; highest wrong clock {old[n].sorted[0][-1]:.2f}", flush=True)
+
+
 def fair(s, name):
     old, two = clocks(s), TwoLevels(s)
     size = [s.eligible(s.full(), e) for e in nc.WRONG]
@@ -332,8 +344,12 @@ def more(raw):
     for n in raw:
         others = np.unique(np.concatenate([raw[n[:-1] + x] for x in "abc" if x != n[-1]]))
         near = nc.beside(raw[n], others, .005)
-        alone[n], gone = clicks[n][~near], gone + near.sum()
-    one(f"without {gone} calls within 5 ms of another frog's,", Set(PAIRS, alone, 2.5, 20))
+        alone[n], gone = near, gone + near.sum()
+    whole = {n: t * scale(raw) for n, t in raw.items()}
+    one(f"without {gone} calls within 5 ms (as published) of another frog's, taken out after the silences are cut,",
+        Set(PAIRS, {n: t[~alone[n]] for n, t in clicks.items()}, 2.5, 20))
+    one("the same, taken out before the silences are cut,",
+        Set(PAIRS, stitch({n: t[~alone[n]] for n, t in whole.items()}), 2.5, 20))
     s = Set(PAIRS, clicks, 2.5, 20)
     print("  left out as shared:", {k: len(e[4]) for k, e in s.ear.items() if len(e[4])})
     old = clocks(s)
@@ -404,6 +420,8 @@ def main(folder, what, *rest):
             dose(s, two)
         for ms in {"stitched": (3, 10, 20, 40), "whales": (1, 2, 3, 5)}.get(rest[0], ()):
             plants(s, old, two, ms, rest[0])
+    elif what == "near":
+        same_error(*(lambda x: (x, clocks(x)))(whales(rest[0]) if rest else Set(PAIRS, stitch(clicks), 2.5, 20)))
     elif what == "part":
         part(whales(rest[0]))
     elif what == "more":

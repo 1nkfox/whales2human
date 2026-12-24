@@ -182,8 +182,10 @@ ends of the row, 1 m, position: score 26.99, p 0.0046, one date left out at wors
   fg090529a/b: calls less than 1 ms apart 25
   fg090529a/c: calls less than 1 ms apart 20
   fg090529b/c: calls less than 1 ms apart 23
-without 2730 calls within 5 ms of another frog's, timing: score 6.18, p 0.0046, one date left out at worst 0.0046, YES; dates +3.06 +7.56 +7.87 +6.23
-without 2730 calls within 5 ms of another frog's, position: score 33.24, p 0.0046, one date left out at worst 0.0046, YES; dates +22.89 +36.26 +32.64 +41.17
+without 2730 calls within 5 ms (as published) of another frog's, taken out after the silences are cut, timing: score 6.18, p 0.0046, one date left out at worst 0.0046, YES; dates +3.06 +7.56 +7.87 +6.23
+without 2730 calls within 5 ms (as published) of another frog's, taken out after the silences are cut, position: score 33.24, p 0.0046, one date left out at worst 0.0046, YES; dates +22.89 +36.26 +32.64 +41.17
+the same, taken out before the silences are cut, timing: score 6.33, p 0.0046, one date left out at worst 0.0046, YES; dates +3.15 +7.56 +7.87 +6.76
+the same, taken out before the silences are cut, position: score 33.51, p 0.0046, one date left out at worst 0.0046, YES; dates +23.19 +36.26 +32.64 +41.96
   left out as shared: {'fg080616a': 10, 'fg080616b': 10, 'fg080617a': 10, 'fg080617b': 10, 'fg080617c': 20}
 clock wrong by 0 s, score against wrong clocks: timing 6.94, position 34.98
 clock wrong by 0.5 s, score against wrong clocks: timing 6.26, position 35.47
@@ -191,6 +193,14 @@ clock wrong by 1 s, score against wrong clocks: timing 6.69, position 34.22
 clock wrong by 2 s, score against wrong clocks: timing 5.61, position 30.28
 clock wrong by 5 s, score against wrong clocks: timing 1.44, position 11.39
 clock wrong by 11 s, score against wrong clocks: timing -0.47, position 3.38
+
+=== near
+the same error for both directions, wrong clocks, timing: yes 0 of 12, scores +10:-0.53 -10:-0.39 +15:-0.45 -15:-0.66 +20:-0.64 -20:-0.23 +30:-0.14 -30:-0.25 +45:-0.44 -45:-0.20 +60:-0.30 -60:-0.15; highest wrong clock 0.72
+  the same error for both directions, wrong clocks, position: yes 8 of 12, scores +10:+3.65 -10:+3.75 +15:+2.75 -15:+2.73 +20:+2.15 -20:+2.82 +30:+1.40 -30:+2.05 +45:+1.19 -45:+1.34 +60:+1.36 -60:+1.59; highest wrong clock 1.51
+
+=== near clall.txt
+the same error for both directions, wrong clocks, timing: yes 1 of 12, scores +10:+0.22 -10:+0.26 +15:+0.66 -15:+0.06 +20:+0.32 -20:-0.04 +30:+0.54 -30:-0.20 +45:+0.10 -45:+0.07 +60:+0.12 -60:-0.02; highest wrong clock 0.63
+  the same error for both directions, wrong clocks, position: yes 2 of 12, scores +10:+0.48 -10:+0.50 +15:+0.25 -15:+0.56 +20:+0.07 -20:+0.30 +30:+0.39 -30:+0.24 +45:+0.87 -45:+0.72 +60:+0.42 -60:+0.71; highest wrong clock 0.76
 
 === part clall.txt
 5 ms in 25% of the partner's stretches: wrong clocks yes in timing 73.5%, position 0.0%

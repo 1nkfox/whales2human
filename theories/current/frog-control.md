@@ -36,7 +36,7 @@ A call is a "click". Times are stretched 1.66 times so that the middle frog has 
 
 - **Silences as they are:** wrong clocks say yes too (5.86, *p* .0046). Two levels at first said no there (score 11.30, *p* .05), because some wrong clocks leave too few calls and the program divided by a spread of zero. With such cells counted as empty it says yes (*p* .0046). This set was not the deciding one, and the repair came after the scores.
 - **All 13 whale pairs**, five of them partly on a wrong clock: no under both, *p* .35 (score 0.08, as T-429 printed) and .59.
-- **A near miss.** T-429 gives both directions of a pair the same clock error, our small errors mirror it. With its habit, whales 15 s off pass once in 12 (score 0.66), as our reviewer found. The rule allows one.
+- **A near miss.** T-429 gives both directions of a pair the same clock error, our small errors mirror it. With its habit, the 11 whale pairs pass for timing once in 12, at +15 s (score 0.66, highest wrong clock 0.63), and frogs never. Our reviewer found it. The rule allows one.
 
 ## How much of an answer does it need?
 
@@ -84,7 +84,7 @@ T-429 sets the partner's clock wrong by 2 to 20 minutes to get chance. But bouts
 Sums of neighbouring clicks grow with a common stretch, so the two are not alike.
 
 - **Timing in frogs is pushed down** to −0.69 on average when nobody answers. That gives no false yes and hides weak answers. In whales the shift is +0.02.
-- **Position in frogs is pushed up.** The old comparison says yes in all 2,000 worlds without an answer, and in 7 of 12 with the partner 10 to 60 s off. In whales it is 0 of 2,000 and 2 of 12.
+- **Position in frogs is pushed up.** The old comparison says yes in all 2,000 worlds without an answer, and in 7 of 12 with the partner 10 to 60 s off. In the 11 whale pairs it is 0 of 2,000 and 2 of 12, one more than the plan allows. In all 13 it is 0 and 1.
 - **We were wrong about whales.** We expected position to say yes in 3 to 30% of whale worlds without an answer. It was 0, with scores pushed down (−0.49).
 
 **The second comparison** gives each clock, true or wrong, its own 100 worlds without a link, measures the real partner in units of their spread, and ranks the true clock among the wrong ones.
@@ -103,7 +103,7 @@ In whales position fails under both (*p* .20 and .37). As in T-429 it leans upwa
 ## Attempts to break it
 
 - **Recount.** A second agent wrote its own code from the plan. It got the same gate, the same four scores against wrong clocks for frogs and for whales, the same numbers of clicks, and like worlds. It checked two levels only coarsely and did not recount plants and doses.
-- **Calls credited to two frogs?** There is no pile of calls at the same instant: 456 lie within 1 ms of another frog's call and 2,730 within 5 ms. Without the 2,730, a wider cut than planned, the timing score is 6.18.
+- **Calls credited to two frogs?** There is no pile of calls at the same instant: 456 lie within 1 ms of another frog's call and 2,730 within 5 ms, in seconds as published, before the stretch. Without the 2,730, a wider cut than planned, the timing score is 6.33 if they go before the silences are cut and 6.18 if after.
 - **Stretch of time** 1.4 or 2 instead of 1.66: 6.80 and 7.32. Only the true delay instead of seven: 5.66. Neighbours 8.01, the two ends of the row 4.83. All at *p* .0046.
 - **A wrong clock.** T-429 says an error of 2 s costs under a tenth of the signal. For frogs it costs a fifth (5.61 of 6.94). An error of 5 s leaves a fifth, one of 11 s nothing.
 

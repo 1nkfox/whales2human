@@ -47618,10 +47618,12 @@ python $E/score.py frogs fair asis
 python $E/score.py frogs more
 python $E/score.py frogs fair whales clall.txt
 python $E/score.py frogs fair whales13 clall.txt
+python $E/score.py frogs near
+python $E/score.py frogs near clall.txt
 python $E/score.py frogs part clall.txt
 ```
 
-On four cores the first three and `more` take seconds, `stitched` 20 minutes, `asis` 11, `part` 15, and each run on whales about an hour. Expect timing **6.94** for frogs and 0.18 for whales against wrong clocks.
+On four cores the first three, `more` and `near` take seconds, `stitched` 20 minutes, `asis` 11, `part` 15, and each run on whales about an hour. Expect timing **6.94** for frogs and 0.18 for whales against wrong clocks.
 
 ## Alike control
 
