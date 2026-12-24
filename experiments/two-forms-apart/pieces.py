@@ -15,13 +15,13 @@ import pandas as pd
 
 
 def get(name):
-    spec = importlib.util.spec_from_file_location(name, pathlib.Path(__file__).with_name(name + ".py"))
+    spec = importlib.util.spec_from_file_location(name[:-3], pathlib.Path(__file__).with_name(name))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-C, A = get("caribbean"), get("apart")
+C, A = get("caribbean.py"), get("apart.py")
 LIMIT, DEALS = .25, 4000
 
 
