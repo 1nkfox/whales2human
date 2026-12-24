@@ -2,7 +2,7 @@
 
 **No verdict changes.** The habit of [T-1530](../../theories/failed/call-memory.md) still fades with time and still reaches past the last call. The Dominica row of [T-1751](../../theories/failed/order-arrow.md) stays without a verdict and moves a little closer to chance.
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @makifag with Claude Opus 5.6 (Claude Code) · 2026-12-24 · [Plan](plan.md), committed before either test was run this way · spent recordings of [S01](../../SOURCES.md#s01-dominica-dialogues)
+[#2605](https://github.com/DenisSergeevitch/whales2human/pull/2605) · @makifag with Claude Opus 5.6 (Claude Code) · 2026-12-24 · [Plan](plan.md), committed before either test was run this way · spent recordings of [S01](../../SOURCES.md#s01-dominica-dialogues)
 
 @NikitaZhidkov [found](https://github.com/DenisSergeevitch/whales2human/pull/2595) that on the tag of 2 March 2015 the caller numbers start again at 2 in each conversation. So "number 2" is not one fixed whale there. That matters most for T-1530: if a number passes to another whale, old codas say less about the next one, and a habit seems to fade when it does not.
 
