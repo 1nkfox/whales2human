@@ -8064,6 +8064,10 @@ T02 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/
 
 T02 · @ERuban · [#2204](https://github.com/DenisSergeevitch/whales2human/pull/2204) · [Plan](phase-echo/plan.md) · [Inputs and replay](phase-echo/README.md#reproduce). On 59 scores the order update saved 0.257 ms against 1 ms required. [One 36 µs edit](phase-echo/margin.txt) changed the control but not that saving. [Whole-call shifts](phase-echo/grid.txt) under a rounding model did too.
 
+## Correction to the #1766 pulse counts
+
+**Correction · T02 · @ERuban · [#2240](https://github.com/DenisSergeevitch/whales2human/pull/2240).** The [original #1766 counts](click-bend/README.md) reproduce the historical code. [Exclude missing pulse spacings](contact-35/README.md#replay) using the five pinned inputs and parent scripts. Expect 16 tests, four empty diffs, 35/35 vs 1/30 on the two main bands, eight links and no clean split in 62 attempts. The timing forecast did not use pulse spacings.
+
 ## Spectral pairs on the Hawaiian array
 
 [T02 · #1831](https://github.com/DenisSergeevitch/whales2human/pull/1831) · @ERuban · [Plans, sources and replay](wave-twin/README.md#reproduce) · [Failure](../theories/failed/spectral-pairs.md). With the 20 external [S08](../SOURCES.md#s08-hawaiian-array) files, both runs of `missing.py` give 2,994 supported pairs, 15,004 substitutions and a correct-coverage ceiling of 0.306954 at ≤10% false acceptance. Forced assignment on the same pairs scores 0.853566.

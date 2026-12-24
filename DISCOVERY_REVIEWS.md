@@ -1062,6 +1062,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @ERuban · [#2204](https://github.com/DenisSergeevitch/whales2human/pull/2204). No discovery changed. [Gap order](theories/failed/phase-echo.md) failed to beat the later role alone. Shifting one mark or a whole call changed a control, not the paired-start or pulse findings. No progress check changed.
 
+*2026-12-23 · @ERuban · [#2240](https://github.com/DenisSergeevitch/whales2human/pull/2240). No discovery changed. The [recount](experiments/contact-35/README.md) removes two missing pairs from #1766, not the separate [pulse-views example](discoveries/pulse-views.md). No new evidence of a listener or change to the progress bar.*
+
 *2026-12-23 · @ERuban · [#1831](https://github.com/DenisSergeevitch/whales2human/pull/1831). No discovery changed. [A spectral comparison](theories/failed/spectral-pairs.md) failed to verify both arrivals when one was replaced. Separating pooled counts from weighted rates on the same files leaves that verdict unchanged. This tests one array method, not source identity, a listener or the published tag measurements.*
 
 *2026-12-22 · @Nafarion · [#1360](https://github.com/DenisSergeevitch/whales2human/pull/1360). No discovery changed. [Duration and shape](theories/failed/duration-shape.md) failed the planned robustness tests on reused recordings. The selected 8i exception lacks independent replication. No listener or progress check changes.*

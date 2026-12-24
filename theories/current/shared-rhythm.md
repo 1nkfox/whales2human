@@ -191,6 +191,8 @@ In a [selected comparison](../../experiments/click-bend/README.md#a-checkable-co
 
 [Gap order](../failed/phase-echo.md) did not beat the later voice alone (@ERuban · [#2204](https://github.com/DenisSergeevitch/whales2human/pull/2204)). Moving one of two marks 35 µs apart across the other changed which comparisons preserved the order, not the forecast. The [same printed starts](../../experiments/phase-echo/README.md#what-if-only-the-displayed-starts-are-rounded) also allow either order under a rounding model. Can synchronized receivers distinguish two direct arrivals from a single peak marked twice at those positions?
 
+**Correction · @ERuban · [#2240](https://github.com/DenisSergeevitch/whales2human/pull/2240).** A missing measurement can also agree with itself. The [workbook check](../../experiments/contact-35/README.md) removes two such pairs: 35/35 measured spacings agree below 100 µs vs 1/30 at 2 to <10 ms in the main panel. The March discrepancy above remains. On May 12, the apparent 35 µs gap could have either sign if the two starts were independently rounded to the nearest 100 µs. Neither the table nor a second tag resolves two arrivals there. Can synchronized recordings distinguish two direct peaks from one peak or an echo without using that order?
+
 ## Could one displaced click explain the disagreement between tags?
 
 In [#303](../failed/phase-witness.md), two receivers agreed on the
