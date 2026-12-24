@@ -28,6 +28,20 @@ Allowing ±1 ms uncertainty in each marked gap on the fixed dates puts the point
 
 The even-form median exceeded the `1+1+3` median on 1981-11-12, 2008-04-10 and 2008-04-25. On the other 34 supported dates the order went the other way. The replay prints both medians, sample counts and every omission. An independent program reconstructed each contrast from ratios of geometrically interpolated duration medians and checked the funnel, the 37 date summaries, all omission estimates and both intervals to within 10⁻¹².
 
+## Post hoc check of the even-form tempo mix
+
+The [owner review](https://github.com/DenisSergeevitch/whales2human/pull/2391#pullrequestreview-6489445844) noted that the even-shape rule permits several tempos. The Dominica catalogue distinguishes regular five-click types such as [5R1, 5R2 and 5R3](../pressure-tempo/plan.md). IDcall has no type field to verify those assignments here.
+
+| Even-form date median, log seconds | Historical dates | Modern dates |
+| --- | ---: | ---: |
+| Below −0.9 | 0 | 16 |
+| −0.9 to −0.5, inclusive | 9 | 10 |
+| Above −0.5 | 1 | 1 |
+
+The fast-median dates were all modern. The full even-form shift of +0.235 is sensitive to this change in tempo mix across dates. Keeping only the middle band (about 0.41–0.61 s) gives 9 historical and 10 modern dates. Their even-form shift is −0.049 and their 1+1+3 shift is −0.036, leaving a residual of **+0.013**. This check selects on the observed even-form outcome and cannot show whether type mix, tempo within a type, or tape speed generated the pattern. The planned comparison remains unresolved. Fix a single regular type using independent annotations before a new calibration comparison.
+
+To replay the check from the scorer's JSON, bin each era's existing supported dates using `medians[1]`. Keep the whole date when `-0.9 <= medians[1] <= -0.5`. For each form, average its medians over the retained dates within each era and subtract the modern mean from the historical mean. Subtract the even-form shift from the 1+1+3 shift. Recomputing from the independent checker’s date panel gives the same counts and shifts.
+
 ## What the clock comparison can tell
 
 One multiplier on a dated repertoire affects the two log medians equally. The contrast therefore removes their common clock scale by construction. This leaves open a shared change in biological tempo. A difference in the contrast could also arise from a mix of social units, mark placement that differs between forms, or multiple tape speeds within a dated repertoire. The table does not verify physical tape grouping, and the rounding allowance does not calibrate the recording. The tape-speed alternative in [T-1421](../../theories/current/tempo-decades.md) remains open. Resolving it requires calibrated transfers of identified tapes or repeated digital recordings of the same units.
