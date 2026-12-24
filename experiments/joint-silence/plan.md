@@ -35,3 +35,13 @@ Seen by then: the published results of #2560, #2564 and #2567 on the pace of the
 **Without a vote:** ends within 2 and within 10 minutes, hunts begun under 3, 3 to 15 and over 15 minutes apart (the lead of T-1229 is the middle one), angles 0.2 apart or more, and resumed tracks left in.
 
 **Known limits.** No whale was seen, and two tracks can be one whale twice only if the echo rule fails. The end of a track is the end of steady clicks from one angle, not a dive to the surface. Distance and direction are unknown, so close companions cannot be picked out. Groups stayed for days. No outcome here would show that a whale listens, and the progress bar will not move.
+
+## Added after the score, before these checks were run
+
+The planned score is +8.0 in 100 (-0.7 to +16.9), p .002: **undecided** by the rule above, and it stays so. The checks below are exploratory and change no verdict. They ask whether something other than whales leaving together makes the extra near ends ([`checks.py`](checks.py), [`noise.py`](noise.py)).
+
+1. **One whale twice.** Pairs go if their intervals (`minutes-*.csv.gz`, at the same 30 s steps) differ by less than 1% in the middle. A second path of one whale would do that.
+2. **Faint whales.** Only pairs in which both tracks have a `level` (`heard-*.csv`) at or above the middle of all kept tracks. Noise and distance take faint whales first, so their excess should vanish here if that is the cause.
+3. **Another way to draw chance.** Real pairs only: ends 0 to 5 minutes apart against 5 to 10 minutes apart, and the same ratio in dealt hunts.
+4. **Each day left out in turn.**
+5. **Noise, from the sound.** For every end of a kept track that is in a pair: the middle of the envelope between 1.8 and 4.6 kHz at the 200 m hydrophone in the 30 s that begin 120 s before the end, and in the 30 s that begin 60 s after it. If a ship or dolphins hid both whales, the noise rises more at ends that have a near end (5 minutes) than at the others. We call it a rise at 3 dB or more. Difference of the shares with 95% over days.
