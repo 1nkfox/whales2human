@@ -35,6 +35,8 @@ The unmixed panel covers 15 reference pairs, nine represented and ten outsider c
 
 [Subtracting background similarity](id-audiohub.md) lowers the overall member ranking from 77.13% to 73.50%. The reciprocal comparison improves only because of one query pair on February 7.
 
+[Distance to the nearest peak](id-audiopeakreject.md) ranks members above outsiders in 84.54% of weighted comparisons versus 77.13% for the profile. The lead over both alternative scores does not survive the unmixed exclusions.
+
 ## Local verification
 
 [Code](id_audioabsent.py) · [Filtering](id-audioabsent-support.csv) · [Maximum disjoint counts](id-audioabsent-capacity.csv) · [Comparisons](id-audioabsent-comparisons.csv) · [Rates and omissions](id-audioabsent-summary.csv). The duration panel includes mixed components. Unmixed additionally excludes any mixed component and #2144 cross-label window endpoint. Use Python 3.11, NumPy 2.4.6 and SciPy 1.17.1. Supply `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)) and [S07](../SOURCES.md#s07-wham-clips) WAV files 1–362 from Paradise et al. and DSWP under `../inputs/S07/`. Save [triples](https://github.com/alitsvin/whales2human/blob/30d757392f5c7cfdbdda9a11001efc344d3a5448/experiments/id-audiolink-triples.csv), [archive screen](https://github.com/alitsvin/whales2human/blob/30d757392f5c7cfdbdda9a11001efc344d3a5448/experiments/id-audioscreen-clips.csv) and [components](https://github.com/alitsvin/whales2human/blob/9b268fb332c15303455960873776184ffd7c496f/experiments/id-audioindependence-components.csv) under `../inputs/` with their original filenames. The packing solver uses a zero relative gap target with numerical residual below 1e−10.

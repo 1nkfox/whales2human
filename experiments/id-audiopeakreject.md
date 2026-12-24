@@ -31,5 +31,5 @@ Each maximum is optimized separately. They cannot be added. Counting differences
 [Code](id_audiopeakreject.py) · [Trial credits](id-audiopeakreject-trials.csv) · [Day and label exclusions](id-audiopeakreject-summary.csv) · [Packing witnesses](id-audiopeakreject-capacity.csv). Lines are source comparison CSV lines counting the header as one. The script checks the #1754 x39 peak bin and reproduces both original audioabsent d9db9feeb score differences within 1e−12. Averages weight each comparison within reference pair and query date equally, then pairs and dates equally. PCM components use audioindependence 6f8401570.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiopeakreject.py ../research-id-audioabsent/experiments/id-audioabsent-comparisons.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiopeakreject.py experiments/id-audioabsent-comparisons.csv ../inputs/id-audioindependence-components.csv
 ```
