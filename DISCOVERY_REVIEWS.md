@@ -933,6 +933,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1450](https://github.com/DenisSergeevitch/whales2human/pull/1450). No discovery changed. [The stereo control](experiments/closing-audio-results.md#the-frozen-gate-and-its-failure) matched even at +25 ms. None of seven placements qualified to check who clicked after the gap. This leaves [W01](discoveries/closing.md)'s counts of annotated endings and the progress bar unchanged.*
 
+*Reviewed 2026-12-24 in [#2698](https://github.com/DenisSergeevitch/whales2human/pull/2698). No count of a discovery changed and the progress bar is unchanged. [In the sound of 16 endings two clicks were never marked, and the forecast of W01 is right in all 16](theories/current/ending-sound.md): a search by the shape of the click finds no unmarked click of the caller in 14 calls of the tagged whale and one in each of 2 calls of other whales. One tag on one day, exploratory. The page of [W01](discoveries/closing.md) has a note on it.*
+
 *Reviewed 2026-12-20 in [#169](https://github.com/DenisSergeevitch/whales2human/pull/169). No discovery changed. The [listener audit](theories/failed/listener-clock.md) found an extra forecast built on a 0.3 µs interval. Counting close marks once left the result of [#1](https://github.com/DenisSergeevitch/whales2human/pull/1) unchanged.*
 
 *Reviewed 2026-12-20 in [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). No discovery changed. The [corrected pursuit forecast](theories/failed/buzz-peaks.md) missed the required improvement on both dates.*
