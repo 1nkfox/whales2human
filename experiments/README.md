@@ -1387,6 +1387,15 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1754 · One-day enrollment for unseen labels](id-pooledlag.md)
 
+[T-2025 · Chronological clip-index control for T-1754](id-clip-index-control.md)
+
+The index-gap model picks one candidate per fold, giving 50% with equal label weights. Later query indices exceed all enrolled indices, so this result is uninformative about position or recording-batch confounding.
+
+```sh
+python -I experiments/id-clip-index-control.py experiments/id-pooledlag-features.csv
+python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.csv
+```
+
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
 [T-1510 · Sensitivity to passband changes](id-response.md)
@@ -4683,6 +4692,10 @@ Expect 53 openings and equal-date errors .322412049 m using only the
 recipient's prior depth trend and .332287538 m after blending in the
 other tag's prior trend. The detail lines list the source row IDs,
 signed changes and predictions, including every loss.
+
+## T02 · Which way does the ending change?
+
+[Plan](choice-of-ending/plan.md) · [Replay and results](../theories/failed/choice-of-ending.md#replay). Compare directional and generic corrections with equal mass on change and separate partner history from own persistence at three prefix lengths.
 
 ## Vertical gap
 
@@ -22566,6 +22579,19 @@ are 11.967998, 13.745598, 9.469617 and 24.343039 for full, midpoint,
 local and reversed. With `--rows` each test line (CSV header 1) and
 date has four errors divided by the visible span, the same errors in
 ms and a direction score of 0, 0.5 or 1. No manual selection.
+
+## Local density and catalogue-label disagreement
+
+[T02 result](../theories/failed/label-density.md) · [Frozen plan](s19a-density-disagreement-plan.md) · [Primary scorer](s19a_density_disagreement.py) · [Independent recount](s19a_density_disagreement_check.py) · [#2030](https://github.com/DenisSergeevitch/whales2human/pull/2030)
+
+With the pinned S19A retagged CSV outside the checkout at `$D/S19A/retag.csv`, run from the repository root:
+
+```sh
+python -I experiments/s19a_density_disagreement.py --retagged "$D/S19A/retag.csv"
+python -I experiments/s19a_density_disagreement_check.py --retagged "$D/S19A/retag.csv"
+```
+
+Expect 3,915 usable rows (18 of 3,933 omitted for zero-span records; no missing/unclassified or short rows), 867 matched rows in 73 cells and 31/233 records on 11 dates. Discordance is 20/457 high-density vs 16/410 low-density; the date-weighted difference is `+0.006354612217385821` (95% date-resampling interval `−0.002658740933193727` to `+0.017254678980226187`). Exact contrast is zero in 56/73 cells and 8/11 date groups; only D03, D04 and D05 are nonzero. The scripts check the S19A SHA-256 and print aggregates only. The interval includes zero; this exploratory test does not show a reliable association.
 
 ## Receiver class and second annotations
 
