@@ -83,6 +83,7 @@ def score(lab):
 
 true = [r[1] for r in data]
 obs = score(true)
+print("within 0.1 ms includes 0.1" if EDGE > 0 else "within 0.1 ms leaves 0.1 out")
 print("named and past the gate", len(data), "| scored", obs[2], "| whale-days", obs[1], "| right %.3f" % obs[0], "| middle error %.4f" % obs[3])
 random.seed(3); up = 0; n = 2000
 grp = {}

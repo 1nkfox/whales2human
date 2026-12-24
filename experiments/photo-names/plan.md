@@ -128,3 +128,12 @@ python3 -I experiments/photo-names/names.py score IPI_dataset.xlsx PHOTOS.xlsx S
 ```
 
 Needs numpy and openpyxl (used: 2.5.5 and 3.1.5).
+
+## Notes added after the score, 24 December 2026
+
+The text above is as published before the score, in `342802636`.
+
+- "Family" in rules 6 and 7 means a sheet of the interval table. Sheet F&U holds families F and U. Sheet R also holds TBB (5759) of family S. The program always used sheets.
+- 14 tags of 8 whales have a reference on another day, not 11.
+- "Within 0.1 ms" includes values exactly 0.1 ms away. The [result page](../../theories/failed/photo-names.md#corrections-to-the-plan) gives the other reading.
+- The spread between whales of 0.27 ms was too large for these whales. The power in the table above is too high.

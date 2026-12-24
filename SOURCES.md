@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @NikitaZhidkov · [#2547](https://github.com/DenisSergeevitch/whales2human/pull/2547) | [T-2547 Names from photographs](theories/failed/photo-names.md) | Reuse [S120](#s120-dominica-pulse-intervals) (Mevorach et al.), `IPI_dataset.xlsx`, SHA-256 `8e54f3e2…`: year, type, file name, click times, phase and autocorrelation intervals of the 105 first-click recordings of 2015 and 2016, and all of 2022 and 2023 to choose the quality gate. [S1645B](#s1645b-dominica-sighting-records) (Konrad et al., CC0), `10b03068…`: time, part, adults and whale number of tail photographs. [S19A](#s19a-retagged-deployment) (Assayag et al.), `17b37605…`: pulse intervals of the wearers' codas, side line. New file of [S1054K](#s1054k-unit-association-history) (Konrad et al., CC0), `GeneticData_byInd.xlsx`, `8311bd23…`: only the family letter of each whale. No terms are stated for S120, so link only. Published: our peak interval, file name, date and photographed whale of 39 recordings, and click counts and delays of seven. No sound, no source rows. |
 | 2026-12-23 | @makifag · [#2174](https://github.com/DenisSergeevitch/whales2human/pull/2174) | [W04 fifth click, another team's sheets](discoveries/fourth-click-fifth.md#another-teams-sheets) | Reuse the 33 Haifa sheets of [S62R](#s62r-remote-codas) (Gubnitsky, Mevorach, Gero, Gruber and Diamant, with Project CETI and DSWP), checked against [paired-opening.sha256](experiments/paired-opening.sha256). Post hoc also the launch sheets of [S04](#s04-may-recordings) (same team), and as comparison both [S01](#s01-dominica-dialogues) tables (Sharma et al.) and [S28V](#s28v-caribbean-repertoires) (Vachon et al., CC BY 4.0). Click times only. No source file added. |
 | 2026-12-23 | @crimeacs · [#2220](https://github.com/DenisSergeevitch/whales2human/pull/2220) | [T-1427 · Weber slope in OpenWhale](theories/current/weber-openwhale-audit.md) | Reuse the unit table of [S1574O](#s1574o-openwhale-findings), 426 machine-found groups of 5 to 10 clicks and 53 rows of groups. Sound behind them: ADEON 229 ([SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)), Hawaii array 123 ([S08](#s08-hawaiian-array)), WhAM clips 68 ([S07](#s07-wham-clips), CC BY 4.0), NOAA PIFSC Pacific Islands recorders (PIPAN, 200 kHz, Hawaii Island) 5, and the DCLDE 2018 Gulf of Mexico set (Dry Tortugas) 1; NOAA NCEI passive acoustic archive, US public domain. No sound redistributed. |
 | 2026-12-23 | @loglapa · [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875) | [T-1875](theories/current/level-switch.md) | Reuse [Marques S429C](#s429c-click-times-of-tagged-sperm-whales) pm13_061a/b times and marked depths for reversal forecasts and [Guerra et al. S-PAIR-RECORDS](#s-pair-records-deployment-inventories) via [#1018](theories/current/paired-records.md) for male identification and nominal offset. Local analysis only. [Archive screen and commands](experiments/level-switch-archives.md) use [S1230D](#s1230d-dataset-search) public metadata, the William A. Watkins collection at MBLWHOI Library (RN 91818–91823, 1991) and NOAA Fisheries’ 4 August 2025 field report for coverage only. No media or sensor records redistributed. |
@@ -3031,6 +3032,9 @@ smoothed companion forecast. Same release used by [#1093](https://github.com/Den
 No separate file licence identified. Link only.
 
 [T-1646](theories/failed/size-pace.md) sets click pace against pulse interval in all seven units, 2015 to 2023. Same workbook and SHA-256. Link only; nothing redistributed.
+
+[T-2547](theories/failed/photo-names.md) names 62 of the 105 first-click recordings of 2015 and 2016 by tail photographs of [S1645B](#s1645b-dominica-sighting-records) and compares the intervals across days. Same workbook and SHA-256. Link only.
+**Before use:** a sheet is not always one family. F&U holds families F and U, and tails of TBB (5759), family S, fall on sheet R. In 2015 the file times run about three hours ahead of the camera clock of S1645B.
 
 ## S196T Tag inventory
 
@@ -7047,6 +7051,11 @@ units F and U on pages 15–16 to specify the historical pair, timing of
 increasing association and relatedness. No figure, individual histories
 or genetic data copied. Acoustic measurements are from [S28V](#s28v-caribbean-repertoires).
 
+Its data: Konrad, Gero, Frasier and Whitehead (2018), [Dryad](https://doi.org/10.5061/dryad.63464hf), copy at
+[Zenodo](https://zenodo.org/records/4932377), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+[T-2547](theories/failed/photo-names.md) reads the columns `ID#` and `Social Unit` of `GeneticData_byInd.xlsx`, SHA-256
+`8311bd2328b095054605a8bc30f3512b4fb5318d2ebbfd34bb4b7859f1908fd1`, for the family of 16 named whales. No genetic data used.
+
 ## S1645A Repertoire and association
 
 **Christine M. Konrad, Timothy R. Frasier, Luke Rendell, Hal Whitehead and Shane Gero** (2018).
@@ -7066,6 +7075,7 @@ Credit the Dominica Sperm Whale Project for the field work and identifications.
 [rsos180914_si_002.xlsx](https://doi.org/10.1098/rsos.180914), SHA-256
 `705d73a1af8801c5d916b5f822e1d307fc2b8b52cc15e8ba292feaabf9e54103`. Only days seen and days together by pair and year are published.
 [T-2023](theories/current/dive-order.md) reads the fluke photographs as times of dives and compares their clock with tags. Counts only.
+[T-2547](theories/failed/photo-names.md) uses the tail photographs to name the whale in recordings of [S120](#s120-dominica-pulse-intervals).
 **Before use:** in February and March 2015 two cameras were in use whose clocks were 142 to 157 s apart, and the table does not say which took a photograph ([how we know](theories/current/dive-order.md#camera-clocks-for-ten-tag-days)).
 
 ## SLEAD Who begins a dive
