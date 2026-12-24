@@ -2,7 +2,7 @@
 
 **Sperm whales have quick kinds of call and slow ones. Off Greece the quick and the slow form of the most common call mostly keep to different recordings: 25 of 36 recordings hold only one of them, 11 hold both, on days when the family used both.** That was a planned test. Afterwards we saw a wider rule: in both parts of the Mediterranean two kinds of call share a recording the less, the more they differ in pace. **A second planned test then asked for the same off Dominica, among other whales, and it held** (rank correlation +.49, p .009).
 
-**The Caribbean result is not firm.** It leans on one family of long calls. Without the pairs inside that family it is +.26, p .12. With other days it could be anything from +.11 to +.58.
+**The Caribbean result does not show that pace is the reason** *(changed on 25 December)*. It passed its test, but it leans on pairs in which the short call looks like a piece of the long one. Without them it is +.20, p .18. In the Pacific the same happened ([#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)). In both parts of the Mediterranean the link stays without such pairs.
 
 **Off Dominica the dive gives a good part of the reason.** On tags, one whale at a time, quick and slow kinds come in separate bouts of calling. More than half of that goes with the stage of the dive: quick kinds on the way down, slow ones elsewhere. Something else keeps part of it.
 
@@ -49,6 +49,18 @@ Types come from the [S01](../../SOURCES.md#s01-dominica-dialogues) table and rec
 
 **The size is loose.** p deals the types and does not say how the link would move with other days. With the 69 days drawn anew the link is +.11 to +.58, and without the six pairs −.14 to +.45. No single day carries it: without any one it is +.41 to +.57. @crimeacs [recounted this test from the plan](https://github.com/DenisSergeevitch/whales2human/pull/2733) with a separate program, got the same numbers and proposed these two looks. Our program for them gives [nearly the same figures](../../experiments/two-forms-apart/results/caribbean-days.txt).
 
+## Is it pace, or a short and a long version of one call?
+
+**Added on 25 December, no plan.** In the Pacific the same test passed (+.31) and then fell to +.05 without pairs in which the shorter type is a *piece* of the longer: every gap fits a stretch of the longer within .25 in log ([#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)). Such pairs have the same pace, and they may stand together because they are one call in two lengths, or because clicks were lost. So we made this check here too:
+
+| | Pairs | Link | Without pieces |
+| --- | ---: | ---: | ---: |
+| Caribbean, planned test | 31 | +.49, p .009 | 26 pairs, **+.20, p .18** |
+| Eastern Mediterranean | 19 | +.77, p .002 | 12 pairs, +.69, p .015 |
+| Western Mediterranean | 22 | +.75, p .002 | 16 pairs, +.69, p .008 |
+
+**Off Dominica pace can no longer be told from likeness of rhythm.** The five pairs of pieces, mean K +.10, carry much of the link. That is few pairs, so it is not shown that pace plays no part. **In the Mediterranean the link does not hang on pieces,** but it was found by looking around and rests on 12 and 16 pairs. The first test, on two forms of one call, does not use such pairs. The third test below compares the pace of all calls of a whale and does not separate the two readings either.
+
 ## Diving is the first suspect
 
 **Added on 24 December, after the pull request was opened. The first version did not mention this work, and proposed as a next test what it had already answered.** Off Dominica the quick and the slow kinds go with the dive:
@@ -87,7 +99,7 @@ Partly this can be asked where callers are numbered. In the dialogue table of S0
 
 - **Use.** One call says something about which kinds follow in the same recording. A test that deals calls over a day will find "links" that are only this. Whole recordings should be kept together, as [T-805](file-split.md) asks.
 - **On the two forms off Greece:** they are kept apart as two situations would be. But so are kinds of call elsewhere, so this does not show that they mark two situations.
-- **Known before.** T-805 found that the mix of types differs between recordings of a day. [T-1882](file-tempo.md) in the Mediterranean and, less surely, [T-1922](caribbean-orders.md) in the Caribbean asked whether the *same* kinds of call are quicker in some recordings than in others. New here is that the *choice* of kinds goes with pace.
+- **Known before.** T-805 found that the mix of types differs between recordings of a day. [T-1882](file-tempo.md) in the Mediterranean and, less surely, [T-1922](caribbean-orders.md) in the Caribbean asked whether the *same* kinds of call are quicker in some recordings than in others. New here is that the *choice* of kinds goes with pace in the Mediterranean. Off Dominica it may go with likeness of rhythm.
 
 ## Limits
 
