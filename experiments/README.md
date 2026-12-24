@@ -53420,3 +53420,25 @@ python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cu
 ```
 
 Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
+
+## T-2746 Leaps that follow leaps
+
+[Result](../theories/failed/leap-follow.md) · [plan](leap-follow/plan.md) · [program](leap-follow/leaps.py), [output](leap-follow/output.txt), [made-up worlds](leap-follow/trial.txt), [the same for close groups](leap-follow/near_trial.txt) · [after the score](leap-follow/after.py), [output](leap-follow/after.txt) · [second count](leap-follow/check.py), [output](leap-follow/check.txt) · [reviewer's program](leap-follow/review_check.py), [output](leap-follow/review_check.txt) · [after the review](leap-follow/corrections.py), [counts](leap-follow/corrections.txt), [made-up worlds](leap-follow/corrections_trial.txt). Python with NumPy. `check.py` and `review_check.py` need none.
+
+The input is `BRAHSS1415_Dataset_ALL.csv` (32 MB) of [S2746D](../SOURCES.md#s2746d-humpbacks-followed-at-peregian-beach), kept outside the repository. SHA-256 `c819a765d5697bdf232ff1c37b0dd7c00a7ac7a3e584ff0593bacca8ab03792b`. `leaps.py` stops if it differs.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/leap-follow
+D=BRAHSS1415_Dataset_ALL.csv
+python3 -I $E/leaps.py $D score
+python3 -I $E/leaps.py $D trial 400
+python3 -I $E/near_trial.py $E/leaps.py $D
+python3 -I $E/after.py $E/leaps.py $D
+python3 -I $E/check.py $D
+python3 -I $E/review_check.py $D
+python3 -I $E/corrections.py $E/leaps.py $D
+python3 -I $E/corrections.py $E/leaps.py $D trial 400
+```
+
+Expect `chances  191 days 20  started 0.115  expected 0.107` and `VERDICT NO`. The score takes seconds, made-up worlds some minutes. Fixed seeds, no manual step. `after.txt` prints 7 of 8 for groups noted by two teams, which counts three events twice. Use the 4 of 5 of `corrections.txt`.
