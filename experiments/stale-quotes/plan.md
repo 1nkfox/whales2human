@@ -45,3 +45,23 @@ If there are more than 150 suspects from main, 150 are drawn by hash. Those from
 ## Limits set in advance
 
 The search misses quotes in words ("about twice"), quotes with links to several pages, and numbers that the page still prints next to their correction. So it gives a lower limit. One reader. I do not edit pages of others. The stale quotes are listed for their authors with the line and the value of today. My own I correct.
+
+## Part 2, added 2026-12-24 after the first run of part 1 and before any of its sentences was read
+
+Part 1 gave 10 suspects out of 1,216 numbers. That is too few to read 150 of, and it looks only at numbers. Sentences without a number can be out of date as well. So part 2 starts from the corrections.
+
+**Pages with a note:** result pages with a line that begins with *corrected*, *correction*, *withdrawn*, *retracted* or *superseded* (`incoming.py`). There are 178. **Pointing sentences:** every sentence or table row of another result page or of README.md that points to one of them, 1,122 on 613 pages. These two counts are all that was seen.
+
+**Draw:** in the order of the identifier, the first 300, at most one for each pair of pages.
+
+**Reading:** the sentence, then the correction note of the other page. If the note could touch what the sentence says, also the page itself and the date on which the sentence was written. Marks:
+
+- **stale:** the sentence states something as the result of the other page that the note has changed or withdrawn.
+- **holds:** the sentence states a result, and it is still right.
+- **no result:** it names the page for its method, data, question or author only.
+- **told:** it says itself that something was corrected.
+- **unclear.**
+
+**Predictions:** 4. Between 3 and 15 of the 300 are stale. 5. At most three of these carry a conclusion that does not survive.
+
+Every sentence marked stale is read a second time from the full pages before it is reported.
