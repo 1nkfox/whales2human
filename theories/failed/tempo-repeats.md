@@ -26,7 +26,19 @@ For the primary estimate, average across form pairs in each recording pair, reco
 | [S82R](../../SOURCES.md#s82r-recording-identifiers) | All | 22.62 | 14.86 | 1.97 | 60.55 | +7.76 |
 | S82R | Different counts | 21.78 | 14.93 | 2.14 | 61.15 | +6.85 |
 
-The plan required at least ten main dates and five different-count dates per region. Both had enough. The prediction needed C ≥ 20%, E ≥ 5 points overall and E > 0 across different click counts in **each** region. The Mediterranean missed the main E threshold. Neither region cleared the additional main randomization threshold of 0.05. A single date deletion could reverse the Mediterranean different-count result. This retires the stated joint prediction. Smaller shared shifts remain possible.
+The plan required at least ten main dates and five different-count dates per region. Both had enough. The prediction needed C ≥ 20%, E ≥ 5 points overall and E > 0 across different click counts in **each** region. The Mediterranean missed the main E threshold. Neither region cleared the additional main randomization threshold of 0.05. A single date deletion could reverse the Mediterranean different-count result. The planned threshold was missed, but these dates cannot exclude a shared shift of five points or more.
+
+**Added after scoring: date-resampling uncertainty.** I resampled the
+date-level E values with replacement 20,000 times, giving every eligible
+date equal weight. These are central 95% percentile ranges. The extra
+columns show how often a panel had just one eligible recording pair.
+
+| Source | Forms | Dates | 95% date-resampling range for E, points | One-pair dates |
+| --- | --- | ---: | ---: | ---: |
+| S782M | All | 30 | −7.4 to +13.4 | 15 / 30 |
+| S782M | Different counts | 21 | −14.9 to +17.3 | 13 / 21 |
+| S82R | All | 19 | −3.9 to +21.2 | 10 / 19 |
+| S82R | Different counts | 17 | −5.1 to +20.7 | 8 / 17 |
 
 ## Variation across dates
 
