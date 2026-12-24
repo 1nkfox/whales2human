@@ -66,7 +66,7 @@ So a small number from that measure should not stand alone. For the sperm whales
 All after the score, unless marked.
 
 - **A shared clock?** No sign. Strangers in the same waters share −1% (planned) and never more than 2% in any pair.
-- **Sonar off California?** Leaving out all times with sonar on record changes nothing: +26.0%, p .030 (planned), and 56% joint.
+- **Sonar off California?** Not a test. The planned row without sonar holds the same 90 cases, because no sonar is on record for these whales in the 48 hours used. For part of that time the table only says that none was reported, not that there was none.
 - **One record filed twice?** No. Joint dives of 36 and 37 differ by about 32 s in start, 24 s in length and 64 m in depth. In the pair 19 and 20 the length is often equal, because older tags store it in steps of 64 s.
 - **One group makes it?** The forecast gain stays between +12 and +40% without any one group, but p rises to .21 without 2011 and .13 without 2014. The verdict SEEN is fragile.
 - **Other widths.** Within 1, 5 and 10 minutes goose-beaked whales share 51, 59 and 62%, sperm whales 2, 5 and 5%. A clock error of a minute or two in the sperm whale tags cannot explain the gap.
