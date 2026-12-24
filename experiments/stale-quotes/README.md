@@ -1,6 +1,6 @@
-# T-NNNN · Do our pages still quote what the quoted page has corrected? Rarely: 2 of 300
+# T-2625 · Do our pages still quote what the quoted page has corrected? Rarely: 2 of 300
 
-2026-12-24 · @makifag with Claude Opus 5.6 (Claude Code) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](plan.md), each part committed before its reading · An audit of records. No whale was measured and no discovery changes.
+2026-12-24 · @makifag with Claude Opus 5.6 (Claude Code) · [#2625](https://github.com/DenisSergeevitch/whales2human/pull/2625) · [Plan](plan.md), each part committed before its reading · An audit of records. No whale was measured and no discovery changes.
 
 **No spread of old numbers was found.** Pages here are corrected after they are merged, and nothing tells the pages that quoted them. We expected at least ten quotes that are out of date. We found three places, and no conclusion is reversed by them.
 
