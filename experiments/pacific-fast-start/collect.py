@@ -49,7 +49,9 @@ def main(scan, left_out, beats, out):
                                   **{k: check.get((name, f"{c['at']:.2f}"), {}).get(k, "") for k in ("beat", "clean", "low_db", "mid_db", "high_db", "song")}, **w))
         effort.append(dict(recorder=dep, files=files, left_out=left, hours=round(hours, 1), hours_read=round(read, 1), recorder_m=" ".join(str(d) for d in sorted({d for d in depth if d})),
                            calls=len(A), in_bouts=bouts, listed=kept, minutes=ordinary))
-    write(os.path.join(out, "calls.csv"), calls); write(os.path.join(out, "effort.csv"), effort); write(os.path.join(out, "minutes.csv"), minutes)
+    strong = [max(c["after_z"] or 0, c["after_null_z"] or 0) >= 6 for c in calls]      # score.py can use only these, and one file would be too large
+    write(os.path.join(out, "calls.csv"), [c for c, s in zip(calls, strong) if s]); write(os.path.join(out, "calls_weak.csv"), [c for c, s in zip(calls, strong) if not s])
+    write(os.path.join(out, "effort.csv"), effort); write(os.path.join(out, "minutes.csv"), minutes)
     print(f"{len(effort)} deployments, {sum(e['hours'] for e in effort):.0f} hours, {sum(e['calls'] for e in effort)} calls, {sum(e['in_bouts'] for e in effort)} in bouts, {len(calls)} listed")
 
 

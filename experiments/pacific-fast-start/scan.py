@@ -104,7 +104,7 @@ class Recording:
             d = b[i + 4:i + 4 + n]; i += 4 + n
             if kind == 0:
                 self.info = d; self.rate = int.from_bytes(d[10:13], "big") >> 4; self.length = int.from_bytes(d[13:18], "big") & (1 << 36) - 1
-            if kind == 3: q = np.frombuffer(d, dtype=[("s", ">u8"), ("b", ">u8"), ("n", ">u2")]); q = q[q["s"] < 1 << 63]; self.at, self.byte = q["s"].astype(np.int64), q["b"].astype(np.int64)
+            if kind == 3: q = np.frombuffer(d, dtype=[("s", ">u8"), ("b", ">u8"), ("n", ">u2")]); q = q[q["s"] < self.length]; self.at, self.byte = q["s"].astype(np.int64), q["b"].astype(np.int64)
         self.start, (self.table, self.depth) = i, timetable(b)
         if self.rate != FS or self.at is None: raise ValueError(f"rate {self.rate}, seek table {self.at is not None}")
 

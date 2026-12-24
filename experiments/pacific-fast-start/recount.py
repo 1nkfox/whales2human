@@ -2,7 +2,7 @@
 """A second reading of the listed calls and a second count, written from the words of plan.md
 and sharing no code with scan.py, collect.py or score.py.
 
-    python3 recount.py calls.csv recount.csv [DIRECTORY WITH SAVED SOUND]
+    python3 recount.py calls.csv,calls_weak.csv recount.csv [DIRECTORY WITH SAVED SOUND]
 
 What is not saved is fetched from NOAA's public bucket, only the seconds around each call.
 """
@@ -204,7 +204,7 @@ def count(R):
 
 
 if __name__ == "__main__":
-    rows = [r for r in csv.DictReader(open(sys.argv[1])) if int(r["near"]) >= 1]; sound = sys.argv[3] if len(sys.argv) > 3 else None
+    rows = [r for f in sys.argv[1].split(",") for r in csv.DictReader(open(f)) if int(r["near"]) >= 1]; sound = sys.argv[3] if len(sys.argv) > 3 else None
     with ProcessPoolExecutor(int(os.environ.get("PROCESSES", 2))) as pool: R = list(pool.map(read, [(r, sound) for r in rows]))
     good, number, tally = count(R)
     names = ["recorder", "file", "at_s", "found", "utc", "opening_ms", "clicks", "until_s", "line_z", "line_v", "line_delay_ms", "backwards_z", "beat", "clean", "low_db", "mid_db", "high_db", "song", "encounter", "votes"]
