@@ -76,11 +76,23 @@
 {"row": "support vector machine, cost 100, gamma 1000, weights None, ten features", "noise_quiet_mean": [2.6, 100.0, 51.3], "best_of_30_splits": 53.8}
 {"row": "support vector machine, cost 100, gamma 1000, weights balanced, ten features", "noise_quiet_mean": [2.6, 100.0, 51.3], "best_of_30_splits": 53.8}
 # posthoc.py power, invented codas, 100 data sets each
-{"forms_follow_deep_fast_bouts": false, "noise_codas_changed": 0, "data_sets": 100, "planned_rule_yes": 0.02, "like_depth_yes": 0.03, "like_depth_and_speed_yes": 0.02, "its_random_part": 0.02, "its_stretch_part": 0.05}
-{"forms_follow_deep_fast_bouts": true, "noise_codas_changed": 0, "data_sets": 100, "planned_rule_yes": 0.03, "like_depth_yes": 0.05, "like_depth_and_speed_yes": 0.02, "its_random_part": 0.09, "its_stretch_part": 0.05}
-{"deep_fast_codas_of_one_form": 0.6, "noise_codas_changed": 0.15, "data_sets": 100, "planned_rule_yes": 0.21, "like_depth_yes": 0.35, "like_depth_and_speed_yes": 0.23, "its_random_part": 0.47, "its_stretch_part": 0.32}
-{"forms_follow_deep_fast_bouts": true, "noise_codas_changed": 0.3, "data_sets": 100, "planned_rule_yes": 0.9, "like_depth_yes": 0.97, "like_depth_and_speed_yes": 0.92, "its_random_part": 0.96, "its_stretch_part": 0.95}
-{"forms_follow_deep_fast_bouts": true, "noise_codas_changed": 0.5, "data_sets": 100, "planned_rule_yes": 1.0, "like_depth_yes": 1.0, "like_depth_and_speed_yes": 1.0, "its_random_part": 1.0, "its_stretch_part": 1.0}
-{"forms_follow_deep_fast_bouts": true, "noise_codas_changed": 0.7, "data_sets": 100, "planned_rule_yes": 1.0, "like_depth_yes": 1.0, "like_depth_and_speed_yes": 1.0, "its_random_part": 1.0, "its_stretch_part": 1.0}
+# Fresh run after the review of 24 December 2026. The first eight lines have the same numbers as before under one key name.
+# The last three settings are new.
+{"deep_fast_codas_of_one_form": 0, "noise_codas_changed": 0, "data_sets": 100, "planned_rule_yes": 0.02, "like_depth_yes": 0.03, "like_depth_and_speed_yes": 0.02, "its_random_part": 0.02, "its_stretch_part": 0.05}
+{"deep_fast_codas_of_one_form": 0.6, "noise_codas_changed": 0, "data_sets": 100, "planned_rule_yes": 0.03, "like_depth_yes": 0.05, "like_depth_and_speed_yes": 0.02, "its_random_part": 0.09, "its_stretch_part": 0.05}
+{"deep_fast_codas_of_one_form": 0.6, "noise_codas_changed": 0.3, "data_sets": 100, "planned_rule_yes": 0.9, "like_depth_yes": 0.97, "like_depth_and_speed_yes": 0.92, "its_random_part": 0.96, "its_stretch_part": 0.95}
+{"deep_fast_codas_of_one_form": 0.6, "noise_codas_changed": 0.5, "data_sets": 100, "planned_rule_yes": 1.0, "like_depth_yes": 1.0, "like_depth_and_speed_yes": 1.0, "its_random_part": 1.0, "its_stretch_part": 1.0}
+{"deep_fast_codas_of_one_form": 0.6, "noise_codas_changed": 0.7, "data_sets": 100, "planned_rule_yes": 1.0, "like_depth_yes": 1.0, "like_depth_and_speed_yes": 1.0, "its_random_part": 1.0, "its_stretch_part": 1.0}
 {"deep_fast_codas_of_one_form": 0.8, "noise_codas_changed": 0, "data_sets": 100, "planned_rule_yes": 0.11, "like_depth_yes": 0.16, "like_depth_and_speed_yes": 0.03, "its_random_part": 0.05, "its_stretch_part": 0.06}
 {"deep_fast_codas_of_one_form": 1, "noise_codas_changed": 0, "data_sets": 100, "planned_rule_yes": 0.12, "like_depth_yes": 0.17, "like_depth_and_speed_yes": 0.01, "its_random_part": 0.02, "its_stretch_part": 0.02}
+{"deep_fast_codas_of_one_form": 0.6, "noise_codas_changed": 0.15, "data_sets": 100, "planned_rule_yes": 0.21, "like_depth_yes": 0.35, "like_depth_and_speed_yes": 0.23, "its_random_part": 0.47, "its_stretch_part": 0.32}
+{"deep_fast_codas_of_one_form": 0, "noise_codas_changed": 0.15, "data_sets": 100, "planned_rule_yes": 0.09, "like_depth_yes": 0.12, "like_depth_and_speed_yes": 0.13, "its_random_part": 0.29, "its_stretch_part": 0.16}
+{"deep_fast_codas_of_one_form": 0, "noise_codas_changed": 0.3, "data_sets": 100, "planned_rule_yes": 0.56, "like_depth_yes": 0.59, "like_depth_and_speed_yes": 0.41, "its_random_part": 0.55, "its_stretch_part": 0.57}
+{"deep_fast_codas_of_one_form": 0, "noise_codas_changed": 0.5, "data_sets": 100, "planned_rule_yes": 0.95, "like_depth_yes": 0.96, "like_depth_and_speed_yes": 0.93, "its_random_part": 0.95, "its_stretch_part": 0.95}
+# posthoc.py published, 30 splits (new after the review)
+{"row": "as the program describes, 6 features", "splits": 30, "noise_quiet_mean": [52.5, 86.1, 69.3], "best_split": 78.0, "splits_at_83_or_more": 0}
+{"row": "as the program describes, 10 features", "splits": 30, "noise_quiet_mean": [54.4, 89.6, 72.0], "best_split": 79.6, "splits_at_83_or_more": 0}
+{"row": "as the paper describes, 6 features", "splits": 30, "noise_quiet_mean": [54.8, 85.8, 70.3], "best_split": 76.4, "splits_at_83_or_more": 0}
+{"row": "as the paper describes, 10 features", "splits": 30, "noise_quiet_mean": [60.1, 88.1, 74.1], "best_split": 79.5, "splits_at_83_or_more": 0}
+{"row": "as the paper describes, 6 features, training codas thinned to 1 noise for 3 quiet", "splits": 30, "noise_quiet_mean": [39.5, 91.8, 65.7], "best_split": 72.8, "splits_at_83_or_more": 0}
+{"row": "as the paper describes, 10 features, training codas thinned to 1 noise for 3 quiet", "splits": 30, "noise_quiet_mean": [45.6, 93.2, 69.4], "best_split": 74.6, "splits_at_83_or_more": 0}

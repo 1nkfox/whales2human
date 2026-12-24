@@ -5,6 +5,9 @@
   python3 -I posthoc.py robust Results.xlsx [draws]
   python3 -I posthoc.py recipes Results.xlsx
   python3 -I posthoc.py records Results.xlsx
+  python3 -I posthoc.py published Results.xlsx [splits]
+
+Added after the review of 24 December 2026: the last three settings of "power", and "published".
 """
 import glob
 import importlib.util
@@ -83,6 +86,47 @@ def compare(name, X, lay, draw, draws, seed=0, deals=nc.DEALS, k=10, quiet=False
     return v, pr, ps
 
 
+def one_published(job):
+    """One split. 'program' follows PredictVessel2.m, 'paper' follows section 2.2.3 of the text."""
+    from sklearn.model_selection import StratifiedKFold, cross_val_score
+    from sklearn.svm import SVC
+    X, y, way, thin, s = job
+    rng = np.random.default_rng([nc.SEED, 51, s])
+    te = np.zeros(len(y), bool)
+    for c in (0, 1):
+        ix = rng.permutation(np.flatnonzero(y == c))
+        te[ix[:int(np.ceil((.1 if way == "program" else .2) * len(ix)))]] = True
+    tr = rng.permutation(np.flatnonzero(~te))
+    if way == "program":
+        tr = tr[int(.25 * len(tr)):]                             # the program sets a quarter aside and does not train on it
+    if thin:                                                     # one noise coda for three quiet ones in training
+        a, b = tr[y[tr] == 1], tr[y[tr] == 0]
+        tr = rng.permutation(np.concatenate([a[:len(b) // 3], b]))
+    if way == "paper":
+        X = (X - X[tr].mean(0)) / X[tr].std(0)                   # the program leaves the features as they are
+    cv = StratifiedKFold(5, shuffle=True, random_state=0)
+    best = (-1,)
+    for _ in range(40):
+        cost, scale = 10 ** rng.uniform(-3, 3), 10 ** rng.uniform(-3, 3)
+        make = lambda n: SVC(C=cost, gamma=min(1 / scale ** 2, 1e6), max_iter=n)
+        v = cross_val_score(make(200000), X[tr], y[tr], cv=cv).mean()
+        if v > best[0]:
+            best = v, make(2000000)
+    return nc.rates(y[te, None], best[1].fit(X[tr], y[tr]).predict(X[te])[:, None])[:, 0]
+
+
+def published(F, y, splits):
+    import warnings
+    from concurrent.futures import ProcessPoolExecutor
+    warnings.filterwarnings("ignore")
+    with ProcessPoolExecutor(3) as ex:
+        for way, thin in (("program", False), ("paper", False), ("paper", True)):
+            for cols in (6, 10):
+                res = np.array(list(ex.map(one_published, [(F[:, :cols], y, way, thin, s) for s in range(splits)])))
+                show(row=f"as the {way} describes, {cols} features" + (", training codas thinned to 1 noise for 3 quiet" if thin else ""), splits=splits,
+                     noise_quiet_mean=[round(float(x), 1) for x in res.mean(0)], best_split=round(float(res[:, 2].max()), 1), splits_at_83_or_more=int((res[:, 2] >= 83).sum()))
+
+
 def main():
     mode, rows = sys.argv[1], nc.load(sys.argv[2])
     lay = nc.Layout(rows, "audio")
@@ -120,8 +164,8 @@ def main():
             compare(f"six coda features, {w} bouts only", np.array([r["f"][:6] for r in sub]), l2, l2.sham, n)
     elif mode == "power":
         n = int(sys.argv[4]) if len(sys.argv) > 4 else 100
-        settings = ((0, 0), (.6, 0), (.6, .3), (.6, .5), (.6, .7), (.8, 0), (1, 0), (.6, .15))
-        for link, effect in [settings[int(i)] for i in (sys.argv[5] if len(sys.argv) > 5 else "01234567")]:
+        settings = ((0, 0), (.6, 0), (.6, .3), (.6, .5), (.6, .7), (.8, 0), (1, 0), (.6, .15), (0, .15), (0, .3), (0, .5))
+        for link, effect in [settings[int(i)] for i in (sys.argv[5] if len(sys.argv) > 5 else range(len(settings)))]:
             res = []
             for s in range(n):
                 rng = np.random.default_rng([nc.SEED, 31, s, int(100 * effect), int(link > 0)] + ([int(100 * link)] if link > .6 else []))
@@ -170,6 +214,8 @@ def main():
         dates = nc.Layout(rows, "audio")
         dates.stretch = np.unique(lay.date, return_inverse=True)[1]
         compare("second score: whole dates kept out instead of stretches", X, dates, lay.sham, n, k=13)
+    elif mode == "published":
+        published(F, lay.y, int(sys.argv[3]) if len(sys.argv) > 3 else 30)
     else:
         from sklearn.ensemble import RandomForestClassifier
         from sklearn.neighbors import KNeighborsClassifier
@@ -194,4 +240,5 @@ def main():
                 show(row=f"{m}, {name}", noise_quiet_mean=[round(float(x), 1) for x in res.mean(0)], best_of_30_splits=round(float(res[:, 2].max()), 1))
 
 
-main()
+if __name__ == "__main__":
+    main()

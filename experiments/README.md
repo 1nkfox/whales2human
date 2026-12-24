@@ -38647,6 +38647,36 @@ numbers.
 Details list each scored bout with tag, REC, start, label and counts. The
 five sensitivity blocks follow. No manual steps.
 
+## T-2495 Can a coda tell that it was marked with ship noise?
+
+[Result](../theories/current/ship-noise-classifier.md) · [plan](ship-noise-classifier/plan.md) · [program](ship-noise-classifier/noise_codas.py), [counts](ship-noise-classifier/structure.txt), [invented whales](ship-noise-classifier/simulate.txt), [score](ship-noise-classifier/output.txt) · [after the score](ship-noise-classifier/posthoc.py), [output](ship-noise-classifier/posthoc.txt) · [second program](ship-noise-classifier/check.py), [output](ship-noise-classifier/check.txt) · [reviewer's program](ship-noise-classifier/review_check.py), [output](ship-noise-classifier/review_check.txt). Python 3.11 or newer with numpy, scipy, scikit-learn and openpyxl. Inputs: two tables of [S82R](../SOURCES.md#s82r-recording-identifiers) and, for the lines with `S06`, the 21 files of [S06](../SOURCES.md#s06-depth-and-posture) v2 listed in [s06.sha256](ship-noise-classifier/s06.sha256).
+
+```sh
+u=https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82
+mkdir -p "$D/S82R"
+curl -fsSL "$u/Results.xlsx" -o "$D/S82R/Results.xlsx"
+curl -fsSL "$u/codasp_w_urn.csv" -o "$D/S82R/codasp_w_urn.csv"
+(cd "$D/S06" && shasum -a 256 -c -) < experiments/ship-noise-classifier/s06.sha256
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3 -I experiments/ship-noise-classifier/noise_codas.py structure "$D/S82R/Results.xlsx"
+python3 -I experiments/ship-noise-classifier/noise_codas.py simulate "$D/S82R/Results.xlsx" --worlds 400
+python3 -I experiments/ship-noise-classifier/noise_codas.py score "$D/S82R/Results.xlsx" "$D/S82R/codasp_w_urn.csv"
+python3 -I experiments/ship-noise-classifier/check.py "$D/S82R/Results.xlsx" 99
+python3 -I experiments/ship-noise-classifier/posthoc.py depth "$D/S82R/Results.xlsx" "$D/S06" 999
+python3 -I experiments/ship-noise-classifier/posthoc.py robust "$D/S82R/Results.xlsx" 499
+python3 -I experiments/ship-noise-classifier/posthoc.py records "$D/S82R/Results.xlsx"
+python3 -I experiments/ship-noise-classifier/posthoc.py recipes "$D/S82R/Results.xlsx"
+python3 -I experiments/ship-noise-classifier/posthoc.py power "$D/S82R/Results.xlsx" "$D/S06" 100
+python3 -I experiments/ship-noise-classifier/posthoc.py published "$D/S82R/Results.xlsx" 30
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" counts
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" main 999 5
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" dates 999 5
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" depth 999 5 "$D/S06"
+python3 -I experiments/ship-noise-classifier/review_check.py "$D/S82R/Results.xlsx" false 200
+```
+
+`simulate` takes about 15 minutes and `score` about 7, on three cores. The others take from seconds to a few minutes. `noise_codas.py` and `posthoc.py` stop if a table has another checksum. Expect 1,398 codas, 67 runs, `MAIN: sound mark, six features` with 71.5 against 63.0 (p 0.003) and 60.2 against 51.8 (p 0.011), and verdict `YES`. Seeds are fixed. No manual step.
+
 ## Companions and the wearer's descent
 
 [Companions call regularly](../theories/current/companion-regular.md) reuses the W02 inputs: S01 `sperm-whale-dialogues.csv` and the 20 S06 v2 `*prh10.mat` files listed in [w02-companions.sha256](w02-companions.sha256). Needs numpy and scipy.
