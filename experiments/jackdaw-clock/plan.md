@@ -94,3 +94,7 @@ python3 -I experiments/jackdaw-clock/score.py score DIR 0.9
 ```
 
 `DIR` holds the three files, unchanged. The program stops if a file differs.
+
+## Note after the score, 24 December 2026
+
+One change to the program, in printing only: the list of departures no longer repeats the authors' departure times, because their archive states no licence. All numbers are the same.

@@ -251,9 +251,9 @@ def main():
             s, x = risk_sets(M, w, l, key); e = events(M, s, w, l, key); b, se = effect(e)
             print('S5 window %d lead %d event %-2s: departures %d pairs %d lost %d effect %.2f (%.2f to %.2f) p=%.4f own window %.2f' % (
                 w, l, key, len(s), sum(len(j) for _, j in s), x, b, b - 1.96 * se, b + 1.96 * se, chance(e, rng), effect(events(M, s, w, l, key, own=True))[0]))
-        print('every departure: roost, date, first left at, rise of the leaver | rises of those still there, dB/h')
+        print('every departure: roost, date, rise of the leaver | rises of those still there, dB/h')
         for (i, js), (r, _) in zip(S, E):
-            print(' ', M[i]['roost'], i, int(M[i]['fd']), '%.0f' % (UNIT * r[0]), '|', ' '.join('%s:%.0f' % (j, UNIT * x) for j, x in zip(js, r[1:])))
+            print(' ', M[i]['roost'], i, '%.0f' % (UNIT * r[0]), '|', ' '.join('%s:%.0f' % (j, UNIT * x) for j, x in zip(js, r[1:])))
         print('mornings that start no comparison:', [i for i in M if i not in {s[0] for s in S}])
 
 
