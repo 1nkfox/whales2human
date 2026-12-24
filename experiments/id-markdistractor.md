@@ -51,6 +51,8 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [Matched removals](id-pcmplacebo.md) reproduce at least two enrolled errors in 58 of 199 label-day draws. [Four February 2 clips](id-pcmfour.md) reproduce both observed errors when removed together. The other 22 exclusions alone reproduce neither.
 
+[Clip 207](id-pcm207.md) affects the two previously selected queries through shared verifier training on reduced histories. Transferring its pulse features to another same-day example prevents both errors by withholding the answer. Transferring normalized rhythm alone does not.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.

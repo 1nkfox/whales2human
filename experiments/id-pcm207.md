@@ -1,6 +1,6 @@
 # A third label changes both scores through the shared verifier
 
-[Plan e48d4568f](id-pcm207-plan.md) · [Stages](id-pcm207-stages.csv) · [Feature exchanges](id-pcm207-swaps.csv) · [Date counts](id-pcm207-counts.csv)
+[Plan 90813e114](id-pcm207-plan.md) · [Stages](id-pcm207-stages.csv) · [Feature exchanges](id-pcm207-swaps.csv) · [Date counts](id-pcm207-counts.csv)
 
 **Only removing 207 from verifier training changed the two decisions
 in reduced histories.** Both February 3 queries carry label 5561.
@@ -53,7 +53,7 @@ A further diagnostic could separate peak lag from profile shape.
 S07 boat recordings joined to S01 catalogue labels, credit Paradise
 et al., DSWP and Sharma et al. [Sources](../SOURCES.md). Python 3.11.6,
 NumPy 2.4.6 and scikit-learn 1.7.2. The script adapts mark161 and
-uses #2221 0e77beb33, pcmexclusive b7944d50e and pcmfour ca52568bd.
+uses #2221 72e6cb5dc, pcmexclusive b7944d50e and pcmfour f013519f2.
 Inputs include #2141 edges, #2215 witnesses and #2218 shortlist
 decisions. Endpoints reproduce pcmfour. For every whole-vector swap
 the original #2221 verifier independently reproduces all scores to
@@ -62,6 +62,6 @@ donor gallery on both sides of that check.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcm207.py ../inputs ../research-id-runoff/experiments ../research-id-markdistractor/experiments/id-pcmexclusive-clips.csv ../research-id-pcmfour/experiments/id-pcmfour-focus.csv
+python3 -IB experiments/id_pcm207.py ../inputs ../research-id-runoff/experiments experiments/id-pcmexclusive-clips.csv experiments/id-pcmfour-focus.csv
 git diff --exit-code -- 'experiments/id-pcm207-*.csv'
 ```
