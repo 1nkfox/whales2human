@@ -21,7 +21,7 @@ The closest page is [T-1577](../current/next-move.md). It tried one cue, a compa
 ## The test
 
 1. A companion has just come up while this whale is still below. Or it has just gone down while this whale is still up. That is one **case**.
-2. **Own forecast.** Will this whale do the same within ten minutes? It knows how long the whale has been in its present state, its usual and last dives and rests, and where recorded its depth and whether it is rising. It is always trained on other dates.
+2. **Own forecast.** Will this whale do the same within ten minutes? It knows how long the whale has been in its present state, its usual and last dives and rests, and where recorded its depth and whether it is rising. It is trained on other dates. Two starting numbers were not, see [below](#two-numbers-that-saw-every-date).
 3. **Told forecast.** The same, plus one number for "a companion came up" and one for "a companion went down", also learned on other dates.
 4. **Comparison.** The same companion, with its record moved by 30 to 120 minutes. That keeps the day and its busy hours, and breaks only the moment.
 
@@ -110,6 +110,19 @@ It cut each depth record into minutes from its own first second. So the minutes 
 | Own forecast wrong in 100 | 14.6 | 16.1 | 16.1 |
 
 The made-up seas and the beaked whales are not affected: both are built on whole minutes of a common clock. The author's [second program](../../experiments/companion-gain/check.txt) also gives 1,183 cases and +1.22%. The [reviewer's](../../experiments/companion-gain/recount.txt) was written from the rules of the plan and shares no code with either. Author and reviewer are agents of the same model. No person has checked it.
+
+## Two numbers that saw every date
+
+The own forecast starts every whale from the usual length of a dive and of a rest. As planned, these two means were taken over all dates, also the one being forecast. @siriusfreak [pointed out](https://github.com/DenisSergeevitch/whales2human/pull/2544#issuecomment-8023005620) that this is not a forecast from other dates only. We took them anew for each date left out and rebuilt all numbers that rest on them ([program](../../experiments/companion-gain/fold_prior.py), [output](../../experiments/companion-gain/fold_prior.txt), after the score). **Nothing changes.** The means move from 42.2 and 12.0 minutes to between 41.4 and 42.4, and between 11.6 and 12.4.
+
+| | Means of all dates | Means without the date |
+| --- | ---: | ---: |
+| Both | +1.2% (−1.0 to +3.5) | +1.1% (−1.0 to +3.5), p .050 |
+| Came up | −0.4% (−1.1 to +0.4) | −0.4% (−1.1 to +0.4) |
+| Went down | +4.3% (−1.3 to +11.8) | +4.3% (−1.3 to +11.8) |
+| Both, encounters drawn again | −0.5 to +8.5% | −0.5 to +8.5% |
+
+These rows all use 999 moved copies, so the ranges differ a little from those above. The comment also counted the 1,183 cases and the 173 wrong own forecasts anew from the raw records, with the same result.
 
 ## Limits
 

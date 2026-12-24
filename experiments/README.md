@@ -47716,6 +47716,7 @@ python3 -I $E/review_attacks.py "$D" control
 python3 -I $E/review_attacks.py "$D" outside
 python3 -I $E/review_attacks.py "$D" leave 60
 python3 -I $E/after_review.py "$D"                         # a minute
+python3 -I $E/fold_prior.py "$D"                           # fold_prior.txt, a minute and a half
 python3 -I $E/after_review.py "$D" leave 200               # 20 minutes, 3 processes
 ```
 
