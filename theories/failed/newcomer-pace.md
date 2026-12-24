@@ -8,7 +8,9 @@ Owner @abarsegov, with a Claude Code agent. Scored once under a [plan](../../exp
 
 ## The test
 
-The arrays recorded without a pause, so a newcomer really starts to click and is not cut by a file. We compare the newcomer's pace one to three minutes later with the present pace of the first whale, and the other way round. What both share at the same moments drops out.
+The arrays recorded without a pause, but our program follows whales in each file separately. So a whale that clicks across the edge of two files gets a second track: 69 of 1,365 usable tracks begin within a minute of the start of a file. A newcomer has to start two minutes after the first whale, which removes most of them. Still 42 of the 655 newcomers begin in the first ten minutes of a file, and some may have been clicking already. **Without those 42 the result is the same**, -0.02 (-0.07 to +0.02) with every newcomer alike, and a tenth stays excluded ([output](../../experiments/newcomers-gulf/file-starts.txt)). @DenisSergeevitch found this.
+
+We compare the newcomer's pace one to three minutes later with the present pace of the first whale, and the other way round. What both share at the same moments drops out.
 
 | Index less chance (95%) | Every newcomer alike | Every pair alike | Every day alike |
 | --- | ---: | ---: | ---: |
@@ -47,7 +49,7 @@ A [second program](../../experiments/newcomers-gulf/recount.py) without shared c
 ## What it does not show
 
 - **That newcomers do not hear the others.** They may answer with a course, a depth or a silence. Only the pace is tested.
-- **That the first whale and the newcomer never adjust.** If both move towards each other equally, the index is 0.
+- **That the first whale and the newcomer never adjust.** If both move towards each other equally, the index is 0. A course of the pace that all whales of the hour share can also hide a newcomer that follows, as @siriusfreak showed with made-up series.
 - **Independent encounters for everything.** The hours of 2018 are the ones of #2560, with a few groups that stayed for days. Four days hold 63% of the pairs.
 - A newcomer may be a whale that had been there and comes back from a break.
 

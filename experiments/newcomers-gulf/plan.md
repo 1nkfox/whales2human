@@ -6,6 +6,8 @@ Written on 2026-12-24 and published at 08:52 UTC, before the score. (The first v
 
 **Recordings.** The tables of the Gulf of Mexico of [#2560](https://github.com/DenisSergeevitch/whales2human/pull/2560) ([source](../../SOURCES.md#s1812g-gulf-receivers)). Nothing is read anew. The arrays recorded without a pause, so a newcomer is a whale that really starts to click, not one that the file cuts.
 
+> **Note of 2026-12-24, after the score. The last sentence is wrong.** Tracks are made in each file separately, so files do cut them. 42 of the 655 newcomers begin in the first ten minutes of a file. [Without them](file-starts.txt) both verdicts are the same. Found by @DenisSergeevitch. The text above stays as it was frozen.
+
 **What is known of these tables.** Whales heard at once have a like pace, +0.52. They do not surely take up each other's changes, +0.09 (-0.02 to 0.19). The others' pace helps a forecast only on days that shaped that question. Whales already silent foretell as well as whales heard now. **Nobody has looked at who came first.**
 
 **Newcomers.** Pairs of whales as in #2560. The later one starts two minutes or more after the first. It is watched for its first 20 minutes. 655 newcomers, 1,764 pairs, 32 days ([count](count.txt)).
