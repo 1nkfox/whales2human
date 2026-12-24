@@ -21,8 +21,9 @@ Every study that is read is listed with the reason, also those that fall out. I 
 
 ## Changed during the run
 
-After 65 of 1,840 blocks the run was too slow. I had read none of the crossings, only the count of commands by result. Three changes:
+After 65 of 1,840 blocks the run was too slow. I had read none of the crossings, only the count of commands by result. Four changes:
 
+- The time for one command is 20 s, not 30 s.
 - **The first round uses two other sets of seeds,** not four. So that this misses nothing close, the sieve now also keeps every p that moves with the seed and lies between .004 and .09.
 - Programs that test themselves or count false alarms (`test_...`, `power...`, `--selftest`) are left out. They decide no verdict.
 - The studies that are left after reading get 22 more sets, 24 in all as before.
