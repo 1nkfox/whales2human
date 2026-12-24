@@ -51582,6 +51582,21 @@ python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
 
+## Position in a sparring video
+
+[T02 · #2548](../theories/failed/sparring-view.md) · [Rules](sparring-view-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring) · [Checked files](sparring-view.sha256). Tested with Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external data directory and run
+
+```sh
+base=https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/
+tr -d '\r' < experiments/sparring-view.sha256 | while read -r digest file; do
+  mkdir -p "$D/$(dirname "$file")" || exit 1
+  curl --fail --location --proto '=https' "$base$file" -o "$D/$file" || exit 1
+done || exit 1
+python3 -I experiments/sparring_view.py "$D"
+```
+
+No manual scoring. The script verifies all three hashes. In the primary scenes expect 82 and 14 scored decisions. With equal scene weights, holding position gives 1.974024°, context 2.070457° and the update 2.046618°. The deletion check uses 60 cue endpoints and 84 target marks. Expect `primary failed`.
+
 ## Who comes next
 
 [T-2467](../theories/failed/who-comes-next.md) · [Plan](who-comes-next/plan.md) · NumPy, with pandas and SciPy for the second program. Input: `Unit_presence_absence.csv` of [S120](../SOURCES.md#s120-dominica-pulse-intervals), SHA-256 checked by the program.
