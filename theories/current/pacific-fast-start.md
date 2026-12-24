@@ -1,6 +1,6 @@
-# NEW · Whether a fast call goes with diving in the Pacific stays open (undecided)
+# T-2639 · Whether a fast call goes with diving in the Pacific stays open (undecided)
 
-24 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan and its dated notes](../../experiments/pacific-fast-start/plan.md) · [Replay](../../experiments/README.md#fast-calls-and-diving-in-the-pacific)
+24 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2639](https://github.com/DenisSergeevitch/whales2human/pull/2639) · [Plan and its dated notes](../../experiments/pacific-fast-start/plan.md) · [Replay](../../experiments/README.md#fast-calls-and-diving-in-the-pacific)
 
 **Undecided, leaning to no.** Off Dominica a call that starts fast comes from a whale on its way down. In the Pacific, heard from the seabed, we do not see this: in the minute after the call the caller went down after **1 of 18** fast calls and **5 of 42** slower ones. By the plan that means the clue does not carry over. But our method had a hole: it could take a whale near the surface for a deep one. A second test, made for such whales, saw 1 of 63 fast callers and 2 of 76 slower ones go down. That is too few to say no, by a hair, and the plan asks for a no from both.
 
