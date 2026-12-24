@@ -2,7 +2,7 @@
 
 **Sperm whales have quick kinds of call and slow ones. Off Greece the quick and the slow form of the most common call mostly keep to different recordings: 25 of 36 recordings hold only one of them, 11 hold both, on days when the family used both.** That was a planned test. Afterwards we saw a wider rule: in both parts of the Mediterranean two kinds of call share a recording the less, the more they differ in pace. **A second planned test then asked for the same off Dominica, among other whales, and it held** (rank correlation +.49, p .009).
 
-**The Caribbean result does not show that pace is the reason** *(changed on 25 December)*. It passed its test, but it leans on pairs in which the short call looks like a piece of the long one. Without them it is +.20, p .18. In the Pacific the same happened ([#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)). In both parts of the Mediterranean the link stays without such pairs.
+**The Caribbean result does not show that pace is the reason** *(changed on 25 December)*. It passed its test, but it leans on pairs in which the short call looks like a piece of the long one. Without them it is +.20, p .18. In the Pacific the same happened ([#2767](https://github.com/DenisSergeevitch/whales2human/pull/2767)). In both parts of the Mediterranean the link stays without such pairs.
 
 **Off Dominica the dive gives a good part of the reason.** On tags, one whale at a time, quick and slow kinds come in separate bouts of calling. More than half of that goes with the stage of the dive: quick kinds on the way down, slow ones elsewhere. Something else keeps part of it.
 
@@ -51,7 +51,7 @@ Types come from the [S01](../../SOURCES.md#s01-dominica-dialogues) table and rec
 
 ## Is it pace, or a short and a long version of one call?
 
-**Added on 25 December, no plan.** In the Pacific the same test passed (+.31) and then fell to +.05 without pairs in which the shorter type is a *piece* of the longer: every gap fits a stretch of the longer within .25 in log ([#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)). Such pairs have the same pace, and they may stand together because they are one call in two lengths, or because clicks were lost. So we made this check here too:
+**Added on 25 December, no plan.** In the Pacific the same test passed (+.31) and then fell to +.05 without pairs in which the shorter type is a *piece* of the longer: every gap fits a stretch of the longer within .25 in log ([#2767](https://github.com/DenisSergeevitch/whales2human/pull/2767)). Such pairs have the same pace, and they may stand together because they are one call in two lengths, or because clicks were lost. So we made this check here too:
 
 | | Pairs | Link | Without pieces |
 | --- | ---: | ---: | ---: |
