@@ -6,6 +6,10 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2665 · Repeated gap position predicts delayed following](paired-delay.md) | Always delaying and B alone scored better. | Compare where the two histories disagree. |
+| [T-2667 · Rhythm warns of larger changes in vertical pace](paired-surprise.md) | A single annotation difference reversed a near tie. | Match prior stability and forecast horizons. |
+| [T-2658 · Stretching the middle predicts a brief slowdown](paired-minimum.md) | Error rose in both duration groups. | Compare against B’s recent minimum. |
+| [T-2661 · Symmetry predicts movement toward an earlier depth](paired-anchor.md) | Error rose in both depth directions. | Keep the target depth fixed and compare with B alone. |
 | [T-2645 · A change in longest gap position predicts less steady travel](paired-bend.md) | Error rose in every date omission. | Compare against the other tag’s own history. |
 | [T-2650 · Quicker finishes predict increasing vertical speed](paired-rise.md) | Error rose on every date. | Keep no change as a comparison. |
 | [T-2610 · More even gaps predict a late recovery](paired-rebound.md) | An even split beat the cue on each date. | Compare within dive phase away from calls on new paired tags. |
