@@ -41,6 +41,7 @@ Asked after the score ([output](../experiments/deep-gulf/after.txt)):
 - **One whale taken for two.** Then likeness should fall as the sizes move apart. It does not: +0.13 to +0.22 in the four steps below 0.15 ms, +0.18, +0.18, +0.10 and +0.16 above it.
 - **Blends of several whales.** One hydrophone cannot part whales in a crowd, and a blend has a wrong pace. This hides the likeness and does not make it: among trains with little else around it is +0.29 (0.18 to 0.40), with size taken out +0.21 (0.13 to 0.30).
 - **Dolphins.** Chance rhythms in their clicks [spoiled some tracks](pace-of-the-hour.md#tried-to-break-it) of the arrays. Here a train must be even to 4.5% from the start. Within 3% A is +0.21 (0.11 to 0.30).
+- **Machines.** Sounders and pingers tick as evenly as a clock and would be alike for hours. One of 12,294 trains is that even. Without the 29 most even ones A is +0.14 and B +0.11.
 - **One week or place.** Any week left out changes nothing: A +0.13 to +0.17, B +0.10 to +0.13, lower ends above 0. Any place left out: A +0.11 to +0.19, B +0.10 to +0.16, lower ends above 0.
 - **Odd paces.** Ranks in place of paces give +0.19 (0.12 to 0.26).
 - **A second program** that shares no code gives A, B and D again. It is by the same agent. It starts from the table of trains, not from the sound.

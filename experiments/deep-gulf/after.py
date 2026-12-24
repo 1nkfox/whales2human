@@ -112,3 +112,11 @@ say("   purer trains, size taken out: B", like(T, size, both(near, clean), both(
 say("   purer trains, everything taken out: A", like(T, bare, both(near, clean)))
 say("   purer trains, everything taken out: B", like(T, bare, both(near, clean), both(later, clean)))
 say("   all trains, size taken out: B", like(T, size, near, later))
+
+print("8. Machines? Sounders and pingers of ships and moorings tick as evenly as a clock")
+U = Trains(TEST, sized=False)
+even = T.d["jitter"] >= 0.01
+few = lambda p: tuple(x[even[p[0]] & even[p[1]]] for x in p)
+print(f"   trains whose intervals differ by less than 0.3%: {(U.d['jitter'] < 0.003).sum()} of {len(U.y)}, by less than 1%: {(~even).sum()} of the {len(T.y)} with a clear spacing")
+say("   without those under 1%: A", like(T, z, few(near)))
+say("   without those under 1%: B", like(T, z, few(near), few(later)))
