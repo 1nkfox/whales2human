@@ -14,7 +14,7 @@ Of the sounds we have asked about, this was the strongest cell: 27 sounds and tu
 
 ## The test
 
-Three pairs that our map had left out, because no shared clicks fix their clocks: 106a/b on 16 April 2014, 114a/b on 24 April 2014, 100a/b on 10 April 2015. @AndreyBobrov has since checked their clocks against cameras, to about two seconds ([#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023)). Body direction and depth from [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs et al. 2024, CC BY 4.0), clicks from [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), link only. Records end where a tag came off ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). The compass of 106b and 114b has a wrong sign on one axis. [#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613) by @abarsegov shows two repairs that are mirror images and says that the tag alone cannot tell left from right. [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) by @sergey-nechaev, with a companion test by @ponikarovskii, picks one because the two companions then swim alike. We use that one.
+Three pairs that our map had left out, because no shared clicks fix their clocks: 106a/b on 16 April 2014, 114a/b on 24 April 2014, 100a/b on 10 April 2015. @AndreyBobrov has since checked their clocks against cameras: within 2 seconds for 106a/b, 5 for 100a/b, and 2 for 114a/b from one dive of each tag ([#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023)). Body direction and depth from [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs et al. 2024, CC BY 4.0), clicks from [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), link only. Records end where a tag came off ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). The compass of 106b and 114b has a wrong sign on one axis. [#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613) by @abarsegov shows two repairs that are mirror images and says that the tag alone cannot tell left from right. [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) by @sergey-nechaev, with a companion test by @ponikarovskii, picks one because the two companions then swim alike. We use that one.
 
 | | Silences | Falls silent, degrees nearer | p | Clicks now | p |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -42,7 +42,7 @@ Three pairs that our map had left out, because no shared clicks fix their clocks
 - 24 silences. Not ruled out: a change of up to 14 degrees. Chance is made by sliding whole records. With three dates there is no interval between dates.
 - **The click list of 106a ends 54 minutes before its record,** and for 43 of these the whale was below 200 m. This cannot make a false silence, since the cue asks for 100 clicks before it. But it counts as "not clicking now", and without it the second sign is −0.4 and not −3.3.
 - These dates are new to this question only. All pairs are from Dominica.
-- Clocks are good to about two seconds, for 114a/b by one photo per tag. The compass of two tags is repaired and not measured.
+- Clocks are good to 2 seconds, for 100a/b to 5, and for 114a/b by one photo per tag. With the clock of 100b moved by 5 seconds either way the score stays −3.7 degrees, p = .24. The compass of two tags is repaired and not measured.
 - Both programs were written by the same agent. The second had the sense of turning reversed at first. A control line showed it.
 
 ## After the review
