@@ -6134,7 +6134,7 @@ is 103a. No manual choice of individual calls or movement outcomes.
 
 ## When a three-way match beats every single swap
 
-[T02 · #2085](https://github.com/DenisSergeevitch/whales2human/pull/2085) · @ERuban · [Open question](../theories/current/arrival-proof.md) · [Setup and replay](arrival-proof/README.md#reproduce). On [S08](../SOURCES.md#s08-hawaiian-array), the planned verification test lacked support. In a later search, all three swaps lost but a rotation won on 10/2,639 development and 1/452 transfer magnitude triples with strictly losing swaps. [Matrices and margins](arrival-proof/cycles.txt). This challenges a score, not the physical timing.
+[T02 · #2085](https://github.com/DenisSergeevitch/whales2human/pull/2085) · @ERuban · [Open question](../theories/current/arrival-proof.md) · [Setup and replay](arrival-proof/README.md#reproduce). On [S08](../SOURCES.md#s08-hawaiian-array), the planned verification test lacked support. In a later search, all three swaps lost but a rotation won on 10/2,639 development and 1/452 transfer magnitude triples with strictly losing swaps. [Matrices and margins](arrival-proof/cycles.txt) · [Recount without audio](arrival-proof/transfer.md). This challenges a score, not the physical timing.
 
 ## Changing only the query recorder
 

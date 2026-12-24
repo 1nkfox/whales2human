@@ -84,6 +84,8 @@ There is no listener outcome or prospective decision time. These recordings cann
 
 ## Reproduce
 
+**No audio needed to [recount the transfer results](transfer.md).** The two score tables cover every pair and eligible triple. Use the full procedure below to verify signal extraction as well.
+
 From the repository root or unpacked bundle, Bash, Python 3.12.16 and uv. Use an external directory (50 FLACs, 9,061,253,391 bytes). Tested with libsndfile 1.2.2. Do not use `-O`. For less memory reduce `--jobs` to 1.
 
 ```bash
