@@ -31,6 +31,26 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 Replay [T-2107's click bandwidth comparison](click-bandwidth/README.md) on California and Svalbard audio, [two synchronized hydrophones](click-bandwidth/README.md#two-synchronized-hydrophones) and [the four-channel path check](click-bandwidth/README.md#four-synchronized-hydrophones) in Norway.
 
+## Paired rise
+
+[T-2650 result](../theories/failed/paired-rise.md) · [Frozen plan](paired-rise-plan.md) · [2024 release replay](paired-rise-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_rise.py
+python3 -I experiments/paired_rise.py "$D" > "$D/rise.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/rise.txt"
+```
+
+Expect six tests and first overall row beginning
+`overall 102 49 48 20 54 28 0.083971214`, then seven reruns and
+`verdict retire`. Errors are in m/s. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
 ## Paired rebound
 
 [T-2610 result](../theories/failed/paired-rebound.md) · [Frozen plan](paired-rebound-plan.md) · [DataCite search](paired-rebound-archive.md)
