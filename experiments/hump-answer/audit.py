@@ -2,7 +2,8 @@
 
 Usage: python3 -I audit.py DIR LAGS      (NumPy, pandas)   LAGS: folder with <tag A>_<tag B>.csv from peaks.py
 The times in the names of the files are rounded to .1 s, so lags are read within 100 ms. If the caller changes from the wearer of A to the wearer
-of B, the lag must change by twice the time that sound takes between them: 2.7 ms for whales only 2 m apart. The same source keeps its lag.
+of B, the lag changes by 2.7 ms for whales 2 m apart, but only if the sound starts at the tag. Made 4 m ahead of it, by 0.6 ms (recount.py, 6).
+The same source keeps its lag. A kept lag does not show one source.
 """
 import importlib.util
 import pathlib

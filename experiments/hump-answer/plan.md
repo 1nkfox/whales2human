@@ -25,3 +25,10 @@ Written on 2026-12-24 before the time from one whale's call to another's was loo
 ---
 
 **Note of 2026-12-24, after the score.** The vote passed (104 of 742 runs, 44.6 by chance, p .0002, five of five groups). The trap of the plan was larger than we thought. We had guarded against single calls given to the wrong whale. The arrival times at two tags (`peaks.py`, `audit.py`, written after the vote) show that the marked caller changes within runs of one source. The claim is withdrawn.
+
+**Note of 2026-12-24, after the reviews of #2573.** Nothing above is changed.
+
+- **Verdict:** planned claim withdrawn, callers unresolved. The note before this one says that the marked caller changes "within runs of one source". That is too strong, since a kept lag can also come from two whales close together.
+- **The fit of the clocks**, which "to .1 s" does not give: the differences between all calls of two tags, in bins of .5 s from -20,000 to 20,000 s. Start from the middle of the fullest bin. Three times, add the median of the differences that lie within .8 s of it. Every tag is set against the first of its group. The counts depend on it a little: with the clocks moved by .035 to .1 s the vote is 103 to 105 of 741 to 744.
+- **Where the program differs from the words above.** It keeps all hours not marked "Separate", also where the notes of one tag have ended. It drops a wedged single call between two calls with the same mark, also when that mark is "unknown" or "no tagged whale". By the words of the plan: 92 of 591 in the shared span, 109 of 770 with the rule for wedged calls, both p .0002 (`recount.py`).
+- **The rival check** promised above had not been reported: 72 runs with a companion's call just after their start, 45.4 by chance, against 104 and 44.6 just before it.

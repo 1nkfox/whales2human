@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-2573 · Humpback whales answer each other within seconds](hump-answer.md) | The planned vote passed (104 of 742 runs, 45 by chance). In 24 of 37 answers the sound came from the same place as the call before. With clear callers 4 against 4.2. | Do not take the loudest tag for the caller when whales are close. Ask for 6 dB or for arrival times. |
+| [T-2573 · Humpback whales answer each other within seconds](hump-answer.md) | The planned vote passed (104 of 742 runs, 45 by chance). Planned claim withdrawn, callers unresolved: in 24 of the 37 answers that could be checked the sound did not move measurably, which one whale or two close ones can give. With clear callers 4 against 2.9. | Do not take the loudest tag for the caller when whales are close. Ask for a margin, or for arrival times with a source far enough from its tag. |
 | [T-1967 · Gulf bend](gulf-bend.md) | +0.388 m at the tag-on difference, −0.363 m two seconds earlier. | Check file origins and continuous depth. |
 | [T-1975 · Shrinking delay](dive-coupling.md) | Averaging signed motion when delay shrank added 10.85 m error. | Check caller identity and arrivals independently on new pairs. |
 | [T-1682 · Rare coda types as marking errors](rare-types.md) | Wrong click counts in 5% of codas could make at most 33% of 3,674 rare rows, wherever they fall. If any click is equally likely to go wrong, about 9 to 10%. | That rate is from Dominica. Rare types resemble trimmed common ones, but common types do so more. Mark Pacific codas again blind. |
