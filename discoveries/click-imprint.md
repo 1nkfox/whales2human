@@ -67,6 +67,20 @@ The 078 pair again lacks early calibration for 078b. The later patterns picked 2
 
 Finally, applying the order comparison back to those 3,069 blocks **after scoring** gave 66.84% against 49.86% shifted on the listing tag, but only 51.20% against 50.65% on its companion. This asks whether the companion shows the same kind of trace as at its own marks on these clocks. A different response or delay could escape it.
 
+## Can we tell which tag listed each click?
+
+We mixed the two lists **before** choosing 30-second windows. Both accelerometers learned from the same mixture on the opposite half of the recording. The algorithm then split the marks into two streams using their rhythm and how closely each mark fitted each sensor. We hid the labels until scoring. On the [same five dates](../experiments/click-imprint/mixed.md), all with enough calibration for this test, it recovered the list with **61.86% accuracy against 49.72%** when we shifted both sensors. That is 85,867 points from 138,523 marks in 1,327 windows, with half credit for simultaneous marks and rates averaged over dates.
+
+An isolated mark gave only 52.00%. Rhythm alone could often group the clicks if we let the answer key supply the names afterwards. Fixing those groups first and asking the sensors to assign them gave **59.90%**, missing a 60% target. Even a simple rule using the labelled pace of each list in training got 57.60%. The advantage of combining rhythm with acceleration was small on some dates. On 31 March the combination scored just 52.62%.
+
+**A recording label can be wrong about the whale.** Two receivers alone cannot in general name an emitter. For example, place the receivers 100 m apart. A source 5 m along the line from the first has paths of 5 and 95 m. Another source off the line can have paths of 30 and 120 m. Both paths are 25 m longer. At 1,500 m/s an emission 16⅔ ms earlier produces the very same two arrival times. This is a geometric example, with no claim about the positions here.
+
+## What moved?
+
+A measured turn of a sensor combines a turn of the body with any change in how the device sits. Rotating the body and applying the inverse change at the attachment can leave the sensor orientation unchanged. An accelerometer and magnetometer fixed to the same tag do not supply a second observation of the body.
+
+One [control on 16 April](../experiments/click-imprint/phase-free.md) used social click sequences called codas. We looked for a brief increase in acceleration changes around marks on 106a. During presumed wear the contrast exceeded all 762 whole-series shifts of 2–40 seconds. During a likely free ascent of the same tag it ranked 597th of 763. This is a single recording with different sounds, uncertain release and **selection for steady orientation**. At +0.2 seconds the pre-release contrast was higher still. This comparison cannot tell vibration from body movement or establish that contact is necessary.
+
 ## What the records leave open
 
 We used Tiago A. Marques and the field teams' [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) times, the Dominica Sperm Whale Project and Jacobs et al.'s [S06](../SOURCES.md#s06-depth-and-posture) sensors, and @yesetsissenov's [S1821W](../SOURCES.md#s1821w-wear-estimates) wear estimates. A list can contain another whale's clicks. Echoes, clipped or missed arrivals and third animals cannot be checked in these tables. Unmarked intervals do not establish silence.

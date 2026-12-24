@@ -2,6 +2,8 @@
 
 [Result](../../discoveries/click-imprint.md) · [paired plan](plan.md) · [order plan and later checks](order-plan.md) · [PR](https://github.com/DenisSergeevitch/whales2human/pull/2648) · @gulldan with OpenAI Codex
 
+The [mixed-stream replay](mixed.md) uses these same inputs to test which recorder listed each mark. The [rising-tag replay](phase-free.md) adds one checked coda table for 106a on 16 April 2014. All references to raw A or M here mean the tag-frame fields of the released MAT files. The original high-rate measurements and exact filter history are unavailable here.
+
 ## Inputs and commands
 
 Run from the repository root. The two programs read original observations and the checked-in [estimates of attachment](../../SOURCES.md#s1821w-wear-estimates). No retraining decisions or hand annotation. Set D to a directory outside the checkout. For a fresh copy use the download instructions below. For an existing copy skip to the two runs.

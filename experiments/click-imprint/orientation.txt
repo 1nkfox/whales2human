@@ -1,21 +1,31 @@
 sw14_119a screen {'full': 1112, 'wear': 66, 'sparse': 294, 'fault': 5, 'middle': 5} calibration [293, 449]
+pace training gaps 18103 15240
 half 0 training pace sign 1.0 first imperfect 4530
+pace training gaps 15260 7260
 half 1 training pace sign 1.0 first imperfect 19860
 sw14_119a same paths original, canonical, ignoring tied labels [140 140 145]
 sw15_061b screen {'full': 852, 'wear': 132, 'sparse': 248, 'middle': 5} calibration [245, 222]
+pace training gaps 6588 11661
 half 0 training pace sign 1.0 first imperfect 4560
+pace training gaps 10406 11727
 half 1 training pace sign 1.0 first imperfect 19110
 sw15_061b same paths original, canonical, ignoring tied labels [188 188 193]
 sw15_090a screen {'full': 1129, 'wear': 52, 'sparse': 509, 'middle': 5} calibration [268, 295]
+pace training gaps 12350 12744
 half 0 training pace sign -1.0 first imperfect 2460
+pace training gaps 10443 12051
 half 1 training pace sign 1.0 first imperfect 21600
 sw15_090a same paths original, canonical, ignoring tied labels [226 225 240]
 sw15_091a screen {'full': 1050, 'wear': 247, 'skip': 3, 'sparse': 175, 'middle': 5} calibration [275, 345]
+pace training gaps 11524 12549
 half 0 training pace sign -1.0 first imperfect 8040
+pace training gaps 10218 10673
 half 1 training pace sign -1.0 first imperfect 19530
 sw15_091a same paths original, canonical, ignoring tied labels [189 189 194]
 sw15_078a screen {'full': 671, 'wear': 65, 'sparse': 262, 'fault': 5, 'middle': 5} calibration [36, 298]
+pace training gaps 10388 11815
 half 0 training pace sign -1.0 first imperfect None
+pace training gaps 1861 0
 half 1 training pace sign 0 first imperfect 11130
 sw15_078a same paths original, canonical, ignoring tied labels [74 73 75]
 0 -17 +17 -0.1 +0.1 -0.2 +0.2 first second trained-pace joint

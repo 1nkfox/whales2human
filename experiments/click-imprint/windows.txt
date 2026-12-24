@@ -1,22 +1,22 @@
 sw14_119a screen {'full': 1112, 'wear': 66, 'sparse': 294, 'fault': 5, 'middle': 5} calibration [293, 449]
-half 0 exclude {'short': 5, 'infeasible': 12, 'few close': 166, 'span': 11} first imperfect start 4530
-half 1 exclude {'short': 18, 'few close': 237, 'infeasible': 22, 'span': 19} first imperfect start 19860
+half 0 exclude {'short': 5, 'infeasible': 12, 'few close': 166, 'span': 11} first imperfect start, index, hits, marks (4530, 1, 26, 76)
+half 1 exclude {'short': 18, 'few close': 237, 'infeasible': 22, 'span': 19} first imperfect start, index, hits, marks (19860, 1, 16, 68)
 windows 252 marks, hits, purity hits, tied marks [28662. 17995. 14510. 13746. 13454. 14764. 23220. 22986. 23319. 23861.    70.] copy, single, invalid windows [ 13.   0. 120.]
 sw15_061b screen {'full': 852, 'wear': 132, 'sparse': 248, 'middle': 5} calibration [245, 222]
-half 0 exclude {'short': 18, 'infeasible': 35, 'few close': 26, 'span': 4} first imperfect start 4560
-half 1 exclude {'short': 10, 'few close': 61, 'span': 7, 'infeasible': 18} first imperfect start 19080
+half 0 exclude {'short': 18, 'infeasible': 35, 'few close': 26, 'span': 4} first imperfect start, index, hits, marks (4560, 1, 44, 110)
+half 1 exclude {'short': 10, 'few close': 61, 'span': 7, 'infeasible': 18} first imperfect start, index, hits, marks (19080, 3, 71, 73)
 windows 288 marks, hits, purity hits, tied marks [30697. 19566. 16486. 15245. 14748. 16027. 25531. 25295. 24745. 25653.    38.] copy, single, invalid windows [  9.   0. 118.]
 sw15_090a screen {'full': 1129, 'wear': 52, 'sparse': 509, 'middle': 5} calibration [268, 295]
-half 0 exclude {'short': 12, 'few close': 45, 'span': 10, 'infeasible': 28} first imperfect start 2460
-half 1 exclude {'short': 11, 'few close': 45, 'infeasible': 34, 'span': 4} first imperfect start 21600
+half 0 exclude {'short': 12, 'few close': 45, 'span': 10, 'infeasible': 28} first imperfect start, index, hits, marks (2460, 4, 93, 102)
+half 1 exclude {'short': 11, 'few close': 45, 'infeasible': 34, 'span': 4} first imperfect start, index, hits, marks (21600, 1, 14, 58)
 windows 374 marks, hits, purity hits, tied marks [37571. 19769. 18337. 19141. 17352. 19061. 29438. 29635. 29580. 29963.    76.] copy, single, invalid windows [ 12.   0. 189.]
 sw15_091a screen {'full': 1050, 'wear': 247, 'skip': 3, 'sparse': 175, 'middle': 5} calibration [275, 345]
-half 0 exclude {'span': 11, 'short': 21, 'infeasible': 36, 'few close': 55} first imperfect start 8040
-half 1 exclude {'infeasible': 24, 'span': 19, 'few close': 112, 'short': 42} first imperfect start 19530
+half 0 exclude {'span': 11, 'short': 21, 'infeasible': 36, 'few close': 55} first imperfect start, index, hits, marks (8040, 1, 16, 65)
+half 1 exclude {'infeasible': 24, 'span': 19, 'few close': 112, 'short': 42} first imperfect start, index, hits, marks (19530, 1, 51, 74)
 windows 300 marks, hits, purity hits, tied marks [29275. 21586. 13593. 14761. 15037. 16067. 24337. 23719. 23337. 24096.    60.] copy, single, invalid windows [ 13.   0. 158.]
 sw15_078a screen {'full': 671, 'wear': 65, 'sparse': 262, 'fault': 5, 'middle': 5} calibration [36, 298]
-half 0 exclude {'few close': 30, 'short': 4, 'span': 2} first imperfect start None
-half 1 exclude {'infeasible': 12, 'few close': 135, 'span': 18, 'short': 20} first imperfect start 11130
+half 0 exclude {'few close': 30, 'short': 4, 'span': 2} first imperfect start, index, hits, marks None
+half 1 exclude {'infeasible': 12, 'few close': 135, 'span': 18, 'short': 20} first imperfect start, index, hits, marks (11130, 1, 114, 115)
 windows 113 marks, hits, purity hits, tied marks [1.2318e+04 6.9510e+03 6.0820e+03 6.0720e+03 6.0120e+03 6.2400e+03 1.0129e+04 9.9990e+03 1.0147e+04 1.0210e+04 1.2000e+01] copy, single, invalid windows [ 0.  0. 43.]
 all
 windows marks, fractions A, -17, +17, timing only, single, purities A -17 +17 timing
