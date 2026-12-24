@@ -47144,7 +47144,7 @@ four primary contrasts and both device tables.
 
 ## Frog control
 
-[T-NEW](../theories/current/frog-control.md) · [plan](frog-control/plan.md) · [expected output](frog-control/output.txt). Needs NumPy. No manual steps. Imports [next_click.py](next_click.py) unedited.
+[T-2688](../theories/current/frog-control.md) · [plan](frog-control/plan.md) · [expected output](frog-control/output.txt). Needs NumPy. No manual steps. Imports [next_click.py](next_click.py) unedited.
 Inputs: the four zips of [S-FROGS](../SOURCES.md#s-frogs-tree-frog-calls) in `frogs/`, and `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), which has no licence and must not be shared. Run from the repository root.
 
 ```sh

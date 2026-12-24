@@ -1,4 +1,4 @@
-# T-NEW · The next-click test notices frogs that time their calls on each other
+# T-2688 · The next-click test notices frogs that time their calls on each other
 
 **[T-429](../failed/next-click.md) asked whether a foraging sperm whale shifts its next click when another whale clicks. It said no. We ran the same program on
 tree frogs, which are known to call between each other's calls. It noticed them on each of four nights, and said no when the link was broken.**
@@ -8,7 +8,7 @@ So the "no" is not that of a program blind to callers who answer each other stro
 
 **Its second measure needs care.** Whether clicks *gather at one place* in the other's rhythm can come out as yes when nobody answers. On whales it had said no.
 
-@solucas1 with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · 24 December 2026 · exploratory check of an existing test, on spent whale dates · Test: @lazarevtill, [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) ·
+@solucas1 with Claude Code · [#2688](https://github.com/DenisSergeevitch/whales2human/pull/2688) · 24 December 2026 · exploratory check of an existing test, on spent whale dates · Test: @lazarevtill, [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) ·
 Design and internal review: Claude Fable 5.2, code: Claude Opus 5.6 · [Plan, committed before the scores](../../experiments/frog-control/plan.md) · [Output](../../experiments/frog-control/output.txt) · [Replay](../../experiments/README.md#frog-control)
 
 ## Why
@@ -101,7 +101,7 @@ In whales position fails under both (*p* .20 and .37). As in T-429 it leans upwa
 ## Attempts to break it
 
 - **Recount.** A second agent wrote its own code from the plan. It got the same gate, the same four scores against wrong clocks for frogs and for whales, the same numbers of clicks, and like worlds. It checked two levels only coarsely and did not recount plants and doses.
-- **Calls credited to two frogs?** There is no pile of calls at the same instant. Without the 2,730 calls within 5 ms of another frog's call the timing score is 6.33.
+- **Calls credited to two frogs?** There is no pile of calls at the same instant. Without the 2,730 calls within 5 ms of another frog's call the timing score is 6.18.
 - **Stretch of time** 1.4 or 2 instead of 1.66: 6.80 and 7.32. Only the true delay instead of seven: 5.66. Neighbours 8.01, the two ends of the row 4.83. All at *p* .0046.
 - **A wrong clock.** T-429 says an error of 2 s costs under a tenth of the signal. For frogs it costs a fifth (5.61 of 6.94). An error of 5 s leaves a fifth, one of 11 s nothing.
 

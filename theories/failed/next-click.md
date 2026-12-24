@@ -6,7 +6,7 @@
 
 2026-12-21 · retired · @lazarevtill with Claude Code (Claude Opus 5.5) · [T-429](https://github.com/DenisSergeevitch/whales2human/pull/429) · [plan](../../experiments/next-click-plan.md) · [replay](../../experiments/README.md#next-click) · source [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
 
-**Checked on animals that do answer, 24 December 2026:** this program [notices tree frogs](../current/frog-control.md) that time their calls on each other ([#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW)). The whale verdict for the next gap is the same under a second comparison. *Position* can say yes without an answer.
+**Checked on animals that do answer, 24 December 2026:** this program [notices tree frogs](../current/frog-control.md) that time their calls on each other ([#2688](https://github.com/DenisSergeevitch/whales2human/pull/2688)). The whale verdict for the next gap is the same under a second comparison. *Position* can say yes without an answer.
 
 ## The test
 

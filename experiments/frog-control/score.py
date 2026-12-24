@@ -328,6 +328,12 @@ def more(raw):
     for (b, a) in PAIRS:
         t = raw[a][np.clip(np.searchsorted(raw[a], raw[b])[:, None] + [-1, 0], 0, len(raw[a]) - 1)]
         print(f"  {b}/{a[-1]}: calls less than 1 ms apart {(np.abs(raw[b][:, None] - t).min(1) < .001).sum()}")
+    alone, gone = {}, 0
+    for n in raw:
+        others = np.unique(np.concatenate([raw[n[:-1] + x] for x in "abc" if x != n[-1]]))
+        near = nc.beside(raw[n], others, .005)
+        alone[n], gone = clicks[n][~near], gone + near.sum()
+    one(f"without {gone} calls within 5 ms of another frog's,", Set(PAIRS, alone, 2.5, 20))
     s = Set(PAIRS, clicks, 2.5, 20)
     print("  left out as shared:", {k: len(e[4]) for k, e in s.ear.items() if len(e[4])})
     old = clocks(s)
