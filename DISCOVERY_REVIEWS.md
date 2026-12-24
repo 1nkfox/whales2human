@@ -4589,4 +4589,6 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2660](https://github.com/DenisSergeevitch/whales2human/pull/2660) · No discovery changed and the progress bar is unchanged. [Type B at the end of a dive](theories/current/last-tactic.md): a published pattern in feeding buzzes exceeds what the whale's motion before the buzz predicts (+14.3 points, p = .0011), but whether it exceeds the ascent cannot be resolved (+5.0 with the motion after it known, p = .068, inconclusive). Reused dives, a sonar sound and no listener, so no check of the bar is claimed.
 
+2026-12-24 · @NikitaZhidkov · [#2663](https://github.com/DenisSergeevitch/whales2human/pull/2663) · No discovery changed and the progress bar is unchanged. [Size of a playback test](theories/current/playback-size.md) is a design calculation with made-up answers in reused Dominica records. Nothing was played and no response was scored, so no listener check passes or falls.
+
 2026-12-24 · @vikzh · [#2738](https://github.com/DenisSergeevitch/whales2human/pull/2738) · No discovery changed and the progress bar is unchanged. Formatting repair only: puts the commands of two sections of `experiments/README.md` back under their headings, which also brings back two hidden headings.
