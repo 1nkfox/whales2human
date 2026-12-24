@@ -20,7 +20,7 @@ Where the words leave a choice, this program takes:
  g. Rule 21: "gets the night of another visit at random" is a shuffle of the nights within each group.
  h. Rule 22: the nights drawn are those with a case, as many as there are.
  i. "Fullest" is the night with most cases (question 4: most visits). "The night that adds most" in question 5 is the
-    one with most pairs that leave together, or with most that do not if the share is below the usual. Its visits are
+    one with most pairs that fall silent together, or with most that do not if the share is below the usual. Its visits are
     taken out before the shuffle. The night with most pairs is printed too.
  j. Beginnings mirror rule 21: no pairs where either begins before 20:45. Across the groups 3 degrees are not asked.
 """
@@ -296,7 +296,7 @@ def main(path):
             score, p, _ = stay([v for v in found if v["night"] != fullest])
             print(f"  without the fullest night {date(fullest)}: score {score:+.2f}, p = {p:.4f}")
 
-    print("\n5. They leave together (rule 21)")
+    print("\n5. They fall silent together (rule 21)")
     print("  ends, one group:")
     p, above, tally = leave(found)
     passed[5] = "undecided"

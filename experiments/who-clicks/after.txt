@@ -1,0 +1,28 @@
+WHAT STANDS BEHIND THE CASES
+  question 1: 922 cases are 697 readings at a far place of 566 whales in a minute; 4164 could have been asked, 22% of them could be read
+  question 2: 2473 cases are 1298 later trains
+  question 1: the three fullest nights (06 Dec, 25 Nov, 08 Dec) hold 95% of the cases, right without them 41 of 43 (95%), without 06 Dec 380 of 417 (91%), each night once 95%
+  question 2: the three fullest nights (06 Dec, 25 Nov, 08 Dec) hold 89% of the cases, right without them 233 of 280 (83%), without 06 Dec 887 of 1063 (83%), each night once 82%
+NAMED AMONG ALL WHALES THAT CAN BE READ IN THAT MINUTE, however close their voices
+  question 1: 684 of 840 (81%); two whales 486 of 567 (86%), three 165 of 218 (76%), four or more 33 of 55 (60%)
+  question 2: 1334 of 1781 (75%); two whales 850 of 1080 (79%), three 369 of 513 (72%), four or more 115 of 188 (61%)
+ONE EASY MALE? Without every pair that has a voice of 6.35 to 6.7 ms
+  question 1: 371 of 420 (88%) | question 2: 1152 of 1382 (83%)
+RULES WITHOUT THE VOICE
+  question 1: the whale with more clicks at the near group 574, equal 16, of 922; the pace of the same clicks at the far place 771 of 908 (85%)
+  question 2: pace and loudness added, each over its middle difference for the right whale: 1521 of 2473 (62%)
+WHALES THAT CROSS. Question 2 where every minute from the first to the last has one whale at most within 10 degrees of his first direction
+  1 minutes later: 281 of 304 (92%), all 1056 of 1182 (89%)
+  2 minutes later: 131 of 149 (88%), all 611 of 733 (83%)
+  3 minutes later: 69 of 84 (82%), all 411 of 558 (74%)
+ONE WHALE READ NEAR AND FAR: 1766 times, within .05 ms in 50%, within .1 in 78%, more than .2 in 5%
+FELL SILENT, OR MOVED? A like voice is read twice or more at the other group in the 45 minutes after the end of 35 of 153 (23%) visits
+RAW ARRIVAL TIMES, no direction worked out. Question 2: the later clicks are nearer to the right whale's in 2463 of 2473 (100%)
+  voice, where they lie within 15 ms of his: 2050 of 2425 (85%) | farther off: 28 of 48 (58%)
+WHERE THE WORDS OF THE PLAN LEAVE A CHOICE, the other way
+  rule 17, a case that fits several pairs of males joins the nearest, not the first: question 1 89.9% of 154 | question 2 80.1% of 229
+  rule 17, pairs of males formed anew in each part: both readable at the far place 92.9% of 56 | deep hydrophone 91.1% of 126 | other group 88.7% of 114 | question 2, nobody else within 2 degrees 83.2% of 196
+  rule 15, chance from trains that are clear at their own group too: 50.3%, 97.5% of draws at most 53.0%, for 922 of 922 cases
+  rule 16, equally near to both whales counts as wrong: 2 cases for the voice, 5 for the pace
+  rule 18, only trains of the hydrophones' own group, ratio and share within .15 ms: A1, A2 1.0000, 93% of 567; A3, A2 0.9998, 91% of 503; A1, C 1.0003, 88% of 273; A3, C 0.9996, 84% of 264; A2, C 0.9994, 86% of 315; B2, C 0.9997, 89% of 349; B1, C 0.9986, 88% of 351; B3, C 0.9995, 89% of 347
+  equally loud and equally fast, 10% of the other whale's pace and not of the smaller: 91 of 100 (91%) | 179 of 216 (83%)

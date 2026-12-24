@@ -18,7 +18,7 @@ gunzip -kf $E/*.csv.gz
 "${P[@]}" $E/checks.py $E/voices.csv $E/noise.csv      # checks.txt, how long a voice holds, noise around shared silences
 "${P[@]}" $E/power.py $E/development.csv        # power.txt, what questions 4 and 5 could find, worked out before the score, ten minutes
 "${P[@]}" $E/power.py $E/voices.csv             # power-season.txt, the same with the visits of the test nights, after the score
-"${P[@]}" $E/readings.py $E/voices.csv          # readings.txt, after the score: the words of the plan read the other way, question 2 by raw arrival times
+"${P[@]}" $E/after.py $E/voices.csv             # after.txt, counted after the score: naming among all whales, simpler signs, whales that cross, the words of the plan read the other way
 python3 -I $E/atlantic.py                       # atlantic.txt, question 2 with the click trains and spacings of T-1857
 ```
 
@@ -49,7 +49,7 @@ Two rows of one minute and group are two whales, an echo, or rarely one whale sp
 
 ## From the sound
 
-582 GB pass through for the test nights, 176 GB for the development nights, and 5 and 2 GB stay. ETH asks to download the folder and check it with its `SHA256SUMS.txt`. Its host's `robots.txt` asks automatic readers to stay away, so start from the table if you can.
+582 GB pass through for the test nights, 176 GB for the development nights, and 5 and 2 GB stay. Another 8 GB went to 24 files of half nights that are not used. ETH asks to download the folder and check it with its `SHA256SUMS.txt`. Its host's `robots.txt` asks automatic readers to stay away, so start from the table if you can.
 
 ```sh
 D="$HOME/whales2human-inputs/S09" U=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi Y="$HOME/whales2human-inputs/S09/bottom_hydrophones.yaml"

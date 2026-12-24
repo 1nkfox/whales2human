@@ -1,6 +1,6 @@
 """score.py TABLE.csv
 
-Does the voice of a male sperm whale say who clicks, does he stay for days, does another leave with him? All rules are in plan.md."""
+Does the voice of a male sperm whale say who clicks, does he stay for days, do two fall silent together? All rules are in plan.md."""
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
