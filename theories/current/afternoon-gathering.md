@@ -9,7 +9,7 @@
 
 **The second line is a lead and no result.** It was one of our planned side rows, but we saw it beside the others, and the verdict was not tied to it.
 
-**What it means for tests of calls:** within one day, large clusters came later rather than earlier. A comparison of moments with and without calls should not mix the first hours of the day with the rest.
+**What it means for tests of calls:** off Dominica, large clusters came later rather than earlier within a day (in the Galápagos season below they did not). A comparison of moments with and without calls should not mix the first hours of the day with the rest.
 
 ## Why ask
 
