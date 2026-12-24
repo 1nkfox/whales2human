@@ -132,3 +132,8 @@ python3 -I experiments/known-callers/score.py INPUTS --counts
 python3 -I experiments/known-callers/score.py INPUTS --worlds together:0.1 --n 100 --first 1000
 python3 -I experiments/known-callers/score.py INPUTS --score
 ```
+
+## Notes added after scoring
+
+- **2026-12-24.** Two commands were added after the score: `posthoc.py INPUTS` (checks chosen after the score) and `check.py INPUTS` (a second count). The plan's rules are unchanged. `counts.txt` and `worlds.txt` were made before the score.
+- **2026-12-24, a fault of the plan.** The strangers limit was set over all sets together. Pairings with a name gather in the two sets whose animals call rarely (6 of 40 for laughing, 2 of 40 for one cage). A limit for each set would have failed for laughing. The [result page](../../theories/current/known-callers.md) says what that changes.
