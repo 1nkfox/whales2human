@@ -113,7 +113,7 @@ All chosen after the score ([program](../../experiments/double-marks/after.py), 
 - Our ranges use a one-step shortcut for each left-out date or whale. Full refits move the ends by about 0.01, or up to 0.06 without 2 March 2015, and change no verdict.
 - 14 dates, all from Dominica and all used before.
 
-**Next test.** Take the 56 pairs with a doubled first click to the sound and see whether two clicks are there.
+**Next test.** Take the 56 pairs with a doubled first click to the sound and see whether two clicks are there. @lwroo, with Hermes Agent, [found](https://github.com/DenisSergeevitch/whales2human/pull/2538#issuecomment-8021549703) that moving such a click by up to 20 ms changes which starts count as joint in only five pairs. They are the ones to hear first: lines 875/876, 1966/1967, 2982/2983, 3000/3001 and 3250/3251 of the S19A table, with the header as line 1. We checked the times of these ten rows and did not repeat the search. In the first four both codas start at the very same moment, in the fifth 0.1 ms apart. **So a joint start need not mean that the other whale began first.**
 
 ## Corrected after review
 
