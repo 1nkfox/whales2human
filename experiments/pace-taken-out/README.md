@@ -1,6 +1,8 @@
-# T-1978 · With noise, loudness, gaps and clock taken out, one shared pace is left, but only just
+# T-1978 · With noise, loudness, gaps and clock taken out, one shared pace is left: on the line by our plan, but the real days speak for it
 
-**The page on [shared pace](../../discoveries/shared-pace.md) says that with these four taken out only test 3 stays above zero. That line sits on the edge.** Four of our five kinds of made-up days leave test 3 above zero. The fifth, with very uneven days, ends exactly at the limit, so we cannot call it settled.
+**The page on [shared pace](../../discoveries/shared-pace.md) says that with these four taken out only test 3 stays above zero.** Four of our five kinds of made-up days agree. The fifth, with very uneven days, ends exactly at the limit, so by our plan the line is not settled.
+
+**A check chosen after the score leans to the page.** The real days of test 3 are less uneven than those of 99.9% of the very uneven worlds.
 
 **The four do go with the pace.** The scores fall by 0.19 to 0.38 in tests 2 and 3. If the four had nothing to do with it they would fall by 0.01 to 0.04, and as much as here in at most 0.4% of made-up worlds.
 
@@ -18,13 +20,15 @@ We made up whales on the real recordings and days with a known likeness s, 0 for
 
 For test 3 the kinds of days give a lower end of 0.23 (even), 0.21 (long tails), 0.23 (days in a row), 0.13 (uneven) and 0.00 (very uneven). The page prints +0.41 (0.18 to 0.58).
 
-Test 1 has days more uneven than any of our worlds, so it gets no verdict, as in #2721.
+The published range of test 1 is wider than in any of our worlds, and we do not know why. So it gets no verdict, as in #2721.
 
 ## Why "on the edge" and not "not above zero"
 
 Chosen after the score. The planned run had 2,000 worlds for each s. At such an edge that is too few. With 40,000, unrelated whales on very uneven days reach +0.41 in **2.4%** of worlds, and a second program finds 2.5%. The limit is 2.5%. By the letter of the plan the line is not settled, but more worlds could tip it either way.
 
-Two things speak for test 3. On very uneven days a range as narrow as the real one comes up in only 8.5% of worlds of unrelated whales. And it takes days more uneven still to pass the limit clearly: 4.8% at 1.0 and 7.8% at 1.2, where "very uneven" is 0.8 ([output](after.txt)).
+It takes days more uneven still to pass the limit clearly: 4.8% at 1.0 and 7.8% at 1.2, where "very uneven" is 0.8 ([output](after.txt)).
+
+**The real days do not look like that.** For each day we took the mean square distance of its whales from the usual pace, as a logarithm, and then its spread from day to day. For test 3 it is 1.00. Of the made-up worlds, 37 to 54% have days at least as uneven if they are made even, 92 to 95% if uneven (0.5) and 99.6 to 99.9% if very uneven ([output](uneven.txt)). So the real days lie near "even", where the lower end is 0.23. The measure was picked in [#2724](https://github.com/DenisSergeevitch/whales2human/pull/2724) with results in view and should be fixed before the next score.
 
 ## Which of the four does it?
 
@@ -57,6 +61,7 @@ python3 -I experiments/pace-taken-out/taken.py --check
 python3 -I experiments/pace-taken-out/taken.py --score
 python3 -I experiments/pace-taken-out/recount.py
 python3 -I experiments/pace-taken-out/after.py
+python3 -I experiments/pace-taken-out/uneven.py
 ```
 
-Expected output: [check](check.txt), [score](score.txt), [recount](recount.txt), [after](after.txt). `recount.py` is plain Python and shares no code with the others.
+Expected output: [check](check.txt), [score](score.txt), [recount](recount.txt), [after](after.txt), [uneven](uneven.txt). `recount.py` is plain Python and shares no code with the others.
