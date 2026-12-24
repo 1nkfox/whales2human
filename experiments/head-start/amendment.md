@@ -55,3 +55,31 @@ Whether a hunt qualifies at all is known only when it is over. So this is a fore
 
 The [second program](recount_amended.py) builds on [recount.py](recount.py) and shares no code with the first. It lays the clicks of each made-up world out one by one and reads them again. It repeats the forecast, the slope without each date and, with 500 worlds a line, the planted slopes.
 The same agent wrote both.
+
+## Added after the rerun
+
+The rules above were not changed. What came out:
+
+| | First version | Corrected |
+| --- | --- | --- |
+| Slope, both p, 95% range | +0.012, .69 and .68, −0.033 to +0.087 | the same |
+| Verdict of the frozen rule | Not supported | Not supported. Both comparisons fail, and that needs no planted effect |
+| Slope without each date | −0.015 to +0.021 | the same to within 0.001 |
+| Forecast of a left-out date | 20.17 → 20.47 min², 89 hunts, better on 2 of 12 dates | 24.41 → 24.75, 64 hunts, better on 2 of 12. With first rows 24.12 → 24.53, 94 hunts, better on 3 of 15 |
+| Slope if all listeners do it | −0.16 to −0.22 | −0.24 to −0.34 |
+| Slope as high as seen if three quarters do it | 2.2% / 0.3% | **7.2%** / 1.4% |
+| The same if half do it | 9% / 4% | **19% / 8%** |
+| Both comparisons pass if half do it | 34% / 47% ([plan](plan.md#decision)) | 12% / 23% |
+| The same if all do it | 58% / 92% | 64% / 94% |
+
+Pairs of numbers are for hunts that only get shorter / that may also get longer.
+
+**Claims withdrawn.** "Three quarters or more is unlikely" fails the 5% rule above. So does the plan's reading of its verdict, "half or more is unlikely":
+the line at −0.08 stands for half of the listeners only if hunts may also get longer (−0.08), and not if they only get shorter (−0.05). Of the shares we tried only *all listeners* is excluded.
+
+**What moved it.** If a quarter or half of the listeners do it, the slope is now flatter: −0.02 and −0.05 when hunts only get shorter, before −0.04 and −0.08. If three quarters do, it is about as steep but scatters more, 0.09 against 0.07.
+If all do, it is steeper. Rows are now found in each made-up world. Hunts that end sooner leave fewer companions still clicking, so there are about 77 rows when all listeners do it and 92 when none does.
+
+**Speed, no change of rules.** After the first run we made both programs faster. A comparison now stops once it can no longer pass, which gives the same decision, and random numbers are drawn in another order.
+[The first run](https://github.com/venglov/whales2human/tree/4d5357033571f6274051ae185aa01423cc0eabf0/experiments/head-start/results) had 7.2% / 1.6% for three quarters and 20% / 9% for half. The forecast is the same to the last digit.
+The second program gives the same forecast, and 7.6% / 1.0% and 21% / 10% from 500 worlds a line.

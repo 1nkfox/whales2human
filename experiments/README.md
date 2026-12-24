@@ -47113,7 +47113,9 @@ found 5/52 vs 0.95202 and recovered 10/171.
 
 [T-2528](../theories/failed/head-start.md) · [plan and definitions](head-start/plan.md) · expected output:
 [planted effects](head-start/results/plan.txt), [wrong clock](head-start/results/rehearsal.txt), [score](head-start/results/score.txt),
-[second program](head-start/results/recount.txt), [after the score](head-start/results/after.txt).
+[second program](head-start/results/recount.txt).
+[Amendment 1](head-start/amendment.md) after review: [corrected planted effects and forecast](head-start/results/amended.txt), [second program](head-start/results/recount_amended.txt), [tests](head-start/results/amended_test.txt).
+It replaces the planted effects in `plan.txt` and [after.txt](head-start/results/after.txt) and the forecast lines in `score.txt`. These stay so that the first version can be repeated.
 
 Input: `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), in `$D/S429C`. The first program stops if its SHA-256 differs.
 Python 3.12 and NumPy 2.2.6. The second program needs no NumPy. No manual steps. Seeds are fixed, so the outputs match to the last digit.
@@ -47125,8 +47127,12 @@ P=(uv run -q --no-project --python 3.12 --with numpy==2.2.6 python -I)
 "${P[@]}" experiments/head-start/recount.py "$D/S429C/clall.txt" --shift 5000
 "${P[@]}" experiments/head-start/head_start.py "$D/S429C/clall.txt"               # the score
 "${P[@]}" experiments/head-start/recount.py "$D/S429C/clall.txt"                  # the second program
-"${P[@]}" experiments/head-start/after.py "$D/S429C/clall.txt"                    # added after the score
+"${P[@]}" experiments/head-start/after.py "$D/S429C/clall.txt"                    # added after the score, replaced by:
+"${P[@]}" experiments/head-start/amended.py "$D/S429C/clall.txt" --test           # the three faults are gone, 5 s
+"${P[@]}" experiments/head-start/amended.py "$D/S429C/clall.txt"                  # corrected, 90 s on 8 processors
+"${P[@]}" experiments/head-start/recount_amended.py "$D/S429C/clall.txt"          # second program, 1 min on 8 processors
 ```
 
 Expect 94 rows, 89 of them from 25 whales with at least two, on 12 dates. Slope +0.012, p .6918 and .6840, 95% range −0.033 to +0.087.
+Corrected: forecast error 24.41 to 24.75 on 64 hunts and 24.12 to 24.53 on 94. If three quarters of the listeners stopped with their companion, 7.2% (only sooner) and 1.4% (sooner or later) of made-up worlds give a slope as high as the one seen.
 

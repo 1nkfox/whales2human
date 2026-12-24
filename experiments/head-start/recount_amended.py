@@ -6,6 +6,7 @@ import os
 import random
 import sys
 from bisect import bisect_left, bisect_right
+from concurrent.futures import ProcessPoolExecutor
 from statistics import mean, pstdev
 
 sys.dont_write_bytecode = True
@@ -53,29 +54,33 @@ def world(dates, share, longer, rng):
     for date, whales in dates:
         new = []
         for w in whales:
-            trains = [w["t"][bisect_left(w["t"], r["start"]):bisect_right(w["t"], r["end"])] for r in w["runs"]]
-            runs = [dict(r, clicks=c) for r, c in zip(w["runs"], trains)]
+            runs = [dict(r, source=r) for r in w["runs"]]
             hunts = [r for r in runs if r["hunt"]]
             for r, k in zip(hunts, dealt_order(hunts, rng)):
-                source = w["hunts"][k]
-                own = trains[w["runs"].index(source)]
-                r["new"] = [r["start"] + c - source["start"] for c in own]
+                r["source"] = w["hunts"][k]
             for r in hunts:
-                r["clicks"] = r.pop("new")
-                r["length"] = r["clicks"][-1] - r["start"]
+                r["length"] = r["start"] + r["source"]["own"][-1] - r["source"]["start"] - r["start"]
             new.append(dict(tag=w["tag"], runs=runs, hunts=hunts, starts=w["starts"]))
         for s, i, r in sorted(((r["start"], i, r) for i, w in enumerate(new) for r in w["hunts"]), key=lambda q: q[0]):
             leads = [q for j, c in enumerate(new) if j != i for q in [ahead(c, s)] if q]
             if leads and rng.random() < share:
                 _, companion = min(leads, key=lambda q: q[0])
-                goal = companion["clicks"][-1] + rng.uniform(0, 300) - s
+                goal = laid(companion)[-1] + rng.uniform(0, 300) - s
                 if 600 <= goal <= r["room"] and (longer or goal < r["length"]):
                     if goal > r["length"]:
-                        r["clicks"] = r["clicks"] + [s + r["length"] + q for q in range(1, int(goal - r["length"]) + 1)]
-                    r["clicks"] = r["clicks"][:bisect_right(r["clicks"], s + goal)] + [s + goal]
+                        r["clicks"] = laid(r) + [s + r["length"] + q for q in range(1, int(goal - r["length"]) + 1)]
+                    r["clicks"] = laid(r)[:bisect_right(laid(r), s + goal)] + [s + goal]
                     r["length"] = goal
         out.append((date, new))
     return out
+
+
+def laid(run):
+    """The made-up clicks of a run, laid out when first needed."""
+    if "clicks" not in run:
+        source = run["source"]
+        run["clicks"] = [run["start"] + c - source["start"] for c in source["own"]]
+    return run["clicks"]
 
 
 def dealt_order(hunts, rng):
@@ -94,10 +99,10 @@ def ahead(companion, s):
     if k < 0:
         return None
     run = companion["runs"][k]
-    latest = run["clicks"][bisect_right(run["clicks"], s) - 1]
-    if run["seen"] and not run["bad_start"] and s - latest <= 60 and s - run["start"] <= 3600:
-        return s - run["start"], run
-    return None
+    if not run["seen"] or run["bad_start"] or s - run["start"] > 3600:
+        return None
+    clicks = laid(run)
+    return (s - run["start"], run) if s - clicks[bisect_right(clicks, s) - 1] <= 60 else None
 
 
 def read(dates):
@@ -116,10 +121,43 @@ def read(dates):
     return rows, lengths
 
 
-def main():
+def build(job):
+    date, whales = rc.build(*job, 0)
+    for w in whales:
+        for r in w["runs"]:
+            r["own"] = w["t"][bisect_left(w["t"], r["start"]):bisect_right(w["t"], r["end"])]
+    return date, whales
+
+
+def load(path):
+    """Every date is built once, each by its own process."""
     lines = rc.CLOCKS.split("\n")[1:-1]
-    clicks = rc.load(sys.argv[1], {x for l in lines for x in l.split()[2::2]})
-    dates = [rc.build(clicks, l, 0) for l in lines]
+    clicks = rc.load(path, {x for l in lines for x in l.split()[2::2]})
+    with ProcessPoolExecutor() as pool:
+        return list(pool.map(build, [({t: clicks[t] for t in l.split()[2::2]}, l) for l in lines]))
+
+
+READY = {}  # the dates, handed to each process once
+
+
+def ready(dates):
+    READY["dates"] = dates
+
+
+def planted(job):
+    seen, longer, share = job
+    rng, got, n = random.Random(f"{longer} {share}"), [], []
+    for _ in range(WORLDS):
+        new = world(READY["dates"], share, longer, rng)
+        r, l = read(new)
+        got.append(fit(new, r, l))
+        n.append(sum(len(m) for per in r for m in per))
+    return (f"  {'sooner or later' if longer else 'sooner only    '} {share:4.0%}  {mean(n):5.1f}  {mean(got):+.3f}  {pstdev(got):.3f}  "
+            f"{mean(b >= seen for b in got):6.1%}")
+
+
+def main():
+    dates = load(sys.argv[1])
     lengths = {w["tag"]: [r["length"] for r in w["hunts"]] for _, ws in dates for w in ws}
     rows = [rc.rows_of(ws) for _, ws in dates]
     seen = fit(dates, rows, lengths)
@@ -129,18 +167,10 @@ def main():
         for k, (d, _) in enumerate(dates) if any(len(m) > 1 for m in rows[k])))
     print("no forecast for a first row: " + forecast(dates, rows, lengths, False))
     print("first rows from other dates: " + forecast(dates, rows, lengths, True))
-    rng = random.Random(11)
     print(f"planted effects, {WORLDS} worlds a line: rows, slope, sd, as high as seen or more")
-    for longer in (False, True):
-        for share in (0, .25, .5, .75, 1):
-            got, n = [], []
-            for _ in range(WORLDS):
-                new = world(dates, share, longer, rng)
-                r, l = read(new)
-                got.append(fit(new, r, l))
-                n.append(sum(len(m) for per in r for m in per))
-            print(f"  {'sooner or later' if longer else 'sooner only    '} {share:4.0%}  {mean(n):5.1f}  {mean(got):+.3f}  {pstdev(got):.3f}  "
-                  f"{mean(b >= seen for b in got):6.1%}")
+    with ProcessPoolExecutor(initializer=ready, initargs=(dates,)) as pool:
+        for line in pool.map(planted, [(seen, longer, share) for longer in (False, True) for share in (0, .25, .5, .75, 1)]):
+            print(line)
 
 
 if __name__ == "__main__":

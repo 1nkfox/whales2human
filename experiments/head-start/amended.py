@@ -122,29 +122,38 @@ def lowest(part, rng, n=999):
 def ruled(world, rows, weight, part, low, rng):
     """The frozen rule applied to a made-up world: both comparisons, verdict."""
     b = part[:, 0].sum() / part[:, 1].sum()
-    drawn = []
-    for _ in range(199):
-        new = {}
-        for d, D in world.dates.items():
-            new[d] = []
-            for i, w in enumerate(D.whales):
-                x, at = world.length[d][i].copy(), np.flatnonzero(w.hunt)
-                x[at] = x[at][deal(x[at], w.room[at], rng)]
-                new[d].append(x)
-        drawn.append(hs.slope(rows, new, weight))
-    both = hs.p_low(b, drawn) <= .05
-    if both:
-        drawn = []
-        while len(drawn) < 99:
-            shift = {d: shifts(len(D.whales), rng) for d, D in world.dates.items()}
-            far = world.rows(shift)
+    # whales with one row or none add nothing to the slope, so their hunts need no dealing
+    used = [(d, i, np.array([r[0] for r in v]), [r[2] for r in v]) for d in rows for i, v in hs.by_whale(rows[d]).items() if len(v) > 1]
+    plan = []
+    for d, i, x, h in used:
+        w = world.dates[d].whales[i]
+        at = np.flatnonzero(w.hunt)
+        plan.append((world.length[d][i][at], w.room[at], np.searchsorted(at, h), weight[d, i] * (x - x.mean()) / part[:, 1].sum()))
+
+    def dealt():
+        return sum(c @ y[deal(y, room, rng)][h] for y, room, h, c in plan)
+
+    def moved():
+        while True:
+            far = world.rows({d: shifts(len(D.whales), rng) for d, D in world.dates.items()})
             if sum(map(len, far.values())) >= 20:
-                drawn.append(hs.slope(far, world.length, weight))
-        both = hs.p_low(b, drawn) <= .10
+                return hs.slope(far, world.length, weight)
+
+    both = passes(b, dealt, 199, .05) and passes(b, moved, 99, .10)
     rest = (part[:, 0].sum() - part[:, 0]) / (part[:, 1].sum() - part[:, 1])
     if both and rest.max() < 0:
         return both, "yes"
     return both, "no" if low > hs.HALF else "open"
+
+
+def passes(b, draw, n, limit):
+    """Is (1 + draws at or below b) / (1 + n) at most the limit? Stops as soon as it cannot be."""
+    low = 0
+    for _ in range(n):
+        low += draw() <= b
+        if (1 + low) / (1 + n) > limit:
+            return False
+    return True
 
 
 def shifts(n, rng):
@@ -174,7 +183,7 @@ def block(job):
         low = lowest(part, rng)
         only_end = end_only(near, old_rows, old_weight, share, extend, rng)
         out.append((part[:, 0].sum() / part[:, 1].sum(), low, sum(map(len, rows.values())), only_end)
-                   + (ruled(world, rows, weight, part, low, rng) if k < RULED else (None, None)))
+                   + (ruled(world, rows, weight, part, low, np.random.default_rng([2528, line, k, 1])) if k < RULED else (None, None)))
     return line, out
 
 
