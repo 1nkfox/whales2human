@@ -29,11 +29,11 @@ Known versus hidden uses 1,412 pairs from 112 clips in eleven masks. Correct ver
 
 For different predicted names, draw independent uniform k-subsets within their reference banks. For the same name use one shared subset. Count strict wins by fixing the first nearest positive reference in distance order with index breaking ties. For that item and each additional selected item require negative-side distance strictly greater than this positive minimum. Choose the remaining k−1 items among eligible later indices. Reverse sides to count losses and split ties. The code uses integer combinations, checks both calculations against exhaustive small sets including ties, then averages probabilities. Shared subsets induce dependence between comparisons but leave expectations linear.
 
-This extends audiosupport 50811ec71. Galleryrare and galleryrange used another verifier and thinning within dates. Equal budgets here control candidate size in scoring, without balancing training, historical recording conditions or composition. The experiment cannot authenticate emitters.
+This extends audiosupport 373c99240. Galleryrare and galleryrange used another verifier and thinning within dates. Equal budgets here control candidate size in scoring, without balancing training, historical recording conditions or composition. The experiment cannot authenticate emitters.
 
 [Plan](id-audiosize-plan.md) · [Code](id_audiosize.py) · [Budgets](id-audiosize-support.csv) · [Ranks and support](id-audiosize-summary.csv) · [Worst supported omission contrasts](id-audiosize.txt)
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiosize.py ../inputs ../research-id-audioindependence/experiments/id-audioindependence-components.csv ../research-id-audiosupport/experiments/id-audiosupport-scores.csv | diff - experiments/id-audiosize.txt
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiosize.py ../inputs experiments/id-audioindependence-components.csv experiments/id-audiosupport-scores.csv | diff - experiments/id-audiosize.txt
 git diff --exit-code -- 'experiments/id-audiosize-*.csv'
 ```

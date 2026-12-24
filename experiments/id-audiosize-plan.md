@@ -1,6 +1,6 @@
 # Does nearest-example ranking survive equal reference budgets?
 
-Exploratory local study for @alitsvin after audiosupport 50811ec71. Galleryrare and galleryrange thinned another verifier's scoring history by date. This is a fixed-winner exact expectation for same-mask comparisons, including a common random subset for queries assigned to the same name.
+Exploratory local study for @alitsvin after audiosupport 373c99240. Galleryrare and galleryrange thinned another verifier's scoring history by date. This is a fixed-winner exact expectation for same-mask comparisons, including a common random subset for queries assigned to the same name.
 
 Freeze all 1,084 audiosupport rows (five dates, eleven single-name masks, original and hidden-component-purged histories, full and profile features). Rebuild #2130 earlier named feature banks and training-only scaling unchanged. Verify every nearest score. Never refit or change predicted names, thresholds or probabilities. For each mask and history retain k equal to the smallest training class size across all remaining labels. Uniform k-subsets without replacement independently by class, shared across every query for that class. Compare exact expected nearest-distance ordering with all references, normalized probability, raw logit and simply preferring the class with more references. Average rankings, never rank expected distances.
 
