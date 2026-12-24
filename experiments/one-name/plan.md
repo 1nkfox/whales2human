@@ -98,3 +98,7 @@ An earlier version asked p < .05 and gave 7.5% false yeses in 200 tables. We low
 ## Note added before the score
 
 Two of the 37 conversations of `sw061b00` (57 and 58) list only the wearer. So the numbers of the other whales run without a gap in all **35** conversations that have any, and number 2 is in all 35. The count above says 37 because an empty list has no gap. The program is unchanged.
+
+## Note added after the review (24 December 2026)
+
+"78 of 3,472 calls have no such row" holds for the match by time, but only 26 calls are missing from S19A. The other 52 are all the calls of tag `sw133a`. S01 gives their times 7,446.3 s later. 50 of them went to a wrong conversation of that tag. No count or score changes, see [followup.txt](followup.txt) and part F of [review_check.txt](review_check.txt). The text above and the program stay as they were scored.

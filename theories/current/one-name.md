@@ -1,8 +1,8 @@
 # T-2595 · Does one caller number stand for one whale?
 
-[#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595) · @NikitaZhidkov with Claude Code (Opus 5.6) · 24 December 2026 · exploratory, reused recordings
+[#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595) · @NikitaZhidkov with Claude Code (Opus 5.6) · 24 December 2026 · exploratory, reused recordings · [plan](../../experiments/one-name/plan.md) · [replay](../../experiments/README.md#one-name-one-whale)
 
-**Not across conversations.** On the tag of 2 March 2015, the numbers of the whales without the tag start again at 2 in each conversation. Four files of the dialogue table hold several conversations each, one of them 31. In those files "number 2" is many whales.
+**Not across conversations, on the tag of 2 March 2015.** There the numbers of the whales without the tag start again at 2 in each conversation. So "number 2" is not one fixed whale. It seems to pass between two or three voices, and the same whale can be number 2 again later. One file of the dialogue table holds 31 such conversations.
 
 **One result leans on this: [T-1752](joint-switch.md), whether two voices change their kind of coda together.** Half of its 3,164 pairs contain a step from one conversation into another. Read by conversation, its planned "not shown" (p .75) becomes a borderline "found" (p about .045). **We do not claim that voices change together.** Cutting the files at wrong moments gives such a p in 25 of 100 draws.
 
@@ -13,6 +13,8 @@
 A *coda* is a short pattern of clicks. The tables give each coda a caller number: 1 for the whale that wears the tag, 2, 3, 4 for the others. Whoever follows "number 2" through a file assumes that it is one whale.
 
 @crimeacs [found](https://github.com/DenisSergeevitch/whales2human/pull/2524#issuecomment-8021682523) that number 2 in file `sw061b00` seems to hold two voices. The table itself gives a simple reason. The file holds 37 conversations, which the annotators numbered in the column `Bout`.
+
+**Known before.** [T-417](quiet-recruit.md#correction-sw061b00-split-into-its-s01-sections-post-hoc) and [local-turn](../failed/local-turn.md) split `sw061b00` into three recording sections. [T-1809](../failed/five-brackets.md) noted that one file can span many conversations, and split by `Bout`. [T-711](role-renaming.md) showed that the two public tables agree on the numbers. [T-1866](tempo-agreement-scale.md) and [T-2307](two-animals-tempo.md) already read the retagged table by conversation. **New here:** the numbers start again, and what that does to T-1752.
 
 ## Do the numbers start again?
 
@@ -28,7 +30,22 @@ A *coda* is a short pattern of clicks. The tables give each coda a caller number
 | **The same other number** | **279 of 1,092 (26%)** | 11 of 32 (34%) | 360 of 678 (53%) |
 | Two different other numbers | 301 of 1,292 (23%) | 8 of 37 (22%) | 246 of 586 (42%) |
 
-By the rule fixed in advance this reads "numbers start again": 26% is less than 10 points above 23%. The table often misreads the pulse interval of whales without the tag ([T-748](audio-ipi.md)), so even one whale would not reach 100%. The comparisons are not independent: one conversation enters many of them. On the other tags the same number agrees 11 points more often. There a number may sometimes stay with a whale, but it is not safe to assume it.
+By the rule fixed in advance this reads "numbers start again": 26% is less than 10 points above 23%.
+
+**Is the measure good enough to tell?** The table often misreads the pulse interval of whales without the tag ([T-748](audio-ipi.md)), so even one whale would not reach 100%. The review of this page added the missing comparison, after the score: one number against itself *inside* one conversation.
+
+| One other number, its codas split in two halves | `sw061b` | Other tags |
+| --- | ---: | ---: |
+| Every second coda | 35 of 52 (67%) | 101 of 112 (90%) |
+| Earlier half against later half | 25 of 52 (48%) | 85 of 112 (76%) |
+| *For comparison:* same number, two conversations over 30 s apart | 279 of 1,092 (26%) | 360 of 678 (53%) |
+
+So the sound of a number holds better inside a conversation than between two. This supports the reading, but the measure is rough: two *different* numbers inside one conversation of `sw061b` also agree in 14 of 32 cases (44%).
+
+- **Short pauses are open.** The rule covered pauses over 30 s only. Under 30 s the same number agrees 13 points more often than another, from 32 pairs, with a range from −14 to +42. A whale may keep its number over a short pause.
+- **How many whales?** Middle values of number 2 in `sw061b003` gather near 2.6, 2.85 and 3.1 ms, and each comes back in several conversations. That fits a few whales taking the number in turn, not a new whale each time.
+- **Other tags.** In the other files the numbers run without a gap in 175 of 183 conversations with other whales. In five of the eight exceptions number 2 itself is missing, as if numbers ran on from an earlier conversation. The same number agrees 11 points more often than another. There a number may sometimes stay with a whale, but it is not safe to assume it.
+- The comparisons are not independent: one conversation enters many of them.
 
 **Where it matters.** In all other files of the dialogue table one file is one conversation.
 
@@ -39,7 +56,7 @@ By the rule fixed in advance this reads "numbers start again": 26% is less than 
 | `sw061b004` | 3 |
 | `sw100b003` | 3 |
 
-The retagged table (S19A) merges the first three into `sw061b00`.
+The retagged table (S19A) merges the first three into `sw061b00`. **For `sw100b003` nothing shows that number 2 changes whale.** It gives 3.16 and 3.17 ms in the two conversations we can measure, but number 3 gives 3.17 ms too, so the sound cannot tell there.
 
 ## What happens to T-1752
 
@@ -56,8 +73,7 @@ It follows each number from one coda to the next and asks if two numbers change 
 
 - **Planned verdict: undecided.** A "no" needed the range to end less than .089 above chance. It ended at .097.
 - **The negative value of 2 March came from the long steps.** The 1,545 pairs there with a step across conversations give −.104. The other 845 give +.020 (p .34). We looked at this after the score.
-- **"Not shown, p .75" can no longer count as evidence against a joint change.** Half of it was steps between conversations.
-
+- **"Not shown, p .75" can no longer count as evidence against a joint change.** Only 81 of 2,971 steps run from one conversation into another, but they are long, so 1,554 of the 3,164 pairs contain one.
 - **The other planned checks change nothing.** Leaving out one conversation gives −.044 to +.021. Without joint changes that wrong credits could make, 2 March stays at chance (−.136, after rotation −.120, p .64).
 
 ### Why the new p of .04 is no finding
@@ -76,7 +92,7 @@ We ran two more that compare numbers within a file, after the score. **Both stan
 | [T-1560](agreement-scale.md): whales of one episode use the same kind of coda, whether or not one has just called | .516 within 5 s, .510 elsewhere in the episode | .515 and .512, same verdict |
 | [T-1866](tempo-agreement-scale.md): codas of two whales within 5 s are closer in tempo than over 15 s apart | +.052 (+.020 to +.092) | +.044 (+.012 to +.087) |
 
-T-1866 lists one whale under two numbers as an open explanation. We did not test that.
+T-1866 leaves open that one whale was given two numbers. T-2307 tested that: it does not explain the result if it holds through a whole conversation. Single wrong numbers stay open.
 
 ## Does this explain the two voices in number 2?
 
@@ -84,21 +100,36 @@ T-1866 lists one whale under two numbers as an open explanation. We did not test
 
 ## What to do
 
-**Follow a number only inside one conversation.** For S19A use `Tag` with `Bout`. For the four S01 files above, take `Bout` from S19A by tag and time. The project's rule that a number is "local to a deployment" is too generous.
+**Follow a number only inside one conversation.** For S19A use `Tag` with `Bout`. For the four S01 files above, take `Bout` from S19A by tag and time. **This matching fails on tag `sw133a`:** all its 52 calls in S01 carry times 7,446.3 s later than in S19A, as @aumkara [found before](../failed/recipient-pace.md#may-12-clock-check). Match them by file name and click gaps. The project's rule that a number is "local to a deployment" is too generous.
 
 ## Could the test have seen it?
 
-On [made-up whales](../../experiments/one-name/synth.txt) with the real timetable, a joint change about as strong as on the other dates was found in 76% of tables. Without a link it gave a false yes in 4.8%, and in 8.5% if all whales share a mix of kinds that changes every minute. Reading by file cut a planted link by more than half (+.093 to +.038). It also gave false alarms in 20% of tables where each conversation only had its own mix of kinds. So the files could both hide a link and invent one.
+On [made-up whales](../../experiments/one-name/synth.txt) with the real timetable, the planned test found a joint change of +.093 on 2 March in 76% of tables. That matches the +.089 which T-1752 saw on the other dates. The same planted change gives only +.068 on the other dates, where the real value by conversation is +.108, so 76% may be too low for a link that strong.
+
+Without a link the planned test gave a false yes in 4.8%, and in 8.5% if all whales share a mix of kinds that changes every minute.
+
+Reading by file cut the planted link by more than half (+.093 to +.038). It also raised false alarms where each conversation only had its own mix of kinds: 20% of tables by file against 6% by conversation, over all dates and with the same limit of p < .05. So the files could both hide a link and invent one.
+
+## Method in full
+
+The plan links some rules of [T-1560](../../experiments/agreement-scale-plan.md) and [T-1752](../../experiments/joint-switch-plan.md) in place of writing them out. The review pointed this out. Here they are.
+
+- **Calls.** Rows of S01 with 3 clicks or more and no gap of zero. A second view of a call is dropped: same date and number of clicks, every gap within 2 ms, and either another tag, or the same file with a start less than 0.5 s away. This leaves 3,472.
+- **Kind of coda.** Over 10 clicks: one kind. Else the number of clicks and "regular" if the longest gap is under 1.5 times the shortest. If not regular, each gap is long or short, divided at the square root of longest times shortest.
+- **Voice.** One number in one file, or in one conversation, with 4 calls or more. **Step:** from one call of a voice to its next. **Pair:** two steps of two voices that share more than half of the shorter one.
+- **Score.** A logistic model gives the chance of a change from the log length of the step, being among the first three steps of the voice, and the log odds of the voice's own rate, (changes + ½) / (steps + 1). The score is the mean product of the two surprises over all pairs, scaled to a correlation.
+- **Chance.** Every voice but the first keeps its times. Its row of kinds starts at another place and wraps around.
+- **Pulse interval.** Values from 1 to 10 ms, at least 3 in a coda, the middle value of the coda. Then the middle value over 3 codas or more of a number in a conversation.
 
 ## Limits
 
 - Part of the answer was visible before the plan: the gapless numbers, and the pulse intervals of this file by eye.
-- 2 March 2015 is one date and one group of whales. The rule on numbers is shown for its tag. For other tags the evidence is weaker.
+- 2 March 2015 is one date and one group of whales. The rule on numbers is shown for its tag. For other tags the evidence is weaker (see above).
 - We did not measure how often a number holds two whales *inside* a conversation, or how often one whale has two numbers.
-- The conversations are the annotators' own. If a whale kept its number over a short pause, our cut threw good steps away.
-- 78 of 3,472 calls are missing from S19A. We gave them to the conversation nearest in time.
+- The conversations are the annotators' own. The authors do not document `Bout`. [T-1317](../failed/unanswered.md) already read it as a running number of conversations. If a whale kept its number over a short pause, our cut threw good steps away.
+- 78 of 3,472 calls had no match in S19A by time, and we gave them to the conversation nearest in time. **Corrected on 24 December 2026:** the plan and the first version of this page called all 78 missing. Only 26 are. The other 52 are the calls of `sw133a` with the shifted clock, and 50 of them went to a wrong conversation. Put right, no count or correlation changes (1,590 pairs, +.049, p .043), because each file of that tag is one conversation.
 - We checked three results. Many other programs read these files, and we did not go through them.
-- Our [second count](../../experiments/one-name/check.txt) shares no code but was written by the same agent. It checks arithmetic, not design.
+- A second agent of the same model [counted again](../../experiments/one-name/review_check.txt) from the plans, without our code, and got the same numbers (−.005, p .49 for the planned test). It narrowed several sentences here. No person has checked this work, and nobody listened to the sound.
 - Nothing here shows that a whale heard or answered another.
 
 **Next test.** The frozen two-voice rule of T-1752 on new dates where the caller of each coda is known, with conversations as the unit.
@@ -112,9 +143,11 @@ python3 -I experiments/one-name/one_name.py counts "$S01" "$S19A"
 python3 -I experiments/one-name/one_name.py synth  "$S01" "$S19A" 200   # about 20 minutes
 python3 -I experiments/one-name/one_name.py score  "$S01" "$S19A"       # about a minute
 python3 -I experiments/one-name/after.py "$S01" "$S19A"                 # chosen after the score, 3 minutes
-python3 -I experiments/one-name/check.py "$S01" "$S19A"                 # second count
+python3 -I experiments/one-name/check.py "$S01" "$S19A"                 # second count, same agent
+python3 -I experiments/one-name/review_check.py "$S01" "$S19A"          # the reviewer's count
+python3 -I experiments/one-name/followup.py "$S01" "$S19A"              # checks after the review
 ```
 
-Needs NumPy (run with Python 3.14.3 and NumPy 2.5.5). [Counts](../../experiments/one-name/counts.txt) · [score](../../experiments/one-name/output.txt) · [later checks](../../experiments/one-name/after.txt).
+Needs NumPy (run with Python 3.14.3 and NumPy 2.5.5). [Counts](../../experiments/one-name/counts.txt) · [score](../../experiments/one-name/output.txt) · [later checks](../../experiments/one-name/after.txt) · [after the review](../../experiments/one-name/followup.txt).
 
 Data: [S01](../../SOURCES.md#s01-dominica-dialogues) by Sharma and colleagues and [S19A](../../SOURCES.md#s19a-retagged-deployment) by Assayag, Gero, Paradise and Diamant. Both rest on recordings of the Dominica Sperm Whale Project. The test is @makifag's T-1752, unchanged.

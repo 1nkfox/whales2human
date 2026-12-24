@@ -1,5 +1,7 @@
 # T-1752 · Do two voices change the kind of coda together?
 
+**Added on 24 December 2026: the planned "not shown" (p .75) no longer counts as evidence against a joint change.** [T-2595](one-name.md) found that on 2 March 2015 the caller numbers start again in every conversation. This test followed them through whole files, and half of its pairs contain a step from one conversation into another. Read by conversation it gives +.049 (p about .045) over all dates and −.005 (p .51) for 2 March. That is no finding either: cuts at wrong moments give such a p in 25 of 100 draws. The numbers below are unchanged.
+
 **Not shown over all recordings, but a lead remains.** When one whale off Dominica changed its kind of coda, the other voices did not change at the same time more often than chance (correlation −.02, p .75). That was the planned test.
 
 One date, 2 March 2015, supplies three quarters of the pairs. **On the twelve other dates changes did come together** (+.09, p .003), mostly when just **two** voices were calling. We saw this after the result. It is a question for new recordings and not a finding.
@@ -42,7 +44,7 @@ All of this was looked at after the result, on the twelve other dates unless sta
 
 ## What to do next
 
-**Frozen for the next set:** episodes with exactly two voices, four calls or more each, the same steps, kinds, model and rotation, one-sided p with limit .05. It needs dates outside S01 with a caller for every call.
+**Frozen for the next set** (T-2595 advises to take one conversation, not one file, as the episode)**:** episodes with exactly two voices, four calls or more each, the same steps, kinds, model and rotation, one-sided p with limit .05. It needs dates outside S01 with a caller for every call.
 
 The table above counts voices with four calls or more, so some of its episodes hold a third voice with fewer. **Exactly two voices** is stricter. On the spent dates it gives +.185 on the twelve other dates (43 episodes, 385 pairs, p .003), +.247 on the seven named above (336 pairs), +.006 on 2 March (8 episodes, 122 pairs, p .48) and +.138 on all dates (507 pairs, p .008). These are the dates that suggested the rule, so they cannot confirm it.
 

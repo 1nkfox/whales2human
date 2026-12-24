@@ -45,6 +45,7 @@ This fits #1530 (open on 22 December), where about two thirds of an apparent eff
 ## Limits
 
 - Caller labels are retrospective. One whale credited with two voices would raise agreement inside an episode.
+- Four files hold several conversations, and in the largest the caller numbers start again in each. [T-2595](one-name.md) read this test by conversation: .515 within 5 s against .512 elsewhere, same verdict.
 - Callers are not linked across episodes, so the day comparison may include the same whale. The step from day to episode is then larger than shown.
 - The table is a partial annotation, and a call in it was not necessarily heard. Excerpts were chosen by people.
 - Only the kind was tested. Whales may still adjust tempo or timing to each other.
