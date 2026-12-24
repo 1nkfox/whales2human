@@ -255,12 +255,15 @@ def main():
             print(f"{name}: {'all dates' if d == 'all' else 'without ' + t.m.DEV[d]}, {keep.sum()} cases, real {r:+.3f} (odds x{np.exp(r):.2f}), "
                   f"drawn median {np.median(s):+.3f}, lowest {s.min():+.3f}, no higher than the real one {(s <= r).sum()} of {a.worlds}", flush=True)
         return
-    out, low, links, sixty = Counter(), 0, [], 0
+    out, low, links, sixty, lost = Counter(), 0, [], 0, []
     for k in range(a.worlds):
         rng = np.random.default_rng([k, int(100 * a.link), a.shared])
         y = t.draw(w, a.shared, rng)
         if a.gain_only:
-            low += t.gains(y, [np.arange(len(y))], t.start(y))[0].mean() <= real.mean()
+            try:
+                low += t.gains(y, [np.arange(len(y))], t.start(y))[0].mean() <= real.mean()
+            except np.linalg.LinAlgError:            # the logistic fit of this world has no solution in 60 steps
+                lost.append(k)
             sixty = low if k == 59 else sixty
             continue
         v, g = t.verdict(y, rng)
@@ -268,7 +271,7 @@ def main():
         low += g <= real.mean()
         links.append(t.link(y))
     if a.gain_only:
-        print(f"{name}: effect {w:.2f}, gain no better than the real one {low} of {a.worlds}, {sixty} of the first 60", flush=True)
+        print(f"{name}: effect {w:.2f}, gain no better than the real one {low} of {a.worlds}, {sixty} of the first 60" + (f", not fitted {len(lost)}: {lost}" if lost else ""), flush=True)
         return
     print(f"{name}: effect {w:.2f}, link reached {np.median(links):+.3f}, SUPPORT {out['SUPPORT']}, INCONCLUSIVE {out['INCONCLUSIVE']}, "
           f"FAIL {out['FAIL']} of {a.worlds}, gain no better than the real one {low}", flush=True)
