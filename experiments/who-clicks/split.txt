@@ -29,3 +29,6 @@ trains that may be one of two of one male, three or more hydrophones agree: 512
   perhaps, only three hydrophones heard both and two agree: right in 100 of 120, 83.3%
   the rest: right in 1976 of 2349, 84.1%
   no train that may be one of two of one male: right in 1739 of 2071, 84.0%
+5. falling silent together
+  either order: the two may be one male, in a minute that has both, in 0 of 84 pairs
+  in order: the two may be one male, in a minute that has both, in 0 of 70 pairs

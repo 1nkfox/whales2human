@@ -86,6 +86,11 @@ def count(table, late_table):
         for name, k in (("all", right >= 0), ("one male twice, four or more hydrophones agree", same >= 4), ("perhaps, three agree", (both >= 4) & (same == 3)),
                         ("perhaps, only three hydrophones heard both and two agree", (both < 4) & (same >= 2)), ("the rest", two), ("no train that may be one of two of one male", whole)):
             print(f"  {name}: right in {right[k].sum()} of {k.sum()}" + (f", {right[k].mean():.1%}" if k.any() else ""))
+    print("5. falling silent together")
+    for name, after in (("either order", 0), ("in order", q.CLOSE)):
+        both = [(q.A[x][5], q.A[y][5]) for x, y, _, one in q.couples(True, False, after) if one]
+        may = [any(same >= 3 and n >= 4 for k in a.keys() & b.keys() for same, n in [one_place(a[k], b[k])]) for a, b in both]
+        print(f"  {name}: the two may be one male, in a minute that has both, in {sum(may)} of {len(may)} pairs")
 
 
 if __name__ == "__main__":
