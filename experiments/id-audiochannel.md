@@ -47,6 +47,8 @@ Crops can overlap, and each cohort covers one date.
 
 [Disjoint clicks](id-audiopairs.md) retain a within-recording match. Across eight equally weighted episodes a profile matched the other channel of the same coda in 91.62% of two-choice comparisons versus 84.78% for received level. These scores do not measure identity accuracy.
 
+[Earlier-window control](id-audiobackground.md) on 231 matched comparisons across six episodes gives 92.97% with pulses versus 56.93% with windows 30 ms earlier. Unmarked signals may remain.
+
 ## Replay
 
 [Plan c66cc74e8](id-audiochannel-plan.md) · [Code](id_audiochannel.py)

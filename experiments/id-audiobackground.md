@@ -21,8 +21,8 @@ The guards cover the 218 timed S19A rows and detector peaks in each crop. Unmapp
 
 ## Local replay
 
-[Code](id_audiobackground.py) · [Window exclusions](id-audiobackground-windows.csv) · [Matched scores](id-audiobackground-pairs.csv) · [Episode rates and omissions](id-audiobackground-summary.csv). Inputs are checked against the local manifests and hashes from audiochannel 1c8781c79 and audiopairs c498ef2b1. The script verifies both original split scores on all 459 pairs.
+[Code](id_audiobackground.py) · [Window exclusions](id-audiobackground-windows.csv) · [Matched scores](id-audiobackground-pairs.csv) · [Episode rates and omissions](id-audiobackground-summary.csv). Inputs are checked against the local manifests and hashes from audiochannel 1c8781c79 and audiopairs eff5c0781. The script verifies both original split scores on all 459 pairs.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiobackground.py ../inputs ../research-id-audiochannel/experiments ../research-id-audiopairs/experiments/id-audiopairs-pairs.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiobackground.py ../inputs experiments experiments/id-audiopairs-pairs.csv
 ```
