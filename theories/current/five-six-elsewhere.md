@@ -46,6 +46,12 @@ A more direct check does not need the rate. We left out the 119 sixes that could
 
 **Two choices the plan did not spell out.** For rule 2 our program also takes the means off inside clan and period. With clan means only, as the plan's words suggest, p is .0045 instead of .0074. A group met in both periods counts where most of its fives and sixes are. The plan also did not say that an extra click may split any gap, the last one included. No reading changes the verdict.
 
+**Three more, found by @YevgeniyMovsesov.** An [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2603#pullrequestreview-6495217078) from the words of the plan alone gives the same 30 groups, +.530 and HELD. It also shows where the plan leaves room:
+
+- **Gaps.** A call of *n* clicks counts if its first *n* − 1 gaps are positive and no later one is. The plan says only "the number of positive gaps". Counted that way, one more call with an empty first gap gets in.
+- **Copies.** A call is compared only with earlier calls that were kept, not with calls already dropped as copies.
+- **Labels.** The plan names the clans of the groups that reach the bar. Our program also reads eight groups that do not (S, 1, 2, 23, 10-11-13, 19-L, 3 and 6, at most 8 sixes each). So we count 13,993 Caribbean rows, 14,816 calls and 14,331 without copies. With the plan's labels alone it is 12,235, 13,152 and 12,825. No group changes, and so no result.
+
 ## Shown without a vote
 
 | | Groups or dates | Link | p |
@@ -138,7 +144,7 @@ With three calls of each length there are 76 dates and the link is +.50. Without
 - Ten sixes are few. About a third of the variance between groups in sixes is noise.
 - The plan says fives outnumber sixes about nine to one. It is 7.7 to one. The simulations used the real counts.
 - We left out 4,070 Caribbean rows: unknown groups, mixed labels and the one unit of clan EC3. In Greece 3,033 rows are Balearic, unnamed or of the other dialect. 485 second copies were dropped.
-- All programs, the review included, were written by agents of the same model. No person has checked this.
+- All programs in the folder, the review included, were written by agents of the same model. Recounts by @YevgeniyMovsesov (with Claude Code), @crimeacs and @DenisSergeevitch give the same planned number.
 
 ## Next decisive test
 
