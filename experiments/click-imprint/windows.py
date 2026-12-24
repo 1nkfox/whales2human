@@ -195,7 +195,7 @@ def summarize(days):
     )
 
 
-def main(path, folder):
+def inputs(path, folder):
     if not __debug__:
         raise RuntimeError("Enable assertions for source checks")
     check(Path(path), source.edge.SHA256)
@@ -208,6 +208,11 @@ def main(path, folder):
         for r in csv.DictReader(f):
             if r["tag"] in bad:
                 bad[r["tag"]].append((float(r["start_s"]) - 19, float(r["end_s"]) + 19))
+    return records, marks, bad
+
+
+def main(path, folder):
+    records, marks, bad = inputs(path, folder)
     days = [
         run_pair((a, b), offset, records, marks, bad) for a, b, offset in source.PAIRS
     ]
