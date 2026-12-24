@@ -75,6 +75,8 @@ With 15 fast and 30 slower encounters, a tie as strong as on the tags (.9 agains
 
 The limits come from 70 such pictures of calls with a line, from the first ten deployments. They keep all 33 that look like calls, 13 of 14 that we could not judge and 5 of 23 that do not look like calls. The two knocks have 470 and 1,100 times as much low sound, every other call 70 times at most. For the blind look above, the agent also sees a spectrogram of each voting call, from 1.5 s before to 3 s after it starts, and writes down "call" or "not clear". The page gives the count with clear calls only beside the main one.
 
+*Note of 00:12 UTC, 24 December, after thirteen deployments, before any direction was counted:* three side counts without a vote. (a) Fast calls of exactly five clicks alone, since off Dominica the fast calls that go with the way down are mostly calls of five even clicks (5R1, T-1947). (b) Encounters that have both kinds of call, side by side. (c) The count without the checks of beat.py. The second program now adds up its table faster. Its numbers are the same.
+
 ## What could fool it
 
 | Rival | Guard |

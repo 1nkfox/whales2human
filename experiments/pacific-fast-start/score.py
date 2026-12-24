@@ -28,9 +28,9 @@ def whale(r):
     return num(r["beat"]) < BEAT and num(r["clean"]) >= CLEAN and num(r["low_db"]) < KNOCK
 
 
-def readable(r, side="after", z=Z):
+def readable(r, side="after", z=Z, whales=True):
     return (num(r[side + "_z"]) >= z and num(r[side + "_null_z"]) < Z and num(r[side + "_n"]) >= CLICKS
-            and max(abs(num(r[side + "_from_s"])), abs(num(r[side + "_to_s"]))) >= REACH and whale(r))
+            and max(abs(num(r[side + "_from_s"])), abs(num(r[side + "_to_s"]))) >= REACH and (whale(r) or not whales))
 
 
 def encounters(R):
@@ -123,6 +123,9 @@ def main(d, count):
     diff = lambda e: None if mean(e, True, down) is None or mean(e, False, down) is None else mean(e, True, down) - mean(e, False, down)
     lo, hi = boot(E, diff); print(f"  difference {100 * diff(E):+.0f} points ({100 * lo:+.0f} to {100 * hi:+.0f})")
 
+    both = [e for e in E if len({float(r["opening_ms"]) < FAST for r in e}) == 2]; pair = [tuple(down(next(r for r in e if (float(r["opening_ms"]) < FAST) == k)) for k in (True, False)) for e in both]
+    print(f"\nEncounters with both kinds, first calls: {len(pair)}. Only the fast caller sinks {pair.count((True, False))}, only the slower {pair.count((False, True))}, both {pair.count((True, True))}, neither {pair.count((False, False))}")
+
     print("\nAt the same echo delay (deeper or steeper callers have longer delays), all scored calls:")
     for lo, hi in ((30, 100), (100, 200), (200, 400), (400, 1200)):
         x = [r for r in S if lo <= float(r["after_delay_ms"]) < hi]; t = {k: [r for r in x if (float(r["opening_ms"]) < FAST) == k] for k in (True, False)}
@@ -143,6 +146,8 @@ def main(d, count):
     for f in (400., 600.): line(f"fast below {f:.0f} ms", S, fast=f)
     line("stronger lines, z from 8", [r for r in S if readable(r, z=8)])
     line("single calls too", [r for r in C if readable(r)])
+    line("fast calls of five clicks only", [r for r in S if float(r["opening_ms"]) >= FAST or int(r["clicks"]) == 5])
+    line("without the checks of beat.py", [r for r in C if readable(r, whales=False) and int(r["near"]) >= BOUT])
     line("echo later than 60 ms", [r for r in S if float(r["after_delay_ms"]) >= 60])
     for s in sorted({site(r["recorder"]) for r in S}): line("only " + s, [r for r in S if site(r["recorder"]) == s])
     enough = [r for r in C if num(r["after_n"]) >= CLICKS and num(r["after_to_s"]) >= REACH and int(r["near"]) >= BOUT and whale(r)]

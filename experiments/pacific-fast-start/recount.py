@@ -105,9 +105,10 @@ def echo_table(level, own_t, own_s, t, s, back):
             j = round((w - u) * step / .002)
             if -40 < j < far + 40:
                 a, b = (j - 3, j + 15) if not back else (j - 16, j + 2); row[max(0, a):max(0, b + 1)] = np.nan
-        for m, j in enumerate(DELAY):
-            mid = row[j - 1:j + 2]; side = np.r_[row[max(5, j - 16):j - 4], row[j + 14:j + 26]]
-            if np.isfinite(mid).sum() >= 2 and np.isfinite(side).sum() >= 8: out[q, m] = np.nanmean(mid) - np.nanmean(side)
+        here = np.isfinite(row); many = np.r_[0, np.cumsum(here)]; total = np.r_[0, np.cumsum(np.where(here, row, 0))]
+        def part(a, b): return total[b] - total[a], many[b] - many[a]
+        (mid, n), (left, nl), (right, nr) = part(DELAY - 1, DELAY + 2), part(np.maximum(5, DELAY - 16), DELAY - 4), part(DELAY + 14, DELAY + 26)
+        good = (n >= 2) & (nl + nr >= 8); out[q, good] = mid[good] / n[good] - (left + right)[good] / (nl + nr)[good]
     return out
 
 
