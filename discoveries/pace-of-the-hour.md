@@ -1,4 +1,4 @@
-# NEW · In the Gulf of Mexico another whale's clicks foretell a whale's pace as well as its own do
+# T-2560 · In the Gulf of Mexico another whale's clicks foretell a whale's pace as well as its own do
 
 Hunting sperm whales click about twice a second. **In the Gulf of Mexico one whale's pace says as much about another whale ten minutes later as that whale's own pace does:** +0.48 (0.18 to 0.68) against +0.44 (0.13 to 0.67), where 1 is the same pace and 0 is that of strangers. Up to some eight minutes ahead its own pace is still somewhat better, for example +0.53 against +0.42 after five. **It is no sign that they listen.** Whales that had already fallen silent foretell the pace just as well, so the pace seems to belong to the hour.
 
