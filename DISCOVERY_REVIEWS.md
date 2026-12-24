@@ -3718,3 +3718,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#1836](https://github.com/DenisSergeevitch/whales2human/pull/1836). No discovery changed. [T03 · Anticipated ending](theories/failed/anticipated-ending.md) finds that a caller's remaining duration can be forecast at its third click (+21.0%, +18.7%, exploratory, spent dates, mostly opening span) and that this forecast does not help predict the tag wearer's next start (−1.34%, −0.01%). No check is claimed: the caller pattern sits beside W04 on reused dates and the listener forecast failed.*
 
+*Reviewed 2026-12-23 in [#1870](https://github.com/DenisSergeevitch/whales2human/pull/1870). No discovery changed. [Slow clicks after the last hunting click](theories/failed/slow-click-surfacing.md) were planned as a test for the caller stage, check "held", and failed: 4 of 17 cases without hunting for ten minutes against 20% of matched silences, p .24. No progress check moves.*
+
