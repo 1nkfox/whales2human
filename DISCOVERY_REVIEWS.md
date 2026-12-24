@@ -4136,4 +4136,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
 
-*Reviewed 2026-12-24 in [#2626](https://github.com/DenisSergeevitch/whales2human/pull/2626). No discovery changed and the progress bar is unchanged. [The link between two whales' pauses](theories/failed/coda-delay.md) at r = .938 comes from the choice of pairs. The joint starts behind it are real, already on record in T-737, and rest on reused dates.*
+*Reviewed 2026-12-24 in [#2626](https://github.com/DenisSergeevitch/whales2human/pull/2626). No discovery changed and the progress bar is unchanged. [The link between two whales' pauses](theories/failed/coda-delay.md) at r = .938 mostly reflects how close the chosen pairs are, since unlinked whales give .910 in pairs that close. The joint starts behind it are real, already on record in T-737, and rest on reused dates.*
