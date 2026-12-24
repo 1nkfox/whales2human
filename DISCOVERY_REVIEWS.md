@@ -4088,6 +4088,7 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#1962](https://github.com/DenisSergeevitch/whales2human/pull/1962). No discovery changed. [One adjacent exchange](theories/failed/restart-exchange.md) can change two performance checks on reused records. Actual label errors and arrivals remain unverified. No progress check passed.*
 
+*Reviewed 2026-12-24 in [#2468](https://github.com/DenisSergeevitch/whales2human/pull/2468). No discovery changed and the progress bar is unchanged. [The published "accent" test](theories/failed/whale-accent.md) calls one whale on two days different in 23 of 47 comparisons. It is not in the discovery table. This does not show that whales lack an accent. Corrected the same day after a review: an effect of the day itself is not shown.*
 *Reviewed 2026-12-23 in [#1967](https://github.com/DenisSergeevitch/whales2human/pull/1967). No discovery changed. [Gulf bend](theories/failed/gulf-bend.md) reversed two seconds from the tag-on difference on one reused date. No listener check passed.*
 *Reviewed 2026-12-23 in [#1972](https://github.com/DenisSergeevitch/whales2human/pull/1972). No discovery changed. [Updating B’s history](theories/failed/buzz-feedback.md) left 46.8% of the small gain in placement on reused records. No verified arrivals or new progress check.*
 

@@ -49336,6 +49336,25 @@ python -I experiments/neighbour_style_power.py experiments/neighbour_style_point
 
 Expect **42 points per panel** with overlaps matching to .000, then **r −0.338, published test p 0.028, relabelling two-sided p 0.315** and **+8.8%, p 0.318**. `neighbour_style_power.py` needs NumPy and SciPy and finds a true slope as large as the published one in **27%** of worlds, 2.7 times as large in 79%. The control and the power check take one to two minutes each, the rest seconds.
 
+## Whale accent
+
+[Page](../theories/failed/whale-accent.md) · [Plan and gate](whale-accent/plan.md). Python 3.10+, `numpy` 2 and `openpyxl` 3.1 for
+the first program, nothing for the second. Keep the inputs outside the repository.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+python3 -I experiments/whale-accent/run.py "$D/DominicaCodas.csv" "$D/Results.xlsx" gate
+python3 -I experiments/whale-accent/run.py "$D/DominicaCodas.csv" "$D/Results.xlsx" score
+python3 -I experiments/whale-accent/posthoc.py "$D/DominicaCodas.csv" "$D/Results.xlsx"
+python3 -I experiments/whale-accent/check.py "$D/DominicaCodas.csv" "$D/Results.xlsx"
+```
+
+The gate takes about a minute on four cores, the score 40 seconds, the others under 15. Expected output is in
+[gate.txt](whale-accent/gate.txt), [score.txt](whale-accent/score.txt), [posthoc.txt](whale-accent/posthoc.txt) and
+[check.txt](whale-accent/check.txt). `check.py` was written from the plan alone by a separate agent that saw no results. All counts
+and all whole-day distances agree, and the class means differ by less than .01.
+
 ## Identity near
 [Finding](../theories/current/identity-near.md) · [plan](identity-near-plan.md). Needs Python 3.10 or later with NumPy and `rdata`, and `pacific_coda_data.csv` and `Figure4_Data.RData` from
 [S02](../SOURCES.md#s02-pacific-codas). Run from the repository root with both files in `$D`.
