@@ -96,6 +96,10 @@ def main():
     rng = random.Random(3)
     gap = sorted(statistics.fmean(rng.choices(list(x.values()), k=len(x))) - statistics.fmean(rng.choices(y, k=len(y))) for _ in range(10_000))
     print(f"  2017-2018 less 2019-2020: {statistics.fmean(x.values()) - statistics.fmean(y):+.3f} ({gap[250]:+.3f} to {gap[9750]:+.3f})")
+    p, q = ([v[0] for k, v in daily(r).items() if k[:3] == "ble"] for r in (new, old))
+    r2 = random.Random(4)
+    g = sorted(statistics.fmean(r2.choices(p, k=len(p))) - statistics.fmean(r2.choices(q, k=len(q))) for _ in range(10_000))
+    print(f"  asked for in review, days of ble alone, {len(p)} and {len(q)}: {statistics.fmean(p) - statistics.fmean(q):+.3f} ({g[250]:+.3f} to {g[9750]:+.3f})")
     whales = sorted({w for r in new for w in r[1:3]})
     real, null = statistics.fmean(x.values()), []
     for _ in range(2000):

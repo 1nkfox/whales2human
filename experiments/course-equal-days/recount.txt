@@ -17,4 +17,5 @@ Chosen after the score. Common velocity, range repaired, every day alike
   middle day +0.356  five highest: wil20181014 +3.00 (1), wil20180502 +2.39 (8), ble20171225 +1.18 (3), ble20180428 +1.08 (12), ble20180710 +0.96 (14)
   2019-2020: 31 days, 19 above 0, middle day +0.068
   2017-2018 less 2019-2020: +0.407 (+0.046 to +0.804)
+  asked for in review, days of ble alone, 23 and 24: +0.278 (-0.037 to +0.609)
   each track's direction flipped at random, 2,000 times: 95% within -0.292 to +0.313, 0 reach +0.466
