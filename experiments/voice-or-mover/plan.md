@@ -15,7 +15,7 @@ We looked for a toothed whale first (24 December 2026: Dryad, Zenodo, Figshare, 
 | Open data | Why it cannot answer this |
 | --- | --- |
 | [Beaked whales](https://doi.org/10.5061/dryad.gqnk98sm0) | A table by the minute, and only two pairs with tags at once |
-| Long-finned pilot whales ([Visser 2017](https://doi.org/10.5061/dryad.6rj64), [Kok 2020](https://doi.org/10.1242/jeb.214825)) | First: one tag per group. Second: three pairs, no open file found |
+| Long-finned pilot whales ([Visser 2017](https://doi.org/10.5061/dryad.6rj64), [Kok 2020](https://doi.org/10.1242/jeb.207878)) | First: one tag per group. Second: three pairs, no open file found |
 | [Risso's dolphins](https://doi.org/10.5061/dryad.vmcvdnd1x) | A 32 KB model table, no tracks of companions |
 | Humpback whales ([S2408H](../../SOURCES.md#s2408h-humpback-calls-on-several-tags), [Zeh 2024](https://doi.org/10.5061/dryad.w9ghx3fw2)) | Five and seven groups. Calls, but no tracks in the files |
 | [Humpback mothers and calves](https://doi.org/10.5061/dryad.98sf7m0jd) | One pair with sound tags, not used by its authors for calls |
@@ -131,3 +131,5 @@ Nothing here shows anything about sperm whales. A **yes** would mean that this c
 - Calls that mark the start of a restless spell look like calls that are answered. The rule catches most of our made-up ones, not every one possible.
 - Animals without a collar, and calls not marked, are missing.
 - Two families only. One was followed in two years.
+
+**Note, 24 December 2026, before the score.** The link to Kok 2020 pointed to a wrong DOI in the first version. Nothing else changed.
