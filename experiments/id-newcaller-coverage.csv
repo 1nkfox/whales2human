@@ -1,0 +1,17 @@
+status,level,queries,dates,ids,cells
+all,all,2676,56,30,255
+all,competitive,1943,42,20,138
+all,valid,1942,42,20,137
+all,mixed,280,7,12,9
+known,all,1610,42,18,129
+known,competitive,1407,39,16,109
+known,valid,1406,39,16,108
+known,mixed,205,7,8,9
+first,all,793,20,30,74
+first,competitive,417,8,8,18
+first,valid,417,8,8,18
+first,mixed,63,3,3,5
+other,all,273,24,16,70
+other,competitive,119,13,8,20
+other,valid,119,13,8,20
+other,mixed,12,4,4,4
