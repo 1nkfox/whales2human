@@ -46219,6 +46219,17 @@ beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
 
+## T-2041 · Close-start timestamp precision
+
+[Result](../theories/failed/close-start-precision.md) · [Plan and controls](close-start-precision/plan.md) · @SeiOkami · [PR #2041](https://github.com/DenisSergeevitch/whales2human/pull/2041). Uses the pinned S01 dialogue table and committed date map. The input remains outside the checkout under `$D/S01/`.
+
+```sh
+python -I experiments/close-start-precision/score.py "$D/S01/sperm-whale-dialogues.csv"
+python -I experiments/close-start-precision/check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 901 F2 opportunities across all 13 dates, including the six previously scored dates. The contrast uses seven development dates, with 714 pairs before removing duplicate views and 689 afterward. Expect 24/232 close versus 17/457 farther joint outcomes and an equal-date mean of +3.943 pp. The earlier 907 overall, 695 development pairs after copy removal, 17/463 farther joints and +3.962 pp are superseded as replay expectations. Zero-origin q = 0.1, 1, 2, 5 and 10 ms remains positive; matched phase-control lower percentiles are 100, 100, 100, 51.952 and 53.954. The 20 and 50 ms grids are stress-only. Both programs report leave-one-date-out results. The scorer also prints locators for new ties and reversals.
+
 ## T-2001 · Stereo pulse shape
 
 [Plan](s07-pulse-shape-plan.md) · [Result](../theories/failed/stereo-pulse-shape.md) · [PR #2001](https://github.com/DenisSergeevitch/whales2human/pull/2001). Uses only already-spent S07 clips 1204–1422 except 1390 (one sw061b deployment) and S19A lines 2–219 at the checksums in `stereo-caller-label.sha256`. Keep `S07/*.wav` and the pinned retagged CSV under an external `D` in the paths the commands expect. Python 3.11+ with NumPy and SciPy.
