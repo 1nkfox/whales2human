@@ -49833,3 +49833,18 @@ python tools/s06.py check "$D/S06"  # under a minute; ends with "0 listed errors
 S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_depth.py "$D/S06"   # an old program; 13 lines on stderr name the repairs
 ```
 
+## T-2628 Longer is faster in Risso's dolphins
+
+[Result](../theories/current/dolphin-buzz-law.md) · [plan](dolphin-buzz-law/plan.md) · [program](dolphin-buzz-law/score.py), [output](dolphin-buzz-law/output.txt), [made-up dolphins](dolphin-buzz-law/synth.txt) · [after the score](dolphin-buzz-law/after.py), [output](dolphin-buzz-law/after.txt) · [second count](dolphin-buzz-law/check.py), [output](dolphin-buzz-law/check.txt) · [review](dolphin-buzz-law/review_check.py), [output](dolphin-buzz-law/review_check.txt) · [effect of the place](dolphin-buzz-law/position.py), [output](dolphin-buzz-law/position.txt). Python 3.11 or newer with numpy. `check.py` and `position.py` also need pandas, openpyxl and statsmodels, `review_check.py` needs openpyxl. `$F` is `Grampus_griseus_pulsed_sound_discrimination.xlsx` of [S1767C](../SOURCES.md#s1767c-click-times-outside-s429c), SHA-256 `780b6f6aad0d5de3b8dd3c961b84641af075170ad631a896631773637c6c7a21`. The programs do not check it.
+
+```sh
+shasum -a 256 "$F"
+python3 -I experiments/dolphin-buzz-law/score.py synth
+python3 -I experiments/dolphin-buzz-law/score.py score "$F"
+python3 -I experiments/dolphin-buzz-law/after.py "$F"
+python3 -I experiments/dolphin-buzz-law/check.py "$F"
+python3 -I experiments/dolphin-buzz-law/review_check.py "$F"
+python3 -I experiments/dolphin-buzz-law/position.py "$F"
+```
+
+Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: undecided`, `TEST 2: undecided` and, in the review, ceilings of 17.1, 19.2 and 26.2%. Each takes about a minute or less. Fixed seeds, no manual step. The word "burst" in the outputs means a listed call.
