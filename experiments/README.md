@@ -51024,6 +51024,21 @@ They take 4, 15, 5 and 35 seconds, 3 and about 10 minutes, and 15 seconds, and p
 
 Expect 21 trains, 96 pairs of intervals, r = +0.913, following +0.415 against +0.221 by chance (p 0.1137) and `VERDICT: NOT SHOWN`. `followup.py` and `review_check.py` give UNDECIDED once the odd interval of train 14 is repaired, and 16 of 18 trains of two animals where `score.py` prints 15 of 17.
 
+## T-2675 Do calls name the listener?
+
+[Result](../theories/current/bat-listener-names.md) · [plan](bat-listener-names/plan.md) · [program](bat-listener-names/bat_names.py), [score](bat-listener-names/score.txt), [made-up signs and worlds](bat-listener-names/calibration.txt) · [published kind of test](bat-listener-names/published_style.py), [output](bat-listener-names/published_style.txt) · after the score: [attempts to break it](bat-listener-names/checks.py), [output](bat-listener-names/checks.txt), [second count](bat-listener-names/recount.py), [output](bat-listener-names/recount.txt) · [check by a second agent](bat-listener-names/check.py), [output](bat-listener-names/check.txt) · [near and far pairs](bat-listener-names/gap.py), [output](bat-listener-names/gap.txt).
+
+Python 3.12 and NumPy 2.5.5. `$DATA` holds `Annotations.csv` and `FileInfo.csv` of [SBAT](../SOURCES.md#sbat-egyptian-fruit-bat-calls), SHA-256 in the plan. How to make `young.csv` and `young.npz` from the public archive (about 330 MB pass, 20 minutes) is in the [notes of the folder](bat-listener-names/README.md).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/bat-listener-names/bat_names.py score young.csv young.npz        # score.txt, 15 seconds
+python3 -I experiments/bat-listener-names/check.py "$DATA" young.csv young.npz          # check.txt, 4 minutes
+python3 -I experiments/bat-listener-names/gap.py young.csv young.npz                    # gap.txt, 1 to 2 minutes
+```
+
+Expect `1 STRICT TEST: share right 0.5679, chance 0.4997 (sd 0.0202), p 0.0010`, `4 THE LISTENER'S OWN VOICE IN THE CALL: share right 0.5867` and, from the check, `pairs 0 to 120 s apart 0.5186`. Fixed seeds, no manual step.
+
 ## T-2496 Passing strangers
 
 [Result](../theories/current/passing-strangers.md) · [plan](passing-strangers/plan.md) · [program](passing-strangers/passing.py), [output](passing-strangers/output.txt), [made-up worlds](passing-strangers/test.txt), [counts before the score](passing-strangers/counts.txt) · [after the score](passing-strangers/attack.py), [output](passing-strangers/attack.txt) · [second count](passing-strangers/recount.py), [output](passing-strangers/recount.txt) · [review](passing-strangers/check.py), [output](passing-strangers/check.txt) · [after the review](passing-strangers/followup.py), [output](passing-strangers/followup.txt) · [after the second review](passing-strangers/second_review.py), [output](passing-strangers/second_review.txt). Python 3.11 or newer, standard library only.

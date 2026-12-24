@@ -1,12 +1,12 @@
-# T-2675 · A bat's call does differ by the bat it is meant for, but we cannot call that a name
+# T-2675 · A bat's calls to two partners differ a little within the hour, but that is not shown to be a name
 
-**The claim holds on new animals and under a much stricter test.** We took two calls of one fruit bat, minutes apart, in the same situation, at the same microphone, to two different partners. A program that had never heard that night put the pair the right way round in **56.8%** of cases, against 50% by chance (p = .001).
+**The difference is there on new animals and under a stricter test.** We took two calls of one fruit bat to two different partners, in the same situation, at the same microphone, within the same hour. A program that had never heard that night put the pair the right way round in **56.8%** of cases, against 50% by chance (p = .001; 51.8 to 61.7% over the nine callers).
 
-**It is not shown to be a name.** The partner's own voice is in some of the recordings: calls to a bat sound a little like that bat (58.7% against 50%, p = .001). By our rule that ends the talk about names. The voice alone would hardly give the whole result, but we could not remove it cleanly.
+**It is not shown to be a name, for two reasons.** Calls to a bat also sound a little like that bat (58.7% against 50%, p = .001). By our rule that ends the talk about names. And the difference is **not seen in calls less than two minutes apart** (51.9%, p = .24). It comes from calls further apart. A name should be there at any distance, so something that changes slowly and goes with the partner is still a possible cause.
 
-**For whales nothing is shown.** The lesson is for the method: the test most often used says "name" when there is none.
+**For whales nothing is shown.** The lesson is for the method: a common kind of test says "name" in made-up worlds where there is none.
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2675](https://github.com/DenisSergeevitch/whales2human/pull/2675) · 24 December 2026 · control on another species · [plan, public before the score](../../experiments/bat-listener-names/plan.md) · [output](../../experiments/bat-listener-names/score.txt) · [replay](../../experiments/bat-listener-names/README.md)
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2675](https://github.com/DenisSergeevitch/whales2human/pull/2675) · 24 December 2026 · control on another species · [plan, public before the score](../../experiments/bat-listener-names/plan.md) · [output](../../experiments/bat-listener-names/score.txt) · [second agent's check](../../experiments/bat-listener-names/check.txt) · [replay](../../experiments/bat-listener-names/README.md)
 
 ## Why bats
 
@@ -32,9 +32,28 @@ A coda meant for one whale would be the clearest sign of a message. Before looki
 
 The rule for test 1 was yes at p ≤ .05, also without the strongest caller and not explained by the background. **Yes.** Eight of nine callers lie above one half, one (208, the fewest calls) below.
 
-Tests 2 and 3 would speak for a name, one shared by callers and one that travels between situations. **We do not count them.** The plan said that a yes in test 4 takes the word "name" off the table, because the partner's voice would give a yes in 2 and 3 too. Both also hang on one caller.
+Tests 2 and 3 would speak for a name, one shared by callers and one that travels between situations. Both are a yes by the plan's rule. **We do not count them, because test 4 is also a yes.** The plan said that this takes the word "name" off the table, as likeness to the partner's voice would give a yes in 2 and 3 too. Both also hang on one caller.
+
+**Loudness is not the reason.** A bat may sit nearer to the microphone with one partner. Loudness alone gives 51.4% (p = .24), and the sound with loudness taken out 56.0% (p = .002).
 
 **The known numbers come out again.** With the authors' kind of test one adult female is right in 80%; the outside rebuild had 79%. On the young bats the mean is 56.5% over 12 cases, and 60.5% in the sleeping cluster, against 66% in the paper.
+
+## Not seen in calls close together
+
+Found by the second agent after the score, with the first cut it tried, two minutes.
+
+| Time between the two calls | Pairs | Right | p |
+| --- | ---: | ---: | ---: |
+| **Under 2 minutes** | 1,133 | **51.9%** | **.24** |
+| 2 to 10 minutes | 1,744 | 59.4% | .002 |
+| 10 to 60 minutes | 651 | 63.8% | .014 |
+
+- **This is hardly chance.** We planted signs that are there at any distance, 200 tries for each of two sizes. A step as large as the real one at two minutes came up in 1 and 3 of 200.
+- **The two minutes were not a lucky cut.** We tried 1, 2, 3 and 5 minutes and took the largest step in each try: as large as the real one in 3 and 4 of 200. Without any cut, pairs are more often right the longer the time between them, more so than in all but 6 and 4 of 200 tries ([output](../../experiments/bat-listener-names/gap.txt)).
+- **The place of the step is not sure.** Under one minute the share is 55.0% (p = .075), under three 53.8% (p = .06), under five 55.1% (p = .01).
+- **Loudness, order in the block, time and length do not explain it.** With them taken out the shares are 51.8% under two minutes and 57.2% above.
+
+Two readings are open. The caller's state may change over minutes and go with the partner. Or, when a bat squabbles with two others at once, it may be less sure whom each call was meant for, and that would hide a true sign. We cannot tell which. So "everything else was kept" would be too strong: inside a block, the minutes were not.
 
 ## Why the usual test is not enough
 
@@ -51,7 +70,7 @@ A planted sign of the published size was found by the strict test in 57 to 59 of
 
 On the young bats about half of what the published kind of test finds above chance (0.07 of 0.14) is there already when partners are dealt again inside the night.
 
-## Whose voice is it?
+## Why does a call to A sound like A?
 
 Three things can make a call to A sound like A: A answers and is in the recording, the caller was noted wrongly, or the caller imitates A. The authors put wrong animals at about 2%, and say that two bats calling together was rare. We cannot tell the three apart.
 
@@ -64,24 +83,44 @@ All checks here were [chosen after the score](../../experiments/bat-listener-nam
 | **Only the 63% of calls whose voice fits the noted caller** | **53.4%** | **.19** |
 | First half of the voice; second half | 59.0%; 54.9% | .002; .006 |
 
-- **The voice alone falls short.** To give 58.7% in test 4 the partner's voice must be in about a fifth of the calls. That gives 52.6% in test 1, and reached our 56.8% in 1 of 40 tries.
+- **The likeness and the main result sit in different callers.** The second agent split the callers after seeing their values, so the p values only describe:
+
+| Callers | Test 4, likeness to the partner | Test 1, the main result |
+| --- | ---: | ---: |
+| 207, 208, 210 | 72.8% (p = .002) | 52.5% (p = .27) |
+| The other six | 52.0% (p = .16) | 58.9% (p = .002) |
+
+- **So the partner's voice does not look like the main reason** in the six callers that carry the result. The rule set in advance still holds: no name is claimed.
+- **Spread evenly, the voice falls short too.** To give 58.7% in test 4 it must be in about a fifth of the calls. That gives 52.6% in test 1, and reached our 56.8% in 1 of 40 tries. The table shows that the spread is not even, so this is a rough guide.
 - **But the strictest filter loses the result, and cannot say why.** Dropping as many calls by lot gives a share as low in 11 of 40 tries. A planted sign of the published size passes the filter in only about half of the tries.
 - **An answering partner should be heard later in the call.** The likeness is not stronger in the second half (56.0%) than in the first (59.9%). That leans towards wrong caller notes or imitation, without proving either.
-- So a part is likeness to the partner's voice. That something else remains is likely and not settled.
+- That something besides the likeness remains is likely and not settled.
 
 Other checks. Order, pauses and length of the calls differ by partner too (55.3%, p = .014); without them the sound gives 55.2% (p = .006). With only the calls where both bats were there before and stayed after: 58.3%. Two partners of the same sex: 58.1%. Other penalties, other splits of the nights and whole stretches of the calendar: 55.0 to 58.0%, always p ≤ .006.
 
 ## What it means for a search for addressed codas
 
-One would need a table in which the caller *and* the one addressed are both sure for each coda. We know of none: a tag shows who wore it and who may have heard, not who was meant. The same whale must address two or more partners within the same hour and situation, many times. Here a sign of the published size was found in 40 of 40 tries with 979 such blocks, 22 of 40 with 501 and 4 of 40 with 246. That is with nine callers of three to seven partners each. Codas may need more or fewer, but not a few dozen. Partners must be dealt again inside caller, situation and hour. And the partner's voice must be checked first: codas often overlap, so a coda "to B" can hold clicks of B.
+One would need a table in which the caller *and* the one addressed are both sure for each coda. We know of none: a tag shows who wore it and who may have heard, not who was meant. The same whale must address two or more partners within the same hour and situation, many times. Here a sign of the published size was found in 40 of 40 tries with 979 such blocks, 22 of 40 with 501 and 4 of 40 with 246. That is with nine callers of three to seven partners each. Codas may need more or fewer, but not a few dozen. Partners must be dealt again inside caller, situation and hour. Calls a minute apart must show the sign as well as calls half an hour apart. And the partner's voice must be checked first: codas often overlap, so a coda "to B" can hold clicks of B.
 
 ## Limits
 
+- **A slow change inside the hour is not ruled out**, see above.
 - **A difference is not a message.** A bat may squeal otherwise at a rough partner than at a mild one. Whether the listener hears a difference was not asked.
 - Of 17,144 sure calls 5,147 have a call to another partner close by, and 3,256 of these were read. In 62% of all labels caller or partner was not sure.
-- Young bats, small groups, mostly squabbles in the sleeping cluster. Only the first 200 ms of voice were read.
+- Young bats, mostly squabbles in the sleeping cluster. Only the first 200 ms of voice were read.
+- **Two groups of five bats give 867 of the 979 blocks** (treatments 16 and 17). The other three groups decide nothing alone (112 blocks, 48.4%, chance spread 8.5 points).
+- Five of the nine callers spent their first weeks alone with their mother, apart from the colony. They give 58.2% (p = .002), the four raised in the colony 55.1% (p = .058).
 - We knew the result on adult females. The young bats were not scored before the plan was public.
-- The recount was done by the same agent with a separate program. It gives the same calls and the same 56.8%.
+- One agent did the study and another of the same model checked it. Its own program, written from the plan, gives the same calls and the same 56.8%, from the stored sound measures. It did not read the sound again. No person has checked it.
+- Some constants of the program are not in the plan. They are listed in the [replay notes](../../experiments/bat-listener-names/README.md#constants-the-plan-leaves-out). Those that were changed made no difference: 55.5 to 57.3%.
 - The authors were not asked.
+
+## Changed after review
+
+24 December 2026, after the check by the second agent. No planned number changed.
+
+- The first version said "minutes apart" and that all else was kept. The table by time between calls is new, and the claim is narrower.
+- It gave the partner's voice in the recordings as a fact. Only a likeness is shown, with three possible reasons.
+- New: the split by callers, the interval, the loudness check, the two groups and the bats raised apart.
 
 **Next.** The videos of the archive could tell whether the partner opens its mouth. A set of calls where only the caller does would settle the voice.
