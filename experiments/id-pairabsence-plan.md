@@ -24,4 +24,4 @@ original-radius error after deletion must already be a full-roster
 error unless numerical tie handling intervenes. Keep the deleted
 template solely as a diagnostic reference. This cannot calibrate
 an operational rejection method. Reproduce with
-`../inputs/env/bin/python -IB experiments/id_pairabsence.py ../inputs`.
+`python3 -IB experiments/id_pairabsence.py ../inputs`.

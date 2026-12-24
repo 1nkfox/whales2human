@@ -7,6 +7,8 @@ after day copies, 1,286 have four-digit IDs, 1,240 have a single
 unit and 1,168 are typed. The early screen retains 1,508/4,388.
 No eligible score was computed in this inventory.
 
+[Frozen test](id-paircoverage-test.md) · [Removing the correct name](id-pairabsence.md) · [Source checks](id-pairjlabels.md)
+
 | Late filter | Unit/type/count/name combinations | Calls |
 |---|---:|---:|
 | Eligible | 73 | 1168 |
@@ -31,4 +33,8 @@ material. Later dates include previously used views. This is a
 support audit of [S01](../SOURCES.md#s01-dominica-dialogues) from
 Gero and colleagues, without new recordings or caller verification.
 
-Run `../inputs/env/bin/python -IB experiments/id_paircoverage.py ../inputs`.
+## Replay
+
+Run all four scripts from the repository root. Both the inventory and frozen test use `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project. The source checks also use S19A and S58B as listed in the script and the S1663B photo workbook at `../inputs/independentset/photo.xlsx`.
+
+Run `python3 -IB experiments/id_paircoverage.py ../inputs`.

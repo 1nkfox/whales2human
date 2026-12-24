@@ -26,4 +26,4 @@ establish independent recording conditions.
 
 Only a new non-5R1 panel meeting the strict screen could trigger
 a separate plan for scores. No selection by effect. Reproduce with
-`../inputs/env/bin/python -IB experiments/id_paircoverage.py ../inputs`.
+`python3 -IB experiments/id_paircoverage.py ../inputs`.

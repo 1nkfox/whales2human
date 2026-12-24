@@ -17,4 +17,4 @@ in scoring only as artificial absence. Also show every late natural
 unknown 1+1+3 within its own unit using that unit's entire early
 gallery. Separate empty and singleton abstentions. Never pool
 natural and artificial errors. Descriptive catalogue test only.
-Run `../inputs/env/bin/python -IB experiments/id_paircoverage_test.py ../inputs`.
+Run `python3 -IB experiments/id_paircoverage_test.py ../inputs`.

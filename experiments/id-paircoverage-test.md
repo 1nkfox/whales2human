@@ -38,4 +38,4 @@ so recording conditions and identity remain confounded. This is a
 catalogue comparison on reused [S01](../SOURCES.md#s01-dominica-dialogues)
 data from Gero and colleagues.
 
-Run `../inputs/env/bin/python -IB experiments/id_paircoverage_test.py ../inputs`.
+Run `python3 -IB experiments/id_paircoverage_test.py ../inputs`.

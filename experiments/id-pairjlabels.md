@@ -1,6 +1,6 @@
 # The 67 J calls have consistent labels but no independently verified emitters
 
-[Plan 059fae2e5](id-pairjlabels-plan.md) · [Code](id_pairjlabels.py) · [Day and tag evidence](id-pairjlabels-days.csv) · [Checks](id-pairjlabels.txt)
+[Plan 2fe2d7a1e](id-pairjlabels-plan.md) · [Code](id_pairjlabels.py) · [Day and tag evidence](id-pairjlabels-days.csv) · [Checks](id-pairjlabels.txt)
 
 Paircoverage retained 67 of 68 late J 1+1+3 rows for 5981 and 5987 after one repeated day/gap exclusion. **All 67 have internally supported annotations, zero show competing focal credit, and all 67 remain unresolved for independent source attribution.** The eight second views have no focal determination. The remaining 59 have no reciprocal timing link under this check.
 
@@ -25,9 +25,9 @@ The frozen paircoverage test plan 64adc6e02 and its implementation use four thro
 
 Within the 67, each of four dates, four tags and 12 REC values identifies just one label. Consequently even an apparent success does not isolate a stable caller trait. The 37 comparison calls on April 10 add 5979 on a different tag and no second date. They cannot give a shared date for 5981 and 5987. A decisive check needs multiple shared dates, independently localized events and control of recording channel. No model was fitted or rerun.
 
-Replay with the paircoverage inventory in sibling 72a347f84.
+Replay with the paircoverage inventory from 72a347f84.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_pairjlabels.py ../inputs ../research-id-paircoverage/experiments/id_paircoverage.py | diff - experiments/id-pairjlabels.txt
+python3 -IB experiments/id_pairjlabels.py ../inputs experiments/id_paircoverage.py | diff - experiments/id-pairjlabels.txt
 git diff --exit-code -- experiments/id-pairjlabels-days.csv
 ```

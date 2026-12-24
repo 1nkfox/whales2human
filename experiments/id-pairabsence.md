@@ -1,6 +1,6 @@
 # Enlarged radii account for 23 of 25 hidden-name shape errors
 
-[Plan 5a4185cfe](id-pairabsence-plan.md) · [Code](id_pairabsence.py) · [Rival distances](id-pairabsence-radii.csv) · [Per-call comparisons](id-pairabsence-events.csv) · [Date and name totals](id-pairabsence-summary.csv)
+[Plan 2a9bb11ec](id-pairabsence-plan.md) · [Code](id_pairabsence.py) · [Rival distances](id-pairabsence-radii.csv) · [Per-call comparisons](id-pairabsence-events.csv) · [Date and name totals](id-pairabsence-summary.csv)
 
 All 67 repeat-name queries in J 1+1+3 have three remaining candidates.
 Deleting the true template while retaining the original #2333 radii
@@ -41,4 +41,4 @@ labels from Gero and colleagues. No natural missing J label was
 available on the late dates. The exercise quantifies dependence
 on roster geometry and cannot establish caller identity.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairabsence.py ../inputs`.
+Run `python3 -IB experiments/id_pairabsence.py ../inputs`.
