@@ -22,6 +22,29 @@ import scipy
 
 HERE = Path(__file__).resolve().parent
 
+# Keep this list independent of the commands in CheckArrival.lean. A dropped
+# theorem and a duplicated query can otherwise leave the same answer count.
+THEOREMS = (
+    "early_mass outside_mass odds early_nonneg upper attain global deficit line "
+    "joint order cannot_wait preferEarly endpoints slack_iff missing shrink "
+    "never_help selective_point selective_total signed_bounds"
+).split()
+
+
+def check_lean_output(output):
+    # Lean 4.33.1 indents continuation lines of multi-line #check signatures.
+    if "sorryAx" in output or "PANIC at" in output:
+        raise ValueError("Incomplete proof or Lean panic")
+    lines = [s for s in output.splitlines() if s and not s[0].isspace()]
+    if len(lines) != 2 * len(THEOREMS):
+        raise ValueError("Expected one signature and axiom report per theorem")
+    for name, signature, axioms in zip(THEOREMS, lines[::2], lines[1::2], strict=True):
+        full = f"Arrival.{name}"
+        if not signature.startswith(full + " "):
+            raise ValueError(f"Expected signature for {full}, got {signature}")
+        if axioms != f"'{full}' depends on axioms: [propext, Classical.choice, Quot.sound]":
+            raise ValueError(f"Unexpected axiom report for {full}: {axioms}")
+
 
 def inputs(root):
     expected = manifest("wearer-join.sha256")
@@ -160,11 +183,40 @@ def export_tables(r, tmp, out):
         shutil.copyfile(tmp / name, out / name)
 
 
+def check_history_table(data, article):
+    """Verify the signed, six-place numbers in the published displacement table."""
+    from primary import score_rows
+
+    header = "| Panel | H → H+G | Add E | H → H+G displaced | Add E displaced |"
+    lines = article.splitlines()
+    start = lines.index(header) + 2
+    labels = {
+        "common": "Older",
+        "may": "May pooled",
+        "2018-05-20": "20 May",
+        "2018-05-23": "23 May",
+    }
+    expected = {}
+    for _, panel, day, first, second in score_rows(data):
+        cells = expected.setdefault(labels[day or panel], [])
+        for row in (first, second):
+            cells.append(
+                " / ".join(f"{row[k]:+.6f}".replace("0.", ".", 1) for k in ("brier", "nats"))
+            )
+    for i, (label, numbers) in enumerate(expected.items(), start):
+        row = lines[i].replace("**", "").replace("−", "-")
+        if [s.strip() for s in row.strip("|").split("|")] != [label, *numbers]:
+            raise ValueError(f"History table mismatch at {label}, expected {numbers}")
+
+
 def review_checks(root, results):
     """Cross-check the short route and the second fit on the same primary labels."""
-    from primary import scores
+    from primary import check_scores, scores
 
     short = scores(root)
+    expected = json.loads((HERE / "expected.json").read_text())
+    check_scores(short, expected)
+    check_history_table(short, (P.parent / "theories/failed/early-arrival.md").read_text())
 
     def check_pair(a, b):
         for key in ("n", "events", "brier", "nats"):
@@ -184,10 +236,12 @@ def review_checks(root, results):
             assert ref["nonpositive"] == other["nonpositive"]
             for bound in ("low", "high"):
                 assert abs(ref[bound] - other[bound]) < 1e-8
-    alt = scores(root, forward=True)["20"]
+    alt = scores(root, forward=True)
+    check_scores(alt, expected, forward=True)
+    results["forward-clock"] = alt
     results["forward-only"] = {
         day: {k: entry[k] for k in ("n", "events", "brier", "nats")}
-        for day, entry in alt["may"]["by_date"].items()
+        for day, entry in alt["20"]["may"]["by_date"].items()
     }
 
 
@@ -219,7 +273,7 @@ def run(root, out, alt, lean):
         r = subprocess.run(
             cmd, env=env, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
         )
-        if r.returncode:
+        if r.returncode or b"PANIC at" in r.stdout:
             print(r.stdout.decode(errors="replace")[-2200:], file=sys.stderr)
             raise RuntimeError(f"{label} failed")
         receipt["steps"].append(label)
@@ -301,11 +355,7 @@ def run(root, out, alt, lean):
                 step("kernel", [lean / "leanchecker", "-v", "Arrival"], tmp)
             )
             ax = step("signatures", [lean / "lean", "-j1", "CheckArrival.lean"], tmp)
-            assert (
-                ax.count(b"depends on axioms: [propext, Classical.choice, Quot.sound]")
-                == 21
-            )
-            assert b"sorryAx" not in ax
+            check_lean_output(ax.decode())
             (out / "axioms.txt").write_bytes(ax)
         r = {f.stem: json.loads(f.read_text()) for f in sorted(tmp.glob("*.json"))}
         review_checks(root, r)

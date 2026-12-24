@@ -49,13 +49,24 @@ def worst(ns, ds, t):
     return np.min(ns - t * ds, axis=0).sum()
 
 
+def excess_bounds(p, first, allowed):
+    """Exact extrema of observed C minus expected C in the per-position relaxation."""
+    # A winner contributes (1-p)*C. Its observed and expected terms must
+    # use the same C, even when the timing admits both membership decisions.
+    forced = ~allowed[0]
+    possible = allowed[1] | allowed[2]
+    weight = -p
+    weight[first] += 1
+    positive = weight > 0
+    low = np.sum(weight * np.where(positive, forced, possible))
+    high = np.sum(weight * np.where(positive, possible, forced))
+    return low, high
+
+
 def report(cases, p, width):
     a = interval_sets(cases, width)
     ns, ds = choices(p, cases.first, a)
-    max_c = np.add.reduceat((a[1] | a[2]) * p, cases.first)
-    min_c = np.add.reduceat((~a[0]) * p, cases.first)
-    low = (~a[0, cases.first]).sum() - max_c.sum()
-    high = (a[1, cases.first] | a[2, cases.first]).sum() - min_c.sum()
+    low, high = excess_bounds(p, cases.first, a)
     z = worst(ns, ds, 0)
     h = worst(ns, ds, 0.5)
     t = None
@@ -125,6 +136,10 @@ def exhaustive():
                             float(lab[0] != 0) - 1 + o,
                         )
                     )
+                low, high = excess_bounds(w, np.array([0]), a)
+                excess = [d for _, d in brute]
+                assert abs(low - min(excess)) < 1e-12
+                assert abs(high - max(excess)) < 1e-12
                 for t in (0, 0.125, 0.5, 0.8, 1):
                     b = min(y - t * d for y, d in brute)
                     assert abs(b - worst(*params, t)) < 1.0e-12

@@ -29,6 +29,10 @@ for adding E expect +.000920850 and −.000259204 Brier gain on the two dates.
 The second uses the post-review alternative for B's predicted repeat time.
 The 23 May log gain moves from +.000032384 to −.000129156. Neither command
 changes the data or requires any other analysis to have run first.
+Each command checks all 48 displayed numbers before printing PASS. Each of
+the eight rows has a tick count, a start count and two loss gains for each
+step. The two steps must use the same counts. This includes the displaced
+H → H+G comparison on 23 May (+.000028053 nats under the original clock).
 
 ## Fast check without the recordings
 
@@ -107,7 +111,7 @@ python3.12 -m venv "$RUN/audit"
 ```
 
 After installation the replay works offline. Do not use Python optimization flags.
-The full pass prints `PASS 301 files 29 steps 805 checks`. Omitting the optional
+The full pass prints `PASS 301 files 29 steps 858 checks`. Omitting the optional
 `--lean-bin` skips the formal check. It does not verify any proofs. Source readers
 write temporary candidate labels and times only to an OS temporary directory.
 After a failed attempt use a new output path. No script edits the checkout or data.
@@ -116,14 +120,22 @@ tolerance on scalar floats is 10⁻⁷, with tighter or one-sided assertions in 
 individual checks. Some decoder and optimization details can vary by platform.
 Counts and the sign in the four/five certificate must agree. Do not bypass a failed check.
 
-The replay verifies the original 661 fields and 144 additional fields before stripping individual diagnostics.
+The replay retains all 805 previous checks. The 53 additions cover four
+displaced counts, 40 more forward-only values and three timing rows with
+their widths and both excess extrema. The original two forward-only date
+summaries remain in `forward-only.json`. Both steps and clocks are available
+in `forward-clock.json`.
 It also regenerates the three public CSVs, checks every cell, verifies the
 signed bounds in a fresh certificate and checks the inputs again. Executing
 `check_summary.py` alone cannot establish that a candidate is real.
 
 The full replay compares both steps in the short run with the original run
-on the real and displaced clocks. It also compares the nonpositive counts
-and endpoints with an independent second fit and ordered-draw computation.
+on the real and displaced clocks and checks all 32 signed entries in the
+[article table](../../theories/failed/early-arrival.md#the-history-comparison-and-displaced-control).
+It also compares the nonpositive counts and endpoints with an independent
+second fit and ordered-draw computation. With Lean enabled, the compiler
+checks each theorem against an explicit type. The runner requires the
+signature and axiom list for each of the 21 named theorems exactly once.
 Dates and tag membership are specified in [the clarified plan](forward-plan.md#exact-b-history).
 
 ## How to audit the result
@@ -134,11 +146,11 @@ Dates and tag membership are specified in [the clarified plan](forward-plan.md#e
 | Wrong clock or shared activity? | [Challenges](challenges.md), [separate](stress.py) and [joint](joint.py) error bounds, [pressure](pressure.py), [independent readers](independent.py). | `stress.json`, `joint.json`, `pressure.json`, `independent.json` |
 | Did the later click arrive in time? | [Peak check](acoustics.py), [exact shared PCM](wavecheck.py), [alternative estimator](views.py). | `acoustics.json`, `wavecheck.json`, `views.json` |
 | Is there a train on the other recorder? | [Plan](train-plan.md), [suffix alignment](other_mic.py), [shifts](dense.py), [search](trains.py), [order](permutation.py), [earlier search](overlap.py). | `other-mic.json`, `dense.json`, `trains.json`, `permutation.json`, `overlap1647.json` |
-| Does an early mark forecast a start? | [Clock plan](forward-plan.md), [clock](clock.py), [calibration](calibration.py). | `clock.json`, `calibration.json`, `forward-only.json` |
+| Does an early mark forecast a start? | [Clock plan](forward-plan.md), [clock](clock.py), [calibration](calibration.py). | `clock.json`, `calibration.json`, `forward-only.json`, `forward-clock.json` |
 | What if the sheets missed calls? | [Omission plan](omission-plan.md), [recovery](pool.py), [role assignments](omissions.py), [continuous bounds](continuous.py), [speaker checks](roles.py), [triage](triage.py). | `omissions.json`, `continuous.json`, `roles.json` |
 | What could unknown omissions do? | [Coverage](budget.py), [tighter weights](sharp.py), [independent rational check](certificate.py). | `budget.json`, `sharp.json`, `certificate.json` |
 | Do the omissions interact with losing one file? | [Influence plan](influence-plan.md), [deletions and joint case](influence.py). | `influence.json`, `interaction.json`, [file scores](results/influence.csv) |
-| What was verified? | [22 synthetic tests](test_controls.py), [21 algebraic lemmas](Arrival.lean), [signatures](CheckArrival.lean), [runner](replay.py). | `controls.txt`, `kernel.txt`, `axioms.txt`, `receipt.json` |
+| What was verified? | [27 synthetic tests](test_controls.py), [21 algebraic lemmas](Arrival.lean), [signatures](CheckArrival.lean), [runner](replay.py). | `controls.txt`, `kernel.txt`, `axioms.txt`, `receipt.json` |
 
 ## Optional blind annotation, separate from scoring
 

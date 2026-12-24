@@ -11,7 +11,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cohorts import U
 from geometry import boundary
-from joint import choices, worst
+from joint import choices, excess_bounds, report, worst
+from primary import check_scores
+from replay import check_history_table, check_lean_output
 from evaluate import classification
 from stress import interval_sets
 from wavecheck import align
@@ -27,6 +29,109 @@ from blind import slices
 
 
 class Controls(unittest.TestCase):
+    def test_uncertain_winner_has_one_membership(self):
+        # Only the winner can cross the deadline. X is 0 or 1 - p.
+        c = SimpleNamespace(
+            other={"a": [((2 * U, 3 * U, 4 * U), 1)], "b": []},
+            times=[2 * U, 2 * U],
+            idx=["a", "b"],
+            x=[0, 0],
+            first=np.array([0]),
+        )
+        for width, high in [(0, 0), (20, 0.5)]:
+            row = report(c, np.array([0.5, 0.5]), width)
+            self.assertEqual((row["min_excess"], row["max_excess"]), (0, high))
+
+    def test_excess_bounds_separate_winners_and_rivals(self):
+        # A flexible winner next to a forced join, then a forced winner
+        # next to a flexible rival. The two weights differ across sets.
+        allowed = np.array(
+            [[1, 0, 0, 1], [1, 1, 0, 0], [0, 0, 1, 1]], dtype=bool
+        )
+        p = np.array([0.25, 0.75, 0.5, 0.5])
+        self.assertEqual(excess_bounds(p, np.array([0, 2]), allowed), (-0.75, 0.5))
+        np.testing.assert_array_equal(p, [0.25, 0.75, 0.5, 0.5])
+
+    @staticmethod
+    def short_scores():
+        def step():
+            row = dict(n=10, events=2, brier=-0.000002, nats=0.000028053)
+            days = {d: row.copy() for d in ("2018-05-20", "2018-05-23")}
+            return dict(row, n=20, events=4, by_date=days)
+
+        return {
+            cue: {key: dict(step(), ready_vs_history=step()) for key in ("common", "may")}
+            for cue in ("20", "shift")
+        }
+
+    def test_short_replay_verifies_every_printed_value(self):
+        class Reference(dict):
+            def __missing__(self, key):
+                daily = "2018-" in key
+                values = dict(
+                    n=10 if daily else 20,
+                    events=2 if daily else 4,
+                    brier=-0.000002,
+                    nats=0.000028053,
+                )
+                self[key] = values[key.split("/")[-1]]
+                return self[key]
+
+        for forward in (False, True):
+            data, expected = self.short_scores(), Reference()
+            check_scores(data, expected, forward)
+            self.assertEqual(len(expected), 48)
+            root = "forward-clock" if forward else "clock"
+            key = f"{root}/shift/may/ready_vs_history/by_date/2018-05-23/nats"
+            self.assertIn(key, expected)
+            for field in expected:
+                wrong = dict(expected)
+                wrong[field] = 0.000003
+                with self.assertRaisesRegex(ValueError, field):
+                    check_scores(data, wrong, forward)
+            del data["shift"]["may"]["ready_vs_history"]["by_date"]["2018-05-23"]
+            with self.assertRaisesRegex(ValueError, "May dates"):
+                check_scores(data, expected, forward)
+
+    def test_history_table_rejects_transcription_errors(self):
+        data = self.short_scores()
+        header = "| Panel | H → H+G | Add E | H → H+G displaced | Add E displaced |"
+        cells = " −.000002 / +.000028 |" * 4
+        lines = [header, "|---|---|---|---|---|"] + [
+            f"| {name} |{cells}" for name in ("Older", "May pooled", "20 May", "23 May")
+        ]
+        check_history_table(data, "\n".join(lines))
+        for error in ("+.000003", "−.000028"):
+            row = lines[-1].split("|")
+            row[4] = row[4].replace("+.000028", error)
+            with self.assertRaisesRegex(ValueError, "23 May"):
+                check_history_table(data, "\n".join(lines[:-1] + ["|".join(row)]))
+
+    def test_lean_checks_identity_and_axioms(self):
+        source = Path(__file__).with_name("CheckArrival.lean").read_text()
+        names = [
+            s.split()[-1] for s in source.splitlines() if s.startswith("#print axioms ")
+        ]
+        self.assertEqual(len(set(names)), 21)
+        pairs = [
+            f"{n} (x : Rat) :\n  x = x\n"
+            f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            for n in names
+        ]
+        valid = "".join(pairs)
+        check_lean_output(valid)
+        for bad in (
+            valid.replace("Arrival.cannot_wait", "Arrival.order"),
+            valid.replace("'Arrival.cannot_wait'", "'Arrival.order'"),
+            valid.replace("Arrival.order (", "Arrival.upper ("),
+            valid.replace("Quot.sound", "sorryAx", 1),
+            valid + "  PANIC at Lean\n",
+            "".join(pairs[1:]),
+            valid + pairs[0],
+        ):
+            with self.assertRaises(ValueError):
+                check_lean_output(bad)
+
     def test_exact_symmetric_due(self):
         # Synthetic values. 1.1, 2.6 and 4.6 need not have exact float representations.
         prev, last = 11 * U // 10, 26 * U // 10

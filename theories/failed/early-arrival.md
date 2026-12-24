@@ -118,6 +118,19 @@ With ±20 ms on the first and third marks, R stays at least 50.44% and 66.39%.
 The integer-millisecond half-margin first fails at 21 and 54 ms respectively in
 this enlarged uncertainty set. These limits do not estimate measurement error.
 
+**Correction, 24 December 2026.** The earlier `joint.json` bounded observed
+and expected C separately. Its `min_excess` and `max_excess` could therefore
+count the same winner inside the window for one term and outside for the
+other. For winner indicator wᵢ, baseline probability pᵢ and membership cᵢ
+in C, use X = Σ(wᵢ − pᵢ)cᵢ. To minimize X, give each winner its smallest
+allowed cᵢ and each rival its largest. Reverse the choices for the maximum.
+These extrema are attainable in the per-position relaxation, where repeated
+uses of a call may differ. At ±100 ms the S19A minimum is **+4.804106**
+instead of −.401717. The early-count residual can still be negative there.
+The [joint half-margin](../../experiments/early-arrival/joint.py) already
+used consistent choices. Its 21 and 54 ms cutoffs and the forecast scores
+below are unchanged.
+
 **Attempts to refute direction.** Doubling the E to O odds at unchanged total
 non-G probability saves .027446 and .028772 nats per winner. An eight-second
 displacement gives −.019532 and −.014703. But on removing 2 March the mirrored
