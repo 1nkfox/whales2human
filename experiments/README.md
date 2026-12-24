@@ -935,6 +935,17 @@ python3 -I experiments/depth-choice/score.py "$D" --cases
 
 Expect 428 forecasts in 80 files and 21 date groups. Depth choice saves 0.136% against equal pooling (−6.358 to +5.616%). The last command lists every case in descending order of error saved. F, D and H mean equal weights, depth choice and horizontal choice, and y is the later speed. The replay starts at derived measurements. It requires no manual scoring and does not reconstruct the acoustic tracks.
 
+## Level neighbours
+
+[Result for #2621](../theories/failed/level-neighbours.md) · [Frozen rules and checksums](level-neighbours/plan.md). Python 3.12.10, NumPy 2.5.1 and Git, from the root. The input is three CSVs at @abarsegov's commit for [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Fetch that object once if absent. The scorer reads the blobs without checking out or executing the other branch.
+
+```sh
+git fetch --no-tags https://github.com/abarsegov/whales2human.git 2ec011d6a8edaaabfddfa76cfdc89824bb96d2ed
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/level-neighbours/score.py
+```
+
+Expect 65 primary rows, 11 dates, gain −.0157949 and `Retire this step`. Each primary line shows B, both depths to compare, pre and post rates, the three forecasts, gain and the echo and peer flags. No manual steps.
+
 ## T-1954 · Rank spacing in hunting sperm whales
 
 [T-1954 failed prediction](../theories/failed/rank-spacing.md) · [Frozen plan](rank-spacing/plan.md) (`fb475780d`) · [Scorer](rank-spacing/score.py) · [Second program by the same agent](rank-spacing/check.py) · [Recount by another agent](rank-spacing/recount.py) · [What the interval excludes](rank-spacing/power.py) · [Plot script](rank-spacing/plot.py) · [Figure](rank-spacing/spacing.png) · [ADEON3 dev file hashes](rank-spacing/dev-files.csv).
@@ -52282,3 +52293,25 @@ The first program verifies the checksums. Expect `all  +0.030  p 0.5644  days 16
 ## T-1978 · Shared click pace with few days
 
 [Report and commands](pace-few-days/README.md) · [Plan](pace-few-days/plan.md). Checked-in tables only, no audio. Made-up whales on the real days give the likeness that a published score allows.
+
+## Whale number 2
+
+[T-2618](../theories/current/number-two.md) · [rule](number-two/rule.md) · [plan](number-two/plan.md) · [list program](number-two/list.py), [programs](number-two/programs.csv), [pages](number-two/pages.csv), [sorting by hand](number-two/reading.csv) · [main program](number-two/rerun.py), [what the renamed tables change](number-two/check.txt), [made-up whales](number-two/worlds.txt), [score](number-two/output.txt), [sorting check](number-two/sort.txt) · [after the score](number-two/after.py), [output](number-two/after.txt) · [second count](number-two/check.py), [output](number-two/second_count.txt) · [reviewer's count](number-two/review.py), [output](number-two/review.txt) · [after the review](number-two/revisit.py), [output](number-two/revisit.txt) · after the second review: [power](number-two/power.py), [output](number-two/power.txt), and [added pages](number-two/added.py), [output](number-two/added.txt). Python 3.12, NumPy 2.5.5, SciPy 1.18.1, xlrd 2.0.2. `$D` holds `sperm-whale-dialogues.csv` and `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues) in `S01/`, the table of [S19A](../SOURCES.md#s19a-retagged-deployment) in `S19A/`, `Haifa_annotations.csv` of [S05](../SOURCES.md#s05-birth-encounter) in `S05/`, and the worksheets of [S04](../SOURCES.md#s04-may-recordings) in `S04/` and `Remote/`.
+
+```sh
+P=experiments/number-two
+python3 -I $P/rerun.py check "$D"
+python3 -I $P/check.py "$D"
+python3 -I $P/review.py "$D"             # under a minute
+python3 -I $P/power.py "$D"              # about 3 minutes
+python3 -I $P/power.py "$D" switch       # about 12 minutes
+python3 -I $P/added.py "$D"              # about 25 minutes, needs pandas
+python3 -I $P/revisit.py "$D"            # about 3 minutes
+python3 -I $P/rerun.py sort "$D"
+python3 -I $P/after.py "$D"              # about 15 minutes
+python3 -I $P/rerun.py score "$D"        # about 20 minutes
+python3 -I $P/rerun.py worlds "$D" 20    # about 35 minutes
+```
+
+The programs of the other studies run unchanged on a renamed copy of the two tables in a temporary folder. `rerun.py` checks both SHA-256 values. Expect nine lines with `READING: stands` in the score (T-1752 as a check, then the seven planned results, T-765 with two), `ratio 1.660` for T-129 by conversation and `ratio 1.340` with the file split, and `0.639` for T-138. The line of T-1852 reads "stands" by the first rule. `power.py` replaces it with "cannot be told": expect 30% for `renamed, COUNT` at 30% and 66% for `renamed, RHYTHM_DET` at 25%. `added.py` gives +0.2715 for T-1805 and "cannot be told" for `T-1388 far`. These two ran with Python 3.14 and pandas 3.1.2. `list.py` needs a checkout of `5dfbd1e6f` and an output folder. Fixed seeds. The sorting in `reading.csv` was done by hand.
+
