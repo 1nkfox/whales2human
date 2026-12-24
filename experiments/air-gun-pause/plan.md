@@ -77,7 +77,20 @@ A yes could also mean that the shots hide or add clicks at one moment of the cyc
 
 **The first version** ([commit 7f406ea92](https://github.com/lemonleks/whales2human/blob/7f406ea9217c95288c604b4f8e68d742a8677b97/experiments/air-gun-pause/check_yes.py)) had no step 1. It took out what the shots had added together with the whale's clicks, so the deaf whale could not show it. If the answer is yes, we run this version as well and report what it says. A yes counts only if it passes both. Then another model writes the check once more from this text, before we call it a yes.
 
-The [trial](check_yes_trial.txt) ([program](check_yes_trial.py)) is being run again with real timing errors, its table follows here.
+In a [trial](check_yes_trial.txt) ([program](check_yes_trial.py)) we changed the sound of some 90 recordings of stations 14 and 16, with the shots of other days. What the shots do comes at the listed times with an error as large as the real one ([measured](timing.txt)):
+
+| What we did | The test said | The check |
+|---|---|---|
+| Noise hid clicks after one shot in six. No whale reacted. | pause: yes, 4.2 errors | does not count, 0.7 errors |
+| Every shot added eight pulses that were taken for clicks. No whale reacted. | delay: yes, 6.4 errors; pause: yes, 5.7 errors | neither counts, -0.1 and -1.3 errors. The first version let both stand, by 6.3 and 5.8 errors. |
+| The whales' clicks came 20 ms later after every shot. | delay: yes, 3.3 errors | stays, 2.66 errors |
+| The whales fell silent after one shot in six. | pause: yes, 2.6 errors | stays, 2.28 errors |
+| Nothing | no yes | nothing to check |
+
+So the check catches false answers of both kinds and keeps true ones. It compares two groups of whales, so its error is larger than that of the test, and a true yes close to the limit can be lost.
+
+- **Pulses after fewer than about half of the shots** can stay in and are a way to a false yes that this check does not close.
+- With 90 recordings only strong reactions show. A true delay of 8 ms was not tried.
 
 ## Development
 
