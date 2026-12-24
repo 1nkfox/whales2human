@@ -584,6 +584,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#116](https://github.com/DenisSergeevitch/whales2human/pull/116). No discovery changed. Added open track [T-116](theories/current/terminal-ornament.md) auditing S01 greedy `< 2 s` pairing (literal replay and chronology-valid `0 <= delta < 2 s` sensitivity both yield 25/882 same-role pairs, 8 both-role-1, 0 backward transitions) and proposing a prospective passive 3-arm ornament test; the proxy audit is not evidence of a recipient response.*
 
+2026-12-24 · @SeiOkami · [#2395](https://github.com/DenisSergeevitch/whales2human/pull/2395) · No discovery changed. The [ramp follow-up](theories/failed/ramp-direction.md) failed on both reused release-specific samples. All DSWP slopes opposed the predicted direction and CETI Brier loss rose from .226465 to .231282.
+
 *Reviewed 2026-12-21 in [#414](https://github.com/DenisSergeevitch/whales2human/pull/414). No discovery changed. In [T-414](theories/failed/stroke-reversal.md), adding a feeding buzz to both whales’ histories gave no measurable gain in forecasting a tail-stroke trend reversal on four reused pairs.*
 
 *Reviewed 2026-12-21 in [PR #802](https://github.com/DenisSergeevitch/whales2human/pull/802). No discovery changed. The [equal-date W02 sensitivity](discoveries/dive-equal-date.md) reuses the same 45 derived events; it retains a positive sound/null contrast but does not beat earlier descent under equal date weights, and does not resolve T01.*
