@@ -30,7 +30,7 @@ Written on 2026-12-24, about 03:20 UTC. Owner @abarsegov, with a Claude Code age
 
 **Without a vote:** 5, 10 and 20 minutes ahead, and whether a change of one whale foretells the next change of the other in steps of 2 and 5 minutes. In the first files that was +0.10 (-0.17 to 0.23) and +0.10 (-0.10 to 0.28).
 
-## Added on 2026-12-24, 05:10 UTC, still before any pace of the new hours was compared
+## Added on 2026-12-24, 05:07 UTC, still before any pace of the new hours was compared
 
 - The 636 files hold 873 whales on 52 days. 615 of them were heard at once with another one, in 1,539 pairs on 25 days.
 - **One more check, without a vote** ([`heard.py`](heard.py)). In a noisy hour clicks are lost, and lost clicks lengthen the intervals of every whale of that hour. That alone could make two paces look alike. In the first files it does not: with the share of lost clicks, the level and the noise taken off, the likeness stays at +0.40 ([output](heard-development.txt)).
