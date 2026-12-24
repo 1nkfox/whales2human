@@ -62,7 +62,7 @@ def exact():
     seen = {}
     for rep, page, n, key, site, kind in rp.KW:
         if kind != 'call' or (key, site) in seen: continue
-        da, db = rp.AXES[key][5:]; T = [t for s, t in rp.pictures() if s == site and da <= t.date() <= db]
+        da, db = rp.AXES[key][5:]; T = [t for s, t in rp.pictures(sys.argv[2]) if s == site and da <= t.date() <= db]
         h = sum(any(s == site and a - .6 * rp.H <= t <= b + .6 * rp.H for s, a, b in B) for t in T); seen[key, site] = (h, len(T))
         print(f'   {rep} {site:3s} {h} of {len(T)}')
     for nm, f in (('Gulf', lambda s: s != 'QC'), ('of these CB', lambda s: s == 'CB'), ('Quinault', lambda s: s == 'QC')):

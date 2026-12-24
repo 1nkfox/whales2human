@@ -50856,6 +50856,9 @@ Python 3.11 or newer with numpy, scipy and pillow, and `pdfimages` from poppler.
 
 ```sh
 E=experiments/killer-whale-visits
+# names of the 31 Quinault sound files, needed by read_plots.py and recheck.py
+curl -fsSg 'https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o?prefix=dclde/2027/dclde_2027_killer_whales/scripps/audio/qc/&fields=items(name)' -o $W/quinault_names.txt
+python3 -I $E/hourly_rows.py --join $E/hourly $T    # only without the table from Dryad: all rows that the programs use
 python3 -I $E/read_plots.py $G $Q $W               # reading.txt, first
 python3 -I $E/visits.py $T $W count                # count.txt
 python3 -I $E/visits.py $T $W trials 280 2         # trials.txt, 2 minutes

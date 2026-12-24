@@ -69,7 +69,7 @@ A strong one, yes. We moved the real visits to days without killer whales and si
 | 35% of visits | 85% | 89% | 78% |
 | 50% of visits | 98% | 100% | 97% |
 
-In the first trials moved visits could land on each other. The reviewer's own trials with the Kenai recorder alone give 73% and 63% in the row of 35%. So a silence of some hours in every second visit would very likely have shown. One in every fourth might well have been missed.
+In the first trials moved visits could land on each other. The reviewer's own trials with the Kenai recorder alone give 73% and 63% in the row of 35%. All these figures are slightly generous: most of the made-up sets hold 88 to 99 visits, the real score 85. So a silence of some hours in every second visit would very likely have shown. One in every fourth might well have been missed.
 
 ## Other checks after the score
 
@@ -101,6 +101,7 @@ We found this after the score. Three readings fit, and these data cannot tell th
 
 ## Corrections of 24 December 2026
 
+- **After [a review](https://github.com/DenisSergeevitch/whales2human/pull/2672#pullrequestreview-6497997638) by @DenisSergeevitch.** 31 start times from the names of Quinault sound files stood in our program, though we had called that source link only. They are now read from the reader's own copy of the public list. Every output is the same. The hourly rows of the five scored recorders are added for his recount, and the made-up sets are said to be slightly larger than the real one.
 A second agent of the same model reviewed the first version. No person has checked either.
 
 - **The first version led with "no, not by a quarter".** It now says that we cannot tell. The rule and its answer are kept above as they were.

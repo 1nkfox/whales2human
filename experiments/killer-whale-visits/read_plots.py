@@ -4,10 +4,12 @@ off the day-by-hour drawings in the public Scripps reports. Needs numpy, scipy, 
 
   python3 -I read_plots.py GOA_REPORTS NWTRC_REPORTS WORK
 
+WORK/quinault_names.txt must hold the public list of Quinault sound files of DCLDE 2027 (killer whale calls, same
+recorder; the command is in experiments/README.md). Their start times are read from the names and are not copied here.
 Writes WORK/bars.csv (site, kind, start, end), WORK/quinault_sperm.csv (hour, share) and prints
 how the reading compares with the exact times printed on the call pictures of Rice et al.
 """
-import csv, datetime as dt, os, subprocess, sys
+import csv, datetime as dt, os, re, subprocess, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -57,19 +59,15 @@ QN 05/06/2017 01:18|QN 05/09/2017 19:20|QN 05/15/2017 18:16|QN 06/16/2017 03:56|
 QN 06/17/2017 14:14|QN 07/01/2017 10:38|AB 05/04/2017 20:27|AB 08/06/2017 21:31|AB 08/25/2017 17:32'''
 
 
-# start times in the names of the Quinault sound files of DCLDE 2027 (killer whale calls, same recorder)
-QUINAULT = '''110210_1140 110214_0314 110324_1436 110325_0820 110325_1412 110330_2035 110401_0324 110414_0332 110414_0406
-110419_0537 110707_0705 110707_0752 110708_1825 110709_0048 110709_0419 110809_1217 111209_1258 111209_1411 111228_1529
-120317_0320 120321_1055 120502_0629 120502_0719 120502_0932 120502_1151 120502_1303 120605_2011 120605_2102 120610_1358
-121008_2136 121008_2256'''
 
 
-def pictures():
+def pictures(work):
+    """exact times: the pictures above, and the names of the Quinault sound files in the reader's own list"""
     o = []
     for x in PICTURES.replace('\n', '|').split('|'):
         s, d, t = x.split()
         o.append((s, dt.datetime.strptime(d + ' ' + t, '%m/%d/%Y %H:%M')))
-    for x in QUINAULT.split():
+    for x in sorted(re.findall(r'QC_(\d{6}_\d{4})\d\d_', open(os.path.join(work, 'quinault_names.txt')).read())):
         o.append(('QC', dt.datetime.strptime(x, '%y%m%d_%H%M')))
     return o
 
@@ -130,7 +128,7 @@ def main(goa, nw, work):
     hit = miss = 0; extra = []; cover = {}
     for rep, page, n, key, site, kind in KW:
         if kind == 'call': cover.setdefault(site, []).append(AXES[key][5:7])
-    for s, t in pictures():
+    for s, t in pictures(work):
         near = [r for r in rows if r[0] == s and r[1] == 'call' and r[2] - .6 * H <= t <= r[3] + .6 * H]
         drawn = any(a <= t.date() <= b for a, b in cover.get(s, []))
         if near: hit += 1
