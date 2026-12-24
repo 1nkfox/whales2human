@@ -1,5 +1,15 @@
 # Reproduce the findings
 
+## T-1969 · Cross-role agreement was 75% by date and 50% by comparison
+
+[Exploratory result](../theories/current/role-ranks.md) · [Plan](role-ranks/plan.md) · [Analysis](role-ranks/run.py) · [Independent check](role-ranks/check.py)
+
+From the repository root, use Python 3.11+, xlrd 2.0.2 and external directory D with S19A/roles.csv, S82R/Results.xlsx and the 27 S04 workbooks listed in the plan and input manifest. The scripts verify the pinned inputs and require no manual event edits.
+
+```sh
+python3 -I experiments/role-ranks/run.py "$D"
+python3 -I experiments/role-ranks/check.py "$D"
+```
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
