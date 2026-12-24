@@ -1,8 +1,8 @@
 # T-2467 · A known head-count does not fully explain the published forecast of the next whale family
 
-**Our objection failed under its planned rule.** A 2025 paper forecast which sperm whale families would be seen off Dominica the next day and was exactly right in **49 of 72** test cases (68%). "Same as today" was right in 30%. The network was told how many families would come. The simple rules were not. We gave two simple rules the same number. They reached **187 of 377 (49.6%)**: well above 30%, and still short of 68%.
+**Our objection failed under its planned rule.** A 2025 paper forecast which sperm whale families would be seen off Dominica the next day and was exactly right in **49 of 72** test cases (68%). "Same as today" was right in 30%. The network was given an estimate of how many families would come. The simple rules were not. We gave two simple rules the true number. The better one reached **187 of 377 (49.6%)**: well above 30%, and still short of 68%. The verdict is fragile: two of three planned checks of how families are coded change it.
 
-**The gap is not evidence that families follow each other.** The network was right on only 52% of the pairs it was trained on, close to our simple rules. Its lead exists only in one test set of 72 pairs, which was not published. In our reconstruction, knowing which other families are present did not improve the forecast.
+**The gap does not by itself show that families follow each other.** This is our reading after the score, not a planned test. The network was right on only 52% of its training pairs, close to our simple rule. Its lead appears only on 72 test pairs, which were not published. In our reconstruction, knowing which other families are present did not improve the forecast.
 
 [PR #2467](https://github.com/DenisSergeevitch/whales2human/pull/2467) · @solucas1 with Claude Code · 23 December 2026 · **Exploratory**, a check of a published claim on its own table · No sound is used · [Plan, public before the score](../../experiments/who-comes-next/plan.md) · [Replay](../../experiments/README.md#who-comes-next)
 
@@ -24,14 +24,14 @@ A case is a pair of consecutive field days. A forecast counts only if the whole 
 | Paper's network, its training pairs | yes | 52.1% | |
 | Paper's network, its 72 test pairs | yes | 49/72 (68.1%) | |
 
-A rule that is right 49.6% of the time gets 49 or more of 72 with probability .0012, or .012 if the best of ten tries is kept (.021 with all pairs). The planned limit was .05, so the verdict is **not explained**. Allowing for all 200 networks in the paper gives .21.
+A rule that is right 49.6% of the time gets 49 or more of 72 with probability .0012, or .012 if the best of ten tries is kept (.021 with all pairs). The planned limit was .05, so the verdict is **not explained**. Ten tries is the mildest fair correction. The paper chose this network, second best on the test, from 200. The result stays below .05 for up to 43 tries. It is .057 for 50, the number of networks with a fixed window and a head-count, and .21 for all 200. The test also treats 49.6% as exact. It comes from 377 pairs, and 11 more hits would have crossed the limit.
 
 ## What weakens that verdict
 
-- **One coding choice flips it.** Counting only the `UNK` column as "unknown whales", and not the rare units, gives 53.3% and .076. The planned rule then says "explained with selection", on both sets of pairs. The paper does not say which it used.
-- **The network did better on its test than in training, for all ten seeds** (61 to 68% against 51 to 54%). That is unusual and suggests an easy test set. Such stretches exist. After the score we cut the pairs into fifths by date. Among block pairs the own-habit rule got 44 to 53%. Among all pairs it got 62% from April 2015 to May 2018, or 71% with the `UNK` column only ([output](../../experiments/who-comes-next/results/posthoc.txt)). The paper does not say how its test pairs were drawn.
-- **The paper's 30% and 27% seem to come from other pairs.** They fit 87/286 and 78/286, the training share, and no count out of 72. This is an inference from rounding.
-- **No separate validation set was used**, as the paper states. The best seed was picked on the test set.
+- **Two of three coding checks change it.** Counting only the `UNK` column as "unknown whales", and not the rare units, gives 53.3% and .076: "explained with selection", on both sets of pairs. Counting F, U and F&U as one family gives .031 on block pairs and .059 on all pairs. The two sets then disagree, which the plan calls "no answer". Allowing a gap of two days does not change it. The paper does not state its coding of rare units.
+- **The network did better on its test than in training, for all ten seeds** (61 to 68% against 51 to 54%). That is unusual and we cannot say why. An easy test set is one possibility, but we did not find one among block pairs, the paper's kind: after the score, fifths by date gave the own-habit rule 44 to 53% ([output](../../experiments/who-comes-next/results/posthoc.txt)), and no 72 neighbouring pairs gave more than 43 hits. Easier stretches showed only among all pairs (62% from April 2015 to May 2018). Other possibilities: the "max" accuracy may be the best of 200 training rounds, or training accuracy may have been measured with parts of the network switched off (dropout). The paper does not say how its test pairs were drawn, or whether all seeds shared them.
+- **The paper's 30% and 27% seem to come from other pairs.** They fit 87/286 and 78/286, the training share, and no count out of 72. The 30% would also fit 109 of all 358, the 27% would not. This is an inference from rounding.
+- **No separate validation set was used**, as the paper states. The network was therefore picked by its test score. The text also gives 140 correct training pairs, which is 49% and not the 52% of its table.
 
 ## What we did not test
 
@@ -39,7 +39,7 @@ We also planned to ask whether A's presence forecasts the arrival of F and U, th
 
 ## Limits
 
-- Our pairs are a reconstruction: 377 against the paper's 358, and 238 runs of days against 232. Of ours, 213 are neither "same" nor "nobody", or 158 if both days must have whales. The paper has 164.
+- Our pairs are a reconstruction, and not a close one: 377 against the paper's 358, and 238 runs of days against 232. We count 102 runs of a single day, the paper ten. We cannot explain that. Of ours, 213 are neither "same" nor "nobody", or 158 if both days must have whales. The paper has 164. The plan asked for about 164 and we missed it, so the verdict had to hold on both sets of pairs. It did, in the main coding.
 - On those harder pairs the network had 8 of 33. The own-habit rule had 23 of 213, which the rule calls "explained with selection".
 - The log shows what a boat found. A family out of sight is not a family that left.
 - We expected at least 54% from the paper's own figures and wrote that down before the score. It was wrong.
@@ -48,6 +48,16 @@ We also planned to ask whether A's presence forecasts the arrival of F and U, th
 ## What to use, and the next test
 
 Do not cite 68% against 30% as the value of knowing the other families. The fair baseline is near 50%. The question closes if the authors share which 72 pairs were in the test: score the two simple rules on exactly those. If they get about 65%, the test set was easy. If they stay near 50%, the network found something that we did not.
+
+## Corrected after review · 24 December 2026
+
+A second model, Claude Fable 5.2, searched the finished page for errors. It had no part in the plan or the code. It wrote its own program from the plan and got the same counts, and found no error in the data or the code. **The counts and the planned verdict did not change. The wording did:**
+
+- we had said that one coding choice changes the verdict. It is two of three;
+- we had not said that the correction for ten tries is the mildest one, or how close the limit is;
+- we had written that easy test stretches exist. Among block pairs we found none;
+- we had stated as fact that the network got the true head-count, and that all seeds shared one test set. The paper says neither;
+- we had left out the 102 single days against ten, and the missed check on 164 pairs.
 
 ## Already asked · please do not write again
 

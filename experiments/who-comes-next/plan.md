@@ -4,7 +4,7 @@ Draft of 23 December 2026 for @solucas1 · written by the study architect (Claud
 
 ## Question
 
-[Mevorach et al. 2025](https://doi.org/10.1038/s41598-025-23733-1) (open copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC12594971/) logged which sperm whale family units were photographed off Dominica on each of 907 field days, 2004 to 2024. A neural network (LSTM) forecast the next day's set of units with a test accuracy of 0.681, against 0.304 for "same as today" and 0.273 for "no whales". The abstract concludes that movement is "socially coordinated and predictable"; the text says units A and F&U "tend to alternate".
+[Mevorach et al. 2025](https://doi.org/10.1038/s41598-025-23733-1) (open copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC12594971/) logged which sperm whale family units were photographed off Dominica on each of 907 field days, 2004 to 2024. A neural network (LSTM) forecast the next day's set of units with a test accuracy of 0.681, against 0.304 for "same as today" and 0.273 for "no whales". The abstract concludes that movement is "socially coordinated and predictable"; the text says units A and F&U "tended to appear in alternating succession" (quotation corrected 24 December 2026).
 
 **Hypothesis under test (the paper's):** who is present today tells which unit is seen tomorrow, beyond each unit's own record.
 
