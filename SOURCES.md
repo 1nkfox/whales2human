@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 | --- | --- | --- | --- |
 | 2026-12-24 | @loglapa · [#2665](https://github.com/DenisSergeevitch/whales2human/pull/2665) | T-2665 · [Gap position and delayed following](theories/failed/paired-delay.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap position and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2665A](#s2665a-japan-release-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2667](https://github.com/DenisSergeevitch/whales2human/pull/2667) | T-2667 · [Rhythm and changes in vertical pace](theories/failed/paired-surprise.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2667A](#s2667a-kaikōura-release-search) checks availability. |
+| 2026-12-24 | @loglapa · [#2668](https://github.com/DenisSergeevitch/whales2human/pull/2668) | T-2668 · [Rhythm and later departure from pace](theories/failed/paired-horizon.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2668A](#s2668a-regional-release-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) | T-2658 · [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2658A](#s2658a-gulf-deployment-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2661](https://github.com/DenisSergeevitch/whales2human/pull/2661) | T-2661 · [Rhythm symmetry and earlier depth](theories/failed/paired-anchor.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap symmetry and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2661A](#s2661a-norway-release-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) | T-2645 · [Gap position and vertical paths](theories/failed/paired-bend.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap position and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2645A](#s2645a-dataverseno-inventory) checks availability. |
@@ -2608,6 +2609,10 @@ DataCite and NOAA NCEI metadata, 24 December 2026. [Credits and replay](experime
 ## S2667A Kaikōura release search
 
 DataCite and Figshare metadata and Guerra et al. Table 1, 24 December 2026. [Credits and replay](experiments/paired-surprise-archive.md). Availability only. No recordings copied.
+
+## S2668A Regional release search
+
+DataCite, Figshare and Dryad metadata, 24 December 2026. [Credits and replay](experiments/paired-horizon-archive.md). Availability only. No recordings copied.
 
 ## S2658A Gulf deployment search
 
