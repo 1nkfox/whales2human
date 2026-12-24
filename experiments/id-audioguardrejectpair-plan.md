@@ -1,6 +1,6 @@
 # Does either out-of-range lag justify withholding the entire pair?
 
-Exploratory @alitsvin check following audioguardopen b0476d80e.
+Exploratory @alitsvin check following audioguardopen 0f97aa486.
 Its three natural missing cases all substituted 5561. Rejectpair
 and blockreject removed exemplars or days, audiopeakreject ranked
 single slots. Here keep the full pair assignment frozen within each
