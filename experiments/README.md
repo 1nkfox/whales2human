@@ -2,6 +2,9 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+
+See the [projected collision replay](../theories/current/projected-clash.md#replay) for S01 onset delays.
+
 ## T-2547 Names from photographs
 
 [Result](../theories/failed/photo-names.md) · [plan and later notes](photo-names/plan.md) · [program](photo-names/names.py), [counts](photo-names/design.txt), [made-up whales](photo-names/simulation.txt), [score](photo-names/output.txt) · [recount](photo-names/recount.py), [output](photo-names/recount.txt) · [after the score](photo-names/after.py), [output](photo-names/after.txt) · [review by a second agent](photo-names/check.py), [output](photo-names/check.txt) · [after the review](photo-names/review.py), [output](photo-names/review.txt).
@@ -71,6 +74,8 @@ Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks
 See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continuation forecasts.
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
+
+See the [repeat direction replay](../theories/failed/repeat-direction.md#coverage-and-replay) for S01 overlap controls.
 
 See the [opening memory replay](../theories/failed/address-memory.md#coverage-and-replay) for S01 two-candidate forecasts.
 
@@ -44051,6 +44056,25 @@ five probabilities (constant, Own, Context, Risk, mean replacement).
 Loss vectors follow those five with the mean rotation loss and
 Context and Risk on phone 4. Smaller is better.
 
+## Codas in Monterey samples
+
+[Results](../theories/failed/monterey-codas.md) · [search](monterey-codas/search.py) ·
+[first search, which was blind](monterey-codas/first_search.py) ·
+[1,389 MBARI keys & offsets (all 1,325 4–49 click + 64 busy flagged)](monterey-codas/sample_windows.csv) ·
+[click times of the 4–49 band](monterey-codas/click_times_4_49.csv) (MBARI, CC BY 4.0). No plan was
+committed before the score, so this is exploratory. Set D to an external
+directory. Python 3.11+, numpy, pandas and pyarrow.
+
+```sh
+curl -fL https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/37ca122bfae96a414c25229bef9e19ac26b6cd61/extra/monterey-codas/monterey_clicks.parquet -o "$D/monterey_clicks.parquet"
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01.csv"
+python3 experiments/monterey-codas/search.py experiments/monterey-codas/click_times_4_49.csv "$D/S01.csv"  # 4-49 band only, committed click times
+python3 experiments/monterey-codas/search.py "$D/monterey_clicks.parquet" "$D/S01.csv"
+python3 experiments/monterey-codas/first_search.py "$D/monterey_clicks.parquet" "$D/S01.csv"
+```
+
+Expect `4–49` clicks (`1,325` windows): real share `123` vs `146.9 [132–161]` (50 shuffles), real rhythm `20` vs `27.0 [16–40]`; `+3` codas planted gives rhythm `86.3%` vs `4.1% [2.7–6.3%]` shuffled (`+6`: `98.3%` vs `6.3%`). Expect `50–399` clicks (`271` busy windows): real share `53` vs `86.0 [77–98]`, real rhythm `25` vs `45.9 [34–57]`; `+3` codas planted gives share `22.5%` vs `35.9% [29.9–39.5%]` shuffled (untested/blind on share) and rhythm `47.6%` vs `12.9% [11.1–14.8%]` shuffled. The first search flags `0` real minutes and `0%` of quiet minutes with ten planted codas. `sample_windows.csv` pins exact MBARI `pacific-sound-256khz-{year}` S3 object keys and sample offsets for all `1,325` `4–49` click minutes and `64` flagged busy minutes (`1,389` rows), and [mars_scan.py](monterey-codas/mars_scan.py) is committed with the exact upstream click picker (`2–20 kHz` 4th-order Butterworth `1 ms` envelope, `8 × median` threshold, `40 ms` peak spacing, `36–40 kHz` ping count at `20 × median` / `300 ms`, first WAV per 4 h slot at `60 s`).
+
 ## Buzz start versus carryover
 
 [T01 · Buzz start versus carryover](../theories/current/buzz-start-or-carry.md) ·
@@ -45928,6 +45952,34 @@ P="$D/env/bin/python"; E=experiments/come-closer
 ```
 
 Expect 744 rows, 254 after a mark, +0.019 m/s, p 0.3327, and in the evening 679 rows, +0.006 with the planned cue and −0.054 with the fair one. For feeding beside a companion 1,422 rows, +0.008 and −0.036. `checks.py`, `checks_2.py` and `checks_3.py` were chosen after their scores.
+## Male slow-click listener test on S09 (T-1439)
+
+[Result](../theories/current/male-slow-clicks.md) · [Frozen plan](male-slow-clicks-plan.md) (`2d15f2e1d`, unchanged) · [Archive SHA-256 manifest](male-slow-clicks-archives.sha256) · Derived tables (CC BY 4.0 from S09):
+- [decoded-sample cue-bout slice digests](male-slow-clicks-slice-sha256.tsv) (18 channel-slices covering 5 cue bouts across all 3 scored cue dates: `2023-12-01` bouts #7 `[3775..3800 s]` and #23 `[5748..5782 s]`, `2023-12-29` bouts #2 `[625..645 s]` and #4 `[668..688 s]`, `2024-01-11` bout #3 `[1170..1215 s]`; SHA-256 `bb5f569040b9e4cb32474e3ff3eb77d4b1a1be706cbf533972bf16bfe8ea970c`). Exact byte serialization: `hashlib.sha256(np.asarray(dset[first_sample : last_sample + 1], dtype="<f4").tobytes()).hexdigest()` (0-based inclusive `first_sample`..`last_sample`, `fs_hz = 100000`, native HDF5 `float32` = `<f4`). Standalone detection on each short slice reproduces the exact bout timestamps, click counts, and azimuths.
+- [localized & decoy events](male-slow-clicks-events.tsv) (12,730 rows: 8,758 real + 3,972 decoy, 1.1 MB, SHA-256 `a94d1139a207525109c329b183a763bc681afed07439004411651a1a2ca286a1`) + [window & speaker-emission limits](male-slow-clicks-windows.tsv) (9 rows, 1.4 KB, SHA-256 `8f723d80020c8b85edb9c4deb93f3bd9cbc1623db43af1628b85fe6c88844238`)
+- [frozen primary rows](male-slow-clicks-rows.tsv) (341 rows, SHA-256 `5727f8f1e5193bd4a63cca14350633c9ab1554a96c753ddd52506d47f967b16e`), [all real & decoy bouts](male-slow-clicks-bouts.tsv) (96 rows, SHA-256 `718f46437b04fd12bda90a3e8a7e30674b5e70d3ed22c2e4cfc77250c78339b3`), [post-hoc strictly causal rows](male-slow-clicks-causal-rows.tsv) (317 rows, SHA-256 `6737158275899196debad6482156c874ecb355dadb57b3b7856191dc50dcc38b`), [alternative-direction TDOA audit](male-slow-clicks-alt-az.tsv) (53 click rows across all 15 union cue bouts covering all 16 frozen and 16 causal pairs, SHA-256 `8ec1b6ac43b528c9c09b3ff3423d975cc850ac1d62f43d2be665df65fa76cd84`).
+
+Complete offline rebuild and independent checks (~15 s total, zero downloads; requires Python 3.11+ and NumPy; pass `--skip-shifts` to `male_slow_clicks_posthoc.py` for <1 s):
+
+```sh
+python3 -I experiments/male_slow_clicks_replay_table.py experiments/male-slow-clicks-rows.tsv
+python3 -I experiments/male_slow_clicks_check.py experiments/male-slow-clicks-events.tsv experiments/male-slow-clicks-rows.tsv --bouts-tsv experiments/male-slow-clicks-bouts.tsv
+python3 -I experiments/male_slow_clicks_posthoc.py
+```
+
+Expect `male_slow_clicks_replay_table.py` to confirm `n_holdout_rows = 276`, `n_ctrl_rows = 223`, frozen primary (`t_1 + 0.5 s`, non-causal) `n_pairs = 16` (from `14` distinct bouts; both `2024-01-11` pairs share one bout), `n_dates = 3`, `delta_rate = -0.045683`, `delta_mse = -0.057877`, 95% date-bootstrap CI `[-0.16239, 0.11526]`, future placebo `+0.107395`, regular-onset control `-0.481229`, power `0.36` at `-0.20 clicks/s`. Expect zero-shared-code `male_slow_clicks_check.py` (rebuilding directly from `male-slow-clicks-events.tsv` + `male-slow-clicks-windows.tsv`) to print `CHECK OK` on all 6 LODO `Delta_rate`/`Delta_MSE` subsets and `bouts_tsv real=69 decoy=19` (note: `male_slow_clicks_check.py` does **not** recompute `p_shift` or synthetic power). Expect `male_slow_clicks_posthoc.py` to rebuild all 96 bouts (69 real / 19 decoy holdout; 39 real / 2 decoy `>=3` clicks), 341 frozen rows, and 317 causal rows from `male-slow-clicks-events.tsv` + `male-slow-clicks-windows.tsv` with 100% row-level cross-check match, confirm `holdout_minutes = 230.8`, `2023-12-29` `8/25` reused controls (`0/2` cues), frozen all-control `delta_rate = -0.029985`, frozen excl. 8 reused controls `-0.043613` (`Delta_MSE = -0.058154`), frozen corrected like-for-like `p_shift = 0.310` (matched) / `0.383` (all-ctrl) beside frozen mismatched `0.311`, post-hoc strictly causal (`t_1 + 2.7 s`, clicks 1-2 azimuth) `delta_rate_matched = -0.152207` (`allctrl = -0.134798`, `delta_mse = -0.048937`, `p_shift = 0.043 / 0.068`, causal reg-onset `-0.281762`, power `0.33`), `t_1 + 2.2 s` sensitivity `delta_rate_matched = -0.122858`, `delta_mse = -0.073167`, `p_shift = 0.071 / 0.087`, and post-hoc exclusions of ambiguous `2023-12-29` bout #4 (`t_0 = 674.588 s`): frozen `15` pairs / `13` bouts, `delta_rate_matched = -0.141480` (`allctrl = -0.133159`, `delta_mse = -0.107417`, `p_shift = 0.044 / 0.065` unchanged pool, `0.051 / 0.071` bout #4 events removed, power `0.34`); causal `t_1 + 2.7 s` `delta_rate_matched = -0.201168` (`allctrl = -0.181498`, `delta_mse = -0.063457`, `p_shift = 0.009 / 0.019` unchanged, `0.010 / 0.023` removed, power `0.325`); causal `t_1 + 2.2 s` `delta_rate_matched = -0.197503`, `delta_mse = -0.104733`, power `0.32`. Also confirms `alt_az_audit_summary` flags only `2023-12-29#4` as having an alternative direction within `6 deg` of a listener (both pool and `nofL`).
+
+Full streaming extraction from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (230.8 min holdout + 15.0 min dev, zero raw audio written to disk; requires `numpy`, `scipy`, `h5py`; set `EXT` to an external directory):
+
+```sh
+python3 -m experiments.male_slow_clicks --mode extract --out-dir "$EXT"
+python3 -m experiments.male_slow_clicks --mode score --events "$EXT/events.json" --rows-out experiments/male-slow-clicks-rows.tsv --report-out "$EXT/report.json"
+python3 -I experiments/male_slow_clicks_check.py "$EXT/events.json" experiments/male-slow-clicks-rows.tsv "$EXT/report.json" --bouts-tsv experiments/male-slow-clicks-bouts.tsv
+python3 -I experiments/male_slow_clicks_replay_table.py experiments/male-slow-clicks-rows.tsv --check-report "$EXT/report.json"
+python3 -I experiments/male_slow_clicks_posthoc.py --events "$EXT/events.json"
+```
+
+Extracted `events.json` SHA-256: `18a4426d06869c8e5a63100af0e8ee44414159d9d7f42164cf8c2cb9c0437ecb`.
 
 ## Matched-rate test
 
@@ -47498,3 +47550,23 @@ Expect 1/52 vs 0.14286 from rotated directions. The original rule
 recovered 0/171 quiet implants. A post hoc search with joint steering
 found 5/52 vs 0.95202 and recovered 10/171.
 
+## S09 multi-hour 3-of-4 pace coupling
+
+[T-1469](../theories/current/s09-3of4-pace.md) · [Frozen plan](s09-3of4-pace-plan.md) · [Primary derived table](s09-3of4-pace-rows.tsv) (SHA-256 `134529f1f1df9711bf2cd8fa8b871118284511fdcd9ce45138f6bdfcdf9bd399`) · [Independent checker derived table](s09-3of4-pace-check-rows.tsv) (SHA-256 `d5e8e2e295c794967990f5fa7f8c53ced41a28ab02146e28932a9ae2311b4859`) · [Tracked clicks behind 202 windows](s09-3of4-pace-clicks.tsv) (SHA-256 `3e87f2f5e5309a4ba319fc3d878bd9c79dab26c3e2634011b8ef4179eba60119`) · [Window-time buoy coordinates](s09-3of4-pace-buoys.tsv) (SHA-256 `e2c1b58334afd401fc720371ef51886ce9b990c8e4654dc770160618f015d457`) · Zero-window decisive tables: [tracks](s09-3of4-pace-zero-tracks.tsv) (`5b909962c675c43381526cebe7a33f9f348e401ba869d56b83348aeabd1e1c9c`), [qualifying clicks](s09-3of4-pace-zero-clicks.tsv) (`3a1b2df43c5f2f114fba742eca14a5a0e1799d1d61278271ad363f2974c4567b`), [window checks](s09-3of4-pace-zero-windows.tsv) (`2b3c19b1bf98eabfcd0ec81ed56b11c319da6cdc68b3cdfda4e39cba4b57d837`), [neighbor checks](s09-3of4-pace-zero-neighbors.tsv) (`109a82f0f97cefba48ace80921df2e32ab31b2f124306a0730a0db80c4d821ce`), [buoys](s09-3of4-pace-zero-buoys.tsv) (`e3bd0020a869ead181b955e63267806770b7065d613dc63f7ef9c7f1af516711`) · [Decoded `<f4` slice digests](s09-3of4-pace-slices.tsv) (`76` rows, SHA-256 `733eaf1a5f35f6b22de93931fb670d6f4b15de6c67800b079ba1478f461fa235`) · [Archive checksums](s09-3of4-pace-archives.sha256)
+
+Fast offline forecast, click-to-window rebuild, and checker replay (under 5 s total, no audio download; requires Python 3.11+ with NumPy and SciPy):
+
+```sh
+python3 -I experiments/s09_3of4_pace_replay_table.py
+python3 -I experiments/s09_3of4_pace_replay_table.py --power
+python3 -I experiments/s09_3of4_pace_check.py --replay-tsv
+```
+
+Primary replay verifies `202` eligible rows and `140` causally verified across `4` dates (`max_arith_err=0.00e+00`), rebuilds all `202` windows' pace features, 3-of-4 flags/counts, TDOA separations, 3D closure residuals, and dual-solver causal lags directly from `s09-3of4-pace-clicks.tsv` (`10,674` clicks across `105` tracks) and `s09-3of4-pace-buoys.tsv` (`140` unique window times) (`max_pace_err=0.00e+00`, `max_sep_err=0.00e+00`, `max_closure_err=3.35e-10 ms`, `max_dc_err=1.11e-06 s`), independently verifies all `5` zero-window segments across the `4` dates with no scored window (`2,690` raw tracks: `2,596` `<10` clicks, `94` qualifying / `4,627` clicks -> `7,501` window checks with `159` `no_qual_neighbor`, `3,670` neighbor checks with `52` `sep<35 ms`, `eligible=0`, `max_res_err=4.88e-07 ms`, `max_sep_err=4.84e-05 ms`), and reproduces `M0 = 0.065395`, `M1 = 0.064888` (saving `+0.000507`, passing the `0.0005` floor, and `M1` beating persistence `0.079213`, with `0/4` positive folds and median slope `−0.083`, `p_shift = 0.139`, future-A placebo `−0.001477` past vs `+0.005905` future, trimmed-tail `−0.001218`, cluster OLS `beta_A = −0.144 ± 0.066`, one-sided 95% upper `+0.012`). Independent checker replay (`--replay-tsv`) expects `212` eligible checker rows (`max_arith_err=0.00e+00`), `148` with `dc_lbfgs <= 4.0 s` across `4` dates, `M0 = 0.066696 -> M1 = 0.068010` (saving `−0.001314`, persistence `0.068360`, `1/4` positive folds, `p_shift = 0.768`), `112/212` row match to primary (`max|dy|=0.352`, `max|dda|=0.515`, `max|ddc_lb|=0.226`), and exact SVD agreement on primary's `140` causal rows (`M0 = 0.065394786`, `M1 = 0.064887982`, `p_shift = 0.139`, placebo `−0.001477` vs `+0.005905`).
+
+Full audio streaming from ETH WebDAV (or `--local-dir`) uses frozen `experiments/s09_3of4_pace.py` (primary) and independent zero-shared-code `experiments/s09_3of4_pace_check.py` (which now includes `extract_env_indep` to write temporary `*_c.npz` envelopes directly from pinned S09 HDF5 files, circular-shift permutation, future-A placebo, and alternate non-reference `A+5` shift when `ref == B`). Example calibration check (`2024-01-01 [240, 720)` at frozen `MIN_PAST_N4 = 6`, count-only):
+
+```sh
+python3 -I experiments/s09_3of4_pace.py "$WORKDIR" --wave calib --no-score
+python3 -I experiments/s09_3of4_pace_check.py "$WORKDIR" --wave calib --no-score
+```
