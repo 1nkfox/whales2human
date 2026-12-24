@@ -54,7 +54,8 @@ def movements(tag):
         assert b[k-3][0] == time-180 and a[i-3][0] == a[i][0]-180
         center = median(s[2] for s in b[k-3:k])
         out[k] = dict(time=time, z=z, depth=a[i][1], travel=z-b[k-1][1], center=center,
-                      diff=count-center, prev=b[k-1][3], state=state, row=row,
+                      lastcount=b[k-1][2], from_last=count-b[k-1][2],
+                      trend=b[k-1][2]-b[k-2][2], diff=count-center, prev=b[k-1][3], state=state, row=row,
                       base=all(s[4] for s in a[i-3:i+1]+b[k-3:k+1]))
     return b, out
 
@@ -112,10 +113,20 @@ for time, number, tag, k, first, later in issues:
     for keys in [('prev',), ('prev', 'state')]:
         options = [e for e in eligible if all(e[-1][f] == r[f] for f in keys)]
         controls.append(min(options)[-1] if options else None)
+    trend_matched = [(cost+100*(abs(c['trend']-r['trend'])+abs(c['lastcount']-r['lastcount'])),
+                      dt, when, c) for cost, dt, when, c in eligible
+                     if c['prev'] == r['prev'] and sign(c['trend']) == sign(r['trend'])]
+    controls.append(min(trend_matched)[-1] if trend_matched else None)
+    middle = (runs[0][0, 0]+runs[-1][0, 0])/2
+    order = [all((1 if tag == 'a' else -1)*(lag+shift+rate*(t-middle)) > 0
+                 for shift in (-1, 1) for rate in (-.00005, .00005))
+             for t, lag in runs[number-1][:12]]
+    nominal12 = all((1 if tag == 'a' else -1)*lag > 0 for t, lag in runs[number-1][:12])
     old = measure(rec, prev)
     diff = r['diff']
     last = rec[k][2]-rec[k-1][2]
     ref = published.pop(number)
+    assert int(ref['stable']) == int(order[0])
     assert tag == ref['A'] and int(ref['B_row']) == r['row']
     assert int(ref['control']) == controls[0]['row'] and int(ref['baseline']) == r['base']
     for field, expected in dict(change=diff, error=abs(diff), plus_one=abs(1-diff), gain=gain(diff),
@@ -125,7 +136,7 @@ for time, number, tag, k, first, later in issues:
     checks.append(dict(run=number, lag=time-first, actual=diff, pre=old, last=last,
                        prior=rec[k-1][2]-rec[k-2][2], transition=r['prev'] != r['state'],
                        early=rec[start][2]-rec[prev][2], earlier=rec[prev][2]-rec[prev-1][2],
-                       controls=controls))
+                       controls=controls, stable=order[0], all12=all(order), nominal12=nominal12, info=r))
 assert not published
 
 
@@ -140,8 +151,19 @@ for name in ['actual', 'pre', 'last', 'prior', 'early', 'earlier']:
     print(name, stats([r[name] for r in checks]))
 for change in [True, False]:
     print('transition', change, stats([r['actual'] for r in checks if r['transition'] == change]))
-for i in range(3):
+for i in range(4):
     ok = [r for r in checks if r['controls'][i]]
     print('control', i, 'cases', stats([r['actual'] for r in ok]),
           'controls', stats([r['controls'][i]['diff'] for r in ok]),
           'paired', stats([r['actual']-r['controls'][i]['diff'] for r in ok]))
+
+print('trend check, last-count change vs control', stats([r['last'] for r in ok]),
+      stats([r['controls'][3]['from_last'] for r in ok]),
+      stats([r['last']-r['controls'][3]['from_last'] for r in ok]))
+print('median absolute differences', {key: round(median(abs(r['info'][key]-r['controls'][3][key])
+       for r in ok), 2) for key in ['trend', 'lastcount', 'z', 'travel']})
+for key in ['stable', 'all12']:
+    print(key, [r['run'] for r in checks if r[key]])
+nominal = [r for r in checks if r['nominal12']]
+print('all first 12 in nominal order', stats([r['actual'] for r in nominal]),
+      'vs controls', stats([r['controls'][0]['diff'] for r in nominal]))
