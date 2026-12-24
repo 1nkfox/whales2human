@@ -26,7 +26,7 @@ Sites: Virginia canyons (VAC), Hatteras (HAT), Jacksonville (JAX) and Charleston
 77 pairs of whales, 12 of 15 station-days above 0. HAT gives 71 pairs on 13 days, JAX 6 pairs on two. VAC and CHB had no pair.
 We read 7,285 recordings. One recorder with 1,224 of them, AMAR375 at VAC, stayed out by a rule of the plan: only 33% of its loud clicks fit one array shape, 80% needed. It had two whales and no pair, so this changes nothing.
 
-Planned variations: every day counted the same +0.59 (0.22 to 0.90), without the two heaviest days +0.76, days in a row as one +0.56 (0.36 to 0.97), six wrong verticals +0.38 to +0.58. [All output](../experiments/adeon/far-first-test.txt).
+Planned variations: every day counted the same +0.59 (0.22 to 0.90), without the two heaviest days +0.76, days in a row as one +0.56 (0.36 to 0.97), six wrong verticals +0.38 to +0.58. [All output](../experiments/adeon/far-first-test.txt). Each of the six wrong verticals alone meets the first two rules, the weakest with +0.39 (0.06 to 0.73) against +0.24 for strangers ([output](../experiments/adeon/far-first-tilts.txt)). In the first test [one of six would have turned the verdict](../theories/failed/shared-course-elsewhere.md).
 
 ## Two tests, one failed
 
