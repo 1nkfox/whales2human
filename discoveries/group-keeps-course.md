@@ -68,8 +68,8 @@ One station-day gives 213 of the 1,297 forecasts. **With one vote a day the neig
 
 Checks chosen after the score:
 
-- **Nothing is left beside the pooled course**, +0.04 (−0.24 to 0.31). This agrees with the page: a neighbour is one more sample of a shared course. The interval is wide, so it excludes little.
-- **Whales of the same day do about two thirds of it.** Neighbours borrowed from another recording of the day give +0.38 on average where the real ones give +0.54, and 11 of 500 draws reach the real value. Neighbours of other days give −0.01.
+- **Nothing detectable is left beside the pooled course**, +0.04 (−0.24 to 0.31). This agrees with the page: a neighbour is one more sample of a shared course. The interval is wide, so it excludes little.
+- **Whales of the same day do part of it.** Beside the whale's own movement, neighbours borrowed from another recording of the day give +0.38 on average where the real ones give +0.54, about two thirds, and 11 of 500 draws reach the real value. Beside the older course too they give only +0.10 against +0.29, about a third, and 1 of 500 draws is as high. A course that drifts within the day could also produce this. Neighbours of other days give −0.01 and 0.00.
 - The second column leans on few days. Without the three that help most it is +0.15 (−0.07 to 0.38). The first stays at +0.44 (0.24 to 0.66).
 - The [corrected tables](https://github.com/DenisSergeevitch/whales2human/pull/2272) give +0.60 (0.37 to 0.83) and +0.36 (0.10 to 0.62).
 
