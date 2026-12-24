@@ -29,6 +29,8 @@ The [entry-exposure audit](../failed/entry-exposure.md) found no positive next-g
 
 In [#2117](https://github.com/DenisSergeevitch/whales2human/pull/2117), @ERuban [measured two intervals before entry](../failed/fifth-clock.md) and compared similar fourth-click deviations with and without another start. Extra correction worsened fifth-click forecasts in both arms. The apparent relative advantage reversed without one pair. [Check](../../experiments/clock-recovery/check.txt). A new test needs independently timed, localized sources.
 
+In [#2188](https://github.com/DenisSergeevitch/whales2human/pull/2188), @ERuban [tested entry](../failed/entry-clock.md) before the second role started. The old duration difference did worse than its reverse. After both starts are known, [101 lag changes](../../experiments/entry-clock/README.md#what-the-old-score-cannot-identify) can leave every binary classification intact. To distinguish early entry from alignment, seek new localized pairs where the two predict different lag bins.
+
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations. A narrow exploratory test of whether a split-five opening predicts which role starts next [failed on reused development recordings](../failed/next-role.md); it does not close this broader joint-change question.
 
 In [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125), @ERuban [tested a shared finish](../failed/end-lock.md) across two rounds of the same local roles. Correcting the later duration for half the change in onset lag did worse than repeating it. Projecting both prior durations predicted whether endings would be closer in 148/181 cases, but [only 13 decisions](../../experiments/end-lock/README.md) differed from using duration rank alone. Can the lag itself be predicted before the second start?
@@ -189,6 +191,8 @@ In a [selected comparison](../../experiments/click-bend/README.md#a-checkable-co
 
 [Gap order](../failed/phase-echo.md) did not beat the later voice alone (@ERuban · [#2204](https://github.com/DenisSergeevitch/whales2human/pull/2204)). Moving one of two marks 35 µs apart across the other changed which comparisons preserved the order, not the forecast. The [same printed starts](../../experiments/phase-echo/README.md#what-if-only-the-displayed-starts-are-rounded) also allow either order under a rounding model. Can synchronized receivers distinguish two direct arrivals from a single peak marked twice at those positions?
 
+**Correction · @ERuban · [#2240](https://github.com/DenisSergeevitch/whales2human/pull/2240).** A missing measurement can also agree with itself. The [workbook check](../../experiments/contact-35/README.md) removes two such pairs: 35/35 measured spacings agree below 100 µs vs 1/30 at 2 to <10 ms in the main panel. The March discrepancy above remains. On May 12, the apparent 35 µs gap could have either sign if the two starts were independently rounded to the nearest 100 µs. Neither the table nor a second tag resolves two arrivals there. Can synchronized recordings distinguish two direct peaks from one peak or an echo without using that order?
+
 ## Could one displaced click explain the disagreement between tags?
 
 In [#303](../failed/phase-witness.md), two receivers agreed on the
@@ -323,7 +327,7 @@ The [cross-voice tempo forecast and shape sensitivity](../failed/tempo-forecast.
 
 @ignatnikitenko ([#491](https://github.com/DenisSergeevitch/whales2human/pull/491)) tested [waiting until a regular opening is impossible](../failed/regular-deadline.md). The 200 ms wait fails only if W03’s caller assignments and direct paths hold. The [voice check](https://github.com/DenisSergeevitch/whales2human/pull/77) leaves March 1917/1918 ambiguous and May A6/b6 unlocated in the audio. March 1784/1785, the only pair separated by voice, fits. Test shorter expectations against B’s own rhythm on new dates.
 
-The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms. The question about codas remains open.
+The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms, if every whale heard pushes at once and the sound takes almost no extra travel time ([correction](side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold)). The question about codas remains open.
 
 A [forecast from earlier marks](past-phase.md) asked whether that beat persisted into the next half minute. Restarting tracking per file raised forecast error on all three dates. Cutting previously tracked sequences gave a small overall gain. Both approaches had too few minutes to decide.
 
