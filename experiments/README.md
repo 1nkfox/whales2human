@@ -47019,7 +47019,7 @@ windows at 1,012 recipient times.
 
 ## T-2511 · Calves and the second dive
 
-[Result](../theories/failed/calf-guard.md) · [plan](calf-guard/plan.md) · [planned rule](calf-guard/calf_guard.py), [output](calf-guard/output.txt) · [wider photo codes, after the score](calf-guard/codes.py), [output](calf-guard/codes-output.txt) · [independent check and rows added after review](calf-guard/check.py), [output](calf-guard/check.txt)
+[Result](../theories/failed/calf-guard.md) · [plan](calf-guard/plan.md) · [planned rule](calf-guard/calf_guard.py), [output](calf-guard/output.txt) · [wider photo codes, after the score](calf-guard/codes.py), [output](calf-guard/codes-output.txt) · [independent check and rows added after review](calf-guard/check.py), [output](calf-guard/check.txt) · [without the days of two camera clocks](calf-guard/clocks.py), [output](calf-guard/clocks.txt)
 
 Python 3.11 or newer, standard library only. Put in `$D`, outside the repository, the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and `GeneticData_byInd.xlsx` of [S2511G](../SOURCES.md#s2511g-dominica-family-table). The first two programs check the SHA-256 of both files.
 
@@ -47029,7 +47029,8 @@ G="$D/GeneticData_byInd.xlsx"
 python3 -I experiments/calf-guard/calf_guard.py "$P" "$G" --design --score
 python3 -I experiments/calf-guard/codes.py "$P" "$G" --simulate
 python3 -I experiments/calf-guard/check.py "$P" "$G"
+python3 -I experiments/calf-guard/clocks.py "$P" "$G"      # clocks.txt, without the days of two clocks
 python3 -I experiments/calf-guard/calf_guard.py "$P" "$G" --simulate
 ```
 
-The first and third take seconds, the other two about a minute and a half each. Expect `VERDICT YES` for the planned rule (−0.182, 77 against 406), which the result page withdraws, −0.050 (295 against 417) for nine codes and −0.027 (297 against 417) with mixed codes. The first three outputs are committed. The last command gives the table of made-up dives in the plan. Fixed seeds, no manual step.
+The first, third and fourth take seconds, the other two about a minute and a half each. Expect `VERDICT YES` for the planned rule (−0.182, 77 against 406), which the result page withdraws, −0.050 (295 against 417) for nine codes and −0.027 (297 against 417) with mixed codes. Without the days of two clocks nine codes give −0.033 (280 against 395). The first four outputs are committed. The last command gives the table of made-up dives in the plan. Fixed seeds, no manual step.
