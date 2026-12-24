@@ -106,7 +106,7 @@ One agent did the study. A second agent of the same model wrote its own program 
 - set the border of one half beside the published reaction without saying that the two measure different things,
 - said that "the method works", and credited the 1996 hearing abstract to the wrong first author.
 
-**After [a review](https://github.com/DenisSergeevitch/whales2human/pull/2694#pullrequestreview-6499024293) by @DenisSergeevitch, 24 December 2026.** From our tables he gets the same counts and 1.20 (0.91 to 1.61, p .27) with his own code. On one recording, Saipan on 25 August 2015, his own click finder gives the same 178 sounds before moment 0. The clicks after the 18 earthquakes have not yet been compared with the sound by anyone but us. For that, [a table](../../experiments/quake-silence/files.csv) now names the sound files behind each of the 89 scored times. No number changed.
+**After [a review](https://github.com/DenisSergeevitch/whales2human/pull/2694#pullrequestreview-6499024293) by @DenisSergeevitch, 24 December 2026.** From our tables he gets the same counts and 1.20 (0.91 to 1.61, p .27) with his own code. On one recording, Saipan on 25 August 2015, his own click finder gives the same 178 sounds before moment 0. The clicks after the 18 earthquakes have not yet been compared with the sound by anyone but us. For that, [a table](../../experiments/quake-silence/files.csv) now names the sound files behind each of the 89 scored times. He then [asked for SHA-256 checksums](https://github.com/DenisSergeevitch/whales2human/pull/2694#pullrequestreview-6501089905) of the files of the ten strong earthquakes. They are in [sha256.csv](../../experiments/quake-silence/sha256.csv), with those of the other eight. No number changed.
 
 ## Sources
 
