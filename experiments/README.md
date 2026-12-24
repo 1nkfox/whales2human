@@ -58,6 +58,19 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## Even runs on two California tracks
+
+[T-2092 results](../theories/failed/regular-neighbour.md) · [plan and table hashes](regular-neighbour/plan.md).
+Python 3.12, bundled derived tables. Expect 638 training and 796 test windows.
+Mean date errors are .105691 for history, .107561 after an even run adjustment
+and .107280 for the rotation. The second command checks every test case.
+
+```sh
+python3 -I experiments/regular-neighbour/score.py
+python3 -I experiments/regular-neighbour/score.py --cases | python3 -I experiments/regular-neighbour/check.py
+```
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
@@ -2048,6 +2061,8 @@ Keep both arms of each comparison inside one recording window. Compare frozen pa
 The optional [encounter register](../tools/encounter-register.md) checks known overlaps and spent dates. Check the original records and open PRs for other views.
 
 The optional [null bench](../tools/null-bench.md) measures how often a chance comparison finds something when nothing is there.
+
+The optional [cutoff check](../tools/cutoff-check.md) shows whether a forecast counts the event it predicts.
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
@@ -6266,6 +6281,11 @@ draws each. See `removed` for the CSV lines behind each exclusion.
 
 [T02 · #1753](https://github.com/DenisSergeevitch/whales2human/pull/1753) · @ERuban · [Plan](reunion/plan.md) · [Post-score audit](reunion/destination-note.md) · [Report and commands](reunion/README.md#reproduce).
 Use the [two pinned CSVs](reunion/inputs.tsv) outside the checkout. Run `test_reunion.py`, `reunion.py`, `check.py` and `destinations.py` as shown in the report. Expect eight meetings, a Brier gain of −0.0013732, and a minimum of eight matches holding local transitions and initial types fixed.
+
+## Two voices across whole rounds
+
+[T02 · #2093](https://github.com/DenisSergeevitch/whales2human/pull/2093) · @ERuban · [Timing plan](whole-turns/plan.md) · [Results and replay](whole-turns/README.md#reproduce) · [Crossed control](../theories/failed/whole-turns.md#why-the-sign-moved).
+Run the tests and the three scripts with the two pinned CSVs. Every maximum matching retained all 86 later S01 steps. Exchanging section boundaries changed the sign of the small score, not the failed verdict.
 
 ## Pulse spacing at a shared mark
 
