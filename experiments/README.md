@@ -49890,10 +49890,11 @@ python3 -I $E/more.py "$D/S28V.xlsx"
 python3 -I $E/unseen.py "$D/S28V.xlsx" --known
 python3 -I $E/unseen.py "$D/S28V.xlsx" --score
 python3 -I $E/unseen.py "$D/S28V.xlsx" --clicks
+python3 -I $E/encounters.py "$D/S28V.xlsx"
 python3 -I $E/check.py "$D/S28V.xlsx"
 ```
 
-Expect speed r +0.51 with p 0.0286 for the seven families, 144 orders that keep 5, 15 and 16 together, and three new families between the sets. Each takes a minute or less. NumPy warns of a mean of an empty slice where no family has a call length.
+Expect speed r +0.51 with p 0.0286 for the seven families, +0.59 with p 0.0250 when the days of one encounter are joined, 144 orders that keep 5, 15 and 16 together, and three new families between the sets. Each takes a minute or less. NumPy warns of a mean of an empty slice where no family has a call length.
 
 ## Names of clans and their accent
 

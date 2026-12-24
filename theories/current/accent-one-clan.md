@@ -2,7 +2,7 @@
 
 **It cannot be read as an accent of clans.** [T-1709](accent.md) found that nine Caribbean groups keep their clicking speed from calls of one length to calls of another (r +.75, p .002). That holds. But seven of the nine groups are families of **one** clan, EC2, and they show the link among themselves (r +.51, p .029). With only three clans in the table, the clans alone could not have shown it.
 
-**Nor is it shown that each family has a speed of its own.** The link in EC2 rests on one contrast, families 5, 15 and 16 against the other four. It looked like two tempos inside a clan. We then placed six families that had not been scored, by a rule fixed before. **Three of the six fell in between, so two tempos are not supported.**
+**Nor is it shown that each family has a speed of its own.** The link in EC2 rests on one contrast, families 5, 15 and 16 against the other four. It looked like two tempos inside a clan. We then placed six families that had not been scored, by a rule fixed before. **Three of the six fell in between, so two tempos are not supported.** They are not ruled out either: with two tempos the rule would still say so in about one case of ten.
 
 2026-12-24 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#2657](https://github.com/DenisSergeevitch/whales2human/pull/2657) · [Plan](../../experiments/accent-one-clan/plan.md) and [second plan](../../experiments/accent-one-clan/plan-2.md), each before its score · [Replay](../../experiments/README.md#accent-inside-one-clan) · [S28V](../../SOURCES.md#s28v-caribbean-repertoires)
 
@@ -26,16 +26,18 @@ Do they keep their speed from calls of one number of clicks to calls of another,
 | Last gap, no vote | +.24 (.00 to +.48) | .015 |
 | First gap, no vote | +.29 (.00 to +.59) | .025 |
 
-**By the rule of the plan an accent of families is shown.** We expected that and wrote it down. We had seen r +.48 for the eight groups without EC1.
+**By the rule of the plan an accent of families is shown. What it shows is a contrast of two sets, not a speed of each family.** We expected that and wrote it down. We had seen r +.48 for the eight groups without EC1.
 
 **It rests on one contrast.** This was looked at after the score.
 
 - There are 5,040 ways to deal seven names. The 144 with the highest links are exactly those that keep 5, 15 and 16 together. 144 of 5,040 is 1 in 35 or .0286, the lowest p that a split of seven into three and four can reach.
+- Among these 144 the true naming is the lowest, in each of 20 random deals of the dates. @siriusfreak found it 142nd with another deal. So nothing beyond the two sets speaks for it.
 - With each of the two sets held against its own mean the link is −.13. The planted worlds found an accent inside the sets in 96% of cases, but there it was copied without noise.
-- Without any one of the seven families the link stays at +.48 to +.56, and p rises to .050 to .067.
+- Without any one of the seven families the link stays at +.48 to +.56, and p rises to .050 to .067. Over 20 random deals it is .047 to .067, and below .05 in 3 of 140 cases.
+- Two pairs of days are one encounter each in table S3 of the supplement, 24 and 25 April 2008 of P and 2 and 3 June 2012 of K. Our deal could put them into different halves. Taken as one date each, the link is +.59, p .025.
 - Four families were met in two years or more, all of them slow. From their first year to later years the link is +.09, p .33.
 
-**The nine groups of T-1709 rest on the same contrast and on EC1.** Dealing the names inside the two sets never lowers the link of +.75. Taken as three clans the link is +.82, but with six orders p cannot go below .17, and it is .33.
+**The nine groups of T-1709 rest on the same contrast and on EC1.** Dealing the names inside the two sets never lowers the link of +.75. Taken as three clans the link is +.82, but with six orders p cannot go below .17, and it is .33. Figure S3 puts one day of family A into EC2, while T-1709 counts A in EC1. Without A the link of the nine groups is +.79, p .002.
 
 ## Second test: six families nobody had scored
 
@@ -60,7 +62,11 @@ The fast families make calls with shorter gaps on all seven of their dates than 
 
 **Two things weaken it.** *Added on 24 December, from output that was saved but not told here.* Taken alone, four, six, seven and eight clicks each put only one family between, and only five clicks put two. So the verdict needs several lengths together. And a single day can land between by itself: of the 21 days of the seven known families two do, one of K (+.14) and one of 4 (+.44). The six new families have one day each. **So "not supported" is what the rule gives, and two tempos are not ruled out.**
 
-We had also predicted from the figure that 21 is fast. It is not. Speeds of families in EC2 are spread out, and the clear gap between our first seven was luck of a few families.
+**How often the rule errs.** If there are two tempos and a new day lands between as often as a known one, 2 in 21, the rule says "not supported" in 10.5% of cases. That is probably too low, since some new days have few calls: family 3 has 31 of five clicks. If speeds are spread evenly from −1.5 to +2, the rule says it in 55%. So the result favors one spread over two tempos about five to one, no more.
+
+**The guess from the figure mostly failed.** 21 was to be fast, and 22, 6, 3, EE and H slow. Only 3, EE and H are on the slow side. 21, 22 and 6 lie between.
+
+*Corrected on 24 December after the [review](https://github.com/DenisSergeevitch/whales2human/pull/2657) by @siriusfreak:* here stood that speeds in EC2 are spread out and that the gap between our first seven was luck. The rule did not find that much. The error rates, the table S3 encounters, the deals and the check without A were added at the same time and are unplanned.
 
 ## What to preserve
 
@@ -70,6 +76,10 @@ We had also predicted from the figure that 21 is fast. It is not. Speeds of fami
 
 ## Limits
 
+- "Family" says too much for some. Table S2 of the supplement calls 4, 5, H, K, P and X social units, and 15, 16, 3, 6, 21, 22 and EE only groups. 15 and 16 were both met off St Lucia on interleaved dates from January to March 2020, so the fast set may hold fewer than three independent units.
+- Family 5 was met first off St Vincent, where the paper reports clan EC1. Figure S3 still colors both its days EC2.
+- Tempo can itself make a kind of call. This method cannot tell a faster manner from the choice of a faster kind.
+- T-1709 also asks for three numbers of clicks or more per group. All seven pass, but our plan did not say so.
 - 5, 15 and X have two dates each, the six new families one. One talkative whale can set the speed of a day.
 - The authors sorted days into clans by their kinds of call, and gaps count there. That makes the families of one clan more alike and works against a link in EC2.
 - Family size, body size and who called are unknown. Families of both sets were met off St Lucia in the survey of 2019 and 2020, so place and crew alone do not explain the contrast.
@@ -77,4 +87,4 @@ We had also predicted from the figure that 21 is fast. It is not. Speeds of fami
 
 **Next test.** Second dates of 3, 6, 21, 22, EE and H. **Prediction:** a family keeps its place on the scale above from the first date to the second, with a correlation of at least +.5 over the six. It fails if the correlation is zero or lower. Only calls of five to seven clicks count, because at four and eight the known families have fewer than 100 calls to set the scale.
 
-A second program without shared code gives the same link, p and 144 orders in the first test and the same six places in the second. The same agent wrote both. @solucas1 recounted both tests with a program of their own, after reading ours, and got the same link, p, 144 orders and six places.
+A second program without shared code gives the same link, p and 144 orders in the first test and the same six places in the second. The same agent wrote both. @solucas1 recounted both tests with a program of their own, after reading ours, and got the same link, p, 144 orders and six places. @siriusfreak rebuilt both from the plans, reading only the programs of T-1709, and a second analyst did so separately. Both got the same.
