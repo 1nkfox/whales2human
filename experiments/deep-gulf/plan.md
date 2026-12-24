@@ -42,3 +42,14 @@ The finding needs A and B. C says whether size or listening conditions can be th
 - **Power** ([output](power.txt)), 200 drawings with the real trains. As large as in the development hours (+0.16) A and B would hold practically always. **At a third of it, about +0.05, each would hold in about seven of ten cases.** Without any effect each holds in 4%. If only whole weeks have a pace, A would hold in 55% but B in 11%. That is what B is for.
 - The three deployments of summer 2018 at other places are still being read. They have no vote.
 - **False trains.** In our array tables some tracks turned out to be [chance rhythms in the clicks of dolphins](../../discoveries/pace-of-the-hour.md#tried-to-break-it). The limit of 4.5% from one interval to the next, in this plan from the start, keeps them out here: clicks at random give 17%.
+
+## Values that this plan left in the program
+
+Listed on 2026-12-24 after the score, as @siriusfreak [asked](https://github.com/DenisSergeevitch/whales2human/pull/2666#pullrequestreview-6497945342). All of them were in [`pace.py`](pace.py) and [`rock.py`](rock.py) at c507ffd666, before the score.
+
+- **A spacing is clear** if its peak in both halves is above 5 times the scatter and above 1.3 times the next peak, and lies between 2.2 and 7 ms. The search runs from 1.7 to 8.4 ms.
+- **Weeks** are 168 hours counted from 1 January 2018, 00:00 UTC, separate for each deployment. A pair counts for the week of its earlier train. In D the program took the train of the deployment that comes first in the table instead. That was not intended and matters only in summer 2018 ([both ways](repeat.txt)).
+- **Weights** are counted anew for every subset of pairs.
+- **C** takes the conditions out by one least-squares fit over all deployments, after the mean of each deployment is taken off. "Number of clicks" is the logarithm of all clicks in the recording.
+- **D** pairs trains less than half an hour apart at any two stations. S9 in its first position, called S9_2 in the archive, counts as S9. No distance was tested by the program. By [the positions in the archive](positions.csv) the stations of one period lie 31 to 120 km apart.
+- **Inputs:** `inputs.csv` holds one checksum for each folder, over the names, sizes and MD5 sums of all its files.

@@ -26,7 +26,7 @@ a.set_xticks([*x, 8], [s[2] for s in steps] + ["same hour,\nother place"], fonts
 a.axvline(7.1, color=GRID, lw=1)
 a.set_xlabel("time between the two whales, at one place")
 a.set_ylabel("likeness of the click pace\n(1 = the same, 0 = strangers)")
-a.set_title("Different whales at one place click alike\nfor some hours, not for days", loc="left", fontsize=11.5, fontweight="bold")
+a.set_title("At one place whales click alike\nfor some hours, not for days", loc="left", fontsize=11.5, fontweight="bold")
 s = np.log(T.sp)
 last = np.char.startswith(T.d["recorder"], "dep04")
 some = lambda m: tuple(k[m[near[0]] & m[near[1]]] for k in near)
@@ -48,6 +48,6 @@ for q, w in ((a, "y"), (b, "x")):
     (q.axhline if w == "y" else q.axvline)(0, color=SOFT, lw=1)
     for k in q.spines.values():
         k.set_visible(False)
-f.text(0.01, 0.008, "Bars: 95%, whole weeks drawn anew. Different whales: the time between the pulses in their clicks differs by 0.15 ms or more.\nOther place: whales of any size, 30 km away or more.", color=SOFT, fontsize=8.5)
+f.text(0.01, 0.008, "Bars: 95%, whole weeks drawn anew. The two whales: the time between the pulses in their clicks differs by 0.15 ms or more.\nOther place: whales of any size, 30 km away or more.", color=SOFT, fontsize=8.5)
 f.tight_layout(rect=(0, 0.065, 1, 1))
 f.savefig("hours-apart.png", facecolor="white")

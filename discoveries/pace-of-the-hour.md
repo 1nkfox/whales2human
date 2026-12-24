@@ -22,7 +22,7 @@ With the others known, the forecast in C has 7.5% less squared error, each day f
 
 **One day carries much of C.** 17 September 2018 has 300 of the 1,598 pairs and 154 of the 527 moments of the forecast. Without it A is +0.43 (0.26 to 0.60) and C **+0.23 (0.00 to 0.38)**, 3.6% of the squared error. The check of the plan left out another day, the one with the largest weight in A, and asked for no such check of C. So the verdicts stand as planned, and C is weaker than its verdict sounds ([output](../experiments/gulf-pace/review.txt)). @siriusfreak [found this](https://github.com/DenisSergeevitch/whales2human/pull/2560#pullrequestreview-6492783771) in a recount of the whole page.
 
-**Independent encounters, added on 2026-12-24.** Deep recorders at five places, from November 2018 to June 2020, had not been used for any of this. Whales of different size heard there half an hour to three hours apart [click at a similar pace too](pace-hours-apart.md), +0.15 (0.08 to 0.21), as planned. It is a weaker likeness, of whales that were not heard at once. About half of it is their size, which the arrays cannot measure.
+**Independent encounters, added on 2026-12-24.** Deep recorders at four stations, from November 2018 to June 2020, had not been used for any of this. Whales of different size heard there half an hour to three hours apart [click at a similar pace too](pace-hours-apart.md), +0.15 (0.08 to 0.21), as planned. It is a weaker likeness, of whales that were not heard at once. About half of it is their size, which the arrays cannot measure, and some pairs may be one whale heard again.
 
 ## Itself or a companion? Found after the score
 

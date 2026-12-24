@@ -12,6 +12,8 @@ rows = []
 for r in csv.DictReader(gzip.open(sys.argv[1], "rt")):
     if r["recorder"] not in sys.argv[2:] or (r["recorder"].split("_")[1], int(float(r["hour"]) // 24)) in leave:
         continue
+    if r["recorder"] == "dep04_s9" and r["file"] >= "20200402":          # these files repeat recordings of S7 from 2018
+        continue
     if float(r["jitter"]) < 0.045 and float(r["pace"]) < 1.2 and int(r["clicks"]) >= 25:
         s = float(r["spacing"])
         sized = float(r["peak"]) > 5 and float(r["peak"]) > 1.3 * float(r["second"]) and 2.2 < s < 7

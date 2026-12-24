@@ -3,7 +3,8 @@
     python3 pace.py table FOLDER        pickles of scan.py -> trains.csv.gz, every train with 25 clicks or more
     python3 pace.py count               numbers only
     python3 pace.py power               paces drawn anew for these trains
-    python3 pace.py development | score | summer"""
+    python3 pace.py development | score | summer
+    python3 pace.py score first         as first scored, with the files that later turned out to be repeats"""
 import csv
 import glob
 import gzip
@@ -20,6 +21,7 @@ FS = 197368
 DEVELOPMENT = ("dep01_s6",)
 TEST = tuple(f"{d}_{s}" for d, l in (("dep02", ("s1", "s3", "s6", "s7", "s9_2")), ("dep03", ("s1", "s3", "s6", "s7", "s9")), ("dep04", ("s3", "s6", "s7", "s9"))) for s in l)
 SUMMER = "dep01_s1", "dep01_s3", "dep01_s7"
+REPEATS = "dep04_s9", "20200402"                          # its files from this day on are recordings of S7 from 2018, see SOURCES.md
 NEAR, FAR, LATER = (0.5, 3.1), 0.15, (24.0, 72.0)         # hours apart; ms of difference in spacing; hours apart for the comparison
 COLUMNS = "recorder file hour start end clicks pace jitter level meanwhile all_clicks noise spacing peak second".split()
 
@@ -67,11 +69,12 @@ class Trains:
         R = [r for r in csv.DictReader(gzip.open(HERE / "trains.csv.gz", "rt")) if r["recorder"] in recorders]
         d = {k: np.array([r[k] if k in ("recorder", "file") else float(r[k]) for r in R]) for k in COLUMNS}
         known = {(r["place"], r["day"]) for r in csv.DictReader(open(HERE / "known-days.csv"))}
+        again = (d["recorder"] == REPEATS[0]) & (d["file"] >= REPEATS[1]) & ("first" not in sys.argv)
         near = np.array([(r.split("_")[1], str(int(h // 24))) in known for r, h in zip(d["recorder"], d["hour"])], bool)
-        ok = (d["jitter"] < 0.045) & (d["pace"] < 1.2) & ~near
+        ok = (d["jitter"] < 0.045) & (d["pace"] < 1.2) & ~near & ~again
         if sized:
             ok &= (d["peak"] > 5) & (d["peak"] > 1.3 * d["second"]) & (d["spacing"] > 2.2) & (d["spacing"] < 7)
-        self.left_out = int(near.sum())
+        self.left_out, self.again = int(near.sum()), int(again.sum())
         self.d = {k: v[ok] for k, v in d.items()}
         self.rec = np.unique(self.d["recorder"], return_inverse=True)[1]
         self.h, self.sp, self.y = self.d["hour"], self.d["spacing"], np.log(self.d["pace"])
@@ -175,7 +178,7 @@ def score(recorders):
 def count(recorders):
     T, U = Trains(recorders), Trains(recorders, sized=False)
     n, l = T.pairs(NEAR, FAR), T.pairs(LATER, FAR)
-    print(f"{len(U.y)} clean trains, {len(T.y)} with a clear spacing, {T.left_out} left out because the arrays had whales near that day")
+    print(f"{len(U.y)} clean trains, {len(T.y)} with a clear spacing, {T.left_out} left out because the arrays had whales near that day" + (f", {T.again} because their files repeat 2018" if T.again else ""))
     print(f"different whales 0.5 to 3.1 h apart: {len(n[0])} pairs, {len(set(n[0]) | set(n[1]))} trains, {len(set(T.week[n[0]]))} weeks; 1 to 3 days apart: {len(l[0])} pairs")
     w = np.bincount(T.week[n[0]])
     print(f"heaviest week {w.max() / w.sum():.0%} of the pairs; by recorder", {str(r): int((T.d['recorder'][n[0]] == r).sum()) for r in np.unique(T.d["recorder"])})
