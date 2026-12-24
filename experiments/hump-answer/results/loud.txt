@@ -1,0 +1,2 @@
+callers louder by 6 dB or more: 4 of 227 runs begin as answers, by chance 4.2 (1 to 8), two-sided p 1.0000
+  by group: mn23_201 0 against 0.0 of 10, mn23_204 0 against 0.4 of 17, mn24_202 0 against 0.6 of 22, mn25_174 3 against 2.7 of 109, mn25_176 1 against 0.5 of 69

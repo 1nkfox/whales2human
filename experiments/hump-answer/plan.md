@@ -21,3 +21,7 @@ Written on 2026-12-24 before the time from one whale's call to another's was loo
 **Rivals if they answer.** Something that excites both whales within seconds, a lunge or a net of bubbles. If so, a companion's call should stand as often just after the start of a run as just before it. Callers mixed up in runs of two or more.
 
 **Power** (`results/planted.txt`): if 5% of runs are begun as answers the vote passes in 96% of made-up sets, with none in 3%.
+
+---
+
+**Note of 2026-12-24, after the score.** The vote passed (104 of 742 runs, 44.6 by chance, p .0002, five of five groups). The trap of the plan was larger than we thought. We had guarded against single calls given to the wrong whale. The arrival times at two tags (`peaks.py`, `audit.py`, written after the vote) show that the marked caller changes within runs of one source. The claim is withdrawn.
