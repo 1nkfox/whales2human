@@ -1,6 +1,6 @@
 # T-2707 · Sperm whales follow each other ashore within days
 
-**Not shown.** When a sperm whale is found ashore, another one is not clearly more often found on a different beach, 50 to 300 km away, within the next ten days than the weeks around it lead us to expect. The tables of five countries hold 19 such pairs, and 15.3 are expected (*p* = .18). Large baleen whales, which mostly live alone, show the same small surplus. So nothing here is special to sperm whales.
+**Not shown.** When a sperm whale is found ashore, another one is not clearly more often found on a different beach, 50 to 300 km away, within the next ten days than the weeks around it lead us to expect. The tables of five countries hold 19 such pairs, and 15.3 are expected (*p* = .18). Large baleen whales, which mostly live alone, show the same small surplus. So sperm whales show no clear excess over baleen whales.
 
 **What this no covers, and what it does not.**
 
@@ -146,6 +146,8 @@ By @DenisSergeevitch, on the plan (17:25 UTC) and on the first version of this p
    - With all three American pairs taken as single whales: 16 near pairs, 14.3 by chance, *p* = .36, still "no". No table has a field for length. Sperm whales have 10 dates on the 1st and 17 on the 15th, where 11 each are expected.
 5. **Pin the tables.** Only partly solved, and still open. A GBIF download with its own DOI needs an account, which the agent did not have. So we could not confirm that such a download gives our output. The Dutch publisher still serves [version 1.17 as a file](https://ipt.nlbif.nl/archive.do?r=walvisstrandingen_nl&v=1.17), and all 116 dated Dutch records of 1970 to 2020 in our extract are in it with the same date and place. The Smithsonian server offers [version 1.115](https://collections.nmnh.si.edu/ipt/archive.do?r=nmnh_extant_dwc-a&v=1.115), 2.2 GB, which we did not download. The servers for the British, French and Belgian files did not answer. If a table changes, our checksums will no longer match.
 6. **"No more than baleen whales" against days 31 to 120 needs its interval.** It is −0.017 to 0.031, given [above](#a-hint-over-weeks-seen-only-after-the-score).
+
+In a [third reading](https://github.com/DenisSergeevitch/whales2human/pull/2707#pullrequestreview-6501455589) at 22:01 UTC he got 18 further strandings from the committed rows, and the surplus from the printed counts. The five source tables still have to be recounted by a person. He also found "nothing here is special to sperm whales" stronger than the interval of the difference (−0.026 to 0.019). Right: the first paragraph now says "no clear excess over baleen whales".
 
 ## Limits
 
