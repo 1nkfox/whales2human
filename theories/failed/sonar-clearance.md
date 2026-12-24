@@ -14,8 +14,6 @@ gave 19.98 m mean absolute error. Adding the same correction raised
 that to 20.56 m. The question of a response by a verified listener
 remains open.
 
-*Added 2026-12-24 ([#2481](https://github.com/DenisSergeevitch/whales2human/pull/2481)):* Both whales, 241a/b, were in a sonar experiment ([S164F](../../SOURCES.md#s164f-double-deployments)). We did not split the cases by the time of the signals ([sonar audit](../../experiments/sonar-audit/README.md)).
-
 ## What the forecast knew
 
 Two whales tagged off Norway, sw19_241a and b, from 29 August 2019

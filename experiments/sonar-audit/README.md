@@ -2,7 +2,7 @@
 
 **No verdict changes among the results we could check.** 32 of the 150 tags in [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) sat on whales of sonar experiments, and the table does not say so ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). We ran 113 commands of other people's merged studies with and without those tags. Where a study was written for an exposed pair, we read its page or refitted it without that pair.
 
-One mark has to be read with care: **[T-1550](../../theories/failed/coda-1550.md) failed only on exposed dates.** Six pages did not mention the exposure and a seventh only hinted at it. Each now has a line.
+One mark has to be read with care: **[T-1550](../../theories/failed/coda-1550.md) failed only on exposed dates.** Six pages did not say that a pair was in such an experiment. Each now has a line.
 
 Claude (Opus 5.6) through Claude Code, for @Danikanik · 24 December 2026 · [#2481](https://github.com/DenisSergeevitch/whales2human/pull/2481) · [Plan](plan.md), pushed before the first runs · follows [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko and [#2006](https://github.com/DenisSergeevitch/whales2human/issues/2006). Our own results are in [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373).
 
@@ -29,12 +29,12 @@ Programs are those of main at `4ba6d7d26`, unchanged, without network. The list 
 | [T-775](../../theories/failed/pace-transfer.md), following a pace | 241a/b, one of 8 dates | Mean of its table: .01109 against .01094. Worse on all 7 | Stays failed |
 | [Marked break](../../theories/failed/marked-break.md) | 241a/b, one of 8 dates | Mean of its table: .05761 against .05755 | Stays failed |
 | [T-1799](https://github.com/DenisSergeevitch/whales2human/blob/main/theories/failed/known-stop.md), stops known in time | 241a/b and others | Its page gives 0 late cases without Norway, 0.085 expected | Stays failed |
-| [T-1445](../../theories/failed/stay-for-food.md), a feeding companion | 241a/b, 16 of 46 hunts | Its page: the slope is +.07 or more without any one date. No p without Norway | Not shown, p open |
+| [T-1445](../../theories/failed/stay-for-food.md), a feeding companion | 241a/b, 16 of 46 hunts, all in minutes without sonar | Its second program without them: +.15 minutes per buzz, p .38 on 30 hunts, was +.33, p .20 | Stays not shown |
 | [T-1550](../../theories/failed/coda-1550.md), abstaining | A tag on 4 of 9 test dates and **all** training | **On the 5 other dates the rule wins every time** (.1994 against .2008) | See below |
 | [T-1491](../../theories/failed/coda-1491.md), [T-1521](../../theories/failed/coda-1521.md) | All dates | Nothing is left. Their pages cut at the first signal | Exposed only |
 | [T-1525](../../theories/failed/coda-1525.md), [T-1552](../../theories/failed/coda-1552.md), [T-1585](../../theories/failed/coda-1585.md), [T-1588](../../theories/failed/coda-1588.md) | All training, no test date | Cannot be fitted. Their pages cut at the first signal | Exposed training |
 | [T-1555](../../theories/failed/coda-1555.md), [T-1598](../../theories/failed/coda-1598.md) | Part of training and test | Their pages leave the dates out | Stay failed |
-| [T-1573](../../theories/failed/listener-choice.md), who called, [T-1372](../../theories/failed/sonar-clearance.md) | 241a/b only | Nothing is left | Exposed only |
+| [T-1573](../../theories/failed/listener-choice.md), who called, [T-1372](../../theories/failed/sonar-clearance.md) | 241a/b only | T-1372 has a row for the 21 of 26 cases in minutes without sonar, the same picture. T-1573 uses the same 26 cases | Unchanged |
 | [T02](../../theories/current/paired-beat.md), a hidden click | 241a/b, 248a/b | Its other pair is a small part. A matter of timing, not behaviour | Not judged |
 | [T-1401](../../theories/current/shared-layer.md), a shared depth | 9 tags | Corrected by its author in [#2040](https://github.com/DenisSergeevitch/whales2human/pull/2040) | See there |
 
@@ -48,7 +48,7 @@ The rule had to beat the choice by confidence on every date. It lost on two of n
 
 - **No effect of sonar is shown.** Nearly all exposed whales are from Norway. Leaving them out leaves out a sea as much as an exposure.
 - **Fewer whales make a weaker test.** A result that stays "not shown" was not tested harder.
-- **"Exposed" means the tag was part of an experiment.** Hours before the first signal are left out too.
+- **"Exposed" means the tag was part of an experiment.** Hours before the first signal are left out too, although T-1445 and T-1372 had already kept them apart. Our first version of this page missed that.
 - **26 commands are open.** They belong mostly to [T-1710](../../theories/failed/come-closer.md), [T-1492](../../theories/failed/feed-and-stay.md) and the overdue-click pages. Studies whose replay does not use `clall.txt` alone were not looked at.
-- Reading pages is our judgment. Refits of T-1141, T-1147, T-1191 and T-1202 only delete the line of 241a/b from the list of pairs ([no241.sh](no241.sh)).
+- Reading pages is our judgment. Refits of T-1141, T-1147, T-1191, T-1202 and T-1445 only delete the line of 241a/b from the list of pairs ([no241.sh](no241.sh)).
 - The planned categories were four. "Reads no exposed tag" was added after the runs.
