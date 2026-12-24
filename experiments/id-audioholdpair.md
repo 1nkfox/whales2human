@@ -13,7 +13,7 @@ originally excluded triples adds no assignments.
 | Preserve admitted trials only |4|1|0|
 
 We used the 229 retained [S07](../SOURCES.md#s07-wham-clips) clips from
-audioscreen ed615e7cd after screening the full [S01](../SOURCES.md#s01-dominica-dialogues)
+audioscreen d85428cce after screening the full [S01](../SOURCES.md#s01-dominica-dialogues)
 archive from Sharma et al. and the Dominica Sperm Whale Project. The
 [code](id_audioholdpair.py) reproduced the exact screened audiolink
 triples from the joins, detection spacings and PCM component IDs.
@@ -48,9 +48,9 @@ an independent pairing event within each block.
 ## Local replay
 
 Use the #2141 components, #2144 anchors, S01 CSV and derived inputs
-from ed615e7cd and 10b8baa60. All five digests are checked. Acoustic
+from d85428cce and 10b8baa60. All five digests are checked. Acoustic
 scores are unused.
 
 ```sh
-python3 -IB experiments/id_audioholdpair.py ../inputs ../research-id-audioscreen/experiments/id-audioscreen-clips.csv ../research-id-audiolink/experiments/id-audiolink-triples.csv
+python3 -IB experiments/id_audioholdpair.py ../inputs experiments/id-audioscreen-clips.csv experiments/id-audiolink-triples.csv
 ```

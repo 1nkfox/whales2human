@@ -36,6 +36,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Joint assignment](id-audioassignment.md) matches both catalogue names in 482 of 485 combinations. Only four disjoint quartets fit. All use January 23 and at least one recording component with more than one label.
 
+[Date-block permutations](id-audioholdpair.md) provide no informative null on the fixed comparisons. Only four of 9,216 assignments preserve the comparison graph, and none changes which example matches the query.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466

@@ -2,7 +2,7 @@
 
 Exploratory post-score identifiability check for @alitsvin. Same 2005
 S07 encounters and labels as audiolink 10b8baa60 with audioscreen
-ed615e7cd (229 retained clips). Audiobalance varied disjoint packs,
+d85428cce (229 retained clips). Audiobalance varied disjoint packs,
 audioassignment forces two different answers, offerblocks permuted
 timing labels for suggestions. None asks whether date-by-label
 permutations can keep the *same* admissible acoustic trials. The 2,656
