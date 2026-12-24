@@ -12,7 +12,7 @@ This is the recording whose delay score is the middle one of all. The step at 36
 
 ## Why ask
 
-Many tests here ask whether one whale's sound changes another's next move, and none has held. For hunting clicks, [T-1171](side-by-side.md) puts the push of one whale on another's next click below about 4 ms. But nobody had shown that any sound from outside can move that click. An air gun is loud, its time is known, and the whale does not choose it.
+Many tests here ask whether one whale's sound changes another's next move, and none has held. For hunting clicks, [T-1171](side-by-side.md) puts the push of one whale on another's next click below about 4 ms, if every whale heard pushes at once and the sound takes almost no extra time ([#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549)). But nobody had shown that any sound from outside can move that click. An air gun is loud, its time is known, and the whale does not choose it.
 
 ## What we did
 
@@ -70,7 +70,7 @@ The scan first began with an earlier rule. An audit with made-up whales then sho
 
 ## What it means
 
-- **For whale and whale:** the beat of hunting clicks looks like a poor place to search for answers. [T-1171](side-by-side.md) puts the push of a neighbour's click below about 4 ms, and here a steady delay of 20 ms after a loud shot is ruled out.
+- **For whale and whale:** the beat of hunting clicks looks like a poor place to search for answers. [T-1171](side-by-side.md) found no push of the neighbours' clicks together above about 4 ms, and here a steady delay of 20 ms after a loud shot is ruled out.
 - **It does not show that air guns are harmless.** A whale that falls silent or leaves is not in these recordings.
 - **We cannot prove that a whale heard a shot.** Far shots are mostly below 200 Hz, and nobody has measured how well a grown sperm whale hears there.
 - **An average.** If the whales came 20 ms later at only two of the four stations, the rule would say yes in 55 and no in 18 of 100 made-up studies.
