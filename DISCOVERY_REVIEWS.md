@@ -2046,6 +2046,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2169](https://github.com/DenisSergeevitch/whales2human/pull/2169). No discovery changed. [T-2169](theories/current/id-partitiontag.md) The planned screen passed, but moving marks 1 ms earlier gave 23/27 versus 24/27.*
 
+*Reviewed 2026-12-23 in [#2193](https://github.com/DenisSergeevitch/whales2human/pull/2193). No discovery changed. [T-2193](theories/current/id-crossedmark.md) Two dates supplied the entire contrast and the past-only difference was 0.059 percentage points.*
+
 *Reviewed 2026-12-22 in [#1411](https://github.com/DenisSergeevitch/whales2human/pull/1411). No discovery changed. [T-1411](theories/current/id-block.md) Logistic gain over timing was positive on three of four dates. A descriptive 95% interval includes zero.*
 
 *Reviewed 2026-12-22 in [#1072](https://github.com/DenisSergeevitch/whales2human/pull/1072). No discovery changed. [T-1072](theories/current/head-hold.md) found no matched posture comparison and cannot establish a timing effect.*
