@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-2557 · Do late returns match the same click?](echo-ridges.md) | 78 of 82 hits in the second scene, exactly as many after rotations. | Three trains in the first scene deserve a surface-path control. |
+| [T-2557 · Do late returns match the same click?](echo-ridges.md) | Rotations could change hits in 5/13 and 0/16 trains. Scene two is inconclusive. | Three trains in the first scene deserve a surface-path control. |
 | [T-1967 · Gulf bend](gulf-bend.md) | +0.388 m at the tag-on difference, −0.363 m two seconds earlier. | Check file origins and continuous depth. |
 | [T-1975 · Shrinking delay](dive-coupling.md) | Averaging signed motion when delay shrank added 10.85 m error. | Check caller identity and arrivals independently on new pairs. |
 | [T-1568 · Monterey samples hold codas](monterey-codas.md) | No excess in `4–49` click minutes (rhythm `20` vs `27.0 [16–40]` across 50 shuffles); busy (`50–399`) minutes are untested by the share rule and remain open. | Plant known codas and shuffle the planted controls before reporting none; check the `64` flagged busy minutes in `sample_windows.csv` by ear. |

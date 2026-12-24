@@ -103,11 +103,13 @@ def paired(left, right, offset):
 
 def compare(a, b, groups, smooth):
     results = []
+    variable = 0
     for g in groups:
         x, y = (viterbi(s[g]) if smooth else s[g].argmax(axis=1) for s in (a, b))
         hits = [np.count_nonzero(abs(x - np.roll(y, k)) <= 2) for k in range(len(g))]
+        variable += min(hits) != max(hits)
         results.append((int(g[0]), len(g), hits[0], np.mean(hits[1:])))
-    return np.array(results)
+    return np.array(results), variable
 
 
 SCENES = [('a15', 'b19', -71441), ('a16', 'b21', 1096474)]
@@ -119,10 +121,10 @@ if __name__ == '__main__':
         print(a, b, 'pairs', count, 'complete', len(i), 'groups', len(groups))
         x, y = lattice(left[2], i), lattice(right[2], j)
         for smooth in (True, False):
-            rows = compare(x, y, groups, smooth)
+            rows, variable = compare(x, y, groups, smooth)
             print('tracked' if smooth else 'raw', 'n, hits, rotated',
                   rows[:, 1:].sum(axis=0).round(4), 'groups ahead',
-                  np.sum(rows[:, 2] > rows[:, 3]))
+                  np.sum(rows[:, 2] > rows[:, 3]), 'variable', variable)
             if smooth:
                 for start, n, hits, control in rows:
                     print(f'{i[int(start)]/FS:.4f} {int(n)} {int(hits)} {control:.4f}')
@@ -135,5 +137,5 @@ if __name__ == '__main__':
             # Restore a per-event maximum of one over the selected interval.
             u, v = [z[:, k:] / np.maximum(z[:, k:].max(1, keepdims=True), 1e-20)
                     for z in (ra, rb)]
-            rows = compare(u, v, groups, True)
-            print('residual', start, rows[:, 1:].sum(axis=0).round(4))
+            rows, variable = compare(u, v, groups, True)
+            print('residual', start, rows[:, 1:].sum(axis=0).round(4), 'variable', variable)

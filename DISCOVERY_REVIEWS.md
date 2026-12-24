@@ -3826,4 +3826,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032). No discovery changed and the progress bar is unchanged. [Fault audit](experiments/fault-audit/README.md) runs the published programs again with the sensor faults in the depth of S06 mended. One verdict changes, in [dive-depth](theories/current/dive-depth.md), an open question that is not in the discovery table. Its page keeps its status and has a dated note.*
 
 
-2026-12-24 · [#2557](https://github.com/DenisSergeevitch/whales2human/pull/2557) · No discovery changed. [T-2557](theories/failed/echo-ridges.md) tied the rotation control in one of two reused scenes. No listener or progress check was established.
+2026-12-24 · [#2557](https://github.com/DenisSergeevitch/whales2human/pull/2557) · No discovery changed. [T-2557](theories/failed/echo-ridges.md) had no variable trains in the second reused scene. No listener or progress check was established.
