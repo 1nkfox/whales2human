@@ -1,10 +1,10 @@
-# T-NNNN · Quick and slow kinds of call keep to different recordings
+# T-2733 · Quick and slow kinds of call keep to different recordings
 
 **Sperm whales have quick kinds of call and slow ones. Off Greece the quick and the slow form of the most common call hardly ever share a recording: 25 of 36 recordings hold only one of them, on days when the family used both.** That was a planned test. Afterwards we saw a wider rule: in both parts of the Mediterranean two kinds of call share a recording the less, the more they differ in pace. **A second planned test then asked for the same off Dominica, among other whales, and it held** (rank correlation +.49, p .009).
 
 **The Caribbean result is not firm.** It leans on one family of long calls. Without the pairs inside that family it is +.26, p .12.
 
-2026-12-24 · exploratory, on spent recordings · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/two-forms-apart/plan.md) and [second plan](../../experiments/two-forms-apart/plan-2.md), each before its score · [Replay](../../experiments/README.md#quick-and-slow-recordings) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S28V](../../SOURCES.md#s28v-caribbean-repertoires), [S01](../../SOURCES.md#s01-dominica-dialogues)
+2026-12-24 · exploratory, on spent recordings · @makifag with Claude Opus 5.6 · [#2733](https://github.com/DenisSergeevitch/whales2human/pull/2733) · [Plan](../../experiments/two-forms-apart/plan.md) and [second plan](../../experiments/two-forms-apart/plan-2.md), each before its score · [Replay](../../experiments/README.md#quick-and-slow-recordings) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects), [S28V](../../SOURCES.md#s28v-caribbean-repertoires), [S01](../../SOURCES.md#s01-dominica-dialogues)
 
 ## First test: two forms of one call off Greece
 
