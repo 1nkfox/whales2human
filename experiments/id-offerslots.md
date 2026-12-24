@@ -1,9 +1,9 @@
 # Stable answers concentrate on 5562 calls across three dates
 
-[Plan 84517b1cc](id-offerslots-plan.md) · [Code](id_offerslots.py) · [Cells](id-offerslots-cells.csv) · [Exact tails and omissions](id-offerslots-summary.csv) · [Recorded and proposed names](id-offerslots-contributions.csv)
+[Plan 30cb56cc9](id-offerslots-plan.md) · [Code](id_offerslots.py) · [Cells](id-offerslots-cells.csv) · [Exact tails and omissions](id-offerslots-summary.csv) · [Recorded and proposed names](id-offerslots-contributions.csv)
 
 **Choosing where to answer explains the contrast.** Offerprior
-(24db638eb) found that keeping the 73 accepted slots fixed makes
+(e1f587376) found that keeping the 73 accepted slots fixed makes
 55 hits inevitable under within-cell reassignment of names. Moving
 the 2,603 refusals as well gives **55 hits vs 38.30 expected**.
 Only four of 255 date/unit/type/count cells permit hit variation.
@@ -44,8 +44,8 @@ of caller recognition. The result concerns [S01](../SOURCES.md#s01-dominica-dial
 labels from Gero and colleagues. It gives no evidence that the rule
 distinguishes between two issued names within a cell.
 
-Run with offerstable 235d13d77.
+Run with offerstable 97fd94db4.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_offerslots.py ../research-id-offerstable/experiments/id-offerstable-queries.csv
+python3 -IB experiments/id_offerslots.py experiments/id-offerstable-queries.csv
 ```

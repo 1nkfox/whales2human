@@ -1,13 +1,13 @@
 # Does stability select the right calls when refusals can move?
 
-Exploratory local study for @alitsvin after offerprior (24db638eb).
+Exploratory local study for @alitsvin after offerprior (e1f587376).
 That test held accepted slots fixed and separately sampled slots
 from 129 support survivors. #1275 permuted whole name blocks and
 offerstable used daily quotas on original offers. Here include
 every one of the 2,676 S01 queries, with no restriction to issues
 or support. No retuning.
 
-Pin offerstable (235d13d77) queries and original chronological
+Pin offerstable (97fd94db4) queries and original chronological
 labels. Within date/unit/manual type/count uniformly permute the
 entire multiset of stable outputs including blank refusals. Keep
 each name count and number of refusals fixed in each cell. Compute
@@ -27,4 +27,4 @@ remove 5562 suggestions by converting them to refusals separately.
 Do not equate concentration on the right calls with choosing which
 of several issued names goes to which call. No physical source claim.
 
-Run `../inputs/env/bin/python -IB experiments/id_offerslots.py ../research-id-offerstable/experiments/id-offerstable-queries.csv`.
+Run `python3 -IB experiments/id_offerslots.py experiments/id-offerstable-queries.csv`.

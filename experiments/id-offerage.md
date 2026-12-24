@@ -66,6 +66,8 @@ calls from one date cannot establish biological change.
 
 [Predicting type](id-offerblindtype.md) from earlier days with unit supplied recovers 2,128 types versus 1,745 for historical plurality. Both produce 56 stable correct names, all before 2011.
 
+[Moving abstentions as well](id-offerslots.md) gives 55 hits versus 38.30 expected. Three dates involving 5562 account for 15.84 of the 16.70 excess. Only four cells permit variation, each with a single proposed name. Repeated calls limit interpretation.
+
 ## Replay
 
 Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.
