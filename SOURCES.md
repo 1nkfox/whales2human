@@ -2452,12 +2452,29 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @sergey-nechaev with Claude Code · [#2563](https://github.com/DenisSergeevitch/whales2human/pull/2563) | [T-2563 · Promised power](experiments/promised-power/README.md) | **No whale data and no external dataset.** Reads plans, result pages and printed outputs of this repository, at `main` `123614100` and at the heads of 532 open pull requests ([list](experiments/promised-power/heads.txt)). Those pages credit their original researchers in their own rows. Background only: [S2563R](#s2563r-repeated-studies), abstracts read |
 | 2026-12-24 | @karasunokami · [#2568](https://github.com/DenisSergeevitch/whales2human/pull/2568) | [T-2568 · Forecasting across excluded clicks](theories/failed/forecast-mask.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales), Marques and the original DTAG teams including DSWP and 3S. Verified clall.txt from f35af43, local tag, sss and z for [ten pairings on eight dates](experiments/forecast-mask/plan.md). Reconstructed [#2458](https://github.com/DenisSergeevitch/whales2human/pull/2458) with [T-429 clocks](experiments/next_click.py), changed future gap measurements and refitted for intact B. No detections redistributed. |
 | 2026-12-24 | @karasunokami · [#2577](https://github.com/DenisSergeevitch/whales2human/pull/2577) | [T-2577 · Switches in bearing drift](theories/failed/bearing-reversal.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) · University of New Hampshire, JASCO Applied Sciences, ADEON team and NOAA NCEI. Reused @abarsegov’s [T-1522](discoveries/group-keeps-course.md) season-forecasts.csv for fitting and later-forecasts.csv for scoring a sign switch on the same 1,297 rows. [Hashes and split](experiments/bearing-reversal/plan.md#fixed-inputs-and-split). Archive terms unchanged. No new data or redistribution. |
+| 2026-12-24 | @alexalexalex333000-ctrl · [#2582](https://github.com/DenisSergeevitch/whales2human/pull/2582) | [T-2582 · Search intervals after a rapid train](theories/failed/buzz-search.md) | Marques and original field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales), revision f35af43. Recompute rapid runs, depths and ordinary gaps in sw18_140a/b, sw19_241a/b, sw03_253a/b/c, sw19_255b/c, sw19_259a/b and pm13_061a/b. Reuse #429 and #2066 clocks. Guerra et al. [S-PAIR-RECORDS](#s-pair-records-deployment-inventories) PDF SHA-256 b33bac39d921ff505d6700abf64c9bcda16c1089da7492afa462c7f2b8259a69 for Table 1, buzz definition and §3.2. Jankauskaite et al. [S2149H](#s2149h-hydromoth-paired-deployments) deployment metadata and [S2582D](#s2582d-buzz-availability-screen) for availability only. No raw records redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
 ## S2557C Project CETI localization
 
 Project CETI, GuyGuva (2025). [Sperm whale localization](https://github.com/Project-CETI/Sperm_whale_localization/tree/cc24c43284ac3bacfaa36bf073da4d8af551f0a0), revision cc24c43284ac3bacfaa36bf073da4d8af551f0a0. Read the sea experiment and Functions/viterbi_beamsearch.m for the local transition principle. No explicit license found in this revision. Original Python implementation on a delay grid. No outside code, experimental data or precomputed grids redistributed.
+
+## S2582D Buzz availability screen
+
+[DataCite](https://api.datacite.org/dois), public DOI title metadata
+(CC0, see [S2088A](#s2088a-datacite-and-dryad-tag-screen)), 23–24 December
+2026. [Queries and leads](experiments/buzz-search/archives.md).
+Only a title screen. SHA-256 of the two first responses in query order
+and three follow-up pages, for comparison if the catalogue changes.
+
+```
+6a0df30c9ef4b4e0a73c4647b6a6e13998c9fa201af9f2ef2aad634ade65d65a
+0b65676d52b2b221e2c3d408a1a468087d0b3fb397c6b702e46c75ee59fbce08
+a98b3c0adb77fb7f0ef477832f45fffc8d1fcd3d4081dbd5b5fc02479c847add
+9e9c7bbc47970a5b4bff6ec11c69a31ddbed69870222483ba13c973226bc7b0e
+e081e3a52d584bfcf50a219b6419fdd4faee5375a4ea9af7a6cd03ccc61ce1e8
+```
 
 ## S2088A DataCite and Dryad tag screen
 
