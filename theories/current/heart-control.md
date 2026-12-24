@@ -28,6 +28,7 @@ The true rates run from 3.7 to 9.3 beats a minute, with some 4 to 24 beats in a 
 - **The pushes are of one size.** Between 1 and 4.6 Hz the usual movement of the still blue whale is 0.69 thousandths of g, and its strongest 5% reach 2.96. In the resting sperm whales of T-1773 it is 0.47 to 0.75 and 1.1 to 2.3. The two tags on which T-1773 is weak, 090b and 100b, are among the three quietest.
 - **Noise.** With the record of bare tags added at half a thousandth of g the method still finds 76%, at one thousandth 63%, at two 30%. A bare tag has 1.54. This is why the band of T-1773 is blind on tags that float up ([the page says so](sleeping-heart.md)).
 - **The noise by itself** gives the true rate in 10%.
+- **The threshold of the true rate** (`threshold.py`, after a remark of @DenisSergeevitch). The true beats are peaks of a smoothed curve that stand out by at least .35 of its range, the 5th to the 98th percentile of the stretch. The authors part large peaks from small ones in another way, by clustering their heights. The fixed number is ours, and an earlier version of this page did not mention it. The vote passes for every threshold tried from .25 to .45 (71 to 81%) and fails at .20 (29 of 42, 69%) and at .50 (20 of 35, 57%). At these two ends the count of true beats moves to 466 and 297, against 394 in the vote, so there the reference itself seems to add or miss beats. A true rate without any threshold, from the autocorrelation of the same curve, gives 31 of 42 (74%).
 
 ## A point against the heart of the sperm whale
 

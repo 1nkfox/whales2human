@@ -10,6 +10,7 @@ B="bw180905_53_400hz.rda bw180905_53_10hz.rda bw180905_53_elg.rda"
 python3 -I $E/score.py $B --real      # the vote, --truth for the true rates alone
 python3 -I $E/attack.py $B S06        # after the vote: luck, size of the push, noise
 python3 -I $E/course.py $B S06        # after the vote: the rate through a breath hold, a point against
+python3 -I $E/threshold.py $B         # after the vote: other thresholds for the peaks of the true rate
 ```
 
 Expect 33 of 41 within 10%. Each takes about a minute.
