@@ -50,12 +50,12 @@ exclusions cover every role. The query count is in pairs.
 
 ## Replay
 
-The script verifies #2141 components, #1754 profiles, audioabsent
+The script verifies #2534 components, #1754 profiles, audioabsent
 d9db9feeb inputs and the [S01](../SOURCES.md#s01-dominica-dialogues)
 catalogue. It checks both cosine differences directly from profiles.
 The same Dominica Sperm Whale Project materials via Sharma et al.
 and Paradise et al. [S07](../SOURCES.md#s07-wham-clips) are reused.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiolabelbias.py ../inputs ../research-id-audioabsent/experiments/id-audioabsent-comparisons.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiolabelbias.py ../inputs experiments/id-audioabsent-comparisons.csv
 ```

@@ -2,7 +2,7 @@
 
 Exploratory @alitsvin check after #2540. Audioabsent d9db9feeb
 keeps one gallery and compares a member to an outsider. Audiofalsewinner
-conditions on their common prediction. Audioswap 18b49de38 changed
+conditions on their common prediction. Audioswap 0f8f79b53 changed
 three-name trained rosters for one query. Here hold two later clips
 and one earlier distractor fixed while switching which of those
 two labels has an earlier example. A constant query preference
