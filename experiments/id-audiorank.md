@@ -35,6 +35,6 @@ This extends audioindependence 6f8401570 and #1802's threshold enumeration with 
 [Plan](id-audiorank-plan.md) · [Code](id_audiorank.py) · [Winner cells](id-audiorank-cells.csv) · [Per-query probabilities](id-audiorank-trials.csv)
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorank.py ../research-id-audioindependence/experiments
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorank.py experiments
 git diff --exit-code -- 'experiments/id-audiorank-*.csv'
 ```

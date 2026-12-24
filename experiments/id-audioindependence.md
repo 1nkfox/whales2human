@@ -41,6 +41,8 @@ Of 137 hidden clips in the January tests, 53 belong to mixed components and 22 h
 
 Earlier work removed all overlaps (#1802, #2128, #2130), reweighted #2141 components or removed collision endpoints in #2221 (pcmpurge). This audit instead traces role-specific exclusions and keeps test observations fixed. It does not evaluate timing votes. S01/S07 attribution and release limitations remain as in [tailgate](id-tailgate.md), [rejectpair](id-rejectpair.md) and [blockreject](id-blockreject.md).
 
+[Matching calibration sizes](id-audiorank.md) explains every withdrawal in the negative-only split. There are 32 false names and 155 correct names versus 32.244 and 154.843 expected after random removal of the same number of negatives. Composition matters only for newly issued names.
+
 ## Local verification
 
 [Plan](id-audioindependence-plan.md) · [Code](id_audioindependence.py) · [PCM components](id-audioindependence-components.csv) · [Fingerprints](id-audioindependence-fingerprints.csv) · [Two-name splits](id-audioindependence-pairs.csv) · [January roles](id-audioindependence-roles.csv) · [Logistic folds](id-audioindependence-training.csv) · [Trials](id-audioindependence-decisions.csv) · [Counts by day and mask](id-audioindependence-summary.csv) · [Checks](id-audioindependence.txt)
