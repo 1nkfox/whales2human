@@ -4693,6 +4693,10 @@ recipient's prior depth trend and .332287538 m after blending in the
 other tag's prior trend. The detail lines list the source row IDs,
 signed changes and predictions, including every loss.
 
+## T02 · Which way does the ending change?
+
+[Plan](choice-of-ending/plan.md) · [Replay and results](../theories/failed/choice-of-ending.md#replay). Compare directional and generic corrections with equal mass on change and separate partner history from own persistence at three prefix lengths.
+
 ## Vertical gap
 
 [T-49 evidence](../theories/current/convergence.md) · [plan](convergence-plan.md) ·
