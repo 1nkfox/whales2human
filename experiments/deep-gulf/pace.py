@@ -3,7 +3,7 @@
     python3 pace.py table FOLDER        pickles of scan.py -> trains.csv.gz, every train with 25 clicks or more
     python3 pace.py count               numbers only
     python3 pace.py power               paces drawn anew for these trains
-    python3 pace.py development | score"""
+    python3 pace.py development | score | summer"""
 import csv
 import glob
 import gzip
@@ -206,5 +206,8 @@ if __name__ == "__main__":
         table(sys.argv[2])
     elif a == "development":
         count(DEVELOPMENT), score(DEVELOPMENT)
+    elif a == "summer":
+        print("Summer 2018 at S1, S3 and S7. By the plan without a vote: the weeks are those of the development recorder")
+        count(SUMMER), score(SUMMER)
     else:
         {"count": count, "power": power, "score": score}[a](TEST)

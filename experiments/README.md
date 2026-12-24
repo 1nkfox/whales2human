@@ -36057,7 +36057,9 @@ cd experiments/deep-gulf
 python3 pace.py count
 python3 pace.py power
 python3 pace.py score
+python3 pace.py summer
 python3 after.py
+python3 elsewhere.py
 python3 figure.py
 python3 recount.py trains.csv.gz dep02_s1 dep02_s3 dep02_s6 dep02_s7 dep02_s9_2 dep03_s1 dep03_s3 dep03_s6 dep03_s7 dep03_s9 dep04_s3 dep04_s6 dep04_s7 dep04_s9
 ```

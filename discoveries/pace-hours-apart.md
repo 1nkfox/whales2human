@@ -34,6 +34,8 @@ Asked after the score ([output](../experiments/deep-gulf/after.txt)):
 
 **Where it fails.** From November 2019 to June 2020 A is **+0.01 (-0.07 to 0.12)**, 682 pairs in 48 weeks, against +0.17 (0.10 to 0.25) before. The difference is 0.16 (0.03 to 0.28). In size, pace and number of clicks these whales are like the others. We do not know why. Our array recordings of the same months had too few whales for a verdict.
 
+**Summer 2018 at S1, S3 and S7.** Read last. By the plan it has no vote, because its weeks are those of the development recorder ([output](../experiments/deep-gulf/summer.txt)). It agrees on A, +0.35 (0.12 to 0.53), and B, +0.24 (0.05 to 0.43), 437 pairs in 28 weeks. **It does not confirm the other two:** C is +0.09 (-0.01 to 0.18), and whales of the same hour at other places are a little alike, +0.14 (0.01 to 0.28). That comes from S1 and S3, +0.16 in 14 weeks. With S6 of the same summer added it is 0.00 (-0.05 to 0.07) ([output](../experiments/deep-gulf/elsewhere.txt)).
+
 ## Tried to break it
 
 - **One whale taken for two.** Then likeness should fall as the sizes move apart. It does not: +0.13 to +0.22 in the four steps below 0.15 ms, +0.18, +0.18, +0.10 and +0.16 above it.
@@ -53,4 +55,4 @@ Asked after the score ([output](../experiments/deep-gulf/after.txt)):
 
 **What would refute it:** two more years at these places with a likeness as low as in the last seven months, or whales told apart by voice or tag that are no more alike within three hours than after three days.
 
-[Commands](../experiments/README.md#hours-apart) · Outputs: [counts](../experiments/deep-gulf/count.txt), [power](../experiments/deep-gulf/power.txt), [test](../experiments/deep-gulf/test.txt), [checks](../experiments/deep-gulf/after.txt), [second program](../experiments/deep-gulf/recount.txt) · [Source](../SOURCES.md#srhgom-gulf-rockhopper-recordings)
+[Commands](../experiments/README.md#hours-apart) · Outputs: [counts](../experiments/deep-gulf/count.txt), [power](../experiments/deep-gulf/power.txt), [test](../experiments/deep-gulf/test.txt), [checks](../experiments/deep-gulf/after.txt), [summer 2018](../experiments/deep-gulf/summer.txt), [second program](../experiments/deep-gulf/recount.txt) · [Source](../SOURCES.md#srhgom-gulf-rockhopper-recordings)
