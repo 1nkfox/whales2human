@@ -50,7 +50,8 @@ def analyze(rows):
     lengths = {}
     timing = runpy.run_path(str(HERE / "tempo.py"))
     for unit, who, day, kind, n, gaps, _ in rows:
-        assert lengths.setdefault(kind, len(gaps) + 1) == len(gaps) + 1
+        if lengths.setdefault(kind, len(gaps) + 1) != len(gaps) + 1:
+            raise ValueError(f"Inconsistent click count for {kind}")
         by_day[unit, who, datetime.strptime(day, "%d/%m/%Y").date()].append(kind)
         if kind in timing["TYPES"]:
             ticks = tuple(x * 10000 for x in gaps)
