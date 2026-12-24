@@ -8,7 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-NNNN · Type B at the end of a dive](last-tactic.md) | The last feeding buzz of a dive is Type B more often than the motion before it predicts (+14.3 points, p = .0011). With the motion after it known, 5 points remain (p = .068), so the start of the ascent may explain it. Bring raw clicks and depth of tags in neither release. |
+| [T-2660 · Type B at the end of a dive](last-tactic.md) | The last feeding buzz of a dive is Type B more often than the motion before it predicts (+14.3 points, p = .0011). With the motion after it known, 5 points remain (p = .068), so the start of the ascent may explain it. Bring raw clicks and depth of tags in neither release. |
 | [T-2461 · Five minutes before rest](return-to-rest.md) | No onset after 901 other-call marks, but 0/11 versus 1/11 matched. Bring complete records of breaths and confirmed arrivals before departure. |
 | [T-1427 · Weber slope in OpenWhale](weber-openwhale-audit.md) | A filter on uneven calls turns a fixed error into a slope of +.24 at the observed scatter, so it may explain part of the +.99 found. H07 of #2176 is withdrawn. | Still open. Needs at least 200 even codas checked by a person, with coda types and no filter on evenness. |
 | [T-1848 · Ship tracks as a noise check](ais-quiet-windows-and-openwhale.md) | A noise index from public ship tracks follows 40–100 Hz sound on two days in Monterey Bay (+.74, +.53); 100–500 Hz only on one (+.64, +.04). Two days are too few. Needs at least 20 more full days, picked by date only. |

@@ -1,4 +1,4 @@
-# T-NNNN · The last hunting buzz of a dive is Type B more often than the motion before it predicts, but the start of the ascent may explain it
+# T-2660 · The last hunting buzz of a dive is Type B more often than the motion before it predicts, but the start of the ascent may explain it
 
 **The published pattern is there, and it is not only what the whale was doing before the buzz. What it adds beyond the ascent itself is not shown.** Zaffina and
 colleagues sort the feeding buzzes of tagged sperm whales into two kinds. They report that Type B, a longer build-up made at higher speed, is
@@ -15,7 +15,7 @@ This is about one whale and its own next step. A buzz is a sonar sound for catch
 *Words used here.* A **buzz** is a burst of fast clicks made while closing in on prey. The **build-up** ("ramp-up") is its first stretch,
 in which the clicks speed up. **Excess** is the share of B among last buzzes minus the share expected, in points of 100.
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @solucas1 with Claude Code · design by Claude Fable 5.2, work by
+[#2660](https://github.com/DenisSergeevitch/whales2human/pull/2660) · @solucas1 with Claude Code · design by Claude Fable 5.2, work by
 Claude Opus 5.6, checked by a separate Claude Fable 5.2 agent · 24 December 2026 · exploratory, reused dives ·
 [plan, pushed before the score](../../experiments/last-tactic/plan.md) · [how to repeat](../../experiments/README.md#last-tactic)
 
