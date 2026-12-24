@@ -1,4 +1,4 @@
-# NEW · Whales that hunt already do not surely foretell where the next one stops
+# T-2559 · Whales that hunt already do not surely foretell where the next one stops
 
 Whales that hunt at the same time [share a depth](../../discoveries/shared-depth-elsewhere.md). Then the clicks of those who hunt already should tell how deep the next one will go, before that one is heard. **It looked so in two seasons. In the planned test on other recorders it was not confirmed.**
 

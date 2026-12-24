@@ -1,4 +1,4 @@
-# NEW · The shared hunting depth does not surely fade with distance
+# T-2559 · The shared hunting depth does not surely fade with distance
 
 Whales that hunt at the same time [share a depth](../../discoveries/shared-depth-elsewhere.md). If a wide layer of food sets it, whales 5 km apart should share it as well as whales side by side. If it is a small patch, or the whales themselves, it should fade. **In two seasons it faded clearly. In the planned test on all other seasons that was not confirmed.**
 

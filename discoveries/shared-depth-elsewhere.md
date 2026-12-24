@@ -1,4 +1,4 @@
-# NEW · Whales that hunt at the same time share a depth at two more places
+# T-2559 · Whales that hunt at the same time share a depth at two more places
 
 At Blake Escarpment the depth of one hunting whale tells something about the depth of another ([shared depth](shared-depth.md)). All of that came from one place. **It now held at two others, Savannah Deep and Wilmington, in a test planned beforehand: two whales of one recording correlate at +0.43 (0.27 to 0.58) in depth.**
 
