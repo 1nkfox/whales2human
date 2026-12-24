@@ -3,8 +3,8 @@
 
     python3 figure.py OUT.png [calls.csv]          fetches one 20 MB recording of the development set
 """
-import csv, os, sys
-import numpy as np
+import csv, io, os, sys
+import numpy as np, soundfile as sf
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -19,7 +19,7 @@ STEP = 10                                                    # s per column
 
 def echogram(b):
     """Mean level after the clicks of every 10 s of the clock, by delay, less the level around it. Calls: minute, first five clicks (ms)."""
-    x = next(m.pieces(b)); tab, _ = m.timetable(b); y = m.sosfilt(m.BAND, x).astype("f4"); t, s = m.clicks(y); L = m.levels(y)
+    x = sf.read(io.BytesIO(b), dtype="float32", always_2d=True)[0][:m.BLOCK, 0]; tab, _ = m.timetable(b); y = m.sosfilt(m.BAND, x).astype("f4"); t, s = m.clicks(y); L = m.levels(y)
     def clock(u): k = np.searchsorted(tab[:, 0], u, side="right") - 1; return tab[k, 1] - tab[0, 1] + u - tab[k, 0]
     near = np.array([s[i] >= m.FOLLOW_DB and s[i] >= s[np.searchsorted(t, t[i] - .03):np.searchsorted(t, t[i] + .03)].max() for i in range(len(t))])
     T, S = t[near], s[near]; U = clock(T); end = len(x) / m.FS; n = int(clock(end - 1) // STEP) + 1; G = np.full((n, m.LAGS), np.nan)

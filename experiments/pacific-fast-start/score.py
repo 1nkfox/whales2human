@@ -24,10 +24,10 @@ def site(rec):
 def num(x): return float(x) if x != "" else 0.0
 
 
-def whale(r):
+def whale(r, high=True):
     """Not a machine, not a blur, not a knock, and heard above 3 kHz (beat.py)."""
     return (num(r["beat"]) < BEAT and num(r["clean"]) >= CLEAN and num(r["low_db"]) < KNOCK
-            and num(r["high_db"]) >= HIGH and num(r["mid_db"]) - num(r["high_db"]) <= FALL)
+            and (not high or num(r["high_db"]) >= HIGH and num(r["mid_db"]) - num(r["high_db"]) <= FALL))
 
 
 def readable(r, side="after", z=Z, whales=True):
@@ -150,6 +150,7 @@ def main(d, count):
     line("stronger lines, z from 8", [r for r in S if readable(r, z=8)])
     line("single calls too", [r for r in C if readable(r)])
     line("fast calls of five clicks only", [r for r in S if float(r["opening_ms"]) >= FAST or int(r["clicks"]) == 5])
+    line("without the check above 3 kHz", [r for r in C if readable(r, whales=False) and whale(r, False) and int(r["near"]) >= BOUT])
     line("without the checks of beat.py", [r for r in C if readable(r, whales=False) and int(r["near"]) >= BOUT])
     line("echo later than 60 ms", [r for r in S if float(r["after_delay_ms"]) >= 60])
     for s in sorted({site(r["recorder"]) for r in S}): line("only " + s, [r for r in S if site(r["recorder"]) == s])
