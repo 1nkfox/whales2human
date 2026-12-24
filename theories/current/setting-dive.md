@@ -62,6 +62,19 @@ The verdict of T-1560 itself [stays with the split](../../experiments/setting-di
 
 **It matters for T-1866.** That page calls a gap long above 1.5 medians. On our rows its kind of five clicks without a long gap holds 2,535 calls, 638 of them under 0.55 s. With those apart, on the same nine days and in our shorter count, both of its steps keep their sign and shrink to less than half: within 5 s against the episode from +.052 to +.023 (+.005 to +.040), the episode against other episodes from +.192 to +.068 (+.009 to +.142). So its finding stands here, smaller. We have not rerun its own program. The cut at 0.55 s was chosen after looking, but it agrees with the type names of the authors.
 
+## What else hangs on this rule of kinds
+
+*Seen afterwards.* The same rule served in four earlier tests. We ran their programs again with quick calls of five clicks as a kind of their own and nothing else changed. **No verdict changes. One size does.**
+
+| Test | Before | With the split |
+| --- | --- | --- |
+| [T-1560](agreement-scale.md), alike within 5 s over in the episode | +.006 | [+.008](../../experiments/setting-dive/results/reply-check.txt), still the setting |
+| [T-1752](joint-switch.md), two voices change together | −.023, p .75 | [−.018, p .68](../../experiments/setting-dive/results/split-joint-switch.txt), still not shown |
+| [T-1530](../failed/call-memory.md), the habit reaches past the last call | +.097 bits | [+.182](../../experiments/setting-dive/results/split-call-memory.txt) (+.084 to +.302), still held. Other voices still do not wear it away |
+| [T-2265](../failed/memory-or-dive.md) by @solucas1, older calls still help once the dive is known | .075 bits without the dive, .075 with it | [.214 without, .118 with it](../../experiments/setting-dive/results/split-memory-or-dive.txt) (+.005 to +.231), still help |
+
+**In T-2265 the dive no longer takes nothing.** With one type hidden in another the stage could not show what it knows. Now it takes nearly half of what the older calls gave. One day, `sw133`, carries much of that: without it the gain falls from .13 to .08. The answer of that page stays: neither replaces the other.
+
 ## What this says and what not
 
 - **For tests of replies.** Two whales that share a kind may only share a stage. A test of answering should compare within one episode, as T-1560 advised, or hold the stage. Dealing calls over a tag or a day mixes stages and will find likeness.
