@@ -2589,6 +2589,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1543 · Repeatable short lags on a glider](id-cabrera.md)
 
+[T-2483 · Short Cabrera click selections on two clocks](cabrera-click-selection-duration/README.md)
+
 [T-2129 · Photographic rosters and acoustic assignments](id-independentset.md)
 
 [T-1423 · Counting calls and matching types](id-presence.md)
@@ -17878,6 +17880,8 @@ python3 late.py plant events.csv onsets.csv
 ```
 
 Expect [late-score.txt](dive-starts/late-score.txt) in seconds and [late-limits.txt](dive-starts/late-limits.txt) in about an hour. The [delays](dive-starts/onsets.csv) come from `late.py measure`, which needs the click files of `scan.py`.
+
+The [pair-order audit](../theories/failed/dive-follow-order.md#replay) uses the same two tables to trace which original pairs stayed within the window. It runs with the Python standard library.
 
 **From the audio.** [recordings.csv](dive-starts/recordings.csv) lists all 12,478 recordings searched, also those without a whale, with length, size and SHA-256: 25,894 files, 282 GB, 1,752 hours. 6,386 of them (836 hours) are the planned test, 443 with a dive start or end.
 
@@ -47089,6 +47093,10 @@ python3 -s $E/size_pace.py "$D/IPI_dataset.xlsx"              # counts and power
 ```
 
 Expect 439 trains, slope −0.012, p .5938 (slower) and .0156 (below +0.10), row 4. The first three commands take seconds, the last a few minutes.
+
+## Deep-phase compensation
+
+[T-2488 result and replay](../theories/failed/deep-phase-compensation.md#coverage-and-replay) · [frozen plan](deep-phase-compensation/plan.md). Use the pinned S1514G pressure and GPS files to reconstruct 47 qualifying opportunities from four dyads. Expect a deep-span slope of +0.129118 min/min.
 
 ## Dive in turns
 
