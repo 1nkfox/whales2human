@@ -11,9 +11,9 @@ Verifies `experiments/s09-wideband-hear.json` against the protocol in
   - Analytic-gradient bounded L-BFGS-B for 4-buoy 3D hyperbolic multilateration (instead of least_squares TRF),
   - `scipy.stats.rankdata` ROC-AUC and meet-in-the-middle `itertools.product` exact 2^N sign-flip test.
 
-Also runs true leave-one-date-out deletion ranges and sensitivity checks S1-S9 (note: S7 evaluates
+Also runs true leave-one-date-out deletion ranges and sensitivity checks S1-S10 (note: S7 evaluates
 partner-buoy single-channel Tetra-Top audio on ref_buoy tracks as a partial proxy rather than full
-4-ch Rec-C re-tracking).
+4-ch Rec-C re-tracking, and S10 applies a labelled post-review constant-delay multipath screen).
 
 Imports nothing from `s09_wideband_hear.py` or `s09_wideband_fetch.py`.
 """
@@ -709,10 +709,25 @@ def find_multipath_pairs_by_date(
 
 
 def load_records_from_rows_indep(rows_dir: pathlib.Path) -> tuple[int, dict[str, dict]]:
-    """Load committed decisive click/track/buoy tables and run independent QR/matching/3D solvers."""
-    meta_all = json.loads((rows_dir / "dates_meta.json").read_text())
+    """Load committed decisive click/track/buoy tables (fail-closed) and run independent QR/matching/3D solvers."""
+    meta_path = rows_dir / "dates_meta.json"
+    if not meta_path.exists():
+        raise FileNotFoundError(f"Missing {meta_path}")
+    meta_all = json.loads(meta_path.read_text())
     if "2023-12-15" in meta_all:
         raise RuntimeError("Development date 2023-12-15 found in dates_meta.json")
+    if len(meta_all) != 19:
+        raise ValueError(f"Expected 19 blind dates in dates_meta.json, got {len(meta_all)}")
+
+    expected_shards = ("2023a", "2023b", "2023c", "2024")
+    sw_paths = [rows_dir / f"sw_clicks_{s}.csv.gz" for s in expected_shards]
+    pf_paths = [rows_dir / f"partner_features_{s}.csv.gz" for s in expected_shards]
+    pt_path = rows_dir / "partner_timestamps.csv.gz"
+    bt_path = rows_dir / "buoy_tracks.csv.gz"
+    for p in (*sw_paths, *pf_paths, pt_path, bt_path):
+        if not p.exists():
+            raise FileNotFoundError(f"Missing required decisive-rows file: {p}")
+
     sp16_cols = [f"sp16_{k}" for k in range(10)]
     spwb_cols = [f"spwb_{k}" for k in range(16)]
 
@@ -736,21 +751,30 @@ def load_records_from_rows_indep(rows_dir: pathlib.Path) -> tuple[int, dict[str,
         )
 
     sw_by_date: dict[str, list[dict]] = {dt: [] for dt in meta_all}
-    for p_sw in sorted(rows_dir.glob("sw_clicks_*.csv.gz")):
+    for p_sw in sw_paths:
         with gzip.open(p_sw, "rt", newline="") as fh:
             for row in csv.DictReader(fh):
+                dt = row["date"]
+                if dt not in sw_by_date:
+                    raise ValueError(f"Unexpected date {dt!r} in {p_sw.name}")
                 cl = unpack_indep(row)
                 cl["whale"] = int(row["whale"])
                 cl["c"] = int(row["c"])
                 cl["t"] = cl["c"] / FS
-                cl["tau"] = np.array([float(row["tau_1"]), float(row["tau_2"]), float(row["tau_3"])], dtype=np.float64)
-                sw_by_date[row["date"]].append(cl)
+                tau = np.array([float(row["tau_1"]), float(row["tau_2"]), float(row["tau_3"])], dtype=np.float64)
+                if not np.isfinite(tau).all():
+                    raise ValueError(f"Non-finite tau in {p_sw.name} for {dt} c={cl['c']}")
+                cl["tau"] = tau
+                sw_by_date[dt].append(cl)
 
     pf_map: dict[tuple[str, str, int], dict] = {}
-    for p_pf in sorted(rows_dir.glob("partner_features_*.csv.gz")):
+    for p_pf in pf_paths:
         with gzip.open(p_pf, "rt", newline="") as fh:
             for row in csv.DictReader(fh):
-                key = (row["date"], row["buoy"], int(row["c"]))
+                dt = row["date"]
+                if dt not in meta_all:
+                    raise ValueError(f"Unexpected date {dt!r} in {p_pf.name}")
+                key = (dt, row["buoy"], int(row["c"]))
                 cl = unpack_indep(row)
                 cl["c"] = key[2]
                 cl["t"] = key[2] / FS
@@ -759,18 +783,23 @@ def load_records_from_rows_indep(rows_dir: pathlib.Path) -> tuple[int, dict[str,
     other_by_date: dict[str, dict[str, list[dict]]] = {
         dt: {ob: [] for ob in m["other_buoys"]} for dt, m in meta_all.items()
     }
-    with gzip.open(rows_dir / "partner_timestamps.csv.gz", "rt", newline="") as fh:
+    with gzip.open(pt_path, "rt", newline="") as fh:
         for row in csv.DictReader(fh):
             dt, ob, c_val = row["date"], row["buoy"], int(row["c"])
+            if dt not in other_by_date or ob not in other_by_date[dt]:
+                raise ValueError(f"Unexpected partner click ({dt!r}, {ob!r}) in {pt_path.name}")
             cl = pf_map.get((dt, ob, c_val))
             if cl is None:
                 cl = dict(c=c_val, t=c_val / FS)
             other_by_date[dt][ob].append(cl)
 
     bt_raw: dict[str, dict[str, list[tuple[int, float, float, float]]]] = defaultdict(lambda: defaultdict(list))
-    with gzip.open(rows_dir / "buoy_tracks.csv.gz", "rt", newline="") as fh:
+    with gzip.open(bt_path, "rt", newline="") as fh:
         for row in csv.DictReader(fh):
-            bt_raw[row["date"]][row["buoy"]].append(
+            dt = row["date"]
+            if dt not in meta_all:
+                raise ValueError(f"Unexpected date {dt!r} in {bt_path.name}")
+            bt_raw[dt][row["buoy"]].append(
                 (int(row["sec"]), float(row["x"]), float(row["y"]), float(row["z"]))
             )
     bt_map: dict[str, dict[str, dict[str, np.ndarray]]] = {}
@@ -790,9 +819,20 @@ def load_records_from_rows_indep(rows_dir: pathlib.Path) -> tuple[int, dict[str,
         ref_b = m["ref_buoy"]
         others = m["other_buoys"]
         sw_clicks = sorted(sw_by_date[dt], key=lambda z: z["t"])
+        if len(sw_clicks) != int(m["n_sw_clicks"]):
+            raise ValueError(f"{dt}: expected {m['n_sw_clicks']} sw_clicks, loaded {len(sw_clicks)}")
         by_w: dict[int, list[dict]] = defaultdict(list)
         for cl in sw_clicks:
             by_w[cl["whale"]].append(cl)
+        if len(by_w) != int(m["n_sw_tracks"]):
+            raise ValueError(f"{dt}: expected {m['n_sw_tracks']} sw_tracks, loaded {len(by_w)}")
+        btracks = bt_map.get(dt)
+        expected_buoys = set(m["buoys"].keys())
+        if btracks is None or set(btracks.keys()) != expected_buoys:
+            raise ValueError(f"{dt}: buoy_tracks mismatch expected={sorted(expected_buoys)} got={sorted(btracks.keys()) if btracks else []}")
+        for b_name, trk in btracks.items():
+            if len(trk["x"]) == 0:
+                raise ValueError(f"{dt}: empty buoy track for {b_name}")
         spans: dict[int, tuple[float, float]] = {}
         track_meta: dict[int, dict] = {}
         for wid in sorted(by_w.keys()):
@@ -805,8 +845,6 @@ def load_records_from_rows_indep(rows_dir: pathlib.Path) -> tuple[int, dict[str,
                 med_pk16=float(np.median([c["pk16"] for c in cw])),
                 t_mid=float(np.median(tw)),
             )
-
-        btracks = bt_map.get(dt, {})
 
         def bpos(b: str, t_s: float, _bt=btracks) -> np.ndarray | None:
             if b not in _bt:
@@ -856,7 +894,7 @@ def load_records_from_rows_indep(rows_dir: pathlib.Path) -> tuple[int, dict[str,
             partner_matches=partner_matches,
             baselines_m=baselines_m,
         )
-    return len(records), records
+    return 0, records
 
 
 def build_regime_indep(
@@ -1061,7 +1099,7 @@ def run_selftest() -> None:
             raise RuntimeError(f"Negative mutation test failed to catch {mname}")
     print("  [PASS 5/6] Strict full-field recursive parity validator caught 11/11 negative mutations")
 
-    # 6) Multipath screen catches constant-delay reflection and passes independent trains
+    # 6) Multipath screen boundary parity (9 vs 10 matches, [0.025, 1.15] s bounds) & build_regime exclusion
     ta_syn = np.cumsum(rng.uniform(0.55, 0.85, 60))
     tb_echo = ta_syn + 0.16 + rng.normal(0.0, 0.002, len(ta_syn))
     tb_indep = np.cumsum(rng.uniform(0.45, 0.95, 60)) + 0.37
@@ -1069,7 +1107,46 @@ def run_selftest() -> None:
     f_ind, _, _, _ = check_multipath_link_ts(ta_syn, tb_indep)
     if not f_echo or f_ind:
         raise RuntimeError(f"Multipath selftest failed: echo={f_echo} (enrich={e_echo}, n={n_echo}), indep={f_ind}")
-    print(f"  [PASS 6/6] Constant-delay multipath screen caught synthetic reflection (enrich={e_echo:.1f}, n={n_echo}) and passed independent trains")
+    ta_b = np.arange(1, 21, dtype=np.float64) * 3.0
+    f_n9, _, n_n9, _ = check_multipath_link_ts(ta_b[:9], ta_b[:9] + 0.16)
+    f_n10, _, n_n10, _ = check_multipath_link_ts(ta_b[:10], ta_b[:10] + 0.16)
+    f_lo, _, _, _ = check_multipath_link_ts(ta_b, ta_b + 0.020)
+    f_hi, _, _, _ = check_multipath_link_ts(ta_b, ta_b + 1.20)
+    if f_n9 or not f_n10 or f_lo or f_hi:
+        raise RuntimeError(f"Multipath boundary check failed: n9={f_n9}({n_n9}) n10={f_n10}({n_n10}) lo={f_lo} hi={f_hi}")
+
+    def _syn_click(t_val: float, w_id: int, tau_x: float) -> dict:
+        return dict(
+            t=t_val,
+            whale=w_id,
+            tau=np.array([tau_x, 0.0, 0.0], dtype=np.float64),
+            pk16=0.1,
+            rms16=0.05,
+            sp16=np.zeros(10, dtype=np.float64),
+            cent16=4.0,
+            spwb=np.zeros(16, dtype=np.float64),
+            centwb=10.0,
+            sp_smooth=np.zeros(16, dtype=np.float64),
+            sp_resid=np.zeros(16, dtype=np.float64),
+            hf_tilt=0.0,
+            ipi_2_9=4.0,
+            ipi_bull=4.0,
+        )
+
+    cs_2w = [_syn_click(float(k) * 0.5, 0, 0.0) for k in range(40)] + [_syn_click(float(k) * 0.5 + 0.16, 1, 0.20) for k in range(40)]
+    cs_2w.sort(key=lambda z: z["t"])
+    rec_2w = {"2024-01-01": dict(n_sw_tracks=2, sw_clicks=cs_2w, spans={0: (0.0, 19.5), 1: (0.16, 19.66)})}
+    dd_no_mp = build_regime_indep(rec_2w, 0.05, 2.50, 0.25, per_date_seed=True)
+    dd_with_mp = build_regime_indep(rec_2w, 0.05, 2.50, 0.25, per_date_seed=True, mp_by_date={"2024-01-01": {(0, 1), (1, 0)}})
+    if "2024-01-01" not in dd_no_mp or "2024-01-01" in dd_with_mp:
+        raise RuntimeError("Multipath overlap-gate exclusion selftest failed on 2-whale synthetic scene")
+    cs_3w = cs_2w + [_syn_click(float(k) * 0.5 + 0.31, 2, -0.20) for k in range(40)]
+    cs_3w.sort(key=lambda z: z["t"])
+    rec_3w = {"2024-01-01": dict(n_sw_tracks=3, sw_clicks=cs_3w, spans={0: (0.0, 19.5), 1: (0.16, 19.66), 2: (0.31, 19.81)})}
+    dd_3w_mp = build_regime_indep(rec_3w, 0.05, 2.50, 0.25, per_date_seed=True, mp_by_date={"2024-01-01": {(0, 1), (1, 0)}})
+    if "2024-01-01" not in dd_3w_mp or any(wp in {(0, 1), (1, 0)} for wp in dd_3w_mp["2024-01-01"]["wh_pairs"]):
+        raise RuntimeError("Multipath negative-pair exclusion selftest failed on 3-whale synthetic scene")
+    print(f"  [PASS 6/6] Constant-delay multipath screen verified (enrich={e_echo:.1f}, n={n_echo}, bounds 9/10 & [0.025, 1.15]s, overlap+negative exclusion)")
     print("ALL 6 VERIFIER SELFTESTS PASSED.")
 
 
@@ -1132,7 +1209,7 @@ def validate_primary_json(primary: dict, indep: dict) -> tuple[list[str], dict]:
         else:
             errs.append(f"{path}: unsupported type {type(i_val).__name__}")
 
-    allowed_root = set(indep.keys()) | {"elapsed_s"}
+    allowed_root = set(indep.keys()) | {"elapsed_s", "input_mode"}
     if not isinstance(primary, dict):
         return ["root: primary JSON is not a dict"], stats
     missing_root = sorted(set(indep.keys()) - set(primary.keys()))
@@ -1143,6 +1220,10 @@ def validate_primary_json(primary: dict, indep: dict) -> tuple[list[str], dict]:
         el = primary["elapsed_s"]
         if not isinstance(el, (int, float)) or isinstance(el, bool) or not math.isfinite(float(el)) or float(el) < 0:
             errs.append(f"elapsed_s: invalid runtime value {el!r}")
+    if "input_mode" in primary:
+        im = primary["input_mode"]
+        if im not in ("raw_100khz_slices", "committed_decisive_rows"):
+            errs.append(f"input_mode: invalid provenance value {im!r}")
     for top_k in sorted(set(indep.keys()) & set(primary.keys())):
         walk(top_k, primary[top_k], indep[top_k])
     return errs, stats
@@ -1400,6 +1481,8 @@ def main() -> None:
         run_selftest()
         return
     if args.from_rows:
+        if args.s09_dir or args.sha256:
+            raise SystemExit("--from-rows cannot be combined with --s09-dir or --sha256.")
         if not (args.primary_json and args.out_json):
             raise SystemExit("Provide --from-rows, --primary-json, --out-json (or --selftest).")
     elif not (args.s09_dir and args.sha256 and args.primary_json and args.out_json):
@@ -1751,19 +1834,28 @@ def main() -> None:
     )
 
     # S10: Post-review labelled constant-delay multipath screen (`check_multipath_link`, T-1435/T-1858 parity)
+    # Uses per_date_seed=True (matching S4) so excluding a track pair on one date never perturbs unaffected dates' RNG streams.
     mp_adeon, fl_adeon, n_tot_pairs = find_multipath_pairs_by_date(records, dt_min=0.025, dt_max=1.15, n_bins=115)
     mp_ext, fl_ext, _ = find_multipath_pairs_by_date(records, dt_min=0.015, dt_max=1.50, n_bins=150)
     mp_union = {dt: (mp_adeon.get(dt, set()) | mp_ext.get(dt, set())) for dt in records}
-    s10_multipath = dict(total_track_pairs_screened=n_tot_pairs)
+    s10_multipath = dict(
+        total_track_pairs_screened=n_tot_pairs,
+        per_date_seed=True,
+        baseline_for_delta="S4_per_date_rng",
+    )
     for mp_label, mp_map, fl_list in (
         ("adeon_exact_0p025_1p15s", mp_adeon, fl_adeon),
         ("s09_extended_0p015_1p50s", mp_ext, fl_ext),
         ("union_screen", mp_union, None),
     ):
-        dd_s_mp = build_regime_indep(records, 0.05, 2.50, 0.25, mp_by_date=mp_map)
-        dd_l_mp = build_regime_indep(records, 20.0, 60.0, 2.0, mp_by_date=mp_map)
+        dd_s_mp = build_regime_indep(records, 0.05, 2.50, 0.25, per_date_seed=True, mp_by_date=mp_map)
+        dd_l_mp = build_regime_indep(records, 20.0, 60.0, 2.0, per_date_seed=True, mp_by_date=mp_map)
         entry = summarize_sensitivity_lodo(dd_s_mp, dd_l_mp)
         entry["n_flagged_track_pairs"] = sum(len(v) // 2 for v in mp_map.values())
+        entry["delta_vs_S4_mean_drop"] = {
+            mn: entry["models"][mn]["mean_drop"] - s4_per_date_rng["models"][mn]["mean_drop"]
+            for mn in ("M_AMP16", "M_SPEC16", "M_SPEC_WB", "M_SLOPE_WB", "M_RESID_WB", "M_IPI_WB")
+        }
         if fl_list is not None:
             entry["flagged_pairs"] = fl_list
         s10_multipath[mp_label] = entry
@@ -1947,6 +2039,7 @@ def main() -> None:
     out = dict(
         input_mode=input_mode,
         pinned_slices_verified=n_pinned,
+        n_dates_loaded=len(records),
         parity_tol=PARITY_TOL,
         strict_1e4_parity_status=strict_status,
         post_hoc_0p01ms_tie_resolved_status=post_hoc_status,

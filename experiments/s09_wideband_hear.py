@@ -683,28 +683,50 @@ def export_decisive_rows(records: dict[str, dict], out_dir: pathlib.Path) -> Non
 
 
 def load_records_from_rows(rows_dir: pathlib.Path) -> dict[str, dict]:
-    """Rebuild all 19 date records from committed decisive rows without raw audio."""
-    meta_all = json.loads((rows_dir / "dates_meta.json").read_text())
+    """Rebuild all 19 date records from committed decisive rows without raw audio (fail-closed)."""
+    meta_path = rows_dir / "dates_meta.json"
+    if not meta_path.exists():
+        raise FileNotFoundError(f"Missing {meta_path}")
+    meta_all = json.loads(meta_path.read_text())
     if "2023-12-15" in meta_all:
         raise RuntimeError("Development date 2023-12-15 found in dates_meta.json")
+    if len(meta_all) != 19:
+        raise ValueError(f"Expected 19 blind dates in dates_meta.json, got {len(meta_all)}")
+
+    expected_shards = ("2023a", "2023b", "2023c", "2024")
+    sw_paths = [rows_dir / f"sw_clicks_{s}.csv.gz" for s in expected_shards]
+    pf_paths = [rows_dir / f"partner_features_{s}.csv.gz" for s in expected_shards]
+    pt_path = rows_dir / "partner_timestamps.csv.gz"
+    bt_path = rows_dir / "buoy_tracks.csv.gz"
+    for p in (*sw_paths, *pf_paths, pt_path, bt_path):
+        if not p.exists():
+            raise FileNotFoundError(f"Missing required decisive-rows file: {p}")
 
     sw_by_date: dict[str, list[dict]] = {dt: [] for dt in meta_all}
-    for p_sw in sorted(rows_dir.glob("sw_clicks_*.csv.gz")):
+    for p_sw in sw_paths:
         with gzip.open(p_sw, "rt", newline="") as fh:
             for row in csv.DictReader(fh):
                 dt = row["date"]
+                if dt not in sw_by_date:
+                    raise ValueError(f"Unexpected date {dt!r} in {p_sw.name}")
                 cl = _unpack_feat_row(row)
                 cl["whale"] = int(row["whale"])
                 cl["c"] = int(row["c"])
                 cl["t"] = cl["c"] / FS
-                cl["tau"] = np.array([float(row["tau_1"]), float(row["tau_2"]), float(row["tau_3"])], dtype=np.float64)
+                tau = np.array([float(row["tau_1"]), float(row["tau_2"]), float(row["tau_3"])], dtype=np.float64)
+                if not np.isfinite(tau).all():
+                    raise ValueError(f"Non-finite tau in {p_sw.name} for {dt} c={cl['c']}")
+                cl["tau"] = tau
                 sw_by_date[dt].append(cl)
 
     pf_map: dict[tuple[str, str, int], dict] = {}
-    for p_pf in sorted(rows_dir.glob("partner_features_*.csv.gz")):
+    for p_pf in pf_paths:
         with gzip.open(p_pf, "rt", newline="") as fh:
             for row in csv.DictReader(fh):
-                key = (row["date"], row["buoy"], int(row["c"]))
+                dt = row["date"]
+                if dt not in meta_all:
+                    raise ValueError(f"Unexpected date {dt!r} in {p_pf.name}")
+                key = (dt, row["buoy"], int(row["c"]))
                 cl = _unpack_feat_row(row)
                 cl["c"] = key[2]
                 cl["t"] = key[2] / FS
@@ -713,18 +735,23 @@ def load_records_from_rows(rows_dir: pathlib.Path) -> dict[str, dict]:
     other_by_date: dict[str, dict[str, list[dict]]] = {
         dt: {ob: [] for ob in m["other_buoys"]} for dt, m in meta_all.items()
     }
-    with gzip.open(rows_dir / "partner_timestamps.csv.gz", "rt", newline="") as fh:
+    with gzip.open(pt_path, "rt", newline="") as fh:
         for row in csv.DictReader(fh):
             dt, ob, c_val = row["date"], row["buoy"], int(row["c"])
+            if dt not in other_by_date or ob not in other_by_date[dt]:
+                raise ValueError(f"Unexpected partner click ({dt!r}, {ob!r}) in {pt_path.name}")
             cl = pf_map.get((dt, ob, c_val))
             if cl is None:
                 cl = dict(c=c_val, t=c_val / FS)
             other_by_date[dt][ob].append(cl)
 
     bt_raw: dict[str, dict[str, list[tuple[int, float, float, float]]]] = defaultdict(lambda: defaultdict(list))
-    with gzip.open(rows_dir / "buoy_tracks.csv.gz", "rt", newline="") as fh:
+    with gzip.open(bt_path, "rt", newline="") as fh:
         for row in csv.DictReader(fh):
-            bt_raw[row["date"]][row["buoy"]].append(
+            dt = row["date"]
+            if dt not in meta_all:
+                raise ValueError(f"Unexpected date {dt!r} in {bt_path.name}")
+            bt_raw[dt][row["buoy"]].append(
                 (int(row["sec"]), float(row["x"]), float(row["y"]), float(row["z"]))
             )
     buoy_tracks_by_date: dict[str, dict[str, dict[str, np.ndarray]]] = {}
@@ -742,9 +769,20 @@ def load_records_from_rows(rows_dir: pathlib.Path) -> dict[str, dict]:
     for dt in sorted(meta_all.keys()):
         m = meta_all[dt]
         sw_clicks = sorted(sw_by_date[dt], key=lambda z: z["t"])
+        if len(sw_clicks) != int(m["n_sw_clicks"]):
+            raise ValueError(f"{dt}: expected {m['n_sw_clicks']} sw_clicks, loaded {len(sw_clicks)}")
         by_w: dict[int, list[dict]] = defaultdict(list)
         for cl in sw_clicks:
             by_w[cl["whale"]].append(cl)
+        if len(by_w) != int(m["n_sw_tracks"]):
+            raise ValueError(f"{dt}: expected {m['n_sw_tracks']} sw_tracks, loaded {len(by_w)}")
+        btracks = buoy_tracks_by_date.get(dt)
+        expected_buoys = set(m["buoys"].keys())
+        if btracks is None or set(btracks.keys()) != expected_buoys:
+            raise ValueError(f"{dt}: buoy_tracks mismatch expected={sorted(expected_buoys)} got={sorted(btracks.keys()) if btracks else []}")
+        for b_name, trk in btracks.items():
+            if len(trk["x"]) == 0:
+                raise ValueError(f"{dt}: empty buoy track for {b_name}")
         spans: dict[int, tuple[float, float]] = {}
         track_meta: dict[int, dict] = {}
         for wid in sorted(by_w.keys()):
@@ -770,7 +808,7 @@ def load_records_from_rows(rows_dir: pathlib.Path) -> dict[str, dict]:
             sw_clicks=sw_clicks,
             spans=spans,
             track_meta=track_meta,
-            buoy_tracks=buoy_tracks_by_date.get(dt, {}),
+            buoy_tracks=btracks,
             other_clicks=other_by_date[dt],
         )
     return records
@@ -932,6 +970,8 @@ def main() -> None:
         return
 
     if args.from_rows:
+        if args.s09_dir or args.sha256 or args.export_rows:
+            raise SystemExit("--from-rows cannot be combined with --s09-dir, --sha256, or --export-rows.")
         if not args.out_json:
             raise SystemExit("Provide --from-rows and --out-json (or --selftest).")
     elif not (args.s09_dir and args.sha256 and args.out_json):
@@ -1374,6 +1414,8 @@ def main() -> None:
         ),
         elapsed_s=round(time.time() - t0, 1),
     )
+    if args.from_rows:
+        out["input_mode"] = "committed_decisive_rows"
     args.out_json.write_text(json.dumps(out, indent=2) + "\n")
     print(f"\n=== COMPLETED S09 100 kHz BLIND EVALUATION in {out['elapsed_s']}s ===")
     print(f"H1_transfer: {h1_verdict} (n={len(both_sl)})")
