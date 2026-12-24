@@ -56,3 +56,18 @@ Neither basin deployment nor wilkinson2024 issued a forecast. Dates overlap. The
 On AMAR511 on 22 September 2022 at 07:01:10 UTC, A0's acceleration raised B3's probability from 0.476 to 0.554. The match to track 0 twenty minutes later displaced −87.94°, the wrong way. On 27 September at 23:01:10, A1 raised B2's probability from 0.430 to 0.530 and track 1 an hour later displaced +12.93°, as predicted. As a descriptive check after scoring, of 13 decisions that changed sides at 0.5, five were corrected and eight spoiled.
 
 I independently rebuilt all decisions from the pinned Git blobs using decimal peaks and a separate linear regression, and matched all forecasts, losses and the week interval. Hiding all later files left 239/239 forecast records unchanged. These checks start at the released tables. Calibration and initial track assignments were inherited. The next test needs two continuously localized whales and an independent cue arrival time, so it can measure a change of course after arrival and distinguish it from ongoing movement.
+
+## Did the same pulse signatures turn up earlier?
+
+[Later plan](https://github.com/Shalimov04/whales2human/blob/b2949d50749e010ed08ef6dd48dee344281651c4/experiments/faster-side-plan.md#later-sensitivity-to-a-previous-co-detection) · [Prior files only](../../experiments/faster_history.py)
+
+After seeing the overall failure I read [#2496](https://github.com/DenisSergeevitch/whales2human/pull/2496), which classifies pairs by past satellite positions. These acoustic files give a much weaker test. Reusing the same 239 decisions, I looked for a unique match to each pulse spacing in the preceding 12 to 180 minutes. A repeat needs both in the same earlier recording, with separate bearings, clear pulse peaks, no shared trace and at least a minute of overlap.
+
+| Earlier evidence | Directed decisions | File pairs counting a reversal once | UTC dates |
+| --- | ---: | ---: | ---: |
+| Both in a qualifying earlier recording | 50 | 34 | 17 |
+| Both found, only in separate recordings | 27 | 19 | 15 |
+| Both in one file but failed the other checks | 17 | 11 | 9 |
+| Missing a unique match to at least one | 145 | 108 | 77 |
+
+**Stopped before comparing outcomes by history.** The repeat and separate groups span 15 and 12 weeks, but the second group missed the required 30 decisions before follow-up. Jordan Basin supplied 39/50 repeats and 19/27 separate cases. Moving the earlier window a day back found two repeats. Different effort and the persistence of a similar-sized whale could affect both counts. Neither shared identity nor prior separation can be inferred. A separate calculation from the 22 Git blobs matched the counts using decimal pulse spacings and sets of earlier files. The original prediction stays retired.

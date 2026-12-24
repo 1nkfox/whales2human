@@ -4229,9 +4229,12 @@ tr -d '\r' < experiments/faster-side.sha256 | while read -r hash path; do
   git --git-dir="$d/source" cat-file blob "FETCH_HEAD:experiments/$path" > "$d/$path"
 done
 python3 -I experiments/faster_side.py "$d"
+python3 -I experiments/faster_history.py "$d"
 ```
 
 The output gives the file, A and B numbers, cue, side, forecasts, then match and losses or reason to abstain, followed by date and deployment results. Expect 239 forecasts, 122 measured on 39 dates and 32 weeks. The line beginning `all` gives `base=0.2140767 cue=0.2187942`. This starts from published measurements. No raw tracking or manual picks are needed.
+
+The second command only counts earlier matches. Expect 50 repeats in 15 weeks, 27 separate in 12 weeks, 17 unresolved, 145 missing, 2 decoy repeats and `support False`. The later comparison by history stops there.
 
 ## Two-buoy pace test
 

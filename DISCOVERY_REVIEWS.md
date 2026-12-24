@@ -3395,7 +3395,7 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800) · No discovery changed. [T-426 · Stroke replay](theories/failed/stroke-replay.md) found both losses in 4/8 stable cases (4/7 post hoc without overdue line 741). The rejection is fragile and neither sensor independently records the fluke.
 
-2026-12-24 · [#2444](https://github.com/DenisSergeevitch/whales2human/pull/2444) · @Shalimov04 · No discovery changed. [T-2444](theories/failed/faster-side.md) found that adding the other track's change in click pace raised the error for the next bearing from 0.21408 to 0.21879. No progress check passed.
+2026-12-24 · [#2444](https://github.com/DenisSergeevitch/whales2human/pull/2444) · @Shalimov04 · No discovery changed. [T-2444](theories/failed/faster-side.md) found that adding the other track's change in click pace raised the error for the next bearing from 0.21408 to 0.21879. The later split by earlier co-detection lacked support. No progress check passed.
 
 *Reviewed 2026-12-23 in [#1962](https://github.com/DenisSergeevitch/whales2human/pull/1962). No discovery changed. [One adjacent exchange](theories/failed/restart-exchange.md) can change two performance checks on reused records. Actual label errors and arrivals remain unverified. No progress check passed.*
 
