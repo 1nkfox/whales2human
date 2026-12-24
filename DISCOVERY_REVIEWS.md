@@ -26,6 +26,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2011](https://github.com/DenisSergeevitch/whales2human/pull/2011). No discovery changed and the progress bar is unchanged. [Listening farther with the nose down](theories/failed/look-down.md): a pattern of Dominica failed on whales off Norway. Echolocation, no call between whales.*
 
+*Reviewed 2026-12-23 in [#2013](https://github.com/DenisSergeevitch/whales2human/pull/2013). No discovery changed and the progress bar is unchanged. [The first call and the length of a conversation](theories/failed/first-word.md): a planned test found nothing.*
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
