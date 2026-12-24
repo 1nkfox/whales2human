@@ -53,6 +53,7 @@ Off California [the same was seen](https://github.com/DenisSergeevitch/whales2hu
 - The new hours of 2018 lie between the first ones, partly with the same groups. **27 of the 52 test days of that season are days of the first files too, with 64% of its whales.** Added after the score, without those dates: -4.1% (-6.0 to -2.9), 449 whales on 72 days, and -6.5% (-10.8 to -2.1) for the 124 with nobody else at the same time ([output](../experiments/crowd-pace/shared-days.txt)). Even tracks: -2.8% (-4.9 to -1.4), 374 whales, and -4.8% (-11.4 to 0.7) for 59. So the shared dates do not carry the result. @DenisSergeevitch asked for this and found the same.
 - Off the coast it is no steady rise: one companion makes as much difference as eight.
 - **Mixed-up clicks are not ruled out in the Gulf of Mexico.** The two checks against them, whales heard alone and whales far from others in angle, are open with only even tracks.
+- **Off Virginia to Florida we do not know what the uneven tracks are.** Dolphins were shown for the Gulf of Mexico only. Off the coast the uneven share grows with company, from 8% of the whales alone to 27% of those with five others or more. Clicks of several whales mixed up would do that. Only even tracks still give -2.6%, but a mix that happens to be even stays in. @DenisSergeevitch saw this.
 - "Whales around" means whales we heard. One whale can be counted twice when it dives again.
 - Nobody was seen. Which whales are large males is a guess from their slow clicks.
 
