@@ -1,6 +1,6 @@
 # Can an exact two-clip roster calibrate refusal from earlier members?
 
-Exploratory local study for @alitsvin. Audioprior e03b14985 and audioprovenance 6d4d6d415 calibrated classifier probability and nearest distance under hidden-name masks. Audioabsent d9db9feeb ranked two simultaneous queries. Here each query must stand alone against two fixed earlier clips and calibration must use exactly those clips. The source panel and earlier results are known.
+Exploratory local study for @alitsvin. Audioprior a9edfdd74 and audioprovenance 7266cc7b9 calibrated classifier probability and nearest distance under hidden-name masks. Audioabsent d9db9feeb ranked two simultaneous queries. Here each query must stand alone against two fixed earlier clips and calibration must use exactly those clips. The source panel and earlier results are known.
 
 For each of audioabsent's duration and unmixed panels take the union of member and outsider queries in archived comparisons. Collapse repeats to one slot per exact unordered reference clip pair and query clip. No test-day score, role or companion enters a threshold. This retrospectively selected cohort does require both query roles on a date.
 

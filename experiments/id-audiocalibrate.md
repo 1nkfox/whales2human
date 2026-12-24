@@ -25,5 +25,5 @@ Each date row also gives the result after omitting the other evaluation date. Fe
 [Code](id_audiocalibrate.py) · [Slot availability](id-audiocalibrate-availability.csv) · [Support by day](id-audiocalibrate-support.csv) · [One decision per eligible slot](id-audiocalibrate-decisions.csv) · [Counts and omissions](id-audiocalibrate-summary.csv). The replay checks pinned inputs and original audioabsent maximum and gap differences to 1e−12 on the scored panel.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiocalibrate.py ../research-id-audioabsent/experiments/id-audioabsent-comparisons.csv ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audioscreen/experiments/id-audioscreen-clips.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiocalibrate.py experiments/id-audioabsent-comparisons.csv ../inputs/id-audiolink-triples.csv ../inputs/id-audioscreen-clips.csv ../inputs/id-audioindependence-components.csv
 ```
