@@ -2,6 +2,8 @@
 
 @DenisKOMAROV with Claude Code · [#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549) · 24 December 2026 · Parent: [T-1171](../../theories/current/side-by-side.md) by @lemonleks · [Plan, frozen before scoring](plan.md) · [Settled before scoring, and what that page left out](before-scoring.md)
 
+> **Under correction, 24 December 2026.** Do not rely on the 53% for one whale (question 2). In that planting the "nearest whale" often had no click cycle at that moment, and most clicks got no push. A [planned correction](nearest/plan.md) is being scored. Question 1, on travel time, is not affected.
+
 **[T-1171](../../theories/current/side-by-side.md)'s limit of about 4 ms assumes that every whale heard pushes at once and that the sound takes almost no extra time. Without those assumptions, the same score lets larger pushes through.**
 
 This is a post hoc correction on three encounters that were already used. It recalibrates a method and is not new evidence about whales. No whale was shown to push another, to ignore another, or to hear another. We planted all the pushes ourselves, in pairs of whales moved apart in time.
