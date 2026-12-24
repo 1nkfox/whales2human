@@ -50,3 +50,50 @@ in 11 weeks. Handovers +0.0370 (-0.0447 to +0.1692).
    one with three, while every chance window of the reference counts once. Pairs at beginnings with few pairs differ from the rest
    when listeners share a state. The final program sums over cases instead. With it, 120 seasons of "runs" give
    A -0.0020 (se 0.0011) and B -0.0061 (se 0.0096), and development.txt has all three worlds.
+
+---------------------------------------------------------------------------------------------------------------------
+Readings of version 3 that were left, 2026-12-24, on 2023 and on made-up tables only.
+
+4. Version 2 on tables with no reaction where the length of a bout goes with the kind of listener.
+   A second review built this world. Recordings of 293 s, two listeners active in the same steps, the onset step 20 to 24.
+   Half of the recordings: a bout of 100 s, 6 active steps in every 24. The others: a bout of 20 s, 1 to 6 active steps in
+   every 12. Long bouts leave no chance window, so the reference of version 2 comes from the other kind alone.
+
+   version 2, ten seasons with no reaction: A +0.139 +0.154 +0.123 +0.147 +0.138 +0.142 +0.164 +0.129 +0.143 +0.150
+                                            B -0.918 -1.065 -0.777 -0.941 -0.891 -0.961 -1.138 -0.823 -0.914 -1.063
+   The review reports that the null check of version 2 passed in this world, and both predicted directions were called.
+
+   The same with the onset step 25 to 29, which is the world "kinds" of toy.py as it is now:
+   version 2 (commit 4657723e2) on ten seasons of the world 'kinds' of toy.py, no reaction in them:
+     A +0.024 +0.023 +0.036 +0.038 +0.031 +0.022 +0.035 +0.038 +0.026 +0.028
+     B -0.248 -0.140 -0.202 -0.324 -0.208 -0.092 -0.276 -0.320 -0.194 -0.182
+
+5. Version 3, first run. A beginning needed no slow click of another bout in the two minutes before it, steps i - 25
+   to i - 1. Size limits 0.030 and 0.060 and all limits of the null check were in the program before this run.
+   Rule B still had a vote, and "more change" for A or "less at once" for B had a joint limit of 37 of 500.
+
+2023: 229 beginnings of T-2038, 42 too early or too late in the recording, 12 with another bout in the two minutes before
+  175 beginnings in 26 weeks, 417 listeners at them, 381 pairs at 103, 99 live pairs at 48
+Null check: 500 rotations of the bouts among recordings of the same season and length, read against 500 other rotations
+  A. null scores: mean +0.0016, 95% of them from -0.0224 to +0.0223. Bias limit 0.0075: holds
+     verdicts: above 11, above and small 0, below 10, below and small 0, small 182, open 297, no verdict 0. Limit 25 for a direction: holds
+  B. null scores: mean -0.0151, 95% of them from -0.0782 to +0.0544. Bias limit 0.0150: FAILS
+     verdicts: above 6, above and small 0, below 6, below and small 0, small 0, open 462, no verdict 26. Limit 25 for a direction: holds
+  'more change' for A or 'less at once' for B: 17. Limit 37: holds
+  A. change after the onset minus change before it   -0.0068  95% [-0.0357, +0.0135] of the minute  417 cases at 160 beginnings, 24 weeks
+     one week left out: from -0.0185 to -0.0021. Largest week 21% of the cases, 8.9 weeks by weight
+    -> open
+     change with its sign, after minus before        -0.0216  95% [-0.0404, +0.0048] of the minute  417 cases at 160 beginnings, 24 weeks
+     NOT inside 0.04: the changes do not cancel
+  B. both clicking at once, after minus before       +0.0009  95% [-0.0790, +0.0699] steps of 12  381 cases at 103 beginnings, 14 weeks
+     one week left out: from -0.0211 to +0.0156. Largest week 31% of the cases, 5.6 weeks by weight
+    -> no verdict, the null check fails. Without it: open
+
+   The mean null score of B over the rotations of seeds 500 to 999 was -0.0114, inside the limit.
+   In 8 of the 175 beginnings a bout that had ended lay in steps i - 37 to i - 26, so that the minute "earlier" of the case
+   fell into the minute after that bout began. They hold 7 listeners and no pair. The final rule asks for three minutes
+   without a slow click of another bout. With it the mean null score of B is -0.0147, inside the limit by 0.0003.
+   B lost its vote all the same; the reasons are in plan.md.
+
+6. Made-up tables, first run of toy.py for version 3, before it printed the null scores. Same numbers as in
+   development.txt. The world "fading" fails the limit for the mean of A, -0.0082 against 0.0075.
