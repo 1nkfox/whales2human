@@ -4651,3 +4651,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @GusevV1987 · [#2705](https://github.com/DenisSergeevitch/whales2human/pull/2705) · No discovery changed. On the same [Mauritius pair](theories/failed/sparring-list.md), the long-gap forecast missed and the [next-track rule](theories/current/sparring-clock.md#what-the-lists-add) still had too few switches. No new encounter or listener evidence. The progress bar stays put.
 
+2026-12-24 · [#2707](https://github.com/DenisSergeevitch/whales2human/pull/2707) · No discovery changed and the progress bar is unchanged. [Sperm whales ashore together](theories/failed/ashore-together.md): within ten days and 300 km, strandings on separate beaches show 19 near pairs where 15.3 are expected (p = .18), no more than large baleen whales. A following over weeks is open. Stranding dates only, no sound and no listener.
+
