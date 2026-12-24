@@ -4,7 +4,7 @@
 
 **Hardly, if at all.** When one foraging whale speeds up or slows down, the others follow by less than about 5% of the change. They close at most about 2% of the gap to its pace in 10 seconds. One whale's click moves another's next click by less than about 4 ms, under 1% of the interval.
 
-**One lead remains.** A push of about 2 ms passed our frozen test (p = 0.010). But a single one of 2,189 pair-minutes holds more than a third of the excess, and a stricter recount gives p = 0.083. A push that small would not help a forecast anyway: a whale's interval changes by 22 to 36 ms on its own.
+**One lead remains.** A push of about 2 ms passed our frozen test (p = 0.010). But a single one of 2,189 pair-minutes holds more than a third of the excess, and a stricter recount gives p = 0.083. A push that small would not help a forecast anyway: a whale's interval typically changes by 22 to 36 ms on its own.
 
 ## Why this was open
 
@@ -18,13 +18,15 @@ NOAA towed its hydrophones past three large groups off Hawaii in 2017. The array
 
 One line per track. A whale that falls silent, turns away or is lost gets a new line when it comes back. The short spikes at some ends are the tracker straying onto another whale's clicks. That matters below.
 
-| Encounter | Whale-minutes | Whales at once, median and most | Typical interval | Change from one interval to the next (SD) |
+| Encounter | Whale-minutes | Whales at once, median and most | Typical interval | Typical change from one interval to the next |
 | --- | ---: | ---: | ---: | ---: |
 | 16 July 2017 | 560 | 6, 11 | 0.61 s | 22 ms |
 | 18 September 2017 | 523 | 4, 10 | 0.55 s | 30 ms |
 | 28 October 2017 | 1,167 | 5, 16 | 0.53 s | 36 ms |
 
 A whale-minute is a minute in which one whale clicks evenly enough to be measured. A fourth encounter, 31 July, served only to build the method.
+
+**The typical change is not an SD.** It is the spread in the middle one of all whale-minutes, measured so that jumps hardly count: 1.4826 times the median distance of the changes from their median. The plain SD of all changes is 55, 68 and 73 ms, because 3 to 7% of them exceed 100 ms. The table first said SD. @YevgeniyMovsesov [noticed it](https://github.com/DenisSergeevitch/whales2human/pull/1171#issuecomment-7952268712) in his recount.
 
 ## Results
 
@@ -62,12 +64,33 @@ So we count it as a lead, not a finding.
 
 **The control also showed a trap.** In the added recordings, whales that never heard each other seem to follow each other by +0.022 (p = 0.022), with the same sign at all four offsets. The same moments with each half processed alone show nothing (−0.004). So it is enough that two whales share one recording. We did not test which step does it. The real pairs' +0.014 and the stricter recount's +0.027 are of that size, so neither is evidence of listening.
 
+## Does the comparison find a push where none is possible?
+
+Added by @yesetsissenov in [#1728](https://github.com/DenisSergeevitch/whales2human/pull/1728), after the result was known. At another site the same beat, with a different comparison, gave p ≤ 0.05 far too often for whales that never met. So we asked this of the comparison used here. No new recording was opened.
+
+Whales that could not hear each other take the place of the real pairs. Everything after that is as in the test above: moves of 2 to 10 minutes, one per encounter.
+
+| Pairs that cannot affect each other | Sets | p ≤ 0.05 | p ≤ 0.10 | p ≤ 0.010, as low as the real pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Same encounter, at least 20 minutes apart | 5,000 | 5.9% (3.9 to 8.1) | 10.5% (8.5 to 12.8) | 1.3% (0.5 to 2.5) |
+| Different encounters, at least 40 days apart | 5,000 | 5.5% (3.9 to 7.2) | 10.6% (8.6 to 12.8) | 1.0% (0.6 to 1.7) |
+| The two halves of the added recordings | 64 | none | none | none |
+
+**The p of 0.010 stays about 0.01.** The false alarms are close to the 5% and 10% they should be. The limits come from 31 and 66 stretches of 20 minutes, because the sets share whales. The p of the count without the track ends (0.09 here) stays about 0.1 too.
+
+- **The added recordings say little about the rate.** They are only twelve, so their 64 sets overlap heavily. None of the twelve alone is below p = 0.10. They matter because their whales share one recording, detector and tracker.
+- **What this cannot test:** anything that touches several whales in the same minute, such as a turn of the ship. Pairs from different minutes do not share it.
+- **It adds no evidence for the push.** It rests on few moments, as before.
+
+[Program](../../experiments/beat_never_met.py) · [second scorer](../../experiments/beat_never_met_check.py) · [sums for every move](../../experiments/beat-never-met.csv) · [replay](../../experiments/README.md#side-by-side-never-met)
+
 ## What this does and does not show
 
 - **It is about search clicks, not codas.** Whales that call in codas do start together more often than chance ([#548](https://github.com/DenisSergeevitch/whales2human/pull/548), [#737](https://github.com/DenisSergeevitch/whales2human/pull/737)).
 - **It does not show that they ignore each other.** They may respond in other ways, by turning or diving.
 - **Distances between the whales are unknown,** so a stronger effect of the nearest neighbour may be diluted. With only the whale closest in direction, the beat gives p = 0.06.
 - **Three encounters, one season, one archive.**
+- **It cannot show when a whale stops hunting.** A direction alone does not tell a whale that fell silent from one that was lost ([T-1398](../failed/stop-or-turn-back.md)).
 
 ## Next test
 
