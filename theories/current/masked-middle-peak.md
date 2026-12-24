@@ -10,6 +10,8 @@ This extends [#1941](https://github.com/DenisSergeevitch/whales2human/pull/1941)
 
 The original length guard stopped before any score because both decodes include one extra sample. The guard now checks the exact size. The complete-second rule is unchanged.
 
+The 25 point criterion failed in both files.
+
 ## Reproduce
 
 Guy Gubnitsky and Project CETI [S506E](../../SOURCES.md#s506e-public-audio-examples) and [S2586F](../../SOURCES.md#s2586f-far-example). No independent audio license assumed. No sound distributed.
