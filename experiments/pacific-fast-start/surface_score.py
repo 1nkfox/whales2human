@@ -42,11 +42,16 @@ def line(name, F, S, **k):
     return f"  {name:44s} fast {a:3d} of {n:3d} ({a / n:4.0%}), slower {c:3d} of {m:3d} ({c / m:4.0%}), ratio {r:.1f} ({lo:.1f} to {hi:.1f}), p {one.fisher(a, n - a, c, m - c):.2f}; coming up {au} and {cu}"
 
 
-def main(d, count=False):
+def encounters(d):
+    """Encounters that the first test did not touch, the new calls of those that it did, and the numbers of calls before and after."""
     read = lambda f: list(csv.DictReader(open(os.path.join(d, f))))
     old = [r for f in ("calls.csv", "calls_weak.csv") for r in read(f) if r["beat"] and one.whale(r) and int(r["near"]) >= 1]; new = read("surface.csv")
-    R = [r for r in new if one.num(r["next_n"]) >= CLICKS and one.num(r["next_to_s"]) >= REACH]; mark = {id(r) for r in old}
-    E = one.encounters(old + R); fresh = [e for e in E if not any(id(r) in mark for r in e)]; mixed = [[r for r in e if id(r) not in mark] for e in E if any(id(r) in mark for r in e)]; mixed = [e for e in mixed if e]
+    R = [r for r in new if one.num(r["next_n"]) >= CLICKS and one.num(r["next_to_s"]) >= REACH]; mark = {id(r) for r in old}; E = one.encounters(old + R)
+    mixed = [[r for r in e if id(r) not in mark] for e in E if any(id(r) in mark for r in e)]; return [e for e in E if not any(id(r) in mark for r in e)], [e for e in mixed if e], new, R
+
+
+def main(d, count=False):
+    read = lambda f: list(csv.DictReader(open(os.path.join(d, f)))); fresh, mixed, new, R = encounters(d)
     looks = {(r["file"], r["at_s"]): r["call"] for r in read("surface_looks.csv")} if os.path.exists(os.path.join(d, "surface_looks.csv")) else {}
     kind = lambda r: float(r["opening_ms"]) < one.FAST
     first = {k: [next(r for r in e if kind(r) == k) for e in fresh if any(kind(r) == k for r in e)] for k, _ in KINDS}

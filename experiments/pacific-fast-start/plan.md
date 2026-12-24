@@ -125,6 +125,8 @@ It leaves 24 encounters of 45, seven with a fast start and 18 with a slower one 
 
 The page says "does not carry over" only if both tests do. If the second says anything else, the result is undecided. What we knew when we wrote this: the count of the first test, and what the new reader gives on 213 calls of the first test (6 of 70 fast callers seen going down and 4 coming up, 9 and 8 of 143 slower ones). The encounters of those calls have no vote in the second test.
 
+*Note of 11:08 UTC, 24 December, while the second test runs and before any direction in it was counted:* **a correction.** The example in the note above does not show a second bounce. We looked at that echo click by click. It comes 26.0 ms after each click and moves by less than 0.1 ms from one click to the next. An echo off the sea surface moves with the swell, by about 0.5 ms in the two sinking or steady callers that we compared. So the echo at 26 ms is more likely a hard layer under the recorder, and that whale may well be deep. We know of no sure case of a second bounce in these recordings. It would be fainter than the first echo, and the first is already hard to see. It stays possible, so the second test goes on as planned.
+
 ## What could fool it
 
 | Rival | Guard |

@@ -11,6 +11,8 @@ closer the same sound under the same numbers, from 1 s before to 2 s after: a fi
 The key stays in a separate file.
 
     python3 cards.py calls.csv DIRECTORY_WITH_SAVED_SOUND OUT_DIRECTORY
+    python3 cards.py second DIRECTORY_WITH_TABLES DIRECTORY_WITH_SAVED_SOUND OUT_DIRECTORY ROUND     for the second test (surface.py):
+        closer and the minute around, for the call number ROUND of each kind in every encounter that has no clear call yet
 """
 import csv, os, sys
 import numpy as np, soundfile as sf
@@ -76,5 +78,22 @@ def main(table, sound, out):
     print(len(votes), "calls that vote")
 
 
+def second(tables, sound, out, turn):
+    import surface_score as two
+    turn = int(turn); E = two.encounters(tables)[0]; f = os.path.join(tables, "surface_looks.csv"); looks = {(r["file"], r["at_s"]): r["call"] for r in csv.DictReader(open(f))} if os.path.exists(f) else {}; Q = []
+    for e in E:
+        for kind in (True, False):
+            c = [r for r in e if (float(r["opening_ms"]) < count.FAST) == kind]
+            if len(c) >= turn and all(looks.get((r["file"], r["at_s"])) == "not clear" for r in c[:turn - 1]): Q.append(c[turn - 1])
+    Q.sort(key=lambda r: (r["file"], float(r["at_s"]))); order = np.random.default_rng(len(Q)).permutation(len(Q)); os.makedirs(out, exist_ok=True)
+    for a in range(0, len(Q), 8):
+        part = order[a:a + 8]; fig, ax = plt.subplots(len(part), 3, figsize=(26, 2.0 * len(part)), gridspec_kw=dict(width_ratios=[1, 1.1, 1.5]), squeeze=False)
+        for k, i in enumerate(part): closer(Q[i], sound, *ax[k][:2]); minute(Q[i], sound, ax[k][2]); ax[k][0].set_title(f"{a + k + 1}", loc="left")
+        fig.tight_layout(pad=.4); fig.savefig(os.path.join(out, f"look{turn}_{a // 8 + 1:02d}.png"), dpi=70); plt.close(fig)
+    with open(os.path.join(out, f"key{turn}.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n"); w.writerow(["number", "file", "at_s"]); w.writerows([k + 1, Q[i]["file"], Q[i]["at_s"]] for k, i in enumerate(order))
+    print(len(Q), "calls to look at in round", turn)
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    second(*sys.argv[2:6]) if sys.argv[1] == "second" else main(*sys.argv[1:4])
