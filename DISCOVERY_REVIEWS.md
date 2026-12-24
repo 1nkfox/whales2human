@@ -1887,6 +1887,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2111](https://github.com/DenisSergeevitch/whales2human/pull/2111). No discovery changed. [T-2111](theories/failed/id-adaptday.md) Twelve of 98 additions were wrong and missing-name errors stayed at 57/137.*
 
+*Reviewed 2026-12-23 in [#2114](https://github.com/DenisSergeevitch/whales2human/pull/2114). No discovery changed. [T-2114](theories/failed/id-pairviews.md) Both dates lost balanced accuracy. Restricting reference type helped only one day.*
+
 *Reviewed 2026-12-22 in [#1446](https://github.com/DenisSergeevitch/whales2human/pull/1446). No discovery changed. [T-1446](theories/failed/id-margin.md) The measurement screen did not improve label selection.*
 
 *Reviewed 2026-12-22 in [#1201](https://github.com/DenisSergeevitch/whales2human/pull/1201). No discovery changed. [T-1201](theories/failed/id-verification.md) The robustness test failed.*
