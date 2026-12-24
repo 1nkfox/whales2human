@@ -5093,6 +5093,14 @@ date-bootstrap intervals are [0.108, 0.269] and [0.060, 0.206]. Each subset
 has its own fitted mixture and a fixed bootstrap seed. The check prints `OK: independent recount agrees on
 every decisive count.` No source rows republished.
 
+## S03 uniform spectral codes and gap order
+
+[T-229 follow-up](s03-uniform-gap-order/) · [Plan](s03-uniform-gap-order/plan.md)
+· [Analysis](s03-uniform-gap-order/score.py) · [Independent check](s03-uniform-gap-order/check.py).
+Use [S03](../SOURCES.md#s03-galapagos-codas) with the pinned hash. Python and
+NumPy. Expected equal-date AUC is 0.5122 ordered versus 0.5304 sorted on
+360 pairs, an inconclusive gain. The report gives both replay commands.
+
 ## Fourth click and turns
 
 [T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
