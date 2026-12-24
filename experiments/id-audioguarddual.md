@@ -47,11 +47,11 @@ assignment of labels. A useful next test would compare a detector
 without greedy suppression on the eight geometrically possible pairs,
 keeping the candidate budget fixed.
 
-Use sibling audioguardduplicate 60f9e245a and audiopeakcut 6153cc080
+Use the included tables from audioguardduplicate f278ebda7 and audiopeakcut e169736df
 with the local checked inputs. Credit to the Dominica Sperm Whale
 Project via Paradise et al. [S07](../SOURCES.md#s07-wham-clips) and
 Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguarddual.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguarddual.py ../inputs
 ```

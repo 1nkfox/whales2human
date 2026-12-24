@@ -1,6 +1,6 @@
 # Can two disjoint five-window series cover ten marks?
 
-Exploratory @alitsvin follow-up to audioguardduplicate 60f9e245a.
+Exploratory @alitsvin follow-up to audioguardduplicate f278ebda7.
 Freeze all wide-batch pairs among 66 clips sharing five windows
 under height and all five under guard. #2183, #2186 and #2194
 studied seven-peak selection and partitioning. This is an oracle
