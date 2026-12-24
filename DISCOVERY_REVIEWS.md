@@ -4440,3 +4440,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2582](https://github.com/DenisSergeevitch/whales2human/pull/2582) · No discovery changed. [T-2582 · Search intervals after a rapid train](theories/failed/buzz-search.md) lost to the earlier comparison on both main dates and has no verified arrivals.
 
+2026-12-24 · @cheack · [#2710](https://github.com/DenisSergeevitch/whales2human/pull/2710) · Qualified one finding, [side by side](discoveries/side-by-side.md#a-third-season-that-the-page-left-out). The season 2017-2018 had been scored and not reported. Against whales that never met it gives -0.279 (-0.576 to -0.131), so it leans the same way. Exploratory, two days have 73% of the weight, same site. The progress bar stays unchanged.

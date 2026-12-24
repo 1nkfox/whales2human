@@ -18326,6 +18326,8 @@ python3 strangers.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706
 
 Expect strangers at -0.124 and +0.117, and differences of -0.371 and -0.549.
 
+The [season 2017-2018](rank-third-season/README.md) runs from the committed tables without audio.
+
 ## Stroke replay
 
 [T-426 · Result](../theories/failed/stroke-replay.md) · [Plan](stroke-replay-plan.md).
