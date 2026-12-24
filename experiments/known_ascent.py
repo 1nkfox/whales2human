@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass
 from hashlib import sha256
-from itertools import count, permutations
+from itertools import count, permutations, product
 from pathlib import Path
 from statistics import fmean
 import sys
@@ -104,9 +104,19 @@ def comparisons(a, b):
                     yield j, i, other
 
 
-def move_ends(runs, marks):
+def orders(runs, first=None):
+    if first is None:
+        limits = [max(y, r-300) for (_, y), (r, _) in zip(runs, runs[1:])] + [float('inf')]
+    else:
+        limits = [next(r for r in first if r > s)-480 for s, _ in runs]
+    for lengths in permutations([y-x for x, y in runs]):
+        if all(s+v <= cap+6e-8 for (s, _), v, cap in zip(runs, lengths, limits)):
+            yield lengths
+
+
+def move_ends(runs, marks, score):
     """Hold B fixed. Count orders of A preserving the historical comparisons."""
-    tol = 6e-8
+    sums = []
     for strict in (False, True):
         total = [1]*5
         for b in ("sw14_106a", "sw14_114b", "sw15_100a"):
@@ -115,22 +125,18 @@ def move_ends(runs, marks):
             original = set(comparisons(a, fixed))
             assert original and not list(comparisons(fixed, a))
             slots = sorted({j for j, _, _ in original})
-            first = marks[tag][starts(marks[tag])] + ON[tag]
+            first = None
             if strict:
-                limits = [next((r for r in first if r > s), OFF[tag]+ON[tag])-480 for s, _ in a]
-            else:
-                limits = [max(y, r-300) for (_, y), (r, _) in zip(a, a[1:])] + [float('inf')]
+                first = np.r_[marks[tag][starts(marks[tag])], OFF[tag]] + ON[tag]
             shifts = {j: set() for j in slots}
             counts = [0]*5
-            for order in permutations(range(len(a))):
-                moved = [(s, s+(a[k][1]-a[k][0])) for (s, _), k in zip(a, order)]
-                if any(end > cap+tol for (_, end), cap in zip(moved, limits)):
-                    continue
+            for lengths in orders(a, first):
+                moved = [(s, s+d) for (s, _), d in zip(a, lengths)]
                 now = set(comparisons(moved, fixed))
                 same = now == original and not any(comparisons(fixed, moved))
                 for j in slots:
-                    shifts[j].add(moved[j][1]-a[j][1])
-                changed = all(abs(moved[j][1]-a[j][1]) > tol for j in slots)
+                    shifts[j].add(float(moved[j][1]-a[j][1]))
+                changed = all(abs(moved[j][1]-a[j][1]) > 6e-8 for j in slots)
                 flags = [1, original <= now, same, changed, changed and same]
                 counts = [n+v for n, v in zip(counts, flags)]
             assert counts[2] > 0  # the identity order fits
@@ -138,7 +144,31 @@ def move_ends(runs, marks):
             print("orders", 480 if strict else 300, tag, counts,
                   "slot, min/max s", [(j+1, round(min(v), 2), round(max(v), 2))
                                       for j, v in shifts.items()])
+            if not strict:
+                sums.append(reference(a, fixed, b))
         print("orders all, retained, exact, moved, moved exact", total)
+    n = hits = 0
+    for parts in product(*sums):
+        n += 1
+        hits += sum(parts)/5 <= score+1e-9
+    print("B orders", list(map(len, sums)), "tail", hits, n, round(hits/n, 7))
+
+
+def reference(a, b, tag):
+    """Check the bounds before dropping A from the historical calculation."""
+    span = [y-x for x, y in a]
+    shortest = min(y-x for x, y in b)
+    slots = []
+    for i, (s, _) in enumerate(b):
+        for r, _ in a:
+            if 180 <= abs(s-r) < 900:
+                lo, hi = r-s+min(span), r-s+max(span)
+                if lo < 300 or hi >= shortest:
+                    raise ValueError("A can change the comparison")
+                slots.append(i)
+                print("bound", tag, i+1, "B age min/max, shortest B, margin s",
+                      *(round(x, 3) for x in (lo, hi, shortest, shortest-hi)))
+    return [sum(float(v[i]-fmean(v[:i]+v[i+1:]))/60 for i in slots) for v in orders(b)]
 
 
 def retrospective(marks, pressure, bounds):
@@ -167,7 +197,7 @@ def retrospective(marks, pressure, bounds):
         raise ValueError("Original cases differ")
     for case in cases:
         phase(*case, pressure, bounds)
-    move_ends(runs, marks)
+    move_ends(runs, marks, fmean(differences))
 
 
 def shared(x, y, left):
