@@ -24,12 +24,10 @@ count mappings that reverse the matching side. See the [counts](id-audioholdpair
 
 ## Independent check by roster intersection
 
-January 23 shares just 5560 with February 1, just 5561 with February 2,
-and among the three participating January reference blocks only 5727
-remains for the February 18 match once the first two are fixed.
-Specifically each of those later queries faces two January pairs
-sharing a single reference block. The February 1 and 2 intersections
-pin the first two January blocks. February 3 queries must match all
+January 23 shares just 5560 with February 1 and just 5561 with
+February 2. Each of those later queries faces two January pairs
+sharing a single reference block. The intersections pin the first
+two January blocks. February 3 queries must match all
 three participating January blocks and its roster excludes 5703,
 so the third January block must keep 5727. The remaining February 3,
 7 and 18 alignments follow from the same paired intersections.
