@@ -34,7 +34,7 @@ class Event(NamedTuple):
     rotated: bool
 
 
-def load(root):
+def load(root, *, compact=False):
     hashes = dict(line.split()[::-1] for line in
                   Path(__file__).with_name('audience-identity.sha256').read_text().splitlines())
 
@@ -57,8 +57,11 @@ def load(root):
         assert r['guy_coda_type'].strip()
         n = int(r['nClicks'])
         gaps = tuple(round(D(r[f'ICI{k}'])*S) for k in range(1,min(n,41)))
+        if compact:  # Post-review count sensitivity only.
+            stored = (round(D(r[f'ICI{k}'])*S) for k in range(1,41))
+            gaps = tuple(g for g in stored if g>0)[:n-1]
         t = round(D(r['TsTo'])*S)
-        end = t+sum(gaps) if n<=40 and all(g>0 for g in gaps) else None
+        end = t+sum(gaps) if n<=40 and len(gaps)==n-1 and all(g>0 for g in gaps) else None
         tags[tag].append(Call(i,tag,r['REC'],int(r['Whale']),t,gaps,end,
                               r['guy_coda_type']=='1+1+3'))
     dates = {}
@@ -74,7 +77,8 @@ def load(root):
     return tags, dates
 
 
-def events(tags, selected=EARLY+LATER, shift=0, skip_unknown=False, target=None):
+def events(tags, selected=EARLY+LATER, shift=0, skip_unknown=False, target=None,
+           *, keep_ties=False):
     records = defaultdict(list)
     counts = Counter()
     out = []
@@ -106,7 +110,7 @@ def events(tags, selected=EARLY+LATER, shift=0, skip_unknown=False, target=None)
                 counts['no A']+=1
                 continue
             a = max(cues,key=lambda x:x.end)
-            if (sum(x.end==a.end for x in cues)>1 or
+            if not keep_ties and (sum(x.end==a.end for x in cues)>1 or
                     any(x.start+shift in (t,p.start) for x in seq if x.role!=b.role)):
                 counts['tie']+=1
                 continue

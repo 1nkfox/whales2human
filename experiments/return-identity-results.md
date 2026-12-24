@@ -30,6 +30,37 @@ within strata with both pause lengths. Weight each by long count × short
 count / total count, then give each supported date equal weight.
 No fit for this comparison. Raw rates need not equal the weighted result.
 
+## Endpoint and tie audit
+
+On 2026-12-24 we clarified the [original eligibility rules](return-identity-plan.md#eligibility-clarification-after-scoring-2026-12-24)
+after [@YevgeniyMovsesov's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/1170#pullrequestreview-6459642761).
+The original program uses the first n−1 **positions** and rejects
+incomplete histories. A later positive interval cannot fill a zero.
+The alternatives below concern the count forecast on reused EC1 dates.
+Each refits the same date-held-out model with its own eligible training
+rows. Scores are date means on long returns only.
+
+| Rule | All EC1 returns | Long early / later | Early Brier p → q | Later Brier p → q |
+| --- | ---: | ---: | ---: | ---: |
+| Original positions and tie exclusions | 1,201 | 156 / 14 | .142980 → .144162 | .128876 → .137253 |
+| First n−1 positive intervals, same tie exclusions | 1,212 | 161 / 14 | .147294 → .144698 | .127048 → .135694 |
+| Positive intervals and retain ties | 1,222 | 163 / 15 | .147342 → .144946 | .126460 → .134926 |
+
+For the middle row scan ICI1 through ICI40, skip nonpositive gaps
+and require n−1 positive gaps with n ≤ 40. The last row also removes
+the final other-role tie screen, keeping the first eligible maximum
+in onset and row order. This combination reproduces the reviewer's
+figures. It does not establish which code the reviewer used. An
+additional diagnostic accepting even incomplete positive lists gave
+1,218 returns and lacked a defensible endpoint for those histories.
+The early direction changes, but the gain stays below .005 and the
+later loss increases under both tabulated alternatives. Retire the
+same fixed update. None of these readings tests for an absent response.
+
+Run `python -m experiments.return_count "$D" --review` for the two
+alternative rows. Read the last two scores before `pooled` on each
+`panel ... long` line for 106a (early) and 091b (later).
+
 ## From 3,051 marks to 695 matched returns
 
 317 lacked recent B, 10 had unusable B histories, 13 had incomplete

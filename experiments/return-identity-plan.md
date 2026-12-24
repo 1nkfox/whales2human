@@ -155,3 +155,41 @@ retaining unknown endings as ineligible cues instead of rejecting the
 whole return. A completed-series annotation is not available at the
 first click of an ongoing competitor. Recount from Decimal times and
 compare every primary prediction. Keep the initial verdict.
+
+## Eligibility clarification after scoring, 2026-12-24
+
+This records the original implementation after [review](https://github.com/DenisSergeevitch/whales2human/pull/1170#pullrequestreview-6459642761).
+The earlier plan and scores stand. The [alternative readings](return-identity-results.md#endpoint-and-tie-audit)
+are retrospective checks.
+
+For S19A round each decimal onset and interval separately to the
+nearest nanosecond (ties to even). For n = nClicks up to 40, add
+ICI1 through ICI(n−1) to TsTo only if every one of those slots is
+strictly positive after rounding. A zero inside this block or n > 40
+leaves the end unknown. A 0.0000003 s gap counts. Ignore later slots
+even if positive. S04 uses the first and last nonblank click times
+from column five onward, rounded separately to nanoseconds. Keep
+only strictly increasing series of at least two times from the first
+worksheet whose role column contains exactly the set {0,1}.
+
+Within a tag and REC (one sheet for S04), order by onset then source
+row. For each marked B at t apply these exclusions in order.
+
+1. Take the immediately preceding same-role row P. Exclude missing P
+   or a gap over 60 s. Then exclude an equal onset, unknown P end or
+   P end later than t. Never search backwards for a replacement.
+2. Consider all other roles starting strictly between P's start and t,
+   including those starting before P ends. Any unknown end in this
+   interval excludes the return, even with another valid cue. An unknown
+   end outside it does not. The target needs no known end for eligibility.
+3. Require at least one such row ending at or before t − 0.25 s.
+   Choose the latest qualifying end. Reject a tie at that maximum or
+   any other-role onset in the recording exactly at either boundary
+   (P's start or t). Earlier tied completions alone do not exclude.
+   For the clock checks shift all other-role starts and ends together
+   before those comparisons.
+
+For the repeat-history flag use only the same-role row immediately
+before P. It must start strictly earlier and within 60 s of P, end
+by P's onset and have P's count. Otherwise set the flag to false.
+This flag never excludes a return. Empty training cells get p = 1/2.

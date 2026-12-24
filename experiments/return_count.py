@@ -51,8 +51,8 @@ def repertoire(rows, size):
             print('shuffle', d, total, dec([a, b, c, f, (a-b)-(c-f), corrected]))
 
 
-def run(root):
-    tags, _ = load(root)
+def run(root, *, compact=False, keep_ties=False):
+    tags, _ = load(root, compact=compact)
     tags.update(sheets(root))
     with (root/'retagged/codas.csv').open() as f:
         counts = {i: int(r['nClicks']) for i, r in enumerate(csv.DictReader(f), 2)}
@@ -73,7 +73,7 @@ def run(root):
 
     rows = []
     for d in DAYS:
-        part, skip = events(tags, [d])
+        part, skip = events(tags, [d], keep_ties=keep_ties)
         rows.extend(part)
         print('sample', d, len(tags[d]), sum(size[c] for c in tags[d]),
               len(set(c.rec for c in tags[d])), len(part), dict(skip))
@@ -114,7 +114,7 @@ def run(root):
             gains = [result[d] for d in panel if d in result]
             if not gains:
                 continue
-            if label == 'primary':
+            if label == 'primary' or compact:
                 for i in (0, 1):
                     samples = [by_day[d][i] for d in panel if d in by_day and by_day[d][i]]
                     pooled = sum(samples, [])
@@ -129,6 +129,10 @@ def run(root):
                   'tail', sum(x >= sum(gains) for x in flips), len(flips),
                   'drop', dec([min(drop), max(drop)]) if drop else '-')
 
+    if compact or keep_ties:
+        # Refit each reading on its own early-date training rows.
+        score('compact+ties' if keep_ties else 'compact', rows)
+        return
     if '--prefix' in sys.argv:
         # Hide the target's full series, later starts and the endings of
         # ongoing other calls. Keep only already assigned roles and onsets.
@@ -158,4 +162,9 @@ def run(root):
 
 
 if __name__ == '__main__':
-    run(Path(sys.argv[1]))
+    if sys.argv[2:] == ['--review']:
+        for keep in (False, True):
+            print('post-score compact gaps, keep ties:', keep)
+            run(Path(sys.argv[1]), compact=True, keep_ties=keep)
+    else:
+        run(Path(sys.argv[1]))
