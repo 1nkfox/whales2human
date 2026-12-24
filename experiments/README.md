@@ -187,6 +187,8 @@ See the [stereo tail steering replay](../theories/current/stereo-tail-steering.m
 
 See the [alternative surface echo replay](../theories/current/coherent-surface-alias.md#coverage-and-replay) for the Azores MAT release and independent check.
 
+See the [bottom echo range replay](../theories/failed/bottom-beam-path.md#coverage-limits-and-replay) for the T-1793 follow-up.
+
 ## S19A and S06 paired-tag listing coverage
 
 See the [paired-tag listing coverage replay](listing-disjoint/README.md#timing-limit-and-replay) for a clock fitted outside each test cell and a separate recount.
@@ -217,6 +219,8 @@ Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks
 
 
 See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continuation forecasts.
+
+See the [profile direction replay](profile-direction/README.md) for paired voice assignment and sensitivity to missing reference days.
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
@@ -388,6 +392,8 @@ See the [interleaved pair replay](../theories/current/interleaved.md#coverage-an
 See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-replay) for S01 timing after a four-role cycle.
 
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
+
+See the [trio order replay](../theories/current/feasible-trio.md#coverage-and-replay) for changes of pace.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
 ## Mid-dive stroke changes
@@ -11790,6 +11796,8 @@ The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 ex
 ## Continuous positive control
 
 [T-1417](../theories/failed/continuous-pos-control.md) tests a non-eligibility-gated 1-step kinematic forecasting positive control across [S23](../SOURCES.md#s23-norway-sonar-states), [S148M 2016–2017](../SOURCES.md#s148m-norwegian-minute-records), and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+
+[Paired power follow-up](continuous-pos-control-full-gate/README.md) replays the four count conditions and the held-out predictive condition on the same planted deletions.
 
 Fast offline replay (stdlib only, `< 1 s`, no downloads required):
 
@@ -32391,6 +32399,12 @@ The last six give losses per case. Group rows by variant and unit
 before averaging. The speed and reverse-time diagnostics are printed
 separately. Do not interpret a missing field as a zero or a new whale.
 
+## Buzz ramp and vertical direction
+
+[T-600 follow-up report and replay](../theories/failed/ramp-direction.md#replay) ·
+[frozen plan](ramp-direction/plan.md). Use the three hash-checked S590Z
+CSVs. Expect 3,413 DSWP and 212 CETI cases in separate grouped comparisons.
+
 ## Tempo changes between buzzes
 
 [T-600](../theories/failed/tempo-step.md) · [Frozen plan](tempo-step-plan.md)
@@ -42997,6 +43011,10 @@ python -s -E $U/convergence_power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCod
 
 Expect eight yearly values for F and U equal to the published ones, a table identical to `association.csv`, and outputs identical to the saved ones. Dates of one unit up to 3 days apart are one encounter; add `0` at the end of the last two commands to count every date and get the two `-dates` files. The last two take a few minutes at most. No coda gap after 2010 is printed or compared.
 
+### Photo encounter clock follow-up
+
+[Report and replay](photo-encounter-clock/README.md) · [Plan](photo-encounter-clock/plan.md). Standard-library counters compare calendar-date, two-hour and shared-encounter corroboration for anonymous photo pairs. The primary comparison uses 30 dates with multiple encounters and counts 836, 483 and 466 pairs, respectively.
+
 ## T-1489 · Longer codas off three Caribbean islands
 
 [Finding](../theories/current/longer-faster-caribbean.md) · [plan](longer-faster-transfer-plan.md) · [output](longer-faster-transfer-results.txt). Needs Python 3.10 or later with NumPy, SciPy and openpyxl,
@@ -48622,6 +48640,33 @@ python3 -I experiments/weber-openwhale/build.py openwhale_sperm_social_units_v1.
 Expect [this output](weber-openwhale/output.txt): slope +0.992 for 426 calls, +0.603 for 68 S07 calls, +0.549 for 59 without repeats. `build.py` checks the hash of the public table (link in the file), rebuilds all 426 rows and writes `groups.csv`.
 
 [T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
+
+## Spectral mirror
+
+[Result](../theories/failed/spectral-mirror.md) · [Plan](spectral-mirror/plan.md) · [Hawaii plan](spectral-mirror/plan-hawaii.md) · [Expected output](spectral-mirror/output.txt). Save the 33 worksheets and WAVs of [S62R](../SOURCES.md#s62r-remote-codas) in `$D/Remote` and the 27 worksheets and FLACs of [S04](../SOURCES.md#s04-may-recordings) in `$D/S04`, outside the checkout. The first program checks them against the published SHA-256. Python 3.10, numpy 1.26.4, scipy 1.10.1, soundfile 0.14.0, xlrd 2.0.2. `$O` is an empty directory outside the checkout.
+
+```sh
+E=experiments/spectral-mirror
+python3 -I $E/measure.py "$D" "$O"
+python3 -I $E/score.py "$O" --dev
+python3 -I $E/score.py "$O" --power
+python3 -I $E/score.py "$O"
+python3 -I $E/attacks.py "$O"
+python3 -I $E/after.py "$O"
+python3 -I $E/check.py "$D"
+python3 -I $E/doubt.py "$O" "$D"
+```
+
+For Hawaii, fetch the 32 minutes of [hawaii.md5](spectral-mirror/hawaii.md5) from `https://storage.googleapis.com/noaa-pifsc-bioacoustic/` (6 GB), check them, and write each as `$H/NAME.wav` with `ffmpeg -i NAME.flac -ar 96000 -c:a pcm_s16le`.
+
+```sh
+python3 -I $E/hawaii.py "$H" --align
+python3 -I $E/hawaii.py "$H" --power
+python3 -I $E/hawaii.py "$H"
+python3 -I $E/check_hawaii.py "$H"
+```
+
+Expect 22 sequences, +0.019 and `A SHIFT OF .2 EXCLUDED`. The first group of commands takes about 15 minutes. Expect 194 sequences, a share of +0.112 and `MOVES TOWARD THE OTHER WHALE` from the score, and +0.011 on 131 sequences from `check.py`.
 
 [T-1943 episode weighting audit](unanswered-turn/balance.md) · Recompute from the published nine episode summaries.
 
