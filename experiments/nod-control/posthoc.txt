@@ -1,12 +1,12 @@
 calls of 4 s and more, share of 2 s windows with a movement of the listener
   any movement, all calls, listeners: 5110 calls; before 0.137, first 2 s 0.090, last 2 s 0.135, after 0.151; last 2 s above before in 7 of 15 groups
   any movement, all calls, strangers: 4712 calls; before 0.126, first 2 s 0.128, last 2 s 0.129, after 0.131; last 2 s above before in 6 of 15 groups
-  any movement, nobody spoke in the 4 s before, listeners: 1115 calls; before 0.163, first 2 s 0.095, last 2 s 0.158, after 0.163; last 2 s above before in 8 of 15 groups
-  any movement, nobody spoke in the 4 s before, strangers: 454 calls; before 0.112, first 2 s 0.106, last 2 s 0.104, after 0.123; last 2 s above before in 4 of 15 groups
+  any movement, nobody else spoke in the 4 s before, listeners: 1115 calls; before 0.163, first 2 s 0.095, last 2 s 0.158, after 0.163; last 2 s above before in 8 of 15 groups
+  any movement, nobody else spoke in the 4 s before, strangers: 454 calls; before 0.112, first 2 s 0.106, last 2 s 0.104, after 0.123; last 2 s above before in 4 of 15 groups
   nods of agreement, all calls, listeners: 5110 calls; before 0.074, first 2 s 0.059, last 2 s 0.107, after 0.097; last 2 s above before in 14 of 15 groups
   nods of agreement, all calls, strangers: 4712 calls; before 0.068, first 2 s 0.070, last 2 s 0.074, after 0.072; last 2 s above before in 6 of 15 groups
-  nods of agreement, nobody spoke in the 4 s before, listeners: 1115 calls; before 0.018, first 2 s 0.048, last 2 s 0.122, after 0.099; last 2 s above before in 14 of 15 groups
-  nods of agreement, nobody spoke in the 4 s before, strangers: 454 calls; before 0.066, first 2 s 0.057, last 2 s 0.073, after 0.075; last 2 s above before in 5 of 15 groups
+  nods of agreement, nobody else spoke in the 4 s before, listeners: 1115 calls; before 0.018, first 2 s 0.048, last 2 s 0.122, after 0.099; last 2 s above before in 14 of 15 groups
+  nods of agreement, nobody else spoke in the 4 s before, strangers: 454 calls; before 0.066, first 2 s 0.057, last 2 s 0.073, after 0.075; last 2 s above before in 5 of 15 groups
 another look: movements WHILE another calls, against the calls moved by 60 to 600 s, 391 calls, 200 samples
   any movement, listeners: found in 3%, ratio 0.93
   any movement, strangers: found in 19%, ratio 1.07

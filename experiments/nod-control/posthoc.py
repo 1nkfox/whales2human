@@ -101,7 +101,7 @@ def main():
             for strangers in (False, True):
                 n, h, by = c[strangers]
                 up = sum(g[1][2] > g[1][0] for g in by.values())
-                print(f"  {'nods of agreement' if kind == 'agree' else 'any movement'}, {'nobody spoke in the 4 s before' if quiet else 'all calls'}, "
+                print(f"  {'nods of agreement' if kind == 'agree' else 'any movement'}, {'nobody else spoke in the 4 s before' if quiet else 'all calls'}, "
                       f"{'strangers' if strangers else 'listeners'}: {n} calls; before {h[0]:.3f}, first 2 s {h[1]:.3f}, last 2 s {h[2]:.3f}, "
                       f"after {h[3]:.3f}; last 2 s above before in {up} of {len(by)} groups")
     with mp.get_context("fork").Pool(a.procs) as pool:

@@ -49,3 +49,15 @@ I expect "unreliable": nods often fall while the other still speaks, which this 
 ## What it cannot show
 
 People see each other. A nod is a polite sign, and no whale need have one. So a test that sees people can still miss whales, and "blind" says only that the failure of T-286 is no evidence.
+
+## Notes added on 24 December 2026, after the score
+
+The text above is as it was before the score. The reviews of [#2374](https://github.com/DenisSergeevitch/whales2human/pull/2374) by @siriusfreak and @DenisSergeevitch found one departure from it and some rules that stood only in the program.
+
+- **Departure, noise.** The plan adds movements until the share *before a call* is 0.361. The program brought each listener's share over the *whole record* to 0.361, so the share before a call was 0.390. With the noise as planned it is 0.363, and the test says yes in 2.0% instead of 1.0%, strangers in 1.0% instead of 4.0% ([output](review.txt)). The verdict is the same.
+- **Listeners with fewer than 5 usable calls** are left out. With the speech of their own meeting there is none.
+- **The interval of D lies above 0** if the 13th smallest of the 500 redrawn values does.
+- **Strangers:** the other meeting is drawn from a list with one entry per person, so a meeting with more people is drawn a little more often.
+- **Calls moved by 60 to 600 s** run round the end of the record. A moved call is dropped if the listener is then off camera or not annotated.
+- **After 4 quiet seconds** (a look chosen after the score): only the speech of others counts, and the rule is applied after the spacing of the calls.
+- The last sentence above says that "blind" makes the failure of T-286 no evidence. That goes too far. The same test would often notice a movement added after 20 to 30% of the calls.

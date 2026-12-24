@@ -15,6 +15,7 @@ for r in csv.DictReader(open(sys.argv[1])):
         s = float(r["TsTo"])
         by[r["REC"][:6]].append((s, s + sum(float(r[f"ICI{i}"]) for i in range(1, 29)), int(r["Whale"])))
 n = other = anyone = 0
+split = dict.fromkeys(("the same whale number", "a different non-wearer", "the wearer", "any coda, 2.1 to 0.1 s before", "a non-wearer, 2.1 to 0.1 s before"), 0)   # after the reviews of #2374
 for t, c in by.items():
     c.sort()
     last = -1e9
@@ -24,4 +25,8 @@ for t, c in by.items():
             before = [v for a, b, v in c if a < s and b > s - 4.1]
             other += any(v >= 2 for v in before)
             anyone += bool(before)
+            near = [v for a, b, v in c if a < s - .1 and b > s - 2.1]
+            for k, x in zip(split, (w in before, any(v >= 2 and v != w for v in before), any(v < 2 for v in before), bool(near), any(v >= 2 for v in near))):
+                split[k] += x
 print(f"{n} codas of other whales; in the 4 s before: another coda of theirs {other / n:.0%}, any coda {anyone / n:.0%}")
+print("the same codas by who called before (one coda can have several): " + ", ".join(f"{k} {v} ({v / n:.1%})" for k, v in split.items()))
