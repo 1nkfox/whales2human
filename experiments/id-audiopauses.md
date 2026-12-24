@@ -17,8 +17,8 @@ The sequence join is reconstructed. The unmatched crop 1390 has no bridge assign
 
 ## Local verification
 
-[Plan](id-audiopauses-plan.md) · [Code](id_audiopauses.py) · [Pair alignments](id-audiopauses-pairs.csv) · [Source lines and membership](id-audiopauses-members.csv) · [Omissions](id-audiopauses-groups.csv) · [Rates](id-audiopauses-summary.csv). The replay uses S01, S19A and S07 local files plus frozen #2535 scores and positions from audiochannel 7f606a1a0. All digests are checked.
+[Plan](id-audiopauses-plan.md) · [Code](id_audiopauses.py) · [Pair alignments](id-audiopauses-pairs.csv) · [Source lines and membership](id-audiopauses-members.csv) · [Omissions](id-audiopauses-groups.csv) · [Rates](id-audiopauses-summary.csv). The replay uses S01 and S07 as in [the main replay](id-audiochannel.md), [S19A](../SOURCES.md#s19a-retagged-deployment) from Assayag, Gero, Paradise and Diamant ([01abf1b](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/01abf1bbd6724ede58e8ae8c6710c88385349aa2/dataset/dswp-2014-2016-retagged-maor-2025.csv)) saved as `../inputs/S19A/retagged.csv` plus frozen #2535 scores and positions from audiochannel 7f606a1a0. All digests are checked.
 
 ```sh
-../inputs/adapt-env/bin/python -IB experiments/id_audiopauses.py ../inputs ../research-id-audiochannel/experiments
+python3 -IB experiments/id_audiopauses.py ../inputs experiments
 ```

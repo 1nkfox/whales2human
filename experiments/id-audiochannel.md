@@ -41,6 +41,8 @@ Crops can overlap, and each cohort covers one date.
 
 [Crossing the detector and waveform channels](id-audiocenter.md) isolates the two threshold changes. Each follows the waveform channel, neither follows the choice of detector alone.
 
+[Overlap and episode audit](id-audiopauses.md) places the 172 crops in 11 episodes. Forced winners change in five episodes with full features and eight with profile alone. Each threshold change is confined to a single episode.
+
 ## Replay
 
 [Plan c66cc74e8](id-audiochannel-plan.md) · [Code](id_audiochannel.py)
