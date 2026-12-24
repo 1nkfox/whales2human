@@ -60,6 +60,16 @@ def scores(table, files):
             c = [(g @ N) / (g @ M) - (g @ A) / (g @ B) for g in Q.draws(enc, 4000) if g @ M > 0 and g @ B > 0]
             lo, hi = np.percentile(c, [2.5, 97.5])
             print(f"  {apart:g} ms, {'same day' if near > 9 else 'up to 1.5 h'}: {s:+.2f} ({len(i)} pairs) against {t:+.2f} ({len(j)}), difference {s - t:+.2f} ({lo:+.2f} to {hi:+.2f}), {len(days)} days, {len(np.unique(enc))} encounters")
+    print("The same pairs of different recordings of one day, 0.3 ms or more, by the time between them")
+    j = allp[~same & (lag >= 0.3)]
+    j = j[np.isin(d["day"][j[:, 0]], np.unique(d["day"][allp[same & together & (lag >= 0.3)][:, 0]]))]
+    h = abs(d["hour"][j[:, 0]] - d["hour"][j[:, 1]])
+    for name, m in (("up to 1.5 hours", h <= 1.5), ("more than 1.5 hours", h > 1.5)):
+        x = j[m]
+        s, _, N, M = ratio(d, z, x)
+        enc = np.array([u.rsplit("-", 1)[0] for u in np.unique(d["day"][x[:, 0]])])
+        c = [(g @ N) / (g @ M) for g in Q.draws(enc, 4000) if g @ M > 0]
+        print(f"  {name}: {s:+.2f} ({np.percentile(c, 2.5):+.2f} to {np.percentile(c, 97.5):+.2f}), {len(x)} pairs, {len(enc)} days, {len(np.unique(enc))} encounters")
     w = np.minimum(np.unique(d["day"][p[:, 0]], return_counts=True)[1], Q.FULL)
     _, _, N, M = ratio(d, z, p)
     print(f"Weight of the heaviest day {M.max() / M.sum():.0%}. Files with a whale {len(np.unique(d['file']))}, with a pair {len(np.unique(d['file'][p[:, 0]]))}, encounters with a whale {len(np.unique(d['encounter']))}")

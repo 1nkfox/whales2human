@@ -1,12 +1,12 @@
-# T-1979 · Off California, too, whales heard together click at a similar pace
+# T-1979 · Off California whales heard together click at a similar pace
 
 **Sperm whales heard together off California click at a similar pace.** On a scale where 1 means always the same pace and 0 as different as whales of other encounters, they score **+0.53** (0.32 to 0.74). All three rules of a [plan frozen before the test](../experiments/pacific-pace/plan.md) were met on recordings kept aside.
 
 **Much of it seems to be the kind of company, not the moment.** Where four or more whales click at once, they are small and fast. Where one to three click, many are large and slow. Take the number of whales out, and the likeness is no longer certain: +0.20 (-0.13 to 0.49). We saw this after the test.
 
-**Being in the same recording adds nothing we can show.** Whales of the same day and encounter, but of different two-minute recordings, are nearly as alike: the same recording is ahead by +0.07 (-0.09 to 0.22).
+**Being in the same recording adds nothing we can show.** Whales of the same encounter, but of different two-minute recordings within about 1.5 hours, are nearly as alike: the same recording is ahead by +0.07 (-0.09 to 0.22).
 
-So the clicks of one whale tell roughly how another whale of that day will click, because they tell what company it keeps. **This is no evidence that whales listen to each other.**
+So the clicks of one whale tell roughly how another whale heard within about 1.5 hours will click, because they tell what company it keeps. Later the same day we see nothing of it. **This is no evidence that whales listen to each other.**
 
 Owner @abarsegov, with a Claude Code agent. @siriusfreak recounted every number from the tables on 23 December 2026, and the order and wording of this page follow that review.
 
@@ -26,7 +26,7 @@ NOAA's drifting buoys PASCAL 2016 and CCES 2018 carry two hydrophones, one above
 
 PASCAL alone gives +0.50 (0.15 to 0.91), CCES +0.55 (0.35 to 0.75). Two whales heard together typically differ by 18% in pace, whales of other encounters by 24%. The likeness is real but loose.
 
-[Whales of the western Atlantic](https://github.com/DenisSergeevitch/whales2human/pull/1978) had shown a common pace before, +0.49. There the number of whales in the recording explains none of it. The two results may have different causes.
+In the western Atlantic ([#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978), still open) we had found a common pace of +0.49. Its main planned test did not confirm it, +0.24 (-0.17 to 0.60). Two others at four sites did. There the number of whales in the recording explains none of it, so the two results may have different causes.
 
 ## What it rests on
 
@@ -35,8 +35,8 @@ All of this came after the score. [Output](../experiments/pacific-pace/after.txt
 - **Two crowded encounters carry rule 2.** Encounters 24 and 29 hold 1,617 of the 1,762 pairs. Without them rule 1 still gives +0.46 (0.16 to 0.69), but rule 2 only +0.29 (-0.05 to 0.48).
 - **Do crowded recordings mislead the count of clicks?** Partly, at most. Within one day of an encounter the pace falls by 4% when the number of whales doubles, about 12% from two whales to sixteen. Between small and large companies it falls by 20%.
 - **Company of similar size.** Pulse spacing is alike too, +0.59 (0.14 to 0.86). Two whales under 5 ms resemble each other no more than any two small whales do, +0.12 (-0.14 to 0.32). Against all whales with company they are alike, +0.70 (0.38 to 0.88). So small whales share a pace as small whales. Neither is it in recordings with two or three whales, +0.17 (-0.30 to 0.50).
-- **It lasts an hour or so.** Whales of the same encounter are alike up to 1.5 hours apart (+0.58), not certainly from 1.5 to 6 hours (+0.09, -0.14 to 0.32).
-- **The same recording or the same day?** Two whales of one recording have to differ in delay, so we asked the same of whales of different recordings.
+- **It lasts an hour or so.** Whales of the same encounter are alike up to 1.5 hours apart (+0.58), not certainly from 1.5 to 6 hours (+0.09, -0.14 to 0.32). From 6 to 24 hours they are less alike than whales of other encounters: -0.32 (-0.57 to -0.08), 713 pairs on 5 days of 3 encounters.
+- **The same recording or the hour around it?** Two whales of one recording have to differ in delay, so we asked the same of whales of different recordings of that day. Nearly all these pairs, 6,896 of 7,350, are at most 1.5 hours apart. The other 454 give +0.05 (-0.37 to 0.55), as @DenisSergeevitch found in review.
 
   | Least difference in delay | Same recording minus another of that day |
   | --- | --- |
@@ -49,7 +49,7 @@ All of this came after the score. [Output](../experiments/pacific-pace/after.txt
 
 ## Tried to break it
 
-- **Are they real whales?** With the delays shuffled among the clicks our method finds 47 whales instead of 652. With the most regular ones only the score is +0.74 (0.43 to 0.91).
+- **Are they real whales?** With the delays shuffled among the clicks our method finds 47 whales instead of 652. The score holds for more regular lines: +0.47, +0.51 and +0.74 (0.43 to 0.91) with at least 40, 50 and 60% steady intervals.
 - **One whale counted twice?** The plan dropped echoes with a fixed delay. An echo from the sea floor drifts when its whale dives, and ten pairs of 1,762 are such copies. Without them +0.51.
 - **One encounter alone?** Leaving out any one of the ten gives +0.44 to +0.60, always above 0.
 - **Noise and loudness** taken out leave +0.38 (0.23 to 0.60).
