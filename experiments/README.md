@@ -50207,3 +50207,24 @@ python3 -I $E/second_review.py swss.csv GPS.csv ARGOS.csv sex.csv
 ```
 
 Expect `strangers +0.59 (+0.32 to +0.80) 21 days  companions +0.86 (+0.81 to +0.90) 130 days  difference +0.27 (+0.05 to +0.54)  UNDECIDED`. `test` takes about eight minutes, the rest up to a minute each. Fixed seeds, no manual step. Sections 4 and 9 of `attack.txt` mix strangers with in-between pairs. Section 4 of `followup.txt` parts them. See the corrections on the result page.
+
+## Last tactic
+
+[Page](../theories/current/last-tactic.md) · [Plan](last-tactic/plan.md). Python 3.11+ and `numpy` 2. Keep the release outside the repository.
+The programs stop if a file has another SHA-256.
+
+```sh
+D="$(mktemp -d)"
+git clone -q https://github.com/nplresearch/sperm-whale-foraging-tactics "$D/r"
+git -C "$D/r" checkout -q 8ae26d84773c1748a65d23e0a3a6799161f6f79e
+E=experiments/last-tactic
+python3 -I $E/last_tactic.py worlds
+python3 -I $E/last_tactic.py counts "$D/r"
+python3 -I $E/last_tactic.py realworlds "$D/r"
+python3 -I $E/last_tactic.py score "$D/r"
+python3 -I $E/after.py "$D/r"
+python3 -I $E/review.py "$D/r"
+```
+
+`worlds` and `realworlds` take a few minutes on four cores, the rest a few seconds. Expected output is in `worlds.txt`, `counts.txt`,
+`realworlds.txt`, `score.txt`, `after.txt` and `review.txt`. Expect `PRIMARY ... B  112  expected   87.4  excess +14.3 points ... p 0.001108`.
