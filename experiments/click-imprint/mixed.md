@@ -36,6 +36,25 @@ After seeing the joint result we [fixed the groups](orientation-plan.md) using o
 
 The ordinary clock ranked first against 322 common displacements of one to 17 seconds. Ranks by date were 1, 1, 19, 1 and 23. These shifts are correlated. Moving both sensors by −0.2 or +0.2 seconds gave 43.47% or 42.22%. Timing and the applied clock matter. This is no estimate of sound travel or response delay.
 
+## Do the two tags choose different groups?
+
+**In 627 of 1,327 windows both devices preferred the same group.** For this [separate check](separate-votes-plan.md) we kept the two timing groups fixed. We let each accelerometer pick its own group before comparing answers. Nothing forced the choices to be different. On 090 at 2,430 s, for example, both favoured group 1 among 105 marks. This check uses exactly the same observations as the fixed-group test.
+
+| Date | Different choices / windows | Different choices | Correct / retained marks | List accuracy after abstaining |
+| --- | ---: | ---: | ---: | ---: |
+| 119 | 135/252 | 53.57% | 9,241/15,466 | 59.75% |
+| 061 | 151/288 | 52.43% | 10,729/16,016 | 66.99% |
+| 090 | 184/374 | 49.20% | 10,259/18,635 | 55.05% |
+| 091 | 173/300 | 57.67% | 12,847/16,906 | 75.99% |
+| 078 | 57/113 | 50.44% | 3,434/6,217 | 55.24% |
+| **Pooled counts, equal-date rates** | **700/1,327** | **52.66%** | **46,510/73,240** | **62.60%** |
+
+The first two columns of results require no answer key. We required 55% overall and above half on every date. Shifting the first sensor, the second or both by 1–17 seconds gave mean rates of 50.24%, 49.96% and 49.98%. The original clock ranked **8, 15 and 14** among 323 in the three comparisons, missing the required top four. Without 091 those ranks were 78, 61 and 75. Joining 090 and 091 gave 52.47%. The two records did not reliably support complementary assignments.
+
+Only then did we check list names. Accepting just the 700 windows with different choices kept 52.79% of marks on average across dates. Accuracy rose 2.70 points over always deciding on the fixed groups (59.90%), missing both the five-point target and the two-thirds accuracy target. The rule that always decides scored 62.60% on the retained windows and 56.75% on those refused. With both sensors displaced by −17 or +17 s the abstaining rule scored 48.67% and 48.15%.
+
+There is a simple reason to treat selection cautiously. When both tags want the same group, following one vote or the other gives opposite assignments. Their average accuracy on those marks is exactly 50%, even allowing half credit for simultaneous marks. Removing such windows can lift the average of the individual scores without establishing who made a sound. There were no tied votes at the original clock. An independent implementation reproduced the choices, ranks, retained counts and list scores. See the [program](separate_votes.py) and [output](separate_votes.txt).
+
 ## Review and replay
 
 [Source instructions and exact versions](README.md#inputs-and-commands) · [Window output](windows.txt) · [Fixed-group output](orientation.txt) · [Separate control on a rising tag](phase-free.md)
@@ -44,7 +63,7 @@ After obtaining the paired inputs from the parent replay, run from the repo root
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
-for program in windows orientation
+for program in windows orientation separate_votes
 do
   uv run --no-project --python 3.12 --with numpy==2.2.6 --with scipy==1.15.3 \
     python -I "experiments/click-imprint/$program.py" "$D/S429C/clall.txt" "$D/S06"

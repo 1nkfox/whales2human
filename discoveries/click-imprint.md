@@ -73,6 +73,8 @@ We mixed the two lists **before** choosing 30-second windows. Both accelerometer
 
 [Moving just the first or second sensor in time](../experiments/click-imprint/mixed.md#does-each-sensor-contribute) reduced the mean score to 56.58% or 55.41%. An isolated mark gave only 52.00%. Rhythm alone could often group the clicks if we let the answer key supply the names afterwards. Fixing those groups first and asking the sensors to assign them gave **59.90%**, missing a 60% target. Even a simple rule using the labelled pace of each list in training got 57.60%. On late windows from the four dates with usable pace training, the combined model beat the pace rule by only 0.33 percentage points in a post-score check. On 31 March the combination scored just 52.62%.
 
+[Letting each sensor choose for itself](../experiments/click-imprint/mixed.md#do-the-two-tags-choose-different-groups) exposed a limit. In 627 of 1,327 windows **both preferred the same group**. Keeping only the other 700 windows gave 62.60% list accuracy at 52.79% coverage, short of the planned two-thirds accuracy. A model that assigns one group to each tag can conceal this disagreement.
+
 **A recording label can be wrong about the whale.** Two receivers alone cannot in general name an emitter. For example, place the receivers 100 m apart. A source 5 m along the line from the first has paths of 5 and 95 m. Another source off the line can have paths of 30 and 120 m. Both paths are 25 m longer. At 1,500 m/s an emission 16⅔ ms earlier produces the very same two arrival times. This is a geometric example, with no claim about the positions here.
 
 ## What moved?
