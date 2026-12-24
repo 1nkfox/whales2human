@@ -42847,6 +42847,26 @@ python3 -I experiments/overlap_phase_reset_check.py --s01 "$D/S01/sperm-whale-di
 
 Expect 219 primary turns (185 overlapped, 34 clean replies) across 7 S01 development dates, equal-date MSE **0.051364** (history) vs **0.051644** (history + overlap, gain **−0.000281**, pooled **−0.000411**, 3/7 dates positive, within-REC permutation $p = 0.4810$); continuous-lag control **−0.000577** ($p = 0.7280$); 1.0 s window **+0.001011** (235 turns, 5/7 dates, pooled **−0.002306**, $p = 0.1290$); alternate tags **−0.001065** (187 turns, $p = 0.8260$); and S19A `sw103a` transfer **−0.000153** (13 turns: 12 overlapped, 1 clean). The independent Decimal + Householder QR + Cholesky verifier matches every exclusion count, per-date MSE, fold slope, aggregate MSE, permutation count/p-value, and transfer score/slope to all printed decimals. No manual steps.
 
+## Hawaiian three-track forecast
+
+[T-2574 result](../theories/failed/hawaii-neighbour.md) · [Plan and input hashes](hawaii-neighbour/plan.md)
+· [NOAA PIFSC S08](../SOURCES.md#s08-hawaiian-array). Run at the repository root
+with Python 3.10+ and NumPy (tested on 3.12.14 and 2.3.5). All inputs are in
+this checkout. No download, manual selection or audio processing.
+
+```sh
+python3 -I experiments/hawaii-neighbour/score.py
+python3 -I experiments/hawaii-neighbour/recount.py
+python3 -I experiments/hawaii-neighbour/check.py
+```
+
+Add `--cases` to the first command for each forecast or missing outcome.
+Expect 201, 246 and 456 scored primary windows. The independent standard-library
+recount reproduces equal-date absolute errors .168568 (last), .159960 (two-bin
+mean), .163032 (near), .164064 (far) and .162764 (both). Only the main scorer
+evaluates the separate set, with one outcome in 21 groups. The cutoff check
+retains all 1,788 primary and three separate forecasts.
+
 ## Side by side
 
 [Plan](beat-pace-plan.md) · [scorer](beat_pace.py) · [followed tracks as text](beat-pace-trains.txt) and their [reader](beat_trains.py) · [independent recount](beat_pace_check.py) · [control and post hoc checks](beat_pace_posthoc.py) · [click tables](beat_clicks.py) · [recorded outputs](beat-pace-checks.md) · [result](../theories/current/side-by-side.md).
