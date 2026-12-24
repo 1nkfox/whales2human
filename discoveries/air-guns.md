@@ -35,7 +35,7 @@ This came out as we had predicted.
 ± is one standard error, from leaving out each calendar week. A no needs the last two differences above 2.24 errors ([full rule](../experiments/air-gun-pause/plan.md#rule)). They reach 9.1 and 6.6 errors for the delay, 5.2 and 3.9 for the pauses.
 
 - **Louder shots:** the half of the recordings with the louder shots also says no to both.
-- **No shots among the clicks:** in every tenth of a second up to 1.5 s after a shot, the number of peaks that do not belong to the whale is within 1% of the usual ([numbers](../experiments/air-gun-pause/after_shot.txt)). @siriusfreak asked for this count before the verdict.
+- **No shots among the clicks:** in every tenth of a second up to 1.5 s after a shot, the number of peaks that do not belong to the whale is within 1% of the usual ([numbers](../experiments/air-gun-pause/after_shot.txt)). @siriusfreak asked for this count at 12:28 UTC, before we had read any answer.
 
 ## A second program
 
@@ -58,7 +58,19 @@ Another model (GPT-6.3 Astra) [wrote its own](../experiments/air-gun-pause/secon
 - **An average.** A few whales that react, or a reaction at one station only, can be missed.
 - **We cannot prove that a whale heard a shot,** and nobody saw the whales. The shots went on for weeks, so the whales may have grown used to them.
 
-The maintainer and @siriusfreak reviewed the plan while the program ran. They found holes in a check that was only meant for a yes, and gaps in the text. All of it was [corrected before the verdict](../experiments/air-gun-pause/plan.md#if-the-answer-is-yes). The test program did not change.
+The maintainer and @siriusfreak reviewed the plan while the program ran. They found holes in a check that was only meant for a yes, and gaps in the text. The rule and the test program did not change. The order, 24 December, UTC:
+
+| Time | |
+| --- | --- |
+| 06:40 | Plan public, the test starts |
+| 09:50, 11:54, 12:16 | The check of a yes corrected twice, then its trial |
+| 12:11 | The second program's no to both on our shots and clicks stands in a public log |
+| 12:18 | The same for its own scan |
+| 12:30, 12:31 | [Which recordings count](../experiments/air-gun-pause/plan.md#which-recordings-count) and more limits written into the plan |
+| 12:40 | Our program prints its verdict |
+| 12:42 | We open all three answers |
+
+So the changes of 12:16 and later came after an answer was public, but before we had read one. We cannot say whether anyone else had.
 
 ## What it means
 
@@ -68,4 +80,5 @@ The maintainer and @siriusfreak reviewed the plan while the program ran. They fo
 ## What is left
 
 - **Tables for others:** the clicks of a sperm whale in 41,853 recordings, with the shots ([release](https://github.com/lemonleks/whales2human/releases/tag/air-gun-pause-tables)). No sound needed.
-- **Next test: do the whales stop hunting or leave when the shooting begins?** Shooting starts and stops again and again. The tables say for every 20 minutes whether there are shots and whether a whale clicks. Days without whales have to be added, because leaving out the days on which they left would hide the answer.
+- **Next test: another whale's slow clicks in place of the shots.** Males make one every 5 to 8 seconds, and they are thought to be meant for others. [T-2038](slow-click-listeners.md) found that hunting goes on when they begin. Whether the hunting beat keeps step with them is not known. If not even they move it, this measure can be laid aside.
+- **Also open: do the whales stop hunting or leave when the shooting begins?** Shooting starts and stops again and again. The tables say for every 20 minutes whether there are shots and whether a whale clicks. Days without whales have to be added, because leaving out the days on which they left would hide the answer.

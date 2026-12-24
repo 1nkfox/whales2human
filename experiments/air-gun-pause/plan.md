@@ -66,7 +66,9 @@ For each score. Every error comes from leaving out each calendar week in turn, a
 
 ### Which recordings count
 
-*Added on 24 December, 12:30 UTC, before the verdict, after [a review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6496172105). The first three points have been in the program since the plan was public. This page said the first one only in passing.*
+*Added on 24 December, 12:30 UTC, after [a review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6496172105). The first three points have been in the program since the plan was public. This page said the first one only in passing.*
+
+*What was known at 12:30 (corrected after [a review by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6497379297)): our program printed its verdict at 12:40:56. The second program's answers already stood in public logs, on our shots and clicks since 12:11:30 and on its own scan since 12:18:43. At 12:14 we saw that the first of these runs had finished. We had read none of the three answers and opened them at 12:42. Whether anyone else read the logs we cannot say.*
 
 - **Only recordings in which the shots are not heard in the click band count**, that is up to 0.1 dB ([how it is measured](#every-step)). This holds for whales that heard shots and for the recordings into which deaf whales are laid.
 - **The louder half** is taken from these recordings. Its limit is the median of the whales that heard shots.
@@ -75,7 +77,7 @@ For each score. Every error comes from leaving out each calendar week in turn, a
 
 ### If the answer is yes
 
-*Made exact on 24 December, 08:14 UTC, after [a review by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493014587). Corrected at 09:49 UTC, after [his second one](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493628480): step 1 is new. By then the scan was done and the scores were being computed. None was finished, and nobody had seen one. Corrected again at 11:53 UTC, after [his third](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6495599324): steps 1 and 2 now allow for the real error of the listed shot times. By then 16 of the 20 score jobs were done. There was no verdict, and we had not looked at a score. Question, rule and program of the test are as they were.*
+*Made exact on 24 December, 08:14 UTC, after [a review by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493014587). Corrected at 09:49 UTC, after [his second one](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493628480): step 1 is new. By then the scan was done and the scores were being computed. None was finished, and nobody had seen one. Corrected again at 11:53 UTC, after [his third](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6495599324): steps 1 and 2 now allow for the real error of the listed shot times. By then 16 of the 20 score jobs were done. There was no verdict, and we had not looked at a score. The table of the trial below followed at 12:16, when [one answer stood in a public log](#which-recordings-count) that we had not read. Question, rule and program of the test are as they were.*
 
 A yes could also mean that the shots hide or add clicks at one moment of the cycle in a way that the deaf whales do not show, because those are laid into other recordings. So a yes has to pass one more comparison, in the very recordings it comes from ([check_yes.py](check_yes.py)).
 
@@ -173,7 +175,7 @@ GPT-6.3 Astra attacked two earlier versions ([first](https://github.com/lemonlek
 - **Development is not fully independent.** Stations 14 and 16 share days and ships with the test stations, and perhaps whales.
 - **What a yes would mean.** It would be a reaction to a sound, not to another whale, and would say nothing about meaning.
 
-*The points on one recording and on development, and the tail of the moving moment, were added on 24 December, 12:31 UTC, after [a review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6496172105).*
+*The points on one recording and on development, and the tail of the moving moment, were added on 24 December, 12:31 UTC, after [a review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6496172105). [What was known then](#which-recordings-count).*
 
 ## Second count
 
