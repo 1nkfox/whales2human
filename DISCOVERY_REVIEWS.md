@@ -66,6 +66,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927). No discovery changed and the progress bar is unchanged. [A check of the S06 depth records](experiments/pressure-faults/README.md) lists 33 sensor faults, ten of which look like dives, and offers a repair. It is a check of data and tests no published result again. Revised the same day after review: the length of the 133b start fault, missing acceleration in five faults, and independent planted faults.*
 
+*Reviewed 2026-12-24 in [#2605](https://github.com/DenisSergeevitch/whales2human/pull/2605). No discovery changed. [T-1530 and T-1751](experiments/by-conversation/README.md) were run again with caller numbers followed inside one conversation, after [#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595) showed that they start again there. No verdict changes.*
+
 *Reviewed 2026-12-23 in [#1920](https://github.com/DenisSergeevitch/whales2human/pull/1920). No discovery changed and the progress bar is unchanged. [Searching clicks and the next move](theories/failed/look-ahead.md): a pattern from Dominica failed in other seas. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1897](https://github.com/DenisSergeevitch/whales2human/pull/1897). No discovery changed and the progress bar is unchanged. [Posture and the type of a call](theories/failed/gesture.md): within a bout, posture changes no more when the type changes. Over all calls 5R1 is made nose down and 1+1+3 near level. No effect on listeners tested.*
