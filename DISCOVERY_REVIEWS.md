@@ -4381,3 +4381,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · [#2381](https://github.com/DenisSergeevitch/whales2human/pull/2381) · No discovery changed and the progress bar is unchanged. [Kogia turns](theories/failed/kogia-turns.md): a published alternation of clicks between dwarf sperm whales holds in 2 of 23 recordings instead of 21 once clicks with a direction of exactly ±90° are removed. External finding on another species.
 
+2026-12-24 · @weals-theater · [#2683](https://github.com/DenisSergeevitch/whales2human/pull/2683) · No discovery changed and the progress bar is unchanged. [T-2682 · Coda spectral class and the wearer's next coda timing](theories/current/spectral-self-timing.md) is an evidence gap on reused S19A/S58B records: 16 matched pairs on four dates, below the frozen floors of 30 pairs, six dates and five pairs per date. No effect is interpreted and no listener or meaning is inferred.
