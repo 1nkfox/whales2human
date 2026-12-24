@@ -17,6 +17,12 @@ All at `main` commit `bf37bffd4`.
 - **A program counts** if it names `loadmat`, `whosmat`, `prh1` or `S06` and has `pitch` or `head` in quotes, or if it imports such a program, directly or through others. The programs of #2647 itself are left out. That gives 611 programs.
 - **Its published commands** are the lines in the shell blocks of the tracked `.md` files that call it: **730 commands of 502 programs.** The other 109 programs have no published command. They are listed and not run.
 
+**Added on 24 December at 14:00 UTC, when 220 commands of the list above had run and none of the list below.** The list is too short, for the reason that already cost the compass audit a round: a program can get its reader without an `import` line.
+
+- **Second list:** a program that loads a counted program by its path (`importlib`, `runpy`, `exec`), or whose command names one as an argument, directly or through others. Two programs come in by hand because they write the names in another way: `buzz_arrival.py` in one string and `buzz-arrival/check.py` as an attribute. That gives 223 more programs.
+- **Their commands** are the published ones and those of the compass audit's [commands.csv](../compass-audit/commands.csv), which took some from tables and plans. The same table has a command for 7 of the 109 programs above. Together **285 commands of 210 programs**, run with all rules below. 122 programs of both lists remain without a command.
+- 110 programs of the compass audit are left out because neither `pitch` nor `head` stands in their text in any form I searched for.
+
 ## Runs
 
 Each command runs in a copy of the repository, without network and without write access outside its own folder, for at most ten minutes, twice:
