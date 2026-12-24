@@ -15,9 +15,19 @@ Fourth rule, added after the first three lists had run. Programs that name such 
 imports or loads them as in the second rule, as far as they are on none of the first three lists. tools/ is left out.
 Fifth rule, a repair. The second rule misses a program that puts the path together from pieces, as in parents[1] / "scan-step" / "score.py".
 These, and what imports or loads them, as far as they are on none of the other lists.
+Sixth rule, a second repair, added when T-1307 turned out to be missing. A program can also keep the folder and the file name apart, as in
+INCOMING = parents[1] / "incoming" and later INCOMING / "score.py", put the name together, as in f"{name}.py", or set the search path and
+import a name that several folders have. So a program that loads, starts or imports by path is linked with every program whose folder name
+and file name both stand in quotes in its text, wherever. Its own folder counts as named. As far as they are on none of the other lists.
+Seventh rule, a third repair. The programs above, where a page starts them in a loop: for t in a1 a2; do python3 thirty/$t.py; done. Loops over
+plain words are written out, and the commands that this adds are taken.
+Eighth rule, after the review of 24 December 2026, 18:22 UTC. The programs above, where a page starts them as a module, python -m
+experiments.buzz_braking, or by a variable that an earlier block of the page has set, "$P" $E/moved_again.py. And, for the programs that
+still have no command, what a page gives in the running text or in a table, between backticks.
 A command is a line of a code block in a Markdown file that names the program, as far as the next ; && || | or <, >. Variables set
 in the block are filled in. For the second rule and for programs of the first without a command, commands.csv of #2118 counts too.
 """
+import ast
 import collections
 import csv
 import re
@@ -81,11 +91,38 @@ def blocks(page):
             now.append(line)
 
 
-def published(chosen):
-    """program -> the argument lists that the pages give it"""
+LOOP = re.compile(r"(?m)(^|;)[ \t]*(?:\[[^\n]*?\][ \t]*&&[ \t]*)?for[ \t]+(\w+)[ \t]+in[ \t]+([^;\n]*)[;\n]\s*do\b((?:(?!\bfor[ \t]+\w+[ \t]+in\b)[\s\S])*?)(?<=[;\s])done\b")
+
+
+def unrolled(block):
+    """for x in a b; do ...; done written out, the inner loop first. A loop over files or over the output of a command loses its frame only"""
+    def write(m):
+        words = m[3].split()
+        if any(x in m[3] for x in "$*`(") or not words:
+            return f"{m[1]}\n{m[4]}\n"
+        words = shlex.split(m[3])
+        return m[1] + "\n" + "\n".join(re.sub(rf"\$\{{{m[2]}\}}|\${m[2]}(?!\w)", lambda _: w, m[4]) for w in words) + "\n"
+    text = "\n".join(block)
+    while LOOP.search(text):
+        text = LOOP.sub(write, text)
+    return text.splitlines()
+
+
+def in_text(page):
+    """the pieces between single backticks that start a program with arguments, each as a block of one line"""
+    page = re.sub(r"(?ms)^\s*(`{3,}|~{3,}).*?^\s*\1[^\n]*$", "", page)
+    for m in re.findall(r"(?<!`)`([^`\n]+)`(?!`)", page):
+        if re.match(r"(python[\d.]*|\"?\$\w+\"?|\S+\.py)\s", m) and ".py" in m:
+            yield [m]
+
+
+def published(chosen, loops=False, modules=False, keep=False, text=False):
+    """program -> the argument lists that the pages give it. With modules, only those after -m. With keep, a variable
+    in the program's own path may come from an earlier block of the page"""
     out = {}
     for page in (f for f in files if f.endswith(".md")):
-        for block in blocks(Path(page).read_text(errors="replace")):
+        lasting = {}
+        for block in map(unrolled if loops else list, (in_text if text else blocks)(Path(page).read_text(errors="replace"))):
             known, folder = {}, ""
             for line in block:
                 try:
@@ -104,17 +141,20 @@ def published(chosen):
                         q = q[1:]
                     while q and re.match(r"[A-Za-z_]\w*=", q[0]):
                         k, v = q[0].split("=", 1)
-                        known[k], q = v, q[1:]
+                        known[k], lasting[k], q = v, v, q[1:]
                     for _ in range(3):
                         q = [re.sub(r"\$\{?(\w+)\}?", lambda m: known.get(m[1], m[0]), x) for x in q]
                     if q[:1] == ["cd"] and len(q) > 1:
                         folder = q[1]
                         continue
-                    j = next((j for j, x in enumerate(q) if x.endswith(".py")), None)
-                    if j is None:
+                    j = q.index("-m") + 1 if modules and "-m" in q[:-1] else next((j for j, x in enumerate(q) if x.endswith(".py")), None)
+                    if j is None or modules and q[j - 1] != "-m":
                         continue
                     x = q[j].removeprefix("./")
-                    f = next((y for y in (x, "experiments/" + x, folder + "/" + x, str(Path(page).parent / x)) if y in chosen), None)
+                    for _ in range(3 if keep else 0):
+                        x = re.sub(r"\$\{?(\w+)\}?", lambda m: lasting.get(m[1], m[0]), x)
+                    x = [x.replace(".", "/") + end for end in (".py", "/__main__.py")] if modules else [x]
+                    f = next((y for z in x for y in (z, "experiments/" + z, folder + "/" + z, str(Path(page).parent / z)) if y in chosen), None)
                     if f:
                         given = []
                         for y in q[j + 1:]:
@@ -185,6 +225,57 @@ def fifth(before):
     return more, [(f, a) for f in sorted(more) for a in shown.get(f, []) + [a for a in earlier.get(f, []) if a not in shown.get(f, [])]]
 
 
+def sixth(before):
+    links, shown, earlier = loads(pieces=True)
+    called = collections.defaultdict(set)
+    for f in programs:
+        called[Path(f).parent.name].add(str(Path(f).parent))
+
+    def apart(f):
+        if not (LOADS.search(text[f]) or re.search(r"subprocess|importlib|sys\.path", text[f])):
+            return set()
+        try:
+            nodes = list(ast.walk(ast.parse(text[f])))
+        except SyntaxError:
+            return set()
+        words = {n.value for n in nodes if isinstance(n, ast.Constant) and isinstance(n.value, str) and len(n.value) < 200}
+        names = {Path(w).stem for w in words if w.endswith(".py")}
+        if re.search(r"""import_module|__import__|\}\.py["']|["']\.py["']""", text[f]):
+            names |= {w.split(".")[-1] for w in words if re.fullmatch(r"[\w.]+", w)}
+        for n in nodes:
+            for m in [x.name for x in n.names] if isinstance(n, ast.Import) else [n.module or ""] if isinstance(n, ast.ImportFrom) else []:
+                same = named.get(m.split(".")[-1], [])
+                if len(same) > 1 and not any(Path(g).parent == Path(f).parent for g in same):
+                    names.add(m.split(".")[-1])
+        near = {str(Path(f).parent)}.union(*(called.get(Path(w).name, set()) for w in words))
+        return {g for n in names for g in named.get(n, []) if str(Path(g).parent) in near} - {f}
+
+    links = {f: links[f] | apart(f) for f in programs}
+    more = {f for f in spread(before | direct(names=TURNED), links) - before if not f.startswith(OWN + MAKERS + ("tools/",))}
+    return more, [(f, a) for f in sorted(more) for a in shown.get(f, []) + [a for a in earlier.get(f, []) if a not in shown.get(f, [])]]
+
+
+def seventh(chosen, commands):
+    before, after, had = published(chosen), published(chosen, loops=True), {(f, tuple(a)) for f, a in commands}
+    return [(f, a) for f in sorted(after) for a in after[f] if a not in before.get(f, []) and (f, tuple(a)) not in had]
+
+
+def eighth(chosen, commands):
+    had, out = {(f, tuple(a)) for f, a in commands}, []
+
+    def add(shown):
+        for f in sorted(shown):
+            for a in shown[f]:
+                if (f, tuple(a)) not in had:
+                    had.add((f, tuple(a)))
+                    out.append((f, a))
+
+    add(published(chosen, loops=True, modules=True))
+    add(published(chosen, loops=True, keep=True))
+    add(published(chosen - {f for f, _ in had}, text=True, keep=True))
+    return out
+
+
 def count():
     links = {f: imports(f) for f in programs}
     say = lambda what, chosen: print(f"{len(chosen):5d}  {what}")
@@ -208,7 +299,11 @@ if __name__ == "__main__":
     readers, three = third()
     turned, four = fourth(chosen | more | readers)
     missed, five = fifth(chosen | more | readers | turned)
-    without = sorted((chosen | more | readers | turned | missed) - {f for f, _ in one + two + three + four + five})
+    apart, six = sixth(chosen | more | readers | turned | missed)
+    everything = chosen | more | readers | turned | missed | apart
+    seven = seventh(everything, one + two + three + four + five + six)
+    eight = eighth(everything, one + two + three + four + five + six + seven)
+    without = sorted(everything - {f for f, _ in one + two + three + four + five + six + seven + eight})
     with open(sys.argv[1], "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow("id list program arguments".split())
@@ -217,10 +312,16 @@ if __name__ == "__main__":
         w.writerows([f"{2000 + i:04d}", 3, p, shlex.join(a)] for i, (p, a) in enumerate(three))
         w.writerows([f"{3000 + i:04d}", 4, p, shlex.join(a)] for i, (p, a) in enumerate(four))
         w.writerows([f"{4000 + i:04d}", 5, p, shlex.join(a)] for i, (p, a) in enumerate(five))
-        w.writerows(["", 1 if p in chosen else 2 if p in more else 3 if p in readers else 4 if p in turned else 5, p, ""] for p in without)
+        w.writerows([f"{5000 + i:04d}", 6, p, shlex.join(a)] for i, (p, a) in enumerate(six))
+        w.writerows([f"{6000 + i:04d}", 7, p, shlex.join(a)] for i, (p, a) in enumerate(seven))
+        w.writerows([f"{7000 + i:04d}", 8, p, shlex.join(a)] for i, (p, a) in enumerate(eight))
+        w.writerows(["", 1 if p in chosen else 2 if p in more else 3 if p in readers else 4 if p in turned else 5 if p in missed else 6, p, ""] for p in without)
     print(f"first rule: {len(chosen)} programs, {len(one)} commands of {len({f for f, _ in one})}")
     print(f"second rule: {len(more)} programs more, {len(two)} commands of {len({f for f, _ in two})}, some of them of the first rule")
     print(f"third rule: {len(readers)} programs, {len(three)} commands of {len({f for f, _ in three})}; {sum((f, a) in one + two for f, a in three)} commands are on the first two lists as well")
     print(f"fourth rule: {len(turned)} programs, {len(four)} commands of {len({f for f, _ in four})}")
     print(f"fifth rule: {len(missed)} programs, {len(five)} commands of {len({f for f, _ in five})}")
+    print(f"sixth rule: {len(apart)} programs, {len(six)} commands of {len({f for f, _ in six})}")
+    print(f"seventh rule: {len(seven)} commands of {len({f for f, _ in seven})} programs, {len({f for f, _ in seven} - {f for f, _ in one + two + three + four + five + six})} of which had none")
+    print(f"eighth rule: {len(eight)} commands of {len({f for f, _ in eight})} programs, {len({f for f, _ in eight} - {f for f, _ in one + two + three + four + five + six + seven})} of which had none")
     print(f"without a published command: {len(without)} programs")

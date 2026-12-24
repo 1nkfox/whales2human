@@ -50224,3 +50224,33 @@ python3 -I $E/second_review.py swss.csv GPS.csv ARGOS.csv sex.csv
 ```
 
 Expect `strangers +0.59 (+0.32 to +0.80) 21 days  companions +0.86 (+0.81 to +0.90) 130 days  difference +0.27 (+0.05 to +0.54)  UNDECIDED`. `test` takes about eight minutes, the rest up to a minute each. Fixed seeds, no manual step. Sections 4 and 9 of `attack.txt` mix strangers with in-between pairs. Section 4 of `followup.txt` parts them. See the corrections on the result page.
+
+## Posture audit
+
+[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Inputs with checksums](posture-audit/inputs.csv).
+
+Runs a published program on [S06](../SOURCES.md#s06-depth-and-posture) records whose [drifting posture](../discoveries/drifting-posture.md) is put right, without a change to the program or the files. `$D` holds the inputs of the programs as their own sections name them, S06 in `$D/S06` and also directly in `$D`. Needs NumPy and SciPy.
+
+```sh
+A=experiments/posture-audit
+python3 -I $A/turned.py raw experiments/april_training.py "$D"      # as published: later equal-date gain 0.385
+python3 -I $A/turned.py both experiments/april_training.py "$D"     # pitch and heading put right: 1.270
+python3 -I $A/turned.py raw experiments/motion_context.py "$D"      # alternate tags: +0.000266 over the whale's own history
+python3 -I $A/turned.py whole experiments/motion_context.py "$D"    # pitch, roll, heading, Aw and Mw together: -0.002402
+python3 -I $A/check.py --studies                                    # every count of the result page
+```
+
+For all commands, lay the files out under the names the programs look for, and run them in a copy of the repository at `bf37bffd4` with `nose-axis` and `posture-audit` added. That takes some hours. `python3 $A/run.py --help` explains the notation of the column `ran`.
+
+```sh
+python3 $A/run.py --lay FILES DATA             # links to the 86 files of inputs.csv, known by their checksums
+python3 $A/run.py DATA 0018 0605 0598          # some commands by number
+python3 $A/run.py DATA                         # the same for all but the third list
+python3 $A/tables.py DATA COPY                 # the seven tables that hold the old angles, made again
+python3 $A/run.py DATA --tables COPY           # the third list, which reads them
+python3 $A/choose.py chosen.csv                # how the eight lists were chosen, in a clean copy at bf37bffd4 (40 s)
+```
+
+Expect `other output` for the three commands, and the seven published tables byte for byte before the new ones. Command 7000 also reads three reports, `calves.pdf`, `latte.pdf` and `swss.pdf`, anywhere in `DATA`: [its own section](#slowing-as-the-forecast-time) says where they come from.
+
+`decisions.csv` has a row for each deciding number: `published`, `repaired` (the run that decides) and `mixed` (new pitch and heading beside the published roll, only where the program reads roll, `Aw` or `Mw`), the `room` to the limit in each, and `lists`, the lists its commands stand on. Lists 1 and 2 were planned before their runs.

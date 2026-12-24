@@ -116,3 +116,35 @@ The rule stood in [choose.py](choose.py) at 17:01 UTC, before the first of these
 - The main programs of T-1894, commands 3046 to 3057 of the fourth list, stopped at once: I had not handed them the list of the Dominica clicks. They run again with it. Up to now I have read only the second programs of that study, whose result holds.
 
 **Left out:** `date-weights/moves.py --calibrate`, command 1083. It plants reactions of known size, runs for hours and prints nothing about the real calls. `same_call.py`, commands 502 to 504, needs 3 GB of memory, more than this computer can spare now. `rare_types.py --score 3`, command 442, runs for hours and reads no S06 file.
+
+## Added on 24 December 2026, 18:02 UTC, after all runs
+
+I had read all results when I wrote this. The lists and the rule for a changed verdict did not change.
+
+- **The deciding numbers are picked by hand.** For every study whose output differs I took the number that its own page or plan names as the one that decides, and its limit, with both outputs in front of me. Another reader could pick a few others.
+- **Which side of a limit.** A number that equals its limit meets it where the study asks for "at least" or "at most". For T-1800, which asks for more than half, it does not.
+- **How much the numbers move** was not in the plan. `commands.csv` gives it for the commands whose two outputs have the same count of numbers, third list left out.
+- `coda_1219_check.py`, command 1028, got its run with the whole posture only now. Command 503 of `same_call.py` ran with a new pitch and heading only. It reads roll too, so it counts as not run.
+
+## Changed on 24 December 2026, 18:16 to 18:26 UTC, with all results of the first five lists read
+
+**Three more lists.** The first two are my own repair, written at 18:16 and 18:21 UTC. The third answers the [second review](https://github.com/DenisSergeevitch/whales2human/pull/2669#pullrequestreview-6499776054), of 18:22 UTC, which found that every command started with `python -m` was missing. Each rule stood in [choose.py](choose.py) before the first of its commands ran.
+
+- **Sixth list:** programs that keep the folder and the file name of another one apart, or put its name together, so that my earlier rules could not see the link. I noticed them because `turn-excess` was missing. 19 programs, 30 commands of 17 of them.
+- **Seventh list:** programs of the lists above that a page starts in a loop, such as the `thirty`. 142 commands of 59 programs. 44 of these had no command until then.
+- **Eighth list:** programs of the lists above that a page starts with `-m`, such as `buzz_braking.py` and `cadence_check.py`, or by a variable from an earlier block, and for those still without a command what the page names in its text or in a table. 47 commands of 35 programs, 28 of which had none.
+
+65 chosen programs remain without a published command. It was 135 before these lists.
+
+**Lists 3 to 8 are reported apart from the first two.** The notes of 15:52 and 16:20 UTC were first pushed at 17:09 UTC, and most commands of the third list ran before its exact rule stood. So these lists are a look after the fact.
+
+**Both runs are shown.** The rule that the whole posture decides came after T-429 had changed its verdict in the mixed run. So the result page gives both wherever they fall on different sides of a limit, and names each verdict that changes in the mixed run only. Commands of the later lists had run with the whole posture alone. They ran once more as mixed, those of the third list on tables with a new pitch and heading beside the published roll.
+
+**Repaired in the runner:**
+
+- `turned.py`, the public runner, first did not reach a second process that a program starts, so that one got the files as published. Now it does. My own runner of lists 1 to 5 always did. The commands of lists 6 to 8 that start such a process ran again.
+- Two outputs that differ only in the seconds a program says it took count as the same. That concerns four of the `thirty`.
+- Six commands had stopped because my first runner let them write nothing beside the data, and 0645 because the tables of its first step were missing. They ran again with both put right.
+- `shape_off.py` and `shape_rests.py` of `sleeping-heart`, commands 7043 and 7044, had not finished when I wrote this and count as not run.
+
+**Numbers corrected by hand.** I compared every value in `decisions.csv` with the stored output of the command it names. About twenty that I had typed were wrong, and the main numbers of T-931 were missing. None of them changes a verdict.
