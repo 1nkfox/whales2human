@@ -46,20 +46,20 @@ to 82 broad groups, one to 37 on common support. No existing group
 changes. Broad height, intervals and agreement retain 0/0/1, 0/0/0
 and 4/0/2 respectively. Unmixed retains 1/0/0 for each. The two
 agreement errors reuse the acoustic inputs of hits (audioguardoverlap
-c049b9696). A prospective test needs a gallery fixed independently
+c8d1d40c4). A prospective test needs a gallery fixed independently
 of companion availability, with calibration for all eligible pairs.
 These are conditional catalogue comparisons without source attribution.
 
 ## Replay
 
 [Code](id_audioguardroster.py) checks hashes and reproduces all
-previous decisions. Sibling inputs are audioabsent d9db9feeb,
-audiolink 10b8baa60, audioscreen ed615e7cd, audiopeakcut 6153cc080,
-audiorhythmguard c4ed1130c and audioguardreject 1f580e614.
+previous decisions. Use [the main replay inputs](id-audioabsent.md#local-verification) and save [guard clips](https://github.com/alitsvin/whales2human/blob/5a833b671ca2eef5c6fc4c523a1ed34c20884b20/experiments/id-audiorhythmguard-clips.csv) under `../inputs/`. Tables come from audioabsent d9db9feeb,
+audiolink 10b8baa60, audioscreen d85428cce, audiopeakcut e169736df,
+audiorhythmguard 120984b4a and audioguardreject 0d75c01c7.
 Credit to the Dominica Sperm Whale Project via Paradise et al.
 [S07](../SOURCES.md#s07-wham-clips) and Sharma et al.
 [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardroster.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardroster.py ../inputs
 ```

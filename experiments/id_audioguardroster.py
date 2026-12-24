@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 here = Path(__file__).resolve().parent
-inputs,work = map(Path,sys.argv[1:])
+inputs = Path(sys.argv[1])
 
 
 def read(path,digest):
@@ -18,7 +18,7 @@ def read(path,digest):
 
 
 def study(key,name,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read((Path(sys.argv[1]) if key in ('audioscreen','audiolink','audiorhythmguard','pcmshort','audioindependence') else here)/f'id-{key}-{name}.csv',digest)
 
 
 def write(key,rows):
@@ -148,7 +148,6 @@ def measure(x,times):
     return lags[curve.argmax()],profile/np.linalg.norm(profile),profile
 
 
-work = Path(sys.argv[2])
 frozen = {r['clip']:r for r in study('audiorhythmguard','clips',
           'b9d20ec951739b53e89ca8151c95980d4e40aed8e8ab13a474cc4b5a73ac7694') if r['method']=='intervals'}
 dc = read(Path(sys.argv[1])/'S01/DominicaCodas.csv','53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45')

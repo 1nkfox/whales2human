@@ -1,6 +1,6 @@
 # Does removing the companion requirement change #2540 decisions?
 
-Exploratory @alitsvin check following audioguardvotes b21b8213b,
+Exploratory @alitsvin check following audioguardvotes c66b82e0d,
 which counted structural exclusions without scoring them. Pcmroster
 audited minimum deletions, pairroster expanded the names and
 audioglobalcut changed calibration. Here neither names per match nor
@@ -18,7 +18,7 @@ partial cross-label endpoints. No fourth clip needed.
 
 Before scoring any additions require the identical panel, evaluation
 date and exact reference clip pair in the original audiopeakcut
-6153cc080 slots with a single available historical x39 cutoff.
+e169736df slots with a single available historical x39 cutoff.
 A query label never selects the cutoff. Check that the component
 clock is date-specific. Calibration uses median of per-day historical
 member medians excluding both reference components and requires
@@ -26,7 +26,7 @@ two earlier dates. Never extend to new pairs or dates. Count missing
 keys separately from unavailable calibration. Stop at support if no
 added slots qualify.
 
-Replay audioguardreject 1f580e614 on both sides for height and
+Replay audioguardreject 0d75c01c7 on both sides for height and
 intervals. Keep its missing-search abstentions, closest native
 lag, tie veto and inclusive cutoff. Agreement requires an identical
 nonempty offer. Check every original slot. Compare paired, added
