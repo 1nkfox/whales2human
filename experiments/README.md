@@ -6316,6 +6316,10 @@ T02 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/
 
 [T02 · #1831](https://github.com/DenisSergeevitch/whales2human/pull/1831) · @ERuban · [Plans, sources and replay](wave-twin/README.md#reproduce) · [Failure](../theories/failed/spectral-pairs.md). With the 20 external [S08](../SOURCES.md#s08-hawaiian-array) files, both runs of `missing.py` give 2,994 supported pairs, 15,004 substitutions and a correct-coverage ceiling of 0.306954 at ≤10% false acceptance. Forced assignment on the same pairs scores 0.853566.
 
+## Do returning voices protect a shared finish?
+
+T02 · @ERuban · [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125) · [Plan](end-lock/plan.md) · [Replay](end-lock/README.md#reproduce). On 182 later starts, correcting for the change in lag increased last-click error from 53.510 to 107.246 ms. [Exploratory projection](end-lock/specificity.txt) uses both starts, not a pre-entry signal.
+
 ## Two returns on one clock
 
 [T02 · #1604](https://github.com/DenisSergeevitch/whales2human/pull/1604) · @ERuban · [Report and replay](duet/README.md#replay) · [Original plan](duet/plan.md) · [Lag correction](duet/challenge.md).
