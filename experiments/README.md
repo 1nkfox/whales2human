@@ -18834,6 +18834,8 @@ Counting actual bins corrected the inventory without changing scores.
 
 [T-1895 · What an exchange of codas tells about the whale](exchange-state/README.md)
 
+[T-2447 · Are calls marked while a sperm whale rests?](silent-sleep/README.md)
+
 [Neighbour clicks](../theories/failed/neighbour-clicks.md) needs Python 3.11, numpy, scipy, numba and soundfile. Tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take two minutes.
 
 ```sh
