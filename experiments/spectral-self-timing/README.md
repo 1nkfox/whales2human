@@ -1,6 +1,6 @@
-# Reproduce T-2682 · Same-wearer spectral timing
+# Reproduce T-2683 · Same-wearer spectral timing
 
-The [evidence-gap report](../../theories/current/spectral-self-timing.md) follows the [frozen plan](plan.md). The same-wearer outcome did not meet the plan's support floor, so no effect was scored.
+The [evidence-gap report](../../theories/current/spectral-self-timing.md) follows the [frozen plan](plan.md). The same-wearer sample fell below all three coverage requirements.
 
 ## Inputs
 
@@ -26,4 +26,10 @@ python3 -I experiments/spectral-self-timing/check.py /path/to/dswp-2014-2016-ret
 
 ## Result
 
-The floor requires 30 pairs, six dates and five pairs on every date. Observed: 16 pairs on four dates, with pair counts 1, 3, 4 and 8. Both scripts report an evidence gap and do not calculate an effect, interval, or p-value.
+The floor requires 30 pairs, six dates and five pairs on every date. Only 16 pairs on four dates qualified, with pair counts 1, 3, 4 and 8. Both scripts report an evidence gap and stop before inference.
+
+## Review on 24 December 2026
+
+The earlier scorer formed pair contrasts and date means internally before checking coverage. It never reported them or computed an overall estimate, interval or p-value. The revised scorer checks coverage first. If it passes, agreement means the date mean has the same nonzero sign as the overall estimate. The old code counted negative dates only. Neither version reached this decision rule on these inputs. The independent recount checks eligibility, targets and coverage only.
+
+Both programs now emit `counts_by_date_and_label` for all 14 dates. Their JSON outputs agree, including every status and the pair hash. On these records counting endpoint-only contact as overlap also gives 527 eligible triggers and the same 16 pairs. This last check was done after review.

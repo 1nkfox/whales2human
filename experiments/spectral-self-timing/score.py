@@ -196,11 +196,20 @@ def main() -> None:
     pair_payload = [[str(a["date"]), int(a["line"]), int(i["line"]), int(a["target_line"]), int(i["target_line"])]
                     for a, i in pairs]
     pair_hash = hashlib.sha256(json.dumps(pair_payload, separators=(",", ":")).encode()).hexdigest()
-    by_date: dict[str, list[float]] = defaultdict(list)
-    for a, i in pairs:
-        by_date[str(a["date"])].append(math.log10(float(a["latency"]) / float(i["latency"])))
-    means = {date: math.fsum(values) / len(values) for date, values in sorted(by_date.items())}
-    enough = len(pairs) >= 30 and len(means) >= 6 and all(len(values) >= 5 for values in by_date.values())
+    pairs_per_day = Counter(str(a["date"]) for a, _ in pairs)
+    each_day_ok = bool(pairs_per_day) and min(pairs_per_day.values()) >= 5
+    enough = len(pairs) >= 30 and len(pairs_per_day) >= 6 and each_day_ok
+    eligible = Counter((str(cue["date"]), str(cue["vowel"])) for cue in valid)
+    states = ("observed", "censored", "unobserved", "ambiguous")
+    by_day_label = {}
+    for day in sorted({day_key(row["Date"]) for row in rows}):
+        by_day_label[day] = {}
+        for label in ("a", "i"):
+            by_day_label[day][label] = {
+                "joined": joined[day, label],
+                "eligible": eligible[day, label],
+                **{kind: outcome_counts[day, label, kind] for kind in states},
+            }
     result: dict[str, object] = {
         "input_sha256": hashes,
         "source_rows": {"s19": len(rows), "s58": len(labels_raw)},
@@ -216,11 +225,16 @@ def main() -> None:
         "shared_target_pairs_excluded": len(shared_pairs),
         "pairs": len(pairs),
         "pair_list_sha256": pair_hash,
-        "date_pair_counts": {date: len(values) for date, values in by_date.items()},
-        "minimum_five_per_date_pass": bool(means) and all(len(values) >= 5 for values in by_date.values()),
+        "date_pair_counts": dict(pairs_per_day),
+        "counts_by_date_and_label": by_day_label,
+        "minimum_five_per_date_pass": each_day_ok,
         "verdict": "pending computation" if enough else "evidence gap",
     }
     if enough:
+        by_date: dict[str, list[float]] = defaultdict(list)
+        for a, i in pairs:
+            by_date[str(a["date"])].append(math.log10(float(a["latency"]) / float(i["latency"])))
+        means = {date: math.fsum(values) / len(values) for date, values in sorted(by_date.items())}
         estimate = math.fsum(means.values()) / len(means)
         flips = [math.fsum(sign * value for sign, value in zip(signs, means.values())) / len(means)
                  for signs in itertools.product((-1.0, 1.0), repeat=len(means))]
@@ -240,7 +254,7 @@ def main() -> None:
         ci90 = [percentile(.05), percentile(.95)]
         leaveout = {day: math.fsum(value for other, value in means.items() if other != day) / (len(means)-1)
                     for day in means}
-        direction_ok = sum(value < 0 for value in means.values()) >= math.ceil(2 * len(means) / 3)
+        direction_ok = sum(value * estimate > 0 for value in means.values()) >= math.ceil(2 * len(means) / 3)
         stable = all((value <= 0 if estimate < 0 else value >= 0) for value in leaveout.values())
         detected = ((ci95[0] > 0 or ci95[1] < 0) and p_value < .05 and abs(estimate) >= math.log10(1.2)
                     and direction_ok and stable)

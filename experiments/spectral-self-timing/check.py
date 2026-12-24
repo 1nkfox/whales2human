@@ -215,6 +215,13 @@ def main() -> None:
     pair_hash = hashlib.sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest()
     by_day = Counter(str(a["day"]) for a, _ in unique)
     enough = (len(unique) >= 30 and len(by_day) >= 6 and all(value >= 5 for value in by_day.values()))
+    breakdown = {}
+    for date in sorted({normalized(row["Date"]) for row in table}):
+        breakdown[date] = {}
+        for vowel in ("a", "i"):
+            counts = {state: outcomes[date, vowel, state]
+                      for state in ("observed", "censored", "unobserved", "ambiguous")}
+            breakdown[date][vowel] = dict(counts, eligible=sum(counts.values()), joined=labelled[date, vowel])
     result = {
         "input_sha256": actual,
         "source_rows": {"s19": len(table), "s58": len(vowel_rows)},
@@ -230,6 +237,7 @@ def main() -> None:
         "pairs": len(unique),
         "pair_list_sha256": pair_hash,
         "date_pair_counts": dict(sorted(by_day.items())),
+        "counts_by_date_and_label": breakdown,
         "minimum_five_per_date_pass": bool(by_day) and all(value >= 5 for value in by_day.values()),
         "verdict": "needs scored model" if enough else "evidence gap",
     }
