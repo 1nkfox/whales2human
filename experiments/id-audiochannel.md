@@ -1,0 +1,56 @@
+# Changing the channel changes up to 17 of 172 forced names
+
+On March 2, 2015, using the same click centers, changing only
+the channel changed five forced winners for the full model and
+17 for the profile model. The .90 decision changes on **one
+different clip per model**, both times with an unchanged winner.
+
+| Model on 172 paired clips | Winner changes | Any five-name ordering change | Median absolute confidence change | Maximum | Confidence order reversals | Nearest support reversals |
+|---|---:|---:|---:|---:|---:|---:|
+| Full |5|38|.0182|.4203|1561|528|
+| Profile |17|58|.0141|.3288|1636|726|
+
+Reversals compare the same 14,706 unordered clip pairs under
+the two channels. Full names 5727 on clip 1421 only on A
+(.918 vs .829), with two other clips named on both. Profile
+names 5130 on 1363 only on B (.780 vs .919), with one other
+clip named on both. Most trials receive no name on either view.
+
+## Why the 2007 agreement is weak evidence
+
+No exact PCM copies occur among 259 local stereo crops. The 40
+February 2007 files have median zero-lag correlation .99999989
+even though a median 74.6% of sample values differ. All 13
+[#1535](id-outsiders.md) matched clips pass, with identical
+detected times. Neither model changes any name, rank ordering
+or gate. Each issues on one clip per channel. Maximum confidence
+change is below .00012. Neither ranking reverses any of 78
+pairs. These results extend the earlier [verifier](id-verifier-transfer.md)
+comparison to #2130 and nearest-example scores.
+
+The 219 March 2015 stereo files span correlations −.553 to .996
+(median .937). Of 200 [mapped clips](s07-join-audit/README.md),
+14 fail timing eligibility and 14 lack four common detections.
+Each retained time uses the midpoint of two peaks aligned to
+the same annotation slot. Duplicate center 1384 is counted once.
+Median within-file maximum peak separation is 33 microseconds
+but reaches 9.76 ms. The two cuts use identical sample coordinates.
+Agreement on an annotation slot cannot guarantee a common physical
+pulse. Different waveforms cannot establish independent receivers.
+Crops can overlap, and each cohort covers one date.
+
+## Replay
+
+[Plan c66cc74e8](id-audiochannel-plan.md) · [Code](id_audiochannel.py)
+· [PCM and eligibility](id-audiochannel-inventory.csv) · [Scores](id-audiochannel-scores.csv)
+· [Summary](id-audiochannel-summary.csv)
+
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiochannel.py ../inputs`.
+Use S01 and S07 (Sharma et al., Paradise et al. and DSWP,
+CC BY 4.0). Both models use 231 labelled 2005 clips only.
+Full adds interval values and count to the 30 autocorrelation
+bins. Both use training-only standardization, balanced one-vs-rest
+logistic scores and negative nearest standardized distance to
+the predicted class. Duplicate scoring of A reproduces probabilities
+to 1e−12. No test ID or wearer serves as ground truth. These
+are within-recording sensitivity measurements.
