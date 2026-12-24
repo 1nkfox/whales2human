@@ -1,7 +1,9 @@
 """Name the conversations in the four files of the S01 dialogue table that hold several. Plan: plan.md
 
-python3 -I experiments/number-scope/make.py S01_dialogues.csv S19A_retagged.csv OUT.csv [--elsewhere SEED]
+python3 -I experiments/number-scope/make.py S01_dialogues.csv S19A_retagged.csv OUT.csv [--callers | --elsewhere SEED]
 --elsewhere puts as many cuts at other calls of the same files.
+--callers, added after the first runs, leaves the names of the recordings alone. Each conversation gets caller numbers
+of its own instead, 1000 apart. Number 1 is the wearer of the tag and stays.
 """
 import collections
 import csv
@@ -24,7 +26,7 @@ def table(path, digest):
 text, marks = table(sys.argv[1], SHA[0]), list(csv.DictReader(table(sys.argv[2], SHA[1]).lstrip("\ufeff").splitlines()))
 rows = list(csv.reader(text.splitlines()))
 head = rows[0]
-rec, start = head.index("REC"), head.index("TsTo")
+rec, start, who = head.index("REC"), head.index("TsTo"), head.index("Whale")
 bouts = collections.defaultdict(list)
 for m in marks:
     bouts[m["Tag"].lower()].append((float(m["TsTo"]), int(float(m["Bout"]))))
@@ -45,7 +47,10 @@ for name in FILES:
     for r, b in zip(mine, talk):
         first.setdefault(b, int(float(r[start])))
     for r, b in zip(mine, talk):
-        r[rec] = f"{name}_{first[b]}"
+        if "--callers" not in sys.argv:
+            r[rec] = f"{name}_{first[b]}"
+        elif int(float(r[who])) != 1:
+            r[who] = str(1000 * sorted(first).index(b) + int(float(r[who])))
     print(name, len(mine), "calls,", len(set(talk)), "conversations")
 print("calls without a row in S19A:", lost)
 with open(sys.argv[3], "w", encoding="utf8", newline="") as f:

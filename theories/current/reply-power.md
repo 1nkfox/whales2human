@@ -82,6 +82,10 @@ All of this was done after the results were known. The planted doubling is the s
 
 [T-1467](fair-chance.md) coded 60 random failed pages. Two are of this set, T-251 and T-265, and it found that both could have found a plausible size. We agree on T-265. **T-251 has 149 cases and finds .3 in only 23 / 27 of 60 worlds.** That audit computes the size from the spread between dates at an ordinary level. The rule of the series asks for p ≤ .05/21 and five better dates out of the six that have cases. The real gain of T-251 is still poorer than every world at .3.
 
+## Followed by conversation
+
+*Added 2026-12-24 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN).* Caller numbers start again in each conversation, as @NikitaZhidkov showed in [#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595), and four files hold several. With these taken apart both readings stand: 13 of 14 tests speak against doubled odds, with T-251 open, and 16 of 20 pass at a link of .3. In the second list T-264 leaves (7.6% and 4.4% of 1,000 worlds, limit 5%) and T-268 comes in (4.3% and 1.5%). [Numbers](../../experiments/number-scope/README.md)
+
 ## Limits
 
 - **The first design failed and is withdrawn.** It kept the replies and handed the cues out again. The size reached was wrong and dates could not differ, as the [plan](../../experiments/reply-power-plan.md#second-design-2026-12-23) says. The second design was written after seeing it. Readings and limits stayed the same.
