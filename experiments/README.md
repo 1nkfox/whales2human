@@ -10,6 +10,11 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 
 Replay [T-2107's click bandwidth comparison](click-bandwidth/README.md) on California and Svalbard audio, [two synchronized hydrophones](click-bandwidth/README.md#two-synchronized-hydrophones) and [the four-channel path check](click-bandwidth/README.md#four-synchronized-hydrophones) in Norway.
+
+## T-2557 · Late arrivals on two tags
+
+[Replay instructions and result](../theories/failed/echo-ridges.md#replay) · [Plan](echo-ridges/plan.md) · [Code](echo-ridges/replay.py)
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
@@ -40,6 +45,18 @@ The [older-history sensitivity](rubato-consistency/history.txt) gives a gain of
 rotation first with P alone as duration history, then with older calls.
 [Independent checks and missingness variants](rubato-consistency/history_check.txt)
 include all 630 cutoff controls.
+
+## Next rhythm without later clicks from both tags
+
+[T-2569 report](../theories/current/next-rhythm-selection.md) · [Plan and date groups](next-rhythm-selection-plan.md) · [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+
+Get `clall.txt` from Related Files in [Marques et al.'s supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd). Keep the original file in an external directory `$D`. The script checks its SHA-256 before parsing. No manual matching. Tested with Python 3.12.14 and NumPy 2.3.5.
+
+```sh
+python3 -I experiments/next_rhythm_selection.py "$D/clall.txt"
+```
+
+Expect 5,000 replay rows (+0.497489% error saved), 1,136 restored (+0.821059%, 5/7 groups), 6,136 combined (+0.563476%) and 7,802 with original histories (richer comparison −0.014870%). Both clock stresses reverse the restored gain. The later matched comparison on 6,051 gives +0.550598% for current and +0.664332% for earlier A.
 
 ## Axis memory
 
@@ -204,6 +221,28 @@ python3 -I experiments/double-marks/check.py "$D"                    # about 2 m
 ```
 
 Expect `repaired, every double mark deleted from both codas 2.41 (2.00 to 2.89) starts 961`, `VERDICT: stands | size: between` and, from the review, `quotient 0.968 | stands, size between`. Fixed seeds, no manual step.
+
+
+## T-2547 Names from photographs
+
+[Result](../theories/failed/photo-names.md) · [plan and later notes](photo-names/plan.md) · [program](photo-names/names.py), [counts](photo-names/design.txt), [made-up whales](photo-names/simulation.txt), [score](photo-names/output.txt) · [recount](photo-names/recount.py), [output](photo-names/recount.txt) · [after the score](photo-names/after.py), [output](photo-names/after.txt) · [review by a second agent](photo-names/check.py), [output](photo-names/check.txt) · [after the review](photo-names/review.py), [output](photo-names/review.txt).
+
+Python 3.11 or newer with `numpy` and `openpyxl` (used: 2.5.5 and 3.1.5). `$D` holds [IPI_dataset.xlsx](https://github.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/blob/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx) ([S120](../SOURCES.md#s120-dominica-pulse-intervals)), [the photographs](https://zenodo.org/records/4937636) ([S1645B](../SOURCES.md#s1645b-dominica-sighting-records)), [the families](https://zenodo.org/records/4932377) ([S1054K](../SOURCES.md#s1054k-unit-association-history)) and the [S19A](../SOURCES.md#s19a-retagged-deployment) table. `names.py` and `review.py` check the hashes of the workbooks; that of S19A is in the plan.
+
+```sh
+I="$D/IPI_dataset.xlsx"
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+T="$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/photo-names/names.py join "$I" "$P"
+python3 -I experiments/photo-names/names.py score "$I" "$P" "$T"      # under a minute
+python3 -I experiments/photo-names/recount.py "$I" "$P"
+python3 -I experiments/photo-names/recount.py "$I" "$P" -1e-9         # "within 0.1 ms" leaves 0.1 out
+python3 -I experiments/photo-names/after.py "$I" "$P" "$T" 300        # about 8 minutes
+python3 -I experiments/photo-names/check.py "$I" "$P" "$T"            # about 2 minutes
+python3 -I experiments/photo-names/review.py "$I" "$P" "$D/GeneticData_byInd.xlsx"   # about 3 minutes
+```
+
+Expect `'share': 0.478`, `'shuffled': 0.299`, `'p': 0.0842`, `'A': 'NO MARK SHOWN'`, from the review `scored 32 | whales 9 | whale-days 23 | dates 16` and from the last program `gate 0.4, own family dives 29 right 0.476`. Fixed seeds, no manual step. The made-up whales (`names.py sim`) were run in parts and match only up to random draws.
 
 ## T-1416 · Overlap and dive timing
 
@@ -1679,6 +1718,39 @@ python3 -I experiments/later-returns/run.py "$D"
 python3 -I experiments/later-returns/check.py "$D"
 ```
 
+## Gulf forecast timing
+
+[T-2567 and per-block results](../theories/current/gulf-clock.md) ·
+[Plan](gulf-clock/plan.md) · [Post hoc checks](gulf-clock/diagnostic.md) ·
+[Credits](../SOURCES.md#s2567p-gulf-pace-tables)
+
+Tested with Python 3.12.14 and NumPy 2.3.5. From the project root,
+retrieve only the nine derived tables of T-2560. Use an empty external
+directory. The script checks all [nine hashes](gulf-clock/inputs.sha256)
+before reading any rows. No waveform reconstruction or manual selection.
+
+```sh
+D=$(mktemp -d)
+rev=eb6b4831ed45f482086746ffdf2897fdafa0053a
+base="https://raw.githubusercontent.com/abarsegov/whales2human/$rev/experiments/gulf-pace"
+while read -r hash name; do
+  curl -fsSL "$base/$name" -o "$D/$name" || exit 1
+done < experiments/gulf-clock/inputs.sha256
+python3 -I experiments/gulf-clock/audit.py "$D"
+```
+
+Expect 527 moments on 149 tracks. Each gain line gives the percent
+saved with the aligned and comparison clocks, then their difference
+in percentage points. Original folds give 7.5469, 6.8122 and
+0.7347 (rounded). Main gains are 9.982214, 9.146305 and 0.835910
+with interval −1.114916 to 4.728126 for the difference. The post hoc
+assignment totals must independently sum to that difference.
+Append `--inventory` for 183 file keys, track coverage bounds and
+block labels. Append `--cases` instead for all focal tracks, UTC times,
+blocks, neighbour IDs and squared losses in history / aligned / all-offset
+order, including 189 misses against history. IDs are local to each table.
+The downloaded files can be discarded after the replay.
+
 ## Second Gulf receiver
 
 [Replay and inputs](gulf-receiver/) · [T02 result](../theories/failed/gulf-receiver.md). Check the station fields and four channels against 12 S6 rhythms on 9 July 2018.
@@ -2360,6 +2432,38 @@ The optional command checks 42 parent comparisons at tolerance 1e-9.
 The post hoc past-only subset has 166 changes in 344 starts. Both
 scripts give .133596 to .133521 for V to V+I on that subset.
 
+## T-2566 Feeding buzz starts and zeros
+
+[Result](../theories/current/buzz-start-credit.md) · [Plan](buzz-start-credit/plan.md) · [Decisions](buzz-start-credit/decisions.md) · [Source inventory](buzz-interval-plan.md#freeze-the-recordings)
+
+Use Python 3.12 from the repository root. Keep both verified tables and
+the row export outside the checkout. No R session or manual scoring.
+The two readers check the [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) hashes before parsing.
+
+```sh
+set -eu
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==2.3.3 rdata==1.1.0 xarray==2026.9.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/buzz-agreement/score.py "$D" --rows "$D/rows.csv"
+"$P" -I experiments/buzz-agreement/check.py "$D" --compare "$D/rows.csv"
+"$P" -I experiments/buzz-start-credit/score.py "$D/rows.csv"
+"$P" -I experiments/buzz-start-credit/check.py "$D"
+```
+
+The first two commands after export reproduce #1295. Its main verdict
+covers the agreement rule. Use its **ungated** column for this audit.
+Filter rows.csv to shift 0 for the 2,871 common targets, 1,172 B starts
+and 955 A starts. The miss_C and miss_ungated columns locate 626 and 630
+errors. The last two programs should both give +.001252914 for raising
+the forecast, +.000545793 for lowering it and 72/81 settings passing
+all four checks, falling to 0/27 without 241. No new encounters.
+
 ## T01 · Clock agreement and feeding buzzes
 
 [Retired forecast](../theories/failed/buzz-agreement.md) ·
@@ -2479,6 +2583,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1730 · A neighbouring clan before and after](foreign-accent/README.md)
 
 [T-1672 · A pause after another whale's coda, off Hawaii](hawaii-pause/README.md)
+
+[T-2561 · Loudness of a clicking whale after another whale's coda](coda-loudness/README.md)
 
 [T-2023 · Who dives first, and camera clocks for tag days](dive-order/README.md)
 
@@ -2632,6 +2738,7 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 [T-2244 · Can a reader get every number of our discovery pages?](discovery-numbers/README.md)
 
 [T-2602 · Can a reader tell from the page what the shuffle kept fixed?](shuffle-text/README.md)
+[T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it) · [The fourth text, #1452](plan-gaps/readers-1452.md#repeat-it) · [The same sensor fault in other studies](plan-gaps/pressure-fault.md#repeat-it)
 
@@ -6565,6 +6672,37 @@ with both focal flags, tempo and overlap checks, prior closure,
 current gap, observed closure, three forecasts and the saving in metres.
 Negative savings are misses. Positive closure means a smaller gap.
 It also shows which tag moved on the 15 fast pairs with one focal label.
+
+## Who had to move?
+
+[T-2571 evidence](../theories/failed/gap-listener.md) · [Plan](gap-listener/plan.md)
+· [Score](gap-listener/score.py) · [Independent calculation](gap-listener/check.py)
+
+Use the [vertical gap](#vertical-gap) setup above, including the
+[S01 file](#start-with-one-file), the twelve [S06 files](#dive-forecasts)
+and Assayag roles, outside the checkout. For the manual S06 step,
+put exactly the twelve `S06/` paths in [launch-files.txt](launch-files.txt)
+under `$D`. Their individual URLs are in the last column of
+[files.tsv](frame-qc/files.tsv). The [S06 download notes](../SOURCES.md#s06-depth-and-posture)
+give the alternative host for the same v2 files. The replay verifies
+all 14 hashes. Tested with Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0.
+From the repository root run
+
+```sh
+D="$HOME/whales2human-inputs"
+P="$D/gap-env/bin/python"
+"$P" -I experiments/gap-listener/score.py "$D"
+"$P" -I experiments/convergence.py "$D" --details | "$P" -I experiments/gap-listener/check.py "$D"
+```
+
+Expect 53 of 127 pairs, 15 fast. Equal-date savings in metres are
++0.057775 observed, +0.060139 continuing B, +0.052643 holding B,
+and +0.041894 to +0.098491 allowing each B either endpoint or any
+depth between them. Continuing B changes closure on 15/15 fast
+openings and saving on 6/15. The first command lists all fast A/B
+line pairs and date deletions. The second reads only T-49's 127
+line pairs from the pipe and rebuilds roles, forecasts and scores
+from the original files. No manual scoring or new dates.
 
 ## Extra clicks and the next start
 
@@ -18241,6 +18379,34 @@ Expect 95 wins in 155 disagreements in 2019–20 and 69 in 150 in
 the first sample and increased it in the second. The all-row check
 also compares with moving the forecast away from the older layer.
 
+## T-2562 Descent asymmetry
+
+[Results, counterexamples and dates](../theories/failed/descent-asymmetry.md) · [#2562](https://github.com/DenisSergeevitch/whales2human/pull/2562)
+· [Plan](descent-asymmetry/plan.md) · [Further checks](descent-asymmetry/decisions.md)
+
+Use CPython 3.11 and the standard library from the repository root.
+The plan lists the SHA-256 values of the six committed [ADEON tables](adeon/).
+The scorer checks them before use. No audio, downloads or hand labels.
+Keep the predictions outside the repository in a fresh directory.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/descent-asymmetry/score.py --rows "$out/directions.csv"
+python3 -I experiments/descent-asymmetry/check.py --rows "$out/directions.csv"
+```
+
+Expect 90 known 2020 pairs recovered with fields masked, then 91
+provisional 2018 pairs on ten dates. Deeper C−F +.00076231, P−F
+−.00410689, verdict `retire`. The second program checks 362 forecasts
+and reports a maximum saving over P of −.00075186 for equal dates.
+It independently joins rows from the same two forecast tables.
+
+B and A are source lines including header 1 in `season-dives.csv`
+for 2018 and `vertical-forecasts.csv` for 2020. In the output, `s=1`
+marks deeper B, `s=-1` shallower B. Negative `gain` means F lost
+to C. The scorer writes all predictions and refuses to overwrite an
+existing file. The scripts start from the published estimates.
+
 ## T-2035 Giving way in depth
 
 [Evidence by date](../theories/current/depth-yield.md) · [#2035](https://github.com/DenisSergeevitch/whales2human/pull/2035) · @levdikpavel
@@ -18827,11 +18993,12 @@ The depth at which they hunt, against the same tide ([page](../theories/current/
 cd experiments/adeon
 python3 tide_depth.py development tide-depth-development.csv
 python3 tide_depth.py score tide-depth-test.csv
+python3 tide_depth_dates.py tide-depth-development.csv tide-depth-test.csv
 python3 tide_depth_after.py tide-depth-development.csv tide-depth-test.csv tide-depth-checked.csv
 python3 rays.py
 ```
 
-The second command is the planned test. Expect **+30 m (+3 to +57)** ([output](adeon/tide-depth-test.txt), [checks](adeon/tide-depth-after.txt), [bent sound](adeon/rays.txt)). `tide-depth-checked.csv` holds only whales whose [echo fits](https://github.com/DenisSergeevitch/whales2human/pull/2272). The tables come from the tracks of [`scan.py`](adeon/scan.py).
+The second command is the planned test. Expect **+30 m (+3 to +57)** ([output](adeon/tide-depth-test.txt), [checks](adeon/tide-depth-after.txt), [bent sound](adeon/rays.txt)). The third leaves out eight dates that the plan had seen through a second recorder: **+22 m (-6 to +50)** ([output](adeon/tide-depth-dates.txt)). `tide-depth-checked.csv` holds only whales whose [echo fits](https://github.com/DenisSergeevitch/whales2human/pull/2272). The tables come from the tracks of [`scan.py`](adeon/scan.py).
 
 ## Overlap and the wearer's tempo
 
@@ -31713,6 +31880,26 @@ Rare lines list remote sheet, row from one, three outcomes and
 minimum gap in milliseconds. Miss lines show the largest loss
 against matched donor with actual label and both forecasts.
 
+## Diving in step
+
+[Page](../theories/failed/dive-in-step.md). [Plan](dive-step/plan.md). Without the audio, five minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/dive-step
+python3 step.py score test.csv.gz
+python3 step.py score development.csv.gz
+python3 plant.py power test.csv.gz planted.csv
+python3 after.py test.csv.gz development.csv.gz
+python3 limit.py test.csv.gz planted.csv
+python3 kinds.py power test.csv.gz planted-kinds.csv
+python3 kinds.py days test.csv.gz development.csv.gz planted-kinds.csv
+python3 figure.py test.csv.gz dive-in-step.png
+```
+
+Expect **136 pairs within 3 min, 160.0 by chance, -2.4 (-6.7 to +2.5)** for 100 whales ([output](dive-step/test.txt), [development](dive-step/development.txt), [power](dive-step/power.txt), [checks after the score](dive-step/after.txt), [limit](dive-step/limit.txt)). `kinds.py` takes ten minutes. Without the dates shared with the development recorder expect **-2.6 (-7.2 to +3.3)**, where a habit of 10% would add 3.4 ([output](dive-step/kinds-days.txt), [by kind of recorder](dive-step/kinds-power.txt)).
+
+**From the audio.** Make the clicks and the tracks of each recorder with [`adeon/scan.py`](adeon/scan.py), as for [following into a dive](#following-into-a-dive). Then `python3 step.py table test.csv.gz ble705=ble705.pkl ble508=ble508.pkl` and so on in the order of [the count](dive-step/count.txt), and `python3 step.py table development.csv.gz ble384=ble384.pkl`. The followers laid into recordings need the clicks too: `python3 plant.py clicks ble384.pkl WORK planted.csv` and `python3 blind.py ble384.pkl WORK blind.csv`, for the other recorders `python3 kinds.py plant planted-kinds.csv ble508=ble508.pkl=WORK ...` and `python3 kinds.py blind blind-kinds.csv ble508=ble508.pkl=WORK ...`. No step needs a manual decision.
+
 ## Birth and remote repeated locations
 
 [T-993 follow-up](../theories/current/birth-endings.md#sensitivity-to-repeated-locations)
@@ -33595,6 +33782,54 @@ Group by variant, then unit. The same events recur in diagnostics.
 log contrast. `constant`, `base` and `full` are probabilities.
 The last two columns are per-event squared errors. Slopes in
 the log are on the original input scale before clipping.
+
+## The common depth at other places
+
+[Page](../discoveries/shared-depth-elsewhere.md). [Plan](depth-elsewhere/plan.md). Without the audio, two minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/depth-elsewhere
+python3 elsewhere.py score elsewhere.csv
+python3 elsewhere.py score escarpment.csv
+python3 elsewhere.py power escarpment.csv elsewhere.csv
+python3 after.py escarpment.csv elsewhere.csv unchecked.csv
+python3 after.py next escarpment-halves.csv elsewhere-halves.csv
+python3 size.py check size-escarpment.csv
+python3 figure.py escarpment.csv elsewhere.csv depth-elsewhere.png
+```
+
+The first command is the planned test. Expect **+0.43 (+0.27 to +0.58)** and **+0.37 (+0.18 to +0.54)** less strangers at the same place ([output](depth-elsewhere/test.txt), [Blake Escarpment](depth-elsewhere/escarpment.txt), [power](depth-elsewhere/power.txt), [checks after the score](depth-elsewhere/after.txt), [before and after minute 4](depth-elsewhere/next.txt), [size](depth-elsewhere/size.txt)). `size.py` needs scipy.
+
+**From the audio.** Make the clicks and tracks of each recorder with [`adeon/scan.py`](adeon/scan.py) and pass them through `echo_check.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Then `python3 elsewhere.py table elsewhere.csv sav505=sav505.pkl` and so on in the order of [the count](depth-elsewhere/count.txt). `after.py halves` and `after.py twins` take the same tracks. For the sizes, `python3 size.py pull OUT ble384=ble384.pkl=WORK` reads the sound again (840 recordings in ten minutes) and `python3 size.py table size-escarpment.csv ble384=ble384.pkl=OUT` writes the table. It works for recordings at 16 kHz, not for those of 2017 to 2018 at 8 kHz. `unchecked.csv` comes from tracks that did not go through `echo_check.py`. No step needs a manual decision.
+
+### The shared depth by distance
+
+[Page](../theories/failed/depth-by-distance.md). [Plan](depth-by-distance/plan.md). Without the audio, two minutes with Python 3.11 and numpy:
+
+```sh
+cd experiments/depth-by-distance
+python3 distance.py score test
+python3 distance.py score development
+python3 distance.py power
+python3 after.py
+python3 same_time.py
+python3 recount.py
+```
+
+The first command is the planned test. Expect **+0.13 (-0.03 to +0.55), NOT CONFIRMED** ([output](depth-by-distance/test.txt)). The last one shares no code with it and gives +0.128. The table of whales comes from the same tracks as above: `python3 whales.py whales.csv ble384=ble384.pkl` and so on in the order of the table.
+
+### The stop of a newcomer
+
+[Page](../theories/failed/newcomer-depth.md). [Plan](newcomer-depth/plan.md). Without the audio, one minute with Python 3.11, numpy and scipy:
+
+```sh
+cd experiments/newcomer-depth
+python3 newcomer.py score test.csv
+python3 newcomer.py score development.csv
+python3 after.py development.csv test.csv
+```
+
+Expect a slope of **+0.17 (-0.11 to +0.51), NOT CONFIRMED** and +0.50 (+0.21 to +0.69) for the first seasons. `python3 newcomer.py power test.csv` takes ten minutes. The tables come from the same tracks: `python3 newcomer.py table test.csv ble508=ble508.pkl` and so on in the order of [the count](newcomer-depth/count.txt).
 
 ## Click eleven and vertical movement
 
@@ -38278,6 +38513,38 @@ grep '^transfer ' "$D/counts.log"
 
 Expect identical pair rows. Fields give unit, IDs, first and last dates, length, two types, four sample sizes by day then ID, twice the ordering score, survival of every deletion and strict opposition. Expect 11 pairs, 9 robust orders, 7 strict oppositions and one later J pair appearing in both views. Only the main calculation does the exploratory permutations. The permuted rows give ordering, calculation, draw count, mean and count at least as high as observed. Use the fraction rows (22 and 17 of 999). The float rows reproduce the first submission (21 and 16).
 
+## The pace of the hour
+
+[Page](../discoveries/pace-of-the-hour.md). Plans: [first](gulf-pace/plan.md), [second](gulf-pace/plan-more.md), [time of day](gulf-pace/plan-day.md), [ships and air guns](gulf-pace/plan-sound.md). Without the audio, two minutes with Python 3.11, numpy, numba and matplotlib:
+
+```sh
+cd experiments/gulf-pace
+python3 pace.py score . canyon2019 slope2019
+python3 more.py score .
+python3 selves.py . rest2018 canyon2019 slope2019
+python3 atlantic.py score ble508
+python3 day.py score
+python3 sound.py score rest2018 canyon2019 slope2019
+python3 hours.py . rest2018 canyon2019 slope2019
+python3 breaks.py . rest2018 canyon2019 slope2019
+python3 heard.py score . rest2018 canyon2019 slope2019
+python3 after.py . rest2018 canyon2019 slope2019
+python3 review.py
+python3 dolphins.py score . unfiltered
+python3 recount.py . rest2018 canyon2019 slope2019
+python3 figure.py . gulf-pace.png rest2018 canyon2019 slope2019
+```
+
+The first two are the planned tests. Expect **TOO FEW DAYS** from the first. From the second, under "new hours", expect **A +0.52 (+0.30 to +0.69)**, **B +0.09 (-0.02 to +0.19), not confirmed**, and **C +0.30 (+0.06 to +0.44)**. `selves.py` gives after 10 minutes **itself +0.44, companion +0.48**. Outputs: [first plan](gulf-pace/test.txt), [second plan](gulf-pace/test-more.txt), [itself and companion](gulf-pace/selves.txt), [beside Blake Escarpment](gulf-pace/atlantic.txt), [time of day](gulf-pace/day.txt), [ships and air guns](gulf-pace/sound.txt), [the hour](gulf-pace/hours.txt), [crossing angles and gone whales](gulf-pace/breaks.txt), [lost clicks](gulf-pace/heard.txt), [other checks](gulf-pace/after.txt). Files ending in `-development.txt` are the same for the first files of 2018 (`canyon2018`). Power: [first plan](gulf-pace/power-development.txt), [second plan](gulf-pace/power-more.txt). Counts before the scores: [first](gulf-pace/count.txt), [second](gulf-pace/count-more.txt).
+
+**From the audio**, about 1.5 TB streamed and not kept, some nine hours on four cores:
+
+```sh
+python3 scan.py 2018 canyon C18 && python3 scan.py 2019 canyon C19 && python3 scan.py 2019 slope S19
+```
+
+Move the files of [the first draw](gulf-pace/first-files.txt) out of `C18` into a folder `first`. Then run `python3 tracks.py FOLDER SITE .` for `first canyon2018`, `C18 rest2018`, `C19 canyon2019` and `S19 slope2019`, and `python3 heard.py table FOLDER . SITE` for each. The tables of `ble508` come from the tracks of [`adeon/scan.py`](adeon/scan.py) with `python3 atlantic.py tables`. For the low sound run `python3 noise.py SITE N`, which reads the 224 files with whales again, and `python3 sound.py table N SITE`. [Size and MD5 of all files](gulf-pace/inputs.csv). No step needs a manual decision.
+
 ## May deadline
 
 [T-558](../theories/failed/may-deadline.md) searches the waveform for
@@ -42728,6 +42995,12 @@ python3 -I experiments/coda-hush/score.py "$D"
 Expect "READING: no change of more than 8 points" at the end. Without the 12 files the program prints the score and its first three controls, then stops.
 
 **Where the tables come from.** 42 of the 46 were text here already. The four large ones hold 423 of the 451 cases. The score was first run on the files of #1171, pinned in [beat-pace.sha256](beat-pace.sha256) and stored only in that fork. The text here is not a copy of them: on 23 December 2026 we made the four again with [beat_clicks.py](beat_clicks.py) from 899 one-minute files of NOAA (167 GB pass through, 20 GB stay, see [Side by side](#side-by-side)), and they do **not** match those hashes. The number of clicks agrees with a reviewer's count of the pinned ones (472,537 with the 42 text tables), and so do the click times and directions of all 3,562 tracks that [beat-pace-trains.txt](beat-pace-trains.txt) lists for three of the four. The primary score is the same digit for digit. A second session of the same agent rebuilt them from a separate download and got the same clicks.
+
+## Side by side, the 4 ms limit
+
+[Results](travel-time-limit/results.md) · [plan](travel-time-limit/plan.md) · [settled before scoring](travel-time-limit/before-scoring.md) · [outside programs](travel-time-limit/outside/) · [on the page](../theories/current/side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold) · [#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549). Which planted pushes the score of [Side by side](#side-by-side) misses if the sound takes extra time, or if only one whale pushes. Runs from this repository alone in about ten minutes with 8 processes, with the [commands and expected output](travel-time-limit/results.md#repeat-it) on the page.
+
+**Correction for one whale, 24 December 2026.** [Results](travel-time-limit/nearest/results.md) · [plan](travel-time-limit/nearest/plan.md) · [settled before scoring](travel-time-limit/nearest/before-scoring.md) · [outside programs](travel-time-limit/nearest/outside/) · [table by cell](travel-time-limit/nearest/table.csv). Three meanings of "the nearest whale", and how many clicks each push reached. About 18 minutes with 8 processes, from this repository alone, with its own [commands and expected output](travel-time-limit/nearest/results.md#repeat-it).
 
 ## After another whale's coda
 
@@ -49775,6 +50048,35 @@ Brier scores.
 A post-score case audit is in the [failed-theory page](../theories/failed/w01-listener-start.md#case-audit-after-the-score).
 It does not change the frozen verdict.
 
+## W01 Focal cue and the wearer's next start
+
+[T-2553](../theories/failed/w01-focal-listener.md) uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV. Both scripts
+check SHA-256 and use only the Python standard library. From the
+repository root:
+
+```sh
+python3 -I experiments/w01_focal_listener.py "$D/S19A/retagged.csv"
+python3 -I experiments/w01_focal_listener_check.py "$D/S19A/retagged.csv"
+python3 -I experiments/w01_focal_listener.py "$D/S19A/retagged.csv" --review
+```
+
+The [plan](w01-focal-listener-plan.md) was frozen at `f5e17af37` before
+any wearer latency was computed. Expect 329 disputed non-wearer calls,
+36 trigger opportunities and 421 peer opportunities, then 17 scored
+triggers and 112 scored peers. Descriptive equal-date gain **−0.02164**
+on five scored dates, shuffle *p* 1.000, matched peer-minus-trigger
+**+0.22861**, bound −0.01095, verdict `evidence gap`. Later dates have
+0 scored triggers. The checker reprints the same counts, date MAEs and
+matched sign. After review, applying the disputed-credit screen to
+wearer codas as well leaves 16 scored triggers, 103 scored peers and
+gain −0.02254. The `--review` command also checks the 15 distinct
+peer starts behind 112 windows. One of 11 matched-start omissions
+reverses the descriptive contrast to −0.13171. Requiring likely tag
+attachment with the [T-1632 table](behaviour-labels/deployments.csv)
+leaves 13/85 or 12/76 with both roles screened. The evidence-gap
+verdict is unchanged.
+
 ### W01 pre-confirmation selection audit (#1915)
 
 [Plan](w01-preconfirmation-plan.md) · [result](w01-preconfirmation.md) · [T-463](../theories/failed/w01-listener-start.md#pre-confirmation-selection-audit).
@@ -51563,3 +51865,79 @@ python3 -I experiments/overlap-suite/core.py --selftest
 python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
+
+## Forecasting across excluded clicks
+
+[T-2568 report](../theories/failed/forecast-mask.md) · [Rules and clocks](forecast-mask/plan.md)
+· [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+
+Get `clall.txt` from Related Files in Tiago A. Marques's
+[supplement at f35af43](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
+Set `D` to its directory outside the repository. Python 3.11+ with NumPy
+(tested on 3.12.14 and 2.3.5). Both programs check the SHA-256 in the plan.
+There are no manual choices after download.
+
+```sh
+python3 -I experiments/forecast-mask/audit.py "$D/clall.txt"
+python3 -I experiments/forecast-mask/check.py "$D/clall.txt"
+```
+
+Expect `total 18218 6218 5583 5000 4968`. The first three gains on
+`all dates` are +1.882922, −1.289793 and −1.208213 points. Each Y marks
+a pass, first overall then in omission order. The wider intact refit
+gives −0.103230% on 6,126 rows. With 090 and 091 pooled it gives
+−0.101110%. The last two sections move the clocks by −2 and +2 seconds.
+Add `--cases` to the first command for every signed squared-error saving
+by directed pair and zero-based history bin. A negative value is a miss.
+The second program reconstructs the main gains independently with binary
+search, hand-interpolated quartiles and augmented least squares. Both start
+from the released table. Neither reconstructs the sounds.
+
+## The next collection
+
+[T-2551](../theories/current/next-collection.md) · [plan](next-collection/plan.md) · [program](next-collection/nextsea.py), [counts](next-collection/counts.txt), [made-up worlds](next-collection/test.txt), [score](next-collection/output.txt) · [after the score](next-collection/attack.py), [output](next-collection/attack.txt) · [second count](next-collection/check.py), [output](next-collection/check.txt) · [two open details](next-collection/open_choices.py), [output](next-collection/open_choices.txt) · [all open rules](next-collection/method_choices.py), [output](next-collection/method_choices.txt) · by the reviewing agent: [recount](next-collection/review_check.py), [output](next-collection/review_check.txt), [further checks](next-collection/review_attack.py), [output](next-collection/review_attack.txt). Python 3.11 or newer, standard library only.
+
+`$D` holds the files at the paths listed at the top of `nextsea.py`, and `joyce-bahamas-4989990/TAGS.csv`. Where to get them: [S2551G](../SOURCES.md#s2551g-gulf-of-mexico-positions), [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) (`gps.csv`), [S2551B](../SOURCES.md#s2551b-bahamas-positions), [S2551A](../SOURCES.md#s2551a-azores-modelled-tracks).
+
+```sh
+python3 -I experiments/next-collection/nextsea.py counts "$D"
+python3 -I experiments/next-collection/nextsea.py test "$D"      # about a minute
+python3 -I experiments/next-collection/nextsea.py score "$D"
+python3 -I experiments/next-collection/attack.py "$D"
+python3 -I experiments/next-collection/check.py "$D"
+python3 -I experiments/next-collection/open_choices.py "$D"
+python3 -I experiments/next-collection/method_choices.py "$D"
+python3 -I experiments/next-collection/review_check.py "$D"
+python3 -I experiments/next-collection/review_attack.py "$D"
+```
+
+Expect `steps of all pairs that report together: 3469, of them within 20 km: 911`, `VERDICT UNDECIDED` and `outside the Gulf of Mexico, 6 seasons: average +0.90 (+0.71 to +0.97)`. Each output matches the committed file byte for byte. `nextsea.py` stops if an input has another hash. Fixed seeds, no manual step.
+
+## Position in a sparring video
+
+[T02 · #2548](../theories/failed/sparring-view.md) · [Rules](sparring-view-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring) · [Checked files](sparring-view.sha256). Tested with Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external data directory and run
+
+```sh
+base=https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/
+tr -d '\r' < experiments/sparring-view.sha256 | while read -r digest file; do
+  mkdir -p "$D/$(dirname "$file")" || exit 1
+  curl --fail --location --proto '=https' "$base$file" -o "$D/$file" || exit 1
+done || exit 1
+python3 -I experiments/sparring_view.py "$D"
+```
+
+No manual scoring. The script verifies all three hashes. In the primary scenes expect 82 and 14 scored decisions. With equal scene weights, holding position gives 1.974024°, context 2.070457° and the update 2.046618°. The deletion check uses 60 cue endpoints and 84 target marks. Expect `primary failed`.
+
+## Who comes next
+
+[T-2467](../theories/failed/who-comes-next.md) · [Plan](who-comes-next/plan.md) · NumPy, with pandas and SciPy for the second program. Input: `Unit_presence_absence.csv` of [S120](../SOURCES.md#s120-dominica-pulse-intervals), SHA-256 checked by the program.
+
+```sh
+E=experiments/who-comes-next
+for w in IND IND-BOAT WINDOW PAIR3 PAIR5 PAIR10; do python3 -I $E/gate.py Unit_presence_absence.csv $w 200 2312; done
+python3 -I $E/score.py Unit_presence_absence.csv
+python3 -I $E/posthoc.py Unit_presence_absence.csv
+python3 -I $E/check.py Unit_presence_absence.csv
+```
+
+Expect 187/377 for MARKOV_k from both programs and 30 SUPPORTED of 200 for WINDOW. Each world takes about a minute, the rest a few seconds. `posthoc.py` was written after the score.
