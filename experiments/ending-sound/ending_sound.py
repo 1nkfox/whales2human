@@ -124,8 +124,8 @@ def study(clip, row, calls, clips):
         a, b = i - 480, min(n, i + 480 + copy.shape[1])
         z = y[:, a:b].copy()
         z[:, i - a - A:i - a - A + copy.shape[1]] += copy
-        q, _ = compare(z, pieces[:-1])
-        return q[:, i - a - 40:i - a + 41].max() >= ALIKE
+        q, level = compare(z, pieces[:-1])
+        return ((q.max(0) >= ALIKE) & (level > call - QUIETER))[i - a - 40:i - a + 41].any()
     late = np.linspace(at[-1] + int(.0125 * RATE) + A, n - int(.004 * RATE) - copy.shape[1], 120).astype(int)
     free = int((PULSES + .0006) * RATE)
     between = [i for i in range(at[0] + free, at[-1] - free, 240) if np.abs(at - i).min() >= free]          # every 2 ms
