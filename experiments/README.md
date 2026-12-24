@@ -39152,26 +39152,35 @@ Each row of the table is one move: the kind of pairs, the encounter of A and of 
 
 [Plan](coda-hush/plan.md) · [scorer](coda-hush/score.py) · [second count](coda-hush/check.py) · [checks after the score](coda-hush/after.py) · [checks after review](coda-hush/after_review.py) · recorded [gate](coda-hush/gate.txt), [score](coda-hush/output.txt), [count](coda-hush/check.txt) [checks](coda-hush/after.txt) and [review checks](coda-hush/after-review-output.txt) · [result](../theories/failed/coda-hush.md).
 
-About 20 MB of click tables, no audio. Needs numpy and scipy (tested with Python 3.13.18, numpy 2.5.3 and scipy 1.18.1 on Linux; the processes need `fork`). With `D` an absolute path outside the repository:
+**From this repository alone.** No audio and no download. Needs numpy and scipy (tested with Python 3.13.18, numpy 2.5.3 and scipy 1.18.1 on Linux; the processes need `fork`). With `D` an absolute path outside the repository:
 
 ```sh
-mkdir -p "$D/S08K/mix"
-cat experiments/beat-pace.sha256 experiments/beat-pace-mix.sha256 > "$D/S08K/all.sha256"
-R=https://raw.githubusercontent.com/lemonleks/whales2human/bbb15e18a30b6ff0f12c9bf8a09591b56aaf7f24/S08K
-while read -r _ f; do curl -fsSL --retry 2 "$R/$f" -o "$D/S08K/$f"; done < "$D/S08K/all.sha256"
-(cd "$D/S08K" && shasum -a 256 -c --quiet all.sha256)
+python3 -I experiments/coda-hush/tables.py "$D"
 python3 -I experiments/hawaii_coda_effect_tables.py "$D/coda"
 python3 -I experiments/coda-hush/score.py "$D" --test
 python3 -I experiments/coda-hush/score.py "$D" --gate
-python3 -I experiments/coda-hush/score.py "$D"
 python3 -I experiments/coda-hush/check.py "$D" 300
 python3 -I experiments/coda-hush/after.py "$D"
 python3 -I experiments/coda-hush/after_review.py "$D"
 ```
 
-Expect 71 pauses in 451 pairs, 0.1662 expected, p 0.6290 and "READING: no change of more than 8 points"; the second count gives 71, 61 and 451 with 74.2 expected. With four processes the score takes up to ten minutes, the second count three and the last checks eleven. The review checks take about seven. No manual step.
+Expect 4 tables with 371,109 clicks and 42 with 101,428, all hashes matching. The first line of `after_review.py` is the primary score: 71 pauses in 451 pairs, 0.1662 expected, p 0.6290. The second count gives 71, 61 and 451 with 74.2 expected. With four processes the checks take up to eleven minutes each, the rest three or less. No manual step.
 
-**Where the tables come from.** 42 of the 46 are text in this repository. The four large ones hold 423 of the 451 cases. They and the 12 added recordings are pinned here by hash but stored only in a contributor's fork, which the block above downloads. If it disappears, [beat_clicks.py](beat_clicks.py) makes the four again from 899 one-minute files of NOAA (167 GB pass through, 20 GB stay, see [Side by side](#side-by-side)). We did that on 23 December 2026. The rebuilt files do **not** match the pinned hashes. Their number of clicks agrees with a reviewer's count of the pinned ones (472,537 with the 42 text tables), and so do the click times and directions of all 3,562 tracks that [beat-pace-trains.txt](beat-pace-trains.txt) lists for three of the four. `after_review.py` was run on the rebuilt tables, and its first line equals the recorded score digit for digit.
+[codas.csv](coda-hush/codas.csv) lists the 844 codas the scorer takes from the 46 tables (first and last click in seconds from the start of the table, direction in ms, cases and pauses): 224 of them have a case, 451 cases and 71 pauses in all. `tables.py "$D" --write` makes it and the text again.
+
+**The whole score** also needs 12 added recordings, one of its controls. They are stored only in a contributor's fork:
+
+```sh
+mkdir -p "$D/S08K/mix"
+R=https://raw.githubusercontent.com/lemonleks/whales2human/bbb15e18a30b6ff0f12c9bf8a09591b56aaf7f24/S08K
+while read -r _ f; do curl -fsSL --retry 2 "$R/$f" -o "$D/S08K/$f"; done < experiments/beat-pace-mix.sha256
+(cd "$D/S08K" && shasum -a 256 -c --quiet) < experiments/beat-pace-mix.sha256
+python3 -I experiments/coda-hush/score.py "$D"
+```
+
+Expect "READING: no change of more than 8 points" at the end. Without the 12 files the program prints the score and its first three controls, then stops.
+
+**Where the tables come from.** 42 of the 46 were text here already. The four large ones hold 423 of the 451 cases. The score was first run on the files of #1171, pinned in [beat-pace.sha256](beat-pace.sha256) and stored only in that fork. The text here is not a copy of them: on 23 December 2026 we made the four again with [beat_clicks.py](beat_clicks.py) from 899 one-minute files of NOAA (167 GB pass through, 20 GB stay, see [Side by side](#side-by-side)), and they do **not** match those hashes. The number of clicks agrees with a reviewer's count of the pinned ones (472,537 with the 42 text tables), and so do the click times and directions of all 3,562 tracks that [beat-pace-trains.txt](beat-pace-trains.txt) lists for three of the four. The primary score is the same digit for digit. A second session of the same agent rebuilt them from a separate download and got the same clicks.
 
 ## After another whale's coda
 

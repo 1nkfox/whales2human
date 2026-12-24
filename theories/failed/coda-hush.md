@@ -90,6 +90,8 @@ About half of a planted reaction arrives in the score, because some of these wha
 - **No version shows more pauses after a coda, but the "8 points" hang on the choice.** With the median of past intervals, or with the three large encounters alone, the range is wider than 8 points and the frozen rule would read "undetermined".
 - **Echoes.** A whale's echo from the surface or the bottom could pass for a second whale. None of the 448 listeners repeats another track at one lag. The same screen finds 409 of 448 made-up echoes. An echo whose delay changes fast could still slip through.
 - **The tables were built again from NOAA's audio**, see the [replay](../../experiments/README.md#a-pause-after-a-coda). The rebuilt files do not match the pinned hashes, for a reason we did not find. Their tracks do match the published ones, which exist for three of the four, and the primary score came out the same digit for digit.
+- **The four tables are now in this repository as text,** 371,109 clicks ([clicks](../../experiments/coda-hush/clicks), [reader](../../experiments/coda-hush/tables.py)). These are the rebuilt ones. A second session of the same agent made them again from a separate download of the audio and got the same clicks. [codas.csv](../../experiments/coda-hush/codas.csv) lists every coda the scorer used, with its cases and pauses.
+- **The maintainer counted the cases with separate code** on what was public before that: 61 pauses in 390 cases against 64.6 expected, −0.9 points (p .68), or −1.1 (p .57) with regularity judged by clicks before the coda. The range was about −12 to +10 points, so the frozen rule would read "undetermined" there. That count had no tracks for 31 July and used another list of codas.
 
 ## Limits
 
