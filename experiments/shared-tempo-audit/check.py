@@ -1,5 +1,6 @@
 """Second construction from S01 and direct fits with T-269. Same analyst."""
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
 import csv
 from hashlib import sha256
 import math
@@ -52,11 +53,12 @@ def reconstruct(path, i, common, a, b):
     return recs
 
 
-def check(path, schedule, i, design, complete):
+def check(path, schedule, i, design, complete, pairs_only=False):
     name, common, a, b, variants = design
     recs = reconstruct(path, i, common, a, b)
     by_row = {c["row"]: c for calls in recs.values() for c in calls}
-    cases = t269["collect"](recs, t269["DEV"], lambda tag: None, Counter())
+    counts = Counter()
+    cases = t269["collect"](recs, t269["DEV"], lambda tag: None, counts)
     u, shared, separate = schedule.random_inputs(i)
     state = shared if common else separate
     z, end = schedule.simulate(u, state, a, b)
@@ -84,14 +86,22 @@ def check(path, schedule, i, design, complete):
                                    rtol=0, atol=1e-8)
         folds = t269["folds"](dict.fromkeys(t269["DEV"], use))
         fit = fast["Fits"](base, cue, y, day)
-        assert fit.positive == (t269["coefficient"](use) > 0)
+        coefficient = t269["coefficient"](use)
+        assert fit.positive == (coefficient > 0)
 
         def direct(order):
             return np.array([b0 - b1 for b0, b1, _, _ in
                              t269["lodo"](folds, order).values()])
 
         obs = direct(None)
-        np.testing.assert_allclose(obs, fit.gains(cue)[0], rtol=0, atol=1e-8)
+        gains = fit.gains(cue)[0]
+        np.testing.assert_allclose(obs, gains, rtol=0, atol=1e-8)
+        if pairs_only:
+            assert variant == "published"
+            return len(use), float(np.max(np.abs(obs-gains)))
+        if name == "shared" and variant == "published":
+            print(i, "shared", dict(sorted(counts.items())),
+                  f"coefficient {coefficient:.6f} gain {obs.mean():.9f}")
         count = 1000 if complete and variant == "published" else 3
         ranks = []
         for turn, keys in [(False, day), (True, groups)]:
@@ -114,9 +124,25 @@ def check(path, schedule, i, design, complete):
               count, "exceedances", *ranks, flush=True)
 
 
+def primary(item):
+    path, i = item
+    schedule = fast["Schedule"](path)
+    return [check(path, schedule, i, design, False, pairs_only=True)
+            for design in fast["DESIGNS"][:2]]
+
+
 if __name__ == "__main__":
     path = Path(sys.argv[1])
     schedule = fast["Schedule"](path)
+    if sys.argv[2:] == ["--all-pairs"]:
+        # Additional post-score verification of the two primary designs.
+        with ProcessPoolExecutor(max_workers=3) as pool:
+            results = list(pool.map(primary, ((path, i) for i in range(1000)), chunksize=4))
+        for name, rows in zip(("private", "shared"), zip(*results)):
+            sizes, errors = zip(*rows)
+            print(name, len(rows), "studies", sum(sizes), "pairs checked",
+                  "largest absolute date gain difference", f"{max(errors):.3g}")
+        sys.exit(0)
     for design in fast["DESIGNS"]:
         check(path, schedule, 0, design, design[0] == "both")
     if len(sys.argv) > 2:

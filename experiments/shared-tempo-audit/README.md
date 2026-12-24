@@ -70,8 +70,11 @@ Save the [pinned S01 CSV](https://raw.githubusercontent.com/Project-CETI/sw-comb
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 -B -I experiments/shared-tempo-audit/run.py "$S01" --jobs 4
 python3 -B -I experiments/shared-tempo-audit/check.py "$S01" 5
+python3 -B -I experiments/shared-tempo-audit/check.py "$S01" --all-pairs
 ```
 
 [run.py](run.py) eliminates the baseline block of the ridge equations to refit each added cue efficiently. Within-date permutations preserve its training variance. [check.py](check.py) independently regenerates calls, uses the [original corrected code](../tempo_following.py) to select pairs and fit models directly, and checks inputs, gains and order constraints. Both calculations share the same permutation orders. The check covers all 11 variants of study 0, plus study 5 under shared pace. It compares all 2,000 draws for the unmodified tests in study 0 with both mechanisms and study 5 with shared pace alone. Other checks compare three draws per control. Agreement tolerance is 1e−8.
 
-Codex designed, coded, ran and checked this audit. The second calculation checks implementation by the same analyst. It supplies no independent biological evidence. The [original plan commit](https://github.com/DenisSergeevitch/whales2human/pull/2712/commits/314cd853d1d714f85ad73a7fa7cdc743aa68b405) predates scoring. No decision or scoring rule changed.
+The optional last command adds a **post-score** check. It rebuilds all 1,000 private and 1,000 shared studies without copying, compares pair identities, features and the sign of the pooled slope, and directly fits each held-out date before permutation. All 759,788 private and 759,680 shared pair comparisons matched. These totals count repeated simulations on the same starts.
+
+Codex designed, coded, ran and checked this audit. The second calculation checks implementation by the same analyst. It supplies no independent biological evidence. The [original plan commit](https://github.com/nekutsy/whales2human/blob/314cd853d1d714f85ad73a7fa7cdc743aa68b405/experiments/shared-tempo-audit/plan.md) predates scoring. No decision or scoring rule changed.
