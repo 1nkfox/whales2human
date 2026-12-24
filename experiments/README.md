@@ -1619,6 +1619,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1188 · Rhythm change within young callers](rhythm-maturation.md)
 
+[T-2163 · Separating eight shuffled clicks without prefixes](id-blindpartition.md)
+
 [T-1399 · Within-click delays and catalogue ID](id-pulse.md)
 
 [T-1205 · Linking events across receivers](id-tracks.md)
