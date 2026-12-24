@@ -65,3 +65,9 @@ Part 1 gave 10 suspects out of 1,216 numbers. That is too few to read 150 of, an
 **Predictions:** 4. Between 3 and 15 of the 300 are stale. 5. At most three of these carry a conclusion that does not survive.
 
 Every sentence marked stale is read a second time from the full pages before it is reported.
+
+## Part 3, added 2026-12-24 after reading parts 1 and 2, before its search was run
+
+While checking part 2, one stale number turned up that part 1 had passed: `surface-opening.md`, line 159, gives a median of 7.9 s for #1428, which now says 4.3 s. The old number still stands on that page beside its correction, as our rules ask. Part 1 took it for a number of today.
+
+**Search:** the numbers of part 1 that stand on the quoted page today, but there only in lines that speak of a correction or an earlier version (`corrected`, `correction`, `first version`, `earlier version`, `first score`, `first report`, `frozen score`, `withdrawn`, `superseded`, `before review`, `had said`, `in place of`, `instead of`, `was`/`were` before a number in brackets). All of them are read, with the marks of part 1. No prediction: one case is known.
