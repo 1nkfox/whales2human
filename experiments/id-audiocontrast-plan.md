@@ -1,14 +1,14 @@
 # Does the shared-reference deficit persist on identical comparisons?
 
 Exploratory for @alitsvin on the same nine 2005 dates. Known results
-include audiosharedref 9a9e2390b (73.42%) and stronger separate-component
-audiolink results. Audiotimebias c5a958837 checked clock availability,
+include audiosharedref 5bad5b878 (73.42%) and stronger separate-component
+audiolink results. Audiotimebias aba563aaa checked clock availability,
 audioassignment paired queries and audiobalance varied disjoint packs.
 Here match the two panels on query and alternative labels, then on one
 physical reference. No new caller evidence, listener or behavioral target.
 
 Use unmodified scored triples from audiolink 10b8baa60 after the
-ed615e7cd mask (2,656), and all 71 audiosharedref triples. Every role
+d85428cce mask (2,656), and all 71 audiosharedref triples. Every role
 passes the archive-wide same-date 2 ms exclusion. Both earlier
 references have the query type and counts with duration max/min
 ≤1.10. Shared references have at least 50 ms direct exact variable

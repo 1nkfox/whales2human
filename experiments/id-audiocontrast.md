@@ -48,13 +48,13 @@ reference calls with documented channels.
 
 ## Replay
 
-The script checks the #2141 components and three frozen tables from
-audiolink 10b8baa60, audioscreen ed615e7cd and audiosharedref 9a9e2390b
+The script checks the [#2534 components](id-audiolink.md#scope-and-replay) and three frozen tables from
+audiolink 10b8baa60, audioscreen d85428cce and audiosharedref 5bad5b878
 using the same Dominica Sperm Whale Project recordings and labels via
 Paradise et al. [S07](../SOURCES.md#s07-wham-clips) and Sharma et al.
 [S01](../SOURCES.md#s01-dominica-dialogues). An independent calculation
 reweights unique triples for both matched profile means.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_audiocontrast.py ../inputs ..
+python3 -IB experiments/id_audiocontrast.py ../inputs
 ```

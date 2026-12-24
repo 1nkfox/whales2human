@@ -52,6 +52,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Same-recording alternatives](id-audiosharedref.md) yield 73.42% for profile versus 58.33% for level across 71 comparisons using eight reference pairs. Removing February 3 reverses the lead. All involve 5560.
 
+[Matched reference substitutions](id-audiocontrast.md) reduce the separate-versus-shared gap to 12.66 percentage points on common queries and label pairs. Omitting January 23 reverses its direction.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466
