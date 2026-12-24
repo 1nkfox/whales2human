@@ -33,6 +33,10 @@ Two other definitions of kind, click count only and a finer limit for a long gap
 
 Before scoring, we planted known habits on the real timetable. If two calls by others cut the weight of a memory to 1/e, the test found it in 12 of 12 worlds. If it took four, in 2 of 12. It raised no false alarm for wear in 84 worlds. For pull it found only 6 of 24 planted effects, so P4 says little.
 
+## Followed by conversation
+
+*Added on 24 December 2026 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN).* @NikitaZhidkov [found](https://github.com/DenisSergeevitch/whales2human/pull/2595) that on the tag of 2 March 2015 the caller numbers start again in each conversation. This page followed them through whole files, so an old call of "number 2" could belong to another whale. [Run again by conversation](../../experiments/by-conversation/README.md), **every outcome above stays**: P1 +.118 (p .0005), P2 +.102 (p .011), wear and pull not shown. The count in the next section gets weaker, from +3.9 to +1.5 points, and its interval now contains zero.
+
 ## Do other voices make a caller repeat *more*?
 
 The planned direct count has a sign, and it pointed the other way. In the same recording, by the same caller and after a similar wait, the last kind was repeated **3.9 points more often** when another voice had called in between [+0.3, +6.1]. We do not claim this. All checks below came after the result.

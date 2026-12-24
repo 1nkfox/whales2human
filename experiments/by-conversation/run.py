@@ -91,10 +91,9 @@ def file(rows):
 
 many = {r: len({calls[i]["talk"] for i in idx}) for r, idx in files.items()}
 if "--check" in sys.argv:
-    check = load("call_memory_check")
     with file(cut()) as path:
         sys.argv = ["call_memory_check", path]
-        check.main()
+        load("call_memory_check")
     raise SystemExit
 print(f"{len(calls)} calls, {lost} without a row in S19A; files with more than one conversation: { {r: n for r, n in many.items() if n > 1} }")
 
