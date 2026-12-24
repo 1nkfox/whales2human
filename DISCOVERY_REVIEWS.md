@@ -1957,6 +1957,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1543](https://github.com/DenisSergeevitch/whales2human/pull/1543). No discovery changed. [T-1543](theories/failed/id-cabrera.md) The specificity check failed.*
 
+*Reviewed 2026-12-23 in [#2129](https://github.com/DenisSergeevitch/whales2human/pull/2129). No discovery changed. [T-2129](theories/failed/id-independentset.md) Day-level presence did not establish the caller.*
+
 *Reviewed 2026-12-22 in [#1423](https://github.com/DenisSergeevitch/whales2human/pull/1423). No discovery changed. [T-1423](theories/failed/id-presence.md) The repertoire advantage failed.*
 
 *Reviewed 2026-12-21 in [#1067](https://github.com/DenisSergeevitch/whales2human/pull/1067). No discovery changed. [T-1067](theories/failed/spectrum-phase.md) — Recent motion was tested against caller labels. No listener claim follows.*
