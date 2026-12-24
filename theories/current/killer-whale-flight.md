@@ -1,6 +1,6 @@
 # T-2592 · Killer whales got away faster during a playback, but the pilot whale sound is not shown to be the reason
 
-**Yes to a playback, kind open.** While pilot whale sounds were played, eight tagged killer whales each ended up on average about 400 m further away in 15 minutes than expected from their own ordinary swimming (+0.45 m/s, range +0.16 to +0.71, p = 0.002). Noise from the same loudspeaker also seemed to move them. The difference between the two sounds is not settled (+0.41 m/s, −0.05 to +0.88, five whales).
+**Yes to a playback, kind open.** While pilot whale sounds were played, eight tagged killer whales covered on average about 400 m more in 15 minutes, in a straight line, than expected from their own ordinary swimming (+0.45 m/s, range +0.16 to +0.71, p = 0.002). Noise from the same loudspeaker also seemed to move them. The difference between the two sounds is not settled (+0.41 m/s, −0.05 to +0.88, five whales).
 
 The gain was carried by four of the eight whales. Three swam as usual and one slowed down strongly. So how other whales would react remains open too: judged by the spread between whales, the range is −0.26 to +1.16 m/s.
 
@@ -83,14 +83,14 @@ So "away from pilot whales more than from noise" rests largely on one whale. The
 
 ## What it means here, and what it does not
 
-- **A yardstick.** A whole toothed whale answered a 15-minute broadcast with a few hundred metres of extra way, over minutes. The 0.15 s borrowed from trained dolphins is the time to a first movement and says nothing about this. A listener test that looks only at the first seconds would miss a reaction like this one; one that looks at 15 minutes needs to know the whale's ordinary swimming well (its spread is about 0.4 m/s).
+- **A yardstick.** A whole toothed whale answered a 15-minute broadcast with a few hundred metres of extra way, over minutes. The 0.15 s that the project borrows from trained dolphins is the reaction time of one animal in a learned task and says nothing about this. A listener test that looks only at the first seconds would miss a reaction like this one; one that looks at 15 minutes needs to know the whale's ordinary swimming well (its spread is about 0.4 m/s).
 - **May carry over to sperm whales:** the method, and the warning that one's own habits and any sound from a boat can pass for an answer.
 - **Does not carry over:** the size, the delay and the reason. This is another species hearing a rival species for 15 minutes, not a sperm whale hearing a coda of a second or two.
 - **Not shown:** that the whales knew the sound for pilot whales, were afraid, or that the sound and not the boat ahead of them was the cause. We did not run the paper's movement model again.
 
 ## What would settle it
 
-More whales with both sounds, in both orders. With noise moving the whales as here, five are too few. The place of the loudspeaker and positions every 30 seconds, which the paper's figures show but its tables lack, would give the direction and a real delay.
+More whales with both sounds, in both orders. With noise moving the whales as here, five are too few. The place of the loudspeaker and the second-by-second track, which the authors reconstructed but which their tables lack, would give the direction and a real delay.
 
 ## Replay
 
