@@ -7,6 +7,8 @@ In another program:      from frame import put_right;  d = put_right(loadmat(fil
                          Between two stays the published values remain. Roll, Aw and Mw stay as published: the repair of
                          the whole turn failed its checks. head of 106b, 114b and 119b is left alone, it needs the
                          compass repair of T-1613 first. There is no repair for 115b, leave it out: it says so on stderr.
+                         Never put this pitch or head together with the published roll: the three no longer describe one
+                         body, and a turn worked out from them is wrong (mix.py). Take A and M for that, or whole=True.
 Needs NumPy and SciPy. About half a minute.
 """
 import csv
@@ -76,7 +78,8 @@ def read(tag, every=True):
 
 
 def put_right(d, tag, table_=None, whole=False, every=False):
-    """A copy of a loaded S06 record with pitch and head from the turns of stays.csv. whole=True is the repair that failed."""
+    """A copy of a loaded S06 record with pitch and head from the turns of stays.csv, not to be used beside the published roll.
+    whole=True changes roll, Aw and Mw too. As a repair of the roll it failed its checks, but its fields belong together."""
     d, t = dict(d), np.arange(len(d["A"])) / float(np.asarray(d["fs"]).item())
     for k in ("Aw", "Mw", "pitch", "roll", "head"):
         d[k] = np.array(d[k], float)
