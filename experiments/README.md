@@ -30602,6 +30602,49 @@ excluding all surface pairs. The independent script reports a 14.000004
 to 14 sample change, minimum surface margins 40.768 and 13.615 m and
 a fifth-mark distance of 19.921875 vs 0 µs.
 
+## Which first click fits the tag wearer
+
+[T-2633 report](../theories/current/opening-pulse-pair.md) ·
+[First plan](opening-pulse-pair/plan.md) ·
+[Two post hoc checks](opening-pulse-pair/checks.md) ·
+[Independent count](opening-pulse-pair/check.py)
+
+Use CPython 3.12 (tested 3.12.10). Only the waveform check needs NumPy
+(2.5.3) and SciPy (1.18.1). Set `D` to a directory outside the checkout.
+Use the original bytes. The scripts verify the [tables](wearer-join.sha256)
+and [stereo files](stereo-caller-label.sha256) against the parent pins.
+
+- [Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues) at
+  [7228c8e](https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv)
+  in `$D/S01/DominicaCodas.csv`.
+- [Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment) at
+  [aab40e2](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+  in `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`.
+- [Paradise et al., S07](../SOURCES.md#s07-wham-clips) at
+  [a2e5d6d](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be)
+  in `$D/S07/`. Use 1204.wav through 1422.wav. File 1390 is verified
+  but has no joined row. For the table analysis alone, omit these files
+  and add `--table-only` to both `run.py` commands.
+- [S06](../SOURCES.md#s06-depth-and-posture) enters only through the
+  checked-in [attachment bounds](behaviour-labels/deployments.csv).
+
+```sh
+python3 -I experiments/opening-pulse-pair/run.py --test
+python3 -I experiments/opening-pulse-pair/run.py "$D" --details
+python3 -I experiments/opening-pulse-pair/check.py "$D"
+```
+
+Expect 262 starts, 219 scored, credits 190 / 130.5 / 126.5 for earlier
+calls / other dates / larger reading. Date means 0.918919 / 0.548711 /
+0.587368. The post hoc fixed ceiling is 0.640146. The one-click overlap
+is 110 of 120. Stereo support is 19/36 overall and 18/35 scored.
+`--details` lists every cue and target by S19A line, exclusion or credits
+(2 win, 1 tie, 0 loss), isolation, band membership and stereo decisions.
+The table programs should agree on all 14 date deletions and the digest
+`91bc83711c399710d3b707a097866f72094492458d85e3ade99a820c180ad9ae`
+over the ordered case lines joined with LF and no trailing newline.
+No manual scoring or downloads by the programs.
+
 ## Stereo caller label
 
 The [late-arrival echo-veto audit](stereo-path-veto/README.md#replay-and-credit) checks the registered waveform linkage against known copies of the recorded clicks. Its [post hoc margin replay](stereo-path-veto/README.md#wrong-donor-margin-sensitivity) admits 29 late trains on the same data, with zero past the 4 µs threshold and without own-click attribution.
