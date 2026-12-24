@@ -1,6 +1,6 @@
-# Historical frequency matches the 55 stable shape hits with one to spare
+# Historical frequency gets 56 hits on the same calls where shape gets 55
 
-[Plan af90a8a26](id-offerprior-plan.md) · [Code](id_offerprior.py) · [Queries](id-offerprior-queries.csv) · [Cell contrasts](id-offerprior-cells.csv) · [Names](id-offerprior-names.csv) · [Scores and omissions](id-offerprior-summary.csv) · [Slot selection](id-offerprior-selection.csv)
+[Plan de79d2f55](id-offerprior-plan.md) · [Code](id_offerprior.py) · [Queries](id-offerprior-queries.csv) · [Cell contrasts](id-offerprior-cells.csv) · [Names](id-offerprior-names.csv) · [Scores and omissions](id-offerprior-summary.csv) · [Slot selection](id-offerprior-selection.csv)
 
 **No stable cell can test which query gets which name.** All 1,600
 distinct reallocations of the issued name multisets within date,
@@ -46,8 +46,8 @@ the output mix. These comparisons condition on retrospective
 selected calls from Gero and colleagues. They cannot validate
 caller identity or standalone performance on rejected calls.
 
-Run with offerstable 235d13d77.
+Run with offerstable 97fd94db4.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_offerprior.py ../inputs ../research-id-offerstable/experiments/id-offerstable-queries.csv
+python3 -IB experiments/id_offerprior.py ../inputs experiments/id-offerstable-queries.csv
 ```

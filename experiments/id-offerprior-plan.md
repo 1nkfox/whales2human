@@ -1,6 +1,6 @@
 # Does name assignment help after the acceptance set is fixed?
 
-Local exploratory reuse for @alitsvin after offerstable (235d13d77)
+Local exploratory reuse for @alitsvin after offerstable (97fd94db4)
 and offermargin. Fourbalance compared frequency and recent modes
 on historical #2333 offers and common-history cells, withholding
 ties. [#1275](../theories/current/caller-by-type.md) permuted whole
@@ -34,4 +34,4 @@ for prediction. A name assignment lead needs positive excess over
 the matched shuffle on distinct dates and persistence after each
 date exclusion. No prospective identity inference.
 
-Run `../inputs/env/bin/python -IB experiments/id_offerprior.py ../inputs ../research-id-offerstable/experiments/id-offerstable-queries.csv`.
+Run `python3 -IB experiments/id_offerprior.py ../inputs experiments/id-offerstable-queries.csv`.
