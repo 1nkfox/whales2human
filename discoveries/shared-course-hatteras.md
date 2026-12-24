@@ -75,7 +75,7 @@ Without distances the second whale can be the first one again, further on. Water
 
 - **13 of 15 station-days come from one site**, and 63 of 77 pairs from two weeks, 28 June to 5 July and 3 to 7 October 2018.
 - **Whales close together in direction carry the result.** Pairs 12 to 20 degrees apart give +0.71, 20 to 30 degrees +0.49 (0.05 to 0.87), and beyond 30 degrees +0.37 (-0.33 to 0.98) from only 19 pairs.
-- **Food, a slope or a plan made earlier** can give whales a common course. None of this is tested here. HAT stands on the edge of the shelf, where whales may simply follow the slope. But a fixed route would show in whales of other days, and it does not.
+- **Food, a slope or a plan made earlier** can give whales a common course. None of this is tested here. HAT stands on the edge of the shelf, where whales may simply follow the slope. But a fixed route would show in whales heard more than 240 hours apart, and there at most +0.09 is left. One to three days apart the two later seasons still have +0.38 and +0.24.
 
 ## What to keep
 
