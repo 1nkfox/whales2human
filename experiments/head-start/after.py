@@ -1,5 +1,7 @@
 """Added after the score: how safe is the claim that half the listeners stopping with their companion is unlikely?
 
+SUPERSEDED by amended.py: its planted effects have fault 1 of amendment.md. Kept so that the first output can be repeated.
+
 after.py clall.txt    planted effects against the slope seen, and how often the 95% range wrongly shuts out a real habit
 """
 import os

@@ -257,6 +257,7 @@ def coverage(dates, rows):
           f"on {len({d for d, _ in many})} dates")
 
 
+# Superseded: uses the companion's real end, not its end in the dealt world. See amendment.md, fault 1.
 def plant(dates, rows, lengths, share, extend, rng):
     """In dealt hunts, a share of listeners ends 0 to 5 min after the companion's run ends."""
     out = {d: [x.copy() for x in lengths[d]] for d in lengths}
@@ -372,6 +373,7 @@ def main():
     print(f"\nby the frozen rule: {word}")
 
 
+# Superseded: uses later hunts of the day and weights that saw the left-out date. See amendment.md, faults 2 and 3.
 def forecast(rows, real, names, weight):
     """Mean of the whale's other scored hunts, with and without the head start. Slope from the other dates."""
     base, cue, gain = [], [], []
