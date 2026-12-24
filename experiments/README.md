@@ -49658,7 +49658,7 @@ S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_dep
 
 ## One name, one whale
 
-[T-2595](../theories/current/one-name.md) · [plan](one-name/plan.md) · [program](one-name/one_name.py), outputs [counts](one-name/counts.txt), [made-up whales](one-name/synth.txt), [score](one-name/output.txt) · [after the score](one-name/after.py), [output](one-name/after.txt) · [second count](one-name/check.py), [output](one-name/check.txt) · [reviewer's count](one-name/review_check.py), [output](one-name/review_check.txt) · [after the review](one-name/followup.py), [output](one-name/followup.txt). Inputs: the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues) and the table of [S19A](../SOURCES.md#s19a-retagged-deployment). Python 3.14.3 and NumPy 2.5.5, the last program standard library only. It uses `agreement_scale.py`, `joint_switch.py` and `tempo-agreement-windows/score.py` unchanged.
+[T-2595](../theories/current/one-name.md) · [plan](one-name/plan.md) · [program](one-name/one_name.py), outputs [counts](one-name/counts.txt), [made-up whales](one-name/synth.txt), [score](one-name/output.txt) · [after the score](one-name/after.py), [output](one-name/after.txt) · [second count](one-name/check.py), [output](one-name/check.txt) · [reviewer's count](one-name/review_check.py), [output](one-name/review_check.txt) · [after the review](one-name/followup.py), [output](one-name/followup.txt) · [whose row is cut](one-name/wearer.py), [output](one-name/wearer.txt). Inputs: the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues) and the table of [S19A](../SOURCES.md#s19a-retagged-deployment). Python 3.14.3 and NumPy 2.5.5, the last program standard library only. It uses `agreement_scale.py`, `joint_switch.py` and `tempo-agreement-windows/score.py` unchanged.
 
 ```sh
 S01="$D/S01/sperm-whale-dialogues.csv"; S19A="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
@@ -49668,6 +49668,7 @@ python3 -I experiments/one-name/after.py "$S01" "$S19A"                # about 3
 python3 -I experiments/one-name/check.py "$S01" "$S19A"
 python3 -I experiments/one-name/review_check.py "$S01" "$S19A"
 python3 -I experiments/one-name/followup.py "$S01" "$S19A"
+python3 -I experiments/one-name/wearer.py "$S01" "$S19A"               # about a minute
 python3 -I experiments/one-name/other_tags.py "$S19A"      # other_tags.txt
 python3 -I experiments/one-name/one_name.py synth "$S01" "$S19A" 200   # about 20 minutes
 ```

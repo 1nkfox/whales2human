@@ -4,7 +4,7 @@
 
 **Not across conversations, on the tag of 2 March 2015.** There the numbers of the whales without the tag start again at 2 in each conversation. So "number 2" is not one fixed whale. It seems to pass between two or three voices, and the same whale can be number 2 again later. One file of the dialogue table holds 31 such conversations.
 
-**One result leans on this: [T-1752](joint-switch.md), whether two voices change their kind of coda together.** Half of its 3,164 pairs contain a step from one conversation into another. Read by conversation, its planned "not shown" (p .75) becomes a borderline "found" (p about .045). **We do not claim that voices change together.** Cutting the files at wrong moments gives such a p in 25 of 100 draws.
+**One result leans on this: [T-1752](joint-switch.md), whether two voices change their kind of coda together.** Half of its 3,164 pairs contain a step from one conversation into another. With a conversation in place of a file, its planned "not shown" (p .75) becomes a borderline "found" (p about .045). **We do not claim that voices change together.** That reading also cuts the calls of the tag wearer, who is one whale throughout. If only the numbers of the *other* whales are read by conversation, p is **.30** ([added after the score](#why-the-new-p-of-04-is-no-finding)). And cutting the files at wrong moments gives a p below .05 in 25 of 100 draws.
 
 **Our own planned question is undecided.** We asked if the numbers hid a joint change on 2 March 2015. Read by conversation, the correlation there is −.005 (−.106 to +.093). That is neither the +.089 of the other dates nor clearly less.
 
@@ -78,6 +78,16 @@ It follows each number from one coda to the next and asks if two numbers change 
 
 ### Why the new p of .04 is no finding
 
+- **It appears only if the wearer's calls are cut too** (added on 24 December 2026, after the score). [T-2618](https://github.com/DenisSergeevitch/whales2human/pull/2618), a later study of ours, noticed this. The numbers that start again are those of the other whales. Number 1 is the wearer in every conversation, so there is no reason to break her row. Our plan took a conversation in place of a file, and that broke it. We ran the test again with the file as the unit and new numbers only where they are needed ([program](../../experiments/one-name/wearer.py), [output](../../experiments/one-name/wearer.txt)):
+
+  | Whose row is cut between conversations | Pairs | Correlation | p | 2 March 2015 alone |
+  | --- | ---: | ---: | ---: | ---: |
+  | Nobody's, as T-1752 | 3,164 | −.023 | .75 | −.060, p .95 |
+  | **Only the other whales'** | 1,897 | **+.013** | **.30** | −.045, p .87 |
+  | Only the wearer's | 2,768 | −.016 | .70 | −.060, p .95 |
+  | Everybody's, our planned reading | 1,590 | +.049 | .04 | −.005, p .51 |
+
+  So the restarted numbers alone do not turn T-1752: it stays "not shown". This is no proof of absence, and we did not test how well this reading finds a planted link. Our planned verdict for 2 March stays as scored, "undecided".
 - **Wrong cuts do nearly as well.** The planned control cuts the same files at as many other moments. On 2 March it gives −.017 on average, and 69 of 200 draws reach our −.005 or more. Over all dates (checked after the score) the average is +.038, and p is below .05 in 25 of 100 draws. Much of the change comes from cutting long files, not from cutting them at the right places.
 - **It is not independent.** The other dates were known to be positive, and they supply about half of the pairs.
 - **It is borderline.** With 20,000 rotations p is .044. Pauses in place of the annotators' conversations give .057 (cut at 10 s), .11 (20 s) and .39 (30 s).
@@ -148,6 +158,7 @@ python3 -I experiments/one-name/after.py "$S01" "$S19A"                 # chosen
 python3 -I experiments/one-name/check.py "$S01" "$S19A"                 # second count, same agent
 python3 -I experiments/one-name/review_check.py "$S01" "$S19A"          # the reviewer's count
 python3 -I experiments/one-name/followup.py "$S01" "$S19A"              # checks after the review
+python3 -I experiments/one-name/wearer.py "$S01" "$S19A"                # whose row is cut? after the score, a minute
 ```
 
 Needs NumPy (run with Python 3.14.3 and NumPy 2.5.5). [Counts](../../experiments/one-name/counts.txt) · [score](../../experiments/one-name/output.txt) · [later checks](../../experiments/one-name/after.txt) · [after the review](../../experiments/one-name/followup.txt).
