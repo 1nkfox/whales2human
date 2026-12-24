@@ -86,7 +86,26 @@ The same males may click on development and on test nights. That does no harm to
 - **What question 4 can see** ([power.py](power.py), [output](power.txt), 200 made-up seasons per line, about ten visits a night as on development nights). If males stay 12 days on average, it passes in 99, 84 or 52% when each is heard on 45, 20 or 10% of nights. If they stay 5 days and are heard on 10% of nights, in 34%.
   If every night brings strangers, in 6%. So no pass will mean undecided. A pass can also come from males of one size that arrive in the same weeks.
   Photographs give a mean stay of 11 to 13 days in winter off Andøya, about 200 km away ([Morange et al. 2024](https://doi.org/10.1111/mms.13219)).
-- **What question 5 can see.** In made-up seasons built from the development visits (about 135 pairs each) it passes in 0% if there is no habit. If 5, 10, 15 or 25% of pairs left at one moment, it would pass in 20, 55, 90 and 99%.
+- **What question 5 can see** has [its own paragraph](#what-could-this-study-detect).
+
+## What could this study detect?
+
+Question 5 is the only one about a listener, so its reach was worked out before the score.
+
+- **Smallest useful change:** if one male falls silent for good, the other does so within ten minutes in 20 of 100 pairs in place of 10. That is a habit of about 10%.
+- **Groups:** 38 nights. On 9 of 13 development evenings there was at least one pair to count, 54 pairs in all. The made-up seasons have about 135.
+- **Decision:** rule 21 as a whole, p ≤ .05 with all nights and without the night that adds most. A season that cannot be scored counts as a miss.
+- **Made-up seasons** ([power.py](power.py), seed 1, 200 for each line, [output](power.txt)). Each of the 38 nights gets as many visits as some development night, every visit drawn from all visits to its group with its own minutes and directions. Then a share of the pairs heard together leaves at one moment.
+
+| Pairs that leave at one moment | Passes, all development nights | Passes, built without the fullest one |
+| ---: | ---: | ---: |
+| none | 1 of 200 | 2 of 200 |
+| 5% | 32 of 200 | 29 of 200 |
+| **10%** | **113 of 200** | **88 of 200** |
+| 15% | 170 of 200 | 131 of 200 |
+| 25% | 197 of 200 | 188 of 200 |
+
+**So a habit of 25% would hardly be missed, and one of 10% is found only every second time.** We go on, because the count costs nothing once questions 1 to 3 are answered. A miss will be written as undecided, not as "they do not react". It would speak only about ends of long clicking within ten minutes, among males in winter off northern Norway.
 
 ## Exact rules
 
@@ -149,6 +168,7 @@ The same males may click on development and on test nights. That does no harm to
 - Beginnings together, and ends and beginnings across the two groups. A cause that sweeps the fjord would show there too.
 - Agreement by nights apart, and question 4 with .04, .05 and .06 ms in place of .03.
 - [checks.py](checks.py): how many trains and pairs can be read, how long the voice holds along one direction while nobody else is heard, question 2 for each of the three minutes, and noise before and after males fall silent together. A ship could hide both.
+- [curves.py](curves.py), added on 25 December before the score: question 1 without reading any voice. The whole curve of rule 10 from 5.75 ms on is compared, as log(1 + h), by plain correlation. On development nights that too gives 160 of 166.
 - [fewer.py](fewer.py): question 2 when the later whale gives only 1 to 40 clicks and one hydrophone hears them.
 - [recount.py](recount.py): the scores by a second program, written by another agent from the words of the first version.
 - **The first version's limit of 4 ms in rule 5** in place of 40.

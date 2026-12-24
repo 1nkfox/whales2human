@@ -2,7 +2,8 @@
 
 What lies behind questions 1 and 2, for checks without the sound.
 decisive.csv: for each whale and minute that decides a case, its clicks at each hydrophone, ms from the start of the minute, clocks corrected.
-example.csv: the pulses of two whales in the clearest minute, at their own group and at the other one: how strongly the clicks repeat themselves after each lag."""
+curves.csv: for each case of question 1 the curves from which its three voices are read: how strongly the clicks repeat themselves after each lag, rule 10.
+example.csv: the same for two whales in the clearest minute, at their own group and at the other one."""
 import contextlib
 import io
 import sys
@@ -33,18 +34,19 @@ voices.trains, voices.gaussian_filter1d, voices.spacing = tapped, smoothed, lamb
 
 def one(job, clicks, meta):
     name, wanted = job
-    return [(r[0], r[1], round(r[6], 3), {voices.NAMES[c]: (T[c][k[k >= 0]] - s) * 1000 for c, k in sorted(g.items())}, r[-17], r[-15])
+    return [(r[0], r[1], round(r[6], 3), {voices.NAMES[c]: (T[c][k[k >= 0]] - s) * 1000 for c, k in sorted(g.items())}, r[-17], r[-15], r[-7])
             for r, (T, (s, a, g, tau)) in zip(voices.rows(name, clicks, meta), heard) if (r[0], r[1], round(r[6], 3)) in wanted]
 
 
 if __name__ == "__main__":
     with contextlib.redirect_stdout(io.StringIO()):
         import score as q
-    R, use, clearest = q.R, Counter(), (0,)
+    R, use, clearest, read = q.R, Counter(), (0,), set()
     for s, t, i, j in q.two:
         o = "AB".replace(s, "")
         if q.clear[s][i] and q.clear[s][j] and q.turn(i, j) >= 3:
             use.update([i, j] * (int(q.clear["C"][i]) + int(q.clear[o][i])))
+            read.update(x for f in ("C", o) if q.clear[f][i] for x in ((i, s), (j, s), (i, f)))
             if i < j and q.clear[o][i] and q.clear[o][j] and q.gap(R["voice" + s][i], R["voice" + s][j]) >= q.DIFFER:
                 clearest = max(clearest, (min(R["quality" + f][k] for f in "AB" for k in (i, j)), s, i, j))
         if q.clear[""][i] and q.clear[""][j] and q.turn(i, j) >= 5:
@@ -62,9 +64,15 @@ if __name__ == "__main__":
         for t, s, way, g, *_ in got:
             for name, ms in g.items():
                 print(f"{t:.10g}", s, f"{way:.3f}", name, " ".join(f"{x:.1f}" for x in ms), sep=",", file=f)
+    curves, show = {x[:3]: x[4:] for x in got}, voices.LAG >= 5.5
+    with open(Path(sys.argv[6]) / "curves.csv", "w") as f:
+        print("time,site,way,place,voice", *(f"{x:.2f}" for x in voices.LAG[show]), sep=",", file=f)
+        for i, place in sorted(read):
+            key = R["time"][i], R["site"][i], R["way"][i]
+            print(f"{key[0]:.10g}", key[1], f"{key[2]:.3f}", place, f"{R['voice' + place][i]:.3f}", *(f"{x:.1f}" for x in curves[key]["ABC".index(place)][show]), sep=",", file=f)
     print(len(use), "whale-minutes wanted,", len(got), "written; files with most of them:", *(f"{n[:20]} {k}" for n, k in cases.most_common(8)))
     _, s, i, j = clearest
-    A, B = [[x[-2:] for x in got if x[:3] == (R["time"][k], R["site"][k], R["way"][k])][0] for k in (i, j)]
+    A, B = (curves[R["time"][k], R["site"][k], R["way"][k]] for k in (i, j))
     near, other = "AB".index(s), 1 - "AB".index(s)
     name = f"{R['time'][i]:.10g} {s}"
     np.savetxt(Path(sys.argv[6]) / "example.csv", np.c_[voices.LAG, A[near], B[near], A[other], B[other]], "%.2f", ",", comments="",

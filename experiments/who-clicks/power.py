@@ -36,18 +36,18 @@ def stay(days, males, present):
     return f"agreement 1 to 7 nights apart {np.mean(near):.1f} times the usual, passes in {found / RUNS:.0%}"
 
 
-REAL = q.A
+REAL, FULLEST = q.A, max(set(q.N), key=lambda n: np.sum(q.N == n))
 
 
-def leave(habit):
+def leave(habit, without=None):
     """Every night gets as many visits as some development night, each drawn from all visits to its group. This share of pairs leaves at one moment"""
-    found, count = 0, []
+    found, count, share, real = 0, [], [], [a for a in REAL if a[1] != without]
     for _ in range(RUNS):
         q.A = []
         for n in range(len(NIGHTS)):
-            like = rng.choice(np.unique(q.NIGHT))
+            like = rng.choice([k for k in np.unique(q.NIGHT) if k != without])
             for s in "AB":
-                pool = [a for a in REAL if a[0] == s]
+                pool = [a for a in real if a[0] == s]
                 here = [[sorted(pool[k][5]), pool[k][4] + rng.normal(0, .05), pool[k][5]] for k in rng.integers(len(pool), size=sum(a[1] == like for a in pool))]
                 for x in range(len(here)):
                     for y in range(x):
@@ -62,11 +62,11 @@ def leave(habit):
         got, usual, chance = q.test(p)
         top = max(set(q.N[one[:, 0]]), key=lambda k: (np.sum(one[q.N[one[:, 0]] == k, 2] == (got >= usual)), np.sum(q.N[one[:, 0]] == k)))
         found += got > usual and max(chance, q.test(p, top)[2]) <= .05
-        count.append(len(one))
-    return f"{np.mean(count):.0f} pairs, passes in {found / RUNS:.0%}"
+        count.append(len(one)), share.append(got)
+    return f"{np.mean(count):.0f} pairs, {np.mean(share):.0%} leave together, passes in {found} of {RUNS}"
 
 
 for days, males, present in ((0, 23, .45), (12, 23, .45), (12, 52, .2), (12, 104, .1), (5, 104, .1)):
     print(f"4. {f'{males} males around, each for {days} days on average' if days else 'strangers every night'}, heard on {present:.0%} of nights: {stay(days, males, present)}", flush=True)
 for habit in (0, .05, .1, .15, .25):
-    print(f"5. {habit:.0%} of pairs leave at one moment: {leave(habit)}", flush=True)
+    print(f"5. {habit:.0%} of pairs leave at one moment: {leave(habit)}. Built without the fullest development night: {leave(habit, FULLEST)}", flush=True)

@@ -3,8 +3,8 @@
 4. 52 males around, each for 12 days on average, heard on 20% of nights: agreement 1 to 7 nights apart 1.2 times the usual, passes in 84%
 4. 104 males around, each for 12 days on average, heard on 10% of nights: agreement 1 to 7 nights apart 1.2 times the usual, passes in 52%
 4. 104 males around, each for 5 days on average, heard on 10% of nights: agreement 1 to 7 nights apart 1.1 times the usual, passes in 34%
-5. 0% of pairs leave at one moment: 129 pairs, passes in 0%
-5. 5% of pairs leave at one moment: 132 pairs, passes in 20%
-5. 10% of pairs leave at one moment: 138 pairs, passes in 55%
-5. 15% of pairs leave at one moment: 140 pairs, passes in 90%
-5. 25% of pairs leave at one moment: 137 pairs, passes in 99%
+5. 0% of pairs leave at one moment: 129 pairs, 9% leave together, passes in 1 of 200. Built without the fullest development night: 99 pairs, 9% leave together, passes in 2 of 200
+5. 5% of pairs leave at one moment: 134 pairs, 14% leave together, passes in 32 of 200. Built without the fullest development night: 104 pairs, 13% leave together, passes in 29 of 200
+5. 10% of pairs leave at one moment: 139 pairs, 18% leave together, passes in 113 of 200. Built without the fullest development night: 105 pairs, 18% leave together, passes in 88 of 200
+5. 15% of pairs leave at one moment: 141 pairs, 22% leave together, passes in 170 of 200. Built without the fullest development night: 103 pairs, 21% leave together, passes in 131 of 200
+5. 25% of pairs leave at one moment: 134 pairs, 29% leave together, passes in 197 of 200. Built without the fullest development night: 104 pairs, 28% leave together, passes in 188 of 200
