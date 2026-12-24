@@ -41753,6 +41753,27 @@ gains of the two readings, `share` is the plausible size divided by `any_cue`.
 The four pages without inputs are echo-pace, buzz-clustering, gap-shrink and
 gulf-ascent. Their bounds use only numbers printed on the page.
 
+**The three pages run later.** [Plan](fair-chance-replay/reach-three-plan.md) ·
+[Script](fair-chance-replay/reach_three.py) ·
+[Second calculation](fair-chance-replay/reach_three_check.py) ·
+[Values](fair-chance-replay/reach-three.csv). Fetch the two files as in
+[Gulf ascent test](#gulf-ascent-test) and keep the name
+`Supplementary_data.Rdata`. Tested on Python 3.12.16 with numpy 2.3.5, pandas
+2.3.3, scipy 1.17.1, rdata 1.1.0, xarray 2026.12.0, pypdf 7.4.2 and pillow 13.0.0.
+
+```sh
+python3 -I -B experiments/fair-chance-replay/reach_three.py "$D/Supplementary_data.Rdata" "$D/swss.pdf" --out "$D/reach-three.csv"
+python3 -I -B experiments/fair-chance-replay/reach_three_check.py "$D/Supplementary_data.Rdata" "$D/swss.pdf"
+```
+
+Under 10 seconds each, with warnings about POSIXct. The programs of the three
+pages check SHA-256, and the first command stops if a published headline differs.
+Expect a table identical to `reach-three.csv`: any cue .0203993, 15.9527 and
+.00423364, the page's own cue .01887, 15.0529 and .00407591. The shares are
+printed twice, first with the published rows (24.8% and 19.2% had a chance), then
+with these three (26.9% and 21.3%), `not settled` each time. The second command
+prints the same values.
+
 ## One-second coda warning
 
 [T02 report](../theories/failed/own-start.md) · [Plan](own-start-plan.md)
