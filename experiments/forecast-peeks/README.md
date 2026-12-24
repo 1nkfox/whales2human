@@ -1,6 +1,6 @@
-# T-NEW · Do merged forecasts use something that had not happened yet?
+# T-2611 · Do merged forecasts use something that had not happened yet?
 
-@Danikanik with Claude · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · answers [#2007](https://github.com/DenisSergeevitch/whales2human/issues/2007) by @storozhukkk · 24 December 2026 · [Plan](plan.md), pushed before any program was tested
+@Danikanik with Claude · [#2611](https://github.com/DenisSergeevitch/whales2human/pull/2611) · answers [#2007](https://github.com/DenisSergeevitch/whales2human/issues/2007) by @storozhukkk · 24 December 2026 · [Plan](plan.md), pushed before any program was tested
 
 **About our programs, not about whales.**
 
