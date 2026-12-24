@@ -1,6 +1,6 @@
 # T-2442 · Which printed verdicts depend on the random start?
 
-**Very few.** 193 commands of the guide ran here with the published random start. 95 of them, from 76 programs, print a verdict and depend on random draws. With up to 20 other starts, 91 keep every verdict word. The other four belong to three pages. **One verdict that a page states is luck, and its author had already said so:** [W01 prefix order](../../theories/current/w01-prefix-rise.md) by @SeiOkami. No page has to change.
+**Very few.** 193 commands of the guide ran here with the published random start. 95 of them, from 76 programs, print a verdict and depend on random draws. With up to 20 other starts, 91 keep every verdict word. The other four belong to three pages. **One planned decision is luck, and its author had already said so:** [W01 prefix order](../../theories/current/w01-prefix-rise.md) by @SeiOkami. One panel of [T-1107](../../theories/failed/coda-1107.md) also is, which its page does not say. No page has to change.
 
 The fixed start is a habit worth checking and not a common source of false verdicts. A verdict can hold for every start and still be wrong. This page says nothing about data, design or how many tests were tried.
 
@@ -15,12 +15,12 @@ In [#2174](https://github.com/DenisSergeevitch/whales2human/pull/2174) our own p
 | Command | Published word | How often in 200 starts | With 20 times as many draws | Page |
 | --- | --- | ---: | --- | --- |
 | [W01 prefix order](../../theories/current/w01-prefix-rise.md), the planned decision | *inconclusive* | 55 (28%). **Luck** | *prespecified gain ruled out*, 10 of 10 starts | Says this already: 135 of 200 starts and all long runs rule the gain out |
-| [T-1107](../../theories/failed/coda-1107.md), one of four panels | *nonpositive* | 23 of the 136 that ran (17%). **Luck** | *nonpositive*, 4 of 4 starts | Overall failure comes with every start, since the panel of equal calls is *nonpositive* each time. The page explains the three draws behind it |
+| [T-1107](../../theories/failed/coda-1107.md), one of four panels | *nonpositive* | 23 of the 136 that ran (17%). **Luck** | *nonpositive*, 4 of 4 starts | Overall failure comes with every start, since the panel of equal calls is *nonpositive* each time. The page does not mention this dependence |
 | [Rounding and order](../../theories/current/round-order.md), one row of 17 | *open* | 183 (92%). Mostly firm | *open*, 10 of 10 starts | Right as printed |
 
 **W01.** The gain is ruled out when the upper limit of the interval lies below +0.02. With 9,999 draws it lies at +0.0181 to +0.0211. A second calculation without shared code ([recount.py](recount.py)) puts it below in 137 of 200 starts, and at +0.019788 with 2,000,000 draws. So *ruled out* is the word that more draws lead to. The forecast itself got worse with the added feature, whichever word is used.
 
-**T-1107.** The panel needs 32 draws in which the shuffled tables vary, and it has exactly 32. Its three rare cases are seen or missed by 999 samples. The author counted them exactly and gets 35. With 19,980 samples we get 35 as well, and the published word. The checker of that page draws in the same way and changes too. It is counted as the same case.
+**T-1107.** The panel needs 32 draws in which the shuffled tables vary, and it has exactly 32. A draw counts as varying only if its 999 samples show a rare table. Exact counts ([t1107.py](t1107.py)) give 35 draws that can vary, and 13 of them look flat with some starts. The published start missed three of these, draws 27, 33 and 49, which the page describes. It caught the other ten: 7, 17, 18, 20, 28, 42, 46, 55, 57 and 60. **The page does not mention these ten, and they are what can turn the word into *unresolved*.** By exact count a start finds 32 or more in 19% of cases. We saw 17%. With 19,980 samples we get 35, and the published word stays right. The checker of that page draws in the same way and changes too. It is counted as the same case.
 
 **Rounding.** The lower limit for *maxima* in the Pacific is 0.989% to 0.992% in the long runs, just under the limit of 1%.
 
@@ -46,7 +46,9 @@ Three programs stop on a made-up example with some starts. The check is too tigh
 
 ## Result against the plan
 
-**The prediction held, narrowly.** We expected 1 to 10 programs with a verdict of luck, most of them already called weak on their page. There are two, W01 and one panel of T-1107. The first page names the problem, the second counts its rare cases exactly.
+**The prediction held in part.** We expected 1 to 10 programs with a verdict of luck, most of them already called weak on their page. The number held: there are two, W01 and one panel of T-1107. **The second half did not.** One of the two pages names the weakness, W01, and not most of them.
+
+*Corrected after [review](https://github.com/DenisSergeevitch/whales2human/pull/2442) on 24 December: an earlier version blamed the three rare cases of the T-1107 page. The published start had missed them, so seeing them can only raise the count.*
 
 ## What was not run
 
@@ -73,6 +75,7 @@ python3 -I experiments/random-start/compare.py OUT --lines --table results.tsv
 python3 -I experiments/random-start/text.py OUT
 python3 -I experiments/random-start/more.py 9999 199980 0 9 experiments/w01_prefix_rise.py pacific_coda_data.csv
 python3 -I experiments/random-start/recount.py OUT/013/files000/prefix-audit.csv
+python3 -IB experiments/random-start/t1107.py DominicaCodas.csv
 ```
 
 INPUTS holds the files under their ledger names. Each program checks its own file. This is hours of work for a strong computer, so try one program first. `python3 -I experiments/random-start/seeds.py 7 PROGRAM ARGUMENTS` runs a single one with another start.
