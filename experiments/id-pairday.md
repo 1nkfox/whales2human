@@ -1,6 +1,6 @@
 # The late J contrast has no common receiver
 
-[Plan 2d56dddbd](id-pairday-plan.md) · [Secondary plan 66e463e19](id-pairday-overlap-plan.md) · [Code](id_pairday.py) · [Late support](id-pairday-late.csv) · [Historical checks](id-pairday-historical.csv) · [Counts](id-pairday.txt)
+[Plan 96089fae9](id-pairday-plan.md) · [Secondary plan 944b28c21](id-pairday-overlap-plan.md) · [Code](id_pairday.py) · [Late support](id-pairday-late.csv) · [Historical checks](id-pairday-historical.csv) · [Counts](id-pairday.txt)
 
 **No strict late comparison.** Among 347 late S01 calls whose names already have earlier same-unit/type/count templates through 2010, the only same-day pair is J 1+1+3 on April 10, 2015. The 37 calls of 5979 on sw100b and 25 of 5981 on sw100a have consistent focal metadata. They share neither a tag nor a REC. Even projecting complementary [clock-supported views](id-retag.md) supplies no common tag. Each of the 21 S19A tags and 144 REC values with a nonplaceholder positive ID has only one such ID across all types. A comparison on these two deployments cannot rule out tag recognition.
 
@@ -19,9 +19,9 @@ On the six with separate windows shape always assigns the two labels correctly w
 
 Use earlier daily mean templates of S01 gap shares or duration with equal days per name. The lower total squared distance wins and the equivalent dot product verifies each pair. The source archives [S01](../SOURCES.md#s01-dominica-dialogues), [S19A](../SOURCES.md#s19a-retagged-deployment) and [S58B](../SOURCES.md#s58b-spectral-labels) reuse annotations. No deployment name was assigned as a source. Further evaluation requires calls from independently localized animals on a common channel with separate events.
 
-Run with the paircoverage inventory and markambiguity set table from the local siblings.
+Use the inventory in this branch and save the [derived mark sets](https://github.com/alitsvin/whales2human/blob/4db5d7aeb0440b69c4128848975459fa7e67697f/experiments/id-markambiguity-sets.csv) as `../inputs/id-markambiguity-sets.csv`. The script checks the digest. Install NumPy and soundfile and place [S07](../SOURCES.md#s07-wham-clips) clips 1–362 and 777–816 in `../inputs/S07/` as numbered WAV files.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_pairday.py ../inputs ../research-id-paircoverage/experiments/id_paircoverage.py ../research-id-markambiguity/experiments/id-markambiguity-sets.csv | diff - experiments/id-pairday.txt
+python3 -IB experiments/id_pairday.py ../inputs experiments/id_paircoverage.py ../inputs/id-markambiguity-sets.csv | diff - experiments/id-pairday.txt
 git diff --exit-code -- 'experiments/id-pairday-*.csv'
 ```

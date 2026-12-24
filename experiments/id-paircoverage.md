@@ -35,8 +35,10 @@ Gero and colleagues, without new recordings or caller verification.
 
 [Shorter history](id-pairearly.md) uses earlier years and different names. On three competitive dates the shape lead depends on weighting. There are 77 shape hits versus 79 duration hits in 141 calls.
 
+[Common receiver](id-pairday.md) finds no strict same-channel contrast with disjoint spans. Twelve historical pairs overlap in time. Their two-way matching scores require a supplied pair of names.
+
 ## Replay
 
-Run all four scripts from the repository root. Both the inventory and frozen test use `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project. The source checks also use S19A and S58B as listed in the script and the S1663B photo workbook at `../inputs/independentset/photo.xlsx`.
+Run the scripts from the repository root. Both the inventory and frozen test use `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project. The source checks also use S19A and S58B as listed in the script and the S1663B photo workbook at `../inputs/independentset/photo.xlsx`.
 
 Run `python3 -IB experiments/id_paircoverage.py ../inputs`.
