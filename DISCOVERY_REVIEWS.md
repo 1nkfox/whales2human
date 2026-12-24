@@ -477,6 +477,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1427](https://github.com/DenisSergeevitch/whales2human/pull/1427). No discovery changed and the progress bar is unchanged. [Weber's law](theories/current/weber.md) could not be tested on the catalogues, because marking errors are nearly as large as the scatter of the gaps.*
 
+2026-12-23 · @SeiOkami · [#2360](https://github.com/DenisSergeevitch/whales2human/pull/2360) · No discovery changed. The [within-recording span comparison](theories/failed/local-file-span.md) gave 46.53% agreement against its 50% baseline on the reused Mediterranean catalogue.
+
 *Reviewed 2026-12-22 in [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533). No discovery changed and the progress bar is unchanged. A test chosen on people, which finds two people talking in 97% of samples, [found no link](theories/failed/content-test.md) between the coda just heard and the next one in 11 encounters on 14 reused Dominica dates (p = .22) or in one encounter on two dates of 2018 (p = .11). It cannot see copying or rare answers.*
 
 *Reviewed 2026-12-23 in [#1994](https://github.com/DenisSergeevitch/whales2human/pull/1994). No discovery changed. The [T-1533 audit](theories/failed/content-loss.md) and [follow-up](theories/failed/content-loss.md#independent-recount-and-follow-up) bound detection loss for a simulated rule on reused dates. They supply no new listener observation or progress check.*
