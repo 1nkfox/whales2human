@@ -16,7 +16,17 @@ All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the tw
 
 **Novelty and overlap.** [Duet](../theories/failed/duet.md) sampled late singles within a short recording window. [#1201](id-verification.md) used complete bundles. Averaging the late calls on this full panel gives 67.16% versus 59.23%. With at least two calls per ID per date and dates two days apart, singles give 68.79% versus 57.09% and pooled targets give 58.63% versus 53.15%. A post hoc replay of #1201 on S01 recovers 58.63% versus 47.88%. The same 33 comparisons contain 571 [S24G](../SOURCES.md#s24g-identity-cues) versus 539 S01 calls. Five pooled duration decisions change. For example, 5561 has 26 versus 17 matching calls on February 3, 2005 and 6058 has 16 versus 15 on February 11, 2010. The catalogues reuse recordings.
 
+## Follow-up checks
+
+[Choosing each call independently](id-pairblind.md) removes the requirement to choose both names once. Shape wins 63.00% versus 55.21% for duration. The advantage again disappears without 5562.
+
+[Permuting whole days of labels](id-contextperm.md) puts the selected U × 5R1 result at the maximum in two of 144 assignments. Accounting for 12 comparisons gives a descriptive adjusted fraction of 1/6. The test reuses the data that suggested this contrast.
+
+## Replay
+
+Credit Gero, Whitehead and Rendell (Dominica Sperm Whale Project) for [S24G](../SOURCES.md#s24g-identity-cues), and Sharma et al. for [S01](../SOURCES.md#s01-dominica-dialogues). Use Python 3.11 with openpyxl and NumPy. Supply the verified workbook at `../inputs/S24G/gero2016_identity_cues_ici.xlsx` and `../inputs/S01/DominicaCodas.csv`.
+
 ```sh
-../inputs/env/bin/python -IB experiments/id_contextpairs.py ../inputs | diff - experiments/id-contextpairs.txt
+python3 -IB experiments/id_contextpairs.py ../inputs | diff - experiments/id-contextpairs.txt
 git diff --exit-code -- 'experiments/id-contextpairs-*.csv'
 ```

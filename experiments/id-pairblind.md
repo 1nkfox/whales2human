@@ -1,6 +1,6 @@
 # Single calls retain the U 5R1 advantage on three later dates
 
-[Plan 1753606b0](id-pairblind-plan.md) · [Code](id_pairblind.py) ·
+[Plan 5eff1e1b8](id-pairblind-plan.md) · [Code](id_pairblind.py) ·
 [Cells and recalls](id-pairblind-cells.csv) · [Names](id-pairblind-names.csv) ·
 [Dates, units, types and omissions](id-pairblind-summary.csv)
 
@@ -40,4 +40,4 @@ are confounded for 5R1. Supplying the type, unit and both candidate
 names precludes claims about unrestricted identification, biological
 source or listener behavior.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairblind.py ../inputs`.
+Run `python3 -IB experiments/id_pairblind.py ../inputs`.
