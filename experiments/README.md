@@ -50180,6 +50180,21 @@ python3 -I experiments/calf-guard/calf_guard.py "$P" "$G" --simulate
 
 The first, third and fourth take seconds, the other two about a minute and a half each. Expect `VERDICT YES` for the planned rule (−0.182, 77 against 406), which the result page withdraws, −0.050 (295 against 417) for nine codes and −0.027 (297 against 417) with mixed codes. Without the days of two clocks nine codes give −0.033 (280 against 395). The first four outputs are committed. The last command gives the table of made-up dives in the plan. Fixed seeds, no manual step.
 
+## Sparring direction on the recorder clock
+
+[T02 · #2545](../theories/failed/sparring-raw.md) · [Plan](sparring-raw-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring). Use the four [pinned tables](sparring-raw.sha256) only. No figure extraction or manual scoring. Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external directory and run
+
+```sh
+base=https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/
+tr -d '\r' < experiments/sparring-raw.sha256 | while read -r digest file; do
+  mkdir -p "$D/$(dirname "$file")" || exit 1
+  curl --fail --location --proto '=https' "$base$file" -o "$D/$file" || exit 1
+done || exit 1
+python3 -I experiments/sparring_raw.py "$D"
+```
+
+The script checks all four hashes. It prints screen losses, B ranks of misses, number scored, copy hits, reversal hits, continuation hits and disagreements. Expect 71 vs 92 of 157 and 27 vs 28 of 49 for scenes 3 and 8. The plot screen leaves 18 and 3. Only 14 and 0 forecasts have seven linked endpoints.
+
 ## Fault audit
 
 [Result](fault-audit/README.md) · [Plan](fault-audit/plan.md) · [All commands](fault-audit/commands.csv) · [Open pull requests](fault-audit/open-prs.csv).
