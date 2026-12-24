@@ -98,3 +98,15 @@ Run `python -I experiments/shared-effort/run.py CLALL RDATA`.
 Keep the source files private and publish only derived locators,
 errors and aggregates. The next test needs continuous individual
 movement, independent on-animal source labels and calibrated arrivals.
+
+## Measurement check added before scoring on 24 December
+
+[Wensveen et al.](https://doi.org/10.1016/j.marpolbul.2025.117742)
+exclude Surface for their stroke analysis due to measurement reliability.
+Keep the complete planned score. Also report paired results where neither
+B nor its matched control has state Surface in the four minutes ending
+with the target minute. Retrospective sensitivity only, no selection
+by target state for the primary forecast. A history needs four consecutive
+minute starts including issue. Read depth at issue, counts strictly
+before issue. For the pretest, index the start of the minute being
+predicted. Use the same rule for earlier controls.
