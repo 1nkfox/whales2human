@@ -2301,6 +2301,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @Danikanik · [#2420](https://github.com/DenisSergeevitch/whales2human/pull/2420) | [Silence and the common course](theories/current/silence-course.md) | Reuse Jacobs et al. [S06](#s06-depth-and-posture) v2 depth, pitch, heading and raw axes of 106a/b, 114a/b and 100a/b for the score, and of 061b/c, 078a/b/c, 090a/b and 091a/b to run the same program on the old dates (the −12.3 of the comparison) (CC BY 4.0). By link only [S429C](#s429c-click-times-of-tagged-sperm-whales) `sss` and `tag` of the same 15 tags. All at the checksums in [inputs.sha256](experiments/silence-course/inputs.sha256). Clock check of [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023) by @AndreyBobrov, compass repair of #1613 by @abarsegov, its choice from [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) by @sergey-nechaev with @ponikarovskii, tag-on times of [S19A](#s19a-retagged-deployment), end of wear of [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko. Totals only. |
 | 2026-12-24 | @Danikanik · [#2421](https://github.com/DenisSergeevitch/whales2human/pull/2421) | [One changing course](theories/current/course-again.md) | Reuse Jacobs et al. [S06](#s06-depth-and-posture) v2 pitch, heading and raw axes of 15 tags (CC BY 4.0) and the GPS of Irvine et al. [S-GOC](#s-goc-gulf-of-california-depth-tags) (CC0), at the pinned checksums. Clock check of [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023), compass repair of #1613, end of wear of [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953). Totals only. |
 | 2026-12-24 | @khakhulin · [#2480](https://github.com/DenisSergeevitch/whales2human/pull/2480) | [T-2480](theories/failed/contact-direction.md) | Reuse [S06](#s06-depth-and-posture) Jacobs et al. v2, 11 movement files, [S07](#s07-wham-clips) DSWP and Paradise et al. clips 1204–1422 and [S19A](#s19a-retagged-deployment) Assayag et al. roles and times for turn and wearer checks ([#914](https://github.com/DenisSergeevitch/whales2human/pull/914), [#1474](https://github.com/DenisSergeevitch/whales2human/pull/1474)). Separately use [S185B](#s185b-bahamas-tracks) AUTEC/NUWC and Glotin et al. five estimated tracks ([#185](https://github.com/DenisSergeevitch/whales2human/pull/185)) for geometry and four derived [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) UNH/JASCO tables via @abarsegov ([#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254), [#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256), [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522)) for shared bearing error. [Terms, credit and hashes](experiments/contact-direction/REPLAY.md). No new recordings. |
+| 2026-12-24 | @NikitaZhidkov · [#2627](https://github.com/DenisSergeevitch/whales2human/pull/2627) | [T-2627 Known callers](theories/current/known-callers.md) | New: call times of marmosets [S2627M](#s2627m-marmosets-taking-turns) and [S2627C](#s2627c-marmosets-in-one-cage), bushcrickets [S2627B](#s2627b-bushcricket-choruses) and tree frogs [S2627F](#s2627f-tree-frog-trios), and one cited result on laughter [S2627L](#s2627l-laughing-together). Reuse [SAMI](#sami-human-meetings): times of words and laughs in 35 groups. Reuse Assayag et al. [S19A](#s19a-retagged-deployment) and Sharma et al. [S01](#s01-dominica-dialogues) only for the shape of made-up whales and the median coda length. Whale results are the published ones of T-737, T-2357, T-1402, T-1068 and T-1056. No source rows published. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -8999,7 +9000,7 @@ pulse groups without copying recordings or publishing positions.
 
 ## SAMI Human meetings
 
-**Jean Carletta, Simone Ashby, Sebastien Bourban, Mike Flynn, Mael Guillemot, Thomas Hain and colleagues**, [The AMI Meeting Corpus: A Pre-announcement](https://doi.org/10.1007/11677482_3), *MLMI 2005*, pp. 28–39. [Corpus and licence](https://groups.inf.ed.ac.uk/ami/corpus/license.shtml): CC BY 4.0. We use the [manual annotations 1.6.2](https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip), SHA-256 `b56e5babb2496b8795deeeda7e71178d7fbc9963f94276cf2a3f4b56ebbc9f9d`. No audio or video. The annotations are not copied here. [Human control](theories/current/human-control.md) uses them as a language whose speakers are known to answer each other.
+**Jean Carletta, Simone Ashby, Sebastien Bourban, Mike Flynn, Mael Guillemot, Thomas Hain and colleagues**, [The AMI Meeting Corpus: A Pre-announcement](https://doi.org/10.1007/11677482_3), *MLMI 2005*, pp. 28–39. [Corpus and licence](https://groups.inf.ed.ac.uk/ami/corpus/license.shtml): CC BY 4.0. We use the [manual annotations 1.6.2](https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip), SHA-256 `b56e5babb2496b8795deeeda7e71178d7fbc9963f94276cf2a3f4b56ebbc9f9d`. No audio or video. The annotations are not copied here. [Human control](theories/current/human-control.md) uses them as a language whose speakers are known to answer each other. [T-2627](theories/current/known-callers.md) uses the times of words and of laughs as two known ways of calling.
 
 ## S1313K Kogia burst timing calibration
 
@@ -9508,3 +9509,32 @@ Resample to 48 kHz, filter and compare short waveform
 segments. Only derived measurements and code are distributed. Timing
 comparisons cannot establish the biological origin of a transient.
 
+## S2627M Marmosets taking turns
+
+**Dori M. Grijseels, Daniella A. Fairbank and Cory T. Miller** (2024), [A model of marmoset monkey vocal turn-taking](https://doi.org/10.1098/rspb.2024.0150), *Proceedings of the Royal Society B* 291: 20240150, CC BY 4.0. Data: [Dryad](https://doi.org/10.5061/dryad.9ghx3ffpx), read from the [Zenodo copy](https://zenodo.org/records/11505713) of 6 June 2024, CC0, 1.7 MB.
+
+Pairs of captive marmosets that hear but do not see each other. [T-2627](theories/current/known-callers.md) uses the start and end of each call from version 2 of the call lists, 16 pairs with no monkey twice. [SHA-256](experiments/known-callers/input.sha256). No source rows are published.
+
+## S2627C Marmosets in one cage
+
+**Rogier Landman, Jitendra Sharma, Julia B. Hyman, Adrian Fanucci-Kiss, Olivia Meisner, Shivangi Parmar, Guoping Feng and Robert Desimone** (2020), [Close-range vocal interaction in the common marmoset (Callithrix jacchus)](https://doi.org/10.1371/journal.pone.0227392), *PLOS ONE* 15: e0227392, CC BY 4.0. Data: [OSF](https://doi.org/10.17605/OSF.IO/PSWQD), MIT licence, file `annotations.zip`, 0.3 MB.
+
+A recorder on each animal, so the caller is known. [T-2627](theories/current/known-callers.md) uses call times in the condition "together", ten pairs. The authors joined the recordings end to end. [SHA-256](experiments/known-callers/input.sha256). Their code was not run. No source rows are published.
+
+## S2627B Bushcricket choruses
+
+**Manfred Hartbauer, Lisa Haitzinger, Manuela Kainz and Heiner Römer** (2014), [Competition and cooperation in a synchronous bushcricket chorus](https://doi.org/10.1098/rsos.140167), *Royal Society Open Science* 1: 140167. Data: [Dryad](https://doi.org/10.5061/dryad.q824f), read from the [Zenodo copy](https://zenodo.org/records/4986196), CC0.
+
+Four males of *Mecopoda elongata* singing together. [T-2627](theories/current/known-callers.md) rebuilds the start of each chirp from two tables, chirp periods and delays, in 13 of 18 choruses. A third table checks one chorus. [SHA-256](experiments/known-callers/input.sha256). No source rows are published.
+
+## S2627F Tree frog trios
+
+**Kaiichiro Ota, Ikkyu Aihara and Toshio Aoyagi** (2020), [Interaction mechanisms quantified from dynamical features of frog choruses](https://doi.org/10.1098/rsos.191693), *Royal Society Open Science* 7: 191693. Data: [figshare collection](https://doi.org/10.6084/m9.figshare.c.4886823), CC BY 4.0, datasets 1 to 4.
+
+Three males of *Hyla japonica* calling between each other. [T-2627](theories/current/known-callers.md) uses the start of each call. The call length of 0.1 s is our assumption. [SHA-256](experiments/known-callers/input.sha256). No source rows are published.
+
+## S2627L Laughing together
+
+**Khiet P. Truong and Jürgen Trouvain** (2012), [On the acoustics of overlapping laughter in conversational speech](https://www.isca-archive.org/interspeech_2012/truong12b_interspeech.html), *Interspeech 2012*. Publisher terms, linked only.
+
+[T-2627](theories/current/known-callers.md) cites how often laughs overlap and the delay before a second person joins: 0.489 s in 181 pairs and 0.532 s in 124 pairs, both from conversations of two, not from the AMI meetings.

@@ -8,6 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-2627 · What known callers look like in our timing measures](known-callers.md) | Laughing people and bushcrickets come out as calling together, three sets of turn takers do not. The published numbers of the 2014 to 2016 tags fall on the first side. Whales that answer quickly would look the same if 1 coda in 25 were credited to two whales. Bring a blind hearing of the pairs within 0.15 s, or tags with sure callers on new dates. |
 | [T-2461 · Five minutes before rest](return-to-rest.md) | No onset after 901 other-call marks, but 0/11 versus 1/11 matched. Bring complete records of breaths and confirmed arrivals before departure. |
 | [T-1427 · Weber slope in OpenWhale](weber-openwhale-audit.md) | A filter on uneven calls turns a fixed error into a slope of +.24 at the observed scatter, so it may explain part of the +.99 found. H07 of #2176 is withdrawn. | Still open. Needs at least 200 even codas checked by a person, with coda types and no filter on evenness. |
 | [T-1848 · Ship tracks as a noise check](ais-quiet-windows-and-openwhale.md) | A noise index from public ship tracks follows 40–100 Hz sound on two days in Monterey Bay (+.74, +.53); 100–500 Hz only on one (+.64, +.04). Two days are too few. Needs at least 20 more full days, picked by date only. |
