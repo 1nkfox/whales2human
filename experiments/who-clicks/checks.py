@@ -1,11 +1,9 @@
-"""checks.py TABLE.csv CLICKS_DIR
+"""checks.py TABLE.csv NOISE.csv
 
 Looks that decide nothing: they show how far the answers of score.py reach. Uses its tables and rules."""
 import contextlib
 import io
 import sys
-from datetime import datetime, timezone
-from pathlib import Path
 
 import numpy as np
 
@@ -57,21 +55,13 @@ for name, m in [(f"{a} to {b} min", (N == 0) & (T > a - .5) & (T <= b + .5)) for
         print(f"  {name}: {np.mean(d < .03) / .03 / (np.mean((d >= .1) & (d < .25)) / .15):.2f} ({len(d)} pairs)")
 
 print("\nnoise at the group's hydrophones, dB, in the 30 minutes after the later end minus the 30 before")
-noise = {}
-for n in sorted({datetime.fromtimestamp(t // 600 * 600, timezone.utc) for t in R["time"]}):
-    p = Path(sys.argv[2]) / f"{n:%Y-%m-%d--%H-%M-%S}.npz"
-    if p.exists():
-        with np.load(p) as z:
-            for c in range(7):
-                for m in range(10):
-                    x = z[f"a{c}"][z[f"t{c}"] // 60 == m, 1]
-                    noise[c, int(n.timestamp()) + 60 * m] = np.median(x) if len(x) else np.nan
+noise = {round(float(x["time"])): [x[h] for h in q.DEPTH] for x in np.genfromtxt(sys.argv[2], delimiter=",", names=True)}
 p = q.couples(True, False)
 change = {0: [], 1: []}
 for x, y, close, one in p:
     if one:
         end = (q.A[x][1] + 1) * 86400 + 60 * max(q.A[x][3], q.A[y][3])
-        side = lambda a, b: np.nanmedian([noise.get((c, int((end + 60 * m) // 60 * 60)), np.nan) for c in ((0, 1, 2) if q.A[x][0] == "A" else (4, 5, 6)) for m in range(a, b)])
+        side = lambda a, b: np.nanmedian([noise.get(round(end + 60 * m), [np.nan] * 7)[c] for c in ((0, 1, 2) if q.A[x][0] == "A" else (4, 5, 6)) for m in range(a, b)])
         change[close].append(side(1, 31) - side(-30, 0))
 for c, name in ((1, "fell silent together"), (0, "did not")):
     print(f"  {name}: {len(change[c])} pairs, middle {np.nanmedian(change[c]) if change[c] else np.nan:+.1f}", *(f"{x:+.1f}" for x in sorted(change[c])[-12:]))

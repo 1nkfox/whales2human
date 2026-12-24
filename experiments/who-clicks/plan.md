@@ -1,8 +1,8 @@
-# Plan: can we tell which male sperm whale is clicking, and does another leave with him?
+# Plan: can we tell which male sperm whale is clicking, and do two fall silent together?
 
 Owner @gulldan. Agent: Claude. Committed before any sound of the 38 test nights was turned into a voice, a direction or a score.
-What had been seen by then is under [Already seen](#already-seen). This is the second version, also from before the score. It lists [what changed](#changed-before-the-score-25-december-2026)
-since [the first](https://github.com/DenisSergeevitch/whales2human/blob/fe5a7dd99bcdbf3f5e3cc8041125308b993d5909/experiments/who-clicks/plan.md).
+What had been seen by then is under [Already seen](#already-seen). It was amended twice, both times before the score. [What changed](#changed-before-the-score-25-december-2026)
+since [the first version](https://github.com/DenisSergeevitch/whales2human/blob/fe5a7dd99bcdbf3f5e3cc8041125308b993d5909/experiments/who-clicks/plan.md).
 
 Every test here on what a listener does next needs to know who clicked. That is still disputed in our own work. Labels taken from the clicks cannot
 settle it, because the clicks are what is in doubt ([T-1950](../caller-truth-screen.md) found no open collection of codas with callers known in another way).
@@ -17,15 +17,16 @@ Two groups of three hydrophones lie 4 km apart, a deep one between them. We take
 
 | Question | What we count | By chance | Passes if |
 | --- | --- | --- | --- |
-| **1. Far ears.** Does the voice belong to the whale? | The same clicks also reach a hydrophone kilometres away, where we measure the voice again. Is it nearer to this male's voice than to the other's? | About half, counted with far voices of other nights | At least 80% right, lower end of the 95% interval at least 65% and above chance, more right than 97.5% of the draws by chance. 40 cases on 8 nights |
+| **1. Far ears.** Does the voice belong to the whale? | The same clicks also reach a hydrophone kilometres away, where we measure the voice again. Is it nearer to this male's voice than to the other's? | About half, counted with far voices of other nights | At least 80% right, lower end of the 95% interval at least 65% and above 97.5% of the draws by chance. 40 cases on 8 nights |
 | **2. Found again.** Does it still tell him after some minutes? | One to three minutes later a whale clicks from the direction of one of the two. Is its voice nearer to his? | Half. Also his pace and his loudness | At least 75% right, lower end at least 60%, and better than both pace and loudness (95% intervals above zero). 40 cases on 12 nights |
 | **3. Not an echo.** | The spacing at a shallow and at a deeper hydrophone, for the same clicks | An echo from the surface comes later at the deeper one. Made-up echoes gave ratios of 1.2 to 1.5 | All eight middle ratios between .98 and 1.02, and at each at least 60% of trains within .15 ms |
 | **4. The same males stay.** | Do voices of nights 1 to 7 apart agree more often than voices of nights 14 or more apart? | The nights in random order | More often, one-sided p ≤ .05. Otherwise undecided |
-| **5. They leave together.** | Two males heard at once. Do both fall silent for good within ten minutes of each other? | Males of different nights at the same hour | More often than usual, two-sided p ≤ .05, and still so without the night that adds most. Less often with the same p counts as the opposite. Otherwise undecided |
+| **5. They fall silent together.** | Two males heard at once. Do both fall silent for good within ten minutes of each other, in either order? | Males of different nights at the same hour | More often than usual, two-sided p ≤ .05, and still so without the night that adds most. Less often with the same p counts as the opposite. Otherwise undecided |
 
 - **"The voice tells which male clicks" needs 1, 2 and 3.** Too few cases in 1 or 2 means undecided. A pass is about two males whose voices can be read and differ by .1 ms or more, for up to three minutes. Longer times are assumed in 4 and 5, not shown.
-- **4 and 5 are two further questions** and are reported whatever they say. 5 is the one about a listener: does the end of one male's clicks foretell another's next move? A pass
-  would be a link in time. Food that moves away or a disturbance could end both, and nothing here can rule that out.
+- **4 and 5 are two further questions** and are reported whatever they say. 5 asks whether the ends of two males' clicking coincide. It cannot say that one's silence foretells the other's.
+- **For that there is an ordered count:** one of the two has been silent for ten minutes. Does the other fall silent within the next ten? This uses only what is known at that moment. It has the rule of question 5 and its own verdict.
+- **A pass in either would be a link in time.** Food that moves away or a disturbance could end both. [checks.py](checks.py) looks at the noise around each shared silence, the rest cannot be ruled out here.
 - **Unit.** Nights. A pair of males is counted many times in a night, so every interval draws whole nights, and we also give the share if each pair of males counts once.
 - Two males of one size cannot be told apart. Questions 1 and 2 are scored on males whose voices differ by .1 ms or more. Closer pairs are counted beside them.
 
@@ -40,7 +41,7 @@ and the pulse spacing of single clicks was among the weakest signs. We add up th
 | [T-1857](../adeon-spacing/README.md), [T-2222](../../theories/current/adeon-wideband-ipi.md) | In the Atlantic two recorders agree on the spacing, and it repeats within 21 minutes | There nobody asked which of two whales was heard |
 | [T-1435](../../theories/current/adeon-click-attribution.md), [T-1858](../../theories/current/adeon-timescale-decay.md) | Loudness tells two whales apart for less than a minute | Loudness and pace are the rivals of question 2 |
 | [T-834](../../theories/current/path-profile.md), [T-202](../../theories/failed/sensor-shape.md) | On this array the shape of a click links two recordings of one event, on one to two dates | One number that should last, not a match of two copies |
-| [T-2069](../../theories/failed/start-stop.md) | Hunting whales do not start or stop clicking together, to within 3 in 100 | That is about dives. Question 5 is about leaving for 45 minutes or more, by voice |
+| [T-2069](../../theories/failed/start-stop.md) | Hunting whales do not start or stop clicking together, to within 3 in 100 | That is about dives. Question 5 is about falling silent for 45 minutes or more, by voice |
 
 **Shared recordings.** Of our 1,824 test files, 42 were opened by [#1064](https://github.com/DenisSergeevitch/whales2human/pull/1064) and 68 by [T-1045](../../theories/current/missed-click.md), T-834 and [#70](https://github.com/DenisSergeevitch/whales2human/pull/70),
 106 in all, for the pace of clicks. [T-1681](../../theories/current/slow-groups.md) keeps 214 of them unopened to count slow clicks. We count none: trains slower than 2.5 s are dropped. No earlier work here measured a pulse spacing on this array.
@@ -64,7 +65,7 @@ Files of ten minutes from [S09 WhaleSonic](../../SOURCES.md#s09-whalesonic), `Bo
 | **Test** | **21 November to 15 December 2023 and 29 December 2023 to 10 January 2024: 38 nights** | **1,824** |
 | Never used | 16 December from 20:00 and 29 December to 04:00, halves of nights shared with development. 21 November to 04:00 and 11 January from 20:00, half nights | 96 |
 
-The split by calendar date was fixed before any click was counted. Eight hours a night is what could be fetched. [files.txt](files.txt) names the test files.
+The split by calendar date was fixed before any click was counted. Eight hours a night is what could be fetched. [files.txt](files.txt) names the test files. [files.sha256](files.sha256) and [development.sha256](development.sha256) have the SHA-256 that clicks.py took of each file it read. They must be those of the archive ([sums.py](sums.py)).
 The same males may click on development and on test nights. That does no harm to questions 1 to 3, where nothing about a male is learned. Question 4 uses test nights only.
 
 ## What the development nights gave
@@ -73,11 +74,11 @@ The same males may click on development and on test nights. That does no harm to
 
 | Question | Development |
 | --- | --- |
-| 1 | 160 of 166 right (96%), 11 nights. By chance 47%. Closer voices 13 of 24 |
+| 1 | 160 of 166 right (96%), 11 nights. By chance 47%, 97.5% of draws at most 54%. Both males readable at the far place: 27 of 28, by chance 50%. Closer voices 13 of 24 |
 | 2 | Voice 465 of 579 (80%), pace 57%, loudness 59%, 12 nights |
 | 3 | Ratios .998 to 1.001, 84 to 95% of trains within .15 ms |
 | 4 | Cannot be scored, no nights 14 apart. Agreement 1.7 times the usual one night apart, 1.0 times 8 to 13 nights apart |
-| 5 | 10 of 54 (19%), usual 10%, p = .03. Without 19 December p = .27 |
+| 5 | 10 of 54 (19%), usual 10%, p = .03. Without 19 December p = .28. In order 4 of 44 (9%), usual 10% |
 
 - **How often it can be read.** 41% of trains have a clear voice (2,759 of 6,785). In a minute with two whales 3° or more apart both voices are clear in 19% of 2,782 pairs, and 81% of these differ by .1 ms or more. Along one direction, with nobody else heard, the next clear readings stay within .12 ms in 68% after one to three minutes. Two random minutes of a night do so in 26%.
 - **Made-up males.** [planted.py](planted.py) puts three males with known voices and places, surface echoes and stray clicks through the program. It finds all 60 trains, voices within .01 ms and directions within a degree. With clocks wrong by up to 10 ms it still finds all 60, directions within 4 degrees.
@@ -95,7 +96,7 @@ Question 5 is the only one about a listener, so its reach was worked out before 
 - **Smallest useful change:** if one male falls silent for good, the other does so within ten minutes in 20 of 100 pairs in place of 10. That is a habit of about 10%.
 - **Groups:** 38 nights. On 9 of 13 development evenings there was at least one pair to count, 54 pairs in all. The made-up seasons have about 135.
 - **Decision:** rule 21 as a whole, p ≤ .05 with all nights and without the night that adds most. A season that cannot be scored counts as a miss.
-- **Made-up seasons** ([power.py](power.py), seed 1, 200 for each line, [output](power.txt)). Each of the 38 nights gets as many visits as some development night, every visit drawn from all visits to its group with its own minutes and directions. Then a share of the pairs heard together leaves at one moment.
+- **Made-up seasons** ([power.py](power.py), seed 1, 200 for each line, [output](power.txt)). Each of the 38 nights gets as many visits as some development night, every visit drawn from all visits to its group with its own minutes and directions. Then a share of the pairs heard together leaves at one moment, or one 10 to 20 minutes after the other for the ordered count.
 
 | Pairs that leave at one moment | Passes, all development nights | Passes, built without the fullest one |
 | ---: | ---: | ---: |
@@ -147,7 +148,8 @@ Question 5 is the only one about a listener, so its reach was worked out before 
 **Scores** ([score.py](score.py)). Only trains that are no echoes. Differences are rounded to a millionth, so that .1 in the table is .1 in the rule.
 
 15. *Far ears.* All ordered pairs (i, j) of one minute and group, 3° or more apart, both voices clear at their own group. For each far place (C alone, or the other group) where i has a clear voice too: right if it is nearer to i's voice than to j's. Scored where the two differ by .1 ms or more.
-    Chance: each case gets the voice at the same far place of a random clear train of the same group on another night, 10,000 times.
+    Chance: each case gets the voice at the same far place of a random clear train of the same group on another night, 10,000 times. The lower end of the interval must lie above 97.5% of these draws.
+    Printed beside it, each with its own chance: the cases in which j has a clear voice at the far place too, and those in which he has not.
 16. *Found again.* All ordered pairs (i, j), 5° or more apart, voices clear. For each train m of the same group 60, 120 or 180 s later with a clear voice, within 2° of i and 3° or more from j: right if m's voice is nearer to i's than to j's. The same with pace (median gap) and
     loudness (median level at the group's first hydrophone). Scored where the voices differ by .1 ms or more. Beside it, the cases in which no third train lies within 2° of i in either minute.
 17. *Pairs of males.* Cases of one night and group, in order of time, belong to one pair of males if the lower and the higher voice each lie within .12 ms of those of its first case, whoever of the two is i. Each question counts its own pairs, close voices apart. "Counts once" is the mean over pairs of males of the share right within the pair.
@@ -156,9 +158,10 @@ Question 5 is the only one about a listener, so its reach was worked out before 
     Visits with four or more readings count. The visit's voice is their median.
 20. *The same males stay.* All pairs of visits from different nights, both groups together. *Agreement* is the number of pairs at most .03 ms apart divided by .03, over the number .1 to .25 ms apart (both limits included) divided by .15. It is 1 if voices are spread evenly. Score: agreement of nights 1 to 7 apart minus that of nights 14 or more apart.
     Chance: the nights with visits get each other's dates at random, 10,000 times. p = (1 + draws at least as large) / (1 + draws).
-21. *Leaving together.* Pairs of visits to one group with voices .25 ms or more apart that have readings in the same minute of the clock. Pairs of one night that are never 3° apart in such a minute are left out, of the score and of the draws. So are pairs where either ends at 03:15 or later, because then 45 minutes of silence cannot be seen.
+21. *Falling silent together.* Pairs of visits to one group with voices .25 ms or more apart that have readings in the same minute of the clock. Pairs of one night that are never 3° apart in such a minute are left out, of the score and of the draws. So are pairs where either ends at 03:15 or later, because then 45 minutes of silence cannot be seen.
     Score: the share of pairs of one night whose last readings are at most ten minutes apart. Chance: the visits to each group swap their nights at random, 10,000 times. The *usual share* is the mean of these draws, p = (1 + draws at least as far from it) / (1 + draws).
-    *The night that adds most* is the one with most pairs that leave together or, if the share is below the usual, with most that do not; if equal, the one with most pairs. Its visits are taken out before the swap.
+    *The night that adds most* is the one with most pairs that fall silent together or, if the share is below the usual, with most that do not; if equal, the one with most pairs. Its visits are taken out before the swap.
+    *In order:* of the same pairs those whose last readings are more than ten minutes apart. Score: the share in which the second comes at most twenty minutes after the first. All else as above, with a verdict of its own.
     Beginnings are counted the same way with first readings, without pairs where either begins at 20:45 or before. Across the two groups no 3° are asked. Pairs from fewer than two nights are not scored.
 22. *Intervals.* Nights with a case drawn with replacement 10,000 times, 2.5% to 97.5%. With fewer than 12 nights they are too narrow. All random numbers come from one numpy generator with seed 20231217, in the order of the program.
 
@@ -168,6 +171,7 @@ Question 5 is the only one about a listener, so its reach was worked out before 
 - Beginnings together, and ends and beginnings across the two groups. A cause that sweeps the fjord would show there too.
 - Agreement by nights apart, and question 4 with .04, .05 and .06 ms in place of .03.
 - [checks.py](checks.py): how many trains and pairs can be read, how long the voice holds along one direction while nobody else is heard, question 2 for each of the three minutes, and noise before and after males fall silent together. A ship could hide both.
+  The noise of each minute and hydrophone is in a table of its own ([noise.py](noise.py), for development nights [here](development-noise.csv.gz)), because after the last click there is no row in the main one.
 - [curves.py](curves.py), added on 25 December before the score: question 1 without reading any voice. The whole curve of rule 10 from 5.75 ms on is compared, as log(1 + h), by plain correlation. On development nights that too gives 160 of 166.
 - [parts.py](parts.py), added on 25 December before the score: questions 1 and 2 by group, before and after hydrophone B3 was placed again, by how far apart the voices are, by the number of whales, with a stricter rule for echoes, and among males that are equally loud and equally fast.
 - [fewer.py](fewer.py): question 2 when the later whale gives only 1 to 40 clicks and one hydrophone hears them.
@@ -195,6 +199,19 @@ One agent wrote a second program for the trains and voices from the words of the
 **Development numbers moved with rule 5.** Question 2 fell from 90% of 118 cases to 80% of 579, question 1 went from 94% of 49 to 96% of 166. The limits for a pass stay where they were.
 With the rules as they stand now the second program finds the same 6,944 trains on development nights, and clear voices differ by .01 ms at most. The other one gives the same counts for every question.
 
+### After the first review, 25 December 2026
+
+@DenisSergeevitch [counted the first version again](https://github.com/DenisSergeevitch/whales2human/pull/2686#pullrequestreview-6498576450) with separate code, got the same development numbers and asked for four things before the score. The test nights were still closed.
+
+| Point | What we did |
+| --- | --- |
+| 1. By chance question 1 gives 61% on that table, not half. 65% if only one male has a clear far voice, 50% if both have | Chance is counted, and the lower end of the interval must now lie above 97.5% of the draws. Both kinds of cases are printed with their own chance |
+| 2. Ends within ten minutes in either order cannot show that one foretells the other | Question 5 now says only that they coincide. The ordered count is added, with its own verdict |
+| 3. The noise check was promised and not in the programs | [noise.py](noise.py) and [checks.py](checks.py), with the noise tables |
+| 4. SHA-256 of all files, and later the full test table | [files.sha256](files.sha256) for the test nights before they are scored, [development.sha256](development.sha256). The test table with the result |
+
+The words "leaving together" became "falling silent together". Limits for a pass were only made stricter.
+
 ## Already seen
 
 - **Development nights,** many times, by several agents. Every number in the rules above was chosen there. Earlier versions scored question 2 without the .1 ms rule (84% of 150), and question 5 without asking that both males are heard at once (11 of 50 against 13 of 204).
@@ -212,7 +229,9 @@ P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pyyaml==6
 "${P[@]}" -I $E/voices.py "$D/clicks" "$D/bottom_hydrophones.yaml" voices.csv 8 $E/files.txt
 "${P[@]}" -I $E/score.py voices.csv && "${P[@]}" -I $E/recount.py voices.csv
 "${P[@]}" -I $E/other_voice.py "$D/clicks" "$D/bottom_hydrophones.yaml" other.csv 8 $E/files.txt && "${P[@]}" -I $E/score.py other.csv
-"${P[@]}" $E/checks.py voices.csv "$D/clicks" && "${P[@]}" $E/parts.py voices.csv
+"${P[@]}" -I $E/sums.py "$D/clicks" "$D/SHA256SUMS.txt" $E/files.txt files.sha256
+"${P[@]}" $E/noise.py "$D/clicks" $E/files.txt noise.csv
+"${P[@]}" $E/checks.py voices.csv noise.csv && "${P[@]}" $E/parts.py voices.csv
 "${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$D/bottom_hydrophones.yaml" $E/files.txt 8
 "${P[@]}" $E/planted.py "$D/bottom_hydrophones.yaml"
 "${P[@]}" $E/power.py development.csv

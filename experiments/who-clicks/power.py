@@ -39,8 +39,8 @@ def stay(days, males, present):
 REAL, FULLEST = q.A, max(set(q.N), key=lambda n: np.sum(q.N == n))
 
 
-def leave(habit, without=None):
-    """Every night gets as many visits as some development night, each drawn from all visits to its group. This share of pairs leaves at one moment"""
+def leave(habit, after=0, without=None):
+    """Every night gets as many visits as some development night, each drawn from all visits to its group. In this share of pairs the second leaves with the first, or 10 to 20 minutes after him"""
     found, count, share, real = 0, [], [], [a for a in REAL if a[1] != without]
     for _ in range(RUNS):
         q.A = []
@@ -53,20 +53,22 @@ def leave(habit, without=None):
                     for y in range(x):
                         a, b = sorted((here[x], here[y]), key=lambda w: w[0][-1] if w[0] else 0)
                         if abs(a[1] - b[1]) >= q.OTHER and rng.random() < habit and a[0] and b[0][0] <= a[0][-1]:
-                            end = a[0][-1] + rng.choice(np.diff(a[0]) if len(a[0]) > 1 else [0]) * rng.random()      # he stays a little after his last clear minute
+                            stays = rng.choice(np.diff(a[0]) if len(a[0]) > 1 else [0]) * rng.random()               # he stays a little after his last clear minute
+                            end = a[0][-1] + (after + q.CLOSE * rng.random() if after else stays)
                             b[0] = [m for m in b[0] if m <= end]
                 q.A += [(s, n, m[0], m[-1], voice, {k: way[k] for k in m}) for m, voice, way in here if len(m) >= q.LEAST]
         q.S, q.N = np.array([a[0] for a in q.A]), np.array([a[1] for a in q.A])
-        p = q.couples(True, False)
+        p = q.couples(True, False, after)
         one = p[p[:, 3] == 1]
         got, usual, chance = q.test(p)
         top = max(set(q.N[one[:, 0]]), key=lambda k: (np.sum(one[q.N[one[:, 0]] == k, 2] == (got >= usual)), np.sum(q.N[one[:, 0]] == k)))
         found += got > usual and max(chance, q.test(p, top)[2]) <= .05
         count.append(len(one)), share.append(got)
-    return f"{np.mean(count):.0f} pairs, {np.mean(share):.0%} leave together, passes in {found} of {RUNS}"
+    return f"{np.mean(count):.0f} pairs, {np.mean(share):.0%} close, passes in {found} of {RUNS}"
 
 
 for days, males, present in ((0, 23, .45), (12, 23, .45), (12, 52, .2), (12, 104, .1), (5, 104, .1)):
     print(f"4. {f'{males} males around, each for {days} days on average' if days else 'strangers every night'}, heard on {present:.0%} of nights: {stay(days, males, present)}", flush=True)
-for habit in (0, .05, .1, .15, .25):
-    print(f"5. {habit:.0%} of pairs leave at one moment: {leave(habit)}. Built without the fullest development night: {leave(habit, FULLEST)}", flush=True)
+for title, after in (("leave at one moment", 0), ("leave one after the other, 10 to 20 minutes apart", q.CLOSE)):
+    for habit in (0, .05, .1, .15, .25):
+        print(f"5. {habit:.0%} of pairs {title}: {leave(habit, after)}. Built without the fullest development night: {leave(habit, after, FULLEST)}", flush=True)

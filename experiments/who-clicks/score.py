@@ -67,17 +67,28 @@ for s, t, i, j in two:
     if clear[s][i] and clear[s][j] and turn(i, j) >= 3:
         for f in ("C", "AB".replace(s, "")):
             if clear[f][i]:
-                far.append((NIGHT[i], males(pairs, NIGHT[i], s, a, b), gap(R["voice" + f][i], a) < gap(R["voice" + f][i], b), gap(a, b) >= DIFFER, f == "C"))
+                far.append((NIGHT[i], males(pairs, NIGHT[i], s, a, b), gap(R["voice" + f][i], a) < gap(R["voice" + f][i], b), gap(a, b) >= DIFFER, f == "C", clear[f][j]))
                 others = R["voice" + f][clear[f] & own & (R["site"] == s) & (NIGHT != NIGHT[i])]
-                if gap(a, b) >= DIFFER and len(others):
-                    x = rng.choice(others, DRAWS)
-                    blind.append(gap(x, a) < gap(x, b))
-far = np.array(far, float).reshape(-1, 5)
+                if gap(a, b) >= DIFFER:
+                    x = rng.choice(others, DRAWS) if len(others) else a
+                    blind.append(gap(x, a) < gap(x, b) if len(others) else np.ones(DRAWS, bool))
+far, blind = np.array(far, float).reshape(-1, 6), np.array(blind).reshape(-1, DRAWS)
 apart = far[:, 3] == 1
+
+
+def luck(k):
+    """Prints and returns what the voices of other nights reach in these cases: the mean and the highest 97.5% of the draws"""
+    usual, most = (blind[k].mean(), np.quantile(blind[k].mean(0), .975)) if k.any() else (1, 1)
+    print(f"      by chance, with the far voice of a train of another night: {usual:.1%}, 97.5% of draws at most {most:.1%}")
+    return most
+
+
 share, low, n, nights = tell("voices .1 ms or more apart", far[apart], 2)
-usual, most = (np.mean(blind), np.quantile(np.mean(blind, 0), .975)) if blind else (1, 1)
-print(f"    by chance, with the far voice of a train of another night: {usual:.1%}, 97.5% of draws at most {most:.1%}")
-verdict[1] = "undecided" if n < 40 or nights < 8 else "passes" if share >= .8 and low >= .65 and low > usual and share > most else "fails"
+most = luck(np.ones(len(blind), bool))
+verdict[1] = "undecided" if n < 40 or nights < 8 else "passes" if share >= .8 and low >= .65 and low > most else "fails"
+for name, k in (("both males can be read at the far place", far[apart, 5] == 1), ("only the one we ask for", far[apart, 5] == 0)):
+    tell("  " + name, far[apart][k], 2)
+    luck(k)
 tell("  the deep hydrophone", far[apart & (far[:, 4] == 1)], 2)
 tell("  the other group", far[apart & (far[:, 4] == 0)], 2)
 tell("closer voices", far[~apart], 2)
@@ -162,19 +173,20 @@ L = abs(N[:, None] - N[None])
 print("  by nights apart:", ", ".join(f"{x}-{y} {k / .03 / (wide[m].sum() / .15):.2f} ({k} like)" for x, y in ((1, 1), (2, 3), (4, 7), (8, 13), (14, 24), (25, 60))
                                       for m in [(L >= x) & (L <= y)] for k in [np.sum(up & m & (D <= .03))] if wide[m].any()))
 
-print(f"\n5. LEAVING TOGETHER. Two males heard at once. Do both fall silent for {GAP} minutes within {CLOSE} minutes of each other?")
+print(f"\n5. FALLING SILENT TOGETHER. Two males heard at once. Do both fall silent for {GAP} minutes within {CLOSE} minutes of each other, in either order?")
 
 
-def couples(ends, cross):
-    """Overlapping visits of males OTHER ms apart: (x, y, close in time, really one night)"""
+def couples(ends, cross, after=0):
+    """Overlapping visits of males OTHER ms apart, one of them over for after minutes: (x, y, the other over within the next CLOSE minutes, really one night)"""
     e, out = 3 if ends else 2, []
     for x in range(len(A)):
         for y in range(x):
             a, b = A[x], A[y]
             if (a[0] == b[0]) == cross or gap(a[4], b[4]) < OTHER or (max(a[3], b[3]) >= 240 - GAP if ends else min(a[2], b[2]) <= GAP - 240):
                 continue
-            if (both := a[5].keys() & b[5].keys()) and (a[1] != b[1] or cross or max(turn(a[5][k], b[5][k]) for k in both) >= 3):
-                out.append((x, y, abs(a[e] - b[e]) <= CLOSE, a[1] == b[1]))
+            apart = abs(a[e] - b[e])
+            if (both := a[5].keys() & b[5].keys()) and (apart > after or not after) and (a[1] != b[1] or cross or max(turn(a[5][k], b[5][k]) for k in both) >= 3):
+                out.append((x, y, apart <= after + CLOSE, a[1] == b[1]))
     return np.array(out, int).reshape(-1, 4)
 
 
@@ -192,9 +204,10 @@ def test(p, drop=None):
     return got, usual, (1 + np.sum(abs(null - usual) >= abs(got - usual) - 1e-12)) / (1 + len(null))
 
 
-verdict[5] = "undecided"
-for title, ends, cross in (("one group, ends", True, False), ("one group, beginnings", False, False), ("the two groups, ends", True, True), ("the two groups, beginnings", False, True)):
-    p = couples(ends, cross)
+verdict[5] = verdict["5 in order"] = "undecided"
+for title, ends, cross, after in (("one group, ends", True, False, 0), (f"in order: one has been silent for {CLOSE} minutes, does the other fall silent in the next {CLOSE}", True, False, CLOSE),
+                                  ("one group, beginnings", False, False, 0), ("the two groups, ends", True, True, 0), ("the two groups, beginnings", False, True, 0)):
+    p = couples(ends, cross, after)
     one = p[:, 3] == 1
     if len(set(N[p[one, 0]])) < 2 or one.all():
         print(f"  {title}: {one.sum()} pairs of one night, too few")
@@ -204,7 +217,7 @@ for title, ends, cross in (("one group, ends", True, False), ("one group, beginn
     top = max(n, key=lambda k: (n[k][0] if got >= usual else n[k][1] - n[k][0], n[k][1]))       # adds most to the difference from the usual
     rest = test(p, top)
     if ends and not cross and max(chance, rest[2]) <= .05:
-        verdict[5] = "passes" if got > usual else "the opposite"
+        verdict["5 in order" if after else 5] = "passes" if got > usual else "the opposite"
     print(f"  {title}: same night {p[one, 2].sum()} of {one.sum()}, {got:.1%} ({span(interval(np.c_[N[p[one, 0]], p[one, 2]], lambda x: x[:, 1].mean()))}), usual {usual:.1%}, p = {chance:.4f}; "
           f"without {day(top)} {rest[0]:.1%}, usual {rest[1]:.1%}, p = {rest[2]:.4f}; pairs of other nights {p[~one, 2].sum()} of {np.sum(~one)}")
     print("    by night:", ", ".join(f"{day(k)} {a}/{b}" for k, (a, b) in n.items()))

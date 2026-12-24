@@ -6,7 +6,7 @@ It was finished and run on the development nights before score.py was read. The 
 Rule 20 had been read as a difference in ms per ms of voice, it means the share of pairs per ms of difference. In rule 21
 two visits of one night never 3 degrees apart are now left out of the draws as well. A draw that cannot be scored is left
 out instead of counted against the finding. The conditions added to questions 1 to 3 before the score came later, from the
-author of score.py.
+author of score.py. The ordered line of question 5 is not counted here.
 
 Where the words leave a choice, this program takes:
  a. "Voice" without a place is the one from all hydrophones together. Rule 15 says "own group": voiceA or voiceB.
@@ -135,7 +135,7 @@ def shares(title, rows, signs):
 
 
 def by_chance(t, scored):
-    """Question 1 when the far voice is that of a train of another night. Returns the mean and the highest 97.5% of draws."""
+    """Question 1 when the far voice is that of a train of another night. Prints the mean, returns the highest 97.5% of draws."""
     draws = []
     for night, site, a, b, far, _ in scored:
         others = t["voice" + far][clear(t, far) & (t["site"] == site) & (t["night"] != night)]
@@ -143,7 +143,7 @@ def by_chance(t, scored):
         draws.append(apart(x, a) < apart(x, b))
     share = np.mean(draws, axis=0)
     print(f"  by chance {100 * share.mean():.1f}%, 97.5% of draws at most {100 * np.quantile(share, 0.975):.1f}%")
-    return share.mean(), np.quantile(share, 0.975)
+    return np.quantile(share, 0.975)
 
 
 def question(rows, signs):
@@ -259,8 +259,8 @@ def main(path):
     shares("the other group", [r for r in scored if r[4] != "C"], ["voice"])
     passed = {1: "undecided"}
     if n >= 40 and nights >= 8:
-        usual, most = by_chance(t, scored)
-        passed[1] = bool(share[0, 0] >= 0.8 and share[0, 1] >= 0.65 and share[0, 1] > usual and share[0, 0] > most)
+        most = by_chance(t, scored)
+        passed[1] = bool(share[0, 0] >= 0.8 and share[0, 1] >= 0.65 and share[0, 1] > most)
 
     print("\n2. Found again (rule 16)")
     _, (n, nights, share) = question(again, ["voice", "pace", "loudness"])
