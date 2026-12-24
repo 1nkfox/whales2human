@@ -118,3 +118,11 @@ We have not computed any distance by year, the 2014 test, or the main measure.
 - **Learning.** Even a lasting shift only fits it. Whales, fish or boats may have moved.
 - **That nobody learned.** A habit can pass between whales without a wave on the map. It may also have spread before 1998. Reports go back to the 1970s.
 - Anything about calls or codas. No sound is involved.
+
+## Notes added after the score, 24 December 2026
+
+The text above is as it was before the score.
+
+- **Wrong above:** "We found no open data for it", about Auguin and others (2025). Their tables are on [Figshare](https://doi.org/10.6084/m9.figshare.28595852), posted on 14 March 2025, no licence stated. We have not opened them.
+- **Missing above:** the main measure, the window 1999–2004 and the limit of .015 were chosen after comparing five measures on made-up maps, built from the real table without its order. The [result page](../../theories/current/line-robbing-spread.md#five-measures-were-compared-before-the-plan) lists all five.
+- "Damage without the need for a whale seen" could only differ up to 2017, since the later reports list only stations with sperm whales.

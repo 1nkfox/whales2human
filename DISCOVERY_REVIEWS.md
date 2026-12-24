@@ -4140,3 +4140,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
+2026-12-24 · [#2624](https://github.com/DenisSergeevitch/whales2human/pull/2624) · No discovery changed and the progress bar is unchanged. [Line robbing along Alaska](theories/current/line-robbing-spread.md): stations where sperm whales rob fishing lines stayed 87 km farther out after 2010 than in 1999–2004 (p .0145, limit .015), but small changes undo this and learning from each other is not shown. No sound is involved.
