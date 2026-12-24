@@ -4563,3 +4563,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 
 2026-12-24 · [#2546](https://github.com/DenisSergeevitch/whales2human/pull/2546) · No discovery changed. The [late-energy split](theories/failed/late-tail.md) tests one measurement on reused S04 audio and leaves the pulse-spacing finding and progress bar unchanged.
+
+*Reviewed 2026-12-24 in [#2626](https://github.com/DenisSergeevitch/whales2human/pull/2626). No discovery changed and the progress bar is unchanged. [The link between two whales' pauses](theories/failed/coda-delay.md) at r = .938 mostly reflects how close the chosen pairs are, since unlinked whales give .910 in pairs that close. The joint starts behind it are real, already on record in T-737, and rest on reused dates.*
