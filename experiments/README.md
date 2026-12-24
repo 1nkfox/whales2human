@@ -1537,6 +1537,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2172 · Seven-click grouping on 2005 mono recordings](id-riskmono.md)
 
+[T-2219 · Early spectral matching did not resolve ambiguous inter-array timing](id-lagrescue.md)
+
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-2218 · Second choices recovered 44 misses but lost their advantage without February 1](id-shortlist.md)
