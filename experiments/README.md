@@ -11791,6 +11791,8 @@ The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 ex
 
 [T-1417](../theories/failed/continuous-pos-control.md) tests a non-eligibility-gated 1-step kinematic forecasting positive control across [S23](../SOURCES.md#s23-norway-sonar-states), [S148M 2016–2017](../SOURCES.md#s148m-norwegian-minute-records), and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
 
+[Paired power follow-up](continuous-pos-control-full-gate/README.md) replays the four count conditions and the held-out predictive condition on the same planted deletions.
+
 Fast offline replay (stdlib only, `< 1 s`, no downloads required):
 
 ```sh
