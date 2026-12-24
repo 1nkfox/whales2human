@@ -1495,6 +1495,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-2180 · Ranking acoustic peaks before suppression](id-clickrank.md)
+
 [T-2165 · Assigning later marks when one track stops](id-partialstream.md)
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
