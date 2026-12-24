@@ -28,4 +28,4 @@ to cumulative restricted to rolling names, then full cumulative.
 No transfer lead unless shape beats duration and uniform chance
 after every date omission and exceeds the shared-day control.
 No physical identity inference. Run
-`../inputs/env/bin/python -IB experiments/id_pairearly.py ../inputs`.
+`python3 -IB experiments/id_pairearly.py ../inputs`.

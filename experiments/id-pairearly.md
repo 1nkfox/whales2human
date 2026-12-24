@@ -1,6 +1,6 @@
 # A short-lag shape lead depends on how calls are weighted
 
-[Plan c6d295110](id-pairearly-plan.md) · [Code](id_pairearly.py) · [Dates and names](id-pairearly-days.csv) · [Summary](id-pairearly-summary.csv) · [Post hoc plan b8ae96042](id-pairearly-null-plan.md) · [Reassignments](id-pairearly-null.csv)
+[Plan 170e5c6df](id-pairearly-plan.md) · [Code](id_pairearly.py) · [Dates and names](id-pairearly-days.csv) · [Summary](id-pairearly-summary.csv) · [Post hoc plan 5a9863ab1](id-pairearly-null-plan.md) · [Reassignments](id-pairearly-null.csv)
 
 **Only three dates support the 365-day comparison.** Among 282
 historical J 1+1+3 calls from [S01](../SOURCES.md#s01-dominica-dialogues),
@@ -46,4 +46,4 @@ gives 33.33%. The short-lag result meets the planned descriptive
 screen but is too dependent on a few name-days to generalize from
 these reused Dominica Sperm Whale Project recordings.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairearly.py ../inputs`.
+Run `python3 -IB experiments/id_pairearly.py ../inputs`.

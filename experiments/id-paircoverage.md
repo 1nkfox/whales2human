@@ -33,6 +33,8 @@ material. Later dates include previously used views. This is a
 support audit of [S01](../SOURCES.md#s01-dominica-dialogues) from
 Gero and colleagues, without new recordings or caller verification.
 
+[Shorter history](id-pairearly.md) uses earlier years and different names. On three competitive dates the shape lead depends on weighting. There are 77 shape hits versus 79 duration hits in 141 calls.
+
 ## Replay
 
 Run all four scripts from the repository root. Both the inventory and frozen test use `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project. The source checks also use S19A and S58B as listed in the script and the S1663B photo workbook at `../inputs/independentset/photo.xlsx`.
