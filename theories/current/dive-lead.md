@@ -6,7 +6,7 @@
 
 **They do not simply take turns.** Whales that swap in two dives of three would go first again in about 36%, well below the range.
 
-**Some whales tend to go first over the years.** A whale's record on other days foretold who went first in **62% of 303 joint dives** that nobody had read for this before (56 to 68%, p = .009). This was our second planned test. The habit is weak, about 6 right in 10 where a coin gets 5. A few whales carry much of it, and one well-photographed family shows [no order at all](#trying-to-break-the-lasting-order).
+**Some whales tend to go first over the years.** A whale's record on other days foretold who went first in **62% of 303 joint dives** that nobody had read for this before (56 to 68%, p = .009). This was our second planned test. The habit is weak, about 6 right in 10 where a coin gets 5. A few whales carry much of it. One often-photographed family and the best photographs [do not show it](#trying-to-break-the-lasting-order).
 
 **It is a habit and no signal.** Nothing here shows that the second whale dives because the first did.
 
