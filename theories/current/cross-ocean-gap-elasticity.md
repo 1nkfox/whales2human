@@ -60,3 +60,6 @@ Averaging gaps 2 and 3 into `beta_interior` masked the true `1+1+3` structure. S
 
 - `experiments/cross-ocean-gap-elasticity/score.py --self-test`: passed (independent gaps `beta_int = +0.141`; planted stiff ending `beta_int = +1.264`, `beta_last = +0.152`, `diff_last = −1.113`, `p = 0.00006`).
 - `experiments/cross-ocean-gap-elasticity/check.py` (independent pure-Python stdlib implementation, zero NumPy/pandas/SciPy, zero shared code): `INDEPENDENT_CHECK PASS (5 catalogues, max_abs_diff=9.437e-16 < 1e-9)`.
+- **Reproducibility clarifications (implementation details matching `score.py` and `check.py`):**
+  1. *`S19A` unmatched-ID date fallback:* When an `S19A` row's `codaNUM2018` has no direct match in `S01`, `score.py` and `check.py` fall back to that `Tag`'s modal matched `S01` date. This admits `10` `10i` (`nClicks = 19`) codas on `2015-03-02 / sw061b` (`26 → 27` cells, `1,058 → 1,068` codas, moving `10i` from even to uneven; `S19A` P1 `−0.3735`, exact `p = .0146`).
+  2. *Variable-length cell keys:* Because a coda-type label such as `10i` can span multiple click counts, cells are keyed by `(date, group, coda_type, m)` where `m = nClicks - 1` is the gap count, ensuring fixed-length gap vectors inside every cell.
