@@ -69,12 +69,12 @@ on the joint outsider constraints in #1802.
 
 ## Replay
 
-[Plan 7d63e7933](id-audiotwins-plan.md) · [Code](id_audiotwins.py)
+[Plan a53aeda3a](id-audiotwins-plan.md) · [Code](id_audiotwins.py)
 · [Pairs](id-audiotwins-pairs.csv) · [Bounds](id-audiotwins-bounds.csv)
 · [Past cutoffs](id-audiotwins-thresholds.csv) · [Decisions](id-audiotwins-decisions.csv)
 · [Summary and refusals by label and date](id-audiotwins-summary.csv)
 
-Run `../inputs/env/bin/python -IB experiments/id_audiotwins.py`.
+Run `python3 -IB experiments/id_audiotwins.py`.
 Uses the frozen Jan 23 [sequence costs and member ranks](id-sequence.csv)
 from S01/S07 (Sharma et al., Paradise et al. and DSWP, CC BY 4.0).
 Raw rank is one plus the count of other-label costs no greater

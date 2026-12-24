@@ -60,6 +60,8 @@ zero quotas give the same result under either control.
 
 [Paired masking](id-audiopaired.md) compares 31 clips with a correct offer and a false replacement under masking. Shape agreement retains the correct name alone on zero clips, both on five and the replacement alone on five.
 
+[Paired rank control](id-audiotwins.md) reduces masked errors from 66 to nine after warmup while keeping 67 hits and 11 errors. All original offers take the minimum attainable rank. The change in roster size separates the paired ranks, so the apparent gain cannot establish rejection of a natural outsider.
+
 ## Reproduction and limits
 
 [Coverage plan 4afafa131](id-audiotiming-plan.md) · [Vote plan c441181ae](id-audiotiming-vote-plan.md)

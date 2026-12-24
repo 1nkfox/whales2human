@@ -3,7 +3,7 @@
 Exploratory for @alitsvin. [#1802](id-tailgate-bound-plan.md)
 optimized a common in-sample rank under joint error constraints.
 [#2128](id-rejectpair.md) used deletion and margin controls.
-Audiopaired f607655fb conditioned on two offers and compared timing.
+Audiopaired de3bc5d45 conditioned on two offers and compared timing.
 Here bound within-clip scalar separability and evaluate one strict
 historical cutoff per score across names and both roster sizes.
 
@@ -33,4 +33,4 @@ twin withheld. Report totals, equal-name and equal-date rates, dates,
 names and calibration support. Artificial masking assumes earlier
 labels become available. This cannot validate natural newcomers.
 
-Run `../inputs/env/bin/python -IB experiments/id_audiotwins.py`.
+Run `python3 -IB experiments/id_audiotwins.py`.
