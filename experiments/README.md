@@ -574,6 +574,10 @@ awk '/^overall/ {exit} $1=="case" && $2!="B" && $8!="None" {
 
 See the [projected collision replay](../theories/current/projected-clash.md#replay) for S01 onset delays.
 
+## T-2683 · Same-wearer timing
+
+[T-2683 · Same-wearer spectral timing](spectral-self-timing/README.md) · [Evidence-gap result](../theories/current/spectral-self-timing.md) and [frozen plan](spectral-self-timing/plan.md).
+
 ## T-2524 Second voice
 
 [Result](../theories/current/second-voice.md) · [plan](second-voice/plan.md) · [program](second-voice/second_voice.py), [score](second-voice/output.txt), [made-up worlds](second-voice/synth.txt) · [our second count](second-voice/check.py), [output](second-voice/check.txt) · after the score: [direction and marks](second-voice/after.py), [output](second-voice/after.txt), [pulse interval from the sound](second-voice/after2.py), [output](second-voice/after2.txt) · [review by a second agent](second-voice/review_check.py), [output](second-voice/review_check.txt).
@@ -6766,6 +6770,10 @@ python3 -I experiments/fourth_extension.py --by-date
 The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any command to change it. The self-test checks date exclusions, duplicate views, ties, the 1.15 limit, suffix changes, padding and overflow. It checks the three actual overflow rows when S05 is present. The full replay requires all five files.
 
 Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
+
+## T02 · Which second identifies the transmission?
+
+[Voltage choice and replay](drive-contrast/README.md) · [Paired results](drive-contrast/result.txt) · [All scores and offline examples](drive-contrast/evidence/README.md). At the same 12 starts, second 7 uniquely identified all 12 scheduled signals. Second 12 identified none.
 
 ## T02 · One broadcast or two?
 
@@ -53042,6 +53050,28 @@ python3 -I experiments/overlap-suite/core.py --selftest
 python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
+
+## Minke whales and a distant neighbour's call
+
+[T-2687](../theories/current/boing-answer.md) · [plan](boing-answer/plan.md) · [program](boing-answer/boing.py), [output](boing-answer/output.txt), [made-up tracks](boing-answer/made-up.txt) · after the score: [where and when](boing-answer/after.py), [output](boing-answer/after-output.txt); [lost or late](boing-answer/lost_or_late.py), [output](boing-answer/lost-or-late.txt); [5 seconds at a time](boing-answer/profile.py), [output](boing-answer/profile.txt) · [second count](boing-answer/check.py), [output](boing-answer/check.txt) · after the review: [random draws and wider usual](boing-answer/after_review.py), [output](boing-answer/after-review.txt) · [reviewer's count](boing-answer/review_check.py), [output](boing-answer/review_check.txt). Used: Python 3.12 with numpy 2.4.1; `check.py` needs only the standard library. Input: [S2687M](../SOURCES.md#s2687m-minke-whale-calls-off-kauai), kept outside this repository, [SHA-256](boing-answer/inputs.sha256). No manual decisions.
+
+`fetch` makes the table `$B` through the OBIS interface in about 5 minutes. If its hash differs from `inputs.sha256`, OBIS has changed its copy. The same table comes from [one public file](https://obis-open-data.s3.amazonaws.com/occurrence/a980a1b5-c77e-43ee-8548-f9a5eb506e2a.parquet) (61 MB) with [from_bucket.py](boing-answer/from_bucket.py), which needs pyarrow: `python3 -I experiments/boing-answer/from_bucket.py minke.parquet "$B"`. Expect `223727 rows, the pinned table`.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/boing-answer/boing.py fetch "$B"
+python3 -I experiments/boing-answer/boing.py counts "$B"
+python3 -I experiments/boing-answer/boing.py score "$B"
+python3 -I experiments/boing-answer/boing.py made-up "$B" 100 20261224
+python3 -I experiments/boing-answer/after.py "$B"
+python3 -I experiments/boing-answer/lost_or_late.py "$B"
+python3 -I experiments/boing-answer/profile.py "$B"
+python3 -I experiments/boing-answer/check.py "$B"
+python3 -I experiments/boing-answer/after_review.py "$B"
+python3 -I experiments/boing-answer/review_check.py "$B"
+```
+
+`score` takes seconds. Expect `VERDICT: undecided`, 4,366 calls against 4,526.8 due, 0.964 (0.899 to 1.004). `after.py` takes 3 minutes and gives 11,643 against 17,884 for two slow callers at 10 to 45 km. `after_review.py` gives 105 times "undecided" and 95 times "no reaction of a tenth" over 200 random seeds. `made-up` takes about 20 minutes.
 
 ## Company of a new mother
 
