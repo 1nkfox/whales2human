@@ -4622,3 +4622,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2680](https://github.com/DenisSergeevitch/whales2human/pull/2680) · No discovery changed and the progress bar is unchanged. [Within-bout coda tempo drift and inter-coda gap coupling](theories/failed/coda-bout-tempo-drift.md): `NOT_SUPPORTED` across `14` reused `S19A` dates after post-scoring date/duplicate correction (`P1` `+0.0120`, `p_date = 0.4570`; `P2` `+2.481%`, `p_date = 0.8567`; tight-bout lead withdrawn at `−6.087%`); Stage 2 single-wearer negative result with no listener claim.
 
+2026-12-24 · [#2682](https://github.com/DenisSergeevitch/whales2human/pull/2682) · No discovery changed and the progress bar is unchanged. [Jackdaw clock](theories/current/jackdaw-clock.md): in jackdaws, whose calls are known from playbacks to bring the departure forward, 30 mornings of listening do not settle whether calling forecasts leaving once all mornings are read over the same minutes before sunrise (log odds 0.55, −0.24 to 1.33, p .075). A check of our own method on another species.
+
