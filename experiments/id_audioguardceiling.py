@@ -123,11 +123,10 @@ def measure(x,times):
 
 
 
-work = Path(sys.argv[2])
 
 
 def study(key,name,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read((Path(sys.argv[1]) if key in ('audioscreen','audiolink','audiorhythmguard','audiorhythmtransfer','pcmshort','audioindependence') else here)/f'id-{key}-{name}.csv',digest)
 
 
 original = defaultdict(list)

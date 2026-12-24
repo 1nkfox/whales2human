@@ -49,12 +49,12 @@ within the same crops.
 ## Reproduce
 
 [Code](id_audioguardceiling.py) reconstructs the timing joins,
-checks every date against audiorhythmtransfer 27d2bc37d and
+checks every date against the [support table](https://github.com/alitsvin/whales2human/blob/5a833b671ca2eef5c6fc4c523a1ed34c20884b20/experiments/id-audiorhythmtransfer-support.csv) saved as `../inputs/id-audiorhythmtransfer-support.csv` from audiorhythmtransfer 5a6339e82 and
 verifies byte comparisons by a second pairwise pass. Input credit
 to the Dominica Sperm Whale Project via Paradise et al.
 [S07](../SOURCES.md#s07-wham-clips) and Sharma et al.
 [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardceiling.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardceiling.py ../inputs
 ```

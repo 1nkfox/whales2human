@@ -9,14 +9,14 @@ the five PCM windows across all available dates. No recipient,
 behavioral, prospective or physical identity claim.
 
 Reconstruct exactly the 125 screened S07 2005 1+1+3 clips in
-audiorhythmtransfer 27d2bc37d before its query and component
+audiorhythmtransfer 5a6339e82 before its query and component
 exclusions. Keep all dates including first enrollment. Require
 the same timing link, five marks with ≥486 samples separation
 and exclusion of both endpoints of any same-date equal-count
 (≥2) pair among 8,719 S01 rows with every absolute gap difference
 strictly below 2 ms before rounding. Check counts by day.
 
-Use audioguardreject 1f580e614 height and interval searches,
+Use audioguardreject 0d75c01c7 height and interval searches,
 their ordered pair requiring both, and #2144 marked windows.
 At 44100 Hz take five [−88,353) nonconstant PCM cuts. Require
 valid profiles. Height takes first five of 15 absolute peaks
