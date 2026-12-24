@@ -766,10 +766,10 @@ Counts the 38 test nights again from the table with two programs, the look in th
 
 ```sh
 gunzip -kf experiments/who-clicks/voices.csv.gz
-uv run --no-project --with numpy==2.5.5 python -I experiments/who-clicks/score.py experiments/who-clicks/voices.csv
-uv run --no-project --with numpy==2.5.5 python -I experiments/who-clicks/recount.py experiments/who-clicks/voices.csv
+uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/score.py experiments/who-clicks/voices.csv
+uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/recount.py experiments/who-clicks/voices.csv
 python3 -I experiments/who-clicks/atlantic.py
-uv run --no-project --with numpy==2.5.5 python -I experiments/who-clicks/codas.py experiments experiments/who-clicks score test
+uv run --no-project --python '>=3.12' --with numpy==2.5.5 python -I experiments/who-clicks/codas.py experiments experiments/who-clicks score test
 ```
 
 ## S09 wideband (`100 kHz`) click attribution and cross-buoy transfer

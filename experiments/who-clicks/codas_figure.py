@@ -31,7 +31,7 @@ h, l = a.get_legend_handles_labels()
 a.legend(h[::-1], l[::-1], loc="upper left", frameon=False, fontsize=9, handletextpad=.2)
 a.grid(color=grid, linewidth=.8)
 
-names = {"spacing": "spacing of the pulses", "time": "the whale that called last", "spectrum": "spectrum of the click", "tempo": "tempo", "loudness": "loudness"}
+names = {"spacing": "spacing of the pulses", "time": "last readable caller", "spectrum": "spectrum of the click", "tempo": "tempo", "loudness": "loudness"}
 for y, (n, label) in enumerate(names.items()):
     x = right[n]
     low, high = codas.limits(x > 0, x != 0, where, np.random.default_rng(1))

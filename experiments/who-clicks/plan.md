@@ -26,6 +26,7 @@ Two groups of three hydrophones lie 4 km apart, a deep one between them. We take
 - **"The voice tells which male clicks" needs 1, 2 and 3.** Too few cases in 1 or 2 means undecided. A pass is about two males whose voices can be read and differ by .1 ms or more, for up to three minutes. Longer times are assumed in 4 and 5, not shown.
 - **4 and 5 are two further questions** and are reported whatever they say. 5 asks whether the ends of two males' clicking coincide. It cannot say that one's silence foretells the other's.
 - **For that there is an ordered count:** one of the two has been silent for ten minutes. Does the other fall silent within the next ten? This uses only what is known at that moment. It has the rule of question 5 and its own verdict.
+  *Corrected 25 December 2026, after the score, on [the maintainer's second review](https://github.com/DenisSergeevitch/whales2human/pull/2686):* the words "uses only what is known at that moment" are wrong, see [the note below](#words-made-exact-after-the-score-25-december-2026).
 - **A pass in either would be a link in time.** Food that moves away or a disturbance could end both. [checks.py](checks.py) looks at the noise around each shared silence, the rest cannot be ruled out here.
 - **Unit.** Nights. A pair of males is counted many times in a night, so every interval draws whole nights, and we also give the share if each pair of males counts once.
 - Two males of one size cannot be told apart. Questions 1 and 2 are scored on males whose voices differ by .1 ms or more. Closer pairs are counted beside them.
@@ -232,6 +233,8 @@ These recordings have been used for many other questions. [atlantic.py](atlantic
 
 Another agent counted everything again from the words above. It got the same counts and verdicts and named the places where the words leave a choice. This is what the programs do. The rules above stay as they were, and [the page](../../discoveries/who-clicks.md#how-we-tried-to-break-it) gives the counts for the other way ([after.py](after.py), [output](after.txt)).
 
+- **Rule 21, *in order,* looks back at endings.** It starts from a male's last reading, and that it was the last is known only after 45 minutes without another. In the 223 visits of the test nights a male was silent for more than ten minutes 715 times and was then read again, in 202 of the visits at least once. At such a moment nobody knows whether he has stopped.
+  So this count could not serve as a forecast, and it cannot say that one's silence foretells the other's either. We had written that it "uses only what is known at that moment", which is wrong. The maintainer found it in the second review. The count and its verdict stay as they were. The [programs](score.py) and their outputs still print the old words.
 - **Rule 13** gives a direction however badly it fits the arrival times. In 48 of the 2,473 cases of question 2 the later clicks have the right direction but arrive more than 15 ms off the right whale's.
 - **Rule 15,** "a random clear train": clear at that far place.
 - **Rule 16:** equally near to both whales is wrong.

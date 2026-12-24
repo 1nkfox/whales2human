@@ -4,34 +4,67 @@
 
 ## Count the scores again from the table
 
-A few minutes, no download. The comments name the files that hold the output.
+A few minutes, no download, Python 3.12 or newer. Run from the root of the repository, in bash or zsh.
 
 ```sh
 E=experiments/who-clicks
-P=(uv run --no-project --with numpy==2.5.5 python)
+P=(uv run --no-project --python '>=3.12' --with numpy==2.5.5 python)
 gunzip -kf $E/*.csv.gz
-"${P[@]}" -I $E/score.py $E/voices.csv          # result.txt
-"${P[@]}" -I $E/recount.py $E/voices.csv        # recount.txt, a second program, written by another agent from the words of the plan
-"${P[@]}" -I $E/score.py $E/development.csv     # development.txt
-"${P[@]}" $E/curves.py $E/voices.csv $E/curves.csv      # curves.txt, question 1 from whole curves
-"${P[@]}" $E/parts.py $E/voices.csv                    # parts.txt, questions 1 and 2 in parts. The lines "by chance" were added after the score
-"${P[@]}" $E/checks.py $E/voices.csv $E/noise.csv      # checks.txt, how long a voice holds, noise around shared silences
-"${P[@]}" $E/power.py $E/development.csv        # power.txt, what questions 4 and 5 could find, worked out before the score, ten minutes
-"${P[@]}" $E/power.py $E/voices.csv             # power-season.txt, the same with the visits of the test nights, after the score
-"${P[@]}" $E/after.py $E/voices.csv             # after.txt, counted after the score: naming among all whales, simpler signs, whales that cross, the words of the plan read the other way
-python3 -I $E/atlantic.py                       # atlantic.txt, question 2 with the click trains and spacings of T-1857
+"${P[@]}" -I $E/score.py $E/voices.csv
+"${P[@]}" -I $E/recount.py $E/voices.csv
+"${P[@]}" -I $E/score.py $E/development.csv
+"${P[@]}" $E/curves.py $E/voices.csv $E/curves.csv
+"${P[@]}" $E/parts.py $E/voices.csv
+"${P[@]}" $E/checks.py $E/voices.csv $E/noise.csv
+"${P[@]}" $E/power.py $E/development.csv
+"${P[@]}" $E/power.py $E/voices.csv
+"${P[@]}" $E/after.py $E/voices.csv
+python3 -I $E/atlantic.py
 ```
+
+| Program | Its output | What it is |
+| --- | --- | --- |
+| `score.py` | `result.txt`, for the development nights `development.txt` | The scores |
+| `recount.py` | `recount.txt` | The same by a second program, written by another agent from the words of the plan |
+| `curves.py` | `curves.txt` | Question 1 from whole curves |
+| `parts.py` | `parts.txt` | Questions 1 and 2 in parts. The lines "by chance" were added after the score |
+| `checks.py` | `checks.txt` | How long a voice holds, noise around shared silences |
+| `power.py` | `power.txt` | What questions 4 and 5 could find, worked out before the score, ten minutes |
+| `power.py` on `voices.csv` | `power-season.txt` | The same with the visits of the test nights, after the score |
+| `after.py` | `after.txt` | Counted after the score: naming among all whales, simpler signs, whales that cross, the words of the plan read the other way |
+| `atlantic.py` | `atlantic.txt` | Question 2 with the click trains and spacings of T-1857 |
 
 ## The second test: codas off Hawaii
 
 [Plan, and what came out](codas-plan.md). [codas.py](codas.py) reads and scores. `codas-voices.csv` holds one row for each run of clicks, 19 July and the test, so the score can be counted again without the sound:
 
 ```sh
-"${P[@]}" -I $E/codas.py experiments $E score test         # codas-result.txt
-"${P[@]}" -I $E/codas.py experiments $E score 1706-58      # the tuning day, codas-july19.txt
-"${P[@]}" -I $E/codas_after.py experiments $E              # codas-after.txt, counted after the score
-"${P[@]}" $E/codas_figure.py experiments $E $E/codas.png   # the figure, needs matplotlib too
+E=experiments/who-clicks
+S=(uv run --no-project --python '>=3.12' --with numpy==2.5.5 --with scipy==1.18.1 --with soundfile==0.14.0 --with matplotlib python -I)
+"${S[@]}" $E/codas.py experiments $E score test
+"${S[@]}" $E/codas.py experiments $E selftest
+"${S[@]}" $E/codas.py experiments $E score 1706-58
+"${S[@]}" $E/codas_after.py experiments $E
+"${S[@]}" $E/codas_figure.py experiments $E $E/codas.png
 ```
+
+The first gives `codas-result.txt`. The next two together are `codas-july19.txt`, the day that chose the rule. `codas_after.py` gives `codas-after.txt`, counted after the score.
+
+**From the sound,** one encounter is a check of a minute or two: five minutes of recording, 1 GB.
+
+```sh
+W=/an/empty/folder/outside/the/repository
+"${S[@]}" $E/codas.py experiments "$W" fetch 1706-77 --procs 5
+"${S[@]}" $E/codas.py experiments "$W" measure 1706-77
+"${S[@]}" $E/codas_recount.py experiments "$W/cuts" 1706-77
+```
+
+Expect 9 of 9. The 22 rows in its `codas-voices.csv` are those of the table here. [codas_recount.py](codas_recount.py) is the second program, it starts from the cuts. For everything put `test` or `1706-58` in place of `1706-77`, for `codas_recount.py` the seven names [in the plan](codas-plan.md#run-it): 21 GB pass through for the test and 11 GB for 19 July. Each process needs half a GB of memory.
+
+- Use `measure` only with your own folder: it writes `codas-voices.csv` anew.
+- [codas_echo.py](codas_echo.py) puts made echoes in place of the pulses of 19 July (`codas_echo.py experiments "$W" --procs 12`, output `codas-echo.txt`).
+- [codas_between.py](codas_between.py) reads the sound between the clicks (`codas_between.py experiments "$W" test --procs 10` with another empty folder, output `codas-between.txt`).
+- [codas_other.py](codas_other.py) reads the cuts in ten other ways (`codas_other.py experiments "$W" test --procs 10`, then the same with `1706-58`, together `codas-other.txt`).
 
 | Column | Meaning |
 | --- | --- |
@@ -41,8 +74,6 @@ python3 -I $E/atlantic.py                       # atlantic.txt, question 2 with 
 | `front_ms`, `rear_ms` | The same from the front and the rear half of the array alone |
 | `upright`, `third` | Marks against an echo, rules 11 and 12 of the plan |
 | `khz_2` … `khz_19` | Spectrum of the first pulse in bands of 1 kHz, dB from their mean |
-
-From the sound, 21 GB pass through for the test and 11 GB for 19 July. The commands are [in the plan](codas-plan.md#run-it). One encounter alone, 1706-77, is five minutes and 1 GB. [codas_recount.py](codas_recount.py), the second program, starts from the cuts that `fetch` leaves. [codas_echo.py](codas_echo.py) puts made echoes in place of the pulses.
 
 ## The table: one row for each whale in each minute
 
@@ -75,17 +106,19 @@ Two rows of one minute and group are two whales, an echo, or rarely one whale sp
 
 ```sh
 D="$HOME/whales2human-inputs/S09" U=https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi Y="$HOME/whales2human-inputs/S09/bottom_hydrophones.yaml"
-P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pyyaml==6.0.5 --with soundfile==0.14.0 --with matplotlib python)
+P=(uv run --no-project --python '>=3.12' --with numpy==2.5.5 --with scipy==1.18.1 --with pyyaml==6.0.5 --with soundfile==0.14.0 --with matplotlib python)
 mkdir -p "$D" && curl -fsSL $U/SHA256SUMS.txt -o "$D/SHA256SUMS.txt" && curl -fsSL $U/BottomHydrophones/bottom_hydrophones.yaml -o "$Y"
 "${P[@]}" -I $E/clicks.py $E/files.txt "$D/clicks" 20
 "${P[@]}" -I $E/sums.py "$D/clicks" "$D/SHA256SUMS.txt" $E/files.txt files.sha256
 "${P[@]}" $E/noise.py "$D/clicks" $E/files.txt noise.csv
 "${P[@]}" -I $E/voices.py "$D/clicks" "$Y" voices.csv 8 $E/files.txt
-"${P[@]}" $E/planted.py "$Y"                                           # made-up males, voices and directions known
-"${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$Y" $E/files.txt 8       # fewer.txt
-"${P[@]}" -I $E/other_voice.py "$D/clicks" "$Y" other.csv 8 $E/files.txt && "${P[@]}" -I $E/score.py other.csv   # result-other-spacing.txt
-"${P[@]}" $E/decisive.py voices.csv "$D/clicks" "$Y" $E/files.txt 8 .  # decisive.csv (here cut in two by group), curves.csv, example.csv
+"${P[@]}" $E/planted.py "$Y"
+"${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$Y" $E/files.txt 8
+"${P[@]}" -I $E/other_voice.py "$D/clicks" "$Y" other.csv 8 $E/files.txt && "${P[@]}" -I $E/score.py other.csv
+"${P[@]}" $E/decisive.py voices.csv "$D/clicks" "$Y" $E/files.txt 8 .
 "${P[@]}" -I $E/figure.py voices.csv example.csv voices.png
 ```
+
+`planted.py` makes up males with known voices and directions. `fewer.py` gives `fewer.txt`, `other_voice.py` and the score after it `result-other-spacing.txt`. `decisive.py` writes `decisive.csv` (here cut in two by group), `curves.csv` and `example.csv`.
 
 `result-4ms.txt` is the score with `CLOCK = .004` in voices.py in place of `.040`, the limit of the first version of the plan.
