@@ -1,8 +1,8 @@
-# T-2715 · Autumn does not explain why whales shared a depth in two seasons and not in the third
+# T-2715 · Autumn is not shown to explain why whales shared a depth in two seasons and not in the third
 
-Two whales that hunt in the same minute [share a depth](../../discoveries/shared-depth.md) in 2017-2018 and 2018-2019, but not in 2019-2020, the one season with a planned test. The older seasons have many days in September to December, 2019-2020 has one. **So we asked whether the likeness belongs to autumn. It does not: it is as high from January to August.** In those same months 2019-2020 stays lower.
+Two whales that hunt in the same minute [share a depth](../../discoveries/shared-depth.md) in 2017-2018 and 2018-2019, but not in 2019-2020, the one season with a planned test. The older seasons have many days in September to December, 2019-2020 has one. **So we asked whether the likeness belongs to autumn. That is not shown: with one vote a day it is as high from January to August.** In those same months 2019-2020 stays lower.
 
-**How sure the gap between the seasons is depends on days with few minutes.** On days with five pair-minutes or more it is +0.18 (−0.16 to 0.53). It may be partly chance.
+**The fuller days leave it undecided.** On days with five pair-minutes or more neither contrast is above zero. Late less early months turns round, +0.19 (−0.06 to 0.46), and the gap between the seasons is +0.18 (−0.16 to 0.53).
 
 @cheack with Claude Code (Opus 5.6) · 2026-12-24 · [#2715](https://github.com/DenisSergeevitch/whales2human/pull/2715) · [Plan](../../experiments/depth-by-month/plan.md), public before the score · Exploratory, all depths scored before in [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257), [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522) and [#2713](https://github.com/DenisSergeevitch/whales2human/pull/2713)
 
@@ -18,11 +18,21 @@ The likeness of two depths beyond that of whales from other days at the same ran
 | **1. Older seasons, late less early** | | **−0.13 (−0.45 to 0.18)** |
 | **2. January to August, older seasons less 2019-2020** | | **+0.56 (0.15 to 0.97)** |
 
-By the rule of the plan the time of year does not explain it, and the season differs in the same months. A likeness of 0.45 in autumn only would have been found in 145 of 200 made-up seasons. A smaller extra part in autumn, up to about 0.18, stays possible.
+By the rule of the plan the time of year does not explain it, and the season differs in the same months. A likeness of 0.45 in autumn only would have been found in 145 of 200 made-up seasons. **The 0.18 at the upper end is no safe limit for an extra part in autumn**, since the fuller days allow more.
 
 ## Tried to break it
 
-Chosen after the score, January to August, older seasons less 2019-2020:
+**The planned contrasts lean on days with few minutes.** @DenisSergeevitch [found this in review](https://github.com/DenisSergeevitch/whales2human/pull/2715) for the first one. Older seasons, late less early months:
+
+| | Late | Early | Difference (95%) |
+| --- | ---: | ---: | ---: |
+| All days, planned | +0.36, 27 days | +0.50, 34 days | −0.13 (−0.45 to 0.18) |
+| **Days with 5 pair-minutes or more** | +0.43, 20 days | +0.23, 17 days | **+0.19 (−0.06 to 0.46)** |
+| **Days with 10 pair-minutes or more** | +0.38, 18 days | +0.31, 11 days | **+0.07 (−0.14 to 0.28)** |
+
+The high value of the early months comes largely from 17 older days with one to four pair-minutes, which average +0.76. By the table of the plan the fuller days would read "undecided".
+
+The second contrast. Chosen after the score, January to August, older seasons less 2019-2020:
 
 | | Difference (95%) |
 | --- | ---: |

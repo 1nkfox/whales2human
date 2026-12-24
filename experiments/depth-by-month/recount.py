@@ -33,6 +33,11 @@ def main():
     print("Second count")
     gap("1. older seasons, late less early", pick(old, late), pick(old, early))
     gap("2. early months, older less 2019-2020", pick(old, early), pick(new, early))
+    print("Chosen after review: the first contrast on fuller days, and older early days by pair-minutes")
+    for k in (5, 10):
+        gap(f"1. late less early, {k} pair-minutes or more", pick(old, lambda d, n: late(d, n) and n >= k), pick(old, lambda d, n: early(d, n) and n >= k))
+    few = pick(old, lambda d, n: early(d, n) and n < 5)
+    print(f"  older early days with 1 to 4 pair-minutes: {len(few)}, mean {mean(few):+.3f}")
     print("Chosen after the score: early months, older less 2019-2020")
     for name in ("2017-2018", "2018-2019"):
         gap(name + " alone", pick(s[name], early), pick(new, early))
