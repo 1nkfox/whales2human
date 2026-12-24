@@ -10,6 +10,7 @@ FAST, DEEPER = 500.0, 0.3             # ms for the first five clicks; ms of echo
 Z, CLICKS, REACH, BOUT = 6.0, 20, 20.0, 1
 BEAT = .15                            # share of clicks that come back after one fixed time: a machine
 CLEAN, KNOCK = .60, 20.0              # share of the sound inside the call that lies in its clicks; dB of low sound over click sound
+HIGH, FALL = 4.0, 7.0                 # dB over the noise above 3 kHz, and how much less than at 1.3 to 2.8 kHz that may be
 APART = 6 * 3600.0                    # s between encounters
 BAR_FAST, BAR_SLOW, P = 2 / 3, 1 / 3, .05
 MISSED = 1.4                          # level callers are read this much more often than sinking ones (planted.py)
@@ -24,8 +25,9 @@ def num(x): return float(x) if x != "" else 0.0
 
 
 def whale(r):
-    """Not a machine, not a blur, not a knock (beat.py)."""
-    return num(r["beat"]) < BEAT and num(r["clean"]) >= CLEAN and num(r["low_db"]) < KNOCK
+    """Not a machine, not a blur, not a knock, and heard above 3 kHz (beat.py)."""
+    return (num(r["beat"]) < BEAT and num(r["clean"]) >= CLEAN and num(r["low_db"]) < KNOCK
+            and num(r["high_db"]) >= HIGH and num(r["mid_db"]) - num(r["high_db"]) <= FALL)
 
 
 def readable(r, side="after", z=Z, whales=True):
