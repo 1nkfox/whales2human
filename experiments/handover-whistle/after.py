@@ -90,3 +90,12 @@ for nm in h.NAMES[:7]:
     print('%-10s real %d of %d, borrowed %.1f; widest range real %.2f, borrowed %.2f' % (
         nm, (o[nm][0] > .5).sum(), len(o[nm][0]), np.mean([(x[nm][0] > .5).sum() for x in b]),
         np.ptp(o[nm][0]), np.mean([np.ptp(x[nm][0]) for x in b])))
+
+print('\n7. IS THE INTERVAL HONEST? 1000 sets with borrowed forms, true effect zero. It is not: use the last columns')
+for lab, tr, te, use in (('A', a, a, fol), ('B', y2, y2, full), ('M', y2, y2 - y3, full), ('own name again', own, own, full),
+                         ('mirror of A', b0, b0, pre), ('A minus mirror', a, a - b0, both), ('B, touching kept', y2, y2, full0)):
+    real = L(tr, te, use)['eff']
+    q = [h.link(d, h.borrowed(d, rng), tr, te, use, rng, 10) for _ in range(1000)]
+    e = np.array([x['eff'] for x in q]); se = np.array([x['se'] for x in q])
+    print('%-17s spread of effects %.4f, reported standard error %.4f, interval misses zero in %.3f | real %+.3f, wider interval %+.3f to %+.3f, borrowed as high in %.3f' % (
+        lab, e.std(), se.mean(), np.mean(abs(e) > 1.96 * se), real, real - 1.96 * e.std(), real + 1.96 * e.std(), np.mean(e >= real)))
