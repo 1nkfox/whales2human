@@ -1511,6 +1511,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2167 · Predicting which seven-mark partitions to trust](id-partitionrisk.md)
 
+[T-2196 · Waiting for an eighth mark to check a partition](id-trackrepeat.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-2186 · Selecting peaks by partition confidence](id-setconsistency.md)
