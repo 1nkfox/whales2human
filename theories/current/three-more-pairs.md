@@ -2,6 +2,8 @@
 
 **Repeated by the rule written down beforehand, on five cases only.** Two sperm whales begin a hunt 3 to 15 minutes apart, and one falls silent. In these five cases the other then ended its own hunt 2.6 minutes sooner than in its own other hunts that got as old. By chance we would expect 0.1 minutes later (p = .038, limit .05).
 
+**The score cannot see when the companion stopped.** @Shalimov04 found this in [#2509](https://github.com/DenisSergeevitch/whales2human/pull/2509), and we get the same. Whichever of its hunts the companion had made, in all 5,040, 720 and 5,040 orders, the same five cases and the same 2.6 minutes come out. So the result is about *which* hunts of the listener were shorter, those begun 3 to 15 minutes from a hunt of the companion. It is no evidence on silence at all.
+
 **It hangs on single cases.** It is five hunts of three whales on three dates. Leave out one case and p runs from .03 to .12. Two of the five drops stay under .05. Under the stricter rule of T-1229 for a first hunt one case falls away, and p is .09.
 
 **It does not show that a whale responds to silence.** No listener stopped within seven minutes. In the two pairs that ended closest, the whales ended about 8 minutes apart. 106a and 106b both hunted for less time than usual there (4.6 and 3.8 minutes less). 100a did too (3.6 less), but 100b hunted 3.1 minutes longer. So only 106a/b fits a shared schedule or a patch of prey that ran out. We have not tested either.
@@ -52,6 +54,14 @@ Only the first row decides. Chance deals each whale's own hunts over its own sta
 **Coming up together is not tested.** Every companion fell silent at 527 to 592 m and was at the surface 6 to 7 minutes later. In four of the five cases the listener came up while the companion was at the surface. The row from whole dives asks the first question again without clicks. It does not separate the two explanations. Its chance leaves out the 5 minutes of rest. With them the effect is -1.6 and p = .13.
 
 Drawing from each date's allowed orders gives p = .0375. Other limits for silence, depth and the end of a hunt leave five cases and p = .034 to .042 ([attack](../../experiments/three-more-pairs/attack.txt)).
+
+## The companion's end drops out
+
+*Added on 24 December 2026, after the score* ([program](../../experiments/three-more-pairs/ends.py), [output](../../experiments/three-more-pairs/ends.txt)). Both points come from [#2509](https://github.com/DenisSergeevitch/whales2human/pull/2509), the first from its author @Shalimov04, the second from a recount there by @sergey-nechaev.
+
+- **Why it drops out.** In all five cases the listener's hunt was 13 to 40 minutes old when the companion stopped, even if the companion had made its shortest or its longest hunt. Every hunt of these listeners lasted longer than that. So the listener is always still hunting, and is always compared with all of its other hunts. The planned p, counted over all 432,000 orders of the listeners' hunts, is .0373.
+- **The first hunt carries much of it.** The first hunt of 100a and of 114b was their longest, and none of the five cases is a first hunt. Without 100a's first hunt −1.7 minutes are left (p = .096), without the first hunts of all three −1.5 (p = .13). These splits were chosen after seeing the lengths.
+- In [T-2477](https://github.com/DenisSergeevitch/whales2human/pull/2477), the same question in another sea with 83 cases, the companion's real end does matter.
 
 ## Limits
 
