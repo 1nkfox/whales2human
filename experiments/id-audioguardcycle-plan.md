@@ -1,6 +1,6 @@
 # Does preserving cyclic lag order change the partition diagnostic?
 
-Exploratory @alitsvin check after audioguardnull 8b2bb69b6.
+Exploratory @alitsvin check after audioguardnull cb8b32e05.
 All-lag permutations gave 72 versus 66.16 matches under whole-series
 swaps and 48 versus 48.96 assigned. Pulsecycle and linkcycle
 examined return closure. Here keep the full cyclic ordering of
