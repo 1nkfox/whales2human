@@ -11,6 +11,7 @@ import sys
 out, here = pathlib.Path(sys.argv[1]), pathlib.Path(__file__).resolve().parent
 VERDICT = re.compile(r"(?:^|\s)(?:verdict|REVISED PRIMARY VERDICT|READING(?: \(fixed in Revision 1\))?|Decision \(frozen rule\)): *(.+)|^(failed) \{|^(\{'concordance'.*?\})|-> (inconclusive|supported|failed)|\| (two voices|one voice|one direction only|inconclusive, no contrast)$", re.M)
 P = re.compile(r"\bp(?:[ _-]?(?:value|one|two|perm|boot|sided|shuffle|date))*[\"']?\s*(?:=|:|<|≤|\s)\s*(0?\.\d+|0|1(?:\.0+)?)(?![\d%])", re.I)
+MAIN = {3: r"held-out gain: (\S+)|two-sided p=(\S+?);", 4: r"held-out gain: (\S+)|two-sided p=(\S+?);", 31: r"contrast late: real minus placebo (.*)", 34: r"^dev mean bits .*gain (\S+)", 41: r"^PRIMARY.*\ngain (\S+)"}
 TABLES = "file", "callers", "conversation"
 have = none = 0
 crossing = []
@@ -27,7 +28,8 @@ for n, line in enumerate((here / "commands.tsv").read_text(encoding="utf8").spli
         print(f"{n:2} {program}: {v[0]}" + "".join(f" | {t}: {'same' if w == v[0] else w}" for t, w in zip(TABLES[1:], v[1:])))
     else:
         none += 1
-        print(f"{n:2} {program}: prints no verdict")
+        main = [" and p ".join(next(g for g in m.groups() if g) for m in re.finditer(MAIN[n], t, re.M)) for t in text]
+        print(f"{n:2} {program}: prints no verdict. Main figure: " + " | ".join(f"{t} {x}" for t, x in zip(TABLES, main)))
     lines = [t.splitlines() for t in text]
     for t, other in zip(TABLES[1:], lines[1:]):
         if len(other) != len(lines[0]):
