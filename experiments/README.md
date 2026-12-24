@@ -1497,6 +1497,10 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1947 · A type of call for the way down](way-down/README.md)
 
+[T-1963 · The tempo of a call and the depth of the caller](depth-gauge/README.md)
+
+[T-1971 · Clicks in a hunt and the size of the whale](equal-clicks/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
@@ -16330,6 +16334,19 @@ python3 -m venv "$D/dive-env"
 
 The self-tests run first. They check that a depth sample after t0 cannot change any feature, that running or later codas stay out of the cue, that unknown-end and duplicate-flagged rows block selection, every exclusion reason, and that a planted shallower effect cannot return "supported". Then expect 457 flagged rows and 165 candidate dives (10 + 0 + 6 + 11 + 1 + 15 + 4 + 10 + 4 + 104 = 165), with no tag lacking a sensor file. Earlier versions: before 114a was pinned, 10 + 0 + 6 + 10 + 1 + 14 + 4 + 10 + 4 + 100 = 159; before 103a, 10 + 0 + 5 + 9 + 1 + 14 + 4 + 10 + 4 + 95 = 152. The development held-out MSE on 67 dives should be **24,485.847574** without the cue and **24,560.067774** with it, a gain of **−74.220200** (earlier version on 63 dives: 25,809.436120, 25,912.638412, −103.202292). The cue dives give a residual of +47.68 m (n = 7; earlier +43.93 m) and 4 of 7 are deeper. G3 is +1,428.0755 m² (earlier +1,438.0275). The bootstrap interval is −1.57 to +185.58 m (earlier −2.88 to +203.07 m), and the primary block ends `PRIMARY verdict: inconclusive`. The spent later-date secondary scores 37 dives on 6 dates with 4 cue dives. Its MSE is **7,593.975336** without the cue and **7,254.134871** with it (gain **+339.8405**; earlier 7,633.304279, 7,277.080444, +356.2238). The variant without 103a, 32 dives with gain +197.4761 (earlier +226.2243), is printed beside it. A post hoc section (added after the #428 review, not a verdict gate) follows the primary run. With the first n − 1 positive gaps where their sum equals `Duration`, 11 of 14 unknown ends are filled (396, 1637 and 1802 stay unknown) and 69 development dives give G1 **+200.1275** and G3 **−168.7979** m² (earlier 65 dives, +192.2770 and −186.1283). With `TsTo + Duration` for every unknown end, 71 dives give G1 **−58.2564** and G3 **−145.3888** m² (earlier 67 dives, −81.2080 and −163.3590). Both print `verdict would stay inconclusive`. The checker prints the same reason counts, the same development and later-date MSEs to six decimals, and the same post hoc G1 and G3 values (+200.127460 / −168.797857 and −58.256424 / −145.388774). A second post hoc block (added after @siriusfreak's recount, not a verdict gate) re-admits the target-blocked paired dive on 2015-03-31. The scorer prints a clock offset of 1449.71 s between 090a and 090b (t0 difference after the offset +3.1 s), the five cue codas found on both tags, and three runs. Both views give G1 **−2,112.8135** m², 1/7 positive coefficients and −20.79 m on 9 cue dives. The 090a view alone gives −846.9253, 2/7 and +19.58 m. The 090b view alone gives −2,071.5313, 1/7 and −1.11 m. All three print `verdict: refuted`. The checker prints the same three G1 values and residuals to six decimals (−2112.813457 / −20.788417, −846.925264 / +19.583488, −2071.531268 / −1.105427) with `refutation rule: refuted`. The next post hoc block breaks down G3: 2015-03-26 contributes +1,470.23 of the pooled +1,428.0755 m² (date gain +17,936.79), the other dates −42.15, and the 085a cue dive prints `max 815.5 m, baseline 1208.1, with cue 1069.4, residual -392.6`, with a G3 mean cue-dive residual of −156.73 m (n=2). The exploratory coda-count block prints Spearman rho −0.3214 on 7 cue dives, the raw-count run (G1 +2,265.6946, 0/7 positive coefficients, G3 −1,776.0941, `inconclusive`), and the last-1/5/10-min windows (5 cue dives, −22.28 m, G1 −2,595.4105 / −2,577.7209 / −2,621.8971, each `refuted`). The exploratory time-of-day block prints `TagOnTime 090a - 090b = 2150 s`, cue dives from 13.57 to 17.50 h, non-cue residuals +49.27 m (n=29) in that window and −165.82 m (n=15) from 18 to 6 h, and cue-dive residuals of +3.29, −4.88, −0.66 (061b non-cue dive coded day), −12.20, +26.26 and +39.14 m with a night indicator from 17.5, 18, 18, 18.5, 19 and 20 h. The power block prints 72 / 229 independent cue dives for 80% power at a +47.68 m shift (non-cue SD 143.93, cue SD 257.42 m), power 0.442 / 0.172 with 30 dives and 0.287 / 0.122 as 5 whale means (84 / 269, 0.387 / 0.153 and 0.252 / 0.110 for +43.93 m). With `--cases FILE` both programs write a per-dive table for direct comparison.
 
+## T-1947 · Direction before a call
+
+[T-1947 prefix-only audit](way-down-prefix-report.md) · [Plan](way-down-prefix-plan.md) · @SeiOkami · [#1974](https://github.com/DenisSergeevitch/whales2human/pull/1974) · original [#1947](https://github.com/DenisSergeevitch/whales2human/pull/1947)
+
+With the external directory `$D`, use the pinned S19A table at `$D/S19A/retag.csv` and all 22 S06 v2 files at `$D/S06`. Both programs verify the S19A digest and every S06 checksum. Requires Python 3.11+, NumPy and SciPy. The primary scorer reproduces the centered #1947 rule and compares it on the same calls to a direction label using only the ten seconds before call onset. The separate checker independently recalculates row selection, labels, transitions and denominators. All observations are previously examined; no blind dates or new recordings.
+
+```sh
+python -I experiments/way_down_prefix.py "$D/S19A/retag.csv" "$D/S06"
+python -I experiments/way_down_prefix_check.py "$D/S19A/retag.csv" "$D/S06"
+```
+
+Expect the centered gate to recover 196 5R1 calls overall and 183/333 down versus 0/91 up at 60–250 m. The prefix comparison is 184/333 down versus 0/90 up. The primary duplicate rule removes both views of all 51 pairs (102 views), including 74 views from 2014-04-29; a post-hoc one-view-per-call sensitivity gives 204/356 down versus 0/91 up (centered) and 205/356 versus 0/90 (prefix). The non-overlapping prior interval `[t−20,t−10]` gives 185/336 down versus 0/87 up on the same 511 primary events. Six of seven dates with both directions favour down when tags are pooled, including two contrasts across tagged whales. Of seven tags with both directions, four favour down and three tie at zero. [Report](way-down-prefix-report.md) gives date and tag counts and limitations; no source rows or raw sensor traces are included.
+
 ## Side by side at depth
 
 [Side by side](../discoveries/side-by-side.md) uses the tracks made for the [shared course](#shared-course).
@@ -16948,6 +16965,34 @@ of observed, clock, age, observed minus clock, observed minus age.
 Expect +30.185185 and +0.772808 in the first two positions, with Brier
 losses 0.260730 and 0.318858. The last command adds a sensitivity
 check outside the plan. Only training changes (clock −3.724554 points).
+
+## A tide instead of whales
+
+[Page](../theories/failed/tide-carries-whales.md), [plan](adeon/tide-plan.md). Without the audio, ten minutes with Python 3.11, numpy and numba:
+
+```sh
+cd experiments/adeon
+python3 tide.py score heading-windows.csv season-windows.csv
+python3 tide.py lags heading-windows.csv season-windows.csv
+python3 tide.py careful tide-development.csv heading-windows.csv season-windows.csv
+python3 tide.py power tide-development.csv
+python3 tide.py same heading-windows.csv heading-pairs.csv
+python3 tide.py same season-windows.csv season-pairs.csv
+```
+
+Expect for M2 -0.0121 in 2019-2020 and +0.0166 in 2017-2018, tides excluded from 0.01 and 0.12 up, and with the careful rule from 0.04 and 0.12. The difference between 12.4 and 6.2 hours is -0.012 (-0.153 to 0.079). Whales heard together at this site alone: +0.167 and +0.412. The +0.166 for 2018-2019 is the value of [`heading.py`](adeon/heading.py) for all sites and needs the tracks. No step needs a manual decision.
+
+The depth at which they hunt, against the same tide ([page](../theories/current/tide-depth.md), [plan](adeon/tide-depth-plan.md)), a minute:
+
+```sh
+cd experiments/adeon
+python3 tide_depth.py development tide-depth-development.csv
+python3 tide_depth.py score tide-depth-test.csv
+python3 tide_depth_after.py tide-depth-development.csv tide-depth-test.csv tide-depth-checked.csv
+python3 rays.py
+```
+
+The second command is the planned test. Expect **+30 m (+3 to +57)** ([output](adeon/tide-depth-test.txt), [checks](adeon/tide-depth-after.txt), [bent sound](adeon/rays.txt)). `tide-depth-checked.csv` holds only whales whose [echo fits](https://github.com/DenisSergeevitch/whales2human/pull/2272). The tables come from the tracks of [`scan.py`](adeon/scan.py).
 
 ## Overlap and the wearer's tempo
 
