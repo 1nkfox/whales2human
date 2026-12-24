@@ -2337,6 +2337,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Danikanik · [#1930](https://github.com/DenisSergeevitch/whales2human/pull/1930) | [Strangers](theories/current/strangers.md) | Reuse Marques et al. [S429C](#s429c-click-times-of-tagged-sperm-whales) (link only): 50 tags alone on their date, and the pairs of T-1351 once more. Pressure of 13 tags of [S06](#s06-depth-and-posture) for T-1546. Only shares and means are published. |
 | 2026-12-23 | @loglapa · [#2004](https://github.com/DenisSergeevitch/whales2human/pull/2004) | [T-2004](theories/failed/next-dives.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [T-1266](theories/failed/stroke-depth-order.md) for minute buzz flags, baseline, depth and strokes on four pairs and depth/stroke agreement on two double deployments. [S-NEXT-DIVES Catalogues](#s-next-dives-catalogues) metadata for the [paired recording search](experiments/next-dives-archive.md). |
 | 2026-12-23 | @loglapa · [#2014](https://github.com/DenisSergeevitch/whales2human/pull/2014) | [T-2014 · Pitch after a turn](theories/failed/paired-response.md) | Reused [#436](theories/failed/paired-swing.md) inputs, [S19A](#s19a-retagged-deployment) for five pairs’ links and preceding credits and [S06 v2](#s06-depth-and-posture) for eight depth and pitch series. [S2014A](#s2014a-repository-inventory) for the [public audio search](experiments/paired-response-archive.md). |
+| 2026-12-23 | @astandrik with OpenAI Codex · [#2015](https://github.com/DenisSergeevitch/whales2human/pull/2015) | [T-2015](theories/failed/early-arrival.md) · [Replay](experiments/early-arrival/README.md) | Reuse DSWP [S19A](#s19a-retagged-deployment) and [S01](#s01-dominica-dialogues) for timing, dates and the rhythm bank, [S06](#s06-depth-and-posture) with [S1821W](#s1821w-wear-estimates) and [S2015P](#s2015p-pressure-fault-intervals) for earlier state and fault exclusions. [S04](#s04-may-recordings) supplies 30 sheets and 29 FLACs for waits, sound and a 17-file forecast. Rebuild [#1647](https://github.com/DenisSergeevitch/whales2human/pull/1647) detector candidates and reuse its corrected second-judge labels. Check shared samples on 219 [S07](#s07-wham-clips) clips, 218 mapped. [S1028J](#s1028j-timing-resolution) and [S2015K](#s2015k-excitation-and-inhibition) motivate controls only. [Independent recount by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2015#pullrequestreview-6477220219) prompted a paired bootstrap from our own S04 clip sums. No new encounter or redistributed sound. |
 | 2026-12-23 | @loglapa · [#2017](https://github.com/DenisSergeevitch/whales2human/pull/2017) | [T-2017](theories/current/paired-bearing.md) | Reuse [paired swing](theories/failed/paired-swing.md) inputs on 2015 days 078, 090 and 091. Rebuild five-click links and gap classes from DSWP / Assayag et al. [S19A](#s19a-retagged-deployment), score signed turns and depth runs from Jacobs et al. [S06 v2](#s06-depth-and-posture). [S2017A Dominica inventory](experiments/paired-bearing-archive.md) for availability only. |
 | 2026-12-23 | @solucas1 · [#2469](https://github.com/DenisSergeevitch/whales2human/pull/2469) | [T-2469](theories/current/alike-control.md) | Reuse [SAMI](#sami-human-meetings), manual annotations 1.6.2 at the ledger checksum: word times, dialogue acts, head gestures and the movement layer of the 46 meetings with head gestures. The same meetings as [#2374](https://github.com/DenisSergeevitch/whales2human/pull/2374). The sample shape comes from the published [output of T-1079](experiments/same-call/output.txt). No whale recording scored, no source rows shared. |
 | 2026-12-22 | @AlexandrYZ · [#1589](https://github.com/DenisSergeevitch/whales2human/pull/1589) | [T02 · Cross-call pace change](theories/failed/third-pull.md) | [S01](#s01-dominica-dialogues) dialogue prefixes, roles and fourth-click timing with within-REC rotation |
@@ -7343,6 +7344,23 @@ used the reported proximity concern to specify a separate check on
 ## S1028J Timing resolution
 
 **Asohan Amarasingham, Matthew T. Harrison, Nicholas G. Hatsopoulos and Stuart Geman**. [Conditional modeling and the jitter method of spike resampling](https://doi.org/10.1152/jn.00633.2011), *Journal of Neurophysiology* 107, 517–531 (2012). Copyright American Physiological Society. The published discussion of conditioning on coarse counts motivates [T-1028](theories/current/half-second.md). Our label shifts offer a sensitivity check only. Citation only, no article content, software or neural data reproduced.
+
+## S2015P Pressure fault intervals
+
+**@sergey-nechaev** with Claude Code (2026). [Pressure-fault audit](https://github.com/DenisSergeevitch/whales2human/pull/1927)
+of the [S06](#s06-depth-and-posture) tag files, [faults.csv at 00810642](https://github.com/sergey-nechaev/whales2human/blob/00810642d5bcdf85d277e093ab5491ce17a52649/experiments/pressure-faults/faults.csv),
+SHA-256 `0b0c6ab2e719f3957e5e0a24b25b65e72a3348939e396ac2d912b62111963585`.
+[T-2015](theories/failed/early-arrival.md) uses only tag, start and end of each of 33 intervals in a sensitivity
+check. Those fields agree with revision e8e3a6c60. The earlier file remains
+pinned for replay. Separate terms for this table were not established. Link only.
+
+## S2015K Excitation and inhibition
+
+**Bokgyeong Kang, Erin M. Schliep, Alan E. Gelfand, Ariana Strandburg-Peshkin and Robert S. Schick** (2026).
+[Modeling Animal Communication Using Multivariate Hawkes Processes with Additive Excitation and Multiplicative Inhibition](https://arxiv.org/abs/2603.05938v1).
+Preprint v1, [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/).
+[T-2015](theories/failed/early-arrival.md) cites the use of both directions of change as motivation for the model audit.
+No estimates, data, code or figures from the paper are used.
 
 ## S1230A Alaska tag overlaps
 

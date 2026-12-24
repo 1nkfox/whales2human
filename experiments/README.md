@@ -49866,6 +49866,19 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 
 The [boundary audit](dive-boundary-feasibility/README.md) compares 120 s and 480 s gaps on the same [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) opportunities. Read the [frozen plan](dive-boundary-feasibility/plan.md) for the conditional speed bound. With both pinned inputs available, run `python -I -X utf8 experiments/dive-boundary-feasibility/score.py /path/to/clall.txt /path/to/ListOfTagsUsed.txt`. The independent `check.py` accepts the same arguments. Expect 21 of 670 original boundaries contradicted under the stated envelope versus zero at 480 s on the same denominator.
 
+## Early arrivals and missing calls
+
+[T-2015](../theories/failed/early-arrival.md) · [Plans, code and full offline replay](early-arrival/README.md).
+Check the aggregate arithmetic with the Python 3.12 standard library from the repository root.
+
+```sh
+python3 -IB experiments/early-arrival/check_summary.py
+```
+
+Expect +.0009209 and −.0002592 Brier gain on the two May days and +.0000299
+with the combined change on the second day. The [primary forecast from labels](early-arrival/README.md#primary-forecast-from-labels) uses 30 files. The full replay needs 301
+[pinned inputs](early-arrival/README.md#inputs) outside Git.
+
 ## T-1427 · OpenWhale Weber truncation audit
 
 [Page](../theories/current/weber-openwhale-audit.md) · [426 calls](weber-openwhale/openwhale_5_10_even_candidates.csv) · [Groups](weber-openwhale/groups.csv) · [Builder](weber-openwhale/build.py) · [Scorer](weber-openwhale/score.py)
