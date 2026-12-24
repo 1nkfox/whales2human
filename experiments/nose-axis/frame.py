@@ -1,8 +1,9 @@
-"""One turn from tag to whale for as long as the tag stays where it is, in place of the published one. Rules 12 to 15 of plan.md.
+"""One turn from tag to whale for as long as the tag stays where it is, in place of the published one. Rules 12 to 16 of plan.md.
 
 frame.py S06             works the turns out again: writes stays.csv and prints the checks
 In another program:      from frame import put_right;  d = put_right(loadmat(file), "sw16_133a")
-                         d then holds new Aw, Mw, pitch, roll and head. Between two stays the published values remain.
+                         d then holds a new pitch and head. Between two stays the published values remain.
+                         Roll, Aw and Mw stay as published: the repair of the whole turn failed its checks.
 Needs NumPy and SciPy. About half a minute.
 """
 import csv
@@ -60,16 +61,19 @@ def read(tag):
         return [(float(r["from_s"]), float(r["to_s"]), np.array([float(r[c]) for c in COLUMNS[4:]]).reshape(3, 3)) for r in csv.DictReader(f) if r["tag"] == tag]
 
 
-def put_right(d, tag, table_=None):
-    """A copy of a loaded S06 record with Aw, Mw, pitch, roll and head from the turns of stays.csv."""
+def put_right(d, tag, table_=None, whole=False):
+    """A copy of a loaded S06 record with pitch and head from the turns of stays.csv. whole=True is the repair that failed."""
     d, t = dict(d), np.arange(len(d["A"])) / float(np.asarray(d["fs"]).item())
     for k in ("Aw", "Mw", "pitch", "roll", "head"):
         d[k] = np.array(d[k], float)
-    for a, b, C in table_ or read(tag):
+    for a, b, C in read(tag) if table_ is None else table_:
         k = (t >= a) & (t < b)
-        d["Aw"][k], d["Mw"][k] = d["A"][k] @ C.T, d["M"][k] @ C.T
-        for name, x in zip(("pitch", "roll", "head"), angles(d["Aw"][k], d["Mw"][k])):
-            d[name][k] = x.reshape(d[name][k].shape)
+        Aw, Mw = d["A"][k] @ C.T, d["M"][k] @ C.T
+        for name, x in zip(("pitch", "roll", "head"), angles(Aw, Mw)):
+            if whole or name != "roll":
+                d[name][k] = x.reshape(d[name][k].shape)
+        if whole:
+            d["Aw"][k], d["Mw"][k] = Aw, Mw
     return d
 
 
@@ -78,7 +82,7 @@ def study(path):
     good = [x for a, b in parts(r["p"], r["fs"], r["tag"]) if (x := dive(r, a, b, r["G"], r["C"])) and x["readable"]]
     mine, out = turns(r, good), []
     d = loadmat(path, variable_names=["A", "M", "Aw", "Mw", "pitch", "roll", "head", "fs"])
-    new = put_right(d, r["tag"], [(a, b, C) for a, b, _, C in mine])
+    new = put_right(d, r["tag"], [(a, b, C) for a, b, _, C in mine], whole=True)
     for x in good:
         C = next((C for a, b, _, C in mine if a <= x["start"] and x["end"] <= b), None)
         if C is None:
@@ -90,6 +94,16 @@ def study(path):
         lean = lambda D: float(np.degrees(np.arctan2(np.nanmedian(np.sin(D["roll"].ravel()[deep])), np.nanmedian(np.cos(D["roll"].ravel()[deep])))))
         apart = float(np.degrees(np.arccos(np.clip((np.trace(C @ x["C"].T) - 1) / 2, -1, 1))))
         out.append(dict(tag=r["tag"], start=round(x["start"]), apart=apart, nose=between(x["C"] @ x["nose"], TYPICAL), clear=clear, beats_old=miss(x["C"]), beats_new=miss(C), roll_old=lean(d), roll_new=lean(new)))
+    # rule 16: the nose of the other dives of a stay against the published frame, by the speed of ascent
+    pitch, seen = [], np.einsum("nij,nj->ni", r["C"], r["G"]) @ TYPICAL
+    for g in stays(good):
+        for x in g if len(g) > 1 else []:
+            nose = unit(sum(y["nose"] for y in g if y is not x))
+            k = np.arange(np.ceil(x["start"] / r["dt"]), x["end"] // r["dt"]).astype(int)
+            k = k[np.isfinite(seen[k]) & np.isfinite(r["G"][k]).all(axis=1)]
+            rest = [1 - np.corrcoef(s, r["u"][k])[0, 1] ** 2 for s in (seen[k], r["G"][k] @ nose)]
+            far = np.degrees(np.arccos(np.clip(np.einsum("nij,j->ni", r["C"][k], nose) @ TYPICAL, -1, 1)))
+            pitch.append(dict(tag=r["tag"], start=round(x["start"]), apart=float(np.median(far)), most=float(far.max()), old=rest[0], new=rest[1]))
     # what changes in the angles where the published nose is off by 15 degrees or more
     t = np.arange(len(d["A"])) / r["fs"]
     inside = np.zeros(len(t), bool)
@@ -102,7 +116,7 @@ def study(path):
     block = np.minimum((t[k] * r["fs"] // r["s"]).astype(int), len(r["t"]) - 1)
     which = np.searchsorted([b for _, b, *_ in mine], t[k], side="right").clip(0, max(0, len(mine) - 1))
     off = np.degrees(np.arccos(np.clip(old[block, which, 0], -1, 1)))[::10] if mine else np.zeros(0)
-    return [(r["tag"], round(a), round(b), n, *C.ravel()) for a, b, n, C in mine], out, away, off
+    return [(r["tag"], round(a), round(b), n, *C.ravel()) for a, b, n, C in mine], out, away, off, pitch
 
 
 if __name__ == "__main__":
@@ -125,6 +139,12 @@ if __name__ == "__main__":
     for name, some, a, b in (("side axis by the tail beats", use, "beats_old", "beats_new"), ("middle roll of the dive", wide, "roll_old", "roll_new")):
         old, new = (np.array([abs(x[c]) for x in some]) for c in (a, b))
         print(f"  {name}: {len(some)} dives of {len({x['tag'] for x in some})} tags, misses by {np.median(old):.0f} degrees as published and {np.median(new):.0f} with the new turn, new nearer in {(new < old).sum()} ({np.mean(new < old):.0%})")
+    held = [x for part in done for x in part[4]]
+    print("the speed of ascent left unexplained by the slope of the nose, the nose taken from the other dives of the stay")
+    for name, some in (("noses 10 degrees or more apart", [x for x in held if x["apart"] >= 10]), ("nearer", [x for x in held if x["apart"] < 10])):
+        old, new = (np.array([x[c] for x in some]) for c in ("old", "new"))
+        print(f"  {name}: {len(some)} dives of {len({x['tag'] for x in some})} tags, {np.median(old):.1%} as published and {np.median(new):.1%} with the new nose, new better in {(new < old).sum()} ({np.mean(new < old):.0%})")
+    print("  worst as published: " + ", ".join(f"{x['tag']} {x['start']} {x['old']:.0%} against {x['new']:.0%}" for x in sorted(held, key=lambda x: -x["old"])[:6]))
     off = np.concatenate([part[3] for part in done])
     for q in (0, 15, 30):
         far = off >= q

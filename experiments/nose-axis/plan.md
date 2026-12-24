@@ -107,3 +107,13 @@ The second run ([slide.txt](slide.txt)) says that the tag sat still: the slope f
     - the middle roll below 20 m should be near zero, because a whale swims upright on average.
 
     **The repair passes** if the new turn is nearer in at least 60% of these dives in both checks. If it fails one, I publish the noses and the list, and no repaired roll.
+
+## Fourth part, 24 December 2026: after the repair failed
+
+**The repair of the whole turn failed both checks** ([frame.txt](frame.txt)): the new turn was nearer in 28 of 61 dives (46%) by the tail beats and in 44 of 80 (55%) by the middle roll. I had asked for 60%. The checks are coarse. The side axis from the beats scatters by 29 degrees between two halves of one dive. But a check that cannot tell is no support. So, as written above: no repaired roll, `Aw` or `Mw`.
+
+Pitch and heading do not need the roll. They follow from the nose alone. For pitch there is a check that can be made on dives the nose was not taken from. Decided now, not yet run:
+
+16. **Pitch.** Every readable dive in a stay of two or more. The nose is the mean of the *other* dives of the stay. The speed of ascent of this dive is set against the part of gravity along that nose, and against the part along the typical nose in the published frame. Each is free to choose a speed and a constant. Which one leaves less of the ascent unexplained? The pitch passes if the new nose is better in at least 80% of the dives in which the two noses lie 10 degrees or more apart (median of the blocks).
+
+For heading I have no check of this kind. The slope of rule 10 speaks for it: a turn that stands still gives a heading that does not drift, up to a constant that may be 10 degrees wrong.
