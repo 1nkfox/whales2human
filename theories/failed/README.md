@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2707 · Sperm whales follow each other ashore within days](ashore-together.md) | 19 pairs on beaches 50 to 300 km apart within ten days, 15.3 by chance (p .18), and no more than large baleen whales. One in 25 is unlikely, rarer is open. | A following over weeks would almost always be missed, and from 400 km on the rule is undecided. Look for one whale entered twice, and compare with baleen whales on the same coasts. |
 | [T-2658 · Stretching the middle predicts a brief slowdown](paired-minimum.md) | Error rose in both duration groups. | Compare against B’s recent minimum. |
 | [T-2645 · A change in longest gap position predicts less steady travel](paired-bend.md) | Error rose in every date omission. | Compare against the other tag’s own history. |
 | [T-2650 · Quicker finishes predict increasing vertical speed](paired-rise.md) | Error rose on every date. | Keep no change as a comparison. |

@@ -100,3 +100,11 @@ python3 -I experiments/ashore-together/strand.py counts DIR            # needs n
 python3 -I experiments/ashore-together/strand.py plan DIR              # about 4 minutes
 python3 -I experiments/ashore-together/strand.py score DIR             # once, after this plan is public
 ```
+
+## Notes added after the score
+
+24 December 2026, about 21:20 UTC, after two reviews by @DenisSergeevitch. The text above is unchanged since `6508d0779`. No rule changes.
+
+- **The six coasts** of the Decision stood only in the program: Scotland and northern England (UK records from 55° N), the rest of the UK, Atlantic and Channel France, the Netherlands with Belgium, Mediterranean France, and the USA. In the two checks that leave out a winter or a coast, only sperm whales lose it. Baleen whales keep all coasts and winters.
+- **"Extra"** counts pairs above the reference for each stranding, not further strandings. A series of 7 adds 6 strandings but up to 21 pairs. The limit of 0.06 was argued from counts of strandings.
+- **"19 of 360 strandings had several whales on one beach"** should read: 19 of 360 strandings joined several *records*. Some may be one whale recorded twice.
