@@ -3884,6 +3884,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1744](https://github.com/DenisSergeevitch/whales2human/pull/1744). No discovery changed and the progress bar is unchanged. [Two tags on one whale](theories/current/two-tags-one-lag.md) now says that its four Dominica dates may be three encounters. No number changes.*
 
+*Reviewed 2026-12-24 in [#2734](https://github.com/DenisSergeevitch/whales2human/pull/2734). No discovery changed. This is the [plan](experiments/killer-whales-monterey/plan.md) of a test, public before the score: do sperm whales fall silent when killer whales call?*
+
 *Reviewed 2026-12-22 in [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402). No discovery changed. [The pause after another whale's coda](theories/current/pause-summary.md) puts 18 pages on one: what held, what fell and what is open. It has no new result.*
 
 *Reviewed 2026-12-22 in [#1672](https://github.com/DenisSergeevitch/whales2human/pull/1672). No discovery changed. [The pause off Hawaii](theories/failed/hawaii-pause.md) asks whether the pause after another whale's coda (T-1402) exists outside the Dominica tags. In five Hawaiian encounters near callers started 70 codas within 2 s where 76.4 were expected, ratio 0.97 (0.74–1.27), as after groups 7 km or more away (0.99). A pause of 0.44 or 0.68 is excluded by the planned rule, one of 0.78 is not. Exploratory, on reused recordings. No progress check moves.*

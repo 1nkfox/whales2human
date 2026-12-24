@@ -43659,7 +43659,7 @@ python3 merge_slices.py . part-* && python3 second.py score
 cd experiments/killer-whales-monterey
 curl -sLO https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54/outputs/files/acoustic_outputs/clicks_soldeg.csv
 python3 worlds.py clicks_soldeg.csv nothing 200 400   # one line of worlds.txt, four minutes. `names` in place of `nothing 200 400` lists the others
-python3 second/compare.py clicks_soldeg.csv           # both score programs on 24 worlds, one minute: 48 of 48 the same
+python3 second/compare.py clicks_soldeg.csv           # both score programs on 26 worlds, one minute: 52 of 52 the same
 ```
 
 **From the sound.** The detector for killer whales belongs to MBARI and Google and is not copied here. Fetch it next to the programs, and do not add it to a commit:
@@ -43671,13 +43671,22 @@ git clone https://github.com/mbari-org/perch-hoplite-orcas-MBNMS mbari && git -C
 python3 second/scan.py port mbari/orca_v10.pt         # twelve stretches, 350 MB, a few minutes: all the same but two detector values by 0.01
 ```
 
+**The check of question 2** on the development months, whose lines come from the same scan with `days-development.txt` ([hidden-trial.txt](killer-whales-monterey/hidden-trial.txt), ten minutes):
+
+```sh
+python3 hidden.py development.npz levels mbari/labels/labels_2018_04_orca_call.json   # how much clicks hide calls of known loudness
+python3 hidden.py development.npz trial
+```
+
 **All of it.** About ten minutes of work for a day of sound, so the 3,725 days need many machines (`0 1` is part 0 of 1):
 
 ```sh
 mkdir lines && python3 monterey.py scan days-test.txt lines/part-0.jsonl 0 1
 python3 silence.py pack lines days-test.txt test.npz   # stops if a day is missing
 python3 silence.py verdict test.npz
-python3 hidden.py test.npz                             # only if question 2 says yes. On the development months: hidden-trial.txt
+python3 hidden.py test.npz                             # only if question 2 says yes
+python3 look.py draw test.npz development-lines mbari/labels/labels_2018_04_orca_call.json pictures  # for two readers, with look.txt
+python3 look.py tell test.npz pictures/key.csv one.csv two.csv
 ```
 
 ## Air guns over eleven minutes
