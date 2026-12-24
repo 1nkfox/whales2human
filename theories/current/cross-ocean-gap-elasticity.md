@@ -1,6 +1,6 @@
 # T-2631 · Cross-ocean leave-one-gap-out coda tempo elasticity (`S02`, `S782M`, `S01`, `S03`, `S19A`)
 
-**Verdict: `ARCHITECTURE_DEPENDENT` (via unpaired `S782M` even-vs-uneven clause; see verdict note below)** · Stage 2 exploratory coda-structure study; zero listener claim · [Frozen plan](../../experiments/cross-ocean-gap-elasticity/plan.md) (`40599c90d`, committed and pushed before scoring) · [PR #2631](https://github.com/DenisSergeevitch/whales2human/pull/2631)
+**Verdict: `UNIFORM_OR_NULL` (undecided; frozen rule ambiguous — architecture dependence kept as an exploratory lead, best supported in `S02`)** · Stage 2 exploratory coda-structure study; zero listener claim · [Frozen plan](../../experiments/cross-ocean-gap-elasticity/plan.md) (`40599c90d`, committed and pushed before scoring) · [PR #2631](https://github.com/DenisSergeevitch/whales2human/pull/2631)
 
 ## Question and deviations from `plan.md`
 
@@ -9,7 +9,7 @@ Following [T-2459](../failed/tempo-rhythm-invariance.md), [T-2462](s03-tempo-rhy
 - **Deviations / corrections vs. `plan.md`:**
   1. **`S03` SHA-256 and grouping:** `plan.md` contained a typo for the `S03` SHA-256 (`90754a83...`); `score.py`, `check.py`, and this report use the actual pinned `s03_galapagos_2023.csv` digest matching `SOURCES.md` (`7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`). Because `s03_galapagos_2023.csv` has no `CodaType` or `Clan` column, `S03` cells use `(date, date, f"n{nClicks}")`.
   2. **Even/uneven class rule:** `median SD(ln ICI) < 0.25` vs `>= 0.25` uses sample SD (`ddof = 1`), fixed once from all eligible codas per catalogue and held unchanged under `min_ICI > 0.050 s`.
-  3. **Verdict clause reading (`plan.md` Section 4):** All four ocean P1 point estimates (`diff_last`) are negative (`−0.206`, `−0.463`, `−0.178`, `−0.032`), so only `2/4` (`S02`, `S01`) pass the `UNIVERSAL_STIFF_ENDING` gate (`>= 3/4` required), and the first `ARCHITECTURE_DEPENDENT` clause (`>= 2/4` passing *"without a single universal sign across all catalogues"*) is **not** met. `score.py` triggers `ARCHITECTURE_DEPENDENT` strictly via the second clause (unpaired even-vs-uneven contrast in `S782M`: `−0.948`, `p = 0.0025`, `11` uneven vs `3` even dates). On paired shared dates, no catalogue passes `p <= 0.0125` (`S02` `24d` `−0.308`, `p = 0.2031`; `S782M` `2d` `−0.757`, `p = 0.5000`; `S01` `28d` `+0.185`, `p = 0.1322`), so under a strict paired reading the literal plan rule would fall through to `UNIFORM_OR_NULL`.
+  3. **Verdict clause reading (`plan.md` Section 4):** All four ocean P1 point estimates (`diff_last`) are negative (`−0.206`, `−0.463`, `−0.178`, `−0.032`), so only `2/4` (`S02`, `S01`) pass `UNIVERSAL_STIFF_ENDING` (`>= 3/4` required). In `plan.md` line 49, the condition *"without a single universal sign across all catalogues"* follows both alternatives of `ARCHITECTURE_DEPENDENT` and can cover both. Under that literal reading (now implemented in `score.py`), all four P1 signs being negative forces **`UNIFORM_OR_NULL`** (undecided; the frozen rule is ambiguous). Furthermore, the unfiltered `S782M` even-vs-uneven contrast (`−0.948`, `p = .0025`, only `3` even dates) weakens to `−0.807` (`p = .0552`, `4u/3e` dates) under `min_ICI > 0.050 s`, leaving `S02` (`−0.448`, `p = .0001` unpaired / `−0.580`, `p = .0361` on 19 shared dates under `>0.05 s`) as the stronger exploratory lead for architecture dependence.
 
 ## Result
 
@@ -41,13 +41,13 @@ Averaging gaps 2 and 3 into `beta_interior` masked the true `1+1+3` structure. S
 
 ### Even vs. uneven `diff_last` contrast, `min_ICI > 0.050 s` guard, and `S01` excl. `1+1+3`
 
-| Catalogue | Unpaired `uneven − even` `diff_last` (`p`, dates) | Paired shared-date `uneven − even` (`p`, dates) | `min_ICI > 0.050 s` all `diff_last` (`p`, cells/dates) |
-| --- | ---: | ---: | ---: |
-| `S02` Pacific | `−0.246` (`.0306`, `64u` vs `73e`) | `−0.308` (`.2031`, `24d`) | **`−0.266`** (**.0001**, `277c/100d`) |
-| `S782M` Med. | **`−0.948`** (**.0025**, `11u` vs `3e`) | `−0.757` (`.5000`, `2d`) | `−0.125` (`.5938`, `9c/6d`) |
-| `S01` Caribbean | `+0.084` (`.4642`, `50u` vs `53e`) | `+0.185` (`.1322`, `28d`) | **`−0.180`** (**.0034**, `125c/75d`) |
-| `S03` Galápagos | — (`0` even dates) | — | `−0.578` (`.0391`, `8c/8d`) |
-| `S19A` *(overlaps S01)* | `−0.216` (`.3932`, `10u` vs `9e`) | `−0.253` (`.3750`, `6d`) | `−0.341` (`.0261`, `26c/13d`) |
+| Catalogue | Unpaired `uneven − even` (`p`, dates) | Paired `uneven − even` (`p`, dates) | **Guarded (`>0.05 s`) unpaired (`p`, dates)** | **Guarded (`>0.05 s`) paired (`p`, dates)** | `>0.05 s` all `diff_last` (`p`, cells/dates) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `S02` Pacific | `−0.246` (`.0306`, `64u/73e`) | `−0.308` (`.2031`, `24d`) | **`−0.448`** (**.0001**, `46u/73e`) | `−0.580` (`.0361`, `19d`) | **`−0.266`** (**.0001**, `277c/100d`) |
+| `S782M` Med. | `−0.948` (`.0025`, `11u/3e`) | `−0.757` (`.5000`, `2d`) | `−0.807` (`.0552`, `4u/3e`) | `−0.585` (`1.000`, `1d`) | `−0.125` (`.5938`, `9c/6d`) |
+| `S01` Caribbean | `+0.084` (`.4642`, `50u/53e`) | `+0.185` (`.1322`, `28d`) | `+0.072` (`.5343`, `50u/53e`) | `+0.168` (`.1774`, `28d`) | **`−0.180`** (**.0034**, `125c/75d`) |
+| `S03` Galápagos | — (`0` even dates) | — | — | — | `−0.578` (`.0391`, `8c/8d`) |
+| `S19A` *(overlaps S01)* | `−0.216` (`.3932`, `10u/9e`) | `−0.253` (`.3750`, `6d`) | `−0.232` (`.3570`, `10u/9e`) | `−0.272` (`.2500`, `6d`) | `−0.341` (`.0261`, `26c/13d`) |
 
 - `S01` uneven excluding `1+1+3`: unfiltered `diff_last = −0.297` (`p = .5469`, `7c/7d`); `min_ICI > 0.050 s`: `−0.395` (`p = .5625`, `5c/5d`).
 

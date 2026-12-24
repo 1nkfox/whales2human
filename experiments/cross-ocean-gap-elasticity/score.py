@@ -501,6 +501,7 @@ def main() -> int:
         "cohorts": {},
         "min_ici_gt_005": {},
         "even_vs_uneven": {},
+        "even_vs_uneven_min_ici_gt_005": {},
         "per_gap_113": {},
         "s01_uneven_excl_113": {},
         "verdict": "",
@@ -519,6 +520,7 @@ def main() -> int:
             "uneven": score_subset([r for r in rows05 if r["rhythm"] == "uneven"], run_shuf=False),
         }
         out["even_vs_uneven"][key] = even_vs_uneven_diff_last(rows)
+        out["even_vs_uneven_min_ici_gt_005"][key] = even_vs_uneven_diff_last(rows05)
         if key in ("S01", "S19A"):
             out["per_gap_113"][key] = per_gap_113(rows)
         if key == "S01":
@@ -551,9 +553,10 @@ def main() -> int:
                 ev_un_sig.append(k)
 
     single_universal_sign = len(set(all_signs)) == 1
+    # Literal plan.md Section 4 reading: "without a single universal sign across all catalogues" covers both alternatives
     if len(stiff_pass) >= 3:
         verdict = "UNIVERSAL_STIFF_ENDING"
-    elif (len(any_sig_pass) >= 2 and not single_universal_sign) or len(ev_un_sig) >= 1:
+    elif (not single_universal_sign) and (len(any_sig_pass) >= 2 or len(ev_un_sig) >= 1):
         verdict = "ARCHITECTURE_DEPENDENT"
     else:
         verdict = "UNIFORM_OR_NULL"
@@ -581,6 +584,9 @@ def main() -> int:
         eu = out["even_vs_uneven"][k]
         if eu.get("n_even_dates", 0) > 0 and eu.get("n_uneven_dates", 0) > 0:
             print(f"  {k:5s} even_vs_uneven: unpaired={eu['unpaired_diff_uneven_minus_even']:+.3f} (p={eu['p_unpaired']:.4f}, {eu['n_uneven_dates']}u vs {eu['n_even_dates']}e) | paired ({eu['n_shared_dates']}d)={eu['paired_diff_uneven_minus_even']:+.3f} (p={eu['p_paired']:.4f})")
+        eu05 = out["even_vs_uneven_min_ici_gt_005"][k]
+        if eu05.get("n_even_dates", 0) > 0 and eu05.get("n_uneven_dates", 0) > 0:
+            print(f"  {k:5s} even_vs_uneven (>0.05s): unpaired={eu05['unpaired_diff_uneven_minus_even']:+.3f} (p={eu05['p_unpaired']:.4f}, {eu05['n_uneven_dates']}u vs {eu05['n_even_dates']}e) | paired ({eu05['n_shared_dates']}d)={eu05['paired_diff_uneven_minus_even']:+.3f} (p={eu05['p_paired']:.4f})")
     for k in ("S01", "S19A"):
         pg = out["per_gap_113"][k]
         print(f"  {k:5s} 1+1+3 per-gap ({pg['n_cells']}c/{pg['n_dates']}d): betas={[round(x, 3) for x in pg['betas']]} | g1-g2={pg['diff_1_2']:+.3f} (p={pg['p_1_2']:.4f}) | g2-g3={pg['diff_2_3']:+.3f} (p={pg['p_2_3']:.4f})")
