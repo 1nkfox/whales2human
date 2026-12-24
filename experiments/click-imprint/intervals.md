@@ -29,6 +29,8 @@ Move the first marks on both lists by −120, −30, +30 and +120 s. Net wins on
 
 This is a check of **which list carries the regular-click annotation**. It does not validate the [sensor comparison in Dominica](mixed.md), identify a listener or place a response after a verified arrival. A decisive check would blind an analyst to the lists and test both proposed sides and an outside source using independent bearings.
 
+A [separate clock check](pings.md) uses the ship transmissions in this same working file. Its result changes sharply with the way we select arrivals.
+
 ## Replay
 
 Use [the input setup](README.md#inputs-and-commands) through the clall.txt download. Save the following file outside the checkout. Only selected primitive vectors are read from the pinned compressed XDR stream. No R objects are loaded and no archive code runs. The program checks both input hashes and the [matching code](../click-maker/click_maker.py).

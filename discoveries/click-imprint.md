@@ -89,6 +89,8 @@ Allow other emitters and the names become ambiguous. The [expedition speed estim
 
 **Which tag was marked as clicking?** A [second listing](../experiments/click-imprint/intervals.md) in [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals) gives B then A on these two stretches. Among all 50 stretches on this Norwegian deployment the edge rule gave 45 names. On the 44 with one tag marked for regular clicks at the first paired mark, **44 matched**, against **35** for choosing the busier side. Only three of the nine resolved disagreements survive a three-second margin, all favouring A. The two listings may share annotation decisions.
 
+**Could a ship supply the missing clock?** On that day [the earliest tenth of matched sonar signals](../experiments/click-imprint/pings.md) gives a correction that recovers 45/45 edge names by arrival order. Using all matched signals gives 36/45 and the opposite drift. The early subset was explored knowing the fitted result. Its individual measurements fail the timing check.
+
 ## What moved?
 
 A measured turn of a sensor combines a turn of the body with any change in how the device sits. Rotating the body and applying the inverse change at the attachment can leave the sensor orientation unchanged. An accelerometer and magnetometer fixed to the same tag do not supply a second observation of the body.

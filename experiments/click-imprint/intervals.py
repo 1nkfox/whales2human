@@ -46,7 +46,8 @@ def intervals(path):
     assert list(strings(levels + 8, 44))[28:30] == [b"sw19_241a", b"sw19_241b"]
     ids = vector(527381907, ">i4")
     t, utc, dur = [vector(start, ">f8") for start in (527596981, 528025525, 528454145)]
-    rc = np.array(list(strings(528882689 - base + 8, n))) == b"RC"
+    labels = np.array(list(strings(528882689 - base + 8, n)))
+    rc = labels == b"RC"
     raw = np.array(list(strings(531172005 - base + 8, n)))
     full, narrow = [], []
     for num, origin in enumerate([1567067566.040627, 1567071796.0406263], 29):
@@ -67,7 +68,8 @@ def intervals(path):
             valid.sum(),
             len(narrow[-1]),
         )
-    return full, narrow
+    son = [t[(ids == k) & (labels == b"SON")] for k in (29, 30)]
+    return full, narrow, son
 
 
 def side(x, y):
@@ -138,7 +140,7 @@ def boundaries(tags, rc):
 
 
 def main(clicks, archive):
-    full, narrow = intervals(archive)
+    full, narrow, _ = intervals(archive)
     table = maker.read(clicks)
     a, b = [table[k][0] for k in maker.TEST[:2]]
     offset = maker.TEST[2]
