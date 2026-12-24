@@ -261,13 +261,22 @@ def test():
     r["pulses"].append(f(1))
     r["clicks"].append(102*U)
     r["old"] = SIMILAR
-    c["lists"]["own"].append(103*U)  # new wearer starts precisely at t and ends later
+    # Start a complete wearer row exactly at t and reconstruct the histories.
+    target = w.make_row(42, "a", 3, ["0.1", "0.1"], boundary+1, 1, ipi=f("3.3"))
+    r.update(focal=0, complete=True, end=102*U, line=41)
+    c["lists"] = w.tag_lists([r, target], set())
+    assert reference(history+[target], r["start"], 0) == 3
     assert x == features(c, boundary+1, False)
     ivs = [dict(E=100*U, L=U, tag="a", date="d", event=e) for e in (True, False)]
     sets = w.risk_sets(ivs)
     assert sets == [(0, [0, 1], U)]
     assert attached(ivs[0], 101*U, {"a": (40*U, 101*U+1)})
     assert not attached(ivs[0], 101*U, {"a": (40*U, 101*U)})
+    assert not attached(ivs[0], 101*U, {"a": (40*U+1, 102*U)})
+    # Dropping one control at its release time must leave the event in the risk set.
+    ivs[1]["E"] += U
+    blocks = design(ivs, sets, {"a": c}, {"a": (0, 102*U)}, False)
+    assert len(blocks) == 1 and len(blocks[0][1]) == 1
     print("boundary tests passed")
 
 
