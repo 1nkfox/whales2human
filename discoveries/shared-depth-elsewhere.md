@@ -2,7 +2,7 @@
 
 At Blake Escarpment the depth of one hunting whale tells something about the depth of another ([shared depth](shared-depth.md)). All of that came from one place. **It now held at two others, Savannah Deep and Wilmington, in a test planned beforehand: two whales of one recording correlate at +0.43 (0.27 to 0.58) in depth.**
 
-Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/depth-elsewhere/plan.md) committed as `5826cfb4e` before any two depths from these places were compared this way. We expected it to hold.
+Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/depth-elsewhere/plan.md) committed as `5826cfb4e` before the two places were scored by themselves. We expected it to hold. Whales of both had been in a [pooled count](https://github.com/DenisSergeevitch/whales2human/pull/2097) of all sites with some 12 to 14% of its weight, and the plan does not say so.
 
 ![Each whale against the mean depth of the others in its recording. The dots rise together at Blake Escarpment, Savannah Deep and Wilmington.](../experiments/depth-elsewhere/depth-elsewhere.png)
 

@@ -23,3 +23,7 @@ Written on 2026-12-23, 22:51 UTC, before any two depths from these places were c
 **Could we see it?** BLE whales cut down to the numbers of these recordings pass in 300 of 300 draws. Whales of different days put side by side pass in 1 to 2% ([output](power.txt)).
 
 **Cannot say:** whether whales attend to each other. One food layer would do the same. Layers of water also bend the sound, which can shift all depths of a day by some 20 m.
+
+---
+
+**Added after the score, 2026-12-24.** "Seen before" leaves something out. Whales of both places were in the pooled count of #2097, with some 12 to 14% of its weight beside Blake Escarpment. No value for them alone was ever made there. Nothing else in the plan was changed.
