@@ -1471,6 +1471,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1968 · Stereo-guided pooling of coda openings](id-bearingpool.md)
 
+[T-2111 · Updating caller profiles after each day](id-adaptday.md)
+
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
 [T-1201 · Two known names across days](id-verification.md)
