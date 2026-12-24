@@ -4097,3 +4097,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2421](https://github.com/DenisSergeevitch/whales2human/pull/2421). No discovery changed. [One changing course](theories/current/course-again.md): on three dates that did not suggest it, companions off Dominica again shared what their own past did not foretell about their course (+.19, p .007, planned). Common turns over half an hour have support from one of the three pairs. It fits [a shared course](discoveries/shared-course.md), at another site and with body direction. No progress check moves, since nothing about a call was tested.*
 
+*Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
+
