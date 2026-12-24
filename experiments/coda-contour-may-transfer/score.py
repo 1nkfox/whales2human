@@ -355,6 +355,63 @@ def run_transfer(data_dir: Path, repo_root: Path) -> dict:
     fut_past = eval_frozen(df_fut, m0_params, m1_params, "s_A")
     fut_placebo = eval_frozen(df_fut, m0_params, m1_params, "s_Afut")
 
+    # Post hoc diagnostics requested in review: leave-one-workbook-out, within-date workbook bootstrap CI,
+    # and within-date residual slope on standardized s_A after M1's frozen base terms.
+    lowo = {}
+    for wb_name in sorted(test_df["workbook"].unique()):
+        sub_wb = test_df[test_df["workbook"] != wb_name].reset_index(drop=True)
+        r_wb = eval_frozen(sub_wb, m0_params, m1_params, "s_A")
+        lowo[wb_name] = {
+            "n_dropped": int((test_df["workbook"] == wb_name).sum()),
+            "eq_rel_gain": r_wb["rel_gain"],
+            "pooled_rel_gain": r_wb["pooled_rel_gain"],
+        }
+
+    # Count workbooks favoring M1
+    y_all = test_df["s_Bnext"].to_numpy(dtype=np.float64)
+    p0_all = predict_ridge(test_df[BASE_COLS].to_numpy(dtype=np.float64), *m0_params)
+    p1_all = predict_ridge(test_df[BASE_COLS + ["s_A"]].to_numpy(dtype=np.float64), *m1_params)
+    df_se = test_df.assign(se0=(y_all - p0_all) ** 2, se1=(y_all - p1_all) ** 2)
+    wb_gains = df_se.groupby("workbook").apply(lambda g: float(g["se0"].mean() - g["se1"].mean()), include_groups=False)
+    n_wb_favor_m1 = int((wb_gains > 0).sum())
+    n_wb_total = int(len(wb_gains))
+
+    # Within-date workbook-cluster bootstrap 95% CI (10,000 resamples, seed SEED)
+    rng_b = np.random.default_rng(SEED)
+    by_date_wbs = {
+        d: [
+            (g["se0"].to_numpy(dtype=np.float64), g["se1"].to_numpy(dtype=np.float64))
+            for _, g in gd.groupby("workbook", sort=True)
+        ]
+        for d, gd in df_se.groupby("date", sort=True)
+    }
+    boot_rels = np.empty(10000, dtype=np.float64)
+    for b in range(10000):
+        m0_ds, m1_ds = [], []
+        for d, wbs in by_date_wbs.items():
+            idx = rng_b.integers(0, len(wbs), size=len(wbs))
+            s0 = np.concatenate([wbs[i][0] for i in idx])
+            s1 = np.concatenate([wbs[i][1] for i in idx])
+            m0_ds.append(float(s0.mean()))
+            m1_ds.append(float(s1.mean()))
+        m0_b = float(np.mean(m0_ds))
+        m1_b = float(np.mean(m1_ds))
+        boot_rels[b] = (m0_b - m1_b) / m0_b if m0_b > 0 else math.nan
+    wb_boot_ci = [float(np.percentile(boot_rels, 2.5)), float(np.percentile(boot_rels, 97.5))]
+
+    # Within-date OLS slope of (y - M1_base_pred) on standardized z_A
+    mu1, sd1, b1 = m1_params
+    Z_all = (test_df[BASE_COLS + ["s_A"]].to_numpy(dtype=np.float64) - mu1) / sd1
+    base_m1_pred = b1[0] + Z_all[:, :-1] @ b1[1:-1]
+    resid_m1_base = y_all - base_m1_pred
+    z_a_all = Z_all[:, -1]
+    within_date_slopes = {}
+    for d in sorted(test_df["date"].unique()):
+        mask = test_df["date"].to_numpy() == d
+        za_d = z_a_all[mask]
+        rd = resid_m1_base[mask]
+        within_date_slopes[str(d)] = float(np.cov(za_d, rd, ddof=0)[0, 1] / np.var(za_d))
+
     both_dates_pos = all(v["dmse"] > 0 for v in primary["by_date"].values())
     beats_future = fut_past["dmse"] > fut_placebo["dmse"]
     if primary["dmse"] > 0 and both_dates_pos and shift_null["p_shift"] <= 0.05 and beats_future:
@@ -376,6 +433,11 @@ def run_transfer(data_dir: Path, repo_root: Path) -> dict:
         "no_140a": no_140a,
         "future_matched_past": fut_past,
         "future_matched_placebo": fut_placebo,
+        "posthoc_lowo": lowo,
+        "posthoc_n_wb_favor_m1": n_wb_favor_m1,
+        "posthoc_n_wb_total": n_wb_total,
+        "posthoc_wb_boot_ci_rel": wb_boot_ci,
+        "posthoc_within_date_zA_slopes": within_date_slopes,
     }
 
 
@@ -427,6 +489,11 @@ def main() -> None:
     for name in ("same_n", "ipi_dist", "no_140a", "future_matched_past", "future_matched_placebo"):
         s = res[name]
         print(f"  {name:24s}: n={s['n']:2d}/{s['n_dates']}d, eq-date dMSE={s['dmse']:+.6f} ({s['rel_gain']*100:+.2f}%), pooled dMSE={s['pooled_dmse']:+.6f} ({s['pooled_rel_gain']*100:+.2f}%)")
+    ci = res["posthoc_wb_boot_ci_rel"]
+    print(f"Post hoc workbook bootstrap 95% CI (rel): [{ci[0]*100:+.2f}%, {ci[1]*100:+.2f}%] | workbooks favoring M1: {res['posthoc_n_wb_favor_m1']}/{res['posthoc_n_wb_total']}")
+    print("Post hoc within-date z_A slopes after M1 base terms:", {k: round(v, 4) for k, v in res["posthoc_within_date_zA_slopes"].items()})
+    worst_wb = max(res["posthoc_lowo"].items(), key=lambda kv: kv[1]["eq_rel_gain"])
+    print(f"Post hoc LOWO largest swing: drop {worst_wb[0]} (n={worst_wb[1]['n_dropped']}) -> eq-date {worst_wb[1]['eq_rel_gain']*100:+.2f}%, pooled {worst_wb[1]['pooled_rel_gain']*100:+.2f}%")
 
 
 if __name__ == "__main__":
