@@ -1,0 +1,34 @@
+# Only J 1+1+3 supplies two repeat names on four different dates
+
+[Inventory plan 61c0020b7](id-paircoverage-plan.md) · [Code](id_paircoverage.py) · [Filter counts](id-paircoverage-filters.csv) · [Types](id-paircoverage-types.csv) · [Units](id-paircoverage-units.csv) · [Names and dates](id-paircoverage-names.csv) · [Pairs](id-paircoverage-pairs.csv)
+
+Of 3,789 late S01 calls, 3,760 survive timing checks, 3,598 remain
+after day copies, 1,286 have four-digit IDs, 1,240 have a single
+unit and 1,168 are typed. The early screen retains 1,508/4,388.
+No eligible score was computed in this inventory.
+
+| Late filter | Unit/type/count/name combinations | Calls |
+|---|---:|---:|
+| Eligible | 73 | 1168 |
+| Name already enrolled | 19 | 347 |
+| With earlier rival | 17 | 321 |
+| Two late dates | 6 | 150 |
+| Second repeat name | 2 | 67 |
+| Four distinct dates available | 2 | 67 |
+
+Across 23 eligible type/count strata and 79 unit cells, only J
+1+1+3 survives. ID 5981 supplies 39 calls on 2015-04-10 and
+2016-05-13. ID 5987 supplies 28 on 2014-04-24 and 2016-05-12.
+No common day separates date from name. Two dates are adjacent.
+ID 5979 contributes 37 more on 2015-04-10 only. Every late J
+1+1+3 name is in the earlier four-name gallery.
+
+[#1275](../theories/current/caller-by-type.md) included the 19 calls
+of 5987 on 2014-04-24. The 710 calls on its five dates across
+types precede its extra near-duplicate rule. [#1360](../theories/failed/duration-shape.md)
+tested historical 5R1 and interval windows on overlapping archive
+material. Later dates include previously used views. This is a
+support audit of [S01](../SOURCES.md#s01-dominica-dialogues) from
+Gero and colleagues, without new recordings or caller verification.
+
+Run `../inputs/env/bin/python -IB experiments/id_paircoverage.py ../inputs`.
