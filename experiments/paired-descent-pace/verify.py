@@ -55,7 +55,7 @@ def parse(data):
     return t, events
 
 
-def flag(marks, other):
+def flag(marks, other, gap_limit=2000):
     near = other[(other >= marks[0] - 2_500_000) & (other <= marks[-1] + 2_508_000)]
     if len(near) < 5:
         return False
@@ -63,11 +63,11 @@ def flag(marks, other):
     shared = np.abs(diff[:-4, :-4]) <= 2_500_000
     for k in range(4):
         n, m = shared.shape
-        shared &= np.abs(diff[k : k + n, k : k + m] - diff[k + 1 : k + 1 + n, k + 1 : k + 1 + m]) <= 2000
+        shared &= np.abs(diff[k : k + n, k : k + m] - diff[k + 1 : k + 1 + n, k + 1 : k + 1 + m]) <= gap_limit
     return shared.any()
 
 
-def direct(data, a, b, shift):
+def direct(data, a, b, shift, *, gap_limit=2000):
     ta, left = data[a]
     tb, right = data[b]
     shift = int(np.rint(shift * U))
@@ -82,9 +82,9 @@ def direct(data, a, b, shift):
         prior, earlier_g, earlier_v, _ = left[i - 1]
         if not np.isfinite(last) or prev[0] + 1200 * U > cut:
             continue
-        if any(flag(x + shift, tb[tb <= cut]) for x in (ma, prior)):
+        if any(flag(x + shift, tb[tb <= cut], gap_limit) for x in (ma, prior)):
             continue
-        if any(flag(x, ta[ta + shift <= cut] + shift) for x in (mb, prev)):
+        if any(flag(x, ta[ta + shift <= cut] + shift, gap_limit) for x in (mb, prev)):
             continue
         known = [
             depth for marks, _, _, depth in left if marks[0] + shift + 1320 * U <= cut and np.isfinite(depth)

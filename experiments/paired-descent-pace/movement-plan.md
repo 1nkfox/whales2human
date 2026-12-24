@@ -1,6 +1,6 @@
 # What helped before the click-spacing adjustment?
 
-23 December 2026 · @Waland2 with OpenAI Codex · exploratory extension of [T-2126](../../theories/failed/paired-descent-pace.md) in [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126)
+[53ada573](https://github.com/Waland2/whales2human/commit/53ada5732e0a68a19d5bfe9b8c3ae4d8a6b13166) · 23 December 2026 · @Waland2 with OpenAI Codex · exploratory extension of [T-2126](../../theories/failed/paired-descent-pace.md) in [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126)
 
 **Closest result and discriminator.** On the same [nine deployment dates](plan.md#recording-audit-before-the-score) as T-2126 and [T-1369](../../theories/failed/companion-depth.md), plus the six dates below, a fresh lead by A predicts that its change in descent helps beyond the pair's recent hunting depths even when the two cues disagree, and helps more than moving the change to the preceding hunt.
 

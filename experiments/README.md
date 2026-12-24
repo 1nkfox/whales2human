@@ -15882,7 +15882,7 @@ Linked into the same folder it makes `surface_time.py --score` give 59 stays, 0.
 
 ## Paired descent pace
 
-[T-2126 · Result and counterexample](../theories/failed/paired-descent-pace.md) · [Plan](paired-descent-pace/plan.md) · [Implementation notes](paired-descent-pace/conventions.md) · [Post-score challenges](paired-descent-pace/challenge.md) · [Movement plan](paired-descent-pace/movement-plan.md) · [Depth and clock audit](paired-descent-pace/depth-audit.md) · [Full comparison](paired-descent-pace/movement-result.md)
+[T-2126 · Result and counterexample](../theories/failed/paired-descent-pace.md) · [Plan](paired-descent-pace/plan.md) · [Implementation notes](paired-descent-pace/conventions.md) · [Post-score challenges](paired-descent-pace/challenge.md) · [Movement plan](paired-descent-pace/movement-plan.md) · [Depth and clock audit](paired-descent-pace/depth-audit.md) · [Full comparison](paired-descent-pace/movement-result.md) · [Regional control after review](paired-descent-pace/region-plan.md)
 
 Set `D` to a folder outside the checkout. Save Tiago A. Marques and the tag teams' [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `$D/clall.txt` from “Related Files” in the [f35af43 supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd). No need to run the R code. In `$D/S06` put the ten Jacobs et al. [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files for sw14_119a/b, sw15_061b/c, 078a/b, 090a/b and 091a/b from [this manifest](same-depth/inputs.sha256). Keep the original names. All files checked by SHA-256. No manual caller decisions.
 
@@ -15903,21 +15903,14 @@ python -I experiments/paired-descent-pace/movement.py "$D/clall.txt" --cases
 python -I experiments/paired-descent-pace/check_movement.py "$D/clall.txt"
 python -I experiments/paired-descent-pace/depth_check.py "$D/clall.txt" "$D/S06"
 python -I experiments/paired-descent-pace/path_check.py "$D/clall.txt"
+python -I experiments/paired-descent-pace/region.py "$D/clall.txt"
 ```
 
 Expect 61/61 and 33/35 outcomes. Adding movement to recent depth changes error from 71.647216 to 69.649401 m and 72.681752 to 76.113521 m respectively. The second program checks the substitutions and 148 and 100 truncated decisions. The third gives 54 and 19 comparable smooth paths and one candidate history match in the extra group. The fourth finds minimum clock adjustments of 100 and 283 ms on a 1 ms grid, zero changed assignments. Keep case output local.
 
-**[Checking the six possible acoustic links](paired-descent-pace/arrival-result.md)** · [Plans and challenges](paired-descent-pace/arrival-plan.md) · [Run on your own timing data](paired-descent-pace/arrival-result.md#run-on-other-paired-recordings)
+The final command compares B alone, a regional average and A's recent depth. It withholds the entire date. Look under “all openings” and “both sets” for Dominica. Expect 80.76 / 76.15 / 76.79 m on the original dates and 92.13 / 83.08 / 81.57 m on the extra dates. The scored-only comparison uses other targets in the same set and gives 71.06 and 90.22 m for the regional mean. The independent reader in check_movement.py repeats both controls, plus 84 earlier-clock cases with inclusive 2 ms matching and 87 with strict matching. To check social links, compare Unit and Name by Tag in the pinned S19A table for 061/106, 114/100, 119/091 and 078/090.
 
-The first command below needs only NumPy. The second can run on `clall.txt` alone with SciPy. For the audio checks add SoundFile 0.14.0 and xlrd 2.0.2. In `$D/S04` put the 30 original [S04](../SOURCES.md#s04-may-recordings) FLACs and corresponding XLS files from [the audio manifest](may-audio.sha256), [worksheets](inputs.sha256) and [three extra views](sensor-shape.sha256), using just the sw140 and sw143 names. For `--stereo` put [S07](../SOURCES.md#s07-wham-clips) 1204–1422 under `$D/S07` and the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV under `$D/S19A` as in [this manifest](stereo-caller-label.sha256). All inputs checked against their hashes. The one-body comparison uses the [3S report](../SOURCES.md#s164f-double-deployments) as metadata. No manual scoring.
-
-```sh
-python -I experiments/paired-descent-pace/test_arrival.py
-python -I experiments/paired-descent-pace/arrival_check.py "$D/clall.txt" "$D/S04" --stereo "$D"
-python -I experiments/paired-descent-pace/clip_check.py "$D/S04"
-```
-
-Expect six tests, zero robust A leads in six matched issues, 783/783 runs with b first under the one-body point clock and one mark in clip 1357. With an earlier sequence, expect 36/47 correctly timed onset answers on 20 May and 2/5 on the 23rd. The conservative veto leaves 21/23 and 0/0. Keep per-case output local.
+The [timing limitation](paired-descent-pace/arrival-result.md) applies to these forecasts. The full acoustic audit, executable and audio inputs are separate in [#2608](https://github.com/DenisSergeevitch/whales2human/pull/2608).
 
 ## A companion's last hunt
 

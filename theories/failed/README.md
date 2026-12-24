@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-2126 · Paired descent pace](paired-descent-pace.md) | The original beat adjustment raised error from 69.65 to 70.51 m. On 33 further dives the descent adjustment raised it from 72.68 to 76.11 m. | A's latest hunting depth alone helped, but a smooth path through other hunts did better in hindsight. [None of six possible links verified a sender](../../experiments/paired-descent-pace/arrival-result.md). |
+| [T-2126 · Paired descent pace](paired-descent-pace.md) | The original beat adjustment raised error from 69.65 to 70.51 m. On 33 further dives the descent adjustment raised it from 72.68 to 76.11 m. | The gain from A's depth is [not separated from the usual local depth](../../experiments/paired-descent-pace/movement-result.md#could-the-usual-local-depth-do-as-well). Shared conditions remain plausible. |
 | [T-2088 · Quick repeats predict persistent movement axes](axis-memory.md) | Always raising persistence and shifting labels both beat the cue. | Test the pressure subset on independent pairs within dive phase. |
 | [T-2091 · Shorter repeats predict more alternation](paired-reversal.md) | Error rose on all three dates and within depth overlap. | Check sensor delays and direct arrivals independently. |
 | [T-2096 · Follow a speed change after a shorter call](paired-speed-change.md) | B alone beat the cue and the history mixture. | Compare opposing predictions with verified arrivals. |

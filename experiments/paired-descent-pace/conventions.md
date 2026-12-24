@@ -1,6 +1,6 @@
 # Implementation notes before the T-2126 score
 
-2026-12-23 · [Frozen plan](plan.md) · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126)
+[ee1bb440](https://github.com/Waland2/whales2human/commit/ee1bb44035cdc716706ab44e349b06b221ca45ea) · 2026-12-23 · [Frozen plan](plan.md) · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126)
 
 - Round valid times before collapsing repeats. Use A's most recent eligible Y even when it comes from the selected A opening itself. No interpolation or additional cuts. Only the four named opening prefixes enter the copy veto. Keep a first episode even if the record might begin mid-dive, as in T-1827.
 - "Wrong hunt matches or beats" means its equal-date absolute error on common cases is no larger. A lead would also have to beat it on at least five individual dates. Future and pre-cue checks use the scored subset. At the next A opening use its change from its own immediate predecessor. Call gains within 1e−9 m ties in win counts.

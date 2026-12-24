@@ -1,6 +1,6 @@
 # Challenges after seeing the paired depth score
 
-23 December 2026 · @Waland2 with OpenAI Codex · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126)
+[9ceead00](https://github.com/Waland2/whales2human/commit/9ceead00cc3539891edcafdad84a4e770770a10c) · 23 December 2026 · @Waland2 with OpenAI Codex · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126)
 
 [The plan](plan.md) failed. On 61 cases over eight reused dates, error rose from 69.65 to 70.51 m. I saw all the planned results and a sample of case errors. These follow-ups concern three possible objections. They cannot change the decision.
 
@@ -10,4 +10,4 @@
 
 **Audit.** Reproduce the aggregate bounds, deletion effects and counts with direct sums from the separate reconstruction where possible. Print deployment dates, screen counts, cases per source opening and local error locators. Leave per-case records outside Git.
 
-**Additional release audit, 23 December, after those checks.** I saw [#1953's estimated tag release times](https://github.com/boris-timofeenko/whales2human/blob/2b90d12f63c618b9533e124f4f0fb28057d05e9e/experiments/tag-off/README.md), including the new flag on 061c. For all issued forecasts before and after the copy veto, compare the end of B's target window (this covers its earlier history as well) and the later of A's current prefix end and A's depth-history window end to those cuts. Count cases at or beyond either cut, also allowing a 30 s safety margin as in the [dive benchmark](../README.md#dive-forecasts). Use the pressure clock conversion in the plan on 091a. Flag missing cut information separately. No selection change to the original result.
+[06463610](https://github.com/Waland2/whales2human/commit/0646361046469fdaf2afbf749646af2c81148668) · **Additional release audit, 23 December, after those checks.** I saw [#1953's estimated tag release times](https://github.com/boris-timofeenko/whales2human/blob/2b90d12f63c618b9533e124f4f0fb28057d05e9e/experiments/tag-off/README.md), including the new flag on 061c. For all issued forecasts before and after the copy veto, compare the end of B's target window (this covers its earlier history as well) and the later of A's current prefix end and A's depth-history window end to those cuts. Count cases at or beyond either cut, also allowing a 30 s safety margin as in the [dive benchmark](../README.md#dive-forecasts). Use the pressure clock conversion in the plan on 091a. Flag missing cut information separately. No selection change to the original result.

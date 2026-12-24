@@ -5,7 +5,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-2026-12-23 · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126) · No discovery changed. [Recent depth helped](experiments/paired-descent-pace/movement-result.md), but the descent adjustment failed on extra dates and [none of six matches established who clicked](experiments/paired-descent-pace/arrival-result.md). Different encounters from the one-site depth finding. No progress check changed.
+2026-12-23, revised 2026-12-24 · @Waland2 · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126) · No discovery changed. [The beat and movement rules failed](theories/failed/paired-descent-pace.md). The depth gain is [not separated from the usual local depth](experiments/paired-descent-pace/movement-result.md#could-the-usual-local-depth-do-as-well). Repeated families and uncertain sources preclude a listener claim. No progress check changed.
 
 2026-12-23 · @Anarh2404 · [#2289](https://github.com/DenisSergeevitch/whales2human/pull/2289) · **One finding qualified, its reading stands.** [Planted attention](experiments/pooled-course-power.md) shows that the pooled-course comparison of [T-1522](discoveries/group-keeps-course.md) is not zero by construction: it would have seen attention carrying half of the neighbours' link in 94% of draws. It cannot exclude about 0.3 of the link, or nearly half if half of the measured movement is noise. The README row now says so. Same recordings, exploratory. The progress bar does not move.
 

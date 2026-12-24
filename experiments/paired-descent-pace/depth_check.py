@@ -31,7 +31,7 @@ def compare(label, rows):
     print(label, len(rows), len(group), *(round(x, 6) for x in costs), round(m.mean(rows, benefit), 6))
 
 
-def alternatives(p, tracks):
+def alternatives(p, tracks, *, before_cue=False):
     # B's start on A's clock. Midpoint differences equal start differences.
     all_values = []
     for f in p.legs:
@@ -39,7 +39,9 @@ def alternatives(p, tracks):
         if f.history is None:
             return None, None, None
         at = a.opens[f.i].start + f.lag
-        before = [(x.start, a.target(x)) for x in a.opens[: f.history] if x.start + 1140 * U <= at]
+        # The original comparison withholds the hunt supplying H, even when that predates the cue.
+        stop = f.i if before_cue else f.history
+        before = [(x.start, a.target(x)) for x in a.opens[:stop] if x.start + 1140 * U <= at]
         after = [(x.start, a.target(x)) for x in a.opens if x.start > at + 1200 * U]
         lo, old = next(((t, y) for t, y in reversed(before) if y is not None), (None, None))
         hi, future = next(((t, y) for t, y in after if y is not None), (None, None))
@@ -52,7 +54,8 @@ def drift(tracks, rows):
     blocks = defaultdict(list)
     for p, y, _ in rows:
         old, future, smooth = alternatives(p, tracks)
-        for label, rival in [("earlier", old), ("later", future), ("smooth", smooth)]:
+        alternate = alternatives(p, tracks, before_cue=True)[0]
+        for label, rival in [("earlier", old), ("before cue", alternate), ("later", future), ("smooth", smooth)]:
             if rival is not None:
                 blocks[label].append((p, y, rival))
         if future is None:
@@ -252,17 +255,20 @@ def audit(tracks, group, sensors):
     nominal = [r for r in rows if r[0].day.startswith("2010") or (group == m.NEW and r[0].day != "2003-09-10")]
     compare("no shared clock", nominal)
 
-    def assignments(ps):
-        return {(p.b, p.j, tuple((f.a, f.i, f.history) for f in p.legs)) for p in ps}
+    def assignment(p):
+        return p.b, p.j, tuple((f.a, f.i, f.history) for f in p.legs)
 
-    stable = assignments([p for p, _, _ in nominal])
+    unchanged = {assignment(p) for p, _, _ in rows}
     for stress in [-1, 1, "admit"] if group == m.OLD else [-1, 1, "ward", "admit"]:
         batch = m.screen(tracks, group, admit=True) if stress == "admit" else m.screen(tracks, group, stress)
         pred = m.combine(tracks, batch)
         if stress in (-1, 1):
-            stable &= assignments(pred.values())
+            unchanged.intersection_update(map(assignment, pred.values()))
+            vetoes = Counter(b for (b, _, _), f in batch.items() if f == "copy")
+            print("clock", stress, "copy vetoes by B tag", dict(vetoes))
         compare(stress, [r for r in m.evaluate(tracks, pred) if r[1] is not None])
-    print("of these, stable at both shifts", len(stable))
+    print("of these, stable at both shifts", sum(assignment(p) in unchanged for p, _, _ in nominal))
+    compare("all clocks, unchanged", [r for r in rows if assignment(r[0]) in unchanged])
     drift(tracks, rows)
     runs(tracks, decisions, rows)
     pressure(tracks, all_rows, sensors)

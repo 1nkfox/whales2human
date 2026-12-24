@@ -1,6 +1,6 @@
 # Does the usual local depth explain the adjustment?
 
-24 December 2026 · @Waland2 with OpenAI Codex · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126) · **post hoc**
+[a04a87b9](https://github.com/Waland2/whales2human/commit/a04a87b9faf3a571bc17f26b559df93e0a46c138) · 24 December 2026 · @Waland2 with OpenAI Codex · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126) · **post hoc**
 
 Both reviewers have already reported regional errors. I have seen those numbers, all forecast results and the [S19A](../../SOURCES.md#s19a-retagged-deployment) unit labels. On the [nine dates shared with T-1369](plan.md#recording-audit-before-the-score) and [six extra dates](movement-plan.md#fixed-data-and-clocks), does replacing the other tag's depth with a regional average lose the improvement over B's own forecast? Even an advantage for the other tag could come from a changing [shared layer](../../theories/current/shared-layer.md). Neither retired rule gets another vote.
 
@@ -13,4 +13,4 @@ Run `python -I experiments/paired-descent-pace/region.py "$D/clall.txt"`. Cross-
 
 ## Reconciling the reference pool
 
-24 December, after [the first replay](https://github.com/Waland2/whales2human/commit/62594bc38). Scored targets alone give 71.06 and 90.22 m in Dominica, different from the review's 76.15 and 83.08. Before checking further, distinguish all finite Y values of qualifying openings on the named tags from just those that became scored targets. Include dates with no scored target in that broader reference pool. Check the mean and median within set and across both sets, and distinguish a quarter of the gap from B's previous Y (as in H) from a quarter of the gap from O itself. Hold test dives and date weights fixed. Report the different readings, without selecting a winner or borrowing any part of the held-out date.
+[f1e3a8a3](https://github.com/Waland2/whales2human/commit/f1e3a8a3fd7033afcc9ce75ac37a182d3e873838) · 24 December, after [the first replay](https://github.com/Waland2/whales2human/commit/62594bc38). Scored targets alone give 71.06 and 90.22 m in Dominica, different from the review's 76.15 and 83.08. Before checking further, distinguish all finite Y values of qualifying openings on the named tags from just those that became scored targets. Include dates with no scored target in that broader reference pool. Check the mean and median within set and across both sets, and distinguish a quarter of the gap from B's previous Y (as in H) from a quarter of the gap from O itself. Hold test dives and date weights fixed. Report the different readings, without selecting a winner or borrowing any part of the held-out date.

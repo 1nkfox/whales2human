@@ -1,6 +1,6 @@
 # Does the first whale's search pace tell how deep the second will hunt?
 
-23 December 2026 · @Waland2 with OpenAI Codex · exploratory · [T01](../../theories/current/dive-intention.md)
+[49b5827f](https://github.com/Waland2/whales2human/commit/49b5827f74881598135a14b424a85ca3433229d0) · 23 December 2026 · @Waland2 with OpenAI Codex · exploratory · [T01](../../theories/current/dive-intention.md)
 
 **Closest result and discriminator.** [T-1369](../../theories/failed/companion-depth.md) found that even a *future* companion hunt could predict depth, so on its nine Dominica and Azores dates below I ask whether longer search intervals on A predict greater depth on B **beyond both descents and prior hunting depths**, better than the same adjustment from the wrong A hunt.
 

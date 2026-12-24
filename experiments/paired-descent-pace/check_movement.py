@@ -30,13 +30,13 @@ GROUPS = [
 ]
 
 
-def rebuild(data, groups):
+def rebuild(data, groups, *, gap_limit=2000):
     records = defaultdict(list)
     for prefix, letters, *offsets in groups:
         time = dict(zip((prefix + c for c in letters), [0, *offsets], strict=True))
         for a, b in permutations(time, 2):
             shift = (time[a] - time[b]) / 1e6
-            for key, (i, y, full, cue) in verify.direct(data, a, b, shift):
+            for key, (i, y, full, cue) in verify.direct(data, a, b, shift, gap_limit=gap_limit):
                 _, j = key
                 left, right = data[a][1], data[b][1]
                 m = (left[i][2] - left[i - 1][2]) / 8
@@ -87,11 +87,56 @@ def report(rows):
     print("O usual H F F+beat MAE", *np.round(losses, 6))
 
 
+def regional(data, rows):
+    """Recount each pool independently, using the tag prefix as deployment date."""
+    scored = {k: r for k, r in rows.items() if np.isfinite(r[0])}
+    for region, prefixes in {
+        "Azores": ("pm10", "sw21"),
+        "Dominica": ("sw14", "sw15", "sw18"),
+        "US Atlantic": ("sw03_19", "sw03_20"),
+        "Mediterranean": ("sw03_25",),
+    }.items():
+        errors = defaultdict(list)
+        for (tag, j), row in scored.items():
+            if not tag.startswith(prefixes):
+                continue
+            other = [k for k in data if k.startswith(prefixes) and k[:-1] != tag[:-1]]
+            all_y = [e[3] for k in other for e in data[k][1] if np.isfinite(e[3])]
+            targets = [r[0] for (k, _), r in scored.items() if k in other]
+            prev = data[tag][1][j - 1][3]
+            for label, pool in [("all openings", all_y), ("scored in set", targets)]:
+                if pool:
+                    guess = row[1] - prev / 4 + np.mean(pool) / 4
+                    errors[label, tag[:-1]].append(abs(guess - row[0]))
+        for label in ("all openings", "scored in set"):
+            groups = [v for (kind, _), v in errors.items() if kind == label]
+            if groups:
+                print(region, label, sum(map(len, groups)), np.mean([np.mean(g) for g in groups]).round(6))
+
+
 def check(path):
     data = verify.rebuild(path, [root + c for root, letters, *_ in GROUPS for c in letters])
     original, extended = (rebuild(data, groups) for groups in [GROUPS[:9], GROUPS[9:]])
     report(original)
     report(extended)
+    regional(data, original)
+    regional(data, extended)
+    # Reapply the stress to the second tag before forming either A/B direction.
+    shifted = {}
+    for sign in [-1, 1]:
+        settings = [
+            (tag, pair, dt + sign * (60_000_000 if tag.startswith("pm10") else 15_000_000))
+            for tag, pair, dt in GROUPS[:9]
+        ]
+        shifted[sign] = rebuild(data, settings)
+        print("independent clock", sign)
+        report(shifted[sign])
+        if sign == -1:
+            # Diagnostic only. Strictly below 2 ms on the integer microsecond grid.
+            strict = rebuild(data, settings, gap_limit=1999)
+            added = strict.keys() - shifted[sign].keys()
+            print("earlier, strict gaps, added B openings", sorted((b, j + 1) for b, j in added))
+            report(strict)
     del data
 
     import depth_check
@@ -99,6 +144,11 @@ def check(path):
     import score
 
     tracks = movement.read(path)
+    for sign, alt in shifted.items():
+        pred = movement.combine(tracks, movement.screen(tracks, movement.OLD, sign))
+        assert pred.keys() == alt.keys()
+        for key, p in pred.items():
+            np.testing.assert_allclose(alt[key][[1, 3, 4]], [p.own, p.h, p.full], atol=1e-8, rtol=0)
     for alt, group in [(original, movement.OLD), (extended, movement.NEW)]:
         screen = movement.screen(tracks, group)
         pred = movement.combine(tracks, screen)

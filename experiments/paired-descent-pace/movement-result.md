@@ -1,8 +1,8 @@
-# What helped predict the next hunting depth?
+# The beat and movement forecasts failed
 
-23 December 2026 · @Waland2 with OpenAI Codex · [T-2126](../../theories/failed/paired-descent-pace.md) · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126) · [Replay](../README.md#paired-descent-pace)
+23 December 2026, revised 24 December · @Waland2 with OpenAI Codex · [T-2126](../../theories/failed/paired-descent-pace.md) · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126) · [Replay](../README.md#paired-descent-pace)
 
-**The companion's latest available hunting depth helped on both sets. Its change in early descent failed on the extra dates.** A smooth path through two other hunts, one in the future, did better still on comparable dives. We cannot separate a response to another whale from two whales following changing conditions.
+**Adding A's click spacing raised error from 69.65 to 70.51 m on the original dives. Adding A's change in descent raised it from 72.68 to 76.11 m on the extra dives.** We retired both rules. The apparent gain from A's hunting depth is [not separated from the usual local depth](#could-the-usual-local-depth-do-as-well). On the original Dominica dives, a regional average did slightly better. Both animals could also follow a changing food layer.
 
 ## What was known at the decision
 
@@ -25,6 +25,34 @@ The [original forecast](plan.md) predicted B's depth at search clicks 10–20 mi
 Mean absolute errors in metres, each date weighted equally. All are fixed rules. We had seen the original results. The extra dates were outside T-2126, with other project uses including [#2003](https://github.com/DenisSergeevitch/whales2human/pull/2003). These are exploratory checks. No new recordings.
 
 **Decision.** The planned movement test had enough targets and dates. It lost 3.43 m on the extra dates. Retire it. The failed beat adjustment did recover 2.01 m there (17 better, 16 worse). It still left 1.42 m more error than H. Its original loss did not repeat.
+
+The two extra-set entries of 79.70 m coincide only after rounding. Repeating B gave 79.704487 m and adjusting O toward B's recent mean gave 79.700255 m.
+
+## Could the usual local depth do as well?
+
+**24 December 2026 · post hoc.** Following [review](https://github.com/DenisSergeevitch/whales2human/pull/2126#pullrequestreview-6488432421), replace A's depth with L, the mean on **other dates in the same region**. Use R = O + (L − B's preceding depth)/4. B's activity, selection of dives and equal weight per test date stay fixed. No part of the target date contributes to L. Other dates can come later, so this comparison uses hindsight. A still affects eligibility.
+
+The version matching the maintainer's numbers pools all qualifying openings with a usable minute 10–20 depth on the named tags in both sets. Count each once, including dives with no forecast or a copy veto. There are 116 such depths on nine Dominica dates and 66 on three Azores dates **before** withholding each test date. These counts describe recordings, not independent animals.
+
+| Region and set | Dives / test dates | B alone (O) | Regional mean (R) | Regional median | A's depth (H) | R − H after deleting one date |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dominica, original | 20 / 5 | 80.76 | 76.15 | 80.48 | 76.79 | −2.30 to +1.55 |
+| Dominica, extra | 13 / 3 | 92.13 | 83.08 | 81.49 | 81.57 | −0.88 to +3.30 |
+| Azores, original | 41 / 3 | 66.74 | 65.32 | 65.37 | 63.08 | −3.89 to +22.40 |
+| US Atlantic, extra | 3 / 1 | 79.35 | 101.48 | 98.25 | 68.41 | No second comparison |
+| Mediterranean, extra | 17 / 1 | 56.68 | — | — | 50.29 | No other date |
+
+Errors in metres, lower is better. Positive R − H favors the companion. Delete each regional date from both reference and test pools, then rebuild L for every remaining test date. **In each multi-date group, leaving out a single date can reverse the ranking.** In the Azores, dropping 2021 leaves R at 52.13 m and H at 56.02 m. For 25 July 2003 the only reference is three usable depths on 16 July, a disputed-clock pair with zero scored forecasts. That is a weak regional proxy. Neither 2003 region has a second **scored** date. No estimate from elsewhere fills these gaps.
+
+**The choice of reference matters.** The [first calculation](region-plan.md) used only other scored dives within each set. The [expanded pool](region-plan.md#reconciling-the-reference-pool) above followed the mismatch with review. The first definition gave R = 71.06, 90.22 and 65.33 m in the first three rows. The corresponding R − H deletion ranges were −14.58 to −0.26, +4.36 to +11.36 and −3.13 to +22.01 m. With all qualifying openings but keeping the two sets separate, R was 79.48, 87.88 and 65.32 m. The broader mean recovers about 86% of the extra Dominica improvement, the first definition only 18%. Neither fraction measures a biological effect.
+
+Using **only earlier dates** in the broader pool leaves R vs H at 69.38 vs 76.79 m (20 original Dominica dives), 55.95 vs 56.40 m (10 extra) and 81.46 vs 76.86 m (32 Azores). For scored dives within set those comparisons are 72.67 vs 82.26 (15), 64.65 vs 56.40 (10) and 80.16 vs 76.86 (32). [The regional comparison](region.py) also prints all date scores, the medians, both pools and the alternative quarter-step from O itself. A separate [source reconstruction](check_movement.py) agrees on the two main definitions.
+
+## How many different observations?
+
+- The [S19A](../../SOURCES.md#s19a-retagged-deployment) Name and Unit fields link 061b with 106a/b through unit A, across sets. Unit J appears on both 114 and 100, with SOPH on 114a and 100b. TBB links 119 and 091, FORK links 078 and 090. These dates cannot establish transfer to new families. Excluding those linked dates as well as the target date gives broader Dominica means of 75.98 and 82.46 m error. Unrecorded links remain possible.
+- Of 61 original and 49 extra contributions of A's depth to scored predictions, 48 and 39 reuse a tag and opening that also supplies B's previous depth elsewhere. On 10 April 2015 the two forecasts exchange the same earlier depths. One saves 8.85 m and the other loses exactly as much. Only four extra dates contribute a nonzero depth gain.
+- Three dives on 16 April 2014 supply 18.50 of the 49.01 m sum of extra date gains. Two on 2 March 2015 supply 15.94 of 30.82 m originally. The Mediterranean contributes 17/33 extra dives but only one fifth of the weight. A date is the unit of averaging. Even dates can be related.
 
 ## What happened when the clues disagreed?
 
@@ -77,7 +105,11 @@ Positive values below mean lower error. Sign flips compare whole dates with thei
 | Later clocks | +4.76 | +12.46 | +2.26 | −5.30 |
 | Admit possible copies | +4.36 | +9.80 | +2.58 | −3.43 |
 
-The earlier and later shifts left 84 and 88 original targets by changing copy exclusions. On the extra dates they left 30 and 31 scored targets. The +499 s alternative on 197 supplied none. When all A depths came from the current hunt, movement saved 3.35 m on 42 original dives and lost 3.68 m on 21 extra dives. When still waiting for at least one A depth it lost 1.09 m on 19 and 1.60 m on 12 respectively.
+**The clock tests change the sample.** Add −60 s to the second tag's stated offset on the 2010 dates and −15 s on the other original dates, then rebuild both directions. Reverse those signs for later clocks. Copy exclusions fall from 28 to five and one respectively. Earlier clocks lose two forecasts and add 25 (84 total). Later clocks lose two and add 29 (88). On the extra dates the stresses leave 30 and 31 scored targets. The +499 s alternative on 197 supplied none. Restricting to identical B openings and identical A tags, openings and history indices at all three settings gives O → H → F of 75.19 → 71.29 → 69.54 m on 56 original dives over eight dates and 68.27 → 59.91 → 60.65 m on 19 extra dives over only two dates.
+
+**Why 84 or 87?** Both readers find two earlier-clock vetoes on 228 and three on 061. On 061 a five-mark match between the sixth openings has one gap difference of **exactly 2,000 µs**. The planned inclusive threshold excludes 061b openings 6 and 7 and 061c opening 6. Changing only ≤2 ms to <2 ms reproduces the review's 87 targets and gains of 4.35 and 2.66 m. The [independent reader](check_movement.py) prints both versions. This explains the numerical discrepancy without assuming how the other program handled the boundary. The table retains the planned 84.
+
+When all A depths came from the current hunt, movement saved 3.35 m on 42 original dives and lost 3.68 m on 21 extra dives. When still waiting for at least one A depth it lost 1.09 m on 19 and 1.60 m on 12 respectively.
 
 **Move the cue to the wrong hunt.** On 54 original dives, actual movement beat the preceding change, 74.22 vs 77.81 m. On 23 extra dives it lost, 102.63 vs 91.49 m. Replacing it by a future change on separate comparable subsets gave 57.47 actual vs 62.24 future on 54 original dives and 72.33 vs 69.66 on 26 extra dives. Future information never enters a scored forecast at decision time.
 
@@ -91,6 +123,8 @@ The [depth audit](https://github.com/Waland2/whales2human/blob/97ccd3999c4066223
 | Future | 54 / 8 | 60.36 vs 52.22 | 23 / 5 | 70.63 vs 59.32 |
 | Smooth path | 54 / 8 | 60.36 vs 55.19 | 19 / 3 | 57.84 vs 56.15 |
 | Smooth path points the other way | 16 / 7 | 40.19 vs 26.54 | 4 / 2 | 108.76 vs 90.64 |
+
+**Which earlier hunt?** The code used the last available finite depth strictly before the hunt **supplying H**. If “earlier” means before A's selected **cue** opening instead, H's own depth can reappear. That reading gives H vs substitute of 71.65 vs 73.93 m on all 61 original dives and 72.68 vs 76.75 m on all 33 extra dives. The table keeps the first reading.
 
 An earlier hunt lost to the latest one. But the advantage of a **future** hunt echoes [T-1369](../../theories/failed/companion-depth.md). The subsets matter. With no future comparison, H still beat O, 88.86 vs 90.87 m on seven original dives and 90.98 vs 110.22 m on ten extra dives. Only four extra dives had a smooth path pointing the other way. B and A can both respond to local conditions, and B's activity could even help predict the future A hunt.
 
@@ -129,4 +163,6 @@ A separate linear program agrees with the interval check to the 1 ms grid. The l
 
 These are conditional simulations. Shuffling assumes exchangeable errors and rotations retain only part of the order. Small dates offer few distinct rearrangements. With five dates the sign check requires a positive gain on every date. These simulations had no vote on retirement. A forecast can fail even with a weak real association.
 
-**Recount.** A second implementation read the source again. Its initial use of floating point before rounding half-microsecond ties changed a Mediterranean prediction by about 0.000000015 m. Counts and displayed errors agreed. [Exact rational rounding](https://github.com/Waland2/whales2human/commit/864cbc812) restored agreement within 1e−8 m on all predictions and substitutes. Removing all later marks preserved all 148 original and 100 extra directed decisions given the fixed clocks. Both implementations here were written by the same agent. The external review covered the original result only.
+**Exact simulation draws, clarified after review.** In NumPy 2.5.5 reset `default_rng(2126)` per set, correction and method. Loop through dates in order, sorting each by B tag and opening. With n dives and residuals Y minus unadjusted prediction, rotate by indexing with `(arange(n) + rng.integers(n, size=(10000, 1))) % n` or shuffle with `rng.permuted(tile(arange(n), (10000, 1)), axis=1)`. Reuse that matrix for all sizes. Add zero, one or two times the original correction to the rearranged residuals and score applying the single fixed correction. Count flipped means within 10⁻⁹ m as reaching the observed mean. The deletion check requires the sum of date gains to exceed the largest gain.
+
+**Recount.** A second implementation read the source again. Its initial use of floating point before rounding half-microsecond ties changed a Mediterranean prediction by about 0.000000015 m. Counts and displayed errors agreed. [Exact rational rounding](https://github.com/Waland2/whales2human/commit/864cbc812) restored agreement within 1e−8 m on all predictions and substitutes. Removing all later marks preserved all 148 original and 100 extra directed decisions given the fixed clocks. Both implementations here were written by the same agent. [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2126#pullrequestreview-6482209118) and [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/2126#pullrequestreview-6488432421) separately reproduced both retirements on the same recordings.
