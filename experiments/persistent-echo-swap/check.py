@@ -94,6 +94,10 @@ def opportunities(whale, dive, echo):
         if first <= previous:
             continue
         previous = second
+        trace, position, stamp, _ = later[0]
+        planted = trace, position, stamp, clicks[second] - 0.002 - stamp
+        if valid_return(planted, clicks[second], clicks[second + 1], start, end):
+            raise AssertionError('Planted early return was admitted')
         yield first + 1, second + 1, gap, identity, earlier, later
 
 
