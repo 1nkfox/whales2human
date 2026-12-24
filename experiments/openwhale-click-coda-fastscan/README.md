@@ -1,12 +1,12 @@
 # T-2176 How many OpenWhale click groups could be codas?
 
-**Few. Of 50,572 click groups our program made in new recordings, 604 pass a strict coda rule (1.2%). Nobody has checked those 604 by ear.** By @crimeacs, [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176). Exploratory: the strict rule was chosen after the table was made.
+**Few. Of 50,572 click groups our program made in other sources than the two with marked clicks, 604 pass a strict coda rule (1.2%). Nobody has checked those 604 by ear, and 574 of them are in recordings already searched for codas in this project.** By @crimeacs, [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176). Exploratory: the strict rule was chosen after the table was made.
 
 ## Recount of the released table
 
-The table holds groups of clicks made by software (CodaSeg v1.2 with grouping rules), not calls marked by people. "New" leaves out the sources `WhAM_DSWP_S07` and `Norway_Arctic_S09`, where sperm whale clicks were already marked.
+The table holds groups of clicks made by software (CodaSeg v1.2 with grouping rules), not calls marked by people. "Other sources" leaves out `WhAM_DSWP_S07` and `Norway_Arctic_S09`, where sperm whale clicks were already marked. It does not mean new recordings: see the split below.
 
-| Rows | All | New recordings | Files with new rows |
+| Rows | All | Other sources | Files, other sources |
 | --- | ---: | ---: | ---: |
 | All click groups | 53,238 | 50,572 | 759 |
 | Single clicks | 33,074 | 32,140 | 750 |
@@ -16,6 +16,16 @@ The table holds groups of clicks made by software (CodaSeg v1.2 with grouping ru
 | Strict: also `p_coda_mean` at least 0.6, at most 12 clicks and 3 s, every gap at least 30 ms | 1,539 | **604** | 170 |
 
 A score from the same network is part of the rule, so the 604 are possible codas and not a measured share of real ones.
+
+### Where the 604 come from
+
+| Source | Click groups | Pass the strict rule | Files with these | In files already searched for codas |
+| --- | ---: | ---: | ---: | ---: |
+| Hawaii 2017 ([S08](../../SOURCES.md#s08-hawaiian-array)) | 18,692 | 381 | 116 | 381, in [#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539) |
+| ADEON ([SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)) | 31,560 | 193 | 45 | 193, in [#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) |
+| Five others | 320 | 30 | 9 | 0 |
+
+Both earlier searches are by @yesetsissenov: [codas off Hawaii](../hawaii-codas-card.md) and [codas on ADEON](../../theories/current/adeon-codas.md). "Already searched" means that the file is in the list of that search. We did not compare single finds with theirs. Thanks to @DenisSergeevitch, who found this overlap.
 
 ## Does it call hunting clicks codas?
 
@@ -28,8 +38,8 @@ A score from the same network is part of the rule, so the 604 are possible codas
 | Other species or unknown (`otherBb`, `Gg`, `Lo`, `UO`, `UPP`, `Zc`) | 144 | 19.2 | 0 |
 
 - 0 of 152 sperm whale clips: the share could still be up to 2.0% (95%), if the clips were independent. They come from 23 dates, so the true limit is higher.
-- Silence is not skill here. The same program found only 5% of 527 marked clicks in one Norway recording ([S09](../../SOURCES.md#s09-whalesonic)), so it may miss these clicks altogether.
-- In that Norway recording it made 24 groups (2 of three or more clicks). An earlier version counted them as false. The sound does hold sperm whale clicks, so they are neither proven false nor codas. **The same 24 rows are in the released table; leave them out of any count of codas.**
+- Silence is not skill here: the program may miss the clicks in these clips altogether. We did not measure that.
+- In one Norway recording ([S09](../../SOURCES.md#s09-whalesonic), 270.9 seconds) it made 24 groups with 35 clicks (2 groups of three or more). An earlier version counted them as false. The sound does hold sperm whale clicks, so they are neither proven false nor codas. **The same 24 rows are in the released table; leave them out of any count of codas.**
 
 ## Withdrawn
 
@@ -52,7 +62,7 @@ Table: [openwhale_sperm_social_units_v1.parquet](https://huggingface.co/datasets
 python3 experiments/openwhale-click-coda-fastscan/recount.py openwhale_sperm_social_units_v1.parquet
 ```
 
-It checks the hash, writes [`recount.csv`](recount.csv) and prints both tables. The clips were scored with a network and weights that are not in this repository, so `detector_check.csv` can be recounted but not made again from the sound.
+It checks the hash, writes [`recount.csv`](recount.csv) and [`by_source.csv`](by_source.csv) and prints all tables. The file lists of the two earlier searches are `experiments/hawaii-codas-minutes.csv` and `experiments/adeon-codas-files.csv`. The clips were scored with a network and weights that are not in this repository, so `detector_check.csv` can be recounted but not made again from the sound.
 
 ## Next
 
