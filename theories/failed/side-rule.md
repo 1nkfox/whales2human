@@ -1,8 +1,8 @@
-# T-NNNN · To lie on a side, right. To go over, left. One rule for whales?
+# T-2479 · To lie on a side, right. To go over, left. One rule for whales?
 
 **No. Humpback whales go over onto the back by the right side,** in 68% of 81 rolls, on 7 of 9 whales, where the rule asked for the left. Blue whales, killer whales and sperm whales had seemed to follow one odd rule: a quarter turn to the right, a turn over the back to the left. A fourth kind breaks it. **For the sperm whale this is good to know:** the same kind of tag and the same program show the opposite side here, so its [left roll](../current/left-roll.md) is not made by the tag or by the method.
 
-2026-12-24 · planned prediction failed, in the other direction · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1838](../current/left-roll.md) and [T-1869](../current/orca-right.md) · [Plan](../../experiments/side-rule/plan.md) in [8ca7400](https://github.com/boris-timofeenko/whales2human/commit/8ca7400b49aefdf233115c809446d8888e48db04), before the side of any roll was looked at · [Output](../../experiments/side-rule/results/)
+2026-12-24 · planned prediction failed, in the other direction · @boris-timofeenko · [#2479](https://github.com/DenisSergeevitch/whales2human/pull/2479) · follows [T-1838](../current/left-roll.md) and [T-1869](../current/orca-right.md) · [Plan](../../experiments/side-rule/plan.md) in [8ca7400](https://github.com/boris-timofeenko/whales2human/commit/8ca7400b49aefdf233115c809446d8888e48db04), before the side of any roll was looked at · [Output](../../experiments/side-rule/results/)
 
 ## Why ask
 

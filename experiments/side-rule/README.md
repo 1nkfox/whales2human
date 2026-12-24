@@ -1,4 +1,4 @@
-# T-NNNN · One rule for the sides of whales?
+# T-2479 · One rule for the sides of whales?
 
 [Result](../../theories/failed/side-rule.md) · [Plan](plan.md) · [Saved output](results/)
 
