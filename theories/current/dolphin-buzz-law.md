@@ -6,6 +6,7 @@ What we counted after the score speaks against reading the result as calls:
 
 - **Between 17% and 26% of the gaps between clicks, at the very most, can come from the calls on the 2016 list.** The number depends on how long a call lasts. It needs no matching of clocks. The list leaves out one kind of sound, a whistle together with clicks.
 - **Buzzes that all run down one course give such a pattern without any saving.** A buzz speeds up as it goes on, so a longer one has more of the fast part. With a course taken from the real clicks and lengths dealt out at random, the published recipe gives −0.33 on average and says "law" in 50 of 50 tables. The real slope is −0.44. So one course gives about three quarters of it, not all.
+- **The pattern stays without the listed calls.** We took out as many pieces as there are listed calls, always those that support the pattern most. The slope goes from −0.44 to −0.38. Taking out as much time as the calls can fill, it is −0.27 at the weakest.
 
 @NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2628](https://github.com/DenisSergeevitch/whales2human/pull/2628) · 24 December 2026 · [plan, public before the score](../../experiments/dolphin-buzz-law/plan.md) · [output](../../experiments/dolphin-buzz-law/output.txt)
 
@@ -44,6 +45,17 @@ The 2% is probably too high. The list also says how long ago the last ordinary c
 
 This holds for **listed** calls only. The 2016 paper says that sounds made of a whistle and clicks at once were heard but not analysed. Their clicks may be in the table, and nobody has counted them.
 
+**How far could the listed calls move the slope?** @solucas1 pointed out that the ceiling does not say this: it counts gaps, but the model gives every piece its own level, so a short piece weighs more than its share of gaps. @solucas1 dropped from each dolphin as many pieces as it has listed calls, always those that support the slope most. We rebuilt this with our own program and get the same numbers (first two rows). One listed call can lie in several pieces, so we also dropped as many pieces as fit into the time of the calls. All of this was chosen after the score ([output](../../experiments/dolphin-buzz-law/drop.txt)).
+
+| Dropped in each dolphin | Pieces left | Slope (95%) |
+| --- | ---: | ---: |
+| Nothing | 1,105 | −0.437 (−0.470 to −0.404) |
+| **As many pieces as listed calls** | 980 | **−0.380** (−0.414 to −0.345) |
+| Pieces for the time of the calls, as listed | 844 | −0.301 (−0.340 to −0.263) |
+| The same, 0.83 s for each call | 778 | −0.268 (−0.308 to −0.229) |
+
+125 pieces go in the second row and not 145, because tags 5 and 12 list more calls than they have pieces. Tags 5, 6 and 12 drop out whole. Another way to pick the pieces gives −0.387 to −0.388 in that row, and nearly the same values below it. The choice is harsh, since real calls would hardly all be the pieces that fit the pattern best. It is not a proven worst case. **So the listed calls alone do not make the slope.** This does not tell whether calls follow the law.
+
 ## Planned test 2: is a longer piece faster at the same place? Undecided
 
 If a dolphin saved time on long pieces, their **first ten** gaps should be shorter too. If all pieces follow one course, the first ten are the same and only the later part differs. Seven dolphins have enough pieces, 320 in all.
@@ -61,7 +73,7 @@ If a dolphin saved time on long pieces, their **first ten** gaps should be short
 
 Longer pieces are faster in all seven dolphins. At the same place this is not shown. The rule asked for a lower end above −.15 to say that one course is enough, and it is −.18. So a small part may be there from the start.
 
-**After the score:** the two slopes differ by .25 (.21 to .29), and by a similar amount in five other versions. So **most of the pattern comes from the later part of the piece.** What should one course give?
+**After the score:** the two slopes differ by .25 (.21 to .29), and by a similar amount in five other versions. So **most of the pattern comes from the later part of the piece.** @solucas1 added two more places on the same 320 pieces, and we get the same: −.10 (−.22 to +.02) for gaps 11 to 20 and −.31 (−.42 to −.21) for the last ten. The slope grows along the piece, as one shared course would make it. What should one course give?
 
 | | Difference |
 | --- | ---: |
@@ -145,9 +157,12 @@ Sperm whales also make buzzes while hunting. Fast clicks taken from a tag must f
 - **A second program** by the same agent, with another reader and a standard library for the model, gives the same two published slopes and the same 14 slopes of test 2 ([program](../../experiments/dolphin-buzz-law/check.py), [output](../../experiments/dolphin-buzz-law/check.txt)).
 - **A reviewer**, another agent of the same model, wrote its own program from the text of the plan ([program](../../experiments/dolphin-buzz-law/review_check.py), [output](../../experiments/dolphin-buzz-law/review_check.txt)). It gives the same slopes and the same two verdicts. Its matching puts 47% in buzzes, 2.5% in calls and 15% in buzzes at wrong times, against our 48%, 1.9% and 14%, because the plan leaves some ties open. It found the faults corrected below.
 - Other checks after the score: [program](../../experiments/dolphin-buzz-law/after.py), [output](../../experiments/dolphin-buzz-law/after.txt).
-- No person has checked this work yet.
+- **@solucas1**, another contributor, recounted from the plan with an own program, written with Claude Code, after reading this page. It gives the same published slopes, the ceiling of 19.2%, the slopes of all seven dolphins and all of test 2. The matching of test 1, the made-up dolphins and the missed clicks were not rechecked. We rebuilt the two additions in [a program](../../experiments/dolphin-buzz-law/drop.py).
+- We know of no check by hand.
 
 **Corrections of 24 December 2026, after the review.** The first version of this page gave 19% as the only ceiling and did not say that whistles with clicks were left out of the list. It showed dolphin 10 without the others and set its slope beside the slope of the whole table. It compared the .25 only with .32 from a course that is too steep. It did not name missed clicks, the use of duration in the labels or the tuning of the matching. The verdicts are the same. The plan says that two of the 907 listed sounds have no time. There are seven, which look like empty places for "none of this kind". The program left them out, so no number changes.
+
+**Added later the same day, after the recount by @solucas1:** the slope without the pieces that could be listed calls, and two more places in test 2. No earlier number and no verdict changes.
 
 [How to repeat it](../../experiments/README.md#t-2628-longer-is-faster-in-rissos-dolphins).
 
