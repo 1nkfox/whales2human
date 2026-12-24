@@ -1,6 +1,6 @@
-# T-PRNEW · Since the rule "put the whole method in the text", does the text give our counts?
+# T-2598 · Since the rule "put the whole method in the text", does the text give our counts?
 
-@Danikanik with Claude · [#PRNEW](https://github.com/DenisSergeevitch/whales2human/pull/PRNEW) · follows [T-1359](../plan-only/README.md) and [T-1509](../plan-gaps/README.md) · 24 December 2026 · [Plan](plan.md), pushed before any reader started
+@Danikanik with Claude · [#2598](https://github.com/DenisSergeevitch/whales2human/pull/2598) · follows [T-1359](../plan-only/README.md) and [T-1509](../plan-gaps/README.md) · 24 December 2026 · [Plan](plan.md), pushed before any reader started
 
 **About our records, not about whales.**
 
