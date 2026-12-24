@@ -64,4 +64,18 @@ Drawing from each date's allowed orders gives p = .0375. Other limits for silenc
 - Details that are in the program and not in the plan: the band counts from first click to first click, clicks after the tag came off are dropped before hunts are formed (that leaves three hunts without a seen end), 100a's off time was judged by eye in [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) (open), a case with no other hunt as old is dropped, and a whale's last hunt has no limit on its length in chance.
 - Some listed clicks may be the other whale's. We did not remove such starts here, and [T-1328](silence-or-schedule.md) showed that they can matter.
 
-**What would settle it:** new near pairs in which the last click and the climb come apart, enough of them to compare the minutes before and after the silence.
+## Why more pairs of this kind will not settle it
+
+*Added on 24 December, after the score.* To tell silence from climb we need companions that fall silent and stay deep. @Shalimov04 found none on six dates ([#2482](https://github.com/DenisSergeevitch/whales2human/pull/2482), open). We counted every silence that began at 250 m or deeper on the 17 paired tags of eight Dominica dates ([program](../../experiments/three-more-pairs/apart.py), [output](../../experiments/three-more-pairs/apart.txt)):
+
+| Silent for at least | Silences | Whale had not risen by more than 30 m by then |
+| --- | ---: | ---: |
+| 30 s | 135 | 39, on 14 tags |
+| 60 s | 115 | 10, on 7 tags |
+| 2 min | 105 | 2 |
+| **4 min** | 103 | **0** |
+| **8 min, the rule of T-1229 and of this page** | 103 | **0** |
+
+**A silence of eight minutes off Dominica always came with a climb.** So no test with this rule can tell there whether a companion answers the silence or the rise, however many pairs it has.
+
+**What would settle it:** pauses of about half a minute to a minute at depth, with the companion hunting at the same time, on many more tags. Or a playback.
