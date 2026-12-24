@@ -1487,6 +1487,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2183 · Joint selection of seven peaks](id-peakset.md)
+
 [T-2166 · Counting worksheet tracks from seven marks](id-trackcount.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
