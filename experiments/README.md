@@ -47222,7 +47222,7 @@ found 5/52 vs 0.95202 and recovered 10/171.
 
 ## Dolphin buttons
 
-[T-2537](../theories/current/dolphin-buttons.md) · [plan](dolphin-buttons/plan.md) · [program](dolphin-buttons/score.py), its [counts](dolphin-buttons/check.txt), [made-up dolphins](dolphin-buttons/worlds.txt) and [score](dolphin-buttons/score.txt) · [after the score](dolphin-buttons/after.py), [output](dolphin-buttons/after.txt) · [recount by a second agent](dolphin-buttons/check.py), [output](dolphin-buttons/check-review.txt) · [added after its review](dolphin-buttons/revision.py), [output](dolphin-buttons/revision.txt). Python 3.11 or newer, standard library only. Input: the trial table of [S2537K](../SOURCES.md#s2537k-dolphin-button-trials), kept outside this repository.
+[T-2537](../theories/current/dolphin-buttons.md) · [plan](dolphin-buttons/plan.md) · [program](dolphin-buttons/score.py), its [counts](dolphin-buttons/check.txt), [made-up dolphins](dolphin-buttons/worlds.txt) and [score](dolphin-buttons/score.txt) · [after the score](dolphin-buttons/after.py), [output](dolphin-buttons/after.txt) · [recount by a second agent](dolphin-buttons/check.py), [output](dolphin-buttons/check-review.txt) · [added after its review](dolphin-buttons/revision.py), [output](dolphin-buttons/revision.txt) · [added after two more reviews](dolphin-buttons/after_reviews.py), [output](dolphin-buttons/after_reviews.txt). Python 3.11 or newer, standard library only. Input: the trial table of [S2537K](../SOURCES.md#s2537k-dolphin-button-trials), kept outside this repository.
 
 ```sh
 curl -fsSL https://ndownloader.figshare.com/files/26724123 -o "$D/table.csv"
@@ -47232,6 +47232,7 @@ python3 -I experiments/dolphin-buttons/score.py --score "$D/table.csv"         #
 python3 -I experiments/dolphin-buttons/after.py "$D/table.csv"                 # = after.txt, under 1 minute
 python3 -I experiments/dolphin-buttons/check.py "$D/table.csv"                 # = check-review.txt, about 1 minute
 python3 -I experiments/dolphin-buttons/revision.py "$D/table.csv"              # = revision.txt, seconds
+python3 -I experiments/dolphin-buttons/after_reviews.py "$D/table.csv"         # = after_reviews.txt, seconds
 ```
 
 `score.py` stops if the SHA-256 of the table differs. Expect `Q1 same block | 3.14 | 1.87 to 5.29`, `Q3 success against near miss | 2.02 | 1.23 to 3.34` and `VERDICT yes`. The second row of the score, `Q2 | 1.92`, is reported but its reading is withdrawn. Fixed seeds, no manual step.

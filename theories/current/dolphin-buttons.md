@@ -1,17 +1,21 @@
 # T-2537 · Two dolphins press together more often when there is a whistle, also within one day and training phase
 
-**A published link between a call and a joint act holds up when like is compared with like, for two pairs taken together.** [King et al. (2021)](https://doi.org/10.1098/rsos.202073) taught two pairs of bottlenose dolphins to press two buttons within 1 s of each other. Trials with a whistle succeeded more often. We compared trials of the same pair, day, training phase and release delay:
+**A published link between a call and a joint act holds up when like is compared with like, for two pairs taken together.** [King et al. (2021)](https://doi.org/10.1098/rsos.202073) taught two pairs of bottlenose dolphins to press two buttons within 1 s of each other. Trials with a whistle succeeded more often. We compared trials of the same pair, day, session, training phase and group of release delay. The planned answer is an odds ratio of **3.14** (95% interval 1.87 to 5.29, 580 trials). In success rates, worked out after the score:
 
-| Success, same block | With a whistle | Without |
-| --- | ---: | ---: |
-| All trials | **75%** | **54%** |
-| Only trials where both dolphins pressed within 3 s | **82%** | **72%** |
+| Success, weighted so that like is compared with like | With a whistle | Without | Trials |
+| --- | ---: | ---: | ---: |
+| All trials that can be compared | **75%** | **54%** | 641 |
+| Only trials where both dolphins pressed within 3 s | **82%** | **72%** | 478 |
+
+Without weights the same trials give 73% against 56% and 81% against 74%.
 
 **So much of the gap is that both dolphins came at all.** A smaller link is left when both came and the only question is whether they were close enough.
 
-**What the whistle does stays open.** Nobody chose at random when the dolphins whistled. A good mood, a moment of attention, or more time near the buttons could bring both the whistle and the success. These are two pairs in one lagoon, not a rule for dolphins, and nothing here is about sperm whales.
+**The females' link rests on one training phase.** Phase 3, with most delays from 8 to 20 s, gives 8.27 (2.09 to 32.7) alone. Without it the females are undecided (1.52, 0.58 to 3.99). The two pairs together still say yes (2.37, 1.36 to 4.14).
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2537](https://github.com/DenisSergeevitch/whales2human/pull/2537) · 24 December 2026 · second look at a published result on its authors' table · [plan, public before the score](https://github.com/NikitaZhidkov/whales2human/blob/2e5084a557425188cf7a1b29639ac81f8936f03c/experiments/dolphin-buttons/plan.md) · [output](../../experiments/dolphin-buttons/score.txt) · [recount by a second agent](../../experiments/dolphin-buttons/check-review.txt) · [corrections](#corrected-after-review-24-december-2026)
+**What the whistle does stays open.** Nobody chose at random when the dolphins whistled. A good mood, a moment of attention, or more time near the buttons could bring both the whistle and the success. A whistle could also be an *answer* to the partner's arrival: the table does not say whether it came before or after a press. If whistles do nothing and a hidden mood changes with every trial, our whole planned rule still says yes in **98%** of made-up sets. These are two pairs in one lagoon, not a rule for dolphins, and nothing here is about sperm whales.
+
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2537](https://github.com/DenisSergeevitch/whales2human/pull/2537) · 24 December 2026 · second look at a published result on its authors' table · [plan, committed before the score](https://github.com/NikitaZhidkov/whales2human/blob/2e5084a557425188cf7a1b29639ac81f8936f03c/experiments/dolphin-buttons/plan.md) · [output](../../experiments/dolphin-buttons/score.txt) · [recount by a second agent](../../experiments/dolphin-buttons/check-review.txt) · [corrections](#corrected-after-review-24-december-2026) · [changed after two more reviews](#changed-after-two-more-reviews)
 
 ## Why it matters here
 
@@ -32,23 +36,25 @@ Success and whistling both changed over the months of training, so a link could 
 | **3. Does it separate a success from a near miss, where both dolphins pressed up to 3 s apart?** | one dolphin never came | **2.02** | 1.23 to 3.34 | yes |
 | Planned beside them: success against the other failures (one press only, or more than 3 s apart) | – | 6.64 | 2.59 to 17.04 | strongest here |
 
-By the rule fixed before the score the verdict is **yes**. The rule says yes in 72% of made-up sets with a link of the published size and in at most 0.3% of sets with no link. It also says yes in many sets where a hidden mood drives both whistle and success (see question 2).
+By the rule fixed before the score the verdict is **yes**. The rule says yes in 72% of made-up sets with a link of the published size and in at most 0.3% of sets with no link at all. **That 0.3% does not cover moods.** Where a hidden mood drives both whistle and success and the whistle does nothing, the rule says yes in 14% to 98% of sets: the shorter the mood, the more often (see question 2).
+
+**Every yes is for the two pairs together.** For question 3 the females alone are undecided, and the males alone lose their yes without any one of 4 days.
 
 **Part of the published link is training mix.** It is 41% of the males' extra whistled successes and 19% of the females'. The rest is not.
 
-| Success inside a block | Trials | With a whistle | Without | Both pressed within 3 s: with | without |
+| Success, weighted inside blocks | Trials | With a whistle | Without | Both pressed within 3 s: with | without |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Females | 401 | 79% | 60% | 92% | 86% |
 | Males | 240 | 71% | 47% | 70% | 56% |
 | Both | 641 | **75%** | **54%** | **82%** | **72%** |
 
-These 641 trials are the 580 of question 1 and 61 in blocks where every trial ended the same way. An odds ratio cannot use such blocks. The last two columns rest on 478 trials.
+**This table was not planned.** We chose it after the score. Each rate is a Mantel-Haenszel average: blocks with many trials of both kinds count more. The 641 trials are the 580 of question 1 and 61 in blocks where every trial ended the same way. An odds ratio cannot use such blocks. The last two columns rest on 478 trials. The [plain rates](../../experiments/dolphin-buttons/after_reviews.txt) on the same trials are 73.0% against 55.8% and 81.0% against 73.9%.
 
 **The days agree.** 25 days lean towards the link and 6 against. For the two pairs together no single day decides questions 1 and 3.
 
 ## How firm is each answer
 
-**Question 1 is firm for the two pairs together, less so for the males alone.** It holds for blocks of the exact delay and the same dolphin sent second (3.16). If the whistles of a whole session are shifted along its trials, which keeps bursts of whistling, a link this strong never came up in 5,000 tries (males alone: 2 in 5,000). But when only trials close in time are compared, the males' link becomes unclear. A slowly changing mood would do that. So would having only 109 trials.
+**Question 1 is firm for the two pairs together, less so for each pair alone.** The females need phase 3 for it. It holds for blocks of the exact delay and the same dolphin sent second (3.16). If the whistles of a whole session are shifted along its trials, which keeps bursts of whistling, a link this strong never came up in 5,000 tries (males alone: 2 in 5,000). But when only trials close in time are compared, the males' link becomes unclear. A slowly changing mood would do that. So would having only 109 trials.
 
 | Question 1 | Females | Males | Both |
 | --- | --- | --- | --- |
@@ -58,14 +64,17 @@ These 641 trials are the 580 of question 1 and 61 in blocks where every trial en
 
 **Question 2 does not do its job.** The idea was that a mood lasts longer than one trial, so it would make the neighbours' whistles count about as much. After the score we made up moods strong enough to give the link of question 1. Question 2 then says yes too often, though the whistles do nothing:
 
-| Share of the mood kept from one trial to the next | Question 2 says yes | Lead of this trial as large as the real one |
-| --- | ---: | ---: |
-| 0.95 | 14% | 14% |
-| 0.9 | 20% | 13% |
-| 0.8 | 34% | 22% |
-| 0.5 | 80% | 66% |
+| Share of the mood kept from one trial to the next | Question 2 says yes | Lead of this trial as large as the real one | Whole rule says yes |
+| --- | ---: | ---: | ---: |
+| 0.95 | 14% | 14% | 14% |
+| 0.9 | 20% | 13% | 19% |
+| 0.8 | 34% | 22% | 34% |
+| 0.5 | 80% | 66% | 80% |
+| **0, a new mood on every trial** | **99.0%** | **98.2%** | **97.8%** |
 
-The plan had tried weaker moods and found 4% (at 0.95) and 16% (at 0.8). So a mood, above all a short one, stays possible. The answer also hangs on one day: without 6 February 2018 of the females it is undecided. For the males alone it is undecided anyway (1.29, 0.71 to 2.35). What we see is this:
+The last row is from [after.txt](../../experiments/dolphin-buttons/after.txt), the others from [revision.txt](../../experiments/dolphin-buttons/revision.txt). The plan had tried weaker moods and found 4% (at 0.95), 16% (at 0.8) and 98% (at 0). So a mood, above all a short one, stays possible. The answer also hangs on one day: without 6 February 2018 of the females its lower limit is 1.000, on the line between yes and undecided. For the males alone it is undecided anyway (1.29, 0.71 to 2.35). Of the 875 trials that have both neighbours, only 472 in 45 blocks can bear on the answer. In 202 cases the trial before, and in 195 the trial after, belongs to another block. With neighbours of the same block only, the figure is 2.27 (1.16 to 4.43).
+
+What we see is this:
 
 | Odds ratio for the whistle on | the trial before | this trial | the trial after |
 | --- | ---: | ---: | ---: |
@@ -76,7 +85,11 @@ The plan had tried weaker moods and found 4% (at 0.95) and 16% (at 0.8). So a mo
 
 **Question 3 holds for the two pairs together.** For the males alone it holds narrowly (1.98, 1.07 to 3.66): leaving out any one of 4 of their 13 days makes it undecided. For the females alone it is undecided (2.12, 0.68 to 6.56). They have few near misses, and our plan expected this. In runs of five trials it is undecided for both together (1.52, 0.79 to 2.89).
 
+**Question 3 does not rule out a mood either.** It looks only at trials where both dolphins came, and so takes away the rival "one never came". A mood or attention that both share is untouched. With question 2 withdrawn, nothing on this page separates the whistle from a mood.
+
 ## What still could explain it
+
+**The whistle may be an answer, not a signal.** Whistles were counted from the hand signal to the sound that ends the trial. That leaves out whistles after the outcome. But a whistle between the two presses is counted, and so is one made because the partner is just arriving. The table has 14 columns, and the only times in it are the release delay and the gap between the presses. So it cannot say which came first, and this rival is untested.
 
 **More time to whistle.** The table has no trial lengths. If one dolphin presses too soon, the trial may have had less time in which to whistle. With a steady whistling rate, a near miss would need about a third less whistling time than a success in the males, and 44% less in the females, to give the link of question 3. That is not absurd. Against it, whistles were counted until the sound that ends the trial, and in a near miss that comes later after the first press.
 
@@ -101,7 +114,7 @@ So the whistle goes with fewer failures, and we see no clear sign that it makes 
 - **[Jaakkola et al. (2021)](https://escholarship.org/uc/item/5vx35048)**, the same team. They had already left out trials in which one dolphin never pressed, and the link stayed. We get their numbers exactly from this table: 396 trials of the females, chi-square 13.14, and 294 trials of the males in phases 0 to 5, 18.32. They also asked whether excitement about success could cause the whistles, and argued against it from the timing of the last whistle.
 - **Meier (2023)**, a master's thesis at Bristol, on whistle types of the same males. It counts 547 trials from August 2018 to July 2019, the same span and numbering as the males here.
 
-New here are the comparison inside one day, phase and delay, the split into near misses and other failures, and the tests on made-up moods. Our check supports the link and leaves the word "coordinate" as an interpretation.
+New here are the comparison inside one day, phase and delay, the split into near misses and other failures, and the tests on made-up moods. Our check finds the link again in the same trials and leaves the word "coordinate" as an interpretation.
 
 ## Limits
 
@@ -109,11 +122,11 @@ New here are the comparison inside one day, phase and delay, the split into near
 - In phases 5 and 6 the dolphins started from three places, sometimes different ones, and the table does not say which. So trials of one block were not always the same task. Without these phases question 1 gives 2.87 (1.67 to 4.95) for both pairs, and 2.03 (0.99 to 4.14) for the males alone, which is undecided.
 - The link is uneven over phases (females 8.27 in phase 3 and 0.90 in phase 5). Most phases have too few days for an interval.
 - This is the authors' own data again, not new dolphins. The same males were later tested in noise ([Sørensen et al. 2023](https://doi.org/10.1016/j.cub.2022.12.063)), but the released file does not say on which trial a whistle fell.
-- A second agent of the same model recounted everything with its own program. No person has checked this page.
+- A second agent of the same model recounted everything with its own program. @siriusfreak recounted it from the table, @DenisSergeevitch from our counts, for their [reviews](#changed-after-two-more-reviews).
 
 ## What would settle it
 
-The start, whistle and press times of every trial. The question is then what a whistle at a given moment does to the partner's next seconds, compared with moments just as far into other trials. A list of whistles for each of the 200 later trials would give an independent check. Best of all would be a trial in which the partner cannot hear the whistle.
+**Who whistled**, and the start, whistle and press times of every trial. The authors located the caller of each whistle and timed the whistles, but the released table has neither. Without a caller and a listener the question of this project cannot even be asked here. The question is then what a whistle at a given moment does to the partner's next seconds, compared with moments just as far into other trials. A list of whistles for each of the 200 later trials would give an independent check. Best of all would be a trial in which the partner cannot hear the whistle.
 
 ## Corrected after review, 24 December 2026
 
@@ -125,6 +138,23 @@ The score, the plan and the verdict are unchanged. The [first version of this pa
 - It gave 25% less whistling time for the males. Our sum averaged over blocks first, which makes the figure too small. Made-up whistles on the real trials ([part C1](../../experiments/dolphin-buttons/check-review.txt)) give about a third.
 - Its slowest moods were a little too weak (12% and 19% in place of 14% and 20%). The [new rows](../../experiments/dolphin-buttons/revision.txt) match the link of 3.14. The earlier ones stay in [after.txt](../../experiments/dolphin-buttons/after.txt).
 - It missed Jaakkola et al. (2021) and Meier (2023). The plan says "we know of no published re-analysis". That is wrong, and the plan is left as it was.
+
+## Changed after two more reviews
+
+24 December 2026. The plan, the score and the verdict are unchanged. New numbers were worked out after the score and are in [after_reviews.txt](../../experiments/dolphin-buttons/after_reviews.txt).
+
+| Before | Now | Raised by |
+| --- | --- | --- |
+| Useless whistles pass question 2 in 14% to 80% of sets | 14% to 99%. The worst case, a new mood on every trial, was in our output and not on the page. It stands beside the 0.3% now | @DenisSergeevitch |
+| 75% against 54% without saying that it was not planned and rests on 641 trials, not 580 | Both said, here and in the log | @DenisSergeevitch |
+| The rates were not called weighted | Weighted and plain rates side by side | @siriusfreak |
+| The females' link was given as one number | It rests on phase 3. Without it they are undecided | @siriusfreak |
+| "More time near the buttons" | The whistle as an answer to the partner is named as an untested rival, and the caller is asked for | @siriusfreak |
+| Question 3 read as if it spoke against a mood | It does not | @siriusfreak |
+
+Other checks of @siriusfreak that we repeated leave question 1 standing. Success on the trial before does not clearly go with a whistle now (1.50, 0.86 to 2.63).
+
+**How blind the plan was.** The plan was committed 66 seconds before the score. By then the program was finished and had been run on this table for the counts and the made-up dolphins. That nobody had looked at whistles against outcome inside blocks rests on our word in the plan.
 
 ## Data and replay
 

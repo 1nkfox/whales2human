@@ -114,3 +114,13 @@ The published deviances (11.89 and 19.789); the odds ratio when whistles are dea
 - That a whistle causes success. Whistles were not assigned.
 - Which dolphin whistled, when, or whether the partner heard it. The table does not say.
 - Anything about other dolphins, or about sperm whales. There are two pairs, trained by people, for fish.
+
+
+## Notes added after the score, 24 December 2026
+
+The text above is as committed before the score, in `2e5084a55`. The program `score.py` has not changed. Found by @siriusfreak in [#2537](https://github.com/DenisSergeevitch/whales2human/pull/2537), with counts in [after_reviews.txt](after_reviews.txt):
+
+- **Q2, "from the 875".** These are all trials with both neighbours. Only 472 of them, in 45 blocks, have both kinds of trial and both outcomes and can bear on the answer. Q1 and Q3 are counted the second way.
+- **Q2, neighbours.** The plan asks that they lie in the same *session*. They may lie in another *block* (202 of the trials before, 195 of the trials after). With the same block asked for, Q2 is 2.27 (1.16 to 4.43), also yes.
+- **Student's t.** `score.py` takes it from a table of 1 to 40 degrees of freedom, rounded to three decimals, and uses 2.0 beyond. The comment in the program says 1 to 60. No planned question has more than 32 degrees of freedom. The rounding matters in one place: Q2 without 6 February 2018 of the females has a lower limit of 0.99999 with it and 1.00012 without.
+- **"No published re-analysis"** is wrong, see the [result page](../../theories/current/dolphin-buttons.md#corrected-after-review-24-december-2026).

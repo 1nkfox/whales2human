@@ -8920,7 +8920,7 @@ Only code, derived measurements and file metadata distributed.
 ## S2537K Dolphin button trials
 
 - **Stephanie L. King, Emily Guarino, Katy Donegan, Christina McMullen and Kelly Jaakkola** (2021). [Evidence that bottlenose dolphins can communicate with vocal signals to solve a cooperative task](https://doi.org/10.1098/rsos.202073), *Royal Society Open Science* 8, 202073. Trials at Dolphin Research Center, Florida, 2018 and 2019. The authors ran the trials, recorded the sound and counted the whistles.
-- **Data:** Figshare [10.6084/m9.figshare.14176920.v1](https://doi.org/10.6084/m9.figshare.14176920.v1), `rsos202073_si_001.csv`, one row per trial, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). SHA-256 `85ed68d65fccc06bfa125f0a565e8c4743ad9082ac12091b387fe34c350dfe4b`.
+- **Data:** Figshare [10.6084/m9.figshare.14176920.v1](https://doi.org/10.6084/m9.figshare.14176920.v1), `rsos202073_si_001.csv`, one row per trial, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). File ID 26724123, MD5 `127cecd1b7b12106c3d56f387bc36f87`, SHA-256 `85ed68d65fccc06bfa125f0a565e8c4743ad9082ac12091b387fe34c350dfe4b`. The authors located the caller of each whistle; the table does not give it.
 - **Use:** 478 trials of two females and 543 of two males. Dates as printed: one label stands for different days in the two pairs. No row is copied here.
 
 Other works on the same trials, cited for their results only:
