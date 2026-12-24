@@ -53639,6 +53639,25 @@ python3 -I $E/review_check.py whistles.csv
 Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDICT NOT BEYOND THE NAME`. Each takes from seconds to about two minutes. Fixed seeds, no manual step. `output.txt` prints the planned ranges, which are too narrow. The result page uses the wider ones from section 7 of `after.txt`.
 
 
+## One name, one whale
+
+[T-2595](../theories/current/one-name.md) · [plan](one-name/plan.md) · [program](one-name/one_name.py), outputs [counts](one-name/counts.txt), [made-up whales](one-name/synth.txt), [score](one-name/output.txt) · [after the score](one-name/after.py), [output](one-name/after.txt) · [second count](one-name/check.py), [output](one-name/check.txt) · [reviewer's count](one-name/review_check.py), [output](one-name/review_check.txt) · [after the review](one-name/followup.py), [output](one-name/followup.txt) · [whose row is cut](one-name/wearer.py), [output](one-name/wearer.txt). Inputs: the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues) and the table of [S19A](../SOURCES.md#s19a-retagged-deployment). Python 3.14.3 and NumPy 2.5.5, the last program standard library only. It uses `agreement_scale.py`, `joint_switch.py` and `tempo-agreement-windows/score.py` unchanged.
+
+```sh
+S01="$D/S01/sperm-whale-dialogues.csv"; S19A="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/one-name/one_name.py counts "$S01" "$S19A"
+python3 -I experiments/one-name/one_name.py score "$S01" "$S19A"
+python3 -I experiments/one-name/after.py "$S01" "$S19A"                # about 3 minutes
+python3 -I experiments/one-name/check.py "$S01" "$S19A"
+python3 -I experiments/one-name/review_check.py "$S01" "$S19A"
+python3 -I experiments/one-name/followup.py "$S01" "$S19A"
+python3 -I experiments/one-name/wearer.py "$S01" "$S19A"               # about a minute
+python3 -I experiments/one-name/other_tags.py "$S19A"      # other_tags.txt
+python3 -I experiments/one-name/one_name.py synth "$S01" "$S19A" 200   # about 20 minutes
+```
+
+`one_name.py` checks both SHA-256 values. Expect 3,472 calls, 1,554 of 3,164 pairs with a step across conversations, `826 pairs in  31 units, correlation -0.005` and `VERDICT for 2 March 2015: undecided`. In `synth.txt` the first row was run with 400 tables: add `400 "no link, real habits"` in place of `200`. The output lists the eight sorts of table used in the plan, the program makes three more. Fixed seeds, no manual step.
+
 ## Posture audit
 
 [Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Inputs with checksums](posture-audit/inputs.csv).
