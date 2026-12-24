@@ -83,7 +83,9 @@ def shuffled(series, score):
 def report(name, series, original, checker):
     date_scores = checker['date_scores'] if checker else original['aggregate']
 
-    def score(data):
+    def score(data, transform=None):
+        if transform is not None:
+            data = {tag: transform(values) for tag, values in data.items()}
         values = list(date_scores(data).values())
         # Use the original arithmetic in the main readout and the direct
         # checker arithmetic when verifying reconstructed scores.
@@ -94,13 +96,12 @@ def report(name, series, original, checker):
     print(f'{name}: dates={len(dates)} deployments={len(series)} dives={counts}')
     omit = [np.mean([v for d, v in dates.items() if d != drop]) for drop in dates]
     print(f'  omit-one-date range={min(omit):.8f} .. {max(omit):.8f}')
-    transform = checker if checker else original
+    implementation = checker if checker else original
     for label, key in (('adjacent', None),
                        ('detrended', 'residual' if checker else 'detrender'),
                        ('plain residual', 'plain_residual' if checker else 'residualize')):
-        vector = ({tag: transform[key](values) for tag, values in series.items()}
-                  if key else series)
-        observed, null, p = shuffled(vector, score)
+        transform = implementation[key] if key else None
+        observed, null, p = shuffled(series, lambda data: score(data, transform))
         print(f'  {label}: observed={observed:.8f} shuffled={null:.8f} p={p:.4f}')
 
 

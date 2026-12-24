@@ -47,7 +47,9 @@ def zrank(x):
 
 def residualize(z):
     x=np.arange(len(z),dtype=float); x-=x.mean()
-    return z-(np.dot(z,x)/np.dot(x,x))*x
+    q=z-(np.dot(z,x)/np.dot(x,x))*x
+    # An exactly affine rank order can leave roundoff after the OLS fit.
+    return np.zeros_like(q) if np.linalg.norm(q) <= 4*np.finfo(float).eps*np.linalg.norm(z) else q
 
 def detrender(z):
     q=residualize(z)
@@ -94,16 +96,15 @@ def main():
     tr=aggregate(rawseries,trend=True); obs_tr=float(np.mean(list(tr.values())))
     rng_tr=np.random.default_rng(20261223); null_tr=np.empty(4999)
     for b in range(4999):
-        shuffled={k:rng_tr.permutation(detrender(v)) for k,v in rawseries.items()}
-        null_tr[b]=np.mean(list(aggregate(shuffled).values()))
+        shuffled={k:rng_tr.permutation(v) for k,v in rawseries.items()}
+        null_tr[b]=np.mean(list(aggregate(shuffled,trend=True).values()))
     ge_tr=int(np.count_nonzero(null_tr>=obs_tr))
     print(f'detrended lag1={obs_tr:.8f}; null_mean={null_tr.mean():.8f}; null_ge={ge_tr}/4999; p={(1+ge_tr)/5000:.4f}')
     plain_series={k:residualize(v) for k,v in rawseries.items()}
     plain=aggregate(plain_series); obs_plain=float(np.mean(list(plain.values())))
     rng_plain=np.random.default_rng(20261223); null_plain=np.empty(4999)
     for b in range(4999):
-        # Permute the fixed observed residuals; do not refit the trend in the null.
-        shuffled={k:rng_plain.permutation(v) for k,v in plain_series.items()}
+        shuffled={k:residualize(rng_plain.permutation(v)) for k,v in rawseries.items()}
         null_plain[b]=np.mean(list(aggregate(shuffled).values()))
     ge_plain=int(np.count_nonzero(null_plain>=obs_plain))
     print(f'plain residual lag1={obs_plain:.8f}; null_mean={null_plain.mean():.8f}; null_ge={ge_plain}/4999; p={(1+ge_plain)/5000:.4f}')
