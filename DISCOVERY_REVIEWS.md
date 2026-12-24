@@ -4099,6 +4099,9 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2468](https://github.com/DenisSergeevitch/whales2human/pull/2468). No discovery changed and the progress bar is unchanged. [The published "accent" test](theories/failed/whale-accent.md) calls one whale on two days different in 23 of 47 comparisons. It is not in the discovery table. This does not show that whales lack an accent. Corrected the same day after a review: an effect of the day itself is not shown.*
 *Reviewed 2026-12-23 in [#1967](https://github.com/DenisSergeevitch/whales2human/pull/1967). No discovery changed. [Gulf bend](theories/failed/gulf-bend.md) reversed two seconds from the tag-on difference on one reused date. No listener check passed.*
+
+2026-12-24 · [#2475](https://github.com/DenisSergeevitch/whales2human/pull/2475) · @Shalimov04 · No discovery changed. [Continuous pressure](theories/failed/pressure-bend.md) recovered 177 outcomes regular marks would miss. Uneven clicks still increased error against both baselines.
+
 *Reviewed 2026-12-23 in [#1972](https://github.com/DenisSergeevitch/whales2human/pull/1972). No discovery changed. [Updating B’s history](theories/failed/buzz-feedback.md) left 46.8% of the small gain in placement on reused records. No verified arrivals or new progress check.*
 
 2026-12-23 · [#1983](https://github.com/DenisSergeevitch/whales2human/pull/1983) · No discovery changed. Follow-up to [#1872](https://github.com/DenisSergeevitch/whales2human/pull/1872): repairs the 9 two-cell rows in `theories/failed/README.md` and upgrades `tools/ledger_pilot.py audit --base` to validate every pipe block and data row in any modified index table (catching blank lines inserted above unchanged rows).
