@@ -27314,6 +27314,24 @@ python3 -IB experiments/before_pulse.py "$REMOTE" "$MAY" --detail --symmetric-mi
 python3 -IB experiments/before_pulse_check.py "$REMOTE" "$MAY" "$REMOTE/symmetric.log" --symmetric-midpoint
 ```
 
+## Single mark
+
+[T02 · #2185](../theories/current/single-mark.md) · [Plan and file list](single-mark-plan.md).
+Put the 17 [S04](../SOURCES.md#s04-may-recordings) pairs under MAY/S04,
+[FLAC](may-audio.sha256) and [XLS](inputs.sha256). Python 3.14.6 with
+NumPy 2.5.5, soundfile 0.14.0, xlrd 2.0.2 and SciPy 1.18.1.
+The first command verifies 34 digests. Leave the log outside Git.
+
+```sh
+python3 -IB experiments/single_mark.py "$MAY" --detail > "$MAY/single.log"
+python3 -IB experiments/single_mark_check.py "$MAY" "$MAY/single.log"
+```
+
+Expect 782 and 508 ticks. Main band scores .834 and .976, next B
+.754 and .529. The checker uses signed integer samples and rank sums
+to verify 1,290 ticks and 88 summaries. It adds gap-matched and
+equal-file diagnostics after the primary score.
+
 ## Fixed clock for wearer marks
 
 [T02 / #794](../theories/failed/marked-grid.md) · [plan and follow-ups](marked-grid-plan.md)
