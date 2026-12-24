@@ -52160,6 +52160,7 @@ python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --counts
 python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --planted
 python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --score
 python3 -I $E/caribbean_check.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
+python3 -I $E/caribbean_days.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
 python3 -I $E/voices.py "$D/sperm-whale-dialogues.csv" "$D/DominicaCodas.csv"
 python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --counts
 python3 -I $E/one_whale.py "$D/retag.csv" "$D/DominicaCodas.csv" "$D/S06" --planted

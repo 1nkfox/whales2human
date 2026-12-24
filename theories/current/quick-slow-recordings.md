@@ -2,7 +2,7 @@
 
 **Sperm whales have quick kinds of call and slow ones. Off Greece the quick and the slow form of the most common call mostly keep to different recordings: 25 of 36 recordings hold only one of them, 11 hold both, on days when the family used both.** That was a planned test. Afterwards we saw a wider rule: in both parts of the Mediterranean two kinds of call share a recording the less, the more they differ in pace. **A second planned test then asked for the same off Dominica, among other whales, and it held** (rank correlation +.49, p .009).
 
-**The Caribbean result is not firm.** It leans on one family of long calls. Without the pairs inside that family it is +.26, p .12.
+**The Caribbean result is not firm.** It leans on one family of long calls. Without the pairs inside that family it is +.26, p .12. With other days it could be anything from +.11 to +.58.
 
 **Off Dominica the dive gives a good part of the reason.** On tags, one whale at a time, quick and slow kinds come in separate bouts of calling. More than half of that goes with the stage of the dive: quick kinds on the way down, slow ones elsewhere. Something else keeps part of it.
 
@@ -43,8 +43,11 @@ Types come from the [S01](../../SOURCES.md#s01-dominica-dialogues) table and rec
 | **Planned: the same, difference in number of clicks held fixed** | **+.53** | **.004** |
 | Afterwards: without pairs inside the family 6i to 10i | +.26 | .12 |
 | Afterwards: without this family at all, 14 pairs | +.31 | .17 |
+| Afterwards: all pairs, paces dealt only within this family and only among the other types | +.49 against +.18 by chance | .04 |
 
-**Holds by the rule.** The middle K is +.42, so most kinds keep apart to some degree. Without any one type the link is +.35 to +.61. But the long types 6i to 10i are alike in pace and also alike in kind, and they mix freely. Without those pairs the link is half as large and may be chance. So pace and likeness of kind are not parted here.
+**Holds by the rule.** The middle K is +.42, so most kinds keep apart to some degree. Without any one type the link is +.35 to +.61. But the long types 6i to 10i are alike in pace and also alike in kind, and they mix freely. Without those pairs the link is half as large and may be chance. Leaving pairs out also leaves out power. If they stay and only the likeness of the family is allowed for, pace still counts, p .04.
+
+**The size is loose.** p deals the types and does not say how the link would move with other days. With the 69 days drawn anew the link is +.11 to +.58, and without the six pairs −.14 to +.45. No single day carries it: without any one it is +.41 to +.57. @crimeacs [recounted this test from the plan](https://github.com/DenisSergeevitch/whales2human/pull/2733) with a separate program, got the same numbers and proposed these two looks. Our program for them gives [nearly the same figures](../../experiments/two-forms-apart/results/caribbean-days.txt).
 
 ## Diving is the first suspect
 
