@@ -10537,7 +10537,7 @@ For [T-2672](theories/failed/killer-whale-visits.md), accessed 24 December 2026.
 
 - **File used:** `BRAHSS1415_Dataset_ALL.csv`, 31,931,969 bytes, SHA-256 `c819a765d5697bdf232ff1c37b0dd7c00a7ac7a3e584ff0593bacca8ab03792b`.
 - **What it holds:** 54,569 acts of 166 followed groups of humpbacks (*Megaptera novaeangliae*) on 31 days, September and October 2014 and 2015, Queensland, Australia. Time to the second, position, kind of act, wind and trial. Teams on land and in boats, one group each. In trials a ship towed air guns, firing or silent.
-- **Limits:** who acted within a group is given in 28,368 rows. Seven groups were noted by two teams. A second block of time and place columns differs in 11,093 rows and was not used. 889 rows are named only `Surface.Activity`, three names of slaps are cut short, and we found no explanation of the treatment code AT (nine groups, marked as not for analysis).
+- **Limits:** who acted within a group is noted in 28,368 rows, in 1,454 of them as "Unknown". Seven groups were noted by two teams. A second block of time and place columns differs in 11,093 rows and was not used. 889 rows are named only `Surface.Activity`, three names of slaps are cut short, and we found no explanation of the treatment code AT (nine groups, marked as not for analysis).
 - **Overlap:** none with any other source here. Another species.
 - **Used in** [T-2746](theories/failed/leap-follow.md). The table is not copied.
 
