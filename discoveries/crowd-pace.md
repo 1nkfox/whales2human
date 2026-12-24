@@ -4,6 +4,8 @@ A hunting sperm whale clicks about twice a second. **In the Gulf of Mexico it le
 
 **Corrected on 2026-12-24.** The test planned beforehand held in both seas, with 3.2% in the Gulf of Mexico. Later we found that some of the "whales" there were chance rhythms in the clicks of dolphins, above all among those heard alone. Without them the effect is smaller, and **the check on whales heard alone no longer holds**. So the Gulf of Mexico is less sure than we wrote. Off Virginia to Florida nothing changes.
 
+**Corrected again on the same day.** Off Virginia to Florida the direction was not new to us. We had [reported before](shared-pace.md) that whales with no other in the recording click 7 to 8% more slowly there, and the plan did not say so. Without the recorders on which that was seen the effect stays, -2.3% (-4.6 to -0.6).
+
 **We do not think that whales speed up when company comes.** Among whales of one day little of it is left. So it is more a matter of which days and which whales: large slow males often hunt alone, and days with many whales are fast days.
 
 Owner @abarsegov, with a Claude Code agent. Continues [the pace of the hour](pace-of-the-hour.md).
@@ -24,7 +26,16 @@ The [plan](../experiments/crowd-pace/plan.md) (6fe98f8789, its message reads "x"
 
 **The last column** leaves out tracks in which one interval differs from the next by 10% or more ([output](../experiments/crowd-pace/even.txt)). A sperm whale differs by about 3%, clicks at random by 17%. A question of @solucas1 [in #2560](https://github.com/DenisSergeevitch/whales2human/pull/2560#issuecomment-8032806941) led us to it. The main test had two conditions. With only even tracks the first holds and the second just misses. Limits of 6, 8 and 12% say the same, with 15% both hold. In the Gulf of Mexico the whales heard alone fall from 199 to 127, the others only from 811 to 796. For 1,241 whales of the Northeast Channel the clicks were not at hand.
 
-The last three rows have 98.33% intervals. In the Gulf of Mexico the others are whales heard within half an hour, elsewhere those in the same recording. The second row is there because a program can mix up the clicks of two whales, which shortens the interval. A whale heard alone, with others only before or after it, cannot be mixed up.
+**What had been seen off Virginia to Florida.** Six recorders of 2018 to 2020 had already shown slower clicks of lone whales while we [developed the shared pace](../experiments/adeon/pace-plan.md). They hold 5,013 of the 8,459 whales. So this row is no first test of the direction, and "not held" in it was a poor guess of ours, which makes the result no stronger. Left out after the score, at 98.33% ([output](../experiments/crowd-pace/seen-before.txt)):
+
+| Off Virginia to Florida | All tracks | Only even tracks |
+| --- | --- | --- |
+| Without those six recorders | **-2.3% (-4.6 to -0.6)**, 3,446 whales on 330 days | -2.9% (-5.2 to -1.2), 2,783 whales |
+| Also without the two recorders of our first look at paces there | -2.3% (-4.6 to -0.5), 3,257 whales on 285 days | -2.8% (-5.2 to -1.0), 2,612 whales |
+
+@DenisSergeevitch [found this](https://github.com/DenisSergeevitch/whales2human/pull/2564#pullrequestreview-6499775477).
+
+The last three rows of the first table have 98.33% intervals. In the Gulf of Mexico the others are whales heard within half an hour, elsewhere those in the same recording. The second row is there because a program can mix up the clicks of two whales, which shortens the interval. A whale heard alone, with others only before or after it, cannot be mixed up.
 
 Off California [the same was seen](https://github.com/DenisSergeevitch/whales2human/pull/1979) after another test: companies of four or more clicked every 0.50 s, one to three whales every 0.63 s.
 
@@ -49,7 +60,8 @@ Off California [the same was seen](https://github.com/DenisSergeevitch/whales2hu
 
 ## Weak points
 
-- The paces of all these whales had been used for other questions, though never against the number of whales by themselves. For the Atlantic we had seen that this number hardly changes how alike two whales are.
+- The paces of all these whales had been used for other questions. Off Virginia to Florida lone whales had been set against whales with company on six of the 22 recorders, see above. In the Gulf of Mexico this had been done with the first files only, at the two places of the Gulf of Maine not at all. For the Atlantic we had also seen that the number of whales hardly changes how alike two whales are.
+- The two rows of the Gulf of Maine rest on paces from [#2022](https://github.com/DenisSergeevitch/whales2human/pull/2022), [#2233](https://github.com/DenisSergeevitch/whales2human/pull/2233) and [#2273](https://github.com/DenisSergeevitch/whales2human/pull/2273), which are not part of this pull request.
 - The new hours of 2018 lie between the first ones, partly with the same groups. **27 of the 52 test days of that season are days of the first files too, with 64% of its whales.** Added after the score, without those dates: -4.1% (-6.0 to -2.9), 449 whales on 72 days, and -6.5% (-10.8 to -2.1) for the 124 with nobody else at the same time ([output](../experiments/crowd-pace/shared-days.txt)). Even tracks: -2.8% (-4.9 to -1.4), 374 whales, and -4.8% (-11.4 to 0.7) for 59. So the shared dates do not carry the result. @DenisSergeevitch asked for this and found the same.
 - Off the coast it is no steady rise: one companion makes as much difference as eight.
 - **Mixed-up clicks are not ruled out in the Gulf of Mexico.** The two checks against them, whales heard alone and whales far from others in angle, are open with only even tracks.
