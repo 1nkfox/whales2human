@@ -17136,6 +17136,21 @@ python3 -I experiments/answer-or-together/elsewhere.py "$D" --same-selection   #
 
 Expect ratios of 1.32, then 0.74, 1.03 and 0.87 at an echo tolerance of 3 ms.
 
+## Nod control
+
+[T-2374](../theories/current/nod-control.md) · [plan](nod-control/plan.md) · [program](nod-control/score.py), [output](nod-control/output.txt) · [after the score](nod-control/posthoc.py), [output](nod-control/posthoc.txt) · [second count](nod-control/check.py), [output](nod-control/check.txt) · [how quiet the whale windows were](nod-control/whale_gaps.py), [output](nod-control/whale-gaps.txt) · [counts after the reviews](nod-control/review.py), [output](nod-control/review.txt). Python 3.11 or newer, standard library only. Inputs: the annotations of [SAMI](../SOURCES.md#sami-human-meetings) and, for the last command, the dialogue table of [S01](../SOURCES.md#s01-dominica-dialogues).
+
+```sh
+curl -fLsS https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip -o "$D/ami.zip"
+python3 -I experiments/nod-control/score.py "$D/ami.zip" --procs 8      # about 2 CPU minutes
+python3 -I experiments/nod-control/posthoc.py "$D/ami.zip" --procs 8
+python3 -I experiments/nod-control/check.py "$D/ami.zip"
+python3 -I experiments/nod-control/review.py "$D/ami.zip" --procs 8     # about 8 CPU minutes
+python3 -I experiments/nod-control/whale_gaps.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Checksums are verified by every program except `check.py`. Expect `172 listeners, 46 meetings, 15 groups, 17782 movements`, `whale-like noise, people who listen: yes in 1.0%` and `VERDICT: blind`. Fixed seeds, no manual step.
+
 ## Range of the lead placebo
 
 [Result](../theories/current/lead-placebo-interval.md) · [plan](lead-placebo-interval-plan.md) · [first program](lead_placebo_interval.py), [output](lead-placebo-interval.txt) · [second program](lead_placebo_interval_check.py), [output](lead-placebo-interval-check.txt). Inputs as in [T-865](#t-865-lead-placebo-for-wearer-joining). Python 3.11+ with numpy 2.3.5.
