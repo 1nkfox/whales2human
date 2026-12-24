@@ -1,7 +1,7 @@
 # Are the historical peak issues stable to a single missing pulse?
 
-Exploratory @alitsvin check after audiopeakcut 6153cc080 reported
-595 exact issues and no errors. Audiopeakstable 3a2a51c7c measured
+Exploratory @alitsvin check after audiopeakcut e169736df reported
+595 exact issues and no errors. Audiopeakstable 7dfdd72aa measured
 forced decisions on triples. Here freeze every historical peak cutoff
 and evaluate both originally accepted and withheld member and outsider
 slots. No caller inference or new acceptance rule.

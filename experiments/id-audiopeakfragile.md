@@ -57,13 +57,13 @@ transfer to independently measured lags.
 
 [Code](id_audiopeakfragile.py) · [Per-slot counts](id-audiopeakfragile-slots.csv) · [Coverage, clip weights and deletions](id-audiopeakfragile-summary.csv)
 
-Slot lines count the header as one in audiopeakcut 6153cc080.
-The replay verifies #2141 components, #2144 anchors, #1754 features
+Slot lines count the header as one in audiopeakcut e169736df.
+The replay verifies #2534 components, #2144 anchors, #1754 features
 and the 362 mono clips. It checks every full decision and independently
 counts deletion outcomes from lag multiplicities. Credit to the
 Dominica Sperm Whale Project via Paradise et al. [S07](../SOURCES.md#s07-wham-clips)
 and Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_audiopeakfragile.py ../inputs ../research-id-audiopeakcut/experiments/id-audiopeakcut-slots.csv
+python3 -IB experiments/id_audiopeakfragile.py ../inputs experiments/id-audiopeakcut-slots.csv
 ```
