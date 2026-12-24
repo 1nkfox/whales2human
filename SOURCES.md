@@ -1209,6 +1209,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @alitsvin · [#1423](https://github.com/DenisSergeevitch/whales2human/pull/1423) | [T-1423](theories/failed/id-presence.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) with adult groups from [Gero](#s27g-gero-thesis) and [Konrad](#s27k-konrad-thesis). Check catalogue representation across successive shared dates. |
 | 2026-12-21 | @alitsvin · [#1067](https://github.com/DenisSergeevitch/whales2human/pull/1067) | [T-1067](theories/failed/spectrum-phase.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Beguš et al. [S58B](#s58b-spectral-labels), Jacobs et al. [S06](#s06-depth-and-posture). Use the last ten seconds of pressure-derived depth to classify recent vertical motion before each onset. |
 | 2026-12-21 | @lemonleks · [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068) | [T-1068 Remote join](theories/current/remote-join.md) | Reuse the 33 [S62R](#s62r-remote-codas) remote worksheets (click times) and WAV files through T-1056's pulse-interval listeners (`remote_shortage.py` at `8dc0d7c4`, which imports T-465's `own_cycle.py` from #465 at `82356744`), checked against `experiments/paired-opening.sha256`, to score T-737's onset cue with T-737's model (`wearer_join.py` and `may_wearer_join.py` at `28335894`), each fetched and checked by SHA-256. No source files redistributed. |
+| 2026-12-23 | @alitsvin · [#2154](https://github.com/DenisSergeevitch/whales2human/pull/2154) | [T-2154](theories/failed/id-hydrohold.md) | Reuse Jankauskaite et al. [S2154H](#s2154h-hydromoth-later-windows). Rank every detected query on six later pairs from three deployments. |
 | 2026-12-22 | @alitsvin · [#1631](https://github.com/DenisSergeevitch/whales2human/pull/1631) | [T-1631](theories/failed/id-lagtag.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Score single later marks on BLE. |
 | 2026-12-23 | @alitsvin · [#2116](https://github.com/DenisSergeevitch/whales2human/pull/2116) | [T-2116](theories/failed/id-axisview.md) | Reuse Jacobs et al. [S06](#s06-depth-and-posture), Paradise et al. [S07](#s07-wham-clips), Assayag et al. [S19A](#s19a-retagged-deployment) and DSWP. Compare same-role pairs on sw061b. |
 | 2026-12-23 | @alitsvin · [#2153](https://github.com/DenisSergeevitch/whales2human/pull/2153) | [T-2153](theories/failed/id-hydroclock.md) | Reuse Jankauskaite et al. [S2149H](https://github.com/alitsvin/whales2human/blob/dd95d5d45/SOURCES.md#s2149h-hydromoth-paired-deployments) and [S2151H](https://github.com/alitsvin/whales2human/blob/a32f07df5/SOURCES.md#s2151h-hydromoth-next-minute-pairs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Check channel response and aligned pulse windows on two dates. |
@@ -8846,4 +8847,22 @@ to define reference links, then rank transient features without clock
 inputs. The nonoverlapping WAVs come from different minutes of the same
 sessions with the same devices as calibration. No verified caller identities. Only code and derived
 measurements distributed.
+
+## S2154H HydroMoth later windows
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+Reuse [S2149H](https://github.com/alitsvin/whales2human/blob/dd95d5d45/SOURCES.md#s2149h-hydromoth-paired-deployments)
+for preprocessing and reference offsets and [#2151](https://github.com/DenisSergeevitch/whales2human/pull/2151)
+for the fixed spectral rule. From Physeter_macrocephalus.zip add
+12 nonoverlapping WAVs beginning at 09:28, 09:32 (B_D09/10), 09:57,
+10:05 (B_D11/12) UTC on May 12, 2024 and 12:58, 13:04 UTC on June 13,
+2024 (B_D15/16). Same sessions and devices as earlier windows.
+Downsample, filter and rank all detected transient queries before
+comparison with temporal links. No verified caller identities.
+Only code, derived measurements and file metadata distributed.
 
