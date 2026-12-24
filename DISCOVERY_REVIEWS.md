@@ -149,6 +149,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-22 · @Nafarion · [#1748](https://github.com/DenisSergeevitch/whales2human/pull/1748). No discovery changed. [Pace after pauses](theories/current/pace-reset.md) failed the fixed-reset forecast. Matched triples were exploratory.*
 
+*Reviewed 2026-12-23 by @SeiOkami in [#2001](https://github.com/DenisSergeevitch/whales2human/pull/2001). No discovery changed and the progress bar is unchanged. [T-2001](theories/failed/stereo-pulse-shape.md) did not find stronger stereo pulse-shape agreement for marked clicks than for amplitude-matched unlabeled peaks (289 pairs, 76 overlapping-audio components). The unlabeled candidates may contain real clicks, and the analysis reuses one spent deployment.*
+
 2026-12-23 · @weals-theater · [#1884](https://github.com/DenisSergeevitch/whales2human/pull/1884) · No discovery changed. [The earlier click alone matched the separation in nine pairs, the later alone in none](theories/current/pulse-direction.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
 *Reviewed 2026-12-22 in [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767). No discovery changed and the progress bar is unchanged. [A late click before a pause](theories/current/late-click.md) of hunting whales held in one new sperm whale as predicted and is undecided in dolphins. Pauses announced by a late click and abrupt pauses differ at the bottom of the dive. The planned forecast is undecided, and no listener is involved.*
