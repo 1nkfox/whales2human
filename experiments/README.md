@@ -191,6 +191,21 @@ Expect 199 qualifying shallow runs and class counts of 173 / 0 / 0 / 26 for full
 python -B -I experiments/surface_event_detachment_coverage.py --retag "$D/retag.csv" --tags "$D/S06"
 ```
 
+## Push from outside
+
+[T-2507](../theories/current/push-from-outside.md) · [plan](push-from-outside/plan.md) · [program](push-from-outside/push.py), [output](push-from-outside/output.txt), [checks on made-up cases](push-from-outside/check-output.txt) · [chosen after the score](push-from-outside/after.py), [output](push-from-outside/after-output.txt) · [independent recount](push-from-outside/check.py), [output](push-from-outside/check.txt) · [after the review](push-from-outside/followup.py), [output](push-from-outside/followup.txt). Input: `data.zip` of [S2507D](../SOURCES.md#s2507d-dolphins-and-sonar-pings), unpacked into `CSV_DIR` outside this repository. `push.py` and `after.py` need numpy 2.x, the other two only Python 3.11 or newer.
+
+```sh
+shasum -a 256 data.zip   # 3da91aa602561a4b85ed4de795cbc702af929f24c61309c5e792332e32f75abc
+python3 -I experiments/push-from-outside/push.py CSV_DIR check      # about 30 s, does not use the sonar minutes
+python3 -I experiments/push-from-outside/push.py CSV_DIR score      # about 2 s
+python3 -I experiments/push-from-outside/after.py CSV_DIR
+python3 -I experiments/push-from-outside/check.py CSV_DIR
+python3 -I experiments/push-from-outside/followup.py CSV_DIR
+```
+
+Expect `slope of the later level on the burst 0.420` and `share +0.50 (-3.34 to +1.94): undecided`. Fixed seeds, no manual step.
+
 ## Common scale drift and relative tempo convergence
 
 [T02 · S01 exploratory test](../theories/failed/tempo-drift-convergence.md) ·
@@ -1723,6 +1738,8 @@ python3 -I experiments/file-tempo/run.py "$D/S782M/med.csv"
 python3 -I experiments/file-tempo/check.py "$D/S782M/med.csv"
 ```
 
+[Relative-gap follow-up](../theories/failed/file-shape-transfer.md) · [Plan](file-shape-transfer/plan.md). Use the same S782M input with `file-shape-transfer/run.py` and `file-shape-transfer/check.py`. Expect 174 comparisons on 22 dates and error 0.08891 versus 0.08030 for zero shift.
+
 ## T-1882 follow-up · Within-recording span agreement
 
 [Report and replay](../theories/failed/local-file-span.md#replay) · [Plan](local-file-span/plan.md). The pinned S782M CSV gives 199 contrasts on 47 dates and 46.53% agreement against 50%. The independent check verifies all quartets and bootstrap endpoints.
@@ -2233,6 +2250,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1832 · Type-change turn point](coda-boundary/README.md)
 [T03 · Anticipated ending](anticipated-ending/README.md)
+
+[T-1832 · Tempo-bin variant, written with OpenAI Codex](coda-boundary-tempo/README.md) · [programs](prefix-transitions/)
 [T02 · Second-gap surprise](second-gap-surprise/README.md)
 
 [T-1605 · Wear in common calls](worn-words/README.md)
@@ -2434,6 +2453,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
+
+[T-2510 · The paired rhythm advantage reverses without 5562](id-contextpairs.md)
 
 [T-2329 · Historical waveform review with one early link](id-weaksingle.md)
 
@@ -4670,6 +4691,10 @@ python3 -I experiments/recipient_latency.py --self-check
 ```
 
 The default preserves the original **127 unique recipient starts**, 24 fast and 103 slow cues, 63 starts within two seconds, gain 0.046205 log² and pooled coefficient -0.669878. The `--exclude-disputed` sensitivity excludes 41 cross-tag disputed wearer cues before pairing (only one reaches the candidate set), giving **126 unique starts**, 23/103 fast/slow, 62/126 short starts, gain 0.039539 log² and coefficient -0.601574. Both results are inconclusive; see the result page for exclusions, uncertainty and counterexamples.
+
+## Galápagos short-coda date weighting
+
+[T-201 follow-up](https://github.com/DenisSergeevitch/whales2human/pull/2516) · [Plan](galapagos-date-weight-plan.md) · [Result and replay](galapagos-date-weight.md). On previously used S03 and historical S02 dates the equal-date share of codas with at most five clicks differed by 22.08 percentage points. Under twofold bounds the worst-case gap was +1.84 points on the frozen 103-date historical subset. Dropping 1987 reversed the result. The [post-review recheck](galapagos-date-weight.md#post-review-historical-coverage) gave −0.05 points on the full 123-date #201 archive and a tipping multiplier of 1.9964.
 
 ## Galapagos clan mixture
 
@@ -7425,6 +7450,8 @@ prints 30 waveform checks. Only one passes, on 140b sheet 25.
 No hand labeling or fitted model files needed.
 
 ## Click levels and gaps
+
+[T-2513 within-run phase replay](../theories/current/buzz-phase-continuity.md#reproduce) compares separate click blocks using S243C Data Sheets 2 and 3. It includes a separately implemented recount.
 
 [T-243 report](../theories/failed/quieter.md) · [Plan](quieter-plan.md)
 
@@ -43281,7 +43308,7 @@ python3 -I experiments/shared_pause_check.py "$D"
 python3 -I experiments/shared_pause_posthoc.py "$D"
 ```
 
-Expect 3,933 rows, 157 without a role or `Focal`, 59 after release, 36 in ties and **1,049** arrivals with 415 role changes. On all pauses the gain is +0.045329 on 11 of 12 dates. In the shared range (10th–90th percentiles of both outcomes) it is **+0.006827** on 8 of 11 dates, permutation **2/1000** (seed 20261222), and the verdict is **SUPPORTED (exploratory)**. The main script runs in about 30 s with 1,000 permutations. The recount finds the same counts, +0.006788 in the shared range and 1/1000, about 25 s. `--details` lists every arrival with its S19A line (the header is line 1). The post hoc script takes about 100 s. It gives the role-change table by pause and the fixed lower limits (2.5–10 s: +0.000633, 49/200). The [results page](../theories/current/shared-pause.md) explains them.
+Expect 3,933 rows, 157 without a role or `Focal`, 59 after release, 36 in ties and **1,049** arrivals with 415 role changes. On all pauses the gain is +0.045329 on 11 of 12 dates. In the shared range (10th–90th percentiles of both outcomes) it is **+0.006827** on 8 of 11 dates, permutation **1/1000** (seed 20261222), and the verdict is **SUPPORTED (exploratory)**. Until 24 December 2026 the count was 0 to 3 from start to start, 2 on the page, and some starts ended in an error ([why](run-twice/README.md)). The main script runs in about 30 s with 1,000 permutations. The recount finds the same counts, +0.006788 in the shared range and 1/1000, about 25 s. `--details` lists every arrival with its S19A line (the header is line 1). The post hoc script takes about 100 s. It gives the role-change table by pause and the fixed lower limits (2.5–10 s: +0.000633, 44/200, on the page 49). The [results page](../theories/current/shared-pause.md) explains them.
 
 ## Peak placement
 
@@ -43591,7 +43618,7 @@ python -I experiments/turn_speed_check.py sperm-whale-dialogues.csv
 ```
 
 The first line also takes `chorus` or `quick`. Expect **ratio 2.080, without replies 2.047, rhythm is enough** from the second line
-and **2.080 against 2.049** from the third. Each takes under a minute.
+and **2.080 against 2.047** from the third. Each takes under a minute. *(2026-12-24, [#2508](https://github.com/DenisSergeevitch/whales2human/pull/2508): 2.049 before, since the third program shuffled in another order at every start. Mended.)*
 
 ## T-1278 Planted following in four listener tests
 
@@ -43689,6 +43716,19 @@ P="$D/env/bin/python"; E=experiments/left-before-click
 ```
 
 `checks.py`, `together.py`, `codas.py`, `tag_errors.py` and the last two lines of `recount.py` were written after the score. No click times, depths or single delays are printed.
+
+## The first minute after a known stop
+
+[T-2509](../theories/current/known-ascent.md) · [Plan and file versions](known-ascent-plan.md) · [Original comparison](https://github.com/DenisSergeevitch/whales2human/pull/2501).
+Use Python 3.12.10, NumPy 2.5.1 and SciPy 1.18.1. Put the [S429C table](#depth-at-click-times) in an external directory D as `clall.txt`. From [S06 v2](../SOURCES.md#s06-depth-and-posture) put the six files named `sw14_106aprh10.mat`, `sw14_106bprh10.mat`, `sw14_114aprh10.mat`, `sw14_114bprh10.mat`, `sw15_100aprh10.mat` and `sw15_100bprh10.mat` in D/S06. Use the original files. The script verifies them against the [pins](behaviour-labels/inputs.sha256) and checks the [wear estimates](behaviour-labels/deployments.csv). No manual decisions.
+
+```sh
+python3 -I experiments/known_ascent.py "$D/clall.txt" "$D/S06"
+```
+
+Expect `recount 5 -2.5699 ahead [4, 4]`, then 247 minutes on the original clocks and four updates. The four probabilities on each `bet` line follow the B tag, run, minute and four binary fields for a known gap, B already rising, A shallow and B's later crossing. The main update errors are .0951042, .1328125, .1603125 and .1328125. The first offset is zero. The next two are −5 and +5 seconds. All three are inconclusive. The phase, order and bound diagnostics were added later.
+
+The two `orders` runs count all assignments of A, those retaining the original comparisons, those retaining exactly that list in both directions, those moving all relevant ends, and the intersection of the last two groups. `bound` gives B age limits, shortest B duration and margin in seconds. Expect `B orders [120, 600, 6] tail 16128 432000 0.0373333` for the historical comparison.
 
 ## Known stop
 
@@ -48199,6 +48239,33 @@ for d in "$T" "$N"; do
 done
 ```
 
+## Three more pairs
+
+[Result](../theories/current/three-more-pairs.md) · [Plan](three-more-pairs/plan.md) · Expected output: [power](three-more-pairs/plan-output.txt), [score](three-more-pairs/output.txt), [attack](three-more-pairs/attack.txt), [recount](three-more-pairs/recount.txt), [review](three-more-pairs/review.txt), [ends](three-more-pairs/ends.txt) · [Checksums](three-more-pairs/inputs.sha256).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and six `prh10.mat` files of [S06](../SOURCES.md#s06-depth-and-posture), 17 of them for `apart.py`. Python 3.12, NumPy, SciPy, and pandas for the recount. About a minute each.
+
+```sh
+E=experiments/three-more-pairs
+python $E/three_more_pairs.py "$D/clall.txt" "$D/S06" --plan   # about 5 cases by chance, power
+python $E/three_more_pairs.py "$D/clall.txt" "$D/S06"          # 5 cases, -2.6 min, p .0378, repeated
+python $E/attack.py "$D/clall.txt" "$D/S06"
+python $E/recount.py "$D/clall.txt" "$D/S06"                   # clicks p .037, pressure p .14
+python $E/review.py "$D/clall.txt" "$D/S06"                    # after the review: without each case p .032 to .12
+python $E/ends.py "$D/clall.txt" "$D/S06"                      # the companion's end does not enter the score; without first hunts p .13
+python $E/apart.py "$D/clall.txt" "$D/S06"                     # 17 tags: 103 silences of 8 min, none without a climb
+```
+
+## Run twice
+
+[Do merged programs print the same numbers twice?](run-twice/README.md) · [Plan](run-twice/plan.md) · [All commands](run-twice/runs.csv) · [The error in T-1268](run-twice/shared-pause.txt)
+
+```sh
+python3 experiments/run-twice/scan.py                 # loops over sets in programs with random numbers, DRAWS where the draw is inside
+for h in 0 1 2; do PYTHONHASHSEED=$h python3 experiments/shared_pause.py "$D" | grep PERMUTATION; done   # 1/1000 each time
+```
+
+Leave out `-I` when you set `PYTHONHASHSEED`, since `-I` ignores it. S19A only for the second command, about 10 s a run on eight cores.
+
 ## Two overlapping openings
 
 [T02 · Which sounds could arrive in time?](../theories/current/prefix-tracks.md) · [Screen](prefix-tracks-plan.md) · [Three other phones](prefix-phones-plan.md) · [Missing partners](prefix-partners-plan.md) · [Counts and controls](prefix-checks.md) · [Geometry](prefix-geometry.md) · @ZabelinK with OpenAI Codex
@@ -49887,6 +49954,47 @@ python3 -I experiments/quiet-sectors/summary.py --steered
 Expect 1/52 vs 0.14286 from rotated directions. The original rule
 recovered 0/171 quiet implants. A post hoc search with joint steering
 found 5/52 vs 0.95202 and recovered 10/171.
+
+## T-2506 Called over
+
+[Result](../theories/failed/called-over.md) · [plan](called-over/plan.md) · [program](called-over/score.py), [output](called-over/output.txt), [made-up copies](called-over/worlds.txt) · [after the score](called-over/posthoc.py), [output](called-over/posthoc.txt) · [second count](called-over/recount.py), [output](called-over/recount.txt) · [review](called-over/check.py), [output](called-over/check.txt) · [bunched reactions](called-over/check_clustered.py), [output](called-over/check_clustered.txt) · before a rounding fix: [output](called-over/output-before-fix.txt), [copies](called-over/worlds-before-fix.txt).
+
+Python 3.11 or newer with `xlrd==2.0.2`, and `numpy` for the second count. Nothing is fetched. `$D` holds, under these names:
+
+- `S19A/dswp-2014-2016-retagged-maor-2025.csv`, [S19A](../SOURCES.md#s19a-retagged-deployment)
+- `S04/`, the 27 May sheets of [S04](../SOURCES.md#s04-may-recordings) in [inputs.sha256](inputs.sha256)
+- `Remote/`, the 33 `.xls` sheets of [S62R](../SOURCES.md#s62r-remote-codas) in [paired-opening.sha256](paired-opening.sha256)
+- `S05/Haifa_annotations.csv`, [S05](../SOURCES.md#s05-birth-encounter)
+
+```sh
+python3 -I experiments/called-over/score.py "$D" --counts
+python3 -I experiments/called-over/score.py "$D" --score           # seconds
+python3 -I experiments/called-over/score.py "$D" --worlds 100      # some 10 minutes, 3 processes
+python3 -I experiments/called-over/posthoc.py "$D" --worlds 100
+python3 -I experiments/called-over/recount.py "$D"
+python3 -I experiments/called-over/check.py "$D"
+python3 -I experiments/called-over/check_clustered.py experiments/called-over "$D"
+```
+
+Expect `three together 485 87` with `-0.6 (-1.7 to +0.3)` and `-0.7 (-2.1 to +0.2)`, then `verdict, three together: no | birth: no`. `score.py`, `posthoc.py` and `check_clustered.py` stop on an input with another SHA-256. The two recounts do not check it. Fixed seeds, no manual step.
+
+## T-2511 · Calves and the second dive
+
+[Result](../theories/failed/calf-guard.md) · [plan](calf-guard/plan.md) · [planned rule](calf-guard/calf_guard.py), [output](calf-guard/output.txt) · [wider photo codes, after the score](calf-guard/codes.py), [output](calf-guard/codes-output.txt) · [independent check and rows added after review](calf-guard/check.py), [output](calf-guard/check.txt) · [without the days of two camera clocks](calf-guard/clocks.py), [output](calf-guard/clocks.txt)
+
+Python 3.11 or newer, standard library only. Put in `$D`, outside the repository, the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and `GeneticData_byInd.xlsx` of [S2511G](../SOURCES.md#s2511g-dominica-family-table). The first two programs check the SHA-256 of both files.
+
+```sh
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+G="$D/GeneticData_byInd.xlsx"
+python3 -I experiments/calf-guard/calf_guard.py "$P" "$G" --design --score
+python3 -I experiments/calf-guard/codes.py "$P" "$G" --simulate
+python3 -I experiments/calf-guard/check.py "$P" "$G"
+python3 -I experiments/calf-guard/clocks.py "$P" "$G"      # clocks.txt, without the days of two clocks
+python3 -I experiments/calf-guard/calf_guard.py "$P" "$G" --simulate
+```
+
+The first, third and fourth take seconds, the other two about a minute and a half each. Expect `VERDICT YES` for the planned rule (−0.182, 77 against 406), which the result page withdraws, −0.050 (295 against 417) for nine codes and −0.027 (297 against 417) with mixed codes. Without the days of two clocks nine codes give −0.033 (280 against 395). The first four outputs are committed. The last command gives the table of made-up dives in the plan. Fixed seeds, no manual step.
 
 ## Fault audit
 
