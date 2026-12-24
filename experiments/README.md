@@ -47321,3 +47321,18 @@ Expect 1/52 vs 0.14286 from rotated directions. The original rule
 recovered 0/171 quiet implants. A post hoc search with joint steering
 found 5/52 vs 0.95202 and recovered 10/171.
 
+## Sparring direction on the recorder clock
+
+[T02 · #2545](../theories/failed/sparring-raw.md) · [Plan](sparring-raw-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring). Use the four [pinned tables](sparring-raw.sha256) only. No figure extraction or manual scoring. Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external directory and run
+
+```sh
+base=https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/
+while read -r digest file; do
+  mkdir -p "$D/$(dirname "$file")" || exit 1
+  curl --fail --location --proto '=https' "$base$file" -o "$D/$file" || exit 1
+done < experiments/sparring-raw.sha256
+python3 -I experiments/sparring_raw.py "$D"
+```
+
+The script checks all four hashes. It prints screen losses, B ranks of misses, number scored, copy hits, reversal hits, continuation hits and disagreements. Expect 71 vs 92 of 157 and 27 vs 28 of 49 for scenes 3 and 8. The plot screen leaves 18 and 3. Only 14 and 0 forecasts have seven linked endpoints.
+

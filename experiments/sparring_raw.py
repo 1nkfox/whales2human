@@ -49,17 +49,26 @@ def read(root):
         s, ali, _, _ = SCENES[scene]
         who = "Ali" if ali == track else "Daren"
         marks = all_marks[s]
+        lost = Counter()
         times, linked, strict = [], [], []
         for t, _ in sorted(entries):
             rows = optical[s, t]
             r = rows[0] if len(rows) == 1 else None
-            good = (r is not None and r["scene_id"] == f"scene{scene}"
-                    and r["track"] and F(r["track"]) == track and r["final_ID"] == who
-                    and r["optical_subset"] == "1" and abs(F(r["T_H0_loc"])*1000-t) <= 1)
+            loc = None
+            if r is None:
+                lost["key"] += 1
+            elif (r["scene_id"] != f"scene{scene}" or not r["track"] or F(r["track"]) != track
+                  or r["final_ID"] != who or r["optical_subset"] != "1"):
+                lost["label"] += 1
+            elif abs(F(r["T_H0_loc"])*1000-t) > 1:
+                lost["offset"] += 1
+            else:
+                loc = F(r["T_H0_loc"])*1000
             times.append(t)
-            linked.append(bool(good))
+            linked.append(loc is not None)
             clear = bisect_right(marks, t+3)-bisect_left(marks, t-3) == 1
-            strict.append(F(r["T_H0_loc"])*1000 if good and clear else None)
+            strict.append(loc if clear else None)
+        print(scene, who, "optical exclusions", dict(lost))
         print(scene, who, "marks linked clean-linked", len(times), sum(linked),
               sum(x is not None for x in strict))
         data[scene, who] = times, linked, strict
@@ -159,6 +168,10 @@ def redetect(data, scene, who, rows):
     flips = [sum(p[k]*q[k] < 0 for p, q in zip(kept, changed)) for k in range(2, 5)]
     print(scene, who, "A B both seven ties", na, nb, both, seven, seven-len(kept),
           "flips", flips, "original", counts(kept), "strict", counts(changed))
+    for j, i, cue, own, y, *_ in kept:
+        if cue*y < 0:
+            print("first linked miss B A rank", j+1, i+1, "changes ms", *map(float, (cue, own, y)))
+            break
 
 
 def run(data, screen):
