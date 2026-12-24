@@ -81,14 +81,10 @@ def verified(folder):
     return files
 
 
-def signals(bg, i):
+def schedules(i):
     rng = np.random.Generator(np.random.PCG64(42100 + i))
     a, c = [10.6 + np.r_[0, rng.uniform(0.75, 0.91, 34).cumsum()] for _ in range(2)]
     u, v = rng.random((2, 35))
-    band = acoustic.butter(3, [1900, 7400], fs=FS, btype="bandpass", output="sos")
-    noise = np.median(abs(acoustic.sosfilt(band, bg[:, 0]))) / 0.67449
-    z = np.arange(-56, 56)
-    w = 14 * noise * np.cos(2 * np.pi * 3150 * z / FS) * np.exp(-0.5 * (z / 10) ** 2)
     other = {
         "two": c + 0.223,
         "fixed": a + 0.223,
@@ -99,12 +95,21 @@ def signals(bg, i):
         for label, b in other.items():
             if p == 1 and label == "slow":
                 continue
-            x = bg.copy()
-            for axis, ts in [(1, a[u < p]), (3, b[v < p])]:
-                for t in ts:
-                    for ch in range(4):
-                        x[round(t * FS) + z - 5 * (ch == axis), ch] += w
-            yield label + ("-full" if p == 1 else ""), x
+            yield label + ("-full" if p == 1 else ""), a[u < p], b[v < p]
+
+
+def signals(bg, i):
+    band = acoustic.butter(3, [1900, 7400], fs=FS, btype="bandpass", output="sos")
+    noise = np.median(abs(acoustic.sosfilt(band, bg[:, 0]))) / 0.67449
+    z = np.arange(-56, 56)
+    w = 14 * noise * np.cos(2 * np.pi * 3150 * z / FS) * np.exp(-0.5 * (z / 10) ** 2)
+    for label, a, b in schedules(i):
+        x = bg.copy()
+        for axis, ts in [(1, a), (3, b)]:
+            for t in ts:
+                for ch in range(4):
+                    x[round(t * FS) + z - 5 * (ch == axis), ch] += w
+        yield label, x
 
 
 def path(events, axis):
@@ -132,6 +137,21 @@ def drifting(x, y):
         if (z[4:] < z[:-4] + 0.025).any():
             return True
     return False
+
+
+def timing_check():
+    """Post-score diagnostic, without the detector or acoustic gates."""
+    counts = {}
+    for i in range(43):
+        for name, a, b in schedules(i):
+            x, y = [v[(v >= 10.30) & (v < 39.70)] for v in (a, b)]
+            for offset in (0, 0.1, 0.2, 0.3, 0.4) if name.startswith("two") else (0,):
+                left = counts.setdefault((name, offset), [0, 0])
+                if not copy_lock(x, y + offset):
+                    left[0] += 1
+                    left[1] += int(not drifting(x, y + offset))
+    for key, value in counts.items():
+        print("timing", *key, *value)
 
 
 def decision(a):
@@ -222,4 +242,8 @@ if __name__ == "__main__":
     assert drifting(test, test + 0.223 + 0.003 * (test - 25)) and copy_lock(
         test, test + 0.223
     )
-    report(evaluate(Path(sys.argv[1])))
+    if len(sys.argv) != 2:
+        raise SystemExit("Specify a cache directory or --times")
+    if sys.argv[1] != "--times":
+        report(evaluate(Path(sys.argv[1])))
+    timing_check()
