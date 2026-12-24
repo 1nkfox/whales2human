@@ -118,3 +118,15 @@ from `dclde/2027/dclde_2027_killer_whales/` in the public NOAA bucket `noaa-pass
 
 The plan says that Miller and others "mostly saw" matching after the other whale had finished. The paper does not say that. It counts neighbouring calls of two whales
 within bouts, with gaps up to 19.6 s, and gives no number for overlapping ones. No rule or count depends on it. The text above is left as it was scored.
+
+## Second note, after the reviews, 24 December 2026
+
+The rules and the score stand as they were. Four things the text above does not say or gets wrong:
+
+- **Rule 6** uses a pair as soon as one near call exists. The minimum of five holds for the far calls only. With five near calls too: 39 of 164 pairs, ratio 0.77 (0.44 to 1.05), instead of 111 of 377, 0.88.
+- **Rule 4** loses five Iceland pairs that sit exactly on .2 s or .1 s to rounding in the program. With them 127 of 411, ratio 0.99.
+- **Licence.** The DCLDE file is named CC BY 4.0, but its text is CC BY-SA 4.0, and the US data catalogue says CC0.
+- **Closest work** leaves out Suchak and Noonan (2006, captive killer whales overlap less than chance), Grebner and others (2008, matched calls with located callers) and, for sperm whales,
+  [T-1297](../../theories/failed/join-opening-match.md), which counts copies among overlapping codas.
+
+"Copying of one call in ten or more is unlikely" in the decision table is too strong. See the [result page](../../theories/failed/orca-overlap.md).
