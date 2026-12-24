@@ -35,6 +35,8 @@ Both values describe the animal or how the tag sat, not its next move. A reader 
 
 **Two more read some ten seconds ahead through a clock, not by their own rule**, and are not counted. Two depth records [skip a few seconds](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/next-click.md#a-clock-that-is-11-seconds-off). On `sw15_091a` it is 11.23 s, and after it the depths listed in the click file belong to a later moment. On `sw15_078c` clicks and depths skip together, by 9 to 17 s, so after it the usual offset to the other two tags of 19 March is wrong.
 
+**Does anything merged rest on the late depths of `sw15_091a`?** No. [Of 144 commands run on both tables](clock-sweep/README.md), 51 print other numbers and none changes its verdict. The sweep was planned after this audit, before any program ran on the mended table.
+
 | | Rows | Score, before → after | Verdict |
 | --- | --- | --- | --- |
 | [T-1804](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/social-brake.md) and its parent LC-02 @siriusfreak | 10,484 of 255,554, all on `sw15_091a` after 6,432 s. Depth changes by 7 m (median). Not on the page yet | LC-02 −.003473 → −.003501. T-1804 −.004673 → −.004832 | Failed, as before |
