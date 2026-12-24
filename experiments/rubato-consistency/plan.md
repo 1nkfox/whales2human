@@ -235,3 +235,22 @@ counts. Retain differences from the comment. Standard library, Python
 ```sh
 python3 -I experiments/rubato-consistency/history.py "$F"
 ```
+
+### Missing-history diagnostic after first replay
+
+We got 570/630 with older history and 3/6 wins but gain .0024495
+versus about .0020 in the comment. The 60 cases without older history
+have no specified encoding in the comment. Keep log P fallback as
+primary. At .3 s only, also (a) add an availability flag alongside
+that fallback or (b) replace the missing older value by zero and
+include the flag. The latter is equivalent to any constant plus a
+flag with an intercept. This checks sensitivity to missingness,
+not which coding the reviewer used. Retain all outcomes. Compare
+equal-date gains, exact intervals, date wins and pooled gains for H
+in each case. No further adjustments. Check that moving a positive
+target to .001 s *before* its marked onset changes its decision,
+as a positive control on the exact-cutoff assertion. Run
+
+```sh
+python3 -I experiments/rubato-consistency/history_check.py "$F"
+```
