@@ -27838,6 +27838,7 @@ python3 -I $E/after.py "$D/S782M.csv" "$D/pacific_coda_data.csv" "$D/DominicaCod
 python3 -I $E/longer.py "$D/S782M.csv"
 python3 -I $E/last-year.py "$D/S782M.csv"
 python3 -I $E/elsewhere.py "$D/S782M.csv" "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv"
+python3 -I $E/by-chance.py "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv"
 python3 -I $E/check.py "$D/S782M.csv" "$D/pacific_coda_data.csv"
 ```
 
