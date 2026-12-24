@@ -54,6 +54,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @weals-theater · [#1878](https://github.com/DenisSergeevitch/whales2human/pull/1878) · No discovery changed. [Fixed-phase peaks passed in 7 of 15 HAT files and none of the 11 planned files](theories/failed/buoy-second.md). The eleven-file prediction failed, but the HAT extension supports retaining a diagnostic. The instrument source remains unverified.
 
+*Reviewed 2026-12-23 in [#1964](https://github.com/DenisSergeevitch/whales2human/pull/1964) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Common scale drift or relative tempo convergence](theories/failed/tempo-drift-convergence.md) failed its direct expected-magnitude AR(1) comparison on reused S01 dialogue dates (−0.00844 log units, 7/10 dates positive); the one-tag-per-date sensitivity was also negative. A common multiplicative scale change cancels from the role difference, but these local labels do not establish identified callers or listening. Review clarified run-then-date weighting of circular shifts (+0.01717; canonical +0.01163; neither diagnostic preserves time trend) and noted the 2016-05-12 six-transition run (Q_abs −0.17934); omitting that date gives +0.01055 on 7/9 dates, while the frozen full-sample failure stands. No new encounters or progress check.*
+
 *Reviewed 2026-12-23 in [#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the test of the shape of the push is unchanged with a fairer chance level, 24 of 28 rests, and 14 of 18 without 10 April 2015.*
 
 2026-12-23 · @weals-theater · [#1899](https://github.com/DenisSergeevitch/whales2human/pull/1899) · No discovery changed. [Different coda types ranked recordings alike on 58.90% of date-balanced comparisons in Dominica](theories/current/dominica-tempo.md). The result depends on date weighting, with no identified listener or independent form assignment.
@@ -89,6 +91,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1794](https://github.com/DenisSergeevitch/whales2human/pull/1794). No discovery changed and the progress bar is unchanged. [Calls broken off and started again](theories/failed/slips.md): not shown.*
 
 2026-12-23 · @weals-theater · [#1922](https://github.com/DenisSergeevitch/whales2human/pull/1922) · No discovery changed. [Caribbean click patterns ranked recordings alike on 55.41% of date-balanced comparisons](theories/current/caribbean-orders.md). The survey transfer uses relative gap patterns as a proxy for assigned types and cannot identify a recipient.
+
+*Reviewed 2026-12-23 by @SeiOkami in [#1965](https://github.com/DenisSergeevitch/whales2human/pull/1965). No discovery changed and the progress bar is unchanged. [Conditional error modes in the Hawaii coda finder](theories/failed/hawaii-error-mode.md): the planned made-versus-real `other_run`/`changed` prediction failed (matched OR 0.959; 3/5 encounter ratios above 1). This is a descriptive reanalysis of five reused encounters; the released aggregate cells do not retain insertion or minute IDs.*
 
 *Reviewed 2026-12-23 in [#1793](https://github.com/DenisSergeevitch/whales2human/pull/1793). No discovery changed and the progress bar is unchanged. [Hunting click gaps and the phase of the stroke](theories/current/click-stroke.md): the tie exists, its cause is open. No calls between whales are involved.*
 2026-12-23 · @weals-theater · [#1876](https://github.com/DenisSergeevitch/whales2human/pull/1876) · No discovery changed. [Louder May pulses showed no 50 μs lead against either waveform landmark](theories/failed/mark-walk.md). The prediction failed on reused data.
@@ -3392,3 +3396,6 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 2026-12-23 · [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800) · No discovery changed. [T-426 · Stroke replay](theories/failed/stroke-replay.md) found both losses in 4/8 stable cases (4/7 post hoc without overdue line 741). The rejection is fragile and neither sensor independently records the fluke.
 
 2026-12-24 · [#2470](https://github.com/DenisSergeevitch/whales2human/pull/2470) · @Shalimov04 · No discovery changed. [Motion at search clicks](theories/failed/click-motion.md) missed both thresholds for identifying the listing tag. The 3/7 agreements with #1338 cannot establish who clicked.
+
+*Reviewed 2026-12-23 in [#1962](https://github.com/DenisSergeevitch/whales2human/pull/1962). No discovery changed. [One adjacent exchange](theories/failed/restart-exchange.md) can change two performance checks on reused records. Actual label errors and arrivals remain unverified. No progress check passed.*
+
