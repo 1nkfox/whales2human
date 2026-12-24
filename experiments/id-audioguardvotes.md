@@ -71,8 +71,7 @@ labels enter the vote audit only for evaluation, but the upstream
 catalogue already depends on them. Neither the catalogue nor the
 query sample supports an open-search accuracy estimate.
 
-Run with sibling study directories audioabsent, audiopeakcut, audioscreen
-(d85428cce) and audioguardreject (0d75c01c7) under research-id-*.
+Use the local audioabsent, audiopeakcut and audioguardreject tables. Save [audioscreen clips](https://github.com/alitsvin/whales2human/blob/30d757392f5c7cfdbdda9a11001efc344d3a5448/experiments/id-audioscreen-clips.csv) and [components](https://github.com/alitsvin/whales2human/blob/9b268fb332c15303455960873776184ffd7c496f/experiments/id-audioindependence-components.csv) under `../inputs/`.
 The script checks input hashes. Data credit to the Dominica Sperm Whale
 Project via Paradise et al. [S07](../SOURCES.md#s07-wham-clips) and
 Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues).
