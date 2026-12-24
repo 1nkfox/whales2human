@@ -49,7 +49,7 @@ def diagnostics(t, a, b, left, right):
     bouts = np.split(np.arange(len(t)), np.flatnonzero(np.diff(t) > 1) + 1)
     bins = t // 10
     print("bouts", len(bouts), "unique times", len(np.unique(t)))
-    print("bins from -1 ms", [round(float(spearmanr(u, v).statistic), 4)
+    print("bins from -1 ms", [round(float(spearmanr(u, v).statistic), 8)
                                for u, v in zip(left.T, right.T)])
     ratio = np.log(a / b)
     for name, z in [("A", a), ("B", b), ("min", np.minimum(a, b)),

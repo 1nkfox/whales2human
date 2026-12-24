@@ -43,8 +43,8 @@ Both 16/21 point estimates miss the post hoc .30 floor. Only the B-higher score 
 We screened 88 features on these data. The selected bin has the largest positive pooled rho of 14 bins in 16/21. Selection can inflate apparent agreement. Each column gives the start in ms of a 1 ms bin.
 
 | Files | -1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 15/19 | .118 | .114 | .346 | .345 | .714 | -.063 | .421 | .863 | .446 | .097 | .623 | .688 | .522 | .748 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 15/19 | .118 | .114 | .345 | .345 | .714 | -.063 | .421 | .863 | .446 | .097 | .623 | .688 | .522 | .748 |
 | 16/21 | -.047 | -.186 | -.624 | -.844 | .328 | -.567 | -.844 | .392 | .144 | -.624 | -.053 | .572 | -.467 | -.472 |
 
 At 1,500 m/s the delay would correspond to 15 to 16.5 m of extra path. A surface return or a later pulse near twice the internal pulse interval is possible. Neither was measured. A mixture of recording geometries, different sources, noise or restricted range after splitting could all contribute. We retire the use of pooled agreement alone to justify this feature. [Pulse views](../../discoveries/pulse-views.md), [wearer attribution](wearer-physics.md) and [PR 1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) concern related but different measurements. This test does not alter those findings. A new test needs independent encounters and source locations verified without the energy feature.
