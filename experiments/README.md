@@ -825,6 +825,19 @@ python3 -I experiments/ascent-descent-click-pace/check.py --data-dir "$DATA" --p
 
 Expect primary all-band `mean_delta = −0.0242` (`[−0.0425, −0.0050]`, `p = .0129`, 117 tags; frozen `FAILED_NULL`), strict transit (`z <= 0.75 z_max`) `−0.1000` (`−9.51%`, `p = .0001`, 107 tags), post hoc pooled bottom `+0.0067` (`+0.67%`, `p = .5838`), post hoc speed-matched + strict transit `−0.1024` (`−9.73%`, `p = .0001`, 101 tags), per-region all-band/transit/bottom breakdowns, and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9` across all 26 checks).
 
+
+## T-2465 · Out-of-sample replication of transit-column click pace (`S299R` + `S744A`)
+
+[Failed replication](../theories/failed/transit-click-pace-replication.md) · [Plan](transit-click-pace-replication/plan.md) · [Primary scorer](transit-click-pace-replication/score.py) · [Independent checker](transit-click-pace-replication/check.py). Place the pinned [S299R](../SOURCES.md#s299r-regular-search-trains) (`Supplement_data.csv` or `s299r_supplement.csv`) and [S744A](../SOURCES.md#s744a-azores-click-trains) (`sw17_196a_data.mat`) files in `$DATA` outside the checkout. Both scripts verify SHA-256 digests before scoring.
+
+```sh
+python3 -I experiments/transit-click-pace-replication/score.py --self-test
+python3 -I experiments/transit-click-pace-replication/score.py --data-dir "$DATA" --out results.json
+python3 -I experiments/transit-click-pace-replication/check.py --data-dir "$DATA" --primary-json results.json
+```
+
+Expect `S299R` (`label == 'RC'`, excl. 21 `BUZZ` rows) strict transit `+0.0330` (`[−0.1228, +0.2203]`, `p = .766`, 12 tags; secondary all-band `+0.1833`, `p = .014`), `S744A` (1 whale) strict transit `+0.0878` (`[−0.0046, +0.1913]`, `p = .109`, 20 dives; secondary all-band `+0.1535`, `p = .0001`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
