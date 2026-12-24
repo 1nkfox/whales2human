@@ -29,3 +29,6 @@ hunts change places only within the same stretch, so slow changes of hunt length
   listener 4405910 at 3 to 20 km: 66 cases, -0.2 min; hunts 207, median 19.3
   listener 4405922 at 3 to 20 km: 9 cases, +1.1 min; hunts 9, median 30.4
 near less 3 to 20 km, 3 to 15 min apart: -0.71 min, chance spread 0.79, one-sided p 0.196
+the same whales when under 3 or 5 km apart: a second group, but few cases
+  under 3 km, any start, 37 cases: effect +1.03, chance spread 0.94, p 0.8655
+  under 5 km, any start, 88 cases: effect -0.31, chance spread 0.54, p 0.2795

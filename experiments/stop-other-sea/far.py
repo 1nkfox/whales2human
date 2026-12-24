@@ -77,3 +77,9 @@ a, b = s.Group(close), Far(3, 20)
 diff = a.score(a.length) - b.score(b.length)
 null = np.array([a.score(a.dealt(rng)) - b.score(b.dealt(rng)) for _ in range(1999)])
 print(f"near less 3 to 20 km, 3 to 15 min apart: {diff:+.2f} min, chance spread {null.std():.2f}, one-sided p {(1 + (null <= diff).sum()) / 2000:.3f}")
+
+print("the same whales when under 3 or 5 km apart: a second group, but few cases")
+for high in (3, 5):
+    g = Far(0, high, near=0, far=600)
+    real, null = g.score(g.length), np.array([g.score(near_deal(g, 6)) for _ in range(1999)])
+    print(f"  under {high} km, any start, {len(g.cases(g.length))} cases: effect {real - np.nanmean(null):+.2f}, chance spread {np.nanstd(null):.2f}, p {(1 + (null <= real + 1e-9).sum()) / 2000:.4f}")

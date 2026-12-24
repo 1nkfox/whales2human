@@ -1,12 +1,12 @@
 # T-2477 · Once a companion has finished its hunt, does a whale end its own sooner? Four whales of another sea
 
-**By about a minute, as planned.** Four sperm whales of the Gulf of California kept near each other for up to two days. When one had finished a hunt, another that was still hunting stopped 1.4 minutes sooner than in its own other hunts that got as old (83 cases, p = .004). The two hunts had begun 3 to 15 minutes apart, as in the lead of [T-1229](companion-stop.md) from other seas.
+**Perhaps, by half a minute to a minute.** Four sperm whales of the Gulf of California kept near each other for up to two days. When one had finished a hunt, another that was still hunting stopped 1.4 minutes sooner than in its own other hunts that got as old (83 cases, p = .004). The two hunts had begun 3 to 15 minutes apart, as in the lead of [T-1229](companion-stop.md) from other seas. By the rule fixed before the score this is **repeated, as timing**.
 
-**This is timing, not hearing.** There is no sound in these records. The whales may follow each other, or go by something both notice.
+**We hold it lower than the rule does.** The planned chance deals out hunts that would sometimes run past the whale's own next dive, 10 to 19% of them. @NikitaZhidkov found this fault in the same kind of test on the same whales ([#2405](https://github.com/DenisSergeevitch/whales2human/pull/2405)). If every dealt hunt must fit, 1.1 minutes are left (p = .011). If it must also leave 5 minutes of rest, 0.5 (p = .12). That last chance is too strict, since the next dive depends on when the hunt ended. The truth lies between.
 
-**Part of it is not about company.** Hunts get longer and shorter over the hours. Whales 3 to 20 km apart, begun at any time, show 1.3 minutes too (p = .001), and lose it once hunts are compared only within the same 6 hours (0.3 minutes, p = .25). Near whales keep 0.9 minutes in the planned band (p = .03) and 0.9 at any start (p = .0005).
+**A second group does not show it.** Other tagged whales of that sea were under 3 km apart for 37 cases at any start. They stopped 1.0 minute *later* (p = .87 for sooner). The test is weak, its chance spreads by 0.9 minutes.
 
-**The lead itself is not confirmed.** It said 5.7 minutes, and only for hunts begun 3 to 15 minutes apart. Here it is a quarter of that, and hunts begun under 3 minutes apart show it as well (1.5 minutes, p = .02). What the two studies share is the overall figure: 1.3 minutes there, 1.1 here.
+**This is timing, not hearing.** There is no sound in these records. The lead itself, 5.7 minutes and only for hunts begun 3 to 15 minutes apart, is not confirmed: hunts begun under 3 minutes apart show it too (1.5 minutes, p = .02).
 
 @Danikanik · [#2477](https://github.com/DenisSergeevitch/whales2human/pull/2477). Plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](https://github.com/Danikanik/whales2human/blob/b46f83915/experiments/stop-other-sea/plan.md)
 · [output](../../experiments/stop-other-sea/output.txt) · [replay](../../experiments/README.md#stop-other-sea)
@@ -28,7 +28,7 @@ Both steps of the rule pass, so the verdict is **repeated, as timing**. The scor
 
 ## Trying to break it
 
-All of this was chosen after the score ([attack.py](../../experiments/stop-other-sea/attack.py), [shape.py](../../experiments/stop-other-sea/shape.py), [far.py](../../experiments/stop-other-sea/far.py)).
+All of this was chosen after the score ([feasible.py](../../experiments/stop-other-sea/feasible.py), [attack.py](../../experiments/stop-other-sea/attack.py), [shape.py](../../experiments/stop-other-sea/shape.py), [far.py](../../experiments/stop-other-sea/far.py)).
 
 | Hunts change places only within | Near, 3 to 15 min apart | Near, any start | 3 to 20 km, any start |
 | --- | ---: | ---: | ---: |
@@ -37,16 +37,25 @@ All of this was chosen after the score ([attack.py](../../experiments/stop-other
 | 6 hours | −0.9, p .034 | −0.9, p .0005 | −0.3, p .25 |
 | 4 hours | −0.9, p .052 | −0.9, p .002 | −0.2, p .31 |
 
+- **Hunts that must fit before the next dive** ([feasible.py](../../experiments/stop-other-sea/feasible.py)):
+
+| | 3 to 15 min apart | the same, not ending within 2 min | any start |
+| --- | ---: | ---: | ---: |
+| any dealt hunt | −1.4, p .004 | −1.3, p .015 | −1.1, p .0005 |
+| must fit | −1.1, p .011 | −1.0, p .036 | −1.0, p .0005 |
+| must fit and leave 5 min of rest | −0.5, p .12 | −0.3, p .22 | −0.6, p .018 |
+
+- **Part of it is slow change.** Hunts get longer and shorter over the hours. Whales 3 to 20 km apart show 1.3 minutes at any start and lose it once hunts are compared within 6 hours. Near whales keep 0.9 (table above).
 - **The second step of the rule is weaker than it looks.** Within 6 hours, and without hunts that end within 2 minutes of each other, the planned band has p .085. Any start has .008.
 - **Near is not shown to differ from far.** In the planned band the direct comparison gives −0.7 minutes, p .20.
 - **It starts just before the end.** At any start, counted from 3 minutes before the companion's end, the effect is still there (−0.7, p .013), from 5 minutes it fades (−0.2, p .20), from 10 it is gone. That speaks against a long shared schedule, but it is no clean answer to the end either.
-- **They finish close together somewhat more often.** 36 pairs of hunts ended within 2 minutes of each other, about 22 by chance. [T-1565](../failed/together-again.md) had seen this. Without them the effect at any start stays.
+- **They finish close together somewhat more often.** 36 pairs of hunts ended within 2 minutes of each other, about 22 by chance. [T-1565](../failed/together-again.md) had seen this, and #2405 asks if it is more than going down together. Without them the effect at any start stays.
 - **Who follows.** At any start, listeners that began later stop sooner (−1.3 minutes, p .001), those that began earlier hardly do (−0.2, p .32). We did not test the difference.
 - **Old hunts show little.** With hunts at least 10 minutes old the planned score is −0.5 minutes (p .26, 52 cases).
 - Whole records slid against each other by up to 40 minutes, 2 hours or 6 hours: p .0015 to .0065. A [second program](../../experiments/stop-other-sea/recount.py) gives the same 83 cases and −1.42 minutes, p .004. Claude wrote both.
 
 ## What would settle it
 
-New near pairs with sound, where the last click and the climb come apart. If a listener stops after silence, and not when a companion climbs while still clicking, it may be hearing. Until then this says only that near whales end their hunts closer together than their own habits explain.
+New near pairs with sound, where the last click and the climb come apart. If a listener stops after silence, and not when a companion climbs while still clicking, it may be hearing. Until then this says only that near whales may end their hunts closer together than their own habits explain.
 
 **Limits.** One group of four whales on one occasion, and about ten tests here had used it. The hunts are reckoned from depth with fixed times to the first and last click.
