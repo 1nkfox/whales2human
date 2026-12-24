@@ -2,7 +2,7 @@
 
 **The Pacific result held in a planned test on other whales.** Sperm whales call in short groups of clicks. In the Pacific, whales that ended their five-click calls on a longer gap than others of their clan ended their six-click calls on a longer gap too ([T-1650](count-rhythm.md), link +.62). A link of 0 means the two have nothing to do with each other, 1 means they always go together. In 30 groups of whales, 23 from the Caribbean and 7 from Greece, the link is **+.53** (95% +.20 to +.75, p .003). The rule was public before the score. We expected about +.55 if the Pacific result were general and 0 if it were luck.
 
-**What makes the link is open.** It may belong to the group, to the day, to one talkative whale, or to the way a day was marked. The link also rests on few groups. Our first version said "mainly on the same day". That was wrong for the Caribbean and is [withdrawn](#correction-24-december-2026).
+**What makes the link is open.** It may belong to the group, to the day, to one talkative whale, or to the way a day was marked. **Much of it, perhaps all, is which kinds of call a group uses**, and not a shared way of ending the same kind ([below](#which-kinds-or-how-the-same-kind-ends), found by @crimeacs). The link also rests on few groups. Our first version said "mainly on the same day". That was wrong for the Caribbean and is [withdrawn](#correction-24-december-2026).
 
 This is about how calls are built. It says nothing about meaning or about listeners.
 
@@ -107,9 +107,24 @@ With three calls of each length there are 76 dates and the link is +.50. Without
 | First gap instead of last | +.46, p .002 | The whole outline is shared |
 | Speed | +.67, p .0004 | Speed is shared even more, as known |
 
+## Which kinds, or how the same kind ends?
+
+@crimeacs [asked this in review](https://github.com/DenisSergeevitch/whales2human/pull/2603#issuecomment-8030987664). Groups of one clan can differ in two ways. They can use other *kinds* of five and six, or they can end the *same* kind later. Only the second is a shared way of ending a call. We split each call into the mean of its kind within the clan and the rest, and scored both parts (after the score, [program](../../experiments/five-six-elsewhere/kinds.py), [output](../../experiments/five-six-elsewhere/kinds.txt)).
+
+| Our 30 groups, kinds found by clustering | Which kinds are used | Same kind, ended later |
+| --- | ---: | ---: |
+| 3 or 4 kinds for each click count | +.64 to +.68 (p below .001) | +.22 to +.49 (p .03 to .28) |
+| 5 or 6 kinds | +.53 to +.58 (p .001 to .003) | +.10 to +.22 (p .36 to .59) |
+| 8 or 10 kinds | +.53 to +.56 (p .002 to .003) | +.05 to +.16 (p .49 to .85) |
+
+- **The choice of kinds alone gives a link as large as the whole.** So the planned result needs no shared way of ending a call.
+- **A second part is not shown here.** @crimeacs, with another clustering, found it with 3 to 6 kinds (+.48 to +.60) and not with 10. In our split it is clear in one run of twelve. Fine kinds are partly made by the last gap, so they take this part away, and its absence is not shown either.
+- **In the Pacific** @crimeacs finds both parts with the authors' own types (+.47 and +.54). We have not repeated that.
+
 ## What a reader should believe
 
 - Groups that end their fives late for their clan also end their sixes late, in the Caribbean as in the Pacific. Seven Greek families lean the same way and are too few to settle it alone.
+- Groups that use slow-ending kinds of five also use slow-ending kinds of six. That alone can make the link. A shared way of ending the same kind is not shown in these groups.
 - Whether this belongs to the group, the day or a single whale is open. Do not use it to tell families apart.
 - A study that treats the number of clicks and the rhythm as two separate signals should hold the *group and the day* fixed.
 
