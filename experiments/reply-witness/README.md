@@ -115,6 +115,7 @@ python3 -I experiments/reply-witness/intervals.py --split "$D/split.csv"
 python3 -I experiments/reply-witness/plant.py
 python3 -I experiments/reply-witness/couplings.py "$D/split.csv"
 python3 -I experiments/reply-witness/check.py "$D/split.csv" --split
+python3 -I experiments/reply-witness/check.py "$D/split.csv" --local
 ```
 
 The split output path must be unused. [#2623](../number-scope/README.md)
@@ -245,3 +246,42 @@ hits. For each model take ten batches of 10,000, seeds
 [267,429,2720,block,60267,batch], block 0 for roles and 1 for chains.
 Check freedom to place point starts by reconstructing the windows at all
 eligible endpoints. Expect 5,398 and 4,666 lower-tail draws respectively.
+
+## Keeping only local dependence
+
+A further post hoc challenge to the 5% crossing. Use the independent
+#267 deletion fit above and the same 1,394 hit probabilities. The new
+rule fixes the joint distribution of the circle labels on **every**
+same-role block spanning at most H. It does not fix the distribution
+of non-overlapping windows.
+
+Within one recording and role, order origins. Let A(j) be the previous
+indices whose origins are at most H behind j. Sample the next bit from
+the circle law given the bits in A(j) only. The circle on this short
+block may start at zero because translating all its arcs together leaves
+the joint law unchanged. A(j) is a subset of the previous block ending
+at j−1, so by induction its distribution is already correct. The next
+draw restores the full law on A(j) plus j. Every required block lies
+in one of these. Hence all marginal probabilities and all constraints
+against a covered hit hold. Independent draws across roles are allowed
+only because this check omits the fixed starts and cross-role constraints.
+
+Among extensions of these **full local laws**, this gives the unique
+maximum-entropy distribution of the binary labels. By the chain rule,
+joint entropy is the sum of each label's entropy conditional on its
+entire past. Conditioning just on A(j) can only increase each term and
+gives a fixed upper bound. The construction attains it. Equality requires
+the same conditional probabilities on every history of positive mass.
+Unreachable histories do not affect the distribution. This statement
+does not extend to marginal probabilities alone or to physical event times.
+
+[check.py](check.py) uses exact fractions for the local tables, then
+samples with the same batch convention as above and block code 2.
+The newest bit is least significant. A first prototype of the separate
+integer implementation reversed that order and failed its consistency
+check before scoring. After correction it used integer arc lengths
+on the retained 664 rows only, seed [267,2720,91043,1], 25 batches of
+4,000. The two implementations agree within simulation error. For the
+three rates from check.py (role, chain, local), use exact two-sided
+binomial intervals at 1−.05/3. This exploratory comparison is separate
+from the four fresh rates in the first implementation.

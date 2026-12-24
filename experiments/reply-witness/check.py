@@ -229,7 +229,40 @@ def run(k, records, counts, strict=False):
     return d | {'later_'+key: v for key,v in later.items()}
 
 
-def check_split(records, counts):
+def local_steps(ends, prob):
+    """Preserve the circle law within every set of origins spanning at most 10 s."""
+    from fractions import Fraction as F
+    previous = {0: F(1)}
+    for j, t in enumerate(ends):
+        start = next(i for i in range(j+1) if ends[i]+10 >= t)
+        mask = (1 << (j-start))-1  # newest answer in the low bit
+        q = [F(float(p)) for p in prob[start:j+1]]
+        left = [F(0)]
+        for a, b in zip(q, q[1:]):
+            left.append(left[-1]+max(0, a-b))
+        assert left[-1] <= q[0]
+        right = [a+b for a, b in zip(left, q)]
+        edges = sorted({0, 1, *(v % 1 for v in left+right)})
+        law = defaultdict(F)
+        for lo, hi in zip(edges, edges[1:]):
+            state = 0
+            for r, p in zip(right, q):
+                state = 2*state + ((r-hi) % 1 < p)
+            law[state] += hi-lo
+        prior = defaultdict(F)
+        for state, mass in previous.items():
+            prior[state & mask] += mass
+        table = np.full(mask+1, np.nan)
+        for state, mass in prior.items():
+            hit = law.get(2*state+1, F(0))
+            assert mass == hit + law.get(2*state, F(0))
+            table[state] = float(hit/mass)
+        assert sum(law.values()) == 1 and sum(v for k, v in law.items() if k & 1) == q[-1]
+        previous = law
+        yield mask, table
+
+
+def check_split(records, counts, local=False):
     """Post hoc verification of the T-2623 deletion with a separate fit and random stream."""
     d = inventory(267, records, counts, DEV)
     z = replay(267, d, counts)
@@ -239,13 +272,25 @@ def check_split(records, counts):
     offset = brentq(lambda b: expit(eta+b).mean() - d['y'].mean(), -30., 30.)
     q = 1-expit(eta+offset)
     print(len(q), keep.sum(), obs, offset)
-    for block in (0, 1):
+    steps = {}
+    for block in ((2,) if local else (0, 1)):
         low = 0
         for batch in range(10):
             rng = np.random.default_rng([267, 429, 2720, block, 60267, batch])
             yes = np.zeros((10000, len(q)), bool)
             for ix in by_group(d, ['rec', 'role']):
                 order = np.array(ix)[np.argsort(d['end'][ix])]
+                if local:
+                    if not batch:
+                        steps[order[0]] = list(local_steps(d['end'][order], q[order]))
+                    state = np.zeros(len(yes), int)
+                    for i, (mask, table) in zip(order, steps[order[0]], strict=True):
+                        state &= mask
+                        p = table[state]
+                        assert np.isfinite(p).all()
+                        yes[:, i] = rng.random(len(yes)) < p
+                        state = state*2 + yes[:, i]
+                    continue
                 cuts = np.flatnonzero(np.diff(d['end'][order]) > 10)+1 if block else []
                 for ids in np.split(order, cuts):
                     left = np.r_[0., np.maximum(0, -np.diff(q[ids])).cumsum()]
@@ -255,7 +300,7 @@ def check_split(records, counts):
             assert not covered(d, 10, yes).any()
             for chunk in np.array_split(yes, 100):
                 low += (estimate(z[keep], ~chunk[:, keep])[:, -1] <= obs).sum()
-        print('chain' if block else 'role', low, 'of 100000', flush=True)
+        print(('role', 'chain', 'local')[block], low, 'of 100000', flush=True)
 
 
 if __name__ == '__main__':
@@ -264,10 +309,11 @@ if __name__ == '__main__':
     options = cli.add_mutually_exclusive_group()
     options.add_argument('--strict', action='store_true')
     options.add_argument('--split', action='store_true', help='T-267 deletion on the pinned split table only')
+    options.add_argument('--local', action='store_true', help='T-267 with active-window history only')
     args = cli.parse_args()
-    if args.split:
+    if args.split or args.local:
         SHA = 'b7013c22dbb8baaf3d834ede29ca33bfa72933671dab76d5a277df52e5b1a1d2'
-        check_split(*read(args.source))
+        check_split(*read(args.source), local=args.local)
         raise SystemExit
     records, counts = read(args.source)
     for k in TESTS:

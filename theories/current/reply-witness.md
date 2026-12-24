@@ -145,6 +145,26 @@ roles and retained cues together. The difference shows that dependence
 matters for **this deletion**. It does not establish which generator
 fits a whale. The intervals describe random simulation error only.
 
+### Does overlap alone explain that crossing?
+
+**Further post hoc check.** Keep even the *joint* distribution on
+every group of same-role windows with origins at most ten seconds
+apart. Draw each label conditional only on the still overlapping
+history, including the ten-second boundary. Older labels can matter
+through those recent ones. This is the [maximum-entropy extension
+of those local laws](../../experiments/reply-witness/README.md#keeping-only-local-dependence).
+It makes no assumption about which whale was listening.
+
+With the same probabilities and comparison as the independent deletion
+replay, the local rule gives **4,365 of 100,000** slopes as low as
+observed. The three simultaneous 95% simulation intervals are 4.21–4.52%
+for the local rule, 4.51–4.83% for chains and 5.23–5.57% for whole
+roles. Another implementation gave 4,435 of 100,000 locally.
+Only the whole-role construction crosses 5% here. It ties windows
+that may be far apart. Compatibility by itself therefore cannot tell
+us to reopen #267. On new encounters, measure how residual dependence
+persists between separated windows before choosing that construction.
+
 ## Ten tests that reuse the same reply
 
 Hold the original target assignments fixed. If two questions point to
