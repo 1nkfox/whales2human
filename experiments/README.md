@@ -48885,3 +48885,26 @@ Expect ok, 24/8/78/48/0 nominal links, 25 matches, 9 controls and +0.19245° con
 
 [Plan, two implementations, input hashes and exact replay commands](pacific-day-social-context/README.md). Reuse S02 and the CC BY 4.0 socializing workbook (file 66519251) only by exact date and region. Expect 48 eligible dates, equal-year MSE .05855542 → .06072538, 0/5 years improved, 130/199 shuffled gains at least observed. No movement or independent caller assignment.
 
+
+## T-2577 · Switches in bearing drift
+
+[Prediction and split](bearing-reversal/plan.md) · [Failed prediction](../theories/failed/bearing-reversal.md) · [Expected output by block](bearing-reversal/results.txt)
+
+Run from the repository root with Python 3.12 and NumPy 2.3.5. The programs
+use only [season-forecasts.csv](adeon/season-forecasts.csv) and
+[later-forecasts.csv](adeon/later-forecasts.csv) from
+[T-1522](../discoveries/group-keeps-course.md). Both hashes are checked.
+No audio, downloads, external models or manual steps.
+
+```sh
+python3 -I experiments/bearing-reversal/score.py
+python3 -I experiments/bearing-reversal/score.py --cases
+python3 -I experiments/bearing-reversal/check.py
+```
+
+Expect 432 fit and 865 test rows. Adding the opposition flag saved
+−0.00147813 Brier units on 22 test blocks. The case list prints the
+input line, recording and cutoff, direction, stress subsets, switch,
+three probabilities and both error flags at 0.5. The last command
+checks counts and verifies that replacing later outcomes leaves the
+table forecasts unchanged.
