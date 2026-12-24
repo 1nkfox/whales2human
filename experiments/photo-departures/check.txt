@@ -27,3 +27,7 @@ last 5 of 15 min,  20 departures: 0.097  0.075
 last 5 of 15 min,  50 departures: 0.149  0.090
 last 5 of 15 min, 100 departures: 0.267  0.097
 last 5 of 15 min, 200 departures: 0.397  0.088
+
+new events, 5 min against earlier moments, leaving x0.115 as often: found in 0.69
+new events, 5 min against earlier moments, leaving x0.017 as often: found in 0.84
+new events, 5 min against earlier moments, leaving x0.457 as often: found in 0.35

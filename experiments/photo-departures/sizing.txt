@@ -44,40 +44,94 @@ new: no tagged whale dives within 2 minutes. Events: one camera assumed, all 81,
 Share of 2000 made-up samples with p up to .05
 sample                    codas   planted                               5 min, turned              5 min              1 min  length of silence
 one camera assumed, all   all     no effect                                      0.07               0.09               0.05               0.11
-one camera assumed, all   all     as T-1606, last 5 min x0.28                    0.69               0.70               0.13               0.62
+one camera assumed, all   all     x0.115, as T-1606                              0.90               0.91               0.16               0.84
+one camera assumed, all   all     x0.017, its low end                            0.98               0.98               0.19               0.97
+one camera assumed, all   all     x0.457, its high end                           0.44               0.46               0.10               0.42
 one camera assumed, all   all     0 in last min, x0.28 to 5 min                  0.87               0.90               0.42               0.95
-one camera assumed, all   all     half of it, last 5 min x0.5                    0.38               0.40               0.09               0.36
+one camera assumed, all   all     x0.28                                          0.69               0.70               0.13               0.62
+one camera assumed, all   all     x0.5                                           0.38               0.40               0.09               0.36
 one camera assumed, all   wearer  no effect                                      0.06               0.08               0.03               0.10
-one camera assumed, all   wearer  as T-1606, last 5 min x0.28                    0.60               0.63               0.07               0.56
+one camera assumed, all   wearer  x0.115, as T-1606                              0.86               0.87               0.07               0.81
+one camera assumed, all   wearer  x0.017, its low end                            0.96               0.97               0.04               0.96
+one camera assumed, all   wearer  x0.457, its high end                           0.39               0.43               0.06               0.40
 one camera assumed, all   wearer  0 in last min, x0.28 to 5 min                  0.77               0.83               0.18               0.89
-one camera assumed, all   wearer  half of it, last 5 min x0.5                    0.33               0.38               0.05               0.35
+one camera assumed, all   wearer  x0.28                                          0.60               0.63               0.07               0.56
+one camera assumed, all   wearer  x0.5                                           0.33               0.38               0.05               0.35
 one camera assumed, new   all     no effect                                      0.06               0.07               0.04               0.11
-one camera assumed, new   all     as T-1606, last 5 min x0.28                    0.50               0.54               0.06               0.49
+one camera assumed, new   all     x0.115, as T-1606                              0.75               0.77               0.05               0.73
+one camera assumed, new   all     x0.017, its low end                            0.90               0.91               0.03               0.90
+one camera assumed, new   all     x0.457, its high end                           0.31               0.35               0.06               0.35
 one camera assumed, new   all     0 in last min, x0.28 to 5 min                  0.69               0.76               0.14               0.85
-one camera assumed, new   all     half of it, last 5 min x0.5                    0.30               0.32               0.05               0.32
+one camera assumed, new   all     x0.28                                          0.50               0.54               0.06               0.49
+one camera assumed, new   all     x0.5                                           0.30               0.32               0.05               0.32
 one camera assumed, new   wearer  no effect                                      0.04               0.06               0.02               0.10
-one camera assumed, new   wearer  as T-1606, last 5 min x0.28                    0.40               0.47               0.02               0.45
+one camera assumed, new   wearer  x0.115, as T-1606                              0.64               0.69               0.01               0.67
+one camera assumed, new   wearer  x0.017, its low end                            0.82               0.86               0.01               0.85
+one camera assumed, new   wearer  x0.457, its high end                           0.27               0.32               0.03               0.33
 one camera assumed, new   wearer  0 in last min, x0.28 to 5 min                  0.56               0.65               0.03               0.75
-one camera assumed, new   wearer  half of it, last 5 min x0.5                    0.22               0.28               0.02               0.29
+one camera assumed, new   wearer  x0.28                                          0.40               0.47               0.02               0.45
+one camera assumed, new   wearer  x0.5                                           0.22               0.28               0.02               0.29
 cameras told apart, all   all     no effect                                      0.09               0.11               0.07               0.12
-cameras told apart, all   all     as T-1606, last 5 min x0.28                    0.68               0.67               0.16               0.57
+cameras told apart, all   all     x0.115, as T-1606                              0.88               0.88               0.21               0.79
+cameras told apart, all   all     x0.017, its low end                            0.97               0.97               0.23               0.93
+cameras told apart, all   all     x0.457, its high end                           0.45               0.46               0.13               0.38
 cameras told apart, all   all     0 in last min, x0.28 to 5 min                  0.83               0.85               0.43               0.87
-cameras told apart, all   all     half of it, last 5 min x0.5                    0.41               0.42               0.12               0.36
+cameras told apart, all   all     x0.28                                          0.68               0.67               0.16               0.57
+cameras told apart, all   all     x0.5                                           0.41               0.42               0.12               0.36
 cameras told apart, all   wearer  no effect                                      0.08               0.10               0.06               0.11
-cameras told apart, all   wearer  as T-1606, last 5 min x0.28                    0.59               0.61               0.11               0.50
+cameras told apart, all   wearer  x0.115, as T-1606                              0.81               0.82               0.13               0.73
+cameras told apart, all   wearer  x0.017, its low end                            0.94               0.94               0.13               0.88
+cameras told apart, all   wearer  x0.457, its high end                           0.39               0.42               0.10               0.37
 cameras told apart, all   wearer  0 in last min, x0.28 to 5 min                  0.75               0.79               0.26               0.80
-cameras told apart, all   wearer  half of it, last 5 min x0.5                    0.35               0.38               0.09               0.32
+cameras told apart, all   wearer  x0.28                                          0.59               0.61               0.11               0.50
+cameras told apart, all   wearer  x0.5                                           0.35               0.38               0.09               0.32
 cameras told apart, new   all     no effect                                      0.08               0.10               0.06               0.12
-cameras told apart, new   all     as T-1606, last 5 min x0.28                    0.45               0.49               0.09               0.43
+cameras told apart, new   all     x0.115, as T-1606                              0.66               0.68               0.09               0.61
+cameras told apart, new   all     x0.017, its low end                            0.82               0.84               0.09               0.79
+cameras told apart, new   all     x0.457, its high end                           0.30               0.33               0.08               0.30
 cameras told apart, new   all     0 in last min, x0.28 to 5 min                  0.61               0.65               0.17               0.69
-cameras told apart, new   all     half of it, last 5 min x0.5                    0.28               0.31               0.07               0.29
+cameras told apart, new   all     x0.28                                          0.45               0.49               0.09               0.43
+cameras told apart, new   all     x0.5                                           0.28               0.31               0.07               0.29
 cameras told apart, new   wearer  no effect                                      0.07               0.09               0.04               0.12
-cameras told apart, new   wearer  as T-1606, last 5 min x0.28                    0.40               0.43               0.05               0.41
+cameras told apart, new   wearer  x0.115, as T-1606                              0.57               0.62               0.05               0.59
+cameras told apart, new   wearer  x0.017, its low end                            0.72               0.76               0.05               0.70
+cameras told apart, new   wearer  x0.457, its high end                           0.26               0.30               0.05               0.28
 cameras told apart, new   wearer  0 in last min, x0.28 to 5 min                  0.50               0.58               0.10               0.61
-cameras told apart, new   wearer  half of it, last 5 min x0.5                    0.24               0.28               0.05               0.26
+cameras told apart, new   wearer  x0.28                                          0.40               0.43               0.05               0.41
+cameras told apart, new   wearer  x0.5                                           0.24               0.28               0.05               0.26
 
 If there were more events like the new ones, each with one known time. Codas of all whales, 5 min, against earlier moments (turned)
-  49 events: no effect 0.07 (0.05), as T-1606, last 5 min x0.28 0.48 (0.42), 0 in last min, x0.28 to 5 min 0.66 (0.58), half of it, last 5 min x0.5 0.26 (0.22)
-  98 events: no effect 0.10 (0.10), as T-1606, last 5 min x0.28 0.78 (0.78), 0 in last min, x0.28 to 5 min 0.93 (0.90), half of it, last 5 min x0.5 0.45 (0.44)
- 147 events: no effect 0.12 (0.12), as T-1606, last 5 min x0.28 0.91 (0.92), 0 in last min, x0.28 to 5 min 0.99 (0.99), half of it, last 5 min x0.5 0.64 (0.67)
- 196 events: no effect 0.11 (0.16), as T-1606, last 5 min x0.28 0.96 (0.98), 0 in last min, x0.28 to 5 min 1.00 (1.00), half of it, last 5 min x0.5 0.72 (0.78)
+  49 events  no effect                       0.07 (0.05)
+  49 events  x0.115, as T-1606               0.73 (0.68)
+  49 events  x0.017, its low end             0.83 (0.79)
+  49 events  x0.457, its high end            0.32 (0.29)
+  49 events  0 in last min, x0.28 to 5 min   0.66 (0.58)
+  49 events  x0.28                           0.48 (0.42)
+  49 events  x0.5                            0.26 (0.22)
+  60 events  x0.115, as T-1606               0.79 (0.77)
+  60 events  x0.28                           0.55 (0.52)
+  70 events  x0.115, as T-1606               0.86 (0.84)
+  70 events  x0.28                           0.60 (0.58)
+  80 events  x0.115, as T-1606               0.90 (0.89)
+  80 events  x0.28                           0.68 (0.68)
+  98 events  no effect                       0.10 (0.10)
+  98 events  x0.115, as T-1606               0.93 (0.95)
+  98 events  x0.017, its low end             0.99 (0.99)
+  98 events  x0.457, its high end            0.51 (0.54)
+  98 events  0 in last min, x0.28 to 5 min   0.93 (0.90)
+  98 events  x0.28                           0.78 (0.78)
+  98 events  x0.5                            0.45 (0.44)
+ 147 events  no effect                       0.12 (0.12)
+ 147 events  x0.115, as T-1606               1.00 (1.00)
+ 147 events  x0.017, its low end             1.00 (1.00)
+ 147 events  x0.457, its high end            0.66 (0.69)
+ 147 events  0 in last min, x0.28 to 5 min   0.99 (0.99)
+ 147 events  x0.28                           0.91 (0.92)
+ 147 events  x0.5                            0.64 (0.67)
+ 196 events  no effect                       0.11 (0.16)
+ 196 events  x0.115, as T-1606               1.00 (1.00)
+ 196 events  x0.017, its low end             1.00 (1.00)
+ 196 events  x0.457, its high end            0.78 (0.82)
+ 196 events  0 in last min, x0.28 to 5 min   1.00 (1.00)
+ 196 events  x0.28                           0.96 (0.98)
+ 196 events  x0.5                            0.72 (0.78)

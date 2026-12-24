@@ -94,3 +94,7 @@ print("\nMade-up calls in bouts, no effect. Found by mistake (5% is right): turn
 for w in (60, 300):
     for n in (20, 50, 100, 200):
         a, b = ring(n, w); print(f"last {w // 60} of 15 min, {n:3d} departures: {a:.3f}  {b:.3f}", flush=True)
+
+rng = np.random.default_rng(78); print()
+for k in (.115, .017, .457):
+    print(f"new events, 5 min against earlier moments, leaving x{k} as often: found in {share(k):.2f}", flush=True)

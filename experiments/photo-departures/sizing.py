@@ -4,6 +4,7 @@ python3 -I sizing.py PHOTOGRAPHS S19A DIVES DEPLOYMENTS      needs numpy. DIVES 
 """
 import csv, datetime, hashlib, html, re, sys, zipfile
 from collections import Counter, defaultdict
+from multiprocessing import Pool
 import numpy as np
 
 SHA = ["10b03068bc973250912de0b312e4845053d4be6cf3f2c62ac65d247fe7d1a30f", "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"]
@@ -18,8 +19,10 @@ ZERO = {"sw106a": hms("10:50:17"), "sw106b": hms("14:25:14"), "sw114a": hms("12:
         "sw133a": hms("9:46:51"), "sw133b": hms("9:46:51") + 109.3, "sw134a": hms("12:00:44")}
 GAP = {"2015-03-02": 149, "2015-03-19": 155, "2015-03-26": 155}     # seconds by which the other camera of these days reads early
 L, STEPS = 900, 180                                                   # seconds of record needed before a departure; places tried in the comparison
-EFFECT = {"no effect": lambda s: 1, "as T-1606, last 5 min x0.28": lambda s: .28 if s < 300 else 1, "0 in last min, x0.28 to 5 min": lambda s: 0 if s < 60 else .28 if s < 300 else 1,
-          "half of it, last 5 min x0.5": lambda s: .5 if s < 300 else 1}
+# how often a whale leaves within 1 minute of the last coda, and 1 to 5 minutes after it, against more than 5 minutes after it. T-1606's 18 rests give 0.115 (0.017 to 0.457), see rests.py
+EFFECT = {"no effect": (1, 1), "x0.28": (.28, .28), "0 in last min, x0.28 to 5 min": (0, .28), "x0.5": (.5, .5),
+          "x0.115, as T-1606": (.115, .115), "x0.017, its low end": (.017, .017), "x0.457, its high end": (.457, .457)}
+SHOW = [0, 4, 5, 6, 2, 1, 3]                                          # order of the rows. The position in EFFECT sets the seed
 
 
 def sheet(path):
@@ -128,7 +131,8 @@ class World:
             a = self.span[d]; w = np.array([y - x for x, y in a])
             while True:
                 x, y = a[self.rng.choice(len(a), p=w / w.sum())]; t = self.rng.uniform(x, y); q = self.silence(d, own, t)
-                if self.rng.random() < effect(q[0] if q else L):
+                since = q[0] if q else L
+                if self.rng.random() < (effect[0] if since < 60 else effect[1] if since < 300 else 1):
                     break
             out.append(([q] + ([self.silence(d, own, t + GAP[d] * self.rng.choice([-1, 1]))] if n == 2 else []), n))
         return out
@@ -161,6 +165,18 @@ def tie(path, a="sw133a", b="sw133b", near=.02):
     return np.median(x[(x >= x[i]) & (x <= x[i] + .2)]), n[i], far
 
 
+def ready(argv):
+    global DATA
+    DATA = load(*argv)[0]
+
+
+def cell(job):
+    seed, cases, own, effect, tries, extra = job; w = World(DATA, seed)
+    if not extra:
+        return w.power(cases, own, EFFECT[effect], tries)
+    return np.mean([w.power(cases + [cases[k] for k in w.rng.permutation(len(cases))[:extra]], own, EFFECT[effect], 1) for _ in range(tries)], 0)   # other days are added in every try
+
+
 if __name__ == "__main__":
     D, who = load(*sys.argv[1:5]); tries = 2000; sets = {}
     print("12 May 2016, from sounds on both tags: 133b began %.1f s after 133a (%d pairs of codas agree within 0.2 s, at most %d at any other shift)\n" % tie(sys.argv[2]))
@@ -184,12 +200,15 @@ if __name__ == "__main__":
     print("\nnew: no tagged whale dives within 2 minutes. Events:", ", ".join(f"{k} {len(v)}" for k, v in sets.items()))
     print(f"\nShare of {tries} made-up samples with p up to .05")
     print(f"{'sample':26s}{'codas':8s}{'planted':32s}" + "".join(f"{k:>19s}" for k in SCORE))
-    for i, (name, c) in enumerate(sets.items()):
-        for own in (False, True):
-            for j, (e, f) in enumerate(EFFECT.items()):
-                r = World(D, 100 * i + 10 * own + j).power(c, own, f, tries); print(f"{name:26s}{'wearer' if own else 'all':8s}{e:32s}" + "".join(f"{x:19.2f}" for x in r), flush=True)
+    names = list(EFFECT); one = [(d, 1) for d, _ in sets["cameras told apart, new"]]
+    rows = [(name, own, j) for name in sets for own in (False, True) for j in SHOW]
+    jobs = [(100 * list(sets).index(name) + 10 * own + j, sets[name], own, names[j], tries, 0) for name, own, j in rows]
+    more = [(m, j) for m in (1, 2, 3, 4) for j in SHOW]; jobs += [(900 + 10 * m + j, one * m, False, names[j], 1000, 0) for m, j in more]
+    few = [(n, j) for n in (60, 70, 80) for j in (4, 1)]; jobs += [(1000 + 10 * n + j, one, False, names[j], 2000, n - len(one)) for n, j in few]
+    with Pool(6, ready, (sys.argv[1:5],)) as pool:
+        out = pool.map(cell, jobs, 1)
+    for (name, own, j), r in zip(rows, out):
+        print(f"{name:26s}{'wearer' if own else 'all':8s}{names[j]:32s}" + "".join(f"{x:19.2f}" for x in r))
     print("\nIf there were more events like the new ones, each with one known time. Codas of all whales, 5 min, against earlier moments (turned)")
-    one = [(d, 1) for d, _ in sets["cameras told apart, new"]]
-    for m in (1, 2, 3, 4):
-        r = [World(D, 900 + 10 * m + j).power(one * m, False, f, 1000) for j, f in enumerate(EFFECT.values())]
-        print(f"{len(one) * m:4d} events: " + ", ".join(f"{e} {x[1]:.2f} ({x[0]:.2f})" for e, x in zip(EFFECT, r)), flush=True)
+    for (m, j), r in sorted(zip(more + [(n / len(one), j) for n, j in few], out[len(rows):]), key=lambda v: (v[0][0], SHOW.index(v[0][1]))):
+        print(f"{round(len(one) * m):4d} events  {names[j]:32s}{r[1]:.2f} ({r[0]:.2f})")
