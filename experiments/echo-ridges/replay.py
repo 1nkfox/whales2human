@@ -129,6 +129,22 @@ if __name__ == '__main__':
                 for start, n, hits, control in rows:
                     print(f'{i[int(start)]/FS:.4f} {int(n)} {int(hits)} {control:.4f}')
 
+                if a == "a15":
+                    # Post hoc sensitivity checks requested in review.
+                    delta = rows[:, 2] - rows[:, 3]
+                    draws = np.random.default_rng(2557).choice(delta, (100000, len(delta)))
+                    print("train bootstrap", np.quantile(draws.sum(axis=1), [.025, .975]))
+                    for g, gain in zip(groups, delta):
+                        if gain <= 0:
+                            continue
+                        steps = np.arange(len(g))
+                        tracks = np.column_stack([viterbi(z[g]) for z in (x, y)])
+                        slopes = np.polyfit(steps, tracks, 1)[0]
+                        adjusted = tracks - (steps - steps.mean())[:, None] * slopes
+                        hits = [np.count_nonzero(abs(adjusted[:, 0] -
+                                np.roll(adjusted[:, 1], k)) <= 2 + 1e-10)
+                                for k in steps]
+                        print("detrended", i[g[0]] / FS, slopes, hits[0], np.mean(hits[1:]))
         paths = np.vstack([np.column_stack([viterbi(x[g]), viterbi(y[g])]) for g in groups])
         print('both at lower edge', np.sum(np.all(paths == 0, axis=1)))
         ra, rb = lattice(left[2], i, True), lattice(right[2], j, True)
@@ -138,4 +154,6 @@ if __name__ == '__main__':
             u, v = [z[:, k:] / np.maximum(z[:, k:].max(1, keepdims=True), 1e-20)
                     for z in (ra, rb)]
             rows, variable = compare(u, v, groups, True)
+            print("ahead / behind", (rows[:, 2] > rows[:, 3]).sum(),
+                  (rows[:, 2] < rows[:, 3]).sum())
             print('residual', start, rows[:, 1:].sum(axis=0).round(4), 'variable', variable)
