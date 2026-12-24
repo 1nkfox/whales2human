@@ -104,7 +104,7 @@ if __name__ == "__main__":
         dev = S.load(sys.argv[3])
         site = lambda d: np.array([f[:3] + f.split()[1][:8] for f in d["file"]])
         both = np.isin(site(test), site(dev))
-        print(f"  dates of the test on which the plan had a recorder at the same place: {", ".join(sorted(set(site(test)[both].tolist())))}")
+        print(f"  dates of the test on which the plan had a recorder at the same place: {', '.join(sorted(set(site(test)[both].tolist())))}")
         print(f"  {both.sum()} whales and {both[S.pairs(test)[0]].sum()} pairs of the test")
         left = whole(~both)
         print(f"  without them: {len(left['left'])} whales, {len(S.pairs(left)[0])} pairs")
