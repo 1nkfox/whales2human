@@ -64,7 +64,7 @@ With the stricter anchor the lower end of "at least" is +0.13 in 2023, below the
 
 ## A test by the author of #2310: one track cut in two
 
-After this page @abarsegov [tested](https://github.com/DenisSergeevitch/whales2human/pull/2671#issuecomment-8042761453) the turn itself. The track of one whale is cut in two, and the parts are judged as if they were two tracks. The [plan](https://github.com/abarsegov/whales2human/blob/475cec12403/experiments/turned/plan.md) is theirs. We counted again from their table with our own program ([output](../../experiments/surely-other/parts.txt)) and get the same counts. The intervals differ by 0.1 at most.
+After this page @abarsegov [tested](https://github.com/DenisSergeevitch/whales2human/pull/2671#issuecomment-8042761453) the turn itself. The track of one whale is cut in two, and the parts are judged as if they were two tracks. The [plan](https://github.com/abarsegov/whales2human/blob/475cec12403/experiments/turned/plan.md) is theirs. We counted again from their table with our own program ([output](../../experiments/surely-other/parts.txt)) and get the same counts. The intervals in this table differ by 0.1 at most.
 
 | | Read as one | Read as two | Two for each one |
 | --- | ---: | ---: | ---: |
@@ -75,7 +75,7 @@ After this page @abarsegov [tested](https://github.com/DenisSergeevitch/whales2h
 
 By their count a quarter of the link needs 9.9%, half of it 19.6%. **So a spacing that changes within minutes does not make half of the link.** At the entrance alone a quarter is only just not excluded by time (upper end 10.3%), and excluded by loudness.
 
-**It does not clear the link, and they say so too.** The parts lie 3.3 minutes apart, 6.2 at most. The pairs of the link lie 12 to 90 minutes apart, and in that time a whale can turn much further. Their own output has the nearest thing to it: lone whales on nearly the same bearing in the next recording, 20 minutes later. Under 6 degrees 125 pairs are read as one and 21 as two, 17%. Some of the 21 are second whales. From 12 to 25 degrees, where most pairs are other whales and which their plan takes for comparison, 24 are read as two in a band twice as wide. From 6 to 12 degrees, a band as wide as the first, it is 16. So roughly 5 to 10 of the 21 may be one whale read as two, 4% to 8% with a wide margin, against the mark of 9.9%. At 20 minutes the question stays open.
+**It does not clear the link, and they say so too.** The parts lie 3.3 minutes apart, 6.2 at most. The pairs of the link lie 12 to 90 minutes apart, and in that time a whale can turn much further. Their own output has the nearest thing to it: lone whales on nearly the same bearing in the next recording, 20 minutes later. Under 6 degrees 125 pairs are read as one and 21 as two, 17%. Some of the 21 are second whales. From 12 to 25 degrees, where most pairs are other whales and which their plan takes for comparison, 24 are read as two in a band twice as wide. From 6 to 12 degrees, a band as wide as the first, it is 16. So roughly 5 to 10 of the 21 may be one whale read as two, 4% to 8% with a wide margin, against the mark of 9.9%. Of the 21, 16 are less than 3 degrees apart (against 85 read as one) and 5 from 3 to 6 (against 40). That fits one whale read as two, and just as well two whales that keep together. At 20 minutes the question stays open.
 
 ## Tried to break it
 

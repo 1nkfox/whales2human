@@ -91,5 +91,5 @@ for lab, group in (("all but 2022", sorted(names)), ("entrance, 2023 to 2025", [
             for y in T:
                 if 0.2 < y[0] - x[0] < 0.45:
                     a = O.turn(x[1] - y[1])
-                    N.setdefault(0 if a < 6 else 1 if a < 12 else 2 if a < 25 else 3, []).append(judge(x[3], y[3]))
-    print(f"  {lab:24s} " + "; ".join(f"{b} degrees: one {N.get(i, []).count(1)}, neither {N.get(i, []).count(0)}, two {N.get(i, []).count(-1)}" for i, b in enumerate(("under 6", "6 to 12", "12 to 25", "over 25"))))
+                    N.setdefault(0 if a < 3 else 1 if a < 6 else 2 if a < 12 else 3 if a < 25 else 4, []).append(judge(x[3], y[3]))
+    print(f"  {lab:24s} " + "; ".join(f"{b} degrees: one {N.get(i, []).count(1)}, neither {N.get(i, []).count(0)}, two {N.get(i, []).count(-1)}" for i, b in enumerate(("under 3", "3 to 6", "6 to 12", "12 to 25", "over 25"))))
