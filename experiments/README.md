@@ -51639,7 +51639,7 @@ Expect 187/377 for MARKOV_k from both programs and 30 SUPPORTED of 200 for WINDO
 
 ## Clicks after an earthquake
 
-[Result](../theories/failed/quake-silence.md) · [plan](quake-silence/plan.md) · [inputs](quake-silence/inputs.md) · [program](quake-silence/quake.py), [reader](quake-silence/reader.py), [score](quake-silence/score.py), [output](quake-silence/score.txt) · before the score: [counts](quake-silence/counts.txt), [trials](quake-silence/trial.txt), [planted clicks](quake-silence/plant.txt) · after it: [checks](quake-silence/check.txt), [recount](quake-silence/recount.txt), [days needed](quake-silence/need.txt) · second agent: [program](quake-silence/verify.py), [output](quake-silence/verify.txt) · after the review: [program](quake-silence/later.py), [output](quake-silence/later.txt). Python 3.12, numpy and scipy. `recount.py` needs the standard library only.
+[Result](../theories/failed/quake-silence.md) · [plan](quake-silence/plan.md) · [inputs](quake-silence/inputs.md) · [program](quake-silence/quake.py), [reader](quake-silence/reader.py), [score](quake-silence/score.py), [output](quake-silence/score.txt) · before the score: [counts](quake-silence/counts.txt), [trials](quake-silence/trial.txt), [planted clicks](quake-silence/plant.txt) · after it: [checks](quake-silence/check.txt), [recount](quake-silence/recount.txt), [days needed](quake-silence/need.txt) · second agent: [program](quake-silence/verify.py), [output](quake-silence/verify.txt) · after the review: [program](quake-silence/later.py), [output](quake-silence/later.txt), [sound files behind every scored time](quake-silence/files.csv). Python 3.12, numpy and scipy. `recount.py` needs the standard library only.
 
 From the tables in the repository, no download:
 
@@ -51656,4 +51656,4 @@ OMP_NUM_THREADS=1 python3 -I $E/later.py compare
 
 Expect `MAIN all heard, 5 minutes  days 18 against 65  rate x 1.20 (0.90 to 1.61)  p 0.270  halving excluded`. `score.py trial` takes about two minutes, the rest up to a minute each. Fixed seeds, no manual step.
 
-The full chain reads about 2.6 GB from the public archive, takes over an hour and needs `ffmpeg`. The commands are in the [plan](quake-silence/plan.md#commands). `CAT` is a folder with the four earthquake tables, `WORK` an empty folder outside the repository. `later.py plant` and `later.py loudest` read the sound too.
+The full chain reads about 2.6 GB from the public archive, takes over an hour and needs `ffmpeg`. The commands are in the [plan](quake-silence/plan.md#commands). `CAT` is a folder with the four earthquake tables, `WORK` an empty folder outside the repository. `later.py plant` and `later.py loudest` read the sound too. `python3 -I $E/files.py WORK`, after `quake.py index`, writes the list of files again. It reads only their heads, about a minute, and prints [files.txt](quake-silence/files.txt).

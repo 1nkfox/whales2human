@@ -9,7 +9,9 @@
 | hawaii-collapse-alltypes.csv | 2018-04-01 to 2018-09-30, latitude=19.4, longitude=-155.28, maxradiuskm=10, minmagnitude=4.5, any event type (the collapse of the Kīlauea summit) | `0a291c286b5405e6ca3c9d17d4786a0e608a1e4edb059dc8b48590d85b704f5c` |
 | marianas.csv | 2010-01-01 to 2019-12-31, latitude=15.2, longitude=145.6, maxradiuskm=400, minmagnitude=3, eventtype=earthquake | `6f7247cf78dfda12b3bd56b9a72cf9751df3687024dbcbc7a468ca01e2176912` |
 
-**Sound.** The list of files in `pifsc/audio/pipan_10/` has 53,492 entries, SHA-256 of our copy of the list `12ad881d1b608f675d475daa82c4f4c21fd24ad58c8165ae05d9a9ee33b38a92`. The sound itself is read by byte range and not kept, so there is no checksum of it.
+**Sound.** The list of files in `pifsc/audio/pipan_10/` has 53,492 entries, SHA-256 of our copy of the list `12ad881d1b608f675d475daa82c4f4c21fd24ad58c8165ae05d9a9ee33b38a92`. The sound itself is read by byte range and not kept, so there is no checksum of the pieces.
+
+**The files behind the score.** [files.csv](files.csv) names every FLAC file read for the 18 earthquakes and 71 made-up times of `after.csv`: full path in the bucket, size, the MD5 the archive lists (as listed, in base64, and in hexadecimal, as `md5sum` prints it), and the seconds of sound it gives before and after moment 0. 88 files, 39.2 GB in all. Made by [files.py](files.py) after the score, for the recount that @DenisSergeevitch [asked for](https://github.com/DenisSergeevitch/whales2human/pull/2694#pullrequestreview-6499024293). Its seconds agree with `before.csv` and `after.csv` for all 89 times ([output](files.txt)). For one of the 88 files we downloaded the whole file, and its MD5 is the listed one. To open one: `https://storage.googleapis.com/noaa-passive-bioacoustic/` and the path. The reader cannot reach the last 10 s or so of a file, because it cuts the sound at the points of the file's seek table.
 
 **Our tables.** SHA-256:
 
@@ -21,4 +23,4 @@
 0e6a7e08963ddf6f2bf9e71b938bd9aaa6b1273411238d7c1abbc806172db70e  after-made-up.csv
 ```
 
-After the score: `after.csv` `60d9856f52524e0e78083bb2e9f7fbe39b67182106155be0ba77e76402a3665e`, `pieces.csv` `6b5be302b9df2343230a1c3ed3e5a05b1ed256753944633d681752c39885b43a`.
+After the score: `after.csv` `60d9856f52524e0e78083bb2e9f7fbe39b67182106155be0ba77e76402a3665e`, `pieces.csv` `6b5be302b9df2343230a1c3ed3e5a05b1ed256753944633d681752c39885b43a`, `files.csv` `4185c83f781685d50d98c0030c1d6855b9f96c4d78b73e0768ca5676a3c64c06`.
