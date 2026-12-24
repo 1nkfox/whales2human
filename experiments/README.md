@@ -264,6 +264,16 @@ Expect [the season counts](gulf-codas-minutes.csv), [the hours](gulf-codas-hours
 | [gulf-codas-second.csv](gulf-codas-second.csv) | the 740 cards of the second look | what it shows, call, and how many of its two judges said yes |
 | [gulf-codas-7july.csv](gulf-codas-7july.csv) | the development day | as the table |
 
+### Screen-yield check on Gulf coda candidates
+
+Exploratory follow-up in [#1988](https://github.com/DenisSergeevitch/whales2human/pull/1988), owned by @SeiOkami. The [plan](gulf-coda-screen-control-plan.md) was committed before this reanalysis. It compares leave-one-encounter-out predictions of later accepted-coda rate from first-50-second screen yield with the mean accepted-coda rate of the other 35 encounters in each fold. The analysis uses all 40 selected hours, grouped into 36 encounters. It does not cover unselected hours or biological replication.
+
+```sh
+python -I experiments/gulf_coda_screen_control.py
+```
+
+The script verifies the four input SHA-256 hashes, then writes the encounter-level [result table](gulf-coda-screen-control-result.txt). Expect 78 two-judge accepted codas after second 50 (four more precede it), MSE 39.118 for the screen-yield model versus 38.314 for the mean rate of the other 35 encounters, a difference of +0.804. Strictly lower screen-model MSE was required; this criterion fails. A separate calculation using the normal equations recovers both values. This is exploratory on outcomes already reported by [T-1765](../theories/current/gulf-codas.md).
+
 ## T-1905 · Can an intervening direction help predict the rhythm of a returning direction off Hawaii?
 
 [Result and input versions](../theories/current/island-returns.md) · [Plan](island-returns/plan.md) · [Analysis](island-returns/run.py) · [Check](island-returns/check.py)
