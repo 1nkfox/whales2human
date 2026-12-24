@@ -39,6 +39,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
 
+*Reviewed 2026-12-24 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). No discovery changed. [T-NNNN](experiments/stale-quotes/README.md) read 300 sentences that point to corrected pages. Two are out of date, neither on a discovery page.*
+
 *Reviewed 2026-12-23 in [#1900](https://github.com/DenisSergeevitch/whales2human/pull/1900). No discovery changed and the progress bar is unchanged. [The turn of sleeping sperm whales](theories/failed/sleep-spin.md): no common side shown, exploratory. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1869](https://github.com/DenisSergeevitch/whales2human/pull/1869). No discovery changed and the progress bar is unchanged. [The right side of killer whales at depth](theories/current/orca-right.md): a prediction frozen on older tags held on tags of 2020, narrowly. Another species and no call involved, so the discovery table is left as it is.*
