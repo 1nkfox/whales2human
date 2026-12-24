@@ -27,11 +27,11 @@ Duration does not reproduce the net hit gain. Common hits are 92, 56, 71 and 50 
 
 ## Verification
 
-The four operational rules use the same earlier S01 date cutoffs and click counts. Fill-only uses zero-ID examples only for units with no named history for that count. Both endpoint predictions and candidate lists agree row by row with unitunlabeled be43c6d57. Historical anonymous calls can include the target and their recorded units lack independent source verification. The contrasts describe this replay only.
+The four operational rules use the same earlier S01 date cutoffs and click counts. Fill-only uses zero-ID examples only for units with no named history for that count. Both endpoint predictions and candidate lists agree row by row with unitunlabeled 090706627. Historical anonymous calls can include the target and their recorded units lack independent source verification. The contrasts describe this replay only.
 
 [Plan](id-unitcost-plan.md) · [Code](id_unitcost.py) · [Per-call predictions](id-unitcost-queries.csv) · [IDs and dates](id-unitcost-summary.csv) · [Both change orders](id-unitcost-contrasts.csv)
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_unitcost.py ../inputs ../research-id-unitunlabeled/experiments/id-unitunlabeled-queries.csv
+python3 -IB experiments/id_unitcost.py ../inputs experiments/id-unitunlabeled-queries.csv
 git diff --exit-code -- 'experiments/id-unitcost-*.csv'
 ```

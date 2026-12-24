@@ -38,6 +38,8 @@ Sourceunitcue used deployment starts, unit-pairs used held samples and contexthe
 
 [Earlier calls with no individual ID](id-unitunlabeled.md) expand competitive coverage from 503 to 602 calls. Shape hits on the original 503 drop from 67 to 27. The added records lack independent per-call localization.
 
+[Separating new candidates from changed averages](id-unitcost.md) shows that adding only previously missing groups recovers 32 correct answers and loses 20 elsewhere. In total this exchanges 70 abstentions for 12 additional hits and 58 additional errors.
+
 ## Replay
 
 From the repository root use Python 3.11 and `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)). The script verifies the input checksum.
