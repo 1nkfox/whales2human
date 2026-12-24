@@ -7,7 +7,7 @@ contextroster changed candidate units. Here filter eligible names
 in a daily within-unit timing model on all S01 years and compare
 exact size-matched thinning. Day-end retrospective diagnostic only.
 
-Use S01 five- through all other supported 3–10-click types separately,
+Use all supported S01 3–10-click types separately,
 positive duration and gaps at four decimals, remove same-date gap
 copies across the file, single alphabetic supplied unit, supplied
 nonempty non-NOISE type. Train only on strictly previous eligible
@@ -33,4 +33,4 @@ independent random-trial assumptions. A useful fixed gate should
 remove more errors than hits while retaining more hits than random
 thinning on both weightings. Report circular annotation risk.
 
-Run `../inputs/env/bin/python -IB experiments/id_sightfilter.py ../inputs`.
+Run `python3 -IB experiments/id_sightfilter.py ../inputs`.
