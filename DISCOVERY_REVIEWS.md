@@ -2,6 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [#2174](https://github.com/DenisSergeevitch/whales2human/pull/2174). The [fifth click](discoveries/fourth-click-fifth.md#another-teams-sheets) of W04 is narrowed: on another team's sheets 7 of 9 sharp calls with a slow fifth click still reached seven, against 2 of 20 before. The planned verdict is unresolved: it first read HOLDS, which @YevgeniyMovsesov found to depend on the random start. The README discovery table does not state the fifth-click rule, so it and the progress bar are unchanged.*
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
