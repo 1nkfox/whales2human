@@ -1473,6 +1473,10 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2111 · Updating caller profiles after each day](id-adaptday.md)
 
+[T-2114 · Tempo and pulse agreement on two adult labels](id-pairviews.md)
+
+[T-2115 · Comparing pulse spacing across individual clicks](id-microtime.md)
+
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
 [T-1201 · Two known names across days](id-verification.md)
@@ -1504,6 +1508,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
 
 [T-1631 · A frozen delay for one later mark](id-lagtag.md)
+
+[T-2116 · Stereo lag and pulse shape under receiver motion](id-axisview.md)
 
 [T-1453 · Assigning two overlapping endings](id-stereo.md)
 
@@ -6297,6 +6303,10 @@ Run the tests and the three scripts with the two pinned CSVs. Every maximum matc
 
 [T02 · #1766](https://github.com/DenisSergeevitch/whales2human/pull/1766) · @ERuban · [Timing plan](click-bend/plan.md) · [Report and replay](click-bend/README.md#replay).
 From `experiments/click-bend/`, run `bend.py`, `fingerprint.py`, `views.py`, `position.py` and `recount.py` as in the report. Expect +0.04185 ms on 271 next-click scores, no clean split in 64 masked attempts, and a selected 2.4 ms disagreement at two positions vs at most 0.075 ms elsewhere in the same calls.
+
+## Is a fourth-click delay recovered at click five?
+
+T02 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/2117) · [Plan](clock-recovery/plan.md) · [Replay](clock-recovery/README.md#reproduce). On 56 matched pairs, error after entry rose from 8.816 to 10.837 ms. [Post-score bounds](clock-recovery/ceiling.txt) separate relative gain from absolute improvement.
 
 ## Spectral pairs on the Hawaiian array
 
@@ -16346,6 +16356,26 @@ starts. Check tied onsets against the entire segment. Rebuild
 timing screens and pulse flags directly and score as P plus one
 quarter of the difference. This recovered all triples, flags,
 individual errors and primary and pulse means on the same data.
+
+## Compass audit
+
+[Result](compass-audit/README.md) · [Plan](compass-audit/plan.md) · [All commands](compass-audit/commands.csv) · [Deciding values](compass-audit/decisions.csv).
+Runs a published program with the compass of three S06 tags repaired, by the magnetometer (`mag`) or the accelerometer (`acc`). The program and the files stay as they are. `$D` holds the inputs that the program names in its own section. Do not use it on a program that repairs the files itself.
+
+```sh
+python3 experiments/compass-audit/repaired.py mag experiments/motion_context.py "$D"
+python3 experiments/compass-audit/repaired.py acc experiments/motion_context.py "$D"
+python3 experiments/compass-audit/repaired.py mag experiments/who-bends-first/corrected.py "$D/S06"
+```
+
+Expect `gain all alternate radius history` of −0.0017064388 and +0.0002250255, against +0.0002663287 without the repair, and p 0.0369 for "headings alike in the last minute, together", against 0.1302. The first two take seconds. `mixed` blames the accelerometer on 106b and 114b and the magnetometer on 119b.
+
+Which sensor? Two programs ask the tagged companions, the first by @ponikarovskii. `CODAS.csv` is the S19A table. Each takes seconds.
+
+```sh
+python3 -I experiments/compass-repair/companions.py "$D/S06" CODAS.csv          # compass-repair/companions.txt
+python3 -I experiments/compass-audit/companions_check.py "$D/S06" CODAS.csv     # compass-audit/companions-check.txt
+```
 
 ## Three tags with a sign error
 

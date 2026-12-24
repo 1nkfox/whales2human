@@ -1887,6 +1887,10 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2111](https://github.com/DenisSergeevitch/whales2human/pull/2111). No discovery changed. [T-2111](theories/failed/id-adaptday.md) Twelve of 98 additions were wrong and missing-name errors stayed at 57/137.*
 
+*Reviewed 2026-12-23 in [#2114](https://github.com/DenisSergeevitch/whales2human/pull/2114). No discovery changed. [T-2114](theories/failed/id-pairviews.md) Both dates lost balanced accuracy. Restricting reference type helped only one day.*
+
+*Reviewed 2026-12-23 in [#2115](https://github.com/DenisSergeevitch/whales2human/pull/2115). No discovery changed. [T-2115](theories/failed/id-microtime.md) The distribution lost on both days and after overlap exclusion.*
+
 *Reviewed 2026-12-22 in [#1446](https://github.com/DenisSergeevitch/whales2human/pull/1446). No discovery changed. [T-1446](theories/failed/id-margin.md) The measurement screen did not improve label selection.*
 
 *Reviewed 2026-12-22 in [#1201](https://github.com/DenisSergeevitch/whales2human/pull/1201). No discovery changed. [T-1201](theories/failed/id-verification.md) The robustness test failed.*
@@ -1956,6 +1960,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068). No discovery changed. In [remote join](theories/current/remote-join.md), T-737's joining excess was scored on the CETI 2022–23 remote recordings with T-1056's pulse-interval listeners. The result is inconclusive: no detectable excess (HR 1.11, profile 0.69–1.76; the interval still allows up to 1.76), while the same fit shows the shortage after coda ends (HR 0.45, 0.25–0.77). Post hoc checks after an internal review show that each of four other treatments of unknown codas lowers the HR, so the verdict is the outcome most favourable to joining among them. Listener identity is inferred, and missed overlapping codas, which T-129's CETI23 overlap deficit (0.794) is consistent with, could hide joining; that rival is not excluded. (Earlier version of this entry: "inconclusive under the frozen rule, with no sign of the excess".) On the 2018 tags, the same audio cue screen leaves T-737's excess at HR 1.08 on only 6 starts (@abarsegov, post hoc), so the remote contrast may come from which onsets the screen admits.*
 
 *Reviewed 2026-12-22 in [#1631](https://github.com/DenisSergeevitch/whales2human/pull/1631). No discovery changed. [T-1631](theories/failed/id-lagtag.md) All three inputs failed the outsider and precision targets.*
+
+*Reviewed 2026-12-23 in [#2116](https://github.com/DenisSergeevitch/whales2human/pull/2116). No discovery changed. [T-2116](theories/failed/id-axisview.md) The arrival proxy missed its threshold and source axes remain unmeasured.*
 
 *Reviewed 2026-12-22 in [#1453](https://github.com/DenisSergeevitch/whales2human/pull/1453). No discovery changed. [T-1453](theories/failed/id-stereo.md) No lag advantage.*
 
@@ -2741,6 +2747,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1532](https://github.com/DenisSergeevitch/whales2human/pull/1532). No discovery changed. [T02 · Recovery by click four](theories/failed/gap-payback.md) lost to resuming on every date. The matched forecast does not test W03 arrival order or identify a listener.*
 
+2026-12-23 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/2117). No discovery changed. [An extra timing correction](experiments/clock-recovery/README.md) worsened fifth-click forecasts after another role started. This does not change the opening or length findings or the progress bar.
+
 *Reviewed 2026-12-22 in [#1703](https://github.com/DenisSergeevitch/whales2human/pull/1703) (@Dmitlaw). No discovery changed. The [T02 second-click adjustment](theories/failed/second-click-delay.md) raised timing error in all three samples. It tests a click after both starts and leaves the W03 start order and progress bar unchanged.*
 
 *Reviewed 2026-12-22 in [#491](https://github.com/DenisSergeevitch/whales2human/pull/491). No discovery changed. [Deadline test](theories/failed/regular-deadline.md) · The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. The only voice-separated pair fits.*
@@ -3506,3 +3514,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 2026-12-23 · [#2104](https://github.com/DenisSergeevitch/whales2human/pull/2104) · No discovery changed and the progress bar is unchanged. Tool only: [the affected-studies lookup](tools/affected.md) lists studies that a dataset error may have touched. Its pilot repeats known reruns of the [compass repair](discoveries/compass-repair.md). No study was run.
 
 2026-12-23 · @ERuban · [#2108](https://github.com/DenisSergeevitch/whales2human/pull/2108). No discovery changed. The [fixed shift rule](experiments/floor-transfer/README.md#what-the-failed-forecast-leaves-open) lost to history. That comparison does not exclude an effect within turn order. The bounds describe constrained exchanges of recorded waits, not listener behavior.
+2026-12-23 · [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) · Qualifies one finding, and the progress bar is unchanged. [Three tags point the wrong way](discoveries/compass-repair.md): [231 programs](experiments/compass-audit/README.md) were run on repaired records. No further verdict changes under both repairs. Five depend on which sensor is wrong: T-921, T-936 and the second score of T-1428 change if it is the magnetometer, T-945 and T-1614 if it is the accelerometer. An [exploratory test with tagged companions](experiments/compass-audit/README.md#which-sensor-the-companions-say-the-accelerometer) by @ponikarovskii points to the accelerometer. Then the first three stay and T-945 is open instead of retired. T-1614 cannot claim its pass, because the shared course that it tests chose the sensor. The README row says so.
+
