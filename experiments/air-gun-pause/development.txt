@@ -4,6 +4,7 @@ Public logs: https://github.com/lemonleks/whales2human/actions/workflows/studies
 $ python3 development.py TABLES counts
 24190 recordings: 5687 with shots, 15178 without, 3325 unclear. 11128 with a whale
 2993 with both, in 490 the shots are heard in the click band. Enough of both in 1778 of the others, on 164 station days
+In these 1267904 clicks, 0.60 s apart in the middle, and 102506 shots, in 40 calendar weeks
 2694 with shots and no whale, on 208 station days
 4571 without shots, a whale over four minutes, on 285 station days
 

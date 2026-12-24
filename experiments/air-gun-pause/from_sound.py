@@ -28,7 +28,7 @@ def fetch(row):
 
 def compare(name, made, kept):
     """Every score of the row against the table, which keeps six digits."""
-    made, kept = ([s for k in x["scores"] for s in k] for x in (made, kept))
+    made, kept = ([s for k in x["scores"] for s in k or [None]] for x in (made, kept))  # nothing is planted in a whale without a score
     if [bool(s) for s in made] != [bool(s) for s in kept]:
         return print(f"{name}: NOT the same scores are empty")
     a, b = (np.array([v for s in x if s for v in s]) for x in (made, kept))

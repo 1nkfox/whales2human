@@ -39,6 +39,9 @@ def counts(rows):
     print(
         f"{len(both)} with both, in {len(both) - len(quiet)} the shots are heard in the click band. Enough of both in {len(enough)} of the others, on {days(enough)} station days"
     )
+    pace = np.median(np.concatenate([np.diff(tc) for r in enough for tc in g.trains(r)]))
+    n = sum(len(tc) for r in enough for tc in g.trains(r)), sum(len(r["shots"]) for r in enough)
+    print(f"In these {n[0]} clicks, {pace:.2f} s apart in the middle, and {n[1]} shots, in {len({g.week(r) for r in enough})} calendar weeks")
     for name, test in (("with shots and no whale", g.is_stage), ("without shots, a whale over four minutes", g.is_donor)):
         v = [r for r in rows if test(r)]
         print(f"{len(v)} {name}, on {days(v)} station days")
