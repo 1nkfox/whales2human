@@ -10042,7 +10042,7 @@ group. Only project-derived measurement counts and locators appear here.
 
 ## S2694P Pacific recordings around earthquakes
 
-**NOAA Pacific Islands Fisheries Science Center** (2021), *Pacific Islands Passive Acoustic Network (PIPAN) 10kHz Data*, NOAA National Centers for Environmental Information, [doi:10.25921/Z787-9Y54](https://doi.org/10.25921/Z787-9Y54), accessed 24 December 2026. The archive asks for this citation and gives no warranty. The [data.gov record](https://catalog.data.gov/dataset/pacific-islands-passive-acoustic-network-pipan-10khz-data) is linked for the terms.
+**NOAA Pacific Islands Fisheries Science Center** (2021), *Pacific Islands Passive Acoustic Network (PIPAN) 10kHz Data*, NOAA National Centers for Environmental Information, [doi:10.25921/Z787-9Y54](https://doi.org/10.25921/Z787-9Y54), accessed 24 December 2026. The archive asks for this citation and gives no warranty. The [data.gov record](https://catalog.data.gov/dataset/pacific-islands-passive-acoustic-network-pipan-10khz-data) gives the licence as [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 - **Files:** public bucket `noaa-passive-bioacoustic`, folder `pifsc/audio/pipan_10/`, 53,492 FLAC files. The SHA-256 of our copy of the list is in [inputs.md](experiments/quake-silence/inputs.md). The sound was read in pieces and not kept, so it has no checksum of ours.
 - **Used:** 29 deployments that record at least 60% of the time, 2008 to 2019: 16 off Hawaii Island, 7 at Saipan, 6 at Tinian. Their names are in the [plan](experiments/quake-silence/plan.md#added-after-the-score-24-december-2026).

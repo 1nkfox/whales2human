@@ -1,8 +1,8 @@
 # T-2694 · Do sperm whales click less after an earthquake is heard under water?
 
-**No sign of it.** In the five minutes after 18 earthquakes, recorders off Hawaii Island and in the Mariana Islands caught 1.20 times the clicks per second they caught after made-up times (95% interval 0.90 to 1.61). By the rule fixed before the count, **a halving of the recorded clicks is excluded**.
+**No sign of it.** In the five minutes after 18 earthquakes, recorders off Hawaii Island and in the Mariana Islands caught 1.20 times the clicks per second they caught after made-up times, each compared with the five minutes before (95% interval 0.90 to 1.61). By the rule fixed before the count, **a halving of the recorded clicks is excluded**.
 
-**We do not claim that whales clicked more.** The range includes "no change", and part of the 1.20 comes from changes in the noise and from one recorder that seems to have failed in the rumble. With the noise taken out it is 1.10 (0.91 to 1.32).
+**We do not claim that whales clicked more.** The range includes "no change", and part of the 1.20 may come from changes in the noise and from one recorder that seems to have failed in the rumble. With the noise taken out it is 1.10 (0.91 to 1.32).
 
 **This does not show that whales ignore sudden sounds.** An earthquake is a rumble mostly below 100 Hz, where the toothed whales tested so far hear badly. Our whales may hardly have heard it. Nor does it rule out a reaction as large as the published one to sonar and killer whale sounds: there the time in intense hunting fell by about half, which is not the same as clicks per second. It says nothing about calls.
 
@@ -22,7 +22,7 @@ Clicks are short sounds at 2 to 4.7 kHz, well above the rumble. For each time we
 | The strong ones, 5 minutes | 10 | 65 | 1.23 (0.89 to 1.74) | .36 | halving excluded |
 | All heard, first minute | 18 | 55 | 1.28 (0.83 to 1.85) | .19 | halving excluded |
 
-In brackets is the 95% interval. p is how often dealing out the word "earthquake" by chance gives a gap this big. "Strong" means loud at 50 to 500 Hz, where whales hear a little better than below.
+In brackets is the 95% interval. p is how often dealing out the word "earthquake" by chance gives a gap this big. "Strong" means loud at 50 to 500 Hz, where toothed whales hear better than below 100 Hz.
 
 Clicks fell to less than half after 2 of the 18 earthquakes and after 11 of the 71 made-up times. Whales stop clicking on their own about that often.
 
@@ -68,8 +68,8 @@ Chosen after the count ([program](../../experiments/quake-silence/check.py), [ou
 
 - **One recorder seems to have failed.** Saipan, 28 August 2018, the loudest of the 18. While the rumble was loud, the noise at 2 to 4.7 kHz sank by 10 to 20 dB for about 95 seconds. A rumble cannot make the sea quieter, so the recorder was probably pushed past its limit. The rise counted there (2.46 against 1.51 clicks a second) cannot be trusted. Without this day: 1.18 (0.87 to 1.58), the strong ones 1.18 (0.82 to 1.70). The planned score keeps it.
 - **Noise moves the count.** The program counts sounds that stand out from the noise of the moment. Where the noise fell, it counted more: correlation −0.82 for the 18 earthquakes, −0.61 for made-up times. On 30 November 2015 the noise rose by 4.6 dB and clicks fell from 1.73 to 0.38 a second. On 31 March 2019 it fell by 2.6 dB and clicks rose from 1.00 to 2.67. With this taken out the answer is 1.10 (0.91 to 1.32), and 1.09 (0.91 to 1.32) with only the times whose noise moved by less than 1.5 dB (14 against 57 days).
-
-- **Other ways to count.** Only loud clicks 1.20, only clicks inside a steady row 1.18, a second click finder that shares no code with the first 1.31 (0.95 to 1.91). None shows a fall. The second finder even gives a rise with p .042, and 1.46 (0.94 to 2.27) with p .024 for the strong ones. We do not claim it: it was chosen after the count, it is one of about thirty numbers, both ranges include 1, and noise and the failed recorder push the same way.
+- **Other ways to count.** Only loud clicks 1.20, only clicks inside a steady row 1.18, a second click finder that shares no code with the first 1.31 (0.95 to 1.91). None of the three shows a fall. The second finder even gives a rise with p .042, and 1.46 (0.94 to 2.27) with p .024 for the strong ones. We do not claim it: it was chosen after the count, it is one of about thirty numbers, both ranges include 1, and noise and the failed recorder may push the same way.
+- **One strict limit for all ten minutes,** so that noise cannot move it (second agent): 1.07 (0.81 to 1.40). It leaves half of the earthquakes with under 0.1 sounds a second. Only 3 earthquake days keep 0.3 a second before. They alone give a fall, 0.79 (0.65 to 0.95), p .43: too few to read.
 - **Leaving out any one day:** 1.14 to 1.30.
 - **Louder earthquakes** did not change clicks more (rank correlation −0.02).
 - **Doubtful starts.** Two rumbles began too early or too late for their distance (15 August 2014, 1 September 2016). Without them 1.24.
