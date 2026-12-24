@@ -1928,6 +1928,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2201](https://github.com/DenisSergeevitch/whales2human/pull/2201). No discovery changed. [T-2201](theories/failed/id-runtransfer.md) Removing one cluster erased the advantage over segment ranking on this single day.*
 
+*Reviewed 2026-12-23 in [#2217](https://github.com/DenisSergeevitch/whales2human/pull/2217). No discovery changed. [T-2217](theories/failed/id-refitconsensus.md) All natural absences lacked refit support.*
+
 *Reviewed 2026-12-23 in [#1814](https://github.com/DenisSergeevitch/whales2human/pull/1814). No discovery changed. [T-1814](theories/failed/id-sequence.md) Nearest acoustic triples also left total known hits unchanged at 105/132.*
 
 *Reviewed 2026-12-23 in [#1968](https://github.com/DenisSergeevitch/whales2human/pull/1968). No discovery changed. [T-1968](theories/failed/id-bearingpool.md) Delay missed the 5% goal and lost to level on both channels.*
