@@ -236,6 +236,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @SeiOkami · [#1918](https://github.com/DenisSergeevitch/whales2human/pull/1918) | [T-103 real versus pseudo issues](theories/failed/turn-reversal-placebo.md) | Reuse the exact S19A `retag.csv` and seven S06 v2 development sensor files from [T-103/#103](https://github.com/DenisSergeevitch/whales2human/pull/103), with pinned hashes in `experiments/inputs.sha256`. S19A event starts/gaps/roles identify annotated real issues and screen pseudo windows; S06 head, roll, pitch and pressure define matching and heading outcomes. No source data redistributed; S19A reuse terms remain unclear and only linked. |
 | 2026-12-23 | @weals-theater · [#1924](https://github.com/DenisSergeevitch/whales2human/pull/1924) | [T-1924](theories/failed/tempo-edges.md) | Reuse [S782M](#s782m-mediterranean-dialects) · [S82R](#s82r-recording-identifiers) for [this comparison](experiments/tempo-edges/plan.md). Test whether the recording rank transfers from the first gap of one coda form to the last gap of another, and whether it survives deleting both boundaries. |
 | 2026-12-24 | @lemonleks · [#2565](https://github.com/DenisSergeevitch/whales2human/pull/2565) | [T-2565 Air guns over eleven minutes](discoveries/air-guns.md) | New use of [S2184E](#s2184e-esrf-recordings-off-eastern-canada): its long recordings of 11 min 18 s at 8 kHz, 79,871 of stations 13, 15, 17 and 19 for the test and 24,192 of stations 14 and 16 to develop it, streamed and not kept. Published are times of shots and clicks ([tables](https://github.com/lemonleks/whales2human/releases/tag/air-gun-pause-tables)) and scores. Same stations and days as T-2184, other minutes. |
+| 2026-12-24 | @lemonleks · [#2734](https://github.com/DenisSergeevitch/whales2human/pull/2734) | [T-2734 Do sperm whales fall silent when killer whales call? Plan](experiments/killer-whales-monterey/plan.md) | New source [S2734K](#s2734k-killer-whale-detector-of-mbari), MBARI's detector and its confirmed calls of April 2018. New use of [S470M](#s470m-monterey-recordings): the daily files at 16 kHz of 3,816 whole days from 2015 to 2026, streamed and not kept, 91 days to develop the test and 3,725 to make it. [S470O](#s470o-monterey-catalogue) alone, for made-up encounters, its reserved visits included. |
 | 2026-12-23 | @lemonleks · [#2184](https://github.com/DenisSergeevitch/whales2human/pull/2184) | [T-2184 Air guns and the next click](theories/current/air-gun-beat.md) | New source [S2184E](#s2184e-esrf-recordings-off-eastern-canada): 75,537 recordings of stations 13, 15, 17 and 19 and 1,637 of stations 14 and 16, streamed and not kept. Published are the times of shots and clicks in the 3,217 recordings that have both, and scores of 5,000 trains from recordings without shots. The days with sperm whales come from the authors' detections. |
 | 2026-12-23 | @SeiOkami with Codex · [#2057](https://github.com/DenisSergeevitch/whales2human/pull/2057) | [T-548 opportunity-cap audit](theories/current/join-cycle-opportunity-cap.md) | Reuse the exact pinned [S19A](#s19a-retagged-deployment) retagged table and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` date join from [#548](https://github.com/DenisSergeevitch/whales2human/pull/548). Rebuild retained event endpoints and the 499 frozen within-cluster rotations, then cap one-to-one cue/event attribution. Publish original code and aggregate results only; no source rows or event locators redistributed. S19A dataset terms are not separately specified in the source ledger; no new external material. |
 | 2026-12-23 | @boris-timofeenko · [#1829](https://github.com/DenisSergeevitch/whales2human/pull/1829) | [T-1829 The beat of resting whales after they turn head up](theories/current/heart-turn.md) | Acceleration, pitch, depth and compass of eight tags of Jacobs et al. [S06](#s06-depth-and-posture) in rests found by T-1621. Names from [S19A](#s19a-retagged-deployment). Miller and colleagues (2008) for the two poses of sleep. No source rows published. |
@@ -5075,6 +5076,11 @@ in a quarter of the half-minutes checked. MBARI asks to cite
 John P. Ryan et al. (2016), [New Passive Acoustic Monitoring in Monterey
 Bay National Marine Sanctuary](https://doi.org/10.1109/OCEANS.2016.7761363).
 
+[#2734](https://github.com/DenisSergeevitch/whales2human/pull/2734) streams the daily 16 kHz files from 28 July 2015 to 1 December 2026,
+all 3,816 that hold a whole day (4,147,200,332 bytes each, 15.8 TB together). Dates of the
+[test](experiments/killer-whales-monterey/days-test.txt) and of the
+[development](experiments/killer-whales-monterey/days-development.txt).
+
 ## S470O Monterey catalogue
 
 William K. Oestreich, Kelly J. Benoit-Bird, Briana Abrahms, Tetyana
@@ -5098,6 +5104,9 @@ Already seen of them: 48 half-minutes of 2019 to 2022 by [#470](https://github.c
 minute every four hours by [#1568](https://github.com/DenisSergeevitch/whales2human/pull/1568), and rows, dates and trains per
 visit by an earlier count of ours. The four visits of December 2018
 are spent, so [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651) and [#1673](https://github.com/DenisSergeevitch/whales2human/pull/1673) leave them out.
+[#2734](https://github.com/DenisSergeevitch/whales2human/pull/2734) used the whole table, the reserved visits
+included, to try its rule, and of it only the minutes in which whales clicked. Its test hears 160 of the
+164 reserved visits again in the sound of S470M and looks at the same: whether a whale clicks in a minute.
 On 25 to 28 July 2016 the table has 3,801 clicks in trains of exactly
 0.500 s. A machine is likely, the source is not checked.
 
@@ -10333,3 +10342,11 @@ One hydrophone near the sea floor at each place, reduced to 10,000 samples a sec
 - **Survey of the same network.** Karlina P. Merkens, Anne E. Simonis and Erin M. Oleson (2019), [Geographic and temporal patterns in the acoustic detection of sperm whales *Physeter macrocephalus* in the central and western North Pacific Ocean](https://doi.org/10.3354/esr00960), *Endangered Species Research* 39, 115–133, open access, CC BY. [PDF](https://www.int-res.com/articles/esr2019/39/n039p115.pdf), SHA-256 `52b300794f9cd387ee4c2860d25321861bca5435a74d46441f312885a2ba1a04`. Cited for where sperm whales are heard and at which hours (section 3.3.2).
 - **Slow clicking and size.** Solsona-Berga and colleagues (2022), listed under [S397G](#s397g-gulf-click-classes).
 
+
+## S2734K Killer whale detector of MBARI
+
+For [T-2734](experiments/killer-whales-monterey/plan.md), fetched on 24 December 2026. Nothing of it is copied here ([checksums](experiments/killer-whales-monterey/inputs.sha256)).
+
+- **Duane R. Edgington and John P. Ryan** (Monterey Bay Aquarium Research Institute, 2026), [perch-hoplite-orcas-MBNMS: expert-confirmed Bigg's killer whale annotations, trained classifiers, and a reproducibility bundle for the MBARI MARS hydrophone archive](https://doi.org/10.5281/zenodo.22574816), Zenodo, Apache-2.0. Used are `orca_v10.pt` from [their repository](https://github.com/mbari-org/perch-hoplite-orcas-MBNMS) at commit `7b4359070` with their limits, and their 374 confirmed windows of April 2018, to check the detector on files with half the sampling rate. It does not tell kinds of killer whales apart, say the authors.
+- **Duane R. Edgington** (MBARI, 2026), [perch2-pytorch-port](https://github.com/duane-edgington/perch2-pytorch-port), commit `761abac5d`, Apache-2.0. It runs Google's sound model in PyTorch.
+- **Google Research**, [Perch 2.0](https://github.com/google-research/perch), Apache-2.0. Its weights come from the copy [justinchuby/Perch-onnx](https://huggingface.co/justinchuby/Perch-onnx), revision `da88bf8c3`, through the program of the port.
