@@ -32,6 +32,7 @@
      PACIFIC: link of one half with the OTHER half, one click apart +0.169, p 0.0589 (days dealt out)
      CARIBBEAN: link of one half with the OTHER half, one click apart -0.263, p 0.0827 (days dealt out)
      GREECE: link of one half with the OTHER half, one click apart +0.599, p 0.0377 (days dealt out)
+   two or more apart, without Pacific PALI GAL 1 2013-02-16 (39%) +0.070 (+0.035 to +0.233)  p 0.1265, one-sided 0.0705  days 79 blocks 27 pairs 237  same half +0.057, other half -0.013
    Pacific, halves by the row of the table        +0.116 (-0.041 to +0.206)  p 0.1748, one-sided 0.0881  days 71 blocks 24 pairs 159  same half +0.285, other half +0.169
 3. CAN WRONG CLICK COUNTS MAKE IT? made-up days without any link, or with one, 200 each; check B, one click apart, all seas
    no link, counts right                                      mean +0.002, 5% to 95% -0.101 to +0.093, highest +0.161; p <= .05 in 1.5%

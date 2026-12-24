@@ -209,6 +209,10 @@ def main():
     show("two clicks apart or more", L, rng, near=False, full=True)
     for name, H in [("all seas", L)] + [("  " + s, sea(L, s)) for s in d.SEAS]:
         print(f"   {name}: link of one half with the OTHER half, one click apart %+.3f, p %.4f (days dealt out)" % through(H, rng), flush=True)
+    alone = random.Random(3)                       # its own numbers, so that this line changes no other
+    t = test(L, alone, near=False)
+    j, x = t["part"].most_common(1)[0]
+    show(f"two or more apart, without {d.name(L[j][0])} {table[L[j][0]][L[j][1]][0]} ({x / t['r']:.0%})", [h for k, h in enumerate(L) if k != j], alone, near=False, full=True)
     show("Pacific, halves by the row of the table", sea(level(R), "PACIFIC"), rng, full=True)
 
     print("3. CAN WRONG CLICK COUNTS MAKE IT? made-up days without any link, or with one, 200 each; check B, one click apart, all seas")

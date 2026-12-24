@@ -137,7 +137,7 @@ The Caribbean (15 days) and Greece (9 days) are too small to read alone here.
 - **Wrong click counts can make it.** With a wrong count in 4.8% of calls and no link at all, made-up days give +.03 to +.08 on average, and p ≤ .05 in 8 to 27% of cases, by the kind of error. So this check cannot part whales from counting.
 - **Some of the link seems to last from one half to the other** (+.15, p .071, 93 days). In this smaller set of days that is not firm either. "Shift together from day to day" rests on the whole-day link above.
 - A true change inside the day that carries .2 of the usual variance between days would give about +.11. We would see it at p ≤ .05 in about half of cases.
-- For lengths two or more apart nothing new: +.06 (p .15), as planned.
+- **Lengths two or more apart** give +.06 (p .15) in the planned check B. In @solucas1's form the difference is +.11 (p .024), but one Palindrome-clan day (16 February 2013) makes 39% of it. Without that day it is +.07 (p .13). @solucas1 also saw nothing firm here, and named the same day.
 
 **Can the recording or the time of day be recovered for the Pacific calls?** @solucas1 asked. Not from the published table, or only in part.
 
