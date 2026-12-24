@@ -114,3 +114,7 @@ Each kind of move alone. Moved by 10 to 30 minutes. Gulf: companion of another d
     python -I experiments/companion-gain/companion_gain.py INPUTS --mirror
     python -I experiments/companion-gain/companion_gain.py INPUTS --beaked
     python -I experiments/companion-gain/companion_gain.py INPUTS --score
+
+## Note added after the score, 24 December 2026
+
+Nothing above was changed. The program cut each depth record into minutes from its own first second, not from a whole minute of the common clock. So a "first whole minute after the move" could be up to 59 s early or late for this whale. [after.py](after.py) puts all whales on one clock. The verdict stays ([result](../../theories/failed/companion-gain.md#a-fault-in-our-program)).
