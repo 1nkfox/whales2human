@@ -53,3 +53,21 @@ After the rules: 329 deaf pairs on 14 dates (9 dates with 5 or more), 486 partly
 | .5 | 200 | 0 | 0 |
 
 **Following of .3 is found in 74.5% of worlds, below the 80% asked for above.** The verdict "hearing not needed" also comes up in 84 of 200 worlds with a true share of .2, because the shared part fades between the two arms. It must be read as "not needed to explain the agreement" and never as "no following". The rules and limits stay as written.
+
+## Notes of 24 December 2026, after review of #2332
+
+Nothing above was changed. These notes put into words what was only in the code, and one limit that the plan missed.
+
+**What "deaf" means.** Rule 5 is about the moment B starts. B then calls on, for a median of 0.82 s after A's second click, and in 326 of 329 pairs B's second click comes before A's last. The score uses both whole codas, so adjustment by either whale during the codas is not excluded. "News it could not have heard" above should read "news it had not heard when it started".
+
+**Cues that start together (rule 4).** The plan did not say which cue to take. The program takes the later row of the table. One pair is affected (cue rows 955 and 956, target row 957, tag sw061b). With the earlier row there are 949 heard pairs, heard +0.096, difference −0.033 (−0.243 to +0.084), and +0.179 instead of +0.216 within 2 s. The verdict is the same.
+
+**Bootstrap (rule 8).** Each draw takes as many dates as there are, with replacement, uses the same dates for both arms, and refits both regressions on the pooled pairs of those dates. A date drawn twice counts twice. The interval runs from the 2.5th to the 97.5th percentile. "Dates weighted equally" gives each pair the weight of 1 over the pairs of its date and arm.
+
+**Planted worlds.** Every tempo `z` is replaced by the sum of three normal parts: one for each caller (sd .10, correlation exp(−t/120 s) between its codas), one shared by all in the recording (sd .08, exp(−t/20 s)) and noise (sd .05). In heard pairs B then gains share × (z_A − z_A0). Verdicts in these worlds use 499 draws of dates.
+
+**Shuffle check.** The news of A is what is left of z_A after a least squares fit on z_B0 and z_A0 within the arm. It is shuffled among the pairs of one date and arm, 4,999 times. p is the share of shuffles, with the real one counted, that give a k at least as large.
+
+**Forecast check.** For each date left out, two regressions are fitted on the other dates, with and without z_A, and used to forecast z_B on that date. The change is in the mean squared error over all pairs.
+
+**Checks added in review**, all chosen after the score and without a vote, are in `review.py`: what each whale could still hear, the first gap by time to react, other ways to draw the kinds, near copies up to 20 ms, weight of the dates, and the other cue. "By shape" splits the kind "five clicks, no long gap" by whether the sum of the first two gaps is more than 1.1, 1.3 or 1.5 times that of the last two. "By label" uses the column `guy_coda_type`.
