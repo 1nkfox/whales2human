@@ -1,0 +1,10 @@
+one whale as close as all pairs of one spacing, 59.2% and not 84.3%
+  E_lo +0.15 (+0.04 to +0.24)
+  E_hi +0.18 (+0.10 to +0.26)
+what is left of the finding with all of E_hi taken off: +0.18 (+0.03 to +0.32), above 0 in 98.8% of draws
+slope on anchored whales only
+  as planned                                     +0.37 (+0.14 to +0.57)  510 pairs, 299 whales, 79 dates
+  pair itself 12 degrees or more apart           +0.34 (+0.10 to +0.56)  421 pairs, 255 whales, 73 dates
+  anchor 12 degrees or more from its partner     +0.30 (+0.05 to +0.53)  416 pairs, 246 whales, 70 dates
+  leaving out one date at a time +0.33 to +0.44
+  478 pairs that can be swapped: +0.38, whales of other days in their place -0.05, 95% below +0.07, as high in 0.0002
