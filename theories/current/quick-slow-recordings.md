@@ -70,11 +70,11 @@ On a tag the caller and its depth are known. We took the wearers' own calls: 1,2
 - The kinds have a middle pace of 94 ms between clicks on the way down, 241 near the surface, 256 on the way up. They are quicker on the way down than near the surface on 8 of 10 tags. On 134a and 91a they are not.
 - Without any one tag the second C is +.15 to +.29. The lowest is without 91a.
 
-What keeps the rest apart is open. A bout may answer another whale, or go on as it began, as [T-2265](../failed/memory-or-dive.md) found for the next kind of call. A stage told from ten seconds of depth is also rough.
+What keeps the rest apart is open. A bout may go on as it began, as [T-2265](../failed/memory-or-dive.md) found for the next kind of call. Following the call just heard is not shown ([T-1560](agreement-scale.md)). A stage told from ten seconds of depth is also rough.
 
 ## Is it only that other whales were recorded?
 
-Partly this can be asked where callers are numbered. In the dialogue table of S01, 8 days have at least two files and two callers in one of them, 87 callers with five calls or more. **Two callers of one file choose kinds of more similar pace than two callers of different files of that day** (p .006, on 6 of 8 days). So the callers of one file are alike in pace. This was unplanned, and it does not settle the question: they may be answering each other, or be one family while another family fills the next file. A call given to the wrong caller would make them look alike too.
+Partly this can be asked where callers are numbered. In the dialogue table of S01, 8 days have at least two files and two callers in one of them, 87 callers with five calls or more. **Two callers of one file choose kinds of more similar pace than two callers of different files of that day** (p .006, on 6 of 8 days). So the callers of one file are alike in pace. This was unplanned, and it does not settle the question: they may be at the same stage of a dive, or be one family while another family fills the next file. Answering in kind is the weaker reason: in [T-1560](agreement-scale.md) whales of one episode shared their kinds just as much with calls long before or after as with the call just heard (51.0 against 51.6%). A call given to the wrong caller would make them look alike too.
 
 ## What this says and what not
 
