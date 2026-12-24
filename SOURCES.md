@@ -8631,6 +8631,7 @@ NOAA National Centers for Environmental Information, accessed 2026-12-23.
 Public access with a requested citation and no warranty. Separate redistribution
 rights for reports and third-party annotations unclear. No source material included.
 
+- **All files of the Canyon array 2018 and of the Canyon and Slope arrays 2019 to 2020** were read for [the pace of the hour](discoveries/pace-of-the-hour.md) on 2026-12-24 ([size and MD5](experiments/gulf-pace/inputs.csv)). WHOI, [2019 deployment report](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/shru_2019/boem_ngomexpam_shru_2019_canyon/ancillary/GOM_PAM_2019_MP_SHRU_Final_Report_20Feb2021.pdf) (2021).
 - Ying-Tsong Lin and WHOI, Canyon SHRU, [2018 deployment report](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/shru_2018/boem_ngomexpam_shru_2018_canyon/ancillary/GOM_PAM_2018_MP_SHRU_Rev_Final_Report_13Dec2019.pdf)
   (2019), Tables 1 and 3. Four channels of SHRU_2018_0709_083719.flac, file seconds 8400–8692 and deployment JSON.
 - Holger Klinck, Dimitri W. Ponirakis, Peter J. Dugan and Aaron N. Rice,
