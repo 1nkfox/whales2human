@@ -43,6 +43,24 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+## Photo-ID spacing and later companions
+
+[T-2493 report](../theories/current/photo-schedule.md) · [Plan](photo-schedule/plan.md).
+Download the pinned [S1645B workbook](../SOURCES.md#s1645b-dominica-sighting-records) to an external directory `$D`. The first script requires openpyxl (replayed with 3.1.5); the other two use the standard library.
+
+```sh
+python -I -X utf8 experiments/photo-schedule/run.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+python -I -X utf8 experiments/photo-schedule/check.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+python -I -X utf8 experiments/photo-schedule/review_check.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+```
+
+Expect 202 early windows, 52 with later clock support and five scored windows.
+Of six later companion opportunities, three were covered by neither schedule,
+one by the burst schedule only and two by the spaced schedule only. Equal-date rates
+are 20% and 40%. The review check prints the five early-window summaries and the
+post hoc same-ID timestamp sensitivity. Its category-ordered representative yields
+433 early windows and nine scored dates, with 2/10 spaced versus 1/10 burst.
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
