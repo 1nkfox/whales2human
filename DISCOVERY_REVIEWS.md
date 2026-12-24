@@ -2401,6 +2401,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2138](https://github.com/DenisSergeevitch/whales2human/pull/2138). No discovery changed. [T-2138](theories/failed/id-missingfamily.md) The contrast changed sign when dropping a date.*
 
+*Reviewed 2026-12-24 in [#2542](https://github.com/DenisSergeevitch/whales2human/pull/2542). No discovery changed. [T-2542](theories/failed/id-audiorhythmsearch.md) The template fails the recovery test. Recorded names are unverified.*
+
 *Reviewed 2026-12-22 in [#1535](https://github.com/DenisSergeevitch/whales2human/pull/1535). No discovery changed. [T-1535](theories/failed/id-outsiders.md) The 10% limit failed on conditionally linked clips.*
 
 *Reviewed 2026-12-23 in [#2131](https://github.com/DenisSergeevitch/whales2human/pull/2131). No discovery changed. [T-2131](theories/failed/id-daycontext.md) Across the expanded panel the gain came entirely from March 3.*
@@ -4272,4 +4274,8 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 2026-12-24 · [#2537](https://github.com/DenisSergeevitch/whales2human/pull/2537) · No discovery changed and the progress bar is unchanged. [Dolphin buttons](theories/current/dolphin-buttons.md): a published link between whistles and joint success in two trained pairs of dolphins holds within one day, session, training phase and delay group (odds ratio 3.14; weighted rates 75% against 54%, worked out after the score), but a passing mood, or a whistle in answer to the partner, could give it too. Another species, the authors' own data, whistles not assigned by chance.
 
 2026-12-24 · [#2538](https://github.com/DenisSergeevitch/whales2human/pull/2538) · No discovery changed and the progress bar is unchanged. [Clicks marked for two whales](theories/current/double-marks.md): the joint coda starts of [T-737](theories/current/wearer-join.md) stay at 2.41 times when every click entered for both whales is deleted (2.54 as listed). Whether the size is inflated is undecided. Reused recordings, a check of an exploratory result that is not in the discovery table.
+
+2026-12-24 · [#2543](https://github.com/DenisSergeevitch/whales2human/pull/2543) · No discovery changed and the progress bar is unchanged. [Afternoon gathering](theories/current/afternoon-gathering.md): whether sperm whales gather by the hour of the day is not settled. The planned test said NO for three or more adults (1.13 times, 0.57 to 2.24) and is withdrawn, because it needs a straight line over the day. Four or more adults come later in the day off Dominica, a weak lead (chance p .042). No sound was used.
+
+2026-12-24 · [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544) · No discovery changed and the progress bar is unchanged. [A companion's last move](theories/failed/companion-gain.md): that a companion has just come up adds nothing to a sperm whale's own clock, that it has just gone down is undecided (+2.4% of the squared error, −1.9 to +8.3, trained as planned; +4.3% before review). Mostly two groups of one gulf, partly counted before in T-1565, and no sound is used.
 
