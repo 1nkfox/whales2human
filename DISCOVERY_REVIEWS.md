@@ -4448,3 +4448,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2582](https://github.com/DenisSergeevitch/whales2human/pull/2582) · No discovery changed. [T-2582 · Search intervals after a rapid train](theories/failed/buzz-search.md) lost to the earlier comparison on both main dates and has no verified arrivals.
 
+2026-12-24 · [#2593](https://github.com/DenisSergeevitch/whales2human/pull/2593) · No discovery changed and the progress bar is unchanged. [Side by side elsewhere](theories/failed/rank-elsewhere.md): tagged sperm whales 0.5 to 5 km apart in two other seas show no clear rank, −0.02 (−0.13 to +0.15). The [finding at one lander](discoveries/side-by-side.md) already says "at one site" and stands. With the course over one hour instead of the planned two they lean to the side, −0.20 (−0.41 to −0.01), just short of the planned yes; the maintainer's review corrected this row. So a difference between the places is not shown. The finding's page now links to this test.
+
