@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @loglapa · [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) | T-2658 · [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2658A](#s2658a-gulf-deployment-search) checks availability. |
 | 2026-12-23 | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) | [T-2492 Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) | New [S2492G](#s2492g-coda-generator): click positions of 2,500 generated sounds per setting, recounted; notebooks read, not run. Reuse click numbers and gaps of [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for comparison. |
 | 2026-12-24 | @Shalimov04 · [#2413](https://github.com/DenisSergeevitch/whales2human/pull/2413) | [T-429 · Tilt after a break in search clicks](theories/failed/restart-tilt.md) | Reuse the Dominica Sperm Whale Project and tag teams' ten deployments on 119ab, 061bc, 078ab, 090ab and 091ab. Marques [S429C](#s429c-click-times-of-tagged-sperm-whales) times and labels define restarts, matched continuous trains and copy screens. Jacobs et al. [S06 v2](#s06-depth-and-posture) pressure and accelerometer vectors supply movement history and four seconds of apparent tilt. Post hoc, use @yesetsissenov's [S1821W](#s1821w-wear-estimates) on/off estimates for both tags with a 30 s inward buffer before rematching. [Checked inputs and replay](experiments/README.md#tilt-after-a-break-in-search-clicks). No source records redistributed. |
 | 2026-12-23 | @loglapa · [#2088](https://github.com/DenisSergeevitch/whales2human/pull/2088) | T-2088 · [Quick repeats and persistent axes](theories/failed/axis-memory.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2088A](#s2088a-datacite-and-dryad-tag-screen) checks availability. |
@@ -2377,6 +2378,10 @@ Zenodo public dataset metadata, 23 December 2026. [Researchers, deposit links, q
 ## S2079F Figshare tag inventory
 
 Figshare public dataset metadata, 23 December 2026. [Researchers, deposit links, queries and inventory replay](experiments/paired-smooth-archive.md). Availability only. No recordings copied.
+
+## S2658A Gulf deployment search
+
+SWSS Year 1, Table 3.2.2 and DataCite catalog, 24 December 2026. [Credits and replay](experiments/paired-minimum-archive.md). Recheck S300C overlap and S174G identity. No recordings copied.
 
 ## Which recordings overlap
 
