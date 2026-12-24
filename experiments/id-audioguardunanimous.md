@@ -17,7 +17,7 @@ All unmixed slots occur on February 3. The two withheld errors involve query 235
 
 ## Why recalibration gives no extra veto here
 
-The calibrated rule checks whether every admissible assignment issues the same nonempty name. This is a different estimand from audioguardrecal 08a348386, where any one assignment could replace the baseline and introduce errors on otherwise withheld slots. Here the original assignment also has to agree. No recalibration removes an issue already unanimous at the fixed threshold. On the separately calibrated unmixed panel, unanimous errors show that stable offers need not be correct.
+The calibrated rule checks whether every admissible assignment issues the same nonempty name. This is a different estimand from audioguardrecal feb924400, where any one assignment could replace the baseline and introduce errors on otherwise withheld slots. Here the original assignment also has to agree. No recalibration removes an issue already unanimous at the fixed threshold. On the separately calibrated unmixed panel, unanimous errors show that stable offers need not be correct.
 
 ## Replay
 
@@ -25,8 +25,8 @@ The calibrated rule checks whether every admissible assignment issues the same n
 
 Binary set packing permits each PCM component at most once across queries and both references. The stricter history check includes every component contributing to the historical medians. Hits, errors and all issues are maximized separately. No statistical independence or biological identity follows from this constraint.
 
-Use markambiguity b5058e110, audiopeakcut 6153cc080, audiolink 10b8baa60, audioscreen ed615e7cd and audioguardties 1b66f9046 locally.
+Use [markambiguity b5058e110](https://github.com/alitsvin/whales2human/blob/b5058e110ffde82155a208275bdce4dc98db8bb9/experiments/id-markambiguity-sets.csv) (save in `../inputs/`), audiopeakcut e169736df, audiolink 10b8baa60, audioscreen d85428cce and audioguardties bb42491ca locally.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardunanimous.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardunanimous.py ../inputs
 ```

@@ -1,6 +1,6 @@
 # How much disjoint support remains after requiring every tied alignment to issue the same name?
 
-Local exploratory #2540 check for @alitsvin. Markvote and [refit consensus](id-refitconsensus.md) required stability under historical refits. Audioguardties 1b66f9046 recorded per-slot stability with fixed cutoffs. Audioguardrecal 08a348386 bounded total counts across assignments. Here assess one selective policy, including recalibration, and the maximum component-disjoint support.
+Local exploratory #2540 check for @alitsvin. Markvote and [refit consensus](https://github.com/DenisSergeevitch/whales2human/blob/e8f7cd315bb57b095bbdff9c6695b9012fec0486/experiments/id-refitconsensus.md) required stability under historical refits. Audioguardties bb42491ca recorded per-slot stability with fixed cutoffs. Audioguardrecal feb924400 bounded total counts across assignments. Here assess one selective policy, including recalibration, and the maximum component-disjoint support.
 
 Use every calibrated audiopeakcut slot (1,753 broad and 34 unmixed). Compare original decisions, unanimity across evaluation alternatives at original thresholds, and unanimity across alternatives affecting both historical medians and evaluation. Require one nonempty name under every tied choice. No majority, threshold change or outcome-dependent restriction. Use only a slot's three clips and its strictly earlier history, preserving both reference component exclusions. Use one lag per clip across roles and collapse equal lags. Check original cuts, dates and fixed-cut offer sets.
 
