@@ -1,0 +1,11 @@
+# T02 · A time shift tests timing, not identity
+
+@ERuban · [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676) · [Plan](../../experiments/drive-catalog/plan.md) · [All receivers and replay](../../experiments/drive-catalog/README.md) · [Event audit](../../experiments/drive-catalog/audit.txt)
+
+**Do not use the two windows at second 12 to identify a transmission.** A correct arrival time can look convincing even when the waveform test accepts every alternative. That matters before treating an apparent second signal as a second caller.
+
+The [earlier check](second-drive.md) found two unexpected matches and two unresolved starts on November 27, 2023. Would the latter two match different signals outside the eight we tried? We compared all 180 [WhaleSonic](../../SOURCES.md#s09-whalesonic) references at each buoy's expected arrival time. The two new quarter-second cuts had to pass on at least three of four sensors each. Every key passed on all 26 receiver views of nine starts. Shifting the recordings by 137 ms removed all 4,680 matches. These are repeated comparisons, not thousands of independent events.
+
+On November 26, even the five controls gave no unique match. On November 27, all four starts remained ambiguous. For the first one, buoys B and C ranked key 79 first. A ranked 57 first, and D ranked 29 first. In fact, the four buoys never agreed on a winner for any of the four starts. Changing only the cutoff cannot make different winners the same unique match.
+
+The planned validation failed. Whether the catalog is out of order remains **inconclusive**. We did not change the assignments or overturn the earlier results for seconds 6–10. [Test distinguishable intervals](../current/shared-rhythm.md#drive-catalog) on unused recordings before interpreting differences between apparent voices. No animal or response was identified here.
