@@ -143,7 +143,21 @@ whales, 3 ms planted in every gap, 200 worlds: two levels yes in timing 83.0%, p
 whales, 5 ms planted in every gap, 200 worlds: two levels yes in timing 100.0%, position 0.0%; wrong clocks timing 100.0%, position 0.0%; mean timing score 4.12
 
 === fair whales13 clall.txt
-(still running)
+whales13: 26 directions, 8 dates. Clicks that can be scored: true clock 346440, in stretches 346146, worlds 332759, wrong clocks 311812
+NOBODY ANSWERS, worlds at the true clock (2000). Wrong clocks say yes: timing 0.1%, position 0.0%
+  timing: mean score +0.00, sd 0.20, 99th percentile of wrong clocks 0.52
+  position: mean score -0.56, sd 0.19, 99th percentile of wrong clocks 0.64
+NOBODY ANSWERS, real partner 10 to 60 s off (12 clocks)
+  wrong clocks say yes: timing 0.0%, position 8.3%
+  two levels, timing: yes 0 of 12, scores +10:+0.52 -10:-0.24 +15:+0.54 -15:+0.02 +20:+0.45 -20:-0.01 +30:+0.36 -30:+0.22 +45:+0.10 -45:-0.04 +60:-0.09 -60:-0.03
+    wrong clocks, mean score by error: 120-300 s +0.18, 300-600 s +0.22, 600-900 s +0.25, 900-1200 s +0.20; sd 0.36, 99th 0.95, empty 0
+  two levels, position: yes 0 of 12, scores +10:+1.39 -10:+0.97 +15:+1.10 -15:+1.04 +20:+1.07 -20:+0.78 +30:+1.24 -30:+0.81 +45:+1.56 -45:+1.59 +60:+1.19 -60:+1.52
+    wrong clocks, mean score by error: 120-300 s +1.09, 300-600 s +1.22, 600-900 s +0.80, 900-1200 s +0.71; sd 0.43, 99th 1.76, empty 0
+TRUE CLOCK, wrong clocks as in T-429, timing: score 0.08, p 0.3548, one date left out at worst 0.5069, no; dates +0.57 +0.35 -0.01 -0.30 +0.75 -0.26 -0.16 -0.28
+TRUE CLOCK, wrong clocks as in T-429, position: score 0.32, p 0.2442, one date left out at worst 0.3088, no; dates +0.34 +0.35 +0.31 +0.97 +1.14 +0.91 +0.57 -2.05
+TRUE CLOCK, two levels, timing: score 0.11, p 0.5853, one date left out at worst 0.7650, no; dates +0.96 -0.37 +0.50 -1.25 +1.01 -1.37 +2.00 -0.59
+TRUE CLOCK, two levels, position: score 1.15, p 0.3272, one date left out at worst 0.4885, no; dates +0.34 +2.02 +1.46 +2.97 +2.50 +0.98 +1.54 -2.63
+  the whole rule: timing 0.0%, position 0.0%
 
 === more
 times x 1.4, timing: score 6.80, p 0.0046, one date left out at worst 0.0046, YES; dates +4.35 +7.73 +9.38 +5.75
@@ -168,6 +182,8 @@ ends of the row, 1 m, position: score 26.99, p 0.0046, one date left out at wors
   fg090529a/b: calls less than 1 ms apart 25
   fg090529a/c: calls less than 1 ms apart 20
   fg090529b/c: calls less than 1 ms apart 23
+without 2730 calls within 5 ms of another frog's, timing: score 6.18, p 0.0046, one date left out at worst 0.0046, YES; dates +3.06 +7.56 +7.87 +6.23
+without 2730 calls within 5 ms of another frog's, position: score 33.24, p 0.0046, one date left out at worst 0.0046, YES; dates +22.89 +36.26 +32.64 +41.17
   left out as shared: {'fg080616a': 10, 'fg080616b': 10, 'fg080617a': 10, 'fg080617b': 10, 'fg080617c': 20}
 clock wrong by 0 s, score against wrong clocks: timing 6.94, position 34.98
 clock wrong by 0.5 s, score against wrong clocks: timing 6.26, position 35.47
