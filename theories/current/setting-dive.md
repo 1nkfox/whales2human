@@ -73,7 +73,7 @@ The verdict of T-1560 itself [stays with the split](../../experiments/setting-di
 | [T-1530](../failed/call-memory.md), the habit reaches past the last call | +.097 bits | [+.182](../../experiments/setting-dive/results/split-call-memory.txt) (+.084 to +.302), still held. Other voices still do not wear it away |
 | [T-2265](../failed/memory-or-dive.md) by @solucas1, older calls still help once the dive is known | .075 bits without the dive, .075 with it | [.214 without, .118 with it](../../experiments/setting-dive/results/split-memory-or-dive.txt) (+.005 to +.231), still help |
 
-**In T-2265 the dive no longer takes nothing.** With one type hidden in another the stage could not show what it knows. Now it takes nearly half of what the older calls gave. One day, `sw133`, carries much of that: without it the gain falls from .13 to .08. The answer of that page stays: neither replaces the other.
+**In T-2265 the dive no longer takes nothing.** With one type hidden in another the stage could not show what it knows. Now it takes nearly half of what the older calls gave. Part of that is one day: without `sw133` the gain falls from .13 to .08, by over a third. The answer of that page stays: neither replaces the other.
 
 ## What this says and what not
 
