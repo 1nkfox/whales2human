@@ -40,7 +40,7 @@ Tau runs from −1 (the more used type is always shorter) to +1 (always longer).
 ## What to preserve
 
 - **Hold the click count** when asking if whales economize. Otherwise the number of possible rhythms can answer for them.
-- [Youngblood 2025](https://masonyoungblood.github.io/whale_efficiency) reports the law in two of five whale species with named elements. We do not know if coda types were among them. This page speaks only of types in the Pacific table.
+- [Youngblood 2025](https://masonyoungblood.github.io/whale_efficiency) reports the law in two of five whale species with named elements. Coda types were not among them: in its Table 1 sperm whale codas, those of Hersh et al. 2022 that we use here included, enter only the test of another law, that longer sequences have shorter elements. So it neither supports nor contradicts this page. (Until 24 December this line said that we do not know.)
 
 **Next test.** RI and PALI against FP and PO on another table with the same clans: does the lean of a clan repeat?
 
