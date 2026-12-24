@@ -1677,6 +1677,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2193 · One substituted pulse and the donor label](id-crossedmark.md)
 
+[T-2228 · Joint spectral assignment improved complete sets but often linked missing peaks](id-pulseassign.md)
+
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
