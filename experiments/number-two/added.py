@@ -1,6 +1,6 @@
 """Pages that the first list missed. Plan: the note of plan.md on the review by @DenisSergeevitch.
 
-  python3 -I added.py D [published] [entropy habit three]
+  python3 -I added.py D [published] [entropy habit three who]
 
 published: only the tables as they are, to see that we get the published numbers. Needs pandas for T-1805.
 The authors' programs run unchanged on renamed tables, as in rerun.py. The numbers of T-1388 come from its habit.py, and
@@ -71,15 +71,11 @@ class Habit:
 
     def power(self, voice, rng, worlds=200):
         """A lasting habit: each voice has its own ending, so that two of its calls are alike by LIKE at any distance."""
-        np, found = self.np, np_zero(self.np)
+        np, found = self.np, self.np.zeros(4)
         for _ in range(worlds):
             z = math.sqrt(LIKE) * rng.standard_normal(voice.max() + 1)[voice] + math.sqrt(1 - LIKE) * rng.standard_normal(len(voice))
             found += self.test(z, rng, 100)[1] < .05
         return found / worlds
-
-
-def np_zero(np):
-    return np.zeros(4)
 
 
 def habit(path, planted=False):
@@ -146,13 +142,32 @@ def three(D, T, only):
             print(f"  {how}: " + " | ".join(x[:230] for x in (re.findall(keep, text, re.M) if not q.returncode else [text])), flush=True)
 
 
+def who(D, T, only):
+    """Chosen after the run of "habit": whose calls are the pairs of one caller at 100 to 1,000 s? Mean product of two endings."""
+    print("\nT-1388 far, pairs of one caller at 100 to 1,000 s by tag")
+    for how in ("published", "talk"):
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t) / "d"
+            r.write(d, D, [(f, [dict(x) for x in rows]) for f, rows in T], how)
+            sys.argv = ["habit.py", str(d / r.S19)]
+            with contextlib.redirect_stdout(io.StringIO()):
+                m = runpy.run_path(str(r.EXP / "last-gap/habit.py"), run_name="m")
+        cell = {}
+        for (tag, _), g in m["calls"].items():
+            for i, a in enumerate(g):
+                for b in g[:i]:
+                    if 100 < abs(a["t"] - b["t"]) <= 1000 and a["who"] == b["who"]:
+                        cell.setdefault((tag, "wearer" if a["own"] else "others"), []).append(a["Ending"] * b["Ending"])
+        print(f"  {how}: " + "; ".join(f"{t} {w} {sum(v) / len(v):+.3f} in {len(v)}" for (t, w), v in sorted(cell.items())), flush=True)
+
+
 def main():
     if sys.argv[1] == "_child":
         return print(json.dumps(JOBS[sys.argv[2]](sys.argv[3], int(sys.argv[4]))))
     D, rest = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2:]
     only, T = "published" in rest, r.conversations(D)
-    for part in [x for x in rest if x != "published"] or ("entropy", "habit", "three"):
-        three(D, T, only) if part == "three" else rename(D, T, part, only)
+    for part in [x for x in rest if x != "published"] or ("entropy", "habit", "three", "who"):
+        {"three": three, "who": who}[part](D, T, only) if part in ("three", "who") else rename(D, T, part, only)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,9 @@ Asked by @DenisSergeevitch in his review of the plan. Rule: last note of plan.md
 The author's own check (diagnostic D4 of T-1852) runs unchanged: into made-up sequences with the real days, lengths and kinds
 of coda it plants a cycle of the three commonest kinds, followed at a step in the share q of the cases, and counts how often
 his test finds a direction (p < .025).
+
+  python3 -I power.py D switch     the same question for the "not shown" of T-1752, added after the run above: a planted link
+between voices of one conversation (13% or 10% of changes shared, or none), read in the four ways of after.py
 """
 import pathlib, sys, tempfile
 
@@ -30,7 +33,54 @@ def sequences(how, seed=0):
     return out
 
 
+def switch(tables=200, runs=100):
+    import numpy as np
+    from joint_switch import Steps, load, together
+    ways = {}
+    for name, how, wearer in (("nobody cut", "published", False), ("only the others cut", "talk", False), ("only the wearer cut", "published", True), ("everybody cut", "split", False)):
+        rows = [(f, [dict(x) for x in t]) for f, t in T]
+        for x in rows[0][1]:
+            if wearer and x["Whale"].strip() == "1":
+                x["Whale"] = str(100 * x["talk"] + 1)
+        with tempfile.TemporaryDirectory() as t:
+            swap = r.write(pathlib.Path(t) / "d", D, rows, how)
+            ways[name] = read(load, pathlib.Path(t) / "d" / r.S01, swap)
+    talk = ways["everybody cut"]
+    assert all([x["t"] for x in w] == [x["t"] for x in talk] for w in ways.values())
+    steps = {k: Steps(w) for k, w in ways.items()}
+    for share in (0., .10, .13):
+        hit = dict.fromkeys(ways, 0)
+        for k in range(tables):
+            kinds = together(talk, np.random.default_rng([k, int(100 * share)]), share)
+            for name, s in steps.items():
+                hit[name] += s.test(kinds, runs, np.random.default_rng(k))[2][0] < .05
+        print(f"T-1752, {share:.0%} of changes shared, {tables} made-up tables, link found: " + ", ".join(f"{k} {v / tables:.1%}" for k, v in hit.items()), flush=True)
+
+
+def read(load, path, swap):
+    """His loader checks the file. It is told the checksum of the original, as in rerun.py."""
+    import hashlib
+    real = hashlib.sha256
+
+    class Sha:
+        def __init__(self, data=b""):
+            self.h = real(data)
+
+        def update(self, data):
+            self.h.update(data)
+
+        def hexdigest(self):
+            return swap.get(self.h.hexdigest(), self.h.hexdigest())
+    hashlib.sha256 = Sha
+    try:
+        return load(str(path), "plan")
+    finally:
+        hashlib.sha256 = real
+
+
 T = r.conversations(D)
+if "switch" in sys.argv:
+    sys.exit(switch())
 for how in sys.argv[2:] or ("published", "renamed"):
     from coda_order_reversibility_diagnostics import empirical_power_curve
     for kind, seqs in sequences({"published": "published", "renamed": "talk"}[how]).items():
