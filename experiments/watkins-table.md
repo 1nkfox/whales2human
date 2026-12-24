@@ -31,8 +31,7 @@ Of the 47 codas that went after the reviews, 45 were the same coda in another cu
 | 1960s | 82 | 81 | 1.6 | 5 | 9 | 8 | 12 |
 | 1970s | 233 | 176 | 39.4 | 6 | 28 | 23 | 6 |
 | 1980s | 450 | 329 | 57.4 | 15 | 35 | 33 | 19 |
-| 1990s | 568 | 385 | 117.9 | 38 | 160 | 145 | 44 |
-| no date in the catalogue, Dominica | 86 | 13 | 48.0 | 5 | 25 | 25 | 14 |
+| 1990s | 654 | 398 | 165.9 | 43 | 185 | 170 | 58 |
 
 | Place, in our own words | Cuts | Minutes | Stretches with a coda | Codas |
 | --- | ---: | ---: | ---: | ---: |
@@ -42,7 +41,7 @@ Of the 47 codas that went after the reviews, 45 were the same coda in another cu
 | Nova Scotia | 202 | 19.7 | 5 | 5 |
 | Madeira, Canary Islands, Bermuda, St Vincent and Bequia | 213 | 2.7 | 0 | 0 |
 
-**Four of the five undated tapes can be dated.** S28V lists codas of tapes 90033 and 90039 under 14 October 1990, 90043 under 15 October and 90046 under 19 October. That covers 51 of the 86 undated cuts. Tape 90065 stays undated.
+**Corrected on 24 December 2026.** Until then 86 cuts of tapes 90033, 90039, 90043, 90046 and 90065 (13 stretches, 25 codas) stood outside the decades, because the converted copy of the catalogue that we read has lost their dates. [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/1684) pointed to the archive's original catalogue, `raw-source.csv`, which puts all 86 between 14 and 22 October 1990. They are now in the 1990s. The totals do not change. For the other 1,336 cuts the two catalogues give the same day.
 
 **Three units.** The catalogue lists 1,422 sperm whale *cuts* and 1,421 have a file. Channels of one cut joined give 1,255 *moments*, the unit that was judged. Moments that share sound joined give the *different stretches* of the tables. "Codas" leaves out the unsure ones. Most have five clicks (136), then seven (38) and eight (28).
 
@@ -96,7 +95,7 @@ This was done cut by cut, before cuts that share sound were joined, so the numbe
 | 85005 and 85003, August 1985, Mediterranean | 5 codas in 12 public seconds of the first. Notes mention more in the second |
 | 75010 and 75011, September 1975 | Notes mention codas on 75010 that no public cut contains |
 | 87009, 1987, Canary Islands | Notes mention codas in nine cuts, none confirmed by us. The cuts are too short to judge |
-| 90065, 1990 by its number, Dominica | Notes mention codas in all seven moments. We are sure of two |
+| 90065, October 1990, Dominica | Notes mention codas in all seven moments. We are sure of two |
 
 The other 182 come from tapes whose codas are already in S28V, and so mostly in [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) ([#1662](https://github.com/DenisSergeevitch/whales2human/pull/1662)). **Do not count them as new encounters.** [Tape by tape](watkins-table/published-tapes.txt).
 

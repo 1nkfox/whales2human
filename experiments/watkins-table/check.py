@@ -49,8 +49,10 @@ for q in Q:   # sound judged twice in two long cuts: does the other cut hold a m
 print('sure marks whose sound is also in another long cut',w[0],'shown to the eye there too',w[1],'and marked there',w[2])
 C=[c for c in A if c['confidence']!='unsure' and not c['same_as']]; n=collections.Counter(c['cut'][:5] for c in C); cuts={c['stretch'] for c in C}
 B=list(csv.DictReader(open(O/'by_tape.csv'))); bad+=[b['tape'] for b in B if n[b['tape']]!=int(b['codas']) or sum(k[:5]==b['tape'] for k in cuts)!=int(b['moments_with_coda'])]
+d=collections.Counter(f"19{c['cut'][0]}0s" for c in C); D={b['decade']:b for b in csv.DictReader(open(O/'by_decade.csv'))}; bad+=[k for k in d if k not in D]   # a tape number starts with its decade
+bad+=[k for k,b in D.items() if d[k]!=int(b['codas']) or sum(f'19{c[0]}0s'==k for c in cuts)!=int(b['moments_with_coda']) or sum(int(t['cuts']) for t in B if f"19{t['tape'][0]}0s"==k)!=int(b['cuts'])]
 for f in('decade','place','tape'):
     b=list(csv.DictReader(open(O/f'by_{f}.csv'))); s={k:sum(int(r[k]) for r in b) for k in('cuts','moments','moments_with_coda','codas','of_these_high','unsure','note_mentions','both','sound_only')}; print(f,s)
 two=lambda f:' '.join(f'{w} {sum(c[f]==v for c in C)}' for w,v in(('sure','yes'),('unsure','unsure'),('silent','')))
 print('different codas',len(C),'in',len(cuts),'different moments; reader 2:',two('second_reader'),'; earlier reader 2, Haiku:',two('haiku_reader'),'; clicks',dict(sorted(collections.Counter(int(c['clicks']) for c in C).items()))); r=collections.Counter(c['rhythm'] for c in C if c['rhythm']); print('rhythm, long cuts:',r.most_common(6),'| 1+1+3 against its mirror 3+1+1:',r['1+1+3'],r['3+1+1'])
-print('tape totals agree with codas.csv:',not bad); sys.exit(bool(bad))
+print('tape and decade totals agree with codas.csv:',not bad); sys.exit(bool(bad))
