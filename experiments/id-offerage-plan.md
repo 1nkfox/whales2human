@@ -33,4 +33,8 @@ with frozen forecasts and recompute weights. A useful expiry should
 increase precision while preventing more errors than hits lost in
 each era. No inference about physical ageing or source identity.
 
-Run `../inputs/env/bin/python -IB experiments/id_offerage.py ../inputs`.
+## Replay
+
+Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.
+
+Run `python3 -IB experiments/id_offerage.py ../inputs`.

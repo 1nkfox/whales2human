@@ -54,4 +54,8 @@ No alternative cutoff was selected. [S01](../SOURCES.md#s01-dominica-dialogues)
 from Gero and colleagues supplies the labels, unit and type. Repeated
 calls from one date cannot establish biological change.
 
-Run `../inputs/env/bin/python -IB experiments/id_offerage.py ../inputs`.
+## Replay
+
+Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.
+
+Run `python3 -IB experiments/id_offerage.py ../inputs`.
