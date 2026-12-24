@@ -208,6 +208,8 @@ See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continu
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
+
+See the [replay and review checks for T-2230](../theories/failed/restart-pace.md#replay). At the planned 10% weight, the cue improved on shared history on one of six dates and on B alone on two.
 ## Frequency shifts on echo-verified tracks
 
 [T-2099 results](../theories/failed/echo-spectrum.md) · [plan](echo-spectrum/plan.md).
@@ -2065,6 +2067,10 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2261 · Completeness ranking retained more exact and more inexact groups](id-gapcontrols.md)
+
+[T-2214 · Peak timing had no stable winner across receivers](id-dualanchor.md)
+
 [T-2207 · Deleting whole recording components from the verifier](id-blockinfluence.md)
 
 [T-2235 · Closer program agreement left false train links after transfer](id-spacingtransfer.md)
@@ -2082,6 +2088,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2151 · Matching individual pulses across two recorders](id-hydroblind.md)
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
+
+[T-2259 · One completeness model missed the prevalence benchmark on a stereo tag](id-eighthtag.md)
 
 [T-2206 · Recentring on a local peak changed 12 catalogue decisions](id-localpeak.md)
 
@@ -2105,7 +2113,13 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2245 · A half-millisecond shift suppressed some correct groupings](id-boundarysplit.md)
 
+[T-2254 · Reviewing the weakest peak found more mismatches than recurring waveform shape](id-detectionreview.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
+
+[T-2253 · Weakest peak screening retained more inexact worksheet groups](id-controlgate.md)
+
+[T-2213 · Candidate margins improved ranking but fell short of the shared fit](id-cohortnorm.md)
 
 [T-2205 · Tapering raised false assignments for absent names](id-taper.md)
 
@@ -2135,6 +2149,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2238 · Train descriptors failed to predict fragmentation consistently on unseen dates](id-newdonor.md)
 
+[T-2257 · The completeness gain reversed without January 23 on mono S07](id-eighthmono.md)
+
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-2249 · Normalizing peak height by preceding energy lost 25 correct Remote groupings](id-peakcontrast.md)
@@ -2150,6 +2166,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2173 · Assigning two catalogue names after seven-click grouping](id-sevennames.md)
 
 [T-1392 · Rival days and false names](id-veto.md)
+
+[T-2250 · A forced search proposed splits in 162 of 388 unmarked Remote intervals](id-emptysearch.md)
 
 [T-2200 · Removing the query rhythm from the catalogue](id-typehold.md)
 
@@ -2229,6 +2247,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2228 · Joint spectral assignment improved complete sets but often linked missing peaks](id-pulseassign.md)
 
+[T-2260 · The gap at the seven-pick boundary beat both neighboring gaps](id-gapplacebo.md)
+
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
@@ -2249,9 +2269,13 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2203 · Sensitivity to half a millisecond of query alignment](id-markoffset.md)
 
+[T-2252 · Spectral fractions lost four Remote answers and gained none on S04](id-poolrank.md)
+
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
+
+[T-2255 · The gap to peak eight predicted complete seven-mark sets](id-eighthpeak.md)
 
 [T-2199 · Reviewing disjoint alerts recovered more episodes](id-alertruns.md)
 
@@ -2264,6 +2288,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1194 · Change toward the home unit](unit-convergence.md)
 
 [T-2231 · Close agreement screened three of eight large simulated spacing errors](id-plantedrisk.md)
+
+[T-2210 · Verification depended on same-name training pairs](id-positivehold.md)
 
 [T-1438 · Pulse delay after resampling](id-grid.md)
 
@@ -2307,6 +2333,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1077 · Expanding the adult rhythm reference](rhythm-stability.md)
 
+[T-2208 · One exchanged label pair affected more decisions after refitting](id-labelswap.md)
+
 [T-2242 · Removing a losing candidate changed 62 of 488 chronological decisions](id-competitionload.md)
 
 [T-1508 · Transferring waveform search to one stereo tag](id-transfer.md)
@@ -2318,6 +2346,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1561 · Joining six annotated marks](id-stitch.md)
 
 [T-2236 · Fragmentation recurred for the same inserted train across backgrounds](id-donortransfer.md)
+
+[T-2209 · Reviewing reference pairs by gallery weight](id-pairaudit.md)
 
 [T-1412 · Background sound and delay profiles](id-negative.md)
 
@@ -15787,6 +15817,30 @@ Expect +11.7 m (p = 0.6013) on 149 dives, 0 unmatched rows, −3.4 m (p = 0.7438
 shared onsets, 7 of 8 starts within 1 s sharing most of their first minute, and offsets of 582.55, 2363.91 and
 1780.98 s. `rows.txt` and `shared.txt` hold single onsets from an unlicensed table, so keep them
 local. The committed `check.txt` withholds them, and `--drop` refuses it.
+
+## Date weights
+
+[T-2251](../theories/current/date-weights.md) · [plan](date-weights/plan.md) · [expected output](date-weights/output.txt) ·
+[made-up data](date-weights/calibration.txt). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment)
+and 23 [S06](../SOURCES.md#s06-depth-and-posture) v2 movement files, laid out as for
+[alike codas](#alike-codas-alike-moves). No manual steps.
+
+```sh
+D="$HOME/whales2human-inputs"; T="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"; E=experiments/date-weights
+(cd "$D" && shasum -a 256 -c -) < experiments/same-call/inputs.sha256
+P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3.1.2 python -I)
+"${P[@]}" $E/pool.py --self-check
+"${P[@]}" $E/replies.py "$T" --score once       # also page, 'one tag' and all
+"${P[@]}" $E/moves.py "$D" --score labelled     # also all and compass
+"${P[@]}" $E/check.py "$D"
+"${P[@]}" $E/after.py "$D"
+"${P[@]}" $E/sensitivity.py "$D" lead           # also time, once, page and all
+```
+
+Expect +0.0561 bits for everything on 915 gaps with weighted dates and p = 0.0020 for the largest of five on 1,936 codas.
+`sensitivity.py`, added after the [reviews](date-weights/plan.md#notes-after-the-reviews-2026-12-24), prints [this](date-weights/sensitivity-output.txt).
+`replies.py` takes 3 to 5 minutes for each set, `moves.py` about one, `sensitivity.py` up to two, the other two a few seconds. [pool.py](date-weights/pool.py)
+can weight any other table: give it a CSV with the columns date, estimate and se. Only `check.py` needs pandas.
 
 ## Alike codas, alike moves
 
@@ -48586,6 +48640,31 @@ Expect 11,787 supported offsets, 5,937 adjusted positives (also when keeping
 the terminal timestamp), and 42 positive versus 51 negative near tag-on.
 The original clipped run gives 11,785 supported offsets. The post hoc
 subsecond check gives 36,187 intervals and 33.434 s with both signs positive.
+
+## T-2258 · After a slow click on the way up, a male sperm whale seldom hunts again in that dive
+
+[#2258](https://github.com/DenisSergeevitch/whales2human/pull/2258) · [Page](../discoveries/slow-click-hunt-over.md) · [Plan](slow-click-hunt-over/plan.md) · Programs: [figure reader](slow-click-hunt-over/thesis.py), [tables](slow-click-hunt-over/tables.py), [page reader](slow-click-hunt-over/plots.py), [rule and score](slow-click-hunt-over/rule.py), [2016 to 2019](slow-click-hunt-over/development.py), [look without outcomes](slow-click-hunt-over/blind.py), [the one score](slow-click-hunt-over/test.py), [second program](slow-click-hunt-over/second.py), [after the score](slow-click-hunt-over/after.py)
+
+Page 106 of the thesis in [S300Z](../SOURCES.md#s300z-azores-overlap-and-short-depth-bins), the tables of [S148M](../SOURCES.md#s148m-norwegian-minute-records) and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and Appendix B of [S300F](../SOURCES.md#s300f-norwegian-depth-plots), with checksums in [inputs.sha256](slow-click-hunt-over/inputs.sha256). The [plan](slow-click-hunt-over/plan.md) says how to make the page files.
+
+Python 3.13 with NumPy and rdata, poppler 26.04.0. `appB.pdf` is Appendix B of the report.
+
+```sh
+E=$PWD/experiments/slow-click-hunt-over
+pdftocairo -svg -f 106 -l 106 thesis.pdf p106.svg
+mkdir pages && for n in 2 12 22 28 34 46 58 70 80 92 108 120 130 146 158 172 182 195 208 218 230 240 256 268 275 285 298 311 331; do pdftocairo -svg -f $n -l $n appB.pdf pages/$n.svg; done
+python3 -I $E/development.py $E pages Manuscript_mtab_etab.Rd 2019.Rdata > development.txt
+python3 -I $E/blind.py $E p106.svg Manuscript_mtab_etab.Rd > blind.txt
+python3 -I $E/test.py $E p106.svg Manuscript_mtab_etab.Rd > test.txt
+python3 -I $E/after.py $E p106.svg Manuscript_mtab_etab.Rd pages > after.txt
+mkdir in && cp p106.svg Manuscript_mtab_etab.Rd in/ && python3 -I $E/second.py score > second.txt
+```
+
+Expect [4 of 35 dives, 6.5 expected, chance .040](slow-click-hunt-over/test.txt), where HELD means the threshold of the plan, and the same from the [second program](slow-click-hunt-over/second.txt). The numbers after the score are in [after.txt](slow-click-hunt-over/after.txt). How many males the [next test](slow-click-hunt-over/next.md) needs, in two minutes ([output](slow-click-hunt-over/next.txt)):
+
+```sh
+python3 -I $E/next.py $E p106.svg Manuscript_mtab_etab.Rd 2019.Rdata pages > next.txt
+```
 
 ## Slow clicks after the last hunting click
 
