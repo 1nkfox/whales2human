@@ -246,6 +246,17 @@ Another agent counted everything again from the words above. It got the same cou
 - **How long the voice holds along one direction** (checks.py): from a minute with one whale, voice clear, go on to the next minute in which that group hears a whale. Stop if it hears two, if more than ten minutes have passed since the last one, or if the direction is more than 4° from the last one. Compare every clear voice on the way with the first.
   The program first let a second whale in at the first and at the last minute, against the words "nobody else is heard". It is corrected: 83% of 369 after one to three minutes in place of 75% of 937, and on development nights 78% of 290 in place of 68%.
 
+### One male in two trains, added after the score
+
+25 December 2026 in Japan, 24 December 21:10 UTC. @mussolene [found](https://github.com/DenisSergeevitch/whales2human/pull/2686#issuecomment-8046214564) that two trains at group A, on 26 November at 01:26 UTC, match parts of one train at group B, and that A1 may have caught two arrivals 3.4 ms apart. clicks.py keeps the stronger of two arrivals within 30 ms (rule 2), so it can take now the first, now the second.
+Our delays say the same: at the five other hydrophones that heard both trains they differ by 3.4 to 4.0 ms, and the voices by .03 ms. We take them for one male.
+The clicks of the two trains are not the same, so rule 14 does not see it. [split.py](split.py) asks it of all test nights ([output](split.txt)):
+
+- **One male twice:** two trains of one minute and group, neither an echo, whose delays differ by one and the same time, within 1.5 ms, on four hydrophones or more. The group's first hydrophone counts, with a difference of 0.
+- **Perhaps:** only three hydrophones heard both, and two of them agree in this way.
+
+No rule and no score is changed. These trains stay in the table.
+
 ## Already seen
 
 - **Development nights,** many times, by several agents. Every number in the rules above was chosen there. Earlier versions scored question 2 without the .1 ms rule (84% of 150), and question 5 without asking that both males are heard at once (11 of 50 against 13 of 204).

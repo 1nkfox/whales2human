@@ -90,7 +90,7 @@ Expect 9 of 9. The 22 rows in its `codas-voices.csv` are those of the table here
 | `gap`, `level` | Median time between clicks, s. Median loudness at the group's first hydrophone, dB relative to full scale |
 | `voiceA` … `qualityB3` | The same from one group (A, B) or one hydrophone (A1, A2, A3, C, B1, B2, B3) alone |
 
-Two rows of one minute and group are two whales, an echo, or rarely one whale split in two. The table does not say which rows of different minutes are the same whale.
+Two rows of one minute and group are two whales, an echo, or one whale split in two: 54 of 2,463 pairs that are no echoes and have clear voices ([split.txt](split.txt)). Then the other hydrophones put both at one place. The table does not say which rows of different minutes are the same whale.
 
 ## The clicks behind the answers
 
@@ -114,11 +114,12 @@ mkdir -p "$D" && curl -fsSL $U/SHA256SUMS.txt -o "$D/SHA256SUMS.txt" && curl -fs
 "${P[@]}" -I $E/voices.py "$D/clicks" "$Y" voices.csv 8 $E/files.txt
 "${P[@]}" $E/planted.py "$Y"
 "${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$Y" $E/files.txt 8
+"${P[@]}" $E/split.py voices.csv "$D/clicks" "$Y" $E/files.txt 8
 "${P[@]}" -I $E/other_voice.py "$D/clicks" "$Y" other.csv 8 $E/files.txt && "${P[@]}" -I $E/score.py other.csv
 "${P[@]}" $E/decisive.py voices.csv "$D/clicks" "$Y" $E/files.txt 8 .
 "${P[@]}" -I $E/figure.py voices.csv example.csv voices.png
 ```
 
-`planted.py` makes up males with known voices and directions. `fewer.py` gives `fewer.txt`, `other_voice.py` and the score after it `result-other-spacing.txt`. `decisive.py` writes `decisive.csv` (here cut in two by group), `curves.csv` and `example.csv`.
+`planted.py` makes up males with known voices and directions. `fewer.py` gives `fewer.txt`, `split.py` gives `split.txt` (is one male in the table twice, and does it help the score? Added after the score), `other_voice.py` and the score after it `result-other-spacing.txt`. `decisive.py` writes `decisive.csv` (here cut in two by group), `curves.csv` and `example.csv`.
 
 `result-4ms.txt` is the score with `CLOCK = .004` in voices.py in place of `.040`, the limit of the first version of the plan.
