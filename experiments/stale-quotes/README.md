@@ -26,7 +26,7 @@ These are pages of others, so we did not edit them. Their authors can take the v
 | 4. Sentences with numbers that never stood on the quoted page | the same 1,640 numbers | 225, all | 0 |
 
 - **Parts 2 and 5 are the ones to go by.** 763 of the 1,120 sentences name the other page only for its method, data or question. 357 state a result: 328 are right, 25 say themselves that something was corrected and 4 are out of date. That is 1.1% of the 357.
-- **Part 6 repaired the reading.** 443 of the 1,120 sentences had been cut and were read again as a whole. 102 of them state a result. Before, most of these had been marked *no result*.
+- **Part 6 repaired the reading.** 443 of the 1,120 sentences had been cut and were read again as a whole. 102 of them state a result. By their fragments 46 of these had been marked *no result*.
 - 178 pages have a correction note. 152 of them are pointed to by another page.
 - **One quote is in parts 1 and 2,** the .27 and .56. The 85% is only in part 1, because the quoted page has no line that begins with a correction.
 - **The 7.9 s was found by accident,** while we checked another line of the same page. Part 1 passed it, because the old number still stands on the quoted page beside the new one. Part 3 was added for such cases and missed it too: there the old number is in a table column without a word about a correction. The 1.78 hides in the same way. So the searches by number give a lower limit.
