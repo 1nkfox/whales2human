@@ -51,3 +51,5 @@ We laid the clicks of 600 real whales on their way down into other files, 0 to 3
 - Companions side by side, less than 8 degrees apart as seen from the recorder, are missed. At 2 km that is 280 m.
 - Whales we do not hear going down are not in it. The 43% holds for followers as loud as the whales we do hear.
 - Three of four pairs come from one place, BLE.
+
+*Added on 24 December, after the score: this line was wrong. 352 of the 379 pairs of the test (93%) come from BLE, as @siriusfreak found in [a recount of their own](https://github.com/DenisSergeevitch/whales2human/pull/2558#issuecomment-8024350572). The score is unchanged.*
