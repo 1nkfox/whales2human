@@ -69,9 +69,9 @@ def main(out, table=None):
     if two:
         a = ax[2, 0]; T = second.planned(second.votes(second.encounters(here)[0]), second.looked(here)); n, c = (sum(float(r["after_v"]) >= count.DEEPER for r in F[k]) for k in (True, False))
         for y, name, (p, q, r, s) in ((1, "first test", (n, len(F[True]), c, len(F[False]))), (0, "second test", (*T[True][:2], *T[False][:2]))):
-            lo, hi = second.ratio(p, q, r, s); a.plot([lo, hi], [y, y], color=INK, lw=2, solid_capstyle="round"); a.scatter([p / q / (r / s)], [y], s=60, color=INK, edgecolor="white", linewidth=1.5, zorder=3); a.text(.034, y, name, ha="right", va="center", color=INK)
+            lo, hi = second.lot(T)[0] if name == "second test" else second.ratio(p, q, r, s); a.plot([lo, hi], [y, y], color=INK, lw=2, solid_capstyle="round"); a.scatter([p / q / (r / s)], [y], s=60, color=INK, edgecolor="white", linewidth=1.5, zorder=3); a.text(.0215, y, name, ha="right", va="center", color=INK)
         for x, w in ((1, "as often"), (second.TAGS, "on tags off Dominica")): a.plot([x, x], [-.6, 1.4], color=GREY, lw=1.2, ls=(0, (6, 4)), zorder=1); a.text(x, 1.55, w, ha="center", color=GREY)
-        a.set_xscale("log"); a.set_xlim(.036, 14); a.set_ylim(-.6, 1.85); a.set_yticks([]); a.set_xticks([.05, .1, .2, .5, 1, 2, 5, 10], ["0.05", "0.1", "0.2", "0.5", "1", "2", "5", "10"]); a.minorticks_off(); a.set_xlabel("share of fast callers seen going down, divided by the share of slower ones, with 95% limits")
+        a.set_xscale("log"); a.set_xlim(.023, 14); a.set_ylim(-.6, 1.85); a.set_yticks([]); a.set_xticks([.05, .1, .2, .5, 1, 2, 5, 10], ["0.05", "0.1", "0.2", "0.5", "1", "2", "5", "10"]); a.minorticks_off(); a.set_xlabel("share of fast callers seen going down, divided by the share of slower ones, with 95% limits")
         a.set_title("Both tests: how many times as often do fast callers go down?", loc="left", fontsize=11, fontweight="bold", color=INK)
         for k in ("left", "right", "top"): a.spines[k].set_visible(False)
     fig.tight_layout(); fig.savefig(out, dpi=130, facecolor="white")

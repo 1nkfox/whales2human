@@ -2,7 +2,7 @@
 
 24 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#2639](https://github.com/DenisSergeevitch/whales2human/pull/2639) · [Plan and its dated notes](../../experiments/pacific-fast-start/plan.md) · [Replay](../../experiments/README.md#fast-calls-and-diving-in-the-pacific)
 
-**Undecided, leaning to no.** Off Dominica a call that starts fast comes from a whale on its way down. In the Pacific, heard from the seabed, we do not see this: in the minute after the call the caller went down after **1 of 18** fast calls and **5 of 42** slower ones. By the plan that means the clue does not carry over. But our method had a hole: it could take a whale near the surface for a deep one. A second test, made for such whales, saw 1 of 63 fast callers and 2 of 76 slower ones go down. That is too few to say no, by a hair, and the plan asks for a no from both.
+**Undecided, leaning to no.** Off Dominica a call that starts fast comes from a whale on its way down. In the Pacific, heard from the seabed, we do not see this: in the minute after the call the caller went down after **1 of 18** fast calls and **5 of 42** slower ones. By the plan that means the clue does not carry over. But our method had a hole: it could take a whale near the surface for a deep one. A second test, made for such whales, saw 1 of about 63 fast callers and 2 of about 76 slower ones go down. Both totals are estimates from a few pictures. This is far too thin to say no, and the plan asks for a no from both.
 
 [W02](../../discoveries/dive.md) says: a caller whose first five clicks take less than half a second goes on a long dive. Such calls are made on the way down ([T-1947](way-down.md)), and the tie held on two more dates ([T-2054](fast-call-deeper.md)). All of that is one population with tags. Here are other whales in another ocean, without tags: [NOAA's recorders](../../SOURCES.md#spipan-pacific-islands-seabed-recordings) on the seabed from Saipan to Hawaii and the equator, 2005 to 2019, 75 deployments and 175,579 hours. Two contributions had counted a few click groups that a detector found at the Hawaii one ([T-2176](../../experiments/openwhale-click-coda-fastscan/README.md), [T-1427](weber-openwhale-audit.md)). Nobody had asked these recorders for a direction.
 
@@ -14,12 +14,12 @@ One vote of each kind per encounter. "Goes down" means in the minute after the c
 | --- | ---: | ---: | ---: |
 | **First test**, callers whose echo we can follow | **1 of 18 go down** (6%) | **5 of 42** (12%) | 0.5 (0.1 to 2.7) |
 | only calls that look like a sperm whale's | 0 of 13 | 1 of 21 | |
-| **Second test**, callers the first reader could not follow, only calls that look like a sperm whale's | **1 of 63 seen going down** (1.6%) | **2 of 76** (2.6%) | 0.6 (0.1 to 4.5) |
+| **Second test**, callers the first reader could not follow, only calls that look like a sperm whale's | **1 of about 63 seen going down** (1.6%, total estimated) | **2 of about 76** (2.6%, total estimated) | 0.6 (0.03 to 10) |
 | all calls | 2 of 298 | 7 of 257 | 0.2 (0.1 to 1.0) |
 | *For comparison: calls made on the way down on the tags off Dominica (T-1947)* | *98% of 281* | *17% of 574* | *5.8* |
 
 - **First test: does not carry over.** The rule was an upper limit under 67% for the fast callers, even with 1.4 times as many dives as we saw. It is 33%.
-- **Second test: undecided.** The rule was an upper limit of the ratio under 5.8 after a margin of 1.3 for dives that are harder to see after fast calls. It is 5.9. The reader saw only 15 of 555 callers move at all, up or down. The 63 and 76 are estimates too: we looked at all 15 and at 15 others drawn by lot, and scaled up.
+- **Second test: undecided.** The rule was an upper limit of the ratio under 5.8 after a margin of 1.3 for dives that are harder to see after fast calls. The plan's formula gives 4.5, or 5.9 with the margin. But it takes the 63 and 76 as known, and they are estimates. The reader saw only 15 of 555 callers move at all, up or down. We looked at the pictures of all 15 and of 15 others drawn by lot, found 1 clear call among 5 and 3 among 10, and scaled up. The true totals could be 11 to 186 and 27 to 149. With that in them the limits are 0.03 to 10. The review of this page found that we had left it out.
 - **Most fast callers in the first test keep their level:** 13 of 18, 4 come up. Of the slower ones 35 of 42 keep it and 2 come up. We had bet on "level" for more than half of the fast ones. The lower limit is 47%, so that bet narrowly fails.
 
 ![Top: the echo delay over 75 minutes at Ladd Seamount, with calls marked. Middle: change of the delay after the first call of each kind in every encounter. Bottom: the ratio in both tests beside that on the tags](../../experiments/pacific-fast-start/figure.png)
@@ -54,7 +54,7 @@ So we wrote a [second reader](../../experiments/pacific-fast-start/surface.py) f
 ## What it means and what it does not
 
 - **The clue is not shown to hold outside Dominica.** The check *transferred* is not passed, and no discovery changes.
-- **A tie as strong as on the tags is unlikely here.** A weaker one is not excluded: fast callers may go down up to 2.7 times as often as slower ones by the first test, and up to 4.5 times by the second.
+- **By the first test a tie as strong as on the tags is unlikely.** The second cannot exclude it. Fast callers may go down up to 2.7 times as often as slower ones by the first test, and up to about 10 times by the second.
 - **It takes nothing from the tags.** W02, T-1947 and T-2054 stand for the whales of Dominica.
 - **This is not W02's outcome.** W02 asks how long the caller stays away. We follow a caller for a minute, not for twenty.
 - We did not sort callers by clan or sex, and nothing here is about a listener.
@@ -90,6 +90,7 @@ Each change has a dated note in the [plan](../../experiments/pacific-fast-start/
 10. **After the first count:** the second test, with a plan of its own and calls that nobody had read.
 11. While it ran and before its count: fewer pictures to look at, because there were far more encounters than expected, and three corrections of our own notes.
 12. **After both counts:** the depth from the angle.
+13. **After the review:** the totals of the second test are called estimates everywhere, and its limits now include that they are.
 
 ## Next
 

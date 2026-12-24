@@ -63,12 +63,23 @@ def sample(E):
 
 
 def planned(V, looks):
-    """The planned count by kind: callers judged clear, those going down and coming up among them, and what the look gave."""
+    """The planned count by kind: going down, callers judged clear (an estimate, scaled up from the pictures), coming up, what the look gave, and its numbers."""
     out = {}
     for k, _ in KINDS:
         see = lambda r: looks.get((r["file"], r["at_s"])); go = [r for r in V[k] if way(r)]; stay = [r for r in V[k] if not way(r)]; q = [see(r) == "call" for r in stay if see(r)]; good = [r for r in go if see(r) == "call"]
-        rest = round(sum(q) / len(q) * len(stay)) if q else 0; out[k] = sum(way(r) > 0 for r in good), len(good) + rest, sum(way(r) < 0 for r in good), f"moving {len(go)}, clear {len(good)}; not moving {len(stay)}, looked at {len(q)}, clear {sum(q)}, so about {rest} of all"
+        rest = round(sum(q) / len(q) * len(stay)) if q else 0; out[k] = sum(way(r) > 0 for r in good), len(good) + rest, sum(way(r) < 0 for r in good), f"moving {len(go)}, clear {len(good)}; not moving {len(stay)}, looked at {len(q)}, clear {sum(q)}, so about {rest} of all", (len(good), sum(q), len(q), len(stay))
     return out
+
+
+def lot(T, draws=100000):
+    """95% limits of the ratio, and of both numbers of clear callers, when those numbers are not taken as known. The share of clear calls among
+    callers that do not move is drawn from the few pictures looked at, then both rates from the counts, each from a beta distribution (Jeffreys)."""
+    g = random.Random(1); X = []
+    for _ in range(draws):
+        q = []
+        for k, _ in KINDS: a, (good, clear, seen, stay) = T[k][0], T[k][4]; n = good + clear + (stay - seen) * g.betavariate(clear + .5, seen - clear + .5); q += [n, g.betavariate(a + .5, n - a + .5)]
+        X.append((q[1] / q[3], q[0], q[2]))
+    return [(v[draws // 40], v[-draws // 40]) for v in (sorted(x) for x in zip(*X))]
 
 
 def looked(d): return {(r["file"], r["at_s"]): r["call"] for r in csv.DictReader(open(os.path.join(d, "surface_looks.csv")))}
@@ -80,11 +91,13 @@ def main(d, count=False):
     if count: return
     T = planned(V, looked(d)); print("\nThe blind look, at every vote that moves and at as many that do not:")
     for k, name in KINDS: print(f"  {name:12s} {T[k][3]}")
-    (a, n, au, _), (c, m, cu, _) = T[True], T[False]; lo, hi = ratio(a, n, c, m); p = one.fisher(a, n - a, c, m - c)
+    (a, n, au), (c, m, cu) = T[True][:3], T[False][:3]; lo, hi = ratio(a, n, c, m); wide, N, M = lot(T); p = one.fisher(a, n - a, c, m - c)
     verdict = "CARRIES OVER" if p <= .05 and a >= 2 / 3 * (a + au) else "DOES NOT CARRY OVER" if p > .05 and hi * WORSE < TAGS else "UNDECIDED"
     print("\nSECOND TEST. First call of each kind in an encounter, clear calls only. Is the caller seen going down in the next minute?")
-    print(f"  fast start   {a} of {n} ({a / n:.1%}), coming up {au}\n  slower start {c} of {m} ({c / m:.1%}), coming up {cu}\n  ratio {a / n / (c / m) if c else math.inf:.2f}, 95% limits {lo:.2f} to {hi:.2f}, one-sided p {p:.2f}")
-    print(f"  upper limit times {WORSE} for the reader: {hi * WORSE:.1f}. On the tags {TAGS}. {verdict}")
+    print(f"  The totals are estimates, scaled up from the look above: {n} could be {N[0]:.0f} to {N[1]:.0f}, and {m} could be {M[0]:.0f} to {M[1]:.0f}.")
+    print(f"  fast start   {a} of about {n} ({a / n:.1%}), coming up {au}\n  slower start {c} of about {m} ({c / m:.1%}), coming up {cu}\n  ratio {a / n / (c / m) if c else math.inf:.2f}, 95% limits {wide[0]:.2f} to {wide[1]:.1f} with the uncertain totals in them")
+    print(f"  the planned formula takes the totals as known: 95% limits {lo:.2f} to {hi:.2f}, one-sided p {p:.2f}")
+    print(f"  its upper limit times {WORSE} for the reader: {hi * WORSE:.1f}, with the uncertain totals {wide[1] * WORSE:.0f}. On the tags {TAGS}. {verdict}")
     F, S = V[True], V[False]; alone = lambda r: one.num(r["alone"]) <= 2; kind = lambda r: float(r["opening_ms"]) < one.FAST
     print("\nOther counts, no vote:"); print(line("all first calls, clear or not", F, S)); print(line("first calls that stand alone", [r for r in F if alone(r)], [r for r in S if alone(r)]))
     for z in (5.0, 6.0, 7.0): print(line(f"score of {z:g} or more", F, S, z=z))
