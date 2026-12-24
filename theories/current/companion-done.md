@@ -1,4 +1,4 @@
-# T-NEW · Once a companion has finished its hunt, does a whale end its own sooner? Four whales of another sea
+# T-2477 · Once a companion has finished its hunt, does a whale end its own sooner? Four whales of another sea
 
 **By about a minute, as planned.** Four sperm whales of the Gulf of California kept near each other for up to two days. When one had finished a hunt, another that was still hunting stopped 1.4 minutes sooner than in its own other hunts that got as old (83 cases, p = .004). The two hunts had begun 3 to 15 minutes apart, as in the lead of [T-1229](companion-stop.md) from other seas.
 
@@ -8,7 +8,7 @@
 
 **The lead itself is not confirmed.** It said 5.7 minutes, and only for hunts begun 3 to 15 minutes apart. Here it is a quarter of that, and hunts begun under 3 minutes apart show it as well (1.5 minutes, p = .02). What the two studies share is the overall figure: 1.3 minutes there, 1.1 here.
 
-@Danikanik · [#PR](PRURL). Plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](https://github.com/Danikanik/whales2human/blob/b46f83915/experiments/stop-other-sea/plan.md)
+@Danikanik · [#2477](https://github.com/DenisSergeevitch/whales2human/pull/2477). Plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](https://github.com/Danikanik/whales2human/blob/b46f83915/experiments/stop-other-sea/plan.md)
 · [output](../../experiments/stop-other-sea/output.txt) · [replay](../../experiments/README.md#stop-other-sea)
 
 ## The planned score
