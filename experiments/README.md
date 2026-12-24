@@ -45056,6 +45056,28 @@ and for two of the programs `clall.txt` of [S429C](../SOURCES.md#s429c-click-tim
 
 Expect 222 rests, a share of 0.52 against 0.50, +0.2 min (-0.5 to +0.9). About a minute each. `--plan 200` gives the published power table in about five minutes on eight processes. `checks.py` and `old_dates.py` were chosen after the score.
 
+## Closing control
+
+[Result](../theories/current/goodbye-control.md) · Plans: [meetings](closing-control/plan.md), [telephone](closing-control/phone-plan.md), [whales again](closing-control/whale-plan.md). Outputs lie beside the programs in [closing-control](closing-control/).
+Needs the [AMI annotations](../SOURCES.md#sami-human-meetings) unpacked in `$D/ami`, the S19A table of [T-1661](#closing-word) as `$D/retag.csv` and the 14 files of [S0000A](../SOURCES.md#s0000a-telephone-calls). Python 3.13, numpy 2.5.3. About 20 minutes on four cores.
+
+```sh
+mkdir -p "$D/apptek"
+for a in en-AU en-CA en-CN en-GB en-GB_SCT en-GB_WLS en-IE en-IN en-MX en-SG en-US_Aave en-US_General en-US_Southern en-ZA; do
+  curl -fLsS "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/8e1faa723f9b65fccc1ffb701323ec707ceb3b97/diarization/$a/metadata.jsonl" -o "$D/apptek/$a.jsonl"
+done
+(cd "$D/apptek" && sha256sum -c) < experiments/closing-control/phone.sha256
+E=experiments/closing-control
+for s in gate truth score; do python3 $E/control.py "$D/ami" "$D/retag.csv" $s; done
+for s in counts gate truth score more need; do python3 $E/phone.py "$D/apptek" "$D/retag.csv" $s; done
+python3 $E/phone_after.py "$D/apptek" "$D/retag.csv"
+python3 $E/phone_review.py "$D/apptek" "$D/retag.csv"
+python3 $E/whale_again.py "$D/retag.csv"
+python3 $E/phone_check.py "$D/apptek"
+```
+
+Expect 35,636 decisions and 775 silences on the telephone, a goodbye noticed in 60 of 100 samples, and p .7791 for whales. The planned variants `more` and `need` of the meetings were not run, because that step was void. `phone_after.py` and `phone_review.py` were written after the score. No step is manual.
+
 ## Closing word
 
 [Result](../theories/failed/closing-word.md) · [Plan](closing-word/plan.md) · [Expected output](closing-word/output.txt) · [Planned checks](closing-word/checks-output.txt) · [Recount](closing-word/recount-output.txt) · [Lead on an opening word](closing-word/break-silence-output.txt).
