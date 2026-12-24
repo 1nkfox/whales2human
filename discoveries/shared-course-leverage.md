@@ -54,7 +54,7 @@ The [range fault](https://github.com/DenisSergeevitch/whales2human/pull/2272) is
 
 **What limits it**, all chosen after the score:
 
-- **At BLE alone it is +0.29 (0.05 to 0.50)**, 23 days. The other three days are from WIL, ten rows in all. Two of them, on 1 and 8 rows, have the highest values of the season. Without those two the mean is +0.28 (0.06 to 0.48).
+- **At BLE alone it is +0.29 (0.05 to 0.50)**, 23 days. With so few days such an interval is somewhat too narrow, and [widened to make up for it](https://github.com/DenisSergeevitch/whales2human/pull/2716) it just reaches zero (−0.01 to 0.56). The value for all days does not (0.10 to 0.87). The other three days are from WIL, ten rows in all. Two of them, on 1 and 8 rows, have the highest values of the season. Without those two the mean is +0.28 (0.06 to 0.48).
 - The 11 days with ten rows or more give +0.41 (0.17 to 0.64). Six of 26 days are below zero, the largest of them on 10 rows.
 - With each track's direction flipped at random, none of 2,000 draws reached +0.47. 95% lay within −0.29 to +0.31.
 - The season is higher than 2019-2020 by 0.41 (0.05 to 0.80), so the size is not one number.
