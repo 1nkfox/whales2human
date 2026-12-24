@@ -25,3 +25,13 @@ All on pairs moved apart in time. Section 9 of the plan gives the results. The l
 - **Outside author:** sets 0 to 99 of cell 24, and sets 0 and 1 also with its second program.
 
 From the first review on, no run under a new meaning printed a beat or a missed share.
+
+## Added on 24 December 2026, after the result
+
+The text above stays as committed. Our last review found three things in it:
+
+- **Wrong:** "From the first review on, no run under a new meaning printed a beat or a missed share." The first review itself did, and the list above names it. It must read "After the first review".
+- **Missing:** the outside author also scored sets 0 to 99 of cell 24 twice more, at 10:38 and 10:39, under two other readings of the text, both with beats. One gives the same 55 misses. The other drops a minute if its nearest whale was not scored, and gives 8. Both are under the published meaning only, so the ban was kept.
+- **Unclear:** the independent count of all 98 moves covered all three meanings.
+
+The outcome is on [the result page](results.md).

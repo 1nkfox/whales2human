@@ -2,9 +2,11 @@
 
 @DenisKOMAROV with Claude Code · [#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549) · 24 December 2026 · Parent: [T-1171](../../theories/current/side-by-side.md) by @lemonleks · [Plan, frozen before scoring](plan.md) · [Settled before scoring, and what that page left out](before-scoring.md)
 
-> **Under correction, 24 December 2026.** Do not rely on the 53% for one whale (question 2). In that planting the "nearest whale" often had no click cycle at that moment, and most clicks got no push. A [planned correction](nearest/plan.md) is being scored. Question 1, on travel time, is not affected.
+> **Correction, 24 December 2026.** Behind our second answer, the whale chosen as nearest often had no click cycle in the record at that moment, and then nobody pushed. We counted the clicks with a regular interval before and after, because only these can enter the score. In the minutes that were scored, only 43% of them got a push. In 13% of these minutes none of them did, and in 22% fewer than one in ten. Our frozen plan said that "some whale pushes in nearly every minute that can be scored". Counting every click, about 92% of the scored minutes did have at least one push. But the sentence was misleading: most clicks got none, and we had not counted them. It also called this meaning "the kindest to the published limit". That is wrong: in a later run two other meanings let fewer pushes escape.
+>
+> The later run is [here](nearest/results.md). Question 1, on travel time, is not affected. The old numbers stay below, marked "nearest whale as published first".
 
-**[T-1171](../../theories/current/side-by-side.md)'s limit of about 4 ms assumes that every whale heard pushes at once and that the sound takes almost no extra time. Without those assumptions, the same score lets larger pushes through.**
+**[T-1171](../../theories/current/side-by-side.md)'s limit of about 4 ms assumes that every whale heard pushes at once and that the sound takes almost no extra time. With a sound delay, the same score lets larger pushes through. If only one whale pushes, it depends on which whale that is.**
 
 This is a post hoc correction on three encounters that were already used. It recalibrates a method and is not new evidence about whales. No whale was shown to push another, to ignore another, or to hear another. We planted all the pushes ourselves, in pairs of whales moved apart in time.
 
@@ -23,10 +25,13 @@ A push is **missed** if the planted set scores no higher than the real pairs did
 | --- | ---: | ---: |
 | **1.** 4.5 ms from every whale, 1 s of extra travel time | 88 of 1,500: **5.9%** (4.7 to 7.2) | no delay: 0 of 600 (up to 0.6%) |
 | **1.** 4.5 ms from every whale, 2 s | 92 of 400: **23.0%** (19.0 to 27.4) | no delay: 0 of 600 (up to 0.6%) |
-| **2.** 4 ms from the nearest whale only, no delay | 98 of 150: **65.3%** (57.1 to 72.9) | every whale: 0 of 150 (up to 2.4%) |
-| **2.** 5 ms from the nearest whale only, no delay | 212 of 400: **53.0%** (48.0 to 58.0) | every whale: 0 of 600 (up to 0.6%) |
+| **2.** 4 ms from the nearest whale as published first, no delay | 98 of 150: **65.3%** (57.1 to 72.9) | every whale: 0 of 150 (up to 2.4%) |
+| **2.** 5 ms from the nearest whale as published first, no delay | 212 of 400: **53.0%** (48.0 to 58.0) | every whale: 0 of 600 (up to 0.6%) |
 
-Question 1 counts the beat of all pairs. Question 2 counts sets missed by both beats. The intervals describe planted sets, not whales. By the rules of the plan both corrections are **supported**.
+Question 1 counts the beat of all pairs. Question 2 counts sets missed by both beats. The intervals describe planted sets, not whales. In both rows of question 2 only 43% of the clicks got a push. Of the clicks that the nearest-only score used, 29% were pushed by the whale being scored.
+
+- **Question 1: supported** by the rules of the plan.
+- **Question 2: it depends on the meaning** of "nearest". This verdict of the [later run](nearest/results.md) replaces the "supported" that the first plan gave.
 
 ### 1. Extra travel time
 
@@ -35,24 +40,42 @@ Question 1 counts the beat of all pairs. Question 2 counts sets missed by both b
 - **The answer depends on one choice.** With the [published r](#the-old-r), it would be "inconclusive": 4.5 ms without a delay is then missed in 15 of 600 sets, which is unclear.
 - **One constant delay for all pairs is assumed.** With delays that differ between pairs (mean 1 s), 4.5 ms was missed in 1 of 50 sets, which settles nothing.
 - **Some sizes are unclear.** At 0.5 s, 4 ms is unclear (5 of 150) and 5 ms is excluded. At 1 s, 5 ms is unclear. At 2 s, 6 ms is unclear.
-- **The real extra travel time is unknown.**
+- **The real extra travel time is unknown.** It is at most 2 × distance / speed of sound, and no distance was measured.
 
 Why a delay matters: a whale's pace wanders, so its cycle a second ago is a blurred copy of its cycle now. Of the squared push, 0.574 is left at 1 s and 0.376 at 2 s.
 
 ### 2. One whale only
 
-The limit of about 4 ms is for a push that every whale heard gives at once. If only the whale nearest in direction pushes, a push of 5 ms escapes both published beats in 53% of planted sets, even without a delay. No limit was found up to 12 ms.
+**It depends on which whale that is.** The limit of about 4 ms is for a push that every whale heard gives at once. We first published one meaning of "the nearest whale". The [later run](nearest/results.md) sets two others beside it, without a delay:
 
-- **This is about the two published beats, not every possible score.** A stricter nearest-only beat drops a minute if its nearest whale could not be scored. Together with the beat of all pairs it misses 8 instead of 55 of 100 sets at 5 ms. Its value on the real pairs is unknown, so it gives no limit.
+| Nearest whale | 4 ms, missed | 5 ms, missed | Limit | Clicks pushed, at 5 ms | By the scored whale, at 5 ms |
+| --- | --- | --- | --- | ---: | ---: |
+| **As published first:** the nearest of the minute, clicking or not | 98 of 150: 65% (57.1 to 72.9), open | 212 of 400: **53%** (48.0 to 58.0), open | none found up to 12 ms | 43% | 29% |
+| The nearest clicking at that moment | 239 of 600: 40% (35.9 to 43.9), open | 266 of 1,500: **18%** (15.8 to 19.8), open | open up to 6 ms, excluded from 8 ms | 98% | 52% |
+| The nearest that the score can use | 77 of 1,000: 7.7% (6.1 to 9.5), open | 14 of 3,000: **0.5%** (0.3 to 0.8), excluded | open up to 4 ms, excluded from 5 ms | 76% | 90% |
+
+> Whether a push of 5 ms from the nearest whale only escapes both published beats depends on who counts as the nearest whale. It is missed in 53% of planted sets (open) if that is the nearest whale of the minute, clicking or not, in 18% (open) if it is the nearest whale clicking at that moment, and in 0.5% (excluded by the 2.5% rule) if it is the nearest whale that the score can use. We cannot say which of these a real whale would follow, so we give no single limit for one whale.
+
+> At 5 ms, the push reached 43%, 98% and 76% of the clicks with a regular interval before and after, in the scored minutes. Of the clicks that the nearest-only score used, 29%, 52% and 90% were pushed by the very whale being scored. Trial runs before the freeze had pointed to 'depends on the meaning', and we chose the two other meanings after seeing the first of these runs. With only the first two meanings, the result would be: 5 ms escapes under both. 'Whale' here means one followed track.
+
+- **What these numbers are.** All of this is planted by us, on three encounters that were already used. It says nothing new about whales. 16 July 2017 carries about 80% of the weight, and more planted sets add no encounters.
+- **"Clicking"** means a regular interval at that moment, recorded or filled in by us.
+- **Near the line.** With the third meaning, 4.5 ms is unclear: 44 of 1,500 sets, 2.9% (2.1 to 3.9).
+- **The third meaning is a favourable case,** defined by the score. "Excluded at 5 ms" holds for a pusher chosen almost as the score chooses, and is not a limit for one whale. The [extra runs](nearest/results.md#added-after-the-result-not-planned-cannot-change-the-verdict) show it: with a minimum of 10 or 20 usable clicks instead of 15, 5 ms is open.
+- **With a delay,** "excluded at 5 ms" no longer holds. With 1 and 2 s of extra travel time, 5 ms is open under every meaning: 12% and 43% of sets are missed under the third, 43% and 62% under the second. [All eight cells, with both shares](nearest/results.md#with-a-sound-delay).
+
+What we published first:
+
+- **This is about the two published beats, not every possible score.** A stricter nearest-only beat drops a minute if its nearest whale could not be scored. Together with the beat of all pairs it misses 8 instead of 55 of 100 sets at 5 ms. In these 100 sets 43% of the clicks got a push. Of the clicks that the published nearest-only score used, 29% were pushed by the scored whale. The stricter beat's value on the real pairs is unknown, so it gives no limit.
 - **Nearest in direction is not nearest in distance.**
-- **With one fixed partner for a whole track,** pushes escape more often: 45 of 50 sets at 5 ms and 23 of 50 at 12 ms.
+- **With one fixed partner for a whole track,** pushes escape more often: 45 of 50 sets at 5 ms and 23 of 50 at 12 ms. There only 30% of the clicks got a push. Of the clicks that the nearest-only score used, 10% were pushed by the scored whale.
 
 ### Beside both
 
 - 16 July 2017 carries about 80% of the weight.
 - Without any push the beat averages about +4, not 0, as T-1171 already printed (+4.2527).
 - The published values were made without our rule for exact ties. In one set we checked, the rule decides whether the push is missed ([below](#the-recount)).
-- The plan has no rule for pushed clicks that step back in time ([below](#clicks-that-step-back-in-time)). The answers stay the same without those sets.
+- The plan has no rule for pushed clicks that step back in time ([below](#clicks-that-step-back-in-time)). The answers of the first run stay the same without those sets.
 - The outside program and the recount are one author with shared code, so one independent check and not two.
 
 ## The old r
@@ -68,9 +91,9 @@ r says how a whale's own changes of interval hang together from click to click. 
 | The same at 2 s | 92 of 400, open | 304 of 400, open |
 | Question 1 | **supported** | inconclusive |
 | 5 ms from every whale, no delay, missed by both | 0 of 600, excluded | 7 of 600, excluded |
-| 4 ms from the nearest whale, missed by both | 98 of 150, open | 101 of 150, open |
-| 5 ms from the nearest whale, missed by both | 212 of 400, open | 225 of 400, open |
-| Question 2 | **supported** | the same |
+| 4 ms from the nearest whale as published first, missed by both | 98 of 150, open | 101 of 150, open |
+| 5 ms from the nearest whale as published first, missed by both | 212 of 400, open | 225 of 400, open |
+| Question 2, nearest whale as published first | supported. Now replaced: **it depends on the meaning** | the same |
 
 With the published r no size up to 12 ms is excluded at 1 or 2 s.
 
@@ -88,29 +111,30 @@ r recomputed. "Not found" means that no tried size is excluded together with all
 | | mean 2 s | 4.5 ms | 6 ms | not found up to 6 ms |
 | Every whale, recorded clicks only | none | 3 ms | 3.75, 4 ms | not found up to 4 ms |
 | | 1 and 2 s | 4.5 ms | | not found up to 4.5 ms |
-| Nearest whale, missed by both beats | none | 8 ms | 12 ms | not found up to 12 ms |
+| Nearest whale as published first (43% of clicks pushed, 29% by the scored whale), missed by both beats | none | 8 ms | 12 ms | not found up to 12 ms |
 | | 1 and 2 s | 8 ms | | not found up to 8 ms |
-| One fixed partner, missed by both beats | none | 12 ms | | not found up to 12 ms |
+| One fixed partner (30% and 10%), missed by both beats | none | 12 ms | | not found up to 12 ms |
 
+- **For the other two meanings** of "nearest", without a delay: open up to 6 ms and excluded from 8 ms, and open up to 4 ms and excluded from 5 ms ([their page](nearest/results.md)).
 - **With 50 sets nothing can be excluded.** This concerns delays that differ, the fixed partner, the nearest whale at 8 ms or with a delay, and recorded clicks at 1 and 2 s.
 - **A reference cell is left out of the first row.** 12 ms without a delay had 50 sets, 0 missed. Counted in, that row would read "not found up to 12 ms". This was [settled before scoring](before-scoring.md), but after a [rehearsal](#order-of-events). No verdict depends on it.
 
 ## What would change our mind
 
 - **Question 1:** real delays that differ between pairs or stay well below 1 s. Then the published 4 ms is nearly right in practice. This is the strongest explanation left standing.
-- **Question 2:** a sign that about half or more of the whales heard push. In throwaway sets before the freeze such a push of 5 ms was missed in only 2 of 100.
-- **The next test:** an array that also gives distances, so that the delay of each pair is known and can be put into the score before it is frozen.
+- **Question 2:** a sign of which whale a real one would follow. Perhaps none of the three meanings fits. Or a sign that about half or more of the whales heard push. In throwaway sets before the freeze such a push of 5 ms was missed in only 2 of 100.
+- **The next test:** an array that also gives distances and follows whales through their silences. Then the real neighbour and the delay of each pair are known and can be put into the score before it is frozen.
 
 ## Related work
 
 - [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545) by @yesetsissenov met the delay at a bottom recorder, where it was the [main loss](../adeon-coupling.md) in the planned test. Its [plan](../adeon-coupling-plan.md) also says that a push from one whale only would be missed at 2.2 ms. It built a score that searches the delay. What the delay does to T-1171's array it left unmeasured. This page measures that, with T-1171's own score.
 - [#1624](https://github.com/DenisSergeevitch/whales2human/pull/1624) by @svetamorag, still open, runs T-1171's scorer and its `--limit` in Norway and reports a limit below 1.5 ms. What a delay or a single pushing whale costs there is unmeasured, so this page says nothing about that limit.
-- [#2422](https://github.com/DenisSergeevitch/whales2human/pull/2422) by @lemonleks, still open, edits the same page as we do. It corrects a label: "22 to 36 ms" is a typical change and not an SD. It does not touch the limit.
+- [#2422](https://github.com/DenisSergeevitch/whales2human/pull/2422) by @lemonleks is merged, and its text is in [Side by side](../../theories/current/side-by-side.md#one-line-one-whale). It corrects a label: "22 to 36 ms" is a typical change and not an SD. It does not touch the limit.
 - [#1728](https://github.com/DenisSergeevitch/whales2human/pull/1728) by @yesetsissenov checked T-1171's false alarms. This page does not touch that, nor T-1171's p of 0.010.
 
 ## Checks
 
-None of the planned checks failed.
+None of the planned checks failed. One was missing: nobody counted how many of the scored clicks got a push. The [later run](nearest/results.md#checks) requires it.
 
 | Check | Result | Must be |
 | --- | --- | --- |
@@ -121,12 +145,12 @@ None of the planned checks failed.
 | Made-up steady whale, main version, lowest up to 2 s | 0.9688 | at least 0.95 |
 | Receipt: the pushes worked out again from the finished track | at most 2.0e-12 s off, no wrong pusher | within 1e-7 s, none |
 | Told the delay: 12 ms at 2 s against 12 ms without delay, median beat | +116.48 against +115.67 (1.01) | at least 0.8 |
-| Told the whale: 5 ms from the nearest whale, scored on that whale alone, against 5 ms from every whale | +24.45 against +28.12 (0.87) | at least 0.8 |
+| Told the whale: 5 ms from the nearest whale as published first, scored on that whale alone, against 5 ms from every whale | +24.45 against +28.12 (0.87) | at least 0.8 |
 | Wrong whales, 12 ms at 2 s, against no push, median beat | published r −13.47, recomputed +17.81, against +3.78 | below; not below |
 
 **"Wrong whales" does not show the cause.** It also passes when the right whales push.
 
-"Told the whale" shows that the single whale's push is there, and that the published beats dilute it.
+**Withdrawn on 24 December 2026:** '"Told the whale" shows that the single whale's push is there, and that the published beats dilute it.' The check catches a push that is missing or clearly too small, and only in minutes in which the pushing whale can be scored. Sign, exact size and time are checked by the receipt.
 
 ## The recount
 
@@ -146,7 +170,7 @@ An outside author, another agent, wrote its own programs from [a version of the 
 - **It changed its program once,** at 04:47, before it had seen any of our numbers. A guard of its own refused clicks that step back in time. The plan has no such rule, so the guard was removed ([change](outside/change-1.diff)). The 203 sets finished before the change are the same after it.
 - **One edge case.** In set 50 of 5 ms from every whale without delay, a click falls 7e-12 s from the 15 ms line. The two programs still agree.
 
-**A last reviewer, a third agent, rebuilt 19 planted sets with code of its own,** 6 at random and 13 near a line or extreme. All agree within 5e-9. It then scored the same tracks with T-1171's untouched functions. 18 of 19 agree. The other is a **counterexample**: 4 ms from the nearest whale, set 30. Our score gives +9.062, so the beat of all pairs misses the push. T-1171's code gives +9.119, so it catches it. The cause is an exact tie, for which T-1171 has no rule. So the tie rule can flip a single set. With both lines moved by 0.13 either way, the largest effect of the rule seen in 96 planted sets, all six deciding cells keep their state.
+**A last reviewer, a third agent, rebuilt 19 planted sets with code of its own,** 6 at random and 13 near a line or extreme. All agree within 5e-9. It then scored the same tracks with T-1171's untouched functions. 18 of 19 agree. The other is a **counterexample**: 4 ms from the nearest whale as published first, set 30. Our score gives +9.062, so the beat of all pairs misses the push. T-1171's code gives +9.119, so it catches it. The cause is an exact tie, for which T-1171 has no rule. So the tie rule can flip a single set. With both lines moved by 0.13 either way, the largest effect of the rule seen in 96 planted sets, all six deciding cells keep their state.
 
 T-1171's own code on its public tracks still gives +9.1166 and +12.1248.
 
@@ -160,7 +184,7 @@ A large push can place a click before the one it follows. The plan has no rule f
 | 4.5 ms from every whale, 2 s | 62 of 400 | 75 of 338, open |
 | 4.5 ms from every whale, no delay | 106 of 600 | 0 of 494, excluded |
 | 5 ms from every whale, no delay | 224 of 600 | 0 of 376, excluded |
-| 4 and 5 ms from the nearest whale | none | as above |
+| 4 and 5 ms from the nearest whale as published first | none | as above |
 
 These counts are the outside author's.
 
@@ -168,12 +192,14 @@ These counts are the outside author's.
 
 Worked out by the outside author after the result.
 
-| Change | Question 1 | Question 2 |
+| Change | Question 1 | Question 2, nearest whale as published first |
 | --- | --- | --- |
 | Another real value for the beat of all pairs (it is 9.1166) | holds from 8.29 to 14.11 | holds from 3.05 to at least 39.99 |
 | Another real value for the nearest-only beat (it is 12.1248) | not used | holds from 4.75 to at least 39.99 |
 | Without sets 0 to 99 | 80 of 1,400 and 65 of 300, both open | not computed |
 | 16 July alone, against its own value | 76 of 1,500, 80 of 400 and 0 of 600: the same | not computed |
+
+**The new verdict on question 2 is less firm.** It takes the published +12.1248 as exact. If it were 2.05 higher, 5 ms under the third meaning would be unclear. Between planted sets this beat varies by about 6 (standard deviation). The third meaning's result comes from the nearest-only beat. The beat of all pairs alone misses 456 of 3,000 sets (15.2%) at 5 ms. On 16 July alone, against that day's own value for all pairs, it is 140 of 3,000 (4.7%), which is open. [More](nearest/results.md#how-firm-it-is).
 
 ## Order of events
 
@@ -190,13 +216,15 @@ Worked out by the outside author after the result.
 | about 04:46 | The recount has begun, although the plan put it after our run. |
 | 04:47 | The outside author's one change. |
 | 05:02 | The outside author reports. The plan wanted its kept shares reported before our run. The file is older than ours, the report younger. |
+| 10:47 | The plan of the correction is frozen and pushed, after we had found the error in question 2. |
+| 10:54 to 11:10 | The new sets of the correction are scored once. |
 
 - **What changed after the rehearsal:** the seeds, the numbers of sets and moves, and the printed report, which got the line without the reference cell. The plan did not change. The rehearsal was missing from [before-scoring.md](before-scoring.md) at the freeze and was added there afterwards.
 - **What we cannot show:** that nobody acted on the rehearsal, or that the outside author saw nothing of ours. It states that it did not, and the files and times fit.
 
 ## Exclusions and coverage
 
-- 7,300 of 7,300 planted sets scored once. None dropped, repeated or resumed.
+- 7,300 of 7,300 planted sets scored once. None dropped, repeated or resumed. The correction adds 14,600 new sets, also scored once, on the same three encounters.
 - Data: @lemonleks' [tracks](../beat-pace-trains.txt) from NOAA PIFSC recordings ([S08](../../SOURCES.md#s08-hawaiian-array)), 705, 837 and 2,020 on 16 July, 18 September and 28 October 2017. All three encounters were used before. The development day, 31 July, is not used.
 - No score of real pairs with a delay was computed. How the tie rule changes the published real values was not computed either.
 - T-1171's results on following and converging are not touched.
@@ -223,7 +251,9 @@ The two runs of `limit.py` took about 7 minutes with 8 processes on a laptop, `k
 - `test_build.py` ends with `PASS`. It uses made-up tracks only.
 - `kept.py`: `recorded filled 1.000 0.886 0.757 0.574 0.452 0.376 0.287 0.250`.
 - `limit.py`: one line per cell with its number of sets. `--rest` first prints the anchor (19.0, 5.5, 1.0%) and stops if it does not hold.
-- `verdict.py`: every cell as in the tables below, then `QUESTION 1: supported` and `QUESTION 2: supported`.
+- `verdict.py`: every cell as in the tables below, then `QUESTION 1: supported` and `QUESTION 2: supported`. The second line is the output of the first plan. The verdict that counts now is "it depends on the meaning".
+
+**The correction of question 2** has its own programs: 14,600 new sets, about 18 minutes with 8 processes. [Commands and expected output](nearest/results.md#repeat-it). The last one ends with `VERDICT: it depends on the meaning` and its sentences.
 
 **The outside programs.** They import each other, so they run without `-I`.
 
@@ -330,14 +360,14 @@ Sets at or below the published real value: +9.1166 for all pairs, +12.1248 for t
 | 20 | 12 | 2 | every whale | 150 | 0 (0.0%, 0.0 to 2.4) excluded | +50.50 | 0 (0.0%, 0.0 to 2.4) excluded | +59.69 |
 | 21 | 0 | 0 | every whale | 50 | 49 (98.0%, 89.4 to 99.9) open | +3.78 | 47 (94.0%, 83.5 to 98.7) open | +5.53 |
 | 22 | 12 | 0 | every whale | 50 | 0 (0.0%, 0.0 to 7.1) unclear | +115.67 | 0 (0.0%, 0.0 to 7.1) unclear | +117.59 |
-| 23 | 4 | 0 | nearest whale | 150 | 138 (92.0%, 86.4 to 95.8) open | +6.32 | 102 (68.0%, 59.9 to 75.4) open | +9.35 |
-| 24 | 5 | 0 | nearest whale | 400 | 329 (82.2%, 78.1 to 85.9) open | +6.94 | 219 (54.8%, 49.7 to 59.7) open | +11.60 |
-| 25 | 8 | 0 | nearest whale | 50 | 20 (40.0%, 26.4 to 54.8) open | +9.64 | 10 (20.0%, 10.0 to 33.7) open | +17.34 |
-| 26 | 12 | 0 | nearest whale | 150 | 17 (11.3%, 6.7 to 17.5) open | +12.90 | 3 (2.0%, 0.4 to 5.7) unclear | +23.96 |
-| 27 | 5 | 1 | nearest whale | 50 | 47 (94.0%, 83.5 to 98.7) open | +5.89 | 39 (78.0%, 64.0 to 88.5) open | +9.05 |
-| 28 | 8 | 1 | nearest whale | 50 | 35 (70.0%, 55.4 to 82.1) open | +7.92 | 21 (42.0%, 28.2 to 56.8) open | +13.37 |
-| 29 | 5 | 2 | nearest whale | 50 | 44 (88.0%, 75.7 to 95.5) open | +4.97 | 40 (80.0%, 66.3 to 90.0) open | +7.66 |
-| 30 | 8 | 2 | nearest whale | 50 | 40 (80.0%, 66.3 to 90.0) open | +6.03 | 35 (70.0%, 55.4 to 82.1) open | +9.62 |
+| 23 | 4 | 0 | nearest whale as published first | 150 | 138 (92.0%, 86.4 to 95.8) open | +6.32 | 102 (68.0%, 59.9 to 75.4) open | +9.35 |
+| 24 | 5 | 0 | nearest whale as published first | 400 | 329 (82.2%, 78.1 to 85.9) open | +6.94 | 219 (54.8%, 49.7 to 59.7) open | +11.60 |
+| 25 | 8 | 0 | nearest whale as published first | 50 | 20 (40.0%, 26.4 to 54.8) open | +9.64 | 10 (20.0%, 10.0 to 33.7) open | +17.34 |
+| 26 | 12 | 0 | nearest whale as published first | 150 | 17 (11.3%, 6.7 to 17.5) open | +12.90 | 3 (2.0%, 0.4 to 5.7) unclear | +23.96 |
+| 27 | 5 | 1 | nearest whale as published first | 50 | 47 (94.0%, 83.5 to 98.7) open | +5.89 | 39 (78.0%, 64.0 to 88.5) open | +9.05 |
+| 28 | 8 | 1 | nearest whale as published first | 50 | 35 (70.0%, 55.4 to 82.1) open | +7.92 | 21 (42.0%, 28.2 to 56.8) open | +13.37 |
+| 29 | 5 | 2 | nearest whale as published first | 50 | 44 (88.0%, 75.7 to 95.5) open | +4.97 | 40 (80.0%, 66.3 to 90.0) open | +7.66 |
+| 30 | 8 | 2 | nearest whale as published first | 50 | 40 (80.0%, 66.3 to 90.0) open | +6.03 | 35 (70.0%, 55.4 to 82.1) open | +9.62 |
 | 31 | 4 | 0 | fixed partner | 50 | 47 (94.0%, 83.5 to 98.7) open | +5.71 | 47 (94.0%, 83.5 to 98.7) open | +6.44 |
 | 32 | 5 | 0 | fixed partner | 50 | 48 (96.0%, 86.3 to 99.5) open | +5.61 | 47 (94.0%, 83.5 to 98.7) open | +7.33 |
 | 33 | 8 | 0 | fixed partner | 50 | 39 (78.0%, 64.0 to 88.5) open | +6.90 | 37 (74.0%, 59.7 to 85.4) open | +8.62 |
@@ -377,14 +407,14 @@ Sets at or below the published real value: +9.1166 for all pairs, +12.1248 for t
 | 20 | 12 | 2 | every whale | 150 | 109 (72.7%, 64.8 to 79.6) open | +1.71 | 66 (44.0%, 35.9 to 52.3) open | +15.17 |
 | 21 | 0 | 0 | every whale | 50 | 49 (98.0%, 89.4 to 99.9) open | +3.78 | 47 (94.0%, 83.5 to 98.7) open | +5.53 |
 | 22 | 12 | 0 | every whale | 50 | 0 (0.0%, 0.0 to 7.1) unclear | +68.60 | 0 (0.0%, 0.0 to 7.1) unclear | +72.39 |
-| 23 | 4 | 0 | nearest whale | 150 | 141 (94.0%, 88.9 to 97.2) open | +6.16 | 104 (69.3%, 61.3 to 76.6) open | +9.20 |
-| 24 | 5 | 0 | nearest whale | 400 | 341 (85.2%, 81.4 to 88.6) open | +6.53 | 233 (58.2%, 53.2 to 63.1) open | +11.23 |
-| 25 | 8 | 0 | nearest whale | 50 | 28 (56.0%, 41.3 to 70.0) open | +8.78 | 12 (24.0%, 13.1 to 38.2) open | +16.40 |
-| 26 | 12 | 0 | nearest whale | 150 | 48 (32.0%, 24.6 to 40.1) open | +10.46 | 10 (6.7%, 3.2 to 11.9) open | +21.68 |
-| 27 | 5 | 1 | nearest whale | 50 | 47 (94.0%, 83.5 to 98.7) open | +5.76 | 40 (80.0%, 66.3 to 90.0) open | +8.79 |
-| 28 | 8 | 1 | nearest whale | 50 | 42 (84.0%, 70.9 to 92.8) open | +7.18 | 25 (50.0%, 35.5 to 64.5) open | +12.06 |
-| 29 | 5 | 2 | nearest whale | 50 | 45 (90.0%, 78.2 to 96.7) open | +4.75 | 40 (80.0%, 66.3 to 90.0) open | +7.25 |
-| 30 | 8 | 2 | nearest whale | 50 | 44 (88.0%, 75.7 to 95.5) open | +5.13 | 35 (70.0%, 55.4 to 82.1) open | +8.98 |
+| 23 | 4 | 0 | nearest whale as published first | 150 | 141 (94.0%, 88.9 to 97.2) open | +6.16 | 104 (69.3%, 61.3 to 76.6) open | +9.20 |
+| 24 | 5 | 0 | nearest whale as published first | 400 | 341 (85.2%, 81.4 to 88.6) open | +6.53 | 233 (58.2%, 53.2 to 63.1) open | +11.23 |
+| 25 | 8 | 0 | nearest whale as published first | 50 | 28 (56.0%, 41.3 to 70.0) open | +8.78 | 12 (24.0%, 13.1 to 38.2) open | +16.40 |
+| 26 | 12 | 0 | nearest whale as published first | 150 | 48 (32.0%, 24.6 to 40.1) open | +10.46 | 10 (6.7%, 3.2 to 11.9) open | +21.68 |
+| 27 | 5 | 1 | nearest whale as published first | 50 | 47 (94.0%, 83.5 to 98.7) open | +5.76 | 40 (80.0%, 66.3 to 90.0) open | +8.79 |
+| 28 | 8 | 1 | nearest whale as published first | 50 | 42 (84.0%, 70.9 to 92.8) open | +7.18 | 25 (50.0%, 35.5 to 64.5) open | +12.06 |
+| 29 | 5 | 2 | nearest whale as published first | 50 | 45 (90.0%, 78.2 to 96.7) open | +4.75 | 40 (80.0%, 66.3 to 90.0) open | +7.25 |
+| 30 | 8 | 2 | nearest whale as published first | 50 | 44 (88.0%, 75.7 to 95.5) open | +5.13 | 35 (70.0%, 55.4 to 82.1) open | +8.98 |
 | 31 | 4 | 0 | fixed partner | 50 | 47 (94.0%, 83.5 to 98.7) open | +5.63 | 47 (94.0%, 83.5 to 98.7) open | +6.28 |
 | 32 | 5 | 0 | fixed partner | 50 | 48 (96.0%, 86.3 to 99.5) open | +5.51 | 48 (96.0%, 86.3 to 99.5) open | +7.28 |
 | 33 | 8 | 0 | fixed partner | 50 | 42 (84.0%, 70.9 to 92.8) open | +6.38 | 38 (76.0%, 61.8 to 86.9) open | +8.06 |
@@ -400,23 +430,25 @@ Sets at or below the published real value: +9.1166 for all pairs, +12.1248 for t
 
 ### Missed by both beats, r recomputed
 
-| Cell | ms | Delay, s | Who pushes | Sets | Missed by both |
-| ---: | ---: | ---: | --- | ---: | --- |
-| 6 | 4 | 0 | every whale | 150 | 0 (0.0%, 0.0 to 2.4) excluded |
-| 7 | 4.5 | 0 | every whale | 600 | 0 (0.0%, 0.0 to 0.6) excluded |
-| **8** | 5 | 0 | every whale | 600 | 0 (0.0%, 0.0 to 0.6) excluded |
-| **23** | 4 | 0 | nearest whale | 150 | 98 (65.3%, 57.1 to 72.9) open |
-| **24** | 5 | 0 | nearest whale | 400 | 212 (53.0%, 48.0 to 58.0) open |
-| 25 | 8 | 0 | nearest whale | 50 | 7 (14.0%, 5.8 to 26.7) open |
-| 26 | 12 | 0 | nearest whale | 150 | 3 (2.0%, 0.4 to 5.7) unclear |
-| 27 | 5 | 1 | nearest whale | 50 | 39 (78.0%, 64.0 to 88.5) open |
-| 28 | 8 | 1 | nearest whale | 50 | 20 (40.0%, 26.4 to 54.8) open |
-| 29 | 5 | 2 | nearest whale | 50 | 38 (76.0%, 61.8 to 86.9) open |
-| 30 | 8 | 2 | nearest whale | 50 | 33 (66.0%, 51.2 to 78.8) open |
-| 31 | 4 | 0 | fixed partner | 50 | 45 (90.0%, 78.2 to 96.7) open |
-| 32 | 5 | 0 | fixed partner | 50 | 45 (90.0%, 78.2 to 96.7) open |
-| 33 | 8 | 0 | fixed partner | 50 | 31 (62.0%, 47.2 to 75.3) open |
-| 34 | 12 | 0 | fixed partner | 50 | 23 (46.0%, 31.8 to 60.7) open |
+**Clicks pushed:** of the clicks with a regular interval before and after, in the scored minutes. **By the scored whale:** of the clicks that the nearest-only score used. Counted afterwards, in all sets of cells 23 and 24 and in 50 sets of the others. The cells of the other two meanings are on [their own page](nearest/results.md).
+
+| Cell | ms | Delay, s | Who pushes | Sets | Missed by both | Clicks pushed | By the scored whale |
+| ---: | ---: | ---: | --- | ---: | --- | ---: | ---: |
+| 6 | 4 | 0 | every whale | 150 | 0 (0.0%, 0.0 to 2.4) excluded | not counted | not counted |
+| 7 | 4.5 | 0 | every whale | 600 | 0 (0.0%, 0.0 to 0.6) excluded | not counted | not counted |
+| **8** | 5 | 0 | every whale | 600 | 0 (0.0%, 0.0 to 0.6) excluded | 99% | 100% |
+| **23** | 4 | 0 | nearest whale as published first | 150 | 98 (65.3%, 57.1 to 72.9) open | 43% | 29% |
+| **24** | 5 | 0 | nearest whale as published first | 400 | 212 (53.0%, 48.0 to 58.0) open | 43% | 29% |
+| 25 | 8 | 0 | nearest whale as published first | 50 | 7 (14.0%, 5.8 to 26.7) open | 43% | 29% |
+| 26 | 12 | 0 | nearest whale as published first | 150 | 3 (2.0%, 0.4 to 5.7) unclear | 43% | 29% |
+| 27 | 5 | 1 | nearest whale as published first | 50 | 39 (78.0%, 64.0 to 88.5) open | 43% | 28% |
+| 28 | 8 | 1 | nearest whale as published first | 50 | 20 (40.0%, 26.4 to 54.8) open | 43% | 27% |
+| 29 | 5 | 2 | nearest whale as published first | 50 | 38 (76.0%, 61.8 to 86.9) open | 43% | 27% |
+| 30 | 8 | 2 | nearest whale as published first | 50 | 33 (66.0%, 51.2 to 78.8) open | 43% | 26% |
+| 31 | 4 | 0 | fixed partner | 50 | 45 (90.0%, 78.2 to 96.7) open | 29% | 10% |
+| 32 | 5 | 0 | fixed partner | 50 | 45 (90.0%, 78.2 to 96.7) open | 30% | 10% |
+| 33 | 8 | 0 | fixed partner | 50 | 31 (62.0%, 47.2 to 75.3) open | 30% | 10% |
+| 34 | 12 | 0 | fixed partner | 50 | 23 (46.0%, 31.8 to 60.7) open | 30% | 10% |
 
 ### By date
 

@@ -88,7 +88,7 @@ Whales that could not hear each other take the place of the real pairs. Everythi
 
 Added by @DenisKOMAROV in [#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549), after the result was known. A post hoc correction on the same three encounters. It recalibrates a method and is not new evidence about whales.
 
-**The limit of about 4 ms assumes that every whale heard pushes at once and that the sound takes almost no extra time. Without those assumptions, the same score lets larger pushes through.** The [frozen plan](../../experiments/beat-pace-plan.md#what-the-test-can-detect) of @lemonleks already said that every whale heard acts on B. This page did not repeat it beside the limit.
+**The limit of about 4 ms assumes that every whale heard pushes at once and that the sound takes almost no extra time. With a sound delay, the same score lets larger pushes through. If only one whale pushes, it depends on which whale that is.** The [frozen plan](../../experiments/beat-pace-plan.md#what-the-test-can-detect) of @lemonleks already said that every whale heard acts on B. This page did not repeat it beside the limit.
 
 We planted pushes in pairs of whales moved apart in time and scored them with the same score. A push is missed if the set scores no higher than the real pairs. It is excluded if at most 2.5% of sets miss it.
 
@@ -96,7 +96,7 @@ We planted pushes in pairs of whales moved apart in time and scored them with th
 | --- | ---: | ---: |
 | 4.5 ms from every whale, 1 s of extra travel time | 5.9% (4.7 to 7.2) | none of 600 |
 | 4.5 ms from every whale, 2 s | 23% (19.0 to 27.4) | none of 600 |
-| 5 ms from the whale nearest in direction only, no delay | 53% (48.0 to 58.0), by both beats | none of 600 |
+| 5 ms from one whale only, no delay | 53%, 18% or 0.5% by both beats, see below | none of 600 |
 
 **Extra travel time.** If every whale heard pushes at once, pushes are excluded from 6 ms at 1 s and from 8 ms at 2 s.
 
@@ -105,16 +105,30 @@ We planted pushes in pairs of whales moved apart in time and scored them with th
 - At 0.5 s, 4 ms is unclear and 5 ms is excluded. At 1 s, 5 ms is unclear. At 2 s, 6 ms is unclear.
 - The real extra travel time is unknown, because no distance was measured. It is at most 2 × distance / speed of sound.
 
-**One whale only.** No limit was found up to 12 ms.
+**One whale only.** The answer depends on who counts as the nearest whale. Nearest means nearest in direction, and one whale means one followed track.
 
+| Nearest whale | 4 ms, missed | 5 ms, missed | Limit without delay | Clicks pushed, at 5 ms | By the scored whale, at 5 ms |
+| --- | --- | --- | --- | ---: | ---: |
+| Of the minute, clicking or not (published first) | 65% (57.1 to 72.9), open | 53% (48.0 to 58.0), open | none found up to 12 ms | 43% | 29% |
+| Clicking at that moment | 40% (35.9 to 43.9), open | 18% (15.8 to 19.8), open | open up to 6 ms, excluded from 8 ms | 98% | 52% |
+| That the score can use | 7.7% (6.1 to 9.5), open | 0.5% (0.3 to 0.8), excluded | open up to 4 ms, excluded from 5 ms | 76% | 90% |
+
+Open means that the whole interval lies above 2.5%. "Clicks pushed" counts the clicks with a regular interval before and after, in the scored minutes. The last column counts the clicks that the nearest-only score used.
+
+- **We corrected this ourselves on 24 December 2026.** We first gave only the 53%. In that planting the chosen whale often had no click cycle in the record, and most clicks got no push.
+- We cannot say which of these a real whale would follow, so we give no single limit for one whale. The third is a favourable case, defined by the score.
+- With the third meaning, 4.5 ms is unclear: 44 of 1,500 sets, 2.9% (2.1 to 3.9).
+- "Clicking" means a regular interval at that moment, recorded or filled in by us.
+- With 1 and 2 s of extra travel time, 5 ms is open under every meaning ([numbers](../../experiments/travel-time-limit/nearest/results.md#with-a-sound-delay)).
+- We chose the two other meanings after seeing trial runs. The result was expected.
 - This is about the two published beats, not every possible score. A stricter nearest-only beat misses far fewer such pushes, but its value on the real pairs is unknown.
-- Nearest in direction is not nearest in distance. With one fixed partner for a whole track, pushes escape more often: 45 of 50 sets at 5 ms.
+- Nearest in direction is not nearest in distance. With one fixed partner for a whole track, pushes escape more often: 45 of 50 sets at 5 ms. There 30% of the clicks got a push. Of the clicks that the nearest-only score used, 10% were pushed by the scored whale.
 
-**Both.** 16 July carries about 80% of the weight, and the intervals describe planted sets, not whales. Without any push the beat averages about +4, not 0. The published values have no rule for exact ties, and in one set we checked such a rule decides whether the push is missed. The plan has no rule for pushed clicks that step back in time. Without those sets the answers stay the same. An outside program and a recount agree, but they are one author with shared code, so one check.
+**Both.** All of this is planted by us, on three encounters that were already used. It says nothing new about whales. 16 July carries about 80% of the weight, and the intervals describe planted sets, not whales. Without any push the beat averages about +4, not 0. The published values have no rule for exact ties, and in one set we checked such a rule decides whether the push is missed. The plan has no rule for pushed clicks that step back in time. Without those sets the answers of the first run stay the same. An outside program and a recount agree, but they are one author with shared code, so one check.
 
 At a bottom recorder, [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545) by @yesetsissenov found that the delay is the main loss for such a test. For Norway ([#1624](https://github.com/DenisSergeevitch/whales2human/pull/1624)) the loss is unmeasured.
 
-[Results, checks and replay](../../experiments/travel-time-limit/results.md) · [plan](../../experiments/travel-time-limit/plan.md)
+[Results, checks and replay](../../experiments/travel-time-limit/results.md) · [plan](../../experiments/travel-time-limit/plan.md) · [the correction for one whale](../../experiments/travel-time-limit/nearest/results.md) and its [plan](../../experiments/travel-time-limit/nearest/plan.md)
 
 ## What this does and does not show
 
