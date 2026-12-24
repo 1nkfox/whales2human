@@ -80,7 +80,13 @@ fell outside the rule.
 
 ## What could overturn the apparent gain?
 
-The latest change won 8 of 17 times against context. After cue
+The latest change beat context 9 times and lost 8 times on the
+17 corrected returns. The earlier text counted losses as wins.
+The older-change forecast fell back to context for cues 2632,
+2667 and 2738. On the other 14 returns the older change still
+led, 4.331 versus 4.362 dB² for the latest.
+
+After cue
 2738 on 091b the forecast for 091a row 2669 scored 8.250 against
 7.302 for context and 6.458 for the opposite change. Removing
 one direction put the average gain between −0.197 and +0.215.
