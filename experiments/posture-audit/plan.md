@@ -122,7 +122,7 @@ The rule stood in [choose.py](choose.py) at 17:01 UTC, before the first of these
 I had read all results when I wrote this. The lists and the rule for a changed verdict did not change.
 
 - **The deciding numbers are picked by hand.** For every study whose output differs I took the number that its own page or plan names as the one that decides, and its limit, with both outputs in front of me. Another reader could pick a few others.
-- **Which side of a limit.** A number that equals its limit meets it where the study asks for "at least" or "at most". For T-1800, which asks for more than half, it does not.
+- **Which side of a limit.** A number that equals its limit meets it where the study asks for "at least" or "at most". For #1800, which asks for more than half, it does not.
 - **How much the numbers move** was not in the plan. `commands.csv` gives it for the commands whose two outputs have the same count of numbers, third list left out.
 - `coda_1219_check.py`, command 1028, got its run with the whole posture only now. Command 503 of `same_call.py` ran with a new pitch and heading only. It reads roll too, so it counts as not run.
 
