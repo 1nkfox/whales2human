@@ -1,6 +1,6 @@
 # T-2310 · A whale's own earlier clicks foretell its pace far better than another whale's, and no gain from the other is shown
 
-This project asks what the sound of one sperm whale tells about another **beyond that whale's own past**. For the pace of clicks at one place we found **no gain**, and can rule out a large one. A share up to about 0.15 stays possible.
+This project asks what the sound of one sperm whale tells about another **beyond that whale's own past**. For the pace of clicks at one place we found **no gain**, and can rule out a large one under the planned weighting, not in every check. A share up to about 0.15 stays possible, in some checks up to 0.27.
 
 At the entrance of the Gulf of Maine we can know a large male again from one recording to the next, by the sound of its head. So for the first time here a whale can be compared with its own earlier clicks, and with those of a whale that is surely another.
 
@@ -8,7 +8,7 @@ At the entrance of the Gulf of Maine we can know a large male again from one rec
 - **The whale's own earlier pace foretells it better**, +0.67 (0.56 to 0.77).
 - **With both known, no gain from the other whale is seen:** -0.05 (-0.21 to +0.15), its own +0.68 (0.47 to 0.86).
 
-All rules held in a frozen test on two seasons. With the year in which we found it, three seasons, another whale adds -0.02 (-0.12 to +0.11). **So a whale does not take over a fifth or more of another's pace within 12 to 90 minutes.** Whether it takes over a tenth, this test cannot say.
+All rules held in a frozen test on two seasons. With the year in which we found it, three seasons, another whale adds -0.02 (-0.12 to +0.11). **A share of a fifth or more of another's pace within 12 to 90 minutes is excluded under the planned weighting, not in every check.** On the two test seasons the upper end is +0.25 if every day counts alike, +0.27 with the strictest limit for one whale, and +0.21 with the usual pace from the past only. Whether a whale takes over a tenth, this test cannot say.
 
 Owner @abarsegov, with a Claude Code agent. [Plan](../experiments/who/plan.md) frozen in 40f657240 before any whale of the test seasons could be told from another. @siriusfreak recounted every number from the tables with an own program and found the same. The review showed that our first wording, "adds nothing", said too much. This page is the corrected one.
 
@@ -80,6 +80,7 @@ Made after the score, or named in the plan as having no vote ([output](../experi
 - **Did others foretell nothing among these 144 whales anyway?** Alone they give +0.16 (-0.24 to +0.47) there, not certain. Over all three seasons, 324 whales, it is +0.28 (0.05 to 0.46) alone and -0.02 (-0.12 to +0.11) next to its own.
 - **Is the own pace fresher?** Both are 40 minutes old in the middle. With both taken from one and the same earlier recording, three seasons: its own +0.75 (0.57 to 0.89), another's -0.03 (-0.15 to +0.13), which alone gives +0.37 (0.11 to 0.60). On the two test seasons alone there are only 71 such whales, another's +0.02 (-0.16 to +0.39), which settles nothing.
 - **Is the "other" the same whale, missed?** Only others from 25 degrees away or more: -0.07 (-0.17 to +0.06) next to its own, three seasons.
+- **Every day once,** named in the plan: its own +0.71 (0.50 to 0.88), another's -0.04 (-0.25 to +0.25). With this weight a share of 0.2 is not excluded.
 - **Each season alone:** another's +0.03 (-0.11 to 0.33) and -0.07 (-0.37 to 0.24).
 - **Same spacing, other bearing.** @siriusfreak found that two whales with one spacing are most alike in pace when they are also close in bearing, 0.73 within 12 degrees and 0.39 beyond 25. Those far apart are more often two whales that agree by chance. With the strictest limit for one whale, 0.05 ms, another's is +0.01 (-0.22 to +0.27) and rule 4 would be open.
 - **Other limits** for a clear spacing, for one whale and for two: another's between -0.16 and +0.03, its own between +0.58 and +0.74, in five versions.
@@ -105,4 +106,4 @@ In 2022 males of one recording were closer in size than males of the same days: 
 
 **What would refute it:** tagged or recognised whales whose pace moves towards that of a neighbour, beyond their own earlier pace.
 
-[Commands](../experiments/README.md#whose-past-foretells-the-pace) · [Sources](../SOURCES.md#s-aeonp-aeon-pairs-of-whales)
+[Commands](../experiments/README.md#whose-past-foretells-the-pace) · [Sources](../SOURCES.md#s-aeon-aeon-recordings)
