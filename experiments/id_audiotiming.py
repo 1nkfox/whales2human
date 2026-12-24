@@ -82,3 +82,66 @@ for mode in ('type','count'):
         print(mode,status,len(Q),sum(bool(r['winner_support']) for r in Q),
               *(sum(r[k] for r in Q) for k in ('contest','complete','mixed')),
               Counter((r['kind'],r['available']) for r in Q))
+
+from math import dist
+from statistics import median
+
+
+def vote(q,pool,field):
+    def distance(r):
+        if field=='shape':
+            return dist(q[field],r[field])
+        return abs(q[field]-r[field])
+    ranking = sorted((median(distance(r) for r in group),name) for name,group in pool.items())
+    return ranking[0][1] if ranking[1][0]-ranking[0][0]>1e-12 else ''
+
+
+votes = []
+for i,r in enumerate(offers):
+    if r['mode']!='count' or not r['complete']:
+        continue
+    q,pool = pools[i]
+    assert r['omit'] not in pool
+    for field in ('shape','duration'):
+        choice = vote(q,pool,field)
+        votes.append(dict(r,field=field,choice=choice,keep=int(choice==r['winner'])))
+results,details = [],[]
+for panel in ('all','unmixed'):
+    groups = defaultdict(list)
+    for r in votes:
+        if panel=='all' or not r['mixed']:
+            groups[r['day'],r['channel'],r['omit'],r['field']].append(r)
+    for group in groups.values():
+        k = sum(r['keep'] for r in group)
+        cutoff = sorted(r['cost'] for r in group)[k-1] if k else -1
+        lower = sum(r['cost']<cutoff for r in group)
+        ties = sum(r['cost']==cutoff for r in group)
+        weight = (k-lower)/ties if ties else 0
+        assert 0<=weight<=1
+        for r in group:
+            acoustic = weight if r['cost']==cutoff else int(r['cost']<cutoff)
+            details.append(dict(r,panel=panel,budget=k,pool=len(group),random=k/len(group),acoustic=acoustic))
+        for m in ['random','acoustic']:
+            assert abs(sum(r[m] for r in details[-len(group):])-k)<1e-9
+    for field in ('shape','duration'):
+        for status in ('known','masked','outside1','outside2'):
+            sub = [r for r in details if r['panel']==panel and r['field']==field and r['status']==status]
+            for col in ('all','day','label','kind'):
+                cells = defaultdict(list)
+                for r in sub:
+                    cells[r.get(col,'all')].append(r)
+                for key,cell in cells.items():
+                    result = dict(panel=panel,field=field,status=status,by=col,key=key,
+                                  offers=len(cell),initial_hits=sum(r['hit'] for r in cell))
+                    for method in ('keep','random','acoustic'):
+                        for h,label in [(1,'hits'),(0,'wrong')]:
+                            result[method+'_'+label] = sum(r[method] for r in cell if r['hit']==h)
+                    results.append(result)
+write('votes',details)
+write('summary',results)
+support = []
+for k in names:
+    group = [r for r in refs if r['label']==k and r['n']==5]
+    support.append(dict(name=k,five_clicks=len(group),mixed=sum(r['mixed'] for r in group),
+                        unmixed=sum(1-r['mixed'] for r in group)))
+write('references',support)
