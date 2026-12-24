@@ -1,7 +1,7 @@
 """A second way to measure the pace, chosen after the score: how strongly the loudness of a piece repeats itself after each lag.
 It needs no rows and also works on pieces in which no whale stood out.
 
-    python3 -I second.py read files.json      reads all 3,155 pieces again (0.8 GB, not kept, 12 minutes), writes second.csv
+    python3 -I second.py read files.json      reads all 3,155 pieces again (0.5 GB, not kept, 12 minutes), writes second.csv
     python3 -I second.py count                the comparison"""
 import csv
 import datetime as dt

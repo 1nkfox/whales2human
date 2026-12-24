@@ -16,7 +16,7 @@ unit = [(dep, dep.split("_")[1] + str(dt.date.fromisoformat(day).toordinal() // 
 
 def difference(rows):
     top = low = 0
-    for dep in {r[0] for r in rows}:
+    for dep in sorted({r[0] for r in rows}):
         a = [r[3] for r in rows if r[0] == dep and r[2] == "day"]
         b = [r[3] for r in rows if r[0] == dep and r[2] == "evening"]
         if a and b:
@@ -37,7 +37,7 @@ print(f"day against evening {pc(d)}, 95% {pc(d - 1.96 * se)} to {pc(d + 1.96 * s
 rng, hits = random.Random(1), 0
 for _ in range(1000):                                   # which half is which, shuffled inside each deployment
     out = []
-    for dep in {r[0] for r in unit}:
+    for dep in sorted({r[0] for r in unit}):          # sorted, so that the seed gives the same shuffles on every run
         k = [r for r in unit if r[0] == dep]
         h = [r[2] for r in k]
         rng.shuffle(h)

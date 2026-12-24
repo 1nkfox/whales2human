@@ -118,3 +118,7 @@ All paces with large males. Each place alone and left out. Quiet and noisy piece
 - Why. Food that rises at night, light, depth and other whales at other hours look the same here.
 - That a single whale changes its pace. A recorder knows no individuals.
 - Anything about listening, or about whales that are silent, faint or in dense company.
+
+---
+
+**Note added after the score, 24 December 2026. Nothing above was changed.** The first table gives T-2273's Pacific result for all whales only. With the limit of rule 7 (intervals below 0.8 s) T-2273 has +1% (−10 to +5) there, 128 whales by day and 246 in the evening, and −8% (−12 to −3) inside the Gulf of Maine. So its like-for-like Pacific number did not point the other way. "None of the paces off by more than 8%" in company is measured against the nearest planted whale and says little with four others. See the [corrections](../../theories/failed/pacific-pace-hour.md#corrections).
