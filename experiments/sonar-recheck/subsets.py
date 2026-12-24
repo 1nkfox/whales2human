@@ -39,7 +39,11 @@ tags = g.load(sys.argv[1])
 dates = sorted({t[:8] for t in tags})
 left = {t[:8] for t in tags if t not in X}
 print(f"T-1387, opposite sign: {len(left)} of {len(dates)} dates are left without the exposed")
-p = np.array([two({t: v for t, v in tags.items() if t[:8] in set(rng.choice(dates, len(left), replace=False))})[1] for _ in range(1000)])
+p = []
+for _ in range(1000):
+    some = set(rng.choice(dates, len(left), replace=False))              # one set per draw. Until the second review a new one was drawn for every tag
+    p.append(two({t: v for t, v in tags.items() if t[:8] in some})[1])
+p = np.array(p)
 print(f"  {len(left)} dates at random, 1,000 times: two-sided p above .05 in {(p > .05).mean():.0%}, median p {np.median(p):.3f}; as large as .27 in {(p >= .27).mean():.0%}")
 a, q, by = two({t: v for t, v in tags.items() if t in X}, 4999)
 print(f"  the {len(by)} dates of exposed tags alone {a:+.3f}, two-sided p {q:.4f}")

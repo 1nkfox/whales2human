@@ -119,10 +119,10 @@ $ without.py good-hunt/review.py clall.txt
 
 $ subsets.py clall.txt
 T-1387, opposite sign: 14 of 29 dates are left without the exposed
-  14 dates at random, 1,000 times: two-sided p above .05 in 52%, median p 0.054; as large as .27 in 8%
-  the 16 dates of exposed tags alone -0.215, two-sided p 0.0146
-  exposed minus others, by date -0.087, marks dealt out again p 0.402
+  14 dates at random, 1,000 times: two-sided p above .05 in 58%, median p 0.066; as large as .27 in 9%
+  the 16 dates of exposed tags alone -0.215, two-sided p 0.0120
+  exposed minus others, by date -0.087, marks dealt out again p 0.387
 T-1376: 32 of 43 tags are left
-  length  32 tags at random, 500 times: p above .05 in 67%, as large as without the exposed in 8%; exposed minus others +0.189, p 0.170
-  pause   32 tags at random, 500 times: p above .05 in 0%, as large as without the exposed in 100%; exposed minus others -0.040, p 0.779
-  depth   32 tags at random, 500 times: p above .05 in 0%, as large as without the exposed in 100%; exposed minus others -0.332, p 0.030
+  length  32 tags at random, 500 times: p above .05 in 67%, as large as without the exposed in 8%; exposed minus others +0.189, p 0.169
+  pause   32 tags at random, 500 times: p above .05 in 0%, as large as without the exposed in 100%; exposed minus others -0.040, p 0.785
+  depth   32 tags at random, 500 times: p above .05 in 0%, as large as without the exposed in 100%; exposed minus others -0.332, p 0.031

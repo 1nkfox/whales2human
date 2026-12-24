@@ -67,7 +67,7 @@ The click table does not say which whales were exposed to sonar. Its authors mar
 | A second program | -.17 | -.09, as low in 281 of 1,500 |
 
 - **The verdict stays, but it is weaker.** A whale that covers half of the usual change of depth after its best hunt would now be found in 87% of tries, three quarters in 26%.
-- **The opposite sign is neither shown nor refuted by this.** It is still negative on 10 of 14 dates. Of random sets of 14 of the 29 dates 52% also lose p ≤ .05, 8% as much as here. The exposed whales alone give -.22 (p = .015), and they are not shown to differ from the others (p = .40). In the version of the last row the sign turns.
+- **The opposite sign is neither shown nor refuted by this.** It is still negative on 10 of 14 dates. Of random sets of 14 of the 29 dates 58% also lose p ≤ .05, 9% as much as here (corrected 24 December: 52% and 8% came from a program that drew a new set for every tag, found in the review by @DenisSergeevitch). The exposed whales alone give -.22 (p = .012), and they are not shown to differ from the others (p = .39). In the version of the last row the sign turns.
 - **This is no effect of sonar.** All exposed whales are from Norway, 18 of our 21 Norwegian tags. Leaving them out leaves out a population as much as an exposure. A finer way, not tried here, would keep their hours before the first sonar run ([S164F](../../SOURCES.md#s164f-double-deployments)).
 - The points of this list and the last row come from the review of [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373) by @siriusfreak.
 
