@@ -34,26 +34,30 @@ PROGRAMS = {
     # too slow on the corrected file only, and a program that reads what the slow one prints
     "slow.py": "import sys,time\nt=open(sys.argv[1]).read()\nprint('begin',flush=True)\nif '4.0' in t: time.sleep(99)\nprint('end')\n",
     "after.py": "import sys\nassert sys.stdin.read().split()[-1]=='end'\nprint('complete')\n",
+    # the message of an error is long, and a folder is named without its path
+    "deep.py": "import sys\nopen(sys.argv[1]).read()\ndef f(n):\n    if not n: raise ValueError('always')\n    " + ";".join(["n+=0"] * 60) + ";f(n-1)\n    n+=1;f(0)\nf(30)\n",
+    "folder.py": "import sys\nprint(open(sys.argv[1]+'/c.txt').read())\n",
     "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
 }
 PAGE = """# Page
 ```sh
 D=/path/to/inputs
-""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py")) + """
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py")) + """
 python3 experiments/other.py "$D/b.txt"
+python3 experiments/folder.py S09
 python3 experiments/make.py "$D/a.txt" /tmp/made.txt
 python3 experiments/use.py /tmp/made.txt
 python3 experiments/slow.py "$D/a.txt" | python3 experiments/after.py
 ```
 """
 EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
-          "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same", "sets.py": "same", "temp.py": "same",
+          "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same", "sets.py": "same", "temp.py": "same", "deep.py": "error", "folder.py": "differs",
           "slow.py": "too slow", "after.py": "too slow"}
 
 with tempfile.TemporaryDirectory() as t:
     t = Path(t).resolve()
     repo, inputs, fixed, nothing = (t / n for n in ("repo", "inputs", "fixed", "nothing"))
-    for p in (repo / "experiments", inputs, fixed, nothing):
+    for p in (repo / "experiments", *(p / "S09" for p in (inputs, fixed, nothing))):
         p.mkdir(parents=True)
     for n, s in PROGRAMS.items():
         (repo / "experiments" / n).write_text(s)
@@ -62,6 +66,8 @@ with tempfile.TemporaryDirectory() as t:
     (inputs / "b.txt").write_text(OTHER)
     (fixed / "a.txt").write_text(FIXED)
     (nothing / "a.txt").write_text(GOOD)
+    for p, text in ((inputs, GOOD), (fixed, FIXED), (nothing, GOOD)):
+        (p / "S09/c.txt").write_text(text)
     git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
     for c in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
         subprocess.run(git + c, cwd=repo, check=True)

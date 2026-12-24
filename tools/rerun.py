@@ -256,6 +256,8 @@ def put(given, root, out, names):
                 str(root) if "." not in n and ("input" in a or not option and not done) else str(out / n)
         elif "/" not in b and b in names and not b.startswith("S0"):
             b = str(root / names[b])
+        elif re.fullmatch(r"\w+", b) and (root / b).is_dir() and not Path(b).exists() and not option and not (done and done[-1].startswith("-")):
+            b = str(root / b)                                      # a folder of the inputs by its bare name
         done.append(option + b)
     return done
 
@@ -466,6 +468,11 @@ def difference(a, b):
     return found, " ".join(sorted(kind))
 
 
+def crashed(r):
+    """Did the program end with an error message of Python? The start of a long one is cut."""
+    return r["code"] not in (0, "time", "stdin") and re.search(r'Traceback|^  File "', r["err"], re.M) is not None
+
+
 def verdict(block, k, name, changed):
     """(result, note) of one step under one correction."""
     plain = block["passes"]["plain"]
@@ -473,13 +480,13 @@ def verdict(block, k, name, changed):
     last = lambda r: (r["err"].strip().splitlines() or r["out"].strip().splitlines() or [""])[-1][:110]
     if a["code"] == "time":
         return "too slow", ""
-    if a["code"] == "stdin" or isinstance(a["code"], int) and (a["code"] < 0 or a["code"] and ("Traceback" in a["err"] or not a["opened"])):
+    if a["code"] == "stdin" or isinstance(a["code"], int) and (a["code"] < 0 or crashed(a) or a["code"] and not a["opened"]):
         return "error", last(a)
     if not reached(plain, k, changed):
         return ("not known", "it starts another program") if a["other"] else ("not read", "")
     if b["code"] == "time" or late(block["passes"].get(name, plain), k):
         return "too slow", "on the corrected inputs only" if b["code"] == "time" else "an earlier step, on the corrected inputs only"
-    if b["code"] != a["code"] and "Traceback" in b["err"]:
+    if b["code"] != a["code"] and crashed(b):
         return "stops", last(b)
     if not moved(a, b, block["passes"].get("again", [None] * len(plain))[k]):
         return "same", ""
