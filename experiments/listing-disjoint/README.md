@@ -20,6 +20,23 @@ The separate gate admitted no call excluded by the pooled gate. All **29 pooled-
 
 March 19 excluded eight targets that failed both the recorded sender attachment window and the clean clock, and another 14 that failed the receiver attachment or depth rule. The remaining physical exclusions were 15 on March 31 and 17 on April 1. All 170 sender-focal entries passed the fingerprint-input screen and no same-tag duplicate components affected them. The descriptive positive direction survives leaving out any date (+5.2 to +23.5 points) but removing 091 leaves only two eligible dates. Reversing the views separately gives +27.6 points with ambiguity bounds −36.7 to +60.0. This direction also remains inconclusive. The planned overlap stratification includes 8 confirmed of 14 determinate overlaps in either gate, with numerous uncertain credits reported separately. It is exploratory and is a different sample and definition from the parent overlap count.
 
+## Post hoc source-credit breakdown
+
+2026-12-24 · @SeiOkami with OpenAI Codex · [Review on #2304](https://github.com/DenisSergeevitch/whales2human/pull/2304#pullrequestreview-6490019505).
+
+Retain the primary direction, original clean-clock eligibility, gates and matching tolerance. For each eligible target, inspect all receiver rows at the projected onset within ±1 s that pass the original click-gap fingerprint criterion. All 48 ambiguous targets under pooled coverage, including the 41 admitted by the separate gate, had exactly one candidate receiver row. In every case that row was credited to the receiver tag's own wearer. The other 10 pooled and nine separate targets had no candidate.
+
+| Date | Pooled with any candidate | Separate with any candidate |
+| --- | ---: | ---: |
+| 2014-04-29 | 48/48 | 41/41 |
+| 2015-03-31 | 20/24 | 6/9 |
+| 2015-04-01 | 30/36 | 23/29 |
+| **Total** | **98/108** | **70/79** |
+
+Counting any candidate gives **+6.9 percentage points** pooled minus separate with equal date weights, compared with **+16.4** for confirmed listings. Most of the confirmed-rate gap goes away when the candidate rate disregards disputed credit. The 6.9-point figure describes catalogue candidates. Whether these candidates represent the sender's coda remains unresolved, so the planned confirmed-rate decision remains inconclusive.
+
+To reproduce the aggregate, use the independent checker below, add `hit` and `ambiguity` within each gate and date, divide by that gate’s total, then average the date-wise differences. The independent source-credit recount uses the same clean per-target offset and checks matching receiver rows before applying the receiver Focal and uniqueness conditions inside `confirm`.
+
 ## Timing limit and replay
 
 The four time shifts −10, −5, +5 and +10 s return **0/114, 1/116, 1/113 and 0/109** on the corresponding primary common sets, compared with **53/114, 54/116, 52/113 and 50/109** at the projected onsets. The constant lag is conditional on the annotation clock and the assumed pairing. For sw091a/b the fitted clean lags span 2000.197–2000.243 s. The coda and movement files share the axis that skips a portion represented in the click-time file. The S429C clock has an 11.23 s difference there, and the previously studied 091a/b timing cannot establish the direct path or separate nearly coincident sources. We kept the planned S19A/S06 axes, without applying the S429C correction. [Clock evidence](../../theories/failed/next-click.md#a-clock-that-is-11-seconds-off) · [Related movement study #1546](https://github.com/DenisSergeevitch/whales2human/pull/1546) · [Two-way source ambiguity](../../theories/current/own-tag-reply.md#step-1-the-instrument)
