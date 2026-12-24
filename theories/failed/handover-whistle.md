@@ -132,7 +132,7 @@ The trap is the same. If one type of coda is often followed by another whale, th
 
 ## How it was checked
 
-One agent did the study. A second agent of the same model wrote its own program from the plan ([program](../../experiments/handover-whistle/review_check.py)) and got the same counts and effects: +3.8, +0.2 and −0.1. All programs were then run again from a fresh download and gave the committed outputs. No person has checked it.
+One agent did the study. A second agent of the same model wrote its own program from the plan ([program](../../experiments/handover-whistle/review_check.py)) and got the same counts and effects: +3.8, +0.2 and −0.1. A fresh download then gave the same table, byte for byte, and all programs run again gave the committed outputs. No person has checked it.
 
 *Corrected 24 December 2026, after that review and before the PR was marked ready. No number of the planned tests changed, and the verdict is the same. The first version*
 
