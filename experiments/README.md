@@ -18080,13 +18080,16 @@ The programs also write [dives.csv](nose-axis/dives.csv), [corners.csv](nose-axi
 
 **In your own program.** This gives a new `pitch` and `head`. Everything else stays as published:
 
-```python
+```sh
+python3 - "$D/S06/sw16_133aprh10.mat" <<'EOF'
 import sys
 sys.path.insert(0, "experiments/nose-axis")
 from scipy.io import loadmat
 from frame import put_right
 
-d = put_right(loadmat("sw16_133aprh10.mat"), "sw16_133a")
+d = put_right(loadmat(sys.argv[1]), "sw16_133a")
+print(d["pitch"].shape, d["head"].shape)
+EOF
 ```
 
 ## Overdue return
