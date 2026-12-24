@@ -52985,3 +52985,22 @@ python3 -I experiments/cross-ocean-gap-elasticity/check.py --data-dir "$D" --pri
 
 Expect `SELF-TEST PASS`, `VERDICT: UNIFORM_OR_NULL (stiff_pass=['S02', 'S01'], single_universal_sign=True, even_vs_uneven_sig=['S782M'])` (`S02` all `diff_last = −0.206`, `p = .0003`, `>0.05 s`: `−0.266`, guarded `even_vs_uneven` unpaired `−0.448, p = .0001` / paired `−0.580, p = .0361`; `S01` all `−0.178`, `p = .0040`, `>0.05 s`: `−0.180`, `1+1+3` per-gap `[1.153, 1.066, 0.531, 0.709]`, `g2-g3 = +0.535, p = .0001`; `S782M` all `−0.463`, `p = .0054`, `>0.05 s`: `−0.125`, guarded `even_vs_uneven` unpaired `−0.807, p = .0552`; `S03` all `−0.032`; `S19A` all `−0.373`, `p = .0146`, `1+1+3` `[1.117, 1.131, 0.590, 0.520]`), and `INDEPENDENT_CHECK PASS (5 catalogues, max_abs_diff=9.437e-16 < 1e-9)`.
 
+## T-2653 Handover whistle
+
+[Result](../theories/failed/handover-whistle.md) · [plan](handover-whistle/plan.md) · [program](handover-whistle/handover.py), [output](handover-whistle/output.txt), [made-up animals](handover-whistle/calibration.txt) · [after the score](handover-whistle/after.py), [output](handover-whistle/after.txt) · [second count](handover-whistle/check.py), [output](handover-whistle/check.txt) · [review](handover-whistle/review_check.py), [output](handover-whistle/review_check.txt). Python with NumPy, and pyarrow for the first command. `check.py` needs neither. Run with Python 3.14.3 and NumPy 2.5.5.
+
+The input is [S2653O](../SOURCES.md#s2653o-openwhistle), kept outside the repository. The first command reads about 1 MB of names, forms and times, no sound. The table should have SHA-256 `723122c88c2e96fc27e5574f066faa32b2cc93942beb9a2e2248af29347f4a93`. The ten published files behind it are pinned by SHA-256 in [source-files.csv](handover-whistle/source-files.csv).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/handover-whistle
+python3 -I $E/fetch.py whistles.csv
+python3 -I $E/handover.py whistles.csv calibrate 1000
+python3 -I $E/handover.py whistles.csv score
+python3 -I $E/after.py whistles.csv
+python3 -I $E/check.py whistles.csv
+python3 -I $E/review_check.py whistles.csv
+```
+
+Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDICT NOT BEYOND THE NAME`. Each takes from seconds to about two minutes. Fixed seeds, no manual step. `output.txt` prints the planned ranges, which are too narrow. The result page uses the wider ones from section 7 of `after.txt`.
+
