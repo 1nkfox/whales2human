@@ -1,7 +1,7 @@
 # T-2421 · Companions off Dominica again shared news about their course on three other dates. That they turn together was seen in one of the three pairs, over half an hour
 
 **Repeated, as planned.** What a whale's own past does not foretell about its next ten minutes of course agreed between companions at +.19 (chance +.02, p = .007). The six pairs that suggested it gave +.21. A second program gives +.19, p = .002.
-**But the score is wider than its name.** It also counts a common course that drifts. If only turns are counted, from the last ten minutes to the next ten, nothing is left on the new dates (+.01, p = .55). Over 30 minutes there is something (+.45, p = .004), **but only one new pair carries it**, 100a/b (+.63, p = .0002). The other two are not beyond chance (p = .39 and .26). Their compasses are repaired, and with the other possible repair both turn the other way and the sum is −.01 (p = .13).
+**But the score is wider than its name.** It also counts a common course that drifts. If only turns are counted, from the last ten minutes to the next ten, nothing is left on the new dates (+.01, p = .55). Over 30 minutes there is something (+.45, p = .004), **but only one new pair carries it**, 100a/b (+.63, larger than at any of the 78 other alignments of its two records, p = .013). The other two are not beyond chance (p = .41 and .27). Their compasses are repaired, and with the other possible repair both turn the other way and the sum is −.02 (p = .14).
 **So we say less than before:** that companions follow one course as it changes over some half hour has independent support from one new pair. That they turn within the same ten minutes is seen on the old dates (+.19, p = .0002) and not on these.
 
 *Corrected on 24 December 2026 after the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/2421), which found that the half-hour number hangs on the repair. The planned verdict stays.*
@@ -16,11 +16,13 @@ The measure of [#1931](https://github.com/DenisSergeevitch/whales2human/pull/193
 | --- | ---: | ---: | ---: | ---: |
 | Six old pairs, same program | +.205 | +.091 | .0001 | 404 |
 | **Three new pairs, 10 min (decides)** | **+.191** | +.135 | **.0067** | 175 |
-| 106a/b | +.53 | +.22 | .0005 | 52 |
-| 114a/b | +.03 | +.21 | .43 | 70 |
-| 100a/b | +.25 | +.20 | .03 | 53 |
+| 106a/b | +.53 | +.22 | .011 | 52 |
+| 114a/b | +.03 | +.21 | .45 | 70 |
+| 100a/b | +.25 | +.20 | .042 | 53 |
 | 5, 20, 30 min | +.16, +.52, +.70 | | .009, .0005, .0005 | |
 | The magnetometer blamed for 106b and 114b | +.10 | +.10 | .053 | 175 |
+
+*Corrected on 24 December:* p of a single pair was .0005, .43 and .03. Our program drew alignments with repeats, and a pair has only 59 to 94 of them. Now each counts once ([pairs_exact.py](../../experiments/course-again/pairs_exact.py)). The sum of three pairs is not affected, since three independent shifts have some 500,000 combinations.
 
 With a fifth of the news in common the test says yes in 92% of made-up seas, with none in 2%.
 
@@ -37,15 +39,15 @@ All of this was chosen after the score, except the second program.
   | 20 and 20 min | +.30 | .045 | +.17 | .001 |
   | 30 and 30 min | +.45 | .004 | +.17 | .0002 |
 
-  **The same with the magnetometer blamed for 106b and 114b, and by pair** ([turns_check.py](../../experiments/course-again/turns_check.py)). 100a/b needs no repair:
+  **The same with the magnetometer blamed for 106b and 114b, and by pair** ([turns_check.py](../../experiments/course-again/turns_check.py)). 100a/b needs no repair. In this table 114a and 100a end where they came off, which changes little. **For a single pair p counts each alignment of the two records once.** There are only 43 to 98, so p cannot fall below .01. Our first version drew them thousands of times with repeats and gave .0002:
 
   | New pairs | 10 min | 20 min | 30 min |
   | --- | ---: | ---: | ---: |
-  | All, as above | +.01 (p .55) | +.30 (p .045) | +.45 (p .004) |
-  | **All, magnetometer blamed** | −.04 (p .60) | +.17 (p .07) | **−.01 (p .13)** |
-  | 106a/b, as above / magnetometer | +.34 / −.34 | +.37 / −.37 | +.30 (p .39) / −.30 (p .61) |
-  | 114a/b, as above / magnetometer | −.05 / +.05 | +.05 / −.05 | +.37 (p .26) / −.37 (p .74) |
-  | **100a/b, no repair** | −.04 (p .57) | +.58 (p .0002) | **+.63 (p .0002)** |
+  | All, repairs as above | +.03 (p .48) | +.29 (p .07) | +.45 (p .006) |
+  | **All, magnetometer blamed** | −.03 (p .51) | +.16 (p .09) | **−.02 (p .14)** |
+  | 106a/b, as above / magnetometer | +.34 / −.34 | +.37 / −.37 | +.30 (p .41) / −.30 (p .61) |
+  | 114a/b, as above / magnetometer | −.05 / +.05 | +.05 / −.05 | +.37 (p .27) / −.37 (p .75) |
+  | **100a/b, no repair** | .00 (p .46) | +.57 (p .011) | **+.63 (p .013)** |
 
   The new dates are too few to exclude a turn in common over ten minutes: chance alone reaches +.17.
 - **Without one date** p is .07 (106 out), .0002 (114 out) and .09 (100 out).
@@ -65,7 +67,7 @@ All of this was chosen after the score, except the second program.
 ## Limits
 
 - Three pairs, one of which shows nothing. All off Dominica. The dates are new to this question only.
-- Two of six compasses are repaired, and the repair was chosen because these companions then swim alike ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)). For 106 and 114 the score is therefore partly circular. Only 100a/b is free of it: +.25, p = .03. With the other repair p is .053.
+- Two of six compasses are repaired, and the repair was chosen because these companions then swim alike ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)). For 106 and 114 the score is therefore partly circular. Only 100a/b is free of it: +.25, p = .042. With the other repair p is .053.
 - **The half-hour reading rests on 100a/b alone** among the new pairs. For 106 and 114 the choice of repair decides the sign of their turns.
 - Shared prey, one current or the shape of the coast would give the same.
 - One agent wrote the plan and both programs.
