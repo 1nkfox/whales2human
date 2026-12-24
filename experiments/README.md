@@ -52910,3 +52910,42 @@ python3 -I $E/check_noise.py
 
 Expect `PLANNED: interval by day against evening     +1.0% (-1.4% to +3.5%)  by day 228, evening 199, weeks 264` and `VERDICT: 4% or more faster by day is excluded`. About two minutes in all, fixed seeds, no manual step. The steps from the sound of [S2636P](../SOURCES.md#s2636p-pacific-islands-recordings-of-noaa) need ffmpeg and read about 2.7 GB. They are listed [on the page](../theories/failed/pacific-pace-hour.md#repeat-it). To compare intervals with the sound, take the [six files pinned by SHA-256](pacific-pace-hour/sha256-sample.csv) ([program](pacific-pace-hour/sha_sample.py)) and the [places of their 43 pieces](pacific-pace-hour/sample-positions.csv) ([program](pacific-pace-hour/sample_positions.py), [output](pacific-pace-hour/sample_positions.txt)).
 
+
+## Coda delay
+
+[Page](../theories/failed/coda-delay.md) · [Plan, gates and addendum](coda-delay/plan.md). Python 3.10+, `numpy`, `pandas`, `scipy` and
+`scikit-learn` for `score.py` and `posthoc.py`, also `torch` for `network.py`, nothing for `check.py`. Keep the table outside the repository.
+The authors' notebook is not run.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 -I experiments/coda-delay/score.py gate1 "$D/retag.csv"
+python3 -I experiments/coda-delay/score.py gate2
+python3 -I experiments/coda-delay/score.py score "$D/retag.csv"
+python3 -I experiments/coda-delay/score.py attack "$D/retag.csv"
+python3 -I experiments/coda-delay/score.py describe "$D/retag.csv"
+python3 -I experiments/coda-delay/posthoc.py "$D/retag.csv"
+python3 -I experiments/coda-delay/check.py "$D/retag.csv"
+python3 -I experiments/coda-delay/network.py gate
+python3 -I experiments/coda-delay/network.py real "$D/retag.csv"
+python3 -I experiments/coda-delay/network.py long "$D/retag.csv"
+```
+
+The first seven take under a minute each on four cores. The three network commands take about 10, 15 and 20 minutes, and their last digits
+depend on the version of `torch` (2.16, CPU, here). Expected output: [gate.txt](coda-delay/gate.txt), [score.txt](coda-delay/score.txt),
+[attack.txt](coda-delay/attack.txt), [describe.txt](coda-delay/describe.txt) (starts with gate 1), [posthoc.txt](coda-delay/posthoc.txt),
+[check.txt](coda-delay/check.txt), [network-gate.txt](coda-delay/network-gate.txt), [network.txt](coda-delay/network.txt) and
+[network-long.txt](coda-delay/network-long.txt). `check.py` uses other random shifts, so its shares for unlinked whales differ by about .001.
+
+## T-2631 · Cross-ocean leave-one-gap-out coda tempo elasticity
+
+[Plan](cross-ocean-gap-elasticity/plan.md) · [Result](../theories/current/cross-ocean-gap-elasticity.md) · [#2631](https://github.com/DenisSergeevitch/whales2human/pull/2631). Keep the five pinned CSVs (`pacific_coda_data.csv`, `med.csv`, `DominicaCodas.csv`, `s03_galapagos_2023.csv`, `S19A.csv`) in an external directory `$D`.
+
+```sh
+python3 -I experiments/cross-ocean-gap-elasticity/score.py --self-test
+python3 -I experiments/cross-ocean-gap-elasticity/score.py --data-dir "$D" --out "$OUT/t2631.json"
+python3 -I experiments/cross-ocean-gap-elasticity/check.py --data-dir "$D" --primary-json "$OUT/t2631.json"
+```
+
+Expect `SELF-TEST PASS`, `VERDICT: UNIFORM_OR_NULL (stiff_pass=['S02', 'S01'], single_universal_sign=True, even_vs_uneven_sig=['S782M'])` (`S02` all `diff_last = −0.206`, `p = .0003`, `>0.05 s`: `−0.266`, guarded `even_vs_uneven` unpaired `−0.448, p = .0001` / paired `−0.580, p = .0361`; `S01` all `−0.178`, `p = .0040`, `>0.05 s`: `−0.180`, `1+1+3` per-gap `[1.153, 1.066, 0.531, 0.709]`, `g2-g3 = +0.535, p = .0001`; `S782M` all `−0.463`, `p = .0054`, `>0.05 s`: `−0.125`, guarded `even_vs_uneven` unpaired `−0.807, p = .0552`; `S03` all `−0.032`; `S19A` all `−0.373`, `p = .0146`, `1+1+3` `[1.117, 1.131, 0.590, 0.520]`), and `INDEPENDENT_CHECK PASS (5 catalogues, max_abs_diff=9.437e-16 < 1e-9)`.
+
