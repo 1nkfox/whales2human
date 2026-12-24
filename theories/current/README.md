@@ -8,7 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-2671 · Is the "other" whale the same whale, read wrongly?](surely-other.md) | Undecided, and the seasons disagree. Where both spacings were heard the link of #2310 is clear only in 2022 (+0.42), +0.02 in 2023 and +0.49 in 2024 on few pairs. How much of the +0.30 misread whales make is not known, since the tracker keeps no two whales on one bearing. Bring one male whose spacing is read while it turns, or a new season at the entrance. |
+| [T-2671 · Is the "other" whale the same whale, read wrongly?](surely-other.md) | Undecided, and the seasons disagree. Where both spacings were heard the link of #2310 is clear only in 2022 (+0.42), +0.02 in 2023 and +0.49 in 2024 on few pairs. How much of the +0.30 misread whales make is not known, since the tracker keeps no two whales on one bearing at the same time. Bring one male whose spacing is read while it turns, or a new season at the entrance. |
 | [T-2461 · Five minutes before rest](return-to-rest.md) | No onset after 901 other-call marks, but 0/11 versus 1/11 matched. Bring complete records of breaths and confirmed arrivals before departure. |
 | [T-2525 · Changing the end on one tag](hunt-slots.md) | Choose B's comparison hunts before consulting A on independent paired records. |
 | [T-2532 · Sideways speed on the other tag](scan-neighbour.md) | Check the other whale's next 20 seconds on new paired dates with verified clicks and movement. |

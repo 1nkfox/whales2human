@@ -2,11 +2,11 @@
 
 At the entrance of the Gulf of Maine an earlier whale foretells the pace of clicks of a later, different one a little: +0.30 (0.15 to 0.43), where 1 is a perfect forecast. We tried to explain this away: perhaps the two are one whale, read as two. **We can neither refute the link nor clear it of this doubt.**
 
-- **By our plan the answer is "undecided".** How much of the +0.30 misread whales make we cannot say. The lower estimate of our plan has no footing, because our test and the way the whales were tracked get in each other's way ([below](#the-tracker-gets-in-the-way)). By the upper one it is +0.12, up to +0.17, and +0.14, up to +0.19, with a stricter test.
+- **By our plan the answer is "undecided".** How much of the +0.30 misread whales make we cannot say. The lower estimate of our plan has no footing, because our test and the way the whales were tracked get in each other's way ([below](#the-tracker-gets-in-the-way)). By the upper one it is +0.12, up to +0.17, and +0.14, up to +0.19, with a stricter anchor, which pushes it up by its own rule.
 - **Where the other whale was heard as well, the link is clear only in 2022,** the season in which the rule was developed: +0.42. In 2023 it is +0.02, in 2024 +0.49, both on too few pairs to be sure. Over all it is +0.37 (0.14 to 0.57), and two thirds of these pairs come from 2022.
 - **Found on the way, after the score: hour of the day and loudness go with part of the link.** With both taken out +0.18 (0.03 to 0.33) is left.
 
-Owner @solucas1, with Claude Code agents. [#2671](https://github.com/DenisSergeevitch/whales2human/pull/2671). This is an audit of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310) and [#2311](https://github.com/DenisSergeevitch/whales2human/pull/2311) by @abarsegov, on their tables. Same recordings, no new whales. A separate agent (Fable 5.2) recounted the main numbers with its own program from the plan and corrected this page before it was published. [Plan](../../experiments/surely-other/plan.md), its second version in 7e2f7014b before any score. [Program](../../experiments/surely-other/other.py), [output](../../experiments/surely-other/score.txt).
+Owner @solucas1, with Claude Code agents. [#2671](https://github.com/DenisSergeevitch/whales2human/pull/2671). This is an audit of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310) and [#2311](https://github.com/DenisSergeevitch/whales2human/pull/2311) by @abarsegov, on their tables. Same recordings, no new whales. A separate agent (Fable 5.2) recounted the main numbers with its own program from the plan and corrected this page before it was published. [Plan](../../experiments/surely-other/plan.md), its second version in 7e2f7014b before the score. The commit with the results follows 1 min 48 s later and already holds this page, so the commits cannot prove the order. It is our statement. [Program](../../experiments/surely-other/other.py), [output](../../experiments/surely-other/score.txt).
 
 ## The doubt
 
@@ -41,13 +41,14 @@ For comparison, 15.8% of whales one to three days apart are that close, and abou
 | 3 to 6 | 3.1% | 6.3% | 4.0% | 16.2% |
 | 6 to 12 | 11.0% | 11.1% | 7.5% | 20.5% |
 
-**The whole gap lies under 6 degrees:** +6.7 points (2.7 to 10.0). From 6 to 12 degrees it is +0.2 (-3.7 to +5.0). The tracker never keeps two whales of one recording less than 3 degrees apart, and seldom less than 6. An anchor needs just that, a second track beside the first. So anchored pairs are rarely close, whatever the whales do. They are under 6 degrees even less often than whales of different days (6.5% against 8.3%).
+**The whole gap lies under 6 degrees:** +6.7 points (2.7 to 10.0). From 6 to 12 degrees it is +0.2 (-3.7 to +5.0). The tracker never shows two whales at the same time less than 3 degrees apart (0 of 1,340 pairs of tracks that share a minute), and seldom less than 6 (42). Most anchors are such a track, heard at the same time as its partner. So anchored pairs are rarely close, whatever the whales do: 6.5% are under 6 degrees apart, no more than among whales of different days (8.3%). Where an anchor was possible, a pair under 6 degrees has one in 34% of cases, a pair further apart in 49%.
 
-- **So "at least" falls.** Our lower estimate took anchored pairs as the measure of how close different whales keep. It is too high by an unknown amount, and it may be 0. The made-up worlds do not have this fault of the tracker in them, so they could not warn us.
-- **It is no all-clear either.** Misread whales should also show from 6 to 12 degrees, where true returns are frequent. No excess is seen there, but the interval is wide.
-- **The bracket can turn over.** With the anchor 12 degrees or more from its partner "at least" is +0.18 (0.11 to 0.26) and "at most" +0.14 (0.09 to 0.19). A lower end above the upper one shows that the two assumptions do not hold together. By the rule of the plan this version is undecided as well.
+- **So "at least" falls.** Our lower estimate took anchored pairs as the measure of how close different whales keep. It is too high by an unknown amount, and it may be 0. The made-up worlds do not have this fault of the tracker in them. They also draw misread whales with our own estimate of how often a whale returns to its bearing. So they tested the method only under its own assumptions and could not warn us.
+- **"At most" stands.** The same fault makes it too high, not too low, since two whales on one bearing seldom get an anchor and are counted among the pairs without one.
+- **It is no all-clear either.** Misread whales should also show from 6 to 12 degrees, where true returns are frequent. Against anchored pairs no excess is seen there, but the interval is wide. Against whales of other days both kinds of pairs have one, about 3.5 points.
+- **The bracket can turn over.** With the anchor 12 degrees or more from its partner "at least" is +0.18 (0.11 to 0.26) and "at most" +0.14 (0.09 to 0.19). A lower end above the upper one shows that the two assumptions do not hold together. This rule makes the fault worse: the 94 pairs that lose their anchor by it are less than 12 degrees apart in 44%. By the rule of the plan this version is undecided as well.
 
-**The seasons disagree.** We had put 2023 and 2024 together. Apart they say different things:
+**The seasons disagree.** We had put 2023 and 2024 together. Apart they say different things (numbers from `bands.txt`):
 
 | | 2022 | 2023 | 2024 to 2025 |
 | --- | ---: | ---: | ---: |
@@ -57,7 +58,9 @@ For comparison, 15.8% of whales one to three days apart are that close, and abou
 | Link, anchored | +0.42 (0.21 to 0.61) | **+0.02** (-0.36 to +0.94) | +0.49 (-0.30 to +0.84) |
 | Link, not anchored | +0.30 (0.05 to 0.48) | **+0.28** (-0.03 to +0.52) | +0.20 (-0.05 to +0.40) |
 
-**2023 looks as misreading would make it look:** the pairs without an anchor are much closer in direction, and the link sits in them. With the stricter anchor this season alone comes near the mark for "refuted" (lower end of "at least" +0.13, the mark is +0.15. In the count of @siriusfreak it passes on all dates and fails without the largest). But this is one of several looks after the score, at 107 anchored pairs, and "at least" is too high for the reason above. 2022 shows almost no excess of close pairs, 2024 none.
+**In 2023 the closeness is what misreading would give.** The pairs without an anchor are much closer in direction, also from 6 to 12 degrees, where the tracker interferes less (+7.5 points over whales of other days, 3.5 to 11.7). By the upper estimate misreading makes +0.17 (0.11 to 0.23) of the +0.23 (-0.04 to +0.56) of this season, **so in 2023 it may be all of the link.** Whales that keep close company would look the same. The share of true returns comes out at 114% in this season, so these values are too low if anything. The slopes point the same way, but their difference, +0.26 (-0.72 to +0.69), is far from sure.
+
+With the stricter anchor the lower end of "at least" is +0.13 in 2023, below the mark of the plan for "refuted", +0.15. In the count of @siriusfreak it passes on all dates and fails without the largest. We get that too if the mark is half of 2023's own link. But this is the version with the largest fault, and one of several looks after the score. In 2022 the pairs without an anchor have almost no excess under 12 degrees, in 2024 none.
 
 ## Tried to break it
 
@@ -65,7 +68,7 @@ After the score, no vote ([output](../../experiments/surely-other/after.txt)):
 
 - **One whale heard as two at the same time**, on two bearings, would make a false anchor. With the anchor 12 degrees or more from its partner the link is +0.30 (0.05 to 0.53). With A and B themselves 12 degrees or more apart it is +0.34 (0.10 to 0.56).
 - **No single date** carries the anchored link: +0.33 to +0.44 with one left out.
-- **The worst case for the finding.** If one whale returns to its bearing only as often as all pairs of one spacing (59%), misreading makes +0.15 to +0.18, up to +0.26. With all of +0.18 taken off, +0.12 (-0.05 to +0.27) is left, no longer sure.
+- **The worst case for the finding.** If one whale returns to its bearing only as often as all pairs of one spacing (59%), misreading makes at most +0.18, up to +0.26. With all of +0.18 taken off, +0.12 (-0.05 to +0.27) is left, no longer sure.
 
 **The hour of the day, a second rival that we had not planned.** Whales one to three days apart are a little alike in pace at the same time of day, +0.09 (-0.02 to +0.19), and unlike at opposite times, -0.23 (-0.34 to -0.12). So the pace has a daily rhythm here, and two whales within 90 minutes share the hour.
 
@@ -77,7 +80,7 @@ After the score, no vote ([output](../../experiments/surely-other/after.txt)):
 | Without both | +0.19 (-0.08 to +0.42) | +0.18 (0.03 to 0.33) |
 | Whales of other days, same time of day, in A's place | +0.14, real +0.40 on these pairs | +0.08, real +0.33 on these pairs |
 
-In 4,000 draws whales of other days never came up to the real ones. So the hour is a part and not all. #2310 had shown the part of loudness for all pairs. Most of the drop comes with loudness, and a whale that clicks slowly may also click louder. So taking loudness out may take too much.
+In 4,000 draws whales of other days never came up to the real ones. So the hour is a part and not all. The anchored pairs without both no longer exclude 0. This weakens the statement of #2310 that another whale foretells the pace, not the one that the own past tells more. #2310 had shown the part of loudness for all pairs. Most of the drop comes with loudness, and a whale that clicks slowly may also click louder. So taking loudness out may take too much.
 
 Named in the plan, no vote:
 
