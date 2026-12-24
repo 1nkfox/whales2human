@@ -72,7 +72,7 @@ Chosen after the count ([program](../../experiments/quake-silence/check.py), [ou
 
 The method works: with 18 events one recorder would have shown a halving in nearly all trials. What is missing is a sudden sound that whales surely hear.
 
-**Next.** (1) The recorders of [Cook Strait and Kaikōura in 2016](https://dc.niwa.co.nz/niwa_dc/srv/api/records/2027232a-befc-1846-836d-a1c46f4fd8ea): 12,122 earthquakes in half a year, very near, and sperm whales all year. We found only their description in public. (2) The same program with a sound above 1 kHz whose time nobody fitted to the whales. (3) To find a fall of a third in 8 or 9 of 10 trials takes about 40 strong earthquakes with whales, four times what these archives gave.
+**Next.** (1) The recorders of [Cook Strait and Kaikōura in 2016](https://dc.niwa.co.nz/niwa_dc/srv/api/records/2027232a-befc-1846-836d-a1c46f4fd8ea): 12,122 earthquakes in half a year, very near, and sperm whales all year. We found only their description in public. (2) The same program with a sound above 1 kHz whose time nobody fitted to the whales. (3) To find a fall of a third in 84% of trials takes about 40 earthquake days with whales ([output](../../experiments/quake-silence/need.txt)). These archives gave 18, and 10 with strong ones.
 
 ## Sources
 
