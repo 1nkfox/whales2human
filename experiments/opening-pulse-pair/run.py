@@ -42,6 +42,18 @@ def isolated(marks, t):
     return bisect_right(marks, t + NEAR) - bisect_left(marks, t - NEAR) == 1
 
 
+def overlap(c, cues, v, t, on, off):
+    """Post hoc only. Match T-2616 exactly, including its less strict off boundary."""
+    def far(x, ref):
+        return x is not None and ref is not None and abs(x-ref) > w.IPI_BAND
+
+    original = [r for r in cues if far(r["ipi"], c["full"])]
+    one = v["E"] - w.HORIZON >= on and t < off and any(
+        r["start"]+GUARD < t and far(r["first"], earlier(c["history"], r["start"]))
+        for r in original)
+    return "one" if one else "whole" if original else "other"
+
+
 def prepare(data):
     deploy = ROOT / "behaviour-labels" / "deployments.csv"
     verify(deploy, "a0b497060102af95b64392ffe0b38e2e4267d6804df58b6800853fcb45f6a4ee")
@@ -62,6 +74,7 @@ def prepare(data):
     for tag, c in ctx.items():
         on, off = bounds[tag]
         c["marks"] = sorted(x for r in c["group"] for x in r["clicks"])
+        c["full"] = w.wearer_ipi_ref(c["group"], flags)
         c["other"] = [r for r in c["group"] if r["focal"] == 0]
         c["history"] = [r for r in c["group"] if r["focal"] == 1 and r["line"] not in flags
                         and r["complete"] and r["ipi"] is not None and r["start"] >= on]
@@ -82,6 +95,7 @@ def prepare(data):
         if not cues:
             continue
         pair = dict(day=dates[tag], tag=tag, b=b["line"], a=tuple(r["line"] for r in cues))
+        pair["overlap"] = overlap(c, cues, v, t, on, off)
         cases.append(pair)
         if len(cues) != 1:
             pair["status"] = "multiple"
@@ -185,15 +199,48 @@ def audit(cases, donors, dates, details):
     print("case ledger", hashlib.sha256("\n".join(lines).encode()).hexdigest())
 
 
+def challenges(cases, donors, details):
+    """Two descriptive checks added after the first result, see checks.md."""
+    pairs = [p for p in cases if p["status"] == "scored"]
+    sizes = Counter(p["day"] for p in pairs)
+    mid = sorted({(p["x"]+p["y"])/2 for p in pairs})
+    refs = [mid[0]-1, *mid, mid[-1]+1] + [(a+b)/2 for a, b in zip(mid, mid[1:])]
+    best = max(sum(Fraction(decision(p["x"], p["y"], ref), 2*sizes[p["day"]])
+                   for p in pairs) / len(sizes) for ref in refs)
+    print("post hoc, references and best fixed score", len(refs), f"{float(best):.6f}")
+    print("dates with >=5 pairs only")
+    summarize([p for p in pairs if sizes[p["day"]] >= 5], donors)
+    keep = [p for p in cases if p["overlap"] == "one"]
+    n = sum(p["overlap"] != "other" for p in cases)
+    if (n, len(keep)) != (159, 120):
+        raise ValueError("Check T-2616 overlap")
+    print("T-2616 whole, one, retention", n, len(keep), dict(Counter(p["status"] for p in keep)))
+    print("inside band among retained",
+          dict(Counter(band(p["x"], p["y"], p["ref"]) for p in keep if "scores" in p)))
+    if details:
+        print("T-2616 one-click target lines", *sorted(p["b"] for p in keep))
+
+
 def test():
     x, y, ref = map(Fraction, ("2.8", "3.1", "3"))
     assert decision(x, y, ref) == 2 and decision(y, x, ref) == 0
     assert decision(x, 2*ref-x, ref) == 1 and rank(x, x) == 1
     assert band(x, y, ref) == "B" and band(y, x, ref) == "A"
+    for a in (x, y, ref):
+        for b in (x, y, ref):
+            assert decision(a, b, ref) + decision(b, a, ref) == 2
+    assert w.row_ipi([""]) is None and w.row_ipi(["0", "20"]) is None
     history = [dict(end=U-GUARD, ipi=z) for z in (x, y, ref)]
     assert earlier(history, U-1) is None and earlier(history, U) == ref
     history.extend(dict(end=t, ipi=x) for t in (U-GUARD+1, U, U+GUARD))
     assert earlier(history, U) == ref
+    start = w.HORIZON + U
+    cue = dict(ipi=x, first=x, start=start)
+    c = dict(history=history[:3], full=ref)
+    v = dict(E=w.HORIZON)
+    assert overlap(c, [cue], v, start+GUARD, 0, start+U) == "whole"
+    assert overlap(c, [cue], v, start+GUARD+1, 0, start+U) == "one"
+    assert overlap(c, [cue], v, start+2*GUARD, 0, start+2*GUARD) == "whole"
     assert not isolated([-NEAR, 0], 0) and not isolated([0, NEAR], 0)
     assert not isolated([0, 0], 0) and isolated([0, NEAR+1], 0)
     print("table tests passed")
@@ -211,6 +258,7 @@ if __name__ == "__main__":
     if args.data:
         cases, donors, dates, tag = prepare(args.data)
         audit(cases, donors, dates, args.details)
+        challenges(cases, donors, args.details)
     elif not args.test:
         ap.error("supply the data directory or --test")
     if not args.table_only:

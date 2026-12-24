@@ -34,7 +34,7 @@ def measure(raw):
     if (np.abs(y[p-3:p+4]).max(axis=0) <= 10*np.median(np.abs(y), axis=0)).any():
         return "weak"
     m1, corr, edge = s.delay_m1(y[p-60:p+60])
-    if edge or not corr >= .7:
+    if edge or not np.isfinite(corr) or corr < .7:
         return "M1"
     m2 = post.m2_delay(y, p)
     if m2 is None or not np.isfinite(m2):
@@ -118,7 +118,7 @@ def audit(data, cases, tag, isolated, rank, details):
             show(f"cluster {cid}", [r for r in group if r[0] == cid])
         largest = min(counts, key=lambda cid: (-counts[cid], cid))
         show(f"omit {largest}", [r for r in group if r[0] != largest])
-        print("pulse W/T/L by support", dict(Counter((r[1], r[3]) for r in group)))
+        print("doubled pulse credits by support", dict(Counter((r[1], r[3]) for r in group)))
 
 
 def test():

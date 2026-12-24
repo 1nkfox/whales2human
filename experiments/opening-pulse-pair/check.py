@@ -28,7 +28,11 @@ for r in records("S01/DominicaCodas.csv",
     day, month, year = map(int, r["Date"].replace("/", "-").split("-"))
     calendar[r["codaNUM2018"]] = f"{year:04}-{month:02}-{day:02}"
 
-with (here / "behaviour-labels/deployments.csv").open(encoding="utf-8", newline="") as f:
+deploy = here / "behaviour-labels/deployments.csv"
+if hashlib.sha256(deploy.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != (
+        "a0b497060102af95b64392ffe0b38e2e4267d6804df58b6800853fcb45f6a4ee"):
+    raise ValueError("Changed attachment bounds")
+with deploy.open(encoding="utf-8", newline="") as f:
     limits = {r["tag"].split("_")[1]: (D(r["on_whale_s"]), D(r["off_whale_s"]))
               for r in csv.DictReader(f)}
 
@@ -54,8 +58,9 @@ class Call:
 
 
 tags, dates = defaultdict(list), defaultdict(set)
-for line, row in enumerate(records("S19A/dswp-2014-2016-retagged-maor-2025.csv",
-                   "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"), 2):
+calls = records("S19A/dswp-2014-2016-retagged-maor-2025.csv",
+                "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
+for line, row in enumerate(calls, 2):
     call = Call(row)
     call.line = line
     tags[call.tag].append(call)
@@ -73,6 +78,7 @@ for tag, calls in tags.items():
             if all(abs(i-j) <= D(".002") for i, j in zip(x.gaps, c.gaps)):
                 flagged.update([c, x])
         group.append(c)
+
 
 def score(delta):
     return 1 + int(delta > 0) - int(delta < 0)
@@ -142,8 +148,8 @@ for tag, calls in sorted(tags.items()):
         x, y = cue[0].first, event.first
         clean = all(sum(abs(t-mark) <= D(".01") for t in times) == 1
                     for mark in (cue[0].start, event.start))
-        proximity = ("neither", "A", "B", "both")[int(ref-band <= x <= ref+band)
-                                                + 2*int(ref-band <= y <= ref+band)]
+        mask = int(ref-band <= x <= ref+band) + 2*int(ref-band <= y <= ref+band)
+        proximity = ("neither", "A", "B", "both")[mask]
         pairs[event.line] = (day, ref, x, y, int(clean), proximity)
 
 assert (len(flagged), events, len(ledger)) == (457, 959, 262)
@@ -164,3 +170,20 @@ for drop in [None] + sorted(set.union(*dates.values())):
     print(drop or "all", *(f"{z:.6f}" for z in (own, other, large, own-max(D(".5"), other, large))))
 lines = [" ".join(map(str, ledger[i])) for i in sorted(ledger)]
 print("case ledger", hashlib.sha256("\n".join(lines).encode()).hexdigest())
+
+# Post hoc fixed-reference ceiling. Sweep from left to right, changing the
+# score only when the reference crosses a midpoint. A tie gives the average
+# of adjacent scores so cannot improve the maximum.
+sizes = defaultdict(int)
+for day, *_ in pairs.values():
+    sizes[day] += 1
+current, changes = D(0), defaultdict(D)
+for day, _, x, y, *_ in pairs.values():
+    weight = D(1)/(len(sizes)*sizes[day])
+    current += weight*score(x-y)/2
+    changes[x+y] += weight*(score(y-x)-1)
+best = current
+for key in sorted(changes):
+    current += changes[key]
+    best = max(best, current)
+print("post hoc fixed ceiling", f"{best:.6f}")
