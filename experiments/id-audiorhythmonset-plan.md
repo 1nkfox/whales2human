@@ -1,6 +1,6 @@
 # Does an earlier half-height peak recover a suppressed mark?
 
-Exploratory local #2542 check for @alitsvin after audiorhythmpool cf3d095e6. Audiospecific shifts autocorrelation bins, audioblindorigin links extra picks to other marks, and audioanchor audits overlapping crops. [Forward suppression](id-transfer-suppression-plan.md) changed survivor sets for four-click search. Here all 15 whole-clip leader positions and their original ranks remain fixed as group anchors.
+Exploratory local #2542 check for @alitsvin after audiorhythmpool 0e95b8ec3. Audiospecific shifts autocorrelation bins, audioblindorigin links extra picks to other marks, and audioanchor audits overlapping crops. [Forward suppression](id-transfer-suppression-plan.md) changed survivor sets for four-click search. Here all 15 whole-clip leader positions and their original ranks remain fixed as group anchors.
 
 Use the same 43 original and 15 additional clips and historical bounds. For each leader compare itself with the earliest filtered absolute local maximum at least half its height in [leader−441,leader], and the latest analogue in [leader,leader+441]. Each direction is separate. Its windows are disjoint because leaders are more than 441 samples apart. Assert unique replacements. Record spacing violations (distance ≤441) in the pool and in original first-five replacements. Never reuse a peak, rerank by replacement height or apply a second suppression.
 

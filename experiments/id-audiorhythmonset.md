@@ -29,8 +29,8 @@ Only the original queries have the frozen 2,656 earlier-reference comparisons. O
 
 ## Replay
 
-[Code](id_audiorhythmonset.py) · [Choices, positions and lags](id-audiorhythmonset-clips.csv) · [Panel and date totals](id-audiorhythmonset-summary.csv). Local sibling outputs from audiorhythmtransfer 27d2bc37d, audiorhythmguard c4ed1130c, audiorhythmlist 30543356e, audioblindpulse 9248d3f8d and audiolink 10b8baa60 are checked by hash. Verify original leader matches, support, refusals and daily x39 credits. Scores use equal weights through the date, name, query and earlier-date/rival hierarchy. Ties earn half.
+[Code](id_audiorhythmonset.py) · [Choices, positions and lags](id-audiorhythmonset-clips.csv) · [Panel and date totals](id-audiorhythmonset-summary.csv). Pinned inputs and repository tables from audiorhythmtransfer 5a6339e82, audiorhythmguard 120984b4a, audiorhythmlist 2ba22660a, audioblindpulse 55cb16dfe and audiolink 10b8baa60 are checked by hash. Verify original leader matches, support, refusals and daily x39 credits. Scores use equal weights through the date, name, query and earlier-date/rival hierarchy. Ties earn half.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmonset.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorhythmonset.py ../inputs
 ```
