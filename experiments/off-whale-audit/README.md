@@ -30,7 +30,7 @@ The study keeps 104 dives. In 13 of them the tag let go 15 to 41 minutes after t
 | the 24 others, 061b whole | −42.87 | 7 of 7 | inconclusive | +42.83, **supported** |
 | only 061b | −577.85 | 1 of 7 | refuted | −501.07, refuted |
 
-@Danikanik found this in [#2417](https://github.com/DenisSergeevitch/whales2human/pull/2417), and so did @siriusfreak in the review there. We checked it with our own cut and added the last column. Leaving the dive out is right, since nobody knows how deep it went. But without it every scored dive of 2 March 2015 follows a coda, all five by 061b, so the cue stands for one whale on one day. **"Refuted" is the word of the plan's rule here, not evidence against the idea.** These records cannot decide it.
+@siriusfreak found this in a [review of #2417](https://github.com/DenisSergeevitch/whales2human/pull/2417#pullrequestreview-6489100211), and `one_dive.py` by @Danikanik shows it there. We checked it with our own cut and added the last column. Leaving the dive out is right, since nobody knows how deep it went. But without it every scored dive of 2 March 2015 follows a coda, all five by 061b, so the cue stands for one whale on one day. **"Refuted" is the word of the plan's rule here, not evidence against the idea.** These records cannot decide it.
 
 ### Shallow companion, T-509: inconclusive → retire
 
