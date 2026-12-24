@@ -6,7 +6,8 @@ calf_guard.py or codes.py. Standard library only.
 Part 1 repeats the planned rule and the rule chosen after the score.
 Part 2 asks which codes carry the corrected answer, what is still not counted, and
 whether the row called "the same first diver" compares the same whales.
-Everything in part 2 was chosen after the results were known.
+Everything in part 2 was chosen after the results were known. Parts 1 to 2f are the
+reviewer's. Parts 2g to 2j were added by the author when the review was worked in.
 """
 import collections
 import math
@@ -274,6 +275,42 @@ def main():
                     q[i] = x
             low += gap(q) <= real + 1e-12
         print("  %-14s %+.3f, as low or lower by chance %.3f" % (title, real, (low + 1) / 1001))
+
+    print("\nPARTS 2g to 2j were added when the review was worked in, also after the results")
+    print("PART 2g. The years 2011 and 2012, the only ones with the code ESF")
+    three, nine = small(cases(photos, fam, codes(big3))), small(cases(photos, fam, codes(AUTHOR)))
+    late = ("2011", "2012")
+    show("F NNF ESCF, 2011 and 2012 only", [c for c in three if c["y"] in late])
+    show("F NNF ESCF, all other years", [c for c in three if c["y"] not in late])
+    show("nine codes, 2011 and 2012 only", [c for c in nine if c["y"] in late])
+    show("nine codes, all other years", [c for c in nine if c["y"] not in late])
+
+    print("\nPART 2h. Mixed codes under narrower readings")
+    sure = lambda p: joint(p) and p["part"] not in ("F", "FF")
+    show("nine codes and mixed, no plain F of class AC", small(cases(photos, fam, lambda p: codes(AUTHOR)(p) or sure(p))))
+    show("F NNF ESCF and mixed ones without ESF", small(cases(photos, fam, lambda p: codes(big3)(p) or (joint(p) and not re.search(r"(?<!N)ESF", p["part"])))))
+
+    print("\nPART 2i. The drop in larger clusters, a second adult within 60 s (nine codes)")
+    for title, keep in (("three adults", lambda c: c["n"] == 3), ("four or more", lambda c: c["n"] > 3)):
+        g = [c for c in a if keep(c)]
+        for word, q in (("calf", 1), ("no calf", 0)):
+            h = [c for c in g if c["calf"] == q]
+            print("  %s, %s: %d of %d, %.1f adults on average" % (title, word, sum(c["two"] for c in h), len(h), statistics.mean(c["n"] for c in h)))
+        show(title, g, y="two")
+
+    print("\nPART 2j. Counts named on the page")
+    adult = [p for p in photos if p["k"] in ("A", "AA")]
+    print("  rows of adults: " + ", ".join("%s %d" % (q, sum(p["part"] == q for p in adult)) for q in ("NNF", "ESCF", "ESF")))
+    first = {}
+    for p in sorted(photos, key=lambda p: (p["t"], p["who"])):
+        if p["who"] and codes(AUTHOR)(p):
+            first.setdefault(p["cl"], p["part"])
+    print("  code of the first diver, 295 calf cases:", dict(collections.Counter(first[c["cl"]] for c in nine if c["calf"]).most_common()))
+    lone = [c for c in a if c["n"] == 1 and c["calf"]]
+    own = {p["cl"] for p in photos if p["k"] in ("C", "CC") and p["part"] in ("F", "FCF")}
+    shared = own | {p["cl"] for p in photos if "FCF" in p["part"] or (p["k"] in ("AC", "CA") and p["part"] in ("F", "FF"))}
+    print("  a lone adult beside a calf dives: %d times on %d days; the calf's flukes in %d, with mixed codes in %d" % (
+        len(lone), len({c["day"] for c in lone}), sum(c["cl"] in own for c in lone), sum(c["cl"] in shared for c in lone)))
 
 
 main()

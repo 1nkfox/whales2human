@@ -105,3 +105,10 @@ Whether the second whale knows that the first has left, or hears it. Which adult
     python3 -I experiments/calf-guard/calf_guard.py PHOTOS.xlsx GENETICS.xlsx --design
     python3 -I experiments/calf-guard/calf_guard.py PHOTOS.xlsx GENETICS.xlsx --simulate
     python3 -I experiments/calf-guard/calf_guard.py PHOTOS.xlsx GENETICS.xlsx --score
+
+## Notes added after the score, 24 December 2026
+
+The plan above is unchanged. A review of the finished study found two faults in it.
+
+- **"The same adults" in the second row of the score is wrong.** Rule 8 sets all cases with a calf against the cases without one whose first diver was with a calf elsewhere that day. The first divers of the two sides are mostly different whales. So the row does not compare a whale with itself, and it cannot do what "After a YES" asks of it. [check.py](check.py), part 2a, adds a comparison that does.
+- **Rule 2 counts code `F` only.** We had seen `NNF` and `ESCF` rows of adults before the score and did not check what they were. They are dives too. The [result page](../../theories/failed/calf-guard.md) withdraws the verdict for this reason.

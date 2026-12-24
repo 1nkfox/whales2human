@@ -67,3 +67,27 @@ PART 2e. Seen again 2 to 20 minutes later, 2015 left out
 PART 2f. Calf marks shuffled among the clusters of one year and number of adults (nine codes, 1,000 times)
   nine codes     -0.052, as low or lower by chance 0.111
   planned rule   -0.192, as low or lower by chance 0.004
+
+PARTS 2g to 2j were added when the review was worked in, also after the results
+PART 2g. The years 2011 and 2012, the only ones with the code ESF
+  F NNF ESCF, 2011 and 2012 only                       -0.309 (-0.557 to -0.061)   32 against  53  YES
+  F NNF ESCF, all other years                          -0.056 (-0.139 to +0.026)  258 against 353  NO
+  nine codes, 2011 and 2012 only                       -0.027 (-0.247 to +0.194)   34 against  61  UNDECIDED
+  nine codes, all other years                          -0.056 (-0.139 to +0.026)  261 against 356  NO
+
+PART 2h. Mixed codes under narrower readings
+  nine codes and mixed, no plain F of class AC         -0.027 (-0.104 to +0.050)  297 against 417  NO
+  F NNF ESCF and mixed ones without ESF                -0.067 (-0.147 to +0.014)  292 against 407  NO
+
+PART 2i. The drop in larger clusters, a second adult within 60 s (nine codes)
+  three adults, calf: 39 of 60, 3.0 adults on average
+  three adults, no calf: 47 of 64, 3.0 adults on average
+  three adults                                         -0.156 (-0.312 to +0.001)   60 against  64  UNDECIDED
+  four or more, calf: 12 of 38, 5.1 adults on average
+  four or more, no calf: 13 of 21, 4.6 adults on average
+  four or more                                         -0.312 (-0.628 to +0.004)   38 against  21  UNDECIDED
+
+PART 2j. Counts named on the page
+  rows of adults: NNF 2357, ESCF 475, ESF 69
+  code of the first diver, 295 calf cases: {'NNF': 143, 'F': 71, 'ESCF': 68, 'ESF': 9, 'FF': 4}
+  a lone adult beside a calf dives: 664 times on 230 days; the calf's flukes in 94, with mixed codes in 109

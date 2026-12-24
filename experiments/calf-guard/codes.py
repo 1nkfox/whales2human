@@ -1,5 +1,7 @@
 """Chosen after the score. The frozen rule counts code F only as the dive of an adult.
-Here every code that marks a deep dive counts. calf_guard.py itself is unchanged.
+Here nine codes count. calf_guard.py itself is unchanged.
+Corrected on 24 December 2026 after review, wording only: these are not all codes of a dive
+(check.py, part 2c, adds the mixed ones), and the second row does not compare the same whales.
 
   python3 -I codes.py PHOTOS.xlsx GENETICS.xlsx [--simulate]
 """
@@ -67,8 +69,8 @@ def seen_again(photos):
 
 def main(photos, genetics):
     seen_again(photos)
-    for name, codes in (("F only, the frozen rule", ("F",)), ("F, NNF, ESCF", DEEP[:3]), ("all codes of a deep dive", DEEP),
-                        ("the same and SF (not a deep dive)", DEEP + ("SF",))):
+    for name, codes in (("F only, the frozen rule", ("F",)), ("F, NNF, ESCF", DEEP[:3]), ("nine codes of a deep dive", DEEP),
+                        ("the nine and SF (not a deep dive)", DEEP + ("SF",))):
         cases = load(photos, genetics, codes)
         small = cg.main_set(cases)
         print("\n" + name)
@@ -78,10 +80,10 @@ def main(photos, genetics):
                 for label, g in (("calf", [c for c in small if c["n"] == n and c["calf"]]),
                                  ("no calf", [c for c in small if c["n"] == n and not c["calf"]]))))
         for test, r in cg.tests(cases).items():
-            cg.line("  " + test, r)
+            cg.line("  " + test.replace("same whale:", "not matched:"), r)
     cases = load(photos, genetics, DEEP)
     small = cg.main_set(cases)
-    print("\nall codes of a deep dive, main row, cut in other ways")
+    print("\nnine codes of a deep dive, main row, cut in other ways")
     checks = [("two adults only", lambda c: c["n"] == 2), ("three adults only", lambda c: c["n"] == 3),
               ("the calf did not dive too", lambda c: not c["calf_dived"]),
               ("without 2015", lambda c: c["year"] != 2015), ("2005 to 2011", lambda c: c["year"] < 2012),

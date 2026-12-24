@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @NikitaZhidkov · [#2511](https://github.com/DenisSergeevitch/whales2human/pull/2511) | [T-2511 Calves and the second dive](theories/failed/calf-guard.md) | Reuse time, cluster, numbers of adults, calves and males, class, part and whale number of the photographs of Konrad et al. [S1645B](#s1645b-dominica-sighting-records), SHA-256 `10b03068…`, as times of dives with and without a calf. New: families of whales from [S2511G](#s2511g-dominica-family-table). New for the background: [S2511W](#s2511w-babysitting-studies). Only counts and one cluster number are published. |
 | 2026-12-23 | @loglapa · [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875) | [T-1875](theories/current/level-switch.md) | Reuse [Marques S429C](#s429c-click-times-of-tagged-sperm-whales) pm13_061a/b times and marked depths for reversal forecasts and [Guerra et al. S-PAIR-RECORDS](#s-pair-records-deployment-inventories) via [#1018](theories/current/paired-records.md) for male identification and nominal offset. Local analysis only. [Archive screen and commands](experiments/level-switch-archives.md) use [S1230D](#s1230d-dataset-search) public metadata, the William A. Watkins collection at MBLWHOI Library (RN 91818–91823, 1991) and NOAA Fisheries’ 4 August 2025 field report for coverage only. No media or sensor records redistributed. |
 | 2026-12-23 | @loglapa · [#1951](https://github.com/DenisSergeevitch/whales2human/pull/1951) | [T-1951 Gulf layer](theories/current/gulf-layer.md) | Reuse [Marques S429C](#s429c-click-times-of-tagged-sperm-whales) clall.txt at pinned hash, SWSS field, DTAG and annotation teams, sw03_165a/b times and depths for matched approach. [Madsen S400M](#s400m-air-gun-timing) wear via [#1001](theories/failed/gulf-wear-limits.md), [Miller S174G](#s174g-gulf-trio) exposure and [Ward S180C](#s180c-gulf-clocks) clock alternative via [#180](theories/failed/gulf-click-clock.md). [Archive audit](experiments/gulf-coverage.md) compares OpenAlex title and location metadata for Mark P. Johnson’s [WHOAS profiles](#two-profiles-on-a-date) and checks DataCite identifiers. No profile contents used or source rows redistributed. |
 | 2026-12-23 | @loglapa · [#1967](https://github.com/DenisSergeevitch/whales2human/pull/1967) | T-1967 · [Gulf bend](theories/failed/gulf-bend.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) Marques supplement and SWSS teams’ 239a/b mark counts and depth bends, [S174G](#s174g-gulf-trio) field durations and dive counts, [S180C](#s180c-gulf-clocks) Ward et al. tag-on times and [S344J](#s344j-simultaneous-tags) simultaneous deployment context via #1196. [Archive screen](experiments/gulf-bend-archive.md) uses [WHOAS metadata](#two-profiles-on-a-date), [OpenAlex W7210076604](https://openalex.org/W7210076604) and DataCite for coverage. No raw redistribution. |
@@ -6967,7 +6968,27 @@ Credit the Dominica Sperm Whale Project for the field work and identifications.
 [rsos180914_si_002.xlsx](https://doi.org/10.1098/rsos.180914), SHA-256
 `705d73a1af8801c5d916b5f822e1d307fc2b8b52cc15e8ba292feaabf9e54103`. Only days seen and days together by pair and year are published.
 [T-2023](theories/current/dive-order.md) reads the fluke photographs as times of dives and compares their clock with tags. Counts only.
+The paper is [Kin selection and allocare in sperm whales](https://doi.org/10.1093/beheco/ary143), Behavioral Ecology 30, 194–201. It gives the distance that defines a cluster, less than 40 m.
+[T-2511](theories/failed/calf-guard.md) reads the photographs as dives beside a calf and without one. Counts only.
+**Before use:** dives of adults are filed not only under `F` but also under `NNF`, `ESCF`, in 2011 and 2012 `ESF`, and mixed codes such as `NNF FCF`, above all next to calves ([how we know](theories/failed/calf-guard.md#what-went-wrong-with-the-planned-rule)). The archive does not explain these codes.
 **Before use:** in February and March 2015 two cameras were in use whose clocks were 142 to 157 s apart, and the table does not say which took a photograph ([how we know](theories/current/dive-order.md#camera-clocks-for-ten-tag-days)).
+
+## S2511G Dominica family table
+
+**Christine M. Konrad, Shane Gero, Timothy Frasier and Hal Whitehead** (2018).
+[Data from: Kinship influences sperm whale social organization within, but generally not among, social units](https://doi.org/10.5061/dryad.63464hf), Dryad, 7 August 2018,
+copy at [Zenodo](https://zenodo.org/records/4932377), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The paper is [S1054K](#s1054k-unit-association-history).
+Credit the Dominica Sperm Whale Project for the field work.
+`GeneticData_byInd.xlsx`, SHA-256 `8311bd2328b095054605a8bc30f3512b4fb5318d2ebbfd34bb4b7859f1908fd1`.
+[T-2511](theories/failed/calf-guard.md) uses the columns with whale number and social unit only. No genetic data and no rows are published.
+The whales and days are those of [S1645B](#s1645b-dominica-sighting-records).
+
+## S2511W Babysitting studies
+
+Cited for the background of [T-2511](theories/failed/calf-guard.md). No data, figures or tables copied. Links only.
+
+- **Hal Whitehead** (1996). [Babysitting, dive synchrony, and indications of alloparental care in sperm whales](https://doi.org/10.1007/s002650050238), Behavioral Ecology and Sociobiology 38, 237–244. Source of the claim that groups with calves spread their dives.
+- **Shane Gero, Dan Engelhaupt, Luke Rendell and Hal Whitehead** (2009). [Who cares? Between-group variation in alloparental caregiving in sperm whales](https://doi.org/10.1093/beheco/arp068), Behavioral Ecology 20, 838–843. Who escorts whose calf, and the order of photographs: the calf's fin first, then the flukes of adults.
 
 ## SLEAD Who begins a dive
 
