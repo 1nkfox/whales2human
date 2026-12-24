@@ -2230,6 +2230,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#324](https://github.com/DenisSergeevitch/whales2human/pull/324). No discovery changed. The [age comparison](theories/current/age-direction.md) used W03's timing limits across days. One date reversed the gain and the test cannot establish turn order.*
 
+*Reviewed 2026-12-24 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/gulf-of-mexico-pace). **One finding added:** in the Gulf of Mexico [another whale's clicks foretell a whale's pace as well as its own do](discoveries/pace-of-the-hour.md). In a planned test on new hours whales heard at once shared a click pace, +0.52 (0.30 to 0.69), and the others' pace added to a whale's own past 15 minutes ahead, +0.30 (0.06 to 0.44). The hours are partly from the same groups and days as those that shaped the question, and the independent days were too few for a verdict. Whales that had fallen silent foretell as well as whales heard now. It shows a shared hour and no listening, so the progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350). No discovery changed. [T-350](theories/current/search-stop.md) cannot separate new sounds from prior activity on the other tag.*
 
 *Reviewed 2026-12-20 in [PR #351](https://github.com/DenisSergeevitch/whales2human/pull/351). No discovery changed. [Horizontal closing](theories/failed/closing-range.md) raised depth forecast error in both parts of one trio recording.*
