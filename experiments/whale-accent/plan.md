@@ -118,6 +118,9 @@ Share of made-up worlds detected ([gate.txt](gate.txt)). D1 and D2 pass. **D3 fa
   as large as class A.
 - R in `run.py` also uses tag recordings (31 pairs, 7 whales, 0.320). The plan took recordings for early rows only (4 pairs,
   4 whales, 0.348 in the second program).
+- Added on 24 December after an outside review: ordered halves of a day, tags and boats apart, days up to 60 apart, whales in both
+  classes. D1 compares days with random halves only, and its gate deals codas at random too. It cannot tell a day from slow change
+  inside a day.
 - D3 gave p = .036. It stays undecided because its gate failed first.
 - The p-value here is the Kolmogorov limit. The finite-sample version gives higher shares of rejections in every class, in the
   same order ([check.txt](check.txt)).
