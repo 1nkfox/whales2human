@@ -190,4 +190,5 @@ def main():
     show("the second test then", more, L.fresh(L.old_set(rows)))
 
 
-main()
+if __name__ == "__main__":
+    main()
