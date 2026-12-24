@@ -47335,6 +47335,19 @@ beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
 
+## T-2048 · Dominica type richness and catalogue effort
+
+[Result](../theories/failed/rareform-effort.md) · [frozen plan](rareform-effort-plan.md). Use the pinned S01 `DominicaCodas.csv` outside the checkout. Python 3.11+ standard library only; both programs verify the input SHA-256.
+
+```sh
+python3 -I experiments/rareform_effort.py --input "$D/S01/DominicaCodas.csv" --details
+python3 -I experiments/rareform_effort_check.py "$D/S01/DominicaCodas.csv"
+```
+
+Expect 8,106 eligible rows, 10 Units and median raw/rarefied correlations `0.833530 / 0.205944`. No source rows are redistributed.
+
+The independent check also reports per-Unit signs, cell-weighted sensitivity and calendar-date coverage. Expect rarefied signs of `7 positive / 1 tied / 2 negative`. Weighting the ten within-Unit raw and rarefied correlations by cell counts gives `0.813209 / 0.390904`. Omitting Unit F gives a weighted rarefied correlation of `0.229933` and an equal-Unit median of `0.111888`. The post hoc within-Unit shuffle has central 95% of medians from `-0.325292` to `0.335667`. Ten of 97 all-cell dates, and nine of 86 primary-scope dates, have more than one Unit. The frozen estimate uses the equal-Unit medians above.
+
 ## T-2029 · Paired feeding-start alignment
 
 [T-2029 finding](../theories/failed/feeding-start-alignment.md) ·
