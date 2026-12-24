@@ -189,6 +189,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-23 · @Nafarion · [#1837](https://github.com/DenisSergeevitch/whales2human/pull/1837). No discovery changed. [Shared activity](theories/failed/shared-activity.md) lost to separate histories. No reliable switch cue. After credit and view corrections the latest-bin gain depends on tag selection.*
 
+*Reviewed 2026-12-23 by @SeiOkami with Codex and independently by @YevgeniyMovsesov in [#1989](https://github.com/DenisSergeevitch/whales2human/pull/1989). No discovery changed. The speaking label shuffle reached p ≤ .05 in 1,294/19,800 pseudo-samples (6.535%) under the pinned implementation and in 924/19,800 (4.667%) in the text reconstruction. Both are below the 80% criterion. The pinned stranger shuffle gave 1,222/19,800 (6.172%), below 10%. The dated replay specification documents the 75-recording count and the sampling and score details. These are checks on the same Map Task groups. See the [follow-up](theories/failed/content-test-prevalence.md#independent-review-23-december-2026).*
+
 2026-12-23 · @weals-theater · [#1888](https://github.com/DenisSergeevitch/whales2human/pull/1888) · No discovery changed. [Magnetic dip was most stable at the recorded alignment on all 21 tags](theories/current/dip-lag.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
 *Reviewed 2026-12-22 in [#1756](https://github.com/DenisSergeevitch/whales2human/pull/1756). No discovery changed and the progress bar is unchanged. [Occasions of calls](theories/current/topic-words.md) shared by clans are not shown and not ruled out.*
