@@ -22,6 +22,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @crimeacs · [#1848](https://github.com/DenisSergeevitch/whales2human/pull/1848) | [T-1848 · Ship tracks as a noise check](theories/current/ais-quiet-windows-and-openwhale.md) | [S-OpenWhale-AIS](#s-openwhale-ais-ship-tracks-and-noise-tables): ship tracks on 431 days. [S470M](#s470m-monterey-recordings): MARS sound of 18 November 2017 and 7 June 2021, every minute, 40–100 and 100–500 Hz. Only day and minute summaries are committed, no sound. |
 | 2026-12-23 | @NikitaZhidkov · [#2418](https://github.com/DenisSergeevitch/whales2human/pull/2418) | [T-2418 Lost and found](theories/current/lost-and-found.md) | New [S2418G](#s2418g-satellite-tagged-whales-of-the-gulf-of-mexico): positions of 51 sperm whales of the Sperm Whale Seismic Study, 2002 to 2005 (CC BY 4.0), and of 17 whales of Irvine et al., 2011 and 2013 (CC0). Distances between two whales on days when both reported. Earlier reunions and the filter of positions from the study's report of 2008. Hearing ranges from Madsen et al. 2002 and Jacobs et al. ([S06](#s06-depth-and-posture)). No position is republished. |
 | 2026-12-24 | @NikitaZhidkov · [#2419](https://github.com/DenisSergeevitch/whales2human/pull/2419) | [T-2419 Names of clans and their accent](theories/current/clan-name-leak.md) | Reuse clan name, place, date, repertoire number, click counts and gaps of `pacific_coda_data.csv` version 2, Hersh, Gero, Rendell, Cantor, Weilgart and colleagues [S02](#s02-pacific-codas), SHA-256 `96bbf264…`. The days are named anew from rhythm. Cite Rendell and Whitehead 2003 and Cantor and colleagues 2016 [S2419R](#s2419r-how-pacific-clans-were-first-found) for how the clans were first found. No source rows published. |
+| 2026-12-24 | @NikitaZhidkov · [#2632](https://github.com/DenisSergeevitch/whales2human/pull/2632) | [T-2632 Company of a new mother](theories/failed/newborn-company.md) | Reuse time, cluster, suckling link, numbers of males, adults and calves, part, class, photo quality, year and whale number of the photographs of Konrad et al. [S1645B](#s1645b-dominica-sighting-records), SHA-256 `10b03068…`. Families from [S2632G](#s2632g-dominica-family-list), `8311bd23…`. Mothers and counts by family from the papers in [S2632K](#s2632k-mothers-and-calves-off-dominica). The 30 solid points of Figure 2a of Gero et al. 2013 ([S196F](#s196f-unit-f)) read off the author's PDF by program. Published: counts, shares and those 30 values. No source rows, figure or genetic data. For the choice of question only, the daily family list of [S120](#s120-dominica-pulse-intervals). |
 | 2026-12-24 | @kviz781 · [#2441](https://github.com/DenisSergeevitch/whales2human/pull/2441) | [T-2441 · May 2018 transfer of within-coda tempo slope contagion](theories/failed/coda-contour-may-transfer.md) | Reuse [S19A](#s19a-retagged-deployment) (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605...`) and [S01](#s01-dominica-dialogues) (`DominicaCodas.csv`, SHA-256 `53dd44fb...`) for the frozen 409-triple training fit, and [S04](#s04-may-recordings) (27 launch May 2018 `.xls` workbooks, all SHA-256 verified against `experiments/inputs.sha256`, excluding `sw140b_Coda_19/21/26`) for unchanged out-of-year scoring. Local analysis only; no source rows or workbooks redistributed. |
 | 2026-12-24 | @kviz781 · [#2443](https://github.com/DenisSergeevitch/whales2human/pull/2443) | [T-2443 · Hunting whale sideways speed alone vs in company](theories/current/adeon-company-speed.md) | Reuse [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) via committed derived window tables built by `@abarsegov` in [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522): `experiments/adeon/season-windows.csv` (2017–2018, 60 s windows, LF SHA-256 `824d28ca...`) and `experiments/adeon/heading-windows.csv` (2019–2020, 30 s windows, LF SHA-256 `e9d147c5...`). Within-track company-vs-solo sideways speed, formal bearing-fit error, depth, descriptive onset/offset, leave-one-day-out, and post hoc true-absence solo comparisons excluding `chb*`. No new external data downloaded or redistributed. |
 | 2026-12-24 | @kviz781 · [#2445](https://github.com/DenisSergeevitch/whales2human/pull/2445) | [T-2445 · Hunting whale course straightness alone vs in company](theories/failed/adeon-company-straightness.md) | Reuse [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) via committed derived tables built by `@abarsegov` in [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522): `experiments/adeon/season-windows.csv` (2017–2018, 60 s windows, LF SHA-256 `824d28ca...`) and `experiments/adeon/heading-windows.csv` (2019–2020, 30 s windows, LF SHA-256 `e9d147c5...`). Both tables carry the double horizontal-range projection speed fault documented in [rank-spacing.md](theories/failed/rank-spacing.md); dated note (2026-12-24) also records the maintainer's rerun on the corrected [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272) tables. Within-track consecutive-window pair contrasts excluding `chb*`. No external data downloaded or redistributed. |
@@ -7408,6 +7409,7 @@ Credit the Dominica Sperm Whale Project for the field work and identifications.
 [rsos180914_si_002.xlsx](https://doi.org/10.1098/rsos.180914), SHA-256
 `705d73a1af8801c5d916b5f822e1d307fc2b8b52cc15e8ba292feaabf9e54103`. Only days seen and days together by pair and year are published.
 [T-2023](theories/current/dive-order.md) reads the fluke photographs as times of dives and compares their clock with tags. Counts only.
+[T-2632](theories/failed/newborn-company.md) reads the clusters as company of mothers before and after a birth. Counts only.
 **Before use:** in February and March 2015 two cameras were in use whose clocks were 142 to 157 s apart, and the table does not say which took a photograph ([how we know](theories/current/dive-order.md#camera-clocks-for-ten-tag-days)).
 
 ## SLEAD Who begins a dive
@@ -7606,6 +7608,11 @@ Publisher terms. No figure or table reproduced. ID follows
 [T-196](theories/failed/sex-pairs.md) checked Unit F’s 2005–10
 membership, sex assignments and ages against the unit account
 and Fig. 1. No figure or pedigree reproduced.
+
+[T-2632](theories/failed/newborn-company.md) tests its sentence on mothers of new calves in five other families,
+and rebuilds the strength values of Fig. 2a from [S1645B](#s1645b-dominica-sighting-records). The points of 2005 to 2009 fit whole days,
+those of 2010 the two-hour periods named in the text. Read from the [author's copy](http://whitelab.biology.dal.ca/hw/Gero_et_al_2013_PRSB.pdf),
+SHA-256 `f891120a09196d5dbfaf1b174c219c8ccfa233a2cf723d56fec5e35ccdd433f6`. The figure is not copied.
 
 ## S535L Clip links
 
@@ -9510,3 +9517,20 @@ Resample to 48 kHz, filter and compare short waveform
 segments. Only derived measurements and code are distributed. Timing
 comparisons cannot establish the biological origin of a transient.
 
+## S2632G Dominica family list
+
+**Christine M. Konrad, Shane Gero, Timothy Frasier and Hal Whitehead** (2018).
+[Data from: Kinship influences sperm whale social organization within, but generally not among, social units](https://doi.org/10.5061/dryad.63464hf), Dryad,
+copy at [Zenodo](https://zenodo.org/records/4932377), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The paper is [S1054K](#s1054k-unit-association-history).
+Credit the Dominica Sperm Whale Project for the field work.
+`GeneticData_byInd.xlsx`, SHA-256 `8311bd2328b095054605a8bc30f3512b4fb5318d2ebbfd34bb4b7859f1908fd1`.
+[T-2632](theories/failed/newborn-company.md) uses the columns with whale number and social unit only. No genetic data and no rows are published.
+The whales are those of [S1645B](#s1645b-dominica-sighting-records). The open [#2511](https://github.com/DenisSergeevitch/whales2human/pull/2511) and [#2531](https://github.com/DenisSergeevitch/whales2human/pull/2531) enter the same file under other IDs. Whichever is merged later should reuse the first ID.
+
+## S2632K Mothers and calves off Dominica
+
+Read for [T-2632](theories/failed/newborn-company.md). No text, table or figure copied. Links only.
+
+- **Christine M. Konrad, Timothy R. Frasier, Hal Whitehead and Shane Gero** (2019). [Kin selection and allocare in sperm whales](https://doi.org/10.1093/beheco/ary143), Behavioral Ecology 30, 194–201. The paper of [S1645B](#s1645b-dominica-sighting-records). Its Table 1 gives the genetic mothers. It calls the calves Jonah, Aurora and SLBC less than a year old. Read in part. Publisher terms.
+- **Shane Gero and Hal Whitehead** (2016). [Critical decline of the eastern Caribbean sperm whale population](https://doi.org/10.1371/journal.pone.0162019), PLOS ONE 11, e0162019, CC BY 4.0. Its Table 1 counts adults and calves by family and year.
+- **Ana Eguiguren, Christine M. Konrad Clarke and Mauricio Cantor** (2023). [Sperm whale reproductive strategies: current knowledge and future directions](https://doi.org/10.1007/978-3-031-35651-3_19), in *Sex in Cetaceans*, 443–467, CC BY 4.0. Says that females are less socially connected when their calf is less than a year old, after Gero et al. 2013. Only the passages that cite that paper were read.
