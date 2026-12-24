@@ -52339,3 +52339,6 @@ python3 -I $P/rerun.py worlds "$D" 20    # about 35 minutes
 
 The programs of the other studies run unchanged on a renamed copy of the two tables in a temporary folder. `rerun.py` checks both SHA-256 values. Expect nine lines with `READING: stands` in the score (T-1752 as a check, then the seven planned results, T-765 with two), `ratio 1.660` for T-129 by conversation and `ratio 1.340` with the file split, and `0.639` for T-138. The line of T-1852 reads "stands" by the first rule. `power.py` replaces it with "cannot be told": expect 30% for `renamed, COUNT` at 30% and 66% for `renamed, RHYTHM_DET` at 25%. `added.py` gives +0.2715 for T-1805 and "cannot be told" for `T-1388 far`. These two ran with Python 3.14 and pandas 3.1.2. `list.py` needs a checkout of `5dfbd1e6f` and an output folder. Fixed seeds. The sorting in `reading.csv` was done by hand.
 
+## T-1978 · Shared pace with four rivals taken out
+
+[Report and commands](pace-taken-out/README.md) · [Plan](pace-taken-out/plan.md). Checked-in tables only, no audio. Made-up whales show how far a score falls when noise, loudness, gaps and clock are taken out for nothing.
