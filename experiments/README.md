@@ -50207,3 +50207,22 @@ python3 -I $E/second_review.py swss.csv GPS.csv ARGOS.csv sex.csv
 ```
 
 Expect `strangers +0.59 (+0.32 to +0.80) 21 days  companions +0.86 (+0.81 to +0.90) 130 days  difference +0.27 (+0.05 to +0.54)  UNDECIDED`. `test` takes about eight minutes, the rest up to a minute each. Fixed seeds, no manual step. Sections 4 and 9 of `attack.txt` mix strangers with in-between pairs. Section 4 of `followup.txt` parts them. See the corrections on the result page.
+
+## T-2653 Handover whistle
+
+[Result](../theories/failed/handover-whistle.md) · [plan](handover-whistle/plan.md) · [program](handover-whistle/handover.py), [output](handover-whistle/output.txt), [made-up animals](handover-whistle/calibration.txt) · [after the score](handover-whistle/after.py), [output](handover-whistle/after.txt) · [second count](handover-whistle/check.py), [output](handover-whistle/check.txt) · [review](handover-whistle/review_check.py), [output](handover-whistle/review_check.txt). Python with NumPy, and pyarrow for the first command. `check.py` needs neither. Run with Python 3.14.3 and NumPy 2.5.5.
+
+The input is [S2653O](../SOURCES.md#s2653o-openwhistle), kept outside the repository. The first command reads about 1 MB of names, forms and times, no sound. The table should have SHA-256 `723122c88c2e96fc27e5574f066faa32b2cc93942beb9a2e2248af29347f4a93`.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/handover-whistle
+python3 -I $E/fetch.py whistles.csv
+python3 -I $E/handover.py whistles.csv calibrate 1000
+python3 -I $E/handover.py whistles.csv score
+python3 -I $E/after.py whistles.csv
+python3 -I $E/check.py whistles.csv
+python3 -I $E/review_check.py whistles.csv
+```
+
+Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDICT NOT BEYOND THE NAME`. Each takes from seconds to about two minutes. Fixed seeds, no manual step. `output.txt` prints the planned ranges, which are too narrow. The result page uses the wider ones from section 7 of `after.txt`.
