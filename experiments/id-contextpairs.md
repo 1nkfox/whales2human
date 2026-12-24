@@ -36,11 +36,11 @@ All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the tw
 
 [Using identical four-clip sets](id-pairmodal.md) in F × 1+1+3 gives 81.83% for acoustic autocorrelation versus 64.30% for interval shape. Removing 5727 reverses this comparison to 62.27% versus 79.90%.
 
+[Tracking lost comparisons](id-pairmix.md) shows that removing comparisons involving 5727 accounts for 35.15 points of the 36.30-point change in the acoustic advantage. No unmixed later example of 5727 supports the same comparison.
+
 ## What if the correct name is missing?
 
 [Opening the 5R1 roster](id-pairnovel.md) reveals 114 of 200 eligible 2014–16 S01 calls without a matching earlier template. The supplied-unit gate gives 3 hits, 5 errors and 192 abstentions. Without unit it gives 1 hit, 16 errors and 183 abstentions. These counts compare catalogue labels only.
-
-[Tracking lost comparisons](id-pairmix.md) shows that removing comparisons involving 5727 accounts for 35.15 points of the 36.30-point change in the acoustic advantage. No unmixed later example of 5727 supports the same comparison.
 
 ## Replay
 
