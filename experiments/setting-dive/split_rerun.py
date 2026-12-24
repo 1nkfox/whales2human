@@ -1,6 +1,7 @@
 """Runs three older programs unchanged but for the kind: calls of five clicks under 0.55 s become a kind of their own.
 
-Usage: python3 -I experiments/setting-dive/split_rerun.py PROGRAM.py its arguments        PROGRAM: joint_switch.py, call_memory.py or memory-or-dive/score.py"""
+Usage: python3 -I experiments/setting-dive/split_rerun.py PROGRAM.py its arguments        PROGRAM: joint_switch.py, call_memory.py or memory-or-dive/score.py
+Each of the three checks the SHA-256 of its table itself (hashlib.sha256) and refuses another file."""
 import pathlib
 import runpy
 import sys
