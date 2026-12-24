@@ -29,7 +29,11 @@ Only 63 recordings on 51 days have two callers. The part about answers rests on 
 
 A third is the size the published rule was made to exclude. On made-up whales our rule finds it in 93% of studies, or 80% if close pairs are lost as often as we measured. If nobody answers, it says "together" in 2.1% and "not answered" in 71%.
 
-A second program, with another way to get chance, finds 18 against 15.7, p .28. The reviewer's program finds 18 against 15.5, p .26, and the same verdict. With one case a day it is 16 of 47 against 12.9, p .19, so no single day carries the result. All these chance values are drawn at random. @siriusfreak [rebuilt](https://github.com/DenisSergeevitch/whales2human/pull/2619#issuecomment-8038292205) the 56 cases from the tables and worked the chance out exactly: 15.61 with every caller counted alike, 15.59 with every recording counted alike, p .28 and .27. The verdict is the same.
+A second program, with another way to get chance, finds 18 against 15.7, p .28. The reviewer's program finds 18 against 15.5, p .26, and the same verdict. With one case a day it is 16 of 47 against 12.9, p .19, so no single day carries the result.
+
+**The exact chance under the plan is about 15.5, p .26.** Counted over every pair of callers it is 15.44 with callers counted alike and 15.42 with recordings counted alike, or 15.48 and 15.46 if no caller can be drawn twice ([output](../../experiments/slow-answers/exact.txt), added after the score). So 15.4 from our 4,000 draws a recording is right. The reviewer's program counts all pairs exactly too, and draws at random only for the four recordings with three callers. The shuffles of the second program ask a slightly different question and give 15.7.
+
+@siriusfreak [rebuilt](https://github.com/DenisSergeevitch/whales2human/pull/2619#issuecomment-8038292205) the same 56 cases and 18 hits from the tables and found 15.61 and 15.59, p .28 and .27. These two leave out a part of rule 4, that one sound heard from two directions is no hit, and let a caller be paired with itself. *Corrected on 24 December 2026 after [a review](https://github.com/DenisSergeevitch/whales2human/pull/2619#pullrequestreview-6498805660) by @DenisSergeevitch. We had called 15.61 and 15.59 the exact chance, which made the right values look like sampling error.* The verdict is "undecided" in every version.
 
 ## Correction of 24 December 2026: missed pairs count on both sides
 
@@ -109,6 +113,7 @@ python3 -I overlap.py overlap.csv 36     # from the sound, about 5 GB streamed, 
 python3 -I after.py audio && python3 -I after.py read     # about 3 GB streamed, not kept
 python3 -I after_review.py        # the correction, one minute
 python3 -I review_check.py        # the reviewer's count, needs no numpy
+python3 -I exact.py               # chance over every pair, after the score
 ```
 
 Outputs: [counts](../../experiments/slow-answers/supply.txt), [made-up whales](../../experiments/slow-answers/worlds.txt), [score](../../experiments/slow-answers/score.txt), [all 56 cases](../../experiments/slow-answers/cases.csv), [all 116 callers](../../experiments/slow-answers/heard.csv).
