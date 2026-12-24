@@ -49,6 +49,8 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [Refitting after excluding both endpoints](id-pcmpurge.md) retains all three newcomer errors and adds two incorrect calls on 5561. On the common 114 queries correct suggestions increase from 31 to 34. That gain disappears when February 3 is omitted.
 
+[Matched removals](id-pcmplacebo.md) reproduce at least two enrolled errors in 58 of 199 label-day draws. [Four February 2 clips](id-pcmfour.md) reproduce both observed errors when removed together. The other 22 exclusions alone reproduce neither.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.

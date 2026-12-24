@@ -1,6 +1,6 @@
 # Matched deletion controls for two enrolled errors
 
-[Plan c880d5cfa](id-pcmplacebo-plan.md) · [Strata](id-pcmplacebo-strata.csv) · [Draws](id-pcmplacebo-draws.csv) · [Date and name results](id-pcmplacebo-summary.csv) · [Recount](id-pcmplacebo-check.txt)
+[Plan 39f333c9d](id-pcmplacebo-plan.md) · [Strata](id-pcmplacebo-strata.csv) · [Draws](id-pcmplacebo-draws.csv) · [Date and name results](id-pcmplacebo-summary.csv) · [Recount](id-pcmplacebo-check.txt)
 
 **Two enrolled errors are common under matched removals.** With the
 same 144 chronological queries, .80 agreement originally made 31
@@ -48,14 +48,14 @@ which targeted a different set of 64 clips with ambiguous detections.
 ## Replay
 
 Python 3.11.6 with NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221
-0e77beb33, pcmexclusive b7944d50e, pcmoffset b83553b41 and pcmpurge
-0a4914062. The inputs directory supplies #2141 edges, #2215 frontier
+72e6cb5dc, pcmexclusive b7944d50e, pcmoffset b83553b41 and pcmpurge
+9255dd66e. The inputs directory supplies #2141 edges, #2215 frontier
 witnesses and #2218 shortlist decisions. The independent recount uses
 pair minima and reconstructs the original components from their edges.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmplacebo.py ../inputs ../research-id-runoff/experiments ../research-id-markdistractor/experiments/id-pcmexclusive-clips.csv ../research-id-pcmpurge/experiments/id-pcmpurge-decisions.csv | cmp - experiments/id-pcmplacebo-results.txt
-../inputs/adapt-env/bin/python -IB experiments/id_pcmplacebo_check.py ../research-id-markdistractor/experiments/id-pcmoffset-pairs.csv ../inputs/id-pcmfolds-edges.csv | cmp - experiments/id-pcmplacebo-check.txt
+python3 -IB experiments/id_pcmplacebo.py ../inputs ../research-id-runoff/experiments experiments/id-pcmexclusive-clips.csv experiments/id-pcmpurge-decisions.csv | cmp - experiments/id-pcmplacebo-results.txt
+python3 -IB experiments/id_pcmplacebo_check.py experiments/id-pcmoffset-pairs.csv ../inputs/id-pcmfolds-edges.csv | cmp - experiments/id-pcmplacebo-check.txt
 git diff --exit-code -- 'experiments/id-pcmplacebo-*.csv'
 ```

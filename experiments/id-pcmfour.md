@@ -1,6 +1,6 @@
 # Four February 2 removals reproduce both February 3 errors
 
-[Plan 684ae04ee](id-pcmfour-plan.md) · [Focal scores](id-pcmfour-focus.csv) · [Daily totals](id-pcmfour-summary.csv) · [All decisions](id-pcmfour-decisions.csv) · [Minimal subsets](id-pcmfour-minima.csv) · [Check](id-pcmfour-check.txt)
+[Plan 9eb7a053c](id-pcmfour-plan.md) · [Focal scores](id-pcmfour-focus.csv) · [Daily totals](id-pcmfour-summary.csv) · [All decisions](id-pcmfour-decisions.csv) · [Minimal subsets](id-pcmfour-minima.csv) · [Check](id-pcmfour-check.txt)
 
 Removing clips 197, 200, 207 and 208 from all historical fits and
 references suffices to assign both 5561 queries to 5560. Removing
@@ -37,15 +37,15 @@ verifier weight and feature changes caused by 207 on earlier dates.
 
 S07 boat clips joined to S01 catalogue labels. Credit Paradise et al.,
 DSWP and Sharma et al. [Sources](../SOURCES.md). Python 3.11.6,
-NumPy 2.4.6, scikit-learn 1.7.2. Use #2221 0e77beb33, pcmexclusive
-b7944d50e, pcmpurge 0a4914062 and #2141 edges, #2215 witnesses and
+NumPy 2.4.6, scikit-learn 1.7.2. Use #2221 72e6cb5dc, pcmexclusive
+b7944d50e, pcmpurge 9255dd66e and #2141 edges, #2215 witnesses and
 #2218 shortlist decisions under inputs. Both original and full
 exclusion calls match pcmpurge. The separate check reconstructs focal
 errors from scores and tests every strict subset for minimality.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcmfour.py ../inputs ../research-id-runoff/experiments ../research-id-markdistractor/experiments/id-pcmexclusive-clips.csv ../research-id-pcmpurge/experiments/id-pcmpurge-decisions.csv
-../inputs/adapt-env/bin/python -IB experiments/id_pcmfour_check.py | cmp - experiments/id-pcmfour-check.txt
+python3 -IB experiments/id_pcmfour.py ../inputs ../research-id-runoff/experiments experiments/id-pcmexclusive-clips.csv experiments/id-pcmpurge-decisions.csv
+python3 -IB experiments/id_pcmfour_check.py | cmp - experiments/id-pcmfour-check.txt
 git diff --exit-code -- 'experiments/id-pcmfour-*.csv'
 ```
