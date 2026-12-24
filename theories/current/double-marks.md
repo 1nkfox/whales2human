@@ -31,7 +31,7 @@ A near miss is a coda whose nearest click is 1 to 40 thousandths of a second fro
 
 **Verdict by the rule: stands.** It needed the repaired range wholly above 1.5 and the dropped range wholly above 1. The repair is too hard on purpose, since one of the two whales did click.
 
-**Is the size inflated? Undecided.** Dropping double marks costs 3.5% more than dropping near misses (0.965). The plan called 0.97 or more "alike" and less than 0.93 "inflated".
+**Is the size inflated? Undecided.** With the double marks dropped the ratio is 3.5% lower than with near misses dropped (1.99 against 2.06, quotient 0.965). The plan called 0.97 or more "alike" and less than 0.93 "inflated".
 
 ### The rule was changed before the score
 
