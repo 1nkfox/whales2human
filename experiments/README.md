@@ -31387,7 +31387,7 @@ with joint variation. The separate check compares 352 losses to 1e−9.
 
 ## Fast calls and diving in the Pacific
 
-[Page](../theories/current/pacific-fast-start.md) · [Plan and its notes](pacific-fast-start/plan.md) · Output: [first test](pacific-fast-start/score.txt), [second test](pacific-fast-start/surface_score.txt), [second program against the first](pacific-fast-start/compare.txt), [other starts of the bins](pacific-fast-start/grid.txt), [checks after the counts](pacific-fast-start/afterwards.txt) · Programs: [first count](pacific-fast-start/score.py), [the same again, written apart](pacific-fast-start/recount.py), [reader](pacific-fast-start/scan.py), [whale or not](pacific-fast-start/beat.py), [tables](pacific-fast-start/collect.py), [second reader](pacific-fast-start/surface.py), [second count](pacific-fast-start/surface_score.py), [angle and depth](pacific-fast-start/angle.py), [pictures for the blind looks](pacific-fast-start/cards.py), [votes and checksums](pacific-fast-start/votes.py), [planted calls](pacific-fast-start/planted.py), [figure](pacific-fast-start/figure.py), [callers](pacific-fast-start/lines.py), [false whales](pacific-fast-start/false_whales.py)
+[Page](../theories/current/pacific-fast-start.md) · [Plan and its notes](pacific-fast-start/plan.md) · Output: [first test](pacific-fast-start/score.txt), [second test](pacific-fast-start/surface_score.txt), [second program against the first](pacific-fast-start/compare.txt), [other starts of the bins](pacific-fast-start/grid.txt), [checks after the counts](pacific-fast-start/afterwards.txt) · Programs: [first count](pacific-fast-start/score.py), [the same again, written apart](pacific-fast-start/recount.py), [reader](pacific-fast-start/scan.py), [whale or not](pacific-fast-start/beat.py), [tables](pacific-fast-start/collect.py), [second reader](pacific-fast-start/surface.py), [second count](pacific-fast-start/surface_score.py), [angle and depth](pacific-fast-start/angle.py), [earlier echoes and beats](pacific-fast-start/earlier.py) ([output](pacific-fast-start/earlier.txt)), [pictures for the blind looks](pacific-fast-start/cards.py), [votes and checksums](pacific-fast-start/votes.py), [planted calls](pacific-fast-start/planted.py), [figure](pacific-fast-start/figure.py), [callers](pacific-fast-start/lines.py), [false whales](pacific-fast-start/false_whales.py)
 
 **The counts need no sound and no packages**, only the tables here and Python 3.10 or later.
 
@@ -31398,7 +31398,7 @@ python3 -I experiments/pacific-fast-start/compare.py experiments/pacific-fast-st
 python3 -I experiments/pacific-fast-start/afterwards.py experiments/pacific-fast-start
 ```
 
-Expect [score.txt](pacific-fast-start/score.txt): 1 of 18 after fast starts, 5 of 42 after slower ones, DOES NOT CARRY OVER. And [surface_score.txt](pacific-fast-start/surface_score.txt): 1 of about 63 and 2 of about 76, ratio 0.60, limits 0.03 to 9.9 (0.08 to 4.51 if the totals were known), UNDECIDED.
+Expect [score.txt](pacific-fast-start/score.txt): 1 of 18 after fast starts, 5 of 42 after slower ones, DOES NOT CARRY OVER. And [surface_score.txt](pacific-fast-start/surface_score.txt): 1 of about 63 and 2 of about 76, ratio 0.60, limits 0.03 to 9.9 (0.08 to 4.51 if the totals were known), UNDECIDED. The planned counts stay as they were made. The correction found by the review, 4 of 42, is in part 5 of [afterwards.txt](pacific-fast-start/afterwards.txt).
 
 **One call at a time.** [votes.csv](pacific-fast-start/votes.csv) lists all 60 votes of the first test and the 30 calls behind the second: which recording, at which second of sound, the echo delay at the call and its change. [recordings.sha256](pacific-fast-start/recordings.sha256) pins the 85 recordings, 35 GB, by their path in the bucket. `python3 -I votes.py .` writes both again.
 
@@ -31416,6 +31416,8 @@ KEEP=sound2 python3 surface.py scan left_out.txt tables/surface.csv
 python3 surface.py planted scan sound calls.csv,calls_weak.csv
 python3 cards.py second . sound2 pictures
 python3 angle.py . sound angle.csv
+python3 earlier.py . sound earlier.csv > earlier.txt
+python3 earlier.py picture . sound rising-caller.png
 python3 planted.py 200 Ladd_D_03_recordings.flac
 python3 figure.py figure.png calls.csv
 python3 lines.py . sound callers.png

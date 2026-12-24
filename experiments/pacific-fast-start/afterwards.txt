@@ -24,3 +24,21 @@
   and without echoes earlier than 60 ms: 1 of 8, 4 of 24. DOES NOT CARRY OVER
   an echo up to 300 ms can be a second bounce only if a whale at the surface is far away, for these 38 callers at least 1.4 (crosssm_02), 2.3 (crosssm_02), 3.0 (saipan_06), 3.5 (phr_b_11) km and more
   only callers that are surely deep or for whom it would be 3 km or more: 1 of 11, 5 of 33. DOES NOT CARRY OVER
+
+5. Is there an earlier echo than the one that was counted (earlier.py)? 60 votes, 23 with an echo later than 300 ms:
+  no earlier echo: 14, of all votes 49
+  earlier echo: 2 (PHR_A_04_110613_204730, PHR_B_09_160706_073000), of all votes 2
+  a beat: 3 (Saipan_A_06_150918_022630, Saipan_A_08_171002_224615_df20, Saipan_A_08_171002_224615_df20), of all votes 4
+  amid a beat: 4 (Saipan_A_07_160821_081730, Saipan_A_05_140704_225245, Saipan_A_06_150724_223030, PHR_B_08_150618_102000), of all votes 5
+  PHR_A_04_110613_204730, 53280.3 s: counted 598 ms with -1.4 ms/s, earlier 30 ms with +0 ms/s
+  PHR_B_09_160706_073000, 218.9 s: counted 992 ms with +0.3 ms/s, earlier 232 ms with -0.3 ms/s
+    if the later one is the second bounce: a whale 423 m deep, 2.8 km away, and a minute later 387 m deep, 2.8 km away
+  the first test as planned:                                    1 of 18, 5 of 42. DOES NOT CARRY OVER
+  with the earlier echo in place of the counted one:            1 of 18, 4 of 42. DOES NOT CARRY OVER
+  the same, only clear calls:                                   0 of 13, 0 of 21. DOES NOT CARRY OVER
+  the same, without the calls on or amid a beat:                1 of 14, 4 of 37. DOES NOT CARRY OVER
+  of these only callers surely deep or with an echo up to 300 ms: 1 of 11, 5 of 31. DOES NOT CARRY OVER
+
+6. What are the lines that come too late for an echo (see 2)? Do they sit on a beat?
+  saipan_08: 45 of 78 lie within 3 ms of a multiple of 133.0 ms, by chance it would be about 4
+  saipan_09: 46 of 48 lie within 3 ms of a multiple of 40.0 ms, by chance it would be about 7

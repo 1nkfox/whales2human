@@ -18,6 +18,17 @@ def away(ms, deep):
     return a / 1e3
 
 
+def whale(first, second, deep):
+    """Depth and distance (m) of a whale by the delays of its first echo and of its second bounce, both in ms."""
+    h = deep - 10.0; q = first * SOUND / 1e3; p = second * SOUND / 1e3; best = None
+    for i in range(1, int(h)):                                # for every depth the distance that gives the first echo, then the one that also gives the second
+        R = (4 * h * i - q * q) / (2 * q)
+        if R <= h - i: continue
+        x = math.sqrt(R * R - (h - i) ** 2); miss = abs(math.hypot(x, 2 * deep + h - i) - R - p)
+        if best is None or miss < best[0]: best = miss, i, x
+    return best[1:]
+
+
 def main(d):
     read = lambda f: list(csv.DictReader(open(os.path.join(d, f)))) if os.path.exists(os.path.join(d, f)) else []; M = [r for r in read("minutes.csv") if one.num(r["z"]) >= 7]; delay = lambda r: float(r["delay_ms"]); v = lambda r: float(r["v"])
 
@@ -49,6 +60,26 @@ def main(d):
     F = one.firsts(one.encounters([r for r in S if (not late(r) or deep(r)) and float(r["after_delay_ms"]) >= 60])); a, n, c, m = one.table(F); print(f"  and without echoes earlier than 60 ms: {a} of {n}, {c} of {m}. {one.verdict(a, n, c, m)[0]}")
     print(f"  an echo up to 300 ms can be a second bounce only if a whale at the surface is far away, for these {len(q)} callers at least " + ", ".join(f"{x:.1f} ({r})" for x, r in q[:4]) + " km and more")
     F = one.firsts(one.encounters([r for r in S if deep(r) or not late(r) and r["recorder"] in H and far(r) >= 3])); a, n, c, m = one.table(F); print(f"  only callers that are surely deep or for whom it would be 3 km or more: {a} of {n}, {c} of {m}. {one.verdict(a, n, c, m)[0]}")
+
+
+    E = {(r["file"], r["at_s"]): r for r in read("earlier.csv")}
+    if not E: return
+    def shown(F): a, n, c, k = one.table(F); return f"{a} of {n}, {c} of {k}. {one.verdict(a, n, c, k)[0]}"
+    F = one.firsts(one.encounters(S)); V = [(r, E[r["file"], r["at_s"]]) for k in F for r in F[k]]; far = [q for q in V if late(q[0])]; print(f"\n5. Is there an earlier echo than the one that was counted (earlier.py)? {len(V)} votes, {len(far)} with an echo later than 300 ms:")
+    for name in ("no earlier echo", "earlier echo", "a beat", "amid a beat"): q = [e["file"] for _, e in far if e["reading"] == name]; print(f"  {name}: {len(q)}" + (" (" + ", ".join(q) + ")" if len(q) < 5 else "") + f", of all votes {sum(e['reading'] == name for _, e in V)}")
+    for r, e in V:
+        if e["reading"] != "earlier echo": continue
+        a, b = float(e["earlier_ms"]), float(r["after_delay_ms"]); u, w = float(e["earlier_v"]), float(r["after_v"]); print(f"  {r['file']}, {float(r['at_s']):.1f} s: counted {b:g} ms with {w:+g} ms/s, earlier {a:g} ms with {u:+g} ms/s")
+        if a > 60: (z, x), (z1, x1) = whale(a, b, H[r["recorder"]]), whale(a + 60 * u, b + 60 * w, H[r["recorder"]]); print(f"    if the later one is the second bounce: a whale {z:.0f} m deep, {x / 1e3:.1f} km away, and a minute later {z1:.0f} m deep, {x1 / 1e3:.1f} km away")
+    eye = {(r["file"], r["at_s"]): r for r in read("looks.csv")}; clear = lambda r: eye[r["file"], r["at_s"]]["call"] == "call"; right = lambda r: dict(r, after_v=E[r["file"], r["at_s"]]["earlier_v"]) if E[r["file"], r["at_s"]]["reading"] == "earlier echo" else r
+    G = {k: [right(r) for r in F[k]] for k in F}; print("  the first test as planned:                                    " + shown(F)); print("  with the earlier echo in place of the counted one:            " + shown(G)); print("  the same, only clear calls:                                   " + shown({k: [r for r in G[k] if clear(r)] for k in G}))
+    still = [right(r) for r in S if "beat" not in E[r["file"], r["at_s"]]["reading"]]; print("  the same, without the calls on or amid a beat:                " + shown(one.firsts(one.encounters(still))))
+    print("  of these only callers surely deep or with an echo up to 300 ms: " + shown(one.firsts(one.encounters([r for r in still if not late(r) or deep(r)]))))
+
+    print("\n6. What are the lines that come too late for an echo (see 2)? Do they sit on a beat?")
+    for rec in most[:2]:
+        q = [delay(r) for r in M if r["recorder"] == rec and delay(r) > 2e3 * H[rec] / SOUND * 1.05]; on = lambda P: sum(abs(x - P * round(x / P)) <= 3 for x in q); P = max((25 + .1 * i for i in range(1751)), key=lambda P: on(P) - len(q) * 6 / P)
+        print(f"  {rec}: {on(P)} of {len(q)} lie within 3 ms of a multiple of {P:.1f} ms, by chance it would be about {len(q) * 6 / P:.0f}")
 
 
 if __name__ == "__main__":
