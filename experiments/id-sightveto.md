@@ -24,10 +24,10 @@ Whole-day sightings may follow calls and share evidence with recorded identities
 
 ## Local replay
 
-From this worktree with the pinned sibling and existing inputs, run
+From the repository root with the inputs listed in [the inventory](id-sightfilter.md), run
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_sightveto.py ../inputs ../research-id-sightfilter/experiments/id_sightfilter.py | diff - experiments/id-sightveto.txt
+python3 -IB experiments/id_sightveto.py ../inputs experiments/id_sightfilter.py | diff - experiments/id-sightveto.txt
 git diff --exit-code -- experiments/id-sightveto-summary.csv
 ```
 
