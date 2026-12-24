@@ -449,6 +449,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404). No discovery changed and the progress bar is unchanged. [Endings of calls](theories/failed/ending-change.md) did not change with another whale's call, and a link with the caller's own descent was not established after a control for its earlier movement. Endings of others did not forecast the listener.*
 
+2026-12-23 · @SeiOkami · [#2352](https://github.com/DenisSergeevitch/whales2human/pull/2352) · No discovery changed. [The elapsed-onset audit](experiments/buzz-lag-coverage/README.md) finds that the two minute and onset definitions disagree on two reused 2017 deployments. The original association and the 2019 pair were outside the timing comparison.
+
 *Reviewed 2026-12-23 in [#2182](https://github.com/DenisSergeevitch/whales2human/pull/2182). No discovery changed and the progress bar is unchanged. The second program of [the null bench](tools/null-bench.md) now checks its input file, states its rule for voices with equal counts of codas and gives the same numbers on every run. No reading changes.*
 
 *Reviewed 2026-12-22 in [#1674](https://github.com/DenisSergeevitch/whales2human/pull/1674). No discovery changed and the progress bar is unchanged. [The null bench](tools/null-bench.md) measures how often usual chance comparisons find something in studies without an effect. No published result was rescored. Its second program was corrected in [#2182](https://github.com/DenisSergeevitch/whales2human/pull/2182).*
