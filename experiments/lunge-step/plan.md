@@ -98,3 +98,7 @@ python3 planted.py FOLDER 40 199 # made-up whales
 python3 step.py FOLDER 4999      # the vote
 python3 ladder.py FOLDER 300     # the published measure
 ```
+
+## Added after the score, 25 December 2026
+
+The rules above are unchanged. "Within 2 s" did not say what happens to a gap of exactly 2.0 s, and `step.py` left it to rounding noise. Lunge times stand on a grid of 0.1 s, so such gaps are common. Read as "2.0 s or less", group 4 falls from 10.1% to 9.9% and the verdict from yes to undecided. Without them it fails too. `check.py` and `check_ties.py` (a second agent) and `again.py` show it. See the [result page](../../theories/current/lunge-step.md#correction-of-25-december-2026).
