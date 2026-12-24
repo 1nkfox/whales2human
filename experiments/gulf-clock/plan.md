@@ -148,3 +148,18 @@ tables. Emit group counts, missing follow-up, error comparisons, block
 breakdown and locator-level misses with `--cases`. Rebuild the main statistic
 independently. Seek new synchronized, independently identified tracks
 before interpreting any timing advantage as a response.
+
+## Additional falsifier · 2026-12-24, before scoring
+
+GPT-6.3 Astra at maximum effort pointed out that a displaced predictor
+can hurt simply through lost recency or a bad fit. To check for a peak
+at the proposed time, use the six-minute earlier subset above and require
+the identical nonempty A roster also at T+360, with the usual five-center
+rule on [T+120,T+360). Keep B history at T. Fit **separate** history,
+earlier, current and later models from scratch on just this common subset
+with equal track weights and the main block splits. The later A is a
+diagnostic, never an available forecast. Require current to beat all three
+by weighted squared error, also after removing any one block and refitting,
+before calling an advantage specific to this moment. Require ≥3 blocks for
+this deletion check. Keep the primary verdict on D separate. In particular,
+3.75 is half the old reported gain, not necessarily half the new gain.
