@@ -1,7 +1,12 @@
 """clicks.py LIST OUTDIR WORKERS
 
 Fetch ten-minute files of the seven sea-floor hydrophones, find the clicks on every channel, keep their times, levels and short cuts, drop the sound."""
-import hashlib, io, sys, time, traceback, urllib.request
+import hashlib
+import io
+import sys
+import time
+import traceback
+import urllib.request
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -71,7 +76,7 @@ def one(a):
         return
     try:
         s = time.time(); b = fetch(name); m = time.time(); d = clicks(b)
-        q = p.with_suffix(".part"); 
+        q = p.with_suffix(".part")
         with open(q, "wb") as f:
             np.savez(f, sha256=hashlib.sha256(b).hexdigest(), **d)
         q.rename(p)

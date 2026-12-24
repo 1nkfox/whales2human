@@ -1,7 +1,8 @@
 # Plan: can we tell which male sperm whale is clicking, and does another leave with him?
 
 Owner @gulldan. Agent: Claude. Committed before any sound of the 38 test nights was turned into a voice, a direction or a score.
-What had been seen by then is under [Already seen](#already-seen).
+What had been seen by then is under [Already seen](#already-seen). This is the second version, also from before the score. It lists [what changed](#changed-before-the-score-25-december-2026)
+since [the first](https://github.com/DenisSergeevitch/whales2human/blob/fe5a7dd99bcdbf3f5e3cc8041125308b993d5909/experiments/who-clicks/plan.md).
 
 Every test here on what a listener does next needs to know who clicked. That is still disputed in our own work. Labels taken from the clicks cannot
 settle it, because the clicks are what is in doubt ([T-1950](../caller-truth-screen.md) found no open collection of codas with callers known in another way).
@@ -16,13 +17,13 @@ Two groups of three hydrophones lie 4 km apart, a deep one between them. We take
 
 | Question | What we count | By chance | Passes if |
 | --- | --- | --- | --- |
-| **1. Far ears.** Does the voice belong to the whale? | The same clicks also reach a hydrophone kilometres away, where we measure the voice again. Is it nearer to this male's voice than to the other's? | Half | At least 80% right, lower end of the 95% interval at least 65%, 40 cases on 8 nights |
-| **2. Found again.** Does it still tell him after some minutes? | One to three minutes later a whale clicks from the direction of one of the two. Is its voice nearer to his? | Half. Also his pace and his loudness | At least 75% right, lower end at least 60%, and better than both pace and loudness (95% intervals above zero) |
-| **3. Not an echo.** | The spacing at a shallow and at a deeper hydrophone, for the same clicks | An echo from the surface comes later in proportion to the depth, 1.45 to 6.8 times | All eight ratios between .98 and 1.02 |
-| **4. The same males stay.** | Do voices of nights 1 to 7 apart agree more often than voices of nights 14 or more apart? | The nights in random order | More often, one-sided p ≤ .05 |
-| **5. They leave together.** | Two males heard at once. Do both fall silent for good within ten minutes of each other? | Males of different nights at the same hour | Two-sided p ≤ .05, and still so without the night that adds most |
+| **1. Far ears.** Does the voice belong to the whale? | The same clicks also reach a hydrophone kilometres away, where we measure the voice again. Is it nearer to this male's voice than to the other's? | About half, counted with far voices of other nights | At least 80% right, lower end of the 95% interval at least 65% and above chance, more right than 97.5% of the draws by chance. 40 cases on 8 nights |
+| **2. Found again.** Does it still tell him after some minutes? | One to three minutes later a whale clicks from the direction of one of the two. Is its voice nearer to his? | Half. Also his pace and his loudness | At least 75% right, lower end at least 60%, and better than both pace and loudness (95% intervals above zero). 40 cases on 12 nights |
+| **3. Not an echo.** | The spacing at a shallow and at a deeper hydrophone, for the same clicks | An echo from the surface comes later at the deeper one. Made-up echoes gave ratios of 1.2 to 1.5 | All eight middle ratios between .98 and 1.02, and at each at least 60% of trains within .15 ms |
+| **4. The same males stay.** | Do voices of nights 1 to 7 apart agree more often than voices of nights 14 or more apart? | The nights in random order | More often, one-sided p ≤ .05. Otherwise undecided |
+| **5. They leave together.** | Two males heard at once. Do both fall silent for good within ten minutes of each other? | Males of different nights at the same hour | More often than usual, two-sided p ≤ .05, and still so without the night that adds most. Less often with the same p counts as the opposite. Otherwise undecided |
 
-- **"The voice tells which male clicks" needs 1, 2 and 3.** Too few cases in 1 means undecided.
+- **"The voice tells which male clicks" needs 1, 2 and 3.** Too few cases in 1 or 2 means undecided. A pass is about two males whose voices can be read and differ by .1 ms or more, for up to three minutes. Longer times are assumed in 4 and 5, not shown.
 - **4 and 5 are two further questions** and are reported whatever they say. 5 is the one about a listener: does the end of one male's clicks foretell another's next move? A pass
   would be a link in time. Food that moves away or a disturbance could end both, and nothing here can rule that out.
 - **Unit.** Nights. A pair of males is counted many times in a night, so every interval draws whole nights, and we also give the share if each pair of males counts once.
@@ -49,7 +50,7 @@ and the pulse spacing of single clicks was among the weakest signs. We add up th
 | If the spacing really is | then |
 | --- | --- |
 | made in the whale's head | it is the same at every hydrophone and stays with the whale |
-| an echo from the surface | it is 1.5 to 7 times longer at the deeper hydrophones (question 3) |
+| an echo from the surface | it is longer at the deeper hydrophones (question 3) |
 | made on the way, by the ground near a hydrophone | the far hydrophones do not repeat it (question 1). Question 2 alone would be fooled, because the way stays the same |
 | no better than simple signs | pace or loudness finds him as often (question 2) |
 
@@ -72,18 +73,20 @@ The same males may click on development and on test nights. That does no harm to
 
 | Question | Development |
 | --- | --- |
-| 1 | 46 of 49 right (94%), six nights. Closer voices 5 of 10 |
-| 2 | Voice 106 of 118 (90%), pace 64%, loudness 75%, eight nights |
-| 3 | Ratios .998 to 1.001 |
-| 4 | Cannot be scored, no nights 14 apart. Agreement 1.4 times the usual one night apart, 1.1 times 8 to 13 nights apart |
-| 5 | 3 of 25 (12%) against 5 of 107 (5%), p = .37. Two of the three on one night |
+| 1 | 160 of 166 right (96%), 11 nights. By chance 47%. Closer voices 13 of 24 |
+| 2 | Voice 465 of 579 (80%), pace 57%, loudness 59%, 12 nights |
+| 3 | Ratios .998 to 1.001, 84 to 95% of trains within .15 ms |
+| 4 | Cannot be scored, no nights 14 apart. Agreement 1.7 times the usual one night apart, 1.0 times 8 to 13 nights apart |
+| 5 | 10 of 54 (19%), usual 10%, p = .03. Without 19 December p = .27 |
 
-- **Made-up males.** [planted.py](planted.py) puts three males with known voices and places, surface echoes and stray clicks through the program. It finds all 60 trains, voices within .01 ms and directions within a degree.
+- **How often it can be read.** 41% of trains have a clear voice (2,759 of 6,785). In a minute with two whales 3° or more apart both voices are clear in 19% of 2,782 pairs, and 81% of these differ by .1 ms or more. Along one direction, with nobody else heard, the next clear readings stay within .12 ms in 68% after one to three minutes. Two random minutes of a night do so in 26%.
+- **Made-up males.** [planted.py](planted.py) puts three males with known voices and places, surface echoes and stray clicks through the program. It finds all 60 trains, voices within .01 ms and directions within a degree. With clocks wrong by up to 10 ms it still finds all 60, directions within 4 degrees.
 - **A net moved hydrophone B3** by about 80 m. Its place is measured only from 11 December 10:00 UTC on. For earlier nights we use that place too, so directions at group B are somewhat wrong there, but wrong in the same way every minute. Moving B3 by 80 m
-  to any of four sides on development nights left question 1 at 91 to 94% and question 2 at 88 to 90%.
-- **What question 4 can see** ([power.py](power.py), 200 made-up seasons per line, 12 males around at a time). If males stay 5 or 12 days on average and are heard on 45% of nights, it passes in all of them. Heard on 20% of nights, in 94%. If every night brings strangers, in 4%.
+  to any of four sides on development nights left question 1 at 91 to 94% and question 2 at 88 to 90% (first version).
+- **What question 4 can see** ([power.py](power.py), [output](power.txt), 200 made-up seasons per line, about ten visits a night as on development nights). If males stay 12 days on average, it passes in 99, 84 or 52% when each is heard on 45, 20 or 10% of nights. If they stay 5 days and are heard on 10% of nights, in 34%.
+  If every night brings strangers, in 6%. So no pass will mean undecided. A pass can also come from males of one size that arrive in the same weeks.
   Photographs give a mean stay of 11 to 13 days in winter off Andøya, about 200 km away ([Morange et al. 2024](https://doi.org/10.1111/mms.13219)).
-- **What question 5 can see.** With 80 pairs and a usual share of 5%, a true share of 15% would be found in 83% of runs, 10% in 46%. With a usual share of 8% it is 53% and 9%. So only a strong habit would show.
+- **What question 5 can see.** In made-up seasons built from the development visits (about 135 pairs each) it passes in 0% if there is no habit. If 5, 10, 15 or 25% of pairs left at one moment, it would pass in 20, 55, 90 and 99%.
 
 ## Exact rules
 
@@ -94,13 +97,14 @@ The same males may click on development and on test nights. That does no harm to
    Its level is that value in dB, and the noise is the block's median in dB.
 3. A click 18 dB or more above the noise gets a **cut**: 1,600 samples at 100 kHz, unfiltered, from 2 ms before the click, mean removed. No cut within 14 ms of the end of a block.
 4. File start from its name (UTC). The archive corrects each recorder's clock by a smooth curve. We add what that curve leaves over at the recorder's own clock checks, on a straight line between checks, taken at the middle of the file.
+   Between checks two clocks of a group were still up to 16 ms apart on development nights, nearly the same all night. So directions of different nights cannot be compared to a few degrees. No question does.
 
 **Trains** ([voices.py](voices.py)). Minutes from the start of each file. Group A is A1, A2, A3 and group B is B1, B2, B3.
 
-5. *Delay curve* between the clicks t of one hydrophone and u of another. Take all pairs with |u − t| up to the distance / 1465 m/s + 4 ms (B3 before 11 December 10:00 UTC: 60 ms more). For slopes from −4 to 4 ms/s in steps of 1 ms per minute, count the delays in bins of 1 ms
+5. *Delay curve* between the clicks t of one hydrophone and u of another. Take all pairs with |u − t| up to the distance / 1465 m/s + 40 ms (B3 before 11 December 10:00 UTC: 60 ms more). For slopes from −4 to 4 ms/s in steps of 1 ms per minute, turning about the middle of the minute, count the delays in bins of 1 ms
    that start 240 ms below the smallest delay allowed. Take the fullest two neighbouring bins over all slopes, the first if several are equal. Fit three times by least squares to the pairs within 2, 1 and 1 ms of the curve: a parabola if more than 12 pairs spread over more than 30 s, a line otherwise.
-   Each click t then gets the u nearest to the curve, if within 1 ms. The delay is read at the middle of the minute, or at the nearest matched click if they all lie on one side.
-   Fewer pairs than needed at any step: no curve.
+   Each click t then gets, among these pairs, the u nearest to the curve, if within 1 ms. The delay is read at the middle of the minute, or at the nearest matched click if they all lie on one side.
+   Fewer pairs than needed in the two bins or in any of the three fits: no curve.
 6. From the clicks of the group's first hydrophone find a curve to the second (15 needed), and from the matched ones a curve to the third (15 needed). Clicks matched on both form a **train**. Take them out and repeat, at most eight times. If the second curve fails, take out the clicks
    matched on the first and go on. If the first fails, stop.
 7. A train is a hunting sperm whale if fewer than 10% of its gaps are under 0.3 s and the median gap is between 0.35 and 2.5 s. Others are dropped, and so are their clicks.
@@ -108,47 +112,73 @@ The same males may click on development and on test nights. That does no harm to
 
 **Voice.**
 
-9. Take the cuts of a train's clicks, eight or more. Fade in over 80 samples and out over 150 (raised cosine). Fourier transform over 4,096 points. Logarithm of the power from 1.2 to 9 kHz, minus its mean, times a Hann window over this band. Transform to lags from 2.5 to 11.48 ms in steps of .02 ms, keeping the phase.
-10. Divide each click's curve by its root mean square and cut its size at 2. Add the clicks, square the size, divide by their number, then by the running median over 4 ms (at least 1). This is h. Smooth h with a Gaussian of .08 ms.
-11. The highest smoothed peak from 3.5 to 10 ms is the voice, read as the mean lag within .3 ms weighted by h. **Quality** is its height over the next best peak more than .3 ms away, or over 3 if that is larger.
-12. A voice is **clear** if quality is 2 or more and it is longer than 5.75 ms. (On development nights 20 of 1,139 readings were shorter and none was seen to repeat.) It is measured from all hydrophones together, from each group and from each hydrophone alone.
+9. Take the cuts of a train's clicks, eight cuts or more. One click heard at three hydrophones gives three cuts. Fade in over 80 samples and out over 150 (raised cosine). Fourier transform over 4,096 points. Logarithm of the power from 1.2 to 9 kHz, minus its mean, times a Hann window over this band. Transform to lags from 2.5 to 11.48 ms in steps of .02 ms, keeping the phase.
+10. Divide each click's curve by its root mean square and cut its size at 2. Add the clicks, square the size, divide by their number, then by the running median over 4 ms (201 steps, the curve mirrored at its ends; at least 1). This is h. Smooth h with a Gaussian of .08 ms.
+11. The highest smoothed peak from 3.5 to 10 ms is the voice, read as the mean lag within .3 ms (15 steps to each side) weighted by h. **Quality** is its height over the next best peak more than .3 ms away, or over 3 if that is larger. A second peak nearer than .3 ms is not seen by it.
+12. A voice is **clear** if quality is 2 or more and it is longer than 5.75 ms. (In the first version's development table 20 of 1,139 readings were shorter and none was seen to repeat.) It is measured from all hydrophones together, from each group and from each hydrophone alone. Where no place is named below, it is the one from all together.
 
 **Direction.**
 
-13. The angle at which a whale 6 km from the middle of the group and 150 m deep would give the measured delays between its three hydrophones with the least squared error, sound at 1,469 m/s, to .01°.
+13. The angle at which a whale 6 km from the middle of the group and 150 m deep would give the measured arrival times at its three hydrophones with the least squared error, the moment of the click left free, sound at 1,469 m/s, to .01°, clockwise from north.
 
 **Echoes.**
 
 14. For two trains of one minute and group, count the clicks of the second that come at one lag of up to 10 s after a click of the first (fullest two neighbouring bins of 2 ms). If that is 30% or more of the smaller train, the second is an echo and is not used.
 
-**Scores** ([score.py](score.py)). Only trains that are no echoes.
+**Scores** ([score.py](score.py)). Only trains that are no echoes. Differences are rounded to a millionth, so that .1 in the table is .1 in the rule.
 
 15. *Far ears.* All ordered pairs (i, j) of one minute and group, 3° or more apart, both voices clear at their own group. For each far place (C alone, or the other group) where i has a clear voice too: right if it is nearer to i's voice than to j's. Scored where the two differ by .1 ms or more.
+    Chance: each case gets the voice at the same far place of a random clear train of the same group on another night, 10,000 times.
 16. *Found again.* All ordered pairs (i, j), 5° or more apart, voices clear. For each train m of the same group 60, 120 or 180 s later with a clear voice, within 2° of i and 3° or more from j: right if m's voice is nearer to i's than to j's. The same with pace (median gap) and
-    loudness (median level at the group's first hydrophone). Scored where the voices differ by .1 ms or more.
-17. *Pairs of males.* Cases of one night and group belong to one pair of males if both voices lie within .12 ms of its first case.
-18. *Not an echo.* For A1–A2, A3–A2, A1–C, A3–C, A2–C, B2–C, B1–C and B3–C: the median of deeper over shallower, over all trains with a clear voice at both hydrophones alone.
-19. *Visits.* Go through the clear voices of a night and group by time, then by voice. A reading joins the visit whose median of the last nine readings is nearest, if within .12 ms and its last reading was at most 45 minutes ago. Otherwise it opens a new one. A second reading in the same minute is dropped.
+    loudness (median level at the group's first hydrophone). Scored where the voices differ by .1 ms or more. Beside it, the cases in which no third train lies within 2° of i in either minute.
+17. *Pairs of males.* Cases of one night and group, in order of time, belong to one pair of males if the lower and the higher voice each lie within .12 ms of those of its first case, whoever of the two is i. Each question counts its own pairs, close voices apart. "Counts once" is the mean over pairs of males of the share right within the pair.
+18. *Not an echo.* For A1–A2, A3–A2, A1–C, A3–C, A2–C, B2–C, B1–C and B3–C: the median of deeper over shallower, over all trains with a clear voice at both hydrophones alone, and the share of these trains whose two voices are at most .15 ms apart. No train in one of the eight: undecided.
+19. *Visits.* Go through the clear voices of a night and group by time, then by voice. Among the visits last read at most 45 minutes ago, a reading joins the one whose median of the last nine readings is nearest, if that is within .12 ms. Otherwise it opens a new one. If that nearest visit already has a reading in this minute, the new one is dropped.
     Visits with four or more readings count. The visit's voice is their median.
-20. *The same males stay.* All pairs of visits from different nights. *Agreement* is the share of pairs within .03 ms per ms, over the share between .1 and .25 ms per ms. Score: agreement of nights 1 to 7 apart minus that of nights 14 or more apart. Chance: the nights with visits get each other's dates at random, 10,000 times.
-    p = (1 + draws at least as large) / (1 + draws).
-21. *Leaving together.* Pairs of visits to one group with voices .25 ms or more apart that have readings in the same minute of the clock. If they are of one night, they must be 3° or more apart in one such minute. Without pairs where either ends at 03:15 or later, because then 45 minutes of silence cannot be seen.
-    Score: the share of pairs of one night whose last readings are at most ten minutes apart. Chance: every visit gets the night of another visit to its group at random, 10,000 times, same rules but for the 3°. p = (1 + draws at least as far from the draws' mean) / (1 + draws).
-22. *Intervals.* Nights drawn with replacement 10,000 times, 2.5% to 97.5%. All random numbers come from one numpy generator with seed 20231217, in the order of the program.
+20. *The same males stay.* All pairs of visits from different nights, both groups together. *Agreement* is the number of pairs at most .03 ms apart divided by .03, over the number .1 to .25 ms apart (both limits included) divided by .15. It is 1 if voices are spread evenly. Score: agreement of nights 1 to 7 apart minus that of nights 14 or more apart.
+    Chance: the nights with visits get each other's dates at random, 10,000 times. p = (1 + draws at least as large) / (1 + draws).
+21. *Leaving together.* Pairs of visits to one group with voices .25 ms or more apart that have readings in the same minute of the clock. Pairs of one night that are never 3° apart in such a minute are left out, of the score and of the draws. So are pairs where either ends at 03:15 or later, because then 45 minutes of silence cannot be seen.
+    Score: the share of pairs of one night whose last readings are at most ten minutes apart. Chance: the visits to each group swap their nights at random, 10,000 times. The *usual share* is the mean of these draws, p = (1 + draws at least as far from it) / (1 + draws).
+    *The night that adds most* is the one with most pairs that leave together or, if the share is below the usual, with most that do not; if equal, the one with most pairs. Its visits are taken out before the swap.
+    Beginnings are counted the same way with first readings, without pairs where either begins at 20:45 or before. Across the two groups no 3° are asked. Pairs from fewer than two nights are not scored.
+22. *Intervals.* Nights with a case drawn with replacement 10,000 times, 2.5% to 97.5%. With fewer than 12 nights they are too narrow. All random numbers come from one numpy generator with seed 20231217, in the order of the program.
 
 ## Checks that decide nothing
 
 - Every night, the score without its fullest night, each pair of males counted once, closer pairs, C and the other group apart.
 - Beginnings together, and ends and beginnings across the two groups. A cause that sweeps the fjord would show there too.
-- Noise before and after males fall silent together. A ship could hide both.
-- Agreement by nights apart.
-- A second program for the scores, written from this text alone, and another way to measure the spacing.
+- Agreement by nights apart, and question 4 with .04, .05 and .06 ms in place of .03.
+- [checks.py](checks.py): how many trains and pairs can be read, how long the voice holds along one direction while nobody else is heard, question 2 for each of the three minutes, and noise before and after males fall silent together. A ship could hide both.
+- [fewer.py](fewer.py): question 2 when the later whale gives only 1 to 40 clicks and one hydrophone hears them.
+- [recount.py](recount.py): the scores by a second program, written by another agent from the words of the first version.
+- **The first version's limit of 4 ms in rule 5** in place of 40.
+- **The spacing measured another way** ([other_voice.py](other_voice.py), after [Antunes et al. 2010](https://doi.org/10.1121/1.3327509)). Same cuts, fades and transform over 4,096 points as in rule 9. Power times the pass band of a Butterworth filter of order 4, 2 to 9 kHz. Back to delays from 2.5 to 11.5 ms in steps of .01 ms, divided by the value at delay 0.
+  Average over the cuts, take the size, subtract its running median over 4 ms, smooth with a Gaussian of .04 ms. The voice is the highest peak from 3.5 to 10 ms, read as the mean delay within .3 ms weighted by the squared height (below zero counts as zero). Quality is the square of its height over the next best peak more than .3 ms away, or over 1.5 running medians if that is larger.
+
+If question 1, 2 or 3 passes one way and fails the other in either of the last two, the result says so in its first lines.
+
+## Changed before the score, 25 December 2026
+
+One agent wrote a second program for the trains and voices from the words of the first version alone, another one for the scores, a third tried to break the test. All of them worked on development nights. The test nights stayed closed.
+
+| Rule | First version | Now | Why |
+| --- | --- | --- | --- |
+| 5 | A delay may exceed the distance by 4 ms | 40 ms | The clocks are off by more than that between checks. Six in ten trains were lost, on some nights almost all of group A, and males seemed to fall silent. Trains found on development nights with 4, 20, 40 and 80 ms: 2,777, 6,789, 6,944 and 6,943. With the hydrophones' times moved apart by seconds: none with any of them. These counts chose 40. The scores with 8 to 20 ms had been seen by then, those with 40 not |
+| 11 | The window of .3 ms had 14 or 15 steps by a slip of rounding | 15 to each side | Voices move by .012 ms at most |
+| 15 | Chance taken as half | Counted, two conditions more | The far voice must be readable only for the whale we ask for. That gave 6 in 10 by chance on the first table |
+| 16 | No least number of cases | 40 on 12 nights | One night alone could pass |
+| 18 | Ratio only | 60% within .15 ms too | The middle ratio is 1.00 even if each train is compared with another whale's. Then 24 to 31% lie within .15 ms, of true ones 84 to 95% |
+| 17, 19 to 21 | Words that could be read in two ways, comparisons that rounding could tip | As above | The two programs for the scores now agree in all counts |
+| 4 and 5 | No pass was a fail | Undecided | They see only strong habits |
+
+**Development numbers moved with rule 5.** Question 2 fell from 90% of 118 cases to 80% of 579, question 1 went from 94% of 49 to 96% of 166. The limits for a pass stay where they were.
+With the rules as they stand now the second program finds the same 6,944 trains on development nights, and clear voices differ by .01 ms at most. The other one gives the same counts for every question.
 
 ## Already seen
 
-- **Development nights,** many times. Every number in the rules above was chosen there. Earlier versions scored question 2 without the .1 ms rule (84% of 150), and question 5 without asking that both males are heard at once (11 of 50 against 13 of 204).
+- **Development nights,** many times, by several agents. Every number in the rules above was chosen there. Earlier versions scored question 2 without the .1 ms rule (84% of 150), and question 5 without asking that both males are heard at once (11 of 50 against 13 of 204).
   That looked strong, but seven of the eleven pairs were never heard at once, so one male read twice could make them. Asking for it left 4 of 24, and one more repair 3 of 25.
-- **Test nights:** only lines of the download log for some files (name, size, number of clicks per hydrophone). No train, voice or direction.
+- **Test nights:** only lines of the download log for some files (name, size, number of clicks per hydrophone) and the recorders' clock checks, which are part of the archive's description. No train, voice or direction.
 - **Tried on development nights and dropped:** whether the smaller of two males leaves first (43 of 86), whether two males are nearer to each other in one minute than an hour apart (4 of 7 nights), whether one's move tells where the other goes next (no better than shifted times). They are not scored on test nights.
 - A place in metres was computed on development nights. No question uses it, so it is not in the program.
 
@@ -159,7 +189,10 @@ E=experiments/who-clicks D="$HOME/whales2human-inputs/S09"
 P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pyyaml==6.0.5 --with soundfile==0.14.0 python)
 "${P[@]}" -I $E/clicks.py $E/files.txt "$D/clicks" 20                                  # about 550 GB to fetch, keeps 3 GB
 "${P[@]}" -I $E/voices.py "$D/clicks" "$D/bottom_hydrophones.yaml" voices.csv 8 $E/files.txt
-"${P[@]}" -I $E/score.py voices.csv
+"${P[@]}" -I $E/score.py voices.csv && "${P[@]}" -I $E/recount.py voices.csv
+"${P[@]}" -I $E/other_voice.py "$D/clicks" "$D/bottom_hydrophones.yaml" other.csv 8 $E/files.txt && "${P[@]}" -I $E/score.py other.csv
+"${P[@]}" $E/checks.py voices.csv "$D/clicks"
+"${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$D/bottom_hydrophones.yaml" $E/files.txt 8
 "${P[@]}" $E/planted.py "$D/bottom_hydrophones.yaml"
-"${P[@]}" -I $E/power.py
+"${P[@]}" $E/power.py development.csv
 ```

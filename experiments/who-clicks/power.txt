@@ -1,0 +1,10 @@
+4. strangers every night, heard on 45% of nights: agreement 1 to 7 nights apart 1.0 times the usual, passes in 6%
+4. 23 males around, each for 12 days on average, heard on 45% of nights: agreement 1 to 7 nights apart 1.5 times the usual, passes in 99%
+4. 52 males around, each for 12 days on average, heard on 20% of nights: agreement 1 to 7 nights apart 1.2 times the usual, passes in 84%
+4. 104 males around, each for 12 days on average, heard on 10% of nights: agreement 1 to 7 nights apart 1.2 times the usual, passes in 52%
+4. 104 males around, each for 5 days on average, heard on 10% of nights: agreement 1 to 7 nights apart 1.1 times the usual, passes in 34%
+5. 0% of pairs leave at one moment: 129 pairs, passes in 0%
+5. 5% of pairs leave at one moment: 132 pairs, passes in 20%
+5. 10% of pairs leave at one moment: 138 pairs, passes in 55%
+5. 15% of pairs leave at one moment: 140 pairs, passes in 90%
+5. 25% of pairs leave at one moment: 137 pairs, passes in 99%

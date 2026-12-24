@@ -20,6 +20,7 @@ when = lambda name: datetime.strptime(name[:20], "%Y-%m-%d--%H-%M-%S").replace(t
 # ---- clicks with one delay
 
 BIN, TURN = .0010, 4e-3                                                  # s, and s of delay per s: a whale at 3 m/s
+CLOCK = .040                                                             # s by which a delay may exceed the distance, because the clocks drift
 
 
 def line(t, u, far, mid, need):
@@ -113,8 +114,9 @@ def spacing(cuts):
     if not len(k):
         return np.nan, 0.0
     i = k[q[k].argmax()]
-    m = abs(LAG - LAG[i]) <= .3
-    return float((LAG[m] * h[m]).sum() / h[m].sum()), float(q[i] / max(q[k[abs(LAG[k] - LAG[i]) > .3]].max(initial=0), 3.0))
+    near = lambda x: abs(x - LAG[i]) < .3 + STEP / 2
+    m = near(LAG)
+    return float((LAG[m] * h[m]).sum() / h[m].sum()), float(q[i] / max(q[k[~near(LAG[k])]].max(initial=0), 3.0))
 
 
 # ---- its direction
@@ -146,7 +148,7 @@ def rows(name, clicks, meta):
     with np.load(Path(clicks) / f"{name[:20]}.npz") as z:
         T, K, W, seconds = [z[f"t{c}"] + fix[c] for c in range(7)], [z[f"k{c}"] for c in range(7)], [z[f"w{c}"] for c in range(7)], float(z["seconds"])
         L = [z[f"a{c}"][:, 0] for c in range(7)]
-    far = np.linalg.norm(pos[:, None] - pos[None], axis=2) / 1465 + .004
+    far = np.linalg.norm(pos[:, None] - pos[None], axis=2) / 1465 + CLOCK
     if start < MOVED:
         far[6], far[:, 6] = far[6] + .06, far[:, 6] + .06
     heard = list(trains(T, seconds, far))

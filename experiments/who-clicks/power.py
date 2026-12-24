@@ -1,14 +1,20 @@
-"""power.py: what could questions 4 and 5 find? Made-up seasons on the 38 test nights, share of runs with p <= .05"""
+"""power.py DEVELOPMENT.csv: what could questions 4 and 5 find? Made-up seasons, share of them that pass. Uses the rules of score.py"""
+import contextlib
+import io
+
 import numpy as np
 
+with contextlib.redirect_stdout(io.StringIO()):
+    import score as q
 rng = np.random.default_rng(1)
 NIGHTS = np.r_[np.arange(25), np.arange(38, 51)]                         # 21 November to 15 December, 29 December to 10 January
+RUNS, q.DRAWS = 200, 300
 
 
-def stay(days, present, runs=200, males=12, draws=300):
-    """Males come at random, stay for days on average and are heard on this share of nights. A visit's voice is off by .015 ms"""
-    found = 0
-    for _ in range(runs):
+def stay(days, males, present):
+    """Males come at random, stay for days on average and are heard on this share of nights. A visit's voice is off by .03 ms"""
+    found, near = 0, []
+    for _ in range(RUNS):
         if days:
             come = rng.uniform(-5 * days, 51, rng.poisson(males / days * (51 + 5 * days)))
             leave, voice = come + rng.exponential(days, len(come)), rng.normal(7.1, .42, len(come))
@@ -17,27 +23,50 @@ def stay(days, present, runs=200, males=12, draws=300):
         else:
             at = np.repeat(np.arange(len(NIGHTS)), rng.poisson(males * present, len(NIGHTS)))
             V = rng.normal(7.1, .42, len(at))
-        D = abs(np.subtract.outer(*[V + rng.normal(0, .015, len(V))] * 2))
+        D = abs(np.subtract.outer(*[V + rng.normal(0, .03, len(V))] * 2))
         up = np.triu(np.ones_like(D, bool), 1)
-        like, wide = up & (D < .03), up & (D >= .1) & (D < .25)
+        like, wide = up & (D <= .03), up & (D >= .1) & (D <= .25)
 
-        def score(names):
+        def agree(names):
             L = abs(np.subtract.outer(names[at], names[at]))
-            return np.subtract(*[like[m].sum() / max(wide[m].sum(), 1) for m in ((L >= 1) & (L <= 7), L >= 14)])
-        null = [score(rng.permutation(NIGHTS)) for _ in range(draws)]
-        found += (1 + np.sum(np.array(null) >= score(NIGHTS))) / (1 + draws) <= .05
-    return found / runs
+            return [5 * like[m].sum() / max(wide[m].sum(), 1) for m in ((L >= 1) & (L <= 7), L >= 14)]
+        a, b = agree(NIGHTS)
+        near.append(a)
+        found += (1 + sum(np.subtract(*agree(rng.permutation(NIGHTS))) >= a - b for _ in range(q.DRAWS))) / (1 + q.DRAWS) <= .05
+    return f"agreement 1 to 7 nights apart {np.mean(near):.1f} times the usual, passes in {found / RUNS:.0%}"
 
 
-def leave(usual, share, nights=19, runs=4000):
-    """Pairs come in nights as in development, about 80 in all. Half of the nights carry the whole habit"""
-    size = rng.choice([1, 2, 3, 11, 6, 2], (runs, nights))
-    p = usual + np.where(rng.random((runs, nights)) < .5, 0, 2 * (share - usual))
-    got, null = (rng.binomial(size, q).sum(1) / size.sum(1) for q in (p, usual))
-    return np.mean(got > np.quantile(null, .975))
+REAL = q.A
 
 
-for days, present in ((0, .45), (5, .45), (12, .45), (12, .2)):
-    print(f"4. {f'stay of {days} days' if days else 'strangers every night'}, heard on {present:.0%} of nights: found in {stay(days, present):.0%}")
-for usual in (.05, .08):
-    print(f"5. usual share {usual:.0%}:", ", ".join(f"a true {s:.0%} found in {leave(usual, s):.0%}" for s in (usual, .10, .15, .20, .25)))
+def leave(habit):
+    """Every night gets as many visits as some development night, each drawn from all visits to its group. This share of pairs leaves at one moment"""
+    found, count = 0, []
+    for _ in range(RUNS):
+        q.A = []
+        for n in range(len(NIGHTS)):
+            like = rng.choice(np.unique(q.NIGHT))
+            for s in "AB":
+                pool = [a for a in REAL if a[0] == s]
+                here = [[sorted(pool[k][5]), pool[k][4] + rng.normal(0, .05), pool[k][5]] for k in rng.integers(len(pool), size=sum(a[1] == like for a in pool))]
+                for x in range(len(here)):
+                    for y in range(x):
+                        a, b = sorted((here[x], here[y]), key=lambda w: w[0][-1] if w[0] else 0)
+                        if abs(a[1] - b[1]) >= q.OTHER and rng.random() < habit and a[0] and b[0][0] <= a[0][-1]:
+                            end = a[0][-1] + rng.choice(np.diff(a[0]) if len(a[0]) > 1 else [0]) * rng.random()      # he stays a little after his last clear minute
+                            b[0] = [m for m in b[0] if m <= end]
+                q.A += [(s, n, m[0], m[-1], voice, {k: way[k] for k in m}) for m, voice, way in here if len(m) >= q.LEAST]
+        q.S, q.N = np.array([a[0] for a in q.A]), np.array([a[1] for a in q.A])
+        p = q.couples(True, False)
+        one = p[p[:, 3] == 1]
+        got, usual, chance = q.test(p)
+        top = max(set(q.N[one[:, 0]]), key=lambda k: (np.sum(one[q.N[one[:, 0]] == k, 2] == (got >= usual)), np.sum(q.N[one[:, 0]] == k)))
+        found += got > usual and max(chance, q.test(p, top)[2]) <= .05
+        count.append(len(one))
+    return f"{np.mean(count):.0f} pairs, passes in {found / RUNS:.0%}"
+
+
+for days, males, present in ((0, 23, .45), (12, 23, .45), (12, 52, .2), (12, 104, .1), (5, 104, .1)):
+    print(f"4. {f'{males} males around, each for {days} days on average' if days else 'strangers every night'}, heard on {present:.0%} of nights: {stay(days, males, present)}", flush=True)
+for habit in (0, .05, .1, .15, .25):
+    print(f"5. {habit:.0%} of pairs leave at one moment: {leave(habit)}", flush=True)
