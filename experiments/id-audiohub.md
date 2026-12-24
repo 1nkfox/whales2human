@@ -54,13 +54,13 @@ These rankings do not establish caller identity.
 [Code](id_audiohub.py) · [Reciprocal support](id-audiohub-support.csv) · [Scores, background sizes and omissions](id-audiohub-summary.csv)
 
 The code checks input digests and verifies the mean-vector calculation
-by averaging individual cosines directly. It uses #2141 components,
+by averaging individual cosines directly. It uses #2534 components,
 #2144 windows, #1754 profiles, audioabsent d9db9feeb and audioscreen
-ed615e7cd, reusing Dominica Sperm Whale Project materials via Sharma
+d85428cce, reusing Dominica Sperm Whale Project materials via Sharma
 et al. [S01](../SOURCES.md#s01-dominica-dialogues) and Paradise et al.
 [S07](../SOURCES.md#s07-wham-clips). Day rows and cuts with fewer than
 two disjoint dates describe support sensitivity only.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiohub.py ../inputs ../research-id-audioabsent/experiments/id-audioabsent-comparisons.csv ../research-id-audioscreen/experiments/id-audioscreen-clips.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiohub.py ../inputs experiments/id-audioabsent-comparisons.csv ../inputs/id-audioscreen-clips.csv
 ```
