@@ -47342,10 +47342,10 @@ found 5/52 vs 0.95202 and recovered 10/171.
 
 ```sh
 base=https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/
-while read -r digest file; do
+tr -d '\r' < experiments/sparring-raw.sha256 | while read -r digest file; do
   mkdir -p "$D/$(dirname "$file")" || exit 1
   curl --fail --location --proto '=https' "$base$file" -o "$D/$file" || exit 1
-done < experiments/sparring-raw.sha256
+done || exit 1
 python3 -I experiments/sparring_raw.py "$D"
 ```
 
