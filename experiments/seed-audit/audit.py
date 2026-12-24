@@ -172,7 +172,8 @@ def results(work):
                 changed = sum((r["out"], r["files"]) != (a["out"], a["files"]) for r in runs[1:])
                 kinds = {k for c in found for k, _, _ in c}
                 stops = any("Traceback" in r["err"] for r in runs[1:])
-                result = "stops" if stops else "same" if not changed else next((k for k in ("word", "p", "number", "near", "length") if k in kinds), "no crossing")
+                late = any(r["code"] == "time" for r in runs[1:])          # the first run was just in time, a later one was not
+                result = "too slow" if late else "stops" if stops else "same" if not changed else next((k for k in ("word", "p", "number", "near", "length") if k in kinds), "no crossing")
             rows[s["program"], a["args"]] = dict(program=s["program"], arguments=a["args"], result=result, seeds=len(runs) - 1, changed=changed,
                                                  crossed=sum(any(k in ("word", "p", "number") for k, _, _ in c) for c in found), seconds=a["sec"],
                                                  page=block["page"], note=last if result in ("error", "input missing") else "", found=found)

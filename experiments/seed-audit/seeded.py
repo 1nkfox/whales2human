@@ -75,6 +75,26 @@ multiprocessing.context.BaseContext.Pool = lambda self, processes=None, *a, **k:
 multiprocessing.Pool = multiprocessing.get_context("fork").Pool
 futures = concurrent.futures.ProcessPoolExecutor.__init__
 concurrent.futures.ProcessPoolExecutor.__init__ = lambda self, max_workers=None, *a, **k: futures(self, min(max_workers or 2, 2), *a, **k)
+
+
+class Serial:
+    """Stands in for a pool whose forked workers crash: the same calls, one after another, in this process."""
+    def __init__(self, max_workers=None, mp_context=None, initializer=None, initargs=()):
+        if initializer:
+            initializer(*initargs)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        pass
+
+    def map(self, f, *a, timeout=None, chunksize=1):
+        return map(f, *a)
+
+
+if os.environ.get("AUDIT_SERIAL"):
+    concurrent.futures.ProcessPoolExecutor = Serial
 if "fork" in multiprocessing.get_all_start_methods():
     multiprocessing.set_start_method("fork")                       # the workers of a pool get the same seeds
 sys.addaudithook(hook)
