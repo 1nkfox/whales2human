@@ -44,4 +44,8 @@ An ID absent in the supplied unit/type/count gallery can be known
 elsewhere. This exercise cannot infer a new animal, physical caller
 or behavior from Gero and colleagues' catalogue labels.
 
-Run `../inputs/env/bin/python -IB experiments/id_newcaller.py ../inputs`.
+## Replay
+
+From the repository root use Python 3.11 and `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)). The script verifies the input checksum.
+
+Run `python3 -IB experiments/id_newcaller.py ../inputs`.

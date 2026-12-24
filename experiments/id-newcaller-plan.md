@@ -34,4 +34,4 @@ half and duration on both balanced measures after each date omission
 with at least two informative dates. Repeated calls and known
 catalogue selection limit inference. No physical caller claim.
 
-Run `../inputs/env/bin/python -IB experiments/id_newcaller.py ../inputs`.
+Run `python3 -IB experiments/id_newcaller.py ../inputs`.
