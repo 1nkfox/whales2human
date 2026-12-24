@@ -58,7 +58,7 @@ Counted after a review by @crimeacs, who recounted the planned test with a progr
 
 **The slow eastern calls are mostly not the western call.** Only 31% of them have a clear pause, in the west 90%. In most the last gap is only a little longer, typically by a quarter. If only slow calls with a clear pause count, five families are left, and R is again .23.
 
-**What the whales were doing may decide.** The paper cites Frantzis and Alexiadou (2008) on male whales off Greece. There the slow call was about half of all calls and came on the way down and up. The fast one was 16% and was recorded only at the surface. If families do the same, our two forms are two situations, and a difference between seas could partly be one of what was recorded. The table does not say what the whales were doing. We have not read the study of 2008 itself.
+**What the whales were doing may decide.** The paper cites Frantzis and Alexiadou (2008) on male whales off Greece. There the slow call was about half of all calls and came on the way down and up. The fast one was 16% and was recorded only at the surface. If families do the same, our two forms are two situations, and a difference between seas could partly be one of what was recorded. The table does not say what the whales were doing. We have not read the study of 2008 itself. Off Dominica [T-1895](exchange-state.md#one-call-at-two-speeds) by @AndreyBobrov saw something alike as a lead: one call, `1+1+3`, in a fast form at the surface and a slow one while the whales came up or hung below it. On the way down it was fast there, unlike the males off Greece.
 
 ## The second planned question does not settle anything
 
