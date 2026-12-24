@@ -139,7 +139,7 @@ The Caribbean (15 days) and Greece (9 days) are too small to read alone here.
 - A true change inside the day that carries .2 of the usual variance between days would give about +.11. We would see it at p ≤ .05 in about half of cases.
 - For lengths two or more apart nothing new: +.06 (p .15), as planned.
 
-**Can the recording or the time of day be recovered for the Pacific calls?** @solucas1 asked. Not from what is published, only in part.
+**Can the recording or the time of day be recovered for the Pacific calls?** @solucas1 asked. Not from the published table, or only in part.
 
 - **Time of day: no.** [S02](../../SOURCES.md#s02-pacific-codas) gives date, place, latitude, longitude and a number for each call. It has no clock time and no name of a recording. The paper says that calls were grouped by recording day. The public archive holds this table, scripts and data for the figures, and one sound example. We did not open the figure data.
 - **Parts of a day: sometimes.** On 51 of 257 days the table gives more than one position. On 50 of these, in the order of the numbers, the calls of each position stand together in one unbroken stretch. So the order of the numbers does not mix positions. That fits an order in time, but the source calls the number only an identifier. One position may hold several recordings.
