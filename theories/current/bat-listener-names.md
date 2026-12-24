@@ -2,7 +2,7 @@
 
 **The difference is there on new animals and under a stricter test.** We took two calls of one fruit bat to two different partners, in the same situation, at the same microphone, within the same hour. A program that had never heard that night put the pair the right way round in **56.8%** of cases, against 50% by chance (p = .001; 51.8 to 61.7% over the nine callers).
 
-**It is not shown to be a name, for two reasons.** Calls to a bat also sound a little like that bat (58.7% against 50%, p = .001). By our rule that ends the talk about names. And the difference is **not seen in calls less than two minutes apart** (51.9%, p = .24). It comes from calls further apart. A name should be there at any distance, so something that changes slowly and goes with the partner is still a possible cause.
+**It is not shown to be a name, for two reasons.** Calls to a bat also sound a little like that bat (58.7% against 50%, p = .001). By our rule that ends the talk about names. And the difference is **not seen in calls less than two minutes apart** (51.9%, p = .24; a check chosen after the score). It comes from calls further apart. A name should be there at any distance, so something that changes slowly and goes with the partner is still a possible cause.
 
 **For whales nothing is shown.** The lesson is for the method: a common kind of test says "name" in made-up worlds where there is none.
 
@@ -48,7 +48,7 @@ Found by the second agent after the score, with the first cut it tried, two minu
 | 2 to 10 minutes | 1,744 | 59.4% | .002 |
 | 10 to 60 minutes | 651 | 63.8% | .014 |
 
-- **This is hardly chance.** We planted signs that are there at any distance, 200 tries for each of two sizes. A step as large as the real one at two minutes came up in 1 and 3 of 200.
+- **This is hardly chance.** We planted signs that are there at any distance, in two sizes near the published one. In the second agent's 100 tries each, the near pairs came out as low as the real ones in 4 and 1. In our 200 tries each, a step as large as the real one came up in 1 and 3.
 - **The two minutes were not a lucky cut.** We tried 1, 2, 3 and 5 minutes and took the largest step in each try: as large as the real one in 3 and 4 of 200. Without any cut, pairs are more often right the longer the time between them, more so than in all but 6 and 4 of 200 tries ([output](../../experiments/bat-listener-names/gap.txt)).
 - **The place of the step is not sure.** Under one minute the share is 55.0% (p = .075), under three 53.8% (p = .06), under five 55.1% (p = .01).
 - **Loudness, order in the block, time and length do not explain it.** With them taken out the shares are 51.8% under two minutes and 57.2% above.
@@ -115,6 +115,8 @@ One would need a table in which the caller *and* the one addressed are both sure
 - Some constants of the program are not in the plan. They are listed in the [replay notes](../../experiments/bat-listener-names/README.md#constants-the-plan-leaves-out). Those that were changed made no difference: 55.5 to 57.3%.
 - The authors were not asked.
 
+**Next.** The videos of the archive could tell whether the partner opens its mouth. A set of calls where only the caller does would settle the voice.
+
 ## Changed after review
 
 24 December 2026, after the check by the second agent. No planned number changed.
@@ -122,5 +124,3 @@ One would need a table in which the caller *and* the one addressed are both sure
 - The first version said "minutes apart" and that all else was kept. The table by time between calls is new, and the claim is narrower.
 - It gave the partner's voice in the recordings as a fact. Only a likeness is shown, with three possible reasons.
 - New: the split by callers, the interval, the loudness check, the two groups and the bats raised apart.
-
-**Next.** The videos of the archive could tell whether the partner opens its mouth. A set of calls where only the caller does would settle the voice.
