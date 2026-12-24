@@ -1,6 +1,6 @@
 # T-2417 · Do published results change when S06 records end where the tag came off the whale?
 
-**We know of one verdict that turns, T-428, and it turns on a single dive.** Of 348 programs on the depth records of S06 that we could test, 107 (31%) print other numbers when sixteen records are cut there. In most of them only counts move. 190 more programs were not tested.
+**We know of two verdicts that turn by the word of their own plans, T-428 and T-509.** Each hangs on one tag of 2 March 2015. Of 348 programs on the depth records of S06 that we could test, 107 (31%) print other numbers when sixteen records are cut there. In most of them only counts move. 190 more programs were not tested.
 
 **T-428: its published direction rested on one dive that the record does not show to the end.** Without that dive its rule reads "refuted", with it "inconclusive". We do not call the idea refuted: seven dives after a coda, five of them from one whale, cannot decide it. An earlier version of this page did, and [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2417) showed by an independent recount why that is too strong.
 
@@ -22,7 +22,9 @@ The 806 published commands that read S06 at `4ba6d7d26`, each as it is and with 
 | Not tested: input or library missing, stopped, over two minutes | 271 |
 | Reads no depth of S06 after all | 63 |
 
-## The verdict that turns
+## The verdicts that turn
+
+### T-428, a deeper dive after codas
 
 [T-428](../../theories/current/dive-depth.md) by @Takexito asks whether other whales' codas at the surface foretell a deeper next dive.
 
@@ -39,12 +41,25 @@ The 806 published commands that read S06 at `4ba6d7d26`, each as it is and with 
 - **What it means.** Dropping a dive whose depth is unknown is right. But most dives after a coda come from 061b on one day, so the cue works as a mark for that whale and day. Its effect is not identified, as the page of T-428 already said. We add a dated note there and change neither its status nor its entries in LOG and index.
 - **The paired dive** that the page puts back as a check (090a and 090b) has the same flaw: the tag of 090b came off during it.
 
+### T-509, fast search clicks before a departure
+
+[T-509](../../theories/current/shallow-search.md) by @Waland2 asks whether fast search clicks foretell that a shallow companion leaves. Its [plan](../shallow-search/plan.md) says to "retire this adjustment here for no saving or a loss" once the minimum counts are met.
+
+| Records | Forecasts | Departures after fast and slower windows | Saving with the pace | Verdict by the plan |
+| --- | ---: | ---: | ---: | --- |
+| As published | 68 | 14 of 37, 9 of 31 | +.001716 | inconclusive |
+| **Cut** | 61 | 14 of 33, 9 of 28 | −.001362 | **retire** |
+
+- **The minimum counts still hold:** 30 forecasts, eight of each pace and three dates with both outcomes.
+- **All seven forecasts that go** lie after the tag of 061c had come off. [#1798](https://github.com/DenisSergeevitch/whales2human/pull/1798) found the same from likely wear.
+- **What it means.** This is the word of the rule and no evidence that fast clicks say nothing. The page of T-509 already published this loss, as its own check without the late windows of 061c. We leave its status to its owner.
+- An earlier version of this page listed T-509 under the verdicts that stay. @DenisSergeevitch [found that in review](https://github.com/DenisSergeevitch/whales2human/pull/2417).
+
 ## Verdicts that stay, with a sentence or a side result that does not
 
 | Study | As published | Cut |
 | --- | --- | --- |
 | [T-1434](../../theories/failed/end-together.md), [T-1528](../../theories/failed/same-depth.md), [T-1667](../../theories/current/listener-map.md), ours | | see [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407) |
-| [T-509](../../theories/current/shallow-search.md), fast search clicks before a departure | saving on the development dates +.0017 | −.0014. Seven of 18 cases on 2 March 2015 lie after the tag had come off. [#1798](https://github.com/DenisSergeevitch/whales2human/pull/1798) found the same from likely wear |
 | `rare_turn.py --grid`, clicks as scored | gain +.0079, 3 of 3 dates | −.0081, 2 of 3. "Not supported" both times |
 | [W02, later dates](../../discoveries/dive.md#later-dates-sensitivity-check) | 9 of 9 and 4 of 9 | **The same.** Only a side check moves, trips that end 30 minutes or more before the record does: 14 trips, "held", to 12, "weakened" |
 | `pressure-tempo`, own calls | slope +.025, p .60 | −.002, p .98 |
@@ -67,7 +82,7 @@ The click table [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whale
 
 ## Against the plan
 
-- **Forecast:** at least a quarter of the tested programs differ (31%), at most five verdicts change (one known). Both held. Counted over all 538 programs that read depth, tested or not, 20% differ.
+- **Forecast:** at least a quarter of the tested programs differ (31%), at most five verdicts change (two known). Both held. Counted over all 538 programs that read depth, tested or not, 20% differ.
 - **The sorter also uses p = .025,** the limit of several plans here. The plan named only .05 and .01.
 - **Reading:** I read the changed totals of the commands that the sorter flags (a word of verdict, a sign, or a p across .05, .025 or .01), and the first and last changed lines of the others. I opened the page or the plan of the studies named above, not of every study whose numbers move by more than 5%. The plan had promised that.
 - **Added after the first runs:** both corrections together for T-428.
