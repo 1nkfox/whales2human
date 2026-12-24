@@ -37,7 +37,7 @@ Whales of one size could keep company and hunt at one depth for that reason. Siz
 
 - **Do they only follow the same slope?** That was the strongest rival, so it is in the plan. Taking off the whales that hunted within 700 m of the spot on other days leaves +0.37.
 - **One day?** Without the three heaviest days +0.47 (0.29 to 0.63). 34 of 45 days are above 0.
-- **One whale counted twice?** A second track of the same whale would run at a steady delay behind the first. None of 347 pairs does ([output](../experiments/depth-elsewhere/twins.txt)).
+- **One whale counted twice?** A second track of the same whale would run at a steady delay behind the first. None of 347 pairs does ([output](../experiments/depth-elsewhere/twins.txt)). The same whale could also be heard again later in a recording. Pairs in which both whales click at the same time for 30 s or longer are surely two, and they give the same: +0.43 (0.25 to 0.60), 123 pairs on 29 days, +0.35 (0.15 to 0.52) less strangers at the spot ([output](../experiments/depth-by-distance/same_time.txt)).
 - **Bent sound?** Layers of water shift the depths of a whole day, most of all for far whales. Nearer than 2 km it is +0.47 (0.27 to 0.65).
 - **Bad echoes?** With [echoes that do not fit](https://github.com/DenisSergeevitch/whales2human/pull/2272) left in, +0.34 (0.17 to 0.50).
 
@@ -45,6 +45,7 @@ Whales of one size could keep company and hunt at one depth for that reason. Siz
 
 - **No listening.** One layer of food that all whales visit would do the same.
 - **It belongs to the hour, not to the day.** Whales in other recordings of the day, which can be the same whale again, are alike by only +0.12 (0.05 to 0.22).
+- **How far it reaches is open.** At Blake Escarpment, 2018 to 2020, whales nearer than 2 km share the depth and whales more than 3 km apart hardly do. The planned test on the other seasons [did not confirm that](../theories/failed/depth-by-distance.md): on two days of September 2018 whales more than 3 km apart were as alike as near ones.
 - **Not a forecast for the next whale.** The depth of those who hunt already [did not surely foretell](../theories/failed/newcomer-depth.md) where a whale on its way down stops, +0.17 (-0.11 to 0.51) in a planned test.
 - **Not yet a forecast in time here.** The others before minute 4 say little that is certain about a whale after it: 11% of the squared error (-9 to 29%), 132 whales. For whales with a past of their own there are 24, too few. At Blake Escarpment another whale adds about [1 to 2%](https://github.com/DenisSergeevitch/whales2human/pull/2331) to a whale's own past.
 

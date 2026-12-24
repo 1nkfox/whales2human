@@ -30851,6 +30851,22 @@ The first command is the planned test. Expect **+0.43 (+0.27 to +0.58)** and **+
 
 **From the audio.** Make the clicks and tracks of each recorder with [`adeon/scan.py`](adeon/scan.py) and pass them through `echo_check.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Then `python3 elsewhere.py table elsewhere.csv sav505=sav505.pkl` and so on in the order of [the count](depth-elsewhere/count.txt). `after.py halves` and `after.py twins` take the same tracks. For the sizes, `python3 size.py pull OUT ble384=ble384.pkl=WORK` reads the sound again (840 recordings in ten minutes) and `python3 size.py table size-escarpment.csv ble384=ble384.pkl=OUT` writes the table. It works for recordings at 16 kHz, not for those of 2017 to 2018 at 8 kHz. `unchecked.csv` comes from tracks that did not go through `echo_check.py`. No step needs a manual decision.
 
+### The shared depth by distance
+
+[Page](../theories/failed/depth-by-distance.md). [Plan](depth-by-distance/plan.md). Without the audio, two minutes with Python 3.11 and numpy:
+
+```sh
+cd experiments/depth-by-distance
+python3 distance.py score test
+python3 distance.py score development
+python3 distance.py power
+python3 after.py
+python3 same_time.py
+python3 recount.py
+```
+
+The first command is the planned test. Expect **+0.13 (-0.03 to +0.55), NOT CONFIRMED** ([output](depth-by-distance/test.txt)). The last one shares no code with it and gives +0.128. The table of whales comes from the same tracks as above: `python3 whales.py whales.csv ble384=ble384.pkl` and so on in the order of the table.
+
 ### The stop of a newcomer
 
 [Page](../theories/failed/newcomer-depth.md). [Plan](newcomer-depth/plan.md). Without the audio, one minute with Python 3.11, numpy and scipy:
