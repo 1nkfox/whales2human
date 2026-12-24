@@ -152,3 +152,48 @@ and 0, past lock 0 and 30.
 Other voices are only partly marked and pooled. B is picked as the next row, in hindsight. Decoupling calibrates that and does not
 remove it. We do not rerun the transformer. The dates are reused, so nothing here moves the progress bar, and near-simultaneous starts
 do not show who heard whom.
+
+---
+
+## Addendum, 24 December: does the network see the answer?
+
+Written after the scores above were read and before any network was trained on the real table. Design by Claude Fable 5.2.
+
+**What we found while reading.** The notebook's `train_loop_trans` and `eval_loop_trans` (cell 246) call `model(src, tgt)`, and `forward`
+(cell 247) hands the unshifted `tgt` to the decoder. `tgt` is the one number the model is scored on, in the test rows as well.
+
+**What speaks against blaming the printed numbers on it.** Those cells were last run on 9 April 2025. The CI → CB cells and their tables
+(273–277) were run on 2 April and carry a warning that the encoder-only model in the commented-out part of the same cells gives and the
+displayed model does not. That older model gets only `src`. So the printed .128 and .058 probably come from it. Only cell 252 was run
+after the displayed definitions. The repository holds one version of the notebook, so its history cannot settle this.
+
+**Questions.** Q1: does the displayed model copy the answer on these rows? Q2: which of the two models gives the printed errors?
+
+- **Rows.** The cluster 1 sequences of gate 1, last L values, L = 2 (381) and L = 5 (170).
+- **Split.** By row 70/15/15, as in the notebook, seeds 0 to 4, the same for every model. Weights seeded with 1000 + seed.
+- **Settings of cell 273.** 2 heads, 2 layers, width 32, dropout .15, Adam 1e-4, batch 16, smooth L1. Test error after every epoch.
+- **Old**: encoder only, 1,001 epochs, mean of the last 200, seeds 0 to 4.
+- **Shown**: the displayed model, weight decay 1e-4, clipping at 1. 301 epochs, mean of the last 100, seeds 0 to 2. One run of 1,001 epochs
+  at L = 2.
+- **Blind**: Shown with the answer replaced by 0 in training and test.
+- **Wrong**: the trained Shown model, handed the next test row's answer. **Mean**: handed the training mean.
+- **No source**: Shown with A's gaps replaced by 0 and the answer kept.
+- **Plain rules on the same test rows**: training mean, CI, CI minus a constant, least squares on CI, least squares on all gaps.
+
+**Gate 3, invented rows.** 381 rows, `default_rng(7)`, L = 2, CI = N(3.7, .9) at least .5, seed 0. *Linked*, CB = CI − N(.46, .31): Old and Blind
+within .8 to 1.5 times least squares, Shown at most half of it, Wrong at least twice Blind. *Not linked*, CB = N(3.28, .9): Old and Blind at
+least .8 times the error of the mean, Shown and No source at most .2 times, Wrong at least 1.5 times.
+
+**First run, failed.** In the linked rows Blind had error .163 against .108 for least squares, 1.51 times where at most 1.5 was allowed. The
+other eight conditions passed (linked: Old .103, Shown .031, Wrong 2.22. Not linked, mean .859: Old .890, Blind .857, Shown .025, No source
+.025, Wrong 2.01). After 301 epochs Blind was still learning. **Changed before any real row was used:** Blind gets 1,001 epochs and the mean
+of the last 200, like Old. That can only help Blind, so it makes "copies" harder to reach. The gate is repeated with the same limits on new
+invented rows, `default_rng(8)`, seed 1. If it fails again there is no verdict.
+
+**Q1.** Copies: at both lengths the median of Shown is at most half that of Blind, and Wrong is at least twice Blind in two of three seeds. Does
+not copy: Shown at least .8 times Blind and Wrong at most 1.25 times Blind. Otherwise unclear.
+
+**Q2.** A model gives the printed errors if at both lengths the printed value lies in its range over seeds widened by .67 and 1.5. It does not if
+the printed value is more than 3 times outside at both. One of each names the source. Anything else is undetermined.
+
+**No outcome says anything about the article's figure.** We have not read it, and the code it came from is not marked.
