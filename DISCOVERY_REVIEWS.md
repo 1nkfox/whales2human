@@ -4634,3 +4634,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2689](https://github.com/DenisSergeevitch/whales2human/pull/2689) · No discovery changed and the progress bar is unchanged. [Twain matching](theories/failed/twain-matching.md): it is not shown that a humpback matched the timing of calls played to her (−0.17, p = .78, 27 exchanges of one session, exploratory). Matching in the first phase alone stays open. External finding on another species.
 
+2026-12-24 · [#2741](https://github.com/DenisSergeevitch/whales2human/pull/2741) · No discovery changed and the progress bar is unchanged. [Goat calls](theories/failed/goat-calls.md): in the two minutes after a goat calls, its herd comes no nearer than at like silent moments (0.0 m extra, about -7 to +7, 45 calls on 9 dates). No quick pull of 10 m, 5 m stays open. External finding on another species.
