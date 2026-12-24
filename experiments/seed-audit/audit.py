@@ -1,6 +1,6 @@
 """Which published commands say something else when their random numbers are drawn again?
 
-  python3 audit.py run INPUTS WORK [SEEDS] [PART ...]   run every command with the published seeds and with SEEDS other sets (4)
+  python3 audit.py run INPUTS WORK [SEEDS] [PART ...]   run every command with the published seeds and with SEEDS other sets (2)
   python3 audit.py table WORK [OUT.csv]                 sort the commands
   python3 audit.py show WORK PART                       the lines in which a verdict word, a p or a number crosses a limit
 
@@ -32,6 +32,7 @@ WORD = re.compile(r"(?i)\b(not shown|shown|not supported|supported|pass(?:es|ed)
 P = re.compile(r"(?<![A-Za-z])[pP](?:[_-]\w+|[ _-]?[vV]al(?:ue)?s?)?[\"']?(?:\s*\([^)]{0,30}\))?[\s:=<≤]+(0?\.\d+|1\.0+|\d(?:\.\d+)?[eE]-\d+)")
 NUMBER = re.compile(r"(?<![\w.])[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?(?![\w])")
 LIMITS = (.05, .025, .01)
+SKIP = re.compile(r"(^|/)(test_|power)|self-?test")            # programs that test themselves or count false alarms decide no verdict
 
 
 def drawing():
@@ -99,7 +100,7 @@ def run(root, work, seeds, parts):
     for n, (page, line, all_steps) in enumerate(all_blocks):
         f = work / "runs" / f"{n:04d}.json"
         old = json.loads(f.read_text()) if f.exists() else dict(passes={}, seeds=-1)
-        if old["seeds"] < seeds and any(s["id"] and (not parts or any(p in s["program"] for p in parts)) for s in all_steps):
+        if old["seeds"] < seeds and any(s["id"] and not SKIP.search(" ".join([s["program"], *s["given"]])) and (not parts or any(p in s["program"] for p in parts)) for s in all_steps):
             todo.put((f, page, line, all_steps, old))
     print(f"{len(number)} commands of {len({k[0] for k in number})} programs in {len(all_blocks)} blocks, {todo.qsize()} blocks to run", flush=True)
 
@@ -144,6 +145,8 @@ def crossings(a, b):
             elif len(m := NUMBER.findall(u)) == len(n := NUMBER.findall(v)) and any(
                     0 < float(c) < .2 and 0 < float(d) < .2 and (float(c) <= .05) != (float(d) <= .05) for c, d in zip(m, n)):
                 found.append(("number", u, v))
+            elif any(m != n and .004 <= float(m) <= .09 for m, n in zip(P.findall(u), P.findall(v))):
+                found.append(("near", u, v))                       # a p that other shuffles move and that lies close to a limit
     return found
 
 
@@ -169,7 +172,7 @@ def results(work):
                 changed = sum((r["out"], r["files"]) != (a["out"], a["files"]) for r in runs[1:])
                 kinds = {k for c in found for k, _, _ in c}
                 stops = any("Traceback" in r["err"] for r in runs[1:])
-                result = "stops" if stops else "same" if not changed else next((k for k in ("word", "p", "number", "length") if k in kinds), "no crossing")
+                result = "stops" if stops else "same" if not changed else next((k for k in ("word", "p", "number", "near", "length") if k in kinds), "no crossing")
             rows[s["program"], a["args"]] = dict(program=s["program"], arguments=a["args"], result=result, seeds=len(runs) - 1, changed=changed,
                                                  crossed=sum(any(k in ("word", "p", "number") for k, _, _ in c) for c in found), seconds=a["sec"],
                                                  page=block["page"], note=last if result in ("error", "input missing") else "", found=found)
@@ -179,7 +182,7 @@ def results(work):
 def main():
     what, rest = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if what == "run" and len(rest) > 1:
-        run(rest[0], rest[1], int(rest[2]) if len(rest) > 2 else 4, rest[3:])
+        run(rest[0], rest[1], int(rest[2]) if len(rest) > 2 else 2, rest[3:])
     elif what == "table" and rest:
         rows = results(rest[0])
         print(len(rows), "commands,", ", ".join(f"{n} {k}" for k, n in Counter(r["result"] for r in rows).most_common()))
@@ -190,7 +193,7 @@ def main():
                 w.writerows(rows)
     elif what == "show" and len(rest) == 2:
         for r in results(rest[0]):
-            if rest[1] in r["program"] and r["crossed"]:
+            if rest[1] in r["program"] and r["result"] in ("word", "p", "number", "near"):
                 print("\n##", r["program"], r["arguments"], "|", r["result"], f'{r["crossed"]} of {r["seeds"]}', "|", r["page"])
                 for k, c in enumerate(r["found"], 1):
                     for kind, u, v in c[:12]:
