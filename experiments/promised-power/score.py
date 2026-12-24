@@ -195,7 +195,7 @@ def say(name, t):
         return print(f'{name:34} none')
     n, s, k, p = few(t)
     f, (lo, hi) = fit(t)
-    print(f'{name:34}{n:3} tests, {s:4.1f} promised, {k:2} passed, chance of so few {p:.3g};',
+    print(f'{name:34}{n:3} tests, {s:4.1f} promised, {k:2} passed, chance of so few if independent {p:.3g};',
           f'cut {f:.2f} ({lo:.2f} to {hi:.2f})' if lo is not None else 'no cut fits')
 
 

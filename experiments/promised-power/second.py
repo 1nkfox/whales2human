@@ -82,7 +82,7 @@ def report(name, tests, k):
     cut = bisect(lambda f: mean(f) - k)
     low = bisect(lambda f: sum(at(f)[k:]) - .025)           # below it k or more is too many
     high = bisect(lambda f: .025 - sum(at(f)[:k + 1]))      # above it k or fewer is too few
-    print(f'{name}: {len(ps)} tests, {sum(ps):.1f} promised, {k} passed; chance of so few',
+    print(f'{name}: {len(ps)} tests, {sum(ps):.1f} promised, {k} passed; chance of so few if independent',
           f'{few:.1e};' if few > 1e-13 else 'below 1e-13;', f'cut {cut:.3f} ({low:.3f} to {high:.3f})')
     return cut
 

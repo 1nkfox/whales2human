@@ -9283,3 +9283,5 @@ Keep both channels, all excerpts and possible copies together. Unknown dates and
 **Colin F. Camerer and colleagues** (2018), [Evaluating the replicability of social science experiments in Nature and Science between 2010 and 2015](https://doi.org/10.1038/s41562-018-0399-z), *Nature Human Behaviour* 2, 637–644. 21 studies repeated: 13 held, effects about half as large, through false positives and through sizes that were too large.
 
 Both read as abstracts through Europe PMC on 24 December 2026. [T-2563](experiments/promised-power/README.md) sets our own tests beside them. No data, figures or text reused.
+
+**Terms:** Europe PMC lists both as not open access and names no licence. They are cited and linked here, nothing is copied.

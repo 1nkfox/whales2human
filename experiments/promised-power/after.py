@@ -15,7 +15,7 @@ FOR = {'M01': 'yes',    # passed as first scored (p .024), withdrawn after a cor
 AGAINST = {'M04': 'no',     # the promised test was met, the plan as a whole failed
            'M09': 'no',     # two of its five dates had been used before, without them p .0625
            'M37': 'no', 'P11': 'no', 'P14': 'no',    # stopped by their own gates
-           'P08': ''}       # its owner calls it a repeat on recordings known in outline
+           'P08': 'no'}     # its owner calls it a repeat on recordings known in outline
 
 
 def pick(sample=None, flip={}, late=False, without=(), changed={}):
@@ -58,6 +58,34 @@ S.say('  open, without P10', pick('open', without=['P10']))
 S.say('  both, without P10', pick(without=['P10']))
 S.say('  both, without P10, all three', pick(without=['P10', 'M27'], changed=M12 | M22))
 
+S.say('  open, without P08', pick('open', without=['P08']))
+S.say('  both, without P08', pick(without=['P08']))
+
+print('\nWHAT I KNEW BEFOREHAND, column known')
+for name, f in ('outcome not known', lambda r: r['known'] == 'no'), ('known or hinted at', lambda r: r['known'] != 'no'):
+    for sample in 'main', 'open', None:
+        S.say(f'  {name}, {sample or "both"}', [x for x in pick(sample) if f(x[0])])
+
+
+def group(r, places={r['id']: r for r in S.rows('places.csv')}):
+    """was the test made where the size had been seen?"""
+    seen, tested = (set(places[r['id']][k].split('; ')) for k in ('seen', 'tested'))
+    return 'same place' if tested <= seen else 'some new places' if tested & seen else 'elsewhere'
+
+
+print('\nWHERE THE SIZE WAS SEEN AND WHERE IT WAS TESTED, places.csv')
+for name in 'elsewhere', 'some new places', 'same place':
+    for sample in 'main', 'open', None:
+        S.say(f'  {name}, {sample or "both"}', [x for x in pick(sample) if group(x[0]) == name])
+for name in 'elsewhere', 'some new places', 'same place':
+    S.say(f'  {name}, not known', [x for x in pick() if group(x[0]) == name and x[0]['known'] == 'no'])
+PAIRS = 'M02 M27 M28 M33 M34 M35 M36 M38 P02 P03 P05 P07 P10'.split()       # tested elsewhere, about what another whale does
+S.say('  elsewhere, about another whale', [x for x in pick() if x[0]['id'] in PAIRS])
+S.say('  elsewhere, about the whale itself', [x for x in pick() if group(x[0]) == 'elsewhere' and x[0]['id'] not in PAIRS])
+NINE = 'M14 M15 P19 P20 M36 M38 M11 M25 P10'.split()    # the transfer rows named in a review
+S.say('  the nine of the review', [x for x in pick() if x[0]['id'] in NINE])
+S.say('  all but these nine', [x for x in pick() if x[0]['id'] not in NINE])
+
 print('\nWITH THE PLANS FOUND LATE')
 S.say('  these alone', [x for x in pick(late=True) if x[0]['late']])
 S.say('  main', pick('main', late=True))
@@ -91,7 +119,11 @@ def redrawn(t, key, draws=10000):
 
 
 print('\nRANGE OF THE CUT WHEN TESTS ARE NOT TAKEN AS INDEPENDENT')
-for name, t in ('main', pick('main')), ('both', pick()), ('both, without P10', pick(without=['P10'])):
+unknown = lambda sample=None: [x for x in pick(sample) if x[0]['known'] == 'no']
+for name, t in (('main', pick('main')), ('open', pick('open')), ('both', pick()), ('both, without P10', pick(without=['P10'])),
+                ('main, outcome not known', unknown('main')), ('both, outcome not known', unknown()),
+                ('both, tested elsewhere', [x for x in pick() if group(x[0]) == 'elsewhere']),
+                ('both, same place', [x for x in pick() if group(x[0]) == 'same place'])):
     print(f'  {name}: owners drawn anew {redrawn(t, "owner")}, plans drawn anew {redrawn(t, "plan")}')
 
 print('\nWHICH FORECAST IS NEAREST ON THE OPEN PULL REQUESTS, mean squared error (Brier)')
@@ -106,7 +138,7 @@ for sample in 'main', 'open':
     t = pick(sample)
     w = [min(S.read(r)[0], .9) for r, _, _ in t]
     k = sum(y for _, y, _ in t)
-    print(f'  {sample}: {sum(w):.1f} promised, {k} passed, chance of so few {S.tails(w, k)[0]:.1e}')
+    print(f'  {sample}: {sum(w):.1f} promised, {k} passed, chance of so few if independent {S.tails(w, k)[0]:.1e}')
 
 # sizes: part of the size seen that came back, with the error that the promise implies
 D = []

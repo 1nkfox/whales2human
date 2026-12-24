@@ -123,3 +123,8 @@ Nothing above was changed.
   - *Frozen cut.* `score.py open` now uses .368, the cut committed in `637f4e2da`. The corrected rows would give .370.
   - *Looks.* `after.py` got those that the reviewers asked for: questioned rows, limit or whole rule, owners and plans drawn anew, a flat pass rate as forecast, a third of the size. All of them were made after the result.
   - `check` now finds 188 quotes. `order` counts the late rows as well.
+- **The same day, after a [second review](https://github.com/DenisSergeevitch/whales2human/pull/2563#pullrequestreview-6493824678).** The rules above and every number of the score are unchanged.
+  - *Independence.* Rules 1 and 3 ask for an exact chance that holds for independent tests only. The tests are not independent, so the page now rests both rules on the range with whole owners drawn anew (`after.py`), which leaves out the full size for both samples. That way was chosen after the result. The programs print the chance with the words "if independent".
+  - *Timing.* The plan was committed 5.5 minutes before the merged outcomes, and the frozen cut 2 minutes before the open ones. My session log has the same order: the first outcome of each sample was read after the commit before it. The log is not public, so others can check the commits only.
+  - *Places.* [places.csv](places.csv) names where each size was seen and where it was tested, read from the plans and their parent pages when all outcomes were known. A test counts as made elsewhere if it shares no place with the first look. For the sea-floor recorders a place is the station or the group of stations that the plan names.
+  - *Doubtful rows.* P08 counts as a miss in "all against". Before, it was left out there.

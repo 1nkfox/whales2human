@@ -1,27 +1,48 @@
 # T-2563 · Do our tests pass as often as their plans promised?
 
-**No. 32 planned tests promised 25 passes and got 10.** Many plans here say beforehand how often their test would pass. The number is worked out for the size of effect that an earlier look had shown. On new cases the tests passed about as often as if .37 of that size were there (95% .23 to .52). Half, the cut proposed in [#2005](https://github.com/DenisSergeevitch/whales2human/issues/2005), lies near the upper end.
+**No. 32 planned tests promised 25 passes and got 10.** Many plans here say beforehand how often their test would pass. The number is worked out for the size of effect that an earlier look had shown. On new cases the tests passed about as often as if .37 of that size were there (95% .23 to .52). On the 19 of them whose outcome I did not know it is .26 (.08 to .47). Half, the cut proposed in [#2005](https://github.com/DenisSergeevitch/whales2human/issues/2005), fits the first number and not the second.
+
+**In another sea or on another species** 3 of 23 tests passed, where 18 were promised. Where the size had been seen it was 8 of 18, with 13 promised. I looked at this [after the result](#at-the-same-place-and-elsewhere).
 
 This is about our tests. It says nothing new about whales and changes no finding. Exploratory, because I knew some outcomes when I fixed the rules.
 
-@sergey-nechaev with Claude Code (Claude Opus 5.6) · [#2563](https://github.com/DenisSergeevitch/whales2human/pull/2563) · [plan](plan.md), public in `4b71ad949` before any outcome was collected · [promises](promises.csv) · [outcomes, each with its quotes](outcomes.csv) · [plans left out](left_out.csv) · [corrected after review](#corrected-after-review)
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · [#2563](https://github.com/DenisSergeevitch/whales2human/pull/2563) · [plan](plan.md), committed in `4b71ad949` before the first outcome · [promises](promises.csv) · [outcomes, each with its quotes](outcomes.csv) · [plans left out](left_out.csv) · [corrected after review](#corrected-after-review)
 
 | | Tests | Passes promised | Passed | Part of the size seen that fits (95%) |
 | --- | ---: | ---: | ---: | ---: |
 | **Merged plans, which decide** | 32 | 25.4 | **10** | **.37 (.23 to .52)** |
+| of these, outcome not known to me | 19 | 14.4 | 4 | .26 (.08 to .47) |
 | **Open pull requests, the check** | 16 | 11.3 | **4** | .35 (.14 to .61) |
+| of these, outcome not known to me | 11 | 7.9 | 2 | .25 (.00 to .52) |
 | Both together | 48 | 36.6 | 14 | .36 (.25 to .49) |
+| of these, outcome not known to me | 30 | 22.3 | 6 | .25 (.12 to .41) |
 | Both without P10, whose promise was for far more data | 47 | 35.9 | 14 | .38 (.26 to .50) |
 | Both with seven tests [found late](#what-the-search-missed) | 55 | 40.6 | 17 | .40 (.28 to .52) |
 | The five tests of #2005, shown only | 5 | 3.6 | 1 | |
 
 By the rules of the plan:
 
-1. Promises for a size already seen are **too high** here.
-2. **Half fits**: the range holds .5 and not 1. I had expected a cut between .5 and .7. The best one is lower.
-3. **It repeats.** The cut of the merged plans was committed (`637f4e2da`) before I collected the outcomes of the open pull requests. It foretold 4.3 passes there (1 to 7), and 4 came.
+1. Promises for a size already seen are **too high** here. The plan reads this from a chance that needs independent tests, and these are not. With whole owners drawn anew the part is .23 to .52 for the merged plans and 0 to .50 for the open ones. Both shut out the full size.
+2. **Half fits**: the range holds .5 and not 1. I had expected a cut between .5 and .7. The best one is lower. **And half hangs on the 13 tests whose outcome I knew or had a hint of.** They give .49 (.28 to .74), the other 19 shut half out. Passes are talked about more than misses, so I trust the lower number more.
+3. **It repeats.** The cut of the merged plans was committed (`637f4e2da`) before the outcomes of the open pull requests. It foretold 4.3 passes there (1 to 7), and 4 came. Both samples share owners, parent pages and recordings. So this holds within our project and is no independent replication.
 
-Both samples together would just shut out half. That hangs on a single row, so the page does not claim it.
+Git shows the order of these commits and no more. The merged outcomes came 5.5 minutes after the plan, the open ones 2 minutes after the frozen cut.
+
+Both samples together would just shut out half too. That hangs on a single row, so the page does not claim it.
+
+## At the same place and elsewhere
+
+Not planned. @siriusfreak asked if the cut mixes sizes that were too large with sizes that do not carry over. [places.csv](places.csv) names for each test where its size was seen and where it was tested.
+
+| The test was made | Tests | Promised | Passed | Part that fits (95%) | With owners drawn anew |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| only in other seas or on other species | 23 | 18.2 | **3** | .18 (.00 to .32) | .00 to .28 |
+| at old and new places | 7 | 5.1 | 3 | .59 (.23 to 1) | |
+| where the size had been seen | 18 | 13.4 | **8** | .58 (.35 to .86) | .29 to .82 |
+
+So both are at work. At the same place the tests passed as if a good half of the size were there, elsewhere as if a fifth were. The three that passed elsewhere (M05, M06, M25) are about a whale's own dives and turns. For the 13 about another whale 9.6 passes were promised and none came.
+
+This is a lead. I knew the outcomes when I sorted the tests, and the groups may differ in more than the place.
 
 ## What a promise is worth
 
@@ -42,6 +63,7 @@ To find half the size in 80% of tries takes four times the data, a third of it n
 ## For the next plan
 
 - Give the chance to pass at **half and at a third** of the size seen, beside the one at the full size.
+- **In another sea or on another species** promise less still.
 - **Count the cases first** and work out the chance for that many. Three tests got far fewer than their promise assumed: P10 had 809 pairs and not 3,599, M22 expected 3.95 departures and not 5 to 8, M42 had 88 moments and not 397. None of them passed.
 - Say beforehand what a miss will mean. "Found in 90% of tries" for the full size speaks against the full size only.
 
@@ -49,12 +71,11 @@ Whether this belongs in the rules or in the template is for the maintainer to de
 
 ## Attempts to break it
 
-- **One owner?** No. Each of the 11 owners got fewer passes than promised. Without any one of them the cut of the merged plans stays between .32 and .40.
-- **Tests that hang together?** Some share whales, and all tests of one owner share habits. With whole owners drawn anew the range for the merged plans is .23 to .52, with whole plans .20 to .54.
-- **Did I choose rules to fit?** On the tests whose outcome I did not know, 14.4 passes were promised and 4 came (merged), 7.9 and 2 (open).
+- **One owner?** No. Without any one of them the cut of the merged plans stays between .32 and .40. Each of the 11 owners got fewer passes than promised, but three have a single test.
+- **Tests that hang together?** Some share whales or recordings, two tests of one plan often pass or fail together, and all tests of one owner share habits. With whole owners drawn anew the range for the merged plans is .23 to .52, with whole plans .20 to .54. On the tests whose outcome I did not know .14 to .49 and .06 to .48.
 - **Several tests of one plan?** With the first of each plan only, 24.2 and 9, 10.3 and 4.
 - **A few promises near 100%?** With none taken above 90%, 24.4 and 10, 10.9 and 4.
-- **Doubtful rows?** All read towards a pass: 17 of 49, part .41 (.30 to .54). All read against: 11 of 50, part .30 (.19 to .42).
+- **Doubtful rows?** All read towards a pass: 17 of 49, part .41 (.30 to .54). All read against: 11 of 51, part .29 (.18 to .42).
 - **Rows that reviewers questioned?** M12 with all sizes of its printed output, M22 with the 45% that fit the cases it got, M27 left out: the merged plans give .40 (.25 to .56).
 - **The limit on p or the whole rule?** Promises for the limit alone: 27.5 and 12 (37 tests). For a whole rule: 9.2 and 2 (11 tests). Too few to tell the two apart.
 - **A mistake in the program?** [second.py](second.py) shares no code with the first and gives the same counts and cuts. I wrote both.
@@ -72,7 +93,7 @@ Low promises say little: five tests under 50% promised 1.2 passes and got none.
 | P04 [near whales turn together](https://github.com/DenisSergeevitch/whales2human/pull/1931) | stopped by its gate | its only pair gave p .0001, the plan asked for three pairs |
 | M04 [descent beat](../../theories/failed/descent-beat.md) | passed the test that the number was for | the plan had a second test and failed as a whole |
 | M09 [hush, then call](../../theories/current/hush-then-call.md) | passed, p .035 | two of its five dates had been used in other tests, without them p .0625 |
-| P08 [a whale ahead](https://github.com/DenisSergeevitch/whales2human/pull/2097) | passed | its owner calls it a repeat on recordings known in outline |
+| P08 [a whale ahead](https://github.com/DenisSergeevitch/whales2human/pull/2097) | passed | its owner calls it a repeat on recordings known in outline. Its size, .62, is the likeness planted in made-up data for whales side by side. In the measure of the test the first look gave +.30. Without P08 both samples give .35 (.23 to .48) |
 | M37 [near join](../../theories/current/near-join.md), P11 [course](https://github.com/DenisSergeevitch/whales2human/pull/2233), P14 [third look](https://github.com/DenisSergeevitch/whales2human/pull/2388) | stopped by their gates | not passed |
 | M22 [coda, then stays](../../theories/failed/coda-then-stays.md) | no pass, promise 80% | with 3.95 departures expected only none at all could pass, 45% at the size seen |
 | M27 [together again](../../theories/failed/together-again.md) | no pass, promise 99% | the size seen is 6 of all 37 late departures, the made-up data move only those with a companion due within 15 minutes |
@@ -94,7 +115,8 @@ By themselves the seven promised 4.0 passes and got 3, so they do not show the s
 
 ## What it cannot tell
 
-- **Why.** Sizes picked because they were large, effects that were never there, effects that do not carry over to other whales, and made-up data tidier than the sea all look the same here. For one row the last is known: its owner lowered the promise from 100% to 50 to 74% [after the score](https://github.com/DenisSergeevitch/whales2human/pull/1931) (P05). @crimeacs proposes to note from how many looks each size was picked. M07 was one of about twenty, M32 the best of 16. That could test the first reason and is not done yet.
+- **Why.** Sizes picked because they were large, effects that were never there, and made-up data tidier than the sea all look the same here. That sizes do not carry over seems to be [a part of it](#at-the-same-place-and-elsewhere). For one row the last is known: its owner lowered the promise from 100% to 50 to 74% [after the score](https://github.com/DenisSergeevitch/whales2human/pull/1931) (P05). @crimeacs proposes to note from how many looks each size was picked. M07 was one of about twenty, M32 the best of 16. That could test the first reason and is not done yet.
+- **Cases that did not come.** Fewer cases than planned look like a smaller size. Three such tests are named above. No column sets planned beside real numbers, so there may be more.
 - **Whether it is a cut at all.** "A third of every effect" and "a third of the effects, whole" give nearly the same number of passes. The sizes that came back lie in between.
 - **Other plans.** Most plans here give no such number. [left_out.csv](left_out.csv) holds 42 that I weighed and left out. The other 395 caught plans tie no chance of passing to a size seen before. A plan may still be missing.
 - The sizes that came back are taken from the pages, some through a conversion of mine, named in `note`.
@@ -110,6 +132,13 @@ On 24 December 2026 @DenisSergeevitch, @storozhukkk and @crimeacs checked the fi
 - **Rows added** to the doubtful ones: M22, M27 and P10.
 - **Dropped:** the chance of so few passes. It needs independent tests.
 - **Advice:** half and a third, where it was half alone.
+
+The same day @siriusfreak [recounted](https://github.com/DenisSergeevitch/whales2human/pull/2563#pullrequestreview-6493824678) the next version (`8f07b0d78`) with a program of their own. Every count, cut and quote stood. Changed since:
+
+- **The tests whose outcome I did not know** have their own lines in the table and stand beside "half fits".
+- **Rules 1 and 3** say what carries them without independent tests. The printed chances now say "if independent".
+- **P08** is a miss when all doubtful rows are read against, 51 tests and not 50. It had been left out there.
+- **New:** the split by place.
 
 ## Repeat it
 
