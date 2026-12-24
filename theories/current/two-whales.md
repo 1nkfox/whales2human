@@ -3,7 +3,8 @@
 **The published result holds, and we expected it not to.** In 2019 a network told two Dominica sperm whales apart by the timing of their
 codas with 99.4% accuracy. The authors say openly that it was scored on the same 516 codas it had learned from. We left out whole days
 instead. A simple rule still named the right whale for 95% of the codas and the authors' network, rebuilt, for 97%. Counting every day
-equally, they score .98 and .97. None of the other 41,183 ways to deal the names to the days did as well (p = .00002).
+equally, they score .98 and .97. For the simple rule, none of the other 41,183
+ways to deal the names to the days did as well (p = .00002).
 
 **But the pair is an easy one, and "new days" is not the same as "new years".**
 
@@ -74,12 +75,13 @@ from theses by Gero and Konrad).
 The pairs share whales, so these are not ten separate results, and the p values are not corrected for ten looks. Still, nine of ten are
 below .05 (the last digit of p for large pairs comes from 20,000 shuffles, for the two top rows from all of them). **Choosing between two family members from one coda works better than guessing on days not used to learn.**
 
-**Age alone does not explain the top score.** Young whales use [more coda types](role-from-voice.md) than adults, and the published pair is
+**Age alone does not explain the top score.** Young whales use more coda types than adults (Gero et al. 2016), and the published pair is
 an adult and a youngster. But the four other pairs of an adult and a youngster score .565, .715, .721 and .820.
 
 [Gero et al. 2016](https://doi.org/10.1098/rsos.150372) had already described Fingers as the female who made the coda `4D` "more
-frequently and consistently" than two others of her unit, in every year. The machine-learning paper does not say why it kept these two
-whales. Its program removes three others with more than 200 codas each by name, 5560 among them. We do not know the reason.
+frequently and consistently" than two others of her unit, in every year. The machine-learning paper says only that it kept
+whales with enough data. Yet its program removes by name three others with more codas than 5727 (371, 342 and 285 against 216), 5560
+among them. We do not know the reason.
 
 ## What we could not test
 
