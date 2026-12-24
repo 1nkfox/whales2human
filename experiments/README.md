@@ -2129,6 +2129,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-2320 · Deleting gallery dates did not beat the score gap](id-galleryjack.md)
+
 [T-2303 · Shorter peak exclusion did not reliably improve assignment](id-namespacing.md)
 
 [T-2286 · Local contrast did not consistently recover more quiet marks](id-slotreview.md)
