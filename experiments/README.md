@@ -17461,6 +17461,34 @@ Per-date values are on the [result page](../theories/current/wearer-join.md#by-d
 
 The checker prints the same numbers (coefficients to 10 decimals). It counts 455 flagged rows (wearer 280) instead of 457, because it also compares the padding columns beyond a coda's own gaps (sw119b line 3608 has a stray `ICI40`). Every case and score is unchanged. Its `--rotations 0` run prints `p unknown` and `VERDICT: inconclusive`. No manual steps.
 
+## Pulse evidence before joining
+
+[T-2616 result](../theories/failed/join-pulse-clock.md) · [first plan](join-pulse-clock/plan.md)
+· [timing analysis](join-pulse-clock/run.py) · [independent event count](join-pulse-clock/check.py)
+
+Use the same external files as [T-737](#wearer-joining-beyond-its-own-cycle).
+Put [S01](../SOURCES.md#s01-dominica-dialogues) at `$D/S01/DominicaCodas.csv`
+and [S19A](../SOURCES.md#s19a-retagged-deployment) at
+`$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`.
+Both programs check the [input hashes](wearer-join.sha256).
+The [T-1632 bounds](behaviour-labels/deployments.csv) are in the repository.
+Tested with Python 3.12.10 and NumPy 2.5.3 for the model. The independent
+counter needs only the Python standard library. No manual steps.
+
+```sh
+python3 -I experiments/join-pulse-clock/run.py --test
+python3 -I experiments/join-pulse-clock/run.py "$D"
+python3 -I experiments/join-pulse-clock/check.py "$D"
+```
+
+Expect 457 flagged rows, 1,002 intervals, 959 starts, 262 after any
+onset and 159 after a measured dissimilar onset. The old ratio is
+2.119. Both programs count at most 48 with a third click in time
+and 120/80/40 retained with one/two/three pulse readings respectively.
+The model compares 925 starts, with gain −0.00186789 nats per start.
+The checker reconstructs the event counts only. It reads neither the
+model output nor the T-737 code.
+
 ## Range of wearer joining
 
 [Result](../theories/current/wearer-join-interval.md) · [plan](wearer-join-interval-plan.md) · [first program](wearer_join_interval.py), [output](wearer-join-interval.txt) · [second program](wearer_join_interval_check.py), [output](wearer-join-interval-check.txt). After review: [second plan](wearer-join-coverage-plan.md) · [coverage program](wearer_join_coverage.py), [output](wearer-join-coverage.txt). Inputs and checksums as in [wearer joining](#wearer-joining-beyond-its-own-cycle). Python 3.11+ with numpy 2.3.5.
