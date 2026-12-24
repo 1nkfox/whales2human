@@ -49405,3 +49405,19 @@ python3 -I experiments/meerkat-control/review_synthetic.py
 
 Checksums are verified by `score.py` and `posthoc.py`. Expect `442 cues, 50 left, 33.6 expected, ratio 1.49`, `VERDICT, move calls, 21 cues, 30 m: blind (4.2%)` and `VERDICT, which call it is: matters`. Fixed seeds, no manual step. Section H of `posthoc.py` was added after the review.
 
+## Silence course
+
+[Result](../theories/current/silence-course.md) · [Plan](silence-course/plan.md) · [Expected output](silence-course/output.txt) · [Checksums](silence-course/inputs.sha256).
+Needs `clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)) in `$D` and the S06 files in `$D/S06`. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas 3.1.2 for the recount.
+
+```sh
+E=experiments/silence-course
+python $E/silence_course.py "$D/S06" "$D/clall.txt" --old     # four old dates: -12.3 and +7.8
+python $E/silence_course.py "$D/S06" "$D/clall.txt" --plan    # power, records slid only
+python $E/silence_course.py "$D/S06" "$D/clall.txt"           # -3.7, p .2414, not repeated
+python $E/recount.py "$D/S06" "$D/clall.txt"                  # -3.4, p .200
+python $E/after_review.py "$D/S06" "$D/clall.txt"             # checks after the review, one to two minutes
+```
+
+Under a minute each.
+
