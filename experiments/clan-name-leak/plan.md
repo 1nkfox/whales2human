@@ -111,3 +111,4 @@ Python 3.12 with NumPy 2.5. The table is not in this repository.
 - "One repertoire of each recording day": 3 of the 190 repertoires among our calls hold several days, 7 days in all.
 - Missing under *Closest results*: [Rendell and Whitehead 2003](https://doi.org/10.1098/rspb.2002.2239) first found Pacific clans with speed taken out, in families known from photographs. This weakens the rival. It does not remove it, since the names in the table come from the analysis of 2022.
 - [review.py](review.py) is the reviewer's own program, written from this text, with [its output](check.txt). The last two entries of that output came from a script that was not kept. starts.py repeats them.
+- **The replay command above is incomplete.** `--planted 100` without a list of worlds runs 60 trials and not 100. The published [output](planted.txt) comes from `--planted 100 0,1,2,3,4,5,6,7,8,9`, which can be split into parts. The program was not changed.

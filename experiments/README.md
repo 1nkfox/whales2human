@@ -45828,7 +45828,7 @@ Two files of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) are
 ```sh
 T="$D/S02/pacific_coda_data.csv"
 python3 -I experiments/clan-name-leak/run.py "$T" --real
-python3 -I experiments/clan-name-leak/run.py "$T" --planted 100      # about 5 minutes
+python3 -I experiments/clan-name-leak/run.py "$T" --planted 100 0,1,2,3,4,5,6,7,8,9      # about 5 minutes; without the list of worlds it runs 60 trials
 python3 -I experiments/clan-name-leak/check.py "$T" --real
 python3 -I experiments/clan-name-leak/check.py "$T" --planted
 python3 -I experiments/clan-name-leak/after.py "$T"                  # about 6 minutes
