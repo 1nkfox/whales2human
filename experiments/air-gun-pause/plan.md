@@ -89,7 +89,7 @@ In a [trial](check_yes_trial.txt) ([program](check_yes_trial.py)) we changed the
 
 So the check catches false answers of both kinds and keeps true ones. It compares two groups of whales, so its error is larger than that of the test, and a true yes close to the limit can be lost.
 
-- **Pulses after fewer than about half of the shots** can stay in and are a way to a false yes that this check does not close.
+- **Pulses after few of the shots** can stay in: after less than a fifth of them, or less than about a third in the recordings with the most peaks. This way to a false yes stays open.
 - With 90 recordings only strong reactions show. A true delay of 8 ms was not tried.
 
 ## Development
