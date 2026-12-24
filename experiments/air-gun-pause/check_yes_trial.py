@@ -1,9 +1,12 @@
-"""Does check_yes.py catch a yes that comes from hidden clicks alone, and leave a true one alone? python3 check_yes_trial.py TABLES, 1 GB, minutes.
+"""Does check_yes.py catch a yes that the recordings make alone, and leave a true one alone? python3 check_yes_trial.py TABLES, 4 GB, a quarter of an hour.
 
-90 recordings of stations 14 and 16 with a whale, all with the shots of other days, in three worlds:
+90 recordings of stations 14 and 16 with a whale, all with the shots of other days, in five worlds:
 hidden   no whale reacts, but after one shot in 6 the background rises by 15 dB for 1.5 to 5 s and hides whatever clicks there
 pauses   nothing is hidden, but the whale itself falls silent after one shot in 6: its clicks and echoes are taken out of the sound
+pulses   no whale reacts, but every shot puts eight pulses of 1 ms and 25 dB among the clicks within 3.5 s, and the search takes them for clicks
+late     the whale's own clicks come 20 ms later after every shot: they are taken out of the sound and laid in again at their new times
 nothing
+And pulses once more without step 1 of the check, which is the check as it first was, in commit 7f406ea92.
 """
 
 import concurrent.futures
@@ -16,6 +19,7 @@ import check_yes
 import rule
 
 SEED, SHARE = 5, 1 / 6
+PULSES = np.array([0, 0.45, 0.95, 1.4, 1.95, 2.4, 2.95, 3.5])  # s after a shot
 
 
 def search(r, t, env):
@@ -53,19 +57,46 @@ def hush(r, t, env, start, end):
     return env
 
 
+def shift(r, t, env, arrive):
+    """The whale's own clicks come 20 ms later after every shot."""
+    env = env.copy()
+    for w, p, k in zip(g.pieces(t), r["pieces"], r["peaks"]):
+        if p:
+            env[w] = g.a.lay(check_yes.blank(t[w], env[w], check_yes.of_whale(p, k)), t[w], g.late(np.array(p["tc"]), arrive, 0.020), np.array(p["q"]))
+    return env
+
+
 def one(job):
     r, donor, world = job
+    if world == "pulses, without step 1":
+        check_yes.PART = np.inf
     rng = np.random.default_rng([SEED, g.number(r["file"])])
     _, (t, env) = g.levels(*g.read(r["file"]))
     env = env.astype(float)
     arrive = g.arrivals(np.array(r["shots"]), np.array(r["numbers"]), rng)
     start = arrive[rng.random(len(arrive)) < SHARE]
     end = start + rng.uniform(1.5, 5, len(start))
-    env = {"hidden": lambda: hide(t, env, start, end, rng), "pauses": lambda: hush(r, t, env, start, end), "nothing": lambda: env}[world]()
+    if world == "hidden":
+        env = hide(t, env, start, end, rng)
+    elif world == "pauses":
+        env = hush(r, t, env, start, end)
+    elif world.startswith("pulses"):
+        env = g.a.lay(env, t, np.sort((arrive[:, None] + PULSES).ravel()), np.full(len(arrive) * len(PULSES), 25.0))
+    elif world == "late":
+        env = shift(r, t, env, arrive)
     r = search(r, t, env)
     if g.beats(r) is None:
         return None
-    return {"station": r["station"], "weeks": [g.week(r)], "scores": [[g.score(r)]]}, check_yes.lay((r, donor), (None, (t, env)))
+    return {"weeks": [g.week(r)], "scores": [[g.score(r)]]}, check_yes.lay((r, donor), (None, (t, env)))
+
+
+def tell(world, heard, lines):
+    said = {}
+    for name, col in (("delay", 0), ("pause", 2)):
+        value, error = g.a.contrast((1, g.items(heard, col)))
+        said[name] = "yes" if value > g.Z * error else "no yes"
+        print(f"{world}, {len(heard)} recordings, {name}: whales over zero {value:+.3f} ± {error:.3f}, {value / error:+.1f} errors")
+    check_yes.verdict(lines, said, lambda line: print("  " + line))
 
 
 if __name__ == "__main__":
@@ -75,12 +106,6 @@ if __name__ == "__main__":
     whales = [r for r in rule.WHALES if len(g.trains(r)) >= 5]
     whales = [rule.with_shots_of(whales[k], rng) for k in rng.choice(len(whales), 90, replace=False)]
     donors = [rule.DONORS[k] for k in rng.choice(len(rule.DONORS), 90, replace=False)]
-    for world in ("hidden", "pauses", "nothing"):
+    for world in ("hidden", "pauses", "pulses", "late", "nothing", "pulses, without step 1"):
         with concurrent.futures.ProcessPoolExecutor(4) as pool:
-            heard, laid = zip(*filter(None, pool.map(one, [(r, d, world) for r, d in zip(whales, donors)], chunksize=2)))
-        said = {}
-        for name, col in (("delay", 0), ("pause", 2)):
-            value, error = g.a.contrast((1, g.items(heard, col)))
-            said[name] = "yes" if value > g.Z * error else "no yes"
-            print(f"{world}, {len(heard)} recordings, {name}: whales over zero {value:+.3f} ± {error:.3f}, {value / error:+.1f} errors")
-        check_yes.verdict(heard, laid, said, lambda line: print("  " + line))
+            tell(world, *zip(*filter(None, pool.map(one, [(r, d, world) for r, d in zip(whales, donors)], chunksize=2))))
