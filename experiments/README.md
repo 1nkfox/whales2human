@@ -47471,6 +47471,20 @@ The pair 061b/c alone, without S06: `python3 $E/table_061.py --check $E/dives-06
 
 Expect 35 cases, -0.030, p 0.1562 and `not shown`. The end of `checks.py` was chosen after the score.
 
+<a id="watkins-table"></a>
+
+## Codas in the Watkins cuts
+
+[Results](watkins-table.md) · [rule](watkins-table/RULE.md) · [second rule](watkins-table/RULE2.md) · [readers](watkins-table/READERS.md) · [output](watkins-table.txt)
+
+```sh
+python3 -s experiments/watkins-table/check.py
+```
+
+No arguments, packages or downloads. It scores both readers, and the earlier second reader, against the keys of the blind panels and recounts the totals, each coda once. Expect `links of codas that do not hold 0`, 257 different codas in 69 different moments and `tape and decade totals agree with codas.csv: True`. The first version, corrected on 23 December 2026, gave 294 in 89, and the count with the earlier second reader was 247 in 67.
+
+The steps before that are in `watkins-table/pipeline/`. They need the archive's files, its original catalogue `raw-source.csv` for the dates (SHA-256 in [inputs.sha256](w01-watkins-gap/inputs.sha256)), numpy, scipy, soundfile and matplotlib, and are kept for reading. They ran in the order `fetch.sh`, `tech.py`, `hum.py`, `run.py`, `uniq.py`, `finder2.py`, `sheets.py short`, `pick_long.py`, `sheets.py long`, `measure.py`, `recuts.py` (`wave`, `clicks`, `level`, `across`, then `join`), `build.py`, `notes.py`, `table.py`, `published_tape.py`. Judging the pictures is a manual step.
+
 ## Which middle click belongs to which opening?
 
 [Result](../theories/failed/pulse-swap.md) · [Plan](pulse-swap-plan.md) · [Later tests](pulse-swap-controls.md) · [Checks and correction](pulse-swap-checks.md)
