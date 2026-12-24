@@ -179,6 +179,10 @@ python3 -I experiments/pacific-occupancy/check.py DATA/pacific_coda_data.csv
 
 Expect 23,518 pre-gate rows across 73 strata; the five-date gate retains 8,965 codas in 11 strata across 91 dates, including 376 codas of 11+ clicks. The between-stratum statistic is `4.24814841911` and the residual date-clustering statistic is `308.706212461`; both have 0/99,999 exceedances (`p = .00001`, plus-one). The independent recount matches. `REG × GAL × 1989` supplies 37.8% of the date statistic; omitting it leaves `T_D = 191.921`, still at `p = .00001`. Ten strata have date-level variation; dates remain confounded with season and encounter. Add `--details` after `score.py` to print date-level counts for private review; they are not part of the public result.
 
+## S19A and S06 paired-tag listing coverage
+
+See the [paired-tag listing coverage replay](listing-disjoint/README.md#timing-limit-and-replay) for a clock fitted outside each test cell and a separate recount.
+
 ## T-1479 · G4 missing-type bound
 
 [#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050) · [Result and limits](greeting/g4-label-bound/README.md) · [Frozen plan](greeting/g4-label-bound/plan.md). With the pinned S02 v2 CSV outside the checkout at `$D/S02/pacific_coda_data.csv`, run:
@@ -1717,6 +1721,23 @@ python3 -I experiments/switch-keys/run.py "$D/S19A/roles.csv"
 python3 -I experiments/switch-keys/check.py "$D/S19A/roles.csv"
 ```
 
+## T-1886 follow-up · Onset versus completion order
+
+[#2317](https://github.com/DenisSergeevitch/whales2human/pull/2317) ·
+[Frozen plan](onset-completion-overlap-plan.md) ·
+[Analysis](onset_completion_order.py) ·
+[Independent check](onset_completion_order_check.py) ·
+[Post-review report](onset-completion-overlap.md)
+
+Use the exact S19A retagged CSV from the [source ledger](../SOURCES.md#s19a-retagged-deployment), outside the checkout. The program checks its SHA-256 and uses only the standard library.
+
+```sh
+python3 -I experiments/onset_completion_order.py "$D/S19A/retag.csv"
+python3 -I experiments/onset_completion_order_check.py "$D/S19A/retag.csv"
+```
+
+For the frozen primary result and post-review checks, see the [report](onset-completion-overlap.md). Each reversal is, by definition, strict interval containment; this is an annotation-order audit, not a response finding.
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
@@ -1903,6 +1924,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 [T-1773 · The heart of a sleeping sperm whale](sleeping-heart/README.md)
 
 [T-1805 · Order of calls beyond repeats, no direction in the Pacific](call-entropy/README.md)
+
+[T-1805 follow-up · Local repertoire control](call-entropy-local/README.md)
 
 [T-1793 · Hunting click gaps and the phase of the stroke](click-stroke/README.md)
 [T-1793 follow-up · Bottom-return timing](bottom-return-wait/README.md)
@@ -2141,6 +2164,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2287 · Relative height lost to absolute height at the same peak budget](id-quietbudget.md)
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
+
+[T-2312 · Whole-component selection lost balanced support](id-namewindow.md)
 
 [T-2302 · A balanced lag split did not transfer consistently across panels](id-namesupport.md)
 
@@ -48846,6 +48871,24 @@ Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag 
 - Scoring script: [experiments/tempo-agreement-windows/score.py](tempo-agreement-windows/score.py)
 - Independent verifier: [experiments/tempo-agreement-windows/check.py](tempo-agreement-windows/check.py)
 - Report: [theories/current/tempo-agreement-windows.md](../theories/current/tempo-agreement-windows.md)
+
+## Two animals tempo
+
+[T-2307](../theories/current/two-animals-tempo.md) · [plan](two-animals-tempo/plan.md) · @maxim-k · [#2307](https://github.com/DenisSergeevitch/whales2human/pull/2307). The scorer needs Python 3.11 or later and NumPy. The run used Python 3.14.8 and NumPy 2.5.5. The recount needs the standard library only. Set `D` to a folder that holds the [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) tables. Each program checks the SHA-256 of its input.
+
+```sh
+A="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/two-animals-tempo/score.py controls "$A"
+python3 -I experiments/two-animals-tempo/score.py score "$A" "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/two-animals-tempo/posthoc.py "$A"
+python3 -I experiments/two-animals-tempo/check.py "$A"
+python3 -I experiments/two-animals-tempo/scale.py controls "$A"
+python3 -I experiments/two-animals-tempo/scale.py score "$A" "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/two-animals-tempo/scale.py posthoc "$A"
+python3 -I experiments/two-animals-tempo/scale_check.py "$A"
+```
+
+Each line takes under two minutes. The seed does not change, so the output equals [controls.txt](two-animals-tempo/controls.txt), [output.txt](two-animals-tempo/output.txt) and [posthoc.txt](two-animals-tempo/posthoc.txt). `score` prints `ALL` +0.0398, `OVERLAP` +0.0525 and `SIZE` +0.0657 for the 15 s window, and ends its first part with `DECISION (S19A, 15 s): UNDECIDED`. `check.py` prints `ALL` +0.03975, `OVERLAP` +0.05251 and `SIZE` +0.06250; the last differs by the rule for exact ties, see the [plan](two-animals-tempo/plan.md#found-after-the-score-23-december-2026). The three `scale.py` lines are the second question, on the range of the closeness, and equal [scale-controls.txt](two-animals-tempo/scale-controls.txt), [scale-output.txt](two-animals-tempo/scale-output.txt) and [scale-posthoc.txt](two-animals-tempo/scale-posthoc.txt). `score` prints a short step of +0.0620 and a long step of +0.0162 for `OVERLAP` and `DECISION (S19A, OVERLAP): SHORT RANGE`; `posthoc` shows why that verdict is not safe. `scale_check.py` prints +0.06199 and +0.01617. No manual steps.
 
 ## T-2086 · Size of a rate change
 
