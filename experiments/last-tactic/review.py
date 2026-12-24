@@ -1,4 +1,4 @@
-"""Added after the independent check, which found the weak spot. python3 -I review.py RELEASE_FOLDER"""
+"""Added after the recount by a separate agent, which found the weak spot. python3 -I review.py RELEASE_FOLDER"""
 import csv
 import hashlib
 import os

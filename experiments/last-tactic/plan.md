@@ -102,4 +102,4 @@ One label in the printout of the score was reworded, no rule changed.
 - Section 4, complete dives: the trajectory index is matched by the dive identifier alone, which never repeats between deployments. The length of the record is n_samples / sampling_rate_hz, compared with buzz_end_s.
 - The 172 scored dives come from 31 of the 34 deployments.
 - The published totals (60 of 970, 112 of 854, 172 last buzzes) were known when the 10-point and 13-whale lines were set.
-- Section 9 would read a vanishing excess as "the ascent began during the buzz". The excess of 5.0 points did not vanish, and no world in section 7 had B speeding up the ascent itself. That world was added in `reply.py` and shrinks in the same way, so section 9's reading is not supported over the other one.
+- Section 9 would read a vanishing excess as "the ascent began during the buzz". The excess of 5.0 points did not vanish, and no world in section 7 had B speeding up the ascent itself. That world was added in `reply.py` and can shrink in the same way, depending on the strength chosen, so section 9's reading is not supported over the other one.

@@ -11,11 +11,12 @@ g = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "las
 analyse, line, arrays = g["analyse"], g["line"], g["arrays"]
 
 
-def world(i):
-    """B goes with the end, and B itself makes the motion after any buzz 1.6 times as fast. Every end is followed by a rise."""
+def world(job):
+    """B goes with the end, and B itself makes the motion after any buzz `times` as fast. Every end is followed by a rise."""
+    times, i = job
     rng = np.random.default_rng([2660, i])
     unit, last, y, x, xx = g["invent"]("phase", .8, rng)
-    after = np.where(last, rng.normal(-1, .3, len(last)), xx[:, 7]) * np.where(y, 1.6, 1)
+    after = np.where(last, rng.normal(-1, .3, len(last)), xx[:, 7]) * np.where(y, times, 1)
     xx[:, 7:10] = np.c_[after, after ** 2, after >= 0]
     return [(r["excess"], r["p"], g["verdict"](r)[0]) for r in (analyse(unit, last, y, x), analyse(unit, last, y, xx))]
 
@@ -49,6 +50,7 @@ if __name__ == "__main__":
     q = [r for r in t if (r["dep"], r["dive"]) not in silent]
     line("state before", analyse(*arrays(q)))
     line("state before and after", analyse(*arrays(q, post=True)))
+    line("state before, complete dives only", analyse(*arrays([r for r in q if r["clean"]])))
 
     def relast(q):
         """the latest buzz of each dive that is left in q"""
@@ -71,6 +73,7 @@ if __name__ == "__main__":
     print(f"\nwhales with more B than expected among their last buzzes: {(d > 0).sum()} of {len(d)}")
     print("\ninvented data, 2000 worlds: B goes with the end, and B speeds up the motion after a buzz")
     with Pool() as pool:
-        res = pool.map(world, range(2000), chunksize=25)
-    g["report"]("state before", [r[0] for r in res])
-    g["report"]("state before and after", [r[1] for r in res])
+        for times in (1.3, 1.6, 2.0):
+            res = pool.map(world, [(times, i) for i in range(2000)], chunksize=25)
+            g["report"](f"{times} times: state before", [r[0] for r in res])
+            g["report"]("   state before and after", [r[1] for r in res])

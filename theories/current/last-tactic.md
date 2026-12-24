@@ -64,7 +64,8 @@ For the 36 buzzes after which no click at all was heard before surfacing, the re
 says 32 of 36, and we do not know which count is newer). The state before the buzz
 predicts 18.8. These carry a good part of the result: without them, counted after the score,
 the primary excess is 9.7 points (p = .006). If the buzz before them is then named the last one, it is 10.4 (p = .008), with 12 of 20 whales where 13 were
-needed. Either way the full rule is missed. With the motion after the buzz known too, 4.0 and 3.9 points remain (p = .09).
+needed. In both of these readings the full rule is missed. Leaving those 32 dives out whole gives 10.4
+(p = .006, 14 of 20 whales), which meets it. With the motion after the buzz known too, 4.0 and 3.9 points remain (p = .09).
 
 ## Why the third line cannot decide
 
@@ -73,12 +74,13 @@ needed. Either way the full rule is missed. With the motion after the buzz known
 
 - **The motion after the buzz may be a cause or a consequence.** Among the 117 last buzzes with the whale rising both before and after, the excess is
   12.5 points with the state before known and 1.2 with the motion after known too.
-- **A real link would shrink as well.** In invented data where B goes with the end and also speeds up the motion after a buzz, the
+- **A real link can shrink as well.** In invented data where B goes with the end and also speeds up the motion after a buzz, the
   excess falls from 16.2 to 6.0 points. Ours falls from 14.3 to 5.0. Where the ascent alone makes the B, it falls from 12.4 to −2.2.
-  How strongly B would speed up the ascent was our choice (1.6 times), so this shows what is possible, not which story is right.
+  How strongly B speeds up the motion was our choice (1.6 times), and the answer depends on it: at 1.3 times 11.2 points remain, at 2 times 1.2.
+  So this shows what is possible, not which story is right.
 - **The type is partly a measure of vertical motion.** Its speed half goes with the unsigned vertical speed inside the buzz (r = .96). With that speed
   known beside the state before, the excess is 8.1 points (p = .008).
-- **Against a general link from B to rising:** after buzzes that are not the last, the whale rises after 53.2% of B and 58.2% of A.
+- **No general link from B to rising:** after buzzes that are not the last, the whale rises after 53.2% of B and 58.2% of A.
 - **Another ending gives the same picture.** With the last *typed* buzz of a dive as its ending, 11.7 points before and 4.9 after (p = .049).
 
 ## After the score
