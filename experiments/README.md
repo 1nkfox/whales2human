@@ -112,6 +112,17 @@ rotation first with P alone as duration history, then with older calls.
 [Independent checks and missingness variants](rubato-consistency/history_check.txt)
 include all 630 cutoff controls.
 
+## T-1925 · Can a recording win four speed comparisons on eight distinct codas?
+
+[Result and input versions](../theories/failed/tempo-repeats.md) · [Plan](tempo-repeats/plan.md) · [Analysis](tempo-repeats/run.py) · [Check](tempo-repeats/check.py)
+
+Across eight distinct calls, four wins for the same recording exceeded repeatable opposite rankings by 3.08 points on 30 Mediterranean dates and 7.76 on 19 Dominica dates. The joint prediction required at least five points in each. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/tempo-repeats/run.py "$D/S82R/Results.xlsx" "$D/S782M/med.csv"
+python3 -I experiments/tempo-repeats/check.py "$D/S82R/Results.xlsx" "$D/S782M/med.csv"
+```
+
 ## Next rhythm without later clicks from both tags
 
 [T-2569 report](../theories/current/next-rhythm-selection.md) · [Plan and date groups](next-rhythm-selection-plan.md) · [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
