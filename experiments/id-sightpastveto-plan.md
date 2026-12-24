@@ -1,6 +1,6 @@
 # Does an earlier photo list preferentially preserve correct offers?
 
-Exploratory local replay for @alitsvin. Sightprior bb6f1f7f4 required two survivors. Sightcalendar ranks equal-size lists by recency or frequency. Sightveto 9f34a27f9 let a singleton retain an existing offer using day-end photos. Combine strictly prior selection with that veto and exact uniform thinning. The 2,676 named S01 queries and full/prior two-survivor outcomes are already known.
+Exploratory local replay for @alitsvin. Sightprior 4c432dcbf required two survivors. Sightcalendar ranks equal-size lists by recency or frequency. Sightveto 2eca5eb5a let a singleton retain an existing offer using day-end photos. Combine strictly prior selection with that veto and exact uniform thinning. The 2,676 named S01 queries and full/prior two-survivor outcomes are already known.
 
 Replay sightprior. Require 3–10 clicks, positive duration and gaps after rounding to four decimals, one alphabetic supplied unit, uppercase nonempty type without NOISE and positive four-digit ID for history and evaluation. Remove every repeated day/gap vector counted before screening. Average gap shares within each ID/date then across strictly earlier dates in unit/type/count. Require at least two historical templates and a unique Euclidean nearest (squared distance ties within 1e-12) strictly inside half its nearest rival distance. Predict after measuring the call, never update within date.
 

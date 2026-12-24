@@ -22,14 +22,14 @@ For 1,066 open calls on 39 dates the historical gallery lacks the recorded name.
 
 ## Scope and verification
 
-Follow the [frozen plan](id-sightpastveto-plan.md). Select dates using only prior unambiguous unit membership and earlier Pix records. No current identity enters prediction. Apply the photo check only to an existing offer. By triangle inequality a point inside a strict half-rival ball is closer to its center than to every competitor. Filtering with unchanged radii and at least two survivors therefore equals this veto. The script checks this identity on observed and all size-matched subsets, and checks uniform survival k/m. It reproduced all 274 daily panel/method rows of sightprior bb6f1f7f4 for full and prior fixed counts (queries, hits and errors).
+Follow the [frozen plan](id-sightpastveto-plan.md). Select dates using only prior unambiguous unit membership and earlier Pix records. No current identity enters prediction. Apply the photo check only to an existing offer. By triangle inequality a point inside a strict half-rival ball is closer to its center than to every competitor. Filtering with unchanged radii and at least two survivors therefore equals this veto. The script checks this identity on observed and all size-matched subsets, and checks uniform survival k/m. It reproduced all 274 daily panel/method rows of sightprior 4c432dcbf for full and prior fixed counts (queries, hits and errors).
 
 This replay assumes prompt historical ID release, supplied unit and type and a complete day for duplicate screening. The records lack ID release times. Photo and catalogue labels may share evidence. Repeated calls and shared encounters preclude independent trial claims. This tests historical selection only, without confirming source or live availability.
 
 Run from the worktree with existing inputs
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_sightpastveto.py ../inputs | diff - experiments/id-sightpastveto.txt
+python3 -IB experiments/id_sightpastveto.py ../inputs | diff - experiments/id-sightpastveto.txt
 git diff --exit-code -- experiments/id-sightpastveto-*.csv
 ```
 

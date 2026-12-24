@@ -60,6 +60,8 @@ supplied unit, type and availability of a name.
 
 [Equal-size historical rosters](id-sightcalendar.md) separate photo frequency from recency. Selecting by prior photo frequency scores 41.01% by date versus 39.37% with the latest prior list. Pooled hits instead favor the latest list, 856 to 843.
 
+[Veto with prior photographs](id-sightpastveto.md) retains 116 correct and 115 wrong names versus 100.02 and 148.22 under random veto. On calls with missing templates the error rate averaged over dates is higher than random, 7.29% versus 6.64%.
+
 ## Replay
 
 From the repository root use Python 3.11 with openpyxl. Provide Sharma et al. and DSWP's [S01](../SOURCES.md#s01-dominica-dialogues) at `../inputs/S01/DominicaCodas.csv` and the [S1663B](../SOURCES.md#s1663b-dominica-photographs) workbook from Konrad et al. at `../inputs/independentset/photo.xlsx`. The script checks both hashes. It regenerates the two CSV tables. Check with `git diff --exit-code -- 'experiments/id-sightfilter-*.csv'` after running.
