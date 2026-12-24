@@ -212,6 +212,21 @@ With the rules as they stand now the second program finds the same 6,944 trains 
 
 The words "leaving together" became "falling silent together". Limits for a pass were only made stricter.
 
+## A look in another ocean, written after the score of the 38 nights
+
+25 December 2026 in Japan, 17:24 UTC. The scores of the 38 nights were known. This one was not: **no spacing of these trains had been compared, only the number of cases was counted** (72 in 8 encounters, 29 of them in one).
+
+[T-1857](../adeon-spacing/README.md) has pulse spacings of click trains from sea-floor recorders off the south-eastern United States. Another person measured them, with other programs, from sound of 16,000 samples a second (ours has 100,000). Whales there live in groups, many of them smaller than males.
+Two whales heard at once are often alike there: [T-2241](../../theories/failed/id-angularcollision.md) found 123 of 256 pairs within .15 ms. So does our question 2 hold there too?
+
+- **Trains:** rows of [trains.csv](../adeon-trains/trains.csv) with `echo` = no and a `spacing_ms` in [spacing.csv](../adeon-spacing/spacing.csv).
+- **Case:** two trains i and j of one recording that overlap in time, 10° or more apart. A third train m of that recording begins after i has ended, within 5° of i and 10° or more from j. The angle is the one between the two directions (azimuth and elevation).
+- **Right** if m's spacing is nearer to i's than to j's. Scored where i and j differ by .1 ms or more. Beside it pace (`interval_s`) and loudness (`level_db`).
+- **Unit:** encounters as in T-1857, days of one place at most two days apart. The interval draws whole encounters, 10,000 times. For the chance i and j trade places in whole encounters, all 2^n ways.
+- **How we shall read it:** "the same there" needs at least 75% right, as in question 2, and at most 5% of the swaps as good. Anything else is "not shown there". It changes none of the verdicts above. Eight encounters are too few to pass question 2, which asks for 12 nights.
+
+These recordings have been used for many other questions. [atlantic.py](atlantic.py) counts it from the two tables.
+
 ## Already seen
 
 - **Development nights,** many times, by several agents. Every number in the rules above was chosen there. Earlier versions scored question 2 without the .1 ms rule (84% of 150), and question 5 without asking that both males are heard at once (11 of 50 against 13 of 204).
@@ -237,4 +252,5 @@ P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pyyaml==6
 "${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$D/bottom_hydrophones.yaml" $E/files.txt 8
 "${P[@]}" $E/planted.py "$D/bottom_hydrophones.yaml"
 "${P[@]}" $E/power.py development.csv
+python3 -I $E/atlantic.py                                                              # needs only two tables of this repository
 ```
