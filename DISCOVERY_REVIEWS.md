@@ -2259,6 +2259,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2203](https://github.com/DenisSergeevitch/whales2human/pull/2203). No discovery changed. [T-2203](theories/failed/id-markoffset.md) Artificial shifts cannot establish actual marking errors or caller identity.*
 
+*Reviewed 2026-12-23 in [#2252](https://github.com/DenisSergeevitch/whales2human/pull/2252). No discovery changed. [T-2252](theories/failed/id-poolrank.md) Only the order of surviving peaks can change. Recordings were reused.*
+
 *Reviewed 2026-12-22 in [#1414](https://github.com/DenisSergeevitch/whales2human/pull/1414). No discovery changed. [T-1414](theories/failed/id-pair.md) The stable gain criterion failed.*
 
 *Reviewed 2026-12-22 in [#1073](https://github.com/DenisSergeevitch/whales2human/pull/1073). No discovery changed. [T-1073](theories/failed/click-accent.md) found a fragile within-coda association and no reliable timing cue.*
