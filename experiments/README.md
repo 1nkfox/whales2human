@@ -28855,6 +28855,22 @@ the two best distance and source line pairs.
 
 [T-872 methods](../theories/failed/alternation-runs.md) · With the S01 download run `python3 -I experiments/alternation_runs.py "$D/S01/sperm-whale-dialogues.csv" --details` and `python3 -I experiments/alternation_exact.py "$D/S01/sperm-whale-dialogues.csv"`. Expect 272/616 vs 256.36 and exact tail 0.14290544.
 
+## Four-call alternation under ambiguous caller credits
+
+[T02 report](credit-consistent-alternation/results.md) · [Frozen plan](credit-consistent-alternation/plan.md) · [#2517](https://github.com/DenisSergeevitch/whales2human/pull/2517). The annotation audit allows either wearer label in its assignment scenarios when both tags credit their own wearer. Each scenario uses the same assignment in every window containing that coda.
+
+Use Python 3.10 or later and substitute paths to your downloaded copies. Both scripts check the pins.
+
+- [S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment), revision `aab40e2bac`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+- [S01 dialogues CSV](../SOURCES.md#s01-dominica-dialogues), revision `7228c8eed2`, SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`.
+
+```sh
+python -I -X utf8 experiments/credit-consistent-alternation/score.py retag.csv sperm-whale-dialogues.csv
+python -I -X utf8 experiments/credit-consistent-alternation/check.py retag.csv sperm-whale-dialogues.csv
+```
+
+Expect 25, 35 and 7 windows by date and exact equal-date bounds `16/175` to `436/525` on the alternation excess. The S01 coverage check retains 24, 34 and 7 windows. The primary lower bound drops to −0.362857 without 1 April and −0.255714 when 31 March and 1 April are grouped.
+
 ## Matched click shifts
 
 [T-875 method and results](../theories/failed/pacific-shift.md) · With NumPy run `python3 -I experiments/pacific_shift.py "$D/pacific_coda_data.csv" --details` on [S02 v2](../SOURCES.md#s02-pacific-codas). Expect 2,816 targets, 18.55% vs 18.69% at 10 ms.
