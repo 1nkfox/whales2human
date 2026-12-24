@@ -1513,6 +1513,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1638 · Early grouping on one array only](id-oneanchor.md)
 
+[T-2159 · Matching two grouped continuations by spectrum](id-trackcontrast.md)
+
 [T-1477 · Interleavings without supplied marks](id-detector.md)
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
@@ -1567,11 +1569,15 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1668 · One channel following two California paths](id-driftvoice.md)
 
+[T-2161 · Following two grouped tracks after an order reversal](id-reversaltest.md)
+
 [T-1544 · Two adult labels within one coda type](id-cepstrum.md)
 
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
+
+[T-2156 · Matching the next distinct transient in a run](id-hydroseries.md)
 
 [T-1677 · Finding the next click on one channel](id-driftsearch.md)
 
@@ -1613,6 +1619,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1188 · Rhythm change within young callers](rhythm-maturation.md)
 
+[T-2163 · Separating eight shuffled clicks without prefixes](id-blindpartition.md)
+
 [T-1399 · Within-click delays and catalogue ID](id-pulse.md)
 
 [T-1205 · Linking events across receivers](id-tracks.md)
@@ -1622,6 +1630,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1508 · Transferring waveform search to one stereo tag](id-transfer.md)
 
 [T-1155 · Spectrum at matched depths](matched-phase.md)
+
+[T-2162 · Assigning four ungrouped marks to two prefixes](id-interleaveaudit.md)
 
 [T-1561 · Joining six annotated marks](id-stitch.md)
 
@@ -42588,6 +42598,11 @@ fast run length, break and history risk. Three errors compare history,
 +.10 and −.10. The four all-decision errors compare history, warning,
 always add and opposite warning. Switch rows give class, returns
 and denominators at one and three bins.
+
+## Before and after a large whale in the Gulf
+
+[T-2164 result](../theories/failed/gulf-males.md) · [Plan, programs and commands](gulf-males/README.md) · [S397G](../SOURCES.md#s397g-gulf-click-classes).
+Same ZIP as [Gulf presence](#gulf-presence), checked by hash.
 
 ## Gulf visits
 
