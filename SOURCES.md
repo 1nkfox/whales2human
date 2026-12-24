@@ -2431,6 +2431,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @katymyk · [#2087](https://github.com/DenisSergeevitch/whales2human/pull/2087) | [T-1401, third test](theories/failed/sea-floor.md) | Reuse Irvine, Mate, Palacios and Follett (2019), [S-GOC](#s-goc-gulf-of-california-depth-tags), CC0: depth and GPS of the four whales tagged on 27 March 2007, both files checked by hash. New: one box of NOAA NCEI's [S-ETOPO22](#s-etopo22-etopo-2022-sea-floor) for the floor under each hunt, and the same box of Sandwell, Becker and Smith's [S-SRTM15](#s-srtm15-srtm15-plus-sea-floor) for one check. Both fetched by a command in the replay guide and checked by hash. What the tag team found about the floor is taken from Irvine, Palacios, Urbán and Mate (2017). After review, 24 December: the quality of the fixes (`gps:hdop`, `gps:satellite-count`) read from the same GPS file for one check. No source rows and no chart cells published. |
 | 2026-12-23 | @kateryna-che · [#2256](https://github.com/DenisSergeevitch/whales2human/pull/2256) | [T-2256 A pause after a coda](theories/failed/coda-hush.md) | Reuse the click times and directions that [T-1171](theories/current/side-by-side.md) and [T-1415](theories/current/hawaii-coda-effect.md) made from NOAA PIFSC's 2017 towed array audio ([S08](#s08-hawaiian-array)): 4 and 42 tables, and 12 added recordings as a control, with their published hashes. T-1415's list supplies the encounters. No new source. The score read no audio. After review the four tables of T-1171 were made again from the 899 one-minute FLAC files that [beat-clicks.md5](experiments/beat-clicks.md5) lists, and are [here as text](experiments/coda-hush/clicks): click times and directions, no audio. A feasibility look at depth, pitch and acceleration of six tags of [S06](#s06-depth-and-posture) v2 for breaths was dropped before any score. No rows of S06 published. |
 | 2026-12-24 | @sergey-nechaev with Claude Code · [#2403](https://github.com/DenisSergeevitch/whales2human/pull/2403) | [T-2403 · Off-whale audit](experiments/off-whale-audit/README.md) | Reuse the 27 `prh` files of [S06](#s06-depth-and-posture), cut at the off times of T-1632 with two of them changed, and the inputs of the programs run again, each as its own page describes, mostly [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment) and [S429C](#s429c-click-times-of-tagged-sperm-whales). No external data redistributed. |
+| 2026-12-24 | @lari4 with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) | T-NNNN (source ledger) | New [SNNNNV](#snnnnv-virginia-days-in-2022-and-2024): two VACAPES annual progress reports by Engelhaupt, Aschettino and Engelhaupt, both PDFs hashed, deployment tables and group notes only. Addition to [S300Z](#three-tags-on-15-august-2010): Tables II.I and II.IV of the Oliveira thesis for `pm10_227a/b/c` and Table 2 of the Kather thesis, same files, both hashes rechecked. Reuse [S300E](#s300e-virginia-pair) for the third Virginia date, same file and hash. No recordings, positions or figures copied. No score. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5932,6 +5933,43 @@ for access only. DataCite and Zenodo searches for `pm25_127a`
 and `HDRVAPm155` returned no records. This search does not rule
 out an archive under other identifiers.
 
+## SNNNNV Virginia days in 2022 and 2024
+
+Amy Engelhaupt, Jessica M. Aschettino and Dan Engelhaupt, two earlier
+annual progress reports of the programme behind [S300E](#s300e-virginia-pair).
+Credit the field and acoustic audit teams, HDR and the U.S. Navy
+Marine Species Monitoring Program. Read on 24 December 2026 for
+deployment tables and group notes only. Unclear separate reuse terms.
+No figures, positions or recordings included.
+
+- [VACAPES Outer Continental Shelf Cetacean Study, Virginia Beach,
+  Virginia: 2022 annual progress report](https://navymarinespeciesmonitoring.us/application/files/8517/8784/0866/Engelhaupt_et_al._2023_-_OCS_VACAPES_2022_-_FINAL.pdf_safe.pdf)
+  (July 2023), SHA-256 `eeea1524ae45a135052fcfa466b7d9169cae49a3f101a90fe045f1daef091c4a`.
+  Table 2 (p. 17): SPLASH-10 on HDRVAPm118 from 30 May 2022 15:46 GMT
+  and on HDRVAPm119 from 16:02. Table 8 (p. 28): DTAG 321, `pm22_150a`,
+  on HDRVAPm119 from 16:02 to an estimated 20:41, 280 minutes.
+  Section 3.4 (p. 27): this whale was "seen in a group of three sperm
+  whales".
+- [VACAPES Offshore Cetacean Study, Virginia Beach, Virginia: 2024
+  annual progress report](https://navymarinespeciesmonitoring.us/application/files/5517/5754/1975/Engelhaupt_et_al._2025_-_OCS_VACAPES_2024_-_FINAL.pdf)
+  (May 2025), SHA-256 `607a163ff39607bbfbb4b39294a5f50661b97b5f05b69e426e4428235a77455c`.
+  Table 2 (p. 18): SPLASH10 on HDRVAPm149 from 13 March 2024 18:03 GMT
+  and on HDRVAPm146 from 18:43. Table 11 (p. 33): DTAG 345, `pm24_073a`,
+  on HDRVAPm149 from 13 March 18:03 to 14 March 14:54, 1,251 minutes.
+  Section 3.4 (p. 32): this whale "was seen for 2 days as part of a
+  loose aggregation of five to seven sperm whales". Section 4 (p. 36):
+  HDRVAPm146 "had been double-tagged", its DTAG did not release and
+  "The tag and data were unfortunately lost".
+
+On both days recovered sound exists for one whale only. The second
+whale carried a satellite tag with a depth sensor. The 2024 report
+gives dive summaries for these tags (Table 4, p. 18). Neither report says
+whether a depth series exists for the hours of the DTAG. Neither
+gives the distance between the two tagged whales, a clock comparison
+or access terms. These are documented days, not eligible encounters.
+With S300E the programme has three such dates: 30 May 2022,
+13–14 March 2024 and 7 May 2025.
+
 ## S300L Gulf depth series
 
 **Tiago A. Marques and Len Thomas**, University of St Andrews,
@@ -6744,6 +6782,28 @@ S101B ltab by tag and elapsed seconds, using B's half-second depth
 bins only to document outcomes. Use btab and S300A for checks
 of annotated starts and intervals. S300A does not cover the 2005
 pair. No claim that unannotated intervals were silent.
+
+### Three tags on 15 August 2010
+
+Added 24 December 2026 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN).
+Same Oliveira thesis file and SHA-256 as above, page images read.
+Table II.I (p. 25) lists three DTAGs on 15 August 2010: `pm10_227a`
+with 02:08 of recorded data ("always at the surface"), `pm10_227b`
+with 02:58 and `pm10_227c` with 05:58 (both "majority of time at
+the surface"). Table II.IV (p. 33) gives one resting period for each
+of the first two: 11:17–13:25 UTC for 227a and 11:26–14:24 UTC for
+227b. Each span is as long as that tag's recorded data. If the spans
+are the whole records, both tags were on from 11:26 to 13:25 UTC.
+
+The thesis does not state the start times, the clock offset, or
+whether the two tags were on different whales of one group. Table
+II.IV has no column for 227c: its data "were not included in this
+analysis because this animal was tagged with a different version of
+the Dtag (Dtag3)" (p. 24). Chapter IV (p. 67) notes that 227a "was
+not “vocal” during the whole time the Dtag was on". Kather's Table 2
+(p. 23, same file and SHA-256 as above) lists five coda tags of 2010
+and has no row for 227. No recordings are public. This is a lead for
+the holders, not an eligible encounter.
 
 ## S300T Time and depth at clicks
 
