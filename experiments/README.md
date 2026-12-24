@@ -2469,6 +2469,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2522 · Only one S01 rhythm and unit supports two repeat names on four later dates](id-paircoverage.md)
+
 [T-2510 · The paired rhythm advantage reverses without 5562](id-contextpairs.md)
 
 [T-2329 · Historical waveform review with one early link](id-weaksingle.md)
