@@ -117,7 +117,7 @@ def sums(codes, size, phases, level, same):
 def deal(codes, size, phases, rng, n, same):
     """The calls of a tag are dealt anew to its bouts, with same only among bouts of one phase."""
     out, phase_of = np.tile(codes, (n, 1)), np.repeat(phases, size)
-    for q in set(phases) if same else [None]:
+    for q in sorted(set(phases)) if same else [None]:
         at = np.flatnonzero(phase_of == q) if same else np.arange(len(codes))
         out[:, at] = rng.permuted(out[:, at], axis=1)
     return out

@@ -42,3 +42,7 @@ Made-up paces on the real bouts, 400 worlds each, 200 deals ([output](results/on
 | 0 | 1 | 1.00 | 1.00 | .01 |
 
 A first run with 100 worlds gave .12 and .14 in the first row. It used a slower version of the program, and with 400 worlds the rate is near the nominal .05.
+
+## Note after the score
+
+The order in which two stages were dealt was not fixed, so the random numbers differed between runs. It is fixed now. The table above is the first run. [The saved output](results/one-whale-planted.txt) is the repeatable one and differs by .03 or less in the rates of discovery, by .06 or less in the last column. In the score only p of part 2 moved, between .0010 and .0014.
