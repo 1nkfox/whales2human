@@ -90,6 +90,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2601](https://github.com/DenisSergeevitch/whales2human/pull/2601). No discovery changed. Two independent recounts of the [reply tests](theories/current/reply-power.md#an-independent-recount) are added. The first had 15 of 20 above the bar for a strong link and not 16, because T-264 had 4.7% / 5.2%. Its author withdraws the 5.2%: with 10,000 worlds it is 4.7% / 3.7%, so T-264 passes and 16 stands. The planned reading stays.*
 
+*Reviewed 2026-12-24 in [#2720](https://github.com/DenisSergeevitch/whales2human/pull/2720) by @weals-theater. No discovery changed. [T-2720](theories/current/reply-witness.md) limits the interpretation of simulated replies as whole exchanges. Recorded labels passed the checks. No new test of listener behavior or change to translation progress.*
+
 2026-12-23 · @AlexandrYZ · [#2099](https://github.com/DenisSergeevitch/whales2human/pull/2099) · No discovery changed. [T-2099](theories/failed/echo-spectrum.md) raised forecast error on echo-verified sources. The result does not revise shared course or depth and supplies no verified listener response. No progress check changed.
 
 2026-12-24 · @Shalimov04 · [#2615](https://github.com/DenisSergeevitch/whales2human/pull/2615). No discovery changed. [T02 · Gulf track end](theories/failed/gulf-slowing.md) lost to B history while both tracks were still present. The end of an angle track cannot establish that a whale stopped calling.
