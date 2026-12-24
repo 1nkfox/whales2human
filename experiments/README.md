@@ -2064,6 +2064,8 @@ The optional [encounter register](../tools/encounter-register.md) checks known o
 
 The optional [null bench](../tools/null-bench.md) measures how often a chance comparison finds something when nothing is there.
 
+The optional [affected-studies lookup](../tools/affected.md) lists the studies that a dataset error may have touched.
+
 The optional [cutoff check](../tools/cutoff-check.md) shows whether a forecast counts the event it predicts.
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
