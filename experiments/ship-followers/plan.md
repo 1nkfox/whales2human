@@ -135,4 +135,5 @@ The text above is as it was before the score. These notes come from the review a
 - **"About 30 km a day"** is the table of Straley and others (2014), where the medians of single whales run from 14 to 57 km a day inside the Gulf. Wild and others ([2024](https://doi.org/10.3389/fmars.2024.1394687)) give 33 km a day there.
 - **No fault that favours "no" was planted.** If the places with long gaps are alike for a reason of their own, the rule wrongly says "no" in 12 to 23% of made-up surveys with 30% followers ([output](review_worlds.txt)).
 - **The followers here are at the ship every day.** With 30% that follow for about two days, or are seen on half their days, the rule says "no" in 43% and 26%.
+- **The planned checks depend on the last two survey years**, as @DenisSergeevitch found. Pairs inside one section give 0.08 with all years, 0.17 without 2025 and 0.23 without 2023 and 2025 ([output](years.txt)). The day link stays below 0.10.
 - **The table can be made without T-2624** by [extract.py](extract.py), which gives the same bytes.

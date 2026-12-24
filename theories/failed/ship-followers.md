@@ -4,7 +4,7 @@
 
 **But most of this is place and year.** Some stretches of coast and some years are simply good. With these and distance taken out, stations one day apart are no more alike than stations three or more days apart. The extra is **−0.04** (range −0.18 to 0.14). By the rule fixed before the score, that is a **no**.
 
-**What is ruled out is narrow: 30 to 40% of the whales going along and being seen at the ship every day for many days.** Looser following could hide. If as many follow but stay for only about two days, or are seen at the ship on half of their days, the survey would look much like the real one.
+**What is ruled out is narrow: 30 to 40% of the whales going along and being seen at the ship every day for many days.** Looser following could hide. If as many follow but stay for only about two days, or are seen at the ship on half of their days, the survey would look much like the real one. So could fewer followers: one planned check, on pairs between two port calls, changes a lot when the last two survey years are left out ([below](#the-planned-checks-hang-on-the-last-two-surveys)).
 
 **Single whales do follow.** Two of eight tagged whales that stayed in these waters went north behind this very ship in 2007.
 
@@ -91,10 +91,31 @@ The long runs prove little by themselves. Six of 27 years have a run of 8 or mor
 
 | Check | Result |
 | --- | --- |
-| Without any one year | −0.07 to −0.01. No year carries it |
+| Without any one year | −0.07 to −0.01. No single year changes the verdict |
 | Without one of four sections, from the east | −0.01, −0.18, −0.01, **0.13**. Without the last, stations 81–76, the number would be "undecided": higher than in 95% of made-up surveys without following, and as low in 14% of those with 30% followers |
-| Only pairs between two port calls | 0.08. Followers give 0.30 to 0.35 on average, none give about 0 |
+| Only pairs between two port calls | 0.08, but unstable, see below. Followers give 0.25 to 0.35 on average, none give about 0 |
 | Only stations with damaged fish (296) | −0.03 |
+
+### The planned checks hang on the last two surveys
+
+@DenisSergeevitch counted 1998 to 2022 again from the NOAA files and found that the checks move when 2023 and 2025 are left out. We get the same numbers ([program](../../experiments/ship-followers/years.py), [output](../../experiments/ship-followers/years.txt)).
+
+| | All 27 years | Without 2025 | Without 2023 and 2025 |
+| --- | ---: | ---: | ---: |
+| Station-days, with whales | 888, 396 | 858, 384 | 825, 365 |
+| **Day link** (no below 0.10) | **−0.04** | **−0.01** | **0.02** |
+| Without one more year | −0.07 to −0.01 | −0.04 to 0.04 | −0.01 to 0.07 |
+| Without one section, from the east | −0.01, −0.18, −0.01, 0.13 | 0.09, −0.15, 0.10, 0.11 | 0.12, −0.10, 0.13, 0.14 |
+| **Only pairs between two port calls** | **0.08** | **0.17** | **0.23** |
+| Only stations with damaged fish | −0.03 | 0.10 | 0.12 |
+| The same, only between port calls | 0.00 | 0.24 | 0.26 |
+| Likeness 1 day apart | 0.13 | 0.13 | 0.14 |
+
+- **The verdict by the rule stays "no" in all three columns.**
+- **The check between ports is unstable.** Without the two years it is 0.23. Without following that comes up in 2 to 5% of made-up surveys. With 20 to 30% daily followers the mean is 0.21 to 0.26. So this check can no longer be read as support for "no". Without the two years it leans towards some following.
+- **Leaving out any of three sections** would then make the score "undecided".
+- **The likeness one day apart hardly moves.** With 20% daily followers it was as low as the real one in 1 of 1,000 made-up surveys without these years, with 30% in none.
+- 2025 is unusual. The ship fished every second or third station on the way out and the rest on the way back, so many neighbours were visited far apart in time. That makes it a useful year for this question, and one year has much weight.
 
 ## Other checks, after the score
 
@@ -133,19 +154,32 @@ python3 -I check.py TABLE REPORTS                # second count, no numpy
 python3 -I review_check.py TABLE REPORTS         # the reviewer's own count and the ranges, no numpy
 python3 -I review_worlds.py TABLE REPORTS        # the reviewer's made-up whales, about 2 min
 python3 -I plain.py TABLE REPORTS                # plain percentages when nobody follows, 40 s
+python3 -I years.py checks TABLE REPORTS         # planned checks without the last years, 1 min
+python3 -I years.py rows TABLE REPORTS           # writes the rows of 2023 and 2025
 ```
 
-Needs numpy and `pdftotext`. The programs check the SHA-256 of the inputs. How to get them: [sources](../../SOURCES.md#s2692l-longline-survey-ship-day-by-day).
+Needs numpy and `pdftotext`. The programs check the SHA-256 of the inputs. How to get them: [sources](../../SOURCES.md#s2692l-longline-survey-ship-day-by-day). NOAA's library refuses some automated downloads of the 2023 and 2025 reports. The dates and whale stations we read from them are in [stations-2023-2025.csv](../../experiments/ship-followers/stations-2023-2025.csv), 63 rows.
 
 ## Checks
 
 The author's second program gives the same 888 and 396, the same counts in all three rows and the same −0.042 ([output](../../experiments/ship-followers/check.txt)). The number of whale stations read from each report agrees with the number in its text in all seven.
 
-A second agent of the same model reviewed the study. It wrote its own program from the text of the plan and got the same counts and the same −0.042 ([program](../../experiments/ship-followers/review_check.py), [output](../../experiments/ship-followers/review_check.txt)). It did not recompute the checks without a section, inside sections and on damaged fish. **No person has checked this page yet.**
+A second agent of the same model reviewed the study. It wrote its own program from the text of the plan and got the same counts and the same −0.042 ([program](../../experiments/ship-followers/review_check.py), [output](../../experiments/ship-followers/review_check.txt)). It did not recompute the checks without a section, inside sections and on damaged fish.
+
+@DenisSergeevitch [recounted](https://github.com/DenisSergeevitch/whales2human/pull/2692#pullrequestreview-6498578066) 1998 to 2022 from the NOAA file and reports: 825 station-days, 365 with whales, day link 0.02. That agrees with our program on those years. The full score with 2023 and 2025, and this version of the page, have not been checked by a person.
 
 ## Changed after review
 
 24 December 2026. The score and the verdict by the rule are unchanged. The wording is narrower.
+
+From the review by @DenisSergeevitch:
+
+- Every planned check is now also given without 2025, and without 2023 and 2025. The check between ports turned out unstable.
+- "The ship is not the reason" and "nothing is left" are withdrawn. They said too much.
+- The source entry and the step that makes the table are now here, and no longer only in [#2624](https://github.com/DenisSergeevitch/whales2human/pull/2624).
+- The dates and whale stations of 2023 and 2025 are posted.
+
+From the review by a second agent:
 
 - The first version said of stations three or more days apart "it is the same: 60% and 40%" and "the ship is not the reason". The plain table does not show that. The gap is 31 points against 19.
 - It gave "one whale in twenty could hide" without saying that this holds only for whales at the ship every day.
