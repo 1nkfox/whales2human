@@ -60,7 +60,7 @@ Backwards, "strangers" are often companions about to part (at least 24 of 91 ste
 | Never seen within 20 km before (24 steps, 8 meetings) | +0.65 (+0.24 to +0.82) | .002 |
 | The same without 2011 (15 steps, 7 meetings) | +0.58 (+0.04 to +0.87) | .01 |
 
-- **Eight of 13 meetings agree and five do not.** In 2002 all five do. In 2003 it is two of five.
+- **Eight of 13 meetings are above zero, one of them barely (+0.09), and five are below.** In 2002 all five are above. In 2003 it is two of five.
 - **One meeting is long.** In 2011 two groups travelled 2 to 19 km apart for six days (+0.88). I had seen those distances before the plan, which says so.
 - **One meeting is a reunion of companions.** The [project's own report](https://espis.boem.gov/final%20reports/4444.pdf) (page 164) says that whale 2505655 stayed 46 days with a family group it calls unit A, moved up to 368 km away, and met it again some weeks later. That second meeting, six steps from 4 to 7 September 2002, counts here as one of strangers. Without it the verdict is still undecided.
 - **In favour of the headline:** pairs never seen near each other before agree no less. So it does not rest on old company only. "Never seen" covers only the days on which both tags reported.
