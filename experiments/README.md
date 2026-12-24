@@ -15965,7 +15965,7 @@ python -I experiments/way_down_prefix.py "$D/S19A/retag.csv" "$D/S06"
 python -I experiments/way_down_prefix_check.py "$D/S19A/retag.csv" "$D/S06"
 ```
 
-Expect the centered gate to recover 196 5R1 calls overall and 183/333 down versus 0/91 up at 60–250 m. The prefix comparison is 184/333 down versus 0/90 up. The primary duplicate rule removes both views of all 51 pairs (102 views), including 74 views from 2014-04-29; a post-hoc one-view-per-call sensitivity gives 204/356 down versus 0/91 up (centered) and 205/356 versus 0/90 (prefix). The non-overlapping prior interval `[t−20,t−10]` gives 185/336 down versus 0/87 up on the same 511 primary events; seven dates have both directions, with six favouring down and one tie. [Report](way-down-prefix-report.md) gives date counts and limitations; no source rows or raw sensor traces are included.
+Expect the centered gate to recover 196 5R1 calls overall and 183/333 down versus 0/91 up at 60–250 m. The prefix comparison is 184/333 down versus 0/90 up. The primary duplicate rule removes both views of all 51 pairs (102 views), including 74 views from 2014-04-29; a post-hoc one-view-per-call sensitivity gives 204/356 down versus 0/91 up (centered) and 205/356 versus 0/90 (prefix). The non-overlapping prior interval `[t−20,t−10]` gives 185/336 down versus 0/87 up on the same 511 primary events. Six of seven dates with both directions favour down when tags are pooled, including two contrasts across tagged whales. Of seven tags with both directions, four favour down and three tie at zero. [Report](way-down-prefix-report.md) gives date and tag counts and limitations; no source rows or raw sensor traces are included.
 
 ## Side by side at depth
 

@@ -31,7 +31,7 @@ The centered reproduction gate recovered **196 5R1 calls** overall, with 193/378
 
 The prefix interval `[t−10,t]` shares exactly half of the centered interval `[t−10,t+10]`. Of the 333 centered-down calls, 332 remain prefix-down and one becomes other. To use one view per duplicated call, a post-hoc sensitivity keeps the lexicographically earlier normalized tag from each of the 51 pairs. This restores 23 matched-depth calls, for **534** total: centered **204/356 down** and **0/91 up**; prefix-only **205/356 down** and **0/90 up**. The 2014-04-29 group reappears with 14 band calls (12/14 centered-down 5R1, 0 up); 2015-03-02 supplies 58 of the 91 up calls. The one-view choice is a deterministic sensitivity, not a newly independent sample.
 
-A second post-hoc test labels movement from the non-overlapping preceding interval `[t−20,t−10]`, using the same 10-second median/speed rules and cutoffs. All 511 primary matched-depth calls have that interval available. It gives **185/336 down (55.1%) versus 0/87 up**, with 88 other. Seven calendar dates contain both directions: six have a higher 5R1 rate down and 2016-04-12 ties at zero.
+A second post-hoc test labels movement from the non-overlapping preceding interval `[t−20,t−10]`, using the same 10-second median/speed rules and cutoffs. All 511 primary matched-depth calls have that interval available. It gives **185/336 down (55.1%) versus 0/87 up**, with 88 other. Pooling tags within date, seven dates contain both directions. Six have a higher 5R1 rate down and 2016-04-12 ties at zero. Two of the six pool the 5R1 calls and all up calls from different tagged whales.
 
 | Date with both non-overlap directions | Down 5R1 / calls | Up 5R1 / calls |
 | --- | ---: | ---: |
@@ -43,7 +43,21 @@ A second post-hoc test labels movement from the non-overlapping preceding interv
 | 2016-04-12 | 0/29 | 0/6 |
 | 2016-05-12 | 15/16 | 0/7 |
 
-For comparison, the centered and overlapping-prefix labels on 2016-04-12 are both 0/29 down versus 0/8 up; the non-overlap subset has six up calls because it requires 20 seconds of prior coverage. Both post-hoc sensitivities passed the independent recount. They do not establish transfer or create inferential tests.
+The [follow-up review](https://github.com/DenisSergeevitch/whales2human/pull/1974#pullrequestreview-6489534909) identified the source of the two fewer up calls on 2016-04-12. All 38 band calls have the full prior interval. With the non-overlap labels, two of the eight overlapping-prefix up calls (sw103a at 3,518.4 and 3,522.6 s on the tag clock) become other. All 29 down calls remain down. The three non-overlap other calls include the two reclassified events and one already labeled other.
+
+The same review examined which tags supplied the pooled contrasts. On 2015-03-19 all seven 5R1 calls were down on sw078c. All four up calls were on sw078b, which had 0/2 5R1 down. On 2015-04-10 all nine 5R1 calls were down on sw100b. All ten up calls were on sw100a, which had 0/9 5R1 down. Both dates therefore favour down in the pooled tally, while the tags with both directions tie at zero.
+
+| Tag with both non-overlap directions | Down 5R1 / calls | Up 5R1 / calls |
+| --- | ---: | ---: |
+| sw061b | 38/61 | 0/58 |
+| sw078b | 0/2 | 0/4 |
+| sw091a | 29/30 | 0/1 |
+| sw100a | 0/9 | 0/10 |
+| sw103a | 0/29 | 0/6 |
+| sw114b | 7/7 | 0/1 |
+| sw133a | 15/16 | 0/7 |
+
+The same-tag tally is four favouring down and three ties at zero. Two of the four favouring tags, sw091a and sw114b, contribute one up call each. The independent recount reproduced both sensitivities and the tag-level breakdown. They describe the same spent calls.
 
 ## Method and replay
 
