@@ -1,4 +1,4 @@
-# T-NNNN · Would the method of T-1773 find a proven heart?
+# T-2476 · Would the method of T-1773 find a proven heart?
 
 [Result](../../theories/current/heart-control.md) · [Plan](plan.md) · [Saved output](results/)
 

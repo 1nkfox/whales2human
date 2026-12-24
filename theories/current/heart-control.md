@@ -1,8 +1,8 @@
-# T-NNNN · Would the method of T-1773 find a heart that is known to be one?
+# T-2476 · Would the method of T-1773 find a heart that is known to be one?
 
 **Yes, in a blue whale.** The method that found a beat of 11 to 16 a minute in resting sperm whales ([T-1773](sleeping-heart.md)) was run without any change on an open record in which others had read the heart. At the same 10 samples a second it gave the right rate, within 10%, in **33 of 41 stretches (80%)**. The plan asked for 70%, and luck gives 26%. From stretch to stretch its rate follows the true one with a rank correlation of +.90. **This shows that the method can read a whale's heart. It does not show that the beat of the sperm whales is one.**
 
-2026-12-24 · planned test held · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · control for [T-1773](sleeping-heart.md) · [Plan](../../experiments/heart-control/plan.md) in [aa9254b](https://github.com/boris-timofeenko/whales2human/commit/aa9254b711c656a0f066e880f0697d4be90bcc21), before the method was run on this record · [Output](../../experiments/heart-control/results/)
+2026-12-24 · planned test held · @boris-timofeenko · [#2476](https://github.com/DenisSergeevitch/whales2human/pull/2476) · control for [T-1773](sleeping-heart.md) · [Plan](../../experiments/heart-control/plan.md) in [aa9254b](https://github.com/boris-timofeenko/whales2human/commit/aa9254b711c656a0f066e880f0697d4be90bcc21), before the method was run on this record · [Output](../../experiments/heart-control/results/)
 
 ## Why ask
 
