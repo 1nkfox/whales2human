@@ -22587,6 +22587,20 @@ Expect 337 primary cases, 54 sharp and 37 sevens across six scored dates. Equal-
 
 The third command reuses the frozen cohort and scorer for the post hoc review checks. Expect 51/337 calls with a prior same-role proxy with seven or more visible marks, 31 on 2 March, and 18/37 sevens without one. Equal-date Brier loss is .068978305 with log gap 3 added to the frozen baseline and .067555160 with log gap 3 and sharpness, a gain of +.001423144 beyond log gap 3. The frozen contrast gains +.002877102 after deleting 31 March and refitting.
 
+## W04 history order beyond fourth-click sharpness
+
+[Plan](w04-two-prior-sequence-plan.md) · [Result](../theories/current/w04-two-prior-sequence.md) · [S01](../SOURCES.md#s01-dominica-dialogues) · PR [#1966](https://github.com/DenisSergeevitch/whales2human/pull/1966)
+
+Use the same pinned S01 dialogue CSV and seven W04 launch views. The scorer compares pace-only, W04 sharpness, latest same-role history, ordered two-call history, and an unordered pair on one complete two-history cohort. History models all include the sharp flag in the frozen comparison. It holds out whole calendar dates and uses a 500 ms as-of onset timeout. Both programs verify the S01 SHA-256; the checker rebuilds timestamps with rational arithmetic and fits via coordinate descent.
+
+```sh
+python3 -I experiments/w04_two_prior_sequence.py "$D/S01/sperm-whale-dialogues.csv" --cases
+python3 -I experiments/w04_two_prior_sequence_check.py "$D/S01/sperm-whale-dialogues.csv" --cases
+python3 -I experiments/w04_two_prior_sequence_review.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 309 calls on six scored dates, 43 sharp openings and 29 seven-mark outcomes. Ordered history gains .000271 Brier over the latest-only model and .001723 over the unordered pair; both date-bootstrap intervals include zero. The result is unresolved. The review replay independently verifies all six date-omission refits and four flag ablations. Omitting March 19 or March 31 favors latest-only. The case option prints derived predictions and source line locators; the repository does not bundle source rows.
+
 ## W04 stepwise continuation contrast
 
 [Plan](w04-step-hazard-plan.md) · [Result](../theories/failed/w04-seventh-spike.md) · [S01](../SOURCES.md#s01-dominica-dialogues).

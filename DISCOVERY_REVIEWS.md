@@ -411,6 +411,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699). No discovery changed and the progress bar is unchanged. [A map of dialects inside clans](theories/failed/dialect-map.md) shows no clear change with distance.*
 
+*Reviewed 2026-12-23 in [#1966](https://github.com/DenisSergeevitch/whales2human/pull/1966) by @SeiOkami. No discovery changed. The [W04 history-order comparison](theories/current/w04-two-prior-sequence.md) holds opening gaps and the sharp flag fixed. On 309 calls across six reused dates, Brier gains were +.000271 against latest-only and +.001723 against unordered history. Both date intervals cross zero. The review refits favor latest-only after omitting March 19 or March 31. The verdict remains unresolved.*
+
 2026-12-24 · @SeiOkami · [#2512](https://github.com/DenisSergeevitch/whales2human/pull/2512) · No discovery changed. The [registered cross-type comparison](theories/failed/file-shape-transfer.md) raised error against zero relative-gap shift on reused S782M recordings. The duration-rank result addresses a separate comparison.
 
 2026-12-23 · @weals-theater · [#1887](https://github.com/DenisSergeevitch/whales2human/pull/1887) · No discovery changed. [An intervening opening cut error in the returning role’s unevenness by 6% on seven reused dates](theories/current/uneven-return.md). A post hoc earlier-role control weakens the case for a specific current opening. No listener response is established.
