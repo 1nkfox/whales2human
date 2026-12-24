@@ -26,4 +26,15 @@ python -I experiments/contrast/area_year.py "$D/S02.csv"
 python -I experiments/contrast/area_year_check.py "$D/S02.csv"
 ```
 
-The pinned runs retain 22,793 rows in 293 blocks (101 exchangeable), with 44 estimable clan × click-count cells. The primary 20,000-draw result is ratio 1.03528674, `p = 0.00909955`; the independent 5,000-draw result is 1.03508993, `p = 0.00879824`. Both print every clan × click-count eligibility/term count and same-draw omission diagnostics. This is an exploratory same-table conditional comparison, not a new-ocean replication.
+The pinned runs retain 22,793 rows in 293 blocks (101 exchangeable), with 44 estimable clan × click-count cells. The primary 20,000-draw result is ratio 1.03528674, `p = 0.00909955`; the independent 5,000-draw result is 1.03508993, `p = 0.00879824`. Both print every clan × click-count eligibility/term count and same-draw omission diagnostics. This is an exploratory conditional comparison on the reused S02 catalogue.
+
+### Post-score cap sensitivity
+
+[Review comparison and results](results/area_year.txt). Use the same pinned CSV. The primary replay needs NumPy and the separate check needs only the standard library. Tested on Python 3.11.9 and NumPy 1.26.4.
+
+~~~sh
+python -I -X utf8 experiments/contrast/area_year_caps.py "$D/S02.csv"
+python -I -X utf8 experiments/contrast/area_year_caps_check.py "$D/S02.csv"
+~~~
+
+Expect 194 observed used types and 188 nearest terms. The two capped ratios are 0.9087 and 0.9442 (separate calculation 0.9094 and 0.9446). Both cap methods average about 184.3 selected entries because some cells fall below quota in every draw.
