@@ -49,4 +49,4 @@ The score of T-1978 is 1 if whales of one day always share a pace and 0 if they 
 
 One cell of the table above was read wrongly from the check: for the tests together, long tails count too, beside uneven and very uneven. The program applied the rule as written, and the range is the same with or without it.
 
-The words "its real days differ more than those of any made-up world" about test 1 said too much. Its drawn range is wider than in any made-up world. A direct measure of how uneven the days are does not set test 1 apart.
+The words "its real days differ more than those of any made-up world" about test 1 said too much. Drawn ranges as wide as its own are rare, in at most 9.4% of worlds of any kind, so none passes the cut of 10%. The cause is unknown. A direct measure of how uneven the days are does not set test 1 apart.
