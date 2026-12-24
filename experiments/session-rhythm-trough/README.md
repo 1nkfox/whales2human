@@ -24,6 +24,14 @@ Separately averaged shoulder-minus-middle margins were −21.98 and −5.00 poin
 - The three descriptive span bins (<.80 s, .80–<1.20 s, ≥1.20 s) give −43.28, −2.37 and 0.00 points in EC1 (35, 19 and 13 dates) and +2.74, +3.70 and 0.00 in Watkins (5, 8 and 5 dates). The minimum 20-coda stratum rule was reapplied, changing the included dates and groups. These checks leave duration and sampling as plausible explanations for the contrast.
 - EC1 retained 5,692 of 8,719 rows before duplicate screening. The screen removed 380 potentially repeated records and the stratum floor removed 434. Watkins retained 1,296 of 32,286 S19 rows before those screens, which removed 10 and 17. Near copies can be true repeats. The original totals include rows from other regions or clans, other periods and other click counts.
 
+## Reproducing the sensitivity checks
+
+An [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2435#pullrequestreview-6494556992) matched the native estimates and both archive decisions. Its week intervals were −32.39 to −17.65 points for EC1 and +7.25 to +19.47 for Watkins. The plan fixes the seed but leaves the draw order unspecified. For each archive the scorer starts a fresh Python `Random(176265)` and uses `choices` on ISO weeks in chronological order. Each selected week contributes all its dates with multiplicity. The separate native check reproduces that draw sequence.
+
+Calibration starts a fresh `Random(176266)` per archive. One stream supplies both simulated categories and week resamples across the planted, flat and changing-shoulder settings, in that order. In 200 trials per setting both calculations gave 200, 0 and 0 passes in EC1. In Watkins the scorer gave 199, 0 and 0, and the recount gave 200, 0 and 1. Both met the calibration criteria.
+
+The scorer keeps membership fixed and uses decimal half-up rounding at 1 ms. It rounds gaps directly in one check. In the other four it sets the first click to 0, 0.25, 0.50 or 0.75 ms, accumulates the original gaps, rounds all five arrival marks including the first, then takes successive differences. The recount found upper endpoints of −25.13 and +13.05 points, compared with −25.08 and +13.03 here. The lower endpoints agreed. The cause of the small difference remains unresolved. Every variant preserved the sign in each archive.
+
 ## Reproduce
 
 Use [S01](../../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` from Sharma et al., Project CETI and DSWP, and [S19](../../SOURCES.md#s19-idcall-watkins-and-balearic-codas) `IDcallR_SpermWhaleCodas.csv` v2 from Hersh et al. and the Watkins/WHOI archive. Retrieve originals using the ledger links and substitute local paths. Each command checks the full source hash against the [plan](plan.md). Separate table terms are unclear and source rows are kept outside the repository. No source material is bundled.
