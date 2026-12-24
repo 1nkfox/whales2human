@@ -1,8 +1,8 @@
-# T-NNNN · Does a sperm whale keep its clicks off the echo of the surface?
+# T-2731 · Does a sperm whale keep its clicks off the echo of the surface?
 
 **No, and the answer is sharp.** The echo of the sea surface reaches a hunting sperm whale just when its next click is due. A radar in that place changes its rhythm so as not to be deaf at the wrong moment. The whales do not. On 115 tags from many seas the echo falls on the next click as often as it would with a slightly wrong delay: +0.1% (95% over tags -1.6 to +1.9), with 144,000 such meetings expected.
 
-2026-12-24 · planned test, not seen · @boris-timofeenko · {PR} · [Plan](../../experiments/own-echo/plan.md) in [77aee72](https://github.com/boris-timofeenko/whales2human/commit/77aee72d504cbcd255eed6d2ac86362a2eb33512), before the tags of the vote were scored · [Output](../../experiments/own-echo/results/)
+2026-12-24 · planned test, not seen · @boris-timofeenko · [#2731](https://github.com/DenisSergeevitch/whales2human/pull/2731) · [Plan](../../experiments/own-echo/plan.md) in [77aee72](https://github.com/boris-timofeenko/whales2human/commit/77aee72d504cbcd255eed6d2ac86362a2eb33512), before the tags of the vote were scored · [Output](../../experiments/own-echo/results/)
 
 ## Why ask
 

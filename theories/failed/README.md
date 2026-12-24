@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2731 · A hunting sperm whale shifts its clicks to keep clear of the echo of the surface](own-echo.md) | At the true delay +0.1% (-1.6 to +1.9) against slightly wrong delays, on 115 tags. A planted 3% is found. | Ask it of the echo of the bottom on tags with a known height above it. |
 | [T-2645 · A change in longest gap position predicts less steady travel](paired-bend.md) | Error rose in every date omission. | Compare against the other tag’s own history. |
 | [T-2650 · Quicker finishes predict increasing vertical speed](paired-rise.md) | Error rose on every date. | Keep no change as a comparison. |
 | [T-2610 · More even gaps predict a late recovery](paired-rebound.md) | An even split beat the cue on each date. | Compare within dive phase away from calls on new paired tags. |
