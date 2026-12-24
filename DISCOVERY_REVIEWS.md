@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-24 in [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498). No discovery changed and the progress bar is unchanged. [The beat of resting humpbacks](theories/current/hump-heart.md): a planned prediction about the heartbeat of [T-1773](theories/current/sleeping-heart.md) held in another kind of whale. No call between whales.*
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*

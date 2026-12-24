@@ -1,8 +1,8 @@
-# T-NNNN · The same beat in resting humpback whales
+# T-2498 · The same beat in resting humpback whales
 
 **The method that found a beat in resting sperm whales finds one in resting humpbacks, where the rate of the heart is known, and the rate fits.** 16 of 56 still stretches hold a beat (29%, tags without a whale 2%), and it runs at 9 to 14 a minute in most of them. Electrocardiograms of other humpbacks give 11 to 14 in calm dives of three whales and 15 between the breaths of a resting one. This is a third kind of whale in which the small push looks like the heart. It is no proof, since none of these humpbacks wore an electrode.
 
-2026-12-24 · planned prediction held, with one doubt from the second program · 11 whales · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1773](sleeping-heart.md) and [#2476](https://github.com/DenisSergeevitch/whales2human/pull/2476) · [Plan](../../experiments/hump-heart/plan.md) in [a09be90](https://github.com/boris-timofeenko/whales2human/commit/a09be90751796fd431449ea09466490cd53b3811), before any rate was computed on a humpback · [Output](../../experiments/hump-heart/results/)
+2026-12-24 · planned prediction held, with one doubt from the second program · 11 whales · @boris-timofeenko · [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498) · follows [T-1773](sleeping-heart.md) and [#2476](https://github.com/DenisSergeevitch/whales2human/pull/2476) · [Plan](../../experiments/hump-heart/plan.md) in [a09be90](https://github.com/boris-timofeenko/whales2human/commit/a09be90751796fd431449ea09466490cd53b3811), before any rate was computed on a humpback · [Output](../../experiments/hump-heart/results/)
 
 ## Result
 
@@ -48,4 +48,4 @@ The smaller the whale, the faster the beat, as hearts do. Three kinds are no law
 
 ## Credit
 
-Tags: **Ari Friedlaender** and field team, in the BEBE archive of Benjamin Hoffman and colleagues, [S2474H](../../SOURCES.md#s2474h-humpback-tags-of-the-antarctic-peninsula). Heartbeats by electrode: **Ashley Blawas** and colleagues, [SNNNNE](../../SOURCES.md#snnnne-heartbeats-of-rorquals). Tags without a whale: [S06](../../SOURCES.md#s06-depth-and-posture). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Tags: **Ari Friedlaender** and field team, in the BEBE archive of Benjamin Hoffman and colleagues, [S2474H](../../SOURCES.md#s2474h-humpback-tags-of-the-antarctic-peninsula). Heartbeats by electrode: **Ashley Blawas** and colleagues, [S2498E](../../SOURCES.md#s2498e-heartbeats-of-rorquals). Tags without a whale: [S06](../../SOURCES.md#s06-depth-and-posture). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.

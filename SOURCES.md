@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @boris-timofeenko · [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498) | [T-2498 The beat of resting humpbacks](theories/current/hump-heart.md) | Acceleration and depth of 21 humpback tags in [S2474H](#s2474h-humpback-tags-of-the-antarctic-peninsula), whose entry comes with [#2474](https://github.com/DenisSergeevitch/whales2human/pull/2474). Rates by electrode of four humpbacks in [S2498E](#s2498e-heartbeats-of-rorquals). Tags without a whale in [S06](#s06-depth-and-posture). No source rows published. |
 | 2026-12-23 | @loglapa · [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875) | [T-1875](theories/current/level-switch.md) | Reuse [Marques S429C](#s429c-click-times-of-tagged-sperm-whales) pm13_061a/b times and marked depths for reversal forecasts and [Guerra et al. S-PAIR-RECORDS](#s-pair-records-deployment-inventories) via [#1018](theories/current/paired-records.md) for male identification and nominal offset. Local analysis only. [Archive screen and commands](experiments/level-switch-archives.md) use [S1230D](#s1230d-dataset-search) public metadata, the William A. Watkins collection at MBLWHOI Library (RN 91818–91823, 1991) and NOAA Fisheries’ 4 August 2025 field report for coverage only. No media or sensor records redistributed. |
 | 2026-12-23 | @loglapa · [#1951](https://github.com/DenisSergeevitch/whales2human/pull/1951) | [T-1951 Gulf layer](theories/current/gulf-layer.md) | Reuse [Marques S429C](#s429c-click-times-of-tagged-sperm-whales) clall.txt at pinned hash, SWSS field, DTAG and annotation teams, sw03_165a/b times and depths for matched approach. [Madsen S400M](#s400m-air-gun-timing) wear via [#1001](theories/failed/gulf-wear-limits.md), [Miller S174G](#s174g-gulf-trio) exposure and [Ward S180C](#s180c-gulf-clocks) clock alternative via [#180](theories/failed/gulf-click-clock.md). [Archive audit](experiments/gulf-coverage.md) compares OpenAlex title and location metadata for Mark P. Johnson’s [WHOAS profiles](#two-profiles-on-a-date) and checks DataCite identifiers. No profile contents used or source rows redistributed. |
 | 2026-12-23 | @loglapa · [#1967](https://github.com/DenisSergeevitch/whales2human/pull/1967) | T-1967 · [Gulf bend](theories/failed/gulf-bend.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) Marques supplement and SWSS teams’ 239a/b mark counts and depth bends, [S174G](#s174g-gulf-trio) field durations and dive counts, [S180C](#s180c-gulf-clocks) Ward et al. tag-on times and [S344J](#s344j-simultaneous-tags) simultaneous deployment context via #1196. [Archive screen](experiments/gulf-bend-archive.md) uses [WHOAS metadata](#two-profiles-on-a-date), [OpenAlex W7210076604](https://openalex.org/W7210076604) and DataCite for coverage. No raw redistribution. |
@@ -8625,6 +8626,14 @@ Abstracts read, results cited, no data used.
 - **James J. Finneran, Ryan Jones, Jason Mulsow, Dorian S. Houser and Patrick W. Moore** (2018). [Jittered echo-delay resolution in bottlenose dolphins](https://doi.org/10.1007/s00359-018-1309-6), *Journal of Comparative Physiology A*, CC BY 4.0.
 - **James J. Finneran, Madelyn G. Strahan, Jason Mulsow and Dorian S. Houser** (2023). [Effects of echo phase on bottlenose dolphin jittered-echo detection](https://doi.org/10.1121/10.0019717), *JASA*.
 - **Stuart D. Ibsen, Mark W. Muller, Whitlow W. L. Au, Paul E. Nachtigall and Marlee Breese** (2013). [Discrimination of phase altered targets by an echolocating Atlantic bottlenose dolphin](https://doi.org/10.1121/1.4770250), *JASA*.
+
+## S2498E Heartbeats of rorquals
+
+**Ashley Blawas** and colleagues (2026), data for "Sprint-like cardiac dynamics support repeated acrobatic lunges in foraging rorqual whales", [Stanford Digital Repository gc221hc9325](https://purl.stanford.edu/gc221hc9325), CC BY 4.0. The study is [in PNAS](https://doi.org/10.1073/pnas.2613082123).
+
+One row for each of 15,945 heartbeats of five blue whales and four humpbacks by electrode, with rate, depth and posture. SHA-256 of the table used begins ca9499d6e55e.
+
+- [T-2498](theories/current/hump-heart.md) takes from it the rate to expect in calm dives of humpbacks.
 
 ## S1850K Killer whale tags
 
