@@ -185,6 +185,8 @@ See [T-2342](../theories/failed/coda-weight-transfer.md#reproduce) for the repla
 
 See the [stereo tail steering replay](../theories/current/stereo-tail-steering.md#replay-and-scope) for the S07 delay contrast, pinned inputs and independent check.
 
+See the [alternative surface echo replay](../theories/current/coherent-surface-alias.md#coverage-and-replay) for the Azores MAT release and independent check.
+
 ## S19A and S06 paired-tag listing coverage
 
 See the [paired-tag listing coverage replay](listing-disjoint/README.md#timing-limit-and-replay) for a clock fitted outside each test cell and a separate recount.
@@ -1668,6 +1670,10 @@ The scorer's post hoc refit bound on the later timing contrast is −.00022056.
 No manual selection. An independent standard-library replay from source
 during development agreed on enrollment, primary gains and the bound.
 Both used the same recordings.
+
+## Morse timing across three codas
+
+[#2356](https://github.com/DenisSergeevitch/whales2human/pull/2356) · [Plan](morse-timing/plan.md) · [Inputs and replay](morse-timing/README.md) · [Result](../theories/failed/morse-timing.md)
 
 ## T-1885 · Does reversing a coda create a plausible different form more often than scrambling it?
 
@@ -5316,6 +5322,10 @@ python3 -I experiments/fourth_extension.py --by-date
 The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any command to change it. The self-test checks date exclusions, duplicate views, ties, the 1.15 limit, suffix changes, padding and overflow. It checks the three actual overflow rows when S05 is present. The full replay requires all five files.
 
 Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
+
+## T02 · One broadcast or two?
+
+[Pressure-only decisions and replay](second-drive/README.md) · [Two-buoy check](second-drive/pairing.txt). Four channels mistook two pieces of a single transmission for separate broadcasts in 14/40 cases on November 26.
 
 ## Four-buoy travel bound
 
@@ -21341,6 +21351,8 @@ all eight directions.
 [T-1596 replay](../theories/failed/buzz-band-exit.md#reproduce) · [Plan](buzz-band-exit-plan.md) · Training on 2005/2017 and testing on 2019 pairs.
 
 ## Buzz copy scale
+
+[Elapsed onset lag coverage audit](buzz-lag-coverage/README.md) on exact tagged buzz starts from the 2017 pairs, with the 2005 trio as a sensitivity.
 
 [T-339](../theories/failed/buzz-copy.md) · [Plan and decision log](buzz-copy-plan.md)
 · [Scorer](buzz_copy.py) · [Independent recount](buzz_copy_check.py).

@@ -315,6 +315,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1762](https://github.com/DenisSergeevitch/whales2human/pull/1762). No discovery changed and the progress bar is unchanged. [Rhythms of three oceans](theories/current/rhythm-universals.md) often end with a long last gap in the Pacific and the Mediterranean, not in the usual calls of the Caribbean clan EC1 (corrected after review). Separate shared rhythms are not shown, though the frozen rule passed. Hunting clicks also end with a late last click, by about 6%.*
 
+*Reviewed 2026-12-23 in [#2356](https://github.com/DenisSergeevitch/whales2human/pull/2356). No discovery changed. [Morse timing across three codas](theories/failed/morse-timing.md) fits at most four mixed triples in 1,726 on reused data. A timing match cannot establish a message.*
+
 *Reviewed 2026-12-23 in [#2051](https://github.com/DenisSergeevitch/whales2human/pull/2051) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. The [S07 ambient-only negative control](theories/failed/ambient-context.md) failed to reproduce `Focal` labels from a fixed pre-click window: equal-component Brier gain `−0.0058445` on 164 eligible rows, with 89/149 overlap components improved. One reused date; no identity or listener claim.*
 
 2026-12-23 · @weals-theater · [#1885](https://github.com/DenisSergeevitch/whales2human/pull/1885) · No discovery changed. [Only five of 2,381 reversed calls fit another type as closely as the original](theories/failed/reversed-forms.md). The prediction failed on reused data.
@@ -436,6 +438,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481). No discovery changed and the progress bar is unchanged. [Magnetic storms](theories/failed/magnetic.md) showed no link with call length or number of clicks on 383 dates.*
 
+2026-12-23 · @SeiOkami · [#2349](https://github.com/DenisSergeevitch/whales2human/pull/2349) · No discovery changed. [Surface-echo alternatives](theories/current/coherent-surface-alias.md) fit 29 of 1,736 potential prey tracks at every mark with one alternative sequence, compared with 280 tracks with separate assignments. The one previously studied whale leaves physical echo origin unresolved.
+
 *Reviewed 2026-12-22 in [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507). No discovery changed and the progress bar is unchanged. [Codas on drifting buoys off California](theories/current/california-codas.md) are not shown: nine blind-marked leads, at most two in one encounter against four needed. A second reader was more generous, so the question stays open.*
 
 *Reviewed 2026-12-22 in [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651). No discovery changed and the progress bar is unchanged. [Click pace off Monterey](theories/current/monterey-pace.md): on reserved years the pace of click trains stayed alike for 2 to 6 hours within a visit (101 of 114 visits, p .00005) and less so a day later. One hydrophone cannot say whether one whale keeps its pace, and no person has checked the clicks, so this is not entered as a finding about whales.*
@@ -447,6 +451,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1745](https://github.com/DenisSergeevitch/whales2human/pull/1745). No discovery changed and the progress bar is unchanged. The [W01](discoveries/closing.md), [W02](discoveries/dive.md) and [W04](discoveries/fourth-click.md) pages now state the selection rules that [#1449](experiments/from-words/README.md#what-to-change-in-the-texts) found missing. No published number changed.*
 
 *Reviewed 2026-12-22 in [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404). No discovery changed and the progress bar is unchanged. [Endings of calls](theories/failed/ending-change.md) did not change with another whale's call, and a link with the caller's own descent was not established after a control for its earlier movement. Endings of others did not forecast the listener.*
+
+2026-12-23 · @SeiOkami · [#2352](https://github.com/DenisSergeevitch/whales2human/pull/2352) · No discovery changed. [The elapsed-onset audit](experiments/buzz-lag-coverage/README.md) finds that the two minute and onset definitions disagree on two reused 2017 deployments. The original association and the 2019 pair were outside the timing comparison.
 
 *Reviewed 2026-12-23 in [#2182](https://github.com/DenisSergeevitch/whales2human/pull/2182). No discovery changed and the progress bar is unchanged. The second program of [the null bench](tools/null-bench.md) now checks its input file, states its rule for voices with equal counts of codas and gives the same numbers on every run. No reading changes.*
 
@@ -2773,6 +2779,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#430](https://github.com/DenisSergeevitch/whales2human/pull/430). No discovery changed. The [T-244 replay](experiments/README.md#vowel-and-movement) needs ten sensor files. The four entries proposed for removal stay in the shared list. Other replays use the 091 hashes. The forecasts and movement estimates are unchanged.*
 
 2026-12-22 · @weals-theater · [#1127](https://github.com/DenisSergeevitch/whales2human/pull/1127). No discovery changed. [T-1127](theories/failed/coda-1127.md) These deterministic plane waves isolate geometric symmetry and rounding. They provide no evidence of a miswired recorder, actual directions or animal responses.
+
+*Reviewed 2026-12-23 in [#2351](https://github.com/DenisSergeevitch/whales2human/pull/2351) by @ERuban. No discovery changed. The [second-source check](theories/failed/second-drive.md) failed on digital mixtures. It establishes neither a caller nor a response and passes no progress check.*
 
 2026-12-22 · @weals-theater · [#1516](https://github.com/DenisSergeevitch/whales2human/pull/1516). No discovery changed. [T-1516](theories/failed/coda-1516.md) The short trend won about nine times in ten with and without the cue. A timing shift also improved the forecast. No evidence of a listener response.
 
