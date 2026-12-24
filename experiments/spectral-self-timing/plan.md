@@ -30,7 +30,7 @@ Report eligible trigger and outcome counts by date and label, and pair counts pe
 
 For each matched pair, compute `log10(latency after a / latency after i)`. Average pairs within date, then give each date one vote. Positive values mean the same wearer waited longer after `a`.
 
-Use the exact two-sided date-level sign-flip test, with alpha 0.05, and an exhaustive 95% date-cluster bootstrap interval. The smallest effect of practical interest is a 20% latency ratio (`abs(delta) >= log10(1.2)`); this is a design threshold, not a biological constant.
+Use the exact two-sided date-level sign-flip test, with alpha 0.05, and a 95% date-cluster bootstrap interval from 20,000 resamples with fixed seed 20261224. Also report the 90% interval for the equivalence gate. The smallest effect of practical interest is a 20% latency ratio (`abs(delta) >= log10(1.2)`); this is a design threshold, not a biological constant.
 
 - Call a difference detected only if the 95% interval excludes zero, exact sign-flip p < 0.05, the estimate reaches the 20% threshold, the sign agrees on at least two thirds of dates, and leave-one-date-out estimates do not reverse it.
 - Call differences of 20% or more excluded only if the 90% date-cluster interval is entirely within `±log10(1.2)`.
