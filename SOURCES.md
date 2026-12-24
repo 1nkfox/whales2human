@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @boris-timofeenko · [#2732](https://github.com/DenisSergeevitch/whales2human/pull/2732) | [T-2732 Weekends, magnetic storms and thunder in the Gulf](theories/failed/gulf-calendar.md) | Counts and recording time of all five-minute bins in Hildebrand's [S397G](#s397g-gulf-click-classes), daily hours with whales in [S2732C](#s2732c-sixteen-recorders-of-cornell-in-the-gulf), daily strikes in [S2732L](#s2732l-daily-lightning-counts) and the Kp file of GFZ in the version of T-1481. No rows published. |
 | 2026-12-24 | @loglapa · [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) | T-2645 · [Gap position and vertical paths](theories/failed/paired-bend.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap position and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2645A](#s2645a-dataverseno-inventory) checks availability. |
 | 2026-12-24 | @loglapa · [#2650](https://github.com/DenisSergeevitch/whales2human/pull/2650) | T-2650 · [Quicker finishes and vertical speed](theories/failed/paired-rise.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [Release audit](experiments/paired-rise-archive.md) of Project CETI via Zaffina et al. [S704C](#s704c-ceti-coverage) v1.0.0 checks availability only. |
 | 2026-12-24 | @loglapa · [#2610](https://github.com/DenisSergeevitch/whales2human/pull/2610) | T-2610 · [Even gaps and late movement](theories/failed/paired-rebound.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for roles, intervals and masking and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2610A](#s2610a-sound-and-depth-metadata) checks coverage. |
@@ -9823,6 +9824,20 @@ From `raw_friedlaender_whales.zip` (4.1 GB) come up to 21 files `mn*prh.mat`, 5 
 One row for each of 15,945 heartbeats of five blue whales and four humpbacks by electrode, with rate, depth and posture. File `master_beatTable_SDR.csv`, SHA-256 `ca9499d6e55eeda1759d39b20f2a8bf65bdfa78beced2045de713d27a0af9512`.
 
 - [T-2498](theories/current/hump-heart.md) takes from it the rate to expect in calm dives of humpbacks.
+
+## S2732C Sixteen recorders of Cornell in the Gulf
+
+**Janelle L. Morano, Jamey T. Tielens, Charles A. Muirhead, Bobbi J. Estabrook, Patrick J. Sullivan, Peter J. Dugan, Christopher W. Clark and Aaron N. Rice** (2020), [Seasonal Movements of Gulf of Mexico Sperm Whales Following the Deepwater Horizon Oil Spill and the Limitations of Impact Assessments, Data Products](https://doi.org/10.25921/qrvr-5386), NOAA National Centers for Environmental Information. Bottom recorders at 16 sites along the northern Gulf, June 2010 to February 2012. The table has the hours with sperm whale click trains per day and site, found by a detector that the authors validated. Funded by BP, whose contract the readme describes. The readme leaves the field for a license empty, so we link and publish no rows.
+
+- `GoMexSpermWhalePresence-2010-2012_wNA.csv`, SHA-256 `3baf4fb918afb452e35de256a2b2a70d1547bd92ec1b8528bf4cf320d2521bfb`, from the public bucket `noaa-passive-bioacoustic`, folder `cornell/products/detections/`, 24 December 2026.
+- Same years and sea as part of [S397G](#s397g-gulf-click-classes), other places, instruments and detector.
+- [T-2732](theories/failed/gulf-calendar.md) uses it for weekends and magnetic storms.
+
+## S2732L Daily lightning counts
+
+**Vaisala National Lightning Detection Network**, daily counts of cloud-to-ground strikes per 0.1 degree in the [Severe Weather Data Inventory](https://www.ncei.noaa.gov/products/severe-weather-data-inventory) of NOAA National Centers for Environmental Information, files `nldn-tiles-2010.csv.gz` to `nldn-tiles-2017.csv.gz` from the [public folder](https://www.ncei.noaa.gov/pub/data/swdi/database-csv/v2/), 24 December 2026. The single strikes are not public, the counts are. Link only. The days are UTC.
+
+- [T-2732](theories/failed/gulf-calendar.md) counts strikes within 15 km and at 60 to 120 km from the recorders of [S397G](#s397g-gulf-click-classes).
 
 ## S1850K Killer whale tags
 
