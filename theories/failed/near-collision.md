@@ -1,10 +1,10 @@
 # T-2655 · A hunting sperm whale dodges when its click and a neighbour's nearly collide
 
-**No sign of it, if the whale hears most of its neighbour's clicks.** Hunting sperm whales click about twice a second and listen for echoes. If a neighbour's click arrives at nearly the same moment, a whale could shift its next click a little to keep the two apart. On eight days with two whales tagged at once we see no such shift. If a whale hears its neighbour all the time, a delay of 30 ms after each near-collision, about 6% of the usual gap, would almost surely have been found (39 of 40 trials). So would a click that comes 30 ms sooner (97 of 100). The test finds 20 ms only about half of the time and 15 ms in 11 to 23 of 100.
+**No sign of it, if the whale hears well over half of its neighbour's clicks.** Hunting sperm whales click about twice a second and listen for echoes. If a neighbour's click arrives at nearly the same moment, a whale could shift its next click a little to keep the two apart. On eight days with two whales tagged at once we see no such shift. If a whale hears its neighbour all the time, a delay of 30 ms after each near-collision, about 6% of the usual gap, would almost surely have been found (39 of 40 trials). So would a click that comes 30 ms sooner (97 of 100). The test finds 20 ms only about half of the time and 15 ms in 11 to 23 of 100.
 
-**How much must the whale hear?** We exclude the 30 ms if it hears its neighbour throughout, or in a quarter of the 20-minute stretches. If it hears only single clicks here and there, it must hear about two thirds of them. That second case is the more plausible one, as @siriusfreak notes: hunting clicks go out in a narrow beam, and the whale's own click can cover the one that arrives with it. Nobody knows how far apart these whales were or what they heard. **The delay we can see must also lie between about −1 and +3.5 s.** It is the travel time of the sound plus the error of the two clocks. The planned score would miss a 30 ms dodge *away* from the arriving click, later or sooner depending on which came first. A second score, made for that case after the result, shows no sign of it either.
+**How much must the whale hear?** We exclude the 30 ms if it hears its neighbour throughout, or in a quarter of the 20-minute stretches. If it hears only single clicks here and there, half of them is on the border and 70% is enough in our trials. The limit lies somewhere between. That second case is the more plausible one, as @siriusfreak notes: hunting clicks go out in a narrow beam, and the whale's own click can cover the one that arrives with it. Nobody knows how far apart these whales were or what they heard. **The delay we can see must also lie between about −1 and +3 s.** It is the travel time of the sound plus the error of the two clocks. The planned score would miss a 30 ms dodge *away* from the arriving click, later or sooner depending on which came first. A second score, made for that case after the result, shows no sign of it either.
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2655](https://github.com/DenisSergeevitch/whales2human/pull/2655) · 24 December 2026 · [plan, public before the score](../../experiments/near-collision/plan.md) · [output](../../experiments/near-collision/score.txt) · [replay](../../experiments/near-collision/README.md) · source [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2655](https://github.com/DenisSergeevitch/whales2human/pull/2655), corrected in [#2739](https://github.com/DenisSergeevitch/whales2human/pull/2739) · 24 December 2026 · [plan, public before the score](../../experiments/near-collision/plan.md) · [output](../../experiments/near-collision/score.txt) · [replay](../../experiments/near-collision/README.md) · source [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
 
 ## Why ask again
 
@@ -93,9 +93,22 @@ All chosen after the score, 60 made-up data sets a row ([output](../../experimen
 | a quarter of 20-minute stretches | 0: excluded | 52 | 17 |
 | half of 20-minute stretches | 0: excluded | 97 | 71 |
 
-So with patchy hearing a real dodge of 30 ms could be there, and we would not know. In @siriusfreak's own runs it is 12 of 40, 2 to 3 of 40 and 0 of 40 for a quarter, half and 70% of single clicks, against 8 of 40 with nothing planted.
+So with patchy hearing a real dodge of 30 ms could be there, and we would not know. These rows do not measure one smallest share. Half just meets the planned limit of 5 in 100, but the whole rule finds the dodge there in only 2. At 70% it is excluded, though the whole rule finds it in only 41. @siriusfreak [ran all rows again](https://github.com/DenisSergeevitch/whales2human/pull/2739#issuecomment-8047107200), got the same, and asked us to say so instead of "about two thirds". In @DenisSergeevitch's [own runs](https://github.com/DenisSergeevitch/whales2human/pull/2739#pullrequestreview-6501293579) it is 36, 7 and 0 of 100 for a quarter, half and 67% of single clicks. In @siriusfreak's own runs it is 12 of 40, 2 to 3 of 40 and 0 of 40 for a quarter, half and 70% of single clicks, against 8 of 40 with nothing planted.
 
-**The delay.** We never see which click of the neighbour arrives. The score looks at every delay from −1 to +3 s, so the travel time and the clock error count together. In @siriusfreak's runs the dodge is found only about 40% of the time when the two add up to 2.5 to 4 s, and the test fails beyond about 3.5 to 4 s. That agrees with our row for clocks 3 s wrong. Norway is the date most likely to lie partly outside: its clock is good to 1 to 2 s, and the distance changed by kilometres. It holds a fifth of the scored clicks.
+**The delay.** We never see which click of the neighbour arrives. The score looks at every delay from −1 to +3 s, so the travel time and the clock error count together. We first gave the upper limit as +3.5 s. @DenisSergeevitch [showed](https://github.com/DenisSergeevitch/whales2human/pull/2739#pullrequestreview-6501293579) that this is too wide. We ran it ourselves with every click heard and a delay that swings by only 0.1 s ([output](../../experiments/near-collision/delay.txt), 100 made-up data sets a row, 30 ms later):
+
+| Travel time plus clock error | As low as the real pairs | Step score alone finds it | In @DenisSergeevitch's runs: as low, found |
+| --- | ---: | ---: | ---: |
+| −1.5 s | 1 | 28 |  |
+| −1.2 s | 0 | 75 |  |
+| **−1.0 s** | 0 | 100 |  |
+| 0 s | 0 | 100 |  |
+| +2.5 s | 0 | 100 |  |
+| **+3.0 s** | 0 | 100 | not given, 100 |
+| +3.2 s | 0 | 29 | not given, 33 |
+| +3.5 s | 21 | 3 | 14, 2 |
+
+At 3 s the dodge is still always found. At 3.2 s it is found in 29 of 100, and at 3.5 s it is hidden. At the other end −1.2 s is still mostly found and −1.5 s mostly not. The edge is not sharp, probably because the neighbour clicks in a steady rhythm: if one arrival lies outside the delays that the score looks at, another click of the neighbour may still lie inside. In @siriusfreak's runs, where the delay changes over 2.5 to 4 s, the dodge is found about 40% of the time. That fits: part of the time such a delay is inside the limit. It also agrees with our row for clocks 3 s wrong, where the whole delay is about 3.2 to 4.5 s. Norway is the date most likely to lie partly outside: its clock is good to 1 to 2 s, and the distance changed by kilometres. It holds a fifth of the scored clicks.
 
 - **A dodge to either side.** The planned score adds the clicks just before and just after an arrival, so the two directions cancel. A score that subtracts them, chosen after the result, gives −0.34 (p = .92). With 30 ms planted it is never that low in 100 tries, but it finds such a dodge only 69 times, and 20 ms only 17 times. So there is no sign of it, and a small one stays possible.
 - **The closest minutes.** We leave out 30 s around clicks that both lists hold, because one whale's clicks may be written down for both. With 5 s instead, the step score is still −0.18 (p = .79).
@@ -108,7 +121,9 @@ So with patchy hearing a real dodge of 30 ms could be there, and we would not kn
 
 No score or verdict changed. The first version said that 20 ms "would almost surely have shown" and 15 ms "probably". It took "rarely scores this low" for "would be found". It gave 9 to 17 s as the clock error that hides a dodge, a figure from T-429 for another score. It said "heard for at least part of the time" without a lower limit. It did not mention T-1255. It named two dates without which the guard loses its p, and there are five.
 
-After the review by @siriusfreak: "heard for at least about a quarter of the time" was true only for hearing in 20-minute stretches. With single clicks about two thirds are needed. "Almost surely found" is now said only for full hearing. The limit on the clocks is now a limit on the delay as a whole. The rounding behind the main p is named.
+After the review by @siriusfreak: "heard for at least about a quarter of the time" was true only for hearing in 20-minute stretches. With single clicks more are needed. "Almost surely found" is now said only for full hearing. The limit on the clocks is now a limit on the delay as a whole. The rounding behind the main p is named.
+
+After the reviews of [#2739](https://github.com/DenisSergeevitch/whales2human/pull/2739): "about two thirds of single clicks" is now "somewhere between half and 70%" (@siriusfreak), and the upper limit of the delay is now +3 s, not +3.5 s (@DenisSergeevitch).
 
 ## What this does not show
 

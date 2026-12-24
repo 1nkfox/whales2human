@@ -17,6 +17,7 @@ python3 -I after.py "$D/clall.txt" 60 --more         # more.txt, after the score
 python3 -I after.py "$D/clall.txt" 60 --wrong        # wrong.txt, after the review: wrong clocks, seldom heard, eight minutes
 python3 -I after.py "$D/clall.txt" 100 --sooner      # sooner.txt, after the review: the next click comes sooner, five minutes
 python3 -I after.py "$D/clall.txt" 100 --each        # each.txt, after the review: hearing click by click, half an hour
+python3 -I after.py "$D/clall.txt" 100 --delay       # delay.txt, after the review of #2739: travel time plus clock error, 20 minutes
 python3 -I review_check.py "$D/clall.txt" --attack 100 # review_check.txt, second agent, about twelve minutes
 python3 -I versus.py "$D/clall.txt" 40               # versus.txt, T-429's score on the same plants, after the score
 ```

@@ -1,4 +1,4 @@
-"""Checks chosen AFTER the score. python3 -I after.py clall.txt [tries] [--more | --wrong | --sooner | --each]
+"""Checks chosen AFTER the score. python3 -I after.py clall.txt [tries] [--more | --wrong | --sooner | --each | --delay]
 
 1. The neighbour is in earshot, and answered, for only part of the time.
 2. A dodge away from the arrival on either side, and a dodge in half of the cases, read from the step score alone.
@@ -7,6 +7,7 @@
 5. (--wrong) Added after review: a dodge of 30 ms when T-429's clocks are wrong, or when the neighbour is seldom heard.
 6. (--sooner) Added after @DenisSergeevitch's review: the next click comes sooner, not later, after a near-collision.
 7. (--each) Added after @siriusfreak's review: the neighbour is heard click by click, not for 20 minutes at a time.
+8. (--delay) Added after @DenisSergeevitch's review of #2739: how large travel time plus clock error may be.
 """
 import sys
 from pathlib import Path
@@ -157,6 +158,28 @@ def each(path, tries=100):
               f"limit in {(got > top).sum()}, the whole rule says yes in {yes}, mean {got.mean():+.2f}", flush=True)
 
 
+def delays(path, tries=100):
+    """30 ms later, every click heard, at a nearly steady total delay (swing 0.1 s): the step score alone. It searches -1 to +3 s."""
+    source, trains = S.load(path)
+    trains = {k: trains[k] for p in source for k in p}
+    study = S.Study(source, trains, S.doubtful(source, trains))
+    v, mu, sd = study.fit("step")
+    seen = study.pool((np.array([[study.value(d, 0., "step")] for d in range(len(study.pairs))]) - mu) / sd)[0]
+    top = np.quantile(study.pool((v - mu) / sd), .975)
+    for total in (-1.5, -1.2, -1., 0., 2.5, 3., 3.2, 3.5):
+        got = []
+        for r in range(tries):
+            rng, true = np.random.default_rng([43, r]), []
+            for d, (b, a, off) in enumerate(study.pairs):
+                s = rng.choice([-1, 1]) * rng.uniform(130, 1100)
+                t = S.plant(study.clicks[b], study.sent[a], off + s + total - .85, rng, size=.03, drift=.1)[0]   # plant adds 0.85 s
+                true.append(study.value(d, s, "step", t))
+            got.append(study.pool((np.array(true)[:, None] - mu) / sd)[0])
+        got = np.array(got)
+        print(f"30 ms later, travel time plus clock error {total:+.1f} s: as low as the real pairs in {(got <= seen).sum()} of {tries}, "
+              f"step score above its 97.5% limit in {(got > top).sum()}, mean {got.mean():+.2f}", flush=True)
+
+
 def main(path, tries=60):
     source, trains = S.load(path)
     trains = {k: trains[k] for p in source for k in p}
@@ -183,5 +206,5 @@ def main(path, tries=60):
 
 
 if __name__ == "__main__":
-    run = more if "--more" in sys.argv else wrong if "--wrong" in sys.argv else sooner if "--sooner" in sys.argv else each if "--each" in sys.argv else main
+    run = more if "--more" in sys.argv else wrong if "--wrong" in sys.argv else sooner if "--sooner" in sys.argv else each if "--each" in sys.argv else delays if "--delay" in sys.argv else main
     run(sys.argv[1], *(int(x) for x in sys.argv[2:] if not x.startswith("--")))

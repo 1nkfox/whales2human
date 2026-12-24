@@ -103,3 +103,4 @@ Constants that stood in `score.py` and not in the text above. They were found by
 - **The column "Scored clicks x partners"** counts the listener's scored clicks that have a click of that partner within 1.5 s, at an assumed delay of 0.5 s. A click is counted once for each partner. It is not the number of pairs of clicks in the score.
 - **"Within 15 ms"** is what chance gives at that one assumed delay and a wrong clock.
 - **Hearing.** The limits above are for whales that hear every click of the neighbour. `after.py --each` shows what is left if they hear only some.
+- **Delay.** Arrivals count only up to +3 s, so a dodge at a longer total delay (travel time plus clock error) is not seen. `after.py --delay` shows how sharp that limit is. Added after @DenisSergeevitch's [review of #2739](https://github.com/DenisSergeevitch/whales2human/pull/2739#pullrequestreview-6501293579).
