@@ -2049,6 +2049,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2214](https://github.com/DenisSergeevitch/whales2human/pull/2214). No discovery changed. [T-2214](theories/failed/id-dualanchor.md) A tighter timing gate and normalized pairs reversed the ranking.*
 
+*Reviewed 2026-12-23 in [#2261](https://github.com/DenisSergeevitch/whales2human/pull/2261). No discovery changed. [T-2261](theories/failed/id-gapcontrols.md) Unmarked intervals may contain real clicks. Only one S04 date had both kinds of proposals.*
+
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
 *Reviewed 2026-12-23 in [#2165](https://github.com/DenisSergeevitch/whales2human/pull/2165). No discovery changed. [T-2165](theories/failed/id-partialstream.md) False continuations exceeded the 10% limit.*
