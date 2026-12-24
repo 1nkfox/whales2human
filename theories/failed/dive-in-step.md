@@ -1,4 +1,4 @@
-# NEW · When one whale leaves the surface, no other one leaves with it
+# T-2558 · When one whale leaves the surface, no other one leaves with it
 
 If clicks call others to the hunt, or if companions go down together, two whales should leave the surface at nearly the same moment. We looked at 1,002 sperm whales on their way down off the US east coast. **They do not dive in step.**
 

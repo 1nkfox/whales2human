@@ -1055,7 +1055,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #469](https://github.com/DenisSergeevitch/whales2human/pull/469). No discovery changed. The [separate-tag pause](theories/current/two-tag-pause.md) missed the margin over the wearer’s history. All three exclusive warnings after cleaning vanish under one 5 ms shift. No progress check passed.*
 
-*Reviewed 2026-12-23 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/dive-in-step). No discovery changed. [Whales off the US east coast do not dive in step](theories/failed/dive-in-step.md): 136 pairs left the surface within three minutes of each other, 160 by chance, 1,002 whales. Planned, scored once. A habit of one whale in ten is excluded, one in twenty is not. This settles what [T-1523](theories/failed/dive-follow.md) left open. The progress bar is unchanged.*
+*Reviewed 2026-12-23 on [#2558](https://github.com/DenisSergeevitch/whales2human/pull/2558). No discovery changed. [Whales off the US east coast do not dive in step](theories/failed/dive-in-step.md): 136 pairs left the surface within three minutes of each other, 160 by chance, 1,002 whales. Planned, scored once. A habit of one whale in ten is excluded, one in twenty is not. This settles what [T-1523](theories/failed/dive-follow.md) left open. The progress bar is unchanged.*
 
 *Reviewed 2026-12-22 in [PR #1529](https://github.com/DenisSergeevitch/whales2human/pull/1529). No discovery changed. [Aligning on other calls](theories/current/pause-alignment.md) removed three warnings and added four. Only two could be checked on both recorders. Neither reached 250 ms. The same recordings cannot establish a listener response or advance a progress check.*
 
