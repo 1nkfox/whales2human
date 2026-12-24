@@ -62,6 +62,8 @@ The starts can retain real interactions and errors in annotation. The fixed cade
 
 Next, test whether an independently measured change in activity explains the same gain as a cue. Freeze its timing before scoring, measure it before the reply, and check its ability to separate shared changes from planted copying on matched schedules before applying it to independent encounters.
 
+**Field follow-up on reused dates.** In the [one-second forecast](field-result.md), adding the fresh opening to previous tempo and motion raised log error by 10.71%. An opening disputed across releases changed the sign. Neither reading reached the planned gain or established the cause. The simulation above stands separately.
+
 ## Replay
 
 Save the [pinned S01 CSV](https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv) outside the checkout. The article is CC BY 4.0. Separate table terms are unclear, so we link only. The scripts verify the [planned SHA-256](plan.md#fixed-input). No manual scoring or network calls. From the repository root with Python 3.12.16 and NumPy 2.3.5, set `S01` to the file path.

@@ -4554,4 +4554,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2546](https://github.com/DenisSergeevitch/whales2human/pull/2546) · No discovery changed. The [late-energy split](theories/failed/late-tail.md) tests one measurement on reused S04 audio and leaves the pulse-spacing finding and progress bar unchanged.
 
-2026-12-24 · @nekutsy · [#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712) · No discovery changed. [T-2712](experiments/shared-tempo-audit/README.md) shows that shared pace alone can pass both T-269 controls in simulation. The observed result is unchanged.
+2026-12-24 · @nekutsy · [#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712) · No discovery changed. [T-2712](experiments/shared-tempo-audit/README.md) shows that shared pace alone can pass both T-269 controls in simulation. The [pre-return forecast](experiments/shared-tempo-audit/field-result.md) failed on reused dates.
