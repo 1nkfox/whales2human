@@ -6045,9 +6045,14 @@ or access terms. These are documented days, not eligible encounters.
 
 The count below covers the three reports read: these two and the
 2024/25 report of [S300E](#s300e-virginia-pair), same file and
-SHA-256. The 2021 and 2023 seasons were not read. A day counts when
-a sound tag with recovered data was on one sperm whale while a
-second sperm whale carried another tag. Four dates qualify:
+SHA-256. The 2021 and 2023 seasons were not read. Their deployment
+tables list eight dates with a recovered sound tag on a sperm whale.
+On each of the eight, a second sperm whale carried a working tag
+while the sound tag recorded.
+
+A date counts as a same-day pair when two sperm whales were tagged
+on that date (GMT), one of them with a sound tag whose data were
+recovered, and the two records overlap in time. Four dates qualify:
 
 - 30 May 2022 and 13–14 March 2024, above.
 - 7 May 2025, the S300E pair, with a sound tag on each whale.
@@ -6056,15 +6061,27 @@ second sperm whale carried another tag. Four dates qualify:
   minutes. The table prints the start year as 2024. Table 2 (p. 16):
   SPLASH10F on HDRVAPm184 from 17:31.
 
-Two dates of the 2024/25 report do not qualify:
+On the other four dates the second record is a satellite tag put on
+another whale days earlier. The tables give no positions by date, so
+the distance between the two whales is unknown:
 
-- 3 June 2025. A DTAG on HDRVAPm168 from 15:08 GMT "failed to release
-  before battery died" and was not recovered (Table 5, p. 23). Only
-  the CATS tag on HDRVAPm169, from 17:10 to an estimated 4 June 09:21,
-  left data (Table 6, p. 23).
-- 11 May 2025. The CATS tag on HDRVAPm123 came off at 16:37 GMT
-  (Table 6, p. 23). SPLASH10 tags went on HDRVAPm116 at 17:39 and on
-  HDRVAPm023 at 18:26 (Table 2, p. 16), after it.
+- 23 April 2022. DTAG `pm22_113a` on HDRVAPm117 from 15:36 to 18:55
+  GMT, 198 minutes (2022 report, Table 8, p. 28). SPLASH-10 on
+  HDRVAPm115 from 21 April 16:06 to 9 May 02:49 (Table 2, p. 17).
+- 8 July 2022. DTAG `pm22_189a` on HDRVAPm116 from 14:56 to an
+  estimated 17:08, 135 minutes (Table 8, p. 28). SPLASH-10 on
+  HDRVAPm121 from 29 June 19:26 to 10 July 10:53 (Table 2, p. 17).
+- 11 May 2025. CATS tag `pm250511` on HDRVAPm123 from 12:56 to 16:37,
+  220 minutes (S300E Table 6, p. 23). SPLASH10 on HDRVAPm153 from
+  7 May 17:58 to 19 May 00:59 (Table 2, p. 16). Two more SPLASH10
+  tags went on that day, on HDRVAPm116 at 17:39 and on HDRVAPm023 at
+  18:26, after the CATS tag came off.
+- 3 June 2025. CATS tag `pm250603` on HDRVAPm169 from 17:10 to an
+  estimated 4 June 09:21, 971 minutes (S300E Table 6, p. 23).
+  SPLASH10 on HDRVAPm166 from 25 May 17:46 to 10 June 01:47 (Table 2,
+  p. 16). A DTAG put on HDRVAPm168 that day at 15:08 "failed to
+  release before battery died" and was not recovered (Table 5,
+  p. 23), so the second whale tagged that day left no record.
 
 ## S300L Gulf depth series
 
