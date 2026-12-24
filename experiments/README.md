@@ -27306,6 +27306,35 @@ gives 238 and 237. Each matching lists early and later CSV line numbers
 (header is 1), followed by the two sides of a cover of equal size.
 Different optimal solutions can certify the same bound.
 
+## How far apart whales are still alike
+
+[Page](../discoveries/shared-reach.md), [plan](moves-together/reach-plan.md). **Without the audio**, three minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/moves-together
+python3 reach.py test-whales.csv
+python3 reach.py development-whales.csv --plant
+python3 reach_plants.py range-fix/test-whales.csv range-fix/development-whales.csv development-whales.csv
+python3 reach_after.py
+python3 place.py
+python3 reach_figure.py
+python3 wide.py pace-stations.csv test
+python3 wide_after.py pace-stations.csv
+python3 weights.py range-fix/test-whales.csv range-fix/development-whales.csv
+python3 limits.py range-fix/test-whales.csv
+python3 reach_figure.py range-fix/
+python3 wide_weights.py pace-stations.csv gulf-known-pace.csv gulf-pace.csv
+python3 reach.py range-fix/test-whales.csv
+python3 gulf_wide.py gulf-known-pace.csv --new gulf-pace.csv
+python3 certain.py ../adeon gulf-known-pace.csv gulf-pace.csv
+```
+
+The first command is the planned test with the ranges as first scored. Expect for whales 3 km apart or more **+0.96 (+0.24 to +1.76)** in course and **+0.41 (+0.15 to +0.92)** in pace, near less far -0.50 and **-0.05 (-0.46 to +0.25)** ([output](moves-together/reach-test.txt), [2018-2019](moves-together/reach-development.txt), [planted once](moves-together/reach-planted.txt), [planted 200 times](moves-together/reach-plants.txt), [checks](moves-together/reach-after.txt)). `place.py` puts whales of other days at the same places in the stead of each pair of the shared depth ([output](moves-together/place.txt)). The tables come from `hour.py` [above](#an-hour-not-a-moment). `range-fix/` holds the same tables and outputs with the [right range](https://github.com/DenisSergeevitch/whales2human/pull/2272), +0.91 and +0.41. `limits.py` takes the course apart ([output](moves-together/limits.txt)). **To make the tables again from tracks or audio,** #2272 is needed for the right range. It is still open. `pace.py`, its five pace tables and the recorders of the Gulf of Maine are on `main`. `weights.py` and `wide_weights.py` weigh days in other ways ([output](moves-together/weights.txt), [second](moves-together/wide-weights.txt)). `stations.py` makes `pace-stations.csv` (SHA-256 `fc359c6adad9881a9011642e61a40017d6b66448109eb98c381f703259458c4f`) from the pace tables of [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978).
+
+`wide.py` is the second planned test, [frozen before the score](moves-together/wide-plan.md). Expect same station +0.31 (+0.22 to +0.43), another station +0.02 (-0.07 to +0.12), difference **+0.28 (+0.18 to +0.42)** ([output](moves-together/wide-test.txt), [2018-2019](moves-together/wide-development.txt), [checks](moves-together/wide-after.txt)). `pace-stations.csv` joins the pace tables of [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978).
+
+`gulf_wide.py` is the third planned test, [frozen before any of these whales was tracked](moves-together/gulf-wide-plan.md). Expect another station **+0.03 (-0.03 to +0.10)** and one recording less another station +0.38 (+0.18 to +0.58), which counts pairs that may be one whale. `certain.py` takes only whales heard at the same time. Expect **+0.18 (-0.17 to +0.53), not confirmed**, and off the coast +0.28 (+0.12 to +0.48) ([output](moves-together/certain.txt)). Outputs of the frozen test ([output](moves-together/gulf-wide.txt), [seen before](moves-together/gulf-wide-development.txt)). The paces come from the audio with the commands of [#2022](https://github.com/DenisSergeevitch/whales2human/pull/2022): `gulf-known-pace.csv` joins its three tables, `gulf-pace.csv` is new. No step needs a manual decision.
+
 ## Study T-711 role renaming
 
 [T-711](../theories/current/role-renaming.md) · [Plan](role-renaming-plan.md)
@@ -38799,13 +38828,14 @@ cd experiments/instruments
 python3 forecast.py hours-other.csv pace-other.csv course-other.csv
 python3 after.py hours-other.csv pace-other.csv course-other.csv
 python3 again.py hours-other.csv pace-other.csv course-other.csv
+python3 together.py pace-other.csv course-other.csv ../adeon/far-*.csv.gz
 python3 forecast.py hours-2018-2019.csv pace-2018-2019.csv course-2018-2019.csv planted
 python3 planted_course.py hours-other.csv course-other.csv
 python3 by_place.py hours-other.csv course-other.csv
 python3 figure.py test.txt instruments.png
 ```
 
-The first command is the planned test. Expect "earlier whales beyond all instruments" **-24.8% (-48.2% to +10.6%)** for pace and **-16.0% (-26.0% to -5.5%)** for course ([output](instruments/test.txt), [2018-2019](instruments/development.txt)). The second gives the readings named in the plan and the likeness by angle ([output](instruments/after.txt), [2018-2019](instruments/after-development.txt)). The third asks whether it is the same whale again: +0.1% with earlier whales that this one comes from behind ([output](instruments/again.txt)). `behind.py` shows that a company that swims on gives the same ([output](instruments/behind.txt)). The fourth plants effects of the instruments ([output](instruments/planted.txt)). `python3 trees.py hours-other.csv pace-other.csv course-other.csv` needs scikit-learn ([output](instruments/trees.txt), [2018-2019](instruments/trees-development.txt)).
+The first command is the planned test. Expect "earlier whales beyond all instruments" **-24.8% (-48.2% to +10.6%)** for pace and **-16.0% (-26.0% to -5.5%)** for course ([output](instruments/test.txt), [2018-2019](instruments/development.txt)). The second gives the readings named in the plan and the likeness by angle ([output](instruments/after.txt), [2018-2019](instruments/after-development.txt)). The third asks whether it is the same whale again: +0.1% with earlier whales that this one comes from behind ([output](instruments/again.txt)). `together.py` takes only whales heard at the same time where these two took every two rows of one recording. Expect a likeness of course of +0.67 (+0.44 to +0.93), before +0.50 ([output](instruments/together.txt), both parts). `behind.py` shows that a company that swims on gives the same ([output](instruments/behind.txt)). The fourth plants effects of the instruments ([output](instruments/planted.txt)). `python3 trees.py hours-other.csv pace-other.csv course-other.csv` needs scikit-learn ([output](instruments/trees.txt), [2018-2019](instruments/trees-development.txt)).
 
 The tables of hours keep only what the forecasts need, 4 hours before a whale and the hours a day before it. **From the archive:** `python3 echosounder.py out.csv hat17 vac17 hat19 vac19` streams 100 GB and takes about 15 minutes. `python3 checksums.py hours-other.csv out.csv` reads only the 3,977 files behind the table, 13 GB in two minutes, checks that each gives its line and writes [their SHA-256](instruments/inputs-sha256.csv). The full tables give the same scores. The whales come from `far.py` and `pace.py` of [#1782](https://github.com/DenisSergeevitch/whales2human/pull/1782), [#1976](https://github.com/DenisSergeevitch/whales2human/pull/1976) and [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978). No step needs a manual decision.
 
