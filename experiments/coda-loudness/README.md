@@ -1,0 +1,30 @@
+# T-NEW · Loudness of a clicking whale after another whale's coda
+
+[Result](../../theories/failed/coda-loudness.md) · [Plan](plan.md) · [Power](power.txt) · [Output](output.txt) · [Cases](cases.csv) · [Recount](recount.txt) · [Checks](checks.txt) · [Foreign clicks](foreign.txt)
+
+Python 3.13 with NumPy 2.2.6 and SciPy 1.18.1, and the `flac` command. No manual step.
+
+**Tables from NOAA's audio.** Prepare `D`, a folder outside the checkout, as in [Side by side](../README.md#side-by-side). 167 GB pass through and about 20 GB stay. Allow an hour.
+
+```sh
+mkdir -p "$D/t1090" "$D/S08C"
+cp experiments/array_codas.py "$D/t1090/"      # SHA-256 e4101755..., checked by the program
+"$D/env/bin/python" -I experiments/beat_clicks.py "$D" --fetch --procs 6
+"$D/env/bin/python" -I experiments/coda-loudness/levels.py "$D"      # compare with tables.sha256
+```
+
+**Scores**, one to four minutes each on four cores:
+
+```sh
+P="$D/env/bin/python"; X=experiments/coda-loudness
+"$P" -I $X/coda_loudness.py --selftest
+"$P" -I $X/coda_loudness.py "$D/lev" --power             # power.txt
+"$P" -I $X/coda_loudness.py "$D/lev" "$D/cases.csv"      # output.txt, cases.csv
+"$P" -I $X/recount.py "$D/lev" 400                       # recount.txt
+"$P" -I $X/checks.py "$D/lev"                            # checks.txt, after the score
+"$P" -I $X/foreign.py "$D/lev"                           # foreign.txt, after the score
+```
+
+Expect 132 codas, 375 listeners, +0.26 dB (−0.40 to +0.91), p 0.368, and `not shown` twice. If a table differs from [tables.sha256](tables.sha256) the program says so and goes on.
+
+[cases.csv](cases.csv) has one row per listener: encounter, start of the coda in seconds from the first minute, and the loudness index before and after. The forecast line and chance need the tables.
