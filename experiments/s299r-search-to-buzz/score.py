@@ -44,9 +44,38 @@ def verify_input(data_dir: Path) -> Path:
     return p
 
 
-def load_data(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(path, low_memory=False)
-    df = df[(df["ExposureType"] == "BP") & (df["label"] == "RC") & (df["nextLabel"].isin(["BUZZ", "RC"]))].copy()
+SONAR_TYPES = {"CAS", "HPS", "MPS"}
+
+
+def load_data(path: Path, *, pre_sonar_only: bool = True) -> pd.DataFrame:
+    raw = pd.read_csv(path, low_memory=False)
+    raw["sfromtot"] = pd.to_numeric(raw["sfromtot"], errors="coerce")
+    raw["duration_num"] = pd.to_numeric(raw["duration"], errors="coerce")
+
+    # Compute previous-event history per tag sorted by sfromtot (for post hoc buzz-history control)
+    raw = raw.sort_values(["ind", "sfromtot"], kind="mergesort").reset_index(drop=True)
+    prev_ind = raw["ind"].shift(1)
+    prev_label = raw["label"].shift(1)
+    prev_end = raw["sfromtot"].shift(1) + raw["duration_num"].shift(1)
+    same_ind = raw["ind"] == prev_ind
+    raw["prev_is_buzz"] = np.where(same_ind & (prev_label == "BUZZ"), 1.0, 0.0)
+    prev_gap = np.where(same_ind, raw["sfromtot"] - prev_end, np.nan)
+    raw["ln_prev_gap"] = np.log(np.clip(prev_gap, 1.0, None))
+    raw["has_prev"] = same_ind & np.isfinite(prev_gap)
+
+    # First active sonar exposure (CAS, HPS, MPS) per tag
+    first_sonar = (
+        raw[raw["ExposureType"].isin(SONAR_TYPES)]
+        .groupby("ind")["sfromtot"]
+        .min()
+        .to_dict()
+    )
+
+    df = raw[(raw["ExposureType"] == "BP") & (raw["label"] == "RC") & (raw["nextLabel"].isin(["BUZZ", "RC"]))].copy()
+    if pre_sonar_only:
+        cutoff = df["ind"].map(lambda ind: first_sonar.get(ind, float("inf")))
+        df = df[df["sfromtot"] < cutoff].copy()
+
     num_cols = [
         "depth_last",
         "vspeed_mean",
@@ -235,14 +264,20 @@ def main() -> int:
         ap.error("--data-dir required")
 
     p = verify_input(args.data_dir)
-    df = load_data(p)
+    df = load_data(p, pre_sonar_only=True)
+    df_all_bp = load_data(p, pre_sonar_only=False)
 
-    # Full-sample standardized coefficients for interpretation
+    # Full-sample standardized coefficients for interpretation (pre-exposure primary cohort)
     X_all = df[KIN_COLS + AC_COLS].to_numpy(dtype=float)
     mu = np.mean(X_all, axis=0)
     sd = np.std(X_all, axis=0)
     w_all = fit_logistic_ridge_nr((X_all - mu) / sd, df["y"].to_numpy(dtype=float), LAMBDA)
     coef_map = {col: float(w_all[i + 1]) for i, col in enumerate(KIN_COLS + AC_COLS)}
+
+    # Post hoc previous-buzz history controls on pre-exposure cohort
+    df_hist = df[df["has_prev"]].copy().reset_index(drop=True)
+    hist_cols = KIN_COLS + ["prev_is_buzz", "ln_prev_gap"]
+    df_nobuzz = df[df["prev_is_buzz"] == 0.0].copy().reset_index(drop=True)
 
     results = {
         "counts": {
@@ -259,6 +294,18 @@ def main() -> int:
         "ablation_level_only": eval_lodo(df, KIN_COLS, KIN_COLS + ["zpeak0"]),
         "guard_no_duration_full": eval_lodo(df, KIN_COLS[:-1], KIN_COLS[:-1] + AC_COLS),
         "guard_no_duration_timing": eval_lodo(df, KIN_COLS[:-1], KIN_COLS[:-1] + ["ln_ici_med", "ln_accel"]),
+        "posthoc_prev_buzz_history_full": eval_lodo(df_hist, hist_cols, hist_cols + AC_COLS),
+        "posthoc_prev_buzz_history_accel": eval_lodo(df_hist, hist_cols, hist_cols + ["ln_accel"]),
+        "posthoc_non_post_buzz_accel": eval_lodo(df_nobuzz, KIN_COLS, KIN_COLS + ["ln_accel"]),
+        "posthoc_non_post_buzz_n": int(len(df_nobuzz)),
+        "all_bp_rows_counts": {
+            "n_trains": int(len(df_all_bp)),
+            "n_buzz": int(df_all_bp["y"].sum()),
+            "n_tags": int(df_all_bp["ind"].nunique()),
+            "n_day_clusters": int(df_all_bp["day_cluster"].nunique()),
+        },
+        "all_bp_rows_primary": eval_lodo(df_all_bp, KIN_COLS, KIN_COLS + AC_COLS),
+        "all_bp_rows_accel_only": eval_lodo(df_all_bp, KIN_COLS, KIN_COLS + ["ln_accel"]),
         "full_sample_std_coefs": coef_map,
     }
     # Print compact summary without per-fold clutter

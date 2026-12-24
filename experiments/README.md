@@ -25,7 +25,7 @@ python3 -I experiments/s299r-search-to-buzz/score.py --data-dir "$DATA" --out re
 python3 -I experiments/s299r-search-to-buzz/check.py --data-dir "$DATA" --primary-json results.json
 ```
 
-Expect LODO `ΔLL = +0.02768` (`p = .0081`, 10/12 clusters positive), timing-only `+0.01575` (`p = .0150`), `ln_accel` alone `+0.01689` (`p = .0135`), raw pace `−0.00030` (`p = .695`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-6`).
+Expect strictly pre-exposure baseline (`2,934` trains, `863` buzzes, 12 day-clusters): LODO `ΔLL = +0.03362` (`p = .0259` MC / `.023` exact, 10/12 positive — Inconclusive under `p <= .01`), timing-only `+0.01750` (`p = .0103`), `ln_accel` alone `+0.01819` (`p = .0102`, 10/12), raw pace `+0.00002` (`p = .990`), all-`BP` sensitivity `4,791` trains `+0.02768` (`p = .0081`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-6`).
 
 ## Mirror-rhythm reply
 

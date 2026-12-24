@@ -35,12 +35,35 @@ def sha256(p: Path) -> str:
     return h.hexdigest()
 
 
+SONAR_TYPES = {"CAS", "HPS", "MPS"}
+
+
 def load_rows(path: Path) -> list[dict]:
+    # First pass: find earliest active sonar exposure (CAS, HPS, MPS) per tag
+    first_sonar: dict[str, float] = {}
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if (r.get("ExposureType") or "").strip() in SONAR_TYPES:
+                ind = (r.get("ind") or "").strip()
+                try:
+                    s = float(r["sfromtot"])
+                except (ValueError, KeyError):
+                    continue
+                if math.isfinite(s) and (ind not in first_sonar or s < first_sonar[ind]):
+                    first_sonar[ind] = s
+
     out = []
     req = ["depth_last", "vspeed_mean", "pitch_mean", "odba_rms", "fluken", "duration", "ICI_med", "ICI_first", "zpeak0"]
     with path.open("r", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             if (r.get("ExposureType") or "").strip() != "BP":
+                continue
+            ind = (r.get("ind") or "").strip()
+            try:
+                s = float(r["sfromtot"])
+            except (ValueError, KeyError):
+                continue
+            if not math.isfinite(s) or s >= first_sonar.get(ind, float("inf")):
                 continue
             if (r.get("label") or "").strip() != "RC":
                 continue
@@ -67,7 +90,7 @@ def load_rows(path: Path) -> list[dict]:
             vals["ln_ici_med"] = math.log(vals["ICI_med"])
             vals["ln_accel"] = math.log(vals["ICI_first"]) - vals["ln_ici_med"]
             vals["y"] = 1.0 if nl == "BUZZ" else 0.0
-            vals["cluster"] = (r.get("ind") or "").strip().rstrip("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
+            vals["cluster"] = ind.rstrip("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
             out.append(vals)
     return out
 
