@@ -2233,6 +2233,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1832 · Type-change turn point](coda-boundary/README.md)
 [T03 · Anticipated ending](anticipated-ending/README.md)
+
+[T-1832 · Tempo-bin variant, written with OpenAI Codex](coda-boundary-tempo/README.md) · [programs](prefix-transitions/)
 [T02 · Second-gap surprise](second-gap-surprise/README.md)
 
 [T-1605 · Wear in common calls](worn-words/README.md)
@@ -47523,6 +47525,29 @@ and for two of the programs `clall.txt` of [S429C](../SOURCES.md#s429c-click-tim
 
 Expect 222 rests, a share of 0.52 against 0.50, +0.2 min (-0.5 to +0.9). About a minute each. `--plan 200` gives the published power table in about five minutes on eight processes. `checks.py` and `old_dates.py` were chosen after the score.
 
+## Closing control
+
+[Result](../theories/current/goodbye-control.md) · Plans: [meetings](closing-control/plan.md), [telephone](closing-control/phone-plan.md), [whales again](closing-control/whale-plan.md). Outputs lie beside the programs in [closing-control](closing-control/).
+Needs the [AMI annotations](../SOURCES.md#sami-human-meetings) unpacked in `$D/ami`, the S19A table of [T-1661](#closing-word) as `$D/retag.csv` and the 14 files of [S2499A](../SOURCES.md#s2499a-telephone-calls). Python 3.13, numpy 2.5.3. About 20 minutes on four cores.
+
+```sh
+mkdir -p "$D/apptek"
+for a in en-AU en-CA en-CN en-GB en-GB_SCT en-GB_WLS en-IE en-IN en-MX en-SG en-US_Aave en-US_General en-US_Southern en-ZA; do
+  curl -fLsS "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues/resolve/8e1faa723f9b65fccc1ffb701323ec707ceb3b97/diarization/$a/metadata.jsonl" -o "$D/apptek/$a.jsonl"
+done
+(cd "$D/apptek" && sha256sum -c) < experiments/closing-control/phone.sha256
+E=experiments/closing-control
+for s in gate truth score; do python3 $E/control.py "$D/ami" "$D/retag.csv" $s; done
+for s in counts gate truth score more need; do python3 $E/phone.py "$D/apptek" "$D/retag.csv" $s; done
+python3 $E/phone_after.py "$D/apptek" "$D/retag.csv"
+python3 $E/phone_review.py "$D/apptek" "$D/retag.csv"
+python3 $E/whale_again.py "$D/retag.csv"
+python3 $E/phone_words.py "$D/apptek" "$D/retag.csv"
+python3 $E/phone_check.py "$D/apptek"
+```
+
+Expect 35,636 decisions and 775 silences on the telephone, a goodbye noticed in 60 of 100 samples, and p .7791 for whales. The planned variants `more` and `need` of the meetings were not run, because that step was void. `phone_after.py`, `phone_review.py` and `phone_words.py` were written after the score. No step is manual.
+
 ## Closing word
 
 [Result](../theories/failed/closing-word.md) · [Plan](closing-word/plan.md) · [Expected output](closing-word/output.txt) · [Planned checks](closing-word/checks-output.txt) · [Recount](closing-word/recount-output.txt) · [Lead on an opening word](closing-word/break-silence-output.txt).
@@ -48174,6 +48199,22 @@ for d in "$T" "$N"; do
   python -I -B experiments/thirty/e6.py "$d" --score experiments/thirty/scores/e2.txt experiments/thirty/scores/e4.txt
   python -I -B experiments/thirty/e6.py "$d" --selftest
 done
+```
+
+## Three more pairs
+
+[Result](../theories/current/three-more-pairs.md) · [Plan](three-more-pairs/plan.md) · Expected output: [power](three-more-pairs/plan-output.txt), [score](three-more-pairs/output.txt), [attack](three-more-pairs/attack.txt), [recount](three-more-pairs/recount.txt), [review](three-more-pairs/review.txt), [ends](three-more-pairs/ends.txt) · [Checksums](three-more-pairs/inputs.sha256).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and six `prh10.mat` files of [S06](../SOURCES.md#s06-depth-and-posture), 17 of them for `apart.py`. Python 3.12, NumPy, SciPy, and pandas for the recount. About a minute each.
+
+```sh
+E=experiments/three-more-pairs
+python $E/three_more_pairs.py "$D/clall.txt" "$D/S06" --plan   # about 5 cases by chance, power
+python $E/three_more_pairs.py "$D/clall.txt" "$D/S06"          # 5 cases, -2.6 min, p .0378, repeated
+python $E/attack.py "$D/clall.txt" "$D/S06"
+python $E/recount.py "$D/clall.txt" "$D/S06"                   # clicks p .037, pressure p .14
+python $E/review.py "$D/clall.txt" "$D/S06"                    # after the review: without each case p .032 to .12
+python $E/ends.py "$D/clall.txt" "$D/S06"                      # the companion's end does not enter the score; without first hunts p .13
+python $E/apart.py "$D/clall.txt" "$D/S06"                     # 17 tags: 103 silences of 8 min, none without a climb
 ```
 
 ## Two overlapping openings
@@ -49864,6 +49905,29 @@ python3 -I experiments/quiet-sectors/summary.py --steered
 Expect 1/52 vs 0.14286 from rotated directions. The original rule
 recovered 0/171 quiet implants. A post hoc search with joint steering
 found 5/52 vs 0.95202 and recovered 10/171.
+
+## T-2506 Called over
+
+[Result](../theories/failed/called-over.md) · [plan](called-over/plan.md) · [program](called-over/score.py), [output](called-over/output.txt), [made-up copies](called-over/worlds.txt) · [after the score](called-over/posthoc.py), [output](called-over/posthoc.txt) · [second count](called-over/recount.py), [output](called-over/recount.txt) · [review](called-over/check.py), [output](called-over/check.txt) · [bunched reactions](called-over/check_clustered.py), [output](called-over/check_clustered.txt) · before a rounding fix: [output](called-over/output-before-fix.txt), [copies](called-over/worlds-before-fix.txt).
+
+Python 3.11 or newer with `xlrd==2.0.2`, and `numpy` for the second count. Nothing is fetched. `$D` holds, under these names:
+
+- `S19A/dswp-2014-2016-retagged-maor-2025.csv`, [S19A](../SOURCES.md#s19a-retagged-deployment)
+- `S04/`, the 27 May sheets of [S04](../SOURCES.md#s04-may-recordings) in [inputs.sha256](inputs.sha256)
+- `Remote/`, the 33 `.xls` sheets of [S62R](../SOURCES.md#s62r-remote-codas) in [paired-opening.sha256](paired-opening.sha256)
+- `S05/Haifa_annotations.csv`, [S05](../SOURCES.md#s05-birth-encounter)
+
+```sh
+python3 -I experiments/called-over/score.py "$D" --counts
+python3 -I experiments/called-over/score.py "$D" --score           # seconds
+python3 -I experiments/called-over/score.py "$D" --worlds 100      # some 10 minutes, 3 processes
+python3 -I experiments/called-over/posthoc.py "$D" --worlds 100
+python3 -I experiments/called-over/recount.py "$D"
+python3 -I experiments/called-over/check.py "$D"
+python3 -I experiments/called-over/check_clustered.py experiments/called-over "$D"
+```
+
+Expect `three together 485 87` with `-0.6 (-1.7 to +0.3)` and `-0.7 (-2.1 to +0.2)`, then `verdict, three together: no | birth: no`. `score.py`, `posthoc.py` and `check_clustered.py` stop on an input with another SHA-256. The two recounts do not check it. Fixed seeds, no manual step.
 
 ## Fault audit
 
