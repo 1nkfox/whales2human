@@ -141,9 +141,36 @@ def report(name, rows):
     print(name, len(rows), [None if v is None else round(float(v), 6) for v in averages])
     return averages
 
+
+def influence(parts):
+    rows = [(s, b, r) for (s, b), records in parts.items() for r in records]
+    report("pooled", [r for _, _, r in rows])
+    balanced = [([mean(col) for col in zip(*(r[0] for r in group))],) for group in parts.values()]
+    report("equal recipients", balanced)
+    for role in ("A", "target"):
+        marks = [(s, b, r[6]) if role == "target" else
+                 (s, "Daren" if b == "Ali" else "Ali", r[5]) for s, b, r in rows]
+        freq = Counter(marks)
+        changes = []
+        for mark in freq:
+            by_scene = [[r[0] for key, (s, _, r) in zip(marks, rows) if key != mark and s == scene]
+                        for scene in (3, 8)]
+            if all(by_scene):
+                context, hold = [mean(mean(v[k]-v[3] for v in group) for group in by_scene)
+                                 for k in (2, 0)]
+                changes.append((context, mark, hold))
+        if len(changes) < len(freq):
+            print(role, "inconclusive")
+            continue
+        print(role, "distinct max uses", len(freq), max(freq.values()), "worst", min(changes)[1])
+        for k in (0, 2):
+            values = [float(v[k]) for v in changes]
+            print("context" if k == 0 else "hold", min(values), max(values))
+
+
 def main(data):
     print("MAE degrees, hold motion context with-A reverse with-B rotation")
-    cases, scores, support = [], {}, {}
+    cases, scores, support, parts = [], {}, {}, {}
     for scene in PAIRS:
         rows, sizes = [], []
         for name, other in (("Ali", "Daren"), ("Daren", "Ali")):
@@ -152,6 +179,7 @@ def main(data):
             sizes.append(len(part))
             rows.extend(part)
             if scene in (3, 8):
+                parts[scene, name] = part
                 cases.extend((r[0][2]-r[0][3], scene, name, r[4:], r[0][2:4]) for r in part)
         signs = Counter((q > 0)-(q < 0) for _, _, _, q, *_ in rows)
         print("A signs", dict(signs))
@@ -171,6 +199,7 @@ def main(data):
     a, b = scores[3], scores[8]
     if not (support[3] and support[8]):
         return "inconclusive"
+    influence(parts)
     values = [mean(col) for col in zip(a[0], b[0])]
     if (min(values[:3])-values[3] < F(1, 4) or values[3] >= min(values[4:])
             or any(r[0][3] >= r[0][2] for r in (a, b))):
