@@ -49104,6 +49104,14 @@ python experiments/whalers_limits.py "$D"            # one opening, part of the 
 
 Expect b = +0.5739 [+0.2772, +0.8026] and `the decline holds`. `whalers_limits.py` gives b +0.374 [-0.225, +0.677] without the grounds first sighted in 1822.
 
+## T-2168 Mediterranean one-way sharing
+
+[Result](../theories/current/med-asymmetry.md) · [Plan](med-asymmetry/plan.md) · [Expected output](med-asymmetry/output.txt)
+
+Input, commands and run times are in [med-asymmetry/REPLAY.md](med-asymmetry/REPLAY.md). It needs one table of [S782M](../SOURCES.md#s782m-mediterranean-dialects), kept outside the checkout and checked against [input.sha256](med-asymmetry/input.sha256). The first program and the controls use NumPy and pandas; the second program uses the standard library only. About two and a half minutes in all. No manual steps.
+
+Expect `D = +0.155844`, `373,320 of 4,457,400`, `p = 0.083753` and `borderline` from both programs, then `shared 291` and `differences: 0`.
+
 ## Voice quorum
 
 [Several voices did not precede a listener's dive](../theories/failed/voice-quorum.md) needs the S19A table and the S06 `prh10.mat` files of the 21 listed tags. All 27 S06 checksums are now in [inputs.sha256](inputs.sha256).
