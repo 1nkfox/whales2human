@@ -3037,6 +3037,7 @@ Keep both arms of each comparison inside one recording window. Compare frozen pa
 
 The optional [encounter register](../tools/encounter-register.md) checks known overlaps and spent dates. Check the original records and open PRs for other views.
 
+Programs that open S06 files can get them without their known errors from [s06.py](../tools/s06.md), also unchanged old ones.
 The optional [null bench](../tools/null-bench.md) measures how often a chance comparison finds something when nothing is there.
 
 The optional [affected-studies lookup](../tools/affected.md) lists the studies that a dataset error may have touched.
@@ -18411,6 +18412,24 @@ highest `SEL_max_incr`.
 placebo windows, ratio 0.878, by stratum 5.351, 0.577 and 0.512. Part 3,
 post hoc: matched expectation, sonar 0.998, no-sonar 0.593, placebo 0.911.
 About 11 s each. No manual steps.
+
+## Regular clicks at the scheduled sonar stop
+
+[T-478 · #2429](https://github.com/DenisSergeevitch/whales2human/pull/2429) · [plan](sonar-offset/plan.md) · [report](../theories/failed/sonar-offset.md).
+Use Python 3.11.9, rdata 1.0.0, NumPy 1.26.4 and pandas 2.2.3. Download the pinned
+`Manuscript_mtab_etab.Rd` through [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and keep it outside the checkout. Replace the input path in both commands.
+
+```sh
+python -I -X utf8 experiments/sonar-offset/score.py --input /path/to/Manuscript_mtab_etab.Rd
+python -I -X utf8 experiments/sonar-offset/check.py --input /path/to/Manuscript_mtab_etab.Rd
+```
+
+Expect 10/10 first active, 17/18 repeat active and 10/10 no-sonar passes across ten dates.
+The first and repeat paired means are −10.633143 and −24.174952 marked seconds per minute.
+The 95% date-bootstrap intervals are [−53.400429, +32.012429] and [−67.762571, +21.072000].
+The checker independently enumerates each contrast and confirms the intervals and omission checks.
+The input is parsed as data. No R code or manual annotation is required.
 
 ## When did the approach to a feeding depth begin?
 
@@ -43226,6 +43245,18 @@ P="$D/env/bin/python"; E=experiments/gulf-clocks
 
 Under a minute each. Expect `fitted 28, mirrored 32, zero 27` and p about .79. `after.py` and `power.py` were chosen and written after the score, `early.py` after the review.
 
+## Gulf GPS witnesses
+
+[Result](../theories/current/gulf-surface-witness.md) · [Plan and hashes](gulf-surface-witness/plan.md).
+Use the two [Gulf clocks](#gulf-clocks) source files together in INPUT_DIR. Python 3.11+ standard library. No manual scoring.
+
+```sh
+python -I -X utf8 experiments/gulf-surface-witness/run.py INPUT_DIR
+python -I -X utf8 experiments/gulf-surface-witness/check.py INPUT_DIR
+```
+
+Expect 4 GPS witnesses of 72 pressure opportunities at ±120 s, loss 0.9401234568 and 2 reversals among 17 resolved GPS orders.
+
 ## Left before the click
 
 [Result](../theories/current/left-before-click.md) · [Plan](left-before-click/plan.md) · [Expected output](left-before-click/output.txt).
@@ -47688,6 +47719,10 @@ timing, all 20 inversions using 140b clip 25 row 49, 52 and 65 primary
 peaks against 5 and 0 shifted, and a synthetic tie on 140a clip 3.
 No B returns scored.
 
+## T-1834 Other-voyage sightings after strikes
+
+[Comparison, replay and independent check](whaler-nearby-sightings/README.md) for short-term changes in nearby logs after encounters with and without a recorded strike.
+
 ## T-1834 Whalers
 
 [Result](../theories/current/whalers.md) · [Plan](whalers-plan.md) · [Expected output](whalers-output.txt)
@@ -49446,4 +49481,14 @@ PYTHONPATH=experiments/shared-turn python $E/hourly.py "$D/GOC/gps.csv"   # need
 ```
 
 Under a minute each.
+
+## Reader for S06
+
+[T-2428](../tools/s06.md) needs NumPy and SciPy (run with Python 3.12.16, numpy 2.2.6, scipy 1.18.1). `check` needs the S06 files in `$D/S06`.
+
+```sh
+python tools/test_s06.py            # nine tests, no recordings
+python tools/s06.py check "$D/S06"  # under a minute; ends with "0 listed errors are not there"
+S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_depth.py "$D/S06"   # an old program; 13 lines on stderr name the repairs
+```
 

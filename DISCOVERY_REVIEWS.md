@@ -653,7 +653,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#10](https://github.com/DenisSergeevitch/whales2human/pull/10). No discovery changed. The [400 ms entry cue](theories/failed/entry-density.md) lost to history on development dates. The 2016 check had no scored return and all eight May rotations did at least as well.*
 
+2026-12-24 · @SeiOkami · [#2425](https://github.com/DenisSergeevitch/whales2human/pull/2425) · No discovery changed. [Other voyages' sightings](experiments/whaler-nearby-sightings/README.md) showed no clear short-term drop after a recorded strike in the reused logbooks. The contrast does not identify a learning mechanism.
+
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
+
+2026-12-24 · @SeiOkami · [#2426](https://github.com/DenisSergeevitch/whales2human/pull/2426) · No discovery changed. The [T-429 calibration audit](experiments/next-click-mask-audit/README.md) recovered the planted 3 ms adjustment in 36/40 trials with the listener veto and 38/40 with published calibration eligibility. The difference fell short of the registered materiality rule.
 
 *Reviewed 2026-12-20 in [PR #271](https://github.com/DenisSergeevitch/whales2human/pull/271). No discovery changed. The [rhythm-change forecast](theories/failed/partner-shape.md) raised error by 2.04% across seven development dates. [After screening for suspected tag release](theories/failed/partner-shape.md#suspected-tag-release), the increase was 2.90% on 94 turns.*
 
@@ -661,7 +665,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-23 · @Nafarion · [#1851](https://github.com/DenisSergeevitch/whales2human/pull/1851). No discovery changed. [Which ending sounds closer?](theories/failed/audible-returns.md) failed the day and baseline checks. Matching level can recover a tag role without a reliable forecast of rhythm.*
 
+2026-12-24 · @SeiOkami · [#2430](https://github.com/DenisSergeevitch/whales2human/pull/2430) · No discovery changed. The [GPS witness audit](theories/current/gulf-surface-witness.md) measured observation loss and order errors on a reused Gulf of California quartet.
+
 *Reviewed 2026-12-20 in [PR #281](https://github.com/DenisSergeevitch/whales2human/pull/281). No discovery changed. The [continuation forecast](theories/failed/partner-bits.md) lost 0.120 bits per turn on seven development dates. Before screening, a shifted opening beat the actual one on 11 matched turns from an extra date. [After screening for suspected tag release](theories/failed/partner-bits.md#suspected-tag-release), the loss was 0.1085 bits per turn. Only the extra date’s matched comparison reversed in favor of the actual opening.*
+
+2026-12-24 · @SeiOkami · [#2429](https://github.com/DenisSergeevitch/whales2human/pull/2429) · No discovery changed. The [scheduled offset comparison](theories/failed/sonar-offset.md) did not support a localized rebound in regular clicking on reused Norway tags.
 
 *Reviewed 2026-12-22 in [#1215](https://github.com/DenisSergeevitch/whales2human/pull/1215). No discovery changed. The [H4 comparison](theories/failed/partner-step.md) reuses previously examined dates. Common activity and retrospective role assignments prevent a listener claim.*
 
@@ -4094,4 +4102,6 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-24 in [#2420](https://github.com/DenisSergeevitch/whales2human/pull/2420). No discovery changed. [Silence and the common course](theories/current/silence-course.md): the strongest cell of our map of sounds and turns was not repeated on three other dates (3.7 degrees, p .24, against 12), at a power that does not end it. No progress check moves.*
 
 *Reviewed 2026-12-24 in [#2421](https://github.com/DenisSergeevitch/whales2human/pull/2421). No discovery changed. [One changing course](theories/current/course-again.md): on three dates that did not suggest it, companions off Dominica again shared what their own past did not foretell about their course (+.19, p .007, planned). Common turns over half an hour have support from one of the three pairs. It fits [a shared course](discoveries/shared-course.md), at another site and with body direction. No progress check moves, since nothing about a call was tested.*
+
+*Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
