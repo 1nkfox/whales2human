@@ -44,6 +44,46 @@ Expect eight tests and first overall row beginning
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## Paired horizon
+
+[T-2668 result](../theories/failed/paired-horizon.md) · [Frozen plan](paired-horizon-plan.md) · [Regional archive replay](paired-horizon-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_horizon.py
+python3 -I experiments/paired_horizon.py "$D" > "$D/horizon.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/horizon.txt"
+```
+
+Expect nine tests and first overall row beginning
+`overall 102 29 42 13 60 29 0.360230122`, then eight reruns and
+`verdict retire`. Errors are in metres. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
+## Paired context
+
+[T-2670 result](../theories/failed/paired-context.md) · [Frozen plan](paired-context-plan.md) · [Azores archive replay](paired-context-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_context.py
+python3 -I experiments/paired_context.py "$D" > "$D/context.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/context.txt"
+```
+
+Expect nine tests and first overall row beginning
+`overall 123 58 65 44 58 21 0.387850353`, then eight reruns and
+`verdict retire`. Errors are in metres. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
 ## Paired minimum
 
 [T-2658 result](../theories/failed/paired-minimum.md) · [Frozen plan](paired-minimum-plan.md) · [Gulf archive replay](paired-minimum-archive.md)
@@ -53196,6 +53236,37 @@ python3 -I $E/review_check.py whistles.csv
 Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDICT NOT BEYOND THE NAME`. Each takes from seconds to about two minutes. Fixed seeds, no manual step. `output.txt` prints the planned ranges, which are too narrow. The result page uses the wider ones from section 7 of `after.txt`.
 
 
+## Posture audit
+
+[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Inputs with checksums](posture-audit/inputs.csv).
+
+Runs a published program on [S06](../SOURCES.md#s06-depth-and-posture) records whose [drifting posture](../discoveries/drifting-posture.md) is put right, without a change to the program or the files. `$D` holds the inputs of the programs as their own sections name them, S06 in `$D/S06` and also directly in `$D`. Needs NumPy and SciPy.
+
+```sh
+A=experiments/posture-audit
+python3 -I $A/turned.py raw experiments/april_training.py "$D"      # as published: later equal-date gain 0.385
+python3 -I $A/turned.py both experiments/april_training.py "$D"     # pitch and heading put right: 1.270
+python3 -I $A/turned.py raw experiments/motion_context.py "$D"      # alternate tags: +0.000266 over the whale's own history
+python3 -I $A/turned.py whole experiments/motion_context.py "$D"    # pitch, roll, heading, Aw and Mw together: -0.002402
+python3 -I $A/turned.py whole+cut experiments/motion_context.py "$D"    # without the windows that cross a jump of the repair: -0.002927
+python3 -I $A/check.py --studies                                    # every count of the result page
+```
+
+For all commands, lay the files out under the names the programs look for, and run them in a copy of the repository at `bf37bffd4` with `nose-axis` and `posture-audit` added. That takes some hours. `python3 $A/run.py --help` explains the notation of the column `ran`.
+
+```sh
+python3 $A/run.py --lay FILES DATA             # links to the 86 files of inputs.csv, known by their checksums
+python3 $A/run.py DATA 0018 0605 0598          # some commands by number
+python3 $A/run.py DATA                         # the same for all but the third list
+python3 $A/tables.py DATA COPY                 # the seven tables that hold the old angles, made again
+python3 $A/run.py DATA --tables COPY           # the third list, which reads them
+python3 $A/choose.py chosen.csv                # how the eight lists were chosen, in a clean copy at bf37bffd4 (40 s)
+```
+
+Expect `other output` for the three commands, and the seven published tables byte for byte before the new ones. Command 7000 also reads three reports, `calves.pdf`, `latte.pdf` and `swss.pdf`, anywhere in `DATA`: [its own section](#slowing-as-the-forecast-time) says where they come from.
+
+`decisions.csv` has a row for each deciding number: `published`, `repaired` (the run that decides) and `mixed` (new pitch and heading beside the published roll, only where the program reads roll, `Aw` or `Mw`), the `room` to the limit in each, and `lists`, the lists its commands stand on. Lists 1 and 2 were planned before their runs.
+
 ## Last tactic
 
 [Page](../theories/current/last-tactic.md) · [Plan](last-tactic/plan.md). Python 3.11+ and `numpy` 2. Keep the release outside the repository.
@@ -53237,3 +53308,19 @@ python3 -I $E/review_check.py S19A.csv S120.csv S06
 ```
 
 Each prints its text file exactly, in two minutes or less. Fixed seeds, no manual step. Expect 14 dates, 22 tags and 5 families, and at one coda in three with 8 plays a day 10, 12 and 18 days (`plays.py`), 11, 12 and 18 (`check.py`), 11, 13 and 18 (`review_check.py`).
+
+## Surely another whale
+
+[T-2671](../theories/current/surely-other.md) asks whether one whale read with two pulse spacings makes the link between "different" whales of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310). It needs numpy and 1 MB of tables, which `fetch.sh` takes from #2389 at `36414cc2` and checks. No audio.
+
+```sh
+sh experiments/surely-other/fetch.sh DATA
+python3 experiments/surely-other/other.py check DATA    # a second, the counts known before
+python3 experiments/surely-other/other.py gates DATA    # 90 s, made-up worlds
+python3 experiments/surely-other/other.py score DATA    # 30 s
+python3 experiments/surely-other/after.py DATA          # 30 s, looked at after the score
+python3 experiments/surely-other/bands.py DATA          # 15 s, after the review
+python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cut tracks of @abarsegov from judged.csv
+```
+
+Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
