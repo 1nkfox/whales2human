@@ -20,6 +20,6 @@ Download the linked output.txt as raw bytes. Python 3.10+, standard library. SHA
 python3 -I experiments/photo-pair-swap/test.py output.txt
 ```
 
-[Analysis](../../experiments/photo-pair-swap/test.py) · A separate pandas self-join with milli-ms integer inputs reproduced 6 of 15, the two date averages and the 6/64 swap tail.
+[Analysis](../../experiments/photo-pair-swap/test.py) · A separate pandas self-join with integer microseconds reproduced 6 of 15, the two date averages and the 6/64 swap tail.
 
 **Next test.** Repeat with independently localized animals and more same-day pairs whose references predate the test. No change to Hear or to the discovery table.
