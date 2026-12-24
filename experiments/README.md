@@ -1383,6 +1383,7 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 [T-1607 · The last call of an exchange](last-word/README.md)
 
 [T-1832 · Type-change turn point](coda-boundary/README.md)
+[T03 · Anticipated ending](anticipated-ending/README.md)
 [T02 · Second-gap surprise](second-gap-surprise/README.md)
 
 [T-1605 · Wear in common calls](worn-words/README.md)
@@ -33662,6 +33663,21 @@ grep -E '^(tag|envelope)' "$D/cells"
 ```
 
 Tag gives deployment, raw, unique, compatible, upward step above 1 ms, nominal end count, positions switching in the model and in the control. Case would give position and two masks over its six times, earliest at bit zero. Expect no case rows. Envelope gives guaranteed, possible and counts straddling or touching 0.2, 1.5 and 2 s. Expect identical limits 449, 15, 332, 306, 341, and 0 vs 1 on the planted boundary. Spacing_us tabulates upward steps.
+## W02 held test on unreleased tags
+
+[Package and holder instructions](w02-steward/README.md) · [plan](w02-steward/plan.md) · @egbred · [#1576](https://github.com/DenisSergeevitch/whales2human/pull/1576)
+
+A data holder runs the frozen [later-date W02 rule](#w02-on-the-later-dates) on unreleased tags with `w02-steward/w02_steward.py`, which prints only counts per date and the verdict. The verdict is #876's frozen rule on all trips; the count with shared descents counted once is printed beside it. The self-test converts that check's public inputs into the holder's input schema and must reproduce its counts. Set `D` as for the later-date check (a folder with the files of `w02-later.sha256`) and `W` to an empty folder outside the checkout. We used Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3.
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/w02-later.sha256
+python3 -I experiments/w02-steward/power.py
+python3 -I experiments/w02-steward/self_test.py --dialogues "$D/S01/sperm-whale-dialogues.csv" \
+    --retag "$D/S01/retag.csv" --tags "$D/S06" --work "$W"
+python3 -I experiments/w02-steward/power_dates.py "$W"
+~~~
+
+`self_test.py` ends with `ALL PASS (154 checks)`. It reproduces the development count (45 trips, fast 19/20 away, slower 2/25, sound 42/45, movement 43/45, within-tag expectation 26.24, 44 of 45 manifest rows with 1550 for 1553), the later dates (14 trips, 9/9 and 2/5, p 0.02747, HELD; 30-minute sensitivity 14 trips, HELD) and the later dates with sw103a (18 trips, 9/9 and 4/9, sound 14/18, movement 16/18, p 0.01471, WEAKENED, plus #876's printed readouts and review 2's 16 trips with one per shared descent, p 0.0288). The trips are identical, one by one, to those of `w02_later.py`. Regression pins (new, on spent dates): with shared descents counted once, 43 development trips (17/18 against 2/25, HELD) and 12 step-1 trips (7/7 against 2/5, p 0.0455, HELD). The rest checks row-order and release-time invariance, wrong clock offsets, a depth gap over a surfacing, same-day tags without a common clock or with one only through a third tag, and refusals. After the maintainer's review (plan amendment 3) it also checks that the request counts scored trips only, the printed proposal conditions (HELD with undetermined trips set to away and to back), and the warning for isolated deep readings: sw134a's pressure spike in the later sets (188 minutes added, no trip affected) and a synthetic tag that comes off during a dive and spikes later. After the review posted in #1576 from sergey-nechaev's account (an autonomous Claude Code review; plan amendment 4) it also checks the salted `tags.csv` hash, the warnings for a shifted depth zero (+5, +8 and +10 m flag every tag and reproduce the review's counts on both sets; +1 and +2 m flag 0 and 11 of 12 development tags) and for a depth change faster than 10 m/s inside a trip window (5 s at 0 m planted in each of the 34 long dives), missing intervals in other-whale codas (appended as the last interval, the excluded rows stay 192 and 56; as the first interval they fall to 108 and 24), the proposal condition without trips with a depth jump, and tags recording across midnight. After the second review from that account (plan amendment 5) it also checks that a proposal needs HELD with every flagged trip (a depth jump or a missing sample in the window, or added time) counted against the rule: the review's planted faults on the later dates with sw103a give 9/9 against 0/9, HELD, on the frozen rule, with and without 1 s of missing samples beside them, and 9/9 against 4/9, WEAKENED, with the flagged trips counted against the rule; a fresh synthetic run that meets every other proposal condition is blocked by this one alone. `power.py` (design calculation 1) gives, at 20 trips, held 0.99 with the development effect, 0.93 pooled, 0.40–0.50 with the later-date effect and 0.005 with none. `power_dates.py` (design calculation 2, version 2, whole dates resampled, scored as a holder run) gives, once a run meets the request, held 0.99–1.00 on development-like dates, 0.92–0.93 on all 14 dates and 0.45–0.51 on later-like dates. The self-test takes about 380 s. No manual steps.
 
 ## Turn displacement
 
@@ -44036,6 +44052,25 @@ five probabilities (constant, Own, Context, Risk, mean replacement).
 Loss vectors follow those five with the mean rotation loss and
 Context and Risk on phone 4. Smaller is better.
 
+## Codas in Monterey samples
+
+[Results](../theories/failed/monterey-codas.md) · [search](monterey-codas/search.py) ·
+[first search, which was blind](monterey-codas/first_search.py) ·
+[1,389 MBARI keys & offsets (all 1,325 4–49 click + 64 busy flagged)](monterey-codas/sample_windows.csv) ·
+[click times of the 4–49 band](monterey-codas/click_times_4_49.csv) (MBARI, CC BY 4.0). No plan was
+committed before the score, so this is exploratory. Set D to an external
+directory. Python 3.11+, numpy, pandas and pyarrow.
+
+```sh
+curl -fL https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/37ca122bfae96a414c25229bef9e19ac26b6cd61/extra/monterey-codas/monterey_clicks.parquet -o "$D/monterey_clicks.parquet"
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01.csv"
+python3 experiments/monterey-codas/search.py experiments/monterey-codas/click_times_4_49.csv "$D/S01.csv"  # 4-49 band only, committed click times
+python3 experiments/monterey-codas/search.py "$D/monterey_clicks.parquet" "$D/S01.csv"
+python3 experiments/monterey-codas/first_search.py "$D/monterey_clicks.parquet" "$D/S01.csv"
+```
+
+Expect `4–49` clicks (`1,325` windows): real share `123` vs `146.9 [132–161]` (50 shuffles), real rhythm `20` vs `27.0 [16–40]`; `+3` codas planted gives rhythm `86.3%` vs `4.1% [2.7–6.3%]` shuffled (`+6`: `98.3%` vs `6.3%`). Expect `50–399` clicks (`271` busy windows): real share `53` vs `86.0 [77–98]`, real rhythm `25` vs `45.9 [34–57]`; `+3` codas planted gives share `22.5%` vs `35.9% [29.9–39.5%]` shuffled (untested/blind on share) and rhythm `47.6%` vs `12.9% [11.1–14.8%]` shuffled. The first search flags `0` real minutes and `0%` of quiet minutes with ten planted codas. `sample_windows.csv` pins exact MBARI `pacific-sound-256khz-{year}` S3 object keys and sample offsets for all `1,325` `4–49` click minutes and `64` flagged busy minutes (`1,389` rows), and [mars_scan.py](monterey-codas/mars_scan.py) is committed with the exact upstream click picker (`2–20 kHz` 4th-order Butterworth `1 ms` envelope, `8 × median` threshold, `40 ms` peak spacing, `36–40 kHz` ping count at `20 × median` / `300 ms`, first WAV per 4 h slot at `60 s`).
+
 ## Buzz start versus carryover
 
 [T01 · Buzz start versus carryover](../theories/current/buzz-start-or-carry.md) ·
@@ -47173,6 +47208,24 @@ python3 -I experiments/hear_who_r1_arrival.py "$D/retag.csv" "$OUT/matches.csv" 
 
 Expect 176, 75, 60, 9, 4, 9 and 1 one-to-one matches (090a/b, 119a/b, 091a/b, 078a/c, 078b/c, 133a/b, 100a/b). The scorer prints R1 dev 86 decided and 8 contradictions (excerpt bootstrap 0–.253), held-out 127 and 43 (Wilson .262–.425, excerpt bootstrap .105–.638; 119a/b 61 and 37, bootstrap .189–.976). The δ grid on 090a/b ends `FROZEN delta = 0.025 ms`. R2 held-out gives 57 decided and 0 contradictions (Wilson upper .063), arrival 73 concordant and 4 discordant over 4 excerpts, and `verdict: PASS`. It rewrites the 50-row clock table byte for byte. The first post hoc script (not a gate) prints the signature gaps, the δ sensitivity, the leave-one-date-out counts (without 01-04-2015: 7 decided on 1 date), per-excerpt offset gaps, shuffle p .0005 (held-out) and .2054 (dev), and R2 against R1 48 of 49. The review script (post hoc, after independent review, not a gate) must match [hear-who-review-output.txt](hear-who-review-output.txt) line for line: the swap test gives held-out 57 decided, 0 contradictions and arrival 4 concordant to 73 discordant (`FAIL`), random signatures on 091a/b 4 contradictions in 21,021 decisions, the arrival gate 38 codas in 4 excerpts and 2 bouts with 1 of 73 concordant comparisons beyond the motion allowance of #81 (71 to 6 after a per-excerpt trend), and 10 of 39 excerpt pairs spanning more than 2 ms. The check recomputes the δ grid (`chosen delta 0.025`) and prints the same matches, the same R1 and R2 counts, and `recount verdict: PASS`. The R1 arrival script (post hoc, after the maintainer's review, not a gate) must match [hear-who-r1-arrival-output.txt](hear-who-r1-arrival-output.txt) line for line: single `Focal` credits give 149 concordant, 4 discordant and 2 tied relative-order comparisons from 62 matched codas (46 on 091a/b, 16 on 119a/b), and 1 of the 149 clears the motion allowance of #81 (rows 2684/2754 against 2685/2755). No manual steps.
 
+## T-1848 · Ship tracks and measured noise
+
+[Page](../theories/current/ais-quiet-windows-and-openwhale.md) · [431 days](ais-noise-control/daily_431d_summary.csv) · [Two days by minute](ais-noise-control/minute_validation_2d.csv) · [Scorer](ais-noise-control/score.py), standard library only
+
+```sh
+python3 -I experiments/ais-noise-control/score.py
+```
+
+Expect 76.1% quiet minutes of 620,640, correlations +0.743 and +0.527 (40–100 Hz), +0.036 and +0.639 (100–500 Hz), and labels that a loudness cut separates: quiet up to 21.69 dB, ship from 22.20 dB.
+
+From the source files named in [SOURCES.md](../SOURCES.md#s-openwhale-ais-ship-tracks-and-noise-tables), with numpy, pandas and scipy:
+
+```sh
+python3 experiments/ais-noise-control/build.py AIS_2021_06_07.zip MARS-20210607T000000Z-2kHz.wav
+```
+
+Expect 58 ships, +0.527 and +0.638. For 18 November 2017: 28 ships, +0.743 and +0.036.
+
 ## T-2212 · After a slow click on the way up, a male sperm whale goes straight to the surface
 
 [#2212](https://github.com/DenisSergeevitch/whales2human/pull/2212) · [Page](../theories/failed/slow-click-climb.md) · [Plan](slow-click-climb/plan.md) · Programs: [page reader](slow-click-climb/plots.py), [rule and score](slow-click-climb/rule.py), [2016 and 2017](slow-click-climb/development.py), [look without calls](slow-click-climb/blind.py), [the one score](slow-click-climb/test.py), [second program](slow-click-climb/second.py)
@@ -47426,6 +47479,22 @@ the terminal timestamp), and 42 positive versus 51 negative near tag-on.
 The original clipped run gives 11,785 supported offsets. The post hoc
 subsecond check gives 36,187 intervals and 33.434 s with both signs positive.
 
+## Silence before leaving
+
+[Result](../theories/failed/silence-before-leaving.md) · [Plan](deaf-minute/plan.md) · **[Output without the sensor fault](deaf-minute/mended-output.txt)**, `mended.py` · as first scored: [output](deaf-minute/output.txt) · [Checks](deaf-minute/checks-output.txt) · [Recount](deaf-minute/recount-output.txt) · [After review](deaf-minute/after-review-output.txt), `after_review.py`, and [quiet edges](deaf-minute/quiet-edges-output.txt), `quiet_edges.py`, with the same two arguments.
+Needs the 22 files named in [inputs.sha256](deaf-minute/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, with nothing else there, and `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv`. The first two programs check the hashes. Python 3.13, numpy 2.5.5, scipy 1.18.1. About a minute for each program at most.
+
+```sh
+P="$D/env/bin/python"; E=experiments/deaf-minute
+"$P" $E/deaf_minute.py "$D/S06" "$D/retag.csv" --plan
+"$P" $E/deaf_minute.py "$D/S06" "$D/retag.csv"
+"$P" $E/checks.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
+"$P" $E/mended.py "$D/S06" "$D/retag.csv"
+```
+
+`mended.py` runs all five programs, unchanged, on records without the faults of the depth sensor. Expect 18 rests of 116, 0 against 4.43 and 2 against 6.97, and `silence starts long before leaving`: this is the result. The original score gives 19 rests of 120, 0 against 4.97 and 3 against 7.95, and the same verdict. `checks.py` was written after the score. No step is manual.
+
 ## Buzz dispersion and depth
 
 T-1995 · [#1995](https://github.com/DenisSergeevitch/whales2human/pull/1995) · [Plan](buzz-depth-band-plan.md) · [Result](../theories/failed/buzz-depth-band.md)
@@ -47511,3 +47580,23 @@ Expect 1/52 vs 0.14286 from rotated directions. The original rule
 recovered 0/171 quiet implants. A post hoc search with joint steering
 found 5/52 vs 0.95202 and recovered 10/171.
 
+## S09 multi-hour 3-of-4 pace coupling
+
+[T-1469](../theories/current/s09-3of4-pace.md) · [Frozen plan](s09-3of4-pace-plan.md) · [Primary derived table](s09-3of4-pace-rows.tsv) (SHA-256 `134529f1f1df9711bf2cd8fa8b871118284511fdcd9ce45138f6bdfcdf9bd399`) · [Independent checker derived table](s09-3of4-pace-check-rows.tsv) (SHA-256 `d5e8e2e295c794967990f5fa7f8c53ced41a28ab02146e28932a9ae2311b4859`) · [Tracked clicks behind 202 windows](s09-3of4-pace-clicks.tsv) (SHA-256 `3e87f2f5e5309a4ba319fc3d878bd9c79dab26c3e2634011b8ef4179eba60119`) · [Window-time buoy coordinates](s09-3of4-pace-buoys.tsv) (SHA-256 `e2c1b58334afd401fc720371ef51886ce9b990c8e4654dc770160618f015d457`) · Zero-window decisive tables: [tracks](s09-3of4-pace-zero-tracks.tsv) (`5b909962c675c43381526cebe7a33f9f348e401ba869d56b83348aeabd1e1c9c`), [qualifying clicks](s09-3of4-pace-zero-clicks.tsv) (`3a1b2df43c5f2f114fba742eca14a5a0e1799d1d61278271ad363f2974c4567b`), [window checks](s09-3of4-pace-zero-windows.tsv) (`2b3c19b1bf98eabfcd0ec81ed56b11c319da6cdc68b3cdfda4e39cba4b57d837`), [neighbor checks](s09-3of4-pace-zero-neighbors.tsv) (`109a82f0f97cefba48ace80921df2e32ab31b2f124306a0730a0db80c4d821ce`), [buoys](s09-3of4-pace-zero-buoys.tsv) (`e3bd0020a869ead181b955e63267806770b7065d613dc63f7ef9c7f1af516711`) · [Decoded `<f4` slice digests](s09-3of4-pace-slices.tsv) (`76` rows, SHA-256 `733eaf1a5f35f6b22de93931fb670d6f4b15de6c67800b079ba1478f461fa235`) · [Archive checksums](s09-3of4-pace-archives.sha256)
+
+Fast offline forecast, click-to-window rebuild, and checker replay (under 5 s total, no audio download; requires Python 3.11+ with NumPy and SciPy):
+
+```sh
+python3 -I experiments/s09_3of4_pace_replay_table.py
+python3 -I experiments/s09_3of4_pace_replay_table.py --power
+python3 -I experiments/s09_3of4_pace_check.py --replay-tsv
+```
+
+Primary replay verifies `202` eligible rows and `140` causally verified across `4` dates (`max_arith_err=0.00e+00`), rebuilds all `202` windows' pace features, 3-of-4 flags/counts, TDOA separations, 3D closure residuals, and dual-solver causal lags directly from `s09-3of4-pace-clicks.tsv` (`10,674` clicks across `105` tracks) and `s09-3of4-pace-buoys.tsv` (`140` unique window times) (`max_pace_err=0.00e+00`, `max_sep_err=0.00e+00`, `max_closure_err=3.35e-10 ms`, `max_dc_err=1.11e-06 s`), independently verifies all `5` zero-window segments across the `4` dates with no scored window (`2,690` raw tracks: `2,596` `<10` clicks, `94` qualifying / `4,627` clicks -> `7,501` window checks with `159` `no_qual_neighbor`, `3,670` neighbor checks with `52` `sep<35 ms`, `eligible=0`, `max_res_err=4.88e-07 ms`, `max_sep_err=4.84e-05 ms`), and reproduces `M0 = 0.065395`, `M1 = 0.064888` (saving `+0.000507`, passing the `0.0005` floor, and `M1` beating persistence `0.079213`, with `0/4` positive folds and median slope `−0.083`, `p_shift = 0.139`, future-A placebo `−0.001477` past vs `+0.005905` future, trimmed-tail `−0.001218`, cluster OLS `beta_A = −0.144 ± 0.066`, one-sided 95% upper `+0.012`). Independent checker replay (`--replay-tsv`) expects `212` eligible checker rows (`max_arith_err=0.00e+00`), `148` with `dc_lbfgs <= 4.0 s` across `4` dates, `M0 = 0.066696 -> M1 = 0.068010` (saving `−0.001314`, persistence `0.068360`, `1/4` positive folds, `p_shift = 0.768`), `112/212` row match to primary (`max|dy|=0.352`, `max|dda|=0.515`, `max|ddc_lb|=0.226`), and exact SVD agreement on primary's `140` causal rows (`M0 = 0.065394786`, `M1 = 0.064887982`, `p_shift = 0.139`, placebo `−0.001477` vs `+0.005905`).
+
+Full audio streaming from ETH WebDAV (or `--local-dir`) uses frozen `experiments/s09_3of4_pace.py` (primary) and independent zero-shared-code `experiments/s09_3of4_pace_check.py` (which now includes `extract_env_indep` to write temporary `*_c.npz` envelopes directly from pinned S09 HDF5 files, circular-shift permutation, future-A placebo, and alternate non-reference `A+5` shift when `ref == B`). Example calibration check (`2024-01-01 [240, 720)` at frozen `MIN_PAST_N4 = 6`, count-only):
+
+```sh
+python3 -I experiments/s09_3of4_pace.py "$WORKDIR" --wave calib --no-score
+python3 -I experiments/s09_3of4_pace_check.py "$WORKDIR" --wave calib --no-score
+```
