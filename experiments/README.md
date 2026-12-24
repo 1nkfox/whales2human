@@ -18852,11 +18852,12 @@ The depth at which they hunt, against the same tide ([page](../theories/current/
 cd experiments/adeon
 python3 tide_depth.py development tide-depth-development.csv
 python3 tide_depth.py score tide-depth-test.csv
+python3 tide_depth_dates.py tide-depth-development.csv tide-depth-test.csv
 python3 tide_depth_after.py tide-depth-development.csv tide-depth-test.csv tide-depth-checked.csv
 python3 rays.py
 ```
 
-The second command is the planned test. Expect **+30 m (+3 to +57)** ([output](adeon/tide-depth-test.txt), [checks](adeon/tide-depth-after.txt), [bent sound](adeon/rays.txt)). `tide-depth-checked.csv` holds only whales whose [echo fits](https://github.com/DenisSergeevitch/whales2human/pull/2272). The tables come from the tracks of [`scan.py`](adeon/scan.py).
+The second command is the planned test. Expect **+30 m (+3 to +57)** ([output](adeon/tide-depth-test.txt), [checks](adeon/tide-depth-after.txt), [bent sound](adeon/rays.txt)). The third leaves out eight dates that the plan had seen through a second recorder: **+22 m (-6 to +50)** ([output](adeon/tide-depth-dates.txt)). `tide-depth-checked.csv` holds only whales whose [echo fits](https://github.com/DenisSergeevitch/whales2human/pull/2272). The tables come from the tracks of [`scan.py`](adeon/scan.py).
 
 ## Overlap and the wearer's tempo
 
@@ -31735,6 +31736,26 @@ augmented loss. Maxima lines show gap rounding then mark rounding.
 Rare lines list remote sheet, row from one, three outcomes and
 minimum gap in milliseconds. Miss lines show the largest loss
 against matched donor with actual label and both forecasts.
+
+## Diving in step
+
+[Page](../theories/failed/dive-in-step.md). [Plan](dive-step/plan.md). Without the audio, five minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/dive-step
+python3 step.py score test.csv.gz
+python3 step.py score development.csv.gz
+python3 plant.py power test.csv.gz planted.csv
+python3 after.py test.csv.gz development.csv.gz
+python3 limit.py test.csv.gz planted.csv
+python3 kinds.py power test.csv.gz planted-kinds.csv
+python3 kinds.py days test.csv.gz development.csv.gz planted-kinds.csv
+python3 figure.py test.csv.gz dive-in-step.png
+```
+
+Expect **136 pairs within 3 min, 160.0 by chance, -2.4 (-6.7 to +2.5)** for 100 whales ([output](dive-step/test.txt), [development](dive-step/development.txt), [power](dive-step/power.txt), [checks after the score](dive-step/after.txt), [limit](dive-step/limit.txt)). `kinds.py` takes ten minutes. Without the dates shared with the development recorder expect **-2.6 (-7.2 to +3.3)**, where a habit of 10% would add 3.4 ([output](dive-step/kinds-days.txt), [by kind of recorder](dive-step/kinds-power.txt)).
+
+**From the audio.** Make the clicks and the tracks of each recorder with [`adeon/scan.py`](adeon/scan.py), as for [following into a dive](#following-into-a-dive). Then `python3 step.py table test.csv.gz ble705=ble705.pkl ble508=ble508.pkl` and so on in the order of [the count](dive-step/count.txt), and `python3 step.py table development.csv.gz ble384=ble384.pkl`. The followers laid into recordings need the clicks too: `python3 plant.py clicks ble384.pkl WORK planted.csv` and `python3 blind.py ble384.pkl WORK blind.csv`, for the other recorders `python3 kinds.py plant planted-kinds.csv ble508=ble508.pkl=WORK ...` and `python3 kinds.py blind blind-kinds.csv ble508=ble508.pkl=WORK ...`. No step needs a manual decision.
 
 ## Birth and remote repeated locations
 
