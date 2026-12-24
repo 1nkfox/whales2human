@@ -44,3 +44,7 @@ Could calibration on the same mounting recover the list label? This separate che
 Run from the repository root with Python 3.12, NumPy 2.2.6 and SciPy 1.15.3,
 `python -I experiments/click-imprint/score.py "$D/S429C/clall.txt" "$D/S06"`.
 Print the funnel, errors, alternatives, votes and omissions. Independently recalculate the key counts and scores from sources. Keep any later decisions dated. The decisive next data would be simultaneous wideband sound and independently verified assignments on two attached tags, with calibrated propagation and clocks.
+
+## 2026-12-24 · Numerical conventions before scoring
+
+Use double seconds as in #2470 for matching, train gaps, interpolation, skip and block checks. For forecast boundaries round both clocks, bin edges and match completion times to the nearest nanosecond (ties to even) so t is strictly excluded. Apply the 18 s padding to issue time t, already covering the readout, history and controls. On 091a the excluded skip plus padding is applied on the common clock even if B is the other tag. Use the first device's time for both sides of the H split. The A activity gate refers to the **last five marks**, even if earlier marks in the train were irregular. For shared chains take the midpoint of the first and last paired first-list times. Use raw A for the swap only, whose result can depend on the sign on 119b. Report that swap also with the first axis of 119b reversed throughout. Compare errors with no rounding.
