@@ -3862,6 +3862,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1603](https://github.com/DenisSergeevitch/whales2human/pull/1603). No discovery changed. [One depth at a distance?](theories/failed/far-depth.md) tests the main rival of T-1566. Whales 3 to 20 km apart do not hunt nearer in depth in the same dive (166 cases, +.014 log units, p .91), nor over 20 km (143 cases, p .55). So no wide shared movement was found in April. That weakens a wide food layer as the reason for the close companions of March (T-1566), without excluding it then. Local food, sea floor and attention to each other remain. No progress check moves.*
 
+*Reviewed 2026-12-24 in [#2438](https://github.com/DenisSergeevitch/whales2human/pull/2438). A check of the rule that reads dives from click gaps. No discovery and no progress check changes.*
+
 
 2026-12-23 · [#1822](https://github.com/DenisSergeevitch/whales2human/pull/1822) · No discovery changed. [May five-click shapes](theories/current/may-five.md) gave no within-clip comparison at prediction time. The audit evaluates neither a listener outcome nor W03 timing. Progress unchanged.
 
