@@ -1,0 +1,81 @@
+"""Closeness in bearing band by band and season by season, after the review of #2671 by @siriusfreak. No vote.   python3 bands.py DATA
+
+The tracker keeps two whales of one recording 3 degrees or more apart (a beam is 6 degrees wide, far.py). In an anchored pair the later whale has a track beside it that carries
+the earlier whale's spacing, most often on the earlier whale's bearing. So the two can seldom be very close, whatever the whales do."""
+import sys
+from pathlib import Path
+
+import numpy as np
+
+import other as O
+
+BANDS = (0, 3, 6, 12, 25, 180.01)
+data = Path(sys.argv[1])
+q = lambda x, f="+.2f": f"({np.nanpercentile(x, 2.5):{f}} to {np.nanpercentile(x, 97.5):{f}})"
+
+
+def groups(d):
+    two, near = d["kind"] == -1, ~d["far"]
+    return {"anchored": near & two & d["anchor"], "not anchored": near & two & ~d["anchor"], "strangers, 1 to 3 days": ~near & two, "one spacing": near & (d["kind"] == 1)}
+
+
+def bands(d, title, curve):
+    ang, day = O.turn(d["bear"][d["b"]] - d["bear"][d["a"]]), d["day"][d["b"]]
+    k = d["day"].max() + 1
+    W = O.draws(k, 4000)
+    print(title)
+    G = groups(d)
+    N = {g: np.stack([np.bincount(day[m & (ang >= lo) & (ang < hi)], minlength=k) for lo, hi in zip(BANDS, BANDS[1:])], 1).astype(float) for g, m in G.items()}
+    for g, n in N.items():
+        t = n.sum(0)
+        print(f"  {g:24s} {t.sum():6.0f} pairs  " + "  ".join(f"{lo:.0f}-{min(hi, 180):.0f}: {x / t.sum():6.1%}" for lo, hi, x in zip(BANDS, BANDS[1:], t)))
+    a, u = N["anchored"], N["not anchored"]
+    gap = lambda c, lab: print(f"    not anchored less anchored, {lab:22s} " + (lambda v, r: f"{100 * v:+.1f} points {q(100 * r, '+.1f')}")(
+        (u[:, c].sum() / u.sum() - a[:, c].sum() / a.sum()), (W @ u[:, c].sum(1)) / (W @ u.sum(1)) - (W @ a[:, c].sum(1)) / (W @ a.sum(1))))
+    for c, lab in (([0], "under 3 degrees"), ([1], "3 to 6"), ([0, 1], "under 6"), ([2], "6 to 12"), ([0, 1, 2], "under 12, the plan")):
+        gap(c, lab)
+    gap2 = u[:, 2].sum() / u[:, 2:].sum() - a[:, 2].sum() / a[:, 2:].sum()
+    r2 = (W @ u[:, 2]) / (W @ u[:, 2:].sum(1)) - (W @ a[:, 2]) / (W @ a[:, 2:].sum(1))
+    print(f"    the same for 6 to 12 among pairs 6 degrees or more apart: {100 * gap2:+.1f} points {q(100 * r2, '+.1f')}")
+    H, S = O.background(d, "day", O.CLOSE), np.zeros((k, 10))
+    m = G["anchored"] | G["not anchored"]
+    b, x = d["b"][m], d["a"][m]
+    S = O.table(b, d["z"][x], d["z"][b], O.turn(d["bear"][x] - d["bear"][b]) < O.CLOSE, d["anchor"][m], d["day"][b], k)
+    v, r = O.numbers(S.sum(0), H.sum(0), curve), O.numbers(W @ S, W @ H, curve)
+    print(f"    one whale among the not anchored, against anchored {v['m_lo']:.1%} {q(r['m_lo'], '.1%')}, against strangers {v['m_hi']:.1%} {q(r['m_hi'], '.1%')}; s_1 {v['s_1']:.0%}")
+    print(f"    slope this makes, by the curve of the plan: E_lo {v['E_lo']:+.3f} {q(r['E_lo'])}, E_hi {v['E_hi']:+.3f} {q(r['E_hi'])}; by the rule of the plan {one(S, H, W, curve)} on all dates, {O.verdict(S, H, curve, W)} also without the date with most anchored pairs; dates with an anchored pair {(S[:, 0] > 0).sum()}")
+    print(f"    slopes: all {v['b_all']:+.2f} {q(r['b_all'])}, anchored {v['b_a']:+.2f} {q(r['b_a'])}, not anchored {v['b_u']:+.2f} {q(r['b_u'])}, difference {v['b_u'] - v['b_a']:+.2f} {q(r['b_u'] - r['b_a'])}")
+
+
+def one(S, H, W, curve):
+    """The rule of the plan on all dates, without the second look that leaves out a date"""
+    v, r = O.numbers(S.sum(0), H.sum(0), curve), O.numbers(W @ S, W @ H, curve)
+    if np.nanpercentile(r["E_lo"], 2.5) >= O.B_ALL / 2 and v["b_u"] > v["b_a"] and v["s_1"] - v["s_a"] >= .15:
+        return "refuted"
+    return "survives" if np.nanpercentile(r["E_hi"], 97.5) <= O.B_ALL / 4 and v["b_a"] >= O.B_ALL / 2 else "undecided"
+
+
+def beside(names):
+    """Smallest angle between two tracks of one recording that are heard at once for a minute or more"""
+    import csv
+    least = []
+    for n in names:
+        f, st = O.PACE[n]
+        R = {}
+        for r in csv.DictReader(open(data / "aeon" / f)):
+            if r["station_day"][:-8] == st:
+                R.setdefault(r["recording"], []).append((float(r["start"]), float(r["end"]), float(r["bearing"])))
+        for v in R.values():
+            least += [O.turn(x[2] - y[2]) for i, x in enumerate(v) for y in v[:i] if min(x[1], y[1]) - max(x[0], y[0]) >= 60]
+    least = np.array(least)
+    print(f"tracks heard at once for a minute: {len(least)} pairs, least angle {least.min():.1f} degrees, under 6 degrees {(least < 6).sum()}, 6 to 12 {((least >= 6) & (least < 12)).sum()}, 12 to 18 {((least >= 12) & (least < 18)).sum()}")
+
+
+beside(O.ENTRANCE)
+main = O.load(data, O.ENTRANCE)
+curve = O.make_curve(main)
+bands(main, "entrance, three seasons", curve)
+bands(O.load(data, O.ENTRANCE, apart=O.CLOSE), "entrance, anchor 12 degrees or more from its partner", curve)
+for n in O.ENTRANCE:
+    bands(O.load(data, [n]), "season " + n, curve)
+bands(O.load(data, ["2023"], apart=O.CLOSE), "season 2023, anchor 12 degrees or more from its partner", curve)

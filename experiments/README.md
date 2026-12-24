@@ -51385,6 +51385,7 @@ python3 experiments/surely-other/other.py check DATA    # a second, the counts k
 python3 experiments/surely-other/other.py gates DATA    # 90 s, made-up worlds
 python3 experiments/surely-other/other.py score DATA    # 30 s
 python3 experiments/surely-other/after.py DATA          # 30 s, looked at after the score
+python3 experiments/surely-other/bands.py DATA          # 15 s, after the review
 ```
 
-Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt).
+Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt).

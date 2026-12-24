@@ -49,3 +49,7 @@ Side by side, shared course and shared depth were tested against wrong bearings,
 ## Note after the score
 
 Two sentences above are too short. "Beside the whale's own past it adds nothing": #2310 says that no gain is seen and a share up to about 0.15 stays possible. "Then both were there": about a fifth of the anchors come by chance. The rules and the program are as they were at the score.
+
+Found by @siriusfreak in the review: "at least" is not a lower bound. The tracker keeps two whales of one recording 3 degrees or more apart, so an anchored pair is seldom close by construction, and `m_lo` and `E_lo` come out too high.
+
+Rules that stood only in the program: each season is one pace table and one station prefix (`PACE`). The mean pace within 180 hours takes all tracks of that recorder, the track itself too. All windows leave out their ends. The date of a pair is that of the later whale, and the comparison shares are drawn with the same dates. An anchor needs no least angle. `D` and `s_1 - s_a` in the verdict are point values.
