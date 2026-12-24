@@ -48398,6 +48398,19 @@ python3 -I experiments/hear_who_r1_arrival.py "$D/retag.csv" "$OUT/matches.csv" 
 
 Expect 176, 75, 60, 9, 4, 9 and 1 one-to-one matches (090a/b, 119a/b, 091a/b, 078a/c, 078b/c, 133a/b, 100a/b). The scorer prints R1 dev 86 decided and 8 contradictions (excerpt bootstrap 0–.253), held-out 127 and 43 (Wilson .262–.425, excerpt bootstrap .105–.638; 119a/b 61 and 37, bootstrap .189–.976). The δ grid on 090a/b ends `FROZEN delta = 0.025 ms`. R2 held-out gives 57 decided and 0 contradictions (Wilson upper .063), arrival 73 concordant and 4 discordant over 4 excerpts, and `verdict: PASS`. It rewrites the 50-row clock table byte for byte. The first post hoc script (not a gate) prints the signature gaps, the δ sensitivity, the leave-one-date-out counts (without 01-04-2015: 7 decided on 1 date), per-excerpt offset gaps, shuffle p .0005 (held-out) and .2054 (dev), and R2 against R1 48 of 49. The review script (post hoc, after independent review, not a gate) must match [hear-who-review-output.txt](hear-who-review-output.txt) line for line: the swap test gives held-out 57 decided, 0 contradictions and arrival 4 concordant to 73 discordant (`FAIL`), random signatures on 091a/b 4 contradictions in 21,021 decisions, the arrival gate 38 codas in 4 excerpts and 2 bouts with 1 of 73 concordant comparisons beyond the motion allowance of #81 (71 to 6 after a per-excerpt trend), and 10 of 39 excerpt pairs spanning more than 2 ms. The check recomputes the δ grid (`chosen delta 0.025`) and prints the same matches, the same R1 and R2 counts, and `recount verdict: PASS`. The R1 arrival script (post hoc, after the maintainer's review, not a gate) must match [hear-who-r1-arrival-output.txt](hear-who-r1-arrival-output.txt) line for line: single `Focal` credits give 149 concordant, 4 discordant and 2 tied relative-order comparisons from 62 matched codas (46 on 091a/b, 16 on 119a/b), and 1 of the 149 clears the motion allowance of #81 (rows 2684/2754 against 2685/2755). No manual steps.
 
+## Front and rear
+
+[T-2295](../theories/current/front-rear.md) asks whether the whale behind copies the dive of the whale ahead. Everything it reads is in `experiments/adeon`. The main program needs NumPy (2.5.5 tested), the recount only the standard library.
+
+```sh
+python3 -I experiments/front-rear/check.py                # two seconds: +0.075978 (-0.12 to +0.50), p 0.3704
+python3 -I experiments/front-rear/front_rear.py score     # compare with score.txt
+python3 -I experiments/front-rear/front_rear.py after     # compare with after.txt
+python3 -I experiments/front-rear/front_rear.py design    # compare with design.txt
+```
+
+For the corrected ranges put the four tables of `experiments/adeon/corrected` from [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272) (commit `2dc77c6e4`) and the two pair tables in a copy of the folder, and set `real = listed` in `check.py`. Expect +0.033652 (-0.11 to +0.49).
+
 ## Tempo before onset
 
 [T-2263 result](../theories/failed/tempo-before-onset.md) ·
