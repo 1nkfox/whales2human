@@ -27,8 +27,8 @@ February 2 supplies half the gain. February 3 has only two possible solutions de
 
 ## Replay
 
-[Code](id_audiorhythmlist.py) · [Ordered offers](id-audiorhythmlist-offers.csv) · [Clip counts](id-audiorhythmlist-clips.csv) · [Daily and pooled results](id-audiorhythmlist-summary.csv). The replay checks local S07 and sibling outputs from audioblindpulse 9248d3f8d and audiorhythmguard c4ed1130c. It reproduces both original first choices, pool sizes, mark ceilings and complete ranks. The same 15 separated peaks are ordered in five-subsets by summed height ranks, breaking ties by chronological sample tuple. The guard keeps only earlier S01 duration and four interval ranges for 1+1+3. Neither list stops on a match. The known rhythm, count and crop restrict applicability. Annotation mismatches cannot establish a false caller.
+[Code](id_audiorhythmlist.py) · [Ordered offers](id-audiorhythmlist-offers.csv) · [Clip counts](id-audiorhythmlist-clips.csv) · [Daily and pooled results](id-audiorhythmlist-summary.csv). The replay checks local S07 and sibling outputs from audioblindpulse 55cb16dfe and audiorhythmguard 120984b4a. It reproduces both original first choices, pool sizes, mark ceilings and complete ranks. The same 15 separated peaks are ordered in five-subsets by summed height ranks, breaking ties by chronological sample tuple. The guard keeps only earlier S01 duration and four interval ranges for 1+1+3. Neither list stops on a match. The known rhythm, count and crop restrict applicability. Annotation mismatches cannot establish a false caller.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmlist.py ../inputs ../research-id-audioblindpulse/experiments ../research-id-audiorhythmguard/experiments
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorhythmlist.py ../inputs ../inputs experiments
 ```
