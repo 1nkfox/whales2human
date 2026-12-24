@@ -2508,6 +2508,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1648 · A second receiver at equal workload](id-delayfusion.md)
 
+[T-2539 · Cross-day profile matching can reverse across disjoint sets of 19 trials](id-audiolink.md)
+
 [T-2533 · Rhythm agreement keeps seven more false names than acoustic ranking at equal daily quotas](id-audiotiming.md)
 
 [T-1486 · Training on detected windows](id-window.md)
