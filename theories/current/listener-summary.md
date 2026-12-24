@@ -1,6 +1,6 @@
-# T-NNNN · Does one whale's sound change what another whale does next? 300 pages on one
+# T-2703 · Does one whale's sound change what another whale does next? 300 pages on one
 
-@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · 24 December 2026 · A summary of `main` at `a6a07c941`. No new data and no new result
+@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#2703](https://github.com/DenisSergeevitch/whales2human/pull/2703) · 24 December 2026 · A summary of `main` at `a6a07c941`. No new data and no new result
 
 **You can start here before you plan a listener test.** A *coda* is a short pattern of clicks that whales make among themselves, a *buzz* the burst of fast clicks at the end of a chase. The page covers movement and hunting. For calls that answer calls see [the pause after a coda](pause-summary.md) and [who joins whom](joining-summary.md). Every result belongs to the owner of its page.
 
