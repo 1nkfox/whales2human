@@ -42,6 +42,8 @@ uv run --no-project --python 3.12 --with numpy==2.2.6 --with scipy==1.15.3 \
 
 ## What to expect
 
+[Keep one frequency band in time](bands.md#replay) using exactly the order inputs. Expect 50.20% when moving the faster part of the accelerometer record at a 0.9 Hz split, 65.17% moving the slower part. The magnetic control shows a similar dependence.
+
 [Paired output](paired.txt) uses 119, 061, 090, 091, 078 in that order. Each forecast row names the measured tag B. SSE is the sum of squared lengths of error vectors. Gain is in percent. Accuracy below the forecast is a fraction. A missing five-date comparison prints `nan` and the omissions use the four complete dates only.
 
 - 3,559,017 grid samples across both directions, 2,551,882 inside padded joint wear and clear of the skip, 2,539,878 outside the split buffer, 1,098,049 after the search screen, 1,049,058 after the past copy veto. Of those, 428,237 calibrated, 559,369 scored (277,373 wins, 281,996 losses, no ties) and 61,452 lacked training. No other missing follow-up. The cutoff check deletes marks at and after the first eligible test decision and reinserts one exactly there on both lists in each of ten directions. It checks the mark-based inputs and eligibility on fixed clocks. It does not test causality of the original sensor filters.

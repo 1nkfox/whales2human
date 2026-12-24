@@ -99,6 +99,8 @@ On the nominal clocks the one eligible depth forecast at the left edges of those
 
 ## What moved?
 
+[The phase of the tail stroke](../theories/current/click-stroke.md) can change the gaps. We kept the slower part of the **recording** aligned and moved only [the faster part](../experiments/click-imprint/bands.md) by 17 s. At a split of 0.9 Hz the accelerometer's order score fell from 65.26% to **50.20%**. Moving just the slower part gave **65.17%**. The larger loss with faster motion held on eight of nine dates and also appeared on the magnetometer. This rules out the slow trace alone as an explanation of this score. Rapid body movements and vibration of the tag remain possible.
+
 A measured turn of a sensor combines a turn of the body with any change in how the device sits. Rotating the body and applying the inverse change at the attachment can leave the sensor orientation unchanged. An accelerometer and magnetometer fixed to the same tag do not supply a second observation of the body.
 
 One [control on 16 April](../experiments/click-imprint/phase-free.md) used social click sequences called codas. We looked for a brief increase in acceleration changes around marks on 106a. During presumed wear the contrast exceeded all 762 whole-series shifts of 2–40 seconds. During a likely free ascent of the same tag it ranked 597th of 763. This is a single recording with different sounds, uncertain release and **selection for steady orientation**. At +0.2 seconds the pre-release contrast was higher still. This comparison cannot tell vibration from body movement or establish that contact is necessary.
