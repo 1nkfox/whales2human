@@ -1,6 +1,6 @@
 # T-2442 · Which printed verdicts depend on the random start?
 
-**Very few.** 193 commands of the guide ran here with the published random start. 95 of them, from 76 programs, print a verdict and depend on random draws. Of the other 98, 35 print the same text with every start, 59 print other numbers but no verdict word, and four have no run with another start. With up to 20 other starts, 91 keep every verdict word. The other four belong to three pages. **One planned decision is luck, and its author had already said so:** [W01 prefix order](../../theories/current/w01-prefix-rise.md) by @SeiOkami. One panel of [T-1107](../../theories/failed/coda-1107.md) also is, which its page does not say. No page has to change.
+**Very few.** 193 commands of the guide ran here with the published random start. 95 of them, from 76 programs, print a verdict and depend on random draws. With up to 20 other starts, 91 keep every verdict word. The other four belong to three pages. **One planned decision is luck, and its author had already said so:** [W01 prefix order](../../theories/current/w01-prefix-rise.md) by @SeiOkami. One panel of [T-1107](../../theories/failed/coda-1107.md) also is, which its page does not say. No page has to change.
 
 The fixed start is a habit worth checking and not a common source of false verdicts. A verdict can hold for every start and still be wrong. This page says nothing about data, design or how many tests were tried.
 
@@ -52,7 +52,7 @@ Three programs stop on a made-up example with some starts. The check is too tigh
 
 ## What was not run
 
-182 of the 375 commands gave no output here: 86 lack an input (mostly tag records and audio) or stop with an error on our computer, 48 take longer than 3 minutes, 28 are self-tests left out by the plan and 20 need a library we do not have. Some of the 86 may only need another path than the one we guessed. Of the 193, four have no run with another start: one refuses by design, three were too slow. The [clan mixture gate](../clan-mixture-gate.md) is among those that take too long. [#2244](https://github.com/DenisSergeevitch/whales2human/pull/2244) ran it with five starts and found one side verdict that changes. So the result covers about half of the commands, and mostly those on tables of calls. 20 starts also miss a word that changes in 5% of starts in 36% of cases.
+182 of the 375 commands gave no output here: 86 lack an input (mostly tag records and audio) or stop with an error on our computer, 48 take longer than 3 minutes, 28 are self-tests left out by the plan and 20 need a library we do not have. Some of the 86 may only need another path than the one we guessed. Of the 193, four have no run with another start: one refuses by design, three were too slow. Another 35 print the same text with every start, and 59 print other text but no verdict word. That leaves the 95. The [clan mixture gate](../clan-mixture-gate.md) is among those that take too long. [#2244](https://github.com/DenisSergeevitch/whales2human/pull/2244) ran it with five starts and found one side verdict that changes. So the result covers about half of the commands, and mostly those on tables of calls. 20 starts also miss a word that changes in 5% of starts in 36% of cases.
 
 ## What differs from the plan
 
