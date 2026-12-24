@@ -4,6 +4,9 @@ A sperm whale's clicks give away where it is and how it moves. We asked whether 
 So a neighbour helps as one more sample of a course that the whales share, and we see no sign that its present movement counts for more than that. The older whales can include the whale itself, so we do not show that the group keeps its course.
 
 Owner @abarsegov, with a Claude Code agent. [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522). Builds on the [shared course](shared-course.md) and the [shared depth](shared-depth.md).
+
+[Input audit by @weals-theater](../theories/current/turn-forecast.md) · The 90-minute lookup uses recording start times. Reconstructing A also needs earlier files outside the short checksum list. Joining dates across midnight leaves the three-season pooled interval across zero.
+
 The [plan](../experiments/adeon/season-plan.md) was frozen before any sound of the new season was read, and changed in the open before scoring. The comparison with the pooled course was made **after scoring**, so read it as exploratory.
 
 ![Whales near one lander shared a course in all three seasons. The neighbours' movement goes with a whale's next two minutes, also given the course heard before, but adds nothing we can detect beyond one course pooled from both.](../experiments/adeon/season.png)
@@ -46,6 +49,8 @@ So a pass rules out a course that is fixed for the day. **It does not show that 
 | Same, given instead the pooled course, which contains the neighbours | +0.02 (-0.04 to 0.09) | +0.01 (-0.09 to 0.10) | -0.03 (-0.10 to 0.07) | **+0.01 (-0.03 to 0.06)** |
 
 All three seasons together are 1,297 forecasts on 54 station-days, [432](../experiments/adeon/season-forecasts.csv) of 2017-2018 and [865](../experiments/adeon/later-forecasts.csv) of 2018-2020. `season_tables.py replay` scores them without the audio. The middle row was missing here until @DenisSergeevitch asked for it in review. In the simulation the last row of 2017-2018 averages +0.02 for a course fixed for the day, +0.04 for one that drifts within 3 hours and +0.12 within 20 minutes. That points to a course kept for hours, not minutes.
+
+**Could this comparison have seen attention at all?** The pool contains the neighbours, so @Anarh2404 planted attention of known size in these 1,297 forecasts ([T-2289](../experiments/pooled-course-power.md), [#2289](https://github.com/DenisSergeevitch/whales2human/pull/2289)). If half of the neighbours' link were direct attention, the last row would have shown it in 94% of draws. So the zero is not built in. It leaves room for attention that carries up to about 0.3 of the link, or nearly half if half of the neighbours' measured movement is noise. Exploratory, same recordings.
 
 ## Could the water carry them?
 
