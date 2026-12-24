@@ -1,6 +1,6 @@
 # Does blind partition orientation survive hiding the two names?
 
-Exploratory @alitsvin check after audioguardorient d75610217
+Exploratory @alitsvin check after audioguardorient a317be2ab
 scored 47 marks on ten supplied-name pairs. #2228 linked AMAR
 peaks across recorders, #1511 used supplied marked tracks and
 partialpair assessed independent proposals. Here choose the two
@@ -10,7 +10,7 @@ Replay every audioguardorient output using its guarded minimum-rank
 and L1 lag rule. Keep all, no-cross and unmixed historical screens.
 For each day and panel form one gallery from every label with
 at least one earlier screened named 1+1+3 of the 115. Use the same
-five-mark #2144 x39 medians within #2141 components then median
+five-mark #2144 x39 medians within #2534 components then median
 over components per label and date then median over earlier dates.
 No current labels affect the open gallery or cost. Each group's
 x39 is the earliest maximum at lags 89–220 of the mean absolute
