@@ -51429,7 +51429,7 @@ Expect 21 trains, 96 pairs of intervals, r = +0.913, following +0.415 against +0
 
 [T-2687](../theories/current/boing-answer.md) · [plan](boing-answer/plan.md) · [program](boing-answer/boing.py), [output](boing-answer/output.txt), [made-up tracks](boing-answer/made-up.txt) · after the score: [where and when](boing-answer/after.py), [output](boing-answer/after-output.txt); [lost or late](boing-answer/lost_or_late.py), [output](boing-answer/lost-or-late.txt); [5 seconds at a time](boing-answer/profile.py), [output](boing-answer/profile.txt) · [second count](boing-answer/check.py), [output](boing-answer/check.txt) · after the review: [random draws and wider usual](boing-answer/after_review.py), [output](boing-answer/after-review.txt) · [reviewer's count](boing-answer/review_check.py), [output](boing-answer/review_check.txt). Used: Python 3.12 with numpy 2.4.1; `check.py` needs only the standard library. Input: [S2687M](../SOURCES.md#s2687m-minke-whale-calls-off-kauai), kept outside this repository, [SHA-256](boing-answer/inputs.sha256). No manual decisions.
 
-`fetch` makes the table `$B` through the OBIS interface in about 5 minutes. If its hash differs from `inputs.sha256`, OBIS has changed its copy.
+`fetch` makes the table `$B` through the OBIS interface in about 5 minutes. If its hash differs from `inputs.sha256`, OBIS has changed its copy. The same table comes from [one public file](https://obis-open-data.s3.amazonaws.com/occurrence/a980a1b5-c77e-43ee-8548-f9a5eb506e2a.parquet) (61 MB) with [from_bucket.py](boing-answer/from_bucket.py), which needs pyarrow: `python3 -I experiments/boing-answer/from_bucket.py minke.parquet "$B"`. Expect `223727 rows, the pinned table`.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1

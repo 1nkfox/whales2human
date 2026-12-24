@@ -141,7 +141,7 @@ Python 3.11 or newer. All but `check.py` need numpy. `BOINGS` is a file outside 
 
 ```sh
 cd experiments/boing-answer
-python3 -I boing.py fetch BOINGS             # about 5 minutes
+python3 -I boing.py fetch BOINGS             # about 5 minutes, or from_bucket.py with one public file
 python3 -I boing.py counts BOINGS
 python3 -I boing.py made-up BOINGS 100 20261224   # about 20 minutes
 python3 -I boing.py score BOINGS             # output.txt
