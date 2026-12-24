@@ -69,6 +69,26 @@ repeats another B-side mark began between the two linked starts. On
 repeats. Gain was −.00795 m with a later mark and −.01226 without.
 These are post-score descriptions. Missing marks cannot establish silence.
 
+## What the test could detect
+
+A [post-score review](https://github.com/DenisSergeevitch/whales2human/pull/2670#issuecomment-8039478247)
+raised a sensitivity problem. Recomputing from all 123 calls with
+the planned burst and date weights gives a mean absolute distance
+D = 0.01485961 m between forecasts. By the triangle inequality this
+bounds the gain, at most 3.83% of the observed history error.
+
+Even if outcomes on all 65 close repeats could change, the other
+58 calls contribute U = 0.28358065 m to both errors. For positive
+gain G, history error is at least U + G. The largest relative gain
+is therefore D / (U + D) = 4.979%, attained when every repeat
+matches the cue forecast. With these histories, weights and other
+outcomes fixed, the planned 5% threshold was unreachable.
+
+In the reviewer's simulations across eight studies, only #2658
+retired a planted effect in fewer than one in five trials under both
+noise models. These checks were exploratory and leave the planned
+result unchanged.
+
 ## Challenges
 
 - B alone scored .38354 m, raising A's weight on the opposite class
