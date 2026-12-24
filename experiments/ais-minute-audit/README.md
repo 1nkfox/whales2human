@@ -65,10 +65,17 @@ python3 -I experiments/ais-minute-audit/recount.py "$DATA_DIR"
 An independent SciPy recount on the same tables agreed. No new audio,
 caller assignments, continuous tracks or claims about a whale's response.
 
-Derived summaries by @crimeacs / OpenWhale, 2026, from NOAA Office for
-Coastal Management and BOEM MarineCadastre AIS tracks and MBARI Ocean
-Soundscape Team Pacific Sound MARS 2 kHz data. See the [source record and
-terms in #1848](https://github.com/crimeacs/whales2human/blob/69f53e9fab9360df57f18a3ff4bb0e2838206731/SOURCES.md)
-and [archive overlap](../../SOURCES.md#s470m-monterey-recordings).
-MBARI audio is CC BY 4.0. Upstream terms apply to the derived material.
-No source files redistributed.
+[S2337A · versions, credits and terms](../../SOURCES.md#s2337a-ais-audit-inputs)
+records both file hashes and the exact 2 kHz product. @crimeacs produced
+the two OpenWhale tables from NOAA Office for Coastal Management and BOEM
+MarineCadastre AIS tracks and MBARI Pacific Sound MARS 2 kHz recordings.
+The [two tables now in main](../ais-noise-control/) at
+[9da5e3a9](https://github.com/DenisSergeevitch/whales2human/tree/9da5e3a9574efa6586d9ce2d9425da6fae73ed72/experiments/ais-noise-control)
+match the pinned bytes. An alternative command is therefore
+
+```sh
+python3 -I experiments/ais-minute-audit/recount.py experiments/ais-noise-control
+```
+
+This revision checks the same two dates and does not add encounters. [S470M](../../SOURCES.md#s470m-monterey-recordings) identifies overlapping recorder coverage only.
+No raw tracks or audio were read for this audit.
