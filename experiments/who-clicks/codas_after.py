@@ -146,7 +146,7 @@ def main():
         away, spacings = np.array([abs(j["d"] - m["d"]) for _, j, m in cases]), np.array([[k * c["v"] for c in t for k in (1, 2, 3, 4)] for t in cases])
         slip, rng = lambda d: (abs(d[:, None] - spacings) <= .2).any(1), np.random.default_rng(3)  # noqa: E731
         right, usual = np.array([sign(*c) for c in cases]), np.mean([slip(rng.permutation(away)).sum() for _ in range(2000)])
-        print(f"  one whale a pulse off? The two directions lie one to four whole spacings apart (within .2 ms) in {slip(away).sum()} of {len(cases)}, {usual:.1f} with the distances mixed; right in the others {say(right[~slip(away)])}")
+        print(f"  one whale a pulse off? The two directions, {np.median(away):.1f} ms apart in the middle case, lie one to four whole spacings apart (within .2 ms) in {slip(away).sum()} of {len(cases)}, {usual:.1f} with the distances mixed; right in the others {say(right[~slip(away)])}")
         speed = [abs(j["d"] - m["d"]) / (m["t"] - j["t"]) * 60 for _, j, m in met]
         print(f"  on the path: codas {[m['row'] for *_, m in met]}, the direction moves by {min(speed):.1f} to {max(speed):.1f} ms a minute; with the slope turned round {sum(on_path(some, *c[1:], -1) for c in cases)} of {len(cases)}")
         agree = [c for c in cases if (sign(*c) > 0) == (c[0]["t"] > c[1]["t"])]

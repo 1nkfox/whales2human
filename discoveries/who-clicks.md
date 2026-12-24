@@ -60,7 +60,7 @@ In brackets: 95% of draws with whole nights drawn again. p: how often chance alo
 | a few males? Each pair of voices of one night counted once | 90% of 154 pairs | 81% of 229 pairs |
 | one easy male? Without every pair that has a voice near 6.5 ms | 371 of 420 | 1,152 of 1,382 |
 | one male whose direction moves? Only where at least five clicks of each come between those of the other | 819 of 884 | 2,003 of 2,385 |
-| hydrophones that caught different pulses of one click, as [@mussolene saw](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8038061055) on two tags? That turns a direction by 4.5° at most. Males 20° or more apart | 440 of 471 | 1,031 of 1,206 |
+| hydrophones that caught different pulses of one click, as [@mussolene saw](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8038061055) on two tags? That is up to 13 m of way between hydrophones 220 to 300 m apart, and turns a direction by 4.5° at most. Males 20° or more apart | 440 of 471 | 1,031 of 1,206 |
 | a direction that only seems the same? Arrival times of the later clicks within 15 ms of the right whale's, and farther off | | 2,050 of 2,425, 28 of 48 |
 | our way to read the spacing? Read [another way](../experiments/who-clicks/result-other-spacing.txt) | 1,091 of 1,144 | 2,821 of 3,334 |
 | the reading at all? [Whole curves compared](../experiments/who-clicks/curves.txt) | 860 of 922 | |

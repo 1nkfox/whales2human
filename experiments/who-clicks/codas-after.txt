@@ -44,7 +44,7 @@ TEST
   own run ended 10 s or more before the coda: 7 of 8 (88%), 7 blocks, p = 0.0543; 1706-77 3 of 3 (100%), 1706-121 0 of 1 (0%), 1705-97 1 of 1 (100%), 1706-285 3 of 3 (100%)
     loudness 6 of 8, tempo 4 of 8, last readable caller 7 of 8, spectrum 6 of 8, last caller, every call 7 of 8
     95% limits 50% to 100%; the spacing where loudness is wrong 2 of 2 (100%), all three upright 4 of 4 (100%), all three with the third pulse 3 of 3 (100%)
-  one whale a pulse off? The two directions lie one to four whole spacings apart (within .2 ms) in 3 of 46, 3.4 with the distances mixed; right in the others 38 of 43 (88%)
+  one whale a pulse off? The two directions, 1.7 ms apart in the middle case, lie one to four whole spacings apart (within .2 ms) in 3 of 46, 3.4 with the distances mixed; right in the others 38 of 43 (88%)
   on the path: codas [201, 1244, 1273, 1274, 1275, 1279, 1286, 1306, 2311, 2317], the direction moves by 0.8 to 2.6 ms a minute; with the slope turned round 1 of 46
   spacing and the last caller name the same whale in 36 of 46 cases: right in 36 of 36 (100%)
   each wrong case: encounter, UTC, spacing of the coda, own run (seconds before), other run (seconds before)
@@ -113,7 +113,7 @@ TEST
   own run ended 10 s or more before the coda: 20 of 30 (67%), 12 blocks, p = 0.0778; 1706-58 20 of 30 (67%)
     loudness 18 of 30, tempo 14 of 30, last readable caller 13 of 30, spectrum 24 of 30, last caller, every call 10 of 30
     95% limits 50% to 80%; the spacing where loudness is wrong 7 of 12 (58%), all three upright 7 of 12 (58%), all three with the third pulse 9 of 11 (82%)
-  one whale a pulse off? The two directions lie one to four whole spacings apart (within .2 ms) in 15 of 122, 12.6 with the distances mixed; right in the others 88 of 107 (82%)
+  one whale a pulse off? The two directions, 6.5 ms apart in the middle case, lie one to four whole spacings apart (within .2 ms) in 15 of 122, 12.6 with the distances mixed; right in the others 88 of 107 (82%)
   on the path: codas [272, 275], the direction moves by 1.9 to 1.9 ms a minute; with the slope turned round 0 of 122
   spacing and the last caller name the same whale in 74 of 122 cases: right in 60 of 74 (81%)
   codas that may give a case 208, with a clear spacing of their own 157
