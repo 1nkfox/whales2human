@@ -49889,3 +49889,38 @@ python tools/s06.py check "$D/S06"  # under a minute; ends with "0 listed errors
 S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_depth.py "$D/S06"   # an old program; 13 lines on stderr name the repairs
 ```
 
+## Fast calls and diving in the Pacific
+
+[Page](../theories/current/pacific-fast-start.md) · [Plan and its notes](pacific-fast-start/plan.md) · Output: [first test](pacific-fast-start/score.txt), [second test](pacific-fast-start/surface_score.txt), [second program against the first](pacific-fast-start/compare.txt), [other starts of the bins](pacific-fast-start/grid.txt), [checks after the counts](pacific-fast-start/afterwards.txt) · Programs: [first count](pacific-fast-start/score.py), [the same again, written apart](pacific-fast-start/recount.py), [reader](pacific-fast-start/scan.py), [whale or not](pacific-fast-start/beat.py), [tables](pacific-fast-start/collect.py), [second reader](pacific-fast-start/surface.py), [second count](pacific-fast-start/surface_score.py), [angle and depth](pacific-fast-start/angle.py), [pictures for the blind looks](pacific-fast-start/cards.py), [planted calls](pacific-fast-start/planted.py), [figure](pacific-fast-start/figure.py), [callers](pacific-fast-start/lines.py), [false whales](pacific-fast-start/false_whales.py)
+
+**The counts need no sound and no packages**, only the tables here and Python 3.10 or later.
+
+```sh
+python3 -I experiments/pacific-fast-start/score.py experiments/pacific-fast-start
+python3 -I experiments/pacific-fast-start/surface_score.py experiments/pacific-fast-start
+python3 -I experiments/pacific-fast-start/compare.py experiments/pacific-fast-start
+python3 -I experiments/pacific-fast-start/afterwards.py experiments/pacific-fast-start
+```
+
+Expect [score.txt](pacific-fast-start/score.txt): 1 of 18 after fast starts, 5 of 42 after slower ones, DOES NOT CARRY OVER. And [surface_score.txt](pacific-fast-start/surface_score.txt): ratio 0.60, limits 0.08 to 4.51, UNDECIDED.
+
+**From the sound.** Needs NumPy 2.5.5, SciPy 1.18.1, Numba 0.68.1, SoundFile 0.14.0 (libsndfile 1.2.2) and, for pictures, Matplotlib 3.11.2. The programs fetch the recordings from [NOAA's public bucket](../SOURCES.md#spipan-pacific-islands-seabed-recordings). `recount.py` reads only the seconds around the listed calls, about 3 MB each. `scan.py` goes through the whole archive, about 11 hours on four cores, and `surface.py` takes about half an hour more. We read the first six deployments whole, before the first look was added (set `ALIVE = 0` in the reader for them).
+
+```sh
+cd experiments/pacific-fast-start && mkdir scan sound sound2 tables pictures
+python3 recount.py calls.csv,calls_weak.csv again.csv
+KEEP=sound python3 scan.py scan 14 86400 $(grep -v "^#" deployments.txt | cut -d" " -f1)
+python3 beat.py scan sound beat.csv
+python3 -I collect.py scan left_out.txt beat.csv tables
+python3 cards.py calls.csv sound pictures
+python3 grid.py calls.csv,calls_weak.csv sound
+KEEP=sound2 python3 surface.py scan left_out.txt tables/surface.csv
+python3 surface.py planted scan sound calls.csv,calls_weak.csv
+python3 cards.py second . sound2 pictures
+python3 angle.py . sound angle.csv
+python3 planted.py 200 Ladd_D_03_recordings.flac
+python3 figure.py figure.png calls.csv
+python3 lines.py . sound callers.png
+python3 lines.py second . sound2 second-callers.png
+python3 false_whales.py false-whales.png
+```

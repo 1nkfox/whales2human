@@ -8,6 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [NEW · Fast calls and diving in the Pacific](pacific-fast-start.md) | Undecided, leaning to no. Heard from the seabed, the caller goes down after 1 of 18 fast starts and 5 of 42 slower ones, but a whale near the surface can pass for a deep one, and a second test is too thin. Bring new seabed recordings and count only callers whose depth is sure, by the echo off the seabed. |
 | [T-2461 · Five minutes before rest](return-to-rest.md) | No onset after 901 other-call marks, but 0/11 versus 1/11 matched. Bring complete records of breaths and confirmed arrivals before departure. |
 | [T-1427 · Weber slope in OpenWhale](weber-openwhale-audit.md) | A filter on uneven calls turns a fixed error into a slope of +.24 at the observed scatter, so it may explain part of the +.99 found. H07 of #2176 is withdrawn. | Still open. Needs at least 200 even codas checked by a person, with coda types and no filter on evenness. |
 | [T-1848 · Ship tracks as a noise check](ais-quiet-windows-and-openwhale.md) | A noise index from public ship tracks follows 40–100 Hz sound on two days in Monterey Bay (+.74, +.53); 100–500 Hz only on one (+.64, +.04). Two days are too few. Needs at least 20 more full days, picked by date only. |
