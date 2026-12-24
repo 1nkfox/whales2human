@@ -1,6 +1,6 @@
 # Does the rolling J result transfer outside J?
 
-Local exploratory extension for @alitsvin of pairearly (5034ad970).
+Local exploratory extension for @alitsvin of pairearly (43d202b9f).
 [#1275](../theories/current/caller-by-type.md) checked same-day
 name blocks with log features and also earlier references.
 [#1360](../theories/failed/duration-shape.md) studied peer duration
@@ -36,4 +36,4 @@ Require primary shape above duration and permutation expectation
 on both weights and after each supported unit omission. A single
 supported unit cannot establish multi-unit transfer.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairreplicate.py ../inputs`.
+Run `python3 -IB experiments/id_pairreplicate.py ../inputs`.

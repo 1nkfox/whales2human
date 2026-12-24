@@ -37,6 +37,8 @@ Gero and colleagues, without new recordings or caller verification.
 
 [Common receiver](id-pairday.md) finds no strict same-channel contrast with disjoint spans. Twelve historical pairs overlap in time. Their two-way matching scores require a supplied pair of names.
 
+[Outside J](id-pairreplicate.md) only F and U supply simultaneous returns for 1+1+3. Shape scores 29.91% by date versus 26.15% under label permutation. Removing F leaves one U date below expectation.
+
 ## Replay
 
 Run the scripts from the repository root. Both the inventory and frozen test use `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project. The source checks also use S19A and S58B as listed in the script and the S1663B photo workbook at `../inputs/independentset/photo.xlsx`.

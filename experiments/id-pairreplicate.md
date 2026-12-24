@@ -1,6 +1,6 @@
 # The 1+1+3 advantage fails the unit omission check outside J
 
-[Plan 0a0d8d3ed](id-pairreplicate-plan.md) · [Code](id_pairreplicate.py) ·
+[Plan 8c09fa2ff](id-pairreplicate-plan.md) · [Code](id_pairreplicate.py) ·
 [Name blocks](id-pairreplicate-blocks.csv) · [Support and refusals](id-pairreplicate-support.csv) · [Scores, permutations and omissions](id-pairreplicate-summary.csv)
 
 Shape exceeds duration on five shared test dates. **Removing F
@@ -43,4 +43,4 @@ another unit. The [S01](../SOURCES.md#s01-dominica-dialogues) catalogue
 from Gero and colleagues supplies the unit, type and labels.
 No independent physical identity or listener claim follows.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairreplicate.py ../inputs`.
+Run `python3 -IB experiments/id_pairreplicate.py ../inputs`.
