@@ -34,3 +34,9 @@ If one of these changes, the old page says so at its top. If none does, it gets 
 2. The gain of P1 falls, by less than a third.
 
 What I know already: the published numbers of both pages, by date for T-1530, and everything on the page of #2595.
+
+## Added on 24 December, after the first results and before this run
+
+The cut also takes the older calls of the wearer away, whose number does not change. @NikitaZhidkov showed in [#2618](https://github.com/DenisSergeevitch/whales2human/pull/2618) that this matters for T-1752. So both programs run once more with the files whole: **in each conversation every number but 1, the wearer, becomes a new caller** (`--callers`). Settings and verdict rules are the same.
+
+**Prediction:** no verdict changes, and P1 lies between +.110 and +.130. Known already: all numbers on the page of this audit.

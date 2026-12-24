@@ -1,7 +1,8 @@
 """T-1530 and the Dominica row of T-1751 with a conversation in place of a file. Plan: plan.md
 
-python3 -I experiments/by-conversation/run.py S01_dialogues.csv S19A_retagged.csv [--check] > experiments/by-conversation/output.txt
---check runs the separate count of T-1530 instead. Needs NumPy.
+python3 -I experiments/by-conversation/run.py S01_dialogues.csv S19A_retagged.csv [--check | --callers] > experiments/by-conversation/output.txt
+--check runs the separate count of T-1530 instead. --callers leaves the files whole and gives every number but 1, the wearer,
+a new caller in each conversation (output in callers.txt). Needs NumPy.
 """
 import collections
 import contextlib
@@ -70,6 +71,17 @@ def cut(rng=None):
     return out
 
 
+def renamed():
+    """The table with file names as they are and numbers that hold inside one conversation only. Number 1 is the wearer."""
+    out = [dict(c) for c in calls]
+    for rec, idx in files.items():
+        if len({calls[i]["talk"] for i in idx}) > 1:
+            for i in idx:
+                if int(float(calls[i]["Whale"])) != 1:
+                    out[i]["Whale"] = str(1000 * (calls[i]["talk"] + 1) + int(float(calls[i]["Whale"])))
+    return out
+
+
 def text(rows):
     f = io.StringIO()
     w = csv.DictWriter(f, [k for k in rows[0] if k != "talk"], extrasaction="ignore", lineterminator="\n")
@@ -98,24 +110,26 @@ if "--check" in sys.argv:
 print(f"{len(calls)} calls, {lost} without a row in S19A; files with more than one conversation: { {r: n for r, n in many.items() if n > 1} }")
 
 memory = load("call_memory")
-print("\nT-1530 by conversation")
-with file(cut()) as path:
+new = "--callers" in sys.argv
+changed, label = (renamed(), "numbers by conversation, files whole") if new else (cut(), "by conversation")
+print(f"\nT-1530 {label}")
+with file(changed) as path:
     memory.SHA = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
     sys.argv = ["call_memory", "--dialogues", path, "--turns", "400"]
     memory.main()
 gains = []
-for seed in range(40):
+for seed in range(0 if new else 40):
     with file(cut(np.random.default_rng(seed))) as path:
         memory.SHA = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
         rows = memory.load(path)
     s, _ = memory.held_out(memory.losses(memory.Layout(rows), [r["kind"] for r in rows], ("last", "none", "T")))
     gains.append([(s["none"] - s["T"]).mean(), (s["last"] - s["T"]).mean()])
-for name, g in zip(("P1", "P2"), np.sort(gains, 0).T):
+for name, g in zip(("P1", "P2"), np.sort(gains, 0).T) if gains else ():
     print(f"{name} with as many cuts elsewhere, 40 draws: mean {g.mean():+.4f}, from {g[0]:+.4f} to {g[-1]:+.4f}")
 
 print("\nT-1751, Dominica")
 arrow = load("order_arrow")
-for name, rows in (("by file", calls), ("by conversation", cut())):
+for name, rows in (("by file", calls), (label, changed)):
     arrow.read = lambda path, which: rows
     blocks = arrow.dominica(None)
     a = arrow.Arrow(blocks)
