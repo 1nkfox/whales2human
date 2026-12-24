@@ -34,3 +34,11 @@ The finding needs A and B. C says whether size or listening conditions can be th
 **Without a vote:** whales of like spacing, stricter spacing, loud trains, small whales only, other times apart, each recorder, intervals of large and small whales.
 
 **Rivals this cannot exclude:** one group with a habit of its own that stays for hours, food, depth. A wrong spacing can make one whale look like two.
+
+## Added on 2026-12-24, 13:29 UTC, still before any pace of the test recorders was compared
+
+- **All 60,539 files of the fourteen test deployments are read,** none is missing ([inventory](inputs.csv)). They hold 12,294 clean trains, 4,192 with a clear spacing. Development and test share no date.
+- **3,251 pairs of different whales 0.5 to 3.1 hours apart, in 194 weeks** of a recorder ([count](count.txt)). So there will be a verdict. The heaviest week has 4% of the pairs. S7 has 3 pairs, because most of its whales came near days on which our arrays heard some.
+- **Power** ([output](power.txt)), 200 drawings with the real trains. As large as in the development hours (+0.16) A and B would hold practically always. **At a third of it, about +0.05, each would hold in about seven of ten cases.** Without any effect each holds in 4%. If only whole weeks have a pace, A would hold in 55% but B in 11%. That is what B is for.
+- The three deployments of summer 2018 at other places are still being read. They have no vote.
+- **False trains.** In our array tables some tracks turned out to be [chance rhythms in the clicks of dolphins](../../discoveries/pace-of-the-hour.md#tried-to-break-it). The limit of 4.5% from one interval to the next, in this plan from the start, keeps them out here: clicks at random give 17%.
