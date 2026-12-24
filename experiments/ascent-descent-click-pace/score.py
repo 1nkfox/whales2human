@@ -226,7 +226,7 @@ def run_self_test() -> None:
             tag_vals.append(float(np.mean([b["delta"] for b in dives[0]["bands"]])))
         m = float(np.mean(tag_vals))
         assert abs(m - expect) < 0.015, f"{label} failed: got {m}, expected {expect}"
-    print("SELF-TEST PASS: symmetric Δ≈0 and +10% slower ascent Δ≈+0.10 recovered within 0.015")
+    print("SELF-TEST PASS: symmetric delta ~ 0 and +10% slower ascent delta ~ +0.10 recovered within 0.015")
 
 
 def main() -> int:
@@ -280,25 +280,37 @@ def main() -> int:
     td_all = aggregate_subset(all_dives, lambda b: True)
     td_speed = aggregate_subset(all_dives, lambda b: b["is_speed_matched"])
     td_transit = aggregate_subset(all_dives, lambda b: b["is_transit"])
+    td_bottom = aggregate_subset(all_dives, lambda b: not b["is_transit"])
     td_both = aggregate_subset(all_dives, lambda b: b["is_speed_matched"] and b["is_transit"])
 
-    # Same-day cluster aggregation
+    # Same-day cluster aggregation (all bands + post hoc strict transit)
     by_day: dict[str, list[float]] = defaultdict(list)
     for tag, (d, _, _) in td_all.items():
         by_day[meta[tag]["day_key"]].append(d)
     day_vals = np.array([float(np.mean(v)) for v in by_day.values()], dtype=float)
     d_lo, d_hi = boot_ci(day_vals)
 
+    by_day_tr: dict[str, list[float]] = defaultdict(list)
+    for tag, (d, _, _) in td_transit.items():
+        by_day_tr[meta[tag]["day_key"]].append(d)
+    day_tr_vals = np.array([float(np.mean(v)) for v in by_day_tr.values()], dtype=float)
+    dt_lo, dt_hi = boot_ci(day_tr_vals)
+
+    locs = sorted({m["location"] for m in meta.values()})
     by_loc = {}
-    for loc in sorted({m["location"] for m in meta.values()}):
-        sub = {t: v for t, v in td_all.items() if meta[t]["location"] == loc}
-        by_loc[loc] = summarize_tag_deltas(sub)
+    by_loc_transit = {}
+    by_loc_bottom = {}
+    for loc in locs:
+        by_loc[loc] = summarize_tag_deltas({t: v for t, v in td_all.items() if meta[t]["location"] == loc})
+        by_loc_transit[loc] = summarize_tag_deltas({t: v for t, v in td_transit.items() if meta[t]["location"] == loc})
+        by_loc_bottom[loc] = summarize_tag_deltas({t: v for t, v in td_bottom.items() if meta[t]["location"] == loc})
 
     results = {
         "primary_all_tags": summarize_tag_deltas(td_all),
         "guard_speed_matched": summarize_tag_deltas(td_speed),
         "guard_strict_transit": summarize_tag_deltas(td_transit),
-        "guard_speed_and_transit": summarize_tag_deltas(td_both),
+        "posthoc_pooled_bottom": summarize_tag_deltas(td_bottom),
+        "posthoc_speed_and_transit": summarize_tag_deltas(td_both),
         "guard_same_day_cluster": {
             "n_day_clusters": int(len(day_vals)),
             "mean_delta": float(np.mean(day_vals)),
@@ -308,7 +320,18 @@ def main() -> int:
             "n_pos_days": int(np.sum(day_vals > 0)),
             "n_neg_days": int(np.sum(day_vals < 0)),
         },
-        "by_population": by_loc,
+        "posthoc_same_day_cluster_transit": {
+            "n_day_clusters": int(len(day_tr_vals)),
+            "mean_delta": float(np.mean(day_tr_vals)),
+            "ci_lo": dt_lo,
+            "ci_hi": dt_hi,
+            "p_signflip": sign_flip_p(day_tr_vals),
+            "n_pos_days": int(np.sum(day_tr_vals > 0)),
+            "n_neg_days": int(np.sum(day_tr_vals < 0)),
+        },
+        "by_region": by_loc,
+        "posthoc_by_region_transit": by_loc_transit,
+        "posthoc_by_region_bottom": by_loc_bottom,
     }
 
     print(json.dumps(results, indent=2))

@@ -180,11 +180,14 @@ def main() -> int:
         ("primary_all_tags", pri["primary_all_tags"], summarize(all_dives, lambda b: True)),
         ("guard_speed_matched", pri["guard_speed_matched"], summarize(all_dives, lambda b: b[1])),
         ("guard_strict_transit", pri["guard_strict_transit"], summarize(all_dives, lambda b: b[2])),
-        ("guard_speed_and_transit", pri["guard_speed_and_transit"], summarize(all_dives, lambda b: b[1] and b[2])),
+        ("posthoc_pooled_bottom", pri["posthoc_pooled_bottom"], summarize(all_dives, lambda b: not b[2])),
+        ("posthoc_speed_and_transit", pri["posthoc_speed_and_transit"], summarize(all_dives, lambda b: b[1] and b[2])),
     ]
     for loc in sorted(set(loc_map.values())):
         sub = {t: dv for t, dv in all_dives.items() if loc_map[t] == loc}
-        checks.append((f"pop:{loc}", pri["by_population"][loc], summarize(sub, lambda b: True)))
+        checks.append((f"region_all:{loc}", pri["by_region"][loc], summarize(sub, lambda b: True)))
+        checks.append((f"region_transit:{loc}", pri["posthoc_by_region_transit"][loc], summarize(sub, lambda b: b[2])))
+        checks.append((f"region_bottom:{loc}", pri["posthoc_by_region_bottom"][loc], summarize(sub, lambda b: not b[2])))
 
     max_diff = 0.0
     for name, p, c in checks:
@@ -195,7 +198,7 @@ def main() -> int:
         max_diff = max(max_diff, diff)
         assert diff < 1e-9, f"{name} mean_delta diff {diff} >= 1e-9"
 
-    print(f"INDEPENDENT_CHECK PASS (max_abs_diff={max_diff:.3e} < 1e-9 across all 11 checks)")
+    print(f"INDEPENDENT_CHECK PASS (max_abs_diff={max_diff:.3e} < 1e-9 across all {len(checks)} checks)")
     return 0
 
 
