@@ -53571,3 +53571,23 @@ python3 -I review_check.py "$D/station_rows.csv" "$D/reports"
 
 Expect 888 station-days, 396 with whales, day link −0.042 and `VERDICT: NO`. The two counts at the end need no numpy and give the same number. The other commands are on the [result page](../theories/failed/ship-followers.md#replay).
 
+## T-2699 · Size of the listener test on photographed departures
+
+[Result](../theories/current/dive-order.md#a-listener-test-that-we-did-not-run) · [program](photo-departures/sizing.py), [output](photo-departures/sizing.txt) · [second program](photo-departures/check.py), [output](photo-departures/check.txt)
+
+Python 3.11 or newer with numpy, for the second also pandas and openpyxl. Put in `$D`, outside the repository, the photographs of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment). The first program checks the SHA-256 of both.
+
+```sh
+P="$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx"
+C="$D/retag.csv"      # the coda table of S19A, under any name
+python3 -I experiments/photo-departures/sizing.py "$P" "$C" experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv
+python3 -I experiments/photo-departures/check.py "$P" "$C" experiments/labels-use/dives.csv experiments/behaviour-labels/deployments.csv
+```
+
+The first uses six processes and takes about 90 seconds on eight cores, the second a few minutes on one. Expect 79 events, 49 of them new, and `0.68` in the row `cameras told apart, new · all · x0.115, as T-1606`, column `5 min`. The second program gives `events 79, new 49` and `0.69`. Fixed seeds, no manual step. No line compares calls with the true departures.
+
+T-1606 scored again, a few seconds. Expect `0.035` and `0.007` against earlier moments, and a rate of `0.115 (95% 0.017 to 0.457)`. This one does use true departures, of tagged whales, which #1606 had already scored.
+
+```sh
+python3 -I experiments/photo-departures/rests.py "$C" experiments/labels-use/dives.csv
+```
