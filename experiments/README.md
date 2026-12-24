@@ -52028,6 +52028,30 @@ python3 -I experiments/clan-name-leak/review.py "$T" 40
 
 The first program verifies the checksum. Expect `T-1709 as it was, halves by day: r +0.75`, `names from rhythm | r +0.41` and `VERDICT: undecided`. Then `kinds  5, 12 seeds | published r +0.74 | from rhythm r median +0.24` from the random starts. Fixed seeds, no manual step. The last two entries of the reviewer's output are repeated by `starts.py`, not by `review.py`.
 
+## Quick and slow recordings
+
+[Page](../theories/current/quick-slow-recordings.md) · [Plan](two-forms-apart/plan.md) · [Second plan](two-forms-apart/plan-2.md) · [Saved output](two-forms-apart/results/)
+
+Python 3.11 or newer. `apart.py`, `after.py` and `voices.py` need only the standard library, `check.py` and `caribbean.py` NumPy and pandas, those that read the workbook openpyxl. Inputs: the analysed codas of [S782M](../SOURCES.md#s782m-mediterranean-dialects), the workbook of [S28V](../SOURCES.md#s28v-caribbean-repertoires) and both tables of [S01](../SOURCES.md#s01-dominica-dialogues). The scoring programs refuse other files.
+
+```sh
+curl -fLsS https://osf.io/download/hvj6k/ -o "$D/S782M.csv"
+curl -fLsS https://ndownloader.figshare.com/files/35056751 -o "$D/S28V.xlsx"
+E=experiments/two-forms-apart
+python3 -I $E/apart.py "$D/S782M.csv" --counts
+python3 -I $E/apart.py "$D/S782M.csv" --planted
+python3 -I $E/apart.py "$D/S782M.csv" --score
+python3 -I $E/check.py "$D/S782M.csv"
+python3 -I $E/after.py "$D/S782M.csv"
+python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --counts
+python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --planted
+python3 -I $E/caribbean.py "$D/S28V.xlsx" "$D/DominicaCodas.csv" --score
+python3 -I $E/caribbean_check.py "$D/S28V.xlsx" "$D/DominicaCodas.csv"
+python3 -I $E/voices.py "$D/sperm-whale-dialogues.csv" "$D/DominicaCodas.csv"
+```
+
+Expect K +0.74 with p 0.0002, then 31 pairs with a link of +0.49, p 0.0092, and +0.53 with the number of clicks held fixed. The two `--planted` runs take about a minute each, the others seconds.
+
 ## Two animals tempo
 
 [T-2307](../theories/current/two-animals-tempo.md) · [plan](two-animals-tempo/plan.md) · @maxim-k · [#2307](https://github.com/DenisSergeevitch/whales2human/pull/2307). The scorer needs Python 3.11 or later and NumPy. The run used Python 3.14.8 and NumPy 2.5.5. The recount needs the standard library only. Set `D` to a folder that holds the [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) tables. Each program checks the SHA-256 of its input.
