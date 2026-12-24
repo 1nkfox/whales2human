@@ -29,7 +29,7 @@ Why it matters here: a listener test takes two whales that act together and asks
 
 | Archive | Whales | Version (SHA-256) |
 | --- | ---: | --- |
-| [Sperm Whale Seismic Study, S-tag telemetry](https://doi.org/10.15468/7pe9cx), 2002 to 2005, CC BY 4.0 | 51 | table made by `fetch.py` of #2418, `8463498e…` |
+| [Sperm Whale Seismic Study, S-tag telemetry](https://doi.org/10.15468/7pe9cx), 2002 to 2005, CC BY 4.0 | 51 | table made by [fetch.py](fetch.py), a copy from #2418, `8463498e…` |
 | Irvine et al., Gulf of Mexico 2011 and 2013, [GPS](https://doi.org/10.5441/001/1.44cb3946), CC0 | 17 with the next | `8ab1ac1e…` |
 | The same, [Argos](https://doi.org/10.5441/001/1.tj291471), CC0 | | `6416b92f…` |
 
@@ -71,7 +71,7 @@ Full hashes are in [passing.py](passing.py), which stops if a file differs. Rows
 ## What was already seen
 
 Numbers of whales, positions and steps, distances at the start of steps, the classes, and how fast single whales go (median 48 km a day) and keep their course from day to day (likeness 0.03 to 0.12 by season, so a whale's own habit cannot make two whales alike).
-**One thing leaks.** While counting I printed the start distances of the 2011 strangers. Two groups were 2 to 19 km apart on each of six days in a row. Whales that travel 48 km a day and stay that near must have moved alike. That is why both verdicts also have to hold without that meeting. The rule for strangers was not changed towards or against it. The limit of 0.3 was added after a run on made-up tracks gave too many false alarms.
+**One thing leaks.** While counting I printed the start distances of the 2011 strangers. Two groups were 2 to 19 km apart on each of six days in a row. Whales that travel 48 km a day and stay that near must have moved alike. That is why both verdicts also have to hold without that meeting. After that printout I still changed the rules: one past joint day is enough instead of two, a stranger must have been beyond 40 km, strangers tied through other whales are left out, and each day of a meeting counts one. I made these changes to count more separate meetings and to give that long one less weight (6 of 21 days instead of 41 of 70 steps). The limit of 0.3 was added after a run on made-up tracks gave too many false alarms.
 
 ## Would it notice?
 
