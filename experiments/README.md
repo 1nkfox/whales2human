@@ -67,6 +67,22 @@ See the [joint acceleration replay](../theories/current/conductor.md#coverage-an
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
 
+## T-2004 Depth retracing
+
+[Plan](next-dives-plan.md) · [Report](../theories/failed/next-dives.md) · [Archive search](next-dives-archive.md)
+
+Run `python3 -I experiments/next_dives.py /path/to/Supplementary_data.Rdata`
+with Python 3.12, rdata 0.11.2, pandas 2.2.3 and NumPy 2.2.6.
+Use [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) at 0a36e4c7.
+The script checks the digest and reads numeric UTC seconds despite R
+class warnings. Expect 723 forecasts, 260 misses and gain 0.017451 m².
+Append `--misses` for local nominal errors with UTC epoch milliseconds.
+Run `python3 -I experiments/next_dives_check.py /path/to/Supplementary_data.Rdata`
+to check the largest loss and separate stroke from depth disagreements.
+Expect 123 depth disagreements among 123 total disagreements on 250.
+No manual scoring.
+
+
 ## T-1954 · Rank spacing in hunting sperm whales
 
 [T-1954 failed prediction](../theories/failed/rank-spacing.md) · [Frozen plan](rank-spacing/plan.md) (`fb475780d`) · [Scorer](rank-spacing/score.py) · [Second program by the same agent](rank-spacing/check.py) · [Recount by another agent](rank-spacing/recount.py) · [What the interval excludes](rank-spacing/power.py) · [Plot script](rank-spacing/plot.py) · [Figure](rank-spacing/spacing.png) · [ADEON3 dev file hashes](rank-spacing/dev-files.csv).

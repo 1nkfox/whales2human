@@ -3771,3 +3771,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#1870](https://github.com/DenisSergeevitch/whales2human/pull/1870). No discovery changed. [Slow clicks after the last hunting click](theories/failed/slow-click-surfacing.md) were planned as a test for the caller stage, check "held", and failed: 4 of 17 cases without hunting for ten minutes against 20% of matched silences, p .24. No progress check moves.*
 
+2026-12-23 · [#2004](https://github.com/DenisSergeevitch/whales2human/pull/2004) · No discovery changed. [T-2004](theories/failed/next-dives.md) missed the forecast threshold on reused deployments and one double deployment fell below 50% agreement. No progress check changed.
