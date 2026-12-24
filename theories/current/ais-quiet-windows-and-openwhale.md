@@ -22,11 +22,11 @@ All 1,440 minutes of each day ([table](../../experiments/ais-noise-control/minut
 431 days, 620,640 minutes, mostly 2023: 76.1% at or below −18 dB, 18.0% up to −12 dB, 5.9% above ([by day](../../experiments/ais-noise-control/daily_431d_summary.csv)). The cut at −18 dB is our choice.
 
 ## Withdrawn after review
-@DenisSergeevitch found that our labels did not follow the stated rule. That is right, and it takes the detector results with it.
+@DenisSergeevitch found that the labels in the two-day table do not follow the rule we stated. That is right: two programs made two sets of labels, and we described only one.
 
-- **The rule we stated was from another program.** The labels in the two-day table were made like this. *Ship:* index at or above the day's 60th percentile and at least −18 dB, **and** 40–100 Hz at least 3 dB, and the mean of both bands at least 2.8 dB, over the day's 10th percentile. *Quiet:* index at or below the day's 40th percentile, **and** both of these at most 2.5 dB over it. All else has no label.
-- **So both labels were chosen by sound.** In 40–100 Hz the loudest quiet minute has 21.69 dB and the softest ship minute 22.20 dB. A plain loudness cut separates them without error. A detector's score on such labels says how well it hears loudness, not ships.
-- **Removed:** all scores of the ship detector and the 10-class detector, the repeated-song matches and the curated finds. Their rows were never committed, so nobody could check them. The other days' labels came from the stated rule, whose quiet minutes were also chosen by sound.
+- **The two-day table.** *Ship:* index at or above the day's 60th percentile and at least −18 dB, **and** 40–100 Hz at least 3 dB, and the mean of both bands at least 2.8 dB, over the day's 10th percentile. *Quiet:* index at or below the day's 40th percentile, **and** both of these at most 2.5 dB over it. All else has no label. So these labels were chosen by sound: in 40–100 Hz the loudest quiet minute has 21.69 dB and the softest ship minute 22.20 dB. A plain loudness cut separates them without error. Do not score a detector on them.
+- **The detector's clips on 34 days** did use the stated rule. Ships came from tracks alone, but quiet clips also had to sound quiet, which makes the task easier than real listening.
+- **Removed:** all scores of the ship detector and the 10-class detector, the repeated-song matches and the curated finds. Their rows were never committed, so nobody could check them.
 - **Not affected:** the correlations and quiet shares above. They use every minute and no labels.
 
 ## What would settle it

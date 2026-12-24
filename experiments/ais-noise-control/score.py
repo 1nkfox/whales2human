@@ -3,7 +3,7 @@
 
 1. daily_431d_summary.csv: share of quiet, middle and noisy minutes.
 2. minute_validation_2d.csv: rank correlation of the ship index with measured sound over every minute, with time shifts.
-3. The same table: how the withdrawn labels relate to loudness.
+3. The same table: how its labels relate to loudness.
 
 Usage: python3 -I experiments/ais-noise-control/score.py
 """
@@ -95,7 +95,7 @@ def main() -> None:
         print(f"Day {day} ({len(rows)} min): Spearman(ais_db, 40-100 Hz) = {obs40:+.3f} "
               f"({ge40}/{nsh} shifts >= obs, p = {p40:.4f}); 100-500 Hz = {obs100:+.3f}")
 
-    # 3. The withdrawn labels were chosen by sound
+    # 3. The labels of this table were chosen by sound
     for day in sorted(by_day):
         loud = {k: [float(r["b_40_100_db"]) for r in by_day[day] if r["label"] == k] for k in ("0.0", "1.0")}
         print(f"Day {day} labels, 40-100 Hz: {len(loud['0.0'])} quiet up to {max(loud['0.0']):.2f} dB, {len(loud['1.0'])} ship from {min(loud['1.0']):.2f} dB")
