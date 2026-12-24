@@ -1,6 +1,6 @@
-# T-2733 · Quick and slow kinds of call keep to different recordings
+# T-2733 · Quick and slow kinds of call tend to different recordings
 
-**Sperm whales have quick kinds of call and slow ones. Off Greece the quick and the slow form of the most common call hardly ever share a recording: 25 of 36 recordings hold only one of them, on days when the family used both.** That was a planned test. Afterwards we saw a wider rule: in both parts of the Mediterranean two kinds of call share a recording the less, the more they differ in pace. **A second planned test then asked for the same off Dominica, among other whales, and it held** (rank correlation +.49, p .009).
+**Sperm whales have quick kinds of call and slow ones. Off Greece the quick and the slow form of the most common call mostly keep to different recordings: 25 of 36 recordings hold only one of them, 11 hold both, on days when the family used both.** That was a planned test. Afterwards we saw a wider rule: in both parts of the Mediterranean two kinds of call share a recording the less, the more they differ in pace. **A second planned test then asked for the same off Dominica, among other whales, and it held** (rank correlation +.49, p .009).
 
 **The Caribbean result is not firm.** It leans on one family of long calls. Without the pairs inside that family it is +.26, p .12.
 
@@ -46,7 +46,7 @@ Types come from the [S01](../../SOURCES.md#s01-dominica-dialogues) table and rec
 
 ## Is it only that other whales were recorded?
 
-Partly this can be asked where callers are numbered. In the dialogue table of S01, 8 days have at least two files and two callers in one of them, 87 callers with five calls or more. **Two callers of one file choose kinds of more similar pace than two callers of different files of that day** (p .006, on 6 of 8 days). So the pace belongs to more than one whale at a time. This was unplanned. Callers in one file may be answering each other or be one family, and a call given to the wrong caller would make them look alike.
+Partly this can be asked where callers are numbered. In the dialogue table of S01, 8 days have at least two files and two callers in one of them, 87 callers with five calls or more. **Two callers of one file choose kinds of more similar pace than two callers of different files of that day** (p .006, on 6 of 8 days). So the callers of one file are alike in pace. This was unplanned, and it does not settle the question: they may be answering each other, or be one family while another family fills the next file. A call given to the wrong caller would make them look alike too.
 
 ## What this says and what not
 
