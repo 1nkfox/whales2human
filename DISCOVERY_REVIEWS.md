@@ -1548,6 +1548,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#587](https://github.com/DenisSergeevitch/whales2human/pull/587). No discovery changed. [Pulse partition](theories/current/pulse-partition.md) recovered 87 of 99 annotated groupings, but removing sw140b reversed the advantage over level. The preferred #558 partition leaves identities and paths unresolved. No new W03 event or progress check.*
 
+2026-12-24 · @Serouce · [#2640](https://github.com/DenisSergeevitch/whales2human/pull/2640) · No discovery changed. [T-2640](theories/failed/hidden-opening-pairs.md) missed the ten-point gain for finding both starts on reused recordings. It tests agreement with marked arrivals and leaves the evidence for coordination and hearing unchanged.
+
 *Reviewed 2026-12-21 in [#588](https://github.com/DenisSergeevitch/whales2human/pull/588). No discovery changed. [T-588 April training](theories/failed/april-training.md) failed the date omission check on reused pitch targets.*
 
 *Reviewed 2026-12-21 in [#589](https://github.com/DenisSergeevitch/whales2human/pull/589). No discovery changed. [T-589](theories/failed/first-handoff.md) found that first-click level outperformed shape for existing role labels on both May dates. The review control recovered 66.92% and 67.07% shape accuracy on labels made entirely from intensity. Neither method independently identifies a caller.*
