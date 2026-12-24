@@ -220,6 +220,51 @@ def summary(loss, groups):
     return a.mean(0), min(sizes), sum(a[:, 2] < a[:, 1])
 
 
+def late_check(tags, rows, original, groups):
+    # Same training rows. Only the test cosine is replaced.
+    keys = sorted(rows)
+    x, y, _ = map(np.array, zip(*(rows[k] for k in keys)))
+    matched = {}
+    offsets = {a: (b, -d) for a, b, d, _ in PAIRS}
+    offsets.update({b: (a, d) for a, b, d, _ in PAIRS})
+    for g in sorted(groups):
+        test = np.array([GROUP[b[:3]] == g for b, t in keys])
+        p, slope = fit(x, y, ~test)
+        for j, k in enumerate(np.flatnonzero(test)):
+            name, sec = keys[k]
+            partner, delta = offsets[name]
+            a, b = tags[partner], tags[name]
+            end = (sec+48)*S
+            u = end+delta*(S//100)-8*S
+            ma = motion(a, u-24*S, 24)
+            if not ma or ma[-2] < 200 or b.index(end-40*S, end) is None:
+                continue
+            ta = marks(a, u, 24)
+            if not regular(ta) or copied(ta, marks(b, end, 40)):
+                continue
+            r = rhythm(ta)
+            if not r:
+                continue
+            assert np.isclose((p[j]-y[k])**2, original[keys[k]][2])
+            late = p[j]+slope*(r[3]-x[k, -1])
+            matched[keys[k]] = [*original[keys[k]][:3], (late-y[k])**2]
+    print("B context early late")
+    removed, wins = set(), 0
+    for g in sorted(groups):
+        part = {k: v for k, v in matched.items() if GROUP[k[0][:3]] == g}
+        if len(part) < 2:
+            print("late check inconclusive", g, len(part))
+            return
+        avg = np.mean(list(part.values()), 0)
+        best = min(part, key=lambda k: (part[k][2]-part[k][3], k))
+        removed.add(best)
+        wins += avg[2] < avg[3]
+        print("late", g, len(part), avg.round(6), "omit", best)
+    full, _, _ = summary(matched, groups)
+    fewer, _, _ = summary({k: v for k, v in matched.items() if k not in removed}, groups)
+    print("early advantage", full[2] < min(full[1], full[3]) and wins >= 3 and fewer[2] < fewer[3])
+
+
 def run(tags):
     groups = set(GROUP.values())
     print("Loss order B context timed reverse rotate")
@@ -252,6 +297,7 @@ def run(tags):
         robust &= v[2] < v[1]
     print("support", bool(supported), "primary", bool(primary), "robust", bool(robust))
     print("inconclusive" if not supported else "held here" if primary and robust else "failed")
+    late_check(tags, nominal, results[0], groups)
 
 
 if __name__ == "__main__":
