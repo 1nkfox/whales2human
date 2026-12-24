@@ -556,6 +556,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992). No discovery changed and the progress bar is unchanged. The [share of calls listed](experiments/listing-share/README.md#correction-of-23-december) at 0 to 2 m is .35, not .28, because a sensor fault found by @sergey-nechaev had passed for a dive. No verdict of [T-1630](theories/failed/calls-after-leaving.md) or [T-1442](theories/current/hush-then-call.md) moves.*
 
+*Reviewed 2026-12-23 by @kateryna-che in [#2256](https://github.com/DenisSergeevitch/whales2human/pull/2256). No discovery changed and the progress bar is unchanged. [A pause after a coda](theories/failed/coda-hush.md) was not found: an array off Hawaii lost the steady clicks of another whale for a few seconds after a coda in 71 of 451 cases, against 74.9 at other moments. After review, with a qualifying rule corrected that had looked past the coda, 70 of 448 (p .55). A reaction of about one listener in five or more would very likely have shown for whales within range of that array. A rarer one is not excluded.*
+
 *Reviewed 2026-12-22 by @SeiOkami in [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458).* No discovery changed. The [historical Dominica screen](theories/current/slow-ending-caller.md) found zero qualifying slow-ending cells among 51 evaluable cells with caller IDs, so there was no caller comparison. Removing only the IDN screen post hoc yielded three qualifying cells among 130 evaluable cells. Every retained call in those three cells had `IDN=0`.
 
 *Reviewed 2026-12-22 in [#1684](https://github.com/DenisSergeevitch/whales2human/pull/1684). No discovery changed and the progress bar is unchanged. [A table of codas in the public Watkins cuts](experiments/watkins-table.md) marks 257 different codas in 69 of 987 different stretches of sound. Corrected 23 December: the first version said at least 294 in 89 of 1,255 and counted codas in overlapping cuts of one tape twice. A stronger second reader then raised 247 in 67 to 257 in 69. It shows where to look. 182 of them are on tapes already in the published tables and are not new encounters.*
@@ -1061,6 +1063,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-23 · @ERuban · [#1766](https://github.com/DenisSergeevitch/whales2human/pull/1766). No discovery changed. [One apparent overlap](experiments/click-bend/README.md) gives two different pulse spacings across tags. It does not identify the peaks in [the earlier case](discoveries/pulse-views.md) or establish a listener forecast.*
 
 2026-12-23 · @ERuban · [#2204](https://github.com/DenisSergeevitch/whales2human/pull/2204). No discovery changed. [Gap order](theories/failed/phase-echo.md) failed to beat the later role alone. Shifting one mark or a whole call changed a control, not the paired-start or pulse findings. No progress check changed.
+
+*2026-12-23 · @ERuban · [#2240](https://github.com/DenisSergeevitch/whales2human/pull/2240). No discovery changed. The [recount](experiments/contact-35/README.md) removes two missing pairs from #1766, not the separate [pulse-views example](discoveries/pulse-views.md). No new evidence of a listener or change to the progress bar.*
 
 *2026-12-23 · @ERuban · [#1831](https://github.com/DenisSergeevitch/whales2human/pull/1831). No discovery changed. [A spectral comparison](theories/failed/spectral-pairs.md) failed to verify both arrivals when one was replaced. Separating pooled counts from weighted rates on the same files leaves that verdict unchanged. This tests one array method, not source identity, a listener or the published tag measurements.*
 
@@ -3369,6 +3373,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1532](https://github.com/DenisSergeevitch/whales2human/pull/1532). No discovery changed. [T02 · Recovery by click four](theories/failed/gap-payback.md) lost to resuming on every date. The matched forecast does not test W03 arrival order or identify a listener.*
 
 2026-12-23 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/2117). No discovery changed. [An extra timing correction](experiments/clock-recovery/README.md) worsened fifth-click forecasts after another role started. This does not change the opening or length findings or the progress bar.
+
+2026-12-23 · @ERuban · [#2188](https://github.com/DenisSergeevitch/whales2human/pull/2188). No discovery changed. [Predicting entry](experiments/entry-clock/README.md) failed the planned comparison. The [S01 recount](https://github.com/DenisSergeevitch/whales2human/pull/2188#pullrequestreview-6481782538) checked that forecast, not the schedule. The same binary score under a different entry schedule limits interpretation of #2125, not W03.
 
 *Reviewed 2026-12-22 in [#1703](https://github.com/DenisSergeevitch/whales2human/pull/1703) (@Dmitlaw). No discovery changed. The [T02 second-click adjustment](theories/failed/second-click-delay.md) raised timing error in all three samples. It tests a click after both starts and leaves the W03 start order and progress bar unchanged.*
 

@@ -8064,6 +8064,10 @@ T02 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/
 
 T02 · @ERuban · [#2204](https://github.com/DenisSergeevitch/whales2human/pull/2204) · [Plan](phase-echo/plan.md) · [Inputs and replay](phase-echo/README.md#reproduce). On 59 scores the order update saved 0.257 ms against 1 ms required. [One 36 µs edit](phase-echo/margin.txt) changed the control but not that saving. [Whole-call shifts](phase-echo/grid.txt) under a rounding model did too.
 
+## Correction to the #1766 pulse counts
+
+**Correction · T02 · @ERuban · [#2240](https://github.com/DenisSergeevitch/whales2human/pull/2240).** The [original #1766 counts](click-bend/README.md) reproduce the historical code. [Exclude missing pulse spacings](contact-35/README.md#replay) using the five pinned inputs and parent scripts. Expect 16 tests, four empty diffs, 35/35 vs 1/30 on the two main bands, eight links and no clean split in 62 attempts. The timing forecast did not use pulse spacings.
+
 ## Spectral pairs on the Hawaiian array
 
 [T02 · #1831](https://github.com/DenisSergeevitch/whales2human/pull/1831) · @ERuban · [Plans, sources and replay](wave-twin/README.md#reproduce) · [Failure](../theories/failed/spectral-pairs.md). With the 20 external [S08](../SOURCES.md#s08-hawaiian-array) files, both runs of `missing.py` give 2,994 supported pairs, 15,004 substitutions and a correct-coverage ceiling of 0.306954 at ≤10% false acceptance. Forced assignment on the same pairs scores 0.853566.
@@ -8076,6 +8080,10 @@ T02 · @ERuban · [#2125](https://github.com/DenisSergeevitch/whales2human/pull/
 
 [T02 · #1604](https://github.com/DenisSergeevitch/whales2human/pull/1604) · @ERuban · [Report and replay](duet/README.md#replay) · [Original plan](duet/plan.md) · [Lag correction](duet/challenge.md).
 Use the [14 pinned CSV and XLS inputs](duet/inputs.tsv) outside the checkout. With the dependencies in the report, run `python -I experiments/duet/duet.py "$D"`, then `python -I experiments/duet/stress.py "$D"` and `python -I experiments/duet/check.py "$D"`. Expect 120 later pairs, 66 within 500 ms, and a negative May transfer against the basic pace model. The report includes the literal first run and both test scripts.
+
+## Can a common finish predict the next entry?
+
+T02 · @ERuban · [#2188](https://github.com/DenisSergeevitch/whales2human/pull/2188) · [Plan](entry-clock/plan.md) · [Replay](entry-clock/README.md#reproduce). In 84 decisions, the projected finish saved 0.0009214 nats against 0.005 required. A [different schedule](entry-clock/schedule.txt) preserved every earlier classification.
 
 ## Overlapping return forecasts
 
@@ -42586,6 +42594,39 @@ The last two lines leave out the nine recordings that could not be read and let 
 **The check of a yes** was not needed. `check_yes_trial.py` and `timing.py` show what it does on changed sound ([trial](air-gun-pause/check_yes_trial.txt), [timing](air-gun-pause/timing.txt)).
 
 **From the recordings.** `air_gun_pause.py scan test`, then `heard`, `deaf` and `verdict`, streams 756 GB from NOAA and keeps none of it. We ran all of it once on GitHub's runners with public logs: [test](https://github.com/lemonleks/whales2human/actions/runs/51528805195), [second program](https://github.com/lemonleks/whales2human/actions/runs/51548691352), [its score of our clicks](https://github.com/lemonleks/whales2human/actions/runs/51562080730). `listing.py` lists the recordings with their MD5 ([output](air-gun-pause/listing.txt)).
+## A pause after a coda
+
+[Plan](coda-hush/plan.md) · [scorer](coda-hush/score.py) · [second count](coda-hush/check.py) · [checks after the score](coda-hush/after.py) · [checks after review](coda-hush/after_review.py) · recorded [gate](coda-hush/gate.txt), [score](coda-hush/output.txt), [count](coda-hush/check.txt) [checks](coda-hush/after.txt) and [review checks](coda-hush/after-review-output.txt) · [result](../theories/failed/coda-hush.md).
+
+**From this repository alone.** No audio and no download. Needs numpy and scipy (tested with Python 3.13.18, numpy 2.5.3 and scipy 1.18.1 on Linux; the processes need `fork`). With `D` an absolute path outside the repository:
+
+```sh
+python3 -I experiments/coda-hush/tables.py "$D"
+python3 -I experiments/hawaii_coda_effect_tables.py "$D/coda"
+python3 -I experiments/coda-hush/score.py "$D" --test
+python3 -I experiments/coda-hush/score.py "$D" --gate
+python3 -I experiments/coda-hush/check.py "$D" 300
+python3 -I experiments/coda-hush/after.py "$D"
+python3 -I experiments/coda-hush/after_review.py "$D"
+```
+
+Expect 4 tables with 371,109 clicks and 42 with 101,428, all hashes matching. The first line of `after_review.py` is the primary score: 71 pauses in 451 pairs, 0.1662 expected, p 0.6290. The second count gives 71, 61 and 451 with 74.2 expected. With four processes the checks take up to eleven minutes each, the rest three or less. No manual step.
+
+[codas.csv](coda-hush/codas.csv) lists the 844 codas the scorer takes from the 46 tables (first and last click in seconds from the start of the table, direction in ms, cases and pauses): 224 of them have a case, 451 cases and 71 pauses in all. `tables.py "$D" --write` makes it and the text again.
+
+**The whole score** also needs 12 added recordings, one of its controls. They are stored only in a contributor's fork:
+
+```sh
+mkdir -p "$D/S08K/mix"
+R=https://raw.githubusercontent.com/lemonleks/whales2human/bbb15e18a30b6ff0f12c9bf8a09591b56aaf7f24/S08K
+while read -r _ f; do curl -fsSL --retry 2 "$R/$f" -o "$D/S08K/$f"; done < experiments/beat-pace-mix.sha256
+(cd "$D/S08K" && shasum -a 256 -c --quiet) < experiments/beat-pace-mix.sha256
+python3 -I experiments/coda-hush/score.py "$D"
+```
+
+Expect "READING: no change of more than 8 points" at the end. Without the 12 files the program prints the score and its first three controls, then stops.
+
+**Where the tables come from.** 42 of the 46 were text here already. The four large ones hold 423 of the 451 cases. The score was first run on the files of #1171, pinned in [beat-pace.sha256](beat-pace.sha256) and stored only in that fork. The text here is not a copy of them: on 23 December 2026 we made the four again with [beat_clicks.py](beat_clicks.py) from 899 one-minute files of NOAA (167 GB pass through, 20 GB stay, see [Side by side](#side-by-side)), and they do **not** match those hashes. The number of clicks agrees with a reviewer's count of the pinned ones (472,537 with the 42 text tables), and so do the click times and directions of all 3,562 tracks that [beat-pace-trains.txt](beat-pace-trains.txt) lists for three of the four. The primary score is the same digit for digit. A second session of the same agent rebuilt them from a separate download and got the same clicks.
 
 ## After another whale's coda
 
