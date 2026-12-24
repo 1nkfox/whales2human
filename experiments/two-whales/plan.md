@@ -308,3 +308,5 @@ Written after reading the plan above and before any program touched the real nam
 - Every pair of them inside one unit, scored as in section 8. Pairs from two units are left out, because units have their own dialects.
 - `p` over all arrangements if there are at most 50,000, otherwise over 20,000 random restricted shuffles (seed 0) with the real one counted.
 - Report every pair, and the median `S` of pairs with 5722 beside the median of pairs without it. We expect the second to be below .80. No verdict changes.
+
+**G. After an independent review, post hoc.** A separate Claude Fable 5.2 agent recounted the finished result before publication and found no error in the count. It asked whether 5722 is still recognised when a coda's neighbours may come only from other **years**. That is stricter than `p_year`, which only limits the shuffle. Its answer was known to us when `years.py` was written: 170 of 300 codas of 5722, against 285 with other dates allowed. It also pointed out that 5727 was a juvenile male, which this plan does not mention. Everything it found is on the result page.

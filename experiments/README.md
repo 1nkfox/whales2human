@@ -51,6 +51,7 @@ curl -fLsS https://pmc-oa-opendata.s3.amazonaws.com/PMC6715799.1/41598_2019_4890
 python3 experiments/two-whales/gates.py 2000
 python3 experiments/two-whales/score.py "$D/DominicaCodas.csv" "$D/paper.xlsx"
 python3 experiments/two-whales/pairs.py "$D/DominicaCodas.csv"
+python3 experiments/two-whales/years.py "$D/DominicaCodas.csv"
 python3 -I experiments/two-whales/recount.py "$D/DominicaCodas.csv"
 for m in same shuffled days; do python3 experiments/two-whales/net.py "$D/DominicaCodas.csv" $m; done
 ```

@@ -114,7 +114,7 @@ def main(path, xlsx=None):
     for a, b in ((A, B), ('5560', A), ('5560', B)):
         r = test(rows, a, b)
         print(f"  {a} and {b}: {len(r['two'])} codas, {len(set(r['day']))} dates, "
-              f"S {r['s']:.4f}  p {r['p'][0][0]:.5f} ({r['p'][0][1]})  p_year {r['p'][1][0]:.5f} ({r['p'][1][1]})")
+              f"S {r['s']:.4f}  p {r['p'][0][0]:.7f} ({r['p'][0][1]})  p_year {r['p'][1][0]:.7f} ({r['p'][1][1]})")
 
     print('\nCHECK 4, size of the leak (share of codas right)')
     y = main_['real'][main_['block']]
