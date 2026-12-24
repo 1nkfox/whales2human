@@ -17381,7 +17381,7 @@ then prints the four deletion and two timing checks. Expect
 
 [T-446](../theories/current/audience-identity.md) · @Takexito · [#446](https://github.com/DenisSergeevitch/whales2human/pull/446) · [Plan](audience-identity-plan.md)
 
-Use the external directory `D` above with [S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` at `$D/S01/`. Both scripts refuse files that do not match [audience-identity.sha256](audience-identity.sha256). Standard library only (tested with Python 3.12). No manual steps. 
+Use the external directory `D` above with [S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` at `$D/S01/`. Both scripts refuse files that do not match [audience-identity.sha256](audience-identity.sha256). Standard library only (tested with Python 3.12). No manual steps.
 
 ```sh
 python3 -I experiments/audience_identity.py "$D" --test --cases scorer.tsv
@@ -47448,6 +47448,17 @@ python3 -I experiments/rareform_effort_check.py "$D/S01/DominicaCodas.csv"
 Expect 8,106 eligible rows, 10 Units and median raw/rarefied correlations `0.833530 / 0.205944`. No source rows are redistributed.
 
 The independent check also reports per-Unit signs, cell-weighted sensitivity and calendar-date coverage. Expect rarefied signs of `7 positive / 1 tied / 2 negative`. Weighting the ten within-Unit raw and rarefied correlations by cell counts gives `0.813209 / 0.390904`. Omitting Unit F gives a weighted rarefied correlation of `0.229933` and an equal-Unit median of `0.111888`. The post hoc within-Unit shuffle has central 95% of medians from `-0.325292` to `0.335667`. Ten of 97 all-cell dates, and nine of 86 primary-scope dates, have more than one Unit. The frozen estimate uses the equal-Unit medians above.
+
+## Paired depth boundary audit (#2062)
+
+On the already examined T-49 pairs, recompute the unclipped and zero-floored absolute depth-gap change, symmetric participant contributions, and 25 tag-specific sample-bracketing shifts. Inputs stay outside the repository; the script checks their pinned hashes. The independent checker rereads source rows and sensor traces and checks every nominal gap and contribution identity.
+
+```sh
+python3 -I experiments/pair_depth_boundary.py "$D"
+python3 -I experiments/pair_depth_boundary_check.py "$D"
+```
+
+Expected: 127 pairs, 3,175 bracket configurations. Floor clipping reverses nominal gap sign once. Across configurations, unclipped/floored gap signs vary in 26/25 pairs; A-share signs in 12/12; B-share signs in 9/10. In 2151/2436, raw gap changes span −0.089 to +0.047 m (5/25 positive), while floored gap is positive in all 25. Its raw B share is always negative (−1.465 to −0.698 m), and the floored B share is negative or zero. In 1350/1501 both versions of the B share change sign. The checker also prints the nominal and bracketing date summaries in the [report](../theories/current/convergence.md#review-recount-of-the-nominal-and-bracketing-results). These are exploratory diagnostics on spent dates, not sensor-accuracy estimates.
 
 ## T-2029 · Paired feeding-start alignment
 
