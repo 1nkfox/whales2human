@@ -44,6 +44,8 @@ All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the tw
 
 [Three labels have competing candidates in both periods](id-pairdrift.md). Forced choice on these labels gives 24/41 early and 31/55 late. No early competitive U label returns with a known eligible 5R1 in 2014–16.
 
+[The label audit](id-pairlabels.md) identifies eight probable events with two focal labels each. Keeping one view per event and refitting the history gives 3–10 correct local suggestions and 3–12 errors over 256 possible selections. These are sensitivity bounds, not independent trials.
+
 ## Replay
 
 Credit Gero, Whitehead and Rendell (Dominica Sperm Whale Project) for [S24G](../SOURCES.md#s24g-identity-cues), and Sharma et al. for [S01](../SOURCES.md#s01-dominica-dialogues). Use Python 3.11 with openpyxl and NumPy. Supply the verified workbook at `../inputs/S24G/gero2016_identity_cues_ici.xlsx` and `../inputs/S01/DominicaCodas.csv`.

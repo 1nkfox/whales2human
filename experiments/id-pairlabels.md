@@ -1,6 +1,6 @@
 # Eight dual-credit links affect the late 5R1 roster
 
-[Plan f7306a4ab](id-pairlabels-plan.md) · [Code](id_pairlabels.py) · [Audit](id-pairlabels.txt) · [Day and ID](id-pairlabels-days.csv) · [Gate results](id-pairlabels-summary.csv) · [One-view sensitivity](id-pairlabels-oneview.csv)
+[Plan 87b086c3e](id-pairlabels-plan.md) · [Code](id_pairlabels.py) · [Audit](id-pairlabels.txt) · [Day and ID](id-pairlabels-days.csv) · [Gate results](id-pairlabels-summary.csv) · [One-view sensitivity](id-pairlabels-oneview.csv)
 
 Of 511 post-2010 [S01](../SOURCES.md#s01-dominica-dialogues) 5R1 rows, 267 lack an ID. Sixty-four have a repeated day/gap key, including 20 unnamed and 44 named. Removing all unnamed rows and those 44 leaves pairnovel's **200 calls on ten dates**. All have a positive [S19A](../SOURCES.md#s19a-retagged-deployment) focal flag, role 1, corresponding IDN and matching timing within 1 ms. Both copies of S19A are byte-identical. Both [S58B](../SOURCES.md#s58b-spectral-labels) tables agree on positive focal credit and type. Names agree for 195. Five have blank spectral names, all ID 6052 in S01. No placeholder 9999 enters the 200.
 
@@ -27,9 +27,9 @@ Only one original local error, a 5151 query, lies on a dual-credit link. No orig
 
 As in sourceledger and sourceconflict, deployment names can persist on nonfocal calls. Timing links are candidates, agreement can reflect reused annotations, and no emitter is independently verified here. No conflict rate from other events was applied. A conclusive check requires independently localized and identified sources for these actual calls.
 
-Replay with sibling pairnovel e91cc82ba.
+Replay with the included pairnovel script. Supply both S19A CSVs (retagged.csv and dswp-2014-2016-retagged-maor-2025.csv) and S58B/codamd.csv and S58B/codasp.csv under ../inputs.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_pairlabels.py ../inputs ../research-id-pairnovel/experiments/id_pairnovel.py | diff - experiments/id-pairlabels.txt
+python3 -IB experiments/id_pairlabels.py ../inputs experiments/id_pairnovel.py | diff - experiments/id-pairlabels.txt
 git diff --exit-code -- 'experiments/id-pairlabels-*.csv'
 ```
