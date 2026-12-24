@@ -1573,6 +1573,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1072 · Posture at the last click](head-hold.md)
 
+[T-2156 · Matching the next distinct transient in a run](id-hydroseries.md)
+
 [T-1677 · Finding the next click on one channel](id-driftsearch.md)
 
 [T-2130 · Removing reference days to reject absent names](id-blockreject.md)
