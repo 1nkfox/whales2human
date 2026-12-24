@@ -71,3 +71,5 @@ for n in range(4, 9):
             print("  %d clicks %-6s %3d of %3d calls, %2d days: %s" % (n, name, len(c), len(g), len({r["date"] for _, r in c}), " ".join("%.0f" % st.median(z) for z in zip(*(x for x, _ in c)))))
 print("  RI days in the table: " + ", ".join("%s %s %d" % (*k, len(v)) for k, v in sorted(all_ri.items())))
 print("  RI calls that open so: " + ", ".join("%s %s %s %d" % (*k, v) for k, v in sorted(where.items())))
+print("  RI calls of four clicks by place, close opening of all: " + ", ".join("%s %d of %d" % (
+    p, sum(0 < float(r["ICI1"]) < .05 and 0 < float(r["ICI2"]) < .05 for r in ri[4] if r["loc"] == p), sum(r["loc"] == p for r in ri[4])) for p in sorted({r["loc"] for r in ri[4]})))

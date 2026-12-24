@@ -35,3 +35,4 @@ Afterwards, no vote: calls that open with two gaps under 50 ms, by number of cli
   8 clicks RI      70 of 139 calls, 10 days: 33 36 42 54 71 92 171
   RI days in the table: ECU 1991 1, GAL 1985 1, GAL 1987 1, GAL 1995 2, GAL 2013 1, JPN_Ku 2007 6, JPN_Ku 2008 3, NRU 2001 2, SOC 1999 1, TON 2003 1
   RI calls that open so: ECU 1991 longer 13, GAL 1985 longer 8, GAL 1995 longer 2, JPN_Ku 2007 4 clicks 36, JPN_Ku 2007 longer 250, JPN_Ku 2008 4 clicks 26, JPN_Ku 2008 longer 53, NRU 2001 longer 2, SOC 1999 longer 4
+  RI calls of four clicks by place, close opening of all: ECU 0 of 19, GAL 0 of 142, JPN_Ku 62 of 249, NRU 0 of 46, SOC 0 of 13, TON 0 of 53

@@ -33,7 +33,7 @@ It does not hang on the sorting into dialects, which the authors made from the g
 
 ## The second planned question does not settle anything
 
-We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter let such calls in. A mean over both says little. The next section asks the question better, but it was not planned.
+We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter let such calls in. A mean over both says little. The rule of the west, further down, asks the question better, but it was not planned.
 
 ## Longer calls: no common habit, a weak trace is open
 
@@ -58,7 +58,7 @@ The third plan asked whether whales of other oceans make the eastern form. We to
 
 The plan asked for two such clans, and only RI has enough of these calls. **So by the plan it is open whether the form is found widely.** The next is *Short* with 17 calls on two days, 38, 36 and 243 ms. Five named clans have none, and the Dominica table has 6 in 818.
 
-All 62 calls of RI come from one place off Japan (`JPN_Ku`). So this is a habit of that place and not of the clan, which was also recorded off Ecuador, the Galápagos and in the South Pacific. The likeness ends with the fifth click. Longer calls off Japan keep a close run and leave the pause for the end (28, 30, 38 and 198 ms), longer calls off Greece widen step by step (32, 40, 76 and 151 ms).
+All 62 calls of RI come from one place off Japan (`JPN_Ku`, by its name the Kumano coast), where they are a quarter of the 249 four-click calls. The clan's 273 four-click calls from five other places hold none. So the form belongs to the whales met there and not to the whole clan. [Amano and others (2014)](https://doi.org/10.1644/13-MAMM-A-172) had found that the whales of this coast call unlike those off Ogasawara. We read only their abstract, which gives no gaps. The likeness ends with the fifth click. Longer calls off Japan keep a close run and leave the pause for the end (28, 30, 38 and 198 ms), longer calls off Greece widen step by step (32, 40, 76 and 151 ms).
 
 What this changes: the eastern whales need not have invented a new movement. A close triple, a fifth of a second and one more click may be something any sperm whale can do. Why these two groups use it, the tables do not say.
 
@@ -87,7 +87,7 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 
 - One table for the change itself, and dialects were sorted by the same gaps. That the east is faster is given, not found.
 - Who changed, when and in how many steps is not seen here. The direction from west to east is the authors' reading. Nothing between the two forms was recorded often, but the table begins in 2003.
-- We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: another team marked the same form off Japan, and off Greece it stands in 40 groups, with the two short gaps within a quarter of each other in 76% of calls.
+- We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: off Greece it stands in 40 groups, with the two short gaps within a quarter of each other in 76% of calls. That the same form was marked off Japan is weak support. Both tables come from work led by the same first author, and we do not know who marked the calls.
 - Nothing shows that whales hear the difference in shape or use it.
 
 **Next test.** Zante and Keri after 2019: is the fast form still the usual one? And the oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction for the old and the middle recordings:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change.
