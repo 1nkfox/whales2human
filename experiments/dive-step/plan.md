@@ -53,3 +53,5 @@ We laid the clicks of 600 real whales on their way down into other files, 0 to 3
 - Three of four pairs come from one place, BLE.
 
 *Added on 24 December, after the score: this line was wrong. 352 of the 379 pairs of the test (93%) come from BLE, as @siriusfreak found in [a recount of their own](https://github.com/DenisSergeevitch/whales2human/pull/2558#issuecomment-8024350572). The score is unchanged.*
+
+*Added on 24 December, after the score, both found by @DenisSergeevitch in [review](https://github.com/DenisSergeevitch/whales2human/pull/2558#pullrequestreview-6493762328). The development recorder (AMAR384) and one of the test (AMAR705) stood at BLE together on eight test dates, 28 October to 6 November 2019, with 165 whales and 99 pairs of the test. The plan did not say so. And the followers were laid into AMAR384 only, at 16 kHz, while the recorders of 2017 to 2018 sample at 8 kHz. Both are repaired in [`kinds.py`](kinds.py).*

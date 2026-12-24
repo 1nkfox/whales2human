@@ -29312,12 +29312,14 @@ python3 step.py score development.csv.gz
 python3 plant.py power test.csv.gz planted.csv
 python3 after.py test.csv.gz development.csv.gz
 python3 limit.py test.csv.gz planted.csv
+python3 kinds.py power test.csv.gz planted-kinds.csv
+python3 kinds.py days test.csv.gz development.csv.gz planted-kinds.csv
 python3 figure.py test.csv.gz dive-in-step.png
 ```
 
-Expect **136 pairs within 3 min, 160.0 by chance, -2.4 (-6.7 to +2.5)** for 100 whales ([output](dive-step/test.txt), [development](dive-step/development.txt), [power](dive-step/power.txt), [checks after the score](dive-step/after.txt), [limit](dive-step/limit.txt)).
+Expect **136 pairs within 3 min, 160.0 by chance, -2.4 (-6.7 to +2.5)** for 100 whales ([output](dive-step/test.txt), [development](dive-step/development.txt), [power](dive-step/power.txt), [checks after the score](dive-step/after.txt), [limit](dive-step/limit.txt)). `kinds.py` takes ten minutes. Without the dates shared with the development recorder expect **-2.6 (-7.2 to +3.3)**, where a habit of 10% would add 3.4 ([output](dive-step/kinds-days.txt), [by kind of recorder](dive-step/kinds-power.txt)).
 
-**From the audio.** Make the clicks and the tracks of each recorder with [`adeon/scan.py`](adeon/scan.py), as for [following into a dive](#following-into-a-dive). Then `python3 step.py table test.csv.gz ble705=ble705.pkl ble508=ble508.pkl` and so on in the order of [the count](dive-step/count.txt), and `python3 step.py table development.csv.gz ble384=ble384.pkl`. The followers laid into recordings need the clicks too: `python3 plant.py clicks ble384.pkl WORK planted.csv` and `python3 blind.py ble384.pkl WORK blind.csv`. No step needs a manual decision.
+**From the audio.** Make the clicks and the tracks of each recorder with [`adeon/scan.py`](adeon/scan.py), as for [following into a dive](#following-into-a-dive). Then `python3 step.py table test.csv.gz ble705=ble705.pkl ble508=ble508.pkl` and so on in the order of [the count](dive-step/count.txt), and `python3 step.py table development.csv.gz ble384=ble384.pkl`. The followers laid into recordings need the clicks too: `python3 plant.py clicks ble384.pkl WORK planted.csv` and `python3 blind.py ble384.pkl WORK blind.csv`, for the other recorders `python3 kinds.py plant planted-kinds.csv ble508=ble508.pkl=WORK ...` and `python3 kinds.py blind blind-kinds.csv ble508=ble508.pkl=WORK ...`. No step needs a manual decision.
 
 ## Birth and remote repeated locations
 

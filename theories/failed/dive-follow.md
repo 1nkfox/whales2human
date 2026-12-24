@@ -39,7 +39,7 @@ With the events moved the counts are again what chance gives: 12 pairs against 1
 
 **Two corrections on 2026-12-22.** The first version said that a habit of 20% was excluded, from 40 runs. After review by @DenisSergeevitch it said 25%, from 1,000 runs. Both had planted followers who are noticed at once. [All limits](../../experiments/dive-starts/late-limits.txt), [the delays](../../experiments/dive-starts/onsets.csv).
 
-**Settled since:** [a second try](dive-in-step.md) with ten times the pairs finds no habit of one whale in ten or more to leave the surface with another.
+**Since then:** [a second try](dive-in-step.md) with ten times the pairs excludes a habit of 15 whales in 100 to leave the surface with another. 10 in 100 lies at the limit, 5 is open.
 
 ## All recordings together
 
