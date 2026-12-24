@@ -2,7 +2,10 @@
 
 K = 0 leaves the published seeds. Any other K changes every seed that the program sets, in `random` and in `numpy.random`.
 The number of seeds set and the inputs opened are noted in the file named by MENDED_LOG."""
+import concurrent.futures
+import concurrent.futures.process
 import multiprocessing
+import multiprocessing.context
 import os
 import random
 import runpy
@@ -66,6 +69,12 @@ def hook(event, args):
         note("[another program]")
 
 
+os.cpu_count = multiprocessing.cpu_count = lambda: 2              # many programs run at a time, each may start two workers
+pool = multiprocessing.context.BaseContext.Pool
+multiprocessing.context.BaseContext.Pool = lambda self, processes=None, *a, **k: pool(self, min(processes or 2, 2), *a, **k)
+multiprocessing.Pool = multiprocessing.get_context("fork").Pool
+futures = concurrent.futures.ProcessPoolExecutor.__init__
+concurrent.futures.ProcessPoolExecutor.__init__ = lambda self, max_workers=None, *a, **k: futures(self, min(max_workers or 2, 2), *a, **k)
 if "fork" in multiprocessing.get_all_start_methods():
     multiprocessing.set_start_method("fork")                       # the workers of a pool get the same seeds
 sys.addaudithook(hook)
