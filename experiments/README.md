@@ -1843,6 +1843,33 @@ Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 o
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## T-1444 · 3D spatial approach toward neighbor feeding buzzes on S09
+
+[Report](../theories/current/s09-buzz-approach.md) · [Frozen plan](s09-buzz-approach-plan.md) · [Derived row table](s09-buzz-approach-rows.tsv) · [Per-date summary](s09-buzz-approach-dates.tsv) · [17 buzz candidates](s09-buzz-candidates.tsv) · [15 rejected pairs](s09-buzz-rejected-pairs.tsv) · [Searched windows](s09-buzz-windows-searched.tsv) · [Click windows (gz)](s09-buzz-click-windows.tsv.gz) · [1 Hz local buoy nav (gz)](s09-buzz-nav-windows.tsv.gz) · [297 track fragments](s09-buzz-tracks.tsv) · [1,338 delay nodes](s09-buzz-track-nodes.tsv) · [Archive SHA-256s](s09-buzz-approach-archives.sha256)
+
+Offline table replay, independent 3D TDOA/GDOP re-solve, and retained primary click-window check (`< 2 s`, zero downloads; covers all `17` buzzes, `297` tracks, `15` rejected pairs, and `CTRL1` — click caches for the `6` zero-buzz dates were not retained and `libdrive.ethz.ch/robots.txt` disallows automated access):
+
+```sh
+python3 -I experiments/s09_buzz_approach_replay_table.py
+python3 -I experiments/s09_buzz_approach_check.py --mode offline
+```
+
+Expect `Rows verified: total=1 buzz=0 nonbuzz=1 max_arith_err=5.55e-17`, `REPLAY VERDICT: INCONCLUSIVE (underpowered)`, `Auxiliary tables verified: heldout_dates=10 (555.4 min, 315 tracks) | buzz_candidates=17 (4/4=9) | rejected_pairs=15 (0 passing)`, `OFFLINE CHECK: buzzes=17 (4/4=9) rejected_pairs_confirmed=15/15 passing_buzz_pairs=0 scored_nonbuzz=1`, and `OFFLINE CLICK-WINDOW CHECK: retained_dates=4/10 unretained_zero_buzz_dates=6/10 tracks=297 buzzes_verified=17/17 (max_dt=0.000001s, max_dici=0.000001s) rejected_pairs=15/15 (P05=b_pre_unstable(span=12.4<15), P15=shared_click(Rec-D)) control_dv_err=0.000006 m/s control_dist_err=0.0003 m control_turn_3d=139.44 deg`.
+
+Direct raw-audio check on merged candidate excerpts from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (zero primary-script cache used; requires `numpy`, `scipy`, `h5py` — finds `9 of 17` buzzes again, `B17/P15` not confirmed by the FFT buzz detector, control not reproduced [`-0.132` → `+1.182 m/s`], `0` passing buzz pairs; `P15`'s shared-click exclusion in the frozen run rests on the primary clicks, while `--mode p15-audio` directly checks the `5060.302 s` `Rec-D` arrival in a `5 s` raw-audio slice):
+
+```sh
+python3 -I experiments/s09_buzz_approach_check.py --mode raw-audio
+python3 -I experiments/s09_buzz_approach_check.py --mode p15-audio
+```
+
+Full 10-date streaming replay from S09 (`~2.3 h`, single persistent HTTP/1.1 connection, `< 50 MB` peak disk):
+
+```sh
+python3 -I experiments/s09_buzz_approach.py --cache-dir "$CACHE" --out-dir "$OUT" --mode heldout
+python3 -I experiments/s09_buzz_approach_check.py --mode full-cache --cache-dir "$CACHE"
+```
+
 ## T-1425 · DCLDE 2015 (`SDCLDE15`) multi-train click-pace coupling
 
 [Report](../theories/current/dclde15-pace-coupling.md) · [Frozen v1 plan](dclde15-pace-coupling-plan.md) · [Pre-EVAL v2 amendment](dclde15-pace-coupling-amendment.md) · [Manifest](dclde15-manifest.tsv) · [Archive SHA-256s](dclde15-pace-coupling-archives.sha256) · [Derived 10-s bins](dclde15-pace-coupling-bins.tsv) · [Post-hoc L32 corrected rows](dclde15-pace-coupling-posthoc-l32-rows.tsv)
@@ -3096,6 +3123,14 @@ python3 -I experiments/w03-part5-date-split.py "$D/S01/sperm-whale-dialogues.csv
 
 Expect 14 strict opportunities (2/3 close vs 0/11 farther joint) and 907 relaxed pairs. Part 5 must print [this output](w03-part5-date-split-output.txt): development 24/232 vs 17/463 and already scored 5/80 vs 4/92 after removing 40 two-tag copies.
 
+The [#1322 correction](w03-public-labels-funnels-part4-regular-control.md) separates static regular-opening pairs from genuine two-voice transitions. Its [plan](w03-regular-transition-plan.md) and scorer were committed before the revised run. With the same two inputs, run:
+
+```sh
+python3 -I experiments/w03-regular-transition.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+```
+
+Expect [this output](w03-regular-transition-output.txt): 867 pairs after 3 ms deduplication; regular static 2/312 close versus 12/555 farther, partitioned into 10 persistent, four one-change and **zero joint-transition events**. The exact within-REC static null gives 2 close observed against 4.164286 expected (upper .988738, lower .089293). The verdict is inconclusive and the original rival-rejection claim is withdrawn. Only aggregate counts and source-line locators are included.
+
 The [paired arrival audit](arrival-review.md) checks two alternative assignments in the May recordings and keeps the original marks.
 
 ## W01 next-gap persistence
@@ -3496,6 +3531,16 @@ python3 -m venv .venv
 ```
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
+
+## T01 within-tag listener test
+
+[Result page](../theories/failed/within-tag-listener.md) · [frozen plan](t01-listener-plan.md) · [PR #172](https://github.com/DenisSergeevitch/whales2human/pull/172). Does a non-wearer's fast five-click opening predict the tagged whale's departure? The verdict is **inconclusive**: the five screened departures are two dives on one date, zero fast departures has probability 0.56 under the test's own shuffle, and the caller's own behaviour was never measured.
+
+```sh
+.venv/bin/python -I experiments/t01-listener.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
+```
+
+It reads the same S01 dialogue CSV and S06 tag files as [Dive forecasts](#dive-forecasts) and checks the CSV SHA-256; both inputs are required. Expect **475** eligible non-wearer calls on six development dates, **144** excluded by the overlap screen, **12** cross-tag duplicate views dropped (10 near −1449.76 s on sw090a/sw090b, 1 on sw078a/sw078c, 1 on sw119a/sw119b), leaving **319** cues: fast **0/58** versus slower **5/261** departures within 60 s crossing 30 m. Sound matches **256**, prior motion **315**, always-stays **314**, within-tag expectation **257.07**. The per-date power check prints **P(no fast departure | shuffle) = 0.5612** on sw061b. The [event manifest](t01-listener-events.csv) lists every cue with its source row, overlap flag, dropped duplicate view, departure label, prior-descent label and descent speed.
 
 ## W02 by whale
 
@@ -47074,6 +47119,86 @@ report order (A before B within each movement measure) and the four
 probabilities. Omission lines drop test scores. Refit runs exclude
 a date from both training and testing. Clock shifts are in seconds.
 
+## Independent recording leads
+
+[T-1575 report](../theories/current/independent-recording-leads.md) · [Frozen screen](independent-recording-leads/plan.md) · [Decisions](independent-recording-leads/decisions.md). Metadata-only feasibility check; no acoustic or behavioral score. Python 3.12.16 standard library; use the two SoundWave converted metadata versions credited in [S1575W](../SOURCES.md#s1575w-dominica-transponder-cruise) under the original academic-use terms, outside the checkout. The following fetches metadata only, not recordings. Do not republish either source catalog.
+
+```sh
+set -eu
+D=$(mktemp -d)
+E=experiments/independent-recording-leads
+curl -fsSL 'https://marine-mammal.soundwave.cl/wmmsdb.20190601.b32a76a.json.xz' -o "$D/2019.json.xz"
+curl -fsSL 'https://marine-mammal.soundwave.cl/wmmsdb.v20180720.json.xz' -o "$D/2018.json.xz"
+printf '%s  %s\n' d2399a2a9738d9a4161112aff15e9c2f1a25ed2ba4867e7c43919f41f73f5e1e "$D/2019.json.xz" fb9e3153b923af13cddc127ebdcdb0b8dc9382b93793b4d47e129a680ee8985f "$D/2018.json.xz" | sha256sum -c -
+python3 -I "$E/catalog.py" "$D/2019.json.xz"
+python3 -I "$E/check.py" "$D/2019.json.xz" "$D/2018.json.xz"
+curl -fsSL 'https://api.github.com/repos/Project-CETI/avatars-code/git/trees/d57146125560941802ca8684df3a4af91b2ce1a6?recursive=1' -o "$D/tree.json"
+python3 -I "$E/tree-audit.py" "$D/tree.json"
+for c in ef ei ep gi wf; do
+  C=$(printf '%s' "$c" | tr '[:lower:]' '[:upper:]')
+  f="SEFSC_GOMx_${C}_01.json"
+  curl -fsSL "https://storage.googleapis.com/noaa-passive-bioacoustic/sefsc/audio/gomex/$c/sefsc_gomex_${c}_01/metadata/$f" -o "$D/$f"
+done
+python3 -I "$E/noaa-audit.py" "$D"
+```
+
+Expected: 15,254 distinct catalog records, 1,422 sperm-labelled, 86 unknown dates, 91 cuts in two prefixes on 21 and 27 October 1991; 76 keyword hits, 0 named vocal animal lists, both versions agree. The AVATARS tree has 6 engineered/4 actual/7 historical acoustic-end/start paths; two historical files share a date, but the article describes simulated sensing. Five NOAA metadata releases, zero overlap with 2012/2014 cruises. The scope of the NOAA listing is `sefsc/audio/gomex/` under the public [NCEI archive](https://www.ncei.noaa.gov/products/passive-acoustic-data), not all NOAA holdings. Catalog selection and present HTTP access do not establish completeness. For source documentation and manual follow-up on independent movement and clock, see the report.
+
+
+### Galapagos check
+
+After the first frozen-screen pass, added a metadata-only lead without changing the eligibility gate. Acquire the original public metadata files at the precise release under [S1575G](../SOURCES.md#s1575g-galapagos-2023-video-and-acoustic-field-season); do not redistribute their rows or original footage. The two expected Git blob SHAs are `91f73d439f28df12847dc1b7eaba2e30fa4fd37c` (frames) and `2968e73607fc742e13396561a14a633cb8d44ca6` (flight list). Save the unmodified complete Git tree response too. Example acquisition (network and GitHub API access required; write in a separate data directory):
+```bash
+G=https://raw.githubusercontent.com/anaeguiguren/SpermWhale_SexAge_Drone_VSC/65fcd390a0476c181f17991c82c34234969246f6
+curl -fL "$G/Data/Processed_Data/id_unpooled_clean_processed.csv" -o frames.csv
+curl -fL "$G/Data/Callibration_Data/Drone_Flights_Summary_2023.csv" -o flight.csv
+curl -fL "https://api.github.com/repos/anaeguiguren/SpermWhale_SexAge_Drone_VSC/git/trees/65fcd390a0476c181f17991c82c34234969246f6?recursive=1" -o tree.json
+git hash-object frames.csv flight.csv
+python3 -I experiments/independent-recording-leads/galapagos-audit.py frames.csv flight.csv tree.json
+```
+Expect [galapagos-output.txt](independent-recording-leads/galapagos-output.txt), including 38 multi-label snapshot-time groups on 12 dates, and zero common media-extension blobs. Connector-delivered UTF-8 data were used for the replay and a separate JS parser; no raw metadata rows or media are committed. A metadata snippet is not a trajectory or hearing event.
+
+### Bleik release inventory
+
+23 December post-plan availability check at the unchanged T-1575 gate. Reuse [S382B](../SOURCES.md#s382b-bleik-stereo), not a fresh acoustic sample; metadata only. Python 3.9+ standard library and curl. Fetch public snapshot, root file and folder listings for each of the four versions into an external directory.
+
+```sh
+D=$(mktemp -d)
+python3 -I experiments/independent-recording-leads/bleik_inventory.py "$D" --fetch
+python3 -I experiments/independent-recording-leads/bleik_inventory.py "$D"
+```
+
+Expect [bleik-output.txt](independent-recording-leads/bleik-output.txt): all four have zero folders, one audio file, no video; only v3's title mentions video. Fail rather than report success if a folder exists, list is unexhausted or advertised media hash changes. The script compares the *advertised* checksum to S382B, not a fresh hash of the audio bytes. Read the article's 2011 narrative, methods and Fig. 6 separately for the documented 2008 video and absent individual identities; no behavior scored.
+
+### Blue Panda audit
+
+23 December exploratory metadata-only check at the original T-1575 gate. [S1575B](../SOURCES.md#s1575b-blue-panda-hellenic-trench) supplies reports and the map. Python 3 standard library, Poppler `pdftotext -layout`, curl; all original materials outside the public tree.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS 'https://wwfeu.awsassets.panda.org/downloads/blue_panda_2024_expedition_report.pdf' -o "$D/blue2024.pdf"
+curl -fLsS 'https://wwfeu.awsassets.panda.org/downloads/strengthening-_cetacean_research_2025_survey_report.pdf' -o "$D/blue2025.pdf"
+curl -fLsS 'https://journal.iwc.int/index.php/jcrm/article/download/1119/794/5778' -o "$D/blue2026-paper.pdf"
+curl -fLsS 'https://ninopierantonio.github.io/Panigada_etal_JCRM_InteractiveMap/' -o "$D/map.html"
+curl -fLsS 'https://api.github.com/repos/NinoPierantonio/Panigada_etal_JCRM_InteractiveMap/git/trees/e36d131f900a4bc74c54ac8b079b8b2ab58e66da?recursive=1' -o "$D/tree.json"
+python3 -I experiments/independent-recording-leads/blue_panda_audit.py "$D"
+```
+
+Expect [blue-output.txt](independent-recording-leads/blue-output.txt): four exact-date matches of report Table 2 sperm-whale sighting and Table 3 acoustic row, group size agrees. Sum listed durations, not inferred continuous coverage: two group dates, 29 audio files, 05:45:07; all four dates 69, 12:06:38. Select group size >1 for group, =1 solitary; CD label presence only, not call detection or silence. Read report §§4.1, 4.3 and 4.6 separately for occlusion and acoustic source assignment. 2025 one acoustic detection without visual sperm-whale encounter; 2026 paper explicitly describes the July 27 solitary male, not another recording. Hash each PDF and map; check exact Git tree SHA, nontruncation, index.html blob matches both Git and downloaded bytes, count common audio/video suffix list in code and four filename suffix literals plus HTML media element markers in map. No externally linked media can be ruled out by suffix counts. The map is visualisation-only; do not recover track coordinates or individual records. Manual addition independently matches the parser, replay matches byte-for-byte, modified truncated tree rejected. No biological outcome scored.
+
+
+## DECAF samples audit
+
+[Report](../theories/current/independent-recording-leads.md#follow-up-decaf-bahamas-archive--identifiers-are-station-like-not-motion-tracks) · [script](independent-recording-leads/decaf_audit.py) · [expected output](independent-recording-leads/decaf-output.txt). Follow-up T-1575, [S1575D](../SOURCES.md#s1575d-decaf-bahamas-samples), run the exact curl and Python commands in the report on the original JSON outside the checkout (Python 3.11+). Expect 49 rows, 5 dates, 13 timestamp labels, 20 station-like identifiers and 20 station coordinate pairs; 12 recur, every ID has one coordinate pair. Check case-sensitive fields, exact strings/numeric coordinates, clock offset modulo 86400, no independent motion; replay is not a score. Separate SQLite aggregation agrees. Reject changed input by default, keep source rows private.
+
+## Greenpeace survey coverage audit
+
+[T-1575 report and acquisition commands](../theories/current/independent-recording-leads.md#follow-up-greenpeace-survey-series--synchronous-recordings-reported-independent-motion-unverified) · [audit](independent-recording-leads/witness_audit.py) · [expected output](independent-recording-leads/witness-output.txt). Python 3.12.16 standard library, pdftotext 25.03.0. Six exact input files, hashes guarded; all originals remain outside the checkout. Expect 22/8 acoustic/visual 2024, 42/6 2026, 310+134 sperm occurrence rows with zero organismID and media, no movement linkage. Exact printed-minute comparisons are not clock alignment; no biological outcome scored. Credits [S1575Y](../SOURCES.md#s1575y-witness-nordic-seas) and [S1575I](../SOURCES.md#s1575i-arctic-sunrise-saya-de-malha).
+
+## Sri Lanka acquisition audit
+
+[T-1575 report and exact fetch commands](../theories/current/independent-recording-leads.md#follow-up-sri-lanka-19822013--actual-acoustic-excerpts-no-individual-motion-join) · [audit](independent-recording-leads/sri_lanka_audit.py) · [expected output](independent-recording-leads/sri-lanka-output.txt). Python 3.12.16, pdftotext/pdftimages 25.03.0, Tesseract 5.5.0 (embedded figure 3), ffprobe 7.1.6. Exact 11 source files (PDFs, broadcast page/excerpts, GBIF responses and reused catalog) pinned outside checkout. Expect printed Mir count sum 111 vs 109 compatible denominator, Odyssey 126/1106 acoustic detections/stations and 10 visual groups, three short media excerpts without joined motion, regional GBIF rows 1/0/0 and 0 Watkins region hits. No behavior score. [S1575L](../SOURCES.md#s1575l-sri-lanka-mir-and-tulip), [S1575O](../SOURCES.md#s1575o-odyssey-2003-and-public-excerpts), [S1575W](../SOURCES.md#s1575w-dominica-transponder-cruise).
+
 ## T-792 Depth peer
 
 [Plan](depth-peer-plan.md) · [After scoring](depth-peer-check.md) · [Report](../theories/failed/depth-peer.md)
@@ -50278,6 +50403,19 @@ python $E/without.py experiments/dive-memory/recount.py "$F"
 About five minutes for each `strangers` line, seconds for the others. `without.py` runs any program that reads `clall.txt` line by line with the 32 tags left out, and fails if nothing was left out.
 Expect p .8660 for the good hunt, .0006, .0002 and .2728 for silence, depth and length, and 32.0% for the slide within 10 minutes.
 
+## Signed-bearing overlap turns
+
+[Open theory and 18-archive audit](../theories/current/signed-bearing-overlap.md) · [Frozen plan](signed-bearing-overlap-plan.md) · [Scorer](signed_bearing_overlap.py) · [Independent checker](signed_bearing_overlap_check.py). Pure Python standard library only (no NumPy/SciPy). Place `S19A/dswp-2014-2016-retagged-maor-2025.csv`, `S06/sw15_061bprh10.mat` (SHA-256 `3d3e087e4a81676b1d643f9f92687da0fd6879458521642f6cadafb7111f8861`), and the 219 `S07` 120 kHz stereo WAVs `1204.wav`–`1422.wav` (all hashes pinned in [stereo-caller-label.sha256](stereo-caller-label.sha256)) under an external directory `$D` outside the repository.
+
+```sh
+python3 -I experiments/signed_bearing_overlap.py --selftest
+python3 -I experiments/signed_bearing_overlap.py --data-dir "$D" --json-out "$D/pilot_results.json"
+python3 -I experiments/signed_bearing_overlap_check.py --selftest
+python3 -I experiments/signed_bearing_overlap_check.py --data-dir "$D" --primary-json "$D/pilot_results.json"
+```
+
+Optionally pass `--audit-archives` to `signed_bearing_overlap.py` if `$D` also contains the audited `S987A/` CSVs and `S185B/` track files. Expect: 214/218 full codas measured (106/110 causal non-wearer), wearer lateral baseline calibration `tau0 = −0.987 µs`, `b_y = +18.498 µs` (`d = 2.77 cm`, `R² = 0.9582`), Panel 1 (`n = 31`, `+17/−14` across 3 RECs) LORO MSE `129.6004 → 208.0504 deg²` (`gain = −78.4500 deg²`, `toward_raw = −1.9211°`, `toward_resid = −2.9310°`, `beta_side = −0.3148°`, `p_mse = 0.8262`, `p_toward = 0.3566`), pre-cue placebo `raw_pre_toward = −1.6960°` (`resid = +6.3937°`, `gain = −1541.5348 deg²`), **1/5 frozen gates passed** (frozen Gate 3 passes; post-plan residualized Gate 3b fails; Gates 1, 2, 4, and 5 fail), Panel 2b strictly non-overlapping (`n = 12`, excluding 6 overlap-adjacent lines `43, 101, 103, 107, 120, 175`; LORO MSE `6504.8840 → 6718.8874 deg²`, `toward_raw = −2.1973°`), overlap-specific contrast (`n = 31` vs `12`: raw diff `+0.2762°`, shared-`M0` resid diff `−18.4906°` `p = 0.7393`; shallow-only `n = 30` vs `9`: raw diff `+0.7063°`, resid diff `+0.7320°` `p = 0.7852`, interaction gain `−2.6542 deg²` `p = 0.6853`), and exact `< 4e-12` Cholesky/Decimal agreement plus 29/29 Panel 1 side-sign and 12/12 Panel 2b zero-FFT time-domain agreement from the independent checker.
+
 ## Meerkat control
 
 [T-2406](../theories/current/meerkat-control.md) · [plan](meerkat-control/plan.md) · [program](meerkat-control/score.py), [output](meerkat-control/output.txt), [on synthetic groups](meerkat-control/test-output.txt) · [after the score](meerkat-control/posthoc.py), [output](meerkat-control/posthoc.txt) · [second count](meerkat-control/check.py), [output](meerkat-control/check.txt) · [review by another agent](meerkat-control/review_check.py), [output](meerkat-control/review_check.txt), [on synthetic groups](meerkat-control/review_synthetic.py), [output](meerkat-control/review_synthetic.txt). Standard library only, run with Python 3.14, the second count also with 3.12. Input: the archive of [S2406D](../SOURCES.md#s2406d-meerkat-calls-and-positions), 47 MB.
@@ -50352,6 +50490,53 @@ correction toward the apparent source. The side screen also passed 9/62
 measurable wearer calls. The [replay](contact-direction/REPLAY.md#run)
 includes 17 fixture tests, two calculations from source and ten expected
 files. The track and bearing controls have no paired social call.
+
+## Partner silence
+
+[Result](../theories/failed/partner-silence.md) · [Plan](partner-silence-plan.md). When one
+tagged whale stops clicking, does the other soon stop too? Get `clall.txt`
+(417 MB) through the authors' supplement as described under
+[S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and place it in `$D/S429C`.
+The scorer checks its SHA-256. Tested on Python 3.12.10 with NumPy 2.5.3 and SciPy 1.18.1.
+
+```sh
+python3 -m venv "$D/silence-env"
+"$D/silence-env/bin/python" -m pip install numpy==2.5.3 scipy==1.18.1 rdata
+"$D/silence-env/bin/python" -I experiments/partner_silence.py "$D/S429C/clall.txt" --design
+"$D/silence-env/bin/python" -I experiments/partner_silence.py "$D/S429C/clall.txt" --score --details
+"$D/silence-env/bin/python" -I experiments/partner_silence_check.py "$D/S429C/clall.txt"
+```
+
+Expect **42/110 ended vs 40.42**, equal dates +0.038, *p* 0.1426, then Brier
+0.08949 and 0.09041. `--design` prints no outcome at a cue. The check shares no code
+and should print **40/108 vs 38.75**. [The four cues behind the difference](../theories/failed/partner-silence.md#trying-to-break-the-result)
+come from its broader search for shared clicks. In `--details`, `t` is seconds on
+the first tag's clock, `age` how long the listener had been clicking, `lag`
+how much later its bout began and `matched` the share and number of matched
+moments. No manual steps.
+
+Added on 24 December, after the score: the same count without the dates with sonar-exposed whales. It prints four lines. Expect
+**25/56 vs 22.10**, +0.0823, *p* 0.0312 on six dates, and without 182 and 186 alone 28/70 vs 25.14. Neither is a frozen test.
+
+```sh
+"$D/silence-env/bin/python" -I experiments/partner_silence_exposed.py "$D/S429C/clall.txt"
+```
+
+To repeat the check of [T-1229](../theories/current/companion-stop.md)'s lead, expect
+**13/24 vs 14.41** in the row for 3 to 15 min on dates it did not score.
+
+```sh
+"$D/silence-env/bin/python" -I experiments/partner_silence.py "$D/S429C/clall.txt" --details | "$D/silence-env/bin/python" -I experiments/partner_silence_starts.py
+```
+
+To derive the clocks, add the tables under
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and
+[S148M](../SOURCES.md#s148m-norwegian-minute-records). An offset between two tags is
+the difference of their printed starts.
+
+```sh
+"$D/silence-env/bin/python" -I experiments/partner_silence_clocks.py "$D/S429C/clall.txt" "$D/S160W/Supplementary_data.Rdata" "$D/S148M/Manuscript_mtab_etab.Rd"
+```
 
 ## A companion's last move
 
