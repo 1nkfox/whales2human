@@ -285,6 +285,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @makifag · [#1751](https://github.com/DenisSergeevitch/whales2human/pull/1751) | [T-1751 · The order of codas](theories/failed/order-arrow.md) | Catalogue order, place, date, clan, type and click count from the [S02](#s02-pacific-codas) Pacific table (Hersh et al.), and recording, caller number, start time and intervals from the [S01](#s01-dominica-dialogues) dialogue CSV (Sharma et al.). Also file, date, place, order, type and click count from [S782M](#s782m-mediterranean-dialects) (Hersh et al., CC BY-SA 4.0), and file, date, order and intervals from [S28V](#s28v-caribbean-repertoires) sheet `FULL`, 1981–1995 and 2018–2020 (Vachon et al., CC BY 4.0). Checksums verified. No source rows included. |
 | 2026-12-22 | @yesetsissenov · [#1662](https://github.com/DenisSergeevitch/whales2human/pull/1662) | [T-1662 Which coda tables hold the same codas](experiments/table-overlap.md) | Dates, click counts and gaps of [S01](#s01-dominica-dialogues) (both tables), [S19A](#s19a-retagged-deployment), [S28V](#s28v-caribbean-repertoires), [S02](#s02-pacific-codas), [S19](#s19-idcall-watkins-and-balearic-codas) and [S782M](#s782m-mediterranean-dialects), at the pinned checksums. Counts only, no rows. |
 | 2026-12-22 | @boris-timofeenko · [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481) | [T-1481 Magnetic storms](theories/failed/magnetic.md) | New source [S1481K](#s1481k-magnetic-index), daily Ap index. Reuse dates, length and click counts of [S02](#s02-pacific-codas), [S782M](#s782m-mediterranean-dialects) and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` as in T-1365. The dates and ap values of S1481K are published as a table under CC BY 4.0 with credit. No whale data published. |
+| 2026-12-23 | @eugeneasib with OpenAI Codex · [#2368](https://github.com/DenisSergeevitch/whales2human/pull/2368) | T-2368 · [Click rhythm and magnetic direction](theories/failed/acoustic-compass.md) | [S299R](#s299r-regular-search-trains), [S1481K](#s1481k-magnetic-index), [S06](#s06-depth-and-posture), [S19A](#s19a-retagged-deployment), [T-686](#t-686-context-sources), [S2368M](#s2368m-field-models). Match regular search trains with model declination and 3-hour ap in Norway. Link retagged Dominica codas to wearer orientation using T-686 exclusions and movement summaries. [Versions, terms and credit](experiments/acoustic-compass/README.md#source-and-reuse-notes). No raw records or positions shared. |
 | 2026-12-22 | @AndreyBobrov · [#1672](https://github.com/DenisSergeevitch/whales2human/pull/1672) | [T-1672 The pause off Hawaii](theories/failed/hawaii-pause.md) | Reuse NOAA PIFSC's 2017 towed-array recordings [S08](#s08-hawaiian-array) through derived tables only: times, directions and click gaps of 1,052 calls from four encounters by @ponikarovskii ([#1437](https://github.com/DenisSergeevitch/whales2human/pull/1437), from @lemonleks's click tables of [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171)), and of 507 calls of 19 July by @lemonleks ([#1090](https://github.com/DenisSergeevitch/whales2human/pull/1090)) with the group and leg labels of @svetamorag ([#1475](https://github.com/DenisSergeevitch/whales2human/pull/1475)). The labels rest on the ship's track [S1090S](#s1090s-samos-ship-track). Coda times, click gaps and `Focal` of [S19A](#s19a-retagged-deployment) to check the rule. [Digests](experiments/hawaii-pause/inputs.sha256). No new source, no sound read and no source rows published. |
 | 2026-12-23 | @AndreyBobrov · [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023) | [T-2023 Who dives first](theories/current/dive-order.md) | Reuse time, cluster, class, part and whale number of the photographs of [S1645B](#s1645b-dominica-sighting-records), now as times of dives. For the clocks, depth of 18 tags of [S06](#s06-depth-and-posture) and `TagOnTime`, wearers and whale numbers of [S19A](#s19a-retagged-deployment). Names and life stage from [S27G](#s27g-gero-thesis). New for the background: [SLEAD](#slead-who-begins-a-dive). Only counts and clock differences are published. |
 | 2026-12-22 | @yesetsissenov · [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507) | [T-1507 Codas off California](theories/current/california-codas.md) | NOAA SWFSC audio of PASCAL 2016 [S285P](#s285p-pascal-recordings) and CCES 2018 [S279A](#s279a-california-current-audio): 1,618 two-minute files streamed, 621 for development and 997 held out, none redistributed. Rankin et al. [S285A](#s285a-adrift-markers) for species, time, drift and position to choose encounters, no position published. Click intervals and clan labels of Hersh et al. [S02](#s02-pacific-codas) for the rhythm rule, the planted codas and the clan check. |
@@ -8361,6 +8362,24 @@ Manuscript marked CC BY-NC-ND 4.0. Cite only for the reported use of
 click gaps in detection, pulse timing in attribution and visual checks.
 Figure 2 includes the same GX011684 event as SM20. No independent
 event or model output added.
+
+## S2368M Field models
+
+[T-2368](theories/failed/acoustic-compass.md) uses the following main-field
+models at the estimated positions of Norwegian trains in 2017. Accessed
+23 December 2026. No coefficients or coordinates redistributed.
+
+- A. Chulliat, W. Brown, P. Alken, S. Macmillan, M. Nair, C. Beggan, A. Woods,
+  B. Hamilton, B. Meyer and R. Redmon (2019), [World Magnetic Model 2015
+  version 2](https://doi.org/10.25921/xhr3-0t19), NOAA NCEI and British
+  Geological Survey. Cite per the [NCEI use constraints](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc%3AWMM2015v2/html).
+  Sea-level east declination via Justin Myers' [pygeomag 1.1.0](https://pypi.org/project/pygeomag/1.1.0/)
+  (MIT), `WMM_2015v2.COF` SHA-256 `645b8e548ecbe09d348e4e4419656f0c5042c52a2ab4c341dd3741b055722de7`.
+- International Association of Geomagnetism and Aeronomy, [IGRF-14](https://iaga-aiga.org/igrf/),
+  2024 [model release](https://doi.org/10.5281/zenodo.14012302).
+  Check declination at sea level and observed depth via Karl Laundal's
+  [ppigrf 2.2.0](https://pypi.org/project/ppigrf/2.2.0/) (MIT),
+  `IGRF14.shc` SHA-256 `717f6dce821a8f2bfcc6a77f79cc227ba91f61aeb458d5433e8c72450d48f8e0`.
 
 ## S1481K Magnetic index
 

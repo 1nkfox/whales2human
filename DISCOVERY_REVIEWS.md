@@ -437,6 +437,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481). No discovery changed and the progress bar is unchanged. [Magnetic storms](theories/failed/magnetic.md) showed no link with call length or number of clicks on 383 dates.*
 
+*Reviewed 2026-12-23 in [#2368](https://github.com/DenisSergeevitch/whales2human/pull/2368). No discovery changed. [Click rhythm and magnetic direction](theories/failed/acoustic-compass.md) failed both decoding tests on reused dates. We excluded the flagged compasses and made no claim about a listener or a magnetic sense.*
+
 2026-12-23 · @SeiOkami · [#2349](https://github.com/DenisSergeevitch/whales2human/pull/2349) · No discovery changed. [Surface-echo alternatives](theories/current/coherent-surface-alias.md) fit 29 of 1,736 potential prey tracks at every mark with one alternative sequence, compared with 280 tracks with separate assignments. The one previously studied whale leaves physical echo origin unresolved.
 
 *Reviewed 2026-12-22 in [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507). No discovery changed and the progress bar is unchanged. [Codas on drifting buoys off California](theories/current/california-codas.md) are not shown: nine blind-marked leads, at most two in one encounter against four needed. A second reader was more generous, so the question stays open.*
