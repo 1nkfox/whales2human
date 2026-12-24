@@ -1561,6 +1561,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1075 · Rhythm across three renditions](calf-practice.md)
 
+[T-2132 · Transferring pulse interval profiles between protocols](id-remotetransfer.md)
+
 [T-1470 · Matching clicks on remote recordings](id-remote.md)
 
 [T-1042 · Partner switches and spectrum](voice-context.md)
