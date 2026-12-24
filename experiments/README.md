@@ -935,6 +935,17 @@ python3 -I experiments/depth-choice/score.py "$D" --cases
 
 Expect 428 forecasts in 80 files and 21 date groups. Depth choice saves 0.136% against equal pooling (−6.358 to +5.616%). The last command lists every case in descending order of error saved. F, D and H mean equal weights, depth choice and horizontal choice, and y is the later speed. The replay starts at derived measurements. It requires no manual scoring and does not reconstruct the acoustic tracks.
 
+## Level neighbours
+
+[Result for #2621](../theories/failed/level-neighbours.md) · [Frozen rules and checksums](level-neighbours/plan.md). Python 3.12.10, NumPy 2.5.1 and Git, from the root. The input is three CSVs at @abarsegov's commit for [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). Fetch that object once if absent. The scorer reads the blobs without checking out or executing the other branch.
+
+```sh
+git fetch --no-tags https://github.com/abarsegov/whales2human.git 2ec011d6a8edaaabfddfa76cfdc89824bb96d2ed
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/level-neighbours/score.py
+```
+
+Expect 65 primary rows, 11 dates, gain −.0157949 and `Retire this step`. Each primary line shows B, both depths to compare, pre and post rates, the three forecasts, gain and the echo and peer flags. No manual steps.
+
 ## T-1954 · Rank spacing in hunting sperm whales
 
 [T-1954 failed prediction](../theories/failed/rank-spacing.md) · [Frozen plan](rank-spacing/plan.md) (`fb475780d`) · [Scorer](rank-spacing/score.py) · [Second program by the same agent](rank-spacing/check.py) · [Recount by another agent](rank-spacing/recount.py) · [What the interval excludes](rank-spacing/power.py) · [Plot script](rank-spacing/plot.py) · [Figure](rank-spacing/spacing.png) · [ADEON3 dev file hashes](rank-spacing/dev-files.csv).
@@ -2890,6 +2901,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
 [T-2142 · Withholding names with short histories](id-historyveto.md)
+
+[T-2625 · Do our pages still quote what the quoted page has corrected?](stale-quotes/README.md)
 
 [T-1641 · Single-receiver verification after a gap](id-longgap.md)
 
@@ -18346,6 +18359,8 @@ diagnostic subtracted ltab identifiers, which are nonconsecutive.
 Counting actual bins corrected the inventory without changing scores.
 
 ## Neighbour clicks
+
+[T-2623 · Which results on S01 change if caller numbers are followed by conversation?](number-scope/README.md)
 
 [T-1755 · One sonar for two](one-sonar/README.md)
 
@@ -51354,6 +51369,29 @@ python3 -I experiments/gulf_capacity.py "$DATA/clall.txt"
 The [post hoc coverage audit](gulf-coverage.md) in the third command should give at most ten joint histories. Use Python 3.10 or later.
 
 Expect zero strict matches, then 53 sparse matches in ten run pairs averaging −1.240189 m. Pair rows show sender (0 a, 1 b), fast and control local seconds since June 14 midnight, a and b run numbers, contrast and prior contrast in metres. The independent elapsed-time range search returns sole history 78330 then 475 joint histories, 53, 10 and −1.240189.
+
+## Line robbing spread
+
+[T-2624](../theories/current/line-robbing-spread.md) · [plan](line-robbing-spread/plan.md) · [program](line-robbing-spread/spread.py), [output](line-robbing-spread/output.txt), [made-up maps](line-robbing-spread/selftest.txt), [two made-up tables](line-robbing-spread/demo.txt) · [second count](line-robbing-spread/check.py), [output](line-robbing-spread/check.txt) · [after the score](line-robbing-spread/after.py), [output](line-robbing-spread/after.txt) · [review by another agent](line-robbing-spread/review.py), [output](line-robbing-spread/review.txt) · [the five measures](line-robbing-spread/candidates.py), [output](line-robbing-spread/candidates.txt) · [hits by year and years without a new station](line-robbing-spread/recount.py), [output](line-robbing-spread/recount.txt) · [points of the 2014 figure](line-robbing-spread/figure3.py), [output](line-robbing-spread/figure3.txt). Python 3.12 or newer, standard library, and `pdftotext`. Inputs: [S2624L](../SOURCES.md#s2624l-longline-survey-off-alaska), kept outside this repository in `$D`. The addresses of the reports are on the result page.
+
+```sh
+E=experiments/line-robbing-spread; U="https://storage.googleapis.com/nmfs_odp_afsc/ABL/Longline%20Sablefish%20Survey_ID_17218.csv"
+curl -L -o "$D/S1.docx" "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0109079.s001"
+curl -s "$U" | python3 -I $E/spread.py extract "$D/station_rows.csv"    # 853 MB, read as a stream
+curl -s "$U" | python3 -I $E/after.py fish "$D/sablefish.csv"           # the same stream again
+python3 -I $E/spread.py score "$D/S1.docx" "$D/station_rows.csv" "$D/reports"               # 10 s, output.txt
+python3 -I $E/check.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports" 40000 9              # first line of check.txt
+python3 -I $E/after.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports" "$D/sablefish.csv"   # after.txt
+python3 -I $E/spread.py selftest "$D/S1.docx" "$D/station_rows.csv" "$D/reports" 200 1      # selftest.txt, then 130 2
+python3 -I $E/review.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports"                     # two to three minutes, review.txt
+python3 -I $E/candidates.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports"                 # a few minutes, candidates.txt
+python3 -I $E/recount.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports"                    # under a minute, recount.txt
+python3 -I $E/figure3.py "$D/S1.docx"                                                       # figure3.txt
+python3 -I $E/without_2023.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports"               # without_2023.txt, p .021 without the last year
+python3 -I $E/killer_whales.py "$D/nbda.csv" "$D/global.csv"                               # killer_whales.txt, the two Figshare tables of S2624L
+```
+
+Fixed seeds, no manual step. Expect `VERDICT: THE OUTWARD SHIFT LASTS`, `later minus early 87 km` and `p = 0.0145`.
 
 ## T-2418 Lost and found
 
