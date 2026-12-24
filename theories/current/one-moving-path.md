@@ -20,6 +20,6 @@ Python 3.10+ standard library from the project root. The SHA-256 of the measurem
 python3 -I experiments/one-moving-path/test.py experiments/path-profile-marks.jsonl
 ```
 
-[Analysis](../../experiments/one-moving-path/test.py) · A second agent used integer interval intersections for emission times in both chronological directions. All 12 sensitivity combinations agreed.
+[Analysis](../../experiments/one-moving-path/test.py) · A second agent used integer interval intersections for emission times in both chronological directions. All 12 sensitivity combinations agreed, including the two surviving exchanges.
 
 **Next test.** Test consecutive unselected arrivals including labeled one-source echoes and independent clock calibration. No change to Hear or to the discovery table.
