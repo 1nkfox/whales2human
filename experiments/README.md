@@ -593,6 +593,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1339 · Call length and depth](pressure-tempo/README.md)
 
+[T-PRNEW · One runner for the published commands on corrected data, tested on two audits](shared-rerun/README.md)
+
 [T-1335 · Calls and the caller's own strokes](swim-rhythm/README.md)
 
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
@@ -41959,4 +41961,3 @@ Expected output:
 - The `POST HOC` line (added after the result) gives a base rate of 0.032 per cue: at least 3 departures, a rate ratio of about 4.5, would have been needed for p < 0.05.
 
 A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
-

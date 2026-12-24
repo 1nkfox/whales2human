@@ -307,7 +307,7 @@ def once(s, name, home, work, names, printed, limit):
                     first = work / "repo" / f.relative_to(repo)
                     if first.exists():
                         shutil.copy2(first, f)
-    clean = lambda t: t.replace(str(out), "$O").replace(str(home), "W").replace(str(root), "$D")
+    clean = lambda t: t.replace(str(out), "$O").replace(str(home), "W").replace(str(root), "$D").replace(HOME, "~")
     paths = set(log.read_text(errors="replace").splitlines())
     opened = sorted(x[len(str(root)) + 1:] for x in paths if x.startswith(f"{root}/"))
     return dict(code=code, sec=round(time.time() - start, 1), out=clean(printed), err=clean((home / "e").read_text(errors="replace"))[-2000:],

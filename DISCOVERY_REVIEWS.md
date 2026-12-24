@@ -1698,6 +1698,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1116](https://github.com/DenisSergeevitch/whales2human/pull/1116). No discovery changed. On both reused 2017 pairs, [all assignments of 55 missing outcomes](experiments/buzz-regular.md#bound-the-effect-of-every-missing-outcome) leave the rate cue behind a fixed increase. Neither rule beats .50 on the resolved cases.*
 
 *Reviewed 2026-12-20 in [#121](https://github.com/DenisSergeevitch/whales2human/pull/121). No discovery changed. See the [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) after #148. See [pursuit gap](theories/current/pursuit-gap.md). The corrected long-minus-short gain was +.05020 m/s on July 1 and -.00684 m/s on July 5.*
+
+*Reviewed 2026-12-24 in [#PRNEW](https://github.com/DenisSergeevitch/whales2human/pull/PRNEW). No discovery changed. Tool only: [rerun.py](tools/rerun.md) runs the published commands on corrected data and lists the outputs that differ. It gives the answers of two merged audits. No verdict was judged.*
 *Reviewed 2026-12-21 by @ZabelinK in [#783](https://github.com/DenisSergeevitch/whales2human/pull/783). No discovery changed. The [clock calculation](experiments/phase-clock.md) limits the power of a particular timing test on seven reused dates. It supplies no new listener evidence or translation progress.*
 *Reviewed 2026-12-21 by @ZabelinK in [#849](https://github.com/DenisSergeevitch/whales2human/pull/849). No discovery changed. The [turn and call forecast](theories/failed/section-support.md) lost on four of five later dates. The [methods note](experiments/section-support.md) identifies missing comparisons. Neither result establishes a listener response.*
 
@@ -2886,4 +2888,3 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
 *Reviewed 2026-12-20 in [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), author @siriusfreak. No discovery changed. A [voice-quorum test](theories/failed/voice-quorum.md) found no dives after several voices, with low sensitivity.*
-
