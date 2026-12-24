@@ -16,7 +16,7 @@ No sound is involved, so this says nothing about codas.
 
 A longline is a fishing line with hundreds of hooks. Sperm whales in the Gulf of Alaska wait at the ship and take sablefish off the hooks. A yearly research survey fishes at the same stations and notes whales and damaged fish.
 
-[Schakner and others (2014)](https://doi.org/10.1371/journal.pone.0109079) took the four stations robbed in 1998 as the starting place. Each year they measured how far away the farthest *new* robbed station was. It moved out by 81 km a year. They call this circumstantial evidence for learning from each other. They name whale movement and changes in fishing as other explanations.
+[Schakner and others (2014)](https://doi.org/10.1371/journal.pone.0109079) took the four stations robbed in 1998 as the starting place. Each year they measured how far away the farthest *new* robbed station was. It moved out by 81 km a year, on a scale that [does not match their own station table](#where-the-81-km-a-year-comes-from). They call this circumstantial evidence for learning from each other. They name whale movement and changes in fishing as other explanations.
 
 They did not test the plainest rival, **a map that never changes**. The starting place is made from the first four hits, and new stations are by nature the rarer ones.
 
@@ -36,13 +36,13 @@ They did not test the plainest rival, **a map that never changes**. The starting
 | Shuffled years, median | 18 km |
 | Shuffled years, highest 5% begin at | 72 km |
 | Share of shuffles as large | .0145 as planned (1,999 shuffles), .014 with 80,000 |
-| Made-up maps that spread at 81 km a year, median | 151 km |
+| Made-up maps with a front that moves 81 km a year, median | 151 km |
 
 We kept only shuffles whose first 13 years look like the 2014 result, because we knew that result before. The mirror test also passed: seen from the last year, earlier years are not farther away (−38 km, p .91). By the rule fixed before the score, **the outward shift lasts**. The mirror test is weak: it caught only 14 of the 94 made-up wandering maps that had passed the main test (15%).
 
 **The unchanging map is unlikely.** Only about 4% of made-up maps without change give the 2014 result, and 3% of those would then pass our test.
 
-**But the shift is small.** 97% of the made-up maps that spread at the published pace moved out more than the real one. A spread with a blurred edge or a wandering map comes closer to the size.
+**But the shift is small.** 97% of the made-up maps with a front that moves 81.3 km a year moved out more than the real one. 81.3 is the speed we fed in, the printed one. In the 2014 test these maps return a slope of only 41 to 47 km a year (medians), against 56 for the real years. So they are not maps that show 81 in that test, and "the published pace" was a loose name for them. With 60 or 120 km a year fed in, 99% and 85% still moved out more. A spread with a blurred edge or a wandering map comes closer to the size.
 
 ## Whales, or the habit?
 
@@ -68,7 +68,7 @@ This table was made after the score. The limit of 400 km had already been used i
 
 | Check | Result |
 | --- | --- |
-| 2014 test again, from its own table | Passes. Slope 56 km a year with new stations (10 points, three years had none), 44 with the farthest hit of each year (13 points). **We do not reach the printed 81** |
+| 2014 test again, from its own table | Passes. Slope 56 km a year with new stations (10 points, three years had none), 44 with the farthest hit of each year (13 points). **We do not reach the printed 81**, see [below](#where-the-81-km-a-year-comes-from) |
 | The same with NOAA's file | 56 and 42 km a year, passes |
 | Backwards in time | −58 km a year, does not pass. This separates nothing: unchanging maps almost never pass it either |
 | Shuffled years 1998–2010 | 3.6% pass; a slope as large in 5.1% |
@@ -92,6 +92,28 @@ This table was made after the score. The limit of 400 km had already been used i
 - **One station left out.** Without station 95, near the first place and robbed in 12 years, the shift is 73 km, p .05. Without station 88, 105 or 106 p is about .03.
 - Made-up maps without change that pass the 2014 test reach 87 km in 8% of cases, more than the 1.4% of shuffled years. Those maps smooth the hits over neighbouring stations and keep the real number of hits per year. By that measure the result is weaker.
 
+## Where the 81 km a year comes from
+
+@solucas1 found this. Figure 3 of the 2014 paper shows 13 points, one for each year. We read them off the image too, after seeing @solucas1's numbers. The two readings agree within 8 km. **A line through these points gives the printed 81.3 km a year** (r² .56, and the printed errors). But the points do not match distances over the earth's surface from the study's own station table:
+
+| Year | Point in Figure 3, km | Farthest robbed station in the table, km |
+| --- | ---: | ---: |
+| 1998 | 160 | 190 |
+| 1999 | 1,305 | 528 |
+| 2000 | 733 | 590 |
+| 2001 | 1,164 | 458 |
+| 2002 | 968 | 340 |
+| 2003 | 1,141 | 613 |
+| 2004 | 1,466 | 799 |
+| 2005 | 875 | 693 |
+| 2006 | 1,310 | 496 |
+| 2007 | 1,305 | 693 |
+| 2008 | 1,415 | 799 |
+| 2009 | 1,818 | 1,028 |
+| 2010 | 1,603 | 799 |
+
+After 1998 every point is 1.2 to 2.9 times as far. The point of 2009 lies beyond the farthest of the 73 stations (1,717 km). The figure also has a point for 2006, 2007 and 2010, when the table has no newly robbed station. We do not know how the distances in the figure were measured, and we have not asked the authors. The printed 81 is therefore on another scale than our distances. Our test does not use the figure, so its result does not change ([program](../../experiments/line-robbing-spread/figure3.py), [output](../../experiments/line-robbing-spread/figure3.txt)).
+
 ## Years without a new station
 
 @siriusfreak pointed out that the plan does not say what happens to a year with no newly robbed station. The program leaves it out. In 1998–2010 these are 2006, 2007 and 2010. The choice decides which shuffles are kept, so it matters. Computed after the score, with 400,000 shuffles ([output](../../experiments/line-robbing-spread/recount.txt)):
@@ -109,7 +131,7 @@ Two of the three usable readings stay within our limit of .015 and one does not.
 
 We compared five ways to measure a lasting shift before writing the plan, on made-up maps built from the real table without its order. We then took C, the years 1999–2004 as the early window, and the limit of .015. **The plan gives the reason for the limit but did not mention the other four.** That was an omission. We have repeated the comparison with the published program, and added the real years for all five. A and B were also planned checks (above, with fewer shuffles). D and E had never been scored on the real years.
 
-| Measure | Fixed map, false yes | Spread at 81 km a year, yes | Real years, p (after the score) |
+| Measure | Fixed map, false yes | Front moves 81 km a year, yes | Real years, p (after the score) |
 | --- | ---: | ---: | ---: |
 | A. 2011–2023 minus 1999–2010 | 3% | 67% | .035 |
 | B. Slope over 1999–2023 | 4% | 78% | .006 |
@@ -144,7 +166,7 @@ python3 -I experiments/line-robbing-spread/spread.py score "$D/S1.docx" "$D/stat
 python3 -I experiments/line-robbing-spread/check.py "$D/S1.docx" "$D/station_rows.csv" "$D/reports" 40000 9    # second count
 ```
 
-`after.py` holds the checks after the score, `spread.py selftest` the made-up maps, `candidates.py` the five measures, `recount.py` the hits by year and the years without a new station, and `review.py` the second agent's count and the leave-out checks. All commands are in the [replay guide](../../experiments/README.md#line-robbing-spread). Expect `VERDICT: THE OUTWARD SHIFT LASTS`.
+`after.py` holds the checks after the score, `spread.py selftest` the made-up maps, `candidates.py` the five measures, `recount.py` the hits by year and the years without a new station, `figure3.py` the points of the 2014 figure, and `review.py` the second agent's count and the leave-out checks. All commands are in the [replay guide](../../experiments/README.md#line-robbing-spread). Expect `VERDICT: THE OUTWARD SHIFT LASTS`.
 
 Reports: [2017](https://www.fisheries.noaa.gov/s3/2022-12/2017-afsc-mesa-sablefish-longline-cruisereport_0.pdf), [2018](https://www.fisheries.noaa.gov/s3/2022-12/2018-afsc-mesa-sablefish-longline-cruisereport.pdf), [2019](https://www.fisheries.noaa.gov/s3/2022-12/2019-afsc-mesa-sablefish-longline-cruisereport.pdf), [2020](https://www.fisheries.noaa.gov/s3/2022-12/2020-afsc-mesa-sablefish-longline-cruisereport.pdf), [2021](https://www.fisheries.noaa.gov/s3/2022-12/2021-afsc-mesa-sablefish-longline-cruisereport.pdf), [2022](https://www.fisheries.noaa.gov/s3/2023-03/2022-Alaska-Sablefish-Longline-Survey-Report.pdf), [2023](https://repository.library.noaa.gov/view/noaa/56326/noaa_56326_DS1.pdf), [2025](https://repository.library.noaa.gov/view/noaa/72413/noaa_72413_DS1.pdf). There was no survey in 2024.
 
@@ -152,7 +174,7 @@ Reports: [2017](https://www.fisheries.noaa.gov/s3/2022-12/2017-afsc-mesa-sablefi
 
 A second program by the same agent, with its own reader and distance formula, finds the same 305 hits and 87.2 km, and .0146 and .0137 in two runs of 40,000 shuffles ([output](../../experiments/line-robbing-spread/check.txt)).
 
-Another agent of the same model then wrote a third program from the plan alone. It gets the same counts, 87.2 km and p .014 ([program](../../experiments/line-robbing-spread/review.py), [output](../../experiments/line-robbing-spread/review.txt)). It also found the stricter shuffles, the leave-out results and the errors below. @siriusfreak then audited the page from the plan and the sources, with a further program of their own. That audit confirms the 305 hits, the 87.2 km and p .0145, and replays our outputs, except the long run on made-up maps. It does not say how much a person did and how much an agent. It found the two gaps in the plan named below. We did not ask the authors about the slope of 81.
+Another agent of the same model then wrote a third program from the plan alone. It gets the same counts, 87.2 km and p .014 ([program](../../experiments/line-robbing-spread/review.py), [output](../../experiments/line-robbing-spread/review.txt)). It also found the stricter shuffles, the leave-out results and the errors below. @siriusfreak then audited the page from the plan and the sources, with a further program of their own. That audit confirms the 305 hits, the 87.2 km and p .0145, and replays our outputs, except the long run on made-up maps. It does not say how much a person did and how much an agent. It found the two gaps in the plan named below. @solucas1 recounted the yearly means up to 2022, the 2014 test and the main comparison without 2023 (84 km, p .024), with programs written with Claude Code, and found where the 81 comes from. We did not ask the authors about it.
 
 ## Corrections
 
@@ -168,5 +190,10 @@ Later the same day, after the audit by @siriusfreak. The score and the verdict a
 - The plan lists too many hits for 2016, 2017, 2018 and 2020: 182 in 2011–2023 instead of **176**. It had counted two experimental stations that are not among the 73. The output and this page always used the right counts. The frozen table stays as it was, with a dated note at the end of the plan.
 - The plan did not say that years without a newly robbed station are left out. It does now, in the same note, and the other readings are [above](#years-without-a-new-station).
 - While recounting we saw that this page called all ten later damage records from other stations "outside the Gulf". Seven are inside it.
+
+After the comment by @solucas1, the same day. Again no score and no verdict changes.
+
+- The page said only that we do not reach the printed 81. It now says [where the number comes from](#where-the-81-km-a-year-comes-from).
+- It called made-up maps with a front of 81.3 km a year maps "at the published pace". In the 2014 test they return 41 to 47.
 
 Data: Schakner, Lunsford, Straley, Eguchi and Mesnick (2014), CC0. NOAA Alaska Fisheries Science Center, [Longline Sablefish Survey](https://www.fisheries.noaa.gov/inport/item/17218), and its cruise reports. Full credits: [S2624L](../../SOURCES.md#s2624l-longline-survey-off-alaska).
