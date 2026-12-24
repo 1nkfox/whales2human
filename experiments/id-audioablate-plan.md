@@ -1,6 +1,6 @@
 # Does adding timing to a pulse profile help rank known above hidden clips?
 
-Exploratory local study for @alitsvin. #1407 compared full versus timing and within-fold ranks with future training days. #1399 used closed-set timing controls. Audiopast 12b148769 froze past-only support but tested full features. Here compare four frozen feature sets on that same original fit support before any stability veto.
+Exploratory local study for @alitsvin. #1407 compared full versus timing and within-fold ranks with future training days. #1399 used closed-set timing controls. Audiopast 1eea36a4a froze past-only support but tested full features. Here compare four frozen feature sets on that same original fit support before any stability veto.
 
 Keep #2130 six dates and 15 single-label masks. Prior-only training on all earlier #1754 named clips regardless of evaluation date eligibility. One history excludes the masked label and another also excludes all prior connected PCM components touching the label. Require at least two training names and identical known/hidden roles across both histories. Retain the five dates, eleven masks and 112 hidden plus 159 repeated known trials from audiopast. January 23 lacks earlier history. Reproduce every full score and decision.
 

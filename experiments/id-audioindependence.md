@@ -45,6 +45,8 @@ Earlier work removed all overlaps (#1802, #2128, #2130), reweighted #2141 compon
 
 [Strictly earlier training](id-audiopast.md) leaves four test dates with every deletion supported in #2130. The stable rule gives one false name on 103 hidden trials and three hits on 150 known controls. At equal workload the original score matches both counts.
 
+[Feature comparison](id-audioablate.md) on five chronological dates ranks known over hidden calls in 42.70% of comparisons with all features versus 48.03% with profiles alone. Removing February 18 reverses the order.
+
 ## Local verification
 
 [Plan](id-audioindependence-plan.md) · [Code](id_audioindependence.py) · [PCM components](id-audioindependence-components.csv) · [Fingerprints](id-audioindependence-fingerprints.csv) · [Two-name splits](id-audioindependence-pairs.csv) · [January roles](id-audioindependence-roles.csv) · [Logistic folds](id-audioindependence-training.csv) · [Trials](id-audioindependence-decisions.csv) · [Counts by day and mask](id-audioindependence-summary.csv) · [Checks](id-audioindependence.txt)

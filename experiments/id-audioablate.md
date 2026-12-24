@@ -31,11 +31,11 @@ The full model withdraws 13 hidden issues and adds eight relative to profile alo
 
 On February 18 clip 329 is the only 5727 example alongside 27 labelled 5703. It serves as the sole known clip in one mask and sole hidden clip in the other. Every comparison that day depends on it. Omitting this date changes the full-minus-profile difference to +9.54 points and +8.29 after purge. Omitting any other date leaves it negative. Count matching gives the same reversal. Mask and date balance do not make those comparisons independent.
 
-January 23 has no previous history, leaving four masks without fitted scores or known comparators. All eleven remaining masks include both categories even after count matching. The full model reproduces every supported score and threshold decision in audiopast 12b148769. No deletion veto or later date enters training. Unlike #1407's all-other-day comparison, the profile arm here contains only x9–38. Timing contains count and nine padded raw gaps. Full uses both, so its contrast does not isolate a particular interval. The target is simulated catalogue exclusion. The scores do not establish physical identity.
+January 23 has no previous history, leaving four masks without fitted scores or known comparators. All eleven remaining masks include both categories even after count matching. The full model reproduces every supported score and threshold decision in audiopast 1eea36a4a. No deletion veto or later date enters training. Unlike #1407's all-other-day comparison, the profile arm here contains only x9–38. Timing contains count and nine padded raw gaps. Full uses both, so its contrast does not isolate a particular interval. The target is simulated catalogue exclusion. The scores do not establish physical identity.
 
 [Plan](id-audioablate-plan.md) · [Code](id_audioablate.py) · [Per-clip scores](id-audioablate-scores.csv) · [Masks](id-audioablate-folds.csv) · [Daily rates and omissions](id-audioablate-summary.csv) · [Rank differences](id-audioablate.txt)
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioablate.py ../inputs ../research-id-audioindependence/experiments/id-audioindependence-components.csv ../research-id-audiopast/experiments/id-audiopast-queries.csv | diff - experiments/id-audioablate.txt
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioablate.py ../inputs experiments/id-audioindependence-components.csv experiments/id-audiopast-queries.csv | diff - experiments/id-audioablate.txt
 git diff --exit-code -- 'experiments/id-audioablate-*.csv'
 ```
