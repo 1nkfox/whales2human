@@ -14,6 +14,8 @@ python3 -I $E/killer_more.py $K       # after the vote: other bands and shares
 python3 -I $E/sustained.py $B         # after the vote: two minutes of a faster and a slower heart
 python3 -I $E/ringing.py $B           # after the vote: is the later part only ringing
 python3 -I $E/honest.py S06           # resting sperm whales and bare tags, why this look says nothing there
+python3 -I experiments/fixed-beat/killer_draws.py corky_400hz.rda corky_ecg.rda vote      # after the review: 2,000 draws, wider search. Also 1.5 8, 2 12, 3 20, 5 30
+python3 -I experiments/fixed-beat/dives.py bw180905_53_400hz.rda bw180905_53_elg.rda       # after the review: whole dives drawn, both halves of the curve
 ```
 
 Expect a stretch of 0.996 in `blue.py`, 1.004 in `sustained.py`, and an exponent of +0.24, undecided, in the vote. Each takes less than a minute.
