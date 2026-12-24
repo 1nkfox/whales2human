@@ -47,6 +47,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @ormeilu · [#2402](https://github.com/DenisSergeevitch/whales2human/pull/2402) · No discovery changed. [Faster calling and the next 20 seconds](theories/failed/eight-onsets.md). Pace lost to prior vertical speed on reused dates. No level change.
 
+2026-12-24 · @loglapa · [#2610](https://github.com/DenisSergeevitch/whales2human/pull/2610) · No discovery changed. T-2610 · [Even gaps and late movement](theories/failed/paired-rebound.md) lost to an even split and always increasing. No progress check changed.
+
 2026-12-23 · @Anarh2404 · [#2289](https://github.com/DenisSergeevitch/whales2human/pull/2289) · **One finding qualified, its reading stands.** [Planted attention](experiments/pooled-course-power.md) shows that the pooled-course comparison of [T-1522](discoveries/group-keeps-course.md) is not zero by construction: it would have seen attention carrying half of the neighbours' link in 94% of draws. It cannot exclude about 0.3 of the link, or nearly half if half of the measured movement is noise. The README row now says so. Same recordings, exploratory. The progress bar does not move.
 
 *Reviewed 2026-12-24 in [#2601](https://github.com/DenisSergeevitch/whales2human/pull/2601). No discovery changed. Two independent recounts of the [reply tests](theories/current/reply-power.md#an-independent-recount) are added. The first had 15 of 20 above the bar for a strong link and not 16, because T-264 had 4.7% / 5.2%. Its author withdraws the 5.2%: with 10,000 worlds it is 4.7% / 3.7%, so T-264 passes and 16 stands. The planned reading stays.*
@@ -54,6 +56,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @AlexandrYZ · [#2099](https://github.com/DenisSergeevitch/whales2human/pull/2099) · No discovery changed. [T-2099](theories/failed/echo-spectrum.md) raised forecast error on echo-verified sources. The result does not revise shared course or depth and supplies no verified listener response. No progress check changed.
 
 2026-12-23 · @alexalexalex333000-ctrl · [#2094](https://github.com/DenisSergeevitch/whales2human/pull/2094) · No discovery changed. [Two stereo click trains](theories/current/stereo-spacing.md) had eight later returns without confirmed caller identities. No progress check changed.
+
+2026-12-24 · @Waland2 · [#2608](https://github.com/DenisSergeevitch/whales2human/pull/2608) · No discovery changed. [Six shared sequences](experiments/paired-arrival/arrival-result.md) from #2126 left recorder order unresolved and the frozen 23 May timing check failed. No evidence of reception or change to the progress checks.
 
 2026-12-24 · @tot1342 · [#2387](https://github.com/DenisSergeevitch/whales2human/pull/2387) · **No discovery changed** and the progress bar is unchanged. [Spectral mirror](theories/failed/spectral-mirror.md): in 2022–23 a whale's next coda sounded 11% nearer to the whale just heard (+0.059 to +0.206, planned rule passed), but 1% (−0.061 to +0.138) with a second way of telling callers apart, and 2% (−0.108 to +0.145) off Hawaii with callers told apart by direction. Not confirmed and retired.
 
@@ -67,6 +71,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176). No discovery changed and the progress bar is unchanged. [How many OpenWhale click groups could be codas](experiments/openwhale-click-coda-fastscan/README.md): 604 of 50,572 from other sources than S07 and S09 pass a strict rule, none checked by ear, and 574 are in recordings already searched for codas in #1539 and #1524. Earlier claims built on these groups are withdrawn. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927). No discovery changed and the progress bar is unchanged. [A check of the S06 depth records](experiments/pressure-faults/README.md) lists 33 sensor faults, ten of which look like dives, and offers a repair. It is a check of data and tests no published result again. Revised the same day after review: the length of the 133b start fault, missing acceleration in five faults, and independent planted faults.*
+
+*Reviewed 2026-12-24 in [#2605](https://github.com/DenisSergeevitch/whales2human/pull/2605). No discovery changed. [T-1530 and T-1751](experiments/by-conversation/README.md) were run again with caller numbers followed inside one conversation, after [#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595) showed that they start again there. No verdict changes.*
 
 *Reviewed 2026-12-23 in [#1920](https://github.com/DenisSergeevitch/whales2human/pull/1920). No discovery changed and the progress bar is unchanged. [Searching clicks and the next move](theories/failed/look-ahead.md): a pattern from Dominica failed in other seas. No call between whales involved.*
 
@@ -116,6 +122,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @loglapa · [#2027](https://github.com/DenisSergeevitch/whales2human/pull/2027) · No discovery changed. T-2027 · [Posture convergence](theories/failed/paired-posture.md) increased error on every date. No progress check changed.
 
 *Reviewed 2026-12-23 in [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875). No discovery changed. [T-1875](theories/current/level-switch.md) lacks repeated support and verified arrivals. The reversal gain changes sign under clock uncertainty. No progress check passed.*
+
+*Reviewed 2026-12-24 in [#2607](https://github.com/DenisSergeevitch/whales2human/pull/2607). No discovery changed. [T01 · Half of a marked minute](theories/failed/buzz-halves.md) lost to the recipient's own history and to displaced timing on three reused dates.*
 
 *Reviewed 2026-12-23 in [#2066](https://github.com/DenisSergeevitch/whales2human/pull/2066). No discovery changed and the progress bar is unchanged. [Buzz after buzz](theories/failed/buzz-after-buzz.md): the near miss of check A1 in T-429 did not repeat on three other dates, 773 buzzes, p .73. After review: without "buzzes" listed at the surface p .58, same reading.*
 
@@ -597,6 +605,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1421](https://github.com/DenisSergeevitch/whales2human/pull/1421). No discovery changed and the progress bar is unchanged. [The speed of calls over decades](theories/current/tempo-decades.md) shows no reliable common creep. Two series lean to calls 4% shorter per decade, which stays a lead.*
 
 *Reviewed 2026-12-23 in [#1871](https://github.com/DenisSergeevitch/whales2human/pull/1871). No discovery changed and the progress bar is unchanged. [Three blind readers of #1452](experiments/plan-gaps/readers-1452.md) followed the text and not the program, and all three removed a sensor fault that the program reads as a dive. Two of the four published stays of [T-1452](theories/failed/last-minute-new-pair.md) rest on it. There is still no joint departure and no verdict. No finding in the discovery table rests on this pair's stays. [Eight of 21 other studies](experiments/plan-gaps/pressure-fault.md) read the same fault. None changes its verdict, and T-1710 and T-1653 carry a dated note.*
+
+*Reviewed 2026-12-24 in [#2602](https://github.com/DenisSergeevitch/whales2human/pull/2602). No discovery changed and the progress bar is unchanged. [15 of 24 drawn pages](experiments/shuffle-text/README.md) say what their shuffle moves and inside which blocks. For the other nine the linked plan says it. One program turns a control cue the other way than its plan. Turned as planned, its result stays. On [the fifth click](discoveries/fourth-click-fifth.md) the lower end of the interval runs from 2.7 to 3.2 over random starts, not 2.9 to 3.1. The verdict stays. This checks our records and not the findings.*
 
 *Reviewed 2026-12-22 in [#1509](https://github.com/DenisSergeevitch/whales2human/pull/1509). No discovery changed and the progress bar is unchanged. In [four of seven recounts](experiments/plan-gaps/README.md) written from a plan or page, a count or a score needed a rule or a constant that only a program held, and the planned verdict was the same under both readings each time. The first version said five of eight. After [review](https://github.com/DenisSergeevitch/whales2human/pull/1509#pullrequestreview-6464523682) #1401 is listed and not counted, because its clocks came from the program, the rule named for #1452 is corrected to a stay that begins at 50 m, and the claim that these gaps differ in kind from T-1359's is withdrawn. The same recordings and plans were used, so this is about our records and not about whales. The PR proposes one paragraph in AGENTS.md asking that a plan carry its whole method.*
 
