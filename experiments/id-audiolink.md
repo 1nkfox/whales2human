@@ -1,0 +1,56 @@
+# Profile beats level on five dates, with only 14 disjoint triples
+
+The [planned](id-audiolink-plan.md) primary advantage survives
+each date and name omission. It weakens when no audio component
+can recur across trials. **Every qualifying call has type 1+1+3.**
+Only 44 later queries from four labels enter, including just one
+on February 18. The 2,955 combinations reuse 83 clips from 63
+PCM components.
+
+| Panel | Triples | Queries | Profile | Level | Gap shape | Duration |
+|---|---:|---:|---:|---:|---:|---:|
+| All |2955|44|90.49%|64.29%|53.95%|50.20%|
+| Without mixed components |139|13|99.29%|84.33%|58.88%|52.31%|
+| Greedy disjoint |14|14|93.33%|90.00%|56.67%|73.33%|
+
+Within every triple all three clips belong to different components.
+Across trials, omitting a date from all roles leaves at least
+18.52 percentage points over level and 24.65 over interval shape.
+Omitting a label leaves at least 18.45 and 26.90 points respectively.
+In the disjoint subset profile wins 12/14 and level 11/14 before
+balancing. Dropping February 1 or 5130 reverses the weighted gain
+to −8.33 points. Without mixed components dropping 5560 leaves
+six triples and no lead over level. NOISE exclusion changes nothing.
+
+| February 2005 | Queries | Profile | Level | Gap shape |
+|---|---:|---:|---:|---:|
+| 1 |10|94.73%|92.31%|45.25%|
+| 2 |9|68.39%|47.41%|66.61%|
+| 3 |19|93.13%|60.42%|65.10%|
+| 7 |5|96.61%|60.21%|46.60%|
+| 18 |1|99.58%|61.11%|46.20%|
+
+## Scope and replay
+
+Of 186,899 possible earlier same-date alternatives, 181,466
+pass spacing and component checks. Matching category leaves
+20,881, with no further count loss. Requiring all durations
+within a 1.10 ratio leaves 2,955. Each candidate pair contains
+exactly one earlier example bearing the query label. Compare
+uncentered profile cosine against closeness of mean click dB,
+S01 interval shares or duration. Average over candidate examples
+per earlier date and rival label, then equally over these cells,
+queries per label, labels per test date and test dates. This
+extends audiopairs beyond paired channels, conditional on known
+labels and screened audio. Shared recording conditions and
+acoustically informed labels can contribute. No independent
+source identification follows.
+
+[Code](id_audiolink.py) · [Support](id-audiolink-support.csv)
+· [Triples](id-audiolink-triples.csv) · [Omissions](id-audiolink-summary.csv)
+
+Run `OPENBLAS_NUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiolink.py ../inputs`
+with S01/S07 (Sharma et al., Paradise et al. and DSWP, CC BY 4.0),
+local #2141 edges, #2144 anchors and sibling research-id-audioindependence.
+The component partition matches #2141 and the profiles match
+the stored #1754 features within 1e−12.
