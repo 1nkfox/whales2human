@@ -3147,6 +3147,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1142](https://github.com/DenisSergeevitch/whales2human/pull/1142). No discovery changed. [T-1142](theories/current/coda-1142.md) Survey composition can explain the result. Neither transmission nor listener behaviour was measured.
 
+*Reviewed 2026-12-24 in [#2527](https://github.com/DenisSergeevitch/whales2human/pull/2527). No discovery changed. [T-2527](theories/failed/id-offerage.md) All 138 errors on that day survive. Without that date the original gate scores 23/41.*
+
 2026-12-22 · @weals-theater · [#1192](https://github.com/DenisSergeevitch/whales2human/pull/1192). No discovery changed. [T-1192](theories/failed/coda-1192.md) The short-profile choice lost to the same-clan average on reused archive labels. No independent recipient or behavior was measured.
 
 *Reviewed 2026-12-21 in [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004). No discovery changed. [Unit exclusions](theories/current/role-holdout.md) give no new independent encounters and only four jointly varying dates for the surviving threshold.*

@@ -2450,6 +2450,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1660 · Cross-date waveform agreement](id-pulseshape.md)
 
+[T-2527 · A one-year expiry misses all 138 false names on one late recording date](id-offerage.md)
+
 [T-1683 · When the two adults reverse order](id-rolecontrol.md)
 
 [T-2140 · Balance date pairs during training](id-datecells.md)
