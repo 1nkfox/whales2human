@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-2691 known-caller dive](known-caller-dive/plan.md) · Plan only; no candidate data or replay command yet. Predicts fewer sustained dives after an isolated known-caller coda. New-data access and identity/clock/coverage checks are pending; require at least 80% power for RR 0.50 on development encounters before opening held-out outcomes. Prior endpoint estimates are not transferred.
+
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
