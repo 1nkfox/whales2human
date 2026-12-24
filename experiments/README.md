@@ -52450,3 +52450,23 @@ python3 -I experiments/global-train-acceleration-pause/check.py --data-dir "$D" 
 
 Expect `SELF-TEST PASS`, `VERDICT: NOT_SUPPORTED` (`23,326` trains across `7` regions; `P1 LORO MSE0 = 0.404913 -> MSE1 = 0.406140`, `−0.30%`, `p = 0.9453`, `1/7` regions; `LOTO −0.02%`, 95% CI `[−0.08%, +0.04%]`, `p = 0.7502`; `P2 −0.000409` nats, `p = 0.7266`; `p_shift = 0.9820`; `0/6` non-Norway regions), and `INDEPENDENT_CHECK PASS (n=23326, regions=7, max_abs_diff=3.775e-15 < 1e-9)`.
 
+## T-2636 Pace by day in the Pacific
+
+[Result](../theories/failed/pacific-pace-hour.md) · [plan](pacific-pace-hour/plan.md) · [sound reader](pacific-pace-hour/sound.py), [tables](pacific-pace-hour/tables.py) · [scorer](pacific-pace-hour/score.py), [output](pacific-pace-hour/score.txt), [made-up whales](pacific-pace-hour/worlds.txt), [counts before the score](pacific-pace-hour/supply.txt) · [planted clicks](pacific-pace-hour/plant.py), [output](pacific-pace-hour/plant.txt) · [after the score](pacific-pace-hour/after.py), [output](pacific-pace-hour/after.txt) · [second measure](pacific-pace-hour/second.py), [output](pacific-pace-hour/second.txt) · [second count](pacific-pace-hour/recount.py), [output](pacific-pace-hour/recount.txt) · [review](pacific-pace-hour/check.py), [output](pacific-pace-hour/check.txt), [on random sounds](pacific-pace-hour/check_noise.py), [output](pacific-pace-hour/check_noise.txt).
+
+The tables are in the folder, so no download is needed. Python 3.12 with numpy 1.26.4 and scipy 1.15.3. `recount.py` and `check.py` need the standard library only.
+
+```sh
+E=experiments/pacific-pace-hour
+python3 -I $E/score.py supply
+python3 -I $E/score.py worlds
+python3 -I $E/score.py score
+python3 -I $E/recount.py $E/pieces.csv
+python3 -I $E/after.py
+python3 -I $E/second.py count
+python3 -I $E/check.py
+python3 -I $E/check_noise.py
+```
+
+Expect `PLANNED: interval by day against evening     +1.0% (-1.4% to +3.5%)  by day 228, evening 199, weeks 264` and `VERDICT: 4% or more faster by day is excluded`. About two minutes in all, fixed seeds, no manual step. The steps from the sound of [S2636P](../SOURCES.md#s2636p-pacific-islands-recordings-of-noaa) need ffmpeg and read about 2.7 GB. They are listed [on the page](../theories/failed/pacific-pace-hour.md#repeat-it). To compare intervals with the sound, take the [six files pinned by SHA-256](pacific-pace-hour/sha256-sample.csv) ([program](pacific-pace-hour/sha_sample.py)) and the [places of their 43 pieces](pacific-pace-hour/sample-positions.csv) ([program](pacific-pace-hour/sample_positions.py), [output](pacific-pace-hour/sample_positions.txt)).
+
