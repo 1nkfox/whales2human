@@ -45121,6 +45121,8 @@ The [review check](content-loss-review.txt) needs only the same input CSV. It co
 
 [Result](../theories/failed/content-test.md) · [Plan](content-test-plan.md) · Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment), [S04](../SOURCES.md#s04-may-recordings), [Map Task](../SOURCES.md#s1533m-map-task-dialogues), [ICSI](../SOURCES.md#s1533i-icsi-meetings), [AMI](../SOURCES.md#s1533a-ami-meetings).
 
+[Map Task landmark follow-up](maptask-landmark-checks/report.md) · [Plan](maptask-landmark-checks/plan.md). The two replay commands on the report page reconstruct the comparison of context, speech timing and map disagreement from the S1533M ZIP alone.
+
 Needs numpy and xlrd. `$D` holds `S19A/s19a.csv`, all 30 May sheets as `S04/*.xls` (both programs stop if any is missing) and the unpacked AMI annotations as `SAMI/ami`. `$P` holds the unpacked `maptask/maptaskv2-2` and `icsi/ICSI`. The program writes a cache, `people.pkl`, and its tables to `$P`. Open only a cache you made yourself.
 
 ```sh
