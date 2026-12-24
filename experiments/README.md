@@ -46571,3 +46571,4 @@ predicts exit. For example, to list all primary misses:
 python3 -I -c 'import json,sys; print(*(k for k,v in json.load(open(sys.argv[1]))["events"].items() if (v[-1][1]>=35)!=v[4]))' "$DATA/forecast.json"
 ```
 
+T-2492 · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) · [Plan](generator-rhythm/plan.md) · [Program](generator-rhythm/check.py) · [Later checks](generator-rhythm/context.py) · [Output](generator-rhythm/output.txt) · [Commands](../theories/failed/generator-rhythm.md#repeat-it)

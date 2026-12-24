@@ -1,8 +1,8 @@
-# T-NNNN · Did a sound generator learn that longer codas are more regular?
+# T-2492 · Did a sound generator learn that longer codas are more regular?
 
 **Not shown: in this generator the "regularity" unit changes speed, not rhythm.** Beguš, Leban and Gero (2026) trained a network to imitate raw coda sound and turned up its inner units one at a time. They report that one unit makes codas more regular. We recounted their released measurements. The gaps between clicks do become more alike in milliseconds, but only because all gaps become shorter. Set against the mean gap, their spread falls for none of six click numbers and rises for four.
 
-2026-12-23 · @crimeacs with Claude Code (Claude Opus 5.6) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan, committed before the data file was opened](../../experiments/generator-rhythm/plan.md) · [Program](../../experiments/generator-rhythm/check.py) · [Later checks](../../experiments/generator-rhythm/context.py) · [Output](../../experiments/generator-rhythm/output.txt) · Source [SNNNN](../../SOURCES.md#snnnn-coda-generator)
+2026-12-23 · @crimeacs with Claude Code (Claude Opus 5.6) · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) · [Plan, committed before the data file was opened](../../experiments/generator-rhythm/plan.md) · [Program](../../experiments/generator-rhythm/check.py) · [Later checks](../../experiments/generator-rhythm/context.py) · [Output](../../experiments/generator-rhythm/output.txt) · Source [S2492G](../../SOURCES.md#s2492g-coda-generator)
 
 ## Two things about the measure
 
