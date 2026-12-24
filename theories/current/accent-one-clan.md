@@ -1,0 +1,66 @@
+# T-2656 · Is the Caribbean accent one of clans or of families?
+
+**It cannot be read as an accent of clans.** [T-1709](accent.md) found that nine Caribbean groups keep their clicking speed from calls of one length to calls of another (r +.75, p .002). That holds. But seven of the nine groups are families of **one** clan, EC2, and they show the link among themselves (r +.51, p .029). With only three clans in the table, the clans alone could not have shown it.
+
+**Nor is it shown that each family has a speed of its own.** The link in EC2 rests on one contrast, families 5, 15 and 16 against the other four. It looked like two tempos inside a clan. We then placed six families that had not been scored, by a rule fixed before. **Three of the six fell in between, so two tempos are not supported.**
+
+2026-12-24 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#2656](https://github.com/DenisSergeevitch/whales2human/pull/2656) · [Plan](../../experiments/accent-one-clan/plan.md) and [second plan](../../experiments/accent-one-clan/plan-2.md), each before its score · [Replay](../../experiments/README.md#accent-inside-one-clan) · [S28V](../../SOURCES.md#s28v-caribbean-repertoires)
+
+## Which clan is which family?
+
+The page of T-1709 says that the table does not give the clans of families 4, 5, 12, 15, 16 and X. The table does not, but the paper does. In figure S3 of the [supplement](https://doi.org/10.6084/m9.figshare.19732271.v2) of [Vachon and others 2022](https://doi.org/10.1098/rsos.211737) every day has the color of its clan.
+
+| Clan | Groups of T-1709 |
+| --- | --- |
+| EC1 | EC1, ten families taken as one group |
+| **EC2** | **4, 5, 15, 16, K, P, X** |
+| EC3 | 12. The authors are cautious: it is one family and may belong to EC2 |
+
+## First test: seven families of EC2
+
+Do they keep their speed from calls of one number of clicks to calls of another, on other dates? Method and rule are those of T-1709. Speed is the mean gap between clicks.
+
+| | r (band) | One-sided p |
+| --- | --- | ---: |
+| **Speed, the measure that counts** | **+.51 (+.03 to +.99)** | **.029** |
+| Last gap, no vote | +.24 (.00 to +.48) | .015 |
+| First gap, no vote | +.29 (.00 to +.59) | .025 |
+
+**By the rule of the plan an accent of families is shown.** We expected that and wrote it down. We had seen r +.48 for the eight groups without EC1.
+
+**It rests on one contrast.** This was looked at after the score.
+
+- There are 5,040 ways to deal seven names. The 144 with the highest links are exactly those that keep 5, 15 and 16 together. 144 of 5,040 is 1 in 35 or .0286, the lowest p that a split of seven into three and four can reach.
+- With each of the two sets held against its own mean the link is −.13. The planted worlds found an accent inside the sets in 96% of cases, but there it was copied without noise.
+- Four families were met in two years or more, all of them slow. From their first year to later years the link is +.09, p .33.
+
+**The nine groups of T-1709 rest on the same contrast and on EC1.** Dealing the names inside the two sets never lowers the link of +.75. Taken as three clans the link is +.82, but with six orders p cannot go below .17, and it is .33.
+
+## Second test: six families nobody had scored
+
+The fast families make calls with shorter gaps on all seven of their dates than the slow ones on any of fourteen. Calls of the same rhythm differ too, by 9 to 29% depending on the number of clicks. So we asked if other families of EC2 fall into the same two sets. The table holds six with one date each.
+
+*Place* is −1 at the mean of the fast families and +1 at that of the slow ones. The rule: two tempos are supported if none lies between −.5 and +.5, and not supported if two or more do.
+
+| Family | 21 | 22 | 6 | H | 3 | EE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Place | **−.08** | **−.15** | **+.28** | +.60 | +1.00 | +1.75 |
+
+**Not supported.** Three lie between. We had also predicted from the figure that 21 is fast. It is not. Speeds of families in EC2 are spread out, and the clear gap between our first seven was luck of a few families.
+
+## What to preserve
+
+- **"Held in a second ocean" is about groups, not clans.** For an accent of clans a table needs at least four clans with several families each. This one has two, and one family of a third.
+- **Look at which orders beat the true one.** A p-value of 1 in 35 from seven groups says that one split did it.
+- T-1709 found no accent of single families in EC1 or off Greece. Of the clans tested, EC2 is the first where families differ in speed from one length to another. Whether that is a manner of each family or a few families that differ is open.
+
+## Limits
+
+- 5, 15 and X have two dates each, the six new families one. One talkative whale can set the speed of a day.
+- The authors sorted days into clans by their kinds of call, and gaps count there. That makes the families of one clan more alike and works against a link in EC2.
+- Family size, body size and who called are unknown. Families of both sets were met off St Lucia in the survey of 2019 and 2020, so place and crew alone do not explain the contrast.
+- Nothing here shows that a whale hears the difference or uses it.
+
+**Next test.** Second dates of 3, 6, 21, 22, EE and H. **Prediction:** a family keeps its place on the scale above from the first date to the second, with a correlation of at least +.5 over the six. It fails if the correlation is zero or lower.
+
+A second program without shared code gives the same link, p and 144 orders in the first test and the same six places in the second. The same agent wrote both.

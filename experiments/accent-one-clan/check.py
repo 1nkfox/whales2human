@@ -50,18 +50,20 @@ for _, e in ET.iterparse(box.open("xl/" + sheet.lstrip("/").removeprefix("xl/"))
     else:
         rows.append(cells)
 SEVEN = ["5", "15", "16", "4", "K", "P", "X"]
+NEW = ["21", "22", "6", "H", "3", "EE"]
 calls = defaultdict(list)
 for r in rows:
     unit = r.get(head["FVUnit"], "")
     unit = unit[:-2] if unit.endswith(".0") else unit
     n = int(float(r.get(head["NumClicks"], 0)))
-    if unit not in SEVEN or not 4 <= n <= 10:
+    if unit not in SEVEN + NEW or not 4 <= n <= 10:
         continue
     gaps = [float(r.get(head[f"ICI{i}"], 0)) for i in range(1, n)]
     if min(gaps) > 0:
         day = tuple(int(float(r[head[k]])) for k in ("Year", "Month", "Day"))
         calls[unit, day, n].append(math.log(sum(gaps) / len(gaps)))
-value = {k: sum(v) / len(v) for k, v in calls.items() if len(v) >= 3}
+everyone = {k: sum(v) / len(v) for k, v in calls.items() if len(v) >= 3}
+value = {k: v for k, v in everyone.items() if k[0] in SEVEN}
 print("calls", sum(len(calls[k]) for k in value), "dates", len({k[:2] for k in value}))
 days = {u: sorted({k[1] for k in value if k[0] == u}) for u in SEVEN}
 
@@ -109,3 +111,21 @@ keep = [o for o in orders if set(o[:3]) == {"5", "15", "16"}]
 print(f"orders that keep 5, 15 and 16 together: {len(keep)}, links {min(total[o] for o in keep) / DEALS:+.2f} to {max(total[o] for o in keep) / DEALS:+.2f}")
 print(f"highest link of the other {len(orders) - len(keep)} orders: {max(v for o, v in total.items() if o not in keep) / DEALS:+.2f}")
 print(f"share of the {len(keep)} orders with a link at least as high as the true one: {sum(total[o] >= true - 1e-9 for o in keep) / len(keep):.2f}")
+
+def level(names, n):
+    """Mean of the family means, each the mean of its dates."""
+    fam = []
+    for u in names:
+        v = [m for (w, _, k), m in value.items() if w == u and k == n]
+        if v:
+            fam.append(sum(v) / len(v))
+    return sum(fam) / len(fam)
+
+
+for u in NEW:
+    top = bottom = 0.0
+    for (w, _, n), m in everyone.items():
+        if w == u and n <= 8:
+            fast, slow = level(SEVEN[:3], n), level(SEVEN[3:], n)
+            top, bottom = top + m - fast, bottom + slow - fast
+    print(f"place of {u}: {2 * top / bottom - 1:+.2f}")
