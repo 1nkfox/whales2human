@@ -29,8 +29,8 @@ The evaluation cohort was selected retrospectively to include both member and ou
 
 ## Replay
 
-[Code](id_audioglobalcut.py) · [Slot decisions](id-audioglobalcut-slots.csv) · [Support, errors and omissions](id-audioglobalcut-summary.csv) · [Matched contrasts](id-audioglobalcut-contrasts.csv). Digest checks cover audiocalibrate 9169dc6f2, audiolink 10b8baa60, audioscreen ed615e7cd and audioindependence 6f8401570 inputs. The script verifies previous query scores and checks that no PCM component spans dates.
+[Code](id_audioglobalcut.py) · [Slot decisions](id-audioglobalcut-slots.csv) · [Support, errors and omissions](id-audioglobalcut-summary.csv) · [Matched contrasts](id-audioglobalcut-contrasts.csv). Digest checks cover audiocalibrate 009cc29e0, audiolink 10b8baa60, audioscreen d85428cce and audioindependence 6f8401570 inputs. The script verifies previous query scores and checks that no PCM component spans dates.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioglobalcut.py ../research-id-audiocalibrate/experiments ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audioscreen/experiments/id-audioscreen-clips.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioglobalcut.py experiments ../inputs/id-audiolink-triples.csv ../inputs/id-audioscreen-clips.csv ../inputs/id-audioindependence-components.csv
 ```

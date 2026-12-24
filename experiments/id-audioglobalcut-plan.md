@@ -1,6 +1,6 @@
 # Does a median from other two-clip galleries transfer?
 
-Exploratory local study for @alitsvin. Audioprior e03b14985 calibrated direct classifiers, audiocalibrate 9169dc6f2 required the identical two reference clips, and [tailgate](id-tailgate.md) used same-date calibration. Here calibrate fixed audioabsent slots from different historical pairs. The earlier outcomes are known. Dependence on recurring references or names can mimic transfer.
+Exploratory local study for @alitsvin. Audioprior a9edfdd74 calibrated direct classifiers, audiocalibrate 009cc29e0 required the identical two reference clips, and [tailgate](id-tailgate.md) used same-date calibration. Here calibrate fixed audioabsent slots from different historical pairs. The earlier outcomes are known. Dependence on recurring references or names can mimic transfer.
 
 Keep the 3,627 duration and 69 unmixed unique pair-query slots in audiocalibrate. Use only known-member audiolink 10b8baa60 triples with true label present, including mistakes, after archive-wide audioscreen. Each historical trial has two distinct earlier names from one date, query strictly later than those references and strictly before evaluation. Keep original common rhythm and click counts, 1.10 duration ratio and three separate PCM components. In unmixed exclude all mixed and #2144 cross-label window hits throughout. Never require future recurrence, a prior outsider or later support to choose calibration members.
 
