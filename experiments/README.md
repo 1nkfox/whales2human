@@ -2233,6 +2233,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1832 · Type-change turn point](coda-boundary/README.md)
 [T03 · Anticipated ending](anticipated-ending/README.md)
+
+[T-1832 · Tempo-bin variant, written with OpenAI Codex](coda-boundary-tempo/README.md) · [programs](prefix-transitions/)
 [T02 · Second-gap surprise](second-gap-surprise/README.md)
 
 [T-1605 · Wear in common calls](worn-words/README.md)
