@@ -262,6 +262,18 @@ See the [brief reply replay](../theories/current/backchannel.md#coverage-and-rep
 
 See the [replay and review checks for T-2230](../theories/failed/restart-pace.md#replay). At the planned 10% weight, the cue improved on shared history on one of six dates and on B alone on two.
 
+## T-2441 · May 2018 transfer of within-coda tempo slope contagion
+
+[Result](../theories/failed/coda-contour-may-transfer.md) · [Frozen plan](coda-contour-may-transfer/plan.md) · [Scorer](coda-contour-may-transfer/score.py) · [Independent checker](coda-contour-may-transfer/check.py). Place `S19A.csv`, `DominicaCodas.csv`, and the 27 launch May 2018 [S04](../SOURCES.md#s04-may-recordings) `.xls` workbooks under `$D/S04`. Both programs verify all 29 SHA-256 digests before scoring. Requires `xlrd==2.0.2` (scorer also uses `numpy` and `pandas`; checker uses stdlib + `xlrd` only).
+
+```sh
+python3 -I experiments/coda-contour-may-transfer/score.py --self-test
+python3 -I experiments/coda-contour-may-transfer/score.py --data-dir "$D" --json-out "$D/t2441.json"
+python3 -I experiments/coda-contour-may-transfer/check.py --data-dir "$D" --compare-json "$D/t2441.json"
+```
+
+Expect `VERDICT: TRANSFER_FAILED`, frozen `S19A` `beta_A = +0.079031` (`n = 409`), May 2018 `n = 85` triples (2 dates), equal-date MSE `0.097821 -> 0.105351` (`ΔMSE = −0.007530`, `−7.70%`; pooled `−6.50%`), same click count `−44.43%`, and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
 ## T-2434 · Within-coda tempo slope contagion
 
 [Result](../theories/current/coda-contour-contagion.md) · [Frozen plan](coda-contour-contagion/plan.md) · [Scorer](coda-contour-contagion/score.py) · [Independent checker](coda-contour-contagion/check.py). Place the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) CSV as `S19A.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in an external directory `$D`. Both programs verify both SHA-256 digests before scoring. Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
@@ -47741,6 +47753,22 @@ python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
 ```
 
 Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes. The checks after the score give −0.0699 s with log depth and 29 codas credited twice.
+
+## Click gaps and the surface
+
+[T-2438](click-gaps/README.md), Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas 3.1.2. `clall.txt` and 24 files of S06, pinned in [inputs.sha256](click-gaps/inputs.sha256).
+
+```sh
+python experiments/click-gaps/click_gaps.py "$D/clall.txt" "$D/S06"   # 119 of 119, 0 of 4, 122 of 122, 3 of 101
+python experiments/click-gaps/recount.py "$D/clall.txt" "$D/S06"
+python experiments/click-gaps/long_pauses.py "$D/clall.txt"           # T-1376 without long pauses, p .0004 or less
+python experiments/click-gaps/silent_dives.py "$D/clall.txt" "$D/S06"
+python experiments/click-gaps/fill.py "$D/clall.txt" "$D/S06" "$D/dives"
+python experiments/click-gaps/with_dives.py "$D/dives" experiments/companion-stop/companion_stop.py "$D/clall.txt"  # p .028, .038 as merged
+python experiments/click-gaps/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"          # 206 of 209, 80 of 128, 40 of 222
+python experiments/click-gaps/norway_recount.py "$D/clall.txt" "$D/Supplementary_data.Rdata"  # needs rdata 1.1.0
+python experiments/click-gaps/six_minutes.py 360 experiments/dive-memory/dive_memory.py "$D/clall.txt"
+```
 
 ## Two overlapping openings
 
