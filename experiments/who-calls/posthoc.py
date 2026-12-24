@@ -19,7 +19,7 @@ def change(f):
 
 
 line("as planned", T)
-print("-- long values: deposited videos run about 60 s after the sound")
+print("-- long values")
 line("no reaction counted beyond 60 s", change(lambda t: min(60, t["seconds"])))
 line("without PB26 (swam to a female)", [t for t in T if t["id"] != "PB26"])
 line("without PB9 and PB26, the two longest", [t for t in T if t["id"] not in ("PB9", "PB26")])

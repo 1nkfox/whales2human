@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @NikitaZhidkov · [#2555](https://github.com/DenisSergeevitch/whales2human/pull/2555) | [T-2555 Who calls](theories/current/who-calls.md) | New [S2555K](#s2555k-dolphin-alliance-playbacks), King, Connor, Krützen and Allen (2021), CC BY 4.0: the table of 40 playbacks of personal whistles to wild male bottlenose dolphins (caller, listeners, order, whistle length, reaction, bond, notes). Article and supplement read. Another species, no recordings shared with other work here. Averages, differences and a few single values published, not the table. Videos not used. |
 | 2026-12-23 | @makifag · [#2174](https://github.com/DenisSergeevitch/whales2human/pull/2174) | [W04 fifth click, another team's sheets](discoveries/fourth-click-fifth.md#another-teams-sheets) | Reuse the 33 Haifa sheets of [S62R](#s62r-remote-codas) (Gubnitsky, Mevorach, Gero, Gruber and Diamant, with Project CETI and DSWP), checked against [paired-opening.sha256](experiments/paired-opening.sha256). Post hoc also the launch sheets of [S04](#s04-may-recordings) (same team), and as comparison both [S01](#s01-dominica-dialogues) tables (Sharma et al.) and [S28V](#s28v-caribbean-repertoires) (Vachon et al., CC BY 4.0). Click times only. No source file added. |
 | 2026-12-23 | @crimeacs · [#2220](https://github.com/DenisSergeevitch/whales2human/pull/2220) | [T-1427 · Weber slope in OpenWhale](theories/current/weber-openwhale-audit.md) | Reuse the unit table of [S1574O](#s1574o-openwhale-findings), 426 machine-found groups of 5 to 10 clicks and 53 rows of groups. Sound behind them: ADEON 229 ([SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)), Hawaii array 123 ([S08](#s08-hawaiian-array)), WhAM clips 68 ([S07](#s07-wham-clips), CC BY 4.0), NOAA PIFSC Pacific Islands recorders (PIPAN, 200 kHz, Hawaii Island) 5, and the DCLDE 2018 Gulf of Mexico set (Dry Tortugas) 1; NOAA NCEI passive acoustic archive, US public domain. No sound redistributed. |
 | 2026-12-23 | @crimeacs · [#1848](https://github.com/DenisSergeevitch/whales2human/pull/1848) | [T-1848 · Ship tracks as a noise check](theories/current/ais-quiet-windows-and-openwhale.md) | [S-OpenWhale-AIS](#s-openwhale-ais-ship-tracks-and-noise-tables): ship tracks on 431 days. [S470M](#s470m-monterey-recordings): MARS sound of 18 November 2017 and 7 June 2021, every minute, 40–100 and 100–500 Hz. Only day and minute summaries are committed, no sound. |
@@ -9071,3 +9072,12 @@ Downsample, filter and rank all detected transient queries before
 comparison with temporal links. No verified caller identities.
 Only code, derived measurements and file metadata distributed.
 
+## S2555K Dolphin alliance playbacks
+
+**Stephanie L. King, Richard C. Connor, Michael Krützen and Simon J. Allen** (2021), [Cooperation-based concept formation in male bottlenose dolphins](https://doi.org/10.1038/s41467-021-22668-1), *Nature Communications* 12, 2373, CC BY 4.0. Credit the authors and their field team in Shark Bay, Australia.
+
+- **Used:** the article's [Source data](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-021-22668-1/MediaObjects/41467_2021_22668_MOESM4_ESM.xlsx), first sheet, 40 playbacks, downloaded 2026-12-24, SHA-256 `f5f1451094315f0519454965832c8535d3676bf40f776fcb998fbc7641a0fb85`.
+- **Read:** the article and its supplement (figures, group size, model comparisons).
+- **Not used:** the videos on [Dryad](https://doi.org/10.5061/dryad.rbnzs7hb4), about 60 GB.
+- Bottlenose dolphins, so nothing here overlaps with the sperm whale recordings. The table names the callers but not which recording of a caller was played.
+- [T-2555](theories/current/who-calls.md) compares reactions inside callers, inside listener groups and in first playbacks. The table is not copied here.

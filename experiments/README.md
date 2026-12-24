@@ -47808,3 +47808,18 @@ Full audio streaming from ETH WebDAV (or `--local-dir`) uses frozen `experiments
 python3 -I experiments/s09_3of4_pace.py "$WORKDIR" --wave calib --no-score
 python3 -I experiments/s09_3of4_pace_check.py "$WORKDIR" --wave calib --no-score
 ```
+
+## Who calls
+
+[T-2555](../theories/current/who-calls.md) · [plan](who-calls/plan.md) · [program](who-calls/score.py), [made-up trials](who-calls/synthetic.txt), [output](who-calls/output.txt) · [after the score](who-calls/posthoc.py), [output](who-calls/posthoc.txt) · [second count](who-calls/check.py), [output](who-calls/check.txt) · [review recount](who-calls/check_review.py), [output](who-calls/check_review.txt). Python 3.11 or newer, standard library only. Input: the source data of [S2555K](../SOURCES.md#s2555k-dolphin-alliance-playbacks).
+
+```sh
+curl -fLsS "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-021-22668-1/MediaObjects/41467_2021_22668_MOESM4_ESM.xlsx" -o "$D/king.xlsx"
+python3 -I experiments/who-calls/score.py synthetic "$D/king.xlsx"      # about a minute
+python3 -I experiments/who-calls/score.py score "$D/king.xlsx"
+python3 -I experiments/who-calls/posthoc.py "$D/king.xlsx"
+python3 -I experiments/who-calls/check.py "$D/king.xlsx"
+python3 -I experiments/who-calls/check_review.py "$D/king.xlsx"
+```
+
+The first two programs stop if the checksum differs. Expect `+32.72 s`, `+28.69 s`, `+36.50 s` and `VERDICT: YES`. `score` also prints all trials as part 5, which the saved output leaves out. "Same whistle" in the output means the same caller. Fixed seeds, no manual step.

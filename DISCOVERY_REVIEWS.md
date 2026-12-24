@@ -3751,3 +3751,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#1870](https://github.com/DenisSergeevitch/whales2human/pull/1870). No discovery changed. [Slow clicks after the last hunting click](theories/failed/slow-click-surfacing.md) were planned as a test for the caller stage, check "held", and failed: 4 of 17 cases without hunting for ten minutes against 20% of matched silences, p .24. No progress check moves.*
 
+*Reviewed 2026-12-24 in [#2555](https://github.com/DenisSergeevitch/whales2human/pull/2555). No discovery changed and the progress bar is unchanged. [Who calls](theories/current/who-calls.md): in one open playback study wild male dolphins react about 30 s longer to a team mate than to another ally, also with caller, listener group and order each held fixed. How much a female nearby adds is not settled. It is about another species, so it passes no check here.*
