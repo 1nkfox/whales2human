@@ -32,16 +32,22 @@ print("T-138. Another number starts 0.25 to 2 s after the last click of a coda, 
 old, new, day, parts = (shortage(h) for h in ("published", "talk", "2 March", "split"))
 for lab, q in (("as published", old), ("by conversation", new), ("2 March only", day), ("file split", parts)):
     print(f"  {lab:16s} {q['show']}")
-for how in ("wrong",):
-    with ThreadPoolExecutor(r.PROCS) as pool:
-        w = list(pool.map(lambda s: shortage(how, s), range(r.DRAWS)))
-    x = sorted(1 - q["x"] for q in w)
-    print(f"  wrong cuts       {len(w)} draws, ratio {x[0]:.3f} to {x[-1]:.3f}, middle {x[len(x) // 2]:.3f}, as weak as the real cuts {sum(q['x'] <= new['x'] for q in w)}")
+with ThreadPoolExecutor(r.PROCS) as pool:
+    w = list(pool.map(lambda s: shortage("wrong", s), range(r.DRAWS)))
+x = sorted(1 - q["x"] for q in w)
+print(f"  wrong cuts       {len(w)} draws, ratio {x[0]:.3f} to {x[-1]:.3f}, middle {x[len(x) // 2]:.3f}, shortage no larger than with the real cuts in {sum(q['x'] <= new['x'] for q in w)}")
 print(f"  effect {old['x']:+.4f} -> {new['x']:+.4f}. READING: {r.reading(old, new, w)}")
 
-print("\nT-395. Lines of the output that change when the numbers are renamed")
+def plain(line):
+    """The line with 702 written as 2 again, so that only a real change of the result is left."""
+    if "role" not in line:
+        return line
+    return re.sub(r"(?<=roles )\d+/\d+|(?<=role )\d+|(?<=and )\d+(?= on B)", lambda m: "/".join(str(int(n) % 100) for n in m[0].split("/")), line)
+
+
+print("\nT-395. Lines of the output that change when the numbers are renamed, with 702 printed as 2")
 for how in ("talk", "split"):
-    a, b = (output("role_arrival.py", ["@/" + r.S01], h).split("\n") for h in ("published", how))
+    a, b = ([plain(l) for l in output("role_arrival.py", ["@/" + r.S01], h).split("\n")] for h in ("published", how))
     diff = [(p, q) for p, q in zip(a, b) if p != q]
     print(f"  {how}: {len(a)} lines, {len(diff) + abs(len(a) - len(b))} differ" + (f" [{b[0][:200]}]" if b[0].startswith("ERROR") else ""))
     for p, q in diff[:6]:
