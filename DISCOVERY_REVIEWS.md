@@ -5,6 +5,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-24 in [#2573](https://github.com/DenisSergeevitch/whales2human/pull/2573). No discovery changed and the progress bar is unchanged. [Do humpback whales answer each other?](theories/failed/hump-answer.md): a planned vote passed, the planned claim is withdrawn and the callers are unresolved, since loudness is a poor sign of the caller when whales are close.*
+
 *Reviewed 2026-12-24 in [#2474](https://github.com/DenisSergeevitch/whales2human/pull/2474). No discovery changed and the progress bar is unchanged. [Resting humpbacks and the magnetic field](theories/failed/rest-compass.md): a planned test failed. No call between whales.*
 
 *Reviewed 2026-12-23 in [#1916](https://github.com/DenisSergeevitch/whales2human/pull/1916). No discovery changed. The [input audit](theories/current/turn-forecast.md) restores earlier recording links for #1522. Joining dates leaves the pooled interval across zero. The LISTEN track product supplies no sperm whale test. Progress unchanged.*
@@ -2649,6 +2651,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2189](https://github.com/DenisSergeevitch/whales2human/pull/2189). No discovery changed. [T-2189](theories/current/id-arraycontrol.md) The peak advantage passed, but July 4 alone reached 82.353% after the peak.*
 
+*Reviewed 2026-12-24 in [#2583](https://github.com/DenisSergeevitch/whales2human/pull/2583) (@eugeneasib), revised after review. No discovery changed. [T-2583](theories/current/close-delay-pairs.md) Delay gave 22 correct, 9 tied and 1 wrong on 32 pairs. All nine ties were on 20 June. Nominal scores were 85.63% vs 70.00% for level across four dates (date sign-flip p = 0.25). Passing the plan required half credit for ties.*
+
 *Reviewed 2026-12-23 in [#2226](https://github.com/DenisSergeevitch/whales2human/pull/2226). No discovery changed. [T-2226](theories/current/id-echoretrieve.md) A singleton within 0.15 ms gave eight correct calls but 14 false calls when linked rows were removed.*
 
 *Reviewed 2026-12-23 in [#2199](https://github.com/DenisSergeevitch/whales2human/pull/2199). No discovery changed. [T-2199](theories/current/id-alertruns.md) Exact window hits fell from 78 to 58 versus file-matched ranking.*
@@ -4272,6 +4276,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · [#2112](https://github.com/DenisSergeevitch/whales2human/pull/2112) · No discovery changed. One sentence on the page of [T-1711](theories/current/next-approach.md) is corrected: requests to film teams are listed in [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062), not on the page. The test is unchanged and still has no result about whales.
 
 2026-12-23 · [#1866](https://github.com/DenisSergeevitch/whales2human/pull/1866) · **No discovery changed.** Follow-up to [T-1560](theories/current/agreement-scale.md) on [S01](SOURCES.md#s01-dominica-dialogues) and [S19A](SOURCES.md#s19a-retagged-deployment): unlike coda kind, kind-centered log-tempo shows a `< 5 s` step beyond the `> 15 s` same-episode baseline (`S01` `+0.04781 [+0.01579, +0.08279]`, `2,124` calls, `10/13` days, `p_perm=0.001`, circular-shift `p_circ=0.010`; `S01` cross-tag deduplicated `+0.05228 [+0.01667, +0.09352]`, `1,963` calls, `9/13` days; `S19A` `+0.06869`, `1,799` calls, `p_circ=0.020`), while episode and day scales still hold 79.7% (S01) and 68.9% (S19A) of total excess. Directional answering is not separated from shared local state or retrospective caller-label splits (see [T-34](theories/failed/rubato-following.md) for a directional test controlling for prior tempo). See [tempo-agreement-scale.md](theories/current/tempo-agreement-scale.md).
+
+*Reviewed 2026-12-24 in [#2565](https://github.com/DenisSergeevitch/whales2human/pull/2565). **One finding added**: [hunting sperm whales keep their beat when air guns fire](discoveries/air-guns.md). In 7,965 recordings they did not click 8 ms later or sooner after each shot and did not fall silent after one shot in 20, as predicted in a plan that was public before the recordings were opened. A second program says the same. It answers what [T-2184](theories/current/air-gun-beat.md) left open. An air gun is not a call, so the progress bar is unchanged.*
+
 *Reviewed 2026-12-23 in [#2184](https://github.com/DenisSergeevitch/whales2human/pull/2184). No discovery changed and the progress bar is unchanged. A delay of a hunting sperm whale's next click by 20 ms after every air-gun shot is [ruled out](theories/current/air-gun-beat.md). Whether whales pause after shots is undecided by the rule fixed in advance. An unplanned look at more recordings says no.*
 
 2026-12-23 · @venglov · [#2367](https://github.com/DenisSergeevitch/whales2human/pull/2367) · No discovery changed. [A fifth-click warning](theories/failed/fifth-uncertainty.md) missed its forecast target and lost to rescaling all intervals on each date. Post hoc checks of calibration by date leave the verdict, listener check and progress bar unchanged.
