@@ -221,6 +221,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Interleaved pairs](interleaved.md) | Distinguish shared order from two conversations after a skipped turn. |
 | [T02 · Skipped turns](skipped-turn.md) | Test all returns on four localized tracks regardless of order. |
 | [T02 · Joint acceleration](conductor.md) | Test a prespecified leader on independent localized trios. |
+| [T02 · Feasible trio orders](feasible-trio.md) | Check common pace changes with several possible orders on independent localized trios. |
 | [T02 · Full turns](tempo-loop.md) | Test intervals beginning after the cue on localized trios. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
