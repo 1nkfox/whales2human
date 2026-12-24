@@ -665,6 +665,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-23 · @Nafarion · [#1851](https://github.com/DenisSergeevitch/whales2human/pull/1851). No discovery changed. [Which ending sounds closer?](theories/failed/audible-returns.md) failed the day and baseline checks. Matching level can recover a tag role without a reliable forecast of rhythm.*
 
+2026-12-24 · @SeiOkami · [#2430](https://github.com/DenisSergeevitch/whales2human/pull/2430) · No discovery changed. The [GPS witness audit](theories/current/gulf-surface-witness.md) measured observation loss and order errors on a reused Gulf of California quartet.
+
 *Reviewed 2026-12-20 in [PR #281](https://github.com/DenisSergeevitch/whales2human/pull/281). No discovery changed. The [continuation forecast](theories/failed/partner-bits.md) lost 0.120 bits per turn on seven development dates. Before screening, a shifted opening beat the actual one on 11 matched turns from an extra date. [After screening for suspected tag release](theories/failed/partner-bits.md#suspected-tag-release), the loss was 0.1085 bits per turn. Only the extra date’s matched comparison reversed in favor of the actual opening.*
 
 2026-12-24 · @SeiOkami · [#2429](https://github.com/DenisSergeevitch/whales2human/pull/2429) · No discovery changed. The [scheduled offset comparison](theories/failed/sonar-offset.md) did not support a localized rebound in regular clicking on reused Norway tags.
