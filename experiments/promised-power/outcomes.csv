@@ -1,0 +1,41 @@
+id,passed,back,where,quote,note
+M01,no,0.42,theories/current/adeon-codas.md,"43 runs against 9 when the same clicks run backwards in time, p = .164.",43 runs in 102 h
+M02,no,-0.05,theories/failed/company-below.md,"There 100 hunts ended in the ten minutes after, against 95.0 expected (p = .70).",1 - 100/95.0
+M03,yes,0.37,theories/current/day-pace.md,"**r +0.37, p = .030** (6 pairs, 4 days, 42 hunts)",
+M04,yes,160,theories/failed/descent-beat.md,| 202 / 27 | +160 m | .006 | 16 of 23 |,"the number covers the slope in set A; the forecast got worse, so the plan as a whole failed"
+M05,yes,0.14,theories/current/dive-memory-again.md,| Pause before the dive | +.03 | −.11 | .0004 | repeated |,
+M06,yes,0.22,theories/current/dive-memory-again.md,| Hunting depth | +.11 | −.11 | .0002 | repeated |,
+M07,no,0.65,theories/failed/feed-and-stay.md,"| **20 fresh dates, which decide** | 185 | **+0.24** | **.085** |","0.24 min for a buzz, 2.7 buzzes"
+M08,,,experiments/hawaii-codas-second-plan.md,,the test is fixed and has not been run
+M09,yes,0.273,theories/current/hush-then-call.md,"7 of 22 dives had a listed coda only in the two minutes after leaving the surface, and 1 only in the two minutes before (one-sided p = .035)",(7 - 1)/22
+M10,no,-6.6,theories/failed/look-down.md,"the gap changes by +6.6% (95% from −0.4 to +13.5, one-sided p = .95 over dates)",
+M11,no,0.373,theories/current/longer-faster-caribbean.md,"| Dominica | 27 | 3,116 | −.373 (−.793 to +.046) | .080 |",all three islands had to pass; -.373 is the middle one
+M12,yes,0.62,theories/current/monterey-pace.md,| **2 to 6 h (main)** | **114** | **101** | **0.197** | **.00005** | **.62** | 0.179 |,
+M13,no,0.035,theories/failed/monterey-night.md,"−0.035 over 59 visits, 95% range −0.109 to +0.036, p = .35",
+M14,yes,0.22,theories/current/orca-right.md,"(exact one-sided p = .023, limit .025)",limit .025
+M15,no,-0.04,theories/current/orca-side.md,"46% of the rolls go by the left (95% from 36 to 57%, 16 tags, 298 rolls, p = .52)",
+M16,yes,0.57,theories/current/scan-step.md,"it held by the rule (−0.57, p = .003), but one whale of the three carries it",
+M17,no,0.01,theories/failed/slow-click-climb.md,"1.23 against 1.22 m/s, one-sided p .42.",
+M18,no,0.5,theories/failed/coda-then-slower.md,"0.5% slower on average, 9 of 17 slower, one-sided p .44.",
+M19,no,,theories/failed/coda-then-hunt.md,"13 hunts started just below a coda of the same whale, 8.5 were expected by accident (one-sided p .074, the plan asked for .05).",
+M20,no,0.96,theories/current/fast-call-deeper.md,the caller was deeper within a minute after 5 of 5 fast starts and 1 of 6 slower ones (one-sided p .013),"called inconclusive: the frozen program gives 4 of 5, p .067, and the result hangs on the start of a grid"
+M21,no,0.10,theories/failed/fast-call-below.md,"on 6 of 11 trips, after a slower start on 4 of 8 (one-sided p .61)",(6/11 - 4/8)/(.76 - .30)
+M22,no,0.747,theories/failed/coda-then-stays.md,| **1** | **3.95** | **.081** |,1 - 1/3.95
+M23,no,0.007,theories/failed/come-closer.md,+.007 for whale A (p = .44),the planned cue did not find the feeding; a cue chosen afterwards gives -.084
+M24,no,0.006,theories/failed/come-closer.md,It gave +.006 m/s for all whales (p = .45),the same
+M25,yes,0.64,theories/current/step-norway.md,"slope **−0.64** (95% from −0.82 to −0.51), on **5 of 5 tags**, one-sided p = .002","corrected in review; as frozen -0.45, p .0015"
+M26,no,-0.003,theories/failed/look-ahead.md,"it did not hold: −0.003 (95% from −0.033 to +0.028, p = .54)",
+M27,no,,theories/failed/together-again.md,| **Within 60 s (decides)** | **19** | **14.3** | **.13** |,the page gives no share of due departures
+M28,no,-1.74,theories/failed/towards-buzz.md,"| **Three other dates, which decide** | 484 | **−1.74** | −4.19 to +0.75 | **.92** | +0.56 |",
+M29,no,-1.2,theories/failed/weekend.md,"| +1.2% (−7.1 to +10.3) | **.59**, one-sided for fewer |",
+M30,,,experiments/exchange-state/plan-new-tags.md,,waits for new tags
+M31,no,-0.012,theories/failed/size-pace.md,"| **Systematic, within a date (main)** | 439 | 38 | **−0.012** | **.594** | .414 | **.016** |",
+M32,no,1.08,theories/failed/buzz-next-move.md,"| Buzzes, leaves the surface sooner | .22 | .43 |",
+M33,no,0.97,theories/failed/hawaii-pause.md,"**70 starts against 76.4, ratio 0.97 (0.74 to 1.27)**",
+M34,no,,theories/current/next-move.md,"(+.020 bits, p = .09; corrected +.008, p = .14)",the page gives bits and no odds
+M35,no,-0.2,theories/failed/shorter-rest.md,"rested **0.2 minutes more** (95% range −0.5 to +0.9, p = .58 in both comparisons)",
+M36,no,1.19,theories/current/near-join.md,"| 3.58 (1.88 to 6.83) | **1.19 (0.63 to 2.25)**, 20 and 40 pairs | **Undetermined** |",
+M37,,,theories/current/near-join.md,,"by the plan it counts only if joining is found, and that was not"
+M38,no,1.16,theories/current/gulf-codas.md,"1.16 times as often (0.93 to 1.45), 127 and 258 pairs","two judges accepted a quarter of the calls in the table, so the table may be the reason"
+M39,yes,30,theories/current/tide-depth.md,"| **2017 to 2018 and 2019 to 2020, planned test** | **+30 (3 to 57)** | 761, 2,372, 127 |",
+M40,,,experiments/adeon-coupling.md,,closed without a score

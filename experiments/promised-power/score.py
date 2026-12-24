@@ -3,7 +3,7 @@
 score.py table          the promise read from every row of promises.csv
 score.py power          what this comparison can see; uses the promises only
 score.py check REPO     every quote stands in its plan at the commits of heads.txt
-score.py order REPO     every promise is older than its outcome
+score.py order REPO     which promises stood in the plan before its outcome was there
 score.py main [FILE]    merged plans: passes, the cut, the size that came back
 score.py open [FILE]    open pull requests, with the cut taken from the merged plans
 
@@ -12,6 +12,7 @@ FILE is outcomes.csv if not named.
 Only the standard library. The rules are written out in plan.md.
 """
 import csv, math, os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from statistics import NormalDist, median
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -277,34 +278,30 @@ def open_(name='outcomes.csv'):
     say('the test of #2005', [x for x in everything if not decides(x[0])])
 
 
-def first_commit(repo, head, path, quote):
-    """the oldest commit in which a file holds a quote; follows renames"""
-    log = git(repo, 'log', '--follow', '--name-only', '--format=@%H', head, '--', path)
-    old = None
-    for part in log.split('@')[1:]:
-        c, *f = part.split()
-        if f and flat(quote) in flat(git(repo, 'show', f'{c}:{f[0]}')):
-            old = c
-        elif old:
-            break
-    return old
+def versions(repo, head, path):
+    """commits that touched a file, oldest first"""
+    return git(repo, 'log', '--reverse', '--format=%H', head, '--', path).split()
+
+
+def place(repo, head, r, o):
+    """version of the plan in which the promise first stands, of how many, and if the outcome was there"""
+    v = versions(repo, head, f"experiments/{r['plan']}")
+    for n, c in enumerate(v, 1):
+        if flat(r['quote']) in flat(git(repo, 'show', f"{c}:experiments/{r['plan']}")):
+            return n, len(v), c[:9], flat(o['quote']) in flat(git(repo, 'show', f"{c}:{o['where']}"))
 
 
 def order(repo, name='outcomes.csv'):
-    h, out, bad = heads(), {o['id']: o for o in rows(name)}, 0
-    for r in rows('promises.csv'):
-        o = out.get(r['id'])
-        if not o or o['passed'] not in ('yes', 'no'):
-            continue
-        c = h['main' if r['sample'] == 'main' else r['pr']]
-        a = first_commit(repo, c, f"experiments/{r['plan']}", r['quote'])
-        b = first_commit(repo, c, o['where'], o['quote'])
-        older = a and b and a != b and not subprocess.run(
-            ['git', '-C', repo, 'merge-base', '--is-ancestor', a, b]).returncode
-        if not older:
-            bad += 1
-            print('order not shown:', r['id'], r['plan'], (a or 'no promise')[:9], (b or 'no outcome')[:9])
-    print(bad, 'rows whose promise is not shown to be older than the outcome')
+    """the promise must stand in a version of the plan at which the page did not yet hold the outcome"""
+    h, out = heads(), {o['id']: o for o in rows(name) if o['passed'] in ('yes', 'no')}
+    todo = [r for r in rows('promises.csv') if r['id'] in out]
+    with ThreadPoolExecutor(8) as ex:
+        got = list(ex.map(lambda r: place(repo, h['main' if r['sample'] == 'main' else r['pr']], r, out[r['id']]), todo))
+    for r, (n, of, c, there) in zip(todo, got):
+        if there or n > 1:
+            print('outcome already there:' if there else f'added in version {n} of {of}:', r['id'], r['plan'], c)
+    print(sum(n == 1 and not x for n, _, _, x in got), 'promises stand in the first version of the plan,',
+          sum(n > 1 and not x for n, _, _, x in got), 'were added later,', sum(x for *_, x in got), 'came with the outcome')
 
 
 if __name__ == '__main__':
