@@ -212,8 +212,7 @@ def run_circular_shift_null(df: pd.DataFrame, obs_dmse: float, n_perm: int = SHI
     return {"median_null_dmse": float(np.median(null_dmses)), "p95_null_dmse": float(np.percentile(null_dmses, 95)), "p_shift": p_shift}
 
 
-def run_analysis(data_dir: Path) -> dict:
-    clicks = load_clicks(data_dir / "clall.txt")
+def build_opportunities(clicks: dict[str, tuple[np.ndarray, np.ndarray]], limits_before_filter: bool = False) -> pd.DataFrame:
     rows = []
     for pair_id, (a, b, off, d) in enumerate(PAIRS):
         ta, za = clicks[a]
@@ -230,8 +229,12 @@ def run_analysis(data_dir: Path) -> dict:
         tb_c, zb_c = drop_shared(tb_aligned, zb, ta, tol=0.15)
         if len(ta_c) < 10 or len(tb_c) < 10:
             continue
-        t0 = max(float(ta_c[0]), float(tb_c[0]))
-        t1 = min(float(ta_c[-1]), float(tb_c[-1]))
+        if limits_before_filter:
+            t0 = max(float(ta[0]), float(tb_aligned[0]))
+            t1 = min(float(ta[-1]), float(tb_aligned[-1]))
+        else:
+            t0 = max(float(ta_c[0]), float(tb_c[0]))
+            t1 = min(float(ta_c[-1]), float(tb_c[-1]))
         n_bins = int((t1 - t0) // BIN_S)
         if n_bins < 2:
             continue
@@ -245,6 +248,7 @@ def run_analysis(data_dir: Path) -> dict:
                     irr_b, med_lg_b, med_z_b, dz_b = fl[k]
                     irr_bn, _, _, _ = fl[k + 1]
                     irr_afut = fs[k + 1][0] if (k + 1) in fs else math.nan
+                    irr_afut2 = fs[k + 2][0] if (k + 2) in fs else math.nan
                     rows.append({
                         "date": d,
                         "pair_id": pair_id,
@@ -252,20 +256,37 @@ def run_analysis(data_dir: Path) -> dict:
                         "bin": k,
                         "irr_A": irr_a,
                         "irr_Afut": irr_afut,
+                        "irr_Afut2": irr_afut2,
                         "irr_B": irr_b,
                         "med_log_ici_B": med_lg_b,
                         "med_z_B": med_z_b,
                         "dz_B": dz_b,
                         "irr_Bnext": irr_bn,
                     })
+    return pd.DataFrame(rows)
 
-    df = pd.DataFrame(rows)
+
+def run_analysis(data_dir: Path) -> dict:
+    clicks = load_clicks(data_dir / "clall.txt")
+    df = build_opportunities(clicks, limits_before_filter=False)
     primary = eval_lodo(df, "irr_A")
     shift_null = run_circular_shift_null(df, primary["dmse"])
 
     df_fut = df.dropna(subset=["irr_Afut"]).reset_index(drop=True)
     fut_past = eval_lodo(df_fut, "irr_A")
     fut_placebo = eval_lodo(df_fut, "irr_Afut")
+
+    # Post hoc strictly-future placebo A_{k+2}
+    df_fut2 = df.dropna(subset=["irr_Afut2"]).reset_index(drop=True)
+    fut2_past = eval_lodo(df_fut2, "irr_A")
+    fut2_placebo = eval_lodo(df_fut2, "irr_Afut2")
+
+    # Post hoc check: overlap limits set before shared-click removal (reproduces plan's 6,943)
+    df_pre = build_opportunities(clicks, limits_before_filter=True)
+    pre_primary = eval_lodo(df_pre, "irr_A")
+    df_pre_fut = df_pre.dropna(subset=["irr_Afut"]).reset_index(drop=True)
+    pre_fut_past = eval_lodo(df_pre_fut, "irr_A")
+    pre_fut_placebo = eval_lodo(df_pre_fut, "irr_Afut")
 
     lodo_drop = {}
     for d in sorted(df["date"].unique()):
@@ -295,6 +316,15 @@ def run_analysis(data_dir: Path) -> dict:
         "shift_null": shift_null,
         "future_matched_past": fut_past,
         "future_matched_placebo": fut_placebo,
+        "posthoc_strictly_future_k2": {
+            "past_Ak": fut2_past,
+            "future_Ak2": fut2_placebo,
+        },
+        "posthoc_pre_filter_limits": {
+            "primary": pre_primary,
+            "matched_past_Ak": pre_fut_past,
+            "matched_concurrent_Ak1": pre_fut_placebo,
+        },
         "leave_one_date_out": lodo_drop,
     }
 
@@ -343,6 +373,13 @@ def main() -> None:
     for d, v in sorted(p["by_date"].items()):
         print(f"  {d} (n={v['n']:4d}): MSE0={v['mse0']:.6f}, MSE1={v['mse1']:.6f}, dMSE={v['dmse']:+.6f} ({v['rel']*100:+.2f}%), beta_A={v['beta_A']:+.5f}")
     print("Without 2019-08-29 (Norway):", res["leave_one_date_out"]["2019-08-29"])
+    f2p = res["posthoc_strictly_future_k2"]["past_Ak"]
+    f2f = res["posthoc_strictly_future_k2"]["future_Ak2"]
+    print(f"[POST HOC] Strictly future A_{{k+2}} subset (n={f2p['n']}): past A_k dMSE={f2p['dmse']:+.6f} ({f2p['rel_gain']*100:+.2f}%, p={f2p['p_exact']:.5f}) vs future A_{{k+2}} dMSE={f2f['dmse']:+.6f} ({f2f['rel_gain']*100:+.2f}%, p={f2f['p_exact']:.5f})")
+    prp = res["posthoc_pre_filter_limits"]["primary"]
+    prfp = res["posthoc_pre_filter_limits"]["matched_past_Ak"]
+    prff = res["posthoc_pre_filter_limits"]["matched_concurrent_Ak1"]
+    print(f"[POST HOC] Pre-filter overlap limits (n={prp['n']}): primary dMSE={prp['dmse']:+.6f} ({prp['rel_gain']*100:+.2f}%, p={prp['p_exact']:.5f}) | matched (n={prfp['n']}): past A_k {prfp['rel_gain']*100:+.2f}% vs concurrent A_{{k+1}} {prff['rel_gain']*100:+.2f}%")
 
 
 if __name__ == "__main__":

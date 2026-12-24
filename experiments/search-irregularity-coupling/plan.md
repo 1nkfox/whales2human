@@ -61,3 +61,9 @@ Leave-One-Date-Out (LODO) ridge regression (`lambda = 1.0`, features standardize
 ## Verification
 
 Write a primary scorer (`experiments/search-irregularity-coupling/score.py`, NumPy/pandas) with `--self-test` and a completely independent pure-Python stdlib checker (`experiments/search-irregularity-coupling/check.py`, zero shared code, no NumPy/pandas) verifying SHA-256, directed opportunity count (`6,943`), LODO `ΔMSE`, and exact `p` to `< 1e-9`.
+
+## Dated post-review note (2026-12-24)
+
+- **Opportunity count (`6,943` vs `6,958`):** The blinded pre-scoring count (`6,943`) set the 30 s overlap limits `[t0, t1]` from the aligned click streams *before* shared-click removal, whereas `score.py` and `check.py` set `[t0, t1]` *after* shared-click removal (`6,958` opportunities). Both variants are now reported in `score.py`: pre-filter limits give primary `+2.24%` (*p* = .00391) and matched past `+2.43%` vs concurrent `+24.16%`, so the verdict (`NOT_SUPPORTED`) is unchanged.
+- **Offline filter note:** The `±0.15` s cross-tag shared-click screen is an offline whole-recording filter (not strictly prediction-time causal at bin boundaries).
+- **Post hoc addition:** Committed the strictly-future `A_{k+2}` check (`n = 6,575`) to `score.py` as post hoc.
