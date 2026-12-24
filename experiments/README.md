@@ -53299,3 +53299,19 @@ python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cu
 ```
 
 Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
+
+## A hidden change in the listeners of T-2038
+
+[T-2748 result](../theories/current/slow-two-ways.md) · [Plan](slow-two-ways/plan.md), version 4 frozen in `c53d94d9c` · [Failed versions](slow-two-ways/trials.txt). Reads the tables of [Slow clicks and hunting whales](#slow-clicks-and-hunting-whales) in `slow-listeners/` and checks their SHA-256. Standard library only, tested with Python 3.13. No manual step.
+
+```sh
+cd experiments/slow-two-ways
+python3 -I ways.py count ../slow-listeners 2023
+python3 -I ways.py score ../slow-listeners 2023                 # the season of the plan
+python3 -I ways.py score ../slow-listeners 2022 2024 --frozen   # 7 s, the test
+python3 -I recount.py ../slow-listeners 2022 2024               # 8 s, a second program from the plan text
+python3 -I ways.py plant ../slow-listeners 2022 2024 --frozen   # reactions put in by hand
+python3 -I toy.py                                               # an hour, six kinds of made-up tables
+```
+
+Expected: the test gives **-0.0124 (-0.0321 to +0.0051)** over 611 cases and "open" ([test](slow-two-ways/test.txt)); 2023 gives +0.0038 (-0.0232 to +0.0266) over 311 cases ([output](slow-two-ways/development.txt)). Output of the earlier versions: [1](slow-two-ways/development-v1.txt), [2](slow-two-ways/development-v2.txt), [3](slow-two-ways/development-v3.txt); [`v1_null.py`](slow-two-ways/v1_null.py) scores version 1 with no reaction.
