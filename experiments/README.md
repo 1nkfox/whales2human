@@ -24923,6 +24923,8 @@ Date-average Brier losses for pooled, pair and run predictions are
 149 repeated pairs separately. The shuffle gives a .122 upper tail
 for improvement including the observed assignment.
 
+[T-2489](galapagos-edge-labels/README.md) uses the same catalogue to compare the mixed-label sensitivity of endpoint and interior code deletions.
+
 ## Opening shapes across areas and clans
 
 [T-680 plan](crossclan-plan.md) · [Report](../theories/current/crossclan.md).
