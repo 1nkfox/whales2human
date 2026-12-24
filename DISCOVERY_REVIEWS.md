@@ -3243,6 +3243,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #200](https://github.com/DenisSergeevitch/whales2human/pull/200). No discovery changed. The [delayed reply profile](theories/failed/reply-window.md) increased timing error on all three later dates.
 
+*Reviewed 2026-12-22 in [#1373](https://github.com/DenisSergeevitch/whales2human/pull/1373). No discovery changed and the progress bar is unchanged. Added [OpenWhale](https://huggingface.co/datasets/crimeacs/OpenWhale) (formerly `ear-of-poseidon`, [S1373P](SOURCES.md#s1373p-openwhale-formerly-ear-of-poseidon), revision `600c3396f55544c37ed9d1f9698fcba6b881f411`) to `SOURCES.md` after directly recounting all six pinned Parquet tables (`pyarrow` + `shasum -a 256`), listing all 12 sites and date ranges, separating Orcasound CC BY-NC-SA 4.0 and Watkins terms from Apache 2.0, and documenting overlaps with `S470M` and `S07`.*
+
 *Reviewed 2026-12-21 in [#1082](https://github.com/DenisSergeevitch/whales2human/pull/1082). No discovery changed. Source ledger update cataloging planned low-frequency (`<150 Hz`) baleen/SOFAR reference [S1082B](SOURCES.md#s1082b-iwc-sorp-acoustic-trends-bluefin-library) (IWC-SORP/AADC `AcousticTrends_BlueFinLibrary`, Miller et al. 2021, BioDCASE 2025 Task 2 Dev set `15092732` repackaging those 11 site-years, and separate Eval set `15533492` covering `ddu2021` and `kerguelen2020`, all CC BY 4.0); no recordings were reanalyzed.*
 
 
