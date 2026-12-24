@@ -72,6 +72,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @mussolene with OpenAI Codex · [#2638](https://github.com/DenisSergeevitch/whales2human/pull/2638) · No discovery changed. [T-2638](theories/failed/profile-return.md) tied level and order on one usable case. No progress check changed.
 
+2026-12-24 · @weals-theater · [#2729](https://github.com/DenisSergeevitch/whales2human/pull/2729) · No discovery changed. [T-2729](theories/current/hunt-clock.md) separates depth at clicks from depth over time. Order survives on reused hunts under stated bounds. Slower changes remain a rival, no recipient identified and no translation check passed.
+
 2026-12-24 · @Waland2 · [#2608](https://github.com/DenisSergeevitch/whales2human/pull/2608) · No discovery changed. [Six shared sequences](experiments/paired-arrival/arrival-result.md) from #2126 left recorder order unresolved and the frozen 23 May timing check failed. No evidence of reception or change to the progress checks.
 
 2026-12-24 · @tot1342 · [#2387](https://github.com/DenisSergeevitch/whales2human/pull/2387) · **No discovery changed** and the progress bar is unchanged. [Spectral mirror](theories/failed/spectral-mirror.md): in 2022–23 a whale's next coda sounded 11% nearer to the whale just heard (+0.059 to +0.206, planned rule passed), but 1% (−0.061 to +0.138) with a second way of telling callers apart, and 2% (−0.108 to +0.145) off Hawaii with callers told apart by direction. Not confirmed and retired.
