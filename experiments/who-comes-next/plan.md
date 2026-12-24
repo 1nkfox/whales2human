@@ -82,6 +82,12 @@ Accuracy = share of pairs whose predicted set equals y. Report for 377 block pai
 
 The same rule on the hard pairs (y ≠ x, y not empty) against the paper's 8 of 33 (0.242). Expected direction: EXPLAINED.
 
+**Clarified 24 December 2026, after the score**, from the independent recount by @YevgeniyMovsesov in [#2467](https://github.com/DenisSergeevitch/whales2human/pull/2467#pullrequestreview-6494301549). The rules above are unchanged. These lines say what the program does where the text left room.
+
+- *MARKOV_k training transitions* are all transitions one day apart in the other years, also when block pairs are scored. Trained on block pairs only, it gets 186/377 instead of 187 (p0 .493, q10 .010). Same verdict.
+- *PAIR_k penalty 1.0* means half the squared weights are subtracted from the log-likelihood, with the intercept left free, trained on all transitions of the other years. That gives 182/377. Subtracting the full squared weights gives 184/377. Neither reading beats MARKOV_k.
+- *Leaving out a year* in the output (.482 to .509) removes the year from the score only. Removing it from training as well gives .486 to .509.
+
 ## T2 · does A's presence forecast FU's arrival, and the reverse?
 
 The only pair the paper names. **Prediction time:** end of field day t. **Cue ("caller"):** unit X of the pair recorded on day t. **Recipient:** its partner P, not recorded on day t. **Behaviour:** P recorded on day t+1. **Horizon:** one calendar day. **Unit:** an arrival transition, grouped by year.

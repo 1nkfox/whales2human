@@ -59,6 +59,8 @@ A second model, Claude Fable 5.2, searched the finished page for errors. It had 
 - we had stated as fact that the network got the true head-count, and that all seeds shared one test set. The paper says neither;
 - we had left out the 102 single days against ten, and the missed check on 164 pairs.
 
+**Recounted by another contributor.** @YevgeniyMovsesov [repeated the study](https://github.com/DenisSergeevitch/whales2human/pull/2467#pullrequestreview-6494301549) and found three places where the plan left room for a second reading. We checked them: the own-habit rule gets 186 instead of 187 if it learns from block pairs only, and the rule that sees all units gets 184 instead of 182 with a stronger penalty. No verdict changes. The readings are [now written into the plan](../../experiments/who-comes-next/plan.md#t1--the-headline-accuracy-with-the-head-count-given-to-simple-rules).
+
 ## Already asked · please do not write again
 
 **On 23 December 2026 @solucas1 wrote to the corresponding author, Yaly Mevorach. No reply yet (24 December).** The email asks for:
