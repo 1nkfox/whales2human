@@ -14,17 +14,20 @@ Owner @abarsegov, with a Claude Code agent. @siriusfreak rebuilt the first two p
 
 ## The test
 
-Four hydrophones on the sea floor tell the direction of every click. A **whale** is a direction with hunting clicks. A **start** is a minute without clicks and then at least 25 s of clicking in the next one, a **stop** is the reverse. Chance is what other recordings of the same recorder and length give.
+Four hydrophones on the sea floor tell the direction of every click. A **whale** is a direction with hunting clicks. A **start** is a minute without clicks and then at least 25 s of clicking in the next one, a **stop** is the reverse. Chance in the first test is the other whale's start or stop put anywhere in the recording, every moment alike. In the second test and in the count of likely hunts it is put where the starts or stops of other recordings of the same recorder and length lie.
 
 | Pairs within a minute beyond chance, for 100 events | 2023, where the plan was made | 2022 and 2024 to 2025, [first test](../../experiments/start-stop/plan.md) | 30 other deployments, [second test](../../experiments/start-stop/others-plan.md) |
 | --- | --- | --- | --- |
 | Start, then another whale's start | -0.3 (-1.9 to +1.3) | **+0.2 (-0.6 to +1.1)** | **+1.4 (+0.6 to +2.3)** |
 | Stop, then another whale's stop | -0.1 (-1.4 to +1.2) | **+0.5 (-0.5 to +1.6)** | **+1.0 (+0.3 to +1.8)** |
 | Stop, then another whale's start | +0.2 (-1.0 to +1.8) | **+1.9 (+0.8 to +2.9)** | **+0.4 (-0.1 to +0.9)**, more than 30 degrees apart |
+| Start, then another whale's stop, the control of the second test | | | **-0.8 (-1.4 to -0.2)**, more than 30 degrees apart |
 
 Our rule called whales independent if the whole interval lies within 3 in 100. All of these do. Two results were above 0 and needed a second look.
 
 **A start after a stop.** In the first test it was small but real. Do whales take turns? We froze a second plan for the 30 deployments that had played no part. It would have found 1 follower in 100 stops in 78% of trials. **Not confirmed**, and dropped.
+
+**The control came out a little below 0.** After one whale starts, others stop slightly less often than chance: -0.8 in 100 (-1.4 to -0.2). If a loud whale hid a faint one, or a third thing moved both, it would have been above 0 like the other order. So neither shows here. Why it is below 0 we do not know. It lies within our 3 in 100.
 
 **Common starts and stops in the second test.** They [come from whales 13 to 14 degrees apart](../../experiments/start-stop/twice.txt), the smallest angle our count allows. There one crowded direction spills into the next. Beyond 20 degrees nothing is left: -0.1 (-0.8 to +0.6) and -0.5 (-1.1 to +0.1). We looked at this after the score.
 
@@ -39,8 +42,11 @@ After the scores we therefore kept only events with **two minutes without a sing
 | Start, then another whale's start | 223 | 232 | -0.2 (-1.0 to +0.6) |
 | Stop, then another whale's stop | 230 | 257 | -0.7 (-1.5 to +0.0) |
 | Stop, then another whale's start | 288 | 241 | +1.3 (+0.4 to +2.1) |
+| Start, then another whale's stop | 303 | 245 | **+1.7 (+0.8 to +2.5)** |
 
-**The last row is mostly one whale counted as two.** A whale that swims past leaves one direction and turns up in the next. At 20 to 40 degrees, 69% of such pairs have the same loudness within 1 dB, against 29% when the start comes before the stop. At 40 to 90 degrees nothing is left. At 90 to 180 degrees there are 80 pairs against 59. That is one of twenty numbers we looked at, and we do not build on it.
+**The largest excess is in the last row, and it is close by.** Beyond 20 degrees it turns round: 145 pairs against 171. So all of it lies between 13 and 20 degrees, where one crowded direction spills into the next and a whale that crosses the line seems to begin in one and end in the other. We count it as a limit of the measure, not as an answer between whales.
+
+**A start after a stop: one whale counted as two may explain part of it, the rest is open.** A whale that swims past leaves one direction and turns up in the next. The excess is 47 pairs. Of these 14 lie at 13 to 20 degrees and 11 at 20 to 40 degrees. There 69% of such pairs have the same loudness within 1 dB, against 29% when the start comes before the stop. At 40 to 90 degrees 1 is left. The other 21 lie at 90 to 180 degrees, 80 pairs against 59. That is one of twenty numbers we looked at, and we do not build on it.
 
 @lwroo [looked closer](https://github.com/DenisSergeevitch/whales2human/pull/2069): the excess lies 20 to 55 seconds after the stop, 57 pairs against 29 before it. **One whale that passes over the recorder does not explain the excess.** It would have to be high above the horizon to swing so far so fast. These are low, 5 degrees in the middle, as in other recordings (6), and no more alike in level (25% within 1 dB, 28% in other recordings). So they are probably two whales, or one whale and a false direction.
 
