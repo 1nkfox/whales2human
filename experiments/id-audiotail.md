@@ -19,8 +19,8 @@ Adding the late window alone gives +34.87 points over chance. Adding it to the i
 
 ## Local verification
 
-[Code](id_audiotail.py) · [Pair results](id-audiotail-pairs.csv) · [Panel summaries and omissions](id-audiotail-summary.csv). Inputs from audiochannel 1c8781c79 and audiopairs c498ef2b1 are digest checked. The script verifies original profile and level scores for every pair.
+[Code](id_audiotail.py) · [Pair results](id-audiotail-pairs.csv) · [Panel summaries and omissions](id-audiotail-summary.csv). Inputs from audiochannel 1c8781c79 and audiopairs eff5c0781 are digest checked. The script verifies original profile and level scores for every pair.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiotail.py ../inputs ../research-id-audiochannel/experiments ../research-id-audiopairs/experiments/id-audiopairs-pairs.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiotail.py ../inputs experiments experiments/id-audiopairs-pairs.csv
 ```

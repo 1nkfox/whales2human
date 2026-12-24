@@ -49,6 +49,8 @@ Crops can overlap, and each cohort covers one date.
 
 [Earlier-window control](id-audiobackground.md) on 231 matched comparisons across six episodes gives 92.97% with pulses versus 56.93% with windows 30 ms earlier. Unmarked signals may remain.
 
+[Equal-length windows](id-audiotail.md) give 91.98% early and 84.87% late at common lags. The late profile does not reliably improve on received level. These windows cannot separate direct arrivals from reflections.
+
 ## Replay
 
 [Plan c66cc74e8](id-audiochannel-plan.md) · [Code](id_audiochannel.py)
