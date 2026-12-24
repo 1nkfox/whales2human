@@ -571,6 +571,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #34](https://github.com/DenisSergeevitch/whales2human/pull/34). No discovery changed. A [tempo-following test](theories/failed/rubato-following.md) (T-34) did not detect an advantage for the heard coda over the other voice's later coda on six Dominica dates; weak or mutual following is still possible. Its run on the 2023 birth encounter is a [descriptive check on annotation lanes](theories/failed/rubato-following.md#descriptive-check-on-annotation-roles-the-2023-birth-encounter), not a replication: `SegmentWhale` is rebuilt from timing, not caller identity. None of the four [launch findings](LOG.md#launch) changes.*
 
+2026-12-24 · @SeiOkami · [#2390](https://github.com/DenisSergeevitch/whales2human/pull/2390) · No discovery changed. [T-1645 photo-clock follow-up](experiments/photo-encounter-clock/README.md) found a 45.45-point gap between calendar-date pairing and photo encounter corroboration on 30 multi-encounter dates. This qualifies the date proxy for reuses of co-sighting records.
+
 *Reviewed 2026-12-22 in [#1244](https://github.com/DenisSergeevitch/whales2human/pull/1244). No discovery changed. [Onset and form](theories/failed/onset-and-form.md) uses spent observations. Joint prediction failed. No new check on the progress bar.*
 
 *Reviewed 2026-12-20 in [PR #8](https://github.com/DenisSergeevitch/whales2human/pull/8). No discovery changed. The [fixed adjustment to another voice](theories/failed/quarter-step.md) worsened the next opening forecast: on 282 recorded returns, equal-date mean absolute error was 34.47 ms versus 28.58 ms for the baseline and 24.57 ms for repeating the wearer’s previous opening gap.*
