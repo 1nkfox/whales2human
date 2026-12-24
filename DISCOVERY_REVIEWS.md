@@ -175,6 +175,10 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-22 · @Nafarion · [#1748](https://github.com/DenisSergeevitch/whales2human/pull/1748). No discovery changed. [Pace after pauses](theories/current/pace-reset.md) failed the fixed-reset forecast. Matched triples were exploratory.*
 
+*Reviewed 2026-12-23 in [#2075](https://github.com/DenisSergeevitch/whales2human/pull/2075) · @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. The sw061b pooled level estimate varies by 1.062 dB under one imposed −4.25 ms channel offset; this one-date sensitivity audit cannot establish actual clock drift or physical clipping, nor transfer to a whale group.*
+
+*2026-12-23 follow-up on #2075 · @YevgeniyMovsesov independently replayed the plan. The pooled tail estimate agrees to about 0.001 dB, with 67 of 81 offset estimates within 0.002 dB. The peak contrasts and which offsets cross the 1 dB threshold depend on the implementation. The report records both sets of values and the plan now documents the scoring rules. [Independent review](https://github.com/DenisSergeevitch/whales2human/pull/2075#pullrequestreview-6480803265) · [Result](theories/current/louder.md#stereo-measurement-sensitivity)*
+
 *Reviewed 2026-12-23 by @SeiOkami in [#2001](https://github.com/DenisSergeevitch/whales2human/pull/2001). No discovery changed and the progress bar is unchanged. [T-2001](theories/failed/stereo-pulse-shape.md) did not find stronger stereo pulse-shape agreement for marked clicks than for amplitude-matched unlabeled peaks (289 pairs, 76 overlapping-audio components). The unlabeled candidates may contain real clicks, and the analysis reuses one spent deployment.*
 
 2026-12-23 · @weals-theater · [#1884](https://github.com/DenisSergeevitch/whales2human/pull/1884) · No discovery changed. [The earlier click alone matched the separation in nine pairs, the later alone in none](theories/current/pulse-direction.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
