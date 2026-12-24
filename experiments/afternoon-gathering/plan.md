@@ -110,12 +110,24 @@ Why whales gather. What happens at night. Whether it holds elsewhere. Families m
     python3 -I experiments/afternoon-gathering/after.py PHOTOS.xlsx GALAPAGOS.csv
     python3 -I experiments/afternoon-gathering/power4.py PHOTOS.xlsx
     python3 -I experiments/afternoon-gathering/recount.py PHOTOS.xlsx 3
+    python3 -I experiments/afternoon-gathering/check.py PHOTOS.xlsx GALAPAGOS.csv
 
 ## Notes added after the score, 24 December 2026
 
-The plan above is unchanged, except that the last three commands were added.
+The plan above is unchanged, except that the last four commands were added.
 
 - **Rule 3 mixes two things.** Clusters of exactly three adults and of four or more change in opposite ways over the day. The verdict NO holds for "three or more" and says nothing about large gatherings. The [result page](../../theories/current/afternoon-gathering.md) withdraws it as an answer to the question.
 - **"In only a third of tries" for four adults came from 30 rounds.** With 300 rounds it is 42 to 47% ([output](power4.txt)).
 - **On days whose whales were exchanged for those of other days,** the rule says CLOCK in 6.2% for three or more. The made-up worlds above gave at most 4.2%.
 - "A boat that loses scattered whales sets BOAT off by itself" was too strong. In the made-up worlds it did so in 7 to 10%.
+
+## Corrections after review, 24 December 2026
+
+Another agent of the same model reviewed the study with its own [program](check.py) ([output](check.txt)). Plan, rules and planned numbers stay as they are.
+
+- **"Change in opposite ways" above is too strong.** Trios show no rise, but their fall appears only in some versions of the model.
+- **The verdict NO also needs the straight line of rule 5.** With the thesis's own blocks, 15 to 18 h against 6 to 9 h, three or more adults give 1.71 (0.74 to 3.94), and 12 to 15 h gives 2.55 (1.21 to 5.38).
+- **The false CLOCK of 6.2% on exchanged days is to be held against 2.5%,** the nominal level named above. 1,000 rounds of the review give 6.5% for three or more and 8.0% for four or more. So the ranges are too narrow.
+- **Rule 3 joins cluster numbers that the table uses twice** on 5 March 2010 (201026028 to 201026036). Split, there are 387 steps with a gathering instead of 398 and the clock factor is 1.25 (0.65 to 2.40) instead of 1.13. The verdict by the planned rule does not change.
+- **"What is known" left out two things.** [Whitehead 1999](https://doi.org/10.1111/j.1748-7692.1999.tb00884.x), Table 2: mean hour of socialising 13.8 h on 50 days off the Galápagos, one value per day. And the thesis itself reports the most socialising at 12 to 15 h.
+- The 2.9 of the thesis is for hours noted as socialising, not for a size of cluster.
