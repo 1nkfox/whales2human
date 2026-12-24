@@ -2767,6 +2767,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1926 · Time or number of clicks in a hunt](click-budget/README.md)
 
+[T-1530 and T-1751 · Caller numbers followed by conversation](by-conversation/README.md)
+
 [T-2498 · The beat of resting humpbacks](hump-heart/README.md)
 
 [T-2479 · One rule for the sides of whales?](side-rule/README.md)
@@ -2795,11 +2797,15 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2244 · Can a reader get every number of our discovery pages?](discovery-numbers/README.md)
 
+[T-2602 · Can a reader tell from the page what the shuffle kept fixed?](shuffle-text/README.md)
+
 [T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it) · [The fourth text, #1452](plan-gaps/readers-1452.md#repeat-it) · [The same sensor fault in other studies](plan-gaps/pressure-fault.md#repeat-it)
 
 [T-2460 · Do our result pages report what their plans promised?](plan-kept/README.md)
+
+[T-2598 · Plans written after the rule on methods: 16 recalculated from the text](text-after-rule/README.md)
 
 [T-1541 · Do our pages say what the cited papers say? 64 statements read against their papers](source-quotes/README.md)
 
@@ -23052,6 +23058,8 @@ The first uses controls only. Expect `S = 0.0854` on all dates, `S = 0.0971` wit
 
 [Plan](w04-fifth-click-plan.md) · [analysis](w04_fifth_click.py) · [separate check](w04_fifth_click_check.py) · [result](../discoveries/fourth-click-fifth.md).
 
+With `--starts 20` the first command below gives the primary interval for twenty random starts in under a minute: lower end 2.7 to 3.2, and 1.1 to 1.3 for the dates from 2005 on. It also prints the shortest fourth gaps, 29.79 ms in one Pacific call and at least 46 ms in all others.
+
 Uses both [S01](../SOURCES.md#s01-dominica-dialogues) CSVs, the [S28V](../SOURCES.md#s28v-caribbean-repertoires) workbook, the [S05](../SOURCES.md#s05-birth-encounter) CSV and the [S02](../SOURCES.md#s02-pacific-codas) Pacific table. The analysis checks their SHA-256. Standard library only, tested on Python 3.11.0, under a minute for each command.
 
 ```sh
@@ -42238,11 +42246,13 @@ python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.
 python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test rare_invites --link .3 --shared 1
 python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test rare_invites --effect .693 --shared 1
 python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test matched_repeats --shared 1 --worlds 1000 --gain-only
+python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test regularity_following --shared 1 --worlds 10000 --gain-only
+python3 -I experiments/reply_power_controls.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test ending_following --shared 1
 python3 -I experiments/reply_power.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --test matched_repeats --effect .693 --shared 1 --worlds 1000 --slopes
 python3 -I experiments/reply_power_check.py "$D/S01/sperm-whale-dialogues.csv" rare
 ```
 
-The list of tests is at the top of the script. The first line takes seconds. The others take about a minute for small tests and up to several minutes for large ones, so run tests side by side with `OPENBLAS_NUM_THREADS=1`. Expect gain −0.00069 for `rare_invites`, SUPPORT in 59 of 60 worlds at .3 and 59 of 60 with doubled odds, and 29 and 28 of 30 from the check. The `--gain-only` line (no shuffles, seconds) gives 47 of 1000 and 3 of the first 60. The `--slopes` line (yes/no tests only, seconds) gives a real coefficient of +0.180 and 2 of 1000 worlds as low, and +0.695 and 506 without 2015-03-02. The first, withdrawn design is the version of the script at `22b363513`.
+The list of tests is at the top of the script. The first line takes seconds. The others take about a minute for small tests and up to several minutes for large ones, so run tests side by side with `OPENBLAS_NUM_THREADS=1`. Expect gain −0.00069 for `rare_invites`, SUPPORT in 59 of 60 worlds at .3 and 59 of 60 with doubled odds, and 29 and 28 of 30 from the check. The `--gain-only` line (no shuffles, seconds) gives 47 of 1000 and 3 of the first 60. With 10,000 worlds (up to two minutes) `regularity_following` gives 489. With `--worlds 3000 --calibration 3` it gives 151. The controls line gives 12 with the own controls and 42 with looser ones, in one to two minutes. The `--slopes` line (yes/no tests only, seconds) gives a real coefficient of +0.180 and 2 of 1000 worlds as low, and +0.695 and 506 without 2015-03-02. The first, withdrawn design is the version of the script at `22b363513`.
 
 ## Fair chance
 
@@ -47240,7 +47250,7 @@ python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv" --reading dat
 python3 -I experiments/odd_calls_review.py caribbean "$D/S28V/rsos211737_si_002.xlsx"
 ```
 
-Expect 2,524 calls with 0.205 against 0.098, 2,444 with 0.198 against 0.096, and for the cuts excesses of 0.260, 0.168, 0.303 and 0.079.
+Expect 2,524 calls with 0.205 against 0.098, 2,444 with 0.198 against 0.096, and for the cuts excesses of 0.260, 0.168, 0.303 and 0.079. `odd_calls_review.py` takes `pacific`, `dominica` and `mediterranean` with their tables too, for the other rows of that table on the page: 0.099, 0.098, 0.096 and 0.089 for the Pacific in about three minutes. `--days 20` gives the rows by unfamiliar days for each table (0.134, 0.143 and 0.070 for the Pacific), `--limit .1` and `--limit .2` the other limits of likeness (0.168 against 0.079 and 0.196 against 0.123), and `--deals 60` the sixty splits.
 
 Expect excess means of 0.260 and −0.002. The check uses the first way of splitting the dates and gives 711 calls with 0.368 and 521 calls with 0.056.
 
@@ -51940,6 +51950,28 @@ python3 -I experiments/overlap-suite/core.py --selftest
 python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
+
+## Falling silent together
+
+[T-2599](../theories/current/joint-silence.md) asks whether hunting whales of the Gulf of Mexico stop clicking together. [Plan](joint-silence/plan.md). Python 3.11+ and NumPy (2.5.5 tested), for the noise also SciPy and soundfile. The inputs are tables of [#2560](https://github.com/DenisSergeevitch/whales2human/pull/2560), kept outside the checkout in a folder `$D`.
+
+```sh
+B=https://raw.githubusercontent.com/DenisSergeevitch/whales2human/eed6ecf1f14bfc1aa59ae4d3f09a69bfe5494892/experiments/gulf-pace
+P=$PWD/experiments/joint-silence; S="canyon2018 rest2018 canyon2019 slope2019"
+mkdir -p "$D" && (cd "$D" && awk '{print $2}' "$P/inputs.sha256" | while read f; do curl -fsSLO "$B/$f"; done && shasum -a 256 -c "$P/inputs.sha256")
+for s in count score; do python3 $P/joint_silence.py $s "$D" $(echo $S); done    # count.txt, output.txt: +8.0 (-0.7 to +16.9), p 0.002, 87 of 254, 66.7 expected
+python3 $P/checks.py "$D" $(echo $S)     # checks.txt
+python3 $P/fits.py "$D" $(echo $S)       # fits.txt
+python3 $P/recount.py "$D"               # recount.txt, the second program: +7.59 (-2.26 to +16.93), 82 of 243
+python3 $P/noise.py score $P/noise.csv   # noise.txt
+python3 $P/quiet.py "$D" $P/noise.csv $(echo $S)    # quiet.txt
+python3 $P/atrandom.py "$D" $P/noise.csv $(echo $S) # atrandom.txt, as many ends left out at random: +6.3 (+4.9 to +7.8)
+mkdir -p "$D/steps" && (cd "$D/steps" && awk '{print $2}' "$P/steps.sha256" | while read f; do curl -fsSLO "${B/eed6ecf1f14bfc1aa59ae4d3f09a69bfe5494892/7dd4861ca}/$f"; done && shasum -a 256 -c "$P/steps.sha256")
+python3 $P/even.py "$D" "$D/steps" $(echo $S)       # even.txt, without likely dolphins: +8.1 (-1.2 to +17.1), 86 of 251
+python3 $P/noise.py read "$D" new.csv $(echo $S)    # optional, fetches the pieces of sound again, about five minutes
+```
+
+Every program but the last takes a few seconds. No manual step.
 
 ## T-2580 · Smoothed seafloor-distance trace, click pace, and exploratory pitch mediation (`S744A`)
 
