@@ -1396,6 +1396,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
+[T-2142 · Withholding names with short histories](id-historyveto.md)
+
 [T-1641 · Single-receiver verification after a gap](id-longgap.md)
 
 [T-2141 · Shared audio in the multi-date verifier](id-pcmfolds.md)

@@ -2655,6 +2655,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1065](https://github.com/DenisSergeevitch/whales2human/pull/1065). No discovery changed. [T-1065](theories/current/spectrum-depth.md) — The [context check](experiments/depth-context/README.md) reverses the depth gain across dates with recent labels. Within-tag improvement cannot isolate pressure or establish a recipient response.*
 
+*Reviewed 2026-12-23 in [#2142](https://github.com/DenisSergeevitch/whales2human/pull/2142). No discovery changed. [T-2142](theories/failed/id-historyveto.md) The veto removed every correct answer for 5703.*
+
 *Reviewed 2026-12-22 in [#1641](https://github.com/DenisSergeevitch/whales2human/pull/1641). No discovery changed. [T-1641](theories/failed/id-longgap.md) Masked calls exceeded 5% on both additional sets.*
 
 *Reviewed 2026-12-23 in [#2141](https://github.com/DenisSergeevitch/whales2human/pull/2141). No discovery changed. [T-2141](theories/failed/id-pcmfolds.md) The joint exclusion was sensitive to a single reference choice.*
