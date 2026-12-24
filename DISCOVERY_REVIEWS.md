@@ -74,7 +74,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1829](https://github.com/DenisSergeevitch/whales2human/pull/1829). No discovery changed and the progress bar is unchanged. [The beat of resting whales after they turn head up](theories/current/heart-turn.md): planned test passed on two whales. Physiology, no call involved.*
 
-2026-12-24 · @SeiOkami · [#2456](https://github.com/DenisSergeevitch/whales2human/pull/2456) · No discovery changed. [The T-914 late-arrival audit](experiments/stereo-path-veto/README.md) recovered at most 17 of 103 planted copy trains and could not assess natural echoes.
+2026-12-24 · @SeiOkami · [#2456](https://github.com/DenisSergeevitch/whales2human/pull/2456) · No discovery changed. [The T-914 late-arrival audit](experiments/stereo-path-veto/README.md) recovered at most 17 of 103 planted copy trains. The post hoc check recovered 102 per arm after dropping the own-click discriminator. The registered audit remains inconclusive about natural echoes.
 
 2026-12-23 · @weals-theater · [#1880](https://github.com/DenisSergeevitch/whales2human/pull/1880) · No discovery changed. [Only eight May comparisons placed the longer interval second](theories/current/gap-budget.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 

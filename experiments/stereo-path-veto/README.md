@@ -24,6 +24,19 @@ Among recovered copies the joint verdict agreed with the assigned condition in 1
 
 Independent source locations or a synchronized additional receiver could identify real same-emission paths and allow the waveform ambiguity to be measured on a calibrated sample. Caller identities, reception and behavior were outside this test. The earlier T-914 result was left as reported.
 
+## Wrong-donor margin sensitivity
+
+After [owner review](https://github.com/DenisSergeevitch/whales2human/pull/2456#pullrequestreview-6489539697), rerun the same spent encounter with only the 0.04 wrong-donor margin removed. The candidate correlation, alternative-center separation, alternating folds, stereo-lag calculation, both echo-veto clocks and planted-recovery matching stay as registered. The margin is still computed. It no longer controls acceptance.
+
+Each planted arm recovers **102 of 103** known copies. **98 of 102** recovered varying-offset copies with an added right-channel delay exceed 4 µs and escape the echo veto with both reference clocks. No recovered shared-delay or fixed-offset copy meets both conditions. The real late search admits **29 trains across seven RECs**, with maximum separation **3.125 µs**. The pre-click search admits **none**. Both implementations reproduce these values.
+
+Without the margin, a late waveform can qualify even if it matches another accepted early click as well as its proposed donor. These admitted late trains therefore lack the own-click attribution the registered test required. This diagnostic explains the low recovery of planted copies under the full rule. The original verdict remains **inconclusive** on one spent encounter. The relaxed analysis gives no estimate of natural echo risk.
+
+```sh
+python -I -X utf8 experiments/stereo-path-veto/no_donor_margin.py S07_DIR S19A_CSV
+python -I -X utf8 experiments/stereo-path-veto/no_donor_margin.py S07_DIR S19A_CSV --check
+```
+
 ## Replay and credit
 
 [S07 WhAM](../../SOURCES.md#s07-wham-clips) is the 2025 release by Paradise et al. of DSWP audio, revision `a2e5d6dd02fc60343e1288c33314e14e8b7aa5be`, CC BY 4.0. Use WAVs 1204–1422, with 1390 used only for grouping. [S19A](../../SOURCES.md#s19a-retagged-deployment) is the retag by Assayag, Gero, Paradise and Diamant, revision `aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93`. Separate annotation terms are unclear. Both replays verify [the pinned inputs](../stereo-caller-label.sha256). Credit @egbred for the original [#914](https://github.com/DenisSergeevitch/whales2human/pull/914) rule and the [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) clip join, and @weals-theater for the [#83](https://github.com/DenisSergeevitch/whales2human/pull/83) PCM overlap component method. The original field recording team was the Dominica Sperm Whale Project. No source rows or audio are included.
