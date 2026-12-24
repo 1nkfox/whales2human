@@ -1,6 +1,6 @@
 # T-NNNN · The last hunting buzz of a dive is Type B more often than the motion before it predicts, but the start of the ascent may explain it
 
-**The published pattern is there, and it is not only the phase of the dive. What it adds beyond the ascent itself is not shown.** Zaffina and
+**The published pattern is there, and it is not only what the whale was doing before the buzz. What it adds beyond the ascent itself is not shown.** Zaffina and
 colleagues sort the feeding buzzes of tagged sperm whales into two kinds. They report that Type B, a longer build-up made at higher speed, is
 twice as likely as Type A to be the end of a dive. We suspected a plain reason: a whale at the end of a dive is already rising, and a rising
 whale is fast.
@@ -8,7 +8,7 @@ whale is fast.
 - **Known before the buzz:** of 172 last buzzes 112 were B. The whale's order, time, depth and vertical motion before the buzz predict 87. The
   excess of 14 points passed every rule we had fixed.
 - **Known after it too:** with the vertical motion after the buzz the forecast rises to 103. The 5 points left could be chance (p = .07). Our plan had
-  fixed the reading for this case: *the ascent began during the buzz*.
+  fixed the reading for an excess that goes away: *the ascent began during the buzz*. Ours shrank by two thirds and is not clearly gone.
 
 This is about one whale and its own next step. A buzz is a sonar sound for catching prey and not a call. We tested no listener.
 
@@ -42,7 +42,7 @@ whale the excess stays at 13.3 points or more, or 12.7 when the forecast is refi
 The p value counts all 1,048,576 ways to flip the sign of each whale's contribution.
 
 **Tried first on invented data**, 2,000 worlds each. Where the phase of the dive alone made both B and the ending, this verdict came up in at
-most 0.3%. In a world where the ascent begins during the buzz it came up in 70%, and knowing the motion after the buzz removed it.
+most 0.3%, and in 0.55% with nothing planted at all. In a world where the ascent begins during the buzz it came up in 70%, and knowing the motion after the buzz removed it.
 So the primary line alone cannot tell the last two explanations apart, and the third line is the one to read beside it.
 
 That third line has a limit of its own. Motion after the buzz is part of what "the end of a dive" means, so a real link would shrink there as well.
@@ -61,7 +61,8 @@ All with the state before the buzz known.
 
 For the 36 buzzes after which no click at all was heard before surfacing, the release has 29 B among 32 with a type (the preprint
 says 32 of 36, and we do not know which count is newer). The state before the buzz
-predicts 18.8. These carry a good part of the result: without them the primary excess is 9.7 points (p = .006), just under the 10 we had asked for.
+predicts 18.8. These carry a good part of the result: without them, counted after the independent check,
+the primary excess is 9.7 points (p = .006), just under the 10 we had asked for. With the motion after the buzz known too it is 4.0 (p = .09).
 
 ## After the score
 
