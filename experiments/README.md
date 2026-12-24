@@ -50635,6 +50635,26 @@ python3 -I $E/after_review.py "$D" leave 200               # 20 minutes, 3 proce
 
 The first program checks the SHA-256 of every file it reads. Expect `PLANNED SCORE 1183 24 14.6 +1.2 ( -1.0 to +3.5) p 0.050 -0.06 (-0.78 to +0.53) TOO SMALL TO MATTER`, 838 and 345 cases in the second and third count, `+0.5 ( -1.5 to +2.6) p 0.141` when trained on every minute, and `+59` for the beaked whales. Fixed seeds, no manual step. Files named after or review were made after the score.
 
+## Killer whale visits
+
+[T-2672](../theories/failed/killer-whale-visits.md) · [plan and later notes](killer-whale-visits/plan.md) · [reading the drawings](killer-whale-visits/read_plots.py), [output](killer-whale-visits/results/reading.txt) · [program](killer-whale-visits/visits.py), its [counts](killer-whale-visits/results/count.txt), [trials](killer-whale-visits/results/trials.txt) and [score](killer-whale-visits/results/score.txt) · [after the score](killer-whale-visits/after.py), [output](killer-whale-visits/results/after.txt) · [recount](killer-whale-visits/check.py), [output](killer-whale-visits/results/check.txt) · [review](killer-whale-visits/review_check.py), [output](killer-whale-visits/results/review_check.txt) · [after the review](killer-whale-visits/recheck.py), [output](killer-whale-visits/results/recheck.txt)
+
+Python 3.11 or newer with numpy, scipy and pillow, and `pdfimages` from poppler. The inputs are in [S2672G](../SOURCES.md#s2672g-gulf-of-alaska-recorders): the hourly table as `$T`, the four Gulf reports in the folder `$G`, the three Quinault reports in `$Q`, under the names in [inputs.sha256](killer-whale-visits/inputs.sha256). `$W` is an empty folder outside the repository. The programs do not check the hashes, so check them first.
+
+```sh
+E=experiments/killer-whale-visits
+python3 -I $E/read_plots.py $G $Q $W               # reading.txt, first
+python3 -I $E/visits.py $T $W count                # count.txt
+python3 -I $E/visits.py $T $W trials 280 2         # trials.txt, 2 minutes
+python3 -I $E/visits.py $T $W score                # score.txt
+python3 -I $E/after.py $T $W $G                    # after.txt
+python3 -I $E/check.py $T $W/bars.csv              # check.txt
+python3 -I $E/review_check.py $T $W $G             # review_check.txt, 2 minutes
+python3 -I $E/recheck.py $T $W $G 280              # recheck.txt, 2 minutes
+```
+
+Expect `no. visits 85 (mirror 77), weeks 63` and `+0.067 (-0.113 to +0.234)` from the score, `+0.074 (-0.105 to +0.249)` for the comparison days as the plan words them, and `answers {'yes': 0, 'no': 10, 'undecided': 30}` once doubtful days are moved. `after.py` prints a harmless warning to the error stream. Fixed seeds, no manual step. The axes of the drawings were set by hand once and are in the program.
+
 ## Dolphin buttons
 
 [T-2537](../theories/current/dolphin-buttons.md) · [plan](dolphin-buttons/plan.md) · [program](dolphin-buttons/score.py), its [counts](dolphin-buttons/check.txt), [made-up dolphins](dolphin-buttons/worlds.txt) and [score](dolphin-buttons/score.txt) · [after the score](dolphin-buttons/after.py), [output](dolphin-buttons/after.txt) · [recount by a second agent](dolphin-buttons/check.py), [output](dolphin-buttons/check-review.txt) · [added after its review](dolphin-buttons/revision.py), [output](dolphin-buttons/revision.txt) · [added after two more reviews](dolphin-buttons/after_reviews.py), [output](dolphin-buttons/after_reviews.txt). Python 3.11 or newer, standard library only. Input: the trial table of [S2537K](../SOURCES.md#s2537k-dolphin-button-trials), kept outside this repository.

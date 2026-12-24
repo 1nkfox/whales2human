@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Are sperm whale clicks rarer after killer whale calls begin? Needs numpy.
 
-  python3 -I visits.py HOURLY_CSV WORK count          counts only, nothing after the onset is read
+  python3 -I visits.py HOURLY_CSV WORK count          counts only: visits with sperm whales in the three hours
+                                                      before the first call, and also after the last call
   python3 -I visits.py HOURLY_CSV WORK trials N SEED  fake visits on days without killer whales
   python3 -I visits.py HOURLY_CSV WORK score          the planned score
+
+Only this text was changed after the score. Known faults, left as they ran: comparison hours 25 and 26 h away
+are taken although the plan says 2 days, and moved visits in the trials can land on each other. See plan.md, notes.
 """
 import csv, datetime as dt, os, sys
 import numpy as np

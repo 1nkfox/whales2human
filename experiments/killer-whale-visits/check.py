@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The main number again from the rules in plan.md, plain Python, no code shared with visits.py.
+"""The main number again, plain Python, no code shared with visits.py. Like visits.py it also takes comparison
+hours 25 and 26 h away, where plan.md says 2 days. review_check.py gives the number under both readings.
 python3 -I check.py HOURLY_CSV BARS_CSV"""
 import csv, sys
 from datetime import datetime as T, timedelta as dt

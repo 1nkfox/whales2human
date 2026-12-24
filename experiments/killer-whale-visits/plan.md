@@ -2,6 +2,8 @@
 
 Plan of 24 December 2026, @NikitaZhidkov with Claude Code. Committed before the score.
 
+**The text down to "Commands" is as it stood before the score (commit `64bcdf28b`). A review found gaps and faults in it. They are listed in the [notes at the end](#notes-added-after-the-score).**
+
 ## Question
 
 Killer whales sometimes attack sperm whales. Off Norway, researchers played killer whale sounds to five tagged male sperm whales. All four that were hunting clicked less or fell silent ([Curé and others 2013](https://doi.org/10.1038/srep01579)). Is the same seen when real killer whales pass a recorder on the sea floor? If so, we would have a natural case of a sound with a known meaning, and a yardstick for how a strong reaction looks on one microphone.
@@ -110,4 +112,62 @@ python3 -I read_plots.py GULF_REPORTS QUINAULT_REPORTS WORK
 python3 -I visits.py AllSites_HourlyBinaryData.csv WORK count
 python3 -I visits.py AllSites_HourlyBinaryData.csv WORK trials 280 2
 python3 -I visits.py AllSites_HourlyBinaryData.csv WORK score
+```
+
+## Notes added after the score
+
+24 December 2026, after a review by a second agent. The rule and the score were not changed.
+
+**1. Comparison hours.** The plan says 2 to 30 days away. The program also takes hours 25 and 26 h away. With 2 days or more, the same 85 visits give 7.4% missing (−10.5 to +24.9%) instead of 6.7% (−11.4 to +24.3%), both with 200,000 draws. The answer is "no" both times, now by a tenth of a percentage point.
+
+**2. The count seen by mistake is still printed.** The program was never changed: `count` prints the visits with sperm whales *after* the last call too. The first [count.txt](results/count.txt) had that part cut out without saying so. It now holds the full output.
+
+**3. Constants for reading the drawings.** They were only in the program. The pictures are those `pdfimages -png` takes from the page. Row and column count pixels from the top left.
+
+| Report, place | Column of 0 h | Column of 24 h | Row of day 0 | Rows per day | Day 0 | Days read |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| 538, CB | 84 | 452.2 | 11 + 0.3 days | 2.9386 | 2011-07-13 | 2011-07-13 to 2012-02-18 |
+| 546, CB | 86 | 453.5 | 9 − 0.4 days | 1.5922 | 2012-05-01 | 2012-05-03 to 2013-02-20 |
+| 546, PT | 86 | 453.5 | 9 − 0.4 days | 1.5922 | 2012-05-01 | 2012-09-09 to 2013-06-10 |
+| 551, CB | 63 | 331.7 | 14.6 − 0.82 days | 1.4516 | 2013-06-06 | 2013-06-06 to 2014-04-28 |
+| 551, PT | 63 | 331.7 | 14.6 − 0.82 days | 1.4516 | 2013-06-06 | 2013-06-11 to 2014-03-20 |
+| 551, QN | 63 | 331.7 | 14.6 − 0.82 days | 1.4516 | 2013-06-06 | 2013-06-10 to 2014-04-15 |
+| 646, CB | 138 | 723.7 | 52 − 1.4 days | 1.3771 | 2017-09-01 | 2017-09-14 to 2019-09-26 |
+| 646, KOA | 877 | 1462.7 | 52 − 1.9 days | 1.3771 | 2017-09-01 | 2019-04-25 to 2019-09-26 |
+| 535, QC | 85.9 | 451.7 | its tick + 0.10 days | −2.3015 | 2011-01-27 | 2011-01-28 to 2011-10-06 |
+| 542, QC | 86 | 453.3 | its tick | 3.1545 | 2011-12-07 | 2011-12-08 to 2012-06-29 |
+| 550, QC | 63 | 331.4 | its tick | 1.6507 | 2012-09-14 | 2012-09-15 to 2013-06-27 |
+
+- **A bar** is a patch of touching pixels in which blue is at least 14 above both red and green (scale 0 to 255) and red is at least 50 below the median of the nine rows around it. Gaps under 5 pixels along a row are closed, except in report 646. A patch needs 2 pixels in a row, or 5 in report 646, and a summed drop in red of at least 150. A patch of 8 columns or more with under three quarters of them filled is a grid line.
+- **Its day** is the mean row, weighted by the drop in red, turned into days and rounded. Its first and last column give start and end.
+- **An exact time** hits a bar if it lies within 0.6 h of it. One without a bar becomes a bar of 5 minutes.
+- Bars of clicks spoil hours, but do not make visits. CB from 20 July to 12 August 2015 is left out, because the report names a disk failure.
+- The day offsets (+0.3, −0.4, −0.82, −1.4 and −1.9 days) and the scale were set by hand, partly with the exact times. So those times are not an independent check.
+
+**4. How sure is a day?** [recheck.txt](results/recheck.txt), parts 1 to 3.
+
+- The drawn sperm whale clicks correlate with the hourly table at .68 to .89 on the day given, and at .40 or less one day off.
+- Bars that run into midnight go on the next day in 14 of the 14 cases where a bar starts at 0 h within two days. In 7 more there is none.
+- **Of the 44 exact times that hit a bar, 27 are from Quinault, which gives no scored visit.** In the Gulf it is 17 of 24, at CB 12 of 15, and in the drawing of 2017 to 2019 at CB 1 of 2. That drawing carries 44 of the 85 scored visits.
+- There a day is 1.4 pixels high. 37% of the bars lie more than 0.3 days from the middle of their day. If the place within the day were pure chance, it would be 40%. ([review_check.txt](results/review_check.txt), part 4)
+
+**5. Trials.** Moved visits could land on each other, about 36 pairs per set. With visits kept apart, 280 sets per row ([recheck.txt](results/recheck.txt), part 4):
+
+| Planted | yes, all days right | yes, 30% of the visits after September 2017 on a wrong day |
+| --- | ---: | ---: |
+| Nothing | .01 | |
+| 25% of visits silent until 6 h after the last call | .69 | .56 |
+| 35% | .89 | .78 |
+| 50% | 1.00 | .97 |
+| 50%, clicks back after 1 h | .83 | .69 |
+
+The overlaps had not made the first trials look better. Wrong days do cost power. The reviewer's own trials with CB alone and about 65 visits give .73 and .63 in the row of 35%.
+
+**More commands**
+
+```sh
+python3 -I after.py AllSites_HourlyBinaryData.csv WORK GULF_REPORTS
+python3 -I check.py AllSites_HourlyBinaryData.csv WORK/bars.csv
+python3 -I review_check.py AllSites_HourlyBinaryData.csv WORK GULF_REPORTS
+python3 -I recheck.py AllSites_HourlyBinaryData.csv WORK GULF_REPORTS 280
 ```
