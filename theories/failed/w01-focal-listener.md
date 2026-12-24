@@ -201,6 +201,26 @@ in three pairs. Without it, four matched triggers on two dates give
 descriptive matched comparison only. The primary score and the sample
 floor are unchanged.
 
+### Attachment check planned after review, 24 December 2026
+
+The influential peer at 30965.3889 s on `sw106a` is later than two
+published estimates of when the tag came off. We have already seen
+the outcomes. Before recounting, keep the original seven development
+dates and the full same-day pool for flagging disputed credits. Use
+[T-1632's deployment intervals](../../experiments/behaviour-labels/deployments.csv)
+on the same tag clock as `TsTo`, zero offset. Require caller onset and
+all wearer starts used for history or outcome at or after attachment
+and before release. Require the full ten seconds after the decision
+strictly before release. Redo the original matching and date fits on
+the survivors. Repeat with disputed calls removed from both roles.
+
+For `sw106a` repeat both readings replacing 30598 s with 30625 s
+([T-1953](../../experiments/tag-off/README.md)) and, more permissively,
+30720 s, the first minute of [steady ascent](../../experiments/tag-off/results/find.txt).
+Report counts, equal-date gain, matched support by date and contrasts.
+This is a check on interpreting the annotations as wearer events. It
+cannot change the frozen verdict or establish which animal called.
+
 ## Limits
 
 `Focal` can mis-assign a coda. One tag cannot measure travel time.
