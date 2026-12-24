@@ -53,6 +53,8 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [Clip 207](id-pcm207.md) affects the two previously selected queries through shared verifier training on reduced histories. Transferring its pulse features to another same-day example prevents both errors by withholding the answer. Transferring normalized rhythm alone does not.
 
+[Separating autocorrelation bins from peak lag](id-pcm207signal.md) localizes the two withdrawals to the bins. The exchanges also lose one to three correct suggestions on the same day.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.

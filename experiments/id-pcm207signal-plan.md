@@ -6,8 +6,8 @@ comparisons. #2336 mark161 varied whole vectors and components.
 Use markfactor's existing x9–38 autocorrelation bins and x39 peak lag
 split. #2221 has no spectral input. Markambiguity lists only one
 solution for 207 (five detections, lag 139), so no alternative tied
-alignment is available. The [pcmpurge fit](../../research-id-pcmpurge/experiments/id-pcmpurge-plan.md)
-and [pcm207 stages](../../research-id-pcm207/experiments/id-pcm207-plan.md)
+alignment is available. The [pcmpurge fit](id-pcmpurge-plan.md)
+and [pcm207 stages](id-pcm207-plan.md)
 define all constants and earlier exclusions.
 
 Use all unmasked #2221 natural slots after February 2 2005, testing

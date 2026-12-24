@@ -1,6 +1,6 @@
 # The 207 autocorrelation profile withdraws errors and correct calls together
 
-[Plan 8a2017f83](id-pcm207signal-plan.md) · [Scores](id-pcm207signal-decisions.csv) · [Date totals](id-pcm207signal-summary.csv) · [Detections](id-pcm207signal-results.txt) · [Changed clips](id-pcm207signal-check.txt)
+[Plan fb9c243f0](id-pcm207signal-plan.md) · [Scores](id-pcm207signal-decisions.csv) · [Date totals](id-pcm207signal-summary.csv) · [Detections](id-pcm207signal-results.txt) · [Changed clips](id-pcm207signal-check.txt)
 
 **Transferring 207's 30 autocorrelation bins alone withdrew both
 wrong 5560 calls on 213 and 219 in all five original comparisons.**
@@ -55,7 +55,7 @@ do not confirm the emitter. Credit Paradise et al., DSWP and Sharma
 et al. [Sources](../SOURCES.md).
 
 Python 3.11.6, NumPy 2.4.6 and scikit-learn 1.7.2. Use #2221
-0e77beb33, pcmexclusive b7944d50e, pcm207 86ba06eb9 and markambiguity
+72e6cb5dc, pcmexclusive b7944d50e, pcm207 29ab82089 and markambiguity
 4db5d7aeb with #2141 edges, #2215 witnesses and #2218 shortlist
 decisions in inputs. The script rechecks earlier focal scores to
 1e-12. The second script reconstructs decisions from numerical
@@ -63,7 +63,7 @@ scores, listing withdrawals (minus) and additions (plus) against drop.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-../inputs/adapt-env/bin/python -IB experiments/id_pcm207signal.py ../inputs ../research-id-runoff/experiments ../research-id-markdistractor/experiments/id-pcmexclusive-clips.csv ../research-id-pcm207/experiments ../research-id-markambiguity/experiments/id-markambiguity-sets.csv | cmp - experiments/id-pcm207signal-results.txt
-../inputs/adapt-env/bin/python -IB experiments/id_pcm207signal_check.py | cmp - experiments/id-pcm207signal-check.txt
+python3 -IB experiments/id_pcm207signal.py ../inputs ../research-id-runoff/experiments experiments/id-pcmexclusive-clips.csv experiments ../research-id-markambiguity/experiments/id-markambiguity-sets.csv | cmp - experiments/id-pcm207signal-results.txt
+python3 -IB experiments/id_pcm207signal_check.py | cmp - experiments/id-pcm207signal-check.txt
 git diff --exit-code -- 'experiments/id-pcm207signal-*.csv'
 ```
