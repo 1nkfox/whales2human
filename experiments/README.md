@@ -1863,6 +1863,33 @@ Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 o
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## T-1444 · 3D spatial approach toward neighbor feeding buzzes on S09
+
+[Report](../theories/current/s09-buzz-approach.md) · [Frozen plan](s09-buzz-approach-plan.md) · [Derived row table](s09-buzz-approach-rows.tsv) · [Per-date summary](s09-buzz-approach-dates.tsv) · [17 buzz candidates](s09-buzz-candidates.tsv) · [15 rejected pairs](s09-buzz-rejected-pairs.tsv) · [Searched windows](s09-buzz-windows-searched.tsv) · [Click windows (gz)](s09-buzz-click-windows.tsv.gz) · [1 Hz local buoy nav (gz)](s09-buzz-nav-windows.tsv.gz) · [297 track fragments](s09-buzz-tracks.tsv) · [1,338 delay nodes](s09-buzz-track-nodes.tsv) · [Archive SHA-256s](s09-buzz-approach-archives.sha256)
+
+Offline table replay, independent 3D TDOA/GDOP re-solve, and retained primary click-window check (`< 2 s`, zero downloads; covers all `17` buzzes, `297` tracks, `15` rejected pairs, and `CTRL1` — click caches for the `6` zero-buzz dates were not retained and `libdrive.ethz.ch/robots.txt` disallows automated access):
+
+```sh
+python3 -I experiments/s09_buzz_approach_replay_table.py
+python3 -I experiments/s09_buzz_approach_check.py --mode offline
+```
+
+Expect `Rows verified: total=1 buzz=0 nonbuzz=1 max_arith_err=5.55e-17`, `REPLAY VERDICT: INCONCLUSIVE (underpowered)`, `Auxiliary tables verified: heldout_dates=10 (555.4 min, 315 tracks) | buzz_candidates=17 (4/4=9) | rejected_pairs=15 (0 passing)`, `OFFLINE CHECK: buzzes=17 (4/4=9) rejected_pairs_confirmed=15/15 passing_buzz_pairs=0 scored_nonbuzz=1`, and `OFFLINE CLICK-WINDOW CHECK: retained_dates=4/10 unretained_zero_buzz_dates=6/10 tracks=297 buzzes_verified=17/17 (max_dt=0.000001s, max_dici=0.000001s) rejected_pairs=15/15 (P05=b_pre_unstable(span=12.4<15), P15=shared_click(Rec-D)) control_dv_err=0.000006 m/s control_dist_err=0.0003 m control_turn_3d=139.44 deg`.
+
+Direct raw-audio check on merged candidate excerpts from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (zero primary-script cache used; requires `numpy`, `scipy`, `h5py` — finds `9 of 17` buzzes again, `B17/P15` not confirmed by the FFT buzz detector, control not reproduced [`-0.132` → `+1.182 m/s`], `0` passing buzz pairs; `P15`'s shared-click exclusion in the frozen run rests on the primary clicks, while `--mode p15-audio` directly checks the `5060.302 s` `Rec-D` arrival in a `5 s` raw-audio slice):
+
+```sh
+python3 -I experiments/s09_buzz_approach_check.py --mode raw-audio
+python3 -I experiments/s09_buzz_approach_check.py --mode p15-audio
+```
+
+Full 10-date streaming replay from S09 (`~2.3 h`, single persistent HTTP/1.1 connection, `< 50 MB` peak disk):
+
+```sh
+python3 -I experiments/s09_buzz_approach.py --cache-dir "$CACHE" --out-dir "$OUT" --mode heldout
+python3 -I experiments/s09_buzz_approach_check.py --mode full-cache --cache-dir "$CACHE"
+```
+
 ## T-1425 · DCLDE 2015 (`SDCLDE15`) multi-train click-pace coupling
 
 [Report](../theories/current/dclde15-pace-coupling.md) · [Frozen v1 plan](dclde15-pace-coupling-plan.md) · [Pre-EVAL v2 amendment](dclde15-pace-coupling-amendment.md) · [Manifest](dclde15-manifest.tsv) · [Archive SHA-256s](dclde15-pace-coupling-archives.sha256) · [Derived 10-s bins](dclde15-pace-coupling-bins.tsv) · [Post-hoc L32 corrected rows](dclde15-pace-coupling-posthoc-l32-rows.tsv)
@@ -3115,6 +3142,14 @@ python3 -I experiments/w03-part5-date-split.py "$D/S01/sperm-whale-dialogues.csv
 ```
 
 Expect 14 strict opportunities (2/3 close vs 0/11 farther joint) and 907 relaxed pairs. Part 5 must print [this output](w03-part5-date-split-output.txt): development 24/232 vs 17/463 and already scored 5/80 vs 4/92 after removing 40 two-tag copies.
+
+The [#1322 correction](w03-public-labels-funnels-part4-regular-control.md) separates static regular-opening pairs from genuine two-voice transitions. Its [plan](w03-regular-transition-plan.md) and scorer were committed before the revised run. With the same two inputs, run:
+
+```sh
+python3 -I experiments/w03-regular-transition.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+```
+
+Expect [this output](w03-regular-transition-output.txt): 867 pairs after 3 ms deduplication; regular static 2/312 close versus 12/555 farther, partitioned into 10 persistent, four one-change and **zero joint-transition events**. The exact within-REC static null gives 2 close observed against 4.164286 expected (upper .988738, lower .089293). The verdict is inconclusive and the original rival-rejection claim is withdrawn. Only aggregate counts and source-line locators are included.
 
 The [paired arrival audit](arrival-review.md) checks two alternative assignments in the May recordings and keeps the original marks.
 
@@ -50307,6 +50342,19 @@ python $E/without.py experiments/dive-memory/recount.py "$F"
 
 About five minutes for each `strangers` line, seconds for the others. `without.py` runs any program that reads `clall.txt` line by line with the 32 tags left out, and fails if nothing was left out.
 Expect p .8660 for the good hunt, .0006, .0002 and .2728 for silence, depth and length, and 32.0% for the slide within 10 minutes.
+
+## Signed-bearing overlap turns
+
+[Open theory and 18-archive audit](../theories/current/signed-bearing-overlap.md) · [Frozen plan](signed-bearing-overlap-plan.md) · [Scorer](signed_bearing_overlap.py) · [Independent checker](signed_bearing_overlap_check.py). Pure Python standard library only (no NumPy/SciPy). Place `S19A/dswp-2014-2016-retagged-maor-2025.csv`, `S06/sw15_061bprh10.mat` (SHA-256 `3d3e087e4a81676b1d643f9f92687da0fd6879458521642f6cadafb7111f8861`), and the 219 `S07` 120 kHz stereo WAVs `1204.wav`–`1422.wav` (all hashes pinned in [stereo-caller-label.sha256](stereo-caller-label.sha256)) under an external directory `$D` outside the repository.
+
+```sh
+python3 -I experiments/signed_bearing_overlap.py --selftest
+python3 -I experiments/signed_bearing_overlap.py --data-dir "$D" --json-out "$D/pilot_results.json"
+python3 -I experiments/signed_bearing_overlap_check.py --selftest
+python3 -I experiments/signed_bearing_overlap_check.py --data-dir "$D" --primary-json "$D/pilot_results.json"
+```
+
+Optionally pass `--audit-archives` to `signed_bearing_overlap.py` if `$D` also contains the audited `S987A/` CSVs and `S185B/` track files. Expect: 214/218 full codas measured (106/110 causal non-wearer), wearer lateral baseline calibration `tau0 = −0.987 µs`, `b_y = +18.498 µs` (`d = 2.77 cm`, `R² = 0.9582`), Panel 1 (`n = 31`, `+17/−14` across 3 RECs) LORO MSE `129.6004 → 208.0504 deg²` (`gain = −78.4500 deg²`, `toward_raw = −1.9211°`, `toward_resid = −2.9310°`, `beta_side = −0.3148°`, `p_mse = 0.8262`, `p_toward = 0.3566`), pre-cue placebo `raw_pre_toward = −1.6960°` (`resid = +6.3937°`, `gain = −1541.5348 deg²`), **1/5 frozen gates passed** (frozen Gate 3 passes; post-plan residualized Gate 3b fails; Gates 1, 2, 4, and 5 fail), Panel 2b strictly non-overlapping (`n = 12`, excluding 6 overlap-adjacent lines `43, 101, 103, 107, 120, 175`; LORO MSE `6504.8840 → 6718.8874 deg²`, `toward_raw = −2.1973°`), overlap-specific contrast (`n = 31` vs `12`: raw diff `+0.2762°`, shared-`M0` resid diff `−18.4906°` `p = 0.7393`; shallow-only `n = 30` vs `9`: raw diff `+0.7063°`, resid diff `+0.7320°` `p = 0.7852`, interaction gain `−2.6542 deg²` `p = 0.6853`), and exact `< 4e-12` Cholesky/Decimal agreement plus 29/29 Panel 1 side-sign and 12/12 Panel 2b zero-FFT time-domain agreement from the independent checker.
 
 ## Meerkat control
 
