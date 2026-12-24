@@ -53,13 +53,13 @@ recordings with separate labels and usable windows.
 
 ## Reproduce
 
-[Code](id_audioguardoverlap.py) uses the frozen sibling files from
-audiopeakcut 6153cc080, audiorhythmguard c4ed1130c and audioguardreject
-1f580e614. It checks hashes, original decisions and direct waveform
+[Code](id_audioguardoverlap.py) uses the local tables and the [guard selections](https://github.com/alitsvin/whales2human/blob/5a833b671ca2eef5c6fc4c523a1ed34c20884b20/experiments/id-audiorhythmguard-clips.csv) saved in `../inputs/` from
+audiopeakcut e169736df, audiorhythmguard 120984b4a and audioguardreject
+0d75c01c7. It checks hashes, original decisions and direct waveform
 identity. Credit to the Dominica Sperm Whale Project via Paradise et al.
 [S07](../SOURCES.md#s07-wham-clips) and Sharma et al.
 [S01](../SOURCES.md#s01-dominica-dialogues).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardoverlap.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardoverlap.py ../inputs
 ```

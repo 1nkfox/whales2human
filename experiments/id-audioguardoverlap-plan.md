@@ -1,6 +1,6 @@
 # Does sharing actual pulse cuts explain the six 5560 agreements?
 
-Exploratory @alitsvin follow-up to audioguardvotes b21b8213b.
+Exploratory @alitsvin follow-up to audioguardvotes c66b82e0d.
 Audiojointmask changed label availability, audioprovenance changed
 enrollment and audioanchor audited 5703. #2144 traced annotated marks.
 Here test the already seen 67 correct and 18 outsider agreements
@@ -8,7 +8,7 @@ on 3 February 2005 against fixed 1 February references for 5130
 and 5560, using the original broad #2540 paired slots. No test
 of recipients, physical identity or generalization.
 
-Use audioguardreject 1f580e614 both-side queries 237–240 and 256–257.
+Use audioguardreject 0d75c01c7 both-side queries 237–240 and 256–257.
 Keep its exact searches, earlier calibration and historical gallery.
 Map the five selected [−88,353) sample windows of height, interval
 guard and #2144 onto the anchor clock at 44100 Hz. Verify shared
