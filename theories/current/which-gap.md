@@ -81,7 +81,7 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 
 **Nearly all eastern families do it.** The table has 17 unit labels in the east, and 16 of them have calls of these types. In 15 they are more than half of the four-click calls. *Casper* has 3 of 34 and *Lakon* 0 of 47.
 
-**It was rare in the last year.** From 2005 to 2014 the types 47 and 49 are 59 to 93% of the eastern four-click calls of a year, in 2019 only 8 of 77. Lakon was recorded in 2019 only. *Zante* had 20 of 22 in 2008 and 8 of 30 in 2019. One family in two years shows no trend, but it is the place to look.
+**The low share of 2019 is no sign of a change.** From 2005 to 2014 the types 47 and 49 are 59 to 93% of the eastern four-click calls of a year, in 2019 only 8 of 77. But 2019 is three days, two with *Lakon* and one with *Zante*. Four earlier days also have 7% or less. Zante fell from 20 of 22 to 8 of 30, one day in 2008 against one in 2019. On that day of 2019 the fast and the slow form stand side by side in two recordings.
 
 **The close triple is not unique.** Calls of four to ten clicks that begin with two gaps under 50 ms are 1,156 of 2,427 off Greece and 29 of 2,434 in the west. In the Pacific they are 441 of 1,494 in the clan *RI* and 153 of 1,960 in *PALI*, and 0 of 1,977 in *PO*. Only the calls of four clicks can be set beside the eastern form, see above.
 
@@ -94,6 +94,6 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 - We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: off Greece it stands in 40 groups, with the two short gaps within a quarter of each other in 76% of calls. That the same form was marked off Japan is weak support. Both tables come from work led by the same first author, and we do not know who marked the calls.
 - Nothing shows that whales hear the difference in shape or use it.
 
-**Next test.** Zante and Keri after 2019: is the fast form still the usual one? And the oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction for the old and the middle recordings:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change.
+**Next test.** The oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction for the old and the middle recordings:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change.
 
 A second program without shared code gives the same R, band, slope and signs, p .0515 for the longer calls, and the same count for RI. The same agent wrote both.
