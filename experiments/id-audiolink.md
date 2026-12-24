@@ -1,5 +1,13 @@
 # Cross-day profile matching depends on which 19 disjoint triples are used
 
+**Screened estimate.** On 2,656 comparisons involving 43 later queries, four catalogue labels and five dates, the profile matches the catalogue label in 90.67% of weighted comparisons versus 63.80% for level, 53.27% for gap shape and 50.43% for duration. These are two-choice comparisons at one rhythm. The [post-score recalculation](id-audiolink-rescore-plan.md) uses the committed eligibility mask in all three roles. See the [screen rows](id-audiolink-summary.csv) for omissions.
+
+[Maximum disjoint sets](id-audiobalance.md) contain 19 triples. After the 2 ms screen all 64 outcome-blind selections favor profile over level by date and name. These selections overlap. Exact bounds on the raw advantage range from −3 to +17 correct decisions, so the direction can reverse.
+
+[Archive-wide duplicate screening](id-audioscreen.md) confirms the two exclusions below the 2 ms limit. The unfiltered counts below are retained for audit.
+
+## Original unscreened comparison
+
 The [planned](id-audiolink-plan.md) primary advantage survives
 each date and name omission. It weakens when no audio component
 can recur across trials. **Every qualifying call has type 1+1+3.**
@@ -30,9 +38,7 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 | 7 |5|96.61%|60.21%|46.60%|
 | 18 |1|99.58%|61.11%|46.20%|
 
-[Maximum disjoint sets](id-audiobalance.md) contain 19 triples. After the 2 ms screen all 64 outcome-blind selections favor profile over level by date and name. These selections overlap. Exact bounds on the raw advantage range from −3 to +17 correct decisions, so the direction can reverse.
-
-[Archive-wide duplicate screening](id-audioscreen.md) confirms the two exclusions below the 2 ms limit. The earlier unfiltered counts above are for audit. Use the screened panel with 2,656 combinations from 43 queries on five dates for interpretation.
+## Sensitivity checks
 
 [Joint assignment](id-audioassignment.md) matches both catalogue names in 482 of 485 combinations. Only four disjoint quartets fit. All use January 23 and at least one recording component with more than one label.
 

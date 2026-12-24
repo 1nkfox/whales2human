@@ -125,8 +125,12 @@ def avg(g,k,keys=(('day',),('name',),('query',),('earlier','other'))):
     return mean(avg(sub,k,keys[1:]) for sub in groups.values())
 
 
+# Post-score screen. The mask is committed and independently checked by id_audioscreen.py.
+keep = {int(r['clip']) for r in read(here/'id-audioscreen-clips.csv',
+        'ceda78799c10096e0b46d2cd72505e86df4b8a5ae3fc52bf4485824325e4a427') if int(r['keep'])}
 out = []
-for panel,test in [('all',lambda r:True),('no_noise',lambda r:'NOISE' not in r['kind']),
+for panel,test in [('screen',lambda r:{r['query'],r['same'],r['rival']}<=keep),
+                   ('all',lambda r:True),('no_noise',lambda r:'NOISE' not in r['kind']),
                    ('unmixed',lambda r:not r['mixed']),('greedy',lambda r:r['greedy'])]:
     group = [r for r in rows if test(r)]
     cuts = [('all','')]+[('day',d) for d in sorted(set(day.values()))]
@@ -143,4 +147,5 @@ for panel,test in [('all',lambda r:True),('no_noise',lambda r:'NOISE' not in r['
             result[k] = avg(sub,k) if sub else ''
             result[k+'_total'] = sum(r[k] for r in sub)
         out.append(result)
+assert (out[0]['trials'],out[0]['queries'],out[0]['days'])==(2656,43,5)
 write('summary',out)
