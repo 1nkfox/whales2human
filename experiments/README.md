@@ -2347,6 +2347,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
 
+[T-2324 · Waveform agreement in gaps between track marks](id-weakarray.md)
+
 [T-2277 · A two-second acoustic lag slightly improved worksheet presence scores](id-activitymemory.md)
 
 [T-2255 · The gap to peak eight predicted complete seven-mark sets](id-eighthpeak.md)
