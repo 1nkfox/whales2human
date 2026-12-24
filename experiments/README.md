@@ -2,6 +2,8 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+
+[T-1975 · Shrinking delay](../theories/failed/dive-coupling.md#replay-and-overlap) · [Plan](dive-coupling-plan.md) · [Scorer](dive_coupling.py) · [Input hashes](pressure-time.sha256)
 ## Common scale drift and relative tempo convergence
 
 [T02 · S01 exploratory test](../theories/failed/tempo-drift-convergence.md) ·
@@ -1215,6 +1217,16 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1427 · Weber's law in call timing](weber/README.md)
 
 [T-1709 · The accent of a clan across numbers of clicks](accent/README.md)
+[T-1980 · Typed tempo in longer untyped codas](typed-long-tempo-transfer/README.md)
+
+Replay the frozen T-1980 analysis and its independent direct-sum check against the pinned S02 v2 table (see [full result and limits](typed-long-tempo-transfer/README.md)):
+
+```sh
+python -I experiments/typed-long-tempo-transfer/score.py ../inputs/pacific_coda_data.csv ../inputs/typed-long-cells.csv
+python -I experiments/typed-long-tempo-transfer/check.py ../inputs/pacific_coda_data.csv ../inputs/typed-long-cells.csv
+```
+
+Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, including 58 long calls without clan labels; 65 supported target cells / 356 long codas; date-averaged MAE gain +0.120125284 against the frequency-weighted pooled rate line, 95% date-bootstrap interval [+0.059688518, +0.179901920]. The most-frequent earlier typed clan in the same area (lexical tie break) is correct on 25/65 cells.
 
 [T-1671 · The pulse interval of one whale, depth and the last dive](cold-head/README.md)
 
@@ -18733,6 +18745,41 @@ for r in csv.DictReader(open(sys.argv[1])):
         print(*(r[k] for k in "A a_row B b_row X Y H D".split()))' "$D/placement.csv"
 ```
 
+## Feeding buzzes with changing histories
+
+[T-1972](../theories/failed/buzz-feedback.md) · [Plan](buzz-feedback/plan.md)
+· [Scorer](buzz-feedback/score.py) · [Second calculation](buzz-feedback/check.py)
+
+Use the original [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) files.
+From the checkout root with Python 3.12.16 and curl, run
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 numpy==2.3.5 pandas==3.1.2 xarray==2026.12.0 scipy==1.17.0
+f=Manuscript_mtab_etab.Rd
+curl -fLsS "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$f" -o "$D/$f"
+f=Supplementary_data.Rdata
+curl -fLsS "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+"$P" -IB experiments/buzz-placement/score.py "$D" "$D/placement.csv" > "$D/fixed.txt"
+"$P" -IB experiments/buzz-placement/check.py "$D" "$D/placement.csv" > "$D/joins.txt"
+"$P" -IB experiments/buzz-feedback/score.py "$D" "$D/placement.csv" > "$D/paths.txt"
+tail -10 "$D/paths.txt"
+"$P" -IB experiments/buzz-feedback/check.py "$D" "$D/placement.csv"
+```
+
+The parent checks both digests. No manual matching. Keep outputs outside
+the checkout. Expect 2,874 nominal rows and 76 mixed stretches out of 85.
+See [T-1208](#placing-buzzes-within-a-dive) for case and miss columns.
+Each stretch line in paths.txt gives offset seconds, group, B tag,
+first source row, length, positive minutes and summed H minus D
+placement losses in nats with fixed and changing histories.
+Expect placement shares .814306 and .468025, then `retire majority`.
+The separate nominal check prints ordinary and placement gains
+.001646240 and .000770481, then their ratio .468025 (placement / ordinary).
+
 ## Search time and vertical travel
 
 [T-549 follow-up](../theories/failed/search-travel.md) · [Frozen plan](search-travel-plan.md)
@@ -20052,6 +20099,19 @@ P="$D/venv/bin/python"
 ```
 
 Tested with Python 3.12.16; both scripts verify the [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`. The two rdata warnings about POSIXct/POSIXt returning underlying numeric seconds are expected. Forecasts: 443; holdout Brier .129757920 vs .131573238; 663/999 rotations at least match actual saving. Scorer `--details` prints each decision's 1-based mtab row IDs and outcome. The separate checker recomputes all rows, exposure, labels and models before calling the public scoring CLI to compare. Expected: no row or label discrepancies, maximum probability difference <2×10⁻⁶. No manual annotation, redistribution of source tables, or new field observations.
+
+## Norwegian dive-onset interval synchrony · T-1981
+
+[Report](../theories/failed/norway-bout-sync.md) · [Plan](norway-bout-sync-plan.md) · [Scorer](norway_bout_sync.py) · [Independent recount](norway_bout_sync_check.py) · [Aggregate results](norway-bout-sync-results.json) · [#1981](https://github.com/DenisSergeevitch/whales2human/pull/1981).
+
+With the S148M and S160W source files outside the checkout, run using Python 3.11+, `rdata==1.0.0`, NumPy and pandas. Source hashes are checked before parsing.
+
+```sh
+python3 -I experiments/norway_bout_sync.py --s148m S148M/Manuscript_mtab_etab.Rd --s160w S160W/Supplementary_data.Rdata
+python3 -I experiments/norway_bout_sync_check.py --s148m S148M/Manuscript_mtab_etab.Rd --s160w S160W/Supplementary_data.Rdata --result experiments/norway-bout-sync-results.json
+```
+
+Expect seven equally weighted date groups, mean observed overlap `0.02234994`, rotation null mean `0.03927613`, difference `−0.01692619`, and one-sided `p = 0.65206348`. The independent recount matches the overall statistic, null mean, p-value and each group score to `1e-12`. The 2005 trio is one date group with three dependent pairs. No source rows are redistributed.
 
 ## Dive rhythm
 
