@@ -96,11 +96,12 @@ python3 -I experiments/island-returns/check.py experiments/near-join-calls.csv
 
 [Result and input versions](../theories/current/island-returns.md#signed-return-versus-mirror-band-decoy) · [Frozen plan](return-mirror/plan.md) · [Scorer](return-mirror/run.py) · [Independent integer-clock check](return-mirror/check.py)
 
-On the same four already-exposed dates, 6 of 20 eligible prefixes returned to the observed signed-delay band and none to its opposite-sign mirror. The date-equal contrast was +0.312, positive on three dates and zero on one; without the echo screen, 7 of 21 returned to the observed band and none to the mirror. Exploratory array-side specificity only; no source identity or biological listener is established.
+The original 6/20 versus 0/20 comparison reproduces the six observed returns from #1905. The [post-score exposure check](../theories/current/island-returns.md#mirror-band-exposure-after-scoring) finds no mirror-band detections within ±60 s of A's third mark in any of the 20 tested prefixes. Direction specificity remains inconclusive. The first two commands preserve the frozen count and numerical gate. The third verifies the exposure correction.
 
 ```sh
 python3 -I experiments/return-mirror/run.py experiments/near-join-calls.csv
 python3 -I experiments/return-mirror/check.py experiments/near-join-calls.csv
+python3 -I experiments/return-mirror/exposure.py experiments/near-join-calls.csv
 ```
 
 ## Dive floor
