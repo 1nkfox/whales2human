@@ -39299,6 +39299,16 @@ cue, observed log measure, three forecasts and per-pair gain. Negative
 values in the gain column indicate larger squared error after adding
 the flag. No raw data or per-case outcomes are distributed.
 
+### T-536 · Earlier roll geometry
+
+[Plan](precall-roll-frame/plan.md) · [Report](precall-roll-frame/README.md) · [Scorer](precall-roll-frame/score.py) · [Independent checker](precall-roll-frame/check.py). Use the pinned S19A table and 11 listed S06 v2 files, with NumPy and SciPy and one numerical thread. Both programs verify the input hashes and should recover 243 pairs, relative savings +.003032 Euler and +.128692 axial. The [single-pair refit](precall-roll-frame/README.md#post-hoc-single-pair-omission) is post hoc.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -I experiments/precall-roll-frame/score.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
+python -I experiments/precall-roll-frame/check.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
+~~~
+
 ## T-1148 False peaks and processing
 
 [Report](../theories/failed/coda-1148.md) · [Plan](processing-line-plan.md). [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Use the 27 launch FLAC and XLS pairs from May 20 and 23, 2018 checked against inputs.sha256 and may-audio.sha256, first worksheets. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.
