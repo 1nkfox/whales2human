@@ -173,6 +173,17 @@ adds a mark at decision to check prior pace, then compares cases under
 clock shifts. The rapid veto includes the decision instant. describe.py
 reports observed decreases and prior depth change after scoring.
 
+## T-1969 · Cross-role agreement was 75% by date and 50% by comparison
+
+[Exploratory result](../theories/current/role-ranks.md) · [Plan](role-ranks/plan.md) · [Analysis](role-ranks/run.py) · [Independent check](role-ranks/check.py)
+
+From the repository root, use Python 3.11+, xlrd 2.0.2 and external directory D with S19A/roles.csv, S82R/Results.xlsx and the 27 S04 workbooks listed in the plan and input manifest. The scripts verify the pinned inputs and require no manual event edits.
+
+```sh
+python3 -I experiments/role-ranks/run.py "$D"
+python3 -I experiments/role-ranks/check.py "$D"
+```
+
 ## Strokes after double detection
 
 [T-2612 result](../theories/failed/shared-effort.md) · [Plan](shared-effort/plan.md)
@@ -254,6 +265,17 @@ Expect ten tests, first summary beginning
 previous CSV lines, endpoints, flags, first B line of burst, depth run
 start, histories, target and errors in the printed header order.
 
+
+## T-1970 · After an intervening call, tempo drew closer in 80 of 161 comparisons
+
+[Retired result](../theories/failed/pace-turns.md) · [Plan](pace-turns/plan.md) · [Analysis](pace-turns/run.py) · [Independent check](pace-turns/check.py)
+
+From the repository root, use Python 3.11+, xlrd 2.0.2 and external directory D with the S19A roles table and the 27 S04 workbooks listed in the plan and input manifest. The scripts verify the pinned inputs and require no manual event edits.
+
+```sh
+python3 -I experiments/pace-turns/run.py "$D"
+python3 -I experiments/pace-turns/check.py "$D"
+```
 
 ## Paired reversal
 
