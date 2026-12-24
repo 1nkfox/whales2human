@@ -205,6 +205,58 @@ report 52, 54, 27, 30 and 48 usable windows and 12 complete cases.
 
 [Plan](late-tail/plan.md) · [Replay](late-tail/replay.py) · [Inputs and results](../theories/failed/late-tail.md#reproduce). Four S04 FLACs yield 97 and 82 candidate pairs.
 
+## T-2673 · Residual-profile surrogate test of coda tempo-rhythm coupling
+
+[Results](../theories/failed/residual-profile-tempo-coupling.md) · [Plan](residual-profile-tempo-coupling/plan.md) · [Scorer](residual-profile-tempo-coupling/score.py) · [Independent stdlib check](residual-profile-tempo-coupling/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external files `pacific_coda_data.csv` (`S02`), `med.csv` (`S782M`), `DominicaCodas.csv` (`S01`), and `S19A.csv` (`S19A`) in `$D`:
+
+```sh
+python3 -I experiments/residual-profile-tempo-coupling/score.py --self-test
+python3 -I experiments/residual-profile-tempo-coupling/score.py --data-dir "$D" --json-out "$D/t2673.json"
+python3 -I experiments/residual-profile-tempo-coupling/check.py --data-dir "$D" --score-json "$D/t2673.json"
+```
+
+Expect `VERDICT (frozen, all S782M rows): PARTIAL_OR_MIXED` and `VERDICT (post hoc S782M clean): COUPLED_CROSS_OCEAN`, `S02` uneven `obs=-0.3213` (`p_perm=0.0010`, `p_date=0.0001`), `S782M` uneven `obs=-0.1496` (post hoc clean `-0.1946`, `p_date=0.0029`; `>50 ms`: `-0.3746`), `S01` uneven `obs=+0.1630` (`55` dates; `excl. 1+1+3`: `-0.4450`, `p_date=0.0003`), `S19A` uneven `obs=+0.1815` (`10` dates), and `check.py PASSED` (`28` cohorts, max abs diff `1.110e-16 < 1e-9`).
+
+## T-2674 · Post-buzz recovery in regular search-click pace (S299R)
+
+[Results](../theories/failed/s299r-post-buzz-recovery.md) · [Plan](s299r-post-buzz-recovery/plan.md) · [Scorer](s299r-post-buzz-recovery/score.py) · [Independent stdlib check](s299r-post-buzz-recovery/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `s299r_supplement.csv` (`S299R`) in `$D`:
+
+```sh
+python3 -I experiments/s299r-post-buzz-recovery/score.py --self-test
+python3 -I experiments/s299r-post-buzz-recovery/score.py --data-dir "$D" --json-out "$D/t2674.json"
+python3 -I experiments/s299r-post-buzz-recovery/check.py --data-dir "$D" --score-json "$D/t2674.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `2,808` strictly pre-exposure trains (`12` day-clusters), `P1: ln(ICI_first)` `rel=-1.281%` (`p_cl=0.1445`, `p_sh=0.9880`), all-`BP` sensitivity `4,571` trains (`-0.489%`), and `check.py PASSED` (`7` evaluations, max abs diff `1.312e-13 < 1e-9`).
+
+## T-2677 · Within-dive bottom-phase depth–click-pace coupling across 7 regions (S429C)
+
+[Results](../theories/failed/s429c-bottom-depth-click-pace.md) · [Plan](s429c-bottom-depth-click-pace/plan.md) · [Scorer](s429c-bottom-depth-click-pace/score.py) · [Independent stdlib check](s429c-bottom-depth-click-pace/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `clall.txt` and `ListOfTagsUsed.txt` (`S429C`) in `$D`:
+
+```sh
+python3 -I experiments/s429c-bottom-depth-click-pace/score.py --self-test
+python3 -I experiments/s429c-bottom-depth-click-pace/score.py --data-dir "$D" --json-out "$D/t2677.json"
+python3 -I experiments/s429c-bottom-depth-click-pace/check.py --data-dir "$D" --score-json "$D/t2677.json"
+```
+
+Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,663` bottom intervals, `b_tag=+0.1546` (`p_tag=0.0881`, `p_shift=0.0060`, equal-region `-0.0522`), `G3` Spearman `+0.0585` (`p_tag=0.0006`), and `check.py PASSED` (`4` cohorts + equal-region, max abs diff `7.640e-10 < 1e-9`).
+
+## T-2679 · Companion's 30 s foraging pause forecasting paired whale's next pause (S429C)
+
+[Results](../theories/failed/s429c-paired-pause-synchrony.md) · [Plan](s429c-paired-pause-synchrony/plan.md) · [Scorer](s429c-paired-pause-synchrony/score.py) · [Independent stdlib check](s429c-paired-pause-synchrony/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `clall.txt` (`S429C`) in `$D`:
+
+```sh
+python3 -I experiments/s429c-paired-pause-synchrony/score.py --self-test
+python3 -I experiments/s429c-paired-pause-synchrony/score.py --data-dir "$D" --json-out "$D/t2679.json"
+python3 -I experiments/s429c-paired-pause-synchrony/check.py --data-dir "$D" --score-json "$D/t2679.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `8,235` bins (`8` dates, incl. `2,373` from sonar-exposed `sw19_241`), primary `pause_A(k)` `+0.309%` (`p_date=0.2578`, `p_shift=0.1756`), concurrent `k+1` `+1.000%` (`p_date=0.1875`), strictly-future `k+2` `+0.954%` (`p_date=0.0703`), post hoc excl. `sw19_241` (`5,862` bins, 7 dates): `-0.019%` / `+0.127%` / `+0.126%`, and `check.py PASSED` (`7` evaluations, max abs diff `2.154e-14 < 1e-9`).
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
@@ -6705,6 +6757,10 @@ Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with b
 ## T02 · One broadcast or two?
 
 [Pressure-only decisions and replay](second-drive/README.md) · [Two-buoy check](second-drive/pairing.txt). Four channels mistook two pieces of a single transmission for separate broadcasts in 14/40 cases on November 26.
+
+## T02 · Which transmission?
+
+[Full catalog search and replay](drive-catalog/README.md) · [Receiver omissions](drive-catalog/audit.txt) · [Shared waveform, scores and two pressure examples](drive-catalog/evidence/README.md). All 180 references repeat a frequency sweep at second 12. [Short shifts](drive-catalog/evidence/timing.md) retained some matches, unlike +137 ms. No unique assignments.
 
 ## Four-buoy travel bound
 
@@ -17480,6 +17536,30 @@ for part in neighbours cases trend planted rest; do "$P" -I experiments/companio
 
 Expect 137 cases, a slope of +0.274 with p1 = 0.0021 and the verdict SUPPORTED. The checks then undo it: on 90 cases the
 companion's latest hunt gives −0.009 and its next one, not yet begun, +0.471. Up to a minute each.
+
+## Is an unheard hunt a fair control?
+
+[Result](../theories/current/unheard-control.md) · [plan and definitions](unheard-control/plan.md). Python 3.11 or newer with NumPy 2.5.5 and SciPy (`P`). No manual steps, fixed seeds.
+Inputs: [hunts.csv](unheard-control/hunts.csv) is included, made from [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) (CC0) by the first line. `ten.csv` is made from `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and stays outside the checkout.
+
+```sh
+cd experiments/unheard-control
+"$P" hunts.py "$D/accessory.csv.zip" > hunts.csv
+"$P" model.py "$D/S429C/clall.txt" "$D/ten.csv"
+"$P" control.py "$D/ten.csv"      # control.txt
+"$P" plan.py hunts.csv 40         # plan.txt
+"$P" traps.py hunts.csv 48        # traps.txt
+"$P" score.py main hunts.csv      # main.txt, the planned test
+"$P" score.py checks hunts.csv    # checks.txt
+"$P" score.py april hunts.csv     # april.txt
+"$P" score.py ten "$D/ten.csv"    # ten.txt
+"$P" recount.py hunts.csv; "$P" recount.py "$D/ten.csv"   # recount.txt
+"$P" profile.py hunts.csv; "$P" after.py hunts.csv 120    # profile.txt, after.txt
+"$P" after_ten.py "$D/ten.csv" 300; "$P" after_date.py "$D/ten.csv" 100
+```
+
+Expect 228 hunts, 224 with a cue, pull +0.133, p 0.2650 for the planned test, +0.348 with the wider search and +0.335 from the second program. On the ten dates −0.074.
+Each takes seconds to a few minutes on eight cores.
 
 ## A shared hunting depth
 
@@ -52715,6 +52795,30 @@ python3 -I $E/after_review.py "$D" leave 200               # 20 minutes, 3 proce
 
 The first program checks the SHA-256 of every file it reads. Expect `PLANNED SCORE 1183 24 14.6 +1.2 ( -1.0 to +3.5) p 0.050 -0.06 (-0.78 to +0.53) TOO SMALL TO MATTER`, 838 and 345 cases in the second and third count, `+0.5 ( -1.5 to +2.6) p 0.141` when trained on every minute, and `+59` for the beaked whales. Fixed seeds, no manual step. Files named after or review were made after the score.
 
+## Killer whale visits
+
+[T-2672](../theories/failed/killer-whale-visits.md) · [plan and later notes](killer-whale-visits/plan.md) · [reading the drawings](killer-whale-visits/read_plots.py), [output](killer-whale-visits/results/reading.txt) · [program](killer-whale-visits/visits.py), its [counts](killer-whale-visits/results/count.txt), [trials](killer-whale-visits/results/trials.txt) and [score](killer-whale-visits/results/score.txt) · [after the score](killer-whale-visits/after.py), [output](killer-whale-visits/results/after.txt) · [recount](killer-whale-visits/check.py), [output](killer-whale-visits/results/check.txt) · [review](killer-whale-visits/review_check.py), [output](killer-whale-visits/results/review_check.txt) · [after the review](killer-whale-visits/recheck.py), [output](killer-whale-visits/results/recheck.txt)
+
+Python 3.11 or newer with numpy, scipy and pillow, and `pdfimages` from poppler. The inputs are in [S2672G](../SOURCES.md#s2672g-gulf-of-alaska-recorders): the hourly table as `$T`, the four Gulf reports in the folder `$G`, the three Quinault reports in `$Q`, under the names in [inputs.sha256](killer-whale-visits/inputs.sha256). `$W` is an empty folder outside the repository. The programs do not check the hashes, so check them first.
+
+```sh
+E=experiments/killer-whale-visits
+# names of the 31 Quinault sound files, needed by read_plots.py and recheck.py
+curl -fsSg 'https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o?prefix=dclde/2027/dclde_2027_killer_whales/scripps/audio/qc/&fields=items(name)' -o $W/quinault_names.txt
+python3 -I $E/hourly_rows.py --join $E/hourly $T    # only without the table from Dryad: all rows that the programs use
+python3 -I $E/read_plots.py $G $Q $W               # reading.txt, first
+python3 -I $E/visits.py $T $W count                # count.txt
+python3 -I $E/visits.py $T $W trials 280 2         # trials.txt, 2 minutes
+python3 -I $E/visits.py $T $W score                # score.txt
+python3 -I $E/after.py $T $W $G                    # after.txt
+python3 -I $E/check.py $T $W/bars.csv              # check.txt
+python3 -I $E/review_check.py $T $W $G             # review_check.txt, 2 minutes
+python3 -I $E/recheck.py $T $W $G 280              # recheck.txt, 2 minutes
+python3 -I $E/drawn_only.py $T $W                  # drawn_only.txt, 41 visits from the coarse drawing, 3 with exact times
+```
+
+Expect `no. visits 85 (mirror 77), weeks 63` and `+0.067 (-0.113 to +0.234)` from the score, `+0.074 (-0.105 to +0.249)` for the comparison days as the plan words them, and `answers {'yes': 0, 'no': 10, 'undecided': 30}` once doubtful days are moved. `after.py` prints a harmless warning to the error stream. Fixed seeds, no manual step. The axes of the drawings were set by hand once and are in the program.
+
 ## Dolphin buttons
 
 [T-2537](../theories/current/dolphin-buttons.md) · [plan](dolphin-buttons/plan.md) · [program](dolphin-buttons/score.py), its [counts](dolphin-buttons/check.txt), [made-up dolphins](dolphin-buttons/worlds.txt) and [score](dolphin-buttons/score.txt) · [after the score](dolphin-buttons/after.py), [output](dolphin-buttons/after.txt) · [recount by a second agent](dolphin-buttons/check.py), [output](dolphin-buttons/check-review.txt) · [added after its review](dolphin-buttons/revision.py), [output](dolphin-buttons/revision.txt) · [added after two more reviews](dolphin-buttons/after_reviews.py), [output](dolphin-buttons/after_reviews.txt). Python 3.11 or newer, standard library only. Input: the trial table of [S2537K](../SOURCES.md#s2537k-dolphin-button-trials), kept outside this repository.
@@ -52772,6 +52876,23 @@ python3 -I experiments/dolphin-pop-tempo/after_reviews.py --data "$DATA"
 They take 4, 15, 5 and 35 seconds, 3 and about 10 minutes, and 15 seconds, and print `output.txt`, `followup.txt`, `check.txt`, `review_check.txt`, `posthoc.txt`, `made-up.txt` and `after_reviews.txt` exactly.
 
 Expect 21 trains, 96 pairs of intervals, r = +0.913, following +0.415 against +0.221 by chance (p 0.1137) and `VERDICT: NOT SHOWN`. `followup.py` and `review_check.py` give UNDECIDED once the odd interval of train 14 is repaired, and 16 of 18 trains of two animals where `score.py` prints 15 of 17.
+
+## T-2675 Do calls name the listener?
+
+[Result](../theories/current/bat-listener-names.md) · [plan](bat-listener-names/plan.md) · [program](bat-listener-names/bat_names.py), [score](bat-listener-names/score.txt), [made-up signs and worlds](bat-listener-names/calibration.txt) · [published kind of test](bat-listener-names/published_style.py), [output](bat-listener-names/published_style.txt) · after the score: [attempts to break it](bat-listener-names/checks.py), [output](bat-listener-names/checks.txt), [second count](bat-listener-names/recount.py), [output](bat-listener-names/recount.txt) · [check by a second agent](bat-listener-names/check.py), [output](bat-listener-names/check.txt) · [near and far pairs](bat-listener-names/gap.py), [output](bat-listener-names/gap.txt).
+
+Python 3.12 and NumPy 2.5.5. `$DATA` holds `Annotations.csv` and `FileInfo.csv` of [SBAT](../SOURCES.md#sbat-egyptian-fruit-bat-calls), SHA-256 in the plan. How to make `young.csv` and `young.npz` from the public archive (about 330 MB pass, 20 minutes) is in the [notes of the folder](bat-listener-names/README.md).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/bat-listener-names/bat_names.py score young.csv young.npz        # score.txt, 15 seconds
+python3 -I experiments/bat-listener-names/check.py "$DATA" young.csv young.npz          # check.txt, 4 minutes
+python3 -I experiments/bat-listener-names/gap.py young.csv young.npz                    # gap.txt, 1 to 2 minutes
+python3 -I experiments/bat-listener-names/shape.py "$DATA" young.csv young.npz          # shape.txt, 2 minutes, length and pieces of the whole call
+python3 -I experiments/bat-listener-names/measures.py score young.csv experiments/bat-listener-names/measures   # measures.txt, 0.5679 without any sound
+```
+
+Expect `1 STRICT TEST: share right 0.5679, chance 0.4997 (sd 0.0202), p 0.0010`, `4 THE LISTENER'S OWN VOICE IN THE CALL: share right 0.5867` and, from the check, 0.5186 for pairs 0 to 120 s apart. Fixed seeds, no manual step.
 
 ## T-2496 Passing strangers
 
