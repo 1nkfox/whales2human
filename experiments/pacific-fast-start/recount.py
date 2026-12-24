@@ -4,9 +4,9 @@ and sharing no code with scan.py, collect.py or score.py.
 
     python3 recount.py calls.csv recount.csv [DIRECTORY WITH SAVED SOUND]
 
-Without saved sound every recording is fetched from NOAA's public bucket (tens of GB in all).
+What is not saved is fetched from NOAA's public bucket, only the seconds around each call.
 """
-import calendar, csv, io, math, os, struct, sys, time, urllib.request
+import calendar, csv, functools, http.client, io, math, os, struct, sys, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import soundfile
@@ -18,17 +18,33 @@ DELAY = np.arange(15, 600)            # bins of 2 ms: 30 to 1,198 ms
 SLOPE = np.arange(-25, 26) / 10       # ms of delay per s
 
 
-def fetch(url, upto=None):
+@functools.lru_cache(maxsize=32)
+def fetch(url, start=0, stop=None):
     q = urllib.request.Request(url)
-    if upto: q.add_header("Range", f"bytes=0-{upto - 1}")
+    if stop: q.add_header("Range", f"bytes={start}-{stop - 1}")
     for wait in (1, 5, 20, None):
         try:
             with urllib.request.urlopen(q, timeout=300) as r: return r.read()
-        except OSError:
+        except (OSError, http.client.HTTPException):
             if wait is None: raise
             time.sleep(wait)
 
 
+class Distant(io.RawIOBase):
+    """A recording in the bucket, read in blocks of 512 kB as they are needed."""
+    def __init__(self, url):
+        self.url, self.here = url, 0
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=300) as r: self.size = int(r.headers["Content-Length"])
+    def readable(self): return True
+    def seekable(self): return True
+    def tell(self): return self.here
+    def seek(self, to, whence=0): self.here = to + (0, self.here, self.size)[whence]; return self.here
+    def readinto(self, into):
+        block = self.here // 524288; part = fetch(self.url, block * 524288, min((block + 1) * 524288, self.size)) if self.here < self.size else b""
+        part = part[self.here - block * 524288:][:len(into)]; into[:len(part)] = part; self.here += len(part); return len(part)
+
+
+@functools.lru_cache(maxsize=512)
 def address(recorder, file):
     """The archive names files with different endings, so ask it."""
     folder = f"pifsc/audio/pipan_10/{recorder.rsplit('_', 1)[0]}/pipan_{recorder}/audio/{file}"
@@ -144,12 +160,11 @@ def scores(table, seconds, slopes, share):
 
 def read(job):
     row, sound = job; name = f"{row['file']}_{float(row['at_s']):.2f}.flac"; at = float(row["at_s"]); out = dict(recorder=row["recorder"], file=row["file"], at_s=row["at_s"])
-    url = address(row["recorder"], row["file"])
+    url = address(row["recorder"], row["file"]); head = fetch(url, 0, 400000)
     if sound and os.path.exists(os.path.join(sound, name)):
-        x, fs = soundfile.read(os.path.join(sound, name)); head = fetch(url, 400000); piece = at // 2250 * 2250; first = max(piece, at - 75)
+        x, fs = soundfile.read(os.path.join(sound, name)); piece = at // 2250 * 2250; first = max(piece, at - 75)
     else:
-        whole = fetch(url); head = whole[:400000]
-        with soundfile.SoundFile(io.BytesIO(whole)) as f:
+        with soundfile.SoundFile(io.BufferedReader(Distant(url), 65536)) as f:
             fs = f.samplerate; piece = at // 2250 * 2250; first = max(piece, at - 75); f.seek(int(round(first * fs)))
             x = f.read(int(fs * (min(at + 90, piece + 2250) - first)), always_2d=True)[:, 0]
     y, t, s = clicks(x, fs); found = call_at(t, s, at - first)
