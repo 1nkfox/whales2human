@@ -1891,6 +1891,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1041](https://github.com/DenisSergeevitch/whales2human/pull/1041). No discovery changed. [T-1041](theories/failed/voice-stability.md) This tests forecasting categories, not the paired-start result.*
 
+*Reviewed 2026-12-23 in [#2151](https://github.com/DenisSergeevitch/whales2human/pull/2151). No discovery changed. [T-2151](theories/failed/id-hydroblind.md) The gate withheld all spectral answers in May. These are transient links only.*
+
 *Reviewed 2026-12-22 in [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622). No discovery changed. [T-1622](theories/failed/id-peakquality.md) Both directions missed 90% mark precision. Matched counts tied on recovered series.*
 
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
@@ -1989,6 +1991,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2116](https://github.com/DenisSergeevitch/whales2human/pull/2116). No discovery changed. [T-2116](theories/failed/id-axisview.md) The arrival proxy missed its threshold and source axes remain unmeasured.*
 
+*Reviewed 2026-12-23 in [#2153](https://github.com/DenisSergeevitch/whales2human/pull/2153). No discovery changed. [T-2153](theories/failed/id-hydroclock.md) Neither May pair gained ten points. No literal digital copy was found among 194 aligned windows under five transformations.*
+
 *Reviewed 2026-12-22 in [#1453](https://github.com/DenisSergeevitch/whales2human/pull/1453). No discovery changed. [T-1453](theories/failed/id-stereo.md) No lag advantage.*
 
 *Reviewed 2026-12-21 in [#1069](https://github.com/DenisSergeevitch/whales2human/pull/1069). No discovery changed. [T-1069](theories/failed/late-surprise.md) tested conditional re-entry after isolated calls, outside the paired-start and ending forecasts.*
@@ -1998,6 +2002,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1465](https://github.com/DenisSergeevitch/whales2human/pull/1465). No discovery changed. [T-1465](theories/current/id-overlap.md) Transfer remains inconclusive.*
 
 *Reviewed 2026-12-22 in [#1071](https://github.com/DenisSergeevitch/whales2human/pull/1071). No discovery changed. [T-1071](theories/current/slower-retries.md) lacked enough matched repeats to assess slowing after an unfilled gap.*
+
+*Reviewed 2026-12-23 in [#2149](https://github.com/DenisSergeevitch/whales2human/pull/2149). No discovery changed. [T-2149](theories/current/id-externalpanel.md) This tests repeatability across devices. The caller remains unknown.*
 
 *Reviewed 2026-12-22 in [#1668](https://github.com/DenisSergeevitch/whales2human/pull/1668). No discovery changed. [T-1668](theories/current/id-driftvoice.md) Supplied return times and stereo paths do not identify individual animals.*
 
@@ -3528,6 +3534,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#2084](https://github.com/DenisSergeevitch/whales2human/pull/2084). No discovery changed. [After a fast start the caller goes or stays steeply under the boat](theories/failed/fast-call-below.md) was planned as a test for the caller stage, check "held", on 24 boat recordings of 2023, and failed: steeply under after 6 of 11 fast starts against 4 of 8 slower ones, p .61. A smaller tie is not excluded. W02 rests on depth from tags, which this test does not measure, so its row stays. No progress check moves.*
 2026-12-23 · [#2086](https://github.com/DenisSergeevitch/whales2human/pull/2086) · No discovery changed. [T-2086 · Size of a rate change](theories/failed/pace-instability.md) increased forecast error across surveys on reused detections. No listener check or progress change.
 2026-12-23 · [#2098](https://github.com/DenisSergeevitch/whales2human/pull/2098) · No discovery changed and the progress bar is unchanged. Tool only: [the cutoff check](tools/cutoff-check.md) shows whether a forecast counts the event it predicts. It finds the known slip in the input builder of [T-548](theories/current/join-cycle.md) on made-up calls. No result was rescored.
+*Reviewed 2026-12-23 in [#2152](https://github.com/DenisSergeevitch/whales2human/pull/2152). No discovery changed. [A whale that calls on the way down starts hunting right after the call](theories/failed/coda-then-hunt.md) was planned as a test for the caller stage, check "held", on seven Azores tags. It missed: 13 starts right after a coda against 8.5 expected, p .07. No progress check moves.*
 
 *2026-12-23 · @Nafarion · [#2044](https://github.com/DenisSergeevitch/whales2human/pull/2044). No discovery changed. [What follows a five-second pause?](theories/failed/pause-coverage.md) shows how a lone listing record can mislead at a pause. No identity or hearing proof, new encounter, or stage change. Overlap still misses the threshold when windows count equally.*
 

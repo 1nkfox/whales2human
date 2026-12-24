@@ -36,6 +36,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @sergey-nechaev · [#2104](https://github.com/DenisSergeevitch/whales2human/pull/2104) | [T-2104 Affected-studies lookup](tools/affected.md) | No external material and no recordings. Reads this use log and copies three rows of the [rerun table](experiments/compass-repair/replays.csv) by @abarsegov ([#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613)). |
 | 2026-12-23 | @sergey-nechaev · [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) | T-2118 · [Compass audit](experiments/compass-audit/README.md) | Reuse Jacobs et al. [S06](#s06-depth-and-posture) movement files, with the compass of sw14_106b, sw14_114b and sw14_119b repaired in memory by the program of @abarsegov ([#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613)). Published programs were run again on the inputs they name, each recorded in this log under its own study. The companion test of @ponikarovskii and its second program read the movement of 15 tags, and take the clocks between tags from shared calls and attachment times in the table of Assayag et al. [S19A](#s19a-retagged-deployment). No source file is included. |
 | 2026-12-23 | @ponikarovskii · [#2139](https://github.com/DenisSergeevitch/whales2human/pull/2139) | [T-2139 A whale that has just called at the surface stays up](theories/failed/coda-then-stays.md) | [S300Z](#s300z-azores-overlap-and-short-depth-bins): lines and coda marks of Figure III.2 (Oliveira 2014, p. 48) for seven tags, read by program and scored once. [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment): 22 Dominica tags to set the rule. Only our own counts are published, no drawing and no coordinates taken from it. |
+| 2026-12-23 | @ponikarovskii · [#2152](https://github.com/DenisSergeevitch/whales2human/pull/2152) | [T-2152 A whale that calls on the way down starts hunting right after the call](theories/failed/coda-then-hunt.md) | [S300Z](#s300z-azores-overlap-and-short-depth-bins): lines and coda marks of Figure III.2 (Oliveira 2014, p. 48) for seven tags, read by program. [S429C](#s429c-click-times-of-tagged-sperm-whales): click times and depths of the same seven tags and of 21 Dominica tags. [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment): the 21 Dominica tags, to set the rule. Only our own counts are published, no drawing, no coordinates and no click times. |
 | 2026-12-23 | @loglapa · [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896) | T-1896 · [Delaware braking](theories/failed/delaware-braking.md) | Reuse Tiago A. Marques and R/V Delaware DTAG field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales) f35af43 clall.txt, hash checked, local analysis only. Compare gap spreads and depth changes on sw03_197a/b and sw03_206a/c. Rechecked Palka and Johnson (eds.) [S300C](#s300c-which-tags-overlapped) report hash, Table 2 and §4.1 for clocks, attachment and sensor specifications. Stress Ward start discrepancy and consult [S300D](#s300d-atlantic-archives-and-azores-tags) for coverage. [Archive checks](experiments/delaware-braking/archives.md) include the NEFSC index, [DataCite](#s1230d-dataset-search) and Engelhaupt et al. [S300E](#s300e-virginia-pair) via the [VACAPES catalogue](https://doi.org/10.82144/a2e917eb). Public metadata only. |
 | 2026-12-23 | @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) | [T-1894 An even step from click to click](theories/current/scan-step.md) | Click times of [S429C](#s429c-click-times-of-tagged-sperm-whales) and posture of the same 23 tags in [S06](#s06-depth-and-posture). No new source and no source rows published. |
 | 2026-12-23 | @boris-timofeenko · [#1869](https://github.com/DenisSergeevitch/whales2human/pull/1869) | [T-1869 The right side of killer whales at depth](theories/current/orca-right.md) | Depth, roll and acceleration of 25 killer whale tags [S1850K](#s1850k-killer-whale-tags), depth and roll of eleven killer whales of 2020 [S1869P](#s1869p-killer-whales-of-2020), new, and posture of [S06](#s06-depth-and-posture) for comparison. No source rows published. Read for earlier work: B. M. Wright, MSc thesis, University of British Columbia, 2014. |
@@ -1158,6 +1159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @alitsvin · [#1486](https://github.com/DenisSergeevitch/whales2human/pull/1486) | [T-1486](theories/failed/id-window.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings) and Project CETI, DSWP and Haifa [S62R](#s62r-remote-codas). Hold out two recording groups to generate training windows. |
 | 2026-12-22 | @alitsvin · [#1204](https://github.com/DenisSergeevitch/whales2human/pull/1204) | [T-1204](theories/failed/id-selective.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) full Dominica table with the #27 labels from Gero [S27G](#s27g-gero-thesis) and Konrad [S27K](#s27k-konrad-thesis). Match pre-grouped day profiles against only earlier references within unit and type. |
 | 2026-12-21 | @alitsvin · [#1041](https://github.com/DenisSergeevitch/whales2human/pull/1041) | [T-1041](theories/failed/voice-stability.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Beguš et al. [S58B](#s58b-spectral-labels). Rebuild earlier-date same-type histories by wearer and score manual and automatic labels. |
+| 2026-12-23 | @alitsvin · [#2151](https://github.com/DenisSergeevitch/whales2human/pull/2151) | [T-2151](theories/failed/id-hydroblind.md) | Reuse Jankauskaite et al. [S2151H](#s2151h-hydromoth-next-minute-pairs). Compare rankings on the next six WAVs in the #2149 deployments. |
 | 2026-12-22 | @alitsvin · [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622) | [T-1622](theories/failed/id-peakquality.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Fit on SAV and filter raw BLE picks in both directions. |
 | 2026-12-22 | @alitsvin · [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729) | [T-1729](theories/failed/id-coloration.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Perturb held clips while keeping catalogue anchors fixed. |
 | 2026-12-23 | @alitsvin · [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802) | [T-1802](theories/failed/id-tailgate.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Use #1754 profiles to calibrate name rejection against nonmembers. |
@@ -1209,11 +1211,13 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @lemonleks · [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068) | [T-1068 Remote join](theories/current/remote-join.md) | Reuse the 33 [S62R](#s62r-remote-codas) remote worksheets (click times) and WAV files through T-1056's pulse-interval listeners (`remote_shortage.py` at `8dc0d7c4`, which imports T-465's `own_cycle.py` from #465 at `82356744`), checked against `experiments/paired-opening.sha256`, to score T-737's onset cue with T-737's model (`wearer_join.py` and `may_wearer_join.py` at `28335894`), each fetched and checked by SHA-256. No source files redistributed. |
 | 2026-12-22 | @alitsvin · [#1631](https://github.com/DenisSergeevitch/whales2human/pull/1631) | [T-1631](theories/failed/id-lagtag.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Score single later marks on BLE. |
 | 2026-12-23 | @alitsvin · [#2116](https://github.com/DenisSergeevitch/whales2human/pull/2116) | [T-2116](theories/failed/id-axisview.md) | Reuse Jacobs et al. [S06](#s06-depth-and-posture), Paradise et al. [S07](#s07-wham-clips), Assayag et al. [S19A](#s19a-retagged-deployment) and DSWP. Compare same-role pairs on sw061b. |
+| 2026-12-23 | @alitsvin · [#2153](https://github.com/DenisSergeevitch/whales2human/pull/2153) | [T-2153](theories/failed/id-hydroclock.md) | Reuse Jankauskaite et al. [S2149H](https://github.com/alitsvin/whales2human/blob/dd95d5d45/SOURCES.md#s2149h-hydromoth-paired-deployments) and [S2151H](https://github.com/alitsvin/whales2human/blob/a32f07df5/SOURCES.md#s2151h-hydromoth-next-minute-pairs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Check channel response and aligned pulse windows on two dates. |
 | 2026-12-22 | @alitsvin · [#1453](https://github.com/DenisSergeevitch/whales2human/pull/1453) | [T-1453](theories/failed/id-stereo.md) | Reuse Paradise et al. [S07](#s07-wham-clips) and Assayag et al. [S19A](#s19a-retagged-deployment). Compare last-click assignments on overlapping sw061b trains inside one crop. |
 | 2026-12-21 | @alitsvin · [#1069](https://github.com/DenisSergeevitch/whales2human/pull/1069) | [T-1069](theories/failed/late-surprise.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment). Compare endpoint deviations with onset history and call shape 1.5 s after a nonwearer starts, conditional on a marked wearer return within the next six seconds. |
 | 2026-12-23 | @alitsvin · [#2144](https://github.com/DenisSergeevitch/whales2human/pull/2144) | [T-2144](theories/current/id-sharedmarks.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Reconstruct click clocks across 362 crops and compare full feature windows in 231 labelled clips. |
 | 2026-12-22 | @alitsvin · [#1465](https://github.com/DenisSergeevitch/whales2human/pull/1465) | [T-1465](theories/current/id-overlap.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings). Match final clicks on overlapping annotated trains across 27 launch files. |
 | 2026-12-22 | @alitsvin · [#1071](https://github.com/DenisSergeevitch/whales2human/pull/1071) | [T-1071](theories/current/slower-retries.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment). Match same-type wearer repeats on initial timing, opportunity length and prior activity within recordings. |
+| 2026-12-23 | @alitsvin · [#2149](https://github.com/DenisSergeevitch/whales2human/pull/2149) | [T-2149](theories/current/id-externalpanel.md) | New source from Jankauskaite et al. [S2149H](#s2149h-hydromoth-paired-deployments). Align disjoint calibration segments and compare pulse profiles on held segments of three 48/192 kHz pairs. |
 | 2026-12-22 | @alitsvin · [#1668](https://github.com/DenisSergeevitch/whales2human/pull/1668) | [T-1668](theories/current/id-driftvoice.md) | Reuse NOAA SWFSC [S279A](#s279a-california-current-audio), Rankin et al. [S285A](#s285a-adrift-markers) and Simonis et al. [S279R](#s279r-california-current-field-methods). Reuse #443 stereo paths on 58 files. |
 | 2026-12-22 | @alitsvin · [#1544](https://github.com/DenisSergeevitch/whales2human/pull/1544) | [T-1544](theories/current/id-cepstrum.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Compare two adult labels within 1+1+3. Conditional rejection adds Assayag et al. [S19A](#s19a-retagged-deployment) and S07 sw061b via #914. |
 | 2026-12-22 | @alitsvin · [#1411](https://github.com/DenisSergeevitch/whales2human/pull/1411) | [T-1411](theories/current/id-block.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Does the delay profile help with training restricted to earlier dates? |
@@ -8806,4 +8810,40 @@ Environmental Information for archiving them.
   Consult the original records for current terms. The [repository
   licence](LICENSE) applies to contributor work. No audio, synthetic
   audio or third-party tables are redistributed here.
+
+## S2149H HydroMoth paired deployments
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+Use Supplementary_table.xlsx and the species annotations to locate
+three simultaneous 48/192 kHz deployment pairs. From
+Physeter_macrocephalus.zip use the six complete WAV members beginning
+at 09:26 and 09:55 UTC on May 12, 2024 (B_D09/10, B_D11/12) and
+12:56 UTC on June 13, 2024 (B_D15/16). No annotation excerpts used
+as additional observations. Downsample, filter and compare transient
+timing and autocorrelation across devices. The two May windows share
+a date. No assumption of verified synchronization or individual identity.
+Only derived statistics and code distributed.
+
+## S2151H HydroMoth next-minute pairs
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+Reuse [S2149H](https://github.com/alitsvin/whales2human/blob/dd95d5d45/SOURCES.md#s2149h-hydromoth-paired-deployments)
+for calibration, reference offsets and retrospective checks. From
+Physeter_macrocephalus.zip add the next six 55 s WAVs beginning at
+09:27 and 09:56 UTC on May 12, 2024 (B_D09/10, B_D11/12) and 12:57
+UTC on June 13, 2024 (B_D15/16). Downsample and filter, use timing
+to define reference links, then rank transient features without clock
+inputs. The nonoverlapping WAVs come from different minutes of the same
+sessions with the same devices as calibration. No verified caller identities. Only code and derived
+measurements distributed.
 
