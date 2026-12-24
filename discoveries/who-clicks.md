@@ -207,6 +207,7 @@ We see that too. Read from one click of the later whale, the voice is right in 6
 - **A yardstick.** [One table](../experiments/who-clicks/README.md#the-table-one-row-for-each-whale-in-each-minute) has direction, voice, pace and loudness of 14,632 trains. Any rule that names callers by sound can be checked against the directions, without the 582 GB of recordings.
 - **Tests of listeners.** If two voices lie .2 ms or more apart, the right male is named in 738 of 763 cases in the same minute and in 1,759 of 2,049 one to three minutes later. Every train here has 15 clicks or more. With ten clicks of the later whale it is 78%. Where the voice cannot be read, leave the minute out.
 - **Checking labels of codas.** In [codas-voices.csv](../experiments/who-clicks/codas-voices.csv) 561 of 944 runs of clicks off Hawaii have a clear spacing. A rule that names callers by loudness or by turns should be checked against the directions in T-1539's table. The spacing is a second sign: right in 17 of 20 where loudness is wrong, but no better than the last caller.
+  Off Dominica [T-2633](../theories/current/opening-pulse-pair.md), merged while this page was under review, asked much the same of the labels from tags. Of two calls that begin within a second of each other, the one whose spacing is nearer to the wearer's earlier calls has the wearer's label in 187 of 219 pairs, with 6 ties. What counts as right there is the annotators' label, here it is the direction.
 
 ## Next
 
