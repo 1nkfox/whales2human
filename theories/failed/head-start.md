@@ -1,13 +1,16 @@
 # T-2528 · Does a companion's head start in clicking predict how long a whale hunts?
 
-**No.** Two whales hunt near each other. If the one that begins later cut its hunt short to finish with the other, a longer head start would mean a shorter hunt.
+**We found no reliable sign of it.** Two whales hunt near each other. If the one that begins later cut its hunt short to finish with the other, a longer head start would mean a shorter hunt.
 On 12 dates each extra minute of head start went with 0.01 minutes *more* hunting (95% range −0.03 to +0.09), where a habit of all listeners would give −0.24 to −0.34.
 Both comparisons fixed in advance see nothing (p = .69 and .68). Knowing the head start made a forecast from earlier hunts slightly worse.
 
-**What this rules out.** Only that *every* late starter does it. If three quarters did, a slope this high could still come up by luck (7% of made-up worlds), and if half did, easily (19%).
+**How common such a habit is, this test cannot say.** No reliable cue is not the same as no such whales. If a quarter, half or even three quarters of late starters did it, a slope as high as ours would still come up in up to 28%, 19% and 7% of made-up worlds.
+By the rule [fixed before the rerun](../../experiments/head-start/amendment.md#what-may-be-claimed-fixed-now), under 5% in both versions, none of these shares is unlikely.
+Only the extreme case is (0.1% and 0%): *every* late starter stops within five minutes after its companion whenever its own hunt allows it. That speaks about this one made-up habit, not about how many real whales do something like it.
 
 **Corrected 24 December 2026 after review.** The first version of this page called a habit of three quarters or more unlikely. That rested on faulty made-up worlds and is withdrawn.
 Its forecast also used later hunts of the same day. The slope, both p and the verdict have not changed. [What changed and why](../../experiments/head-start/amendment.md).
+@siriusfreak then [ran the amendment independently](https://github.com/DenisSergeevitch/whales2human/pull/2528#issuecomment-8019460258), got the same tests, slopes and forecasts, and asked for plainer words about the low power. So this page now says "unlikely" where the amendment says "excluded".
 
 **What it does not test.** Whether the listener heard the companion. And a reaction to the *silence* itself, [T-1229](../current/companion-stop.md)'s question, stays open.
 
@@ -84,7 +87,7 @@ A [second program](../../experiments/head-start/recount.py), sharing no code, gi
 | three quarters | −0.12 / −0.17 | 7% | 1% |
 | all | −0.24 / −0.34 | 0.1% | 0% |
 
-Before the rerun we fixed that a share is called unlikely only below 5% in both columns. Only "all" is. The plan's words for this verdict, "half or more is unlikely", do not hold either.
+Before the rerun we fixed that a share is called unlikely only below 5% in both columns. A quarter, half and three quarters are not. Only "all" is. The plan's words for this verdict, "half or more is unlikely", do not hold either.
 The test is also weaker than the plan said. If half of the listeners did it, both comparisons would pass in 12 to 23% of worlds, and not in 34 to 47%.
 
 ## What it cannot say
@@ -96,7 +99,7 @@ The test is also weaker than the plan said. If half of the listeners did it, bot
 
 ## What to keep, and what next
 
-**Keep.** There is no sign that late starters cut a hunt short to finish with the one that began earlier, and not all of them do. When a listener's hunt ends near a companion's silence, compare that with how their dives happened to overlap.
+**Keep.** The head start was no reliable cue here. How many late starters might still cut a hunt short to finish with the other stays open. When a listener's hunt ends near a companion's silence, compare that with how their dives happened to overlap.
 That is the fair comparison for T-1229 and its follow-ups [T-1328](../current/silence-or-schedule.md) and [#2501](https://github.com/DenisSergeevitch/whales2human/pull/2501).
 
 **Do not** score the head start on these dates again. **Next:** new pairs of tags with sound on both, where the companion's clicks can be found on the listener's own recorder.
