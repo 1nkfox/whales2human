@@ -21,8 +21,8 @@ The consistency criterion fails. Reused references, correlated recordings and th
 
 ## Local verification
 
-[Code](id_audiopeakcut.py) · [Slot decisions](id-audiopeakcut-slots.csv) · [Ties](id-audiopeakcut-ties.csv) · [Counts, quotas and omissions](id-audiopeakcut-summary.csv). The replay verifies every primary calibration history, trial count and cosine decision against audioglobalcut c8c146e8b using audiolink 10b8baa60, audioscreen ed615e7cd and audioindependence 6f8401570. Omissions preserve historical cutoffs and recalculate batch quotas.
+[Code](id_audiopeakcut.py) · [Slot decisions](id-audiopeakcut-slots.csv) · [Ties](id-audiopeakcut-ties.csv) · [Counts, quotas and omissions](id-audiopeakcut-summary.csv). The replay verifies every primary calibration history, trial count and cosine decision against audioglobalcut 8f42b7cce using audiolink 10b8baa60, audioscreen d85428cce and audioindependence 6f8401570. Omissions preserve historical cutoffs and recalculate batch quotas.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiopeakcut.py ../research-id-audioglobalcut/experiments/id-audioglobalcut-slots.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audioscreen/experiments/id-audioscreen-clips.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiopeakcut.py experiments/id-audioglobalcut-slots.csv ../inputs/id-audioindependence-components.csv ../inputs/id-audiolink-triples.csv ../inputs/id-audioscreen-clips.csv
 ```
