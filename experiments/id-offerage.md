@@ -68,6 +68,8 @@ calls from one date cannot establish biological change.
 
 [Moving abstentions as well](id-offerslots.md) gives 55 hits versus 38.30 expected. Three dates involving 5562 account for 15.84 of the 16.70 excess. Only four cells permit variation, each with a single proposed name. Repeated calls limit interpretation.
 
+[Without unit or type](id-offerglobal.md) the historical shape gate produces 62 correct and 179 incorrect names. Of those errors 125 cross social units. Date stability retains 22 correct and 23 wrong names.
+
 ## Replay
 
 Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.
