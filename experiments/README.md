@@ -2104,6 +2104,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-2286 · Local contrast did not consistently recover more quiet marks](id-slotreview.md)
+
 [T-2259 · One completeness model missed the prevalence benchmark on a stereo tag](id-eighthtag.md)
 
 [T-2206 · Recentring on a local peak changed 12 catalogue decisions](id-localpeak.md)
