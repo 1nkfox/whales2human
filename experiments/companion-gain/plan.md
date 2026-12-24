@@ -1,0 +1,116 @@
+# Plan · A companion has just come up, or just gone down. How much does that help to say what this whale does next?
+
+@NikitaZhidkov with Claude Code (Opus 5.6) · 24 December 2026 · written before the score
+
+## Question
+
+A sperm whale hunts for half an hour to an hour at depth, comes up for about eight minutes, and goes down again. So its next move can be guessed from its own clock. Its companions keep similar hours, and it can hear them: a whale that hunts clicks nearly all the time, and falls silent on its way up.
+
+**At the moment a companion has just come up, or just gone down, will this whale do the same within the next ten minutes? How many wrong forecasts are avoided by knowing the companion's move, beyond the whale's own past?**
+
+The project has many yes or no tests of such links. This one asks for a size with a range, also if it is small. "Surely too small to matter" is as good an answer as a gain.
+
+## What is known
+
+- **Closest: [T-1577](../../theories/current/next-move.md).** It forecast every ten seconds when a whale leaves the surface or turns up from depth. One cue of the companion (it went under in the last two minutes) was chosen on four whales of the Gulf of California and tried on six Dominica dates: +.020 bits per departure, p .09. It gave no range, no upper limit and no plain unit. For turning up it found nothing to carry over and tested nothing.
+- [T-2331](https://github.com/DenisSergeevitch/whales2human/pull/2331) (open) sized four other moves of whales at depth: depth, course, pace, speed. Not this one.
+- [T-1667](../../theories/current/listener-map.md): departures and turns after a companion's *sounds* could not be tested on six dates. [T-1229](../../theories/current/companion-stop.md) and #2477, #2501 (open): a hunt ends 1 to 3 minutes sooner after a companion's has ended, unsettled. [T-2405](https://github.com/DenisSergeevitch/whales2human/pull/2405) (open, ours): joint returns in the Gulf, unclear. [T-1565](../../theories/failed/together-again.md), [T-1384](../../theories/current/left-before-click.md): companions often leave together. These are the same whales as most of ours.
+
+**What separates this test:** every forecast is made for a date that it was not trained on, the result is a size with a range, three seas are pooled, and one of them is new here.
+
+## Data
+
+| Sea | Whales on record together | Source | Used here before |
+| --- | --- | --- | --- |
+| Gulf of California, 27 March to 9 April 2007 | 8, by satellite within 10 km of each other | Irvine et al. 2019, [Movebank](https://doi.org/10.5441/001/1.rj857167), CC0. Depth each second, GPS | often |
+| Dominica, seven dates of 2014 and 2015 | 15 tags | Jacobs et al., [S06](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0. Depth | often |
+| **Bahamas, 28 April to 2 May 2012 and 3 to 5 June 2013** | **2 pairs, tagged on the same day** | Joyce et al. 2018, [Dryad](https://doi.org/10.5061/dryad.14v89), [Zenodo copy](https://zenodo.org/records/4989990), CC0. List of dives sent by satellite, with gaps | **no** |
+
+Control: adult male Cuvier's beaked whales, tags 54, 55, 56 and 67, 68, that [Cioffi et al. 2021](https://doi.org/10.1111/mms.12799) found diving in step for days. [Data](https://github.com/williamcioffi/zc_sync), commit 82a410c, GPL-3 repository, link only.
+
+SHA-256 of every file: [inputs.sha256](inputs.sha256).
+
+**Not used.** 2 March 2015 and 12 May 2016 off Dominica: the archive would not hand out the second tag of these dates to a program. Tags `061a`, `090c`, `115a/b` have no common clock. Norwegian minute tables: distances between the whales are mostly unknown and sonar was played.
+
+**Seen before this plan.** The published results above. The number of cases below, by date, with its split into the two kinds. On 29 April 2012 there are 23 cases of the first kind and none of the second. Nobody has looked at how often a whale followed. The two Bahamas pairs were chosen because they are the only sperm whales in that table on record at the same time.
+
+## Rules
+
+1. **Deep dive.** A stretch at 10 m or deeper that passes 200 m. A whale is **down** from the first moment below 10 m to the return above 10 m, else **not down**. That includes short shallow dips. Bahamas: dives of the list with a depth of at least 200 m. Gulf: the commonest reading above 6 m counts as the surface. Whole minutes.
+2. **Record.** Dominica: only seconds on the whale ([deployments.csv](../behaviour-labels/deployments.csv)), clocks of T-1229 and [T-2023](../../theories/current/dive-order.md), `078c` to second 16346, `091a` with its skip of 11.23 s. Gaps up to 10 minutes hold the last depth, longer ones are unknown. The time before the first change of state in a record (and after a gap in a list) is unknown.
+3. **Companion.** Any other tagged whale of the same encounter. In the Gulf within 10 km at that minute, positions drawn straight between GPS fixes of at least 5 satellites, unknown if the fixes are more than 4 hours apart. Dominica and Bahamas tags of a date count as near without a check. The few good satellite positions put the Bahamas pairs 0.1 to 7 km apart.
+4. **Case.** A companion changed state, and at the first whole minute after that this whale is still in the state the companion has left. Companion came up, this whale is down. Companion went down, this whale is not. A whale that went at the same moment is no case, since there is nothing left to forecast.
+5. **Outcome.** It changes within the next 10 minutes: yes or no.
+6. **Own forecast.** Logistic regression, one for whales that are down and one for the others, trained on every minute of the *other dates*. Down: time since it left over its usual dive time, with bends at .5, .7, .85, 1 and 1.2, its last dive over its usual, and where depth is known depth, rising (over .5 m/s in the last minute), sinking, rising times depth. Not down: the same with its usual rest and bends at .5, 1, 1.5, 2.5 and 4, its last rest and dive, below 10 m, sinking. "Usual" is the mean of its complete dives so far, with the mean of all whales counted twice. Rests over 30 minutes count as 30, dives over 120 as 120. Ridge 3 on standardised columns.
+7. **Told forecast.** The own forecast plus one number on the log odds after "came up" and one after "went down", learned on the other dates (ridge 2).
+8. **Dates.** UTC days in the Gulf and the Bahamas, whole deployments off Dominica. Each is left out in turn.
+9. **Gain.** The part of the squared error of the own forecast that goes when it is told, in per cent, minus the same for **moved companions**: each companion's record moved by 30 to 120 minutes to either side, 999 times, own number learned anew. This keeps the day, its busy and quiet hours and the companion's habits, and breaks only the moment. A forecast is *wrong* if it gave the outcome less than half.
+10. **Range.** 95%, whole dates drawn again 10,000 times. p: how often a moved companion does at least as well. Seed 20261224.
+
+## Decision
+
+| Verdict | When |
+| --- | --- |
+| **HELPS** | p ≤ .025, the whole range above zero, gain 5% or more |
+| **HELPS, BUT LITTLE** | p ≤ .025, the whole range above zero and below 5% |
+| **TOO SMALL TO MATTER** | the whole range below 5%, and not the line above |
+| **UNDECIDED** | anything else |
+
+**Why 5%.** In made-up seas where a whale answers every second move of its companion, the gain is about 5%, and about two wrong forecasts in a hundred are avoided. Less than that no observer would notice.
+
+## Two explanations and what they predict
+
+| | Gain | Same test with time turned round |
+| --- | --- | --- |
+| **It follows the companion** | yes | **much smaller** |
+| **They are in step** (left together, or the same food) | yes | **a third of it or more** |
+| Each keeps its own clock, or the group shares busy hours | none | none |
+
+Turning time round asks if a companion's *later* move tells what this whale did ten minutes *before*. In 25 made-up seas ([output](mirror.txt)) of whales that answer half of the moves, the backward gain was 0 to 16% of the forward one. In 25 seas of whales always in step it was 30 to 52%. So if help is seen, we call the order *like following* when the backward gain is a fifth of the forward one or less, and *like being in step* when it is more. In seas that are in step in half of the dives the share is all over the place (below 0 to 79%), so with a small gain this row decides nothing.
+
+## Counts
+
+[617 hours of whales with a companion on record, 24 dates with cases, 27 whales, **840 cases after a companion came up and 343 after one went down**](counts.txt). 11 dates and 1,037 cases are from the Gulf, 7 dates and 73 cases from Dominica, 6 dates and 73 cases from the Bahamas. So the answer is mostly about the Gulf. There were two groups there, one in March and one in April.
+
+## Would the test notice?
+
+Made-up whales on the real dates, with the real coverage and distances. Each deals its own real cycles (a dive and the rest after it) anew. 200 rounds each, 99 moved copies ([output](simulation.txt)).
+
+| Made-up sea | Help seen (p and range) | HELPS | LITTLE | TOO SMALL | UNDECIDED | Mean gain | Wrong fewer in 100 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No link, cycles dealt | 1.5% | 0% | 2% | 98% | 0% | +0.1% | 0.0 |
+| No link, order kept | 0% | 0% | 0% | 100% | 0% | 0.0% | 0.0 |
+| No link, shared rests | **4.5%** | 0% | 2% | 86% | 11% | +1.1% | −0.2 |
+| No link, shared long dives | 1.5% | 0% | 2% | 98% | 0% | +0.2% | 0.0 |
+| Answers 1 move in 4 | **73%** | 0% | 59% | 24% | 16% | +2.2% | 0.8 |
+| Answers 1 move in 3 | **91%** | 5% | 38% | 6% | 51% | +3.2% | 1.2 |
+| Answers 1 move in 2 | **99%** | 44% | 5% | 0% | 51% | +4.8% | 2.2 |
+| In step in 1 dive of 2 | 36% | 1% | 13% | 51% | 35% | +2.2% | 0.6 |
+| In step always | **100%** | 100% | 0% | 0% | 0% | +23% | 6.2 |
+
+*Answers:* a companion comes up and a whale that has done 30% of its usual dive turns up, or a companion goes down and a whale that has rested 3 minutes goes too, 1 to 5 minutes later. *In step:* a whale that goes down within 10 minutes of a companion comes up with it.
+
+Three of the seas without a link are traps. "Order kept": every whale keeps its real order of dives and only begins at another one. "Shared rests": all rest for 30 to 60 minutes at common hours. "Shared long dives": long and short dives come at the same hours for all.
+
+**Real whales known to be in step** ([output](beaked.txt), run before this plan was final): 368 cases on 28 days, gain **+59%** (43 to 77), 43 wrong forecasts fewer in a hundred. So the rule sees a strong link where one was published.
+
+**Tried on made-up whales and dropped before any real score:** (a) a forecast of the state ten minutes ahead. A rest is shorter than ten minutes, so a whale that answers is often back in the old state. (b) The gain over all minutes. Companions move rarely, so even whales that always answer gained 1 to 2%, and the beaked whales showed nothing.
+
+## Planned rows, all reported, no vote
+
+Each kind of move alone. Moved by 10 to 30 minutes. Gulf: companion of another day at the same hour. Told three minutes later. Within 5 km. One more number for how sure the own forecast was. Each sea alone, and each left out. Trained on other encounters only. Without the first three hours of each record. Every date with 10 cases alike. Within 5 and within 15 minutes. Time turned round. The table of all dates, the cases left out, and the gain without any one date.
+
+## What it cannot show
+
+- **That a whale heard its companion.** No sound is used. Whales in step for any reason would give the same gain.
+- Whales that leave within the same minute are not cases. If companions act together within seconds, this test does not count it. The number left out is printed.
+- A dive is known to be deep only after two or three minutes. Both forecasts are told at once. "Told three minutes later" shows if it matters.
+- The dates of one group follow each other, so 24 dates are fewer independent encounters: 11.
+
+## Replay
+
+    python -I experiments/companion-gain/companion_gain.py INPUTS --counts
+    python -I experiments/companion-gain/companion_gain.py INPUTS --simulate 200
+    python -I experiments/companion-gain/companion_gain.py INPUTS --mirror
+    python -I experiments/companion-gain/companion_gain.py INPUTS --beaked
+    python -I experiments/companion-gain/companion_gain.py INPUTS --score
