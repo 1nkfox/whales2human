@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Independent recount of the gap-keeping test (research/gap-keeping).
 
-    python3 -I recount.py PATH_TO_REPOSITORY [OUTPUT.json]
+    python3 -I recount.py PATH_TO_REPOSITORY [OUTPUT.json] [--corrected FOLDER]
 
 Written from experiments/gap-keeping/plan.md, without importing or copying the primary program.
 Differences on purpose: the tables are split by hand (no csv module), every event is a vector of exact
 integers (pi to 40 decimals), the equations are solved exactly by Cramer's rule on integer determinants,
 and only the final values become floats.
 It rebuilds every value of results.json, days.csv and after.json and prints PASS or FAIL. With a second argument it also writes its own values there.
+
+Added 2026-12-24: the same recount of corrected.json and corrected-days.csv, the score on the window tables with the right range (#2272).
+Those two tables are read from FOLDER, or from experiments/adeon/corrected when they are there. Without them the line says NOT RUN.
 """
 import hashlib
 import json
@@ -27,6 +30,10 @@ EXPECT = {
     "season-windows.csv": "824d28caaad9e8b7915c4d574960b28c49d918c91ab8cb3870b889269deb89e8",
     "season-pairs.csv": "3cd95b5064347bed11f4fcf9c7438d0b5420ecd4bd12ed7f4a194430b5afb1f0",
 }
+RIGHT_RANGE = {                                         # window tables of #2272 at cbc4018815c2352561f97c9dd408af8d3bbcb016
+    "heading-windows.csv": "e27b557b5d8a9e1a8f9698ca66ad5d2ea6bf81600e83a1adbaffa6476a41426e",
+    "season-windows.csv": "3bf9c4681d8b36cad83f408a183c20fc38db1edcb81a79a0c5d183a96817ac44",
+}
 SEASON = {"heading": "2019-2020", "season": "2017-2018"}
 
 
@@ -36,13 +43,15 @@ def scaled(text, scale):
     return v.numerator
 
 
-def read(folder):
+def read(folder, right_range=None):
+    """With `right_range`, a folder, the two window tables come from there and must be those of #2272."""
     whale, day, pairs = {}, {}, {}
     for t in ("heading", "season"):
         for kind in ("windows", "pairs"):
             name = f"{t}-{kind}.csv"
-            raw = (folder / name).read_bytes()
-            assert hashlib.sha256(raw).hexdigest() == EXPECT[name], name
+            swap = right_range is not None and kind == "windows"
+            raw = ((right_range if swap else folder) / name).read_bytes()
+            assert hashlib.sha256(raw).hexdigest() == (RIGHT_RANGE if swap else EXPECT)[name], name
             lines = raw.decode().splitlines()
             head = lines[0].split(",")
             for line in lines[1:]:
@@ -218,8 +227,8 @@ def summary(rows, cols=FULL):
                 low=float(lo), high=float(hi), resamples=n)
 
 
-def recount(repo):
-    whale, day, pairs = read(repo / "experiments" / "adeon")
+def recount(repo, right_range=None):
+    whale, day, pairs = read(repo / "experiments" / "adeon", right_range)
     rows = build(whale, day, pairs)
     den = rows.den
     per = moments_by_day(rows)
@@ -227,7 +236,7 @@ def recount(repo):
     beta = exact_fit(allm, FULL, den)
     k = beta[3]
     lo, hi, n = interval(per, FULL, den)
-    out = dict(inputs=EXPECT, k_star=float(KSTAR), events=len(rows.ids), station_days=len(per),
+    out = dict(inputs=EXPECT if right_range is None else dict(EXPECT, **RIGHT_RANGE), k_star=float(KSTAR), events=len(rows.ids), station_days=len(per),
                ordered_pairs=len({x.rsplit("|", 1)[0] for x in rows.ids}), listener_tracks=len({tuple(x.split("|")[:2]) for x in rows.ids}),
                recordings=len({x.split("|")[0] for x in rows.ids}),
                event_ids_sha256=hashlib.sha256("\n".join(sorted(rows.ids)).encode()).hexdigest(),
@@ -323,12 +332,15 @@ def recount(repo):
                  and all(v["slope"] > 0 for v in out["seasons"].values()) and out["forecast"]["gain"] > 0)
     refuted = hi < KSTAR or (lo > 0 and r["p_above"] >= 0.025)
     out["verdict"] = "CONFIRMED" if confirmed else "REFUTED" if refuted else "INCONCLUSIVE"
+    if right_range is not None:
+        later = after(repo, right_range)
+        out["sixty_seconds_ahead"] = {key: later[key] for key in ("both_seasons_60s", "season_2017_2018_60s", "event_ids_sha256")}
     return out
 
 
-def after(repo):
+def after(repo, right_range=None):
     """The run added after the score: 60 s ahead in both seasons, and the check that showed the window lengths."""
-    whale, day, pairs = read(repo / "experiments" / "adeon")
+    whale, day, pairs = read(repo / "experiments" / "adeon", right_range)
     two, one = build(whale, day, pairs), build(whale, day, pairs, ahead=(1,))
     rows = Rows(two.den)                                 # y of the one-window rows is doubled to share the denominator
     for i in range(len(two.ids)):
@@ -385,46 +397,79 @@ def compare(a, b, path, bad, stats):
             bad.append(f"{path}: {a!r} against {b!r}")
 
 
-def main():
-    if len(sys.argv) not in (2, 3):
-        sys.exit(__doc__)
-    repo = Path(sys.argv[1])
-    mine = recount(repo)
-    theirs = json.loads((repo / "experiments" / "gap-keeping" / "results.json").read_text())
-    bad, stats = [], dict(floats=0, exact=0, worst=0.0)
-    compare(theirs, mine, "results.json", bad, stats)
-    later = after(repo)
-    compare(json.loads((repo / "experiments" / "gap-keeping" / "after.json").read_text()), later, "after.json", bad, stats)
-    mine["after"] = later
-
-    lines = (repo / "experiments" / "gap-keeping" / "days.csv").read_text().splitlines()
-    if len(lines) - 1 != len(mine["days"]):
-        bad.append("days.csv: number of rows")
-    for line, d in zip(lines[1:], mine["days"]):
+def check_days(path, days, bad, stats):
+    lines = path.read_text().splitlines()
+    if len(lines) - 1 != len(days):
+        bad.append(f"{path.name}: number of rows")
+    for line, d in zip(lines[1:], days):
         want = [d["station_day"], str(d["events"]), f"{d['slope_without']:.6f}", "" if d["slope_alone"] is None else f"{d['slope_alone']:.6f}",
                 f"{d['squared_error_base']:.6f}", f"{d['squared_error_gap']:.6f}"]
         got = line.split(",")
         stats["exact"] += 2
         if got[:2] != want[:2] or len(got) != 6:
-            bad.append(f"days.csv {got[0]}: {got} against {want}")
+            bad.append(f"{path.name} {got[0]}: {got} against {want}")
             continue
         for g, w in zip(got[2:], want[2:]):
             stats["floats"] += 1
             if (g == "") != (w == "") or (g and abs(float(g) - float(w)) > 2e-6):
-                bad.append(f"days.csv {got[0]}: {g} against {w}")
+                bad.append(f"{path.name} {got[0]}: {g} against {w}")
 
-    if len(sys.argv) == 3:
-        Path(sys.argv[2]).write_text(json.dumps(mine, indent=1, sort_keys=True) + "\n")
+
+def tell(mine):
     print(f"events {mine['events']}, station-days {mine['station_days']}, ordered pairs {mine['ordered_pairs']}, event IDs sha256 {mine['event_ids_sha256'][:16]}")
     print(f"slope {mine['coefficients']['gap']:+.6f} ({mine['interval']['low']:+.6f} to {mine['interval']['high']:+.6f}), K* {mine['k_star']:.6f}, "
           f"decoys {mine['rotations']['mean']:+.6f} sd {mine['rotations']['sd']:.6f} p {mine['rotations']['p_above']:.6f}")
     print(f"left out {mine['leave_one_out']['lowest']:+.6f} to {mine['leave_one_out']['highest']:+.6f}, gain {mine['forecast']['gain']:+.6f}, verdict {mine['verdict']}")
+
+
+def main():
+    args, folder = sys.argv[1:], None
+    if "--corrected" in args:
+        at = args.index("--corrected")
+        if at + 1 >= len(args):
+            sys.exit(__doc__)
+        folder = Path(args[at + 1])
+        del args[at:at + 2]
+    if len(args) not in (1, 2):
+        sys.exit(__doc__)
+    repo = Path(args[0])
+    here = repo / "experiments" / "gap-keeping"
+    if folder is None and all((repo / "experiments" / "adeon" / "corrected" / name).is_file() for name in RIGHT_RANGE):
+        folder = repo / "experiments" / "adeon" / "corrected"
+
+    mine = recount(repo)
+    bad, stats = [], dict(floats=0, exact=0, worst=0.0)
+    compare(json.loads((here / "results.json").read_text()), mine, "results.json", bad, stats)
+    later = after(repo)
+    compare(json.loads((here / "after.json").read_text()), later, "after.json", bad, stats)
+    mine["after"] = later
+    check_days(here / "days.csv", mine["days"], bad, stats)
+    tell(mine)
     print(f"after the score, 60 s ahead in both seasons: {later['both_seasons_60s']['slope']:+.6f} ({later['both_seasons_60s']['low']:+.6f} to {later['both_seasons_60s']['high']:+.6f}), "
           f"{later['both_seasons_60s']['events']} events")
-    print(f"compared {stats['exact']} exact values and {stats['floats']} numbers, largest relative difference {stats['worst']:.2e}")
+    print(f"first score: compared {stats['exact']} exact values and {stats['floats']} numbers, largest relative difference {stats['worst']:.2e}")
+
+    if folder is None:
+        print("corrected score: NOT RUN, the window tables of #2272 are not in experiments/adeon/corrected and no --corrected FOLDER was given")
+    else:
+        right = recount(repo, folder)
+        first = dict(stats)
+        compare(json.loads((here / "corrected.json").read_text()), right, "corrected.json", bad, stats)
+        check_days(here / "corrected-days.csv", right["days"], bad, stats)
+        mine["corrected"] = right
+        print("corrected score, the range taken once:")
+        tell(right)
+        sixty = right["sixty_seconds_ahead"]["both_seasons_60s"]
+        print(f"60 s ahead in both seasons: {sixty['slope']:+.6f} ({sixty['low']:+.6f} to {sixty['high']:+.6f}), {sixty['events']} events")
+        print(f"corrected score: compared {stats['exact'] - first['exact']} exact values and {stats['floats'] - first['floats']} numbers, "
+              f"largest relative difference of both {stats['worst']:.2e}")
+
+    if len(args) == 2:
+        Path(args[1]).write_text(json.dumps(mine, indent=1, sort_keys=True) + "\n")
     for line in bad[:40]:
         print("  differs:", line)
-    print("PASS" if not bad else f"FAIL ({len(bad)} differences)")
+    done = "first score and corrected score" if folder is not None else "first score only"
+    print(f"PASS ({done})" if not bad else f"FAIL ({len(bad)} differences)")
     sys.exit(0 if not bad else 1)
 
 

@@ -4,8 +4,13 @@
     python3 -I experiments/gap-keeping/gap_keeping.py design    support and precision; the neighbour's side is randomised, no real score
     python3 -I experiments/gap-keeping/gap_keeping.py score     the frozen test, writes results.json and days.csv
     python3 -I experiments/gap-keeping/gap_keeping.py after     added after the score: one 60 s horizon in both seasons, writes after.json
+    python3 -I experiments/gap-keeping/gap_keeping.py corrected [FOLDER]
+                                                                added 2026-12-24: the same test on the window tables with the right range (#2272),
+                                                                writes corrected.json and corrected-days.csv
 
 Standard library only. Reads four tables that are already in this repository (experiments/adeon). Every rule is in plan.md.
+`corrected` takes heading-windows.csv and season-windows.csv from FOLDER, by default experiments/adeon/corrected, and checks their SHA-256.
+The pair tables hold bearings only and stay. No rule or constant differs from `score`.
 """
 import csv
 import hashlib
@@ -22,6 +27,10 @@ SHA256 = {
     "heading-pairs.csv": "3f813fd2ca99ec8a6b8b51ea6d26f0ac3798aaf2a638c1e89e55c101c33c205d",
     "season-windows.csv": "824d28caaad9e8b7915c4d574960b28c49d918c91ab8cb3870b889269deb89e8",
     "season-pairs.csv": "3cd95b5064347bed11f4fcf9c7438d0b5420ecd4bd12ed7f4a194430b5afb1f0",
+}
+CORRECTED = {                              # window tables of #2272 at cbc4018815c2352561f97c9dd408af8d3bbcb016
+    "heading-windows.csv": "e27b557b5d8a9e1a8f9698ca66ad5d2ea6bf81600e83a1adbaffa6476a41426e",
+    "season-windows.csv": "3bf9c4681d8b36cad83f408a183c20fc38db1edcb81a79a0c5d183a96817ac44",
 }
 LOW, HIGH = math.pi / 12, math.pi / 2      # gap between 15 and 90 degrees of bearing
 K_STAR = 1000.0 / 5400.0                   # (m/s) per km: a gap error corrected within 1.5 hours
@@ -41,15 +50,21 @@ class Lcg:
         return (self.state >> 33) % n
 
 
-def load():
-    """tracks[table][(recording, whale)][window] = (speed, bearing, range); day[recording]; pairs[table] = [(recording, a, b)]"""
+def load(folder=None):
+    """tracks[table][(recording, whale)][window] = (speed, bearing, range); day[recording]; pairs[table] = [(recording, a, b)]
+
+    With `folder` the two window tables are the corrected ones of #2272 and come from there."""
     tracks, day, pairs = {}, {}, {}
+    pins = dict(SHA256, **CORRECTED) if folder else SHA256
+    where = lambda name: (folder if folder and name in CORRECTED else ADEON) / name
     for table, _ in TABLES:
         for name in (f"{table}-windows.csv", f"{table}-pairs.csv"):
-            if hashlib.sha256((ADEON / name).read_bytes()).hexdigest() != SHA256[name]:
-                sys.exit(f"{name} differs from the version of the plan")
+            if not where(name).is_file():
+                sys.exit(f"{where(name)} is not there. The corrected tables are in #2272: see experiments/README.md#gap-keeping")
+            if hashlib.sha256(where(name).read_bytes()).hexdigest() != pins[name]:
+                sys.exit(f"{name} differs from the version of the plan" if not folder else f"{where(name)} differs from the version of #2272 scored here")
         t = tracks[table] = {}
-        with open(ADEON / f"{table}-windows.csv", newline="") as f:
+        with open(where(f"{table}-windows.csv"), newline="") as f:
             for r in csv.DictReader(f):
                 t.setdefault((r["recording"], r["whale"]), {})[int(r["window"])] = (float(r["speed"]), float(r["bearing"]), float(r["range"]))
                 day[r["recording"]] = r["station_day"]
@@ -278,15 +293,16 @@ def describe(evs, cols=FULL):
     return dict(events=len(evs), station_days=len(per), slope=slope(s, cols), low=lo, high=hi, resamples=n)
 
 
-def score():
-    tracks, day, pairs = load()
+def score(folder=None):
+    """The frozen test. With `folder` (added 2026-12-24) the same on the corrected window tables, written to other files."""
+    tracks, day, pairs = load(folder)
     evs = events(tracks, day, pairs)
     per = by_day(evs)
     s = total(per)
     beta = fit(s, FULL)
     k = beta[3]
     lo, hi, n = bootstrap(per)
-    res = dict(inputs=SHA256, k_star=K_STAR, events=len(evs), station_days=len(per),
+    res = dict(inputs=dict(SHA256, **CORRECTED) if folder else SHA256, k_star=K_STAR, events=len(evs), station_days=len(per),
                ordered_pairs=len({e[0].rsplit("|", 1)[0] for e in evs}), listener_tracks=len({tuple(e[0].split("|")[:2]) for e in evs}),
                recordings=len({e[0].split("|")[0] for e in evs}),
                event_ids_sha256=hashlib.sha256("\n".join(sorted(e[0] for e in evs)).encode()).hexdigest(),
@@ -359,11 +375,15 @@ def score():
                  and all(v["slope"] > 0 for v in res["seasons"].values()) and res["forecast"]["gain"] > 0)
     refuted = hi < K_STAR or (lo > 0 and res["rotations"]["p_above"] >= 0.025)
     res["verdict"] = "CONFIRMED" if confirmed else "REFUTED" if refuted else "INCONCLUSIVE"
+    if folder:                                      # 60 s ahead in both seasons, as in `after`
+        sixty = [e for e in evs if e[1] == "heading"] + [e for e in events(tracks, day, pairs, ahead=(1,)) if e[1] == "season"]
+        res["sixty_seconds_ahead"] = dict(both_seasons_60s=describe(sixty), season_2017_2018_60s=describe([e for e in sixty if e[1] == "season"]),
+                                          event_ids_sha256=hashlib.sha256("\n".join(sorted(e[0] for e in sixty)).encode()).hexdigest())
 
-    with open(HERE / "results.json", "w") as f:
+    with open(HERE / ("corrected.json" if folder else "results.json"), "w") as f:
         json.dump(res, f, indent=1, sort_keys=True)
         f.write("\n")
-    with open(HERE / "days.csv", "w", newline="") as f:
+    with open(HERE / ("corrected-days.csv" if folder else "days.csv"), "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["station_day", "events", "slope_without_this_day", "slope_this_day_alone", "squared_error_base", "squared_error_with_gap"])
         for x in days:
@@ -387,6 +407,9 @@ def score():
     print(f"mean approach, m/s: narrowest third {t['narrow_mean_approach']:+.4f}, widest third {t['wide_mean_approach']:+.4f} ({third} events each)")
     for name, v in res["sensitivity"].items():
         print(f"{name}: {v['slope']:+.4f} ({v['low']:+.4f} to {v['high']:+.4f}), {v['events']} events on {v['station_days']} station-days")
+    for name, v in res.get("sixty_seconds_ahead", {}).items():
+        if name != "event_ids_sha256":
+            print(f"{name}: {v['slope']:+.4f} ({v['low']:+.4f} to {v['high']:+.4f}), {v['events']} events on {v['station_days']} station-days")
     print("verdict:", res["verdict"])
 
 
@@ -422,4 +445,7 @@ def after():
 
 if __name__ == "__main__":
     modes = {"design": design, "score": score, "after": after}
-    modes[sys.argv[1] if len(sys.argv) == 2 and sys.argv[1] in modes else sys.exit(__doc__)]()
+    if len(sys.argv) in (2, 3) and sys.argv[1] == "corrected":
+        score(Path(sys.argv[2]) if len(sys.argv) == 3 else ADEON / "corrected")
+    else:
+        modes[sys.argv[1] if len(sys.argv) == 2 and sys.argv[1] in modes else sys.exit(__doc__)]()
