@@ -256,9 +256,13 @@ The clicks of the two trains are not the same, so rule 14 does not see it. [spli
 - **One male twice:** four or more agree. **Perhaps:** three agree, or two if only three heard both.
 - A hydrophone is *off* if it lies more than 1.5 ms from the median of the set that agrees. If several sets are equally large, take the one whose smallest difference stands first in the order A1, A2, A3, C, B1, B2, B3.
 - The strictest count leaves out each case of questions 1 and 2 in which i, j or m has such a partner in its minute, three or more agree, whether his voice is clear or not.
-- For question 5 the same is asked of the two males in every minute that has both.
+- For question 5 the same is asked of the two males in every minute that has both. Where four hydrophones or more heard both, they may be one male if three or more agree. There are such minutes in 61 of the 84 pairs and 52 of the 70 in order, and in none of them do three agree. Where only three heard both and two agree, it cannot be told: some minute of 24 and 19 pairs.
 
-Another agent counted all this again from the two tables with its own program and got the same. Two trains that only three hydrophones heard both are not judged by the strictest count. It had us add the pairs in which three agree, because their voices say that most of them are one male too, and take back a sentence that the second arrival comes by the surface. No rule and no score is changed. These trains stay in the table.
+Another agent counted the pairs and questions 1 and 2 again from the two tables with its own program and got the same. It had us add the pairs in which three agree, because their voices say that most of them are one male too, and take back a sentence that the second arrival comes by the surface. Two trains that only three hydrophones heard both are not judged by the strictest count.
+
+For question 5 we first wrote that in none of its pairs may the two be one male. The maintainer [saw](https://github.com/DenisSergeevitch/whales2human/pull/2686#pullrequestreview-6501713290) that this left out the minutes with only three hydrophones, and counted them. We get the same: 24 and 19 pairs, and without them 9 of 60 in place of 14 of 84, and 5 of 51 in place of 8 of 70. The question stays undecided.
+
+No rule and no score is changed. These trains stay in the table.
 
 ## Already seen
 

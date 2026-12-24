@@ -86,12 +86,18 @@ def count(table, late_table):
         for name, k in (("all", right >= 0), ("one male twice, four or more hydrophones agree", same >= 4), ("perhaps, three agree", (both >= 4) & (same == 3)),
                         ("perhaps, only three hydrophones heard both and two agree", (both < 4) & (same >= 2)), ("the rest", two), ("no train that may be one of two of one male", whole)):
             print(f"  {name}: right in {right[k].sum()} of {k.sum()}" + (f", {right[k].mean():.1%}" if k.any() else ""))
-    print("5. falling silent together")
+    print("5. falling silent together: may the two be one male, in the minutes that have both?")
     for name, after in (("either order", 0), ("in order", q.CLOSE)):
-        both = [(q.A[x][5], q.A[y][5]) for x, y, _, one in q.couples(True, False, after) if one]
-        may = [any(same >= 3 and n >= 4 for k in a.keys() & b.keys() for same, n in [one_place(a[k], b[k])]) for a, b in both]
-        print(f"  {name}: the two may be one male, in a minute that has both, in {sum(may)} of {len(may)} pairs")
-
+        rows = []
+        for x, y, near, one in q.couples(True, False, after):
+            if one:
+                a, b = q.A[x][5], q.A[y][5]
+                at = [(*one_place(a[k], b[k]), q.gap(q.v[a[k]], q.v[b[k]])) for k in a.keys() & b.keys()]
+                rows.append((near, any(n >= 4 for _, n, _ in at), any(n >= 4 and same >= 3 for same, n, _ in at), min([d for same, n, d in at if n < 4 and same >= 2], default=np.nan)))
+        near, judged, may, d = np.array(rows, float).T
+        dark = ~np.isnan(d)
+        print(f"  {name}: {near.sum():.0f} of {len(near)} pairs close. Four hydrophones or more heard both in some minute in {judged.sum():.0f} pairs; three or more of them agree in {may.sum():.0f}")
+        print(f"    cannot be told, only three hydrophones heard both in some minute and two agree: {dark.sum()} pairs, voices {np.nanmin(d):.2f} ms or more apart there; without these pairs {near[~dark].sum():.0f} of {np.sum(~dark)}")
 
 if __name__ == "__main__":
     (count if len(sys.argv) == 3 else make)(*sys.argv[1:])
