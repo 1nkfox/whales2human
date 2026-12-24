@@ -2447,7 +2447,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @levdikpavel · [#2562](https://github.com/DenisSergeevitch/whales2human/pull/2562) | [T-2562 · Descent asymmetry](theories/failed/descent-asymmetry.md) | Reuse [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) via @abarsegov's [T-1522](discoveries/group-keeps-course.md) and [T-1257](discoveries/shared-depth.md), after [T-2035](theories/current/depth-yield.md). Verified [six checksums](experiments/descent-asymmetry/plan.md#what-has-been-seen). Matched reciprocal rows in season-dives and vertical-forecasts, checked both manifests, counted season-pairs and validated 2020 IDs in heading-pairs. Compared forecasts by depth role on spent dates. No audio read or input rows added. |
 | 2026-12-24 | @sergey-nechaev with Claude Code · [#2563](https://github.com/DenisSergeevitch/whales2human/pull/2563) | [T-2563 · Promised power](experiments/promised-power/README.md) | **No whale data and no external dataset.** Reads plans, result pages and printed outputs of this repository, at `main` `123614100` and at the heads of 532 open pull requests ([list](experiments/promised-power/heads.txt)). Those pages credit their original researchers in their own rows. Background only: [S2563R](#s2563r-repeated-studies), abstracts read |
 | 2026-12-24 | @karasunokami · [#2568](https://github.com/DenisSergeevitch/whales2human/pull/2568) | [T-2568 · Forecasting across excluded clicks](theories/failed/forecast-mask.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales), Marques and the original DTAG teams including DSWP and 3S. Verified clall.txt from f35af43, local tag, sss and z for [ten pairings on eight dates](experiments/forecast-mask/plan.md). Reconstructed [#2458](https://github.com/DenisSergeevitch/whales2human/pull/2458) with [T-429 clocks](experiments/next_click.py), changed future gap measurements and refitted for intact B. No detections redistributed. |
-| 2026-12-24 | @lari4 with Claude Code · [#2696](https://github.com/DenisSergeevitch/whales2human/pull/2696) | T-2696 (source ledger) | New [S2696V](#s2696v-virginia-days-in-2022-and-2024): two VACAPES annual progress reports by Engelhaupt, Aschettino and Engelhaupt, both PDFs hashed, deployment tables and group notes only. Addition to [S300Z](#three-tags-on-15-august-2010): Tables II.I and II.IV of the Oliveira thesis for `pm10_227a/b/c` and Table 2 of the Kather thesis, same files, both hashes rechecked. Reuse [S300E](#s300e-virginia-pair) for the third Virginia date, same file and hash. No recordings, positions or figures copied. No score. |
+| 2026-12-24 | @lari4 with Claude Code · [#2696](https://github.com/DenisSergeevitch/whales2human/pull/2696) | T-2696 (source ledger) | New [S2696V](#s2696v-virginia-days-in-2022-and-2024): two VACAPES annual progress reports by Engelhaupt, Aschettino and Engelhaupt, both PDFs hashed, deployment tables and group notes only. Addition to [S300Z](#three-tags-on-15-august-2010): Tables II.I and II.IV of the Oliveira thesis for `pm10_227a/b/c` and Table 2 of the Kather thesis, same files, both hashes rechecked. Reuse [S300E](#s300e-virginia-pair), same file and hash, Tables 2, 5 and 6 for the dates of 2025. No recordings, positions or figures copied. No score. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5989,8 +5989,29 @@ gives dive summaries for these tags (Table 4, p. 18). Neither report says
 whether a depth series exists for the hours of the DTAG. Neither
 gives the distance between the two tagged whales, a clock comparison
 or access terms. These are documented days, not eligible encounters.
-With S300E the programme has three such dates: 30 May 2022,
-13–14 March 2024 and 7 May 2025.
+
+The count below covers the three reports read: these two and the
+2024/25 report of [S300E](#s300e-virginia-pair), same file and
+SHA-256. The 2021 and 2023 seasons were not read. A day counts when
+a sound tag with recovered data was on one sperm whale while a
+second sperm whale carried another tag. Four dates qualify:
+
+- 30 May 2022 and 13–14 March 2024, above.
+- 7 May 2025, the S300E pair, with a sound tag on each whale.
+- 24 June 2025. S300E Table 6 (p. 23): CATS tag `pm250624` on
+  HDRVAPm181 from 15:18 GMT to an estimated 25 June 00:49, 571
+  minutes. The table prints the start year as 2024. Table 2 (p. 16):
+  SPLASH10F on HDRVAPm184 from 17:31.
+
+Two dates of the 2024/25 report do not qualify:
+
+- 3 June 2025. A DTAG on HDRVAPm168 from 15:08 GMT "failed to release
+  before battery died" and was not recovered (Table 5, p. 23). Only
+  the CATS tag on HDRVAPm169, from 17:10 to an estimated 4 June 09:21,
+  left data (Table 6, p. 23).
+- 11 May 2025. The CATS tag on HDRVAPm123 came off at 16:37 GMT
+  (Table 6, p. 23). SPLASH10 tags went on HDRVAPm116 at 17:39 and on
+  HDRVAPm023 at 18:26 (Table 2, p. 16), after it.
 
 ## S300L Gulf depth series
 
@@ -6817,9 +6838,12 @@ of the first two: 11:17–13:25 UTC for 227a and 11:26–14:24 UTC for
 227b. Each span is as long as that tag's recorded data. If the spans
 are the whole records, both tags were on from 11:26 to 13:25 UTC.
 
-The thesis does not state the start times, the clock offset, or
-whether the two tags were on different whales of one group. Table
-II.IV has no column for 227c: its data "were not included in this
+The three tags were on different whales. Page 25 counts 11 whales
+tagged with Dtags in 2010, which is the table's 12 deployments less
+the lost one, and says three of them "spent most of their time
+resting at or near the surface". The thesis does not state whether
+these whales belonged to one group. It gives no start times and no
+clock offset. Table II.IV has no column for 227c: its data "were not included in this
 analysis because this animal was tagged with a different version of
 the Dtag (Dtag3)" (p. 24). Chapter IV (p. 67) notes that 227a "was
 not “vocal” during the whole time the Dtag was on". Kather's Table 2
