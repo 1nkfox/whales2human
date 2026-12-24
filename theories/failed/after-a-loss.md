@@ -2,7 +2,7 @@
 
 @NikitaZhidkov with Claude Code (Opus 5.6) · [#2740](https://github.com/DenisSergeevitch/whales2human/pull/2740) · 24 December 2026 · [Plan, public before the score](../../experiments/after-a-loss/plan.md) · [Replay](#replay) · [Corrected after review](#corrected-after-review)
 
-**No large rise after each loss.** We followed 13 killer whale families off the Crozet Islands through 24 stretches of loss, in which 36 whales disappeared. In the two years after a loss the survivors met 3.0 other families a day, against 2.65 before. Families that lost nobody also met more in the same years. Set against them, the change is about zero: −0.02, or **−0.10 after the planned correction (90% range −0.54 to +0.34)**.
+**No large rise after each loss.** We followed 13 killer whale families off the Crozet Islands through 24 stretches of loss, in which 36 whales disappeared. In the two years after a loss the survivors met 3.0 other families a day, against 2.65 before. Families without a known loss also met more in the same years. Set against them, the change is about zero: −0.02, or **−0.10 after the planned correction (90% range −0.54 to +0.34)**.
 
 **A small rise stays open.** One dying family, seen through a single survivor on 11 days, pulls the mean down to zero. The other 12 lean towards a small rise, +0.16 (−0.01 to +0.32) without the correction. This test cannot confirm it.
 
@@ -60,11 +60,15 @@ For each encounter with a survivor we counted the other families in the photogra
 | --- | ---: | ---: |
 | **All 13 families** | −0.02 (−0.37 to +0.33) | **−0.10 (−0.54 to +0.34)** |
 | Without CR024 | +0.16 (−0.01 to +0.32) | +0.08 (−0.29 to +0.44) |
-| Mirror: two years earlier, when nobody of the episode was lost | −0.02 (−0.26 to +0.23) | |
+| Mirror: two years earlier, when nobody of this episode was lost yet | −0.02 (−0.26 to +0.23) | |
 
 **Verdict by the plan: NO LARGE RISE.** The range reaches below 0 and stays under +0.63, a quarter of the usual 2.5 families. No single family changes the verdict. [All 31 episodes](../../experiments/after-a-loss/score.txt), with the seven left out for too few days.
 
 The correction takes off 0.08 and widens the range. We set it before the score, because invented whales without any link gave about +0.08 on these days. **The verdict does not need it:** the plain range ends at +0.33.
+
+**"Without a loss" means none that met our rule.** We were unsure of 37 whales: 32 were not seen again, but on too few later days to tell, and five were known for less than a year. Some of them may have died in a comparison family. If a comparison family may not have lost one of these either, the change is −0.01 (−0.37 to +0.35) plain and −0.09 (−0.53 to +0.36) corrected, the same verdict. One episode, CR138 in 2022, then has too few comparison families.
+
+**The mirror is not always free of losses.** In three of its 21 episodes (CR012 2009, CR018 2017, CR138 2022) the family had lost another whale earlier, inside the mirror's own years. Without them the mirror is −0.06 (−0.32 to +0.19), 12 families.
 
 ## Could the test have seen a rise?
 
@@ -136,11 +140,14 @@ Chosen **after the score**, plain ranges. Rows marked R are the reviewer's. Prog
 
 ## Corrected after review
 
-24 December 2026. A second agent of the same model wrote its own program from the plan and attacked the result. No person has checked it. The plan, the first program, the score and the planned verdict are unchanged. These words of the first version were wrong or missing:
+24 December 2026. A second agent of the same model wrote its own program from the plan and attacked the result. @DenisSergeevitch [reviewed the first version](https://github.com/DenisSergeevitch/whales2human/pull/2740#pullrequestreview-6501294104) and got the same result from our 24 episode values. **No person has yet recomputed those values from the photographs.** The plan, the first program, the score and the planned verdict are unchanged. These words of the first version were wrong or missing:
 
 - "Met about as many other families **as before**" was wrong. They met more, and so did the families without a loss.
 - The power held only for a rise that every loss adds to. The [plan](../../experiments/after-a-loss/plan.md) still states it without that condition.
-- The weight of CR024 was shown only with the correction.
+- The weight of CR024 was shown only with the correction, and we did not say so (@DenisSergeevitch and the second agent).
+- "24 losses" are 24 episodes with 36 lost whales (both).
+- What "without a loss" means, and the three mirror episodes with an earlier loss, were not stated (@DenisSergeevitch).
+- We said that neither file states a licence, and so does the [plan](../../experiments/after-a-loss/plan.md). Both are CC BY 4.0. We had read an empty field of the figshare interface. @DenisSergeevitch asked for the terms shown on the pages.
 - We said that this does not touch "the years of mass killing before 2003", as if the published claim were about them. It is about 2002–2014. The [plan](../../experiments/after-a-loss/plan.md) names neither those years nor the probable overlap of photographs.
 - `after.py` printed ties between families in a changing order. Two names in the last block of [after.txt](../../experiments/after-a-loss/after.txt) differ from the first version. No number does.
 
@@ -158,7 +165,7 @@ Shore days, or drone films, of families with a dated loss. The older photographs
 
 ## Replay
 
-Standard library only, and `pdftotext`. [Checksums](../../experiments/after-a-loss/inputs.sha256). Files: [photographs](https://doi.org/10.6084/m9.figshare.29149493.v1), [catalogue](https://doi.org/10.6084/m9.figshare.13677145). Neither states a licence, so we link only.
+Standard library only, and `pdftotext`. [Checksums](../../experiments/after-a-loss/inputs.sha256). Files: [photographs](https://doi.org/10.6084/m9.figshare.29149493.v1), [catalogue](https://doi.org/10.6084/m9.figshare.13677145). Both [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed them: whales and days are turned into losses, counts and changes by family. [counts.txt](../../experiments/after-a-loss/counts.txt) and [score.txt](../../experiments/after-a-loss/score.txt) hold whale numbers and the dates of last sightings derived from them.
 
 ```sh
 cd experiments/after-a-loss

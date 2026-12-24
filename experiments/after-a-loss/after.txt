@@ -48,3 +48,17 @@ whales left alone: all days by year, share with their most frequent other family
    CR023 last kin 2015-09-10 two years after days 34 [('CR027/CR139', 22), ('CR013/CR111', 14)]
    CR032 last kin 2010-02-23 two years before days 36 [('CR022', 13), ('CR012', 12)]
    CR032 last kin 2010-02-23 two years after days 11 [('CR018', 2), ('CR127', 2)]
+
+after the maintainer's review of 24 December 2026
+mirror episodes whose family had an earlier loss inside the mirror windows
+   mirror CR012 2009 change +0.66
+   mirror CR018 2017 change +0.34
+   mirror CR138 2022 change -0.56
+   mirror without them -0.06 (-0.32 to +0.19), 12 families 18 episodes
+main without CR024, three decimals: +0.156 (-0.013 to +0.325)
+comparison families that also lost no whale our rule was unsure of
+   unsure whales 37 in 17 families
+   main -0.01 (-0.37 to +0.35), 13 families 23 episodes | newly left out: [('CR138', 2022, 'comparison families 2')]
+   main, corrected as planned -0.09 (-0.53 to +0.36), 13 families
+   main without CR024 +0.17 (-0.01 to +0.35), 12 families
+   mirror -0.02 (-0.26 to +0.22), 13 families 21 episodes | newly left out: []

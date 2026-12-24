@@ -88,3 +88,47 @@ for i, old, since in (('CR116', 'CR037', None), ('CR154', 'CR081', None), ('CR02
                 d[t] |= {s.of[j] for j in ids if j in s.of and j != i} - {old}
         c = sorted(C.Counter(g for v in d.values() for g in v).items(), key=lambda q: (-q[1], q[0]))[:2]   # ties by name, so that every run prints the same
         print('  ', i, 'last kin', iso(gone), name, 'days', len(d), c)
+
+print('\nafter the maintainer\'s review of 24 December 2026')
+print('mirror episodes whose family had an earlier loss inside the mirror windows')
+eps = {f: s.episodes(f) for f in s.fam}
+old = lambda f, a, back: [b for b in s.losses[f] if a - back - W < b <= a - back + W and b < a]
+clean = C.defaultdict(list)
+for f in s.fam:
+    for a, b, n in eps[f]:
+        x, _ = s.case(f, a - W, a - W, L.others)
+        if x is None:
+            continue
+        if old(f, a, W):
+            print('   mirror', f, D.date.fromordinal(a).year, 'change %+.2f' % x)
+        else:
+            clean[f].append(x)
+print('   mirror without them', say(L.vote(clean)), sum(map(len, clean.values())), 'episodes')
+
+print('main without CR024, three decimals: %+.3f (%+.3f to %+.3f)' % L.vote({f: x for f, x in main.items() if f != 'CR024'})[:3])
+print('comparison families that also lost no whale our rule was unsure of')
+unsure = C.defaultdict(list)
+for f, i, why in s.screen:
+    if why.startswith('not surely gone') or why.startswith('known for less'):
+        unsure[f].append(s.last[i])
+print('   unsure whales', sum(map(len, unsure.values())), 'in', len(unsure), 'families')
+first = {0: {(f, a) for f in s.fam for a, b, _ in eps[f] if s.case(f, a, b, L.others)[0] is not None},
+         W: {(f, a) for f in s.fam for a, b, _ in eps[f] if s.case(f, a - W, a - W, L.others)[0] is not None}}
+def strict(shift=0):
+    keep, rows, left = s.losses, C.defaultdict(list), []
+    s.losses = {g: sorted(keep[g] + unsure[g]) for g in s.fam}
+    for f in s.fam:
+        for a, b, _ in eps[f]:
+            x, why = s.case(f, a - shift, (a if shift else b) - shift, L.others)
+            if x is not None:
+                rows[f].append(x)
+            elif (f, a) in first[shift]:
+                left.append((f, D.date.fromordinal(a).year, why))
+    s.losses = keep
+    return rows, left
+for name, sh in (('main', 0), ('mirror', W)):
+    rows, left = strict(sh)
+    print('  ', name, say(L.vote(rows)), sum(map(len, rows.values())), 'episodes', '| newly left out:', left)
+    if not sh:
+        print('   main, corrected as planned', say(L.corrected(L.vote(rows))))
+        print('   main without CR024', say(L.vote({f: x for f, x in rows.items() if f != 'CR024'})))
