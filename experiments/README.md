@@ -6672,6 +6672,37 @@ current gap, observed closure, three forecasts and the saving in metres.
 Negative savings are misses. Positive closure means a smaller gap.
 It also shows which tag moved on the 15 fast pairs with one focal label.
 
+## Who had to move?
+
+[T-2571 evidence](../theories/failed/gap-listener.md) · [Plan](gap-listener/plan.md)
+· [Score](gap-listener/score.py) · [Independent calculation](gap-listener/check.py)
+
+Use the [vertical gap](#vertical-gap) setup above, including the
+[S01 file](#start-with-one-file), the twelve [S06 files](#dive-forecasts)
+and Assayag roles, outside the checkout. For the manual S06 step,
+put exactly the twelve `S06/` paths in [launch-files.txt](launch-files.txt)
+under `$D`. Their individual URLs are in the last column of
+[files.tsv](frame-qc/files.tsv). The [S06 download notes](../SOURCES.md#s06-depth-and-posture)
+give the alternative host for the same v2 files. The replay verifies
+all 14 hashes. Tested with Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0.
+From the repository root run
+
+```sh
+D="$HOME/whales2human-inputs"
+P="$D/gap-env/bin/python"
+"$P" -I experiments/gap-listener/score.py "$D"
+"$P" -I experiments/convergence.py "$D" --details | "$P" -I experiments/gap-listener/check.py "$D"
+```
+
+Expect 53 of 127 pairs, 15 fast. Equal-date savings in metres are
++0.057775 observed, +0.060139 continuing B, +0.052643 holding B,
+and +0.041894 to +0.098491 allowing each B either endpoint or any
+depth between them. Continuing B changes closure on 15/15 fast
+openings and saving on 6/15. The first command lists all fast A/B
+line pairs and date deletions. The second reads only T-49's 127
+line pairs from the pipe and rebuilds roles, forecasts and scores
+from the original files. No manual scoring or new dates.
+
 ## Extra clicks and the next start
 
 [Instructions and date scores](extra-click/) · [Plan](extra-click/plan.md)
