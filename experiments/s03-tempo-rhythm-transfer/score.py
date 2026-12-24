@@ -145,15 +145,16 @@ def load_s03(path: Path, templates: dict[int, dict[str, np.ndarray]]) -> pd.Data
         logs = np.log(vals)
         mean_l = float(np.mean(logs))
         tempo = round(mean_l, 12)
+        med_tempo = round(float(np.median(logs)), 12)
         spread = round(float(np.std(logs, ddof=1)), 12)
         q75, q25 = np.percentile(logs, [75.0, 25.0])
         iqr = round(float(q75 - q25), 12)
         assigned = assign_nearest_template(logs - mean_l, nci, templates)
-        rows.append((dt, nci, assigned, vowels[i], tempo, spread, iqr))
+        rows.append((dt, nci, assigned, vowels[i], tempo, med_tempo, spread, iqr, float(np.min(vals)), logs.tolist()))
 
     return pd.DataFrame(
         rows,
-        columns=["date", "nclicks", "assigned_type", "vowel", "tempo", "spread", "iqr"],
+        columns=["date", "nclicks", "assigned_type", "vowel", "tempo", "med_tempo", "spread", "iqr", "min_ici", "log_icis"],
     )
 
 
@@ -179,13 +180,13 @@ def boot_ci(vals: np.ndarray, seed: int = SEED, n_boot: int = N_BOOT) -> tuple[f
     return (float(lo), float(hi))
 
 
-def eval_grouping(df: pd.DataFrame, group_cols: list[str], min_n: int, y_col: str = "spread") -> dict:
+def eval_grouping(df: pd.DataFrame, group_cols: list[str], min_n: int, y_col: str = "spread", x_col: str = "tempo") -> dict:
     cell_rows = []
     for keys, g in df.groupby(["date"] + group_cols, sort=True):
         if len(g) < min_n:
             continue
         dt = keys[0] if isinstance(keys, tuple) else keys
-        t = g["tempo"].to_numpy(dtype=float)
+        t = g[x_col].to_numpy(dtype=float)
         y = g[y_col].to_numpy(dtype=float)
         if np.std(t) == 0.0 or np.std(y) == 0.0:
             continue
@@ -208,6 +209,71 @@ def eval_grouping(df: pd.DataFrame, group_cols: list[str], min_n: int, y_col: st
         "p_signflip": sign_flip_p(by_date),
         "n_pos_dates": int(np.sum(by_date > 0)),
         "n_neg_dates": int(np.sum(by_date < 0)),
+    }
+
+
+def gap_shuffle_null(
+    df: pd.DataFrame,
+    group_cols: list[str],
+    min_n: int,
+    *,
+    y_col: str = "spread",
+    x_col: str = "tempo",
+    n_shuf: int = 1000,
+    seed: int = SEED,
+) -> dict:
+    """Post hoc within-cell gap-position shuffle null: independently permute each gap
+    position across the codas of each qualifying cell (preserving marginal gap
+    distributions while removing all cross-gap coupling)."""
+    cells: list[tuple[str, np.ndarray]] = []
+    obs_by_date: dict[str, list[float]] = {}
+    for keys, g in df.groupby(["date"] + group_cols, sort=True):
+        if len(g) < min_n:
+            continue
+        dt = keys[0] if isinstance(keys, tuple) else keys
+        t = g[x_col].to_numpy(dtype=float)
+        y = g[y_col].to_numpy(dtype=float)
+        if np.std(t) == 0.0 or np.std(y) == 0.0:
+            continue
+        rho = float(stats.spearmanr(t, y).statistic)
+        obs_by_date.setdefault(dt, []).append(rho)
+        cells.append((dt, np.asarray(g["log_icis"].tolist(), dtype=float)))
+
+    if not cells:
+        return {"obs_mean_rho": None, "shuffle_mean": None, "shuffle_sd": None, "p_one_sided_lt": None, "n_shuf": n_shuf}
+
+    obs_mean = float(np.mean([np.mean(v) for v in obs_by_date.values()]))
+    rng = np.random.default_rng(seed)
+    shuf_means = np.empty(n_shuf, dtype=float)
+
+    for s_idx in range(n_shuf):
+        by_date: dict[str, list[float]] = {}
+        for dt, mat in cells:
+            n_rows, m = mat.shape
+            perm_mat = np.empty_like(mat)
+            for j in range(m):
+                perm_mat[:, j] = mat[rng.permutation(n_rows), j]
+            if x_col == "tempo":
+                tx = np.mean(perm_mat, axis=1)
+            else:
+                tx = np.median(perm_mat, axis=1)
+            if y_col == "spread":
+                ty = np.std(perm_mat, axis=1, ddof=1)
+            else:
+                q75, q25 = np.percentile(perm_mat, [75.0, 25.0], axis=1)
+                ty = q75 - q25
+            if np.std(tx) == 0.0 or np.std(ty) == 0.0:
+                continue
+            by_date.setdefault(dt, []).append(float(stats.spearmanr(tx, ty).statistic))
+        shuf_means[s_idx] = float(np.mean([np.mean(v) for v in by_date.values()]))
+
+    p_lt = float((1 + np.sum(shuf_means <= obs_mean + 1e-12)) / (n_shuf + 1))
+    return {
+        "obs_mean_rho": obs_mean,
+        "shuffle_mean": float(np.mean(shuf_means)),
+        "shuffle_sd": float(np.std(shuf_means, ddof=1)),
+        "p_one_sided_lt": p_lt,
+        "n_shuf": n_shuf,
     }
 
 
@@ -257,12 +323,15 @@ def main() -> int:
     s03_tmpl = s03[s03["assigned_type"] != ""].copy()
     s03_vow = s03[s03["vowel"].isin(["a", "i"])].copy()
 
+    s03_min05 = s03[s03["min_ici"] > 0.05].copy()
+
     results = {
         "counts": {
             "s02_gal_eligible": int(len(s02_gal)),
             "s02_gal_templates": int(sum(len(v) for v in templates.values())),
             "s03_eligible": int(len(s03)),
             "s03_template_assigned": int(len(s03_tmpl)),
+            "s03_min_ici_gt_005": int(len(s03_min05)),
         },
         "s03_primary_nclicks_ge8_sd": eval_grouping(s03, ["nclicks"], 8, "spread"),
         "s03_primary_nclicks_ge8_iqr": eval_grouping(s03, ["nclicks"], 8, "iqr"),
@@ -278,6 +347,22 @@ def main() -> int:
         "s02_gal_ref_codatype_ge10_sd": eval_grouping(
             s02_gal[~s02_gal["coda_type"].str.upper().isin(INVALID)], ["coda_type"], 10, "spread"
         ),
+        "posthoc_median_vs_iqr_ge8": eval_grouping(s03, ["nclicks"], 8, "iqr", x_col="med_tempo"),
+        "posthoc_min_ici_gt_005_ge8_sd": eval_grouping(s03_min05, ["nclicks"], 8, "spread"),
+        "posthoc_gap_shuffle_null_1000": {
+            "s03_primary_nclicks_ge8_sd": gap_shuffle_null(s03, ["nclicks"], 8, y_col="spread"),
+            "s03_primary_nclicks_ge8_iqr": gap_shuffle_null(s03, ["nclicks"], 8, y_col="iqr"),
+            "s03_nclicks_ge5_sd": gap_shuffle_null(s03, ["nclicks"], 5, y_col="spread"),
+            "s03_nclicks_ge10_sd": gap_shuffle_null(s03, ["nclicks"], 10, y_col="spread"),
+            "s03_secondary_template_ge8_sd": gap_shuffle_null(s03_tmpl, ["assigned_type"], 8, y_col="spread"),
+            "s03_secondary_template_ge8_iqr": gap_shuffle_null(s03_tmpl, ["assigned_type"], 8, y_col="iqr"),
+            "s03_secondary_template_ge5_sd": gap_shuffle_null(s03_tmpl, ["assigned_type"], 5, y_col="spread"),
+            "s03_vowel_guard_ge5_sd": gap_shuffle_null(s03_vow, ["nclicks", "vowel"], 5, y_col="spread"),
+            "s03_vowel_a_ge5_sd": gap_shuffle_null(s03[s03["vowel"] == "a"], ["nclicks"], 5, y_col="spread"),
+            "s03_vowel_i_ge5_sd": gap_shuffle_null(s03[s03["vowel"] == "i"], ["nclicks"], 5, y_col="spread"),
+            "posthoc_median_vs_iqr_ge8": gap_shuffle_null(s03, ["nclicks"], 8, y_col="iqr", x_col="med_tempo"),
+            "posthoc_min_ici_gt_005_ge8_sd": gap_shuffle_null(s03_min05, ["nclicks"], 8, y_col="spread"),
+        },
     }
 
     print(json.dumps(results, indent=2))

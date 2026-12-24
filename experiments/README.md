@@ -25,7 +25,7 @@ python3 -I experiments/s03-tempo-rhythm-transfer/score.py --data-dir "$DATA" --o
 python3 -I experiments/s03-tempo-rhythm-transfer/check.py --data-dir "$DATA" --primary-json results.json
 ```
 
-Expect `S03` primary `(date, nClicks) >= 8` `mean_rho = −0.4088` (`p = .0002`, 17 dates), `IQR = −0.3408` (`p = .0029`), frozen `S02`-GAL template `>= 5` `mean_rho = −0.3587` (`p = .0060`, 18 dates), within-vowel `−0.4175` (`p = .0090`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
+Expect `S03` primary `(date, nClicks) >= 8` `mean_rho = −0.4088` (`p = .0002` vs 0, but post hoc gap-shuffle null `−0.3975 ± 0.0390`, `p_shuf = .402`), `IQR = −0.3408` (vs `−0.3557` shuffled, `p_shuf = .646`), planned `>= 8` `S02`-GAL template `−0.2564` (`p = .160`, CI includes 0; vs `−0.2541` shuffled), exploratory `min_ICI > 0.05 s` `−0.3876` vs `−0.2603` shuffled (`p_shuf = .0010`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
 
 ## Mirror-rhythm reply
 
