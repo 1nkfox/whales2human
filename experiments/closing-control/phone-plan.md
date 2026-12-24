@@ -55,4 +55,16 @@ Silence of 30 and 120 s, wait of 10 s, segments as they are. Leave-taking withou
 
 ## Limits known now
 
-Calls are role-played, agents follow a script, and most speakers have one partner. After *bye* the effect is likely far above one in five, so G checks the power table less than the broad kinds do.
+Calls are role-played, agents follow a script (*wrong, see the note below*), and most speakers have one partner. After *bye* the effect is likely far above one in five, so G checks the power table less than the broad kinds do.
+
+## Rules that were only in the program
+
+*Added 24 December 2026, after the score, at the request of @siriusfreak in review. Nothing above was changed but one mark. No result was changed.*
+
+- **Words** are the runs of `a` to `z` and `'` that hold a letter. A hyphen splits a word: *uh-huh* becomes *uh huh* and is no yes-word, *mm-hmm* becomes *mm hmm* and still is one. In the meetings such words stay whole. Kept whole here too, F gives 72 and not 71, S 53 and not 49, G 58 at 999 draws in both cases ([output](phone-words.txt)).
+- **A segment without words** (only fillers or marks) is dropped before segments are joined, so it does not bridge a gap. Joined first, the reviewer gets 35,603 decisions and 774 silences.
+- **"Rest of the, your"** in the list means *rest of the* or *rest of your* before the word for the time of day.
+- **The end of a call** is the end of its last run with words. The next call's clock starts 300 s (or 1,000 s) after that, so the pause that is heard also holds the silence at the start of the next recording.
+- **Drawing a sample.** Dates are filled from the one with the largest tag down. The accent is drawn with replacement. Three times the size means the 14 whale dates three times over.
+- **The next circle** for strangers follows the order of one speaker code of each circle, the one the program happens to keep as its root. Ordered by the smallest code, the reviewer gets 78 and not 83 for strangers with the same end.
+- **Not a script.** The data card calls the talk spontaneous and says it is not read or scripted. Our line on scripted agents was wrong.

@@ -2,6 +2,7 @@
 
 **[T-1661](../failed/closing-word.md) asked whether one kind of coda makes a listening whale fall silent. It said no. We ran it, unchanged, on people on
 the telephone, who do say goodbye. With as many decisions as the whale table has, it noticed the goodbye in 60 of 100 samples.** By our plan that is **partly**: neither blind nor reliable.
+This checks the power of the test on an end that can be forecast. It does not show that the test can find a word that *silences* a listener.
 With other silences mixed in, until they are as common as in whales, it noticed 33.
 
 **The whale table also has little room for a goodbye.** On the telephone everybody stops. In 24 of the 28 whale silences the other whales called on within the minute.
@@ -38,14 +39,19 @@ Among strangers whose calls start together there is no such link (−0.2 points,
 | Goodbye hidden in four broad kinds, by first word and length | **71** | 99 | 4 | partly |
 | The same, by length alone | 49 | 96 | 6 | partly |
 
+**What is matched.** The samples of 460 match the whale table in decisions but hold a median of 10 to 11 silences against 28. Those of 1,380 match it in silences. They use 60 of the 138 speakers, so two of them share many voices. They show a spread and are not 100 trials.
+**The two limits were not even:** "sees" was judged at 460 decisions and "blind" at 1,380, which made "blind" hard to reach. At 460 for both, the first two rows stay between the limits and the third, by length alone, would be blind.
+
 We had expected 95 or more for the first row and 20 to 50 for the second. Both guesses were wrong.
 
 **With the whale share of silence.** *After the score.* Whales fall silent more often: 6.1% of decisions against 2.2%. We added silences at random until people matched.
 
-| | 460 decisions | 1,380 decisions |
-| --- | ---: | ---: |
-| Goodbye as its own kind | **33** of 100 | 76 |
-| Hidden in four broad kinds | **36** | 81 |
+| | 460 decisions | 460, own kind taken out (see below) | 1,380 decisions |
+| --- | ---: | ---: | ---: |
+| Goodbye as its own kind | **33** of 100 | 92 | 76 |
+| Hidden in four broad kinds | **36** | **39** | 81 |
+
+Strangers treated alike give p ≤ .05 in 2 to 7 of 100. That is the fairer false alarm rate, since plain strangers have only 3 or 4 silences in a sample.
 
 ## A weak spot: people answer *bye* with *bye*
 
@@ -71,7 +77,8 @@ in 82 of 533 when only the other had, and in 109 of 335 when only the listener h
 | other, up to 5 clicks | 6 of 104 | +1.4 | +1.4 |
 | 6 clicks or more | 5 of 57 | −3.2 | −3.3 |
 
-With the ten minute rule off it is .30. T-1661 had already found that the listener's own kind does not forecast its silence either (p = .54), so this adds little.
+With the ten minute rule off it is .30. Other seeds of the shuffle give .77 to .79 and .28 to .31.
+**What this adds is narrow:** without the own kind the test is strong for a mutual farewell that is a kind of its own (92 of 100), and weak for one hidden in a broad kind (39). T-1661 had already found that the listener's own kind does not forecast its silence either (p = .54), so little is new here.
 
 ## Two different silences
 
@@ -83,6 +90,8 @@ With the ten minute rule off it is .30. T-1661 had already found that the listen
 | Another voice goes on within the minute | **24** | 158 |
 | Nobody does | 4 | **617** |
 
+These are counts of silences and not rates of detection. On the telephone most of them exist because we put 300 s after each call.
+
 In the whale tags 109 pauses of everyone are longer than a minute, and 53 of these are longer than ten minutes. T-1661 leaves the latter out, because a gap in the notes is not proof of silence. It said so.
 In people, if every pause between calls is that long, the goodbye is noticed in 2 of 100 samples. If 30% are, it is 58. In whales the loss is nearer to half.
 
@@ -91,24 +100,27 @@ In people, if every pause between calls is that long, the goodbye is noticed in 
 ## What this means for whales
 
 - **Unlikely:** that one of the four kinds works like *bye* on the telephone. No kind was followed by silence in more than 9% of cases, or 12% with the ten minute rule off. For *bye* it was 44%.
-- **Not excluded:** a farewell that is a small part of a broad kind, and one that comes before the long silences left out.
+- **Not excluded:** a farewell that is a small part of a broad kind, where even the mended test notices 39 of 100 human ones, and one that comes before the long silences left out.
 - The page of T-1661 says a phrase that silences one listener in five "would very likely have been found". That holds for a common kind. A kind that makes up 3% of what is heard was found in 22 of 40 plants.
 
 **For the next test:** take the fine types of coda, run it with and without the listener's own last call, and score the end of a whole exchange apart from one listener falling silent. That needs tags with known sound cover, so that a long silence can be trusted.
 
 ## Attempts to break it
 
-- **It is the timing of the end, not an answer.** Yes. With a stranger whose call *ends* at the same moment the goodbye is noticed more often, in 83 of 100. Both sides time it by the end. *Bye* forecasts silence. We do not show that it causes it. T-1661 asked for a forecast too.
+- **It is the timing of the end, not an answer.** Yes. With a stranger whose call *ends* at the same moment the goodbye is noticed more often, in 83 of 100 (78 in an outside recount that ordered the strangers differently). Both sides time it by the end. *Bye* forecasts silence. We do not show that it causes it. T-1661 asked for a forecast too.
 - **Full rule of T-1661.** It also wants a better held-out forecast and a weak mirror. 45 of 100 samples pass for the pure goodbye, 56 for the hidden one, 79 and 97 with three times the data. If thanks and goodbye are one kind, 87 are noticed and 42 pass, because calls also *open* with "thank you for calling".
 - **Other settings.** Silence of 120 s, a wait of 10 s or raw segments give 53 to 60 for the pure goodbye, 69 to 78 for the hidden one, 48 to 52 by length. With silence of 30 s: 31, 48 and 53.
 - **Who listens, which accent.** Agents +22 points, customers +18. Without any one accent +18.6 to +20.5.
 - **Plants.** 20% planted silences were found in 32.75 of 40 on average for the first row. The limit was 32.
 - **A slip in our plan.** For greetings, read backwards, we named the wrong strangers as the control. By the letter that side check is void. It decides nothing.
+- **Words with a hyphen.** Our program splits *uh-huh* into two words and does not count it as a yes-word. With such words kept whole the three rows give 58, 72 and 53 in place of 60, 71 and 49.
+- **Outside review.** @siriusfreak [recounted the telephone part](https://github.com/DenisSergeevitch/whales2human/pull/2499#pullrequestreview-6490798950) with other code and seeds: the same decisions, silences and cells, 59 to 65, 75 and 50 in place of 60, 71 and 49. The points on matching, uneven limits, the missing 39 and the unwritten rules came from that review. The rules are now [listed](../../experiments/closing-control/phone-plan.md#rules-that-were-only-in-the-program).
 - **Internal review.** A second agent with its own code got the same 35,636 decisions and 775 silences, and .81 and .78 for whales. It found that our first draft claimed too much about whales. The two silences above are its point.
 
 ## Limits
 
-- The calls are played, and agents follow a script. Real calls may close differently.
+- The calls are played by people in the roles of agent and customer, without a script. Real calls may close differently.
+- **The order of our plans** can be seen only from commits. Each plan stands in an earlier commit than its own score. But the telephone plan shares a commit with the meeting score, and the whale note with the telephone score that prompted it.
 - Most speakers have one partner. Samples overlap and are not 100 independent trials.
 - An end shows as a silence only if the other side has the last word. If the listener replies last, there is no decision. This holds for whales too.
 - The whale dates were spent before. This was the third look at the same link.

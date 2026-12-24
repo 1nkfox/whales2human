@@ -45122,10 +45122,11 @@ for s in counts gate truth score more need; do python3 $E/phone.py "$D/apptek" "
 python3 $E/phone_after.py "$D/apptek" "$D/retag.csv"
 python3 $E/phone_review.py "$D/apptek" "$D/retag.csv"
 python3 $E/whale_again.py "$D/retag.csv"
+python3 $E/phone_words.py "$D/apptek" "$D/retag.csv"
 python3 $E/phone_check.py "$D/apptek"
 ```
 
-Expect 35,636 decisions and 775 silences on the telephone, a goodbye noticed in 60 of 100 samples, and p .7791 for whales. The planned variants `more` and `need` of the meetings were not run, because that step was void. `phone_after.py` and `phone_review.py` were written after the score. No step is manual.
+Expect 35,636 decisions and 775 silences on the telephone, a goodbye noticed in 60 of 100 samples, and p .7791 for whales. The planned variants `more` and `need` of the meetings were not run, because that step was void. `phone_after.py`, `phone_review.py` and `phone_words.py` were written after the score. No step is manual.
 
 ## Closing word
 
