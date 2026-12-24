@@ -1,6 +1,6 @@
 # Removing a common shift loses about ten points of complete assignments
 
-[Plan 1e76476c2](id-paircenter-plan.md) · [Code](id_paircenter.py) · [Screen](id-paircenter-support.csv) · [Cells](id-paircenter-cells.csv) · [Days and omissions](id-paircenter-summary.csv) · [Label controls](id-paircenter-permutations.csv) · [Exact tails](id-paircenter.txt) · [Original twelve](id-paircenter-diagnostic.csv)
+[Plan 0d288ee8a](id-paircenter-plan.md) · [Code](id_paircenter.py) · [Screen](id-paircenter-support.csv) · [Cells](id-paircenter-cells.csv) · [Days and omissions](id-paircenter-summary.csv) · [Label controls](id-paircenter-permutations.csv) · [Exact tails](id-paircenter.txt) · [Original twelve](id-paircenter-diagnostic.csv)
 
 **Directed differences recover both names in 14.39% versus 24.30% for summed squared distance**, with equal dates. The deficit is 6.92–11.62 percentage points after dropping any evaluation date with predictions fixed. The difference rule gives 1.368 wrong names per pair versus 1.203, including 0.914 versus 0.750 outside the two actual labels. Every pair receives two distinct names.
 
@@ -24,9 +24,9 @@ The primary [S01](../SOURCES.md#s01-dominica-dialogues) analysis excludes Februa
 
 For each ordered candidate pair minimize the squared difference between the observed and template contrast vectors. This equals twice the summed squared cost after fitting the same additive shift to both templates. The baseline uses zero shift. The replay verifies the identity and query reversal. Uniform ties within 1e−12. Average across all combinations per pair cell, then across cells per day and finally over dates. The comparison gives no support for this proposed correction.
 
-Run with paircoverage, markambiguity, pairday and pairroster fe875a3fa. The temporary replay uses the small lead-runs, locator and sequence inputs from the pairroster sibling.
+Run with paircoverage, [mark sets](id-pairday.md), pairday and pairroster 16c654105. The temporary replay uses the small lead-runs, locator and sequence inputs in this repository.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_paircenter.py ../inputs ../research-id-paircoverage/experiments/id_paircoverage.py ../research-id-markambiguity/experiments/id-markambiguity-sets.csv ../research-id-pairday/experiments/id-pairday-historical.csv ../research-id-pairroster/experiments/id_pairroster.py | diff - experiments/id-paircenter.txt
+python3 -IB experiments/id_paircenter.py ../inputs experiments/id_paircoverage.py ../inputs/id-markambiguity-sets.csv experiments/id-pairday-historical.csv experiments/id_pairroster.py | diff - experiments/id-paircenter.txt
 git diff --exit-code -- 'experiments/id-paircenter-*.csv'
 ```
