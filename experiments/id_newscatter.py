@@ -1,49 +1,31 @@
 """Use the nearest template historical daily RMS scatter."""
 import csv
-from collections import Counter, defaultdict
-from datetime import datetime, date, timedelta
-from hashlib import sha256
+from collections import defaultdict
+from math import dist
+from itertools import product
+from statistics import mean
 from pathlib import Path
 import sys
 
 here = Path(__file__).resolve().parent
 root = Path(sys.argv[1])
-s = root/'S01/DominicaCodas.csv'
-assert sha256(s.read_bytes()).hexdigest()=='53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45'
+sys.path.insert(0,str(here))
+from id_newcaller_screen import screen
+
 def write(label,records):
     with (here/f'id-newscatter-{label}.csv').open('w',newline='') as f:
         writer = csv.DictWriter(f,fieldnames=records[0],lineterminator='\n')
         writer.writeheader()
         writer.writerows(records)
 
-from itertools import combinations
-rows = []
-copies = Counter()
-with s.open(encoding='utf-8-sig') as file:
-    for r in csv.DictReader(file):
-        d = datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y').date()
-        n = int(r['nClicks'])
-        g = tuple(round(float(r[f'ICI{i}'] or 0),4) for i in range(1,n)) if 3<=n<=10 else ()
-        copies[d,g]+=1
-        rows.append((d,n,r['CodaType'].upper(),r['Unit'],r['IDN'],round(float(r['Duration']),4),g))
-from math import dist
-from statistics import mean
+batches,first,audit = screen(root/'S01/DominicaCodas.csv')
+
 def center(v):
     return tuple(map(mean,zip(*v)))
 
 
-def known(w):
-    return len(w)==4 and w.isdigit() and int(w)>0
-batches = defaultdict(lambda:defaultdict(list))
-for d,n,t,u,w,length,g in rows:
-    if (g and min(g)>0 and length>0 and copies[d,g]==1 and len(u)==1 and u.isalpha()
-            and known(w) and t and 'NOISE' not in t):
-        batches[d][u,t,n].append((w,(tuple(i/sum(g) for i in g),(length,))))
 history = defaultdict(lambda:defaultdict(list))
-first = {}
-for d,n,t,u,w,length,g in rows:
-    first[w] = min(d,first.get(w,d))
-from itertools import product
+
 
 
 def scores(x,templates):
@@ -127,10 +109,10 @@ for d,batch in sorted(batches.items()):
         for w,values in add.items():
             ref[w].append(tuple(center([x[j] for x in values]) for j in (0,1)))
     seen.update(w for group in batch.values() for w,_ in group)
-assert len(queries)==2676 and sum(r['size']>=2 for r in queries)==1943
+assert len(queries)==2422 and sum(r['size']>=2 for r in queries)==1752
+assert sum(r['original_mixed'] for r in queries)==218
+assert sum(r['status']!='known' for r in queries)==952
 write('queries',queries)
-assert sum(r['original_mixed'] for r in queries)==280
-assert sum(r['status']!='known' for r in queries)==1066
 if pairs:
     write('pairs',pairs)
 

@@ -1877,7 +1877,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622). No discovery changed. [T-1622](theories/failed/id-peakquality.md) Both directions missed 90% mark precision. Matched counts tied on recovered series.*
 
-*Reviewed 2026-12-24 in [#2529](https://github.com/DenisSergeevitch/whales2human/pull/2529). No discovery changed. [T-2529](theories/failed/id-newcaller.md) Only 75 of 1,066 missing-template calls have enrolled peers in the same competitive cell.*
+*Reviewed 2026-12-24 in [#2529](https://github.com/DenisSergeevitch/whales2human/pull/2529). No discovery changed. [T-2529](theories/failed/id-newcaller.md) Post-score correction excludes both sides of 2 ms matches, including disputed names. Only 36 of 952 missing-template calls have enrolled peers in the same competitive cell on seven dates.*
 
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 

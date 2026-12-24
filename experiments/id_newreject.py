@@ -1,50 +1,31 @@
 """Rolling global rejection on named S01 calls."""
 import csv
 from collections import Counter, defaultdict
-from datetime import datetime
 from itertools import groupby
 from math import dist
-from hashlib import sha256
 from pathlib import Path
 from statistics import mean, median
 import sys
 
 here = Path(__file__).resolve().parent
 root = Path(sys.argv[1])
-s = root/'S01/DominicaCodas.csv'
-assert sha256(s.read_bytes()).hexdigest()=='53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45'
+sys.path.insert(0,str(here))
+from id_newcaller_screen import screen
+
 def write(label,records):
     with (here/f'id-newreject-{label}.csv').open('w',newline='') as f:
         writer = csv.DictWriter(f,fieldnames=records[0],lineterminator='\n')
         writer.writeheader()
         writer.writerows(records)
 
-rows = []
-copies = Counter()
-with s.open(encoding='utf-8-sig') as file:
-    for r in csv.DictReader(file):
-        d = datetime.strptime(r['Date'].replace('-','/'),'%d/%m/%Y').date()
-        n = int(r['nClicks'])
-        g = tuple(round(float(r[f'ICI{i}'] or 0),4) for i in range(1,n)) if 3<=n<=10 else ()
-        copies[d,g]+=1
-        rows.append((d,n,r['CodaType'].upper(),r['Unit'],r['IDN'],round(float(r['Duration']),4),g))
-
+batches,first,audit = screen(root/'S01/DominicaCodas.csv')
 
 def center(v):
     return tuple(map(mean,zip(*v)))
 
 
-def known(w):
-    return len(w)==4 and w.isdigit() and int(w)>0
-batches = defaultdict(lambda:defaultdict(list))
-for d,n,t,u,w,length,g in rows:
-    if (g and min(g)>0 and length>0 and copies[d,g]==1 and len(u)==1 and u.isalpha()
-            and known(w) and t and 'NOISE' not in t):
-        batches[d][u,t,n].append((w,(tuple(i/sum(g) for i in g),(length,))))
 history = defaultdict(lambda:defaultdict(list))
-first = {}
-for d,n,t,u,w,length,g in rows:
-    first[w] = min(d,first.get(w,d))
+
 
 
 def measure(x, templates):
@@ -92,9 +73,9 @@ for d,batch in sorted(batches.items()):
         history[t,n][w].append(center([x for x,z in values]))
         calibration[t,n].extend(z for x,z in values if z)
 
-assert len(queries)==2676
-assert Counter(q['winner']==q['name'] for q in queries if q['gate'])=={True:65,False:173}
-assert Counter(q['status'] for q in queries)=={'known':1610,'first':793,'other':273}
+assert len(queries)==2422
+assert Counter(q['winner']==q['name'] for q in queries if q['gate'])=={True:61,False:163}
+assert Counter(q['status'] for q in queries)=={'known':1470,'first':685,'other':267}
 write('queries',queries)
 
 
