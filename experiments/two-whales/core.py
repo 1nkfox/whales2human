@@ -53,20 +53,20 @@ def votes(X, day, block, nb, allowed=None):
     if allowed is not None:
         D[~allowed] = np.inf
     near = np.argsort(D, axis=1, kind='stable')[:, :K]
-    V = np.zeros((len(X), nb), dtype=np.float32)
+    V = np.zeros((len(X), nb))
     np.add.at(V, (np.arange(len(X))[:, None], block[near]), 1)
     return V
 
 
 def scores(V, block, names, use=None):
     """S for each row of names (arrangements x blocks, 1 = first whale)."""
-    names = np.atleast_2d(names).astype(np.float32)
+    names = np.atleast_2d(names).astype(float)
     use = np.ones(len(block), bool) if use is None else use
-    M = np.zeros((names.shape[1], len(block)), dtype=np.float32)
+    M = np.zeros((names.shape[1], len(block)))
     M[block[use], np.where(use)[0]] = 1
     size = M.sum(1)
     keep = size >= MIN_BLOCK
-    said = (V @ names.T > K / 2).astype(np.float32)
+    said = (V @ names.T > K / 2).astype(float)
     share = (M[keep] @ said).T / size[keep]
     n = names[:, keep]
     with np.errstate(divide='ignore', invalid='ignore'):

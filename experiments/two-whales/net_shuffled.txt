@@ -1,0 +1,4 @@
+shuffled names, seed 0: 0.6822 right on the 516 codas it was fitted to; larger name has 0.529 of them
+shuffled names, seed 1: 0.7578 right on the 516 codas it was fitted to; larger name has 0.649 of them
+shuffled names, seed 2: 0.7209 right on the 516 codas it was fitted to; larger name has 0.531 of them
+shuffled names, seed 3: 0.7791 right on the 516 codas it was fitted to; larger name has 0.632 of them

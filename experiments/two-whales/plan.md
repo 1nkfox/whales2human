@@ -297,3 +297,14 @@ Written after reading the plan above and before any program touched the real nam
 - The network with shuffled names (step 9c) uses the restricted shuffle of section 10.
 
 **D. Order of work.** Gates first, then the replication, then the score. A second program without shared code recounts `S`, `p` and `p_year`.
+
+## 17. Notes after the score
+
+**E. A fault of ours, found after the score.** `scores` worked in single precision, so the real arrangement could miss itself by a rounding step. One line of the first printed table shows it: p = 0 without 2008-02-23, which is impossible when the real arrangement is counted. The function now works in double precision. The gates and the score were both run again, and the first gate output stays in the history (commit 6bcfb6faf).
+
+**F. Added after the score, so post hoc.** The primary test came out in the paper's favour. Then we read in Gero, Whitehead and Rendell 2016 that 5722 ("Fingers") made the four-click coda 4D "more frequently and consistently" than the other females of the unit. So the next question is whether such a score is usual for two named whales or belongs to this whale. Written before the scores of any pair other than the three of check 3 were seen:
+
+- Whales: every single numeric `IDN` other than `0` with at least five blocks of three or more codas.
+- Every pair of them inside one unit, scored as in section 8. Pairs from two units are left out, because units have their own dialects.
+- `p` over all arrangements if there are at most 50,000, otherwise over 20,000 random restricted shuffles (seed 0) with the real one counted.
+- Report every pair, and the median `S` of pairs with 5722 beside the median of pairs without it. We expect the second to be below .80. No verdict changes.
