@@ -45,3 +45,7 @@ Counts (1,515 pairs on 836 whales, 510 anchored on 79 dates), the numbers above,
 ## Why not a finding on the main list
 
 Side by side, shared course and shared depth were tested against wrong bearings, strangers, range and echoes ([#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256), [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522), [#2370](https://github.com/DenisSergeevitch/whales2human/pull/2370)). What is left there needs another site. W03 has three events. The slow click needs more males.
+
+## Note after the score
+
+Two sentences above are too short. "Beside the whale's own past it adds nothing": #2310 says that no gain is seen and a share up to about 0.15 stays possible. "Then both were there": about a fifth of the anchors come by chance. The rules and the program are as they were at the score.
