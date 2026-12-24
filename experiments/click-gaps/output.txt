@@ -489,3 +489,13 @@ with_dives.py FOLDER experiments/strangers/replay_1351.py CLALL.TXT
   sw19_241: ab 284
   all minutes: real +0.386, strangers +0.015 (95% to +0.104, largest +0.206), p 0.0003
   away from shared clicks: real +0.272, strangers -0.001 (95% to +0.115, largest +0.225), p 0.0003
+
+$ silent_at_depth.py clall.txt Supplementary_data.Rdata   (added on 24 December, no plan)
+silences that begin at 100 m or deeper, 14 tags; still within 30 m of that depth or below it when their length is known; with another tagged whale clicking in the minute before that
+  120 s: 55 silences, 14 stayed deep (sw19_241a 2, sw19_241b 2, sw19_243a 9, sw19_259b 1), another whale clicking: 1
+  240 s: 21 silences, 4 stayed deep (sw19_241b 1, sw19_243a 3), another whale clicking: 0
+  480 s: 13 silences, 2 stayed deep (sw19_241b 1, sw19_243a 1), another whale clicking: 0
+silences that begin at 250 m or deeper, 14 tags; still within 30 m of that depth or below it when their length is known; with another tagged whale clicking in the minute before that
+  120 s: 48 silences, 7 stayed deep (sw19_243a 6, sw19_259b 1), another whale clicking: 0
+  240 s: 17 silences, 2 stayed deep (sw19_243a 2), another whale clicking: 0
+  480 s: 11 silences, 1 stayed deep (sw19_243a 1), another whale clicking: 0

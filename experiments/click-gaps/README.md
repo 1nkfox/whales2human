@@ -29,6 +29,18 @@ Many tests here read dives from the click table [S429C](../../SOURCES.md#s429c-c
 
 One depth a minute can miss a short visit. In 10 of the 48 short gaps without one there was time for it at 4 m/s. No Norwegian dive below 250 m lacks its clicks (228 dives).
 
+## Silent and still deep
+
+*Added on 24 December, no plan.* Tests of a companion's silence need whales that fall silent and stay down. Otherwise silence and climb cannot be told apart. Off Dominica no silence of four minutes or more that began at 250 m did that (0 of 103, [#2501](https://github.com/DenisSergeevitch/whales2human/pull/2501)). Off Norway a few did ([program](silent_at_depth.py)):
+
+| Silent for at least, from 100 m or deeper | Silences | Still within 30 m of that depth, or below | of these with another tagged whale clicking |
+| --- | ---: | ---: | ---: |
+| 2 min | 55 | 14, nine of them on 243a | 1 |
+| 4 min | 21 | 4 | 0 |
+| 8 min | 13 | 2 | 0 |
+
+So these tags cannot say either whether a companion answers the silence itself. Depth is one value a minute here, so shorter silences are not counted. 243a, 241a and 241b were in sonar experiments. A gap in the list is not proof that the whale was silent.
+
 ## Dominica, looked at without a plan
 
 | Gap between two listed clicks | Gaps | Whale above 5 m during the gap |
@@ -102,6 +114,7 @@ python experiments/click-gaps/with_dives.py "$D/dives" experiments/companion-sto
 # hunt-together/hunt_together.py, first-click-cue/recount.py, companion-depth/companion_depth.py, shared-layer/shared_layer.py, strangers/replay_1351.py
 python experiments/click-gaps/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"          # 206 of 209, 80 of 128
 python experiments/click-gaps/norway_recount.py "$D/clall.txt" "$D/Supplementary_data.Rdata"
+python experiments/click-gaps/silent_at_depth.py "$D/clall.txt" "$D/Supplementary_data.Rdata"   # 14 of 55, 4 of 21, 2 of 13
 python experiments/click-gaps/six_minutes.py 360 experiments/dive-memory/dive_memory.py "$D/clall.txt"   # also good-hunt, companion-stop, first-click-cue, strangers
 ```
 
