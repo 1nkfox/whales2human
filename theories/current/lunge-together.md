@@ -1,8 +1,8 @@
-# T-NNNN · Being close is not enough to lunge in step
+# T-2494 · Being close is not enough to lunge in step
 
 **Two blue whales that travelled as companions made 91% of their lunges within five seconds of each other. Two others, feeding within 500 m of each other for ten hours, made 10%, and chance gives 12%.** So feeding in one place at one hour does not put whales in step. Something passes between companions, or they attend to each other, in a way that neighbours do not. What it is, sound, sight or the push of the water, these tags cannot say.
 
-2026-12-24 · planned contrast, decided as foretold · one pair, one set of neighbours · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/lunge-together/plan.md) in [0f4bd53](https://github.com/boris-timofeenko/whales2human/commit/0f4bd5371835b2c9f58f797b1288ce926efea268), before the lunges of the neighbours were set against each other · [Output](../../experiments/lunge-together/results/)
+2026-12-24 · planned contrast, decided as foretold · one pair, one set of neighbours · @boris-timofeenko · [#2494](https://github.com/DenisSergeevitch/whales2human/pull/2494) · [Plan](../../experiments/lunge-together/plan.md) in [0f4bd53](https://github.com/boris-timofeenko/whales2human/commit/0f4bd5371835b2c9f58f797b1288ce926efea268), before the lunges of the neighbours were set against each other · [Output](../../experiments/lunge-together/results/)
 
 **Not our find:** that this pair lunges together. [Ryan and colleagues (2026)](https://doi.org/10.1016/j.cub.2026.08.010) published it for the same two whales: within 2.9 s, over more than 400 lunges, staying within 100 m. We saw it in the open data and learned of the paper after our vote. New here are the neighbours, and the order within the pair.
 
@@ -40,4 +40,4 @@ An agent searched for one evening, some papers as abstracts only. Tagged Antarct
 
 ## Credit
 
-Tags and marks of lunges: **James Fahlbusch, John Calambokidis, David Cade, Elliott Hazen, Leif Thomas and Jeremy Goldbogen**, [SNNNNB](../../SOURCES.md#snnnnb-blue-whales-of-the-california-current). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Tags and marks of lunges: **James Fahlbusch, John Calambokidis, David Cade, Elliott Hazen, Leif Thomas and Jeremy Goldbogen**, [S2494B](../../SOURCES.md#s2494b-blue-whales-of-the-california-current). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.

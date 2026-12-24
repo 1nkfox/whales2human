@@ -1,8 +1,8 @@
-# T-NNNN · Lunges in step: companions against neighbours
+# T-2494 · Lunges in step: companions against neighbours
 
 [Result](../../theories/current/lunge-together.md) · [Plan](plan.md) · [Saved output](results/)
 
-Python 3.11 or newer with NumPy, SciPy and pandas. Input: a folder with these files of `dataRaw/Bm/` in `dataRaw.zip` of [SNNNNB](../../SOURCES.md#snnnnb-blue-whales-of-the-california-current), checksums in [inputs.sha256](inputs.sha256).
+Python 3.11 or newer with NumPy, SciPy and pandas. Input: a folder with these files of `dataRaw/Bm/` in `dataRaw.zip` of [S2494B](../../SOURCES.md#s2494b-blue-whales-of-the-california-current), checksums in [inputs.sha256](inputs.sha256).
 
 ```sh
 E=experiments/lunge-together
