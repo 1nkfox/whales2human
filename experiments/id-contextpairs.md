@@ -26,6 +26,8 @@ All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the tw
 
 [Expanding the candidate list](id-pairthird.md) yields one three-name U × 5R1 test. Balanced accuracy falls from 78.82% to 61.81%. After abstentions 20 of the 22 correct suggestions belong to 5562.
 
+[Checking the second catalogue](id-paircross.md) gives 94.35% for U × 5R1 on overlapping calls. No other unit supplies two common dates for a 5R1 pair, even in later S01 years.
+
 ## Replay
 
 Credit Gero, Whitehead and Rendell (Dominica Sperm Whale Project) for [S24G](../SOURCES.md#s24g-identity-cues), and Sharma et al. for [S01](../SOURCES.md#s01-dominica-dialogues). Use Python 3.11 with openpyxl and NumPy. Supply the verified workbook at `../inputs/S24G/gero2016_identity_cues_ici.xlsx` and `../inputs/S01/DominicaCodas.csv`.

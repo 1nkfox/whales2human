@@ -3,7 +3,7 @@
 Exploratory local check for @alitsvin after #2510 contextpairs,
 contextperm and pairblind. [#1201](id-verification.md) pooled both
 late names and contextpairs compared its dense pooled panels.
-Calftransfer (856ab68d4) changed type partitions in cumulative gated
+[Calftransfer](https://github.com/alitsvin/whales2human/blob/41191c2d05038c394c0735a714fb071007c2b64d/experiments/id-calftransfer.md) changed type partitions in cumulative gated
 prediction. Here compare single late pairs and separate decisions on
 exact overlaps and each whole release. No independent replication.
 
@@ -32,4 +32,4 @@ The lead fails to transfer if shape trails duration on either full
 U panel. A new disjoint comparison needs two shared dates free of both
 names. Reused calls cannot validate physical attribution.
 
-Run `../inputs/env/bin/python -IB experiments/id_paircross.py ../inputs`.
+Run `python3 -IB experiments/id_paircross.py ../inputs`.

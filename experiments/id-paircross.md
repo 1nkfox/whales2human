@@ -1,6 +1,6 @@
 # The U 5R1 result survives two noise edits but gains no new date pair
 
-[Plan fc6475826](id-paircross-plan.md) · [Code](id_paircross.py) ·
+[Plan aa95acb62](id-paircross-plan.md) · [Code](id_paircross.py) ·
 [Links](id-paircross-links.csv) · [Annotation differences and matches](id-paircross-annotations.csv) ·
 [Names by day](id-paircross-days.csv) · [Shared dates](id-paircross-support.csv) ·
 [Cells](id-paircross-cells.csv) · [Summary](id-paircross-summary.csv)
@@ -42,4 +42,4 @@ Whale Project material from Gero and colleagues. It supplies no new
 evidence of physical caller identification. [#1201](id-verification.md)
 used pooled targets. Calftransfer tested a cumulative rejection rule.
 
-Run `../inputs/env/bin/python -IB experiments/id_paircross.py ../inputs`.
+Run `python3 -IB experiments/id_paircross.py ../inputs`.
