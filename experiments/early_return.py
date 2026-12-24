@@ -49,8 +49,9 @@ def issues(root):
             continue
         group = sorted(context["group"], key=lambda r: (r["start"], r["line"]))
         by_line = {r["line"]: r for r in group}
-        due = {}
-        for _, _, cluster in context["clusters"]:
+        due, ends = {}, {}
+        for _, end, cluster in context["clusters"]:
+            ends.update({r["line"]: end for r in cluster})
             b = [r for r in cluster if r["focal"] == 1]
             for prev, last in zip(b, b[1:]):
                 d = last["start"] - prev["start"]
@@ -81,7 +82,10 @@ def issues(root):
                 pooled = bisect_left(any_mark, t) > bisect_left(any_mark, t-U)
                 assert h[8] == 0 or recent
                 assert pooled or not recent
-                x.append([*h, recent, old, pooled])
+                # Diagnostic only. These last three columns stay out of the main fits.
+                limit = t+13*U//10
+                future = bisect_left(a, limit) > bisect_left(a, t+LEAD)
+                x.append([*h, recent, old, pooled, future, ends[r["line"]] >= limit, w["target"] or 0])
                 times.append(t)
                 labels.append(label)
                 keys.append((w["date"], tag, w["line"], k/2))
@@ -116,14 +120,16 @@ def predict(x, y, train):
     return fit.x[0]+z[~train]@fit.x[1:], fit.x[-1]
 
 
-def folds(keys, labels, x, motion):
-    y = (labels == "target").astype(float)
+def folds(keys, labels, x, motion, fast=False):
+    y = (labels == ("early" if fast else "target")).astype(float)
     groups = np.array([GROUP.get(d, d) for d, *_ in keys])
     age = np.array([t for *_, t in keys])
     own = np.column_stack((age[:, None] == np.arange(3, 21)/2, x[:, [0, 1, 2, 5, 6, 7]], motion))
     context = np.column_stack((own, x[:, [3, 4]]))
     models = [own, context]+[np.column_stack((context, col))
                               for col in (x[:, 9], x[:, 10], x[:, 11], x[:, 8] > 0)]
+    if fast:
+        models.append(np.column_stack((context, x[:, 12])))
     out = np.empty((len(y), len(models)))
     signs = {}
     for d in np.unique(groups):
@@ -131,7 +137,7 @@ def folds(keys, labels, x, motion):
         for j, design in enumerate(models):
             out[test, j], slope = predict(design, y, ~test)
             if j == 2:
-                signs[d] = float(slope)
+                signs[str(d)] = float(slope)
     return groups, np.logaddexp(0, out)-y[:, None]*out, (expit(out)-y[:, None])**2, signs
 
 
@@ -139,12 +145,12 @@ def average(groups, values):
     return np.mean([values[groups == g].mean(0) for g in np.unique(groups)], 0)
 
 
-def run(root):
-    keys, labels, x, motion = issues(root)
+def compare(keys, labels, x, motion, fast=False):
     dates = np.array([k[0] for k in keys])
     early, target, cue = labels == "early", labels == "target", x[:, 9] > 0
-    groups, loss, brier, signs = folds(keys, labels, x, motion[:, 0])
-    print("loss order B, context, recent, displaced, pooled, opening")
+    groups, loss, brier, signs = folds(keys, labels, x, motion[:, 0], fast)
+    print("early diagnostic" if fast else "primary")
+    print("loss order B, context, recent, displaced, pooled, opening"+(", future" if fast else ""))
     for d in np.unique(dates):
         k = dates == d
         print(d, int(k.sum()), int(early[k].sum()), int(target[k].sum()), int(cue[k].sum()),
@@ -160,28 +166,40 @@ def run(root):
     gains = [delta[groups == g].mean() for g in signs]
     deleted = [np.mean(gains[:j]+gains[j+1:]) for j in range(len(gains))]
     print("gains", np.array(gains), "fixed deletions", np.array(deleted))
-    keep = ~early
-    print("discard early", keep.sum(), "log", average(groups[keep], loss[keep]))
+    if fast:
+        both = set(x[early, 14]) & set(x[target, 14])
+        print("distinct returns in both bands", len(both))
+        keep = x[:, 13] > 0
+        restricted = average(groups[keep], loss[keep])
+        print("cluster to 1.3", keep.sum(), "log", restricted)
+    else:
+        keep = ~early
+        print("discard early", keep.sum(), "log", average(groups[keep], loss[keep]))
     parts = average(groups, delta[:, None]*np.column_stack((early, target, ~(early | target))))
     assert abs(parts.sum()-(main[1]-main[2])) < 1e-10
     print("gain from early, target, other", parts)
     robust = True
     for name, k, lag in (("no March 2", dates != "2015-03-02", 0),
                          ("earlier sensors", np.ones(len(keys), bool), 1)):
-        g, l, b, _ = folds([t for t, ok in zip(keys, k) if ok], labels[k], x[k], motion[k, lag])
+        g, l, b, _ = folds([t for t, ok in zip(keys, k) if ok], labels[k], x[k], motion[k, lag], fast)
         v = average(g, l)
         print(name, k.sum(), "log", v, "Brier", average(g, b))
         robust &= v[2] < v[1]
-    eligible = sum(cue[groups == g].any() and target[groups == g].any() for g in signs)
+    endpoint = early if fast else target
+    eligible = sum(cue[groups == g].any() and endpoint[groups == g].any() for g in signs)
     enough = target.sum() >= 100 and early.sum() >= 50 and eligible >= 8
     passed = (2*sum(s > 0 for s in signs.values()) > len(signs)
               and min(main[:2])-main[2] >= .001 and bs[2] < min(bs[:2])
               and main[2] < main[3] and 2*sum(g > 0 for g in gains) > len(gains)
               and min(deleted) > 0 and robust)
     print("target early groups", target.sum(), early.sum(), eligible)
+    if fast:
+        passed &= main[2] < main[-1] and restricted[2] < restricted[-1]
     print("inconclusive" if not enough else "held here" if passed else "failed")
 
 
 if __name__ == "__main__":
     np.set_printoptions(precision=8, linewidth=150)
-    run(Path(sys.argv[1]))
+    data = issues(Path(sys.argv[1]))
+    compare(*data)
+    compare(*data, fast=True)
