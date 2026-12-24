@@ -4,7 +4,7 @@ import csv
 from statistics import mean
 import surprise as h2
 
-# Seconds on the recorder. Source and caveats in docs/tempo-plan.md.
+# Seconds on the recorder. Source and caveats in tempo-plan.md in this folder.
 FLAGS = dict(
     zip(
         "061b 078a 085a 090b 106a 106b 114b 119a 119b".split(),

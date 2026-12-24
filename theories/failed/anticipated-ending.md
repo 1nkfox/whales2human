@@ -1,6 +1,6 @@
 # T03 · Can the other whale use an early forecast of when a call will end?
 
-**The forecast exists. We found no sign that the other whale uses it.** Two gaps into a call, a listener could already narrow down how long the call will last: on 13 of 14 dates the first two gaps improved the forecast of the caller's remaining duration, by 21.0% and 18.7%. Giving that same forecast to a model of the tag wearer's next start made it 1.34% and 0.01% worse.
+**The forecast exists. Adding it did not improve the forecast of the other whale's next start.** Two gaps into a call, a listener could already narrow down how long the call will last: on 13 of 14 dates the first two gaps improved the forecast of the caller's remaining duration, by 21.0% and 18.7%. Giving that same forecast to a model of the tag wearer's next start made it 1.34% and 0.01% worse. That model already knew the caller's two raw gaps and their span, and the forecast ending is computed from those gaps. So the test asks whether this summary adds anything to them. It does not ask whether the other whale uses the information.
 
 2026-12-21 · exploratory, on spent dates · @danissimov with an earlier agent session, packaged by Claude · [Programs, plan and output](../../experiments/anticipated-ending/README.md)
 
@@ -32,12 +32,14 @@ On the very cases used for B the ending was still forecast better from the openi
 
 **Found after the first score.** Most of the caller gain comes from the total length of the opening. Keeping the two gaps apart added 4.48% and 4.10% over that length alone, on 7 of 7 and 6 of 7 dates. Removing the date `sw061b` reversed the sign of the listener coefficient. Decoy and shift controls are in the [full result](../../experiments/anticipated-ending/results.md).
 
+**Found at review.** @DenisSergeevitch added the same summary to B's pace alone, without A's raw gaps. The error still rose, from .798563 to .808811 and from .854140 to .856284 ([review](https://github.com/DenisSergeevitch/whales2human/pull/1836#pullrequestreview-6471745339)). @lwroo [sorted](https://github.com/DenisSergeevitch/whales2human/pull/1836#issuecomment-7974428769) each opening's two gaps shortest first, so that the model could not tell which came first. Against span alone the unordered pair still lowered the caller's CRPS by 3.53% and 5.10%, and restoring the order added 0.98% on development and lost 1.05% later. So the caller gain over span does not need the order of the gaps.
+
 A second program rebuilt both samples from the source table and computed the scores another way. The largest disagreement was 2.7 × 10⁻¹⁰.
 
 ## What to preserve
 
-- **A call's length is partly settled by its third click.** This is the same family as [W04](../../discoveries/fourth-click.md) and the [endings track](../current/endings.md), measured as a full distribution and one click earlier. It is exploratory and mostly a matter of opening span.
-- The listener test fails with a forecast ending as it did with the actual ending. On these tags B's next start is not tied to when A stops.
+- **A call's length is partly predictable by its third click.** This is the same family as [W04](../../discoveries/fourth-click.md) and the [endings track](../current/endings.md), measured as a full distribution and one click earlier. It is exploratory and mostly a matter of opening span.
+- The listener test fails with a forecast ending as it did with the actual ending. The forecast ending did not improve the timing forecast here. Smaller effects are not excluded, and 41 later cases on seven dates cannot exclude them.
 
 **Next decisive test.** New encounters with located callers, a baseline that knows only the opening span, and a first question of whether B answers at all. Every case here already has a marked return.
 
