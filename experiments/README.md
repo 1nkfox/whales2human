@@ -1456,6 +1456,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1754 · One-day enrollment for unseen labels](id-pooledlag.md)
 
+[T-2128 · Stability under single-reference deletion](id-rejectpair.md)
+
 [T-2025 · Chronological clip-index control for T-1754](id-clip-index-control.md)
 
 The index-gap model picks one candidate per fold, giving 50% with equal label weights. Later query indices exceed all enrolled indices, so this result is uninformative about position or recording-batch confounding.
@@ -1522,6 +1524,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
 
 [T-1543 · Repeatable short lags on a glider](id-cabrera.md)
+
+[T-2129 · Photographic rosters and acoustic assignments](id-independentset.md)
 
 [T-1423 · Counting calls and matching types](id-presence.md)
 
@@ -6333,6 +6337,10 @@ T02 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/
 ## Spectral pairs on the Hawaiian array
 
 [T02 · #1831](https://github.com/DenisSergeevitch/whales2human/pull/1831) · @ERuban · [Plans, sources and replay](wave-twin/README.md#reproduce) · [Failure](../theories/failed/spectral-pairs.md). With the 20 external [S08](../SOURCES.md#s08-hawaiian-array) files, both runs of `missing.py` give 2,994 supported pairs, 15,004 substitutions and a correct-coverage ceiling of 0.306954 at ≤10% false acceptance. Forced assignment on the same pairs scores 0.853566.
+
+## Do returning voices protect a shared finish?
+
+T02 · @ERuban · [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125) · [Plan](end-lock/plan.md) · [Replay](end-lock/README.md#reproduce). On 182 later starts, correcting for the change in lag increased last-click error from 53.510 to 107.246 ms. [Exploratory projection](end-lock/specificity.txt) uses both starts, not a pre-entry signal.
 
 ## Two returns on one clock
 

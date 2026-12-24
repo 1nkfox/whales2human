@@ -1861,6 +1861,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1754](https://github.com/DenisSergeevitch/whales2human/pull/1754). No discovery changed. [T-1754](theories/failed/id-pooledlag.md) Only two of six pairs passed both later absence and chronological coverage checks.*
 
+*Reviewed 2026-12-23 in [#2128](https://github.com/DenisSergeevitch/whales2human/pull/2128). No discovery changed. [T-2128](theories/failed/id-rejectpair.md) The advantage vanished after shared audio exclusion.*
+
 *Reviewed 2026-12-22 in [#1407](https://github.com/DenisSergeevitch/whales2human/pull/1407). No discovery changed. [T-1407](theories/failed/id-unknown.md) The false naming rate exceeded 10%.*
 
 *Reviewed 2026-12-23 in [#2120](https://github.com/DenisSergeevitch/whales2human/pull/2120). No discovery changed. [T-2120](theories/failed/id-peakratios.md) The small gain without shared audio fell below the earlier-window control.*
@@ -1954,6 +1956,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1184](https://github.com/DenisSergeevitch/whales2human/pull/1184). No discovery changed. [T-1184](theories/failed/depth-shrink.md) This replacement failed. Depth still lost with the fuller context.*
 
 *Reviewed 2026-12-22 in [#1543](https://github.com/DenisSergeevitch/whales2human/pull/1543). No discovery changed. [T-1543](theories/failed/id-cabrera.md) The specificity check failed.*
+
+*Reviewed 2026-12-23 in [#2129](https://github.com/DenisSergeevitch/whales2human/pull/2129). No discovery changed. [T-2129](theories/failed/id-independentset.md) Day-level presence did not establish the caller.*
 
 *Reviewed 2026-12-22 in [#1423](https://github.com/DenisSergeevitch/whales2human/pull/1423). No discovery changed. [T-1423](theories/failed/id-presence.md) The repertoire advantage failed.*
 
@@ -2754,6 +2758,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @ERuban · [#2117](https://github.com/DenisSergeevitch/whales2human/pull/2117). No discovery changed. [An extra timing correction](experiments/clock-recovery/README.md) worsened fifth-click forecasts after another role started. This does not change the opening or length findings or the progress bar.
 
 *Reviewed 2026-12-22 in [#1703](https://github.com/DenisSergeevitch/whales2human/pull/1703) (@Dmitlaw). No discovery changed. The [T02 second-click adjustment](theories/failed/second-click-delay.md) raised timing error in all three samples. It tests a click after both starts and leaves the W03 start order and progress bar unchanged.*
+
+2026-12-23 · @ERuban · [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125). No discovery changed. [Correcting for start lag](experiments/end-lock/README.md) hurt last-click forecasts. The [10–100% check](experiments/end-lock/README.md#smaller-corrections) concerns prediction error on the same S01 cases, not a biological limit. Projecting both old durations already predicts many closer finishes after both starts are known. This does not change W03 or establish a listener effect.
 
 *Reviewed 2026-12-22 in [#491](https://github.com/DenisSergeevitch/whales2human/pull/491). No discovery changed. [Deadline test](theories/failed/regular-deadline.md) · The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. The only voice-separated pair fits.*
 
