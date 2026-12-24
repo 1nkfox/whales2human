@@ -52919,6 +52919,24 @@ python3 -I $E/review.py $P                   # review.txt, 3 minutes
 
 Expect `49 of  83` and `NEITHER` from the first score, `37 of  63` and `UNDECIDED` without the bad days, and 64.1% of 327 and 61.7% of 303 for the second test. `check.py` counts one case more, a double row that the page explains. Fixed seeds, no manual step.
 
+## Twain matching
+
+[T-2689](../theories/failed/twain-matching.md) · [plan](twain-matching/plan.md) · [program](twain-matching/twain.py), its [rebuilt numbers](twain-matching/rebuild.txt), [made-up sessions](twain-matching/made-up.txt), [score](twain-matching/output.txt) and [size of a new session](twain-matching/need.txt) · [after the score](twain-matching/after.py), [output](twain-matching/after.txt) · [recount by a second agent](twain-matching/check.py), [output](twain-matching/check.txt) · [S2689T](../SOURCES.md#s2689t-twain-playback-session)
+
+Python 3.10 or later with numpy (we used 2.5.5; the recount needs none) and `pdftotext` from Poppler. Download `TimelineOfInteraction.pdf` from [Zenodo 8247515](https://doi.org/10.5281/zenodo.8247515). Both programs of the study check its SHA-256. The 27 pairs of Fig. 4C are in the programs, read by eye from the figure. Fixed seeds.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python3 -I experiments/twain-matching/twain.py rebuild TimelineOfInteraction.pdf   # = rebuild.txt
+python3 -I experiments/twain-matching/twain.py madeup                              # = made-up.txt, 15 s
+python3 -I experiments/twain-matching/twain.py score TimelineOfInteraction.pdf     # = output.txt, 5 s
+python3 -I experiments/twain-matching/twain.py need                                # = need.txt, 30 s
+python3 -I experiments/twain-matching/after.py TimelineOfInteraction.pdf           # = after.txt
+python3 -I experiments/twain-matching/check.py TimelineOfInteraction.pdf           # = check.txt, 10 s
+```
+
+Expect `PLANNED: all 27 pairs ... r -0.17  upper p 0.7787 ... not shown`.
+
 ## Dolphin pop tempo
 
 [T-2526](../theories/current/dolphin-pop-tempo.md) · [Plan](dolphin-pop-tempo/plan.md) · [Output](dolphin-pop-tempo/output.txt) · [S2526P](../SOURCES.md#s2526p-dolphin-pops)

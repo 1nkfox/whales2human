@@ -82,6 +82,7 @@ Zeh et al. report 58% for their groups. By the first reading, whales that never 
 
 - **Give a chance level that keeps the shared minutes.** "Answered within so many seconds" means little without it.
 - **Ask how sure the caller is, and repeat the test on the sure ones.** Quick exchanges are what a labelling error can look like. [T-2381](https://github.com/DenisSergeevitch/whales2human/pull/2381) found the same in dwarf sperm whales, by another route.
+- **In a playback, draw the wait before each call by lot.** Added 24 December 2026: [T-2689](twain-matching.md) looks at one humpback that called back and forth with a loudspeaker. The people nearly always waited about ten seconds, so whether she matched their timing in the first phase cannot be told.
 
 ## Limits
 
