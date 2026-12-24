@@ -1,0 +1,3 @@
+weekend against working days: +1.2% (95% -3.5 to +6.3), 1585 days against 3976
+days of Kp 6 or more and the two after against the rest: -10.9% (95% -22.4 to -0.5), 382 days against 5179
+30 strikes or more within 15 km against days without any: +4.8% (95% -6.8 to +16.0), 244 days against 4704
