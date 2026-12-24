@@ -1,13 +1,13 @@
-# T-2307 · The shared tempo of two voices is not one whale under two labels, and nothing marks 15 s as its range
+# T-2307 · Undecided: the shared tempo of two voices is not one whale under two labels throughout an exchange, and nothing marks 15 s as its range
 
-**First question, verdict by the rule fixed in advance: undecided.** One of two checks passed. The other had too few days to tell.
+**First question, verdict by the rule fixed in advance: undecided.** One of two checks passed. The other had too few days to tell. So the test excludes one whale that carries both labels throughout an exchange. It does not exclude single wrong labels inside a pair of voices that is two whales.
 
 **Second question, added after a [review](https://github.com/DenisSergeevitch/whales2human/pull/2307#pullrequestreview-PRR_kwDOWam1Nc8AAAABgovKYQ): the rule fixed in advance says the closeness ends near 15 s, and that verdict does not hold.** It rests on small dates and on a way of sorting codas that mixes rhythms. On the four dates that hold four fifths of the codas, two voices keep moving apart in tempo beyond 45 s.
 
 [T-1866](tempo-agreement-scale.md) and [#2068](https://github.com/DenisSergeevitch/whales2human/pull/2068) found that codas under two caller labels are closer in tempo when they lie within 15 s than when they lie further apart in the same exchange. Both left one rival open: one whale credited with two labels would give the same picture with no second animal. This test counts the step again, only where the two codas cannot come from one whale.
 
-- **Nearly all pairs of voices are certified as two whales.** Voices that somewhere call at the same time make up 6,652 of the 7,346 near pairs (91%). There the step is +0.053, against +0.040 for all pairs (175 pairs of voices, 14 dates, p = .0005). One whale does not make two codas at once. So one whale under two labels throughout could sit in at most 9% of near pairs, and 77% would be needed. The argument rests on these shares. The two steps are nearly the same pairs and are not two measurements.
-- **Scattered wrong labels would have to be many.** A voice cut in two at random gives a step of +0.052. To reach +0.040, 77% of near pairs would have to be one whale. Ten per cent wrong labels, planted, give +0.012.
+- **The test certifies nearly all pairs of voices as two whales.** Voices that somewhere call at the same time make up 6,652 of the 7,346 near pairs (91%). There the step is +0.053, against +0.040 for all pairs (175 pairs of voices, 14 dates, p = .0005). One whale does not make two codas at once. So one whale under two labels throughout an exchange could sit in at most 9% of near pairs, and the step would take 54% to 77%. The argument rests on these shares. The two steps are nearly the same pairs and are not two measurements.
+- **Scattered wrong labels would have to be many.** A voice of the tag wearer cut in two at random gives a step of +0.052. To reach +0.040, 77% of near pairs would have to be one whale. With every voice cut in two the step is +0.074 ([controls](../../experiments/two-animals-tempo/controls.txt)), and the share needed is about 54%. Ten per cent wrong labels, planted, give +0.012.
 - **Where the two codas also differ in body size, the data cannot tell.** The step is +0.066, with a range from −0.020 to +0.170 on six dates (p = .027). This check finds a real step of this size in only one world in seven.
 - **The size of the step depends on the way of sorting codas by rhythm.** Seen after the score: it runs from +0.014 to +0.043 over six ways of sorting, and one of them no longer passes. The class fixed in the plan puts two rhythms in one group, so part of its step is "codas close in time have the same rhythm".
 - **The closeness has no edge at 15 s.** Two voices are closer in tempo within 15 s than 15 to 45 s apart (+0.062, p = .0015). On the large dates they are further apart again beyond 45 s, by as much. A shared tempo that wanders over a minute or so gives this picture.
@@ -26,7 +26,7 @@ Data: the Dominica table of 2014 to 2016 with revised caller labels ([S19A](../.
 | Arm | Which pairs of codas count | What it rules out |
 | --- | --- | --- |
 | `ALL` | Any two caller labels | Nothing. This is the earlier result |
-| `OVERLAP` | The two labels have codas that run at the same time somewhere in the exchange, at least two clicks of each inside the other | One whale carrying both labels |
+| `OVERLAP` | The two labels have codas that run at the same time somewhere in the exchange, at least two clicks of each inside the other | One whale carrying both labels throughout an exchange |
 | `SIZE` | The two codas differ by at least 0.3 ms in the spacing of pulses inside their clicks, which grows with the size of the whale, and both have clean measurements | Also a single wrong label |
 
 ## Result
@@ -51,7 +51,7 @@ The last column counts the codas of every date with at least one scored coda. Th
 
 All of this used planted or made data. The branch held it before the program scored a real arm.
 
-- **A voice cut in two** gives a step of +0.051 in this run and +0.052 in the scoring run. The cut is random, so two runs differ. Of its false pairs 0.1% pass `SIZE`, and none can pass `OVERLAP`.
+- **A voice cut in two** gives a step of +0.051 in this run and +0.052 in the scoring run, for the voices of tag wearers. The cut is random, so two runs differ. For all voices this run gives +0.074. Of the wearers' false pairs 0.1% pass `SIZE`, and none can pass `OVERLAP`.
 - **Ten per cent wrong labels,** planted in worlds with no link between voices, give `ALL` +0.012, `OVERLAP` +0.007 and `SIZE` −0.002.
 - **A shared tempo of the reported size,** planted between all voices: `ALL` finds it in 80% of worlds, `OVERLAP` in 72% and `SIZE` in 14%. So the plan says, from before the score, that a miss in `SIZE` does not count for wrong labels.
 - **With no link,** each arm passes in 4 to 6% of worlds.

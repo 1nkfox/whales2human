@@ -243,8 +243,8 @@ so the answer describes long exchanges. Seven of ten scored codas are expected t
 
 ### Found after the second score, 23 December 2026
 
-25. **The rule gives "short range", and it is not safe.** See the [result page](../../theories/current/two-animals-tempo.md#trying-to-break-it-1). Dates count equally, so dates of 10 to 62 codas
-    outweigh the four dates that hold 1,203 of the 1,494 codas. On those four the long step is as large as the short one. [Output](scale-posthoc.txt) of `scale.py posthoc`.
+25. **The rule gives "short range," and it is not safe.** See the [result page](../../theories/current/two-animals-tempo.md#trying-to-break-it-1). Dates count equally, so the seven dates of 10 to 112 codas
+    outweigh the four dates that hold 1,203 of the 1,494 codas. Corrected after the review by @DenisSergeevitch: this note said 10 to 62, and sw100 has 112. On those four the long step is as large as the short one. [Output](scale-posthoc.txt) of `scale.py posthoc`.
 26. **The plan should have fixed codas counted equally as a second reading, and did not.** The first part printed it for every arm. Here it was added after the score.
 27. **"A coda of the arm" was not defined.** The recount read it as the scorer does: under `OVERLAP` every coda of `w` that is no echo of `i` is a partner, once the labels of `i` and `w` have
     one pair of codas that run at the same time in that exchange.
