@@ -25922,6 +25922,7 @@ in #680. Other, same and union losses are 5.109124, 4.779952 and
 ## Locating one spectral change
 
 [T-692 plan](hinge-plan.md) · [Report](../theories/current/hinge.md).
+[Follow-up on both directions in complete codas](reciprocal-spectral-gaps/README.md).
 Download [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately.
 Set `$F` to `codasp.galapagos.20260423.csv` and `$D` to a private
 output directory. Use a fresh file. Both scripts check SHA-256.
