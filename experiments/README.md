@@ -14796,6 +14796,19 @@ python3 -I experiments/ending_2005_2012.py --input "$D/S01/DominicaCodas.csv" --
 ```
 
 Expect 153 eligible, 11 issued, 11/11 hits, matched 8/8 vs 8.00 pooled (3/3 vs 3.00 for the historical window), the year-window split (historical 2005–2012: 110 / 6 / 6; other years: 43 / 5 / 5; pooled: 153 / 11 / 11), and a ceiling table showing only 9–10-click codas (112 nine-click, 41 ten-click). The `--s82r` path needs openpyxl; without it the script parses the dates day-first, which gives the same result because S82R confirms the DD/MM/YYYY convention.
+
+## T-93 · Source integrity audit (S01 vs S82R)
+
+[Page appendix](../discoveries/ending-2005-2012.md#appendix-2026-12-23-exploratory-the-length-matched-old-sample-test-is-structurally-impossible-on-these-two-releases) · [Script](t93_source_integrity.py)
+
+**Exploratory audit** (no plan preceded it). Proves the requested length-matched (≥12 clicks) 2005–2012 old-sample test is structurally impossible on these two releases, and flags source-integrity issues found while auditing: the public DominicaCodas.csv schema (ICI1..ICI9) caps every row at 10 clicks; the S82R `allcodas` sheet confirms zero rows ≥11 clicks for 2005–2012 (11–54-click codas exist only in 2014–2016; 2007's maximum is 6 clicks). Caveat: the two tables share all 8,719 S01 keys (DC-only: 0), so they are one collection released twice, not independent sources. 48 of the 8,878 keyed S82R rows (all 2014–2016) contain sub-millisecond (<1 ms) inter-click intervals that are physically impossible as real clicks; the public DC file also carries 10 such rows, so the warning covers both files. 26 of the 27 DC-vs-S82R nClicks mismatches are explained by exactly these rows (the exception is key 8315); 159 S82R-only keys are all ≥11 clicks, 2014–2016. The script checks all three input SHA-256 digests and reproduces the W01 opening screen unchanged.
+
+```sh
+python3 experiments/t93_source_integrity.py --dc "$D/S01/DominicaCodas.csv" --s82r "$D/S82R/Results.xlsx" --dialogues "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect: dialogues SHA-256 `1856c8bf…215da2`; DC schema cap (ICI1..ICI9, max 10 clicks, zero rows ≥11 in 2005–2012) plus the 10 DC rows with genuine sub-ms intervals (keys 5092, 5111, 5528, 6319, 6371, 6627, 6629, 7497, 8078, 8305; 2014: 1, 2015: 8, 2016: 1; zero in 2005–2012); S82R per-year table on keyed rows only (8,878 keyed; 10 blank-key trailing rows dropped; 2005–2012 all max 10 except 2007 max 6, zero ≥11; 2014–2016 has 11–54 clicks); 48 sub-ms rows (2014: 4, 2015: 41, 2016: 3; range 1.00e-07..9.07e-04 s, median 2.30e-06 s over 71 intervals); 27 DC-vs-S82R nClicks mismatches, 26 of 27 explained by sub-ms rows (S82R always higher: +1×18, +2×7, +3×1, +7×1), the exception being key 8315 (DC 4 vs S82R 6, one sub-ms gap, the other removed gap 9.55 ms); shared keys 8,719 (DC-only: 0); 159 S82R-only keys, all ≥11 clicks, all 2014–2016 (2014: 16, 2015: 137, 2016: 6); dialogue table: 11 rows with sub-ms intervals, only 1 passes the W01 opening screen as released (sw106a004_30827, 0.907 ms gap at 0-based index 17, trigger on a real ≥100 ms gap), launch figures hold only for the file as released; sensitivity section [7]: sub-ms removed gives eligible 120 vs 115, hits 75/78 vs 71/74 (newly eligible by tag: sw061b +2, sw085a +3).
+
 ## T-1158 Updating opening forecasts
 
 [Report](../theories/failed/opening-updates.md) · [Plan](opening-updates-plan.md) · [Date summaries](opening-updates.csv) · [Script](opening-updates.py)
