@@ -7,7 +7,7 @@ import sys
 import numpy as np
 from scipy.ndimage import median_filter, uniform_filter1d
 from scipy.signal import butter, find_peaks, sosfiltfilt
-from scipy.stats import spearmanr
+from scipy.stats import rankdata, spearmanr
 
 FS = 60000
 HASHES = {
@@ -38,14 +38,70 @@ def measure(folder, key):
     p = p[keep]
     y = sosfiltfilt(butter(3, [2000, 19500], fs=FS, btype="band", output="sos"), x)
     energy = y[p[:, None] + np.arange(-60, 780)] ** 2
-    share = energy[:, 660:720].sum(1) / energy.sum(1)
+    share = energy.reshape(len(p), 14, 60).sum(2) / energy.sum(1)[:, None]
     return p/FS, contrast[keep], share
+
+
+def diagnostics(t, a, b, left, right):
+    """Exploratory checks added after review. Bouts use the A clock."""
+    x, y = left[:, 11], right[:, 11]
+    higher = a > b
+    bouts = np.split(np.arange(len(t)), np.flatnonzero(np.diff(t) > 1) + 1)
+    bins = t // 10
+    print("bouts", len(bouts), "unique times", len(np.unique(t)))
+    print("bins from -1 ms", [round(float(spearmanr(u, v).statistic), 4)
+                               for u, v in zip(left.T, right.T)])
+    ratio = np.log(a / b)
+    for name, z in [("A", a), ("B", b), ("min", np.minimum(a, b)),
+                    ("max", np.maximum(a, b)), ("absolute ratio", abs(ratio)), ("time", t)]:
+        low = z <= np.median(z)
+        print(name, "median split", [float(spearmanr(x[m], y[m]).statistic) for m in (low, ~low)])
+    for z, c in [(x, a), (y, b)]:
+        print("share vs time, ratio, own contrast", spearmanr(np.c_[z, t, ratio, c]).statistic[0, 1:],
+              "medians", np.median(z[higher]), np.median(z[~higher]))
+    ranks = rankdata(np.c_[x, y], axis=0)
+    for groups in ([higher, ~higher], bouts):
+        residual = ranks.copy()
+        for g in groups:
+            residual[g] -= ranks[g].mean(0)
+        print("centred ranks", np.corrcoef(residual.T)[0, 1])
+    # Exact expectation over uniform within-bout permutations of B ranks.
+    expected = ranks[:, 1].copy()
+    for g in bouts:
+        expected[g] = expected[g].mean()
+    print("shuffle mean", np.dot(ranks[:, 0] - ranks[:, 0].mean(), expected) /
+          (len(t) * ranks.std(0).prod()))
+    rng = np.random.default_rng(2546)
+    if len(t) == 82:
+        order = rng.random((20000, len(t))).argsort(axis=1)
+        scores = []
+        for idx in np.split(order, [higher.sum()], axis=1):
+            u, v = (rankdata(z[idx], axis=1) for z in (x, y))
+            scores.append(np.mean((u-u.mean()) * (v-v.mean()), axis=1) / (u.std()*v.std()))
+        print("random splits", np.quantile(scores, [.025, .5, .975]),
+              "either, both below", np.sum(np.min(scores, axis=0) < .3),
+              np.sum(np.max(scores, axis=0) < .3))
+    draws = rng.integers(len(bouts), size=(5000, len(bouts)))
+    for mask in (higher, ~higher):
+        loo = [spearmanr(x[m], y[m]).statistic for k in np.unique(bins)
+               if (m := mask & (bins != k)).sum() >= 2]
+        boot = []
+        for draw in draws:
+            idx = np.concatenate([bouts[k] for k in draw])
+            idx = idx[mask[idx]]
+            if len(np.unique(idx)) >= 2:
+                boot.append(spearmanr(x[idx], y[idx]).statistic)
+        print("omit bin", min(loo), max(loo), "bootstrap", len(boot), np.quantile(boot, [.025, .975]))
 
 
 def replay(folder, a, b, offset):
     ta, ca, ea = measure(folder, a)
     tb, cb, eb = measure(folder, b)
     print(a, b, "detections", len(ta), len(tb))
+    d = np.sort((ta[ca >= 150, None] - tb[cb >= 150]).ravel())
+    widths = np.searchsorted(d, d + .020) - np.arange(len(d))
+    k = widths.argmax()
+    print("offset, support", np.median(d[k:k+widths[k]]), widths[k])
     for shift in (-1, 0, 1):
         i, j = np.where(abs(ta[:, None] - (tb + offset + shift)) < .012)
         valid = (np.minimum(ca[i], cb[j]) >= 30) & (np.maximum(ca[i], cb[j]) >= 300)
@@ -53,9 +109,10 @@ def replay(folder, a, b, offset):
         print("shift", shift, "pairs", len(i))
         if shift:
             continue
+        diagnostics(ta[i], ca[i], cb[j], ea[i], eb[j])
         higher = ca[i] > cb[j]
         for name, mask in [("pooled", slice(None)), ("A>B", higher), ("A<=B", ~higher)]:
-            x, y = ea[i[mask]], eb[j[mask]]
+            x, y = ea[i[mask], 11], eb[j[mask], 11]
             rho = spearmanr(x, y).statistic if len(x) >= 2 else np.nan
             print(name, len(x), f"{rho:.6f}")
 
