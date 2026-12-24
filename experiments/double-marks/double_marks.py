@@ -378,7 +378,8 @@ def plant(rows, rng, kind, want):
            (the partner clicked up to 0.5 s before), else inside the coda.
     false: the other coda is no whale: it lies on a random coda of the wearer, one click shared.
     posed: the same, but always placed to begin with the wearer's coda or up to 1 s before it,
-           so that every one of them counts as a joint start. The worst this fault could do.
+           meant as the worst case. (After review: many lie on codas that are not counted
+           starts, so it is not the worst. See the notes at the end of plan.md.)
     half: half of the rows posed, the others merged."""
     if kind == "half":
         some = {t: n // 2 for t, n in want.items()}

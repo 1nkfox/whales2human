@@ -112,3 +112,12 @@ python3 -I experiments/double-marks/double_marks.py "$D" score
 ```
 
 Python 3.11 or later with NumPy. `$D` holds `S19A/` and `S01/`. `counts` and `worlds` print no joint-start number of the real table.
+
+## Notes added after the score
+
+24 December 2026, after a review. Everything above is as pushed in `d40a74d51`.
+
+- **The decision rule had an earlier form.** "Stands" also needed the near-miss comparison to be 0.97 or more, and there was a verdict "partly" (both ranges above 1, comparison below 0.93). On 200 made-up worlds a row it said "stands" in 66.5% (merged) and 69% (extra) of linked worlds and in 10.5% of the weaker-link worst case ([output](worlds-first-rule.txt)). We then split it into the two readings above. That was before any score of the real table. The table under "Can the test find it?" uses the same random draws, so its error rates are not from fresh worlds. By the earlier rule the real result is "undecided".
+- **"Every one is placed to count as a joint start" is wrong.** The false codas are put on any coda of the wearer, also on ones the analysis does not count. Placed only on counted starts, the ratio with no link is 1.91 (95% of 60 worlds 1.67 to 2.24), not 1.71 ([check.txt](check.txt), part 6). Two tags have fewer counted starts than double marks, so this places 152 codas, not 154.
+- **Rule 3, "build everything again", has one exception.** The list of codas seen on two tags is kept from the unrepaired table. Made again, it gives 2.39 instead of 2.41.
+- **Rule 6:** each left-out group is fitted with one Newton step, and the Student t values for 14 dates and 15 whales are used throughout. Full refits are in [check.txt](check.txt).
