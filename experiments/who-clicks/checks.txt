@@ -2,9 +2,9 @@ a clear voice in 5270 of 13837 trains (38%)
 two whales 3 degrees or more apart in one minute: 7036 times. Both voices clear in 28%. Of these 21% are closer than .1 ms
 
 one direction followed while no other whale is heard: is the voice still within .12 ms?
-  1 to 3 minutes later 75% of 937
-  4 to 6 minutes later 71% of 150
-  7 to 15 minutes later 81% of 132
+  1 to 3 minutes later 83% of 369
+  4 to 6 minutes later 77% of 105
+  7 to 15 minutes later 83% of 100
   16 to 60 minutes later 45% of 11
   any two minutes of one night and group 28%
 

@@ -1,0 +1,17 @@
+Rule 17, each pair of males once
+  a case that fits several pairs joins the nearest, not the first: question 1 89.9% of 154 pairs, question 2 80.1% of 229
+  pairs formed anew in each part: both readable at the far place 92.9% of 56 | deep hydrophone 91.1% of 126 | other group 88.7% of 114 | question 2, nobody else within 2 degrees 83.2% of 196
+Rule 15, chance from trains that are clear at their own group too: 50.3%, 97.5% of draws at most 53.0%, for 922 of 922 cases
+Rule 16, equally near to both whales counts as wrong: 2 cases for the voice, 5 for the pace
+Rule 18, only trains of the hydrophones' own group:
+  A1 and A2: 1.0000, within .15 ms in 93% of 567
+  A3 and A2: 0.9998, within .15 ms in 91% of 503
+  A1 and C: 1.0003, within .15 ms in 88% of 273
+  A3 and C: 0.9996, within .15 ms in 84% of 264
+  A2 and C: 0.9994, within .15 ms in 86% of 315
+  B2 and C: 0.9997, within .15 ms in 89% of 349
+  B1 and C: 0.9986, within .15 ms in 88% of 351
+  B3 and C: 0.9995, within .15 ms in 89% of 347
+Equally loud and equally fast, with 10% of the other whale's pace, not of the smaller: 91 of 100 and 179 of 216
+Question 2 by raw arrival times: the later clicks are nearer to the right whale's in 2463 of 2473 cases
+  within 15 ms of them: voice right in 2050 of 2425 | farther off: 28 of 48

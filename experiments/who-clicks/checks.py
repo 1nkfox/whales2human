@@ -24,10 +24,11 @@ for s in "AB":
         k = sorted(np.flatnonzero(q.own & (R["site"] == s) & (q.NIGHT == n)), key=lambda i: R["time"][i])
         c = [i for i in k if clear[i]]
         usual += [q.gap(v[i], v[j]) <= .12 for i, j in rng.choice(c, (20 * len(c), 2)) if i != j] if len(c) > 1 else []
+        alone = {i for i in k if len(q.heard[s, round(float(R["time"][i]))]) == 1}
         for x, i in enumerate(k):
             last = i
-            for m in k[x + 1:] if clear[i] else []:
-                if not 0 < R["time"][m] - R["time"][last] <= 600 or q.turn(m, last) > 4:
+            for m in k[x + 1:] if clear[i] and i in alone else []:
+                if m not in alone or R["time"][m] - R["time"][last] > 600 or q.turn(m, last) > 4:
                     break
                 last = m
                 rows += [(round((R["time"][m] - R["time"][i]) / 60), q.gap(v[m], v[i]) <= .12)] if clear[m] else []

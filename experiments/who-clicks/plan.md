@@ -224,8 +224,22 @@ Two whales heard at once are often alike there: [T-2241](../../theories/failed/i
 - **Right** if m's spacing is nearer to i's than to j's. Scored where i and j differ by .1 ms or more. Beside it pace (`interval_s`) and loudness (`level_db`).
 - **Unit:** encounters as in T-1857, days of one place at most two days apart. The interval draws whole encounters, 10,000 times. For the chance i and j trade places in whole encounters, all 2^n ways.
 - **How we shall read it:** "the same there" needs at least 75% right, as in question 2, and at most 5% of the swaps as good. Anything else is "not shown there". It changes none of the verdicts above. Eight encounters are too few to pass question 2, which asks for 12 nights.
+  *Noted after it was counted:* this asks for less than question 2, which also wants the voice above the pace. [The result](../../discoveries/who-clicks.md#a-first-look-in-another-ocean) says that this is not shown there.
 
 These recordings have been used for many other questions. [atlantic.py](atlantic.py) counts it from the two tables.
+
+## Words made exact after the score, 25 December 2026
+
+Another agent counted everything again from the words above. It got the same counts and verdicts and named the places where the words leave a choice. This is what the programs do. The rules above stay as they were, and [the page](../../discoveries/who-clicks.md#how-we-tried-to-break-it) gives the counts for the other way ([readings.py](readings.py), [output](readings.txt)).
+
+- **Rule 13** gives a direction however badly it fits the arrival times. In 48 of the 2,473 cases of question 2 the later clicks have the right direction but arrive more than 15 ms off the right whale's.
+- **Rule 15,** "a random clear train": clear at that far place.
+- **Rule 16:** equally near to both whales is wrong.
+- **Rule 17:** pairs of males are formed once from all scored cases of a question, and its parts use the same pairs. A case that fits several joins the first.
+- **Rule 18,** "all trains": of both groups.
+- **Equally loud and equally fast** (parts.py): loudness at most 3 dB apart, the larger pace at most 1.1 times the smaller.
+- **How long the voice holds along one direction** (checks.py): from a minute with one whale, voice clear, go on to the next minute in which that group hears a whale. Stop if it hears two, if more than ten minutes have passed since the last one, or if the direction is more than 4° from the last one. Compare every clear voice on the way with the first.
+  The program first let a second whale in at the first and at the last minute, against the words "nobody else is heard". It is corrected: 83% of 369 after one to three minutes in place of 75% of 937, and on development nights 78% of 290 in place of 68%.
 
 ## Already seen
 
@@ -252,5 +266,6 @@ P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pyyaml==6
 "${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$D/bottom_hydrophones.yaml" $E/files.txt 8
 "${P[@]}" $E/planted.py "$D/bottom_hydrophones.yaml"
 "${P[@]}" $E/power.py development.csv
+"${P[@]}" $E/readings.py voices.csv                                                     # added after the score
 python3 -I $E/atlantic.py                                                              # needs only two tables of this repository
 ```

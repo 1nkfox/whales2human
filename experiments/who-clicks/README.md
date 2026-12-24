@@ -18,6 +18,7 @@ gunzip -kf $E/*.csv.gz
 "${P[@]}" $E/checks.py $E/voices.csv $E/noise.csv      # checks.txt, how long a voice holds, noise around shared silences
 "${P[@]}" $E/power.py $E/development.csv        # power.txt, what questions 4 and 5 could find, worked out before the score, ten minutes
 "${P[@]}" $E/power.py $E/voices.csv             # power-season.txt, the same with the visits of the test nights, after the score
+"${P[@]}" $E/readings.py $E/voices.csv          # readings.txt, after the score: the words of the plan read the other way, question 2 by raw arrival times
 python3 -I $E/atlantic.py                       # atlantic.txt, question 2 with the click trains and spacings of T-1857
 ```
 
