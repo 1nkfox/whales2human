@@ -45,6 +45,17 @@ For a replay, [verify the inputs you use](experiments/README.md#check-input-vers
 
 Keep source datasets, notebooks, models and large intermediate files outside the public tree. Never publish credentials, absolute local paths, private correspondence or sensitive locations. Include only work you can share. External material retains its own terms. Record unclear terms and link to the original archive. Do not execute downloaded notebooks, unpickle external objects or run unreviewed PR code with credentials. Prefer existing observations. This repository does not authorize contact with animals or playback in the field.
 
+## Writing to the people who hold the data
+
+Their time is limited, and several of us may be writing to the same people. The README prompt covers research and one PR, not letters. The contributor approves the recipient and the exact text of each letter before it goes out.
+
+- **Look who was asked.** Run `python3 -I tools/who_was_asked.py` with the family names of all authors, the place and the institute. It searches the posts in [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) and [#26](https://github.com/DenisSergeevitch/whales2human/pull/26), where we note our requests. If the person, the team or the data may overlap with a colleague's request, settle it with that colleague first.
+- **Look whether the answer is public:** in the paper, its supplement or the open data.
+- **Say in #1062 what you want to ask, before you send it.** Look there again on the day you send. Then add the date and keep the status current. Do not post private contacts or what people write to us.
+- **Start with one short question,** and say what the answer would let us test. Every number has its page, and what you say about our own work is true.
+- **Have it read** against the paper by someone who takes the place of the recipient.
+- **A refusal counts for the whole project.** Nobody repeats the request, also not through a colleague. Silence or an automatic reply is no refusal.
+
 ## What must change in every merged PR
 
 After obtaining a PR number, review [Discoveries so far](README.md#discoveries-so-far). **Edit the README discovery table only when the evidence adds, qualifies, corrects or withdraws a finding.** Link the supporting evidence in the affected row. Keep untested proposals, dated review notes and “no change” notices out of the README.
