@@ -8,6 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-2551 · Do sperm whales near each other take the same course in every sea?](next-collection.md) | Undecided. Alike in all six new seasons with enough days (+0.90), but Azores 2023 may lie below 0, and the range for a new season is -0.08 to +1. Bring positions of one group in another sea. Fails if new seasons lie near 0. |
 | [T-1427 · Weber slope in OpenWhale](weber-openwhale-audit.md) | A filter on uneven calls turns a fixed error into a slope of +.24 at the observed scatter, so it may explain part of the +.99 found. H07 of #2176 is withdrawn. | Still open. Needs at least 200 even codas checked by a person, with coda types and no filter on evenness. |
 | [T-1875 · Depth reversals](level-switch.md) | Test tightening intervals against earlier movement on synchronized pairs with verified arrivals and repeated dives. |
 | [T-1951 · Gulf layer](gulf-layer.md) | No strict matches. Test attraction to a click train’s depth with verified arrivals and continuous pressure. |

@@ -120,3 +120,13 @@ Every meeting is listed.
 - Tag, team, sea and sex change together. If the Bahamas differ, the cause stays open.
 - Six seasons and twelve or so groups are few. The range for a new season leans on the assumption that seasons scatter evenly.
 - It does not carry over to minutes or to depth.
+
+## Added after the score, 24 December 2026
+
+Nothing above was changed. A separate agent recounted the result from this text and found rules that only the program held. [What each reading gives](../../theories/current/next-collection.md#two-details-the-plan-left-open).
+
+- **Rule 1.** The error of an Azores position is the root of the summed squares of its two axes. Each axis alone at most 15 km is an equally fair reading.
+- **Rule 2.** "One whale", whose positions set the clock, is the one whose tag number sorts first.
+- **Rule 7.** The error of the comparison is added to that of each season (root of the summed squares). A pair of steps is filed under the day of the step that the program meets first.
+- **Rule 9.** Agreement is capped at 0.995 before it goes on the z scale.
+- **Closest results.** Two papers on these very whales were missing: [Ortega-Ortiz et al. 2012](https://doi.org/10.1111/j.1365-294X.2011.05274.x) and [Irvine et al. 2017](https://doi.org/10.1002/ece3.3322) had already described tagged whales that travel together.
