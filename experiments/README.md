@@ -13030,6 +13030,20 @@ python3 -I experiments/positive_control.py "$D/S23/spermwhale_sonar_state_series
 The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 exposure and 4 control period starts; **1 exposure and 1 control scored**; verdict *FAILS* for both outcomes. Lines after `EXPLORATORY` were added afterwards. They show 5 of 6 whales with a lower buzz share during exposure, and the looser design at **5 cues, O 4, E 1.93, p 0.0683**. A second implementation written only from the plan reproduced the planned counts.
 
 See the [early fluking follow-up](../theories/failed/sonar-fluke-onset.md#replay) for the active-versus-silent onset replay and independent check on S148M.
+
+## T-2056 · Norway state-change hazard
+
+[#2056](https://github.com/DenisSergeevitch/whales2human/pull/2056) · [Plan](norway-state-hazard-plan.md) · [Result](../theories/failed/state-onset-hazard.md) · [scorer](norway_state_hazard.py) · [independent check](norway_state_hazard_check.py). Exploratory S23 minute-label replay; only four of 31 exposure starts met the exact-match floor, leaving four groups. Equal-group mean risk difference was −0.0810 and exact one-sided group sign-flip p was .75. The nine-minute follow-up sensitivity omitted minute 10 and yielded −0.0384. The frozen minimum was five groups, so the result is inconclusive. No source rows are included.
+
+Use Python 3.11+ and the CC0 S23 CSV at the ledger-pinned SHA. With `$D/S23/spermwhale_sonar_state_series.csv`:
+
+```sh
+python3 -I experiments/norway_state_hazard.py "$D/S23/spermwhale_sonar_state_series.csv"
+python3 -I experiments/norway_state_hazard_check.py "$D/S23/spermwhale_sonar_state_series.csv"
+```
+
+The scorer writes the permitted derived per-exposure summary [norway-state-hazard-rows.csv](norway-state-hazard-rows.csv). Expect 31 exposure starts, four scored and 27 unscored, plus four controls. The [coverage clarification](../theories/failed/state-onset-hazard.md#coverage-clarification--2026-12-24) splits the 27 into 16 with no same-tag Baseline, eight with none within 120 minutes, and three with zero exact matches. Group differences are `−0.939394, +0.615385, 0, 0`, equal-group mean `−0.081002`, and exact one-sided sign-flip `p=.75`. The independent program must reproduce all four scored case keys and the group summary. Only same-tag Baseline pseudo-starts matched on current category and prior five-minute state-change band count. This is not evidence of no response and cannot resolve within-minute order.
+
 ## Continuous positive control
 
 [T-1417](../theories/failed/continuous-pos-control.md) tests a non-eligibility-gated 1-step kinematic forecasting positive control across [S23](../SOURCES.md#s23-norway-sonar-states), [S148M 2016–2017](../SOURCES.md#s148m-norwegian-minute-records), and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
