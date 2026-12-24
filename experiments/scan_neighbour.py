@@ -199,7 +199,14 @@ def losses(rows):
     pred = np.column_stack([base, context, context+step, context+.2*moved, context-step])
     return day, group, x, active, cue, pred, (pred-y[:, None])**2
 
-def run(tags, shift):
+def average(values, mask, day, group):
+    daily = {d: values[mask & (day == d)].mean(0) for d in np.unique(day[mask])}
+    parts = [np.mean([v for d, v in daily.items() if GROUP[d] == g], axis=0)
+             for g in np.unique(group[mask])]
+    return np.mean(parts, axis=0)
+
+
+def run(tags, shift, saved):
     print("A clock", shift)
     rows = records(tags, shift)
     if len({GROUP[r.b[:3]] for r in rows}) < 2:
@@ -208,22 +215,18 @@ def run(tags, shift):
     prior = x[:, 1]-x[:, 0]
     still = active & (prior*cue <= 0)
 
-    def average(values, mask):
-        daily = {d: values[mask & (day == d)].mean(0) for d in np.unique(day[mask])}
-        parts = [np.mean([v for d, v in daily.items() if GROUP[d] == g], axis=0)
-                 for g in np.unique(group[mask])]
-        return np.mean(parts, axis=0)
+    saved[shift] = {(r.b, r.t): loss[i] for i, r in enumerate(rows) if active[i]}
 
     def report(label, mask):
         if not mask.any():
             print(label, 0)
             return None
-        v = average(loss, mask)
+        v = average(loss, mask, day, group)
         print(label, int(mask.sum()), *(round(float(z), 8) for z in v))
         return v
 
     full = np.ones(len(rows), bool)
-    print("same tag product", round(float(average(prior*.2*(x[:, 5]-x[:, 6]), full)), 8))
+    print("same tag product", round(float(average(prior*.2*(x[:, 5]-x[:, 6]), full, day, group)), 8))
     print("sample n B context update rotated opposite")
     for d in GROUP:
         report(d, active & (day == d))
@@ -232,10 +235,10 @@ def run(tags, shift):
     q = report("no prior match", still)
     print("changed, better, worse", int((pred[:, 2] != pred[:, 1]).sum()),
           int((loss[:, 2] < loss[:, 1]).sum()), int((loss[:, 2] > loss[:, 1]).sum()))
+    deleted = [report("without "+str(g), active & (group != g)) for g in sorted(set(GROUP.values()))]
     if (active.sum() < 100 or still.sum() < 30 or
             any((active & (group == g)).sum() < 10 for g in set(GROUP.values()))):
         return "insufficient"
-    deleted = [report("without "+str(g), active & (group != g)) for g in sorted(set(GROUP.values()))]
     if shift:
         return "pass" if v[2] < v[1] else "fail"
     ok = (v[2] <= .99*min(v[0], v[1]) and v[2] < min(v[3:]) and q[2] < q[1]
@@ -243,8 +246,41 @@ def run(tags, shift):
     return "pass" if ok else "fail"
 
 
+def diagnose(saved):
+    common = set.intersection(*(set(s) for s in saved.values()))
+    print("common", dict(Counter(b[:3] for b, _ in sorted(common))))
+    for shift, scores in saved.items():
+        day = np.array([b[:3] for b, _ in scores])
+        group = np.array([GROUP[d] for d in day])
+        err = np.array(list(scores.values()))
+        if common:
+            result = average(err, np.array([k in common for k in scores]), day, group)
+            print("intersection", shift, *(round(float(z), 8) for z in result))
+        if shift or not len(scores):
+            continue
+        gain = err[:, 1]-err[:, 2]
+        times = sorted((t+(2751 if b == "100b" else 0), b, i)
+                       for i, (b, t) in enumerate(scores) if b.startswith("100"))
+        stretches, prev = [], -np.inf
+        for t, _, i in times:
+            if t-prev >= 480:
+                stretches.append([])
+            stretches[-1].append(i)
+            prev = t
+        for n, ix in enumerate(stretches, 1):
+            print("stretch", n, len(ix), "wins", int((gain[ix] > 0).sum()),
+                  "gain", round(float(gain[ix].mean()), 8))
+        for name, cuts in [("stretch", stretches), ("row", [[i] for _, _, i in times])]:
+            results = [average(gain, ~np.isin(np.arange(len(scores)), ix), day, group) for ix in cuts]
+            if results:
+                print("delete", name, *(round(float(z), 8) for z in (min(results), max(results))))
+
+
 if __name__ == "__main__":
     data = load(*map(Path, sys.argv[1:]))
-    tests = [run(data, shift) for shift in (0, -5, 5)]
+    saved = {}
+    tests = [run(data, shift, saved) for shift in (0, -5, 5)]
     print("0 -5 +5", tests, "verdict",
           "inconclusive" if "insufficient" in tests else "retire" if "fail" in tests else "candidate")
+    if len(saved) == 3:
+        diagnose(saved)
