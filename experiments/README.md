@@ -218,6 +218,19 @@ python3 -I experiments/residual-profile-tempo-coupling/check.py --data-dir "$D" 
 
 Expect `VERDICT (frozen, all S782M rows): PARTIAL_OR_MIXED` and `VERDICT (post hoc S782M clean): COUPLED_CROSS_OCEAN`, `S02` uneven `obs=-0.3213` (`p_perm=0.0010`, `p_date=0.0001`), `S782M` uneven `obs=-0.1496` (post hoc clean `-0.1946`, `p_date=0.0029`; `>50 ms`: `-0.3746`), `S01` uneven `obs=+0.1630` (`55` dates; `excl. 1+1+3`: `-0.4450`, `p_date=0.0003`), `S19A` uneven `obs=+0.1815` (`10` dates), and `check.py PASSED` (`28` cohorts, max abs diff `1.110e-16 < 1e-9`).
 
+## T-2674 · Post-buzz recovery in regular search-click pace (S299R)
+
+[Results](../theories/failed/s299r-post-buzz-recovery.md) · [Plan](s299r-post-buzz-recovery/plan.md) · [Scorer](s299r-post-buzz-recovery/score.py) · [Independent stdlib check](s299r-post-buzz-recovery/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `s299r_supplement.csv` (`S299R`) in `$D`:
+
+```sh
+python3 -I experiments/s299r-post-buzz-recovery/score.py --self-test
+python3 -I experiments/s299r-post-buzz-recovery/score.py --data-dir "$D" --json-out "$D/t2674.json"
+python3 -I experiments/s299r-post-buzz-recovery/check.py --data-dir "$D" --score-json "$D/t2674.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `2,808` strictly pre-exposure trains (`12` day-clusters), `P1: ln(ICI_first)` `rel=-1.281%` (`p_cl=0.1445`, `p_sh=0.9880`), all-`BP` sensitivity `4,571` trains (`-0.489%`), and `check.py PASSED` (`7` evaluations, max abs diff `1.312e-13 < 1e-9`).
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
