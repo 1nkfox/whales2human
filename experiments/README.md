@@ -43806,6 +43806,44 @@ P="$D/env/bin/python"; E=experiments/who-waits
 
 Expect 19 cases, .49 and .44, both `not shown`. `after.py` and the end of `checks.py` were chosen after the score.
 
+## Odd calls
+
+[Plan](odd-calls-plan.md) · [analysis](odd_calls.py) · [separate check](odd_calls_check.py) · [result](../theories/current/odd-calls.md).
+
+Uses the Pacific table of [S02](../SOURCES.md#s02-pacific-codas) and `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues). Both programs verify the SHA-256 and refuse any other file. NumPy for the analysis, standard library for the check. Tested on Python 3.11.0 and NumPy 2.4.6.
+
+```sh
+python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv" --planted
+python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv" --deals 20
+python3 -I experiments/odd_calls.py "$D/S01/DominicaCodas.csv" --name dominica
+python3 -I experiments/odd_calls_check.py pacific "$D/S02/pacific_coda_data.csv"
+```
+
+The second plan uses `rsos211737_si_002.xlsx` of [S28V](../SOURCES.md#s28v-caribbean-repertoires) and the analyzed codas of [S782M](../SOURCES.md#s782m-mediterranean-dialects):
+
+```sh
+python3 -I experiments/odd_calls.py "$D/S28V/rsos211737_si_002.xlsx" --name caribbean --deals 20
+python3 -I experiments/odd_calls.py "$D/S782M/codas.csv" --name mediterranean --deals 20
+python3 -I experiments/odd_calls.py "$D/S28V/rsos211737_si_002.xlsx" --name caribbean --days 20
+python3 -I experiments/odd_calls_check.py caribbean "$D/S28V/rsos211737_si_002.xlsx"
+python3 -I experiments/odd_calls_check.py mediterranean "$D/S782M/codas.csv"
+```
+
+After [review](../theories/current/odd-calls.md#one-choice-that-decides-the-pacific-verdict), the other readings of the plan and the [cuts with intervals](odd_calls_review.py):
+
+```sh
+python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv" --reading only
+python3 -I experiments/odd_calls.py "$D/S02/pacific_coda_data.csv" --reading dates
+python3 -I experiments/odd_calls_review.py caribbean "$D/S28V/rsos211737_si_002.xlsx"
+```
+
+Expect 2,524 calls with 0.205 against 0.098, 2,444 with 0.198 against 0.096, and for the cuts excesses of 0.260, 0.168, 0.303 and 0.079.
+
+Expect excess means of 0.260 and −0.002. The check uses the first way of splitting the dates and gives 711 calls with 0.368 and 521 calls with 0.056.
+
+Up to five minutes each on eight cores (`--jobs`), the check about a minute. Expect 2,437 calls, with a twin 0.192, slips mean 0.100, dates shuffled mean 0.136, and the same first two numbers from the check.
+
 ## Zipf brevity
 
 [Plan](zipf-brevity-plan.md) · [analysis](zipf_brevity.py) · [separate check](zipf_brevity_check.py) · [result](../theories/failed/zipf-brevity.md).
