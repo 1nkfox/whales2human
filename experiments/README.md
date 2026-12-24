@@ -18268,6 +18268,34 @@ Expect 95 wins in 155 disagreements in 2019–20 and 69 in 150 in
 the first sample and increased it in the second. The all-row check
 also compares with moving the forecast away from the older layer.
 
+## T-2562 Descent asymmetry
+
+[Results, counterexamples and dates](../theories/failed/descent-asymmetry.md) · [#2562](https://github.com/DenisSergeevitch/whales2human/pull/2562)
+· [Plan](descent-asymmetry/plan.md) · [Further checks](descent-asymmetry/decisions.md)
+
+Use CPython 3.11 and the standard library from the repository root.
+The plan lists the SHA-256 values of the six committed [ADEON tables](adeon/).
+The scorer checks them before use. No audio, downloads or hand labels.
+Keep the predictions outside the repository in a fresh directory.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/descent-asymmetry/score.py --rows "$out/directions.csv"
+python3 -I experiments/descent-asymmetry/check.py --rows "$out/directions.csv"
+```
+
+Expect 90 known 2020 pairs recovered with fields masked, then 91
+provisional 2018 pairs on ten dates. Deeper C−F +.00076231, P−F
+−.00410689, verdict `retire`. The second program checks 362 forecasts
+and reports a maximum saving over P of −.00075186 for equal dates.
+It independently joins rows from the same two forecast tables.
+
+B and A are source lines including header 1 in `season-dives.csv`
+for 2018 and `vertical-forecasts.csv` for 2020. In the output, `s=1`
+marks deeper B, `s=-1` shallower B. Negative `gain` means F lost
+to C. The scorer writes all predictions and refuses to overwrite an
+existing file. The scripts start from the published estimates.
+
 ## T-2035 Giving way in depth
 
 [Evidence by date](../theories/current/depth-yield.md) · [#2035](https://github.com/DenisSergeevitch/whales2human/pull/2035) · @levdikpavel
