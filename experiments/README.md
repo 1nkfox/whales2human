@@ -1537,6 +1537,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2172 · Seven-click grouping on 2005 mono recordings](id-riskmono.md)
 
+[T-2219 · Early spectral matching did not resolve ambiguous inter-array timing](id-lagrescue.md)
+
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-2218 · Second choices recovered 44 misses but lost their advantage without February 1](id-shortlist.md)
@@ -1548,6 +1550,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2173 · Assigning two catalogue names after seven-click grouping](id-sevennames.md)
 
 [T-1392 · Rival days and false names](id-veto.md)
+
+[T-2221 · Restricting two-name reranking to shared dates fell behind all earlier dates](id-runoff.md)
 
 [T-2175 · Replacing seven supplied times with waveform peaks](id-sevensearch.md)
 
@@ -46961,6 +46965,17 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 ```
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
+
+## T-1427 · OpenWhale Weber truncation audit
+
+[Page](../theories/current/weber-openwhale-audit.md) · [426 calls](weber-openwhale/openwhale_5_10_even_candidates.csv) · [Groups](weber-openwhale/groups.csv) · [Builder](weber-openwhale/build.py) · [Scorer](weber-openwhale/score.py)
+
+```sh
+python3 -I experiments/weber-openwhale/score.py      # standard library, committed tables
+python3 -I experiments/weber-openwhale/build.py openwhale_sperm_social_units_v1.parquet      # numpy, pandas, pyarrow
+```
+
+Expect [this output](weber-openwhale/output.txt): slope +0.992 for 426 calls, +0.603 for 68 S07 calls, +0.549 for 59 without repeats. `build.py` checks the hash of the public table (link in the file), rebuilds all 426 rows and writes `groups.csv`.
 
 [T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
 

@@ -8,6 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1427 · Weber slope in OpenWhale](weber-openwhale-audit.md) | A filter on uneven calls turns a fixed error into a slope of +.24 at the observed scatter, so it may explain part of the +.99 found. H07 of #2176 is withdrawn. | Still open. Needs at least 200 even codas checked by a person, with coda types and no filter on evenness. |
 | [T-1875 · Depth reversals](level-switch.md) | Test tightening intervals against earlier movement on synchronized pairs with verified arrivals and repeated dives. |
 | [T-1951 · Gulf layer](gulf-layer.md) | No strict matches. Test attraction to a click train’s depth with verified arrivals and continuous pressure. |
 | [T-1425 · DCLDE 2015 click-pace coupling](dclde15-pace-coupling.md) · @meowfield [#1425](https://github.com/DenisSergeevitch/whales2human/pull/1425) | Inconclusive on a new 2009–2013 Pacific HARP archive (`SDCLDE15`): 3 qualifying dates at 1 site (`DCPP-C`, 184 rows), `ΔMSE = −0.004131` (`−8.58%`), `p_shift = 0.7381`, future placebo `+0.003251` beat forward `−0.014127`, `conc >= 0.40` `−0.005386` (`−7.54%`), true refit without `2012-12-12` `+0.000355` (`+4.21%`, `β_A < 0`), post-hoc line-32 corrected intervals `178` rows `−0.005000` (`−9.74%`). Scan all `Pm`-overlapping files on `SDCLDE15` with caller/encounter controls, or bring multi-whale datasets with both caller localization and listener movement. |
