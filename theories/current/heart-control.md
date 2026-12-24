@@ -1,6 +1,6 @@
 # T-2476 · Would the method of T-1773 find a heart that is known to be one?
 
-**Yes, in a blue whale.** The method that found a beat of 11 to 16 a minute in resting sperm whales ([T-1773](sleeping-heart.md)) was run without any change on an open record in which others had read the heart. At the same 10 samples a second it gave the right rate, within 10%, in **33 of 41 stretches (80%)**. The plan asked for 70%, and luck gives 26%. From stretch to stretch its rate follows the true one with a rank correlation of +.90. **This shows that the method can read a whale's heart. It does not show that the beat of the sperm whales is one.**
+**Yes, in a blue whale.** The method that found a beat of 11 to 16 a minute in resting sperm whales ([T-1773](sleeping-heart.md)) was run without any change on an open record in which others had read the heart. At the same 10 samples a second it gave the right rate, within 10%, in **33 of 41 stretches (80%)**. The plan asked for 70%, and luck gives 26%. From stretch to stretch its rate follows the true one with a rank correlation of +.90. **This shows that the method can read a whale's heart. It does not show that the beat of the sperm whales is one,** and one comparison speaks against it: the heart of the blue whale speeds up through every breath hold, by ×1.64, and the beat of the sperm whales does not.
 
 2026-12-24 · planned test held · @boris-timofeenko · [#2476](https://github.com/DenisSergeevitch/whales2human/pull/2476) · control for [T-1773](sleeping-heart.md) · [Plan](../../experiments/heart-control/plan.md) in [aa9254b](https://github.com/boris-timofeenko/whales2human/commit/aa9254b711c656a0f066e880f0697d4be90bcc21), before the method was run on this record · [Output](../../experiments/heart-control/results/)
 
@@ -28,6 +28,12 @@ The true rates run from 3.7 to 9.3 beats a minute, with some 4 to 24 beats in a 
 - **The pushes are of one size.** Between 1 and 4.6 Hz the usual movement of the still blue whale is 0.69 thousandths of g, and its strongest 5% reach 2.96. In the resting sperm whales of T-1773 it is 0.47 to 0.75 and 1.1 to 2.3. The two tags on which T-1773 is weak, 090b and 100b, are among the three quietest.
 - **Noise.** With the record of bare tags added at half a thousandth of g the method still finds 76%, at one thousandth 63%, at two 30%. A bare tag has 1.54. This is why the band of T-1773 is blind on tags that float up ([the page says so](sleeping-heart.md)).
 - **The noise by itself** gives the true rate in 10%.
+
+## A point against the heart of the sperm whale
+
+Looked at after the vote (`course.py`). The blue whale rests in dives of some ten minutes. From the first still stretch of a dive to the last its heart goes from 4 to 5 beats a minute to 5 to 9: ×1.64 (95% over dives 1.43 to 1.87), faster in **10 of 10** dives. The beat of T-1773 stays level through rests of 9 to 24 minutes: last quarter against first ×0.98 (0.94 to 1.04), faster in 13 of 28 rests. The plan of T-1773 had foretold a rise, and it failed there too.
+
+So if this is a heart, it runs through a breath hold in another way than that of the only resting whale we can compare. The two are different animals: a sperm whale stores far more oxygen and is made for dives of an hour, in which 15 minutes may be no strain. That is a guess and saves nothing.
 
 ## What it does not show
 
