@@ -24002,6 +24002,67 @@ requires both visible prefixes to continue, and `unique` removes
 same-date repeats after scoring. The two smallest maximum differences
 across the three visible gaps are both 1 ms. No manual choices.
 
+## Finding two hidden first clicks
+
+[T-2640 result](../theories/failed/hidden-opening-pairs.md) ·
+[First plan](hidden-opening-pairs/plan.md) ·
+[Diagnostic questions](hidden-opening-pairs/checks.md) ·
+[Second implementation](hidden-opening-pairs/check.py)
+
+Tested with CPython 3.12.10 and NumPy 2.5.3. Set `D` to a folder
+outside the checkout. Use original bytes and case-sensitive names.
+The programs verify all 120 originals before scoring their panel.
+The pinned [BIFF reader](s04_biff.py) reads the first sheet directly.
+
+1. [Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings).
+   Save all 54 entries in [the May URL list](voice-id/may.tsv)
+   under `$D/S04/`, dropping the `may/` prefix. These are the 27
+   S04 sheets in [inputs.sha256](inputs.sha256) and the matching
+   [27 FLACs](may-audio.sha256).
+2. Decode the FLACs losslessly to sibling `.wav` files with the same
+   stem, mono signed 16-bit PCM at 60 kHz. Retain the FLACs. The
+   local run used Windows Media Foundation. Any decoder giving the
+   original samples works. For example, with `flac` already available
+   one can run `flac -d "$D"/S04/*.flac` in a shell that expands the
+   glob. The reader checks each WAV used against the FLAC sample
+   count and PCM MD5. All 27 decodes together have 223,549,408 samples.
+3. [CETI, DSWP and Haifa, S62R](../SOURCES.md#s62r-remote-codas).
+   Take the 66 `Remote/` entries in [the file list](remote-shortage-files.tsv)
+   with Drive IDs in column two, preserving the relative paths under
+   `$D`. The release folders are linked in S62R. Check the 33 uppercase
+   `.WAV` and 33 lowercase `.xls` files against the `Remote/` lines in
+   [paired-opening.sha256](paired-opening.sha256). The
+   [S120 date crosswalk](remote-shortage-checks.md) is transcribed
+   in the plan. No S120 workbook is needed.
+
+From the repository root, run the first command without data. The
+remaining commands use both panels. There is no manual scoring.
+
+```sh
+python3 -I experiments/hidden-opening-pairs/test.py
+python3 -I experiments/hidden-opening-pairs/run.py "$D" --details
+python3 -I experiments/hidden-opening-pairs/check.py "$D"
+python3 -I experiments/hidden-opening-pairs/diagnose.py "$D"
+```
+
+Expect eight tests. `case` lines give stem, two physical worksheet
+rows, channel, availability (1 if both targets can be recovered),
+grades for T/L/B/S/H/W and hidden/control confidence in billionths
+for H then B. Channel 2 is a paired check only. Expect exact counts
+`0 61 55 61 65 40` on 99 May pairs and `0 67 60 78 77 51` on 124
+Remote pairs. H issues 38 extra Remote answers. Verdict `joint retire`.
+Both calculations should print the same decision digest over 247
+records including the 24 second-channel repeats, both candidate lists
+for both tasks and every method's choices and confidence.
+
+`9278e3fa760788aeac77fec66eb923a158fbbf894d21792af96049e0ae09f7ab`
+
+The post hoc diagnostic reproduces T-587's 87/77 exact groups, lists
+the 12 shape misses and both Remote swaps, and recovers another 10
+and 25 pairs when other candidates are removed. At most 12 extra
+Remote answers permit 75 complete H recoveries and 35 for B when
+choosing thresholds on Remote itself.
+
 ## Pulse partition
 
 [T-587](../theories/current/pulse-partition.md) uses the first
