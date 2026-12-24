@@ -71,3 +71,19 @@ Every sentence marked stale is read a second time from the full pages before it 
 While checking part 2, one stale number turned up that part 1 had passed: `surface-opening.md`, line 159, gives a median of 7.9 s for #1428, which now says 4.3 s. The old number still stands on that page beside its correction, as our rules ask. Part 1 took it for a number of today.
 
 **Search:** the numbers of part 1 that stand on the quoted page today, but there only in lines that speak of a correction or an earlier version (`corrected`, `correction`, `first version`, `earlier version`, `first score`, `first report`, `frozen score`, `withdrawn`, `superseded`, `before review`, `had said`, `in place of`, `instead of`, `was`/`were` before a number in brackets). All of them are read, with the marks of part 1. No prediction: one case is known.
+
+## Part 4, added 2026-12-24 after the first report was published in #2625
+
+The first report names a gap: 282 numbers stand in a quote and never stood on the quoted page. A drawn 30 of the 161 sentences that hold them were looked at without marks, and none looked like a misquote. Now all 161 are read and marked.
+
+**Marks, one for each sentence:**
+
+- **own:** the number is a result, setting or count of the quoting page, or a digit that is no result (a version, a row, a file).
+- **follows:** the quoted page does not print it, but it follows from the page, its program output or its tables, or it is the same value with more digits.
+- **elsewhere:** the number belongs to a third page or paper, and the link beside it points to something else.
+- **misquote:** given as the result of the quoted page, and that page says something else.
+- **not found:** given as the result of the quoted page, and we cannot find it there or in its outputs.
+
+Every *misquote* and *not found* is read a second time from both full pages.
+
+**Prediction 6:** at most five of the 161 are misquotes or not found.
