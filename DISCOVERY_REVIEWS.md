@@ -4,6 +4,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [#1985](https://github.com/DenisSergeevitch/whales2human/pull/1985). No discovery changed and the progress bar is unchanged. [A long call to begin with](theories/current/long-hello.md): a planned prediction held on one new set of the same clan, failed on another and failed for the Mediterranean. A planned test on listeners found nothing. PATTERN and LISTENER stay at their levels.*
+
 *Reviewed 2026-12-23 in [#1947](https://github.com/DenisSergeevitch/whales2human/pull/1947). No discovery changed and the progress bar is unchanged. [A type of call for the way down](theories/current/way-down.md): sharpens F04 and T-539 for one type, on the same tags. What a listener makes of it is not tested.*
 
 *Reviewed 2026-12-23 in [#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927). No discovery changed and the progress bar is unchanged. [A check of the S06 depth records](experiments/pressure-faults/README.md) lists 33 sensor faults, ten of which look like dives, and offers a repair. It is a check of data and tests no published result again. Revised the same day after review: the length of the 133b start fault, missing acceleration in five faults, and independent planted faults.*
@@ -165,6 +167,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1790](https://github.com/DenisSergeevitch/whales2human/pull/1790). No discovery changed. The [midpoint forecast](theories/failed/sparring-midpoint.md) lost to own rhythm on one reused day. No listener check passed.*
 
+*Reviewed 2026-12-23 in [#1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) by @SeiOkami with OpenAI Codex. No discovery changed; the progress bar is unchanged. The [exact IPI-vector audit](theories/failed/ipi-vector-ties.md) found 0/26 literal same-coda full-vector ties in the first bout and 0/25 vs 0/25 paired. Excluding missing code 65535 gives 0/25 same-coda and 0/24 vs 0/24 paired. The later-bout clock sensitivity gives 0/19 vs 0/19 paired at ±2 ms and 0/34 vs 0/34 at ±4 ms. It does not establish copying, a caller, or biological independence.*
+
 2026-12-23 · [#1808](https://github.com/DenisSergeevitch/whales2human/pull/1808) · No discovery changed. [Second-pulse confirmation](theories/failed/pulse-confirmation.md) failed the forecast test on both reused dates. [Correcting 49 to 50](experiments/pulse-confirmation/review.md) leaves the verdict unchanged.
 
 2026-12-23 · @weals-theater · [#1921](https://github.com/DenisSergeevitch/whales2human/pull/1921) · No discovery changed. [Recording ranks agreed in 62–70% of comparisons across four weightings on later tags](theories/current/tempo-weights.md). The same-day recording comparison lacks independent caller and timing controls. It predicts no listener response.
@@ -202,6 +206,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-22 · @Nafarion · [#1759](https://github.com/DenisSergeevitch/whales2human/pull/1759). No discovery changed. [Onset cycle](theories/failed/cycle-surprise.md) failed the type, identity and correction gates.*
 
 *Reviewed 2026-12-24 by @SeiOkami in [#2070](https://github.com/DenisSergeevitch/whales2human/pull/2070). No discovery changed. [T-2070 · ADEON worksheet flag rankings](theories/current/adeon-species-disagreement-transfer.md) retains the descriptive rank comparison (`rho = 0.80`) and withdraws the transfer interpretation after [owner review](https://github.com/DenisSergeevitch/whales2human/pull/2070#pullrequestreview-6489725241). Manual-review coverage is unknown and automated-positive counts alone give `rho = 1.00`.*
+
+*Reviewed 2026-12-23 in [#1988](https://github.com/DenisSergeevitch/whales2human/pull/1988), author @SeiOkami. No discovery changed. The [T-1765 Gulf coda table](theories/current/gulf-codas.md#follow-up-does-the-initial-screen-predict-the-later-accepted-call-rate) follow-up tested whether first-50-second coda/run yield predicted later two-judge accepted coda rate on all 40 already selected files, grouped into 36 encounters. The leave-one-encounter-out screen model had MSE 39.118 versus 38.314 for the mean rate of the other 35 encounters in each fold, so the frozen predictive-control criterion failed. Four of 82 accepted codas occurred inside the excluded first 50 seconds; 78 were scored. Outcomes were already published, judges labeled threshold-selected candidates, and unselected hours lack full review. This is descriptive and exploratory; it makes no population or biological claim.*
 
 *Reviewed 2026-12-23 in [#1834](https://github.com/DenisSergeevitch/whales2human/pull/1834). No discovery changed and the progress bar is unchanged. [Whalers and learning between whales](theories/current/whalers.md): in the data of Whitehead et al. 2021, 70 logbooks record no strike of any species. Without them the fall in whalers' success holds, its speed is uncertain, and learning between family units no longer fits better than other models.*
 
