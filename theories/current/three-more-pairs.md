@@ -76,7 +76,7 @@ Drawing from each date's allowed orders gives p = .0375. Other limits for silenc
 | **4 min** | 103 | **0** |
 | **8 min, the rule of T-1229 and of this page** | 103 | **0** |
 
-**A silence of eight minutes off Dominica always came with a climb.** So no test with this rule can tell there whether a companion answers the silence or the rise, however many pairs it has.
+**On these tags a silence of eight minutes always came with a climb.** (Off Dominica we know two silences of four minutes or more at depth without one, 283 and 271 s on `sw15_085a`, which is not in a pair here, [#2438](https://github.com/DenisSergeevitch/whales2human/pull/2438).) So no test with this rule can tell there whether a companion answers the silence or the rise, however many pairs it has.
 
 Off Norway in 2019 two of 13 such silences, counted from 100 m, stayed deep, both on tags of the sonar experiments, and none with another tagged whale clicking at the time ([#2438](https://github.com/DenisSergeevitch/whales2human/pull/2438), 14 tags).
 
