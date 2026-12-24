@@ -39,7 +39,7 @@ FENCE = ('(version 1)(allow default)(deny network*)(deny file-write*)(allow file
 # ---- inside the process of a program
 
 def child(log, hashes, program, *arguments):
-    """Run a program as it is. Note every file it opens, and let a corrected input pass a check of the hash of the published one."""
+    """Run a program as it is. Note every file it opens, and let a corrected input pass a check of the hash or size of the published one."""
     import multiprocessing
     import runpy
     if "fork" in multiprocessing.get_all_start_methods():
@@ -62,6 +62,15 @@ def child(log, hashes, program, *arguments):
             def __getattr__(self, name): return getattr(self.real, name)
         for kind in (*KINDS, "new"):
             setattr(hashlib, kind, lambda *a, _real=getattr(hashlib, kind), **k: Hash(_real(*a, **k)))
+        real = os.stat
+
+        def stat(path, *a, **k):
+            r = real(path, *a, **k)
+            size = None if isinstance(path, int) else published.get(os.path.abspath(os.fsdecode(path)))
+            if size is None:
+                return r
+            return os.stat_result((*r[:6], size, *r[7:10]), {n: getattr(r, n) for n in dir(r) if n.startswith("st_") and n != "st_size"})
+        os.stat = stat
     sys.addaudithook(hook)
     sys.argv = [program, *arguments]
     sys.path[0] = str(Path(program).resolve().parent)
@@ -212,7 +221,7 @@ def trees(inputs, fixes, work):
                 os.link(p, to)
             except OSError:
                 shutil.copyfile(p, to)
-        pairs = {}
+        pairs = {str(root / k): p.stat().st_size for k, p in files.items() if p in by_file}
         for p, q in by_file.items():
             pairs.update(zip(digests(q), digests(p)))
         (work / f"{name}.hashes").write_text(json.dumps(pairs))

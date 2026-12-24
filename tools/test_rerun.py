@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().with_name("rerun.py")
-GOOD, OTHER, FIXED = "1\n2\n3\n", "7\n8\n", "1\n2\n4\n"
+GOOD, OTHER, FIXED = "1\n2\n3\n", "7\n8\n", "1\n2\n4.0\n"
 HASH = hashlib.sha256(GOOD.encode()).hexdigest()
 PROGRAMS = {
     "mean.py": "import sys\nx=[float(l) for l in open(sys.argv[1])]\nprint('mean',sum(x)/len(x))\n",
@@ -16,6 +16,9 @@ PROGRAMS = {
                  f"assert not f.is_symlink() and sha256(f.read_bytes()).hexdigest()=='{HASH}','sha256'\nprint(max(f.read_text().split()))\n",
     "pinned2.py": "import sys,hashlib\nwith open(sys.argv[1],'rb') as f: h=hashlib.new('sha256');h.update(f.read())\n"
                   f"assert h.digest()==bytes.fromhex('{HASH}')\nprint('p =',.04 if '4' in open(sys.argv[1]).read() else .06)\n",
+    # refuses a file of another size, and still sees its other properties
+    "sized.py": "import os,sys\nfrom pathlib import Path\nf=Path(sys.argv[1])\n"
+                "assert f.stat().st_size==os.path.getsize(f)==6 and f.stat().st_mtime>0 and f.is_file()\nprint(f.read_text())\n",
     "count.py": "import sys\nprint(len(open(sys.argv[1]).readlines()),'lines')\n",
     "other.py": "import sys\nprint(open(sys.argv[1]).read())\n",
     "chance.py": "import sys,random\nopen(sys.argv[1]).read()\nprint(random.random())\nprint('the same')\n",
@@ -36,7 +39,7 @@ python3 experiments/make.py "$D/a.txt" /tmp/made.txt
 python3 experiments/use.py /tmp/made.txt
 ```
 """
-EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
+EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
           "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same"}
 
 with tempfile.TemporaryDirectory() as t:
