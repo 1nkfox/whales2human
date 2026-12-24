@@ -264,7 +264,7 @@ A [test of four sensors](../failed/second-drive.md) flagged 14 of 40 sums made f
 
 <a id="drive-catalog"></a>
 
-[All 180 references](../failed/drive-catalog.md) passed at the expected arrival but none 137 ms later. Which intervals distinguish transmissions in the voltage catalog alone? Fix those intervals before checking unused pressure cuts. Require unique control matches before using the November 27 labels. @ERuban · [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676).
+[All 180 references](../failed/drive-catalog.md) repeat the same sweep at second 12. The noise at second 7 [distinguished entries on other dates](https://github.com/DenisSergeevitch/whales2human/pull/2684). Does any key match the unresolved November 27 starts 80 and 81 there? Compare all 180 per buoy, include short and long offsets and check independent transmitter logs before relabeling. @ERuban · [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676).
 
 [Sound or beat](off-beat-join.md) ([#1336](https://github.com/DenisSergeevitch/whales2human/pull/1336)) finds that starting together does not depend on whether
 the caller kept its own beat. This is about any close start, not the joint switch to a split five.
