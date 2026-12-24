@@ -53299,3 +53299,24 @@ python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cu
 ```
 
 Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
+
+## Company after a loss
+
+[T-2740](../theories/failed/after-a-loss.md) · [plan](after-a-loss/plan.md) · [program](after-a-loss/loss.py), [who qualifies](after-a-loss/counts.txt), [score](after-a-loss/score.txt), [invented worlds](after-a-loss/synthetic.txt), [drift](after-a-loss/drift.txt) · [company without a loss](after-a-loss/blind.py), [output](after-a-loss/blind.txt) · [after the score](after-a-loss/after.py), [output](after-a-loss/after.txt) · [second count](after-a-loss/recount.py), [output](after-a-loss/recount.txt) · [reviewer's count](after-a-loss/check.py), [output](after-a-loss/check.txt) · [reviewer's power](after-a-loss/check_power.py), [output](after-a-loss/check_power.txt). Python 3.11 or newer, standard library only, and `pdftotext`. Inputs, kept outside the repository: the photographs of [S2740D](../SOURCES.md#s2740d-crozet-killer-whale-photographs) and the catalogue of [S2740C](../SOURCES.md#s2740c-crozet-killer-whale-catalogue). Neither states a licence. Checksums in [inputs.sha256](after-a-loss/inputs.sha256).
+
+```sh
+E=experiments/after-a-loss
+pdftotext -layout "$D/2021_Tixier_et_al_Crozet_killer_whale_photo_iD_report_CEBC_CNRS.pdf" "$D/report.txt"
+P="$D/Delaire_et_al_Kinship_and_Social_Organization_KW_Crozet_DATA_PhotoID.xlsx"
+python3 -I $E/loss.py "$P" "$D/report.txt" counts          # counts.txt
+python3 -I $E/blind.py "$P" "$D/report.txt"                # blind.txt
+python3 -I $E/loss.py "$P" "$D/report.txt" drift 12        # drift.txt
+python3 -I $E/loss.py "$P" "$D/report.txt" synthetic 400   # synthetic.txt, 15 minutes or more
+python3 -I $E/loss.py "$P" "$D/report.txt" score           # score.txt
+python3 -I $E/after.py "$P" "$D/report.txt"
+python3 -I $E/recount.py "$P" "$D/report.txt"
+python3 -I $E/check.py "$P" "$D/report.txt"
+python3 -I $E/check_power.py "$P" "$D/report.txt" 400      # 10 minutes or more
+```
+
+Expect from `score` `MAIN corrected -0.10 (-0.54 to +0.34), 13 families` and `VERDICT NO LARGE RISE`. No manual step. `inputs.sha256` calls the photographs `photoid.xlsx` and the report `tixier-2021-report.pdf`. The sum of `report.txt` is for `pdftotext` 26.02.0.

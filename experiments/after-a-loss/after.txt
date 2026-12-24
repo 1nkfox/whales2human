@@ -40,11 +40,11 @@ one steady partner instead of many? share of days with the most frequent other f
    +0.02 (-0.07 to +0.12), 13 families
 
 whales left alone: all days by year, share with their most frequent other family (whale taken out of its listed family)
-   CR116 last kin 2009-11-08 two years before days 18 [('CR128', 4), ('CR138', 1)]
+   CR116 last kin 2009-11-08 two years before days 18 [('CR128', 4), ('CR018', 1)]
    CR116 last kin 2009-11-08 two years after days 1 [('CR128', 1)]
    CR154 last kin 2010-02-19 two years before days 11 [('CR013/CR111', 5), ('CR204', 3)]
    CR154 last kin 2010-02-19 two years after days 1 []
    CR023 last kin 2015-09-10 two years before days 40 [('CR027/CR139', 25), ('CR012', 19)]
    CR023 last kin 2015-09-10 two years after days 34 [('CR027/CR139', 22), ('CR013/CR111', 14)]
-   CR032 last kin 2010-02-23 two years before days 36 [('CR022', 13), ('CR063', 12)]
+   CR032 last kin 2010-02-23 two years before days 36 [('CR022', 13), ('CR012', 12)]
    CR032 last kin 2010-02-23 two years after days 11 [('CR018', 2), ('CR127', 2)]

@@ -86,5 +86,5 @@ for i, old, since in (('CR116', 'CR037', None), ('CR154', 'CR081', None), ('CR02
         for t, spot, ids, _ in s.enc:
             if i in ids and lo < t <= hi:
                 d[t] |= {s.of[j] for j in ids if j in s.of and j != i} - {old}
-        c = C.Counter(g for v in d.values() for g in v).most_common(2)
+        c = sorted(C.Counter(g for v in d.values() for g in v).items(), key=lambda q: (-q[1], q[0]))[:2]   # ties by name, so that every run prints the same
         print('  ', i, 'last kin', iso(gone), name, 'days', len(d), c)
