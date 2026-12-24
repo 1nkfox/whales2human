@@ -28,7 +28,7 @@ With the others known, the forecast in C has 7.5% less squared error, each day f
 
 ## What it means
 
-**The hour is enough, nobody has to listen.** Asked after the score:
+**A pace of the hour is a possible cause, and then nobody has to listen.** No drawing of ours fits all numbers. Asked after the score:
 
 - **Whales that are gone foretell as well.** Take only whales that fell silent before this one was heard. We leave out the one with the most similar pace, because it could be the same whale on its last dive. The others give +0.59 (0.18 to 0.78). For the same moments, where whales of both kinds exist, those gone give +0.40 (0.19 to 0.60) and those heard now +0.27 (0.04 to 0.47). With both in one forecast it is +0.34 (0.12 to 0.57) and +0.18 (-0.03 to 0.37). Leaving out one whale does not prove that all the others are strangers: our tracks are dives and not animals.
 - **The likeness does not care who overlaps.** Whales that begin up to an hour after another one stopped are as alike (+0.53 to +0.57) as whales heard at once. Within ten minutes and from another angle, so hardly the same whale, it is +0.42 (0.11 to 0.65). After 90 to 150 minutes +0.33, after 150 to 240 minutes +0.12 (-0.01 to 0.28).
