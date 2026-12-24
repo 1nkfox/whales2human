@@ -77,6 +77,8 @@ A yes could also mean that the shots hide or add clicks at one moment of the cyc
 
 **The first version** ([commit 7f406ea92](https://github.com/lemonleks/whales2human/blob/7f406ea9217c95288c604b4f8e68d742a8677b97/experiments/air-gun-pause/check_yes.py)) had no step 1. It took out what the shots had added together with the whale's clicks, so the deaf whale could not show it. If the answer is yes, we run this version as well and report what it says. A yes counts only if it passes both. Then another model writes the check once more from this text, before we call it a yes.
 
+*Added at 11:37 UTC, while the last scores were being computed and before the verdict:* the trial below laid the pulses at exactly the listed shot times. Real listed times come in steps of 20.9 ms, and then step 1 misses part of the pulses ([found by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6495599324)). **Until step 1 is corrected and tried with that error, a yes that passes this check stays open.**
+
 In a [trial](check_yes_trial.txt) ([program](check_yes_trial.py)) we changed the sound of some 90 recordings of stations 14 and 16, with the shots of other days:
 
 | What we did | The test said | The check |
