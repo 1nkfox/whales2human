@@ -20,6 +20,7 @@ Calls that fit no type are usually put aside. A slip or a marking error should n
 - **Unfamiliar:** nothing alike, in any clan, on the other half of the dates. Dates are dealt in turn, so neighbouring days part and a form used for days is familiar.
 - **Twin:** another unfamiliar call alike, of the same clan, place and day. Copies within 2 ms do not count.
 - **Slips:** each unfamiliar call is replaced by a randomly distorted usual call of its own day, just far enough to be unfamiliar.
+- **Dates shuffled:** the dates change places among unfamiliar calls of one clan, one place and the same number of clicks, in the last column also of one year.
 - Calls that differ from a usual call of the day by **one missed or added click** are taken out first. That leaves 2,437 of 3,445.
 
 ## Result
@@ -95,7 +96,7 @@ The same review tried slips that change the speed of the whole call. With the sh
 
 ## Whose calls are they?
 
-Off Dominica 78 pairs of twins have two named callers, and **in all 78 it is one whale**. This sounds stronger than it is: 71 of the pairs are seven-click calls of one whale, 5722, on 12 February 2010. The planned comparison with shuffled names (55%, at most 86%) therefore rests on one whale and one day.
+Off Dominica 78 pairs of twins have two named callers, and **in all 78 it is one whale**. This sounds stronger than it is: 71 of the pairs are seven-click calls of one whale, 5722, on 12 February 2010. The planned comparison with names shuffled among the named unfamiliar calls of one unit and day (55%, at most 86%) therefore rests on one whale and one day.
 
 ## What it means
 

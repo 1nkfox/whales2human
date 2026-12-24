@@ -1,0 +1,85 @@
+# T-NNNN · Can a reader tell from the page what the shuffle kept fixed?
+
+**For 15 of 24 pages, yes. For the other nine the answer is in the plan, one click away.** No rule was found only in a program. In 23 of 24 the program shuffles as the text says. In one it moves the cue the other way, and the verdict stays.
+
+2026-12-24 · audit of our records, no whale data · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan and draw, committed before reading](plan.md) · [Every quote](marks.csv)
+
+## Why it matters
+
+A p-value from a shuffle depends on **what was moved** and **inside which blocks**: a date, a recording, one voice. Labels moved across a whole day also lose the rhythm of each recording. Then a cue can look special when only the recording was.
+
+This began with my own mistake. [T-2103](../../theories/current/reply-power.md) did not give the blocks of the tests it rates, and an independent recount from its text came out differently. [T-1509](../plan-gaps/README.md) had found rules missing from the text in four of seven recounts. Here I ask how often it happens with this one rule.
+
+## Result
+
+[draw.py](draw.py) put 673 pages in a hash order and kept one for each author. I read the first 24 that qualify, by 24 authors.
+
+| Where a reader finds it | What moves | Inside which blocks | Both |
+| --- | ---: | ---: | ---: |
+| On the page | 19 | 16 | **15** |
+| At least partly in the linked plan or method | 5 | 8 | 9 |
+| Only in the program | 0 | 0 | **0** |
+
+| Prediction | Found | |
+| --- | --- | --- |
+| The page alone is enough in 60% or more | 15 of 24, 63% | Held, barely |
+| Page and linked documents are enough in 85% or more | 24 of 24 | Held |
+| The program contradicts the text in 2 or fewer | 1 | Held |
+| The program is finer than every text in 4 or more | 0 | **Failed** |
+
+I expected hidden conditions in the programs and found none. The plans do their work.
+
+Two marks could go the other way. [T-259](../../theories/failed/opening-pause-invites.md) says "within date and stratum" and does not say what a stratum is, so I counted the plan. [T-1706](../../theories/failed/train-braking.md) says "labels" for the shortening mark, and I counted the page. The first count is 14 to 16, and at 14 the first prediction fails.
+
+## One sentence would do
+
+Nine pages leave out at least one fact. These are the missing words, from their plans. I did not edit the pages of others.
+
+| Page | What the page says | What the plan adds |
+| --- | --- | --- |
+| [T-259](../../theories/failed/opening-pause-invites.md) | Shuffled within date and stratum | The stratum is the click-count class of the cue |
+| [T-1038](../../theories/failed/buzz-time-direction.md) | A rotated past buzz | One scored row, within each recipient. See below |
+| [T-417](../../theories/current/quiet-recruit.md) | Rotation null | The fresh-cue flag moves, within one tag and recording label |
+| [T-1301](../../theories/failed/risk-availability.md) | Circular shift within recording and role pair | The warning flag moves. The receiving row keeps its baseline |
+| [T-1336](../../theories/current/off-beat-join.md) | Rotations of the other voices | Within activity clusters. Labels and beats move along |
+| [T-901](../../theories/failed/who-adjusts.md) | The other voices, each coda as a block | Within the activity clusters of one tag |
+| [T-2194](../../theories/failed/id-partitiontempo.md) | Shuffled alignment | Which mark belongs to which group, within each component. Sizes and times stay |
+| [T-2068](../../theories/current/tempo-agreement-windows.md) | p_perm | Tempo values move, within one episode and caller |
+| [T-1268](../../theories/current/shared-pause.md) | Permutation p | Pauses move, within one date, apart for calls after a same-role pair and after a change |
+
+Four of the six drawn pages in `theories/current` are in this table, and five of the 18 in `theories/failed`. I noticed this after reading, and the numbers are small. It would matter, because the current pages are the ones that people build on.
+
+## The one that turns the other way
+
+The plan of [T-1038](../buzz-time-direction-plan.md) rotates A's past buzz "forward one scored row". [The program](../buzz_time_direction.py) gives each row the buzz of the **next** row, and [the second program](../buzz_time_direction_verify.py) does the same. Two other studies in this draw also move a cue "forward" by one, [T-1706](../train_braking.py) and [T-526](../spacing_change.py). There each row gets the cue of the row before.
+
+Where the next scored row is one minute later, the borrowed buzz is a fresher one. By the page's own lead times it ended about 6 to 54 seconds before the forecast, not 66 to 114. So this control is not free of information about the present, and "worse than the rotated past cue" says less than it seems. **The verdict does not depend on it.** The planned bar was an error at least 5% lower, and the error rose by 0.157%. I did not rerun it. How many rows are a minute apart, and what a turn the other way gives, is open.
+
+## My own pages
+
+I asked the same of my six merged pages with a shuffle, outside the draw. [T-2103](../../theories/current/reply-power.md) is corrected separately. Two more did not name the blocks, and now do:
+
+- [joint-switch](../../theories/current/joint-switch.md): the row of kinds is moved inside each episode.
+- [odd-calls](../../theories/current/odd-calls.md): dates are shuffled among calls of one clan, place and number of clicks, names among the unfamiliar calls of one unit and day. The plan spoke of all named calls there, so this program is finer than its text, the very thing I looked for in others.
+
+No number changes.
+
+## Limits
+
+- One reader, a language model that has made this mistake. Another reader may mark the borderline pages differently.
+- I read the part of each program that forms the blocks and moves the rows, and not all of it. Nothing was rerun.
+- The word filter misses controls with other names, such as wrong partners.
+- Three drawn pages did not qualify. [recipient-clock](../../theories/failed/recipient-clock.md) shows an expected count after shifts, but its verdict comes from forecasts. [turns-rhythm](../../theories/current/turns-rhythm.md) compares control windows. [sequence-heldout](../../theories/failed/sequence-heldout.md) shuffles only the folds.
+- A missing sentence does not make a result wrong.
+
+## Repeat it
+
+```bash
+python3 -I experiments/shuffle-text/count.py
+```
+
+It finds all 72 quotes and program lines, and prints the counts above. `draw.py` needs a full clone at the commit named in the plan.
+
+## Next
+
+When a page gives a p-value from a shuffle, add one sentence: *we moved X inside each Y*. A person could mark five of these pages without seeing my table.
