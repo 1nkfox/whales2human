@@ -24,6 +24,66 @@ Expect eight tests and first overall row beginning
 `verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
+## Paired surprise
+
+[T-2667 result](../theories/failed/paired-surprise.md) · [Frozen plan](paired-surprise-plan.md) · [Kaikōura archive replay](paired-surprise-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_surprise.py
+python3 -I experiments/paired_surprise.py "$D" > "$D/surprise.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/surprise.txt"
+```
+
+Expect eight tests and first overall row beginning
+`overall 102 49 42 23 60 19 0.285817316`, then eight reruns and
+`verdict retire`. Errors are in metres. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
+## Paired horizon
+
+[T-2668 result](../theories/failed/paired-horizon.md) · [Frozen plan](paired-horizon-plan.md) · [Regional archive replay](paired-horizon-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_horizon.py
+python3 -I experiments/paired_horizon.py "$D" > "$D/horizon.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/horizon.txt"
+```
+
+Expect nine tests and first overall row beginning
+`overall 102 29 42 13 60 29 0.360230122`, then eight reruns and
+`verdict retire`. Errors are in metres. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
+## Paired context
+
+[T-2670 result](../theories/failed/paired-context.md) · [Frozen plan](paired-context-plan.md) · [Azores archive replay](paired-context-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_context.py
+python3 -I experiments/paired_context.py "$D" > "$D/context.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/context.txt"
+```
+
+Expect nine tests and first overall row beginning
+`overall 123 58 65 44 58 21 0.387850353`, then eight reruns and
+`verdict retire`. Errors are in metres. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
 ## Paired minimum
 
 [T-2658 result](../theories/failed/paired-minimum.md) · [Frozen plan](paired-minimum-plan.md) · [Gulf archive replay](paired-minimum-archive.md)
@@ -39297,6 +39357,25 @@ python3 scan.py 2018 canyon C18 && python3 scan.py 2019 canyon C19 && python3 sc
 
 Move the files of [the first draw](gulf-pace/first-files.txt) out of `C18` into a folder `first`. Then run `python3 tracks.py FOLDER SITE .` for `first canyon2018`, `C18 rest2018`, `C19 canyon2019` and `S19 slope2019`, and `python3 heard.py table FOLDER . SITE` for each. The tables of `ble508` come from the tracks of [`adeon/scan.py`](adeon/scan.py) with `python3 atlantic.py tables`. For the low sound run `python3 noise.py SITE N`, which reads the 224 files with whales again, and `python3 sound.py table N SITE`. [Size and MD5 of all files](gulf-pace/inputs.csv). No step needs a manual decision.
 
+## Hours apart
+
+[Page](../discoveries/pace-hours-apart.md), [plan](deep-gulf/plan.md). Without the audio, one minute with Python 3.11, numpy and matplotlib. SHA-256 of `trains.csv.gz` is `e07eb0620f5c504093c70dda39ebdbf066cedd7f76078bb0c5c232b2c4f11e5b`, of `halves.csv.gz` `0b5eb2e4ff06e5a776271a8ec22197880546664b7f71af796d0d2c7f778219e8`:
+
+```sh
+cd experiments/deep-gulf
+python3 pace.py count
+python3 pace.py power
+python3 pace.py score
+python3 pace.py summer
+python3 after.py
+python3 repeat.py
+python3 elsewhere.py
+python3 figure.py
+python3 recount.py trains.csv.gz dep02_s1 dep02_s3 dep02_s6 dep02_s7 dep02_s9_2 dep03_s1 dep03_s3 dep03_s6 dep03_s7 dep03_s9 dep04_s3 dep04_s6 dep04_s7 dep04_s9
+```
+
+Expect **A +0.15 (+0.08 to +0.21)**, **B +0.12 (+0.05 to +0.19)**, **C +0.06 (+0.01 to +0.10)** and **D +0.01 (-0.02 to +0.05)**. With `first` behind `count`, `power` or `score` the program keeps the files that [repeat recordings of 2018](../SOURCES.md#srhgom-gulf-rockhopper-recordings). That gives the counts and the power published before the score, and the first score. `trains.csv.gz` has one row for each train of clicks. It comes from the public audio with `python3 scan.py DEPLOYMENT 40000000 10`, about 20 minutes and 90 GB of traffic for each deployment, and `python3 pace.py table FOLDER`. The files, their sizes and one checksum of all names and MD5 sums for each deployment are in [inputs.csv](deep-gulf/inputs.csv). `python3 rebuild.py 20 1` reads 20 files drawn at random from the archive and compares their trains with the table, about 40 MB for each. It needs scipy, numba and ffmpeg. `lone.csv` holds the trains of 63 files with one whale, read for 20 minutes in slices of two. No step needs a manual decision.
+
 ## May deadline
 
 [T-558](../theories/failed/may-deadline.md) searches the waveform for
@@ -53132,6 +53211,37 @@ python3 -I $E/review_check.py whistles.csv
 Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDICT NOT BEYOND THE NAME`. Each takes from seconds to about two minutes. Fixed seeds, no manual step. `output.txt` prints the planned ranges, which are too narrow. The result page uses the wider ones from section 7 of `after.txt`.
 
 
+## Posture audit
+
+[Result](posture-audit/README.md) · [Plan](posture-audit/plan.md) · [All commands](posture-audit/commands.csv) · [Deciding numbers](posture-audit/decisions.csv) · [Inputs with checksums](posture-audit/inputs.csv).
+
+Runs a published program on [S06](../SOURCES.md#s06-depth-and-posture) records whose [drifting posture](../discoveries/drifting-posture.md) is put right, without a change to the program or the files. `$D` holds the inputs of the programs as their own sections name them, S06 in `$D/S06` and also directly in `$D`. Needs NumPy and SciPy.
+
+```sh
+A=experiments/posture-audit
+python3 -I $A/turned.py raw experiments/april_training.py "$D"      # as published: later equal-date gain 0.385
+python3 -I $A/turned.py both experiments/april_training.py "$D"     # pitch and heading put right: 1.270
+python3 -I $A/turned.py raw experiments/motion_context.py "$D"      # alternate tags: +0.000266 over the whale's own history
+python3 -I $A/turned.py whole experiments/motion_context.py "$D"    # pitch, roll, heading, Aw and Mw together: -0.002402
+python3 -I $A/turned.py whole+cut experiments/motion_context.py "$D"    # without the windows that cross a jump of the repair: -0.002927
+python3 -I $A/check.py --studies                                    # every count of the result page
+```
+
+For all commands, lay the files out under the names the programs look for, and run them in a copy of the repository at `bf37bffd4` with `nose-axis` and `posture-audit` added. That takes some hours. `python3 $A/run.py --help` explains the notation of the column `ran`.
+
+```sh
+python3 $A/run.py --lay FILES DATA             # links to the 86 files of inputs.csv, known by their checksums
+python3 $A/run.py DATA 0018 0605 0598          # some commands by number
+python3 $A/run.py DATA                         # the same for all but the third list
+python3 $A/tables.py DATA COPY                 # the seven tables that hold the old angles, made again
+python3 $A/run.py DATA --tables COPY           # the third list, which reads them
+python3 $A/choose.py chosen.csv                # how the eight lists were chosen, in a clean copy at bf37bffd4 (40 s)
+```
+
+Expect `other output` for the three commands, and the seven published tables byte for byte before the new ones. Command 7000 also reads three reports, `calves.pdf`, `latte.pdf` and `swss.pdf`, anywhere in `DATA`: [its own section](#slowing-as-the-forecast-time) says where they come from.
+
+`decisions.csv` has a row for each deciding number: `published`, `repaired` (the run that decides) and `mixed` (new pitch and heading beside the published roll, only where the program reads roll, `Aw` or `Mw`), the `room` to the limit in each, and `lists`, the lists its commands stand on. Lists 1 and 2 were planned before their runs.
+
 ## Last tactic
 
 [Page](../theories/current/last-tactic.md) · [Plan](last-tactic/plan.md). Python 3.11+ and `numpy` 2. Keep the release outside the repository.
@@ -53173,6 +53283,22 @@ python3 -I $E/review_check.py S19A.csv S120.csv S06
 ```
 
 Each prints its text file exactly, in two minutes or less. Fixed seeds, no manual step. Expect 14 dates, 22 tags and 5 families, and at one coda in three with 8 plays a day 10, 12 and 18 days (`plays.py`), 11, 12 and 18 (`check.py`), 11, 13 and 18 (`review_check.py`).
+
+## Surely another whale
+
+[T-2671](../theories/current/surely-other.md) asks whether one whale read with two pulse spacings makes the link between "different" whales of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310). It needs numpy and 1 MB of tables, which `fetch.sh` takes from #2389 at `36414cc2` and checks. No audio.
+
+```sh
+sh experiments/surely-other/fetch.sh DATA
+python3 experiments/surely-other/other.py check DATA    # a second, the counts known before
+python3 experiments/surely-other/other.py gates DATA    # 90 s, made-up worlds
+python3 experiments/surely-other/other.py score DATA    # 30 s
+python3 experiments/surely-other/after.py DATA          # 30 s, looked at after the score
+python3 experiments/surely-other/bands.py DATA          # 15 s, after the review
+python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cut tracks of @abarsegov from judged.csv
+```
+
+Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
 
 ## T-2744 Positions of the ship
 
