@@ -216,6 +216,48 @@ def extract_dives(mat_path: Path) -> list[dict]:
 
         # P2 pitch mediation subset (bot[i] finite and > 0)
         p2_mask = np.isfinite(bot[idx]) & (bot[idx] > 0)
+        p2_bot_vals = bot[idx][p2_mask]
+        med_p2_bot = float(np.median(p2_bot_vals)) if len(p2_bot_vals) else math.nan
+        near_half_mask = p2_mask & (bot[idx] <= med_p2_bot)
+        upper_half_mask = p2_mask & (bot[idx] > med_p2_bot)
+
+        # Post hoc causal last-observed floor return (within 30 s): identify piecewise-linear knots in t
+        fin_idx = np.where(np.isfinite(bot) & (bot > 0))[0]
+        is_knot = np.zeros(n, dtype=bool)
+        if len(fin_idx) >= 3:
+            is_knot[fin_idx[0]] = True
+            is_knot[fin_idx[-1]] = True
+            slopes_t = np.diff(bot[fin_idx]) / np.diff(t[fin_idx])
+            turns = np.where(np.abs(np.diff(slopes_t)) > 1e-6)[0] + 1
+            is_knot[fin_idx[turns]] = True
+        elif len(fin_idx) > 0:
+            is_knot[fin_idx] = True
+        knot_indices = np.where(is_knot)[0]
+        knot_t = t[knot_indices]
+        knot_b = bot[knot_indices]
+        knot_arr = knot_t + knot_b  # arrival time of floor echo
+
+        c_mask = []
+        c_bot = []
+        c_dbot = []
+        for i in idx_list:
+            # Latest knot k <= i-1 whose echo arrived before t[i] and within 30 s
+            pos = int(np.searchsorted(knot_indices, i - 1, side="right")) - 1
+            while pos >= 0 and knot_arr[pos] > t[i]:
+                pos -= 1
+            if pos >= 1 and (t[i] - knot_t[pos]) <= 30.0:
+                c_mask.append(True)
+                c_bot.append(float(knot_b[pos]))
+                c_dbot.append(float(knot_b[pos] - knot_b[pos - 1]))
+            else:
+                c_mask.append(False)
+        c_mask_arr = np.array(c_mask, dtype=bool)
+        c_bot_arr = np.array(c_bot, dtype=float)
+        c_dbot_arr = np.array(c_dbot, dtype=float)
+        c_X0 = X0[c_mask_arr]
+        c_X1 = np.column_stack([c_X0, c_bot_arr, c_dbot_arr]) if c_mask_arr.any() else np.empty((0, 7))
+        c_y = y[c_mask_arr]
+        c_near = c_bot_arr <= 0.30 if len(c_bot_arr) else np.zeros(0, dtype=bool)
 
         out.append({
             "dive_no": dive_no,
@@ -233,6 +275,19 @@ def extract_dives(mat_path: Path) -> list[dict]:
             "near_X0": X0[bot_prev <= 0.30],
             "near_X1": X1[bot_prev <= 0.30],
             "near_y": y[bot_prev <= 0.30],
+            "near_half_X0": X0[near_half_mask],
+            "near_half_X1": X1[near_half_mask],
+            "near_half_y": y[near_half_mask],
+            "upper_half_X0": X0[upper_half_mask],
+            "upper_half_X1": X1[upper_half_mask],
+            "upper_half_y": y[upper_half_mask],
+            "causal_X0": c_X0,
+            "causal_X1": c_X1,
+            "causal_y": c_y,
+            "causal_near_X0": c_X0[c_near] if len(c_near) else np.empty((0, 5)),
+            "causal_near_X1": c_X1[c_near] if len(c_near) else np.empty((0, 7)),
+            "causal_near_y": c_y[c_near] if len(c_near) else np.empty(0),
+            "n_knots_eligible_prev": int(np.sum(is_knot[idx - 1])),
             "prey_X0": X1[prey_mask],
             "prey_X1": np.column_stack([X1[prey_mask], echo_max[idx - 1][prey_mask], echo_cnt[idx - 1][prey_mask]]) if prey_mask.any() else np.empty((0, 9)),
             "prey_y": y[prey_mask],
@@ -265,6 +320,9 @@ def run_p2_mediation(dives: list[dict]) -> dict:
     bot_slopes = []
     near_slopes = []
     mid_slopes = []
+    near_ctrl_slopes = []
+    mid_ctrl_slopes = []
+    medians_b = []
     by_dive = {}
     for d in valid:
         y = d["p2_y"]
@@ -273,22 +331,30 @@ def run_p2_mediation(dives: list[dict]) -> dict:
         b_raw = ols_slope(p10, y)
         b_ctrl, b_bot = ols_2var_beta1(p10, b, y)
         med_b = float(np.median(b))
+        medians_b.append(med_b)
         near = b <= med_b
         mid = b > med_b
         s_near = ols_slope(p10[near], y[near]) if near.sum() >= 10 else float("nan")
         s_mid = ols_slope(p10[mid], y[mid]) if mid.sum() >= 10 else float("nan")
+        c_near = ols_2var_beta1(p10[near], b[near], y[near])[0] if near.sum() >= 10 else float("nan")
+        c_mid = ols_2var_beta1(p10[mid], b[mid], y[mid])[0] if mid.sum() >= 10 else float("nan")
         raw_slopes.append(b_raw)
         ctrl_slopes.append(b_ctrl)
         bot_slopes.append(b_bot)
         near_slopes.append(s_near)
         mid_slopes.append(s_mid)
+        near_ctrl_slopes.append(c_near)
+        mid_ctrl_slopes.append(c_mid)
         by_dive[str(d["dive_no"])] = {
             "n": int(len(y)),
+            "median_bot": med_b,
             "beta_pitch_raw": b_raw,
             "beta_pitch_ctrl": b_ctrl,
             "beta_bot": b_bot,
             "beta_pitch_near": s_near,
             "beta_pitch_mid": s_mid,
+            "beta_pitch_ctrl_near": c_near,
+            "beta_pitch_ctrl_mid": c_mid,
         }
     raw_arr = np.array(raw_slopes)
     ctrl_arr = np.array(ctrl_slopes)
@@ -298,9 +364,13 @@ def run_p2_mediation(dives: list[dict]) -> dict:
     atten = float(1.0 - mean_ctrl / mean_raw) if abs(mean_raw) > 1e-12 else 0.0
     near_arr = np.array([v for v in near_slopes if math.isfinite(v)])
     mid_arr = np.array([v for v in mid_slopes if math.isfinite(v)])
+    near_ctrl_arr = np.array([v for v in near_ctrl_slopes if math.isfinite(v)])
+    mid_ctrl_arr = np.array([v for v in mid_ctrl_slopes if math.isfinite(v)])
     return {
         "n_dives": len(valid),
         "n_clicks": int(sum(len(d["p2_y"]) for d in valid)),
+        "dive_median_bot_min": float(min(medians_b)),
+        "dive_median_bot_max": float(max(medians_b)),
         "mean_beta_pitch_raw_per_10deg": mean_raw,
         "p_raw_positive": sign_flip_p(raw_arr, seed=20260403),
         "n_dives_raw_pos": int(np.sum(raw_arr > 0)),
@@ -313,6 +383,10 @@ def run_p2_mediation(dives: list[dict]) -> dict:
         "mean_beta_pitch_near": float(near_arr.mean()),
         "mean_beta_pitch_mid": float(mid_arr.mean()),
         "p_near_minus_mid": sign_flip_p(near_arr - mid_arr, seed=20260406) if len(near_arr) == len(mid_arr) else 1.0,
+        "mean_beta_pitch_ctrl_near": float(near_ctrl_arr.mean()),
+        "n_dives_ctrl_near_pos": int(np.sum(near_ctrl_arr > 0)),
+        "mean_beta_pitch_ctrl_upper": float(mid_ctrl_arr.mean()),
+        "n_dives_ctrl_upper_pos": int(np.sum(mid_ctrl_arr > 0)),
         "by_dive": by_dive,
     }
 
@@ -402,23 +476,28 @@ def main() -> int:
     fut_past = eval_lodo(dives, "fut_X0", "fut_X1_past", "fut_y")
     fut_future = eval_lodo(dives, "fut_X0", "fut_X1_future", "fut_y")
     near_guard = eval_lodo(dives, "near_X0", "near_X1", "near_y")
+    p1a_near_half = eval_lodo(dives, "near_half_X0", "near_half_X1", "near_half_y")
+    p1a_upper_half = eval_lodo(dives, "upper_half_X0", "upper_half_X1", "upper_half_y")
+    causal_all = eval_lodo(dives, "causal_X0", "causal_X1", "causal_y")
+    causal_near = eval_lodo(dives, "causal_near_X0", "causal_near_X1", "causal_near_y")
+    n_knots_prev = int(sum(d["n_knots_eligible_prev"] for d in dives if len(d["y"]) >= MIN_CLICKS_PER_DIVE))
     p1b_prey = eval_lodo(dives, "prey_X0", "prey_X1", "prey_y")
     p2 = run_p2_mediation(dives)
 
-    # Frozen verdict rule
+    # Frozen verdict rule (plan.md Section 4: CONFOUNDED_DIVE_PHASE when P1a passes but fails future placebo or collapses in near-bottom guard)
+    near_guard_passed = near_guard["dmse"] > 0 and near_guard["p_sign_flip"] < 0.05
     if (
         p1a["rel_gain"] >= 0.005
         and p1a["p_sign_flip"] < 0.01
         and shift_null["p_shift"] < 0.01
         and fut_past["dmse"] > fut_future["dmse"]
-        and near_guard["dmse"] > 0
-        and near_guard["p_sign_flip"] < 0.05
+        and near_guard_passed
     ):
         verdict = "SUPPORTED_SINGLE_WHALE_EXPLORATORY"
     elif (
         p1a["dmse"] > 0
         and p1a["p_sign_flip"] < 0.01
-        and (fut_future["dmse"] >= fut_past["dmse"] or near_guard["dmse"] <= 0)
+        and (fut_future["dmse"] >= fut_past["dmse"] or not near_guard_passed)
     ):
         verdict = "CONFOUNDED_DIVE_PHASE"
     else:
@@ -427,11 +506,16 @@ def main() -> int:
     res = {
         "verdict": verdict,
         "sha256": got_sha,
+        "n_marked_knots_at_prev_click": n_knots_prev,
         "P1a_seafloor_echo": p1a,
         "shift_null_P1a": shift_null,
         "future50_matched_past": fut_past,
         "future50_matched_placebo": fut_future,
         "near_bottom_guard_0p30s": near_guard,
+        "P1a_near_half": p1a_near_half,
+        "P1a_upper_half": p1a_upper_half,
+        "posthoc_causal_last_return_30s_all": causal_all,
+        "posthoc_causal_last_return_30s_near_0p30s": causal_near,
         "P1b_prey_echo": p1b_prey,
         "P2_pitch_mediation": p2,
     }
@@ -440,12 +524,15 @@ def main() -> int:
         args.out.write_text(json.dumps(res, indent=2), encoding="utf-8")
 
     print(f"VERDICT: {verdict}")
-    print(f"P1a seafloor echo ({p1a['n_clicks']} clicks, {p1a['n_dives']} dives): MSE0={p1a['mse0']:.6f} -> MSE1={p1a['mse1']:.6f}, dMSE={p1a['dmse']:+.6f} ({p1a['rel_gain']*100:+.2f}%, 95% CI [{p1a['rel_ci_lo']*100:+.2f}%, {p1a['rel_ci_hi']*100:+.2f}%], p={p1a['p_sign_flip']:.5f}, improved={p1a['n_dives_improved']}/{p1a['n_dives']})")
+    print(f"Marked floor-return knots at i-1: {n_knots_prev}/{p1a['n_clicks']} ({100.0*n_knots_prev/p1a['n_clicks']:.2f}%)")
+    print(f"P1a seafloor trace ({p1a['n_clicks']} clicks, {p1a['n_dives']} dives): MSE0={p1a['mse0']:.6f} -> MSE1={p1a['mse1']:.6f}, dMSE={p1a['dmse']:+.6f} ({p1a['rel_gain']*100:+.2f}%, 95% CI [{p1a['rel_ci_lo']*100:+.2f}%, {p1a['rel_ci_hi']*100:+.2f}%], p={p1a['p_sign_flip']:.5f}, improved={p1a['n_dives_improved']}/{p1a['n_dives']})")
     print(f"Shift null (500): median={shift_null['median_null_dmse']:+.6f}, p95={shift_null['p95_null_dmse']:+.6f}, p_shift={shift_null['p_shift']:.4f}")
     print(f"Future+50 matched ({fut_past['n_clicks']} clicks, {fut_past['n_dives']} dives): past {fut_past['rel_gain']*100:+.2f}% ({fut_past['dmse']:+.6f}) vs future+50 {fut_future['rel_gain']*100:+.2f}% ({fut_future['dmse']:+.6f})")
     print(f"Near-bottom guard <=0.30s ({near_guard['n_clicks']} clicks, {near_guard['n_dives']} dives): dMSE={near_guard['dmse']:+.6f} ({near_guard['rel_gain']*100:+.2f}%, p={near_guard['p_sign_flip']:.5f}, improved={near_guard['n_dives_improved']}/{near_guard['n_dives']})")
+    print(f"Half-dive LODO dMSE: near_half ({p1a_near_half['n_clicks']} clicks, {p1a_near_half['n_dives']}d) dMSE={p1a_near_half['dmse']:+.6f} ({p1a_near_half['rel_gain']*100:+.2f}%, p={p1a_near_half['p_sign_flip']:.5f}) | upper_half ({p1a_upper_half['n_clicks']} clicks, {p1a_upper_half['n_dives']}d) dMSE={p1a_upper_half['dmse']:+.6f} ({p1a_upper_half['rel_gain']*100:+.2f}%, p={p1a_upper_half['p_sign_flip']:.5f})")
+    print(f"[POST HOC causal last-return <=30s] all ({causal_all['n_clicks']} clicks, {causal_all['n_dives']}d): dMSE={causal_all['dmse']:+.6f} ({causal_all['rel_gain']*100:+.2f}%, p={causal_all['p_sign_flip']:.5f}) | near <=0.30s ({causal_near['n_clicks']} clicks, {causal_near['n_dives']}d): dMSE={causal_near['dmse']:+.6f} ({causal_near['rel_gain']*100:+.2f}%, p={causal_near['p_sign_flip']:.5f})")
     print(f"P1b prey echo ({p1b_prey['n_clicks']} clicks, {p1b_prey['n_dives']} dives): dMSE={p1b_prey['dmse']:+.6f} ({p1b_prey['rel_gain']*100:+.2f}%, p={p1b_prey['p_sign_flip']:.5f}, improved={p1b_prey['n_dives_improved']}/{p1b_prey['n_dives']})")
-    print(f"P2 pitch mediation ({p2['n_clicks']} clicks, {p2['n_dives']} dives): raw={p2['mean_beta_pitch_raw_per_10deg']:+.5f} ({p2['n_dives_raw_pos']}/{p2['n_dives']} pos, p={p2['p_raw_positive']:.5f}) -> ctrl={p2['mean_beta_pitch_ctrl_per_10deg']:+.5f} (atten={p2['attenuation_fraction']*100:+.1f}%, p_atten={p2['p_attenuation']:.5f}); near={p2['mean_beta_pitch_near']:+.5f} vs mid={p2['mean_beta_pitch_mid']:+.5f} (p={p2['p_near_minus_mid']:.5f})")
+    print(f"P2 exploratory pitch mediation ({p2['n_clicks']} clicks, {p2['n_dives']} dives, med_bot {p2['dive_median_bot_min']:.2f}-{p2['dive_median_bot_max']:.2f}s): raw={p2['mean_beta_pitch_raw_per_10deg']:+.5f} -> ctrl={p2['mean_beta_pitch_ctrl_per_10deg']:+.5f}; raw near={p2['mean_beta_pitch_near']:+.5f} vs upper={p2['mean_beta_pitch_mid']:+.5f}; ctrl near={p2['mean_beta_pitch_ctrl_near']:+.5f} ({p2['n_dives_ctrl_near_pos']}/{p2['n_dives']} pos) vs ctrl upper={p2['mean_beta_pitch_ctrl_upper']:+.5f} ({p2['n_dives_ctrl_upper_pos']}/{p2['n_dives']} pos)")
     return 0
 
 
