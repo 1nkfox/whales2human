@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
+
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
 ## Axis memory
@@ -178,6 +180,10 @@ python3 -I experiments/pacific-occupancy/check.py DATA/pacific_coda_data.csv
 ```
 
 Expect 23,518 pre-gate rows across 73 strata; the five-date gate retains 8,965 codas in 11 strata across 91 dates, including 376 codas of 11+ clicks. The between-stratum statistic is `4.24814841911` and the residual date-clustering statistic is `308.706212461`; both have 0/99,999 exceedances (`p = .00001`, plus-one). The independent recount matches. `REG × GAL × 1989` supplies 37.8% of the date statistic; omitting it leaves `T_D = 191.921`, still at `p = .00001`. Ten strata have date-level variation; dates remain confounded with season and encounter. Add `--details` after `score.py` to print date-level counts for private review; they are not part of the public result.
+
+See [T-2342](../theories/failed/coda-weight-transfer.md#reproduce) for the replay of five-click catalogue weight transfer, using the pinned S01 and S02 tables.
+
+See the [stereo tail steering replay](../theories/current/stereo-tail-steering.md#replay-and-scope) for the S07 delay contrast, pinned inputs and independent check.
 
 ## S19A and S06 paired-tag listing coverage
 
@@ -471,6 +477,21 @@ Both programs verify the pinned hash. To rerun the two [post-score omissions](..
 python -I -X utf8 experiments/between_unit_overlap.py --input "$D/S01/DominicaCodas.csv" --review
 python -I -X utf8 experiments/check_between_unit_overlap.py "$D/S01/DominicaCodas.csv" --review
 ```
+
+## Tempo news
+
+[Result](../theories/failed/tempo-news.md) · [Plan](tempo-news/plan.md) · Programs: [scorer](tempo-news/score.py), [attacks](tempo-news/after.py), [recount](tempo-news/check.py), [checks asked for in review](tempo-news/review.py). Save the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) and [S01](../SOURCES.md#s01-dominica-dialogues) tables outside the checkout. The recount needs only Python 3.10 or newer, the others NumPy (we used 1.26.4). No manual steps.
+
+```sh
+A="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/tempo-news/score.py --plant "$A"
+python3 -I experiments/tempo-news/score.py "$A" "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/tempo-news/after.py "$A"
+python3 -I experiments/tempo-news/check.py "$A"
+python3 -I experiments/tempo-news/review.py "$A"
+```
+
+Expect the table in the [plan](tempo-news/plan.md#result-of-the-planted-worlds-noted-before-the-score) from the first command (about a minute) and [this output](tempo-news/output.txt) from the others: 948 heard and 329 deaf pairs, shares +0.104 and +0.129, `VERDICT HEARING NOT NEEDED`. "Deaf" holds only for the moment the second whale starts. The review checks show under which other choices the verdict becomes inconclusive.
 
 ## T-2004 Depth retracing
 
@@ -2093,6 +2114,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1510 · Sensitivity to passband changes](id-response.md)
 
+[T-2335 · Four-click crop links depend on file duration](id-fourjoin.md)
+
 [T-1395 · Spectral shape and catalogue ID](id-waveform.md)
 
 [T-2155 · Matching pulse waveforms without clock inputs](id-phasebank.md)
@@ -2104,6 +2127,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
+
+[T-2329 · Historical waveform review with one early link](id-weaksingle.md)
 
 [T-2321 · Crop margins add no stable catalogue gain](id-blindpadding.md)
 
@@ -2168,6 +2193,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2287 · Relative height lost to absolute height at the same peak budget](id-quietbudget.md)
 
 [T-2319 · Alternating peaks depend on the assumed crop boundaries](id-nameclock.md)
+
+[T-2326 · Delay ordering does not consistently beat level on matched peaks](id-delayreplica.md)
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
@@ -2317,6 +2344,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2260 · The gap at the seven-pick boundary beat both neighboring gaps](id-gapplacebo.md)
 
+[T-2323 · Timing-guided waveform agreement below the detector threshold](id-hydroweak.md)
+
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
@@ -2345,6 +2374,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
 
+[T-2324 · Waveform agreement in gaps between track marks](id-weakarray.md)
+
 [T-2277 · A two-second acoustic lag slightly improved worksheet presence scores](id-activitymemory.md)
 
 [T-2255 · The gap to peak eight predicted complete seven-mark sets](id-eighthpeak.md)
@@ -2372,6 +2403,12 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1074 · Repeating after three seconds](silent-repeat.md)
 
 [T-1193 · Change in resemblance to the mother](maternal-rhythm.md)
+
+[T-2341 · Removing a third name changes agreement decisions](id-markdistractor.md)
+
+[T-2336 · Tied timing matches change feature windows](id-markambiguity.md)
+
+[T-2330 · Reversing the receivers in waveform review](id-weakreverse.md)
 
 [T-2202 · Disjoint alerts at equal peak and audio budgets](id-reviewtime.md)
 
@@ -24660,6 +24697,10 @@ animals. The [source screen](../theories/failed/vowel-move.md) uses full
 annotations offline. We first scored the later motion after the
 [forecast code was frozen](https://github.com/ormeilu/whales2human/commit/3052e8ece4efc271eee2bf3e34953f36d80946d7).
 
+## Gap order and turn change
+
+[#2339](https://github.com/DenisSergeevitch/whales2human/pull/2339) · [Plan](gap-order/plan.md) · [Replay and inputs](gap-order/README.md) · [Report](../theories/failed/gap-order.md)
+
 ## T-689 Last other role
 
 [Plan](last-voice-plan.md) · [Additional checks](last-voice-check.md) · [Report](../theories/failed/last-voice.md)
@@ -46782,6 +46823,10 @@ for f in closing_word checks recount break_silence; do python3 experiments/closi
 ```
 
 Expect 460 decisions, 28 silences and p .8002. The recount gives the same counts and p .8637. `break_silence.py` and the ranges in `checks.py` were written after the score. No step is manual.
+
+## A family of listener forecasts
+
+[#2340](https://github.com/DenisSergeevitch/whales2human/pull/2340) · [Synthetic family rehearsal](../tools/listener-family.md). Run `python3 -I tools/listener_family.py demo` to print design sensitivity, incomplete coverage and decisions.
 
 ## Listener map
 
