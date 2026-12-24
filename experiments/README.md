@@ -48475,6 +48475,7 @@ python3 -I $E/check.py "$P"
 python3 $E/by_clan.py "$P"
 for m in rows merged restart; do python3 -I $E/stretch.py "$P" $m; done
 python3 -I $E/after_review.py "$A" "$P" dominica
+python3 -I $E/after_review.py "$A" "$P" conversation
 for n in 200 110 date; do python3 -I $E/after_review.py "$A" "$P" overwrite $n; done
 ```
 

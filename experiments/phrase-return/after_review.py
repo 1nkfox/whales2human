@@ -1,8 +1,8 @@
 """Checks asked for in review of #2358, after the score was known. Not part of the plan's rule. stretch.py holds the third one.
 
-Usage: python3 -I after_review.py S19A.csv S02.csv dominica | overwrite RUNS_PER_PHRASE      (needs numpy and pandas)
+Usage: python3 -I after_review.py S19A.csv S02.csv dominica | conversation | overwrite RUNS_PER_PHRASE      (needs numpy and pandas)
 """
-import sys
+import sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from collections import Counter, defaultdict
@@ -25,6 +25,9 @@ def show(name, T, near, apart, seed=1, draws=1000):
 
 
 what = sys.argv[3]
+if what == "conversation":   # caller numbers start again in each conversation (#2595): file and number both get the column Bout
+    d = pd.read_csv(sys.argv[1], low_memory=False); talk = ":" + d.Bout.astype(str); d["REC"] = d.REC.astype(str) + talk; d["Whale"] = (d.Whale.astype(str) + talk).where(d.Whale.notna())
+    sys.argv[1] = str(Path(tempfile.mkdtemp()) / "by-conversation.csv"); d.to_csv(sys.argv[1], index=False); what = "dominica"
 if what == "dominica":
     T, near, _ = S.dominica(sys.argv[1]); show("any other day, callers mixed (as first published)", T, near, 0); show("over 30 days, callers mixed", T, near, 30)
     d = pd.read_csv(sys.argv[1], low_memory=False)

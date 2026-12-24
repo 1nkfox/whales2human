@@ -17,6 +17,10 @@ any other day, callers mixed (as first published): 184 runs, returns 19, shuffle
 over 30 days, callers mixed: 184 runs, returns 8, shuffled 8.1 (7 to 10), p 0.7772
 any other day, inside one caller: 184 runs, returns 19, shuffled 17.8 (15 to 21), p 0.3157
 over 30 days, inside one caller: 184 runs, returns 8, shuffled 7.7 (7 to 9), p 0.6014
+by conversation, any other day, callers mixed (as first published): 172 runs, returns 17, shuffled 14.4 (12 to 17), p 0.0659
+by conversation, over 30 days, callers mixed: 172 runs, returns 7, shuffled 7.1 (6 to 9), p 0.7802
+by conversation, any other day, inside one caller: 172 runs, returns 17, shuffled 16.7 (16 to 18), p 0.6124
+by conversation, over 30 days, inside one caller: 172 runs, returns 7, shuffled 7.2 (7 to 8), p 1.0000
 one fixed phrase a clan written over three neighbouring calls, one per 200 runs: 53 places, found 0 of 20, median p 0.18
 one fixed phrase a clan written over three neighbouring calls, one per 110 runs: 97 places, found 12 of 20, median p 0.02
 one fixed phrase a clan written over three neighbouring calls, once every clan date: 195 places, found 20 of 20, median p 0.01

@@ -30,7 +30,7 @@ The planned rule: p above .05 in the first row means not supported. "A stretch o
 
 The excess is at most 6%. The plan asked for 10% before calling phrases supported, so no reading supports them. But the merged readings are not a clean "no". A merged stretch covers more time, so slow drift in the mix of codas could also make this excess. We cannot tell the two apart here.
 
-**2. Dominica did not follow the plan.** The program counted any two dates, not dates over 30 days apart, and gave 19 against 16.9. With 30 days it is 8 against 8.1. The shuffle also let two callers trade codas. Inside one caller: 8 against 7.7 (p = .60), or 19 against 17.8 on any other date (p = .32).
+**2. Dominica did not follow the plan.** The program counted any two dates, not dates over 30 days apart, and gave 19 against 16.9. With 30 days it is 8 against 8.1. The shuffle also let two callers trade codas. Inside one caller: 8 against 7.7 (p = .60), or 19 against 17.8 on any other date (p = .32). [#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595) then showed that caller numbers start again in each conversation, so a number followed through a file can be several whales. Read by conversation: 172 runs, 7 returns over 30 days against 7.2 (p = 1.0), or 17 against 16.7 on any other date (p = .61).
 
 **3. The planted test was too easy.** It traded codas inside the same cells that the shuffle uses. Writing one fixed phrase a clan over three neighbouring calls is harder to find:
 
