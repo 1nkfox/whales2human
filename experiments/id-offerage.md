@@ -54,6 +54,8 @@ No alternative cutoff was selected. [S01](../SOURCES.md#s01-dominica-dialogues)
 from Gero and colleagues supplies the labels, unit and type. Repeated
 calls from one date cannot establish biological change.
 
+[Annotation check](id-offerlabels.md) finds no disputed dual credit under either screen in the relevant templates. All 333 test calls come from a single tag. This does not independently confirm the source.
+
 ## Replay
 
 Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.

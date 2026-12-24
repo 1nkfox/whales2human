@@ -20,13 +20,13 @@ All three pair-based exclusions reproduce every original decision. Requiring met
 
 The 138 errors come from 25 of 33 same-tag clusters formed by successive query onsets at most 30 seconds apart. Equal-cluster error rates are 36.21% full and 39.91% without 2009. Omitting one cluster gives 34.74–37.35% and 38.43–41.16%. There is one test date and one novel catalogue ID. No independent encounter count follows from this clustering.
 
-Unlike #2510's paired assignment, the true name cannot be offered here. [Id-cepstrum](id-cepstrum.md) checked rejection on stereo excerpts of this deployment, with nominal focal agreement on a different subset. Channels share events. Pairlabels bad45927a examined late 5R1 conflicts elsewhere. No conflict rate has been transferred to this date.
+Unlike #2510's paired assignment, the true name cannot be offered here. [Id-cepstrum](id-cepstrum.md) checked rejection on stereo excerpts of this deployment, with nominal focal agreement on a different subset. Channels share events. Pairlabels [audit](https://github.com/alitsvin/whales2human/blob/17b439ad8264634723ced57b8de92d801190aba3/experiments/id-pairlabels.md) examined late 5R1 conflicts elsewhere. No conflict rate has been transferred to this date.
 
 [Plan](id-offerlabels-plan.md) · [Code](id_offerlabels.py) · [Derived audit by row locator](id-offerlabels-audit.csv) · [Refits](id-offerlabels-summary.csv) · [Individual offers](id-offerlabels-predictions.csv) · [Checks](id-offerlabels.txt)
 
 Replay from this worktree with local S01, S19A and S58B, plus the repository's pulse_portability.py and shortlist.py in experiments.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_offerlabels.py ../inputs | diff - experiments/id-offerlabels.txt
+python3 -IB experiments/id_offerlabels.py ../inputs | diff - experiments/id-offerlabels.txt
 git diff --exit-code -- 'experiments/id-offerlabels-*.csv'
 ```
