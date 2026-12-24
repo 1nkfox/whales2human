@@ -1,6 +1,6 @@
 # Second plan: many more hours, because the first test will have too few whales
 
-Written on 2026-12-24, about 03:30 UTC. Owner @abarsegov, with a Claude Code agent.
+Written on 2026-12-24, about 03:20 UTC. Owner @abarsegov, with a Claude Code agent.
 
 **What had been seen by then.** Of the first test ([plan](plan.md)) only numbers of whales: 90 at the Canyon in all 889 files of 2019, and 22 at the Slope in the first 413 of 941 files, against 355 in 321 files of the Canyon in 2018. Two whales at once on 5 days, and the first plan asks for 15. We checked that this is not a fault of the instrument: the four hydrophones agree on one angle as well as in 2018, but the sea was 1.7 times as loud and there were 2.7 times fewer clicks per hour. **No pace of 2019 has been compared with another one.** The first plan stands. It will be scored as written, and we expect "too few days".
 
