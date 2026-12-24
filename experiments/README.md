@@ -46,6 +46,18 @@ rotation first with P alone as duration history, then with older calls.
 [Independent checks and missingness variants](rubato-consistency/history_check.txt)
 include all 630 cutoff controls.
 
+## Next rhythm without later clicks from both tags
+
+[T-2569 report](../theories/current/next-rhythm-selection.md) · [Plan and date groups](next-rhythm-selection-plan.md) · [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+
+Get `clall.txt` from Related Files in [Marques et al.'s supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd). Keep the original file in an external directory `$D`. The script checks its SHA-256 before parsing. No manual matching. Tested with Python 3.12.14 and NumPy 2.3.5.
+
+```sh
+python3 -I experiments/next_rhythm_selection.py "$D/clall.txt"
+```
+
+Expect 5,000 replay rows (+0.497489% error saved), 1,136 restored (+0.821059%, 5/7 groups), 6,136 combined (+0.563476%) and 7,802 with original histories (richer comparison −0.014870%). Both clock stresses reverse the restored gain. The later matched comparison on 6,051 gives +0.550598% for current and +0.664332% for earlier A.
+
 ## Axis memory
 
 [T-2088 result](../theories/failed/axis-memory.md) · [Frozen plan](axis-memory-plan.md) · [DataCite and Dryad replay](axis-memory-archive.md)
