@@ -16068,6 +16068,38 @@ Expect 95 wins in 155 disagreements in 2019–20 and 69 in 150 in
 the first sample and increased it in the second. The all-row check
 also compares with moving the forecast away from the older layer.
 
+## T-2035 Giving way in depth
+
+[Evidence by date](../theories/current/depth-yield.md) · [#2035](https://github.com/DenisSergeevitch/whales2human/pull/2035) · @levdikpavel
+· [Original plan](depth-yield/plan.md) · [Follow-up](depth-yield/decisions.md)
+
+Use CPython 3.11 and its standard library from the repository root.
+Both scripts verify the recorded SHA-256 digests of the local
+[SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) tables in
+`experiments/adeon/`. Use an empty temporary directory outside
+the checkout. No audio, network access or manual labels are needed.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/depth-yield/score.py --rows "$out/directions.csv"
+python3 -I experiments/depth-yield/check.py --rows "$out/directions.csv"
+```
+
+The scorer reads `vertical-forecasts.csv` and `test-files.csv`.
+Expect 90 pairs at forecast times on 12 dates and total loss
+.26438411 vs .32535229 for context. The CSV holds all 180 forecasts
+and the 62 misses have negative `gain`. B and A are line numbers
+in the forecast input, counting its header as 1. The scorer refuses
+to overwrite a CSV.
+
+The decimal check rebuilds the pairs, checks every direction and
+repeats the 775/4,096 exchange count. It also reads `heading-pairs.csv`,
+`heading-windows.csv` and `vertical-minutes.csv`. Expect a saving of
+−.00219218 after dropping May 3 and June 7 and −.00313345 with
+alternate outcomes from 30-second bins on the 36 complete pairs.
+This replays estimates from published exports. It cannot verify
+the original acoustic tracks.
+
 ## T-1789 Neighbour depth updates
 
 [Result and dates](../theories/current/depth-refresh.md) · [Frozen comparison](depth-refresh/plan.md)
