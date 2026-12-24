@@ -59,6 +59,8 @@ The unmixed panel covers 15 reference pairs, nine represented and ten outsider c
 
 [Single alignment substitutions](id-audioguardfineties.md) retain at least 16 of 20 extra broad hits with fractional lags. None of the 35 relevant substitutions creates a broad error. Unmixed errors range from three to six. Clip 283 has only one alignment.
 
+[Two simultaneous alignment changes](id-audioguardfinebound.md) give no broad errors in 3,223 scenarios. Outer bounds alone leave 17 unresolved slots under more changes.
+
 ## Finding clicks without marks
 
 [Whole-clip peak search](id-audioblindcut.md) removes the error-free result. Searching the query alone leaves 328 hits and admits outsiders in 77 slots from three clips. Searching both sides leaves 124 hits, 37 wrong member names and 78 outsider accepts.
