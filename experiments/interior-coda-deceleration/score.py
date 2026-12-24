@@ -103,7 +103,7 @@ def load_cohort(key: str, path: Path) -> pd.DataFrame:
         nclicks = pd.to_numeric(df["nclicks"], errors="coerce").to_numpy()
         grp_keys = dates
     elif key == "S01":
-        dates = df["Date"].fillna("").astype(str).str.strip().to_numpy()
+        dates = df["Date"].fillna("").astype(str).str.strip().str.replace("/", "-", regex=False).to_numpy()
         cells = df["CodaType"].fillna("").astype(str).str.strip().to_numpy()
         nclicks = pd.to_numeric(df["nClicks"], errors="coerce").to_numpy()
         grp_keys = dates
@@ -133,7 +133,8 @@ def load_cohort(key: str, path: Path) -> pd.DataFrame:
             continue
         dt = dates[i]
         ct = cells[i]
-        if dt.upper() in INVALID or ct.upper() in INVALID:
+        ct_up = ct.upper()
+        if dt.upper() in INVALID or ct_up in INVALID or "NOISE" in ct_up:
             continue
         vals = ici_mat[i, :m]
         if not np.all(np.isfinite(vals)) or np.any(vals <= MIN_ICI):
@@ -230,13 +231,42 @@ def main() -> int:
 
     files = verify_inputs(args.data_dir)
     results = {}
+    dfs = {}
     for key in ["S02", "S03", "S782M", "S01", "S19A"]:
         df = load_cohort(key, files[key])
+        dfs[key] = df
         results[key] = {
             "even": summarize_subset(df[df["is_even"]]),
             "all": summarize_subset(df),
             "uneven": summarize_subset(df[~df["is_even"]]),
         }
+
+    # Post hoc Dominica (S01 / S19A) coda-type and period breakdown
+    s01_even = dfs["S01"][dfs["S01"]["is_even"]].copy()
+    s19_even = dfs["S19A"][dfs["S19A"]["is_even"]].copy()
+    s01_med_sd = dfs["S01"].groupby("cell_type")["sd"].median().to_dict()
+    s01_even["type_med_sd"] = s01_even["cell_type"].map(s01_med_sd)
+    s01_even["year"] = pd.to_numeric(s01_even["date"].str.split("-").str[-1], errors="coerce")
+
+    by_type_s01 = {}
+    for ct, g in sorted(s01_even.groupby("cell_type"), key=lambda kv: -len(kv[1])):
+        if len(g) >= 20:
+            by_type_s01[str(ct)] = {
+                "n_codas": int(len(g)),
+                "n_dates": int(g["date"].nunique()),
+                "type_med_sd": float(s01_med_sd[ct]),
+                "coda_mean_s_int": float(g["s_int"].mean()),
+                "coda_mean_d_term": float(g["d_term"].mean()),
+                "equal_date": summarize_subset(g),
+            }
+
+    results["posthoc_dominica_breakdown"] = {
+        "S01_even_without_5R1": summarize_subset(s01_even[s01_even["cell_type"] != "5R1"]),
+        "S19A_even_without_5R1": summarize_subset(s19_even[s19_even["cell_type"] != "5R1"]),
+        "S01_even_type_med_sd_lt_010": summarize_subset(s01_even[s01_even["type_med_sd"] < 0.10]),
+        "S01_even_pre_2014": summarize_subset(s01_even[s01_even["year"] < 2014]),
+        "S01_even_by_type_n_ge_20": by_type_s01,
+    }
     print(json.dumps(results, indent=2))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

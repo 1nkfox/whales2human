@@ -95,7 +95,7 @@ def read_cohort(key: str, path: Path):
                 ct = strip0(r.get("codatype") or "")
                 nc_f = to_f(r.get("nclicks") or "")
             elif key == "S01":
-                dt = (r.get("Date") or "").strip()
+                dt = (r.get("Date") or "").strip().replace("/", "-")
                 gk = dt
                 ct = (r.get("CodaType") or "").strip()
                 nc_f = to_f(r.get("nClicks") or "")
@@ -117,7 +117,8 @@ def read_cohort(key: str, path: Path):
             if nc < 5 or nc > 40 or abs(nc_f - nc) > 1e-6:
                 continue
             m = nc - 1
-            if m > max_m or dt.upper() in BAD or ct.upper() in BAD:
+            ct_up = ct.upper()
+            if m > max_m or dt.upper() in BAD or ct_up in BAD or "NOISE" in ct_up:
                 continue
             logs = []
             ok = True

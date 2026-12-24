@@ -25,7 +25,7 @@ python3 -I experiments/interior-coda-deceleration/score.py --data-dir "$DATA" --
 python3 -I experiments/interior-coda-deceleration/check.py --data-dir "$DATA" --primary-json results.json
 ```
 
-Expect even-coda `s_int`: `S02` `+0.0378` (`p = .042`), `S03` `+0.2180` (`p = .0017`), `S782M` `+0.1447` (`p = .0001`), `S01` `−0.0469` (`p = .116`), `S19A` `−0.1849` (`p = .0053`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
+Expect even-coda `s_int` (`*NOISE*` excluded, `S01` dates parsed): `S02` `+0.0378` (`p = .042`), `S03` `+0.2180` (`p = .0017`), `S782M` `+0.1447` (`p = .0001`), `S01` `−0.0370` (`p = .230`, 87 dates; without `5R1`: `+0.0293`), `S19A` `−0.1849` (`p = .0053`, overlapping `S01`; without `5R1`: `−0.1314`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
 
 ## Mirror-rhythm reply
 
