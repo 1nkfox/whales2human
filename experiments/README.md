@@ -50224,6 +50224,26 @@ measurable wearer calls. The [replay](contact-direction/REPLAY.md#run)
 includes 17 fixture tests, two calculations from source and ten expected
 files. The track and bearing controls have no paired social call.
 
+## Dolphin pop tempo
+
+[T-2526](../theories/current/dolphin-pop-tempo.md) · [Plan](dolphin-pop-tempo/plan.md) · [Output](dolphin-pop-tempo/output.txt) · [S2526P](../SOURCES.md#s2526p-dolphin-pops)
+
+Python 3.10 or later, nothing else. Put the four files of [inputs.sha256](dolphin-pop-tempo/inputs.sha256) from the [Zenodo record](https://zenodo.org/records/4943486) in one folder, here `$DATA`. The R file is only read for the lines quoted on the page, never run. All programs but the two recounts check the hashes. No manual steps.
+
+```sh
+python3 -I experiments/dolphin-pop-tempo/score.py --data "$DATA"
+python3 -I experiments/dolphin-pop-tempo/followup.py --data "$DATA"
+python3 -I experiments/dolphin-pop-tempo/check.py "$DATA"
+python3 -I experiments/dolphin-pop-tempo/review_check.py "$DATA"
+python3 -I experiments/dolphin-pop-tempo/posthoc.py --data "$DATA"
+python3 -I experiments/dolphin-pop-tempo/score.py --made-up --data "$DATA" --trials 1000
+python3 -I experiments/dolphin-pop-tempo/after_reviews.py --data "$DATA"
+```
+
+They take 4, 15, 5 and 35 seconds, 3 and about 10 minutes, and 15 seconds, and print `output.txt`, `followup.txt`, `check.txt`, `review_check.txt`, `posthoc.txt`, `made-up.txt` and `after_reviews.txt` exactly.
+
+Expect 21 trains, 96 pairs of intervals, r = +0.913, following +0.415 against +0.221 by chance (p 0.1137) and `VERDICT: NOT SHOWN`. `followup.py` and `review_check.py` give UNDECIDED once the odd interval of train 14 is repaired, and 16 of 18 trains of two animals where `score.py` prints 15 of 17.
+
 ## T-2496 Passing strangers
 
 [Result](../theories/current/passing-strangers.md) · [plan](passing-strangers/plan.md) · [program](passing-strangers/passing.py), [output](passing-strangers/output.txt), [made-up worlds](passing-strangers/test.txt), [counts before the score](passing-strangers/counts.txt) · [after the score](passing-strangers/attack.py), [output](passing-strangers/attack.txt) · [second count](passing-strangers/recount.py), [output](passing-strangers/recount.txt) · [review](passing-strangers/check.py), [output](passing-strangers/check.txt) · [after the review](passing-strangers/followup.py), [output](passing-strangers/followup.txt) · [after the second review](passing-strangers/second_review.py), [output](passing-strangers/second_review.txt). Python 3.11 or newer, standard library only.
