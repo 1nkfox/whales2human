@@ -70,6 +70,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @weals-theater · [#1898](https://github.com/DenisSergeevitch/whales2human/pull/1898) · No discovery changed. [On later dates the other opening failed to beat a recent-history forecast](theories/failed/later-returns.md). The forecast missed its predeclared margin against recent history on later dates.
 
+*Reviewed 2026-12-23 in [#2000](https://github.com/DenisSergeevitch/whales2human/pull/2000), @SeiOkami. No discovery changed. Neither delay band improved the [T-1968 ending-profile forecast](theories/failed/stereo-band-stability.md) on 60 reused targets. The median endpoint gap was 0.7813 µs versus 0.9766 and 0.5859 µs for matched within-coda controls. Band stability remains unresolved at this measurement scale.*
+
 *Reviewed 2026-12-23 in [#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838). No discovery changed and the progress bar is unchanged. [Hunting whales roll over by the left side](theories/current/left-roll.md): planned test passed on 18 whales of one island. Movement, no call involved.*
 
 2026-12-23 · @weals-theater · [#1879](https://github.com/DenisSergeevitch/whales2human/pull/1879) · No discovery changed. [The background rose after louder clicks, with only five pairs on 23 May](theories/current/floor-dip.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
