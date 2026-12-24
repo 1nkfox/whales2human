@@ -8,6 +8,8 @@ The [T01 turn-pause calibration](turn-pause-resolution/README.md#replay-and-scop
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+
+Replay [T-2107's click bandwidth comparison](click-bandwidth/README.md) on California and Svalbard audio, [two synchronized hydrophones](click-bandwidth/README.md#two-synchronized-hydrophones) and [the four-channel path check](click-bandwidth/README.md#four-synchronized-hydrophones) in Norway.
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
@@ -6652,6 +6654,10 @@ is 103a. No manual choice of individual calls or movement outcomes.
 ## One surviving match on the Hawaiian array
 
 [T02 · #1840](https://github.com/DenisSergeevitch/whales2human/pull/1840) · @ERuban · [Failed prediction](../theories/failed/third-hydrophone.md) · [Setup and replay](wave-witness/README.md#reproduce). Reuse the 20 [S08](../SOURCES.md#s08-hawaiian-array) minutes from [#1831](https://github.com/DenisSergeevitch/whales2human/pull/1831). The combined score correctly kept at most 32.23% by weight at ≤10% false acceptance. In a separate [matched comparison](wave-witness/scores.txt), one replacement passed more often than two (18.96% vs 10.43%); [balancing both sides](wave-witness/balance.txt) kept the difference.
+
+## When a three-way match beats every single swap
+
+[T02 · #2085](https://github.com/DenisSergeevitch/whales2human/pull/2085) · @ERuban · [Open question](../theories/current/arrival-proof.md) · [Setup and replay](arrival-proof/README.md#reproduce). On [S08](../SOURCES.md#s08-hawaiian-array), the planned verification test lacked support. In a later search, all three swaps lost but a rotation won on 10/2,639 development and 1/452 transfer magnitude triples with strictly losing swaps. [Matrices and margins](arrival-proof/cycles.txt) · [Recount without audio](arrival-proof/transfer.md). This challenges a score, not the physical timing.
 
 ## Changing only the query recorder
 
@@ -16713,6 +16719,24 @@ Needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-c
 ```
 
 Expect +0.55 (p 0.0001) under 3 km, +0.21 (p 0.1035) at 3 to 20 km, -0.27 over 20 km and the verdict BEING TOGETHER. Up to a minute each.
+
+## The sea floor under a group
+
+[Third test of T-1401](../theories/failed/sea-floor.md) · [plan and definitions](sea-floor/plan.md) · expected output: [power](sea-floor/power.txt), [score](sea-floor/output.txt), [checks](sea-floor/checks.txt), [second program](sea-floor/recount.txt), [checks after review](sea-floor/review.txt).
+Needs the two files of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D/GOC`, as for the test above, and two boxes of sea floor fetched as below, all checked by hash. Python 3.11 or newer with NumPy 2.5.5 (`P`). The second program needs no packages. No manual steps.
+
+```sh
+curl -o "$D/etopo2022-goc.txt" 'https://www.ngdc.noaa.gov/thredds/dodsC/global/ETOPO2022/15s/15s_surface_elev_netcdf/ETOPO_2022_v1_15s_N30W120_surface.nc.ascii?z%5B2928:1:3335%5D%5B1728:1:2279%5D'
+curl -o "$D/srtm15plus-goc.csv" 'https://coastwatch.pfeg.noaa.gov/erddap/griddap/srtm15plus.csv?z%5B(27.2):(28.9)%5D%5B(-112.8):(-110.5)%5D'
+"$P" -I experiments/sea-floor/sea_floor.py "$D/GOC" "$D/etopo2022-goc.txt" --plan
+"$P" -I experiments/sea-floor/sea_floor.py "$D/GOC" "$D/etopo2022-goc.txt"
+"$P" -I experiments/sea-floor/checks.py "$D/GOC" "$D/etopo2022-goc.txt" "$D/srtm15plus-goc.csv"
+"$P" -I experiments/sea-floor/recount.py "$D/GOC" "$D/etopo2022-goc.txt"
+"$P" -I experiments/sea-floor/review.py "$D/GOC" "$D/etopo2022-goc.txt"
+```
+
+Expect follow +0.45 (p 0.0198), agreement +0.57, +0.47 with the floor out and the verdict NOT THE SEA FLOOR. Up to a minute each. Without the third argument `checks.py` leaves out the second chart.
+`review.py` holds the checks asked for in review: expect 1% taken out without 28 March, 44% without 29 March and 53% on 28 March alone, and "NOT THE SEA FLOOR" in 62% and 80% of the made-up seas where the floor is half and the chart is wrong by 100 and 150 m. It takes about a minute on six cores, most of it for the made-up seas.
 
 ## Sonar onset
 
@@ -27351,6 +27375,33 @@ python3 -I experiments/hydroaxis.py "$D/S19A/roles.csv" "$D" --details
 ~~~
 
 Expect 499 and 189 starts. H3 savings −0.1049% and +0.5309%. Cases show tag, CSV line and cue followed by H1–H3 triples for actual, prior, history, augmented and rotated values. Date rows show count, mean cue, slopes, losses and individual wins. Summary rows give counts, four losses, percent saving and its omission range. No manual scoring. Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). The first sample corresponds to time zero. Intervals include their left edge and exclude the right, at 10 Hz except 12.5 Hz for 134a. Avoid the first sample, the last minute and time from 30 s before possible release on development. Annotation precision does not establish clock accuracy.
+
+## An hour, not a moment
+
+[Page](../discoveries/shared-hour.md), [plan and outcome](moves-together/plan.md). **Without the audio**, about a minute with Python 3.11, numpy, scipy, numba and matplotlib:
+
+```sh
+cd experiments/moves-together
+python3 replay.py
+python3 hour.py score test-whales.csv
+python3 hour.py score test-whales.csv --other
+python3 hour.py score development-whales.csv
+python3 hour.py score development-whales.csv --other
+python3 cause.py test-whales.csv
+python3 cause.py development-whales.csv
+python3 review.py
+python3 figure.py
+```
+
+`review.py` holds the forecast from earlier whales and the mean of the four measures ([output](moves-together/review.txt)). `scene.py` gives one forecast to all whales of a recording ([output](moves-together/scene.txt)).
+
+`cause.py` is the [second planned test](moves-together/cause-plan.md): [test seasons](moves-together/cause-test.txt), [development](moves-together/cause-development.txt).
+
+**The depth forecast by a stricter rule**, two minutes with numpy: `cd experiments/depth-ahead`, then `python3 ahead.py score test`. Expect **+0.29 (+0.23 to +0.42)**, **+0.32 (+0.17 to +0.46)** and **+0.29 (+0.22 to +0.43)** ([output](depth-ahead/test.txt)). `python3 waits.py` splits it by the wait, expect **2% (-4% to 17%)** at 12 minutes or more ([output](depth-ahead/waits.txt)). `python3 after.py`, `python3 recount.py` and `python3 own_past.py score own_past.csv` give the checks. To make `whales.csv` again from the tracks, `echo_check.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272) is needed, which is [not on `main` yet](https://github.com/abarsegov/whales2human/blob/5b403ccf4090797011a107de02b28685d68a4d74/experiments/adeon/echo_check.py). The tables `whales.csv` and `own_past.csv` come from the tracks by `whales.py` and `own_past.py table`.
+
+The first is the planned test. Expect **+0.165 (+0.067 to +0.323)**, 946 pairs on 45 station-days. The rest was made after the score. Outputs: [test](moves-together/test.txt), [whales three days apart](moves-together/test-strangers.txt), [an hour apart](moves-together/test-away.txt), [development](moves-together/development.txt), [planted ties](moves-together/plant.txt), [checks](moves-together/after-test.txt), and the four measures in the [test seasons](moves-together/hour-test.txt), with [certainly different whales](moves-together/hour-test-other.txt), and in [2018-2019](moves-together/hour-development.txt), [the same](moves-together/hour-development-other.txt).
+
+**From the audio:** [`scan.py`](adeon/scan.py) makes the tracks of each deployment, then `moves.py`, `after.py` and `hour.py make`. No step needs a manual decision.
 
 ## Braided paths
 
