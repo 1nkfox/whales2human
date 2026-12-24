@@ -49795,8 +49795,8 @@ the first tag's clock, `age` how long the listener had been clicking, `lag`
 how much later its bout began and `matched` the share and number of matched
 moments. No manual steps.
 
-Added on 24 December: the same count without the dates with sonar-exposed whales. Expect **25/56 vs 22.10**, +0.0823, *p* 0.0312,
-and without 182 and 186 alone 28/70 vs 25.14.
+Added on 24 December, after the score: the same count without the dates with sonar-exposed whales. It prints four lines. Expect
+**25/56 vs 22.10**, +0.0823, *p* 0.0312 on six dates, and without 182 and 186 alone 28/70 vs 25.14. Neither is a frozen test.
 
 ```sh
 "$D/silence-env/bin/python" -I experiments/partner_silence_exposed.py "$D/S429C/clall.txt"

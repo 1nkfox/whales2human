@@ -10,6 +10,10 @@ clicking within ten minutes in **42 of 110** cases. At the same point of its
 other clicking bouts it would have done so in **40.42**. We set the test and its failure
 conditions [before counting](../../experiments/partner-silence-plan.md) any ending after a cue.
 
+*Corrected 24 December 2026:* four of the ten dates include whales exposed to sonar. On the six other dates the excess is larger, +.082, but not
+clearly above zero (95% −.014 to +.179). We looked at this after the score. The verdict of the test stands, but the answer is less clear than it
+first read. [Details](#trying-to-break-the-result).
+
 **This question was asked first in [T-180](https://github.com/DenisSergeevitch/whales2human/pull/180) by @vezmenov.** That test read
 clicking periods from a published chart of three Gulf of Mexico whales on one date in 2002,
 and none of its 3 cues was followed by an ending. We found it only after scoring,
@@ -77,11 +81,12 @@ ten minutes. `--details` lists every case.
   *Corrected 24 December 2026:* that list was too short. Whales tagged on day 199 of 2005 were exposed too
   ([list](../../experiments/sonar-recheck/exposed.txt), from [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by
   @boris-timofeenko, after a review by @siriusfreak). Without every date with an exposed whale the frozen count is
-  **25/56 vs 22.10, +.082 on six dates (95% −.014 to +.179), *p* = .031**. This is now the most favourable version. It still misses both limits,
-  and we chose it after the score, so it is no support. Four of the six dates are among T-1229's.
+  **25/56 vs 22.10, +.082 on six dates (95% −.014 to +.179), *p* = .031**. This is now the most favourable version on this page.
+  It is no support: the plan gave this check no vote, we chose the longer list after the score, and it is one of several versions. It also
+  misses both limits (+.10 and .025). Five of the six dates are above zero and one is at zero. Four of the six dates are among T-1229's.
   ([Program](../../experiments/partner_silence_exposed.py))
-- **Whales far apart.** *Added 24 December 2026.* [T-401](norway-pair-separation.md) puts the pairs of days 182 and 186 about
-  5 to 23 and 40 to 54 km apart, from modelled tracks. Without these two dates: 28/70 vs 25.14, +.055, *p* = .102.
+- **Whales far apart.** *Added 24 December 2026.* [T-401](norway-pair-separation.md) by @antonakulov puts the pairs of days 182 and 186 about
+  5 to 23 and 40 to 54 km apart before the sonar and 51 to 65 km during it, from modelled tracks. Without these two dates: 28/70 vs 25.14, +.055, *p* = .102.
 - **Leaving out any date.** The mean stays between +.020 and +.052.
 
 ## T-1229's lead on other dates
@@ -101,7 +106,7 @@ and the four other dates lean for it (6/7 vs 4.02). With dates weighted equally 
 (*p* = .188). This does not refute the lead. Our cue comes three minutes after the last click and our outcome stops at
 ten minutes. T-1229 also notes that whales on the Norwegian pairs of 2019 click almost to the surface.
 [T-1328](../current/silence-or-schedule.md) scored the lead on day 241 with its own rules: 3 vs 4.04. It also found that some dives in this table begin with
-clicks that both tags list, so a start may belong to the other whale. Our screen covers only the ten minutes before a cue, not the starts.
+clicks that both tags list, so a start may belong to the other whale. Our screen covers only the thirteen minutes before a cue, not the starts.
 
 ## What this rules out, and what it does not
 
