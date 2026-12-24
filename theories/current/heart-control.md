@@ -31,9 +31,11 @@ The true rates run from 3.7 to 9.3 beats a minute, with some 4 to 24 beats in a 
 
 ## A point against the heart of the sperm whale
 
-Looked at after the vote (`course.py`). The blue whale rests in dives of some ten minutes. From the first still stretch of a dive to the last its heart goes from 4 to 5 beats a minute to 5 to 9: ×1.64 (95% over dives 1.43 to 1.87), faster in **10 of 10** dives. The beat of T-1773 stays level through rests of 9 to 24 minutes: last quarter against first ×0.97 (0.93 to 1.02), faster in 14 of 31 rests, by more than ×1.43 in one. *(A first version left out three rests with a change beyond ×1.43 as misread. That would have hidden just the rise we were looking for. With all 31 the answer is the same.)* The rests begin after the way down, so the first minutes after the last breath are not compared. The plan of T-1773 had foretold a rise, and it failed there too.
+Looked at after the vote (`course.py`). The blue whale rests in dives of some ten minutes. From the first still stretch of a dive to the last its heart goes from 4 to 5 beats a minute to 5 to 9: ×1.64 (95% over dives 1.43 to 1.87), faster in **10 of 10** dives. The beat of T-1773 stays level through rests of 9 to 24 minutes: last quarter against first ×0.97 (0.93 to 1.02), faster in 14 of 31 rests, by more than ×1.43 in one. Ten of these rests (sw15_100a and sw15_100b) are from 10 April 2015, a date that had been scored in this project before. Without them it is ×0.98 (0.92 to 1.04), faster in 13 of 21. *(A first version left out three rests with a change beyond ×1.43 as misread. That would have hidden just the rise we were looking for. With all 31 the answer is the same.)* The rests begin after the way down, so the first minutes after the last breath are not compared. The plan of T-1773 had foretold a rise, and it failed there too.
 
 So if this is a heart, it runs through a breath hold in another way than that of the only resting whale we can compare. The two are different animals: a sperm whale stores far more oxygen and is made for dives of an hour, in which 15 minutes may be no strain. That is a guess and saves nothing.
+
+*One miss of the vote could not be avoided.* The method looks for gaps up to 15 s, and in the stretch at 85.2 min the true gap is about 16.3 s.
 
 ## What it does not show
 

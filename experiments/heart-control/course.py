@@ -40,7 +40,9 @@ for tag, rests in {**heart.SEEN, **heart.HELD}.items():
         n = len(x) // 4
         p, q = (60 / heart.beat(heart.envelope(heart.band(y, fs), fs), fs)[1] for y in (x[:n], x[-n:]))
         v.setdefault(tag, []).append(np.log(q / p))  # every rest counts: a first version left out changes beyond x1.43, where the blue whale lies
-m = np.concatenate(list(v.values()))
-t = np.array([np.mean(x) for x in v.values()])
-z = t[rng.integers(len(t), size=(4000, len(t)))].mean(1)
-print(f"sperm whales: last quarter of a rest against the first x{np.exp(t.mean()):.2f} (95% over tags x{np.exp(np.quantile(z, .025)):.2f} to x{np.exp(np.quantile(z, .975)):.2f}), faster in {(m > 0).sum()} of {len(m)} rests")
+spent = {k: x for k, x in v.items() if not k.startswith("sw15_100")}
+for word, u in (("", v), (", without 10 April 2015, a date already scored in this project", spent)):
+    m = np.concatenate(list(u.values()))
+    t = np.array([np.mean(x) for x in u.values()])
+    z = t[rng.integers(len(t), size=(4000, len(t)))].mean(1)
+    print(f"sperm whales{word}: last quarter of a rest against the first x{np.exp(t.mean()):.2f} (95% over tags x{np.exp(np.quantile(z, .025)):.2f} to x{np.exp(np.quantile(z, .975)):.2f}), faster in {(m > 0).sum()} of {len(m)} rests")
