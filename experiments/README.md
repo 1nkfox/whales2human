@@ -6732,6 +6732,10 @@ Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with b
 
 [Pressure-only decisions and replay](second-drive/README.md) · [Two-buoy check](second-drive/pairing.txt). Four channels mistook two pieces of a single transmission for separate broadcasts in 14/40 cases on November 26.
 
+## T02 · Which transmission?
+
+[Full catalog search and replay](drive-catalog/README.md) · [Receiver omissions](drive-catalog/audit.txt) · [Shared waveform, scores and two pressure examples](drive-catalog/evidence/README.md). All 180 references repeat a frequency sweep at second 12. [Short shifts](drive-catalog/evidence/timing.md) retained some matches, unlike +137 ms. No unique assignments.
+
 ## Four-buoy travel bound
 
 Replay [the F01 local-delay audit](../theories/failed/s09-travel-bound.md) with `python3 -I experiments/s09_travel_bound.py`. The only input is [#68's committed derived report](../theories/failed/s09-arrival-order.md), verified by Git blob. The all-buoy travel floors at 10 ms per local lag are 358.335 ms for selected pooled marks, 358.505 ms for their element intervals, 357.919 ms for the earlier reversal and 357.900 ms when pairing the selected N with the next E. A travel floor for a pair requires the same two pulses at each buoy. The 16 post hoc choices of original or next E at each buoy give numerical half-spreads of 146.465–696.695 ms at 10 ms error.
