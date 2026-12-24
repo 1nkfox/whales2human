@@ -56,6 +56,8 @@ The two primary estimates exceed the 55% and >50% thresholds, with 19 and 13 dat
 
 On 4 March 2010 the 0005 minus 0008 median span was +485.45 ms for code 5561 on the five-click form with two long initial gaps and −545.60 ms for code 5727 on an eight-click form without long gaps. Both orientations score the same reversal. On 23 May 2018, the only agreement is between two five-click forms and drops out of the different-count comparison.
 
+**Type-mixing limit.** The common relative-form rule can pool different supplied coda types. Across the 369 choices, 68 compare forms with no supplied type in common between the two recordings. Three of the ten perfect-scoring single-pair dates illustrate the confound: on 2008-05-03, code 5979 changes from 2+3 (median span 0.678 s) to 5R1 (0.321 s); on 2009-01-31, that code changes from 1+1+3 and 5R2 (0.511 s) to 5R1 (0.318 s); on 2010-01-24, code 5562 changes from 1+1+3 (0.885 s) to 5R1 (0.308 s). These span changes can reflect composition rather than a pace change.
+
 ## Checks added after scoring
 
 * A central 95% date bootstrap gives **60.17–88.72%** overall and **39.25–77.98%** for different counts. The latter spans chance. Each run resamples the observed date scores with replacement, as many draws as dates, 100,000 times using Python Random(1923).choices, restarting per comparison in the check script's sorted key order. Take sorted means 2,500 and 97,500 counting from one. This treats dates as exchangeable and leaves the within-date observations fixed. The archive mixture and sparse days limit its interpretation.
