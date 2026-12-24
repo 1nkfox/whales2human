@@ -30,6 +30,8 @@ All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the tw
 
 [Moving each click by up to 0.5 ms](id-pairprecision.md) leaves 1,701 of 1,914 U × 5R1 assignments unchanged, including 86 errors. This is a sensitivity scenario. The recordings do not establish that limit on timing errors.
 
+[Allowing separate reference dates](id-pairhistory.md) adds two comparisons on a single date in U. Both reuse the same six calls from 6035. Other units still lack earlier examples for at least one candidate.
+
 ## Replay
 
 Credit Gero, Whitehead and Rendell (Dominica Sperm Whale Project) for [S24G](../SOURCES.md#s24g-identity-cues), and Sharma et al. for [S01](../SOURCES.md#s01-dominica-dialogues). Use Python 3.11 with openpyxl and NumPy. Supply the verified workbook at `../inputs/S24G/gero2016_identity_cues_ici.xlsx` and `../inputs/S01/DominicaCodas.csv`.

@@ -1,6 +1,6 @@
 # Separate reference dates add two U comparisons and no other unit
 
-[Plan 2afd73e59](id-pairhistory-plan.md) · [Code](id_pairhistory.py) ·
+[Plan ce1f009d0](id-pairhistory-plan.md) · [Code](id_pairhistory.py) ·
 [All shared target days](id-pairhistory-support.csv) · [Reference dates and scores](id-pairhistory-cells.csv) · [Summary](id-pairhistory-summary.csv)
 
 **Transfer remains untested.** In [S01](../SOURCES.md#s01-dominica-dialogues)
@@ -47,4 +47,4 @@ The comparison supplies both names, unit and type. These catalogue
 matches on Dominica Sperm Whale Project data from Gero and colleagues
 cannot establish biological identity.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairhistory.py ../inputs`.
+Run `python3 -IB experiments/id_pairhistory.py ../inputs`.

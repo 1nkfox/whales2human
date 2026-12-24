@@ -1,6 +1,6 @@
 # Does allowing different reference dates extend the 5R1 panel?
 
-Local exploratory follow-up for @alitsvin after paircross (ec5e3be24).
+Local exploratory follow-up for @alitsvin after paircross (828938fc9).
 [#1360](../theories/failed/duration-shape.md) screened same-cohort
 pairs and used earlier dates in a log-template sensitivity. #2510
 uses two shared dates. Here keep the shared later day and use one
@@ -25,4 +25,4 @@ references per target before averaging targets within day. Report new
 cases separately even if empty. Different earlier dates confound
 source and session. No independent caller or listener inference.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairhistory.py ../inputs`.
+Run `python3 -IB experiments/id_pairhistory.py ../inputs`.
