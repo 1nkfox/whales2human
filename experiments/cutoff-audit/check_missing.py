@@ -1,4 +1,4 @@
-"""Run against the tools folder at #2098 before and after applying inputs.patch."""
+"""Historical #2098 regression cases at 33b8d39, before and after inputs.patch."""
 import sys
 import unittest
 from pathlib import Path
