@@ -37,3 +37,8 @@ codas of two clicks in the lists: tags 2014-16 0, tags May 2018 0, remote 2022-2
 5. WHERE THE JUDGED CODAS WERE ENTERED: before the third click, or later
 three together: before 390, later 95, of 485
 birth 2023: before 401, later 136, of 537
+
+6. HOW MANY CALLERS (added on 24 December 2026, after the review)
+tags 2014-16: 328 judged codas from 29 labels on 10 tags, the two busiest labels give 130. A whale may carry another label on another tag.
+days or groups with judged codas: tags 2014-16 10, tags May 2018 2, remote 2022-23 5, birth 2023 17
+Part 2 says nothing for the birth: its SegmentWhale is a running number inside each stretch of overlapping codas, not a whale.

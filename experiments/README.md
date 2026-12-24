@@ -46947,3 +46947,25 @@ Expect 4,008 active windows, 1,895 recipient times and mean squared
 error 0.63796732 to 0.64667970. Prior track support leaves 2,006
 windows at 1,012 recipient times.
 
+## T-2506 Called over
+
+[Result](../theories/failed/called-over.md) · [plan](called-over/plan.md) · [program](called-over/score.py), [output](called-over/output.txt), [made-up copies](called-over/worlds.txt) · [after the score](called-over/posthoc.py), [output](called-over/posthoc.txt) · [second count](called-over/recount.py), [output](called-over/recount.txt) · [review](called-over/check.py), [output](called-over/check.txt) · [bunched reactions](called-over/check_clustered.py), [output](called-over/check_clustered.txt) · before a rounding fix: [output](called-over/output-before-fix.txt), [copies](called-over/worlds-before-fix.txt).
+
+Python 3.11 or newer with `xlrd==2.0.2`, and `numpy` for the second count. Nothing is fetched. `$D` holds, under these names:
+
+- `S19A/dswp-2014-2016-retagged-maor-2025.csv`, [S19A](../SOURCES.md#s19a-retagged-deployment)
+- `S04/`, the 27 May sheets of [S04](../SOURCES.md#s04-may-recordings) in [inputs.sha256](inputs.sha256)
+- `Remote/`, the 33 `.xls` sheets of [S62R](../SOURCES.md#s62r-remote-codas) in [paired-opening.sha256](paired-opening.sha256)
+- `S05/Haifa_annotations.csv`, [S05](../SOURCES.md#s05-birth-encounter)
+
+```sh
+python3 -I experiments/called-over/score.py "$D" --counts
+python3 -I experiments/called-over/score.py "$D" --score           # seconds
+python3 -I experiments/called-over/score.py "$D" --worlds 100      # some 10 minutes, 3 processes
+python3 -I experiments/called-over/posthoc.py "$D" --worlds 100
+python3 -I experiments/called-over/recount.py "$D"
+python3 -I experiments/called-over/check.py "$D"
+python3 -I experiments/called-over/check_clustered.py experiments/called-over "$D"
+```
+
+Expect `three together 485 87` with `-0.6 (-1.7 to +0.3)` and `-0.7 (-2.1 to +0.2)`, then `verdict, three together: no | birth: no`. `score.py`, `posthoc.py` and `check_clustered.py` stop on an input with another SHA-256. The two recounts do not check it. Fixed seeds, no manual step.

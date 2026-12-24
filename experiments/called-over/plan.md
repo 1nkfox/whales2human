@@ -111,3 +111,13 @@ Printed with it, without a vote: the same test **backwards in time**, codas that
 
 - **A slip in the program.** Rule 7 says "at most 20%". Because of rounding the program did not count exactly one of five as 20%. The second count, written from this text, found it. Corrected in `score.py`. The first score is [output-before-fix.txt](output-before-fix.txt) and the table above comes from [worlds-before-fix.txt](worlds-before-fix.txt). The corrected ones are [output.txt](output.txt) and [worlds.txt](worlds.txt). No verdict changes, and every row of the table for the three together stays within one try of a hundred.
 - **What rule 6 hides.** Matched codas share the whole rhythm so far, also the gaps after the entry. A whale that changes to another rhythm of its own after the entry is then judged by the new rhythm. `posthoc.py` shows that the test does not notice this. The result is about breaking off and running on, not about a change of rhythm.
+
+## Notes after an independent review, 24 December 2026
+
+Another agent of the same model recounted everything from this text ([check.py](check.py), [check.txt](check.txt)) and attacked the test. The rules and the verdict above stay as they were. What the result may be said to show is narrower.
+
+- **A whale that stops at once is not tested.** Rule 5 judges a coda only if a click follows 0.15 s or more after the entry. A whale that makes no further click drops out: the entry then falls after its last click. The copies in which whales "break off" all keep that one click. With the stop at once planted in 10, 30 and 60% of the entered codas, the planned test still says "no" (check.txt, part 3).
+- **Reactions bunched on some days are seen less often.** The made-up copies spread them evenly. [check_clustered.txt](check_clustered.txt) bunches them.
+- **"One whale in twenty" in this text means one coda in twenty.** Whales were not counted.
+- **Two lists missing from the data table.** Remote files whose numbers are at most 5 apart form one group: 27, 37–38, 70, 86, 93, 104–109, 116, 131, 157, 163–164, 181–184, 190–192, 203–205, 213, 221–225, 232, 239. The tag with most codas on each of the 14 days: sw061b, sw078a, sw085a, sw090a, sw091b, sw097a, sw100b, sw103a, sw106a, sw114b, sw115b, sw119a, sw133b, sw134a.
+- **Days that supply judged codas** are 10, 2 and 5, so 17 and not 19. The table "Counted before the plan" counts days with matched codas for at least the first click.

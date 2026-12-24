@@ -264,3 +264,10 @@ for name, cs in (("three together", MAIN), ("birth 2023", ("birth 2023",))):
     e = [a for c in cs for d in days[c].values() for a in d.clear if a.next <= a.rel[-1] and not isinstance(d.judge(a), str)]
     e3 = sum(a.next < a.rel[2] for a in e)
     print(f"{name}: before {e3}, later {len(e) - e3}, of {len(e)}")
+
+print("\n6. HOW MANY CALLERS (added on 24 December 2026, after the review)")
+e = [(g, a.who) for g, d in days["tags 2014-16"].items() for a in d.clear if a.next <= a.rel[-1] and not isinstance(d.judge(a), str)]
+top = sorted((e.count(x) for x in set(e)), reverse=True)
+print(f"tags 2014-16: {len(e)} judged codas from {len(set(e))} labels on {len({g for g, _ in e})} tags, the two busiest labels give {sum(top[:2])}. A whale may carry another label on another tag.")
+print("days or groups with judged codas:", ", ".join(f"{c} {sum(r[0] > 0 for r in rows[c])}" for c in rows))
+print("Part 2 says nothing for the birth: its SegmentWhale is a running number inside each stretch of overlapping codas, not a whale.")
