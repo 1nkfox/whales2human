@@ -34,8 +34,8 @@ This isolates applying existing medians to changed features. A separate historic
 
 ## Replay
 
-[Code](id_audioblindcut.py) · [Peak changes](id-audioblindcut-clips.csv) · [Individual decisions](id-audioblindcut-trials.csv) · [Totals and date, name and clip breakdown](id-audioblindcut-summary.csv). The replay verifies the selected five peaks against audioblindpulse 9248d3f8d for all 76 files in the original slot inventory, checks marked #1754 features and reproduces all calibrated decisions from audiopeakcut 6153cc080 before replacement. Inputs also use audioindependence 6f8401570.
+[Code](id_audioblindcut.py) · [Peak changes](id-audioblindcut-clips.csv) · [Individual decisions](id-audioblindcut-trials.csv) · [Totals and date, name and clip breakdown](id-audioblindcut-summary.csv). The replay verifies the selected five peaks against audioblindpulse 55cb16dfe for all 76 files in the original slot inventory, checks marked #1754 features and reproduces all calibrated decisions from audiopeakcut e169736df before replacement. Use the [main inputs](id-audioabsent.md#local-verification) and save [the #2539 peak table](https://github.com/alitsvin/whales2human/blob/b643d426f4484acc355232a1f7e81ed199819e9a/experiments/id-audioblindpulse-clips.csv) as `../inputs/id-audioblindpulse-clips.csv`.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioblindcut.py ../inputs ../research-id-audiopeakcut/experiments/id-audiopeakcut-slots.csv ../research-id-audioblindpulse/experiments/id-audioblindpulse-clips.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioblindcut.py ../inputs experiments/id-audiopeakcut-slots.csv ../inputs/id-audioblindpulse-clips.csv ../inputs/id-audioindependence-components.csv
 ```
