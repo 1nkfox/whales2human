@@ -1,4 +1,4 @@
-"""power.py DEVELOPMENT.csv: what could questions 4 and 5 find? Made-up seasons, share of them that pass. Uses the rules of score.py"""
+"""power.py TABLE.csv: what could questions 4 and 5 find? Made-up seasons from the visits in this table, share of them that pass. Uses the rules of score.py"""
 import contextlib
 import io
 
@@ -40,7 +40,7 @@ REAL, FULLEST = q.A, max(set(q.N), key=lambda n: np.sum(q.N == n))
 
 
 def leave(habit, after=0, without=None):
-    """Every night gets as many visits as some development night, each drawn from all visits to its group. In this share of pairs the second leaves with the first, or 10 to 20 minutes after him"""
+    """Every night gets as many visits as some night of the table, each drawn from all visits to its group. In this share of pairs the second leaves with the first, or 10 to 20 minutes after him"""
     found, count, share, real = 0, [], [], [a for a in REAL if a[1] != without]
     for _ in range(RUNS):
         q.A = []
@@ -71,4 +71,4 @@ for days, males, present in ((0, 23, .45), (12, 23, .45), (12, 52, .2), (12, 104
     print(f"4. {f'{males} males around, each for {days} days on average' if days else 'strangers every night'}, heard on {present:.0%} of nights: {stay(days, males, present)}", flush=True)
 for title, after in (("leave at one moment", 0), ("leave one after the other, 10 to 20 minutes apart", q.CLOSE)):
     for habit in (0, .05, .1, .15, .25):
-        print(f"5. {habit:.0%} of pairs {title}: {leave(habit, after)}. Built without the fullest development night: {leave(habit, after, FULLEST)}", flush=True)
+        print(f"5. {habit:.0%} of pairs {title}: {leave(habit, after)}. Built without the fullest night: {leave(habit, after, FULLEST)}", flush=True)

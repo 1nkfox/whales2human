@@ -1,0 +1,7 @@
+692 trains with a voice, 72 cases in 8 encounters, 48 with voices .1 ms or more apart; heard again after 12 to 205 s, half within 16 s
+voice: right in 40 of 48, 83% (74% to 96%), 8 encounters; as good in 0.004 of all swaps
+pace: right in 34 of 48, 71% (57% to 81%), 8 encounters; as good in 0.039 of all swaps
+loudness: right in 22 of 48, 46% (31% to 78%), 8 encounters; as good in 0.531 of all swaps
+closer voices, voice: right in 16 of 24, 67% (47% to 84%), 5 encounters; as good in 0.188 of all swaps
+each pair of an earlier and a later train once: 89% of 32
+voice by encounter: BLE 2018-11-29 3/3, BLE 2019-02-08 5/8, BLE 2019-10-03 4/5, BLE 2019-10-28 20/24, BLE 2020-05-18 1/1, BLE 2020-06-01 2/2, BLE 2020-06-04 3/3, SAV 2020-08-17 2/2

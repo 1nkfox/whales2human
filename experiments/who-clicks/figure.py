@@ -48,20 +48,22 @@ for ax, k, title in ((axes[0, 0], 1, "One minute, two whales, at the near hydrop
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.set_title(title, loc="left", fontsize=11, color=ink)
 
-every = np.concatenate([np.array(d[k]).ravel() for d in (far, later) for k in d])
-low, high = every.min() - .15, every.max() + .15
+low, high = 5.65, 8.15
 for ax, d, title, x, y in ((axes[1, 0], far, "All cases: near and far", "voice at the near hydrophones, ms", "voice at the far hydrophones, ms"),
                            (axes[1, 1], later, "All cases: one to three minutes later", "voice at first, ms", "voice later, from the same direction, ms")):
     ax.plot([low, high], [low, high], color=line, linewidth=1, zorder=1)
-    for name, c, z, size, label in (("other", grey, 2, 20, "against the other whale of that minute"), ("same", blue, 3, 34, "against the whale it came from")):
-        ax.scatter(*np.array(d[name]).reshape(-1, 2).T, s=size, color=c, edgecolor="white", linewidth=.7, zorder=z, label=label)
+    for name, c, z, label in (("other", grey, 2, "against the other whale of that minute"), ("same", blue, 3, "against the whale it came from")):
+        ax.scatter(*np.array(d[name]).reshape(-1, 2).T, s=13, color=c, alpha=.4, linewidth=0, zorder=z, label=label)
+    beyond = np.sum(np.array(d["same"]).reshape(-1, 2).max(1) > high)
+    ax.annotate(f"{len(d['same'])} cases, {beyond} beyond the edge", (0, 1), (6, -6), xycoords="axes fraction", textcoords="offset points", va="top", fontsize=8.5, color=faint, zorder=4)
     ax.set(xlim=(low, high), ylim=(low, high), aspect="equal", xlabel=x, ylabel=y)
     ax.set_title(title, loc="left", fontsize=11, color=ink)
     ax.grid(color=grid, linewidth=.8)
     ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
 h, l = axes[1, 0].get_legend_handles_labels()
-fig.legend(h[::-1], l[::-1], loc="lower center", ncol=2, frameon=False)
+for mark in fig.legend(h[::-1], l[::-1], loc="lower center", ncol=2, frameon=False, markerscale=2).legend_handles:
+    mark.set_alpha(1)
 fig.tight_layout(rect=(0, .04, 1, 1))
 fig.savefig(sys.argv[3])
 print(len(far["same"]), "cases near and far,", len(later["same"]), "cases later")

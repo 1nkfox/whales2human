@@ -1,4 +1,6 @@
 1. far ears
+  by chance, a voice of another night: 50.0%, 97.5% of draws at most 52.8%, for 922 of 922 cases
+  by chance, a voice of the same night, an hour or more away: 49.9%, 97.5% of draws at most 52.5%, for 918 of 922 cases
   all: 851 of 922, 92%, 12 nights
   group A: 434 of 469, 93%, 10 nights
   group B: 417 of 453, 92%, 7 nights
@@ -14,6 +16,8 @@
   at most 15% of clicks at one lag after another whale's, not 30%: 714 of 776, 92%, 11 nights
   equally loud, within 3 dB, and equally fast, within 10%: 88 of 96, 92%, 7 nights
 2. found again
+  by chance, a voice of another night: 50.0%, 97.5% of draws at most 51.8%, for 2473 of 2473 cases
+  by chance, a voice of the same night, an hour or more away: 51.1%, 97.5% of draws at most 52.7%, for 2462 of 2473 cases
   all: 2078 of 2473, 84%, 17 nights
   group A: 1142 of 1346, 85%, 16 nights
   group B: 936 of 1127, 83%, 7 nights
