@@ -1,0 +1,31 @@
+# Does the tag carry the order of gaps, or just a steady beat?
+
+2026-12-24 · @gulldan · [#2648](https://github.com/DenisSergeevitch/whales2human/pull/2648) · second decision, **after** the paired results. The [first plan](plan.md) stands. Both five-date checks lack early calibration for 078b. On four complete dates the other list made forecasts worse in all eight directions, but within-mount calibration picked the listing tag in 67.72% against 50.79% shifted. Only 3/7 shared names agreed. A train of regular turns or a sensor oscillation near the click rate might identify the tag without carrying the individual times.
+
+Closest is [#2470](../../theories/failed/click-motion.md) and our paired diagnostic above, with **no shared dates in this extension**. If the accelerometer carries the actual mark times, the original should beat the very same gaps in reverse order on the same sensor with the same endpoints. A common tempo predicts a tie. A beat tracking head or tail motion [as in #1793](../../theories/current/click-stroke.md) could still follow fine changes. This is a retrospective check of the measurement that could be mistaken for a listener movement. It cannot verify an emitter.
+
+## Other dates in the same archive
+
+No scores of this contrast inspected. Use all remaining Dominica dates with both S06 and S429C. Their stroke results and uses in prior PRs are known. No independent population or new observation claimed. The dates of 2015-04-07 onward are spent. No tuning. All other tags, S01/S19A and any other views stay with their date. No partial dates. Use the input versions, pins and sample origin in the first plan, retaining S1821W even when it cuts a record short. Tag names without sw and year below. Each list on its own native clock, no offset or depth. Read A and M with the recorded fs. The two sensors on one tag are controls, never extra trials.
+
+| Date | Tags and wear seconds (inclusive) |
+| --- | --- |
+| 2014-04-16 | 106a 9925–30598, 106b 0–32117 |
+| 2014-04-24 | 114a 3050–27988, 114b 0–23339 |
+| 2015-03-26 | 085a 0–34153 |
+| 2015-04-07 | 097a 0–23060 |
+| 2015-04-10 | 100a 0–20510, 100b 0–33917 |
+| 2016-04-12 | 103a 0–22118 |
+| 2016-04-24 | 115b 0–2908 |
+| 2016-05-12 | 133a 0–22222 |
+| 2016-05-13 | 134a 0–13194 (S429C sw16_134ad, **never** sw16_134a, S06 prh13 at 12.5 Hz) |
+
+Other files prh10 at 10 Hz. No 115a or 133b click list. See [clock and name audit](../../theories/current/click-stroke.md#new-records). Attachment, individual independence and sensor latency remain uncertain. A constant axis reversal on 106b or 114b cancels in training and scoring. Bind May 12–13 when checking sensitivity to adjacent days.
+
+## One comparison
+
+1. Same sorted unique marks and 48-mark blocks as in [the paired diagnostic](plan.md#diagnostic-on-the-same-mechanism-after-the-train). Start at the first mark, split wherever a gap is outside [0.25,1.5] s, discard run remainders. This is one list, no pair screen. Require the entire block in [on+48,off−48]. Split at the midpoint of the tag's untrimmed wear time. Only blocks ending strictly more than 60 s before it calibrate. Only blocks starting strictly more than 60 s after it score. Count all losses. Require ≥20 calibration and ≥20 test blocks per tag. Abstain on other tags. Abort for bad hashes, missing or nonfinite samples or singular calibration.
+2. For each sensor separately use the same 15-coordinate vectors, interpolation (fs × seconds), ±17 s subtraction in fitting, regularized covariance and normalization as in the first plan. Each test block has two possible sets of times. Keep both endpoints, and replace interior time j by first + last − time at index 47−j (indices 0…47). Apply the same fixed template to both sets. One hit if the original dot product is larger, half for a tie. Report a block index per losing tag as a check, numbered from 1 in its test set. No coda or other behavioral target. Score the same comparison with both sets moved by −17 and +17 s, and separately on the magnetometer. Each time the physical movement record is identical for both alternatives.
+3. Average block credit within tag, then tags equally within date, then dates equally. Require ≥6 dates or inconclusive. Seek ≥55% and ≥5 points over mean shifted accuracy, both with and without each single date, and strictly positive margins over the shift mean on at least three quarters of dates. For a signal specific to acceleration also require ≥5 points over M overall. Report the exact fraction of all date sign flips of original minus shift mean with mean at least the observed one (sensitivity under exchangeability, no claim of randomization), pooled counts, the May grouping and the range on omission. A failure leaves average pace or low sensitivity open. No rescue by a change in block length.
+
+Run `python -I experiments/click-imprint/order.py "$D/S429C/clall.txt" "$D/S06"` in the same environment. Check independently. This secondary measurement test cannot turn a failed or unscorable listener prediction into a success.
