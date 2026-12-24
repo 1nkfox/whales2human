@@ -34,19 +34,16 @@ def norm_date_s01(raw: str) -> str | None:
     s = (raw or "").strip()
     if not s:
         return None
-    if "-" in s:
-        p = s.split("-")
-        if len(p) == 3 and all(x.isdigit() for x in p):
-            y, m, d = map(int, p)
-            if 1900 <= y <= 2100 and 1 <= m <= 12 and 1 <= d <= 31:
-                return f"{y:04d}-{m:02d}-{d:02d}"
-        return None
-    p = s.split("/")
+    sep = "-" if "-" in s else "/"
+    p = s.split(sep)
     if len(p) == 3 and all(x.isdigit() for x in p):
-        a, b, y = map(int, p)
-        if y < 100:
-            y += 2000 if y < 70 else 1900
-        m, d = (a, b) if (b > 12 and a <= 12) else (b, a)
+        if len(p[0]) == 4:
+            y, m, d = map(int, p)
+        else:
+            a, b, y = map(int, p)
+            if y < 100:
+                y += 2000 if y < 70 else 1900
+            m, d = (a, b) if (b > 12 and a <= 12) else (b, a)
         if 1900 <= y <= 2100 and 1 <= m <= 12 and 1 <= d <= 31:
             return f"{y:04d}-{m:02d}-{d:02d}"
     return None
@@ -125,20 +122,27 @@ def load_s19a_focal(data_dir: Path) -> list[dict]:
             rec["date"] = dt
             dated.append(rec)
 
-    # Cross-tag deduplication within (date, m) at max|ICI_a - ICI_b| <= 0.002 s, keep lex-first tag
+    # Cross-tag deduplication within (date, m) at max|ICI_a - ICI_b| <= 0.002 s:
+    # exclude BOTH copies whenever two different tags claim the same coda.
     dated.sort(key=lambda r: (r["date"], r["m"], r["tag"], r["tsto"]))
-    kept_by_dm: dict[tuple[str, int], list[dict]] = defaultdict(list)
-    deduped = []
-    for rec in dated:
-        key = (rec["date"], rec["m"])
-        is_dup = False
-        for prev in kept_by_dm[key]:
-            if prev["tag"] != rec["tag"] and max(abs(a - b) for a, b in zip(prev["icis"], rec["icis"])) <= 0.002:
-                is_dup = True
-                break
-        if not is_dup:
-            kept_by_dm[key].append(rec)
-            deduped.append(rec)
+    by_dm: dict[tuple[str, int], list[int]] = defaultdict(list)
+    for idx, rec in enumerate(dated):
+        by_dm[(rec["date"], rec["m"])].append(idx)
+    contested = [False] * len(dated)
+    for idxs in by_dm.values():
+        k = len(idxs)
+        for a_i in range(k):
+            ia = idxs[a_i]
+            ra = dated[ia]
+            for b_i in range(a_i + 1, k):
+                ib = idxs[b_i]
+                rb = dated[ib]
+                if ra["tag"] == rb["tag"]:
+                    continue
+                if max(abs(x - y) for x, y in zip(ra["icis"], rb["icis"])) <= 0.002:
+                    contested[ia] = True
+                    contested[ib] = True
+    deduped = [rec for idx, rec in enumerate(dated) if not contested[idx]]
     return deduped
 
 

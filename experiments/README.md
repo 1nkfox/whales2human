@@ -19,7 +19,7 @@ python3 -I experiments/coda-bout-tempo-drift/score.py --data-dir "$D" --json-out
 python3 -I experiments/coda-bout-tempo-drift/check.py --data-dir "$D" --score-json "$D/t2680.json"
 ```
 
-Expect `VERDICT: NOT_SUPPORTED`, `48` bouts / `509` codas (`4` dates), `P1` `b_date=+0.0217` (`p_perm=0.2498`), `P2` `rel=+2.398%` (pooled `-3.406%`, `p_shift=0.3333`), `G2` (`dt<=10s`) `P2` `+10.315%` (`4/4` dates), and `check.py PASSED` (`7` evaluations, max abs diff `9.415e-14 < 1e-9`).
+Expect `VERDICT: NOT_SUPPORTED`, `84` bouts / `834` codas (`14` dates, after post-scoring `DD-MM-YYYY` fix and excluding both copies of cross-tag duplicates), `P1` `b_date=+0.0120` (`p_date=0.4570`, `p_perm=0.0819`), `P2` `rel=+2.481%` (pooled `+0.304%`, `p_date=0.8567`, `p_shift=0.0319`), `G2` (`dt<=10s`) `P2` `-6.087%` (`7/14` dates), and `check.py PASSED` (`7` evaluations, max abs diff `1.048e-13 < 1e-9`).
 
 ## T-34 · One duration per call
 

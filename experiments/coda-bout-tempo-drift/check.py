@@ -37,19 +37,16 @@ def parse_dt(s: str) -> str | None:
     s = (s or "").strip()
     if not s:
         return None
-    if "-" in s:
-        p = s.split("-")
-        if len(p) == 3 and all(x.isdigit() for x in p):
-            y, m, d = map(int, p)
-            if 1900 <= y <= 2100 and 1 <= m <= 12 and 1 <= d <= 31:
-                return f"{y:04d}-{m:02d}-{d:02d}"
-        return None
-    p = s.split("/")
+    sep = "-" if "-" in s else "/"
+    p = s.split(sep)
     if len(p) == 3 and all(x.isdigit() for x in p):
-        a, b, y = map(int, p)
-        if y < 100:
-            y += 2000 if y < 70 else 1900
-        m, d = (a, b) if (b > 12 and a <= 12) else (b, a)
+        if len(p[0]) == 4:
+            y, m, d = map(int, p)
+        else:
+            a, b, y = map(int, p)
+            if y < 100:
+                y += 2000 if y < 70 else 1900
+            m, d = (a, b) if (b > 12 and a <= 12) else (b, a)
         if 1900 <= y <= 2100 and 1 <= m <= 12 and 1 <= d <= 31:
             return f"{y:04d}-{m:02d}-{d:02d}"
     return None
@@ -224,14 +221,20 @@ def main() -> int:
     modal = {t: c.most_common(1)[0][0] for t, c in td.items() if c}
     dated = [(modal[t], t, ts, ct, tmp, icis) for t, ts, ct, tmp, icis in raw if t in modal]
     dated.sort(key=lambda x: (x[0], len(x[5]), x[1], x[2]))
-    kept = defaultdict(list)
-    ded = []
-    for dt, tag, ts, ct, tmp, icis in dated:
-        key = (dt, len(icis))
-        if any(pt != tag and max(abs(a - b) for a, b in zip(pi, icis)) <= 0.002 for pt, pi in kept[key]):
-            continue
-        kept[key].append((tag, icis))
-        ded.append((dt, tag, ts, ct, tmp))
+    by_dm = defaultdict(list)
+    for idx, item in enumerate(dated):
+        by_dm[(item[0], len(item[5]))].append(idx)
+    bad = [False] * len(dated)
+    for idxs in by_dm.values():
+        k = len(idxs)
+        for ai in range(k):
+            ia = idxs[ai]
+            for bi in range(ai + 1, k):
+                ib = idxs[bi]
+                if dated[ia][1] != dated[ib][1] and max(abs(a - b) for a, b in zip(dated[ia][5], dated[ib][5])) <= 0.002:
+                    bad[ia] = True
+                    bad[ib] = True
+    ded = [(dt, tag, ts, ct, tmp) for idx, (dt, tag, ts, ct, tmp, _) in enumerate(dated) if not bad[idx]]
 
     b_all = seg_bouts(ded, 30.0)
     b_g1 = seg_bouts(ded, 30.0, {"1+1+3"})

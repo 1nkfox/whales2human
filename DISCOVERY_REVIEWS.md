@@ -4287,3 +4287,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544) · No discovery changed and the progress bar is unchanged. [A companion's last move](theories/failed/companion-gain.md): that a companion has just come up adds nothing to a sperm whale's own clock, that it has just gone down is undecided (+2.4% of the squared error, −1.9 to +8.3, trained as planned; +4.3% before review). Mostly two groups of one gulf, partly counted before in T-1565, and no sound is used.
 
+
+2026-12-24 · [#2680](https://github.com/DenisSergeevitch/whales2human/pull/2680) · No discovery changed and the progress bar is unchanged. [Within-bout coda tempo drift and inter-coda gap coupling](theories/failed/coda-bout-tempo-drift.md): `NOT_SUPPORTED` across `14` reused `S19A` dates after post-scoring date/duplicate correction (`P1` `+0.0120`, `p_date = 0.4570`; `P2` `+2.481%`, `p_date = 0.8567`; tight-bout lead withdrawn at `−6.087%`); Stage 2 single-wearer negative result with no listener claim.
