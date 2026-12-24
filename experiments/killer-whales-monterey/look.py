@@ -6,7 +6,7 @@
 A row is three times 10 s around windows of 5 s, from 0 to 8 kHz. DEVELOPMENT holds the lines of the scan of the development months, LABELS is
 labels/labels_2018_04_orca_call.json of the detector. The rows, in an order of chance:
 
-  encounter   the alarm that made the call certain and the two before it, for each encounter that counts for one of the questions
+  encounter   the last three alarms before minute t, for each encounter that counts for one of the questions
   confirmed   three windows within an hour in which the authors of the detector heard killer whales, April 2018
   refused     three windows in which they heard none although the detector had proposed them, April 2018
   song        three windows within an hour that the detector takes for killer whales but nearly as much for humpback song, development months

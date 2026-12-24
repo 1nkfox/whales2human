@@ -133,7 +133,9 @@ class Minutes:
         self.last = np.maximum.accumulate(np.where(self.is_whale, np.arange(self.n), -(10**9)))  # the last whale minute up to each minute
         self.free, self.laid, self.level = there & ~self.is_whale, z["laid"] == 1, z["level"]
         self.alarms, self.rare = {k: np.asarray(z[k], np.int64) for k in LIMIT}, rare
-        self.alarms["orca_call"] = (a := self.alarms["orca_call"])[self.calm(a // TICK + 1)]
+        calls = self.alarms["orca_call"]
+        calm = self.calm(calls // TICK + 1)
+        self.alarms["orca_call"], self.sung = calls[calm], calls[~calm]  # those that count, and those in the middle of humpback song
         self.orca = certain(self.alarms["orca_call"], least)
 
     def sum(self, row, a, b):
@@ -313,14 +315,24 @@ def reserved(m, starts):
     return np.isin((starts - PAST - HOUR) // DAY, days) | np.isin((starts + HOUR) // DAY, days)
 
 
+def unchecked(q, r):
+    """An answer that hidden.py will not check."""
+    return answer(r) + (", without the check of a yes" if QUESTIONS[q][0] < 0 and answer(r) == "yes" else "")
+
+
 def report(m, old, say=print):
     """Not part of the verdict. `old` is the same record under the first published rule for a certain call."""
     starts, (shift, long) = begins(m.orca), QUESTIONS["after the call"]
     hour = Yardsticks(m, long)
-    say("\nWithout encounters on the days that #1670 has set aside:")
-    for q, (s, n) in QUESTIONS.items():
-        r = compare(m, starts[~reserved(m, starts)], s, n, Yardsticks(m, n, shift=s))
-        say(f"  {q}: {line(r)}: {answer(r)}")
+    song = np.searchsorted(m.sung, starts * TICK) > np.searchsorted(m.sung, (starts - FRESH) * TICK)
+    for title, out in (
+        ("on the days that #1670 has set aside", reserved(m, starts)),
+        ("with alarms in the middle of humpback song in the twelve hours before, which may have begun there", song),
+    ):
+        say(f"\nWithout the {out.sum()} of {len(starts)} encounters {title}:")
+        for q, (s, n) in QUESTIONS.items():
+            r = compare(m, starts[~out], s, n, Yardsticks(m, n, shift=s))
+            say(f"  {q}: {line(r)}: {unchecked(q, r)}")
     say("\nThe hour that begins so many hours after the call became certain:")
     for h in range(-6, 7):
         say(f"  {h:+d}: {line(compare(m, starts, h * HOUR, long, hour))}")
@@ -352,7 +364,7 @@ def report(m, old, say=print):
     say(f"\nDolphins, at least a day away from killer whales, {len(d)} encounters:")
     for q, (shift, long) in QUESTIONS.items():
         r = compare(m, d, shift, long, Yardsticks(m, long, shift=shift))
-        say(f"  {q}: {line(r)}: {answer(r)}")
+        say(f"  {q}: {line(r)}: {unchecked(q, r)}")
 
 
 if __name__ == "__main__":

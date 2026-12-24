@@ -43659,7 +43659,14 @@ python3 merge_slices.py . part-* && python3 second.py score
 cd experiments/killer-whales-monterey
 curl -sLO https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54/outputs/files/acoustic_outputs/clicks_soldeg.csv
 python3 worlds.py clicks_soldeg.csv nothing 200 400   # one line of worlds.txt, four minutes. `names` in place of `nothing 200 400` lists the others
+python3 worlds.py clicks_soldeg.csv "five calls each, clicks hide half of them" 300 400   # the check of question 2: a yes with it and without it
 python3 second/compare.py clicks_soldeg.csv           # both score programs on 26 worlds, one minute: 52 of 52 the same
+```
+
+**The whole score on the open months**, from the minutes in this repository, without any sound:
+
+```sh
+python3 tables.py development                         # seconds. Too few encounters for an answer (development.txt)
 ```
 
 **From the sound.** The detector for killer whales belongs to MBARI and Google and is not copied here. Fetch it next to the programs, and do not add it to a commit:

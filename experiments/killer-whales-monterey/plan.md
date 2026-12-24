@@ -25,7 +25,7 @@ Take a stretch of time. Sperm whales were heard in the three hours before it. Do
 
 The MARS hydrophone of MBARI lies at 891 m in Monterey Canyon and has recorded since July 2015, with a few breaks. We use the daily files at 16 kHz ([AWS Open Data](https://registry.opendata.aws/pacific-sound/), CC BY 4.0, [S470M](../../SOURCES.md#s470m-monterey-recordings)): 3,816 complete days up to 1 December 2026.
 
-- **Development:** April 2018, October 2020 and April 2026, 91 days. The detector for killer whales was trained on these months, so they cannot count.
+- **Development:** April 2018, October 2020 and April 2026, 91 days. The detector for killer whales was trained on these months, so they cannot count. Their minutes and alarms are [here](development), and `python3 tables.py development` runs the whole score on them ([too few encounters](development.txt), as expected).
 - **Test:** the other [3,725 days](days-test.txt). We have listed their names and sizes and opened none.
 
 **Seen before.** In the development months we looked at both species together. By the rule below there are six encounters in April 2018, none in October 2020 and one in April 2026. Before two of them sperm whales had been heard in the last three hours. In neither of the two hours after the call did we hear one. The last minute with clicks was 54 and 74 minutes before the call was certain. (The first version of the rule found twelve encounters, five of them with sperm whales before, and in none of the five hours after the call did we hear one.)
@@ -43,11 +43,11 @@ The authors of the detector name the days of May 2018 on which they heard killer
 
 **We take a call as certain** with the fifth such alarm within an hour.
 
-Why so strict? Humpback whales set the detector off. Its makers looked at the 25 strongest alarms of an earlier version in April 2026, and [every one was a humpback](https://github.com/mbari-org/perch-hoplite-orcas-MBNMS/blob/7b4359070/docs/METHOD.md). In September 2024 they found [one to eight alarms on every day](https://github.com/mbari-org/perch-hoplite-orcas-MBNMS/blob/7b4359070/docs/RESULTS.md) and no encounter. In April 2018 they checked all alarms by ear. The five encounters that they confirmed have 28 to 214 alarms each. Our rule finds these five and one more in that month, and one in April 2026. In May 2018, a month that the detector was never trained on, they confirmed calls on eight days. Whenever they heard three within an hour, they heard five.
+Why so strict? Humpback whales set the detector off. Its makers looked at the 25 strongest alarms of an earlier version in April 2026, and [every one was a humpback](https://github.com/mbari-org/perch-hoplite-orcas-MBNMS/blob/7b4359070/docs/METHOD.md). In September 2024 they found [one to eight alarms on every day](https://github.com/mbari-org/perch-hoplite-orcas-MBNMS/blob/7b4359070/docs/RESULTS.md) and no sign of an encounter. In April 2018 they confirmed five encounters by ear, and these have 29 to 218 alarms each. Our rule finds these five and one more in that month, and one in April 2026. In May 2018, a month that the detector was never trained on, they confirmed calls on eight days. Whenever they heard three within an hour, they heard five.
 
 **An encounter** begins with a certain call after twelve hours without one. It counts if sperm whales were heard in the three hours before the stretch, nothing is missing from the recording, the background stays about the same, and there are enough moments to compare it with.
 
-**Humpback season.** Humpback whales sing here from autumn to spring. By this rule 13% of the hours of October 2020 can hold an encounter, 62% of April 2026 and all of April 2018. We lose encounters in winter, but we could not trust them.
+**Humpback season.** Humpback whales sing here from autumn to spring. By this rule 13% of the hours of October 2020 can hold an encounter, 62% of April 2026 and nearly all of April 2018. We lose encounters in winter, but we could not trust them.
 
 **Sperm whales.** In every minute we search for the chain of clicks of one whale, as in [T-2565](../../discoveries/air-guns.md), between 2.5 and 7.5 kHz. A minute with such a chain is a **whale minute**.
 
@@ -81,80 +81,103 @@ Each question has a limit of 1.25%.
 **Also reported, not part of the verdict:**
 
 - the same hour up to six hours earlier and later, which shows whether the change sits at the call,
-- both questions without the encounters on the days that [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) has reserved,
+- both questions (question 2 without [its check](#the-check-of-a-yes-to-question-2)) without the encounters on the days that [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) has reserved,
+- the same without the encounters that have alarms in the middle of humpback song in the twelve hours before them, and how many these are. The killer whales may have come hours earlier there, and we would begin too late,
 - question 1 from the first of the five alarms on. That is up to an hour earlier, but only those moments are then taken after which more calls came, so clicks that hide calls could fool it,
 - question 1 whatever the background does, with comparable moments 6, 24 or 48 hours away from any call, with one, three or ten alarms in place of five, and by the first version of the rule,
 - how often there is a ship in the hour after the call and otherwise,
-- both questions for dolphins, found by the same detector with the same rule,
+- the same for dolphins, found by the same detector with the same rule. The check of question 2 is made for killer whale calls only,
 - [pictures](#do-the-encounters-look-like-killer-whales) of the sound of every encounter, judged blind.
 
 ## How the answer will be worded
 
 Fixed now, because it is easy to say too much afterwards.
 
+| After the call | Around the call | What the first sentence says |
+| --- | --- | --- |
+| yes | any answer | Once the call is certain, sperm whales click less than their last hours let us expect |
+| no | yes | Silence and calls go together, and no further loss is seen once the call is certain. When it began, and who began, cannot be told |
+| no | undecided or too few | Once the call is certain, they do not lose 30% or more of the expected clicking. **Whether they fell silent at the first calls stays open** |
+| no | no | They do not lose 30% or more of the expected clicking, neither after the call nor around it |
+| undecided or too few | yes | Silence and calls go together. What happens once the call is certain stays open |
+| undecided or too few | no, undecided or too few | Open |
+
+So a no to question 1 alone never means that nobody reacts. If the call always becomes certain 48 minutes after the first one, and the whales are silent for the first hour only, question 1 says no in 364 of 400 made-up worlds.
+
 - **Every yes and every no is given with its ratio and interval.** "Fall silent" is used only if the ratio is below 0.3, otherwise "click less". A yes may be small: the rule asks if there is a change, not how large it is.
 - **A yes for killer whales and a yes for dolphins to the same question:** the first sentence and the title name both. "Sperm whales click less after the calls of killer whales, and just so after those of dolphins". Nothing is then said about killer whales as hunters. If dolphins get a no, the first sentence says that too. If they get no clear answer, it says that this could not be told.
-- **A no to question 1 and a yes to question 2** is not "no reaction". It means that the silence is already there when the call becomes certain.
-- **The encounters must be killer whales.** A no rules out a loss of half of the clicking only if at least six in ten of them are: if fewer are, the ratio stays above 0.7 although the whales lose half. In the [rehearsal](#do-the-encounters-look-like-killer-whales) both readers of the pictures saw killer whales in four of the five encounters that had been confirmed by ear. So if both see them in fewer than half of the encounters of the test, their number stands in the first sentence. A no is then called open, and a yes speaks of alarms, not of killer whales.
-- **1.25% is the limit for each question, not the rate of mistakes.** How often it comes in the made-up worlds without a reaction stands in the [table](#what-could-this-study-detect).
+- **The encounters must be killer whales.** A no rules out a loss of half of the clicking only if at least six in ten of them are, each weighted with the clicking that is expected of it. If fewer are, and nothing happens in the others, the ratio stays above 0.7 although the whales lose half. In the [rehearsal](#do-the-encounters-look-like-killer-whales) both readers of the pictures saw killer whales in four of the five encounters that had been confirmed by ear. So if both see them in fewer than half of the encounters of the test, their number stands in the first sentence. A no is then called open, and a yes speaks of alarms, not of killer whales.
+- **1.25% is the limit for each question, not the rate of mistakes.** In the made-up worlds without a reaction a yes to question 1 comes in 0 to 2.8% of cases, and nearly always if the killer whales only come on days on which the sperm whales fall silent anyway.
 
 ## What could this study detect?
 
-**This section and [worlds.txt](worlds.txt) still show the first version of the rule.** The worlds are being made again for the changed one, and the numbers follow in the next commit. They will be lower, see point 6 of the [changes](#changed-before-the-score).
+The smallest change that we care about is a loss of **half of the clicking** in the hour after the call, on average over all encounters. We tried the rule on made-up encounters in the real sperm whale minutes of the public table, 400 worlds of each kind ([program](worlds.py), [all 51 lines](worlds.txt)). The made-up killer whales call in the pattern of one of the seven encounters of the development months, drawn at random. In three of these seven the call becomes certain only 41, 42 or 81 minutes after the first alarm. The random numbers of world i with k encounters are `default_rng([i, k])`. No world failed to give an answer. Too few encounters count as open.
 
-The smallest change that we care about is a loss of **half of the clicking** in the hour after the call, on average over all encounters. We tried the rule on made-up encounters in the real sperm whale minutes of the public table, 400 worlds of each kind ([program](worlds.py), [all 42 kinds](worlds.txt)). The random numbers of world i with k encounters are `default_rng([i, k])`. No world failed to give an answer. Too few encounters count as open.
+- **If they fall silent for an hour from the first call on**, question 1 finds it in 48% of the worlds with 32 encounters that count, question 2 in 62%, and at least one of them in 78%. With 17 encounters it is 21%, 24% and 38%.
+- **If they stay silent until half an hour after the last call**, question 1 finds it in 95%, and with 16 encounters in 60%. Question 2 does as well.
+- **If half of the whale minutes are gone**, until half an hour after the last call, question 1 finds that in only 29%, and with 17 encounters in 7%. But it says no in 0 and 2 of 400. If they are silent in every second encounter only, it says no in 2%.
+- **If nobody reacts** and the killer whales call at any time, question 1 says yes in 1.0% and no in 38%, question 2 yes in 2.2%. In the other worlds without a reaction question 1 says yes in at most 11 of 400, with one exception: nearly always if the killer whales only come on days on which the sperm whales fall silent anyway.
 
-- **If they fall silent for an hour**, the rule finds it in 84% of the worlds with 32 encounters that count, and in 50% with 17.
-- **If half of the whale minutes are gone**, until half an hour after the last call, it finds that in 46% and 16%, and says no in 0 of 800. If they are silent in every second encounter only, it says no in 1%.
-- **If nobody reacts** and the killer whales call at any time, question 1 says yes in 1.5% and no in 37%. In the other worlds without a reaction it says yes in at most 9 of 400, with two exceptions: 32 of 400 if killer whales always call two minutes after a last click, and nearly always if they only come on days on which the sperm whales fall silent anyway.
-
-So a yes and a no will mean something, and an "undecided" leaves a halving open. How many encounters there will be we do not know. The development months gave five with sperm whales in 91 days, but they were chosen because killer whales had been heard. We go on, because an hour of silence would probably be found with some thirty encounters, and because the recordings exist already.
+So a yes and a no will mean something, but an "undecided" is likely, and it leaves a halving open. How many encounters there will be we do not know. The development months gave two with sperm whales before them in 91 days, and these months were chosen because killer whales had been heard. We go on, because a silence that lasts until half an hour after the last call would more likely than not be found with 16 encounters, and because the recordings exist already.
 
 | World | Count | After the call: yes / no / open | Around the call: yes / no / open |
 | --- | ---: | ---: | ---: |
 | **Nobody reacts.** The killer whales call | | | |
-| at any time | 33 | 6 / 148 / 246 | 5 / 152 / 243 |
-| in April, May, September and October only | 31 | 1 / 160 / 239 | 4 / 166 / 230 |
-| at any time, and every second encounter is 6 dB louder | 18 | 1 / 81 / 318 | 4 / 99 / 297 |
-| at any time, and something hides 17% of the whale minutes | 33 | 9 / 27 / 364 | 6 / 70 / 324 |
+| at any time | 34 | 4 / 150 / 246 | 9 / 159 / 232 |
+| in April, May, September and October only | 30 | 3 / 155 / 242 | 3 / 172 / 225 |
+| from November to February only, when sperm whales are heard half as well | 38 | 11 / 19 / 370 | 20 / 15 / 365 |
+| at any time, and humpback whales sing for days and hide a fifth of the whale minutes | 20 | 4 / 105 / 291 | 5 / 103 / 292 |
+| at any time, and every second encounter is 6 dB louder | 21 | 0 / 91 / 309 | 3 / 83 / 314 |
+| at any time, and something hides 17% of the whale minutes | 34 | 7 / 34 / 359 | 10 / 62 / 328 |
 | at any time, and something hides 65% of the whale minutes | 33 | 0 / 0 / 400 | 0 / 0 / 400 |
-| at any time, and clicks hide half of the calls | 33 | 6 / 134 / 260 | 8 / 127 / 265 |
-| only three times each, and clicks hide half of the calls | 39 | 5 / 112 / 283 | 0 / 11 / 389 |
-| on 60 following days | 9 | 3 / 31 / 366 | 3 / 38 / 359 |
-| only when sperm whales are around, and it is 2.5 dB louder each time | 38 | 0 / 42 / 358 | 1 / 176 / 223 |
-| only when the clicking has dwindled | 49 | 1 / 196 / 203 | 169 / 12 / 219 |
-| only two minutes after a last click | 49 | 32 / 187 / 181 | 0 / 399 / 1 |
-| only after 30 silent minutes | 145 | 9 / 231 / 160 | 400 / 0 / 0 |
-| only on days on which the sperm whales fall silent anyway | 33 | 395 / 0 / 5 | 252 / 0 / 148 |
+| at any time, and clicks hide half of the calls | 33 | 7 / 129 / 264 | 6 / 124 / 270 |
+| only five times each, 12 minutes apart, and clicks hide half of the calls | 34 | 6 / 62 / 332 | 0 / 1 / 399 |
+| on 60 following days | 9 | 2 / 30 / 368 | 3 / 34 / 363 |
+| only when sperm whales are around, and it is 2.5 dB louder each time | 39 | 1 / 48 / 351 | 2 / 174 / 224 |
+| only when the clicking has dwindled | 49 | 2 / 209 / 189 | 188 / 13 / 199 |
+| only two minutes after a last click | 49 | 10 / 262 / 128 | 0 / 400 / 0 |
+| only after 30 silent minutes | 147 | 3 / 240 / 157 | 400 / 0 / 0 |
+| only on days on which the sperm whales fall silent anyway | 33 | 393 / 0 / 7 | 306 / 0 / 94 |
 | **They react.** From the first call on they are | | | |
-| silent until half an hour after the last call | 32 | 396 / 0 / 4 | 373 / 0 / 27 |
-| the same, half as many encounters | 16 | 330 / 0 / 70 | 232 / 0 / 168 |
-| silent for one hour | 32 | 334 / 0 / 66 | 287 / 0 / 113 |
-| the same, half as many encounters | 17 | 202 / 1 / 197 | 126 / 0 / 274 |
-| silent until half an hour after the last call, and already 45 minutes before the first | 28 | 183 / 0 / 217 | 400 / 0 / 0 |
-| heard in half as many minutes until half an hour after the last call | 33 | 183 / 0 / 217 | 88 / 4 / 308 |
-| the same, half as many encounters | 17 | 63 / 0 / 337 | 26 / 1 / 373 |
-| silent until half an hour after the last call, in every second encounter | 32 | 145 / 5 / 250 | 110 / 14 / 276 |
-| silent for 15 minutes | 33 | 2 / 175 / 223 | 16 / 68 / 316 |
+| silent until half an hour after the last call | 31 | 379 / 0 / 21 | 380 / 0 / 20 |
+| the same, half as many encounters | 16 | 239 / 0 / 161 | 241 / 0 / 159 |
+| silent for one hour | 32 | 191 / 0 / 209 | 249 / 0 / 151 |
+| the same, half as many encounters | 17 | 84 / 8 / 308 | 97 / 1 / 302 |
+| silent for one hour, and the call becomes certain only after 48 minutes | 30 | 0 / 364 / 36 | 347 / 0 / 53 |
+| silent for one hour, and humpback whales sing for days | 19 | 114 / 0 / 286 | 138 / 1 / 261 |
+| silent until half an hour after the last call, and already 45 minutes before the first | 27 | 43 / 0 / 357 | 397 / 0 / 3 |
+| heard in half as many minutes until half an hour after the last call | 33 | 116 / 0 / 284 | 113 / 0 / 287 |
+| the same, half as many encounters | 17 | 29 / 2 / 369 | 30 / 1 / 369 |
+| silent until half an hour after the last call, in every second encounter | 32 | 98 / 7 / 295 | 112 / 7 / 281 |
+| heard in half as many minutes, in every second encounter | 33 | 22 / 29 / 349 | 18 / 48 / 334 |
+| silent for 15 minutes | 33 | 6 / 133 / 261 | 12 / 81 / 307 |
 
 "Count" is the median number of encounters that count for question 1, "open" is undecided or too few. A silence that is common to all sperm whales in the same hours, whatever brings it, looks like a reaction: no rule can tell it apart. "Around the call" also says yes if killer whales call only after half an hour of silence, and often if they call when the clicking has dwindled. That is no error, it is what the question asks. The check of question 2 is only imitated in these worlds: how many calls the clicks hide is known there.
 
 ## Changed before the score
 
-**24 December 2026, 22:30 UTC, in the commit that adds this section.** The changes were made between 21:15 and 22:20 UTC. By then 8 of the 240 parts of [the scan](https://github.com/lemonleks/whales2human/actions/runs/51660303246) were finished. We have not opened, counted or drawn any line of it, and shall not before the score. What led to the changes: a look at pictures of the development months, what the makers of the detector write about it, a review by @DenisSergeevitch, and a fourth attack on the rule.
+**24 December 2026, 22:21 UTC, commit [`5e4de3982`](https://github.com/lemonleks/whales2human/commit/5e4de3982).** The changes were made between 21:15 and 22:20 UTC. By then 8 of the 240 parts of [the scan](https://github.com/lemonleks/whales2human/actions/runs/51660303246) were finished. We have not opened, counted or drawn any line of it, and shall not before the score. What led to the changes: a look at pictures of the development months, what the makers of the detector write about it, a review by @DenisSergeevitch, and a fourth attack on the rule.
 
-1. **A call is certain with the fifth alarm within an hour. It was the third.** Of the eight encounters that the first version found in April 2018, only five had been confirmed by ear, although the authors had checked every alarm of that month. Of all twelve, two blind readers of pictures both took four for killer whales. In our made-up worlds, false encounters in every second place cost more than half of the chance to find a silence.
+1. **A call is certain with the fifth alarm within an hour. It was the third.** Of the eight encounters that the first version found in April 2018, only five had been confirmed by ear. (The authors had checked every alarm of an earlier version of their detector there. The one that we use finds more, so the other three could be real.) Of all twelve, two blind readers of pictures both took four for killer whales. One of these four, on 20 April 2018, had only three alarms, and the new rule loses it. In our made-up worlds, false encounters in every second place cut the chance to find a silence from 95% to 24%.
 2. **No alarm counts in the middle of humpback song.** Before three of the four encounters of April 2026 humpback whales filled 42 to 91% of the hour. Before the five confirmed ones it was at most 0.3%. The moments that we compare with must meet the same condition.
 3. **The check of question 2** uses only calls that were found without clicks, and also makes them 6 dB fainter. Until then it could understate what clicks hide, as the review pointed out.
 4. **The wording of every answer is fixed**, above all what a yes for dolphins means.
 5. **New among what is only reported:** the result without the reserved days, the result by the first version, and the pictures.
-6. **The made-up encounters** now have the pattern of alarms of the seven real ones in the development months, and there are new worlds. That lowers what we expect to find: [see above](#what-could-this-study-detect).
+6. **The made-up encounters** now have the pattern of alarms of the seven real ones in the development months, and there are new worlds. That lowers what we expect to find. The first version promised to find an hour of silence in 84% of the worlds with 32 encounters. Its made-up calls became certain within minutes. In three of the seven real ones that takes 41 to 81 minutes. It is 48% for question 1 and 62% for question 2.
+
+**24 December 2026, 22:59 UTC, in the commit after it.** The rule is the same. After a second look by @DenisSergeevitch and our own:
+
+1. The numbers of all made-up worlds are those of the changed rule.
+2. What a no to question 1 means is fixed for every answer to question 2.
+3. Also reported: both questions without the encounters that may have begun in the middle of humpback song.
+4. The first commit said that the authors had checked every alarm of April 2018 by ear. That was an earlier version of their detector.
+5. The minutes and alarms of the development months are in the repository, and the sample that will be made again from the sound is fixed.
 
 The scan itself, the questions, the limits and all other parts of the rule are as they were.
 
 ## Checked before the test
 
-**The rule.** Three sessions of another model (GPT-6.3 Astra) were asked to break it, and did so four times. They made up worlds in which nobody reacts and the rule said yes, or in which half of the clicking stops and it said no. Each time it was changed and tried on the same worlds again. All this was before anything was published. The worst of these worlds are in the table. After publication a model of another maker (Claude Fable 5.2) tried it again and found no world that breaks question 1. It found that a call that becomes certain late can turn a real silence into a no. That is now in the table and in the wording. @DenisSergeevitch [rebuilt the rule and the worlds](https://github.com/DenisSergeevitch/whales2human/pull/2734#pullrequestreview-6501144383) of the first version from this text: with 200 encounters question 1 said yes in 2 of 93 worlds without a reaction and in 78 of 93 with an hour of silence.
+**The rule.** Three sessions of another model (GPT-6.3 Astra) were asked to break it, and did so four times. They made up worlds in which nobody reacts and the rule said yes, or in which half of the clicking stops and it said no. Each time it was changed and tried on the same worlds again. All this was before anything was published. The worst of these worlds are in the table. After publication a model of another maker (Claude Fable 5.2) tried it again and found no world that breaks question 1. It found that a call that becomes certain late can turn a real silence into a no. That is now in the table and in the wording. @DenisSergeevitch [rebuilt the rule and the worlds](https://github.com/DenisSergeevitch/whales2human/pull/2734#pullrequestreview-6501144383) of the first version from this text: with 200 encounters question 1 said yes in 2 of 93 worlds without a reaction and in 78 of 93 with an hour of silence. Then he did the same with the changed rule: an hour of silence is found in 42 of 99 worlds with 200 encounters and in 20 of 99 with 100, and without a reaction question 1 says yes in 1 of 99.
 
 **The programs.** Two more sessions of that model, which did not know our programs, wrote both of theirs from the last section of this plan alone.
 
@@ -164,6 +187,8 @@ The scan itself, the questions, the limits and all other parts of the rule are a
 **The machines.** The same day (18 April 2018) on six rented machines with five kinds of processors: 21 of 86,400 values of the detector differ, by 0.01, and nothing else.
 
 **When it runs.** The scan of 3,725 days takes about a day and a half on 20 machines and gives no answer by itself. The score comes after it, once. If somebody finds a mistake in the rule before that, it will be corrected here with the date. Until then we do not look at the lines of the scan.
+
+**After the score** the second program makes a sample of the test again from the sound. Of the encounters that count for question 1 we take the twelve whose t, written as "YYYY-MM-DD HH:MM", has the smallest SHA-256 (all, if fewer count), and of each the ten minutes that hold minute t - 1 and those that hold minute t - 121. The minutes and alarms of all days go into the repository in the same form as those of the development months, so that anybody can run the score without any sound.
 
 ## What could fool us
 
@@ -176,7 +201,7 @@ The scan itself, the questions, the limits and all other parts of the rule are a
 | The calls themselves or anything that comes with them hide clicks | The laid whales: what we expect is reduced by as much as they are missed. In the development months those no louder than the whales heard before were found in 31% of the minutes in the next hour and in 32% of the three hours before, at 3,387 moments far from any call |
 | Any sound would do it | The same questions for dolphins, and [what a yes there does to the wording](#how-the-answer-will-be-worded) |
 | False alarms, above all humpback whales | Five alarms in place of three, none in the middle of humpback song, and the [pictures](#do-the-encounters-look-like-killer-whales). False encounters hide a reaction and push the answer towards no |
-| The call becomes certain so late that the silence is over | Question 2 begins an hour earlier. In the seven encounters of the development months it took at most a minute twice, and 3, 4, 41, 42 and 81 minutes from the first alarm. If it always takes 48 minutes, and the whales are silent for the first hour only, question 1 says no: see the table |
+| The call becomes certain so late that the silence is over, or the killer whales came in the middle of humpback song | Question 2 begins an hour earlier. Encounters with alarms in humpback song in the twelve hours before are counted, and both questions are answered without them too. In the seven encounters of the development months it took at most a minute twice, and 3, 4, 41, 42 and 81 minutes from the first alarm. What a no means then is [fixed](#how-the-answer-will-be-worded) |
 | Dolphins or other whales click like a sperm whale and flee | A steady train of clicks of a sperm whale's pace would count. A fast one, as of dolphins, passes in 2 of 30 minutes. We cannot rule it out |
 | Encounters follow each other closely, or whole seasons differ | The moved encounters keep their order and distance |
 
@@ -199,7 +224,7 @@ So clicks hide hardly any of the loud calls and 10 to 15% of the fainter ones. A
 
 **The check** does the same with each encounter's own calls. We take only calls that were found in minutes without a sperm whale. A call that was found under clicks says nothing about those that clicks have hidden. They are laid over the hours before the encounter, once over windows of 5 s from whale minutes and once over windows from other minutes, as loud as they were and 6 dB fainter, as if the killer whales were twice as far away. We count how many are still found. From that follows the chance that the encounter would have been noticed, over clicks and elsewhere. **A yes to question 2 is reported as a yes only if this chance, over all encounters together, is at least 0.8 times as high over clicks as elsewhere, at both levels.** If fewer than half of the encounters can be checked, the answer is undecided.
 
-Why 0.8? The worst case are encounters with exactly five alarms, 12 minutes apart. In made-up worlds of this kind, in which nobody reacts, question 2 without this check says yes far too often if clicks hide a fifth of the calls or more. These runs are in [worlds.txt](worlds.txt), their numbers follow here in the next commit.
+Why 0.8? The worst case are encounters with exactly five alarms, 12 minutes apart. In made-up worlds of this kind, in which nobody reacts, question 2 without this check says yes in 7 of 400 if this chance is 0.80 times as high over clicks, in 15 at 0.61, in 38 at 0.36, in 78 at 0.19 and in 158 at 0.04. (Clicks then hide 5, 10, 20, 30 and 50% of the calls. There are 300 encounters, and the chance is the mean over the worlds that say yes.) With the real patterns of alarms it says yes in at most 14 of 400 without the check, even if clicks hide 60% of them. Without anything hidden it is 9. All these runs are in [worlds.txt](worlds.txt), and [worlds.py](worlds.py) prints both numbers, with and without the check.
 
 In both encounters of the development months that can be checked, all would have been noticed over clicks and elsewhere, also 6 dB fainter. The steps are at the end.
 
@@ -207,7 +232,7 @@ In both encounters of the development months that can be checked, all would have
 
 ## Do the encounters look like killer whales?
 
-Not part of the verdict, but it says what a no is worth. After the score, [look.py](look.py) draws every encounter that counts for one of the questions: three times 10 s of sound around the alarm that made the call certain and the two before it. The rows are mixed in an order of chance with controls:
+Not part of the verdict, but it says what a no is worth. After the score, [look.py](look.py) draws every encounter that counts for one of the questions: three times 10 s of sound around the last three alarms before minute t. (The alarm that makes the call certain lies in the minute before t.) The rows are mixed in an order of chance with controls:
 
 - calls that the authors confirmed by ear, and windows in which they heard none although the detector had proposed them (April 2018),
 - windows that the detector takes for killer whales, but nearly as much for humpback song (development months),
@@ -280,7 +305,7 @@ Its **class** is the number of minutes between the last whale minute and the mom
 
 **Expected and chance.** These yardsticks say how often 0, 1, 2 ... whale minutes follow. Expected is their mean. If laid whales are found less often in the stretch than before it, h is the one share over the other (see "The laid whale"), otherwise it is 1, also if the share before is 0. Every whale minute at the yardsticks is then kept only with the chance h, which gives each encounter a new, reduced distribution (binomial). Taking one yardstick for each encounter from the reduced distributions, all independent, gives the distribution of the sum (by convolution). The chance is the part of it at the sum of the real whale minutes or below.
 
-**Moves.** All encounters, also those that do not count themselves, are moved by d = 4, 5, ... D - 4 days. D is the number of days from the first to the last of the scan, both included, also those without a recording. What is moved is the minute t, and who passes the end goes on at the beginning. A moved encounter counts only if t times 12 is more than 17,280 windows away from every certain alarm of a killer whale. Everything else stays the same, also the yardsticks. For each move z is the sum of the whale minutes less the sum of what was expected, over the square root of the sum of the variances of their yardsticks (divided by their number, not by one less). For the real encounters z is the same with the reduced distributions. A move without an encounter that counts, or with a variance of 0, is not used. The share is the number of moves with a z not above the real one (within 1e-9), plus one, over the number of moves plus one.
+**Moves.** All encounters, also those that do not count themselves, are moved by d = 4, 5, ... D - 4 days. D is the number of days from the first to the last of the scan, both included, also those without a recording. What is moved is the minute t, and who passes the end goes on at the beginning. A moved encounter counts only if t times 12 is more than 17,280 windows away from every certain alarm of a killer whale. Everything else stays the same, also the yardsticks. For each move z is the sum of the whale minutes less the sum of what was expected, over the square root of the sum of the variances of their yardsticks (divided by their number, not by one less). For the real encounters z is the same with the reduced distributions, and the sum of the variances is taken as at least 10^-12. A move without an encounter that counts, or with a variance of 0, is not used. The share is the number of moves with a z not above the real one (within 1e-9), plus one, over the number of moves plus one.
 
 **Interval.** All of this without the reduction. The ratio is the sum of the whale minutes over the sum of what was expected. Its error is the square root of the sum of the variances over the sum of what was expected, times the root mean square of the z of all moves if there are any and it is above 1. The interval goes 1.96 errors to either side.
 
@@ -292,4 +317,4 @@ The **loudness** of a whale is the median height of its clicks, for a heard one 
 
 **The check of a yes to question 2.** The alarms of an encounter are those that count from 61 minutes before t to 60 minutes after t, n in number. For each encounter that counts for question 2 we take those of them that lie outside whale minutes, in order of time, permute them with `permutation` of `default_rng(crc32("YYYY-MM-DD HH:MM"))` of the minute t, and keep the first 24. These are its calls. The hosts are windows from t - 240 minutes to t - 60 minutes: those in whale minutes and those in other minutes, each kind permuted by the same generator, in this order, and cut to eight times the number of calls. The mean is taken out of each window with a call. Call number k modulo their number, times 1 or times 10^(-6/20), is added to host k, and the detector decides as above, without looking at the hour before. An encounter with fewer than 10 hosts of either kind cannot be checked. That gives two shares of hosts in which the call is found, for each level.
 
-The chance that the encounter is noticed, for a share q: of all its n alarms, we keep those with `default_rng(20261224).random((2000, n)) < q`, 2,000 times, and count how often a kept alarm is certain. We compare the sums of these chances over the encounters, for each level. The check fails if at one of the two levels the sum over clicks is less than 0.8 times the other, or 0, or if fewer than half of the encounters could be checked.
+The chance that the encounter is noticed, for a share q: of all its n alarms, we keep those with `default_rng(20261224).random((2000, n)) < q`, 2,000 times, and count how often a kept alarm is certain. We compare the sums of these chances over the encounters, for each level. The check fails if at one of the two levels the sum over clicks is less than 0.8 times the sum elsewhere, if the sum elsewhere is 0, or if fewer than half of the encounters could be checked.
