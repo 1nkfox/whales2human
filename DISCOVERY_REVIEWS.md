@@ -53,6 +53,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @alexalexalex333000-ctrl · [#2094](https://github.com/DenisSergeevitch/whales2human/pull/2094) · No discovery changed. [Two stereo click trains](theories/current/stereo-spacing.md) had eight later returns without confirmed caller identities. No progress check changed.
 
+2026-12-24 · @Waland2 · [#2608](https://github.com/DenisSergeevitch/whales2human/pull/2608) · No discovery changed. [Six shared sequences](experiments/paired-arrival/arrival-result.md) from #2126 left recorder order unresolved and the frozen 23 May timing check failed. No evidence of reception or change to the progress checks.
+
 2026-12-24 · @tot1342 · [#2387](https://github.com/DenisSergeevitch/whales2human/pull/2387) · **No discovery changed** and the progress bar is unchanged. [Spectral mirror](theories/failed/spectral-mirror.md): in 2022–23 a whale's next coda sounded 11% nearer to the whale just heard (+0.059 to +0.206, planned rule passed), but 1% (−0.061 to +0.138) with a second way of telling callers apart, and 2% (−0.108 to +0.145) off Hawaii with callers told apart by direction. Not confirmed and retired.
 
 2026-12-24 · @Serouce · [#2553](https://github.com/DenisSergeevitch/whales2human/pull/2553) · No discovery changed. [T-2553](theories/failed/w01-focal-listener.md) has 17 scored annotations against a floor of 24. Four fall during a likely detached tag’s ascent. Restricting to estimated attachment leaves 13, or 12 screening both roles. W01 and the listener stage are unchanged.
