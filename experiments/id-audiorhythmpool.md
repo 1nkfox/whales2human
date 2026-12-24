@@ -20,10 +20,10 @@ Sequentially, six additional clips fail suppression, one fails truncation and th
 
 ## Audit and replay
 
-[Plan](id-audiorhythmpool-plan.md) · [Code](id_audiorhythmpool.py) · [Per-clip ranks](id-audiorhythmpool-clips.csv) · [Daily totals](id-audiorhythmpool-summary.csv). Rebuild the local S07 and S01 analysis using audiorhythmtransfer 27d2bc37d, audiorhythmguard c4ed1130c and audiorhythmlist 30543356e. Verify the original 15-peak support and ceilings. Historical bounds exclude both endpoints of same-day, same-count interval matches strictly below 2 ms on every gap.
+[Plan](id-audiorhythmpool-plan.md) · [Code](id_audiorhythmpool.py) · [Per-clip ranks](id-audiorhythmpool-clips.csv) · [Daily totals](id-audiorhythmpool-summary.csv). Rebuild the local S07 and S01 analysis using audiorhythmtransfer 5a6339e82, audiorhythmguard 120984b4a and audiorhythmlist 2ba22660a. Verify the original 15-peak support and ceilings. Historical bounds exclude both endpoints of same-day, same-count interval matches strictly below 2 ms on every gap.
 
 Ranks start at one in descending filtered height order with earlier samples first on ties. Raw ranks count every local maximum. Survivor ranks count only greedy admissions. Empty rank fields indicate no feasible prefix, a dash denotes a missing mark, and failed fields 0 through 4 denote duration followed by the four gaps. The 88-sample windows are disjoint. For each first and current candidate, the dynamic program stores the smallest achievable worst rank over allowed preceding paths. Applying the duration constraint at the final step gives the minimum prefix. The script compares this calculation against exhaustive enumeration on 100 synthetic instances. No pool size was selected.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmpool.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorhythmpool.py ../inputs
 ```

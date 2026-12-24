@@ -89,7 +89,7 @@ check_prefix()
 
 
 def study(key,name,digest):
-    return read(Path(sys.argv[2])/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read(here/f'id-{key}-{name}.csv',digest)
 
 
 transfer = study('audiorhythmtransfer','clips','eb57d8b0c25d9deaaea2f3918b2ab354bd4490af9948804802e7f3695e985540')
