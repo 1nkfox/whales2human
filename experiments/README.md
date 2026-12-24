@@ -609,11 +609,11 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1365 · Calls and the moon](moon/README.md)
 
-[T-PRNEW · Which sensor of three Dominica tags has the wrong sign](which-sensor/README.md)
-
 [T-1459 · Calls through a day](session-trend/README.md)
 
 [T-1493 · A silent listener after a silence is broken](woken/README.md)
+
+[T-2654 · Which sensor of three Dominica tags has the wrong sign](which-sensor/README.md)
 
 [T-1487 · Whole exchanges missing from the tag tables at the surface](moved-first/README.md)
 
