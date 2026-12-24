@@ -4099,3 +4099,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
+*Reviewed 2026-12-24 in [#2619](https://github.com/DenisSergeevitch/whales2human/pull/2619). No discovery changed and the progress bar is unchanged. [Answers to slow clicks](theories/current/slow-click-answers.md): the published counts of [hunting whales go on hunting](discoveries/slow-click-listeners.md) are rebuilt, but a harder test of its words "nor did others answer in kind" is undecided. In 18 of 56 recordings two males begin slow clicks within a minute, 15.4 by chance. The page proposes a more careful sentence for the README, which is not edited, and the finding page has a dated note.*
