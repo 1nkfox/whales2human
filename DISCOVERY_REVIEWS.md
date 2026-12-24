@@ -3892,6 +3892,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1806](https://github.com/DenisSergeevitch/whales2human/pull/1806), author @venglov. No discovery changed and the progress bar is unchanged. After a companion joins a coda it calls next [less often than two independent clocks predict](theories/current/after-overlap.md), on reused recordings. A turn rule is not shown and a prediction for May 2018 is undecided. Revised the same day after review: three [corrections](theories/current/after-overlap.md#corrections), no reading changed.*
 
+*Reviewed 2026-12-23 in [#2401](https://github.com/DenisSergeevitch/whales2human/pull/2401). No discovery changed. The [trio order audit](theories/current/feasible-trio.md) uses one date for all common changes and leaves progress unchanged.*
+
 *Reviewed 2026-12-20 in [#315](https://github.com/DenisSergeevitch/whales2human/pull/315). No discovery changed. The [full-turn test](theories/current/tempo-loop.md) had three strict hits in one overlapping passage.*
 
 *Reviewed 2026-12-20 in [#335](https://github.com/DenisSergeevitch/whales2human/pull/335). No discovery changed. [A caller's acceleration across solo codas](theories/failed/caller-acceleration.md) did not improve held-out forecasts of another voice starting within 10 s (gain −0.00856, 3/7 dates).*
