@@ -47129,3 +47129,21 @@ Expect 1/52 vs 0.14286 from rotated directions. The original rule
 recovered 0/171 quiet implants. A post hoc search with joint steering
 found 5/52 vs 0.95202 and recovered 10/171.
 
+## Dolphin pop tempo
+
+[T-2526](../theories/current/dolphin-pop-tempo.md) · [Plan](dolphin-pop-tempo/plan.md) · [Output](dolphin-pop-tempo/output.txt) · [S2526P](../SOURCES.md#s2526p-dolphin-pops)
+
+Python 3.10 or later, nothing else. Put the three files of [inputs.sha256](dolphin-pop-tempo/inputs.sha256) from the [Zenodo record](https://zenodo.org/records/4943486) in one folder, here `$DATA`. All programs but the two recounts check the hashes. No manual steps.
+
+```sh
+python3 -I experiments/dolphin-pop-tempo/score.py --data "$DATA"
+python3 -I experiments/dolphin-pop-tempo/followup.py --data "$DATA"
+python3 -I experiments/dolphin-pop-tempo/check.py "$DATA"
+python3 -I experiments/dolphin-pop-tempo/review_check.py "$DATA"
+python3 -I experiments/dolphin-pop-tempo/posthoc.py --data "$DATA"
+python3 -I experiments/dolphin-pop-tempo/score.py --made-up --data "$DATA" --trials 1000
+```
+
+They take 4, 15, 5 and 35 seconds, then 3 and about 10 minutes, and print `output.txt`, `followup.txt`, `check.txt`, `review_check.txt`, `posthoc.txt` and `made-up.txt` exactly.
+
+Expect 21 trains, 96 pairs of intervals, r = +0.913, following +0.415 against +0.221 by chance (p 0.1137) and `VERDICT: NOT SHOWN`. `followup.py` and `review_check.py` give UNDECIDED once the odd interval of train 14 is repaired, and 16 of 18 trains of two animals where `score.py` prints 15 of 17.

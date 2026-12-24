@@ -3540,3 +3540,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 
 2026-12-23 · [#2121](https://github.com/DenisSergeevitch/whales2human/pull/2121) · No discovery changed. The [quiet-direction audit](theories/failed/quiet-sectors.md) reused selected pairs and missed faint planted trains. It cannot establish a response by an identified whale. The progress bar stays unchanged.
+2026-12-24 · @NikitaZhidkov · [#2526](https://github.com/DenisSergeevitch/whales2human/pull/2526) · No discovery changed. A [check of a published result on male dolphins](theories/current/dolphin-pop-tempo.md) finds that much of their match in tempo (r = 0.91) comes from taking turns. Whether one follows the other inside a train is not shown by the fixed rule, and undecided once one interval that looks like a missed pop is repaired. No sperm whale recordings were used, so the progress bar stays unchanged.
