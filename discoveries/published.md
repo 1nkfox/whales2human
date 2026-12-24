@@ -80,6 +80,8 @@ A stop in coda production is no sign of a reaction by itself. The thesis table g
 
 The t-tests printed in the thesis (Table 5.2) do not follow exactly from its table of bouts (Table 5.1). For the change in codas after own-clan playbacks we get t = −0.31 and the thesis prints −0.47. No test comes near significance either way.
 
+**A measure these playbacks did not test.** In [playbacks to wild dolphins](../theories/current/who-calls.md) two kinds of known caller differed in how long the listener reacted, 49 against 16 s, and not in how soon. The Chile playback counted codas in 15 s windows and compared clans, so it does not speak to this. Dolphins are no evidence about sperm whales.
+
 ## The odds ratio in the WhaleLM preprint
 
 Both versions posted on bioRxiv give three sentences in a row. The first says that most pre-dive calls, those within 15 minutes before a foraging dive, contain `1+1+3/5` codas, the `1+1+3` rhythm in tempo category 5. The second gives the two percentages for exchanges in which every call is of the long `1+1+3` type. The third says that pre-dive call sequences mostly contain a repeated `1+1+3/5` coda and attaches a Fisher exact test, odds ratio 8.94 and p = 8.2e−7. A later version on [OpenReview](https://openreview.net/pdf?id=ppCEqgYXHd) rounds the percentages to 67.4% and 19.6% and attaches the same test to them directly.
