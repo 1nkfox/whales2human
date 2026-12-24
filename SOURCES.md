@@ -2232,6 +2232,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @karasunokami · [#2263](https://github.com/DenisSergeevitch/whales2human/pull/2263) | [T-2263 · Tempo before onset](theories/failed/tempo-before-onset.md) | Reuse [S01](#s01-dominica-dialogues), Sharma et al. 2024, Project CETI and DSWP, pinned dialogue CSV (7228c8e, SHA-256 checked). On the same 13 dates as [T-1866](theories/current/tempo-agreement-scale.md), use REC, Whale, TsTo, nClicks and gaps to partition the near versus far contrast by arrival and role, then test first-gap forecasts from earlier openings. No new encounters or redistribution. |
 | 2026-12-23 | @Anarh2404 · [#2295](https://github.com/DenisSergeevitch/whales2human/pull/2295) | [T-2295 · Front and rear](theories/current/front-rear.md) | Reuse six tables that @abarsegov derived from [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) in [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254), [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522): sideways windows, pairs and minute depths of 2019-2020 and 2017-2018, SHA-256 checked by the program. Range corrected as in [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272), whose corrected tables were read for one check. Coverage of the 2018-2019 depth tables counted. For the addendum, the 2018-2019 tables of @abarsegov in [#2325](https://github.com/DenisSergeevitch/whales2human/pull/2325) were rerun, not copied here. No audio read, no new data. |
 | 2026-12-23 | @maxim-k · [#2307](https://github.com/DenisSergeevitch/whales2human/pull/2307) | [T-2307 · Two voices, two whales](theories/current/two-animals-tempo.md) | Reuse [S19A](#s19a-retagged-deployment), the table of Assayag, Gero, Paradise and Diamant from field recordings of the Dominica Sperm Whale Project, release aab40e2, SHA-256 `17b37605…`, hash checked. Columns `Tag`, `TsTo`, `nClicks`, `ICI1` to `ICI40`, `IPI1` to `IPI40`, `Whale`, `Focal`, `Bout`, `REC` and `guy_coda_type` give tempo, overlap in time, pulse spacing and coda type for 3,527 kept codas. Reuse [S01](#s01-dominica-dialogues), the table of Sharma, Gero and others with Project CETI and the Dominica Sperm Whale Project, revision 7228c8e, SHA-256 `1856c8bf…`, hash checked. Columns `REC`, `TsTo`, `nClicks`, `ICI1` to `ICI28` and `Whale` give the overlap arm only, for 3,454 kept codas. Same recordings as [#1866](https://github.com/DenisSergeevitch/whales2human/pull/1866) and [#2068](https://github.com/DenisSergeevitch/whales2human/pull/2068). The second question of the same PR, on the range of the closeness, reuses the same rows and columns of both tables and adds no input. No new source and no source rows published. |
+| 2026-12-24 | @NikitaZhidkov · [#2603](https://github.com/DenisSergeevitch/whales2human/pull/2603) | [T-2603 · Fives and sixes elsewhere](theories/current/five-six-elsewhere.md) | Reuse Vachon et al. [S28V](#s28v-caribbean-repertoires) v1 (`0fbb7f49…`, sheet `FULL`: date, `FVUnit`, click count, intervals; `LocName` in the review only; clans read from the colours of figure 1) and Hersh et al. [S782M](#s782m-mediterranean-dialects) analyzed codas (`67148f6e…`: date, `socunit`, `dialectname`, `loc`, click count, intervals). Hashes checked. The parent [T-1650](theories/current/count-rhythm.md) used [S02](#s02-pacific-codas), which shares no codas with either. Only group means and counts are published, under the terms of the tables (CC BY 4.0 and CC BY-SA 4.0). No new source. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4560,6 +4561,9 @@ S2 and S3 to extend the EC2 audit to H and X, 2018–19. The reference
 openings are from S01. We derived unit and date means. No call
 sequence or attribution to individual animals from this catalogue.
 
+[T-2603](theories/current/five-six-elsewhere.md) compares the last gap of five- and
+six-click codas in 23 groups of clans EC1 and EC2. Group means only.
+
 ### S28V Caribbean codas
 
 **Order warning.** Rows of 2005 to 2010 in sheet `FULL` are sorted by number of clicks inside recordings (49 of 52 days with 20 calls) and are not in time order. See [T-1459](theories/failed/session-trend.md).
@@ -6801,6 +6805,9 @@ assembly and model-based labels. OSF lists [CC BY-SA 4.0](https://creativecommon
 proportions by file after matching click counts. Same source ID as
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
 No raw rows or coordinates are distributed.
+
+[T-2603](theories/current/five-six-elsewhere.md) compares the last gap of five- and
+six-click codas in seven Greek families. Group means only.
 
 [T-840](theories/current/type-flags.md) compares catalogue type
 agreement within recording files. Reuses the source ID in

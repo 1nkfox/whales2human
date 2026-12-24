@@ -18,4 +18,11 @@ python3 -I experiments/five-six-elsewhere/checks.py "$D/rsos211737_si_002.xlsx" 
 python3 -I experiments/five-six-elsewhere/check.py "$D/rsos211737_si_002.xlsx" "$D/hvj6k.csv"
 ```
 
-Expected: [result.txt](result.txt) with `VERDICT HELD` and link +0.530, [checks.txt](checks.txt), [check.txt](check.txt). Outputs repeat exactly with Python 3.14. Result page: [T-2603](../../theories/current/five-six-elsewhere.md). The group means derive from CC BY 4.0 (Vachon and others 2022) and CC BY-SA 4.0 (Hersh and others 2026) tables.
+The review: a third program written from the plan alone, then attacks chosen after the score (about 80 s). Parts 3 and 4 of the attacks reuse functions of the main program.
+
+```sh
+python3 -I experiments/five-six-elsewhere/review_check.py "$D/rsos211737_si_002.xlsx" "$D/hvj6k.csv"
+python3 -I experiments/five-six-elsewhere/review_attacks.py "$D/rsos211737_si_002.xlsx" "$D/hvj6k.csv"
+```
+
+Expected: [result.txt](result.txt) with `VERDICT HELD` and link +0.530, [checks.txt](checks.txt), [check.txt](check.txt), [review_check.txt](review_check.txt), [review_attacks.txt](review_attacks.txt). Outputs repeat exactly with Python 3.14. Result page: [T-2603](../../theories/current/five-six-elsewhere.md). The group means derive from CC BY 4.0 (Vachon and others 2022) and CC BY-SA 4.0 (Hersh and others 2026) tables.
