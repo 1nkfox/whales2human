@@ -1,10 +1,11 @@
 1. other limits for a double mark: codas, repaired, dropped, near misses (limit to 40 ms) dropped
-   0.1 ms: 154, 2.41 (2.00 to 2.89), 1.99, 2.06
-   1 ms: 154, 2.41 (2.00 to 2.89), 1.99, 2.06
-   2 ms: 155, 2.41 (2.00 to 2.89), 1.99, 2.05
-   5 ms: 185, 2.40 (2.00 to 2.87), 1.90, 1.94
-   10 ms: 231, 2.35 (1.97 to 2.80), 1.80, 1.71
-   20 ms: 337, 2.17 (1.85 to 2.55), 1.44, 1.92
+   (as many near misses as codas are wanted; where too few exist the last two are not comparable)
+   0.1 ms: 154, 2.41 (2.00 to 2.89), 1.99, 2.06 (154 of 348 near misses dropped)
+   1 ms: 154, 2.41 (2.00 to 2.89), 1.99, 2.06 (154 of 348 near misses dropped)
+   2 ms: 155, 2.41 (2.00 to 2.89), 1.99, 2.05 (155 of 347 near misses dropped)
+   5 ms: 185, 2.40 (2.00 to 2.87), 1.90, 1.94 (185 of 317 near misses dropped)
+   10 ms: 231, 2.35 (1.97 to 2.80), 1.80, 1.71 (231 of 271 near misses dropped)
+   20 ms: 337, 2.17 (1.85 to 2.55), 1.44, 1.92 (165 of 165 near misses dropped; NOT COMPARABLE with 337 codas)
 2. repaired in one side only, and codas with a doubled first click taken out
    wearer's codas only 2.47 (2.02 to 3.02)
    other codas only 2.46 (2.02 to 3.00)

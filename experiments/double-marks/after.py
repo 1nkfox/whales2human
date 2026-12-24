@@ -28,6 +28,7 @@ def main(root):
         return dm.fmt(e(b[0]), m.range(b, X, H))
 
     print("1. other limits for a double mark: codas, repaired, dropped, near misses (limit to 40 ms) dropped")
+    print("   (as many near misses as codas are wanted; where too few exist the last two are not comparable)")
     keep = dm.MS
     for ms in (.1, 1, 2, 5, 10, 20):
         dm.MS = int(ms * 10 ** 9)
@@ -36,8 +37,10 @@ def main(root):
         DD = [i for v in dd.values() for i in v]
         rng = np.random.default_rng([dm.SEED, 7])
         r3 = [e(M.fit(dm.draw_near(rng, dd, nn), start=b0)[0][0]) for _ in range(200)]
+        have, used = sum(map(len, nn.values())), len(dm.draw_near(rng, dd, nn))
         print(f"   {ms} ms: {len(DD)}, {ratio(dm.repaired(rows, k)[0])}, {e(M.fit(DD)[0][0]):.2f}, "
-              f"{np.median(r3):.2f}")
+              f"{np.median(r3):.2f} ({used} of {have} near misses dropped"
+              f"{'' if used == len(DD) else '; NOT COMPARABLE with ' + str(len(DD)) + ' codas'})")
     dm.MS = keep
 
     print("2. repaired in one side only, and codas with a doubled first click taken out")

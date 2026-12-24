@@ -91,7 +91,7 @@ All chosen after the score ([program](../../experiments/double-marks/after.py), 
 
 - **Without 2 March 2015**, the day with most codas: repaired 2.39 (1.46 to 3.92), dropped 1.95 (1.10 to 3.43). The number holds. By our rule this part alone is **undecided**, because 1.46 is just below 1.5. The table as listed is no surer there (1.42 to 4.49). *This row was planned.*
 - **Without any other date:** 2.36 to 2.50.
-- **Other limits for a double mark:** the repaired ratio is 2.41 at 0.1 to 2 ms and 2.40 at 5 ms. At 20 ms it is 2.17, but then twice as many codas lose clicks, mostly real ones.
+- **Other limits for a double mark:** the repaired ratio is 2.41 at 0.1 to 2 ms and 2.40 at 5 ms. At 20 ms it is 2.17, but then twice as many codas lose clicks, mostly real ones. At 20 ms the comparison with near misses cannot be used: 337 codas count as doubled, but only 165 near misses are left to drop. So the 1.44 and 1.92 in that row of the output say nothing about inflation. *(Pointed out in review by @DenisSergeevitch.)*
 - **Repaired on one side only:** 2.47 and 2.46.
 - **Copies between tags looked for again after the repair:** 2.39. We had kept T-737's list of codas heard on two tags as it was, which the plan did not say.
 - **The old program of T-737** on a repaired table, with our own second search for double marks: 2.41, the same 961 starts and 255 joint ones.
@@ -127,6 +127,8 @@ It found these faults in the first version of this page. No planned number chang
 - The identical pulse intervals and T-319 were missing.
 - Copied clicks were compared with 55% instead of about 32%.
 - "No click is in excess" was too firm.
+
+@DenisSergeevitch, who rebuilt the main numbers with separate code, asked for the 2.54 to be quoted with the 2.41, for the harder made-up case (1.91) and for the 20 ms row of the [later checks](../../experiments/double-marks/after.txt) to be marked as not comparable. The program now prints how many near misses it dropped. No ratio changed.
 
 ## Run it again
 
