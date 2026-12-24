@@ -126,7 +126,7 @@ def false_alarms(files, way, runs=400):
     met = strangers(day, site, w, z)
     for _ in range(runs):
         fake = np.empty(len(w))
-        for d in set(day):
+        for d in sorted(set(day)):
             i = np.flatnonzero(day == d)
             far = sorted({e for e in day[site == site[i[0]]]} - {d})
             j = np.flatnonzero(day == rng.choice(far, p=(lambda x: x / x.sum())(np.array([w[day == e].sum() for e in far]))))

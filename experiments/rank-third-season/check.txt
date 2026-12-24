@@ -20,8 +20,8 @@ Coverage of 2017-2018, no score
    everyone in the recording: 660 pair-minutes, 21 station-days, median speed of the course 0.86 m/s
    other recordings only: 640 pair-minutes, 18 station-days, median speed of the course 0.81 m/s
 False alarms at the places of 2017-2018
-   everyone in the recording: interval wholly below 0 in 16/400 runs without a rank, mean -0.005, sd 0.076
-   other recordings only: interval wholly below 0 in 18/400 runs without a rank, mean +0.004, sd 0.052
+   everyone in the recording: interval wholly below 0 in 21/400 runs without a rank, mean -0.007, sd 0.078
+   other recordings only: interval wholly below 0 in 25/400 runs without a rank, mean +0.002, sd 0.051
 2019-2020 made worse, real pairs, everyone in the recording (mean and sd of 100)
    speeds agree at 1.00, range error 0%: -0.437 (sd 0.000)
    speeds agree at 1.00, range error 15%: -0.397 (sd 0.052)

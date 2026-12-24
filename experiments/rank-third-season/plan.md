@@ -41,5 +41,7 @@ We expect support, because the plain score is known. Support would add a season 
 
 - **The code finds the published result.** 2019-2020: -0.451 against -0.474 with the course of everyone, -0.506 against -0.474 with other recordings. The tables lack minutes without a speed, so the numbers are not the same.
 - **Already seen there:** real less strangers is -0.657 (-0.778 to -0.413) in the primary reading. In the second it is -0.320 (-0.469 to +0.052), and nothing is left of it without the three heaviest days (+0.056). That is why the primary reading is the one with the course from other recordings.
-- **False alarms** when each day's partners come from another day: 24 of 400 in the primary reading, 12 of 400 in the second, where 10 are expected. The primary interval is too narrow, so an upper end just below 0 is weak.
-- **8 kHz should weaken a rank and not remove it.** With speeds that agree at .65, as measured for the thinned recordings, and ranges off by 0 to 30%, the season 2019-2020 falls from -0.44 to between -0.29 and -0.24, with an sd of .10. The loss in the trial was larger than this explains. We do not know why.
+- **False alarms** when each day's partners come from another day: 25 of 400 in the primary reading, 21 of 400 in the second, where 10 are expected. The primary interval is too narrow, so an upper end just below 0 is weak.
+- **8 kHz should weaken a rank and not remove it.** With speeds that agree at .65, as measured for the thinned recordings, and ranges off by 0 to 30%, the season 2019-2020 falls from -0.44 to between -0.30 and -0.24, with an sd of .10. The loss in the trial was larger than this explains. We do not know why.
+
+*Corrected before the score: the false-alarm counts first read 24 and 12. The program went through the days in a changing order, so its draws did not repeat. The order is fixed now. No rule changed.*
