@@ -6,8 +6,12 @@ Four verification modes (zero imports from s09_buzz_approach.py):
    committed 4 arrival times and relative buoy geometry in experiments/s09-buzz-candidates.tsv
    (all 17 crowd-vetoed buzzes) and experiments/s09-buzz-rejected-pairs.tsv (all 15 rejected
    buzz pairs) using derivative-free Powell cross-checked against Gauss-Newton TRF, and
-   verifies that 15/15 pairs fail at least one frozen gate (0 passing buzz pairs; note P15's
-   shared-arrival exclusion is read from the committed table here).
+   verifies that 15/15 pairs fail at least one frozen gate (0 passing buzz pairs). When the
+   committed click/nav/track window tables exist (s09-buzz-click-windows.tsv.gz,
+   s09-buzz-nav-windows.tsv.gz, s09-buzz-tracks.tsv, s09-buzz-track-nodes.tsv,
+   s09-buzz-windows-searched.tsv), also independently re-verifies all 17 buzzes (including
+   pre-onset quietness and 8-offset crowd vetoes), 297 track fragments, 15 rejected pairs
+   (including P05 and P15), and the 1 non-buzz control row directly from those tables.
 2. --mode raw-audio (direct S09 HDF5 streaming of candidate excerpts, no primary click cache):
    Streams raw 100 kHz Tetra-Top audio, 1 Hz buoy tracks, and SVP casts directly from S09
    for merged [t - 90 s, t + 90 s] windows covering the candidate times. Runs an independent
@@ -28,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import http.client
 import io
@@ -245,12 +250,17 @@ def detect_clicks_independent(x_raw: np.ndarray, t0_s: int, keep_lo: int, keep_h
     return np.asarray(out, dtype=np.float64).reshape(-1, 5)
 
 
-def interp_station(coords: dict[str, np.ndarray], n_sec: int, st: str, t: float) -> np.ndarray:
+def interp_station(coords: dict, n_sec: int, st: str, t: float) -> np.ndarray:
     tt = max(0.0, min(float(n_sec - 1), t))
     lo = int(tt)
     hi = min(lo + 1, n_sec - 1)
     frac = tt - lo
-    return (1.0 - frac) * coords[st][lo] + frac * coords[st][hi]
+    arr = coords[st]
+    if isinstance(arr, dict):
+        if lo not in arr or hi not in arr:
+            raise KeyError(f"Missing sparse nav second {lo} or {hi} for Rec-{st}")
+        return (1.0 - frac) * arr[lo] + frac * arr[hi]
+    return (1.0 - frac) * arr[lo] + frac * arr[hi]
 
 
 def dedup_leading(times: np.ndarray, refractory: float) -> np.ndarray:
@@ -769,6 +779,171 @@ def verify_offline_tables(exp_dir: Path):
     if max_z_err > 1.0 or max_rxy_err > 2.0:
         raise SystemExit("OFFLINE INDEPENDENT RE-SOLVE EXCEEDED TOLERANCE")
     print("PASS offline Powell+TRF and FD-Jacobian verification of all 17 buzzes and 15 rejected pairs.")
+    if (exp_dir / "s09-buzz-click-windows.tsv.gz").exists():
+        verify_offline_windows(exp_dir, cands, pairs, rows)
+
+
+def verify_offline_windows(exp_dir: Path, cands: list[dict], pairs: list[dict], rows: list[dict]):
+    """Mode 1b: Re-verify all 17 buzzes, 8-offset crowd vetoes, 15 rejected pairs, 297 tracks, and 1 control row from committed click/nav/node tables."""
+    dates_rows = [r for r in csv.DictReader((exp_dir / "s09-buzz-approach-dates.tsv").open(), delimiter="\t") if r["split"] == "heldout"]
+    dates_by_d = {r["date"]: r for r in dates_rows}
+    win_rows = list(csv.DictReader((exp_dir / "s09-buzz-windows-searched.tsv").open(), delimiter="\t"))
+    trk_rows = list(csv.DictReader((exp_dir / "s09-buzz-tracks.tsv").open(), delimiter="\t"))
+    node_rows = list(csv.DictReader((exp_dir / "s09-buzz-track-nodes.tsv").open(), delimiter="\t"))
+
+    full_ho = [r for r in win_rows if r["split"] == "heldout" and r["window_kind"] == "full_recording_span"]
+    assert len(full_ho) == 10, f"Expected 10 held-out full_recording_span rows, got {len(full_ho)}"
+    retained_dates = sorted(r["date"] for r in full_ho if int(r["click_cache_retained"]) == 1)
+    unretained_dates = sorted(r["date"] for r in full_ho if int(r["click_cache_retained"]) == 0)
+    assert len(retained_dates) == 4 and len(unretained_dates) == 6
+    for r in full_ho:
+        dr = dates_by_d[r["date"]]
+        assert r["rec_s_start"] == dr["s_start"] and r["rec_s_end"] == dr["s_end"]
+        assert r["n_tracks"] == dr["n_tracks"] and r["n_buzz_raw"] == dr["n_buzz_raw"] and r["n_buzz_4of4"] == dr["n_buzz_4of4"]
+        assert r["chunk_manifest_sha16"] == dr["chunk_manifest_sha16"]
+
+    # Check 297 track fragments match per-date totals
+    trk_counts: dict[str, int] = defaultdict(int)
+    tracks_meta: dict[tuple[str, int], dict] = {}
+    for tr in trk_rows:
+        d, tid = tr["date"], int(tr["track_id"])
+        trk_counts[d] += 1
+        tracks_meta[(d, tid)] = {"id": tid, "t0": float(tr["t0"]), "t1": float(tr["t1"]), "nt": [], "nd": []}
+    assert len(trk_rows) == sum(int(dates_by_d[d]["n_tracks"]) for d in retained_dates)
+    for d in retained_dates:
+        assert trk_counts[d] == int(dates_by_d[d]["n_tracks"]), f"Track count mismatch on {d}"
+
+    for nr in node_rows:
+        key = (nr["date"], int(nr["track_id"]))
+        tracks_meta[key]["nt"].append(float(nr["t_mid"]))
+        tracks_meta[key]["nd"].append([float(nr["d_b"]), float(nr["d_c"]), float(nr["d_d"])])
+    for tr in tracks_meta.values():
+        order = np.argsort(tr["nt"])
+        tr["nt"] = np.asarray(tr["nt"], dtype=np.float64)[order]
+        tr["nd"] = np.asarray(tr["nd"], dtype=np.float64)[order]
+
+    # Load compressed click windows and 1 Hz local buoy coordinates
+    clicks_raw: dict[str, dict[str, list[float]]] = {d: {st: [] for st in STATIONS} for d in retained_dates}
+    with gzip.open(exp_dir / "s09-buzz-click-windows.tsv.gz", "rt", encoding="utf-8") as gf:
+        for r in csv.DictReader(gf, delimiter="\t"):
+            clicks_raw[r["date"]][r["buoy"]].append(float(r["t_s"]))
+    t_kin_by_d = {d: {st: dedup_leading(np.asarray(clicks_raw[d][st], dtype=np.float64), 0.020) for st in STATIONS} for d in retained_dates}
+    t_bz_by_d = {d: {st: dedup_leading(np.asarray(clicks_raw[d][st], dtype=np.float64), 0.015) for st in STATIONS} for d in retained_dates}
+
+    # Verify exported window click counts match window manifest
+    exp_wins = [r for r in win_rows if r["window_kind"] == "exported_buzz_or_ctrl_window"]
+    covered = set()
+    for wr in exp_wins:
+        d = wr["date"]
+        lo, hi = float(wr["win_lo_s"]), float(wr["win_hi_s"])
+        for lbl in wr["covered_ids"].split(","):
+            if lbl:
+                covered.add(lbl)
+        for st in STATIONS:
+            arr = np.asarray(clicks_raw[d][st], dtype=np.float64)
+            cnt = int(np.sum((arr >= lo) & (arr <= hi)))
+            assert cnt == int(wr[f"n_clicks_{st}"]), f"Click count mismatch on {d} {st} [{lo},{hi}]: {cnt} != {wr[f'n_clicks_{st}']}"
+    assert {r["buzz_id"] for r in cands}.issubset(covered), "Not all 17 buzzes covered in window manifest"
+    assert "CTRL1" in covered, "CTRL1 missing from window manifest"
+
+    nav_by_d: dict[str, dict[str, dict[int, np.ndarray]]] = {d: {st: {} for st in STATIONS} for d in retained_dates}
+    with gzip.open(exp_dir / "s09-buzz-nav-windows.tsv.gz", "rt", encoding="utf-8") as gf:
+        for r in csv.DictReader(gf, delimiter="\t"):
+            d, s = r["date"], int(r["t_s"])
+            for st in STATIONS:
+                nav_by_d[d][st][s] = parse_xyz(r[f"buoy_{st.lower()}_xyz"])
+
+    # Verify every one of the 17 buzzes (including the 16 unchecked buzzes) directly from committed clicks & delay curves
+    max_tbz_err = 0.0
+    max_med_err = 0.0
+    for r in cands:
+        d = r["date"]
+        tid = int(r["track_a"])
+        tr = tracks_meta[(d, tid)]
+        t_bz = t_bz_by_d[d]
+        tb_exp = float(r["t_buzz"])
+        te_exp = float(r["t_buzz_end"])
+        s0_rec = float(dates_by_d[d]["s_start"])
+        s1_rec = float(dates_by_d[d]["s_end"])
+        t_lo = max(s0_rec, tr["t0"] - 20.0)
+        t_hi = min(s1_rec, tr["t1"] + 20.0)
+        h3 = match_symmetric_ind(t_bz, tr, t_lo, t_hi, np.zeros(3), min_st=3)
+        h4 = match_symmetric_ind(t_bz, tr, t_lo, t_hi, np.zeros(3), min_st=4)
+        runs3 = find_fast_runs_ind(h3, ici_max=0.20, min_gaps=5)
+        runs4 = find_fast_runs_ind(h4, ici_max=0.20, min_gaps=5)
+        hit = min((x for x in runs3 if abs(x[0] - tb_exp) <= 0.05), key=lambda x: abs(x[0] - tb_exp))
+        b0, b1, ng, medici, minici = hit
+        max_tbz_err = max(max_tbz_err, abs(b0 - tb_exp), abs(b1 - te_exp))
+        max_med_err = max(max_med_err, abs(medici - float(r["med_ici"])), abs(minici - float(r["min_ici"])))
+        assert ng == int(r["n_gaps"]), f"{r['buzz_id']} n_gaps mismatch: {ng} != {r['n_gaps']}"
+        pre = h3[(h3 >= b0 - 15.0) & (h3 <= b0 - 1.0)]
+        pre_fast = int(np.sum(np.diff(pre) < 0.20)) if len(pre) > 1 else 0
+        assert pre_fast == int(r["pre_fast_cnt"]) and pre_fast < 5, f"{r['buzz_id']} pre_fast mismatch"
+        is_4 = int(any(not (r1 < b0 - 1.0 or r0 > b1 + 1.0) for r0, r1, _, _, _ in runs4))
+        assert is_4 == int(r["is_4of4"]), f"{r['buzz_id']} is_4of4 mismatch"
+        tier = 4 if is_4 else 3
+        max_veto_run = 0
+        for off in OFF_VETO_GRID:
+            oh = match_symmetric_ind(t_bz, tr, b0 - 2.0, b1 + 2.0, off, min_st=tier)
+            if len(oh) > 1:
+                gs = np.diff(oh)
+                cur = 0
+                for g in gs:
+                    if g < 0.20:
+                        cur += 1
+                        max_veto_run = max(max_veto_run, cur)
+                    else:
+                        cur = 0
+        assert max_veto_run == int(r["crowd_veto_max_run"]) and max_veto_run < 4, (
+            f"{r['buzz_id']} crowd_veto_max_run mismatch: {max_veto_run} != {r['crowd_veto_max_run']}"
+        )
+    assert max_tbz_err < 1e-4 and max_med_err < 1e-4
+
+    # Re-evaluate all 15 rejected pairs directly from committed clicks, 1 Hz local nav, and delay curves
+    rej_msgs = {}
+    for pr in pairs:
+        d = pr["date"]
+        n_sec = int(dates_by_d[d]["s_end"])
+        res, status = evaluate_pair_ind(
+            nav_by_d[d],
+            n_sec,
+            float(pr["c_med"]),
+            t_kin_by_d[d],
+            tracks_meta[(d, int(pr["track_a"]))],
+            tracks_meta[(d, int(pr["track_b"]))],
+            float(pr["t_buzz"]),
+        )
+        assert res is None, f"Pair {pr['pair_id']} unexpectedly passed from committed click windows!"
+        rej_msgs[pr["pair_id"]] = status
+    assert rej_msgs["P05"].startswith("b_pre_unstable(span=12.4<15)"), f"Unexpected P05 status: {rej_msgs['P05']}"
+    assert rej_msgs["P15"] == "shared_click(Rec-D)", f"Unexpected P15 status: {rej_msgs['P15']}"
+
+    # Re-evaluate the 1 matched non-buzz control row directly from committed click/nav/node tables
+    ctrl_rows = [r for r in rows if r["kind"] == "nonbuzz"]
+    assert len(ctrl_rows) == 1
+    cr = ctrl_rows[0]
+    d = cr["date"]
+    cres, cstatus = evaluate_pair_ind(
+        nav_by_d[d],
+        int(dates_by_d[d]["s_end"]),
+        float(dates_by_d[d]["c_med"]),
+        t_kin_by_d[d],
+        tracks_meta[(d, int(cr["track_a"]))],
+        tracks_meta[(d, int(cr["track_b"]))],
+        float(cr["t_buzz"]),
+    )
+    assert cres is not None, f"Control row failed from committed click windows: {cstatus}"
+    dv_err = abs(cres["dv_close"] - float(cr["dv_close"]))
+    dist_err = abs(cres["dist_ab"] - float(cr["dist_ab"]))
+    assert dv_err < 1e-4 and dist_err < 0.05
+
+    print(
+        f"OFFLINE CLICK-WINDOW CHECK: retained_dates={len(retained_dates)}/10 unretained_zero_buzz_dates={len(unretained_dates)}/10 "
+        f"tracks={len(trk_rows)} buzzes_verified=17/17 (max_dt={max_tbz_err:.6f}s, max_dici={max_med_err:.6f}s) "
+        f"rejected_pairs=15/15 (P05={rej_msgs['P05']}, P15={rej_msgs['P15']}) "
+        f"control_dv_err={dv_err:.6f} m/s control_dist_err={dist_err:.4f} m control_turn_3d={cres['turn_3d_deg']:.2f} deg"
+    )
+    print("PASS offline click-window verification of all 17 buzzes, 8-offset crowd vetoes, 15 rejected pairs, and 1 control row.")
 
 
 def merge_intervals(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
