@@ -1,6 +1,6 @@
 # Does one view's top-two probability gap predict a changed winner?
 
-Exploratory for @alitsvin after audiocenter 4d7d8ba98. That cross
+Exploratory for @alitsvin after audiocenter 46bd0c7b6. That cross
 used common detected slots, unavailable from one channel. [#1446](id-margin.md)
 compared lag-peak margins with label precision. Here evaluate model
 probability differences against disagreement without test identity.
@@ -26,4 +26,4 @@ positive AUC and quota gains in both directions and models
 including every supported omission before preferring gap. No
 threshold tuning, accuracy or real-time claims.
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiomargin.py ../inputs`.
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiomargin.py ../inputs`.

@@ -37,12 +37,12 @@ evidence of identity.
 
 ## Replay and scope
 
-[Plan 766e4adcb](id-audiomargin-plan.md) · [Code](id_audiomargin.py)
+[Plan 9bc6d8ee8](id-audiomargin-plan.md) · [Code](id_audiomargin.py)
 · [Eligibility](id-audiomargin-inventory.csv) · [View scores](id-audiomargin-scores.csv)
 · [AUC, quotas, episodes and omissions](id-audiomargin-summary.csv)
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiomargin.py ../inputs`
-with S01/S07, S19A and sibling research-id-audiocenter 4d7d8ba98.
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiomargin.py ../inputs`
+with S01/S07, S19A and the included [center inventory](id-audiocenter-inventory.csv). Use the same S19A file as in [the episode audit](id-audiopauses.md), here named `../inputs/S19A/dswp-2014-2016-retagged-maor-2025.csv`.
 Credit Sharma et al., Paradise et al., Assayag et al. and DSWP.
 Use [#2130](id-blockreject.md) on the 231 earlier 2005 clips.
 Unlike the prior crossed analysis, each waveform uses its own

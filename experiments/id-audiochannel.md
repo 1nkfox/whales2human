@@ -43,6 +43,8 @@ Crops can overlap, and each cohort covers one date.
 
 [Overlap and episode audit](id-audiopauses.md) places the 172 crops in 11 episodes. Forced winners change in five episodes with full features and eight with profile alone. Each threshold change is confined to a single episode.
 
+[Independent peak detection](id-audiomargin.md) gives six full and 18 profile changes. With 35 reviews per direction the top-two gap misses one more full-model change than maximum probability, and ties it on profile.
+
 ## Replay
 
 [Plan c66cc74e8](id-audiochannel-plan.md) · [Code](id_audiochannel.py)

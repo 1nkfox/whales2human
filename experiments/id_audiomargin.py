@@ -72,7 +72,7 @@ st.verify(root)
 cs = st.load_rows(root/st.S19A_NAME)
 st.clusters(cs)
 clusters = {i:r['cluster'] for i,r in st.join_clips(cs)}
-original = br.read(here.parent.parent/'research-id-audiocenter/experiments/id-audiocenter-inventory.csv',
+original = br.read(here/'id-audiocenter-inventory.csv',
                    'a4132dabefc7c7765ca6ac7088e08ec52e086778bd661c821cba142e548e318f')
 old = {int(r['clip']) for r in original if r['reason']=='used'}
 inventory,queries,selected = [],[],[]
