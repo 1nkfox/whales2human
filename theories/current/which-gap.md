@@ -81,7 +81,7 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 
 **Nearly all eastern families do it.** The table has 17 unit labels in the east, and 16 of them have calls of these types. In 15 they are more than half of the four-click calls. *Casper* has 3 of 34 and *Lakon* 0 of 47.
 
-**The low share of 2019 is no sign of a change.** From 2005 to 2014 the types 47 and 49 are 59 to 93% of the eastern four-click calls of a year, in 2019 only 8 of 77. But 2019 is three days, two with *Lakon* and one with *Zante*. Four earlier days also have 7% or less. Zante fell from 20 of 22 to 8 of 30, one day in 2008 against one in 2019. On that day of 2019 the fast and the slow form stand side by side in two recordings.
+**The low share of 2019 is no sign of a change.** From 2005 to 2014 the types 47 and 49 are 59 to 93% of the eastern four-click calls of a year, in 2019 only 8 of 77. But 2019 is three days, two with *Lakon* and one with *Zante*. Four earlier days also have 7% or less. Zante fell from 20 of 22 to 8 of 30, one day in 2008 against one in 2019. That day of 2019 has two recordings half an hour apart. The first holds 22 four-click calls and none is fast, the second 8 and all are fast. Whether the same whales changed over or others came, the table does not say.
 
 **The close triple is not unique.** Calls of four to ten clicks that begin with two gaps under 50 ms are 1,156 of 2,427 off Greece and 29 of 2,434 in the west. In the Pacific they are 441 of 1,494 in the clan *RI* and 153 of 1,960 in *PALI*, and 0 of 1,977 in *PO*. Only the calls of four clicks can be set beside the eastern form, see above.
 

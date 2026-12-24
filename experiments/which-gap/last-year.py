@@ -26,3 +26,5 @@ t = defaultdict(list)
 for r in rows:
     if r["nclicks"] == "4": t["%s-%02d-%02d" % (r["year"], int(r["month"]), int(r["day"]))].append(close(r))
 print("  " + " ".join("%s:%.2f" % (k, st.mean(v)) for k, v in sorted(t.items()) if len(v) >= 5))
+print("Zante 2019, four-click calls by recording: " + "; ".join("%s %s" % (f, dict(c)) for f, c in sorted(
+    (f, Counter(r["codatype"] for r in rows if r["file"] == f and r["nclicks"] == "4")) for f in {r["file"] for r in rows if r["socunit"] == "Zante" and r["year"] == "2019" and r["nclicks"] == "4"})))
