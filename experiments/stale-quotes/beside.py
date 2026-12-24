@@ -25,22 +25,17 @@ rows, checked = [], 0
 for path, blob in sorted(today.items()):
     if path != "README.md" and path not in pages:
         continue
-    lines = text[blob].split("\n")
-    for k, line in enumerate(lines, 1):
-        for s in sentences(line):
-            to = {target(p, path) for p in re.findall(r"\]\(([^)#\s]+\.md)", s)} & pages
-            to |= {one[n] for n in re.findall(r"/pull/(\d+)", s) if n in one}
-            to -= {path}
-            if len(to) != 1:
-                continue
-            q = next(iter(to))
-            for v, d, percent in dict.fromkeys(numbers(s)):
-                if stands(v, d, percent, have(today[q])):
-                    checked += 1
-                    if not stands(v, d, percent, live(q)):
-                        clean = " ".join(re.sub(r"\]\([^)]*\)", "]", s).split())
-                        at = next(i for i, x in enumerate(text[today[q]].split("\n"), 1) if stands(v, d, percent, [y[0] for y in numbers(x, True)]))
-                        rows.append([hashlib.sha256(f"{path} {q} {v}".encode()).hexdigest()[:8], path, k, q, at, f"{v:.{d}f}" + ("%" if percent else ""), clean[:900]])
+    for k, s, to in quotes(path, text[blob]):
+        if len(to) != 1:
+            continue
+        q = next(iter(to))
+        for v, d, percent in dict.fromkeys(numbers(s)):
+            if stands(v, d, percent, have(today[q])):
+                checked += 1
+                if not stands(v, d, percent, live(q)):
+                    clean = " ".join(re.sub(r"\]\([^)]*\)", "]", s).split())
+                    at = next(i for i, x in enumerate(text[today[q]].split("\n"), 1) if stands(v, d, percent, [y[0] for y in numbers(x, True)]))
+                    rows.append([hashlib.sha256(f"{path} {q} {v}".encode()).hexdigest()[:8], path, k, q, at, f"{v:.{d}f}" + ("%" if percent else ""), clean])
 out = csv.writer(sys.stdout, lineterminator="\n")
 out.writerow(["id", "from", "line", "to", "to_line", "number", "sentence"])
 for r in sorted(rows):

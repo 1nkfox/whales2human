@@ -24,13 +24,10 @@ rows = []
 for path, blob in sorted(today.items()):
     if path != "README.md" and path not in pages:
         continue
-    for k, line in enumerate(text[blob].split("\n"), 1):
-        for s in sentences(line):
-            to = {target(p, path) for p in re.findall(r"\]\(([^)#\s]+\.md)", s)} & pages
-            to |= {one[n] for n in re.findall(r"/pull/(\d+)", s) if n in one}
-            for q in sorted((to - {path}) & set(noted)):
-                clean = " ".join(re.sub(r"\]\([^)]*\)", "]", s).split())
-                rows.append([hashlib.sha256(f"{path} {q} {clean}".encode()).hexdigest()[:8], path, k, q, noted[q][0], clean[:900]])
+    for k, s, to in quotes(path, text[blob]):
+        for q in sorted(to & set(noted)):
+            clean = re.sub(r"\]\([^)]*\)", "]", s)
+            rows.append([hashlib.sha256(f"{path} {q} {clean}".encode()).hexdigest()[:8], path, k, q, noted[q][0], clean])
 for r in sorted(rows):
     out.writerow(r)
-print("pages with a note:", len(noted), "sentences that point to them:", len(rows), "from pages:", len({r[1] for r in rows}), file=sys.stderr)
+print("pages with a note:", len(noted), "of them pointed to:", len({r[3] for r in rows}), "sentences that point to them:", len(rows), "from pages:", len({r[1] for r in rows}), file=sys.stderr)

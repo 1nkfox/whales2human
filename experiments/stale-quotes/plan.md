@@ -95,3 +95,33 @@ Part 2 drew 300 of 1,122 sentences and found two out of date. A list for the aut
 **Reading:** in groups by the quoted page. First its correction notes, then all sentences that point to it. The marks are those of part 2. If a note could touch a sentence, the page itself is read, and every *stale* is read a second time from both full pages.
 
 **Prediction 7:** 2 to 10 of the 822 are stale. **Prediction 8:** at most one of these carries a conclusion that does not survive.
+
+## Part 6, added 2026-12-24 after the review of #2625, before its sentences were read
+
+@DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/2625) that `search.py` cut a sentence at every line break, while this plan calls a quote one sentence. Many rows held a fragment such as "[#865]" and were marked *no result*, though the whole sentence states one. All parts used the same splitter.
+
+**Repair:** wrapped lines are joined to one paragraph, list item or quotation before the split. A full stop after "al.", "Fig.", "e.g." and the like or after an initial ends no sentence. Commit read: still `b27cca952`. The line given is that of the first link.
+
+**What changes, counted before reading:** part 2 and 5 together have 1,120 sentences on the same 152 target pages (178 have a note, 26 of them are pointed to by nobody). 677 are the same as before and keep their marks. **443 are new texts and are all read again,** whatever the mark of their fragment was. Part 1: 1,640 numbers in 811 quotes, one new suspect. Part 3: 11 new rows. Part 4: 225 sentences, 93 of them new texts. All new rows are read. While the splitter was tested, seven of the 443 were printed.
+
+**Reading and marks** as in parts 1 to 5. Every *stale* and *misquote* is read a second time from both full pages.
+
+**Prediction 9:** 100 to 250 of the 443 state a result. **Prediction 10:** 0 to 4 further places are out of date. **Prediction 11:** at most two misquotes in part 4.
+
+The draw of 300 in part 2 was made from the cut rows. It has no use any more, since all sentences are read, and its share is not reported again.
+
+## When the parts were written and read
+
+A correction: the header of the report said that each part was committed before its reading. From the log of the session, 24 December, UTC+2:
+
+| Time | Step |
+| --- | --- |
+| 12:46:15 | The ten suspects of part 1 printed and read |
+| 12:47:39 | Plan of part 2 committed |
+| 12:47:42 to 12:48:07 | The 300 sentences of part 2 printed in four pieces and read once |
+| 12:48:31 | Plan of part 3 committed. Its first line says "after reading parts 1 and 2". That means this first pass |
+| 12:48:39 | The 21 rows of part 3 printed |
+| 12:49:27 to 12:50:06 | 300 sentences again, the cut ones in their context, and the pages behind doubtful ones |
+| 12:50:32 | Marks of parts 1 to 3 written |
+
+So the plan of part 2 came before its reading, and the plan of part 3 before its search, but between the first pass and the marks of part 2.

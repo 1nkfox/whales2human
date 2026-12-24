@@ -88,12 +88,59 @@ def stands(v, d, percent, have):
     return any(abs(w - x) <= .5 * 10 ** -k + 1e-9 for x, k in tries for w in have)
 
 
+SHORT = re.compile(r"(?:\b(?:al|e\.g|i\.e|vs|cf|ca|approx|Fig|Figs|No|Nos|Eq|St|Dr|pp?)|\b[A-Z])\.$")
+STARTS = re.compile(r"\s*(?:[-*+] |\d+[.)] |#|<|!\[)")
+
+
+def blocks(s):
+    """Paragraphs, list items, headings and table rows as (first line, text). A wrapped paragraph is one block, its line breaks stay."""
+    block, first, code = [], 0, False
+    for k, line in enumerate(s.replace("\r", "").split("\n"), 1):
+        bare = re.sub(r"^\s*>\s?", "", line)
+        fence = bare.lstrip().startswith("```")
+        alone = code or fence or bare.lstrip().startswith(("|", "#"))
+        if block and (alone or not bare.strip() or STARTS.match(bare)):
+            yield first, "\n".join(block)
+            block = []
+        code ^= fence
+        if alone:
+            yield k, bare
+        elif bare.strip():
+            if not block:
+                first = k
+            block.append(bare)
+            if line.endswith(("  ", "\\")):
+                yield first, "\n".join(block)
+                block = []
+    if block:
+        yield first, "\n".join(block)
+
+
 def sentences(s):
-    for line in s.split("\n"):
-        if line.lstrip().startswith("|"):
-            yield line
-        else:
-            yield from re.split(r"(?<=[.!?])[*_)]*\s+(?=[A-Z*\[_(])", line)
+    """Every sentence or table row as (line, text). A sentence may run over several lines. Until the review of #2625 it was cut at each line break."""
+    for k, block in blocks(s):
+        if block.lstrip().startswith("|"):
+            yield k, block
+            continue
+        at = 0
+        for m in list(re.finditer(r"(?<=[.!?])[*_)]*\s+(?=[A-Z*\[_(])", block)) + [None]:
+            end = m.start() if m else len(block)
+            if m and SHORT.search(block[at:end]):
+                continue
+            yield k + block[:at].count("\n"), block[at:end]
+            at = m.end() if m else end
+
+
+def quotes(path, s):
+    """(line of the first link, the sentence on one line, the pages it points to) for every sentence of a page."""
+    for k, x in sentences(s):
+        to, line = set(), k
+        for m in re.finditer(r"\]\(([^)#\s]+\.md)|/pull/(\d+)", x):
+            q = target(m[1], path) if m[1] else one.get(m[2], "")
+            if q in pages and q != path:
+                line = line if to else k + x[:m.start()].count("\n")
+                to.add(q)
+        yield line, " ".join(x.split()), to
 
 
 pr = collections.defaultdict(set)
@@ -121,33 +168,29 @@ rows = []
 for path, blob in sorted(today.items()):
     if path != "README.md" and not result(path):
         continue
-    lines = text[blob].split("\n")
-    own = [x[0] for line in lines for s in sentences(line) if "](" not in s for x in numbers(s, True)]
-    for k, line in enumerate(lines, 1):
-        for s in sentences(line):
-            to = {target(p, path) for p in re.findall(r"\]\(([^)#\s]+\.md)", s)} & pages
-            to |= {one[n] for n in re.findall(r"/pull/(\d+)", s) if n in one}
-            to -= {path}
-            found = numbers(s)
-            if len(to) != 1 or not found:
+    said = list(quotes(path, text[blob]))
+    own = [x[0] for _, s, _ in said if "](" not in s for x in numbers(s, True)]
+    for k, s, to in said:
+        found = numbers(s)
+        if len(to) != 1 or not found:
+            continue
+        q = next(iter(to))
+        count["quotes"] += 1
+        for v, d, percent in dict.fromkeys(found):
+            count["numbers"] += 1
+            if stands(v, d, percent, have(today[q])):
+                count["stand today"] += 1
                 continue
-            q = next(iter(to))
-            count["quotes"] += 1
-            for v, d, percent in dict.fromkeys(found):
-                count["numbers"] += 1
-                if stands(v, d, percent, have(today[q])):
-                    count["stand today"] += 1
-                    continue
-                if stands(v, d, percent, own):
-                    count["own number"] += 1
-                    continue
-                old = [(t, i) for i, t in main[key(q)].items() if i != today[q] and stands(v, d, percent, have(i))]
-                early = [i for i in ever[key(q)] - set(main[key(q)]) if stands(v, d, percent, have(i))]
-                kind = "main" if old else "unmerged" if early else "never"
-                count[kind] += 1
-                if kind != "never":
-                    ident = hashlib.sha256(f"{path} {q} {v}".encode()).hexdigest()[:8]
-                    rows.append([ident, path, k, q, f"{v:.{d}f}" + ("%" if percent else ""), kind, (max(old)[1] if old else sorted(early)[0])[:12], " ".join(s.split())[:900]])
+            if stands(v, d, percent, own):
+                count["own number"] += 1
+                continue
+            old = [(t, i) for i, t in main[key(q)].items() if i != today[q] and stands(v, d, percent, have(i))]
+            early = [i for i in ever[key(q)] - set(main[key(q)]) if stands(v, d, percent, have(i))]
+            kind = "main" if old else "unmerged" if early else "never"
+            count[kind] += 1
+            if kind != "never":
+                ident = hashlib.sha256(f"{path} {q} {v}".encode()).hexdigest()[:8]
+                rows.append([ident, path, k, q, f"{v:.{d}f}" + ("%" if percent else ""), kind, (max(old)[1] if old else sorted(early)[0])[:12], s])
 for r in sorted(rows):
     out.writerow(r)
 print(dict(count), "pages", len(pages), "pull requests with one page", len(one), file=sys.stderr)
