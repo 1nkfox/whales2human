@@ -1,0 +1,23 @@
+# T-2691 · Does a known caller's coda predict a listener's next dive?
+
+**Status: proposed and untested.** No candidate-source data have been accessed or scored. The new-data leads in [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) remain pending.
+
+## Hypothesis
+
+Among sperm whales near the surface, a coda with a verified direct arrival from an independently identified caller may improve prediction of the recipient's next sustained dive beyond the recipient's recent movement and shared recording conditions. The proposed outcome is a crossing of 30 m with a sustained depth increase within 120 seconds. This is a forecast hypothesis; a positive result would not establish that the recipient heard the call or that it caused the dive.
+
+## Why this test follows the existing work
+
+- [T-2642 / #2642](https://github.com/DenisSergeevitch/whales2human/pull/2642) tested movement after another whale's coda on S19A/S06, but the caller was not independently known and the Dominica encounters are spent.
+- [#2627](https://github.com/DenisSergeevitch/whales2human/pull/2627), [#2637](https://github.com/DenisSergeevitch/whales2human/pull/2637), and [#2655](https://github.com/DenisSergeevitch/whales2human/pull/2655) cover call timing, repetition, and a planned next-click shift. They do not test a recipient's sustained movement after a verified arrival from a known caller.
+- [#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595) shows why local role numbers cannot establish persistent identity. [#2681](https://github.com/DenisSergeevitch/whales2human/pull/2681), [#2657](https://github.com/DenisSergeevitch/whales2human/pull/2657), and [#2578](https://github.com/DenisSergeevitch/whales2human/pull/2578) motivate controls that keep timing patterns from standing in for caller identity or coupling.
+
+## Planned test
+
+The [frozen plan](../../experiments/known-caller-dive/plan.md) requires independent caller/recipient identity support, verified direct arrival, timing uncertainty at most one second, continuous recipient movement, matched no-coda windows, encounter-held-out Brier scores, and shifted-coda controls. It excludes the reused S19A/S06 Dominica encounters. It also sets minimum coverage and stopping rules before outcomes are inspected.
+
+## Evidence and next step
+
+No independent encounter, event count, score, or result is available. The Alaska and Saya de Malha leads in [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) are access leads, not data in hand. Proceed only if permitted new records satisfy the identity, arrival, clock, coverage, and sample-size gates in the plan; otherwise report the coverage stop. No discovery or progress check changes on this proposal.
+
+Owner: @weals-theater · [https://github.com/DenisSergeevitch/whales2human/pull/2691](https://github.com/DenisSergeevitch/whales2human/pull/2691)
