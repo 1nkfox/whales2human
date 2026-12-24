@@ -185,6 +185,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1036 · Can the absolute waits rule out a planned power target?](sign-ceiling.md) | Test support before revealing pilot signs. No population or field inference. |
 | [T02 · Shorter-wait calibration](wait-count-power.md) | No sample size recommended: 4/24 null scenarios exceeded the stop. Calibrate the complete test on simulated encounters with shared conditions and missing follow-up. |
 | [T02 · Brief replies](backchannel.md) | Verify short endings on paired tags and compare within prior rhythms. |
+| [T02 · Projected collisions](projected-clash.md) | Compare projected collisions with near misses on paired tags. |
 | [T02 · Interleaved pairs](interleaved.md) | Distinguish shared order from two conversations after a skipped turn. |
 | [T02 · Skipped turns](skipped-turn.md) | Test all returns on four localized tracks regardless of order. |
 | [T02 · Joint acceleration](conductor.md) | Test a prespecified leader on independent localized trios. |

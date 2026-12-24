@@ -3567,6 +3567,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 by @ERuban in [#2102](https://github.com/DenisSergeevitch/whales2human/pull/2102). No discovery changed. [Matching the order of two gaps](experiments/who-next/README.md) lost to history. Keeping only consecutive clear choices guarantees the first hit. This is a selection effect, not a listener finding.*
 
+*Reviewed 2026-12-20 in [#245](https://github.com/DenisSergeevitch/whales2human/pull/245). No discovery changed. The [projected collision test](theories/current/projected-clash.md) was inconclusive.*
+
 *Reviewed 2026-12-20 in [#282](https://github.com/DenisSergeevitch/whales2human/pull/282). No discovery changed. The [interleaved pair test](theories/current/interleaved.md) had only two short runs of hits.*
 
 *Reviewed 2026-12-20 in [#290](https://github.com/DenisSergeevitch/whales2human/pull/290). No discovery changed. The [skipped turn check](theories/current/skipped-turn.md) found seven bypasses on two dates.*
