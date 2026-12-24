@@ -46,7 +46,7 @@ Off California [the same was seen](https://github.com/DenisSergeevitch/whales2hu
 ## Weak points
 
 - The paces of all these whales had been used for other questions, though never against the number of whales by themselves. For the Atlantic we had seen that this number hardly changes how alike two whales are.
-- The new hours of 2018 lie between the first ones, partly with the same groups. Most whales of the main test are from that season.
+- The new hours of 2018 lie between the first ones, partly with the same groups. **27 of the 52 test days of that season are days of the first files too, with 64% of its whales.** Added after the score, without those dates: -4.1% (-6.0 to -2.9), 449 whales on 72 days, and -6.5% (-10.8 to -2.1) for the 124 with nobody else at the same time ([output](../experiments/crowd-pace/shared-days.txt)). So the shared dates do not carry the result. @DenisSergeevitch asked for this and found the same.
 - Off the coast it is no steady rise: one companion makes as much difference as eight.
 - "Whales around" means whales we heard. One whale can be counted twice when it dives again.
 - Nobody was seen. Which whales are large males is a guess from their slow clicks.

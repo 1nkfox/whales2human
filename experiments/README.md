@@ -18949,6 +18949,7 @@ Earlier version (before review correction 1; omitted views not read): 2 flagged 
 ```sh
 cd experiments/crowd-pace
 python3 crowd.py score
+python3 shared_days.py
 python3 recount.py
 python3 after.py
 python3 figure.py
