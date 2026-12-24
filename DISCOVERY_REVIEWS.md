@@ -2269,6 +2269,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2225](https://github.com/DenisSergeevitch/whales2human/pull/2225). No discovery changed. [T-2225](theories/current/id-ipilink.md) Only eight correct singleton links remained within 0.25 ms. Hiding the partner gave 14 false links.*
 
+*Reviewed 2026-12-23 in [#2202](https://github.com/DenisSergeevitch/whales2human/pull/2202). No discovery changed. [T-2202](theories/current/id-reviewtime.md) March failed one cluster omission, and neither peak count nor audio duration measures human review time.*
+
 *Reviewed 2026-12-22 in [#1468](https://github.com/DenisSergeevitch/whales2human/pull/1468). No discovery changed. [T-1468](theories/current/id-stream.md) Too few disagreements to test arbitration.*
 
 *Reviewed 2026-12-22 in [#1075](https://github.com/DenisSergeevitch/whales2human/pull/1075). No discovery changed. [T-1075](theories/current/calf-practice.md) could not distinguish development from ordinary repetition in one juvenile.*
