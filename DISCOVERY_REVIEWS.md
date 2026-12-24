@@ -1883,6 +1883,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1395](https://github.com/DenisSergeevitch/whales2human/pull/1395). No discovery changed. [T-1395](theories/failed/id-waveform.md) No reliable gain for these features.*
 
+*Reviewed 2026-12-23 in [#2155](https://github.com/DenisSergeevitch/whales2human/pull/2155). No discovery changed. [T-2155](theories/failed/id-phasebank.md) The gate did not transfer to May.*
+
 *Reviewed 2026-12-22 in [#1648](https://github.com/DenisSergeevitch/whales2human/pull/1648). No discovery changed. [T-1648](theories/failed/id-delayfusion.md) Recall was 29.6% and 138/1,267 masked queries received false calls.*
 
 *Reviewed 2026-12-22 in [#1486](https://github.com/DenisSergeevitch/whales2human/pull/1486). No discovery changed. [T-1486](theories/failed/id-window.md) Both precision and recall missed the planned targets.*
@@ -1986,6 +1988,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1067](https://github.com/DenisSergeevitch/whales2human/pull/1067). No discovery changed. [T-1067](theories/failed/spectrum-phase.md) — Recent motion was tested against caller labels. No listener claim follows.*
 
 *Reviewed 2026-12-21 in [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068). No discovery changed. In [remote join](theories/current/remote-join.md), T-737's joining excess was scored on the CETI 2022–23 remote recordings with T-1056's pulse-interval listeners. The result is inconclusive: no detectable excess (HR 1.11, profile 0.69–1.76; the interval still allows up to 1.76), while the same fit shows the shortage after coda ends (HR 0.45, 0.25–0.77). Post hoc checks after an internal review show that each of four other treatments of unknown codas lowers the HR, so the verdict is the outcome most favourable to joining among them. Listener identity is inferred, and missed overlapping codas, which T-129's CETI23 overlap deficit (0.794) is consistent with, could hide joining; that rival is not excluded. (Earlier version of this entry: "inconclusive under the frozen rule, with no sign of the excess".) On the 2018 tags, the same audio cue screen leaves T-737's excess at HR 1.08 on only 6 starts (@abarsegov, post hoc), so the remote contrast may come from which onsets the screen admits.*
+
+*Reviewed 2026-12-23 in [#2154](https://github.com/DenisSergeevitch/whales2human/pull/2154). No discovery changed. [T-2154](theories/failed/id-hydrohold.md) June met the planned criteria but May failed. The timing check cannot establish identity.*
 
 *Reviewed 2026-12-22 in [#1631](https://github.com/DenisSergeevitch/whales2human/pull/1631). No discovery changed. [T-1631](theories/failed/id-lagtag.md) All three inputs failed the outsider and precision targets.*
 

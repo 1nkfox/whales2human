@@ -1156,6 +1156,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @alitsvin · [#2137](https://github.com/DenisSergeevitch/whales2human/pull/2137) | [T-2137](theories/failed/id-crosswindow.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Split 2005 queries into two windows against the Jan 23 gallery. |
 | 2026-12-22 | @alitsvin · [#1510](https://github.com/DenisSergeevitch/whales2human/pull/1510) | [T-1510](theories/failed/id-response.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Keep click anchors and fitted coefficients fixed on six dates. |
 | 2026-12-22 | @alitsvin · [#1395](https://github.com/DenisSergeevitch/whales2human/pull/1395) | [T-1395](theories/failed/id-waveform.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Match mono clips to the catalogue and compare timing and spectral models on held-out dates. |
+| 2026-12-23 | @alitsvin · [#2155](https://github.com/DenisSergeevitch/whales2human/pull/2155) | [T-2155](theories/failed/id-phasebank.md) | Reuse Jankauskaite et al. [S2149H](https://github.com/alitsvin/whales2human/blob/dd95d5d45/SOURCES.md#s2149h-hydromoth-paired-deployments), [S2151H](https://github.com/alitsvin/whales2human/blob/a32f07df5/SOURCES.md#s2151h-hydromoth-next-minute-pairs) and [S2154H](https://github.com/alitsvin/whales2human/blob/62e4d7da3/SOURCES.md#s2154h-hydromoth-later-windows), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Search around all candidate peaks without time labels and audit agreement against fixed and local offsets. |
 | 2026-12-22 | @alitsvin · [#1648](https://github.com/DenisSergeevitch/whales2human/pull/1648) | [T-1648](theories/failed/id-delayfusion.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Combine SAV acoustic evidence with BLE delay flags. |
 | 2026-12-22 | @alitsvin · [#1486](https://github.com/DenisSergeevitch/whales2human/pull/1486) | [T-1486](theories/failed/id-window.md) | Reuse Gubnitsky et al. [S04](#s04-may-recordings) and Project CETI, DSWP and Haifa [S62R](#s62r-remote-codas). Hold out two recording groups to generate training windows. |
 | 2026-12-22 | @alitsvin · [#1204](https://github.com/DenisSergeevitch/whales2human/pull/1204) | [T-1204](theories/failed/id-selective.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) full Dominica table with the #27 labels from Gero [S27G](#s27g-gero-thesis) and Konrad [S27K](#s27k-konrad-thesis). Match pre-grouped day profiles against only earlier references within unit and type. |
@@ -1210,6 +1211,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @alitsvin · [#1423](https://github.com/DenisSergeevitch/whales2human/pull/1423) | [T-1423](theories/failed/id-presence.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) with adult groups from [Gero](#s27g-gero-thesis) and [Konrad](#s27k-konrad-thesis). Check catalogue representation across successive shared dates. |
 | 2026-12-21 | @alitsvin · [#1067](https://github.com/DenisSergeevitch/whales2human/pull/1067) | [T-1067](theories/failed/spectrum-phase.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Beguš et al. [S58B](#s58b-spectral-labels), Jacobs et al. [S06](#s06-depth-and-posture). Use the last ten seconds of pressure-derived depth to classify recent vertical motion before each onset. |
 | 2026-12-21 | @lemonleks · [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068) | [T-1068 Remote join](theories/current/remote-join.md) | Reuse the 33 [S62R](#s62r-remote-codas) remote worksheets (click times) and WAV files through T-1056's pulse-interval listeners (`remote_shortage.py` at `8dc0d7c4`, which imports T-465's `own_cycle.py` from #465 at `82356744`), checked against `experiments/paired-opening.sha256`, to score T-737's onset cue with T-737's model (`wearer_join.py` and `may_wearer_join.py` at `28335894`), each fetched and checked by SHA-256. No source files redistributed. |
+| 2026-12-23 | @alitsvin · [#2154](https://github.com/DenisSergeevitch/whales2human/pull/2154) | [T-2154](theories/failed/id-hydrohold.md) | Reuse Jankauskaite et al. [S2154H](#s2154h-hydromoth-later-windows). Rank every detected query on six later pairs from three deployments. |
 | 2026-12-22 | @alitsvin · [#1631](https://github.com/DenisSergeevitch/whales2human/pull/1631) | [T-1631](theories/failed/id-lagtag.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Score single later marks on BLE. |
 | 2026-12-23 | @alitsvin · [#2116](https://github.com/DenisSergeevitch/whales2human/pull/2116) | [T-2116](theories/failed/id-axisview.md) | Reuse Jacobs et al. [S06](#s06-depth-and-posture), Paradise et al. [S07](#s07-wham-clips), Assayag et al. [S19A](#s19a-retagged-deployment) and DSWP. Compare same-role pairs on sw061b. |
 | 2026-12-23 | @alitsvin · [#2153](https://github.com/DenisSergeevitch/whales2human/pull/2153) | [T-2153](theories/failed/id-hydroclock.md) | Reuse Jankauskaite et al. [S2149H](https://github.com/alitsvin/whales2human/blob/dd95d5d45/SOURCES.md#s2149h-hydromoth-paired-deployments) and [S2151H](https://github.com/alitsvin/whales2human/blob/a32f07df5/SOURCES.md#s2151h-hydromoth-next-minute-pairs), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Check channel response and aligned pulse windows on two dates. |
@@ -8847,4 +8849,22 @@ to define reference links, then rank transient features without clock
 inputs. The nonoverlapping WAVs come from different minutes of the same
 sessions with the same devices as calibration. No verified caller identities. Only code and derived
 measurements distributed.
+
+## S2154H HydroMoth later windows
+
+Greta Jankauskaite, Irati Abascal Zúñiga, Javier Menéndez-Blázquez,
+Clara Cánovas Pérez, Sofia Conti, Ricardo Sagarminaga, Juan Antonio Raga
+and David March, [Data from: Multi-platform deployments of low-cost
+devices for cetacean passive acoustic monitoring](https://doi.org/10.5281/zenodo.17282717),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Study](https://doi.org/10.1002/rse2.70077).
+Reuse [S2149H](https://github.com/alitsvin/whales2human/blob/dd95d5d45/SOURCES.md#s2149h-hydromoth-paired-deployments)
+for preprocessing and reference offsets and [#2151](https://github.com/DenisSergeevitch/whales2human/pull/2151)
+for the fixed spectral rule. From Physeter_macrocephalus.zip add
+12 nonoverlapping WAVs beginning at 09:28, 09:32 (B_D09/10), 09:57,
+10:05 (B_D11/12) UTC on May 12, 2024 and 12:58, 13:04 UTC on June 13,
+2024 (B_D15/16). Same sessions and devices as earlier windows.
+Downsample, filter and rank all detected transient queries before
+comparison with temporal links. No verified caller identities.
+Only code, derived measurements and file metadata distributed.
 
