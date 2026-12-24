@@ -1459,13 +1459,13 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1648 · A second receiver at equal workload](id-delayfusion.md)
 
+[T-2533 · Rhythm agreement keeps seven more false names than acoustic ranking at equal daily quotas](id-audiotiming.md)
+
 [T-1486 · Training on detected windows](id-window.md)
 
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
-
-[T-2533 · Rhythm agreement keeps seven more false names than acoustic ranking at equal daily quotas](id-audiotiming.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 
