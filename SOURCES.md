@@ -6998,7 +6998,7 @@ Credit the Dominica Sperm Whale Project for the field work and identifications.
 `705d73a1af8801c5d916b5f822e1d307fc2b8b52cc15e8ba292feaabf9e54103`. Only days seen and days together by pair and year are published.
 [T-2023](theories/current/dive-order.md) reads the fluke photographs as times of dives and compares their clock with tags. Counts only.
 **Before use:** in February and March 2015 two cameras were in use whose clocks were 142 to 157 s apart, and the table does not say which took a photograph ([how we know](theories/current/dive-order.md#camera-clocks-for-ten-tag-days)).
-The same fault, found on 24 December 2026: clocks about 53 s apart from 3 to 11 February 2010, most of all on 5 February, and 102 s apart on 18 March 2009 ([how we know](theories/current/dive-lead.md#the-two-clocks)). Orders and gaps under a minute or two are unsafe on those days.
+The same fault, found on 24 December 2026: clocks about 53 s apart from 3 to 11 February 2010, most of all on 5 February, and 102 s apart on 18 March 2009 ([how we know](theories/current/dive-lead.md#the-two-clocks)). Orders and gaps under a minute or two are unsafe on those days. The fault shows only where both cameras took the same whale, so on any day an order within about 160 s may be wrong.
 [T-2531](theories/current/dive-lead.md) reads the photographs as joint dives and asks who goes first the next time.
 
 ## S2531G Dominica genetic table
@@ -7009,7 +7009,7 @@ copy at [Zenodo](https://zenodo.org/records/4932377), [CC0 1.0](https://creative
 Credit the Dominica Sperm Whale Project for the field work.
 `GeneticData_byInd.xlsx`, SHA-256 `8311bd2328b095054605a8bc30f3512b4fb5318d2ebbfd34bb4b7859f1908fd1`.
 [T-2531](theories/current/dive-lead.md) uses names, sex and family of whales, and compares 18 markers between whales to ask if two can be parent and child. Counts only, no genetic data published.
-The whales are those of [S1645B](#s1645b-dominica-sighting-records). The open [#2511](https://github.com/DenisSergeevitch/whales2human/pull/2511) enters the same file as S2511G.
+The whales are those of [S1645B](#s1645b-dominica-sighting-records). The open [#2511](https://github.com/DenisSergeevitch/whales2human/pull/2511) enters the same file as S2511G. Whichever is merged second should reuse the ID of the first.
 
 ## S2531W Who goes first in other animals
 

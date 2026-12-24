@@ -47164,9 +47164,9 @@ found 5/52 vs 0.95202 and recovered 10/171.
 
 ## Dive lead
 
-[T-2531](../theories/current/dive-lead.md) · [plan](dive-lead/plan.md) · frozen [program](dive-lead/dive_lead.py), [counts](dive-lead/design.txt), [made-up orders](dive-lead/simulation.txt), [first score](dive-lead/output.txt) · [after the score](dive-lead/after.py), [output](dive-lead/after.txt) · [second reader](dive-lead/check.py), [output](dive-lead/check.txt) · **[without the days of two camera clocks](dive-lead/corrected.py), [output](dive-lead/corrected.txt), [made-up orders](dive-lead/corrected-simulation.txt)** · [T-2023 without those days](dive-lead/t2023_again.py), [output](dive-lead/t2023-again.txt).
+[T-2531](../theories/current/dive-lead.md) · [plan](dive-lead/plan.md) · frozen [program](dive-lead/dive_lead.py), [counts](dive-lead/design.txt), [made-up orders](dive-lead/simulation.txt), [first score](dive-lead/output.txt) · [after the score](dive-lead/after.py), [output](dive-lead/after.txt) · [second reader](dive-lead/check.py), [output](dive-lead/check.txt) · **[without the days of two camera clocks](dive-lead/corrected.py), [output](dive-lead/corrected.txt), [made-up orders](dive-lead/corrected-simulation.txt)** · [T-2023 without those days](dive-lead/t2023_again.py), [output](dive-lead/t2023-again.txt) · [rows added after the recount](dive-lead/review.py), [output](dive-lead/review.txt).
 
-Python 3.11 or newer, standard library only, NumPy for the last command. `$P` is `Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx` of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records), `$G` is `GeneticData_byInd.xlsx` of [S2531G](../SOURCES.md#s2531g-dominica-genetic-table). Keep both outside the repository.
+Python 3.11 or newer, standard library only, NumPy for `t2023_again.py`. `$P` is `Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx` of [S1645B](../SOURCES.md#s1645b-dominica-sighting-records), `$G` is `GeneticData_byInd.xlsx` of [S2531G](../SOURCES.md#s2531g-dominica-genetic-table). Keep both outside the repository.
 
 ```sh
 E=experiments/dive-lead
@@ -47178,6 +47178,7 @@ python3 -I $E/check.py $P                    # check.txt
 python3 -I $E/corrected.py $P $G             # corrected.txt, 2 minutes
 python3 -I $E/corrected.py $P --simulate     # corrected-simulation.txt, about 5 minutes
 python3 -I $E/t2023_again.py $P              # t2023-again.txt
+python3 -I $E/review.py $P                   # review.txt, 3 minutes
 ```
 
 Expect `49 of  83` and `NEITHER` from the first score, `37 of  63` and `UNDECIDED` without the bad days, and 64.1% of 327 and 61.7% of 303 for the second test. `check.py` counts one case more, a double row that the page explains. Fixed seeds, no manual step.

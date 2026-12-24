@@ -101,3 +101,14 @@ That the follower dives *because* the other did, or that either knows whose turn
     python3 -I experiments/dive-lead/dive_lead.py PHOTOS.xlsx --design
     python3 -I experiments/dive-lead/dive_lead.py PHOTOS.xlsx --simulate
     python3 -I experiments/dive-lead/dive_lead.py PHOTOS.xlsx --score
+
+## Notes added after the score
+
+24 December 2026. The text above is as it was before the score. The plan was pushed in two commits ten seconds apart, `b4921442c` and `a6bb7ed67`. @siriusfreak named these rules, which stood only in the program, in the review of [#2531](https://github.com/DenisSergeevitch/whales2human/pull/2531).
+
+- **Rows without a whale number.** Rule 3 leaves them out. The program left out empty numbers and 0, but kept `UNID` and names like `XX005` as whales, and so took `UNID` of different days for one whale. Read to the letter there are 3,920 dives and 687 joint dives. The first test stays 49 of 83, and 37 of 63 without the days of two clocks. The second becomes 64.6% of 326, and 62.3% of 302 ([output](review.txt)). No verdict changes.
+- **"Joint dives that T-2023 did not read"** are those outside a set of 502: formed with T-2023's codes and its exclusion of males, 1 to 300 s apart, pairs seen on one day only included.
+- **Class** is read by its first letter when rows of class A, C and M are counted.
+- **90 minutes** run from the first dive of the last joint dive to the first dive of this one.
+- **The range** in the decision table is the one of rule 8, with whole days as units.
+- **Days of two clocks.** Rule 5 leaves out only February and March 2015. The page tells how 3 to 11 February 2010 and 18 March 2009 were found and left out after the score.
