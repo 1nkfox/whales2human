@@ -218,6 +218,8 @@ The words "leaving together" became "falling silent together". Limits for a pass
   That looked strong, but seven of the eleven pairs were never heard at once, so one male read twice could make them. Asking for it left 4 of 24, and one more repair 3 of 25.
 - **Test nights:** only lines of the download log for some files (name, size, number of clicks per hydrophone) and the recorders' clock checks, which are part of the archive's description. No train, voice or direction.
 - **Tried on development nights and dropped:** whether the smaller of two males leaves first (43 of 86), whether two males are nearer to each other in one minute than an hour apart (4 of 7 nights), whether one's move tells where the other goes next (no better than shifted times). They are not scored on test nights.
+- **A search for a listener, also on development nights only, found nothing to add here.** One agent asked whether a neighbour's pace, a newcomer or a neighbour's silence changes what the other whale does next: pace, falling silent, turning.
+  It looked at more than 100 numbers. None was clear of chance once every other whale's track was moved in time, and the test nights would find only fairly strong effects. The least weak one: a whale moves towards the pace of another within 2 km (slope .04, p = .24, gone with a plain median pace). So no listener question was added, and none of this is scored on test nights.
 - A place in metres was computed on development nights. No question uses it, so it is not in the program.
 
 ## Run
@@ -225,7 +227,7 @@ The words "leaving together" became "falling silent together". Limits for a pass
 ```sh
 E=experiments/who-clicks D="$HOME/whales2human-inputs/S09"
 P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pyyaml==6.0.5 --with soundfile==0.14.0 python)
-"${P[@]}" -I $E/clicks.py $E/files.txt "$D/clicks" 20                                  # about 550 GB to fetch, keeps 3 GB
+"${P[@]}" -I $E/clicks.py $E/files.txt "$D/clicks" 20                                  # 582 GB to fetch, keeps 5 GB
 "${P[@]}" -I $E/voices.py "$D/clicks" "$D/bottom_hydrophones.yaml" voices.csv 8 $E/files.txt
 "${P[@]}" -I $E/score.py voices.csv && "${P[@]}" -I $E/recount.py voices.csv
 "${P[@]}" -I $E/other_voice.py "$D/clicks" "$D/bottom_hydrophones.yaml" other.csv 8 $E/files.txt && "${P[@]}" -I $E/score.py other.csv
