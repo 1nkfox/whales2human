@@ -37,6 +37,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @sergey-nechaev · [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) | T-2118 · [Compass audit](experiments/compass-audit/README.md) | Reuse Jacobs et al. [S06](#s06-depth-and-posture) movement files, with the compass of sw14_106b, sw14_114b and sw14_119b repaired in memory by the program of @abarsegov ([#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613)). Published programs were run again on the inputs they name, each recorded in this log under its own study. The companion test of @ponikarovskii and its second program read the movement of 15 tags, and take the clocks between tags from shared calls and attachment times in the table of Assayag et al. [S19A](#s19a-retagged-deployment). No source file is included. |
 | 2026-12-23 | @ponikarovskii · [#2139](https://github.com/DenisSergeevitch/whales2human/pull/2139) | [T-2139 A whale that has just called at the surface stays up](theories/failed/coda-then-stays.md) | [S300Z](#s300z-azores-overlap-and-short-depth-bins): lines and coda marks of Figure III.2 (Oliveira 2014, p. 48) for seven tags, read by program and scored once. [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment): 22 Dominica tags to set the rule. Only our own counts are published, no drawing and no coordinates taken from it. |
 | 2026-12-23 | @ponikarovskii · [#2152](https://github.com/DenisSergeevitch/whales2human/pull/2152) | [T-2152 A whale that calls on the way down starts hunting right after the call](theories/failed/coda-then-hunt.md) | [S300Z](#s300z-azores-overlap-and-short-depth-bins): lines and coda marks of Figure III.2 (Oliveira 2014, p. 48) for seven tags, read by program. [S429C](#s429c-click-times-of-tagged-sperm-whales): click times and depths of the same seven tags and of 21 Dominica tags. [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment): the 21 Dominica tags, to set the rule. Only our own counts are published, no drawing, no coordinates and no click times. |
+| 2026-12-23 | @AndreyBobrov · [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164) | [T-2164 Groups of females before and after a large whale](theories/failed/gulf-males.md) | Reuse Hildebrand's [S397G](#s397g-gulf-click-classes), all 218 XML files, same pinned hash: slot times, click counts, effort and the three class flags. Labelling rule and authors' findings from Solsona-Berga et al. 2022 and 2024, listed there. Cite Whitehead (1993), [The behaviour of mature male sperm whales on the Galápagos Islands breeding grounds](https://doi.org/10.1139/z93-093), *Canadian Journal of Zoology* 71, 689–699, abstract only, for males that rove. No source rows published. Also the click times of [S2164F](#s2164f-gulf-clicks-one-by-one) up to 16 May 2017, for labels made from the rhythm. |
 | 2026-12-23 | @loglapa · [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896) | T-1896 · [Delaware braking](theories/failed/delaware-braking.md) | Reuse Tiago A. Marques and R/V Delaware DTAG field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales) f35af43 clall.txt, hash checked, local analysis only. Compare gap spreads and depth changes on sw03_197a/b and sw03_206a/c. Rechecked Palka and Johnson (eds.) [S300C](#s300c-which-tags-overlapped) report hash, Table 2 and §4.1 for clocks, attachment and sensor specifications. Stress Ward start discrepancy and consult [S300D](#s300d-atlantic-archives-and-azores-tags) for coverage. [Archive checks](experiments/delaware-braking/archives.md) include the NEFSC index, [DataCite](#s1230d-dataset-search) and Engelhaupt et al. [S300E](#s300e-virginia-pair) via the [VACAPES catalogue](https://doi.org/10.82144/a2e917eb). Public metadata only. |
 | 2026-12-23 | @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) | [T-1894 An even step from click to click](theories/current/scan-step.md) | Click times of [S429C](#s429c-click-times-of-tagged-sperm-whales) and posture of the same 23 tags in [S06](#s06-depth-and-posture). No new source and no source rows published. |
 | 2026-12-23 | @boris-timofeenko · [#1869](https://github.com/DenisSergeevitch/whales2human/pull/1869) | [T-1869 The right side of killer whales at depth](theories/current/orca-right.md) | Depth, roll and acceleration of 25 killer whale tags [S1850K](#s1850k-killer-whale-tags), depth and roll of eleven killer whales of 2020 [S1869P](#s1869p-killer-whales-of-2020), new, and posture of [S06](#s06-depth-and-posture) for comparison. No source rows published. Read for earlier work: B. M. Wright, MSc thesis, University of British Columbia, 2014. |
@@ -7818,6 +7819,42 @@ recomputed both from the original audio.
   large class have none, 3% in one of the small class. An empty
   flag is not absence.
   [Counts](experiments/gulf-visits/README.md).
+- **Labels change at midnight UTC.** Between two labelled bins side
+  by side the small and the middle flag change in 6.0% of cases
+  across midnight and in 0.3% elsewhere. 39 of 267 runs of the large
+  class begin in the first hour of a UTC day, 11 would be even. The
+  large class is also far more common in some deployments (GC from
+  July 2016, MC in 2012 and 2013).
+  [Counts](experiments/gulf-males/after.txt), found in
+  [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164).
+
+
+## S2164F Gulf clicks one by one
+
+**Kaitlin E. Frasier, Macey A. Kadifa, Alba Solsona Berga, John A.
+Hildebrand, Sean M. Wiggins, Lance P. Garrison, Héloïse Frouin-Mouy,
+Adolfo Gracia, Arturo Serrano, Lynne E. W. Hodge, Carrie C. Wall,
+Matthieu Le Hénaff and Melissa S. Soldevilla** (2025),
+[Decadal acoustic monitoring of toothed whales in the Gulf of Mexico
+post-oil spill](https://doi.org/10.5061/dryad.9zw3r22n4), Dryad,
+version of 11 November 2025, CC0. Paper:
+[doi:10.1038/s43247-024-01920-8](https://doi.org/10.1038/s43247-024-01920-8).
+`GOM_2010-2021.zip`, 1.9 GB, SHA-256
+`f23425272803921e353aedce9e3bf6407bdeae3c5c82e254298a46743d3b3d93`.
+Dryad asks for a login.
+
+- One row a click: time (UTC), species by a neural network, score.
+  `Pm` is the sperm whale. No size class and no level. Sites GC, MC
+  and DT are the recorders of [S397G](#s397g-gulf-click-classes), on
+  the same clock, with about three times as many clicks. DC and MP lie
+  on the shelf.
+- **Faults seen.** GC holds some 289,000 clicks twice, nearly all
+  from mid-August to mid-September 2013. From July 2016 GC has fewer clicks a
+  slot than S397G, before that more.
+- **Unopened.** [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164)
+  read only what ends by 16 May 2017. GC11 to 13, MC13 and 14, DT12
+  and 13, some 2,700 days, have not been read here. They suit a test
+  with a plan that is public first.
 
 ## S406K Kaikoura array
 
