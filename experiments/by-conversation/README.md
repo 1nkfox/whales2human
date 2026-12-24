@@ -52,7 +52,7 @@ The prediction held: no verdict changes, and P1 lies between +.110 and +.130.
 | **Moved calls that reach it** | 11% | **4.5%** | **3.3%** |
 
 - **P4 loses its one good number.** The old page says that its held-out gain looks real across dates while moved calls do as well. With numbers that hold inside one conversation there is no such gain.
-- **The trap gets closer to an effect.** Now 18 and 13 of 400 moved draws reach the difference, before it was 44. This is one-sided, one of several checks made after the result, and moved calls alone still give 60% of the difference. So we claim no answer to being matched. But the old sentence, that timing adds nothing clear, rests on numbers that mixed whales. A planned test on other dates could ask this.
+- **The trap gets closer to an effect.** Now 18 and 13 of 400 moved draws reach the difference, before it was 44. This is one-sided, one of several checks made after the result, and moved calls alone still give 60% of the difference. So we claim no answer to being matched. But the 11% of the old page came from numbers that can mix whales. A planned test on other dates could ask this.
 - The prediction for the last column held: 3% to 15% of the draws, and at least half of the difference on average.
 - For P3 in the last column the separate count gives −.0014 and not +.0004. On `sw097` the two best settings differ by .0001 bits over the other twelve dates, and the two programs take different ones. Neither shows wear.
 
