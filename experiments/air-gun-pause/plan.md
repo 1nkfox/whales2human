@@ -84,7 +84,7 @@ A yes could also mean that the shots hide or add clicks at one moment of the cyc
 3. **Measure.** The delay score and the pause score, as in the test.
 4. **Limit.** The whales that heard shots must exceed the deaf whales in the same recordings by more than 2.24 errors, in the score that said yes. Otherwise that yes does not count. If no yes is left, the verdict is undecided.
 
-**The first version** ([commit 7f406ea92](https://github.com/lemonleks/whales2human/blob/7f406ea9217c95288c604b4f8e68d742a8677b97/experiments/air-gun-pause/check_yes.py)) had no step 1. It took out what the shots had added together with the whale's clicks, so the deaf whale could not show it. If the answer is yes, we run this version as well and report what it says. A yes counts only if it passes both. Then another model writes the check once more from this text, before we call it a yes.
+**The first version** ([commit 7f406ea92](https://github.com/lemonleks/whales2human/blob/7f406ea9217c95288c604b4f8e68d742a8677b97/experiments/air-gun-pause/check_yes.py)) had no step 1. It took out what the shots had added together with the whale's clicks, so the deaf whale could not show it. If the answer is yes, we run this version as well and report what it says. A yes counts only if it passes both. We report the verdict of the rule as frozen in commit 26975304c beside what the check leaves of it. Then another model writes the check once more from this text, before we call it a yes.
 
 In a [trial](check_yes_trial.txt) ([program](check_yes_trial.py)) we changed the sound of some 90 recordings of stations 14 and 16, with the shots of other days. What the shots do comes at the listed times with an error as large as the real one ([measured](timing.txt)):
 
@@ -135,7 +135,7 @@ All 24,190 long recordings of stations 14 and 16 of at least 600 s ([table of sh
 | A rhythm of their own every 8 to 14 s | 0 | 100 | 0 | 87 | 0 | 87 |
 | A rhythm of their own at the pace of the shots | 0 | 100 | 20 | 33 | 20 | 33 |
 
-- No yes in 45 studies without a reaction still allows false ones in up to about 8% of cases. Each study uses every whale five times, with shots drawn anew, so its errors may be too small.
+- No yes in 45 studies without a reaction still allows false ones in up to about 8% of cases. Each study uses every whale five times, with shots drawn anew, so its errors may be too small. @siriusfreak [repeated them](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6496172105) with a program of their own and 150 studies of each kind: no yes without a reaction (at most about 2.5%), yes in 100% with 8 ms and in 99.3% with a pause after 1 shot in 20.
 - In the last two rows the whales follow a clock of their own, which wanders by a tenth of its pace at every beat. At exactly the pace of the shots it can fool the pause score. This stays a limit.
 - If two whales take turns every minute, a reaction of both can be missed.
 
@@ -151,7 +151,7 @@ GPT-6.3 Astra attacked two earlier versions ([first](https://github.com/lemonlek
 | If neighbouring days are alike, errors from days are too small: 10% false yes. If all stations hear the same ship, so are errors from weeks at one station | calendar weeks, at all stations at once |
 | Recordings that drop out after planting can fake a no | differences within the same recording, a lost one counts as zero |
 | Pauses were drawn anew in every piece, and echoes stayed where they were | one draw for a recording, and echoes move with their click |
-| Four whales that take turns: 10% false no. A moment that moves by 4 s: 33% false no | [measured on stations 14 and 16](development.txt): it moves by more than 1.4 s in one case of 20, so we plant up to 1.2 s. See [development](#development) for the second whale |
+| Four whales that take turns: 10% false no. A moment that moves by 4 s: 33% false no | [modelled](development.txt) for ships 5 to 150 km away and whales within 6 km of the recorder: it moves by more than 1.2 s in 6 to 9% of cases. We plant up to 1.2 s, so these are not covered. See [development](#development) for the second whale |
 | One pause in a whole recording: 15% false no | not seen by this test, see the limits |
 | A clock of the whale's own at exactly the pace of the shots: 17% false yes | not told apart by this test, see the limits |
 | A rhythm of the whales' own near the pace of the shots can hide a reaction: 25 of 48 no | no answer no if the score is clearly below zero |
@@ -169,7 +169,11 @@ GPT-6.3 Astra attacked two earlier versions ([first](https://github.com/lemonlek
 - **Shots go on for weeks.** Whales may have grown used to them. This is not a test of the first shot.
 - **Two ships at once.** The program follows one.
 - **Which whale?** Nobody saw the whales. One whale can be in many recordings, and a chain can stray onto a second whale.
+- **Within one recording nothing tells a reaction from a sound of the shots that changes in step with them.** The neighbouring intervals keep both, and the deaf whales lie in other recordings. An answer rests on the check of the click band and on the deaf whales.
+- **Development is not fully independent.** Stations 14 and 16 share days and ships with the test stations, and perhaps whales.
 - **What a yes would mean.** It would be a reaction to a sound, not to another whale, and would say nothing about meaning.
+
+*The points on one recording and on development, and the tail of the moving moment, were added on 24 December, 12:31 UTC, after [a review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6496172105).*
 
 ## Second count
 

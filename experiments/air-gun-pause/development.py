@@ -250,7 +250,7 @@ def drift(rows, n=200000):
         later = (np.abs(ship - whale) + np.hypot(np.abs(whale), 500) - np.abs(ship)) / 1480
         moved = np.abs(later[1] - later[0])
         print(
-            f"ship {near} to {far} km away: the moment moves by {np.median(moved):.1f} s in the middle, {np.quantile(moved, 0.95):.1f} s in one case of 20, root mean square {np.sqrt(np.mean(moved**2)):.2f} s"
+            f"ship {near} to {far} km away: the moment moves by {np.median(moved):.1f} s in the middle, {np.quantile(moved, 0.95):.1f} s in one case of 20, over {g.DRIFT} s in {np.mean(moved > g.DRIFT):.0%} of cases, root mean square {np.sqrt(np.mean(moved**2)):.2f} s"
         )
     print(f"planted: evenly up to {g.DRIFT} s up or down, root mean square {g.DRIFT / np.sqrt(3):.2f} s")
 
