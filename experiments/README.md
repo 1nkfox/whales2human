@@ -46403,3 +46403,23 @@ The [post hoc coverage audit](gulf-coverage.md) in the third command should give
 
 Expect zero strict matches, then 53 sparse matches in ten run pairs averaging −1.240189 m. Pair rows show sender (0 a, 1 b), fast and control local seconds since June 14 midnight, a and b run numbers, contrast and prior contrast in metres. The independent elapsed-time range search returns sole history 78330 then 475 joint histories, 53, 10 and −1.240189.
 
+## Gulf bend
+
+[T-1967 result](../theories/failed/gulf-bend.md), [plan](gulf-bend-plan.md) and [archive screen](gulf-bend-archive.md).
+Set CLALL to the external [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+clall.txt file. Python 3.9+ standard library, no manual scoring. Run in order
+for checksum verification, sensitivity and independent recount.
+
+```sh
+python3 -I experiments/gulf_bend.py "$CLALL"
+python3 -I experiments/gulf_bend.py "$CLALL" --keep-time
+python3 -I experiments/gulf_bend_check.py "$CLALL"
+python3 -I experiments/gulf_bend.py "$CLALL" --clip-cues
+python3 -I experiments/gulf_bend_edges.py "$CLALL"
+```
+
+Expect 11,787 supported offsets, 5,937 adjusted positives (also when keeping
+the terminal timestamp), and 42 positive versus 51 negative near tag-on.
+The original clipped run gives 11,785 supported offsets. The post hoc
+subsecond check gives 36,187 intervals and 33.434 s with both signs positive.
+

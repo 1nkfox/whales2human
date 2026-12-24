@@ -3396,3 +3396,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 2026-12-23 · [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800) · No discovery changed. [T-426 · Stroke replay](theories/failed/stroke-replay.md) found both losses in 4/8 stable cases (4/7 post hoc without overdue line 741). The rejection is fragile and neither sensor independently records the fluke.
 *Reviewed 2026-12-23 in [#1962](https://github.com/DenisSergeevitch/whales2human/pull/1962). No discovery changed. [One adjacent exchange](theories/failed/restart-exchange.md) can change two performance checks on reused records. Actual label errors and arrivals remain unverified. No progress check passed.*
 
+*Reviewed 2026-12-23 in [#1967](https://github.com/DenisSergeevitch/whales2human/pull/1967). No discovery changed. [Gulf bend](theories/failed/gulf-bend.md) reversed two seconds from the tag-on difference on one reused date. No listener check passed.*
