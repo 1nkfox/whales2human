@@ -44380,6 +44380,20 @@ python -I experiments/turn_speed_check.py sperm-whale-dialogues.csv
 The first line also takes `chorus` or `quick`. Expect **ratio 2.080, without replies 2.047, rhythm is enough** from the second line
 and **2.080 against 2.047** from the third. Each takes under a minute. *(2026-12-24, [#2508](https://github.com/DenisSergeevitch/whales2human/pull/2508): 2.049 before, since the third program shuffled in another order at every start. Mended.)*
 
+## T-1288 Turn clock race
+
+[Report](turn-clock-race/README.md) · [Frozen plan](turn-clock-race/plan.md) · [Post hoc review checks](turn-clock-race/README.md#post-hoc-review-checks)
+
+Use Python with NumPy and SciPy. Set `DIALOGUES` and `RETAG` to the local paths of the pinned [S01 dialogue](../SOURCES.md#s01-dominica-dialogues) and [S19A retag](../SOURCES.md#s19a-retagged-deployment) CSVs.
+
+```sh
+python -I -X utf8 experiments/turn-clock-race/score.py --dialogues "$DIALOGUES" --retag "$RETAG"
+python -I -X utf8 experiments/turn-clock-race/check.py --dialogues "$DIALOGUES" --retag "$RETAG"
+python -I -X utf8 experiments/turn-clock-race/review_check.py --dialogues "$DIALOGUES" --retag "$RETAG"
+```
+
+Expect 851 eligible marks, 83 primary marks and an inconclusive comparison. The post hoc screen leaves 837 eligible marks and unchanged primary outcome counts, with personal and end losses tied at 0.566385.
+
 ## T-1278 Planted following in four listener tests
 
 [Result and limits](../theories/failed/listener-power.md) · [Plan](planted-following-plan.md) · [Script](listener-power.py) · [Output](listener-power-output.txt)
