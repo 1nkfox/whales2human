@@ -158,7 +158,13 @@ def study(path):
     hours = lambda m: float(m.sum() * r["dt"] / 3600)
     line = dict(tag=r["tag"], fixed=fixed(r), dives=len(found), readable=len(good), wear=hours(wear), known=hours(wear & np.isfinite(off)),
                 **{f"off{q}": hours(wear & (off >= q)) for q in (15, 30, 90)}, new15=hours(wear & (off >= 15) & ~moved), new30=hours(wear & (off >= 30) & ~moved), worst=float(np.nanmax(off)) if good else np.nan)
-    return out, line, [(r["tag"], round(d["start"]), round(d["end"]), *np.round(d["nose"], 4)) for d in good]
+    each = []
+    for d in found:
+        x = off[(t >= d["start"]) & (t < d["end"])]
+        x = [f"{q:.0f}" for q in np.nanpercentile(x, [0, 50, 100])] if np.isfinite(x).any() else [""] * 3
+        each.append((r["tag"], round(d["start"]), round(d["end"]), int(d["readable"]), *(np.round(d["nose"], 4) if d["readable"] else [""] * 3),
+                     round(between(d["first"]["nose"], d["second"]["nose"])), *x))
+    return out, line, each
 
 
 def slope(rows, x, y, label, seed=1):
@@ -217,9 +223,11 @@ if __name__ == "__main__":
         print(f"{x['tag']}  {'fixed  ' if x['fixed'] else 'changes'} {x['dives']:5d} {x['readable']:8d} {x['wear']:5.1f} {x['known']:5.1f} {x['off15']:5.1f} {x['off30']:5.1f} {x['off90']:5.1f} {x['worst']:6.0f} {x['new15']:29.1f} {x['new30']:5.1f}")
     for name, m in (("fixed", [x for x in lines if x["fixed"]]), ("changes", [x for x in lines if not x["fixed"]]), ("all", lines)):
         print(f"{name}: {len(m)} files, " + ", ".join(f"{k} {sum(x[k] for x in m):.1f} h" for k in ("wear", "known", "off15", "off30", "off90", "new15", "new30")))
+    each = [x for part in done for x in part[2] if x[3]]
+    print(f"\nthe nose in the tag's own frame moves between the halves of a dive by 10 degrees or more in {sum(x[7] >= 10 for x in each)} of {len(each)} readable dives, by 15 or more in {sum(x[7] >= 15 for x in each)}")
     with open(HERE / "slides.csv", "w", newline="") as f:
         w = csv.DictWriter(f, rows[0], lineterminator="\n")
         w.writeheader()
         w.writerows({k: f"{v:.1f}" if isinstance(v, float) else v for k, v in r.items()} for r in rows)
     with open(HERE / "nose.csv", "w", newline="") as f:
-        csv.writer(f, lineterminator="\n").writerows([("tag", "start_s", "end_s", "forward", "right", "up")] + [x for part in done for x in part[2]])
+        csv.writer(f, lineterminator="\n").writerows(["tag start_s end_s readable forward right up halves_apart off_least off_middle off_most".split()] + [x for part in done for x in part[2]])

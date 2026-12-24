@@ -1,7 +1,7 @@
 """Do companions swim the same way more closely with the new heading? Rule 17 of plan.md.
 
 heading.py S06 CODAS.csv     CODAS.csv is the S19A table, for the times when the tags went on
-Pairs, clocks and score come from ../compass-repair/companions.py (@ponikarovskii, T-1614 by @YevgeniyMovsesov's course test).
+Pairs, clocks and score come from ../compass-repair/companions.py by @ponikarovskii, after T-1614 by @abarsegov.
 Needs NumPy and SciPy. Ten seconds.
 """
 import csv

@@ -2,8 +2,11 @@
 
 frame.py S06             works the turns out again: writes stays.csv and prints the checks
 In another program:      from frame import put_right;  d = put_right(loadmat(file), "sw16_133a")
-                         d then holds a new pitch and head. Between two stays the published values remain.
-                         Roll, Aw and Mw stay as published: the repair of the whole turn failed its checks.
+                         d then holds a new pitch and head where the published ones are bad: in the 11 files whose turn
+                         drifts and in stays off by 20 degrees or more. every=True takes all stays.
+                         Between two stays the published values remain. Roll, Aw and Mw stay as published: the repair of
+                         the whole turn failed its checks. head of 106b, 114b and 119b is left alone, it needs the
+                         compass repair of T-1613 first.
 Needs NumPy and SciPy. About half a minute.
 """
 import csv
@@ -18,9 +21,9 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "compass-repair")]
 from axis import SIGN, beats, between, parts, table  # noqa: E402
 from repair import angles  # noqa: E402  the formulas behind the published angles, T-1613
-from slide import TYPICAL, UNSTEADY, dive, record, unit  # noqa: E402
+from slide import TYPICAL, UNSTEADY, dive, fixed, record, unit  # noqa: E402
 
-COLUMNS = "tag from_s to_s dives forward_x forward_y forward_z right_x right_y right_z up_x up_y up_z".split()
+COLUMNS = "tag from_s to_s dives drifts off forward_x forward_y forward_z right_x right_y right_z up_x up_y up_z".split()
 
 
 def stays(good):
@@ -56,21 +59,22 @@ def turns(r, good):
     return out
 
 
-def read(tag):
+def read(tag, every=True):
     with open(HERE / "stays.csv", newline="") as f:
-        return [(float(r["from_s"]), float(r["to_s"]), np.array([float(r[c]) for c in COLUMNS[4:]]).reshape(3, 3)) for r in csv.DictReader(f) if r["tag"] == tag]
+        return [(float(r["from_s"]), float(r["to_s"]), np.array([float(r[c]) for c in COLUMNS[6:]]).reshape(3, 3)) for r in csv.DictReader(f)
+                if r["tag"] == tag and (every or r["drifts"] == "1" or float(r["off"]) >= 20)]
 
 
-def put_right(d, tag, table_=None, whole=False):
+def put_right(d, tag, table_=None, whole=False, every=False):
     """A copy of a loaded S06 record with pitch and head from the turns of stays.csv. whole=True is the repair that failed."""
     d, t = dict(d), np.arange(len(d["A"])) / float(np.asarray(d["fs"]).item())
     for k in ("Aw", "Mw", "pitch", "roll", "head"):
         d[k] = np.array(d[k], float)
-    for a, b, C in read(tag) if table_ is None else table_:
+    for a, b, C in read(tag, every) if table_ is None else table_:
         k = (t >= a) & (t < b)
         Aw, Mw = d["A"][k] @ C.T, d["M"][k] @ C.T
         for name, x in zip(("pitch", "roll", "head"), angles(Aw, Mw)):
-            if whole or name != "roll":
+            if whole or name == "pitch" or name == "head" and tag not in SIGN:
                 d[name][k] = x.reshape(d[name][k].shape)
         if whole:
             d["Aw"][k], d["Mw"][k] = Aw, Mw
@@ -116,7 +120,8 @@ def study(path):
     block = np.minimum((t[k] * r["fs"] // r["s"]).astype(int), len(r["t"]) - 1)
     which = np.searchsorted([b for _, b, *_ in mine], t[k], side="right").clip(0, max(0, len(mine) - 1))
     off = np.degrees(np.arccos(np.clip(old[block, which, 0], -1, 1)))[::10] if mine else np.zeros(0)
-    return [(r["tag"], round(a), round(b), n, *C.ravel()) for a, b, n, C in mine], out, away, off, pitch
+    off_ = [np.median([between(x["C"][0], C[0]) for x in good if a <= x["start"] and x["end"] <= b]) for a, b, _, C in mine]
+    return [(r["tag"], round(a), round(b), n, int(not fixed(r)), round(float(o)), *C.ravel()) for (a, b, n, C), o in zip(mine, off_)], out, away, off, pitch
 
 
 if __name__ == "__main__":
@@ -128,7 +133,7 @@ if __name__ == "__main__":
     with open(HERE / "stays.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(COLUMNS)
-        w.writerows([*x[:4], *(f"{v:.5f}" for v in x[4:])] for x in lines)
+        w.writerows([*x[:6], *(f"{v:.5f}" for v in x[6:])] for x in lines)
     rows = [x for part in done for x in part[1]]
     print(f"{len(lines)} stays of {len({x[0] for x in lines})} tags, {len(rows)} readable dives in them")
     calm = [x["apart"] for x in rows if x["nose"] < 5]

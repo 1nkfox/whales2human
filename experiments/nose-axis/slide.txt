@@ -51,3 +51,5 @@ sw16_134a  changes     4        4   3.7   3.6   0.1   0.0   0.0     17          
 fixed: 16 files, wear 114.1 h, known 96.7 h, off15 18.9 h, off30 5.4 h, off90 0.0 h, new15 10.6 h, new30 0.8 h
 changes: 11 files, wear 73.4 h, known 60.2 h, off15 11.9 h, off30 6.0 h, off90 0.4 h, new15 11.9 h, new30 6.0 h
 all: 27 files, wear 187.5 h, known 156.9 h, off15 30.8 h, off30 11.4 h, off90 0.4 h, new15 22.4 h, new30 6.8 h
+
+the nose in the tag's own frame moves between the halves of a dive by 10 degrees or more in 3 of 161 readable dives, by 15 or more in 0
