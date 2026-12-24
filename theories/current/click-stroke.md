@@ -56,6 +56,10 @@ This is exploration on records already scored, and the reading by echo is not te
 
 [#2384](https://github.com/DenisSergeevitch/whales2human/pull/2384) tested the geometry with two native bottom returns per track. [The follow-up](../failed/bottom-beam-path.md) finds 0.50 m mean error for a vertical path versus 49.85 m along the nose axis across 127 selected tracks. Which competing paths could affect the gaps remains open.
 
+## Same-emission bottom returns in the Azores
+
+In the [#2279 follow-up](../../experiments/bottom-return-wait/README.md), 197 of 4,523 marked seabed echoes arrived more than 10 ms after the next clean click, across 20 dives of the same tagged whale. Conditional on the source labels, the whale sometimes clicked before the credited return arrived. The test of a weaker relation to the next gap lacked the planned delay variation after adjusting for local conditions and movement. This leaves beam aim and the role of other returns open.
+
 ## What to preserve
 
 - A running median of 21 gaps wipes out slow change. Our first look at slow turns ([bands](../../experiments/click-stroke/results/bands.txt)) found almost nothing for that reason. Use `slow.py`.
