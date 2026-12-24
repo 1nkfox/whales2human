@@ -262,6 +262,18 @@ See the [brief reply replay](../theories/current/backchannel.md#coverage-and-rep
 
 See the [replay and review checks for T-2230](../theories/failed/restart-pace.md#replay). At the planned 10% weight, the cue improved on shared history on one of six dates and on B alone on two.
 
+## T-2454 · Companion vertical velocity and listener click pace
+
+[Result](../theories/failed/companion-vertical-click-pace.md) · [Frozen plan](companion-vertical-click-pace/plan.md) · [Scorer](companion-vertical-click-pace/score.py) · [Independent checker](companion-vertical-click-pace/check.py). Place pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` in an external directory `$D`. Both programs verify the SHA-256 digest before scoring. Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
+
+```sh
+python3 -I experiments/companion-vertical-click-pace/score.py --self-test
+python3 -I experiments/companion-vertical-click-pace/score.py --data-dir "$D" --json-out "$D/t2454.json"
+python3 -I experiments/companion-vertical-click-pace/check.py --data-dir "$D" --compare-json "$D/t2454.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, 6,958 planned opportunities on 8 dates, LODO `−0.01%` (`ΔMSE = −0.000006`, 95% CI −0.10% to +0.06%, exact *p* = .5820, 500-shift *p*_shift = .3134), post hoc unthinned `7,817` opportunities (M0 MSE `0.013346`, `−0.06%`, 95% CI −0.13% to −0.01%, *p* = 1.0000), post hoc exact-run shared filter `7,531` opportunities (M0 MSE `0.013233`, `−0.02%`, 95% CI −0.03% to −0.01%, *p* = 1.0000), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
 ## T-2446 · Cross-whale search-click irregularity coupling
 
 [Result](../theories/failed/search-irregularity-coupling.md) · [Frozen plan](search-irregularity-coupling/plan.md) · [Scorer](search-irregularity-coupling/score.py) · [Independent checker](search-irregularity-coupling/check.py). Place pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` in an external directory `$D`. Both programs verify the SHA-256 digest before scoring. Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
@@ -773,6 +785,19 @@ python3 -I experiments/humpback-reply/review_attacks.py "$D/tables" "$D/small"
 ```
 
 Each takes from seconds to a few minutes. Expect from `score.py` `all calls, A-E  starts 999  heard 141  chance 107.8` and `CLEAR calls, B and C  starts 279  heard 13  chance 15.4`, and from `matched.py` `all 1113 of 3668`. Fixed seeds, no manual step.
+
+
+## T-2459 · Tempo-vs-rhythm invariance across three oceans and single callers
+
+[Inconclusive result](../theories/failed/tempo-rhythm-invariance.md) · [Plan](tempo-rhythm-invariance/plan.md) · [Primary scorer](tempo-rhythm-invariance/score.py) · [Independent stdlib checker](tempo-rhythm-invariance/check.py). Place the pinned [S02](../SOURCES.md#s02-pacific-codas) (`pacific_coda_data.csv`), [S01](../SOURCES.md#s01-dominica-dialogues) (`DominicaCodas.csv`), [S782M](../SOURCES.md#s782m-mediterranean-dialects) (`med.csv`), and [S19A](../SOURCES.md#s19a-retagged-deployment) (`S19A.csv` or `dswp-2014-2016-retagged-maor-2025.csv`) files in `$DATA` outside the checkout. Both scripts verify all four SHA-256 digests before scoring.
+
+```sh
+python3 -I experiments/tempo-rhythm-invariance/score.py --self-test
+python3 -I experiments/tempo-rhythm-invariance/score.py --data-dir "$DATA" --out results.json
+python3 -I experiments/tempo-rhythm-invariance/check.py --data-dir "$DATA" --primary-json results.json
+```
+
+Expect equal-date uneven `mean_rho`: `S02` `−0.3195` (`p = .0001`, 90 dates), `S782M` `−0.1946` (`p = .0037`, 52 dates), `S01` `+0.1630` (`p = .0228`, 55 dates; excl. `1+1+3`: `−0.4737`, 18 dates), deduplicated `S19A` `+0.1928` (`p = .2965`, 10 dates), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
 
 ## Mirror-rhythm reply
 
@@ -5479,6 +5504,16 @@ The output gives the file, A and B numbers, cue, side, forecasts, then match and
 
 The second command only counts earlier matches. Expect 50 repeats in 15 weeks, 27 separate in 12 weeks, 17 unresolved, 145 missing, 2 decoy repeats and `support False`. The later comparison by history stops there.
 
+## Deleting clicks on two tags
+
+[T-2458](../theories/failed/paired-deletions.md) · [Plan and follow-up](paired-deletions-plan.md). Save the unchanged 417,146,705-byte `clall.txt` from Related Files in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) in an external directory `$D`. The program checks SHA-256. Tested with Python 3.12.10 and NumPy 2.5.1. No manual annotations or code from another PR needed.
+
+```sh
+python3 -I experiments/paired_deletions.py "$D/clall.txt"
+```
+
+The first two fits reproduce [#2446](https://github.com/DenisSergeevitch/whales2human/pull/2446), 6,958 earlier and 6,670 simultaneous rows. Under `Different days`, look for `simultaneous 2492`. Gains for `bridge`, `adjacent` and `A-adjacent` are +29.01053%, +1.23289% and +0.75126%. The last two runs change all second-tag clocks by −2 and +2 seconds. Within each block unit scores and omissions follow the order of the printed counts.
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
@@ -7202,6 +7237,8 @@ No hand labeling or fitted model files needed.
 ## Click levels and gaps
 
 [T-243 report](../theories/failed/quieter.md) · [Plan](quieter-plan.md)
+
+[Terminal-gap audit](buzz-terminal-gaps.md) compares gaps within each marked buzz before and after splitting intervals compatible with a missed detection.
 · [Buzz tables](../SOURCES.md#s101b-buzz-tables)
 · [Click detections](../SOURCES.md#s243c-individual-buzz-clicks).
 From the repository root, use a POSIX shell and Python 3.14
@@ -34059,6 +34096,8 @@ python -B experiments/coda_806_check.py /path/to/Results.xlsx
 ```
 
 Expect 1,282, 774, 485 and 38 targets respectively, with H4 product .02886 vs −.00751 delayed. Every one-date omission keeps positive gains. The first script also prints primary date scores and 95% paired date intervals. Expect H2 gains of .0858 to .5111 over pooled peers and −.0129 to .2766 over combined history. Removing 7 February 2005 leaves H4 gains of .00157 over zero and .00418 over delayed, both below .01. A separate script refilters each earlier history directly, uses a count identity for multiclass Brier and reconstructs per-row weights. It caught an initial H4 coding error that restricted the calculation to 1+1+3 (10 pairs, both means zero). Applying the planned all-length rule gives matching means to eight decimals on all four tests. No thresholds changed.
+
+The [within-type caller-code follow-up](paired-id-shape/README.md) links S01 and S28V in overlapping historical recordings. After 211 codas on eleven dates qualify, both replays give a score of 121/180 and date-swap p = 360/2048. The registered test fails.
 
 ## Acceleration at the first click
 
