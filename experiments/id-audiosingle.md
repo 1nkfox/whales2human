@@ -2,7 +2,7 @@
 
 On the original four-name [#1802](id-tailgate.md) offers the
 only five-click example of 5703 corroborates **10 of 18 shape
-hits**, all on February 18. It also rejects eight wrong intact
+hits**, one on January 26 and nine on February 18. It also rejects eight wrong intact
 5703 suggestions and all nine masked suggestions of 5703.
 Removing that reference makes every originally issued intact and
 masked roster incomplete. Thus requiring complete support after
@@ -67,11 +67,11 @@ zero support. No independent attribution follows.
 
 ## Replay
 
-[Plan 2ca034d66](id-audiosingle-plan.md) · [Code](id_audiosingle.py)
+[Plan 703c7f52b](id-audiosingle-plan.md) · [Code](id_audiosingle.py)
 · [Acoustic and timing support](id-audiosingle-audit.csv)
 · [Votes](id-audiosingle-votes.csv) · [Results by day, label and winner](id-audiosingle-summary.csv)
 
-Run `../inputs/env/bin/python -IB experiments/id_audiosingle.py ../inputs`
+Run `python3 -IB experiments/id_audiosingle.py ../inputs`
 with S01 and local #2141 id-pcmfolds-edges.csv. Reuse audiotiming
 488e5c9cb's [costs and ranks](id-sequence.csv), [links](s07-join-audit/clip-rows.csv)
 and original mixed-component flags derived from the overlap graph.

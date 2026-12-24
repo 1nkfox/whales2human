@@ -33,4 +33,4 @@ lost hits and blocked errors, grouped by date and name. Separate
 unavailable comparisons from actual disagreements. No claim of
 independent audio or biological truth.
 
-Run `../inputs/env/bin/python -IB experiments/id_audiosingle.py ../inputs`.
+Run `python3 -IB experiments/id_audiosingle.py ../inputs`.

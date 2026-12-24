@@ -48,9 +48,11 @@ winner costs. Different vetoes can assign different quotas.
 Unmixed excludes test components containing multiple catalogue
 labels before forming quotas, leaving 38 known and 30 masked
 offers. References remain fixed. Across all clips, 10/18 shape
-hits come from 5703 on February 18 and none from 5560. Both
+hits come from 5703 and none from 5560. **Correction:** the 5703 hits comprise one on January 26 and nine on February 18. The tenth hit on February 18 belongs to 5727. The totals are unchanged. Both
 vetoes reject all four eligible 2007 errors per channel. Their
 zero quotas give the same result under either control.
+
+[Reference sensitivity](id-audiosingle.md) attributes ten of 18 correct shape confirmations to the only five-click reference for 5703. It shares audio with a different label. Excluding mixed training components leaves no complete original roster.
 
 ## Reproduction and limits
 
