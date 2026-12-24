@@ -67,6 +67,34 @@ See the [joint acceleration replay](../theories/current/conductor.md#coverage-an
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
 
+## T-1954 · Rank spacing in hunting sperm whales
+
+[T-1954 failed prediction](../theories/failed/rank-spacing.md) · [Frozen plan](rank-spacing/plan.md) (`fb475780d`) · [Scorer](rank-spacing/score.py) · [Second program by the same agent](rank-spacing/check.py) · [Recount by another agent](rank-spacing/recount.py) · [What the interval excludes](rank-spacing/power.py) · [Plot script](rank-spacing/plot.py) · [Figure](rank-spacing/spacing.png) · [ADEON3 dev file hashes](rank-spacing/dev-files.csv).
+
+**Offline replay needs no audio download:** `check.py` uses only Python 3.11+ standard library; `score.py` needs NumPy (`plot.py` adds Matplotlib). All five pinned input SHA-256 digests (`experiments/adeon/{heading,season}-{windows,pairs}.csv` and `experiments/adeon-listener.sha256`) are checked automatically before scoring.
+
+```sh
+python3 -I experiments/rank-spacing/score.py --self-test
+python3 -I experiments/rank-spacing/score.py --root . --inject
+python3 -I experiments/rank-spacing/check.py --root .
+python3 -I experiments/rank-spacing/recount.py
+python3 -I experiments/rank-spacing/power.py       # power-output.txt, two minutes on twelve cores
+python3 -I experiments/rank-spacing/power.py --by-season   # second part of power-output.txt, one minute
+python3 -I experiments/rank-spacing/range_fix.py experiments/adeon/corrected            # the right distances, needs the tables of #2272
+python3 -I experiments/rank-spacing/range_fix.py experiments/adeon/corrected --power    # both in range-fix-output.txt, one and two minutes
+python3 -I experiments/rank-spacing/plot.py experiments/adeon/corrected                 # spacing.png, the corrected distances, needs the tables of #2272
+```
+
+Expect `795` pooled 1-min forecasts across `132` recordings and `34` station-days (`377` at `d_0 < 900 m` on `23` days), primary `s_near = −0.0363 m/s` (`95%` CI `[−0.1332, +0.0364]`, `p_flip = 0.3620`), stranger `+0.0097` (`Δ = −0.0459`, `p = 0.3826`), LODO MSE `0.61413 → 0.61623` (`−0.34%`), `ADEON4 = −0.0698`, `ADEON2 = +0.0066`, planted reactive `±0.25 → −0.1572 / +0.2144 m/s` (`83%` detection), persistent `−0.30 → −0.0904 m/s`, and verdict `FAIL`. `check.py` verifies all `16/16` deterministic endpoints to `< 1e-8` with independent pure-Python Gaussian elimination and RNG.
+
+**Optional raw-audio verification** (streams `6` stratified `ADEON4` 4-channel 16 kHz FLACs, `134.2 MB`, into RAM from public NOAA GCS [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive); needs `numpy`, `scipy`, `soundfile`, zero files written):
+
+```sh
+python3 -I experiments/rank-spacing/check.py --root . --raw-audio
+```
+
+Expect `6/6` exact byte-size and SHA-256 matches against `experiments/adeon/test-files.csv`, `29,776` coherent 4-channel clicks vs `135` under `+1.037 s` decoy (`99.55%` collapse), and multi-direction TDOA spread in `83/83` multi-whale 30-s windows. No manual steps.
+
 ## Even runs on two California tracks
 
 [T-2092 results](../theories/failed/regular-neighbour.md) · [plan and table hashes](regular-neighbour/plan.md).
