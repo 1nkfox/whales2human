@@ -424,12 +424,18 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479). No discovery changed and the progress bar is unchanged. [First and last calls of a day](theories/failed/greeting.md) are not shown to be of a special type. The last three are rarer in both seas, but the result depends on how untyped calls are counted, so it stays open. More repeats at the end of Pacific days did not repeat in the Mediterranean.*
 
+2026-12-23 · @SeiOkami · [#2347](https://github.com/DenisSergeevitch/whales2human/pull/2347) · No discovery changed. The [T-1420 dive-boundary audit](experiments/dive-boundary-feasibility/README.md) found 21 shorter mark gaps whose endpoint depths preclude a shallow visit under the stated speed bound. The acoustic partition and original ascent result retain their own scope.
+
 *Reviewed 2026-12-22 ([#1751](https://github.com/DenisSergeevitch/whales2human/pull/1751)). No discovery changed. [The order of codas](theories/failed/order-arrow.md) finds no direction in the order of Pacific codas that a clan repeats between days, and none in the Mediterranean or the Eastern Caribbean either. Order inside one speaker is untested. Reused tables, exploratory. No finding used this idea.*
 
 *Reviewed 2026-12-22 in [#1662](https://github.com/DenisSergeevitch/whales2human/pull/1662). No discovery changed. Several public coda tables [hold the same codas](experiments/table-overlap.md): S01, S19A and S28V among themselves, and S19 with each table compared. S02 and S782M share none with S01, S19A, S28V or each other. All 1,485 codas that [Watkins pace](discoveries/watkins-pace.md) scored are among the 1,973 of 1981–1995 in S28V, the table behind [W04 on new encounters](discoveries/fourth-click-new-encounters.md). The Watkins page had named this as possible. The two pages ask different questions, and neither confirms the other.*
 2026-12-23 · @weals-theater · [#1893](https://github.com/DenisSergeevitch/whales2human/pull/1893) · No discovery changed. [More tag motion did not identify which coda vowel labels would disagree](theories/failed/vowel-shake.md). The prediction failed on reused data.
 
+2026-12-23 · @SeiOkami · [#2348](https://github.com/DenisSergeevitch/whales2human/pull/2348) · No discovery changed. [Remote rhythm change](theories/failed/remote-rhythm-vertical.md) raised vertical-speed forecast error over the wearer's history on nine exploratory dates.
+
 *Reviewed 2026-12-22 in [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481). No discovery changed and the progress bar is unchanged. [Magnetic storms](theories/failed/magnetic.md) showed no link with call length or number of clicks on 383 dates.*
+
+2026-12-23 · @SeiOkami · [#2349](https://github.com/DenisSergeevitch/whales2human/pull/2349) · No discovery changed. [Surface-echo alternatives](theories/current/coherent-surface-alias.md) fit 29 of 1,736 potential prey tracks at every mark with one alternative sequence, compared with 280 tracks with separate assignments. The one previously studied whale leaves physical echo origin unresolved.
 
 *Reviewed 2026-12-22 in [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507). No discovery changed and the progress bar is unchanged. [Codas on drifting buoys off California](theories/current/california-codas.md) are not shown: nine blind-marked leads, at most two in one encounter against four needed. A second reader was more generous, so the question stays open.*
 
@@ -2768,6 +2774,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#430](https://github.com/DenisSergeevitch/whales2human/pull/430). No discovery changed. The [T-244 replay](experiments/README.md#vowel-and-movement) needs ten sensor files. The four entries proposed for removal stay in the shared list. Other replays use the 091 hashes. The forecasts and movement estimates are unchanged.*
 
 2026-12-22 · @weals-theater · [#1127](https://github.com/DenisSergeevitch/whales2human/pull/1127). No discovery changed. [T-1127](theories/failed/coda-1127.md) These deterministic plane waves isolate geometric symmetry and rounding. They provide no evidence of a miswired recorder, actual directions or animal responses.
+
+*Reviewed 2026-12-23 in [#2351](https://github.com/DenisSergeevitch/whales2human/pull/2351) by @ERuban. No discovery changed. The [second-source check](theories/failed/second-drive.md) failed on digital mixtures. It establishes neither a caller nor a response and passes no progress check.*
 
 2026-12-22 · @weals-theater · [#1516](https://github.com/DenisSergeevitch/whales2human/pull/1516). No discovery changed. [T-1516](theories/failed/coda-1516.md) The short trend won about nine times in ten with and without the cue. A timing shift also improved the forecast. No evidence of a listener response.
 

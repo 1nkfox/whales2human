@@ -185,6 +185,8 @@ See [T-2342](../theories/failed/coda-weight-transfer.md#reproduce) for the repla
 
 See the [stereo tail steering replay](../theories/current/stereo-tail-steering.md#replay-and-scope) for the S07 delay contrast, pinned inputs and independent check.
 
+See the [alternative surface echo replay](../theories/current/coherent-surface-alias.md#coverage-and-replay) for the Azores MAT release and independent check.
+
 ## S19A and S06 paired-tag listing coverage
 
 See the [paired-tag listing coverage replay](listing-disjoint/README.md#timing-limit-and-replay) for a clock fitted outside each test cell and a separate recount.
@@ -5316,6 +5318,10 @@ python3 -I experiments/fourth_extension.py --by-date
 The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any command to change it. The self-test checks date exclusions, duplicate views, ties, the 1.15 limit, suffix changes, padding and overflow. It checks the three actual overflow rows when S05 is present. The full replay requires all five files.
 
 Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
+
+## T02 · One broadcast or two?
+
+[Pressure-only decisions and replay](second-drive/README.md) · [Two-buoy check](second-drive/pairing.txt). Four channels mistook two pieces of a single transmission for separate broadcasts in 14/40 cases on November 26.
 
 ## Four-buoy travel bound
 
@@ -48459,6 +48465,11 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 ```
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
+
+
+## T-1420 · Click gaps and dive boundaries
+
+The [boundary audit](dive-boundary-feasibility/README.md) compares 120 s and 480 s gaps on the same [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) opportunities. Read the [frozen plan](dive-boundary-feasibility/plan.md) for the conditional speed bound. With both pinned inputs available, run `python -I -X utf8 experiments/dive-boundary-feasibility/score.py /path/to/clall.txt /path/to/ListOfTagsUsed.txt`. The independent `check.py` accepts the same arguments. Expect 21 of 670 original boundaries contradicted under the stated envelope versus zero at 480 s on the same denominator.
 
 ## T-1427 · OpenWhale Weber truncation audit
 
