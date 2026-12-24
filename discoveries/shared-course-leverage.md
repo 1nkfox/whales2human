@@ -50,7 +50,7 @@ The result concerns measurement-weighted windows and the typical contributing st
 | Same side | 24 | +0.44 (0.24 to 0.68) | +0.46 (0.24 to 0.71) |
 | Opposite sides | 6 | −0.78 (−0.95 to −0.60) | −0.90 (−1.04 to −0.76) |
 
-The [range fault](https://github.com/DenisSergeevitch/whales2human/pull/2272) is repaired here. The tables as published give +0.42 (0.15 to 0.71).
+The [range fault](https://github.com/DenisSergeevitch/whales2human/pull/2272) is repaired here by its formula. The corrected tables of that pull request, run afterwards, give +0.47 (0.17 to 0.80) and pass the same eight intervals. The tables as published give +0.42 (0.15 to 0.71).
 
 **What limits it**, all chosen after the score:
 
