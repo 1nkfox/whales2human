@@ -4149,3 +4149,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
+
+2026-12-24 · @GusevV1987 · [#2705](https://github.com/DenisSergeevitch/whales2human/pull/2705) · No discovery changed. On the same [Mauritius pair](theories/failed/sparring-list.md), the long-gap forecast missed and the [next-track rule](theories/current/sparring-clock.md#what-the-lists-add) still had too few switches. No new encounter or listener evidence. The progress bar stays put.
