@@ -59,7 +59,7 @@ print("  lengths of 100a's hunts in order:", g.length["sw15_100a"].round(1).toli
 print("2 where the listener's end falls, minutes after the companion's, every pair of hunts begun 3 to 15 min apart")
 for a, i, b, j in S:
     d = g.start[a][i] + g.length[a][i] - g.start[b][j] - g.length[b][j]
-    print(f"  {a[2:]} hunt {i + 1} against {b[2:]} hunt {j + 1}: {d:+.1f}, {'planned case' if (a, i, b, j) in real else ''}{' in the row from 10 min before' if (a, i, b, j) in score(g, g.length, S, 10.0) else ''}")
+    print(f"  {a[2:]} hunt {i + 1} against {b[2:]} hunt {j + 1}: {d:+.1f}{', planned case' if (a, i, b, j) in real else ''}{', in the row from 10 min before' if (a, i, b, j) in score(g, g.length, S, 10.0) else ''}")
 
 print("3 depth: the companion after its last click, and at the time the listener reaches 5 m")
 P = {}

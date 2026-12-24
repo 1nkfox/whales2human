@@ -8,16 +8,16 @@
   without them: 4 cases, -2.19 min, p 0.094
   lengths of 100a's hunts in order: [36.9, 33.3, 31.5]
 2 where the listener's end falls, minutes after the companion's, every pair of hunts begun 3 to 15 min apart
-  14_106a hunt 2 against 14_106b hunt 1: +17.6, planned case in the row from 10 min before
-  14_106a hunt 3 against 14_106b hunt 2: +7.6, planned case in the row from 10 min before
-  14_106b hunt 1 against 14_106a hunt 2: -17.6, 
-  14_106b hunt 2 against 14_106a hunt 3: -7.6,  in the row from 10 min before
-  14_114a hunt 2 against 14_114b hunt 2: -17.1, 
-  14_114b hunt 2 against 14_114a hunt 2: +17.1, planned case in the row from 10 min before
-  15_100a hunt 2 against 15_100b hunt 2: +13.8, planned case in the row from 10 min before
-  15_100a hunt 3 against 15_100b hunt 3: +8.5, planned case in the row from 10 min before
-  15_100b hunt 2 against 15_100a hunt 2: -13.8, 
-  15_100b hunt 3 against 15_100a hunt 3: -8.5,  in the row from 10 min before
+  14_106a hunt 2 against 14_106b hunt 1: +17.6, planned case, in the row from 10 min before
+  14_106a hunt 3 against 14_106b hunt 2: +7.6, planned case, in the row from 10 min before
+  14_106b hunt 1 against 14_106a hunt 2: -17.6
+  14_106b hunt 2 against 14_106a hunt 3: -7.6, in the row from 10 min before
+  14_114a hunt 2 against 14_114b hunt 2: -17.1
+  14_114b hunt 2 against 14_114a hunt 2: +17.1, planned case, in the row from 10 min before
+  15_100a hunt 2 against 15_100b hunt 2: +13.8, planned case, in the row from 10 min before
+  15_100a hunt 3 against 15_100b hunt 3: +8.5, planned case, in the row from 10 min before
+  15_100b hunt 2 against 15_100a hunt 2: -13.8
+  15_100b hunt 3 against 15_100a hunt 3: -8.5, in the row from 10 min before
 3 depth: the companion after its last click, and at the time the listener reaches 5 m
   14_106a hunt 2: companion 592 m deep at its last click, up 6.7 min later; listener up +15.9 min after it, companion then at 5 m
   14_106a hunt 3: companion 558 m deep at its last click, up 5.9 min later; listener up +6.9 min after it, companion then at -0 m
