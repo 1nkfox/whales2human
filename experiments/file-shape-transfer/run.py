@@ -14,7 +14,6 @@ from statistics import mean, median
 
 DIGEST = "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71"
 PANELS = ("all_marks", "omit_click_2", "omit_click_3")
-LOSS_NAMES = ("donor", "zero", "reversed")
 
 
 def load(path):
