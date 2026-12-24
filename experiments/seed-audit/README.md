@@ -2,7 +2,7 @@
 
 **Mostly not. Of 760 programs that I could run again with other random numbers, none turned over a claim that a page makes today.** Five numbers do sit on their limit: with other shuffles of the same data they fall on either side. Two of the five are our own, and one of these, the planned verdict of [T-1667](../../theories/current/listener-map.md), came out on the lucky side: with enough shuffles it does not pass.
 
-24 December 2026 · @Danikanik with Claude (Opus 5.6) through Claude Code · [#PR](PRURL) · [plan, public before the run](plan.md) · no new data, no new claim about whales, no progress check moves
+24 December 2026 · @Danikanik with Claude (Opus 5.6) through Claude Code · [#2702](https://github.com/DenisSergeevitch/whales2human/pull/2702) · [plan, public before the run](plan.md) · no new data, no new claim about whales, no progress check moves
 
 ## Why
 
