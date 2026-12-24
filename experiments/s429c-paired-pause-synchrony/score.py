@@ -431,26 +431,42 @@ def main() -> int:
     tags = load_paired_tags(Path(args.data_dir) / "clall.txt")
     rows = build_dataset(tags)
     rows_g1 = [r for r in rows if r["a_nreg"] >= 3]
+    rows_no_sonar = [r for r in rows if r["date"] != "sw19_241"]
+    n_sonar_bins = len(rows) - len(rows_no_sonar)
 
     p_k = full_eval(rows, "cue_k")
     p_k1 = full_eval(rows, "cue_k1")
     p_k2 = full_eval(rows, "cue_k2")
     g1_k = full_eval(rows_g1, "cue_k")
 
+    # Post hoc: exclude sonar-exposed date sw19_241
+    ns_k = full_eval(rows_no_sonar, "cue_k")
+    ns_k1 = full_eval(rows_no_sonar, "cue_k1")
+    ns_k2 = full_eval(rows_no_sonar, "cue_k2")
+
     verdict = decide_verdict(p_k, p_k1, p_k2)
 
     print("=== S429C PAIRED 30 s FORAGING-PAUSE FORECAST (LODO Ridge, lambda=1.0) ===")
+    print(f"Total bins: {len(rows)} (sw19_241 sonar-exposed pair contributes {n_sonar_bins} bins)")
     print(fmt("Primary: pause_A(k)", p_k))
     print(fmt("Placebo: conc pause_A(k+1)", p_k1))
     print(fmt("Placebo: fut pause_A(k+2)", p_k2))
     print(fmt("Guard G1: A>=3 reg clicks", g1_k))
+    print("\n=== POST HOC: EXCLUDING SONAR-EXPOSED PAIR sw19_241 (7 dates) ===")
+    print(fmt("Post hoc no-sonar: A(k)", ns_k))
+    print(fmt("Post hoc no-sonar: A(k+1)", ns_k1))
+    print(fmt("Post hoc no-sonar: A(k+2)", ns_k2))
     print(f"\nVERDICT: {verdict}")
 
     out = {
+        "n_sonar_bins": n_sonar_bins,
         "primary_k": p_k,
         "placebo_k1": p_k1,
         "placebo_k2": p_k2,
         "guard_g1": g1_k,
+        "posthoc_no_sonar_k": ns_k,
+        "posthoc_no_sonar_k1": ns_k1,
+        "posthoc_no_sonar_k2": ns_k2,
         "verdict": verdict,
     }
     if args.json_out:

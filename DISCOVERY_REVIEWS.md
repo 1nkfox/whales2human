@@ -4287,3 +4287,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2544](https://github.com/DenisSergeevitch/whales2human/pull/2544) · No discovery changed and the progress bar is unchanged. [A companion's last move](theories/failed/companion-gain.md): that a companion has just come up adds nothing to a sperm whale's own clock, that it has just gone down is undecided (+2.4% of the squared error, −1.9 to +8.3, trained as planned; +4.3% before review). Mostly two groups of one gulf, partly counted before in T-1565, and no sound is used.
 
+
+2026-12-24 · [#2679](https://github.com/DenisSergeevitch/whales2human/pull/2679) · No discovery changed and the progress bar is unchanged. [Companion's 30 s foraging pause](theories/failed/s429c-paired-pause-synchrony.md): `NOT_SUPPORTED` exploratory reuse of [T-429 next-click](theories/failed/next-click.md) on `8` paired `S429C` dates (`+0.309%`, 95% CI `[−0.304%, +0.971%]`, `p_date = 0.2578`; `−0.019%` without sonar-exposed `sw19_241`).

@@ -251,11 +251,15 @@ def main() -> int:
                 rows.append({"d": dt, "x0": [bk["p"], bk["pace"], bk["dkm"], bk["vz"]], "y": bk1["p"], "ck": ak["p"], "ck1": ak1["p"], "ck2": ak2["p"], "an": ak["nreg"]})
 
     g1 = [r for r in rows if r["an"] >= 3]
+    ns = [r for r in rows if r["d"] != "sw19_241"]
     tasks = [
         ("primary_k", rows, "ck"),
         ("placebo_k1", rows, "ck1"),
         ("placebo_k2", rows, "ck2"),
         ("guard_g1", g1, "ck"),
+        ("posthoc_no_sonar_k", ns, "ck"),
+        ("posthoc_no_sonar_k1", ns, "ck1"),
+        ("posthoc_no_sonar_k2", ns, "ck2"),
     ]
     md = 0.0
     for name, sub, ck in tasks:

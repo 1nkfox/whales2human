@@ -19,7 +19,7 @@ python3 -I experiments/s429c-paired-pause-synchrony/score.py --data-dir "$D" --j
 python3 -I experiments/s429c-paired-pause-synchrony/check.py --data-dir "$D" --score-json "$D/t2679.json"
 ```
 
-Expect `VERDICT: NOT_SUPPORTED`, `8,235` bins (`8` dates), primary `pause_A(k)` `+0.309%` (`p_date=0.2578`, `p_shift=0.1756`), concurrent `k+1` `+1.000%` (`p_shift=0.0020`), strictly-future `k+2` `+0.954%` (`p_shift=0.0020`), and `check.py PASSED` (`4` evaluations, max abs diff `2.154e-14 < 1e-9`).
+Expect `VERDICT: NOT_SUPPORTED`, `8,235` bins (`8` dates, incl. `2,373` from sonar-exposed `sw19_241`), primary `pause_A(k)` `+0.309%` (`p_date=0.2578`, `p_shift=0.1756`), concurrent `k+1` `+1.000%` (`p_date=0.1875`), strictly-future `k+2` `+0.954%` (`p_date=0.0703`), post hoc excl. `sw19_241` (`5,862` bins, 7 dates): `-0.019%` / `+0.127%` / `+0.126%`, and `check.py PASSED` (`7` evaluations, max abs diff `2.154e-14 < 1e-9`).
 
 ## T-34 · One duration per call
 
