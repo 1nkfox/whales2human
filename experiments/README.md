@@ -1706,6 +1706,39 @@ python3 -I experiments/later-returns/run.py "$D"
 python3 -I experiments/later-returns/check.py "$D"
 ```
 
+## Gulf forecast timing
+
+[T-2567 and per-block results](../theories/current/gulf-clock.md) ·
+[Plan](gulf-clock/plan.md) · [Post hoc checks](gulf-clock/diagnostic.md) ·
+[Credits](../SOURCES.md#s2567p-gulf-pace-tables)
+
+Tested with Python 3.12.14 and NumPy 2.3.5. From the project root,
+retrieve only the nine derived tables of T-2560. Use an empty external
+directory. The script checks all [nine hashes](gulf-clock/inputs.sha256)
+before reading any rows. No waveform reconstruction or manual selection.
+
+```sh
+D=$(mktemp -d)
+rev=eb6b4831ed45f482086746ffdf2897fdafa0053a
+base="https://raw.githubusercontent.com/abarsegov/whales2human/$rev/experiments/gulf-pace"
+while read -r hash name; do
+  curl -fsSL "$base/$name" -o "$D/$name" || exit 1
+done < experiments/gulf-clock/inputs.sha256
+python3 -I experiments/gulf-clock/audit.py "$D"
+```
+
+Expect 527 moments on 149 tracks. Each gain line gives the percent
+saved with the aligned and comparison clocks, then their difference
+in percentage points. Original folds give 7.5469, 6.8122 and
+0.7347 (rounded). Main gains are 9.982214, 9.146305 and 0.835910
+with interval −1.114916 to 4.728126 for the difference. The post hoc
+assignment totals must independently sum to that difference.
+Append `--inventory` for 183 file keys, track coverage bounds and
+block labels. Append `--cases` instead for all focal tracks, UTC times,
+blocks, neighbour IDs and squared losses in history / aligned / all-offset
+order, including 189 misses against history. IDs are local to each table.
+The downloaded files can be discarded after the replay.
+
 ## Second Gulf receiver
 
 [Replay and inputs](gulf-receiver/) · [T02 result](../theories/failed/gulf-receiver.md). Check the station fields and four channels against 12 S6 rhythms on 9 July 2018.
