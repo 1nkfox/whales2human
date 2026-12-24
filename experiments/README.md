@@ -43298,7 +43298,7 @@ python3 -I experiments/shared_pause_check.py "$D"
 python3 -I experiments/shared_pause_posthoc.py "$D"
 ```
 
-Expect 3,933 rows, 157 without a role or `Focal`, 59 after release, 36 in ties and **1,049** arrivals with 415 role changes. On all pauses the gain is +0.045329 on 11 of 12 dates. In the shared range (10th–90th percentiles of both outcomes) it is **+0.006827** on 8 of 11 dates, permutation **2/1000** (seed 20261222), and the verdict is **SUPPORTED (exploratory)**. The main script runs in about 30 s with 1,000 permutations. The recount finds the same counts, +0.006788 in the shared range and 1/1000, about 25 s. `--details` lists every arrival with its S19A line (the header is line 1). The post hoc script takes about 100 s. It gives the role-change table by pause and the fixed lower limits (2.5–10 s: +0.000633, 49/200). The [results page](../theories/current/shared-pause.md) explains them.
+Expect 3,933 rows, 157 without a role or `Focal`, 59 after release, 36 in ties and **1,049** arrivals with 415 role changes. On all pauses the gain is +0.045329 on 11 of 12 dates. In the shared range (10th–90th percentiles of both outcomes) it is **+0.006827** on 8 of 11 dates, permutation **1/1000** (seed 20261222), and the verdict is **SUPPORTED (exploratory)**. Until 24 December 2026 the count was 0 to 3 from start to start, 2 on the page, and some starts ended in an error ([why](run-twice/README.md)). The main script runs in about 30 s with 1,000 permutations. The recount finds the same counts, +0.006788 in the shared range and 1/1000, about 25 s. `--details` lists every arrival with its S19A line (the header is line 1). The post hoc script takes about 100 s. It gives the role-change table by pause and the fixed lower limits (2.5–10 s: +0.000633, 44/200, on the page 49). The [results page](../theories/current/shared-pause.md) explains them.
 
 ## Peak placement
 
@@ -43608,7 +43608,7 @@ python -I experiments/turn_speed_check.py sperm-whale-dialogues.csv
 ```
 
 The first line also takes `chorus` or `quick`. Expect **ratio 2.080, without replies 2.047, rhythm is enough** from the second line
-and **2.080 against 2.049** from the third. Each takes under a minute.
+and **2.080 against 2.047** from the third. Each takes under a minute. *(2026-12-24, [#2508](https://github.com/DenisSergeevitch/whales2human/pull/2508): 2.049 before, since the third program shuffled in another order at every start. Mended.)*
 
 ## T-1278 Planted following in four listener tests
 
@@ -48231,6 +48231,17 @@ python $E/review.py "$D/clall.txt" "$D/S06"                    # after the revie
 python $E/ends.py "$D/clall.txt" "$D/S06"                      # the companion's end does not enter the score; without first hunts p .13
 python $E/apart.py "$D/clall.txt" "$D/S06"                     # 17 tags: 103 silences of 8 min, none without a climb
 ```
+
+## Run twice
+
+[Do merged programs print the same numbers twice?](run-twice/README.md) · [Plan](run-twice/plan.md) · [All commands](run-twice/runs.csv) · [The error in T-1268](run-twice/shared-pause.txt)
+
+```sh
+python3 experiments/run-twice/scan.py                 # loops over sets in programs with random numbers, DRAWS where the draw is inside
+for h in 0 1 2; do PYTHONHASHSEED=$h python3 experiments/shared_pause.py "$D" | grep PERMUTATION; done   # 1/1000 each time
+```
+
+Leave out `-I` when you set `PYTHONHASHSEED`, since `-I` ignores it. S19A only for the second command, about 10 s a run on eight cores.
 
 ## Two overlapping openings
 
