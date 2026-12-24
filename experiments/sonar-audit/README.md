@@ -2,7 +2,9 @@
 
 **No verdict changes among the results we could check.** 32 of the 150 tags in [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) sat on whales of sonar experiments, and the table does not say so ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). We ran 113 commands of other people's merged studies with and without those tags. Where a study was written for an exposed pair, we read its page or refitted it without that pair.
 
-One mark has to be read with care: **[T-1550](../../theories/failed/coda-1550.md) failed only on exposed dates.** Six pages did not say that a pair was in such an experiment. Each now has a line.
+One mark has to be read with care: **[T-1550](../../theories/failed/coda-1550.md) lost on two dates, both exposed, and won on two other exposed ones.** Seven pages did not say that a pair was in such an experiment. Each now has a line.
+
+*Corrected on 24 December 2026 after the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/2481): two studies with nine commands were missing below (T-429 and T-507), one command was in the wrong row, and T-1550 was worded too strongly.*
 
 Claude (Opus 5.6) through Claude Code, for @Danikanik · 24 December 2026 · [#2481](https://github.com/DenisSergeevitch/whales2human/pull/2481) · [Plan](plan.md), pushed before the first runs · follows [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko and [#2006](https://github.com/DenisSergeevitch/whales2human/issues/2006). Our own results are in [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373).
 
@@ -12,8 +14,8 @@ Programs are those of main at `4ba6d7d26`, unchanged, without network. The list 
 
 | | Commands | Meaning |
 | --- | ---: | --- |
-| Same output | 37 | The exposed whales do not matter |
-| Reads no exposed tag | 3 | Nothing to leave out |
+| Same output | 38 | The exposed whales do not matter |
+| Reads no exposed tag | 2 | Nothing to leave out: neither opens the click table |
 | Changed | 4 | Counts, decoys or side numbers. No verdict among the changed lines |
 | Stops | 43 | Written for an exposed pair. See below |
 | Not run | 26 | Needs a library or file we do not have. **Open** |
@@ -35,20 +37,23 @@ Programs are those of main at `4ba6d7d26`, unchanged, without network. The list 
 | [T-1525](../../theories/failed/coda-1525.md), [T-1552](../../theories/failed/coda-1552.md), [T-1585](../../theories/failed/coda-1585.md), [T-1588](../../theories/failed/coda-1588.md) | All training, no test date | Cannot be fitted. Their pages cut at the first signal | Exposed training |
 | [T-1555](../../theories/failed/coda-1555.md), [T-1598](../../theories/failed/coda-1598.md) | Part of training and test | Their pages leave the dates out | Stay failed |
 | [T-1573](../../theories/failed/listener-choice.md), who called, [T-1372](../../theories/failed/sonar-clearance.md) | 241a/b only | T-1372 has a row for the 21 of 26 cases in minutes without sonar, the same picture. T-1573 uses the same 26 cases | Unchanged |
+| [T-429](../../theories/failed/next-click.md), the next click (seven commands of `next_click.py` and `next_click_after.py`) | 241a/b, one of 8 dates | Its page: all six verdicts stay the same without that date | Stays failed |
+| [T-507](../../theories/failed/shared-span.md), a changing distance (`shared_band.py`, `shared_span.py`) | 241a/b, and 248a/b as a control | Nothing is left. 241a/b is its only pair of two whales, and 248a/b are two tags on one whale of the same experiments. It is about the distance between two whales, not about an answer | Exposed only |
 | [T02](../../theories/current/paired-beat.md), a hidden click | 241a/b, 248a/b | Its other pair is a small part. A matter of timing, not behaviour | Not judged |
 | [T-1401](../../theories/current/shared-layer.md), a shared depth | 9 tags | Corrected by its author in [#2040](https://github.com/DenisSergeevitch/whales2human/pull/2040) | See there |
 
-## T-1550 failed only where the whales were exposed
+## T-1550 lost on two dates, both with exposed whales
 
-The rule had to beat the choice by confidence on every date. It lost on two of nine, 29 August and 12 September 2019 (241a/b and 255b/c). Both pairs were in sonar experiments. On the five dates without exposure it wins five times.
+The rule had to beat the choice by confidence on every date. It lost on two of nine, 29 August and 12 September 2019 (241a/b and 255b/c). Both pairs were in sonar experiments. On the five dates without exposure it wins five times. It also won on the two other exposed dates, 05_199 and 19_259, so exposure alone does not mark where it fails.
 
-**This does not revive it.** The model was trained on two pairs from sonar experiments too. The page says that both dates still lose when only decisions before the first signal are kept, so the sound itself need not be the reason. And [T-1588](../../theories/failed/coda-1588.md) looked at the same five dates: an older interval of the companion did better than the recent one, so the gain does not come from what the companion just did.
+**This does not revive it.** The model was trained on two pairs from sonar experiments too. The page says that both dates still lose when only decisions before the first signal are kept, so the sound itself need not be the reason. And [T-1588](../../theories/failed/coda-1588.md) looked at the same five dates: an older interval of the companion did as well as the recent one, better by .000342 on average and on three of the five dates. So the gain is not shown to come from what the companion just did.
 
 ## What this cannot say
 
 - **No effect of sonar is shown.** Nearly all exposed whales are from Norway. Leaving them out leaves out a sea as much as an exposure.
 - **Fewer whales make a weaker test.** A result that stays "not shown" was not tested harder.
 - **"Exposed" means the tag was part of an experiment.** Hours before the first signal are left out too, although T-1445 and T-1372 had already kept them apart. Our first version of this page missed that.
+- **`without.py` filters lines.** A program that reads the table with pandas gets everything. Among the commands here that is `companion-stop/recount.py` alone. It drops all Norwegian tags itself. With the 32 tags really taken out ([pandas_without.py](pandas_without.py)) its 49 lines are the same.
 - **26 commands are open.** They belong mostly to [T-1710](../../theories/failed/come-closer.md), [T-1492](../../theories/failed/feed-and-stay.md) and the overdue-click pages. Studies whose replay does not use `clall.txt` alone were not looked at.
 - Reading pages is our judgment. Refits of T-1141, T-1147, T-1191, T-1202 and T-1445 only delete the line of 241a/b from the list of pairs ([no241.sh](no241.sh)).
 - The planned categories were four. "Reads no exposed tag" was added after the runs.

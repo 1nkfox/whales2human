@@ -2,6 +2,9 @@
 
 without.py program.py [its arguments]
 
+It filters what is read line by line. A program that reads the table in one piece, for example with pandas, gets all lines, and the last
+line on stderr then says that nothing was left out. For pandas see pandas_without.py.
+
 The file on disk is not changed, and a check of its hash still sees the whole file. One difference to recheck.py: a tag whose
 only companion of the date was exposed now looks like the only tag of its date. The names of such tags are in the output of --new.
 """

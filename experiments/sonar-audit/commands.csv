@@ -30,7 +30,7 @@ thirty/c4_bottom.py,,not run,needs another file
 thirty/e6.py,--score OUT/e2.txt OUT/e4.txt,not run,needs a run of its own
 thirty/e6.py,--selftest,not run,needs a run of its own
 click_clock.py,--missing,reads none,no exposed tag among the lines it reads
-companion-stop/recount.py,,reads none,no exposed tag among the lines it reads
+companion-stop/recount.py,,same,"reads the table with pandas, past without.py; run with pandas_without.py. It drops Norwegian tags itself"
 without_091.py,,reads none,no exposed tag among the lines it reads
 click_clock.py,--score,same,
 coda_1393.py,,same,
