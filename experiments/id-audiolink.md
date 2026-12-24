@@ -54,6 +54,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Matched reference substitutions](id-audiocontrast.md) reduce the separate-versus-shared gap to 12.66 percentage points on common queries and label pairs. Omitting January 23 reverses its direction.
 
+[Strongest lag alone](id-audiospecific.md) scores 92.84% versus 90.67% for the full profile. The ordering reverses on the 109 unmixed triples. After aligning and deleting the maximum, the remaining shape does not beat the matched shift control.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466

@@ -24,8 +24,8 @@ Translation can disrupt multiple absolute-lag features and peak estimation can b
 
 ## Local verification
 
-[Code](id_audiospecific.py) · [Triples](id-audiospecific-triples.csv) · [Widths](id-audiospecific-widths.csv) · [Scores and exclusions](id-audiospecific-summary.csv). The replay verifies all original credits against audiolink 10b8baa60 and every native peak against its winning bin. It checks random-shift expectations by a separate scalar enumeration at each observed width. Uses audioscreen ed615e7cd and audioindependence 6f8401570. Credits average alternatives within each earlier date and rival cell per query, then cells, queries per name, names within date, and dates equally. Shared clips make these dependent observations.
+[Code](id_audiospecific.py) · [Triples](id-audiospecific-triples.csv) · [Widths](id-audiospecific-widths.csv) · [Scores and exclusions](id-audiospecific-summary.csv). The replay verifies all original credits against audiolink 10b8baa60 and every native peak against its winning bin. It checks random-shift expectations by a separate scalar enumeration at each observed width. Uses audioscreen d85428cce and audioindependence 6f8401570. Credits average alternatives within each earlier date and rival cell per query, then cells, queries per name, names within date, and dates equally. Shared clips make these dependent observations.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiospecific.py ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audioscreen/experiments/id-audioscreen-clips.csv ../research-id-audioindependence/experiments/id-audioindependence-components.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiospecific.py experiments/id-audiolink-triples.csv experiments/id-audioscreen-clips.csv ../inputs/id-audioindependence-components.csv
 ```
