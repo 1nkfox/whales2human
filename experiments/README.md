@@ -53594,7 +53594,7 @@ python3 -I experiments/photo-departures/rests.py "$C" experiments/labels-use/div
 
 ## A hidden change in the listeners of T-2038
 
-[T-2748 result](../theories/current/slow-two-ways.md) · [Plan](slow-two-ways/plan.md), version 4 frozen in `c53d94d9c` · [Failed versions](slow-two-ways/trials.txt). Reads the tables of [Slow clicks and hunting whales](#slow-clicks-and-hunting-whales) in `slow-listeners/` and checks their SHA-256. Standard library only, tested with Python 3.13. No manual step.
+[T-2748 result](../theories/current/slow-two-ways.md) · [Plan](slow-two-ways/plan.md), version 4 frozen in `c53d94d9c` · [Failed versions](slow-two-ways/trials.txt). Reads the tables of [Slow clicks and hunting whales](#slow-clicks-and-hunting-whales) in `slow-listeners/`. `ways.py`, `after.py` and `audit_2748.py` check their SHA-256 before they score. `recount.py` does not, so run it after `ways.py` on the same folder. Standard library only, tested with Python 3.13. No manual step.
 
 ```sh
 cd experiments/slow-two-ways
