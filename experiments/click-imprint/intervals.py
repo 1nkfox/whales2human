@@ -43,7 +43,9 @@ def audit_columns(path):
     assert names[:5] == [b"ind", b"sfromtot", b"GMTtime", b"duration", b"label"]
     assert names[8] == b"label_orig"
     levels = data.index(struct.pack(">II", 16, 44), 16 + 4 * n, 527596981 - base)
-    assert list(strings(levels + 8, 44))[28:30] == [b"sw19_241a", b"sw19_241b"]
+    tags = list(strings(levels + 8, 44))
+    assert tags[:4] == [b"sw05_196a", b"sw05_199a", b"sw05_199b", b"sw05_199c"]
+    assert tags[28:30] == [b"sw19_241a", b"sw19_241b"]
     ids = vector(527381907, ">i4")
     t, utc, dur = [vector(start, ">f8") for start in (527596981, 528025525, 528454145)]
     labels = np.array(list(strings(528882689 - base + 8, n)))
