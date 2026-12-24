@@ -8,9 +8,9 @@ Owner: @weals-theater · T-2691 / #2691 · Prepared with OpenAI Codex · 24 Dece
 
 When a sperm whale near the surface receives a coda from an independently identified caller, does that coda help predict whether the recipient begins a sustained dive in the next two minutes, beyond its own recent movement and the shared recording conditions?
 
-**Directional prediction:** after a verified arrival, the recipient is less likely to begin a sustained dive in the next 120 seconds than in a matched no-coda window. This direction follows the earlier T-1606 observation of 0 of 18 rests with another whale's coda in the previous minute, versus 4.4 expected by chance. That small prior result motivates the direction; it is not treated as an effect-size estimate for this different endpoint.
+**Directional prediction:** after a verified arrival, the recipient is less likely to begin a sustained dive in the next 120 seconds than in a matched no-coda window. T-1577/#1577 reported that a coda forecast no deep-dive start in a small reused-recording test. The nine-tag repeat in T-1593/#1593 did not repeat that result but had about 1% power. T-1606/#1606 found 0 of 15 unique rests with another whale's coda in the last minute, versus 3.7 expected by chance, after correcting shared rests; codas were also scarce one to five minutes before departure, so that result does not isolate a last-minute holding effect. These prior results motivate a directional test, not an effect-size estimate for this different sustained-dive endpoint.
 
-For the smallest effect worth detecting, set a 50% reduction in matched dive risk (risk ratio, RR = 0.50) as the power target. A smaller, one-third reduction (RR <= 0.67) is the support floor. These are predeclared design thresholds, not estimates from the old records. The result would be a forecast association. Even a positive result would not show that the recipient heard the call or that the call caused the dive.
+Define a one-third reduction in matched dive risk (risk ratio, RR = 0.67) as the smallest effect worth calling meaningful, and use a 50% reduction (RR = 0.50) as the power target. These are predeclared design thresholds, not estimates from the old records. The result would be a forecast association. Even a positive result would not show that the recipient heard the call or that the call caused the dive.
 
 ## How this follows earlier listener tests
 
@@ -34,9 +34,9 @@ A candidate event qualifies only when all of the following are available:
 4. At cue time the recipient is shallower than 30 m and has not started a descent in the previous 30 seconds.
 5. The same encounter has a covered no-coda control window for that recipient. No uncaptured interval is counted as silence.
 
-**Coda bout:** for one caller, consecutive received coda arrivals belong to the same bout when each gap is at most 60 seconds. A new bout begins after more than 60 seconds with no coda from that caller. Count only the first eligible direct arrival in a bout for each recipient. Exclude an anchor with an ambiguous or overlapping arrival from any caller within 1 second.
+**Cue and coda bout:** a cue begins at the first direct coda arrival after at least 120 seconds of continuous coverage with no coda arrival from any caller at the recipient. For one caller, successive coda arrivals are in the same bout when each gap is at most 60 seconds; use only the first arrival as the cue time and count the bout once. Exclude an ambiguous or overlapping arrival within 1 second, or any later coda from another caller during the 120-second outcome window. A later coda from the same caller belongs to the cue bout only when it meets the 60-second rule.
 
-**No-coda control window:** a 120-second, continuously covered recipient interval with no verified coda arrival from any caller from 120 seconds before the pseudo-anchor through the end of the 120-second outcome window. Match its pseudo-anchor to a cue window from the same recipient and encounter. No uncaptured interval is counted as silence.
+**No-coda control window:** a matched 120-second, continuously covered recipient interval with no verified coda arrival from any caller during the 120 seconds before the pseudo-anchor or the 120-second outcome window. Match its pseudo-anchor to a cue window from the same recipient and encounter. The cue window and its control therefore have the same fully covered, coda-free run-up. No uncaptured interval is counted as silence.
 
 Use one non-overlapping event window per recipient per 120 seconds. Keep every view of an encounter, both tags, and all overlapping excerpts in one group.
 
