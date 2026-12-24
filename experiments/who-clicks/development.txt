@@ -1,0 +1,40 @@
+2777 trains on 13 nights, 16 Dec to 28 Dec; echoes 90; clear voice 1119; two or more whales in 545 of 1934 minutes
+
+1. FAR EARS. Two whales at one group. Which of them did the far hydrophones hear?
+  voices .1 ms or more apart: right in 46 of 49, 93.9% (90% to 100%), 6 nights, 97% without the fullest one; 91% if each of 27 pairs of males counts once
+    the deep hydrophone: right in 29 of 32, 90.6% (85% to 100%), 6 nights, 94% without the fullest one; 90% if each of 26 pairs of males counts once
+    the other group: right in 17 of 17, 100.0% (100% to 100%), 4 nights, 100% without the fullest one; 100% if each of 13 pairs of males counts once
+  closer voices: right in 5 of 10, 50.0% (20% to 100%), 3 nights, 80% without the fullest one; 68% if each of 4 pairs of males counts once
+  by night: 17 Dec 6/7, 19 Dec 9/9, 22 Dec 3/3, 23 Dec 17/19, 24 Dec 4/4, 25 Dec 7/7
+
+2. FOUND AGAIN. Two whales at one group. Which of them is heard one to three minutes later?
+  voice: right in 106 of 118, 89.8% (77% to 96%), 8 nights, 86% without the fullest one; 88% if each of 48 pairs of males counts once
+  pace: right in 76 of 118, 64.4% (45% to 76%), 8 nights, 53% without the fullest one; 61% if each of 48 pairs of males counts once
+  loudness: right in 88 of 118, 74.6% (69% to 86%), 8 nights, 77% without the fullest one; 74% if each of 48 pairs of males counts once
+  voice above pace by 16% to 41% points, above loudness by 2% to 20%
+  closer voices, voice: right in 18 of 25, 72.0% (60% to 100%), 3 nights, 83% without the fullest one; 55% if each of 7 pairs of males counts once
+
+3. NOT AN ECHO. The same clicks at a shallow and a deeper hydrophone
+  A1 and A2: 1.54 times as deep, spacing 0.999 times as long in 187 trains; within .15 ms in 93%
+  A3 and A2: 1.45 times as deep, spacing 1.000 times as long in 156 trains; within .15 ms in 94%
+  A1 and C: 6.77 times as deep, spacing 0.999 times as long in 110 trains; within .15 ms in 81%
+  A3 and C: 6.34 times as deep, spacing 0.999 times as long in 93 trains; within .15 ms in 85%
+  A2 and C: 4.38 times as deep, spacing 0.999 times as long in 106 trains; within .15 ms in 81%
+  B2 and C: 3.72 times as deep, spacing 1.000 times as long in 95 trains; within .15 ms in 93%
+  B1 and C: 3.46 times as deep, spacing 1.001 times as long in 111 trains; within .15 ms in 92%
+  B3 and C: 2.85 times as deep, spacing 0.998 times as long in 59 trains; within .15 ms in 95%
+
+69 visits (a voice heard in 4 or more minutes, with no silence over 45) on 11 nights
+
+4. THE SAME MALES STAY. Pairs of visits on different nights with voices within .03 ms, against .1 to .25 ms
+  1 to 7 nights apart 1.36 times the usual, 14 or more nan; difference +nan, p = 1.0000 with the nights in random order
+  by nights apart: 1-1 1.41 (28 like), 2-3 1.57 (26 like), 4-7 1.24 (46 like), 8-13 1.12 (9 like)
+
+5. LEAVING TOGETHER. Two males heard at once. Do both fall silent for 45 minutes within 10 minutes of each other?
+  one group, ends: same night 3 of 25, 12% (0% to 48%), other nights 5 of 107 (5%), p = 0.3689; without 19 Dec 4%, p = 0.7898
+    by night: 17 Dec 0/1, 19 Dec 2/2, 22 Dec 0/3, 23 Dec 0/11, 24 Dec 0/6, 28 Dec 1/2
+  one group, beginnings: same night 0 of 12, 0% (0% to 0%), other nights 13 of 39 (33%), p = 0.1367; without 19 Dec 0%, p = 0.1471
+    by night: 16 Dec 0/1, 19 Dec 0/5, 23 Dec 0/3, 24 Dec 0/3
+  the two groups, ends: same night 2 of 7, 29% (0% to 100%), other nights 9 of 82 (11%), p = 0.1518; without 23 Dec 50%, p = 0.1457
+    by night: 17 Dec 0/1, 19 Dec 1/1, 23 Dec 1/5
+  the two groups, beginnings: 2 pairs of one night, too few
