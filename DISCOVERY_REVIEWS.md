@@ -5,6 +5,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-24 · @loglapa · [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) · No discovery changed. T-2645 · [Gap position and vertical paths](theories/failed/paired-bend.md) increased error on three reused dates combined. No progress check changed.
+
 *Reviewed 2026-12-24 in [#2479](https://github.com/DenisSergeevitch/whales2human/pull/2479). No discovery changed and the progress bar is unchanged. [One rule for the sides of whales?](theories/failed/side-rule.md): a planned prediction failed on humpbacks. No call between whales.*
 
 2026-12-24 · @kviz781 · [#2473](https://github.com/DenisSergeevitch/whales2human/pull/2473) · No discovery changed and the progress bar is unchanged. [Cross-ocean transfer of `T-2472` intra-train search-click acceleration from Norway (`S299R`) to Azores 2017 (`S744A`, `sw17_196a`, 23 dives, 523 trains, 80 buzzes)](theories/failed/s744a-search-to-buzz-transfer.md): **failed** (`ΔLL = +0.00161`, `p = .342`, `ΔAUC = −0.0033`; with seafloor/echoes `+0.00131`, `p = .504`, base AUROC `0.9135`) and reversed sign (`beta = −0.214` vs `+0.392` in Norway; model-free `−0.049`, `p = .177`). Independent L-BFGS-B checker agreed to `1.096e-08`. Single-whale biosonar transfer only; no social call or listener claim.
