@@ -3049,6 +3049,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1487 · Whole exchanges missing from the tag tables at the surface](moved-first/README.md)
 
+[T-2702 · Do our verdicts hang on the random numbers?](seed-audit/README.md)
+
 [T-1479 · First and last calls of a day](greeting/README.md)
 
 [T-1481 · Magnetic storms](magnetic/README.md)
