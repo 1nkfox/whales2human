@@ -50175,6 +50175,16 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## Heading dwell during an ongoing turn
+
+[T01 · Results](../theories/current/heading-dwell.md) · [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274) · [Frozen plan](heading-dwell/plan.md).
+
+Place the pinned S19A retag.csv and 12 S06 v2 MAT files in INPUTS. The scorer checks the input hashes in the plan and reads the tracked S1639B wear windows. Use Python 3.11+, NumPy and SciPy. These commands were checked with Python 3.11.9, NumPy 1.26.4 and SciPy 1.16.2. Choose a private output path.
+
+    python -I experiments/heading-dwell/score.py --inputs INPUTS --rows PRIVATE-ROWS.csv
+    python -I experiments/heading-dwell/check.py --inputs INPUTS --rows PRIVATE-ROWS.csv
+
+Expect ten scheduled cases and one dwell, an earlier date-mean history and sound Brier of .070100 in both models and a later .00708469 versus .00674761. The independent recount verifies primary eligibility, endpoints and losses. The dated panels are exploratory reuse.
 
 ## T-1420 · Click gaps and dive boundaries
 
