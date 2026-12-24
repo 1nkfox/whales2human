@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T-NEW: did the humpback Twain match the timing of the calls played to her?
+"""T-2689: did the humpback Twain match the timing of the calls played to her?
 
 python3 -I twain.py madeup             made-up sessions only (no real answer is used)
 python3 -I twain.py rebuild TIMELINE   the published numbers, from Fig. 4C and the timeline
