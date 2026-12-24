@@ -1,6 +1,6 @@
 # Does normalizing one-vs-rest scores explain weak separation?
 
-Exploratory local study for @alitsvin. #1407 ranked normalized probabilities from folds including future dates. Id-distance required two daily cosine matches and a training percentile. Audioablate 866ea6fab contrasted feature sets. Here fix the winner on every chronological audioablate query and change only the score used for ranking.
+Exploratory local study for @alitsvin. #1407 ranked normalized probabilities from folds including future dates. Id-distance required two daily cosine matches and a training percentile. Audioablate 83fa954b6 contrasted feature sets. Here fix the winner on every chronological audioablate query and change only the score used for ranking.
 
 Replay its five supported 2005 dates and eleven held-name masks, including 112 hidden and 159 repeated known slots per arm. No January 23 fit or training on the same or later days. Mask the entire name, with and without removing all prior PCM components touching the hidden label. Reproduce the full #2130 input (count, nine padded raw gaps, profile x9–38) and profile alone. Standardize on the training pool, balanced one-vs-rest liblinear logistic regression with intercept, L2, C=1, tolerance .0001, 500 iterations, seed 1. Check all normalized maxima and forced labels against audioablate. No thresholds, new winners or query exclusions.
 

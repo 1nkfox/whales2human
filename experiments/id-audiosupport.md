@@ -30,13 +30,13 @@ On February 18, all comparisons use clip 329 as one side of the pair. In the ori
 
 ## Replay and scope
 
-Reproduced all 1,084 forced predictions and normalized scores of audioablate 866ea6fab for full and profile inputs. The logit is the winning raw linear score before sigmoid. Applying sigmoid then dividing by the sum across classes recovers every probability. The maximum stays on the same name. Distance is negated Euclidean distance after training-only standardization, with the search restricted to the same predicted class. It can reflect unequal reference counts. Component purging removes earlier clips sharing PCM components with hidden history. January 23 has no earlier training data.
+Reproduced all 1,084 forced predictions and normalized scores of audioablate 83fa954b6 for full and profile inputs. The logit is the winning raw linear score before sigmoid. Applying sigmoid then dividing by the sum across classes recovers every probability. The maximum stays on the same name. Distance is negated Euclidean distance after training-only standardization, with the search restricted to the same predicted class. It can reflect unequal reference counts. Component purging removes earlier clips sharing PCM components with hidden history. January 23 has no earlier training data.
 
 Unlike #1407's all-other-day ranking and id-distance's two-date cosine gate, this evaluation changes only the ranking score on fixed chronological predictions. No claim follows about emitter identity, a deployable cutoff or independent recordings.
 
 [Plan](id-audiosupport-plan.md) · [Code](id_audiosupport.py) · [Predictions and nearest clips](id-audiosupport-scores.csv) · [Mask counts](id-audiosupport-folds.csv) · [Dates and omissions](id-audiosupport-summary.csv) · [Omission ranges](id-audiosupport.txt)
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiosupport.py ../inputs ../research-id-audioindependence/experiments/id-audioindependence-components.csv ../research-id-audioablate/experiments/id-audioablate-scores.csv | diff - experiments/id-audiosupport.txt
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiosupport.py ../inputs experiments/id-audioindependence-components.csv experiments/id-audioablate-scores.csv | diff - experiments/id-audiosupport.txt
 git diff --exit-code -- 'experiments/id-audiosupport-*.csv'
 ```

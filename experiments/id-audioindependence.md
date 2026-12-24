@@ -47,6 +47,8 @@ Earlier work removed all overlaps (#1802, #2128, #2130), reweighted #2141 compon
 
 [Feature comparison](id-audioablate.md) on five chronological dates ranks known over hidden calls in 42.70% of comparisons with all features versus 48.03% with profiles alone. Removing February 18 reverses the order.
 
+[Nearest-example check](id-audiosupport.md) ranks known above hidden clips 58.56% of the time by day versus 42.70% for normalized probability in the full model. The relative gain persists under each single date omission. It does not consistently distinguish correct assignments from all errors across models.
+
 ## Local verification
 
 [Plan](id-audioindependence-plan.md) · [Code](id_audioindependence.py) · [PCM components](id-audioindependence-components.csv) · [Fingerprints](id-audioindependence-fingerprints.csv) · [Two-name splits](id-audioindependence-pairs.csv) · [January roles](id-audioindependence-roles.csv) · [Logistic folds](id-audioindependence-training.csv) · [Trials](id-audioindependence-decisions.csv) · [Counts by day and mask](id-audioindependence-summary.csv) · [Checks](id-audioindependence.txt)
