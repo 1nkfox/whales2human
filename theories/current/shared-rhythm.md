@@ -215,6 +215,8 @@ most 3/5 and 23/30 on the two qualifying dates, below 80% on each.
 3. Forecast the next positive return from that caller's own last interval and recent trend. Compare a model that also knows the first caller's pace and pause. Specify a baseline for shared changes in activity.
 4. Score timing error and the actual joint pattern separately. Rotate whole outcomes within comparable stretches. Publish denominators, ordinary repeats, missed entries and uncertain assignments. Resolve missing clicks on the waveform without dropping mistakes.
 
+**How to set the chance level, a caution from another species.** Not evidence about sperm whales. In [male dolphins that call in turn](dolphin-pop-tempo.md) ([#2526](https://github.com/DenisSergeevitch/whales2human/pull/2526)), unrelated trains picked because they fit together already agree in tempo, r = 0.69 to 0.87. When you compare the tempos of alternating callers, use pairs that also alternate as the chance level.
+
 A [two-tag check](two-tag-order.md) found one close pair that passed its source screen. If the first marks are direct arrivals, the second call began before click two. The [May audio replay](two-tag-order.md#replay-on-20-may-2018) had no qualifying pair. In a separate exploratory comparison, anticipating the previous opening gap barely changed next-start error. Neither test settles the joint switch to a split five.
 
 **A decisive failure** would be that the paired forecast only helps after the second voice has started, or loses to the second caller's own clock on new dates. A success must survive plausible alternative source assignments and a different encounter.
