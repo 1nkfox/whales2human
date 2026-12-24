@@ -9,7 +9,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does a whale pause after another whale finishes a coda? | [The pause after a call](pause-summary.md) |
 | Do whales start codas together? | [Joint starts](joining-summary.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
-| Does another whale’s sound predict a change in movement? | [Listener forecasts and their limits](listener-map.md) |
+| Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) |
 
 These pages cover selected studies. Follow the links to the original comparisons and check [later work](../../LOG.md). For other questions, try the [map of failed predictions](../failure-map.md). Coordinate new guides in [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704).
 
