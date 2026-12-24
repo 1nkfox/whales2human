@@ -3,12 +3,19 @@
 
     python3 -I afterwards.py DIRECTORY
 """
-import csv, os, sys
+import csv, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import score as one
 
 SOUND, STEEP = 1500.0, 1.0            # m/s; ms of echo delay per s, about 0.75 m/s for a whale straight above
 FAST = 0.5                            # ms/s: the second bounce of a whale at the surface changes that fast only if it swims 1.9 m/s or more
+
+
+def away(ms, deep):
+    """Nearest whale at the surface, in km, whose second bounce comes as early as this. The microphone hangs 10 m above the seabed."""
+    a, b = 0.0, 1e6
+    for _ in range(60): c = (a + b) / 2; a, b = (c, b) if math.hypot(c, 3 * deep - 10) - math.hypot(c, deep - 10) > ms * SOUND / 1e3 else (a, c)
+    return a / 1e3
 
 
 def main(d):
@@ -31,14 +38,17 @@ def main(d):
     for lo, hi in ((30, 1200), (36, 1200), (60, 1200), (36, 300), (60, 300), (300, 1200)):
         F = one.firsts(one.encounters([r for r in S if lo <= float(r["after_delay_ms"]) <= hi])); a, n, c, m = one.table(F); print(f"  {lo:4d} to {hi:4d} ms: {a} of {n}, {c} of {m}. {one.verdict(a, n, c, m)[0]}")
 
-    A = {(r["file"], r["at_s"]): r for r in read("angle.csv")}
+    H, A = deep, {(r["file"], r["at_s"]): r for r in read("angle.csv")}
     if not A: return
-    def deep(r):                                              # angle.py: the second bounce would come later, or no whale at the surface swims that fast
+    def deep(r):                                              # angle.py: the second bounce would come later, or a whale at the surface would have to swim 1.9 m/s or more
         q = A.get((r["file"], r["at_s"]), {}); return abs(float(r["after_v"])) >= FAST or one.num(q.get("second_bounce_ms", "")) >= 1.15 * float(r["after_delay_ms"])
     late = lambda r: float(r["after_delay_ms"]) > 300; F = one.firsts(one.encounters(S)); print("\n4. Could a late echo have touched the seabed first (angle.py)? Calls that vote and have an echo later than 300 ms:")
     for k, name in ((True, "fast start"), (False, "slower start")): q = [r for r in F[k] if late(r)]; print(f"  {name}: {len(q)}, surely deep {sum(deep(r) for r in q)}, with a sinking echo at 8 to 200 ms {sum(one.num(A[r['file'], r['at_s']]['sinking_z']) >= 5.5 for r in q)}")
     F = one.firsts(one.encounters([r for r in S if not late(r) or deep(r)])); a, n, c, m = one.table(F); print(f"  the first test without the others: {a} of {n}, {c} of {m}. {one.verdict(a, n, c, m)[0]}")
+    far = lambda r: away(float(r["after_delay_ms"]), H[r["recorder"]]); q = sorted((far(r), r["recorder"]) for k in F for r in F[k] if not late(r) and r["recorder"] in H)
     F = one.firsts(one.encounters([r for r in S if (not late(r) or deep(r)) and float(r["after_delay_ms"]) >= 60])); a, n, c, m = one.table(F); print(f"  and without echoes earlier than 60 ms: {a} of {n}, {c} of {m}. {one.verdict(a, n, c, m)[0]}")
+    print(f"  an echo up to 300 ms can be a second bounce only if a whale at the surface is far away, for these {len(q)} callers at least " + ", ".join(f"{x:.1f} ({r})" for x, r in q[:4]) + " km and more")
+    F = one.firsts(one.encounters([r for r in S if deep(r) or not late(r) and r["recorder"] in H and far(r) >= 3])); a, n, c, m = one.table(F); print(f"  only callers that are surely deep or for whom it would be 3 km or more: {a} of {n}, {c} of {m}. {one.verdict(a, n, c, m)[0]}")
 
 
 if __name__ == "__main__":
