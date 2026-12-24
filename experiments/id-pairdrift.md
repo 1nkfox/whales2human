@@ -1,6 +1,6 @@
 # The late 5R1 forced-choice loss disappears on three shared names
 
-[Plan ec6d1640e](id-pairdrift-plan.md) · [Code](id_pairdrift.py) ·
+[Plan 706d494c1](id-pairdrift-plan.md) · [Code](id_pairdrift.py) ·
 [Name-days](id-pairdrift-daily.csv) · [Frozen comparisons](id-pairdrift-matched.csv) ·
 [End-2010 galleries](id-pairdrift-end2010.csv) · [Summary and omissions](id-pairdrift-summary.csv)
 
@@ -60,4 +60,4 @@ interpretation as drift. These descriptive comparisons reuse Gero
 and colleagues' Dominica recordings and known pairnovel results.
 They cannot isolate physical caller changes from recording conditions.
 
-Run `../inputs/env/bin/python -IB experiments/id_pairdrift.py ../inputs`.
+Run `python3 -IB experiments/id_pairdrift.py ../inputs`.

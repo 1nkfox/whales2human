@@ -1,7 +1,7 @@
 # Does a late 5R1 accuracy loss remain against an unchanged gallery?
 
-Exploratory after pairnovel (e91cc82ba), including inspection of its
-date scores. Calfseason (09297cf6b) froze S24G peer routing by year.
+Exploratory after pairnovel (62a193f1b), including inspection of its
+date scores. [Calfseason](https://github.com/alitsvin/whales2human/blob/41191c2d05038c394c0735a714fb071007c2b64d/experiments/id-calfseason.md) froze S24G peer routing by year.
 [#1360](../theories/failed/duration-shape.md) held out dates with
 log templates. Here reuse pairnovel S01 known-name queries and test
 the identical earlier gallery on two distinct periods. Local search.
@@ -31,4 +31,4 @@ end-2010 snapshot. New names retain their then-current templates.
 No target-day updates. Show hits, errors and abstentions. Divergent
 ID signs or very few shared names preclude a general drift inference.
 No physical identity claim. Run
-`../inputs/env/bin/python -IB experiments/id_pairdrift.py ../inputs`.
+`python3 -IB experiments/id_pairdrift.py ../inputs`.
