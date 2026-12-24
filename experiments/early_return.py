@@ -70,6 +70,8 @@ def issues(root):
                     due[last["line"]] = (last["start"]+d)/U
         history = edge.history(group)
         a = sorted(q for r in group if r["focal"] == 0 for q in r["clicks"])
+        triples = [(r["start"], r["clicks"][2]) for r in group
+                   if r["focal"] == 0 and len(r["clicks"]) >= 3]
         any_mark = sorted({q for r in group for q in r["clicks"]})
         lo, hi = wear[tag]
         times = []
@@ -110,6 +112,7 @@ def issues(root):
                 i, j = (-(-q*rate//(2*U)) for q in (t-U, t+13*U//10))
                 features.append(0 <= i < j <= len(p) and np.all((p[i:j] >= 2) & (p[i:j] <= 200)))
                 features.extend(breaks(any_mark, t))
+                features.append(any(t-U <= start <= third < t for start, third in triples))
     motion = np.vstack(motion)
     keep = np.isfinite(motion).all(axis=(1, 2))
     lost["missing"] = int(sum(~keep))
@@ -295,6 +298,26 @@ def opening_check(keys, labels, x, motion):
               and 2*sum(z > 0 for z in gains) > len(gains) and min(deletion) > 0
               and robust and main[4]-main[6] >= (main[4]-main[2])/2)
     print("proxy", "inconclusive" if not enough else "held here" if passed else "failed")
+    # Same predictions, group denominators intact, including on agreements.
+    three = x[:, 22] > 0
+    assert np.all(~three | opening)
+    miss = opening & ~recent
+    gap = loss[:, 2]-loss[:, 7]
+    masks = (opening == recent, recent & ~opening, miss & three, miss & ~three)
+    parts = gap[:, None]*np.column_stack(masks)
+    assert np.array_equal(parts.sum(1), gap)
+    gain = average(groups, parts)
+    for j, name in enumerate(("agreement", "false alarm", "miss 3+", "miss <3")):
+        k = masks[j]
+        print(name, k.sum(), "early", early[k].sum(), "groups", len(set(groups[k])),
+              "contribution", round(gain[j], 9))
+    top = min(np.flatnonzero(opening != recent), key=lambda j: (-gap[j], keys[j][1:]))
+    print("largest R cost vs O", keys[top], labels[top], loss[top, [2, 7]])
+    omit = np.array([average(groups[groups != g], parts[groups != g]) for g in signs])
+    print("omit contributions in group order", omit)
+    all_runs = np.vstack((gain, omit))
+    total = all_runs.sum(1)
+    print("miss <3 supplies half", np.all((total > 0) & (2*all_runs[:, 3] >= total)))
 
 
 if __name__ == "__main__":
