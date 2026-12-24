@@ -65,7 +65,7 @@ def has_echo(x,y):
     return False
 
 
-def stereo(rows):
+def stereo(rows, include_wearer=False):
     # Time-domain dot products at integer lags. Interpolate the correlation
     # itself with the even-length periodic cardinal kernel (Nyquist halved).
     grid = np.linspace(-5,5,321)
@@ -83,7 +83,7 @@ def stereo(rows):
     found = {}
     for i, f in zip(order,seq,strict=True):
         r = rows[i]
-        if float(r["Focal"]):
+        if not include_wearer and float(r["Focal"]):
             continue
         origin = clicks[i][0]
         end = (int(10*origin)+10)/10.
@@ -93,7 +93,7 @@ def stereo(rows):
         other = [v[v<=end] for j,v in clicks.items() if i!=j and v[0]<=end]
         if any(has_echo(marks,y) for y in other):
             continue
-        busy = np.concatenate(other)
+        busy = np.concatenate(other) if other else np.array([np.inf])
         hz, raw = wavfile.read(D/"S07"/f"{f}.wav")
         assert hz==120000 and abs((float(r["Duration"])+1)*hz-len(raw))<2.001
         raw = raw[:int((.5+end-origin)*hz)]/32768

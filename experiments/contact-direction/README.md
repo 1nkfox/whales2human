@@ -7,10 +7,19 @@ should change direction when the caller switches sides. It must also
 beat the ordinary tendency to reverse a turn and the tendency to follow
 a neighbour without any call information.
 
-23 December 2026 UTC · @khakhulin with OpenAI Codex · exploratory ·
+[T-2480](https://github.com/DenisSergeevitch/whales2human/pull/2480) ·
+23–24 December 2026 UTC · @khakhulin with OpenAI Codex · exploratory ·
 [plan](PLAN.md) · [decision history](IMPLEMENTATION.md) ·
 [additional controls](STRESS.md) · [prospective design](FIELD.md) ·
 [replay and credit](REPLAY.md)
+
+**How much could direction errors explain?** The
+[additional check](DIRECTION.md) found that 9 of 62 measurable calls
+labelled as the wearer's own passed the outside-source screen, compared
+with 12 of 54 labelled other. The cause of these disagreements is
+unknown. Changing even the two most favourable side labels could not
+rescue the rule on the eight scored starts. Keeping the measured sides,
+every fixed correction toward the call above 0° through 45° lost.
 
 | Evidence | What can be tested | What is missing |
 | --- | --- | --- |
@@ -46,12 +55,14 @@ uncertain. No original investigators verified these assignments.
 ### A very small denominator
 
 2 March 2015, sw061b. [S06](REPLAY.md#dominica), S07 and S19A are views
-of one deployment. Of 219 numbered stereo clips, 218 matched the assigned
+of one deployment. This is also a development date in S01. No view
+of this date, including the other tag sw15_061c, entered the movement
+fit. Of 219 numbered stereo clips, 218 matched the assigned
 durations, with 1390 skipped as planned. Of those 218 starts, 108 were
 labelled wearer and 110 were labelled other. Among the 110, successive
 exclusions removed 44 for motion, 3 for too few prefix marks, 3 for too
 few clear clicks, 6 for unstable delay, 6 outside physical bounds, 35 for
-uncertain horizontal side after allowing for tag tilt, 1 near the expected
+uncertain horizontal side after allowing for tag tilt, one near the expected
 wearer delay and 4 for spacing. No additional follow-up loss. This leaves
 **8 in three recording chunks**, six assigned left and two right. Those
 eight are correlated opportunities, with no independent evaluation day.
@@ -114,9 +125,9 @@ between rows can be misleading as eligibility changes.
 
 ## How easily could the method miss a real response?
 
-The motion model used 351 spaced starts on nine **other** dates. S06 tags
-sw097a (29 pitch exclusions) contributed none, sw106a and sw133a one
-each. Repeated individuals remain possible. Leaving out each date in turn,
+The motion model used 351 spaced starts on nine **other** dates. S06 tag
+sw097a (29 pitch exclusions) contributed none. Tags sw106a and sw133a
+contributed one each. Repeated individuals remain possible. Leaving out each date in turn,
 history scored 170.14 deg² versus 191.30 straight and 173.31 continuing
 the turn when dates count equally. Weighting by opportunity instead gave
 123.36 versus 119.03 and 116.99. History is a fallible baseline, and the
@@ -192,6 +203,12 @@ The numerical bias is constructed. Its size in real instruments is unknown.
 It cannot explain the unperturbed lag difference by itself. The [counts by
 day](results/bearing-days.csv) reproduce the shift as 0.25 times the fraction
 of admitted copies from cases with only one eligible sign, averaged by day.
+
+Related tests of [neighbour spacing](https://github.com/DenisSergeevitch/whales2human/pull/1999)
+and [changes in search pace](https://github.com/DenisSergeevitch/whales2human/pull/2444)
+also use acoustic bearings. Here the comparison deliberately introduces
+a known error to isolate a measurement bias. It cannot estimate the
+actual bias in those studies.
 
 ## Decision
 

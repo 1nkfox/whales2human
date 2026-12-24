@@ -1,9 +1,9 @@
 # Reproduce the negative result
 
-23 December 2026 UTC · @khakhulin · OpenAI Codex designed and ran both
+23–24 December 2026 UTC · @khakhulin · OpenAI Codex designed and ran both
 implementations, prepared the text and verified the outputs. No second
-human analyst or independent encounter replication. This study uses an
-isolated local branch of [whales2human at 667c0b7](https://github.com/DenisSergeevitch/whales2human/tree/667c0b7ac7a60e8c0f6ebc694bab8f49964532d6).
+human analyst or independent encounter replication. The study started
+from [whales2human at 667c0b7](https://github.com/DenisSergeevitch/whales2human/tree/667c0b7ac7a60e8c0f6ebc694bab8f49964532d6).
 The code reads numeric data only. No downloaded software is needed from
 the source releases. Read the source terms and obtain authorized copies
 independently. No source data or position files are in the package.
@@ -11,7 +11,7 @@ independently. No source data or position files are in the package.
 ## Run
 
 Use Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0 for the reference build.
-No training or network service is required. The scripts use assertions, so
+The models fit locally with no network access. The scripts use assertions, so
 leave optimizations off. In the repository or unpacked folder, start in
 `experiments/contact-direction`. The unit tests use generated fixtures only.
 
@@ -36,15 +36,20 @@ test ! -e "$OUT"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python3 -IB run.py "$D" "$OUT"
 python3 -IB stress.py "$D" "$OUT" "$ADEON"
+python3 -IB side_check.py "$D" "$OUT"
 python3 -IB audit.py "$D" "$OUT" "$ADEON" > "$OUT/audit.txt"
-cat "$OUT/audit.txt"
+python3 -IB side_audit.py "$D" "$OUT" "$ADEON" > "$OUT/side-audit.txt"
+cat "$OUT/audit.txt" "$OUT/side-audit.txt"
 diff -qr results "$OUT"
 ~~~
 
-Expect 13 tests, 236 source files plus 4 derived tables verified,
+Expect 17 tests, 236 source files plus 4 derived tables verified,
 8 opportunities and 5 active corrections, gain −40.720824 deg², 351
 movement examples, 290 track windows, 76 separating and 16 separating
-under the two-metre bound. The eight files in [results](results/) are
+under the two-metre bound. The [direction audit](results/side-audit.txt)
+adds 9/62 wearer and 12/54 other passes. Eight of 256 possible individual
+side assignments and zero of eight whole-chunk assignments beat both
+rivals. The ten files in [results](results/) are
 the reference output. All should match on this build. Other math libraries
 can change last digits. The [audit](audit.py) checks decisive mean squared
 errors within 1e−8 and rounded individual differences within 1e−6.
@@ -135,16 +140,24 @@ on previously studied dates. No new animal observations.
 
 ## Decision history
 
-- `5d91a4d` local plan, field prediction and hashes before scoring.
-- `44cbe35` pre-score clarifications. `06647b4` implementation.
-- `dacfebe` empty training fold handled after the partial run, retaining
+- `52d0bd8f4` local plan, field prediction and hashes before scoring.
+- `902d2c074` pre-score clarifications. `802b29474` implementation.
+- `c04f1553d` empty training fold handled after the partial run, retaining
   the date exclusions and original nine-win criterion. The three files
   already produced were unchanged. See [the note](IMPLEMENTATION.md).
-- `786f790` later stress plan after seeing the negative result.
-  `bdea8e3` tests that plan. Its simulations do not replace the original.
-- `7109fab` source audit and results. `f113160` invented-input feasibility
-  screen. `dcdc8a9` additional independent count check of position bounds.
+- `e025a9a32` later stress plan after seeing the negative result.
+  `56404c10e` tests that plan. Its simulations do not replace the original.
+- `d886deaa0` source audit and results. `283badb8d` invented-input feasibility
+  screen. `e7fe66b2f` additional independent count check of position bounds.
+- `9ae15145f` local report and replay guide.
 
-The hashes above refer to the original local history. No public
-preregistration, sample reservation, numbered track or public submission
-is implied.
+The public commits above preserve the original local trees and author
+dates with GitHub no-reply attribution. These results were known when
+the draft opened. The local plans describe their scope at the time.
+There was no public preregistration of the original analysis.
+
+The [supplementary plan](SIDE-CHECK.md) at
+[`fab0462dc`](https://github.com/khakhulin/whales2human/commit/fab0462dc7c2cb1836341f764e938dff7e06ab86)
+was public before scoring the new controls. `763545ff3` implemented
+them. They reuse the same observations. No additional encounter was
+reserved or collected.

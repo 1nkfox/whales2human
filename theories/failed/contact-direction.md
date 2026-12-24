@@ -1,6 +1,7 @@
 # Turning back toward an apparent caller
 
-23 December 2026 · @khakhulin with OpenAI Codex · local exploratory test
+T-2480 · [#2480](https://github.com/DenisSergeevitch/whales2human/pull/2480) ·
+23–24 December 2026 · @khakhulin with OpenAI Codex · exploratory test
 on reused data · [plan](../../experiments/contact-direction/PLAN.md) ·
 [results](../../experiments/contact-direction/README.md) ·
 [replay and sources](../../experiments/contact-direction/REPLAY.md)
@@ -19,6 +20,14 @@ movement alone to 115.67 with the correction. An automatic reversal
 scored 101.69. The correction helped once and hurt four times. Support
 failed both the planned total and per-side requirements. One date,
 uncertain source, no pair distance. [Individual changes](../../experiments/contact-direction/results/errors.csv).
+
+The [source check](../../experiments/contact-direction/DIRECTION.md)
+also admitted 9 of 62 measurable calls labelled as the wearer's own,
+eight in a single chunk. Label and measurement errors remain possible.
+On the eight scored starts no correction above 0° through 45° with
+the measured sides improved on history. Even allowing hindsight, at
+least three individual sides would have to change to beat both rivals.
+Reversing entire recording chunks never sufficed.
 
 The separate Bahamas track rehearsal gave an apparent steering gain
 on separating pairs with no sound information. An added-error control
