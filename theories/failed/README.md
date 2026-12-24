@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2670 · Close repeats predict stronger pace matching](paired-context.md) | The smallest date reversed the gain. | Separate spacing from sequence position. |
 | [T-2536 · Pitch swing on the other tag](pitch-neighbour.md) | Across 745 decisions adding A's timed gaps lost to B alone, 42.55 vs 41.64 degrees squared. The small gain over context reversed at +1 s. | Preserve the controls for motion on both tags and check whether later sound does as well. |
 | [T-429 · Tilt after a break in search clicks](restart-tilt.md) | Predicting less tilt motion on the other tag raised error on all five dates, 0.11492 to 0.12548 overall. | Compare with nearby continuous trains and earlier movement. Clock shifts changed individual wins. |
 | [T-2088 · Quick repeats predict persistent movement axes](axis-memory.md) | Always raising persistence and shifting labels both beat the cue. | Test the pressure subset on independent pairs within dive phase. |

@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @loglapa · [#2670](https://github.com/DenisSergeevitch/whales2human/pull/2670) | T-2670 · [Closely spaced calls and pace matching](theories/failed/paired-context.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and timing and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2670A](#s2670a-azores-release-search) checks availability. |
 | 2026-12-23 | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) | [T-2492 Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) | New [S2492G](#s2492g-coda-generator): click positions of 2,500 generated sounds per setting, recounted; notebooks read, not run. Reuse click numbers and gaps of [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for comparison. |
 | 2026-12-24 | @Shalimov04 · [#2525](https://github.com/DenisSergeevitch/whales2human/pull/2525) | [T-2525](theories/current/hunt-slots.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) by Tiago A. Marques and the original field and annotation teams including the Dominica Sperm Whale Project. Same [seven dates, single-tag reference and clocks](experiments/hunt-slots-plan.md) as [T-1229](theories/current/companion-stop.md), original clall.txt verified. Exchange lengths and check B's comparison hunts. No records redistributed. |
 | 2026-12-24 | @Shalimov04 · [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532) | [T-2532](theories/current/scan-neighbour.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) by Marques and field teams including DSWP, [S06 v2](#s06-depth-and-posture) by Jacobs et al. and [S1821W](#s1821w-wear-estimates) with [T-775 clocks](experiments/pace_transfer.py) and [T-2023](theories/current/dive-order.md) via #2501. [Ten tags, five 2015 dates](experiments/scan-neighbour-plan.md). Verify hashes, forecast sideways speed from past pace and motion. No records included. |
@@ -2397,6 +2398,10 @@ Zenodo public dataset metadata, 23 December 2026. [Researchers, deposit links, q
 ## S2079F Figshare tag inventory
 
 Figshare public dataset metadata, 23 December 2026. [Researchers, deposit links, queries and inventory replay](experiments/paired-smooth-archive.md). Availability only. No recordings copied.
+
+## S2670A Azores release search
+
+Pérez-Jorge et al. PANGAEA 964726 event spans and DataCite, Figshare and Zenodo metadata, 24 December 2026. [Credits and replay](experiments/paired-context-archive.md). Availability only. No recordings copied.
 
 ## Which recordings overlap
 
