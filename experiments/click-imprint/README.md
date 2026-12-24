@@ -6,6 +6,8 @@ The [Norwegian counterexample](paths.md) uses the click file and a separate appe
 
 The [slow-click comparison](attribution.md) uses the same OSF release on different dates. [Replay it without OSF](attribution.md#replay) with two PDFs, the S23 minute series and [84 SC starts](slow_clicks.csv). Expect three complete rows on 199c, 39 marks in all, and two losses on 199a. The caller labels come from published hydrophone angles.
 
+The [published names](illustration.md) give 45 paired examples across three dates. [Replay](illustration.md#replay) the sensor comparison with S19A, S06 and S429C. A separate search for the unnumbered illustration also needs the supplement and click spectra.
+
 ## Inputs and commands
 
 To check the Norwegian first-mark sides and ship-signal medians with just clall.txt and [two small tables](review.md), stop after the clall.txt download below. The [compact replay](review.py) writes the click times and interval brackets side by side outside the checkout.

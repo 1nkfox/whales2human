@@ -136,11 +136,20 @@ def compare(doc, index, windows, keys, i, j):
             1 + sum(np.delete(y, i) >= y[i]),
             "best",
             keys[y.argmax()],
+            round(y.max(), 7),
             "target, other, disjoint",
             *(round(v, 7) for v in (y[i], y[j], y[d].max())),
         )
 
-    show("unconstrained", all_scores[:, :4].max(1))
+    y = all_scores[:, :4]
+    show("unconstrained", y.max(1))
+    winner = y.max(1).argmax()
+    print(
+        "best, target slots and table start difference",
+        y[winner].argmax(),
+        y[i].argmax(),
+        winner - i,
+    )
     show("stored", similarity(windows, panel(doc, index, True)[:4]).max(1))
     for n, name in enumerate(("literal", "active", "frame fixed"), 4):
         show(name, all_scores[:, n])

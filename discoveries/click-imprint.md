@@ -97,6 +97,12 @@ For slow clicks on a different day we could recover some times with an existing 
 
 On the nominal clocks the one eligible depth forecast at the left edges of those two patches in [#378](../theories/failed/slow-ascent.md) preceded the first matched click by **25.4 s**. Moving the edge by a fraction of a pixel changes the order. Starting from the matched clicks instead, the forecast based on movement alone missed by 196.20 m on average. Predicting 30 m shallower made both cases worse, raising the error to 223.58 m. Both came from the same possible recipient. Range and audibility are unknown.
 
+## When two records credit both whales
+
+[Beguš and colleagues' figures](../experiments/click-imprint/illustration.md) let us check names on 45 codas recorded by two tags. **Fifteen credit both wearers in the table.** All six such cases on 1 April 2015 are attributed to Sam in Figure S3. The authors used acoustic cues including pulse spacing. Their attribution agrees with [the pulse comparison](../theories/current/voice-marker.md) and shares a source of evidence with it.
+
+We used each tag's search clicks to learn an acceleration pattern away from the codas. The tag with the larger score at a coda matched the published name **19 times out of 45**. Always choosing the tag ending in b gave 34, including all 15 double credits. On the one day with named examples on both sides, the score favoured the opposite tag for both Pinchy and Fork when pooling each whale's clicks. A trace at search-click times does not give us a reliable way to assign these social calls.
+
 ## What moved?
 
 [The phase of the tail stroke](../theories/current/click-stroke.md) can change the gaps. We kept the slower part of the **recording** aligned and moved only [the faster part](../experiments/click-imprint/bands.md) by 17 s. At a split of 0.9 Hz the accelerometer's order score fell from 65.26% to **50.20%**. Moving just the slower part gave **65.17%**. The larger loss with faster motion held on eight of nine dates and also appeared on the magnetometer. This rules out the slow trace alone as an explanation of this score. Rapid body movements and vibration of the tag remain possible.
