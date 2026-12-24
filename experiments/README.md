@@ -49846,3 +49846,15 @@ python tools/s06.py check "$D/S06"  # under a minute; ends with "0 listed errors
 S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_depth.py "$D/S06"   # an old program; 13 lines on stderr name the repairs
 ```
 
+
+## T-2631 · Cross-ocean leave-one-gap-out coda tempo elasticity
+
+[Plan](cross-ocean-gap-elasticity/plan.md) · [Result](../theories/current/cross-ocean-gap-elasticity.md) · [#2631](https://github.com/DenisSergeevitch/whales2human/pull/2631). Keep the five pinned CSVs (`pacific_coda_data.csv`, `med.csv`, `DominicaCodas.csv`, `s03_galapagos_2023.csv`, `S19A.csv`) in an external directory `$D`.
+
+```sh
+python3 -I experiments/cross-ocean-gap-elasticity/score.py --self-test
+python3 -I experiments/cross-ocean-gap-elasticity/score.py --data-dir "$D" --out "$OUT/t2631.json"
+python3 -I experiments/cross-ocean-gap-elasticity/check.py --data-dir "$D" --primary-json "$OUT/t2631.json"
+```
+
+Expect `SELF-TEST PASS`, `VERDICT: ARCHITECTURE_DEPENDENT` (`S02` all `diff_last = −0.206`, `p = .0003`, `>0.05 s`: `−0.266`; `S01` all `−0.178`, `p = .0040`, `>0.05 s`: `−0.180`, uneven `diff_first = +0.340`, `p = .0001`; `S782M` all `−0.463`, `p = .0054`, `>0.05 s`: `−0.125`; `S03` all `−0.032`; `S19A` all `−0.373`, `p = .0146`), and `INDEPENDENT_CHECK PASS (5 catalogues, max_abs_diff=9.437e-16 < 1e-9)`.
