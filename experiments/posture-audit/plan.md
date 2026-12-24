@@ -58,3 +58,50 @@ The review of [#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647
 From 14:27:39 UTC the turned runs use the corrected version. 44 commands had been handed the older angles of this tag, out of 653 finished by then. I set their results aside and run them again, raw and turned. The other 13 tags are repaired as before.
 
 I had already looked at many of the results. None of them had changed a verdict so far.
+
+## Changed on 24 December 2026, 15:52 UTC, with 818 of the 1,015 commands finished
+
+**Programs that also read roll get the whole posture.** Some programs work out from pitch, roll and heading together how far the body turned between two moments. With a new nose and the published roll the three angles no longer describe one body, and that turn comes out wrong. I noticed it when T-429 changed its verdict and I read how it measures a turn. T-642, T-921 and T-936 had changed too, and they also read roll.
+
+So every command that was handed `roll`, `Aw` or `Mw` besides `pitch` or `head` runs once more, as **whole**. All five then come from `put_right(d, tag, whole=True)`, one fixed rotation for as long as the tag stays in its place, so between two moments of such a stretch the body turns as much as the tag did. For these commands the verdict comes from this run and the mixed one no longer counts. So far they are 158 commands of 121 programs.
+
+The whole repair failed its checks for roll in #2647. A result that rests on the roll itself, for example on which side is up, therefore stays untested whatever this run gives.
+
+**After the [review](https://github.com/DenisSergeevitch/whales2human/pull/2669#pullrequestreview-6497996935) of this plan:**
+
+- A command counts as **tested** only if both runs finish and the raw run gives the number on the page. Two runs that stop with the same error no longer count. A program first looks for the published numbers in the raw output, and where it finds too few I compare by hand.
+- `put_right` leaves the heading of 106b and 114b as published, with the drift and with the sign error of [#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613). Studies that use it are marked, and an unchanged verdict does not clear them.
+- For every deciding number I give the limit and the distance to it before and after.
+- Every command goes into a table with its status and the reason, also the 44 that ran again after the note above.
+
+I had read the results of these 818 commands and of the first chains when I wrote this.
+
+## Changed on 24 December 2026, 16:20 UTC, before any of the runs below
+
+**Some tables in this repository already hold the old angles.** A program that takes the wearer's pitch, roll or heading from such a table got the drift back in all runs above, whichever files I handed it. I noticed it when the programs of [#2371](https://github.com/DenisSergeevitch/whales2human/pull/2371), [#2372](https://github.com/DenisSergeevitch/whales2human/pull/2372) and four related ones stopped on their own comparison of the table with the sensor file.
+
+I searched the first line of every tracked `.csv`, `.tsv` and `.gz` file for `pitch`, `roll` and `head`. Seven tables take such a column from S06:
+
+- `retag_context.csv` and `dialogue_motion.csv` in `galapagos-ocean/extensions/dominica/`,
+- `quorum-descent-rows.tsv`,
+- `ascent-061-minutes.csv` and `ascent-061c-motion.csv`,
+- `who-bends-first/departures-061.csv`,
+- `search-effort/motion.csv.gz`.
+
+Each is derived again by the program that made it, or by the same steps where that program needs more sources. First from the files as released, which has to give the published table. Then with the whole posture. The programs that read an angle column of these tables run on the published and on the new ones. Where a program checks the table's checksum, the new one takes its place. These commands form the **third list**.
+
+## Changed on 24 December 2026, 17:12 UTC, with 25 of the 79 commands of the new list finished
+
+**Programs that read the turned sensors but no angle.** This plan left out 110 programs of the compass audit because neither `pitch` nor `head` stands in their text, and it said that nothing repairs `roll`, `Aw` and `Mw`. That reason is gone since 15:52. The whole posture turns `Aw` and `Mw` too, and the direction of the nose that a program takes from them carries the same drift as the published angles. The main programs of [T-1894](../../theories/current/scan-step.md) are among those left out. On the lists above only its second programs ran.
+
+So there is a **fourth list**: programs that name the files as in the first rule and have `Aw`, `Mw` or `roll` in quotes, and what imports or loads them as in the second rule, as far as they stand on none of the first three lists. That gives 74 programs and 79 commands of 61 of them. Each runs raw and with the whole posture. A result that rests on the roll itself stays untested as before.
+
+The rule stood in [choose.py](choose.py) at 17:01 UTC, before the first of these runs. When I wrote this note I had read the results of `before-speaking`, `belly-up`, `dreams`, `exchange-state` and `gesture`.
+
+**How the runs went, where the notes above say less:**
+
+- From about 16:30 UTC a program that also reads roll got the whole posture at once, without a mixed run before it.
+- 1,015 commands of the first two lists are 971 different ones. Twins ran once and share the result.
+- `coda_1189.py`, `coda_1219.py` and `coda_1235.py` print their scores in a second step, `--summary`, from the output of the first. That step ran too.
+- The exact rule of the third list went into `choose.py` at about 16:35 UTC, after most of its commands had run. Written out, it added the commands of `turns_boundaries`, `turns_long`, `turns_rhythm`, `turns_onset`, of `diagnostics.py` and `influence.py` of the acoustic compass and of `fair-chance-replay/reach.py`. They ran after that.
+- Some programs compare their result with the published one and stop if it differs. Where that hid the new result, the command ran once more without this comparison. `commands.csv` shows it as `-O` or `-S`.
