@@ -75,3 +75,20 @@ second calculation. Run `python3 -IB experiments/pacific_disjoint.py "$D/S02/pac
 These are selection bounds, not a confidence interval or a replication
 on fresh dates. Next use independently marked continuous recordings
 with separate source assignment and coverage after the supposed ending.
+
+## After scoring · 24 December 2026
+
+The planned calculation gave 71 pairs and +6 to +10. An independent
+reader and graph matching algorithm agreed on all eight comparisons.
+Reading the same printed numbers as exact decimals instead gave +7 to
++10, with two differences in the nearest-three edge list and one with
+no cap. Before tracing them, isolate the changed rows and show both
+readings, including whether they change a campaign conclusion. Keep
+Python 3.12 floats as the primary rule.
+
+How much does asking for **as many pairs as possible** matter? In the
+nearest-three graph, seven dates force +1, one forces −1, and only
+three dates have a losing pair. Check whether any set of 66 or more
+disjoint pairs can tie or lose, and whether 65 can tie. Use the
+per-date minima and the number of distinct forecasts with a losing
+peer. This post hoc bound applies only to the original candidate list.
