@@ -76,9 +76,10 @@ We see that too. Read from one click of the later whale, the voice is right in 6
 ## Does the other male stop too? Not decided
 
 - **The count.** 14 of 84 pairs, 11% expected. Without 7 December, where 4 of 5 did, 13% and p = .64.
+- **The same question elsewhere.** [T-2599](../theories/current/joint-silence.md), merged while we wrote this page, asked it in the Gulf of Mexico: 87 of 254 pairs within five minutes, 66.7 by chance, undecided too. Both lean the same way, and neither settles it.
 - **A lead, not a result.** The two other ways to measure give 16 of 77 (p = .005, but .28 without 8 December) and 21 of 81 (p = .012, and .049 without 7 December). The last would have passed, but the verdict was tied to the first way.
 - **Nothing in order.** 8 of 70, and 6 of 61 and 4 of 60 the other ways, each below what is usual. If there is something, they stop at one moment. Food that moves away would do that too. Noise rose by .8 dB in the middle when they stopped together and by .2 dB when not ([checks](../experiments/who-clicks/checks.txt)).
-- **The planned side counts** show nothing either. Both begin within ten minutes of each other: 16 of 128, 10% expected. Males heard at the two groups, 4 km apart, end together in 3 of 72 (12% expected, p = .07) and begin together in 8 of 119 (10% expected).
+- **The planned side counts** show nothing either. A cause that sweeps the whole fjord would show 4 km apart too, and it does not. Both begin within ten minutes of each other: 16 of 128, 10% expected. Males heard at the two groups, 4 km apart, end together in 3 of 72 (12% expected, p = .07) and begin together in 8 of 119 (10% expected).
 - **Little reach.** We had 84 pairs, not the 135 we planned with. In [made-up seasons of this size](../experiments/who-clicks/power-season.txt) a habit of 10% passes in 45 of 200, one of 25% in 134. So this does not say that they do not react.
 - **Whether the same males stay for some nights** is open too: p = .10, and .04 when the spacing is read the other way. The difference stays between .11 and .16 if voices count as one at up to .04, .05 or .06 ms.
 - **Looked for before the score,** on the nights that chose the rules: whether a neighbour's pace, arrival or silence changes the other's pace, course or clicking. [Nothing stood out](../experiments/who-clicks/plan.md#already-seen).
@@ -101,4 +102,4 @@ We see that too. Read from one click of the later whale, the voice is right in 6
 
 1. **Calls.** [T-1539](../experiments/hawaii-codas-card.md) lists codas off Hawaii with the direction they came from. Does the spacing of their pulses tell the callers apart there? That is what stage 1 asks.
 2. **Another array, same rules.** Two groups of hydrophones kilometres apart and two whales at once. ETH's [second winter](http://hdl.handle.net/20.500.11850/795682), 2025/26, has the same recorders, but its description names killer, humpback and fin whales and no sperm whales.
-3. **Falling silent together,** once, by the same rule, on the hours of the same winter that we did not open: 04:00 to 20:00 UTC, 4,992 files.
+3. **Falling silent together,** once, by the same rule, on the hours of the same winter that we did not open: 04:00 to 20:00 UTC, 4,992 files. With ends in rising noise left out beforehand, as T-2599 advises, and with near and far pairs apart.
