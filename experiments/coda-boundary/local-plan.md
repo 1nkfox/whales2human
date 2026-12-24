@@ -71,3 +71,13 @@ python3 -I experiments/coda-boundary/local.py "$T" --power
 python3 -I experiments/coda-boundary/local.py "$T"
 python3 -I experiments/coda-boundary/local_check.py "$T"
 ```
+
+## Notes added before the retest was scored
+
+**2026-12-24, after coding. Audit and planted effects run, local cue not yet scored against real outcomes.**
+
+- Of the 200 cases, 18 have no local history. **153 development and 29 later cases remain.** The later panel is one case short of the support rule, so the later panel cannot pass or fail and the verdict can only be FAIL (on development) or INCONCLUSIVE.
+- **Planted effects on the 153 development cases (18 changes), 200 tries each:** with no effect the pass conditions are met in 6 tries and the fail condition in 170. With a rise of 0.2 after a change: 25 and 120. With 0.4: 69 and 53. A fail is therefore the usual outcome whether or not a moderate effect exists. It will be reported as weak evidence.
+- The audit output is in `results/local-audit.txt`. It reads no outcome that was not already published.
+- "Dates of at least 5 cases" is applied to the scored cases of the panel after the local-history rule.
+- In the planted-effect runs the pass conditions are those of the decision rule for one panel: primary gain of at least 2%, positive on most dates of at least 5 cases, positive slope, lower error than the shift control.
