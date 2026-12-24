@@ -60,6 +60,8 @@ The plan asked for two such clans, and only RI has enough of these calls. **So b
 
 All 62 calls of RI come from one place off Japan (`JPN_Ku`, by its name the Kumano coast), where they are a quarter of the 249 four-click calls. The clan's 273 four-click calls from five other places hold none. So the form belongs to the whales met there and not to the whole clan. [Amano and others (2014)](https://doi.org/10.1644/13-MAMM-A-172) had found that the whales of this coast call unlike those off Ogasawara. We read only their abstract, which gives no gaps. The likeness ends with the fifth click. Longer calls off Japan keep a close run and leave the pause for the end (28, 30, 38 and 198 ms), longer calls off Greece widen step by step (32, 40, 76 and 151 ms).
 
+**Part of this likeness is no surprise.** [T-1762](rhythm-universals.md) by @boris-timofeenko compared calls of five to eight clicks in three oceans with speed taken out. In most groups the last gap is the longest far more often than chance gives, 4.5 times in RI and 4.2 times in the fast Mediterranean dialect. So a late last click is common. What is rare is the close triple before it, and here the gaps agree in milliseconds and not only in outline. We did not test how often two places would agree so well by chance. We found this match by looking through nine groups.
+
 What this changes: the eastern whales need not have invented a new movement. A close triple, a fifth of a second and one more click may be something any sperm whale can do. Why these two groups use it, the tables do not say.
 
 ## Looked at afterwards
