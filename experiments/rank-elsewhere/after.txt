@@ -1,0 +1,35 @@
+1. THE LANDER COUNTED THE WAY WE COUNT THE TAGS: groups at 0.4 m/s or faster, no weights by speed, each day once, days of 3 pair-minutes
+  all sites            days of  3 or more: -0.297 (-0.542 to -0.029), 17 days, 12 below 0; all pair-minutes alike -0.416
+  all sites            days of 10 or more: -0.240 (-0.522 to +0.075), 10 days, 7 below 0; all pair-minutes alike -0.416
+  the main site alone  days of  3 or more: -0.430 (-0.659 to -0.157), 14 days, 11 below 0; all pair-minutes alike -0.444
+  the main site alone  days of 10 or more: -0.253 (-0.577 to +0.098), 9 days, 6 below 0; all pair-minutes alike -0.444
+2. THE TAGS WITH OTHER WEIGHTS
+  root of the days, as planned   -0.024 (-0.127 to +0.149), by Student's t with 6 degrees -0.205 to +0.158
+  each day alike                 -0.089 (-0.169 to +0.094), by Student's t with 6 degrees -0.252 to +0.074
+  each group alike               +0.062 (-0.088 to +0.222), by Student's t with 6 degrees -0.148 to +0.272
+  each moment alike              -0.094 (-0.173 to +0.053), by Student's t with 6 degrees -0.231 to +0.043
+  days drawn instead of groups   -0.089 (-0.193 to +0.019), 24 of 38 days below 0
+3. OTHER CONSTANTS
+  as planned                                           -0.024 (-0.131 to +0.152)  p 0.378  NOT AS AT THE LANDER   7 groups, 38 days, 559 moments
+  course over 1 hour, gaps of 1 hour                   -0.128 (-0.288 to +0.070)  p 0.131  UNDECIDED              5 groups, 19 days, 244 moments
+  course over 30 min, fixes within 10, gaps of 40 min  -0.359 (-0.430 to -0.258)  p 0.087  UNDECIDED              2 groups, 3 days, 39 moments
+  course over 4 hours                                  -0.051 (-0.132 to +0.098)  p 0.273  NOT AS AT THE LANDER   5 groups, 34 days, 492 moments
+  course over 8 hours                                  -0.054 (-0.146 to +0.104)  p 0.240  NOT AS AT THE LANDER   5 groups, 32 days, 414 moments
+  any speed                                            -0.094 (-0.190 to +0.058)  p 0.084  NOT AS AT THE LANDER   7 groups, 41 days, 674 moments
+  0.6 m/s or faster                                    -0.095 (-0.185 to +0.054)  p 0.115  NOT AS AT THE LANDER   6 groups, 34 days, 465 moments
+  1 m/s or faster                                      -0.105 (-0.214 to +0.026)  p 0.215  UNDECIDED              4 groups, 13 days, 153 moments
+  gaps of 1 hour                                       -0.066 (-0.260 to +0.149)  p 0.292  UNDECIDED              5 groups, 19 days, 244 moments
+  days of one moment or more                           -0.146 (-0.253 to +0.018)  p 0.037  UNDECIDED              8 groups, 59 days, 592 moments
+  days of 6 or more                                    -0.087 (-0.180 to +0.092)  p 0.145  NOT AS AT THE LANDER   5 groups, 30 days, 528 moments
+4. HOW OFTEN MADE-UP WHALES SCORE AS HIGH AS THE REAL ONES (300 trials)
+  rank as at the lander      mean -0.300, at -0.024 or above in 0.0%
+  as in its first season     mean -0.187, at -0.024 or above in 0.0%
+  half of it                 mean -0.134, at -0.024 or above in 5.7%
+  weak, true -0.15           mean -0.085, at -0.024 or above in 20.3%
+5. THE PAIR OF 2013, THE ONLY LARGE GROUP BELOW -0.2
+  17 days, mean -0.206, 13 below 0, as low with random signs of the days in 0.0193; first half -0.214, second half -0.198; size of the mean arrow 0.223, lying -79 degrees from the course
+6. DO THE TWO PLACES DIFFER? The lander as in part 1 less the tags as planned, days and groups drawn anew
+  all sites            -0.274 (-0.578 to +0.008)
+  the main site alone  -0.407 (-0.697 to -0.113)
+7. THE SAME MOMENTS WITH THE COURSE TAKEN OVER A SHORTER OR LONGER TIME, mean of moments
+  223 moments, 16 pairs: 0.5 h -0.098, 1 h -0.091, 2 h -0.027, 4 h +0.040

@@ -123,3 +123,7 @@ Without each group; each sea; weights of squared speed as at the lander; 0.5 to 
 - Anything closer than 0.5 km, where GPS errors matter, and so nothing on the ranks seen at the surface.
 - The course is taken over two hours here and over five minutes at the lander.
 - Seven groups in two seas. They are not a sample of the species.
+
+## Note added after the score, 24 December 2026
+
+The rules above are unchanged. One comparison in this plan was not fair, and we noticed it only after scoring. The table calls -0.416 "the measure used here". It lets every pair-minute count alike, while our rule first averages each day. Counted our way, the lander scores **-0.297** (-0.542 to -0.029) on 17 days. See the [result page](../../theories/failed/rank-elsewhere.md#the-lander-counted-our-way).
