@@ -4,7 +4,7 @@
   python3 -I nextsea.py test   INPUTS   made-up movement on the real timetable
   python3 -I nextsea.py score  INPUTS   the score
 
-INPUTS is a folder with the six files named in FILES. Rules and constants are explained in plan.md.
+INPUTS is a folder with the seven files named in FILES. Rules and constants are explained in plan.md.
 Standard library only. Files are checked by SHA-256.
 """
 import bisect, collections, csv, datetime, hashlib, itertools, math, random, statistics, sys
@@ -19,6 +19,7 @@ FILES = {
     "bahamas": ("joyce-bahamas-4989990/ARGOS.csv", "99f79aa8fb7856a42cad925b8ed19aa9b901e8edef8244ef8686f1a370d7d4a3"),
     "azores": ("azores-satellite-tags-2026/SpermWhale_AllYrsTag_Predicted_6hrSSM_13Wh_v2.csv",
                "4c1b2dde527cbb4c7096b32768a83d32fecb323e09292794ea6e49e935e4bae9"),
+    "tags": ("joyce-bahamas-4989990/TAGS.csv", "620f4f2f0d51eca7227277b162e09efda528013e234de950ef9223f2d0a44919"),   # sex only, checked since the review
 }
 SEA = {"M": "Gulf of Mexico", "C": "Gulf of California", "B": "Bahamas", "A": "Azores"}
 JOINT = 3.0 / 24            # days: two positions this close in time are one moment

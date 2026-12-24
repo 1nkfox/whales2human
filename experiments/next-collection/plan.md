@@ -130,3 +130,13 @@ Nothing above was changed. A separate agent recounted the result from this text 
 - **Rule 7.** The error of the comparison is added to that of each season (root of the summed squares). A pair of steps is filed under the day of the step that the program meets first.
 - **Rule 9.** Agreement is capped at 0.995 before it goes on the z scale.
 - **Closest results.** Two papers on these very whales were missing: [Ortega-Ortiz et al. 2012](https://doi.org/10.1111/j.1365-294X.2011.05274.x) and [Irvine et al. 2017](https://doi.org/10.1002/ece3.3322) had already described tagged whales that travel together.
+
+**Second note, 24 December 2026, after the review of @siriusfreak.** Again nothing above was changed. More rules were open than the first note says. The lower end is that of the range for a new season on the z scale. "General" needs it above 0, and the score has -0.084. [Program](method_choices.py), [output](method_choices.txt).
+
+- **Rule 9, what is left out.** The text says one day, and that was done. One whole meeting at a time, with the same floor, gives **general** (+0.001).
+- **Rule 6, the weight.** The text says each day of a meeting counts one, and that was done. Each step counting one gives **general** (+0.011).
+- **Rule 7, the filing.** "The step that the program meets first" follows the order of rows in the source files. Filed under the earlier step: -0.227. Under the later: -0.118. Under the one met second: -0.186. All **undecided**.
+- **Rule 1, the 15 km.** At 14 and 16 km -0.094 and -0.080, **undecided**. At 10 km +0.075, **general**. At 20 km Azores 2023 comes in and it is -0.913, **undecided**.
+- **Rule 1, Argos classes.** The table of the Gulf of Mexico for 2002 to 2005 has no class, so nothing could be dropped there.
+- **Rule 3, the length of a step.** 0.4 to 1.6 days sounds like a day. The median is 12 hours.
+- **Data.** "Three teams, four seas" overstates how separate the seasons are. One university tagged both gulfs, and we did not check whether a whale was tagged in two years.

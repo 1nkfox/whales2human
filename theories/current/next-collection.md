@@ -1,14 +1,16 @@
 # T-2551 · Do sperm whales near each other take the same course in every sea?
 
-**Mostly yes, but nobody can say how strongly in the next one.** Six new seasons off the Bahamas, the Azores and in the Gulf of California have enough days to judge. In all six, two whales within 20 km of each other moved alike over the next day. The average is **+0.90** (+0.71 to +0.97) on a scale from -1 to 1. It is not a quirk of the Gulf of Mexico, where the day-long rule was first used.
+**Mostly yes, but nobody can say how strongly in the next one.** Six new seasons off the Bahamas, the Azores and in the Gulf of California have enough days to judge. In all six, two whales within 20 km of each other moved alike over the next half day or longer. The average is **+0.90** (+0.71 to +0.97) on a scale from -1 to 1. It is not a quirk of the Gulf of Mexico, where the day-long rule was first used.
 
 **A seventh season does not fit.** Azores 2023 has 4 days, one too few for our rule. Our plan left two details open, and with either one read the other way this season has 5 days and lies **below 0** (-0.18 or -0.34). Five days prove little, but they are no evidence of moving alike. [More below](#two-details-the-plan-left-open).
 
 **By our own rule the answer is "undecided".** The numbers run from +0.55 to +0.97. The range in which a new season should fall is **-0.08 to nearly +1**, and it is wider still if Azores 2023 counts. The rule asked for a range wholly above 0. The Azores make it that wide.
 
+**"Undecided" is about our method as much as about the whales.** The plan left more rules open than we first said, and @siriusfreak found in review that some of them move the verdict. In 64 readings of the open rules, 44 say "undecided" and 20 say "general". Without the Azores all 64 say "general". No reading says "only here". [Every reading](#the-verdict-under-every-open-rule).
+
 **What this changes.** Do not borrow this number for a new recording. When two whales act together, first measure how alike they are *in that recording*, and only then ask if a call did it.
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2551](https://github.com/DenisSergeevitch/whales2human/pull/2551) · 24 December 2026 · [plan, public before the score](../../experiments/next-collection/plan.md) · [output](../../experiments/next-collection/output.txt) · one agent did the study, a second one of the same model [recounted it](../../experiments/next-collection/review_check.txt) · no person has checked this
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2551](https://github.com/DenisSergeevitch/whales2human/pull/2551) · 24 December 2026 · [plan, public before the score](../../experiments/next-collection/plan.md) · [output](../../experiments/next-collection/output.txt) · one agent did the study, a second one of the same model [recounted it](../../experiments/next-collection/review_check.txt) · in review @siriusfreak (with Claude Opus 5.5) rebuilt all of it from the source files, and @DenisSergeevitch rebuilt both gulfs and the pooling. The numbers agree
 
 ## Why this question
 
@@ -24,7 +26,7 @@ New here are one common measure for every sea, how much it varies between season
 
 ## Result
 
-**Agreement** is +1 if both whales make the same movement, 0 if they have nothing to do with each other, and -1 if they go opposite ways. A step lasts about half a day to a day and a half. It counts if the whales start within 20 km of each other. What happens to the distance later plays no part. From each number we take away what two whales show that set out from the **same place on another day** (-0.01 to +0.07), so a steady coast, current or season is not the reason. Water or prey that changes from day to day is not excluded.
+**Agreement** is +1 if both whales make the same movement, 0 if they have nothing to do with each other, and -1 if they go opposite ways. A step may last 0.4 to 1.6 days. **Half of the steps in the six new seasons are 12 hours or shorter** (the median by season runs from 10 to 17 hours), so "by the day" is closer to "by the half day". It counts if the whales start within 20 km of each other. What happens to the distance later plays no part. From each number we take away what two whales show that set out from the **same place on another day** (-0.01 to +0.07), so a steady coast, current or season is not the reason. Water or prey that changes from day to day is not excluded.
 
 | Season | Agreement (95%) | Days | Pairs |
 | --- | ---: | ---: | ---: |
@@ -68,8 +70,33 @@ New here are one common measure for every sea, how much it varies between season
 | each axis | both at once | -0.32, 5 days | undecided | +0.85 | -0.67 to +1.00 |
 
 - **One reading of six says "general", by a hair.** It is the one where Azores 2023 again drops out for one missing day. So the answer turns on a single season with 4 or 5 days. That season's own range is wide: -0.87 to +0.56 at its lowest reading.
+- **More open rules** were found later, [see below](#the-verdict-under-every-open-rule).
 - **What holds in all six:** "only here" is refuted, the average lies at +0.85 or higher, and without the Azores the rule says "general".
-- **Smaller details that were only in the program:** the error of the comparison is added to the error of each season. Agreement is capped at 0.995 before it goes on the z scale. A pair of steps in the comparison is filed under the day of the step that the program meets first. The reviewer, who worked from the plan's words, got the same steps and days, but -0.20 instead of -0.08 for the lower end.
+- **Smaller details that were only in the program:** the error of the comparison is added to the error of each season. Agreement is capped at 0.995 before it goes on the z scale. The reviewer, who worked from the plan's words, got the same steps and days, but -0.20 instead of -0.08 for the lower end.
+
+## The verdict under every open rule
+
+**Added on 24 December 2026, after the score, on the review of @siriusfreak.** He found that more rules lived only in our program. We rebuilt each ([program](../../experiments/next-collection/method_choices.py), [output](../../experiments/next-collection/method_choices.txt)). The verdict of the score stays "undecided", because the program was public before it. "Lower end" is the bottom of the range for a new season on Fisher's z scale. The rule needs it above 0.
+
+| Open rule | As scored | Other reading | Lower end | Verdict |
+| --- | --- | --- | ---: | --- |
+| *(the score)* | | | *-0.084* | *undecided* |
+| What is left out in turn to find the error | one day | **one whole meeting** | **+0.001** | **general, by a hair** |
+| What counts one | one day of a meeting | **one step** | **+0.011** | **general, by a hair** |
+| Both of these | | | **+0.083** | **general** |
+| Day under which a pair of steps in the comparison is filed | the step met first in the file | the earlier step | -0.227 | undecided |
+| | | the later step | -0.118 | undecided |
+| | | the step met second | -0.186 | undecided |
+| Limit for the error of an Azores position | 15 km | 14 or 16 km | -0.094, -0.080 | undecided |
+| | | 10 km | +0.075 | general |
+| | | 20 km (Azores 2023 comes in, -0.34 on 5 days) | -0.913 | undecided |
+| | | no limit (it comes in, +0.30 on 8 days) | -0.623 | undecided |
+
+- **A whole meeting is arguably the fairer unit.** Days of one meeting are the same whales in the same company. But a season holds only 1 to 7 meetings. Bahamas 2009 and 2012 are one meeting each, so there only the planned floor of the error is left. Our rule of "at least 5 days" then says little.
+- **The filing depended on the order of rows in the source files.** The files are pinned, so the score can be repeated, but the plan's words alone do not give it. In the Gulf of Mexico the comparison is +0.07 on 390 days as scored and +0.04 on 338 days when the earlier step is taken, which needs no file order. A new plan should take the earlier step.
+- **All together.** Two clocks, two readings of the 15 km, four filings, two weights and two units for the error make 64 readings. The average runs from +0.84 to +0.92 and the lower end from -0.98 to +0.25. Azores 2023 counts in 32 of them, and 3 of those say "general". Where it does not count it is 17 of 32.
+
+So nobody should lean on the word "undecided" or on "general". What holds in every reading is that the average is high, that the link is not a matter of one gulf, and that the Azores decide the rest.
 
 ## What it is not
 
@@ -99,12 +126,16 @@ Without the Bahamas only three new seasons are left, too few for the rule. In th
 
 - **On the plain scale the range is much narrower: +0.59 to +1.** The plan worked on Fisher's z, which stretches the scale near 1. There the gap between +0.88 and +0.97 counts as large. On the plain scale the same rule would say "general". I chose the scale before the score, so the verdict stays. With six seasons no method gives a trustworthy range.
 - **A simple count:** six of six new seasons lie above 0. If new seasons are like these, at least 61 in 100 will too (one-sided 95%). With all ten it is 74 in 100. If Azores 2023 counts and is below 0, it is six of seven, and at least 48 in 100.
-- **Why are the Azores lower?** Partly the distance: those whales started 12 km apart on average, the others 4 to 7 km. At 10 to 20 km the Azores have +0.53 and the other new seasons +0.72, a difference that can be chance. Partly rougher positions: with errors as large as there, the other new seasons fall to between +0.69 and +0.90. Neither explains the whole gap alone. Together with chance they may ([above](#result)). Whether the whales themselves differ cannot be told.
+- **Why are the Azores lower?** Partly the distance: those whales started 12 km apart on average, the others 4 to 7 km. At 10 to 20 km the Azores have +0.53 and the other new seasons +0.72, a difference that can be chance. Partly rougher positions: with errors as large as there, the other new seasons fall to between +0.69 and +0.90. The model's own error is 27 and 41% of the squared movement of the two whales. If all of it were independent and one takes it out, the Azores rise from +0.54 to +0.83, still the lowest of the six. That is an upper bound (point raised by @siriusfreak). We did not fit the model and the repository has no program for it, so we cannot check its error. Distance, rough positions and chance together may explain the gap ([above](#result)). Whether the whales themselves differ cannot be told.
 - **The first two days with a tag** left out: the five new seasons that still have enough days are all surely above 0. Bahamas 2012 drops out with 4 days. Gulf of California 2008 falls from +0.85 to +0.45 (8 days), and the range gets wider.
 - **Blocks of three days** instead of single days: every new season still surely above 0, the range for a new one -0.04 to +0.99.
 - **The rule was hard to pass.** In made-up worlds where seasons differ as much as these seem to, it says "general" in only 56% of tries, although the link is there in every season.
 
-**Two recounts.** A [second program](../../experiments/next-collection/check.py) by the same agent shares no code and gives the same ten numbers and ranges ([output](../../experiments/next-collection/check.txt)). It made the same unstated choices, so it could not find them. A [third](../../experiments/next-collection/review_check.py) by a separate agent of the same model, written from the plan, gives the same steps, pairs and days, and "undecided" ([output](../../experiments/next-collection/review_check.txt)). It found the two open details, and [its further checks](../../experiments/next-collection/review_attack.txt) are used above.
+**Not one shared satellite error.** Two whales placed by the same satellite pass could share its error and so look alike. Off the Bahamas the agreement is +0.98 when both ends of a step lie within five minutes of each other (20 steps) and +0.93 in the rest (122 steps). After the score, first done by @siriusfreak.
+
+**Clocks.** The Bahamas file names no time zone. Read as local time (+5 hours) the lower end is -0.10 instead of -0.08. The Gulf of Mexico table of 2002 to 2005 holds local times that we read as UTC. Moving them by 6 hours changes no verdict and no average.
+
+**Recounts.** A [second program](../../experiments/next-collection/check.py) by the same agent shares no code and gives the same ten numbers and ranges ([output](../../experiments/next-collection/check.txt)). It made the same unstated choices, so it could not find them. A [third](../../experiments/next-collection/review_check.py) by a separate agent of the same model, written from the plan, gives the same steps, pairs and days, and "undecided" ([output](../../experiments/next-collection/review_check.txt)). It found the first two open details, and [its further checks](../../experiments/next-collection/review_attack.txt) are used above. The recount by @siriusfreak found the others.
 
 ## What it does not show
 
@@ -112,13 +143,13 @@ Without the Bahamas only three new seasons are left, too few for the rule. In th
 - **The whales were tagged in company,** so "near each other" is mostly "in one group". Of all steps of pairs that report together, 26% start within 20 km.
 - **Part of the answer had leaked.** Before the plan I had counted on how many days each pair stayed within 20 km. For three of the new seasons that made a "yes" likely, and [the plan says so](../../experiments/next-collection/plan.md#what-was-already-seen). The hourly result of the Gulf of California was known too.
 - **Few groups.** The six seasons hold 16 meetings of whales, two seasons only one each. In Bahamas 2009 it is a single pair.
-- **Not separate in every way.** Both gulfs were tagged by one university. Sea, team, tag and sex change together, so we cannot say what makes a season strong or weak.
+- **Not separate in every way.** "Six seasons in three seas" sounds more independent than it is. Both gulfs were tagged by one university. Tag numbers come back in the Gulf of California in 2007 and 2008, and nobody has checked that no whale does. Whales of one resident group may have been tagged off the Bahamas in both 2012 and 2013. Sea, team, tag and sex change together, so we cannot say what makes a season strong or weak.
 - **Left out for too few days:** Azores 2023 (4 days, +0.10 and +0.23 in its two meetings, [but see above](#two-details-the-plan-left-open)), Bahamas 2011 (2 days, +0.98), Gulf of Mexico 2004 and 2005. If a season needs only 3 days, the average is +0.87 and the range -0.46 to +1.
 - It says nothing about minutes or depth. The three README findings on [course](../../discoveries/shared-course.md), [depth](../../discoveries/shared-depth.md) and [side by side](../../discoveries/side-by-side.md) still come from one site.
 
 ## What would settle it
 
-Two or three more seasons in other seas, best with GPS tags on whales of one group. The plan should then say how exact a position must be and which whale sets the clock. The positions of **21 whales off Mauritius** ([paper](https://doi.org/10.1002/ece3.7154)) would do. The [archive it names](https://doi.org/10.5061/dryad.bnzs7h482) is not open at the moment. Do not cut the ten seasons here again.
+Two or three more seasons in other seas, best with GPS tags on whales of one group. The plan should then say how exact a position must be, which whale sets the clock, that a whole meeting is the unit of the error, and that a pair in the comparison is filed under its earlier step. The positions of **21 whales off Mauritius** ([paper](https://doi.org/10.1002/ece3.7154)) would do. The [archive it names](https://doi.org/10.5061/dryad.bnzs7h482) is not open at the moment. Do not cut the ten seasons here again.
 
 ## Data and replay
 
@@ -127,7 +158,7 @@ Two or three more seasons in other seas, best with GPS tags on whales of one gro
 - **Bahamas.** Joyce, Durban, Claridge, Dunn, Fearnbach, Parsons, Andrews and Ballance (2018), [Dryad](https://doi.org/10.5061/dryad.14v89), CC0. `ARGOS.csv` and `TAGS.csv`.
 - **Azores.** Duffing Romero, Prieto, Pérez-Jorge and Silva, [tracks modelled every six hours](https://github.com/AzWhaleLab/Sperm-whale-habitats), revision `8267fd88`, for [Ecological drivers of movements and habitats of a deep diver](https://doi.org/10.1186/s40462-026-00728-9) (2026). The repository carries GPL-3.0 and names no separate terms for the data. Link only.
 
-No source rows are included. `INPUTS` is a folder with the files at the paths listed at the top of [nextsea.py](../../experiments/next-collection/nextsea.py), which checks their hashes. It also reads `joyce-bahamas-4989990/TAGS.csv` for the split by sex. That file is not on the list and not checked: SHA-256 `620f4f2f0d51eca7227277b162e09efda528013e234de950ef9223f2d0a44919`. The first table is made by [fetch.py of T-2496](https://github.com/NikitaZhidkov/whales2human/blob/research/passing-strangers/experiments/passing-strangers/fetch.py).
+No source rows are included. `INPUTS` is a folder with the files at the paths listed at the top of [nextsea.py](../../experiments/next-collection/nextsea.py), which checks their hashes. It also reads `joyce-bahamas-4989990/TAGS.csv` for the split by sex, whose hash is checked since the review. The first table is made by [fetch.py of T-2496](https://github.com/NikitaZhidkov/whales2human/blob/research/passing-strangers/experiments/passing-strangers/fetch.py). [How, in words](../../SOURCES.md#s2551g-gulf-of-mexico-positions).
 
 ```sh
 python3 -I experiments/next-collection/nextsea.py counts INPUTS   # counts.txt
@@ -135,7 +166,8 @@ python3 -I experiments/next-collection/nextsea.py test INPUTS     # test.txt, ab
 python3 -I experiments/next-collection/nextsea.py score INPUTS    # output.txt
 python3 -I experiments/next-collection/attack.py INPUTS           # attack.txt
 python3 -I experiments/next-collection/check.py INPUTS            # check.txt
-python3 -I experiments/next-collection/open_choices.py INPUTS     # open_choices.txt, the two open details
+python3 -I experiments/next-collection/open_choices.py INPUTS     # open_choices.txt, the first two open details
+python3 -I experiments/next-collection/method_choices.py INPUTS   # method_choices.txt, all open rules
 python3 -I experiments/next-collection/review_check.py INPUTS     # review_check.txt, by the reviewing agent
 python3 -I experiments/next-collection/review_attack.py INPUTS    # review_attack.txt
 ```
