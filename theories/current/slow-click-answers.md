@@ -29,7 +29,7 @@ Only 63 recordings on 51 days have two callers. The part about answers rests on 
 
 A third is the size the published rule was made to exclude. On made-up whales our rule finds it in 93% of studies, or 80% if close pairs are lost as often as we measured. If nobody answers, it says "together" in 2.1% and "not answered" in 71%.
 
-A second program, with another way to get chance, finds 18 against 15.7, p .28. The reviewer's program finds 18 against 15.5, p .26, and the same verdict. With one case a day it is 16 of 47 against 12.9, p .19, so no single day carries the result.
+A second program, with another way to get chance, finds 18 against 15.7, p .28. The reviewer's program finds 18 against 15.5, p .26, and the same verdict. With one case a day it is 16 of 47 against 12.9, p .19, so no single day carries the result. All these chance values are drawn at random. @siriusfreak [rebuilt](https://github.com/DenisSergeevitch/whales2human/pull/2619#issuecomment-8038292205) the 56 cases from the tables and worked the chance out exactly: 15.61 with every caller counted alike, 15.59 with every recording counted alike, p .28 and .27. The verdict is the same.
 
 ## Correction of 24 December 2026: missed pairs count on both sides
 
