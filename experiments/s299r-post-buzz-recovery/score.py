@@ -41,7 +41,10 @@ def parse_float(raw: str | None) -> float | None:
     return v if math.isfinite(v) else None
 
 
-def load_s299r(data_dir: Path) -> list[dict]:
+SONAR_TYPES = {"CAS", "HPS", "MPS"}
+
+
+def load_s299r(data_dir: Path, strict_pre_exposure: bool = True) -> list[dict]:
     p = data_dir / "s299r_supplement.csv"
     if not p.exists():
         p = data_dir / "Supplement_data.csv"
@@ -52,14 +55,22 @@ def load_s299r(data_dir: Path) -> list[dict]:
         raise ValueError(f"SHA-256 mismatch: got {got}, expected {EXPECTED_SHA256}")
 
     by_tag: dict[str, list[dict]] = defaultdict(list)
+    first_sonar: dict[str, float] = {}
     with p.open("r", encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
-            if (row.get("ExposureType", "") or "").strip() != "BP":
-                continue
             ind = (row.get("ind", "") or "").strip()
             sfromtot = parse_float(row.get("sfromtot"))
+            exp_type = (row.get("ExposureType", "") or "").strip()
+            if not ind or sfromtot is None:
+                continue
+            if exp_type in SONAR_TYPES:
+                if ind not in first_sonar or sfromtot < first_sonar[ind]:
+                    first_sonar[ind] = sfromtot
+                continue
+            if exp_type != "BP":
+                continue
             duration = parse_float(row.get("duration"))
-            if not ind or sfromtot is None or duration is None:
+            if duration is None:
                 continue
             by_tag[ind].append({
                 "ind": ind,
@@ -79,7 +90,8 @@ def load_s299r(data_dir: Path) -> list[dict]:
 
     eligible = []
     for ind in sorted(by_tag.keys()):
-        rows = sorted(by_tag[ind], key=lambda r: r["sfromtot"])
+        cut = first_sonar.get(ind, math.inf) if strict_pre_exposure else math.inf
+        rows = sorted([r for r in by_tag[ind] if r["sfromtot"] < cut], key=lambda r: r["sfromtot"])
         for i in range(1, len(rows)):
             cur = rows[i]
             prev = rows[i - 1]
@@ -365,15 +377,21 @@ def main() -> int:
         run_self_test()
         return 0
 
-    rows = load_s299r(Path(args.data_dir))
+    rows = load_s299r(Path(args.data_dir), strict_pre_exposure=True)
     n_post_buzz = sum(1 for r in rows if r["is_post_buzz"] == 1.0)
     n_post_rc = len(rows) - n_post_buzz
-    print(f"Loaded S299R eligible trains: {len(rows)} (post-BUZZ={n_post_buzz}, post-RC={n_post_rc})")
+    print(f"Loaded S299R strictly pre-exposure trains: {len(rows)} (post-BUZZ={n_post_buzz}, post-RC={n_post_rc})")
 
     cue = np.asarray([r["is_post_buzz"] for r in rows], dtype=np.float64)
     p1 = full_analysis(rows, "y_first", cue)
     s1 = full_analysis(rows, "y_med", cue)
     s2 = full_analysis(rows, "y_accel", cue)
+
+    # Sensitivity: all BP rows (including BP rows after first sonar exposure)
+    rows_all_bp = load_s299r(Path(args.data_dir), strict_pre_exposure=False)
+    p1_all_bp = full_analysis(
+        rows_all_bp, "y_first", np.asarray([r["is_post_buzz"] for r in rows_all_bp], dtype=np.float64)
+    )
 
     # Strictly-future placebo: nextLabel == 'BUZZ' vs 'RC'
     rows_fut = [r for r in rows if r["next_label"] in ("BUZZ", "RC")]
@@ -410,6 +428,7 @@ def main() -> int:
     print(fmt("Placebo: nextLabel==BUZZ", fut_placebo))
     print(fmt("Guard: prev_gap <= 60s", g_gap))
     print(fmt("Guard: depth >= 200m", g_deep))
+    print(fmt("Sensitivity: all BP rows", p1_all_bp))
     print(f"\nVERDICT: {verdict}")
 
     out = {
@@ -421,6 +440,7 @@ def main() -> int:
         "fut_placebo": fut_placebo,
         "g_gap": g_gap,
         "g_deep": g_deep,
+        "p1_all_bp": p1_all_bp,
         "verdict": verdict,
     }
     if args.json_out:

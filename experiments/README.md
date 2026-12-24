@@ -19,7 +19,7 @@ python3 -I experiments/s299r-post-buzz-recovery/score.py --data-dir "$D" --json-
 python3 -I experiments/s299r-post-buzz-recovery/check.py --data-dir "$D" --score-json "$D/t2674.json"
 ```
 
-Expect `VERDICT: NOT_SUPPORTED`, `4,571` trains (`12` day-clusters), `P1: ln(ICI_first)` `rel=-0.489%` (`p_cl=0.0430`, `p_sh=0.9860`), and `check.py PASSED` (`6` evaluations, max abs diff `3.225e-14 < 1e-9`).
+Expect `VERDICT: NOT_SUPPORTED`, `2,808` strictly pre-exposure trains (`12` day-clusters), `P1: ln(ICI_first)` `rel=-1.281%` (`p_cl=0.1445`, `p_sh=0.9880`), all-`BP` sensitivity `4,571` trains (`-0.489%`), and `check.py PASSED` (`7` evaluations, max abs diff `1.312e-13 < 1e-9`).
 
 ## T-34 · One duration per call
 

@@ -133,14 +133,22 @@ def main() -> int:
     sha_check(p)
 
     by_tag: dict[str, list[dict]] = defaultdict(list)
+    first_sonar: dict[str, float] = {}
     with p.open("r", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
-            if (r.get("ExposureType", "") or "").strip() != "BP":
-                continue
             ind = (r.get("ind", "") or "").strip()
             t0 = fval(r.get("sfromtot"))
+            et = (r.get("ExposureType", "") or "").strip()
+            if not ind or t0 is None:
+                continue
+            if et in ("CAS", "HPS", "MPS"):
+                if ind not in first_sonar or t0 < first_sonar[ind]:
+                    first_sonar[ind] = t0
+                continue
+            if et != "BP":
+                continue
             dur = fval(r.get("duration"))
-            if not ind or t0 is None or dur is None:
+            if dur is None:
                 continue
             by_tag[ind].append({
                 "ind": ind, "cl": ind[:8], "t0": t0, "dur": dur,
@@ -151,30 +159,35 @@ def main() -> int:
                 "fl": fval(r.get("fluken")), "i1": fval(r.get("ICI_first")), "im": fval(r.get("ICI_med")),
             })
 
-    elig = []
-    for ind in sorted(by_tag):
-        arr = sorted(by_tag[ind], key=lambda x: x["t0"])
-        for i in range(1, len(arr)):
-            c, pr = arr[i], arr[i - 1]
-            if c["lab"] != "RC" or pr["lab"] not in ("BUZZ", "RC"):
-                continue
-            gap = c["t0"] - (pr["t0"] + pr["dur"])
-            if not (0.0 <= gap <= 300.0) or c["dur"] <= 0.0:
-                continue
-            if any(c[k] is None for k in ("df", "pf", "vs", "od", "fl", "i1", "im")):
-                continue
-            if not (0.20 <= c["i1"] <= 2.50 and 0.20 <= c["im"] <= 2.50):
-                continue
-            elig.append({
-                "cl": c["cl"], "gap": gap, "df": c["df"],
-                "pb": 1.0 if pr["lab"] == "BUZZ" else 0.0,
-                "nlab": c["nlab"],
-                "x0": [c["df"], c["pf"], c["vs"], c["od"], c["fl"], math.log(c["dur"]), math.log(gap + 1.0)],
-                "y_first": math.log(c["i1"]),
-                "y_med": math.log(c["im"]),
-                "y_accel": math.log(c["i1"]) - math.log(c["im"]),
-            })
-    elig = filter_cl10(elig)
+    def build_elig(strict_pre: bool) -> list[dict]:
+        out = []
+        for ind in sorted(by_tag):
+            cut = first_sonar.get(ind, math.inf) if strict_pre else math.inf
+            arr = sorted([x for x in by_tag[ind] if x["t0"] < cut], key=lambda x: x["t0"])
+            for i in range(1, len(arr)):
+                c, pr = arr[i], arr[i - 1]
+                if c["lab"] != "RC" or pr["lab"] not in ("BUZZ", "RC"):
+                    continue
+                gap = c["t0"] - (pr["t0"] + pr["dur"])
+                if not (0.0 <= gap <= 300.0) or c["dur"] <= 0.0:
+                    continue
+                if any(c[k] is None for k in ("df", "pf", "vs", "od", "fl", "i1", "im")):
+                    continue
+                if not (0.20 <= c["i1"] <= 2.50 and 0.20 <= c["im"] <= 2.50):
+                    continue
+                out.append({
+                    "cl": c["cl"], "gap": gap, "df": c["df"],
+                    "pb": 1.0 if pr["lab"] == "BUZZ" else 0.0,
+                    "nlab": c["nlab"],
+                    "x0": [c["df"], c["pf"], c["vs"], c["od"], c["fl"], math.log(c["dur"]), math.log(gap + 1.0)],
+                    "y_first": math.log(c["i1"]),
+                    "y_med": math.log(c["im"]),
+                    "y_accel": math.log(c["i1"]) - math.log(c["im"]),
+                })
+        return filter_cl10(out)
+
+    elig = build_elig(True)
+    elig_all_bp = build_elig(False)
 
     tasks = [
         ("p1", elig, "y_first", lambda r: r["pb"]),
@@ -183,6 +196,7 @@ def main() -> int:
         ("fut_placebo", filter_cl10([r for r in elig if r["nlab"] in ("BUZZ", "RC")]), "y_first", lambda r: 1.0 if r["nlab"] == "BUZZ" else 0.0),
         ("g_gap", filter_cl10([r for r in elig if r["gap"] <= 60.0]), "y_first", lambda r: r["pb"]),
         ("g_deep", filter_cl10([r for r in elig if r["df"] >= 200.0]), "y_first", lambda r: r["pb"]),
+        ("p1_all_bp", elig_all_bp, "y_first", lambda r: r["pb"]),
     ]
 
     max_diff = 0.0
