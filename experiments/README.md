@@ -47142,6 +47142,29 @@ inequalities, enumerated eligible control rows directly and used
 rational weights. It reproduced all 107 match lists, outcomes,
 four primary contrasts and both device tables.
 
+## Frog control
+
+[T-NEW](../theories/current/frog-control.md) · [plan](frog-control/plan.md) · [expected output](frog-control/output.txt). Needs NumPy. No manual steps. Imports [next_click.py](next_click.py) unedited.
+Inputs: the four zips of [S-FROGS](../SOURCES.md#s-frogs-tree-frog-calls) in `frogs/`, and `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), which has no licence and must not be shared. Run from the repository root.
+
+```sh
+mkdir -p frogs; for n in 2 3 4 5; do
+  curl -fsS -o frogs/rsos191693supp$n.zip https://pmc-oa-opendata.s3.amazonaws.com/PMC7137965.1/rsos191693supp$n.zip; done
+(cd frogs && sha256sum -c ../experiments/frog-control/inputs.sha256)
+export OPENBLAS_NUM_THREADS=1; E=experiments/frog-control
+python $E/score.py frogs gate
+python $E/score.py frogs frozen
+python $E/score.py frogs frozen stitch
+python $E/score.py frogs fair stitched
+python $E/score.py frogs fair asis
+python $E/score.py frogs more
+python $E/score.py frogs fair whales clall.txt
+python $E/score.py frogs fair whales13 clall.txt
+python $E/score.py frogs part clall.txt
+```
+
+On four cores the first three and `more` take seconds, `stitched` 20 minutes, `asis` 11, `part` 15, and each run on whales about an hour. Expect timing **6.94** for frogs and 0.18 for whales against wrong clocks.
+
 ## Alike control
 
 [T-2469](../theories/current/alike-control.md) · [plan](alike-control/plan.md) · [expected output](alike-control/output.txt). Input: the zip of

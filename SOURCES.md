@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @solucas1 · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) | [T-NEW Frogs through the next-click test](theories/current/frog-control.md) | New entry [S-FROGS](#s-frogs-tree-frog-calls), Ota, Aihara and Aoyagi 2020, CC BY 4.0: start times of all calls. The same files serve [#2627](https://github.com/DenisSergeevitch/whales2human/pull/2627) for another question. Reuse Marques and the tag teams [S429C](#s429c-click-times-of-tagged-sperm-whales), `clall.txt`, SHA-256 `26606776…`: tag and time of clicks on the 13 pairs of T-429. No source rows published. |
 | 2026-12-23 | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) | [T-2492 Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) | New [S2492G](#s2492g-coda-generator): click positions of 2,500 generated sounds per setting, recounted; notebooks read, not run. Reuse click numbers and gaps of [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for comparison. |
 | 2026-12-24 | @Shalimov04 · [#2525](https://github.com/DenisSergeevitch/whales2human/pull/2525) | [T-2525](theories/current/hunt-slots.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) by Tiago A. Marques and the original field and annotation teams including the Dominica Sperm Whale Project. Same [seven dates, single-tag reference and clocks](experiments/hunt-slots-plan.md) as [T-1229](theories/current/companion-stop.md), original clall.txt verified. Exchange lengths and check B's comparison hunts. No records redistributed. |
 | 2026-12-24 | @Shalimov04 · [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532) | [T-2532](theories/current/scan-neighbour.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) by Marques and field teams including DSWP, [S06 v2](#s06-depth-and-posture) by Jacobs et al. and [S1821W](#s1821w-wear-estimates) with [T-775 clocks](experiments/pace_transfer.py) and [T-2023](theories/current/dive-order.md) via #2501. [Ten tags, five 2015 dates](experiments/scan-neighbour-plan.md). Verify hashes, forecast sideways speed from past pace and motion. No records included. |
@@ -5586,6 +5587,14 @@ This is the same compendium as [#279](https://github.com/DenisSergeevitch/whales
 and [#285](https://github.com/DenisSergeevitch/whales2human/pull/285),
 using other deployments and annotation products. No raw audio used.
 No locations, original tables or source code redistributed.
+
+## S-FROGS Tree frog calls
+
+**Kaiichiro Ota, Ikkyu Aihara and Toshio Aoyagi** (2020), Interaction mechanisms quantified from dynamical features of frog choruses,
+*Royal Society Open Science* 7: 191693, [doi:10.1098/rsos.191693](https://doi.org/10.1098/rsos.191693), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Supplements 2 to 5 of [PMC7137965](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7137965/), read from the open PMC bucket, [checksums](experiments/frog-control/inputs.sha256).
+Start times of 46,078 calls of male Japanese tree frogs, three at a time in cages in one row, on 26 May, 16 and 17 June 2008 and 29 May 2009. The authors separated the voices from the sound and chose nights on which each male called over 1,400 times.
+Used by [T-NEW](theories/current/frog-control.md) for call times only. One file repeats three time stamps, which we dropped. Not whales.
 
 ## S429C Click times of tagged sperm whales
 

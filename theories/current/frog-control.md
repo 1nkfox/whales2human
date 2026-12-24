@@ -34,8 +34,8 @@ A call is a "click". Times are stretched 1.66 times so that the middle frog has 
 
 "Nobody answers" means that each bout or dive of the partner is swapped for others of the same animal, so it still calls at the same times of day and at its own pace. By the plan this measure **sees**.
 
-- **Silences as they are:** wrong clocks say yes too (5.86, *p* .0046). ASISTEXT
-- **All 13 whale pairs**, five of them partly on a wrong clock: W13TEXT
+- **Silences as they are:** wrong clocks say yes too (5.86, *p* .0046). Two levels at first said no there (score 11.30, *p* .05), because some wrong clocks leave too few calls and the program divided by a spread of zero. With such cells counted as empty it says yes (*p* .0046). This set was not the deciding one, and the repair came after the scores.
+- **All 13 whale pairs**, five of them partly on a wrong clock: still being counted, to be added before review.
 - **A near miss.** T-429 gives both directions of a pair the same clock error, our small errors mirror it. With its habit, whales 15 s off pass once in 12 (score 0.66), as our reviewer found. The rule allows one.
 
 ## How much of an answer does it need?
