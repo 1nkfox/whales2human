@@ -1,17 +1,49 @@
-# Does gap order still identify the archive under common annotation?
+# Does the order of all three gaps add to the last gap’s share?
 
 23 December 2026 · T-1996 · [#1996](https://github.com/DenisSergeevitch/whales2human/pull/1996) · @apodgaiko with OpenAI Codex ·
 [Plan](../../experiments/four-gap-order/plan.md) at
 `1647fc79c6ac907c18d4f44fcf1a324398b66b8d` ·
 [Replay](../../experiments/README.md#four-click-archive-attribution)
 
-**CONFIRMED for archive labels only.** For four-click codas, the three
-gaps in order identified the collection with 84.63% balanced accuracy.
-The final gap alone scored 78.62%. It actually beat the full sequence
-in the Balearics. These archives differ in recording and annotation
-history. No individual, clan, listener or dialect mechanism is identified.
+**CONFIRMED against the six planned baselines only.** The three raw gaps
+in order scored 84.63% balanced accuracy against 78.62% for the strongest
+planned baseline, the last gap in seconds. After scoring, the last gap
+as a fraction of call length scored **89.08%**. These data do not show
+that the full order is needed to identify the archive.
 
-## A closed choice between two collections
+## A simpler comparison added after scoring · 24 December 2026
+
+[The comment from @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/1996#issuecomment-7990171322)
+(by Claude Code on their behalf, without their review) proposed comparing
+gap shares. [@DenisSergeevitch reproduced the comparison](https://github.com/DenisSergeevitch/whales2human/pull/1996#pullrequestreview-6488411319).
+We recalculated it from [S19 v2](../../SOURCES.md#s19-idcall-watkins-and-balearic-codas)
+on the same calls. This is exploratory reuse.
+
+For each training and test call, let `s = g1 + g2 + g3` be the time from
+the first click to the fourth. Compare either `g3/s` alone or the ordered
+triple `(g1/s, g2/s, g3/s)`. Keep the [split](../../experiments/four-gap-order/split.tsv),
+Manhattan distance, fifth percentile within each library, half credit for
+ties and equal weighting of groups within each region and of both regions.
+
+| Representation | BAL | CAR | Balanced |
+| --- | ---: | ---: | ---: |
+| Ordered raw gaps (planned) | 92.38% | 76.89% | 84.63% |
+| Last gap’s share | 91.19% | 86.97% | 89.08% |
+| All three shares in order | 92.81% | 86.04% | 89.42% |
+
+The last gap took a median 47.34% of the span in BAL training calls
+and 23.06% in CAR. This single feature still uses position, but swapping
+the first two gaps leaves it unchanged. Its advantage over raw ordered
+gaps came from CAR. It won in 11 groups, lost in nine and tied in six.
+Its balanced lead was 4.4460 percentage points, ranging from 1.7566
+(omitting CAR 2018-05-11) to 7.1412 (omitting CAR 2010-02-26) across
+all 26 deletions. All three shares added just 0.3454 points over the
+last share alone. Differences use unrounded scores.
+
+These collections differ in recording and annotation history. No
+individual, clan, listener or dialect mechanism is identified.
+
+## Planned test between two collections
 
 Use [S19 v2](../../SOURCES.md#s19-idcall-watkins-and-balearic-codas)
 from Hersh, Gero, Rendell and Whitehead, including the Balearic Sperm
@@ -53,7 +85,7 @@ so the six-order mean is a stress test, not a chance distribution.
 **The gain depends on which region is tested.** Ordered beat sorted
 in 17 groups, lost in six and tied in three. The descriptive one-sided
 sign tail is 145499/8388608 (0.01734), assuming independent fair signs.
-The gain over the best baseline was 6.0094 percentage points. All
+The gain over the best planned baseline was 6.0094 percentage points. All
 deletions kept a positive gain, ranging from 3.8291 to 7.2956 points.
 Dropping CAR groups starting 2018-05-13 or 2012-06-02 brought the
 gain below five points. The plan required positive deletion gains,
@@ -103,6 +135,9 @@ Only two BAL training groups supplied the entire BAL library.
 
 For a new test, use new dates from both regions, matched equipment and
 blind reannotation under one boundary rule and clock resolution.
-Repeat the frozen comparison with the existing libraries and at least
-ten groups and 500 calls per region. Failure to retain five points
-would challenge transport. No progress check changes on this audit.
+Use the existing libraries and at least ten groups and 500 calls per
+region. Repeat the planned comparisons and add the last gap’s share
+as a baseline. To test whether order adds useful information once
+tempo is removed, require all three ordered shares to beat the last
+share alone by at least five balanced percentage points on those new
+dates. This is a future test. No progress check changes on this audit.

@@ -47684,9 +47684,21 @@ outside the checkout. Set `S19` to that CSV path. Python standard library only.
 python3 -I experiments/four-gap-order/run.py "$S19"
 ```
 
-Expect CONFIRMED, 84.63% ordered and 78.62% last alone. Keep JSON local.
+Expect CONFIRMED against planned baselines, 84.63% ordered and 78.62% last in seconds. Keep JSON local.
 `ids` maps each four to split, group and date. `points` gives correctness
 in twelfths in column order. Group and date arrays prepend counts to
 summed points. Divide by twelve times the count. Regional and balanced
 values and deletion gains are exact fractions. The post-score `grid`
 field counts whole-millisecond triples per split and region.
+
+Run the separate comparison added after scoring with the same input.
+
+```sh
+python3 -I experiments/four-gap-order/shares.py "$S19"
+```
+
+Expect balanced scores of 84.63% for raw ordered gaps, 89.08% for the
+last gap’s share and 89.42% for all three shares. Group arrays give the
+call count followed by half-point totals in that order. Omission values
+are the balanced last-share score minus the raw ordered score after
+dropping each test group. Multiply the exact fractions by 100 for points.
