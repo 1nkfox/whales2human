@@ -2,7 +2,7 @@
 
 [Result](../../theories/current/hump-heart.md) · [Plan](plan.md) · [Saved output](results/)
 
-Python 3.11 or newer with NumPy and SciPy. Inputs: a folder with the files `mn*prh.mat` of [S2474H](../../SOURCES.md#s2474h-humpback-tags-of-the-antarctic-peninsula), checksums in [inputs.sha256](inputs.sha256), and the files `sw*prh*.mat` of [S06](../../SOURCES.md#s06-depth-and-posture) for the tags without a whale.
+Python 3.11 or newer with NumPy and SciPy. Inputs: a folder with the files `mn*prh.mat` of [S2474H](../../SOURCES.md#s2474h-humpback-tags-of-the-antarctic-peninsula), each from the folder of its tag, checksums in [inputs.sha256](inputs.sha256), and the files `sw*prh*.mat` of [S06](../../SOURCES.md#s06-depth-and-posture) for the tags without a whale.
 
 ```sh
 E=experiments/hump-heart
