@@ -191,4 +191,4 @@ def main():
             q, x = sets[i]; big = max(np.unique(q['unit']), key=lambda u: abs(x[0][q['unit'] == u].sum() - x[1][q['unit'] == u].sum()))
             line('without ' + big, sets, keep=lambda q, big=big: q['unit'] != big)
 
-main()
+if __name__ == '__main__': main()
