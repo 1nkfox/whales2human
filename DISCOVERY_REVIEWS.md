@@ -268,6 +268,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1794](https://github.com/DenisSergeevitch/whales2human/pull/1794). No discovery changed and the progress bar is unchanged. [Calls broken off and started again](theories/failed/slips.md): not shown.*
 
+*Reviewed 2026-12-23 in [#2016](https://github.com/DenisSergeevitch/whales2human/pull/2016) by @SeiOkami. No discovery changed and the progress bar is unchanged. The [T-1765 motif agreement audit](theories/current/gulf-motif-agreement.md) is inconclusive: 6/7 matched pairs agreed for motif and control, with only 7 pairs across 3 hours.*
+
 *Reviewed 2026-12-23 ([#2113](https://github.com/DenisSergeevitch/whales2human/pull/2113)). No discovery changed. [Does an unfamiliar call come back the same day?](theories/current/odd-calls.md) finds twins for 19.2% of unfamiliar Pacific calls against 10.0% for simulated slips, just short of the planned margin, which a literal reading of the plan would pass. Two other tables under a second plan: the Caribbean and western Atlantic calls repeat the lead, mostly through places recorded on one date and calls at another speed, the Mediterranean does not. No finding used this idea. The listener stage remains open.*
 
 2026-12-23 · @weals-theater · [#1922](https://github.com/DenisSergeevitch/whales2human/pull/1922) · No discovery changed. [Caribbean click patterns ranked recordings alike on 55.41% of date-balanced comparisons](theories/current/caribbean-orders.md). The survey transfer uses relative gap patterns as a proxy for assigned types and cannot identify a recipient.
