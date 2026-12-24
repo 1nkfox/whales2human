@@ -257,6 +257,19 @@ python3 -I experiments/s429c-paired-pause-synchrony/check.py --data-dir "$D" --s
 
 Expect `VERDICT: NOT_SUPPORTED`, `8,235` bins (`8` dates, incl. `2,373` from sonar-exposed `sw19_241`), primary `pause_A(k)` `+0.309%` (`p_date=0.2578`, `p_shift=0.1756`), concurrent `k+1` `+1.000%` (`p_date=0.1875`), strictly-future `k+2` `+0.954%` (`p_date=0.0703`), post hoc excl. `sw19_241` (`5,862` bins, 7 dates): `-0.019%` / `+0.127%` / `+0.126%`, and `check.py PASSED` (`7` evaluations, max abs diff `2.154e-14 < 1e-9`).
 
+## T-2680 · Within-bout coda tempo drift and inter-coda gap coupling on single wearers (S19A)
+
+[Results](../theories/failed/coda-bout-tempo-drift.md) · [Plan](coda-bout-tempo-drift/plan.md) · [Scorer](coda-bout-tempo-drift/score.py) · [Independent stdlib check](coda-bout-tempo-drift/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `S19A.csv` and `DominicaCodas.csv` in `$D`:
+
+```sh
+python3 -I experiments/coda-bout-tempo-drift/score.py --self-test
+python3 -I experiments/coda-bout-tempo-drift/score.py --data-dir "$D" --json-out "$D/t2680.json"
+python3 -I experiments/coda-bout-tempo-drift/check.py --data-dir "$D" --score-json "$D/t2680.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `84` bouts / `834` codas (`14` dates, after post-scoring `DD-MM-YYYY` fix and excluding both copies of cross-tag duplicates), `P1` `b_date=+0.0120` (`p_date=0.4570`, `p_perm=0.0819`), `P2` `rel=+2.481%` (pooled `+0.304%`, `p_date=0.8567`, `p_shift=0.0319`), `G2` (`dt<=10s`) `P2` `-6.087%` (`7/14` dates), and `check.py PASSED` (`7` evaluations, max abs diff `1.048e-13 < 1e-9`).
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
@@ -28966,6 +28979,29 @@ in 0 and 2 cases. In the local file, minute 1 is the first sample
 of tag a or the top panel, and role indices 0, 1, 2 denote a/b/c
 or the top, middle and bottom panels.
 
+## Which gap the eastern whales changed
+
+[Page](../theories/current/which-gap.md) · [Plan](which-gap/plan.md) · [Second plan](which-gap/plan-2.md) · [Third plan](which-gap/plan-3.md) · [Saved output](which-gap/results/)
+
+Python 3.11 or newer. `check.py` needs NumPy. Inputs: the analysed codas of [S782M](../SOURCES.md#s782m-mediterranean-dialects), and for the counts of close triples [S02](../SOURCES.md#s02-pacific-codas), `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues) and [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas). The programs refuse other files.
+
+```sh
+curl -fLsS https://osf.io/download/hvj6k/ -o "$D/S782M.csv"
+E=experiments/which-gap
+python3 -I $E/score.py "$D/S782M.csv"
+python3 -I $E/two-forms.py "$D/S782M.csv"
+python3 -I $E/after.py "$D/S782M.csv" "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv" "$D/IDcallR_SpermWhaleCodas.csv"
+python3 -I $E/inside.py "$D/S782M.csv"
+python3 -I $E/clusters.py "$D/S782M.csv"
+python3 -I $E/longer.py "$D/S782M.csv"
+python3 -I $E/last-year.py "$D/S782M.csv"
+python3 -I $E/elsewhere.py "$D/S782M.csv" "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv"
+python3 -I $E/by-chance.py "$D/pacific_coda_data.csv" "$D/DominicaCodas.csv"
+python3 -I $E/check.py "$D/S782M.csv" "$D/pacific_coda_data.csv"
+```
+
+Expect R 0.339 (0.280 to 0.423), 0.303 (0.263 to 0.348) for the close calls of the east alone, a pause of 94 ms by the rule between western groups and 183 ms by type 43 inside them against 201 ms seen, p close to .05 for the longer calls, and 62 calls of the clan RI with median gaps 29, 33 and 194 ms. Each takes less than half a minute.
+
 ## Locating a missing click
 
 [T-780 report](../theories/failed/splice-slot.md) · [Plan after initial screening](splice-slot-plan.md)
@@ -52835,6 +52871,24 @@ python3 -I experiments/dolphin-buttons/after_reviews.py "$D/table.csv"         #
 ```
 
 `score.py` stops if the SHA-256 of the table differs. Expect `Q1 same block | 3.14 | 1.87 to 5.29`, `Q3 success against near miss | 2.02 | 1.23 to 3.34` and `VERDICT yes`. The second row of the score, `Q2 | 1.92`, is reported but its reading is withdrawn. Fixed seeds, no manual step.
+
+## Jackdaw clock
+
+[T-2682](../theories/current/jackdaw-clock.md) · [plan](jackdaw-clock/plan.md) · [program](jackdaw-clock/score.py), [on invented sound](jackdaw-clock/synthetic.txt), [score](jackdaw-clock/output.txt) · [after the score](jackdaw-clock/posthoc.py), [output](jackdaw-clock/posthoc.txt) · [second count by the same agent](jackdaw-clock/recount.py), [output](jackdaw-clock/recount.txt) · [recount by a second agent](jackdaw-clock/check.py), [output](jackdaw-clock/check.txt) · [corrections after its review](jackdaw-clock/matched.py), [output](jackdaw-clock/matched.txt). Python 3.14, standard library only. Input: four files of [S2682J](../SOURCES.md#s2682j-jackdaw-roosts), 9 MB, kept outside this repository.
+
+```sh
+for f in 33904016:allpsde 33903989:deptime2 33903992:deptime2first 33904007:playbacks; do
+  curl -fsSL "https://ndownloader.figshare.com/files/${f%%:*}" -o "$D/${f#*:}.txt"
+done
+python3 -I experiments/jackdaw-clock/score.py synth "$D" 7 2 0 600 0.9   # = synthetic.txt, about 3 minutes
+python3 -I experiments/jackdaw-clock/score.py score "$D" 0.9             # = output.txt, seconds
+python3 -I experiments/jackdaw-clock/posthoc.py "$D"                     # = posthoc.txt, under 1 minute
+python3 -I experiments/jackdaw-clock/recount.py "$D"                     # = recount.txt, seconds
+python3 -I experiments/jackdaw-clock/check.py "$D"                       # = check.txt, seconds
+python3 -I experiments/jackdaw-clock/matched.py "$D"                     # = matched.txt, about 2 minutes
+```
+
+`score.py` stops if one of its three files differs. Expect `PRIMARY same clock: log odds of leaving next per 10 dB/h 0.55 (-0.24 to 1.33) p=0.0751` and `VERDICT UNDECIDED`. In `S2` of the score and in `H1` the departure is a mixed pair, see [the corrections](jackdaw-clock/plan.md#corrections-after-the-review-24-december-2026). Fixed seeds, no manual step.
 
 ## Dive lead
 
