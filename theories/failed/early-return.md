@@ -71,6 +71,31 @@ The original forecast gained on 7 of 12 groups. Dropping each scored group with 
 
 The early gain over context remained, with +.001413 to +.002792 dropping one scored group at a time. The early forecast also beat future sound here (.232114 vs .234312). This passes the narrower depth check while still missing the original gain required over B. Coverage at depth is uncertain.
 
+## Does a gap before a click identify the start in time?
+
+**The gap identified most marked openings. The comparison of forecasts was inconclusive.** We chose this [follow-up](https://github.com/Shalimov04/whales2human/blob/b664309244cbd8389e59c3c9bdd6cc1c3b2bad3e/experiments/early-return-plan.md#can-a-break-in-pooled-marks-stand-in-for-the-opening) after seeing the first 300 ms results. Inspired by [#2178](https://github.com/DenisSergeevitch/whales2human/pull/2178), drop the labels from the recent clicks. Take the first mark of the last second. Did it follow half a second without a mark (R)? Compare the previous half second instead (D). Of 1,070 windows with a mark, 605 contained an outside opening. R caught 566, missed 39 and raised 10 false alarms. D caught 547, missed 58 and raised 126 false alarms. These are decisions and annotations. We still assume the availability of individual marks and earlier labelled history.
+
+| Before the first recent mark | Early starts / decisions |
+| --- | ---: |
+| Both half seconds clear | 104 / 536 |
+| Only the immediate half clear | 1 / 40 |
+| Only the older half clear | 7 / 137 |
+| Neither clear | 22 / 357 |
+
+The flags disagreed 177 times across 11 groups but **only eight** had an early return, below 20 required. Of the disagreements 108 came from 2 March. Keep all 5,642 rows and fit the same models. P adds recent presence, count and ages of first and last mark to context. V requires two more distinct marks by issue after the break. O uses the actual opening label.
+
+| Early forecast | Log loss | Brier |
+| --- | ---: | ---: |
+| P | .235459 | .068083 |
+| P + immediate break R | .235225 | .068116 |
+| P + older break D | .235536 | .068144 |
+| P + corroborated break V | .235289 | .068006 |
+| P + labelled opening O | .234624 | .068004 |
+
+All 12 R coefficients were positive. The mean gain over B was .000961 (wanted .001). Only five groups improved over P. Dropping one group's scores at a time gave gains over P of −.000013 to +.000496. Refitting without 2 March gave −.000359. Moving sensor inputs back a second gave +.000535. At sw061b line 384 plus 4 s from the end, the loss on an early return rose from 2.353 for P to 2.931 with R.
+
+We [then asked](https://github.com/Shalimov04/whales2human/blob/c5a60b2a0d2668de0d4a63220f2231b35a5d402f/experiments/early-return-plan.md#which-opening-labels-actually-buy-the-difference) where the .000602 advantage of P+O over P+R came from. Only 22 missed openings lacked three clicks from a single recent outside start by issue. Two were followed by early returns. Their contribution was **.000031**, about 5% instead of the predicted half. Across single group deletions it ranged from −.000001 to +.000035. The 17 remaining misses contributed .000008 and the 10 false alarms .000211. The largest individual cost on a disagreement came at sw061b line 975 plus 2.5 s, 3.622 with R versus 2.844 with O. Even on 5,593 agreements the models differed by .000351 overall because the fitted coefficients changed. All contributions retain the full group denominators. The separate calculation agreed on all counts and reproduced individual log losses within .000003.
+
 ## Limits and checks
 
 These are reused [Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment) marks and [Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues) dates from Gero and the Dominica Sperm Whale Project with [Jacobs et al. S06 v2](../../SOURCES.md#s06-depth-and-posture) motion and [@yesetsissenov's wear estimates](../../SOURCES.md#s1821w-wear-estimates). A pools outside voices. A tag records arrivals, with no guarantee of caller identity, distinct sources or hearing. The full coda may contribute to a role assignment. Tag processing, missed first clicks, selection of whole exchanges, preparation and shared circumstances can all affect the comparison.

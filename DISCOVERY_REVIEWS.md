@@ -3611,4 +3611,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · [#2121](https://github.com/DenisSergeevitch/whales2human/pull/2121) · No discovery changed. The [quiet-direction audit](theories/failed/quiet-sectors.md) reused selected pairs and missed faint planted trains. It cannot establish a response by an identified whale. The progress bar stays unchanged.
 
-2026-12-24 · @Shalimov04 · [#2541](https://github.com/DenisSergeevitch/whales2human/pull/2541) · No discovery changed. [The 300–800 ms forecast](theories/failed/early-return.md) lost to B alone. The later check of earlier starts missed the gain requirement on reused dates. No listener check passed.
+2026-12-24 · @Shalimov04 · [#2541](https://github.com/DenisSergeevitch/whales2human/pull/2541) · No discovery changed. [The 300–800 ms forecast](theories/failed/early-return.md) lost to B alone. The later check of earlier starts missed the gain requirement on reused dates. The two gap flags disagreed on only eight early returns. No listener check passed.
