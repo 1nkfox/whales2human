@@ -9,7 +9,7 @@ Both comparisons fixed in advance see nothing (p = .69 and .68). Knowing the hea
 **Corrected 24 December 2026 after review.** The first version of this page called a habit of three quarters or more unlikely. That rested on faulty made-up worlds and is withdrawn.
 Its forecast also used later hunts of the same day. The slope, both p and the verdict have not changed. [What changed and why](../../experiments/head-start/amendment.md).
 
-**What it does not test.** Whether the listener heard the companion. And a reaction to the *silence* itself, [T-1229](../current/companion-stop.md)'s question, stays open if it is rare or adds only a minute or so.
+**What it does not test.** Whether the listener heard the companion. And a reaction to the *silence* itself, [T-1229](../current/companion-stop.md)'s question, stays open.
 
 @venglov with Claude · [#2528](https://github.com/DenisSergeevitch/whales2human/pull/2528)
 · [plan and definitions](../../experiments/head-start/plan.md)
