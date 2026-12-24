@@ -4629,3 +4629,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2682](https://github.com/DenisSergeevitch/whales2human/pull/2682) · No discovery changed and the progress bar is unchanged. [Jackdaw clock](theories/current/jackdaw-clock.md): in jackdaws, whose calls are known from playbacks to bring the departure forward, 30 mornings of listening do not settle whether calling forecasts leaving once all mornings are read over the same minutes before sunrise (log odds 0.55, −0.24 to 1.33, p .075). A check of our own method on another species.
 
+2026-12-24 · [#2687](https://github.com/DenisSergeevitch/whales2human/pull/2687) · No discovery changed and the progress bar is unchanged. [Minke whales and a distant neighbour's call](theories/current/boing-answer.md): the planned test is undecided (0.96 times the usual calls, 0.90 to 1.00). A wait of slow callers after the sound arrives was found only after the score, on the same data. Another species, and nothing about sperm whales follows.
+
