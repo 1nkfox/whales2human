@@ -10,7 +10,7 @@ import numpy as np
 from scipy.io import loadmat
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import reversed_gaps, source, template, vector  # noqa: E402
+from score import reversed_gaps, source, template, vector
 
 DAYS = (
     ("sw14_106a", "sw14_106b"),
@@ -78,7 +78,7 @@ def check(path, digest):
             raise ValueError(path.name)
 
 
-def main(table, folder):
+def inputs(table):
     if not __debug__:
         raise RuntimeError("Enable assertions for the sample checks")
     check(Path(table), source.edge.SHA256)
@@ -102,6 +102,22 @@ def main(table, folder):
         tag: tag + "d" if tag == "sw16_134a" else tag for day in DAYS for tag in day
     }
     clicks = source.next_click.read(table, aliases.values())
+    return {tag: clicks[name] for tag, name in aliases.items()}, bounds, pins
+
+
+def record(tag, folder, clicks, bounds, pins):
+    rate, ext = (12.5, 13) if tag == "sw16_134a" else (10, 10)
+    path = Path(folder) / f"{tag}prh{ext}.mat"
+    check(path, pins[path.name])
+    raw = loadmat(path, variable_names=["A", "M", "fs"], squeeze_me=True)
+    assert raw["fs"] == rate and raw["A"].shape == raw["M"].shape
+    print(tag, end=" ")
+    early, late = blocks(clicks[tag], *bounds[tag])
+    return raw, rate, early, late
+
+
+def main(table, folder):
+    data = inputs(table)
     scores, all_rows = {}, []
     print(
         "Each triple: true, -17, +17. Reversal: A, M, length of M, direction of M. Adjacent: A, M."
@@ -109,13 +125,7 @@ def main(table, folder):
     for day in DAYS:
         rates = []
         for tag in day:
-            rate, ext = (12.5, 13) if tag == "sw16_134a" else (10, 10)
-            path = Path(folder) / f"{tag}prh{ext}.mat"
-            check(path, pins[path.name])
-            raw = loadmat(path, variable_names=["A", "M", "fs"], squeeze_me=True)
-            assert raw["fs"] == rate and raw["A"].shape == raw["M"].shape
-            print(tag, end=" ")
-            early, late = blocks(clicks[aliases[tag]], *bounds[tag])
+            raw, rate, early, late = record(tag, folder, *data)
             if min(len(early), len(late)) < 20:
                 print("  abstain")
                 continue
