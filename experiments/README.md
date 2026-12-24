@@ -50207,6 +50207,20 @@ equal-group losses .415654329 and .415784627. The checker reconstructs
 the cases and losses at each clock shift and validates the 15 common
 keys. Keep the case lists and fitted model outputs private.
 
+
+## T-1663 follow-up · Unit-held versus date-held type recovery
+
+[Result](../theories/failed/unit-date-transfer.md) · [Plan](dominica-unit-date-transfer/plan.md) · [Scorer](dominica-unit-date-transfer/score.py) · [Independent check](dominica-unit-date-transfer/check.py)
+
+Across 3,197 eligible five-click S01 codas in 82 unit/date cells, date-balanced macro type-recovery accuracy was 98.7825% for `date_held` and 98.8372% for `unit_held` training (paired difference −0.0547 percentage points; 95% date bootstrap −0.8496 to +0.5137 points). The result is inconclusive: no same-unit advantage was demonstrated, which is not evidence of equivalence. The high accuracy ceiling and 26 changed predictions leave little power. All five classes were supported in all folds. This is exploratory catalogue-label recovery, not independent validation or population transfer. The output field names were corrected to identify the two held-out arms; numeric results and the metric definition are unchanged. Post-score sensitivities are documented separately and were not used to alter the frozen comparison.
+
+```text
+python -I experiments/dominica-unit-date-transfer/score.py ../private/DominicaCodas.csv
+python -I experiments/dominica-unit-date-transfer/check.py ../private/DominicaCodas.csv
+```
+
+`date_scores.csv`, `unit_scores.csv`, and `summary.json` contain aggregate results only. S01's separate table license is unclear; no source rows are redistributed.
+
 ## T-1420 · Click gaps and dive boundaries
 
 The [boundary audit](dive-boundary-feasibility/README.md) compares 120 s and 480 s gaps on the same [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) opportunities. Read the [frozen plan](dive-boundary-feasibility/plan.md) for the conditional speed bound. With both pinned inputs available, run `python -I -X utf8 experiments/dive-boundary-feasibility/score.py /path/to/clall.txt /path/to/ListOfTagsUsed.txt`. The independent `check.py` accepts the same arguments. Expect 21 of 670 original boundaries contradicted under the stated envelope versus zero at 480 s on the same denominator.
