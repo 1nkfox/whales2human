@@ -14796,6 +14796,19 @@ python3 -I experiments/ending_2005_2012.py --input "$D/S01/DominicaCodas.csv" --
 ```
 
 Expect 153 eligible, 11 issued, 11/11 hits, matched 8/8 vs 8.00 pooled (3/3 vs 3.00 for the historical window), the year-window split (historical 2005–2012: 110 / 6 / 6; other years: 43 / 5 / 5; pooled: 153 / 11 / 11), and a ceiling table showing only 9–10-click codas (112 nine-click, 41 ten-click). The `--s82r` path needs openpyxl; without it the script parses the dates day-first, which gives the same result because S82R confirms the DD/MM/YYYY convention.
+
+## T-93 · Source integrity audit (S01 vs S82R)
+
+[Page appendix](../discoveries/ending-2005-2012.md#appendix-2026-12-23-exploratory-the-length-matched-old-sample-test-is-structurally-impossible-on-these-two-releases) · [Script](t93_source_integrity.py)
+
+**Exploratory audit** (no plan preceded it). Proves the requested length-matched (≥12 clicks) 2005–2012 old-sample test is structurally impossible on these two releases, and flags source-integrity issues found while auditing: the public DominicaCodas.csv schema (ICI1..ICI9) caps every row at 10 clicks; the S82R `allcodas` sheet confirms zero rows ≥11 clicks for 2005–2012 (11–54-click codas exist only in 2014–2016; 2007's maximum is 6 clicks). Caveat: the two tables share all 8,719 S01 keys (DC-only: 0), so they are one collection released twice, not independent sources. 48 of the 8,878 keyed S82R rows (all 2014–2016) contain sub-millisecond (<1 ms) inter-click intervals that are physically impossible as real clicks; the public DC file also carries 10 such rows, so the warning covers both files. 26 of the 27 DC-vs-S82R nClicks mismatches are explained by exactly these rows (the exception is key 8315); 159 S82R-only keys are all ≥11 clicks, 2014–2016. The script checks all three input SHA-256 digests and reproduces the W01 opening screen unchanged.
+
+```sh
+python3 experiments/t93_source_integrity.py --dc "$D/S01/DominicaCodas.csv" --s82r "$D/S82R/Results.xlsx" --dialogues "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect: dialogues SHA-256 `1856c8bf…215da2`; DC schema cap (ICI1..ICI9, max 10 clicks, zero rows ≥11 in 2005–2012) plus the 10 DC rows with genuine sub-ms intervals (keys 5092, 5111, 5528, 6319, 6371, 6627, 6629, 7497, 8078, 8305; 2014: 1, 2015: 8, 2016: 1; zero in 2005–2012); S82R per-year table on keyed rows only (8,878 keyed; 10 blank-key trailing rows dropped; 2005–2012 all max 10 except 2007 max 6, zero ≥11; 2014–2016 has 11–54 clicks); 48 sub-ms rows (2014: 4, 2015: 41, 2016: 3; range 1.00e-07..9.07e-04 s, median 2.30e-06 s over 71 intervals); 27 DC-vs-S82R nClicks mismatches, 26 of 27 explained by sub-ms rows (S82R always higher: +1×18, +2×7, +3×1, +7×1), the exception being key 8315 (DC 4 vs S82R 6, one sub-ms gap, the other removed gap 9.55 ms); shared keys 8,719 (DC-only: 0); 159 S82R-only keys, all ≥11 clicks, all 2014–2016 (2014: 16, 2015: 137, 2016: 6); dialogue table: 11 rows with sub-ms intervals, only 1 passes the W01 opening screen as released (sw106a004_30827, 0.907 ms gap at 0-based index 17, trigger on a real ≥100 ms gap), launch figures hold only for the file as released; sensitivity section [7]: sub-ms removed gives eligible 120 vs 115, hits 75/78 vs 71/74 (newly eligible by tag: sw061b +2, sw085a +3).
+
 ## T-1158 Updating opening forecasts
 
 [Report](../theories/failed/opening-updates.md) · [Plan](opening-updates-plan.md) · [Date summaries](opening-updates.csv) · [Script](opening-updates.py)
@@ -16704,6 +16717,38 @@ Its `--stays` lists single stays from an unlicensed table: keep that output loca
 
 The plan overlooked a depth record of the same archive, `sw15_061cprh10.mat` (SHA-256 `be609b63d2a8ba9a4d7e23b41a7eacd070009fd6d3e4eaf0a24536f62df9caa2`).
 Linked into the same folder it makes `surface_time.py --score` give 59 stays, 0.35 and p = .053 and .166.
+
+## Paired descent pace
+
+[T-2126 · Result and counterexample](../theories/failed/paired-descent-pace.md) · [Plan](paired-descent-pace/plan.md) · [Implementation notes](paired-descent-pace/conventions.md) · [Post-score challenges](paired-descent-pace/challenge.md) · [Movement plan](paired-descent-pace/movement-plan.md) · [Depth and clock audit](paired-descent-pace/depth-audit.md) · [Full comparison](paired-descent-pace/movement-result.md) · [Regional control after review](paired-descent-pace/region-plan.md)
+
+Set `D` to a folder outside the checkout. Save Tiago A. Marques and the tag teams' [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `$D/clall.txt` from “Related Files” in the [f35af43 supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd). No need to run the R code. In `$D/S06` put the ten Jacobs et al. [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files for sw14_119a/b, sw15_061b/c, 078a/b, 090a/b and 091a/b from [this manifest](same-depth/inputs.sha256). Keep the original names. All files checked by SHA-256. No manual caller decisions.
+
+Run from the repository root with Python 3.12.16 or 3.14.6, NumPy 2.5.5 and SciPy 1.18.1. The first command needs only the standard library and click table if you omit `--pressure "$D/S06"`. Use `--cases` for local one-based opening locators, predictions, targets and every miss. Keep this output private.
+
+```sh
+python -I experiments/paired-descent-pace/score.py "$D/clall.txt" --pressure "$D/S06" --cases
+python -I experiments/paired-descent-pace/verify.py "$D/clall.txt"
+python -I experiments/paired-descent-pace/challenge.py "$D/clall.txt" "$D/S06"
+```
+
+Expect `overall 61 8 25 0 36 80.716405 75.499658 69.649401 70.513610 -0.864210` (cases, dates, wins, ties, misses, four errors and gain in metres). The independent reconstruction should match all 61 cases, both hindsight minima (69.31067 and 62.98442 m) and 148 decisions after changing later marks. The final command gives 82.177915 m for the curve trained outside linked dates and 56 stable cases under both clock shifts.
+
+For the follow-up use the same `clall.txt`. Only `depth_check.py` needs pressure. For that command add the five [S06 v2 files](overlap-turn.sha256) for sw14_106a/b, sw14_114b and sw15_100a/b to `$D/S06`. No new decisions by hand. Same Python and packages. To check the nominal Dominica offsets independently, take the unique TagOnTime per Tag in [S19A](../SOURCES.md#s19a-retagged-deployment), subtract a from b on sw106, sw114 and sw100. Expect 12898, 4286 and 2751 s. Name gives SOPH on sw114a and sw100b. This metadata check does not enter the code.
+
+```sh
+python -I experiments/paired-descent-pace/movement.py "$D/clall.txt" --cases
+python -I experiments/paired-descent-pace/check_movement.py "$D/clall.txt"
+python -I experiments/paired-descent-pace/depth_check.py "$D/clall.txt" "$D/S06"
+python -I experiments/paired-descent-pace/path_check.py "$D/clall.txt"
+python -I experiments/paired-descent-pace/region.py "$D/clall.txt"
+```
+
+Expect 61/61 and 33/35 outcomes. Adding movement to recent depth changes error from 71.647216 to 69.649401 m and 72.681752 to 76.113521 m respectively. The second program checks the substitutions and 148 and 100 truncated decisions. The third gives 54 and 19 comparable smooth paths and one candidate history match in the extra group. The fourth finds minimum clock adjustments of 100 and 283 ms on a 1 ms grid, zero changed assignments. Keep case output local.
+
+The final command compares B alone, a regional average and A's recent depth. It withholds the entire date. Look under “all openings” and “both sets” for Dominica. Expect 80.76 / 76.15 / 76.79 m on the original dates and 92.13 / 83.08 / 81.57 m on the extra dates. The scored-only comparison uses other targets in the same set and gives 71.06 and 90.22 m for the regional mean. The independent reader in check_movement.py repeats both controls, plus 84 earlier-clock cases with inclusive 2 ms matching and 87 with strict matching. To check social links, compare Unit and Name by Tag in the pinned S19A table for 061/106, 114/100, 119/091 and 078/090.
+
+The [timing limitation](paired-descent-pace/arrival-result.md) applies to these forecasts. The full acoustic audit, executable and audio inputs are separate in [#2608](https://github.com/DenisSergeevitch/whales2human/pull/2608).
 
 ## A companion's last hunt
 
@@ -37435,6 +37480,25 @@ grep '^secondary . 0' "$D/other.log"
 
 Expect 3,949 identical case lines across controls and shifts. Columns give deletion flag, shift of B in seconds, A tag, decision in nominal ns from midnight, outcome (0 B first, 1 A first, 2 neither or tie) and losses for B, context and gap. Score gives deletion, shift, day, total, three counts and three mean losses. Retained gives shared decisions and how many outcomes changed. Expect 256 and 356 observed returns at zero shift and losses .62336140 and .77286527 with gap. The second implementation independently parses the tables, finds run boundaries and containing trains, uses augmented least squares and a bisection projection. Secondary rows add the constant before the three fitted losses. Endpoint 2 is order, 3 is B ending and 4 is A ending. The last two and the constant were added after primary scoring.
 
+## Earlier whales or instruments
+
+[Page](../discoveries/whales-or-instruments.md), [plan](instruments/plan.md). **From the tables**, two minutes, and ten more for the two planted checks of the course on four cores, with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/instruments
+python3 forecast.py hours-other.csv pace-other.csv course-other.csv
+python3 after.py hours-other.csv pace-other.csv course-other.csv
+python3 again.py hours-other.csv pace-other.csv course-other.csv
+python3 forecast.py hours-2018-2019.csv pace-2018-2019.csv course-2018-2019.csv planted
+python3 planted_course.py hours-other.csv course-other.csv
+python3 by_place.py hours-other.csv course-other.csv
+python3 figure.py test.txt instruments.png
+```
+
+The first command is the planned test. Expect "earlier whales beyond all instruments" **-24.8% (-48.2% to +10.6%)** for pace and **-16.0% (-26.0% to -5.5%)** for course ([output](instruments/test.txt), [2018-2019](instruments/development.txt)). The second gives the readings named in the plan and the likeness by angle ([output](instruments/after.txt), [2018-2019](instruments/after-development.txt)). The third asks whether it is the same whale again: +0.1% with earlier whales that this one comes from behind ([output](instruments/again.txt)). `behind.py` shows that a company that swims on gives the same ([output](instruments/behind.txt)). The fourth plants effects of the instruments ([output](instruments/planted.txt)). `python3 trees.py hours-other.csv pace-other.csv course-other.csv` needs scikit-learn ([output](instruments/trees.txt), [2018-2019](instruments/trees-development.txt)).
+
+The tables of hours keep only what the forecasts need, 4 hours before a whale and the hours a day before it. **From the archive:** `python3 echosounder.py out.csv hat17 vac17 hat19 vac19` streams 100 GB and takes about 15 minutes. `python3 checksums.py hours-other.csv out.csv` reads only the 3,977 files behind the table, 13 GB in two minutes, checks that each gives its line and writes [their SHA-256](instruments/inputs-sha256.csv). The full tables give the same scores. The whales come from `far.py` and `pace.py` of [#1782](https://github.com/DenisSergeevitch/whales2human/pull/1782), [#1976](https://github.com/DenisSergeevitch/whales2human/pull/1976) and [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978). No step needs a manual decision.
+
 ## Repeat registration in other areas
 
 [T-782 plan](typeexpiry-plan.md) · [Report](../theories/current/typeexpiry.md).
@@ -49112,6 +49176,14 @@ python experiments/whalers_limits.py "$D"            # one opening, part of the 
 ```
 
 Expect b = +0.5739 [+0.2772, +0.8026] and `the decline holds`. `whalers_limits.py` gives b +0.374 [-0.225, +0.677] without the grounds first sighted in 1822.
+
+## T-2168 Mediterranean one-way sharing
+
+[Result](../theories/current/med-asymmetry.md) · [Plan](med-asymmetry/plan.md) · [Expected output](med-asymmetry/output.txt)
+
+Input, commands and run times are in [med-asymmetry/REPLAY.md](med-asymmetry/REPLAY.md). It needs one table of [S782M](../SOURCES.md#s782m-mediterranean-dialects), kept outside the checkout and checked against [input.sha256](med-asymmetry/input.sha256). The first program and the controls use NumPy and pandas; the second program uses the standard library only. About two and a half minutes in all. No manual steps.
+
+Expect `D = +0.155844`, `373,320 of 4,457,400`, `p = 0.083753` and `borderline` from both programs, then `shared 291` and `differences: 0`.
 
 ## Voice quorum
 
