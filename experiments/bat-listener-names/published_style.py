@@ -54,7 +54,7 @@ class One:
 
 r, g, V = load(sys.argv[1], sys.argv[2]); mode = sys.argv[3] if len(sys.argv) > 3 else ""
 ubm = background(V); cal = np.array([x["caller"] for x in r]); ctx = np.array([x["context"] for x in r]); par = np.array([x["partner"] for x in r])
-if mode == "all": ctx[:] = "all"
+if mode == "all": ctx = np.array(["all"] * len(r))
 tot = []
 for c in np.unique(cal):
     for s in np.unique(ctx[cal == c]):
