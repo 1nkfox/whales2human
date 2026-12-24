@@ -2081,6 +2081,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-2206 · Recentring on a local peak changed 12 catalogue decisions](id-localpeak.md)
+
 [T-2195 · Dropping each pulse versus confidence alone](id-pulseguard.md)
 
 [T-2180 · Ranking acoustic peaks before suppression](id-clickrank.md)
