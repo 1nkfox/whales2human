@@ -20,13 +20,16 @@ EC2 = ["15", "16", "4", "5", "K", "P", "X"]
 SPLITS, WORLDS = 40, 200
 
 
-def days_table(path):
-    """Mean of the logs of the three measures by family, date and number of clicks, with 3 calls or more."""
+def days_table(path, names=EC2, merge=()):
+    """Mean of the logs of the three measures by family, date and number of clicks, with 3 calls or more.
+
+    names: families to keep. merge: families to count as one group, called EC1."""
     if hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest() != SHA:
         sys.exit("unexpected S28V version")
     d = pd.read_excel(path, sheet_name="FULL")
     d["group"] = d.FVUnit.astype(str)
-    d = d[d.group.isin(EC2) & d.NumClicks.between(4, 10)].copy()
+    d = d[d.group.isin([*names, *merge]) & d.NumClicks.between(4, 10)].copy()
+    d.loc[d.group.isin(merge), "group"] = "EC1"
     d["day"] = [f"{y:04d}-{m:02d}-{k:02d}" for y, m, k in zip(d.Year, d.Month, d.Day)]
     parts = []
     for n in s.LENGTHS:
