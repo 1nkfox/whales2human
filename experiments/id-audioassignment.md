@@ -6,7 +6,7 @@ The [planned](id-audioassignment-plan.md) assignment cancels a fixed additive pr
 
 ## How support contracts
 
-Both the 231-clip screen and audioscreen ed615e7cd on 8,719 S01 rows exclude only clips 171 and 190. The same 2,656 of 2,955 audiolink triples survive. Reversing reference order for another same-day query leaves 702 quadruples. Distinct PCM components leave 640, then the joint duration limit leaves 485 with 13 later clips. The shared results appear once as bank. Every quartet touches at least one component bearing multiple catalogue labels. Excluding these leaves zero.
+Both the 231-clip screen and audioscreen d85428cce on 8,719 S01 rows exclude only clips 171 and 190. The same 2,656 of 2,955 audiolink triples survive. Reversing reference order for another same-day query leaves 702 quadruples. Distinct PCM components leave 640, then the joint duration limit leaves 485 with 13 later clips. The shared results appear once as bank. Every quartet touches at least one component bearing multiple catalogue labels. Excluding these leaves zero.
 
 | Earlier date in 2005 | Later date | Labels | Quartets | Profile correct |
 |---|---|---|---:|---:|
@@ -19,8 +19,8 @@ Weight date pairs equally, then label pairs, then component quartets. Removing F
 
 ## Replay
 
-[Code](id_audioassignment.py) · [Coverage](id-audioassignment-support.csv) · [Assignments](id-audioassignment-quartets.csv) · [Weighted scores and exclusions](id-audioassignment-summary.csv). The replay verifies all four original credits against audiolink 10b8baa60, uses local S01, S07, #2141 edges and #2144 anchors, and reads the audioindependence components from the sibling worktree.
+[Code](id_audioassignment.py) · [Coverage](id-audioassignment-support.csv) · [Assignments](id-audioassignment-quartets.csv) · [Weighted scores and exclusions](id-audioassignment-summary.csv). The replay verifies all four original credits against audiolink 10b8baa60, uses local S01, S07, #2141 edges and #2144 anchors, and reads the audioindependence components from `../inputs/` as [specified here](id-audiolink.md#scope-and-replay).
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioassignment.py ../inputs ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audioscreen/experiments/id-audioscreen-clips.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioassignment.py ../inputs experiments/id-audiolink-triples.csv experiments/id-audioscreen-clips.csv
 ```

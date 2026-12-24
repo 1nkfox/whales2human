@@ -34,6 +34,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Archive-wide duplicate screening](id-audioscreen.md) confirms the two exclusions below the 2 ms limit. The earlier unfiltered counts above are for audit. Use the screened panel with 2,656 combinations from 43 queries on five dates for interpretation.
 
+[Joint assignment](id-audioassignment.md) matches both catalogue names in 482 of 485 combinations. Only four disjoint quartets fit. All use January 23 and at least one recording component with more than one label.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466
