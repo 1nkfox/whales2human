@@ -15,6 +15,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @loglapa · [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) · No discovery changed. T-2645 · [Gap position and vertical paths](theories/failed/paired-bend.md) increased error on three reused dates combined. No progress check changed.
 
+2026-12-24 · @loglapa · [#2650](https://github.com/DenisSergeevitch/whales2human/pull/2650) · No discovery changed. T-2650 · [Quicker finishes and vertical speed](theories/failed/paired-rise.md) increased error on all three reused dates. No progress check changed.
+
 *Reviewed 2026-12-24 in [#2498](https://github.com/DenisSergeevitch/whales2human/pull/2498). No discovery changed and the progress bar is unchanged. [The beat of resting humpbacks](theories/current/hump-heart.md): a planned prediction about the heartbeat of [T-1773](theories/current/sleeping-heart.md) held in another kind of whale. No call between whales.*
 
 *Reviewed 2026-12-24 in [#2479](https://github.com/DenisSergeevitch/whales2human/pull/2479). No discovery changed and the progress bar is unchanged. [One rule for the sides of whales?](theories/failed/side-rule.md): a planned prediction failed on humpbacks. No call between whales.*
@@ -1446,6 +1448,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [PR #1529](https://github.com/DenisSergeevitch/whales2human/pull/1529). No discovery changed. [Aligning on other calls](theories/current/pause-alignment.md) removed three warnings and added four. Only two could be checked on both recorders. Neither reached 250 ms. The same recordings cannot establish a listener response or advance a progress check.*
 
 *Reviewed 2026-12-21 in [#471](https://github.com/DenisSergeevitch/whales2human/pull/471). No discovery changed. [T-471](theories/failed/buzz-history.md) retires a probability update on reused feeding buzzes. Both supported dates lost against recipient history, leaving the question of actual receipt open.*
+
+*Reviewed 2026-12-22 in [#1170](https://github.com/DenisSergeevitch/whales2human/pull/1170). No discovery changed. The [return forecasts](experiments/return-identity-results.md) failed on EC1 and did not identify a listener or establish meaning. The progress bar stays unchanged.*
 
 *Reviewed 2026-12-21 in [#476](https://github.com/DenisSergeevitch/whales2human/pull/476). No discovery changed. [Reply sensitivity](experiments/reply-sensitivity.md) is a diagnostic of a test design on reused dates. A planted responder answering half of the partner codas was found by a date-mean verdict in 53% of rotated corpora on the 7 development dates, and a one-in-five responder in 28%. It measures what a loss of this pooled-role forecast can bound and reports no pattern in the whales. Revised after review on the same day: the planting order and the rotation span were corrected and the claim was narrowed to this forecast. The first version read 54% on 13 dates and 36% on 7. The planned verdict is unchanged.*
 

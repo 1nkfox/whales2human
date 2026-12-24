@@ -7,6 +7,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-2645 · A change in longest gap position predicts less steady travel](paired-bend.md) | Error rose in every date omission. | Compare against the other tag’s own history. |
+| [T-2650 · Quicker finishes predict increasing vertical speed](paired-rise.md) | Error rose on every date. | Keep no change as a comparison. |
 | [T-2610 · More even gaps predict a late recovery](paired-rebound.md) | An even split beat the cue on each date. | Compare within dive phase away from calls on new paired tags. |
 | [T-2536 · Pitch swing on the other tag](pitch-neighbour.md) | Across 745 decisions adding A's timed gaps lost to B alone, 42.55 vs 41.64 degrees squared. The small gain over context reversed at +1 s. | Preserve the controls for motion on both tags and check whether later sound does as well. |
 | [T-2617 · Calls of all lengths share a style of the day in how late the last click comes](day-style.md) | Not found over 167 days: link +.03 for lengths two clicks apart or more (p .56, 95% range −.09 to +.23). The no hangs on few days, so a strong style is unlikely and a weaker one open. | Calls one click apart shift together (+.36), perhaps partly within the day. Compare lengths two clicks apart, so that a wrong count cannot make the link, and measure each clan by its own spread. |
@@ -318,6 +319,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Wait until regular is impossible](regular-deadline.md) | The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. | The distinct pair fits. Test shorter expectations. |
 | [T02 · Robust joint pitch settling](matched-settling.md) | The equal-day gain fell to +3.52 points after excluding the April 1 event. The required margin was ten. | Preserve [#1112](../current/joint-quiet.md) as exploratory. Seek repeated, well-matched observations. |
 | [T-1156 · Faster endings predict earlier vertical travel](early-travel.md) | Equal travel beat the cue across three earlier dates. | Check timing on new synchronized pairs. |
+| [T-1170 · Repeating a count after a pause](return-identity.md) | Reducing repeat odds raised forecast error in both EC1 panels. | Two May dates and one EC2 date improved. Check on new dates. |
 | [T-1163 · Larger calf roll after a buzz](calf-bank.md) | Error rose 1.67° on five matches, as at decoys. | Verify direct arrivals and motion clocks. |
 | [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
 | [T02 · Change in the direction of the other ending](choice-of-ending.md) | Hard choices disagree in only six of 30 informative cases. Other wins two, baseline four. The probability adjustment loses to a generic change on May dates. | Hold the total probability of changing fixed. Report how often the alternatives really differ. |
