@@ -103,11 +103,11 @@ What this shows:
 
 ## What was seen before
 
-The published numbers of all these pages, and all results of T-2595. The unchanged programs ran once to see that they give the published numbers. **No program but `check` has read a renamed real table.** Which pages have a standing answer was judged after the rule and the machine list were pushed.
+The published numbers of all these pages, and all results of T-2595. The unchanged programs ran once to see that they give the published numbers (not T-548 and T-1852, which run first with the score). **No program but `check` has read a renamed real table.** Which pages have a standing answer was judged after the rule and the machine list were pushed.
 
 ## What it cannot show
 
 - Whether numbers are right *inside* a conversation, or whether one whale has two numbers.
 - Anything about the 567 programs of the first two rows that no standing page names. Most belong to `theories/failed`. They are listed, not run. A standing page can also name more than one program, and we looked at its own program only.
-- We read the lines that use the number in each of the 187 programs, not every line of them. The programs that we run were read in the parts that make the score.
+- We read the lines that use the number in the own programs of the 187 pages, not every line of them. The programs that we run were read in the parts that make the score.
 - Whether an effect is real. All recordings were used before.
