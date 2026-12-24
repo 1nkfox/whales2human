@@ -111,3 +111,14 @@ The published numbers of all these pages, and all results of T-2595. The unchang
 - Anything about the 567 programs of the first two rows that no standing page names. Most belong to `theories/failed`. They are listed, not run. A standing page can also name more than one program, and we looked at its own program only.
 - We read the lines that use the number in the own programs of the 187 pages, not every line of them. The programs that we run were read in the parts that make the score.
 - Whether an effect is real. All recordings were used before.
+
+## Note after the review, before two more results are run (24 December 2026)
+
+A second agent of the same model reviewed the study ([its recount](review.txt)). It found that two pages were sorted into the wrong class, because the program there turns or mixes the row of a number over the whole file to work out chance. We searched the 159 pages that we had left out for more of these, by looking for shuffles and rotations in the page's own program. Seven pages move to "whole file only in the baseline or the chance model", and `discoveries/fourth-click-dominica.md` moves to "no sequence", because its own program (`retagged_w04.py`) never reads the number. [reading.csv](reading.csv) has the new sorting, so the counts 79, 60, 17 and 16 above become 72, 61, 16 and 23, and 28 becomes 35.
+
+Two of the seven have a standing answer. Their results are known to us as published and **not yet read by conversation**. We run both in [revisit.py](revisit.py):
+
+- **[T-138](../../theories/current/reply-gap-anchor.md):** after a coda of one number, another number starts less often than its own row, turned within the file, says. Whole windows, 13 dates: 488 against 717.15, ratio 0.680. Effect: 1 − ratio. Own answer: ratio 0.8 or less. Its main question (last or first click?) has the answer "inconclusive" and is only printed.
+- **[T-395](../../theories/current/role-arrival.md):** two calls with different labels reach two tags with different delays, in one recording. Labels are mixed within a recording for chance. We compare the printed lines.
+
+Reading, wrong cuts and the "stands / changes / cannot be told" rule are those above.
