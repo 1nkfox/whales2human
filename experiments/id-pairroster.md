@@ -1,6 +1,6 @@
 # The earlier four-name gallery recovers zero complete pairs by shape
 
-[Plan d5131f57b](id-pairroster-plan.md) · [Code](id_pairroster.py) · [Decisions](id-pairroster-decisions.csv) · [Day and panel counts](id-pairroster-summary.csv)
+[Plan f25c4ac07](id-pairroster-plan.md) · [Code](id_pairroster.py) · [Decisions](id-pairroster-decisions.csv) · [Day and panel counts](id-pairroster-summary.csv)
 
 **Holding the original squared cost fixed, shape falls from 12/12 to 0/12 complete pairs** when the two true names are withheld. On the six pairs with separate click windows it falls from 6/6 to 0/6. The primary sum of ordinary distances falls from 11/12 to 0/12 and from 5/6 to 0/6. The two costs differ even when the names are given.
 
@@ -23,9 +23,9 @@ The [S01](../SOURCES.md#s01-dominica-dialogues) earlier daily mean templates use
 
 Calls overlap in time. Clear means no overlapping 441-sample mark windows across the tied detection sets. The 12 components represent four dates and three recurring name pairs, connected through shared histories. The six clear components represent only three dates and two pairs. Selection still supplies the unit, type and existence of two known distinct labels. This cannot establish independent identity, field error rates or an ability to reject unseen names.
 
-Run with paircoverage, markambiguity and pairday 4bede7f0f.
+Run with paircoverage, [mark sets](id-pairday.md) and pairday f628fbd32.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_pairroster.py ../inputs ../research-id-paircoverage/experiments/id_paircoverage.py ../research-id-markambiguity/experiments/id-markambiguity-sets.csv ../research-id-pairday/experiments/id-pairday-historical.csv
+python3 -IB experiments/id_pairroster.py ../inputs experiments/id_paircoverage.py ../inputs/id-markambiguity-sets.csv experiments/id-pairday-historical.csv
 git diff --exit-code -- 'experiments/id-pairroster-*.csv'
 ```
