@@ -1503,6 +1503,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2183 · Joint selection of seven peaks](id-peakset.md)
+
 [T-2166 · Counting worksheet tracks from seven marks](id-trackcount.md)
 
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
@@ -1511,6 +1513,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-2180 · Ranking acoustic peaks before suppression](id-clickrank.md)
+
 [T-2165 · Assigning later marks when one track stops](id-partialstream.md)
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
@@ -1518,6 +1522,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2167 · Predicting which seven-mark partitions to trust](id-partitionrisk.md)
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
+
+[T-2186 · Selecting peaks by partition confidence](id-setconsistency.md)
 
 [T-1968 · Stereo-guided pooling of coda openings](id-bearingpool.md)
 
@@ -1619,9 +1625,13 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2119 · Spectral movement between opening and ending clicks](id-spectralpath.md)
 
+[T-2179 · Stability of ordered names under single deletions](id-sevenambiguity.md)
+
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
+
+[T-2189 · Hydrophone delay groups at and beside a peak](id-arraycontrol.md)
 
 [T-1430 · Interpolating exact pulse ties](id-refine.md)
 
@@ -45534,11 +45544,17 @@ python3 tools/null_bench.py                  # 8 minutes; --quick for a tenth
 python3 experiments/null-bench/sweep.py      # 5 minutes
 export D=/path/to/data
 python3 experiments/null-bench/measure.py    # 10 minutes
-python3 experiments/null-bench/recount.py    # 5 minutes
+python3 experiments/null-bench/recount.py    # 10 minutes
 ~~~
 
 Expect [this output](null-bench/output.txt). Seeds are fixed. Another NumPy
 version may move a cell by a few tenths of a point. No manual steps.
+`recount.py` carries its own SHA-256 of the S01 file, prints it and stops
+on any other file: with one byte added it ends with `nothing counted`.
+It prints its five cells under two rules for voices with equal counts of
+codas, 10 minutes in all. Since #2182 its output no longer depends on
+`PYTHONHASHSEED`: `recount.py --table` prints a hash of the exchanges it
+built, and the [output](null-bench/output.txt) has it for four values.
 
 ## Which clicks could have arrived?
 
