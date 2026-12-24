@@ -1,7 +1,7 @@
 # Plan: can we tell which male sperm whale is clicking, and do two fall silent together?
 
 Owner @gulldan. Agent: Claude. Committed before any sound of the 38 test nights was turned into a voice, a direction or a score.
-What had been seen by then is under [Already seen](#already-seen). It was amended twice, both times before the score. [What changed](#changed-before-the-score-25-december-2026)
+What had been seen by then is under [Already seen](#already-seen). It was amended twice, both times before the score. A [look in another ocean](#a-look-in-another-ocean-written-after-the-score-of-the-38-nights) was added after it, with a rule of its own. [What changed](#changed-before-the-score-25-december-2026)
 since [the first version](https://github.com/DenisSergeevitch/whales2human/blob/fe5a7dd99bcdbf3f5e3cc8041125308b993d5909/experiments/who-clicks/plan.md).
 
 Every test here on what a listener does next needs to know who clicked. That is still disputed in our own work. Labels taken from the clicks cannot
