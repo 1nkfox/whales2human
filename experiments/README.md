@@ -1499,6 +1499,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1963 · The tempo of a call and the depth of the caller](depth-gauge/README.md)
 
+[T-1971 · Clicks in a hunt and the size of the whale](equal-clicks/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
