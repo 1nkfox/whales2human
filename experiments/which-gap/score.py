@@ -54,6 +54,7 @@ def compare(name, W, E, draws=DRAWS):
     print(f"{name}: groups west {len(w)}, east {len(e)}")
     print("  west - east, ln: opening %+.3f (%+.3f to %+.3f), pause %+.3f, gap 1 %+.3f, gap 2 %+.3f" % (d[0], *q(O), d[1], d[2], d[3]))
     print("  R = %.3f (%.3f to %.3f)   share of the pause west %.3f, east %.3f" % (d[1] / d[0], *q(R), side(w)[4], side(e)[4]))
+    print("  shorter in the east: opening %.1f times, pause %.1f times" % (math.exp(d[0]), math.exp(d[1])))
     s, t = side(w), side(e)
     print("  typical call, ms: west %.0f %.0f %.0f, east %.0f %.0f %.0f" % tuple(1000 * math.exp(x) for x in (s[2], s[3], s[1], t[2], t[3], t[1])))
     return d[1] / d[0]
