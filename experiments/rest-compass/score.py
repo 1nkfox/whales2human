@@ -21,6 +21,8 @@ def load(folder):
     for f in sorted(glob.glob(folder + "/DiveInfo-mn*.csv")):
         t = re.search(r"mn\d\d_\d+[a-z]", f)[0]
         m = scipy.io.loadmat(f"{folder}/{t}prh.mat", variable_names=["Aw", "Mw", "fs"])
+        if "Aw" not in m:  # mn09_122b: only the frame of the tag is given, the way it sat on the whale is not
+            continue
         fs = float(m["fs"].squeeze())
         k = max(1, int(round(fs)))
         n = len(m["Aw"]) // k * k
@@ -57,7 +59,7 @@ def vtest(v, n=20000):
 
 if __name__ == "__main__":
     if "--planted" in sys.argv:
-        for w in (9,):
+        for w in (8,):
             for sd in (20, 30, 40, 50):
                 hit = np.mean([vtest(np.exp(2j * np.radians(rng.normal(0, sd, w))), 1000)[1] < .05 for _ in range(1000)])
                 print(f"{w} whales whose resting axes scatter by {sd} degrees round north and south: found in {100 * hit:.0f}%")

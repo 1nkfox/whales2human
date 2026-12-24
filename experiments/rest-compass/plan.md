@@ -15,3 +15,5 @@ Written on 2026-12-24 by an AI coding agent under the direction of @boris-timofe
 **What would speak against a magnetic sense even if the vote passes:** the same axis in travel. These whales live in narrow bays and straits, and the shore, the wind and the swell have directions of their own. Then the finding is a place and no compass. A claim would need whales of another place.
 
 **Power** (`results/planted.txt`): axes that scatter by 30 degrees round north and south are found in 87% of made-up sets, by 40 degrees in 48%. Cattle scattered by more. **So only a strong habit can be seen, and a failure excludes no weak one.**
+
+**Changed before the score,** after the files had been opened for the names of their columns: `mn09_122b` holds only the raw axes of the tag, so its course is not known. Eight whales are left. Axes that scatter by 30 degrees are now found in the share given in `results/planted.txt` for eight.
