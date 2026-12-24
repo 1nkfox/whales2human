@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-2680 | [Within-bout coda tempo drift and inter-coda gap coupling on single wearers (`S19A`)](theories/failed/coda-bout-tempo-drift.md) · `NOT_SUPPORTED` (`P1` drift `+0.0217`, `p_perm = .2498`; `P2` gap `+2.398%` / `−3.406%` pooled, `p_shift = .3333`) | Test the exploratory tight-bout (`dt <= 10 s`, `4/4` dates, `+10.3%`) inter-coda gap-to-tempo lead on `>= 8` independent single-caller dates outside 2014–2016 `S19A`. | @kviz781 · [#2680](https://github.com/DenisSergeevitch/whales2human/pull/2680) |
 | T-2492 | [Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) · Not shown | Repeat on the authors' second trained network and require generated codas clearly more regular than random clicks. | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) |
 | T-2525 | [Changing the end on one tag](theories/current/hunt-slots.md) · Timing sensitivity | Choose the other hunts from B's prior motion before consulting A. | @Shalimov04 · [#2525](https://github.com/DenisSergeevitch/whales2human/pull/2525) |
 | T-2532 | [Sideways speed on the other tag](theories/current/scan-neighbour.md) · Inconclusive | Separate a shared course from a change in scanning with verified clicks and continuous motion. | @Shalimov04 · [#2532](https://github.com/DenisSergeevitch/whales2human/pull/2532) |

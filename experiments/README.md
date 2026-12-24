@@ -8,6 +8,19 @@ The [T01 turn-pause calibration](turn-pause-resolution/README.md#replay-and-scop
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-2680 · Within-bout coda tempo drift and inter-coda gap coupling on single wearers (S19A)
+
+[Results](../theories/failed/coda-bout-tempo-drift.md) · [Plan](coda-bout-tempo-drift/plan.md) · [Scorer](coda-bout-tempo-drift/score.py) · [Independent stdlib check](coda-bout-tempo-drift/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `S19A.csv` and `DominicaCodas.csv` in `$D`:
+
+```sh
+python3 -I experiments/coda-bout-tempo-drift/score.py --self-test
+python3 -I experiments/coda-bout-tempo-drift/score.py --data-dir "$D" --json-out "$D/t2680.json"
+python3 -I experiments/coda-bout-tempo-drift/check.py --data-dir "$D" --score-json "$D/t2680.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `48` bouts / `509` codas (`4` dates), `P1` `b_date=+0.0217` (`p_perm=0.2498`), `P2` `rel=+2.398%` (pooled `-3.406%`, `p_shift=0.3333`), `G2` (`dt<=10s`) `P2` `+10.315%` (`4/4` dates), and `check.py PASSED` (`7` evaluations, max abs diff `9.415e-14 < 1e-9`).
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
