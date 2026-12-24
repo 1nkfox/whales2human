@@ -107,3 +107,14 @@ Why whales gather. What happens at night. Whether it holds elsewhere. Families m
     python3 -I experiments/afternoon-gathering/afternoon.py PHOTOS.xlsx --design
     python3 -I experiments/afternoon-gathering/afternoon.py PHOTOS.xlsx --simulate
     python3 -I experiments/afternoon-gathering/afternoon.py PHOTOS.xlsx --score GALAPAGOS.csv
+    python3 -I experiments/afternoon-gathering/after.py PHOTOS.xlsx GALAPAGOS.csv
+    python3 -I experiments/afternoon-gathering/power4.py PHOTOS.xlsx
+
+## Notes added after the score, 24 December 2026
+
+The plan above is unchanged, except that the last two commands were added.
+
+- **Rule 3 mixes two things.** Clusters of exactly three adults and of four or more change in opposite ways over the day. The verdict NO holds for "three or more" and says nothing about large gatherings. The [result page](../../theories/current/afternoon-gathering.md) withdraws it as an answer to the question.
+- **"In only a third of tries" for four adults came from 30 rounds.** With 300 rounds it is 42 to 47% ([output](power4.txt)).
+- **On days whose whales were exchanged for those of other days,** the rule says CLOCK in 6.2% for three or more. The made-up worlds above gave at most 4.2%.
+- "A boat that loses scattered whales sets BOAT off by itself" was too strong. In the made-up worlds it did so in 7 to 10%.
