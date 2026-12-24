@@ -6062,6 +6062,29 @@ python3 -I experiments/wilkinson_field.py "$D/field"
 
 Expect 12 timing exclusions and two horizontal-angle exclusions. The lines for hits, other and unknown on the calibrated sample are `0 2 1` before and `1 3 6` after.
 
+## Spectral changes on two tags
+
+[T02 · #2416](../theories/current/two-tag-shape.md) · [Plan and timing correction](two-tag-shape-plan.md).
+From the repository root, set `D` to a directory outside the checkout.
+Use the [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment)
+table and [Beguš and Sprouse S182C](../SOURCES.md#s182c-click-spectra)
+spectra. The [wear estimates](../SOURCES.md#s1821w-wear-estimates)
+are already in the checkout. SHA-256 checked before scoring, with
+CRLF normalized only on that tracked table. Tested with Python
+3.12.10, NumPy 2.5.1 and SciPy 1.18.1.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A.csv"
+curl -fLsS https://osf.io/download/eqvt5/ -o "$D/clickspec.csv"
+python3 -I experiments/two_tag_shape.py "$D"
+```
+
+Each score gives the two tags, S19A lines for cue, copy, prior A,
+prior B and target, two check flags and the seven errors in summary
+order. Expect 21 scores among 32 initial attempts. With the corrected
+release expect 17 among 31 and context, latest and older errors of
+4.591405, 4.513532 and 4.481829 dB². No manual pairing.
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
