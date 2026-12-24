@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @boris-timofeenko · [#2474](https://github.com/DenisSergeevitch/whales2human/pull/2474) | [T-2474 Resting whales and the magnetic field](theories/failed/rest-compass.md) | Acceleration, compass and marked kinds of dive of nine humpback whales in [S2474H](#s2474h-humpback-tags-of-the-antarctic-peninsula), new. No source rows published. |
 | 2026-12-23 | @loglapa · [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875) | [T-1875](theories/current/level-switch.md) | Reuse [Marques S429C](#s429c-click-times-of-tagged-sperm-whales) pm13_061a/b times and marked depths for reversal forecasts and [Guerra et al. S-PAIR-RECORDS](#s-pair-records-deployment-inventories) via [#1018](theories/current/paired-records.md) for male identification and nominal offset. Local analysis only. [Archive screen and commands](experiments/level-switch-archives.md) use [S1230D](#s1230d-dataset-search) public metadata, the William A. Watkins collection at MBLWHOI Library (RN 91818–91823, 1991) and NOAA Fisheries’ 4 August 2025 field report for coverage only. No media or sensor records redistributed. |
 | 2026-12-23 | @loglapa · [#1951](https://github.com/DenisSergeevitch/whales2human/pull/1951) | [T-1951 Gulf layer](theories/current/gulf-layer.md) | Reuse [Marques S429C](#s429c-click-times-of-tagged-sperm-whales) clall.txt at pinned hash, SWSS field, DTAG and annotation teams, sw03_165a/b times and depths for matched approach. [Madsen S400M](#s400m-air-gun-timing) wear via [#1001](theories/failed/gulf-wear-limits.md), [Miller S174G](#s174g-gulf-trio) exposure and [Ward S180C](#s180c-gulf-clocks) clock alternative via [#180](theories/failed/gulf-click-clock.md). [Archive audit](experiments/gulf-coverage.md) compares OpenAlex title and location metadata for Mark P. Johnson’s [WHOAS profiles](#two-profiles-on-a-date) and checks DataCite identifiers. No profile contents used or source rows redistributed. |
 | 2026-12-23 | @Serouce · [PR #201](https://github.com/DenisSergeevitch/whales2human/pull/201) | [T-201](discoveries/galapagos-cross-era.md) | Reuse [S02](#s02-pacific-codas) GAL rows (1978–2014) and [S03](#s03-galapagos-codas) 2023 rows. Length summaries, three marginal ranges and the unchanged W01 rule. SHA-256 checked; no new data, no source rows republished. |
@@ -8556,6 +8557,14 @@ Abstracts read, results cited, no data used.
 - **James J. Finneran, Ryan Jones, Jason Mulsow, Dorian S. Houser and Patrick W. Moore** (2018). [Jittered echo-delay resolution in bottlenose dolphins](https://doi.org/10.1007/s00359-018-1309-6), *Journal of Comparative Physiology A*, CC BY 4.0.
 - **James J. Finneran, Madelyn G. Strahan, Jason Mulsow and Dorian S. Houser** (2023). [Effects of echo phase on bottlenose dolphin jittered-echo detection](https://doi.org/10.1121/10.0019717), *JASA*.
 - **Stuart D. Ibsen, Mark W. Muller, Whitlow W. L. Au, Paul E. Nachtigall and Marlee Breese** (2013). [Discrimination of phase altered targets by an echolocating Atlantic bottlenose dolphin](https://doi.org/10.1121/1.4770250), *JASA*.
+
+## S2474H Humpback tags of the Antarctic Peninsula
+
+**Ari Friedlaender** and field team, tags on humpback whales, May and June 2009 and 2010, published in **Benjamin Hoffman, Maddie Cusimano and colleagues** (2023), [Bio-logger Ethogram Benchmark, BEBE](https://doi.org/10.5281/zenodo.7947104), Zenodo, CC BY 4.0. The study: [A benchmark for computational analysis of animal behavior, using animal-borne tags](https://doi.org/10.48550/arXiv.2305.10740).
+
+From `raw_friedlaender_whales.zip` (4.1 GB) we took nine files `mn*prh.mat`, 5 samples a second with depth, acceleration and compass, eight of them also in the frame of the whale, and nine files `DiveInfo-mn*.csv` in which every dive is marked with one of four kinds. The kinds are numbered without names there. We read 1 to 4 as rest, travel, exploring and feeding from their length, depth and lunges. `head` holds a declination of about 15 to 16 degrees. The archive has twelve more tags without marks. SHA-256 of what was used is in [inputs.sha256](experiments/rest-compass/inputs.sha256). Another species, so nothing overlaps with the sperm whale recordings. No source rows are published.
+
+- [T-2474](theories/failed/rest-compass.md) uses the course of the body in each kind of dive.
 
 ## S1850K Killer whale tags
 

@@ -1,8 +1,8 @@
-# T-NNNN · Do resting humpback whales lie along the magnetic field?
+# T-2474 · Do resting humpback whales lie along the magnetic field?
 
 **Not shown.** On eight tagged humpbacks off Antarctica the axis of the resting body lies closer to magnetic north and south than to east and west by +0.28, where +1 is all along and −1 all across. Chance alone gives as much in 14% of cases. **While travelling the same whales lean that way more** (+0.46), so what lean there is belongs to the place, a coast with narrow bays, and not to rest. Only a strong habit could have been seen.
 
-2026-12-24 · planned prediction failed · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1784](sleepers-face.md) · [Plan](../../experiments/rest-compass/plan.md) in [8d5a512](https://github.com/boris-timofeenko/whales2human/commit/8d5a512713c48fc76721cb330256ec016a7295ae), before any course of a resting humpback was looked at · [Output](../../experiments/rest-compass/results/)
+2026-12-24 · planned prediction failed · @boris-timofeenko · [#2474](https://github.com/DenisSergeevitch/whales2human/pull/2474) · follows [T-1784](sleepers-face.md) · [Plan](../../experiments/rest-compass/plan.md) in [8d5a512](https://github.com/boris-timofeenko/whales2human/commit/8d5a512713c48fc76721cb330256ec016a7295ae), before any course of a resting humpback was looked at · [Output](../../experiments/rest-compass/results/)
 
 ## Why ask
 
@@ -35,4 +35,4 @@ Only the first row was a test. The resting axes of the eight whales lie at 3, 13
 
 ## Credit
 
-Tags and marks: **Ari Friedlaender** and field team, in the BEBE benchmark of Benjamin Hoffman and colleagues, [SNNNNH](../../SOURCES.md#snnnnh-humpback-tags-of-the-antarctic-peninsula). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Tags and marks: **Ari Friedlaender** and field team, in the BEBE benchmark of Benjamin Hoffman and colleagues, [S2474H](../../SOURCES.md#s2474h-humpback-tags-of-the-antarctic-peninsula). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
