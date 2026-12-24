@@ -15,3 +15,7 @@ Written on 2026-12-24 by an AI coding agent under the direction of @boris-timofe
 **The rule stands** only if both pass. If only the second does, the left side of the roll over is not shown to be general.
 
 **Power** (`results/planted.txt`), with whales that differ by 10 points: a share of .6 over the left is found in 24%, .7 in 65%. For lying .6 in 81%, .65 in 99%. **So vote 1 is weak: it can bear out a strong side and can hardly refute a weak one.**
+
+---
+
+**Note of 2026-12-24, after the score.** Not in the plan, but in the program from the start: the angles are smoothed below .5 Hz, taken at 2.5 samples a second, and tags that are upside down for more than 20% of the time below 10 m are left out.

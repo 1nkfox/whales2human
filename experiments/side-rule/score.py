@@ -47,7 +47,7 @@ def overs(r, q, z):
 
 
 def lies(r, q, z):
-    """spells of 3 s or more on one side, 45 to 135 degrees, that do not go on to the back: +1 on the left side, -1 on the right"""
+    """spells of 3 s or more (2.4 s after rounding to the steps used) on one side, 45 to 135 degrees, that do not go on to the back: +1 on the left side, -1 on the right"""
     s = np.where((z > DEEP) & (np.abs(q) < 60) & (np.abs(r) > 45) & (np.abs(r) < 135), np.sign(r), 0)
     e = np.flatnonzero(np.diff(np.r_[0, s, 0]))
     out = []

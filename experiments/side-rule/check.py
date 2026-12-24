@@ -1,6 +1,7 @@
 """Second program, no shared code: the side from the heights of the two flanks. Usage: python3 -I check.py DIR      (NumPy, SciPy)
 
-The second axis of Aw points to one flank. Which one is worked out from the compass: nose, that axis and up must turn as right-hand or left-hand axes.
+The second axis of Aw points to one flank. Which one follows from the frame of the file. This cannot show
+a file that is mirrored as a whole. mn10_132a, left out by the plan, is given apart.
 A pass over the back: the back axis goes from above +.7 to below -.7 with no return between, and the higher flank in between names the side.
 """
 import glob
@@ -26,7 +27,6 @@ for f in sorted(glob.glob(sys.argv[1] + "/mn*prh.mat")):
     north = north / np.linalg.norm(north, axis=1)[:, None]
     east = np.cross(up, north)
     ok = (np.abs(a[:, 0]) < .3) & (a[:, 2] > .95)
-    c = np.unwrap(np.arctan2(east[ok, 0], north[ok, 0])[:0])
     course = lambda k: np.arctan2(east[ok, k], north[ok, k])
     head = np.angle(np.nanmean(np.exp(1j * m["head"].ravel()[:n].reshape(-1, w)), 1))[ok]
     d = np.angle(np.mean(np.exp(1j * (course(1) - course(0)))))
@@ -56,5 +56,6 @@ for f in sorted(glob.glob(sys.argv[1] + "/mn*prh.mat")):
         lying[t] = np.mean(flank[side] < 0), int(side.sum())
 print(f"the second axis lies to the right of the nose on {sum(h > 0 for h in hand)} of {len(hand)} tags")
 for word, d in (("over by the left", over), ("time on the right side", lying)):
-    x = np.array([v for v, _ in d.values()])
-    print(f"{word}: {100 * x.mean():.0f}%, over half on {(x > .5).sum()} of {len(x)} whales; " + ", ".join(f"{t} {100 * v:.0f}% ({n})" for t, (v, n) in d.items()))
+    for note, u in (("", d), (", without mn10_132a as in the plan", {t: v for t, v in d.items() if t != "mn10_132a"})):
+        x = np.array([v for v, _ in u.values()])
+        print(f"{word}{note}: {100 * x.mean():.0f}%, over half on {(x > .5).sum()} of {len(x)} whales; " + ", ".join(f"{t} {100 * v:.0f}% ({n})" for t, (v, n) in u.items()))
