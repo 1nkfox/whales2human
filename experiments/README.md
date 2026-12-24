@@ -12,7 +12,7 @@ python3 -I experiments/companion-vertical-click-pace/score.py --data-dir "$D" --
 python3 -I experiments/companion-vertical-click-pace/check.py --data-dir "$D" --compare-json "$D/t2454.json"
 ```
 
-Expect `VERDICT: NOT_SUPPORTED`, 6,958 directed opportunities on 8 dates, LODO `−0.01%` (`ΔMSE = −0.000006`, 95% CI −0.10% to +0.06%, exact *p* = .5820, 500-shift *p*_shift = .3134), concurrent `+0.00%`, strictly-future `k+2` `+0.01%`, and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+Expect `VERDICT: NOT_SUPPORTED`, 6,958 planned opportunities on 8 dates, LODO `−0.01%` (`ΔMSE = −0.000006`, 95% CI −0.10% to +0.06%, exact *p* = .5820, 500-shift *p*_shift = .3134), post hoc unthinned `7,817` opportunities (M0 MSE `0.013346`, `−0.06%`, 95% CI −0.13% to −0.01%, *p* = 1.0000), post hoc exact-run shared filter `7,531` opportunities (M0 MSE `0.013233`, `−0.02%`, 95% CI −0.03% to −0.01%, *p* = 1.0000), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
 
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.

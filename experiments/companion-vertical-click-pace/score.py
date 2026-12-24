@@ -202,8 +202,27 @@ def run_circular_shift_null(df: pd.DataFrame, obs_dmse: float, n_perm: int = SHI
     return {"median_null_dmse": float(np.median(null_dmses)), "p95_null_dmse": float(np.percentile(null_dmses, 95)), "p_shift": p_shift}
 
 
-def run_analysis(data_dir: Path) -> dict:
-    clicks = load_clicks(data_dir / "clall.txt")
+def shared_runs_mask(x: np.ndarray, y: np.ndarray, run: int = 4, tol: float = 0.002, near: float = 2.5) -> np.ndarray:
+    """Clicks of x in a run of `run` gaps that y repeats to `tol` s within `near` s (as in next_click.py)."""
+    hit = np.zeros(len(x), dtype=bool)
+    if len(x) <= run or len(y) <= run:
+        return hit
+    gx, gy = np.diff(x), np.diff(y)
+    i = np.arange(len(gx) - run + 1)
+    first = np.searchsorted(y, x[i])
+    for step in range(-9, 10):
+        j = first + step
+        ok = (j >= 0) & (j + run <= len(gy))
+        a, b = i[ok], j[ok]
+        m = np.abs(x[a] - y[b]) < near
+        for q in range(run):
+            m &= np.abs(gx[a + q] - gy[b + q]) < tol
+        for q in range(run + 1):
+            hit[a[m] + q] = True
+    return hit
+
+
+def build_opportunities(clicks: dict[str, tuple[np.ndarray, np.ndarray]], filter_mode: str = "drop_shared") -> pd.DataFrame:
     rows = []
     for pair_id, (a, b, off, d) in enumerate(PAIRS):
         ta, za = clicks[a]
@@ -213,8 +232,19 @@ def run_analysis(data_dir: Path) -> dict:
         elif a == "sw15_078c":
             m = ta > SKIP_078C; ta, za = ta[m], za[m]
         tb_al = tb + off
-        ta_c, za_c = drop_shared(ta, za, tb_al, tol=0.15)
-        tb_c, zb_c = drop_shared(tb_al, zb, ta, tol=0.15)
+        if filter_mode == "drop_shared":
+            ta_c, za_c = drop_shared(ta, za, tb_al, tol=0.15)
+            tb_c, zb_c = drop_shared(tb_al, zb, ta, tol=0.15)
+        elif filter_mode == "none":
+            ta_c, za_c = ta, za
+            tb_c, zb_c = tb_al, zb
+        elif filter_mode == "exact_run":
+            ma = ~shared_runs_mask(ta, tb_al)
+            mb = ~shared_runs_mask(tb_al, ta)
+            ta_c, za_c = ta[ma], za[ma]
+            tb_c, zb_c = tb_al[mb], zb[mb]
+        else:
+            raise ValueError(f"Unknown filter_mode: {filter_mode}")
         t0, t1 = max(float(ta_c[0]), float(tb_c[0])), min(float(ta_c[-1]), float(tb_c[-1]))
         n_bins = int((t1 - t0) // BIN_S)
         fa = bin_features(ta_c, za_c, t0, n_bins)
@@ -237,8 +267,12 @@ def run_analysis(data_dir: Path) -> dict:
                         "dz_B": fl[k][3],
                         "pace_Bnext": fl[k + 1][0],
                     })
+    return pd.DataFrame(rows)
 
-    df = pd.DataFrame(rows)
+
+def run_analysis(data_dir: Path) -> dict:
+    clicks = load_clicks(data_dir / "clall.txt")
+    df = build_opportunities(clicks, filter_mode="drop_shared")
     primary = eval_lodo(df, "dz_A")
     shift_null = run_circular_shift_null(df, primary["dmse"])
 
@@ -248,6 +282,12 @@ def run_analysis(data_dir: Path) -> dict:
 
     df_conc = df.dropna(subset=["dz_A_conc"]).reset_index(drop=True)
     conc_placebo = eval_lodo(df_conc, "dz_A_conc")
+
+    # Post hoc reruns addressing the ±0.15 s thinning fault
+    df_unthinned = build_opportunities(clicks, filter_mode="none")
+    posthoc_unthinned = eval_lodo(df_unthinned, "dz_A")
+    df_exact_run = build_opportunities(clicks, filter_mode="exact_run")
+    posthoc_exact_run = eval_lodo(df_exact_run, "dz_A")
 
     lodo_drop = {}
     for d in sorted(df["date"].unique()):
@@ -278,6 +318,8 @@ def run_analysis(data_dir: Path) -> dict:
         "fut2_matched_past": fut2_past,
         "fut2_matched_placebo": fut2_placebo,
         "conc_placebo": conc_placebo,
+        "posthoc_unthinned": posthoc_unthinned,
+        "posthoc_exact_run_shared": posthoc_exact_run,
         "leave_one_date_out": lodo_drop,
     }
 
@@ -327,6 +369,12 @@ def main() -> None:
     for d, v in sorted(p["by_date"].items()):
         print(f"  {d} (n={v['n']:4d}): MSE0={v['mse0']:.6f}, MSE1={v['mse1']:.6f}, dMSE={v['dmse']:+.6f} ({v['rel']*100:+.2f}%), beta_A={v['beta_A']:+.5f}")
     print("Without 2019-08-29 (Norway):", res["leave_one_date_out"]["2019-08-29"])
+    for label, key in (("Unthinned (no drop_shared)", "posthoc_unthinned"), ("Exact-run shared filter (next_click.py)", "posthoc_exact_run_shared")):
+        r = res[key]
+        print(
+            f"[POST HOC] {label} (n={r['n']}, {r['n_dates']}d): MSE0={r['mse0']:.6f} -> MSE1={r['mse1']:.6f}, "
+            f"dMSE={r['dmse']:+.6f} (rel={r['rel_gain']*100:+.2f}%, 95% CI [{r['rel_ci_lo']*100:+.2f}%, {r['rel_ci_hi']*100:+.2f}%], exact_p={r['p_exact']:.5f})"
+        )
 
 
 if __name__ == "__main__":
