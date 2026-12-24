@@ -47,6 +47,27 @@ Mean squared errors in degrees squared, training on the other three groups. Keep
 
 Earlier sound beat later sound in three groups. Removing **one deliberately influential case per group** erased its lead. We kept those cases in the original score. Pairing later sounds with earlier movement can itself disadvantage the later cue.
 
+## How much shared timing gets through?
+
+[Copy check planned afterwards](https://github.com/Shalimov04/whales2human/blob/18c1c0c6f9f9c4b91aac28f48f3c732f30c3439a/experiments/pitch-neighbour-plan.md#can-our-copy-screen-reject-two-lists-from-one-body). [Kvadsheim, Lam and the 3S team](../../SOURCES.md#s164f-double-deployments) document **two tags on one whale** on 5 September 2019. Before the first detached, we tested our mark rules during the CEE04 baseline in Norway. At 353 times per direction with the field clock, the screen rejected all 76 eligible windows when B was 248a and all 70 when B was 248b. On the [E5 clock](../../experiments/thirty/scores/e5.txt) the figures were 73/73 and 72/72. No motion criteria here.
+
+Only 11, 10, 10 and 10 windows also passed the regularity rules at both two-minute shifts. The filter rejected every actual pairing and no shifted one on these common windows, unchanged after dropping any one occupied UTC hour. **Inconclusive** against the required 20 in each comparison. The first script stopped printing at this limit. We retained the limit and added the counts. One wearer does not mean every sound came from that animal.
+
+Back on Dominica, **14 of 745 decisions** still contained two runs of six marks with nearly identical timing by the [#1725](../current/paired-beat.md) timing criteria. We expected none. Eight were wholly inside B's actual predictor window. On 2 March at 9,560 s on 061b the A and B copy windows had 52 and 53 marks. The six-mark runs ending at marks 37 and 30 respectively (one-based) had a delay spread of 4.492 ms. At most five timing differences fit in any 4 ms band where the detector needed eleven.
+
+[After seeing the 14](https://github.com/Shalimov04/whales2human/blob/98ee017cc148dac4dc483f1d847a5e0c7308c3be/experiments/pitch-neighbour-plan.md#are-the-short-matches-just-regular-rhythms), we substituted A's window at the previous and next available decisions on each B tag. Two decisions failed the copy screen with at least one substitution and were excluded from this comparison only. At actual timing the count exceeded both neighbours on three dates, as predicted.
+
+| Date | Hits in B's 24 s | Common decisions | Actual | Previous | Next |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 March | 4 | 225 | 6 | 1 | 0 |
+| 19 March | 0 | 81 | 1 | 1 | 3 |
+| 31 March | 2 | 221 | 4 | 3 | 1 |
+| 1 April | 0 | 170 | 1 | 0 | 1 |
+| 10 April | 2 | 46 | 2 | 0 | 1 |
+| Total | 8 | 743 | 14 | 5 | 6 |
+
+The first count uses all 745 windows. The other columns use the common 743 and B's full 40 s. Nearby windows can share a rhythm without sharing the same pulse. These counts cannot identify a caller. A separate reconstruction using the field times and individual gap comparisons matched the counts. No decisions changed.
+
 ## Scope and checks
 
 Click times from [Marques and the field teams, S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and motion from [Jacobs et al., S06 v2](../../SOURCES.md#s06-depth-and-posture) cover the same dates. We used [@yesetsissenov's S1821W wear estimates](../../SOURCES.md#s1821w-wear-estimates) with 30 s margins. These support two bodies. Click attribution, reception and travel time remain unverified. Echoes, common prey layers, dive phase or tag motion can affect both measurements. A fixed eight-second swing is an approximation to changing motion.
