@@ -52279,3 +52279,25 @@ python3 -I experiments/day-style/halves.py "$P" "$C" "$M"                       
 
 The first program verifies the checksums. Expect `all  +0.030  p 0.5644  days 167  blocks 64` and `VERDICT NO`. The p-values of the lines on halves of a day vary by a few thousandths between runs ([why](day-style/README.md)). Everything else has fixed seeds. No manual step.
 
+
+## Whale number 2
+
+[T-2618](../theories/current/number-two.md) · [rule](number-two/rule.md) · [plan](number-two/plan.md) · [list program](number-two/list.py), [programs](number-two/programs.csv), [pages](number-two/pages.csv), [sorting by hand](number-two/reading.csv) · [main program](number-two/rerun.py), [what the renamed tables change](number-two/check.txt), [made-up whales](number-two/worlds.txt), [score](number-two/output.txt), [sorting check](number-two/sort.txt) · [after the score](number-two/after.py), [output](number-two/after.txt) · [second count](number-two/check.py), [output](number-two/second_count.txt) · [reviewer's count](number-two/review.py), [output](number-two/review.txt) · [after the review](number-two/revisit.py), [output](number-two/revisit.txt) · after the second review: [power](number-two/power.py), [output](number-two/power.txt), and [added pages](number-two/added.py), [output](number-two/added.txt). Python 3.12, NumPy 2.5.5, SciPy 1.18.1, xlrd 2.0.2. `$D` holds `sperm-whale-dialogues.csv` and `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues) in `S01/`, the table of [S19A](../SOURCES.md#s19a-retagged-deployment) in `S19A/`, `Haifa_annotations.csv` of [S05](../SOURCES.md#s05-birth-encounter) in `S05/`, and the worksheets of [S04](../SOURCES.md#s04-may-recordings) in `S04/` and `Remote/`.
+
+```sh
+P=experiments/number-two
+python3 -I $P/rerun.py check "$D"
+python3 -I $P/check.py "$D"
+python3 -I $P/review.py "$D"             # under a minute
+python3 -I $P/power.py "$D"              # about 3 minutes
+python3 -I $P/power.py "$D" switch       # about 12 minutes
+python3 -I $P/added.py "$D"              # about 25 minutes, needs pandas
+python3 -I $P/revisit.py "$D"            # about 3 minutes
+python3 -I $P/rerun.py sort "$D"
+python3 -I $P/after.py "$D"              # about 15 minutes
+python3 -I $P/rerun.py score "$D"        # about 20 minutes
+python3 -I $P/rerun.py worlds "$D" 20    # about 35 minutes
+```
+
+The programs of the other studies run unchanged on a renamed copy of the two tables in a temporary folder. `rerun.py` checks both SHA-256 values. Expect nine lines with `READING: stands` in the score (T-1752 as a check, then the seven planned results, T-765 with two), `ratio 1.660` for T-129 by conversation and `ratio 1.340` with the file split, and `0.639` for T-138. The line of T-1852 reads "stands" by the first rule. `power.py` replaces it with "cannot be told": expect 30% for `renamed, COUNT` at 30% and 66% for `renamed, RHYTHM_DET` at 25%. `added.py` gives +0.2715 for T-1805 and "cannot be told" for `T-1388 far`. These two ran with Python 3.14 and pandas 3.1.2. `list.py` needs a checkout of `5dfbd1e6f` and an output folder. Fixed seeds. The sorting in `reading.csv` was done by hand.
+
