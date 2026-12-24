@@ -73,7 +73,7 @@ It follows each number from one coda to the next and asks if two numbers change 
 
 - **Planned verdict: undecided.** A "no" needed the range to end less than .089 above chance. It ended at .097.
 - **The negative value of 2 March came from the long steps.** The 1,545 pairs there with a step across conversations give −.104. The other 845 give +.020 (p .34). We looked at this after the score.
-- **"Not shown, p .75" can no longer count as evidence against a joint change.** Only 81 of 2,971 steps run from one conversation into another, but they are long, so 1,554 of the 3,164 pairs contain one.
+- **"Not shown, p .75" is superseded by the reading by conversation.** Read by file the test lost part of its sensitivity, but not all of it, so p .75 is still some evidence against a link of about +.09 ([below](#could-the-test-have-seen-it); corrected after a review by @DenisSergeevitch, we had called it no evidence). Only 81 of 2,971 steps run from one conversation into another, but they are long, so 1,554 of the 3,164 pairs contain one.
 - **The other planned checks change nothing.** Leaving out one conversation gives −.044 to +.021. Without joint changes that wrong credits could make, 2 March stays at chance (−.136, after rotation −.120, p .64).
 
 ### Why the new p of .04 is no finding
@@ -108,7 +108,9 @@ On [made-up whales](../../experiments/one-name/synth.txt) with the real timetabl
 
 Without a link the planned test gave a false yes in 4.8%, and in 8.5% if all whales share a mix of kinds that changes every minute.
 
-Reading by file cut the planted link by more than half (+.093 to +.038). It also raised false alarms where each conversation only had its own mix of kinds: 20% of tables by file against 6% by conversation, over all dates and with the same limit of p < .05. So the files could both hide a link and invent one.
+**What does p .75 by file still tell?** Over all dates, T-1752's own reading by file finds a planted link in 78% of tables if 13% of changes are shared, and in 72% if 10% are. By conversation it is 92% and 87%. Without a link by file still says yes in 9%. So the test by file was weaker, not blind: it would have missed a link of that size in about one table of four. @DenisSergeevitch pointed this out and simulated it again, 60 tables a row: found in 78% and 70%, against 7% without a link. A p of .75 or more came up in none of his tables with a link and in 7 without one.
+
+On 2 March alone, reading by file cut the planted link by more than half (+.093 to +.038). It also raised false alarms where each conversation only had its own mix of kinds: 20% of tables by file against 6% by conversation, over all dates and with the same limit of p < .05. So the files could both hide a link and invent one.
 
 ## Method in full
 
