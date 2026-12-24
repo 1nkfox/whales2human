@@ -53,6 +53,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @alexalexalex333000-ctrl · [#2094](https://github.com/DenisSergeevitch/whales2human/pull/2094) · No discovery changed. [Two stereo click trains](theories/current/stereo-spacing.md) had eight later returns without confirmed caller identities. No progress check changed.
 
+2026-12-24 · @Waland2 · [#2608](https://github.com/DenisSergeevitch/whales2human/pull/2608) · No discovery changed. [Six shared sequences](experiments/paired-arrival/arrival-result.md) from #2126 left recorder order unresolved and the frozen 23 May timing check failed. No evidence of reception or change to the progress checks.
+
 2026-12-24 · @tot1342 · [#2387](https://github.com/DenisSergeevitch/whales2human/pull/2387) · **No discovery changed** and the progress bar is unchanged. [Spectral mirror](theories/failed/spectral-mirror.md): in 2022–23 a whale's next coda sounded 11% nearer to the whale just heard (+0.059 to +0.206, planned rule passed), but 1% (−0.061 to +0.138) with a second way of telling callers apart, and 2% (−0.108 to +0.145) off Hawaii with callers told apart by direction. Not confirmed and retired.
 
 2026-12-24 · @Serouce · [#2553](https://github.com/DenisSergeevitch/whales2human/pull/2553) · No discovery changed. [T-2553](theories/failed/w01-focal-listener.md) has 17 scored annotations against a floor of 24. Four fall during a likely detached tag’s ascent. Restricting to estimated attachment leaves 13, or 12 screening both roles. W01 and the listener stage are unchanged.
@@ -116,6 +118,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @loglapa · [#2027](https://github.com/DenisSergeevitch/whales2human/pull/2027) · No discovery changed. T-2027 · [Posture convergence](theories/failed/paired-posture.md) increased error on every date. No progress check changed.
 
 *Reviewed 2026-12-23 in [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875). No discovery changed. [T-1875](theories/current/level-switch.md) lacks repeated support and verified arrivals. The reversal gain changes sign under clock uncertainty. No progress check passed.*
+
+*Reviewed 2026-12-24 in [#2607](https://github.com/DenisSergeevitch/whales2human/pull/2607). No discovery changed. [T01 · Half of a marked minute](theories/failed/buzz-halves.md) lost to the recipient's own history and to displaced timing on three reused dates.*
 
 *Reviewed 2026-12-23 in [#2066](https://github.com/DenisSergeevitch/whales2human/pull/2066). No discovery changed and the progress bar is unchanged. [Buzz after buzz](theories/failed/buzz-after-buzz.md): the near miss of check A1 in T-429 did not repeat on three other dates, 773 buzzes, p .73. After review: without "buzzes" listed at the surface p .58, same reading.*
 
@@ -4458,3 +4462,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 2026-12-24 · [#2593](https://github.com/DenisSergeevitch/whales2human/pull/2593) · No discovery changed and the progress bar is unchanged. [Side by side elsewhere](theories/failed/rank-elsewhere.md): tagged sperm whales 0.5 to 5 km apart in two other seas show no clear rank, −0.02 (−0.13 to +0.15). The [finding at one lander](discoveries/side-by-side.md) already says "at one site" and stands. With the course over one hour instead of the planned two they lean to the side, −0.20 (−0.41 to −0.01), just short of the planned yes; the maintainer's review corrected this row. So a difference between the places is not shown. The finding's page now links to this test.
 
 *Reviewed 2026-12-24 in [#2598](https://github.com/DenisSergeevitch/whales2human/pull/2598). No discovery changed. [Sixteen plans written after the rule "put the whole method in the text"](experiments/text-after-rule/README.md) were recalculated by agents who saw only the text: all numbers of 8, the verdict of 15. No published number or verdict changes. No progress check moves.*
+
+2026-12-24 · [#2717](https://github.com/DenisSergeevitch/whales2human/pull/2717) · No discovery changed; no progress check moved. [T-2717 · Fixed-frame movement coverage](theories/current/mauritius-optical-coverage.md): the optical table samples localized clicks and four same-encounter rendered clips permit only exploratory visibility review; no independent behavior response or forecast tested.
