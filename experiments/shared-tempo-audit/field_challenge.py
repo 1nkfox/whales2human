@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from decimal import Decimal
 from hashlib import sha256
+from itertools import product
 from pathlib import Path
 import csv
 import math
@@ -98,6 +99,42 @@ def short(x):
     return min(x.gaps[:2]) < MIN
 
 
+def support(tags, cases):
+    """Generous retrospective catalogue check. Do not select or refit on these cases."""
+    def candidates(c, others):
+        return [z for z in others if c.complete and z.complete and len(c.gaps)==len(z.gaps)
+                and all(abs(x-y)<=Decimal('.002') for x,y in zip(c.gaps,z.gaps))]
+
+    totals = Counter()
+    print('tag clean other_tag A three offsets roles')
+    for tag in F['TAGS']:
+        by = Counter()
+        group = [c for c in cases if c.x.tag==tag]
+        for c in group:
+            local = (c.x.prior,c.x.cue,c.target)
+            level = 0
+            for other,calls in tags.items():
+                if other==tag or other[:3]!=tag[:3]:
+                    continue
+                level = max(level,1)
+                p,a,b = (candidates(x,calls) for x in local)
+                if a:
+                    level = max(level,2)
+                for triple in product(p,a,b):
+                    if not triple[0].start < triple[1].start < triple[2].start:
+                        continue
+                    level = max(level,3)
+                    offsets = [y.start-x.start for x,y in zip(local,triple)]
+                    if max(offsets)-min(offsets) <= .1+1e-10:
+                        level = max(level,4)
+                        if [x.focal for x in triple]==['0.0','1.0','0.0']:
+                            level = 5
+            by.update(range(level+1))
+        print(tag,*(by[i] for i in range(6)))
+        totals.update(by)
+    print('sum',*(totals[i] for i in range(6)))
+
+
 def challenge(source, path, folder):
     tags = F['read'](path)
     replacement = audit(source,path)
@@ -131,6 +168,7 @@ def challenge(source, path, folder):
     omit = {k:F['score']('',[c for c in keep if groups[c.x.tag]!=k],groups,quiet=True)['pct']
             for k in dict.fromkeys(groups[c.x.tag] for c in keep)}
     print('omit and refit, %', ' '.join(f'{k}={v:+.3f}' for k,v in omit.items()))
+    support(tags,cs)
 
 
 if __name__ == '__main__':

@@ -167,6 +167,40 @@ def check_past(f, seq, trace, on, off, request):
         request.history,request.motion,request.cue.pace(),request.stale and request.stale.line)
 
 
+def check_links(cases,rows_by_tag):
+    """Direct integer-time search centred on each remote cue. Ignore the score."""
+    steps = Counter()
+    dates = Counter()
+    for z in cases:
+        p,a,b = z.entry.p,z.entry.a,z.target
+        flags = set()
+        for tag,seq in rows_by_tag.items():
+            if a.tag==tag or tag[:3]!=a.tag[:3]:
+                continue
+            flags.add(1)
+            def partners(row):
+                return [(w.t-row.t,w) for w in seq if row.full and w.full
+                        and len(w.marks)==len(row.marks)
+                        and max(map(lambda x,y:abs(x-y),w.gaps,row.gaps))<=2000000]
+            for mid,v in partners(a):
+                flags.add(2)
+                for lo,u in partners(p):
+                    if u.t>=v.t:
+                        continue
+                    for hi,w in partners(b):
+                        if w.t<=v.t:
+                            continue
+                        flags.add(3)
+                        if max(abs(lo-hi),abs(hi-mid),abs(lo-mid))<=SEC//10:
+                            flags.add(4)
+                            if v.b and not u.b and not w.b:
+                                flags.add(5)
+        if 5 in flags:
+            dates[a.tag]+=1
+        steps.update(flags)
+    print('second tags',*(steps[i] for i in range(1,6)),dict(dates))
+
+
 def check(csv_path,folder,source):
     rows_by_tag,bad = rows(csv_path)
     bounds = {r['tag'][5:]:(int(r['on_whale_s']),int(r['off_whale_s']))
@@ -209,6 +243,7 @@ def check(csv_path,folder,source):
     recalc(cases,alt)
     print('screened')
     recalc([z for z in cases if z.screened])
+    check_links(cases,rows_by_tag)
 
 
 if __name__ == '__main__':
