@@ -76,7 +76,7 @@ New here are one common measure for every sea, how much it varies between season
 
 ## The verdict under every open rule
 
-**Added on 24 December 2026, after the score, on the review of @siriusfreak.** He found that more rules lived only in our program. We rebuilt each ([program](../../experiments/next-collection/method_choices.py), [output](../../experiments/next-collection/method_choices.txt)). The verdict of the score stays "undecided", because the program was public before it. "Lower end" is the bottom of the range for a new season on Fisher's z scale. The rule needs it above 0.
+**Added on 24 December 2026, after the score, on the review of @siriusfreak.** They found that more rules lived only in our program. We rebuilt each ([program](../../experiments/next-collection/method_choices.py), [output](../../experiments/next-collection/method_choices.txt)). The verdict of the score stays "undecided", because the program was public before it. "Lower end" is the bottom of the range for a new season on Fisher's z scale. The rule needs it above 0.
 
 | Open rule | As scored | Other reading | Lower end | Verdict |
 | --- | --- | --- | ---: | --- |
