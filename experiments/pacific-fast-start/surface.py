@@ -21,7 +21,7 @@ SPEEDS = np.round(np.arange(-2.5, 2.501, .1), 2)      # ms of delay per s
 DOWN, UP = SPEEDS >= .3 - 1e-9, SPEEDS <= -.3 + 1e-9
 OWN = 2.0                                             # the call's own clicks must show the echo where the line begins
 KEEP = os.environ.get("KEEP")                         # directory for the sound of calls that pass the checks, never published
-FIELDS = ["recorder", "file", "at_s", "utc", "clicks", "opening_ms", "snr_db", "near", "beat", "clean", "low_db", "mid_db", "high_db", "song", "next_n", "next_to_s",
+FIELDS = ["recorder", "file", "at_s", "utc", "clicks", "opening_ms", "snr_db", "near", "beat", "clean", "low_db", "mid_db", "high_db", "song", "alone", "next_n", "next_to_s",
           "down_z", "down_v", "down_ms", "up_z", "up_v", "up_ms", "shuffled_down_z", "shuffled_up_z"]
 
 
@@ -126,10 +126,15 @@ def piece(job):
             i, j = int(max(0, c["at"] - at0 - m.REACH) * m.FS), int((c["at"] - at0 + sum(c["gaps"]) / 1e3 + m.REACH) * m.FS); X, Y = x[i:j], y[i:j]; t, s, *rest = ears(Y); c0 = c["at"] - at0 - i / m.FS
             T = c0 + np.r_[0, np.cumsum(c["gaps"])] / 1e3; T += t[np.argmin(abs(t - c0))] - c0; why, r = checks(X, Y, t, s, T); N[why or "passed"] += 1
             if why: continue
-            out.append(dict(recorder=dep, file=f, at_s=c["at"], utc=c["utc"], clicks=len(c["gaps"]) + 1, opening_ms=round(sum(c["gaps"][:4]), 1), snr_db=c["snr"], near=near, **r, **follow(t, s, *rest, T, lambda u: clock(np.asarray(u) + i / m.FS))))
+            out.append(dict(recorder=dep, file=f, at_s=c["at"], utc=c["utc"], clicks=len(c["gaps"]) + 1, opening_ms=round(sum(c["gaps"][:4]), 1), snr_db=c["snr"], near=near, **r, alone=others(t, s, rest[-1], T), **follow(t, s, *rest, T, lambda u: clock(np.asarray(u) + i / m.FS))))
             if KEEP: sf.write(os.path.join(KEEP, f"{f}_{c['at']:.2f}.flac"), X, m.FS, subtype="PCM_16")
     except Exception as error: N[f"unread: {error!r}"[:60]] += len(C)
     return N, out
+
+
+def others(t, s, near, T):
+    """Loud clicks at most 6 dB weaker than the call's own, in the 1.5 s before and after it. Two or fewer: it stands alone."""
+    lev = np.median(s[[int(np.argmin(abs(t - u))) for u in T]]); k = near & (s >= lev - 6); return int((k & (t > T[0] - 1.5) & (t < T[0] - .03)).sum() + (k & (t < T[-1] + 1.5) & (t > T[-1] + .03)).sum())
 
 
 def pool(scan, left_out):

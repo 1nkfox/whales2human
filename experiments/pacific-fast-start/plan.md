@@ -127,6 +127,15 @@ The page says "does not carry over" only if both tests do. If the second says an
 
 *Note of 11:08 UTC, 24 December, while the second test runs and before any direction in it was counted:* **a correction.** The example in the note above does not show a second bounce. We looked at that echo click by click. It comes 26.0 ms after each click and moves by less than 0.1 ms from one click to the next. An echo off the sea surface moves with the swell, by about 0.5 ms in the two sinking or steady callers that we compared. So the echo at 26 ms is more likely a hard layer under the recorder, and that whale may well be deep. We know of no sure case of a second bounce in these recordings. It would be fainter than the first echo, and the first is already hard to see. It stays possible, so the second test goes on as planned.
 
+*Note of 11:18 UTC, 24 December, with a third of the second test read and before any direction in it was counted:* **the look changes, because there are far more encounters than we expected.** After 3,000 of 8,873 stretches of sound there are 224 new encounters already. We cannot look at the first three calls of each. So:
+
+1. One vote per encounter and kind, the first call that passes the checks and has 20 loud clicks spread over 20 s in the next minute.
+2. The agent looks at every vote that moves, up or down, and at as many of the same kind that do not, drawn by lot, all mixed. The pictures show neither movement nor direction, kind, place or date.
+3. The planned ratio is taken over clear calls. Above the line stand the movers that look like a sperm whale's call. Below it stand these and the share of clear ones among the others, scaled from the sample.
+4. The count of all votes, clear or not, is given beside it. So is the count of calls that stand alone: two other clicks of similar level or fewer in the 1.5 s before and after. On the 60 calls of the first look this number agrees with the eye on 49. It is not used for the verdict, because a whale that goes down often clicks on right after a call.
+
+The verdicts and their limits stay as they are.
+
 ## What could fool it
 
 | Rival | Guard |

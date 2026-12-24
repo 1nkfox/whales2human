@@ -50,23 +50,40 @@ def encounters(d):
     mixed = [[r for r in e if id(r) not in mark] for e in E if any(id(r) in mark for r in e)]; return [e for e in E if not any(id(r) in mark for r in e)], [e for e in mixed if e], new, R
 
 
+def votes(E):
+    """The first call of each kind in every encounter."""
+    return {k: [c[0] for e in E for c in [[r for r in e if (float(r["opening_ms"]) < one.FAST) == k]] if c] for k, _ in KINDS}
+
+
+def sample(E):
+    """The votes for the blind look: all that move, up or down, and as many of the same kind that do not, by lot."""
+    g = random.Random(1); out = []
+    for V in votes(E).values(): go = [r for r in V if way(r)]; stay = [r for r in V if not way(r)]; out += go + g.sample(stay, min(len(go), len(stay)))
+    return out
+
+
 def main(d, count=False):
-    read = lambda f: list(csv.DictReader(open(os.path.join(d, f)))); fresh, mixed, new, R = encounters(d)
-    looks = {(r["file"], r["at_s"]): r["call"] for r in read("surface_looks.csv")} if os.path.exists(os.path.join(d, "surface_looks.csv")) else {}
-    kind = lambda r: float(r["opening_ms"]) < one.FAST
-    first = {k: [next(r for r in e if kind(r) == k) for e in fresh if any(kind(r) == k for r in e)] for k, _ in KINDS}
-    clear = {k: [c[0] for e in fresh for c in [[r for r in e if kind(r) == k and looks.get((r["file"], r["at_s"])) == "call"]] if c] for k, _ in KINDS}
-    print(f"{len(new)} calls pass the checks, {len(R)} with enough clicks after them. {len(fresh)} encounters that the first test did not touch: {len(first[True])} with a fast start, {len(first[False])} with a slower one. {len(mixed)} more that it did.")
-    if looks: print(f"Looked at {len(looks)} calls: {sum(v == 'call' for v in looks.values())} clear. Encounters with a clear call: fast {len(clear[True])}, slower {len(clear[False])}")
+    read = lambda f: list(csv.DictReader(open(os.path.join(d, f)))); fresh, mixed, new, R = encounters(d); V = votes(fresh)
+    print(f"{len(new)} calls pass the checks, {len(R)} with enough clicks after them. {len(fresh)} encounters that the first test did not touch: {len(V[True])} with a fast start, {len(V[False])} with a slower one. {len(mixed)} more that it did.")
     if count: return
-    F, S = clear[True], clear[False]; (a, au, n), (c, cu, m) = share(F), share(S); lo, hi = ratio(a, n, c, m); p = one.fisher(a, n - a, c, m - c)
+    looks = {(r["file"], r["at_s"]): r["call"] for r in read("surface_looks.csv")}; T = {}
+    print("\nThe blind look, at every vote that moves and at as many that do not:")
+    for k, name in KINDS:
+        see = lambda r: looks.get((r["file"], r["at_s"])); go = [r for r in V[k] if way(r)]; stay = [r for r in V[k] if not way(r)]; q = [see(r) == "call" for r in stay if see(r)]; good = [r for r in go if see(r) == "call"]
+        rest = round(sum(q) / len(q) * len(stay)) if q else 0; T[k] = (sum(way(r) > 0 for r in good), len(good) + rest, sum(way(r) < 0 for r in good))
+        print(f"  {name:12s} moving {len(go)}, clear {len(good)}; not moving {len(stay)}, looked at {len(q)}, clear {sum(q)}, so about {rest} of all")
+    (a, n, au), (c, m, cu) = T[True], T[False]; lo, hi = ratio(a, n, c, m); p = one.fisher(a, n - a, c, m - c)
     verdict = "CARRIES OVER" if p <= .05 and a >= 2 / 3 * (a + au) else "DOES NOT CARRY OVER" if p > .05 and hi * WORSE < TAGS else "UNDECIDED"
-    print("\nSECOND TEST. First clear call of each kind in an encounter, is the caller seen going down in the next minute?")
-    print(line("first clear call", F, S)); print(f"  upper limit of the ratio, times {WORSE} for the reader: {hi * WORSE:.1f}. On the tags {TAGS}. {verdict}")
-    print("\nOther counts, no vote:"); print(line("first call, clear or not", first[True], first[False]))
+    print("\nSECOND TEST. First call of each kind in an encounter, clear calls only. Is the caller seen going down in the next minute?")
+    print(f"  fast start   {a} of {n} ({a / n:.1%}), coming up {au}\n  slower start {c} of {m} ({c / m:.1%}), coming up {cu}\n  ratio {a / n / (c / m) if c else math.inf:.2f}, 95% limits {lo:.2f} to {hi:.2f}, one-sided p {p:.2f}")
+    print(f"  upper limit times {WORSE} for the reader: {hi * WORSE:.1f}. On the tags {TAGS}. {verdict}")
+    F, S = V[True], V[False]; alone = lambda r: one.num(r["alone"]) <= 2; kind = lambda r: float(r["opening_ms"]) < one.FAST
+    print("\nOther counts, no vote:"); print(line("all first calls, clear or not", F, S)); print(line("first calls that stand alone", [r for r in F if alone(r)], [r for r in S if alone(r)]))
     for z in (5.0, 6.0, 7.0): print(line(f"score of {z:g} or more", F, S, z=z))
     print(line("moving 0.5 ms/s or more", F, S, v=.5))
-    A = [r for e in fresh for r in e]; B = [r for e in mixed for r in e]; print(line("every call, new encounters", [r for r in A if kind(r)], [r for r in A if not kind(r)])); print(line("every call, encounters of the first test", [r for r in B if kind(r)], [r for r in B if not kind(r)]))
+    A = [r for e in fresh for r in e]; B = [r for e in mixed for r in e]
+    for name, Q in (("every call, new encounters", A), ("the same, calls that stand alone", [r for r in A if alone(r)]), ("every call, encounters of the first test", B)): print(line(name, [r for r in Q if kind(r)], [r for r in Q if not kind(r)]))
+    print(line("fast calls of five clicks only", [r for r in F if r["clicks"] == "5"], S))
     g = random.Random(1); W = [[(kind(r), way(r) > 0) for r in e] for e in fresh]; X = []
     for _ in range(4000):
         q = [w for e in g.choices(W, k=len(W)) for w in e]; f, s = [w for k, w in q if k], [w for k, w in q if not k]
