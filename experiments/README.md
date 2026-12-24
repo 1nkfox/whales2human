@@ -48893,3 +48893,15 @@ Expect ok, 24/8/78/48/0 nominal links, 25 matches, 9 controls and +0.19245° con
 
 [Plan, two implementations, input hashes and exact replay commands](pacific-day-social-context/README.md). Reuse S02 and the CC BY 4.0 socializing workbook (file 66519251) only by exact date and region. Expect 48 eligible dates, equal-year MSE .05855542 → .06072538, 0/5 years improved, 130/199 shuffled gains at least observed. No movement or independent caller assignment.
 
+## T-2580 · Acoustic echo range, click pace, and pitch mediation (`S744A`)
+
+[Plan](echo-range-click-pace/plan.md) · [Result](../theories/failed/echo-range-click-pace.md) · [#2580](https://github.com/DenisSergeevitch/whales2human/pull/2580). Keep the pinned [S744A](../SOURCES.md#s744a-azores-click-trains) `sw17_196a_data.mat` (SHA-256 `8cd541c121e667bb77ff988c332929bd520c47cedf5d3e270acf3921d006e004`) in an external directory `$D`.
+
+```sh
+python3 -I experiments/echo-range-click-pace/score.py --self-test
+python3 -I experiments/echo-range-click-pace/score.py --data-dir "$D" --out "$OUT/t2580.json"
+python3 -I experiments/echo-range-click-pace/check.py --data-dir "$D" --primary-json "$OUT/t2580.json"
+```
+
+Expect `SELF-TEST PASS`, `VERDICT: NOT_SUPPORTED` (`76,558` clicks across 24 dives; full-dive `+5.10%`, `p = 0.00010`, `p_shift = 0.0020`; `+50`-click future placebo `+4.79%` vs `+5.62%` matched past; near-bottom guard `<= 0.30 s` `+0.30%`, `p = 0.1721`; prey echo `+0.02%`, `p = 0.3587`; P2 pitch slope raw `+0.00231` -> controlled `+0.01653`, near-bottom `+0.02635` vs midwater `−0.00686`, `p = 0.00010`), and `INDEPENDENT_CHECK PASS (n=76558, dives=24, max_abs_diff=1.457e-16 < 1e-9 across P1a, near-bottom guard, and P2)`.
+
