@@ -12,8 +12,8 @@ This matters here because a ship that hauls makes a sound that whales come to. I
 
 - [Straley and others (2014)](https://doi.org/10.3354/esr00595) put satellite tags on 10 whales. Seven stayed in the Gulf of Alaska. Two of them, both tagged in 2007, "closely followed" **this very survey ship** northward along the slope. So it happens. How common it is, nobody has said.
 - [Hill and others (1999)](https://repository.library.noaa.gov/view/noaa/61384): on several trips of fishing boats off Alaska the same whales, known by scars, followed for days.
-- [Janc and others (2018)](https://doi.org/10.1016/j.fishres.2018.05.019), Crozet and Kerguelen, 22,162 sets: robbing was less likely after the ship had moved more than 60 km.
-- Towers and others (2019, *ICES Journal of Marine Science*), South Georgia: one tagged sperm whale stayed with a ship for 6 days and 182 km.
+- [Janc and others (2018)](https://doi.org/10.1016/j.fishres.2018.04.019), Crozet and Kerguelen, 22,162 sets: robbing was less likely after the ship had moved more than 60 km.
+- [Towers and others (2018)](https://doi.org/10.1093/icesjms/fsy118), South Georgia: one tagged sperm whale stayed with a ship for 6 days and 182 km.
 - [Sigler and others (2008)](https://doi.org/10.1111/j.1748-7692.2007.00149.x), this survey, 1998 to 2004: whales on 16% of days. We read only the abstract. We found no test of day after day in this survey, but cannot exclude one.
 
 Closest work in this project: [T-2624](https://github.com/DenisSergeevitch/whales2human/pull/2624), same table, about the spread of robbing over years. It did not look at neighbouring days. No sound recording is shared with any work here.
@@ -92,7 +92,7 @@ US government data, no restriction stated. No survey in 2024.
 | Every whale, .3 a day | 49% | 16% | 36% |
 | Every whale, .2 a day | 24% | 39% | 38% |
 
-**Where the size comes from.** Two of seven tagged whales (29%) followed this ship, in 2007 alone two of five. So 30 to 40% that stay on for days is the plausible size. The test finds it in 75 to 95% of surveys. It is a small sample, and whales were tagged beside ships.
+**Where the size comes from.** Two of seven tagged whales (29%) followed this ship, in 2007 alone two of six. So 30 to 40% that stay on for days is the plausible size. The test finds it in 75 to 95% of surveys. It is a small sample, and whales were tagged beside ships.
 
 | Planted artefact | Yes |
 | --- | ---: |
