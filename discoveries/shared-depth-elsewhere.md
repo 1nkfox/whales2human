@@ -45,6 +45,7 @@ Whales of one size could keep company and hunt at one depth for that reason. Siz
 
 - **No listening.** One layer of food that all whales visit would do the same.
 - **It belongs to the hour, not to the day.** Whales in other recordings of the day, which can be the same whale again, are alike by only +0.12 (0.05 to 0.22).
+- **Not a forecast for the next whale.** The depth of those who hunt already [did not surely foretell](../theories/failed/newcomer-depth.md) where a whale on its way down stops, +0.17 (-0.11 to 0.51) in a planned test.
 - **Not yet a forecast in time here.** The others before minute 4 say little that is certain about a whale after it: 11% of the squared error (-9 to 29%), 132 whales. For whales with a past of their own there are 24, too few. At Blake Escarpment another whale adds about [1 to 2%](https://github.com/DenisSergeevitch/whales2human/pull/2331) to a whale's own past.
 
 ## Weak points
