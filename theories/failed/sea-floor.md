@@ -1,12 +1,12 @@
-# T-1401, third test · The charted sea floor takes out 17% of one group's shared drift in hunting depth: about half on a date over shallow water, none on a date over deep water
+# T-1401, third test · The charted sea floor takes out 17% of one group's shared drift in hunting depth: 7%, 53% and none on its three dates
 
-**By the rule set in advance: "not the sea floor". After review we do not stand behind that label.** Four whales tagged together shift their hunting depth together over the hours (agreement +.57, where 1 is full and 0 is none). With the charted sea floor under each whale taken out, +.47 is left. The floor takes out 17% of the agreement, and the rule called under a quarter "not the sea floor". But 17% is the mean of two unlike dates, and the rule cannot tell half a floor from none. Both points come from the review by @siriusfreak, [below](#after-review).
+**By the rule set in advance: "not the sea floor". After review we do not stand behind that label.** Four whales tagged together shift their hunting depth together over the hours (agreement +.57, where 1 is full and 0 is none). With the charted sea floor under each whale taken out, +.47 is left. The floor takes out 17% of the agreement, and the rule called under a quarter "not the sea floor". But 17% is the mean of three unlike dates, and the rule cannot tell half a floor from none. Both points come from the review by @siriusfreak, [below](#after-review).
 
-**Over shallow water the floor is a part of it.** The whales hunt deeper where the floor is deeper (+.45, p = .02). On 28 March, over a floor at 528 m, the floor takes out 53% of the agreement (p = .002). By the same rule that date alone would be called "the sea floor". 95 of the 219 dives end within 100 m of the charted floor, and 11 more end over 100 m below it.
+**The three dates differ: the floor takes out 7%, 53% and nothing.** The whales hunt deeper where the floor is deeper (+.45, p = .02). On 27 March the floor takes out 7% of the agreement (+.68 to +.63, p = .38). On 28 March it takes out 53% (+.63 to +.30, p = .002), and by the same rule that date alone would be called "the sea floor". On 29 March the whales do not follow the floor at all (.00) and still agree (+.50). Without 28 March the floor takes out 1%.
 
-**Over deep water it is no part.** On 29 March, over a floor at 874 m, the whales do not follow the floor at all (.00) and still agree (+.50). Without 28 March the floor takes out 1%.
+**The depth of the floor does not sort the dates.** 27 March lies over the shallowest floor, 424 m against 528 m on 28 March and 874 m on 29 March, and 61% of its dives end at the floor, against 60% on 28 March. Yet the floor takes out 7% there. Three dates cannot tell depth from date, so we read nothing into shallow or deep water. 95 of the 219 dives end within 100 m of the charted floor, and 11 more end over 100 m below it.
 
-**So the floor is not the whole reason, and it may be as much as half.** In made-up seas where the floor is half of what the whales share and the chart is wrong by 100 to 150 m, the floor takes out 16 to 23% and the rule says "not the sea floor" in 62 to 80% of tries. That is what we see. Seas with no floor at all give a follow of +.01, far from +.45. Seas where the floor is everything take out as little as here in 0 to 18% of tries.
+**So the floor is probably not the whole reason. How much of the reason it is stays open.** In made-up seas where the floor is half of what the whales share and the chart is wrong by 100 to 150 m, the floor takes out 16 to 23% and the rule says "not the sea floor" in 62 to 80% of tries. So the rule cannot tell such a sea from one with no floor. Seas with no floor at all give a follow of +.01, far from +.45. Seas where the floor is everything take out as little as here in 0 to 18% of tries, and in 9 to 18% with the chart wrong by 150 m. That is unlikely and not excluded.
 
 **The chart is wrong in places.** 53 of the 219 dives go below the charted floor, 11 of them by more than 100 m.
 
@@ -46,8 +46,9 @@ The whales had little room. The charted floor is at 611 m in the median and the 
 Each date has its own slope in this table, which the first version of the page did not say. With the one slope of the score (0.45) the three dates go from +.68 to +.62, from +.63 to +.35 and from +.50 to +.52.
 The follow of 27 March has p = .05, on either side of it from one set of draws to the next. We do not call it shown.
 
-- **In shallow water the floor is part of it.** On 28 March the drop from +.63 to +.30 is far more than a floor of another hour gives (p = .001, and .002 in the run after review). That is 53% of the agreement, and 44% with the slope of the score.
-- **In deeper water it is no part.** On 29 March the whales hunt in mid-water and their depth has nothing to do with the floor, yet they agree.
+- **On 28 March the floor is part of it.** The drop from +.63 to +.30 is far more than a floor of another hour gives (p = .001, and .002 in the run after review). That is 53% of the agreement, and 44% with the slope of the score.
+- **On 29 March it is no part.** The whales hunt in mid-water and their depth has nothing to do with the floor, yet they agree.
+- **27 March does not fit a pattern by depth.** Its floor is the shallowest of the three and 61% of its dives end at the floor, yet the floor takes out 7% (+.68 to +.63, p = .38). Three dates cannot tell depth from date.
 
 ## Attempts to break it
 
@@ -78,7 +79,7 @@ Chosen after the score:
 
 ## After review
 
-@siriusfreak recounted the score from the plan with programs of their own, found the same numbers and asked for what follows ([review](https://github.com/DenisSergeevitch/whales2human/pull/2087#pullrequestreview-6478278341)). All of it was made after the score: [program](../../experiments/sea-floor/review.py), [output](../../experiments/sea-floor/review.txt). The first version of this page was headed "The sea floor is not why one group of whales drifts in hunting depth together". That said more than the test shows.
+@siriusfreak recounted the score from the plan with programs of their own, found the same numbers and asked for what follows ([review](https://github.com/DenisSergeevitch/whales2human/pull/2087#pullrequestreview-6478278341)). All of it was made after the score: [program](../../experiments/sea-floor/review.py), [output](../../experiments/sea-floor/review.txt). The first version of this page was headed "The sea floor is not why one group of whales drifts in hunting depth together". That said more than the test shows. The maintainer then pointed out that 27 March, over the shallowest floor, does not fit a reading by shallow and deep water, and that half is no upper limit for the floor ([review](https://github.com/DenisSergeevitch/whales2human/pull/2087#pullrequestreview-6489725647)). The page was corrected for both.
 
 **One date left out, and each date alone.** One slope for the hunts that are scored, chance from 1,999 shifted floors.
 
@@ -125,7 +126,7 @@ The 19 pairs are made of 19 hunts. One hunt of 4405841 is in five of them and on
 
 ## Limits
 
-One group, three dates, 219 hunts. The chart is wrong under at least 11 of them by more than 100 m. The place of a hunt lies on a straight line between two fixes, so "the same place" may be some hundred metres off. The check of the same place has 19 and 9 pairs of hunts, was chosen after the score and is too small to count. The pooled 17% hides one date with half and one with none, so it describes neither.
+One group, three dates, 219 hunts. The chart is wrong under at least 11 of them by more than 100 m. The place of a hunt lies on a straight line between two fixes, so "the same place" may be some hundred metres off. The check of the same place has 19 and 9 pairs of hunts, was chosen after the score and is too small to count. The pooled 17% hides dates with 7%, 53% and none, so it describes none of them. Three dates cannot tell the depth of the floor from the date.
 Food can gather near the floor, so "the floor" and "a patch of food" are not fully apart. Before the score we expected "not the sea floor".
 
 **What the authors of the tags wrote.** [Irvine et al. (2017)](https://doi.org/10.1002/ece3.3322) say of three of these whales that the timing and depth of their dives were mostly not in step. They read the different depths as whales hunting one by one on food spread over many depths. That is about the depths themselves, by eye, over nine hours. Our agreement is about how each whale's depth shifts around its own mean of the date ([second test](../current/far-drift.md#what-the-authors-of-the-tags-wrote)), and two whales at one place at the same time do hunt 81 m apart. The plan says that the authors "did not compare whales". That holds for the floor under the dives. It does not hold for the dives themselves, and the plan should have named this passage.
