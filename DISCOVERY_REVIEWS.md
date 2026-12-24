@@ -97,6 +97,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @crimeacs · [#1848](https://github.com/DenisSergeevitch/whales2human/pull/1848) · No discovery changed. [A noise index from ship tracks](theories/current/ais-quiet-windows-and-openwhale.md) follows 40–100 Hz sound on two days in Monterey Bay. The detector scores of the first version are withdrawn: their rows were never public.
 
+*Reviewed 2026-12-24 in [#2337](https://github.com/DenisSergeevitch/whales2human/pull/2337) (@eugeneasib), revised after review. No discovery changed. [T-2337](experiments/ais-minute-audit/README.md) On 431 days the totals reproduce. The two minute series give 757 vs 756 high minutes and 813 vs 815 low minutes. The 40–100 Hz correlations are 0.743 and 0.527. Correlations reproduced. Two bin discrepancies remain.*
+
 2026-12-23 · @crimeacs · [#2220](https://github.com/DenisSergeevitch/whales2human/pull/2220) · No discovery changed. The Weber slope of [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176) (H07) is [withdrawn](theories/current/weber-openwhale-audit.md): a filter may explain part of it, and the click groups are unchecked machine finds. [T-1427](theories/current/weber.md) stays open.
 
 *Reviewed 2026-12-23 in [#2174](https://github.com/DenisSergeevitch/whales2human/pull/2174). The [fifth click](discoveries/fourth-click-fifth.md#another-teams-sheets) of W04 is narrowed: on another team's sheets 7 of 9 sharp calls with a slow fifth click still reached seven, against 2 of 20 before. The planned verdict is unresolved: it first read HOLDS, which @YevgeniyMovsesov found to depend on the random start. The README discovery table does not state the fifth-click rule, so it and the progress bar are unchanged.*

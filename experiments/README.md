@@ -51431,6 +51431,10 @@ near and far counts, then D, F and S from the plan. `target` gives panel,
 REC, line, decision, then P/N/O lines where applicable, predictions and
 absolute errors in repeat, older, midpoint, fresh order. Header is line 1.
 
+## AIS minutes and recorded sound
+
+[#2337](https://github.com/DenisSergeevitch/whales2human/pull/2337) · [Inputs, command and results](ais-minute-audit/README.md). Compare the two minute series from #1848 with the day totals and hydrophone power.
+
 ## T-1848 · Ship tracks and measured noise
 
 [Page](../theories/current/ais-quiet-windows-and-openwhale.md) · [431 days](ais-noise-control/daily_431d_summary.csv) · [Two days by minute](ais-noise-control/minute_validation_2d.csv) · [Scorer](ais-noise-control/score.py), standard library only
