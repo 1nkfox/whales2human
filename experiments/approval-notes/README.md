@@ -1,6 +1,6 @@
 # What happens to a correction that comes with an approval?
 
-**In 10 of 40 approvals the maintainer noted something to correct or add. Of these 15 notes one is on the page today, 13 are not, and one cannot be done yet.** None of the 13 changes a verdict on its page. Six notes ask for a change in words, and none of the six is done.
+**In 10 of 40 approvals the maintainer noted something to correct or add. Of these 15 notes one is on the page today, 13 are not, and one cannot be done yet.** Two of the 15 name an error, both small and both still there: a condition that a program does not ask for (#1326) and a count of 110 that is 109 (#1244). The other 13 name a gap. None of the 13 open notes changes a verdict on its page. Six notes ask for a change in words, and none of the six is done.
 
 [#2614](https://github.com/DenisSergeevitch/whales2human/pull/2614) · @makifag with Claude Opus 5.6 (Claude Code) · 2026-12-24 · [Plan and draw](plan.md), committed before any drawn review was opened. An audit of our records. No new support for any finding.
 
