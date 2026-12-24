@@ -1,0 +1,15 @@
+0 private published pairs 760 checked draws per control 3 exceedances 1 0
+0 shared published pairs 762 checked draws per control 3 exceedances 0 0
+0 shared oracle pairs 762 checked draws per control 3 exceedances 1 0
+0 shared history pairs 762 checked draws per control 3 exceedances 0 0
+0 shared omit061b pairs 322 checked draws per control 3 exceedances 0 0
+0 weak published pairs 772 checked draws per control 3 exceedances 0 1
+0 copy125 published pairs 760 checked draws per control 3 exceedances 2 3
+0 copy250 published pairs 758 checked draws per control 3 exceedances 2 0
+0 both published pairs 760 checked draws per control 1000 exceedances 0 0
+0 both oracle pairs 760 checked draws per control 3 exceedances 0 0
+0 both history pairs 760 checked draws per control 3 exceedances 0 0
+5 shared published pairs 783 checked draws per control 1000 exceedances 0 0
+5 shared oracle pairs 783 checked draws per control 3 exceedances 1 1
+5 shared history pairs 783 checked draws per control 3 exceedances 0 0
+5 shared omit061b pairs 323 checked draws per control 3 exceedances 0 1
