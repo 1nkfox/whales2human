@@ -2,6 +2,10 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-2546 · Late energy across tags
+
+[Plan](late-tail/plan.md) · [Replay](late-tail/replay.py) · [Inputs and results](../theories/failed/late-tail.md#reproduce). Four S04 FLACs yield 97 and 82 candidate pairs.
+
 ## T-1416 · Overlap and dive timing
 
 [Replay instructions and result](../theories/failed/overlap-packing.md#scope-and-replay) · [Plan](overlap-packing/plan.md) · [Forecasts](overlap-packing/output.txt). Python and NumPy with the pinned S19A CSV and bundled #1416 table. Expect .825565 → .840256 on 92 shallow anchors.
