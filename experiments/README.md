@@ -49846,3 +49846,20 @@ python tools/s06.py check "$D/S06"  # under a minute; ends with "0 listed errors
 S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_depth.py "$D/S06"   # an old program; 13 lines on stderr name the repairs
 ```
 
+## Whale number 2
+
+[T-2618](../theories/current/number-two.md) · [rule](number-two/rule.md) · [plan](number-two/plan.md) · [list program](number-two/list.py), [programs](number-two/programs.csv), [pages](number-two/pages.csv), [sorting by hand](number-two/reading.csv) · [main program](number-two/rerun.py), [what the renamed tables change](number-two/check.txt), [made-up whales](number-two/worlds.txt), [score](number-two/output.txt), [sorting check](number-two/sort.txt) · [after the score](number-two/after.py), [output](number-two/after.txt) · [second count](number-two/check.py), [output](number-two/second_count.txt) · [reviewer's count](number-two/review.py), [output](number-two/review.txt) · [after the review](number-two/revisit.py), [output](number-two/revisit.txt). Python 3.12, NumPy 2.5.5, SciPy 1.18.1, xlrd 2.0.2. `$D` holds `sperm-whale-dialogues.csv` and `DominicaCodas.csv` of [S01](../SOURCES.md#s01-dominica-dialogues) in `S01/`, the table of [S19A](../SOURCES.md#s19a-retagged-deployment) in `S19A/`, `Haifa_annotations.csv` of [S05](../SOURCES.md#s05-birth-encounter) in `S05/`, and the worksheets of [S04](../SOURCES.md#s04-may-recordings) in `S04/` and `Remote/`.
+
+```sh
+P=experiments/number-two
+python3 -I $P/rerun.py check "$D"
+python3 -I $P/check.py "$D"
+python3 -I $P/review.py "$D"             # under a minute
+python3 -I $P/revisit.py "$D"            # about 3 minutes
+python3 -I $P/rerun.py sort "$D"
+python3 -I $P/after.py "$D"              # about 15 minutes
+python3 -I $P/rerun.py score "$D"        # about 20 minutes
+python3 -I $P/rerun.py worlds "$D" 20    # about 35 minutes
+```
+
+The programs of the other studies run unchanged on a renamed copy of the two tables in a temporary folder. `rerun.py` checks both SHA-256 values. Expect seven planned results that end in `READING: stands`, plus T-1752 as a check, `ratio 1.660` for T-129 by conversation and `ratio 1.340` with the file split, and `0.639` for T-138. `list.py` needs a checkout of `5dfbd1e6f` and an output folder. Fixed seeds. The sorting in `reading.csv` was done by hand.

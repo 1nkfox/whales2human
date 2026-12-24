@@ -4154,3 +4154,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
+2026-12-24 · [#2618](https://github.com/DenisSergeevitch/whales2human/pull/2618) · No discovery changed and the progress bar is unchanged. [Whale number 2](theories/current/number-two.md): the main program of no row of the discovery table follows a caller number through a whole file, judged from the lines that use it. Nine open results that do keep their answer when the number is read inside one conversation. The ratio of [T-129](theories/current/role-free.md), which is not in the table, falls from 1.77 to 1.34 in one reading. A recount of reused recordings.
