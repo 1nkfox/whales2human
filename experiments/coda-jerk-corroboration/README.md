@@ -47,6 +47,27 @@ At 10 Hz, 363 of 420 one-sample implants and 300 of 420 rotation implants were h
 
 S06 measures tag motion. A true translation or rotation parallel to the local magnetic field can evade magnetic corroboration. A changing mount and a turning whale can both rotate that tag. The reused S01 and S19A labels do not independently locate the emitter, and the S06 audio–sensor latency was not calibrated here. A next test needs higher-rate synchronized A/M and sound, an independent body or attachment reference, and labelled motion examples acquired without using the coda clock to select them.
 
+## Post hoc audit of unclassified native rotations
+
+After [review](https://github.com/DenisSergeevitch/whales2human/pull/2396#pullrequestreview-6489447560), the native-grid replay separated the 420 planted rotations into 114 persistent, six at or below the jerk threshold and 300 above threshold but unclassified. All 300 unclassified windows put the selected jerk peak at the implanted step. They failed the following persistent-class rules. Each rule was evaluated for every case, so counts overlap. “Either” counts each case only once for that rule.
+
+| Rule that failed | First later endpoint | Second later endpoint | Either or joint |
+| --- | ---: | ---: | ---: |
+| Magnetic field direction at least 2° from the earlier mean | 0 | 0 | 0 |
+| Acceleration norm within 3% of the earlier mean | 16 | 21 | 29 |
+| Magnetic field norm within 1% of the earlier mean | 6 | 13 | 13 |
+| Angle between acceleration and magnetic field within 2° of the earlier value | 31 | 41 | 49 |
+| Later magnetic means within 1° of each other |  |  | 292 |
+| All endpoint vector means nonzero |  |  | 0 |
+
+There were 223 cases with one failed rule, 71 with two and six with three. The counts point to instability between the two later magnetic means under the recorded background. For a paired synthetic check, hold both channels at their earlier means from one second before the implant through the segment end, then apply the same lasting 20° rotation at the implant time. Keep the original jerk threshold. On this stationary background all 300 previously unclassified rotations pass the persistent rule, all 114 recoveries still pass, and the six below-threshold cases stay quiet. Freezing the background changes the local vectors and can change jerk amplitude. This check identifies sensitivity of the planted audit to ongoing background motion and does not identify what moved on the whale or revise the original inconclusive result.
+
+Run the post hoc diagnostic with the same pinned file layout described below. It rebuilds only the native planted panel, checks both implementations of the classifier, and prints counts by rule, later endpoint and number of failed rules. A separate recount using the original Rodrigues implants and vector operations reproduced every reported endpoint count. The [frozen plan](plan.md), scorer and checker remain as originally scored.
+
+```sh
+python -I -X utf8 experiments/coda-jerk-corroboration/rotation_failures.py --s06 "$D/S06" --extra "$D/S06-extra" --retag "$D/retag.csv" --dialogues "$D/sperm-whale-dialogues.csv"
+```
+
 ## Replay
 
 S06 v2 is by Ellen Jacobs, Shane Gero, Chloe Malinka, Pernille Tønnesen, Kristian Beedholm, Stacy DeRuiter and Peter Teglberg Madsen ([S06](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0). The [plan](plan.md#inputs-and-clock) links the wear estimates by @yesetsissenov ([S1821W](../../SOURCES.md#s1821w-wear-estimates)), DSWP annotations released by Assayag, Gero, Paradise and Diamant ([S19A](../../SOURCES.md#s19a-retagged-deployment), aab40e2) and by Sharma et al., with DSWP and Project CETI ([S01](../../SOURCES.md#s01-dominica-dialogues), 7228c8e). The GitHub release table terms are unclear. The linked S01 Zenodo copy is CC BY 4.0. Provide files from the original sources. No source rows, traces or wear estimates are redistributed here.
