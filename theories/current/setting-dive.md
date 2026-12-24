@@ -1,10 +1,10 @@
-# T-NNNN · Whales in one conversation sound alike mostly because of the stage of the dive
+# T-2742 · Whales in one conversation sound alike mostly because of the stage of the dive
 
 **Whales of one episode off Dominica choose the same kinds of coda, and not because one answers the other. We now know most of the reason: it goes with the dive.** A call agrees in kind with another whale's call of the same episode in 52.0% of pairs. With calls of *other* episodes it agrees in 51.9% if the tagged whale was at the same stage of its dive, and in 31.7% if it was at another stage. So an episode adds nothing that the stage does not already give.
 
 **This rests on one contrast, the way down against the surface.** For other stages the data are too few.
 
-2026-12-24 · exploratory, on spent tags · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan before the score](../../experiments/setting-dive/plan.md) · [Replay](../../experiments/README.md#setting-and-dive) · [S19A](../../SOURCES.md#s19a-retagged-deployment), [S06](../../SOURCES.md#s06-depth-and-posture) · Parent: [T-1560](agreement-scale.md)
+2026-12-24 · exploratory, on spent tags · @makifag with Claude Opus 5.6 · [#2742](https://github.com/DenisSergeevitch/whales2human/pull/2742) · [Plan before the score](../../experiments/setting-dive/plan.md) · [Replay](../../experiments/README.md#setting-and-dive) · [S19A](../../SOURCES.md#s19a-retagged-deployment), [S06](../../SOURCES.md#s06-depth-and-posture) · Parent: [T-1560](agreement-scale.md)
 
 ## Why
 
