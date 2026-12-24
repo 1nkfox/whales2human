@@ -2,8 +2,9 @@
 
   In a program:     sys.path.insert(0, "tools"); import s06;  m = s06.loadmat("D/S06/sw14_119aprh10.mat")
                     m is what scipy.io.loadmat gives, repaired. s06.notes(m) says what was done.
-  Any old program:  python tools/s06.py run PROGRAM.py ARGUMENTS            unchanged, on repaired records
-                    PYTHONPATH=tools/s06_path python PROGRAM.py ARGUMENTS   the same for programs that start several processes
+  Any old program:  python tools/s06.py run PROGRAM.py ARGUMENTS            unchanged, on repaired records. Also as python -I tools/s06.py run ...
+                    PYTHONPATH=tools/s06_path python PROGRAM.py ARGUMENTS   the same for programs that start several processes. Never with -I
+                    One line on stderr for each repaired record. No such line: nothing was repaired
   The files:        python tools/s06.py check D/S06                         is every listed error really there?
   The list:         python tools/s06.py list
 
@@ -36,7 +37,7 @@ MIRROR = ("sw14_106b", "sw14_114b", "sw14_119b")
 STAYS = {"sw16_133b": "unsteady magnetometer: heading not usable", "sw15_091a": "the record skips 11.23 s at 6,432 s",
          "sw15_078c": "the record skips 9 to 17 s at 16,346 s, length unknown"}
 ALL = ("faults", "end", "compass")
-real = None
+real, say = None, False
 
 
 def tag_of(path):
@@ -149,6 +150,8 @@ def loadmat(file, *args, repair=None, blame=None, variable_names=None, **options
     plain = {k: v for k, v in options.items() if k != "squeeze_me"}
     m = real(file, *args, variable_names=more, **plain)
     m = fix(m, tag, repair, blame)
+    if say:
+        print(f"s06.py: {tag}: {'; '.join(notes(m)) or 'nothing to repair'}", file=sys.stderr)
     if options.get("squeeze_me"):
         import numpy as np
         m = {k: np.squeeze(v)[()] if hasattr(v, "shape") else v for k, v in m.items()}
@@ -156,8 +159,9 @@ def loadmat(file, *args, repair=None, blame=None, variable_names=None, **options
 
 
 def patch():
-    """from now on every program of this process reads repaired records"""
-    global real
+    """from now on every program of this process reads repaired records, and each one is named on stderr"""
+    global real, say
+    say = True
     import scipy.io
     if scipy.io.loadmat is not loadmat:
         real = scipy.io.loadmat

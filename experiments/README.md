@@ -41993,4 +41993,5 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 ```sh
 python tools/test_s06.py            # nine tests, no recordings
 python tools/s06.py check "$D/S06"  # under a minute; ends with "0 listed errors are not there"
+S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_depth.py "$D/S06"   # an old program; 13 lines on stderr name the repairs
 ```

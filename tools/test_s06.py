@@ -128,9 +128,14 @@ class Repairs(unittest.TestCase):
         for i, line in enumerate(("from scipy.io import loadmat", "import scipy.io; loadmat = scipy.io.loadmat")):
             old = Path(self.box.name) / f"old{i}.py"
             old.write_text(line + "\nimport sys; print(len(loadmat(sys.argv[1])['p']))\n")
-            for command, more in (([str(HERE / "s06.py"), "run", str(old)], {}), ([str(old)], {"PYTHONPATH": str(HERE / "s06_path")})):
+            path = {"PYTHONPATH": str(HERE / "s06_path")}
+            for command, more in (([str(HERE / "s06.py"), "run", str(old)], {}), (["-I", str(HERE / "s06.py"), "run", str(old)], {}), ([str(old)], path)):
                 out = subprocess.run([sys.executable, *command, str(f)], capture_output=True, text=True, env={**os.environ, **more})
                 self.assertEqual(out.stdout.strip(), "218600", out.stderr)
+                self.assertIn("s06.py: sw15_061c: ", out.stderr)
+            out = subprocess.run([sys.executable, "-I", str(old), str(f)], capture_output=True, text=True, env={**os.environ, **path})
+            self.assertNotIn("s06.py", out.stderr)                       # -I ignores PYTHONPATH: not repaired, and no line says it was
+            self.assertNotEqual(out.stdout.strip(), "218600")
 
     def test_the_check_finds_a_missing_error(self):
         self.save(record(4200), "sw15_078b")
