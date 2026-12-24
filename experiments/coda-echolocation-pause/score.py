@@ -378,6 +378,24 @@ def run_analysis(data_dir: Path) -> dict:
             "pause": summarize_excess(df_main[df_main["tag"] != "sw091a"], "ex_pause"),
             "pace": summarize_excess(df_main[df_main["tag"] != "sw091a"], "ex_pace"),
         },
+        "posthoc_dedup_no_090b_caller_31": {
+            "pause": summarize_excess(
+                df_main[(df_main["tag"] != "sw091a") & ~((df_main["tag"] == "sw090b") & (df_main["t0_orig"] >= 28480.0) & (df_main["t0_orig"] <= 28500.0))],
+                "ex_pause",
+            ),
+            "pace": summarize_excess(
+                df_main[(df_main["tag"] != "sw091a") & ~((df_main["tag"] == "sw090b") & (df_main["t0_orig"] >= 28480.0) & (df_main["t0_orig"] <= 28500.0))],
+                "ex_pace",
+            ),
+        },
+        "posthoc_tiers_1_2_all": {
+            "pause": summarize_excess(df_main[df_main["tier"].isin([1, 2])], "ex_pause"),
+            "pace": summarize_excess(df_main[df_main["tier"].isin([1, 2])], "ex_pace"),
+        },
+        "posthoc_tiers_1_2_dedup": {
+            "pause": summarize_excess(df_main[(df_main["tag"] != "sw091a") & df_main["tier"].isin([1, 2])], "ex_pause"),
+            "pace": summarize_excess(df_main[(df_main["tag"] != "sw091a") & df_main["tier"].isin([1, 2])], "ex_pace"),
+        },
         "leave_one_date_out": {},
         "events": df_main.to_dict(orient="records"),
     }
@@ -484,7 +502,7 @@ def main() -> None:
         f"bout={p2['bout_mean']:+.4f} pooled={p2['pooled_mean']:+.4f}"
     )
     print(f"Tiers: {res['primary_10s']['tier_counts']}, has_f1_pre={res['primary_10s']['has_f1_pre_count']}, shared_click={res['primary_10s']['shared_click_count']}")
-    for name in ("short_5s", "pre_cue_placebo_5s", "no_f1_pre", "no_shared_clicks", "without_sw091a"):
+    for name in ("short_5s", "pre_cue_placebo_5s", "no_f1_pre", "no_shared_clicks", "without_sw091a", "posthoc_dedup_no_090b_caller_31", "posthoc_tiers_1_2_all", "posthoc_tiers_1_2_dedup"):
         s1, s2 = res[name]["pause"], res[name]["pace"]
         print(
             f"  {name:20s}: P1={s1['date_mean']:+.4f} (p={s1['p_exact']:.4f}, n={s1['n_events']}/{s1['n_dates']}d) | "
