@@ -59,3 +59,36 @@ If 1 and 3 hold, the page gives the turn for every dive and a small function tha
 - A whale can sink, drift or glide a little across its length. A few degrees mean nothing. That is why the line is at 15.
 - An error of the roll alone, with the nose right, is not seen by pressure.
 - The heading rests on the compass as well. Its own errors are not tested here.
+
+## Added on 24 December 2026, after the first result and before the second run
+
+The first run ([output.txt](output.txt)) met all three predictions. The third one only just: r = 0.42 where .4 was asked, and the same side in 3 of 4. So before I call this a list of errors I look for their cause. **Everything below was decided after seeing that result.**
+
+What I looked at to write this: the nose of whole dives fitted in the tag's own frame (`A` in place of `Aw`), the move of that nose from one dive to the next, the published posture at the surface, and the turn from tag to whale worked out from the four vectors, the way [#904](../../theories/current/frame-qc.md) does it. Not looked at: halves of a dive in the tag's own frame, and tail beats in the tag's own frame.
+
+What that showed:
+
+- `Aw` is `A` turned, to the last digit. Written as three angles (pitch, roll and heading of the tag on the whale), the turn is a broken line with no bend between its corners. #904 saw that it changes slowly and left the cause open.
+- In 16 files the turn is the same for the whole record. In the other 11 it has a corner at the start and at the end of each dive and runs straight between them, by up to 179 degrees in one dive (133a, 17,084 to 19,546 s).
+
+So in these 11 files the published posture rests on a claim: **the tag slid evenly over the skin all through the dive.** This can be tested.
+
+[Program](slide.py). It ran only on planted slides before this was made public ([planted.txt](planted.txt)).
+
+8. **Blocks and dives** as in rules 1 to 4, but gravity is taken from `A`, in the tag's own frame. The published turn C is worked out for the middle sample of each block. The **typical nose** is 5.6 degrees above the published first axis: the median of the readable dives of the first run (to the side it is −1.2, taken as 0).
+9. **Halves.** Each readable dive is split in the middle. In each half the nose is fitted in the tag's own frame. Both noses are then seen through one and the same turn, C at mid-dive. *Seen* is how far the nose moves from the first half to the second, to the side or up. *Said* is how far it moves if C is right: the mean first column of C over each half, seen the same way. The side axis from the tail beats (rule 6, from `M`) gets the same treatment with the second column.
+10. **The slope of seen on said.** The middle of the slopes of all pairs of dives, each weighted by its distance in *said*. The 95% interval draws whole tags 5,000 times. I planted slides of −30 to 30 degrees in the 16 files with one fixed turn, with a real slide and with a false one, where only the turn moves:
+
+    | | Real slide | No slide | Line between |
+    | --- | ---: | ---: | ---: |
+    | Nose, to the side | 0.68 (0.64 to 0.73) | 0.01 (−0.03 to 0.05) | **0.34** |
+    | Nose, up or down | 0.80 (0.72 to 0.89) | −0.04 (−0.12 to 0.02) | 0.40 |
+    | Tail beats, to the side | 1.03 (0.84 to 1.28) | 0.03 (−0.18 to 0.25) | 0.52 |
+
+    **The tag sat still** if the whole interval lies below the line. **It slid as published** if the whole interval lies above. Anything else is undecided. Left out and listed one by one: cases where the turn says more than 45 degrees, and 106b and 114b, where one sensor axis has the wrong sign. 133b is left out of the tail beats, its magnetometer is unsteady.
+
+**Prediction:** inside dives the tag sat still, by the nose to the side. That is the one that counts. The other two are support. Between dives (second half against the first half of the next dive) I report the same without a prediction, because real slips happen there too.
+
+If the tag did slide as published, the turn in these 11 files is right and the first run needs another explanation.
+
+11. **Hours.** For every block on the whale between the first and the last readable dive: the angle between the typical nose and the true one, which is the nose of this dive in the tag's own frame turned by C. Outside a readable dive I take the nearest one. If the readable dives before and after differ by 10 degrees or more, the block counts as unknown. I give the hours at 15, 30 and 90 degrees, and how many of them #1632 does not mark.
