@@ -2,7 +2,7 @@
 
 **In the opening, far more than in the pause.** Sperm whales of the Mediterranean share a call of four clicks: three, a pause, one more. In the west it is slow, off Greece mostly fast. The fast one is not the slow one played at a higher speed. Its three opening clicks come almost as one and take **6 times** less time than in the west, its pause only **1.7 times** less.
 
-**Two forms stand side by side off Greece.** The close call makes up four fifths of what we compared, and 29 of 38 eastern recording groups also hold slow calls. Our planned figure, an opening 4.5 times shorter, is an average over both. @crimeacs [found this in review](https://github.com/DenisSergeevitch/whales2human/pull/2681). So we cannot say that one call turned into the other. The close call may as well have been added.
+**Two forms stand side by side off Greece.** The close call makes up four fifths of what we compared, and 29 of 38 eastern recording groups also hold slow calls. Our planned figure, an opening 4.5 times shorter, is an average over both. @crimeacs [found this in review](https://github.com/DenisSergeevitch/whales2human/pull/2681). So we cannot say that one call turned into the other. The close call may as well have been added, and the paper that found the dialects takes it for a new form too.
 
 **Nor is it what a western whale does when it hurries.** Where western whales call faster, the pause shrinks nearly as much as the opening. (Some Pacific clans do otherwise.) Carried on to the eastern opening, that rule gives a pause of about 95 ms. The eastern whales leave 201 ms. This second part was counted afterwards.
 
@@ -14,9 +14,14 @@
 
 ## Why ask
 
-[Hersh and others (2026)](https://doi.org/10.1098/rspb.2026.0165) found the two dialects. They take the eastern one for a changed form of the older western one. How a call changes says something about what whales copy. If only the pace had moved, the two would share one rhythm. They do not.
+[Hersh and others (2026)](https://doi.org/10.1098/rspb.2026.0165) found the two dialects. They take the slow western call for the older one and the fast eastern one for a new form that arose in the east. How calls differ says something about what whales copy. If only the pace had moved, the two would share one rhythm. They do not.
 
-We could not open the paper. We read its abstract in search results and the [press release](https://www.eurekalert.org/news-releases/1132978). They call the eastern type faster, and name the two "slow 3+1" and "fast 3++1". The second name already hints at a long pause, so the direction of our prediction was not blind. If the paper gives the gaps, the first table below is theirs before it is ours.
+**What the paper says about it.** *Added later on 24 December.* The first version of this page said that the paper could not be opened. That was wrong. There is an [open copy](https://pure.mpg.de/rest/items/item_3717299_1/component/file_3717300/content), and [T-2168](med-asymmetry.md) by @solucas1, already in this repository, links it. We read it only after all the counts below.
+
+- That the eastern call has a proportionally longer pause is known. The paper takes the name 3++1 from Drouot and others (2004) with that meaning, and its figure 3 draws the typical calls of both dialects. So the direction of our result is theirs.
+- Yet its discussion calls the two *tempo forms* of one pattern, and proposes that dialects may begin with a shift between calls of similar rhythm and different tempo. **That is the point our measure bears on:** pace alone does not turn one into the other.
+
+Before the test we knew the abstract and the [press release](https://www.eurekalert.org/news-releases/1132978). The names "slow 3+1" and "fast 3++1" already hint at a long pause, so our prediction was not blind.
 
 ## The planned test
 
@@ -51,6 +56,8 @@ Counted after a review by @crimeacs, who recounted the planned test with a progr
 **The same holds inside families.** Eight of 17 have at least three calls of each form. From their own slow to their own close calls the opening gets 7.0 times shorter and the pause 1.55 times (R .23). A recording can hold several whales, so this does not show that one whale uses both.
 
 **The slow eastern calls are mostly not the western call.** Only 31% of them have a clear pause, in the west 90%. In most the last gap is only a little longer, typically by a quarter. If only slow calls with a clear pause count, five families are left, and R is again .23.
+
+**What the whales were doing may decide.** The paper cites Frantzis and Alexiadou (2008) on male whales off Greece. There the slow call was about half of all calls and came on the way down and up. The fast one was 16% and was recorded only at the surface. If families do the same, our two forms are two situations, and a difference between seas could partly be one of what was recorded. The table does not say what the whales were doing. We have not read the study of 2008 itself.
 
 ## The second planned question does not settle anything
 
@@ -104,7 +111,7 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 
 **Nearly all eastern families do it.** The table has 17 unit labels in the east, and 16 of them have calls of these types. In 15 they are more than half of the four-click calls. *Casper* has 3 of 34 and *Lakon* 0 of 47.
 
-**The low share of 2019 is no sign of a change.** From 2005 to 2014 the types 47 and 49 are 59 to 93% of the eastern four-click calls of a year, in 2019 only 8 of 77. But 2019 is three days, two with *Lakon* and one with *Zante*. Four earlier days also have 7% or less. Zante fell from 20 of 22 to 8 of 30, one day in 2008 against one in 2019. That day of 2019 has two recordings half an hour apart. The first holds 22 four-click calls and none is fast, the second 8 and all are fast. Whether the same whales changed over or others came, the table does not say.
+**The low share of 2019 is no sign of a change.** From 2005 to 2014 the types 47 and 49 are 59 to 93% of the eastern four-click calls of a year, in 2019 only 8 of 77. But 2019 is three days, two with *Lakon* and one with *Zante*. Four earlier days also have 7% or less. Zante fell from 20 of 22 to 8 of 30, one day in 2008 against one in 2019. That day of 2019 has two recordings half an hour apart. The first holds 22 four-click calls and none is fast, the second 8 and all are fast. Whether the same whales changed over or others came, the table does not say. (The text of the paper has Zante slow in 2008 and fast in 2019. Its own figure 3 and the released table have it the other way round, as here.)
 
 **The close triple is not unique.** Calls of four to ten clicks that begin with two gaps under 50 ms are 1,156 of 2,427 off Greece and 29 of 2,434 in the west. In the Pacific they are 441 of 1,494 in the clan *RI* and 153 of 1,960 in *PALI*, and 0 of 1,977 in *PO*. Only the calls of four clicks can be set beside the eastern form, see above.
 
@@ -113,10 +120,20 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 ## Limits
 
 - One table for the change itself, and dialects were sorted by the same gaps. That the east is faster is given, not found.
-- Whether anyone changed a call, or added one, and when, is not seen here. The direction from west to east is the authors' reading. Nothing between the two forms was recorded often, but the table begins in 2003.
-- We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: off Greece it stands in 40 groups, with the two short gaps within a quarter of each other in 76% of calls. That the same form was marked off Japan is weak support. Both tables come from work led by the same first author, and we do not know who marked the calls.
+- Whether anyone changed a call, or added one, and when, is not seen here. The direction from west to east is the authors' reading. [T-2168](med-asymmetry.md) tested one argument for it and found it borderline. Nothing between the two forms was recorded often, but the table begins in 2003.
+- We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: off Greece it stands in 40 groups, with the two short gaps within a quarter of each other in 76% of calls. That the same form was marked off Japan is weak support. The calls off Greece were all marked by the first author with one program, those in the west by several people with several programs. So a habit of marking is not excluded. The Pacific table comes from work led by the same author, and we do not know who marked it.
 - Nothing shows that whales hear the difference in shape or use it.
 
-**Next test.** The oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction for the old and the middle recordings:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change. Both forms could have been there all along, so the share of close calls counts too: **we expect at least half in the old recordings off Greece**, as in 2005 to 2014. Less than a fifth would speak for a form that spread later.
+**What older studies already say**, as the paper reports them. We have not read them.
+
+| Where | Calls | Fast or shortest form |
+| --- | --- | --- |
+| Ionian Sea, Drouot and others 2004 | groups | 41.2% of calls fast, 12.9% slow 3+1 |
+| Off Greece, Frantzis and Alexiadou 2008 | 490 of 12 males | 16.1% fast, about half slow |
+| Gulf of Catania, Lelong and others 2024 | 1,416, between the basins | means of 925, 896, 650 and 314 ms, the shortest 2.3% of four-click calls |
+
+Before we read this, the page predicted for old recordings off Greece that at least half would be close. The Ionian Sea of 2004 fits, about three quarters of the two forms together. **It was known, so it does not count as a forecast.** It does speak against a close form that spread only lately.
+
+**Next test.** The same eastern whales at the surface and on a dive, by tag or by tracked clicks. **Prediction, if the two forms are two situations:** the opening is under 100 ms in most four-click calls at the surface and over 200 ms in most on the way down and up. If both forms come alike in both, the situation does not explain them. And the single gaps behind the studies of 2004 and 2024: calls with an opening of 100 to 200 ms should stay under 15%. More than 30% would speak for a gradual change.
 
 A second program without shared code gives the same R, band, slope and signs, p .0515 for the longer calls, and the same count for RI. The same agent wrote both.
