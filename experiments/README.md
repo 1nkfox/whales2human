@@ -1515,6 +1515,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
+[T-2172 · Seven-click grouping on 2005 mono recordings](id-riskmono.md)
+
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-1392 · Rival days and false names](id-veto.md)
