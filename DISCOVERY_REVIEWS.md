@@ -3978,6 +3978,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2340](https://github.com/DenisSergeevitch/whales2human/pull/2340). No discovery changed. [A family of listener forecasts](tools/listener-family.md) uses invented counts to check sensitivity and reporting. No animal or recording was scored.*
 
+*Reviewed 2026-12-24 in [#2693](https://github.com/DenisSergeevitch/whales2human/pull/2693) by @DenisSergeevitch. No discovery changed. The [planning prompt](.agents/skills/autoresearch/references/commands/classic.md#what-could-this-study-detect) illustrates sensitivity with [existing simulations](experiments/listener-map/plan-output.txt). No new encounters were scored.*
+
 *Reviewed 2026-12-22 in [#1667](https://github.com/DenisSergeevitch/whales2human/pull/1667). No discovery changed. [Listener map](theories/current/listener-map.md) tests nine sound cues of a companion against five next moves at once on six reused Dominica dates. The planned verdict (p .039, .036 with a recording gap corrected) failed its first check: 13.1 of 15.8 forecast departures came from two rests on one date, and without two badly forecast stretches the map gives p .55. A shift of 10 m in the next minute is excluded in 24 of 27 cells. Departures and turns stay mostly untestable. No progress check moves.*
 
 2026-12-22 · [#1738](https://github.com/DenisSergeevitch/whales2human/pull/1738) · @SeiOkami with OpenAI Codex · No discovery changed. [T02 final-gap order audit](experiments/final-gap-bend/results.md) had no co-occurring stretched ending and wearer opening speedup among 175 retained overlaps. The timing difference on unstretched cases remains conditional on single-tag source labels and direct paths.
