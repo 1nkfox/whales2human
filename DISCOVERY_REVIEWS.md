@@ -2066,6 +2066,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2154](https://github.com/DenisSergeevitch/whales2human/pull/2154). No discovery changed. [T-2154](theories/failed/id-hydrohold.md) June met the planned criteria but May failed. The timing check cannot establish identity.*
 
+*Reviewed 2026-12-23 in [#2246](https://github.com/DenisSergeevitch/whales2human/pull/2246). No discovery changed. [T-2246](theories/failed/id-lagrival.md) Only 21 links had distinct competing peaks in that season. The target is a companion recording.*
+
 *Reviewed 2026-12-22 in [#1631](https://github.com/DenisSergeevitch/whales2human/pull/1631). No discovery changed. [T-1631](theories/failed/id-lagtag.md) All three inputs failed the outsider and precision targets.*
 
 *Reviewed 2026-12-23 in [#2116](https://github.com/DenisSergeevitch/whales2human/pull/2116). No discovery changed. [T-2116](theories/failed/id-axisview.md) The arrival proxy missed its threshold and source axes remain unmeasured.*
