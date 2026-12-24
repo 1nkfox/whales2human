@@ -1410,6 +1410,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1687 · Reciprocal matching with a missing path](id-mutual.md)
 
+[T-2145 · Confirming a name on two earlier dates](id-dayvotes.md)
+
 [T-1424 · Pulse deviations across tags](id-retag.md)
 
 [T-1070 · Entry near the expected start](entry-deferral.md) · [Source and window sensitivity](deferral/README.md)
