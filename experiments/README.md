@@ -18823,6 +18823,36 @@ lines that match: retained 4116 (frozen 4116), identical 4116,
 S = −194.744597680, gain 0.2293770825 and G4 gain 0.0360459271.
 `cmp` reports no difference. No manual steps.
 
+## Starting and stopping together
+
+[Page](../theories/failed/start-stop.md), [first plan](start-stop/plan.md), [second plan](start-stop/others-plan.md). **Without the audio**, five minutes with Python 3.11, numpy, scipy, numba and matplotlib:
+
+```sh
+cd experiments/start-stop
+python3 start_stop.py score 2022 2024
+python3 others.py score
+python3 others.py plant
+python3 react.py score react-test.csv.gz
+python3 react_dates.py react-development.csv react-test.csv.gz
+python3 twice.py
+python3 hunts.py score
+python3 gaps.py
+python3 passer.py
+python3 together.py table
+python3 together.py figure together.png
+```
+
+The first two are the planned tests. Expect **+0.2 (-0.6 to +1.1)**, **+0.5 (-0.5 to +1.6)** and **+1.9 (+0.8 to +2.9)**, then **+0.4 (-0.1 to +0.9)** and "NOT CONFIRMED". The rest was made after the scores, apart from the planted followers. Outputs:
+
+- [first test](start-stop/test.txt), [the year of the plan](start-stop/development.txt), [followers planted in the test years](start-stop/plant.txt), [checks](start-stop/after.txt)
+- [second test](start-stop/others-test.txt), [number of events counted before it](start-stop/others-supply.txt), [planted followers](start-stop/others-plant.txt), [the angle between the whales](start-stop/twice.txt)
+- [third test](start-stop/react-test.txt), pace **-0.02% (-0.65 to +0.57)** and loudness **+0.03 dB (-0.01 to +0.08)**, [planted reactions](start-stop/react-test-planted.txt), [development](start-stop/react-development.txt), tables [1](start-stop/react-development.csv), [2](start-stop/react-test.csv.gz). `react.py cases` makes them from the clicks
+- [likely hunt starts](start-stop/hunts.txt), [their pairs 90 to 180 degrees apart](start-stop/gaps.txt), [all deployments together](start-stop/together.txt)
+
+Tables hold one line for each event ([2022](start-stop/2022-events.csv), [2023](start-stop/2023-events.csv), [2024](start-stop/2024-events.csv)) and recording ([2022](start-stop/2022-recordings.csv), [2023](start-stop/2023-recordings.csv), [2024](start-stop/2024-recordings.csv)), and one line for each recording with events in the [other deployments](start-stop/others.csv.gz) and for the [likely hunts](start-stop/hunts.csv). In these an event reads `whale:direction:kind:step of 5 s:degrees above the horizon`, with the level in dB at the end for the hunts.
+
+**From the audio**, 2.2 TB streamed and not kept: `start_stop.py clicks` for AEON, [`scan.py`](adeon/scan.py) for ADEON, then `events` of each program. [`array.json`](start-stop/array.json) and [`others-array.json`](start-stop/others-array.json) hold the shapes of the arrays, found from loud clicks. `python3 inputs.py check` asks the archive whether its files are still those we read. No step needs a manual decision.
+
 ## Turn path
 
 [T-429 · #453](../theories/current/turn-path.md) · [plan](turn-path-plan.md)
