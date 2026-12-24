@@ -108,3 +108,10 @@ python3 -I experiments/promised-power/score.py order REPO     # is every promise
 ```
 
 `REPO` is a clone that holds the commits of heads.txt: `git fetch origin main 'refs/pull/*/head:refs/pull/*'`.
+
+## Notes after the first commit
+
+Nothing above was changed.
+
+- **24 December 2026, after the outcomes of the merged plans and before those of the open pull requests.** `score.py order` took minutes and was rewritten. It asks if the page already held the outcome when the promise first stood in the plan. No rule changed.
+- **The same day, after all outcomes.** [outcomes.csv](outcomes.csv) got two columns for the second reading, `second` (the file) and `printed` (the words). `check` finds these as well, so it now reports 167 quotes, and `order` asks the printed output too. [second.py](second.py) is a second program for the score. [after.py](after.py) holds looks that were not planned.

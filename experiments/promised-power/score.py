@@ -2,7 +2,8 @@
 
 score.py table          the promise read from every row of promises.csv
 score.py power          what this comparison can see; uses the promises only
-score.py check REPO     every quote stands in its plan at the commits of heads.txt
+score.py check REPO     every quote stands in its plan, on its page and in the printed output
+                        at the commits of heads.txt
 score.py order REPO     which promises stood in the plan before its outcome was there
 score.py main [FILE]    merged plans: passes, the cut, the size that came back
 score.py open [FILE]    open pull requests, with the cut taken from the merged plans
@@ -145,13 +146,22 @@ def heads():
 
 
 def check(repo):
-    h, bad = heads(), 0
+    """every promise stands in its plan, every outcome on its page and in the printed output"""
+    h, bad, todo = heads(), 0, []
     for r in rows('promises.csv'):
-        c = h['main' if r['sample'] == 'main' else r['pr']]
-        if flat(r['quote']) not in flat(git(repo, 'show', f"{c}:experiments/{r['plan']}")) or not r['quote']:
+        todo.append((r['id'], h['main' if r['sample'] == 'main' else r['pr']], f"experiments/{r['plan']}", r['quote']))
+    commit = {i: c for i, c, _, _ in todo}
+    out = rows('outcomes.csv') if os.path.exists(os.path.join(HERE, 'outcomes.csv')) else []
+    for o in out:
+        if o['passed']:
+            todo += [(o['id'], commit[o['id']], o['where'], o['quote']), (o['id'], commit[o['id']], o['second'], o['printed'])]
+    with ThreadPoolExecutor(8) as ex:
+        text = list(ex.map(lambda x: flat(git(repo, 'show', f'{x[1]}:{x[2]}')), todo))
+    for (i, _, path, quote), t in zip(todo, text):
+        if not quote or flat(quote) not in t:
             bad += 1
-            print('not found:', r['id'], r['plan'])
-    print(f"{len(rows('promises.csv')) - bad} quotes found, {bad} not")
+            print('not found:', i, path)
+    print(f'{len(todo) - bad} quotes found, {bad} not')
 
 
 UNSCORED = {'M30', 'M40', 'P11', 'P21'}     # known when the plan was written; used by "power" only
@@ -288,11 +298,12 @@ def place(repo, head, r, o):
     v = versions(repo, head, f"experiments/{r['plan']}")
     for n, c in enumerate(v, 1):
         if flat(r['quote']) in flat(git(repo, 'show', f"{c}:experiments/{r['plan']}")):
-            return n, len(v), c[:9], flat(o['quote']) in flat(git(repo, 'show', f"{c}:{o['where']}"))
+            there = any(flat(o[q]) in flat(git(repo, 'show', f'{c}:{o[f]}')) for f, q in (('where', 'quote'), ('second', 'printed')))
+            return n, len(v), c[:9], there
 
 
 def order(repo, name='outcomes.csv'):
-    """the promise must stand in a version of the plan at which the page did not yet hold the outcome"""
+    """the promise must stand in a version of the plan at which neither page nor printed output held the outcome"""
     h, out = heads(), {o['id']: o for o in rows(name) if o['passed'] in ('yes', 'no')}
     todo = [r for r in rows('promises.csv') if r['id'] in out]
     with ThreadPoolExecutor(8) as ex:
