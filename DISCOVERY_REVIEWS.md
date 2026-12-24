@@ -4263,3 +4263,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2537](https://github.com/DenisSergeevitch/whales2human/pull/2537) · No discovery changed and the progress bar is unchanged. [Dolphin buttons](theories/current/dolphin-buttons.md): a published link between whistles and joint success in two trained pairs of dolphins holds within one day, session, training phase and delay group (odds ratio 3.14; weighted rates 75% against 54%, worked out after the score), but a passing mood, or a whistle in answer to the partner, could give it too. Another species, the authors' own data, whistles not assigned by chance.
 
+2026-12-24 · [#2538](https://github.com/DenisSergeevitch/whales2human/pull/2538) · No discovery changed and the progress bar is unchanged. [Clicks marked for two whales](theories/current/double-marks.md): the joint coda starts of [T-737](theories/current/wearer-join.md) stay at 2.41 times when every click entered for both whales is deleted (2.54 as listed). Whether the size is inflated is undecided. Reused recordings, a check of an exploratory result that is not in the discovery table.
+
