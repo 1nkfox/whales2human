@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-24 · @kviz781 · [#2473](https://github.com/DenisSergeevitch/whales2human/pull/2473) · No discovery changed and the progress bar is unchanged. [Cross-ocean transfer of `T-2472` intra-train search-click acceleration from Norway (`S299R`) to Azores 2017 (`S744A`, `sw17_196a`, 23 dives, 523 trains, 80 buzzes)](theories/failed/s744a-search-to-buzz-transfer.md): **failed** (`ΔLL = +0.00161`, `p = .342`, `ΔAUC = −0.0033`; with seafloor/echoes `+0.00131`, `p = .504`, base AUROC `0.9135`) and reversed sign (`beta = −0.214` vs `+0.392` in Norway; model-free `−0.049`, `p = .177`). Independent L-BFGS-B checker agreed to `1.096e-08`. Single-whale biosonar transfer only; no social call or listener claim.
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
