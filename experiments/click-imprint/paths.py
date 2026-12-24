@@ -68,6 +68,26 @@ def fill(t, z, idx, paired, points):
     )
 
 
+def interpolate(points, t, pos):
+    return np.column_stack([np.interp(points, t, v) for v in pos.T])
+
+
+def continuous(tracks, times, own, local, third, c):
+    emit = times[np.arange(len(own)), own] - 5 / c
+    peak = []
+    for k, (clock, rec) in enumerate(tracks):
+        t, pos = emit[own == k], local[own == k]
+        knots = np.union1d(t, clock[(t[0] < clock) & (clock < t[-1])])
+        peak.append(
+            max(norm(interpolate(knots, t, pos) - interpolate(knots, clock, rec)))
+        )
+    floor = min(third[:, 1])
+    print(
+        f"continuous near max {max(peak):.6f} third lower bound {floor:.6f} m",
+        "PASS distance" if max(peak) <= 15 < floor else "FAIL distance",
+    )
+
+
 def check(mode, tracks, times, rec, own, sources, c, p, fails):
     row = np.arange(len(own))
     maxima = [speed(t, w) for t, w in tracks]
@@ -80,10 +100,7 @@ def check(mode, tracks, times, rec, own, sources, c, p, fails):
             abs(emit[:, None] + norm(rec - source[:, None]) / c - times).max()
         )
         at_emit = np.stack(
-            [
-                np.column_stack([np.interp(emit, t, v) for v in pos.T])
-                for t, pos in tracks
-            ],
+            [interpolate(emit, t, pos) for t, pos in tracks],
             axis=1,
         )
         dist = norm(at_emit - source[:, None])
@@ -157,6 +174,7 @@ def model(raw, idx, n, exact, c, p):
                 f"receiver {k} extra depths {len(tracks[k][0]) - len(lag)} peak vertical {peak:.6f} m/s"
             )
     check("all   ", tracks, times, rec, own, (local, third), c, p, fails)
+    continuous(tracks, times, own, local, third, c)
 
 
 def main(path):

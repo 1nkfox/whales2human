@@ -7,38 +7,50 @@ paired max m/s 4.681755 4.510012 1.092712 1.040849 4.672268 home max 5.0159 thir
 receiver 0 extra depths 92 peak vertical 0.914251 m/s
 receiver 1 extra depths 60 peak vertical 1.985537 m/s
 all    max m/s 4.685693 4.525174 1.092712 1.040849 4.672268 home max 5.0159 third min 29.9384 err ns 0.0073 PASS
+continuous near max 5.015887 third lower bound 22.868366 m PASS distance
 c 1400 p 20 max shift ms 4.385417 translation 220.547094
 paired max m/s 4.492023 4.327041 1.092712 1.040849 4.473766 home max 5.0152 third min 19.9707 err ns 0.0073 PASS
 all    max m/s 4.497467 4.346636 1.092712 1.040849 4.473766 home max 5.0152 third min 19.9707 err ns 0.0073 PASS
+continuous near max 5.015227 third lower bound 17.517656 m PASS distance
 c 1400 p 50 max shift ms 4.385417 translation 249.366917
 paired max m/s 5.061335 4.877106 1.092712 1.040849 5.069392 home max 5.0172 third min 49.8661 err ns 0.0073 FAIL tagA,third
 all    max m/s 5.063183 4.883942 1.092712 1.040849 5.069392 home max 5.0172 third min 49.8661 err ns 0.0073 FAIL capacity-0=1,tagA,third
+continuous near max 5.017206 third lower bound 31.349416 m PASS distance
 c 1500 p 30 max shift ms 4.385417 translation 245.437288
 paired max m/s 4.976195 4.809169 1.093629 1.021405 4.962813 home max 5.0159 third min 29.9384 err ns 0.0073 PASS
 all    max m/s 4.977922 4.817493 1.093629 1.021405 4.962813 home max 5.0159 third min 29.9384 err ns 0.0073 PASS
+continuous near max 5.015863 third lower bound 22.836054 m PASS distance
 c 1500 p 20 max shift ms 4.385417 translation 235.795222
 paired max m/s 4.785702 4.624894 1.093629 1.021405 4.764783 home max 5.0153 third min 19.9706 err ns 0.0073 PASS
 all    max m/s 4.788843 4.637373 1.093629 1.021405 4.764783 home max 5.0152 third min 19.9706 err ns 0.0073 PASS
+continuous near max 5.015243 third lower bound 17.505080 m PASS distance
 c 1500 p 50 max shift ms 4.385417 translation 264.721421
 paired max m/s 5.357278 5.178677 1.093629 1.021405 5.358974 home max 5.0171 third min 49.8666 err ns 0.0073 FAIL tagA,tagB,third
 all    max m/s 5.360412 5.188007 1.093629 1.021405 5.358974 home max 5.0171 third min 49.8667 err ns 0.0073 FAIL capacity-0=1,capacity-1=1,tagA,tagB,third
+continuous near max 5.017104 third lower bound 31.264262 m PASS distance
 c 1400 p 30 max shift ms 0.000000 translation 224.606813
 paired max m/s 4.603853 4.373779 1.094797 0.922280 4.567179 home max 5.0156 third min 29.9396 err ns 0.0000 PASS
 receiver 0 extra depths 92 peak vertical 0.914422 m/s
 receiver 1 extra depths 60 peak vertical 1.984580 m/s
 all    max m/s 4.608401 4.392211 1.094797 0.922280 4.567179 home max 5.0156 third min 29.9397 err ns 0.0000 PASS
+continuous near max 5.015581 third lower bound 22.854597 m PASS distance
 c 1400 p 20 max shift ms 0.000000 translation 215.015611
 paired max m/s 4.414471 4.191405 1.094797 0.922280 4.368471 home max 5.0149 third min 19.9713 err ns 0.0000 PASS
 all    max m/s 4.420553 4.214414 1.094797 0.922280 4.368471 home max 5.0149 third min 19.9713 err ns 0.0000 PASS
+continuous near max 5.014924 third lower bound 17.512297 m PASS distance
 c 1400 p 50 max shift ms 0.000000 translation 243.789218
 paired max m/s 4.982737 4.739785 1.094797 0.922280 4.964724 home max 5.0169 third min 49.8686 err ns 0.0000 PASS
 all    max m/s 4.984416 4.749648 1.094797 0.922280 4.964724 home max 5.0169 third min 49.8687 err ns 0.0000 PASS
+continuous near max 5.016895 third lower bound 31.313141 m PASS distance
 c 1500 p 30 max shift ms 0.000000 translation 239.514524
 paired max m/s 4.892617 4.663580 1.095829 0.910271 4.849987 home max 5.0156 third min 29.9396 err ns 0.0000 PASS
 all    max m/s 4.894957 4.675166 1.095829 0.910271 4.849987 home max 5.0156 third min 29.9396 err ns 0.0000 PASS
+continuous near max 5.015561 third lower bound 22.823121 m PASS distance
 c 1500 p 20 max shift ms 0.000000 translation 229.886298
 paired max m/s 4.702442 4.479833 1.095829 0.910271 4.651783 home max 5.0149 third min 19.9712 err ns 0.0000 PASS
 all    max m/s 4.706220 4.495703 1.095829 0.910271 4.651783 home max 5.0149 third min 19.9712 err ns 0.0000 PASS
+continuous near max 5.014943 third lower bound 17.500047 m PASS distance
 c 1500 p 50 max shift ms 0.000000 translation 258.770977
 paired max m/s 5.273068 5.032121 1.095829 0.910271 5.246505 home max 5.0168 third min 49.8691 err ns 0.0000 FAIL tagA,tagB,third
 all    max m/s 5.275842 5.037423 1.095829 0.910271 5.246505 home max 5.0168 third min 49.8692 err ns 0.0000 FAIL capacity-0=1,capacity-1=1,tagA,tagB,third
+continuous near max 5.016798 third lower bound 31.230151 m PASS distance
