@@ -13317,6 +13317,20 @@ in seconds, baseline and updated quick probabilities, and Brier
 saving. Audio rows give recording, row pair, minimum within-series
 and maximum between-series correlations. Remote sheets have no header.
 
+## Killer whales during a playback
+
+[T-2592](../theories/current/killer-whale-flight.md) · [plan](killer-whale-flight/plan.md) · [program](killer-whale-flight/flight.py), outputs [calibrate](killer-whale-flight/calibrate.txt) and [score](killer-whale-flight/score.txt) · [after the score](killer-whale-flight/after.py), [output](killer-whale-flight/after.txt) · [reviewer's count](killer-whale-flight/check.py), [output](killer-whale-flight/check.txt). Put supplement files 3 and 6 of [S2592K](../SOURCES.md#s2592k-killer-whales-hearing-pilot-whales) in one folder, `DIR`, under their original names. Python 3.11 or newer with numpy (2.4.1 used).
+
+```sh
+python3 -I experiments/killer-whale-flight/flight.py selftest
+python3 -I experiments/killer-whale-flight/flight.py calibrate DIR
+python3 -I experiments/killer-whale-flight/flight.py score DIR
+python3 -I experiments/killer-whale-flight/after.py DIR
+python3 -I experiments/killer-whale-flight/check.py DIR
+```
+
+Each takes under about a minute. The first program stops if a file has another checksum. Expect `VERDICT: yes to a playback, kind open` and `main +0.45 m/s, p 0.0021`. Fixed seeds, no manual step.
+
 ## Positive control
 
 [Positive control](../theories/failed/positive-control.md) tests the listener-response design on sperm whales exposed to sonar and killer-whale sounds. Standard library only.

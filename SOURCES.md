@@ -2583,6 +2583,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @lari4 with Claude Code · [#2696](https://github.com/DenisSergeevitch/whales2human/pull/2696) | T-2696 (source ledger) | New [S2696V](#s2696v-virginia-days-in-2022-and-2024): two VACAPES annual progress reports by Engelhaupt, Aschettino and Engelhaupt, both PDFs hashed, deployment tables and group notes only. Addition to [S300Z](#three-tags-on-15-august-2010): Tables II.I and II.IV of the Oliveira thesis for `pm10_227a/b/c` and Table 2 of the Kather thesis, same files, both hashes rechecked. Reuse [S300E](#s300e-virginia-pair), same file and hash, Tables 2, 5 and 6 for the dates of 2025. No recordings, positions or figures copied. No score. |
 | 2026-12-24 | @GusevV1987 · [#2705](https://github.com/DenisSergeevitch/whales2human/pull/2705) | [T-678 · Validated times](theories/failed/sparring-list.md) | Reuse [S130](#s130-mauritius-sparring), Berkenbaum et al. (2026), 4 May 2023. Read two v1 panels, validated H0 tracks for scenes 3 and 8 and optical links as in [#2545](https://github.com/DenisSergeevitch/whales2human/pull/2545). Check the dictionary. [Five hashes](experiments/sparring-list/sources.sha256). Recompute two forecasts. No archive data redistributed. |
 | 2026-12-24 | @nekutsy · [#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712) | [T-2712 · Shared pace without copying](experiments/shared-tempo-audit/README.md) and [Field test](experiments/shared-tempo-audit/field-result.md) | [S01](#s01-dominica-dialogues), Sharma et al., Project CETI and DSWP. Simulate gaps on 2,491 starts using REC, Whale, TsTo and order on seven dates. Compare S01 starts, REC and intervals to [S19A](#s19a-retagged-deployment), Assayag et al., DSWP. Rebuild openings by Tag, REC, Bout, time, count, gaps and focal role on 13 reused dates. Check other tags and wearer IDs. [S06](#s06-depth-and-posture), Jacobs et al. v2, CC BY 4.0, p, A and fs on the same tags with [T-1632](experiments/behaviour-labels/README.md) bounds and movement flags. Link only for both tables |
+| 2026-12-24 | @NikitaZhidkov · [#2592](https://github.com/DenisSergeevitch/whales2human/pull/2592) | [T-2592 · Killer whales during a playback](theories/current/killer-whale-flight.md) | New [S2592K](#s2592k-killer-whales-hearing-pilot-whales): positions every 5 minutes of eight killer whales (supplement file 6) and the published direction score (file 3), SHA-256 checked. Speeds, forecasts and tests are ours. No source rows published. [S81D](#s81d-dolphin-response-time) cited for the dolphin times, no data used. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -10169,6 +10170,19 @@ One row for each of 15,945 heartbeats of five blue whales and four humpbacks by 
 25 blue whales off California and Oregon, 2016 to 2022, with depth, posture, satellite positions and 37,816 marked lunges. From `dataRaw.zip` (2.4 GB) we took single files of `dataRaw/Bm/`, checksums in [inputs.sha256](experiments/lunge-together/inputs.sha256). The tags of the type TDR hold no compass course. The archive has no audio file, but some lunge files hold marks of sound in `AuditType` (1 interesting, 2 call, 3 possible call). Bm190916-TDR14, one of the two companions, has 1,973 marks of calls, 43 of them while both were tagged. Bm190916-TDR15 has none. Bm200916-TDR18 has 2,361. The files of Bm160716-A20 and Bm160717-A21 have no such field. We counted these marks and did not analyse them ([count](experiments/lunge-together/results/marks.txt)). The authors call Bm190916-TDR14 and Bm190916-TDR15 a pair and leave out the common time of one of them in their own study. The pair is described in [Ryan and colleagues (2026)](https://doi.org/10.1016/j.cub.2026.08.010).
 
 - [T-2494](theories/current/lunge-together.md) sets the lunges of whales near each other against each other.
+
+## S2592K Killer whales hearing pilot whales
+
+**Anna Selbmann, Filipa I. P. Samarra, Lucie Barluet de Beauchesne, Tatiana M. J. Marchon, Ellen Hayward, Jörundur Svavarsson, Patrick J. O. Miller, Paul J. Wensveen and Charlotte Curé** (2026), [Aversive behavioural responses of killer whales to sounds of long-finned pilot whales](https://doi.org/10.1038/s41598-026-35574-7), *Scientific Reports* 16, 4716. Eight killer whales tagged off Iceland in 2021 to 2023, 15 playbacks. They tagged the whales, played the sounds and rebuilt the tracks.
+
+Used in [T-2592](theories/current/killer-whale-flight.md), from the supplement of the paper:
+
+| File | Content | SHA-256 |
+| --- | --- | --- |
+| `41598_2026_35574_MOESM6_ESM.csv` | Position every 5 minutes, 1,488 rows | `af1b87edd154a33a6000b469e7d14376f2a5094ab4899617239d11a37fe099c1` |
+| `41598_2026_35574_MOESM3_ESM.csv` | Direction score, 15 trials | `973ca45ca6de2f5d9e9ac6f15738161a90bc2938c855ae87433570c532ad4ab6` |
+
+License CC BY-NC-ND 4.0, so the files are linked and not copied. We publish our own speeds, differences and tests. The authors' R programs were not run. The tables lack the place of the loudspeaker, and the positions during the two trials with a rising tone.
 
 ## S1850K Killer whale tags
 
