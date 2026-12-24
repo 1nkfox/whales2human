@@ -66,7 +66,7 @@ for clan, group, date, n, v in codas():
 def link(points):
     """points: (stratum, x, y)"""
     out = []
-    for s in {p[0] for p in points}:
+    for s in sorted({p[0] for p in points}):
         q = [p for p in points if p[0] == s]
         a, b = st.fmean(p[1] for p in q), st.fmean(p[2] for p in q)
         out += [(p[1] - a, p[2] - b) for p in q]
@@ -77,7 +77,7 @@ def chance(points, draws=4999):
     r, n = link(points), 0
     for _ in range(draws):
         w = []
-        for s in {p[0] for p in points}:
+        for s in sorted({p[0] for p in points}):
             q = [p for p in points if p[0] == s]
             w += [(s, p[1], y) for p, y in zip(q, random.sample([p[2] for p in q], len(q)))]
         n += abs(link(w)) >= abs(r) - 1e-12
