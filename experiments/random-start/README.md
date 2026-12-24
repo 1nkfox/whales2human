@@ -1,6 +1,6 @@
 # T-2442 · Which printed verdicts depend on the random start?
 
-**Very few.** 193 commands of the guide ran here with the published random start. 95 of them, from 76 programs, print a verdict and depend on random draws. With up to 20 other starts, 91 keep every verdict word. The other four belong to three pages. **One planned decision is luck, and its author had already said so:** [W01 prefix order](../../theories/current/w01-prefix-rise.md) by @SeiOkami. One panel of [T-1107](../../theories/failed/coda-1107.md) also is, which its page does not say. No page has to change.
+**Very few.** 193 commands of the guide ran here with the published random start. 95 of them, from 76 programs, print a verdict and depend on random draws. Of the other 98, 35 print the same text with every start, 59 print other numbers but no verdict word, and four have no run with another start. With up to 20 other starts, 91 keep every verdict word. The other four belong to three pages. **One planned decision is luck, and its author had already said so:** [W01 prefix order](../../theories/current/w01-prefix-rise.md) by @SeiOkami. One panel of [T-1107](../../theories/failed/coda-1107.md) also is, which its page does not say. No page has to change.
 
 The fixed start is a habit worth checking and not a common source of false verdicts. A verdict can hold for every start and still be wrong. This page says nothing about data, design or how many tests were tried.
 
