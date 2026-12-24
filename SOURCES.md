@@ -9,6 +9,7 @@ This is the ledger for the work published here. The original researchers collect
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
 | 2026-12-24 | @loglapa · [#2665](https://github.com/DenisSergeevitch/whales2human/pull/2665) | T-2665 · [Gap position and delayed following](theories/failed/paired-delay.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap position and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2665A](#s2665a-japan-release-search) checks availability. |
+| 2026-12-24 | @loglapa · [#2667](https://github.com/DenisSergeevitch/whales2human/pull/2667) | T-2667 · [Rhythm and changes in vertical pace](theories/failed/paired-surprise.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2667A](#s2667a-kaikōura-release-search) checks availability. |
 | 2026-12-24 | @NikitaZhidkov · [#2707](https://github.com/DenisSergeevitch/whales2human/pull/2707) | [T-2707 Ashore together](theories/failed/ashore-together.md) | New [S2707G](#s2707g-stranding-tables): five open stranding tables of the UK, France, the Netherlands, Belgium and the USA, read through GBIF. Date, place and species of sperm, baleen, beaked and pilot whales, 1970 to 2020. Published: counts, and date, rounded place and sex for the 19 near pairs of sperm whales. No sound, no recordings. |
 | 2026-12-24 | @loglapa · [#2658](https://github.com/DenisSergeevitch/whales2human/pull/2658) | T-2658 · [Stretched middle and brief slowdown](theories/failed/paired-minimum.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap shares and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2658A](#s2658a-gulf-deployment-search) checks availability. |
 | 2026-12-24 | @loglapa · [#2661](https://github.com/DenisSergeevitch/whales2human/pull/2661) | T-2661 · [Rhythm symmetry and earlier depth](theories/failed/paired-anchor.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap symmetry and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2661A](#s2661a-norway-release-search) checks availability. |
@@ -2604,6 +2605,10 @@ Figshare public dataset metadata, 23 December 2026. [Researchers, deposit links,
 ## S2665A Japan release search
 
 DataCite and NOAA NCEI metadata, 24 December 2026. [Credits and replay](experiments/paired-delay-archive.md). Availability only. No recordings copied.
+
+## S2667A Kaikōura release search
+
+DataCite and Figshare metadata and Guerra et al. Table 1, 24 December 2026. [Credits and replay](experiments/paired-surprise-archive.md). Availability only. No recordings copied.
 
 ## S2658A Gulf deployment search
 
