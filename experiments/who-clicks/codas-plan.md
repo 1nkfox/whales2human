@@ -1,6 +1,6 @@
 # Which of two whales made this coda? The pulses inside its clicks, checked by direction, off Hawaii
 
-**Written 24 December 2026, before the spacing of the pulses was measured in any of the seven test encounters.** The rule was settled on one day, 19 July 2017, which is not part of the test. This is the second test of [T-2686](https://github.com/DenisSergeevitch/whales2human/pull/2686), the one its page calls "Calls". It does not touch the first, in [Norway](plan.md).
+**Written 24 December 2026, before the spacing of the pulses was measured in any of the seven test encounters.** The rule was settled on one day, 19 July 2017, which is not part of the test. **Scored once, on 24 December at 18:25 UTC: [it holds](#after-the-score), but the last caller is as good a guess.** This is the second test of [T-2686](https://github.com/DenisSergeevitch/whales2human/pull/2686), the one its page calls "Calls". It does not touch the first, in [Norway](plan.md).
 
 **Question.** The clicks of a sperm whale consist of pulses at a steady spacing, longer in longer whales. Two whales call from two directions. A coda follows from one of the two directions. Is its spacing nearer to that of the whale in the same direction than to that of the other whale? The array gives the direction from arrival times. The spacing comes from inside each click. Neither is used to find the other.
 
@@ -141,3 +141,24 @@ $P fetch test --procs 12
 $P measure test --procs 12        # writes codas-voices.csv and scores, once
 python3 -I $E/who-clicks/codas_recount.py $E $W/cuts 1706-41 1706-77 1706-121 1706-168 1705-97 1706-285 1705-264
 ```
+
+## After the score
+
+**Added 24 December 2026.** Everything above is as it was [published at 18:20 UTC](https://github.com/gulldan/whales2human/commit/ce50536b0) before the sound of the seven encounters was fetched again, apart from the pointer to this section in the first paragraph. The programs were not changed. The [output](codas-result.txt) and the [second program's](codas-recount.txt) give the same counts.
+
+| What decides | Asked | Came out |
+| --- | --- | --- |
+| Cases, encounters with three or more | 30, 4 | 46, 6 |
+| Right, lower 95% limit | above 50% | **41 of 46**, 83.3 to 95.6% |
+| Chance | at most .01 | 0 of 20,000 draws |
+| Clear runs above 0.5 for the third pulse | 70% | 93% of 211 |
+| Loudness points to the other whale | more than half | 17 of 20 |
+| The other whale called last | more than half | 5 of 5 |
+| All three upright | more than half | 28 of 29 |
+| All three with the third pulse | more than half | 22 of 23 |
+
+- **What we expected and did not get.** Time, the whale that called last, is right in 41 of 46 as well. The difference is 0, with limits of −11 to +7 points. So the spacing is not shown to be better than it. It is better than loudness (+27 to +42) and tempo (+7 to +59). Against the spectrum it is −2 to +32, not shown, as we said beforehand.
+- **Fewer cases than the middle of our guess,** 46 for 54, because 53% of the runs were clear and not 64%.
+- **Counted afterwards, no vote** ([codas_after.py](codas_after.py), [output](codas-after.txt)). If *own* is the last clear run that began before *other*, the last caller is always wrong. The spacing is then right in 10 of 10 (three encounters, five blocks, p = .03), and in 64 of 86 on 19 July.
+- **The five misses** are in the same output, with their times and spacings.
+- `codas-voices.csv` now holds 19 July and the test together. The rows of 19 July are the same as before.

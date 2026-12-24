@@ -24,11 +24,25 @@ python3 -I $E/atlantic.py                       # atlantic.txt, question 2 with 
 
 ## The second test: codas off Hawaii
 
-[Plan before the score](codas-plan.md), with the commands. [codas.py](codas.py) reads and scores, [codas_recount.py](codas_recount.py) is the second program, [codas_echo.py](codas_echo.py) puts made echoes in place of the pulses. `codas-voices.csv` holds one row for each run of clicks, `row` is its place in [T-1539's table](../hawaii-codas.csv), counted from 0. It can be scored without the sound:
+[Plan, and what came out](codas-plan.md). [codas.py](codas.py) reads and scores. `codas-voices.csv` holds one row for each run of clicks, 19 July and the test, so the score can be counted again without the sound:
 
 ```sh
+"${P[@]}" -I $E/codas.py experiments $E score test         # codas-result.txt
 "${P[@]}" -I $E/codas.py experiments $E score 1706-58      # the tuning day, codas-july19.txt
+"${P[@]}" -I $E/codas_after.py experiments $E              # codas-after.txt, counted after the score
+"${P[@]}" $E/codas_figure.py experiments $E $E/codas.png   # the figure, needs matplotlib too
 ```
+
+| Column | Meaning |
+| --- | --- |
+| `row` | The run in [T-1539's table](../hawaii-codas.csv), counted from 0. Time, direction and loudness are there |
+| `clicks` | Clicks with sound at all six hydrophones |
+| `spacing_ms`, `quality` | Time between the pulses. Clear if `quality` is 1.2 or more and `front_ms` and `rear_ms` differ by .1 or less |
+| `front_ms`, `rear_ms` | The same from the front and the rear half of the array alone |
+| `upright`, `third` | Marks against an echo, rules 11 and 12 of the plan |
+| `khz_2` … `khz_19` | Spectrum of the first pulse in bands of 1 kHz, dB from their mean |
+
+From the sound, 21 GB pass through for the test and 11 GB for 19 July. The commands are [in the plan](codas-plan.md#run-it). One encounter alone, 1706-77, is five minutes and 1 GB. [codas_recount.py](codas_recount.py), the second program, starts from the cuts that `fetch` leaves. [codas_echo.py](codas_echo.py) puts made echoes in place of the pulses.
 
 ## The table: one row for each whale in each minute
 
