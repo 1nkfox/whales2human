@@ -258,6 +258,10 @@ A [quick second click test](paired-opening.md) at the next start missed the deve
 
 The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
 
+<a id="drive-contrast"></a>
+
+[Choosing a second from the voltage catalog](../../experiments/drive-contrast/README.md) separated all 12 eligible test broadcasts at Rec-C, against none at second 12. Both intervals rejected every shifted control, so a timing check alone would have missed the ambiguity in [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676). Only Nov 30 was a new date, with just two eligible broadcasts. This does not identify whales. Next, use the unchanged second-7 rule on the four disputed Nov 27 starts from [#2351](../failed/second-drive.md). Compare the listed key with the proposed +2 shift on each buoy separately. Check independent transmission logs before changing labels. @ERuban · [#2684](https://github.com/DenisSergeevitch/whales2human/pull/2684).
+
 <a id="second-drive"></a>
 
 A [test of four sensors](../failed/second-drive.md) flagged 14 of 40 sums made from one broadcast. Before using a second spatial pattern to count callers, check it on recordings with independently timed overlaps. The November 27 playback waveforms need a log check: two buoys agreed on two unexpected matches, not a shift of the whole list.
