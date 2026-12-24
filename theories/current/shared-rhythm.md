@@ -17,11 +17,17 @@ Moving the pause cutoff from 2.0 to 2.2 seconds on S19A alone sends us back to [
 
 [First versus continuing clicks](../failed/entry-context.md) gave no consistent excess change in B’s next interval across 99 matched pairs. @ignatnikitenko ([#1690](https://github.com/DenisSergeevitch/whales2human/pull/1690)) proposes measuring pace before localized arrivals.
 
+The [entry-exposure audit](../failed/entry-exposure.md) found no positive next-gap residual after an other-role click in B’s preceding gap. Entry minus no-entry was −21.604 ms on 13 reused S01 date groups. The corrected circular-shift null omits nonestimable dates within each draw and gives a median of −19.413 ms, an observed excess of −2.191 ms and an upper-tail p of .7155. A dated post-result exploratory owner-review correction then audited mirrored tag views and matched local entry/no-entry gaps; the observed-minus-null-median excess was −1.639 ms on seven development dates and −1.967 ms on six later dates. A whole-REC shift sensitivity disrupts cross-role turn-taking and is not a local interruption test. The correction still found no positive excess and does not establish that a whale heard an entry ([#1911](https://github.com/DenisSergeevitch/whales2human/pull/1911)).
+
 [Earlier pace agreement](wearer-pace-persistence.md) increased error when predicting how much a wearer changed pace at its next marked start. Only 6 of 35 cases distinguished older and crossed pairs sufficiently, below the planned 15. This is inconclusive: the six distinguishing cases fall short of the planned support, and April 10 supplies about two-thirds of the base error.
 
 [Full correction by click four](../failed/gap-payback.md) after another role entered increased error on all seven dates. @ignatnikitenko ([#1532](https://github.com/DenisSergeevitch/whales2human/pull/1532)) proposes measuring the beat before entry on fresh localized pairs.
 
+In [#2117](https://github.com/DenisSergeevitch/whales2human/pull/2117), @ERuban [measured two intervals before entry](../failed/fifth-clock.md) and compared similar fourth-click deviations with and without another start. Extra correction worsened fifth-click forecasts in both arms. The apparent relative advantage reversed without one pair. [Check](../../experiments/clock-recovery/check.txt). A new test needs independently timed, localized sources.
+
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations. A narrow exploratory test of whether a split-five opening predicts which role starts next [failed on reused development recordings](../failed/next-role.md); it does not close this broader joint-change question.
+
+In [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125), @ERuban [tested a shared finish](../failed/end-lock.md) across two rounds of the same local roles. Correcting the later duration for half the change in onset lag did worse than repeating it. Projecting both prior durations predicted whether endings would be closer in 148/181 cases, but [only 13 decisions](../../experiments/end-lock/README.md) differed from using duration rank alone. Can the lag itself be predicted before the second start?
 
 [An opening repeat](bout-opening-repeat.md) lowered date-weighted Brier loss
 by .000417 for the next marked wearer start. The preceding opportunity's
@@ -133,6 +139,8 @@ also failed to improve a separate wearer forecast on later dates.
 The joint change question needs a forecast before the second start,
 with recent tempo and sound arrival checked on new localized pairs.
 
+The [projected collision test](projected-clash.md) could not reliably beat a constant delay on three dates.
+
 ## When both voices return
 
 If B starts one second after A and both repeat at equal periods, B should still lag by one second. A model favoring nearly simultaneous returns predicts a smaller gap. In [the paired-return test](../../experiments/duet/README.md) (@ERuban, [#1604](https://github.com/DenisSergeevitch/whales2human/pull/1604)), we changed how the two predicted times fit together without changing either voice's individual timing distribution.
@@ -167,11 +175,15 @@ also cautions against attributing the gain to a listener. On new
 recordings, track elapsed coverage and simulate sequences of starts
 so one return counts in every window it reaches.
 
+In [#2108](https://github.com/DenisSergeevitch/whales2human/pull/2108), @ERuban asked whether [a shift toward a third role](../failed/third-role-shift.md) predicts that role starting next. The fixed update raised the error, but [did not rule out a shift effect](../../experiments/floor-transfer/README.md#what-the-failed-forecast-leaves-open). The 136 forecasts with a measurable wait shared just 87 waits. Preserving every opportunity forces all 49 nonfinal forecasts within those waits to be misses. [Reassignment bounds](../../experiments/floor-transfer/bounds.txt) describe this control, not a response.
+
 ## When two rows share a pulse spacing
 
 An arriving click that was late by its own clock barely helped predict the other role’s next mark. The [timing update](../../experiments/click-bend/README.md#what-failed-before-that-observation) missed its target and hurt on both May dates. But the marks themselves raise a question. When two click times nearly coincide, are we measuring one peak twice?
 
 In a [selected comparison](../../experiments/click-bend/README.md#a-checkable-counterexample) by @ERuban ([#1766](https://github.com/DenisSergeevitch/whales2human/pull/1766)), both rows give 1.067 ms on one tag and 3.467 ms on the other. The eight other corresponding positions differ by at most 0.075 ms. The calls appear to match even when those two positions are hidden. This does not tell us which animal produced which peak. Before using agreement as evidence of identity, test whether blinded analysts can separate known mixtures from isolated clicks and then resolve the actual pair on synchronized recordings.
+
+[Gap order](../failed/phase-echo.md) did not beat the later voice alone (@ERuban · [#2204](https://github.com/DenisSergeevitch/whales2human/pull/2204)). Moving one of two marks 35 µs apart across the other changed which comparisons preserved the order, not the forecast. The [same printed starts](../../experiments/phase-echo/README.md#what-if-only-the-displayed-starts-are-rounded) also allow either order under a rounding model. Can synchronized receivers distinguish two direct arrivals from a single peak marked twice at those positions?
 
 ## Could one displaced click explain the disagreement between tags?
 
@@ -218,13 +230,21 @@ joint-change question still needs independent paired-tag encounters.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
 
-A [two-buoy test](array-pace.md) on longer sonar trains found little verified coverage and leaves the social question open.
+A [two-buoy test](array-pace.md) on longer sonar trains found little verified coverage and leaves the social question open. A [stereo survey example](stereo-spacing.md) left only eight later returns. Even favorable completion of the other three could save at most 0.17 ms per forecast.
 
 A [six-receiver check](../failed/hawaii-witness.md) found two regular runs separated by 6.73 s. Four scattered pulses in the other direction did interleave.
 
 A [test of recovering a quieter pulse](../failed/array-shadow.md) failed on digital overlaps. Changing only the near reference created 216 alarms and removed 217 with the target and distant receiver fixed. Require an independent check of recovered arrivals before scoring the next interval.
 
+<a id="one-cut-without-its-counterpart"></a>
+
+**One cut without its counterpart.** In [#2264](https://github.com/DenisSergeevitch/whales2human/pull/2264), @ERuban [tested a stereo score](../failed/echo-or-pair.md) without a subtraction reference. At recorded levels, the mixture often outranked a delayed copy of the same carrier with its channels exchanged. But the score detected only 24.86% of additions by weight when each cut had to stand alone. Before using close arrivals to time a response, test on a separate array with independently identified direct arrivals and single-source reflections.
+
 The [Hawaii sonar test](pacific-arrival.md) found four close forecasts in a single minute and no qualifying pair on either reserved date. The social question remains open.
+
+<a id="mirror-angle"></a>
+
+One monitored speaker gave [two candidate arrivals](../failed/mirror-angle.md). The other three sensors recovered the gap at a fourth 64/64 times on one playback but only 16/40 on the next. Before counting a second caller, test the rate of false alarms on single broadcasts and recovery on two independently timed sources in a different deployment.
 
 A [relative level and delay check](../failed/level-delay.md) found no joint passes among 114 May comparisons at the primary settings. Removing clipped positions alone gave one vote on one date. Caller assignment still needs independently measured paths.
 
