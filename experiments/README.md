@@ -13,7 +13,7 @@ python3 -I experiments/double-marks/double_marks.py "$D" counts
 python3 -I experiments/double-marks/double_marks.py "$D" worlds      # about 12 minutes on 3 processes
 python3 -I experiments/double-marks/double_marks.py "$D" score       # 10 seconds
 python3 -I experiments/double-marks/after.py "$D"                    # 20 seconds
-python3 -I experiments/double-marks/check.py "$D"                    # some minutes
+python3 -I experiments/double-marks/check.py "$D"                    # about 2 minutes
 ```
 
 Expect `repaired, every double mark deleted from both codas 2.41 (2.00 to 2.89) starts 961`, `VERDICT: stands | size: between` and, from the review, `quotient 0.968 | stands, size between`. Fixed seeds, no manual step.

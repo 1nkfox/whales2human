@@ -135,7 +135,7 @@ python3 -I experiments/double-marks/double_marks.py "$D" counts
 python3 -I experiments/double-marks/double_marks.py "$D" worlds   # about 12 minutes
 python3 -I experiments/double-marks/double_marks.py "$D" score    # 10 seconds
 python3 -I experiments/double-marks/after.py "$D"
-python3 -I experiments/double-marks/check.py "$D"           # 5 minutes
+python3 -I experiments/double-marks/check.py "$D"           # about 2 minutes
 ```
 
 Python 3.11 or later with NumPy. `$D` holds [S19A](../../SOURCES.md#s19a-retagged-deployment) by Assayag, Gero, Paradise and Diamant, and [S01](../../SOURCES.md#s01-dominica-dialogues) by Sharma and colleagues for the dates. Both rest on recordings of the Dominica Sperm Whale Project. Expected output: [counts](../../experiments/double-marks/counts.txt), [worlds](../../experiments/double-marks/worlds.txt), [score](../../experiments/double-marks/output.txt), [later checks](../../experiments/double-marks/after.txt). The model and loader are @Takexito's T-737 program.
