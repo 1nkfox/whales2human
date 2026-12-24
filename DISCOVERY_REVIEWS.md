@@ -66,6 +66,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the test of the shape of the push is unchanged with a fairer chance level, 24 of 28 rests, and 14 of 18 without 10 April 2015.*
 
+*Reviewed 2026-12-23 by @SeiOkami in [#2019](https://github.com/DenisSergeevitch/whales2human/pull/2019). No discovery changed. The [S06 terminal-censoring audit](theories/current/terminal-censoring.md) found 0 unresolved ends in 189 nested cuts, but the nearest original edge was 1,209.7 s from its return, so cuts through 300 s do not reach any endpoint. Nine W02 pre-release guards cut inside the last reference excursion; excluding them leaves 12 profiles and 0/108 unresolved. No depth minimum was imposed, and pressure returns do not establish whale surfacing.*
+
 2026-12-23 · @weals-theater · [#1899](https://github.com/DenisSergeevitch/whales2human/pull/1899) · No discovery changed. [Different coda types ranked recordings alike on 58.90% of date-balanced comparisons in Dominica](theories/current/dominica-tempo.md). The result depends on date weighting, with no identified listener or independent form assignment.
 
 *Reviewed 2026-12-23 by @SeiOkami in [#1981](https://github.com/DenisSergeevitch/whales2human/pull/1981). No discovery changed and the progress bar is unchanged. The [Norwegian dive-onset interval check](theories/failed/norway-bout-sync.md) did not find excess same-time overlap over a state-rotation null (0.02235 vs 0.03928, p .6521). The minute grids have different second-level phases; this does not show that quantization caused earlier apparent synchrony.*
@@ -194,6 +196,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699). No discovery changed and the progress bar is unchanged. [A map of dialects inside clans](theories/failed/dialect-map.md) shows no clear change with distance.*
 
 2026-12-23 · @weals-theater · [#1887](https://github.com/DenisSergeevitch/whales2human/pull/1887) · No discovery changed. [An intervening opening cut error in the returning role’s unevenness by 6% on seven reused dates](theories/current/uneven-return.md). A post hoc earlier-role control weakens the case for a specific current opening. No listener response is established.
+
+*2026-12-23 · @SeiOkami · [#2025](https://github.com/DenisSergeevitch/whales2human/pull/2025).* No discovery changed. All queries have higher clip indices than enrollment, and the model picks one candidate per fold. Its 50% score is uninformative about position or recording-batch confounding. [T-2025](theories/current/id-clip-index-control.md); [plan and independent check](experiments/id-clip-index-control.md).
 
 *Reviewed 2026-12-23 in [#1712](https://github.com/DenisSergeevitch/whales2human/pull/1712). No discovery changed. [T-1712 · Vertical course](theories/current/course-error.md) had fewer than five comparisons per date and no verified arrivals. No progress check changed.*
 
@@ -3059,6 +3063,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402). No discovery changed. [The pause after another whale's coda](theories/current/pause-summary.md) puts 18 pages on one: what held, what fell and what is open. It has no new result.*
 
 *Reviewed 2026-12-22 in [#1672](https://github.com/DenisSergeevitch/whales2human/pull/1672). No discovery changed. [The pause off Hawaii](theories/failed/hawaii-pause.md) asks whether the pause after another whale's coda (T-1402) exists outside the Dominica tags. In five Hawaiian encounters near callers started 70 codas within 2 s where 76.4 were expected, ratio 0.97 (0.74–1.27), as after groups 7 km or more away (0.99). A pause of 0.44 or 0.68 is excluded by the planned rule, one of 0.78 is not. Exploratory, on reused recordings. No progress check moves.*
+
+*Reviewed 2026-12-23 in [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023). No discovery changed. [Who dives first](theories/current/dive-order.md): one named whale went first in 44 of 49 joint dives, and without her and the year 2015 no order is left (51.3%, p .41). A habit, no evidence that one whale follows another. The page also compares camera and tag clocks on ten days. No progress check moves.*
 *Reviewed 2026-12-22 in [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408). No discovery changed. [Whales start codas together](theories/current/joining-summary.md) puts 18 pages on one: what held, what did not hold up and what is open. It has no new result.*
 
 2026-12-22 · @SeiOkami · [#1717](https://github.com/DenisSergeevitch/whales2human/pull/1717) · No discovery changed. The [paired-tag half-interval audit](theories/current/audio-ipi.md#can-doubling-explain-a-disputed-transition) had one scoring case outside the already reported date. Whole-coda doubling lost to the same-coda additive fit on that case. A per-click half-interval explanation remains open. No progress check passed.
@@ -3438,3 +3444,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2497](https://github.com/DenisSergeevitch/whales2human/pull/2497) · @Shalimov04 · No discovery changed. [Changing the assumed echo delay](theories/failed/wilkinson-pairs.md) rejected eleven extra independent planted pairs to catch two more copies. A check of one synthetic comparison cannot update field results.
 
+
+*2026-12-23 · @Nafarion · [#2021](https://github.com/DenisSergeevitch/whales2human/pull/2021). No discovery changed. [Can these labels resolve calling on separate descents?](theories/failed/who-is-missing.md) finds no pairs inside file label spans on both sides. Our wearer prediction fails, and calling rates remain untestable. [T-539](theories/current/companion-regular.md) still describes regularity among listed calls.*

@@ -1237,6 +1237,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1672 · A pause after another whale's coda, off Hawaii](hawaii-pause/README.md)
 
+[T-2023 · Who dives first, and camera clocks for tag days](dive-order/README.md)
+
 [T-1427 · Weber's law in call timing](weber/README.md)
 
 [T-1709 · The accent of a clan across numbers of clicks](accent/README.md)
@@ -1384,6 +1386,15 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1683 · When the two adults reverse order](id-rolecontrol.md)
 
 [T-1754 · One-day enrollment for unseen labels](id-pooledlag.md)
+
+[T-2025 · Chronological clip-index control for T-1754](id-clip-index-control.md)
+
+The index-gap model picks one candidate per fold, giving 50% with equal label weights. Later query indices exceed all enrolled indices, so this result is uninformative about position or recording-batch confounding.
+
+```sh
+python -I experiments/id-clip-index-control.py experiments/id-pooledlag-features.csv
+python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.csv
+```
 
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
@@ -2205,6 +2216,18 @@ credited to the wearer, zero added excursions, sound 42/45 versus descent
 43/45, and combined risk-gap bounds both 87/100. The coverage-gated
 selector recovers 44/45 published locators (1550 in place of 1553).
 Both readers keep all 45 published rows as the fully covered cohort.
+
+### T-2019 S06 terminal pressure-profile cuts
+
+[Plan and result](terminal-censoring/README.md) · [Theory](../theories/current/terminal-censoring.md) · [PR #2019](https://github.com/DenisSergeevitch/whales2human/pull/2019).
+
+On 21 previously examined 10 Hz S06 v2 profiles, the last full-profile dive
+end was recovered exactly at all nine suffix-cut margins from 0 through 300 s.
+The shortest untrimmed tail is 1,209.7 s, so these 189 nested conditions cannot
+test a file edge near the transition. W02's 30 s pre-release guards fall inside
+the final reference dive on nine profiles; excluding them leaves 12 with no
+boundary change. The [report](terminal-censoring/README.md) gives shallow
+pressure-excursion examples and the limits of calling these whale resurfacings.
 
 ### W02 measurement check
 
@@ -6650,6 +6673,10 @@ Decision rows give recipient and partner (0–2 for LATTE A–C),
 grid minute from LATTE second 2450, three cue flags, future minus
 current depth, Own, Shared and measured future depth. Check 60/54
 horizontal cues and later bounds −1.47370 to +.70821 m.
+
+## T01 · Can these labels resolve calling on separate descents?
+
+[Plan](who-is-missing/plan.md) · [Replay and results](../theories/failed/who-is-missing.md#replay). Compare wearer and other labels on a diving recorder when another tag descends or stays shallow. Both labels thin out. The [review checks](who-is-missing/review.py) find no pairs with both blocks inside file label spans on these four reused dates.
 
 ## Gulf turn
 
