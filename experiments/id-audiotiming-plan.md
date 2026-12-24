@@ -20,4 +20,4 @@ and outsiders by channel. If supported, commit a separate vote
 plan before scoring. A subset of candidates cannot represent
 complete-roster agreement.
 
-Run `../inputs/env/bin/python -IB experiments/id_audiotiming.py ../inputs`.
+Run `python3 -IB experiments/id_audiotiming.py ../inputs`.

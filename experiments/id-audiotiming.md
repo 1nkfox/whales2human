@@ -58,7 +58,9 @@ zero quotas give the same result under either control.
 · [Code](id_audiotiming.py) · [Offers](id-audiotiming-coverage.csv)
 · [Votes](id-audiotiming-votes.csv) · [Date and label results](id-audiotiming-summary.csv)
 
-Run `../inputs/env/bin/python -IB experiments/id_audiotiming.py ../inputs`
+From the repository root use Python 3.11 and `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)). Use the committed [S07](../SOURCES.md#s07-wham-clips) derivatives from Paradise et al. and DSWP. Save the [#2141 overlap edges](https://github.com/alitsvin/whales2human/blob/da170a85669c504aa3ad171b0011813e78023549/experiments/id-pcmfolds-edges.csv) at `../inputs/id-pcmfolds-edges.csv`. The script verifies input checksums.
+
+Run `python3 -IB experiments/id_audiotiming.py ../inputs`
 with S01 and local #2141 id-pcmfolds-edges.csv. Use committed
 [sequence costs and ranks](id-sequence.csv) and [clip links](s07-join-audit/clip-rows.csv).
 Use original overlap components in 2005 and sequence parts in
