@@ -1,9 +1,13 @@
 """Recount of @abarsegov's test of one track cut in two (comment on #2671, 24 December), written from the text of their plan. Their program was read and not run.
 
-    python3 parts.py DATA PARTS      DATA from fetch.sh, PARTS a folder with two files of experiments/turned at 475cec12403:
+    python3 parts.py DATA            counts from judged.csv in this folder; DATA from fetch.sh
+    python3 parts.py DATA PARTS      first makes judged.csv again from two files of experiments/turned at 475cec12403:
     parts.csv.gz  SHA-256 26223b8f8e6cb570e1b3493b4335f125f184a4589d3989ad7f6d49a9ca1ef966
     gaps.csv      SHA-256 d74f7e5934b038e644aa6a7ab90cc1dd027650a503277600267ca9588524ce4b
-    from https://raw.githubusercontent.com/abarsegov/whales2human/475cec12403/experiments/turned/"""
+    from https://raw.githubusercontent.com/abarsegov/whales2human/475cec12403/experiments/turned/
+
+judged.csv holds every track cut in two that could be judged: outside 2022, no other whale within 25 degrees, 150 clicks or more,
+one clear pulse spacing in both parts. The peaks of both parts are copied unchanged, so the judging is done again here."""
 import csv
 import gzip
 import sys
@@ -13,7 +17,7 @@ import numpy as np
 
 import other as O
 
-data, folder = Path(sys.argv[1]), Path(sys.argv[2])
+data, here = Path(sys.argv[1]), Path(__file__).parent
 
 
 def pk(x):
@@ -51,18 +55,33 @@ for n, (f, st) in O.PACE.items():
     for rec, v in R.items():
         for w, b in v:
             bearing[n, rec, w] = min([O.turn(b - c) for x, c in v if x != w], default=999.0)
-few = {(r["season"], r["recording"], r["whale"]): float(r["under_0.3"]) for r in csv.DictReader(open(folder / "gaps.csv"))}
-P = {}
-for r in csv.DictReader(gzip.open(folder / "parts.csv.gz", "rt")):
-    P.setdefault((r["season"], r["recording"], r["whale"]), {}).setdefault(r["split"], {})[r["part"]] = (pk(r["peaks"]), float(r["from"]), float(r["to"]), int(r["clicks"]))
-names = {k[0] for k in P} - {"2022"}
-use = [k for k in P if k[0] in names and bearing[k] > 25 and P[k]["time"]["0"][3] >= 150]
-one = [k for k in use if few[k] < .05]
-print(f"{len([k for k in P if k[0] in names])} tracks outside 2022, {len(use)} with no other within 25 degrees, {len(one)} of them with few quick clicks; {', '.join(sorted(names))}")
+names = set("2023 2024 basin2023 georges2022 georges2023 georges2024 jordan2023 wilkinson2024".split())
+if len(sys.argv) > 2:
+    folder = Path(sys.argv[2])
+    few = {(r["season"], r["recording"], r["whale"]): r["under_0.3"] for r in csv.DictReader(open(folder / "gaps.csv"))}
+    P = {}
+    for r in csv.DictReader(gzip.open(folder / "parts.csv.gz", "rt")):
+        P.setdefault((r["season"], r["recording"], r["whale"]), {}).setdefault(r["split"], {})[r["part"]] = r
+    assert {k[0] for k in P} - {"2022"} == names
+    use = [k for k in P if k[0] in names and bearing[k] > 25 and int(P[k]["time"]["0"]["clicks"]) >= 150]
+    print(f"{len([k for k in P if k[0] in names])} tracks outside 2022, {len(use)} with no other within 25 degrees, {len([k for k in use if float(few[k]) < .05])} of them with few quick clicks", file=sys.stderr)
+    with open(here / "judged.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow("season recording whale under_0.3 split from0 to0 from1 to1 peaks0 peaks1".split())
+        for k in use:
+            for split, v in P[k].items():
+                if judge(pk(v["0"]["peaks"]), pk(v["1"]["peaks"])) is not None:
+                    w.writerow([*k, few[k], split, v["0"]["from"], v["0"]["to"], v["1"]["from"], v["1"]["to"], v["0"]["peaks"], v["1"]["peaks"]])
+few, P = {}, {}
+for r in csv.DictReader(open(here / "judged.csv")):
+    k = r["season"], r["recording"], r["whale"]
+    assert k[0] in names and bearing[k] > 25
+    few[k] = float(r["under_0.3"])
+    P.setdefault(k, {})[r["split"]] = {i: (pk(r["peaks" + i]), float(r["from" + i]), float(r["to" + i])) for i in "01"}
+print(f"judged.csv: {len(P)} tracks, {sum(v < .05 for v in few.values())} of them with few quick clicks; {', '.join(sorted(names))}")
 entrance = set(O.ENTRANCE)
 for split in ("time", "loudness", "mixed"):
-    J = [(k, judge(P[k][split]["0"][0], P[k][split]["1"][0])) for k in one]
-    J = [(k, j) for k, j in J if j is not None]
+    J = [(k, judge(P[k][split]["0"][0], P[k][split]["1"][0])) for k in P if few[k] < .05 and split in P[k]]
     print(split)
     for lab, f in (("all", lambda k: True), ("entrance", lambda k: k[0] in entrance), ("  2023", lambda k: k[0] == "2023"), ("  2024 to 2025", lambda k: k[0] == "2024"), ("inside the Gulf", lambda k: k[0] not in entrance)):
         S = [(k, j) for k, j in J if f(k)]
@@ -73,8 +92,7 @@ for split in ("time", "loudness", "mixed"):
         for lab, lo, hi in (("under 3 minutes", 0, 3), ("3 to 4", 3, 4), ("4 or more", 4, 99)):
             S = [(k, j) for k, j in J if lo <= gap[k] < hi]
             print(f"  {lab:18s} {rate([j for _, j in S], [k[0] + k[1].split('.')[1][:8] for k, _ in S])}")
-        S = [(k, judge(P[k][split]['0'][0], P[k][split]['1'][0])) for k in use]
-        S = [(k, j) for k, j in S if j is not None]
+        S = [(k, judge(P[k][split]['0'][0], P[k][split]['1'][0])) for k in P if split in P[k]]
         print(f"  quick clicks let in {rate([j for _, j in S], [k[0] + k[1].split('.')[1][:8] for k, _ in S])}")
 
 # the same in the next recording: whole tracks, both alone on their bearing, from the tables of #2310

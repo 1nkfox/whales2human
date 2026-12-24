@@ -1,4 +1,4 @@
-3309 tracks outside 2022, 2376 with no other within 25 degrees, 1236 of them with few quick clicks; 2023, 2024, basin2023, georges2022, georges2023, georges2024, jordan2023, wilkinson2024
+judged.csv: 833 tracks, 483 of them with few quick clicks; 2023, 2024, basin2023, georges2022, georges2023, georges2024, jordan2023, wilkinson2024
 time
   all                read as one 231, neither 18, as two 9: 3.9% (1.6% to 6.6%) on 144 dates
   entrance           read as one 127, neither 11, as two 7: 5.5% (1.7% to 10.3%) on 92 dates
