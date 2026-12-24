@@ -233,10 +233,24 @@ def run_analysis(data_dir: Path) -> dict:
         if not ok:
             continue
         arr = np.asarray(icis, dtype=np.float64)
+        # Median of positive IPI1..IPI40 values in ms (plus sentinel-filtered version excluding 65535)
+        ipis_pos = []
+        ipis_clean = []
+        for k in range(1, 41):
+            col = f"IPI{k}"
+            if col in s19.columns and pd.notna(r[col]):
+                iv = float(r[col])
+                if iv > 0.0:
+                    ipis_pos.append(iv)
+                    if iv < 100.0:
+                        ipis_clean.append(iv)
+        row_coda_num = int(float(r["codaNUM2018"])) if pd.notna(r["codaNUM2018"]) else None
+        row_s01_date = coda_date.get(row_coda_num, "") if row_coda_num is not None else ""
         parsed.append({
             "row_id": int(row_idx) + 2,
             "tag": tag,
             "date": tag_dates[tag],
+            "row_date": row_s01_date,
             "t0": float(r["TsTo"]),
             "focal": int(r["Focal"]),
             "n": n,
@@ -245,6 +259,8 @@ def run_analysis(data_dir: Path) -> dict:
             "mean_ici": float(arr.mean()),
             "slope": compute_slope(arr),
             "ctype": str(r["guy_coda_type"]).strip() if pd.notna(r["guy_coda_type"]) else "",
+            "med_ipi": float(np.median(ipis_pos)) if ipis_pos else math.nan,
+            "med_ipi_clean": float(np.median(ipis_clean)) if ipis_clean else math.nan,
         })
 
     # Flag cross-tag duplicates within the same date (same nClicks and max |ICI diff| <= 0.002 s)
@@ -295,6 +311,8 @@ def run_analysis(data_dir: Path) -> dict:
             fut = [af for af in f0 if af["t0"] >= bn_end and af["t0"] <= bn["t0"] + 20.0]
             s_afut = fut[0]["slope"] if fut else math.nan
             any_dup = bp["is_dup"] or a["is_dup"] or bn["is_dup"]
+            ipi_diff = abs(a["med_ipi"] - bn["med_ipi"]) if (not math.isnan(a["med_ipi"]) and not math.isnan(bn["med_ipi"])) else math.nan
+            ipi_diff_clean = abs(a["med_ipi_clean"] - bn["med_ipi_clean"]) if (not math.isnan(a["med_ipi_clean"]) and not math.isnan(bn["med_ipi_clean"])) else math.nan
             triples.append({
                 "date": bp["date"],
                 "tag": tag,
@@ -302,12 +320,15 @@ def run_analysis(data_dir: Path) -> dict:
                 "s_A": a["slope"],
                 "s_Bnext": bn["slope"],
                 "s_Afut": s_afut,
+                "a_ctype": a["ctype"],
                 "log_mean_ici_Bprev": math.log(bp["mean_ici"]),
                 "log_n_Bprev": math.log(bp["n"]),
                 "log_dt": math.log(dt),
                 "same_n": int(bp["n"] == bn["n"]),
                 "same_type": int(bool(bp["ctype"]) and bp["ctype"] == bn["ctype"]),
                 "any_dup": int(any_dup),
+                "ipi_diff": ipi_diff,
+                "ipi_diff_clean": ipi_diff_clean,
             })
 
     df_all = pd.DataFrame(triples)
@@ -328,6 +349,121 @@ def run_analysis(data_dir: Path) -> dict:
         sub = df_clean[df_clean["date"] != d].reset_index(drop=True)
         r = eval_lodo(sub, "s_A")
         lodo_drop[d] = {"dmse": r["dmse"], "rel_gain": r["rel_gain"], "p_exact": r["p_exact"]}
+
+    # Post hoc 1: Coda-type baseline control (mean slope of A's guy_coda_type learned on training dates only)
+    def eval_coda_type_control(df_sub: pd.DataFrame) -> dict:
+        base_cols = ["s_Bprev", "log_mean_ici_Bprev", "log_n_Bprev", "log_dt"]
+        dates_s = sorted(df_sub["date"].unique())
+        m0_d, mt_d, mta_d = {}, {}, {}
+        for d in dates_s:
+            tr = df_sub[df_sub["date"] != d]
+            te = df_sub[df_sub["date"] == d]
+            y_tr = tr["s_Bnext"].to_numpy(dtype=np.float64)
+            y_te = te["s_Bnext"].to_numpy(dtype=np.float64)
+            g_mean = float(tr["s_A"].mean())
+            type_means = tr.groupby("a_ctype")["s_A"].mean().to_dict()
+            tm_tr = tr["a_ctype"].map(lambda c: type_means.get(c, g_mean)).to_numpy(dtype=np.float64)
+            tm_te = te["a_ctype"].map(lambda c: type_means.get(c, g_mean)).to_numpy(dtype=np.float64)
+            X0_tr = tr[base_cols].to_numpy(dtype=np.float64)
+            X0_te = te[base_cols].to_numpy(dtype=np.float64)
+            Xt_tr = np.column_stack([X0_tr, tm_tr])
+            Xt_te = np.column_stack([X0_te, tm_te])
+            Xta_tr = np.column_stack([Xt_tr, tr["s_A"].to_numpy(dtype=np.float64)])
+            Xta_te = np.column_stack([Xt_te, te["s_A"].to_numpy(dtype=np.float64)])
+            p0, _ = ridge_fit_predict(X0_tr, y_tr, X0_te)
+            pt, _ = ridge_fit_predict(Xt_tr, y_tr, Xt_te)
+            pta, _ = ridge_fit_predict(Xta_tr, y_tr, Xta_te)
+            m0_d[d] = float(np.mean((y_te - p0) ** 2))
+            mt_d[d] = float(np.mean((y_te - pt) ** 2))
+            mta_d[d] = float(np.mean((y_te - pta) ** 2))
+        d_type = np.array([m0_d[d] - mt_d[d] for d in dates_s])
+        d_sA_beyond = np.array([mt_d[d] - mta_d[d] for d in dates_s])
+        m0_m = float(np.mean(list(m0_d.values())))
+        mt_m = float(np.mean(list(mt_d.values())))
+        return {
+            "n": int(len(df_sub)),
+            "n_dates": int(len(dates_s)),
+            "type_alone_dmse": float(d_type.mean()),
+            "type_alone_rel": float(d_type.mean() / m0_m) if m0_m > 0 else math.nan,
+            "type_alone_p": exact_sign_flip_p(d_type),
+            "sA_beyond_type_dmse": float(d_sA_beyond.mean()),
+            "sA_beyond_type_rel": float(d_sA_beyond.mean() / mt_m) if mt_m > 0 else math.nan,
+            "sA_beyond_type_p": exact_sign_flip_p(d_sA_beyond),
+        }
+
+    posthoc_type_ctrl_all = eval_coda_type_control(df_clean)
+    posthoc_type_ctrl_same = eval_coda_type_control(df_clean[df_clean["same_type"] == 1].reset_index(drop=True))
+
+    # Post hoc 2: Type-switch split, paired past vs future, and IPI-distinct checks
+    posthoc_type_switch = eval_lodo(df_clean[df_clean["same_type"] == 0].reset_index(drop=True), "s_A")
+    paired_dates = sorted(fut_past["by_date"].keys())
+    paired_diffs = np.array([fut_past["by_date"][d]["dmse"] - fut_placebo["by_date"][d]["dmse"] for d in paired_dates])
+    posthoc_paired_pvf = {
+        "n": int(len(df_fut)),
+        "n_dates": int(len(paired_dates)),
+        "mean_diff": float(paired_diffs.mean()),
+        "n_pos_dates": int(np.sum(paired_diffs > 0)),
+        "p_exact": exact_sign_flip_p(paired_diffs),
+    }
+    df_ipi = df_clean[df_clean["ipi_diff"] >= 0.30].reset_index(drop=True)
+    posthoc_ipi = eval_lodo(df_ipi, "s_A")
+    df_ipi_fut = df_ipi.dropna(subset=["s_Afut"]).reset_index(drop=True)
+    posthoc_ipi_past = eval_lodo(df_ipi_fut, "s_A")
+    posthoc_ipi_placebo = eval_lodo(df_ipi_fut, "s_Afut")
+
+    df_ipi_c = df_clean[df_clean["ipi_diff_clean"] >= 0.30].reset_index(drop=True)
+    df_ipi_cf = df_ipi_c.dropna(subset=["s_Afut"]).reset_index(drop=True)
+    posthoc_ipi_clean_past = eval_lodo(df_ipi_cf, "s_A")
+    posthoc_ipi_clean_placebo = eval_lodo(df_ipi_cf, "s_Afut")
+
+    # Post hoc 3: Literal per-row codaNUM2018 -> S01 Date (dropping rows without S01 Date)
+    parsed_dated = [dict(p, date=p["row_date"]) for p in parsed if p["row_date"]]
+    by_dn_d: dict[tuple[str, int], list[int]] = {}
+    for idx, p in enumerate(parsed_dated):
+        by_dn_d.setdefault((p["date"], p["n"]), []).append(idx)
+    dup_d = [False] * len(parsed_dated)
+    for idxs in by_dn_d.values():
+        for i_pos in range(len(idxs)):
+            i = idxs[i_pos]
+            for j_pos in range(i_pos + 1, len(idxs)):
+                j = idxs[j_pos]
+                if parsed_dated[i]["tag"] != parsed_dated[j]["tag"] and np.max(np.abs(parsed_dated[i]["icis"] - parsed_dated[j]["icis"])) <= 0.002:
+                    dup_d[i] = True
+                    dup_d[j] = True
+    by_tag_d: dict[str, list[dict]] = {}
+    for idx, p in enumerate(parsed_dated):
+        p["is_dup"] = dup_d[idx]
+        by_tag_d.setdefault(p["tag"], []).append(p)
+    tr_d = []
+    for tag, rows in sorted(by_tag_d.items()):
+        rows.sort(key=lambda x: (x["t0"], x["row_id"]))
+        f1 = [r for r in rows if r["focal"] == 1]
+        f0 = [r for r in rows if r["focal"] == 0]
+        for pos in range(1, len(f1)):
+            bp, bn = f1[pos - 1], f1[pos]
+            dt = bn["t0"] - bp["t0"]
+            if dt <= 0.0 or dt > 20.0:
+                continue
+            cands = [a for a in f0 if a["t0"] > bp["t0"] and (a["t0"] + a["dur"]) <= bn["t0"]]
+            if not cands:
+                continue
+            a = cands[-1]
+            if bp["is_dup"] or a["is_dup"] or bn["is_dup"]:
+                continue
+            ipi_df = abs(a["med_ipi"] - bn["med_ipi"]) if (not math.isnan(a["med_ipi"]) and not math.isnan(bn["med_ipi"])) else math.nan
+            tr_d.append({
+                "date": bp["date"],
+                "s_Bprev": bp["slope"],
+                "s_A": a["slope"],
+                "s_Bnext": bn["slope"],
+                "log_mean_ici_Bprev": math.log(bp["mean_ici"]),
+                "log_n_Bprev": math.log(bp["n"]),
+                "log_dt": math.log(dt),
+                "ipi_diff": ipi_df,
+            })
+    df_per_row = pd.DataFrame(tr_d)
+    posthoc_per_row_primary = eval_lodo(df_per_row, "s_A")
+    posthoc_per_row_ipi = eval_lodo(df_per_row[df_per_row["ipi_diff"] >= 0.30].reset_index(drop=True), "s_A")
 
     dom_drop = lodo_drop.get("2015-03-02", {})
     supported = (
@@ -358,6 +494,17 @@ def run_analysis(data_dir: Path) -> dict:
         "future_matched_past": fut_past,
         "future_matched_placebo": fut_placebo,
         "leave_one_date_out": lodo_drop,
+        "posthoc_type_ctrl_all": posthoc_type_ctrl_all,
+        "posthoc_type_ctrl_same": posthoc_type_ctrl_same,
+        "posthoc_type_switch": posthoc_type_switch,
+        "posthoc_paired_pvf": posthoc_paired_pvf,
+        "posthoc_ipi_distinct": posthoc_ipi,
+        "posthoc_ipi_matched_past": posthoc_ipi_past,
+        "posthoc_ipi_matched_placebo": posthoc_ipi_placebo,
+        "posthoc_ipi_clean_matched_past": posthoc_ipi_clean_past,
+        "posthoc_ipi_clean_matched_placebo": posthoc_ipi_clean_placebo,
+        "posthoc_per_row_date_primary": posthoc_per_row_primary,
+        "posthoc_per_row_date_ipi": posthoc_per_row_ipi,
     }
 
 
@@ -412,6 +559,20 @@ def main() -> None:
     print("By date (clean primary):")
     for d, v in sorted(p["by_date"].items()):
         print(f"  {d} (n={v['n']:3d}): MSE0={v['mse0']:.5f}, MSE1={v['mse1']:.5f}, dMSE={v['dmse']:+.5f}, beta_A={v['beta_A']:+.5f}")
+    tc = res["posthoc_type_ctrl_all"]
+    tcs = res["posthoc_type_ctrl_same"]
+    print(f"Post hoc coda-type control (all, n={tc['n']}): type_alone={tc['type_alone_rel']*100:+.2f}% (p={tc['type_alone_p']:.4f}) | s_A beyond type={tc['sA_beyond_type_rel']*100:+.2f}% (p={tc['sA_beyond_type_p']:.4f})")
+    print(f"Post hoc coda-type control (same-type, n={tcs['n']}): s_A beyond type={tcs['sA_beyond_type_rel']*100:+.2f}% (p={tcs['sA_beyond_type_p']:.4f})")
+    pr = res["posthoc_per_row_date_primary"]
+    pri = res["posthoc_per_row_date_ipi"]
+    print(f"Post hoc per-row S01 date (n={pr['n']}/{pr['n_dates']}d): rel={pr['rel_gain']*100:+.2f}% (p={pr['p_exact']:.4f}) | IPI-distinct (n={pri['n']}/{pri['n_dates']}d): rel={pri['rel_gain']*100:+.2f}% (p={pri['p_exact']:.4f})")
+    pvf = res["posthoc_paired_pvf"]
+    print(f"Post hoc paired past-vs-future (n={pvf['n']}): diff={pvf['mean_diff']:+.6f} ({pvf['n_pos_dates']}/{pvf['n_dates']} pos, p={pvf['p_exact']:.4f})")
+    print(f"Post hoc type-switch (n={res['posthoc_type_switch']['n']}): rel={res['posthoc_type_switch']['rel_gain']*100:+.2f}% (p={res['posthoc_type_switch']['p_exact']:.4f})")
+    print(f"Post hoc IPI-distinct (n={res['posthoc_ipi_distinct']['n']}/{res['posthoc_ipi_distinct']['n_dates']}d): rel={res['posthoc_ipi_distinct']['rel_gain']*100:+.2f}% (p={res['posthoc_ipi_distinct']['p_exact']:.4f}) | matched past={res['posthoc_ipi_matched_past']['dmse']:+.6f} vs future={res['posthoc_ipi_matched_placebo']['dmse']:+.6f}")
+    print(f"Post hoc IPI-distinct excl 65535 (matched n={res['posthoc_ipi_clean_matched_past']['n']}): past={res['posthoc_ipi_clean_matched_past']['dmse']:+.6f} vs future={res['posthoc_ipi_clean_matched_placebo']['dmse']:+.6f}")
+    n_del_gt = sum(1 for v in res["leave_one_date_out"].values() if v["p_exact"] > 0.025)
+    print(f"Single-date deletions with p > 0.025: {n_del_gt}/{len(res['leave_one_date_out'])}")
 
 
 if __name__ == "__main__":

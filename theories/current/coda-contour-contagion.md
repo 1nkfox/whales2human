@@ -1,23 +1,26 @@
-# T-2434 · Does another whale's within-coda tempo slope predict the tag wearer's next coda slope?
+# T-2434 · Within-coda tempo slope gain is not distinguishable from coda-type carryover or bout drift
 
-**Exploratory lead (reused Dominica dates; shared-bout repertoire drift not excluded).** When another whale finishes a coda (`Focal == 0`) with an accelerating or decelerating internal log-ICI slope (`s_A`) strictly before the tag wearer's next coda (`B_next`), adding `s_A` to a leave-one-date-out ridge forecast of `s_Bnext` (beyond the wearer's own previous coda `B_prev`) reduced equal-date MSE by **+6.44%** (`0.144323 -> 0.135023`, `ΔMSE = +0.009301`, 95% CI +2.13% to +18.43%, exact date sign-flip *p* = .0122) across **409 cross-tag-deduplicated triples on 12 Dominica dates**. The fitted slope coefficient was positive in **12 of 12 folds**, beat 1,000 within-date shifted `A` permutations (*p*_shift = .0020), survived dropping every single date including the largest (`2015-03-02`, +7.09%), and beat a causal reverse-time future-`A` placebo across the 12 dates (+7.11% vs +2.50%, paired date *p* = .0154).
+**Exploratory (reused Dominica dates; gain absorbed by coda type and sensitive to date-mapping rule).** Under the frozen `M0` baseline (which did not control `A`'s coda type) and a modal-date-per-tag mapping (`tag_dates`), adding an intervening non-wearer coda's internal log-ICI slope (`s_A`) reduced equal-date LODO MSE by **+6.44%** (`0.144323 -> 0.135023`, `ΔMSE = +0.009301`, 95% CI +2.13% to +18.43%, exact date sign-flip *p* = .0122) across **409 cross-tag-deduplicated triples on 12 Dominica dates** (`beta_A > 0` in 12/12 folds; MSE fell on **10 of 12 dates**; *p*_shift = .0020; past +7.11% vs future +2.50%, paired *p* = .0154).
 
-**Why this remains an exploratory lead, not a confirmed listener effect.** Post hoc attacks show that (1) most of the absolute MSE reduction comes from the **83 coda-type-switch triples** (+15.20%, *p* = .065), whereas the **326 same-type triples** show a much smaller, non-significant gain (+4.47%, *p* = .094, *p*_shift = .064), and (2) when restricting to **IPI-verified distinct callers** (`|med_IPI(A) - med_IPI(B_next)| >= 0.30` ms, 147 triples on 10 dates), the past cue is strong (+17.20%, *p* = .0068, *p*_shift = .0020), **but the future-`A` placebo is nearly as strong** (`+0.0175` vs `+0.0211`), indicating that shared-bout repertoire drift explains a large share of the coupling.
+**Why this does not establish within-coda contour contagion (post hoc checks committed in `score.py`):**
+1. **Coda type absorbs the gain:** Adding the training-fold mean slope of `A`'s `guy_coda_type` to `M0` gives **+5.11% (*p* = .0037)** by itself; beyond that type term, `s_A` adds only **+0.98% (*p* = .315)** overall and **−1.59% (*p* = .993)** inside the 326 same-type triples. The apparent contour gain is therefore **not distinguishable from type-level carryover or bout drift**.
+2. **Unstated modal-date rule:** `plan.md` specifies mapping `codaNUM2018` to `S01` `Date`, whereas `score.py` assigned each tag its modal `S01` date (`tag_dates`), retaining 155 rows that lack an `S01` date. Under the literal per-row mapping (dropping undated rows), **371 triples** remain with **+4.97% (*p* = .0425)**, missing the `.025` primary gate, and the IPI-distinct subset drops from `+17.20%` to **−1.08% (*p* = .638)**.
+3. **Single-date fragility & future placebo on distinct callers:** Four of 12 single-date deletions give *p* > .025, same-type (`p = .094`) and same-click-count (`p = .060`) subsets miss `.025`, and on IPI-distinct callers (`|med_IPI(A) - med_IPI(B_next)| >= 0.30` ms) the future-`A` placebo nearly matches past `A` (`+0.01750` vs `+0.02106`; excluding the `65535` IPI sentinel: `+0.02172` vs `+0.02259`).
 
 2026-12-24 · exploratory (reused Dominica dates) · @kviz781 with Antigravity (Gemini) · [#2434](https://github.com/DenisSergeevitch/whales2human/pull/2434) · [frozen plan](../../experiments/coda-contour-contagion/plan.md) committed before scoring in [`c99ffaa7c`](https://github.com/kviz781/whales2human/commit/c99ffaa7c23c1f2afa00243379725e82324689d0) · [scorer](../../experiments/coda-contour-contagion/score.py) · [independent stdlib checker](../../experiments/coda-contour-contagion/check.py) · [replay](../../experiments/README.md#t-2434--within-coda-tempo-slope-contagion).
 
-## Primary frozen result
+## Primary frozen result (modal-date-per-tag rule)
 
-On [S19A](../../SOURCES.md#s19a-retagged-deployment) (excluding `sw133b`), 660 rows were flagged as cross-tag duplicates (same date, same `nClicks`, every `ICI` within `<= 2` ms on another tag). Removing triples with any flagged row leaves **409 strictly causal triples** (`TsTo(A) + sum(ICI_A) <= TsTo(B_next)`) across **12 dates** (483 triples on 13 dates unscreened).
+On [S19A](../../SOURCES.md#s19a-retagged-deployment) (excluding `sw133b`), 660 valid-slope rows were flagged as cross-tag duplicates (same date, same `nClicks`, every `ICI` within `<= 2` ms on another tag). Removing triples with any flagged row leaves **409 strictly causal triples** (`TsTo(A) + sum(ICI_A) <= TsTo(B_next)`) across **12 dates** (483 triples on 13 dates unscreened).
 
 | Test | Triples (dates) | M0 MSE | M1 MSE | Equal-date ΔMSE (rel %) | Exact *p* | Positive β_A folds |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **Primary (clean, LODO)** | 409 (12) | 0.144323 | 0.135023 | **+0.009301 (+6.44%)** | **.0122** | **12 / 12** |
+| **Primary (clean, LODO, modal tag date)** | 409 (12) | 0.144323 | 0.135023 | **+0.009301 (+6.44%)** | **.0122** | 12 / 12 (10/12 ΔMSE > 0) |
 | Within-date shifted `A` null (1,000 perms) | 409 (12) | — | — | median +0.000811 (p95 +0.004265) | *p*_shift = .0020 | — |
 | Same click count (`n_prev == n_next`) | 324 (12) | — | — | +0.003811 (+3.69%) | .0596 | 12 / 12 |
 | Same coda type (`guy_coda_type`) | 326 (12) | 0.01494 | — | +0.000669 (+4.47%) | .0942 | 12 / 12 |
 | Unscreened (incl. cross-tag duplicates) | 483 (13) | — | — | +0.005511 (+6.49%) | .0829 | 13 / 13 |
-| Matched future-`A` subset: **past `A`** | 368 (12) | — | — | **+0.009656 (+7.11%)** | **.0134** | 12 / 12 |
+| Matched future-`A` subset: **past `A`** | 368 (12) | — | — | +0.009656 (+7.11%) | .0134 | 12 / 12 |
 | Matched future-`A` subset: **future `A` placebo** | 368 (12) | — | — | +0.003396 (+2.50%) | .2302 | 12 / 12 |
 
 ## Date breakdown (primary clean pool)
@@ -37,21 +40,32 @@ On [S19A](../../SOURCES.md#s19a-retagged-deployment) (excluding `sw133b`), 660 r
 | 2016-05-12 | 6 | 0.02540 | 0.01683 | +0.00857 | +0.07928 |
 | 2016-05-13 | 6 | 0.00542 | 0.00394 | +0.00148 | +0.07942 |
 
-10 of 12 dates improved; counterexamples were `2015-03-26` (`−0.01157`, 83 triples) and `2015-03-31` (`−0.00058`, 19 triples). Leave-one-date-out relative gains stay positive across all 12 deletions (+4.05% to +8.91%; dropping the largest date `2015-03-02` gives +7.09%, *p* = .0664).
+MSE fell on **10 of 12 dates** (`2015-03-26` and `2015-03-31` worsened). Leave-one-date-out relative gains stay positive across all 12 deletions (+4.05% to +8.91%), **but 4 of 12 single-date deletions give *p* > .025** (including dropping the largest date `2015-03-02`, +7.09%, *p* = .0664).
 
-## Post hoc attacks (trying to break the lead)
+## Post hoc controls and attacks (committed in `score.py`)
 
-- **Paired past vs. future across dates:** On the 368 matched triples, `ΔMSE(A_past) - ΔMSE(A_future)` was positive on 9 of 12 dates (mean `+0.006260`, exact sign-flip *p* = .0154).
-- **Type switches drive 90% of the variance:** Splitting the 409 triples by whether `guy_coda_type` changed from `B_prev` to `B_next` gives `MSE0 = 0.46631`, `ΔMSE = +0.07088` (+15.20%, *p* = .065) on the 83 type-switch triples (where `A` already matched `B_next`'s coda type in 21/83 = 25.3%), versus `MSE0 = 0.01494`, `ΔMSE = +0.00067` (+4.47%, *p* = .094, *p*_shift = .064; past `+0.000681` vs future `+0.000308`) on the 326 same-type triples.
-- **IPI-verified distinct callers (`|med_IPI(A) - med_IPI(B_next)| >= 0.30` ms):** On 147 triples across 10 dates where `A` is unlikely to be a mislabeled wearer coda, `ΔMSE = +0.01718` (+17.20%, *p* = .0068, 10/10 folds, *p*_shift = .0020). However, on the 134 matched triples with a future `A`, the **future placebo reached `+0.017501` versus `+0.021062` for past `A`**, showing that shared-bout repertoire drift accounts for most of the gain on distinct-caller pairs.
+| Post hoc check | Triples (dates) | Equal-date ΔMSE / rel % | Exact *p* |
+| --- | --- | ---: | ---: |
+| **Coda-type baseline alone** (`M0 -> M0 + type_mean(A)`) | 409 (12) | **+5.11%** | **.0037** |
+| **`s_A` beyond coda type** (`M0 + type_mean(A) -> + s_A`, all) | 409 (12) | **+0.98%** | **.3149** |
+| **`s_A` beyond coda type** (same-type triples only) | 326 (12) | **−1.59%** | **.9932** |
+| **Literal per-row `S01` date** (dropping 155 undated rows) | 371 (12) | **+4.97%** | **.0425** |
+| **Literal per-row `S01` date, IPI-distinct** | 136 (10) | **−1.08%** | **.6377** |
+| Paired `ΔMSE(A_past) − ΔMSE(A_future)` across dates | 368 (12) | +0.006260 (9/12 dates pos) | .0154 |
+| Type-switch triples (`same_type == 0`) | 83 (12) | +15.20% | .0654 |
+| IPI-distinct callers (`med(IPI1..40 > 0)`, `>= 0.30` ms; modal date) | 147 (10) | +17.20% | .0068 |
+| IPI-distinct matched past vs. future (all positive IPIs) | 134 (10) | +0.02106 vs +0.01750 | — |
+| IPI-distinct matched past vs. future (excl. `65535` sentinel) | 132 (10) | +0.02259 vs +0.02172 | — |
+
+Here `med_IPI` is defined as the median of positive `IPI1..IPI40` values in milliseconds (with a sentinel-filtered sensitivity excluding `IPI >= 100` ms such as `65535`).
 
 ## Independent verification
 
-An independent pure-Python stdlib checker ([`check.py`](../../experiments/coda-contour-contagion/check.py), zero shared code, solving ridge normal equations by Gaussian elimination without NumPy/pandas) reproduced the 409 clean triples (483 unscreened), `ΔMSE = +0.00930059`, exact *p* = `0.012207`, and `12/12` positive folds to `< 1e-9`.
+An independent pure-Python stdlib checker ([`check.py`](../../experiments/coda-contour-contagion/check.py), zero shared code, solving ridge normal equations by Gaussian elimination without NumPy/pandas) reproduced the 409 clean triples (483 unscreened), `ΔMSE = +0.00930059`, exact *p* = `0.012207`, and `12/12` positive `beta_A` folds to `< 1e-9`.
 
 ## What would settle it
 
-Freeze this exact ridge model (`s(A)` + M0) and test it on **untouched, independently localized multi-whale exchanges** (for example, May 2018 [S04](../../SOURCES.md#s04-may-recordings) or new synchronized multi-tag/array encounters) with two strict requirements: (1) verified distinct callers, and (2) `ΔMSE(A_past) > ΔMSE(A_future)` inside **same-coda-type** runs so repertoire switching cannot explain the slope match.
+Any future test of within-coda contour contagion must include `A`'s coda-type mean slope in the baseline model, use an explicitly documented per-row date mapping, and test on **untouched, independently localized multi-whale exchanges** requiring `ΔMSE(A_past) > ΔMSE(A_future)` beyond coda type.
 
 ## Sources
 
