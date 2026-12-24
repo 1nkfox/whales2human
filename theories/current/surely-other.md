@@ -66,7 +66,7 @@ With the stricter anchor the lower end of "at least" is +0.13 in 2023, below the
 
 After this page @abarsegov [tested](https://github.com/DenisSergeevitch/whales2human/pull/2671#issuecomment-8042761453) the turn itself. The track of one whale is cut in two, and the parts are judged as if they were two tracks. The [plan](https://github.com/abarsegov/whales2human/blob/475cec12403/experiments/turned/plan.md) is theirs. We counted again from their table with our own program ([output](../../experiments/surely-other/parts.txt)) and get the same counts. The intervals in this table differ by 0.1 at most.
 
-The tracks that could be judged are in the branch as [a table](../../experiments/surely-other/judged.csv), 833 tracks with the peaks of both parts copied unchanged, under the same list of checksums. From it `parts.py` judges and counts again without any other file. The choice of these tracks among all 3,309, and the making of the peaks from sound, still rest on the files of @abarsegov.
+The tracks that could be judged are in the branch as [a table](../../experiments/surely-other/judged.csv), 833 tracks. @abarsegov made these data: the peaks of both parts are copied unchanged from their two files, whose checksums are in [turned.sha256](../../experiments/surely-other/turned.sha256). From it alone `parts.py` judges and counts the cut tracks again. The count of whole tracks 20 minutes apart, below, needs the older tables of `fetch.sh` as well. The choice of these tracks among all 3,309, and the making of the peaks from sound, still rest on the files of @abarsegov.
 
 | | Read as one | Read as two | Two for each one |
 | --- | ---: | ---: | ---: |

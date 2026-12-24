@@ -1,11 +1,12 @@
 """Recount of @abarsegov's test of one track cut in two (comment on #2671, 24 December), written from the text of their plan. Their program was read and not run.
 
-    python3 parts.py DATA            counts from judged.csv in this folder; DATA from fetch.sh
+    python3 parts.py DATA            counts from judged.csv in this folder; DATA from fetch.sh, needed for the last section only
     python3 parts.py DATA PARTS      first makes judged.csv again from two files of experiments/turned at 475cec12403:
     parts.csv.gz  SHA-256 26223b8f8e6cb570e1b3493b4335f125f184a4589d3989ad7f6d49a9ca1ef966
     gaps.csv      SHA-256 d74f7e5934b038e644aa6a7ab90cc1dd027650a503277600267ca9588524ce4b
     from https://raw.githubusercontent.com/abarsegov/whales2human/475cec12403/experiments/turned/
 
+The same two checksums are in turned.sha256. The data in judged.csv were made by @abarsegov.
 judged.csv holds every track cut in two that could be judged: outside 2022, no other whale within 25 degrees, 150 clicks or more,
 one clear pulse spacing in both parts. The peaks of both parts are copied unchanged, so the judging is done again here."""
 import csv
@@ -46,8 +47,9 @@ def rate(kind, day):
     return f"read as one {one.sum()}, neither {len(kind) - one.sum() - two.sum()}, as two {two.sum()}: {two.sum() / max(one.sum(), 1):.1%} ({np.percentile(v, 2.5):.1%} to {np.percentile(v, 97.5):.1%}) on {k} dates"
 
 
+tables = all((data / "aeon" / f).exists() for f, _ in O.PACE.values()) and (data / "who").exists()
 bearing = {}
-for n, (f, st) in O.PACE.items():
+for n, (f, st) in O.PACE.items() if tables else ():
     R = {}
     for r in csv.DictReader(open(data / "aeon" / f)):
         if r["station_day"][:-8] == st:
@@ -75,7 +77,7 @@ if len(sys.argv) > 2:
 few, P = {}, {}
 for r in csv.DictReader(open(here / "judged.csv")):
     k = r["season"], r["recording"], r["whale"]
-    assert k[0] in names and bearing[k] > 25
+    assert k[0] in names and (not tables or bearing[k] > 25)
     few[k] = float(r["under_0.3"])
     P.setdefault(k, {})[r["split"]] = {i: (pk(r["peaks" + i]), float(r["from" + i]), float(r["to" + i])) for i in "01"}
 print(f"judged.csv: {len(P)} tracks, {sum(v < .05 for v in few.values())} of them with few quick clicks; {', '.join(sorted(names))}")
@@ -94,6 +96,9 @@ for split in ("time", "loudness", "mixed"):
             print(f"  {lab:18s} {rate([j for _, j in S], [k[0] + k[1].split('.')[1][:8] for k, _ in S])}")
         S = [(k, judge(P[k][split]['0'][0], P[k][split]['1'][0])) for k in P if split in P[k]]
         print(f"  quick clicks let in {rate([j for _, j in S], [k[0] + k[1].split('.')[1][:8] for k, _ in S])}")
+
+if not tables:
+    sys.exit(print("The last section, whole tracks of two recordings, needs the older tables: run fetch.sh first."))
 
 # the same in the next recording: whole tracks, both alone on their bearing, from the tables of #2310
 print("whole tracks of two recordings 12 to 27 minutes apart, both with no other whale within 25 degrees")
