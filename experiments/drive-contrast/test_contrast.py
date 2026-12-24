@@ -37,3 +37,51 @@ class Challenge(unittest.TestCase):
             y = -2 * np.roll(x[0], offset)
             self.assertEqual(c.scan.hits(c.match(bank, [y], 0)), [0])
             self.assertEqual(c.scan.hits(c.match(bank, [y], 13700)), [])
+
+
+class Panel(unittest.TestCase):
+    def test_both_ranges_required_and_no_imputation(self):
+        from receive import near
+
+        self.assertTrue(near([0.001, 149.99]))
+        for ds in ([0, 1], [149, 150], [151, 149]):
+            self.assertFalse(near(ds))
+        with self.assertRaises(ValueError):
+            near([3, np.nan])
+
+    def test_full_schedule(self):
+        from datetime import datetime
+
+        from receive import FILES, schedule
+
+        utc = [
+            (datetime.strptime(name[:20], c.cuts.FMT)).strftime(c.cuts.FMT)
+            for name in FILES
+        ]
+        self.assertEqual(schedule(FILES[0], utc), {0: 0})
+        self.assertEqual(schedule(FILES[-1], utc), {3: 0})
+
+
+class Decision(unittest.TestCase):
+    def test_counterfactual_keeps_ties_and_wraps(self):
+        from hold import stats
+
+        real = {179: [0], 2: [2, 3], 3: [], 4: [4]}
+        self.assertEqual(stats(real), ([4], [179], [2], [3], [179]))
+
+    def test_exact_eighty_needed_both_dates(self):
+        from hold import decide
+
+        days = [(2, 2, 0), (10, 8, 7)]
+        self.assertEqual(decide(7, days, 0, 0), "pass")
+        for other in [
+            [(2, 1, 0), days[1]],
+            [days[0], (10, 7, 0)],
+            [days[0], (10, 8, 8)],
+        ]:
+            self.assertEqual(decide(7, other, 0, 0), "reject")
+        self.assertEqual(decide(7, days, 1, 0), "reject")
+        self.assertEqual(decide(12, days, 0, 0), "reject")
+        self.assertEqual(decide(None, days, 0, 0), "reject")
+        self.assertEqual(decide(7, days, 0, 1), "invalid")
+        self.assertEqual(decide(7, days, 1, 1), "invalid")
