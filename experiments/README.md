@@ -2206,6 +2206,18 @@ credited to the wearer, zero added excursions, sound 42/45 versus descent
 selector recovers 44/45 published locators (1550 in place of 1553).
 Both readers keep all 45 published rows as the fully covered cohort.
 
+### T-2019 S06 terminal pressure-profile cuts
+
+[Plan and result](terminal-censoring/README.md) · [Theory](../theories/current/terminal-censoring.md) · [PR #2019](https://github.com/DenisSergeevitch/whales2human/pull/2019).
+
+On 21 previously examined 10 Hz S06 v2 profiles, the last full-profile dive
+end was recovered exactly at all nine suffix-cut margins from 0 through 300 s.
+The shortest untrimmed tail is 1,209.7 s, so these 189 nested conditions cannot
+test a file edge near the transition. W02's 30 s pre-release guards fall inside
+the final reference dive on nine profiles; excluding them leaves 12 with no
+boundary change. The [report](terminal-censoring/README.md) gives shallow
+pressure-excursion examples and the limits of calling these whale resurfacings.
+
 ### W02 measurement check
 
 [Five March disagreements](../discoveries/dive-measurement.md) ·
