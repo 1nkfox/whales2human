@@ -31,7 +31,7 @@ The gain is not the same as swimming away. The whale with the largest gain, oo22
 
 Two records are weak, and the plan named them beforehand:
 
-- **oo22_228a** is short, 29 positions. It has only 8 ordinary 15-minute windows to forecast from, where most whales have 175 or more, so its usual spread is borrowed from all whales.
+- **oo22_228a** is short, 29 positions. It has only 8 ordinary 15-minute windows to forecast from, where most whales have 175 or more, so its usual spread is borrowed from all whales. These windows also overlap, so its usual speed is itself uncertain. The random draws behind our p values and ranges do not include this, so its gain of +1.63 m/s, the largest of all, is less sure than it looks. @DenisSergeevitch pointed this out in review.
 - **oo23_181b** had a faulty tag. Its track is drawn as straight lines between sightings. It has 44 ordinary windows.
 
 | Planned check | Excess, m/s | p |
