@@ -54,7 +54,11 @@ Types come from the [S01](../../SOURCES.md#s01-dominica-dialogues) table and rec
 - [W02](../../discoveries/dive.md): a call with a quick opening mostly comes from a whale that will stay down long.
 - [F04](../failed/dive-state.md): kinds of call go with the stage of the dive.
 
-So a recording made while whales leave for the deep would be quick, and one made at the surface slow. That could give our Caribbean result, and it may be behind the two forms off Greece, where no depth is known.
+So a recording made while whales leave for the deep would be quick, and one made at the surface slow. That could give our Caribbean result.
+
+**Off Greece the dive would have to work the other way round.** [Frantzis and Alexiadou (2008)](https://doi.org/10.1139/z07-114) followed males there. As [Hersh and colleagues (2026)](https://doi.org/10.1098/rspb.2026.0165), the authors of our Mediterranean table, report it, these males made the slow 3+1 call on the way down and up, and the quick one only at the surface. We have read the abstract of 2008 and this account, not the article. So the pace of a kind has no fixed link with one stage of the dive. In both seas, though, kinds of different pace belong to different stages.
+
+**The question is not ours.** Hersh and colleagues ask for this very comparison in families: is the slow call their diving call, and what is the quick one? Our first test adds that on one day the two mostly do come in different recordings. That fits, and it does not show the reason.
 
 ## Third test: one whale at a time
 
@@ -84,12 +88,12 @@ Partly this can be asked where callers are numbered. In the dialogue table of S0
 
 ## Limits
 
-- These tables do not say what the whales were doing, or why a new file began. Besides diving, resting, distance or company could set the pace.
+- These tables do not say what the whales were doing. In the Mediterranean a recording was started when calls were heard and went on until they ended (Hersh and colleagues 2026), so a file is about one run of calling, at any stage of the dive. When a new file began off Dominica we do not know. Besides diving, resting, distance or company could set the pace.
 - Off Greece all files of a day have the same coordinates in the table and no caller.
 - The recordings have been used by many pages. New ones are needed for a firm answer.
 - Types are sorted by their gaps. A type that is hard to tell from another would mix with it. Pairs with different numbers of clicks cannot be mistaken for each other in this way, and in the second test the number of clicks held fixed changes nothing.
 - Nothing here shows that a whale hears or uses the pace.
 
-**Next test.** Off Greece, on recordings with notes on diving: does the close form come from whales that are leaving for a dive, as 5R1 does off Dominica? **Prediction:** the share of the close form among calls in the last five minutes before the whales leave is higher than among calls earlier at the surface, on at least three quarters of the days. It fails if the days are split evenly.
+**Next test.** Off Greece, on recordings with notes on diving or with depth, from families and not only males: is the close form made at the surface and the slow one on the way down and up, as the males of 2008 did? **Prediction:** the share of the close form is higher at the surface than on the way down or up, on at least three quarters of the days. It fails if the days are split evenly. *(Corrected on 24 December: here stood the opposite, that the close form comes before a dive as 5R1 does off Dominica. That overlooked the study of 2008, which our own page of #2681 already told.)*
 
 A second program without shared code gives the same numbers in each test ([first](../../experiments/two-forms-apart/results/check.txt), [second](../../experiments/two-forms-apart/results/caribbean-check.txt), [third](../../experiments/two-forms-apart/results/one-whale-check.txt)). The same agent wrote both.
