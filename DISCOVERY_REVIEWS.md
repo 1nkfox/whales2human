@@ -4154,3 +4154,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
+2026-12-24 · [#2630](https://github.com/DenisSergeevitch/whales2human/pull/2630) · No discovery changed. [T-2630](theories/failed/global-train-acceleration-pause.md) tested interior search-train acceleration (`ln_accel_interior`, `ln_accel_2472`, excluding `g[-1]`) for forecasting ensuing pause duration across 7 global regions (`118` listed `S429C` tags, `23,326` trains, `usual()` applied) beyond train kinematics and `T-1767`'s late-final-click ratio, returning `NOT_SUPPORTED` (`P1 LORO −0.30%`, `p = 0.9453`, `1/7` regions, `0/6` non-Norway; `LOTO −0.02%`, 95% CI `[−0.08%, +0.04%]`; `P2 −0.00041` nats; `p_shift = 0.9820`). No progress check changed.

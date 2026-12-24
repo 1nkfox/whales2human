@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2630 · Global intra-train search acceleration and ensuing pause duration (`S429C`)](global-train-acceleration-pause.md) | Across `23,326` regular search trains from `118` listed `S429C` tags in `7` global regions (`usual()` applied), adding interior acceleration (`ln_accel_interior`, `ln_accel_2472`, excl. `g[-1]`) beyond kinematics and `T-1767`'s late-final-click ratio worsened LORO `ln(gap_after)` MSE (`−0.30%`, `p = 0.9453`, `1/7` regions, `0/6` non-Norway; `LOTO −0.02%`, 95% CI `[−0.08%, +0.04%]`; `P2 −0.00041` nats; `p_shift = 0.9820`). | Test `T-2472`'s `BUZZ` vs `RC` lead outside Norway on multi-whale deployments with explicit buzz vs non-buzz pause labels. |
 | [T-429 · Tilt after a break in search clicks](restart-tilt.md) | Predicting less tilt motion on the other tag raised error on all five dates, 0.11492 to 0.12548 overall. | Compare with nearby continuous trains and earlier movement. Clock shifts changed individual wins. |
 | [T-2088 · Quick repeats predict persistent movement axes](axis-memory.md) | Always raising persistence and shifting labels both beat the cue. | Test the pressure subset on independent pairs within dive phase. |
 | [T-2091 · Shorter repeats predict more alternation](paired-reversal.md) | Error rose on all three dates and within depth overlap. | Check sensor delays and direct arrivals independently. |
