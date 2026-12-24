@@ -9,3 +9,9 @@ python3 -I experiments/rest-compass/score.py DIR --real      # also --count and 
 ```
 
 Expect +0.28 and p = .14 for rest.
+
+```sh
+python3 -I experiments/rest-compass/without.py DIR           # not planned: the nose of each whale, and the votes without mn10_132a
+```
+
+Expect a nose 59 to 72 degrees up at the surface for `mn10_132a`, and +0.20 with p = .23 for rest without it.

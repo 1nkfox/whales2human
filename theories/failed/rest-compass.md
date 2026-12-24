@@ -23,6 +23,17 @@ Only the first row was a test. The resting axes of the eight whales lie at 3, 13
 
 **A first version said that the lean belongs to the place and not to rest. That was not shown.** Travel minus rest averages +0.18, in four of eight whales, and two of them carry it (+1.48 and +1.69). A sign-flip test over whales, by @DenisSergeevitch, gives a two-sided p of .64.
 
+**One of the eight voices does not describe a whale's body (added on 24 December 2026, not planned).** In the file of `mn10_132a` the nose points steeply up all the time: the median is 59 to 72 degrees above level near the surface (depth below 1.5 m) in every eighth of the record, and 62 to 65 degrees in the dives of rest in every quarter. In the other seven whales the nose at the surface is near level. Only 10% of its rest passes the limit of 45 degrees, against 84 to 100% in the others. So the frame of this tag is wrong for the whole record, and its course is not that of the body. @DenisSergeevitch found this after the score. The planned score above stays as it was. Without this tag ([`without.py`](../../experiments/rest-compass/without.py), [output](../../experiments/rest-compass/results/without.txt)):
+
+| Kind of dive, seven whales | Along the field, −1 to +1 | One-sided p |
+| --- | ---: | ---: |
+| Rest | +0.20 | .23 |
+| Travel | +0.61 | .01 |
+| Exploring | +0.47 | .04 |
+| Feeding | +0.35 | .10 |
+
+Travel minus rest is then +0.41, in four of seven whales, two-sided p .34. The vote still fails, and a difference from rest is still not shown.
+
 ## What to preserve
 
 - **Compare rest with travel of the same animals.** Travel had the higher average here, so a lean at rest alone would not have pointed to rest.
@@ -33,6 +44,7 @@ Only the first row was a test. The resting axes of the eight whales lie at 3, 13
 - Axes that scatter by 30 degrees round north and south would have been found in 84% of made-up sets, by 40 degrees in 46%.
 - Eight whales, one coast, May and June. Rest here means short dives of some 25 s, 4 m deep, 8 to 135 minutes for each whale. Whether they slept is not known.
 - The names of the four kinds are inferred from their order, their length and their lunges.
+- The vote holds one whale, `mn10_132a`, whose frame is wrong for the whole record. The plan did not check the frames. Without it rest gives +0.20, p .23.
 - `mn09_122b` was left out before the score, since it has no record in the frame of the whale.
 
 ## Credit
