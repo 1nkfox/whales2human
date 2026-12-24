@@ -3857,4 +3857,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · [#2170](https://github.com/DenisSergeevitch/whales2human/pull/2170) · No discovery changed. [T02 · Opening credit](theories/current/opening-credit.md) found only 14 directly comparable returns on two reused dates. The recency and muting checks leave caller attribution and listener response open. No progress change.
 
-2026-12-24 · [#2563](https://github.com/DenisSergeevitch/whales2human/pull/2563) · No discovery changed. [T-2563](experiments/promised-power/README.md) sets what 48 plans promised beside what came out: 37 passes promised, 14 came. It is about our tests, not about whales, and no check of the progress bar rests on it.
+2026-12-24 · [#2563](https://github.com/DenisSergeevitch/whales2human/pull/2563) · No discovery changed. [T-2563](experiments/promised-power/README.md) sets what plans promised beside what came out: 25 passes promised by 32 merged tests, 10 came. In 16 tests of open pull requests 11 and 4. It is about our tests, not about whales, and no check of the progress bar rests on it.

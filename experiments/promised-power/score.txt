@@ -40,12 +40,12 @@ promise 0.5 to 0.8                  7 tests,  4.4 promised,  2 passed, chance of
 promise 0.8 to 1                   22 tests, 20.3 promised,  8 passed, chance of so few 9.47e-13; cut 0.35 (0.21 to 0.50)
 first row of each plan             30 tests, 24.2 promised,  9 passed, chance of so few 2.05e-13; cut 0.35 (0.21 to 0.50)
 stated promises                    21 tests, 15.3 promised,  5 passed, chance of so few 6.84e-09; cut 0.40 (0.16 to 0.62)
-outcome not known beforehand       19 tests, 14.4 promised,  4 passed, chance of so few 1.98e-10; cut 0.25 (0.09 to 0.46)
+outcome not known beforehand       19 tests, 14.4 promised,  4 passed, chance of so few 1.98e-10; cut 0.26 (0.08 to 0.47)
 without AndreyBobrov               30 tests, 24.3 promised,  9 passed, chance of so few 8.26e-14; cut 0.35 (0.21 to 0.50)
 without Danikanik                  27 tests, 21.5 promised,  7 passed, chance of so few 2.22e-13; cut 0.32 (0.17 to 0.50)
 without Sindoatan                  31 tests, 24.5 promised, 10 passed, chance of so few 2.85e-12; cut 0.38 (0.24 to 0.53)
 without abarsegov                  31 tests, 24.4 promised,  9 passed, chance of so few 2.28e-13; cut 0.35 (0.21 to 0.50)
-without boris-timofeenko           25 tests, 19.9 promised,  7 passed, chance of so few 1.56e-11; cut 0.36 (0.19 to 0.52)
+without boris-timofeenko           25 tests, 19.9 promised,  7 passed, chance of so few 1.56e-11; cut 0.36 (0.20 to 0.52)
 without kateryna-che               28 tests, 22.3 promised, 10 passed, chance of so few 3.64e-10; cut 0.40 (0.25 to 0.56)
 without ponikarovskii              27 tests, 21.0 promised,  9 passed, chance of so few 1.68e-09; cut 0.40 (0.24 to 0.58)
 without whiterabbit74              30 tests, 24.2 promised, 10 passed, chance of so few 1.24e-11; cut 0.38 (0.24 to 0.54)
@@ -53,11 +53,18 @@ without yesetsissenov              27 tests, 20.9 promised,  9 passed, chance of
 
 size that came back, 30 tests: median 0.30 of the size seen (0.12 to 0.56), 8 turned round, 3 as large or larger
 whole or nothing: 0.37 of the effects are whole (0.17 to 0.61)
-log likelihood: as promised -50.5, cut -23.0, whole or nothing -19.1
+log likelihood: as promised -50.5, cut -22.8, whole or nothing -19.1
+
+plans found after the score, shown only
+M41 #2174 0.50 stated   no pass   1.09 | a quick fifth click tells which calls go on
+M42 #1593 0.54 stated   no pass      – | a whale stays up after a coda
+M43 #1783 0.70 stated   passed    0.75 | the sound of `a` codas rises with depth
+M44 #2003 0.73 stated   passed    0.86 | whales of one day hunt at one pace
+M45 #2229 0.47 stated   passed    1.00 | the course that lasts is mostly shared
+M46 #2038 0.80 at least no pass   0.10 | two slow clickers keep one pace
+with these                         38 tests, 29.1 promised, 13 passed, chance of so few 1.85e-11; cut 0.42 (0.28 to 0.57)
 
 the tests of #2005                  4 tests,  2.7 promised,  0 passed, chance of so few 0.00787; cut 0.00 (0.00 to 1.00)
-
------ open pull requests -----
 P01 #79   0.37 stated   no pass   0.09 | moves come just before a coda
 P02 #1624 0.59 stated   no pass  -0.41 | one click shifts another, Norway
 P03 #1931 0.19 stated   no pass   1.07 | a diver goes to its companion's depth
@@ -93,4 +100,10 @@ without svetamorag                 15 tests, 10.7 promised,  4 passed, chance of
 size that came back, 16 tests: median 0.54 of the size seen (0.19 to 0.89), 2 turned round, 2 as large or larger
 
 with the merged plans              48 tests, 36.6 promised, 14 passed, chance of so few 5.65e-18; cut 0.36 (0.25 to 0.49)
+
+plan found after the score, shown only
+P22 #2325 0.21 read     no pass   0.66 | a newcomer takes up the pace of the whale already heard
+with it                            17 tests, 11.5 promised,  4 passed, chance of so few 3.12e-06; cut 0.34 (0.13 to 0.61)
+both samples with all late         55 tests, 40.6 promised, 17 passed, chance of so few 1.86e-16; cut 0.40 (0.28 to 0.52)
+
 the test of #2005                   1 tests,  0.9 promised,  1 passed, chance of so few 1; cut 1.00 (0.00 to 1.00)

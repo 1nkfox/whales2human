@@ -6,7 +6,7 @@ score.py check REPO     every quote stands in its plan, on its page and in the p
                         at the commits of heads.txt
 score.py order REPO     which promises stood in the plan before its outcome was there
 score.py main [FILE]    merged plans: passes, the cut, the size that came back
-score.py open [FILE]    open pull requests, with the cut taken from the merged plans
+score.py open [FILE]    open pull requests, with the frozen cut of the merged plans
 
 FILE is outcomes.csv if not named.
 
@@ -103,7 +103,12 @@ def middle95(ps):
 
 
 def decides(r):
-    return not r['seed']
+    """not one of the tests that raised the question, and not found after the score"""
+    return not r['seed'] and not r['late']
+
+
+def late(t):
+    return [x for x in t if x[0]['late']]
 
 
 def table():
@@ -265,12 +270,18 @@ def main(name='outcomes.csv'):
     print(f'whole or nothing: {share:.2f} of the effects are whole ({a:.2f} to {b:.2f})')
     print('log likelihood: as promised {:.1f}, cut {:.1f}, whole or nothing {:.1f}'.format(
         loglik(cut(rs)(1), ys), loglik(cut(rs)(f), ys), loglik(mix(rs)(share), ys)))
+    print('\nplans found after the score, shown only')
+    show(late(everything))
+    say('with these', t + late(everything))
     print()
-    say('the tests of #2005', [x for x in everything if not decides(x[0])])
+    say('the tests of #2005', [x for x in everything if x[0]['seed']])
+
+
+FROZEN = .368       # cut of the merged plans, committed before the outcomes of the open pull requests
 
 
 def open_(name='outcomes.csv'):
-    f = fit([x for x in scored('main', name) if decides(x[0])])[0]
+    f = FROZEN
     everything = scored('open', name)
     t = [x for x in everything if decides(x[0])]
     show(t)
@@ -284,8 +295,15 @@ def open_(name='outcomes.csv'):
     by_kind(t)
     sizes(t)
     print()
-    say('with the merged plans', [x for x in scored('main', name) if decides(x[0])] + t)
-    say('the test of #2005', [x for x in everything if not decides(x[0])])
+    merged = scored('main', name)
+    both = [x for x in merged if decides(x[0])] + t
+    say('with the merged plans', both)
+    print('\nplan found after the score, shown only')
+    show(late(everything))
+    say('with it', t + late(everything))
+    say('both samples with all late', both + late(merged) + late(everything))
+    print()
+    say('the test of #2005', [x for x in everything if x[0]['seed']])
 
 
 def versions(repo, head, path):

@@ -89,8 +89,9 @@ def report(name, tests, k):
 
 promises, outcomes = table('promises.csv'), table('outcomes.csv')
 sample = {}
-for name in 'main', 'open':
-    ids = [i for i, r in promises.items() if r['sample'] == name and not r['seed'] and outcomes[i]['passed']]
+for name in 'main', 'open', 'late':
+    ids = [i for i, r in promises.items() if outcomes[i]['passed'] and not r['seed']
+           and (r['late'] if name == 'late' else r['sample'] == name and not r['late'])]
     sample[name] = [Test(promises[i]) for i in ids], sum(outcomes[i]['passed'] == 'yes' for i in ids)
 cut = report('merged plans', *sample['main'])
 tests, k = sample['open']
@@ -102,3 +103,5 @@ rng, ps, draws = random.Random(1), [t.chance(cut) for t in tests], 200000
 seen = sum(sum(rng.random() < p for p in ps) <= k for _ in range(draws)) / draws
 print(f'{k} or fewer at that cut: {sum(d[:k + 1]):.3f}, in {draws} random draws {seen:.3f}')
 report('both', sample['main'][0] + tests, sample['main'][1] + k)
+everyone = sample.values()
+report('both with the plans found late', sum((t for t, _ in everyone), []), sum(k for _, k in everyone))

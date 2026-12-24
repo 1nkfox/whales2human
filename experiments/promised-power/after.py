@@ -2,7 +2,7 @@
 
 after.py
 """
-import math, os, sys
+import math, os, random, sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,13 +18,14 @@ AGAINST = {'M04': 'no',     # the promised test was met, the plan as a whole fai
            'P08': ''}       # its owner calls it a repeat on recordings known in outline
 
 
-def pick(sample=None, flip={}):
+def pick(sample=None, flip={}, late=False, without=(), changed={}):
+    """the tests that decide; with late=True also those found after the score"""
     out = {o['id']: o for o in S.rows('outcomes.csv')}
     t = []
     for r in S.rows('promises.csv'):
         v = flip.get(r['id'], out[r['id']]['passed'])
-        if v and not r['seed'] and sample in (None, r['sample']):
-            t.append((r, v == 'yes', out[r['id']]))
+        if v and not r['seed'] and (late or not r['late']) and sample in (None, r['sample']) and r['id'] not in without:
+            t.append((r | changed.get(r['id'], {}), v == 'yes', out[r['id']]))
     return t
 
 
@@ -44,6 +45,61 @@ print('\nOTHER READINGS OF DOUBTFUL ROWS')
 for name, flip in ('as scored', {}), ('all of them towards a pass', FOR), ('all of them against', AGAINST):
     for sample in 'main', 'open', None:
         S.say(f'  {name}, {sample or "both"}', pick(sample, flip))
+
+# from the reviews of #2563
+M12 = {'M12': dict(points='0.1=.09;0.2=.28;0.3=.58;0.4=.87;0.5=.98;0.6=1')}     # the sizes in the output its plan links
+M22 = {'M22': dict(points='0.8=.454', none='.0193')}    # 3.95 departures expected: only none at all could pass
+print('\nROWS THAT THE REVIEWS QUESTIONED')
+S.say('  main, M12 by its printed output', pick('main', changed=M12))
+S.say('  main, M22 for the cases it got', pick('main', changed=M22))
+S.say('  main, without M27', pick('main', without=['M27']))
+S.say('  main, all three', pick('main', without=['M27'], changed=M12 | M22))
+S.say('  open, without P10', pick('open', without=['P10']))
+S.say('  both, without P10', pick(without=['P10']))
+S.say('  both, without P10, all three', pick(without=['P10', 'M27'], changed=M12 | M22))
+
+print('\nWITH THE PLANS FOUND LATE')
+S.say('  these alone', [x for x in pick(late=True) if x[0]['late']])
+S.say('  main', pick('main', late=True))
+S.say('  both', pick(late=True))
+S.say('  both, M41 as its planned run', pick(flip={'M41': 'yes'}, late=True))
+S.say('  both, without P10', pick(late=True, without=['P10']))
+S.say('  without M22, M42 and P10', pick(late=True, without=['M22', 'M42', 'P10']))
+
+print('\nWHAT THE PROMISE COVERS, both samples')
+S.say('  the limit on p alone', [x for x in pick() if x[0]['covers'] == 'limit'])
+S.say('  the whole rule', [x for x in pick() if x[0]['covers'] != 'limit'])
+
+
+def redrawn(t, key, draws=10000):
+    """middle 95% of the cut when whole owners, or whole plans, are drawn anew"""
+    groups = defaultdict(lambda: [0, [0.] * 201])
+    for r, y, _ in t:
+        c, g = S.read(r)[2], groups[r[key]]
+        g[0] += y
+        g[1] = [a + S.line(c, i / 200) for i, a in enumerate(g[1])]
+    groups, rng, cuts = list(groups.values()), random.Random(2563), []
+    for _ in range(draws):
+        d = rng.choices(groups, k=len(groups))
+        k, lo, hi = sum(x[0] for x in d), 0, 200
+        while lo < hi:
+            m = (lo + hi) // 2
+            lo, hi = (lo, m) if sum(x[1][m] for x in d) >= k else (m + 1, hi)
+        cuts.append(lo / 200)
+    cuts.sort()
+    return f'{cuts[int(.025 * draws)]:.2f} to {cuts[int(.975 * draws)]:.2f}'
+
+
+print('\nRANGE OF THE CUT WHEN TESTS ARE NOT TAKEN AS INDEPENDENT')
+for name, t in ('main', pick('main')), ('both', pick()), ('both, without P10', pick(without=['P10'])):
+    print(f'  {name}: owners drawn anew {redrawn(t, "owner")}, plans drawn anew {redrawn(t, "plan")}')
+
+print('\nWHICH FORECAST IS NEAREST ON THE OPEN PULL REQUESTS, mean squared error (Brier)')
+for name, t in ('all 16', pick('open')), ('without P10', pick('open', without=['P10'])):
+    rate = sum(y for _, y, _ in pick('main')) / len(pick('main'))
+    guess = dict(promised=lambda r: S.read(r)[0], at_half=lambda r: S.line(S.read(r)[2], .5),
+                 frozen_cut=lambda r: S.line(S.read(r)[2], S.FROZEN), same_for_all=lambda r: rate)
+    print(f'  {name}:', ', '.join(f'{n.replace("_", " ")} {sum((g(r) - y) ** 2 for r, y, _ in t) / len(t):.3f}' for n, g in guess.items()))
 
 print('\nNO PROMISE TAKEN ABOVE .9')
 for sample in 'main', 'open':
@@ -87,10 +143,10 @@ def passes(p, part, limit=.025):
 
 
 print('\nWHAT A PROMISE FOR THE SIZE SEEN IS WORTH, limit .025 one-sided')
-print('  promise   at half   at .36   at a quarter | half or more still there: before, after a miss, after a pass')
+print('  promise   at half   at a third   at a quarter | half or more still there: before, after a miss, after a pass')
 G = [(g / 100, math.exp(-.5 * ((g / 100 - MU) / TAU) ** 2)) for g in range(-150, 251)]
 for p in .5, .8, .9, .95, .99:
     all_, miss, hit = ([(g, w * f(g)) for g, w in G] for f in (lambda g: 1, lambda g: 1 - passes(p, g), lambda g: passes(p, g)))
     big = [sum(w for g, w in x if g >= .5) / sum(w for g, w in x) for x in (all_, miss, hit)]
-    print(f'  {p:6.0%} {passes(p, .5):9.0%} {passes(p, .36):8.0%} {passes(p, .25):11.0%}      |', ' '.join(f'{b:8.0%}' for b in big))
-print('  more data for 80% at half the size: x4, at .36: x{:.0f}'.format(1 / .36 ** 2))
+    print(f'  {p:6.0%} {passes(p, .5):9.0%} {passes(p, 1 / 3):11.0%} {passes(p, .25):13.0%}      |', ' '.join(f'{b:8.0%}' for b in big))
+print('  more data for 80% at half the size: x4, at a third: x9')
