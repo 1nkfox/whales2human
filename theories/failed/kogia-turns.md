@@ -1,6 +1,6 @@
 # T-2381 · Dwarf sperm whales take turns clicking
 
-**The released data do not show it.** A 2026 study found that clicks of dwarf sperm whales alternate between animals more than chance in 24 of 26 recordings. The animals were told apart by the direction of the sound alone. For 44% of the clicks that direction sits exactly at the end of the scale, which looks like a failed measurement. Without those clicks the result holds in **2 of 23** recordings instead of 21.
+**The released data do not show it.** A 2026 study found that clicks of dwarf sperm whales alternate between animals more than chance in 24 of 26 recordings. The animals were told apart by the direction of the sound alone. For 44% of the clicks that direction sits exactly at the end of the scale, which probably means that the measurement failed or could not go further. Without those clicks the result holds in **2 of 23** recordings instead of 21.
 
 **One whale can look like two.** If its direction fails now and then, its clicks jump between two or three "animals" that seem to answer each other. A single simulated whale of this kind passes the published test in 44% of trials.
 
@@ -34,7 +34,9 @@ By the rule fixed before the score, the published result **rests on the failed d
 
 - The detector itself treats them differently. @hey-dmitri, with OpenAI Codex, [looked up](https://github.com/DenisSergeevitch/whales2human/pull/2381#issuecomment-8021750421) the error it gives for each direction, and [our count](../../experiments/kogia-alternation/bearing_error.txt) agrees. An error of exactly 0 occurs only at ±90°: 183 of 9,221 clicks there, in 10 of 23 recordings, and none of 11,718 elsewhere. The usual error there is about 1.5 times as large as elsewhere, in every recording. **This does not prove a failure.** What the column means is not documented to us, and a real direction near the end of the scale may also have a larger error. The commenter's own stricter rule, fixed before the look, was not met.
 
-This is our reading of the numbers. We have not heard the sound or asked the authors.
+- There is a plausible way for the program to make them. @hey-dmitri [read the source](https://github.com/DenisSergeevitch/whales2human/pull/2381#issuecomment-8022574930) of the recorder's version, PAMGuard 2.02.17. By default it looks for the best direction on a grid that ends at ±90°, so a sound that fits none of its directions well can land on the edge. The settings really used are not in the files, so this is not confirmed.
+
+**So "failed" is our word for "at the edge of the scale and not to be trusted".** We cannot show that every single one is wrong. We have not heard the sound or asked the authors.
 
 ## Does the test still see real turns?
 
