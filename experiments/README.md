@@ -46315,7 +46315,7 @@ python3 -I experiments/rareform_effort_check.py "$D/S01/DominicaCodas.csv"
 
 Expect 8,106 eligible rows, 10 Units and median raw/rarefied correlations `0.833530 / 0.205944`. No source rows are redistributed.
 
-The independent check also reports per-Unit signs, cell-weighted sensitivity and calendar-date coverage. Expected rarefied signs are `7 positive / 1 tied / 2 negative`; cell-weighted raw/rarefied correlations are `0.871205 / 0.451035`. Ten of 97 all-cell dates, and nine of 86 primary-scope dates, have more than one Unit. These are diagnostics, not the frozen primary summary.
+The independent check also reports per-Unit signs, cell-weighted sensitivity and calendar-date coverage. Expect rarefied signs of `7 positive / 1 tied / 2 negative`. Weighting the ten within-Unit raw and rarefied correlations by cell counts gives `0.813209 / 0.390904`. Omitting Unit F gives a weighted rarefied correlation of `0.229933` and an equal-Unit median of `0.111888`. The post hoc within-Unit shuffle has central 95% of medians from `-0.325292` to `0.335667`. Ten of 97 all-cell dates, and nine of 86 primary-scope dates, have more than one Unit. The frozen estimate uses the equal-Unit medians above.
 
 ## Hawaii false-alarm place-cap audit
 
