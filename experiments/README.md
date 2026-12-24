@@ -2452,6 +2452,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2510 · The paired rhythm advantage reverses without 5562](id-contextpairs.md)
+
 [T-2329 · Historical waveform review with one early link](id-weaksingle.md)
 
 [T-2321 · Crop margins add no stable catalogue gain](id-blindpadding.md)
