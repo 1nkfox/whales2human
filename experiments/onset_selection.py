@@ -1,11 +1,14 @@
 from __future__ import annotations
-import argparse, csv, itertools, json, math, random
+import argparse, csv, io, itertools, json, math, random
 from collections import defaultdict
+from hashlib import sha256
+from pathlib import Path
 from statistics import median
 
 ACTIVE = {"SON 05", "MFAS", "LFAS", "LFAS-DS", "Killer whale sound PB"}
 CONTROL = {"Control approach", "Noise control PB"}
 BASE = "Baseline"
+EXPECTED_SHA256 = "a799d02b8ef790b66005969f33911f926817a714216d50e3bd691a710e8e6797"
 GAPS = ("sw10_149a", "sw10_150a")
 
 
@@ -30,11 +33,10 @@ def feature(rows, i, expected_label=None):
     return (median(float(r["depth"]) for r in w), (float(w[-1]["depth"]) - float(w[0]["depth"])) / 4.0)
 
 
-def read_rows(path):
+def read_rows(content):
     groups = defaultdict(list)
-    with open(path, newline="", encoding="utf-8-sig") as f:
+    with io.StringIO(content.decode("utf-8-sig"), newline="") as f:
         for r in csv.DictReader(f):
-            tag = r["sfromtot"]
             groups[r["tagid"]].append(r)
     for tag in groups:
         groups[tag].sort(key=lambda r: float(r["sfromtot"]))
@@ -81,7 +83,11 @@ def holm(ps):
 
 
 def summarize(path):
-    groups = read_rows(path)
+    content = Path(path).read_bytes()
+    digest = sha256(content).hexdigest()
+    if digest != EXPECTED_SHA256:
+        raise ValueError(f"S23 SHA-256 mismatch: expected {EXPECTED_SHA256}, got {digest}")
+    groups = read_rows(content)
     pools, onsets, starts, base_counts = {}, defaultdict(list), defaultdict(int), {}
     missing_start = defaultdict(int)
     for tag, rows in groups.items():
@@ -162,7 +168,7 @@ def summarize(path):
     strong_null = exposed_clusters >= 5 and all(endpoints[n]["equivalent_within_0_10"] for n in ("depth", "phase"))
     verdict = "selection signal" if signal else "strong null" if strong_null else "inconclusive"
     return {
-        "input": {"sha256": "a799d02b8ef790b66005969f33911f926817a714216d50e3bd691a710e8e6797", "tags": len(groups)},
+        "input": {"sha256": digest, "tags": len(groups)},
         "observable_starts": {
             "exposure": sum(v["starts"] - v["no_prior"] for (k, _), v in protocol_counts.items() if k == "exposure"),
             "control": sum(v["starts"] - v["no_prior"] for (k, _), v in protocol_counts.items() if k == "control"),

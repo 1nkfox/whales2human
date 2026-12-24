@@ -35,3 +35,7 @@ The first independent-check rerun matched eligible counts and ranks but not the 
 ### Onset-boundary gap correction · 2026-12-23
 
 The first independent-verifier pass also showed that a candidate window could have five continuous prior rows but a gap between the last prior row and the start minute. Both scorer and checker now require the start minute itself to follow the last prior minute by 60 s ±1 ms. A gap interrupts an exposure run and makes that transition unobservable. Previously produced score files are superseded; only the re-run that passes the independent check is reported.
+
+### Scope clarification · 2026-12-24 (post hoc)
+
+The exclusion of post periods applies to the Baseline reference pool and its five-minute histories. A real exposure or control onset can follow five consecutive minutes under a single post label. The published scorer and independent checker used that rule for the original analysis. The post hoc split in the checker describes exposure starts by the label of their preceding window, with the same Baseline reference. The frozen eligibility and tests are preserved. The scorer now hashes the exact CSV bytes used for parsing and rejects a digest that differs from the pinned release.

@@ -63,6 +63,7 @@ def ci_boot(values):
 def derived(source):
     d = load(source)
     pools = {}; events = defaultdict(list); unobservable = defaultdict(int); totals = defaultdict(int)
+    exposure_history = []
     for tag, rows in d.items():
         labels = [r["experiment"].strip() for r in rows]
         base = []
@@ -76,7 +77,10 @@ def derived(source):
                 totals[(mode, labels[i])]+=1
                 if not adjacent: unobservable[(mode, labels[i])]+=1; continue
                 z = preceding(rows, i, labels[i-1])
-                if z is not None: events[(mode, labels[i], tag)].append(z)
+                if z is not None:
+                    events[(mode, labels[i], tag)].append(z)
+                    if mode == "exposure":
+                        exposure_history.append((tag, labels[i-1], z[0]))
         pools[tag] = [[], []]
         for j in range(2): pools[tag][j] = sorted(z[j] for z in base)
     tag_effect = {"depth": {}, "phase": {}}
@@ -114,11 +118,40 @@ def derived(source):
     control = sum(v["starts"]-v["no_prior"] for (k,_),v in protocol.items() if k=="control")
     eligible = sum(v["eligible"] for (k,_),v in protocol.items() if k=="exposure")
     unmatched = sum(v["no_baseline_pool"] for (k,_),v in protocol.items() if k=="exposure")
+    history = prior_depth_split(exposure_history, pools)
     return {"tags":len(d),"exposure_observable":exposed,"control_observable":control,
+            "post_hoc_prior_label_depth_split": history,
             "exposure_unobservable_transition":sum(v["no_prior"] for (k,_),v in protocol.items() if k=="exposure"),
             "control_unobservable_transition":sum(v["no_prior"] for (k,_),v in protocol.items() if k=="control"),
             "eligible_exposure":eligible,"matched_exposure":eligible-unmatched,"unmatched_exposure":unmatched,
             "protocol":{f"{k}/{l}":v for (k,l),v in sorted(protocol.items())},"endpoints":result}
+
+
+def prior_depth_split(exposure_history, pools):
+    """Describe matched depth ranks by the prior window's label."""
+    depth_by_prior = defaultdict(list)
+    after_post_by_tag = defaultdict(list)
+    post_exposure = {f"post {label}".casefold() for label in ACTIVE}
+    post_control = {f"post {label}".casefold() for label in CONTROL}
+    for tag, label, depth in exposure_history:
+        if not pools[tag][0]:
+            continue
+        depth_rank = percentile(depth, pools[tag][0])
+        depth_by_prior[label].append(depth_rank)
+        if label.casefold() in post_exposure | post_control:
+            after_post_by_tag[tag].append(depth_rank)
+    tag_effects = [median(ranks) - .5 for ranks in after_post_by_tag.values()]
+    return {
+        "baseline_prior_depth_ranks": sorted(depth_by_prior[BASE], reverse=True),
+        "post_exposure_prior_count": sum(len(ranks) for label, ranks in depth_by_prior.items()
+                                         if label.casefold() in post_exposure),
+        "post_control_prior_count": sum(len(ranks) for label, ranks in depth_by_prior.items()
+                                        if label.casefold() in post_control),
+        "other_prior_count": sum(len(ranks) for label, ranks in depth_by_prior.items()
+                                 if label != BASE and label.casefold() not in post_exposure | post_control),
+        "post_prior_tag_count": len(tag_effects),
+        "post_prior_equal_tag_depth_shift": sum(tag_effects) / len(tag_effects) if tag_effects else None,
+    }
 
 
 def main():
@@ -144,6 +177,7 @@ def main():
         assert v["adj"]==s["holm_adjusted_p"]
     print(json.dumps({"independent_check":"PASS", "exposure_observable":independent["exposure_observable"],
                       "eligible_exposure":independent["eligible_exposure"], "matched_exposure":independent["matched_exposure"],
-                      "unmatched_exposure":independent["unmatched_exposure"], "endpoints":independent["endpoints"]}, indent=2,sort_keys=True))
+                      "unmatched_exposure":independent["unmatched_exposure"], "endpoints":independent["endpoints"],
+                      "post_hoc_prior_label_depth_split":independent["post_hoc_prior_label_depth_split"]}, indent=2,sort_keys=True))
 
 if __name__=="__main__": main()
