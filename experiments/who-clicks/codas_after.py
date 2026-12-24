@@ -137,11 +137,16 @@ def main():
         groups = {"as scored": cases, **({f"without row {ECHO}, an echo": cases_of([c for c in ok if c["row"] != ECHO])} if title == "TEST" else {}),
                   "the other run lies on the path of the coda's own direction": met, "that or the echo": doubt, "neither": [c for c in cases if c not in doubt],
                   "the other run began more than 60 s before the coda, so it is always the older one": [c for c in cases if c[2]["t"] - c[1]["t"] > codas.OWN],
+                  "the two directions lie 2 ms or more apart": [c for c in cases if abs(c[1]["d"] - c[2]["d"]) >= 2],
                   "it began at most 60 s before": [c for c in cases if c[2]["t"] - c[1]["t"] <= codas.OWN], "the other whale always called last (own: the last clear run that began before the other's)": turned,
                   "own whale called last": [c for c in cases if c[0]["t"] > c[1]["t"]], "other whale called last": [c for c in cases if c[0]["t"] < c[1]["t"]],
                   **{f"own run ended {s} s or more before the coda": [c for c in cases if rest(c) >= s] for s in (1, 2, 5, 10)}}
         for n, g in groups.items():
             report(n, g, use)
+        away, spacings = np.array([abs(j["d"] - m["d"]) for _, j, m in cases]), np.array([[k * c["v"] for c in t for k in (1, 2, 3, 4)] for t in cases])
+        slip, rng = lambda d: (abs(d[:, None] - spacings) <= .2).any(1), np.random.default_rng(3)  # noqa: E731
+        right, usual = np.array([sign(*c) for c in cases]), np.mean([slip(rng.permutation(away)).sum() for _ in range(2000)])
+        print(f"  one whale a pulse off? The two directions lie one to four whole spacings apart (within .2 ms) in {slip(away).sum()} of {len(cases)}, {usual:.1f} with the distances mixed; right in the others {say(right[~slip(away)])}")
         speed = [abs(j["d"] - m["d"]) / (m["t"] - j["t"]) * 60 for _, j, m in met]
         print(f"  on the path: codas {[m['row'] for *_, m in met]}, the direction moves by {min(speed):.1f} to {max(speed):.1f} ms a minute; with the slope turned round {sum(on_path(some, *c[1:], -1) for c in cases)} of {len(cases)}")
         agree = [c for c in cases if (sign(*c) > 0) == (c[0]["t"] > c[1]["t"])]

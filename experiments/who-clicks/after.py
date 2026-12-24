@@ -42,8 +42,9 @@ def between(i, j):
 
 
 for name, rows in (("1", far), ("2", again)):
-    n, ok = np.array([between(*r[:2]) for r in rows]), np.array([r[3] for r in rows])
-    print(f"  question {name}: a click or more of each between the other's in {np.sum(n >= 1)} of {len(n)}; five or more in {np.sum(n >= 5)}, right {say(ok[n >= 5])}")
+    n, ok, wide = np.array([between(*r[:2]) for r in rows]), np.array([r[3] for r in rows]), np.array([q.turn(*r[:2]) for r in rows])
+    print(f"  question {name}: a click or more of each between the other's in {np.sum(n >= 1)} of {len(n)}; five or more in {np.sum(n >= 5)}, right {say(ok[n >= 5])}; "
+          f"males 20 degrees or more apart, too far for a slip of one pulse between two hydrophones: right {say(ok[wide >= 20])}")
 
 print("NAMED AMONG ALL WHALES THAT CAN BE READ IN THAT MINUTE, however close their voices")
 one, two = [], []

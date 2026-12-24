@@ -17,6 +17,9 @@ TEST
   the other run began more than 60 s before the coda, so it is always the older one: 17 of 20 (85%), 10 blocks, p = 0.0221; 1706-41 3 of 3 (100%), 1706-121 5 of 6 (83%), 1705-97 4 of 4 (100%), 1706-285 4 of 6 (67%), 1705-264 1 of 1 (100%)
     loudness 12 of 20, tempo 13 of 20, last readable caller 20 of 20, spectrum 15 of 20, last caller, every call 18 of 20
     95% limits 73% to 100%; the spacing where loudness is wrong 7 of 8 (88%), all three upright 13 of 14 (93%), all three with the third pulse 11 of 11 (100%)
+  the two directions lie 2 ms or more apart: 20 of 21 (95%), 12 blocks, p = 0.0005; 1706-41 4 of 4 (100%), 1706-77 3 of 3 (100%), 1705-97 3 of 3 (100%), 1706-285 7 of 8 (88%), 1705-264 3 of 3 (100%)
+    loudness 14 of 21, tempo 12 of 21, last readable caller 17 of 21, spectrum 18 of 21, last caller, every call 15 of 21
+    95% limits 90% to 100%; the spacing where loudness is wrong 6 of 7 (86%), all three upright 13 of 14 (93%), all three with the third pulse 6 of 6 (100%)
   it began at most 60 s before: 24 of 26 (92%), 14 blocks, p = 0.0011; 1706-41 2 of 3 (67%), 1706-77 9 of 9 (100%), 1705-97 2 of 2 (100%), 1706-285 8 of 8 (100%), 1705-264 3 of 4 (75%)
     loudness 13 of 25, tempo 15 of 26, last readable caller 21 of 26, spectrum 20 of 26, last caller, every call 20 of 26
     95% limits 75% to 100%; the spacing where loudness is wrong 10 of 12 (83%), all three upright 15 of 15 (100%), all three with the third pulse 11 of 12 (92%)
@@ -41,6 +44,7 @@ TEST
   own run ended 10 s or more before the coda: 7 of 8 (88%), 7 blocks, p = 0.0543; 1706-77 3 of 3 (100%), 1706-121 0 of 1 (0%), 1705-97 1 of 1 (100%), 1706-285 3 of 3 (100%)
     loudness 6 of 8, tempo 4 of 8, last readable caller 7 of 8, spectrum 6 of 8, last caller, every call 7 of 8
     95% limits 50% to 100%; the spacing where loudness is wrong 2 of 2 (100%), all three upright 4 of 4 (100%), all three with the third pulse 3 of 3 (100%)
+  one whale a pulse off? The two directions lie one to four whole spacings apart (within .2 ms) in 3 of 46, 3.4 with the distances mixed; right in the others 38 of 43 (88%)
   on the path: codas [201, 1244, 1273, 1274, 1275, 1279, 1286, 1306, 2311, 2317], the direction moves by 0.8 to 2.6 ms a minute; with the slope turned round 1 of 46
   spacing and the last caller name the same whale in 36 of 46 cases: right in 36 of 36 (100%)
   each wrong case: encounter, UTC, spacing of the coda, own run (seconds before), other run (seconds before)
@@ -82,6 +86,9 @@ TEST
   the other run began more than 60 s before the coda, so it is always the older one: 9 of 10 (90%), 5 blocks, p = 0.1586; 1706-58 9 of 10 (90%)
     loudness 5 of 9, tempo 4 of 10, last readable caller 10 of 10, spectrum 10 of 10, last caller, every call 5 of 10
     95% limits 40% to 100%; the spacing where loudness is wrong 4 of 4 (100%), all three upright 7 of 8 (88%), all three with the third pulse 4 of 4 (100%)
+  the two directions lie 2 ms or more apart: 89 of 102 (87%), 14 blocks, p = 0.0006; 1706-58 89 of 102 (87%)
+    loudness 65 of 100, tempo 57 of 102, last readable caller 58 of 102, spectrum 82 of 102, last caller, every call 39 of 102
+    95% limits 79% to 93%; the spacing where loudness is wrong 30 of 35 (86%), all three upright 46 of 52 (88%), all three with the third pulse 50 of 53 (94%)
   it began at most 60 s before: 91 of 112 (81%), 14 blocks, p = 0.0001; 1706-58 91 of 112 (81%)
     loudness 67 of 111, tempo 66 of 112, last readable caller 58 of 112, spectrum 87 of 112, last caller, every call 43 of 112
     95% limits 74% to 91%; the spacing where loudness is wrong 34 of 44 (77%), all three upright 44 of 53 (83%), all three with the third pulse 55 of 62 (89%)
@@ -106,6 +113,7 @@ TEST
   own run ended 10 s or more before the coda: 20 of 30 (67%), 12 blocks, p = 0.0778; 1706-58 20 of 30 (67%)
     loudness 18 of 30, tempo 14 of 30, last readable caller 13 of 30, spectrum 24 of 30, last caller, every call 10 of 30
     95% limits 50% to 80%; the spacing where loudness is wrong 7 of 12 (58%), all three upright 7 of 12 (58%), all three with the third pulse 9 of 11 (82%)
+  one whale a pulse off? The two directions lie one to four whole spacings apart (within .2 ms) in 15 of 122, 12.6 with the distances mixed; right in the others 88 of 107 (82%)
   on the path: codas [272, 275], the direction moves by 1.9 to 1.9 ms a minute; with the slope turned round 0 of 122
   spacing and the last caller name the same whale in 74 of 122 cases: right in 60 of 74 (81%)
   codas that may give a case 208, with a clear spacing of their own 157
