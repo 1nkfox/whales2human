@@ -76,6 +76,7 @@ We see that too. Read from one click of the later whale, the voice is right in 6
 - **A lead, not a result.** The two other ways to measure give 16 of 77 and 21 of 81. The last would have passed, but the verdict was tied to the first.
 - **Nothing in order.** 8 of 70, and 6 of 61 and 4 of 60 the other ways, each below what is usual. If there is something, they stop at one moment. Food that moves away would do that too. Noise rose by .8 dB in the middle when they stopped together and by .2 dB when not ([checks](../experiments/who-clicks/checks.txt)).
 - **Little reach.** We had 84 pairs, not the 135 we planned with. In [made-up seasons of this size](../experiments/who-clicks/power-season.txt) a habit of 10% passes in 45 of 200, one of 25% in 134. So this does not say that they do not react.
+- **Whether the same males stay for some nights** is open too: p = .10, and .04 when the spacing is read the other way.
 - **Looked for before the score,** on the nights that chose the rules: whether a neighbour's pace, arrival or silence changes the other's pace, course or clicking. [Nothing stood out](../experiments/who-clicks/plan.md#already-seen).
 
 ## What this does not show

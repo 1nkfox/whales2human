@@ -684,6 +684,19 @@ Expect 495 sender candidates, 98 listed and 9 unlisted acoustic opportunities, t
 
 [T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.
 
+## T-2686 · Who clicks
+
+[Result](../discoveries/who-clicks.md) · [plan](who-clicks/plan.md) · [tables and replay](who-clicks/README.md) · [#2686](https://github.com/DenisSergeevitch/whales2human/pull/2686)
+
+Counts the 38 test nights again from the table with two programs, and the look in the Atlantic. A few minutes, no download. Expect 851 of 922, 2,078 of 2,473 and 40 of 48.
+
+```sh
+gunzip -kf experiments/who-clicks/voices.csv.gz
+uv run --no-project --with numpy==2.5.5 python -I experiments/who-clicks/score.py experiments/who-clicks/voices.csv
+uv run --no-project --with numpy==2.5.5 python -I experiments/who-clicks/recount.py experiments/who-clicks/voices.csv
+python3 -I experiments/who-clicks/atlantic.py
+```
+
 ## S09 wideband (`100 kHz`) click attribution and cross-buoy transfer
 
 [T-2110](../theories/current/s09-wideband-hear.md) ([#2110](https://github.com/DenisSergeevitch/whales2human/pull/2110)) ·
