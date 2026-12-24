@@ -250,12 +250,14 @@ Another agent counted everything again from the words above. It got the same cou
 
 25 December 2026 in Japan, 24 December 21:10 UTC. @mussolene [found](https://github.com/DenisSergeevitch/whales2human/pull/2686#issuecomment-8046214564) that two trains at group A, on 26 November at 01:26 UTC, match parts of one train at group B, and that A1 may have caught two arrivals 3.4 ms apart. clicks.py keeps the stronger of two arrivals within 30 ms (rule 2), so it can take now the first, now the second.
 Our delays say the same: at the five other hydrophones that heard both trains they differ by 3.4 to 4.0 ms, and the voices by .03 ms. We take them for one male.
-The clicks of the two trains are not the same, so rule 14 does not see it. [split.py](split.py) asks it of all test nights ([output](split.txt)):
+The clicks of the two trains are not the same, so rule 14 does not see it. [split.py](split.py) asks it of all test nights, from the table and the delays of each train ([delays.csv.gz](delays.csv.gz), [output](split.txt)):
 
-- **One male twice:** two trains of one minute and group, neither an echo, whose delays differ by one and the same time, within 1.5 ms, on four hydrophones or more. The group's first hydrophone counts, with a difference of 0.
-- **Perhaps:** only three hydrophones heard both, and two of them agree in this way.
+- Two trains of one minute and group, neither an echo. Take the difference of their delays at each hydrophone that heard both. The group's first counts, its difference is 0. Hydrophones *agree* if the largest of their differences is at most 1.5 ms above the smallest. The largest set that agrees counts.
+- **One male twice:** four or more agree. **Perhaps:** three agree, or two if only three heard both.
+- A hydrophone is *off* if it lies more than 1.5 ms from the median of the set that agrees. If several sets are equally large, take the one whose smallest difference stands first in the order A1, A2, A3, C, B1, B2, B3.
+- The strictest count leaves out each case of questions 1 and 2 in which i, j or m has such a partner in its minute, three or more agree, whether his voice is clear or not.
 
-No rule and no score is changed. These trains stay in the table.
+Another agent counted all this again from the two tables with its own program and got the same. Two trains that only three hydrophones heard both are not judged by the strictest count. It had us add the pairs in which three agree, because their voices say that most of them are one male too, and take back a sentence that the second arrival comes by the surface. No rule and no score is changed. These trains stay in the table.
 
 ## Already seen
 

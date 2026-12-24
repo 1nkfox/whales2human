@@ -19,6 +19,7 @@ gunzip -kf $E/*.csv.gz
 "${P[@]}" $E/power.py $E/development.csv
 "${P[@]}" $E/power.py $E/voices.csv
 "${P[@]}" $E/after.py $E/voices.csv
+"${P[@]}" $E/split.py $E/voices.csv $E/delays.csv
 python3 -I $E/atlantic.py
 ```
 
@@ -32,6 +33,7 @@ python3 -I $E/atlantic.py
 | `power.py` | `power.txt` | What questions 4 and 5 could find, worked out before the score, ten minutes |
 | `power.py` on `voices.csv` | `power-season.txt` | The same with the visits of the test nights, after the score |
 | `after.py` | `after.txt` | Counted after the score: naming among all whales, simpler signs, whether the clicks of both males overlap in time, whales that cross, silences within a visit, the words of the plan read the other way |
+| `split.py` | `split.txt` | Is one male in the table twice in a minute, and does that help the score? Added after the score |
 | `atlantic.py` | `atlantic.txt` | Question 2 with the click trains and spacings of T-1857 |
 
 ## The second test: codas off Hawaii
@@ -90,11 +92,12 @@ Expect 9 of 9. The 22 rows in its `codas-voices.csv` are those of the table here
 | `gap`, `level` | Median time between clicks, s. Median loudness at the group's first hydrophone, dB relative to full scale |
 | `voiceA` … `qualityB3` | The same from one group (A, B) or one hydrophone (A1, A2, A3, C, B1, B2, B3) alone |
 
-Two rows of one minute and group are two whales, an echo, or one whale split in two: 54 of 2,463 pairs that are no echoes and have clear voices ([split.txt](split.txt)). Then the other hydrophones put both at one place. The table does not say which rows of different minutes are the same whale.
+Two rows of one minute and group are two whales, an echo, or one whale split in two. The last may be so for 138 of the 1,679 pairs that four hydrophones or more heard ([split.txt](split.txt)). Then three or more put both at one place. The table does not say which rows of different minutes are the same whale.
 
 ## The clicks behind the answers
 
 - `decisive-A.csv.gz` and `decisive-B.csv.gz`, one for each group: the moments of the clicks of every whale and minute that decides a case of question 1 or 2. `time`, `site` and `way` as in the table, the hydrophone, and the clicks in ms from the start of the minute, clocks corrected. Trains, directions and echoes can be checked with them, without the sound.
+- `delays.csv.gz`: for each row of the table, how many ms later than the group's first hydrophone the others heard this whale. If two rows of one minute and group differ by one and the same time, within 1.5 ms, on four hydrophones or more, they are one male. If on three, probably.
 - `curves.csv.gz`: the curves from which the voices of question 1 are read. They say how strongly the clicks repeat themselves after 5.5 to 11.5 ms, at the near and at the far place. You can read the spacing your own way or compare whole curves ([curves.py](curves.py)).
 - `example.csv`: the same for two whales in the clearest minute, for the figure.
 - `noise.csv.gz`, `development-noise.csv.gz`: noise of each minute at each hydrophone, dB.
@@ -114,12 +117,12 @@ mkdir -p "$D" && curl -fsSL $U/SHA256SUMS.txt -o "$D/SHA256SUMS.txt" && curl -fs
 "${P[@]}" -I $E/voices.py "$D/clicks" "$Y" voices.csv 8 $E/files.txt
 "${P[@]}" $E/planted.py "$Y"
 "${P[@]}" $E/fewer.py voices.csv "$D/clicks" "$Y" $E/files.txt 8
-"${P[@]}" $E/split.py voices.csv "$D/clicks" "$Y" $E/files.txt 8
+"${P[@]}" $E/split.py "$D/clicks" "$Y" $E/files.txt 8 delays.csv
 "${P[@]}" -I $E/other_voice.py "$D/clicks" "$Y" other.csv 8 $E/files.txt && "${P[@]}" -I $E/score.py other.csv
 "${P[@]}" $E/decisive.py voices.csv "$D/clicks" "$Y" $E/files.txt 8 .
 "${P[@]}" -I $E/figure.py voices.csv example.csv voices.png
 ```
 
-`planted.py` makes up males with known voices and directions. `fewer.py` gives `fewer.txt`, `split.py` gives `split.txt` (is one male in the table twice, and does it help the score? Added after the score), `other_voice.py` and the score after it `result-other-spacing.txt`. `decisive.py` writes `decisive.csv` (here cut in two by group), `curves.csv` and `example.csv`.
+`planted.py` makes up males with known voices and directions. `fewer.py` gives `fewer.txt`, `split.py` here gives `delays.csv`, `other_voice.py` and the score after it `result-other-spacing.txt`. `decisive.py` writes `decisive.csv` (here cut in two by group), `curves.csv` and `example.csv`.
 
 `result-4ms.txt` is the score with `CLOCK = .004` in voices.py in place of `.040`, the limit of the first version of the plan.
