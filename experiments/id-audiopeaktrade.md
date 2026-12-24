@@ -64,8 +64,8 @@ both labels represented and close alternatives outside 5561 are needed.
 
 [Plan](id-audiopeaktrade-plan.md) · [Code](id_audiopeaktrade.py) · [Scores, ties, support and omissions](id-audiopeaktrade-summary.csv)
 
-The script checks audiopeakreject e6b288ed8, audioabsent d9db9feeb,
-#2141 components and #1754 profiles. The close band is the frozen
+The script checks audiopeakreject 544a227a9, audioabsent d9db9feeb,
+#2534 components and #1754 profiles. The close band is the frozen
 ≤4 native sample difference. The code reproduces both ranking
 credits and verifies name choices using the lag midpoint and squared
 unit-vector distances. The same Dominica Sperm Whale Project materials
@@ -74,5 +74,5 @@ Paradise et al. [S07](../SOURCES.md#s07-wham-clips) are reused.
 Catalogue labels do not establish true source identity.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_audiopeaktrade.py ../research-id-audioabsent/experiments/id-audioabsent-comparisons.csv ../inputs/id-audioindependence-components.csv ../research-id-audiopeakreject/experiments/id-audiopeakreject-trials.csv
+python3 -IB experiments/id_audiopeaktrade.py experiments/id-audioabsent-comparisons.csv ../inputs/id-audioindependence-components.csv experiments/id-audiopeakreject-trials.csv
 ```

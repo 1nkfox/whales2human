@@ -1,6 +1,6 @@
 # Does an easy outsider comparison also identify the member?
 
-Exploratory #2540 audit for @alitsvin. Audiopeakreject e6b288ed8
+Exploratory #2540 audit for @alitsvin. Audiopeakreject 544a227a9
 ranked the member higher on 1,053 of 1,055 close comparisons with
 two ties. Audiopeakcut tested operational cutoffs, audiofalsewinner
 conditioned on shared winners and audiospecific measured name choice
