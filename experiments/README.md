@@ -6280,6 +6280,11 @@ draws each. See `removed` for the CSV lines behind each exclusion.
 [T02 · #1753](https://github.com/DenisSergeevitch/whales2human/pull/1753) · @ERuban · [Plan](reunion/plan.md) · [Post-score audit](reunion/destination-note.md) · [Report and commands](reunion/README.md#reproduce).
 Use the [two pinned CSVs](reunion/inputs.tsv) outside the checkout. Run `test_reunion.py`, `reunion.py`, `check.py` and `destinations.py` as shown in the report. Expect eight meetings, a Brier gain of −0.0013732, and a minimum of eight matches holding local transitions and initial types fixed.
 
+## Two voices across whole rounds
+
+[T02 · #2093](https://github.com/DenisSergeevitch/whales2human/pull/2093) · @ERuban · [Timing plan](whole-turns/plan.md) · [Results and replay](whole-turns/README.md#reproduce) · [Crossed control](../theories/failed/whole-turns.md#why-the-sign-moved).
+Run the tests and the three scripts with the two pinned CSVs. Every maximum matching retained all 86 later S01 steps. Exchanging section boundaries changed the sign of the small score, not the failed verdict.
+
 ## Pulse spacing at a shared mark
 
 [T02 · #1766](https://github.com/DenisSergeevitch/whales2human/pull/1766) · @ERuban · [Timing plan](click-bend/plan.md) · [Report and replay](click-bend/README.md#replay).
