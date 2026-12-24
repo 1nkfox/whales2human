@@ -31,7 +31,7 @@ One depth a minute can miss a short visit. In 10 of the 48 short gaps without on
 
 ## Silent and still deep
 
-*Added on 24 December, no plan.* Tests of a companion's silence need whales that fall silent and stay down. Otherwise silence and climb cannot be told apart. Off Dominica no silence of four minutes or more that began at 250 m did that (0 of 103, [#2501](https://github.com/DenisSergeevitch/whales2human/pull/2501)). Off Norway a few did ([program](silent_at_depth.py)):
+*Added on 24 December, no plan.* Tests of a companion's silence need whales that fall silent and stay down. Otherwise silence and climb cannot be told apart. On the 17 paired tags off Dominica counted in [#2501](https://github.com/DenisSergeevitch/whales2human/pull/2501) (still open) no silence of four minutes or more that began at 250 m did that (0 of 103). Elsewhere off Dominica two did, both on `sw15_085a`, a tag outside those pairs: 283 s from 728 m and 271 s from 788 m, rising by 3 m at most ([output](output.txt)). Off Norway a few did ([program](silent_at_depth.py)):
 
 | Silent for at least, from 100 m or deeper | Silences | Still within 30 m of that depth, or below | of these with another tagged whale clicking |
 | --- | ---: | ---: | ---: |
