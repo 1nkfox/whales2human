@@ -53569,3 +53569,28 @@ python3 -I review_check.py "$D/station_rows.csv" "$D/reports"
 
 Expect 888 station-days, 396 with whales, day link −0.042 and `VERDICT: NO`. The two counts at the end need no numpy and give the same number. The other commands are on the [result page](../theories/failed/ship-followers.md#replay).
 
+## A yardstick for companions
+
+[T-2750](../theories/current/diver-yardstick.md) · [plan](diver-yardstick/plan.md) · [program](diver-yardstick/yardstick.py) · output: [cases](diver-yardstick/counts.txt), [made-up seas](diver-yardstick/simulation.txt), [score](diver-yardstick/output.txt) · [after the score](diver-yardstick/after.py), [output](diver-yardstick/after.txt) · [second program](diver-yardstick/check.py), [output](diver-yardstick/check.txt) · [count on seconds](diver-yardstick/check_joint.py), [output](diver-yardstick/check_joint.txt) · reviewer's [own program](diver-yardstick/review_check.py), [output](diver-yardstick/review_check.txt), [attacks](diver-yardstick/review_attacks.py), [output](diver-yardstick/review_attacks.txt), [moves in the same minute](diver-yardstick/review_lag.py), [output](diver-yardstick/review_lag.txt) · without the three whales of 2011: [all rows](diver-yardstick/after_groups.py), [output](diver-yardstick/after_groups.txt), [by the reviewer's program](diver-yardstick/check_groups.py), [output](diver-yardstick/check_groups.txt), [made-up seas](diver-yardstick/power_groups.py), [output](diver-yardstick/power_groups.txt)
+
+`$D` is the folder of [A companion's last move](#a-companions-last-move) with all its files, plus the tables of [S2750F](../SOURCES.md#s2750f-goose-beaked-whales-off-california). Python 3.11 or newer, NumPy and SciPy. The first program checks the SHA-256 of every file it reads.
+
+```sh
+E=experiments/diver-yardstick
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p "$D/falcone-2017-ziphius-socal"
+curl -fLsS https://zenodo.org/records/4952811/files/Falcone_ZcPaperMetaData.zip -o "$D/falcone.zip"
+unzip -q "$D/falcone.zip" -d "$D/falcone-2017-ziphius-socal"
+python3 -I $E/yardstick.py "$D" --counts
+python3 -I $E/yardstick.py "$D" --score          # two minutes
+python3 -I $E/after.py "$D"                      # three minutes
+python3 -I $E/after_groups.py "$D"               # three minutes
+python3 -I $E/check_joint.py "$D"
+python3 -I $E/check.py "$D"
+python3 -I $E/check_groups.py "$D"
+python3 -I $E/review_check.py "$D"
+python3 -I $E/power_groups.py "$D"               # five minutes
+python3 -I $E/yardstick.py "$D" --simulate 200   # 45 minutes, 2 processes
+```
+
+Expect `+25.7 ( -23.2 to  +46.9)  p 0.019` and `VERDICT: SEEN, DIFFERENCE OPEN` from the planned score, which counts three whales as a group that were none, and `51 cases, 5 encounters:  +24.4% (-47.8 to +60.0), p 0.183` without them. Joint moves: 149 of 265 and 147 of 189. Fixed seeds, no manual step. Files named after, review, check_groups or power_groups were made after the score.

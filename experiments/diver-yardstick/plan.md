@@ -113,3 +113,24 @@ All ten encounters. The four published alone. Each kind of move. Moved by 10 to 
     python -I experiments/diver-yardstick/yardstick.py INPUTS --simulate 200
     python -I experiments/diver-yardstick/yardstick.py INPUTS --rehearse
     python -I experiments/diver-yardstick/yardstick.py INPUTS --score
+
+## Notes added after the score and the review, 24 December 2026
+
+Nothing above was changed.
+
+**Who was tagged with whom.** The table under "Data" was wrong or incomplete in three places. The team's own reports say:
+
+- **ca11 was not a group.** Whales 14, 15 and 16 were tagged on one day, but "one each on unique individuals from different groups of Cuvier's beaked whales" ([report on 2010 and 2011](https://hdl.handle.net/10945/722), page 16). They hold 39 of the 90 cases. The planned score stays printed as it ran. The [result page](../../theories/current/diver-yardstick.md) gives it again without them, and there the verdict of this rule is UNDECIDED.
+- **ca12, whales 19 and 20:** "tagged in the same group" ([report on 2011 and 2012](https://navymarinespeciesmonitoring.us/download_file/2e2fe075-f565-4027-aa7d-9728c36b0de4/330), caption of Figure 3A). The plan only knew the day.
+- **ca13, whales 22 and 23:** the report we cited says one page further that they "do not appear to have remained associated long beyond the tag deployments" ([pages 15 and 16](https://cascadiaresearch.org/files/NPS-OC-14-002CR.pdf)). So "we found no paper on whether these whales dived together" was too strong. The pair stays in the score.
+
+So two groups are confirmed, one is refuted, and for three (24 and 25, 36 and 37, the Bahamas pair) we know only the day.
+
+**Strangers.** Two of the eight pairs were not in the same waters in the hours used. Whale 26 was in the Catalina Basin and 24 in the San Nicolas Basin. Whale 25 was outside both and 28 in the San Nicolas Basin. The two pairs hold 7 of 204 cases and 20 of 417 moves.
+
+**Rules that stood only in the program:**
+
+- The number for "a companion moved" is zero if fewer than 5 cases of that kind are left for training.
+- Log odds of the own forecast are cut at −8 and 8.
+- "Deep" goes by the smallest depth listed for a dive in the Bahamas table (`DepthMin`) and by the mean depth in Cioffi's.
+- Second scale: a move counts once for each companion on record 2 minutes before and after it. "Beyond chance" is (share − chance) / (1 − chance). Chance is the mean share with companions moved by 30 to 120 minutes, 199 times.
