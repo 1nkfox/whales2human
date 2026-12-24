@@ -42747,6 +42747,12 @@ Expect "READING: no change of more than 8 points" at the end. Without the 12 fil
 
 **Where the tables come from.** 42 of the 46 were text here already. The four large ones hold 423 of the 451 cases. The score was first run on the files of #1171, pinned in [beat-pace.sha256](beat-pace.sha256) and stored only in that fork. The text here is not a copy of them: on 23 December 2026 we made the four again with [beat_clicks.py](beat_clicks.py) from 899 one-minute files of NOAA (167 GB pass through, 20 GB stay, see [Side by side](#side-by-side)), and they do **not** match those hashes. The number of clicks agrees with a reviewer's count of the pinned ones (472,537 with the 42 text tables), and so do the click times and directions of all 3,562 tracks that [beat-pace-trains.txt](beat-pace-trains.txt) lists for three of the four. The primary score is the same digit for digit. A second session of the same agent rebuilt them from a separate download and got the same clicks.
 
+## Side by side, the 4 ms limit
+
+[Results](travel-time-limit/results.md) · [plan](travel-time-limit/plan.md) · [settled before scoring](travel-time-limit/before-scoring.md) · [outside programs](travel-time-limit/outside/) · [on the page](../theories/current/side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold) · [#2549](https://github.com/DenisSergeevitch/whales2human/pull/2549). Which planted pushes the score of [Side by side](#side-by-side) misses if the sound takes extra time, or if only one whale pushes. Runs from this repository alone in about ten minutes with 8 processes, with the [commands and expected output](travel-time-limit/results.md#repeat-it) on the page.
+
+**Correction for one whale, 24 December 2026.** [Results](travel-time-limit/nearest/results.md) · [plan](travel-time-limit/nearest/plan.md) · [settled before scoring](travel-time-limit/nearest/before-scoring.md) · [outside programs](travel-time-limit/nearest/outside/) · [table by cell](travel-time-limit/nearest/table.csv). Three meanings of "the nearest whale", and how many clicks each push reached. About 18 minutes with 8 processes, from this repository alone, with its own [commands and expected output](travel-time-limit/nearest/results.md#repeat-it).
+
 ## After another whale's coda
 
 [Plan](hawaii-coda-effect-plan.md) · [scorer](hawaii_coda_effect.py) · [second scorer](hawaii_coda_effect_check.py) · [held-out clicks as text](hawaii-coda-effect-clicks.txt) and their [reader](hawaii_coda_effect_tables.py) · [detections, encounters, wiring and what was left out](hawaii-coda-effect-detections.csv) · [minutes with MD5](hawaii-coda-effect-minutes.txt) · [clicks from audio](hawaii_coda_effect_clicks.py) · [by encounter](hawaii_coda_effect_encounters.py) · [recorded outputs](hawaii-coda-effect-checks.md) · [result](../theories/current/hawaii-coda-effect.md).
@@ -51581,6 +51587,41 @@ python3 -I experiments/overlap-suite/core.py --selftest
 python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
+
+## The next collection
+
+[T-2551](../theories/current/next-collection.md) · [plan](next-collection/plan.md) · [program](next-collection/nextsea.py), [counts](next-collection/counts.txt), [made-up worlds](next-collection/test.txt), [score](next-collection/output.txt) · [after the score](next-collection/attack.py), [output](next-collection/attack.txt) · [second count](next-collection/check.py), [output](next-collection/check.txt) · [two open details](next-collection/open_choices.py), [output](next-collection/open_choices.txt) · [all open rules](next-collection/method_choices.py), [output](next-collection/method_choices.txt) · by the reviewing agent: [recount](next-collection/review_check.py), [output](next-collection/review_check.txt), [further checks](next-collection/review_attack.py), [output](next-collection/review_attack.txt). Python 3.11 or newer, standard library only.
+
+`$D` holds the files at the paths listed at the top of `nextsea.py`, and `joyce-bahamas-4989990/TAGS.csv`. Where to get them: [S2551G](../SOURCES.md#s2551g-gulf-of-mexico-positions), [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) (`gps.csv`), [S2551B](../SOURCES.md#s2551b-bahamas-positions), [S2551A](../SOURCES.md#s2551a-azores-modelled-tracks).
+
+```sh
+python3 -I experiments/next-collection/nextsea.py counts "$D"
+python3 -I experiments/next-collection/nextsea.py test "$D"      # about a minute
+python3 -I experiments/next-collection/nextsea.py score "$D"
+python3 -I experiments/next-collection/attack.py "$D"
+python3 -I experiments/next-collection/check.py "$D"
+python3 -I experiments/next-collection/open_choices.py "$D"
+python3 -I experiments/next-collection/method_choices.py "$D"
+python3 -I experiments/next-collection/review_check.py "$D"
+python3 -I experiments/next-collection/review_attack.py "$D"
+```
+
+Expect `steps of all pairs that report together: 3469, of them within 20 km: 911`, `VERDICT UNDECIDED` and `outside the Gulf of Mexico, 6 seasons: average +0.90 (+0.71 to +0.97)`. Each output matches the committed file byte for byte. `nextsea.py` stops if an input has another hash. Fixed seeds, no manual step.
+
+## Position in a sparring video
+
+[T02 · #2548](../theories/failed/sparring-view.md) · [Rules](sparring-view-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring) · [Checked files](sparring-view.sha256). Tested with Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external data directory and run
+
+```sh
+base=https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/
+tr -d '\r' < experiments/sparring-view.sha256 | while read -r digest file; do
+  mkdir -p "$D/$(dirname "$file")" || exit 1
+  curl --fail --location --proto '=https' "$base$file" -o "$D/$file" || exit 1
+done || exit 1
+python3 -I experiments/sparring_view.py "$D"
+```
+
+No manual scoring. The script verifies all three hashes. In the primary scenes expect 82 and 14 scored decisions. With equal scene weights, holding position gives 1.974024°, context 2.070457° and the update 2.046618°. The deletion check uses 60 cue endpoints and 84 target marks. Expect `primary failed`.
 
 ## Who comes next
 
