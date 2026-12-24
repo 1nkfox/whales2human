@@ -43605,6 +43605,39 @@ python3 merge_slices.py . part-* && python3 second.py score
 
 `cross_score.py` scores the shots and clicks that our program found, `after_verdict.py` those that our check had left out. Both need the records of a full scan by our program.
 
+## Air guns over eleven minutes
+
+[Plan](air-gun-pause/plan.md) · [result](../discoveries/air-guns.md) · [score](air-gun-pause/score.txt) · [second program](air-gun-pause/second/second.py) with [its result](air-gun-pause/second/output.txt) · [#2565](https://github.com/DenisSergeevitch/whales2human/pull/2565). Python 3.13, numpy 2.5.5, scipy 1.18.1, soundfile 0.14.0.
+
+**From this repository alone.** `scores/` holds the scores of the 16,305 recordings with shots and a whale, and of 10,000 deaf whales.
+
+```sh
+cd experiments/air-gun-pause
+python3 replay.py                      # a minute: every group, every difference, the verdict (score.txt)
+python3 figure.py                      # draws result.svg
+python3 second/from_text/compare.py    # shots and clicks found from the text of the plan alone, against ours
+```
+
+Expect `delay: no`, `pause: no`, `verdict: no`, and 688 of 688 shots and 7,753 of 7,753 clicks the same.
+
+**From the sound, a sample.** `python3 from_sound.py` fetches the 14 recordings of [sound.csv](air-gun-pause/sound.csv) (130 MB), checks their SHA-256 and makes eleven rows of the tables again. Chosen by the rule in the plan. Expect `as in the table` eleven times. Two minutes.
+
+**From the shots and clicks.** `gh release download air-gun-pause-tables -R lemonleks/whales2human -D TABLES` fetches them (420 MB, no sound). Check with `shasum -a 256 -c SHA256SUMS`.
+
+```sh
+python3 development.py TABLES counts   # how many recordings have shots, a whale, enough of both (counts.txt)
+python3 after_shot.py TABLES           # peaks outside the whale's chain after a shot (after_shot.txt)
+mkdir CROSS && for f in TABLES/test-part-*.gz; do gunzip -c $f | grep -v '"short": true' > CROSS/$(basename $f .gz); done
+python3 second/second.py cross CROSS cross.txt
+```
+
+The last two lines leave out the nine recordings that could not be read and let the second program score our shots and clicks ([its answer](air-gun-pause/second/cross.txt)), hours with four processes.
+
+**What the rule does if whales react or not.** `python3 rule.py` and `python3 development.py` name their commands and write [rule.txt](air-gun-pause/rule.txt) and [development.txt](air-gun-pause/development.txt). They use the [table of stations 14 and 16](https://github.com/lemonleks/whales2human/tree/data/air-gun-pause/development).
+
+**The check of a yes** was not needed. `check_yes_trial.py` and `timing.py` show what it does on changed sound ([trial](air-gun-pause/check_yes_trial.txt), [timing](air-gun-pause/timing.txt)).
+
+**From the recordings.** `air_gun_pause.py scan test`, then `heard`, `deaf` and `verdict`, streams 756 GB from NOAA and keeps none of it. We ran all of it once on GitHub's runners with public logs: [test](https://github.com/lemonleks/whales2human/actions/runs/51528805195), [second program](https://github.com/lemonleks/whales2human/actions/runs/51548691352), [its score of our clicks](https://github.com/lemonleks/whales2human/actions/runs/51562080730). `listing.py` lists the recordings with their MD5 ([output](air-gun-pause/listing.txt)).
 ## A pause after a coda
 
 [Plan](coda-hush/plan.md) · [scorer](coda-hush/score.py) · [second count](coda-hush/check.py) · [checks after the score](coda-hush/after.py) · [checks after review](coda-hush/after_review.py) · recorded [gate](coda-hush/gate.txt), [score](coda-hush/output.txt), [count](coda-hush/check.txt) [checks](coda-hush/after.txt) and [review checks](coda-hush/after-review-output.txt) · [result](../theories/failed/coda-hush.md).
