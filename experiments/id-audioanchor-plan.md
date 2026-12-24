@@ -1,6 +1,6 @@
 # Does the single 5703 timing reference share any marked pulse?
 
-Exploratory for @alitsvin after audiosingle e92149086. #2144 tested
+Exploratory for @alitsvin after audiosingle a17262130. #2144 tested
 original 441-sample cuts, markambiguity 4db5d7aeb enumerated all
 optimal #1399 mark sets and pairmodal compared two-name quartets.
 Here isolate the sole Jan 23 five-click 5703 clip and the ten later
@@ -26,5 +26,5 @@ intact shape-agreement hits for this label. Keep acoustic offers fixed.
    five marks, report lost support. Do not equate 10 queries to
    independent evidence or S01-guided detections to a blind test.
 
-Run `../inputs/env/bin/python -IB experiments/id_audioanchor.py ../inputs`
+Run `python3 -IB experiments/id_audioanchor.py ../inputs`
 from this worktree using local sibling derived tables and S07.

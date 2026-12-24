@@ -32,8 +32,7 @@ assert sha256((audit/'common.py').read_bytes()).hexdigest()=='016eb68df012dbc0cf
 sys.path.insert(0,str(audit))
 from common import load_dc,load_map,read_pcm,clip_detections,pattern,match_counts
 
-siblings = here.parent.parent
-votes = read(siblings/'research-id-audiosingle/experiments/id-audiosingle-votes.csv',
+votes = read(here/'id-audiosingle-votes.csv',
              '21c1309c08ae351d0e4b492fb418950214da57aec519e099124940628d07e42c')
 queries = [int(r['clip']) for r in votes if r['roster']=='four' and r['status']=='known'
            and r['label']=='5703' and r['hit']=='1' and r['refs']=='all' and r['drop']=='0'
@@ -41,7 +40,7 @@ queries = [int(r['clip']) for r in votes if r['roster']=='four' and r['status']=
 rows = {int(r['clip']):r for r in read(here/'id-pooledlag-features.csv',
         '3948bbc6301399eaf31054cfd7277c903ef10c659bd0030dc7207a2a254b24e8')}
 prior = defaultdict(list)
-for r in read(siblings/'research-id-markambiguity/experiments/id-markambiguity-sets.csv',
+for r in read(root/'id-markambiguity-sets.csv',
               'b549866f27807613b126f7af78eb258afbb83232ff4ac841ba0be1724c1f34da'):
     prior[int(r['clip'])].append(tuple(map(int,r['samples'].split('|'))))
 marks,offset,clock = defaultdict(list),{},{}

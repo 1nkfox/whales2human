@@ -52,7 +52,9 @@ hits come from 5703 and none from 5560. **Correction:** the 5703 hits comprise o
 vetoes reject all four eligible 2007 errors per channel. Their
 zero quotas give the same result under either control.
 
-[Reference sensitivity](id-audiosingle.md) attributes ten of 18 correct shape confirmations to the only five-click reference for 5703. It shares audio with a different label. Excluding mixed training components leaves no complete original roster.
+[Reference sensitivity](id-audiosingle.md) attributes ten of 18 correct shape confirmations to the only five-click reference for 5703. It connects indirectly to a different label through clip 126. The two differently labelled endpoints share no samples directly. Excluding mixed training components leaves no complete original roster.
+
+[Pulse audit](id-audioanchor.md) places the overlap outside the marked coda spans. All ten 5703 confirmations survive tied peak choices, but S01 guided peak detection. These are not independent source labels.
 
 ## Reproduction and limits
 

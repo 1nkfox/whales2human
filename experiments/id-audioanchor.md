@@ -51,14 +51,13 @@ held fixed. No inference about unmarked pulses or caller identity.
 
 ## Replay
 
-[Plan b3e1e1400](id-audioanchor-plan.md) · [Code](id_audioanchor.py)
+[Plan f918fb27c](id-audioanchor-plan.md) · [Code](id_audioanchor.py)
 · [Overlap](id-audioanchor-overlap.csv) · [Center sets](id-audioanchor-sets.csv)
 · [Leads](id-audioanchor-leads.csv)
 
-Run `../inputs/env/bin/python -IB experiments/id_audioanchor.py ../inputs`.
+Run `python3 -IB experiments/id_audioanchor.py ../inputs`.
 Use S01/S07 (Sharma et al., Paradise et al. and DSWP, CC BY 4.0),
 local #2141 id-pcmfolds-edges.csv and #2144 id-sharedmarks-anchors.csv,
-and sibling worktrees research-id-markambiguity at 4db5d7aeb and
-research-id-audiosingle at 065ad15ba. The script re-detects all
+and the included audiosingle votes. Install NumPy and SciPy. Place [anchors](https://github.com/alitsvin/whales2human/blob/2d8a79419b34b7d70a5e73af81bf245856e270d6/experiments/id-sharedmarks-anchors.csv) and [center sets](https://github.com/alitsvin/whales2human/blob/4db5d7aeb0440b69c4128848975459fa7e67697f/experiments/id-markambiguity-sets.csv) in `../inputs/` under their original filenames and S07 mono WAV files 1–362 in `../inputs/S07/`. The script re-detects all
 231 clips, verifies every optimal center set and every published
 chosen center, then tests original 441-sample cuts and timing votes.
