@@ -46,7 +46,18 @@ The fast families make calls with shorter gaps on all seven of their dates than 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Place | **−.08** | **−.15** | **+.28** | +.60 | +1.00 | +1.75 |
 
-**Not supported.** Three lie between. We had also predicted from the figure that 21 is fast. It is not. Speeds of families in EC2 are spread out, and the clear gap between our first seven was luck of a few families.
+**Not supported.** Three lie between. **Families 21 and 22 carry this, the third does not stand firmly.** @solucas1 [pointed out](https://github.com/DenisSergeevitch/whales2human/pull/2657) after the score that family 6 lies between only through its calls of four clicks. There the scale itself is thin: 47 calls on five dates of the known families, against 172 to 1,857 calls at five to seven clicks.
+
+| Numbers of clicks used | 21 | 22 | 6 | H | Between |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4 to 8, as planned | −.08 | −.15 | +.28 | +.60 | 3 |
+| 5 to 8 | −.20 | −.08 | +.71 | +.49 | 3 |
+| 5 to 7 | −.03 | −.08 | +1.01 | +.97 | 2 |
+| 5 and 6 | −.04 | −.08 | +1.00 | +.76 | 2 |
+
+3 and EE are slow in every row. The rule asks for two between, so the verdict is the same in all four.
+
+We had also predicted from the figure that 21 is fast. It is not. Speeds of families in EC2 are spread out, and the clear gap between our first seven was luck of a few families.
 
 ## What to preserve
 
@@ -61,6 +72,6 @@ The fast families make calls with shorter gaps on all seven of their dates than 
 - Family size, body size and who called are unknown. Families of both sets were met off St Lucia in the survey of 2019 and 2020, so place and crew alone do not explain the contrast.
 - Nothing here shows that a whale hears the difference or uses it.
 
-**Next test.** Second dates of 3, 6, 21, 22, EE and H. **Prediction:** a family keeps its place on the scale above from the first date to the second, with a correlation of at least +.5 over the six. It fails if the correlation is zero or lower.
+**Next test.** Second dates of 3, 6, 21, 22, EE and H. **Prediction:** a family keeps its place on the scale above from the first date to the second, with a correlation of at least +.5 over the six. It fails if the correlation is zero or lower. Only calls of five to seven clicks count, because at four and eight the known families have fewer than 100 calls to set the scale.
 
-A second program without shared code gives the same link, p and 144 orders in the first test and the same six places in the second. The same agent wrote both.
+A second program without shared code gives the same link, p and 144 orders in the first test and the same six places in the second. The same agent wrote both. @solucas1 recounted both tests with a program of their own, after reading ours, and got the same link, p, 144 orders and six places.

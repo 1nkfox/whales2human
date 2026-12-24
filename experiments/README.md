@@ -49889,6 +49889,7 @@ python3 -I $E/families.py "$D/S28V.xlsx" --real
 python3 -I $E/more.py "$D/S28V.xlsx"
 python3 -I $E/unseen.py "$D/S28V.xlsx" --known
 python3 -I $E/unseen.py "$D/S28V.xlsx" --score
+python3 -I $E/unseen.py "$D/S28V.xlsx" --clicks
 python3 -I $E/check.py "$D/S28V.xlsx"
 ```
 
