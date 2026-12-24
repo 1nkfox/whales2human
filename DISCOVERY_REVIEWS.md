@@ -2091,6 +2091,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 · @admitricks · [#1089](https://github.com/DenisSergeevitch/whales2human/pull/1089). No discovery changed. The [timing veto](theories/failed/veto.md) lost to history. [Before entry](theories/failed/reversal.md) no common weight passed both motion criteria. The local gain came from agreement on reused dates with uncertain sources. No progress check changed.*
 
+*Reviewed 2026-12-24 in [#2534](https://github.com/DenisSergeevitch/whales2human/pull/2534). No discovery changed. [T-2534](theories/failed/id-audioindependence.md) Suppressing impossible ranks alone reproduces all 548 decisions.*
+
 *Reviewed 2026-12-21 in [#957](https://github.com/DenisSergeevitch/whales2human/pull/957). No discovery changed. [T-957 · Assigning two pulse estimates](theories/failed/pulse-pairs.md) found a small, uncertain advantage on a masked measurement task. No biological or listener outcome.*
 
 *Reviewed 2026-12-21 in [#958](https://github.com/DenisSergeevitch/whales2human/pull/958). No discovery changed. On the printed drawings and clocks, the [Azores buzz test](theories/failed/azores-strokes.md) failed to beat the other whale’s own history on either date. The [22 December checks](experiments/azores-strokes/audit.md) show that moving both b clocks five minutes later reverses that comparison on 10 August. The buzz still loses to shared history there. No listener check or other progress level changes.*
@@ -2150,6 +2152,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1036](https://github.com/DenisSergeevitch/whales2human/pull/1036). No discovery changed. [T-1036](theories/current/sign-ceiling.md) tests a statistical protocol on synthetic panels and three previously reported magnitudes. No new recipient evidence.*
 
 *Reviewed 2026-12-23 in [#2134](https://github.com/DenisSergeevitch/whales2human/pull/2134). No discovery changed. [T-2134](theories/failed/id-protocolshift.md) Three of four panels missed the transfer target.*
+
+*Reviewed 2026-12-24 in [#2535](https://github.com/DenisSergeevitch/whales2human/pull/2535). No discovery changed. [T-2535](theories/failed/id-audiochannel.md) Channel invariance fails. True sources are unverified.*
 
 *Reviewed 2026-12-22 in [#1484](https://github.com/DenisSergeevitch/whales2human/pull/1484). No discovery changed. [T-1484](theories/failed/id-mixture.md) Recall of 12.02% missed the 20% target.*
 

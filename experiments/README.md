@@ -2297,6 +2297,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1644 · Simple ratios in the rhythm of calls](ratios/README.md)
 
+[T-2534 · Rank resolution alone reproduces the apparent rejection gain after removing shared audio](id-audioindependence.md)
+
 [T-1600 · Click continuation across two bottom landers](id-twoarrays.md)
 
 [T-1609 · Calls and wind](wind/README.md)
@@ -2453,6 +2455,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-781 · Compare with the previous opening](rhythm-specificity.md#replay)
 
 [T-2134 · Matching different parts of a file across pulse estimators](id-protocolshift.md)
+
+[T-2535 · Switching stereo channels changes 17 of 172 profile-based name predictions](id-audiochannel.md)
 
 [T-1484 · Matched mixtures and delayed copies](id-mixture.md)
 
