@@ -55,16 +55,15 @@ def ratio(t):
 
 
 
-siblings = here.parent.parent
-keep = {int(r['clip']) for r in read(siblings/'research-id-audioscreen/experiments/id-audioscreen-clips.csv',
+keep = {int(r['clip']) for r in read(here/'id-audioscreen-clips.csv',
         'ceda78799c10096e0b46d2cd72505e86df4b8a5ae3fc52bf4485824325e4a427') if int(r['keep'])}
 opt = defaultdict(list)
-for r in read(siblings/'research-id-markambiguity/experiments/id-markambiguity-sets.csv',
+for r in read(root/'id-markambiguity-sets.csv',
               'b549866f27807613b126f7af78eb258afbb83232ff4ac841ba0be1724c1f34da'):
     opt[int(r['clip'])].append(tuple(map(int,r['samples'].split('|'))))
 assert len(keep)==229 and all(opt[i][0]==tuple(marks[i]) for i in keep)
 direct = {}
-for r in read(siblings/'research-id-pcmshort/experiments/id-pcmshort-all.csv',
+for r in read(root/'id-pcmshort-all.csv',
               'c57f4055af1861fb04c3308a0aadb5bbc8d380bf89313ad462a2611cc0575940'):
     a,b,u,v,length = [int(r[k]) for k in ('a','b','start_a','start_b','frames')]
     if not {a,b}<=keep or length<2205:

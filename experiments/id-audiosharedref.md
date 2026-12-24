@@ -48,11 +48,9 @@ one documented recording.
 
 Reuse the Dominica Sperm Whale Project recordings and annotations
 via Paradise et al. [S07](../SOURCES.md#s07-wham-clips) and Sharma
-et al. [S01](../SOURCES.md#s01-dominica-dialogues). Use #2141 components
-and #2144 marks in the input folder and local sibling tables from
-audioscreen, pcmshort and markambiguity. The script checks digests
+et al. [S01](../SOURCES.md#s01-dominica-dialogues). Use [the main inputs](id-audiolink.md#scope-and-replay) and the committed screen. Place [PCM runs](https://github.com/alitsvin/whales2human/blob/99ebd0950dad7553d05e803e666a3c005c41f58c/experiments/id-pcmshort-all.csv) and [alternative marks](https://github.com/alitsvin/whales2human/blob/4db5d7aeb0440b69c4128848975459fa7e67697f/experiments/id-markambiguity-sets.csv) under `../inputs/` by original name. The script checks digests
 and reproduces the #1754 profile features from PCM.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_audiosharedref.py ../inputs
+python3 -IB experiments/id_audiosharedref.py ../inputs
 ```
