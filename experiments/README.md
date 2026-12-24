@@ -2936,6 +2936,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1762 · Rhythms of three oceans](rhythm-universals/README.md)
 
+[T-1762 follow-up · Caribbean terminal-gap transfer](caribbean-terminal-transport/README.md)
+
 [T-1762 follow-up · A five-click rhythm trough within recording groups](session-rhythm-trough/README.md)
 
 [T-2436 · Does the ending rule need a listener?](ending-without-listener/README.md)
