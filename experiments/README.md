@@ -49067,6 +49067,7 @@ python3 -I experiments/one-name/after.py "$S01" "$S19A"                # about 3
 python3 -I experiments/one-name/check.py "$S01" "$S19A"
 python3 -I experiments/one-name/review_check.py "$S01" "$S19A"
 python3 -I experiments/one-name/followup.py "$S01" "$S19A"
+python3 -I experiments/one-name/other_tags.py "$S19A"      # other_tags.txt
 python3 -I experiments/one-name/one_name.py synth "$S01" "$S19A" 200   # about 20 minutes
 ```
 

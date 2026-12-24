@@ -30,7 +30,7 @@ A *coda* is a short pattern of clicks. The tables give each coda a caller number
 | **The same other number** | **279 of 1,092 (26%)** | 11 of 32 (34%) | 360 of 678 (53%) |
 | Two different other numbers | 301 of 1,292 (23%) | 8 of 37 (22%) | 246 of 586 (42%) |
 
-By the rule fixed in advance this reads "numbers start again": 26% is less than 10 points above 23%.
+By the rule fixed in advance this reads "numbers start again": 26% is less than 10 points above 23%. The rule could hardly have said "numbers stay". That needed 80% of the wearer's agreement, and on this tag a number reaches only 48 to 67% with itself inside one conversation (next table).
 
 **Is the measure good enough to tell?** The table often misreads the pulse interval of whales without the tag ([T-748](audio-ipi.md)), so even one whale would not reach 100%. The review of this page added the missing comparison, after the score: one number against itself *inside* one conversation.
 
@@ -44,7 +44,7 @@ So the sound of a number holds better inside a conversation than between two. Th
 
 - **Short pauses are open.** The rule covered pauses over 30 s only. Under 30 s the same number agrees 13 points more often than another, from 32 pairs, with a range from −14 to +42. A whale may keep its number over a short pause.
 - **How many whales?** Middle values of number 2 in `sw061b003` gather near 2.6, 2.85 and 3.1 ms, and each comes back in several conversations. That fits a few whales taking the number in turn, not a new whale each time.
-- **Other tags.** In the other files the numbers run without a gap in 175 of 183 conversations with other whales. In five of the eight exceptions number 2 itself is missing, as if numbers ran on from an earlier conversation. The same number agrees 11 points more often than another. There a number may sometimes stay with a whale, but it is not safe to assume it.
+- **Other tags.** In the other files the numbers run without a gap in 175 of 183 conversations with other whales. In five of the eight exceptions number 2 itself is missing, as if numbers ran on from an earlier conversation. The same number agrees 11 points more often than another, **but with whole tags drawn again the range is −1 to +26.** @crimeacs [asked for it](https://github.com/DenisSergeevitch/whales2human/pull/2595#issuecomment-8027795722) and showed that the size also depends on what is compared. If each number is cut into halves, the two halves nearest in time give +16 points (−1 to +32) and the two farthest apart +4 (−5 to +17), or +12 and 0 with six codas or more ([output](../../experiments/one-name/other_tags.txt), after the score). So it is not shown that a number stays with a whale on the other tags either.
 - The comparisons are not independent: one conversation enters many of them.
 
 **Where it matters.** In all other files of the dialogue table one file is one conversation.
