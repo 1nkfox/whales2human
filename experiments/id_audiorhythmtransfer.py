@@ -123,11 +123,11 @@ def measure(x,times):
 
 
 
-work = Path(sys.argv[2])
+work = root
 
 
 def study(key,name,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read((here if key=='audiorhythmguard' else work)/f'id-{key}-{name}.csv',digest)
 
 
 old = study('audioblindpulse','trials','5e3bca5a08689d61857700e24e0d3112a007dfe8a3dbaaab0be2f77f99a6e8fc')

@@ -1,6 +1,6 @@
 # Does the frozen historical interval guard transfer beyond its 43 queries?
 
-Exploratory for @alitsvin after audiorhythmguard c4ed1130c recovered
+Exploratory for @alitsvin after audiorhythmguard 120984b4a recovered
 seven complete sets versus four on selected recognition queries.
 Audiopriorspan changed search width. Here test peak recovery without
 requiring an earlier name match or later recognition gallery.

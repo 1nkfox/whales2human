@@ -29,7 +29,7 @@ rows. January 26 has 66 positive examples from January 23.
 February 17 has 147 from six earlier dates. The original 43 queries
 supply no shared PCM to this test. However, both additional dates
 already contributed to later training limits in audiorhythmguard
-c4ed1130c. A post-score [influence audit](id-audiorhythmtransfer-influence.csv)
+120984b4a. A post-score [influence audit](id-audiorhythmtransfer-influence.csv)
 shows that removing January 26 changes two extrema on each of
 February 1, 2, 3 and 7. Removing February 17 changes four on
 February 18. No qualifying clip follows that last query date.
@@ -61,10 +61,10 @@ or continuous detection claim follows.
 The script reproduces 257 timing links including all 231 labelled
 #2144 sets, checks the 362 mono file digests, verifies the historical
 limits and independently verifies rank and match counts. It uses
-audioblindpulse 9248d3f8d, pcmshort 99ebd0950 and audiorhythmguard
-c4ed1130c. Credit to the Dominica Sperm Whale Project via Paradise
+audioblindpulse 55cb16dfe, [pcmshort 99ebd0950](https://github.com/alitsvin/whales2human/blob/99ebd0950dad7553d05e803e666a3c005c41f58c/experiments/id-pcmshort-all.csv) (save under `../inputs/`) and audiorhythmguard
+120984b4a. Credit to the Dominica Sperm Whale Project via Paradise
 et al. and Sharma et al.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmtransfer.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorhythmtransfer.py ../inputs
 ```
