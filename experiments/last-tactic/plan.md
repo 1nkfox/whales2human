@@ -95,3 +95,11 @@ Every required line held ([worlds](worlds.txt), [real buzzes with invented types
 Two cautions. The pushes came out a little larger than planned, 11.9 and 16.3 points for about 10 and 15. And on the real buzzes the score is weaker: a push of 13.5 points gives "more" in 75% of worlds, a push of 9.1 points in 33%, "restates" in 13.5%. So a true excess of 5 to 10 points will mostly end as inconclusive.
 
 One label in the printout of the score was reworded, no rule changed.
+
+## 11. Notes after the review of 24 December (nothing above was changed)
+
+- Section 3 says that the 2024 tags "hold 19 dives". The file has 24. 19 is the number with movement data.
+- Section 4, complete dives: the trajectory index is matched by the dive identifier alone, which never repeats between deployments. The length of the record is n_samples / sampling_rate_hz, compared with buzz_end_s.
+- The 172 scored dives come from 31 of the 34 deployments.
+- The published totals (60 of 970, 112 of 854, 172 last buzzes) were known when the 10-point and 13-whale lines were set.
+- Section 9 would read a vanishing excess as "the ascent began during the buzz". The excess of 5.0 points did not vanish, and no world in section 7 had B speeding up the ascent itself. That world was added in `reply.py` and shrinks in the same way, so section 9's reading is not supported over the other one.

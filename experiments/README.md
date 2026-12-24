@@ -51347,7 +51347,8 @@ python3 -I $E/last_tactic.py realworlds "$D/r"
 python3 -I $E/last_tactic.py score "$D/r"
 python3 -I $E/after.py "$D/r"
 python3 -I $E/review.py "$D/r"
+python3 -I $E/reply.py "$D/r"
 ```
 
-`worlds` and `realworlds` take a few minutes on four cores, the rest a few seconds. Expected output is in `worlds.txt`, `counts.txt`,
-`realworlds.txt`, `score.txt`, `after.txt` and `review.txt`. Expect `PRIMARY ... B  112  expected   87.4  excess +14.3 points ... p 0.001108`.
+`worlds` and `realworlds` take a few minutes on four cores, `reply.py` one minute, the rest a few seconds. Expected output is in `worlds.txt`, `counts.txt`,
+`realworlds.txt`, `score.txt`, `after.txt`, `review.txt` and `reply.txt`. Expect `PRIMARY ... B  112  expected   87.4  excess +14.3 points ... p 0.001108`.

@@ -8,7 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-2660 · Type B at the end of a dive](last-tactic.md) | The last feeding buzz of a dive is Type B more often than the motion before it predicts (+14.3 points, p = .0011). With the motion after it known, 5 points remain (p = .068), so the start of the ascent may explain it. Bring raw clicks and depth of tags in neither release. |
+| [T-2660 · Type B at the end of a dive](last-tactic.md) | The last feeding buzz of a dive is Type B more often than the motion before it predicts (+14.3 points, p = .0011). With the motion after it known, 5 points remain (p = .068), and whether that is more than the ascent cannot be resolved with these data. Bring raw clicks and depth of tags in neither release. |
 | [T-2461 · Five minutes before rest](return-to-rest.md) | No onset after 901 other-call marks, but 0/11 versus 1/11 matched. Bring complete records of breaths and confirmed arrivals before departure. |
 | [T-2525 · Changing the end on one tag](hunt-slots.md) | Choose B's comparison hunts before consulting A on independent paired records. |
 | [T-2532 · Sideways speed on the other tag](scan-neighbour.md) | Check the other whale's next 20 seconds on new paired dates with verified clicks and movement. |
