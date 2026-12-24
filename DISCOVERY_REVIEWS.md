@@ -3399,3 +3399,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 *Reviewed 2026-12-23 in [#1962](https://github.com/DenisSergeevitch/whales2human/pull/1962). No discovery changed. [One adjacent exchange](theories/failed/restart-exchange.md) can change two performance checks on reused records. Actual label errors and arrivals remain unverified. No progress check passed.*
 
 *Reviewed 2026-12-23 in [#1967](https://github.com/DenisSergeevitch/whales2human/pull/1967). No discovery changed. [Gulf bend](theories/failed/gulf-bend.md) reversed two seconds from the tag-on difference on one reused date. No listener check passed.*
+*Reviewed 2026-12-23 in [#1972](https://github.com/DenisSergeevitch/whales2human/pull/1972). No discovery changed. [Updating B’s history](theories/failed/buzz-feedback.md) left 46.8% of the small gain in placement on reused records. No verified arrivals or new progress check.*
+

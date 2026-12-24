@@ -18733,6 +18733,41 @@ for r in csv.DictReader(open(sys.argv[1])):
         print(*(r[k] for k in "A a_row B b_row X Y H D".split()))' "$D/placement.csv"
 ```
 
+## Feeding buzzes with changing histories
+
+[T-1972](../theories/failed/buzz-feedback.md) · [Plan](buzz-feedback/plan.md)
+· [Scorer](buzz-feedback/score.py) · [Second calculation](buzz-feedback/check.py)
+
+Use the original [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) files.
+From the checkout root with Python 3.12.16 and curl, run
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 numpy==2.3.5 pandas==3.1.2 xarray==2026.12.0 scipy==1.17.0
+f=Manuscript_mtab_etab.Rd
+curl -fLsS "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$f" -o "$D/$f"
+f=Supplementary_data.Rdata
+curl -fLsS "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+"$P" -IB experiments/buzz-placement/score.py "$D" "$D/placement.csv" > "$D/fixed.txt"
+"$P" -IB experiments/buzz-placement/check.py "$D" "$D/placement.csv" > "$D/joins.txt"
+"$P" -IB experiments/buzz-feedback/score.py "$D" "$D/placement.csv" > "$D/paths.txt"
+tail -10 "$D/paths.txt"
+"$P" -IB experiments/buzz-feedback/check.py "$D" "$D/placement.csv"
+```
+
+The parent checks both digests. No manual matching. Keep outputs outside
+the checkout. Expect 2,874 nominal rows and 76 mixed stretches out of 85.
+See [T-1208](#placing-buzzes-within-a-dive) for case and miss columns.
+Each stretch line in paths.txt gives offset seconds, group, B tag,
+first source row, length, positive minutes and summed H minus D
+placement losses in nats with fixed and changing histories.
+Expect placement shares .814306 and .468025, then `retire majority`.
+The separate nominal check prints ordinary and placement gains
+.001646240 and .000770481, then their ratio .468025 (placement / ordinary).
+
 ## Search time and vertical travel
 
 [T-549 follow-up](../theories/failed/search-travel.md) · [Frozen plan](search-travel-plan.md)
