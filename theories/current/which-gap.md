@@ -74,6 +74,8 @@ If the eastern whales had changed a habit, their longer calls should open with t
 
 **The same habit is ruled out by the plan:** for that the east had to reach 50%. A weaker trace needed p below .05. We get .0499, and with four other random starts .0495 to .0510. **That is on the line, so we call it open.** We had expected 15 to 35% in the east, which held, and under 5% in the west, which did not.
 
+Each length alone, without a vote: five clicks 3.5% in the west and 14.7% in the east (p .015), six clicks 22.2% and 24.5% (p .43), seven clicks 8.3% and 38.1% (p .023, only 11 western calls). So the difference does not show at six.
+
 Where longer eastern calls do open so, they go on differently. The gaps grow step by step, in seven clicks from 30 to 237 ms, and there is no single pause.
 
 ## The same form off Japan
