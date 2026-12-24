@@ -23,6 +23,8 @@ The unmixed panel covers 15 reference pairs, nine represented and ten outsider c
 
 [Calibration on two intervening dates](id-audiocalibrate.md) covers 12 query clips. One clip accounts for all 12 false outsider accepts under the maximum rule.
 
+[Same winning candidate](id-audiofalsewinner.md) does not guarantee identification. Even when both proposed labels are wrong the member ranks higher in 80.61% of comparisons. Omitting January 23 reduces it to 36.68%.
+
 ## Local verification
 
 [Code](id_audioabsent.py) · [Filtering](id-audioabsent-support.csv) · [Maximum disjoint counts](id-audioabsent-capacity.csv) · [Comparisons](id-audioabsent-comparisons.csv) · [Rates and omissions](id-audioabsent-summary.csv). The duration panel includes mixed components. Unmixed additionally excludes any mixed component and #2144 cross-label window endpoint. Use Python 3.11, NumPy 2.4.6 and SciPy 1.17.1. Supply `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)) and [S07](../SOURCES.md#s07-wham-clips) WAV files 1–362 from Paradise et al. and DSWP under `../inputs/S07/`. Save [triples](https://github.com/alitsvin/whales2human/blob/30d757392f5c7cfdbdda9a11001efc344d3a5448/experiments/id-audiolink-triples.csv), [archive screen](https://github.com/alitsvin/whales2human/blob/30d757392f5c7cfdbdda9a11001efc344d3a5448/experiments/id-audioscreen-clips.csv) and [components](https://github.com/alitsvin/whales2human/blob/9b268fb332c15303455960873776184ffd7c496f/experiments/id-audioindependence-components.csv) under `../inputs/` with their original filenames. The packing solver uses a zero relative gap target with numerical residual below 1e−10.

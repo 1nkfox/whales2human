@@ -58,7 +58,7 @@ would distinguish a correct-match advantage from general membership.
 
 [Code](id_audiofalsewinner.py) · [Counts, rates, bounds and exclusions](id-audiofalsewinner-summary.csv)
 
-Use the fixed audioabsent d9db9feeb comparisons, #2141 components
+Use the fixed audioabsent d9db9feeb comparisons, #2534 components
 and #1754 profiles derived from the Dominica Sperm Whale Project
 data via Paradise et al. [S07](../SOURCES.md#s07-wham-clips) and
 Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues).
@@ -66,5 +66,5 @@ The script checks file digests, reproduces the cosine maxima and gaps,
 and verifies shared winners using unit-vector Euclidean distances.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiofalsewinner.py ../inputs ../research-id-audioabsent/experiments/id-audioabsent-comparisons.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiofalsewinner.py ../inputs experiments/id-audioabsent-comparisons.csv
 ```
