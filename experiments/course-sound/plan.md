@@ -34,3 +34,12 @@ A common course of .41 is found in 81% of made-up cases, one of .34 in 57%.
 **Test.** [nose.py](nose.py): in each dive the nose is the direction on the tag along which gravity explains the vertical speed best, and its course comes from the raw axes `A` and `M`. No published angle is used. The same frozen test with these courses. **Known before this run:** the noses explain 61% or more of the vertical speed in every dive, and the published heading is off by 8 degrees or less on average over a dive ([nose-fit.txt](results/nose-fit.txt), no companions compared). So I expect about the same score.
 
 **Rule.** The finding stands if the average is again above 95% of strangers. If not, the page says that it hangs on the published posture.
+
+## Added on 24 December, after the review by @siriusfreak
+
+The [recount](https://github.com/DenisSergeevitch/whales2human/pull/2659) finds the same scores and asks two things of the chance level. Both are answered by [exact.py](exact.py).
+
+1. **No random numbers.** T-1614 draws 10,000 averages of strangers. Summed up in full, the vote needs +.338 and not +.332, and p is .0019 and not .0013. `table` gives every row of the page that way.
+2. **What the strangers do not rule out.** They are whales of other days, so they do not share the day. `moved` keeps the pair and its day and moves the clock of one whale by 30 to 180 minutes either way. **Known before this run,** from the review and from my own trial: the moved pairs give about +.23 on average and p is about .0015. Not known: the forecast of the next two minutes against moved clocks. **Rule:** if it is not above 95% of moved clocks, the page says that this score may be the common course of the day alone.
+
+**Corrections to this plan.** In the vote only Fork is there on two dates, not TBB too. TBB comes twice only with all seven dates. "The choice of dates is not mine to make" claims too much: T-1614 asks for clocks checked with calls that both tags recorded, and photographs are a new kind of check that I let in, knowing the scores.
