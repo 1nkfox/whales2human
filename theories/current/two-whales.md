@@ -38,7 +38,7 @@ recognise the day, since 196 of the 516 codas come from 12 February 2010. Or it 
 | It learned its own codas by heart | Same network, names dealt to the days at random so that there is nothing true to learn, scored on its own codas | 68% to 90%, mean 78%, in ten runs. Always saying the commoner name would give 50% to 65%. The real names gave 99.6% in each of three runs |
 | It recognised the day | Whole days left out | Score .980, against a mean of .485 for shuffled names. By codas 95.0%, against 97.1% when days are split at random |
 | It recognised the year | Learning from other years only (added after the review) | **Partly true.** Score .935, still the best of all ways to deal the names, but only 75% of the codas and 6 of Fingers' 114 on 12 February 2010 |
-| It counts clicks | Prediction from the number of clicks alone, days left out | .9296 against .9798. The plan called timing useless if the gap was .05 or less. It is .0502, which misses that line by .0002, so we do not count it as evidence for timing. Most of the score is *which* coda, not how it is made |
+| It counts clicks | Prediction from the number of clicks alone, days left out | .9296 against .9798. The plan called timing useless if the gap was .05 or less. It is .0501, which misses that line by .0001, so we do not count it as evidence for timing. Most of the score is *which* coda, not how it is made |
 
 The score is the share of codas named right, averaged over days and then over the two whales. That is why .935 can go with 75% of the
 codas: the failures sit on a few large days. As planned, we also shuffled names only between days of one year. None of the other 4,031
@@ -49,7 +49,7 @@ ways did as well (p = .0002).
 23 whale-days on 18 dates. A coda's five nearest neighbours were taken from other dates only.
 
 - **5722:** 285 of 300 codas right. All 13 days at 89% or better.
-- **5727:** 205 of 216 codas right. Its 8 scored days are at 87% or better. The lowest is 4 March 2010, 65 of 75.
+- **5727:** 205 of 216 codas right. The lowest of its 8 scored days is 4 March 2010, 65 of 75, or 86.7%.
 - **No single day carries it.** Without any one date the score stays between .972 and .984.
 - **The rebuilt network** scored .970 on left-out days. Its lowest day is one of four codas, three right.
 
@@ -103,6 +103,8 @@ among them. We do not know the reason.
 - A separate Claude Fable 5.2 agent recounted the main score, the click-count rule and the pair table before publication. It found no
   error in them and two omissions: the effect of the year and the age of 5727. Both are now above. It did not rerun the shuffled
   names, the left-out days of the network, or the checks on invented data.
+- @siriusfreak [recounted this page](https://github.com/DenisSergeevitch/whales2human/pull/2635#issuecomment-8036890311) and corrected two
+  roundings on it. The network and the invented-data checks were not part of that recount.
 - Our first run rounded too coarsely and printed one impossible p of 0. It was fixed, and the score and the checks on invented data were run again. No conclusion changed.
 
 ## Closest results
