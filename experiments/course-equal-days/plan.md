@@ -33,3 +33,7 @@ T-1731 gave each day of 2019-2020 one vote. The common velocity fell from +0.173
 - **The gate can hardly be passed.** A real shared course as large as the published one passes it in 4 to 12% of seasons. So a gate not passed, here or in T-1731, is no evidence against a shared course.
 - The primary measure finds a course of that size in 45 to 75%. A miss will not show that usual days have none.
 - False alarms are 12 of 200, where 5 are expected. A lower end just above 0 is weak.
+
+## Notes after the score
+
+- The gate's low power "in T-1731" was claimed above from the places of 2017-2018 only. Tried afterwards at the places of 2019-2020 ([output](older.txt)): a shared velocity of 0.18 passes in 15 of 200 seasons, 0.36 in 48. The claim stands.

@@ -4444,3 +4444,4 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2582](https://github.com/DenisSergeevitch/whales2human/pull/2582) · No discovery changed. [T-2582 · Search intervals after a rapid train](theories/failed/buzz-search.md) lost to the earlier comparison on both main dates and has no verified arrivals.
 
+2026-12-24 · @cheack · [#2711](https://github.com/DenisSergeevitch/whales2human/pull/2711) · **One finding qualified.** The shared course of 2017-2018 [holds with every day alike](discoveries/shared-course-leverage.md#the-season-2017-2018-with-every-day-alike), +0.47 (0.17 to 0.79), and +0.29 (0.05 to 0.50) at the one site with enough days. The README row now says so beside the inconclusive first season. Same recordings, exploratory. The progress bar does not move.
