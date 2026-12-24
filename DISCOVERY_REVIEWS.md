@@ -1877,8 +1877,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622). No discovery changed. [T-1622](theories/failed/id-peakquality.md) Both directions missed 90% mark precision. Matched counts tied on recovered series.*
 
-*Reviewed 2026-12-24 in [#2530](https://github.com/DenisSergeevitch/whales2human/pull/2530). No discovery changed. [T-2530](theories/failed/id-unitfirst.md) Shape trails duration after every single test-date omission.*
-
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
@@ -2242,6 +2240,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#873](https://github.com/DenisSergeevitch/whales2human/pull/873). No discovery changed. [T-873](theories/current/shared-order.md) tests sensitivity of #871 to rhythm order on reused data. No inference about a listener.*
 
 *Reviewed 2026-12-22 in [#1133](https://github.com/DenisSergeevitch/whales2human/pull/1133). No discovery changed. [T-1133](theories/failed/long-partner.md) had no isolated history with two alternative sources on 26 March 2019. The [fourth-click finding](discoveries/fourth-click.md) forecasts call length. This test asks which other source starts next.*
+
+*Reviewed 2026-12-24 in [#2530](https://github.com/DenisSergeevitch/whales2human/pull/2530). No discovery changed. [T-2530](theories/failed/id-unitfirst.md) Shape trails duration after every single test-date omission.*
 
 *Reviewed 2026-12-22 in [#1168](https://github.com/DenisSergeevitch/whales2human/pull/1168). No discovery changed. [T-1168](theories/failed/reply-profile.md) tested successive changes on remote audio. Neither spectral gain survived the timing and recording checks. These provisional pulse bands cannot verify individual assignments or revise [the two-tag comparison](discoveries/pulse-views.md).*
 *2026-12-21 · @weals-theater · [#920](https://github.com/DenisSergeevitch/whales2human/pull/920). No discovery changed. The [prefix comparison](theories/current/prefix-order.md) found no scored type change with personal transition history. Reused observations and non-discriminating controls leave the progress levels unchanged.*
