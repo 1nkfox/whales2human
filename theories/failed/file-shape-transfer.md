@@ -22,9 +22,15 @@ A displaced interior mark changes its two neighboring gaps in opposite direction
 
 ## Selection and timing
 
-The 5,291 catalogue codas included 1,755 other lengths. We excluded 14 exact repeat-vector copies before excluding 234 flagged calls. All remaining four-click rows had valid metadata and positive gaps. Among 3,288 clean codas in 323 files across 115 visits, 78 of 588 file pairs had sufficient shared types. The test used 1,179 codas in 68 files across 22 visits. Of the 78 pairs, 63 drew each prediction from just one other type. Median differences can be noisy in sparse cells. The published types use the same gap data, and selection for clean recognized types limits the result to these calls. The date bootstrap describes variation under the registered sampling procedure on reused encounters. Repeated whales and the choice of project questions can affect broader uncertainty.
+The 5,291 catalogue codas included 1,755 other lengths. We excluded 14 exact repeat-vector copies before excluding 234 flagged calls. All remaining four-click rows had valid metadata and positive gaps. The 3,288 clean codas came from 323 files across 115 visits. Counting every unordered pair of files within each visit gave 588 pairs before the shared-type screen. Of these, 78 had at least two shared types with at least two calls per type in each file. The test used 1,179 codas in 68 files across 22 visits. Of the 78 pairs, 63 drew each prediction from just one other type. Median differences can be noisy in sparse cells. The published types use the same gap data, and selection for clean recognized types limits the result to these calls. The date bootstrap describes variation under the registered sampling procedure on reused encounters. Repeated whales and the choice of project questions can affect broader uncertainty.
 
 The fourth annotated click completes each vector. There is no elapsed clock between files and no claim about which call came first, caller identity, hearing or behavior. Holding area and visit fixed limits geographical composition shifts between comparison groups. Local conditions and the mix of recorded animals can still differ between files. This failure does not establish clock scaling or rule out shape changes under a different model. A direct check needs calibrated recordings of independently identified callers and a second set of blind click marks.
+
+## Reproducing the date interval
+
+The scorer orders the 22 daily gains by calendar date and initializes Python’s `random.Random(1882)` once. Each of 10,000 replicates averages 22 gains sampled with replacement by calling `rng.randrange(22)` once per draw. The endpoints are the 250th and 9,750th sorted replicate means, counting from one.
+
+The [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2512#pullrequestreview-6494806119) reproduced the published interval with this draw order. Using `rng.choices` instead gave −0.02272 to +0.00415. Both upper limits fall below 0.005. The draw call clarifies the implementation after scoring. The planned comparison and decision rule are unchanged.
 
 ## Replay
 
