@@ -2223,6 +2223,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-24 in [#2522](https://github.com/DenisSergeevitch/whales2human/pull/2522). No discovery changed. [T-2522](theories/failed/id-paircoverage.md) The two labels never share a test date and duration hits only one name.*
 
+*Reviewed 2026-12-24 in [#2523](https://github.com/DenisSergeevitch/whales2human/pull/2523). No discovery changed. [T-2523](theories/failed/id-sightfilter.md) All 47 lost hits occur with one remaining candidate. Day-end photographs may inform the original annotations.*
+
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
 *Reviewed 2026-12-23 in [#2165](https://github.com/DenisSergeevitch/whales2human/pull/2165). No discovery changed. [T-2165](theories/failed/id-partialstream.md) False continuations exceeded the 10% limit.*
