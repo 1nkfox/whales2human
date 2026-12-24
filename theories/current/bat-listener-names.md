@@ -2,7 +2,9 @@
 
 **The difference is there on new animals and under a stricter test.** We took two calls of one fruit bat to two different partners, in the same situation, at the same microphone, within the same hour. A program that had never heard that night put the pair the right way round in **56.8%** of cases, against 50% by chance (p = .001; 51.8 to 61.7% over the nine callers).
 
-**It is not shown to be a name, for two reasons.** Calls to a bat also sound a little like that bat (58.7% against 50%, p = .001). By our rule that ends the talk about names. And the difference is **not seen in calls less than two minutes apart** (51.9%, p = .24; a check chosen after the score). It comes from calls further apart. A name should be there at any distance, so something that changes slowly and goes with the partner is still a possible cause.
+**It is not shown to be a name.** Calls to a bat also sound a little like that bat (58.7% against 50%, p = .001). By our rule that ends the talk about names.
+
+**In calls less than two minutes apart it depends on what is measured.** Our 80 sound measures of the first 200 ms do not separate such pairs (51.9%, p = .24). The length and the number of pieces of the whole call do: 60.0%, p = .001, all nine callers above one half. @DenisSergeevitch [found this in review](https://github.com/DenisSergeevitch/whales2human/pull/2675#pullrequestreview-6498573863). We had written that close calls show no difference, and that was wrong. A partner that answers could add pieces, so this is no name either. All of this was chosen after the score.
 
 **For whales nothing is shown.** The lesson is for the method: a common kind of test says "name" in made-up worlds where there is none.
 
@@ -32,15 +34,33 @@ A coda meant for one whale would be the clearest sign of a message. Before looki
 
 The rule for test 1 was yes at p ≤ .05, also without the strongest caller and not explained by the background. **Yes.** Eight of nine callers lie above one half, one (208, the fewest calls) below.
 
+**Neighbouring runs.** In the real table two runs in a row always go to different partners. When the partners are dealt again with that kept, the p values are .001, .014, .025 and .001 for tests 1 to 4.
+
 Tests 2 and 3 would speak for a name, one shared by callers and one that travels between situations. Both are a yes by the plan's rule. **We do not count them, because test 4 is also a yes.** The plan said that this takes the word "name" off the table, as likeness to the partner's voice would give a yes in 2 and 3 too. Both also hang on one caller.
 
 **Loudness is not the reason.** A bat may sit nearer to the microphone with one partner. Loudness alone gives 51.4% (p = .24), and the sound with loudness taken out 56.0% (p = .002).
 
 **The known numbers come out again.** With the authors' kind of test one adult female is right in 80%; the outside rebuild had 79%. On the young bats the mean is 56.5% over 12 cases, and 60.5% in the sleeping cluster, against 66% in the paper.
 
-## Not seen in calls close together
+## Calls close together: the sound of the first 200 ms does not differ, the shape of the whole call does
 
-Found by the second agent after the score, with the first cut it tried, two minutes.
+**The shape of the call.** Four numbers from the authors' own table, which we had not used, went through the same strict test: voice in all, number of pieces, length of the first piece, time before it. @DenisSergeevitch [did this first](https://github.com/DenisSergeevitch/whales2human/pull/2675#pullrequestreview-6498573863) and got 62.5% under two minutes, and 60.4% from the number of pieces alone. [Our run](../../experiments/bat-listener-names/shape.txt) differs a little in how the numbers are scaled:
+
+| Pairs under 2 minutes apart | Right | Chance, neighbouring runs kept different | p |
+| --- | ---: | ---: | ---: |
+| **All four numbers** | **60.0%** | 51.3% | **.001** (.005 without the strongest caller) |
+| Voice in all, alone | 59.6% | 51.7% | .001 |
+| Number of pieces, alone | 59.2% | 51.2% | .001 |
+| First piece, alone | 54.5% | 50.3% | .064 |
+| Time before it, alone | 51.6% | 50.1% | .26 |
+| All four, place in the run and in the block taken out | 59.3% | 51.2% | .001 |
+| Our 80 sound measures | 51.9% | 49.5% | .18 |
+
+- **It is as strong in pairs further apart** (59.7%), so here nothing depends on the minutes.
+- **Why we missed it.** We read only the first 200 ms of voice. Our check of length stopped there too.
+- **What it can mean.** The caller may squeal longer at one partner than at another. Or the partner answers, and its voice adds pieces. These labels cannot tell the two apart.
+
+**The sound of the first 200 ms.** Found by the second agent after the score, with the first cut it tried, two minutes.
 
 | Time between the two calls | Pairs | Right | p |
 | --- | ---: | ---: | ---: |
@@ -51,9 +71,9 @@ Found by the second agent after the score, with the first cut it tried, two minu
 - **This is hardly chance.** We planted signs that are there at any distance, in two sizes near the published one. In the second agent's 100 tries each, the near pairs came out as low as the real ones in 4 and 1. In our 200 tries each, a step as large as the real one came up in 1 and 3.
 - **The two minutes were not a lucky cut.** We tried 1, 2, 3 and 5 minutes and took the largest step in each try: as large as the real one in 3 and 4 of 200. Without any cut, pairs are more often right the longer the time between them, more so than in all but 6 and 4 of 200 tries ([output](../../experiments/bat-listener-names/gap.txt)).
 - **The place of the step is not sure.** Under one minute the share is 55.0% (p = .075), under three 53.8% (p = .06), under five 55.1% (p = .01).
-- **Loudness, order in the block, time and length do not explain it.** With them taken out the shares are 51.8% under two minutes and 57.2% above.
+- **Loudness, order in the block, time and length of these 200 ms do not explain it.** With them taken out the shares are 51.8% under two minutes and 57.2% above.
 
-Two readings are open. The caller's state may change over minutes and go with the partner. Or, when a bat squabbles with two others at once, it may be less sure whom each call was meant for, and that would hide a true sign. We cannot tell which. So "everything else was kept" would be too strong: inside a block, the minutes were not.
+Two readings are open. The caller's state may change over minutes and go with the partner. Or, when a bat squabbles with two others at once, it may be less sure whom each call was meant for, and that would hide a true sign. We cannot tell which. The shape of the call speaks against the second, because it does separate close pairs. So "everything else was kept" would be too strong: inside a block, the minutes were not.
 
 ## Why the usual test is not enough
 
@@ -100,18 +120,18 @@ Other checks. Order, pauses and length of the calls differ by partner too (55.3%
 
 ## What it means for a search for addressed codas
 
-One would need a table in which the caller *and* the one addressed are both sure for each coda. We know of none: a tag shows who wore it and who may have heard, not who was meant. The same whale must address two or more partners within the same hour and situation, many times. Here a sign of the published size was found in 40 of 40 tries with 979 such blocks, 22 of 40 with 501 and 4 of 40 with 246. That is with nine callers of three to seven partners each. Codas may need more or fewer, but not a few dozen. Partners must be dealt again inside caller, situation and hour. Calls a minute apart must show the sign as well as calls half an hour apart. And the partner's voice must be checked first: codas often overlap, so a coda "to B" can hold clicks of B.
+One would need a table in which the caller *and* the one addressed are both sure for each coda. We know of none: a tag shows who wore it and who may have heard, not who was meant. The same whale must address two or more partners within the same hour and situation, many times. Here a sign of the published size was found in 40 of 40 tries with 979 such blocks, 22 of 40 with 501 and 4 of 40 with 246. That is with nine callers of three to seven partners each. Codas may need more or fewer, but not a few dozen. Partners must be dealt again inside caller, situation and hour. Calls a minute apart must show the sign as well as calls half an hour apart, and the whole call must be measured, not only its beginning. And the partner's voice must be checked first: codas often overlap, so a coda "to B" can hold clicks of B.
 
 ## Limits
 
-- **A slow change inside the hour is not ruled out**, see above.
+- **A slow change inside the hour is not ruled out** for the sound measures, see above.
 - **A difference is not a message.** A bat may squeal otherwise at a rough partner than at a mild one. Whether the listener hears a difference was not asked.
 - Of 17,144 sure calls 5,147 have a call to another partner close by, and 3,256 of these were read. In 62% of all labels caller or partner was not sure.
-- Young bats, mostly squabbles in the sleeping cluster. Only the first 200 ms of voice were read.
+- Young bats, mostly squabbles in the sleeping cluster. Only the first 200 ms of voice were read as sound.
 - **Two groups of five bats give 867 of the 979 blocks** (treatments 16 and 17). The other three groups decide nothing alone (112 blocks, 48.4%, chance spread 8.5 points).
 - Five of the nine callers spent their first weeks alone with their mother, apart from the colony. They give 58.2% (p = .002), the four raised in the colony 55.1% (p = .058).
 - We knew the result on adult females. The young bats were not scored before the plan was public.
-- One agent did the study and another of the same model checked it. Its own program, written from the plan, gives the same calls and the same 56.8%, from the stored sound measures. It did not read the sound again. No person has checked it.
+- One agent did the study and another of the same model checked it. Its own program, written from the plan, gives the same calls and the same 56.8%, from the stored sound measures. It did not read the sound again. @DenisSergeevitch rebuilt the choice of calls from the two label files and gets the same numbers. For a recount of the 56.8% the [measures of every call](../../experiments/bat-listener-names/measures) are now in the folder.
 - Some constants of the program are not in the plan. They are listed in the [replay notes](../../experiments/bat-listener-names/README.md#constants-the-plan-leaves-out). Those that were changed made no difference: 55.5 to 57.3%.
 - The authors were not asked.
 
@@ -123,4 +143,5 @@ One would need a table in which the caller *and* the one addressed are both sure
 
 - The first version said "minutes apart" and that all else was kept. The table by time between calls is new, and the claim is narrower.
 - It gave the partner's voice in the recordings as a fact. Only a likeness is shown, with three possible reasons.
+- **After [the review](https://github.com/DenisSergeevitch/whales2human/pull/2675#pullrequestreview-6498573863) by @DenisSergeevitch:** "calls close together show no difference" is withdrawn. It holds for our sound measures only. New: the four numbers of the whole call, the dealing that keeps neighbouring runs different for all tests, and the table of measures.
 - New: the split by callers, the interval, the loudness check, the two groups and the bats raised apart.

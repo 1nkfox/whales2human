@@ -23,6 +23,14 @@ python3 -I check.py $DATA young.csv young.npz                # check.txt, by a s
 python3 -I gap.py young.csv young.npz                        # gap.txt, how sure the lack in near pairs is, 1 to 2 minutes
 ```
 
+After the review by @DenisSergeevitch:
+
+```sh
+python3 -I shape.py $DATA young.csv young.npz                # shape.txt, 2 minutes: length and pieces of the whole call, neighbouring runs kept different
+python3 -I measures.py write young.csv young.npz measures    # the 83 numbers of each call, already in the folder
+python3 -I measures.py score young.csv measures              # measures.txt: 0.5679 from the table, no sound needed
+```
+
 `read_sound.py` names recordings the server refused; read those again before scoring. In our run 12 were read in a second pass. `calibrate` was run part by part (`size`, `power:0.05,0.06`, `false`, `travel`, `echo`), each with its own random start, so one run of all parts gives slightly other counts.
 
 **Labels in `score.txt`.** The program prints "not shown" for tests 2 and 3 because it asks of every test that it also holds without the strongest caller. The plan asks that of test 1 only. By the plan's rule, p ≤ .05, both are a yes (.013 and .028). The page says why they are not counted.

@@ -59,5 +59,5 @@ To clear the intake gate and unblind the frozen `P` vs `Q` two-recipient crossov
 [T-2675](bat-listener-names.md) tried this kind of test on fruit bats, where the one addressed is noted for each call. Three points for Stage B:
 
 - **Keep the hour.** In made-up worlds where partners only change by night, bout, hour or place, a published kind of test finds a "name" in 19 to 39 of 40.
-- **Check the companion's own voice in the call**, and compare calls close in time with calls far apart. Both stopped the bat result from counting as a name.
+- **Check the companion's own voice in the call.** A likeness to it stopped the bat result from counting as a name. Compare calls close in time with calls far apart, and measure the whole call: the first 200 ms showed nothing in close pairs, length and number of pieces did.
 - **Many cases are needed.** A sign of the published size was found in 40 of 40 tries with 979 blocks of calls to two partners, in 22 of 40 with 501 and in 4 of 40 with 246. These numbers are for bats and may differ for codas.

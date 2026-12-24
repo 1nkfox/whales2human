@@ -51163,6 +51163,8 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python3 -I experiments/bat-listener-names/bat_names.py score young.csv young.npz        # score.txt, 15 seconds
 python3 -I experiments/bat-listener-names/check.py "$DATA" young.csv young.npz          # check.txt, 4 minutes
 python3 -I experiments/bat-listener-names/gap.py young.csv young.npz                    # gap.txt, 1 to 2 minutes
+python3 -I experiments/bat-listener-names/shape.py "$DATA" young.csv young.npz          # shape.txt, 2 minutes, length and pieces of the whole call
+python3 -I experiments/bat-listener-names/measures.py score young.csv experiments/bat-listener-names/measures   # measures.txt, 0.5679 without any sound
 ```
 
 Expect `1 STRICT TEST: share right 0.5679, chance 0.4997 (sd 0.0202), p 0.0010`, `4 THE LISTENER'S OWN VOICE IN THE CALL: share right 0.5867` and, from the check, 0.5186 for pairs 0 to 120 s apart. Fixed seeds, no manual step.
