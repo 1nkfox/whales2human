@@ -49799,6 +49799,35 @@ Brier scores.
 A post-score case audit is in the [failed-theory page](../theories/failed/w01-listener-start.md#case-audit-after-the-score).
 It does not change the frozen verdict.
 
+## W01 Focal cue and the wearer's next start
+
+[T-2553](../theories/failed/w01-focal-listener.md) uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV. Both scripts
+check SHA-256 and use only the Python standard library. From the
+repository root:
+
+```sh
+python3 -I experiments/w01_focal_listener.py "$D/S19A/retagged.csv"
+python3 -I experiments/w01_focal_listener_check.py "$D/S19A/retagged.csv"
+python3 -I experiments/w01_focal_listener.py "$D/S19A/retagged.csv" --review
+```
+
+The [plan](w01-focal-listener-plan.md) was frozen at `f5e17af37` before
+any wearer latency was computed. Expect 329 disputed non-wearer calls,
+36 trigger opportunities and 421 peer opportunities, then 17 scored
+triggers and 112 scored peers. Descriptive equal-date gain **−0.02164**
+on five scored dates, shuffle *p* 1.000, matched peer-minus-trigger
+**+0.22861**, bound −0.01095, verdict `evidence gap`. Later dates have
+0 scored triggers. The checker reprints the same counts, date MAEs and
+matched sign. After review, applying the disputed-credit screen to
+wearer codas as well leaves 16 scored triggers, 103 scored peers and
+gain −0.02254. The `--review` command also checks the 15 distinct
+peer starts behind 112 windows. One of 11 matched-start omissions
+reverses the descriptive contrast to −0.13171. Requiring likely tag
+attachment with the [T-1632 table](behaviour-labels/deployments.csv)
+leaves 13/85 or 12/76 with both roles screened. The evidence-gap
+verdict is unchanged.
+
 ### W01 pre-confirmation selection audit (#1915)
 
 [Plan](w01-preconfirmation-plan.md) · [result](w01-preconfirmation.md) · [T-463](../theories/failed/w01-listener-start.md#pre-confirmation-selection-audit).
