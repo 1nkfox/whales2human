@@ -36,7 +36,7 @@ We had read the paper, so we knew how the herd moves after calls on average. We 
 
 p is the share of made-up studies that show at least as much. The planned "yes" needed p ≤ .05, more than before the call, and the same without the heaviest date. None of the three was met. "No" needed the top of the range to stay under 10 m. It is 4.2 m.
 
-Of 60 first calls, 15 could not be used: the caller had no known place, stood within 5 m of the herd's middle, or too few companions were placed.
+Of 60 first calls, 15 could not be used: the caller had no known place, stood within 5 m of the herd's middle, or fewer than 8 companions had a known place from 5 minutes before to 2 minutes after.
 
 | Date in September 2015 | Calls | Came, m | Expected, m |
 | --- | ---: | ---: | ---: |
