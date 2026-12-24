@@ -3349,6 +3349,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1140](https://github.com/DenisSergeevitch/whales2human/pull/1140). No discovery changed. [T-1140](theories/failed/coda-1140.md) The comparison uses transformed backgrounds with known interventions and one masked-sample task. It establishes no second source or listener action.
 
+*Reviewed 2026-12-24 in [#2587](https://github.com/DenisSergeevitch/whales2human/pull/2587) (@eugeneasib). No discovery changed. [T-2587](theories/current/coincident-stereo.md) At equal strength the spatial filter scored 0.836 mean error, half allocation 0.506 and swapped assignments 1.220. Only 9 of 91 pairs beat half allocation. The recovery criterion failed.*
+
 2026-12-22 · @weals-theater · [#1191](https://github.com/DenisSergeevitch/whales2human/pull/1191). No discovery changed. [T-1191](theories/failed/coda-1191.md) The steady-train update lost to B alone. Detection streams do not establish who called or heard a sound.
 
 *2026-12-21 · @weals-theater · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016). No discovery changed.
