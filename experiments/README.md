@@ -257,6 +257,19 @@ python3 -I experiments/s429c-paired-pause-synchrony/check.py --data-dir "$D" --s
 
 Expect `VERDICT: NOT_SUPPORTED`, `8,235` bins (`8` dates, incl. `2,373` from sonar-exposed `sw19_241`), primary `pause_A(k)` `+0.309%` (`p_date=0.2578`, `p_shift=0.1756`), concurrent `k+1` `+1.000%` (`p_date=0.1875`), strictly-future `k+2` `+0.954%` (`p_date=0.0703`), post hoc excl. `sw19_241` (`5,862` bins, 7 dates): `-0.019%` / `+0.127%` / `+0.126%`, and `check.py PASSED` (`7` evaluations, max abs diff `2.154e-14 < 1e-9`).
 
+## T-2680 · Within-bout coda tempo drift and inter-coda gap coupling on single wearers (S19A)
+
+[Results](../theories/failed/coda-bout-tempo-drift.md) · [Plan](coda-bout-tempo-drift/plan.md) · [Scorer](coda-bout-tempo-drift/score.py) · [Independent stdlib check](coda-bout-tempo-drift/check.py).
+Requires Python 3.11+ with NumPy (`score.py`) and pure Python stdlib (`check.py`), plus pinned external `S19A.csv` and `DominicaCodas.csv` in `$D`:
+
+```sh
+python3 -I experiments/coda-bout-tempo-drift/score.py --self-test
+python3 -I experiments/coda-bout-tempo-drift/score.py --data-dir "$D" --json-out "$D/t2680.json"
+python3 -I experiments/coda-bout-tempo-drift/check.py --data-dir "$D" --score-json "$D/t2680.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, `84` bouts / `834` codas (`14` dates, after post-scoring `DD-MM-YYYY` fix and excluding both copies of cross-tag duplicates), `P1` `b_date=+0.0120` (`p_date=0.4570`, `p_perm=0.0819`), `P2` `rel=+2.481%` (pooled `+0.304%`, `p_date=0.8567`, `p_shift=0.0319`), `G2` (`dt<=10s`) `P2` `-6.087%` (`7/14` dates), and `check.py PASSED` (`7` evaluations, max abs diff `1.048e-13 < 1e-9`).
+
 ## T-34 · One duration per call
 
 [Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).

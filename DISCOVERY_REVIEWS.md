@@ -4618,3 +4618,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2679](https://github.com/DenisSergeevitch/whales2human/pull/2679) · No discovery changed and the progress bar is unchanged. [Companion's 30 s foraging pause](theories/failed/s429c-paired-pause-synchrony.md): `NOT_SUPPORTED` exploratory reuse of [T-429 next-click](theories/failed/next-click.md) on `8` paired `S429C` dates (`+0.309%`, 95% CI `[−0.304%, +0.971%]`, `p_date = 0.2578`; `−0.019%` without sonar-exposed `sw19_241`).
 
+2026-12-24 · [#2680](https://github.com/DenisSergeevitch/whales2human/pull/2680) · No discovery changed and the progress bar is unchanged. [Within-bout coda tempo drift and inter-coda gap coupling](theories/failed/coda-bout-tempo-drift.md): `NOT_SUPPORTED` across `14` reused `S19A` dates after post-scoring date/duplicate correction (`P1` `+0.0120`, `p_date = 0.4570`; `P2` `+2.481%`, `p_date = 0.8567`; tight-bout lead withdrawn at `−6.087%`); Stage 2 single-wearer negative result with no listener claim.
+
