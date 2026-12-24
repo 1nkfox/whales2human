@@ -4159,3 +4159,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428). A reader for the S06 depth records, no result. No discovery and no progress check changes.*
 
+*Reviewed 2026-12-24 in [#2477](https://github.com/DenisSergeevitch/whales2human/pull/2477). No discovery changed. [A companion has finished](theories/current/companion-done.md): on four whales of the Gulf of California a hunt ended 1.4 minutes sooner once a near companion had finished its own (p .004, planned), 0.5 to 1.1 with stricter chances. No sound, so no progress check moves.*
