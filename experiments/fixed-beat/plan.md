@@ -19,3 +19,7 @@ Written on 2026-12-24 by an AI coding agent under the direction of @boris-timofe
 **The strongest rival.** A body in water with a tag on it can ring after a knock. Then the later swings say nothing about the heart, and they would keep their time at any rate. This test cannot exclude it. Against it: a ringing that starts from one knock dies away, while the third and fourth second of the blue whale's beat hold swings as large as the first. A second look is planned if the vote is "fixed": the later half of the curve, set against the first half, beat by beat. If it only rings, the second half is as strong as the first asks for.
 
 **Units.** Two whales of two species, one record each. This describes these two and proves nothing about whales in general.
+
+---
+
+**Note of 2026-12-24, after the score.** "At depth" was wrong for the blue whale. It rested in ten dives to 20 to 30 m, as the paper says.

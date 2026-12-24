@@ -1,6 +1,6 @@
-# T-2464 · The heartbeat of a diving blue whale keeps its length when the heart slows
+# T-2464 · The heartbeat of a resting blue whale keeps its length when the heart slows
 
-**In one blue whale the push of each heartbeat runs through the same swings at the same moments, whether the next beat is 8 or 13 seconds away.** When the heart had been beating 40% more slowly for two minutes, the four-second curve was longer by 0.4% (95% 0.0 to 0.8). Rules that hold for people and for bears over the year would ask for 12 to 18%. We looked at this without a plan, in an open record. **Then we foretold the same for a killer whale with an electrocardiogram. That vote is undecided,** and it leans the other way: +0.24 (+0.07 to +0.83) on a scale where 0 is a fixed beat and people have .2 to .5. So a fixed beat is shown for one whale in one dive bout, at 5 to 8 beats a minute. It is no rule for whales.
+**In one blue whale the push of each heartbeat runs through the same swings at the same moments, whether the next beat is 8 or 13 seconds away.** When the heart had been beating 40% more slowly for two minutes, the four-second curve was longer by 0.4% (95% 0.0 to 0.8). Rules that hold for people and for bears over the year would ask for 12 to 18%. We looked at this without a plan, in an open record. **Then we foretold the same for a killer whale with an electrocardiogram. That vote is undecided,** and it leans the other way: +0.24 (+0.07 to +0.83) on a scale where 0 is a fixed beat and people have .2 to .5. So a fixed beat is shown for one whale, resting under water in ten dives to 20 to 30 m, at 5 to 8 beats a minute. It is no rule for whales.
 
 2026-12-24 · exploratory in one whale, planned test in a second undecided · @boris-timofeenko · [#2464](https://github.com/DenisSergeevitch/whales2human/pull/2464) · near [T-1773](sleeping-heart.md) · [Plan](../../experiments/fixed-beat/plan.md) in [f5007ff](https://github.com/boris-timofeenko/whales2human/commit/f5007ffd378e5c3d2829a3a8ab1f9b88d9780fb9), after the blue whale and before the timing of the killer whale · [Output](../../experiments/fixed-beat/results/)
 
@@ -12,7 +12,7 @@ When a human heart slows, each contraction lasts longer. The whale slows its hea
 
 ## The blue whale
 
-385 beats while the whale kept still at depth, found and aligned by us, .3 to 6 Hz, three axes.
+The whale rested, in ten dives to 20 to 30 m with breaths between. *(A first version called it deep diving. The paper says otherwise, and so does the depth in the file.)* 385 beats while it kept still, found and aligned by us, .3 to 6 Hz, three axes.
 
 | Compared | Gap between beats | Stretch of the whole curve | Asked for by Fridericia's and Bazett's rules |
 | --- | --- | ---: | ---: |
@@ -26,7 +26,7 @@ The second row matters most, since a heart needs minutes to fit its beat to a ne
 
 Corky, in human care, wore a tag and an electrocardiogram. Its authors marked the beats on the electrocardiogram, so nothing in the movement was used to find them. We compared 132 beats after gaps of 0.90 s with 128 after 1.29 s.
 
-**The vote: exponent +0.24 (+0.07 to +0.83), undecided.** We had expected a fixed beat, with an upper end below .15. In ten of twelve choices of band and share of beats, the one of the vote among them, it is +0.16 to +0.39 (`killer_more.py`). That is about what the time of throwing out blood does in people. The heart of this whale beat at 47 to 67 a minute near the surface, some ten times faster than that of the blue whale at depth. Two readings fit: the beat stretches at common rates and stops doing so in the slow heart of a dive, or the two species or animals differ.
+**The vote: exponent +0.24 (+0.07 to +0.83), undecided.** We had expected a fixed beat, with an upper end below .15. In ten of twelve choices of band and share of beats, the one of the vote among them, it is +0.16 to +0.39 (`killer_more.py`). That is about what the time of throwing out blood does in people. The heart of this whale beat at 47 to 67 a minute near the surface, some ten times faster than that of the blue whale under water. Two readings fit: the beat stretches at common rates and stops doing so in the slow heart of a whale that holds its breath, or the two species or animals differ.
 
 ## Could it be ringing?
 
@@ -53,7 +53,7 @@ A search of the literature by an agent, one evening, mostly in abstracts. We fou
 
 ## Limits
 
-- **One blue whale, two hours.** All its beats come from its deep, still phases.
+- **One blue whale, two hours.** All its beats come from still phases of ten resting dives, 35 m at the deepest.
 - The gaps change with the phase of the dive, so depth and rate cannot be told apart.
 - The motionless stretches were chosen by the authors by eye. The beats were found by our program.
 - In the killer whale the two clocks differ by about .6 s, and we let the fit choose the shift.
