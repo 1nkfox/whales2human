@@ -2065,6 +2065,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2207 · Deleting whole recording components from the verifier](id-blockinfluence.md)
+
 [T-2235 · Closer program agreement left false train links after transfer](id-spacingtransfer.md)
 
 [T-2194 · Timing did not improve seven-mark selection](id-partitiontempo.md)
@@ -2304,6 +2306,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1205 · Linking events across receivers](id-tracks.md)
 
 [T-1077 · Expanding the adult rhythm reference](rhythm-stability.md)
+
+[T-2208 · One exchanged label pair affected more decisions after refitting](id-labelswap.md)
 
 [T-2242 · Removing a losing candidate changed 62 of 488 chronological decisions](id-competitionload.md)
 
