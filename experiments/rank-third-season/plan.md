@@ -45,3 +45,5 @@ We expect support, because the plain score is known. Support would add a season 
 - **8 kHz should weaken a rank and not remove it.** With speeds that agree at .65, as measured for the thinned recordings, and ranges off by 0 to 30%, the season 2019-2020 falls from -0.44 to between -0.30 and -0.24, with an sd of .10. The loss in the trial was larger than this explains. We do not know why.
 
 *Corrected before the score: the false-alarm counts first read 24 and 12. The program went through the days in a changing order, so its draws did not repeat. The order is fixed now. No rule changed.*
+
+**Correction after the score, 24 December 2026.** The title and the two paragraphs on what was seen are wrong in one point. The plain score *was* reported: @abarsegov gives it as -0.39 (-0.63 to -0.25) in the [weak points of T-1522](../../discoveries/group-keeps-course.md#weak-points) and says that it is not counted. We searched for "side by side" and missed "side-by-side". Our apologies to the author. The text above stays as it was frozen. No rule and no number depends on it.

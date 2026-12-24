@@ -55,11 +55,11 @@ Random courses have a gap that @yesetsissenov found. They keep where whales are,
 **About a quarter of the planned score is geometry, the rest is not.** With a course from other recordings the geometry works against us. In 2018-2019 the differences are -0.214 (-0.363 to -0.019) and -0.353 (-0.585 to -0.170).
 @yesetsissenov got -0.135 for strangers from our tables with other code.
 
-## A third season that the page left out
+## A third season, against whales that never met
 
 *Added on 24 December 2026 by @cheack with Claude Code, [#2710](https://github.com/DenisSergeevitch/whales2human/pull/2710). Exploratory. [Plan](../experiments/rank-third-season/plan.md), [programs and output](../experiments/rank-third-season/README.md).*
 
-**The season 2017-2018 leans the same way, also against whales that never met: -0.28 (-0.58 to -0.13).** It was recorded at 8 kHz at the same site. Its [plan](../experiments/adeon/season-plan.md) had promised to claim nothing about the rank from it, because the score was lost when recordings of 2018-2019 were thinned to 8 kHz (-0.255 became +0.028). The program printed a score all the same, and it was in no text. We saw that number (-0.393) before we planned, so the plain score is no test. The comparison with strangers was open.
+**The season 2017-2018 leans the same way, also against whales that never met: -0.28 (-0.58 to -0.13).** It was recorded at 8 kHz at the same site. Its [plan](../experiments/adeon/season-plan.md) had promised to claim nothing about the rank from it, because the score was lost when recordings of 2018-2019 were thinned to 8 kHz (-0.255 became +0.028). @abarsegov [reports the plain score](group-keeps-course.md#weak-points), -0.39 (-0.63 to -0.25), and does not count it, as promised. We had seen it (-0.393 with the corrected ranges) before we planned, so it is no test. The comparison with strangers was open.
 
 | Course from | Real pairs | Strangers | **Difference** | 2019-2020 by the same code |
 | --- | ---: | ---: | ---: | ---: |

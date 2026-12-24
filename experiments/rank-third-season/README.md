@@ -1,6 +1,6 @@
 # The side-by-side rank in the season 2017-2018
 
-[Result](../../discoveries/side-by-side.md#a-third-season-that-the-page-left-out) · [Plan, public before the comparison](plan.md) · [#2710](https://github.com/DenisSergeevitch/whales2human/pull/2710) · @cheack with Claude Code
+[Result](../../discoveries/side-by-side.md#a-third-season-against-whales-that-never-met) · [Plan, public before the comparison](plan.md) · [#2710](https://github.com/DenisSergeevitch/whales2human/pull/2710) · @cheack with Claude Code
 
 Python 3.11+ and NumPy (tested with 2.5.5). `recount.py` needs no NumPy. The input is four tables in [`../adeon`](../adeon/), checked by SHA-256. No audio.
 
