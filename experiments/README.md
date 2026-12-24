@@ -41969,4 +41969,11 @@ E=experiments/sonar-audit; F=clall.txt
 python -B $E/without.py experiments/companion-stop/companion_stop.py "$F"   # any program without the 32 tags
 python -B $E/pandas_without.py experiments/companion-stop/recount.py "$F"   # reads with pandas, past without.py: 49 lines, the same
 sh $E/no241.sh "$F" out/no241 "$D"   # five programs refitted without 241a/b. D holds clall.txt and Supplementary_data.Rdata (S160W), needs rdata
+# the three commands of thirty checks: T holds CUE, S06 and S19A as in its own section, after its first run has written CUE/clicks.npz
+python -B $E/npz_without.py "$T/CUE/clicks.npz" "$N/CUE/clicks.npz"; ln -s "$T/S06" "$T/S19A" "$N/"   # 150 tags, 118 kept
+for d in "$T" "$N"; do
+  python -I -B experiments/thirty/c4_bottom.py "$d"
+  python -I -B experiments/thirty/e6.py "$d" --score experiments/thirty/scores/e2.txt experiments/thirty/scores/e4.txt
+  python -I -B experiments/thirty/e6.py "$d" --selftest
+done
 ```
