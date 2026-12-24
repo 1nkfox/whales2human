@@ -1,10 +1,10 @@
 # T-2681 · How does the eastern call differ from the western one?
 
-**In the opening, far more than in the pause.** Sperm whales of the Mediterranean share a call of four clicks: three, a pause, one more. In the west it is slow, off Greece mostly fast. The fast one is not the slow one played at a higher speed. Its three opening clicks come almost as one and take **6 times** less time than in the west, its pause only **1.7 times** less.
+**In the opening, far more than in the pause.** Sperm whales of the Mediterranean share a call of four clicks: three, a pause, one more. In the west it is slow, off Greece mostly fast. The fast one is not the slow one with all gaps shortened alike. Its three opening clicks come almost as one and take **6 times** less time than in the west, its pause only **1.7 times** less.
 
 **Two forms stand side by side off Greece.** The close call makes up four fifths of what we compared, and 29 of 38 eastern recording groups also hold slow calls. Our planned figure, an opening 4.5 times shorter, is an average over both. @crimeacs [found this in review](https://github.com/DenisSergeevitch/whales2human/pull/2681). So we cannot say that one call turned into the other. The close call may as well have been added, and the paper that found the dialects takes it for a new form too.
 
-**Nor is it what a western whale does when it hurries.** Where western whales call faster, the pause shrinks nearly as much as the opening. (Some Pacific clans do otherwise.) Carried on to the eastern opening, that rule gives a pause of about 95 ms. The eastern whales leave 201 ms. This second part was counted afterwards.
+**It may still be what a western whale does when it hurries.** *Corrected on 24 December.* The first version denied this. It carried on a rule found *between* western groups, which gives a pause of 95 ms where the east has 201. Inside the groups the most common western call behaves otherwise. When its opening gets shorter, its pause shrinks far less, and carried on to the eastern opening it gives 183 ms. So the west has no single rule, and the question is open. All of this was counted afterwards.
 
 **It is mostly this one call and not a habit of the eastern whales.** About 70% of their four-click calls open with the close clicks, of their calls of five and six clicks 17%.
 
@@ -20,7 +20,7 @@
 
 - That the eastern call has a proportionally longer pause is known. The paper takes the name 3++1 from Drouot and others (2004) with that meaning, and its figure 3 draws the typical calls of both dialects. So the direction of our result is theirs.
 - That eastern whales also make slow calls is known as well. The paper counts about a third of all eastern repertoires with both, by its own identity types. Our 29 of 38 below uses only the length of the opening, so it is higher.
-- Yet its discussion calls the two *tempo forms* of one pattern, and proposes that dialects may begin with a shift between calls of similar rhythm and different tempo. **That is the point our measure bears on:** pace alone does not turn one into the other.
+- Yet its discussion calls the two *tempo forms* of one pattern, and proposes that dialects may begin with a shift between calls of similar rhythm and different tempo. **That is the point our measure bears on:** shortening all gaps alike does not turn one into the other. But western whales do not shorten all gaps alike either, see below.
 
 Before the test we knew the abstract and the [press release](https://www.eurekalert.org/news-releases/1132978). The names "slow 3+1" and "fast 3++1" already hint at a long pause, so our prediction was not blind.
 
@@ -62,7 +62,7 @@ Counted after a review by @crimeacs, who recounted the planned test with a progr
 
 ## The second planned question does not settle anything
 
-We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter, last gap longest, let such calls in. A mean over both says little. The two forms explain the turn, as @crimeacs supposed: without the close calls the eastern share is smaller than the western (−.039, p .0027, not planned). The rule of the west, further down, asks the question better, but it was not planned.
+We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter, last gap longest, let such calls in. A mean over both says little. The two forms explain the turn, as @crimeacs supposed: without the close calls the eastern share is smaller than the western (−.039, p .0027, not planned). How the west itself changes its calls is asked further down, unplanned.
 
 ## Longer calls: no common habit, a weak trace is open
 
@@ -97,7 +97,22 @@ What this adds: the eastern whales need not have invented a new movement. A clos
 
 **The rule of the west.** The authors' types 41, 43 and 46 are the western three-and-one calls, from slow to quick. Over 46 groups with openings of 159 to 545 ms, when the opening shrinks by 10% the pause shrinks by about 7.5% (slope .75, .69 to .85). With error allowed on both sides the slope is .81 (.76 to .91). At the eastern opening of 58 ms this gives a pause of 94 ms, or 70 to 103 ms at the ends of these bands. The east has 201 ms. All western calls with the last gap longest give 98 ms (63 to 116). The eastern opening lies outside the western range, so the rule is stretched here.
 
-**That is a rule of the west and not of all sperm whales.** [T-1377](../failed/raw-final-gap-within-type.md) by @lebedevilya fitted the last gap to the opening in Pacific calls of five clicks and more. The mean slope is .71 in the clan *PO* and .78 in *REG*, close to the western .75. In *FP* and *PALI* it is about zero (−.06): these whales keep the last gap when the opening gets shorter. So a kept pause is known elsewhere. We say only that the eastern call does not follow the way of its western neighbours.
+**It does not hold inside the groups.** *Added on 24 December.* The first version gave the slope between groups alone, although the program also printed lower ones inside them. [T-2459](../failed/tempo-rhythm-invariance.md) had already shown a weak pause for type 43, and that sent us back. Each call is taken about the middle of its own recording group:
+
+| Western calls | Groups, calls | Slope of the pause on the opening | Pause at the eastern opening |
+| --- | ---: | ---: | ---: |
+| Type 43, the most common | 29, 840 | .31 (.29 to .34) | 183 ms |
+| Type 41, the slowest | 21, 361 | .45 (.30 to .56) | 192 ms |
+| Type 46, the quickest | 16, 253 | .80 (.53 to 1.13) | 76 ms |
+| The three together | 46, 1,511 | .68 (.55 to .79) | 104 ms |
+| Last gap at least 1.3 times the others | 53, 1,928 | .48 (.37 to .60) | 149 ms |
+| East, seen | | | 201 ms |
+
+In type 43 opening and pause go closely together (r .84, for the others .37 to .72). All 19 of its groups with 15 calls or more have slopes of .20 to .48, and without any one year it stays at .30 to .33. A slope of .30 would lead from the middle of the west straight to the east.
+
+**So a western whale that hurries its most common call may well end near the eastern one.** Against taking this as shown: we chose among several cuts after seeing the east. The types were sorted by the same gaps, so the shape of a type can bend its slope. The openings of type 43 end at 111 ms, twice the eastern 58. And the quickest western type goes the other way.
+
+**Other sperm whales differ in this too.** [T-1377](../failed/raw-final-gap-within-type.md) by @lebedevilya fitted the last gap to the opening in Pacific calls of five clicks and more. The mean slope is .71 in the clan *PO* and .78 in *REG*, close to the .75 between western groups. In *FP* and *PALI* it is about zero (−.06): these whales keep the last gap when the opening gets shorter. So a kept pause is known elsewhere.
 
 [T-2459](../failed/tempo-rhythm-invariance.md) by @kviz781 asked whether the pattern of a call stays the same at another speed, across three oceans, and ended inconclusive. In the Mediterranean the pattern did shift with speed. That page already printed the gaps of the eastern type 47, 29, 34 and 156 ms. It did not compare the two dialects.
 
