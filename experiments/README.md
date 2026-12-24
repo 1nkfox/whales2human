@@ -49862,4 +49862,4 @@ python3 -I $P/rerun.py score "$D"        # about 20 minutes
 python3 -I $P/rerun.py worlds "$D" 20    # about 35 minutes
 ```
 
-The programs of the other studies run unchanged on a renamed copy of the two tables in a temporary folder. `rerun.py` checks both SHA-256 values. Expect seven planned results that end in `READING: stands`, plus T-1752 as a check, `ratio 1.660` for T-129 by conversation and `ratio 1.340` with the file split, and `0.639` for T-138. `list.py` needs a checkout of `5dfbd1e6f` and an output folder. Fixed seeds. The sorting in `reading.csv` was done by hand.
+The programs of the other studies run unchanged on a renamed copy of the two tables in a temporary folder. `rerun.py` checks both SHA-256 values. Expect nine lines with `READING: stands` in the score (T-1752 as a check, then the seven planned results, T-765 with two), `ratio 1.660` for T-129 by conversation and `ratio 1.340` with the file split, and `0.639` for T-138. `list.py` needs a checkout of `5dfbd1e6f` and an output folder. Fixed seeds. The sorting in `reading.csv` was done by hand.
