@@ -2,6 +2,8 @@
 
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
 
+[Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
+
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
 ## Paired rebound
@@ -213,6 +215,8 @@ See the [stereo tail steering replay](../theories/current/stereo-tail-steering.m
 
 See the [alternative surface echo replay](../theories/current/coherent-surface-alias.md#coverage-and-replay) for the Azores MAT release and independent check.
 
+See the [bottom echo range replay](../theories/failed/bottom-beam-path.md#coverage-limits-and-replay) for the T-1793 follow-up.
+
 ## S19A and S06 paired-tag listing coverage
 
 See the [paired-tag listing coverage replay](listing-disjoint/README.md#timing-limit-and-replay) for a clock fitted outside each test cell and a separate recount.
@@ -243,6 +247,8 @@ Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks
 
 
 See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continuation forecasts.
+
+See the [profile direction replay](profile-direction/README.md) for paired voice assignment and sensitivity to missing reference days.
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
@@ -415,6 +421,8 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
+See the [trio order replay](../theories/current/feasible-trio.md#coverage-and-replay) for changes of pace.
+
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
 ## Mid-dive stroke changes
 
@@ -568,6 +576,10 @@ python3 -I experiments/rank-spacing/check.py --root . --raw-audio
 
 Expect `6/6` exact byte-size and SHA-256 matches against `experiments/adeon/test-files.csv`, `29,776` coherent 4-channel clicks vs `135` under `+1.037 s` decoy (`99.55%` collapse), and multi-direction TDOA spread in `83/83` multi-whale 30-s windows. No manual steps.
 
+## T-2409 · Opening order and errors within recordings
+
+@lwroo · [#2409](https://github.com/DenisSergeevitch/whales2human/pull/2409) · [Plan](opening-contrast/plan.md) · [Replay](opening-contrast/opening_replay.py) · [Result and commands](../theories/failed/opening-contrast.md)
+
 ## Even runs on two California tracks
 
 [T-2092 results](../theories/failed/regular-neighbour.md) · [plan and table hashes](regular-neighbour/plan.md).
@@ -661,6 +673,26 @@ A/B CSV lines, issue tick, quick and rotated flags, run start or None,
 pre-call turns A/B, a, b, y, then errors for baseline, cue, zero, repeat B,
 always stronger, rotated, prior baseline and prior cue. Angles in degrees.
 All 30 are quick. Support fails.
+
+
+## Humpback reply
+
+[T-2408](../theories/failed/humpback-reply.md) · [plan](humpback-reply/plan.md) · [planted groups](humpback-reply/planted.py), [output](humpback-reply/planted.txt) · [score](humpback-reply/score.py), [output](humpback-reply/output.txt) · [after the score](humpback-reply/after.py), [output](humpback-reply/after.txt) · [second count](humpback-reply/check.py), [output](humpback-reply/check.txt) · [after the review, fully tagged time](humpback-reply/matched.py), [output](humpback-reply/matched.txt) · [reviewer's count](humpback-reply/review_check.py), [output](humpback-reply/review_check.txt) · [reviewer's attacks](humpback-reply/review_attacks.py), [output](humpback-reply/review_attacks.txt). Used: Python 3.14.3 with numpy 2.5.5. Input: [S2408H](../SOURCES.md#s2408h-humpback-calls-on-several-tags), kept outside this repository.
+
+Put the twelve `*_focal_classification_final.csv` tables in `$D/tables`. Unpack the ten sound archives named in [inputs.sha256](humpback-reply/inputs.sha256) into `$D/wav` (2.9 GB to download, 4.6 GB unpacked). The first command cuts them to 264 MB, and the rest needs only that.
+
+```sh
+python3 -I experiments/humpback-reply/shrink.py "$D/wav" "$D/small"
+python3 -I experiments/humpback-reply/planted.py "$D/tables" "$D/small" 400
+python3 -I experiments/humpback-reply/score.py "$D/tables" "$D/small"
+python3 -I experiments/humpback-reply/after.py "$D/tables" "$D/small"
+python3 -I experiments/humpback-reply/check.py "$D/tables" "$D/small"
+python3 -I experiments/humpback-reply/matched.py "$D/tables" "$D/small"
+python3 -I experiments/humpback-reply/review_check.py "$D/tables" "$D/small"
+python3 -I experiments/humpback-reply/review_attacks.py "$D/tables" "$D/small"
+```
+
+Each takes from seconds to a few minutes. Expect from `score.py` `all calls, A-E  starts 999  heard 141  chance 107.8` and `CLEAR calls, B and C  starts 279  heard 13  chance 15.4`, and from `matched.py` `all 1113 of 3668`. Fixed seeds, no manual step.
 
 ## Mirror-rhythm reply
 
@@ -32403,6 +32435,12 @@ The last six give losses per case. Group rows by variant and unit
 before averaging. The speed and reverse-time diagnostics are printed
 separately. Do not interpret a missing field as a zero or a new whale.
 
+## Buzz ramp and vertical direction
+
+[T-600 follow-up report and replay](../theories/failed/ramp-direction.md#replay) ·
+[frozen plan](ramp-direction/plan.md). Use the three hash-checked S590Z
+CSVs. Expect 3,413 DSWP and 212 CETI cases in separate grouped comparisons.
+
 ## Tempo changes between buzzes
 
 [T-600](../theories/failed/tempo-step.md) · [Frozen plan](tempo-step-plan.md)
@@ -43009,6 +43047,10 @@ python -s -E $U/convergence_power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCod
 
 Expect eight yearly values for F and U equal to the published ones, a table identical to `association.csv`, and outputs identical to the saved ones. Dates of one unit up to 3 days apart are one encounter; add `0` at the end of the last two commands to count every date and get the two `-dates` files. The last two take a few minutes at most. No coda gap after 2010 is printed or compared.
 
+### Photo encounter clock follow-up
+
+[Report and replay](photo-encounter-clock/README.md) · [Plan](photo-encounter-clock/plan.md). Standard-library counters compare calendar-date, two-hour and shared-encounter corroboration for anonymous photo pairs. The primary comparison uses 30 dates with multiple encounters and counts 836, 483 and 466 pairs, respectively.
+
 ## T-1489 · Longer codas off three Caribbean islands
 
 [Finding](../theories/current/longer-faster-caribbean.md) · [plan](longer-faster-transfer-plan.md) · [output](longer-faster-transfer-results.txt). Needs Python 3.10 or later with NumPy, SciPy and openpyxl,
@@ -43127,6 +43169,28 @@ Needs NumPy and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV. Add 
 ```sh
 python3 -I experiments/partner-loss.py "$D/S01/sperm-whale-dialogues.csv"
 ```
+
+## Up together
+
+[T-2405](../theories/current/up-together.md) · [plan](up-together/plan.md), [its output](up-together/plan-output.txt) · [score](up-together/up_together.py), [output](up-together/output.txt) · [second count](up-together/recount.py), [output](up-together/recount.txt) · after the score: [attempts to break it](up-together/after.py), [output](up-together/after.txt), [two kinds of chance](up-together/after_chance.py), [output](up-together/after-chance.txt), [clocks](up-together/after_clocks.py), [output](up-together/after-clocks.txt) · [reviewer's program](up-together/check.py), [output](up-together/check.txt) · [checks after the review](up-together/after_review.py), [output](up-together/after-review.txt).
+
+Python 3.11 or newer with numpy. Input: `accessory.csv.zip` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) (CC0, 46 MB, [direct link](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content)), SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`. Only `dives.py` and `check.py` read it. The others use [dives.csv](up-together/dives.csv), which is included.
+
+```sh
+E=experiments/up-together
+python3 -I $E/dives.py "$D/accessory.csv.zip" > "$D/dives.csv"    # SHA-256 9a72544b91ca200d9db8b70e3905960f76bc344816eed11281f455d4b26eadc6
+python3 -I $E/up_together.py plan
+python3 -I $E/up_together.py power         # plan-output.txt holds the output of this line and the one before
+python3 -I $E/up_together.py score          # begun apart: 30, by chance 19.4, p 0.0098
+python3 -I $E/recount.py
+python3 -I $E/after.py                      # no dive past the next start: 23.5, p 0.0695
+python3 -I $E/after_chance.py
+python3 -I $E/after_clocks.py
+python3 -I $E/check.py "$D/accessory.csv.zip"    # about 2.5 minutes
+python3 -I $E/after_review.py               # about a minute
+```
+
+Fixed seeds, no manual step.
 
 ## Gulf clocks
 
@@ -48635,6 +48699,33 @@ Expect [this output](weber-openwhale/output.txt): slope +0.992 for 426 calls, +0
 
 [T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
 
+## Spectral mirror
+
+[Result](../theories/failed/spectral-mirror.md) · [Plan](spectral-mirror/plan.md) · [Hawaii plan](spectral-mirror/plan-hawaii.md) · [Expected output](spectral-mirror/output.txt). Save the 33 worksheets and WAVs of [S62R](../SOURCES.md#s62r-remote-codas) in `$D/Remote` and the 27 worksheets and FLACs of [S04](../SOURCES.md#s04-may-recordings) in `$D/S04`, outside the checkout. The first program checks them against the published SHA-256. Python 3.10, numpy 1.26.4, scipy 1.10.1, soundfile 0.14.0, xlrd 2.0.2. `$O` is an empty directory outside the checkout.
+
+```sh
+E=experiments/spectral-mirror
+python3 -I $E/measure.py "$D" "$O"
+python3 -I $E/score.py "$O" --dev
+python3 -I $E/score.py "$O" --power
+python3 -I $E/score.py "$O"
+python3 -I $E/attacks.py "$O"
+python3 -I $E/after.py "$O"
+python3 -I $E/check.py "$D"
+python3 -I $E/doubt.py "$O" "$D"
+```
+
+For Hawaii, fetch the 32 minutes of [hawaii.md5](spectral-mirror/hawaii.md5) from `https://storage.googleapis.com/noaa-pifsc-bioacoustic/` (6 GB), check them, and write each as `$H/NAME.wav` with `ffmpeg -i NAME.flac -ar 96000 -c:a pcm_s16le`.
+
+```sh
+python3 -I $E/hawaii.py "$H" --align
+python3 -I $E/hawaii.py "$H" --power
+python3 -I $E/hawaii.py "$H"
+python3 -I $E/check_hawaii.py "$H"
+```
+
+Expect 22 sequences, +0.019 and `A SHIFT OF .2 EXCLUDED`. The first group of commands takes about 15 minutes. Expect 194 sequences, a share of +0.112 and `MOVES TOWARD THE OTHER WHALE` from the score, and +0.011 on 131 sequences from `check.py`.
+
 [T-1943 episode weighting audit](unanswered-turn/balance.md) · Recompute from the published nine episode summaries.
 
 [T-2101 · HARP sample clock](harp-clock/) · Eight recordings, two rates, no consistent advantage over elapsed time.
@@ -49225,4 +49316,21 @@ python $E/without.py experiments/dive-memory/recount.py "$F"
 
 About five minutes for each `strangers` line, seconds for the others. `without.py` runs any program that reads `clall.txt` line by line with the 32 tags left out, and fails if nothing was left out.
 Expect p .8660 for the good hunt, .0006, .0002 and .2728 for silence, depth and length, and 32.0% for the slide within 10 minutes.
+
+## Meerkat control
+
+[T-2406](../theories/current/meerkat-control.md) · [plan](meerkat-control/plan.md) · [program](meerkat-control/score.py), [output](meerkat-control/output.txt), [on synthetic groups](meerkat-control/test-output.txt) · [after the score](meerkat-control/posthoc.py), [output](meerkat-control/posthoc.txt) · [second count](meerkat-control/check.py), [output](meerkat-control/check.txt) · [review by another agent](meerkat-control/review_check.py), [output](meerkat-control/review_check.txt), [on synthetic groups](meerkat-control/review_synthetic.py), [output](meerkat-control/review_synthetic.txt). Standard library only, run with Python 3.14, the second count also with 3.12. Input: the archive of [S2406D](../SOURCES.md#s2406d-meerkat-calls-and-positions), 47 MB.
+
+```sh
+curl -fLsS https://data.mendeley.com/public-api/zip/f6y7pcvz9p/download/1 -o "$D/meerkats.zip"
+unzip -j "$D/meerkats.zip" -d "$D/meerkats"
+python3 -I experiments/meerkat-control/score.py --test              # synthetic groups, about 3 minutes
+python3 -I experiments/meerkat-control/score.py "$D/meerkats"       # the planned score, about 2 minutes
+python3 -I experiments/meerkat-control/posthoc.py "$D/meerkats"     # about 2 minutes
+python3 -I experiments/meerkat-control/check.py "$D/meerkats"
+python3 -I experiments/meerkat-control/review_check.py "$D/meerkats"
+python3 -I experiments/meerkat-control/review_synthetic.py
+```
+
+Checksums are verified by `score.py` and `posthoc.py`. Expect `442 cues, 50 left, 33.6 expected, ratio 1.49`, `VERDICT, move calls, 21 cues, 30 m: blind (4.2%)` and `VERDICT, which call it is: matters`. Fixed seeds, no manual step. Section H of `posthoc.py` was added after the review.
 
