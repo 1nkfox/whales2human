@@ -2308,6 +2308,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-1926 · Time or number of clicks in a hunt](click-budget/README.md)
 
+[T-2479 · One rule for the sides of whales?](side-rule/README.md)
+
 [T-2464 · The length of a whale's heartbeat](fixed-beat/README.md)
 
 [T-1897 · Posture and the type of a call](gesture/README.md)
@@ -5648,6 +5650,27 @@ python3 -I experiments/click_motion.py "$D/clall.txt" "$D/S06"
 ```
 
 Expect 3,078 blocks on four dates and 419 on the fifth. The first and fifth columns of `equal dates` are 0.58432661 and 0.55461409. On `transfer` they are 0.54417327 and 0.46358582. The eight agreement counts for seven named stretches are 3, 3, 4 then 4, 5, 5, 3, 2.
+
+## Pressure through breaks in clicking
+
+[T-2475](../theories/failed/pressure-bend.md) · [Plan](pressure-bend-plan.md) · Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and SciPy 1.18.1. Use an external directory `$D`. Save [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `$D/clall.txt`. Put the following ten [S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` (first command if needed). Uses the checked-in [wear table](../SOURCES.md#s1821w-wear-estimates).
+
+```sh
+python3 -I experiments/s06_host_check.py --out "$D/S06" --download sw14_119aprh10.mat sw14_119bprh10.mat sw15_061bprh10.mat sw15_061cprh10.mat sw15_090aprh10.mat sw15_090bprh10.mat sw15_091aprh10.mat sw15_091bprh10.mat sw15_078aprh10.mat sw15_078bprh10.mat
+python3 -I experiments/pressure_bend.py "$D/clall.txt" "$D/S06"
+```
+
+Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, context, extra cue and rotation. The two pooled means are 0.254881 and 0.437656 m. Expect 705, 712 and 602 cases in the other three runs.
+
+## Whose feeding buzz?
+
+[T-2478](../theories/failed/search-halves.md) · [Plan and coverage check](search-halves-plan.md). Use Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and rdata 1.1.0. In an external directory `$D` put [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and the [two files from T-179](#repeated-buzzes-and-vertical-reversals), `Manuscript_mtab_etab.Rd` and `Supplementary_data.Rdata`. All three files are hash checked. The time conversion warnings with rdata 1.1.0 leave numeric UTC seconds. The loader checks the minute step and deployment day.
+
+```sh
+python3 -I experiments/search_halves.py "$D/clall.txt" "$D"
+```
+
+Expect `main 308 0.16779231 0.17388288 0.17463169`, two expired 241b rows, then `fresh-main 306 0.16750311 0.17442001 0.17525006`. These first three losses are B alone, context and context with A’s shortening. The separate 186 comparison has 42 cases, 16 under the strict screen with no positive outcome.
 
 ## Predicting another spectrum
 
@@ -48026,6 +48049,25 @@ python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
 ```
 
 Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes. The checks after the score give −0.0699 s with log depth and 29 codas credited twice.
+## Stop other sea
+
+[Result](../theories/current/companion-done.md) · [Plan](stop-other-sea/plan.md) · Expected output: [score](stop-other-sea/output.txt), [attack](stop-other-sea/attack.txt), [shape](stop-other-sea/shape.txt), [far](stop-other-sea/far.txt), [feasible](stop-other-sea/feasible.txt), [fits](stop-other-sea/fits.txt), [recount](stop-other-sea/recount.txt), [ends](stop-other-sea/ends.txt) · [Checksums](stop-other-sea/inputs.sha256).
+The planned score needs only the table of dives in this repository. `far.py` needs `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D/GOC`. Python 3.12.16, numpy 2.2.6, and pandas 3.1.2 for `far.py`.
+
+```sh
+E=experiments/stop-other-sea; T=experiments/company-below/dives.csv
+python $E/stop_other_sea.py $T --plan   # power
+python $E/stop_other_sea.py $T          # -1.4, p .0039, repeated
+python $E/recount.py $T                 # -1.424, p .0040
+python $E/attack.py $T
+python $E/shape.py $T
+python $E/ends.py $T                  # only the companion's hunts dealt: -0.5 against the real -1.4, p .004, half a minute on six cores
+python $E/feasible.py $T              # dealt hunts must fit before the next dive, three minutes
+python -W ignore $E/fits.py "$D/clall.txt" "$D/S06"   # the same rule in T-1229, T-1434 and T-1642, needs scipy
+python $E/far.py "$D/GOC"               # whales kilometres apart, and a second group
+```
+
+Under three minutes each.
 
 ## Click gaps and the surface
 
@@ -48041,6 +48083,24 @@ python experiments/click-gaps/with_dives.py "$D/dives" experiments/companion-sto
 python experiments/click-gaps/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"          # 206 of 209, 80 of 128, 40 of 222
 python experiments/click-gaps/norway_recount.py "$D/clall.txt" "$D/Supplementary_data.Rdata"  # needs rdata 1.1.0
 python experiments/click-gaps/six_minutes.py 360 experiments/dive-memory/dive_memory.py "$D/clall.txt"
+```
+
+## Sonar audit
+
+Which merged results on the click table change without the whales of sonar experiments ([page](sonar-audit/README.md), [all commands](sonar-audit/commands.csv)). `clall.txt` is [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), not included. Python 3.12, numpy 2.2.6 and scipy 1.18.1, about two minutes.
+
+```sh
+E=experiments/sonar-audit; F=clall.txt
+python -B $E/without.py experiments/companion-stop/companion_stop.py "$F"   # any program without the 32 tags
+python -B $E/pandas_without.py experiments/companion-stop/recount.py "$F"   # reads with pandas, past without.py: 49 lines, the same
+sh $E/no241.sh "$F" out/no241 "$D"   # five programs refitted without 241a/b. D holds clall.txt and Supplementary_data.Rdata (S160W), needs rdata
+# the three commands of thirty checks: T holds CUE, S06 and S19A as in its own section, after its first run has written CUE/clicks.npz
+python -B $E/npz_without.py "$T/CUE/clicks.npz" "$N/CUE/clicks.npz"; ln -s "$T/S06" "$T/S19A" "$N/"   # 150 tags, 118 kept
+for d in "$T" "$N"; do
+  python -I -B experiments/thirty/c4_bottom.py "$d"
+  python -I -B experiments/thirty/e6.py "$d" --score experiments/thirty/scores/e2.txt experiments/thirty/scores/e4.txt
+  python -I -B experiments/thirty/e6.py "$d" --selftest
+done
 ```
 
 ## Two overlapping openings
@@ -49878,4 +49938,14 @@ python tools/test_s06.py            # nine tests, no recordings
 python tools/s06.py check "$D/S06"  # under a minute; ends with "0 listed errors are not there"
 S06_REPAIR=faults,end python -I tools/s06.py run experiments/same-depth/same_depth.py "$D/S06"   # an old program; 13 lines on stderr name the repairs
 ```
+
+## T-2480 · Turning back toward a coda
+
+@khakhulin · [#2480](https://github.com/DenisSergeevitch/whales2human/pull/2480) · [Report](contact-direction/README.md) · [Direction check](contact-direction/DIRECTION.md) · [Replay, input versions and terms](contact-direction/REPLAY.md)
+
+On eight starts from one date the wearer’s movement history beat a
+correction toward the apparent source. The side screen also passed 9/62
+measurable wearer calls. The [replay](contact-direction/REPLAY.md#run)
+includes 17 fixture tests, two calculations from source and ten expected
+files. The track and bearing controls have no paired social call.
 
