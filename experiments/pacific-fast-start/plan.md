@@ -83,6 +83,12 @@ The limits come from 70 such pictures of calls with a line, from the first ten d
 
 The limits come from the practice recordings at Ladd, which are not part of the test: all 52 calls that pass the other checks there also pass this one (lowest 5.0 dB, largest fall 6.5 dB). In the test so far it keeps 24 of 25 such calls at Wake, Cross, Hawaii and Saipan, 26 of 45 at Pearl and Hermes, 3 of 14 at Kauai and 2 of 134 at Tinian. Before choosing we judged 108 spectrograms without name, place or measure. The check keeps 23 of the 31 that look like calls, 27 of 37 that we could not judge and 3 of 40 that do not look like calls. The eight clear ones that it drops come from two recordings at Pearl and Hermes, one of them the humpback's. Limits from 2 to 5 dB, or a fall of 6.5 to 8 dB, keep the same clear ones. [score.py](score.py) also gives the count without this check, without a vote.
 
+*Note of 03:24 UTC, 24 December, after 45 deployments, before any direction was counted:* **less low sound, and the eye must agree.** At one more recorder at Pearl and Hermes the encounters jumped again, from 25 to 46. The new calls, 20 of them, are mostly pulses 60 to 100 ms apart, in bursts, that reach from 0 to 5 kHz without a gap, on 17 August and from 22 October to 14 November 2011. We take them for the mooring or the electronics. Their low sound is 50 to 98 times the energy in the band of the clicks and so slipped just under the limit of 100. That limit was set when pulses that we now know from a humpback still counted as clear calls. Among the calls that pass the other checks, the 52 at Ladd reach 0.7 times, the 23 that we had judged clear 7 times, the 27 doubtful ones 6 times, and the three that are no calls start at 30 times. So the low band must now hold **less than 16 times (12 dB)** the energy of the band of the clicks. Any limit from 10 to 16 dB leaves the same encounters.
+
+Since rules like these can only catch the noises we have met, the verdict now has a second condition: **it stands only if the count with clear calls alone, by the blind look, gives the same verdict. If not, the result is undecided.** This can only make the test harder to pass, in either direction.
+
+We also repeated the test with planted lines in the noise of Pearl and Hermes, Wake and Cross Seamount: 2,520 calls, 363 read, every one within 0.2 ms/s of the truth. After a fast start 12% of level callers were read and 11% of sinking ones, after a slower start 18% and 19%. So the factor 1.4 above is on the safe side there.
+
 ## What could fool it
 
 | Rival | Guard |

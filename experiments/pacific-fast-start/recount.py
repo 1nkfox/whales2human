@@ -167,7 +167,7 @@ def count(R):
     """Encounters, the first readable call of each kind in them, and how many of those callers went down."""
     group = {"saipan": "marianas", "tinian": "marianas", "pagan": "marianas", "laddsm": "ladd"}
     for r in R: r["place"] = r["recorder"].split("_")[0]; r["place"] = group.get(r["place"], r["place"])
-    good = sorted((r for r in R if r["found"] == "yes" and r.get("line_z", 0) >= 6 > r.get("backwards_z", 0) and r["clicks"] >= 20 and r["until_s"] >= 20 and r["beat"] < .15 and r["clean"] >= .6 and r["low_db"] < 20 and r["high_db"] >= 4 and r["mid_db"] - r["high_db"] <= 7), key=lambda r: (r["place"], r["utc"]))
+    good = sorted((r for r in R if r["found"] == "yes" and r.get("line_z", 0) >= 6 > r.get("backwards_z", 0) and r["clicks"] >= 20 and r["until_s"] >= 20 and r["beat"] < .15 and r["clean"] >= .6 and r["low_db"] < 12 and r["high_db"] >= 4 and r["mid_db"] - r["high_db"] <= 7), key=lambda r: (r["place"], r["utc"]))
     tally = {"fast": [0, 0], "slower": [0, 0]}; number = 0; before = None
     for r in good:
         if before is None or before["place"] != r["place"] or r["utc"] - before["utc"] >= 6 * 3600: number += 1; had = set()

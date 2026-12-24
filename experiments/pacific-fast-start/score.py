@@ -9,7 +9,7 @@ import csv, math, os, random, sys
 FAST, DEEPER = 500.0, 0.3             # ms for the first five clicks; ms of echo delay per s
 Z, CLICKS, REACH, BOUT = 6.0, 20, 20.0, 1
 BEAT = .15                            # share of clicks that come back after one fixed time: a machine
-CLEAN, KNOCK = .60, 20.0              # share of the sound inside the call that lies in its clicks; dB of low sound over click sound
+CLEAN, KNOCK = .60, 12.0              # share of the sound inside the call that lies in its clicks; dB of low sound over click sound
 HIGH, FALL = 4.0, 7.0                 # dB over the noise above 3 kHz, and how much less than at 1.3 to 2.8 kHz that may be
 APART = 6 * 3600.0                    # s between encounters
 BAR_FAST, BAR_SLOW, P = 2 / 3, 1 / 3, .05
@@ -106,7 +106,7 @@ def main(d, count):
     print(f"Searched {sum(float(w['hours']) for w in W):.0f} hours of {len(W)} deployments: {sum(int(w['calls']) for w in W)} calls, {len(S)} with a readable minute after them, "
           f"{len(E)} encounters. Encounters with a fast start {len(F[True])}, with a slower one {len(F[False])}.")
     if count: return
-    a, n, c, m = table(F); v, p = verdict(a, n, c, m)
+    a, n, c, m = table(F); v, p = verdict(a, n, c, m); every = v
     print(f"\nPRIMARY. First call of each kind per encounter, caller sinking in the next minute:\n  fast start   {share(a, n)}\n  slower start {share(c, m)}\n  one-sided p {p:.3g}. {v}")
 
     def way(r): x = float(r["after_v"]); return 0 if x >= DEEPER else 2 if x <= -DEEPER else 1
@@ -162,6 +162,8 @@ def main(d, count):
         def split(f, sink): return [n for k in (True, False) for x in [[r for r in F[k] if f(eye(r))]] for n in (sum(sink(r) for r in x), len(x))]
         for lab, f, sink in (("clear calls only", lambda q: q["call"] == "call", down), ("the eye's reading", lambda q: q["way"] in names, lambda r: eye(r)["way"] == "down"), ("both", lambda q: q["call"] == "call" and q["way"] in names, lambda r: eye(r)["way"] == "down")):
             a, n, c, m = split(f, sink); v, p = verdict(a, n, c, m); print(f"  {lab:18s} {a} of {n}, {c} of {m}, p {p:.3g}. {v}")
+            if lab == "clear calls only": clear = v
+        print(f"  VERDICT, which must be the same for all calls that vote and for the clear ones alone: {every if every == clear else 'UNDECIDED'}")
     enough = [r for r in C if num(r["after_n"]) >= CLICKS and num(r["after_to_s"]) >= REACH and int(r["near"]) >= BOUT and whale(r)]
     n0, n1 = (sum(num(r[k]) >= Z for r in enough) for k in ("after_null_z", "after_z"))
     print(f"\nFalse lines: looking before the clicks, where no echo can be, gives {n0} lines against {n1} real ones.")

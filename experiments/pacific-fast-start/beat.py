@@ -4,7 +4,7 @@
 beat   share of the loud clicks that have another click one fixed time later, for the best time between 1.2
        and 12 s. Machines keep a beat, whales do not.
 clean  share of the sound inside the call that lies in its clicks.
-low    energy of the clicks at 0.3 to 1.5 kHz over that at 1.8 to 4.8 kHz, dB. High when the mooring knocks.
+low    energy of the clicks at 0.3 to 1.5 kHz over that at 1.8 to 4.8 kHz, dB. High when the mooring knocks or strums.
 high   how far the clicks stand out of the noise at 3 to 4.8 kHz, dB, and mid, the same at 1.3 to 2.8 kHz.
        Humpbacks and others make pulses that fade above 3 kHz, sperm whales do not.
 
@@ -65,7 +65,7 @@ def main(scan, sound, table):
     with Pool(int(os.environ.get("PROCESSES", 3))) as p: R = list(done.values()) + p.map(one, F)
     with open(table, "w", newline="") as f:
         w = csv.DictWriter(f, FIELDS, lineterminator="\n"); w.writeheader(); w.writerows(sorted(R, key=lambda r: (r["file"], float(r["at_s"]))))
-    print(len(R), "calls,", sum(float(r["beat"]) >= .15 for r in R), "on a beat,", sum(float(r["clean"]) < .6 for r in R), "not clean,", sum(float(r["low_db"]) >= 20 for r in R), "knocks,",
+    print(len(R), "calls,", sum(float(r["beat"]) >= .15 for r in R), "on a beat,", sum(float(r["clean"]) < .6 for r in R), "not clean,", sum(float(r["low_db"]) >= 12 for r in R), "knocks,",
           sum(float(r["high_db"]) < 4 or float(r["mid_db"]) - float(r["high_db"]) > 7 for r in R), "faint above 3 kHz")
 
 
