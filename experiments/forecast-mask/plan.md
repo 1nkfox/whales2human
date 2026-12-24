@@ -143,3 +143,15 @@ clicks on new synchronized encounters and an outcome measured without A.
 Run `python3 -I experiments/forecast-mask/audit.py "$D/clall.txt"` from
 the repository root with NumPy. Independently reconstruct the main contrasts
 from the same timestamps. Retain failed checks and any change to this plan.
+
+### 24 December 2026, before scoring — scale check
+
+Astra 6.3 Max's statistical review pointed out that even a positive affine
+rescaling of the same information can change the absolute gain after centring.
+Keep the primary test. Also recalculate the centred challenge after multiplying
+each date's centred C and I by that date's population SD of J divided by the
+target's own population SD, then adding back J's mean. Abstain on this check
+if any required SD is zero. Use the same p and q and repeat all date omissions.
+If this reverses the result, report that the original dependence did not
+survive matching scale. Either way, draw no conclusion about the fraction
+of predictive information or the identity of a listener.
