@@ -16,7 +16,7 @@
 
 [Hersh and others (2026)](https://doi.org/10.1098/rspb.2026.0165) found the two dialects. They take the slow western call for the older one and the fast eastern one for a new form that arose in the east. How calls differ says something about what whales copy. If only the pace had moved, the two would share one rhythm. They do not.
 
-**What the paper says about it.** *Added later on 24 December.* The first version of this page said that the paper could not be opened. That was wrong. There is an [open copy](https://pure.mpg.de/rest/items/item_3717299_1/component/file_3717300/content), and [T-2168](med-asymmetry.md) by @solucas1, already in this repository, links it. We read it only after all the counts below.
+**What the paper says about it.** *Added later on 24 December.* The first version of this page said that the paper could not be opened. That was wrong. There is an [open copy](https://pure.mpg.de/rest/items/item_3717299_1/component/file_3717300/content), and [T-2168](med-asymmetry.md) by @solucas1 links it. We read it only after all the counts below.
 
 - That the eastern call has a proportionally longer pause is known. The paper takes the name 3++1 from Drouot and others (2004) with that meaning, and its figure 3 draws the typical calls of both dialects. So the direction of our result is theirs.
 - Yet its discussion calls the two *tempo forms* of one pattern, and proposes that dialects may begin with a shift between calls of similar rhythm and different tempo. **That is the point our measure bears on:** pace alone does not turn one into the other.
