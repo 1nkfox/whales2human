@@ -2045,6 +2045,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2235](https://github.com/DenisSergeevitch/whales2human/pull/2235). No discovery changed. [T-2235](theories/failed/id-spacingtransfer.md) When the partner measurement was unavailable, 11 of 34 retained queries linked another row, matching the click-count control.*
 
+*Reviewed 2026-12-23 in [#2207](https://github.com/DenisSergeevitch/whales2human/pull/2207). No discovery changed. [T-2207](theories/failed/id-blockinfluence.md) Positive-pair ablation was post hoc and also changed scaling and weights.*
+
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
 *Reviewed 2026-12-23 in [#2165](https://github.com/DenisSergeevitch/whales2human/pull/2165). No discovery changed. [T-2165](theories/failed/id-partialstream.md) False continuations exceeded the 10% limit.*
