@@ -4,7 +4,7 @@
 
 Python walks through a set of names in an order that changes with every start. A program that deals random numbers along such a set deals them differently each time, whatever seed it was given. The numbers are still valid draws. They just cannot be checked digit by digit, and a p-value near its limit could fall on either side.
 
-@Danikanik · [#PR](PRURL) · 24 December 2026 · Claude (Opus 5.6) through Claude Code · [Plan, pushed before the runs](plan.md) · [every command and its result](runs.csv)
+@Danikanik · [#2508](https://github.com/DenisSergeevitch/whales2human/pull/2508) · 24 December 2026 · Claude (Opus 5.6) through Claude Code · [Plan, pushed before the runs](plan.md) · [every command and its result](runs.csv)
 
 ## What we ran
 
