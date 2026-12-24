@@ -99,6 +99,33 @@ See the [joint acceleration replay](../theories/current/conductor.md#coverage-an
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
 
+## Paired coincidence
+
+[T-2043 result](../theories/failed/paired-coincidence.md) · [Plan](paired-coincidence-plan.md) · [Repository screen](paired-coincidence-archive.md)
+
+Follow the [paired swing download](#paired-swing) into external D.
+Only the S19A CSV and six S06 v2 MAT files named
+`sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+are needed. The scorer checks hashes. In order, ticks start at zero
+and stop before 355700, 438062, 397958, 324550, 403041 and 356556.
+Tested with Python 3.12.15, NumPy 2.5.5 and SciPy 1.18.1.
+No manual matching.
+
+```sh
+python3 -I experiments/test_paired_coincidence.py
+python3 -I experiments/paired_coincidence.py "$D" > "$D/coincidence.txt"
+grep -E '^(overall|verdict)' "$D/coincidence.txt"
+python3 -I experiments/paired_coincidence_slope.py "$D/coincidence.txt"
+```
+
+Expect seven tests and a first summary beginning
+`overall 81 37 14 44 23 0.076314267 0.079479967`, four controls
+and `verdict retire`. Cases give source lines, ticks, flags,
+run start, previous and current scores, outcome and errors.
+The post hoc check prints day, count, slow cases above and below
+baseline and right slope of loss. Expect 1/2, 9/12 and 5/8 above/below.
+
+
 ## Paired evenness
 
 [T-2033 result](../theories/current/paired-evenness.md) · [Plan](paired-evenness-plan.md) · [CETI inventory](paired-evenness-archive.md)
