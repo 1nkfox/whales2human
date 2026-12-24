@@ -1,0 +1,8 @@
+begun 3 to 15 min apart: -1.42 min, 83 cases
+  companion's ends dealt, whole record                  -0.35 (-1.02 to +0.33), 88 cases, p 0.0005
+  companion's ends dealt, fits before its next dive     -0.38 (-1.07 to +0.30), 87 cases, p 0.0010
+  companion's ends dealt, fits, swapped within 6 hours  -0.41 (-1.07 to +0.30), 88 cases, p 0.0015
+any start: -1.15 min, 173 cases
+  companion's ends dealt, whole record                  -0.35 (-0.81 to +0.11), 184 cases, p 0.0005
+  companion's ends dealt, fits before its next dive     -0.37 (-0.83 to +0.08), 183 cases, p 0.0005
+  companion's ends dealt, fits, swapped within 6 hours  -0.41 (-0.85 to +0.08), 182 cases, p 0.0010
