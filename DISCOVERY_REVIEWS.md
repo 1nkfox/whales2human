@@ -45,6 +45,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-24 · @ormeilu · [#2402](https://github.com/DenisSergeevitch/whales2human/pull/2402) · No discovery changed. [Faster calling and the next 20 seconds](theories/failed/eight-onsets.md). Pace lost to prior vertical speed on reused dates. No level change.
 
+2026-12-24 · @loglapa · [#2610](https://github.com/DenisSergeevitch/whales2human/pull/2610) · No discovery changed. T-2610 · [Even gaps and late movement](theories/failed/paired-rebound.md) lost to an even split and always increasing. No progress check changed.
+
 2026-12-23 · @Anarh2404 · [#2289](https://github.com/DenisSergeevitch/whales2human/pull/2289) · **One finding qualified, its reading stands.** [Planted attention](experiments/pooled-course-power.md) shows that the pooled-course comparison of [T-1522](discoveries/group-keeps-course.md) is not zero by construction: it would have seen attention carrying half of the neighbours' link in 94% of draws. It cannot exclude about 0.3 of the link, or nearly half if half of the measured movement is noise. The README row now says so. Same recordings, exploratory. The progress bar does not move.
 
 *Reviewed 2026-12-24 in [#2601](https://github.com/DenisSergeevitch/whales2human/pull/2601). No discovery changed. Two independent recounts of the [reply tests](theories/current/reply-power.md#an-independent-recount) are added. The first had 15 of 20 above the bar for a strong link and not 16, because T-264 had 4.7% / 5.2%. Its author withdraws the 5.2%: with 10,000 worlds it is 4.7% / 3.7%, so T-264 passes and 16 stands. The planned reading stays.*

@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2610 · More even gaps predict a late recovery](paired-rebound.md) | An even split beat the cue on each date. | Compare within dive phase away from calls on new paired tags. |
 | [T-2536 · Pitch swing on the other tag](pitch-neighbour.md) | Across 745 decisions adding A's timed gaps lost to B alone, 42.55 vs 41.64 degrees squared. The small gain over context reversed at +1 s. | Preserve the controls for motion on both tags and check whether later sound does as well. |
 | [T-429 · Tilt after a break in search clicks](restart-tilt.md) | Predicting less tilt motion on the other tag raised error on all five dates, 0.11492 to 0.12548 overall. | Compare with nearby continuous trains and earlier movement. Clock shifts changed individual wins. |
 | [T-1955 · Tilt or travel](tilt-or-travel.md) | The interaction raised error by 6.5% at 0.8 s and 4.1% at click three. | All eight recovered nose-up cases came from one excerpt. Two additional labelled dates had no qualifying conflicts. |

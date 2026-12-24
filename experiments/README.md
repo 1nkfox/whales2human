@@ -11,6 +11,32 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 Replay [T-2107's click bandwidth comparison](click-bandwidth/README.md) on California and Svalbard audio, [two synchronized hydrophones](click-bandwidth/README.md#two-synchronized-hydrophones) and [the four-channel path check](click-bandwidth/README.md#four-synchronized-hydrophones) in Norway.
 
+## Paired rebound
+
+[T-2610 result](../theories/failed/paired-rebound.md) · [Frozen plan](paired-rebound-plan.md) · [DataCite search](paired-rebound-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external D. The scorer checks hashes and prints exclusive tick
+limits. Tested with Python 3.13.18, NumPy 2.5.5 and SciPy 1.18.1.
+No manual matching.
+
+```sh
+python3 -I experiments/test_paired_rebound.py
+python3 -I experiments/paired_rebound.py "$D" > "$D/rebound.txt"
+grep -E '^(scenario|overall |phase union|verdict)' "$D/rebound.txt"
+python3 -I experiments/paired_rebound_coverage.py "$D" "$D/rebound.txt"
+```
+
+Expect five tests, first summary beginning
+`overall 102 49 55 37 47 18 0.1463939 0.1400024` (rounded),
+12 masked calls and `verdict retire`. The final two overall rows
+compare the same 12 calls before and after masking. Case headers name
+CSV lines, ticks, flags, burst, depth run and direction, histories,
+forecasts, outcome and errors. The post hoc coverage check should
+report 52, 54, 27, 30 and 48 usable windows and 12 complete cases.
+
+
 ## T-2557 · Late arrivals on two tags
 
 [Replay instructions and result](../theories/failed/echo-ridges.md#replay) · [Plan](echo-ridges/plan.md) · [Code](echo-ridges/replay.py)
