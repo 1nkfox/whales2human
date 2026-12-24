@@ -10,6 +10,7 @@ import motion as m
 import tracks
 import run
 import screen
+import side_check
 
 
 class Checks(unittest.TestCase):
@@ -75,6 +76,34 @@ class Checks(unittest.TestCase):
         u = np.array([-1,1])
         ref = run.rotation(np.zeros(2),-5*u,u,5*u,[np.arange(2)])
         self.assertEqual(ref["upper"],.5)
+
+
+class SignBounds(unittest.TestCase):
+    def test_omission(self):
+        xy = {"a":(-1,-19), "b":(0,-1), "c":(1,17), "skip":(.5,99)}
+        np.testing.assert_allclose(side_check.calibration(xy,"skip"),[18,-1])
+        xy.pop("skip")
+        self.assertIsNone(side_check.calibration(xy,"a"))
+
+    def test_control_agreement(self):
+        for lag in (-25., -15., 0., 5., 14., 23.):
+            for k in (-1.,-.5,.3,.9):
+                args = lag,np.array([.2,.8,.5]),k
+                self.assertEqual(a.classify(*args),side_check.label(*args,(a.BASE,a.DELAY_ZERO)))
+
+    def test_hidden_flip(self):
+        p,s = np.array([-5.,5.]),np.array([1.,1.])
+        r = side_check.sign_bounds(p,s,np.array([-10.,-10.]),["a","a"])
+        self.assertTrue(r["step"]["all_positive_lose"])
+        self.assertEqual(r["row"]["fewest"],2)
+        self.assertEqual(r["row"]["better_than_both"],1)
+        self.assertEqual(r["chunk"]["fewest"],1)
+        self.assertEqual(r["row"]["best_gain_by_number_changed"],[-62.5,0.,37.5])
+
+    def test_wrap_disables_bound(self):
+        r = side_check.sign_bounds(np.array([-5.]),np.array([1.]),np.array([-170.]),["a"])
+        self.assertFalse(r["step"]["no_wrap"])
+        self.assertFalse(r["step"]["all_positive_lose"])
 
 
 class Inventory(unittest.TestCase):
