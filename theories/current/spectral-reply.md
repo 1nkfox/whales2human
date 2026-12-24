@@ -18,7 +18,7 @@ The estimate is −0.135 log10, a geometric latency ratio of 0.732 (*a* cases ha
 | 2015-04-01 | 5 | −0.0244 | 0.945 |
 | 2015-04-10 | 2 | +0.0186 | 1.044 |
 
-Two dates include two same-day tag streams (sw090a/sw090b and sw091a/sw091b). Matching is within Tag × REC, so the streams are never paired across tags; date is the unit for uncertainty, so each date contributes one cluster.
+Two dates include two same-day tag streams: 2015-03-31 has 11 pairs from sw090a and four from sw090b; 2015-04-01 has two from sw091a and three from sw091b. Matching is within Tag × REC, so pairs never cross tags; each date contributes one uncertainty cluster.
 
 ## Review-triggered audit
 
@@ -26,7 +26,7 @@ After the initial score, the review on [#2662](https://github.com/DenisSergeevit
 
 Of the 51 original pairs, 43 have at least one cue overlapping an annotated non-wearer coda, and four pairs point to the same later coda. Removing overlapping cues and matching again leaves 14 pairs across six dates. Two of those pairs share a later coda; excluding them leaves 12 pairs. This falls below the frozen floor of 30 pairs, so no adjusted effect is interpreted.
 
-Across the seven original date means, the sample SD is 0.167 log10 and the standard error is 0.063. A rough 80%-power, two-sided 5% t approximation gives a smallest detectable effect near 0.208 log10, a latency ratio of about 1.62. This approximation is unstable with seven dates and is not the planned sign-flip power. A future study should plan power before looking at outcomes, require at least five non-overlapping pairs per date across six or more dates, and use new labelled encounters. The present label and role records are reused in [T-58](spectral-entry.md), which found no held-out forecast improvement for the next marked role.
+Across the seven date-level means, the sample SD is 0.167 log10 and the standard error is 0.063. A rough 80%-power, two-sided 5% t approximation gives a smallest detectable effect near 0.208 log10, a latency ratio of about 1.62. This approximation is unstable with seven dates and is not the planned sign-flip power. A future study should plan power before looking at outcomes, require at least five non-overlapping pairs per date across six or more dates, and use new labelled encounters. The present labels and role records are reused in [T-58](spectral-entry.md), the closest test; it found no held-out forecast improvement for which marked role starts next. [T-189](../failed/identity-reply.md) tested a different cue and the other whale's next coda, not this spectral label and outcome.
 
 ## Limits and reproduction
 
