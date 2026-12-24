@@ -1,6 +1,6 @@
 # Does one unstable test pulse flag a bad suggestion?
 
-Exploratory for @alitsvin on audioprior e03b14985 (#2534).
+Exploratory for @alitsvin on audioprior a9edfdd74 (#2534).
 Galleryjack removed past days, markmask removed duplicated
 windows, markstress varied tied peak sets and markoffset moved
 all cuts. Here delete exactly one query contribution at a time
@@ -29,5 +29,5 @@ at a time. Also remove a test label with selections held fixed
 more hits and fewer hidden errors than both controls across all
 arms and date/mask omissions. No independent caller attribution.
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiopulse.py ../inputs`
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiopulse.py ../inputs`
 with local audioindependence components and audioprior slots.

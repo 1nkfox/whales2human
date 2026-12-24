@@ -25,9 +25,9 @@ def write(key,rows):
 
 
 features,x = br.inputs(root)
-meta = br.read(here.parent.parent/'research-id-audioindependence/experiments/id-audioindependence-components.csv',
+meta = br.read(here/'id-audioindependence-components.csv',
                '9b1fe8fbe91bc0fe04da1af61c01daa7a352df21de6d068fe8e22306028ffe7c')
-prior = br.read(here.parent.parent/'research-id-audioprior/experiments/id-audioprior-slots.csv',
+prior = br.read(here/'id-audioprior-slots.csv',
                 'f0097bed6aa1a25066f801e627c5af7d75e261ee0e3e7a4b4960b7e2f5bf535d')
 assert all(r['clip']==v['clip'] for r,v in zip(meta,features,strict=True))
 day,label,block = (np.array([r[k] for r in meta]) for k in ('day','label','component'))

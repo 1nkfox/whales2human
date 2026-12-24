@@ -59,6 +59,8 @@ Earlier work removed all overlaps (#1802, #2128, #2130), reweighted #2141 compon
 
 [Equal selection volume](id-audiocapacity.md) explains most of the apparent reduction in hidden errors. Distance gives 40 versus 41 for the highest probabilities in the rolling full model, and 36 versus 35 after purging.
 
+[Omitting individual pulse contributions](id-audiopulse.md) gains three correct decisions over the top-two gap at equal volume with purged full features. Dropping February 3 removes that gain.
+
 ## Local verification
 
 [Plan](id-audioindependence-plan.md) · [Code](id_audioindependence.py) · [PCM components](id-audioindependence-components.csv) · [Fingerprints](id-audioindependence-fingerprints.csv) · [Two-name splits](id-audioindependence-pairs.csv) · [January roles](id-audioindependence-roles.csv) · [Logistic folds](id-audioindependence-training.csv) · [Trials](id-audioindependence-decisions.csv) · [Counts by day and mask](id-audioindependence-summary.csv) · [Checks](id-audioindependence.txt)

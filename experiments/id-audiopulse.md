@@ -47,13 +47,12 @@ draw only from original .90 offers.
 
 ## Method and replay
 
-[Plan 2d4136cc4](id-audiopulse-plan.md) · [Code](id_audiopulse.py)
+[Plan 551a728a4](id-audiopulse-plan.md) · [Code](id_audiopulse.py)
 · [Every pulse](id-audiopulse-trace.csv) · [Slots](id-audiopulse-slots.csv)
 · [Decisions](id-audiopulse-decisions.csv) · [Omissions](id-audiopulse-summary.csv)
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiopulse.py ../inputs`
-with S01/S07, #2144 id-sharedmarks-anchors.csv, sibling
-research-id-audioindependence and research-id-audioprior e03b14985.
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiopulse.py ../inputs`
+with S01/S07, [#2144 anchors](https://github.com/DenisSergeevitch/whales2human/blob/8bd0d92fd00838201f765672404c3e37e4e1ff49/experiments/id-sharedmarks-anchors.csv) saved as `../inputs/id-sharedmarks-anchors.csv`, the included component table and audioprior slots.
 Credit Sharma et al., Paradise et al. and DSWP (CC BY 4.0).
 All 231 original 30-bin profiles reproduce within 1e−12 and all
 1,084 chronological winners and probabilities within 1e−10.
