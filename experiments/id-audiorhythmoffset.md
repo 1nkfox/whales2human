@@ -28,8 +28,8 @@ Removing 5560 from any role leaves 16 queries and 370 triples. Selected, correct
 
 ## Replay
 
-[Code](id_audiorhythmoffset.py) · [Per-clip offsets and lags](id-audiorhythmoffset-clips.csv) · [Scores by subset and day](id-audiorhythmoffset-summary.csv). Method height means unrestricted selection. Side names the ranking criterion. The correction moves only peaks within 88 samples, leaving unmatched positions fixed. Permute the observed signed shifts among matched positions, including zero and identity. Each distinct arrangement has the same multiplicity. Score before averaging. References remain marked. Half ties and equal weighting through dates, names, queries and earlier-date/rival cells follow audiorhythmenergy 39b34d78e. Other local inputs are audiolink 10b8baa60 and audioblindpulse 9248d3f8d. These diagnostics require annotation knowledge and cannot verify caller identity.
+[Code](id_audiorhythmoffset.py) · [Per-clip offsets and lags](id-audiorhythmoffset-clips.csv) · [Scores by subset and day](id-audiorhythmoffset-summary.csv). Method height means unrestricted selection. Side names the ranking criterion. The correction moves only peaks within 88 samples, leaving unmatched positions fixed. Permute the observed signed shifts among matched positions, including zero and identity. Each distinct arrangement has the same multiplicity. Score before averaging. References remain marked. Half ties and equal weighting through dates, names, queries and earlier-date/rival cells follow audiorhythmenergy 6716538eb. Other local inputs are audiolink 10b8baa60 and audioblindpulse 55cb16dfe. These diagnostics require annotation knowledge and cannot verify caller identity.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmoffset.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorhythmoffset.py ../inputs
 ```

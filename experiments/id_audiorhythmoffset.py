@@ -54,7 +54,7 @@ def measure(x,times):
 
 
 def study(key,name,digest):
-    return read(Path(sys.argv[2])/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read((Path(sys.argv[1]) if key in ('audiolink','audioblindpulse') else here)/f'id-{key}-{name}.csv',digest)
 
 
 features = {r['clip']:int(float(r['x39'])) for r in read(here/'id-pooledlag-features.csv',
