@@ -43631,9 +43631,11 @@ python3 development.py TABLES counts   # how many recordings have shots, a whale
 python3 after_shot.py TABLES           # peaks outside the whale's chain after a shot (after_shot.txt)
 mkdir CROSS && for f in TABLES/test-part-*.gz; do gunzip -c $f | grep -v '"short": true' > CROSS/$(basename $f .gz); done
 python3 second/second.py cross CROSS cross.txt
+mkdir LIMITS && gunzip -c TABLES/planted-scores.gz > LIMITS/planted.jsonl
+python3 limits.py tell LIMITS          # seconds: which smaller reactions are ruled out (limits.txt)
 ```
 
-The last two lines leave out the nine recordings that could not be read and let the second program score our shots and clicks ([its answer](air-gun-pause/second/cross.txt)), hours with four processes.
+The two lines with `CROSS` leave out the nine recordings that could not be read and let the second program score our shots and clicks ([its answer](air-gun-pause/second/cross.txt)), hours with four processes.
 
 **What the rule does if whales react or not.** `python3 rule.py` and `python3 development.py` name their commands and write [rule.txt](air-gun-pause/rule.txt) and [development.txt](air-gun-pause/development.txt). They use the [table of stations 14 and 16](https://github.com/lemonleks/whales2human/tree/data/air-gun-pause/development).
 
