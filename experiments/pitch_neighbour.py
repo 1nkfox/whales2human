@@ -286,16 +286,18 @@ def same_wearer(control):
                     counts["A irregular"] += 1
                     continue
                 counts["eligible"] += 1
-                counts["rejected"] += copied(windows[0], past)
+                counts["rejected"] += int(copied(windows[0], past))
                 if all(map(regular, windows)):
                     matched.append(((16434+T)//3600, [copied(w, past) for w in windows]))
             print("248", offset/S, "B", "ab"[b], dict(counts), "matched", len(matched))
             if len(matched) < 20:
                 print("inconclusive")
+            if not matched:
                 continue
             n = np.sum([r for _, r in matched], axis=0)
-            passed = n[0] >= .95*len(matched) and max(n[1:]) <= .05*len(matched)
-            print("reject at 0 -120 +120", n, "pass", passed)
+            print("reject at 0 -120 +120", n)
+            if len(matched) >= 20:
+                print("pass", n[0] >= .95*len(matched) and max(n[1:]) <= .05*len(matched))
             for h in sorted({h for h, r in matched}):
                 other = [r for hour, r in matched if hour != h]
                 if other:
@@ -313,17 +315,27 @@ def local_match(a, b):
 
 
 def survivors(tags, rows):
-    counts = Counter()
-    for name, sec in rows:
+    # Per date: original hits, hits in B's predictors, common n, actual, previous, next.
+    counts = {d: np.zeros(6, int) for d in GROUP}
+    for name in sorted(OFFSETS):
         partner, delta = OFFSETS[name]
-        t = sec*S
-        u = t+delta*(S//100)-8*S
-        a, b = marks(tags[partner].marks, u, 24), marks(tags[name].marks, t, 40)
-        assert not copied(a, b)
-        if local_match(a, b):
-            counts[name[:3]] += 1
-            print("local match", name, sec)
-    print("local matches", len(rows), {d: counts[d] for d in GROUP})
+        times = sorted(t*S for tag, t in rows if tag == name)
+        aa = [marks(tags[partner].marks, t+delta*(S//100)-8*S, 24) for t in times]
+        for j, t in enumerate(times):
+            b = marks(tags[name].marks, t, 40)
+            assert not copied(aa[j], b)
+            c = counts[name[:3]]
+            hit = local_match(aa[j], b)
+            if hit:
+                c[0] += 1
+                c[1] += local_match(aa[j], b[b >= -24*S])
+                print("local match", name, t//S)
+            prev, nxt = aa[j-1], aa[(j+1) % len(aa)]
+            if not copied(prev, b) and not copied(nxt, b):
+                c[2:] += [1, hit, local_match(prev, b), local_match(nxt, b)]
+    for date, c in counts.items():
+        print("survivors", date, c)
+    print("local matches", len(rows), sum(counts.values()))
 
 
 def run(tags, control):
