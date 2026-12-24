@@ -48065,6 +48065,24 @@ python experiments/click-gaps/norway_recount.py "$D/clall.txt" "$D/Supplementary
 python experiments/click-gaps/six_minutes.py 360 experiments/dive-memory/dive_memory.py "$D/clall.txt"
 ```
 
+## Sonar audit
+
+Which merged results on the click table change without the whales of sonar experiments ([page](sonar-audit/README.md), [all commands](sonar-audit/commands.csv)). `clall.txt` is [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), not included. Python 3.12, numpy 2.2.6 and scipy 1.18.1, about two minutes.
+
+```sh
+E=experiments/sonar-audit; F=clall.txt
+python -B $E/without.py experiments/companion-stop/companion_stop.py "$F"   # any program without the 32 tags
+python -B $E/pandas_without.py experiments/companion-stop/recount.py "$F"   # reads with pandas, past without.py: 49 lines, the same
+sh $E/no241.sh "$F" out/no241 "$D"   # five programs refitted without 241a/b. D holds clall.txt and Supplementary_data.Rdata (S160W), needs rdata
+# the three commands of thirty checks: T holds CUE, S06 and S19A as in its own section, after its first run has written CUE/clicks.npz
+python -B $E/npz_without.py "$T/CUE/clicks.npz" "$N/CUE/clicks.npz"; ln -s "$T/S06" "$T/S19A" "$N/"   # 150 tags, 118 kept
+for d in "$T" "$N"; do
+  python -I -B experiments/thirty/c4_bottom.py "$d"
+  python -I -B experiments/thirty/e6.py "$d" --score experiments/thirty/scores/e2.txt experiments/thirty/scores/e4.txt
+  python -I -B experiments/thirty/e6.py "$d" --selftest
+done
+```
+
 ## Two overlapping openings
 
 [T02 · Which sounds could arrive in time?](../theories/current/prefix-tracks.md) · [Screen](prefix-tracks-plan.md) · [Three other phones](prefix-phones-plan.md) · [Missing partners](prefix-partners-plan.md) · [Counts and controls](prefix-checks.md) · [Geometry](prefix-geometry.md) · @ZabelinK with OpenAI Codex
