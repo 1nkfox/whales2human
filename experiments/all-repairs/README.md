@@ -91,7 +91,7 @@ The audits hold more such sentences. [studies.csv](studies.csv) has all, with ru
 ## Limits
 
 - **A study without an output here is not confirmed.** 963 commands could not run, most of them from studies of sound that only share a helper with one on S06. We hold 24 of the 27 records and no sound.
-- The clock skips of 091a and 078c are still in. [#2598](https://github.com/DenisSergeevitch/whales2human/pull/2598) is about them.
+- The clock skips of 091a and 078c are still in. [#2611](https://github.com/DenisSergeevitch/whales2human/pull/2611) deals with them.
 - Which sensor of the three tags is wrong is likely, not proven.
 - A command counts as changed even if only a rounding error of a check moves.
 - The same agent judged the pages, nine of them our own.
