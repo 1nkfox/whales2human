@@ -14201,7 +14201,7 @@ Expect +0.55 (p 0.0001) under 3 km, +0.21 (p 0.1035) at 3 to 20 km, -0.27 over 2
 
 ## The sea floor under a group
 
-[Third test of T-1401](../theories/failed/sea-floor.md) · [plan and definitions](sea-floor/plan.md) · expected output: [power](sea-floor/power.txt), [score](sea-floor/output.txt), [checks](sea-floor/checks.txt), [second program](sea-floor/recount.txt).
+[Third test of T-1401](../theories/failed/sea-floor.md) · [plan and definitions](sea-floor/plan.md) · expected output: [power](sea-floor/power.txt), [score](sea-floor/output.txt), [checks](sea-floor/checks.txt), [second program](sea-floor/recount.txt), [checks after review](sea-floor/review.txt).
 Needs the two files of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D/GOC`, as for the test above, and two boxes of sea floor fetched as below, all checked by hash. Python 3.11 or newer with NumPy 2.5.5 (`P`). The second program needs no packages. No manual steps.
 
 ```sh
@@ -14211,9 +14211,11 @@ curl -o "$D/srtm15plus-goc.csv" 'https://coastwatch.pfeg.noaa.gov/erddap/griddap
 "$P" -I experiments/sea-floor/sea_floor.py "$D/GOC" "$D/etopo2022-goc.txt"
 "$P" -I experiments/sea-floor/checks.py "$D/GOC" "$D/etopo2022-goc.txt" "$D/srtm15plus-goc.csv"
 "$P" -I experiments/sea-floor/recount.py "$D/GOC" "$D/etopo2022-goc.txt"
+"$P" -I experiments/sea-floor/review.py "$D/GOC" "$D/etopo2022-goc.txt"
 ```
 
 Expect follow +0.45 (p 0.0198), agreement +0.57, +0.47 with the floor out and the verdict NOT THE SEA FLOOR. Up to a minute each. Without the third argument `checks.py` leaves out the second chart.
+`review.py` holds the checks asked for in review: expect 1% taken out without 28 March, 44% without 29 March and 53% on 28 March alone, and "NOT THE SEA FLOOR" in 62% and 80% of the made-up seas where the floor is half and the chart is wrong by 100 and 150 m. It takes about a minute on six cores, most of it for the made-up seas.
 
 ## Sonar onset
 
