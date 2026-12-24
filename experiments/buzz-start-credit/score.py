@@ -9,6 +9,7 @@ import pandas as pd
 
 def contributions(d):
     """Per-minute savings. Do not use #1295's agreement-gated gain column."""
+    d = d.sort_values(['B', 'br'])
     x, y = d.X.to_numpy(), d.Y.to_numpy()
     p, q = d.p.to_numpy(), d.q.to_numpy()
     assert np.isin([x, y], [0, 1]).all()
@@ -23,26 +24,52 @@ def contributions(d):
     np.testing.assert_allclose(g, np.log(ratio), atol=1e-11, rtol=0)
     # Each position sees a one in exactly this fraction of the circular cuts.
     # R row names in these grids advance by one per minute within tag.
-    original_index = d.index
-    d = d.sort_values(['B', 'br']).copy()
     run = (d.B.ne(d.B.shift()) | d.br.diff().ne(1)).cumsum()
-    freq = d.groupby(run).X.transform('mean').reindex(original_index).to_numpy()
+    freq = d.groupby(run).X.transform('mean').to_numpy()
     return pd.DataFrame(dict(R=x*g, L=(1-x)*g, rotated_R=freq*saving(1),
-                             rotated_L=(1-freq)*saving(0)), index=original_index)
+                             rotated_L=(1-freq)*saving(0)), index=d.index)
 
 
 def stats(a):
-    r, l, rr, rl = a
-    return np.array([r, l, r+l, r-l, rr, rl, r-rr, (r-l)-(rr-rl)])
+    raises, cuts, rot_raises, rot_cuts = a
+    lead = raises - cuts
+    return np.array([raises, cuts, raises + cuts, lead, rot_raises, rot_cuts,
+                     raises - rot_raises, lead - (rot_raises - rot_cuts)])
 
 
 def sensitivity(table):
     settings = np.array(list(product(*table)))
     values = np.array([stats(a) for a in settings.mean(axis=1)])
     passed = (values[:, [0, 3, 6, 7]] > 0).all(axis=1)
+    print('R > L', (values[:, 3] > 0).sum(), 'of', len(values))
     print('min / max / passes', values.min(axis=0), values.max(axis=0),
           passed.sum(), '/', len(values))
     return passed.all()
+
+
+def calibration(d):
+    """Post hoc. Move both log odds together while preserving both rankings."""
+    p, u, x, y = (d[k].to_numpy() for k in ['p', 'ungated', 'X', 'Y'])
+    weights = 1 / (d.pair.nunique() * d.groupby('pair').X.transform('size').to_numpy())
+
+    def shifted(a):
+        factor = np.exp(a)
+        c, v = (r * factor / (1 - r + r * factor) for r in [p, u])
+        g = weights * np.log(np.where(y, v / c, (1 - v) / (1 - c)))
+        return ((2*x - 1)*g).sum(), g.sum(), (weights*(c-p)).sum()
+
+    # Derivative of each signed gain is -abs(v-c), so there is at most one root.
+    lo, hi = -1., 1.
+    if shifted(lo)[0] < 0 or shifted(hi)[0] > 0:
+        print('Post hoc: no crossing in bracket')
+        return
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if shifted(mid)[0] > 0:
+            lo = mid
+        else:
+            hi = mid
+    print('Post hoc odds multiplier, D / total / mean C change', np.exp(mid), *shifted(mid))
 
 
 def report(rows):
@@ -57,7 +84,8 @@ def report(rows):
     rows['broke'] = ~rows.miss_C & rows.miss_ungated
     cols = ['R', 'L', 'rotated_R', 'rotated_L']
     table, supported = [], True
-    for pair, group in rows.groupby('pair'):
+    assert set(rows.pair) == {241, 245, 255, 259}
+    for _, group in rows.groupby('pair'):
         grid = group.groupby('shift')
         assert list(grid.groups) == [-15, 0, 15]
         counts = pd.crosstab(group['shift'], group.X).reindex(columns=[0, 1], fill_value=0)
@@ -75,6 +103,9 @@ def report(rows):
         print(d.groupby(by).agg(n=('Y','size'), before=('earlier','sum'), last=('last','sum'),
               starts=('Y','sum'), C=('p','mean'), updated=('ungated','mean'),
               mean_gain=('g','mean'), fixed=('fixed','sum'), broke=('broke','sum')).to_string())
+    print('agreement x cue, contribution per target at equal pair weight')
+    weighted = d.g / d.groupby('pair').X.transform('size') / d.pair.nunique()
+    print(weighted.groupby([d.agree, d.X]).sum())
     print('nominal lag range', d.lag.min(), d.lag.max())
     print('R, L, total, D, rotated R, rotated L, excess R, excess D')
     base = table[:, 1]
@@ -91,11 +122,15 @@ def report(rows):
     samples = [stats(np.mean(s, axis=0)) for s in product(base, repeat=4)]
     print('resample endpoints', np.quantile(samples, [.025, .975], axis=0))
     quiet = d[d.quiet]
-    print('two B zeros', len(quiet), quiet.Y.sum(), stats(quiet.groupby('pair')[cols].mean().mean().to_numpy())[:4])
+    quiet_mean = quiet.groupby('pair')[cols].mean().mean().to_numpy()
+    print('two B zeros', len(quiet), quiet.Y.sum(), stats(quiet_mean)[:4])
+    print(quiet.groupby('X').agg(n=('Y', 'size'), before=('earlier', 'sum'),
+                                 last=('last', 'sum'), starts=('Y', 'sum')))
     for x, group in d.groupby('X'):
         examples = group[group.fixed | group.broke]
         print('changed decision examples', x)
         print(examples.sort_values('g').iloc[[0, -1]][['A','ar','B','br','X','Y','p','ungated','g']])
+    calibration(d)
     if not supported:
         print('Inconclusive coverage')
     elif nominal[0] <= 0 or nominal[3] <= 0:
