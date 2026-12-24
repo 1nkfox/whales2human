@@ -42561,6 +42561,40 @@ python3 merge_slices.py . part-* && python3 second.py score
 
 `cross_score.py` scores the shots and clicks that our program found, `after_verdict.py` those that our check had left out. Both need the records of a full scan by our program.
 
+## A pause after a coda
+
+[Plan](coda-hush/plan.md) · [scorer](coda-hush/score.py) · [second count](coda-hush/check.py) · [checks after the score](coda-hush/after.py) · [checks after review](coda-hush/after_review.py) · recorded [gate](coda-hush/gate.txt), [score](coda-hush/output.txt), [count](coda-hush/check.txt) [checks](coda-hush/after.txt) and [review checks](coda-hush/after-review-output.txt) · [result](../theories/failed/coda-hush.md).
+
+**From this repository alone.** No audio and no download. Needs numpy and scipy (tested with Python 3.13.18, numpy 2.5.3 and scipy 1.18.1 on Linux; the processes need `fork`). With `D` an absolute path outside the repository:
+
+```sh
+python3 -I experiments/coda-hush/tables.py "$D"
+python3 -I experiments/hawaii_coda_effect_tables.py "$D/coda"
+python3 -I experiments/coda-hush/score.py "$D" --test
+python3 -I experiments/coda-hush/score.py "$D" --gate
+python3 -I experiments/coda-hush/check.py "$D" 300
+python3 -I experiments/coda-hush/after.py "$D"
+python3 -I experiments/coda-hush/after_review.py "$D"
+```
+
+Expect 4 tables with 371,109 clicks and 42 with 101,428, all hashes matching. The first line of `after_review.py` is the primary score: 71 pauses in 451 pairs, 0.1662 expected, p 0.6290. The second count gives 71, 61 and 451 with 74.2 expected. With four processes the checks take up to eleven minutes each, the rest three or less. No manual step.
+
+[codas.csv](coda-hush/codas.csv) lists the 844 codas the scorer takes from the 46 tables (first and last click in seconds from the start of the table, direction in ms, cases and pauses): 224 of them have a case, 451 cases and 71 pauses in all. `tables.py "$D" --write` makes it and the text again.
+
+**The whole score** also needs 12 added recordings, one of its controls. They are stored only in a contributor's fork:
+
+```sh
+mkdir -p "$D/S08K/mix"
+R=https://raw.githubusercontent.com/lemonleks/whales2human/bbb15e18a30b6ff0f12c9bf8a09591b56aaf7f24/S08K
+while read -r _ f; do curl -fsSL --retry 2 "$R/$f" -o "$D/S08K/$f"; done < experiments/beat-pace-mix.sha256
+(cd "$D/S08K" && shasum -a 256 -c --quiet) < experiments/beat-pace-mix.sha256
+python3 -I experiments/coda-hush/score.py "$D"
+```
+
+Expect "READING: no change of more than 8 points" at the end. Without the 12 files the program prints the score and its first three controls, then stops.
+
+**Where the tables come from.** 42 of the 46 were text here already. The four large ones hold 423 of the 451 cases. The score was first run on the files of #1171, pinned in [beat-pace.sha256](beat-pace.sha256) and stored only in that fork. The text here is not a copy of them: on 23 December 2026 we made the four again with [beat_clicks.py](beat_clicks.py) from 899 one-minute files of NOAA (167 GB pass through, 20 GB stay, see [Side by side](#side-by-side)), and they do **not** match those hashes. The number of clicks agrees with a reviewer's count of the pinned ones (472,537 with the 42 text tables), and so do the click times and directions of all 3,562 tracks that [beat-pace-trains.txt](beat-pace-trains.txt) lists for three of the four. The primary score is the same digit for digit. A second session of the same agent rebuilt them from a separate download and got the same clicks.
+
 ## After another whale's coda
 
 [Plan](hawaii-coda-effect-plan.md) · [scorer](hawaii_coda_effect.py) · [second scorer](hawaii_coda_effect_check.py) · [held-out clicks as text](hawaii-coda-effect-clicks.txt) and their [reader](hawaii_coda_effect_tables.py) · [detections, encounters, wiring and what was left out](hawaii-coda-effect-detections.csv) · [minutes with MD5](hawaii-coda-effect-minutes.txt) · [clicks from audio](hawaii_coda_effect_clicks.py) · [by encounter](hawaii_coda_effect_encounters.py) · [recorded outputs](hawaii-coda-effect-checks.md) · [result](../theories/current/hawaii-coda-effect.md).
