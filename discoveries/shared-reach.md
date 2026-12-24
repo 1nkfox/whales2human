@@ -36,7 +36,7 @@ With the [right range](#the-range-was-slightly-wrong) ([output](../experiments/m
 
 2018-2019, where the plan was made, gave the same: pace +0.18 near and +0.21 far ([output](../experiments/moves-together/reach-development.txt), [test](../experiments/moves-together/reach-test.txt)). Whales of other days at the same distances give -0.04 to +0.01.
 
-**The test can see closeness.** With a likeness [planted in close whales only](../experiments/moves-together/reach-planted.txt), pace gives near less far +0.45 (+0.14 to +0.82).
+**The test can see closeness in pace, hardly in course.** We gave a shared part of 40% to close whales only, [200 times](../experiments/moves-together/reach-plants.txt). For pace near less far is then +0.35 on average (+0.16 to +0.54 in 90% of runs), and the test sees it in **84%** of them. @DenisSergeevitch finds +0.33 and 75% in 60 runs of their own. For course it sees it in **30%** only. With nothing planted it is seen in 2 to 3%. An earlier version of this page showed one planted run with +0.45, which was a lucky draw.
 
 ## The range was slightly wrong
 
