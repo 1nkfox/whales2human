@@ -1,6 +1,6 @@
 # Two related pairs share a direction test on one date pair
 
-[Plan 1d4056638](id-pairaxis-plan.md) · [Code](id_pairaxis.py) · [Projections](id-pairaxis-transfer.csv) · [Day differences](id-pairaxis-directions.csv) · [Costs](id-pairaxis-costs.csv) · [Cells](id-pairaxis-cells.csv) · [Summary](id-pairaxis-summary.csv)
+[Plan f8a68745a](id-pairaxis-plan.md) · [Code](id_pairaxis.py) · [Projections](id-pairaxis-transfer.csv) · [Day differences](id-pairaxis-directions.csv) · [Costs](id-pairaxis-costs.csv) · [Cells](id-pairaxis-cells.csv) · [Summary](id-pairaxis-summary.csv)
 
 **No transfer test has disjoint IDs.** Only 5562/6058 has earlier shared dates to supply a direction. The two recipients share one donor ID each and the same reference and target dates, 1 and 11 February 2010. Both also reuse 6035. This is limited evidence of alignment, with no independent replication.
 
@@ -26,9 +26,9 @@ For each interval, mean swapped cost minus matched cost equals twice the product
 
 The [published DFA summary](../discoveries/published.md) reports 73–83% individual assignment within unit for 5R1. [#1360](../theories/failed/duration-shape.md) obtains 65.45% shape accuracy using both directions of the same two dates for 6035 and 6058 on S01, classifying each call separately. Here the joint assignment supplies one call per known name and uses only forward dates on [S24G](../SOURCES.md#s24g-identity-cues). These rates cannot be directly compared. The selected unit and type were known from contextpairs and contextperm. Shared calls and catalogue labels preclude claims of independent identification.
 
-Run with sibling contextpairs a697c1e91 from repository root.
+Run with the included contextpairs a697c1e91 from repository root.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_pairaxis.py ../inputs ../research-id-contextpairs/experiments/id_contextpairs.py
+python3 -IB experiments/id_pairaxis.py ../inputs experiments/id_contextpairs.py
 git diff --exit-code -- 'experiments/id-pairaxis-*.csv'
 ```

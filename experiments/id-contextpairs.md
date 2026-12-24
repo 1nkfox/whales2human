@@ -22,6 +22,8 @@ All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the tw
 
 [Permuting whole days of labels](id-contextperm.md) puts the selected U × 5R1 result at the maximum in two of 144 assignments. Accounting for 12 comparisons gives a descriptive adjusted fraction of 1/6. The test reuses the data that suggested this contrast.
 
+[Interval contributions](id-pairaxis.md) show that the second interval contributes most in seven of eight U × 5R1 comparisons. Both transfer checks share one animal with the original pair and use the same test dates.
+
 ## Replay
 
 Credit Gero, Whitehead and Rendell (Dominica Sperm Whale Project) for [S24G](../SOURCES.md#s24g-identity-cues), and Sharma et al. for [S01](../SOURCES.md#s01-dominica-dialogues). Use Python 3.11 with openpyxl and NumPy. Supply the verified workbook at `../inputs/S24G/gero2016_identity_cues_ici.xlsx` and `../inputs/S01/DominicaCodas.csv`.
