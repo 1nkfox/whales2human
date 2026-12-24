@@ -39,3 +39,15 @@ For a page that is contradicted or finer, I say what the difference would do if 
 ## Limits set in advance
 
 One reader, a language model, which expects gaps. The word filter misses controls under other names, such as decoys or wrong partners. A gap in the text does not make a result wrong.
+
+## Added on 24 December, after the reading and before any run
+
+One drawn study, [T-1038](../../theories/failed/buzz-time-direction.md), rotates its control cue the other way than its plan says. I left open what that does. This plan allowed a rerun only on files that I already had. I now fetch the one file that the study names, from the address in our ledger and with its checksum, and answer three questions with the study's own functions. The model, the rows and the fits do not change.
+
+1. How often is the next scored row of a recipient exactly one minute later? Only there is the borrowed buzz a fresher one.
+2. What error does the control have when each row gets the buzz of the row **before**, as the plan reads?
+3. What error does it have over all circular offsets within a recipient, the same offset number for every recipient?
+
+The published errors are 37.204 m (both histories), 37.263 m (with the past buzz) and 37.203 m (with the rotated buzz). They must come out first.
+
+**Prediction:** the control turned the planned way also lies within 0.1 m of 37.204, and the past buzz still does not beat it. If the past buzz does beat it, the page's sentence that the past cue loses to the rotated cue depends on the direction. The verdict cannot change, because it needs an error 5% lower.
