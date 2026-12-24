@@ -1,0 +1,16 @@
+entrance, three seasons
+direct test: 80 pairs on 72 dates, spacings not compared; factor 0.353, upper end 0.467
+  if 80 of them can be judged, the test passes with at most 4 read as two whales. It passes when the true rate is 0%: 100.0%, 2%: 97.7%, 5%: 62.2%, 10%: 9.3%, 15%: 0.5%, 20%: 0.0%, 30%: 0.0%
+  if 60 of them can be judged, the test passes with at most 2 read as two whales. It passes when the true rate is 0%: 100.0%, 2%: 87.8%, 5%: 41.4%, 10%: 5.3%, 15%: 0.4%, 20%: 0.0%, 30%: 0.0%
+  if 40 of them can be judged, the test passes with at most 1 read as two whales. It passes when the true rate is 0%: 100.0%, 2%: 81.0%, 5%: 39.7%, 10%: 8.0%, 15%: 1.2%, 20%: 0.1%, 30%: 0.0%
+  misreading that makes 25% of the finding is a rate of 18%
+  misreading that makes 50% of the finding is a rate of 30%
+  misreading that makes 100% of the finding is a rate of 46%
+  1425 pairs can be swapped; own slope +0.680, s_1 84.3%, unanchored share 0.66, 2000 worlds each, 500 draws of dates in each
+  1 null                                         refuted 0.0%, survives 0.2%, undecided 99.8%; true value inside the bracket 33.6%; E_hi at most a quarter 100.0%; slope of all pairs -0.036
+  2a half of the finding is misreading           refuted 5.8%, survives 0.0%, undecided 94.2%; true value inside the bracket 94.2%; E_hi at most a quarter 0.0%; slope of all pairs +0.232
+  2b all of it is misreading                     refuted 100.0%, survives 0.0%, undecided 0.0%; true value inside the bracket 100.0%; E_hi at most a quarter 0.0%; slope of all pairs +0.408
+  3 a true finding, no misreading                refuted 0.0%, survives 68.2%, undecided 31.9%; true value inside the bracket 32.4%; E_hi at most a quarter 100.0%; slope of all pairs +0.264
+  4 companions on one bearing, null              refuted 0.0%, survives 0.0%, undecided 100.0%; true value inside the bracket 100.0%; E_hi at most a quarter 0.0%; slope of all pairs -0.036
+  5 a true finding, companions half as close     refuted 0.0%, survives 0.0%, undecided 100.0%; true value inside the bracket 84.5%; E_hi at most a quarter 0.0%; slope of all pairs +0.263
+  6 all misreading, anchored half as close       refuted 3.5%, survives 0.0%, undecided 96.5%; true value inside the bracket 100.0%; E_hi at most a quarter 0.0%; slope of all pairs +0.410
