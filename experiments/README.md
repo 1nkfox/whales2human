@@ -44,6 +44,23 @@ See the [projected collision replay](../theories/current/projected-clash.md#repl
 [T-1975 · Shrinking delay](../theories/failed/dive-coupling.md#replay-and-overlap) · [Plan](dive-coupling-plan.md) · [Scorer](dive_coupling.py) · [Input hashes](pressure-time.sha256)
 
 [T-1984 · Broken click matches](../theories/current/paired-dive.md) · [Plan](paired-dive-plan.md) · [Scorer](paired_dive.py) · [Independent replay](paired_dive_check.py) · [Archive search](paired-dive-archive.md). Run `python3 -I experiments/paired_dive.py ROOT --rows` on the [pinned files](pressure-time.sha256). Expect 26/71 disruptions on 241 and 0/252 on 248.
+
+## T-2047 Surface-event latency and following-dive coverage
+
+[Result](../theories/failed/surface-event-latency.md) · [plan](surface-event-latency-plan.md) · [S06 hashes](surface-event-latency-inputs.sha256).
+Place the pinned S19A retag CSV at `$D/retag.csv` and the 21 checksum-matched S06 v2 10 Hz files in `$D/S06`. The programs verify S06 checksums. Python 3.11+, NumPy and SciPy are required.
+
+```sh
+python -I experiments/surface_event_latency.py --retag "$D/retag.csv" --tags "$D/S06" --details
+python -I experiments/surface_event_latency_check.py --retag "$D/retag.csv" --tags "$D/S06"
+```
+
+Expect 199 qualifying shallow runs and class counts of 173 / 0 / 0 / 26 for full following dive, edge, short follow-up and long tail. The zero edge count follows from T-2019’s previously published terminal distances on the same profiles. Add `--release-cutoffs` to both commands to reproduce the post hoc `dive.py` cutoff check (164 / 1 / 0 / 25, with the one edge on `sw15_090b`). Both cohorts fall below the frozen support gate. The [2026-12-24 detachment sensitivity](../theories/failed/surface-event-latency.md#post-hoc-estimated-detachment-check-2026-12-24) uses the same inputs and the pinned T-1632 deployment table. It gives 159 / 6 / 0 / 18, with five dates contributing both pressure classes and unknown acoustic coverage.
+
+```sh
+python -B -I experiments/surface_event_detachment_coverage.py --retag "$D/retag.csv" --tags "$D/S06"
+```
+
 ## Common scale drift and relative tempo convergence
 
 [T02 · S01 exploratory test](../theories/failed/tempo-drift-convergence.md) ·
