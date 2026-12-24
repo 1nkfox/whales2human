@@ -36,6 +36,7 @@ Nine days, 2014 to 2016, days counted equally. The stage (down, up, shallow, dee
 | **Episodes close in time.** Other episodes over 30 min away | +.85 (+.43 to +1.02), undecided by the rule |
 | **One large day.** Without 2 March 2015 | +1.04 (+.61 to +2.05) |
 | **Two types under one name.** Quick calls of five clicks counted as a kind of their own | +1.16 (+.77 to +2.75) |
+| **Our rule of kinds.** The type names of the authors of the table in its place | +1.27 (+.81 to +3.61) |
 | Calls on the way down and at the surface only | +1.06 (+.77 to +1.49) |
 | Calls on the way down and up only | nothing to divide |
 | Calls on the way up and at the surface only, four days | nothing to divide |
@@ -50,15 +51,16 @@ The gap between same and other stage is about .22 in each of the first three row
 | --- | ---: | ---: | ---: | ---: |
 | As planned, nine days | .239 | .214 | .611 | **+1.07** (+.80 to +1.47), mostly the stage |
 | Afterwards: quick calls of five clicks apart, eight days | .149 | .185 | .257 | +.67 (+.01 to +1.98), undecided |
+| Afterwards: the type names of the authors, eight days | .147 | .183 | .238 | nothing to divide |
 | Afterwards: `1+1+3` of 0.55 s or longer, five days | .174 | .231 | .238 | nothing to divide |
 
-.61 means a factor of 1.8, on `sw085` 3.4 for `1+1+3` alone. That is too much for one type. The rule of T-1560 looks at rhythm only and calls a five long-long-short-short from a ratio of 1.5 on. A quick `5R1` with a slightly stretched start passes. **On the way down 112 of 214 calls named `1+1+3` last under 0.55 s**, at other stages 17 of 1,914. So the planned verdict tells again that the *types* change with the dive. Whether one type changes its tempo is open.
+.61 means a factor of 1.8, on `sw085` 3.4 for `1+1+3` alone. That is too much for one type. The rule of T-1560 looks at rhythm only and calls a five long-long-short-short from a ratio of 1.5 on. A quick `5R1` with a slightly stretched start passes. **On the way down 112 of 214 calls named `1+1+3` last under 0.55 s**, at other stages 17 of 1,914. The authors of the table name all 129 of these `5R1`, and all but one of the others `1+1+3`. So the planned verdict tells again that the *types* change with the dive. Whether one type changes its tempo is open.
 
-**The first result does not hang on this.** With the quick calls apart, agreement is .456 in the episode, .492 at the same stage and .235 at another.
+**The first result does not hang on this.** With the quick calls apart, agreement is .456 in the episode, .492 at the same stage and .235 at another. With the type names of the authors it is .488, .553 and .242.
 
 The verdict of T-1560 itself [stays with the split](../../experiments/setting-dive/results/reply-check.txt): within 5 s .497, in the episode .489.
 
-**It matters for T-1866.** That page calls a gap long above 1.5 medians. On our rows its kind of five clicks without a long gap holds 2,535 calls, 638 of them under 0.55 s. With those apart, on the same nine days and in our shorter count, both of its steps keep their sign and shrink to less than half: within 5 s against the episode from +.052 to +.023 (+.005 to +.040), the episode against other episodes from +.192 to +.068 (+.009 to +.142). So its finding stands here, smaller. We have not rerun its own program. The cut at 0.55 s was chosen after looking: calls of five are fewest between 0.5 and 0.7 s, but not absent.
+**It matters for T-1866.** That page calls a gap long above 1.5 medians. On our rows its kind of five clicks without a long gap holds 2,535 calls, 638 of them under 0.55 s. With those apart, on the same nine days and in our shorter count, both of its steps keep their sign and shrink to less than half: within 5 s against the episode from +.052 to +.023 (+.005 to +.040), the episode against other episodes from +.192 to +.068 (+.009 to +.142). So its finding stands here, smaller. We have not rerun its own program. The cut at 0.55 s was chosen after looking, but it agrees with the type names of the authors.
 
 ## What this says and what not
 

@@ -4,6 +4,7 @@ Usage: python3 -I experiments/setting-dive/tempo_after.py retag.csv S06_DIR"""
 import csv
 import importlib.util
 import pathlib
+import re
 import sys
 
 import numpy as np
@@ -121,3 +122,20 @@ for label, v in found.items():
     b = v[np.random.default_rng(20261234).integers(len(v), size=(T.DRAWS, len(v)))].mean(1)
     a = v.mean(0)
     print(f"AS IN T-1866, {label}: {len(v)} days, within 5 s {a[0]:.3f}, episode {a[1]:.3f}, other episodes of the tag {a[2]:.3f}; episode minus 5 s {a[1] - a[0]:+.3f} ({np.quantile(b[:, 1] - b[:, 0], .025):+.3f} to {np.quantile(b[:, 1] - b[:, 0], .975):+.3f}); other minus episode {a[2] - a[1]:+.3f} ({np.quantile(b[:, 2] - b[:, 1], .025):+.3f} to {np.quantile(b[:, 2] - b[:, 1], .975):+.3f})")
+
+# The type names of the authors of the table in place of our rule and our cut
+label = {}
+for r in csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")):
+    label.setdefault((r["Tag"][2:].lstrip("0"), float(r["TsTo"]), r["Whale"]), r["guy_coda_type"])
+typed = {t: np.array([label[t, r[0], r[2]] or "none" for r in v]) for t, v in data.items()}
+quick = [typed[t][i] for t in data for i in range(len(data[t])) if main[t][i] and long[t][i] < .55]
+slow = [typed[t][i] for t in data for i in range(len(data[t])) if main[t][i] and long[t][i] >= .55]
+for what, z in (("under 0.55 s", quick), ("from 0.55 s on", slow)):
+    k, n = np.unique(z, return_counts=True)
+    print(f"AUTHORS' TYPES of our 5LLss {what}: " + ", ".join(f"{k[i]} {n[i]}" for i in np.argsort(-n)[:6]))
+named = {t: np.array([not re.search("noise|none|nan", k, re.I) for k in v]) for t, v in typed.items()}
+show("AUTHORS' TYPES, tempo within one type", lambda t, v: both(named[t]) & (typed[t][:, None] == typed[t]))
+every = sorted({k for v in typed.values() for k in v})
+v, days = T.table(data, {t: tuple(m & both(named[t]) for m in ms[t]) for t in data}, {t: np.array([every.index(k) for k in v]) for t, v in typed.items()})
+(s, m), sci, base, top, word, n = T.result(v, np.random.default_rng(20261235), T.DRAWS)
+print(f"FIRST SCORE with the AUTHORS' TYPES: {n} days, {m[0]:.3f} {m[1]:.3f} {m[2]:.3f}, share {s:+.2f} ({sci[0]:+.2f} to {sci[1]:+.2f}) {word}; {sum(z.sum() for z in named.values())} of {sum(map(len, named.values()))} calls have a type")

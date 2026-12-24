@@ -18,3 +18,7 @@ FIRST SCORE, kinds with number of clicks and quick or not, no rhythm: 9 days, 0.
 its kind of five clicks without a long gap: 2535 calls, 638 under 0.55 s, 1862 named 1+1+3 by our rule
 AS IN T-1866, its kinds: 9 days, within 5 s 0.192, episode 0.245, other episodes of the tag 0.437; episode minus 5 s +0.052 (+0.025 to +0.084); other minus episode +0.192 (+0.050 to +0.333)
 AS IN T-1866, its kinds, quick calls of five apart: 9 days, within 5 s 0.101, episode 0.124, other episodes of the tag 0.192; episode minus 5 s +0.023 (+0.005 to +0.040); other minus episode +0.068 (+0.009 to +0.142)
+AUTHORS' TYPES of our 5LLss under 0.55 s: 5R1 129
+AUTHORS' TYPES of our 5LLss from 0.55 s on: 1+1+3 1998, 6R 1
+AUTHORS' TYPES, tempo within one type: 8 days, episode 0.147, same stage 0.183, another stage 0.238; another minus same +0.055 (-0.027 to +0.146); share +0.60 (-0.99 to +2.44) NOTHING TO DIVIDE
+FIRST SCORE with the AUTHORS' TYPES: 9 days, 0.488 0.553 0.242, share +1.27 (+0.81 to +3.61) MOSTLY THE STAGE; 3704 of 3704 calls have a type
