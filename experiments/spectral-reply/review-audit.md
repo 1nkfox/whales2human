@@ -25,7 +25,11 @@ For a future sample, use at least five non-overlapping matched pairs per date an
 
 ## Same-day tags
 
-On two dates the scored rows include paired views from two same-day tags. Pair matching is restricted to the same `Tag × REC` stratum. The paired views contribute only to their common date cluster, not as independent dates. Future work should continue to keep date as the uncertainty unit and avoid cross-tag pairing.
+On 2015-03-31 the matched sample contains 11 pairs on sw090a and four on sw090b; on 2015-04-01 it contains two on sw091a and three on sw091b. Pair matching is restricted to the same `Tag × REC` stratum. Each same-day tag stream contributes only within its common date cluster, not as an independent date. Future work should keep date as the uncertainty unit and avoid cross-tag pairing.
+
+## Prior-work correction
+
+[T-58](../../theories/current/spectral-entry.md) is the closest test: the same manual spectral classes did not improve held-out prediction of which local role starts next. [T-189](../../theories/failed/identity-reply.md) is related timing work, but tested the other whale's next coda after a different coda cue; it is not this same cue and outcome.
 
 ## Interpretation
 
