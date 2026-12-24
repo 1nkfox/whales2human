@@ -1989,7 +1989,7 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2244 · Can a reader get every number of our discovery pages?](discovery-numbers/README.md)
 
-[T-NNNN · Can a reader tell from the page what the shuffle kept fixed?](shuffle-text/README.md)
+[T-2602 · Can a reader tell from the page what the shuffle kept fixed?](shuffle-text/README.md)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it) · [The fourth text, #1452](plan-gaps/readers-1452.md#repeat-it) · [The same sensor fault in other studies](plan-gaps/pressure-fault.md#repeat-it)
 

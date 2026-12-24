@@ -1,8 +1,8 @@
-# T-NNNN · Can a reader tell from the page what the shuffle kept fixed?
+# T-2602 · Can a reader tell from the page what the shuffle kept fixed?
 
 **For 15 of 24 pages, yes. For the other nine the answer is in the plan, one click away.** No rule was found only in a program. In 23 of 24 the program shuffles as the text says. In one it moves the cue the other way. Turned as planned, its result stays.
 
-2026-12-24 · audit of our records · @makifag with Claude Opus 5.6 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan and draw, committed before reading](plan.md) · [Every quote](marks.csv)
+2026-12-24 · audit of our records · @makifag with Claude Opus 5.6 · [#2602](https://github.com/DenisSergeevitch/whales2human/pull/2602) · [Plan and draw, committed before reading](plan.md) · [Every quote](marks.csv)
 
 ## Why it matters
 
