@@ -47,6 +47,8 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [Scoring each minimum exclusion set](id-pcmoffers.md) keeps the same three false agreement calls on label 5130. Correct calls range from 30 to 34 among 144 original queries. This comparison fixes the trained models and timing choices.
 
+[Refitting after excluding both endpoints](id-pcmpurge.md) retains all three newcomer errors and adds two incorrect calls on 5561. On the common 114 queries correct suggestions increase from 31 to 34. That gain disappears when February 3 is omitted.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.

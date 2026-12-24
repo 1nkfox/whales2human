@@ -1,6 +1,6 @@
 # Removing both endpoints preserves three newcomer errors and adds two enrolled errors
 
-[Plan f78ae7ec3](id-pcmpurge-plan.md) · [Decisions](id-pcmpurge-decisions.csv) · [Training counts](id-pcmpurge-history.csv) · [Results by day, omission and ID](id-pcmpurge-summary.csv)
+[Plan 6c5856df3](id-pcmpurge-plan.md) · [Decisions](id-pcmpurge-decisions.csv) · [Training counts](id-pcmpurge-history.csv) · [Results by day, omission and ID](id-pcmpurge-summary.csv)
 
 All three original .80 agreement errors for first-day 5130 on February 1
 remain after removing both sides of 13 unavoidable collisions and
@@ -43,7 +43,7 @@ et al., DSWP and Sharma et al. [Sources](../SOURCES.md).
 ## Replay
 
 Python 3.11.6, NumPy 2.4.6 and scikit-learn 1.7.2. Use pcmoffset
-b83553b41, pcmexclusive b7944d50e, #2141 edges and #2221 0e77beb33.
+b83553b41, pcmexclusive b7944d50e, #2141 edges and [#2221](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoffmask.md) at 72e6cb5dc.
 The optional cross-check also reads #2218 shortlist decisions and
 #2215 frontier witnesses from the inputs directory. Intact decisions
 match all 449 original slots. The original routines independently
@@ -52,8 +52,8 @@ probabilities within 1e-12 and every agreement decision.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-P=../research-id-markdistractor/experiments
-../inputs/adapt-env/bin/python -IB experiments/id_pcmpurge.py "$P/id-pcmoffset-pairs.csv" "$P/id-pcmexclusive-clips.csv" ../inputs/id-pcmfolds-edges.csv ../research-id-runoff/experiments/id-runoffmask-decisions.csv
-../inputs/adapt-env/bin/python -IB experiments/id_pcmpurge_check.py ../inputs ../research-id-runoff/experiments "$P/id-pcmexclusive-clips.csv"
+P=experiments
+python3 -IB experiments/id_pcmpurge.py "$P/id-pcmoffset-pairs.csv" "$P/id-pcmexclusive-clips.csv" ../inputs/id-pcmfolds-edges.csv ../research-id-runoff/experiments/id-runoffmask-decisions.csv
+python3 -IB experiments/id_pcmpurge_check.py ../inputs ../research-id-runoff/experiments "$P/id-pcmexclusive-clips.csv"
 git diff --exit-code -- 'experiments/id-pcmpurge-*.csv'
 ```
