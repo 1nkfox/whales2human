@@ -27,10 +27,15 @@ direction, deep-baseline runs and 30-minute block.
 | Equal encounter weights | 9/24 | 17/7 | .415654 | .415785 | −.000130 |
 
 The update hurt 14 forecasts and helped 10. Both directions in 182 lost.
-Every reciprocal pair in 199 and 186 had one direction gain and one
-lose. The strongest gain was +.200664 on 199a→199c, three forecasts with
-three starts. The strongest loss was −.113897 on 199b→199c, five forecasts
-with two starts. The descriptive three-group sign-flip tail was 5/8.
+The 199a/199c pair gained in both directions. The gain was +.200664 on
+199a→199c (three forecasts, three starts) and +.026263 on 199c→199a
+(two forecasts, zero starts). The other two reciprocal pairs in 199 and
+the pair in 186 each gained in one direction and lost in the other.
+The strongest loss was −.113897 on 199b→199c, five forecasts with two
+starts. The +.025351 gain for encounter 199 is against a weak joint-history
+model. It estimated 15 feature coefficients from five forecasts with one start
+from the two 2017 encounters. The descriptive three-group sign-flip
+tail was 5/8. [Review recount](https://github.com/DenisSergeevitch/whales2human/pull/2275#pullrequestreview-6489263899).
 Omitting largest group 199 increased the update's loss relative to
 history by .012871. Omitting 182 gave a gain of .014416 and omitting
 186 gave a loss of .001936.
@@ -63,8 +68,12 @@ cases, scores and verdict. The replay generates all misses locally.
 [S148M](../../SOURCES.md#s148m-norwegian-minute-records) supplies
 exposure, movement, annotation coverage and recording origins. Both
 are reused, including in [T-127](../failed/search-time.md). Both
-directions and all tags stay within their physical encounter. Direct
-arrivals, a verified shared clock and continuous separation are
-unavailable. The comparison addresses annotated timing. The next test
+directions and all tags stay within their physical encounter.
+[T-401](../failed/norway-pair-separation.md) reports S299R model-estimated
+separations of about 5–23 km for 182a/b and 40–54 km for 186a/b at
+matched vocal onsets during Baseline. These ranges weaken the case
+for treating the 2017 tags as pairs that could hear each other's
+feeding buzzes. Direct arrivals and a shared acoustic clock remain
+unverified. The comparison addresses annotated timing. The next test
 needs new paired hunts with synchronized audio, verified received starts
 and enough repeated same-stage opportunities.
