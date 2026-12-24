@@ -45,6 +45,8 @@ Crops can overlap, and each cohort covers one date.
 
 [Independent peak detection](id-audiomargin.md) gives six full and 18 profile changes. With 35 reviews per direction the top-two gap misses one more full-model change than maximum probability, and ties it on profile.
 
+[Disjoint clicks](id-audiopairs.md) retain a within-recording match. Across eight equally weighted episodes a profile matched the other channel of the same coda in 91.62% of two-choice comparisons versus 84.78% for received level. These scores do not measure identity accuracy.
+
 ## Replay
 
 [Plan c66cc74e8](id-audiochannel-plan.md) · [Code](id_audiochannel.py)

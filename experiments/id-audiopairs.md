@@ -20,5 +20,5 @@ The frozen detector used both channels to choose aligned centers. This tests rep
 [Plan and pre-score note](id-audiopairs-plan.md) · [Code](id_audiopairs.py) · [Support](id-audiopairs-support.csv) · [Pair scores](id-audiopairs-pairs.csv) · [Episode results and omissions](id-audiopairs-summary.csv). The digest-checked inventory and membership tables come from audiochannel 1c8781c79. Membership contains S19A line locators only for timing. The script reads durations from local S19A. No raw onset or end times are exported.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiopairs.py ../inputs ../research-id-audiochannel/experiments/id-audiochannel-inventory.csv ../research-id-audiochannel/experiments/id-audiopauses-members.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiopairs.py ../inputs experiments/id-audiochannel-inventory.csv experiments/id-audiopauses-members.csv
 ```
