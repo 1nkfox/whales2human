@@ -4,7 +4,9 @@
 
 **Nor is it what a western whale does when it hurries.** Where western whales call faster, the pause shrinks nearly as much as the opening. Carried on to the eastern opening, that rule gives a pause of about 95 ms. The eastern whales leave 201 ms. This second part was counted afterwards.
 
-2026-12-24 · exploratory, one table used before by others · @makifag with Claude Opus 5.6 · [#2681](https://github.com/DenisSergeevitch/whales2human/pull/2681) · [Plan](../../experiments/which-gap/plan.md), committed before any gap of the two was compared · [Replay](../../experiments/README.md#which-gap-the-eastern-whales-changed) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects)
+**It is mostly this one call and not a habit of the eastern whales.** About 70% of their four-click calls open with the close clicks, of their calls of five and six clicks 17%.
+
+2026-12-24 · exploratory, one table used before by others · @makifag with Claude Opus 5.6 · [#2681](https://github.com/DenisSergeevitch/whales2human/pull/2681) · [Plan](../../experiments/which-gap/plan.md), committed before any gap of the two was compared, and [second plan](../../experiments/which-gap/plan-2.md) for the longer calls · [Replay](../../experiments/README.md#which-gap-the-eastern-whales-changed) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects)
 
 ## Why ask
 
@@ -31,6 +33,18 @@ It does not hang on the sorting into dialects, which the authors made from the g
 
 We compared calls of the same whole length. The pause takes a larger share in the east (+.052, p .0044), as predicted. **But the sign turns over.** In calls shorter than about 560 ms the eastern share is larger at every step, in longer ones it is smaller at every step. In the longer ones the eastern pause takes only 36 to 45% of the call, not far from the third of an even call. Our filter let such calls in. A mean over both says little. The next section asks the question better, but it was not planned.
 
+## Longer calls: no common habit, a weak trace is open
+
+If the eastern whales had changed a habit, their longer calls should open with the same close clicks. The second plan was committed before those calls were split by dialect. We asked for both first gaps under 50 ms, in calls of five and six clicks, averaged by family in the east and by year in the west.
+
+| | West | East |
+| --- | ---: | ---: |
+| Five and six clicks | 7.2% (7 of 171) | 16.7% (107 of 644) |
+
+**The same habit is ruled out by the plan:** for that the east had to reach 50%. A weaker trace needed p below .05. We get .0499, and with four other random starts .0495 to .0510. **That is on the line, so we call it open.** We had expected 15 to 35% in the east, which held, and under 5% in the west, which did not.
+
+Where longer eastern calls do open so, they go on differently. The gaps grow step by step, in seven clicks from 30 to 237 ms, and there is no single pause.
+
 ## Looked at afterwards
 
 **The rule of the west.** The authors' types 41, 43 and 46 are the western three-and-one calls, from slow to quick. Over 46 groups with openings of 159 to 545 ms, when the opening shrinks by 10% the pause shrinks by about 7.5% (slope .75, .69 to .85). With error allowed on both sides the slope is .81 (.76 to .91). At the eastern opening of 58 ms this gives a pause of 94 ms, or 70 to 103 ms at the ends of these bands. The east has 201 ms. All western calls with the last gap longest give 98 ms (63 to 116). The eastern opening lies outside the western range, so the rule is stretched here.
@@ -46,6 +60,8 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 
 **Nearly all eastern families do it.** The table has 17 unit labels in the east, and 16 of them have calls of these types. In 15 they are more than half of the four-click calls. *Casper* has 3 of 34 and *Lakon* 0 of 47.
 
+**It was rare in the last year.** From 2005 to 2014 the types 47 and 49 are 59 to 93% of the eastern four-click calls of a year, in 2019 only 8 of 77. Lakon was recorded in 2019 only. *Zante* had 20 of 22 in 2008 and 8 of 30 in 2019. One family in two years shows no trend, but it is the place to look.
+
 **The close triple is not unique.** Calls of four to ten clicks that begin with two gaps under 50 ms are 1,156 of 2,427 off Greece and 29 of 2,434 in the west. In the Pacific they are 441 of 1,494 in the clan *RI* and 153 of 1,960 in *PALI*, and 0 of 1,977 in *PO*. So whales elsewhere can do it too.
 
 **The slow dialect in the east.** Four groups off Greece were sorted as slow. Their gaps are 219 to 240, 207 to 227 and 305 to 445 ms. These lie near the western calls. Four are too few for more.
@@ -57,6 +73,6 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 - We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: the same form in 40 groups, with the two short gaps within a quarter of each other in 76% of calls.
 - Nothing shows that whales hear the difference in shape or use it.
 
-**Next test.** The oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change.
+**Next test.** Zante and Keri after 2019: is the fast form still the usual one? And the oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction for the old and the middle recordings:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change.
 
-A second program without shared code gives the same R, band, slope and signs. The same agent wrote both.
+A second program without shared code gives the same R, band, slope and signs, and p .0515 for the longer calls. The same agent wrote both.

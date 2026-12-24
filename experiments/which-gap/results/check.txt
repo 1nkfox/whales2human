@@ -4,3 +4,4 @@ smallest dO among draws 0.798
 western rule, three types: 46 repertoires, slope 0.75, both sides 0.81
 pause the rule gives at 58 ms: 94 ms, seen in the east 201 ms
 same length: east minus west 0.052; larger in the east at [218, 263, 290, 319, 350, 386, 424, 467, 513] ms and up, smaller at [564, 621, 683, 751, 826, 909, 1000, 1100] ms and up
+five and six clicks: west 7.2%, east 16.7%, p 0.0515

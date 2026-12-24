@@ -50,3 +50,18 @@ for b in np.unique(step[w | e]):
     if min(len(x), len(y)) >= 3:
         k = min(len(x), len(y)); diff = np.mean(y) - np.mean(x); num += k * diff; den += k; signs.append((round(1000 * 1.1 ** b), diff > 0))
 print("same length: east minus west %.3f; larger in the east at %s ms and up, smaller at %s ms and up" % (num / den, [b for b, z in signs if z], [b for b, z in signs if not z]))
+
+# second plan: share of calls of five and six clicks with both first gaps under 50 ms
+def shares(place, name):
+    d = {}
+    for r in rows:
+        if r["nclicks"] in ("5", "6") and r["loc"] == place and r["dialectname"] == name:
+            f = r["year"] if place == "BAL" else (r["socunit"] if r["socunit"] not in ("", "NA") else "r" + r["grpvar"])
+            d.setdefault((f, r["grpvar"]), []).append(max(float(r["ICI1"]), float(r["ICI2"])) < .05)
+    d = {k: np.mean(v) for k, v in d.items() if len(v) >= 3}
+    return np.array([np.mean([v for k, v in d.items() if k[0] == f]) for f in sorted({k[0] for k in d})])
+
+
+a, b = shares("BAL", "slow"), shares("HEL", "fast"); z = np.concatenate([a, b])
+null = np.array([z[p[len(a):]].mean() - z[p[:len(a)]].mean() for p in (rng.permutation(len(z)) for _ in range(100000))])
+print("five and six clicks: west %.1f%%, east %.1f%%, p %.4f" % (100 * a.mean(), 100 * b.mean(), (null >= b.mean() - a.mean() - 1e-12).mean()))
