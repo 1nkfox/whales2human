@@ -27281,6 +27281,39 @@ equal pair weights, +.112 with equal date weights and +.003 when dates
 with fewer than 100 pairs are excluded from the latter. The offset and omission
 checks and the post hoc first and no-B rows are in the primary script only.
 
+## Before pulse
+
+[T02 · #2181](../theories/current/before-pulse.md) · [Plan](before-pulse-plan.md).
+In REMOTE/Remote put only the 33 [S62R](../SOURCES.md#s62r-remote-codas) WAV
+and XLS pairs ([file IDs](remote-shortage-files.tsv), [hashes](paired-opening.sha256)).
+In MAY/S04 use the 17 [S04](../SOURCES.md#s04-may-recordings) pairs specified in
+the plan ([audio](may-audio.sha256), [sheets](inputs.sha256)). Roots may
+coincide. Tested with Python 3.14.6, NumPy 2.5.5, SciPy 1.18.1, soundfile
+0.14.0 and xlrd 2.0.2. The first command checks 100 hashes.
+
+```sh
+python3 -IB experiments/before_pulse.py "$REMOTE" "$MAY" --detail > "$REMOTE/pulse.log"
+python3 -IB experiments/before_pulse_check.py "$REMOTE" "$MAY" "$REMOTE/pulse.log"
+```
+
+Expect 1,177 Remote rows and 259 and 138 on the May dates. Compare
+Remote equal block .792774 vs .529591. On 988 paired deletion checks
+expect .830466, .496964 and .826923. The checker reads WAV sample
+integers with SciPy (it can warn about a skipped metadata chunk)
+and FLAC integers with soundfile. It checks every score including ties,
+clipping flags, pulse position and both cuts. May equal-file scores
+in the checker are additional to the pooled day scores.
+
+The original midpoint cut uses −10 to +20 ms. To check the symmetric
+reading of the plan (−15 to +15 ms at the midpoint only), run both
+commands below. Expect 1,008 Remote rows with both cuts, scoring .828373,
+.497520 and .824901, and 230 and 103 eligible May rows.
+
+```sh
+python3 -IB experiments/before_pulse.py "$REMOTE" "$MAY" --detail --symmetric-midpoint > "$REMOTE/symmetric.log"
+python3 -IB experiments/before_pulse_check.py "$REMOTE" "$MAY" "$REMOTE/symmetric.log" --symmetric-midpoint
+```
+
 ## Fixed clock for wearer marks
 
 [T02 / #794](../theories/failed/marked-grid.md) · [plan and follow-ups](marked-grid-plan.md)
