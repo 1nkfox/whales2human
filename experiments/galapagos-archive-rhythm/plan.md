@@ -1,6 +1,6 @@
 # Galápagos era separation in the placement of a long gap
 
-This exploratory follow-up to [T-201](../../discoveries/galapagos-cross-era.md) asks whether rhythm separates earlier Galápagos seasons from 2013–14 at exactly five or six clicks. The rival is a change in the composition of recorded click counts, including the IDcall export ceiling. At the last marked click, a coda's longest gap is known. No caller identity, recipient, behavior or within-day clock is used. Era is a survey-year label, neither a whale nor a timestamp to infer prospectively. A result concerns the sampled repertoire; survey, clan or individual composition, equipment and boundary practices could still explain it.
+This exploratory follow-up to [T-201](https://github.com/DenisSergeevitch/whales2human/blob/f7632c3f97065c429b75f4cce5e1479b632d3f5f/discoveries/galapagos-cross-era.md) asks whether rhythm separates earlier Galápagos seasons from 2013–14 at exactly five or six clicks. The rival is a change in the composition of recorded click counts, including the IDcall export ceiling. At the last marked click, a coda's longest gap is known. No caller identity, recipient, behavior or within-day clock is used. Era is a survey-year label, neither a whale nor a timestamp to infer prospectively. A result concerns the sampled repertoire; survey, clan or individual composition, equipment and boundary practices could still explain it.
 
 ## Inputs and sample
 
@@ -18,6 +18,6 @@ Robust separation requires at least 0.02 nats/coda in the early-year mean and in
 
 ## Prior use and replay
 
-All seasons are reused. Before registration only coverage, SHA-256s, date/count support and overlap fingerprints were checked. [T-1662](../table-overlap.md) established reuse; [T-201](../../discoveries/galapagos-cross-era.md), [T-203](../../discoveries/galapagos-clan-mixture.md) and [#1594](https://github.com/DenisSergeevitch/whales2human/pull/1594) studied marginal length, pace or mixture using S03 and pseudo-target years. The deciding observation here is held-year within-length rhythm on paired historical records and its sensitivity to actual release membership.
+All seasons are reused. Before registration only coverage, SHA-256s, date/count support and overlap fingerprints were checked. [T-1662](../table-overlap.md) established reuse; [T-201](https://github.com/DenisSergeevitch/whales2human/blob/f7632c3f97065c429b75f4cce5e1479b632d3f5f/discoveries/galapagos-cross-era.md), [T-203](../../discoveries/galapagos-clan-mixture.md) and [#1594](https://github.com/DenisSergeevitch/whales2human/pull/1594) studied marginal length, pace or mixture using S03 and pseudo-target years. The deciding observation here is held-year within-length rhythm on paired historical records and its sensitivity to actual release membership.
 
 Replay with `python -I -X utf8 experiments/galapagos-archive-rhythm/score.py PATH_TO_S02 PATH_TO_S19`. Independently verify using the same arguments to `experiments/galapagos-archive-rhythm/check.py`. Keep the source CSVs and row joins private; the archives have no documented separate data licence.
