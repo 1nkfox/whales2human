@@ -32,4 +32,4 @@ crossing events. Check exact duplication by scoring channel one
 twice. Describe within-WAV sensitivity, no source accuracy or
 independence claim.
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiochannel.py ../inputs`.
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiochannel.py ../inputs`.

@@ -45,7 +45,9 @@ Crops can overlap, and each cohort covers one date.
 · [PCM and eligibility](id-audiochannel-inventory.csv) · [Scores](id-audiochannel-scores.csv)
 · [Summary](id-audiochannel-summary.csv)
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiochannel.py ../inputs`.
+From the repository root use Python 3.11, NumPy 2.4.6, SciPy and scikit-learn 1.7.2. Supply `../inputs/S01/DominicaCodas.csv` from Sharma et al. and the Dominica Sperm Whale Project ([S01](../SOURCES.md#s01-dominica-dialogues)). Place [S07](../SOURCES.md#s07-wham-clips) WAV files 1–362, 777–816 and 1204–1422 from Paradise et al. and DSWP in `../inputs/S07/` with their original filenames. Reference and test files are verified against committed manifests.
+
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiochannel.py ../inputs`.
 Use S01 and S07 (Sharma et al., Paradise et al. and DSWP,
 CC BY 4.0). Both models use 231 labelled 2005 clips only.
 Full adds interval values and count to the 30 autocorrelation
