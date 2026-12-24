@@ -8,7 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-NNNN · Is the "other" whale the same whale, read wrongly?](surely-other.md) | Undecided. One whale read with two pulse spacings may make a third to two fifths of the +0.30 between different whales an hour apart. Where both spacings were heard the link is +0.37, mostly in 2022. Hour of the day and loudness carry a part. Bring one male whose spacing is read while it turns, or a new season at the entrance. |
+| [T-2671 · Is the "other" whale the same whale, read wrongly?](surely-other.md) | Undecided. One whale read with two pulse spacings may make a third to two fifths of the +0.30 between different whales an hour apart. Where both spacings were heard the link is +0.37, mostly in 2022. Hour of the day and loudness carry a part. Bring one male whose spacing is read while it turns, or a new season at the entrance. |
 | [T-2461 · Five minutes before rest](return-to-rest.md) | No onset after 901 other-call marks, but 0/11 versus 1/11 matched. Bring complete records of breaths and confirmed arrivals before departure. |
 | [T-2525 · Changing the end on one tag](hunt-slots.md) | Choose B's comparison hunts before consulting A on independent paired records. |
 | [T-2532 · Sideways speed on the other tag](scan-neighbour.md) | Check the other whale's next 20 seconds on new paired dates with verified clicks and movement. |

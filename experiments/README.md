@@ -50419,7 +50419,7 @@ Expect `strangers +0.59 (+0.32 to +0.80) 21 days  companions +0.86 (+0.81 to +0.
 
 ## Surely another whale
 
-[T-NNNN](../theories/current/surely-other.md) asks whether one whale read with two pulse spacings makes the link between "different" whales of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310). It needs numpy and 1 MB of tables, which `fetch.sh` takes from #2389 at `36414cc2` and checks. No audio.
+[T-2671](../theories/current/surely-other.md) asks whether one whale read with two pulse spacings makes the link between "different" whales of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310). It needs numpy and 1 MB of tables, which `fetch.sh` takes from #2389 at `36414cc2` and checks. No audio.
 
 ```sh
 sh experiments/surely-other/fetch.sh DATA

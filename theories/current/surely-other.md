@@ -1,4 +1,4 @@
-# T-NNNN · Is the "other" whale only the same whale, read wrongly? Undecided, but where both were heard the link is not weaker
+# T-2671 · Is the "other" whale only the same whale, read wrongly? Undecided, but where both were heard the link is not weaker
 
 At the entrance of the Gulf of Maine an earlier whale foretells the pace of clicks of a later, different one a little: +0.30 (0.15 to 0.43), where 1 is a perfect forecast. We tried to explain this away: perhaps the two are one whale, read as two.
 
@@ -6,13 +6,13 @@ At the entrance of the Gulf of Maine an earlier whale foretells the pace of clic
 - **Where the other whale was heard as well, so that they are most likely two, the link is not weaker:** +0.37 (0.14 to 0.57), against +0.25 where it was not. This rests mostly on one season, 2022.
 - **Found on the way, after the score: the hour of the day and loudness carry part of the link.** With both taken out +0.18 (0.03 to 0.33) is left, and for the whales above +0.19 (-0.08 to +0.42), no longer sure.
 
-Owner @solucas1, with Claude Code agents. This is an audit of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310) and [#2311](https://github.com/DenisSergeevitch/whales2human/pull/2311) by @abarsegov, on their tables. Same recordings, no new whales. A separate agent (Fable 5.2) recounted the main numbers with its own program from the plan and corrected this page before it was published. [Plan](../../experiments/surely-other/plan.md), its second version in 7e2f7014b before any score. [Program](../../experiments/surely-other/other.py), [output](../../experiments/surely-other/score.txt).
+Owner @solucas1, with Claude Code agents. [#2671](https://github.com/DenisSergeevitch/whales2human/pull/2671). This is an audit of [#2310](https://github.com/DenisSergeevitch/whales2human/pull/2310) and [#2311](https://github.com/DenisSergeevitch/whales2human/pull/2311) by @abarsegov, on their tables. Same recordings, no new whales. A separate agent (Fable 5.2) recounted the main numbers with its own program from the plan and corrected this page before it was published. [Plan](../../experiments/surely-other/plan.md), its second version in 7e2f7014b before any score. [Program](../../experiments/surely-other/other.py), [output](../../experiments/surely-other/score.txt).
 
 ## The doubt
 
 A click of a sperm whale is a series of pulses. Their spacing grows with the body, so #2310 takes two spacings for two whales. By that rule another whale's pace 12 to 90 minutes earlier foretells a whale's pace by itself, +0.30 where 1 is a perfect forecast. Its own earlier pace gives +0.68, and beside it no gain from the other whale is seen (a share up to about 0.15 stays possible, says #2310). We do not question that.
 
-But a whale might show one spacing from the front and another from the side. Then one whale that turned would count as two, and its own steady pace would look like a link between whales. Both pages name this doubt and leave it open.
+But a whale might show one spacing from the front and another from the side. Then one whale that turned would count as two, and its own steady pace would look like a link between whales. Both pages name this doubt and leave it open. The closest checks: reading a track from every other click gives the same spacing in 99.8% (#2310, which says that this does not test a turned whale), and inside the Gulf surely different whales of one recording share a course (#2311). That is about course and not pace.
 
 ## The test
 
