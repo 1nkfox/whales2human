@@ -41922,6 +41922,22 @@ python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
 
 Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes. The checks after the score give −0.0699 s with log depth and 29 codas credited twice.
 
+## Three more pairs
+
+[Result](../theories/current/three-more-pairs.md) · [Plan](three-more-pairs/plan.md) · Expected output: [power](three-more-pairs/plan-output.txt), [score](three-more-pairs/output.txt), [attack](three-more-pairs/attack.txt), [recount](three-more-pairs/recount.txt), [review](three-more-pairs/review.txt), [ends](three-more-pairs/ends.txt) · [Checksums](three-more-pairs/inputs.sha256).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and six `prh10.mat` files of [S06](../SOURCES.md#s06-depth-and-posture), 17 of them for `apart.py`. Python 3.12, NumPy, SciPy, and pandas for the recount. About a minute each.
+
+```sh
+E=experiments/three-more-pairs
+python $E/three_more_pairs.py "$D/clall.txt" "$D/S06" --plan   # about 5 cases by chance, power
+python $E/three_more_pairs.py "$D/clall.txt" "$D/S06"          # 5 cases, -2.6 min, p .0378, repeated
+python $E/attack.py "$D/clall.txt" "$D/S06"
+python $E/recount.py "$D/clall.txt" "$D/S06"                   # clicks p .037, pressure p .14
+python $E/review.py "$D/clall.txt" "$D/S06"                    # after the review: without each case p .032 to .12
+python $E/ends.py "$D/clall.txt" "$D/S06"                      # the companion's end does not enter the score; without first hunts p .13
+python $E/apart.py "$D/clall.txt" "$D/S06"                     # 17 tags: 103 silences of 8 min, none without a climb
+```
+
 ## Two overlapping openings
 
 [T02 · Which sounds could arrive in time?](../theories/current/prefix-tracks.md) · [Screen](prefix-tracks-plan.md) · [Three other phones](prefix-phones-plan.md) · [Missing partners](prefix-partners-plan.md) · [Counts and controls](prefix-checks.md) · [Geometry](prefix-geometry.md) · @ZabelinK with OpenAI Codex
@@ -41960,19 +41976,3 @@ Expected output:
 
 A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
 
-
-## Three more pairs
-
-[Result](../theories/current/three-more-pairs.md) · [Plan](three-more-pairs/plan.md) · Expected output: [power](three-more-pairs/plan-output.txt), [score](three-more-pairs/output.txt), [attack](three-more-pairs/attack.txt), [recount](three-more-pairs/recount.txt), [review](three-more-pairs/review.txt), [ends](three-more-pairs/ends.txt) · [Checksums](three-more-pairs/inputs.sha256).
-Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and six `prh10.mat` files of [S06](../SOURCES.md#s06-depth-and-posture), 17 of them for `apart.py`. Python 3.12, NumPy, SciPy, and pandas for the recount. About a minute each.
-
-```sh
-E=experiments/three-more-pairs
-python $E/three_more_pairs.py "$D/clall.txt" "$D/S06" --plan   # about 5 cases by chance, power
-python $E/three_more_pairs.py "$D/clall.txt" "$D/S06"          # 5 cases, -2.6 min, p .0378, repeated
-python $E/attack.py "$D/clall.txt" "$D/S06"
-python $E/recount.py "$D/clall.txt" "$D/S06"                   # clicks p .037, pressure p .14
-python $E/review.py "$D/clall.txt" "$D/S06"                    # after the review: without each case p .032 to .12
-python $E/ends.py "$D/clall.txt" "$D/S06"                      # the companion's end does not enter the score; without first hunts p .13
-python $E/apart.py "$D/clall.txt" "$D/S06"                     # 17 tags: 103 silences of 8 min, none without a climb
-```
