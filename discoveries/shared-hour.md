@@ -97,6 +97,25 @@ Made after the likeness was known, so a gain was expected. The left column inclu
 
 So the whole gain lies between recordings. Course is left out here, because its forecast is turned to the line of sight of each whale.
 
+## The depth forecast again, by a stricter rule
+
+**This is a repeat on the same recordings and no independent confirmation.** Whales too far away to be the same one gave only 4% for depth above. On 2026-12-24 we asked again with better depths: whole tracks without the way down, every echo [checked](https://github.com/DenisSergeevitch/whales2human/pull/2272), and waits of 1 to 45 minutes. A pair counts only if the later whale is farther away than 2.5 m/s for the wait and 300 m.
+
+| Earlier and later whale, surely two | Correlation of depths (95%) | Later whales, days |
+| --- | --- | --- |
+| Blake Escarpment, November 2018 to 2020, where the rule was set | +0.30 (0.17 to 0.42) | 1,009 on 60 |
+| **All other seasons, [frozen rule](../experiments/depth-ahead/plan.md)** | **+0.29 (0.23 to 0.42)** | 634 on 50 |
+| **Without 10 and 11 September 2018** | **+0.32 (0.17 to 0.46)** | 234 on 48 |
+| **Less the usual course of the day and other whales at the same spot** | **+0.29 (0.22 to 0.43)** | 583 on 48 |
+| Whales of other days | -0.02 | |
+
+- **As a forecast** it takes 12% (7 to 18%) off the squared error, with the coefficient of the first row. In the middle the later whale still lies 121 m from an earlier one.
+- **Attempts to break it** ([output](../experiments/depth-ahead/after.txt)): a limit of 5 m/s leaves +0.32 (0.24 to 0.46), bearings 45 degrees apart or more +0.23 (0.17 to 0.45), without the three heaviest days +0.33 (0.15 to 0.49). A [second program](../experiments/depth-ahead/recount.txt) without shared code gives the same pairs.
+- **Our plan was wrong in one sentence.** It says that no earlier whale of these seasons had been compared with a later one. The table above had done so, by another measure. The plan stands as frozen, with a note.
+- **Still one site.** Savannah Deep alone gives +0.16 (-0.18 to 0.55) on 39 later whales.
+
+**Does it add to the whale's own past?** Exploratory, Blake Escarpment, 545 whales on 52 days ([output](../experiments/depth-ahead/own_past.txt)). From a whale's own depth and vertical speed over 150 s we foretell its depth five minutes later. The depth of the others takes another 7% (3 to 12%) off the error left. Two minutes ahead it was [0.1%](https://github.com/DenisSergeevitch/whales2human/pull/2331). Again it is the hour: whales of recordings 15 to 45 minutes away tell as much, and beside them the others of the moment add nothing (0%, -1 to 1%).
+
 ## Is the pace only a shared depth, or the clock?
 
 Whales of an hour share a depth, and a deeper whale clicks faster. That alone could make them click alike. Or prey rises and sinks with the light, and the hour of the day sets the pace. We [planned a test](../experiments/moves-together/cause-plan.md) on 2018-2019 and scored it once on the two other seasons, 999 whales on 107 station-days.
