@@ -56,6 +56,8 @@ zero quotas give the same result under either control.
 
 [Pulse audit](id-audioanchor.md) places the overlap outside the marked coda spans. All ten 5703 confirmations survive tied peak choices, but S01 guided peak detection. These are not independent source labels.
 
+[Conditioning on annotations](id-audionoise.md) leaves no contrast for 5703. Each of the two dates has only that label among the 5-NOISE offers. All ten confirmations persist under every within-category timing permutation. Excluding noise categories leaves no complete count-matched roster.
+
 ## Reproduction and limits
 
 [Coverage plan 4afafa131](id-audiotiming-plan.md) · [Vote plan c441181ae](id-audiotiming-vote-plan.md)

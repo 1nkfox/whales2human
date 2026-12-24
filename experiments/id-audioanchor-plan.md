@@ -27,4 +27,4 @@ intact shape-agreement hits for this label. Keep acoustic offers fixed.
    independent evidence or S01-guided detections to a blind test.
 
 Run `python3 -IB experiments/id_audioanchor.py ../inputs`
-from this worktree using local sibling derived tables and S07.
+using [the documented inputs](id-audioanchor.md).

@@ -1,6 +1,6 @@
 # Does interval agreement add to supplied catalogue categories?
 
-Exploratory for @alitsvin after audioanchor 689b9ad0a found all
+Exploratory for @alitsvin after audioanchor a4eb607a1 found all
 ten hits and clip 97 coded 5-NOISE. [Pairtiming](id-pairtiming.md)
 used type alone for forced binary choice. [Pairviews](id-pairviews.md)
 restricted acoustic references. Audiotiming and audiosingle tested
@@ -34,4 +34,4 @@ offers fixed and condition on the manual annotation.
   contests. Acoustic evidence remains frozen throughout. No
   threshold fitting, field availability or independent trials.
 
-Run `../inputs/env/bin/python -IB experiments/id_audionoise.py ../inputs`.
+Run `python3 -IB experiments/id_audionoise.py ../inputs`.

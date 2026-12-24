@@ -57,11 +57,11 @@ one reference date, reused clips and the small number of competing
 dates limit inference. The ten selected agreements supply no
 within-day evidence of additional discrimination.
 
-[Plan 5eacfd478](id-audionoise-plan.md) · [Code](id_audionoise.py)
+[Plan 2a240a400](id-audionoise-plan.md) · [Code](id_audionoise.py)
 · [Offers](id-audionoise-offers.csv) · [Summary](id-audionoise-summary.csv)
 · [Permutation cells](id-audionoise-permutations.csv)
 
-Run `../inputs/env/bin/python -IB experiments/id_audionoise.py ../inputs`
+Run `python3 -IB experiments/id_audionoise.py ../inputs`
 with S01 and local #2141 edges. Uses [sequence ranks](id-sequence.csv)
 and [clip links](s07-join-audit/clip-rows.csv) from S01/S07,
 Sharma et al., Paradise et al. and DSWP (CC BY 4.0).
