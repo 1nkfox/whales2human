@@ -5326,6 +5326,27 @@ No manual labels or downloaded code required.
 
 [Plan](ordered-motion/plan.md) · [Replay and results](../theories/failed/ordered-motion.md#replay). Expect 579 and 189 windows. O vs U .07709 vs .07707 then .07635 vs .07629 m/s. Rebuild forecasts independently and check alternative tag views. [Design sensitivity](ordered-motion/resolution.py) is post-score.
 
+## Predicting another spectrum
+
+[Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
+[Result](../theories/failed/prefix-spectrum.md).
+From [S62R](../SOURCES.md#s62r-remote-codas) obtain all 33 WAV/XLS
+pairs under D/Remote/ following the [file list](remote-shortage-files.tsv).
+Both commands verify the 66 [hashes](paired-opening.sha256).
+Use Python 3.12.10, NumPy 2.5.1, SciPy 1.18.1, SoundFile 0.14.0 and
+xlrd 2.0.2 as tested. Use new output paths.
+
+```sh
+python -I experiments/prefix_spectrum.py "$D" "$D/forward.csv"
+python -I experiments/reverse_spectrum.py "$D" "$D/reverse.csv"
+```
+
+Expect 105 and 57 measured forecasts, errors 50.1754 to 47.8830
+and 48.0314 to 47.0135. On common files forward minus backward
+gains are +.1536 and −1.0035 dB². The later replacements number
+25 and eight. To reproduce the pre-correction version run the
+first command in a separate checkout of 297aae0f9.
+
 ## Two-buoy pace test
 
 [Plan](array-pace-plan.md) · [analysis](array_pace.py) · [result](../theories/current/array-pace.md).
