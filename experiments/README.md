@@ -187,6 +187,8 @@ See the [stereo tail steering replay](../theories/current/stereo-tail-steering.m
 
 See the [alternative surface echo replay](../theories/current/coherent-surface-alias.md#coverage-and-replay) for the Azores MAT release and independent check.
 
+See the [bottom echo range replay](../theories/failed/bottom-beam-path.md#coverage-limits-and-replay) for the T-1793 follow-up.
+
 ## S19A and S06 paired-tag listing coverage
 
 See the [paired-tag listing coverage replay](listing-disjoint/README.md#timing-limit-and-replay) for a clock fitted outside each test cell and a separate recount.
