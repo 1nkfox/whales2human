@@ -64,6 +64,8 @@ calls from one date cannot establish biological change.
 
 [Fixed acceptance set](id-offerprior.md) gives 56 correct names using historical frequency alone on the same 73 calls, versus 55 using shape. All 1,600 reallocations of issued names within date, unit, type and count preserve the 55 hits. This holds abstentions fixed.
 
+[Predicting type](id-offerblindtype.md) from earlier days with unit supplied recovers 2,128 types versus 1,745 for historical plurality. Both produce 56 stable correct names, all before 2011.
+
 ## Replay
 
 Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.

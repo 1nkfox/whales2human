@@ -1,6 +1,6 @@
 # How much of offerstable survives an inferred query type?
 
-Exploratory audit for @alitsvin on the known 2,676 S01 queries. Typehold #2200 removed training types from waveform verification. Calfblind and contextheld used count-level centroids on overlapping S24G. Offerexternal dddcbdf5c used supplied annotations. This test compares unit-specific routing and historical plurality on S01, including the late dates, and follows both routes through offerstable 235d13d77.
+Exploratory audit for @alitsvin on the known 2,676 S01 queries. Typehold #2200 removed training types from waveform verification. Calfblind and contextheld used count-level centroids on overlapping S24G. Offerexternal 4934ebde1 used supplied annotations. This test compares unit-specific routing and historical plurality on S01, including the late dates, and follows both routes through offerstable 97fd94db4.
 
 Use the S01 offerstable screen. Round duration and intervals to four decimals, require 3–10 clicks, all positive, supplied one-letter alphabetic unit, exclude every repeated day/gap key counted before any screening. Fit types on all such strictly earlier calls with nonempty uppercase type excluding NOISE substrings, ignoring ID entirely. Evaluate on the frozen non-noise positive four-digit panel only. Supplied type and ID serve scoring and subsequent history, never blind inputs.
 

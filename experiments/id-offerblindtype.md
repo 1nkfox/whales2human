@@ -21,9 +21,9 @@ On 2,676 named S01 calls, the nearest historical type centroid within supplied u
 
 [Plan](id-offerblindtype-plan.md) · [Code](id_offerblindtype.py) · [Calls](id-offerblindtype-queries.csv) · [Days, names and rates](id-offerblindtype-summary.csv) · [Checks](id-offerblindtype.txt)
 
-The type model uses prior labelled types including unnamed calls, with no identity features. Input unit and count remain supplied. Daily deletion holds the chosen type fixed and refits name templates and radii. It tests stability of name assignment conditional on that route. The query panel itself depends on non-noise annotation, named availability and complete-day duplicate checks. No operational or source validation follows. Compared supplied winner, reason, support, two-date and stability fields on every row to offerexternal dddcbdf5c, which matched offerstable. This extends calfblind's S24G routing test to local S01 units and the deletion rule on overlapping data.
+The type model uses prior labelled types including unnamed calls, with no identity features. Input unit and count remain supplied. Daily deletion holds the chosen type fixed and refits name templates and radii. It tests stability of name assignment conditional on that route. The query panel itself depends on non-noise annotation, named availability and complete-day duplicate checks. No operational or source validation follows. Compared supplied winner, reason, support, two-date and stability fields on every row to offerexternal 4934ebde1, which matched offerstable. This extends calfblind's S24G routing test to local S01 units and the deletion rule on overlapping data.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_offerblindtype.py ../inputs | diff - experiments/id-offerblindtype.txt
+python3 -IB experiments/id_offerblindtype.py ../inputs | diff - experiments/id-offerblindtype.txt
 git diff --exit-code -- 'experiments/id-offerblindtype-*.csv'
 ```
