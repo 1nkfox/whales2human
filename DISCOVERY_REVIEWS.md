@@ -11,6 +11,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @AlexandrYZ · [#2099](https://github.com/DenisSergeevitch/whales2human/pull/2099) · No discovery changed. [T-2099](theories/failed/echo-spectrum.md) raised forecast error on echo-verified sources. The result does not revise shared course or depth and supplies no verified listener response. No progress check changed.
 
+2026-12-24 · @Shalimov04 · [#2615](https://github.com/DenisSergeevitch/whales2human/pull/2615). No discovery changed. [T02 · Gulf track end](theories/failed/gulf-slowing.md) lost to B history while both tracks were still present. The end of an angle track cannot establish that a whale stopped calling.
+
 2026-12-23 · @alexalexalex333000-ctrl · [#2094](https://github.com/DenisSergeevitch/whales2human/pull/2094) · No discovery changed. [Two stereo click trains](theories/current/stereo-spacing.md) had eight later returns without confirmed caller identities. No progress check changed.
 
 2026-12-24 · @tot1342 · [#2387](https://github.com/DenisSergeevitch/whales2human/pull/2387) · **No discovery changed** and the progress bar is unchanged. [Spectral mirror](theories/failed/spectral-mirror.md): in 2022–23 a whale's next coda sounded 11% nearer to the whale just heard (+0.059 to +0.206, planned rule passed), but 1% (−0.061 to +0.138) with a second way of telling callers apart, and 2% (−0.108 to +0.145) off Hawaii with callers told apart by direction. Not confirmed and retired.

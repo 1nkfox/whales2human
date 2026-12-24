@@ -96,7 +96,7 @@ def choose(heard, b, c):
             return a, [width/1000, n, len(heard)]
 
 
-def decisions(files, pad=690, screen=False):
+def decisions(files, pad=690, screen=False, inclusive=True):
     drop = Counter()
     for part, name, start, end, tracks, ok in files:
         for c in range(start+30, end-29-pad, 300):
@@ -115,7 +115,8 @@ def decisions(files, pad=690, screen=False):
                     drop["echo_or_unchecked"] += 1
                     continue
                 new, old = heard[a][1]
-                y = int(max(tracks[b]) <= c+300)
+                after = max(tracks[b])-c
+                y = int(after < 300 or (inclusive and after == 300))
                 yield (start//86400, part[-4:], (part, name, b), c, a, own+list(signs),
                        heard[a][0]+shared, new, old, y)
     print("excluded", dict(drop))
@@ -123,6 +124,11 @@ def decisions(files, pad=690, screen=False):
 
 def score(rows):
     day, season, b, _, _, own, other, new, old, y = map(np.array, zip(*rows))
+    pairs = {(r[2], r[4]) for r in rows}
+    donors = {(*k[:2], a) for k, a in pairs}
+    print(len({k[:2] for k, _ in pairs}), "files", len(pairs), "ordered pairs",
+          len(donors), "A tracks", len(donors | {k for k, _ in pairs}), "tracks overall",
+          len({r[2] for r in rows if r[-1]}), "distinct B ends")
     days = np.unique(day)
     print(len(days), "days", len(set(map(tuple, b))), "B tracks", len(y), "forecasts",
           sum(y), "ends")
@@ -179,6 +185,7 @@ def check():
 if __name__ == "__main__":
     check()
     data = list(inputs(Path(sys.argv[1])))
-    for pad, screen in ((690, False), (690, True), (1290, False)):
-        print("coverage", pad, "echo check", screen)
-        score(list(decisions(data, pad, screen)))
+    for pad, screen, inclusive in ((690, False, True), (690, True, True),
+                                   (1290, False, True), (690, False, False)):
+        print("coverage", pad, "echo check", screen, "include right edge", inclusive)
+        score(list(decisions(data, pad, screen, inclusive)))
