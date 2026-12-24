@@ -27,8 +27,8 @@ Original eligibility, five clicks, the crop, rhythm class and supplied candidate
 
 ## Replay
 
-[Code](id_audiorhythmguard.py) · [Historical bounds](id-audiorhythmguard-limits.csv) · [Clip choices and ranks](id-audiorhythmguard-clips.csv) · [Daily and pooled results](id-audiorhythmguard-summary.csv). The replay verifies both old choices and scores against audiorhythmsearch 8bb22d9fc and the blind baseline against audioblindpulse 9248d3f8d. Method 1234 denotes normalized shape. Historical bounds use all eligible earlier S01 records, with inclusive extrema converted to integer sample limits. Recognition keeps the original audiolink 10b8baa60 weights.
+[Code](id_audiorhythmguard.py) · [Historical bounds](id-audiorhythmguard-limits.csv) · [Clip choices and ranks](id-audiorhythmguard-clips.csv) · [Daily and pooled results](id-audiorhythmguard-summary.csv). The replay verifies both old choices and scores against audiorhythmsearch 8bb22d9fc and the blind baseline against audioblindpulse 55cb16dfe. Method 1234 denotes normalized shape. Historical bounds use all eligible earlier S01 records, with inclusive extrema converted to integer sample limits. Recognition keeps the original audiolink 10b8baa60 weights.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiorhythmguard.py ../inputs ../research-id-audioblindpulse/experiments ../research-id-audiolink/experiments/id-audiolink-triples.csv ../research-id-audiorhythmsearch/experiments
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiorhythmguard.py ../inputs ../inputs ../inputs/id-audiolink-triples.csv experiments
 ```
