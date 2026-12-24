@@ -2140,6 +2140,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
+[T-2302 · A balanced lag split did not transfer consistently across panels](id-namesupport.md)
+
 [T-2253 · Weakest peak screening retained more inexact worksheet groups](id-controlgate.md)
 
 [T-2213 · Candidate margins improved ranking but fell short of the shared fit](id-cohortnorm.md)
