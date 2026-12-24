@@ -1,6 +1,6 @@
 # How much click displacement can the U 5R1 assignments tolerate?
 
-[Plan 1ce00e085](id-pairprecision-plan.md) · [Code](id_pairprecision.py) · [Stored grids](id-pairprecision-grid.csv) · [Cells](id-pairprecision-cells.csv) · [Days and totals](id-pairprecision-summary.csv)
+[Plan 51f12a8bb](id-pairprecision-plan.md) · [Code](id_pairprecision.py) · [Stored grids](id-pairprecision-grid.csv) · [Cells](id-pairprecision-cells.csv) · [Days and totals](id-pairprecision-summary.csv)
 
 At **±0.5 ms per click**, even allowing the earlier templates to move, 1,701 of 1,914 U 5R1 paired assignments must keep their decision. This includes 86 errors. Equal-date accuracy stays between 85.42% and 95.96% under the model. Holding the templates fixed would leave only 107 unresolved instead of 213. At ±1 ms the lower bound is 68.24% overall but only 29.39% when the 5562/6058 pair is removed. The other two comparisons share one date pair.
 
@@ -23,9 +23,9 @@ The counts reuse 113 and 474 calls. Accuracy averages comparisons within cell, c
 
 For gap i use its stored length plus displacement of click i+1 minus displacement of click i. The denominator changes only with the first and last clicks. It stays positive, so each normalized share reaches its extrema at vertices of the five-dimensional box by monotonicity in each variable separately. Enumerate 32 vertices. Use integer microseconds and round share intervals outward to 15 decimals. Propagate bounds through means and twice the dot product of the two caller differences. Correct calls require the whole margin above 1e−12 and errors below −1e−12. All zero-radius scores reproduce contextpairs. Independent coordinate bounds discard dependence conservatively. Unresolved decisions could still be stable. Timing perturbations cannot address source mistakes or missing clicks.
 
-Replay with the local S24G paper, supplement and workbook and sibling contextpairs a697c1e91.
+Use the included contextpairs script and put the [paper XML](https://pmc-oa-opendata.s3.amazonaws.com/PMC4736920.1/PMC4736920.1.xml) and [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC4736920.1/rsos150372supp1.docx) in `../inputs/S24G/` next to the workbook. The script verifies both hashes.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_pairprecision.py ../inputs ../research-id-contextpairs/experiments/id_contextpairs.py
+python3 -IB experiments/id_pairprecision.py ../inputs experiments/id_contextpairs.py
 git diff --exit-code -- 'experiments/id-pairprecision-*.csv'
 ```
