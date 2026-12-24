@@ -1,6 +1,6 @@
 # A one-hit edge over normalized distance comes from one date
 
-[Post hoc plan cbf956c02](id-offermargin-plan.md) · [Code](id_offermargin.py) ·
+[Post hoc plan 3cb14f22f](id-offermargin-plan.md) · [Code](id_offermargin.py) ·
 [Quotas](id-offermargin-summary.csv) · [Contributions](id-offermargin-details.csv) ·
 [Exchanges](id-offermargin-exchanges.csv) · [Omissions](id-offermargin-omit.csv) ·
 [Past thresholds](id-offermargin-days.csv) · [Chronological scores](id-offermargin-prior.csv)
@@ -49,8 +49,8 @@ without correctness labels. It still requires earlier refits.
 Results on reused [S01](../SOURCES.md#s01-dominica-dialogues) records
 from Gero and colleagues cannot establish prospective performance.
 
-Run against offerstable 235d13d77.
+Run against offerstable 97fd94db4.
 
 ```sh
-../inputs/env/bin/python -IB experiments/id_offermargin.py ../research-id-offerstable/experiments/id-offerstable-queries.csv
+python3 -IB experiments/id_offermargin.py experiments/id-offerstable-queries.csv
 ```

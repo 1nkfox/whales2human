@@ -1,6 +1,6 @@
 # Does deletion stability add information over simple margins?
 
-Local post hoc test for @alitsvin on offerstable (235d13d77).
+Local post hoc test for @alitsvin on offerstable (97fd94db4).
 Preliminary daily counts of 55 stable hits versus 52 normalized,
 51 distance and 52 absolute-margin hits were already visible.
 Calfquota matched output counts in a different gallery. Here use
@@ -31,4 +31,4 @@ Evaluate full and post-start counts, year eras, retained overlaps
 and without 5562 as a scoring slice only. No present-day quota
 or labels. No claim of independent verification.
 
-Run `../inputs/env/bin/python -IB experiments/id_offermargin.py ../research-id-offerstable/experiments/id-offerstable-queries.csv`.
+Run `python3 -IB experiments/id_offermargin.py experiments/id-offerstable-queries.csv`.

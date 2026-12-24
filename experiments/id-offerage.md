@@ -58,6 +58,8 @@ calls from one date cannot establish biological change.
 
 [Deleting each training date](id-offerstable.md) leaves 55 correct names among 73 offers on 2,676 queries. Only two offers survive after 2010 and both are wrong. All 138 March 2 errors are removed by insufficient reference coverage alone.
 
+[Post hoc margin controls](id-offermargin.md) show one extra hit for deletion stability over distance divided by radius (55 versus 54) at the same retrospective daily type quotas. Removing 11 February 2010 eliminates that advantage.
+
 ## Replay
 
 Use Python 3.11 from the repository root with Sharma et al. and DSWP’s S01 file at `../inputs/S01/DominicaCodas.csv`. The script verifies its checksum and regenerates the five CSV tables.
