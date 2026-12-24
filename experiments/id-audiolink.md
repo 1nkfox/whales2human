@@ -60,6 +60,8 @@ six triples and no lead over level. NOISE exclusion changes nothing.
 
 [Whole-clip peak search](id-audioblindpulse.md) recovers all five marks in four of 43 query clips. When applied to both queries and references it leaves 73.36% for peak lag and 76.53% for profile.
 
+[Tracking unmatched picks](id-audioblindorigin.md) links 23 of 130 extra query peaks to a different catalogue label within 88 samples across all tied alignments. Only one matches exactly. These links cannot identify the emitter.
+
 ## Scope and replay
 
 Of 186,899 possible earlier same-date alternatives, 181,466

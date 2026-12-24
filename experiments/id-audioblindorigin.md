@@ -61,11 +61,11 @@ dates with confirmed recording clocks.
 
 The replay verifies all blind scores, #2144 clock counts, optimal
 sets in markambiguity 4db5d7aeb and aligned samples via pcmshort
-99ebd0950. Inputs include audioblindpulse 9248d3f8d, the Dominica
+99ebd0950. Inputs include audioblindpulse 55cb16dfe, the Dominica
 Sperm Whale Project materials via Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues)
 and Paradise et al. [S07](../SOURCES.md#s07-wham-clips). Pick order
-is chronological within a crop. No sample positions are exported.
+is chronological within a crop. No sample positions are exported. Use the [main inputs](id-audiolink.md#scope-and-replay) and the [two pinned tables for PCM runs and alternative marks](id-audiosharedref.md) under `../inputs/`.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioblindorigin.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioblindorigin.py ../inputs
 ```
