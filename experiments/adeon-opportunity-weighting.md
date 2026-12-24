@@ -14,6 +14,8 @@ The source table includes 26 ADEON dates. Sixteen have eligible same- and differ
 
 The plan was committed before this calculation at `0e7ca10a4005a774574af5d93a52da65e044f7da`: [plan](adeon-opportunity-weighting-plan.md). It fixes pair-count weights, nearest-four-decimal rounding bounds (`±0.00005` per date contrast), the existing `+0.050` gate, `0.050` shift threshold, concentration measures, and exclusions. Sole result input is the committed T-1435 page, SHA-256 `7f9640dfe1be185e446b1e8dd88abe1059573a7122765c05d16283804769853f`; the page is unchanged. It summarizes reused SADEON / SADEONP analyses and carries the original attribution and rights. No sound, external input, or source rows were added.
 
+The registered plan gives a truncated checksum for the context-only [T-1435 attribution plan](adeon-attribution-plan.md). Its verified SHA-256 is `bbd87edfaa1d1007045c0eed40d7b4f3982b65fe716c733bb2a4e4a874fc6b2e`.
+
 ```sh
 python3 -I experiments/adeon_opportunity_weighting.py --table theories/current/adeon-click-attribution.md
 python3 -I experiments/adeon_opportunity_weighting_check.py
