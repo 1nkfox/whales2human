@@ -3522,3 +3522,5 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 
 2026-12-23 · [#2121](https://github.com/DenisSergeevitch/whales2human/pull/2121) · No discovery changed. The [quiet-direction audit](theories/failed/quiet-sectors.md) reused selected pairs and missed faint planted trains. It cannot establish a response by an identified whale. The progress bar stays unchanged.
+
+2026-12-24 · [#2524](https://github.com/DenisSergeevitch/whales2human/pull/2524) · No discovery changed and the progress bar is unchanged. [Second voice](theories/current/second-voice.md): the planned test of false second whales in overlapping codas is undecided. Direction, chosen after the score, speaks for two whales in two recordings of 2 March 2015. Reused recordings, nothing confirmed or withdrawn.

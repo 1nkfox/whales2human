@@ -1,8 +1,12 @@
 # T-2524 · When two sperm whales call over each other, is the second voice really a second whale?
 
-[#2524](https://github.com/DenisSergeevitch/whales2human/pull/2524) · @NikitaZhidkov with Claude Code (Opus 5.6) · 24 December 2026 · exploratory, reused recordings
+[#2524](https://github.com/DenisSergeevitch/whales2human/pull/2524) · @NikitaZhidkov with Claude Code (Opus 5.6) · 24 December 2026 · exploratory, reused recordings · [corrected after review](#corrected-after-review)
 
-**Our planned test is undecided, and we withdraw its reading: it cannot tell one whale from two whales of similar size. Checks chosen after the score speak for two whales.** Codas that sound like one whale came from two directions in 19 of 22 pairs we could measure. Echoes are rare: 5 clear ones in 946 pairs. What does go wrong is smaller: in about one overlapping pair in five, a single click is marked for both whales.
+**Our planned test is undecided, and we withdraw its reading: it cannot tell one whale from two whales of similar size.**
+
+**A check chosen after the score speaks for two whales, in two recordings of one day.** Of 22 overlapping pairs that sound like one whale, 19 came from two directions. They are 12 pairs in one recording and 10 in another, with one other voice in each, perhaps the same whale. We do not know whether this holds elsewhere.
+
+**The table has a smaller fault.** In about one overlapping pair in five, one click is entered for both whales.
 
 ## Why it matters
 
@@ -18,58 +22,90 @@ Does each overlapping coda sound like the whale it is credited to when that whal
 | 2 March 2015 | 253 | 103 | 52.9 | 152.4 | 50% (11 to 75%) |
 | **Nine other dates** | 102 | 10 | 2.9 | 68.3 | 11% (−3 to 37%) |
 | Starts within 0.15 s | 88 | 25 | 15.0 | 56.8 | 24% (−4 to 51%) |
+| The wearer and another whale | 317 | 108 | 53.3 | 202.1 | 37% (5 to 56%) |
+| Two other whales | 38 | 5 | 2.4 | 18.7 | 16% (6 to 33%) |
 
 "Clean" needed the whole range below 25%, "false" the whole range above it, with and without 2 March. Neither happened. The limit for close starts was 45%, also undecided.
 
-Single clicks: 22 of 1,043 read like the partner, against 3.1 expected. The excess is 1.8% (0.1 to 3.7%), against a limit of 1.5%. **Undecided.**
+**Single clicks:** 22 of 1,043 read like the partner, against 3.1 expected. The excess is 1.8% (0.1 to 3.7%), against a limit of 1.5%. **Undecided.**
+
+Two things to know about these numbers:
+
+- **One small date carries the other nine.** Six of the ten pairs that sound like one whale are from 12 April 2016, which has 8 pairs. The measure breaks down there: it gives a "false share" of 436%. Without that date the share is 3% (−5 to 17%), 4 of 94 pairs. We chose this cut after the score, and it does not change the verdict.
+- **It is not plain scatter.** 125 codas read like the partner. Only 16 read equally far off on the *other* side. Random misreading would give about as many on both. This points to one whale listed twice, or to an *own* interval that was set wrongly from the start.
+
+[All combinations of readings](../../experiments/second-voice/output.txt) are in the output.
 
 ## Why the reading is withdrawn
 
-The error is one-sided. On 2 March the wearer sounds like herself in 233 of 234 overlapping codas. The *other* voice sounds like the wearer in 108 of 272. We looked for signs of two animals that do not use the pulse interval. **All of this was chosen after the score.**
+The error is one-sided. On 2 March the wearer sounds like herself in 233 of 234 overlapping codas. The *other* voice sounds like the wearer in 108 of 272. So we looked for signs of two animals that do not use the pulse interval. **Everything from here on was chosen after the score.**
 
-| Sign | One whale would give | Seen |
-| --- | --- | --- |
-| **Direction of the sound**, in the pairs that sound like one whale (stereo tag, 2 March, first two hours) | one direction, unless it is an echo | **two directions in 19 of 22**, one in 2, unclear in 1 |
-| **Copied rhythm**, which an echo must show | the same gaps at one delay | 9 of 946 pairs, about 2 expected by accident |
-| **Marks of the two voices within 20 ms**, too close for one whale | almost none: 21 of 1,305 codas we cut in two | 475 of 965 pairs, 473 expected for two independent whales |
-| The same, in pairs that sound like one whale | almost none | 48 of 113, 49 expected (ratio 0.95, 0.83 to 1.20) |
-| The same, in starts within 0.15 s | almost none | 160 of 262, 151 expected (1.06, 0.97 to 1.16) |
+**Direction.** One tag had two microphones and open sound for two hours of 2 March. [T-914](stereo-caller-label.md)'s program tells from the tiny delay between them whether two codas come from one direction.
 
-Direction rules out one coda cut in two, but not an echo, which comes from elsewhere. The rhythm rules out the echo. Together they leave two whales for most of these pairs.
+| Pairs that sound like one whale | Two directions | One direction | Unclear |
+| --- | ---: | ---: | ---: |
+| Recording `sw061b001_124` | 12 | 0 | 0 |
+| Recording `sw061b001_3872` | 7 | 2 | 1 |
 
-So why do they sound alike? In the open sound the second voice really has the wearer's interval in 20 of 22 such codas. The weak point is the interval we took from codas heard alone. For other whales it agrees with the sound in only 35 of 54, and is too low in 16 of the 19 others. [T-748](audio-ipi.md) had found the same. The likely story is a second whale about the wearer's size, whose faint lone codas are often misread. We have not shown that.
+One coda listed twice or cut in two has one direction. An echo can have another. The limit is not perfect: the two halves of a single coda differ by more than it in 7 of 195.
+
+**Copied rhythm.** An echo or a double listing must repeat the same gaps. 9 of 946 pairs do, about 2 expected by accident, and none of them is among the 22. Together with the direction this leaves two whales for most of these pairs.
+
+**Why do they sound alike, then?** In the sound, 20 of the 22 second voices really have the wearer's interval. So the likely story is a second whale of about her size, which the table misread when it called alone. For the two voices behind the 22 pairs:
+
+| Voice | Own interval from the table | The table's lone codas | The same codas in the sound |
+| --- | ---: | --- | --- |
+| `sw061b001_124`, label 2 | 2.74 ms | 3.23, 3.17, 1.49, 2.22, 2.33, 3.16 | 3.12 to 3.20, all six |
+| `sw061b001_3872`, label 2 | 2.58 ms | 2.02, 1.57, 3.16, 3.13 | 2.14, 3.17, 3.20, 3.17 |
+
+The wearer has 3.09 ms. So these pairs should have counted as "two whales with alike intervals" and stayed out of the test. This rests on 10 lone codas. Three or four lone codas were too few to fix an interval in this table. [T-748](audio-ipi.md) had already found that it often reads other whales too low.
 
 ## What is wrong in the table
 
-- **One click marked for both whales.** In 223 of 965 pairs a mark of each voice lies within 1 ms, against 36 by accident. It looks as if, when two clicks fall within about 20 ms, one of them is often marked twice. 15 of the 22 clicks that read like the partner are of this kind. [T-319](interference.md) had seen such marks. It matters for results about single clicks in overlaps, not for whether a second whale was there.
-- **Echoes listed as a whale.** Five pairs copy every click: rows 899/900 and 901/902 on 2 March 2015 (6 and 8 ms later), 3783/3784, 3785/3786 and 3798/3799 on 12 May 2016 (58, 50 and 67 ms). Rows count from 0. None involves the wearer.
+- **One click entered for both whales.** In 223 of 965 pairs a mark of each voice lies within 1 ms, against 36 by accident. Of 276 such mark pairs less than 0.1 ms apart, 275 carry the same pulse interval in both rows. For marks 1 to 20 ms apart it is 52 of 508. [T-319](interference.md) found this first, in 18 of 18 cases. 15 of the 22 clicks that read like the partner are of this kind. Our guess is that it happens when two clicks fall very close together. It matters for results about single clicks in overlaps.
+- **Echoes listed as a whale.** Five pairs copy every click: rows 899/900 and 901/902 on 2 March 2015 (6 and 8 ms later), and 3783/3784, 3785/3786 and 3798/3799 on 12 May 2016 (58, 50 and 67 ms). Rows count from 0. The two on 2 March do not involve the wearer. For the other three we cannot say: tag sw133b has no wearer label on any row.
+
+## How many single whales could still hide
+
+One whale almost never clicks twice within 20 ms (114 of 18,399 gaps inside codas are that short). So marks of the two voices 1 to 20 ms apart speak for two whales. Lone codas that we cut in two, or listed twice, almost never show them (about 1%).
+
+| Pairs | With marks 1 to 20 ms apart | Expected for two independent whales | Ratio (95% range) | Single whales at most |
+| --- | ---: | ---: | --- | ---: |
+| All 965 | 324 | 457.9 | 0.71 (0.62 to 0.82) | 38% |
+| Sound like one whale, 113 | 29 | 48.4 | 0.60 (0.41 to 1.09) | 59% |
+| Starts within 0.15 s, 262 | 130 | 147.3 | 0.88 (0.78 to 1.00) | 22% |
+
+"At most" blames every missing pair on a single whale. Clicks entered twice may explain the gap instead, because they turn a near miss into one shared mark. **For pairs that sound like one whale this check says little. The evidence there is the direction.**
 
 ## What this changes for other results
 
-- **[T-532](prolong.md)** asks whether voices with the wearer's interval are echoes, double listings or a whale of similar size. On the stretch with stereo sound: mostly another whale.
-- **[T-2357](https://github.com/DenisSergeevitch/whales2human/pull/2357)**, starts within 0.15 s, names codas split between two whales as a possible reason for its excess. The marks speak against that. Its excess is not explained by this, and the other years still do not confirm it.
-- An interval equal to the wearer's is **not** a sign of a false second voice. Screens that drop such codas ([T-548](join-cycle.md), [T-124](reply-gap.md)) probably drop real whales too.
+- **[T-532](prolong.md)** asks whether voices with the wearer's interval are echoes, double listings or a whale of similar size. In the two stereo hours, 24 of 28 such pairs come from two directions, 2 from one, 2 are unclear. Where the other voice has another interval it is 26 of 29. The 115 entries themselves were not checked one by one.
+- **[T-2357](https://github.com/DenisSergeevitch/whales2human/pull/2357)**, starts within 0.15 s, names codas split between two whales as a possible reason for its excess. That would need about 45% false pairs. The marks allow at most about 22%. The other years still do not confirm its excess.
+- An interval equal to the wearer's is **not** by itself a sign of a false second voice. Screens that drop such codas ([T-548](join-cycle.md), [T-124](reply-gap.md)) can drop real whales too.
 
-## Run it again
+## Corrected after review
 
-```sh
-python3 -I experiments/second-voice/second_voice.py score TABLE   # also: counts, synth
-python3 -I experiments/second-voice/check.py TABLE
-python3 -I experiments/second-voice/after.py TABLE CLIPS          # numpy, scipy, soundfile
-python3 -I experiments/second-voice/after2.py TABLE CLIPS
-```
+A second agent of the same model wrote its own program from the plan ([program](../../experiments/second-voice/review_check.py), [output](../../experiments/second-voice/review_check.txt)). All planned numbers matched. It found faults in our later reading, corrected on 24 December 2026:
 
-`TABLE` is the S19A file. `CLIPS` is a folder with `1204.wav` to `1422.wav` of the open [DSWP sound clips](../../SOURCES.md#s07-wham-clips) (Paradise et al., CC BY 4.0, revision `a2e5d6d`), checked against [T-914's checksums](../../experiments/stereo-caller-label.sha256). Direction is measured by T-914's program, unchanged.
+- We wrote that marks within 20 ms are as frequent as for two independent whales (475 of 965 pairs, 473 expected). **That match was an accident:** far too many marks under 1 ms and too few from 1 to 20 ms. The count also misses a coda listed twice. The table above uses only the second part.
+- We wrote that at most 17% of the pairs that sound like one whale could be cut codas. The limit is about 59%.
+- We wrote that no echo involves the wearer. For three of the five the table does not say.
+- We gave the 22 direction pairs without saying that they come from two recordings.
+
+The old numbers are kept in [the first](../../experiments/second-voice/after.txt) and [second](../../experiments/second-voice/after2.txt) output. No person has checked this work yet.
 
 ## Limits
 
 - The planned test did not answer the question. The checks that do were picked after the result.
-- Direction was measured on one tag, one day, 22 pairs. [T-914](stereo-caller-label.md) had already found two sources in most overlapping pairs there. New here is that this holds for the pairs that *sound like one whale*.
-- The rule of 20 ms counts clicks marked twice. If every such mark were suspect, 71% of all pairs, 61% of those that sound like one whale and 89% of the close starts would still show marks 1 to 20 ms apart as often as two whales would.
-- 610 of 965 pairs were outside the planned test. The rhythm and mark checks cover nearly all of them.
-- The range for the mark check still allows up to 17% cut codas among pairs that sound like one whale.
-- All recordings were used before, all come from Dominica, and other tables may have other errors.
+- Direction covers one tag, one day, two recordings and 22 pairs. T-914 had already found two sources in most overlapping pairs there. New here is only that this holds for the pairs that *sound like one whale*.
+- 610 of 965 pairs were outside the planned test.
+- Tag sw133b (32 of the 965 pairs) has no wearer label. We treat its voices as other whales. It is not in the planned test.
+- All recordings were used before, all come from Dominica, and other tables may have other errors. Nobody listened to the clips.
 
 **Next test.** Fix the rule in advance: direction for close starts on a second stereo tag with open sound.
 
-[Plan](../../experiments/second-voice/plan.md) · [program](../../experiments/second-voice/second_voice.py) · [score](../../experiments/second-voice/output.txt) · [made-up worlds](../../experiments/second-voice/synth.txt) · after the score: [1](../../experiments/second-voice/after.txt), [2](../../experiments/second-voice/after2.txt) · [second program](../../experiments/second-voice/check.txt), same numbers, same agent
+## Run it again
+
+[Commands and expected output](../../experiments/README.md#t-2524-second-voice) · [plan](../../experiments/second-voice/plan.md) · [program](../../experiments/second-voice/second_voice.py) · [score](../../experiments/second-voice/output.txt) · [made-up worlds](../../experiments/second-voice/synth.txt) · [our second count](../../experiments/second-voice/check.txt)
+
+Data: S19A by Assayag, Gero, Paradise and Diamant, and the open [sound clips](../../SOURCES.md#s07-wham-clips) of Paradise and colleagues (CC BY 4.0). Both rest on recordings of the Dominica Sperm Whale Project. Direction is measured by the program of @egbred's T-914, unchanged.
