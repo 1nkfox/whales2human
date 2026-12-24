@@ -27,4 +27,4 @@ winner and gate changes into channel-only, center-only, both and
 neither, and report crossing clips. No model selection or claims
 about source accuracy.
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiocenter.py ../inputs`.
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiocenter.py ../inputs`.

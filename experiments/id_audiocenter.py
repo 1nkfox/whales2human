@@ -140,7 +140,7 @@ for bank,start in [('full',0),('profile',10)]:
             line[view+'_near']=-v.min()
             line[view+'_gate']=w if p[j,c,order[0]]>=.9 else ''
         records.append(line)
-prior = br.read(here.parent.parent/'research-id-audiochannel/experiments/id-audiochannel-scores.csv',
+prior = br.read(here/'id-audiochannel-scores.csv',
                 '604b944c5b873234f0bbdbd607374da8ffc1f77526ace452c3b4fff7028bda3c')
 for old,new in zip(prior,records,strict=True):
     assert old['clip']==str(new['clip']) and old['model']==new['model']

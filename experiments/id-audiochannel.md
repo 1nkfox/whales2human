@@ -39,6 +39,8 @@ Agreement on an annotation slot cannot guarantee a common physical
 pulse. Different waveforms cannot establish independent receivers.
 Crops can overlap, and each cohort covers one date.
 
+[Crossing the detector and waveform channels](id-audiocenter.md) isolates the two threshold changes. Each follows the waveform channel, neither follows the choice of detector alone.
+
 ## Replay
 
 [Plan c66cc74e8](id-audiochannel-plan.md) · [Code](id_audiochannel.py)

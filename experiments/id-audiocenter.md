@@ -53,13 +53,13 @@ absolute difference of the channel contrasts.
 
 ## Replay
 
-[Plan 82927bdc1](id-audiocenter-plan.md) · [Code](id_audiocenter.py)
+[Plan 632ae366f](id-audiocenter-plan.md) · [Code](id_audiocenter.py)
 · [Slots](id-audiocenter-inventory.csv) · [Scores](id-audiocenter-scores.csv)
 · [Contrasts](id-audiocenter-contrasts.csv) · [Summary](id-audiocenter-summary.csv)
 
-Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audiocenter.py ../inputs`
+Run `OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audiocenter.py ../inputs`
 with S01/S07 (Sharma et al., Paradise et al. and DSWP, CC BY 4.0)
-and sibling research-id-audiochannel 771744f76. The script checks
+and the included [channel scores](id-audiochannel-scores.csv). The script checks
 all midpoint orders and scores against that ledger. The first
 letter identifies the waveform, the second the detector or m
 for midpoint. Both models train only on 231 clips from 2005.
