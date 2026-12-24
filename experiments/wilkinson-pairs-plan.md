@@ -34,3 +34,11 @@ Use the same [#1152 acoustic code](adeon-onsets/acoustic.py) in default mode, no
 ## Decision
 
 Count out of 43 files and among eligible pairs. A missed pair counts as no alarm on a copy and as a miss on two trains. Primary comparison is the .003 changing copy with losses versus two independent trains with the same losses. Require ≥25 eligible paired files in each condition and ≥15 dates with both conditions eligible on at least one common file. Otherwise inconclusive. Require the new veto to remove ≥5 false pairs, leave ≤2 false pairs overall and sacrifice ≤2 true pairs, with ≥20 true pairs left. Require more removals of false than true pairs after omitting each date. Fixed, complete, slower and unaltered trials are diagnostics. Report transitions, individual exceptions and date sensitivity. Independently recount eligibility and both vetoes. No threshold changes or behavioural forecast here.
+
+## Diagnostic fixed after the first scores
+
+24 December 2026. The original rule rejected 39/41 complete independent pairs versus 6/40 incomplete. Adding slopes rejected eleven further incomplete independent pairs and two additional copies. The new rule failed. No change to the prediction or thresholds.
+
+To isolate timing from detection and sampling, also run the two vetoes directly on the *unrounded scheduled times*. Use the same draws, all 43 seeds, the seven planted conditions and the same [10.30,39.70) window. Skip acoustic eligibility entirely in this diagnostic. Report the number of pairs left under each veto. The incomplete and complete trials then differ only in deletion. The number of possible lag comparisons may itself affect rejection.
+
+Check whether this depends on the shared start time. For the two independent conditions only, add one constant to all of C's times **after** the window restriction. Use each of .10, .20, .30 and .40 seconds separately with no second cut, keeping all gaps and masks. Count decisions per offset. These are the same trains, not new trials. No retuning or field inference.
