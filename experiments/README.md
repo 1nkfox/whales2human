@@ -22188,7 +22188,7 @@ The first uses controls only. Expect `S = 0.0854` on all dates, `S = 0.0971` wit
 
 [Plan](w04-fifth-click-plan.md) · [analysis](w04_fifth_click.py) · [separate check](w04_fifth_click_check.py) · [result](../discoveries/fourth-click-fifth.md).
 
-With `--starts 20` the first command below gives the primary interval for twenty random starts in under a minute: lower end 2.7 to 3.2.
+With `--starts 20` the first command below gives the primary interval for twenty random starts in under a minute: lower end 2.7 to 3.2, and 1.1 to 1.3 for the dates from 2005 on. It also prints the shortest fourth gaps, 29.79 ms in one Pacific call and at least 46 ms in all others.
 
 Uses both [S01](../SOURCES.md#s01-dominica-dialogues) CSVs, the [S28V](../SOURCES.md#s28v-caribbean-repertoires) workbook, the [S05](../SOURCES.md#s05-birth-encounter) CSV and the [S02](../SOURCES.md#s02-pacific-codas) Pacific table. The analysis checks their SHA-256. Standard library only, tested on Python 3.11.0, under a minute for each command.
 
