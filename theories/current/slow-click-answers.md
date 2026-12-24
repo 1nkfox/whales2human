@@ -94,7 +94,7 @@ We have not edited the README. The published counts stand, and an undecided test
 
 ## Earlier work
 
-@abarsegov already asked whether two slow clickers in one recording keep one *pace*, on some of the same recordings. They do not: 27% of 35 new pairs against 23% by chance, p .29 ([a lead that fell](../../discoveries/slow-click-listeners.md#a-lead-that-fell)). We ask when the second one begins.
+@abarsegov already asked whether two slow clickers in one recording keep one *pace*, on some of the same recordings. It was not confirmed: 27% of 35 new pairs against 23% by chance, p .29 ([a lead that fell](../../discoveries/slow-click-listeners.md#a-lead-that-fell)). We ask when the second one begins.
 
 ## Repeat it
 
