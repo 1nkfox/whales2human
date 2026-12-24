@@ -51,6 +51,8 @@ The third row was run twice. My hand-over text had made it leave out 7,710 of th
 
 The two programs agree about shots in 98% of the recordings. Where both looked for a whale, they agree in 97%, and ours accepts more faint ones.
 
+**From the sound, by others.** @YevgeniyMovsesov [rebuilt nine rows](https://github.com/DenisSergeevitch/whales2human/pull/2184#pullrequestreview-6492716650) from the sound and the plan alone. The interval between shots agreed in all nine. Three steps of the plan were not exact enough: where a shot begins, how its rise is measured, and how the click band is read at the shots. There his results differed. We have [spelled these steps out](../../experiments/air-gun-beat/plan.md#spelled-out-later) and changed nothing in the program. From that text alone another model then found the same 47 shots and 439 clicks ([its program](../../experiments/air-gun-beat/second/from_text/from_text.py)).
+
 ## After the verdict
 
 **Our check left out too much.** It should drop recordings in which the shots themselves are heard among the clicks. It dropped 8,865 of 12,082: 45% of those with the faintest whales, 96% of those with the loudest. Louder clicks trip it more often even without regular shots: there it fires in 60% of the 12,775 whale recordings in which it could be computed ([numbers](../../experiments/air-gun-beat/check_trips.txt)).
