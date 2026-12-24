@@ -20,6 +20,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875). No discovery changed. [T-1875](theories/current/level-switch.md) lacks repeated support and verified arrivals. The reversal gain changes sign under clock uncertainty. No progress check passed.*
 
+*Reviewed 2026-12-23 in [#2061](https://github.com/DenisSergeevitch/whales2human/pull/2061). No discovery changed and the progress bar is unchanged. [Toward a companion's buzz](theories/failed/towards-buzz.md): a hunting whale is not shown to move toward the depth where its companion has just buzzed, +1.26 m (−0.87 to +3.38), p .12, after 823 buzzes on four reused dates, and −1.74 m, p .92, after 484 on three others. In minutes when sound is known to have passed −2.54 m, p .83, after 187.*
+
 *Reviewed 2026-12-23 in [#1990](https://github.com/DenisSergeevitch/whales2human/pull/1990). No discovery changed and the progress bar is unchanged. [A scan or a gaze](theories/current/scan-or-gaze.md): removes the plain form of the main rival of T-1894. Echolocation, no call between whales.*
 
 *Reviewed 2026-12-23 in [#2002](https://github.com/DenisSergeevitch/whales2human/pull/2002). No discovery changed and the progress bar is unchanged. [The step from click to click off Norway](theories/current/step-norway.md): a rule from Dominica held on other whales in another sea, where its direction was known since 2015. Echolocation, no call between whales, so the bar stays.*
