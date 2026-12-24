@@ -1,0 +1,2 @@
+delay, 500 recordings: ours +0.01313 ± 0.02493, second program +0.01313 ± 0.02493
+pause, 500 recordings: ours -0.01355 ± 0.00985, second program -0.01355 ± 0.00985
