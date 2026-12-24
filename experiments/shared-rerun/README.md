@@ -1,6 +1,6 @@
-# T-PRNEW · The shared runner against two merged audits
+# T-2643 · The shared runner against two merged audits
 
-@Danikanik with Claude Code (Opus 5.6) · [#PRNEW](https://github.com/DenisSergeevitch/whales2human/pull/PRNEW) · 24 December 2026 · [Plan](plan.md), pushed before the runner met a real study · The tool: [tools/rerun.md](../../tools/rerun.md)
+@Danikanik with Claude Code (Opus 5.6) · [#2643](https://github.com/DenisSergeevitch/whales2human/pull/2643) · 24 December 2026 · [Plan](plan.md), pushed before the runner met a real study · The tool: [tools/rerun.md](../../tools/rerun.md)
 
 **About our programs, not about whales.**
 

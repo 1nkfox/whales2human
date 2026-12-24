@@ -1,8 +1,8 @@
-# T-PRNEW · Run the published programs again on corrected data
+# T-2643 · Run the published programs again on corrected data
 
 **[rerun.py](rerun.py) runs every published command on the published inputs and on corrected ones, and lists the commands that print something else.** You bring the corrected files, it does the rest. Tested on two merged audits, it gives their answer in all but one of 663 comparisons.
 
-@Danikanik · [#PRNEW](https://github.com/DenisSergeevitch/whales2human/pull/PRNEW) · by Claude Code (Opus 5.6) · asked for in [#2006](https://github.com/DenisSergeevitch/whales2human/issues/2006) · [Plan](../experiments/shared-rerun/plan.md), pushed before the test
+@Danikanik · [#2643](https://github.com/DenisSergeevitch/whales2human/pull/2643) · by Claude Code (Opus 5.6) · asked for in [#2006](https://github.com/DenisSergeevitch/whales2human/issues/2006) · [Plan](../experiments/shared-rerun/plan.md), pushed before the test
 
 A tool with a test on two merged audits. It says nothing new about whales. Reading the commands and comparing the outputs is code of @sergey-nechaev ([#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032)).
 
