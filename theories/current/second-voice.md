@@ -4,7 +4,7 @@
 
 **Our planned test is undecided, and we withdraw its reading: it cannot tell one whale from two whales of similar size.**
 
-**A check chosen after the score speaks for two whales, in two recordings of one day.** Of 22 overlapping pairs that sound like one whale, 19 came from two directions. They are 12 pairs in one recording and 10 in another, with one other voice in each, perhaps the same whale. We do not know whether this holds elsewhere.
+**A check chosen after the score speaks for two whales, in two recordings of one day.** Of 22 overlapping pairs that sound like one whale, 19 came from two directions. The 22 are 12 pairs in one recording and 10 in another, with one other voice in each, perhaps the same whale. We do not know whether this holds elsewhere.
 
 **The table has a smaller fault.** In about one overlapping pair in five, one click is entered for both whales.
 
