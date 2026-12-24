@@ -12621,6 +12621,17 @@ python3 -I experiments/continuous_pos_control_power_oe.py "$D"
 ```
 
 Expect `98/99` active runs (`97/97` observable starts), pooled `O/E 0.9316`, `p 0.04187` (MC) / `0.04248` (offline replay), `boot95 [0.8155, 1.0229]`, `ΔLL −0.00195`, placebo `O/E 0.9727`, FPR `0/1000`, verdict `FAIL_DETECTION`, `INDEPENDENT_CHECK_OK` (max diff `1.11e-06`; covers episodes, active/control sums, and 41-min placebos, not the Monte Carlo power table), and `POWER_OE_AUDIT_OK` (32-cluster power pool `9/14/9`, `51.25` vs `122.21` min/cluster; propagated `MDE80` `25.3%` deleted = `O/E 0.8314`, observed `O/E 0.9316` ≈ `12.0%` deleted).
+## Buzz minutes and start counts around sonar
+
+[T-1417 follow-up](../theories/current/buzz-minute-count.md) · [Frozen plan](buzz-minute-count/plan.md) · [Scorer](buzz-minute-count/score.py) · [Independent check](buzz-minute-count/check.py). Use the pinned [S148M](../SOURCES.md#s148m-norwegian-minute-records) `Manuscript_mtab_etab.Rd`. Both commands check the archive hash.
+
+```sh
+python3 -I -X utf8 experiments/buzz-minute-count/score.py "$D/S148M/Manuscript_mtab_etab.Rd"
+python3 -I -X utf8 experiments/buzz-minute-count/check.py "$D/S148M/Manuscript_mtab_etab.Rd"
+```
+
+Expect 150 annotated starts in 117 occupied out of 1,370 active-sonar minutes and 51 starts in 46 occupied out of 410 vessel-approach minutes.
+
 ## Other voice count
 
 [T-298](../theories/failed/other-count.md) tests the other voice's last
@@ -17223,6 +17234,8 @@ Expected output:
 The checker prints the same values. No manual steps.
 
 ## Sudden movement after a coda
+
+The [cross-sensor follow-up](coda-jerk-corroboration/README.md#replay) compares acceleration excursions with persistent magnetic changes and includes implanted-signal controls.
 
 [T-286](../theories/failed/sudden-move.md) · [Plan](sudden-move-plan.md) ·
 [S01](../SOURCES.md#s01-dominica-dialogues) · [S19A](../SOURCES.md#s19a-retagged-deployment) ·
@@ -25911,6 +25924,7 @@ in #680. Other, same and union losses are 5.109124, 4.779952 and
 ## Locating one spectral change
 
 [T-692 plan](hinge-plan.md) · [Report](../theories/current/hinge.md).
+[Follow-up on both directions in complete codas](reciprocal-spectral-gaps/README.md).
 Download [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately.
 Set `$F` to `codasp.galapagos.20260423.csv` and `$D` to a private
 output directory. Use a fresh file. Both scripts check SHA-256.
