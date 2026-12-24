@@ -96,63 +96,63 @@ by date: targets, bits with T, gains P1 P2 P3 P4
   sw133  170 1.341 +0.055 +0.045 +0.008 +0.005
   sw134   34 1.709 +0.201 -0.165 +0.021 -0.000
 
-== T-1319, python3 -I experiments/w04_tail_transfer.py, "Report every call": the ten of the birth
-  2023-07-08 360 n=8 gaps4-6 116 144 166 nearest 0.041
-  2023-07-08 947 n=7 gaps4-6 116 134 183 nearest 0.044
-  2023-07-08 1535 n=7 gaps4-6 100 167 36 nearest 0.867
-  2023-07-08 1853 n=8 gaps4-6 96 152 71 nearest 0.442
-  2023-07-08 2240 n=7 gaps4-6 128 146 167 nearest 0.052
-  2023-07-08 2694 n=10 gaps4-6 81 97 101 nearest 0.056
-  2023-07-08 3570 n=7 gaps4-6 100 51 85 nearest 0.365
-  2023-07-08 3649 n=7 gaps4-6 53 289 102 nearest 0.751
-  2023-07-08 5182 n=7 gaps4-6 123 139 166 nearest 0.057
-  2023-07-08 5639 n=7 gaps4-6 125 150 157 nearest 0.035
+== T-1319, python3 -I experiments/w04_tail_transfer.py, "Report every call": the ten of the birth, S05 row and distance to the nearest library call
+  row 360 nearest 0.041
+  row 947 nearest 0.044
+  row 1535 nearest 0.867
+  row 1853 nearest 0.442
+  row 2240 nearest 0.052
+  row 2694 nearest 0.056
+  row 3570 nearest 0.365
+  row 3649 nearest 0.751
+  row 5182 nearest 0.057
+  row 5639 nearest 0.035
 
-== T-1323, python3 -I experiments/w04_tail_opening.py, "Report every case": 18 Pacific and 29 Caribbean calls
-    875 SH GAL 2014-01-19 mild clicks 7 nearest 0.265
-    3057 FP GAL 2014-01-18 sharp clicks 7 nearest 0.344
-    3517 PALI GAL 2013-02-18 sharp clicks 8 nearest 0.935
-    3518 PALI GAL 2013-02-18 mild clicks 8 nearest 0.999
-    3519 PALI GAL 2013-02-18 sharp clicks 7 nearest 0.456
-    4978 REG GAL 1995-05-28 mild clicks 9 nearest 0.319
-    6870 PALI GAL 2013-02-13 sharp clicks 10 nearest 0.447
-    8299 PO GAL 1987-04-18 sharp clicks 7 nearest 0.709
-    8430 PO GAL 1987-04-18 mild clicks 8 nearest 0.077
-    8593 PALI GAL 2013-02-11 sharp clicks 7 nearest 0.515
-    9158 PALI GAL 2013-02-15 mild clicks 8 nearest 0.394
-    15499 REG CHL_N 2000-11-07 mild clicks 7 nearest 0.239
-    21980 #N/A NZL_S 2000-06-09 sharp clicks 8 nearest 0.492
-    21983 #N/A NZL_S 2000-06-09 sharp clicks 8 nearest 0.602
-    21984 #N/A NZL_S 2000-06-09 mild clicks 8 nearest 0.595
-    21987 #N/A NZL_S 2000-06-09 sharp clicks 8 nearest 0.560
-    21988 #N/A NZL_S 2000-06-09 mild clicks 8 nearest 0.484
-    23257 SH TON 2003-09-03 mild clicks 7 nearest 0.132
-    19810255 S28V CAN 1981-11-20 mild clicks 7 nearest 0.214
-    19810302 S28V CAN 1981-11-20 mild clicks 8 nearest 0.057
-    19810307 S28V CAN 1981-11-20 mild clicks 8 nearest 0.055
-    19810347 S28V CAN 1981-11-20 sharp clicks 7 nearest 0.156
-    19810349 S28V CAN 1981-11-20 mild clicks 9 nearest 0.117
-    19900339 S28V DOM 1990-04-02 sharp clicks 7 nearest 0.082
-    19900379 S28V DOM 1990-04-02 mild clicks 8 nearest 0.063
-    19900103 S28V DOM 1990-10-14 mild clicks 7 nearest 0.091
-    19900105 S28V DOM 1990-10-14 mild clicks 7 nearest 0.048
-    19900158 S28V DOM 1990-10-14 mild clicks 8 nearest 0.051
-    19900668 S28V DOM 1990-10-14 sharp clicks 7 nearest 0.075
-    19900686 S28V DOM 1990-10-14 sharp clicks 10 nearest 0.078
-    20180873 S28V  2018-03-21 sharp clicks 9 nearest 0.106
-    20180921 S28V  2018-03-21 sharp clicks 7 nearest 0.062
-    20181060 S28V  2018-05-16 sharp clicks 8 nearest 0.045
-    20181071 S28V  2018-05-16 sharp clicks 7 nearest 0.153
-    20180523 S28V DOM 2018-05-25 mild clicks 7 nearest 0.169
-    20190864 S28V GRN 2019-02-10 mild clicks 7 nearest 0.082
-    20191814 S28V ANT 2019-03-06 mild clicks 8 nearest 0.084
-    30 older DOM 2008-03-25 mild clicks 7 nearest 0.088
-    1242 older DOM 2010-02-12 mild clicks 8 nearest 0.068
-    1314 older DOM 2010-02-12 sharp clicks 7 nearest 0.170
-    1391 older DOM 2010-02-12 mild clicks 7 nearest 0.278
-    1607 older DOM 2010-03-04 mild clicks 7 nearest 0.318
-    1609 older DOM 2010-03-04 sharp clicks 8 nearest 0.057
-    1610 older DOM 2010-03-04 sharp clicks 8 nearest 0.036
-    2891 older DOM 2008-04-19 mild clicks 7 nearest 0.106
-    2895 older DOM 2008-04-19 mild clicks 7 nearest 0.097
-    3841 older DOM 2010-02-03 sharp clicks 7 nearest 0.215
+== T-1323, python3 -I experiments/w04_tail_opening.py, "Report every case": 18 Pacific (S02) and 29 Caribbean calls (S28V, and S01 where marked older), number in the catalogue, my class and distance
+  S02 875 mild nearest 0.265
+  S02 3057 sharp nearest 0.344
+  S02 3517 sharp nearest 0.935
+  S02 3518 mild nearest 0.999
+  S02 3519 sharp nearest 0.456
+  S02 4978 mild nearest 0.319
+  S02 6870 sharp nearest 0.447
+  S02 8299 sharp nearest 0.709
+  S02 8430 mild nearest 0.077
+  S02 8593 sharp nearest 0.515
+  S02 9158 mild nearest 0.394
+  S02 15499 mild nearest 0.239
+  S02 21980 sharp nearest 0.492
+  S02 21983 sharp nearest 0.602
+  S02 21984 mild nearest 0.595
+  S02 21987 sharp nearest 0.560
+  S02 21988 mild nearest 0.484
+  S02 23257 mild nearest 0.132
+  S28V 19810255 mild nearest 0.214
+  S28V 19810302 mild nearest 0.057
+  S28V 19810307 mild nearest 0.055
+  S28V 19810347 sharp nearest 0.156
+  S28V 19810349 mild nearest 0.117
+  S28V 19900339 sharp nearest 0.082
+  S28V 19900379 mild nearest 0.063
+  S28V 19900103 mild nearest 0.091
+  S28V 19900105 mild nearest 0.048
+  S28V 19900158 mild nearest 0.051
+  S28V 19900668 sharp nearest 0.075
+  S28V 19900686 sharp nearest 0.078
+  S28V 20180873 sharp nearest 0.106
+  S28V 20180921 sharp nearest 0.062
+  S28V 20181060 sharp nearest 0.045
+  S28V 20181071 sharp nearest 0.153
+  S28V 20180523 mild nearest 0.169
+  S28V 20190864 mild nearest 0.082
+  S28V 20191814 mild nearest 0.084
+  older S01 30 mild nearest 0.088
+  older S01 1242 mild nearest 0.068
+  older S01 1314 sharp nearest 0.170
+  older S01 1391 mild nearest 0.278
+  older S01 1607 mild nearest 0.318
+  older S01 1609 sharp nearest 0.057
+  older S01 1610 sharp nearest 0.036
+  older S01 2891 mild nearest 0.106
+  older S01 2895 mild nearest 0.097
+  older S01 3841 sharp nearest 0.215

@@ -83,7 +83,7 @@ The draw left out my own work. So I went through the ten plans of my merged page
 | [T-1752 Two voices](../../theories/current/joint-switch.md) | Each date apart | No |
 | [W04 fifth click](../../discoveries/fourth-click-fifth.md) | How many calls go past five at all | No |
 
-All four are breakdowns that my programs had printed, the same kind of gap as in the 20. Two more plans promised a list of every case ([#1319](../../discoveries/fourth-click-tail-transfer.md), [#1323](../../discoveries/fourth-click-tail-opening.md)). Such lists were not counted above. They are now in [found.txt](found.txt).
+All four are breakdowns that my programs had printed, the same kind of gap as in the 20. Two more plans promised a list of every case ([#1319](../../discoveries/fourth-click-tail-transfer.md), [#1323](../../discoveries/fourth-click-tail-opening.md)). Such lists were not counted above. They are now in [found.txt](found.txt), with row numbers and my own distances only. A first version also copied gaps, clans, places and dates from the source tables. The maintainer asked to remove them in [review](https://github.com/DenisSergeevitch/whales2human/pull/2460).
 
 These ten are not part of the 273 promises or of any prediction. I read my own plans here, which is the weakest kind of check.
 
