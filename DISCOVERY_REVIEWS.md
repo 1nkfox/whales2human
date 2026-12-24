@@ -2887,3 +2887,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
 *Reviewed 2026-12-20 in [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), author @siriusfreak. No discovery changed. A [voice-quorum test](theories/failed/voice-quorum.md) found no dives after several voices, with low sensitivity.*
 
+*Reviewed 2026-12-24 in [#PR](PRURL). No discovery changed. [Three more pairs](theories/current/three-more-pairs.md): the lead of [T-1229](theories/current/companion-stop.md) repeated by its rule on five cases (2.6 min sooner, p = .038), but the shortening is as large before the companion's silence as after it. No progress check moves.*
