@@ -99,7 +99,7 @@ What this adds: the eastern whales need not have invented a new movement. A clos
 
 **A rule between western groups.** The authors' types 41, 43 and 46 are the western three-and-one calls, from slow to quick. Over 46 groups with openings of 159 to 545 ms, when the opening shrinks by 10% the pause shrinks by about 7.5% (slope .75, .69 to .85). With error allowed on both sides the slope is .81 (.76 to .91). At the eastern opening of 58 ms this gives a pause of 94 ms, or 70 to 103 ms at the ends of these bands. The east has 201 ms. All western calls with the last gap longest give 98 ms (63 to 116). The eastern opening lies outside the western range, so the rule is stretched here.
 
-**It does not hold inside the groups.** *Added on 24 December.* The first version gave the slope between groups alone, although the program also printed lower ones inside them. [T-2459](../failed/tempo-rhythm-invariance.md) had already shown a weak pause for type 43, and that sent us back. Each call is taken about the middle of its own recording group:
+**Inside the groups the most common call breaks it.** *Added on 24 December.* The three types together still follow it roughly (.68), type 43 alone does not. The first version gave the slope between groups alone, although the program also printed lower ones inside them. [T-2459](../failed/tempo-rhythm-invariance.md) had already shown a weak pause for type 43, and that sent us back. Each call is taken about the middle of its own recording group:
 
 | Western calls | Groups, calls | Slope of the pause on the opening | Pause at the eastern opening |
 | --- | ---: | ---: | ---: |
