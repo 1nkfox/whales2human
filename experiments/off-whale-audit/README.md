@@ -2,7 +2,7 @@
 
 @sergey-nechaev with Claude Code (Opus 5.6) · 24 December 2026 · [#2403](https://github.com/DenisSergeevitch/whales2human/pull/2403) · [Plan](plan.md), pushed in [`4c77c969f`](https://github.com/sergey-nechaev/whales2human/commit/4c77c969f) before any run
 
-**Two verdicts change by the studies' own rules, and both get worse: dive-depth (T-428) and the shallow companion (T-509).** Two more sit on their limit. In [S06](../../SOURCES.md#s06-depth-and-posture) 25 of the 27 records run on after the tag had come off the whale, for 58.8 of 253.1 hours. We ran the published commands again on records that end there. Of 462 programs that we could test, **209 (45%) give another output or stop**. Most differences are small. [W02](../../discoveries/dive.md), the main forecast of this project, keeps its 42 of 45.
+**Two verdicts change by the studies' own rules, and both get worse: dive-depth (T-428) and the shallow companion (T-509).** The first turns on a single dive that its record does not finish. Two more studies sit on their limit. In [S06](../../SOURCES.md#s06-depth-and-posture) 25 of the 27 records run on after the tag had come off the whale, for 58.8 of 253.1 hours. We ran the published commands again on records that end there. Of 462 programs that we could test, **209 (45%) give another output or stop**. Most differences are small. [W02](../../discoveries/dive.md), the main forecast of this project, keeps its 42 of 45.
 
 This checks our records. It says nothing new about whales.
 
@@ -21,6 +21,16 @@ This checks our records. It says nothing new about whales.
 | Verdict with the paired dive of 31 March 2015 back in | refuted | refuted | refuted |
 
 The study keeps 104 dives. In 13 of them the tag let go 15 to 41 minutes after the whale went down, at 86 to 600 m. It rose slowly to the surface, and the program took this for the end of the dive. The study's own rule leaves out a dive that the record does not finish. Eight of the 13 are among the 67 scored dives. None of the eight had a coda before it, and all were shallower than forecast, so the dives after codas looked deep beside them. The plan says refuted when gate 1 fails and most folds point the other way. The second program of the study gives the same gain and folds in every column.
+
+**One of the eight decides it.** The tag of 061b let go 18 minutes into its last dive, at 433 m. The program scored that dive at 480 m, the deepest point until then. The dive before went to 1,049 m.
+
+| Records that end with the tag | Gain, m² | Folds | Verdict by the plan's rule | Sensor faults mended too |
+| --- | ---: | ---: | --- | --- |
+| all 25 | −338.44 | 1 of 7 | refuted | −296.55, refuted |
+| the 24 others, 061b whole | −42.87 | 7 of 7 | inconclusive | +42.83, **supported** |
+| only 061b | −577.85 | 1 of 7 | refuted | −501.07, refuted |
+
+@Danikanik found this in [#2417](https://github.com/DenisSergeevitch/whales2human/pull/2417), and so did @siriusfreak in the review there. We checked it with our own cut and added the last column. Leaving the dive out is right, since nobody knows how deep it went. But without it every scored dive of 2 March 2015 follows a coda, all five by 061b, so the cue stands for one whale on one day. **"Refuted" is the word of the plan's rule here, not evidence against the idea.** These records cannot decide it.
 
 ### Shallow companion, T-509: inconclusive → retire
 
@@ -75,6 +85,17 @@ In 88 programs a number changes its sign, a p value crosses .01, .05 or .1, or a
 **Fourteen programs stop**, most of them because they check their counts against published ones: `behaviour-labels/build`, `calf_path_check`, `chorus_views`, `joint_quiet_posthoc3`, `long_return`, `paired-turn-cue/turn`, `prefix-overlap/coverage_check`, `same-call/check`, `shallow-search/influence`, `two_kinds_follow`, `two_kinds_follow_all`, `two_kinds_follow_checks`, `two_kinds_second` and `woken/score`. We did not force them, so their results on these records are open. `behaviour-labels/build` makes the table of times and needs the hours.
 
 **Worker processes.** On macOS `cut.py` and `inside.py` did not reach the worker processes that some programs start. Only T-1667 loads S06 in them. We corrected both programs and ran its six commands again. `checks.py` no longer stops, the \|z\| of the planned program in the row above was 2.3 before, and no verdict changes.
+
+**A second audit on the same evening.** @Danikanik asked the same question in [#2417](https://github.com/DenisSergeevitch/whales2human/pull/2417) at [`59f832544`](https://github.com/DenisSergeevitch/whales2human/commit/59f832544fbff4269c496619a375c5616417dd53), eleven minutes before our plan, with a cutting program of their own, the 16 records whose tag came off at 130 to 610 m, and the runner of [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032). 460 commands were tested in both:
+
+| Output changes or stops | Commands |
+| --- | ---: |
+| in neither audit | 267 |
+| in both | 137 |
+| only here | 56 |
+| only there | 0 |
+
+We ran the 56 again with only those 16 records cut. 33 then print the same, so our nine further records make their difference. 21 print the same with the moments of #2417, which lie 0 to 117 s after ours. Most of these studies already end the records there themselves, 30 s before the release flags of W02. The last two are `tagged-course/course.py blind` and `score`, and they print other minutes with the program of #2417 as well. T-428 has the same numbers in both.
 
 **Our guess** was that at least half of the programs give another output and that two to six studies change their verdict. The second part holds, just. The first holds for the pass we planned (80%) and fails for the records alone (45%).
 
