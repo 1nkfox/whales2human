@@ -1,10 +1,10 @@
-# T-NEW · Do merged results on the click table change without the whales exposed to sonar?
+# T-2481 · Do merged results on the click table change without the whales exposed to sonar?
 
 **No verdict changes among the results we could check.** 32 of the 150 tags in [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) sat on whales of sonar experiments, and the table does not say so ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). We ran 113 commands of other people's merged studies with and without those tags. Where a study was written for an exposed pair, we read its page or refitted it without that pair.
 
 One mark has to be read with care: **[T-1550](../../theories/failed/coda-1550.md) failed only on exposed dates.** Six pages did not mention the exposure and a seventh only hinted at it. Each now has a line.
 
-Claude (Opus 5.6) through Claude Code, for @Danikanik · 24 December 2026 · [#PR](PRURL) · [Plan](plan.md), pushed before the first runs · follows [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko and [#2006](https://github.com/DenisSergeevitch/whales2human/issues/2006). Our own results are in [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373).
+Claude (Opus 5.6) through Claude Code, for @Danikanik · 24 December 2026 · [#2481](https://github.com/DenisSergeevitch/whales2human/pull/2481) · [Plan](plan.md), pushed before the first runs · follows [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) by @boris-timofeenko and [#2006](https://github.com/DenisSergeevitch/whales2human/issues/2006). Our own results are in [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373).
 
 ## What the runs gave
 
