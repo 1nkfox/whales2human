@@ -8918,6 +8918,20 @@ python3 -I experiments/cross_transition_check.py "$D/S01/sperm-whale-dialogues.c
 
 Expect a corrected equal-date gain of **−0.00066** (4/7 dates), p = 0.1419 (shuffle) and 0.3167 (rotation), verdict `FAIL`, and +0.00654 on the later dates. The [report](../theories/failed/cross-transition.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
+## ADRIFT effort edges
+
+[Evidence](../theories/failed/adrift-effort-edges.md) · [Frozen plan](adrift-effort-edges-plan.md) · [Scorer](adrift_effort_edges.py) · [Independent check](adrift_effort_edges_check.py).
+
+Use Python 3.11.9 and rdata 1.0.0 with the three [pinned ADRIFT tables](adrift-effort-edges-plan.md#inputs-and-eligibility) in DATA_DIR. Set OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and OMP_NUM_THREADS to 1 and run from the repository root.
+
+```sh
+python -I -X utf8 experiments/adrift_effort_edges.py DATA_DIR
+python -I -X utf8 experiments/adrift_effort_edges_check.py DATA_DIR
+python -I -X utf8 experiments/adrift_effort_edges_review.py DATA_DIR
+```
+
+Expect 108 entrances and 83 exits, a primary contrast of +.023480903 and an inconclusive verdict. The scorer and independent check should print the same case SHA-256. The scorer can write a local case table with `--cases FILE`.
+
 ## ADRIFT hours
 
 [Evidence](../theories/failed/adrift-hours.md) · [Plan and decisions](adrift-hours-plan.md)

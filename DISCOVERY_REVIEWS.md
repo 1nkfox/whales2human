@@ -754,6 +754,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 
+2026-12-24 · @SeiOkami · [#2423](https://github.com/DenisSergeevitch/whales2human/pull/2423) · No discovery changed. [The ADRIFT effort-edge comparison](theories/failed/adrift-effort-edges.md) was positive at entrances and negative at exits. The joint estimate missed the planned threshold.
+
 *Reviewed 2026-12-20 and revised 2026-12-22 in [PR #250](https://github.com/DenisSergeevitch/whales2human/pull/250). No discovery changed and the progress bar is unchanged. [When a whale lengthens its coda, does the reply lengthen too?](theories/failed/change-following.md) is retired: corrected gain −0.00001 on 5/7 dates (frozen −0.00005 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
 
 2026-12-24 · @SeiOkami · [#2424](https://github.com/DenisSergeevitch/whales2human/pull/2424) · No discovery changed. The [turn-pause calibration](experiments/turn-pause-resolution/README.md) did not meet the recovery thresholds, and accounting for low-pass delay erased the two-second advantage.
