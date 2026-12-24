@@ -37,7 +37,7 @@ Konrad, Frasier, Whitehead and Gero 2018, 25,001 rows, 2005 to 2016, [Zenodo cop
 
 Half of the joint dives are under 10 s apart. [Full counts](design.txt).
 
-**What we have seen:** the published results of T-2023, which used the orders of 502 of these joint dives, but not the share of rule 6. The score of rule 6 has not been run. The program was tried on invented orders only.
+**What we have seen:** the published results of T-2023, which used the orders of 363 of these 690 joint dives (502 with Knife and all of 2015), but not the share of rule 6. The score of rule 6 has not been run. The program was tried on invented orders only.
 
 ## Decision
 
