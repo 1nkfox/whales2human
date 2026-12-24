@@ -30,7 +30,7 @@ def way(name):
 def loadmat(file, *args, **options):
     found = real(file, *args, **options)
     name = Path(str(getattr(file, "name", file))).name
-    if name[:9] in repair.BROKEN and "prh" in name and any(k in found for k in KEYS[0]):
+    if name[:9] in repair.BROKEN and "prh" in name and any(k in found for k in KEYS[way(name) == "acc"]):
         if name not in done:
             if hasattr(file, "seek"):
                 file.seek(0)
