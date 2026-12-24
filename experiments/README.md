@@ -50180,6 +50180,21 @@ python3 -I experiments/calf-guard/calf_guard.py "$P" "$G" --simulate
 
 The first, third and fourth take seconds, the other two about a minute and a half each. Expect `VERDICT YES` for the planned rule (−0.182, 77 against 406), which the result page withdraws, −0.050 (295 against 417) for nine codes and −0.027 (297 against 417) with mixed codes. Without the days of two clocks nine codes give −0.033 (280 against 395). The first four outputs are committed. The last command gives the table of made-up dives in the plan. Fixed seeds, no manual step.
 
+## Sparring direction on the recorder clock
+
+[T02 · #2545](../theories/failed/sparring-raw.md) · [Plan](sparring-raw-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring). Use the four [pinned tables](sparring-raw.sha256) only. No figure extraction or manual scoring. Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external directory and run
+
+```sh
+base=https://cian.lis-lab.fr/pub/CIANSCAPE/JASA_Physeter_VocalSparring/
+tr -d '\r' < experiments/sparring-raw.sha256 | while read -r digest file; do
+  mkdir -p "$D/$(dirname "$file")" || exit 1
+  curl --fail --location --proto '=https' "$base$file" -o "$D/$file" || exit 1
+done || exit 1
+python3 -I experiments/sparring_raw.py "$D"
+```
+
+The script checks all four hashes. It prints screen losses, B ranks of misses, number scored, copy hits, reversal hits, continuation hits and disagreements. Expect 71 vs 92 of 157 and 27 vs 28 of 49 for scenes 3 and 8. The plot screen leaves 18 and 3. Only 14 and 0 forecasts have seven linked endpoints.
+
 ## Fault audit
 
 [Result](fault-audit/README.md) · [Plan](fault-audit/plan.md) · [All commands](fault-audit/commands.csv) · [Open pull requests](fault-audit/open-prs.csv).
@@ -50337,6 +50352,37 @@ correction toward the apparent source. The side screen also passed 9/62
 measurable wearer calls. The [replay](contact-direction/REPLAY.md#run)
 includes 17 fixture tests, two calculations from source and ten expected
 files. The track and bearing controls have no paired social call.
+
+## A companion's last move
+
+[T-2544](../theories/failed/companion-gain.md) · [plan](companion-gain/plan.md) · [program](companion-gain/companion_gain.py), [output](companion-gain/output.txt), [cases](companion-gain/counts.txt), [beaked whales](companion-gain/beaked.txt), [made-up seas](companion-gain/simulation.txt), [time turned round](companion-gain/mirror.txt) · [after the score](companion-gain/after.py), [output](companion-gain/after.txt) · [second program](companion-gain/check.py), [output](companion-gain/check.txt) · review: [independent count](companion-gain/recount.py), [output](companion-gain/recount.txt), [attacks](companion-gain/review_attacks.py), [output](companion-gain/review_attacks.txt) · [after the review](companion-gain/after_review.py), [output](companion-gain/after_review.txt), [answers to departures only](companion-gain/leave.txt) · [trained on every minute, as the plan says](companion-gain/every_minute.py), [output](companion-gain/every_minute.txt), [all planned rows](companion-gain/every_minute_rows.txt).
+
+Python 3.11 or newer with NumPy and SciPy (written with NumPy 2.5.5 and SciPy 1.18.1). `$D` holds the files of [inputs.sha256](companion-gain/inputs.sha256) under the names given there: 15 depth files of [S06](../SOURCES.md#s06-depth-and-posture), `accessory.csv.zip` and [`gps.csv`](https://datarepository.movebank.org/server/api/core/bitstreams/c4d5b47d-1df6-4ffb-a86c-863a09ed1e61/content) of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags), and the two files below.
+
+```sh
+E=experiments/companion-gain
+mkdir -p "$D/joyce-bahamas-4989990" "$D/cioffi-zc-sync"
+curl -fLsS https://zenodo.org/records/4989990/files/BEHAV.csv -o "$D/joyce-bahamas-4989990/BEHAV.csv"
+curl -fLsS https://raw.githubusercontent.com/williamcioffi/zc_sync/82a410c/00_data/zcsync_behavior.csv -o "$D/cioffi-zc-sync/zcsync_behavior.csv"
+python3 -I $E/companion_gain.py "$D" --counts
+python3 -I $E/companion_gain.py "$D" --score               # about a minute
+python3 -I $E/companion_gain.py "$D" --beaked
+python3 -I $E/companion_gain.py "$D" --mirror              # two minutes
+python3 -I $E/companion_gain.py "$D" --simulate 200        # half an hour, 3 processes
+python3 -I $E/after.py "$D"                                # two minutes
+python3 -I $E/check.py "$D" 99
+python3 -I $E/recount.py "$D"
+python3 -I $E/review_attacks.py "$D" control
+python3 -I $E/review_attacks.py "$D" outside
+python3 -I $E/review_attacks.py "$D" leave 60
+python3 -I $E/after_review.py "$D"                         # a minute
+python3 -I $E/fold_prior.py "$D"                           # fold_prior.txt, a minute and a half
+python3 -I $E/every_minute.py "$D"                         # every_minute.txt, up to ten minutes
+python3 -I $E/every_minute.py "$D" rows                    # every_minute_rows.txt, a minute and a half
+python3 -I $E/after_review.py "$D" leave 200               # 20 minutes, 3 processes
+```
+
+The first program checks the SHA-256 of every file it reads. Expect `PLANNED SCORE 1183 24 14.6 +1.2 ( -1.0 to +3.5) p 0.050 -0.06 (-0.78 to +0.53) TOO SMALL TO MATTER`, 838 and 345 cases in the second and third count, `+0.5 ( -1.5 to +2.6) p 0.141` when trained on every minute, and `+59` for the beaked whales. Fixed seeds, no manual step. Files named after or review were made after the score.
 
 ## Dolphin buttons
 
