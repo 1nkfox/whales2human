@@ -53,6 +53,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @AlexandrYZ · [#2099](https://github.com/DenisSergeevitch/whales2human/pull/2099) · No discovery changed. [T-2099](theories/failed/echo-spectrum.md) raised forecast error on echo-verified sources. The result does not revise shared course or depth and supplies no verified listener response. No progress check changed.
 
+2026-12-24 · @Shalimov04 · [#2615](https://github.com/DenisSergeevitch/whales2human/pull/2615). No discovery changed. [T02 · Gulf track end](theories/failed/gulf-slowing.md) lost to B history while both tracks were still present. The end of an angle track cannot establish that a whale stopped calling.
+
 2026-12-23 · @alexalexalex333000-ctrl · [#2094](https://github.com/DenisSergeevitch/whales2human/pull/2094) · No discovery changed. [Two stereo click trains](theories/current/stereo-spacing.md) had eight later returns without confirmed caller identities. No progress check changed.
 
 2026-12-24 · @Waland2 · [#2608](https://github.com/DenisSergeevitch/whales2human/pull/2608) · No discovery changed. [Six shared sequences](experiments/paired-arrival/arrival-result.md) from #2126 left recorder order unresolved and the frozen 23 May timing check failed. No evidence of reception or change to the progress checks.

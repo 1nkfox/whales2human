@@ -567,6 +567,16 @@ seven groups and 373.5172 / 369.5258 / 378.8681 / 374.3543 Hz. Strict is a
 post hoc check with 1,732 scores. All decisions are in `cases.csv` and
 `strict.csv` in the working directory.
 
+## Gulf track end
+
+[Report for #2615](../theories/failed/gulf-slowing.md) · [Plan](gulf-slowing-plan.md). Use Python 3.12.10 with NumPy 2.5.1. From the root, set `D` to an external directory containing the [13 named files](gulf-slowing.sha256) unchanged from @abarsegov's [#2560 tables at eed6ecf1f](https://github.com/abarsegov/whales2human/tree/eed6ecf1f14bfc1aa59ae4d3f09a69bfe5494892/experiments/gulf-pace) derived from [S1812G](../SOURCES.md#s1812g-gulf-receivers). Keep the four minutes files compressed. The program verifies each SHA-256 before use.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -m experiments.gulf_slowing "$D"
+```
+
+Expect 167, 114, 154 and 167 forecasts with 43, 29, 39 and 39 positive labels. Primary means .28640769, .32311080, .31694911, .32535082. No detection or manual scoring.
+
 ## T02 · Two stereo click trains
 
 [Replay and results](../theories/current/stereo-spacing.md#replay) · [Plan](stereo-spacing/plan.md) · [Decisions](stereo-spacing/output.txt). Use the [S2094P](../SOURCES.md#s2094p-pamguard-stereo-examples) ZIP and NumPy. Expect 40 development and eight later returns, 60.898 → 61.879 ms later.
