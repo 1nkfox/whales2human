@@ -14,6 +14,8 @@ The test would have found 1.5 extra minutes per usual spread of the cue in 84% o
 [Plan, pushed before the score](../../experiments/stay-for-food/plan.md) (`0e847be5`) · [full output](../../experiments/stay-for-food/output.txt) · [replay](../../experiments/README.md#stay-for-food).
 Exploratory: every date was used in this project before. Parent: [T01](../current/dive-intention.md).
 
+*Added 2026-12-24 ([#PR](PRURL)):* The Norwegian pair 241a/b, 16 of the 46 hunts, was in a sonar experiment ([S164F](../../SOURCES.md#s164f-double-deployments)). A p without it has not been computed ([sonar audit](../../experiments/sonar-audit/README.md)).
+
 ## The score
 
 46 hunts of 8 listeners on four dates, from click times ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)).

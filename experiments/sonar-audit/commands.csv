@@ -1,0 +1,114 @@
+program,arguments,result,note
+coda_1579_check.py,,changed,"the rows of exposed tags go, no verdict printed"
+companion-stop/companion_stop.py,,changed,"only counts of tags and dates, no score"
+sonar-on/clock.py,,changed,"decoys only: no decoy trio closes within 0.4 s, now 1 of 3,640"
+stay-for-food/pauses.py,,changed,"20 to 10 whales, correlations .38 to .50 become .41 to .51"
+buzz_arrival.py,,not run,needs pymupdf
+buzz_retreat_gap.py,,not run,needs pymupdf
+buzz_retreat_gap_check.py,,not run,needs pypdf
+come-closer/checks.py,,not run,needs pymupdf
+come-closer/checks_2.py,,not run,needs pymupdf
+come-closer/checks_3.py,,not run,needs pymupdf
+come-closer/come_closer.py,,not run,needs pymupdf
+come-closer/feed_near.py,,not run,needs pymupdf
+come-closer/later.py,,not run,needs pymupdf
+come-closer/recount.py,,not run,needs pymupdf
+come-closer/recount_2.py,,not run,needs pymupdf
+come-closer/recount_3.py,,not run,needs pymupdf
+early_count.py,,not run,needs Supplement_data.csv
+early_count_repeats.py,,not run,needs Supplement_data.csv
+feed-and-stay/checks.py,,not run,needs Manuscript_mtab_etab.Rd
+feed-and-stay/feed_and_stay.py,,not run,needs Manuscript_mtab_etab.Rd
+feed-and-stay/recount.py,,not run,needs Manuscript_mtab_etab.Rd
+overdue_clock.py,,not run,needs Supplement_data.csv
+overdue_minutes.py,,not run,needs Supplement_data.csv
+overdue_profile.py,,not run,needs TNO-2018-R10958.pdf
+overdue_travel.py,--details,not run,needs Supplement_data.csv
+stay-for-food/checks.py,,not run,needs Manuscript_mtab_etab.Rd
+stay-for-food/stay_for_food.py,,not run,needs Manuscript_mtab_etab.Rd
+thirty/c4_bottom.py,,not run,needs another file
+thirty/e6.py,--score OUT/e2.txt OUT/e4.txt,not run,needs a run of its own
+thirty/e6.py,--selftest,not run,needs a run of its own
+click_clock.py,--missing,reads none,no exposed tag among the lines it reads
+companion-stop/recount.py,,reads none,no exposed tag among the lines it reads
+without_091.py,,reads none,no exposed tag among the lines it reads
+click_clock.py,--score,same,
+coda_1393.py,,same,
+coda_1393_check.py,,same,
+coda_1601.py,,same,
+coda_1601_check.py,,same,
+coda_clock.py,--details,same,
+companion-depth/checks.py,cases,same,
+companion-depth/checks.py,neighbours,same,
+companion-depth/checks.py,planted,same,
+companion-depth/checks.py,rest,same,
+companion-depth/checks.py,trend,same,
+companion-depth/companion_depth.py,,same,
+companion-depth/recount.py,,same,
+companion-stop/checks.py,,same,
+companion-wait/companion_wait.py,,same,
+companion-wait/recount.py,--score,same,
+company-below/after_score.py,clocks,same,
+company-below/after_score.py,ends,same,
+company-below/after_score.py,lead,same,
+company-below/after_score.py,windows,same,
+company-below/company_below.py,,same,
+company-below/recount.py,,same,
+depth_peer.py,--rows,same,
+depth_surprise.py,--rows,same,
+gap_activity.py,--rows,same,
+gap_clock.py,--rows,same,
+missed_search_beat.py,--development,same,
+nearby_search_runs.py,,same,
+nearby_search_skip.py,,same,
+next_click.py,--score,same,
+pace-before-tilt/audit.py,,same,
+pace-before-tilt/recount.py,,same,
+restart-dose/audit.py,--trials,same,
+shorter-rest/calibrate.py,,same,
+shorter-rest/old_dates.py,,same,
+sonar-on/sonar_on.py,--rows,same,
+sonar-on/twice.py,,same,
+coda_1141.py,--cases,stops,"written for an exposed pair, see the pages below"
+coda_1141_check.py,--cases,stops,"written for an exposed pair, see the pages below"
+coda_1147.py,--cases,stops,"written for an exposed pair, see the pages below"
+coda_1147_check.py,--cases,stops,"written for an exposed pair, see the pages below"
+coda_1191.py,--cases,stops,"written for an exposed pair, see the pages below"
+coda_1191_check.py,--cases,stops,"written for an exposed pair, see the pages below"
+coda_1202.py,--cases,stops,"written for an exposed pair, see the pages below"
+coda_1202_check.py,--cases,stops,"written for an exposed pair, see the pages below"
+coda_1491_check.py,,stops,"written for an exposed pair, see the pages below"
+coda_1521.py,,stops,"written for an exposed pair, see the pages below"
+coda_1521_check.py,,stops,"written for an exposed pair, see the pages below"
+coda_1525.py,,stops,"written for an exposed pair, see the pages below"
+coda_1525_check.py,,stops,"written for an exposed pair, see the pages below"
+coda_1550.py,,stops,"written for an exposed pair, see the pages below"
+coda_1550_check.py,,stops,"written for an exposed pair, see the pages below"
+coda_1552.py,,stops,"written for an exposed pair, see the pages below"
+coda_1552_check.py,,stops,"written for an exposed pair, see the pages below"
+coda_1555.py,,stops,"written for an exposed pair, see the pages below"
+coda_1585_check.py,,stops,"written for an exposed pair, see the pages below"
+coda_1588_check.py,,stops,"written for an exposed pair, see the pages below"
+coda_1598.py,,stops,"written for an exposed pair, see the pages below"
+known-stop/audit.py,,stops,"written for an exposed pair, see the pages below"
+known-stop/recount.py,,stops,"written for an exposed pair, see the pages below"
+listener-choice/replay.py,,stops,"written for an exposed pair, see the pages below"
+marked_break.py,--details,stops,"written for an exposed pair, see the pages below"
+next_click.py,--score exact,stops,"written for an exposed pair, see the pages below"
+next_click.py,--score known,stops,"written for an exposed pair, see the pages below"
+next_click_after.py,clocks,stops,"written for an exposed pair, see the pages below"
+next_click_after.py,drift 3 known sw18_140,stops,"written for an exposed pair, see the pages below"
+next_click_after.py,level,stops,"written for an exposed pair, see the pages below"
+next_click_after.py,shapes,stops,"written for an exposed pair, see the pages below"
+next_click_after.py,shared,stops,"written for an exposed pair, see the pages below"
+pace_transfer.py,--rows,stops,"written for an exposed pair, see the pages below"
+pace_transfer_clock.py,--rows,stops,"written for an exposed pair, see the pages below"
+paired-beat/score.py,,stops,"written for an exposed pair, see the pages below"
+paired-beat/score.py,--field,stops,"written for an exposed pair, see the pages below"
+shared-layer/checks.py,,stops,"written for an exposed pair, see the pages below"
+shared-layer/near.py,,stops,"written for an exposed pair, see the pages below"
+shared-layer/recount.py,,stops,"written for an exposed pair, see the pages below"
+shared-layer/shared_layer.py,,stops,"written for an exposed pair, see the pages below"
+shared_band.py,,stops,"written for an exposed pair, see the pages below"
+shared_span.py,,stops,"written for an exposed pair, see the pages below"
+stay-for-food/recount.py,,stops,"written for an exposed pair, see the pages below"
