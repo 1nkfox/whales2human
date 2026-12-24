@@ -195,7 +195,7 @@ for r in S:
 two = {w: v for w, v in allp.items() if len(v) == 2}
 print('B. Second sound lower than first, all whales with two scores: %d of %d; not lower: %s' % (
     sum(v['#2'][1] < v['#1'][1] for v in two.values()), len(two),
-    [(w, v) for w, v in two.items() if v['#2'][1] >= v['#1'][1]]))
+    [(w, v['#1'][0], 'then', v['#2'][0], '%+.0f' % (v['#2'][1] - v['#1'][1])) for w, v in two.items() if v['#2'][1] >= v['#1'][1]]))
 sg = [abs(np.mean(e * s)) >= abs(e.mean()) - 1e-9 for s in itertools.product((1, -1), repeat=8)]
 print('C. Excess of the 8 whales, exact sign swap (whales as the unit): two-sided p %.3f' % np.mean(sg))
 print('D. Rank of each excess among the whale\'s own ordinary leftovers (share as high or higher)')

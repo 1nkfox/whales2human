@@ -101,10 +101,11 @@ def fit(q):
 print("direction score, pilot against noise with order in the model: %.1f (se %.1f)" % fit(q))
 for k in sorted({r["ID"] for r in q}):
     print("  without", k, "%.1f (se %.1f)" % fit([r for r in q if r["ID"] != k]))
+print("change of the direction score from the first to the second sound")
 for k in rec:
-    a = {r["Stimuli"]: r for r in q if r["ID"] == k}
+    a = {r["Order"]: r for r in q if r["ID"] == k}
     if len(a) == 2:
-        print("  ", k, "first", next(s for s in a if a[s]["Order"] == "#1"), {s: round(float(a[s]["MovRS"]), 1) for s in a})
+        print("  ", k, a["#1"]["Stimuli"], "then", a["#2"]["Stimuli"], "%+.0f" % (float(a["#2"]["MovRS"]) - float(a["#1"]["MovRS"])))
 # does the gain grow under the sound? third 5-minute step minus first, against the same difference at ordinary windows
 dif, null = [], []
 for k, r in rec.items():

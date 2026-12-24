@@ -1,14 +1,14 @@
-# T-2592 · Killer whales got away faster during a playback, but the pilot whale sound is not shown to be the reason
+# T-2592 · Killer whales covered more distance than usual during a playback; that the pilot whale sound was the reason is not shown
 
-**Yes to a playback, kind open.** While pilot whale sounds were played, eight tagged killer whales covered on average about 400 m more in 15 minutes, in a straight line, than expected from their own ordinary swimming (+0.45 m/s, range +0.16 to +0.71, p = 0.002). Noise from the same loudspeaker also seemed to move them. The difference between the two sounds is not settled (+0.41 m/s, −0.05 to +0.88, five whales).
+**Yes to a playback, kind open.** While pilot whale sounds were played, eight tagged killer whales covered on average about 400 m more in 15 minutes, in a straight line, than expected from their own ordinary swimming (+0.45 m/s, 95% range +0.16 to +0.71, p = 0.002; p is the chance of a gap this large from ordinary swimming alone). We measured distance in any direction, not flight. Noise from the same loudspeaker may also have moved them, but that rests mainly on one whale. The difference between the two sounds is not settled (+0.41 m/s, −0.05 to +0.88, five whales).
 
-The gain was carried by four of the eight whales. Three swam as usual and one slowed down strongly. So how other whales would react remains open too: judged by the spread between whales, the range is −0.26 to +1.16 m/s.
+The gain was carried by four of the eight whales. Three swam as usual and one slowed down strongly. So how other whales would react remains open too: judged by the spread between whales, the range is −0.26 to +1.16 m/s, and a test that treats each whale as one yes or no gives p = 0.20.
 
-Owner: @NikitaZhidkov, with Claude Code. [Pull request #2592](https://github.com/DenisSergeevitch/whales2human/pull/2592). [Plan and program](../../experiments/killer-whale-flight/plan.md), pushed as commit 315025c before the score.
+Owner: @NikitaZhidkov, with Claude Code. [Pull request #2592](https://github.com/DenisSergeevitch/whales2human/pull/2592). [Plan and program](../../experiments/killer-whale-flight/plan.md), pushed as commit 315025c before the score. Claude reviewed it in a second, separate run, and the page was [corrected](#corrected-after-the-review) after that. No person has checked it.
 
 ## The claim we tested
 
-[Selbmann et al. 2026](https://doi.org/10.1038/s41598-026-35574-7) put sound and movement tags on eight killer whales off Iceland and played them 15 minutes of pilot whale sounds. Five of the whales also heard noise at the same level. The paper reports that the whales fled from the pilot whales: 2.7 m/s while travelling, instead of 1.5 m/s without a sound and about 1.6 m/s with noise.
+[Selbmann et al. 2026](../../SOURCES.md#s2592k-killer-whales-hearing-pilot-whales) put sound and movement tags on eight killer whales off Iceland and played them 15 minutes of pilot whale sounds. Five of the whales also heard noise at the same level. The paper reports fast movement away from the sound: 2.7 m/s while travelling, instead of 1.5 m/s without a sound and about 1.6 m/s with noise. It judged that four of the eight turned away. We had read this before we wrote the plan, so this tests a known claim.
 
 Whales also speed up by themselves, and a whale that is slow now tends to be faster later. The paper's movement model did not separate the whales, so a few animals were counted as 24 data points. We compared each whale with itself: how far does it usually get in 15 minutes, given how it swam in the 15 minutes before?
 
@@ -27,6 +27,13 @@ Speeds are straight-line distance over 15 minutes, in m/s. "Excess" is what is l
 | oo23_181b | 1.95 | 0.39 | −1.06 | – |
 | oo23_188a | 0.26 | 0.63 | +0.04 | −0.04 |
 
+The gain is not the same as swimming away. The whale with the largest gain, oo22_228a, made no clear turn away from the pilot whale sound. The paper describes it as speeding up while moving past the loudspeaker.
+
+Two records are weak, and the plan named them beforehand:
+
+- **oo22_228a** is short, 29 positions. It has only 8 ordinary 15-minute windows to forecast from, where most whales have 175 or more, so its usual spread is borrowed from all whales.
+- **oo23_181b** had a faulty tag. Its track is drawn as straight lines between sightings. It has 44 ordinary windows.
+
 | Planned check | Excess, m/s | p |
 | --- | ---: | ---: |
 | All eight whales | +0.45 | 0.002 |
@@ -37,9 +44,9 @@ Speeds are straight-line distance over 15 minutes, in m/s. "Excess" is what is l
 | The 15 minutes before the sound | +0.06 | 0.64 |
 | Pilot whale sound minus noise, five whales | +0.41 | 0.080 (t = 1.26, 2.13 needed) |
 
-All conditions for "the whales moved" were met, one of them by a hair: the earlier start only had to stay above zero. The conditions for "it was the pilot whale sound" were not.
+All conditions for "the whales moved" were met, one of them by a hair: the earlier start only had to stay above zero. The conditions for "it was the pilot whale sound" were not. That difference also hangs on one whale: without oo22_228a it falls from +0.41 to +0.12 m/s.
 
-The rule was measured beforehand on made-up experiments at ordinary moments of the same records. With no reaction it says "moved" in 0.7%. With a reaction of the published size it says so in 91% to 97%. It finds "pilot more than noise" in 60% to 88%, so a miss there is quite possible. A plain test on 24 steps would have said yes in 13% with no reaction, and in 65% if the sounds started after slow spells.
+The rule was measured beforehand on made-up experiments at ordinary moments of the same records. With no reaction it says "moved" in 0.7%. With a reaction of the published size it says so in 91% to 97%. It finds "pilot more than noise" in 60% to 88%, so a miss there is quite possible. A plain test on 24 steps would have said yes in 13% with no reaction, and in 65% if the sounds started after slow spells. This is our own simple test, not the paper's model, whose error rate we did not measure.
 
 ## How soon?
 
@@ -52,51 +59,71 @@ The rule was measured beforehand on made-up experiments at ordinary moments of t
 | 20–25 | +0.25 | 0.12 | −0.16 | 0.47 |
 | 25–30 | +0.26 | 0.12 | −0.22 | 0.30 |
 
-By the planned rule the reaction shows at 5–10 minutes. Only the third and fourth blocks survive a correction for looking at six. The gain was largest at 10–15 minutes and faded within about 10 minutes after the sound. The delay is **not** measured: positions come every 5 minutes, the marked start can be off by a few minutes, and whale oo22_228a was fast from the first block.
+By the planned rule (first block with p at or below 0.05) the gain shows at 5–10 minutes with pilot whale sound and already at 0–5 minutes with noise. In the five whales that heard both, the first ten minutes look much alike: +0.37 and +0.59 with pilot whale sound, +0.39 and +0.38 with noise. Only the third and fourth pilot whale blocks survive a correction for looking at six. The gain was largest at 10–15 minutes and faded within about 10 minutes after the sound. The delay is **not** measured: positions come every 5 minutes, the marked start can be off by a few minutes, and whale oo22_228a was fast from the first block.
+
+Two checks chosen after the score suggest that the gain grew during the sound. The third 5 minutes were faster than the first by 0.53 m/s more than usual (p = 0.005). And a steady gain of 0.45 m/s from the first second would have passed the limit in the first block in 89% of cases, but did not.
 
 ## Attempts to break it, chosen after the score
 
-- **A second count.** A program written afresh from the plan by the same agent gives the same eight numbers.
+- **Two more counts.** The same agent wrote a second program, and the reviewer wrote [another from the plan](../../experiments/killer-whale-flight/check.py) before opening ours. Both give the same eight numbers.
 - **The whales had slowed just before.** In the last 5 minutes before the sound they were 0.29 m/s slower than expected (p = 0.045). A rebound could then look like a reaction. A forecast that uses each of the last three steps still leaves +0.55 m/s (p < 0.001). The dip also explains part of the zero with an earlier start.
-- **Other hours, other habits.** With only ordinary windows within 2 hours of a sound: +0.52 m/s.
+- **Other hours, other habits.** With only ordinary windows within 2 hours of a sound: +0.52 m/s, or +0.48 by the reviewer's program, which keeps the planned weights.
+- **No fitted weights.** Against the 15 most similar ordinary moments of the same whale: +0.53 m/s (p < 0.001).
 - **One extreme whale.** The median whale: +0.44 m/s (p = 0.002).
-- **Noise alone**, same method, five whales: +0.35 m/s (p = 0.044), and +0.21 (p = 0.19) with the start taken 5 minutes later. The same five whales had +0.76 with pilot whale sound. This leans towards the paper's reading without showing it.
+- **Noise alone**, same method, five whales: +0.35 m/s (p = 0.044), and +0.21 (p = 0.19) with the start taken 5 minutes later. Without oo21_184a it is +0.20 (p = 0.26), so it rests on one whale. The same five whales had +0.76 with pilot whale sound. This leans towards the paper's reading without showing it.
 - **Plain mean speed**, without the paper's sorting into states: 1.46 m/s with pilot whale sound, 1.38 with noise, 0.95 at other times.
 
 ## The published evidence for swimming away
 
-The table has no place of the loudspeaker, so we could only recount the paper's own direction score (below zero means further from the loudspeaker than foreseen). Its numbers come out as printed: means −82.2 and −25.5, difference −82.1 ± 35.5 with order in the model, published p = 0.02.
+The table has no place of the loudspeaker, so we could only recount the paper's own direction score (below zero means further from the loudspeaker than foreseen). Its numbers come out as printed: means −82.2 with pilot whale sound and −25.5 with noise, difference −82.1 ± 35.5 with order in the model, published p = 0.02.
 
-| Whale | First sound, score | Second sound, score |
-| --- | ---: | ---: |
-| oo21_184a | pilot −118 | noise −180 |
-| oo21_189a | noise +37 | pilot −1 |
-| oo22_228a | pilot +5 | noise −7 |
-| oo23_181a | noise +28 | pilot −249 |
-| oo23_188a | pilot +25 | noise −6 |
+**Order matters more than the kind of sound in this score.** The paper reports this itself: the second sound a whale heard got the lower score (−112.8 ± 39.5, p = 0.004), perhaps because the first one had made the whales more sensitive.
 
-- That kind of test says yes in 18% of tables of pure noise with these eight whales. An exact test that swaps the sounds within each whale gives p = 0.81, though it does not allow for order.
-- In all five whales the **second** sound had the lower score, whichever it was. In three of the five that was the noise.
-- Without oo23_181a the difference is −59.7 ± 48.2.
+| Whale | First, then second sound | Change of score |
+| --- | --- | ---: |
+| oo21_184a | pilot, noise | −62 |
+| oo22_228a | pilot, noise | −12 |
+| oo23_188a | pilot, noise | −30 |
+| oo21_189a | noise, pilot | −38 |
+| oo23_181a | noise, pilot | −277 |
 
-So "away from pilot whales more than from noise" rests largely on one whale. The two last points were noticed after the score.
+The score fell in all five whales that heard noise, and in 6 of the 7 with two sounds. The exception is oo21_199a, which heard the rising tone second (+22).
+
+- **An exact test that allows for order** asks whether the score fell more when the pilot whale sound came second. It did: an effect of −61, p = 0.20. With five whales this test can never go below 0.10. So five pairs cannot settle it either way.
+- **The published kind of test is too generous with so few whales.** It says yes in 18% of tables of pure noise.
+- **Single whales weigh a lot.** Without oo23_181a the difference is −59.7 ± 48.2. The paper notes that the noise mean would be above zero without oo21_184a, which was already close to the loudspeaker.
+
+These checks were chosen after the score, except the 18% and a swap test that ignores order (p = 0.81). That one was in the plan, but it cannot be read as evidence against the paper, because order has a strong effect here.
 
 ## What it means here, and what it does not
 
-- **A yardstick.** A whole toothed whale answered a 15-minute broadcast with a few hundred metres of extra way, over minutes. The 0.15 s that the project borrows from trained dolphins is the reaction time of one animal in a learned task and says nothing about this. A listener test that looks only at the first seconds would miss a reaction like this one; one that looks at 15 minutes needs to know the whale's ordinary swimming well (its spread is about 0.4 m/s).
+- **A yardstick.** These killer whales covered a few hundred metres more than usual during a 15-minute broadcast, and the change built up over minutes. Reaction times of trained dolphins (0.175 to 0.213 s, the mean times of the [fastest of three](../../SOURCES.md#s81d-dolphin-response-time) answering a tone) say nothing about a change of this kind. A listener test that looks only at the first seconds would miss it; one that looks at 15 minutes needs to know the whale's ordinary swimming well (its spread is about 0.4 m/s).
 - **May carry over to sperm whales:** the method, and the warning that one's own habits and any sound from a boat can pass for an answer.
 - **Does not carry over:** the size, the delay and the reason. This is another species hearing a rival species for 15 minutes, not a sperm whale hearing a coda of a second or two.
-- **Not shown:** that the whales knew the sound for pilot whales, were afraid, or that the sound and not the boat ahead of them was the cause. We did not run the paper's movement model again.
+- **Not shown:** that the whales knew the sound for pilot whales, were afraid, or that the sound and not the boat ahead of them was the cause. The paper says too that it cannot rule out the boat. We did not run the paper's movement model again.
 
 ## What would settle it
 
-More whales with both sounds, in both orders. With noise moving the whales as here, five are too few. The place of the loudspeaker and the second-by-second track, which the authors reconstructed but which their tables lack, would give the direction and a real delay.
+More whales with both sounds, in both orders. If noise also moves the whales, five are too few. The place of the loudspeaker and the second-by-second track, which the authors reconstructed but which their tables lack, would give the direction and a real delay.
 
 ## Replay
 
 ```sh
+python3 -I experiments/killer-whale-flight/flight.py calibrate DIR
 python3 -I experiments/killer-whale-flight/flight.py score DIR
 python3 -I experiments/killer-whale-flight/after.py DIR
+python3 -I experiments/killer-whale-flight/check.py DIR
 ```
 
-`DIR` holds supplement files 3 and 6 of the paper (CC BY-NC-ND 4.0, linked, not copied; checksums in the plan). Python with numpy, under a minute.
+Expected output: [calibrate](../../experiments/killer-whale-flight/calibrate.txt), [score](../../experiments/killer-whale-flight/score.txt), [after](../../experiments/killer-whale-flight/after.txt), [check](../../experiments/killer-whale-flight/check.txt). `DIR` holds supplement files 3 and 6 of the paper (CC BY-NC-ND 4.0, linked, not copied; checksums in the plan). Python with numpy, each under about a minute, no manual steps.
+
+## Corrected after the review
+
+24 December 2026. No planned number and no verdict changed. The first version of this page
+
+- said in its title that the whales "got away faster". Only distance in any direction was measured;
+- gave p = 0.81 as the exact test of the direction score, without a test that allows for order;
+- presented the effect of order as our own observation. The paper had reported it. We also left out the one whale that goes the other way;
+- wrote as if noise clearly moved the whales, without saying that this rests on one whale;
+- gave 0.15 s as a dolphin's reaction time. That number has no source;
+- did not name the two weak records.

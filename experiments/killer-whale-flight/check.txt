@@ -49,7 +49,7 @@ PART 2. ATTACKS, AFTER THE SCORE
 A. Direction score, a swap test that DOES allow for order: change from first to second sound,
    compared between whales that had the pilot sound second and those that had it first
    pilot effect -61.4; 2 of 10 orders as low or lower (one-sided p 0.20), two-sided p 0.20, smallest possible one-sided 0.10
-B. Second sound lower than first, all whales with two scores: 6 of 7; not lower: [('oo21_199a', {'#1': ('PW', -40.9807), '#2': ('Upsweep', -18.5478)})]
+B. Second sound lower than first, all whales with two scores: 6 of 7; not lower: [('oo21_199a', 'PW', 'then', 'Upsweep', '+22')]
 C. Excess of the 8 whales, exact sign swap (whales as the unit): two-sided p 0.195
 D. Rank of each excess among the whale's own ordinary leftovers (share as high or higher)
     {'oo21_184a': 0.033, 'oo21_189a': 0.348, 'oo21_199a': 0.446, 'oo21_202b': 0.022, 'oo22_228a': 0.002, 'oo23_181a': 0.019, 'oo23_181b': 1.0, 'oo23_188a': 0.446}
