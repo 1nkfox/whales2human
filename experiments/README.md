@@ -2,6 +2,10 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-1416 · Overlap and dive timing
+
+[Replay instructions and result](../theories/failed/overlap-packing.md#scope-and-replay) · [Plan](overlap-packing/plan.md) · [Forecasts](overlap-packing/output.txt). Python and NumPy with the pinned S19A CSV and bundled #1416 table. Expect .825565 → .840256 on 92 shallow anchors.
+
 
 [T-1975 · Shrinking delay](../theories/failed/dive-coupling.md#replay-and-overlap) · [Plan](dive-coupling-plan.md) · [Scorer](dive_coupling.py) · [Input hashes](pressure-time.sha256)
 
@@ -54,6 +58,19 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## Even runs on two California tracks
+
+[T-2092 results](../theories/failed/regular-neighbour.md) · [plan and table hashes](regular-neighbour/plan.md).
+Python 3.12, bundled derived tables. Expect 638 training and 796 test windows.
+Mean date errors are .105691 for history, .107561 after an even run adjustment
+and .107280 for the rotation. The second command checks every test case.
+
+```sh
+python3 -I experiments/regular-neighbour/score.py
+python3 -I experiments/regular-neighbour/score.py --cases | python3 -I experiments/regular-neighbour/check.py
+```
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
@@ -6262,6 +6279,11 @@ draws each. See `removed` for the CSV lines behind each exclusion.
 
 [T02 · #1753](https://github.com/DenisSergeevitch/whales2human/pull/1753) · @ERuban · [Plan](reunion/plan.md) · [Post-score audit](reunion/destination-note.md) · [Report and commands](reunion/README.md#reproduce).
 Use the [two pinned CSVs](reunion/inputs.tsv) outside the checkout. Run `test_reunion.py`, `reunion.py`, `check.py` and `destinations.py` as shown in the report. Expect eight meetings, a Brier gain of −0.0013732, and a minimum of eight matches holding local transitions and initial types fixed.
+
+## Two voices across whole rounds
+
+[T02 · #2093](https://github.com/DenisSergeevitch/whales2human/pull/2093) · @ERuban · [Timing plan](whole-turns/plan.md) · [Results and replay](whole-turns/README.md#reproduce) · [Crossed control](../theories/failed/whole-turns.md#why-the-sign-moved).
+Run the tests and the three scripts with the two pinned CSVs. Every maximum matching retained all 86 later S01 steps. Exchanging section boundaries changed the sign of the small score, not the failed verdict.
 
 ## Pulse spacing at a shared mark
 
@@ -46941,4 +46963,24 @@ Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag 
 - Scoring script: [experiments/tempo-agreement-windows/score.py](tempo-agreement-windows/score.py)
 - Independent verifier: [experiments/tempo-agreement-windows/check.py](tempo-agreement-windows/check.py)
 - Report: [theories/current/tempo-agreement-windows.md](../theories/current/tempo-agreement-windows.md)
+
+## T-2086 · Size of a rate change
+
+[Finding](../theories/failed/pace-instability.md) · [Plan](pace-instability/plan.md) · [Output](pace-instability/output.txt)
+
+Python 3.10+ and NumPy (tested with 2.3.5). No downloads or manual steps.
+Run from the root with the three T-1429 tables already in experiments.
+The first command verifies their SHA-256 after LF normalization, then
+rebuilds histories, scores both surveys and repeats with prior track
+support. The second uses the published TSV counts, the JSONL noise bins
+and date-averaged normal equations in a separate implementation.
+
+```sh
+python -I experiments/pace-instability/score.py
+python -I experiments/pace-instability/check.py
+```
+
+Expect 4,008 active windows, 1,895 recipient times and mean squared
+error 0.63796732 to 0.64667970. Prior track support leaves 2,006
+windows at 1,012 recipient times.
 
