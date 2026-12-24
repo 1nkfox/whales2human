@@ -120,7 +120,9 @@ folds. Euler and axial relative savings were +.080144 and +.032362,
 respectively. Euler minus axial changed from −.125660 to +.047783.
 The refit passes the Euler savings threshold on this subset and reverses
 the axial advantage. The nominal Euler recurrence decision still applies.
-We did not rerun the rotation gate on the post hoc subset. [Review](https://github.com/DenisSergeevitch/whales2human/pull/2350#pullrequestreview-6489442918)
+The [first review](https://github.com/DenisSergeevitch/whales2human/pull/2350#pullrequestreview-6489442918) reported this refit before the subset rotation was run.
+
+The [follow-up owner review](https://github.com/DenisSergeevitch/whales2human/pull/2350#pullrequestreview-6490022150) rotated the flags within dates on the reduced panel. An independent fit reproduced the one-sided tails of .002 for the Euler saving and .050 for the Euler-minus-axial difference over 999 rotations from seed 536, counting the observed fit once in each tail. A further leave-one-fold-out refit on that panel gave differences from +.00830 to +.06650. The owner reported a difference tail of .043 with 2,500 different rotations. Extending the seed-536 sequence to 2,500 rotations in the independent fit instead gave .04638 (116/2,501). The rotation tail is near the nominal threshold, and this entire subset was selected after scoring. It leaves the registered nominal verdict unresolved.
 
 Using the same inputs and single-thread settings as [below](#reproduce),
 the [omission replay](check_pair_omission.py) uses the independent checker's
@@ -128,7 +130,7 @@ case construction and least-squares fits. The original scoring functions
 agreed on the subset's six losses within 1e-12.
 
 ~~~sh
-python -I experiments/precall-roll-frame/check_pair_omission.py --sensors "$D/S06" --retag "$D/S19A/retag.csv"
+python -I -X utf8 experiments/precall-roll-frame/check_pair_omission.py --sensors "$D/S06" --retag "$D/S19A/retag.csv" --rotation-audit
 ~~~
 
 ## Reproduce
