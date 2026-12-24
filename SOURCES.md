@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @loglapa · [#2610](https://github.com/DenisSergeevitch/whales2human/pull/2610) | T-2610 · [Even gaps and late movement](theories/failed/paired-rebound.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for roles, intervals and masking and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2610A](#s2610a-sound-and-depth-metadata) checks coverage. |
 | 2026-12-23 | @loglapa · [#2088](https://github.com/DenisSergeevitch/whales2human/pull/2088) | T-2088 · [Quick repeats and persistent axes](theories/failed/axis-memory.md) | Reuse DSWP recordings via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gaps and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2088A](#s2088a-datacite-and-dryad-tag-screen) checks availability. |
 | 2026-12-23 | @loglapa · [#2091](https://github.com/DenisSergeevitch/whales2human/pull/2091) | T-2091 · [Shorter repeats and alternating movement](theories/failed/paired-reversal.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and spans and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth direction on six 2015 tags at ledger hashes and terms. [S2091A](#s2091a-project-ceti-and-clip-inventory) checks availability and duplicate audio hashes. |
 | 2026-12-23 | @loglapa · [#2096](https://github.com/DenisSergeevitch/whales2human/pull/2096) | T-2096 · [Following a speed change](theories/failed/paired-speed-change.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and spans and Jacobs et al. [S06](#s06-depth-and-posture) v2 for vertical speeds and depth groups on six 2015 tags at ledger hashes and terms. [S2096A](#s2096a-paired-sound-and-pressure-screen) checks coverage. |
@@ -2284,6 +2285,10 @@ Zenodo public dataset metadata, 23 December 2026. [Researchers, deposit links, q
 ## S2079F Figshare tag inventory
 
 Figshare public dataset metadata, 23 December 2026. [Researchers, deposit links, queries and inventory replay](experiments/paired-smooth-archive.md). Availability only. No recordings copied.
+
+## S2610A Sound and depth metadata
+
+DataCite dataset metadata, 24 December 2026. [Researchers, records and query](experiments/paired-rebound-archive.md). Availability only. No recordings copied.
 
 ## Which recordings overlap
 

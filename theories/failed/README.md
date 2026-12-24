@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2610 · More even gaps predict a late recovery](paired-rebound.md) | An even split beat the cue on each date. | Compare within dive phase away from calls on new paired tags. |
 | [T-2088 · Quick repeats predict persistent movement axes](axis-memory.md) | Always raising persistence and shifting labels both beat the cue. | Test the pressure subset on independent pairs within dive phase. |
 | [T-2091 · Shorter repeats predict more alternation](paired-reversal.md) | Error rose on all three dates and within depth overlap. | Check sensor delays and direct arrivals independently. |
 | [T-2096 · Follow a speed change after a shorter call](paired-speed-change.md) | B alone beat the cue and the history mixture. | Compare opposing predictions with verified arrivals. |
