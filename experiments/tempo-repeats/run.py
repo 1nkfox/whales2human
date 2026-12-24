@@ -191,7 +191,7 @@ def sign_test(daily, terms):
     return (1 + hits) / 10000
 
 
-def evaluate(visits, dates, guard):
+def evaluate(visits, dates, guard, bootstrap_seed):
     print("Different counts" if guard else "All")
     used = set()
     totals = Counter()
@@ -241,11 +241,22 @@ def evaluate(visits, dates, guard):
     if not daily:
         return 0, None, None, None, None
     estimate = combine(daily.values())
+    effects = [c-o for c, o, *_ in daily.values()]
+    rng = random.Random(bootstrap_seed)
+    boot = sorted(
+        sum(rng.choices(effects, k=len(effects))) / len(effects)
+        for _ in range(20_000)
+    )
+    low, high = boot[500], boot[19_499]
+    single_pair_dates = sum(len(pairs) == 1 for pairs in by_day.values())
+    print("Date bootstrap added after scoring", "20,000 draws",
+          "95% percentile E, points", f"{float(low*100):.2f}",
+          f"{float(high*100):.2f}", "one-pair dates",
+          f"{single_pair_dates}/{len(daily)}")
     print("Weighted by date", display(estimate))
     print("Weighted by recording pair", display(combine(v for group in by_day.values() for v in group)))
     print("Weighted by comparison", display(combine(elementary)))
     print("Weighted by allocation", display([v/totals["allocations"] for v in sums]))
-    effects = [c-o for c, o, *_ in daily.values()]
     pos, neg = sum(v > 0 for v in effects), sum(v < 0 for v in effects)
     n = pos + neg
     tail = sum(comb(n, i) for i in range(pos, n + 1)) / (2**n)
@@ -284,5 +295,8 @@ if __name__ == "__main__":
     for index, (name, load) in enumerate(sources, 1):
         print(name)
         grouped, inventory = load(Path(sys.argv[index]))
-        results.append([evaluate(grouped, inventory, g) for g in (False, True)])
+        results.append([
+            evaluate(grouped, inventory, g, 192500 + 2*(index-1) + int(g))
+            for g in (False, True)
+        ])
     print("Joint decision", decide(results))
