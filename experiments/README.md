@@ -48872,7 +48872,7 @@ Expect ok, 24/8/78/48/0 nominal links, 25 matches, 9 controls and +0.19245° con
 
 ## T-2579 · Companion foraging pauses and paired listener vertical maneuver
 
-[Plan](companion-pause-vertical-response/plan.md) · [Result](../theories/failed/companion-pause-vertical-response.md) · [#2579](https://github.com/DenisSergeevitch/whales2human/pull/2579). Keep the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and `ListOfTagsUsed.txt` in an external directory `$D`.
+[Plan](companion-pause-vertical-response/plan.md) · [Result](../theories/failed/companion-pause-vertical-response.md) · [#2579](https://github.com/DenisSergeevitch/whales2human/pull/2579). Keep the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` in an external directory `$D`.
 
 ```sh
 python3 -I experiments/companion-pause-vertical-response/score.py --self-test
@@ -48880,5 +48880,5 @@ python3 -I experiments/companion-pause-vertical-response/score.py --data-dir "$D
 python3 -I experiments/companion-pause-vertical-response/check.py --data-dir "$D" --primary-json "$OUT/t2579.json"
 ```
 
-Expect `SELF-TEST PASS`, `VERDICT: NOT_SUPPORTED` (`7,670` opportunities across 8 dates; `P1 dMSE = −0.000040`, `−0.03%`, `p = 0.9258`, `p_shift = 0.6747`; `P2 dMSE = +0.000011`, `+0.00%`, `p = 0.4180`), and `INDEPENDENT_CHECK PASS (n=7670, max_abs_diff=3.504e-16 < 1e-9 across P1 and P2)`.
+Expect `SELF-TEST PASS`, `VERDICT: NOT_SUPPORTED` (`7,670` opportunities across 8 dates; `P1 dMSE = −0.000040`, `−0.03%`, `p = 0.9258`, `p_shift = 0.6747`; `P2 dMSE = +0.000011`, `+0.00%`, `p = 0.4180`; post hoc `usual()` buzz-dropped rerun: `7,614` opportunities, `P1 −0.04%`, `p = 0.9141`, `P2 −0.00%`, `p = 0.5781`), and `INDEPENDENT_CHECK PASS (n=7670, max_abs_diff=3.504e-16 < 1e-9 across P1 and P2)`.
 

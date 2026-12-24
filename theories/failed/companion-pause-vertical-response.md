@@ -12,9 +12,11 @@ When foraging whale A enters a foraging pause / buzz silence (`>= 5.0 s` gap sha
 
 | Metric | Opportunities (`n`, dates) | Baseline `MSE0` | Plus `pause_A` `MSE1` | `dMSE` (`MSE0 - MSE1`) | Rel. gain (95% date-boot CI) | Exact sign-flip `p` | Dates improved |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **P1** `\|dz_B(k+1) - dz_B(k)\|` | `7,670` (`8`) | `0.144958` | `0.144997` | `−0.000040` | `−0.03%` (`[−0.07%, +0.00%]`) | `0.9258` | `3 / 8` |
-| **P2** `dz_B(k+1)` | `7,670` (`8`) | `0.284381` | `0.284370` | `+0.000011` | `+0.00%` (`[−0.03%, +0.04%]`) | `0.4180` | `4 / 8` |
-| Binary guard `has_pause_A` (P1) | `7,670` (`8`) | `0.144958` | `0.145000` | `−0.000042` | `−0.03%` (`[−0.07%, +0.01%]`) | `0.8672` | `3 / 8` |
+| **P1** `\|dz_B(k+1) - dz_B(k)\|` (frozen) | `7,670` (`8`) | `0.144958` | `0.144997` | `−0.000040` | `−0.03%` (`[−0.07%, +0.00%]`) | `0.9258` | `3 / 8` |
+| **P2** `dz_B(k+1)` (frozen) | `7,670` (`8`) | `0.284381` | `0.284370` | `+0.000011` | `+0.00%` (`[−0.03%, +0.04%]`) | `0.4180` | `4 / 8` |
+| Binary guard `has_pause_A` (P1, frozen) | `7,670` (`8`) | `0.144958` | `0.145000` | `−0.000042` | `−0.03%` (`[−0.07%, +0.01%]`) | `0.8672` | `3 / 8` |
+| **Post hoc (made after score): P1 with buzz clicks dropped via `usual()`** | `7,614` (`8`) | `0.147183` | `0.147243` | `−0.000060` | `−0.04%` (`[−0.08%, +0.00%]`) | `0.9141` | `3 / 8` |
+| **Post hoc (made after score): P2 with buzz clicks dropped via `usual()`** | `7,614` (`8`) | `0.286177` | `0.286184` | `−0.000007` | `−0.00%` | `0.5781` | — |
 
 ### Per-date breakdown (P1 maneuver)
 
@@ -36,9 +38,11 @@ When foraging whale A enters a foraging pause / buzz silence (`>= 5.0 s` gap sha
 - **Strictly-future `k+2` matched placebo (`n = 7,427`):** Past `−0.01%` (`dMSE = −0.000021`, `p = 0.8594`) vs future `k+2` `−0.08%` (`dMSE = −0.000121`, `p = 0.9219`).
 - **Leave-one-date-out sensitivity:** P1 `dMSE` remains negative under every single omitted date (range `−0.000052` to `−0.000013`, all `p >= 0.734`; excluding the largest date `2019-08-29`: `dMSE = −0.000013`, `−0.01%`, `p = 0.7344`).
 
-## Scope, limits, and next evidence
+## Premise deviation, post hoc buzz-dropped rerun, and limits
 
-This retires a 30-second companion foraging-pause forecast of paired vertical maneuvers in `S429C` click tables (consistent with [T-2061](towards-buzz.md), [T-2066](buzz-after-buzz.md), and [T-2082](before-buzz.md)). In `S429C`, `>= 5.0 s` silences conflate buzzes (unlisted in `clall.txt`) with non-buzz pauses, and `clall.txt` does not record whether whale B actually heard A's buzz or pause at A's range. Moving this question forward requires synchronized paired raw-audio tags with verified buzz arrivals on listener B's hydrophone and continuous 3D kinematics (`pitch`, `roll`, `heading`, `depth`) on fresh deployments.
+- **Deviation from the plan's buzz premise:** The frozen plan assumed buzzes were unlisted across all of `clall.txt` so that `>= 5.0 s` gaps captured them everywhere. In fact, `clall.txt` lists buzz clicks (`>= 10` successive gaps `< 0.1 s`) on tags from 2018 onward (`2018-05-20`, `2019-08-29`, `2021-08-03`, supplying `3,790 / 7,670` opportunities; see `experiments/next-click-plan.md` lines 142–143). Because the frozen scorer copied `shared()` from `experiments/next_click.py` without `usual()`, 551 of 763 companion buzz bins on those dates were scored with `pause_A = 0`.
+- **Post hoc rerun (made after the score, buzz clicks dropped via `usual()`):** Dropping clicks with an adjacent gap `<= 0.2 s` before `shared()` (matching `experiments/next_click.py::usual()`) restores buzzes as pauses on all 8 dates (`7,614` opportunities, `2,276` with `pause_A > 0`). The verdict is unchanged: **P1** `MSE0 = 0.147183 -> MSE1 = 0.147243`, `dMSE = −0.000060` (`−0.04%`, 95% CI `[−0.08%, +0.00%]`, `p = 0.9141`, `3/8` dates improved); **P2** `dMSE = −0.000007` (`−0.00%`, `p = 0.5781`).
+- **Scope and next evidence:** Together, the frozen `>= 5.0 s` click-list gap run and the post hoc buzz-dropped `usual()` rerun retire a 30-second companion foraging-pause forecast of paired vertical maneuvers in `S429C` click tables (consistent with [T-2061](towards-buzz.md), [T-2066](buzz-after-buzz.md), and [T-2082](before-buzz.md)). Even after `usual()`, `>= 5.0 s` silences still conflate buzzes, non-buzz pauses, and missed detections, and `clall.txt` does not record whether whale B actually heard A's buzz or pause at A's range. Moving this question forward requires synchronized paired raw-audio tags with verified buzz arrivals on listener B's hydrophone and continuous 3D kinematics (`pitch`, `roll`, `heading`, `depth`) on fresh deployments.
 
 ## Verification
 

@@ -238,8 +238,15 @@ def run_circular_shift_null(df: pd.DataFrame, target_col: str, cue_col: str, obs
     return {"median_null_dmse": float(np.median(null_dmses)), "p95_null_dmse": float(np.percentile(null_dmses, 95)), "p_shift": p_shift}
 
 
-def run_analysis(data_dir: Path) -> dict:
-    clicks = load_clicks(data_dir / "clall.txt")
+def usual_mask(t: np.ndarray) -> np.ndarray:
+    """Drop buzz clicks (gaps <= 0.2 s on either side) as in experiments/next_click.py::usual()."""
+    if len(t) <= 1:
+        return np.ones(len(t), dtype=bool)
+    g = np.diff(t)
+    return (np.r_[9.0, g] > 0.2) & (np.r_[g, 9.0] > 0.2)
+
+
+def build_opportunities(clicks: dict[str, tuple[np.ndarray, np.ndarray]], drop_buzz: bool = False) -> tuple[pd.DataFrame, int, int]:
     rows = []
     n_clicks_before = 0
     n_clicks_removed = 0
@@ -250,6 +257,10 @@ def run_analysis(data_dir: Path) -> dict:
             m = tb < SKIP_078C; tb, zb = tb[m], zb[m]
         elif a == "sw15_078c":
             m = ta > SKIP_078C; ta, za = ta[m], za[m]
+        if drop_buzz:
+            ua, ub = usual_mask(ta), usual_mask(tb)
+            ta, za = ta[ua], za[ua]
+            tb, zb = tb[ub], zb[ub]
         tb_al = tb + off
         ma = ~shared_runs_mask(ta, tb_al)
         mb = ~shared_runs_mask(tb_al, ta)
@@ -286,12 +297,22 @@ def run_analysis(data_dir: Path) -> dict:
                         "y1_maneuver": abs(dz_bn - dz_b),
                         "y2_dz_next": dz_bn,
                     })
+    return pd.DataFrame(rows), n_clicks_before, n_clicks_removed
 
-    df = pd.DataFrame(rows)
+
+def run_analysis(data_dir: Path) -> dict:
+    clicks = load_clicks(data_dir / "clall.txt")
+    df, n_clicks_before, n_clicks_removed = build_opportunities(clicks, drop_buzz=False)
     p1 = eval_lodo(df, "y1_maneuver", "pause_A")
     p2 = eval_lodo(df, "y2_dz_next", "pause_A")
     p1_bin = eval_lodo(df, "y1_maneuver", "has_pause_A")
     shift_p1 = run_circular_shift_null(df, "y1_maneuver", "pause_A", p1["dmse"])
+
+    # Post hoc rerun (made after the score): drop buzz clicks via usual() so buzzes become pauses on 2018-2021 tags too
+    df_usual, _, _ = build_opportunities(clicks, drop_buzz=True)
+    p1_usual = eval_lodo(df_usual, "y1_maneuver", "pause_A")
+    p2_usual = eval_lodo(df_usual, "y2_dz_next", "pause_A")
+    p1_usual_opps_pos = int((df_usual["has_pause_A"] > 0).sum())
 
     df_conc = df.dropna(subset=["pause_A_conc"]).reset_index(drop=True)
     p1_conc_past = eval_lodo(df_conc, "y1_maneuver", "pause_A")
@@ -340,6 +361,11 @@ def run_analysis(data_dir: Path) -> dict:
         "fut2_matched_past": p1_fut2_past,
         "fut2_matched_placebo": p1_fut2_plac,
         "leave_one_date_out_P1": lodo_drop,
+        "posthoc_usual_buzz_dropped": {
+            "n_opps_with_pause_A": p1_usual_opps_pos,
+            "P1_maneuver": p1_usual,
+            "P2_dz_next": p2_usual,
+        },
     }
 
 
@@ -395,6 +421,10 @@ def main() -> int:
     print(f"Concurrent matched (n={cp['n']}): past {cp['rel_gain']*100:+.2f}% vs conc {cf['rel_gain']*100:+.2f}%")
     print(f"Strictly-future k+2 (n={fp['n']}): past {fp['rel_gain']*100:+.2f}% vs fut2 {ff['rel_gain']*100:+.2f}%")
     print("Without 2019-08-29:", res["leave_one_date_out_P1"]["2019-08-29"])
+    pu = res["posthoc_usual_buzz_dropped"]
+    pu1, pu2 = pu["P1_maneuver"], pu["P2_dz_next"]
+    print(f"[POST HOC, buzz clicks dropped via usual()] P1 maneuver (n={pu1['n']}, {pu1['n_dates']}d, pause_A>0: {pu['n_opps_with_pause_A']}): MSE0={pu1['mse0']:.6f} -> MSE1={pu1['mse1']:.6f}, dMSE={pu1['dmse']:+.6f} ({pu1['rel_gain']*100:+.2f}%, 95% CI [{pu1['rel_ci_lo']*100:+.2f}%, {pu1['rel_ci_hi']*100:+.2f}%], p={pu1['p_exact']:.5f}, improved={pu1['n_dates_improved']}/8)")
+    print(f"[POST HOC, buzz clicks dropped via usual()] P2 dz_next  (n={pu2['n']}, {pu2['n_dates']}d): MSE0={pu2['mse0']:.6f} -> MSE1={pu2['mse1']:.6f}, dMSE={pu2['dmse']:+.6f} ({pu2['rel_gain']*100:+.2f}%, p={pu2['p_exact']:.5f})")
     return 0
 
 
