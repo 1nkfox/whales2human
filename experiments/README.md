@@ -2487,6 +2487,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1648 · A second receiver at equal workload](id-delayfusion.md)
 
+[T-2533 · Rhythm agreement keeps seven more false names than acoustic ranking at equal daily quotas](id-audiotiming.md)
+
 [T-1486 · Training on detected windows](id-window.md)
 
 [T-2530 · A first-day coda does not reliably identify a new label’s social unit](id-unitfirst.md)
