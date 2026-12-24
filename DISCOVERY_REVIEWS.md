@@ -181,6 +181,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @loglapa · [#2123](https://github.com/DenisSergeevitch/whales2human/pull/2123) · No discovery changed. T-2123 · [Even gaps and quieter movement](theories/failed/paired-quiet.md) lost to always lowering. No progress check changed.
 
+2026-12-23 · @unomat20b · [#2100](https://github.com/DenisSergeevitch/whales2human/pull/2100) · No discovery changed. [Adding a measured movement cycle increased timing error](theories/failed/body-clocks.md). None of 11 paired forecasts met the speed difference. This leaves [the timing of joint starts](discoveries/paired-starts.md) and the progress bar unchanged.
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-24 in [#2576](https://github.com/DenisSergeevitch/whales2human/pull/2576) by @karasunokami. No discovery changed. [T-2576 · Depth choice](theories/failed/depth-choice.md) saved 0.14% against equal weighting on reused ADEON recordings and lost in two seasons. This tests which track to favour and leaves the shared course finding and progress bar unchanged.*
