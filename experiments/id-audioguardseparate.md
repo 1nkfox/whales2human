@@ -17,7 +17,7 @@ Clip 256 has a nominal center span of 98,197 samples. Its two remnants are separ
 
 ## All direct overlaps in the wider batch
 
-The 19 pairs from audioguardduplicate 60f9e245a supply 38 clips. Thirteen pairs share complete five-window sets. The opposite-edge control reflects the mask without changing its length and may retain shared audio.
+The 19 pairs from audioguardduplicate f278ebda7 supply 38 clips. Thirteen pairs share complete five-window sets. The opposite-edge control reflects the mask without changing its length and may retain shared audio.
 
 | Panel and removal | Accessible marks | Clips with five peaks | Height matches | Clips passing guard | Guard matches |
 |---|---:|---:|---:|---:|---:|
@@ -33,8 +33,8 @@ Removing shared audio leaves 684,172 of 3,609,798 samples overall. Thirty-five c
 
 ## Replay
 
-[Code](id_audioguardseparate.py) · [Per-clip support and lengths](id-audioguardseparate-clips.csv) · [Date totals](id-audioguardseparate-summary.csv). Verify direct variable runs of at least 64 samples from pcmshort 99ebd0950 by raw equality. Filter each remaining segment separately. Require intact nonconstant 441-sample cuts before greedy height suppression. Keep the original sample timeline and prior screened S01 bounds. Accessible marks are a geometric upper bound without peak detection. Unknown shared material outside exact-copy links remains possible. The analysis cannot attribute an emitter.
+[Code](id_audioguardseparate.py) · [Per-clip support and lengths](id-audioguardseparate-clips.csv) · [Date totals](id-audioguardseparate-summary.csv). Verify direct variable runs of at least 64 samples from [pcmshort 99ebd0950](https://github.com/alitsvin/whales2human/blob/99ebd0950dad7553d05e803e666a3c005c41f58c/experiments/id-pcmshort-all.csv) (save under `../inputs/`) by raw equality. Filter each remaining segment separately. Require intact nonconstant 441-sample cuts before greedy height suppression. Keep the original sample timeline and prior screened S01 bounds. Accessible marks are a geometric upper bound without peak detection. Unknown shared material outside exact-copy links remains possible. The analysis cannot attribute an emitter.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardseparate.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardseparate.py ../inputs
 ```

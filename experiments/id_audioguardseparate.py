@@ -31,11 +31,10 @@ from datetime import datetime
 paths = {str(i):Path(sys.argv[1])/f'S07/{i}.wav' for i in range(1,363)}
 assert sha256(b''.join(sha256(p.read_bytes()).digest() for p in paths.values())).hexdigest()=='3c02bccd108d3d51cd061994f83c9c3ee04246d69d28efe95138da51a94d88f3'
 sos = butter(4,(3000,20000),btype='bandpass',fs=44100,output='sos')
-work = Path(sys.argv[2])
 
 
 def study(key,name,digest):
-    return read(work/f'research-id-{key}/experiments/id-{key}-{name}.csv',digest)
+    return read((Path(sys.argv[1]) if key in ('audioscreen','audiolink','audiorhythmguard','audiorhythmtransfer','pcmshort','audioindependence') else here)/f'id-{key}-{name}.csv',digest)
 
 
 
