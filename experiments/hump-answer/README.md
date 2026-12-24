@@ -1,8 +1,8 @@
-# T-NNNN · Do humpback whales answer each other?
+# T-2573 · Do humpback whales answer each other?
 
 [Result](../../theories/failed/hump-answer.md) · [Plan](plan.md) · [Saved output](results/)
 
-Python 3.11 or newer with NumPy, SciPy and pandas. Input: the files `*_focal_classification_final.csv` and the archives `<tag>_data files.zip` of [SNNNNH](../../SOURCES.md#snnnnh-humpback-groups-with-a-tag-on-every-whale), checksums in [inputs.sha256](inputs.sha256). The archives have 3.5 GB. The vote needs the tables only.
+Python 3.11 or newer with NumPy, SciPy and pandas. Input: the files `*_focal_classification_final.csv` and the archives `<tag>_data files.zip` of [S2573H](../../SOURCES.md#s2573h-humpback-groups-with-a-tag-on-every-whale), checksums in [inputs.sha256](inputs.sha256). The archives have 3.5 GB. The vote needs the tables only.
 
 ```sh
 E=experiments/hump-answer

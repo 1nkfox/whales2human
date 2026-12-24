@@ -1,8 +1,8 @@
-# T-NNNN · Do humpback whales answer each other? A vote that passed for the wrong reason
+# T-2573 · Do humpback whales answer each other? A vote that passed for the wrong reason
 
 **Withdrawn. The planned vote passed clearly, and most of what it counted was one whale talking.** In five groups of humpbacks with a tag on every whale, 104 of 742 runs of calls began within four seconds of a companion's call, against 45 by chance (p = .0002, five of five groups). Then we asked where the sound came from. In 24 of 37 "answers" that we could check it came from the same place as the call before. With only those callers who are clearly told, 4 answers are left, and chance gives 4.2. **For work on exchanges in any whale: when animals are close, "the loudest tag is the caller" makes conversations out of monologues.**
 
-2026-12-24 · planned vote passed, claim withdrawn · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/hump-answer/plan.md) in [6bbef57](https://github.com/boris-timofeenko/whales2human/commit/6bbef57d0735476decae68bdda0296e3112e5df4), before any time between callers was looked at · [Output](../../experiments/hump-answer/results/)
+2026-12-24 · planned vote passed, claim withdrawn · @boris-timofeenko · [#2573](https://github.com/DenisSergeevitch/whales2human/pull/2573) · [Plan](../../experiments/hump-answer/plan.md) in [6bbef57](https://github.com/boris-timofeenko/whales2human/commit/6bbef57d0735476decae68bdda0296e3112e5df4), before any time between callers was looked at · [Output](../../experiments/hump-answer/results/)
 
 ## Why this looked like the plainest case
 
@@ -63,4 +63,4 @@ An agent searched for one evening. [Zeh and colleagues (2024)](https://pmc.ncbi.
 
 ## Credit
 
-Tags, sound and marks: **Jeanne Shearer, Susan Parks, Douglas Gillespie, Kenneth Shorter, Dave Wiley, Melanie Smith and Frants Jensen**, [SNNNNH](../../SOURCES.md#snnnnh-humpback-groups-with-a-tag-on-every-whale), CC BY 4.0. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Tags, sound and marks: **Jeanne Shearer, Susan Parks, Douglas Gillespie, Kenneth Shorter, Dave Wiley, Melanie Smith and Frants Jensen**, [S2573H](../../SOURCES.md#s2573h-humpback-groups-with-a-tag-on-every-whale), CC BY 4.0. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
