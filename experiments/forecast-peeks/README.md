@@ -33,12 +33,12 @@ Nothing is edited on your pages. All lines at `bc7f460bc`.
 
 Both values describe the animal or how the tag sat, not its next move. A reader may accept them as known. Then a line on the page is enough. For T-1416 the choice of rows matters more than the values: on the 84 anchors that stay possible the gain is +.0001 as published and +.0146 repaired, still inconclusive.
 
-**Two more read 11 seconds ahead through a clock, not by their own rule**, and are not counted. Two tags [skipped 11.23 s](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/next-click.md), so the depths that the click file lists after the skip belong to a later moment.
+**Two more read some ten seconds ahead through a clock, not by their own rule**, and are not counted. Two depth records [skip a few seconds](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/next-click.md#a-clock-that-is-11-seconds-off). On `sw15_091a` it is 11.23 s, and after it the depths listed in the click file belong to a later moment. On `sw15_078c` clicks and depths skip together, by 9 to 17 s, so after it the usual offset to the other two tags of 19 March is wrong.
 
 | | Rows | Score, before → after | Verdict |
 | --- | --- | --- | --- |
 | [T-1804](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/failed/social-brake.md) and its parent LC-02 @siriusfreak | 10,484 of 255,554, all on `sw15_091a` after 6,432 s. Depth changes by 7 m (median). Not on the page yet | LC-02 −.003473 → −.003501. T-1804 −.004673 → −.004832 | Failed, as before |
-| [T-509](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/shallow-search.md) @Waland2 | 5 of 68, after the skip of `sw15_078c`. **Already found by @ormeilu in T-1798** and noted there | .00172 → .00129, or .00445 without the late rows | Inconclusive, as before |
+| [T-509](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/shallow-search.md) @Waland2 | 5 of 68 that read `sw15_078c` for its neighbour after the skip. **Already found by @ormeilu in T-1798** and noted there | .00172 → .00129 if the skip is 11.23 s, .00445 without these rows | Inconclusive, as before |
 
 **One result sits in calls that had barely begun.** This is no error: the plan of [T-1806](https://github.com/DenisSergeevitch/whales2human/blob/bc7f460bc/theories/current/after-overlap.md) (@venglov) takes a call as known from its first click, one second after the opener. By then 112 of the 262 joining companions had made only one or two clicks. Split that way, the overlap effect of −.52 is
 
@@ -107,14 +107,15 @@ If only calls with three clicks count as heard, the planned verdict goes from "t
 ## What to take along
 
 1. **The slip to look for is a value of the whole recording.** Both cases found, and one of those that review had found before ([shared depth](../../discoveries/shared-depth.md)), are such values: a median, a sign, a fitted range. They do not look like the future.
-2. **Join clicks and sensors with care on `sw15_091a` and `sw15_078c`.** The depth column of the click file is late there. A program can pass its own check and still read ahead.
+2. **Mind two clocks.** On `sw15_091a` after 6,432 s take 11.23 s off the click times before you join them with depth, and do not use the listed depth. Do not join `sw15_078c` with 078a or 078b after 16,346 s. A program can pass its own check and still read ahead.
 3. **Print the number of issued forecasts beside the scored ones.** Most pages here do.
 
 ## What went wrong
 
 - **The second control came late.** I added the number that looks ahead on purpose to `peek.py` at about 12:22, when several readers had already reported. They ran it afterwards. It changed no result.
 - **More than planned.** The plan says up to 200 forecasts a program. Where the table shows more, all or most were tested.
-- **The tool did not find the 11 seconds.** By the page's clock T-1804 is clean. A reader who knew of the skip looked for it.
+- **The tool did not find the late clocks.** By its page's clock T-1804 is clean. A reader who knew of the skip looked for it.
+- **The first version of this page**, public for half an hour on 24 December, said that the listed depths of `sw15_078c` are late too. They are not.
 - Seven of the 48 could not be judged: two are no forecasts, five need tables that we do not hold.
 
 ## Limits
