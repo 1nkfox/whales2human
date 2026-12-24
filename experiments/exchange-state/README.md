@@ -35,6 +35,7 @@ python3 -I experiments/exchange-state/activity.py "$D"        # activity-output.
 python3 -I experiments/exchange-state/birth.py BIRTH.csv      # birth-output.txt
 python3 -I experiments/exchange-state/forecast.py "$D"        # forecast-output.txt, after a comment on the PR
 python3 -I experiments/exchange-state/dives.py "$D"           # dives-output.txt, real dives and gentle sinking apart
+python3 -I experiments/exchange-state/both_tags.py "$D"       # both-tags-output.txt, the old days of the plan for new tags with sw16_133b
 ```
 
 The recount reads its inputs from a folder `in/` beside the programs:

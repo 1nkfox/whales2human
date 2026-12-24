@@ -4,6 +4,8 @@
 
 **Prediction.** On the record of one tag, codas of the kind `1+1+3` last longer while the tagged whale rises than while it sinks. On the five days with both that we have, by 57% on average and by 28% on the day with most calls.
 
+*Corrected on 24 December 2026, before any new data ([#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)).* **By the rules below the average is 42%, not 57%.** Our run on the old days left out sw16_133b without saying so. That tag is out of the main test because none of its codas is credited to its wearer, but here the codas of any whale count. By the rule for several tags on one day it stands for its day, with 18 codas sinking and 44 rising in place of 18 and 10. That day then gives +26% in place of +114%. The calls last longer while rising on all five days as before, and the second prediction does not change ([program](both_tags.py), [output](both-tags-output.txt)). The rules, the limits and the program for new tags are untouched.
+
 **New data** means days that are not in S19A. Any clan that uses `1+1+3` will do. The codas may be the wearer's or another whale's.
 
 | Rule | |
