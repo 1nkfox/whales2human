@@ -5491,6 +5491,16 @@ The output gives the file, A and B numbers, cue, side, forecasts, then match and
 
 The second command only counts earlier matches. Expect 50 repeats in 15 weeks, 27 separate in 12 weeks, 17 unresolved, 145 missing, 2 decoy repeats and `support False`. The later comparison by history stops there.
 
+## Deleting clicks on two tags
+
+[T-2458](../theories/failed/paired-deletions.md) · [Plan and follow-up](paired-deletions-plan.md). Save the unchanged 417,146,705-byte `clall.txt` from Related Files in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) in an external directory `$D`. The program checks SHA-256. Tested with Python 3.12.10 and NumPy 2.5.1. No manual annotations or code from another PR needed.
+
+```sh
+python3 -I experiments/paired_deletions.py "$D/clall.txt"
+```
+
+The first two fits reproduce [#2446](https://github.com/DenisSergeevitch/whales2human/pull/2446), 6,958 earlier and 6,670 simultaneous rows. Under `Different days`, look for `simultaneous 2492`. Gains for `bridge`, `adjacent` and `A-adjacent` are +29.01053%, +1.23289% and +0.75126%. The last two runs change all second-tag clocks by −2 and +2 seconds. Within each block unit scores and omissions follow the order of the printed counts.
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·

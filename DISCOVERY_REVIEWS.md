@@ -4067,6 +4067,7 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2432](https://github.com/DenisSergeevitch/whales2human/pull/2432). No discovery changed. [Wrong file assignments](theories/failed/madeira-return.md) reversed a tempo comparison across different dates. This tests a new measurement rule without assigning a listener.*
 2026-12-24 · [#2444](https://github.com/DenisSergeevitch/whales2human/pull/2444) · @Shalimov04 · No discovery changed. [T-2444](theories/failed/faster-side.md) found that adding the other track's change in click pace raised the error for the next bearing from 0.21408 to 0.21879. The later split by earlier co-detection lacked support. No progress check passed.
+2026-12-24 · [#2458](https://github.com/DenisSergeevitch/whales2human/pull/2458) · @Shalimov04 · No discovery changed. [T-2458](theories/failed/paired-deletions.md) reproduced a large simultaneous gain even on different dates by joining intervals across paired exclusions. This qualifies the interpretation of #2446 and gives no listener evidence.
 *Reviewed 2026-12-24 in [#2412](https://github.com/DenisSergeevitch/whales2human/pull/2412). No discovery changed. The [spectrum forecast](theories/failed/prefix-spectrum.md) improved on 105 and 57 returns from reused S62R recordings. The time-direction test failed on reversing the order, with no verified listener.*
 
 
