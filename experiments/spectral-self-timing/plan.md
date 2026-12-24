@@ -16,7 +16,7 @@ This is a same-wearer timing question. It does not identify a listener or test w
 - **Target:** the earliest later S19A coda in the same `Tag` and `REC` with Focal = 1, Whale = 1, and a start strictly after trigger end and within 10 seconds.
 - **Outcome:** seconds from trigger end to target start. If no target is annotated within 10 seconds, the outcome is unobserved, not silence.
 - **Intervening role:** if an annotated Focal = 0, Whale > 1 coda starts after trigger end and before the target, censor that trigger. Do not call it a self-timing response.
-- **Ambiguity:** abstain if two eligible same-wearer target starts are within 2 ms of one another. If the two triggers in a matched pair point to the same next wearer coda, drop that pair.
+- **Ambiguity:** abstain if two eligible same-wearer target starts are within 2 ms of one another, or if a non-wearer start is within 2 ms of the same-wearer target. If the two triggers in a matched pair point to the same next wearer coda, drop that pair.
 
 ## Exclusions and matching
 
