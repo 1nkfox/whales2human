@@ -19114,6 +19114,31 @@ Asked in review: does the repair of 119b bring it closer to strangers too? With 
 python3 -I experiments/tagged-course/one_repair.py "$D" "$D-mag" "$D-acc"
 ```
 
+## Click pace in the Gulf of Maine
+
+[Page](../discoveries/shared-pace-north.md), [first plan](aeon/plan.md), [second plan and the last recorder](aeon/sides-plan.md). **Without the audio**, ten minutes with Python 3.11, numpy, scipy, numba and matplotlib:
+
+```sh
+cd experiments/aeon
+python3 aeon.py score tracks.csv.gz pace.csv
+python3 sides.py score sides-pace.csv
+python3 sides.py score last-pace.csv
+python3 aeon.py score sides-tracks.csv.gz sides-pace.csv
+python3 aeon.py score last-tracks.csv.gz last-pace.csv
+python3 after.py
+python3 after.py plant
+python3 inner.py inner-tracks.csv.gz inner-pace.csv
+python3 inner_after.py inner-tracks.csv.gz inner-pace.csv
+```
+
+`inner.py` is the [plan for the places inside the Gulf](aeon/inner-plan.md): pace **+0.24 (-0.08 to 0.46)**, course **+0.37 (0.24 to 0.56)** ([output](aeon/inner.txt), [checks](aeon/inner-after.txt), [SHA-256 of the 331 recordings with two whales or more](aeon/inner-sha256.csv)).
+
+The first three commands are the planned tests. Expect **+0.26 (0.15 to 0.40)** in "shared pace, number of whales taken out", then near minus far **+0.26 (-0.01 to 0.55)** and near **+0.41 (0.23 to 0.59)**, then **+0.05 (-0.26 to 0.31)** and **+0.37 (0.12 to 0.58)**. `python3 aeon.py score sides-tracks.csv.gz sides-pace.csv` is the first plan on 2022: pace **+0.39 (0.26 to 0.53)**, course +0.16 (-0.01 to 0.36), forecast -4.2% ([output](aeon/first-2022.txt)). `python3 review.py` was added after review: weights of the forecast, and whales of other recordings by hours ([output](aeon/review.txt)). The 611 recordings cover all five recorders, the Northeast Channel has 595. Outputs: [2023 and Wilmington](aeon/score.txt), [2022 and the second site](aeon/sides.txt), [2024 to 2025](aeon/last.txt), [three years together](aeon/after.txt), [a planted course](aeon/plant.txt), [echoes and split trains](aeon/twins.txt).
+
+Tables: directions of every whale ([1](aeon/tracks.csv.gz), [2](aeon/sides-tracks.csv.gz), [3](aeon/last-tracks.csv.gz)), paces ([1](aeon/pace.csv), [2](aeon/sides-pace.csv), [3](aeon/last-pace.csv)), [checks of every pair](aeon/twins.csv), [SHA-256 of the 611 recordings with a scored pair](aeon/sha256.csv).
+
+**From the audio**, streamed and not kept, half a day on four cores. For each recorder `python3 aeon.py index aeon1-nec/aeon_aeon1-nec_amar700 "$D/nec700"`, then in `experiments/adeon` `scan.py screen`, `far.py pick`, `scan.py detect` and `far.py track`, each with that folder, then `far.py write` and `pace.py table`. AMAR511 is stored as WAV: use `sides.py wav screen` and `sides.py wav detect`. AMAR370: `python3 flat.py track "$D/nec370" "$D/nec370-flat"`. No step needs a manual decision.
+
 ## T-399 Return shape
 
 [Plan](return-shape-plan.md) · [Influence](return-shape-influence.md) · [Results](../theories/failed/return-shape.md)
