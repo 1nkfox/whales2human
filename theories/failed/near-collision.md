@@ -1,6 +1,6 @@
 # T-2655 · A hunting sperm whale dodges when its click and a neighbour's nearly collide
 
-**No sign of it.** Hunting sperm whales click about twice a second and listen for echoes. If a neighbour's click arrives at nearly the same moment, a whale could put its next click a little later to keep the two apart. On eight days with two whales tagged at once we see no such delay. One of 30 ms after each near-collision, about 6% of the usual gap, would almost surely have been found (39 of 40 trials). The test finds 20 ms only about half of the time and 15 ms in about a quarter.
+**No sign of it.** Hunting sperm whales click about twice a second and listen for echoes. If a neighbour's click arrives at nearly the same moment, a whale could shift its next click a little to keep the two apart. On eight days with two whales tagged at once we see no such shift. A delay of 30 ms after each near-collision, about 6% of the usual gap, would almost surely have been found (39 of 40 trials). So would a click that comes 30 ms sooner (97 of 100). The test finds 20 ms only about half of the time and 15 ms in 11 to 23 of 100.
 
 **This holds if the whale heard its neighbour for at least about a quarter of the time, and if the clocks of the two tags are right to about 2 s.** Nobody knows how far apart these whales were. The planned score would miss a 30 ms dodge *away* from the arriving click, later or sooner depending on which came first. A second score, made for that case after the result, shows no sign of it either.
 
@@ -39,9 +39,11 @@ For each click we took the change from the last gap to the next, and asked wheth
 | **30 ms** | **39 of 40** | **0 of 100** |
 | 50 ms | 40 of 40 | 0 of 100 |
 
+The next click could also come *sooner*. We had not planted that. @DenisSergeevitch did in his review, and we [added it](../../experiments/near-collision/sooner.txt): 15, 20 and 30 ms sooner give a yes in 11, 49 and 97 of 100, and none ever scores as low as the real pairs.
+
 **Verdict by the rule fixed before the score: no dodge of 30 ms.** By the same rule 15 and 20 ms fit badly too, 15 ms only just. That leans on a real score a little below average, which chance alone gives in 25 of 100. So for these two sizes the evidence is weaker.
 
-**The skip row is not a hint we follow.** It served only as a guard against faulty lists. It leans upward even when the clock is slightly wrong and pace still matches (p = .09 against such clocks), and it loses its p without 29 April 2014 or Norway. A real dodge moves the step score more, and that is at chance.
+**The skip row is not a hint we follow.** It served only as a guard against faulty lists. It leans upward even when the clock is slightly wrong and pace still matches (p = .09 against such clocks), and p rises above .05 without any one of five dates: 29 April 2014 (.12), 2 March 2015 (.051), 19 March 2015 (.055), 1 April 2015 (.051) or Norway (.14). A real dodge moves the step score more, and that is at chance.
 
 ## Each date
 
@@ -81,11 +83,12 @@ All chosen after the score, 60 made-up data sets a row ([output](../../experimen
 - **A dodge to either side.** The planned score adds the clicks just before and just after an arrival, so the two directions cancel. A score that subtracts them, chosen after the result, gives −0.34 (p = .92). With 30 ms planted it is never that low in 100 tries, but it finds such a dodge only 69 times, and 20 ms only 17 times. So there is no sign of it, and a small one stays possible.
 - **The closest minutes.** We leave out 30 s around clicks that both lists hold, because one whale's clicks may be written down for both. With 5 s instead, the step score is still −0.18 (p = .79).
 - **A second program**, written from the plan without shared code, gives the same scores on every date to two decimals. The same agent wrote both.
-- **A review by a second agent** of the same model. It wrote its own [recount](../../experiments/near-collision/review_check.py) from the plan, after reading the first program. All dates agree within 0.01, p = .80 ([output](../../experiments/near-collision/review_check.txt)). It added the score for either side, and tests of wrong clocks and seldom hearing. We repeated those tests, but not the score for either side, with our first program. No person has checked any of this.
+- **A review by a second agent** of the same model. It wrote its own [recount](../../experiments/near-collision/review_check.py) from the plan, after reading the first program. All dates agree within 0.01, p = .80 ([output](../../experiments/near-collision/review_check.txt)). It added the score for either side, and tests of wrong clocks and seldom hearing. We repeated those tests, but not the score for either side, with our first program.
+- **A third recount** by @DenisSergeevitch [in review](https://github.com/DenisSergeevitch/whales2human/pull/2655#pullrequestreview-6497386913), with separate code on the original file: step −0.179, p .8065, every date the same to two decimals. In his own 20 data sets a row, 30 ms later or sooner never scored as low as the real pairs, 15 ms later did once and 30 ms away in 7.
 
 ## Corrected in review, 24 December 2026
 
-No score or verdict changed. The first version said that 20 ms "would almost surely have shown" and 15 ms "probably". It took "rarely scores this low" for "would be found". It gave 9 to 17 s as the clock error that hides a dodge, a figure from T-429 for another score. It said "heard for at least part of the time" without a lower limit. It did not mention T-1255.
+No score or verdict changed. The first version said that 20 ms "would almost surely have shown" and 15 ms "probably". It took "rarely scores this low" for "would be found". It gave 9 to 17 s as the clock error that hides a dodge, a figure from T-429 for another score. It said "heard for at least part of the time" without a lower limit. It did not mention T-1255. It named two dates without which the guard loses its p, and there are five.
 
 ## What this does not show
 

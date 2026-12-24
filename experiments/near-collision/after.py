@@ -1,10 +1,11 @@
-"""Checks chosen AFTER the score. python3 -I after.py clall.txt [tries] [--more | --wrong]
+"""Checks chosen AFTER the score. python3 -I after.py clall.txt [tries] [--more | --wrong | --sooner]
 
 1. The neighbour is in earshot, and answered, for only part of the time.
 2. A dodge away from the arrival on either side, and a dodge in half of the cases, read from the step score alone.
 3. The closest minutes let back in: 5 s instead of 30 s left out beside clicks that both lists hold.
 4. (--more) A dodge ahead of time, and a dodge by only some of the listeners.
 5. (--wrong) Added after review: a dodge of 30 ms when T-429's clocks are wrong, or when the neighbour is seldom heard.
+6. (--sooner) Added after @DenisSergeevitch's review: the next click comes sooner, not later, after a near-collision.
 """
 import sys
 from pathlib import Path
@@ -115,6 +116,19 @@ def wrong(path, tries=60):
               f"{(got > top).sum()}, mean {got.mean():+.2f}", flush=True)
 
 
+def sooner(path, tries=100):
+    source, trains = S.load(path)
+    trains = {k: trains[k] for p in source for k in p}
+    study = S.Study(source, trains, S.doubtful(source, trains))
+    base = {k: study.fit(k) for k in S.KINDS}
+    v, mu, sd = base["step"]
+    seen = study.pool((np.array([[study.value(d, 0., "step")] for d in range(len(study.pairs))]) - mu) / sd)[0]
+    for size in (.015, .02, .03):
+        got = [S.trial(study, base, np.random.default_rng([37, r, int(size * 1e3)]), size=-size) for r in range(tries)]
+        print(f"{size * 1e3:.0f} ms sooner: the whole rule says yes in {sum(g[0] for g in got)} of {tries}, as low as the real pairs in "
+              f"{sum(g[3] <= seen for g in got)}, mean {np.mean([g[3] for g in got]):+.2f}", flush=True)
+
+
 def main(path, tries=60):
     source, trains = S.load(path)
     trains = {k: trains[k] for p in source for k in p}
@@ -141,5 +155,5 @@ def main(path, tries=60):
 
 
 if __name__ == "__main__":
-    run = more if "--more" in sys.argv else wrong if "--wrong" in sys.argv else main
+    run = more if "--more" in sys.argv else wrong if "--wrong" in sys.argv else sooner if "--sooner" in sys.argv else main
     run(sys.argv[1], *(int(x) for x in sys.argv[2:] if not x.startswith("--")))
