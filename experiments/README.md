@@ -4,6 +4,26 @@
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
+## Paired delay
+
+[T-2665 result](../theories/failed/paired-delay.md) · [Frozen plan](paired-delay-plan.md) · [Japan archive replay](paired-delay-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_delay.py
+python3 -I experiments/paired_delay.py "$D" > "$D/delay.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/delay.txt"
+```
+
+Expect eight tests and first overall row beginning
+`overall 102 49 77 27 25 50 0.435109890`, then eight reruns and
+`verdict retire`. Errors are in metres. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
 ## Paired minimum
 
 [T-2658 result](../theories/failed/paired-minimum.md) · [Frozen plan](paired-minimum-plan.md) · [Gulf archive replay](paired-minimum-archive.md)
@@ -22,6 +42,26 @@ grep -E '^(overall [0-9]|phase union|verdict)' "$D/minimum.txt"
 Expect seven tests and first overall row beginning
 `overall 102 49 48 16 54 32 0.100384599`, then eight reruns and
 `verdict retire`. Errors are in m/s. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
+## Paired anchor
+
+[T-2661 result](../theories/failed/paired-anchor.md) · [Frozen plan](paired-anchor-plan.md) · [Norway archive replay](paired-anchor-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_anchor.py
+python3 -I experiments/paired_anchor.py "$D" > "$D/anchor.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/anchor.txt"
+```
+
+Expect eight tests and first overall row beginning
+`overall 102 49 54 27 48 27 0.435109890`, then eight reruns and
+`verdict retire`. Errors are in metres. Use the case header for the
 per-call columns and the summary header for the aggregate rows.
 
 ## Paired bend
@@ -346,6 +386,10 @@ union of 61 calls, five checks and `verdict retire`. Each case lists
 current and prior CSV lines, ticks, flags, burst, run, depth direction,
 histories, outcome and errors in the printed header order.
 
+
+## T-2662 · Spectral class and other-role timing
+
+[T-2662 · Spectral class and next annotated other-role coda timing](spectral-reply/README.md) · [Result](../theories/current/spectral-reply.md), [frozen plan](spectral-reply/plan.md), and [post-score review audit](spectral-reply/review-audit.md).
 
 ## Paired quiet
 
@@ -39253,6 +39297,25 @@ python3 scan.py 2018 canyon C18 && python3 scan.py 2019 canyon C19 && python3 sc
 
 Move the files of [the first draw](gulf-pace/first-files.txt) out of `C18` into a folder `first`. Then run `python3 tracks.py FOLDER SITE .` for `first canyon2018`, `C18 rest2018`, `C19 canyon2019` and `S19 slope2019`, and `python3 heard.py table FOLDER . SITE` for each. The tables of `ble508` come from the tracks of [`adeon/scan.py`](adeon/scan.py) with `python3 atlantic.py tables`. For the low sound run `python3 noise.py SITE N`, which reads the 224 files with whales again, and `python3 sound.py table N SITE`. [Size and MD5 of all files](gulf-pace/inputs.csv). No step needs a manual decision.
 
+## Hours apart
+
+[Page](../discoveries/pace-hours-apart.md), [plan](deep-gulf/plan.md). Without the audio, one minute with Python 3.11, numpy and matplotlib. SHA-256 of `trains.csv.gz` is `e07eb0620f5c504093c70dda39ebdbf066cedd7f76078bb0c5c232b2c4f11e5b`, of `halves.csv.gz` `0b5eb2e4ff06e5a776271a8ec22197880546664b7f71af796d0d2c7f778219e8`:
+
+```sh
+cd experiments/deep-gulf
+python3 pace.py count
+python3 pace.py power
+python3 pace.py score
+python3 pace.py summer
+python3 after.py
+python3 repeat.py
+python3 elsewhere.py
+python3 figure.py
+python3 recount.py trains.csv.gz dep02_s1 dep02_s3 dep02_s6 dep02_s7 dep02_s9_2 dep03_s1 dep03_s3 dep03_s6 dep03_s7 dep03_s9 dep04_s3 dep04_s6 dep04_s7 dep04_s9
+```
+
+Expect **A +0.15 (+0.08 to +0.21)**, **B +0.12 (+0.05 to +0.19)**, **C +0.06 (+0.01 to +0.10)** and **D +0.01 (-0.02 to +0.05)**. With `first` behind `count`, `power` or `score` the program keeps the files that [repeat recordings of 2018](../SOURCES.md#srhgom-gulf-rockhopper-recordings). That gives the counts and the power published before the score, and the first score. `trains.csv.gz` has one row for each train of clicks. It comes from the public audio with `python3 scan.py DEPLOYMENT 40000000 10`, about 20 minutes and 90 GB of traffic for each deployment, and `python3 pace.py table FOLDER`. The files, their sizes and one checksum of all names and MD5 sums for each deployment are in [inputs.csv](deep-gulf/inputs.csv). `python3 rebuild.py 20 1` reads 20 files drawn at random from the archive and compares their trains with the table, about 40 MB for each. It needs scipy, numba and ffmpeg. `lone.csv` holds the trains of 63 files with one whale, read for 20 minutes in slices of two. No step needs a manual decision.
+
 ## May deadline
 
 [T-558](../theories/failed/may-deadline.md) searches the waveform for
@@ -53110,6 +53173,25 @@ python3 -I $E/reply.py "$D/r"
 `worlds` and `realworlds` take a few minutes on four cores, `reply.py` about two minutes, the rest a few seconds. Expected output is in `worlds.txt`, `counts.txt`,
 `realworlds.txt`, `score.txt`, `after.txt`, `review.txt` and `reply.txt`. Expect `PRIMARY ... B  112  expected   87.4  excess +14.3 points ... p 0.001108`.
 
+## T-2663 Size of a playback test
+
+[Result](../theories/current/playback-size.md) · [plan](playback-size/plan.md) · [program](playback-size/plays.py), [output](playback-size/output.txt), [made-up whales](playback-size/made-up.txt), [hours and plays a day](playback-size/structure.txt), [families in a year](playback-size/families.txt) · [after the tables](playback-size/after.py), [output](playback-size/after.txt) · [second program](playback-size/check.py), [output](playback-size/check.txt) · [reviewer's program](playback-size/review_check.py), [output](playback-size/review_check.txt). Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+`S19A.csv` is the [S19A](../SOURCES.md#s19a-retagged-deployment) table, `S120.csv` is `Unit_presence_absence.csv` of [S120](../SOURCES.md#s120-dominica-pulse-intervals), `S06` a folder with the [S06](../SOURCES.md#s06-depth-and-posture) prh files, 133a among them. More folders can follow. Keep all outside the repository. Hashes are in the plan and in [inputs.sha256](inputs.sha256).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/playback-size
+python3 -I $E/plays.py families S120.csv
+python3 -I $E/plays.py structure S19A.csv S06
+python3 -I $E/plays.py test
+python3 -I $E/plays.py score S19A.csv S06
+python3 -I $E/after.py S19A.csv S06
+python3 -I $E/check.py S19A.csv S06
+python3 -I $E/review_check.py S19A.csv S120.csv S06
+```
+
+Each prints its text file exactly, in two minutes or less. Fixed seeds, no manual step. Expect 14 dates, 22 tags and 5 families, and at one coda in three with 8 plays a day 10, 12 and 18 days (`plays.py`), 11, 12 and 18 (`check.py`), 11, 13 and 18 (`review_check.py`).
 
 ## T-2707 Ashore together
 
