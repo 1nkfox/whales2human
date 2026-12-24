@@ -19,8 +19,8 @@ All 20 earlier references and all six focal queries preserve their native x39 la
 
 ## Replay
 
-[Plan](id-audioguardalign-plan.md) · [Code](id_audioguardalign.py) · [Centers and lags](id-audioguardalign-clips.csv) · [Decisions](id-audioguardalign-decisions.csv) · [Totals](id-audioguardalign-summary.csv). Width zero uses #2144 anchors. Replay verifies baseline counts against #2144, common PCM directly, native lags against pooledlag and original marked offers against audioguardreject 1f580e614. A partial intersection requires a center difference of 1–440 samples. The inclusive negative-distance cutoff from audiopeakcut 6153cc080 stays fixed and ties abstain. Duplicate pairs come from audioguardduplicate 60f9e245a.
+[Plan](id-audioguardalign-plan.md) · [Code](id_audioguardalign.py) · [Centers and lags](id-audioguardalign-clips.csv) · [Decisions](id-audioguardalign-decisions.csv) · [Totals](id-audioguardalign-summary.csv). Width zero uses #2144 anchors. Replay verifies baseline counts against #2144, common PCM directly, native lags against pooledlag and original marked offers against audioguardreject 0d75c01c7. A partial intersection requires a center difference of 1–440 samples. The inclusive negative-distance cutoff from audiopeakcut e169736df stays fixed and ties abstain. Duplicate pairs come from audioguardduplicate f278ebda7.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardalign.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardalign.py ../inputs
 ```
