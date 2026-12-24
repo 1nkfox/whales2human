@@ -1699,6 +1699,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2189 · Hydrophone delay groups at and beside a peak](id-arraycontrol.md)
 
+[T-2226 · Pulse spacing ranked paired trains but accepted missing partners](id-echoretrieve.md)
+
 [T-1430 · Interpolating exact pulse ties](id-refine.md)
 
 [T-1194 · Change toward the home unit](unit-convergence.md)
