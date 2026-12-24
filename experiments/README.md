@@ -2176,6 +2176,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1201 · Two known names across days](id-verification.md)
 
+[T-2297 · Hiding the two candidate names broke the assisted ordering result](id-nameblind.md)
+
 [T-2249 · Normalizing peak height by preceding energy lost 25 correct Remote groupings](id-peakcontrast.md)
 
 [T-2227 · Independent recording eligibility left 14 false links in 36 missing cases](id-ipiprospect.md)
