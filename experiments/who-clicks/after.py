@@ -124,6 +124,9 @@ print("  rule 17, a case that fits several pairs of males joins the nearest, not
 print("  rule 17, pairs of males formed anew in each part: both readable at the far place", once([r for r in far if clear[r[5]][r[1]]]), "| deep hydrophone", once([r for r in far if r[5] == "C"]),
       "| other group", once([r for r in far if r[5] != "C"]), "| question 2, nobody else within 2 degrees", once(alone))
 print("  rule 15, chance from trains that are clear at their own group too:", parts.luck(far, lambda i: (q.NIGHT != q.NIGHT[i]) & clear[site(i)]))
+both = [q.gap(R["voice" + f][i], v[i]) < q.gap(R["voice" + f][i], v[j]) for s, _, i, j in q.two if q.turn(i, j) >= 3 and q.gap(v[i], v[j]) >= q.DIFFER and all(clear[x][k] for x in ("", s) for k in (i, j))
+        for f in ("C", "AB".replace(s, "")) if clear[f][i]]
+print("  rule 15, the voices of the two males read from all hydrophones that heard them, the far place included:", say(both))
 tie = lambda f: sum(q.gap(R[f][m], R[f][i]) == q.gap(R[f][m], R[f][j]) for i, j, m, *_ in again)
 print(f"  rule 16, equally near to both whales counts as wrong: {tie('voice')} cases for the voice, {tie('gap')} for the pace")
 same = []

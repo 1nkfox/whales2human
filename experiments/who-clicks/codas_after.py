@@ -42,14 +42,20 @@ def last_caller(some, m):
     return 1 if own[-1]["t"] > other[-1]["t"] else -1
 
 
-def on_path(some, other, m, way=1):
-    """The ship passes, so the direction of one place moves. Follow the coda's own direction back in time: does it meet the other run?
+def speed(some, other, m, until=90):
+    """The ship passes, so the direction of one place moves. How fast does the coda's own one move, ms per s? None if that cannot be told.
 
-    Its speed is the middle slope between any two runs of the table, 5 s or more apart, within 90 s and 1.5 ms of the coda, without the other run.
-    way = -1 turns the slope round and shows what chance gives."""
-    near = [c for c in some if c["enc"] == m["enc"] and abs(c["t"] - m["t"]) <= 90 and abs(c["d"] - m["d"]) <= 1.5 and c["row"] != other["row"]]
+    The middle slope between any two runs of rule 1 that begin 5 s or more apart. They begin from 90 s before the coda to until s after it and lie within 1.5 ms of it.
+    The coda is one of them, the other run is not. Three runs at least."""
+    near = [c for c in some if c["enc"] == m["enc"] and -90 <= c["t"] - m["t"] <= until and abs(c["d"] - m["d"]) <= 1.5 and c["row"] != other["row"]]
     slopes = [(b["d"] - a["d"]) / (b["t"] - a["t"]) for a, b in itertools.combinations(near, 2) if b["t"] - a["t"] >= 5]
-    return len(near) >= 3 and len(slopes) > 0 and abs(other["d"] - m["d"] - way * np.median(slopes) * (other["t"] - m["t"])) <= PATH
+    return np.median(slopes) if len(near) >= 3 and slopes else None
+
+
+def on_path(some, other, m, way=1, until=90):
+    """Does the coda's own direction, followed back in time, meet the other run? way = -1 turns the movement round and shows what chance gives"""
+    v = speed(some, other, m, until)
+    return v is not None and abs(other["d"] - m["d"] - way * v * (other["t"] - m["t"])) <= PATH
 
 
 def by_chance(cases, pool):
@@ -113,8 +119,10 @@ def report(name, group, use):
         print(f", {len(set(block))} blocks, p = {codas.chance(x, block, np.random.default_rng(2))[0]:.4f}; " + ", ".join(f"{e} {say(x[where == e])}" for e in dict.fromkeys(where)))
         print("    " + ", ".join(f"{n} {v.count(1)} of {len(v) - v.count(0)}" for n, v in others.items()))
         every = lambda good: say(x[[all(good(c) for c in t) for t in group]])  # noqa: E731
-        low, high = codas.limits(x > 0, x != 0, where if len(set(where)) > 1 else block, np.random.default_rng(1))
-        print(f"    95% limits {low:.0%} to {high:.0%}; the spacing where loudness is wrong {say(x[np.array(others['loudness']) < 0])}, all three upright {every(lambda c: c['upright'])}, all three with the third pulse {every(lambda c: c['third'] >= .9)}")
+        unit = where if len(set(where)) > 1 else block
+        low, high = codas.limits(x > 0, x != 0, unit, np.random.default_rng(1))
+        ahead = ", ".join(f"{n} " + " to ".join(f"{v:+.2f}" for v in codas.limits((x - np.array(others[n])) / 2, np.ones(len(x)), unit, np.random.default_rng(1))) for n in others if "caller" in n)
+        print(f"    95% limits {low:.0%} to {high:.0%}, minus {ahead}; the spacing where loudness is wrong {say(x[np.array(others['loudness']) < 0])}, all three upright {every(lambda c: c['upright'])}, all three with the third pulse {every(lambda c: c['third'] >= .9)}")
     else:
         print()
 
@@ -147,8 +155,11 @@ def main():
         slip, rng = lambda d: (abs(d[:, None] - spacings) <= .2).any(1), np.random.default_rng(3)  # noqa: E731
         right, usual = np.array([sign(*c) for c in cases]), np.mean([slip(rng.permutation(away)).sum() for _ in range(2000)])
         print(f"  one whale a pulse off? The two directions, {np.median(away):.1f} ms apart in the middle case, lie one to four whole spacings apart (within .2 ms) in {slip(away).sum()} of {len(cases)}, {usual:.1f} with the distances mixed; right in the others {say(right[~slip(away)])}")
-        speed = [abs(j["d"] - m["d"]) / (m["t"] - j["t"]) * 60 for _, j, m in met]
-        print(f"  on the path: codas {[m['row'] for *_, m in met]}, the direction moves by {min(speed):.1f} to {max(speed):.1f} ms a minute; with the slope turned round {sum(on_path(some, *c[1:], -1) for c in cases)} of {len(cases)}")
+        fast, close, early = [abs(speed(some, *c[1:])) * 60 for c in met], [c for c in cases if abs(c[1]["d"] - c[2]["d"]) <= 2.2], [c for c in cases if on_path(some, *c[1:], until=0)]
+        print(f"  on the path: codas {[m['row'] for *_, m in met]}, the direction moves by {min(fast):.1f} to {max(fast):.1f} ms a minute; with the movement turned round {sum(on_path(some, *c[1:], -1) for c in cases)} of {len(cases)}; "
+              f"where the other run lies within 2.2 ms of the coda {sum(c in met for c in close)} of {len(close)}; too few runs to tell for codas {[m['row'] for _, j, m in cases if speed(some, j, m) is None]}")
+        rest = [c for c in cases if c not in early and c[1]["row"] != ECHO]
+        print(f"    with runs up to the coda only: {len(early)}, turned round {sum(on_path(some, *c[1:], -1, 0) for c in cases)}; without these and the echo {say([sign(*c) for c in rest])}, last readable caller {sum(c[0]['t'] > c[1]['t'] for c in rest)}")
         agree = [c for c in cases if (sign(*c) > 0) == (c[0]["t"] > c[1]["t"])]
         print(f"  spacing and the last caller name the same whale in {len(agree)} of {len(cases)} cases: right in {say([sign(*c) for c in agree])}")
         if title == "TEST":
