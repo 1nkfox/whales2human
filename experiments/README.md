@@ -1537,6 +1537,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1201 · Two known names across days](id-verification.md)
 
+[T-2211 · Separate models gave 87 false names on 190 absent trials](id-targetblind.md)
+
 [T-2198 · Calibrating a threshold on earlier absent names](id-priorcut.md)
 
 [T-2173 · Assigning two catalogue names after seven-click grouping](id-sevennames.md)
