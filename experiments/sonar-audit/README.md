@@ -28,7 +28,7 @@ Programs are those of main at `4ba6d7d26`, unchanged, without network. The list 
 | [T-1202](../../theories/failed/coda-1202.md), gap times depth | 241a/b, one of 7 dates | Refitted: .3868 with the product, .3837 without it | Stays failed |
 | [T-775](../../theories/failed/pace-transfer.md), following a pace | 241a/b, one of 8 dates | Mean of its table: .01109 against .01094. Worse on all 7 | Stays failed |
 | [Marked break](../../theories/failed/marked-break.md) | 241a/b, one of 8 dates | Mean of its table: .05761 against .05755 | Stays failed |
-| [T-1799](../../theories/failed/known-stop.md), stops known in time | 241a/b and others | Its page gives 0 late cases without Norway, 0.085 expected | Stays failed |
+| [T-1799](https://github.com/DenisSergeevitch/whales2human/blob/main/theories/failed/known-stop.md), stops known in time | 241a/b and others | Its page gives 0 late cases without Norway, 0.085 expected | Stays failed |
 | [T-1445](../../theories/failed/stay-for-food.md), a feeding companion | 241a/b, 16 of 46 hunts | Its page: the slope is +.07 or more without any one date. No p without Norway | Not shown, p open |
 | [T-1550](../../theories/failed/coda-1550.md), abstaining | A tag on 4 of 9 test dates and **all** training | **On the 5 other dates the rule wins every time** (.1994 against .2008) | See below |
 | [T-1491](../../theories/failed/coda-1491.md), [T-1521](../../theories/failed/coda-1521.md) | All dates | Nothing is left. Their pages cut at the first signal | Exposed only |
