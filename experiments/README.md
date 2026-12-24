@@ -45911,6 +45911,34 @@ P="$D/env/bin/python"; E=experiments/come-closer
 ```
 
 Expect 744 rows, 254 after a mark, +0.019 m/s, p 0.3327, and in the evening 679 rows, +0.006 with the planned cue and −0.054 with the fair one. For feeding beside a companion 1,422 rows, +0.008 and −0.036. `checks.py`, `checks_2.py` and `checks_3.py` were chosen after their scores.
+## Male slow-click listener test on S09 (T-1439)
+
+[Result](../theories/current/male-slow-clicks.md) · [Frozen plan](male-slow-clicks-plan.md) (`2d15f2e1d`, unchanged) · [Archive SHA-256 manifest](male-slow-clicks-archives.sha256) · Derived tables (CC BY 4.0 from S09):
+- [decoded-sample cue-bout slice digests](male-slow-clicks-slice-sha256.tsv) (18 channel-slices covering 5 cue bouts across all 3 scored cue dates: `2023-12-01` bouts #7 `[3775..3800 s]` and #23 `[5748..5782 s]`, `2023-12-29` bouts #2 `[625..645 s]` and #4 `[668..688 s]`, `2024-01-11` bout #3 `[1170..1215 s]`; SHA-256 `bb5f569040b9e4cb32474e3ff3eb77d4b1a1be706cbf533972bf16bfe8ea970c`). Exact byte serialization: `hashlib.sha256(np.asarray(dset[first_sample : last_sample + 1], dtype="<f4").tobytes()).hexdigest()` (0-based inclusive `first_sample`..`last_sample`, `fs_hz = 100000`, native HDF5 `float32` = `<f4`). Standalone detection on each short slice reproduces the exact bout timestamps, click counts, and azimuths.
+- [localized & decoy events](male-slow-clicks-events.tsv) (12,730 rows: 8,758 real + 3,972 decoy, 1.1 MB, SHA-256 `a94d1139a207525109c329b183a763bc681afed07439004411651a1a2ca286a1`) + [window & speaker-emission limits](male-slow-clicks-windows.tsv) (9 rows, 1.4 KB, SHA-256 `8f723d80020c8b85edb9c4deb93f3bd9cbc1623db43af1628b85fe6c88844238`)
+- [frozen primary rows](male-slow-clicks-rows.tsv) (341 rows, SHA-256 `5727f8f1e5193bd4a63cca14350633c9ab1554a96c753ddd52506d47f967b16e`), [all real & decoy bouts](male-slow-clicks-bouts.tsv) (96 rows, SHA-256 `718f46437b04fd12bda90a3e8a7e30674b5e70d3ed22c2e4cfc77250c78339b3`), [post-hoc strictly causal rows](male-slow-clicks-causal-rows.tsv) (317 rows, SHA-256 `6737158275899196debad6482156c874ecb355dadb57b3b7856191dc50dcc38b`), [alternative-direction TDOA audit](male-slow-clicks-alt-az.tsv) (53 click rows across all 15 union cue bouts covering all 16 frozen and 16 causal pairs, SHA-256 `8ec1b6ac43b528c9c09b3ff3423d975cc850ac1d62f43d2be665df65fa76cd84`).
+
+Complete offline rebuild and independent checks (~15 s total, zero downloads; requires Python 3.11+ and NumPy; pass `--skip-shifts` to `male_slow_clicks_posthoc.py` for <1 s):
+
+```sh
+python3 -I experiments/male_slow_clicks_replay_table.py experiments/male-slow-clicks-rows.tsv
+python3 -I experiments/male_slow_clicks_check.py experiments/male-slow-clicks-events.tsv experiments/male-slow-clicks-rows.tsv --bouts-tsv experiments/male-slow-clicks-bouts.tsv
+python3 -I experiments/male_slow_clicks_posthoc.py
+```
+
+Expect `male_slow_clicks_replay_table.py` to confirm `n_holdout_rows = 276`, `n_ctrl_rows = 223`, frozen primary (`t_1 + 0.5 s`, non-causal) `n_pairs = 16` (from `14` distinct bouts; both `2024-01-11` pairs share one bout), `n_dates = 3`, `delta_rate = -0.045683`, `delta_mse = -0.057877`, 95% date-bootstrap CI `[-0.16239, 0.11526]`, future placebo `+0.107395`, regular-onset control `-0.481229`, power `0.36` at `-0.20 clicks/s`. Expect zero-shared-code `male_slow_clicks_check.py` (rebuilding directly from `male-slow-clicks-events.tsv` + `male-slow-clicks-windows.tsv`) to print `CHECK OK` on all 6 LODO `Delta_rate`/`Delta_MSE` subsets and `bouts_tsv real=69 decoy=19` (note: `male_slow_clicks_check.py` does **not** recompute `p_shift` or synthetic power). Expect `male_slow_clicks_posthoc.py` to rebuild all 96 bouts (69 real / 19 decoy holdout; 39 real / 2 decoy `>=3` clicks), 341 frozen rows, and 317 causal rows from `male-slow-clicks-events.tsv` + `male-slow-clicks-windows.tsv` with 100% row-level cross-check match, confirm `holdout_minutes = 230.8`, `2023-12-29` `8/25` reused controls (`0/2` cues), frozen all-control `delta_rate = -0.029985`, frozen excl. 8 reused controls `-0.043613` (`Delta_MSE = -0.058154`), frozen corrected like-for-like `p_shift = 0.310` (matched) / `0.383` (all-ctrl) beside frozen mismatched `0.311`, post-hoc strictly causal (`t_1 + 2.7 s`, clicks 1-2 azimuth) `delta_rate_matched = -0.152207` (`allctrl = -0.134798`, `delta_mse = -0.048937`, `p_shift = 0.043 / 0.068`, causal reg-onset `-0.281762`, power `0.33`), `t_1 + 2.2 s` sensitivity `delta_rate_matched = -0.122858`, `delta_mse = -0.073167`, `p_shift = 0.071 / 0.087`, and post-hoc exclusions of ambiguous `2023-12-29` bout #4 (`t_0 = 674.588 s`): frozen `15` pairs / `13` bouts, `delta_rate_matched = -0.141480` (`allctrl = -0.133159`, `delta_mse = -0.107417`, `p_shift = 0.044 / 0.065` unchanged pool, `0.051 / 0.071` bout #4 events removed, power `0.34`); causal `t_1 + 2.7 s` `delta_rate_matched = -0.201168` (`allctrl = -0.181498`, `delta_mse = -0.063457`, `p_shift = 0.009 / 0.019` unchanged, `0.010 / 0.023` removed, power `0.325`); causal `t_1 + 2.2 s` `delta_rate_matched = -0.197503`, `delta_mse = -0.104733`, power `0.32`. Also confirms `alt_az_audit_summary` flags only `2023-12-29#4` as having an alternative direction within `6 deg` of a listener (both pool and `nofL`).
+
+Full streaming extraction from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (230.8 min holdout + 15.0 min dev, zero raw audio written to disk; requires `numpy`, `scipy`, `h5py`; set `EXT` to an external directory):
+
+```sh
+python3 -m experiments.male_slow_clicks --mode extract --out-dir "$EXT"
+python3 -m experiments.male_slow_clicks --mode score --events "$EXT/events.json" --rows-out experiments/male-slow-clicks-rows.tsv --report-out "$EXT/report.json"
+python3 -I experiments/male_slow_clicks_check.py "$EXT/events.json" experiments/male-slow-clicks-rows.tsv "$EXT/report.json" --bouts-tsv experiments/male-slow-clicks-bouts.tsv
+python3 -I experiments/male_slow_clicks_replay_table.py experiments/male-slow-clicks-rows.tsv --check-report "$EXT/report.json"
+python3 -I experiments/male_slow_clicks_posthoc.py --events "$EXT/events.json"
+```
+
+Extracted `events.json` SHA-256: `18a4426d06869c8e5a63100af0e8ee44414159d9d7f42164cf8c2cb9c0437ecb`.
 
 ## Matched-rate test
 
