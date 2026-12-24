@@ -1671,6 +1671,10 @@ No manual selection. An independent standard-library replay from source
 during development agreed on enrollment, primary gains and the bound.
 Both used the same recordings.
 
+## Morse timing across three codas
+
+[#2356](https://github.com/DenisSergeevitch/whales2human/pull/2356) · [Plan](morse-timing/plan.md) · [Inputs and replay](morse-timing/README.md) · [Result](../theories/failed/morse-timing.md)
+
 ## T-1885 · Does reversing a coda create a plausible different form more often than scrambling it?
 
 [Result and input versions](../theories/failed/reversed-forms.md) · [Plan](reversed-forms/plan.md) · [Analysis](reversed-forms/run.py) · [Check](reversed-forms/check.py)
