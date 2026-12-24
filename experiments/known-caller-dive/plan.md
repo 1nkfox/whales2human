@@ -8,9 +8,9 @@ Owner: @weals-theater · T-2691 / #2691 · Prepared with OpenAI Codex · 24 Dece
 
 When a sperm whale near the surface receives a coda from an independently identified caller, does that coda help predict whether the recipient begins a sustained dive in the next two minutes, beyond its own recent movement and the shared recording conditions?
 
-**Prediction:** adding a verified coda arrival improves held-out prediction of the recipient crossing 30 m depth within 120 seconds. A shifted-coda control should not give the same improvement.
+**Directional prediction:** after a verified arrival, the recipient is less likely to begin a sustained dive in the next 120 seconds than in a matched no-coda window. This direction follows the earlier T-1606 observation of 0 of 18 rests with another whale's coda in the previous minute, versus 4.4 expected by chance. That small prior result motivates the direction; it is not treated as an effect-size estimate for this different endpoint.
 
-The result would be a forecast association. Even a positive result would not show that the recipient heard the call or that the call caused the dive.
+For the smallest effect worth detecting, set a 50% reduction in matched dive risk (risk ratio, RR = 0.50) as the power target. A smaller, one-third reduction (RR <= 0.67) is the support floor. These are predeclared design thresholds, not estimates from the old records. The result would be a forecast association. Even a positive result would not show that the recipient heard the call or that the call caused the dive.
 
 ## How this follows earlier listener tests
 
@@ -31,8 +31,12 @@ A candidate event qualifies only when all of the following are available:
 1. Continuous depth/movement for a recipient from 60 seconds before to 120 seconds after the cue.
 2. A coda assigned to a different, independently identified caller. The identity crosswalk must be supported by deployment/visual records or independent localization. A role number or voice match alone is insufficient.
 3. Synchronized clocks and evidence that the coda's direct arrival at the recipient's location precedes any scored movement change. The 95% timing uncertainty must be at most 1 second. A sound at a distant recorder alone does not establish arrival at the whale.
-4. At cue time the recipient is shallower than 30 m, has not started a descent in the previous 30 seconds, and has no ambiguous or overlapping coda in the cue window.
+4. At cue time the recipient is shallower than 30 m and has not started a descent in the previous 30 seconds.
 5. The same encounter has a covered no-coda control window for that recipient. No uncaptured interval is counted as silence.
+
+**Coda bout:** for one caller, consecutive received coda arrivals belong to the same bout when each gap is at most 60 seconds. A new bout begins after more than 60 seconds with no coda from that caller. Count only the first eligible direct arrival in a bout for each recipient. Exclude an anchor with an ambiguous or overlapping arrival from any caller within 1 second.
+
+**No-coda control window:** a 120-second, continuously covered recipient interval with no verified coda arrival from any caller from 120 seconds before the pseudo-anchor through the end of the 120-second outcome window. Match its pseudo-anchor to a cue window from the same recipient and encounter. No uncaptured interval is counted as silence.
 
 Use one non-overlapping event window per recipient per 120 seconds. Keep every view of an encounter, both tags, and all overlapping excerpts in one group.
 
@@ -53,10 +57,13 @@ As a control, shift each caller's coda times by 2–20 minutes within the same c
 
 ## Decision rule and stop conditions
 
-Before opening held-out outcomes, require at least 30 matched cue/control pairs, six independent encounters, and three distinct caller–recipient pairs. These are coverage floors, not a power justification. Following [#2693](https://github.com/DenisSergeevitch/whales2human/pull/2693), simulate sensitivity for this exact primary test using development encounters only. If the frozen test has under 80% power for an absolute Brier improvement of 0.02, do not score the held-out set. Report the detectable effect and assumptions. Do not transfer T-1667's 48-date estimate directly: its one-minute departure endpoint and our two-minute sustained-dive Brier test differ.
+Before opening any held-out outcomes, lock the eligible encounter list and partition it deterministically by ascending SHA-256 of `T2691|<source-id>|<encounter-id>`: the first third (rounded up) is the development set; the rest is the held-out set. Keep all files, tags, and annotations from an encounter together. Require at least four development encounters, six held-out encounters, 30 matched cue/control pairs overall, and three distinct caller–recipient pairs. If these floors fail, stop without outcome scoring.
 
-- **Supports the forecast:** held-out improvement is at least 0.02, its encounter-clustered 95% interval is wholly above zero, and the shifted-coda control improves by less than 0.01.
-- **Not supported at the planned size:** the upper end of the interval is below 0.02, or shifted codas meet the support rule too.
+Use development encounters only to freeze the model and estimate the baseline risk, encounter sizes, and clustering for a 10,000-replicate cluster simulation of the exact held-out decision rule. Simulate the smallest effect worth detecting, RR = 0.50, and require at least 80% probability of meeting the support rule below. The support floor RR <= 0.67 is deliberately weaker than the powered effect, avoiding a power gate that asks for significance exactly at its own support boundary. If power is below 80%, do not open or score held-out outcomes; report the detectable effect and assumptions. Do not transfer T-1667's 48-date estimate directly: its one-minute departure endpoint and this two-minute sustained-dive test differ.
+
+- **Supports the directional forecast:** on held-out encounters, the Brier improvement (baseline minus cue model) is positive with its encounter-clustered 95% interval wholly above zero; the adjusted cue/no-cue risk ratio is at most 0.67 with its one-sided 95% upper bound below 1; and real-coda improvement exceeds the shifted-coda improvement with a 95% interval for that difference wholly above zero.
+- **Fails in the opposite direction:** the held-out adjusted risk ratio is above 1 and its 95% interval is wholly above 1.
+- **Not supported:** the upper 95% bound for the risk ratio is below 1 but the estimate does not reach 0.67, or the real-coda Brier improvement is no better than the shifted-coda control.
 - **Otherwise:** inconclusive. If any identity, timing, or coverage condition fails, report the count and stop without interpreting absence as no response.
 
 The strongest competing explanation is shared group state: both calls and a dive may follow the same change in activity, prey, noise, or the recipient's movement already in progress. The baseline, matched windows, arrival ordering, and shifted-coda control address parts of this rival; they cannot establish perception or causation.
