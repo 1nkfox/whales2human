@@ -13,7 +13,7 @@
 
 ## Primary results: observed `rho(tempo, SD(ln ICI))` vs. 1,000 within-cell gap-position shuffles
 
-Inside each qualifying `(date, group_key, coda_type)` cell (`n >= 10`, `*NOISE*` excluded, `S01` dates normalized `/` -> `-`, `S19A` cross-tag `Focal == 1` duplicates removed within `<= 2 ms`), each gap column `j = 0..m-1` is independently permuted across codas 1,000 times (`seed = 20261224`):
+Inside each qualifying `(date, group_key, coda_type)` cell (`n >= 10`, `*NOISE*` excluded, `S01` dates normalized `/` -> `-`, `S19A` cross-tag `Focal == 1` duplicates removed within `<= 2 ms`), `SD(ln ICI)` uses the sample standard deviation (`ddof = 1`), and each coda type's even/uneven class (`median SD(ln ICI) < 0.25` vs `>= 0.25`) is fixed once from all eligible codas and held unchanged under the `min_ICI > 0.050 s` guard. Note that the frozen gate is two-sided, so the two passing catalogues (`S782M` negative, `S01` positive) exceed the shuffle null in opposite directions rather than sharing one sign. Inside each cell, each gap column `j = 0..m-1` is independently permuted across codas 1,000 times (`seed = 20261224`):
 
 | Cohort | Subset | Cells (Dates, Codas) | Observed `rho` | Shuffle mean ± SD | Excess `delta_rho` | `p_shuf` (2-sided) |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
