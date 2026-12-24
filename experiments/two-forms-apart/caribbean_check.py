@@ -2,7 +2,9 @@
 Usage: python3 -I experiments/two-forms-apart/caribbean_check.py S28V.xlsx DominicaCodas.csv"""
 import csv
 import datetime
+import hashlib
 import math
+import pathlib
 import random
 import statistics
 import sys
@@ -10,7 +12,10 @@ from collections import defaultdict
 
 import openpyxl
 
-types, clash = {}, 0
+for path, digest in zip(sys.argv[1:3], ("0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8", "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45")):
+    if hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest() != digest:
+        sys.exit("unexpected input file")
+types = {}
 for r in csv.DictReader(open(sys.argv[2], encoding="utf-8-sig")):
     d, m, y = (int(x) for x in r["Date"].replace("-", "/").split("/"))
     n = int(r["nClicks"])
