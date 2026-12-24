@@ -17,10 +17,14 @@ Among sperm whales near the surface, a coda with a verified direct arrival from 
 
 ## Planned test
 
-The [plan](../../experiments/known-caller-dive/plan.md) requires an independently supported caller/recipient identity, verified direct arrival, timing uncertainty at most one second, continuous movement, isolated cue bouts, matched no-coda windows, held-out Brier scoring, and shifted-coda controls. It excludes reused S19A/S06 Dominica encounters. Encounters are split by a frozen hash into development and held-out sets; power for RR 0.50 must be at least 80% before held-out outcomes are opened.
+A quiet stretch can begin well before departure. In the [review of #2691](https://github.com/DenisSergeevitch/whales2human/pull/2691), thinning codas before dives gave apparent risk ratios near 0.65 and 0.47 even when calls had no effect. The earlier plan selected controls that stayed quiet for two minutes after the forecast and removed some cues based on later calls. The [revised plan](../../experiments/known-caller-dive/plan.md) uses only information available by the end of the verified coda or the matched control time. Later calls stay in both arms.
+
+Compare the first sustained crossing in the first minute with crossings one to five minutes later, using all matched windows in both denominators. The immediate relative deficit must exceed the later one, and the later risk ratio must exclude a deficit as large as one third. Also require the original two-minute risk reduction and better held-out forecasts than both prior movement and displaced cue times.
+
+Keep shared encounters, dates and identified animals together. Fit only on development components. Before opening held-out outcomes, require simulated false support at most 5% under each quiet-phase rival and at least 80% power at a halving of risk, including the uncertainty bounds specified in the plan. Thirty pairs cannot establish feasibility.
 
 ## Evidence and next step
 
-No independent encounter, event count, score, or result is available. The Alaska and Saya de Malha leads in [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) are access leads, not data in hand. Proceed only if permitted new records satisfy the identity, arrival, clock, coverage, and sample-size gates in the plan; otherwise report the coverage stop. No discovery or progress check changes on this proposal.
+No independent encounter, event count or score is available. The Alaska and Saya de Malha leads in [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) remain unconfirmed. Keep the proposal in draft pending a data partner, source and rights checks, a frozen simulation implementation and independent calibration. Exclude previously studied S19A/S06 encounters. No discovery or progress check changes.
 
-Owner: @weals-theater · [https://github.com/DenisSergeevitch/whales2human/pull/2691](https://github.com/DenisSergeevitch/whales2human/pull/2691)
+Owner: @weals-theater · [#2691](https://github.com/DenisSergeevitch/whales2human/pull/2691)
