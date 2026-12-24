@@ -6,7 +6,9 @@
 
 **It is mostly this one call and not a habit of the eastern whales.** About 70% of their four-click calls open with the close clicks, of their calls of five and six clicks 17%.
 
-2026-12-24 · exploratory, one table used before by others · @makifag with Claude Opus 5.6 · [#2681](https://github.com/DenisSergeevitch/whales2human/pull/2681) · [Plan](../../experiments/which-gap/plan.md), committed before any gap of the two was compared, and [second plan](../../experiments/which-gap/plan-2.md) for the longer calls · [Replay](../../experiments/README.md#which-gap-the-eastern-whales-changed) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects)
+**And the form is not theirs alone.** Whales at one place off Japan made the same call in 2007 and 2008: 29, 33 and 194 ms there, 28, 30 and 201 ms off Greece.
+
+2026-12-24 · exploratory, one table used before by others · @makifag with Claude Opus 5.6 · [#2681](https://github.com/DenisSergeevitch/whales2human/pull/2681) · [Plan](../../experiments/which-gap/plan.md), committed before any gap of the two was compared, and [second](../../experiments/which-gap/plan-2.md) and [third plan](../../experiments/which-gap/plan-3.md), each before its count · [Replay](../../experiments/README.md#which-gap-the-eastern-whales-changed) · [S782M](../../SOURCES.md#s782m-mediterranean-dialects)
 
 ## Why ask
 
@@ -45,6 +47,21 @@ If the eastern whales had changed a habit, their longer calls should open with t
 
 Where longer eastern calls do open so, they go on differently. The gaps grow step by step, in seven clicks from 30 to 237 ms, and there is no single pause.
 
+## The same form off Japan
+
+The third plan asked whether whales of other oceans make the eastern form. We took calls of four clicks with both first gaps under 50 ms, and asked how often the third gap lies where it lies off Greece (103 to 246 ms, the middle 80%).
+
+| | Such calls | Days | Median gaps | Pause as off Greece |
+| --- | ---: | ---: | ---: | ---: |
+| Greece | 884 of 1,315 | 36 | 28, 30, 201 ms | 79% |
+| Pacific clan RI | 62 of 522 | 8 | 29, 33, 194 ms | 77% |
+
+The plan asked for two such clans, and only RI has enough of these calls. **So by the plan it is open whether the form is found widely.** The next is *Short* with 17 calls on two days, 38, 36 and 243 ms. Five named clans have none, and the Dominica table has 6 in 818.
+
+All 62 calls of RI come from one place off Japan (`JPN_Ku`). So this is a habit of that place and not of the clan, which was also recorded off Ecuador, the Galápagos and in the South Pacific. The likeness ends with the fifth click. Longer calls off Japan keep a close run and leave the pause for the end (28, 30, 38 and 198 ms), longer calls off Greece widen step by step (32, 40, 76 and 151 ms).
+
+What this changes: the eastern whales need not have invented a new movement. A close triple, a fifth of a second and one more click may be something any sperm whale can do. Why these two groups use it, the tables do not say.
+
 ## Looked at afterwards
 
 **The rule of the west.** The authors' types 41, 43 and 46 are the western three-and-one calls, from slow to quick. Over 46 groups with openings of 159 to 545 ms, when the opening shrinks by 10% the pause shrinks by about 7.5% (slope .75, .69 to .85). With error allowed on both sides the slope is .81 (.76 to .91). At the eastern opening of 58 ms this gives a pause of 94 ms, or 70 to 103 ms at the ends of these bands. The east has 201 ms. All western calls with the last gap longest give 98 ms (63 to 116). The eastern opening lies outside the western range, so the rule is stretched here.
@@ -62,17 +79,17 @@ The eastern types 47 and 49 have gaps of 28, 30 and 201 ms. Three clicks come al
 
 **It was rare in the last year.** From 2005 to 2014 the types 47 and 49 are 59 to 93% of the eastern four-click calls of a year, in 2019 only 8 of 77. Lakon was recorded in 2019 only. *Zante* had 20 of 22 in 2008 and 8 of 30 in 2019. One family in two years shows no trend, but it is the place to look.
 
-**The close triple is not unique.** Calls of four to ten clicks that begin with two gaps under 50 ms are 1,156 of 2,427 off Greece and 29 of 2,434 in the west. In the Pacific they are 441 of 1,494 in the clan *RI* and 153 of 1,960 in *PALI*, and 0 of 1,977 in *PO*. So whales elsewhere can do it too.
+**The close triple is not unique.** Calls of four to ten clicks that begin with two gaps under 50 ms are 1,156 of 2,427 off Greece and 29 of 2,434 in the west. In the Pacific they are 441 of 1,494 in the clan *RI* and 153 of 1,960 in *PALI*, and 0 of 1,977 in *PO*. Only the calls of four clicks can be set beside the eastern form, see above.
 
 **The slow dialect in the east.** Four groups off Greece were sorted as slow. Their gaps are 219 to 240, 207 to 227 and 305 to 445 ms. These lie near the western calls. Four are too few for more.
 
 ## Limits
 
-- One table, and dialects were sorted by the same gaps. That the east is faster is given, not found.
+- One table for the change itself, and dialects were sorted by the same gaps. That the east is faster is given, not found.
 - Who changed, when and in how many steps is not seen here. The direction from west to east is the authors' reading. Nothing between the two forms was recorded often, but the table begins in 2003.
-- We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: the same form in 40 groups, with the two short gaps within a quarter of each other in 76% of calls.
+- We have no sound. Three clicks 30 ms apart could hide a mistake of marking, such as an echo. Against it: another team marked the same form off Japan, and off Greece it stands in 40 groups, with the two short gaps within a quarter of each other in 76% of calls.
 - Nothing shows that whales hear the difference in shape or use it.
 
 **Next test.** Zante and Keri after 2019: is the fast form still the usual one? And the oldest recordings off Greece, before 2003, or whales between the two basins, off Italy. **Prediction for the old and the middle recordings:** the opening is either under 100 ms or over 200 ms, and calls between make up less than 15% of four-click calls. More than 30% between would speak for a gradual change.
 
-A second program without shared code gives the same R, band, slope and signs, and p .0515 for the longer calls. The same agent wrote both.
+A second program without shared code gives the same R, band, slope and signs, p .0515 for the longer calls, and the same count for RI. The same agent wrote both.

@@ -65,3 +65,24 @@ def shares(place, name):
 a, b = shares("BAL", "slow"), shares("HEL", "fast"); z = np.concatenate([a, b])
 null = np.array([z[p[len(a):]].mean() - z[p[:len(a)]].mean() for p in (rng.permutation(len(z)) for _ in range(100000))])
 print("five and six clicks: west %.1f%%, east %.1f%%, p %.4f" % (100 * a.mean(), 100 * b.mean(), (null >= b.mean() - a.mean() - 1e-12).mean()))
+
+# third plan: the same form in the Pacific table, given as a second file
+if len(sys.argv) > 2:
+    data = open(sys.argv[2], "rb").read()
+    if hashlib.sha256(data).hexdigest() != "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf":
+        sys.exit("Another Pacific file than the plan names")
+    lines = data.decode("utf-8-sig").splitlines(); h = lines[0].split(",")
+    at = {k: h.index(k) for k in ("clan_name", "loc", "date", "nclicks", "ICI1", "ICI2", "ICI3")}
+    hit = {}
+    for line in lines[1:]:
+        x = line.split(",")
+        if x[at["nclicks"]] == "4" and "-" in x[at["date"]]:
+            g = [float(x[at[k]]) for k in ("ICI1", "ICI2", "ICI3")]
+            if 0 < g[0] < .05 and 0 < g[1] < .05:
+                hit.setdefault(x[at["clan_name"]], []).append((x[at["loc"]] + " " + x[at["date"]], *g))
+    for k, v in sorted(hit.items()):
+        day = {}
+        for d, *g in v: day.setdefault(d, []).append(.103 <= round(g[2], 6) <= .246)
+        big = [np.mean(q) for q in day.values() if len(q) >= 3]
+        print("%s: %d close four-click calls on %d days, median %s ms, same pause %.0f%% over %d days, places %s" % (
+            k, len(v), len(day), np.round(1000 * np.median([g for _, *g in v], axis=0)).astype(int), 100 * np.mean(big) if big else -1, len(big), sorted({d.split()[0] for d in day})))
