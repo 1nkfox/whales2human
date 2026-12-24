@@ -1987,6 +1987,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1677](https://github.com/DenisSergeevitch/whales2human/pull/1677). No discovery changed. [T-1677](theories/failed/id-driftsearch.md) Both panels missed the precision, recovery and replacement targets.*
 
+*Reviewed 2026-12-23 in [#2130](https://github.com/DenisSergeevitch/whales2human/pull/2130). No discovery changed. [T-2130](theories/failed/id-blockreject.md) All 39 original false names stayed winners when refit confidence was ignored.*
+
 *Reviewed 2026-12-22 in [#1538](https://github.com/DenisSergeevitch/whales2human/pull/1538). No discovery changed. [T-1538](theories/failed/id-verifier.md) The 10% cap failed by one trial and the decision flipped under three date omissions.*
 
 *Reviewed 2026-12-23 in [#2119](https://github.com/DenisSergeevitch/whales2human/pull/2119). No discovery changed. [T-2119](theories/failed/id-spectralpath.md) Removing shared audio widened the loss.*
