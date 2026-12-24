@@ -29,7 +29,7 @@ The 806 published commands that read S06 at `4ba6d7d26`, each as it is and with 
 | Records | Dives | Gain with the cue, m² | Cue coefficient above zero | Verdict by the plan |
 | --- | ---: | ---: | ---: | --- |
 | As published | 67 | −74 | 7 of 7 folds | inconclusive |
-| Faults mended ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927), run by [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032), both open) | 68 | +44 | 7 of 7 | supported |
+| Faults mended ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927), run by [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032)) | 68 | +44 | 7 of 7 | supported |
 | Cut | 59 | −338 | 1 of 7 | **refuted** |
 | **Cut and mended** | 60 | −297 | 1 of 7 | **refuted** |
 
@@ -87,7 +87,7 @@ The click table [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whale
 
 ## Repeat it
 
-Needs `audit.py` and `commands.csv` of #2032 in one folder `A`, with `floating.py` beside them under the name `mended.py`. Inputs in `D` as described there. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas 3.1.2.
+Needs `audit.py` and `commands.csv` of #2032 at [`795b46f4d`](https://github.com/DenisSergeevitch/whales2human/tree/795b46f4d/experiments/fault-audit), now on main, in one folder `A` (we only changed the number of runs at a time), with `floating.py` beside them under the name `mended.py`. Inputs in `D` as described there. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas 3.1.2.
 
 ```sh
 python3 floating.py run experiments/dive_depth_check.py "$D"      # one program, records cut: gain -338.441278
