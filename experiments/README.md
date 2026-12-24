@@ -2241,6 +2241,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2224 · Winning every comparison still named 117 of 132 hidden queries](id-tournament.md)
 
+[T-2203 · Sensitivity to half a millisecond of query alignment](id-markoffset.md)
+
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
