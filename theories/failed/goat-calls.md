@@ -3,7 +3,7 @@
 **A goat calls, and some minutes later the herd is closer together. Did the call do it?** We cannot ask this of sperm whales yet, because the tables are too small. So we asked it of goats, where every caller and every companion wore a collar.
 
 - **No extra coming was seen.** In the two minutes after a call the herd walked 9.9 m further *away* from the caller. At like moments without a call it walks 10.0 m away. Difference **0.0 m**. The planned answer is **no**, which speaks against a quick pull of 10 m.
-- **The calls did not stop the herd.** Had every one of these calls made the companions stand still, the difference would have been about 9 m.
+- **The calls did not make the herd stand still.** Had every one done so, the difference would have been about 9 m. A herd that only slows a little is not excluded.
 - **A pull of 5 m is not ruled out**, one of 2.5 m would easily hide. The scatter of the real calls gives a range of about -7 to +7 m.
 - **One thing could hide a real pull.** If goats call just when they see the herd about to leave, a call that works can look like a call that does nothing. We cannot exclude that.
 - **This does not test what the authors of the recordings reported.** By their numbers the herd's walk first differs clearly from that at the call about four minutes later, and the herd comes back after 13 to 16. Our window ends at two minutes, and our later rows are too wide to say anything.
