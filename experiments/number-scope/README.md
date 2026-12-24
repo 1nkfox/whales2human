@@ -8,6 +8,8 @@
 
 @NikitaZhidkov found in [#2595](https://github.com/DenisSergeevitch/whales2human/pull/2595) that caller numbers on the tag of 2 March 2015 start again in each conversation, so number 2 is not one whale all day. Five results were checked there and in [#2605](https://github.com/DenisSergeevitch/whales2human/pull/2605). Many more programs read the same table ([S01](../../SOURCES.md#s01-dominica-dialogues)).
 
+**The same day @NikitaZhidkov opened [#2618](https://github.com/DenisSergeevitch/whales2human/pull/2618) on the same question**, with a list of all programs and a plan pushed before ours. We saw it after our runs. The two do not share a program: #2618 runs seven pages with a standing answer and leaves out failed pages and T-2103. Those are what this page covers.
+
 Most of the table is safe, because a recording there is one conversation. **Four files are not:** `sw061b002`, `sw061b003`, `sw061b004` and `sw100b003` hold 40 conversations and 919 of the 3,840 calls. `sw061b003` alone has 31.
 
 ## Two changed tables
@@ -46,7 +48,7 @@ By the rule of the plan T-267 counts as a change that random cuts do not explain
 - The conversations are the annotators' own, taken from `Bout` in [S19A](../../SOURCES.md#s19a-retagged-deployment). Eight calls have no row there and joined the nearest conversation.
 - Numbers can also be wrong inside a conversation. This page does not see that.
 - Five commands print the same text on every table and test nothing here. `reply_peak.py` reads other recordings. `heard_coda.py` joins calls by file, whatever the conversation, and `pair_voice_check.py` compares clicks. The first two are the only ones here with a *supported* result.
-- Programs that gave no output on our computer in [#2442](https://github.com/DenisSergeevitch/whales2human/pull/2442) are not covered, and neither are commands that this list missed.
+- Programs that gave no output on our computer in [#2442](https://github.com/DenisSergeevitch/whales2human/pull/2442) are not covered. #2618 counts more than 900 programs that follow or group the numbers. We ran 36.
 - I changed no page of others. The three shifts are listed for their authors: @yesetsissenov (T-267, T-269) and @sergey-nechaev (T-1002).
 
 ## For the next program on S01
