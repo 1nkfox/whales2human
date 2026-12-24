@@ -23,7 +23,11 @@ for r in table("incoming.csv"):                                             # so
 assert drawn == [r["id"] for r in marks if r["part"] == "2"], "not the planned draw"
 print("part 2 is the planned draw of", len(drawn), "from", len({r["from"] for r in marks if r["part"] == "2"}), "pages about", len({r["to"] for r in marks if r["part"] == "2"}))
 assert [r["id"] for r in table("never.csv")] == [r["id"] for r in marks if r["part"] == "4"], "part 4 is not complete"
-for part in "1234":
+key = lambda r: (r["id"], r["from"], r["line"], r["to"])                    # two identifiers occur twice
+both = [key(r) for r in marks if r["part"] in "25"]
+assert len(both) == len(set(both)) and set(both) == {key(r) for r in table("incoming.csv")}, "parts 2 and 5 are not all sentences"
+print("parts 2 and 5 together are all", len(both), "sentences, each once")
+for part in "12345":
     rows = [r for r in marks if r["part"] == part]
     print("part", part, len(rows), dict(collections.Counter(r["mark"] for r in rows)))
 
@@ -37,5 +41,8 @@ def wilson(k, n, z=1.96):
 two = [r["mark"] for r in marks if r["part"] == "2"]
 print("stale, all:", wilson(two.count("stale"), 300))
 print("stale, among those that state a result:", wilson(two.count("stale"), 300 - two.count("no result")))
+every = [r["mark"] for r in marks if r["part"] in "25"]
+print("stale, all sentences of parts 2 and 5:", wilson(every.count("stale"), len(every)))
+print("stale, among those that state a result:", wilson(every.count("stale"), len(every) - every.count("no result")))
 places = {(r["from"], r["line"], r["to"]) for r in marks if r["mark"] == "stale"}
-print("different stale places in the four parts:", len(places))
+print("different stale places in the five parts:", len(places))
