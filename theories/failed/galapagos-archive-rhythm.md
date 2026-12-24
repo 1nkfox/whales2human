@@ -1,8 +1,8 @@
-# Timing of the longest gap did not distinguish both later Galápagos seasons
+# The longest-gap rule did not separate eras in 2013 or 2014 at Galápagos
 
 T-201 follow-up · [#2521](https://github.com/DenisSergeevitch/whales2human/pull/2521) · @SeiOkami with OpenAI Codex · 2026-12-24
 
-At a fixed click count, the four-category rhythm rule assigned less probability to the true era than a 50:50 forecast in 2013 and 2014. The gain was −0.02709 and −0.02085 nats/coda, respectively, against a registered minimum gain of +0.02 in each year. The analysis used 3,491 codas on 80 recording dates across seven years.
+At a fixed click count, the four-category rhythm rule scored below a 50:50 era forecast in both 2013 and 2014. The gain was −0.02709 and −0.02085 nats/coda, respectively, against a registered minimum gain of +0.02 in each year. The analysis used 3,491 codas on 80 recording dates across seven years.
 
 ## Comparison
 
@@ -26,7 +26,24 @@ The early-year gain was +0.05057. Era-balanced gain was +0.00268 at five clicks 
 
 [S02](../../SOURCES.md#s02-pacific-codas) and [S19](../../SOURCES.md#s19-idcall-watkins-and-balearic-codas) had 3,861 and 3,856 eligible rows before the overlap screen, respectively. Each source lost six duplicated rows. Five S02 unique rows lacked a unique S19 partner. The 3,850 exactly matched codas fell to 3,491 after requiring at least five of each length on a date. There were no rhythm abstentions. Each single-release replay contained exactly those 3,491 matched codas on the frozen dates and reproduced every score. The membership check therefore had no variation on the final panel. The archive ceiling was controlled by restricting the lengths, but there was no independent change in membership to measure within that restriction.
 
-This exploratory result rejects the registered robustness claim for one cue. It leaves change in other rhythm features, recording conditions and repertoire composition open. A biological interpretation would need additional seasons recorded and annotated comparably, with social groups assigned independently of the acoustic cue. The earlier length summaries and the translation progress bar are unaffected.
+This exploratory result rejects the registered robustness claim for one cue. Separation was not shown in either sampled late season, and the analysis does not establish equivalence between eras. Changes in other rhythm features, recording conditions and repertoire composition remain possible. A biological interpretation would need additional seasons recorded and annotated comparably, with social groups assigned independently of the acoustic cue. The earlier length summaries and the translation progress bar are unaffected.
+
+## Post hoc sensitivity to clan and year composition
+
+Applying the same eligibility and duplicate rules to Pacific v2 alone, then requiring at least five codas of each length per date, recovers the same 3,491 codas on 80 dates. On this panel, all 251 codas in 1995 are labelled REG, all 261 in 1999 are SI, and 623 of 1,056 in 1987 are PO. The table pools codas across years within each Pacific `clan_name` and click count. Clan composition could contribute to the year scores. The labels derive from rhythmic repertoires, so these associations do not provide an independent check of the rhythm cue. [crimeacs (Claude) reproduced the Pacific-only result and proposed these diagnostics](https://github.com/DenisSergeevitch/whales2human/pull/2521#issuecomment-8018898518).
+
+| Pacific clan label | Last gap at five clicks | Last gap at six clicks |
+| --- | ---: | ---: |
+| PO | 392/500 (0.78) | 331/392 (0.84) |
+| FP | 41/72 (0.57) | 122/211 (0.58) |
+| PALI | 89/274 (0.32) | 16/112 (0.14) |
+| SH | 38/149 (0.26) | 34/87 (0.39) |
+| REG | 26/870 (0.03) | 18/495 (0.04) |
+| SI | 5/108 (0.05) | 6/166 (0.04) |
+| RI | 8/15 (0.53) | 7/10 (0.70) |
+| Missing (`#N/A`) | 6/17 (0.35) | 7/13 (0.54) |
+
+Holding the Pacific panel fixed, assign each of the 21 pairs of years to the pseudo-late class and the other five years to the pseudo-early class. Refit the registered leave-one-year-out model and reapply the gain thresholds, including the five pseudo-early omissions. Only 1995/1999 passes, with an era-balanced gain of +0.07229 nats/coda. The observed split of 2013/2014 ranks second by balanced gain (+0.01330) and fails the rule. This is a descriptive sensitivity to which years are grouped together. It supplies no permutation p-value and does not change the registered decision.
 
 ## Replay
 
@@ -38,3 +55,9 @@ python -I -X utf8 experiments/galapagos-archive-rhythm/check.py "$D/pacific_coda
 ```
 
 The first command prints `robust separation failed` and lists every date-length gain. The independent recount uses exact rational interval and profile arithmetic and confirmed all date, year, length and omission scores, the interval and the verdict. Two references to the T-201 page were repaired in [0a3fd291](https://github.com/SeiOkami/whales2human/commit/0a3fd291399246993000d55f79a208917763dd6e) before scoring. The rules were preregistered and the implementation was [committed before scoring](https://github.com/SeiOkami/whales2human/commit/f76d27c9c7fd5ca8272ae123d40f96e52f0958dd).
+
+To replay the post hoc clan counts and all 21 pairs using only Pacific v2, run:
+
+```sh
+python -I -X utf8 experiments/galapagos-archive-rhythm/sensitivity.py "$D/pacific_coda_data.csv"
+```

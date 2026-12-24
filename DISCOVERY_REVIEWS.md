@@ -247,7 +247,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1771](https://github.com/DenisSergeevitch/whales2human/pull/1771) by @maxtre16. No discovery changed. The [fixed opening update](theories/failed/role-delta.md) lost to repetition even with cue intervals from another annotation of the same encounters. The progress bar is unchanged.*
 
-2026-12-24 · @SeiOkami · [#2521](https://github.com/DenisSergeevitch/whales2human/pull/2521) · No discovery changed. [Longest-gap position scored below baseline in both late Galápagos seasons](theories/failed/galapagos-archive-rhythm.md). The length-conditioned comparison on reused records leaves the earlier sample summaries and the progress bar unchanged.
+2026-12-24 · @SeiOkami · [#2521](https://github.com/DenisSergeevitch/whales2human/pull/2521) · No discovery changed. [Longest-gap position scored below baseline in both late Galápagos seasons](theories/failed/galapagos-archive-rhythm.md). A [post hoc check](theories/failed/galapagos-archive-rhythm.md#post-hoc-sensitivity-to-clan-and-year-composition) describes clan and year composition. The length-conditioned comparison on reused records leaves the earlier sample summaries and the progress bar unchanged.
 
 *Reviewed 2026-12-22 in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487). No discovery changed and the progress bar is unchanged. [At the surface, whole exchanges are missing from the tag tables](theories/current/deaf-surface.md), most likely because they were not annotated. A silence there is not evidence of silence, and comparisons of calls with random moments need to leave the surface out.*
 

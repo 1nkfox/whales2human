@@ -90,26 +90,28 @@ def profiles(cells):
             for (year, length), days in trained.items()}
 
 
-def predict(year, length, trained, training_years):
-    early = [trained[y, length] for y in training_years if y != year and y in EARLY]
-    late = [trained[y, length] for y in training_years if y != year and y in LATE]
+def predict(year, length, trained, training_years, eras):
+    early_years, late_years = eras
+    early = [trained[y, length] for y in training_years if y != year and y in early_years]
+    late = [trained[y, length] for y in training_years if y != year and y in late_years]
     gains = {"abstain": 0.0}
     for kind in CLASSES:
         e = 0.95 * mean(fold[kind] for fold in early) + 0.05 / 4
         l = 0.95 * mean(fold[kind] for fold in late) + 0.05 / 4
-        true_mass = l if year in LATE else e
+        true_mass = l if year in late_years else e
         gains[kind] = math.log(2 * true_mass / (e + l))
     return gains
 
 
-def balanced(year_scores, training_years):
+def balanced(year_scores, training_years, eras):
     return mean(mean(year_scores[y] for y in training_years if y in era)
-                for era in (EARLY, LATE))
+                for era in eras)
 
 
-def score(cells, training_years=YEARS):
+def score(cells, training_years=YEARS, *, eras=(EARLY, LATE)):
+    early, late = eras
     trained = profiles(cells)
-    gains = {(year, n): predict(year, n, trained, training_years)
+    gains = {(year, n): predict(year, n, trained, training_years, eras)
              for year in training_years for n in LENGTHS}
     detail = []
     for (day, n), hist in cells.items():
@@ -135,11 +137,12 @@ def score(cells, training_years=YEARS):
     year_scores = {year: mean(by_year[str(year)][str(n)]["gain"] for n in LENGTHS)
                    for year in training_years}
     by_length = {str(n): balanced({year: by_year[str(year)][str(n)]["gain"]
-                                   for year in training_years}, training_years)
+                                   for year in training_years}, training_years, eras)
                  for n in LENGTHS}
-    return dict(by_year=by_year, by_length=by_length, balanced=balanced(year_scores, training_years),
-                early=mean(year_scores[y] for y in training_years if y in EARLY),
-                late={str(year): year_scores[year] for year in LATE}, dates=detail)
+    return dict(by_year=by_year, by_length=by_length,
+                balanced=balanced(year_scores, training_years, eras),
+                early=mean(year_scores[y] for y in training_years if y in early),
+                late={str(year): year_scores[year] for year in late}, dates=detail)
 
 
 def bootstrap(result):
