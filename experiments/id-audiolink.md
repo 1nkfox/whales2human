@@ -1,4 +1,4 @@
-# Profile beats level on five dates, with only 14 disjoint triples
+# Cross-day profile matching depends on which 19 disjoint triples are used
 
 The [planned](id-audiolink-plan.md) primary advantage survives
 each date and name omission. It weakens when no audio component
