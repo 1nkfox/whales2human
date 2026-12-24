@@ -17,6 +17,8 @@ PAIRS = [("061b", "061c", 383384, 1), ("078a", "078b", 122422, 2),
          ("090a", "090b", 144972, 3), ("091a", "091b", 201147, 3),
          ("100a", "100b", 275100, 4)]
 GROUP = {b[:3]: g for b, _, _, g in PAIRS}
+OFFSETS = {a: (b, -d) for a, b, d, _ in PAIRS}
+OFFSETS.update({b: (a, d) for a, b, d, _ in PAIRS})
 
 
 @dataclass
@@ -47,6 +49,8 @@ def load(path, folder):
     pins = {k: h for h, k in map(str.split, (HERE/"inputs.sha256").read_text().splitlines())}
     names = [x for p in PAIRS for x in p[:2]]
     selected = {('"sw15_'+x+'"').encode(): [] for x in names}
+    control = [b'"sw19_248a"', b'"sw19_248b"']
+    selected.update({name: [] for name in control})
     digest = sha256()
     with path.open("rb") as f:
         for line in f:
@@ -69,7 +73,7 @@ def load(path, folder):
         r = limits[tag]
         t = np.sort(selected[('"'+tag+'"').encode()])
         tags[x] = Tag(x, t, z, (int(r["on_whale_s"])+30)*S, (int(r["off_whale_s"])-30)*S)
-    return tags
+    return tags, [np.sort(selected[k]) for k in control]
 
 
 def motion(tag, start, seconds):
@@ -84,9 +88,9 @@ def motion(tag, start, seconds):
     return (*pitch, z[:, 0].mean(), z[-8:, 0].mean()-z[:8, 0].mean())
 
 
-def marks(tag, end, seconds):
-    i, j = tag.marks.searchsorted([end-seconds*S, end])
-    return tag.marks[i:j]-end
+def marks(times, end, seconds):
+    i, j = times.searchsorted([end-seconds*S, end])
+    return times[i:j]-end
 
 
 def regular(times):
@@ -131,7 +135,7 @@ def collect(tags, shift):
                 if not ma or not mb or min(ma[-2], mb[-2]) < 200:
                     count["motion"] += 1
                     continue
-                ta, tb = marks(a, u, 24), marks(b, t, 24)
+                ta, tb = marks(a.marks, u, 24), marks(b.marks, t, 24)
                 if not regular(tb):
                     count["B marks"] += 1
                     continue
@@ -141,7 +145,7 @@ def collect(tags, shift):
                 if b.index(t-40*S, t) is None:
                     count["wear"] += 1
                     continue
-                if copied(ta, marks(b, t, 40)):
+                if copied(ta, marks(b.marks, t, 40)):
                     count["copy"] += 1
                     continue
                 ra, rb = rhythm(ta), rhythm(tb)
@@ -225,22 +229,20 @@ def late_check(tags, rows, original, groups):
     keys = sorted(rows)
     x, y, _ = map(np.array, zip(*(rows[k] for k in keys)))
     matched = {}
-    offsets = {a: (b, -d) for a, b, d, _ in PAIRS}
-    offsets.update({b: (a, d) for a, b, d, _ in PAIRS})
     for g in sorted(groups):
         test = np.array([GROUP[b[:3]] == g for b, t in keys])
         p, slope = fit(x, y, ~test)
         for j, k in enumerate(np.flatnonzero(test)):
             name, sec = keys[k]
-            partner, delta = offsets[name]
+            partner, delta = OFFSETS[name]
             a, b = tags[partner], tags[name]
             end = (sec+48)*S
             u = end+delta*(S//100)-8*S
             ma = motion(a, u-24*S, 24)
             if not ma or ma[-2] < 200 or b.index(end-40*S, end) is None:
                 continue
-            ta = marks(a, u, 24)
-            if not regular(ta) or copied(ta, marks(b, end, 40)):
+            ta = marks(a.marks, u, 24)
+            if not regular(ta) or copied(ta, marks(b.marks, end, 40)):
                 continue
             r = rhythm(ta)
             if not r:
@@ -265,7 +267,66 @@ def late_check(tags, rows, original, groups):
     print("early advantage", full[2] < min(full[1], full[3]) and wins >= 3 and fewer[2] < fewer[3])
 
 
-def run(tags):
+def same_wearer(control):
+    for offset in (6586*S, 6587001400000):
+        for b in (0, 1):
+            a = 1-b
+            counts = Counter()
+            matched = []
+            for T in range(40, 22027, 40):
+                if T-160 < 7633 or T+120 > 22026:
+                    continue
+                t, u = T*S-b*offset, (T-8)*S-a*offset
+                if not regular(marks(control[b], t, 24)):
+                    counts["B irregular"] += 1
+                    continue
+                past = marks(control[b], t, 40)
+                windows = [marks(control[a], u+d*S, 24) for d in (0, -120, 120)]
+                if not regular(windows[0]):
+                    counts["A irregular"] += 1
+                    continue
+                counts["eligible"] += 1
+                counts["rejected"] += copied(windows[0], past)
+                if all(map(regular, windows)):
+                    matched.append(((16434+T)//3600, [copied(w, past) for w in windows]))
+            print("248", offset/S, "B", "ab"[b], dict(counts), "matched", len(matched))
+            if len(matched) < 20:
+                print("inconclusive")
+                continue
+            n = np.sum([r for _, r in matched], axis=0)
+            passed = n[0] >= .95*len(matched) and max(n[1:]) <= .05*len(matched)
+            print("reject at 0 -120 +120", n, "pass", passed)
+            for h in sorted({h for h, r in matched}):
+                other = [r for hour, r in matched if hour != h]
+                if other:
+                    print("without", h, len(other), np.mean(other, 0).round(4))
+
+
+def local_match(a, b):
+    for i in range(5, len(a)):
+        for j in range(5, len(b)):
+            if abs(a[i]-8*S-b[j]) <= 3*S:
+                d = a[i-5:i+1]-8*S-b[j-5:j+1]
+                if np.max(abs(d-np.median(d))) <= 3000000:
+                    return True
+    return False
+
+
+def survivors(tags, rows):
+    counts = Counter()
+    for name, sec in rows:
+        partner, delta = OFFSETS[name]
+        t = sec*S
+        u = t+delta*(S//100)-8*S
+        a, b = marks(tags[partner].marks, u, 24), marks(tags[name].marks, t, 40)
+        assert not copied(a, b)
+        if local_match(a, b):
+            counts[name[:3]] += 1
+            print("local match", name, sec)
+    print("local matches", len(rows), {d: counts[d] for d in GROUP})
+
+
+def run(tags, control):
     groups = set(GROUP.values())
     print("Loss order B context timed reverse rotate")
     results = {}
@@ -298,7 +359,9 @@ def run(tags):
     print("support", bool(supported), "primary", bool(primary), "robust", bool(robust))
     print("inconclusive" if not supported else "held here" if primary and robust else "failed")
     late_check(tags, nominal, results[0], groups)
+    same_wearer(control)
+    survivors(tags, nominal)
 
 
 if __name__ == "__main__":
-    run(load(Path(sys.argv[1]), Path(sys.argv[2])))
+    run(*load(Path(sys.argv[1]), Path(sys.argv[2])))
