@@ -15,8 +15,8 @@ Even the direction of hidden errors depends on dates for profile alone. Without 
 
 ## Replay
 
-The [script](id_audioprior.py) checks all 1,084 winners, roles and scores against audiosupport 50811ec71 within 1e-10 and checks that components from audioindependence 6f8401570 stay within dates. See [rolling predictions](id-audioprior-forecasts.csv), [thresholds and decisions](id-audioprior-slots.csv) and [totals, days and exclusions](id-audioprior-summary.csv). The omit_cal rows change only the median pool. The omit_eval rows change only evaluation membership. Both keep fits fixed.
+The [script](id_audioprior.py) checks all 1,084 winners, roles and scores against audiosupport 373c99240 within 1e-10 and checks that components from audioindependence 6f8401570 stay within dates. See [rolling predictions](id-audioprior-forecasts.csv), [thresholds and decisions](id-audioprior-slots.csv) and [totals, days and exclusions](id-audioprior-summary.csv). The omit_cal rows change only the median pool. The omit_eval rows change only evaluation membership. Both keep fits fixed.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioprior.py ../inputs ../research-id-audioindependence/experiments/id-audioindependence-components.csv ../research-id-audiosupport/experiments/id-audiosupport-scores.csv
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioprior.py ../inputs experiments/id-audioindependence-components.csv experiments/id-audiosupport-scores.csv
 ```

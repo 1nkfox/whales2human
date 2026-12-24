@@ -53,6 +53,8 @@ Earlier work removed all overlaps (#1802, #2128, #2130), reweighted #2141 compon
 
 [Two simultaneous omissions](id-audiojointmask.md) leave a known comparison on only one date. The full model gives 0.695 nearest versus 0.700 probability there.
 
+[Prior-day calibration](id-audioprior.md) cuts hidden accepts from 74 to 40 for full features. The gain in correct decisions reverses after purging shared audio.
+
 ## Local verification
 
 [Plan](id-audioindependence-plan.md) · [Code](id_audioindependence.py) · [PCM components](id-audioindependence-components.csv) · [Fingerprints](id-audioindependence-fingerprints.csv) · [Two-name splits](id-audioindependence-pairs.csv) · [January roles](id-audioindependence-roles.csv) · [Logistic folds](id-audioindependence-training.csv) · [Trials](id-audioindependence-decisions.csv) · [Counts by day and mask](id-audioindependence-summary.csv) · [Checks](id-audioindependence.txt)

@@ -1,6 +1,6 @@
 # Can earlier known queries calibrate rejection?
 
-Exploratory local study for @alitsvin. Audiosupport 50811ec71 ranked frozen #2130 winners. Pcmreject used intervening maxima for anonymous links and newreject used S01 timing. Here compare two rolling gates for the same masked audio winners. Enrollment and recording conditions may change faster than thresholds adapt.
+Exploratory local study for @alitsvin. Audiosupport 373c99240 ranked frozen #2130 winners. Pcmreject used intervening maxima for anonymous links and newreject used S01 timing. Here compare two rolling gates for the same masked audio winners. Enrollment and recording conditions may change faster than thresholds adapt.
 
 Keep all audiosupport slots on Jan 26 and Feb 3, 7, 17, 18 of 2005. For each fixed omitted name, score each day from Jan 26 through Feb 18 including Feb 1 and 2, using all strictly earlier S07 bank days starting Jan 23. Hide that name throughout, also dropping prior components touching it in purge. Use [the existing fit](id_blockreject.py) with full count, nine padded raw gaps and x9–38 or just x9–38. Training standardization, balanced one-vs-rest liblinear with intercept, L2, C=1, tolerance .0001, 500 iterations, seed 1. Check all winners, normalized maxima and negative Euclidean distances to the nearest training example of the winner against audiosupport.
 
