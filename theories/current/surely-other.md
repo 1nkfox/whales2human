@@ -12,7 +12,7 @@ Owner @solucas1, with Claude Code agents. [#2671](https://github.com/DenisSergee
 
 A click of a sperm whale is a series of pulses. Their spacing grows with the body, so #2310 takes two spacings for two whales. By that rule another whale's pace 12 to 90 minutes earlier foretells a whale's pace by itself, +0.30 where 1 is a perfect forecast. Its own earlier pace gives +0.68, and beside it no gain from the other whale is seen (a share up to about 0.15 stays possible, says #2310). We do not question that.
 
-But a whale might show one spacing from the front and another from the side. Then one whale that turned would count as two, and its own steady pace would look like a link between whales. Both pages name this doubt and leave it open. The closest checks: reading a track from every other click gives the same spacing in 99.8% (#2310, which says that this does not test a turned whale), and inside the Gulf surely different whales of one recording share a course (#2311). That is about course and not pace.
+But a whale might show one spacing from the front and another from the side. Then one whale that turned would count as two, and its own steady pace would look like a link between whales. Both pages name this doubt and leave it open. Since then @abarsegov has tested it within one track ([below](#a-test-by-the-author-of-2310-one-track-cut-in-two)). The closest checks: reading a track from every other click gives the same spacing in 99.8% (#2310, which says that this does not test a turned whale), and inside the Gulf surely different whales of one recording share a course (#2311). That is about course and not pace.
 
 ## The test
 
@@ -64,7 +64,7 @@ With the stricter anchor the lower end of "at least" is +0.13 in 2023, below the
 
 ## A test by the author of #2310: one track cut in two
 
-After this page @abarsegov [tested](https://github.com/DenisSergeevitch/whales2human/pull/2671#issuecomment-8042761453) the turn itself. The track of one whale is cut in two, and the parts are judged as if they were two tracks. The [plan](https://github.com/abarsegov/whales2human/blob/475cec12403/experiments/turned/plan.md) is theirs. We counted again from their table with our own program ([output](../../experiments/surely-other/parts.txt)) and get the same numbers.
+After this page @abarsegov [tested](https://github.com/DenisSergeevitch/whales2human/pull/2671#issuecomment-8042761453) the turn itself. The track of one whale is cut in two, and the parts are judged as if they were two tracks. The [plan](https://github.com/abarsegov/whales2human/blob/475cec12403/experiments/turned/plan.md) is theirs. We counted again from their table with our own program ([output](../../experiments/surely-other/parts.txt)) and get the same counts. The intervals differ by 0.1 at most.
 
 | | Read as one | Read as two | Two for each one |
 | --- | ---: | ---: | ---: |
@@ -73,9 +73,9 @@ After this page @abarsegov [tested](https://github.com/DenisSergeevitch/whales2h
 | Quietest and loudest third | 242 | 2 | 0.8% (0.0 to 2.2) |
 | the same, entrance only | 136 | 1 | 0.7% (0.0 to 2.5) |
 
-By their count a quarter of the link needs 9.9%, half of it 19.6%. **So a spacing that changes within minutes does not make half of the link.** At the entrance alone a quarter is only just not excluded.
+By their count a quarter of the link needs 9.9%, half of it 19.6%. **So a spacing that changes within minutes does not make half of the link.** At the entrance alone a quarter is only just not excluded by time (upper end 10.3%), and excluded by loudness.
 
-**It does not clear the link, and they say so too.** The parts lie 3.3 minutes apart, 6.2 at most. The pairs of the link lie 12 to 90 minutes apart, and in that time a whale can turn much further. Their own output has the nearest thing to it: lone whales on nearly the same bearing in the next recording, 20 minutes later. Under 6 degrees 125 pairs are read as one and 21 as two, 17%. Some of the 21 are second whales. From 12 to 25 degrees, where most are, there are 24 in a band twice as wide. How many are left cannot be said, so at 20 minutes the question stays open.
+**It does not clear the link, and they say so too.** The parts lie 3.3 minutes apart, 6.2 at most. The pairs of the link lie 12 to 90 minutes apart, and in that time a whale can turn much further. Their own output has the nearest thing to it: lone whales on nearly the same bearing in the next recording, 20 minutes later. Under 6 degrees 125 pairs are read as one and 21 as two, 17%. Some of the 21 are second whales. From 12 to 25 degrees, where most pairs are other whales and which their plan takes for comparison, 24 are read as two in a band twice as wide. From 6 to 12 degrees, a band as wide as the first, it is 16. So roughly 5 to 10 of the 21 may be one whale read as two, 4% to 8% with a wide margin, against the mark of 9.9%. At 20 minutes the question stays open.
 
 ## Tried to break it
 
@@ -113,6 +113,6 @@ Named in the plan, no vote:
 - **No contact.** Two whales that hunt in one place at one hour may click alike without hearing each other.
 - **The course of #2311** was not scored.
 
-**What would decide it:** one male followed while it turns, by a tag or on a recorder that runs without gaps, with the spacing read from each side. A test by direction would need a tracker that can keep two whales on one bearing. For the link itself: a new season at the entrance, with the hour of the day and loudness taken out by a rule written first.
+**What would decide it:** one male followed while it turns, over 12 to 90 minutes and not only within one track, by a tag or on a recorder that runs without gaps, with the spacing read from each side. A test by direction would need a tracker that can keep two whales on one bearing. For the link itself: a new season at the entrance, with the hour of the day and loudness taken out by a rule written first.
 
 [Commands](../../experiments/README.md#surely-another-whale) · [Sources](../../SOURCES.md#s-aeon-aeon-recordings)
