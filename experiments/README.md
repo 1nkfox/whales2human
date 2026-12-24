@@ -2169,6 +2169,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2319 · Alternating peaks depend on the assumed crop boundaries](id-nameclock.md)
 
+[T-2326 · Delay ordering does not consistently beat level on matched peaks](id-delayreplica.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-2312 · Whole-component selection lost balanced support](id-namewindow.md)
