@@ -16,7 +16,7 @@ Compare consecutive switches after an unambiguous question with both moves in th
 
 The gap columns separately average the class means. The contrast averages the within-cell log ratios, so dividing the displayed means gives a different quantity. The planned boundary was log(1.10) = 0.0953. The end-clock interval excludes zero but includes that boundary. The onset interval includes both zero and the boundary. The interval for the difference includes zero. The planned verdict is inconclusive.
 
-In the duration strata, onset and end contrasts were 0.166 [0.051, 0.293] and 0.414 [0.045, 0.791] on 248 answers and 107 controls. In the local-pace strata they were 0.171 [0.006, 0.347] and 0.438 [0.098, 0.774] on 342 answers and 117 controls. Only the secondary pace-adjusted end-clock estimate cleared the practical threshold. Its paired difference from onset was 0.267 [−0.102, 0.587].
+In the duration strata, onset and end contrasts were 0.166 [0.051, 0.293] and 0.414 [0.045, 0.791] on 248 answers and 107 controls. In the local-pace strata they were 0.171 [0.006, 0.347] and 0.438 [0.098, 0.774] on 342 answers and 117 controls. The frozen secondary pace-adjusted end-clock lower bound was 0.0978, just above the 0.0953 boundary. Its paired difference from onset was 0.267 [−0.102, 0.587]. The threshold crossing depends on the bootstrap draw. A reviewer reported a lower bound near 0.093 with a different seed and 50,000 draws. Our post hoc reconstruction obtained 0.0947 with 50,000 draws and seed 20261224. The original intervals and primary verdict stand. [Review](https://github.com/DenisSergeevitch/whales2human/pull/2385#pullrequestreview-6489822402).
 
 Across all 128 dialogues, 1,642 answers and 144 cross-game switches passed the transition screens before dropping cells lacking one class. Overlap excluded 528 answers and 109 controls. The open-gap speech screen excluded another 10 and 3. There were no endpoint touches in either class. A further 1,084 answers and 14 controls lacked a comparison in their cell. The final 95 cells cover 71 dialogues. Of 26,956 adjacent pairs before eligibility, six pairs touched tied start groups, 8,227 stayed with one speaker, two exceeded 30 s, and 14,563 lacked an eligible question. Transaction membership removed 636, game question status removed 493, and 593 same-game switches lacked a unique answer. No entire dialogue was rejected. The untimed stage-one inventory counted top-level games only. The frozen test follows direct references in nested games too.
 
@@ -45,7 +45,7 @@ For all human moves, the pooled mean same-speaker / different-speaker onset gap 
 
 On the seven S01 development dates the descriptive ratios were 2.133 on 826 same-role and 1,497 different-role gaps and 1.352 on 826 and 875 non-overlapping gaps. These are annotation-role changes on a tag's clock. S01 has no corresponding answer labels, continuous annotation coverage or independently established arrival at another whale. [#2379](https://github.com/DenisSergeevitch/whales2human/pull/2379) asks a separate direct whale-clock question. The human result leaves the original whale conclusion in place.
 
-Map Task coders could hear timing when assigning games. In a shared task a switch assigned to a different game can still reflect interaction. Questions, instructions and listener feedback can all change local speech rate, and the measurements describe annotated moves in this task. A separate conversation corpus with independently coded links and a more balanced set of cross-game switches would narrow the clock comparison.
+Map Task coders could hear timing when assigning games. The reviewer identified 66 of the 130 retained cross-game controls as questions. The recount finds the same 25 `check`, 22 `query_yn` and 19 `query_w` moves. Many could be clarifying responses within the shared task. The comparison distinguishes annotated same-game answers from different-game moves that can still respond to the preceding speech. Question type, instructions and listener feedback can all affect local speech rate. A separate conversation corpus with independently coded links and a more balanced set of cross-game switches would narrow the clock comparison. [Review](https://github.com/DenisSergeevitch/whales2human/pull/2385#pullrequestreview-6489822402).
 
 ## Replay
 
@@ -56,4 +56,8 @@ python -I -X utf8 experiments/turn-speed-human/run.py MAP_TASK_ZIP S01_CSV
 python -I -X utf8 experiments/turn-speed-human/check.py MAP_TASK_ZIP S01_CSV
 ```
 
-The second program independently traverses XML with a DOM reader, uses rational timestamps and checks 558/130, all three main effects and intervals, the class means, quartet omission ranges and both S01 ratios. The analysis implements the committed rules without post-score changes. No extra dependencies or manual selections are required.
+The second program independently traverses XML with a DOM reader, uses rational timestamps and checks 558/130, all three main effects and intervals, the class means, quartet omission ranges and both S01 ratios. The scorer implements the committed rules. The independent checker covers the primary comparisons and does not check the secondary pace-adjusted interval. The post hoc script recounts the labels of controls retained in primary mixed cells and separately computes the grouped pace-adjusted end contrast and its bootstrap intervals. It uses the frozen candidate extractor and requires only the Map Task archive.
+
+```sh
+python -I -X utf8 experiments/turn-speed-human/review.py MAP_TASK_ZIP
+```
