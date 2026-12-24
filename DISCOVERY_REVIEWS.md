@@ -1863,6 +1863,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1407](https://github.com/DenisSergeevitch/whales2human/pull/1407). No discovery changed. [T-1407](theories/failed/id-unknown.md) The false naming rate exceeded 10%.*
 
+*Reviewed 2026-12-23 in [#2120](https://github.com/DenisSergeevitch/whales2human/pull/2120). No discovery changed. [T-2120](theories/failed/id-peakratios.md) The small gain without shared audio fell below the earlier-window control.*
+
 *Reviewed 2026-12-22 in [#1510](https://github.com/DenisSergeevitch/whales2human/pull/1510). No discovery changed. [T-1510](theories/failed/id-response.md) The 10% stability requirement failed.*
 
 *Reviewed 2026-12-22 in [#1395](https://github.com/DenisSergeevitch/whales2human/pull/1395). No discovery changed. [T-1395](theories/failed/id-waveform.md) No reliable gain for these features.*
@@ -3518,4 +3520,6 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 2026-12-23 · @ERuban · [#2108](https://github.com/DenisSergeevitch/whales2human/pull/2108). No discovery changed. The [fixed shift rule](experiments/floor-transfer/README.md#what-the-failed-forecast-leaves-open) lost to history. That comparison does not exclude an effect within turn order. The bounds describe constrained exchanges of recorded waits, not listener behavior.
 2026-12-23 · [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) · Qualifies one finding, and the progress bar is unchanged. [Three tags point the wrong way](discoveries/compass-repair.md): [231 programs](experiments/compass-audit/README.md) were run on repaired records. No further verdict changes under both repairs. Five depend on which sensor is wrong: T-921, T-936 and the second score of T-1428 change if it is the magnetometer, T-945 and T-1614 if it is the accelerometer. An [exploratory test with tagged companions](experiments/compass-audit/README.md#which-sensor-the-companions-say-the-accelerometer) by @ponikarovskii points to the accelerometer. Then the first three stay and T-945 is open instead of retired. T-1614 cannot claim its pass, because the shared course that it tests chose the sensor. The README row says so.
 
+
+2026-12-23 · [#2121](https://github.com/DenisSergeevitch/whales2human/pull/2121) · No discovery changed. The [quiet-direction audit](theories/failed/quiet-sectors.md) reused selected pairs and missed faint planted trains. It cannot establish a response by an identified whale. The progress bar stays unchanged.
 2026-12-24 · [#2528](https://github.com/DenisSergeevitch/whales2human/pull/2528) · No discovery changed and the progress bar is unchanged. [A companion's head start](theories/failed/head-start.md): at a whale's first hunting click, how long its companion has already been clicking does not predict a shorter hunt (+0.012 min per min, −0.033 to +0.087, p .69 and .68, 12 reused dates). Exploratory. It concerns echolocation, and hearing was not measured.

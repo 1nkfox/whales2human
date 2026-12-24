@@ -1449,6 +1449,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
+[T-2120 · Relative delays among three separated peaks](id-peakratios.md)
+
 [T-1510 · Sensitivity to passband changes](id-response.md)
 
 [T-1395 · Spectral shape and catalogue ID](id-waveform.md)
@@ -47088,6 +47090,24 @@ python -I experiments/pace-instability/check.py
 Expect 4,008 active windows, 1,895 recipient times and mean squared
 error 0.63796732 to 0.64667970. Prior track support leaves 2,006
 windows at 1,012 recipient times.
+
+## Earlier clicks in an apparently quiet direction
+
+[T-2121](../theories/failed/quiet-sectors.md) · [Plan](quiet-sectors/plan.md)
+· [Raw audio replay, input hashes and checks](quiet-sectors/README.md)
+· [S2121Q](../SOURCES.md#s2121q-quiet-sectors).
+
+With NumPy, recompute the counts from the included tables.
+
+```sh
+python3 -I experiments/quiet-sectors/summary.py
+python3 -I experiments/quiet-sectors/summary.py --implants
+python3 -I experiments/quiet-sectors/summary.py --steered
+```
+
+Expect 1/52 vs 0.14286 from rotated directions. The original rule
+recovered 0/171 quiet implants. A post hoc search with joint steering
+found 5/52 vs 0.95202 and recovered 10/171.
 
 ## A companion's head start
 

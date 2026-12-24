@@ -1144,6 +1144,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @alitsvin · [#1683](https://github.com/DenisSergeevitch/whales2human/pull/1683) | [T-1683](theories/failed/id-rolecontrol.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Reuse #1511 simultaneous pairs of type 1+1+3 for two adult labels. |
 | 2026-12-22 | @alitsvin · [#1754](https://github.com/DenisSergeevitch/whales2human/pull/1754) | [T-1754](theories/failed/id-pooledlag.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Compare disjoint training labels and dates on 231 aligned clips then 13 later absences. |
 | 2026-12-22 | @alitsvin · [#1407](https://github.com/DenisSergeevitch/whales2human/pull/1407) | [T-1407](theories/failed/id-unknown.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Remove each target from training and test abstention on the #1399 sample. |
+| 2026-12-23 | @alitsvin · [#2120](https://github.com/DenisSergeevitch/whales2human/pull/2120) | [T-2120](theories/failed/id-peakratios.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), Paradise et al. and DSWP [S07](#s07-wham-clips). Compare three separated delays at #1399 anchors with the #1802 cost. |
 | 2026-12-22 | @alitsvin · [#1510](https://github.com/DenisSergeevitch/whales2human/pull/1510) | [T-1510](theories/failed/id-response.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Keep click anchors and fitted coefficients fixed on six dates. |
 | 2026-12-22 | @alitsvin · [#1395](https://github.com/DenisSergeevitch/whales2human/pull/1395) | [T-1395](theories/failed/id-waveform.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Match mono clips to the catalogue and compare timing and spectral models on held-out dates. |
 | 2026-12-22 | @alitsvin · [#1648](https://github.com/DenisSergeevitch/whales2human/pull/1648) | [T-1648](theories/failed/id-delayfusion.md) | Reuse UNH and JASCO via NOAA [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [SAONP](#saonp-adeon-presence). Combine SAV acoustic evidence with BLE delay flags. |
@@ -1967,6 +1968,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-23 | @Waland2 · [#2082](https://github.com/DenisSergeevitch/whales2human/pull/2082) | [T-2082 · Clicks before a buzz](theories/failed/before-buzz.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) (Marques, DSWP and 3S teams, f35af43) for elapsed click times and depths on 140a/b and 241a/b, and [S160W](#s160w-norway-2019-paired-tags) (Wensveen et al., 0a36e4c) for 241a/b tag IDs, UTC minutes and baseline masks. [Pinned files](experiments/pressure-time.sha256). Rebuild [#2061’s comparison](https://github.com/kateryna-che/whales2human/blob/a0cfd7b21df7cedc7009310ccf1e62ce1b02a3a6/experiments/towards-buzz/heard-plan.md), date when shared runs become recognizable and forecast tagged depth. Local analysis only, no source rows. |
 | 2026-12-23 | @alexalexalex333000-ctrl with Codex · [#2083](https://github.com/DenisSergeevitch/whales2human/pull/2083) | [T-1943 weighting audit](experiments/unanswered-turn/balance.md) | Reweighted only [#1943](https://github.com/DenisSergeevitch/whales2human/pull/1943) [POST HOC 4 episode summaries](experiments/unanswered-turn/check-output.txt) by @aklto from [S19A](#s19a-retagged-deployment) (Assayag et al., DSWP) and [S06](#s06-depth-and-posture) v2 (Jacobs et al.). No new data or raw files. |
 | 2026-12-23 | @alexalexalex333000-ctrl with Codex · [#2086](https://github.com/DenisSergeevitch/whales2human/pull/2086) | [T-2086 · Size of a rate change](theories/failed/pace-instability.md) | Reused @meowfield's [T-1429](theories/failed/california-rate-coupling.md) derived pairs JSONL and files/rows TSV at 4ba6d7d26 from NOAA SWFSC [S285P](#s285p-pascal-recordings) and [S279A](#s279a-california-current-audio). Rebuilt 6 s counts and prior support, grouped neighbours and tested unsigned changes across surveys. No raw audio or new material. |
+| 2026-12-23 | @karasunokami · [#2121](https://github.com/DenisSergeevitch/whales2human/pull/2121) | [T-2121 · Earlier clicks in a quiet direction](theories/failed/quiet-sectors.md) | [S2121Q](#s2121q-quiet-sectors) and [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). Checked five T-2069 inputs and 90 NOAA objects. Reconstructed arrivals in 72 shared recordings, rotated bearings, planted copies in memory and remeasured delays. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -8750,4 +8752,38 @@ redistributed.
   and [CINMS-C](https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2015/products/detections/dclde_2015_cinms-c_annotations_hf_dev/data/CINMS-C.csv)
   `61d7bb8372eaa8e7782635bfb37503452fd4252c794650e002e407ccc7d4ed49`.
   [Five dates overlap #1425, zero shared audio files](experiments/harp-clock/README.md#selection-audit).
+
+## S2121Q Quiet sectors
+
+For [T-2121](theories/failed/quiet-sectors.md), accessed 23 December 2026.
+Credit **University of New Hampshire and JASCO Applied Sciences** for
+collecting and releasing the recordings and NOAA National Centers for
+Environmental Information for archiving them.
+
+- *ADEON Raw Passive Acoustic Data* (2020), [DOI 10.25921/0ysj-0c90](https://doi.org/10.25921/0ysj-0c90).
+  Reuse [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive).
+  We used 47 recordings from 13 deployments, 65 FLAC files.
+- *AEON Raw Passive Acoustic Data* (2025), [DOI 10.25921/3xxc-dy12](https://doi.org/10.25921/3xxc-dy12).
+  We used 25 recordings from five deployments, 22 FLAC and three WAV
+  files. Credit @yesetsissenov for identifying AEON in [#1675](https://github.com/DenisSergeevitch/whales2human/pull/1675).
+- [Full object keys, generations, sizes and SHA-256](experiments/quiet-sectors/audio.csv)
+  in the NOAA public bucket `noaa-passive-bioacoustic` and [all shared
+  recordings, dates and channel coverage](experiments/quiet-sectors/recordings.csv).
+  The selected files span 30 June 2018 to 11 October 2024. See the
+  [reuse notes](experiments/quiet-sectors/README.md#reuse-and-timing-of-decisions)
+  for overlaps in earlier checksums and wider screening lists.
+- Credit @abarsegov for the [direction detector](experiments/adeon/lander.py),
+  array calibrations, event labels and inventory in
+  [T-2069, revision 3d66ba7b6](https://github.com/abarsegov/whales2human/tree/3d66ba7b632cdf8edec0ebebfaef5a85e1ab4c07/experiments/start-stop)
+  ([source record S-AEONS](https://github.com/abarsegov/whales2human/blob/3d66ba7b632cdf8edec0ebebfaef5a85e1ab4c07/SOURCES.md#s-aeons-adeon-and-aeon-starts-and-stops)).
+  [Five checked input hashes](experiments/quiet-sectors/inputs.sha256).
+  Credit @lwroo for the [20–55 second recount](https://github.com/DenisSergeevitch/whales2human/pull/2069#issuecomment-7989617432).
+  We replayed the selected sectors from the four channels, searched
+  for earlier trains, tested sensitivity by adding short excerpts in
+  memory and checked arrival times separately. All dates are reused.
+- NOAA requests citation and supplies the data without warranty.
+  We found no separate redistribution licence on the archive pages.
+  Consult the original records for current terms. The [repository
+  licence](LICENSE) applies to contributor work. No audio, synthetic
+  audio or third-party tables are redistributed here.
 
