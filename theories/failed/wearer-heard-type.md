@@ -2,7 +2,7 @@
 
 **Retire this cue, with a power limit.** Holding out whole groups of connected wearers and dates, adding the heard coda's type to the wearer's own last type made the forecast of the wearer's next type slightly **worse**: **−0.0286 bits** per opportunity pooled (−0.0522 averaged over groups), against a shuffle that matched or beat it in **62%** of 2,000 tries (p = 0.619). The frozen verdict is `FAIL`. With only 155 opportunities and the full frozen rule, the test finds a planted 20% copy rate 49% of the time and a 10% one 7% of the time. Only post hoc rates of 30% and 40% are found 88% and 98% of the time. It rules out copying near or above 30%, not weaker copying.
 
-**Checked again on 24 December 2026:** with faulty input removed the verdict is still `FAIL`, at −0.002 bits. The 30% above came from a power figure. A [direct limit](#corrected-input-and-a-limit-on-copying) now supports it: copying above about 22% is excluded, or 32% if the wearer's own habit is not taken out.
+**Checked again on 24 December 2026:** with faulty input removed the verdict is still `FAIL`, at −0.002 bits. The 30% above came from a power figure. A [direct limit](#corrected-input-and-a-limit-on-copying) now supports it: copying above about 22% is excluded, or about 30% if the wearer's own habit is not taken out.
 
 @cheack with Claude Code · [PR #1443](https://github.com/DenisSergeevitch/whales2human/pull/1443) · [Frozen plan](../../experiments/wearer-heard-type-plan.md) · [Replay](../../experiments/README.md#t-1443) · Exploratory: every date is spent or development ([register](../../tools/encounters.csv)).
 
@@ -63,9 +63,10 @@ Two things were wrong or weak on this page. Faults of the table became known aft
 | H shuffled among cases with the same | X = H | Expected | p | Copy rate, 95% upper limit | Without any one group |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **tag and P (planned as primary)** | 79 | 74.7 | .073 | **22%** | 20 to 28% |
-| tag only | 79 | 65.6 | < .001 | 32% | 26 to 34% |
+| tag only | 79 | 65.6 | < .001 | about 30%, first printed as 32% | 27 to 34% |
 
-- **The sentence "excludes 30%" stands by the planned rule,** also without any one group. In the second reading, where the wearer's habit of repeating itself passes for copying, 30% is not excluded.
+- **The sentence "excludes 30%" stands by the planned rule,** also without any one group. In the second reading, where the wearer's habit of repeating itself passes for copying, 30% sits right at the limit.
+- **Corrected after an audit.** @siriusfreak [rebuilt the count and the limit](https://github.com/DenisSergeevitch/whales2human/pull/2709) with their own program, confirmed the planned limit and found that the second one hangs on the seed: their run gave 30% where ours gave 32%. With 200,000 planted tables for each rate in place of 2,000 the second limit is 30.1% and the planned one 21.1%, 18 to 27% without any one group ([output](../../experiments/heard-type-audit/steady.txt)). We had written that the second reading does not exclude 30%. That said more than the numbers allow.
 - **The small excess is no sign of copying.** After the score we put a coda that *began after* X in the place of H. It matches X as often: 76 of 133 cases, against 75 for the coda heard before (excess +1.8 and +3.1). Whales in one exchange share their types. The wearer cannot have chosen X from a coda that had not begun, though the later caller may have copied X.
 - **The room for a listener effect is small.** Only in 65 of the 145 cases does the heard type differ from the wearer's own last one. In 10 of these the wearer went over to the heard type.
 - **The limit is for these eight groups.** Cases of one tag are treated as independent, and they are not quite. The limit speaks about copying of the *type* of the last heard coda within 20 s, and not about other ways to use a call.
