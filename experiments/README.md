@@ -228,6 +228,19 @@ See the [brief reply replay](../theories/current/backchannel.md#coverage-and-rep
 
 
 See the [replay and review checks for T-2230](../theories/failed/restart-pace.md#replay). At the planned 10% weight, the cue improved on shared history on one of six dates and on B alone on two.
+
+## T-2415 · Coda impact on active echolocation
+
+[Result](../theories/failed/coda-echolocation-pause.md) · [Frozen plan](coda-echolocation-pause/plan.md) · [Scorer](coda-echolocation-pause/score.py) · [Independent checker](coda-echolocation-pause/check.py). Place the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) CSV as `S19A.csv`, [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `clall.txt`, and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in an external directory `$D`. Both programs verify all three SHA-256 digests before scoring. Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
+
+```sh
+python3 -I experiments/coda-echolocation-pause/score.py --self-test
+python3 -I experiments/coda-echolocation-pause/score.py --data-dir "$D" --json-out "$D/t2415.json"
+python3 -I experiments/coda-echolocation-pause/check.py --data-dir "$D" --compare-json "$D/t2415.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, 36 events across 7 dates and 11 bouts, P1 pause excess `−0.0741` (0/36 vs 10.8% controls, exact *p* = 1.0000), P2 log-ICI pace excess `+0.0277` (exact *p* = 0.2891), tiers `{1: 17, 2: 9, 3: 9, 4: 1}`, 16 cross-tag shared-click flags, and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
 ## Frequency shifts on echo-verified tracks
 
 [T-2099 results](../theories/failed/echo-spectrum.md) · [plan](echo-spectrum/plan.md).
@@ -5325,6 +5338,27 @@ No manual labels or downloaded code required.
 ## T02 · Three openings and movement
 
 [Plan](ordered-motion/plan.md) · [Replay and results](../theories/failed/ordered-motion.md#replay). Expect 579 and 189 windows. O vs U .07709 vs .07707 then .07635 vs .07629 m/s. Rebuild forecasts independently and check alternative tag views. [Design sensitivity](ordered-motion/resolution.py) is post-score.
+
+## Predicting another spectrum
+
+[Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
+[Result](../theories/failed/prefix-spectrum.md).
+From [S62R](../SOURCES.md#s62r-remote-codas) obtain all 33 WAV/XLS
+pairs under D/Remote/ following the [file list](remote-shortage-files.tsv).
+Both commands verify the 66 [hashes](paired-opening.sha256).
+Use Python 3.12.10, NumPy 2.5.1, SciPy 1.18.1, SoundFile 0.14.0 and
+xlrd 2.0.2 as tested. Use new output paths.
+
+```sh
+python -I experiments/prefix_spectrum.py "$D" "$D/forward.csv"
+python -I experiments/reverse_spectrum.py "$D" "$D/reverse.csv"
+```
+
+Expect 105 and 57 measured forecasts, errors 50.1754 to 47.8830
+and 48.0314 to 47.0135. On common files forward minus backward
+gains are +.1536 and −1.0035 dB². The later replacements number
+25 and eight. To reproduce the pre-correction version run the
+first command in a separate checkout of 297aae0f9.
 
 ## Two-buoy pace test
 
@@ -48998,6 +49032,36 @@ python -I experiments/identity_near_check.py "$D/pacific_coda_data.csv" "$D/Figu
 ```
 
 Expect **r −0.499, one-sided 0.0409, two-sided 0.0720**, **1.41% near and 1.95% far, one-sided p 0.2167** and **difference −0.422, one-sided 0.0911**. The second program also prints 1.68% and 1.45% with every repertoire counted once, and 26 of 32 types that meet the rule. `--power` finds a halving in 67% of worlds. It takes about three minutes, the rest up to a minute each.
+
+## Tilt after a break in search clicks
+
+[T-429 · #2413](../theories/failed/restart-tilt.md) · [Plan](restart-tilt-plan.md) · [Program](restart_tilt.py)
+
+Use Python 3.11+ with NumPy and SciPy (tested with 3.12.10, 2.5.1 and 1.18.1).
+Keep the original files outside the repository. Set `D` to their parent directory.
+
+1. Obtain `clall.txt` under Related Files in the Marques [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+   Keep the original bytes. The [reader](pace_transfer.py) checks the SHA-256 and prints counts for other tags it knows. Only the ten below enter this score.
+2. From Jacobs et al. [S06 v2](../SOURCES.md#s06-depth-and-posture) put the ten
+   `prh10.mat` files for sw14_119a/b, sw15_061b/c, sw15_078a/b, sw15_090a/b and
+   sw15_091a/b in `$D/S06`. The program checks the [SHA-256 list](after-tagging/inputs.sha256)
+   for these files.
+3. For the post hoc check the script verifies the [S1821W](../SOURCES.md#s1821w-wear-estimates)
+   wear estimates already in [deployments.csv](behaviour-labels/deployments.csv)
+   after normalizing line endings to LF.
+
+```sh
+python -I experiments/restart_tilt.py "$D/clall.txt" "$D/S06"
+```
+
+Expect 228, 235, 87, 365 and 312 matched pairs. Equal-date squared error
+on restarts rises from 0.11492038 to 0.12547830. Removing later marks
+preserves 2,454 feature vectors. The stricter copy screen and −1 and +1 s
+clock shifts give 1,101, 1,220 and 1,218 pairs. The program prints the
+largest miss and gain on each date by the seventh mark's source row.
+The last block flags three original decisions beyond estimated wear on
+both tags and rebuilds the comparison with a 30 s inward buffer.
+Expect 1,225 matches and squared errors of 0.11467830 and 0.12522954.
 
 ## T-1827 Descent beat
 
