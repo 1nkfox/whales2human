@@ -87,3 +87,11 @@ The first report names a gap: 282 numbers stand in a quote and never stood on th
 Every *misquote* and *not found* is read a second time from both full pages.
 
 **Prediction 6:** at most five of the 161 are misquotes or not found.
+
+## Part 5, added 2026-12-24 before any of its sentences was read for it
+
+Part 2 drew 300 of 1,122 sentences and found two out of date. A list for the authors should be complete, so the other 822 are read too, at the same commit `b27cca952`. This includes further sentences for a pair of pages that part 2 already had.
+
+**Reading:** in groups by the quoted page. First its correction notes, then all sentences that point to it. The marks are those of part 2. If a note could touch a sentence, the page itself is read, and every *stale* is read a second time from both full pages.
+
+**Prediction 7:** 2 to 10 of the 822 are stale. **Prediction 8:** at most one of these carries a conclusion that does not survive.
