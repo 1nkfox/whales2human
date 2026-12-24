@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-2691 known-caller dive](known-caller-dive/plan.md) · Plan only; no candidate data or replay command yet. New-data access and identity/clock/coverage checks are pending. T-1667's 48-date sensitivity estimate is a caution for a different endpoint; this plan requires its own power simulation before held-out scoring.
+
 [Replay the four-second phase forecast](../theories/current/phase-history.md#replay) on 18 SADEON files.
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
