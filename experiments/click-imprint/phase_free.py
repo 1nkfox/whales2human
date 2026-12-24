@@ -27,6 +27,7 @@ def read(table, folder):
     raw = loadmat(sensor, variable_names=["A", "fs"], squeeze_me=True)
     assert raw["fs"] == 10 and raw["A"].shape[1] == 3
     rows = []
+    flags = []
     with open(table) as f:
         for row in csv.DictReader(f):
             if row["Tag"] != "sw106a":
@@ -37,7 +38,10 @@ def read(table, folder):
                 assert dt >= 0
                 times.append(times[-1] + dt)
             assert times[0] >= 0 and times[-1].is_finite() and row["REC"]
+            if 307680 <= times[0] and times[-1] < 313920:
+                flags.append(int(Decimal(row["Focal"])))
             rows.append((row["REC"], times))
+    print("rise, marked focal / total", sum(flags), len(flags))
     return rows, raw["A"].astype(float)
 
 
@@ -92,6 +96,7 @@ def masks(rows, start, stop, ascent):
         for i, code in enumerate(sorted({k for k, _ in selected}), 1):
             subsets[f"omit-{i}"] = [(k, t) for k, t in selected if k != code]
         subsets["inner"] = kept(120)
+        print("inner REC count", len({rec for rec, _ in subsets["inner"]}))
         subsets["onsets"] = selected
     centres = {}
     for key, codas in subsets.items():
@@ -167,3 +172,7 @@ if __name__ == "__main__":
     calls, acceleration = read(*sys.argv[1:])
     run(acceleration, calls, 9925, 30598)
     run(acceleration, calls, 30720, 31440, True)
+
+    strict = [(rec, t) for rec, t in calls if all(a < b for a, b in zip(t, t[1:]))]
+    print("after excluding zero gaps, rows removed", len(calls) - len(strict))
+    run(acceleration, strict, 30720, 31440, True)

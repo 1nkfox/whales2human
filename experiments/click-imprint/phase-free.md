@@ -1,6 +1,6 @@
 # A coda check during a likely free ascent
 
-[Plan](phase-free-plan.md) at `9c0c4d9c2` · [T-2648](../../discoveries/click-imprint.md) · 24 Dec 2026 · @gulldan with OpenAI Codex · one previously used recording
+[Plan](phase-free-plan.md) at `2667653f4` · [T-2648](../../discoveries/click-imprint.md) · 24 Dec 2026 · @gulldan with OpenAI Codex · one previously used recording
 
 **No peak at the marked clicks during the likely free ascent.** There was a peak during presumed wear. This fails to provide the planned counterexample to a need for contact with the body. It cannot show that contact is necessary.
 
@@ -21,6 +21,8 @@ Measure short changes in acceleration by the length of the second difference, sc
 - Offsets of −0.2, −0.1, +0.1 and +0.2 s give C = +0.0420, +0.0479, +0.0169 and +0.0072 during ascent. During presumed wear +0.2 s gives +0.5465, above the unshifted value. The rank excludes these close shifts. Neither the clock nor a zero-lag maximum is established.
 - Close marks matter. In the ascent, 101 of 245 distinct samples also have a marked sample half a second later. Unit pulses with no background retained 18.4% of the summed contrast of isolated pulses in each interval. Superposition, repeated samples and the half-second subtraction all contribute.
 - **Sensitivity differed.** At 14 displaced positions, the full ascent rule detected 82 of 84 planted trains across six signed directions and 0 of 14 without planting. This meets the 67 and 1 limits. During presumed wear the simpler peak rule returned only 15 of 84 with plants and 2 of 14 without. The two backgrounds and amplitudes differ. Pulse heights were one interval-specific median second difference, 0.00270 during ascent and 0.00629 during presumed wear in file units. Neither setting calibrates a real acoustic vibration.
+
+A post-score [quality check](phase-free-plan.md#24-dec-2026--quality-check-after-seeing-the-scores) found a zero interval and a mismatch between count and duration on CSV line 3313. Its repeated time counts once for E but twice for planted pulses. The unmodified calculation above follows the first 24 intervals. Excluding the entire questionable coda leaves 42 codas, 336 marks and 235 distinct samples, C = −0.0191, rank 615/763, and 82/84 planted detections.
 
 A true coincidence after verified release could occur through water, vibration, electrical pickup or annotation bias. The lack of a peak here could also reflect lower received levels, changing geometry, timing error, loss of coupling or the choice of a steady interval. The two intervals cannot identify the origin of the earlier signal.
 

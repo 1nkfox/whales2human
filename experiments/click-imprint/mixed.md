@@ -1,0 +1,54 @@
+# Which recorder listed the clicks in a mixed stream?
+
+[T-2648](../../discoveries/click-imprint.md) · @gulldan with OpenAI Codex · 24 December 2026 · exploratory on the five previously used paired dates
+
+**Once the two lists were mixed, rhythm and acceleration recovered the list for 61.86% of marks, against 49.72% when the sensors were shifted.** Acceleration used separately for each mark got just 52.00%. A correct answer means recovering a file label. It can include a click made by a third animal, a copy or an echo.
+
+## What the decoder knew
+
+We took the [original paired data](plan.md#same-five-records-no-reserved-dates), aligned clocks and removed the list labels before choosing any 30-second windows. Times became integer milliseconds on a single clock. The two published lists supplied the times. This task starts with recorded marks, after detection and clock calibration. We did not separate voices from raw audio.
+
+We calibrated both accelerometers on the **same mixed stream** on the other half of their recording. We looked for the shape of a small change around the marks that repeated less often 17 seconds earlier and later. Then we searched for two streams with smoothly changing gaps that also fit those patterns. The [plan](windows-plan.md) specifies the exact tradeoff. The algorithm received no examples of who made a sound and no target number of marks per stream. This retrospective comparison needs the whole window. The recorded device identities become the answer key after sorting.
+
+| Date and pair | Windows | Score / marks | Rhythm with acceleration | Mean at ±17 s | One mark alone | Keep rhythm groups fixed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-29 · 119a/b | 252 | 17,995 / 28,662 | 62.78% | 49.29% | 51.51% | 59.46% |
+| 2015-03-02 · 061b/c | 288 | 19,566 / 30,697 | 63.74% | 51.68% | 52.21% | 61.69% |
+| 2015-03-31 · 090a/b | 374 | 19,769 / 37,571 | 52.62% | 49.88% | 50.73% | 52.64% |
+| 2015-04-01 · 091a/b | 300 | 21,586 / 29,275 | 73.74% | 48.43% | 54.88% | 71.24% |
+| 2015-03-19 · 078a/b | 113 | 6,951 / 12,318 | 56.43% | 49.33% | 50.66% | 54.47% |
+| **Pooled counts, equal-date rates** | **1,327** | **85,867 / 138,523** | **61.86%** | **49.72%** | **52.00%** | **59.90%** |
+
+We scored 85,739 marks correctly and 52,528 incorrectly, with 256 coincident marks at half credit. Date advantages ranged from 2.74 to 25.31 percentage points. One of 32 sign flips of whole-date advantages did as well, assuming exchangeability. The five dates can involve [the same animals](../../SOURCES.md#which-recordings-overlap). Marks in a train are strongly dependent. Joining 090 and 091 gives 61.53%. Leaving out each date gives a lead of 8.85–14.49 points over displacements. Removing 091 drops accuracy to 58.89%. Our 60% gate applied to the overall estimate, the omission gate to the lead over displacements.
+
+## Where the sorting breaks down
+
+* **Eligibility.** Of 4,814 whole windows counted from zero, 3 crossed the skip guard, 562 failed wear limits, 10 met pressure flags, 25 crossed the split guard and 1,488 had fewer than 20 marks. This left 2,726 calibration windows. For evaluation, 161 were too short by count, 105 by span, 912 had too few closely spaced marks, and 221 admitted no valid path. All five dates supplied both training halves. On 078 only late windows qualified for testing. The 36 early calibration windows there required no regular train on the second list. That is why this analysis covers a date the original paired forecast could not fully score.
+* **Copies and timing.** Removing the 47 windows with a five-mark match after unblinding left 83,274 / 133,957 and 62.05% against 49.70%. This screen misses some copies. Restricting the full analysis to early fitting and late testing gave 48,093 / 77,381 and 62.68% against 50.67%. The retrospective clock estimates and attachment bounds still use other information. No new date was held back for confirmation.
+* **The two-stream model is wrong in many windows.** Every selected window had both labels. In **628 of 1,327**, at least one list itself violated the permitted spacing. Even a perfect sensor could not reproduce that assignment with these rules. At 4,530 seconds on 119, the first eligible window, only 26 of 76 marks got credit. Faster clicking, breaks, missed detections or mixed sources may defeat the proposed streams.
+* **Grouping versus naming.** If we let the answer key exchange the two stream names in each window, rhythm alone gets 82.35% and the joint model 81.58%. These are upper bounds for the respective partitions. Without that exchange, timing alone gets 48.27% with a largely arbitrary choice of which stream starts first. A stronger timing comparison learns from the actual labels which list tends to be slower. It gets 57.60% with the timing groups, giving half credit on 078 for insufficient training. On 061 it gets **70.75%**, beating the joint model.
+
+## Can the sensors simply name two fixed groups?
+
+After seeing the joint result we [fixed the groups](orientation-plan.md) using only the timing and asked acceleration to choose their names once per window. **This failed both targets.** Its 59.901% fell short of 60% and beat supervised pace by 2.30 points, short of five. The apparent gain becomes only 0.31 points on late windows, 61.44% vs 61.13%. Removing possible copies gives 60.07%, which does not change the decision. With the true list paths inside the gap limits the fixed-group result is 61.79%, outside them 57.64%.
+
+The ordinary clock ranked first against 322 common displacements of one to 17 seconds. Ranks by date were 1, 1, 19, 1 and 23. These shifts are correlated. Moving both sensors by −0.2 or +0.2 seconds gave 43.47% or 42.22%. Timing and the applied clock matter. This is no estimate of sound travel or response delay.
+
+## Review and replay
+
+[Source instructions and exact versions](README.md#inputs-and-commands) · [Window output](windows.txt) · [Fixed-group output](orientation.txt) · [Separate control on a rising tag](phase-free.md)
+
+After obtaining the paired inputs from the parent replay, run from the repo root. No visual decisions or model downloads.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+for program in windows orientation
+do
+  uv run --no-project --python 3.12 --with numpy==2.2.6 --with scipy==1.15.3 \
+    python -I "experiments/click-imprint/$program.py" "$D/S429C/clall.txt" "$D/S06"
+done
+```
+
+The [joint plan](windows-plan.md) followed exploratory work on pairs preselected for 48 regular marks per list. That earlier screen used the labels to build balanced examples. It also exposed a potential shortcut through the decimal precision of clocks. Here both list times are rounded before integer offsets, with no original strings or floats available to the decoder. All results above use the new window screen. The joint, fixed-group and [rising-tag plans](phase-free-plan.md) were each committed locally before their respective scores and carried into this PR in separate commits. Other exploratory checks were not reserved evidence.
+
+A second implementation reconstructed windows from the pinned files, checked short prefixes by exhaustive enumeration, and reproduced the five dates' joint, single-mark, shifted, trained-pace and fixed-group scores. It also exposed a disagreement in **counting identical partitions** between joint and fixed sorting. We found 817 and 814, respectively, if one compares the raw paths up to a whole exchange. Assignments of two marks at precisely the same millisecond can swap because of floating-point addition order. Fixing each such pair to 0 then 1 before comparing gives **815** in both implementations. Allowing any swap within identical times gives **847**. All these marks always get half credit. None of the reported hits changed. These are independent calculations on the same observations.
