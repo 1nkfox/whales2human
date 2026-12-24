@@ -8708,6 +8708,41 @@ integer opening thresholds, a fixed list of candidate layer numbers
 and a search over all later starts agreed on all short counts,
 transition counts, switch totals, median ratios and successor totals.
 
+## Whose past foretells the pace
+
+[Page](../discoveries/own-pace.md). Plans: [pace](who/plan.md), [sizes](who/sizes-plan.md), [inside the Gulf](who/inside-plan.md). **Without the audio**, three minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/who
+python3 who.py score 2022
+python3 who.py score 2023 2024
+python3 sizes.py 2023 2024
+python3 after.py 2023 2024
+python3 break.py 2023 2024
+python3 recount.py 2023 2024                                            # after the review, with what rule 4 can tell
+python3 figure.py who.png
+```
+
+The second command is the planned test. Expect another whale's pace alone **+0.25 (+0.02 to +0.45)** and next to the own past **-0.05 (-0.21 to +0.15)** ([output](who/test.txt)). The third is the planned test of the sizes, +3.7 points (-4.4 to +11.5), not confirmed.
+
+The six recorders inside the Gulf, planned too ([output](who/inside-test.txt)). Expect another whale's pace alone at **-0.08 (-0.37 to +0.21)**, which fails the second rule:
+
+```sh
+python3 who.py score georges2022 georges2023 georges2024 jordan2023 wilkinson2024 basin2023
+python3 sizes.py georges2022 georges2023 georges2024 jordan2023 wilkinson2024 basin2023
+```
+
+**From the audio.** The clicks and tracks of [the pace in the Gulf of Maine](#click-pace-in-the-gulf-of-maine) are needed first, in one folder per recorder. This streams the audio of the three seasons, in 40 minutes on four cores:
+
+```sh
+D="$HOME/whales2human-inputs/aeon"
+python3 pull.py "$D/spacing2023" "$D/aeon1700" ../aeon/pace.csv        # 2022: aeon1511 with sides-pace.csv, 2024: aeon1370 with last-pace.csv
+python3 who.py table 2023-peaks.csv "$D/spacing2023"
+python3 reading.py "$D/spacing2023"                                    # how often noise misleads us
+```
+
+No step needs a manual decision.
+
 ## Duet history
 
 [Plan](duet-history-plan.md) · [Results and bounds](../theories/failed/duet-history.md).
@@ -31929,6 +31964,33 @@ Excerpts unchanged by every shift cancel in that fraction.
 ## Third-click risk and the missing test date
 
 [T-1301](../theories/failed/risk-availability.md) · [Plan](risk-availability/plan.md) · [Replay and controls](risk-availability/README.md). Using the [S01 file above](#start-with-one-file), run `python3 -IB experiments/risk-availability/quick.py "$D/S01/sperm-whale-dialogues.csv"` with Python 3.11+ and no extra packages. The step saves .003156 Brier on six dates, .005247 when only 12 May drops out and .005321 on the alternate five-date panel.
+
+## Course inside the Gulf of Maine
+
+[Page](../discoveries/gulf-course.md). Plans: [first](aeon/inner-plan.md), [second](aeon/course-plan.md), [tide](tide/plan.md). **Without the audio**, three minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/aeon
+python3 inner.py inner-tracks.csv.gz inner-pace.csv
+python3 inner.py course-tracks.csv.gz course-pace.csv
+python3 inner_after.py course-tracks.csv.gz course-pace.csv
+python3 inner_tide.py inner-tracks.csv.gz
+python3 inner_days.py inner-tracks.csv.gz
+cd ../tide
+E="../aeon/sides-tracks.csv.gz ../aeon/tracks.csv.gz ../aeon/last-tracks.csv.gz"
+G="../aeon/inner-tracks.csv.gz ../aeon/course-tracks.csv.gz"
+python3 carried.py plant tides.json $E
+python3 carried.py score tides.json $E
+python3 carried.py score tides-necofs.json $E
+python3 carried.py score tides-necofs-bottom.json $E
+python3 reads.py tides.json $E --gulf $G
+python3 inside.py $G $E
+python3 phases.py phases.png $E --gulf $G
+```
+
+The first two commands are the planned tests of the course. Expect **+0.37 (0.24 to 0.56)** ([output](aeon/inner.txt)), then +0.16 from 22 pairs on two days, **no verdict** ([output](aeon/course.txt)). `inner_days.py` compares with whales of the same day in other recordings, expect a mean of +0.206 and p .023 ([output](aeon/inner-days.txt)). The whales of other days in the planned test are drawn from all five recorders together. Drawn within each recorder, none of 2,000 draws comes as high either, as @siriusfreak found. `carried.py score tides.json` is the planned test of the tide. Expect whales **0.8 hours before the model (0.1 to 1.4)** and p 0.0000, none of 2,000 draws or p .0005, for the smaller tides ([output](tide/score.txt), [planted](tide/plant.txt)). For all eight recorders inside the Gulf give `inner.py` both pairs of tables ([output](aeon/course-all.txt)). Other outputs: [checks](aeon/course-after.txt), [planted tides inside](aeon/inner-tide.txt), second model [in the middle](tide/score-necofs.txt) and [near the floor](tide/score-necofs-bottom.txt), [strength and likeness without the tide](tide/reads.txt), [each recorder](tide/inside.txt), [days apart](tide/phases.txt).
+
+**From the audio**: as for [click pace in the Gulf](#click-pace-in-the-gulf-of-maine), with `aeon4/aeon_aeon4_amar679`, `aeon3/aeon_aeon3_amar509` and `aeon3-geb/aeon_aeon3-geb_amar501`, the last with `flat.py track`. **The currents**, some 2 GB read and not kept, with h5py: `python3 water.py read series.npz`, `python3 water.py fit series.npz tides.json`, `python3 depths.py series.npz`, `python3 second_model.py read necofs.npz` and `python3 second_model.py fit necofs.npz tides.json`. No step needs a manual decision.
 
 ## Risk from the previous coda
 
