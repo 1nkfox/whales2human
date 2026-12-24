@@ -98,7 +98,7 @@ def main(table, folder):
     }
     clicks = source.next_click.read(table, aliases.values())
     scores, all_rows = {}, []
-    print("Hits: original order against reversal, -17, +17, magnetometer")
+    print("Each triple: true, -17, +17. Sensors: A, M, length of M, direction of M")
     for day in DAYS:
         rates = []
         for tag in day:
@@ -112,8 +112,15 @@ def main(table, folder):
             if min(len(early), len(late)) < 20:
                 print("  abstain")
                 continue
-            a, m = [compare(raw[key], rate, early, late) for key in ("A", "M")]
-            rows = np.column_stack([a, m[:, 0]])
+            m = raw["M"]
+            strength = np.linalg.norm(m, axis=1, keepdims=True)
+            assert np.all(strength > 0)
+            rows = np.column_stack(
+                [
+                    compare(x, rate, early, late)
+                    for x in (raw["A"], m, strength, m / strength)
+                ]
+            )
             misses = np.flatnonzero(rows[:, 0] == 0) + 1
             print(
                 "  hits",
@@ -132,16 +139,19 @@ def main(table, folder):
     print("pooled hits", rows.sum(0), "of", len(rows))
     x = np.array(list(scores.values()))
     print("equal date", x.mean(0))
-    diff = x[:, 0] - x[:, 1:3].mean(1)
-    print("above shifts", (diff > 0).sum(), "of", len(x))
+    by_sensor = x.reshape(len(x), 4, 3)
+    diff = by_sensor[:, :, 0] - by_sensor[:, :, 1:].mean(2)
+    print("above shifts", (diff > 0).sum(0), "of", len(x))
     print("without each", (x.sum(0) - x) / (len(x) - 1))
-    null = [np.mean(diff * signs) for signs in product((-1, 1), repeat=len(x))]
-    print("date flips", np.sum(null >= diff.mean()), "of", len(null))
+    null = np.array(
+        [(diff.T * signs).mean(1) for signs in product((-1, 1), repeat=len(x))]
+    )
+    print("date flips", np.sum(null >= null[-1], axis=0), "of", len(null))
     both = [v for k, v in scores.items() if k in ("sw16_133", "sw16_134")]
     if len(both) == 2:
         print("May together", (x.sum(0) - np.mean(both, 0)) / (len(x) - 1))
 
 
 if __name__ == "__main__":
-    np.set_printoptions(precision=8, linewidth=120)
+    np.set_printoptions(precision=8, linewidth=180)
     main(*sys.argv[1:])

@@ -188,13 +188,14 @@ def vector(d, t, rate=10):
     f = (at - i)[:, :, None, None]
     x = d[ix] * (1 - f) + d[ix + 1] * f
     assert ix.min() >= 0 and ix.max() + 1 < len(d) and np.isfinite(x).all()
-    return unit(x.reshape(len(SHIFTS), len(t), 15)).mean(1)
+    return unit(x.reshape(len(SHIFTS), len(t), -1)).mean(1)
 
 
 def template(v):
     x = v[:, 0] - v[:, 1:3].mean(1)
     cov = np.cov(x.T, bias=True)
-    cov += np.eye(15) * (0.1 * cov.trace() / 15)
+    size = x.shape[1]
+    cov += np.eye(size) * (0.1 * cov.trace() / size)
     w = np.linalg.solve(cov, x.mean(0))
     assert w @ cov @ w > 0
     return w / np.sqrt(w @ cov @ w)
