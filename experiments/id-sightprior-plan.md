@@ -33,4 +33,4 @@ by both weights, without losing more gated hits than errors removed.
 This assumes prompt previous-day labels and cannot verify real-time
 availability, annotation independence or caller identity.
 
-Run `../inputs/env/bin/python -IB experiments/id_sightprior.py ../inputs`.
+Run `python3 -IB experiments/id_sightprior.py ../inputs`.

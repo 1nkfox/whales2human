@@ -1,6 +1,6 @@
 # Prior unit photos lose 42 forced hits despite a gain by day
 
-[Plan c5cb09f26](id-sightprior-plan.md) · [Code](id_sightprior.py) · [Photo dates and members](id-sightprior-dates.csv) · [Query cells](id-sightprior-cells.csv) · [Rates and counts](id-sightprior-summary.csv)
+[Plan 6894a0432](id-sightprior-plan.md) · [Code](id_sightprior.py) · [Photo dates and members](id-sightprior-dates.csv) · [Query cells](id-sightprior-cells.csv) · [Rates and counts](id-sightprior-summary.csv)
 
 The previous photo list fails the planned two-weight test on the
 same 2,676 named calls as sightfilter. With equal test dates forced
@@ -61,4 +61,4 @@ inform the original catalogue labels. This retrospective replay
 on Gero and colleagues' recordings and Konrad and colleagues'
 photographs cannot validate real-time identification.
 
-Run `../inputs/env/bin/python -IB experiments/id_sightprior.py ../inputs`.
+Run `python3 -IB experiments/id_sightprior.py ../inputs`.

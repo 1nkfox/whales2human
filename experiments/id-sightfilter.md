@@ -54,6 +54,8 @@ agreement with those labels cannot verify a source independently
 or establish a prospective name cue. The result conditions on
 supplied unit, type and availability of a name.
 
+[Prior photographs](id-sightprior.md) use the latest strictly earlier sighting day with a previously known unit member. Forced hits fall from 898 to 856 even though date-balanced accuracy rises from 36.18% to 39.37%. The fixed gate gives 87 correct and 67 wrong. Of 180 avoided errors, 176 come from abstaining with fewer than two candidates.
+
 ## Replay
 
 From the repository root use Python 3.11 with openpyxl. Provide Sharma et al. and DSWP's [S01](../SOURCES.md#s01-dominica-dialogues) at `../inputs/S01/DominicaCodas.csv` and the [S1663B](../SOURCES.md#s1663b-dominica-photographs) workbook from Konrad et al. at `../inputs/independentset/photo.xlsx`. The script checks both hashes. It regenerates the two CSV tables. Check with `git diff --exit-code -- 'experiments/id-sightfilter-*.csv'` after running.
