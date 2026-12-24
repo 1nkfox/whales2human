@@ -535,6 +535,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1857](https://github.com/DenisSergeevitch/whales2human/pull/1857). No discovery changed and the progress bar is unchanged. A [table of click trains](experiments/adeon-trains/README.md) from 624 ADEON recordings is added for others to use, with the [pulse spacing](experiments/adeon-spacing/README.md) of 942 trains. They test no prediction.*
 
+*Reviewed 2026-12-24 in [#2591](https://github.com/DenisSergeevitch/whales2human/pull/2591) (@eugeneasib). No discovery changed. [T-2591](theories/current/echo-image-constraint.md) At 5 degrees, 244/264 repeat links shared a bearing versus 14/264 period-matched rivals. Both single-receiver delays admit multiple ranges. Useful constraint only.*
+
 *Reviewed 2026-12-22 in [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479). No discovery changed and the progress bar is unchanged. [First and last calls of a day](theories/failed/greeting.md) are not shown to be of a special type. The last three are rarer in both seas, but the result depends on how untyped calls are counted, so it stays open. More repeats at the end of Pacific days did not repeat in the Mediterranean.*
 
 2026-12-23 · @SeiOkami · [#2347](https://github.com/DenisSergeevitch/whales2human/pull/2347) · No discovery changed. The [T-1420 dive-boundary audit](experiments/dive-boundary-feasibility/README.md) found 21 shorter mark gaps whose endpoint depths preclude a shallow visit under the stated speed bound. The acoustic partition and original ascent result retain their own scope.
