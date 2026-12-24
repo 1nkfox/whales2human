@@ -2,7 +2,7 @@
 
 @sergey-nechaev with Claude Code (Opus 5.6) · 24 December 2026 · [#2403](https://github.com/DenisSergeevitch/whales2human/pull/2403) · [Plan](plan.md), pushed in [`4c77c969f`](https://github.com/sergey-nechaev/whales2human/commit/4c77c969f) before any run
 
-**Two verdicts change by the studies' own rules, and both get worse: dive-depth (T-428) and the shallow companion (T-509).** The first turns on a single dive that its record does not finish. Two more studies sit on their limit. In [S06](../../SOURCES.md#s06-depth-and-posture) 25 of the 27 records run on after the tag had come off the whale, for 58.8 of 253.1 hours. We ran the published commands again on records that end there. Of 462 programs that we could test, **209 (45%) give another output or stop**. Most differences are small. [W02](../../discoveries/dive.md), the main forecast of this project, keeps its 42 of 45.
+**Two verdicts change by the studies' own rules, and both get worse: dive-depth (T-428) and the shallow companion (T-509).** The first turns on a single dive that its record does not finish. In two more studies one planned run no longer passes, each time narrowly. A third verdict changes in [T-2019](#studies-after-the-audited-version), merged since. In [S06](../../SOURCES.md#s06-depth-and-posture) 25 of the 27 records run on after the tag had come off the whale, for 58.8 of 253.1 hours. We ran the published commands again on records that end there. Of 462 programs that we could test, **209 (45%) give another output or stop**. Most differences are small. [W02](../../discoveries/dive.md), the main forecast of this project, keeps its 42 of 45.
 
 This checks our records. It says nothing new about whales.
 
@@ -38,12 +38,12 @@ The study keeps 104 dives. In 13 of them the tag let go 15 to 41 minutes after t
 
 The seven lost forecasts have 061c as the companion, 22,560 to 22,920 s into its record. This tag had let go before 21,860 s at 195 m, risen for 11 minutes and lay at the surface. @Waland2 [found this rise](../shallow-search/README.md#was-the-tag-still-attached) after the score, published the same −.0014 without the seven, and left the first score in place. The table of T-1632 now confirms that the tag was off.
 
-## On their limit
+## One planned run no longer passes
 
 | Study | As published | Records end with the tag |
 | --- | --- | --- |
 | [Even step](../../theories/current/scan-step.md) T-1894, second plan | slope −0.57, p .003, "holds" | −0.38, p .043, "between the two" by its rule. All of it comes from 3 of the 508 windows, in the last minute of 106b. If the records end 47 to 117 s later, where the tags start to float, it holds: −0.52, p .007. The first plan does not change |
-| [Next move](../../theories/current/next-move.md) T-1577, planned run | p .023, limit .025 | p .027, and .024 to .027 with ten times as many draws. The corrected run of that page stays at p .001 |
+| [Next move](../../theories/current/next-move.md) T-1577, planned run | p .023, limit .025, passes | p .027, so it no longer passes. With ten times as many draws p is .024 to .027. The corrected run of that page stays at p .001 |
 
 **We do not count T-50.** Its [gain](../../theories/current/offset.md) goes from +1.16 to −0.03 ms only if the calls of those hours are left out too, and its plan would then retire the rule. The six lost pairs are calls near 106a after its tag had come off. They are real calls, and the page claims nothing about the wearer.
 
@@ -57,7 +57,7 @@ The seven lost forecasts have 061c as the companion, 22,560 to 22,920 s into its
 | [Chorus](../../theories/current/chorus-dive.md) T-474 | A dive after 6 of 15 all-`1+1+3` bouts and 19 of 70 others | 6 of 14 and 19 of 69 |
 | [Listener map](../../theories/current/listener-map.md) T-1667 | "A second program gives p = .38 for these 27 cells" | p = .002, all in one cell: a deep whale changes its depth less in the minute after another whale's coda (−4 → −12 m). The second program had learned from 191 moments when the caller's tag was adrift. The planned program gives this cell a \|z\| of 2.0, and its map needs 3.45 |
 
-**Corrected by their owners in open PRs.** @Danikanik has T-1434, T-1528, T-1577, T-1593 and T-1667 in [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407), first with 16 records cut and since [`3c8ee16c3`](https://github.com/DenisSergeevitch/whales2human/commit/3c8ee16c363f3dd94508cfff9e656146fb1d7ec4) with all 25. Where we ran the same command we get the same numbers. @boris-timofeenko ran 26 programs of their own with all 25 records cut in [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) at [`9d685c7a4`](https://github.com/DenisSergeevitch/whales2human/commit/9d685c7a4ee6e1589fb5bb7270d2daa0862ebd0f), and no main verdict changes. The second plan of T-1894 was not among them.
+**Corrected by their owners in open PRs.** @Danikanik has T-1434, T-1528, T-1577, T-1593 and T-1667 in [#2407](https://github.com/DenisSergeevitch/whales2human/pull/2407), at [`a53839633`](https://github.com/DenisSergeevitch/whales2human/commit/a53839633ab002598cba592a13b4f4f0458dd45c) with all 25 records cut. It says there too that the planned run of T-1577 no longer passes. Where we ran the same command we get the same numbers. @boris-timofeenko ran 26 programs of their own with all 25 records cut in [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) at [`9d685c7a4`](https://github.com/DenisSergeevitch/whales2human/commit/9d685c7a4ee6e1589fb5bb7270d2daa0862ebd0f), and no main verdict changes. The second plan of T-1894 was not among them.
 
 ## What was run
 
@@ -99,13 +99,22 @@ We ran the 56 again with only those 16 records cut. 33 then print the same, so o
 
 **Our guess** was that at least half of the programs give another output and that two to six studies change their verdict. The second part holds, just. The first holds for the pass we planned (80%) and fails for the records alone (45%).
 
+## Studies after the audited version
+
+The audit ran on `main` at `9973cf3e2`. We looked at later studies only in part, so this is not a full list.
+
+**One more verdict changes by its own rule: [T-2019](../../theories/current/terminal-censoring.md)** by @SeiOkami, merged on 24 December. It asks whether up to 300 s missing at the end of a record can hide the last return to the surface. Its plan needs one lost return, and an end at least a second off when the last sample is taken for it. The second held before. On whole records none of 189 cuts loses a return, because the tag lies at the surface for at least 20 minutes after it. On records that end with the tag, 3 of 20 profiles lose theirs with a cut of 300 s: 114a, 090a and 103a, where it comes 208, 279 and 152 s before the end. A second program of ours finds the same three. We put a note on the page.
+
+**[#2047](https://github.com/DenisSergeevitch/whales2human/pull/2047) by the same owner, still open, could be scored.** Its plan needs five stays at the surface that end near the edge of a record. Whole records have none, and the release flags of W02 give one. Records that end with the tag give six, on five dates that all have complete stays too. We did not score them.
+
 ## Limits
 
 - **147 programs with a command and 142 without one are untested.** The hours can matter there too.
 - **The times have a margin.** For 17 tags the still rise starts 47 to 117 s after the time in the table. We ran the studies named above, all but T-1577 and T-50, once more with the later end. Only T-1894 moves.
 - A tag that slides on the whale or comes off at the surface leaves less of a trace. For six tags our second rule says nothing about the time.
 - 431 of the 462 programs also open a record that begins before the tag was on the whale, 6.6 hours in seven records. We changed nothing there.
-- Programs merged after `9973cf3e2` were not run. Tables made earlier from S06 stay as they were.
+- **A lost dive is not always an error.** A program that asks for the end of every dive drops the last one, even if the moment it measures came before the tag let go. [T-1623](../../theories/failed/sonar-wait.md) by @kateryna-che, merged after the audited version, loses 11 of its 114 dives that way, and one of its p values goes from .037 to .17. But in nine of the 11 the sonar had started 2.5 to 36 minutes before the tag came off, and in the other two it was off for longer than the ten minutes that the plan counts. Its numbers are right as they stand. We checked this for the five studies whose sentence changes: there the lost cases do depend on time after the tag had come off.
+- Later programs were run only in part. Tables made earlier from S06 stay as they were.
 - The same output does not show that a study is right.
 
 **Next step.** New work on S06 should end each record at `off_whale_s` of [deployments.csv](../behaviour-labels/deployments.csv), with 3,220 s for 115b and 13,510 s for 134a ([why](plan.md#the-times)). `inside.py` runs any program that way without a change to it.
