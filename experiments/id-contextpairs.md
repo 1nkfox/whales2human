@@ -1,0 +1,22 @@
+# Single late pairs favor shape only with caller 5562 included
+
+[Plan 4b0e2aa3e](id-contextpairs-plan.md) · [Code](id_contextpairs.py) · [Cells](id-contextpairs-cells.csv) · [Dates, pairs and omissions](id-contextpairs-summary.csv) · [Replay and catalogue check](id-contextpairs.txt)
+
+On 12 later dates the paired assignment matches **70.19% by relative intervals versus 62.65% by duration**. Removing 5562 reverses the order to 62.95% versus 65.90%. Shape exceeds half after every single ID or date omission. The shape advantage ranges from −2.94 to +14.98 points across ID omissions and +2.05 to +13.02 across date omissions. Equal weighting of the 11 ID pairs gives 72.29% versus 64.06%.
+
+| S24G type | Date-pair cells | ID pairs | Later dates | Shape | Duration |
+|---|---:|---:|---:|---:|---:|
+|1+1+3|31|7|9|61.94%|67.74%|
+|5R1|8|3|3|94.02%|45.88%|
+|6D|1|1|1|100%|66.67%|
+|7I|1|1|1|100%|100%|
+|9I|1|1|1|0%|50%|
+
+All 5R1 cells come from U. Six reuse 5562 and 6058. Each comparison gives the two labels, same unit, count and type on both dates, with exactly one later call from each ID. We enumerate possible later calls and assign both to earlier mean templates by minimum total squared distance. The 9,736 combinations draw on 618 distinct calls across 42 cells. Cells are averaged within later date, then dates equally. Shared calls, labels and dates preclude treating combinations as independent. Holding dates in common controls additive day shifts but cannot establish biological identity or independence from recording conditions.
+
+**Novelty and overlap.** [Duet](../theories/failed/duet.md) sampled late singles within a short recording window. [#1201](id-verification.md) used complete bundles. Averaging the late calls on this full panel gives 67.16% versus 59.23%. With at least two calls per ID per date and dates two days apart, singles give 68.79% versus 57.09% and pooled targets give 58.63% versus 53.15%. A post hoc replay of #1201 on S01 recovers 58.63% versus 47.88%. The same 33 comparisons contain 571 [S24G](../SOURCES.md#s24g-identity-cues) versus 539 S01 calls. Five pooled duration decisions change. For example, 5561 has 26 versus 17 matching calls on February 3, 2005 and 6058 has 16 versus 15 on February 11, 2010. The catalogues reuse recordings.
+
+```sh
+../inputs/env/bin/python -IB experiments/id_contextpairs.py ../inputs | diff - experiments/id-contextpairs.txt
+git diff --exit-code -- 'experiments/id-contextpairs-*.csv'
+```
