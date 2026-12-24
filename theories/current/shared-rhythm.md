@@ -13,6 +13,8 @@ Moving the pause cutoff from 2.0 to 2.2 seconds on S19A alone sends us back to [
 
 ## Evidence on shared rhythm
 
+[Four-call alternation under ambiguous caller credits](../../experiments/credit-consistent-alternation/results.md) had a positive lower bound across 67 windows when dates were weighted equally. On omitting 1 April 2015 or combining it with 31 March, an admissible caller assignment erased the excess. @SeiOkami [#2517](https://github.com/DenisSergeevitch/whales2human/pull/2517).
+
 [A surprising fifth click](../failed/fifth-uncertainty.md) gave little warning of when another role's fifth click would be hard to time. The fixed adjustment lost to uniform rescaling on both sets of reused dates. @venglov ([#2367](https://github.com/DenisSergeevitch/whales2human/pull/2367)).
 
 [Opening speedup before the last gap](../../experiments/final-gap-bend/results.md) had zero cases with both a stretched caller ending and a shortening in the apparent wearer's opening. Among five shortenings with unstretched endings, four finished before the last mark and only three before the penultimate mark. The remaining case could already have followed elapsed time in the final gap. @SeiOkami [#1738](https://github.com/DenisSergeevitch/whales2human/pull/1738).
@@ -212,6 +214,8 @@ most 3/5 and 23/30 on the two qualifying dates, below 80% on each.
 2. Freeze the [form definitions](../../discoveries/paired-starts.md#how-often-did-both-change) and the prediction time. Use the earlier calls and, at most, the first click of the first new call. Keep the second caller's return hidden.
 3. Forecast the next positive return from that caller's own last interval and recent trend. Compare a model that also knows the first caller's pace and pause. Specify a baseline for shared changes in activity.
 4. Score timing error and the actual joint pattern separately. Rotate whole outcomes within comparable stretches. Publish denominators, ordinary repeats, missed entries and uncertain assignments. Resolve missing clicks on the waveform without dropping mistakes.
+
+**How to set the chance level, a caution from another species.** Not evidence about sperm whales. In [male dolphins that call in turn](dolphin-pop-tempo.md) ([#2526](https://github.com/DenisSergeevitch/whales2human/pull/2526)), unrelated trains picked because they fit together already agree in tempo, r = 0.69 to 0.87. When you compare the tempos of alternating callers, use pairs that also alternate as the chance level.
 
 A [two-tag check](two-tag-order.md) found one close pair that passed its source screen. If the first marks are direct arrivals, the second call began before click two. The [May audio replay](two-tag-order.md#replay-on-20-may-2018) had no qualifying pair. In a separate exploratory comparison, anticipating the previous opening gap barely changed next-start error. Neither test settles the joint switch to a split five.
 
