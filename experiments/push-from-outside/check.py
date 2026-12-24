@@ -188,4 +188,5 @@ def excess2(x, m):
     return excess(x, range(len(x)), m)
 
 
-main()
+if __name__ == '__main__':
+    main()
