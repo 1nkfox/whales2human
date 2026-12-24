@@ -160,6 +160,7 @@ def opportunities(tracks, shift, strict):
     for d, day in enumerate(DAYS):
         rows = []
         loss = Counter()
+        gap_audit = set()
         for a, b in permutations(sorted(k for k in tracks if k.startswith(day)), 2):
             A, B = tracks[a], tracks[b]
             X, Y = A.marks + shift * S, B.marks
@@ -170,17 +171,27 @@ def opportunities(tracks, shift, strict):
                     loss["uncovered"] += 1
                     continue
                 u = A.t[j]
+                a1, a2 = A.counts(j, shift * S)
+                rise = A.z[j - 1] - A.z[j] if j else np.nan
+                gap = a1 >= 10 and a2 == 0 and rise <= 5
+                # Post-score audit. Trace gaps on A before B's eligibility filters.
+                trace = gap and A.age[j] >= 5 and A.z[j] >= 150
+                if trace:
+                    gap_audit.add((a, j))
                 if (
                     min(B.age[i], A.age[j]) < 5
                     or min(A.z[j], B.z[i]) < 150
                     or max(B.z[i - 1], B.z[i - 2]) - B.z[i] > 5
                 ):
                     loss["state"] += 1
+                    if trace:
+                        print("excluded gap", a, b, "B state")
                     continue
-                a1, a2 = A.counts(j, shift * S)
                 b1, b2 = B.counts(i)
                 if min(a1, b1) < 10 or b2 < 5:
                     loss["counts"] += 1
+                    if trace:
+                        print("excluded gap", a, b, "B counts")
                     continue
                 peak, n = shared(
                     X[X.searchsorted(u - M) : X.searchsorted(u)],
@@ -190,9 +201,10 @@ def opportunities(tracks, shift, strict):
                     strict and peak >= 3 and 10 * peak >= n
                 ):
                     loss["copies"] += 1
+                    if trace:
+                        print("excluded gap", a, b, "copies")
                     continue
-                rise = A.z[j - 1] - A.z[j]
-                if rise <= 5 and a2 == 0:
+                if gap:
                     kind = "gap"
                 elif rise >= 30 and a2 >= 5:
                     kind = "climb"
@@ -231,6 +243,7 @@ def opportunities(tracks, shift, strict):
             elif GROUP[d] < 5:
                 bank.append(r)
         print(day, dict(loss), "first", len(seen))
+        print("distinct A gaps", day, len(gap_audit))
     return sorted(bank, key=lambda r: (r.day, r.b, r.time, r.a)), selected
 
 
