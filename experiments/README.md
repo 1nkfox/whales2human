@@ -2105,6 +2105,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2321 · Crop margins add no stable catalogue gain](id-blindpadding.md)
+
 [T-2299 · Joint assignment lost most successes when the mark positions were hidden](id-namejoint.md)
 
 [T-2261 · Completeness ranking retained more exact and more inexact groups](id-gapcontrols.md)

@@ -2066,6 +2066,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2299](https://github.com/DenisSergeevitch/whales2human/pull/2299). No discovery changed. [T-2299](theories/failed/id-namejoint.md) Only three peak sets had the required two matches per name and earlier references. Of 69 issued pairs, 68 lacked support and one split the marks incorrectly.*
 
+*Reviewed 2026-12-23 in [#2321](https://github.com/DenisSergeevitch/whales2human/pull/2321). No discovery changed. [T-2321](theories/failed/id-blindpadding.md) Acoustics ranked 82 of 117 correctly. Only three dates supported rhythm matching. The ten absent queries represent one name on one day.*
+
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
 *Reviewed 2026-12-23 in [#2165](https://github.com/DenisSergeevitch/whales2human/pull/2165). No discovery changed. [T-2165](theories/failed/id-partialstream.md) False continuations exceeded the 10% limit.*
