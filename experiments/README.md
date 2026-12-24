@@ -206,6 +206,23 @@ python3 -I experiments/second-voice/one_recording.py "$T"      # one_recording.t
 
 Expect `355 pairs, 10 dates, sound like one whale 113`, `VERDICT undecided` twice, `tested, sound one: {'two': 19, 'unresolved': 1, 'same': 2}` and, from the review, `1 to 20 ms 130 of 147.3 = 0.88`. Fixed seeds, no manual step. In `after.txt` and `after2.txt` the counts of marks within 20 ms are superseded by part B of the review.
 
+
+## T-2538 Clicks marked for two whales
+
+[Result](../theories/current/double-marks.md) · [plan and later notes](double-marks/plan.md) · [program](double-marks/double_marks.py), [counts](double-marks/counts.txt), [made-up worlds](double-marks/worlds.txt), [score](double-marks/output.txt) · [after the score](double-marks/after.py), [output](double-marks/after.txt) · [review by a second agent](double-marks/check.py), [output](double-marks/check.txt) · [made-up worlds under the first rule](double-marks/worlds-first-rule.txt), kept as a record.
+
+Python 3.11 or newer with `numpy`. `$D` holds `S19A/dswp-2014-2016-retagged-maor-2025.csv` ([S19A](../SOURCES.md#s19a-retagged-deployment)) and `S01/DominicaCodas.csv` ([S01](../SOURCES.md#s01-dominica-dialogues)). The first four commands check both against [wearer-join.sha256](wearer-join.sha256).
+
+```sh
+python3 -I experiments/double-marks/double_marks.py "$D" counts
+python3 -I experiments/double-marks/double_marks.py "$D" worlds      # about 12 minutes on 3 processes
+python3 -I experiments/double-marks/double_marks.py "$D" score       # 10 seconds
+python3 -I experiments/double-marks/after.py "$D"                    # 20 seconds
+python3 -I experiments/double-marks/check.py "$D"                    # about 2 minutes
+```
+
+Expect `repaired, every double mark deleted from both codas 2.41 (2.00 to 2.89) starts 961`, `VERDICT: stands | size: between` and, from the review, `quotient 0.968 | stands, size between`. Fixed seeds, no manual step.
+
 ## T-1416 · Overlap and dive timing
 
 [Replay instructions and result](../theories/failed/overlap-packing.md#scope-and-replay) · [Plan](overlap-packing/plan.md) · [Forecasts](overlap-packing/output.txt). Python and NumPy with the pinned S19A CSV and bundled #1416 table. Expect .825565 → .840256 on 92 shallow anchors.
@@ -50304,6 +50321,23 @@ correction toward the apparent source. The side screen also passed 9/62
 measurable wearer calls. The [replay](contact-direction/REPLAY.md#run)
 includes 17 fixture tests, two calculations from source and ten expected
 files. The track and bearing controls have no paired social call.
+
+## Dolphin buttons
+
+[T-2537](../theories/current/dolphin-buttons.md) · [plan](dolphin-buttons/plan.md) · [program](dolphin-buttons/score.py), its [counts](dolphin-buttons/check.txt), [made-up dolphins](dolphin-buttons/worlds.txt) and [score](dolphin-buttons/score.txt) · [after the score](dolphin-buttons/after.py), [output](dolphin-buttons/after.txt) · [recount by a second agent](dolphin-buttons/check.py), [output](dolphin-buttons/check-review.txt) · [added after its review](dolphin-buttons/revision.py), [output](dolphin-buttons/revision.txt) · [added after two more reviews](dolphin-buttons/after_reviews.py), [output](dolphin-buttons/after_reviews.txt). Python 3.11 or newer, standard library only. Input: the trial table of [S2537K](../SOURCES.md#s2537k-dolphin-button-trials), kept outside this repository.
+
+```sh
+curl -fsSL https://ndownloader.figshare.com/files/26724123 -o "$D/table.csv"
+python3 -I experiments/dolphin-buttons/score.py --check "$D/table.csv"         # = check.txt
+python3 -I experiments/dolphin-buttons/score.py --worlds "$D/table.csv" 1000   # = worlds.txt, about 1 minute
+python3 -I experiments/dolphin-buttons/score.py --score "$D/table.csv"         # = score.txt, seconds
+python3 -I experiments/dolphin-buttons/after.py "$D/table.csv"                 # = after.txt, under 1 minute
+python3 -I experiments/dolphin-buttons/check.py "$D/table.csv"                 # = check-review.txt, about 1 minute
+python3 -I experiments/dolphin-buttons/revision.py "$D/table.csv"              # = revision.txt, seconds
+python3 -I experiments/dolphin-buttons/after_reviews.py "$D/table.csv"         # = after_reviews.txt, seconds
+```
+
+`score.py` stops if the SHA-256 of the table differs. Expect `Q1 same block | 3.14 | 1.87 to 5.29`, `Q3 success against near miss | 2.02 | 1.23 to 3.34` and `VERDICT yes`. The second row of the score, `Q2 | 1.92`, is reported but its reading is withdrawn. Fixed seeds, no manual step.
 
 ## Dive lead
 
