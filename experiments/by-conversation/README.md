@@ -50,7 +50,7 @@ Dates count equally in T-1530, and only two of its 13 dates have files with more
 
 ## Rebuilt from the plans
 
-@YevgeniyMovsesov rebuilt both tests from the plans alone and [reports](https://github.com/DenisSergeevitch/whales2human/pull/2605) the same verdicts. The conversations, the 3,034 codas of T-1530 and the 53.5% on 621 neighbors come out exactly. P1 goes from +.139 to +.128 there and P2 stays at +.110. The grids of T-1530 are not in its plan, so these two are close and not equal.
+@YevgeniyMovsesov rebuilt both tests from the plans alone and [reports](https://github.com/DenisSergeevitch/whales2human/pull/2605) the same verdicts. The conversations, the 3,034 codas of T-1530 and the 53.5% on 621 neighbors come out exactly. P1 goes from +.139 to +.128 there and P2 stays at +.110. The grids of T-1530 were not in its plan, so these two are close and not equal. [They are now](../call-memory-plan.md#added-24-december-after-the-result).
 
 Two choices had to be guessed and are named here:
 
