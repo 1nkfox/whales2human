@@ -1,4 +1,4 @@
-# T-NNNN · One whale's pause, read from the other's: the number .94 does not measure it
+# T-2626 · One whale's pause, read from the other's: the number .94 does not measure it
 
 **Two whales do start their codas nearly together, far more often than two unlinked whales would.** But the correlation of .94 that a public
 notebook prints inside one of two groups of these pairs does not measure it. A mixture model that saw both pauses made the groups, and they
@@ -9,7 +9,7 @@ close still give .91.
 first whale's *previous* pause, does tell something. Where the second whale has a beat of its own, that beat tells more, and with it the first
 whale's pause adds nothing we can detect.
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @solucas1 with Claude Code · design by Claude Fable 5.2, work by
+[#2626](https://github.com/DenisSergeevitch/whales2human/pull/2626) · @solucas1 with Claude Code · design by Claude Fable 5.2, work by
 Claude Opus 5.6 · 24 December 2026 · exploratory, reused recordings · [plan](../../experiments/coda-delay/plan.md), public before the
 score · [how to repeat](../../experiments/README.md#coda-delay) · [changed after review](#changed-after-review)
 
