@@ -414,6 +414,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @weals-theater · [#1892](https://github.com/DenisSergeevitch/whales2human/pull/1892) · No discovery changed. [Linear interpolation reproduced none of 461,842 click depths to a micrometre](theories/failed/pressure-decimals.md). The prediction failed on reused data.
 
+2026-12-23 · @SeiOkami · [#2345](https://github.com/DenisSergeevitch/whales2human/pull/2345) · No discovery changed. [Stereo delay in unmarked tails](theories/current/stereo-tail-steering.md) found a +0.256 direction-sensitive contrast on one reused tag date. Hearing and source paths remain unverified.
+
 *Reviewed 2026-12-22 in [#1471](https://github.com/DenisSergeevitch/whales2human/pull/1471). No discovery changed. A correction gives 223 calls without a place name on three dates to Dominica in the [weekend repeat](theories/failed/weekend.md). Its verdict is the same.*
 
 *Reviewed 2026-12-23 in [#1857](https://github.com/DenisSergeevitch/whales2human/pull/1857). No discovery changed and the progress bar is unchanged. A [table of click trains](experiments/adeon-trains/README.md) from 624 ADEON recordings is added for others to use, with the [pulse spacing](experiments/adeon-spacing/README.md) of 942 trains. They test no prediction.*
