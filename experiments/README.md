@@ -14,6 +14,19 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+## T-2304 follow-up · Two-tag coda listing
+
+[Report](../theories/current/receiver-listing.md) · [Plan and input pins](receiver-listing/plan.md) · [S06 checksums](behaviour-labels/inputs.sha256)
+
+Use the pinned [S19A retag CSV](../SOURCES.md#s19a-retagged-deployment), the eight [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files for 119a/b, 078a/c, 090a/b and 091a/b, and Python with NumPy and SciPy. Keep inputs outside the checkout. The scorer verifies the input hashes.
+
+```sh
+python3 -I experiments/receiver-listing/score.py --s06 "$D/S06" --retag "$D/retag.csv"
+python3 -I experiments/receiver-listing/check.py --s06 "$D/S06" --retag "$D/retag.csv"
+```
+
+Expect 495 sender candidates, 98 listed and 9 unlisted acoustic opportunities, then 11 listed and 0 unlisted after the sensor screen. Expect **0/0/0 matched pairs** across the three encounter groups versus 10 pairs required overall. The independent recount finds zero eligible opposite-class edges even without the moved-tag screen.
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
