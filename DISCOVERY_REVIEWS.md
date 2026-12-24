@@ -4636,3 +4636,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2689](https://github.com/DenisSergeevitch/whales2human/pull/2689) · No discovery changed and the progress bar is unchanged. [Twain matching](theories/failed/twain-matching.md): it is not shown that a humpback matched the timing of calls played to her (−0.17, p = .78, 27 exchanges of one session, exploratory). Matching in the first phase alone stays open. External finding on another species.
 
+2026-12-24 · @NikitaZhidkov · [#2692](https://github.com/DenisSergeevitch/whales2human/pull/2692) · No discovery changed and the progress bar is unchanged. [Ship followers](theories/failed/ship-followers.md): off Alaska a day with sperm whales at a survey ship does not make whales at the next station more likely than place and year do (extra −0.04, range −0.18 to 0.14). This rules out 30 to 40% of the whales being at the ship every day for many days, not looser following or fewer followers. No sound and no named whale is involved.
+

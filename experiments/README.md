@@ -53551,3 +53551,21 @@ python3 experiments/surely-other/parts.py DATA          # 5 s, recount of the cu
 ```
 
 Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [score](surely-other/score.txt), [after](surely-other/after.txt), [bands](surely-other/bands.txt), [parts](surely-other/parts.txt).
+
+## Ship followers
+
+[T-2692](../theories/failed/ship-followers.md) · [plan](ship-followers/plan.md) · [program](ship-followers/follow.py) · output: [schedule](ship-followers/schedule.txt), [made-up whales](ship-followers/selftest.txt), [demo](ship-followers/demo.txt), [score](ship-followers/output.txt) · [after the score](ship-followers/after.py), [output](ship-followers/after.txt) · [runs of stations](ship-followers/runs.py), [output](ship-followers/runs.txt) · [plain percentages](ship-followers/plain.py), [output](ship-followers/plain.txt) · [second count](ship-followers/check.py), [output](ship-followers/check.txt) · reviewer's [count](ship-followers/review_check.py), [output](ship-followers/review_check.txt) and [made-up whales](ship-followers/review_worlds.py), [output](ship-followers/review_worlds.txt) · [without the last years](ship-followers/years.py), [output](ship-followers/years.txt), [rows of 2023 and 2025](ship-followers/stations-2023-2025.csv)
+
+Put the seven cruise reports of [S2692L](../SOURCES.md#s2692l-longline-survey-ship-day-by-day) into `$D/reports` as `2018.pdf` to `2023.pdf` and `2025.pdf`. Python 3.12 or newer, numpy and `pdftotext`. The first command reads 853 MB from NOAA and keeps 1 MB.
+
+```sh
+cd experiments/ship-followers
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+curl -s "https://storage.googleapis.com/nmfs_odp_afsc/ABL/Longline%20Sablefish%20Survey_ID_17218.csv" | python3 -I extract.py "$D/station_rows.csv"
+python3 -I follow.py score "$D/station_rows.csv" "$D/reports"
+python3 -I check.py "$D/station_rows.csv" "$D/reports"
+python3 -I review_check.py "$D/station_rows.csv" "$D/reports"
+```
+
+Expect 888 station-days, 396 with whales, day link −0.042 and `VERDICT: NO`. The two counts at the end need no numpy and give the same number. The other commands are on the [result page](../theories/failed/ship-followers.md#replay).
+
