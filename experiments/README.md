@@ -6818,9 +6818,10 @@ Use Python 3.11.9 and rdata 1.0.0 with the three [pinned ADRIFT tables](adrift-e
 ```sh
 python -I -X utf8 experiments/adrift_effort_edges.py DATA_DIR
 python -I -X utf8 experiments/adrift_effort_edges_check.py DATA_DIR
+python -I -X utf8 experiments/adrift_effort_edges_review.py DATA_DIR
 ```
 
-Expect 108 entrances and 83 exits, a primary contrast of +.023480903 and an inconclusive verdict. Both runs should print the same case SHA-256. The scorer can write a local case table with `--cases FILE`.
+Expect 108 entrances and 83 exits, a primary contrast of +.023480903 and an inconclusive verdict. The scorer and independent check should print the same case SHA-256. The scorer can write a local case table with `--cases FILE`.
 
 ## ADRIFT hours
 
