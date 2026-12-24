@@ -1,4 +1,4 @@
-# T-NEW · A whale that starts to click does not take up the pace of the one already heard, in the Gulf of Mexico
+# T-2719 · A whale that starts to click does not take up the pace of the one already heard, in the Gulf of Mexico
 
 **Not shown, and taking over a tenth of the pace is excluded.** When a sperm whale starts to click while another is already heard, its pace does not move towards the other's in the next minutes more than the other's moves towards its own: **-0.02 (-0.07 to +0.02)**, where +1 means that the newcomer takes over the whole pace. 655 newcomers, 1,764 pairs, 32 days.
 
