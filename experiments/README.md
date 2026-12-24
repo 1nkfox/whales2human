@@ -19359,6 +19359,26 @@ For each year there are three tables: recordings ([2022](slow-listeners/2022-rec
 
 **From the audio**, 600 GB streamed and not kept: `python3 slow.py clicks 2022-recordings.csv "$D/2022"`, then `python3 slow.py table "$D/2022" 2022 2022`. A quick check needs only the recordings with a bout: `python3 slow.py clicks sha256.csv "$D/bouts"`. [`array.json`](slow-listeners/array.json) holds the shape of the three arrays, found from the loud clicks of each year. No step needs a manual decision.
 
+## Answers to slow clicks
+
+[T-2619](../theories/current/slow-click-answers.md) · [plan](slow-answers/plan.md). Does a second male begin slow clicks soon after the first? Python 3.12 with numpy 1.26.4. Inputs are the tables of [T-2038](#slow-clicks-and-hunting-whales), already here. The published numbers are from the first four commands, the correction, the reviewer's count and the exact chance from the last three.
+
+```sh
+cd experiments/slow-answers
+python3 -I answers.py supply
+python3 -I answers.py worlds
+python3 -I answers.py score
+python3 -I check.py
+python3 -I after.py read
+python3 -I after_review.py
+python3 -I review_check.py
+python3 -I exact.py
+```
+
+About a minute each at most. Expect `18 of 56,  15.4 by chance, p 0.251` and `undecided`, then 15.7 in shuffles and 15.5 in the reviewer's count. Outputs: [counts](slow-answers/supply.txt), [made-up whales](slow-answers/worlds.txt), [score](slow-answers/score.txt), [shuffles](slow-answers/check.txt), [after the score](slow-answers/after.txt), [after the review](slow-answers/after_review.txt), [reviewer](slow-answers/review_check.txt), [exact chance](slow-answers/exact.txt), 15.4 to 15.5 under the plan. Seeds are fixed. `answers.py score` writes [the 56 cases](slow-answers/cases.csv) again.
+
+**From the audio**, streamed and not kept, also with scipy 1.15.3, numba 0.61.2 and soundfile 0.13.1: `python3 -I overlap.py overlap.csv 36` (about 5 GB, [table](slow-answers/overlap.csv)) and `python3 -I after.py audio` (about 3 GB, [table](slow-answers/heard.csv)). No step needs a manual decision.
+
 ## T-393 Rhythm at re-entry
 
 [Plan](bridge-plan.md) · [Results](../theories/failed/bridge.md)
