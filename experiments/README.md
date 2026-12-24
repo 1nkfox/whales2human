@@ -1174,6 +1174,134 @@ python3 -I experiments/bearing-loss/run.py
 python3 -I experiments/bearing-loss/check.py
 ```
 
+## Tilt or travel
+
+[T-1955](../theories/failed/tilt-or-travel.md) · [Plan](tilt-or-travel/plan.md)
+· [Support audit](tilt-or-travel/audit-plan.md). From the repository root,
+use Bash and a Python 3.14 virtual environment. Keep the original
+[S01](../SOURCES.md#s01-dominica-dialogues) and 12 native
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files outside the checkout.
+Both scripts verify the [early](inputs.sha256) and [later](recipient-pace.sha256)
+SHA-256 pins. Download URLs come from [the file list](frame-qc/files.tsv).
+
+```bash
+set -eo pipefail
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S06"
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+tr -d '\r' < experiments/frame-qc/files.tsv | grep -E '^sw(14_(106a|114b|119a)|15_(061b|078a|085a|090a|091a|097a|100b)|16_(115b|134a))prh' |
+while IFS=$'\t' read -r name sha bytes first last url; do
+  curl -fLsS --retry 2 "${url/data.mendeley.com/elsevier.digitalcommonsdata.com}" -o "$D/S06/$name"
+done
+python3 -I experiments/tilt-or-travel/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+python3 -I experiments/tilt-or-travel/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+```
+
+Expect 92 training cases and five later cases, all five nose down.
+Mean squared error rises from .283874 to .302311 m². Both scripts print
+S01 line numbers (header 1), outcome and predictions. The first also prints
+input extents, exclusions, controls and 17 nose-up conflicts missing click
+three at issue. No manual matching.
+
+### At click three
+
+[Follow-up](../theories/failed/tilt-or-travel.md#what-if-we-decide-exactly-on-click-three)
+· [Plan](tilt-or-travel/third-plan.md). Keep the environment and files above.
+Add [Assayag et al.'s S19A](../SOURCES.md#s19a-retagged-deployment) and
+the three additional S06 v2 files for 103a and both 133 tags. The two
+programs use the same [pinned hashes](inputs.sha256). Only the first
+program needs 133b for the anonymous check.
+
+```bash
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A.csv"
+tr -d '\r' < experiments/frame-qc/files.tsv | grep -E '^sw16_(103a|133a|133b)prh' |
+while IFS=$'\t' read -r name sha bytes first last url; do
+  curl -fLsS --retry 2 "${url/data.mendeley.com/elsevier.digitalcommonsdata.com}" -o "$D/S06/$name"
+done
+python3 -I experiments/tilt-or-travel/third.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+python3 -I experiments/tilt-or-travel/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+```
+
+Expect 176 training cases, 19 on reused later dates (.188014 to .195694
+m²) and no eligible cases on the two additional labelled dates. The first
+script also reports all 16 anonymous cases, nine clock pairs outside
+those cases, shifted decisions and every earlier missed nose-up line. The case
+columns give tag, CSV line, REC, nose sign (+1 down), gap contrast, wait
+in seconds, movement toward the nose by issue, actual metres and two
+forecasts. No manual matching. For the paired check expect nine full
+matches, four unique openings in both directions and zero conflicts
+at each clock offset. The motion rows use signed depth changes in metres
+(negative for a rise). See [paired results](../theories/failed/tilt-or-travel.md#did-the-nine-paired-series-fail-because-of-competing-marks).
+
+### Remaining rise time
+
+[Result](../theories/failed/rise-duration.md) · [Plan](tilt-or-travel/rise-plan.md).
+Use the same Python environment, S01, S19A and S06 files as for
+[click three](#at-click-three). This test excludes both tags from 12 May
+2016. Only the original 12 S06 sensor files and sw16_103aprh10.mat are
+needed. The two programs check the CSV and MAT hashes. No manual joins.
+
+```bash
+python3 -I experiments/tilt-or-travel/rise.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+python3 -I experiments/tilt-or-travel/rise_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+python3 -I experiments/tilt-or-travel/rise_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv" --full
+```
+
+Expect 53 training and eight later rises. Equal-date MAE rises from
+7.9562 to 8.3965 s within the minute, and 40.2421 to 40.4019 s without
+the cap. Primary case rows give tag, CSV line (S19A for 103a, otherwise
+S01, header 1), run start, issue, signed contrast, end class, observed
+time and four estimates in seconds (projection, median, base, added).
+The independent check prints tag, line, observed, base and added.
+
+### Earlier end of a rise
+
+[Result](../theories/failed/earlier-end.md) · [Plan and checks](tilt-or-travel/earlier-plan.md).
+Keep the [environment](#tilt-or-travel), S01, S19A and S06 files from
+[click three](#at-click-three). Add seven S06 v2 recordings from the
+[same manifest](frame-qc/files.tsv). Both runs verify the input hashes.
+
+```bash
+tr -d '\r' < experiments/frame-qc/files.tsv | grep -E '^sw(14_(106b|119b)|15_(078b|078c|090b|091b|100a))prh' |
+while IFS=$'\t' read -r name sha bytes first last url; do
+  curl -fLsS --retry 2 "${url/data.mendeley.com/elsevier.digitalcommonsdata.com}" -o "$D/S06/$name"
+done
+python3 -I experiments/tilt-or-travel/earlier.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+python3 -I experiments/tilt-or-travel/earlier_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+```
+
+Expect 4, 14 and 5 predictions in A, B and C respectively. Equal-date
+MAE changes from 27.576 to 27.744 s, 30.603 to 29.852 s and 69.795
+to 69.962 s. A has no cases on 106b or 133a. The first run prints
+exclusions, every case (panel, tag, CSV line with header 1, start,
+issue, contrast, stop type, observed, unordered, signed and swapped
+seconds), challenges and retrospective sibling matches. Compare the
+last four columns except swapped with the second program by tag and
+line. No manual joins. Keep panels separate.
+
+### Size of the tempo change
+
+[Result and correction](../theories/failed/tempo-magnitude.md) ·
+[Plan](tilt-or-travel/magnitude-plan.md). Use the same Python environment
+and verified S01, S19A and S06 v2 downloads as [above](#earlier-end-of-a-rise).
+The union uses 21 motion files from those commands. The first run also
+checks the LF-normalized hashes of the repository's [wear times](behaviour-labels/deployments.csv)
+and [faults](pressure-faults/faults.csv). No manual scoring.
+
+```bash
+python3 -I experiments/tilt-or-travel/magnitude.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+python3 -I experiments/tilt-or-travel/magnitude_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+```
+
+Compare the first seven fields of every `case` row (label, panel,
+tag, CSV line counting the header, observed seconds, forecast without
+magnitude and with it). Expect 8/3/14/3 cases in P/A/B/C and equal-date
+absolute errors of 40.154 → 40.242, 18.285 → 18.256, 30.680 → 30.603
+and 93.844 → 93.886 s. The first script includes the unscreened counts,
+decoys, date omissions, individual lines, repair checks and alternate
+stops. Expect exclusions on 119b line 3508 and 133b lines 3827 and 3886.
+
 ## Opening mismatch and count change
 
 [T-1741](../theories/current/count-surprise.md) · [Plan](count-surprise/plan.md)
@@ -3508,6 +3636,19 @@ python3 -I experiments/dive.py
 ```
 
 The [45 derived events](dive-events.csv) have source row locators and three binary decisions. `fast` means the fifth click arrived under half a second from the first. `descending` means prior downward speed reached 0.9 m/s. `away` means at least 20 minutes to the next sustained visit to the top 10 m. This script recomputes **42 sound hits, 43 movement hits and 26.24 expected**. It counts every possible reassignment of fast labels within a tag and compares whole dates separately.
+
+### T-1973 · W02 conditional return survival
+
+This exploratory reanalysis keeps the same 45 W02 events and models time to a five-second return to 10 m or shallower, administratively right-censored at 20 minutes. The baseline uses elapsed time underwater and pre-call vertical speed; the second model adds the fast-opening flag. Seven leave-one-date-out folds compare equal-date integrated Brier scores at 5, 10, 15 and 20 minutes. The gain is **+0.018176** (0.0479998 to 0.0298238), below the plan's +0.020 practical-support floor. It is positive on 7/7 date folds and remains positive after every date deletion; the reanalysis does not establish independent prediction.
+
+With pinned S01 and S06 inputs in `$D`:
+
+```sh
+python3 -I experiments/w02_conditional_return.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
+python3 -IB experiments/w02_conditional_return_check.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
+```
+
+The first command verifies all input hashes and the 45 published decisions. The independent checker reconstructs all event/censor labels and the primary/date-level Brier scores. See the [plan](w02-conditional-return-plan.md) and [result](../theories/failed/w02-conditional-survival.md).
 
 ### Equal-date W02 sensitivity
 
@@ -18303,6 +18444,33 @@ python3 current.py season
 Expect for the nearest cell a 99% value of +0.073 against +0.173 (42%) in 2019-2020 and +0.039 against +0.422 (9%) in 2017-2018, and for days of one year 75% and 9%.
 `python3 current.py fetch` makes the table again from the public files in about 20 minutes. It reads single grid points of 1,607 files and downloads only a small part of each.
 
+## Shared click pace
+
+[Page](../discoveries/shared-pace.md), [plan with its addition](adeon/pace-plan.md). **Without the audio**, three minutes with Python 3.11, numpy, scipy, numba and matplotlib:
+
+```sh
+cd experiments/adeon
+python3 pace.py score pace-development.csv
+python3 pace.py score pace-test-ble.csv
+python3 pace.py score pace-test-other.csv
+python3 pace.py score pace-test-third.csv
+python3 pace_after.py report pace-twins.csv pace-test-ble.csv pace-test-other.csv pace-test-third.csv
+python3 pace_after.py last pace-test-ble.csv pace-test-other.csv pace-test-third.csv
+python3 pace_after.py depth pace-ranged-2017-2018.csv
+python3 pace_review.py day pace-test-ble.csv pace-test-other.csv pace-test-third.csv
+python3 pace.py score pace-wording-ble.csv
+python3 length.py score length-development.csv pace-development.csv
+python3 length.py score length-test.csv pace-development.csv pace-test-third.csv pace-late.csv
+```
+
+Expect +0.49, **+0.24 (-0.17 to 0.60)**, **+0.63 (0.21 to 0.88)** and **+0.59 (0.36 to 0.76)** in the line "whales that hunt at the same time". Outputs: [development](adeon/pace-development.txt), [tests 1 and 2](adeon/pace-test.txt), [test 3](adeon/pace-test-3.txt), [checks made after the scores](adeon/pace-after.txt).
+`pace_review.py` compares with whales of the same day, expect **-0.04 (-0.13 to 0.06)**. The next line scores test 1 with steady intervals as the plan words them, expect +0.40 (0.04 to 0.66). Both were asked for in [review](https://github.com/DenisSergeevitch/whales2human/pull/1978) and came after the scores ([output](adeon/pace-review.txt)).
+The last two commands are the test of body length, [plan](adeon/length-plan.md). Expect **+0.37 (0.11 to 0.60)** in the last score at "pace, length taken out" ([output](adeon/length-test.txt), [development](adeon/length-development.txt), [checks](adeon/length-after.txt)).
+
+Tables: one row per whale and recording, with [2018 to 2020](adeon/pace-development.csv), [test 1](adeon/pace-test-ble.csv), [test 2](adeon/pace-test-other.csv), [test 3](adeon/pace-test-third.csv). [Checks for echoes and split trains](adeon/pace-twins.csv), one row per pair, and [in the first set](adeon/pace-twins-development.csv). Tables with the plan's wording: [test 1](adeon/pace-wording-ble.csv), [test 2](adeon/pace-wording-other.csv), [test 3](adeon/pace-wording-third.csv). [SHA-256 of the 429 test recordings with a pair](adeon/pace-sha256.csv). The same whales with depth: [2017-2018](adeon/pace-ranged-2017-2018.csv), [2018 to 2020](adeon/pace-ranged-2018-2020.csv).
+
+**From the audio.** Make the folders of clicks with `scan.py` and `far.py track` as in [shared course at other sites](#shared-course-at-other-sites), then `python3 pace.py table pace-test-ble.csv "$D/ble501" "$D/ble508"` and the same for the other tables. The recorders of each table are named in the plan. For body length, `python3 length.py pull "$D/len-sav509" "$D/sav509" pace-development.csv pace-test-third.csv pace-late.csv` streams the recordings with company of one recorder, and `python3 length.py table length-test.csv "$D"/len-*` reads the spacing. No step needs a manual decision.
+
 ## Reply gap audio
 
 [T-404](../theories/failed/reply-gap-marks.md) · [Plan](reply-gap-audio-plan.md) · [Gate before scoring](reply-gap-audio-checks.md) · [#404](https://github.com/DenisSergeevitch/whales2human/pull/404).
@@ -18337,6 +18505,37 @@ Tested with Python 3.13.3. Each run takes about 10 s (`--injection` about 45 s) 
 `--pair` reads only the seven 20 May worksheets checked against [sensor-shape.sha256](sensor-shape.sha256) and needs no audio. Expect two lines: sw140a_Coda_15 / sw140b_Coda_19 with 9 shared codas, 3 credited to both wearers, an offset spread of 9 ms, and 9 sw140a and 8 sw140b wearer codas in a 151.6 s overlap; sw140a_Coda_16 / sw140b_Coda_21 with 13 shared codas, 6 credited to both, a spread of 7 ms, and 10 and 15 wearer codas in 117.3 s.
 
 `--trains` (the plan's long-train report, added after review) lists 8 long trains, none starting 0–2 s after a non-wearer coda, and places each of the 9 uncovered wearer codas inside one.
+
+## Shared course at other sites
+
+[Page](../theories/failed/shared-course-elsewhere.md), [plan](adeon/far-plan.md). **Without the audio**, in one minute with Python 3.11, numpy, scipy and numba:
+
+```sh
+cd experiments/adeon
+python3 far.py score far-development.csv.gz
+python3 far.py score far-test.csv.gz --spent far-spent.csv --until hat=20191019 chb=20191031 jax=20200112
+python3 far.py score far-test.csv.gz --spent far-codas.csv --until hat=20191019 chb=20191031 jax=20200112
+python3 far_after.py compare
+python3 far_tilts.py far-test.csv.gz --spent far-spent.csv --until hat=20191019 chb=20191031 jax=20200112
+```
+
+Expect +0.61 (0.46 to 0.74) for 2019-2020 and **+0.06 (-0.12 to 0.32), p .31** for the test. The third command leaves out the days of #1524 too and gives 0.00 (-0.24 to 0.28). The fourth prints the checks made after the score ([output](adeon/far-after.txt)). The fifth scores the six wrong verticals under both planned conditions: the fifth of them passes, +0.25 (0.06 to 0.54) against +0.24 ([output](adeon/far-tilts.txt)).
+
+Tables: every direction in [2019-2020](adeon/far-development.csv.gz) and in the [test](adeon/far-test.csv.gz), [pairs at BLE](adeon/far-control.csv), [rhythm, pitch and level of every whale](adeon/far-whales.csv), [days used before](adeon/far-codas.csv), [files read](adeon/far-files.csv), [SHA-256 of the 130 recordings with a pair in the table](adeon/far-sha256.csv), 71 of the test days and 59 of the days left out.
+
+**From the audio**, for each of the four recorders. This streams about 560 GB in five hours on four cores, 300 GB of it WAV copies of the FLAC files at HAT and CHB:
+
+```sh
+D="$HOME/whales2human-inputs/adeon"
+python3 scan.py index vac/amar510.1-2-3-4.16 "$D/vac510b"      # then hat/adeon_hat_amar501, jax/adeon_jax_amar511, chb/adeon_chb_amar507
+python3 scan.py screen "$D/vac510b"
+python3 far.py pick "$D/vac510b"
+python3 scan.py detect "$D/vac510b"
+python3 far.py track "$D/vac510b"
+python3 far.py write far-test.csv.gz "$D/vac510b" "$D/hat501" "$D/jax511" "$D/chb507"
+```
+
+No step needs a manual decision.
 
 ## Warning expiry
 
@@ -22427,6 +22626,20 @@ python3 -I experiments/w04_recent_lengths_posthoc.py "$D/S01/sperm-whale-dialogu
 Expect 337 primary cases, 54 sharp and 37 sevens across six scored dates. Equal-date Brier loss 0.076358203 for history and opening pace versus 0.068835488 with the sharp flag. Gain +0.007522715, date interval −0.002454218 to +0.018222127, gain without the largest date after refitting +0.007147995, **unresolved**. The second command reproduces all case and date lines. The case output gives REC and CSV line (header is line 1), sharpness, fifth-click flag where applicable, outcome, the two probabilities and both error labels.
 
 The third command reuses the frozen cohort and scorer for the post hoc review checks. Expect 51/337 calls with a prior same-role proxy with seven or more visible marks, 31 on 2 March, and 18/37 sevens without one. Equal-date Brier loss is .068978305 with log gap 3 added to the frozen baseline and .067555160 with log gap 3 and sharpness, a gain of +.001423144 beyond log gap 3. The frozen contrast gains +.002877102 after deleting 31 March and refitting.
+
+## W04 history order beyond fourth-click sharpness
+
+[Plan](w04-two-prior-sequence-plan.md) · [Result](../theories/current/w04-two-prior-sequence.md) · [S01](../SOURCES.md#s01-dominica-dialogues) · PR [#1966](https://github.com/DenisSergeevitch/whales2human/pull/1966)
+
+Use the same pinned S01 dialogue CSV and seven W04 launch views. The scorer compares pace-only, W04 sharpness, latest same-role history, ordered two-call history, and an unordered pair on one complete two-history cohort. History models all include the sharp flag in the frozen comparison. It holds out whole calendar dates and uses a 500 ms as-of onset timeout. Both programs verify the S01 SHA-256; the checker rebuilds timestamps with rational arithmetic and fits via coordinate descent.
+
+```sh
+python3 -I experiments/w04_two_prior_sequence.py "$D/S01/sperm-whale-dialogues.csv" --cases
+python3 -I experiments/w04_two_prior_sequence_check.py "$D/S01/sperm-whale-dialogues.csv" --cases
+python3 -I experiments/w04_two_prior_sequence_review.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 309 calls on six scored dates, 43 sharp openings and 29 seven-mark outcomes. Ordered history gains .000271 Brier over the latest-only model and .001723 over the unordered pair; both date-bootstrap intervals include zero. The result is unresolved. The review replay independently verifies all six date-omission refits and four flag ablations. Omitting March 19 or March 31 favors latest-only. The case option prints derived predictions and source line locators; the repository does not bundle source rows.
 
 ## W04 stepwise continuation contrast
 
@@ -50733,3 +50946,33 @@ python3 -I $E/second_review.py swss.csv GPS.csv ARGOS.csv sex.csv
 ```
 
 Expect `strangers +0.59 (+0.32 to +0.80) 21 days  companions +0.86 (+0.81 to +0.90) 130 days  difference +0.27 (+0.05 to +0.54)  UNDECIDED`. `test` takes about eight minutes, the rest up to a minute each. Fixed seeds, no manual step. Sections 4 and 9 of `attack.txt` mix strangers with in-between pairs. Section 4 of `followup.txt` parts them. See the corrections on the result page.
+
+## Four-click archive attribution
+
+T-1996 · [#1996](https://github.com/DenisSergeevitch/whales2human/pull/1996) · [Plan](four-gap-order/plan.md) · [Result](../theories/current/four-gap-order.md).
+Download the original [S19 v2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas)
+outside the checkout. Set `S19` to that CSV path. Python standard library only.
+
+```sh
+python3 -I experiments/four-gap-order/run.py "$S19"
+```
+
+Expect CONFIRMED against planned baselines, 84.63% ordered and 78.62% last in seconds. Keep JSON local.
+`ids` maps each four to split, group and date. `points` gives correctness
+in twelfths in column order. Group and date arrays prepend counts to
+summed points. Divide by twelve times the count. Regional and balanced
+values and deletion gains are exact fractions. The post-score `grid`
+field counts whole-millisecond triples per split and region.
+
+Run the separate comparison added after scoring with the same input.
+
+```sh
+python3 -I experiments/four-gap-order/shares.py "$S19"
+```
+
+Expect balanced scores of 84.63% for raw ordered gaps, 89.08% for the
+last gap’s share and 89.42% for all three shares. Group arrays give the
+call count followed by half-point totals in that order. Omission values
+are the balanced last-share score minus the raw ordered score after
+dropping each test group. Multiply the exact fractions by 100 for points.
+
