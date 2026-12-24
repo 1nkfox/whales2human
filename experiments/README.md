@@ -102,6 +102,24 @@ See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continu
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
+## Duration-aware risk after a joint start
+
+[T-1806 duration audit](../theories/failed/joiner-duration-opportunity.md) · [plan](after-overlap/duration-risk-plan.md). Uses the pinned S19A `retag.csv` from the input directory `$D`; its SHA-256 is `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Set `$OUT` to a local path outside the repository for the derived case ledger.
+
+```sh
+python3 -I experiments/after-overlap/duration-risk.py "$D" --cases "$OUT"
+python3 -I experiments/after-overlap/duration-risk-check.py "$D" "$OUT"
+```
+
+The first command reproduces 498 role-order pairs, 483 scored and 15 right-censored, `rho_start = −0.547960`, `rho_end = −0.705942`, and the 95% date-jackknife interval `[−1.193441, −0.218444]`. It prints counts by date and writes one scored/censored row per original pair, with held-date clock probabilities. The second command independently parses `retag.csv`, reconstructs case keys, outcomes, REC-end censoring, and each full and jackknife held-date clock probability, then compares every row with the first ledger. Expect 0 missing keys, 0 extra keys and 0 differences. The independent fit now bounds regression probabilities at 0.01 and 0.99 as in T-1806 and reproduces both interval endpoints to six decimals. The scorer prints training counts by class, outcomes and expected counts by date and join order, and the coefficient after omitting each date. The [date table and correction history](../theories/failed/joiner-duration-opportunity.md#held-date-support-and-outcome) contain only aggregates.
+
+To exclude the 117 terminal zero-span rows from training, use a separate ledger outside the repository. Expect the same 483 scored pairs and `rho_end = −0.720824` with interval `[−1.233349, −0.208299]`.
+
+```sh
+python3 -I experiments/after-overlap/duration-risk.py "$D" --cases "$OUT.positive" --positive-only
+python3 -I experiments/after-overlap/duration-risk-check.py "$D" "$OUT.positive" --positive-only
+```
+
 See the [repeat direction replay](../theories/failed/repeat-direction.md#coverage-and-replay) for S01 overlap controls.
 
 See the [opening memory replay](../theories/failed/address-memory.md#coverage-and-replay) for S01 two-candidate forecasts.
