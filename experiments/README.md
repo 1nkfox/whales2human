@@ -49692,6 +49692,25 @@ python3 -I experiments/gero2016_paper_check.py "$D"   # post hoc, after the main
 
 The loader prints 21 types once `NOISE` is excluded, 0.650 for 1+1+3 + 5R1 among typed codas, and 4116/4116 rows matched to S01 (1,555 same ID, 0 different), with 146 of 1,701 labels not in S01, all `6070/6068`. Keys are rounded to 4 decimals since a post hoc fix after the second review; the first version's 3-decimal keys gave 4056/4116 and 195. Runs in seconds. No manual decisions. The screen's listings depend on the live endpoints. The paper check needs only the workbook and must print [this output](gero2016-paper-check-output.txt): 4,116 codas, 3,876 typed and 0.650 as in the paper's Results, 21 of 21 types and 9 of 9 units equal to Figure 1, and 1,602 typed labelled codas equal to the paper's per-individual figures, against 1,502 in its text (gap of 100, unexplained). Its paper counts are typed in from the article and supplement.
 
+## Afternoon gathering
+
+[T-2543](../theories/current/afternoon-gathering.md) · [Plan](afternoon-gathering/plan.md) · [Hashes](afternoon-gathering/inputs.sha256). Python 3.11 or newer, standard library only. Two public files in `$D`, outside the repository: [S1645B](../SOURCES.md#s1645b-dominica-sighting-records) and [S1645E](../SOURCES.md#s1645e-galapagos-group-behaviour).
+
+```sh
+curl -fLsS "https://zenodo.org/records/4937636/files/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx?download=1" -o "$D/photos.xlsx"
+curl -fLsS https://raw.githubusercontent.com/anaeguiguren/SpermWhales_Fear/b0f9a9f638680af946a1e3c9b7933016a9f0c66c/Data/Processed_Data/summary_5min_behavioural_state.csv -o "$D/galapagos.csv"
+python3 -I experiments/afternoon-gathering/afternoon.py "$D/photos.xlsx" --design
+python3 -I experiments/afternoon-gathering/afternoon.py "$D/photos.xlsx" --simulate
+python3 -I experiments/afternoon-gathering/afternoon.py "$D/photos.xlsx" --score "$D/galapagos.csv"
+python3 -I experiments/afternoon-gathering/after.py "$D/photos.xlsx" "$D/galapagos.csv"
+python3 -I experiments/afternoon-gathering/power4.py "$D/photos.xlsx"
+python3 -I experiments/afternoon-gathering/recount.py "$D/photos.xlsx" 3
+python3 -I experiments/afternoon-gathering/recount.py "$D/photos.xlsx" 4
+python3 -I experiments/afternoon-gathering/check.py "$D/photos.xlsx" "$D/galapagos.csv"
+```
+
+They print, in this order, [design](afternoon-gathering/design.txt), [simulation](afternoon-gathering/simulation.txt) (about 5 minutes), [output](afternoon-gathering/output.txt) (seconds), [after](afternoon-gathering/after.txt) (a minute), [power4](afternoon-gathering/power4.txt) (two minutes), [recount](afternoon-gathering/recount.txt) (both runs together) and [check](afternoon-gathering/check.txt) (three minutes). Expect `5618` steps, `clock x1.13 (0.57 to 2.24)` and `VERDICT NO`, which the page withdraws, and `clock x2.79 (1.24 to 6.28)` for four or more adults. Fixed seeds, no manual step.
+
 ## Day talk
 
 [Result](../theories/failed/day-talk.md) · [Plan](day-talk/plan.md) · [Expected output](day-talk/output.txt) · [Hashes](day-talk/inputs.sha256).
