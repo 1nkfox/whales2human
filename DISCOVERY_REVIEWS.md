@@ -4139,6 +4139,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 by @SeiOkami in [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274). No discovery changed. The [heading dwell test](theories/current/heading-dwell.md) found one dwell in ten eligible ongoing turns and fell short of the required date support.*
 
+*Reviewed 2026-12-23 in [#2275](https://github.com/DenisSergeevitch/whales2human/pull/2275) (@SeiOkami). No discovery changed. [Signed feeding pace](theories/current/signed-buzz-pace.md) was inconclusive on 24 forecasts across three reused encounters. Loss rose from .415654 to .415785 and zero same-stage blocks met the planned support floor. Stage 4 stays open.*
+
 2026-12-23 · @SeiOkami · [#2304](https://github.com/DenisSergeevitch/whales2human/pull/2304) · No discovery changed. [T-1512 coverage audit](experiments/listing-disjoint/README.md) finds 50/108 versus 29/79 confirmed listings under two gates. Ambiguous source labels leave the size of the rate difference unresolved.
 2026-12-23 · [#2357](https://github.com/DenisSergeevitch/whales2human/pull/2357) · No discovery changed and the progress bar is unchanged. [Whales that only answer each other](theories/failed/answering-alone.md) would not start codas within 0.15 s as often as the tagged whales do (1.06 against 2.40). This narrows what can explain [T-737](theories/current/wearer-join.md), which is not in the discovery table. The excess is not confirmed in May 2018, the remote recordings of 2022–23 or the birth of 2023. Reused recordings, timing only.
 

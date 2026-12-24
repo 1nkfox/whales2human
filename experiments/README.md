@@ -50186,6 +50186,27 @@ Place the pinned S19A retag.csv and 12 S06 v2 MAT files in INPUTS. The scorer ch
 
 Expect ten scheduled cases and one dwell, an earlier date-mean history and sound Brier of .070100 in both models and a later .00708469 versus .00674761. The independent recount verifies primary eligibility, endpoints and losses. The dated panels are exploratory reuse.
 
+## Signed buzz pace
+
+[T01 / #2275](../theories/current/signed-buzz-pace.md) tests whether a
+within-wearer pace change improves a 90-second prediction on a second
+whale. Put the pinned S101B Data Sheet 1 ZIP and S148M minute archive
+in an external input directory named INPUT, with files named buzz.zip
+and mtab.Rd. The [plan](signed-buzz-pace/plan.md) links the sources and
+lists the hashes. The recorded run used Python 3.11, NumPy 1.26.4 and
+rdata 1.0.0. Replace the frozen local input path with your directory.
+The independent checker is included here for replay.
+
+```sh
+python -I experiments/signed-buzz-pace/score.py INPUT --out OUTSIDE_REPO
+python -I experiments/signed-buzz-pace/check.py INPUT OUTSIDE_REPO
+```
+
+Expect 24 nominal cases with 9 starts, zero reassignable cues and
+equal-group losses .415654329 and .415784627. The checker reconstructs
+the cases and losses at each clock shift and validates the 15 common
+keys. Keep the case lists and fitted model outputs private.
+
 ## T-1420 · Click gaps and dive boundaries
 
 The [boundary audit](dive-boundary-feasibility/README.md) compares 120 s and 480 s gaps on the same [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) opportunities. Read the [frozen plan](dive-boundary-feasibility/plan.md) for the conditional speed bound. With both pinned inputs available, run `python -I -X utf8 experiments/dive-boundary-feasibility/score.py /path/to/clall.txt /path/to/ListOfTagsUsed.txt`. The independent `check.py` accepts the same arguments. Expect 21 of 670 original boundaries contradicted under the stated envelope versus zero at 480 s on the same denominator.
