@@ -4680,3 +4680,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · [#2717](https://github.com/DenisSergeevitch/whales2human/pull/2717) · No discovery changed; no progress check moved. [T-2717 · Optical-table movement coverage](theories/current/mauritius-optical-coverage.md): independent review confirms all optical counts and 1672/1672 rows within 1 ms of validated click times. Video extension withdrawn pending specific permission and independent visual review. No independent recipient behavior response or forecast tested.
 
+*Reviewed 2026-12-24 in [#2555](https://github.com/DenisSergeevitch/whales2human/pull/2555). No discovery changed and the progress bar is unchanged. [Who calls](theories/current/who-calls.md): in one open playback study wild male dolphins react about 30 s longer to a team mate than to another ally, also with caller, listener group and order each held fixed. How much a female nearby adds is not settled. It is about another species, so it passes no check here.*
+
