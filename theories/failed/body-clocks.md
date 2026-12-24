@@ -102,7 +102,11 @@ For 89 of 95 returns the rotation group had more than one observation.
 Mean cosine of elapsed cycles at the actual return was 0.403 vs 0.405
 rotated. On March 2 it was 0.517 vs 0.251, but mixing raised absolute
 error 13.64%. This extrapolates the previous frequency. It does not
-measure phase at the return.
+measure phase at the return. All 37 returns on March 2 came from one
+tag (061b) on one day and [clustered in 13 runs](https://github.com/DenisSergeevitch/whales2human/pull/2100#issuecomment-7998639849)
+when a gap over 60 s between scored starts began a new run. Shared
+changes of pace within runs could also produce this match. Testing
+a link to individual cycles needs fresh recordings.
 
 After seeing this failure we asked if a **change** in H across the
 two preceding 20 s windows helped. With both sensors agreeing twice,
