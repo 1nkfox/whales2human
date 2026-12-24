@@ -2,7 +2,7 @@
 
 **Undecided.** When two sperm whales hunted at the same time, their clicking ended within five minutes of each other in **87 of 254 pairs. Hunts of the same lengths, dealt at random, give 66.7.** That is 8.0 more in 100 pairs. Dealt hunts rarely do so well (p = .002), but over days the range is **-0.7 to +16.9**. Our rule, written down beforehand, asked for a range above 0. It includes 0, and it also includes a habit of 10 in 100. So we claim neither.
 
-**It would not show listening if it held.** Part of the excess is noise that rises when both whales fall silent. Without it +6.1 (-2.2 to +14.7) is left. Whales that leave a spent patch together, or go by a signal we do not hear, would look the same.
+**It would not show listening if it held.** Noise that rises when both whales fall silent may explain part of the excess. We cannot tell: without those ends +6.1 (-2.2 to +14.7) is left, but leaving out as many ends at random lowers it about as much. Whales that leave a spent patch together, or go by a signal we do not hear, would look the same.
 
 @Anarh2404 with Claude Code (Claude Opus 5.6), [#2599](https://github.com/DenisSergeevitch/whales2human/pull/2599) · [plan, public before the score](../../experiments/joint-silence/plan.md) · [output](../../experiments/joint-silence/output.txt) · [replay](../../experiments/README.md#falling-silent-together)
 
@@ -34,11 +34,11 @@ A pair is two tracks from clearly different angles, heard at once for five minut
 
 ## Trying to explain it away
 
-All of this was asked after the score. Each check was [written down](../../experiments/joint-silence/plan.md#added-after-the-score-before-these-checks-were-run) before it was run.
+All of this was asked after the score. Each check was [written down](../../experiments/joint-silence/plan.md#added-after-the-score-before-these-checks-were-run) before it was run, except the random removal, which was asked for in review.
 
 - **One whale heard twice?** 132 of the 254 pairs share enough minutes to compare their click pace. None is the same to within 1%, and none of the 3 pairs within 3% ends together.
 - **Faint whales lost first?** Pairs of two loud whales have +6.6 (-4.0 to +17.0), much the same with less certainty.
-- **Noise that hides both whales? Partly.** We read the sound around all 253 ends. The noise rose by 3 dB or more at 10 of 136 ends with a near end and at 2 of 117 others, 5.6 in 100 more (1.0 to 9.5). Such a rise can hide two whales at once, or a passing ship can make them stop. Without these 12 tracks the excess falls from +8.0 to **+6.1 (-2.2 to +14.7)**, p = .020, 74 of 230 pairs against 60.0. For ends within 2 minutes +6.2 (+0.2 to +12.1) is left.
+- **Noise that hides both whales? It may explain part.** We read the sound around all 253 ends. The noise rose by 3 dB or more at 10 of 136 ends with a near end and at 2 of 117 others, 5.6 in 100 more (1.0 to 9.5). Such a rise can hide two whales at once, or a passing ship can make them stop. Without these 12 tracks the excess falls from +8.0 to **+6.1 (-2.2 to +14.7)**, p = .020, 74 of 230 pairs against 60.0. For ends within 2 minutes +6.2 (+0.2 to +12.1) is left. **This fall does not show that noise is the cause.** Ten of the 12 have a near end, so leaving them out lowers the excess whatever the cause: with 10 random ends that have a near end and 2 random others left out, 1,000 times, it falls to +6.3 in the middle (+4.9 to +7.8). The 12 ends are also only 7 separate moments on 4 days, and the link was found after the score. @DenisSergeevitch pointed this out in review ([output](../../experiments/joint-silence/atrandom.txt)).
 - **Hunts that would not fit the file?** Dealt hunts can end after the recording does, which real ones cannot. That happens to 1.7% of them. With deals that fit, +8.2 (-0.6 to +17.2).
 - **Another way to draw chance:** 87 pairs end 0 to 5 minutes apart and 46 end 5 to 10 minutes apart, ratio 1.89 against 1.30 dealt (p = .027).
 - **One day?** Without any one day the excess is +5.5 to +10.0. 7 July 2018 gives the most, 20 near ends where 11 are expected.
