@@ -667,6 +667,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #281](https://github.com/DenisSergeevitch/whales2human/pull/281). No discovery changed. The [continuation forecast](theories/failed/partner-bits.md) lost 0.120 bits per turn on seven development dates. Before screening, a shifted opening beat the actual one on 11 matched turns from an extra date. [After screening for suspected tag release](theories/failed/partner-bits.md#suspected-tag-release), the loss was 0.1085 bits per turn. Only the extra date’s matched comparison reversed in favor of the actual opening.*
 
+2026-12-24 · @SeiOkami · [#2429](https://github.com/DenisSergeevitch/whales2human/pull/2429) · No discovery changed. The [scheduled offset comparison](theories/failed/sonar-offset.md) did not support a localized rebound in regular clicking on reused Norway tags.
+
 *Reviewed 2026-12-22 in [#1215](https://github.com/DenisSergeevitch/whales2human/pull/1215). No discovery changed. The [H4 comparison](theories/failed/partner-step.md) reuses previously examined dates. Common activity and retrospective role assignments prevent a listener claim.*
 
 *Reviewed 2026-12-20 in [#61](https://github.com/DenisSergeevitch/whales2human/pull/61). No discovery changed. See [opening gaps](theories/failed/gap-change.md). The halfway forecast lost on two dates. The separate two-wearer check had no eligible triples.*
