@@ -62,6 +62,8 @@ zero quotas give the same result under either control.
 
 [Paired rank control](id-audiotwins.md) reduces masked errors from 66 to nine after warmup while keeping 67 hits and 11 errors. All original offers take the minimum attainable rank. The change in roster size separates the paired ranks, so the apparent gain cannot establish rejection of a natural outsider.
 
+[Equal roster sizes](id-audioswap.md) expose the cost of the veto. It removes 189 of 256 correct decisions across 411 available trials while cutting hidden errors from 66 to nine across 137 clips.
+
 ## Reproduction and limits
 
 [Coverage plan 4afafa131](id-audiotiming-plan.md) · [Vote plan c441181ae](id-audiotiming-vote-plan.md)

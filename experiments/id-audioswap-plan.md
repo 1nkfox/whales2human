@@ -1,7 +1,7 @@
 # Does masked rejection transfer across equal-size rosters?
 
 Post hoc for @alitsvin. Audiorank integrated thinning of calibration
-rows. Audiopaired f607655fb and audiotwins 7ca85c142 compared four
+rows. Audiopaired de3bc5d45 and audiotwins dd69ff6d4 compared four
 names with three. [#1802](id-tailgate.md) used alternating outsiders
 and different roster sizes. Here pair every available three-name
 control with the same clip's missing three-name roster.
@@ -26,4 +26,4 @@ For 5130 and 2007 report all four omissions per clip and any/all
 false issuance separately per channel, with only strictly earlier
 known dates for the veto. No outsider truth for calibration.
 
-Run `../inputs/env/bin/python -IB experiments/id_audioswap.py`.
+Run `python3 -IB experiments/id_audioswap.py`.

@@ -68,12 +68,12 @@ offers, clip 802 labelled 5981 receiving 5727 when 5561 is
 omitted. No outsider gets a name under every omission. Channels
 reuse recordings. These examples cannot validate general rejection.
 
-[Plan 35575da3a](id-audioswap-plan.md) · [Code](id_audioswap.py)
+[Plan 96a9fbf46](id-audioswap-plan.md) · [Code](id_audioswap.py)
 · [Roster decisions](id-audioswap-trials.csv) · [Pairs](id-audioswap-pairs.csv)
 · [Clips](id-audioswap-clips.csv) · [Dates and names](id-audioswap-summary.csv)
 · [Other labels](id-audioswap-outside.csv)
 
-Run `../inputs/env/bin/python -IB experiments/id_audioswap.py`.
+Run `python3 -IB experiments/id_audioswap.py`.
 Uses [January 23 costs and member ranks](id-sequence.csv) from
 S01/S07 (Sharma et al., Paradise et al. and DSWP, CC BY 4.0).
 Freeze every date before adding forced masked scores from known
