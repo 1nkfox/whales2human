@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2645 · A change in longest gap position predicts less steady travel](paired-bend.md) | Error rose in every date omission. | Compare against the other tag’s own history. |
 | [T-2610 · More even gaps predict a late recovery](paired-rebound.md) | An even split beat the cue on each date. | Compare within dive phase away from calls on new paired tags. |
 | [T-2536 · Pitch swing on the other tag](pitch-neighbour.md) | Across 745 decisions adding A's timed gaps lost to B alone, 42.55 vs 41.64 degrees squared. The small gain over context reversed at +1 s. | Preserve the controls for motion on both tags and check whether later sound does as well. |
 | [T-2617 · Calls of all lengths share a style of the day in how late the last click comes](day-style.md) | Not found over 167 days: link +.03 for lengths two clicks apart or more (p .56, 95% range −.09 to +.23). The no hangs on few days, so a strong style is unlikely and a weaker one open. | Calls one click apart shift together (+.36), perhaps partly within the day. Compare lengths two clicks apart, so that a wrong count cannot make the link, and measure each clan by its own spread. |

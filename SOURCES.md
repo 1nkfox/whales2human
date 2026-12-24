@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-24 | @loglapa · [#2645](https://github.com/DenisSergeevitch/whales2human/pull/2645) | T-2645 · [Gap position and vertical paths](theories/failed/paired-bend.md) | Reuse DSWP observations via Assayag et al. [S19A](#s19a-retagged-deployment) for roles and gap position and Jacobs et al. [S06](#s06-depth-and-posture) v2 for repaired depth on six 2015 tags at ledger hashes and terms. [S2645A](#s2645a-dataverseno-inventory) checks availability. |
 | 2026-12-24 | @loglapa · [#2610](https://github.com/DenisSergeevitch/whales2human/pull/2610) | T-2610 · [Even gaps and late movement](theories/failed/paired-rebound.md) | Reuse DSWP via Assayag et al. [S19A](#s19a-retagged-deployment) for roles, intervals and masking and Jacobs et al. [S06](#s06-depth-and-posture) v2 for acceleration and depth groups on six 2015 tags at ledger hashes and terms. [S2610A](#s2610a-sound-and-depth-metadata) checks coverage. |
 | 2026-12-24 | @NikitaZhidkov · [#2636](https://github.com/DenisSergeevitch/whales2human/pull/2636) | [T-2636 Pace by day in the Pacific](theories/failed/pacific-pace-hour.md) | New [S2636P](#s2636p-pacific-islands-recordings-of-noaa): 27 deployments of the 10 kHz recordings of NOAA's Pacific Islands Passive Acoustic Network at Wake, Saipan, Pearl and Hermes Reef and Kauai, 2009 to 2019 (CC0 1.0), and three more to shape the program. About 3 GB read in short pieces, no sound kept or passed on. Times, paces and noise levels are our own measurements. Published numbers of [T-2273](https://github.com/DenisSergeevitch/whales2human/pull/2273) for comparison. |
 | 2026-12-23 | @crimeacs · [#2492](https://github.com/DenisSergeevitch/whales2human/pull/2492) | [T-2492 Rhythm or speed in a sound generator](theories/failed/generator-rhythm.md) | New [S2492G](#s2492g-coda-generator): click positions of 2,500 generated sounds per setting, recounted; notebooks read, not run. Reuse click numbers and gaps of [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for comparison. |
@@ -2553,6 +2554,10 @@ Zenodo public dataset metadata, 23 December 2026. [Researchers, deposit links, q
 ## S2079F Figshare tag inventory
 
 Figshare public dataset metadata, 23 December 2026. [Researchers, deposit links, queries and inventory replay](experiments/paired-smooth-archive.md). Availability only. No recordings copied.
+
+## S2645A DataverseNO inventory
+
+DataverseNO catalogue and release notes, 24 December 2026. [Researchers, deposits and replay](experiments/paired-bend-archive.md). Availability only. No recordings copied.
 
 ## S2610A Sound and depth metadata
 
