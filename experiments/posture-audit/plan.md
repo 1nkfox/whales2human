@@ -105,3 +105,14 @@ The rule stood in [choose.py](choose.py) at 17:01 UTC, before the first of these
 - `coda_1189.py`, `coda_1219.py` and `coda_1235.py` print their scores in a second step, `--summary`, from the output of the first. That step ran too.
 - The exact rule of the third list went into `choose.py` at about 16:35 UTC, after most of its commands had run. Written out, it added the commands of `turns_boundaries`, `turns_long`, `turns_rhythm`, `turns_onset`, of `diagnostics.py` and `influence.py` of the acoustic compass and of `fair-chance-replay/reach.py`. They ran after that.
 - Some programs compare their result with the published one and stop if it differs. Where that hid the new result, the command ran once more without this comparison. `commands.csv` shows it as `-O` or `-S`.
+
+## Changed on 24 December 2026, 17:30 UTC, before the first run of the fifth list
+
+**Programs that find another one by a path in pieces.** `scan-or-gaze/score.py` loads `parents[1] / "scan-step" / "score.py"`. My second rule looks for the name of a listed program in the text. Here it met a program of the same name and took it for the file itself. I went through all programs of `experiments/` again and found nine that load another one in this way and stood on none of the lists. They are the **fifth list**, with 12 commands: `opening-credit` (check, score), `scan-or-gaze` (attack, lag, score), `step-norway` (coarse, size), `turn-allocation/score.py` and `turn-continuity/score.py`. The rule stood in [choose.py](choose.py) at about 17:15 UTC. The first four lists did not change. The four commands of `turn-allocation/score.py` had run before as steps of its `check.py`, and I had read them. The other eight have not run yet.
+
+**Runs that did not test what they should, and are made again:**
+
+- `sleeping-heart/paper/consistency.py` and `rule.py`, commands 1218 and 1219 of the second list, read `Aw` alone. They had run with a new pitch and heading and could not change. They run again with the whole posture.
+- The main programs of T-1894, commands 3046 to 3057 of the fourth list, stopped at once: I had not handed them the list of the Dominica clicks. They run again with it. Up to now I have read only the second programs of that study, whose result holds.
+
+**Left out:** `date-weights/moves.py --calibrate`, command 1083. It plants reactions of known size, runs for hours and prints nothing about the real calls. `same_call.py`, commands 502 to 504, needs 3 GB of memory, more than this computer can spare now. `rare_types.py --score 3`, command 442, runs for hours and reads no S06 file.

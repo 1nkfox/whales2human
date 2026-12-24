@@ -13,6 +13,8 @@ Third rule, added after 818 runs. Programs that name one of the seven tables of 
 angle, or import or load such a program. dominica.py and its test, which made two of the tables, are left out: tables.py does their work.
 Fourth rule, added after the first three lists had run. Programs that name such a file and have "Aw", "Mw" or "roll" in quotes, and what
 imports or loads them as in the second rule, as far as they are on none of the first three lists. tools/ is left out.
+Fifth rule, a repair. The second rule misses a program that puts the path together from pieces, as in parents[1] / "scan-step" / "score.py".
+These, and what imports or loads them, as far as they are on none of the other lists.
 A command is a line of a code block in a Markdown file that names the program, as far as the next ; && || | or <, >. Variables set
 in the block are filled in. For the second rule and for programs of the first without a command, commands.csv of #2118 counts too.
 """
@@ -130,7 +132,7 @@ def first():
     return chosen, [(f, a) for f in sorted(out) for a in out[f]]
 
 
-def loads():
+def loads(pieces=False):
     """The links of the second rule, and the commands that they were read from."""
     earlier = collections.defaultdict(list)
     for r in csv.DictReader(open("experiments/compass-audit/commands.csv", newline="")):
@@ -139,8 +141,11 @@ def loads():
 
     def by_name(f):
         out = set()
-        for m in set(re.findall(r"([\w/.-]*?[\w-]+)\.py\b", text[f])) if LOADS.search(text[f]) else ():
+        words = re.sub(r"""["']\s*[/,]\s*["'](?=[\w/.-]*\.py["'])""", "/", text[f]) if pieces else text[f]
+        for m in set(re.findall(r"([\w/.-]*?[\w-]+)\.py\b", words)) if LOADS.search(text[f]) else ():
             same = named.get(Path(m).name, [])
+            if pieces and "/" in m.lstrip("./"):
+                same = [g for g in same if g != f and g.endswith("/" + m.lstrip("./") + ".py")]
             out |= set([g for g in same if Path(g).parent == Path(f).parent] or [g for g in same if g.endswith(m.lstrip("./") + ".py")] or (same if len(same) == 1 else []))
         return out - {f}
 
@@ -174,6 +179,12 @@ def fourth(before):
     return more, [(f, a) for f in sorted(more) for a in shown.get(f, []) + [a for a in earlier.get(f, []) if a not in shown.get(f, [])]]
 
 
+def fifth(before):
+    links, shown, earlier = loads(pieces=True)
+    more = {f for f in spread(before | direct(names=TURNED), links) - before if not f.startswith(OWN + MAKERS + ("tools/",))}
+    return more, [(f, a) for f in sorted(more) for a in shown.get(f, []) + [a for a in earlier.get(f, []) if a not in shown.get(f, [])]]
+
+
 def count():
     links = {f: imports(f) for f in programs}
     say = lambda what, chosen: print(f"{len(chosen):5d}  {what}")
@@ -196,7 +207,8 @@ if __name__ == "__main__":
     more, two = second(chosen, one)
     readers, three = third()
     turned, four = fourth(chosen | more | readers)
-    without = sorted((chosen | more | readers | turned) - {f for f, _ in one + two + three + four})
+    missed, five = fifth(chosen | more | readers | turned)
+    without = sorted((chosen | more | readers | turned | missed) - {f for f, _ in one + two + three + four + five})
     with open(sys.argv[1], "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow("id list program arguments".split())
@@ -204,9 +216,11 @@ if __name__ == "__main__":
         w.writerows([f"{1000 + i:04d}", 2, p, shlex.join(a)] for i, (p, a) in enumerate(two))
         w.writerows([f"{2000 + i:04d}", 3, p, shlex.join(a)] for i, (p, a) in enumerate(three))
         w.writerows([f"{3000 + i:04d}", 4, p, shlex.join(a)] for i, (p, a) in enumerate(four))
-        w.writerows(["", 1 if p in chosen else 2 if p in more else 3 if p in readers else 4, p, ""] for p in without)
+        w.writerows([f"{4000 + i:04d}", 5, p, shlex.join(a)] for i, (p, a) in enumerate(five))
+        w.writerows(["", 1 if p in chosen else 2 if p in more else 3 if p in readers else 4 if p in turned else 5, p, ""] for p in without)
     print(f"first rule: {len(chosen)} programs, {len(one)} commands of {len({f for f, _ in one})}")
     print(f"second rule: {len(more)} programs more, {len(two)} commands of {len({f for f, _ in two})}, some of them of the first rule")
     print(f"third rule: {len(readers)} programs, {len(three)} commands of {len({f for f, _ in three})}; {sum((f, a) in one + two for f, a in three)} commands are on the first two lists as well")
     print(f"fourth rule: {len(turned)} programs, {len(four)} commands of {len({f for f, _ in four})}")
+    print(f"fifth rule: {len(missed)} programs, {len(five)} commands of {len({f for f, _ in five})}")
     print(f"without a published command: {len(without)} programs")
