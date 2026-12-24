@@ -1,4 +1,4 @@
-# T-0000 · The test for a closing word catches a human goodbye about six times in ten
+# T-2499 · The test for a closing word catches a human goodbye about six times in ten
 
 **[T-1661](../failed/closing-word.md) asked whether one kind of coda makes a listening whale fall silent. It said no. We ran it, unchanged, on people on
 the telephone, who do say goodbye. With as many decisions as the whale table has, it noticed the goodbye in 60 of 100 samples.** By our plan that is **partly**: neither blind nor reliable.
@@ -8,7 +8,7 @@ With other silences mixed in, until they are as common as in whales, it noticed 
 A rule that guards against gaps in the notes removes most ends after which all fall silent for long. So the "no" of T-1661 stands for a listener that drops out while others go on.
 **On how a whole exchange ends it says little.**
 
-@solucas1 with Claude Code · [#0000](https://github.com/DenisSergeevitch/whales2human/pull/0000) · 24 December 2026 · exploratory audit of our own test, on spent whale dates ·
+@solucas1 with Claude Code · [#2499](https://github.com/DenisSergeevitch/whales2human/pull/2499) · 24 December 2026 · exploratory audit of our own test, on spent whale dates ·
 Design and internal review: Claude Fable 5.2, code and checks: Claude Opus 5.6 · Plans, each committed before its score (`git log`): [meetings](../../experiments/closing-control/plan.md), [telephone](../../experiments/closing-control/phone-plan.md), [whales again](../../experiments/closing-control/whale-plan.md) ·
 [Replay](../../experiments/README.md#closing-control)
 
@@ -24,7 +24,7 @@ By our own rule this try is **void** and says nothing about the test. ([Output](
 
 ## Second try: the telephone
 
-[873 calls](../../SOURCES.md#s0000a-telephone-calls) between two people, 5 to 15 minutes each. A run of words is a "coda", one speaker is the "tag wearer", and five minutes of nothing follow each call. 756 calls were scored.
+[873 calls](../../SOURCES.md#s2499a-telephone-calls) between two people, 5 to 15 minutes each. A run of words is a "coda", one speaker is the "tag wearer", and five minutes of nothing follow each call. 756 calls were scored.
 
 **The answer is there.** After hearing *bye, see you, have a nice day* and the like, the listener was silent for the next minute in **487 of 1,112** cases (44%).
 After thanks it was 83 of 1,714, after other short remarks 130 of 12,569, after long ones 75 of 20,241.
@@ -114,4 +114,4 @@ In people, if every pause between calls is that long, the goodbye is noticed in 
 - The whale dates were spent before. This was the third look at the same link.
 - Nothing here says that whales say goodbye, or that they do not.
 
-Data: [AppTek Call-Center Dialogues](../../SOURCES.md#s0000a-telephone-calls), CC BY-SA 4.0. [AMI Meeting Corpus](../../SOURCES.md#sami-human-meetings), CC BY 4.0. [S19A](../../SOURCES.md#s19a-retagged-deployment), field recordings by the Dominica Sperm Whale Project. Test: @kateryna-che, [#1661](https://github.com/DenisSergeevitch/whales2human/pull/1661). No source rows published.
+Data: [AppTek Call-Center Dialogues](../../SOURCES.md#s2499a-telephone-calls), CC BY-SA 4.0. [AMI Meeting Corpus](../../SOURCES.md#sami-human-meetings), CC BY 4.0. [S19A](../../SOURCES.md#s19a-retagged-deployment), field recordings by the Dominica Sperm Whale Project. Test: @kateryna-che, [#1661](https://github.com/DenisSergeevitch/whales2human/pull/1661). No source rows published.

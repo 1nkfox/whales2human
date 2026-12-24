@@ -45059,7 +45059,7 @@ Expect 222 rests, a share of 0.52 against 0.50, +0.2 min (-0.5 to +0.9). About a
 ## Closing control
 
 [Result](../theories/current/goodbye-control.md) · Plans: [meetings](closing-control/plan.md), [telephone](closing-control/phone-plan.md), [whales again](closing-control/whale-plan.md). Outputs lie beside the programs in [closing-control](closing-control/).
-Needs the [AMI annotations](../SOURCES.md#sami-human-meetings) unpacked in `$D/ami`, the S19A table of [T-1661](#closing-word) as `$D/retag.csv` and the 14 files of [S0000A](../SOURCES.md#s0000a-telephone-calls). Python 3.13, numpy 2.5.3. About 20 minutes on four cores.
+Needs the [AMI annotations](../SOURCES.md#sami-human-meetings) unpacked in `$D/ami`, the S19A table of [T-1661](#closing-word) as `$D/retag.csv` and the 14 files of [S2499A](../SOURCES.md#s2499a-telephone-calls). Python 3.13, numpy 2.5.3. About 20 minutes on four cores.
 
 ```sh
 mkdir -p "$D/apptek"
