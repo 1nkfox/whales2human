@@ -1,3 +1,25 @@
+ 2358  clusters with a dive of a named adult
+  347  adults 2, no calf
+ 1625  adults 1, no calf
+   22  out: number of adults unsure
+  104  adults 1, with calf
+   14  out: number of calves unsure
+   59  adults 3, no calf
+   46  out: mature male, or males not counted
+   57  adults 2, with calf
+   21  adults 4 or more, no calf
+   30  adults 4 or more, with calf
+    4  out: no calf counted but a calf photographed
+    4  adults 0, with calf
+    4  out: cluster number on two days
+   20  adults 3, with calf
+    1  adults 0, no calf
+main set, calf 0: 406 cases, 200 days, 320 with a family name
+main set, calf 1: 77 cases, 50 days, 59 with a family name
+no calf here, first diver with a calf elsewhere that day: 102
+all cases together, 2 adults: all gone in 60 s 0.663 of 404
+all cases together, 3 adults: all gone in 60 s 0.342 of 79
+by year {2005: (63, 1), 2006: (8, 0), 2007: (11, 0), 2008: (60, 7), 2009: (20, 2), 2010: (68, 20), 2011: (31, 7), 2012: (22, 1), 2014: (21, 1), 2015: (85, 26), 2016: (17, 12)}
 adults 1 calf 0: cases 1625 days 337  all gone 1625  a second gone   1
 adults 1 calf 1: cases 104 days  59  all gone 104  a second gone   4
 adults 2 calf 0: cases 347 days 185  all gone 239  a second gone 239
