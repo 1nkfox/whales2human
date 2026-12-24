@@ -2383,6 +2383,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1193 · Change in resemblance to the mother](maternal-rhythm.md)
 
+[T-2330 · Reversing the receivers in waveform review](id-weakreverse.md)
+
 [T-2202 · Disjoint alerts at equal peak and audio budgets](id-reviewtime.md)
 
 [T-2225 · Pulse intervals ranked same-day recordings above chance but often collided](id-ipilink.md)
