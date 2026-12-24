@@ -4659,9 +4659,16 @@ openings are from S01. We derived unit and date means. No call
 sequence or attribution to individual animals from this catalogue.
 
 **Clans of the families.** The workbook has no clan column. Figure S3 of the supplement
+([rsos211737_si_001.docx](https://ndownloader.figshare.com/files/35110074),
+SHA-256 `a88ea7e59f682472efe14892d858a30d293a53fcc6bdb17561eafcccaed83408`,
+picture `word/media/image3.png`,
+SHA-256 `ebd96a25bf5803cd6f2c2c39901816ccf191ffd4dc3b2e52bd126bb83cf0f058`)
 gives the clan of every day by color: EC2 for days of 3, 4, 5, 6, 15, 16, 21, 22, EE, H,
 K, P and X, for the mixed days `12-Y` and `20-Y` and for one day of A, EC3 for all
-other days of 12, EC1 for the other named families. Read by eye for
+other days of 12, EC1 for the other named families. The labels under the red
+bar, left to right: A, 21, 16, 16, 5, 16, 5, 15, 15, UNK, UNK, 22, 4, 6, UNK, 12-Y, 4, P,
+K, K, EE, K, P, K, UNK, K, X, X, P, 20-Y, H, 4, 3, K. Under the yellow one: five days of
+12. Read by eye, twice, for
 [T-2657](theories/current/accent-one-clan.md) ([#2657](https://github.com/DenisSergeevitch/whales2human/pull/2657)). The paper names the
 volunteers who audited audio files: Sarah Kromberg, Zac MacMillan Kenny, Kristen Cyr,
 Natalie Colbourne and Abbey Lewis.
