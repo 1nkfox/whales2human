@@ -42865,18 +42865,16 @@ their clocks and attribution without scoring the calls.
   to .2383. All six decisions agreed. These checks test arithmetic
   and reading precision. The observations are the same.
 
-## ADEON species worksheet disagreement ranks
+## ADEON species worksheet flag ranks
 
-[T-1857](../theories/current/adeon-species-disagreement-transfer.md) asks whether species-specific disagreement with the published ADEON hourly worksheets retains its order across two development deployments. On the frozen #1857 hours, BLE Spearman rank correlation is `0.80` (`n=480` and `744` per species; 10,000 date-cluster bootstrap draws, 95% interval `[0.20, 1.00]`, 0 undefined). The four species have the same top and bottom ranks, while the two middle ranks switch. Leave-one-date-cluster-out `rho` stays from `0.80` to `1.00` in 51/51 deletions. SAV is descriptive (`rho=0.8165`, with only 24 and 72 hours/species).
-
-This is agreement with validation worksheets, not detector calibration or ground truth. Validated positives are sparse (17 sperm whale, 4 porpoise/Kogia, 20 dolphin click, 9 dolphin whistle across the selected rows and both sites). Most disagreements are automated-positive / worksheet-negative. No biological or independent-deployment transfer claim follows.
+[T-2070](../theories/current/adeon-species-disagreement-transfer.md) compares literal pairs of binary worksheet flags on frozen #1857 development hours. BLE `rho = 0.80` (`n=480/744` per species, 95% date-bootstrap interval `[0.20, 1.00]`). SAV is descriptive (`rho = 0.8165`, 24 and 72 hours per species). Transfer is inconclusive. Worksheet zero means no validated mark and leaves manual-review coverage unknown. After scoring, ranks of automated positive counts alone and ranks of unequal flags with both deployment rows on overlap hours included each give `rho = 1.00`.
 
 ```sh
-python -I experiments/adeon_species_error_rank_transfer.py --inputs "$ADEON_META" --dates "$ADEON_META/dates.csv" > experiments/adeon-species-error-rank-transfer-result.json
-python -I experiments/adeon_species_error_rank_transfer_check.py --inputs "$ADEON_META" --dates "$ADEON_META/dates.csv" --primary experiments/adeon-species-error-rank-transfer-result.json
+python -I -X utf8 experiments/adeon_species_error_rank_transfer.py --inputs "$ADEON_META" --dates "$ADEON_META/dates.csv" > score.json
+python -I -X utf8 experiments/adeon_species_error_rank_transfer_check.py --inputs "$ADEON_META" --dates "$ADEON_META/dates.csv" --primary score.json
 ```
 
-The full [plan](adeon-species-error-rank-transfer-plan.md), [aggregate tables](adeon-species-error-rank-transfer-result.json), and independent check are committed. The source is SADEONP Figshare v2, CC BY 4.0; no audio or worksheet rows are redistributed.
+The [frozen plan and correction](adeon-species-error-rank-transfer-plan.md), [aggregate tables](adeon-species-error-rank-transfer-result.json) and independent check are committed. The source is SADEONP Figshare v2, CC BY 4.0. No audio or worksheet rows are redistributed.
 
 ## The 2 ms push at ADEON
 

@@ -22,3 +22,10 @@ After Draft authorization, run `python -I experiments/adeon_species_error_rank_t
 Dated amendment before scoring (2026-12-23): bootstrap draws with tied-constant species rates have undefined Spearman correlation and are reported separately. More than 5% undefined draws forces an inconclusive verdict; otherwise the percentile interval uses defined draws only.
 
 Dated clarification before scoring (2026-12-23): the 50-hour / five-date feasibility gate applies to the confirmatory BLE primary comparison only; SAV is descriptive as already specified and is not failed for having fewer hours.
+
+
+## Dated owner-review correction, 2026-12-24
+
+This study's ID is **T-2070**. The original title reused T-1857, which identifies the separate click-train contribution [#1857](https://github.com/DenisSergeevitch/whales2human/pull/1857) that supplied the date inventory. The original registration above is preserved for provenance.
+
+[Owner review](https://github.com/DenisSergeevitch/whales2human/pull/2070#pullrequestreview-6489725241) and [#2008](https://github.com/DenisSergeevitch/whales2human/pull/2008) establish the worksheet interpretation used in the corrected report. `Validated=0` records no validated mark and leaves review status and reviewed duration unknown. The planned binary mismatch arithmetic, threshold and study cohort are preserved as a descriptive comparison. We withdraw the disagreement and transfer interpretations and classify the evidence as inconclusive. The post hoc checks compare automated-positive rankings alone, enumerate all 24 four-species permutations for the correlation threshold, and include both measurements of the 192 ADEON3/ADEON4 overlapping BLE site-hours as a sensitivity. These are overlap keys with one row per deployment. The check uses the same development dates.

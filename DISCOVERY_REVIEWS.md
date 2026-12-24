@@ -127,7 +127,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-22 · @Nafarion · [#1759](https://github.com/DenisSergeevitch/whales2human/pull/1759). No discovery changed. [Onset cycle](theories/failed/cycle-surprise.md) failed the type, identity and correction gates.*
 
-*Reviewed 2026-12-23 by @SeiOkami in [#2070](https://github.com/DenisSergeevitch/whales2human/pull/2070). No discovery changed and the progress bar is unchanged. [T-1857](theories/current/adeon-species-disagreement-transfer.md) finds the four-species worksheet-disagreement rank transfers between ADEON3 and ADEON4 BLE development hours (`rho = 0.80`, 95% date-bootstrap interval `[0.20, 1.00]`); this is not calibration or truth and does not establish another-deployment transfer.*
+*Reviewed 2026-12-24 by @SeiOkami in [#2070](https://github.com/DenisSergeevitch/whales2human/pull/2070). No discovery changed. [T-2070 · ADEON worksheet flag rankings](theories/current/adeon-species-disagreement-transfer.md) retains the descriptive rank comparison (`rho = 0.80`) and withdraws the transfer interpretation after [owner review](https://github.com/DenisSergeevitch/whales2human/pull/2070#pullrequestreview-6489725241). Manual-review coverage is unknown and automated-positive counts alone give `rho = 1.00`.*
 
 *Reviewed 2026-12-23 in [#1834](https://github.com/DenisSergeevitch/whales2human/pull/1834). No discovery changed and the progress bar is unchanged. [Whalers and learning between whales](theories/current/whalers.md): in the data of Whitehead et al. 2021, 70 logbooks record no strike of any species. Without them the fall in whalers' success holds, its speed is uncertain, and learning between family units no longer fits better than other models.*
 

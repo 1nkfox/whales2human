@@ -1,6 +1,7 @@
-"""Independent standard-library recount for T-1857/#2070; does not import the scorer."""
+"""Independent standard-library recount for T-2070; does not import the scorer."""
 import argparse,csv,datetime,hashlib,json,math,random
 from collections import Counter,defaultdict
+from itertools import permutations
 from pathlib import Path
 
 SP=["SpermWhale","PorpoiseKogia","DolphinClick","DolphinWhistle"]
@@ -37,6 +38,43 @@ def rho(a,b):
  return sum(x*y for x,y in zip(da,db))/math.sqrt(xx*yy)
 def pct(x,p):
  x=sorted(x); pos=(len(x)-1)*p; j=int(pos); return x[j]+(x[min(j+1,len(x)-1)]-x[j])*(pos-j)
+def independent_diagnostics(allrows, rows):
+ removed = defaultdict(list)
+ for row in allrows:
+  removed[row["key"]].append(row["dep"])
+ overlap = [key for key, deps in removed.items() if len(deps)>1]
+ if any(site != "BLE" or sorted(removed[site, hour]) != ["ADEON3", "ADEON4"] for site, hour in overlap):
+  raise SystemExit("FAIL overlap provenance")
+ automated = defaultdict(Counter)
+ mismatched = defaultdict(Counter)
+ paired_counts = Counter()
+ for cohort, selected in (("retained", rows), ("all", allrows)):
+  for row in selected:
+   if row["site"] != "BLE":continue
+   for species, (v, a) in row["v"].items():
+    if not (v and a):continue
+    if cohort == "retained":
+     paired_counts[v+a] += 1
+     automated[row["dep"]][species] += a == "1"
+    else:
+     mismatched[row["dep"]][species] += v != a
+ auto = {dep:[counts[sp] for sp in SP] for dep, counts in sorted(automated.items())}
+ both = {dep:[counts[sp] for sp in SP] for dep, counts in sorted(mismatched.items())}
+ orders = tuple(permutations(range(4)))
+ return {
+  "ble_unequal_flags": paired_counts["01"]+paired_counts["10"],
+  "ble_automated_positive_without_validated_mark": paired_counts["01"],
+  "automated_positive_counts_in_species_order": auto,
+  "automated_positive_rho": rho(*auto.values()),
+  "untied_permutation_threshold_hits": sum(sum((i-j)**2 for i,j in enumerate(order))<=2 for order in orders),
+  "untied_permutations": len(orders),
+  "overlap_first_utc_date": min(hour for _, hour in overlap).date().isoformat(),
+  "overlap_last_utc_date": max(hour for _, hour in overlap).date().isoformat(),
+  "overlap_rows_per_deployment": len(overlap),
+  "overlap_included_unequal_flags_in_species_order": both,
+  "overlap_included_rho": rho(*both.values()),
+ }
+
 def main():
  ap=argparse.ArgumentParser();ap.add_argument("--inputs",required=True);ap.add_argument("--dates",required=True);ap.add_argument("--primary",required=True);a=ap.parse_args(); root=Path(a.inputs); dp=Path(a.dates)
  if sha(dp)!=DATE_PIN:raise SystemExit("FAIL dates hash")
@@ -74,7 +112,7 @@ def main():
     n+=1;cell[v+w]+=1
    if n<min_n:raise SystemExit("FAIL support")
    bad=cell["01"]+cell["10"]
-   out[s]={"n":n,"missing":missing,"disagreements":bad,"rate":bad/n,"validated0_auto0":cell["00"],"validated0_auto1":cell["01"],"validated1_auto0":cell["10"],"validated1_auto1":cell["11"]}
+   out[s]={"n":n,"missing":missing,"unequal_flags":bad,"rate":bad/n,"validated0_auto0":cell["00"],"validated0_auto1":cell["01"],"validated1_auto0":cell["10"],"validated1_auto1":cell["11"]}
   return out
  p={d:counts_for(d,"BLE",50) for d in ("ADEON3","ADEON4")}; sav={d:counts_for(d,"SAV",1) for d in ("ADEON3","ADEON4")}
  observed=rho([p["ADEON3"][s]["rate"] for s in SP],[p["ADEON4"][s]["rate"] for s in SP])
@@ -110,10 +148,14 @@ def main():
     rates.append([bad[s]/den[s] for s in SP])
    lodo.append((drop_dep,drop_day,rho(*rates)))
  primary=json.load(open(a.primary,encoding="utf-8"));checks=0
+ inventory_expected = {"eligible_rows_before_overlap_removal":len(allrows), "overlap_keys_removed":sum(n>1 for n in counts.values()),
+                       "unique_hours":len(rows), "date_clusters":len({row["day"] for row in rows})}
+ if primary["inventory"] != inventory_expected:raise SystemExit("FAIL inventory comparison")
+ checks+=1
  def close(x,y,tol=1e-12):return (x is None and y is None) or (x is not None and y is not None and abs(x-y)<=tol)
  for dep,site,ours,theirs in [(d,"BLE",p[d],primary["primary_ble"][d]) for d in p]+[(d,"SAV",sav[d],primary["descriptive_sav"][d]) for d in sav]:
   for s in SP:
-   for k in ("n","missing","disagreements","validated0_auto0","validated0_auto1","validated1_auto0","validated1_auto1"):
+   for k in ("n","missing","unequal_flags","validated0_auto0","validated0_auto1","validated1_auto0","validated1_auto1"):
     if ours[s][k]!=theirs[s][k]:raise SystemExit("FAIL table "+dep+" "+site+" "+s+" "+k)
     checks+=1
    if not close(ours[s]["rate"],theirs[s]["rate"]):raise SystemExit("FAIL rate")
@@ -127,5 +169,11 @@ def main():
  checks+=3
  if len(lodo)!=primary["leave_one_date_cluster_out"]["n"] or not close(min(x[2] for x in lodo),primary["leave_one_date_cluster_out"]["min_rho"]) or not close(max(x[2] for x in lodo),primary["leave_one_date_cluster_out"]["max_rho"]) or any(x[2] is None or x[2]<=0 for x in lodo):raise SystemExit("FAIL date deletion diagnostic")
  checks+=1
- print(json.dumps({"independent_check":"PASS","checks":checks,"date_deletions":len(lodo),"date_deletion_min":min(x[2] for x in lodo),"date_deletion_max":max(x[2] for x in lodo),"inventory":[len(allrows),sum(v>1 for v in counts.values()),len(rows)],"ble_date_clusters":{d:len(bydate[d]) for d in bydate},"rho":observed,"bootstrap_undefined":undefined,"bootstrap_interval":[lo,hi]},indent=2))
+ diagnostic = independent_diagnostics(allrows, rows)
+ if diagnostic != primary["after_scoring_diagnostics"]:raise SystemExit("FAIL after-scoring diagnostics")
+ numerical = undefined <= 500 and observed is not None and observed >= .8 and lo is not None and lo > 0
+ if numerical != primary["original_numeric_threshold_met"] or primary["verdict"] != "INCONCLUSIVE":
+  raise SystemExit("FAIL corrected interpretation or historical threshold")
+ checks+=len(diagnostic)+2
+ print(json.dumps({"independent_check":"PASS","checks":checks,"date_deletions":len(lodo),"date_deletion_min":min(x[2] for x in lodo),"date_deletion_max":max(x[2] for x in lodo),"inventory":[len(allrows),sum(v>1 for v in counts.values()),len(rows)],"ble_date_clusters":{d:len(bydate[d]) for d in bydate},"rho":observed,"bootstrap_undefined":undefined,"bootstrap_interval":[lo,hi],"after_scoring_diagnostics":diagnostic,"verdict":"INCONCLUSIVE"},indent=2))
 if __name__=="__main__":main()
