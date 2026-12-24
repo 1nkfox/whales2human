@@ -1014,6 +1014,21 @@ python3 -I experiments/s744a-search-to-buzz-transfer/check.py --data-dir "$DATA"
 
 Expect `primary1_kin_plus_accel` `ΔLL = +0.00161` (`p = .342`, `beta = −0.214`), `primary2_kin_env_plus_accel` `+0.00131` (`p = .504`, `beta = −0.245`), model-free `−0.0490` (`p = .177`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-6`).
 
+## Kogia alternation
+
+[T-2381](../theories/failed/kogia-turns.md) · [plan](kogia-alternation/plan.md) · [program](kogia-alternation/score.py), [output](kogia-alternation/output.txt) · [after the score](kogia-alternation/posthoc.py), [output](kogia-alternation/posthoc.txt) · [second count](kogia-alternation/check.py), [output](kogia-alternation/check.txt). Python 3.11 or newer, standard library only. Input: the authors' repository of [S1313K](../SOURCES.md#s1313k-kogia-burst-timing-calibration), kept outside this one. Do not run its code.
+
+```sh
+git clone https://github.com/austinmaia/kogia_click_timing "$D/kogia"
+git -C "$D/kogia" checkout 2cfb8ddf1ad918893fdce27f6d3c4c0144a30a85
+python3 -I experiments/kogia-alternation/score.py "$D/kogia" --procs 8      # under a CPU minute
+python3 -I experiments/kogia-alternation/posthoc.py "$D/kogia" --procs 8
+python3 -I experiments/kogia-alternation/check.py "$D/kogia"
+python3 -I experiments/kogia-alternation/bearing_error.py "$D/kogia"      # bearing_error.txt
+```
+
+The commit fixes the click databases; the first two programs also verify the table of recordings. Expect `gate: PASSED`, `all whole: p <= .05 in 21 of 23`, `clean whole: p <= .05 in 2 of 23`. Fixed seeds, no manual step.
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
