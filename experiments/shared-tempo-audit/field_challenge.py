@@ -1,5 +1,6 @@
 """Post-score influence and source checks, recorded after 5a0290056. See field-plan.md."""
 from collections import Counter, defaultdict
+from dataclasses import replace
 from decimal import Decimal
 from hashlib import sha256
 from itertools import product
@@ -135,6 +136,49 @@ def support(tags, cases):
     print('sum',*(totals[i] for i in range(6)))
 
 
+def recording_parts(source, path, folder, tags, bounds, moved, bad, cs):
+    """Split sw061b00 as in #2100. Keep Bout. Report differences even if scores agree."""
+    earlier = [(start, rec[6:9]) for (tag, start), seq in vectors(source).items()
+               if tag == 'sw061b' for _, _, _, rec in seq]
+    later = {i:start for (tag, start), seq in vectors(path).items()
+             if tag == 'sw061b' for i, _, _, _ in seq}
+    old = tags['061b']
+    new = []
+    parts = defaultdict(set)
+    for r in old:
+        tag, rec, bout = r.block
+        if rec == 'sw061b00':
+            part, = {v for t, v in earlier if abs(later[r.line]-t) <= Decimal('.0001')}
+            parts[r.block].add(part)
+            r = replace(r, block=(tag, rec+'/'+part, bout))
+        new.append(r)
+    print('March 2 parts', len(set.union(*parts.values())), 'blocks', len(parts),
+          'mixed', sum(len(p)>1 for p in parts.values()))
+    trace = F['sensor'](folder, '061b')
+    def rebuild(seq):
+        issues = F['issue'](seq, trace, *bounds['061b'], Counter())
+        cases = F['outcomes'](issues, seq, bad, moved['061b'], Counter())
+        inputs = [(x.cue.line, x.cue.pace(), x.prior.line, x.history, x.motion,
+                   x.stale and (x.stale.line, x.stale.pace())) for x in issues]
+        returns = [(z.x.cue.line,z.target.line,z.clean,z.moved) for z in cases]
+        return inputs, returns, [z for z in cases if z.clean]
+    x0, y0, _ = rebuild(old)
+    x1, y1, revised = rebuild(new)
+    alt = [z for t in F['TAGS'] for z in (revised if t == '061b' else cs) if z.x.tag == t]
+    def blocks(rows):
+        groups = defaultdict(list)
+        for z in rows:
+            groups[z.x.cue.block].append(z.x.cue.line)
+        return [groups[b] for b in sorted(groups)]
+    b0, b1 = blocks(cs), blocks(alt)
+    print('March 2 unchanged inputs, returns, rotation sets, rotation order',
+          x0==x1, y0==y1, sorted(b0)==sorted(b1), b0==b1)
+    if x0!=x1 or y0!=y1 or b0!=b1:
+        groups = F['grouping'](tags)
+        main = F['score']('recording_parts',alt,groups)
+        F['rotate'](alt,groups,main)
+
+
 def challenge(source, path, folder):
     tags = F['read'](path)
     replacement = audit(source,path)
@@ -169,6 +213,7 @@ def challenge(source, path, folder):
             for k in dict.fromkeys(groups[c.x.tag] for c in keep)}
     print('omit and refit, %', ' '.join(f'{k}={v:+.3f}' for k,v in omit.items()))
     support(tags,cs)
+    recording_parts(source,path,folder,tags,bounds,moved,bad,cs)
 
 
 if __name__ == '__main__':

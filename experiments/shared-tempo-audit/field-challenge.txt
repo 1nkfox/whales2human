@@ -28,3 +28,5 @@ tag clean other_tag A three offsets roles
 115b 4 0 0 0 0 0
 134a 0 0 0 0 0 0
 sum 161 55 15 6 5 5
+March 2 parts 3 blocks 37 mixed 0
+March 2 unchanged inputs, returns, rotation sets, rotation order True True True True
