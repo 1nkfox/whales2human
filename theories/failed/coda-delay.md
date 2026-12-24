@@ -90,10 +90,10 @@ file's own time stamps put those runs a week before the displayed code was last 
 file, only the older one gives. That older network, left in the comments, never sees the answer.
 
 Our planned rule for telling the two apart came out **undetermined**, because we had trained the displayed network for 301 epochs and not the
-notebook's 1,001: .128 fits only the older one, and .058 is a little below the older one's range. *Added after the score:* at 1,001 epochs the displayed network has .011 to .013 with one pause and .012 to .020 with four, far
-below both printed numbers. The stored log of
-that run shows a training error near .09 and a validation error of .11 to .13 beside the test error of .058. A network that copies would be low on
-all three. So the printed numbers fit the older network with a lucky test split.
+notebook's 1,001: .128 fits only the older one, and .058 is a little below the older one's range. *Added after the score:* at 1,001 epochs the
+displayed network has .011 to .013 with one pause and .012 to .020 with four, far below both printed numbers. The stored log of the run with four
+pauses shows a training error near .09 and a validation error of .11 to .15 beside a test error of .054 to .072. A network that copies would be
+low on all three. So the printed numbers fit the older network with a lucky test split.
 
 Of the stored transformer results on pauses, duration and click gaps, only cell 252 is dated after the displayed code. **Whoever reuses the notebook
 should repair the displayed code first.** This says nothing about the article's figures.
