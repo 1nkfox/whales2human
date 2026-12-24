@@ -47206,6 +47206,24 @@ python3 -I experiments/hear_who_r1_arrival.py "$D/retag.csv" "$OUT/matches.csv" 
 
 Expect 176, 75, 60, 9, 4, 9 and 1 one-to-one matches (090a/b, 119a/b, 091a/b, 078a/c, 078b/c, 133a/b, 100a/b). The scorer prints R1 dev 86 decided and 8 contradictions (excerpt bootstrap 0–.253), held-out 127 and 43 (Wilson .262–.425, excerpt bootstrap .105–.638; 119a/b 61 and 37, bootstrap .189–.976). The δ grid on 090a/b ends `FROZEN delta = 0.025 ms`. R2 held-out gives 57 decided and 0 contradictions (Wilson upper .063), arrival 73 concordant and 4 discordant over 4 excerpts, and `verdict: PASS`. It rewrites the 50-row clock table byte for byte. The first post hoc script (not a gate) prints the signature gaps, the δ sensitivity, the leave-one-date-out counts (without 01-04-2015: 7 decided on 1 date), per-excerpt offset gaps, shuffle p .0005 (held-out) and .2054 (dev), and R2 against R1 48 of 49. The review script (post hoc, after independent review, not a gate) must match [hear-who-review-output.txt](hear-who-review-output.txt) line for line: the swap test gives held-out 57 decided, 0 contradictions and arrival 4 concordant to 73 discordant (`FAIL`), random signatures on 091a/b 4 contradictions in 21,021 decisions, the arrival gate 38 codas in 4 excerpts and 2 bouts with 1 of 73 concordant comparisons beyond the motion allowance of #81 (71 to 6 after a per-excerpt trend), and 10 of 39 excerpt pairs spanning more than 2 ms. The check recomputes the δ grid (`chosen delta 0.025`) and prints the same matches, the same R1 and R2 counts, and `recount verdict: PASS`. The R1 arrival script (post hoc, after the maintainer's review, not a gate) must match [hear-who-r1-arrival-output.txt](hear-who-r1-arrival-output.txt) line for line: single `Focal` credits give 149 concordant, 4 discordant and 2 tied relative-order comparisons from 62 matched codas (46 on 091a/b, 16 on 119a/b), and 1 of the 149 clears the motion allowance of #81 (rows 2684/2754 against 2685/2755). No manual steps.
 
+## T-1848 · Ship tracks and measured noise
+
+[Page](../theories/current/ais-quiet-windows-and-openwhale.md) · [431 days](ais-noise-control/daily_431d_summary.csv) · [Two days by minute](ais-noise-control/minute_validation_2d.csv) · [Scorer](ais-noise-control/score.py), standard library only
+
+```sh
+python3 -I experiments/ais-noise-control/score.py
+```
+
+Expect 76.1% quiet minutes of 620,640, correlations +0.743 and +0.527 (40–100 Hz), +0.036 and +0.639 (100–500 Hz), and labels that a loudness cut separates: quiet up to 21.69 dB, ship from 22.20 dB.
+
+From the source files named in [SOURCES.md](../SOURCES.md#s-openwhale-ais-ship-tracks-and-noise-tables), with numpy, pandas and scipy:
+
+```sh
+python3 experiments/ais-noise-control/build.py AIS_2021_06_07.zip MARS-20210607T000000Z-2kHz.wav
+```
+
+Expect 58 ships, +0.527 and +0.638. For 18 November 2017: 28 ships, +0.743 and +0.036.
+
 ## T-2212 · After a slow click on the way up, a male sperm whale goes straight to the surface
 
 [#2212](https://github.com/DenisSergeevitch/whales2human/pull/2212) · [Page](../theories/failed/slow-click-climb.md) · [Plan](slow-click-climb/plan.md) · Programs: [page reader](slow-click-climb/plots.py), [rule and score](slow-click-climb/rule.py), [2016 and 2017](slow-click-climb/development.py), [look without calls](slow-click-climb/blind.py), [the one score](slow-click-climb/test.py), [second program](slow-click-climb/second.py)
