@@ -39,3 +39,24 @@ M37,,,theories/current/near-join.md,,"by the plan it counts only if joining is f
 M38,no,1.16,theories/current/gulf-codas.md,"1.16 times as often (0.93 to 1.45), 127 and 258 pairs","two judges accepted a quarter of the calls in the table, so the table may be the reason"
 M39,yes,30,theories/current/tide-depth.md,"| **2017 to 2018 and 2019 to 2020, planned test** | **+30 (3 to 57)** | 761, 2,372, 127 |",
 M40,,,experiments/adeon-coupling.md,,closed without a score
+P01,no,1.07,theories/failed/coda-lead-lag.md,"| Untouched date 2016-05-12, 127 codas (sw133b) | 5 vs 4.67 | 0.50 | Pre-registered test. **Does not replicate** |",5/4.67
+P02,no,-0.91,theories/failed/norway-click-beat.md,| **−0.8355 ± 1.9948** | −0.42 | **0.6540** | **1.75 ms** | **too small to forecast** |,signed root of -0.84 ms2
+P03,no,15,theories/failed/first-down-again.md,| **All (decides)** | **67** | **+15%** | **.059** |,limit .05
+P04,,0.71,theories/current/shared-turn-again.md,"| **Within 5 km (decides)** | +0.70 | **+0.71** (p .0001) | 280 | **1, needed 3** |","the plan asked for three pairs, one came"
+P05,no,1.08,theories/failed/buzz-goes-down.md,| **All three dates (decides)** | **x1.08** (90% x0.81 to x1.45) | **.32** | 58 |,"the page lowers the promise after the score, from 100% to 50 to 74%"
+P06,no,0.05,discoveries/shared-pace-north.md,"near minus far +0.26 (-0.01 to 0.55), then +0.05 (-0.26 to 0.31)",the promise is for the second of the two
+P07,no,0.4,theories/failed/start-stop.md,"**+0.4 (-0.1 to +0.9)**, more than 30 degrees apart |",
+P08,yes,0.60,discoveries/shared-hour.md,"| **All other seasons, [frozen rule](../experiments/depth-ahead/plan.md)** | **+0.29 (0.23 to 0.42)** | 634 on 50 |","+.29 in the measure of the test, where +.30 had been seen: .62 x .29/.30; the owner calls it a repeat on recordings known in outline"
+P09,yes,0.165,discoveries/shared-hour.md,"| **2017-2018 and 2019-2020, planned** | **+0.17 (0.07 to 0.32), held** | 946 on 45 | +0.07 |",
+P10,no,0.24,experiments/moves-together/gulf-plan.md,"| 2. Up to 1.5 hours apart, 557 and 252 pairs | +0.24 (-0.05 to +0.59) | Not confirmed |",
+P11,,0.16,discoveries/gulf-course.md,"| +0.16, one week only | 24% | 22 on 2 | **no verdict** |","the plan asked for eight weeks, one came"
+P12,yes,0.38,discoveries/slow-click-hunt-over.md,"| **The rule, 2005 and 2010** | **35** | **6** | **4** | **6.5** | **.040** |",1 - 4/6.5
+P13,no,0.24,discoveries/gulf-second-look.md,"| +0.24 (-0.08 to +0.41) | 0.45% | 199, 24, 14 | **not confirmed** |",
+P14,,,discoveries/gulf-second-look.md,"Ten weeks were needed, so there is **no verdict** on course or pace","the plan asked for ten weeks, three came"
+P15,no,0.89,discoveries/gulf-second-look.md,"| +0.24 (-0.09 to +0.52) | | 276 whales, 13 weeks | **open** |",.24 of the .27 seen
+P16,no,3.7,theories/current/silence-course.md,| **Three new dates (decides)** | **24** | **−3.7** | **.24** | −3.3 | .83 |,
+P17,yes,18.5,theories/current/course-again.md,"| **Three new pairs, 10 min (decides)** | **+.191** | +.135 | **.0067** | 175 |",20 x .191/.207
+P18,yes,0.22,theories/current/three-more-pairs.md,| **Planned: begun 3 to 15 min apart** | **5** | **-2.6** | **.038** |,.5 x 2.6/5.9
+P19,no,-0.18,theories/failed/side-rule.md,"| **Vote 1.** Over onto the back by the left, 81 rolls | **32%** | 2 of 9 | .98 |",
+P20,no,0.16,theories/failed/side-rule.md,"| **Vote 2.** Lying on the right, 1,258 spells | 66% | 11 of 15 | .042 |",limit .025
+P21,,,experiments/aeon-coupling-plan.md,,waits for its score
