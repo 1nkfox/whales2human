@@ -199,7 +199,7 @@ def rates(days, prefix=""):
 
 
 def format_rates(interval):
-    return ", ".join(f"{x:+.6f}" if x is not None else "NA" for x in interval)
+    return ", ".join(f"{float(x):+.6f}" if x is not None else "NA" for x in interval)
 
 
 def summarize(label, metric):
