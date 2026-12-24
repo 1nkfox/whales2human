@@ -46953,6 +46953,18 @@ Without buzzes listed near the surface, [expected output](towards-buzz/surface-o
 "$P" -I experiments/towards-buzz/surface.py "$D"
 ```
 
+## Half of a marked minute
+
+[T01 · #2607](../theories/failed/buzz-halves.md) · [Plan](buzz-halves-plan.md).
+From the repository root with Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and rdata 1.1.0.
+Set `D` to an external directory containing [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) `Supplementary_data.Rdata` (Wensveen et al., 0a36e4c) and [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` (Marques and tag teams, download in f35af43 supplement line 69). Both SHA-256 checked. The rdata time-class warnings leave numeric UTC seconds, checked by the minute loader.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -m experiments.buzz_halves "$D" "$D/clall.txt"
+```
+
+Expect 154, 98 and 61 forecasts. Mean losses in printed order .19066903, .21000781, .20830486, .20788935. All rotations .20751384. The shifted and stricter checks give 309, 312 and 185 decisions. No manual scoring.
+
 ## Buzz after buzz
 
 [Result](../theories/failed/buzz-after-buzz.md) · [Plan](buzz-after-buzz/plan.md) · [Expected output](buzz-after-buzz/output.txt).

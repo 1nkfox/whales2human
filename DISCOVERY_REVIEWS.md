@@ -117,6 +117,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875). No discovery changed. [T-1875](theories/current/level-switch.md) lacks repeated support and verified arrivals. The reversal gain changes sign under clock uncertainty. No progress check passed.*
 
+*Reviewed 2026-12-24 in [#2607](https://github.com/DenisSergeevitch/whales2human/pull/2607). No discovery changed. [T01 · Half of a marked minute](theories/failed/buzz-halves.md) lost to the recipient's own history and to displaced timing on three reused dates.*
+
 *Reviewed 2026-12-23 in [#2066](https://github.com/DenisSergeevitch/whales2human/pull/2066). No discovery changed and the progress bar is unchanged. [Buzz after buzz](theories/failed/buzz-after-buzz.md): the near miss of check A1 in T-429 did not repeat on three other dates, 773 buzzes, p .73. After review: without "buzzes" listed at the surface p .58, same reading.*
 
 *Reviewed 2026-12-23 in [#2061](https://github.com/DenisSergeevitch/whales2human/pull/2061). No discovery changed and the progress bar is unchanged. [Toward a companion's buzz](theories/failed/towards-buzz.md): a hunting whale is not shown to move toward the depth where its companion has just buzzed, +1.26 m (−0.87 to +3.38), p .12, after 823 buzzes on four reused dates, and −1.74 m, p .92, after 484 on three others. In minutes when sound is known to have passed −2.54 m, p .83, after 187.*
