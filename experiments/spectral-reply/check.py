@@ -171,7 +171,7 @@ def main() -> None:
             "duration_end": onset + this_duration,
         })
 
-    status: Counter[tuple[str, str]] = Counter()
+    status: Counter[tuple[str, str, str]] = Counter()
     for trigger in scored_inputs:
         stream = other_events.get(str(trigger["rec"]), [])
         following = [event for event in stream if event[1] == trigger["day"]
@@ -220,6 +220,7 @@ def main() -> None:
         return hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()
 
     chosen = match(scored_inputs)
+    survivors = [(a, i) for a, i in chosen if not a["overlap"] and not i["overlap"]]
     clear = match([row for row in scored_inputs if not row.get("overlap", False)])
     clear_unique = [(a, i) for a, i in clear if a["event_line"] != i["event_line"]]
     pair_digest = digest(chosen)
@@ -238,10 +239,19 @@ def main() -> None:
                   for selection in itertools.product(means.values(), repeat=len(means)))
     interval95 = [percentile(boot, .025), percentile(boot, .975)]
     interval90 = [percentile(boot, .05), percentile(boot, .95)]
-    direction_ok = sum(v < 0 for v in means.values()) >= math.ceil(2 * len(means) / 3)
+    agreeing = sum((v > 0 and estimate > 0) or (v < 0 and estimate < 0) for v in means.values())
+    direction_ok = agreeing >= math.ceil(2 * len(means) / 3)
     omissions = [math.fsum(v for other, v in means.items() if other != day) / (len(means) - 1) for day in means]
     stable = all((v <= 0 if estimate < 0 else v >= 0) for v in omissions)
     criteria = (interval95[0] > 0 or interval95[1] < 0) and abs(estimate) >= math.log10(1.2) and direction_ok and stable
+    # Check the exploratory reporting rule separately from the four frozen gates.
+    verdict = "inconclusive"
+    if len(chosen) < 30 or len(means) < 6:
+        verdict = "evidence gap"
+    elif criteria and p_exact < .05:
+        verdict = "association detected"
+    elif max(map(abs, interval90)) < math.log10(1.2):
+        verdict = "20% difference excluded"
     date_sd = math.sqrt(math.fsum((value - estimate) ** 2 for value in means.values()) / (len(means) - 1))
     date_se = date_sd / math.sqrt(len(means))
 
@@ -257,6 +267,10 @@ def main() -> None:
         "overlap_and_shared_outcome_audit": {
             "base_pairs_with_at_least_one_overlapping_cue": sum(bool(a.get("overlap")) or bool(i.get("overlap")) for a, i in chosen),
             "base_pairs_sharing_the_same_next_event": sum(a["event_line"] == i["event_line"] for a, i in chosen),
+            "nonoverlap_pairs_without_rematching": len(survivors),
+            "nonoverlap_distinct_pairs_without_rematching": sum(
+                x["event_line"] != y["event_line"] for x, y in survivors
+            ),
             "nonoverlap_pairs_after_rematching": len(clear),
             "nonoverlap_dates_after_rematching": len({str(a["day"]) for a, _ in clear}),
             "nonoverlap_pair_counts_by_date": dict(Counter(str(a["day"]) for a, _ in clear)),
@@ -272,7 +286,9 @@ def main() -> None:
         "exact_sign_flip_p": p_exact,
         "bootstrap95_log10": interval95,
         "bootstrap90_log10": interval90,
+        "dates_agreeing_with_estimate": agreeing,
         "four_frozen_effect_stability_gates_pass": criteria,
+        "verdict": verdict,
         "date_level_sample_sd_log10": date_sd,
         "date_level_standard_error_log10": date_se,
         "rough_80pct_mde_log10_t_approximation": 3.289 * date_se,

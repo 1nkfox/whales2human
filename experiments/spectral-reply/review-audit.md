@@ -4,7 +4,7 @@
 
 ## Call overlap and shared outcomes
 
-For each eligible wearer coda, define its annotated span as `[TsTo, TsTo + Duration]`. A cue overlaps if that span intersects an annotated same-recording, same-date coda with `Focal = 0` and `Whale > 1`. This checks whether a non-wearer coda was already underway or began before the cue ended.
+The dated amendment used ambiguous wording about dropping pairs. Both scripts actually screen **individual cues** before rerunning the original greedy matcher on all surviving candidates. An annotated same-date, same-recording coda with `Focal = 0` and `Whale > 1` overlaps a cue when its start is strictly before the cue end and its end is strictly after the cue start. Ends for this screen are `TsTo + Duration`. Endpoint contact alone does not count. After rematching, drop pairs whose two triggers point to the identical S19A outcome row. Do not rematch a second time. This is a within-pair check and does not establish independence across pairs.
 
 | Check | Result |
 | --- | ---: |
@@ -15,11 +15,13 @@ For each eligible wearer coda, define its annotated span as `[TsTo, TsTo + Durat
 | Shared-outcome pairs among those 14 | 2 |
 | Pairs after both exclusions | 12 |
 
+Two post hoc checks clarify the distinction. Dropping whole overlapping pairs from the original 51 without rematching leaves eight, then six after dropping shared outcomes. Counting endpoint contact as overlap and rematching yields exactly the same 14 and 12 pair lists. The latter check used inclusive comparisons in the two overlap inequalities only.
+
 The 12-pair sensitivity sample is below the frozen 30-pair floor. No latency effect is reported for it. The scoring scripts independently reproduce the counts and pair-list hashes.
 
 ## Date precision
 
-The seven original date means have sample SD 0.167 log10 and standard error 0.063. A rough 80%-power, two-sided 5% t approximation gives an MDE of 0.208 log10 (ratio 1.62), assuming the observed date variability persists. The frozen 20% threshold is `log10(1.2) = 0.079`. This rough calculation is not exact sign-flip power and is highly uncertain with seven dates; a future plan should do its power calculation before scoring.
+The seven original date means have sample SD 0.167 log10 and standard error 0.063. A rough 80%-power, two-sided 5% t approximation gives an MDE of 0.208 log10 (ratio 1.615), assuming the observed date variability persists. The frozen 20% threshold is `log10(1.2) = 0.079`. This rough calculation is not exact sign-flip power and is highly uncertain with seven dates; a future plan should do its power calculation before scoring.
 
 For a future sample, use at least five non-overlapping matched pairs per date and at least six dates as a minimum coverage rule, then determine the total number of new dates from a pre-score power calculation. These post-score recommendations do not change the frozen decision rule for the original comparison.
 
@@ -33,4 +35,4 @@ On 2015-03-31 the matched sample contains 11 pairs on sw090a and four on sw090b;
 
 ## Interpretation
 
-The original matched estimate was −0.135 log10, with an exact date sign-flip *p* of 0.078125. Four frozen interval/effect/direction/leave-one-date-out checks pass, but the plan did not set an alpha threshold. The result remains inconclusive. The overlap and shared-outcome controls further show that these reused annotations cannot support a clean follow-up estimate at the planned sample floor.
+The original matched estimate was −0.135 log10, with an exact date sign-flip *p* of 0.078125. All four planned checks pass. The additional sign-flip threshold of 0.05 was chosen after scoring. The exploratory result remains inconclusive under this stricter reporting rule. The overlap and shared-outcome controls further show that these reused annotations cannot support a clean follow-up estimate at the planned sample floor.

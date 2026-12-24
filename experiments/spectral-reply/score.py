@@ -202,6 +202,7 @@ def main() -> None:
         ).hexdigest()
 
     pairs = match_pairs(eligible)
+    kept = [(a, i) for a, i in pairs if not (a["overlap"] or i["overlap"])]
     clean_pairs = match_pairs([trigger for trigger in eligible if not trigger.get("overlap", False)])
     distinct_outcome_pairs = [
         (a, i) for a, i in clean_pairs if a["next_event_row"] != i["next_event_row"]
@@ -232,7 +233,7 @@ def main() -> None:
         date: sum(value for other, value in date_means.items() if other != date) / (len(date_means) - 1)
         for date in date_means
     }
-    direction_dates = sum(value < 0 for value in date_means.values())
+    direction_dates = sum(value * score > 0 for value in date_means.values())
     assoc_detected = (
         ci95[0] > 0 or ci95[1] < 0
     ) and abs(score) >= math.log10(1.2) and direction_dates >= math.ceil(2 * len(date_means) / 3) and all(
@@ -240,6 +241,7 @@ def main() -> None:
     )
     equivalent = ci90[0] > -math.log10(1.2) and ci90[1] < math.log10(1.2)
     enough = len(pairs) >= 30 and len(date_means) >= 6
+    # Post-score caution only: the original plan gave no sign-flip alpha.
     if not enough:
         verdict = "evidence gap"
     elif assoc_detected and p_value < 0.05:
@@ -300,6 +302,10 @@ def main() -> None:
             "base_pairs_sharing_the_same_next_event": sum(
                 a["next_event_row"] == i["next_event_row"] for a, i in pairs
             ),
+            "nonoverlap_pairs_without_rematching": len(kept),
+            "nonoverlap_distinct_pairs_without_rematching": sum(
+                a["next_event_row"] != i["next_event_row"] for a, i in kept
+            ),
             "nonoverlap_pairs_after_rematching": len(clean_pairs),
             "nonoverlap_dates_after_rematching": len({str(a["date"]) for a, _ in clean_pairs}),
             "nonoverlap_pair_counts_by_date": dict(Counter(str(a["date"]) for a, _ in clean_pairs)),
@@ -317,7 +323,8 @@ def main() -> None:
         "ci90_log10": ci90,
         "date_results": per_date,
         "leave_one_date_out": lodo,
-        "negative_date_directions": direction_dates,
+        "negative_date_directions": sum(value < 0 for value in date_values),
+        "dates_agreeing_with_estimate": direction_dates,
         "largest_date_pair_share": max(len(values) for values in by_date.values()) / len(pairs),
         "date_level_sample_sd_log10": math.sqrt(
             sum((value - score) ** 2 for value in date_means.values()) / (len(date_means) - 1)
@@ -334,10 +341,10 @@ def main() -> None:
         ),
         "preregistered_ci_effect_direction_leaveout_gates_pass": bool(assoc_detected),
         "preregistered_equivalence_gate_pass": bool(equivalent),
-        "verdict": "inconclusive",
+        "verdict": verdict,
         "verdict_note": (
-            "The four frozen CI/effect/direction/leave-one-date-out gates pass, but the exact two-sided date sign-flip p is 0.078125. "
-            "The plan named this test but did not freeze an alpha threshold; report the result cautiously and do not claim a detected association."
+            "Exploratory. The sign-flip alpha of 0.05 is a post-score reporting rule. "
+            "The frozen plan named the test without specifying alpha."
         ),
     }
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
