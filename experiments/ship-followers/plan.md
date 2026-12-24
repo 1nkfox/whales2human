@@ -126,3 +126,13 @@ We have not looked at any pair of days, any station's row, or any list of whale 
 - **Which whales.** Nobody is named. The same whales, or others waiting ahead, look alike.
 - **Why.** They may follow the sound, the smell, the food or the habit. A sound test would need a silent ship, or a played engine, and named or tagged whales on the way.
 - Anything about codas.
+
+## Notes added after the score, 24 December 2026
+
+The text above is as it was before the score. These notes come from the review and change no rule.
+
+- **Two of eight, not two of seven.** Straley and others count eight tagged whales that did not leave the Gulf of Alaska: four in the east, three that went north and one that visited northern British Columbia. That is 25%, or 33% in 2007 alone.
+- **"About 30 km a day"** is the table of Straley and others (2014), where the medians of single whales run from 14 to 57 km a day inside the Gulf. Wild and others ([2024](https://doi.org/10.3389/fmars.2024.1394687)) give 33 km a day there.
+- **No fault that favours "no" was planted.** If the places with long gaps are alike for a reason of their own, the rule wrongly says "no" in 12 to 23% of made-up surveys with 30% followers ([output](review_worlds.txt)).
+- **The followers here are at the ship every day.** With 30% that follow for about two days, or are seen on half their days, the rule says "no" in 43% and 26%.
+- **The table can be made without T-2624** by [extract.py](extract.py), which gives the same bytes.
