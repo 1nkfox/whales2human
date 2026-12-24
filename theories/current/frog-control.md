@@ -1,7 +1,7 @@
 # T-2688 · The next-click test notices frogs that time their calls on each other
 
 **[T-429](../failed/next-click.md) asked whether a foraging sperm whale shifts its next click when another whale clicks. It said no. We ran the same program on
-tree frogs, which are known to call between each other's calls. It noticed them on each of four nights, and said no when the link was broken.**
+tree frogs, which are known to call between each other's calls. It noticed them, with every night far above chance and with any one night left out, and said no when the link was broken.**
 So the "no" is not that of a program blind to callers who answer each other strongly and often. **For weak or rare answers the evidence is still planted shifts only.**
 
 **Its answer about whales stands.** We suspected its comparison and built a second one. Under both, the timing of the whales' next click shows nothing (*p* .24 and .40).
@@ -29,7 +29,7 @@ A call is a "click". Times are stretched 1.66 times so that the middle frog has 
 | --- | ---: | ---: |
 | Wrong clocks, as in T-429 | **yes**, *p* .0046, score 6.94 (limit 0.64) | no, *p* .24, score 0.18 (limit 0.54) |
 | Two levels, new | **yes**, *p* .0046, score 11.79 (0.80) | no, *p* .40, score 0.28 (1.05) |
-| Says yes when nobody answers, wrong clocks | 0 of 2,000 | 2 of 2,000 |
+| Says yes when nobody answers, wrong clocks | 0% of 2,000 | 0.1% of 2,000 |
 | Says yes with the real partner 10 to 60 s off, either comparison | 0 of 12 | 0 of 12 |
 
 "Nobody answers" means that each bout or dive of the partner is swapped for others of the same animal, so it still calls at the same times of day and at its own pace. By the plan this measure **sees**.
@@ -53,6 +53,8 @@ Frogs, two levels. The other pairs or bouts have no link.
 | 10% | 46% |
 | 25% | 100% |
 
+The smallest dose noticed in 80% of draws is 3 of 12 pairs. For bouts it lies between 10 and 25%.
+
 **Frogs answer very strongly**, more than a shift of 40 ms planted in each gap would (score 11.8 against 8.5). For weak answers they are a poor instrument: their calls are uneven, and there are fewer than a fifth of the whale clicks.
 A planted 10 ms is noticed in 41% with two levels and in **0%** with the rule of T-429. At 20 ms it is 100% and 93%, at 3 ms 0% for both.
 
@@ -61,7 +63,7 @@ Whales click far more evenly, so there the test is sharper. **A shift planted in
 | Planted | T-429's rule | Two levels |
 | --- | ---: | ---: |
 | 1 ms in every gap | 0.5% | 0% |
-| 2 ms | 25% | 0.5% |
+| 2 ms | 24.5% | 0.5% |
 | **3 ms** | **99.5%** | 83% |
 | 5 ms | 100% | 100% |
 
@@ -101,7 +103,7 @@ In whales position fails under both (*p* .20 and .37). As in T-429 it leans upwa
 ## Attempts to break it
 
 - **Recount.** A second agent wrote its own code from the plan. It got the same gate, the same four scores against wrong clocks for frogs and for whales, the same numbers of clicks, and like worlds. It checked two levels only coarsely and did not recount plants and doses.
-- **Calls credited to two frogs?** There is no pile of calls at the same instant. Without the 2,730 calls within 5 ms of another frog's call the timing score is 6.18.
+- **Calls credited to two frogs?** There is no pile of calls at the same instant: 456 lie within 1 ms of another frog's call and 2,730 within 5 ms. Without the 2,730, a wider cut than planned, the timing score is 6.18.
 - **Stretch of time** 1.4 or 2 instead of 1.66: 6.80 and 7.32. Only the true delay instead of seven: 5.66. Neighbours 8.01, the two ends of the row 4.83. All at *p* .0046.
 - **A wrong clock.** T-429 says an error of 2 s costs under a tenth of the signal. For frogs it costs a fifth (5.61 of 6.94). An error of 5 s leaves a fifth, one of 11 s nothing.
 
