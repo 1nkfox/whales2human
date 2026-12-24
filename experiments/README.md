@@ -1477,6 +1477,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1395 · Spectral shape and catalogue ID](id-waveform.md)
 
+[T-2155 · Matching pulse waveforms without clock inputs](id-phasebank.md)
+
 [T-1648 · A second receiver at equal workload](id-delayfusion.md)
 
 [T-1486 · Training on detected windows](id-window.md)
@@ -1485,13 +1487,19 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
+[T-2166 · Counting worksheet tracks from seven marks](id-trackcount.md)
+
 [T-1729 · Channel changes and adult assignments](id-coloration.md)
 
 [T-2151 · Matching individual pulses across two recorders](id-hydroblind.md)
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-2165 · Assigning later marks when one track stops](id-partialstream.md)
+
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
+
+[T-2167 · Predicting which seven-mark partitions to trust](id-partitionrisk.md)
 
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
@@ -1503,6 +1511,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2115 · Comparing pulse spacing across individual clicks](id-microtime.md)
 
+[T-2171 · Daily catalogue alerts from separate recording components](id-presencealert.md)
+
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
 [T-1201 · Two known names across days](id-verification.md)
@@ -1510,6 +1520,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1392 · Rival days and false names](id-veto.md)
 
 [T-1638 · Early grouping on one array only](id-oneanchor.md)
+
+[T-2159 · Matching two grouped continuations by spectrum](id-trackcontrast.md)
 
 [T-1477 · Interleavings without supplied marks](id-detector.md)
 
@@ -1543,7 +1555,11 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
 
+[T-2154 · Matching all detected peaks across recorders](id-hydrohold.md)
+
 [T-1631 · A frozen delay for one later mark](id-lagtag.md)
+
+[T-2153 · Background correction across hydrophones](id-hydroclock.md)
 
 [T-2116 · Stereo lag and pulse shape under receiver motion](id-axisview.md)
 
@@ -1561,11 +1577,17 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1668 · One channel following two California paths](id-driftvoice.md)
 
+[T-2161 · Following two grouped tracks after an order reversal](id-reversaltest.md)
+
 [T-1544 · Two adult labels within one coda type](id-cepstrum.md)
+
+[T-2169 · Shared errors on a stereo tag](id-partitiontag.md)
 
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
+
+[T-2156 · Matching the next distinct transient in a run](id-hydroseries.md)
 
 [T-1677 · Finding the next click on one channel](id-driftsearch.md)
 
@@ -1607,6 +1629,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1188 · Rhythm change within young callers](rhythm-maturation.md)
 
+[T-2163 · Separating eight shuffled clicks without prefixes](id-blindpartition.md)
+
 [T-1399 · Within-click delays and catalogue ID](id-pulse.md)
 
 [T-1205 · Linking events across receivers](id-tracks.md)
@@ -1616,6 +1640,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-1508 · Transferring waveform search to one stereo tag](id-transfer.md)
 
 [T-1155 · Spectrum at matched depths](matched-phase.md)
+
+[T-2162 · Assigning four ungrouped marks to two prefixes](id-interleaveaudit.md)
 
 [T-1561 · Joining six annotated marks](id-stitch.md)
 
@@ -42572,6 +42598,11 @@ fast run length, break and history risk. Three errors compare history,
 +.10 and −.10. The four all-decision errors compare history, warning,
 always add and opposite warning. Switch rows give class, returns
 and denominators at one and three bins.
+
+## Before and after a large whale in the Gulf
+
+[T-2164 result](../theories/failed/gulf-males.md) · [Plan, programs and commands](gulf-males/README.md) · [S397G](../SOURCES.md#s397g-gulf-click-classes).
+Same ZIP as [Gulf presence](#gulf-presence), checked by hash.
 
 ## Gulf visits
 
