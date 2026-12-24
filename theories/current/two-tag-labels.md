@@ -33,8 +33,8 @@ exchanged:
 The focal flags (S1, 4 decided focal views in one window, 20 needed
 across both) and the
 [caller-from-audio tool](https://github.com/DenisSergeevitch/whales2human/pull/748)
-(S3, 8 decided views, not scorable; provisional, because the tool and
-its features come from open #748) are **inconclusive**. The "loudest =
+(S3, 8 decided views, not scorable; the tool and its features come
+from #748, merged 2026-12-22) are **inconclusive**. The "loudest =
 wearer" rule (S2), scored as the plan was written, **fails on tag a**:
 3/11 loud trains on the other side; tag b has too few decided trains
 (3/7). We do not read that failure as evidence against "loudest =
@@ -49,6 +49,8 @@ negative result about the labels. [What data would settle it](#what-would-settle
 [Script](../../experiments/two_tag_labels.py) ·
 [Link recount](../../experiments/two_tag_recount.py) ·
 [Replay](../../experiments/README.md#two-tag-arrival-labels)
+
+**Why a caller without loudness matters.** In humpback whales with tags on several animals, quick "replies" are gone once only clearly louder callers count, and a few wrong labels could imitate them ([T-2408](../failed/humpback-reply.md), 23 December 2026). Another species, and no verdict here changes.
 
 ## Idea
 
@@ -186,7 +188,7 @@ unrelated clips. Per-pair counts are printed by `--stage recheck`.
 | S2 as planned · loud on a tag (75th percentile of all its clicks), other side | 11 trains on a, 7 on b | 3/11, 3/7 | **fails on a** (27 %, Wilson lower bound 10 %); b inconclusive (fewer than 10). Not read as evidence against "loudest = wearer" (see below) |
 | S2 as run · script's reference, not the plan's (superseded, see below) | 4 trains on a (3 a15/b19, 1 a16/b21), 2 on b (a15/b19) | 1/4, 0/2 | inconclusive (fewer than 10) |
 | S2 rescored post hoc · level relative to credited codas | 1 train on a (a15/b19, 38.5–39.9 s, clipped), 0 on b | 1/1, 0/0 | inconclusive (fewer than 10) |
-| S3 · tool vs physics side (provisional on open [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)) | 8 views, a15/b19 only | tool 0.333 abstaining, 0.533 forced; level only 0.375 and 0.533 | not scorable |
+| S3 · tool vs physics side (tool and features from [#748](https://github.com/DenisSergeevitch/whales2human/pull/748), merged 2026-12-22) | 8 views, a15/b19 only | tool 0.333 abstaining, 0.533 forced; level only 0.375 and 0.533 | not scorable |
 
 **S2 after the level correction (post hoc).** The frozen S2 called a
 train loud within 3 dB of the score's reference, which was not a wearer
@@ -226,9 +228,10 @@ in the same window, changes these clicks' levels but can move a timed
 peak by only a fraction of a millisecond.
 
 S3 and the [pulse intervals](#exploratory-pulse-intervals) use the
-caller-from-audio tool and its per-view features from open
-[#748](https://github.com/DenisSergeevitch/whales2human/pull/748). They
-are provisional until that PR is decided. Every other measurement on
+caller-from-audio tool and its per-view features from
+[#748](https://github.com/DenisSergeevitch/whales2human/pull/748) (merged 2026-12-22).
+Its merged replay writes the same `views.csv` (SHA-256 prefix `947bf8b2`)
+as the one scored here. Every other measurement on
 this page is rebuilt from the S04 files alone.
 
 ## Exploratory: without a clock zero
@@ -260,13 +263,13 @@ over 7–10 s and 0.58 ms over 15–25 s (95th percentiles 1.5–1.8 ms),
 from movement and timing noise. The nearest pair in time, 0.8 s apart,
 has the expected sign. The reversals are 3.3–26 s apart. So loudness
 and arrival order disagree in a16/b21 (as in the 6/13 of the
-caller-from-audio links in open #748), never in a15/b19, and no
+caller-from-audio links in #748, merged 2026-12-22), never in a15/b19, and no
 disagreement is larger than what movement, body geometry or one pulse
 slip produces.
 
 ## Exploratory: pulse intervals
 
-Provisional on open [#748](https://github.com/DenisSergeevitch/whales2human/pull/748),
+From [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) (merged 2026-12-22),
 whose estimator and per-view values these are. Audio pulse intervals
 measured with the caller-from-audio estimator point the same way
 (already seen before this plan, descriptive only):
@@ -282,7 +285,7 @@ differences of 0.4–2.7 m.
 ## What this means
 
 - The 20 May focal flags can be neither confirmed nor contradicted by
-  arrival time. The caller-from-audio links (9/9 and 6/13, open #748)
+  arrival time. The caller-from-audio links (9/9 and 6/13 in #748, merged 2026-12-22)
   were real patterns in the marks, and the full click sample does not
   turn them into identity evidence.
 - The louder tag and the earlier tag disagree in some a16/b21 pairs, but
@@ -291,7 +294,7 @@ differences of 0.4–2.7 m.
   not show the opposite.
 - The caller-from-audio tool cannot be scored against physics on these
   recordings. Its level-only twin scores the same on the eight decided
-  views. Both are provisional on open #748.
+  views.
 - The same limit appears on the 2015 tag pairs, from annotated marks
   only: [roles and arrival difference](role-arrival.md)
   ([#395](https://github.com/DenisSergeevitch/whales2human/pull/395))
