@@ -47,8 +47,10 @@ def load(path):
 def analyze(rows):
     by_day = defaultdict(list)
     calls = defaultdict(list)
+    lengths = {}
     timing = runpy.run_path(str(HERE / "tempo.py"))
     for unit, who, day, kind, n, gaps, _ in rows:
+        assert lengths.setdefault(kind, len(gaps) + 1) == len(gaps) + 1
         by_day[unit, who, datetime.strptime(day, "%d/%m/%Y").date()].append(kind)
         if kind in timing["TYPES"]:
             ticks = tuple(x * 10000 for x in gaps)
@@ -57,7 +59,7 @@ def analyze(rows):
             calls[kind, unit, who, day].append((n, sum(values), values))
     assert len({i for g, i, d in by_day}) == len({(g, i) for g, i, d in by_day})
     profiles = {k: Counter(v) for k, v in by_day.items() if len(v) >= 3}
-    years = runpy.run_path(str(HERE / "years.py"))["run"](profiles)
+    years = runpy.run_path(str(HERE / "years.py"))["run"](profiles, lengths)
     company = runpy.run_path(str(HERE / "company.py"))["analyze"](by_day)
     tempo = {
         t: {
@@ -68,7 +70,7 @@ def analyze(rows):
     }
     a, b = [tempo[t]["105/102"]["animals"] for t in timing["TYPES"]]
     tempo["shared"] = {k: [a[k], b[k]] for k in sorted(a.keys() & b.keys())}
-    return dict(years=years, company=company, tempo=tempo)
+    return dict(years=years, company=company, tempo=tempo, common_band=timing["common_band"](calls))
 
 
 if __name__ == "__main__":

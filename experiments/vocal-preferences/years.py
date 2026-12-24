@@ -18,7 +18,15 @@ def h(p, q):
 
 
 def compare(
-    cells, start=2, stop=None, shared=0, minimum=1, drop_id=None, drop_day=None, drop_unit=None
+    cells,
+    start=2,
+    stop=None,
+    shared=0,
+    minimum=1,
+    drop_id=None,
+    drop_day=None,
+    drop_unit=None,
+    metric=h,
 ):
     """Average over peers, then year pairs within ID, then IDs. Positive favors self."""
     years = defaultdict(dict)
@@ -50,7 +58,7 @@ def compare(
                     continue
                 elapsed.append((min(c) - max(a)).days)
                 target = profile(late, c)
-                pairs.append((h(target, profile(own, a)), h(target, profile(peer, b))))
+                pairs.append((metric(target, profile(own, a)), metric(target, profile(peer, b))))
                 used.update((g, i, d) for d in a | c)
                 used.update((g, j, d) for d in b)
             if pairs:
@@ -103,7 +111,32 @@ def coverage(cells, used):
     )
 
 
-def run(cells):
+def partition(cells, lengths):
+    """Split squared Hellinger distances; the primary comparison is unsquared."""
+    counts = {}
+    for k, types in cells.items():
+        counts[k] = Counter()
+        for t, n in types.items():
+            counts[k][lengths[t]] += n
+
+    def squared(p, q):
+        return h(p, q) ** 2
+
+    full, count = [compare(data, metric=squared)[1] for data in (cells, counts)]
+    remainder = {g + "/" + i: full[g, i] - count[g, i] for g, i in sorted(full)}
+    return dict(
+        full=mean(full.values()),
+        count=mean(count.values()),
+        within=mean(remainder.values()),
+        by_id=remainder,
+        by_unit={
+            g: mean(v for k, v in remainder.items() if k.startswith(g + "/"))
+            for g in sorted({k[0] for k in full})
+        },
+    )
+
+
+def run(cells, lengths):
     long, a, used = compare(cells)
     short, b, adjacent = compare(cells, 1, 1)
     common = sorted(a.keys() & b.keys())
@@ -120,6 +153,7 @@ def run(cells):
         by_gap[gap] = compare(cells, gap, gap)[0]
     older, _, used3 = compare(cells, 3)
     return dict(
+        squared=partition(cells, lengths),
         long=long | coverage(cells, used),
         short=short | coverage(cells, adjacent),
         same_animals=dict(

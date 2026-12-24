@@ -64,11 +64,15 @@ def summaries(cells):
     )
 
 
-def run(calls, kind, gap, tolerance):
+def run(calls, kind, gap, tolerance, bounded=False, focal=None):
     baskets = defaultdict(list)
     ids, anchors, blocks, days = set(), set(), set(), set()
     triples = 0
     for key, x, y, z in matched(calls, kind, gap, tolerance):
+        if focal is not None and key[:2] not in focal:
+            continue
+        if bounded and any(100 * max(x[1], v[1]) > 115 * min(x[1], v[1]) for v in (y, z)):
+            continue
         triples += 1
         ids.update((x[0], y[0], z[0]))
         anchors.add(x[0])
@@ -104,3 +108,18 @@ def run(calls, kind, gap, tolerance):
             if len(units) > 1
         }
     return result
+
+
+def common_band(calls):
+    """Retain the same focal IDs across types, with the original eligible rivals."""
+    available = []
+    for t in TYPES:
+        available.append(
+            {
+                key[:2]
+                for key, x, y, z in matched(calls, t, 105, 102)
+                if all(100 * max(x[1], v[1]) <= 115 * min(x[1], v[1]) for v in (y, z))
+            }
+        )
+    common = set.intersection(*available)
+    return {t: run(calls, t, 105, 102, bounded=True, focal=common) for t in TYPES}
