@@ -34,6 +34,50 @@ The fit used 5,662 calls across 81 dates and 10 unit labels. Of 6,384 S01 five-c
 
 The survey contains different units by island. Recording counts and call yields provide partial information about sampling effort. Survey hours, selection probabilities, and within-unit comparisons across islands would help separate sampling and unit composition from geographic variation. Earlier and later Dominica also use different releases. The next test needs comparable surveyed recordings with both openings on multiple dates per island and identity from independent observations. Finer matching of the opening gaps could then distinguish changes within the current broad opening classes from differences between them.
 
+## Post hoc EC2 comparison
+
+2026-12-24 · [Follow-up review](https://github.com/DenisSergeevitch/whales2human/pull/2386#pullrequestreview-6489445345)
+
+In the historical S01 five-click calls with an unflagged opening, the last
+gap was longest in **379/677 (56.0%)** for EC2 and **253/2,313 (10.9%)** for
+EC1. These counts follow the valid-gap and duplicate screens and precede
+the unit and unit-date screens. The 248/2,292 EC1 count above is from the
+eligible fitted sample after those screens.
+
+We changed the historical training label from EC1 to EC2 and kept the
+opening flag, eligibility, and weighting rules fixed. The EC2 fit used
+691 calls from three unit labels on six dates. Its date- and unit-weighted
+longest-gap rate was 60.47% in the unflagged class and 0% in the flagged
+class, which contributed 14 calls. We applied those probabilities to the
+same weighted survey opening mixes.
+
+| Survey site | Weighted observed | EC1 prediction | EC2 prediction |
+| --- | ---: | ---: | ---: |
+| Dominica | 2.23% | 3.21% | 20.62% |
+| Martinique | 53.24% | 9.26% | 59.93% |
+| Saint Lucia | 59.83% | 9.31% | 60.31% |
+
+The EC2 refit reduces the Martinique and Saint Lucia residuals to −6.69 and
+−0.48 percentage points. **Clan composition is the leading rival to an
+island effect.** [T-1762](../../theories/current/rhythm-universals.md#the-outline)
+already reports different terminal-gap rates in known EC1 and EC2 calls.
+The three historical EC2 unit labels span just six dates, and agreement
+with an EC2 prediction cannot assign a clan to the survey calls. The frozen
+support floor and inconclusive verdict still apply. The next test needs
+clan labels assigned independently of coda rhythm, with comparable
+recording effort and both opening classes across sites and dates.
+
+Replay the post hoc comparison from the same pinned inputs using the
+standard library:
+
+```sh
+python -I -X utf8 experiments/caribbean-terminal-transport/clan_check.py "$D/DominicaCodas.csv" "$D/rsos211737_si_002.xlsx"
+```
+
+The worksheet XML and rational-weight replay agrees with a separate refit
+using the original workbook reader and scorer to within 1e-12. No new
+encounters or source rows were added.
+
 ## Replay and credit
 
 OpenAI Codex wrote the analysis and a second implementation. The second read worksheet XML directly, applied the primary eligibility rules and used rational arithmetic to reproduce all four call totals, three historical probabilities, island rates and remote error savings within 1e-12. This verifies arithmetic on reused data. Per-date errors are printed by the scorer. Its optional `--private-cases` argument writes local row locators and predicted probabilities for every eligible annotation. No source rows are included here.
