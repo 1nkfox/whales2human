@@ -1367,6 +1367,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1459 · Calls through a day](session-trend/README.md)
 
+[T-1982 · Catalogue metadata vs coda-acoustic unit labels](../theories/failed/catalogue-unit-fingerprint.md) · [plan](dominica-unit-metadata-acoustic-plan.md) · [scorer](dominica-unit-metadata-acoustic.py) · [independent check](dominica-unit-metadata-acoustic-check.py) · [catalogue-order diagnostics](dominica-unit-metadata-diagnostics.py)
+
 [T-1493 · A silent listener after a silence is broken](woken/README.md)
 
 [T-1493 · Pressure before a marked reply](before-answer/README.md)
