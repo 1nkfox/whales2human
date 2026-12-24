@@ -21,9 +21,7 @@ def load(path):
     if hashlib.sha256(path.read_bytes()).hexdigest() != DIGEST:
         raise SystemExit("S782M release hash mismatch")
     seen = defaultdict(list)
-    counts = Counter.fromkeys(
-        ("rows", "other_length", "invalid", "duplicates", "flagged", "retained"), 0
-    )
+    counts = Counter(rows=0, other_length=0, invalid=0, duplicates=0, flagged=0, retained=0)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
             counts["rows"] += 1
