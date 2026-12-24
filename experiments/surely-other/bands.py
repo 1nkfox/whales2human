@@ -91,3 +91,15 @@ print(f"pairs that lose their anchor with the stricter rule: {m.sum()}, less tha
 for n in O.ENTRANCE:
     bands(O.load(data, [n]), "season " + n, curve)
 bands(O.load(data, ["2023"], apart=O.CLOSE), "season 2023, anchor 12 degrees or more from its partner", curve)
+
+# the rule of the plan with half of this season's own link as the mark, in place of half of +0.30
+d = O.load(data, ["2023"], apart=O.CLOSE)
+m = ~d["far"] & (d["kind"] == -1)
+b, a, k = d["b"][m], d["a"][m], d["day"].max() + 1
+S = O.table(b, d["z"][a], d["z"][b], O.turn(d["bear"][a] - d["bear"][b]) < O.CLOSE, d["anchor"][m], d["day"][b], k)
+H, W = O.background(d, "day", O.CLOSE), O.draws(k, 4000)
+t, drop = S.sum(0), np.ones(k)
+drop[S[:, 0].argmax()] = 0
+O.B_ALL = t[8] / t[9]
+low = [np.nanpercentile(O.numbers((W * x) @ S, (W * x) @ H, curve)["E_lo"], 2.5) for x in (np.ones(k), drop)]
+print(f"season 2023, anchor 12 degrees or more, mark {O.B_ALL / 2:+.3f}: lower end of E_lo {low[0]:+.3f} on all dates, {low[1]:+.3f} without the date with most anchored pairs; {one(S, H, W, curve)} on all dates, {O.verdict(S, H, curve, W)} also without it")

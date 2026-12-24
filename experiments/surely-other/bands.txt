@@ -115,3 +115,4 @@ season 2023, anchor 12 degrees or more from its partner
     one whale among the not anchored, against anchored 23.8% (14.1% to 31.7%), against strangers 19.4% (13.7% to 26.4%); s_1 114%
     slope this makes, by the curve of the plan: E_lo +0.216 (+0.13 to +0.28), E_hi +0.179 (+0.13 to +0.24); by the rule of the plan undecided on all dates, undecided also without the date with most anchored pairs; dates with an anchored pair 24
     slopes: all +0.23 (-0.04 to +0.56), anchored -0.06 (-0.45 to +0.98), not anchored +0.29 (-0.00 to +0.52), difference +0.35 (-0.72 to +0.80)
+season 2023, anchor 12 degrees or more, mark +0.117: lower end of E_lo +0.132 on all dates, +0.112 without the date with most anchored pairs; refuted on all dates, undecided also without it
