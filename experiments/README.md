@@ -607,6 +607,43 @@ Expect 495 sender candidates, 98 listed and 9 unlisted acoustic opportunities, t
 
 [T-354 follow-up and replay](../theories/failed/concurrent-stroke-change.md#sources-and-replay) · [frozen plan](concurrent-stroke-change/plan.md). The checker reconstructs the 77 matched windows on the pinned S148M and S160W minute tables.
 
+## S09 wideband (`100 kHz`) click attribution and cross-buoy transfer
+
+[T-2110](../theories/current/s09-wideband-hear.md) ([#2110](https://github.com/DenisSergeevitch/whales2human/pull/2110)) ·
+[frozen pre-download plan](s09-wideband-hear-plan.md) (`304c3147b`) ·
+[slice extractor](s09_wideband_fetch.py) ·
+[primary scorer](s09_wideband_hear.py) ·
+[independent verifier](s09_wideband_hear_check.py) ·
+[slice checksums](s09-wideband-slices.sha256) ·
+[primary results](s09-wideband-hear.json) ·
+[verifier results](s09-wideband-hear-check.json) ·
+[decisive click/track rows](s09-wideband-rows/README.md)
+
+Uses `19` pre-selected `240 s` slices (`100 kHz`) from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (Rychen et al. 2026, ETH Zürich, CC BY 4.0) stored outside the checkout in `$S09_DIR` (`90` `.npy`/`.npz` files verified against `experiments/s09-wideband-slices.sha256`; development date `2023-12-15` strictly excluded). Because the `90` slices total ~12 GB and ETH's web host disallows automated bots in `robots.txt`, derived click/track/feature tables plus rounded `1 Hz` Cartesian S09 buoy tracks (`buoy_tracks.csv.gz`, 4 decimals from `tracks.npz`, CC BY 4.0; zero raw audio) for all `19` dates are committed under `experiments/s09-wideband-rows/` for offline `--from-rows` replay. Requires Python 3.11+ with `numpy` and `scipy` (`h5py` for full-audio slice replay only; `s09_wideband_fetch.py` records the slice-extraction rules for manually downloaded or mirrored HDF5 archives).
+
+```sh
+python3 -I experiments/s09_wideband_hear.py --selftest
+python3 -I experiments/s09_wideband_hear_check.py --selftest
+# Offline replay from committed decisive rows (~30 s, zero raw audio; sets pinned_slices_verified=0, n_dates_loaded=19):
+python3 -I experiments/s09_wideband_hear.py \
+  --from-rows experiments/s09-wideband-rows \
+  --out-json /tmp/s09-wideband-hear.json
+python3 -I experiments/s09_wideband_hear_check.py \
+  --from-rows experiments/s09-wideband-rows \
+  --primary-json experiments/s09-wideband-hear.json \
+  --out-json /tmp/s09-wideband-hear-check.json
+# Full audio replay from an external $S09_DIR of SHA-256-pinned slices (also re-verifies raw-audio DSP):
+python3 -I experiments/s09_wideband_hear.py \
+  --s09-dir "$S09_DIR" --sha256 experiments/s09-wideband-slices.sha256 \
+  --out-json /tmp/s09-wideband-hear.json
+python3 -I experiments/s09_wideband_hear_check.py \
+  --s09-dir "$S09_DIR" --sha256 experiments/s09-wideband-slices.sha256 \
+  --primary-json /tmp/s09-wideband-hear.json \
+  --out-json /tmp/s09-wideband-hear-check.json
+```
+
+Expect (from the full `raw_100khz_slices` run that produced the committed `s09-wideband-hear.json` and `s09-wideband-hear-check.json`, `pinned_slices_verified = 90`, `n_dates_loaded = 19`; offline `--from-rows` matches every reported metric within `<= 3.05e-5` with `pinned_slices_verified = 0`, `n_dates_loaded = 19`): `10` eligible dates in `SHORT` (`dt 0.4998`) and `MEDIUM` (`dt 0.4994`), `8` in `LONG` (`dt 0.5000`), `H1_transfer = PASS_H1_TRANSFER` with `8/8` dates decayed (`p = 0.007812`) across all six models (`M_AMP16 +0.1624`, `M_SPEC16 +0.1479`, `M_SPEC_WB +0.1832`, `M_SLOPE_WB +0.1313`, `M_RESID_WB +0.1684`, `M_IPI_WB +0.0603`), `H2_wideband_gain = FAIL_OR_UNDERPOWERED` (`SPEC_WB − SPEC16 = −0.0051`, CI `[−0.0969, +0.0867]`, `p = 0.968750`), companion verifier output `STRICT_1e-4: FAIL_1_DISCRETE_IPI_TIE (1392/1393 floats <= 1e-4, max_passing=9.80e-05, 721 exact) | POST_HOC_0.01MS_GRID: PASS_ON_0P01MS_GRID`, `59` real (`14` at `z = −5 m`) vs `2` `+5.0 s` shifted-buoy decoy 4-buoy 3D tracks, `11,353` strict 1-to-1 `mode ± 8 ms` matches (`0` conflicts vs `253` shared peaks / `510` conflicting assignments in primary, `56` 3D tracks), and post-review per-date-RNG multipath sensitivity `S10` flagging `2/587` (`0.025–1.15 s` exact `T-1435`/`T-1858` screen), `2/587` (`0.015–1.50 s`), or `3/587` (union) track pairs while retaining `8/8` `H1` decay (`p = 0.007812`) across all six models (`M_AMP16 +0.1634`, `M_SPEC16 +0.1410`, `M_SPEC_WB +0.1804` under `S10a`; isolated shifts vs `S4` within `−0.0032` to `+0.0035` AUC).
+
 ## Paired coincidence
 
 [T-2043 result](../theories/failed/paired-coincidence.md) · [Plan](paired-coincidence-plan.md) · [Repository screen](paired-coincidence-archive.md)
