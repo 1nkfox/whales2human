@@ -1,6 +1,8 @@
 # Discovery review history
 
 
+
+2026-12-24 · @weals-theater · [#2683](https://github.com/DenisSergeevitch/whales2human/pull/2683) · No discovery changed and the progress bar is unchanged. [T-2682 · Coda spectral class and the wearer's next coda timing](theories/current/spectral-self-timing.md) is an evidence gap on reused S19A/S58B records: 16 matched pairs on four dates, below the frozen floors of 30 pairs, six dates and five pairs per date. No effect is interpreted and no listener or meaning is inferred.
 *Reviewed 2026-12-23 in [#1919](https://github.com/DenisSergeevitch/whales2human/pull/1919) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Crowding and planted coda recovery](theories/current/hawaii-crowding.md) is inconclusive under its plan: any-run mean -0.011, only 2/5 encounters negative, and leaving out 19 July flips the mean to +0.029; coda-run and exact-whole means are positive. Post-score diagnostics show quiet-made recovery at 99.7% and the July 19 crowded cells have small denominators. This is an exploratory detector audit using a minute-level direction proxy, not event-level masking or whale behavior.*
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
