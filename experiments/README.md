@@ -19583,6 +19583,7 @@ are printed separately.
 
 [T01 plan](donor-timing/plan.md) · [Report](../theories/current/donor-timing.md) ·
 [Replay](donor-timing/score.py) · [#1736](https://github.com/DenisSergeevitch/whales2human/pull/1736).
+[Active sonar audit and replay](donor-timing-sonar/README.md) · [#2491](https://github.com/DenisSergeevitch/whales2human/pull/2491).
 
 Keep the pinned [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) inputs outside Git.
