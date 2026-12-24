@@ -44034,6 +44034,25 @@ five probabilities (constant, Own, Context, Risk, mean replacement).
 Loss vectors follow those five with the mean rotation loss and
 Context and Risk on phone 4. Smaller is better.
 
+## Codas in Monterey samples
+
+[Results](../theories/failed/monterey-codas.md) · [search](monterey-codas/search.py) ·
+[first search, which was blind](monterey-codas/first_search.py) ·
+[1,389 MBARI keys & offsets (all 1,325 4–49 click + 64 busy flagged)](monterey-codas/sample_windows.csv) ·
+[click times of the 4–49 band](monterey-codas/click_times_4_49.csv) (MBARI, CC BY 4.0). No plan was
+committed before the score, so this is exploratory. Set D to an external
+directory. Python 3.11+, numpy, pandas and pyarrow.
+
+```sh
+curl -fL https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/37ca122bfae96a414c25229bef9e19ac26b6cd61/extra/monterey-codas/monterey_clicks.parquet -o "$D/monterey_clicks.parquet"
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01.csv"
+python3 experiments/monterey-codas/search.py experiments/monterey-codas/click_times_4_49.csv "$D/S01.csv"  # 4-49 band only, committed click times
+python3 experiments/monterey-codas/search.py "$D/monterey_clicks.parquet" "$D/S01.csv"
+python3 experiments/monterey-codas/first_search.py "$D/monterey_clicks.parquet" "$D/S01.csv"
+```
+
+Expect `4–49` clicks (`1,325` windows): real share `123` vs `146.9 [132–161]` (50 shuffles), real rhythm `20` vs `27.0 [16–40]`; `+3` codas planted gives rhythm `86.3%` vs `4.1% [2.7–6.3%]` shuffled (`+6`: `98.3%` vs `6.3%`). Expect `50–399` clicks (`271` busy windows): real share `53` vs `86.0 [77–98]`, real rhythm `25` vs `45.9 [34–57]`; `+3` codas planted gives share `22.5%` vs `35.9% [29.9–39.5%]` shuffled (untested/blind on share) and rhythm `47.6%` vs `12.9% [11.1–14.8%]` shuffled. The first search flags `0` real minutes and `0%` of quiet minutes with ten planted codas. `sample_windows.csv` pins exact MBARI `pacific-sound-256khz-{year}` S3 object keys and sample offsets for all `1,325` `4–49` click minutes and `64` flagged busy minutes (`1,389` rows), and [mars_scan.py](monterey-codas/mars_scan.py) is committed with the exact upstream click picker (`2–20 kHz` 4th-order Butterworth `1 ms` envelope, `8 × median` threshold, `40 ms` peak spacing, `36–40 kHz` ping count at `20 × median` / `300 ms`, first WAV per 4 h slot at `60 s`).
+
 ## Buzz start versus carryover
 
 [T01 · Buzz start versus carryover](../theories/current/buzz-start-or-carry.md) ·
