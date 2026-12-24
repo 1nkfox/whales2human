@@ -62,10 +62,12 @@ def tags_and_sheets():
             enter(src, days[t], r["Unit"], r["REC"], i, w if ok else 0, tick(r["TsTo"]), n,
                   (r.get("ICI"+str(j)) or 0 for j in range(1, n)), r["guy_coda_type"])
     src = "S04"
-    manifest = verified(Path("experiments/inputs.sha256"),
-                        "1ecde7c4472add1346e79068863b1a4c961bf191d8286b2cd1065d9872b94404")
-    sheets = [s.split() for s in manifest.read_text().splitlines() if "S04/" in s and s.endswith(".xls")]
-    assert len(sheets) == 27
+    manifest = Path("experiments/inputs.sha256").read_text(encoding="utf-8")
+    rows = sorted(s for s in manifest.splitlines() if "  S04/" in s and s.endswith(".xls"))
+    digest = sha256(("\n".join(rows) + "\n").encode()).hexdigest()
+    if len(rows) != 27 or digest != "31d2cf60bea1a9126b5db85d24fadb79bc371c70f48be9350a849ca5fc216f8a":
+        raise ValueError("Check the S04 workbook list")
+    sheets = [s.split() for s in rows]
     for h, name in sheets:
         path = verified(root/name, h)
         rec = path.stem
