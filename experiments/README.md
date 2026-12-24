@@ -4,6 +4,46 @@
 
 [Faster calling and the next 20 seconds](../theories/failed/eight-onsets.md#replay) · [Plan](eight-onsets/plan.md) and [checks](eight-onsets/notes.md).
 
+## Paired minimum
+
+[T-2658 result](../theories/failed/paired-minimum.md) · [Frozen plan](paired-minimum-plan.md) · [Gulf archive replay](paired-minimum-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_minimum.py
+python3 -I experiments/paired_minimum.py "$D" > "$D/minimum.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/minimum.txt"
+```
+
+Expect seven tests and first overall row beginning
+`overall 102 49 48 16 54 32 0.100384599`, then eight reruns and
+`verdict retire`. Errors are in m/s. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
+## Paired anchor
+
+[T-2661 result](../theories/failed/paired-anchor.md) · [Frozen plan](paired-anchor-plan.md) · [Norway archive replay](paired-anchor-archive.md)
+
+Use the [paired swing download](#paired-swing) with the S19A CSV and
+S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+flat in external directory D. Hashes checked. Python 3.13.18, NumPy
+2.5.5 and SciPy 1.18.1. No manual matching.
+
+```sh
+python3 -I experiments/test_paired_anchor.py
+python3 -I experiments/paired_anchor.py "$D" > "$D/anchor.txt"
+grep -E '^(overall [0-9]|phase union|verdict)' "$D/anchor.txt"
+```
+
+Expect eight tests and first overall row beginning
+`overall 102 49 54 27 48 27 0.435109890`, then eight reruns and
+`verdict retire`. Errors are in metres. Use the case header for the
+per-call columns and the summary header for the aggregate rows.
+
 ## Paired bend
 
 [T-2645 result](../theories/failed/paired-bend.md) · [Frozen plan](paired-bend-plan.md) · [DataverseNO replay](paired-bend-archive.md)
@@ -326,6 +366,10 @@ union of 61 calls, five checks and `verdict retire`. Each case lists
 current and prior CSV lines, ticks, flags, burst, run, depth direction,
 histories, outcome and errors in the printed header order.
 
+
+## T-2662 · Spectral class and other-role timing
+
+[T-2662 · Spectral class and next annotated other-role coda timing](spectral-reply/README.md) · [Result](../theories/current/spectral-reply.md), [frozen plan](spectral-reply/plan.md), and [post-score review audit](spectral-reply/review-audit.md).
 
 ## Paired quiet
 
@@ -16183,6 +16227,8 @@ Audit addendum, post hoc ([plan](lead-placebo-plan.md#audit-addendum-2026-12-22-
 wearer-like line `heard 108/48.25=2.24, unheard 131/87.55=1.50`, and `A3 shift +50 ms: 40 of 959
 events change a cue`.
 [T-528 onset doublets](../theories/current/doublets.md#replay) · [plan](doublets-plan.md) · [scorer](doublets.py)
+
+[T-2659 · Tagged whales off Dominica share a course, without a doubtful compass](course-sound/README.md)
 
 [T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven S04 clips and worksheets. The [caller audit](../theories/failed/opening-voice.md#replay) uses those files alone for signed waveform, gain and pulse checks.
 
@@ -52101,6 +52147,28 @@ Follow-up to [T-1866](../theories/current/tempo-agreement-scale.md) scoring lag 
 - Independent verifier: [experiments/tempo-agreement-windows/check.py](tempo-agreement-windows/check.py)
 - Report: [theories/current/tempo-agreement-windows.md](../theories/current/tempo-agreement-windows.md)
 
+## Accent inside one clan
+
+[Page](../theories/current/accent-one-clan.md) · [Plan](accent-one-clan/plan.md) · [Second plan](accent-one-clan/plan-2.md) · [Saved output](accent-one-clan/results/)
+
+Python 3.11 or newer with NumPy, pandas and openpyxl. `check.py` needs only the standard library. Input: `rsos211737_si_002.xlsx` of [S28V](../SOURCES.md#s28v-caribbean-repertoires), SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`, checked by the programs.
+
+```sh
+curl -fLsS https://ndownloader.figshare.com/files/35056751 -o "$D/S28V.xlsx"
+E=experiments/accent-one-clan
+python3 -I $E/families.py "$D/S28V.xlsx" --counts
+python3 -I $E/families.py "$D/S28V.xlsx" --planted
+python3 -I $E/families.py "$D/S28V.xlsx" --real
+python3 -I $E/more.py "$D/S28V.xlsx"
+python3 -I $E/unseen.py "$D/S28V.xlsx" --known
+python3 -I $E/unseen.py "$D/S28V.xlsx" --score
+python3 -I $E/unseen.py "$D/S28V.xlsx" --clicks
+python3 -I $E/encounters.py "$D/S28V.xlsx"
+python3 -I $E/check.py "$D/S28V.xlsx"
+```
+
+Expect speed r +0.51 with p 0.0286 for the seven families, +0.59 with p 0.0250 when the days of one encounter are joined, 144 orders that keep 5, 15 and 16 together, and three new families between the sets. Each takes a minute or less. NumPy warns of a mean of an empty slice where no family has a call length.
+
 ## Names of clans and their accent
 
 [T-2419](../theories/current/clan-name-leak.md) · [plan](clan-name-leak/plan.md) · [program](clan-name-leak/run.py), [output](clan-name-leak/output.txt), [made-up whales](clan-name-leak/planted.txt) · [second program](clan-name-leak/check.py), [output](clan-name-leak/check-output.txt), [made-up whales](clan-name-leak/check-planted.txt) · [after the score](clan-name-leak/after.py), [output](clan-name-leak/after-output.txt) · [random starts](clan-name-leak/starts.py), [output](clan-name-leak/starts.txt) · [reviewer's program](clan-name-leak/review.py), [output](clan-name-leak/check.txt). Python 3.12 with NumPy 2.5. Input: the Pacific table of [S02](../SOURCES.md#s02-pacific-codas).
@@ -53064,3 +53132,25 @@ python3 -I $E/review_check.py whistles.csv
 
 Expect `B another name starts within 5.94 s    n 7684 effect +0.002` and `VERDICT NOT BEYOND THE NAME`. Each takes from seconds to about two minutes. Fixed seeds, no manual step. `output.txt` prints the planned ranges, which are too narrow. The result page uses the wider ones from section 7 of `after.txt`.
 
+
+## Last tactic
+
+[Page](../theories/current/last-tactic.md) · [Plan](last-tactic/plan.md). Python 3.11+ and `numpy` 2. Keep the release outside the repository.
+The programs stop if a file has another SHA-256.
+
+```sh
+D="$(mktemp -d)"
+git clone -q https://github.com/nplresearch/sperm-whale-foraging-tactics "$D/r"
+git -C "$D/r" checkout -q 8ae26d84773c1748a65d23e0a3a6799161f6f79e
+E=experiments/last-tactic
+python3 -I $E/last_tactic.py worlds
+python3 -I $E/last_tactic.py counts "$D/r"
+python3 -I $E/last_tactic.py realworlds "$D/r"
+python3 -I $E/last_tactic.py score "$D/r"
+python3 -I $E/after.py "$D/r"
+python3 -I $E/review.py "$D/r"
+python3 -I $E/reply.py "$D/r"
+```
+
+`worlds` and `realworlds` take a few minutes on four cores, `reply.py` about two minutes, the rest a few seconds. Expected output is in `worlds.txt`, `counts.txt`,
+`realworlds.txt`, `score.txt`, `after.txt`, `review.txt` and `reply.txt`. Expect `PRIMARY ... B  112  expected   87.4  excess +14.3 points ... p 0.001108`.
