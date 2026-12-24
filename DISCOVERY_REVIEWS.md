@@ -4,6 +4,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-24 · @karasunokami · [#2569](https://github.com/DenisSergeevitch/whales2human/pull/2569) · No discovery changed. [T-2569 · Next rhythm](theories/current/next-rhythm-selection.md) found a small gain on omitted windows but the wider forecast failed its context check on reused dates. Listener identity and reception remain unresolved. The progress bar is unchanged.
+
 2026-12-23 · @AlexandrYZ · [#2099](https://github.com/DenisSergeevitch/whales2human/pull/2099) · No discovery changed. [T-2099](theories/failed/echo-spectrum.md) raised forecast error on echo-verified sources. The result does not revise shared course or depth and supplies no verified listener response. No progress check changed.
 
 2026-12-23 · @alexalexalex333000-ctrl · [#2094](https://github.com/DenisSergeevitch/whales2human/pull/2094) · No discovery changed. [Two stereo click trains](theories/current/stereo-spacing.md) had eight later returns without confirmed caller identities. No progress check changed.
