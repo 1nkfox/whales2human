@@ -2705,6 +2705,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1339 · Call length and depth](pressure-tempo/README.md)
 
+[T-2643 · One runner for the published commands on corrected data, tested on two audits](shared-rerun/README.md)
+
 [T-1335 · Calls and the caller's own strokes](swim-rhythm/README.md)
 
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
