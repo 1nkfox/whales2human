@@ -112,7 +112,7 @@ Every case starts from the real tracks moved in time, which cuts any link. Then 
 
 The last two rows are no false alarms of chance. They are other kinds of link, and the rule often calls them "wait". A wrong start of the clock (the moment of calling instead of the arrival) gives a lower ratio with no travel time than with it in 83% of runs. But a true 40% wait gives the wrong order in 22%. That is why the speed of sound does not decide.
 
-[Full output](made-up.txt). The rule was tightened once during these trials, before any score: p went from .05 to .02, because 200 runs with no link gave 5% false yeses at .05.
+[Full output](made-up.txt). The rule changed twice in earlier trials on made-up whales, before any score. First, the first 10 s had to lie above the ratio; that threw out real waits, so 0.20 below is now allowed. Then p went from .05 to .02, because 200 runs with no link gave 5% false yeses at .05.
 
 ## Planned rows that do not decide
 
