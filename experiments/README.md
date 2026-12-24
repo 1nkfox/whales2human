@@ -32462,6 +32462,25 @@ recount's first run without gap rounding (kept 1093, matched cases 8,
 rescorings 5/8 and 0/8). Its output is recorded in
 [s62r-seven-merge-review2-output.md](s62r-seven-merge-review2-output.md).
 
+## Slow clicks and their audience
+
+[Page](../discoveries/slow-click-audience.md), plans on the [audience](slow-audience/audience-plan.md) and on the [hours around](slow-audience/hours-plan.md). **Without the audio**, about five minutes with Python 3.11, numpy, scipy, numba and matplotlib:
+
+```sh
+cd experiments/slow-audience
+python3 audience.py score 2023 2024
+python3 hours.py score 2023 2024
+python3 after.py
+python3 audience.py power 2023 2024
+python3 figure.py audience.png
+```
+
+The first command is the planned test. Expect **x1.02 (0.87 to 1.21)** and "NO AUDIENCE EFFECT" ([output](slow-audience/audience-test.txt), [2022](slow-audience/audience-development.txt), [each season](slow-audience/audience-seasons.txt)). The second gives **-3% (-13% to +9%)** and "neither drawn nor driven away" ([output](slow-audience/hours-test.txt), [2022](slow-audience/hours-development.txt), [each season](slow-audience/hours-seasons.txt)). Checks: [after the score](slow-audience/after.txt), [power](slow-audience/audience-power.txt).
+
+New tables hold the directions of the whales that hunt in each recording ([2022](slow-audience/2022-around.csv), [2023](slow-audience/2023-around.csv), [2024](slow-audience/2024-around.csv)). The slow clicks come from [`slow-listeners`](slow-listeners/).
+
+**From the audio:** [`slow.py`](slow-listeners/slow.py) makes the clicks as described [above](#slow-clicks-and-hunting-whales), then `python3 hours.py table "$D/2022" 2022`. Slow clicks planted in crowds: `python3 audience.py plant "$D/2022" 2022`, 90% found ([other seasons](slow-audience/audience-planted.txt)). No step needs a manual decision.
+
 ## S62R seven-click ceiling
 
 [Plan](s62r-seven-ceiling-plan.md) · [scorer](s62r_seven_ceiling.py) · [separate recount](s62r_seven_ceiling_check.py) · [post hoc](s62r_seven_ceiling_posthoc.py) · [recorded output](s62r-seven-ceiling-output.md) · [second review](s62r_seven_ceiling_review2.py) ([output](s62r-seven-ceiling-review2-output.md)) · [third review](s62r_seven_ceiling_review3.py) ([output](s62r-seven-ceiling-review3-output.md)) · [result](../theories/current/seven-ceiling.md) · [S62R](../SOURCES.md#s62r-remote-codas).

@@ -3133,6 +3133,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1104](https://github.com/DenisSergeevitch/whales2human/pull/1104) by @SeiOkami. No discovery changed. The [T01 stroke-change adjustment](theories/failed/search-stroke-change.md) raised error against both baselines on both reused test dates. Hearing is unverified. No listener check passed.*
 
+*Reviewed 2026-12-23 on [#2122](https://github.com/DenisSergeevitch/whales2human/pull/2122). **One finding added**: [slow clicks are as common with six hunting whales around as with one](discoveries/slow-click-audience.md). A frozen test on two seasons found no effect of the number of others (x1.02 for each, 0.87 to 1.21), and a second no change in the hours after. It narrows whom slow clicks may be meant for and shows no listener, so the progress bar is unchanged.*
+
 *Reviewed 2026-12-22 by @SeiOkami in [#1495](https://github.com/DenisSergeevitch/whales2human/pull/1495). No discovery changed. [Feeding-start spacing](theories/failed/feeding-start-spacing.md) saved .000126 Brier against joint history on 366 windows from four reused pairs, lost to B's own history, and added error at both timings on the 274 matched windows. Receipt is unverified.*
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1114](https://github.com/DenisSergeevitch/whales2human/pull/1114). No discovery changed. The [two-minute stroke forecast](theories/failed/sustained-strokes.md) lost to the second whale's history on four reused deployments averaged equally. Hearing remains unverified, so no listener check changes.*
