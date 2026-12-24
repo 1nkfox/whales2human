@@ -2,7 +2,8 @@
 
   python3 compare.py SAMPLE OURS_AND_THEIRS.txt
 
-SAMPLE holds 700 whales of stations 14 and 16 with the shots of other days and made-up station names (branch data/air-gun-pause, sample/).
+SAMPLE holds 700 whales of stations 14 and 16 with the shots of other days (branch data/air-gun-pause, sample/).
+Its station names 13 to 19 are made up. No recording of the test is in it.
 The text file is what `python3 second.py cross SAMPLE/part-0.jsonl.gz OUT` wrote.
 """
 

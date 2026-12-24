@@ -66,7 +66,19 @@ For each score. Every error comes from leaving out each calendar week in turn, a
 
 ### If the answer is yes
 
-A yes could also mean that the shots hide clicks at one moment of the cycle in a way the deaf whales do not show. So we then lay test clicks as loud as the whale's at all moments into the same recordings. If they are lost in step with the shots, the yes does not count.
+*Made exact on 24 December, 08:14 UTC, after [a review by the maintainer](https://github.com/DenisSergeevitch/whales2human/pull/2565#pullrequestreview-6493014587). The scan had begun, no score existed. Question, rule and program of the test are as they were.*
+
+A yes could also mean that the shots hide or add clicks at one moment of the cycle in a way that the deaf whales do not show, because those are laid into other recordings. So a yes has to pass one more comparison, in the very recordings it comes from ([check_yes.py](check_yes.py)).
+
+1. **What is laid in.** Every recording that counts, up to 10,000 drawn at random, gets one whale that heard no shots, with all its clicks, usually several hundred. No whale comes twice before all were used.
+2. **How.** First we take out the clicks of the recording's own whale and their echoes: from 5 ms before to 30 ms after each click the background stands in its place. The new clicks are as loud as the old ones, by the median. Everything else in the recording stays. Then peaks and chain are searched again.
+3. **Measure.** The delay score and the pause score, as in the test.
+4. **Limit.** The whales that heard shots must exceed these deaf whales by more than 2.24 errors, in the score that said yes. Otherwise that yes does not count. If no yes is left, the verdict is undecided.
+
+In a [trial](check_yes_trial.txt) ([program](check_yes_trial.py)) on some 90 recordings of stations 14 and 16, with the shots of other days, the check did both:
+
+- Noise hid clicks after one shot in six, and no whale reacted. The pause score said yes by 4.0 errors. The deaf whales in the same recordings showed the same, and the yes did not count.
+- The whales themselves fell silent after one shot in six. The pause score said yes by 2.6 errors, the deaf whales showed nothing, and the yes stayed.
 
 ## Development
 
@@ -102,10 +114,11 @@ All 24,190 long recordings of stations 14 and 16 of at least 600 s ([table of sh
 | A rhythm of their own every 8 to 14 s | 0 | 100 | 0 | 87 | 0 | 87 |
 | A rhythm of their own at the pace of the shots | 0 | 100 | 20 | 33 | 20 | 33 |
 
+- No yes in 45 studies without a reaction still allows false ones in up to about 8% of cases. Each study uses every whale five times, with shots drawn anew, so its errors may be too small.
 - In the last two rows the whales follow a clock of their own, which wanders by a tenth of its pace at every beat. At exactly the pace of the shots it can fool the pause score. This stays a limit.
 - If two whales take turns every minute, a reaction of both can be missed.
 
-**One rehearsal with the complete search**, on 1,900 whales that heard shots and 2,900 deaf ones. That is a fraction of the test. With 8 ms the delay score says yes, with a pause after one shot in 20 the pause score says yes. With nothing planted the pause score says no and the delay score is still undecided (1.7 errors, 2.24 needed). The test should have several times as many whales.
+**One rehearsal with the complete search**, on 1,896 scores of whales that heard shots and 2,904 of deaf ones. Each whale is in it up to twice, with other shots, and each recording for a deaf whale up to three times. That is a fraction of the test. With 8 ms the delay score says yes, with a pause after one shot in 20 the pause score says yes. With nothing planted the pause score says no and the delay score is still undecided (1.7 errors, 2.24 needed). The test should have several times as many whales.
 
 ## What another model broke
 
