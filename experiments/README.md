@@ -39909,6 +39909,10 @@ The first takes seconds and prints the real pairs (p 0.010), then the never-met 
 
 Each row of the table is one move: the kind of pairs, the encounter of A and of B, the move of A in bins of 10 s, then the sum of score minus expectation and the information, for the scorer as published, without the track ends, and for the copies that #1171 leaves out of real pairs.
 
+## Side by side, the 4 ms limit
+
+[Results](travel-time-limit/results.md) · [plan](travel-time-limit/plan.md) · [settled before scoring](travel-time-limit/before-scoring.md) · [outside programs](travel-time-limit/outside/) · [on the page](../theories/current/side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). Which planted pushes the score of [Side by side](#side-by-side) misses if the sound takes extra time, or if only one whale pushes. Runs from this repository alone in about ten minutes with 8 processes, with the [commands and expected output](travel-time-limit/results.md#repeat-it) on the page.
+
 ## After another whale's coda
 
 [Plan](hawaii-coda-effect-plan.md) · [scorer](hawaii_coda_effect.py) · [second scorer](hawaii_coda_effect_check.py) · [held-out clicks as text](hawaii-coda-effect-clicks.txt) and their [reader](hawaii_coda_effect_tables.py) · [detections, encounters, wiring and what was left out](hawaii-coda-effect-detections.csv) · [minutes with MD5](hawaii-coda-effect-minutes.txt) · [clicks from audio](hawaii_coda_effect_clicks.py) · [by encounter](hawaii_coda_effect_encounters.py) · [recorded outputs](hawaii-coda-effect-checks.md) · [result](../theories/current/hawaii-coda-effect.md).
