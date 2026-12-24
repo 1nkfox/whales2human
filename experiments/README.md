@@ -220,6 +220,8 @@ Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks
 
 See the [sixth-click replay](../theories/failed/sixth.md#replay) for S01 continuation forecasts.
 
+See the [profile direction replay](profile-direction/README.md) for paired voice assignment and sensitivity to missing reference days.
+
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
 
@@ -32379,6 +32381,12 @@ The last six give losses per case. Group rows by variant and unit
 before averaging. The speed and reverse-time diagnostics are printed
 separately. Do not interpret a missing field as a zero or a new whale.
 
+## Buzz ramp and vertical direction
+
+[T-600 follow-up report and replay](../theories/failed/ramp-direction.md#replay) ·
+[frozen plan](ramp-direction/plan.md). Use the three hash-checked S590Z
+CSVs. Expect 3,413 DSWP and 212 CETI cases in separate grouped comparisons.
+
 ## Tempo changes between buzzes
 
 [T-600](../theories/failed/tempo-step.md) · [Frozen plan](tempo-step-plan.md)
@@ -42984,6 +42992,10 @@ python -s -E $U/convergence_power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCod
 ```
 
 Expect eight yearly values for F and U equal to the published ones, a table identical to `association.csv`, and outputs identical to the saved ones. Dates of one unit up to 3 days apart are one encounter; add `0` at the end of the last two commands to count every date and get the two `-dates` files. The last two take a few minutes at most. No coda gap after 2010 is printed or compared.
+
+### Photo encounter clock follow-up
+
+[Report and replay](photo-encounter-clock/README.md) · [Plan](photo-encounter-clock/plan.md). Standard-library counters compare calendar-date, two-hour and shared-encounter corroboration for anonymous photo pairs. The primary comparison uses 30 dates with multiple encounters and counts 836, 483 and 466 pairs, respectively.
 
 ## T-1489 · Longer codas off three Caribbean islands
 
