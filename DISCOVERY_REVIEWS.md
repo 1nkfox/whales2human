@@ -3499,3 +3499,4 @@ Reviewed 2026-12-23 in [#1951](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · [#2104](https://github.com/DenisSergeevitch/whales2human/pull/2104) · No discovery changed and the progress bar is unchanged. Tool only: [the affected-studies lookup](tools/affected.md) lists studies that a dataset error may have touched. Its pilot repeats known reruns of the [compass repair](discoveries/compass-repair.md). No study was run.
 
+2026-12-23 · @ERuban · [#2108](https://github.com/DenisSergeevitch/whales2human/pull/2108). No discovery changed. The [fixed shift rule](experiments/floor-transfer/README.md#what-the-failed-forecast-leaves-open) lost to history. That comparison does not exclude an effect within turn order. The bounds describe constrained exchanges of recorded waits, not listener behavior.
