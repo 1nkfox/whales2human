@@ -74,6 +74,40 @@ verdict. A separate CSV reader and augmented least-squares fit reproduced
 all date counts, AUCs, bootstrap endpoints and date omissions in the
 original-precision and rounded panels. No rules changed after scoring.
 
+## Post-scoring sensitivity to training weight scale
+
+The frozen plan gives each training date equal total case weight and
+specifies a ridge penalty of 0.05. It leaves the sum of the training
+weights unspecified. The published scorer and checker make the weights
+sum to one in each fold. [@sergey-nechaev's review](https://github.com/DenisSergeevitch/whales2human/pull/2359#issuecomment-8017685133)
+replayed the fit with a total weight of one for each training date.
+
+With D training dates in a fold, that choice multiplies the weighted
+squared error by D. With the numerical penalty still 0.05 it is
+equivalent to using a penalty of 0.05/D with the original normalization.
+Weighted standardization and test-date averaging stay the same. An
+augmented least-squares replay checks the equivalence in each fold and
+recomputes the original date bootstrap on the same 19 dates and 360
+pairs.
+
+| Training weights sum to | Ridge penalty | Sorted AUC | Ordered AUC | Gain | 95% date interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One overall (published) | 0.05 | .530386 | .512217 | −.018169 | −.123179 to +.080476 |
+| Number of training dates | 0.05 | .521564 | .568938 | +.047375 | −.031577 to +.130021 |
+| One overall | 0.5 | .569029 | .552954 | −.016075 | −.101806 to +.069253 |
+| One overall | 0.005 | .514250 | .546428 | +.032179 | −.063243 to +.121789 |
+| One overall | 0.0005 | .556895 | .595861 | +.038966 | −.044394 to +.129104 |
+| One overall | 0.00005 | .567860 | .610705 | +.042846 | −.055507 to +.151628 |
+
+The sign of the estimated gain depends on weight normalization and
+penalty. Every interval includes both zero and +0.05. The registered
+decision stays inconclusive, and the sensitivity does not select a new
+primary fit.
+
+```sh
+python -I -X utf8 experiments/s03-uniform-gap-order/weight_sensitivity.py --input /path/to/codasp.galapagos.20260423.csv
+```
+
 ## What the test can establish
 
 A difference would concern the supplied automatic codes. The labels
