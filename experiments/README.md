@@ -2993,6 +2993,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2498 · The beat of resting humpbacks](hump-heart/README.md)
 
+[T-2476 · A known heart for the method of T-1773](heart-control/README.md)
+
 [T-2479 · One rule for the sides of whales?](side-rule/README.md)
 
 [T-2464 · The length of a whale's heartbeat](fixed-beat/README.md)
