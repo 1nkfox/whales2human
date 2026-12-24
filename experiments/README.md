@@ -5925,7 +5925,7 @@ Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with b
 
 ## T02 · Which transmission?
 
-[Full catalog search and replay](drive-catalog/README.md) · [Receiver omissions](drive-catalog/audit.txt). On nine starts, changing only the key never removed a match, but shifting pressure by 137 ms removed every match.
+[Full catalog search and replay](drive-catalog/README.md) · [Receiver omissions](drive-catalog/audit.txt) · [Shared waveform, scores and two pressure examples](drive-catalog/evidence/README.md). On nine starts, changing only the key never removed a match, but shifting pressure by 137 ms removed every match.
 
 ## Four-buoy travel bound
 

@@ -8,4 +8,6 @@ The [earlier check](second-drive.md) found two unexpected matches and two unreso
 
 On November 26, even the five controls gave no unique match. On November 27, all four starts remained ambiguous. For the first one, buoys B and C ranked key 79 first. A ranked 57 first, and D ranked 29 first. In fact, the four buoys never agreed on a winner for any of the four starts. Changing only the cutoff cannot make different winners the same unique match.
 
+The [voltage check](../../experiments/drive-catalog/evidence/README.md) explains why. All 179 other keys matched the shape of key 146 in both windows (filtered cosines above 0.99) after moving each by at most six samples. The second window reused the first offset. On 21 of 26 receiver views the [first two scores](../../experiments/drive-catalog/evidence/margins.tsv) differed by at most 0.00005. The rankings do not establish different broadcasts.
+
 The planned validation failed. Whether the catalog is out of order remains **inconclusive**. We did not change the assignments or overturn the earlier results for seconds 6–10. [Test distinguishable intervals](../current/shared-rhythm.md#drive-catalog) on unused recordings before interpreting differences between apparent voices. No animal or response was identified here.

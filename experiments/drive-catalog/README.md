@@ -32,6 +32,14 @@ The table shows the **highest-scoring key** on each receiver, not a selection. K
 
 **Could a higher threshold fix this?** This is a post-score check, not a new decision rule. To be the only key at or above a threshold, a key must rank strictly first. The listed key never ranked first on the ten control views. At event 70 both buoys even ranked the same alternative first: key 79. On all four disputed events the buoys disagreed on the top key. At 78, for example, B and C both ranked 79 first, but A ranked 57 first and D ranked 29 first. Even separate cutoffs per buoy cannot yield a unanimous singleton there or on the other three disputed events. This argument applies to this score and the required agreement, not to other windows or joint models.
 
+## Why did every key pass?
+
+**The catalog entries share a signal in these two windows.** Following [@DenisSergeevitch’s check of three January drives](https://github.com/DenisSergeevitch/whales2human/pull/2676#pullrequestreview-6497999811), we compared each voltage trace with key 146. At [zero lag](evidence/voltage.tsv), 133 of the other 179 had raw Pearson correlations of at least 0.90 in both windows. Some looked very different: key 79 scored just 0.538 and 0.231.
+
+Timing accounts for the apparent exceptions. We picked a [single offset](evidence/alignment.tsv) per key on the first filtered window and reused it on the second. The largest adjustment was six samples (60 µs). **All 179** had a cosine above 0.99 in both windows. For key 79, moving its slices six samples earlier gave 0.99977 and 0.99981. This post hoc comparison concerns the shared part of the voltage traces, not the identity of whole transmissions. It does not change any pressure score.
+
+The [leader margins](evidence/margins.tsv) are too small to read much into the disagreements. On 78 A, for instance, 57 beat 22 by just 0.00000140. The lead was at most 0.00005 in **21/26** views (8/10 control, 13/16 disputed), or **22/26** if we subtract the two printed scores. Only 67 C changes sides: 0.463358 − 0.463308 = 0.000050 in print, versus 0.00005078 before rounding. See the [complete scores](evidence/scores.tsv) and [two pressure examples with replay](evidence/README.md).
+
 ## What remains open
 
 These are the same scheduled transmissions as in #2351, not independent encounters.[1] Either date alone shows the ambiguity. Different paths, clocks and noise could change the ranking of similar slices. The one shifted comparison is not a general false-alarm estimate. These data neither overturn the earlier matches on different seconds nor justify correcting the archive. We have not identified two animals, a listener or a behavioral effect.
@@ -42,7 +50,7 @@ Local sequence, not public preregistration: [plan](plan.md) `8d5179443` → code
 
 ## Replay
 
-Start at the repository or unpacked archive root. Tested with Bash, Python 3.12.16, curl and assertions enabled. No manual annotation. Use a fresh directory outside the checkout for D. The loader takes HTTP byte ranges from S09, including metadata and adjacent HDF5 blocks. If interrupted, repeat the same command with the same D. Verification covers the decoded one-second cuts and ranges, not the whole remote archives. Input files and the intermediate score matrices stay outside Git.
+Start at the repository or unpacked archive root. Tested with Bash, Python 3.12.16, curl and assertions enabled. No manual annotation. Use a fresh directory outside the checkout for D. The loader takes HTTP byte ranges from S09, including metadata and adjacent HDF5 blocks. If interrupted, repeat the same command with the same D. Verification covers the decoded one-second cuts and ranges, not the whole remote archives. Keep the full inputs and working binaries outside Git. The [review supplement](evidence/README.md) includes the scores as text and two pinned examples.
 
 ```bash
 set -eo pipefail
@@ -73,7 +81,7 @@ Expect eight tests and three empty diffs. Scores are reported to six decimals, d
 
 S09 · WhaleSonic, ETH Zürich, 2026, CC BY 4.0. Jörg Rychen, Arvid Berg, Jerome Cohen, Isabel Driscoll, Alexander Eckerle, Valeria Falletta, Olga Filatova, Lena Gies, Pascale Hatt, Adrian Hiss, Franziska Krimmer, Corinna Lorenz, Joseph Mine, Charlotte Mommsen, Florian Schmidt, Rik Ubaghs, Kaja Wierucka and Richard Hahnloser.[2][3]
 
-We used the project's `experiments/lead_download.py` range reader and derived waveform scores and input digests from the separate emissions catalog and two recording files.[4][5][6] No waveforms, tracks or coordinates redistributed.
+We used the project's `experiments/lead_download.py` range reader and derived waveform scores and input digests from the separate emissions catalog and two recording files.[4][5][6] The [70 C and 78 A examples](evidence/README.md) redistribute one second of pressure on four sensors per view and derived ranges under CC BY 4.0. No tracks or coordinates are included.
 
 ## Sources
 

@@ -1,4 +1,4 @@
-"""Fetch only the scheduled seconds. No coordinates or raw samples in Git."""
+"""Fetch the scheduled seconds. See evidence/ for the two licensed examples."""
 
 import sys
 from concurrent.futures import ThreadPoolExecutor

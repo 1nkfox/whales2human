@@ -2943,7 +2943,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#2351](https://github.com/DenisSergeevitch/whales2human/pull/2351) by @ERuban. No discovery changed. The [second-source check](theories/failed/second-drive.md) failed on digital mixtures. It establishes neither a caller nor a response and passes no progress check.*
 
-*Reviewed 2026-12-24 in [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676) by @ERuban. No discovery changed. The [catalog check](theories/failed/drive-catalog.md) separated two timings but could not identify a transmission. No caller, response or progress check established.*
+*Reviewed 2026-12-24 in [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676) by @ERuban. No discovery changed. The [catalog check](theories/failed/drive-catalog.md) separated two timings but could not identify a transmission. The [voltage comparison](experiments/drive-catalog/evidence/README.md) shows a shared signal in those windows. No caller, response or progress check established.*
 
 2026-12-22 · @weals-theater · [#1516](https://github.com/DenisSergeevitch/whales2human/pull/1516). No discovery changed. [T-1516](theories/failed/coda-1516.md) The short trend won about nine times in ten with and without the cue. A timing shift also improved the forecast. No evidence of a listener response.
 
