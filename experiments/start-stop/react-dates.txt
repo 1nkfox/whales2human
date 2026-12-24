@@ -1,0 +1,8 @@
+dates of the test on which the plan had a recorder at the same place: BLE 20191028, BLE 20191029, BLE 20191030, BLE 20191031, BLE 20191101, BLE 20191102, BLE 20191103, BLE 20191104, BLE 20191105, BLE 20191106, BLE 20191111
+801 of 22589 cases. Without them:
+PACE, 2202 starts and 2125 stops of another whale, 234 weeks. Longer gaps or louder clicks are positive. 97.5% intervals
+  after a start  +0.31% (-0.55 to +1.16)
+  after a stop   +0.45% (-0.44 to +1.38)
+  company        -0.07% (-0.71 to +0.55)
+  -> NO REACTION beyond the limit
+     BLE: company -0.14 (-1.14 to +0.73), 842 cases, 31 weeks

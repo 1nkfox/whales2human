@@ -68,6 +68,8 @@ A reaction could be subtler than starting or stopping. So we took whales that cl
 
 **No reaction, as predicted.** [A planted change](../../experiments/start-stop/react-test-planted.txt) of 1% in pace or 0.5 dB in loudness is found, longer or shorter, louder or fainter. After likely hunt starts and ends alone, looked at after the score, pace gives -0.7% (-2.6 to +1.2) and loudness +0.01 dB (-0.12 to +0.13).
 
+*Added on 24 December, after the score:* a recorder of the plan and one of the test stood at Blake Escarpment together on eleven dates of autumn 2019, with 4% of the cases. The plan did not say so. Without them nothing changes: pace -0.07% (-0.71 to +0.55), loudness +0.03 dB (-0.01 to +0.08) ([output](../../experiments/start-stop/react-dates.txt)).
+
 **A trap:** whales first seemed 0.28 dB louder after a start and 0.18 dB fainter after a stop. The other whale's clicks raise the noise, and noise hides faint clicks. With one floor for both minutes this is gone. Anyone who looks for whales that raise their voice in company should check it.
 
 This is an average over the next minute. A change of a few seconds, or one in only a few whales, would be missed. As most starts are whales that turn, the listener may have heard them all along.
