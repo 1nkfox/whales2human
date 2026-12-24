@@ -1495,6 +1495,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-1535 · Absent names on a different recorder](id-outsiders.md)
 
+[T-2131 · Visual rosters within a known social unit](id-daycontext.md)
+
 [T-1410 · Similarity on two dates](id-distance.md)
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
