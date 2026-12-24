@@ -4,7 +4,7 @@
 
 ## Duplicate audit before decisions
 
-The [plan](id-audioguardduplicate-plan.md) follows known conflicts 237/256 and 238/257 in audioguardoverlap c049b9696. Within the query batch, all seven full-copy pairs carry different catalogue labels. Three pairs occur on February 1 and four on February 3. Eleven pairs share any variable file run or any selected window, all cross-label. Four partial pairs fall outside calibrated support. On calibrated queries the five-window, one-window and direct file vetoes flag the exact same clips for each method within either batch.
+The [plan](id-audioguardduplicate-plan.md) follows known conflicts 237/256 and 238/257 in audioguardoverlap c8d1d40c4. Within the query batch, all seven full-copy pairs carry different catalogue labels. Three pairs occur on February 1 and four on February 3. Eleven pairs share any variable file run or any selected window, all cross-label. Four partial pairs fall outside calibrated support. On calibrated queries the five-window, one-window and direct file vetoes flag the exact same clips for each method within either batch.
 
 The wider batch contains 13 full-copy pairs and 19 direct file pairs, all cross-label. Height shares at least one window in all 19, guard in 18. The two additional agreement-hit pairs share 95,903 and 90,334 raw samples. Exact equality says nothing about which label belongs to the acoustic event.
 
@@ -33,8 +33,8 @@ Neither veto batch affects the unmixed panel. On 34 slots height retains 5 / 1 /
 
 [Code](id_audioguardduplicate.py) · [Window inventory](id-audioguardduplicate-inventory.csv) · [Direct pairs](id-audioguardduplicate-pairs.csv) · [Audit by day](id-audioguardduplicate-audit.csv). Compare nonconstant 441-sample cuts by SHA-256 over original little-endian 16-bit samples and verify exact sample equality. Match multisets within method and date. Agreement uses either method's veto. Direct variable runs of at least 64 samples use pcmshort 99ebd0950 with a fresh equality check. Wider eligibility uses mapped five-click 1+1+3 clips on query dates after the S01 duplicate screen. No name or offer enters veto selection. Original panel construction already conditions on labels. A matching crop may arrive later, so this retrospective batch check cannot validate online rejection.
 
-Replay with audiopeakcut 6153cc080, audioguardreject 1f580e614, audioguardvotes b21b8213b, pcmshort and local S01/S07 inputs.
+Replay with audiopeakcut e169736df, audioguardreject 0d75c01c7, audioguardvotes c66b82e0d, [PCM runs](https://github.com/alitsvin/whales2human/blob/99ebd0950dad7553d05e803e666a3c005c41f58c/experiments/id-pcmshort-all.csv) saved in `../inputs/` and local S01/S07 inputs.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 ../inputs/adapt-env/bin/python -IB experiments/id_audioguardduplicate.py ../inputs ..
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -IB experiments/id_audioguardduplicate.py ../inputs
 ```
