@@ -67,3 +67,7 @@ If no verdict changes, that is the result, and the table shows for which program
 - The nine tags that moved on the whale (T-1632) and the sensor faults (#2032). Each audit makes one change at a time.
 
 A result that stays the same is not thereby right.
+
+## Note after the runs
+
+**24 December 2026, after a [review](https://github.com/DenisSergeevitch/whales2human/pull/2403#pullrequestreview-6493785579).** Nothing above was changed. S429C also holds a record named `sw16_134a`. That is a male off Norway, not our tag, and it is not cut. Ours is `sw16_134ad`, as the plan says: the depths beside its 16,025 clicks follow the pressure of our 134a (r = .9995 with its clock moved by 5 s, against r = .09 for the other record). Its last click, at 13,189.7 s, lies 4 s before the time in the table and 320 s before 13,510 s. If the Norwegian record is taken for it, 5,546 clicks seem to come after 13,510 s, and 17 tags instead of 18 have their last click near the time in the table.
