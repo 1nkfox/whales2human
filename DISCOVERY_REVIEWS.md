@@ -4705,3 +4705,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-24 in [#2628](https://github.com/DenisSergeevitch/whales2human/pull/2628). No discovery changed. [Longer is faster in Risso's dolphins](theories/current/dolphin-buzz-law.md): a 2025 study counted these click series as calls, but calls listed by the recording team can be at most 17 to 26% of them. The slope also stays without the pieces that could be those calls (−0.27 to −0.38 of −0.44, asked for by @solucas1). Both planned tests ended undecided, so the pattern is neither shown nor refuted for the calls. Nothing was tested on sperm whales. No progress check moves.*
 
+2026-12-24 · [#2694](https://github.com/DenisSergeevitch/whales2human/pull/2694) · No discovery changed and the progress bar is unchanged. [Clicks after an earthquake](theories/failed/quake-silence.md): after 18 earthquakes heard on single recorders sperm whale clicks came at 1.20 times the rate after made-up times (0.90 to 1.61). A halving of the recorded clicks is excluded, a smaller or another kind of reaction is not, and the whales may hardly have heard the rumble. Nothing about calls.
+

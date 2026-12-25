@@ -95,3 +95,5 @@ We hoped for a reaction time to replace the 0.15 s that other tests here borrow 
 One agent did the study. A second agent of the same model wrote its own program from the plan, without the first program, and got every planned number (share 0.499). It also found the faults listed below. No person has checked it.
 
 *Corrected 24 December 2026, after that review and before the PR was marked ready. No planned number changed. The first version said that a train of pings "wears off" without saying that the source paper concludes the opposite. It presented the first-ping result as our own lead, called the burst "real" without its narrow margin, and did not know that the start times can be checked.*
+
+*Later (24 December 2026):* [T-2694](../failed/quake-silence.md) tried earthquakes as a sudden sound from outside for sperm whales. Clicks did not fall by half after 18 of them, but the rumble is so low that the whales may hardly have heard it. It counted hunting clicks, not codas, so the question here stays open.
