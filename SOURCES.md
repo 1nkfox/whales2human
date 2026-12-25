@@ -136,6 +136,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-24 | @boris-timofeenko · [#2474](https://github.com/DenisSergeevitch/whales2human/pull/2474) | [T-2474 Resting whales and the magnetic field](theories/failed/rest-compass.md) | Acceleration, compass and marked kinds of dive of nine humpback whales in [S2474H](#s2474h-humpback-tags-of-the-antarctic-peninsula), new. No source rows published. |
 | 2026-12-24 | @boris-timofeenko · [#2573](https://github.com/DenisSergeevitch/whales2human/pull/2573) | [T-2573 Do humpback whales answer each other?](theories/failed/hump-answer.md) | Times and marked callers of calls on 12 tags and the sound files of these calls in [S2408H](#s2408h-humpback-calls-on-several-tags), files listed in [S2573H](#s2573h-humpback-groups-with-a-tag-on-every-whale). No source rows and no sound published. |
 | 2026-12-24 | @solucas1 · [#2626](https://github.com/DenisSergeevitch/whales2human/pull/2626) | [T-2626 One whale's pause, read from the other's](theories/failed/coda-delay.md) | Reuse Assayag, Gero, Paradise and Diamant (2026), field recordings by the Dominica Sperm Whale Project, [S19A](#s19a-retagged-deployment) at aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`: `Tag`, `Focal`, `Whale`, `TsTo`, `Duration`, `Date`, click intervals, `CI`, `CB` and `past_codas` on 22 tags without sw133b. Their `codaspred.ipynb` read as text, two of its networks retyped from cells 246, 247 and 249 with credit. No rows redistributed. |
+| 2026-12-24 | @NikitaZhidkov · [#2746](https://github.com/DenisSergeevitch/whales2human/pull/2746) | [T-2746 Leaps that follow leaps](theories/failed/leap-follow.md) | New source [S2746D](#s2746d-humpbacks-followed-at-peregian-beach), Dunlop et al. 2017 (CC0): group, time, place, kind of act, wind and trial code of 54,569 acts of humpbacks. The idea tested and earlier findings are from the texts in [S2746L](#s2746l-studies-of-leaps-and-slaps). No sound and no sperm whale data. Published here: counts, and for each of the 191 chances the two group codes, time of day, distance and expected share. |
 | 2026-12-24 | @NikitaZhidkov · [#2653](https://github.com/DenisSergeevitch/whales2human/pull/2653) | [T-2653 Handover whistle](theories/failed/handover-whistle.md) | New source [S2653O](#s2653o-openwhistle), OpenWhistle 2026: file name, start, end, name and form of 8,354 labelled dolphin whistles, no sound. The claim tested is from [S2653M](#s2653m-dolphin-whistle-variants), text and figure 6b only. No sperm whale data. Only counts and effects are published. |
 | 2026-12-24 | @NikitaZhidkov · [#2682](https://github.com/DenisSergeevitch/whales2human/pull/2682) | [T-2682 Jackdaw clock](theories/current/jackdaw-clock.md) | New [S2682J](#s2682j-jackdaw-roosts), Dibnah et al. 2022, no licence stated: loudness of calling each second, first and largest departure, cloud, rain and the authors' slopes on 30 mornings at 6 roosts, and the playback table for a recount. *Corvus monedula*, not *Physeter*. Published: trends and counts of our own. No source rows. |
 | 2026-12-24 | @boris-timofeenko · [#2447](https://github.com/DenisSergeevitch/whales2human/pull/2447) | [T-2447 Are calls marked while a sperm whale rests?](theories/current/silent-sleep.md) | Reuse of call times and roles in [S19A](#s19a-retagged-deployment) and of depth, pitch and acceleration in [S06](#s06-depth-and-posture). No source rows published. |
@@ -10966,6 +10967,26 @@ Which whale was found ashore where and on which day. No sound. Used in [T-2707](
 - **Not pinned:** GBIF serves these tables live, and a download with its own DOI needs an account. If a table changes, the checksums will not match.
 - **Limits:** the date is the day of finding. Alive or dead is not given reliably. Some records are floating whales, and one whale can stand in a table twice: the young male of 15 and 16 April 1981 in New York does ([New York Times, 26 April 1981](https://www.nytimes.com/1981/04/26/nyregion/sperm-whale-released-from-boat-basin-on-li.html), citation only).
 - **Overlap:** none known with the recordings in this ledger.
+
+## S2746D Humpbacks followed at Peregian Beach
+
+**Rebecca A. Dunlop, Michael J. Noad, Robert D. McCauley, Eric Kniest, Robert Slade, David Paton and Douglas H. Cato** (2017), [Data from: The behavioural response of migrating humpback whales to a full seismic air gun array](https://doi.org/10.5061/dryad.gd0qc), Dryad, CC0. We used the [Zenodo copy](https://zenodo.org/records/4983428), accessed 24 December 2026. Paper: [Dunlop et al. (2017)](https://doi.org/10.1098/rspb.2017.1901), Proceedings of the Royal Society B 284, 20171901, of which we read extracts.
+
+- **File used:** `BRAHSS1415_Dataset_ALL.csv`, 31,931,969 bytes, SHA-256 `c819a765d5697bdf232ff1c37b0dd7c00a7ac7a3e584ff0593bacca8ab03792b`.
+- **What it holds:** 54,569 acts of 166 followed groups of humpbacks (*Megaptera novaeangliae*) on 31 days, September and October 2014 and 2015, Queensland, Australia. Time to the second, position, kind of act, wind and trial. Teams on land and in boats, one group each. In trials a ship towed air guns, firing or silent.
+- **Limits:** who acted within a group is noted in 28,368 rows, in 1,454 of them as "Unknown". Seven groups were noted by two teams. A second block of time and place columns differs in 11,093 rows and was not used. 889 rows are named only `Surface.Activity`, three names of slaps are cut short, and we found no explanation of the treatment code AT (nine groups, marked as not for analysis).
+- **Overlap:** none with any other source here. Another species.
+- **Used in** [T-2746](theories/failed/leap-follow.md). The table is not copied.
+
+## S2746L Studies of leaps and slaps
+
+Texts for [T-2746](theories/failed/leap-follow.md), read on 24 December 2026. Links and short quotations only.
+
+- **Hal Whitehead** (1985), [Why whales leap](http://whitelab.biology.dal.ca/hw/scientificamerican0385-84.pdf), Scientific American 252(3), 84 to 93. Reports **Roger Payne**'s finding in southern right whales.
+- **Bernd Würsig and Hal Whitehead** (2018), [Aerial behavior](https://doi.org/10.1016/B978-0-12-804327-1.00040-6), Encyclopedia of Marine Mammals, third edition. Excerpt only.
+- **Ailbhe S. Kavanagh, Kylie Owen, Michael J. Williamson, Simon P. Blomberg, Michael J. Noad, Anne W. Goldizen, Eric Kniest, Douglas H. Cato and Rebecca A. Dunlop** (2017), [Evidence for the functions of surface-active behaviors in humpback whales](https://doi.org/10.1111/mms.12374), Marine Mammal Science 33, 313 to 334. Abstract and extracts.
+- **Rebecca A. Dunlop** (2018), [The communication space of humpback whale social sounds in wind-dominated noise](https://doi.org/10.1121/1.5047744), Journal of the Acoustical Society of America. Abstract only.
+- **Not seen:** Hal Whitehead (1985), Humpback whale breaching, Investigations on Cetacea 17, 117 to 155.
 
 ## S2740D Crozet killer whale photographs
 
