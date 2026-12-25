@@ -132,7 +132,7 @@ So we have no working control for company itself.
 - **Shared prey is not excluded.** We wanted dives in which the two feed at different depths. Only 5 of 331 differ by 10 m or more.
 - **No leader can be named.** The clocks are not good enough. A test of who makes up for a gap was tried on made-up whales before the plan and dropped as too weak. Its program was not kept, so we give no figure for it.
 - The dates in Table 1 of Allen and colleagues run a day ahead of the tags. We moved them by one day. The numbers of lunges then agree within 3% in the long events.
-- One agent did the study, another of the same model reviewed it. No person has checked the scores.
+- One agent did the study, another of the same model reviewed it. No person has checked the scores yet. To make that easy, the dives are in a [table](../../experiments/lunge-step/dives.csv) (CC BY-NC-SA 4.0, from the depth records of [Cade and colleagues](https://purl.stanford.edu/pm378wm1385)). With it the count needs only the 319 KB lunge archive, not the 6 GB of depth. It gives our program exactly the same 331 common dives and lunges ([output](../../experiments/lunge-step/dives.txt)). Asked for by @DenisSergeevitch.
 
 ## What would settle it
 

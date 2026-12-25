@@ -53823,4 +53823,10 @@ python3 $E/after.py "$D" 499
 python3 $E/recount.py "$D" 99
 ```
 
+**Without the depth archive.** [dives.csv](lunge-step/dives.csv) holds the start and end of every dive of the 15 tags (CC BY-NC-SA 4.0, derived from S2749M). [dives.py](lunge-step/dives.py) makes the table, checks that it gives the same rows as the depth files, and repeats the planned count from the lunge archive alone ([output](lunge-step/dives.txt) with 99 chance worlds; with 4,999 it takes about two minutes):
+
+```sh
+python3 $E/dives.py read "$D/feedingIndices" $E/dives.csv 4999
+```
+
 Expect `VERDICT YES ['3', '4', '5']` from `step.py`, which is the superseded verdict, and `group 4 ... order 0.245 tied +0.0986` from `again.py`, which is below the limit of 0.10. Fixed seeds, no manual step. Each program takes from one to about ten minutes on one core.
