@@ -54143,6 +54143,24 @@ awk -F, -f $D/recount.awk $IN/Haifa_annotations.csv                      # recou
 Expect `quick even five, before the first feeding dive: BELOW`, `25 of 2326 calls`, and `quick opening, before the first feeding dive: ABOVE`, `178 of 2326 calls`. The second vote decides nothing, see the page. Fixed seeds, no manual step. Every program but `check.py` and the awk count stops if an input has another SHA-256.
 
 
+## A hidden change in the listeners of T-2038
+
+[T-2748 result](../theories/current/slow-two-ways.md) · [Plan](slow-two-ways/plan.md), version 4 frozen in `c53d94d9c` · [Failed versions](slow-two-ways/trials.txt). Reads the tables of [Slow clicks and hunting whales](#slow-clicks-and-hunting-whales) in `slow-listeners/`. `ways.py`, `after.py` and `audit_2748.py` check their SHA-256 before they score. `recount.py` does not, so run it after `ways.py` on the same folder. Standard library only, tested with Python 3.13. No manual step.
+
+```sh
+cd experiments/slow-two-ways
+python3 -I ways.py count ../slow-listeners 2023
+python3 -I ways.py score ../slow-listeners 2023                 # the season of the plan
+python3 -I ways.py score ../slow-listeners 2022 2024 --frozen   # 7 s, the test
+python3 -I recount.py ../slow-listeners 2022 2024               # 8 s, a second program from the plan text
+python3 -I ways.py plant ../slow-listeners 2022 2024 --frozen   # reactions put in by hand
+python3 -I toy.py                                               # an hour, six kinds of made-up tables
+python3 -I after.py ../slow-listeners                           # 20 s, looked at after the test
+python3 -I audit_2748.py ../slow-listeners                      # 5 s, a third program, by ChatGPT, unchanged
+```
+
+Expected: the test gives **-0.0124 (-0.0321 to +0.0051)** over 611 cases and "open" ([test](slow-two-ways/test.txt)); 2023 gives +0.0038 (-0.0232 to +0.0266) over 311 cases ([output](slow-two-ways/development.txt)). After the test: [output](slow-two-ways/after.txt), [third program](slow-two-ways/audit.txt). Output of the earlier versions: [1](slow-two-ways/development-v1.txt), [2](slow-two-ways/development-v2.txt), [3](slow-two-ways/development-v3.txt); [`v1_null.py`](slow-two-ways/v1_null.py) scores version 1 with no reaction.
+
 ## T-2620 Hunting depth and the tide, by pressure
 
 [Result](../theories/current/tide-by-pressure.md) · [plan](tide-by-pressure/plan.md) · [replay guide](tide-by-pressure/README.md). Python 3.11 or newer with NumPy and SciPy, run with 2.5.5 and 1.18.1. `$D` holds `accessory.csv.zip` and `gps.csv` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) and `BEHAV.csv` of [S2620B](../SOURCES.md#s2620b-bahamas-dive-records).
