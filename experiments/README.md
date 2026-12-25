@@ -44178,6 +44178,53 @@ python3 merge_slices.py . part-* && python3 second.py score
 
 `cross_score.py` scores the shots and clicks that our program found, `after_verdict.py` those that our check had left out. Both need the records of a full scan by our program.
 
+## Killer whales and sperm whales off Monterey
+
+[Plan](killer-whales-monterey/plan.md), public before the test. **Nothing that counts is scored yet.** Python 3.13, numpy 2.5.5, scipy 1.18.1, torch 2.10.0, openvino 2026.5.1. [Checksums](killer-whales-monterey/inputs.sha256) of the click table and the detector.
+
+**Made-up worlds**, from the public table of sperm whale clicks ([S470O](../SOURCES.md#s470o-monterey-catalogue)):
+
+```sh
+cd experiments/killer-whales-monterey
+curl -sLO https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54/outputs/files/acoustic_outputs/clicks_soldeg.csv
+python3 worlds.py clicks_soldeg.csv nothing 200 400   # one line of worlds.txt, four minutes. `names` in place of `nothing 200 400` lists the others
+python3 worlds.py clicks_soldeg.csv "five calls each, clicks hide half of them" 300 400   # the check of question 2: a yes with it and without it
+python3 second/compare.py clicks_soldeg.csv           # both score programs on 26 worlds, one minute: 52 of 52 the same
+```
+
+**The whole score on the open months**, from the minutes in this repository, without any sound:
+
+```sh
+python3 tables.py development                         # seconds. Too few encounters for an answer (development.txt)
+```
+
+**From the sound.** The detector for killer whales belongs to MBARI and Google and is not copied here. Fetch it next to the programs, and do not add it to a commit:
+
+```sh
+pip install onnx huggingface_hub
+git clone https://github.com/duane-edgington/perch2-pytorch-port port && git -C port checkout 761abac5d && python3 port/extract_weights.py
+git clone https://github.com/mbari-org/perch-hoplite-orcas-MBNMS mbari && git -C mbari checkout 7b4359070 && cp mbari/models/orca_v10.pt mbari/
+python3 second/scan.py port mbari/orca_v10.pt         # twelve stretches, 350 MB, a few minutes: all the same but two detector values by 0.01
+```
+
+**The check of question 2** on the development months, whose lines come from the same scan with `days-development.txt` ([hidden-trial.txt](killer-whales-monterey/hidden-trial.txt), ten minutes):
+
+```sh
+python3 hidden.py development.npz levels mbari/labels/labels_2018_04_orca_call.json   # how much clicks hide calls of known loudness
+python3 hidden.py development.npz trial
+```
+
+**All of it.** About ten minutes of work for a day of sound, so the 3,725 days need many machines (`0 1` is part 0 of 1):
+
+```sh
+mkdir lines && python3 monterey.py scan days-test.txt lines/part-0.jsonl 0 1
+python3 silence.py pack lines days-test.txt test.npz   # stops if a day is missing
+python3 silence.py verdict test.npz
+python3 hidden.py test.npz                             # only if question 2 says yes
+python3 look.py draw test.npz development-lines mbari/labels/labels_2018_04_orca_call.json pictures  # for two readers, with look.txt
+python3 look.py tell test.npz pictures/key.csv one.csv two.csv
+```
+
 ## Air guns over eleven minutes
 
 [Plan](air-gun-pause/plan.md) · [result](../discoveries/air-guns.md) · [score](air-gun-pause/score.txt) · [second program](air-gun-pause/second/second.py) with [its result](air-gun-pause/second/output.txt) · [#2565](https://github.com/DenisSergeevitch/whales2human/pull/2565). Python 3.13, numpy 2.5.5, scipy 1.18.1, soundfile 0.14.0.
