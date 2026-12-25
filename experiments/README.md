@@ -3271,6 +3271,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 [T-2731 · Clicks and the own echo of the surface](own-echo/README.md)
 
+[T-2732 · Weekends, magnetic storms and thunder in the Gulf](gulf-calendar/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)

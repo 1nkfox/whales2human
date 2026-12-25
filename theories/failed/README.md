@@ -15,6 +15,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-2658 · Stretching the middle predicts a brief slowdown](paired-minimum.md) | Error rose in both duration groups. | Compare against B’s recent minimum. |
 | [T-2661 · Symmetry predicts movement toward an earlier depth](paired-anchor.md) | Error rose in both depth directions. | Keep the target depth fixed and compare with B alone. |
 | [T-2731 · A hunting sperm whale shifts its clicks to keep clear of the echo of the surface](own-echo.md) | At the true delay +0.1% (-1.6 to +1.9) against slightly wrong delays, on 115 tags. A planted 3% is found. | Ask it of the echo of the bottom on tags with a known height above it. |
+| [T-2732 · Sperm whales of the Gulf follow the human week, magnetic storms or lightning](gulf-calendar.md) | Weekends +1.0% and +0.7% at 19 recorders, storms -9.7% (error 11.3%) and +3.4% at 16 others, lightning -0.4% (error 7.5%). | Look at the minute after a near stroke in the raw sound of 2018 to 2020. |
 | [T-2645 · A change in longest gap position predicts less steady travel](paired-bend.md) | Error rose in every date omission. | Compare against the other tag’s own history. |
 | [T-2650 · Quicker finishes predict increasing vertical speed](paired-rise.md) | Error rose on every date. | Keep no change as a comparison. |
 | [T-2610 · More even gaps predict a late recovery](paired-rebound.md) | An even split beat the cue on each date. | Compare within dive phase away from calls on new paired tags. |
