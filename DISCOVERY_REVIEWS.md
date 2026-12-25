@@ -4728,3 +4728,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @hey-dmitri · [#2726](https://github.com/DenisSergeevitch/whales2human/pull/2726) · No discovery changed and the progress bar is unchanged. [T-2582 earlier-control eligibility audit](experiments/buzz-sham-coverage/README.md) finds the hypothesized selection direction fails (−0.734 and +0.865 ms on the main dates); negative paired contrast remains negative under the illustrative ±1 ms missing-control assumption, but full hypothetical ranges cross zero. No new encounters or verified recipient/reception; the parent retirement remains.
 
+2026-12-24 · @vikzh · [#2738](https://github.com/DenisSergeevitch/whales2human/pull/2738) · No discovery changed and the progress bar is unchanged. Formatting repair only: puts the commands of two sections of `experiments/README.md` back under their headings, which also brings back two hidden headings.
+
