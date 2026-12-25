@@ -53622,6 +53622,9 @@ python3 -I experiments/voice-or-mover/review_power.py "$D/meerkats"       # abou
 
 Checksums are verified by `score.py`, `posthoc.py` and `review_power.py`, through the reader of `meerkat-control/score.py`. Expect `248    894   124   122.6   1.01 (0.92 to 1.11)  p 0.4079` and `PLANNED ANSWER: no`. Fixed seeds, no manual step.
 
+## T-1978 · Shared pace with body length taken out
+
+[Report and commands](pace-length-days/README.md) · [Plan](pace-length-days/plan.md). Checked-in tables only, no audio. Made-up whales on the real days, pairs and lengths.
 ## T-2630 · Global intra-train search acceleration and ensuing pause duration (`S429C`)
 
 [Plan](global-train-acceleration-pause/plan.md) · [Result](../theories/failed/global-train-acceleration-pause.md) · [#2630](https://github.com/DenisSergeevitch/whales2human/pull/2630). Keep the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and `ListOfTagsUsed.txt` in an external directory `$D`.
