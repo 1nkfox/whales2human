@@ -130,3 +130,8 @@ The rules and the score stand as they were. Four things the text above does not 
   [T-1297](../../theories/failed/join-opening-match.md), which counts copies among overlapping codas.
 
 "Copying of one call in ten or more is unlikely" in the decision table is too strong. See the [result page](../../theories/failed/orca-overlap.md).
+
+## Third note, after the review of 24 December 2026, 23:17 UTC
+
+Calls that listeners put in one box are lost to rule 4, and the text above does not say so. @DenisSergeevitch saw that our first search for such notes missed most of those that say "overlapped". With the wider search
+([boxes.py](boxes.py), [boxes.txt](boxes.txt)) the "no" becomes "undecided" in the mildest reading, 1.06 (0.89 to 1.23). The rules, the score and the verdict above stay as recorded.

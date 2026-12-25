@@ -8,12 +8,14 @@ range 0.79 to 1.16). By the rule fixed beforehand the answer is "no": the upper 
 - If one call in five were copied, the ratio would usually be about 1.2 to 1.75. We would have missed that in at most 10% of made-up tables.
 - If one call in ten were copied, we could easily miss it: in up to 78% of made-up tables.
 - 0.99 is not "exactly chance" either. Made-up whales that ignore each other give 0.70 to 0.99, depending on how much each repeats itself.
+- **The "no" does not survive a milder reading of the listeners' notes.** In 23 boxes marked as one call they wrote that two or more calls overlap. With only these counted as pairs of one type the ratio is
+  1.06 (0.89 to 1.23), which the same rule calls "undecided" ([below](#what-weakens-it-found-after-the-score)).
 - A whale that waits until the other has finished was not tested.
 
 @NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2747](https://github.com/DenisSergeevitch/whales2human/pull/2747) · 24 December 2026 ·
 [plan, public before the score](../../experiments/orca-overlap/plan.md) · [score](../../experiments/orca-overlap/score.txt) ·
 checks chosen after it: [ours](../../experiments/orca-overlap/after.txt), [a second agent's](../../experiments/orca-overlap/check.txt),
-[for the review](../../experiments/orca-overlap/units.txt) · [replay](../../experiments/README.md#overlapping-killer-whale-calls) · [what changed after review](#changed-after-review)
+[for the review](../../experiments/orca-overlap/units.txt), [calls merged in one box](../../experiments/orca-overlap/boxes.txt) · [replay](../../experiments/README.md#overlapping-killer-whale-calls) · [what changed after review](#changed-after-review)
 
 ## Why overlapping calls
 
@@ -77,10 +79,22 @@ In all these rows a whale may copy any type. The second agent let whales copy on
 
 1. **One five-minute recording carries the "no", and it is also the one with the most merged calls.** On 29 September 2015 at Roberts Bank 1 of 46 pairs is of one type, 9 expected. Without it the ratio is 1.06 and the
    upper end is 1.20, right at the limit: the answer then sits on the edge between "no" and "undecided". No other single unit does this.
-   The listeners sometimes put several calls into one box, with notes such as "two consecutive S36 calls". There are 46 such notes in the Resident tables, and 10 are in this one file. With these 10 counted as
-   same-type pairs the total is 1.04 (0.91 to 1.17).
-2. **If every such note hid an overlapping pair, the "no" would be gone.** With all 46 counted, both tables give 1.14 (1.02 to 1.31), which the planned rule would call at least "shared". With the boxes labelled with two
-   types added too, 1.10 (0.98 to 1.24). This is an extreme reading, since most notes say "consecutive", so these calls may not overlap at all. Merged calls without a note we cannot see.
+   The listeners sometimes put several calls into one box, with notes such as "two consecutive S36 calls". 11 of the 77 boxes of the next point are in this one file. With these 11 counted as
+   same-type pairs the total is 1.05 (0.91 to 1.18).
+2. **Merged calls take the "no" away.** In 77 Resident boxes with one usable type the note speaks of several calls. A few match by their wording only, such as "two variable calls overlapping with S17". 65 have enough calls around them to be used. If each is counted as one
+   overlapping pair of the same type ([program with the rules](../../experiments/orca-overlap/boxes.py), [output](../../experiments/orca-overlap/boxes.txt)):
+
+   | Boxes added | Noted (used) | Both tables | By the planned rule | Residents alone |
+   | --- | ---: | --- | --- | --- |
+   | None, as planned | 0 | 0.99 (0.79 to 1.16) | no | 0.84 (0.48 to 1.16) |
+   | **Note says that two, three or four calls overlap** | 23 (19) | **1.06 (0.89 to 1.23)** | undecided | 1.05 (0.76 to 1.36) |
+   | These and the 46 we had first found | 64 (52) | 1.18 (1.06 to 1.35) | at least "shared" | 1.32 (1.12 to 1.62) |
+   | Every note of several calls | 77 (65) | 1.20 (1.07 to 1.37) | at least "shared" | 1.34 (1.14 to 1.63) |
+   | The same, and boxes labelled with two types | 148 (134) | 1.15 (1.04 to 1.29) | at least "shared" | |
+
+   The second row is the mild reading, though the type of the second call is often not stated and a few notes are in doubt ("possibly", "or an echo"). The last three are extreme, since many notes say "consecutive", so these calls may not
+   overlap at all. **So the planned "no" stands as scored, but we do not rely on it.** 152 more notes only say "multiple calls overlapped" or the like. They do not say of which type, so we count none of them. Merged calls without a note we cannot see.
+   Our first search found only 46 boxes, because it asked for "S" and two digits, "same" or "consecutive", and the listeners often write `S1` or only "2 overlapping calls". @DenisSergeevitch saw this.
 3. **Most overlapping Resident calls could not be used.** Of 550 overlapping pairs of killer whale boxes only 147 have a usable type for both calls. 207 have one and 196 none. These include whistles and mammal-eating
    killer whales. If same-type overlaps are harder to name, or are named as one call, the ratio is too low.
 4. **The Iceland table alone is undecided** (upper end 1.28). It keeps only clear calls "with little or no overlap", so many pairs are missing.
@@ -109,8 +123,8 @@ With so few groups the last ranges are rough.
 ## What it means for tables without callers
 
 Among the Residents the next call is of the same type a third more often than expected. This looks like answering. The pairs that we take to come from two whales
-do not show it: 0.84 (0.48 to 1.16). Part of such rows may therefore be one whale repeating itself. We cannot be sure: with every note of merged calls counted as a match it is 1.25 (1.05 to 1.59), close to the
-1.34 of the next calls. In Iceland the next call repeats *less* than expected. [Selbmann and others](https://doi.org/10.1038/s41598-023-48349-1), who made the table, found
+do not show it: 0.84 (0.48 to 1.16). Part of such rows may therefore be one whale repeating itself. We cannot be sure: with every note of merged calls counted as a match it is 1.34 (1.14 to 1.63), the same as
+for the next calls. In Iceland the next call repeats *less* than expected. [Selbmann and others](https://doi.org/10.1038/s41598-023-48349-1), who made the table, found
 fixed sequences of different types there.
 
 The same doubt holds for sperm whale codas wherever a caller is only a number or is inferred. For codas that overlap, [T-1297](join-opening-match.md) already asked a similar question: a whale that joined after it could have heard
@@ -137,6 +151,8 @@ OrcaLab's Orchive sat on a server that did not answer on 24 December 2026.
 
 24 December 2026. The planned score and its files are unchanged.
 
+- @DenisSergeevitch, [second review](https://github.com/DenisSergeevitch/whales2human/pull/2747#pullrequestreview-6501949950), who recounted the planned score from the call tables and got the same: our search for notes of merged calls missed
+  most of those that say "overlapped". Right, 18 of 23. The search is wider now, its rules are written out, and the page says that the "no" does not survive the milder reading. The highest figure is 1.20, not 1.14.
 - @DenisSergeevitch, [review of the draft](https://github.com/DenisSergeevitch/whales2human/pull/2747#pullrequestreview-6501458402): "no more than chance" was too firm, because whales without a link give less than 1. The title, the opening and
   a new section now say so. He also asked which blocks share an encounter and whether two tags list the same calls. The section on units is the answer.
 - A second agent of the same model: our first text said that copying of one call in five would give "about 1.45 or more" and would never be missed, and called 1.10 "the most" that merged boxes can hide. Both were wrong. It also
