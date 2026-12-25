@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2715 · Whales share a hunting depth mainly in autumn](depth-by-month.md) | In two seasons September to December less January to August is −0.13 (−0.45 to 0.18). In the same early months 2019-2020 stays lower by 0.56 (0.15 to 0.97). | Why one season shows no shared depth is open. Autumn is not shown to explain it. Days with five pair-minutes or more leave it undecided: +0.19 (−0.06 to 0.46) and +0.18 (−0.16 to 0.53). |
 | [T-2665 · Repeated gap position predicts delayed following](paired-delay.md) | Always delaying and B alone scored better. | Compare where the two histories disagree. |
 | [T-2667 · Rhythm warns of larger changes in vertical pace](paired-surprise.md) | A single annotation difference reversed a near tie. | Match prior stability and forecast horizons. |
 | [T-2668 · Rhythm predicts a later departure from pace](paired-horizon.md) | Error rose on every date. | Count intervening calls and compare with equal departures. |
