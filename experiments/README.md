@@ -581,6 +581,14 @@ See the [projected collision replay](../theories/current/projected-clash.md#repl
 
 [T-2683 · Same-wearer spectral timing](spectral-self-timing/README.md) · [Evidence-gap result](../theories/current/spectral-self-timing.md) and [frozen plan](spectral-self-timing/plan.md).
 
+## T-2729 · Hunt depth by time
+
+[Result](../theories/current/hunt-clock.md) · [Plan](hunt-clock/plan.md) · [Sources, commands and limits](hunt-clock/README.md#replay)
+
+Run `python3 -I experiments/hunt-clock/check.py` with NumPy and SciPy.
+Expect `OK` without source files. With S429C and S06 v2, the fixed
+421-hunt replay gives +.125 against −.164 in random order.
+
 ## T-2524 Second voice
 
 [Result](../theories/current/second-voice.md) · [plan](second-voice/plan.md) · [program](second-voice/second_voice.py), [score](second-voice/output.txt), [made-up worlds](second-voice/synth.txt) · [our second count](second-voice/check.py), [output](second-voice/check.txt) · after the score: [direction and marks](second-voice/after.py), [output](second-voice/after.txt), [pulse interval from the sound](second-voice/after2.py), [output](second-voice/after2.txt) · [review by a second agent](second-voice/review_check.py), [output](second-voice/review_check.txt).
