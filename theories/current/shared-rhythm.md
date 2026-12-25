@@ -145,6 +145,12 @@ also failed to improve a separate wearer forecast on later dates.
 The joint change question needs a forecast before the second start,
 with recent tempo and sound arrival checked on new localized pairs.
 
+In the [one-second forecast](../../experiments/shared-tempo-audit/field-result.md)
+([#2712](https://github.com/DenisSergeevitch/whales2human/pull/2712), @nekutsy), adding the first two gaps to recent history and prior movement
+raised log RMSE 10.71% on 161 marked returns. Screening sub-ms openings
+after scoring gave a 1.36% gain. An older opening still beat the current
+one on the comparable cases. Verify very short intervals against audio.
+
 The [projected collision test](projected-clash.md) could not reliably beat a constant delay on three dates.
 
 ## When both voices return
@@ -261,6 +267,12 @@ A [relative level and delay check](../failed/level-delay.md) found no joint pass
 A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
 
 The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
+
+<a id="drive-contrast"></a>
+
+[Choosing a second from the voltage catalog](../../experiments/drive-contrast/README.md) separated all 12 eligible test broadcasts at Rec-C, against none at second 12. Both intervals rejected every shifted control, so a timing check alone would have missed the ambiguity in [#2676](https://github.com/DenisSergeevitch/whales2human/pull/2676). Only Nov 30 was a new date, with just two eligible broadcasts. This does not identify whales.
+
+[The two-buoy check](../../experiments/second-drive/pairing.txt) in [#2351](../failed/second-drive.md) already rejected a uniform +2 shift on Nov 27. In [@DenisSergeevitch’s second-7 check](https://github.com/DenisSergeevitch/whales2human/pull/2684#pullrequestreview-6498575031) at Rec-C, 78 matched 80 and 79 matched 81, but 80 and 81 matched neither the listed keys nor +2. **Does another catalog key match starts 80 and 81?** Search all 180 at second 7 with the same shifted control. Keep each buoy separate, report ties and misses, and require independent transmission logs before relabeling. @ERuban · [#2684](https://github.com/DenisSergeevitch/whales2human/pull/2684).
 
 <a id="second-drive"></a>
 
