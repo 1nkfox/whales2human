@@ -30,3 +30,13 @@
    1131 long recordings with one hunting whale: slow clicks in 10.7% (8.7% to 12.7%), 129 callers, of them this whale 18.3% (11.5% to 26.0%): most are OTHERS
    this whale makes slow clicks in 2.1% (1.2% to 3.1%)
    expected with six, as the published line has it 49.3% (42.2% to 55.9%), if each further whale adds its own calls only 19.6% (14.8% to 24.6%), seen with six or more 11.1% (7.5% to 15.0%)
+6. pairs of hunting whales for each degree of angle: 13-15: 1049, 16-19: 330, 20-29: 275, 30-59: 165, 60-180: 146
+   middle interval between usual clicks: 470 ms with no other closer than 30 degrees, 851 whales, 473 ms with another closer than 30 degrees, 692 whales
+7. noise
+   2023 and 2024: -0.54 dB (-0.89 to -0.23) when twice as many whales hunt, same day. With the noise held equal g 0.19 (-0.23 to 0.68)
+   2022 and 2023 and 2024: -0.48 dB (-0.71 to -0.28) when twice as many whales hunt, same day. With the noise held equal g 0.40 (0.08 to 0.74)
+8. the published score: from one direction for each caller x1.026 (0.87 to 1.22), from every row of slow clicks x1.019 (0.86 to 1.21). 2 of 421 sets differ
+9. the published sets, callers that hunt, odds of slow clicks for each other whale by its angle to the caller
+   13-29: seen x1.05 (0.82 to 1.30), any hunting whale x1.32, ratio x0.79 (0.62 to 0.98), 290 callers
+   30-89: seen x0.93 (0.78 to 1.15), any hunting whale x1.01, ratio x0.92 (0.76 to 1.13), 290 callers
+   90-180: seen x0.89 (0.71 to 1.14), any hunting whale x0.97, ratio x0.92 (0.73 to 1.17), 290 callers

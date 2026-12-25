@@ -1,4 +1,4 @@
-"""Do whales near in direction hide the slow clicks of their neighbour from the program? Are they perhaps one whale written down twice? Made after the score.
+"""Do whales near in direction hide the slow clicks of their neighbour from the program? Are they perhaps one whale written down twice, or fainter than the others? Made after the score.
 
     python3 ../slow-listeners/slow.py clicks hidden-recordings.csv WORK      30 recordings, 2.2 GB of sound streamed and not kept
     python3 hidden.py WORK                                                   a minute
@@ -53,24 +53,25 @@ def recording(path):
     X = np.stack([d[:, 0].astype(float), slow.lander.azel(u, cal["up"])[0], d[:, 1], d[:, 9]], 1)
     h = np.array([c for c, _ in slow.listeners(X[:, 0], X[:, 1], [])])
     rng = np.random.default_rng(int(path.stem.split(".")[1][:8]))
-    anywhere, listed, pairs = [], [], []
+    anywhere, listed, pairs, loud = [], [], [], []
     for _ in range(240):
         b = rng.uniform(-180, 180)
         anywhere.append((apart(h, b).min(), put(X, seconds, b, rng)))
     for i, c in enumerate(h):
         near = (apart(np.delete(h, i), c) < 30).sum()
+        loud.append((near > 0, np.median(X[apart(X[:, 1], c) < OWN, 2])))
         listed += [(near, own, put(X, seconds, c, rng, own)) for _ in range(60) for own in (False, True)]
         for e in h[:i]:
             a, b = (np.sort(X[apart(X[:, 1], q) < OWN, 0]) for q in (c, e))
             shift = rng.uniform(3, 20, 80) * np.repeat([1, -1], 40)
             pairs.append((apart(c, e), close(a, b), np.mean([close(a, np.sort((b + s) % seconds)) for s in shift])))
-    return " ".join(f"{c:.0f}" for c in h) == HEARD[path.stem], anywhere, listed, pairs
+    return " ".join(f"{c:.0f}" for c in h) == HEARD[path.stem], anywhere, listed, pairs, np.array(loud, float)
 
 
 if __name__ == "__main__":
     F = sorted(Path(sys.argv[1]).glob("clicks/*.npz"))
     with Pool(5) as p:
-        same, anywhere, listed, pairs = zip(*p.map(recording, F, chunksize=1))
+        same, anywhere, listed, pairs, loud = zip(*p.map(recording, F, chunksize=1))
     print(f"{len(F)} recordings, in {sum(same)} our run gives exactly the published directions")
     A = np.array([v for r in anywhere for v in r if v[1] is not None], float)
     print(f"{len(A)} rows put at any direction, {A[:, 1].mean():.0%} found. By the angle to the nearest hunting whale: "
@@ -81,3 +82,6 @@ if __name__ == "__main__":
     P = np.array([v for r in pairs for v in r])
     print("Clicks 0.06 to 0.25 s apart in two directions, seen / expected of two whales that do not listen to each other: "
           + ", ".join(f"{lo}-{hi - 1} degrees {P[g, 1].sum() / P[g, 2].sum():.2f} in {g.sum()} pairs" for lo, hi in ((13, 20), (20, 30), (30, 60), (60, 181)) for g in [(P[:, 0] >= lo) & (P[:, 0] < hi)]))
+    D = np.array([v[v[:, 0] == 1, 1].mean() - v[v[:, 0] == 0, 1].mean() for v in loud if len(set(v[:, 0])) == 2])
+    q = np.percentile(np.random.default_rng(0).choice(D, (4000, len(D))).mean(1), [2.5, 97.5])
+    print(f"Loudness of the usual clicks, whales with another closer than 30 degrees minus those without, inside a recording: {D.mean():+.1f} dB ({q[0]:+.1f} to {q[1]:+.1f}) in {len(D)} recordings")

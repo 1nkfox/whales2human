@@ -92,3 +92,15 @@ So an effect as large as T-2122 looked for is found in 90% of studies and missed
 - **Crowds.** Two whales less than 13 degrees apart are one in the tables. A caller next to another whale may then miss its own entry. The reading with 15 degrees covers that. Rows of slow clicks are found about as well in a crowd as beside one whale (84 to 92%, T-2122).
 - **Chance rows.** Up to a quarter of the rows of slow clicks may be chance (T-2038). If they come from the clicks of hunting whales they pull g towards 1.
 - **Another place.** These are the same recordings as in T-2122, one place, and the same whales may return.
+
+## Outcome, 2026-12-25
+
+Scored once with `company.py` as frozen in 842215c68. [Output](test.txt).
+
+1. g **0.33 (-0.10 to 0.78)**, 167 calls in 82 weeks. **Not more in company, fewer for each whale.** One voice is **not excluded**, against our expectation. The seasons differ: 2023 -0.13 (-0.58 to 0.27), 2024 0.99 (0.15 to 1.96).
+2. With one voice the published score would be x0.74, at its own pace x0.97. Its lower end, 0.87, is above 0.74, so **it excludes one voice** for whales more than 90 degrees from the caller.
+3. Of 68 callers beside a lone hunting whale 18.0% (7.7 to 29.4%) are that whale: **most are others**. The line at six is 17.4% (11.0 to 24.2%) in place of 44.6%, and 11.2% are seen.
+
+Our run of the published score gives x1.03 (0.87 to 1.22) where the page has x1.02 (0.87 to 1.21). By rule 2 a caller has one direction, that of its first bout. The published program measures the 90 degrees from every bout. This changes 2 of 421 sets, and with every bout our point is the published x1.02 too.
+
+[`recount.py`](recount.py), written from this text, gives the same counts and points ([output](recount.txt)). What was looked at after the score is in [`after.py`](after.py) and [`hidden.py`](hidden.py).

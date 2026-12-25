@@ -89,25 +89,26 @@ def growth(R, draws=400):
     return bisect(lambda g: sum(slope(weeks[w], g) for w in names)), middle(out), sum(b[0] for b in blocks.values()), len(names)
 
 
-def published(R):
-    """Odds for each other whale as published, and the odds a very large study would find if the caller were any whale of the set, drawn with weight N ** (g - 1)"""
+def published(R, hunting=False, other=lambda d: d > 90):
+    """Odds for each other whale as published, and the odds a very large study would find if the caller were any whale of the set, drawn with weight N ** (g - 1).
+    With hunting, after the score, every caller that hunts has a set of its own and the direction of that whale"""
     at = {(r["season"], r["minute"]): r for r in R}
     S = []
     for r in R:
         if r["callers"]:
             c = [at[k] for m in (-120, -60, 60, 120) for k in [(r["season"], r["minute"] + m)] if k in at and not at[k]["callers"]]
             if c:
-                S.append([r, *c])
-    far = lambda r, callers: sum(min(gap(w, c) for c in callers) > 90 for w in r["whales"])
+                S += [(k, [r, *c]) for k in ([[min(r["whales"], key=lambda w: gap(w, k))] for k in r["callers"] if any(gap(w, k) < 6 for w in r["whales"])] if hunting else [r["callers"]])]
+    far = lambda r, callers: sum(other(min(gap(w, c) for c in callers)) for w in r["whales"])
 
     def excess(x, own, b):
         e = [math.exp(b * v) for v in x]
         return own - sum(v * q for v, q in zip(x, e)) / sum(e)
-    seen = [[far(r, q[0]["callers"]) for r in q] for q in S]
+    seen = [[far(r, k) for r in q] for k, q in S]
     out = [math.exp(bisect(lambda b: sum(excess(x, x[0], b) for x in seen), -3, 3))]
     for g in (1, 0):
         T = []
-        for q in S:
+        for _, q in S:
             P = [(i, [far(r, [w]) for r in q], len(q[i]["whales"]) ** (g - 1)) for i in range(len(q)) for w in q[i]["whales"]]
             z = sum(p[2] for p in P)
             T += [(x, x[i], p / z) for i, x, p in P]
@@ -143,3 +144,4 @@ if __name__ == "__main__":
     print("2. {} sets, published odds x{:.2f}, expected at its own pace x{:.2f}, with one voice x{:.2f}".format(*published(R)))
     print("3. {} long recordings with one hunting whale, {} callers, {:.1%} are this whale, line at six {:.1%} as published, {:.1%} with its own calls only".format(*beside(R)))
     print("After the score: {:.2f} whales within 30 degrees of the caller, {:.2f} of a random whale in its recording, {} callers, as few by chance p = {:.4f}".format(*neighbours(R)))
+    print("{} callers that hunt, others 13 to 29 degrees away, published sets: odds x{:.2f}, any hunting whale x{:.2f}".format(*published(R, True, lambda d: 13 <= d < 30)))
