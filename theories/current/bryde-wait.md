@@ -100,17 +100,28 @@ Suppose a call is often lost when it follows another whale's call by up to 90 s.
 | All lost, total, 60 s | .09 | .38 | .53 | 1.66 | |
 | All lost, total, 90 s | .01 | .32 | .67 | 1.88 | |
 
+In these sets every whale keeps its own rhythm. Whales that call at the same time [often share one](https://doi.org/10.1121/1.4967754). So we planted the losses again on whales with a shared rhythm, 200 sets a row ([program](../../experiments/bryde-wait/rhythm.py), [output](../../experiments/bryde-wait/rhythm.txt)). @DenisSergeevitch asked for this and had tried the fading loss himself.
+
+| All lost, nobody waits | Gaps of 1.6 or more | Sets with as few as the real .39 | Calls at 90 to 150 s | First 10 s |
+| --- | ---: | ---: | ---: | ---: |
+| **Real neighbours** | **.39** | | **1.55** | **0.26** |
+| Real tracks moved in time, own rhythm, fading | .55 (.47 to .62) | 0 | 1.16 (0.92 to 1.37) | 0.70 (0.34 to 1.09) |
+| **The same, shared rhythm, fading** | **.44 (.34 to .53)** | **32** | **1.54 (1.14 to 1.86)** | 0.89 (0.33 to 1.68) |
+| The same, shared rhythm, total for 90 s | .51 (.38 to .65) | 6 | 1.74 (1.25 to 2.13) | 0 |
+| Two lone whales, shared rhythm, fading | .48 (.40 to .57) | 2 | 1.35 (1.03 to 1.68) | 1.06 (0.60 to 1.72) |
+| Two lone whales, shared rhythm, total for 90 s | .53 (.41 to .64) | 1 | 1.58 (1.16 to 1.93) | 0 |
+
 **No row fits everything.** What we read from it:
 
-- **Lost calls alone do not fit.** They leave too many long gaps in every form. None of 200 sets had as few as the real table.
+- **The gaps do not rule out lost calls alone.** If every whale keeps its own rhythm, lost calls leave too many long gaps, in all 200 sets of every form. If the whales share a rhythm, a fading loss fits the long gaps and the pile of calls at 90 to 150 s. What fits badly there is the first 10 s: the made-up sets keep too many calls. But we read the course of the loss off the same data in steps of 5 s, so this is a weak point against it.
 - **A short wait alone does not fit.** It leaves half as many long gaps as the real table.
-- **Between those the gaps do not decide.** If half of the missing calls never come, the long gaps fit. The whale may have skipped them, or the recorders lost them. But a longer wait with nothing lost gives as many long gaps too. It then misses the pile of calls at 90 to 150 s, which a short wait gives. A blend of short and long waits was not tried. [All 17 mixtures](../../experiments/bryde-wait/after-review.txt).
+- **Mixtures fit too.** If half of the missing calls never come, the long gaps fit. The whale may have skipped them, or the recorders lost them. But a longer wait with nothing lost gives as many long gaps too. It then misses the pile of calls at 90 to 150 s, which a short wait gives. A blend of short and long waits was not tried. [All 17 mixtures](../../experiments/bryde-wait/after-review.txt).
 
 **Other signs, all looked at after the score:**
 
 - **Calls soon after arrival.** Eight fell in the first 10 s at 10 to 45 km. That excludes total deafness, which leaves none. It does not exclude a fading loss.
 - **Close calls of one whale are recorded.** Lone tracks hold 84 gaps of 30 to 90 s between a whale's own calls. But 79 of them come from four tracks on two days (21 September 2014 and 5 June 2015), whales that called every 2 to 3 minutes. Among tracks with a neighbour only one has such gaps, three of them. This shows that the recorders can catch close calls of one whale, not that they do so for two whales kilometres apart.
-- **The excess before arrival (1.40).** A fading loss raises it to 1.31 on average, a wait of 1 to 5 minutes to 1.17, a short wait leaves it at 0.98. So lost calls are one way to explain it, and not the only one.
+- **The excess before arrival (1.40).** A fading loss raises it to 1.31 on average (1.58 with a shared rhythm), a wait of 1 to 5 minutes to 1.17, a short wait leaves it at 0.98. So lost calls are one way to explain it, and not the only one.
 
 **What the authors say about missing calls.** [They](https://doi.org/10.3389/fmars.2024.1305505) checked all 150 tracks by eye. Under 1% of calls were not found, and under 14% were found but on too few recorders to be placed. Those are not in the table. They then set aside 32 tracks from their study of calling, "because it was difficult to determine whether the missed calls along the track originated from the focal animal or a nearby conspecific", that is, another Bryde's whale. This is the very situation we test. The open table does not mark the 32 tracks, so up to 32 of our 55 listeners may be among them. That makes lost calls more likely in just the tracks that count here.
 
@@ -148,11 +159,13 @@ The same gap in the calls shows in a second species, with a rule written first. 
 
 A second program with the standard library only gives the same counts: 4 of 61.4, 8 in the first 10 s, 95 of 68.0 ([output](../../experiments/bryde-wait/check.txt)). The same agent wrote it.
 
-A second agent of the same model reviewed the study. It wrote its [own count](../../experiments/bryde-wait/review.py) from the plan's text, after it had seen the first programs, and got the same numbers ([output](../../experiments/bryde-wait/review.txt)). Its range by the 18 separate groups of whales is 0.01 to 0.13. It also planted the [fading loss](../../experiments/bryde-wait/review_loss.py) ([output](../../experiments/bryde-wait/review_loss.txt)). **No person has checked the result.**
+A second agent of the same model reviewed the study. It wrote its [own count](../../experiments/bryde-wait/review.py) from the plan's text, after it had seen the first programs, and got the same numbers ([output](../../experiments/bryde-wait/review.txt)). Its range by the 18 separate groups of whales is 0.01 to 0.13. It also planted the [fading loss](../../experiments/bryde-wait/review_loss.py) ([output](../../experiments/bryde-wait/review_loss.txt)). @DenisSergeevitch recounted the planned numbers from the pinned table: 1,220 calls, 39 pairs, 22 days, 4 of 61.4, 8 of 30.7 and 95 of 68.0.
 
 Before the score, on 200 made-up sets a row: "wait" in 2.5% with no link and in at most 0.5% with the seven faults we had thought of. The two forms of long loss were not among them. A wait of ratio 0.59 was found in 80%, 0.64 in 64%, 0.71 in 46% ([output](../../experiments/bryde-wait/made-up.txt)).
 
 ## Corrected after review
+
+**25 December 2026, after the [review](https://github.com/DenisSergeevitch/whales2human/pull/2751#pullrequestreview-6502236521) by @DenisSergeevitch,** who recounted the planned numbers from the table and got the same. The page said that lost calls alone "leave too many long gaps in every form. None of 200 sets had as few as the real table." That was wrong. Our own output had exceptions for a total loss with a shared rhythm, and the fading loss had not been tried with one. The open verdict stays, and lost calls alone are now named as a reading that the gaps allow.
 
 24 December 2026, after the second agent's review. No planned count and no frozen verdict changed. The reading did.
 
@@ -178,6 +191,7 @@ python3 -I after.py CALLS                        # after.txt, about 5 minutes
 python3 -I review.py CALLS                       # review.txt
 python3 -I review_loss.py CALLS                  # review_loss.txt, some minutes
 python3 -I after_review.py CALLS                 # after-review.txt, about 5 minutes
+python3 -I rhythm.py CALLS                       # rhythm.txt, a few minutes
 ```
 
 Data, [S2751B](../../SOURCES.md#s2751b-brydes-whale-calls-off-kauai): Guazzo, R. (2024), *Bryde's whale localized acoustic detections off Kauai 2013-2022*, version 1.0.0, Naval Information Warfare Center Pacific, [OBIS-SEAMAP dataset 2284](https://seamap.env.duke.edu/dataset/2284), CC BY-NC 4.0, read through [OBIS](https://obis.org/dataset/b267a13a-f251-4bc8-90cc-5ddbdca96ba8). The table is not copied here.

@@ -53179,7 +53179,7 @@ python3 -I experiments/boing-answer/review_check.py "$B"
 
 ## Bryde's whales after a neighbour's call
 
-[T-2751](../theories/current/bryde-wait.md) · [plan](bryde-wait/plan.md) · [program](bryde-wait/bryde.py), [counts before the score](bryde-wait/counts.txt), [made-up whales](bryde-wait/made-up.txt), [output](bryde-wait/output.txt) · [after the score](bryde-wait/after.py), [output](bryde-wait/after.txt) · [second count](bryde-wait/check.py), [output](bryde-wait/check.txt) · reviewer's [count](bryde-wait/review.py), [output](bryde-wait/review.txt) and [lost calls](bryde-wait/review_loss.py), [output](bryde-wait/review_loss.txt) · after the review: [late or never](bryde-wait/after_review.py), [output](bryde-wait/after-review.txt). Used: Python 3.14 with numpy 2.5.5; `check.py` and `review.py` need only the standard library. Input: [S2751B](../SOURCES.md#s2751b-brydes-whale-calls-off-kauai), kept outside this repository, [SHA-256](bryde-wait/inputs.sha256). No manual decisions.
+[T-2751](../theories/current/bryde-wait.md) · [plan](bryde-wait/plan.md) · [program](bryde-wait/bryde.py), [counts before the score](bryde-wait/counts.txt), [made-up whales](bryde-wait/made-up.txt), [output](bryde-wait/output.txt) · [after the score](bryde-wait/after.py), [output](bryde-wait/after.txt) · [second count](bryde-wait/check.py), [output](bryde-wait/check.txt) · reviewer's [count](bryde-wait/review.py), [output](bryde-wait/review.txt) and [lost calls](bryde-wait/review_loss.py), [output](bryde-wait/review_loss.txt) · after the review: [late or never](bryde-wait/after_review.py), [output](bryde-wait/after-review.txt). Used: Python 3.14 with numpy 2.5.5; `check.py` and `review.py` need only the standard library. Input: [S2751B](../SOURCES.md#s2751b-brydes-whale-calls-off-kauai), kept outside this repository, [SHA-256](bryde-wait/inputs.sha256). No manual decisions. [lost calls with a shared rhythm](bryde-wait/rhythm.py), [output](bryde-wait/rhythm.txt).
 
 `fetch` makes the table `$B` through the OBIS interface in about a minute. The same table comes from [one public file](https://obis-open-data.s3.amazonaws.com/occurrence/b267a13a-f251-4bc8-90cc-5ddbdca96ba8.parquet) (1.8 MB) with [from_bucket.py](bryde-wait/from_bucket.py), which needs pyarrow: `python3 -I experiments/bryde-wait/from_bucket.py brydes.parquet "$B"`. Expect `5974 rows, the pinned table`.
 
@@ -53193,6 +53193,7 @@ python3 -I experiments/bryde-wait/review.py "$B"
 python3 -I experiments/bryde-wait/after.py "$B"
 python3 -I experiments/bryde-wait/review_loss.py "$B"
 python3 -I experiments/bryde-wait/after_review.py "$B"
+python3 -I experiments/bryde-wait/rhythm.py "$B"        # lost calls among whales that share a rhythm
 python3 -I experiments/bryde-wait/bryde.py made-up "$B" 200 20261225
 ```
 
