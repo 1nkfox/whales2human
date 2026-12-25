@@ -33981,6 +33981,32 @@ New tables hold the directions of the whales that hunt in each recording ([2022]
 
 **From the audio:** [`slow.py`](slow-listeners/slow.py) makes the clicks as described [above](#slow-clicks-and-hunting-whales), then `python3 hours.py table "$D/2022" 2022`. Slow clicks planted in crowds: `python3 audience.py plant "$D/2022" 2022`, 90% found ([other seasons](slow-audience/audience-planted.txt)). No step needs a manual decision.
 
+## Slow clicks in company
+
+[Page](../discoveries/slow-click-company.md) and [plan](slow-per-whale/plan.md). **Without the audio**, about three minutes with Python 3.12, numpy and matplotlib. The tables are those of the two sections on slow clicks above.
+
+```sh
+cd experiments/slow-per-whale
+python3 company.py score 2023 2024
+python3 recount.py 2023 2024
+python3 recount.py 2022 2023 2024
+python3 after.py
+python3 company.py power 2022 2022
+python3 figure.py company.png
+```
+
+The first command is the planned test. Expect **g 0.33 (-0.10 to 0.78)** and "NOT MORE in company, FEWER for each whale, one voice not excluded" ([output](slow-per-whale/test.txt), [2022](slow-per-whale/development.txt)). `recount.py` was written from the text of the plan and needs no numpy. It gives the same counts and points, its intervals come from other draws ([output](slow-per-whale/recount.txt)). `after.py` holds everything looked at after the score ([output](slow-per-whale/after.txt)), and `power` what the test can see ([output](slow-per-whale/power.txt)).
+
+**From the audio:** do neighbours hide slow clicks, are they fainter, or one whale written down twice? [30 recordings](slow-per-whale/hidden-recordings.csv), 2.2 GB streamed and not kept, then a minute. Needs scipy, numba and soundfile as well.
+
+```sh
+cd experiments/slow-per-whale
+python3 ../slow-listeners/slow.py clicks hidden-recordings.csv "$D/hidden"
+python3 hidden.py "$D/hidden"
+```
+
+Expect the published directions in 30 of 30 recordings, and 94, 93 and 92% of the made-up rows found with no, one and two or more others within 30 degrees ([output](slow-per-whale/hidden.txt)). No step needs a manual decision.
+
 ## S62R seven-click ceiling
 
 [Plan](s62r-seven-ceiling-plan.md) · [scorer](s62r_seven_ceiling.py) · [separate recount](s62r_seven_ceiling_check.py) · [post hoc](s62r_seven_ceiling_posthoc.py) · [recorded output](s62r-seven-ceiling-output.md) · [second review](s62r_seven_ceiling_review2.py) ([output](s62r-seven-ceiling-review2-output.md)) · [third review](s62r_seven_ceiling_review3.py) ([output](s62r-seven-ceiling-review3-output.md)) · [result](../theories/current/seven-ceiling.md) · [S62R](../SOURCES.md#s62r-remote-codas).

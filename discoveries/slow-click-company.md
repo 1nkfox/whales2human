@@ -74,7 +74,7 @@ The published score itself holds up. If a company called like one whale, it woul
 
 ## What was known
 
-At Kaikoura single males were followed through whole dives, and slow clicks came mostly at the end of a dive. We count those of whales that hunt in the same recording. Place, whales and method differ, and we cannot say which of them matters. [Oliveira and colleagues 2013](https://doi.org/10.1121/1.4795798) concluded from six tagged males that slow clicks are a long-range signal.
+At Kaikoura single males were followed through whole dives, and slow clicks came mostly at the end of a dive. We count those of whales that hunt in the same recording. Place, whales and method differ, and we cannot say which of them matters. [Oliveira and colleagues 2013](https://doi.org/10.1121/1.4795798) concluded from six tagged males that slow clicks are a long-range signal. Whether a second male here [answers the first](../theories/current/slow-click-answers.md) is undecided.
 
 **Next:** the near neighbours need recordings that nobody has looked at in this way. Two more four-hydrophone recorders of the same project have [calibrated directions](../experiments/start-stop/others-array.json): the second AEON site (`AE22023-705`, 1,332 recordings with clicks) and Wilmington (`WIL2020-371`, 1,353).
 
