@@ -47,7 +47,7 @@ Their main claim, that bonobos combine calls into larger meanings, is not tested
 - **The caller's own next act explains little of it.** The caller changed what it did about as often after both calls (+5 points, −5 to +14).
 - **Others setting off** gives the same picture: +9 points, −2 to +19.
 - **Others calling back** decides nothing. The paper expects fewer answers to a yelp. Others called in 60 of 105 follows after a yelp (57%) and in 80 of 171 after a peep (47%). At equal circumstances the gap is +4 points, −13 to +21, so neither way is shown.
-- **The two calls do not come at like moments.** Before a yelp the caller itself had changed what it was doing less often than before a peep: −15 points, −28 to −1 (p = .030). This is one of several planned side results.
+- **The two calls do not come at like moments.** Before a yelp the caller itself had changed what it was doing less often than before a peep: −15 points, −28 to −1 (p = .030). Its own setting off before the call leans the same way (−12 points, −27 to +2, p = .098), and over all kinds of call it differs clearly (p = .008). So the calls also come at different moments of the caller's own walk. These are some of several planned side results. The row on movement was added on 25 December 2026, as @DenisSergeevitch suggested.
 
 **How often the rule errs**, from 1,000 made-up seasons a row:
 
