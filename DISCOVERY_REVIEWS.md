@@ -1598,6 +1598,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#537](https://github.com/DenisSergeevitch/whales2human/pull/537). No discovery changed. [T-537](theories/failed/short-return.md) missed the required B-time gain and worsened the return margin on every scored development date. The workbook check leaves click counts unresolved.*
 
+*Reviewed 2026-12-24 in [#2664](https://github.com/DenisSergeevitch/whales2human/pull/2664). No discovery changed and the progress bar is unchanged. Three rows of [published findings](discoveries/published.md) are corrected against the papers, and the [literature map](LITERATURE.md#6-others-who-re-analysed-the-same-recordings) lists six outside re-analyses of our recordings. They use the same tables, so they add no new evidence. In [T-1530](theories/failed/call-memory.md) the reason why one gain fell is corrected, its verdict stays. One sentence of [T-2657](theories/current/accent-one-clan.md) is corrected, its verdict stays too.*
+
 *Reviewed 2026-12-21 in [#538](https://github.com/DenisSergeevitch/whales2human/pull/538). No discovery changed. [T02 paired tempo](theories/current/paired-pull.md) has two trials in one window, neither with a unique recipient match in the expanded search. The proposed caller rule missed 11/11. No listener check passed.*
 
 *Reviewed 2026-12-21 in [#540](https://github.com/DenisSergeevitch/whales2human/pull/540). No discovery changed. The [T-540](theories/current/coda-order.md) forecast uses the same caller on reused dates. Tempo remains a competing explanation and no listener was tested. The progress bar stays unchanged.*
