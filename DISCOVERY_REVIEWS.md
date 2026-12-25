@@ -4738,3 +4738,5 @@ Reviewed 2026-12-24 in [#2509](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @NikitaZhidkov · [#2740](https://github.com/DenisSergeevitch/whales2human/pull/2740) · No discovery changed and the progress bar is unchanged. [Company after a loss](theories/failed/after-a-loss.md): after 24 stretches of loss in 13 killer whale families the survivors showed no large rise in company with other families, beyond families without a loss (−0.10, −0.54 to +0.34). A small rise and a single lasting step stay open. No sound and no sperm whales, so no check of the bar is touched.
 
+2026-12-24 · @NikitaZhidkov · [#2744](https://github.com/DenisSergeevitch/whales2human/pull/2744) · No discovery changed and the progress bar is unchanged. [Positions of the ship](experiments/swss-ship-positions/README.md) is a source note: two open tables of Gulf sightings give the ship's position, so distances between whales cannot be read from them. No finding on record uses these tables.
+

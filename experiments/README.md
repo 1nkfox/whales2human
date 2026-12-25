@@ -54194,3 +54194,26 @@ python3 -I $E/check_power.py "$P" "$D/report.txt" 400      # 10 minutes or more
 
 Expect from `score` `MAIN corrected -0.10 (-0.54 to +0.34), 13 families` and `VERDICT NO LARGE RISE`. No manual step. `inputs.sha256` calls the photographs `photoid.xlsx` and the report `tixier-2021-report.pdf`. The sum of `report.txt` is for `pdftotext` 26.02.0.
 
+## T-2744 Positions of the ship
+
+[Note](swss-ship-positions/README.md) · [program](swss-ship-positions/ship.py), [output](swss-ship-positions/output.txt). Python 3.11+, nothing to install, about 35 MB. Keep the files outside the repository.
+
+```sh
+D="$(mktemp -d)"
+N=https://www.ncei.noaa.gov/data/oceans/archive/arc0062/0045995/1.1/data/0-data/NOAA_PROJECT_0440
+for f in 01_STAG02/01_Habitat_Char/01_Flow_thru_TS/s2s 05_STAG03/05_Habitat_Char/05_Flow_thru_TS/s3s \
+         06_STAG04/06_Habitat_Char/06_Flow_Thru_TS/s4s 08_STAG05/08_Habitat_Char/08_Flow_thru_TS/s5s; do
+  curl -fsS --retry 3 "$N/${f}_underway.txt" -o "$D/${f##*/}_underway.txt"
+done
+G='https://api.gbif.org/v1/occurrence/search?limit=300'
+for o in 0 300 600 900 1200 1500 1800; do
+  curl -fsS --retry 3 "$G&offset=$o&datasetKey=aa0272db-f7cc-401f-8573-25cc4fc8ac65" -o "$D/904-$o.json"
+done
+for o in 0 300 600; do
+  curl -fsS --retry 3 "$G&offset=$o&datasetKey=c1d556df-be28-49c0-8c56-fb78ff2ce986" -o "$D/905-$o.json"
+done
+python3 -I experiments/swss-ship-positions/ship.py "$D"
+```
+
+It prints `output.txt` exactly, in a few seconds. Expect `all   2734           2734   2621 (95.9%)        34           74         18.0`. `DIFFERS` means that GBIF has changed a table.
+
