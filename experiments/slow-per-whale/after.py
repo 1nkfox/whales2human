@@ -11,7 +11,8 @@
 7. Is there more noise when many whales hunt, so that slow clicks are lost? The slope of company.py with the noise held equal.
 8. Why part 2 of company.py differs from the published score in the third digit.
 9. The published sets for callers that hunt, others by their angle to that whale. A hunting whale has others near it more often in its own recording than an hour later,
-   so the odds are set against those of any whale that hunts in the recordings of the set. Both by the direction in the list, which may lie up to 6 degrees from the caller."""
+   so the odds are set against those of any whale that hunts in the recordings of the set. Both by the direction in the list, which may lie up to 6 degrees from the caller.
+10. Does the planned test hang on single weeks or on the season 2023? 22+24 in the parts above is without that season too."""
 from multiprocessing import Pool
 
 import numpy as np
@@ -89,7 +90,7 @@ def by_cluster(a):
     C = [(n, y, day(r), week(r)) for r in read(seasons) if len(r.heard) for n, y in clusters(r)]
     n, y = np.array([c[0] for c in C]), np.array([c[1] for c in C])
     h, lo, hi = interval(slopes(np.log(n), [c[2] for c in C], [c[3] for c in C])(y))
-    return (f"   {name:5s}calls for 100 clusters of 1, 2, 3, 4 or more whales: " + ", ".join(f"{100 * y[g].mean():.1f} of {g.sum()}" for g in (n == 1, n == 2, n == 3, n > 3))
+    return (f"   {name:6s}calls for 100 clusters of 1, 2, 3, 4 or more whales: " + ", ".join(f"{100 * y[g].mean():.1f} of {g.sum()}" for g in (n == 1, n == 2, n == 3, n > 3))
             + f".   Calls of a cluster = rate of its day x size ** h, h {h:.2f} ({lo:.2f} to {hi:.2f})")
 
 
@@ -171,8 +172,20 @@ def by_angle(edges, trials=100):
     return f"   {lo}-{hi - 1}: seen {show(b, l, h)}, any hunting whale x{np.exp(any_whale):.2f}, ratio {show(b - any_whale, l - any_whale, h - any_whale)}, {len(S)} callers"
 
 
+def hangs_on():
+    slope = lambda Q: company(Q)([meets(r.heard, r.callers, MATCH) for r in Q])
+    some = lambda seasons: [r for r in read(seasons) if len(r.heard)]
+    show = lambda u: "{:.2f} ({:.2f} to {:.2f})".format(*interval(u))
+    Q, n = some(SEASONS[1:]), {}
+    u = slope(Q)                                                      # weeks in the order in which they first appear
+    calls = np.bincount([n.setdefault(week(r), len(n)) for r in Q], [meets(r.heard, r.callers, MATCH) for r in Q])
+    one = root(u.sum(0) - u)
+    print(f"10. the planned test, g {show(u)}: without any one week {one.min():.2f} to {one.max():.2f}, without the three busiest weeks {show(u[np.argsort(-calls)[3:]])}. "
+          f"2022 and 2024 together, without 2023: {show(slope(some(('2022', '2024'))))}")
+
+
 def main():
-    S = [(s, (s,)) for s in SEASONS] + [("all", SEASONS)]
+    S = [(s, (s,)) for s in SEASONS] + [("22+24", ("2022", "2024")), ("all", SEASONS)]
     wide, fine = (0, NEAR, 90, 200), (0, 16, 20, 30, 45, 90, 200)
     with Pool(4) as p:
         one = p.map_async(neighbours, [(*s, False, wide) for s in S] + [(*S[-1], False, fine)], chunksize=1)
@@ -193,6 +206,7 @@ def main():
     print("7. noise", *loud.get(), sep="\n")
     every_row(SEASONS[1:])
     print("9. the published sets, callers that hunt, odds of slow clicks for each other whale by its angle to the caller", *angle, sep="\n")
+    hangs_on()
 
 
 if __name__ == "__main__":

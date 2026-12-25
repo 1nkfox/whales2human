@@ -1,8 +1,8 @@
-# T-2803 · In company a hunting whale makes no more slow clicks, rather fewer
+# T-2803 · In company a hunting whale makes no more slow clicks, perhaps fewer
 
-Male sperm whales make *slow clicks*, one every 5 to 8 seconds, thought to be a signal to other whales. Off Kaikoura, New Zealand, males were reported to make them at a higher rate with more whales around ([Fernandes 2016](https://doi.org/10.26021/8676), a thesis of which we could read only the abstract). **At the entrance to the Gulf of Maine we find no such rise.** Six hunting whales together make about 1.8 times the slow clicks of one (0.8 to 4.0), not six times.
+Male sperm whales make *slow clicks*, one every 5 to 8 seconds, thought to be a signal to other whales. Off Kaikoura, New Zealand, males were reported to make them at a higher rate with more whales around ([Fernandes 2016](https://doi.org/10.26021/8676), a thesis of which we could read only the abstract). **At the entrance to the Gulf of Maine we find no such rise.** Six hunting whales together make about 1.8 times the slow clicks of one (0.8 to 4.0), not six times. That each whale makes fewer hangs on one season, 2023. The two others give 4.2 times (2.1 to 8.9), which fits a steady pace of every whale.
 
-**Whales near in direction seem to make the difference.** We saw this only after the score, so it is a lead. A hunting whale with no other within 30 degrees makes 1.3 times the slow clicks of the mean whale of its day, with one so near 0.8, with two or more 0.4. For whales farther off no effect is shown.
+**Whales near in direction seem to make the difference.** We saw this only after the score, so it is a lead. A hunting whale with no other within 30 degrees makes 1.3 times the slow clicks of the mean whale of its day, with one so near 0.8, with two or more 0.4. This is there without 2023 too. For whales farther off no effect is shown.
 
 **[T-2122](slow-click-audience.md) found no effect of other whales, and its score stands.** It counts only whales more than 90 degrees from the caller. The dashed line in its figure does not stand: at six whales it should end at 20%, not at 49%.
 
@@ -25,10 +25,10 @@ T-2122 counts recordings with slow clicks, whoever makes them. We count the call
 | All three | 0.49 (0.18 to 0.79) | 296 |
 
 - **Not more in company**, as we expected. For six whales g = 0.33 means 1.8 times the calls of one. An effect as large as T-2122 looked for, g = 1.6, would have been found in 90% of trials.
-- **Fewer for each whale**, by the rule of the plan.
+- **Fewer for each whale**, by the rule of the plan. No single week decides this: without any one of them g is 0.21 to 0.43. **The season 2023 does.** 2022 and 2024 to 2025 together give 0.80 (0.42 to 1.22).
 - **We were wrong on one point.** We expected to exclude that a company calls like one whale. The test does not exclude it.
 
-**The two test seasons disagree.** The fall comes from 2023. The last season alone fits a steady pace of every whale.
+**The two test seasons disagree.** The last season alone fits a steady pace of every whale.
 
 **One other reading does so too.** If directions closer than 30 degrees are taken as one whale, g is 0.99 (0.36 to 1.62). Five other readings give 0.13 to 0.55 ([output](../experiments/slow-per-whale/test.txt)). This led us to the whales near in direction.
 
@@ -42,9 +42,9 @@ All of this was found after the score, on all three seasons ([output](../experim
 | 30 to 89 degrees | x0.87 (0.71 to 1.07) |
 | 90 to 180 degrees | x0.92 (0.81 to 1.03) |
 
-This compares whales of one day. Two closer comparisons point the same way. They use the same callers, so they are no new evidence.
+This compares whales of one day. Without 2023 the first line is x0.71 (0.54 to 0.94). Two closer comparisons point the same way. They use the same callers, so they are no new evidence.
 
-- **In one and the same recording**, where hour, noise and company are equal: x0.62 (0.42 to 0.92) for each near one. A simpler count is weaker: 315 callers had 0.50 whales within 30 degrees, whales drawn from the same recordings 0.55 (p = .012).
+- **In one and the same recording**, where hour, noise and company are equal: x0.62 (0.42 to 0.92) for each near one, without 2023 x0.73 (0.44 to 1.13). A simpler count is weaker: 315 callers had 0.50 whales within 30 degrees, whales drawn from the same recordings 0.55 (p = .012).
 - **Against recordings one or two hours away**, as in T-2122: x0.79 (0.62 to 0.98). The odds are x1.05 for each near one. Any hunting whale would give x1.32, because it has near ones in its own recording more often than an hour or two later.
 
 **A group near in direction calls little more than a single whale.** Groups of one, two, three and four or more made 1.7, 2.1, 2.5 and 2.4 calls for every 100 groups. Here too the seasons differ. In 2023 groups of four or more made hardly any, in the two others more than twice as many as single whales.
@@ -61,7 +61,7 @@ The published score itself holds up. If a company called like one whale, it woul
 - **Are whales with a near neighbour farther away and fainter?** No. In the same recording their usual clicks are as loud as those of the others: +0.4 dB (-0.2 to +1.1), 18 recordings.
 - **Is a near pair one whale written down twice?** Mostly not. Angles of 13 to 15 degrees are three times as common in the lists as 16 to 19, which looks like it. But the clicks of near pairs fall together nearly as often as those of two whales that do not listen to each other. The lists allow no angle below 13 degrees, so a second whale 7 to 12 degrees off is probably written down at 13 or more.
 - **Is there more noise in larger companies?** There is less: -0.5 dB when twice as many whales hunt. With the noise held equal g is 0.19 (-0.23 to 0.68).
-- **Do large companies come at times with few calls?** The slope is about the same inside 6 hours, a day and a week.
+- **Do large companies come at times with few calls?** That would show in the span compared. Inside 6 hours g is 0.55, inside a day 0.33, inside a week 0.51.
 
 ## Weak points
 

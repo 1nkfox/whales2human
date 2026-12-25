@@ -97,7 +97,7 @@ So an effect as large as T-2122 looked for is found in 90% of studies and missed
 
 Scored once with `company.py` as frozen in 842215c68. [Output](test.txt).
 
-1. g **0.33 (-0.10 to 0.78)**, 167 calls in 82 weeks. **Not more in company, fewer for each whale.** One voice is **not excluded**, against our expectation. The seasons differ: 2023 -0.13 (-0.58 to 0.27), 2024 0.99 (0.15 to 1.96).
+1. g **0.33 (-0.10 to 0.78)**, 167 calls in 82 weeks. **Not more in company, fewer for each whale.** One voice is **not excluded**, against our expectation. The seasons differ: 2023 -0.13 (-0.58 to 0.27), 2024 0.99 (0.15 to 1.96). "Fewer" hangs on 2023: 2022 and 2024 together give 0.80 (0.42 to 1.22).
 2. With one voice the published score would be x0.74, at its own pace x0.97. Its lower end, 0.87, is above 0.74, so **it excludes one voice** for whales more than 90 degrees from the caller.
 3. Of 68 callers beside a lone hunting whale 18.0% (7.7 to 29.4%) are that whale: **most are others**. The line at six is 17.4% (11.0 to 24.2%) in place of 44.6%, and 11.2% are seen.
 
