@@ -671,6 +671,22 @@ Expect 199 qualifying shallow runs and class counts of 173 / 0 / 0 / 26 for full
 python -B -I experiments/surface_event_detachment_coverage.py --retag "$D/retag.csv" --tags "$D/S06"
 ```
 
+## In step with pings
+
+[T-2652](../theories/current/ping-step.md) · [plan](ping-step/plan.md) · [program](ping-step/ping_step.py), [counts before the score](ping-step/structure.txt), [trial on made-up answers](ping-step/check.txt), [score](ping-step/score.txt) · [chosen after the score](ping-step/after.py), [output](ping-step/after.txt) · [separate recount](ping-step/check.py), [output](ping-step/recount.txt). Input: `Supplement_data.csv` of [S299R](../SOURCES.md#s299r-regular-search-trains), kept outside this repository. `ping_step.py` and `after.py` need numpy (2.5.5 used), `check.py` only Python 3.11 or newer.
+
+```sh
+curl -LO https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv
+shasum -a 256 Supplement_data.csv   # 6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d
+python3 -I experiments/ping-step/ping_step.py Supplement_data.csv structure
+python3 -I experiments/ping-step/ping_step.py Supplement_data.csv check      # about a minute
+python3 -I experiments/ping-step/ping_step.py Supplement_data.csv score
+python3 -I experiments/ping-step/after.py Supplement_data.csv
+python3 -I experiments/ping-step/check.py Supplement_data.csv
+```
+
+Expect `in window  162 expected  150.0 | p 0.258` and `VERDICT: undecided`. Fixed seeds, no manual step.
+
 ## Push from outside
 
 [T-2507](../theories/current/push-from-outside.md) · [plan](push-from-outside/plan.md) · [program](push-from-outside/push.py), [output](push-from-outside/output.txt), [checks on made-up cases](push-from-outside/check-output.txt) · [chosen after the score](push-from-outside/after.py), [output](push-from-outside/after-output.txt) · [independent recount](push-from-outside/check.py), [output](push-from-outside/check.txt) · [after the review](push-from-outside/followup.py), [output](push-from-outside/followup.txt). Input: `data.zip` of [S2507D](../SOURCES.md#s2507d-dolphins-and-sonar-pings), unpacked into `CSV_DIR` outside this repository. `push.py` and `after.py` need numpy 2.x, the other two only Python 3.11 or newer.
