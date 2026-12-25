@@ -330,6 +330,7 @@ Expect 5,000 replay rows (+0.497489% error saved), 1,136 restored (+0.821059%, 5
 
 [T-2582](../theories/failed/buzz-search.md) · [Plan](buzz-search/plan.md)
 · [Transfer](buzz-search/transfer.md) · [Archive checks](buzz-search/archives.md)
+· [Earlier-control selection and sensitivity audit](buzz-sham-coverage/README.md) ([#2726](https://github.com/DenisSergeevitch/whales2human/pull/2726); replays the pinned derived ledger only, stdlib).
 
 Use the authors' **clall.txt** link under Related Files in the
 [Marques supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
