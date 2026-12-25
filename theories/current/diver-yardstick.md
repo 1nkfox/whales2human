@@ -2,7 +2,7 @@
 
 **The planned test is undecided.** For sperm whales, knowing that a companion has just come up or gone down took 0.5% off the error of a forecast ([T-2544](../failed/companion-gain.md)). We pointed the same measure at goose-beaked whales tagged together, to learn how large that number can get. The score read +25.7%, p .019, and by our rule that was "seen". **But one of the six groups was not a group.** The team that tagged them had written so, and we found it only after the score. Without these three whales the gain is +24.4%, p .18: undecided.
 
-**A simple count tells the two species apart clearly. It is exploratory:** it was planned without a vote, and the two species were compared after the score. How many of a whale's moves come within two minutes of the same move of a companion, beyond chance?
+**A simple count tells the two species apart clearly. It is exploratory:** it was planned without a vote, and the two species were compared after the score. How many of a whale's moves come close in time to the same move of a companion, beyond chance? Close means at most two apart in *whole minutes*, so up to almost three minutes in real time. By exact times, two minutes or less, it is [75% against 3%](#how-wide-is-two-minutes).
 
 | | Groups | Joint moves | **Beyond chance** | Range, whole groups drawn again |
 | --- | ---: | ---: | ---: | ---: |
@@ -17,7 +17,7 @@ A move is a start or an end of a deep dive. It counts once for each companion on
 
 @NikitaZhidkov with Claude Code (Opus 5.6) · [#2750](https://github.com/DenisSergeevitch/whales2human/pull/2750) · 24 December 2026 · [plan, public before the score](../../experiments/diver-yardstick/plan.md) (`3252ba472`) · [output](../../experiments/diver-yardstick/output.txt) · [after the score](../../experiments/diver-yardstick/after.txt) · [after the review](../../experiments/diver-yardstick/after_groups.txt) · [replay](../../experiments/README.md#a-yardstick-for-companions)
 
-> **Corrected on 24 December 2026, before the page left draft.** It first said that the measure "does see companions, but only just". A second agent of the same model reviewed it and found that we had left out what the team wrote on two of the groups. Following that up, we found that a third was no group at all. No person has checked this page.
+> **Corrected on 24 December 2026, before the page left draft.** It first said that the measure "does see companions, but only just". A second agent of the same model reviewed it and found that we had left out what the team wrote on two of the groups. Following that up, we found that a third was no group at all. No person had checked this page then.
 
 ## Why we asked
 
@@ -97,6 +97,19 @@ All of them had no vote. With 199 moved companions p cannot be finer than .005.
 
 One group of a species decides nothing. For Blainville's pair the output prints no number. With 8 cases there were too few to learn from, so the forecast never changed, and 3 of 199 moved companions left no case at all.
 
+## How wide is "two minutes"?
+
+The planned program puts every move on the next whole minute and allows a difference of two. So two moves that lie 2.9 minutes apart can still count as joint. @DenisSergeevitch [found this](https://github.com/DenisSergeevitch/whales2human/pull/2750#pullrequestreview-6502019746). The [plan](../../experiments/diver-yardstick/plan.md) said "within 2 minutes". We counted the same moves again by their exact times, for both species ([program](../../experiments/diver-yardstick/seconds.py), [output](../../experiments/diver-yardstick/seconds.txt)):
+
+| | Whole minutes, as scored | Beyond chance | Exact times, 2 minutes or less | Beyond chance |
+| --- | ---: | ---: | ---: | ---: |
+| **Goose-beaked whales, five groups** | 147 of 189 | 78% | 141 of 189 | **75%** (+42 to +95) |
+| The six groups as planned | 149 of 265 | 56% | 143 of 265 | 54% (+17 to +91) |
+| Strangers | 8 of 417 | −1% | 6 of 417 | −1% (−2 to 0) |
+| **Sperm whales, eleven groups** | 358 of 2,418 | 3% | 306 of 2,418 | **3%** (−2 to +9) |
+
+Of the sperm whales' 358 joint moves 52 lie more than two minutes apart, the widest 2.9. Chance falls by as much, so the share beyond chance stays. Single dates can change: 29 April 2014 falls from 8 to 4 of 32. The two species differ by 71 points (+36 to +92) by exact times, against 74 in whole minutes. All other numbers on this page are in whole minutes, as planned.
+
 ## Trying to break the count of joint moves
 
 All after the score, unless marked.
@@ -104,7 +117,7 @@ All after the score, unless marked.
 - **A shared clock of day or food?** No sign. Strangers share −1% (planned), never more than 3% in any pair, and also −1% in the six pairs from the same waters.
 - **Sonar off California?** Not tested. No sonar is on record for these whales in the 48 hours used. But for whales 24 and 25 the table says only that none was *reported*, in all 290 rows, and so for 4 rows of whale 15. In 6 rows of whales 15 and 16 it lists a "Type C sound source", 10 to 35 km away, which its field list does not explain. The Bahamas table has no sonar column.
 - **One record filed twice?** No. Joint dives of 36 and 37 differ by about 32 s in start, 24 s in length and 64 m in depth. In the pair 19 and 20 the length is often equal, because older tags store it in steps of 64 s.
-- **Other widths.** Within 1, 5 and 10 minutes the five groups share 71, 82 and 83%, sperm whales 2, 5 and 5%.
+- **Other widths.** Within 1, 5 and 10 whole minutes the five groups share 71, 82 and 83%, sperm whales 2, 5 and 5%.
 - **Wrong sperm whale clocks?** Unlikely. Three pairs (106, 114, 100) share no sound that could tie their clocks, and none of their 51 moves is joint. But photographs of their dives agree with the tags [within 2 to 5 s](dive-order.md#camera-clocks-for-ten-tag-days), for 114 from one dive of each whale. Without the three it is 3.6% (−2 to +12).
 - **Sperm whales further apart?** Partly. They counted as companions within 10 km. In the Gulf of California the share grows as they come closer: 3% within 10 km, 8% within 2, 12% within 1, 18% within half a kilometre. These distances lean on satellite fixes that are often ten minutes old or more. In their first 48 hours: 5%.
 - **Another way to count.** If a move counts once and is joint when any companion made it too, sperm whales reach 3.8%. With every group weighing the same: 5% against 63% (six groups).
@@ -113,7 +126,7 @@ All after the score, unless marked.
 
 ## How it was checked
 
-The author's [second program](../../experiments/diver-yardstick/check.py) and its [count on seconds](../../experiments/diver-yardstick/check_joint.py) (52% for six groups), then the [reviewer's own program](../../experiments/diver-yardstick/review_check.py) from the text of the plan: 90 cases, +25.6%, p .022, and 149 of 265 moves. Run [without the whales of 2011](../../experiments/diver-yardstick/check_groups.txt) it gives 51 cases, +24.1%, p .18, and 147 of 189 moves, 78%. Author and reviewer are agents of the same model.
+The author's [second program](../../experiments/diver-yardstick/check.py) and its [count on seconds](../../experiments/diver-yardstick/check_joint.py) (52% for the six goose-beaked groups), then the [reviewer's own program](../../experiments/diver-yardstick/review_check.py) from the text of the plan: 90 cases, +25.6%, p .022, and 149 of 265 moves. Run [without the whales of 2011](../../experiments/diver-yardstick/check_groups.txt) it gives 51 cases, +24.1%, p .18, and 147 of 189 moves, 78%. Author and reviewer are agents of the same model. @DenisSergeevitch recounted the joint moves and the forecast from the original tables and got the same: 147 of 189, 149 of 265, 8 of 417, and p .020 as planned against .21 without the three whales.
 
 ## Limits
 

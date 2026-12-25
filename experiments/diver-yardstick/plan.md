@@ -133,4 +133,5 @@ So two groups are confirmed, one is refuted, and for three (24 and 25, 36 and 37
 - The number for "a companion moved" is zero if fewer than 5 cases of that kind are left for training.
 - Log odds of the own forecast are cut at −8 and 8.
 - "Deep" goes by the smallest depth listed for a dive in the Bahamas table (`DepthMin`) and by the mean depth in Cioffi's.
+- Second scale: "within 2 minutes" is counted in whole minutes. Each move goes to the first whole minute after it, so two moves up to almost 3 minutes apart can count as joint. By exact times it is 75% instead of 78% for the five goose-beaked groups and 3% for sperm whales in both ([seconds.txt](seconds.txt)). Noted on 25 December 2026 after a review by @DenisSergeevitch.
 - Second scale: a move counts once for each companion on record 2 minutes before and after it. "Beyond chance" is (share − chance) / (1 − chance). Chance is the mean share with companions moved by 30 to 120 minutes, 199 times.
