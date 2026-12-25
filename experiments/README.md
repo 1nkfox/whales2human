@@ -54156,6 +54156,26 @@ python3 -I experiments/tide-by-pressure/checks.py "$D/accessory.csv.zip" "$D/BEH
 
 Expect `VERDICT HELD` and `swing 25 m (95% 13 to 37), p 0.0050`, for the Gulf `plan's chance 0.0014`, and in the review `p by dealt stretches 0.0050`. The first three take up to a minute each, the last about four. Fixed seeds, no manual step. Trial on made-up whales and counts are in the guide.
 
+## Overlapping killer whale calls
+
+[T-2747](../theories/failed/orca-overlap.md) · [plan and later notes](orca-overlap/plan.md) · [program](orca-overlap/overlap.py), its [trials](orca-overlap/trial.txt) and [score](orca-overlap/score.txt) · [after the score](orca-overlap/after.py), [output](orca-overlap/after.txt) · [second agent's program](orca-overlap/check.py), [output](orca-overlap/check.txt) · [encounters, shared calls and the ratio without a link](orca-overlap/units.py), [output](orca-overlap/units.txt) · [calls merged in one box](orca-overlap/boxes.py), [output](orca-overlap/boxes.txt)
+
+It needs numpy (`check.py` only the standard library) and 2 MB of tables, no sound. `MOESM1.csv` and the folder `DCLDE` with `smru/annotations`, `vfpa/annotations` and `simres/annotations` come from the links in [S2747K](../SOURCES.md#s2747k-killer-whale-calls-with-types). Keep them outside the repository and check them against [inputs.sha256](orca-overlap/inputs.sha256), since the programs do not.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+E=experiments/orca-overlap
+python3 -I $E/overlap.py count MOESM1.csv DCLDE
+python3 -I $E/overlap.py trial MOESM1.csv DCLDE 200
+python3 -I $E/overlap.py score MOESM1.csv DCLDE
+python3 -I $E/after.py MOESM1.csv DCLDE 200
+python3 -I $E/check.py MOESM1.csv DCLDE 200
+python3 -I $E/units.py MOESM1.csv DCLDE 200
+python3 -I $E/boxes.py MOESM1.csv DCLDE
+```
+
+Fixed seeds. Each prints its text file, and `count` the first lines of `score.txt`. All together take about ten minutes. Two labels need care. In `trial.txt` the name of the third verdict was changed by hand from "matching" to "within seconds". In `after.txt` the line "the most it can be" is not the most: `check.txt` has a higher figure, 1.14, and `boxes.txt` with a wider search 1.20. After the score the last line of `overlap.py` was changed so that the other programs can load it without running it. Expect `VERDICT no: ratio 0.99 (0.79 to 1.16)`.
+
 ## T-2628 Longer is faster in Risso's dolphins
 
 [Result](../theories/current/dolphin-buzz-law.md) · [plan](dolphin-buzz-law/plan.md) · [program](dolphin-buzz-law/score.py), [output](dolphin-buzz-law/output.txt), [made-up dolphins](dolphin-buzz-law/synth.txt) · [after the score](dolphin-buzz-law/after.py), [output](dolphin-buzz-law/after.txt) · [second count](dolphin-buzz-law/check.py), [output](dolphin-buzz-law/check.txt) · [review](dolphin-buzz-law/review_check.py), [output](dolphin-buzz-law/review_check.txt) · [effect of the place](dolphin-buzz-law/position.py), [output](dolphin-buzz-law/position.txt) · [without pieces that could be calls](dolphin-buzz-law/drop.py), [output](dolphin-buzz-law/drop.txt). Python 3.11 or newer with numpy. `check.py` and `position.py` also need pandas, openpyxl and statsmodels, `review_check.py` needs openpyxl. `$F` is `Grampus_griseus_pulsed_sound_discrimination.xlsx` of [S1767C](../SOURCES.md#s1767c-click-times-outside-s429c), SHA-256 `780b6f6aad0d5de3b8dd3c961b84641af075170ad631a896631773637c6c7a21`. The programs do not check it.
