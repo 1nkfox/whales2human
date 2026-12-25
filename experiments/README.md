@@ -18793,7 +18793,7 @@ The script verifies all input SHA-256 digests, parses Table 1 (`S95T`), Table 3.
 
 ## Shared course
 
-Replay the [station-day leverage audit](../discoveries/shared-course-leverage.md) from the repository root with `python -I experiments/adeon/heading_leverage.py`. It uses three checked-in CSVs and the standard library. Expect 2,830 pair-windows on 31 station-days, with all 334 opposite-side windows at BLE.
+Replay the [station-day leverage audit](../discoveries/shared-course-leverage.md) from the repository root with `python -I experiments/adeon/heading_leverage.py`. It uses three checked-in CSVs and the standard library. Expect 2,830 pair-windows on 31 station-days, with all 334 opposite-side windows at BLE. The same audit on 2017-2018 has [its own folder](course-equal-days/README.md).
 
 [Shared course](../discoveries/shared-course.md) needs Python 3.11, numpy, scipy, numba, soundfile and matplotlib. Selecting, reading and tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take a minute.
 
